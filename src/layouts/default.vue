@@ -1,8 +1,8 @@
 <template>
   <div class="h-screen flex flex-col">
-    <Header/>
+    <Header />
     <div class="relative main-content grow">
-      <Sidebar class="sidebar"/>
+      <Sidebar class="sidebar" />
       <div class="main-view">
         <RouterView />
       </div>
@@ -16,7 +16,8 @@ import Sidebar from '@/components/LayoutComponents/Sidebar/index.vue'
 </script>
 <style scoped lang="scss">
 .main-content {
-  .sidebar, .main-view {
+  .sidebar,
+  .main-view {
     position: absolute;
     height: 100%;
   }
@@ -24,7 +25,7 @@ import Sidebar from '@/components/LayoutComponents/Sidebar/index.vue'
   .sidebar {
     width: 300px;
   }
-  
+
   .main-view {
     left: 300px;
     right: 0;

@@ -1,9 +1,9 @@
-import { authStore } from "@/stores/auth"
+import { authStore } from '@/stores/auth'
 
 export default async (to, from, next) => {
   const auth_store = authStore()
-  if(!auth_store.check) {
-    if(auth_store.token) {
+  if (!auth_store.check) {
+    if (auth_store.token) {
       await auth_store.fetchAccounts()
     }
 
@@ -11,7 +11,7 @@ export default async (to, from, next) => {
       authStore().switchAccount(to.query.switch_user_id)
     }
 
-    if(auth_store.check) {
+    if (auth_store.check) {
       // notificationStore().listen()
     }
   }

@@ -15,22 +15,22 @@
 </template>
 <script>
 // relative components
-import Organization from "./components/Organization";
+import Organization from './components/Organization'
 
 export default {
   props: {
     user: {
       type: Object,
-      required: true,
-    },
+      required: true
+    }
   },
   computed: {
     organizations() {
-      return this.user.organizations;
-    },
+      return this.user.organizations
+    }
   },
   components: {
-    Organization,
-  },
-};
+    Organization
+  }
+}
 </script>

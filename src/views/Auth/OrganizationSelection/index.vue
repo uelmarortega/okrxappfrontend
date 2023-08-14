@@ -10,10 +10,14 @@
           <!-- <CustomScrollbar autoBorderTop noPadding class="absolute h-full w-full"> -->
           <div class="container p-1 px-3">
             <Account class="mb-3" :user="auth" />
-            
-            <Account v-for="account in otherAuthenticatedAccounts" :key="account.user_id" class="mb-3" :user="account" />
-          </div>
 
+            <Account
+              v-for="account in otherAuthenticatedAccounts"
+              :key="account.user_id"
+              class="mb-3"
+              :user="account"
+            />
+          </div>
 
           <!-- </CustomScrollbar> -->
         </div>
@@ -23,30 +27,30 @@
 </template>
 <script>
 export default {
-  layout: "basic",
-  middleware: "auth",
-};
+  layout: 'basic',
+  middleware: 'auth'
+}
 </script>
 <script setup>
 // npm dependencies
-import { computed, onMounted } from "vue";
+import { computed } from 'vue'
 
 // store
-import { authStore } from "@/stores/auth";
+import { authStore } from '@/stores/auth'
 
 // common components
 // import CustomScrollbar from '@/components/atomic-design/molecules/CustomScrollbar'
 
 // relative components
-import Account from "./components/Account";
+import Account from './components/Account'
 
 const auth = computed(() => {
-  return authStore().user;
+  return authStore().user
 })
 
 const otherAuthenticatedAccounts = computed(() => {
   return authStore().authenticatedAccounts.filter((account) => {
-    return account.user_id !== auth.value.user_id;
-  });
+    return account.user_id !== auth.value.user_id
+  })
 })
 </script>

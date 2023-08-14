@@ -1,5 +1,5 @@
-import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
-import { library } from "@fortawesome/fontawesome-svg-core";
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
+import { library } from '@fortawesome/fontawesome-svg-core'
 import {
   faArrowLeft,
   faArrowRight,
@@ -61,8 +61,8 @@ import {
   faChartLine,
   faMessageExclamation,
   faPhoneHangup,
-  faClose,
-} from "@fortawesome/pro-light-svg-icons";
+  faClose
+} from '@fortawesome/pro-light-svg-icons'
 
 import {
   faCircleExclamation as faCircleExclamationSolid,
@@ -92,8 +92,8 @@ import {
   faAlignCenter as faAlignCenterSolid,
   faAlignRight as faAlignRightSolid,
   faEllipsisVertical as faEllipsisVerticalSolid,
-  faGrid as faGridSolid,
-} from "@fortawesome/pro-solid-svg-icons";
+  faGrid as faGridSolid
+} from '@fortawesome/pro-solid-svg-icons'
 
 library.add(
   faArrowLeft,
@@ -184,11 +184,11 @@ library.add(
   faPhoneHangup,
   faEllipsisVerticalSolid,
   faClose,
-  faGridSolid,
-);
+  faGridSolid
+)
 
 export default {
-  install: (app:any) => {
-    app.component("Fa", FontAwesomeIcon);
-  },
-};
+  install: (app: any) => {
+    app.component('Fa', FontAwesomeIcon)
+  }
+}

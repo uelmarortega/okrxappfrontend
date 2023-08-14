@@ -13,9 +13,9 @@ export default {
 </script>
 <script setup lang="ts">
 // npm dependencies
-import Cookies from 'js-cookie';
+import Cookies from 'js-cookie'
 import { onMounted } from 'vue'
-// 
+//
 // store
 import { authStore } from '@/stores/auth'
 

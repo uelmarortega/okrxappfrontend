@@ -14,7 +14,9 @@
       <div class="text-sm font-semibold text-gray-900">
         {{ organization.name }}
       </div>
-      <div class="text-sm text-gray-500" v-if="organization.organization_users_count">{{ organization.organization_users_count }} users</div>
+      <div class="text-sm text-gray-500" v-if="organization.organization_users_count">
+        {{ organization.organization_users_count }} users
+      </div>
     </div>
     <div class="ms-auto">
       <Fa :icon="['fal', 'fa-chevron-right']" class="d-block" />
@@ -23,35 +25,34 @@
 </template>
 <script>
 // common components
-import ImageContainer from '@/components/atomic-design/molecules/ImageContainer.vue';
-import { authStore } from '@/stores/auth';
+import ImageContainer from '@/components/atomic-design/molecules/ImageContainer.vue'
+import { authStore } from '@/stores/auth'
 
 export default {
   props: {
     organization: {
       type: Object,
-      required: true,
+      required: true
     },
     user: {
       type: Object,
-      required: true,
-    },
+      required: true
+    }
   },
   components: {
-    ImageContainer,
     ImageContainer
-},
+  },
   methods: {
     setCurrentOrganization() {
       authStore().switchAccount(this.user.user_id)
 
       this.$router.push({
-        name: "dashboard",
-        params: { uuid: this.organization.uuid },
-      });
-    },
-  },
-};
+        name: 'dashboard',
+        params: { uuid: this.organization.uuid }
+      })
+    }
+  }
+}
 </script>
 <style lang="scss" scoped>
 .organization {

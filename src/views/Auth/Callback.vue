@@ -1,7 +1,5 @@
 <template>
-  <div>
-    Authenticating...
-  </div>
+  <div>Authenticating...</div>
 </template>
 <script lang="ts">
 export default {
@@ -10,12 +8,12 @@ export default {
 </script>
 <script setup lang="ts">
 // npm dependencies
-import Cookies from 'js-cookie';
+import Cookies from 'js-cookie'
 import { onMounted } from 'vue'
-import { useRoute, useRouter } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router'
 
 // store
-import { authStore } from '@/stores/auth';
+import { authStore } from '@/stores/auth'
 
 const route = useRoute()
 const router = useRouter()
@@ -23,10 +21,10 @@ const router = useRouter()
 onMounted(() => {
   const code_verifier = Cookies.get('code_verifier')
 
-  authStore().convertAuthCodeToToken(route.query.code, code_verifier)
+  authStore()
+    .convertAuthCodeToToken(route.query.code, code_verifier)
     .then(() => {
       router.push({ name: 'organization_selection' })
     })
-
 })
 </script>

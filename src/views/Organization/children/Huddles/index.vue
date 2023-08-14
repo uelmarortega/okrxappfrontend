@@ -1,5 +1,3 @@
 <template>
-  <div>
-    Huddles
-  </div>
+  <div>Huddles</div>
 </template>
