@@ -31,7 +31,6 @@ npm install
 ### Custom Domain Name
 Update your host file located in `C:\Windows\System32\drivers\etc\hosts` to include the following lines:
 ```
-	127.0.0.1       app.okrxapp.test
 	127.0.0.7       okrxapp.test
 ```
 
