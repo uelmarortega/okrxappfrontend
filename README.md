@@ -26,6 +26,14 @@ See [Vite Configuration Reference](https://vitejs.dev/config/).
 ```sh
 npm install
 ```
+- Create a `.env` from the `.env.example` file.
+
+### Custom Domain Name
+- Update your host file located in `C:\Windows\System32\drivers\etc\hosts` to include the following line:
+```
+	127.0.0.1       app.okrxapp.test
+	127.0.0.7       okrxapp.test
+```
 
 ### Compile and Hot-Reload for Development
 
