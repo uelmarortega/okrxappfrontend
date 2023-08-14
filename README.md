@@ -29,7 +29,7 @@ npm install
 - Create a `.env` from the `.env.example` file.
 
 ### Custom Domain Name
-- Update your host file located in `C:\Windows\System32\drivers\etc\hosts` to include the following line:
+Update your host file located in `C:\Windows\System32\drivers\etc\hosts` to include the following lines:
 ```
 	127.0.0.1       app.okrxapp.test
 	127.0.0.7       okrxapp.test
@@ -40,6 +40,9 @@ npm install
 ```sh
 npm run dev
 ```
+
+### Access the App
+To Access the app, open your browser and navigate to `http://okrxapp.test`
 
 ### Type-Check, Compile and Minify for Production
 
