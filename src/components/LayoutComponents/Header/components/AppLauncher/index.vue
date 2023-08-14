@@ -1,0 +1,85 @@
+<template>
+  <div>
+    <Dropdown dontCloseOnContentClick align="left" width="[300px]">
+      <template #trigger>
+        <button class="p-2">
+          <Fa :icon="['fas', 'fa-grid']" />
+        </button>
+      </template>
+
+      <template #content>
+        <div class="w-[300px]">
+          <div class="font-medium p-3">
+            Current Desk
+          </div>
+
+          <!-- current organization -->
+          <div class="p-3">
+            <Organization :organization="currentOrganization" :user="authStore().user" />
+          </div>
+          <div class="border-t">
+            <div v-if="otherOrganizations.length > 0">
+              <div class="font-medium px-3 pt-3">
+                Switch To
+              </div>
+              <button @click="selectOrganization(authStore().user, organization)" class="block w-full hover:bg-gray-100 px-3 py-2"
+                v-for="organization in otherOrganizations" :key="organization.organization_id">
+                <Organization :organization="organization" :user="authStore().user" />
+              </button>
+            </div>
+            <div v-for="account in otherAuthenticatedAccounts" :key="account.user_id">
+              <div class="font-medium px-3 pt-3">
+                Access <span class="text-primary">{{ account.email }}</span>
+              </div>
+              <button @click="selectOrganization(account, organization)" class="block w-full hover:bg-gray-100 px-3 py-2"
+                v-for="organization in account.organizations" :key="organization.organization_id">
+                <Organization :organization="organization" :user="account" />
+              </button>
+            </div>
+          </div>
+          <div class="border-t">
+            <RouterLink :to="{ name: 'login', query: { force: true } }" target="_blank"
+              class="block w-full hover:bg-gray-100 px-3 py-2">
+              Sign in another account
+            </RouterLink>
+          </div>
+        </div>
+      </template>
+    </Dropdown>
+  </div>
+</template>
+<script setup lang="ts">
+// npm dependencies
+import { computed } from 'vue';
+
+// common components
+import Dropdown from '@/components/atomic-design/atoms/Dropdown.vue'
+
+// stores
+import { authStore } from '@/stores/auth';
+
+// relative components
+import Organization from './components/Organization.vue';
+import { useRouter } from 'vue-router';
+
+const router = useRouter()
+
+const currentOrganization = computed(() => authStore().currentOrganization)
+const otherOrganizations = computed(() => (authStore().user?.organizations || []).filter((organization) => {
+  return organization.organization_id !== currentOrganization.value.organization_id;
+}))
+
+const otherAuthenticatedAccounts = computed(() => {
+  return authStore().authenticatedAccounts.filter((account) => {
+    return account.user_id !== authStore().user.user_id;
+  });
+})
+
+function selectOrganization(user: { user_id: number; }, organization: { uuid: any; }) {
+  window.location.href = router.resolve({
+    name: "dashboard",
+    params: { uuid: organization.uuid },
+  }).href+'?switch_user_id='+user.user_id;
+}
+
+</script>

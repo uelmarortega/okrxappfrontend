@@ -1,0 +1,52 @@
+<template>
+  <div class="organization_selection bg-gray-50 flex flex-col h-full place-items-center">
+    <div class="self-start text-center w-full flex justify-center place-items-center grow">
+      <img src="@/assets/logo/okrx-logo.svg" />
+    </div>
+    <div class="rounded mb-3 w-[400px] flex grow flex-col place-items-center">
+      <div class="w-full">
+        <div class="mb-3 container px-3 text-gray-900">Choose Organization</div>
+        <div class="flex-grow-1 relative">
+          <!-- <CustomScrollbar autoBorderTop noPadding class="absolute h-full w-full"> -->
+          <div class="container p-1 px-3">
+            <Account class="mb-3" :user="auth" />
+            
+            <Account v-for="account in otherAuthenticatedAccounts" :key="account.user_id" class="mb-3" :user="account" />
+          </div>
+
+
+          <!-- </CustomScrollbar> -->
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+<script>
+export default {
+  layout: "basic",
+  middleware: "auth",
+};
+</script>
+<script setup>
+// npm dependencies
+import { computed, onMounted } from "vue";
+
+// store
+import { authStore } from "@/stores/auth";
+
+// common components
+// import CustomScrollbar from '@/components/atomic-design/molecules/CustomScrollbar'
+
+// relative components
+import Account from "./components/Account";
+
+const auth = computed(() => {
+  return authStore().user;
+})
+
+const otherAuthenticatedAccounts = computed(() => {
+  return authStore().authenticatedAccounts.filter((account) => {
+    return account.user_id !== auth.value.user_id;
+  });
+})
+</script>

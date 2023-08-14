@@ -1,0 +1,67 @@
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx,vue}",
+    "node_modules/flowbite-vue/**/*.{js,jsx,ts,tsx}",
+    "node_modules/flowbite/**/*.{js,jsx,ts,tsx}",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        primary: "#1560F6",
+        secondary: "#082F9C",
+        info: "#2D8FFF",
+        success: "#34D188",
+        warning: "#FFA953",
+        danger: "#FF4E66",
+        gray: {
+          50: "#F9FAFC",
+          100: "#F3F4F7",
+          200: "#E8E9EE",
+          300: "#D8DBE2",
+          400: "#BDC1CC",
+          500: "#9CA0B1",
+          600: "#787E95",
+          700: "#535A78",
+          800: "#2F385B",
+          900: "#0B153E",
+        },
+      },
+      fontFamily: {
+        sans: ["Inter"],
+      },
+      fontWeight: {
+        normal: "400",
+        semibold: "500",
+        bold: "700",
+      },
+      fontSize: {
+        sm: "12px",
+        base: "13px",
+        md: "16px",
+        lg: "18px",
+        xl: "21px",
+        "2xl": "24px",
+      },
+      screens: {
+        sm: "640px", // Small screens (e.g. smartphones)
+        md: "768px", // Medium screens (e.g. tablets)
+        lg: "1024px", // Large screens (e.g. laptops)
+        xl: "1280px", // Extra large screens (e.g. desktops)
+        "2xl": "1536px", // 2x Extra large screens (e.g. large desktops)
+        "3xl": "1920px", // 3x Extra large screens
+        "4xl": "2260px", // 4x Extra large screens
+      },
+      typography: {
+        DEFAULT: {
+          css: {
+            maxWidth: "100%", // add required value here
+          },
+        },
+      },
+    },
+  },
+  plugins: [],
+}
+

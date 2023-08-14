@@ -1,0 +1,90 @@
+import axios from 'axios'
+import Swal from 'sweetalert2'
+
+// store
+import { authStore } from '@/stores/auth'
+
+export default function(app) {
+
+  // Request interceptor
+  axios.interceptors.request.use(request => {
+    const auth_store = authStore()
+    const token = auth_store.token
+
+    if(token && !request.headers.Authorization) {
+      request.headers.Authorization = `Bearer ${token}`
+    }
+
+    request.headers.OrganizationUUID = app.config.globalProperties.$route?.params?.uuid || auth_store.currentOrganization?.uuid
+
+    return request
+  })
+
+  // Response interceptor
+  axios.interceptors.response.use(response => {
+    return response
+  }, error => {
+    const auth_store = authStore()
+
+    if(error.response) {
+      const { status } = error.response
+      if (status === 401 && auth_store.token) {
+        if(!auth_store.revokeToken(auth_store.user_id)) {
+          Swal.fire({
+            icon: 'warning',
+            title: 'Login expired!',
+            text: 'Your login access has expired. Please login again.',
+            reverseButtons: true,
+            confirmButtonText: 'ok',
+          }).then(() => {
+            app.config.globalProperties.$router.push({ name: 'login' })
+          })
+        } else {
+          window.location.reload()
+        }
+      }
+
+      if (status >= 500) {
+        serverError(error.response)
+      }
+    }
+
+    return Promise.reject(error)
+  })
+}
+
+let serverErrorModalShown = false
+async function serverError (response) {
+  if (serverErrorModalShown) {
+    return
+  }
+
+  if ((response.headers['content-type'] || '').includes('text/html')) {
+    const iframe = document.createElement('iframe')
+
+    if (response.data instanceof Blob) {
+      iframe.srcdoc = await response.data.text()
+    } else {
+      iframe.srcdoc = response.data
+    }
+
+    Swal.fire({
+      html: iframe.outerHTML,
+      confirmButtonText: 'Okay',
+      customClass: { container: 'server-error-modal' },
+      didDestroy: () => { serverErrorModalShown = false },
+      grow: 'fullscreen',
+      padding: 0
+    })
+
+    serverErrorModalShown = true
+  } else {
+    Swal.fire({
+      icon: 'error',
+      title: 'Something went wrong',
+      reverseButtons: true,
+      confirmButtonText: 'Okay',
+      cancelButtonText: 'Close'
+    })
+  }
+}

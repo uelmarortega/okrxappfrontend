@@ -1,0 +1,13 @@
+type SimpleTypes = boolean | number | string | null | undefined | symbol;
+
+export default function getSimpleProperties(objectToParse: object): { [key: string]: SimpleTypes } {
+  const simpleProperties: { [key: string]: SimpleTypes } = {};
+
+  for (let [key, value] of Object.entries(objectToParse)) {
+    if (value === null || value === undefined || typeof value === 'boolean' || typeof value === 'number' || typeof value === 'string' || typeof value === 'symbol') {
+      simpleProperties[key] = value;
+    }
+  }
+
+  return simpleProperties;
+}
