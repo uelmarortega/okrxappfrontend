@@ -32,7 +32,7 @@
         <div class="h-2.5 bg-gray-600 rounded-full w-8/12 animate-pulse" />
       </div>
     </div>
-    <table v-else-if="isLoading" class="absolute z-10 w-full top-0 bg-white">
+    <table v-else-if="isLoading" class="absolute w-full top-0 bg-white">
       <thead class="border-b bg-[#F9FAFC]">
         <th v-for="i in 5" :key="i" class="p-5 border">
           <div class="h-2.5 bg-gray-200 rounded-full w-8/12 animate-pulse" />

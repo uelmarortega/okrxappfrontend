@@ -8,7 +8,7 @@ import { format, formatDistance, parseISO } from "date-fns"
  */
 export const useDateFormatter = () => {
 
-  const formatDate = (date) => {
+  const formatDate = (date: any) => {
     try {
       return format(parseISO(date), 'dd MMMM yy')
     } catch (err) {
@@ -16,7 +16,7 @@ export const useDateFormatter = () => {
     }
   }
 
-  const formatDateTime = (date) => {
+  const formatDateTime = (date: any) => {
     try {
       return format(parseISO(date), 'd MMM y, hh:mm a')
     } catch (err) {
@@ -24,7 +24,7 @@ export const useDateFormatter = () => {
     }
   }
 
-  const humanReadable = (str, placeholder) => {
+  const humanReadable = (str: string, placeholder: string) => {
     try {
       var today = new Date()
       return formatDistance(parseISO(str), today, {
@@ -36,7 +36,7 @@ export const useDateFormatter = () => {
     }
   }
 
-  const humanReadableTimeString = (seconds, placeholder) => {
+  const humanReadableTimeString = (seconds: Number, placeholder: string) => {
     try {
       const hours = Math.floor(((seconds * 1000) / 60000) / 60)
       const minutes = Math.floor(((seconds * 1000) % 3.6e+6) / 60000)

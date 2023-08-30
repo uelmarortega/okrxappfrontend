@@ -42,7 +42,7 @@
             Attendance
           </th>
           <th style="width: 170px" class="px-4 py-2 text-gray-700 text-left font-normal text-base">
-            Meeting
+            Created At
           </th>
         </tr>
       </template>
@@ -74,7 +74,7 @@
           Attendance
         </td>
         <td class="border-r border-b text-base py-2 px-4 text-center">
-          Meeting
+          {{ useDateFormatter().formatDate(row.created_at) }}
         </td>
       </template>
     </Table>
@@ -88,7 +88,7 @@
 import { computed, ref } from "vue";
 
 // composables
-// import { useDateFormatter } from "@/composables/useDateFormatter";
+import { useDateFormatter } from "@/composables/utils/useDateFormatter";
 
 // common components
 import Table from "@/components/atomic-design/molecules/Table.vue";

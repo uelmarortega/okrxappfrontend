@@ -7,9 +7,11 @@
       Dashboard
     </RouterLink>
     <RouterLink
+      v-permission="'Huddles.view-all|Huddles.view-own'"
       :to="{ name: 'huddles' }"
       class="block w-full px-4 py-2 text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out"
     >
+      <HuddleIcon class="primary" />
       Huddles
     </RouterLink>
   </div>
@@ -18,6 +20,9 @@
 // npm dependencies
 import { onBeforeMount } from 'vue'
 import { useRoute } from 'vue-router'
+
+// common components
+import HuddleIcon from '@/components/icons/sidebar/huddle.vue'
 
 onBeforeMount(() => {
   const route = useRoute()
