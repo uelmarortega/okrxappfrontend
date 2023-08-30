@@ -5,42 +5,49 @@
 </template>
 
 <style lang="scss" scoped>
-path {
+path,
+circle {
   fill: white;
 }
 
 .muted {
-  path {
+  path,
+  circle {
     fill: #b9bbbc;
   }
 }
 
 .dark {
-  path {
+  path,
+  circle {
     fill: #1d1d1d;
   }
 }
 
 .gray-dark {
-  path {
+  path,
+  circle {
     fill: var(--gray-900);
   }
 }
 
 .warning {
-  path {
+  path,
+  circle {
     fill: var(--warning);
   }
 }
 
 .success {
-  path {
+  path,
+  circle {
     fill: var(--success);
   }
 }
 
 .primary {
-  path {
+  path,
+  circle {
     fill: var(--primary);
   }
 }
