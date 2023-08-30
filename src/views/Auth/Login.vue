@@ -5,12 +5,14 @@
     </div>
   </div>
 </template>
+
 <script lang="ts">
 export default {
   layout: 'basic',
   middleware: 'guest'
 }
 </script>
+
 <script setup lang="ts">
 // npm dependencies
 import Cookies from 'js-cookie'
