@@ -14,8 +14,8 @@
       <div class="text-sm font-semibold text-gray-900">
         {{ organization.name }}
       </div>
-      <div class="text-sm text-gray-500" v-if="organization.organization_users_count">
-        {{ organization.organization_users_count }} users
+      <div class="text-sm text-gray-500" v-if="organization.active_organization_users_count">
+        {{ organization.active_organization_users_count }} users
       </div>
     </div>
     <div class="ms-auto">

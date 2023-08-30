@@ -1,12 +1,22 @@
 {
   "cSpell.words": [
+    "axios",
     "composables",
+    "flowbite",
     "fontawesome",
+    "fortawesome",
     "Laravel",
+    "Multipane",
+    "nocompatible",
+    "nprogress",
     "okrx",
     "okrxs",
     "pinia",
+    "rushstack",
+    "sweetalert",
+    "tailwindcss",
     "vform",
+    "VITE",
     "vnode"
   ]
 }

@@ -64,7 +64,7 @@ export default function useCrud(options: {
     )
   }
 
-  const find = (id: string, params: any, abort_controller: AbortController | null) => {
+  const find = (id: string, params?: any, abort_controller?: AbortController) => {
     return new Promise((resolve, reject) => {
       axios
         .get(import.meta.env.VITE_BACKEND_URL + `/${options.resource.path}/` + id, {
