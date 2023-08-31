@@ -64,10 +64,10 @@ export default function useCrud(options: {
     )
   }
 
-  const find = (id: string, params: any, abort_controller: AbortController | null) => {
+  const find = (id: string, params?: any, abort_controller?: AbortController) => {
     return new Promise((resolve, reject) => {
       axios
-        .get(import.meta.env.VITE_API_URL + `/${options.resource.path}/` + id, {
+        .get(import.meta.env.VITE_BACKEND_URL + `/${options.resource.path}/` + id, {
           params,
           signal: abort_controller?.signal
         })
@@ -84,7 +84,7 @@ export default function useCrud(options: {
   const get = ({ params, abort_controller } = {}) => {
     return new Promise((resolve, reject) => {
       axios
-        .get(import.meta.env.VITE_API_URL + `/${options.resource.path}/`, {
+        .get(import.meta.env.VITE_BACKEND_URL + `/${options.resource.path}/`, {
           params,
           signal: abort_controller ? abort_controller.signal : null
         })
@@ -105,7 +105,7 @@ export default function useCrud(options: {
   ) => {
     return new Promise((resolve, reject) => {
       form
-        .post(import.meta.env.VITE_API_URL + `/${options.resource.path}/`, {
+        .post(import.meta.env.VITE_BACKEND_URL + `/${options.resource.path}/`, {
           signal: abort_controller ? abort_controller.signal : null
         })
         .then(({ data: { data } }) => {
@@ -126,7 +126,7 @@ export default function useCrud(options: {
   ) => {
     return new Promise((resolve, reject) => {
       form
-        .patch(import.meta.env.VITE_API_URL + `/${options.resource.path}/` + id, {
+        .patch(import.meta.env.VITE_BACKEND_URL + `/${options.resource.path}/` + id, {
           signal: abort_controller ? abort_controller.signal : null
         })
         .then(({ data: { data } }) => {
@@ -145,7 +145,7 @@ export default function useCrud(options: {
       object[options.resource.identifier] = id
 
       axios
-        .delete(import.meta.env.VITE_API_URL + `/${options.resource.path}/` + id, {
+        .delete(import.meta.env.VITE_BACKEND_URL + `/${options.resource.path}/` + id, {
           params,
           signal: abort_controller ? abort_controller.signal : null
         })

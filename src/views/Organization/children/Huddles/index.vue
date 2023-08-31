@@ -1,3 +1,5 @@
 <template>
-  <div>Huddles</div>
+  <div v-permission="'Huddles.view-all|Huddles.view-own'">
+    <router-view />
+  </div>
 </template>

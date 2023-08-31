@@ -1,54 +1,56 @@
 <template>
-  <div>
-    <slot></slot>
+  <div class="icon-svg">
+      <slot></slot>
   </div>
 </template>
 
 <style lang="scss" scoped>
-path,
-circle {
-  fill: white;
-}
-
-.muted {
+.icon-svg :deep() {
   path,
   circle {
-    fill: #b9bbbc;
+    fill: white;
   }
-}
 
-.dark {
-  path,
-  circle {
-    fill: #1d1d1d;
+  .muted {
+    path,
+    circle {
+      fill: #b9bbbc;
+    }
   }
-}
 
-.gray-dark {
-  path,
-  circle {
-    fill: var(--gray-900);
+  .dark {
+    path,
+    circle {
+      fill: #1d1d1d;
+    }
   }
-}
 
-.warning {
-  path,
-  circle {
-    fill: var(--warning);
+  .gray-dark {
+    path,
+    circle {
+      fill: var(--gray-900);
+    }
   }
-}
 
-.success {
-  path,
-  circle {
-    fill: var(--success);
+  .warning {
+    path,
+    circle {
+      fill: var(--warning);
+    }
   }
-}
 
-.primary {
-  path,
-  circle {
-    fill: var(--primary);
+  .success {
+    path,
+    circle {
+      fill: var(--success);
+    }
+  }
+
+  .primary {
+    path,
+    circle {
+      fill: #1560f6;
+    }
   }
 }
 </style>
