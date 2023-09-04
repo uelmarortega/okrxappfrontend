@@ -22,7 +22,6 @@ import { onBeforeMount } from 'vue'
 import { useRoute } from 'vue-router'
 
 // common components
-import HuddleIcon from '@/components/icons/sidebar/huddle.vue'
 
 onBeforeMount(() => {
   const route = useRoute()
