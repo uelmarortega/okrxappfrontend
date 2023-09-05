@@ -2,7 +2,7 @@
   <RouterLink
     v-slot="{ href, isActive, navigate }"
     :to="{ name: 'win-wins' }"
-    class="flex w-full px-3 text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out"
+    class="flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out"
   >
     <div
       @mouseover="hovered = true"
