@@ -1,5 +1,6 @@
 import getSimpleProperties from '@/lib/GetSimpleProperties'
 import axios from 'axios'
+import type { Channel } from 'laravel-echo'
 import { ref } from 'vue'
 
 export default function useCrud(options: {
@@ -9,6 +10,7 @@ export default function useCrud(options: {
 }) {
   const entries = ref([])
   const subscription_channels = ref([])
+  const fetch_histories = ref([])
 
   const insert = (entry: { [x: string]: any }) => {
     let found_match = false
@@ -64,10 +66,10 @@ export default function useCrud(options: {
     )
   }
 
-  const find = (id: string, params?: any, abort_controller?: AbortController) => {
+  const find = (id: number|string, params?: any, abort_controller?: AbortController) => {
     return new Promise((resolve, reject) => {
       axios
-        .get(import.meta.env.VITE_BACKEND_URL + `/${options.resource.path}/` + id, {
+        .get(import.meta.env.VITE_BACKEND_URL + `/api/${options.resource.path}/` + id, {
           params,
           signal: abort_controller?.signal
         })
@@ -81,10 +83,38 @@ export default function useCrud(options: {
     })
   }
 
-  const get = ({ params, abort_controller } = {}) => {
+  const get = ({
+    params,
+    abort_controller,
+    use_fetch_history
+  }: { params?: any, abort_controller?: AbortController, use_fetch_history?: Boolean } = {}): Promise<{
+    data: {
+      [x: string]
+    }
+    meta: {
+      [x: string]
+    }
+  }> => {
     return new Promise((resolve, reject) => {
+      /**
+       * If use_fetch_history is true, we will only fetch the data if the params doesn't exist in the fetch_histories
+       * Match the params and it's attributes to avoid duplicate fetches
+       */
+      if (use_fetch_history) {
+        const match = fetch_histories.value.find((i: any) => {
+          let found_match = JSON.stringify(i) == JSON.stringify(params)
+
+          return found_match
+        })
+
+        if (match) {
+          resolve()
+          return
+        }
+      }
+
       axios
-        .get(import.meta.env.VITE_BACKEND_URL + `/${options.resource.path}/`, {
+        .get(import.meta.env.VITE_BACKEND_URL + `/api/${options.resource.path}/`, {
           params,
           signal: abort_controller ? abort_controller.signal : null
         })
@@ -92,6 +122,10 @@ export default function useCrud(options: {
           merge(data.data)
 
           resolve(data)
+
+          if (use_fetch_history) {
+            fetch_histories.value.push(params)
+          }
         })
         .catch((error) => {
           reject(error)
@@ -101,11 +135,11 @@ export default function useCrud(options: {
 
   const post = (
     form: { post: (arg0: string, arg1: { signal: any }) => Promise<{ data: { data: any } }> },
-    abort_controller = null
+    abort_controller: any = null
   ) => {
     return new Promise((resolve, reject) => {
       form
-        .post(import.meta.env.VITE_BACKEND_URL + `/${options.resource.path}/`, {
+        .post(import.meta.env.VITE_BACKEND_URL + `/api/${options.resource.path}/`, {
           signal: abort_controller ? abort_controller.signal : null
         })
         .then(({ data: { data } }) => {
@@ -122,11 +156,18 @@ export default function useCrud(options: {
   const patch = (
     id: string,
     form: { patch: (arg0: string, arg1: { signal: any }) => Promise<{ data: { data: any } }> },
-    abort_controller = null
+    abort_controller = null,
+    immediate: boolean = false
   ) => {
     return new Promise((resolve, reject) => {
+      if (immediate) {
+        const object = { ...form.data() }
+        object[options.resource.identifier] = id
+        insert(object)
+      }
+
       form
-        .patch(import.meta.env.VITE_BACKEND_URL + `/${options.resource.path}/` + id, {
+        .patch(import.meta.env.VITE_BACKEND_URL + `/api/${options.resource.path}/` + id, {
           signal: abort_controller ? abort_controller.signal : null
         })
         .then(({ data: { data } }) => {
@@ -139,13 +180,13 @@ export default function useCrud(options: {
     })
   }
 
-  const destroy = (id: string, params: any, abort_controller = null) => {
+  const destroy = (id: string, params?: any, abort_controller = null) => {
     return new Promise((resolve, reject) => {
       const object = {}
       object[options.resource.identifier] = id
 
       axios
-        .delete(import.meta.env.VITE_BACKEND_URL + `/${options.resource.path}/` + id, {
+        .delete(import.meta.env.VITE_BACKEND_URL + `/api/${options.resource.path}/` + id, {
           params,
           signal: abort_controller ? abort_controller.signal : null
         })
@@ -160,14 +201,14 @@ export default function useCrud(options: {
     })
   }
 
-  const listen = (id: any) => {
+  const listen = (id: Number|String): Promise<{ private_channel: Channel, existing?: Boolean }> => {
     return new Promise((resolve, reject) => {
       try {
-        let channel = subscription_channels.value.find((i: { id: any }) => i.id == id)
+        let channel = subscription_channels.value.find((i: { id: any }) => !isNaN(parseInt(id) ? i.id == id : i.name == id))
         if (!channel) {
-          const channel_name = `${options.resource.path}.${id}`
+          const _channel_name = !isNaN(parseInt(id)) ? `${options.resource.path}.${id}` : id
 
-          const private_channel = Echo.private(channel_name)
+          const private_channel = window.Echo.private(_channel_name)
             .listen('.updated', (e: { model: any }) => {
               insert(e.model)
             })
@@ -176,8 +217,13 @@ export default function useCrud(options: {
             })
 
           channel = {
-            id,
             private_channel
+          }
+
+          if (!isNaN(parseInt(id))) {
+            channel.id = id
+          } else {
+            channel.name = id
           }
 
           subscription_channels.value.push(channel)
@@ -186,7 +232,10 @@ export default function useCrud(options: {
             resolve(channel)
           })
         } else {
-          resolve(channel)
+          resolve({
+            ...channel,
+            existing: true
+          })
         }
       } catch (error) {
         reject(error)
@@ -197,6 +246,7 @@ export default function useCrud(options: {
   return {
     entries,
     subscription_channels,
+    fetch_histories,
 
     // mutations
     insert,

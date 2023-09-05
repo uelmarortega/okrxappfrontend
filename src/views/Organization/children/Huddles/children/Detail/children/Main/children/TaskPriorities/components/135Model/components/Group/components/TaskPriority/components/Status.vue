@@ -1,0 +1,49 @@
+<template>
+  <dropdown text="Bottom">
+    <template #trigger>
+      <Button size="xs" class="!py-1 task-placeholder" :class="taskPriority.status">
+        <span class="mr-2">
+          {{ taskPriority.status }}
+        </span>
+        <Fa :icon="['fal', 'chevron-down']"/>
+      </Button>
+    </template>
+    <list-group>
+      <list-group-item :disabled="status == taskPriority.status" @click="updateStatus(status)" v-for="status in useTaskStatuses().statuses" :key="status">
+        {{ status }}
+      </list-group-item>
+  </list-group>
+</dropdown></template>
+<script setup lang="ts">
+// npm dependencies
+import { Button } from 'flowbite-vue'
+import { Dropdown, ListGroup, ListGroupItem } from 'flowbite-vue'
+
+// store
+import { taskPriorityStore } from '@/stores/task/task_priority';
+
+// composables
+import useTaskStatuses from '@/composables/utils/useTaskStatuses';
+import { ref } from 'vue';
+import Form from '@/lib/Form';
+
+const props = defineProps({
+  taskPriority: {
+    type: Object,
+    required: true
+  },
+})
+
+// state
+const form:any = ref(new Form({
+  status: props.taskPriority.status
+}))
+
+function updateStatus(status: any) {
+  form.value.status = status
+  taskPriorityStore().patch(props.taskPriority.task_priority_id, form.value, null, true)
+    .then(() => {
+      form.value.reset()
+    })
+}
+</script>

@@ -1,4 +1,5 @@
 import { authStore } from '@/stores/auth'
+import { notificationStore } from '@/stores/notification'
 
 export default async (to, from, next) => {
   const auth_store = authStore()
@@ -12,7 +13,7 @@ export default async (to, from, next) => {
     }
 
     if (auth_store.check) {
-      // notificationStore().listen()
+      notificationStore().listen()
     }
   }
 

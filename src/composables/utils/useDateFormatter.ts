@@ -7,10 +7,9 @@ import { format, formatDistance, parseISO } from "date-fns"
  * @returns {object}
  */
 export const useDateFormatter = () => {
-
-  const formatDate = (date: any) => {
+  const formatDate = (date: any, format_str = 'dd MMMM yyyy') => {
     try {
-      return format(parseISO(date), 'dd MMMM yy')
+      return format(parseISO(date), format_str)
     } catch (err) {
       console.error(err)
     }

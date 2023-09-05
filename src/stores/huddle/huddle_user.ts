@@ -5,12 +5,12 @@ import { ref } from 'vue'
 
 export const huddleUserStore = defineStore('huddle_user', () => {
   // state
-  const current_user_id = ref(null)
+  const current_user_id: any = ref(null)
 
   const crud = useCrud({
     resource: {
       identifier: 'huddle_user_id',
-      path: 'api/huddle_users'
+      path: 'huddle_users'
     },
     seedRelatedModels: (huddle_user) => {
       if (huddle_user.user) {

@@ -5,7 +5,7 @@ export const okrxStore = defineStore('okrx', () => {
   const crud = useCrud({
     resource: {
       identifier: 'okrx_id',
-      path: 'api/okrxs'
+      path: 'okrxs'
     },
     seedRelatedModels: null
   })

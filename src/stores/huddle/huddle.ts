@@ -6,7 +6,7 @@ export const huddleStore = defineStore('huddle', () => {
   const crud = useCrud({
     resource: {
       identifier: 'huddle_id',
-      path: 'api/huddles'
+      path: 'huddles'
     },
     seedRelatedModels: (huddle) => {
       if (huddle.huddle_users) {

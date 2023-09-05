@@ -19,7 +19,7 @@ export const authStore = defineStore({
     roles: []
   }),
   getters: {
-    user: (state) =>
+    user: (state): any =>
       userStore().entries.find((i: { [x: string]: any }) => i.user_id == state.user_id),
     check() {
       return this.user

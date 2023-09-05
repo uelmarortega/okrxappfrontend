@@ -1,8 +1,7 @@
 <template>
   <div
-    :id="id"
+    ref="targetEl"
     role="tooltip"
-    :data-tooltip-placement="placement"
     class="absolute z-10 px-3 invisible inline-block p text-sm font-medium transition-opacity duration-300 rounded-lg shadow-sm opacity-0 tooltip"
     :class="padding + theming"
   >
@@ -11,16 +10,18 @@
   </div>
 </template>
 
-<script setup>
-import { computed } from 'vue'
-import { onMounted } from 'vue'
-import { initTooltips } from 'flowbite'
+<script setup lang="ts">
+import { Tooltip } from "flowbite";
+import { computed, onMounted, ref } from "vue";
 
 const props = defineProps({
-  id: String,
+  triggerElId: {
+    type: String,
+    required: true
+  },
   theme: {
     type: String,
-    default: 'light'
+    default: 'dark'
   },
   placement: {
     type: String,
@@ -32,6 +33,10 @@ const props = defineProps({
   }
 })
 
+// set the tooltip content element
+const targetEl = ref(null);
+
+// computed
 const padding = computed(() => {
   if (props.size === 'sm') {
     return 'py-1'
@@ -40,6 +45,8 @@ const padding = computed(() => {
   } else if (props.size === 'lg') {
     return 'py-4'
   }
+
+  return 'p-3'
 })
 
 const theming = computed(() => {
@@ -50,7 +57,44 @@ const theming = computed(() => {
   }
 })
 
+// options with default values
+const options: any = {
+  placement: props.placement,
+  triggerType: 'hover',
+  onHide: () => {
+      console.log('tooltip is shown');
+  },
+  onShow: () => {
+      console.log('tooltip is hidden');
+  },
+  onToggle: () => {
+      console.log('tooltip is toggled');
+  }
+};
+
+/*
+* targetEl: required
+* triggerEl: required
+* options: optional
+*/
+const tooltip: any = ref(null);
+
+function show() {
+  tooltip.value.show();
+}
+
+function hide() {
+  tooltip.value.hide()
+}
+
 onMounted(() => {
-  initTooltips()
+  // initTooltips()
+  tooltip.value = new Tooltip(targetEl.value, document.getElementById(props.triggerElId), options)
+})
+
+
+defineExpose({
+  show,
+  hide
 })
 </script>
