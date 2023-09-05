@@ -1,7 +1,13 @@
 <template>
   <IconSvg>
-    <svg xmlns="http://www.w3.org/2000/svg" width="17" height="13.548" viewBox="0 0 17 13.548">
-      <g id="Group_2580" data-name="Group 2580" transform="translate(0.5 0.636)">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="17"
+      height="13.548"
+      viewBox="0 0 17 13.548"
+      :class="class"
+    >
+      <g id="icon-one_on_one" data-name="Group 2580" transform="translate(0.5 0.636)">
         <path
           id="Icon_material-plus-one"
           data-name="Icon material-plus-one"
@@ -20,7 +26,7 @@
           stroke="#4c5068"
           stroke-width="1"
         />
-        <circle
+        <circl
           id="Ellipse_626"
           data-name="Ellipse 626"
           cx="1.687"
@@ -45,4 +51,11 @@
 
 <script setup>
 import IconSvg from '@/components/atomic-design/atoms/IconSvg.vue'
+
+defineProps({
+  class: {
+    type: String,
+    default: ''
+  }
+})
 </script>

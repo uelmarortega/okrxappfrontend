@@ -50,7 +50,7 @@
           width="8"
           height="8"
           transform="translate(4.497 7.506)"
-          fill="#fff"
+          :fill="isActive ? (isMinimized ? '#1560F6' : '#fff') : '#fff'"
         />
       </g>
     </svg>
@@ -64,6 +64,8 @@ defineProps({
   class: {
     type: String,
     default: ''
-  }
+  },
+  isMinimized: Boolean,
+  isActive: Boolean
 })
 </script>

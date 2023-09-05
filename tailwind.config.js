@@ -11,6 +11,7 @@ module.exports = {
       colors: {
         primary: "#1560F6",
         secondary: "#082F9C",
+        light: "#f3f4f7",
         info: "#2D8FFF",
         success: "#34D188",
         warning: "#FFA953",

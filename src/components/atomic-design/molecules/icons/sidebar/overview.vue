@@ -1,6 +1,6 @@
 <template>
   <IconSvg>
-    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" :class="class">
       <path
         id="icon-overview"
         d="M4.5,13.389h7.111V4.5H4.5Zm0,7.111h7.111V15.167H4.5Zm8.889,0H20.5V11.611H13.389Zm0-16V9.833H20.5V4.5Z"
@@ -13,4 +13,11 @@
 
 <script setup>
 import IconSvg from '@/components/atomic-design/atoms/IconSvg.vue'
+
+defineProps({
+  class: {
+    type: String,
+    default: ''
+  }
+})
 </script>

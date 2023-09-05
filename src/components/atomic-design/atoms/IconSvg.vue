@@ -1,14 +1,15 @@
 <template>
   <div class="icon-svg">
-      <slot></slot>
+    <slot></slot>
   </div>
 </template>
 
 <style lang="scss" scoped>
 .icon-svg :deep() {
+  //default
   path,
   circle {
-    fill: white;
+    fill: #2f385b;
   }
 
   .muted {
@@ -25,24 +26,31 @@
     }
   }
 
-  .gray-dark {
+  .white {
     path,
     circle {
-      fill: var(--gray-900);
+      fill: #ffffff;
+    }
+  }
+
+  .white .gray-dark {
+    path,
+    circle {
+      fill: #0b153e;
     }
   }
 
   .warning {
     path,
     circle {
-      fill: var(--warning);
+      fill: #ffa953;
     }
   }
 
   .success {
     path,
     circle {
-      fill: var(--success);
+      fill: #34d188;
     }
   }
 
@@ -50,6 +58,27 @@
     path,
     circle {
       fill: #1560f6;
+    }
+  }
+
+  //special case
+  .primary {
+    #icon-reports,
+    #icon-one_on_one {
+      path,
+      circle {
+        stroke: #1560f6;
+      }
+    }
+  }
+
+  .white {
+    #icon-reports,
+    #icon-one_on_one {
+      path,
+      circle {
+        stroke: #ffffff;
+      }
     }
   }
 }

@@ -5,6 +5,7 @@
       width="16.797"
       height="16.797"
       viewBox="0 0 16.797 16.797"
+      :class="class"
     >
       <path
         id="Icon_ionic-md-calendar"
@@ -18,4 +19,11 @@
 
 <script setup>
 import IconSvg from '@/components/atomic-design/atoms/IconSvg.vue'
+
+defineProps({
+  class: {
+    type: String,
+    default: ''
+  }
+})
 </script>

@@ -26,6 +26,11 @@ export default [
         component: () => import('@/views/Organization/children/Dashboard/index.vue')
       },
       {
+        path: 'calendar',
+        name: 'calendar',
+        component: () => import('@/views/Organization/children/Calendar/index.vue'),
+      },
+      {
         path: 'huddles',
         name: 'huddles',
         component: () => import('@/views/Organization/children/Huddles/index.vue'),
@@ -58,7 +63,78 @@ export default [
             ],
           },
         ]
-      }
+      },
+      {
+        path: 'one-on-ones',
+        name: 'one-on-ones',
+        meta: { label: '1:1 Meetings' },
+        component: () => import('@/views/Organization/children/OneOnOnes/index.vue'),
+        redirect: { name: 'one_on_ones.list'},
+        children: [
+          {
+            path: 'list',
+            name: 'one_on_ones.list',
+            component: () => import('@/views/Organization/children/OneOnOnes/children/List/index.vue'),
+          },
+        ]
+      },
+      {
+        path: 'win-wins',
+        name: 'win-wins',
+        meta: { label: 'WIN:WIN Agreements' },
+        component: () => import('@/views/Organization/children/WinWins/index.vue'),
+        redirect: { name: 'win-wins.list'},
+        children: [
+          {
+            path: 'list',
+            name: 'win-wins.list',
+            component: () => import('@/views/Organization/children/WinWins/children/List/index.vue'),
+          },
+        ]
+      },
+      {
+        path: 'retrospectives',
+        name: 'retrospectives',
+        meta: { label: 'Retrospectives' },
+        component: () => import('@/views/Organization/children/Retrospectives/index.vue'),
+        redirect: { name: 'retrospectives.list'},
+        children: [
+          {
+            path: 'list',
+            name: 'retrospectives.list',
+            component: () => import('@/views/Organization/children/Retrospectives/children/List/index.vue'),
+          },
+        ]
+      },
+      {
+        path: 'goal-canvas',
+        name: 'goal-canvas',
+        component: () => import('@/views/Organization/children/GoalCanvas/index.vue'),
+      },
+      {
+        path: 'team-members',
+        name: 'team-members',
+        meta: { label: 'Team Members' },
+        component: () => import('@/views/Organization/children/TeamMembers/index.vue'),
+        redirect: { name: 'team-members.list'},
+        children: [
+          {
+            path: 'list',
+            name: 'team-members.list',
+            component: () => import('@/views/Organization/children/TeamMembers/children/List/index.vue'),
+          },
+        ]
+      },
+      {
+        path: 'reports',
+        name: 'reports',
+        component: () => import('@/views/Organization/children/Reports/index.vue'),
+      },
+      {
+        path: 'settings',
+        name: 'settings',
+        component: () => import('@/views/Organization/children/Settings/index.vue'),
+      },
     ]
   },
   {
