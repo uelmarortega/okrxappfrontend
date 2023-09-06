@@ -61,7 +61,8 @@ import {
   faChartLine,
   faMessageExclamation,
   faPhoneHangup,
-  faClose
+  faClose,
+  faCalendar,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -92,7 +93,13 @@ import {
   faAlignCenter as faAlignCenterSolid,
   faAlignRight as faAlignRightSolid,
   faEllipsisVertical as faEllipsisVerticalSolid,
-  faGrid as faGridSolid
+  faGrid as faGridSolid,
+  faAngleRight as faAngleRightSolid,
+  faAngleLeft as faAngleLeftSolid,
+  faGripDotsVertical as faGripDotsVerticalSolid,
+  faPlus as faPlusSolid,
+  faSearch as faSearchSolid,
+  faEllipsisH as faEllipsisHSolid,
 } from '@fortawesome/pro-solid-svg-icons'
 
 library.add(
@@ -132,6 +139,7 @@ library.add(
   faPaperPlaneTopSolid,
   faPauseSolid,
   faSearch,
+  faSearchSolid,
   faShareFromSquare,
   faShareNodes,
   faShieldKeyhole,
@@ -184,7 +192,13 @@ library.add(
   faPhoneHangup,
   faEllipsisVerticalSolid,
   faClose,
-  faGridSolid
+  faGridSolid,
+  faAngleRightSolid,
+  faAngleLeftSolid,
+  faGripDotsVerticalSolid,
+  faPlusSolid,
+  faEllipsisHSolid,
+  faCalendar,
 )
 
 export default {

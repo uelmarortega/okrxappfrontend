@@ -5,7 +5,7 @@ export const organizationStore = defineStore('organization', () => {
   const crud = useCrud({
     resource: {
       identifier: 'organization_id',
-      path: '/api/organizations'
+      path: 'organizations'
     },
     seedRelatedModels: null
   })

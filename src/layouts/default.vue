@@ -1,21 +1,28 @@
 <template>
   <div class="h-screen flex flex-col">
     <Header />
-    <div class="relative main-content grow">
-      <Sidebar class="sidebar" />
-      <div class="main-view">
-        <RouterView />
-      </div>
+
+    <div class="grow relative">
+      <CustomMultipane>
+        <template v-slot:sidebar="{ isMinimized }">
+          <Sidebar class="sidebar" :isMinimized="isMinimized" />
+        </template>
+        <router-view class="h-full"/>
+      </CustomMultipane>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
+// components
 import Header from '@/components/LayoutComponents/Header/index.vue'
 import Sidebar from '@/components/LayoutComponents/Sidebar/index.vue'
+import CustomMultipane from '@/components/LayoutComponents/CustomMultipane.vue'
+
 </script>
 <style scoped lang="scss">
 .main-content {
+
   .sidebar,
   .main-view {
     position: absolute;

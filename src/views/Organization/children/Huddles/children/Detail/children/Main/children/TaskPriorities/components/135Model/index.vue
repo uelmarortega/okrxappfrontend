@@ -1,0 +1,137 @@
+<template>
+  <div v-if="currentDate">
+    <div class="flex mb-3 p-3">
+      <div class="font-medium">
+        Previous Day
+      </div>
+      <div class="ml-auto font-medium">
+        {{ useDateFormatter().formatDate(currentDate) }}
+      </div>
+    </div>
+    <div v-if="!isLoading">
+      <Group class="mb-3 border-b" :readOnly="isDatePassed" :limit="1" :huddleUser="huddleUser" :currentDate="currentDate"
+        priority="1-big" label="1 Big Thing" />
+      <Group class="mb-3 border-b" :readOnly="isDatePassed" :limit="3" :huddleUser="huddleUser" :currentDate="currentDate"
+        priority="3-medium" label="3 Medium Things" />
+      <Group :readOnly="isDatePassed" :limit="5" :huddleUser="huddleUser" :currentDate="currentDate" priority="5-small"
+        label="5 Small Things" />
+    </div>
+    <div v-else class="animate-pulse space-y-6">
+      <div class="mb-3 border-b p-3">
+        <div class="space-y-3">
+          <div class="h-5 bg-slate-200 rounded"></div>
+        </div>
+      </div>
+      <div class="mb-3 border-b p-3">
+        <div class="space-y-3">
+          <div class="h-5 bg-slate-200 rounded"></div>
+        </div>
+      </div>
+      <div class="p-3">
+        <div class="space-y-3">
+          <div class="h-5 bg-slate-200 rounded"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+<script setup lang="ts">
+// npm dependencies
+import { computed, onMounted, ref, watch } from 'vue';
+import { parseISO, startOfDay } from 'date-fns';
+
+// relative components
+import Group from './components/Group/index.vue';
+import { taskPriorityStore } from '@/stores/task/task_priority';
+import { huddleUserStore } from '@/stores/huddle/huddle_user';
+import { useDateFormatter } from '@/composables/utils/useDateFormatter';
+import { taskStore } from '@/stores/task/task';
+
+const props = defineProps({
+  huddleUser: {
+    type: Object,
+    required: true
+  },
+  date: {
+    type: String,
+    default: null
+  },
+  isPrevious: {
+    type: Boolean,
+    default: false
+  }
+})
+
+// state
+const currentDate = ref<string>('')
+const isLoading = ref(false)
+const abortController: any = ref(null)
+
+// computed
+const isDatePassed = computed(() => {
+  const date = parseISO(currentDate.value)
+
+  return date.getTime() < startOfDay(new Date()).getTime()
+})
+
+// functions
+function getCurrentOrEarlierPriorityDate() {
+  if (!isDatePassed.value) return props.date
+
+  const task_priorities = taskPriorityStore().entries.filter((i: any) => i.user_id === huddleUserStore().current_user_id).sort((a: any, b: any) => b.priority_date.localeCompare(a.priority_date))
+  return task_priorities.find((i: any) => i.priority_date <= currentDate.value)?.priority_date
+}
+
+function fetch() {
+  if (abortController.value) {
+    abortController.value.abort();
+  }
+  abortController.value = new AbortController();
+
+  isLoading.value = true
+  const params: any = {
+    user_id: huddleUserStore().current_user_id,
+    not_paginated: true,
+    eager_loads: ['task'],
+    huddle_id: props.huddleUser.huddle_id
+  }
+
+  if (isDatePassed.value) {
+    params.or_earlier_priority_date = currentDate.value
+  } else {
+    params.priority_date = currentDate.value
+  }
+
+  taskPriorityStore().get({
+    params,
+    use_fetch_history: true,
+    abort_controller: abortController.value
+  })
+    .then(() => {
+      if (props.isPrevious) {
+        const date = getCurrentOrEarlierPriorityDate()
+        if (date) {
+          currentDate.value = date
+        }
+      }
+      isLoading.value = false
+    })
+    .catch(() => {
+      isLoading.value = false
+    })
+}
+
+onMounted(async() => {
+  currentDate.value = props.date
+
+  await taskPriorityStore().listen(props.huddleUser.huddle_id)
+  await taskStore().listen(props.huddleUser.organization_id)
+  fetch()
+})
+
+watch(() => [props.date, props.huddleUser], () => {
+  currentDate.value = props.date
+  fetch()
+})
+
+</script>

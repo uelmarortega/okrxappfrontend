@@ -1,0 +1,84 @@
+<template>
+  <Modal ref="createJobModal">
+    <div class="w-[500px] bg-white rounded">
+      <div class="flex items-center border-b px-6 py-4">
+        <p class="font-semibold text-gray-900">Pick a date</p>
+        <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
+      </div>
+      <div class="flex flex-col gap-y-4 px-6 py-4">
+        <form @keydown="form.onKeydown($event)" @submit.prevent="submit">
+          <datepicker calendar-class="!shadow-none !w-full" v-model="currentDate" :inline="true" name="uniquename">
+          </datepicker>
+
+          <div class="flex items-center justify-between">
+            <button type="button" @click="hide" :disabled="form.busy"
+              class="text-danger px-3 py-1.5 text-base rounded hover:bg-danger/[.15]">Discard</button>
+            <button @click="setDate" :disabled="form.busy" class="text-white bg-success px-3 py-1.5 text-base rounded">
+              <spinner v-if="form.busy" class="inline-block mr-1" />
+              Submit
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </Modal>
+</template>
+<script setup lang="ts">
+// npm dependencies
+import { ref } from 'vue';
+import Datepicker from 'vuejs3-datepicker';
+import { format, parseISO } from 'date-fns';
+import { Spinner } from 'flowbite-vue'
+
+// lib
+import Form from '@/lib/Form';
+
+// common components
+import Modal from '@/components/atomic-design/molecules/Modal.vue';
+import { taskPriorityStore } from '@/stores/task/task_priority';
+
+const props = defineProps({
+  taskPriority: {
+    type: Object,
+    required: true
+  },
+})
+
+const createJobModal = ref(null)
+const form = ref(new Form({
+  priority_date: null
+}))
+const currentDate = ref(new Date)
+
+const show = () => {
+  if (createJobModal.value) {
+    createJobModal.value.show()
+    setTimeout(() => {
+      currentDate.value = parseISO(props.taskPriority.priority_date)
+    }, 100)
+  }
+}
+
+function hide() {
+  if (createJobModal.value) {
+    createJobModal.value.hide()
+  }
+}
+
+function setDate() {
+  form.value.priority_date = props.taskPriority.priority_date
+}
+
+function submit() {
+  form.value.priority_date = format(currentDate.value, 'yyyy-MM-dd')
+  taskPriorityStore().moveToSpecificDate(props.taskPriority.task_priority_id, form.value)
+    .then(() => {
+      hide()
+    })
+}
+
+defineExpose({
+  show,
+  hide
+})
+</script>

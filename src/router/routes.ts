@@ -28,7 +28,36 @@ export default [
       {
         path: 'huddles',
         name: 'huddles',
-        component: () => import('@/views/Organization/children/Huddles/index.vue')
+        component: () => import('@/views/Organization/children/Huddles/index.vue'),
+        redirect: { name: "huddles.list" },
+        children: [
+          {
+            path: 'list',
+            name: 'huddles.list',
+            component: () => import('@/views/Organization/children/Huddles/children/List/index.vue')
+          },
+          {
+            path: ':huddle_id',
+            name: 'huddle',
+            component: () => import('@/views/Organization/children/Huddles/children/Detail/index.vue'),
+            redirect: { name: "huddle.main" },
+            children: [
+              {
+                path: 'main',
+                name: 'huddle.main',
+                component: () => import('@/views/Organization/children/Huddles/children/Detail/children/Main/index.vue'),
+                redirect: { name: "huddle.main.task_priorities" },
+                children: [
+                  {
+                    path: 'task_priorities',
+                    name: 'huddle.main.task_priorities',
+                    component: () => import('@/views/Organization/children/Huddles/children/Detail/children/Main/children/TaskPriorities/index.vue')
+                  },
+                ],
+              },
+            ],
+          },
+        ]
       }
     ]
   },

@@ -1,0 +1,110 @@
+// npm dependencies
+import { format, parseISO } from 'date-fns'
+import { defineStore } from 'pinia'
+import { ref } from 'vue'
+import axios from 'axios'
+
+// composables
+import useCrud from '@/composables/pinia/useCrud'
+
+// store
+import { taskStore } from './task'
+
+export const taskPriorityStore = defineStore('task_priority', () => {
+  const current_date = ref(format(new Date(), 'yyyy-MM-dd'))
+
+  const crud = useCrud({
+    resource: {
+      identifier: 'task_priority_id',
+      path: 'task_priorities'
+    },
+    seedRelatedModels: (task_priority) => {
+      if (task_priority.task) {
+        taskStore().insert(task_priority.task)
+      }
+    }
+  })
+
+  const destroy = (id: string, params?: any, abort_controller: any = null) => {
+    const task_id = crud.entries.value.find(
+      (task_priority: any) => task_priority.task_priority_id == id
+    )?.task_id
+
+    return new Promise((resolve, reject) => {
+      crud
+        .delete(id, params, abort_controller)
+        .then(() => {
+          /**
+           * Get All related task priorities and mark the first earlier task priority as has_catch_up=false
+           */
+          const related_task_priorities = crud.entries.value
+            .filter((task_priority: any) => task_priority.task_id == task_id)
+            .sort(
+              (a: any, b: any) =>
+                parseISO(b.priority_date).getTime() - parseISO(a.priority_date).getTime()
+            )
+          const first_earlier_task_priority: any = related_task_priorities[0]
+
+          if (first_earlier_task_priority) {
+            crud.insert({
+              task_priority_id: first_earlier_task_priority.task_priority_id,
+              has_catch_up: false
+            })
+          }
+
+          resolve(true)
+        })
+        .catch(reject)
+    })
+  }
+
+  /**
+   * Listen to Broadcast Channel
+   */
+  const listen = (huddle_id: Number) => {
+    crud.listen(`huddles.${huddle_id}.task_priorities`).then((channel) => {
+      if (!channel.existing) {
+        channel.private_channel
+          .listen('.taskPriority.created', (e: { model: any }) => {
+            crud.insert(e.model)
+          })
+          .listen('.taskPriority.updated', (e: { model: any }) => {
+            crud.insert(e.model)
+          })
+          .listen('.taskPriority.deleted', (e: { model: any }) => {
+            crud.remove(e.model)
+          })
+      }
+    })
+  }
+
+  /**
+   * Move task priority to specific date
+   */
+  function moveToSpecificDate(id: string, form: any, abort_controller: any = null) {
+    return new Promise((resolve, reject) => {
+      form
+        .patch(
+          import.meta.env.VITE_BACKEND_URL + `/api/task_priorities/${id}/move_to_specific_date`,
+          {
+            signal: abort_controller ? abort_controller.signal : null
+          }
+        )
+        .then(({ data: { data } }: any) => {
+          resolve(data)
+          crud.merge(data)
+        })
+        .catch((error: any) => {
+          reject(error)
+        })
+    })
+  }
+
+  return {
+    ...crud,
+    current_date,
+    listen,
+    delete: destroy,
+    moveToSpecificDate
+  }
+})

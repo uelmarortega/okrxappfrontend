@@ -1,5 +1,5 @@
 <template>
-  <div class="organization_selection bg-gray-50 flex flex-col h-full place-items-center">
+  <PerfectScrollbar class="organization_selection bg-gray-50 flex flex-col h-full place-items-center">
     <div class="self-start text-center w-full flex justify-center place-items-center grow">
       <img src="@/assets/logo/okrx-logo.svg" />
     </div>
@@ -23,9 +23,12 @@
         </div>
       </div>
     </div>
-  </div>
+  </PerfectScrollbar>
 </template>
 <script>
+// npm dependencies
+import { PerfectScrollbar } from "vue3-perfect-scrollbar";
+
 export default {
   layout: 'basic',
   middleware: 'auth'

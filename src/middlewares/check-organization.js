@@ -10,6 +10,7 @@ export default async (to, from, next) => {
     if (organization) {
       if (auth_store.current_organization_uuid != to.params.uuid) {
         auth_store.setCurrentOrganizationUuid(to.params.uuid)
+        await auth_store.getUserRoles()
       }
       next()
     } else {

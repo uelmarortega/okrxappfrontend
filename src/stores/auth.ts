@@ -15,10 +15,11 @@ export const authStore = defineStore({
     current_organization_uuid: '',
     authentications: window.localStorage.getItem('authentications')
       ? JSON.parse(window.localStorage.getItem('authentications') || '[]')
-      : []
+      : [],
+    roles: []
   }),
   getters: {
-    user: (state) =>
+    user: (state): any =>
       userStore().entries.find((i: { [x: string]: any }) => i.user_id == state.user_id),
     check() {
       return this.user
@@ -194,6 +195,18 @@ export const authStore = defineStore({
             this.revokeToken()
             resolve(true)
           })
+      })
+    },
+
+    /**
+     * Get User Roles
+     */
+    getUserRoles() {
+      return new Promise((resolve) => {
+        axios.get(import.meta.env.VITE_BACKEND_URL + '/api/user_roles').then(({ data }) => {
+          this.roles = data.data
+          resolve(data)
+        })
       })
     }
   }

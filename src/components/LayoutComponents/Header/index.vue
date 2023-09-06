@@ -1,6 +1,6 @@
 <template>
   <div class="border-b h-13 position-relatize z-10 p-2 flex">
-    <AppLaucher class="mr-2" />
+    <AppLauncher class="mr-2" />
     <img src="@/assets/logo/okrx-logo.svg" class="mr-8 w-[130px]" />
 
     <div class="ml-auto">
@@ -11,5 +11,5 @@
 <script setup lang="ts">
 // relative components
 import UserDropdown from './components/UserDropdown.vue'
-import AppLaucher from './components/AppLauncher'
+import AppLauncher from './components/AppLauncher'
 </script>
