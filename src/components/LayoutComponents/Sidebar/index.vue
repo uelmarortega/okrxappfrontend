@@ -214,7 +214,9 @@ import ReportsIcon from '@/components/atomic-design/molecules/icons/sidebar/repo
 import SettingsIcon from '@/components/atomic-design/molecules/icons/sidebar/settings.vue'
 
 import OrgThumbnail from '@/components/atomic-design/molecules/OrgThumbnail.vue'
-import WinWinLink from '@/components/LayoutComponents/Sidebar/components/WinWinLink.vue'
+
+// relative components
+import WinWinLink from './components/WinWinLink.vue'
 
 // stores
 import { authStore } from '@/stores/auth'
