@@ -1,38 +1,305 @@
 <template>
-  <div class="border-r page-links">
-    <RouterLink
-      :to="{ name: 'dashboard' }"
-      class="block w-full px-4 py-2 text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out"
-    >
-      Dashboard
-    </RouterLink>
-    <RouterLink
-      v-permission="'Huddles.view-all|Huddles.view-own'"
-      :to="{ name: 'huddles' }"
-      class="block w-full px-4 py-2 text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out"
-    >
-      <HuddleIcon class="primary" />
-      Huddles
-    </RouterLink>
+  <div class="border-r page-links" :class="{ mimized: isMinimized }">
+    <div class="organization-brand p-[10px] flex items-center p-2 border-b">
+      <div class="mr-2">
+        <org-thumbnail opacity :imgSrc="currentOrganization.brand" />
+      </div>
+      <div class="font-medium mb-0 text-black truncate organization-name">
+        {{ currentOrganization.name }}
+      </div>
+    </div>
+
+    <div class="p-2">
+      <RouterLink
+        v-slot="{ href, isActive, navigate }"
+        :to="{ name: 'dashboard' }"
+        class="flex mt-1 w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out"
+      >
+        <a
+          :href="href"
+          @click="navigate"
+          :class="{ 'router-link-active': isActive }"
+          class="sidebar-link flex items-center rounded mb-[5px]"
+        >
+          <div class="p-[10px] w-43 image rounded">
+            <DashboardIcon :class="isActive ? (isMinimized ? 'white' : 'primary') : 'gray-dark'" />
+          </div>
+          <div class="p-[10px] pl-[15px] link-label">Dashboard</div>
+        </a>
+      </RouterLink>
+
+      <RouterLink
+        v-slot="{ href, isActive, navigate }"
+        :to="{ name: 'calendar' }"
+        class="flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out"
+      >
+        <a
+          :href="href"
+          @click="navigate"
+          :class="{ 'router-link-active': isActive }"
+          class="sidebar-link flex items-center rounded mb-[5px]"
+        >
+          <div class="p-[10px] w-43 image rounded">
+            <CalendarIcon :class="isActive ? (isMinimized ? 'white' : 'primary') : 'gray-dark'" />
+          </div>
+          <div class="p-[10px] pl-[15px] link-label">Calendar</div>
+        </a>
+      </RouterLink>
+
+      <RouterLink
+        v-permission="'Huddles.view-all|Huddles.view-own'"
+        v-slot="{ href, isActive, navigate }"
+        :to="{ name: 'huddles' }"
+        class="flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out"
+      >
+        <a
+          :href="href"
+          @click="navigate"
+          :class="{ 'router-link-active': isActive }"
+          class="sidebar-link flex items-center rounded mb-[5px]"
+        >
+          <div class="p-[10px] w-43 image rounded">
+            <HuddleIcon
+              :class="isActive ? (isMinimized ? 'white' : 'primary') : 'gray-dark'"
+              :isMinimized="isMinimized"
+              :isActive="isActive"
+            />
+          </div>
+          <div class="p-[10px] pl-[15px] link-label">Huddles</div>
+        </a>
+      </RouterLink>
+
+      <RouterLink
+        v-permission="'1:1 Meetings.view-all|1:1 Meetings.view-own'"
+        v-slot="{ href, isActive, navigate }"
+        :to="{ name: 'one-on-ones' }"
+        class="flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out"
+      >
+        <a
+          :href="href"
+          @click="navigate"
+          :class="{ 'router-link-active': isActive }"
+          class="sidebar-link flex items-center rounded mb-[5px]"
+        >
+          <div class="p-[10px] w-43 image rounded">
+            <OneOnOneIcon
+              :class="isActive ? (isMinimized ? 'white' : 'primary') : 'gray-dark'"
+              :isMinimized="isMinimized"
+              :isActive="isActive"
+            />
+          </div>
+          <div class="p-[10px] pl-[15px] link-label">1:1 Meetings</div>
+        </a>
+      </RouterLink>
+
+      <WinWinLink :isMinimized="isMinimized" />
+
+      <RouterLink
+        v-permission="'Retrospectives.view-all|Retrospectives.view-own'"
+        v-slot="{ href, isActive, navigate }"
+        :to="{ name: 'retrospectives' }"
+        class="flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out"
+      >
+        <a
+          :href="href"
+          @click="navigate"
+          :class="{ 'router-link-active': isActive }"
+          class="sidebar-link flex items-center rounded mb-[5px]"
+        >
+          <div class="p-[10px] w-43 image rounded">
+            <RetrospectiveIcon
+              :class="isActive ? (isMinimized ? 'white' : 'primary') : 'gray-dark'"
+            />
+          </div>
+          <div class="p-[10px] pl-[15px] link-label">Retrospectives</div>
+        </a>
+      </RouterLink>
+
+      <RouterLink
+        v-permission="'Goal Canvas.view-all|Goal Canvas.manage'"
+        v-slot="{ href, isActive, navigate }"
+        :to="{ name: 'goal-canvas' }"
+        class="flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out"
+      >
+        <a
+          :href="href"
+          @click="navigate"
+          :class="{ 'router-link-active': isActive }"
+          class="sidebar-link flex items-center rounded mb-[5px]"
+        >
+          <div class="p-[10px] w-43 image rounded">
+            <GoalCanvasIcon :class="isActive ? (isMinimized ? 'white' : 'primary') : 'gray-dark'" />
+          </div>
+          <div class="p-[10px] pl-[15px] link-label">Goal Canvas</div>
+        </a>
+      </RouterLink>
+
+      <RouterLink
+        v-permission="'Team Members.view-all'"
+        v-slot="{ href, isActive, navigate }"
+        :to="{ name: 'team-members' }"
+        class="flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out"
+      >
+        <a
+          :href="href"
+          @click="navigate"
+          :class="{ 'router-link-active': isActive }"
+          class="sidebar-link flex items-center rounded mb-[5px]"
+        >
+          <div class="p-[10px] w-43 image rounded">
+            <TeamMembersIcon
+              :class="isActive ? (isMinimized ? 'white' : 'primary') : 'gray-dark'"
+            />
+          </div>
+          <div class="p-[10px] pl-[15px] link-label">Team Members</div>
+        </a>
+      </RouterLink>
+
+      <RouterLink
+        v-permission="
+          'Reports.view-huddle-reports|Reports.view-1on1-reports|Reports.view-win:win-reports|Reports.view-login-reports'
+        "
+        v-slot="{ href, isActive, navigate }"
+        :to="{ name: 'reports' }"
+        class="flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out"
+      >
+        <a
+          :href="href"
+          @click="navigate"
+          :class="{ 'router-link-active': isActive }"
+          class="sidebar-link flex items-center rounded mb-[5px]"
+        >
+          <div class="p-[10px] w-43 image rounded">
+            <ReportsIcon :class="isActive ? (isMinimized ? 'white' : 'primary') : 'gray-dark'" />
+          </div>
+          <div class="p-[10px] pl-[15px] link-label">Reports</div>
+        </a>
+      </RouterLink>
+
+      <!-- should have admin permission here for settings -->
+      <RouterLink
+        v-slot="{ href, isActive, navigate }"
+        :to="{ name: 'settings' }"
+        class="flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out"
+      >
+        <a
+          :href="href"
+          @click="navigate"
+          :class="{ 'router-link-active': isActive }"
+          class="sidebar-link flex items-center rounded mb-[5px]"
+        >
+          <div class="p-[10px] w-43 image rounded">
+            <SettingsIcon :class="isActive ? (isMinimized ? 'white' : 'primary') : 'gray-dark'" />
+          </div>
+          <div class="p-[10px] pl-[15px] link-label">Settings</div>
+        </a>
+      </RouterLink>
+    </div>
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { onBeforeMount } from 'vue'
+import { onBeforeMount, computed } from 'vue'
 import { useRoute } from 'vue-router'
 
 // common components
-import HuddleIcon from '@/components/icons/sidebar/huddle.vue'
+import DashboardIcon from '@/components/atomic-design/molecules/icons/sidebar/dashboard.vue'
+import CalendarIcon from '@/components/atomic-design/molecules/icons/sidebar/calendar.vue'
+import HuddleIcon from '@/components/atomic-design/molecules/icons/sidebar/huddle.vue'
+import OneOnOneIcon from '@/components/atomic-design/molecules/icons/sidebar/1-on-1.vue'
+import RetrospectiveIcon from '@/components/atomic-design/molecules/icons/sidebar/retrospective.vue'
+import GoalCanvasIcon from '@/components/atomic-design/molecules/icons/sidebar/goal-canvas.vue'
+import TeamMembersIcon from '@/components/atomic-design/molecules/icons/sidebar/team-members.vue'
+import ReportsIcon from '@/components/atomic-design/molecules/icons/sidebar/reports.vue'
+import SettingsIcon from '@/components/atomic-design/molecules/icons/sidebar/settings.vue'
+
+import OrgThumbnail from '@/components/atomic-design/molecules/OrgThumbnail.vue'
+import WinWinLink from '@/components/LayoutComponents/Sidebar/components/WinWinLink.vue'
+
+// stores
+import { authStore } from '@/stores/auth'
+
+defineProps({
+  isMinimized: Boolean
+})
+
+const currentOrganization = computed(() => authStore().currentOrganization)
 
 onBeforeMount(() => {
   const route = useRoute()
   console.log(route.params)
 })
 </script>
-<style lang="scss" scoped>
+
+<style lang="scss">
 .page-links {
+  .organization-brand {
+    .organization-name {
+      transition: 300ms ease all;
+    }
+  }
   .router-link-active {
     background: #f4f4f4;
+  }
+
+  .sidebar-link {
+    color: #2f385b;
+
+    .image {
+      width: 43px;
+
+      * {
+        display: block;
+        margin: auto;
+      }
+    }
+
+    .link-label {
+      padding: 10px;
+      padding-left: 15px;
+    }
+
+    &.router-link-active {
+      color: #1560f6;
+      background: #f3f4f7;
+    }
+
+    &:hover {
+      background: #f3f4f7;
+    }
+
+    &,
+    .link-label {
+      transition: 300ms ease all;
+    }
+  }
+}
+
+.mimized {
+  .organization-brand {
+    .organization-name {
+      transition: 300ms ease all;
+      opacity: 0;
+    }
+  }
+
+  .router-link-active {
+    background: none !important;
+  }
+
+  .sidebar-link {
+    .link-label {
+      opacity: 0;
+    }
+
+    &.router-link-active {
+      background: initial;
+
+      .image {
+        background: #1560f6;
+        box-shadow: 0 0.125rem 0.25rem 0 rgb(58 59 69 / 20%) !important;
+      }
+    }
   }
 }
 </style>

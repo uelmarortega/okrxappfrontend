@@ -1,0 +1,9 @@
+<template>
+  <div
+    v-permission="
+      'Reports.view-huddle-reports|Reports.view-1on1-reports|Reports.view-win:win-reports|Reports.view-login-reports'
+    "
+  >
+    reports
+  </div>
+</template>
