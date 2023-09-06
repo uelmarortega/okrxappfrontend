@@ -12,7 +12,7 @@
         </button>
       </div>
     </div>
-    <div v-if="expanded" class="relative">
+    <div v-show="expanded" class="relative">
       <div v-if="noneCatchupTaskPriorities.length != 0 || taskPriorities.length < limit">
         <div v-if="noneCatchupTaskPriorities.length === 0"
           class="absolute w-full bg-gray-50 rounded border border-dashed border-slate-300 p-3">

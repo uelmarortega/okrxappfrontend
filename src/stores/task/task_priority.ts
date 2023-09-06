@@ -79,37 +79,6 @@ export const taskPriorityStore = defineStore('task_priority', () => {
   }
 
   /**
-   * Sort task priorities
-   */
-  function sort({
-    sort_data,
-    abort_controller
-  }: {
-    sort_data: Array<object>
-    abort_controller?: AbortController
-  }) {
-    return new Promise<void>((resolve, reject) => {
-      axios
-        .post(
-          import.meta.env.VITE_BACKEND_URL + `/api/task_priorities/sort`,
-          {
-            sort_data: sort_data
-          },
-          {
-            signal: abort_controller ? abort_controller.signal : undefined
-          }
-        )
-        .then(({ data }) => {
-          crud.merge(data.data)
-          resolve()
-        })
-        .catch((err) => {
-          reject(err)
-        })
-    })
-  }
-
-  /**
    * Move task priority to specific date
    */
   function moveToSpecificDate(id: string, form: any, abort_controller: any = null) {
@@ -136,7 +105,6 @@ export const taskPriorityStore = defineStore('task_priority', () => {
     current_date,
     listen,
     delete: destroy,
-    sort,
     moveToSpecificDate
   }
 })

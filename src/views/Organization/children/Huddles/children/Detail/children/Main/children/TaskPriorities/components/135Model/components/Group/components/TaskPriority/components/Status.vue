@@ -1,19 +1,26 @@
 <template>
-  <dropdown text="Bottom">
+  <Button disabled v-if="taskPriority.has_catch_up" size="xs" class="!py-1 task-placeholder" :class="taskPriority.status">
+    <span class="mr-2">
+      {{ taskPriority.status }}
+    </span>
+  </Button>
+  <dropdown v-else text="Bottom" disabled placement="left" class="z-100">
     <template #trigger>
       <Button size="xs" class="!py-1 task-placeholder" :class="taskPriority.status">
         <span class="mr-2">
           {{ taskPriority.status }}
         </span>
-        <Fa :icon="['fal', 'chevron-down']"/>
+        <Fa :icon="['fal', 'chevron-down']" />
       </Button>
     </template>
     <list-group>
-      <list-group-item :disabled="status == taskPriority.status" @click="updateStatus(status)" v-for="status in useTaskStatuses().statuses" :key="status">
+      <list-group-item :disabled="status == taskPriority.status" @click="updateStatus(status)"
+        v-for="status in useTaskStatuses().statuses" :key="status">
         {{ status }}
       </list-group-item>
-  </list-group>
-</dropdown></template>
+    </list-group>
+  </dropdown>
+</template>
 <script setup lang="ts">
 // npm dependencies
 import { Button } from 'flowbite-vue'
@@ -35,7 +42,7 @@ const props = defineProps({
 })
 
 // state
-const form:any = ref(new Form({
+const form: any = ref(new Form({
   status: props.taskPriority.status
 }))
 

@@ -1,5 +1,6 @@
 <template>
-  <div @click="selectUser" :class="{'border-primary border-l-4':isSelected}" class="p-2 rounded border bg-white flex items-center ease-in-out duration-100 hover:shadow-md cursor-pointer">
+  <div @click="selectUser" :class="{ 'border-primary border-l-4': isSelected, 'cursor-pointer': selectable }"
+    class="p-2 rounded border bg-white flex items-center ease-in-out duration-100 hover:shadow-md">
     <UserAvatar :value="user" size="32" />
     <div class="ml-3">
       <div class="font-medium">
@@ -26,15 +27,21 @@ const props = defineProps({
   huddleUser: {
     type: Object,
     required: true
+  },
+  selectable: {
+    type: Boolean,
+    default: true
   }
 })
 
 // computed
-const user = computed(() => userStore().entries.find((i:any) => i.user_id == props.huddleUser.user_id) )
+const user: any = computed(() => userStore().entries.find((i: any) => i.user_id == props.huddleUser.user_id))
 const isSelected = computed(() => props.huddleUser.user_id === huddleUserStore().current_user_id)
 
 const selectUser = () => {
-  huddleUserStore().setCurrentUser(props.huddleUser.user_id)
+  if (props.selectable) {
+    huddleUserStore().setCurrentUser(props.huddleUser.user_id)
+  }
 }
 
 </script>

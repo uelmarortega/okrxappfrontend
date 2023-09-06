@@ -66,7 +66,7 @@ export default function useCrud(options: {
     )
   }
 
-  const find = (id: number|string, params?: any, abort_controller?: AbortController) => {
+  const find = (id: number | string, params?: any, abort_controller?: AbortController) => {
     return new Promise((resolve, reject) => {
       axios
         .get(import.meta.env.VITE_BACKEND_URL + `/api/${options.resource.path}/` + id, {
@@ -87,7 +87,11 @@ export default function useCrud(options: {
     params,
     abort_controller,
     use_fetch_history
-  }: { params?: any, abort_controller?: AbortController, use_fetch_history?: Boolean } = {}): Promise<{
+  }: {
+    params?: any
+    abort_controller?: AbortController
+    use_fetch_history?: Boolean
+  } = {}): Promise<{
     data: {
       [x: string]
     }
@@ -201,10 +205,14 @@ export default function useCrud(options: {
     })
   }
 
-  const listen = (id: Number|String): Promise<{ private_channel: Channel, existing?: Boolean }> => {
+  const listen = (
+    id: Number | String
+  ): Promise<{ private_channel: Channel; existing?: Boolean }> => {
     return new Promise((resolve, reject) => {
       try {
-        let channel = subscription_channels.value.find((i: { id: any }) => !isNaN(parseInt(id) ? i.id == id : i.name == id))
+        let channel = subscription_channels.value.find(
+          (i: { id: any }) => !isNaN(parseInt(id) ? i.id == id : i.name == id)
+        )
         if (!channel) {
           const _channel_name = !isNaN(parseInt(id)) ? `${options.resource.path}.${id}` : id
 
@@ -243,6 +251,38 @@ export default function useCrud(options: {
     })
   }
 
+  /**
+   * Sort task priorities
+   */
+  const sort = ({
+    sort_data,
+    abort_controller
+  }: {
+    sort_data: Array<object>
+    abort_controller?: AbortController
+  }) => {
+    return new Promise<void>((resolve, reject) => {
+      merge(sort_data)
+
+      axios
+        .post(
+          import.meta.env.VITE_BACKEND_URL + `/api/${options.resource.path}/sort`,
+          {
+            sort_data: sort_data.map((i: any) => ({ ...i, id: i[options.resource.identifier] }))
+          },
+          {
+            signal: abort_controller ? abort_controller.signal : undefined
+          }
+        )
+        .then(({ data }) => {
+          resolve()
+        })
+        .catch((err) => {
+          reject(err)
+        })
+    })
+  }
+
   return {
     entries,
     subscription_channels,
@@ -259,6 +299,7 @@ export default function useCrud(options: {
     post,
     patch,
     delete: destroy,
+    sort,
 
     // websocket
     listen: listen || listen

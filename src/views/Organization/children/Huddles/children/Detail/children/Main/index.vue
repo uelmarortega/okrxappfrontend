@@ -11,7 +11,7 @@
       </PerfectScrollbar>
       <div v-if="huddleUserStore().current_user_id" class="absolute okrx-display border-r p-3">
         OKRx Scoreboards
-        <OkrxBrainstorm :okrxable-id="huddleUserStore().current_user_id" okrxable-type="user" />
+        <OkrxBrainstorm class="mt-3" :okrxable-id="huddleUserStore().current_user_id" okrxable-type="user" />
       </div>
       <div class="absolute main-content bg-gray-200">
         <PerfectScrollbar class="!absolute w-full h-full pb-[500px]">
