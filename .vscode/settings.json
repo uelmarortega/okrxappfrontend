@@ -24,6 +24,8 @@
     "VITE",
     "vnode",
     "vuejs",
-    "vueuse"
+    "vueuse",
+    "xfactor",
+    "xfactors"
   ]
 }

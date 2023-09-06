@@ -1,7 +1,12 @@
 <template>
-  <input @change="submit" ref="input" v-model="form.key_result_statement" type="text"
-    class="bg-transparent border-0 border-gray-300 text-gray-900 text-sm rounded rounded-t-none focus:ring-blue-500 focus:border-blue-500 block w-full p-1 px-3 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-    placeholder="Type your Key Result here" required>
+  <div class="relative">
+    <div class="absolute top-[50%] translate-y-[-50%] left-2">
+      <KeyResultIcon />
+    </div>
+    <input @change="submit" ref="input" v-model="form.key_result_statement" type="text"
+      class="pl-8 bg-transparent border-0 border-gray-300 text-gray-900 text-sm rounded rounded-t-none focus:ring-blue-500 focus:border-blue-500 block w-full p-1 px-3 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+      placeholder="Type your Key Result here" required>
+  </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
@@ -12,6 +17,9 @@ import Form from "@/lib/Form";
 
 // store
 import { okrxStore } from '@/stores/okrx/okrx';
+
+// common components
+import KeyResultIcon from '@/components/atomic-design/molecules/icons/okrx/KeyResult.vue';
 
 const props = defineProps({
   okrx: {

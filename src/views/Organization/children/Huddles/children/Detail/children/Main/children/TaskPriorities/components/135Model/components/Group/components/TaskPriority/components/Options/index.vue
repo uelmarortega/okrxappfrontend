@@ -41,7 +41,7 @@ const props = defineProps({
 })
 
 // state
-const moveToSpecificDate = ref(null)
+const moveToSpecificDate: any = ref(null)
 
 // computed
 const isDatePassed = computed(() => isBefore(parseISO(props.taskPriority.priority_date), startOfDay(new Date)))
@@ -67,17 +67,16 @@ function remove() {
     confirmButtonText: 'Yes, remove it!',
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading(),
+    preConfirm: () => {
+      return taskPriorityStore().delete(props.taskPriority.task_priority_id)
+    },
   }).then((result) => {
     if (result.isConfirmed) {
-      taskPriorityStore().delete(props.taskPriority.task_priority_id)
-        .then(() => {
-          Swal.fire(
-            'Removed!',
-            'Task Priority Removed.',
-            'success'
-          )
-        })
-
+      Swal.fire(
+        'Removed!',
+        'Task Priority Removed.',
+        'success'
+      )
     }
   })
 }

@@ -1,6 +1,7 @@
 <template>
   <div>
-    <Draggable class="relative min-h-[50px]" :list="okrxs" @sorted="handleSorted" :group="'okrx'" handleButtonTop="5px">
+    <Draggable class="relative min-h-[50px]" :list="okrxs" @sorted="handleSorted" :group="'okrx'" handleButtonTop="5px"
+      identifier-field="okrx_id">
       <template v-slot:body="item">
         <Okrx :okrx="item" />
       </template>
@@ -24,7 +25,7 @@ import Create from './components/Create.vue'
 
 const props = defineProps({
   okrxableId: {
-    type: [String, Number],
+    type: Number,
     required: true
   },
   okrxableType: {
@@ -39,7 +40,7 @@ const abortController: any = ref(null)
 // computed
 const okrxs: any = computed(() => okrxStore().entries.filter((entry: any) => {
   return entry.okrxable_id === props.okrxableId && entry.okrxable_type === props.okrxableType && entry.type === 'okr'
-}))
+}).sort((a: any, b: any) => a.order - b.order))
 
 // functions
 function fetch() {
@@ -55,17 +56,15 @@ function fetch() {
 }
 
 // function
-function handleSorted() {
-  // 
+function handleSorted(data: Array<any>) {
+  okrxStore().sort({
+    sort_data: data.map((i: any, index: number) => ({ okrx_id: i.okrx_id, order: index + 1 })),
+  })
 }
 
-// lifecycle
-onMounted(() => {
-  fetch()
-})
-
 // watch
-watch(() => [props.okrxableId, props.okrxableType], () => {
+watch(() => [props.okrxableId, props.okrxableType], async () => {
+  await okrxStore().listen(props.okrxableId, props.okrxableType)
   fetch()
-})
+}, { immediate: true })
 </script>

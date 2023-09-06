@@ -59,6 +59,37 @@ export const taskPriorityStore = defineStore('task_priority', () => {
   }
 
   /**
+   * Sort task priorities
+   */
+  const sort = ({
+    sort_data,
+    abort_controller
+  }: {
+    sort_data: Array<object>
+    abort_controller?: AbortController
+  }) => {
+    return new Promise<void>((resolve, reject) => {
+      axios
+        .post(
+          import.meta.env.VITE_BACKEND_URL + `/api/task_priorities/sort`,
+          {
+            sort_data
+          },
+          {
+            signal: abort_controller ? abort_controller.signal : undefined
+          }
+        )
+        .then(({ data }) => {
+          crud.merge(data.data)
+          resolve()
+        })
+        .catch((err) => {
+          reject(err)
+        })
+    })
+  }
+
+  /**
    * Listen to Broadcast Channel
    */
   const listen = (huddle_id: Number) => {
@@ -105,6 +136,7 @@ export const taskPriorityStore = defineStore('task_priority', () => {
     current_date,
     listen,
     delete: destroy,
+    sort,
     moveToSpecificDate
   }
 })

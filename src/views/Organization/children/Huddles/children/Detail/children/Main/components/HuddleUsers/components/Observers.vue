@@ -11,7 +11,7 @@
         </button>
       </div>
     </div>
-    <Draggable v-show="expanded" class="relative min-h-[50px]" :list="memberHuddleUsers" @sorted="handleSorted" group="huddle_users">
+    <Draggable v-show="expanded" class="relative min-h-[50px]" :list="memberHuddleUsers" @sorted="handleSorted" group="huddle_users" identifier-field="huddle_user_id">
       <template v-slot:body="item">
         <HuddleUser :huddle-user="item" :selectable="false"/>
       </template>

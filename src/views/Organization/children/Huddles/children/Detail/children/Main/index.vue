@@ -9,10 +9,10 @@
       <PerfectScrollbar class="!absolute member-list bg-slate-50 border-r p-4">
         <HuddleUsers :huddle="huddle" />
       </PerfectScrollbar>
-      <div v-if="huddleUserStore().current_user_id" class="absolute okrx-display border-r p-3">
+      <PerfectScrollbar v-if="huddleUserStore().current_user_id" class="!absolute okrx-display border-r p-3">
         OKRx Scoreboards
         <OkrxBrainstorm class="mt-3" :okrxable-id="huddleUserStore().current_user_id" okrxable-type="user" />
-      </div>
+      </PerfectScrollbar>
       <div class="absolute main-content bg-gray-200">
         <PerfectScrollbar class="!absolute w-full h-full pb-[500px]">
           <RouterView :huddle="huddle" />

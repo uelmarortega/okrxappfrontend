@@ -2,15 +2,15 @@
   <VueDraggableNext :class="className" :list="localList" :handle="handle" :draggable="'.item'" @end="emit('end', $event)"
     @choose="emit('choose', $event)" @add="emit('add', $event)" @sort="emit('sort', $event)" :move="move" :group="group"
     :sort="sort" animation="200" ghost-class="ghost" @change="updateSort">
-    <div class="item group relative" :class="`${itemClass} ${itemsNoMarginBottom ? '' : 'mb-2'}`"
+    <div class="item relative" :class="`${itemClass} ${itemsNoMarginBottom ? '' : 'mb-2'}`"
       v-for="(item, index) in localList" :key="identifierField ? item[identifierField] : index">
+      <slot name="body" v-bind="{ ...item, index }" />
       <div v-if="!hideHandle"
         :class="handleButtonTop ? '' : 'translate-y-[-50%] top-[50%]'"
         :style="{ top: handleButtonTop }"
-        class="z-10 active:cursor-grabbing cursor-grab group-hover:block hidden  handle absolute bg-white rounded border translate-x-[-50%] p-[2px]">
+        class="active:cursor-grabbing cursor-grab hidden handle default-handle absolute bg-white rounded border translate-x-[-50%] p-[2px]">
         <Fa :icon="['fas', 'grip-dots-vertical']" />
       </div>
-      <slot name="body" v-bind="{ ...item, index }" />
     </div>
   </VueDraggableNext>
 </template>
@@ -30,7 +30,7 @@ const props = defineProps({
   },
   identifierField: {
     type: String,
-    default: 'id'
+    required: true
   },
   group: {
     type: [String, Object],
@@ -83,5 +83,9 @@ watch(() => props.list, () => {
 .ghost {
   opacity: 0.8;
   background: #c8ebfb;
+}
+
+.item:hover > .default-handle {
+  display: block;
 }
 </style>

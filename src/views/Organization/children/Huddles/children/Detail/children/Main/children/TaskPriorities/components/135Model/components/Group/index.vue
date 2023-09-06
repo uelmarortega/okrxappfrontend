@@ -21,7 +21,7 @@
           </span>
         </div>
         <Draggable hideHandle class="relative min-h-[50px]" :list="noneCatchupTaskPriorities" @sorted="handleSorted" :sort="!isDatePassed"
-          :group="group">
+          :group="group" identifier-field="task_priority_id">
           <template v-slot:body="item">
             <TaskPriority :taskPriority="item" />
           </template>

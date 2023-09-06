@@ -1,14 +1,27 @@
 <template>
-  <div class="bg-white rounded border border-gray-300 ">
-    <ObjectiveStatement @showKeyResult="focusOnKeyResult" :okrx="okrx" :inputClass="{ 'border-b rounded-b-none' : isKeyResultVisible }" />
-    <KeyResult ref="keyResult" v-if="isKeyResultVisible" :okrx="okrx" />
+  <div>
+    <div class="bg-white rounded border border-gray-300 ">
+      <ObjectiveStatement @showKeyResult="focusOnKeyResult" @showXFactor="showXFactors" :okrx="okrx"
+        :inputClass="isKeyResultVisible ? 'border-b rounded-b-none' : ''" :isKeyResultVisible="isKeyResultVisible"
+        :isXFactorsVisible="isXFactorsVisible" />
+      <KeyResult ref="keyResult" v-if="isKeyResultVisible" :okrx="okrx" />
+    </div>
+
+    <XFactorsVue ref="xFactorsVue" v-if="isXFactorsVisible" :xFactors="xFactors" :okrxableId="okrx.okrxable_id"
+      :okrxableType="okrx.okrxable_type" :parentId="okrx.okrx_id" />
   </div>
 </template>
 <script setup lang="ts">
+// npm dependencies
+import { computed, nextTick, ref, watch } from 'vue';
+
+// store
+import { okrxStore } from '@/stores/okrx/okrx';
+
 // relative components
-import ObjectiveStatement from './components/ObjectiveStatement.vue';
+import ObjectiveStatement from './components/ObjectiveStatement/index.vue';
 import KeyResult from './components/KeyResult.vue';
-import { nextTick, ref, watch } from 'vue';
+import XFactorsVue from './components/XFactors/index.vue';
 
 const props = defineProps({
   okrx: {
@@ -19,7 +32,12 @@ const props = defineProps({
 
 // state
 const isKeyResultVisible = ref(false)
+const isXFactorsVisible = ref(false)
 const keyResult: any = ref(null)
+const xFactorsVue: any = ref(null)
+
+// computed
+const xFactors = computed(() => okrxStore().entries.filter((entry: any) => entry.type == 'xfactor' && entry.parent_id == props.okrx.okrx_id).sort((a: any, b: any) => a.order - b.order))
 
 // functions
 function focusOnKeyResult() {
@@ -30,9 +48,25 @@ function focusOnKeyResult() {
   })
 }
 
+function showXFactors() {
+  isXFactorsVisible.value = true
+
+  nextTick(() => {
+    xFactorsVue.value.create()
+  })
+}
+
 watch(() => props.okrx.key_result_statement, () => {
   if (props.okrx.key_result_statement) {
     isKeyResultVisible.value = true
   }
-}, { immediate: true})
+}, { immediate: true })
+
+watch(() => xFactors, () => {
+  if (xFactors.value.length > 0) {
+    isXFactorsVisible.value = true
+  }
+}, {
+  immediate: true
+})
 </script>
