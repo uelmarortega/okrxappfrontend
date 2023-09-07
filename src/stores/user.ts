@@ -6,7 +6,7 @@ export const userStore = defineStore('user', () => {
   const crud = useCrud({
     resource: {
       identifier: 'user_id',
-      path: '/api/users'
+      path: 'users'
     },
     allowComplexProps: true,
     seedRelatedModels: (user) => {

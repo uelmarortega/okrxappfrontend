@@ -1,16 +1,49 @@
 import useCrud from '@/composables/pinia/useCrud'
 import { defineStore } from 'pinia'
+import { authStore } from '../auth'
 
 export const okrxStore = defineStore('okrx', () => {
   const crud = useCrud({
     resource: {
       identifier: 'okrx_id',
-      path: 'api/okrxs'
+      path: 'okrxs'
     },
     seedRelatedModels: null
   })
 
+  /**
+   * Listen to Broadcast Channel
+   */
+  const listen = (okrxable_id: Number, okrxable_type: string) => {
+    let channel_name = `organizations.${authStore().currentOrganization?.organization_id}.`
+
+    switch (okrxable_type) {
+      case 'huddle':
+        channel_name += `huddles.${okrxable_id}.okrxs`
+        break
+      case 'user':
+        channel_name += `users.${okrxable_id}.okrxs`
+        break
+    }
+
+    crud.listen(channel_name).then((channel) => {
+      if (!channel.existing) {
+        channel.private_channel
+          .listen('.okrx.created', (e: { model: any }) => {
+            crud.insert(e.model)
+          })
+          .listen('.okrx.updated', (e: { model: any }) => {
+            crud.insert(e.model)
+          })
+          .listen('.okrx.deleted', (e: { model: any }) => {
+            crud.remove(e.model)
+          })
+      }
+    })
+  }
+
   return {
-    ...crud
+    ...crud,
+    listen
   }
 })

@@ -1,0 +1,59 @@
+<template>
+  <div class="relative">
+    <div class="absolute top-[50%] translate-y-[-50%] left-2">
+      <KeyResultIcon />
+    </div>
+    <input @change="submit" ref="input" v-model="form.key_result_statement" type="text"
+      class="pl-8 bg-transparent border-0 border-gray-300 text-gray-900 text-sm rounded rounded-t-none focus:ring-blue-500 focus:border-blue-500 block w-full p-1 px-3 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+      placeholder="Type your Key Result here" required>
+  </div>
+</template>
+<script setup lang="ts">
+// npm dependencies
+import { onMounted, ref, watch } from 'vue';
+
+// lib
+import Form from "@/lib/Form";
+
+// store
+import { okrxStore } from '@/stores/okrx/okrx';
+
+// common components
+import KeyResultIcon from '@/components/atomic-design/molecules/icons/okrx/KeyResult.vue';
+
+const props = defineProps({
+  okrx: {
+    type: Object,
+    required: true
+  },
+})
+
+// state
+const input: any = ref(null)
+const form: any = ref(new Form({
+  key_result_statement: null,
+  type: 'okr',
+}))
+
+// functions
+function submit() {
+  okrxStore().patch(props.okrx.okrx_id, form.value)
+}
+
+function focus() {
+  var _input = input.value as HTMLElement
+  _input.focus()
+}
+
+onMounted(() => {
+  form.value.fill(props.okrx)
+})
+
+watch(() => props.okrx.objective_statement, () => {
+  form.value.fill(props.okrx)
+})
+
+defineExpose({
+  focus
+})
+</script>

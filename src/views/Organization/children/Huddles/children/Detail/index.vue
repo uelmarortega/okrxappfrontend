@@ -26,7 +26,8 @@ const fetch = () => {
   })
 }
 
-onMounted(() => {
+onMounted(async () => {
+  await huddleStore().listen(route.params.huddle_id.toString())
   fetch()
 })
 </script>

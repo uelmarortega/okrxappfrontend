@@ -2,9 +2,14 @@
   <VueDraggableNext :class="className" :list="localList" :handle="handle" :draggable="'.item'" @end="emit('end', $event)"
     @choose="emit('choose', $event)" @add="emit('add', $event)" @sort="emit('sort', $event)" :move="move" :group="group"
     :sort="sort" animation="200" ghost-class="ghost" @change="updateSort">
-    <div class="item relative">
-      <div class="handle">
-        <!--  -->
+    <div class="item relative" :class="`${itemClass} ${itemsNoMarginBottom ? '' : 'mb-2'}`"
+      v-for="(item, index) in localList" :key="identifierField ? item[identifierField] : index">
+      <slot name="body" v-bind="{ ...item, index }" />
+      <div v-if="!hideHandle"
+        :class="handleButtonTop ? '' : 'translate-y-[-50%] top-[50%]'"
+        :style="{ top: handleButtonTop }"
+        class="active:cursor-grabbing cursor-grab hidden handle default-handle absolute bg-white rounded border translate-x-[-50%] p-[2px]">
+        <Fa :icon="['fas', 'grip-dots-vertical']" />
       </div>
     </div>
   </VueDraggableNext>
@@ -25,7 +30,7 @@ const props = defineProps({
   },
   identifierField: {
     type: String,
-    default: 'id'
+    required: true
   },
   group: {
     type: [String, Object],
@@ -34,7 +39,7 @@ const props = defineProps({
     type: Function,
   },
   sort: {
-    default: false
+    default: true
   },
   hideHandle: {
     type: Boolean,
@@ -57,7 +62,10 @@ const props = defineProps({
   },
   itemsNoMarginBottom: {
     type: Boolean
-  }
+  },
+  handleButtonTop: {
+    type: String,
+  },
 })
 const emit = defineEmits(['sorted', 'end', 'choose', 'add', 'sort'])
 
@@ -75,5 +83,9 @@ watch(() => props.list, () => {
 .ghost {
   opacity: 0.8;
   background: #c8ebfb;
+}
+
+.item:hover > .default-handle {
+  display: block;
 }
 </style>
