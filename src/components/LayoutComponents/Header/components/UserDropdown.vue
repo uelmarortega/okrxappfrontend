@@ -25,11 +25,12 @@
     </template>
 
     <template #content>
-      <div
+      <button
         class="block w-full px-4 py-2 text-left text-sm leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out"
+        @click="profile()"
       >
         Profile
-      </div>
+      </button>
       <button
         @click="logout()"
         class="block w-full px-4 py-2 text-left text-sm leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out"
@@ -48,8 +49,11 @@ import Dropdown from '@/components/atomic-design/atoms/Dropdown.vue'
 
 // store
 import { authStore } from '@/stores/auth'
+import { useRoute, useRouter } from 'vue-router'
 
 const auth = computed(() => authStore().user)
+const route = useRoute()
+const router = useRouter()
 
 function logout() {
   authStore()
@@ -57,5 +61,12 @@ function logout() {
     .then(() => {
       window.location.href = '/'
     })
+}
+
+function profile() {
+  router.push({
+    name: 'member',
+    params: { member_id: auth.value.user_id }
+  })
 }
 </script>

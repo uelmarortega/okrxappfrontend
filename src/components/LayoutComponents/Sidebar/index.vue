@@ -137,7 +137,7 @@
       <RouterLink
         v-permission="'Team Members.view-all'"
         v-slot="{ href, isActive, navigate }"
-        :to="{ name: 'team-members' }"
+        :to="{ name: 'members' }"
         class="flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out"
       >
         <a
