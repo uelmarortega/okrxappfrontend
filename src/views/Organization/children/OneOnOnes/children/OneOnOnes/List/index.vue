@@ -39,10 +39,10 @@
         </td>
         <td class="border-r border-b text-base py-2 px-4">{{ row.name }}</td>
         <td class="border-r border-b text-base py-2 px-4 text-center">
-          <!-- <OneOnOneParticipants :oneOnOne="row" :role="'leader'" /> -->
+          <OneOnOneParticipants :oneOnOne="row" :role="'leader'" />
         </td>
         <td class="border-r border-b text-base py-2 px-4 text-center">
-          <!-- <OneOnOneParticipants :oneOnOne="row" :role="'member'" /> -->
+          <OneOnOneParticipants :oneOnOne="row" :role="'member'" />
         </td>
         <td class="border-r border-b text-base py-2 px-4 text-center">Frequency</td>
         <td class="border-r border-b text-base py-2 px-4 text-center">Time</td>
@@ -70,7 +70,7 @@ import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 const noData = ref(false)
 const query = computed(() => {
   return {
-    eager_loads: ['organization', 'oneOnOneUsers']
+    eager_loads: ['organization', 'oneOnOneUsers', 'oneOnOneUsers.user', 'oneOnOneUsers.user.profile', 'oneOnOneUsers.user.organizations']
   }
 })
 
