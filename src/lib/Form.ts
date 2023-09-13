@@ -6,4 +6,8 @@ export default class Form extends FormBase {
   constructor(data: any = {}) {
     super(data);
   }
+
+  post(...args: any[]) {
+    return super.post(...args);
+  }
 }
