@@ -30,36 +30,38 @@ const props = defineProps({
 const oneOnOneUsers = computed((): any => {
   var items = []
 
-  var leader = oneOnOneUserStore().entries.find(
-    (i: any) => i.one_on_one_id === props.oneOnOne.one_on_one_id && i.role == 'leader'
-  )
-  var member = oneOnOneUserStore().entries.find(
-    (i: any) => i.one_on_one_id === props.oneOnOne.one_on_one_id && i.role == 'member'
-  )
+  if (props.role == 'leader') {
+    var leader = oneOnOneUserStore().entries.find(
+      (i: any) => i.one_on_one_id === props.oneOnOne.one_on_one_id && i.role == 'leader'
+    )
 
-  if (leader) {
     items.push(leader)
   }
 
-  if (member) {
+  if (props.role == 'member') {
+    var member = oneOnOneUserStore().entries.find(
+      (i: any) => i.one_on_one_id === props.oneOnOne.one_on_one_id && i.role == 'member'
+    )
     items.push(member)
   }
 
-  var observers = oneOnOneUserStore().entries.filter(
-    (i: any) => i.one_on_one_id === props.oneOnOne.one_on_one_id && i.role == 'observer'
-  )
+  if (props.role == 'observer') {
+    var observers = oneOnOneUserStore().entries.filter(
+      (i: any) => i.one_on_one_id === props.oneOnOne.one_on_one_id && i.role == 'observer'
+    )
 
-  if (observers.length > 0) {
-    items.push(observers[0])
+    if (observers.length > 0) {
+      items.push(observers[0])
+    }
   }
 
   return items
 })
 </script>
+
 <style lang="scss" scoped>
 .member-list {
   .item {
-    display: inline-block;
     margin: 0 -10px;
     &:first-child {
       margin-left: 0;

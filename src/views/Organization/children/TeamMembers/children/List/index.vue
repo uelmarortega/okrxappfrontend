@@ -10,29 +10,31 @@
     >
       <template v-slot:header>
         <tr class="bg-gray-50 text-center th:border-r">
-          <th class="px-4 py-2 text-gray-700 text-left border-r font-normal text-base">Name</th>
-          <th class="px-4 py-2 text-gray-700 text-left border-r font-normal text-base">Position</th>
+          <th class="px-4 py-2 text-gray-700 text-center border-r font-normal text-base">Name</th>
+          <th class="px-4 py-2 text-gray-700 text-center border-r font-normal text-base">
+            Position
+          </th>
           <th
             style="width: 200px"
-            class="px-4 py-2 text-gray-700 text-left border-r font-normal text-base whitespace-nowrap"
+            class="px-4 py-2 text-gray-700 text-center border-r font-normal text-base whitespace-nowrap"
           >
             Number of Huddles
           </th>
           <th
             style="width: 190px"
-            class="px-4 py-2 text-gray-700 text-left border-r font-normal text-base"
+            class="px-4 py-2 text-gray-700 text-center border-r font-normal text-base"
           >
             Overall Attendance Rate
           </th>
           <th
             style="width: 140px"
-            class="px-4 py-2 text-gray-700 text-left border-r font-normal text-base"
+            class="px-4 py-2 text-gray-700 text-center border-r font-normal text-base"
           >
             Total Active Tasks
           </th>
           <th
             style="width: 170px"
-            class="px-4 py-2 text-gray-700 text-left border-r font-normal text-base"
+            class="px-4 py-2 text-gray-700 text-center border-r font-normal text-base"
           >
             Status
           </th>
@@ -44,7 +46,7 @@
             {{ row.name }}
           </router-link>
         </td>
-        <td class="border-r border-b text-base py-2 px-4 text-center">Position</td>
+        <td class="border-r border-b text-base py-2 px-4">Position</td>
         <td class="border-r border-b text-base py-2 px-4 text-center">Number of huddles</td>
         <td class="border-r border-b text-base py-2 px-4 text-center">Overall Attendance Rate</td>
         <td class="border-r border-b text-base py-2 px-4 text-center">Total Active Tasks</td>

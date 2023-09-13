@@ -11,24 +11,22 @@
     >
       <template v-slot:header>
         <tr class="bg-gray-50 text-center th:border-r">
-          <th class="px-4 py-2 text-gray-700 text-left border-r font-normal text-base">
+          <th class="px-4 py-2 text-gray-700 text-left border-r font-bold text-base">
             Client Name
           </th>
-          <th class="px-4 py-2 text-gray-700 text-left border-r font-normal text-base">
-            Room Name
-          </th>
-          <th class="px-4 py-2 text-gray-700 text-left border-r font-normal text-base">Leader</th>
-          <th class="px-4 py-2 text-gray-700 text-left border-r font-normal text-base">Member</th>
+          <th class="px-4 py-2 text-gray-700 text-left border-r font-bold text-base">Room Name</th>
+          <th class="px-4 py-2 text-gray-700 text-left border-r font-bold text-base">Leader</th>
+          <th class="px-4 py-2 text-gray-700 text-left border-r font-bold text-base">Member</th>
           <th
             style="width: 170px"
-            class="px-4 py-2 text-gray-700 text-left border-r font-normal text-base"
+            class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base"
           >
             Frequency
           </th>
-          <th style="width: 170px" class="px-4 py-2 text-gray-700 text-left font-normal text-base">
+          <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center font-bold text-base">
             Time
           </th>
-          <th style="width: 170px" class="px-4 py-2 text-gray-700 text-left font-normal text-base">
+          <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center font-bold text-base">
             Action Today
           </th>
         </tr>
@@ -38,14 +36,14 @@
           <ClientName :oneOnOne="row" />
         </td>
         <td class="border-r border-b text-base py-2 px-4">{{ row.name }}</td>
-        <td class="border-r border-b text-base py-2 px-4 text-center">
+        <td class="border-r border-b text-base py-2 px-4">
           <OneOnOneParticipants :oneOnOne="row" :role="'leader'" />
         </td>
-        <td class="border-r border-b text-base py-2 px-4 text-center">
+        <td class="border-r border-b text-base py-2 px-4">
           <OneOnOneParticipants :oneOnOne="row" :role="'member'" />
         </td>
-        <td class="border-r border-b text-base py-2 px-4 text-center">Frequency</td>
-        <td class="border-r border-b text-base py-2 px-4 text-center">Time</td>
+        <td class="border-r border-b text-base py-2 px-4">Frequency</td>
+        <td class="border-r border-b text-base py-2 px-4">Time</td>
         <td class="border-r border-b text-base py-2 px-4 text-center">Action</td>
       </template>
     </Table>
@@ -70,7 +68,14 @@ import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 const noData = ref(false)
 const query = computed(() => {
   return {
-    eager_loads: ['organization', 'oneOnOneUsers', 'oneOnOneUsers.user', 'oneOnOneUsers.user.profile', 'oneOnOneUsers.user.organizations']
+    eager_loads: [
+      'organization',
+      'oneOnOneUsers',
+      'oneOnOneUsers.user',
+      'oneOnOneUsers.user.profile',
+      'oneOnOneUsers.user.organizations',
+      'schedule'
+    ]
   }
 })
 
