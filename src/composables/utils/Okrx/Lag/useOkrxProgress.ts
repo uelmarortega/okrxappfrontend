@@ -1,0 +1,32 @@
+// composables
+import type { Okrx } from '@/types/Okrx/Okrx'
+
+export default function useOkrxProgress() {
+  function getProgressPercentage(okrx: Okrx) {
+    var progress_percent =
+      ((okrx.current_value - okrx.start_value) / (okrx.target_value - okrx.start_value)) * 100
+    return progress_percent >= 100 ? 100 : progress_percent
+  }
+
+  function getWaypointPercentage(okrx: Okrx, current_target_value: number) {
+    var progress_percent =
+      ((current_target_value - okrx.start_value) / (okrx.target_value - okrx.start_value)) * 100
+
+    return progress_percent >= 100 ? 100 : progress_percent
+  }
+
+  function getStretchTargetProgress(okrx: Okrx, current_stretch_target: number) {
+    var progress_percent =
+      ((current_stretch_target - okrx.start_value) /
+        (okrx.target_value - okrx.start_value)) *
+      100
+
+    return progress_percent >= 100 ? 100 : progress_percent
+  }
+
+  return {
+    getProgressPercentage,
+    getWaypointPercentage,
+    getStretchTargetProgress
+  }
+}

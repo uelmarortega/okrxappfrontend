@@ -9,9 +9,9 @@
       <PerfectScrollbar class="!absolute member-list bg-slate-50 border-r p-4">
         <HuddleUsers :huddle="huddle" />
       </PerfectScrollbar>
-      <PerfectScrollbar v-if="huddleUserStore().current_user_id" class="!absolute okrx-display border-r p-3">
+      <PerfectScrollbar v-if="huddleUserStore().current_user_id" class="!absolute okrx-display border-r p-4">
         OKRx Scoreboards
-        <OkrxBrainstorm class="mt-3" :okrxable-id="huddleUserStore().current_user_id" okrxable-type="user" />
+        <OkrxBrainstorm class="mt-3" :okrxable-id="huddle.huddle_id" okrxable-type="huddle" />
       </PerfectScrollbar>
       <div class="absolute main-content bg-gray-200">
         <PerfectScrollbar class="!absolute w-full h-full pb-[500px]">
@@ -25,13 +25,16 @@
 // npm dependencies
 import { PerfectScrollbar } from "vue3-perfect-scrollbar";
 
-// relative components
-import HuddleUsers from './components/HuddleUsers/index.vue';
-import OkrxBrainstorm from './components/OkrxBrainstorm/index.vue'
-import { computed } from "vue";
+// store
 import { huddleUserStore } from "@/stores/huddle/huddle_user";
 
-const props = defineProps({
+// common components
+import OkrxBrainstorm from "@/components/atomic-design/molecules/Okrx/Brainstorm/index.vue";
+
+// relative components
+import HuddleUsers from './components/HuddleUsers/index.vue';
+
+defineProps({
   huddle: {
     type: Object,
     required: true

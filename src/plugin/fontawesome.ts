@@ -100,6 +100,7 @@ import {
   faPlus as faPlusSolid,
   faSearch as faSearchSolid,
   faEllipsisH as faEllipsisHSolid,
+  faInfoCircle as faInfoCircleSolid,
 } from '@fortawesome/pro-solid-svg-icons'
 
 library.add(
@@ -199,6 +200,7 @@ library.add(
   faPlusSolid,
   faEllipsisHSolid,
   faCalendar,
+  faInfoCircleSolid,
 )
 
 export default {

@@ -41,10 +41,10 @@ async function beforeEach(to: { matched: any[] }, from: any) {
       to.matched.map((i: { components: { default: any } }) => i.components.default)
     )
     components = components.map((i) => i.default || i)
-  } catch (error) {
+  } catch (error: any) {
     console.error(error)
     if (/^Loading( CSS)? chunk (\d)+ failed\./.test(error.message)) {
-      window.location.reload(true)
+      window.location.reload()
       return
     }
   }
@@ -196,13 +196,13 @@ function callMiddleware(middleware: any[], to: any, from: any) {
  *
  */
 async function getRouteMiddlewares() {
-  const modules = import.meta.glob('@/middlewares/*.js')
+  const modules = import.meta.glob('@/middlewares/*.ts')
   const files: never[] = []
 
   for (const key in modules) {
     const file = await modules[key]()
 
-    files[key.replace(/^.*[\\/]|(\.js$)/g, '')] = file.default
+    files[key.replace(/^.*[\\/]|(\.ts$)/g, '')] = file.default
   }
 
   return files
@@ -263,7 +263,7 @@ function scrollBehavior(
   try {
     match.instances.default.$el.closest('.ps').scrollTop = 0
   } catch (err) {
-    // console.log(err)
+    console.log(err)
   }
 
   return new Promise((resolve) => {

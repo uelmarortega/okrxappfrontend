@@ -8,6 +8,7 @@
     "fortawesome",
     "headlessui",
     "Laravel",
+    "middlewares",
     "Multipane",
     "nocompatible",
     "nprogress",

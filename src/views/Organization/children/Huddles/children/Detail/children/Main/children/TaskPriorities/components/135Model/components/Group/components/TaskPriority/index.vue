@@ -1,6 +1,6 @@
 <template>
   <div class="rounded border bg-white min-h-[50px] p-2" :class="{ 'opacity-80': taskPriority.has_catch_up, 'handle cursor-grab active:cursor-grabbing': !taskPriority.has_catch_up }">
-    <div class="flex mb-3 items-start">
+    <div v-if="task" class="flex mb-3 items-start">
       <div class="grow">
         {{ task.title }}
       </div>

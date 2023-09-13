@@ -2,12 +2,12 @@
   <Modal ref="createJobModal">
     <div class="w-[500px] bg-white rounded">
       <div class="flex items-center border-b px-6 py-4">
-        <p class="font-semibold text-gray-900">Pick a date</p>
+        <p class="font-bold text-gray-900">Pick a date</p>
         <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
       </div>
       <div class="flex flex-col gap-y-4 px-6 py-4">
         <form @keydown="form.onKeydown($event)" @submit.prevent="submit">
-          <datepicker calendar-class="!shadow-none !w-full" v-model="currentDate" :inline="true" name="uniquename">
+          <datepicker calendar-class="!shadow-none !w-full" v-model="currentDate" :inline="true" name="priority_date">
           </datepicker>
 
           <div class="flex items-center justify-between">
@@ -33,9 +33,11 @@ import { Spinner } from 'flowbite-vue'
 // lib
 import Form from '@/lib/Form';
 
+// store
+import { taskPriorityStore } from '@/stores/task/task_priority';
+
 // common components
 import Modal from '@/components/atomic-design/molecules/Modal.vue';
-import { taskPriorityStore } from '@/stores/task/task_priority';
 
 const props = defineProps({
   taskPriority: {
