@@ -42,8 +42,10 @@
         <td class="border-r border-b text-base py-2 px-4">
           <OneOnOneParticipants :oneOnOne="row" :role="'member'" />
         </td>
-        <td class="border-r border-b text-base py-2 px-4">Frequency</td>
-        <td class="border-r border-b text-base py-2 px-4">Time</td>
+        <td class="border-r border-b text-base py-2 px-4">
+          <Frequency isDefaultWeekly :oneOnOne="row" />
+        </td>
+        <td class="border-r border-b text-base py-2 px-4"><Schedule :oneOnOne="row" /></td>
         <td class="border-r border-b text-base py-2 px-4 text-center">Action</td>
       </template>
     </Table>
@@ -61,8 +63,11 @@ import Table from '@/components/atomic-design/molecules/Table.vue'
 
 // relative components
 import OneOnOneParticipants from './components/OneOnOneParticipants/index.vue'
-
 import ClientName from './components/ClientName.vue'
+import Frequency from './components/Frequency.vue'
+import Schedule from './components/Schedule.vue'
+
+// store
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 
 const noData = ref(false)
@@ -74,7 +79,9 @@ const query = computed(() => {
       'oneOnOneUsers.user',
       'oneOnOneUsers.user.profile',
       'oneOnOneUsers.user.organizations',
-      'schedule'
+      'oneOnOneClient',
+      'schedule',
+      'oneOnOneClient.organization'
     ]
   }
 })

@@ -26,6 +26,6 @@ const props = defineProps({
 
 // computed
 const frequencyString = computed(() => GetFrequencyString(props.oneOnOne.schedule))
-const dateStringNotRecurring = computed(() => props.oneOnOne.schedule.start_date)
-const isRecurring = computed(() => props.oneOnOne.schedule.is_recurring)
+const dateStringNotRecurring = computed(() => props.oneOnOne.schedule?.start_date)
+const isRecurring = computed(() => props.oneOnOne.schedule?.is_recurring)
 </script>

@@ -1,3 +1,15 @@
+// npm dependencies
+import { computed, ref } from 'vue';
+import { useRoute, useRouter } from 'vue-router'
+
+// store
+import { userStore } from '@/stores/user';
+
+const route = useRoute()
+const userName = computed(() => userStore().entries.find((i: any) => i.user_id == 4)?.profile.full_name)
+
+
+
 export default [
   {
     path: '/',
@@ -76,6 +88,30 @@ export default [
             name: 'one_on_ones.list',
             component: () => import('@/views/Organization/children/OneOnOnes/children/OneOnOnes/List/index.vue'),
           },
+          {
+            path: 'create',
+            name: 'one_on_ones.create',
+            component: () => import('@/views/Organization/children/OneOnOnes/children/Create/index.vue'),
+            meta: { label: 'Create New' }, 
+            children: [
+              { 
+                path: 'general', name: 'one_on_ones.create.general', 
+                meta: { label: 'Create New' }, 
+                component: () => import('@/views/Organization/children/OneOnOnes/children/Create/children/General/index.vue'), 
+              },
+              { 
+                path: 'schedule', name: 'one_on_ones.create.schedule', 
+                meta: { label: 'Create New' }, 
+                component: () => import('@/views/Organization/children/OneOnOnes/children/Create/children/General/index.vue'), 
+              },
+              { 
+                path: 'macro', name: 'one_on_ones.create.macro', 
+                meta: { label: 'Create New' }, 
+                component: () => import('@/views/Organization/children/OneOnOnes/children/Create/children/General/index.vue'), 
+              }
+            ],
+          },
+          
         ]
       },
       {
@@ -129,33 +165,40 @@ export default [
             name: 'member',
             component: () => import('@/views/Organization/children/TeamMembers/children/Detail/index.vue'),
             redirect: { name: 'member.profile' },
+            meta: { label: userName }, 
             children: [
               {
                 path: 'profile',
                 name: 'member.profile',
+                meta: { label: 'Profile' }, 
                 component: () => import('@/views/Organization/children/TeamMembers/children/Detail/children/Profile/index.vue'),
               },
               {
                 path: 'scoreboards',
                 name: 'member.scoreboards',
+                meta: { label: 'Scoreboards' }, 
                 component: () => import('@/views/Organization/children/TeamMembers/children/Detail/children/Scoreboard/index.vue'),
               },
               {
                 path: 'integrations',
                 name: 'member.integrations',
+                meta: { label: 'Integrations' }, 
               },
               {
                 path: 'employment',
                 name: 'member.employment',
+                meta: { label: 'Employment' }, 
                 component: () => import('@/views/Organization/children/TeamMembers/children/Detail/children/Employment/index.vue'),
               },
               {
                 path: 'notifications',
                 name: 'member.notifications',
+                meta: { label: 'Notifications' }, 
               },
               {
                 path: 'preferences',
                 name: 'member.preferences',
+                meta: { label: 'Preferences' }, 
               },
             ],
           },
@@ -177,5 +220,8 @@ export default [
     path: '/:catchAll(.*)',
     name: 'not-found',
     component: () => import('@/views/PageNotFound.vue')
-  }
+  },
 ]
+
+
+console.log("route::", route)

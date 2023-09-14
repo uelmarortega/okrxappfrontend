@@ -8,7 +8,7 @@ export const oneOnOneStore = defineStore('one_on_one', () => {
       identifier: 'one_on_one_id',
       path: 'one_on_ones'
     },
-    allowComplexProps: false,
+    allowComplexProps: ['schedule', 'one_on_one_client'],
     seedRelatedModels: (one_on_one) => {
       if (one_on_one.one_on_one_users) {
         one_on_one.one_on_one_users.forEach((oneOnOneUsers: any) => {

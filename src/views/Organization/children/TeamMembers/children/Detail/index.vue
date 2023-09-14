@@ -1,9 +1,6 @@
 <template>
   <div class="p-3">
-    <BreadCrumbs
-      :items="getEmploymentTabState === 'employment' ? breadCrumbsList : filteredBreadCrumbs"
-      class="m-0 pb-2 capitalize"
-    />
+    <BreadCrumb />
     <!-- add admin and user permission here -->
     <div class="bg-white flex h-screen">
       <div class="left-panel h-full w-[240px] left-0 top-0 border-r border-gray-200 p-3">
@@ -52,7 +49,6 @@
         </div>
       </div>
 
-
       <!-- add conditional load here - check from old hba for structure -->
       <div
         class="main-content flex-grow-1"
@@ -83,7 +79,7 @@ import { authStore } from '@/stores/auth'
 // common components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
-import BreadCrumbs from '@/components/atomic-design/atoms/BreadCrumbs.vue'
+import BreadCrumb from '@/components/atomic-design/atoms/BreadCrumb.vue'
 
 //store
 const auth = computed(() => authStore().user)
@@ -108,10 +104,10 @@ const currentRoute: any = computed(() => {
 })
 
 const getActiveTab: any = computed(() => {
-  let _activeTab = route.fullPath.split("/").pop()
+  let _activeTab = route.fullPath.split('/').pop()
   let _replace = _activeTab.replace(/_/g, ' ')
 
-  return _replace;
+  return _replace
 })
 
 const getEmploymentTabState: any = computed(() => {
@@ -134,7 +130,7 @@ const breadCrumbsList = computed(() => {
     },
     {
       text: getActiveTab.value
-    },
+    }
   ]
 
   return _list
