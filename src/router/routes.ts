@@ -45,6 +45,7 @@ export default [
       {
         path: 'huddles',
         name: 'huddles',
+        meta: { label: 'Huddles' },
         component: () => import('@/views/Organization/children/Huddles/index.vue'),
         redirect: { name: "huddles.list" },
         children: [
@@ -74,6 +75,34 @@ export default [
               },
             ],
           },
+          {
+            path: 'create',
+            name: 'huddles.create',
+            component: () => import('@/views/Organization/children/Huddles/children/Create/index.vue'),
+            meta: { label: 'Create New' },
+            children: [
+              {
+                path: 'general', name: 'huddles.create.general',
+                component: () => import('@/views/Organization/children/Huddles/children/Create/children/General/index.vue'),
+              },
+              {
+                path: 'members', name: 'huddles.create.members',
+                component: () => import('@/views/Organization/children/Huddles/children/Create/children/Members/index.vue'),
+              },
+              {
+                path: 'schedule', name: 'huddles.create.schedule',
+                component: () => import('@/views/Organization/children/Huddles/children/Create/children/Schedule/index.vue'),
+              },
+              {
+                path: 'purpose', name: 'huddles.create.purpose',
+                component: () => import('@/views/Organization/children/Huddles/children/Create/children/Purpose/index.vue'),
+              },
+              {
+                path: 'misc', name: 'huddles.create.misc',
+                component: () => import('@/views/Organization/children/Huddles/children/Create/children/Misc/index.vue'),
+              }
+            ],
+          },
         ]
       },
       {
@@ -92,26 +121,23 @@ export default [
             path: 'create',
             name: 'one_on_ones.create',
             component: () => import('@/views/Organization/children/OneOnOnes/children/Create/index.vue'),
-            meta: { label: 'Create New' }, 
+            meta: { label: 'Create New' },
             children: [
-              { 
-                path: 'general', name: 'one_on_ones.create.general', 
-                meta: { label: 'Create New' }, 
-                component: () => import('@/views/Organization/children/OneOnOnes/children/Create/children/General/index.vue'), 
+              {
+                path: 'general', name: 'one_on_ones.create.general',
+                component: () => import('@/views/Organization/children/OneOnOnes/children/Create/children/General/index.vue'),
               },
-              { 
-                path: 'schedule', name: 'one_on_ones.create.schedule', 
-                meta: { label: 'Create New' }, 
-                component: () => import('@/views/Organization/children/OneOnOnes/children/Create/children/General/index.vue'), 
+              {
+                path: 'schedule', name: 'one_on_ones.create.schedule',
+                component: () => import('@/views/Organization/children/OneOnOnes/children/Create/children/Schedule/index.vue'),
               },
-              { 
-                path: 'macro', name: 'one_on_ones.create.macro', 
-                meta: { label: 'Create New' }, 
-                component: () => import('@/views/Organization/children/OneOnOnes/children/Create/children/General/index.vue'), 
+              {
+                path: 'macro', name: 'one_on_ones.create.macro',
+                component: () => import('@/views/Organization/children/OneOnOnes/children/Create/children/Macro/index.vue'),
               }
             ],
           },
-          
+
         ]
       },
       {
@@ -165,40 +191,40 @@ export default [
             name: 'member',
             component: () => import('@/views/Organization/children/TeamMembers/children/Detail/index.vue'),
             redirect: { name: 'member.profile' },
-            meta: { label: userName }, 
+            meta: { label: userName },
             children: [
               {
                 path: 'profile',
                 name: 'member.profile',
-                meta: { label: 'Profile' }, 
+                meta: { label: 'Profile' },
                 component: () => import('@/views/Organization/children/TeamMembers/children/Detail/children/Profile/index.vue'),
               },
               {
                 path: 'scoreboards',
                 name: 'member.scoreboards',
-                meta: { label: 'Scoreboards' }, 
+                meta: { label: 'Scoreboards' },
                 component: () => import('@/views/Organization/children/TeamMembers/children/Detail/children/Scoreboard/index.vue'),
               },
               {
                 path: 'integrations',
                 name: 'member.integrations',
-                meta: { label: 'Integrations' }, 
+                meta: { label: 'Integrations' },
               },
               {
                 path: 'employment',
                 name: 'member.employment',
-                meta: { label: 'Employment' }, 
+                meta: { label: 'Employment' },
                 component: () => import('@/views/Organization/children/TeamMembers/children/Detail/children/Employment/index.vue'),
               },
               {
                 path: 'notifications',
                 name: 'member.notifications',
-                meta: { label: 'Notifications' }, 
+                meta: { label: 'Notifications' },
               },
               {
                 path: 'preferences',
                 name: 'member.preferences',
-                meta: { label: 'Preferences' }, 
+                meta: { label: 'Preferences' },
               },
             ],
           },
