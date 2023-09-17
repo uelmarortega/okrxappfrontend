@@ -141,16 +141,40 @@ export default [
         ]
       },
       {
-        path: 'win-wins',
-        name: 'win-wins',
+        path: 'win_wins',
+        name: 'win_wins',
         meta: { label: 'WIN:WIN Agreements' },
         component: () => import('@/views/Organization/children/WinWins/index.vue'),
-        redirect: { name: 'win-wins.list' },
+        redirect: { name: 'win_wins.list' },
         children: [
           {
             path: 'list',
-            name: 'win-wins.list',
+            name: 'win_wins.list',
             component: () => import('@/views/Organization/children/WinWins/children/List/index.vue'),
+          },
+          {
+            path: 'create',
+            name: 'win_wins.create',
+            component: () => import('@/views/Organization/children/WinWins/children/Create/index.vue'),
+            meta: { label: 'Create New' },
+            children: [
+              {
+                path: 'overview', name: 'win_wins.create.general',
+                // component: () => import('@/views/Organization/children/WinWins/children/Create/children/General/index.vue'),
+              },
+              {
+                path: 'schedule', name: 'win_wins.create.schedule',
+                // component: () => import('@/views/Organization/children/WinWins/children/Create/children/Schedule/index.vue'),
+              },
+              {
+                path: 'feedback_forms', name: 'win_wins.create.feedback_forms',
+                // component: () => import('@/views/Organization/children/WinWins/children/Create/children/FeedbackForms/index.vue'),
+              },
+              {
+                path: 'components', name: 'win_wins.create.components',
+                // component: () => import('@/views/Organization/children/WinWins/children/Create/children/Components/index.vue'),
+              }
+            ],
           },
         ]
       },
@@ -165,6 +189,30 @@ export default [
             path: 'list',
             name: 'retrospectives.list',
             component: () => import('@/views/Organization/children/Retrospectives/children/List/index.vue'),
+          },
+          {
+            path: 'create',
+            name: 'retrospectives.create',
+            component: () => import('@/views/Organization/children/Retrospectives/children/Create/index.vue'),
+            meta: { label: 'Create New' },
+            children: [
+              {
+                path: 'general', name: 'retrospectives.create.general',
+                // component: () => import('@/views/Organization/children/Retrospectives/children/Create/children/General/index.vue'),
+              },
+              {
+                path: 'participants', name: 'retrospectives.create.participants',
+                // component: () => import('@/views/Organization/children/Retrospectives/children/Create/children/Schedule/index.vue'),
+              },
+              {
+                path: 'retro_format', name: 'retrospectives.create.retro_format',
+                // component: () => import('@/views/Organization/children/Retrospectives/children/Create/children/FeedbackForms/index.vue'),
+              },
+              {
+                path: 'misc', name: 'retrospectives.create.misc',
+                // component: () => import('@/views/Organization/children/Retrospectives/children/Create/children/Components/index.vue'),
+              }
+            ],
           },
         ]
       },
