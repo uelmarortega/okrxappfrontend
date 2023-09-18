@@ -23,10 +23,10 @@
           >
             Schedule
           </th>
+          <th class="px-4 py-2 text-gray-700 text-left border-r font-bold text-base">Member</th>
           <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
             Type of Review
           </th>
-          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Template</th>
           <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
             Leader/Facilitator
           </th>
@@ -37,12 +37,20 @@
         </tr>
       </template>
       <template v-slot:body="row">
-        <td class="border-r border-b text-base py-2 px-4">status</td>
-        <td class="border-r border-b text-base py-2 px-4">schedule</td>
-        <td class="border-r border-b text-base py-2 px-4">Type of Review</td>
-        <td class="border-r border-b text-base py-2 px-4">Template</td>
-        <td class="border-r border-b text-base py-2 px-4">Leader/Facilitator</td>
-        <td class="border-r border-b text-base py-2 px-4">Client</td>
+        <td class="border-r border-b text-base py-2 px-4"><Status :status="row.status" /></td>
+        <td class="border-r border-b text-base py-2 px-4">
+          <p class="whitespace-nowrap flex" v-if="row.schedule">
+            @ <TimeSchedule :winWin="row" class="ml-1" />
+          </p>
+        </td>
+        <td class="border-r border-b text-base py-2 px-4">
+          <WinWinParticipants :winWin="row" :participantId="row.user_id" />
+        </td>
+        <td class="border-r border-b text-base py-2 px-4">{{ row.review_type }}</td>
+        <td class="border-r border-b text-base py-2 px-4">
+          <WinWinParticipants :winWin="row" :participantId="row.facilitator_id" />
+        </td>
+        <td class="border-r border-b text-base py-2 px-4"><ClientName :winWin="row" /></td>
         <td class="border-r border-b text-base py-2 px-4 text-center">Details</td>
       </template>
     </Table>
@@ -57,14 +65,27 @@ import { computed, ref, watch } from 'vue'
 
 // common components
 import Table from '@/components/atomic-design/molecules/Table.vue'
+import Status from '@/components/atomic-design/atoms/Status.vue'
 
 // relative components
+import WinWinParticipants from './components/WinWinParticipants/index.vue'
+import ClientName from './components/ClientName.vue'
+import TimeSchedule from './components/TimeSchedule.vue'
 
+// store
 import { winWinReportStore } from '@/stores/win_Win/win_win_report'
 
 const noData = ref(false)
 const query = computed(() => {
-  return {}
+  return {
+    eager_loads: [
+      'schedule',
+      'user.profile',
+      'facilitator.profile',
+      'winWinReportClient',
+      'winWinReportClient.organization'
+    ]
+  }
 })
 
 function handleWhenLoaded(data: any) {

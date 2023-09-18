@@ -1,6 +1,6 @@
 <template>
   <div class="p-3">
-    <p class="font-semibold text-[20px]">Huddles</p>
+    <!-- <p class="font-semibold text-[20px]">Huddles</p>
     <p class="text-base text-gray-600 mb-5">
       Huddles are a great way to keep your team in sync. You can create a huddle for your team and
       invite your team.
@@ -12,7 +12,7 @@
           <Fa :icon="['fal', 'fa-search']" />
         </button>
       </div>
-    </div>
+    </div> -->
     <Table
       v-if="!noData"
       ref="jobPostTable"
