@@ -1,6 +1,6 @@
 <template>
   <div>
-    <Create :menus="menuItems" :module-name="moduleName" />
+    <Create :menus="menuItems" :module-name="moduleName" :module-list="moduleList" />
   </div>
 </template>
 
@@ -37,5 +37,6 @@ menuItems.value = [
 ]
 
 const moduleName = ref('Huddle')
+const moduleList = ref('huddles.list')
 
 </script>

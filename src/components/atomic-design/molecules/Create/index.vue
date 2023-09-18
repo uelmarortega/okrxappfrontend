@@ -6,7 +6,7 @@
         <div class="bg-white shadow-md rounded-md">
           <div class="border-b p-4 flex items-center">
             <div class="text-lg text-gray-900 mb-0 mr-auto capitalize">Create New {{ moduleName }}</div>
-            <p class="cursor-pointer text-red-500 mb-0 ml-auto mr-3">Discard</p>
+            <p @click="discard" class="cursor-pointer text-red-500 mb-0 ml-auto mr-3">Discard</p>
             <Button type="button" outline class="rounded-md">
               <spinner class="inline-block mr-2" />
               Save
@@ -39,7 +39,7 @@
           </div>
 
           <div class="border-t border-b p-3 flex items-center">
-            <p class="cursor-pointer text-red-500 mb-0 ml-auto mr-3">Discard</p>
+            <p @click="discard" class="cursor-pointer text-red-500 mb-0 ml-auto mr-3">Discard</p>
             <Button type="button" outline>
               <spinner class="inline-block mr-2" />
               Save
@@ -55,6 +55,7 @@
 // npm dependencies
 import { computed, ref } from 'vue'
 import { Button, Spinner } from 'flowbite-vue'
+import Swal from 'sweetalert2';
 
 // common components
 import BreadCrumb from '@/components/atomic-design/atoms/BreadCrumb.vue'
@@ -62,9 +63,18 @@ import BreadCrumb from '@/components/atomic-design/atoms/BreadCrumb.vue'
 // lib
 import Form from '@/lib/Form'
 
+// store
+import { useRoute, useRouter } from 'vue-router'
+const route = useRoute()
+const router = useRouter()
+
 // props
 const props = defineProps({
   moduleName: {
+    type: String,
+    required: true
+  },
+  moduleList: {
     type: String,
     required: true
   },
@@ -73,6 +83,27 @@ const props = defineProps({
     required: true
   },
 })
+
+function discard() {
+  Swal.fire({
+    title: `Discard Create ${props.moduleName}`,
+    text: "Are you sure?",
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: '#3085d6',
+    cancelButtonColor: '#d33',
+    confirmButtonText: 'Confirm',
+    showLoaderOnConfirm: true,
+    allowOutsideClick: () => !Swal.isLoading(),
+  }).then((result) => {
+    if (result.isConfirmed) {
+      Swal.close()
+      router.push({
+        name: props.moduleList,
+      })
+    }
+  })
+}
 
 
 </script>

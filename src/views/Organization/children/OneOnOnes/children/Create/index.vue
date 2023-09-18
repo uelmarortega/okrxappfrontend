@@ -1,6 +1,6 @@
 <template>
   <div>
-    <Create :menus="menuItems" :module-name="moduleName" />
+    <Create :menus="menuItems" :module-name="moduleName" :module-list="moduleList" />
   </div>
 </template>
 
@@ -29,5 +29,6 @@ menuItems.value = [
 ]
 
 const moduleName = ref('1:1 Meeting Room')
+const moduleList = ref('one_on_ones.list')
 
 </script>
