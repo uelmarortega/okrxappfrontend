@@ -11,19 +11,19 @@
     >
       <template v-slot:header>
         <tr class="bg-gray-50 text-center th:border-r">
-          <th class="px-4 py-2 text-gray-700 text-left border-r font-bold text-base">
+          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
             Client Name
           </th>
-          <th class="px-4 py-2 text-gray-700 text-left border-r font-bold text-base">Room Name</th>
-          <th class="px-4 py-2 text-gray-700 text-left border-r font-bold text-base">Leader</th>
-          <th class="px-4 py-2 text-gray-700 text-left border-r font-bold text-base">Member</th>
+          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Room Name</th>
+          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Leader</th>
+          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Member</th>
           <th
             style="width: 170px"
             class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base"
           >
             Frequency
           </th>
-          <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center font-bold text-base">
+          <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
             Time
           </th>
           <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center font-bold text-base">

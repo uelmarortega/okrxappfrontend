@@ -23,14 +23,14 @@
           >
             Schedule
           </th>
-          <th class="px-4 py-2 text-gray-700 text-left border-r font-bold text-base">Member</th>
+          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Member</th>
           <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
             Type of Review
           </th>
           <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
             Leader/Facilitator
           </th>
-          <th class="px-4 py-2 text-gray-700 text-center font-bold text-base">Client</th>
+          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Client</th>
           <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center font-bold text-base">
             Details
           </th>
@@ -40,7 +40,7 @@
         <td class="border-r border-b text-base py-2 px-4"><Status :status="row.status" /></td>
         <td class="border-r border-b text-base py-2 px-4">
           <p class="whitespace-nowrap flex" v-if="row.schedule">
-            @ <TimeSchedule :winWin="row" class="ml-1" />
+           {{ useDateFormatter().formatDate(row.schedule.start_date) }} @ <TimeSchedule :winWin="row" class="ml-1" />
           </p>
         </td>
         <td class="border-r border-b text-base py-2 px-4">
@@ -71,6 +71,7 @@ import Status from '@/components/atomic-design/atoms/Status.vue'
 import WinWinParticipants from './components/WinWinParticipants/index.vue'
 import ClientName from './components/ClientName.vue'
 import TimeSchedule from './components/TimeSchedule.vue'
+import { useDateFormatter } from '@/composables/utils/useDateFormatter';
 
 // store
 import { winWinReportStore } from '@/stores/win_Win/win_win_report'
