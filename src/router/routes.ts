@@ -122,6 +122,7 @@ export default [
             name: 'one_on_ones.create',
             component: () => import('@/views/Organization/children/OneOnOnes/children/Create/index.vue'),
             meta: { label: 'Create New' },
+            redirect: { name: 'one_on_ones.create.general' },
             children: [
               {
                 path: 'general', name: 'one_on_ones.create.general',

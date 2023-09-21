@@ -3,7 +3,7 @@
     <div class="p-4 h-full flex-grow flex flex-col">
       <div class="mb-4"><BreadCrumb /></div>
       <form class="p-3 tw-container" id="1_1_meeting_form">
-        <div class="bg-white shadow-md rounded-md">
+        <div class="bg-white shadow-xl rounded-md">
           <div class="border-b p-4 flex items-center">
             <div class="text-lg text-gray-900 mb-0 mr-auto capitalize">Create New {{ moduleName }}</div>
             <p class="cursor-pointer text-red-500 mb-0 ml-auto mr-3">Discard</p>
@@ -13,8 +13,8 @@
             </Button>
           </div>
 
-          <div class="flex min-h2-600">
-            <div class="border-r p-4 relative w-[200px]">
+          <div class="flex min-h-[600px]">
+            <div class="border-r p-4 relative w-[260px]">
               <div class="listed-links">
 
                 <RouterLink
@@ -35,7 +35,7 @@
                 </RouterLink>
               </div>
             </div>
-            <router-view class="p-4"></router-view>
+            <router-view class="p-6 w-full" :form="form"></router-view>
           </div>
 
           <div class="border-t border-b p-3 flex items-center">
@@ -70,6 +70,10 @@ const props = defineProps({
   },
   menus: {
     type: Array,
+    required: true
+  },
+  form: {
+    type: Object,
     required: true
   },
 })
