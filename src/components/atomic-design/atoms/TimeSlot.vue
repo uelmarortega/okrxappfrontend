@@ -2,7 +2,7 @@
   <select
     id="times"
     name="select"
-    class="py-[0.375rem] pl-[0.75rem] pr-[1.75rem] font-normal leading-normal bg-white border border-gray-500 hover:border hover:border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-2 focus:ring-blue-300 block w-full select-icon"
+    class="h-[calc(1.5em+0.75rem+2px)] py-[0.375rem] pl-[0.75rem] pr-[1.75rem] font-normal leading-normal bg-white border border-gray-500 hover:border hover:border-gray-300 text-gray-900 text-sm rounded-[0.35rem] focus:ring-2 focus:ring-blue-300 block w-full select-icon"
     @change="$emit('update:modelValue', $event.target.value)"
   >
     <option

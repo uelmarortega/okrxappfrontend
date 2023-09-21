@@ -1,5 +1,5 @@
 <template>
-  <div class="flex items-center space-x-2">
+  <div class="flex items-center space-x-4">
     <TimeSlot v-model="form.start_time" />
     <Fa :icon="['fal', 'arrow-right']" />
     <TimeSlot v-model="form.end_time" />

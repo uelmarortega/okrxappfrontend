@@ -35,7 +35,7 @@
                 </RouterLink>
               </div>
             </div>
-            <router-view class="p-6 w-full" :form="form"></router-view>
+            <router-view class="p-6 grow" :form="form"></router-view>
           </div>
 
           <div class="border-t border-b p-3 flex items-center">

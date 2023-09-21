@@ -158,22 +158,23 @@ export default [
             name: 'win_wins.create',
             component: () => import('@/views/Organization/children/WinWins/children/Create/index.vue'),
             meta: { label: 'Create New' },
+            redirect: { name: 'win_wins.create.general' },
             children: [
               {
                 path: 'overview', name: 'win_wins.create.general',
-                // component: () => import('@/views/Organization/children/WinWins/children/Create/children/General/index.vue'),
+                component: () => import('@/views/Organization/children/WinWins/children/Create/General/index.vue'),
               },
               {
                 path: 'schedule', name: 'win_wins.create.schedule',
-                // component: () => import('@/views/Organization/children/WinWins/children/Create/children/Schedule/index.vue'),
+                component: () => import('@/views/Organization/children/WinWins/children/Create/Schedule/index.vue'),
               },
               {
                 path: 'feedback_forms', name: 'win_wins.create.feedback_forms',
-                // component: () => import('@/views/Organization/children/WinWins/children/Create/children/FeedbackForms/index.vue'),
+                component: () => import('@/views/Organization/children/WinWins/children/Create/FeedbackForms/index.vue'),
               },
               {
                 path: 'components', name: 'win_wins.create.components',
-                // component: () => import('@/views/Organization/children/WinWins/children/Create/children/Components/index.vue'),
+                component: () => import('@/views/Organization/children/WinWins/children/Create/Components/index.vue'),
               }
             ],
           },

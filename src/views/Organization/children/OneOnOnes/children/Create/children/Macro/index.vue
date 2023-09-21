@@ -1,5 +1,5 @@
 <template>
-  <div class="w-full p-4">
+  <div>
     <h6 class="font-normal text-black">Macro Instructions</h6>
     <p class="text-sm mb-5">
       Activate or de-activate macro-instruction available during your 1-on-1 meeting
