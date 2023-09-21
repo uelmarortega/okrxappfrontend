@@ -24,7 +24,7 @@ import { computed } from 'vue'
 const props = defineProps({
   modelValue: {
     type: String
-  },
+  }
 })
 
 const meetingTimes = computed(() => {
@@ -45,6 +45,7 @@ const meetingTimes = computed(() => {
 
 <style scoped>
 .select-icon {
-  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='5'%3E%3Cpath fill='%232F385B' d='M2 0L0 2h4zm0 5L0 3h4z'/%3E%3C/svg%3E");
+  background: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='5'%3E%3Cpath fill='%232F385B' d='M2 0L0 2h4zm0 5L0 3h4z'/%3E%3C/svg%3E")
+    no-repeat right 0.75rem center/8px 10px;
 }
 </style>

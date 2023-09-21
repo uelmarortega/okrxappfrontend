@@ -1,14 +1,8 @@
 <template>
   <div class="space-y-1">
-    <template v-for="option in recuringOptions" :key="option">
-      <div class="flex space-x-0.5">
-        <Radio name="default radio" v-model="form.is_recurring" :value="option.value" :checked="form.is_recurring === true">
-          <label>{{ option.text }}</label>
-        </Radio>
-      </div>
-    </template>
-    <div class="w-1/4">
-      <Select v-model="form.frequency" :options="frequencyOptions" />
+    <RadioGroup v-model="form.is_recurring" :options="recuringOptions" name="is-recurring" />
+    <div class="w-1/4" v-if="form.is_recurring">
+      <Select v-model="form.frequency" :options="frequencyOptions" size="sm" />
     </div>
   </div>
 </template>
@@ -16,7 +10,7 @@
 <script setup lang="ts">
 // common lib
 // import GetFrequencyString from '~/lib/Schedule/GetFrequencyString'
-import Radio from '@/components/atomic-design/atoms/Radio.vue'
+import RadioGroup from '@/components/atomic-design/molecules/RadioGroup.vue'
 import Select from '@/components/atomic-design/atoms/Select.vue'
 import { computed } from 'vue'
 

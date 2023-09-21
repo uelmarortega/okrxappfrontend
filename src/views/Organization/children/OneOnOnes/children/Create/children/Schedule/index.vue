@@ -46,7 +46,6 @@
 </template>
 
 <script setup>
-import { computed, ref } from 'vue'
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import YesNoToggle from '@/components/atomic-design/atoms/YesNoToggle.vue'
 import TimeSelect from '@/components/atomic-design/molecules/TimeSelect.vue'
@@ -58,12 +57,4 @@ const props = defineProps({
     required: true
   }
 })
-
-const frequency = [
-  { name: 'Daily', value: 'day' },
-  { name: 'Every Weekday', value: 'every-weekday' },
-  { name: 'Weekly', value: 'week' },
-  { name: 'Monthly', value: 'month' },
-  { name: 'Yearly', value: 'year' }
-]
 </script>

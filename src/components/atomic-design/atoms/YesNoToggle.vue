@@ -12,15 +12,14 @@
         {{ modelValue ? 'Yes' : 'No' }}
       </div>
     </div>
-    <span class="ml-2 text-base font-normal text-black leading-normal">{{ label }}</span>
+    <span class="ml-2 text-base font-normal text-black leading-normal" v-if="label">{{ label }}</span>
   </label>
 </template>
 
 <script setup>
 const props = defineProps({
   label: {
-    type: String,
-    required: true
+    type: String
   },
   modelValue: {
     type: Boolean,

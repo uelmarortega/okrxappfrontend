@@ -3,18 +3,11 @@
     <h6 class="mb-4 font-normal text-gray-900">Scheduling</h6>
     <div class="space-y-4">
       <div class="flex space-x-4">
-        <template v-for="option in schedulingOptions" :key="option">
-          <div class="flex space-x-0.5">
-            <Radio
-              name="default radio"
-              v-model="form.is_during_1_on_1"
-              :value="option.value"
-              :checked="form.is_during_1_on_1 === option.value"
-            >
-              <label>{{ option.text }}</label>
-            </Radio>
-          </div>
-        </template>
+        <RadioGroup
+          v-model="form.is_during_1_on_1"
+          :options="schedulingOptions"
+          name="scheduling-options"
+        />
       </div>
       <div class="space-y-1">
         <label for="1_1_session" class="text-[.875rem] text-gray-600 font-normal leading-normal">
@@ -37,7 +30,7 @@
         </div>
       </div>
       <div class="space-y-1">
-        <label for="send_reminders" class="text-[.875rem] text-gray-600 font-normal leading-normal">
+        <label for="send_reminders" class="text-[.875rem] text-gray-900 font-normal leading-normal">
           Send Reminders
         </label>
         <div class="w-1/2">
@@ -53,7 +46,7 @@
 
 <script setup>
 import { computed } from 'vue'
-import Radio from '@/components/atomic-design/atoms/Radio.vue'
+import RadioGroup from '@/components/atomic-design/molecules/RadioGroup.vue'
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import TimeSelect from '@/components/atomic-design/molecules/TimeSelect.vue'
 import Select from '@/components/atomic-design/atoms/Select.vue'
