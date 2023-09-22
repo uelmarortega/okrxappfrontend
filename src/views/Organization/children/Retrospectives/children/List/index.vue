@@ -62,7 +62,7 @@
           </div>
         </td>
         <td class="border-r border-b text-base py-2 px-4">
-          <MemberListView :members="row.retrospective_facilitators" />
+          <MemberListView :members="row.retrospective_facilitators" :moduleType="'retrospective'" />
         </td>
         <td class="border-r border-b text-base py-2 px-4">
           <p class="whitespace-nowrap text-center" v-if="row.schedule">

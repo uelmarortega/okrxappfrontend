@@ -2,7 +2,7 @@
   <div>
     <ul class="member-list flex">
       <li v-for="member in visibleMembers" :key="member.user_id">
-        <Member class="item" :member="member" />
+        <Member class="item" :member="member" :moduleType="moduleType" />
       </li>
       <li v-if="members.length > max">
         <div class="mr-3 pt-2 text-xs text-muted">+ {{ members.length - max }} more</div>
@@ -20,6 +20,10 @@ import Member from './components/Member.vue'
 const props = defineProps({
   members: {
     type: Array,
+    required: true
+  },
+  moduleType: {
+    type: String,
     required: true
   },
   max: {

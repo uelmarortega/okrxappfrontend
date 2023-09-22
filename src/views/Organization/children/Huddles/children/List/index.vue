@@ -20,6 +20,7 @@
       :ajaxUrl="'huddles'"
       identifierField="huddle_id"
       @initialLoaded="handleWhenLoaded"
+      @loaded="mergeLoaded"
     >
       <template v-slot:header>
         <tr class="bg-gray-50 text-center th:border-r">
@@ -30,33 +31,22 @@
             Department
           </th>
           <th
-            style="width: 200px"
+            style="width: 280px"
             class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base whitespace-nowrap"
           >
             Team
           </th>
-          <th
-            style="width: 190px"
-            class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base"
-          >
-            Client
-          </th>
-          <th
-            style="width: 140px"
-            class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base"
-          >
+          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Client</th>
+          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
             Team Members
           </th>
-          <th
-            style="width: 170px"
-            class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base"
-          >
+          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
             Frequency
           </th>
-          <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center font-bold text-base">
+          <th style="width: 110px" class="px-4 py-2 text-gray-700 text-center font-bold text-base">
             Time
           </th>
-          <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center font-bold text-base">
+          <th style="width: 150px" class="px-4 py-2 text-gray-700 text-center font-bold text-base">
             Attendance
           </th>
           <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center font-bold text-base">
@@ -70,20 +60,34 @@
             {{ row.name }}
           </router-link>
         </td>
-        <td class="border-r border-b text-base py-2 px-4">Department</td>
+        <td class="border-r border-b text-base py-2 px-4">
+          <p class="whitespace-nowrap" v-if="row.department">
+            {{ row.department.name }}
+          </p>
+        </td>
         <td class="border-r border-b text-base py-2 px-4">
           {{ row.team_name }}
         </td>
-        <td class="border-r border-b text-base py-2 px-4">Client</td>
-        <td class="border-r border-b text-base py-2 px-4">Team</td>
-        <td class="border-r border-b text-base py-2 px-4">Frequency</td>
-        <td class="border-r border-b text-base py-2 px-4">Time</td>
-        <td class="border-r border-b text-base py-2 px-4 text-center">Attendance</td>
+        <td class="border-r border-b text-base py-2 px-4"><ClientName :huddle="row" /></td>
+        <td class="border-r border-b text-base py-2 px-4">
+          <MemberListView :members="row.huddle_users" :moduleType="'huddle'" />
+        </td>
+        <td class="border-r border-b text-base py-2 px-4 text-center">
+          <DaysInput :value="getFrequencyDays(row)" readOnly />
+        </td>
+        <td class="border-r border-b text-base text-center py-2 px-4">
+          <p class="whitespace-nowrap" v-if="row.schedule">
+            <TimeSchedule :time="row.schedule" class="ml-1" />
+          </p>
+        </td>
+        <td class="border-r border-b text-base py-2 px-4 text-center">
+          <span class="text-xs text-gray-500">Not Available</span>
+        </td>
         <td class="border-r border-b text-base py-2 px-4 text-center">view</td>
       </template>
     </Table>
     <div v-else class="grow mb-20 flex flex-col justify-center items-center">
-      <p class="text-center text-lg font-semibold">No Job Posts available.</p>
+      <p class="text-center text-lg font-semibold">No Huddles available.</p>
     </div>
   </div>
 </template>
@@ -95,12 +99,29 @@ import { computed, ref } from 'vue'
 import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 
 // common components
+import TimeSchedule from '@/components/atomic-design/atoms/TimeSchedule.vue'
 import Table from '@/components/atomic-design/molecules/Table.vue'
+import MemberListView from '@/components/atomic-design/molecules/MemberListView/index.vue'
+
+// relative components
+import ClientName from './components/ClientName.vue'
+import DaysInput from './components/DaysInput/index.vue'
+
+// store
+import { huddleStore } from '@/stores/huddle/huddle'
 
 const noData = ref(false)
 const query = computed(() => {
   return {
-    //
+    eager_loads: [
+      'huddleUsers',
+      'huddleUsers.user',
+      'huddleUsers.user.profile',
+      'department',
+      'schedule',
+      'huddleClient',
+      'huddleClient.organization'
+    ]
   }
 })
 
@@ -108,5 +129,15 @@ function handleWhenLoaded(data: any) {
   if (!data.data.length) {
     noData.value = true
   }
+}
+
+function mergeLoaded(data: any) {
+  huddleStore().merge(data.data)
+}
+
+function getFrequencyDays(huddle: any) {
+  var schedule = huddle.schedule
+
+  return schedule?.frequency_days
 }
 </script>

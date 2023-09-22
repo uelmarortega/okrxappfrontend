@@ -14,7 +14,7 @@ import { computed, ref } from 'vue'
 import ParticipantItem from './components/ParticipantItem.vue'
 
 // stores
-import { userStore } from '@/stores/user';
+import { userStore } from '@/stores/user'
 
 const props = defineProps({
   winWin: {
@@ -30,18 +30,14 @@ const props = defineProps({
 const winwinUsers = computed((): any => {
   var items = []
 
-  if (props.winWin.facilitator.user_id == props.participantId) {
-    var leader = userStore().entries.find(
-      (i: any) => i.user_id === props.participantId
-    )
+  if (props.winWin?.facilitator?.user_id == props.participantId) {
+    var leader = userStore().entries.find((i: any) => i.user_id === props.participantId)
 
     items.push(leader)
   }
 
-  if (props.winWin.user.user_id == props.participantId) {
-    var member = userStore().entries.find(
-      (i: any) => i.user_id === props.participantId
-    )
+  if (props.winWin?.user?.user_id == props.participantId) {
+    var member = userStore().entries.find((i: any) => i.user_id === props.participantId)
 
     items.push(member)
   }

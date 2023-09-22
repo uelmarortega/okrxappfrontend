@@ -40,7 +40,8 @@
         <td class="border-r border-b text-base py-2 px-4"><Status :status="row.status" /></td>
         <td class="border-r border-b text-base py-2 px-4">
           <p class="whitespace-nowrap flex" v-if="row.schedule">
-           {{ useDateFormatter().formatDate(row.schedule.start_date) }} @ <TimeSchedule :winWin="row" class="ml-1" />
+            {{ useDateFormatter().formatDate(row.schedule.start_date) }} @
+            <TimeSchedule :time="row.schedule" class="ml-1" />
           </p>
         </td>
         <td class="border-r border-b text-base py-2 px-4">
@@ -55,7 +56,7 @@
       </template>
     </Table>
     <div v-else class="grow mb-20 flex flex-col justify-center items-center">
-      <p class="text-center text-lg font-semibold">No Users Available.</p>
+      <p class="text-center text-lg font-semibold">No WIN:WINs Available.</p>
     </div>
   </div>
 </template>
@@ -66,12 +67,12 @@ import { computed, ref, watch } from 'vue'
 // common components
 import Table from '@/components/atomic-design/molecules/Table.vue'
 import Status from '@/components/atomic-design/atoms/Status.vue'
+import TimeSchedule from '@/components/atomic-design/atoms/TimeSchedule.vue'
 
 // relative components
 import WinWinParticipants from './components/WinWinParticipants/index.vue'
 import ClientName from './components/ClientName.vue'
-import TimeSchedule from './components/TimeSchedule.vue'
-import { useDateFormatter } from '@/composables/utils/useDateFormatter';
+import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 
 // store
 import { winWinReportStore } from '@/stores/win_Win/win_win_report'

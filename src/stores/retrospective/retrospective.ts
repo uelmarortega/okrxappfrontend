@@ -1,6 +1,6 @@
 import useCrud from '@/composables/pinia/useCrud'
 import { defineStore } from 'pinia'
-import { userStore } from '../user'
+import { retrospectiveUserStore } from './retrospective_user'
 
 export const retrospectiveStore = defineStore('retrospective', () => {
   const crud = useCrud({
@@ -9,7 +9,14 @@ export const retrospectiveStore = defineStore('retrospective', () => {
       path: 'retrospectives'
     },
     allowComplexProps: false,
-    seedRelatedModels: null
+    seedRelatedModels: (retrospective) => {
+      if (retrospective.retrospective_facilitators) {
+        retrospective.retrospective_facilitators.forEach((retroUsers: any) => {
+          retrospectiveUserStore().insert(retroUsers)
+        })
+      }
+      
+    }
   })
 
   return {

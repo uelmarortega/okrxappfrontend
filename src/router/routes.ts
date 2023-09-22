@@ -278,10 +278,76 @@ export default [
           },
         ]
       },
+      // {
+      //   path: 'reporting',
+      //   name: 'reporting',
+      //   meta: { label: 'Reports' },
+      //   component: () => import('@/views/Organization/children/Reports/index.vue'),
+      //   redirect: { name: 'report_outs' },
+      //   children: [
+      //     {
+      //       path: 'report_outs',
+      //       name: 'report_outs',
+      //       meta: { label: 'Report Out' },
+      //       component: () => import('@/views/Organization/children/Reports/index.vue'),
+      //       redirect: { name: 'report_outs.index' },
+
+      //       children: [
+      //         {
+      //           path: '/',
+      //           name: 'report_outs.index',
+      //           component: () => import('@/views/Organization/children/Reports/children/ReportOuts/children/List/index.vue'),
+      //         }
+      //       ]
+      //     },
+      //     // {
+      //     //   path: 'huddles',
+      //     //   name: 'reporting.huddles',
+      //     //   meta: { label: 'Huddles' },
+      //     //   // component: () => import('@/views/Organization/children/ReportOuts/index.vue'),
+      //     // },
+      //     // {
+      //     //   path: 'one_on_ones',
+      //     //   name: 'reporting.one_on_ones',
+      //     //   meta: { label: '1:1 Meetings' },
+      //     //   // component: () => import('@/views/Organization/children/ReportOuts/index.vue'),
+      //     // },
+      //     // {
+      //     //   path: 'win_win_agreements',
+      //     //   name: 'reporting.win_win_agreements',
+      //     //   meta: { label: 'WIN:WIN Agreements' },
+      //     //   // component: () => import('@/views/Organization/children/ReportOuts/index.vue'),
+      //     // },
+      //     // {
+      //     //   path: 'login_reports',
+      //     //   name: 'reporting.login_reports',
+      //     //   meta: { label: 'Logins' },
+      //     //   // component: () => import('@/views/Organization/children/ReportOuts/index.vue'),
+      //     // },
+      //   ]
+
+      // },
       {
-        path: 'reports',
-        name: 'reports',
+        path: 'reporting',
+        name: 'reporting',
+        meta: { label: 'Reports' },
         component: () => import('@/views/Organization/children/Reports/index.vue'),
+        redirect: { name: 'report_outs.index' },
+        children: [
+          {
+            path: 'report_outs',
+            name: 'report_outs.index',
+            meta: { label: 'Report Out' },
+            component: () => import('@/views/Organization/children/Reports/children/ReportOuts/children/List/index.vue'),
+            children: [
+              {
+                path: '/',
+                name: 'report_outs.list',
+                component: () => import('@/views/Organization/children/Reports/children/ReportOuts/children/List/index.vue'),
+              }
+            ]
+          }
+        ]
       },
       {
         path: 'settings',

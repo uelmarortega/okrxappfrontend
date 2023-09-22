@@ -14,7 +14,9 @@
           <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
             Client Name
           </th>
-          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Room Name</th>
+          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+            Room Name
+          </th>
           <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Leader</th>
           <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Member</th>
           <th
@@ -23,7 +25,10 @@
           >
             Frequency
           </th>
-          <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+          <th
+            style="width: 170px"
+            class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base"
+          >
             Time
           </th>
           <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center font-bold text-base">
@@ -45,12 +50,16 @@
         <td class="border-r border-b text-base py-2 px-4">
           <Frequency isDefaultWeekly :oneOnOne="row" />
         </td>
-        <td class="border-r border-b text-base py-2 px-4"><Schedule :oneOnOne="row" /></td>
+        <td class="border-r border-b text-base text-center py-2 px-4">
+          <p class="whitespace-nowrap" v-if="row.schedule">
+            <TimeSchedule :time="row.schedule" class="ml-1" />
+          </p>
+        </td>
         <td class="border-r border-b text-base py-2 px-4 text-center">Action</td>
       </template>
     </Table>
     <div v-else class="grow mb-20 flex flex-col justify-center items-center">
-      <p class="text-center text-lg font-semibold">No Users Available.</p>
+      <p class="text-center text-lg font-semibold">No 1:1s Available.</p>
     </div>
   </div>
 </template>
@@ -60,12 +69,12 @@ import { computed, ref, watch } from 'vue'
 
 // common components
 import Table from '@/components/atomic-design/molecules/Table.vue'
+import TimeSchedule from '@/components/atomic-design/atoms/TimeSchedule.vue'
 
 // relative components
 import OneOnOneParticipants from './components/OneOnOneParticipants/index.vue'
 import ClientName from './components/ClientName.vue'
 import Frequency from './components/Frequency.vue'
-import Schedule from './components/Schedule.vue'
 
 // store
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'

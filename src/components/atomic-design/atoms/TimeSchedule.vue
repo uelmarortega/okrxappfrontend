@@ -14,14 +14,14 @@ import GetZonedTimeToUtc from '@/lib/Schedule/GetZonedTimeToUtc'
 
 // props
 const props = defineProps({
-  winWin: {
+  time: {
     type: Object,
     required: true
   }
 })
 
 const timeSlot = computed(() => {
-  var date = GetZonedTimeToUtc(props.winWin.schedule, props.winWin.schedule?.start_time)
+  var date = GetZonedTimeToUtc(props.time, props.time?.start_time)
   return format(date, 'h:mm	a')
 })
 </script>
