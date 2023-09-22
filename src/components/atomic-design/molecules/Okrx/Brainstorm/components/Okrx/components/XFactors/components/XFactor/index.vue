@@ -10,7 +10,7 @@
         class="pl-8 border-0 text-gray-900 text-sm focus:ring-blue-500 focus:border-blue-500 block w-full p-1 px-3"
         placeholder="Type your XFactor here" required>
 
-      <div class="options absolute right-[10px] top-[50%] translate-y-[-50%]">
+      <div class="options absolute right-[10px] top-[50%] translate-y-[-50%] z-10">
         <div class="flex space-x-3">
           <Converter :okrx="okrx" v-if="showConvertButton" />
           <Options :okrx="okrx" />

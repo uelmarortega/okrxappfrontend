@@ -63,6 +63,9 @@ import {
   faPhoneHangup,
   faClose,
   faCalendar,
+  faChevronCircleLeft,
+  faChevronCircleRight,
+  faHeadset,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -201,6 +204,9 @@ library.add(
   faEllipsisHSolid,
   faCalendar,
   faInfoCircleSolid,
+  faChevronCircleLeft,
+  faChevronCircleRight,
+  faHeadset,
 )
 
 export default {

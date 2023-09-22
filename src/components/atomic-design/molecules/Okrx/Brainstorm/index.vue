@@ -23,7 +23,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, onMounted, ref, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
 
 // store
 import { okrxStore } from '@/stores/okrx/okrx';

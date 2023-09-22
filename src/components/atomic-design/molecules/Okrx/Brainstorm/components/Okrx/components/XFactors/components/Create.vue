@@ -4,20 +4,16 @@
       <XFactorIcon/>
     </div>
     <input ref="input" v-model="form.xfactor_statement" type="text"
-      :id="`xfactor_statement_${props.okrxableType}_${props.okrxableId}`"
       :class="form.errors.any() ? '!border-danger focus:ring-red-500' : ''" @keydown.enter="submit"
       @keydown="form.errors.clear('xfactor_statement')"
       class="bg-gray-50 border border-dashed border-gray-300 hover:border-gray-500 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-1 px-3 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
       placeholder="Type your XFactor here" required>
 
-    <Tooltip v-if="form.errors.any()" ref="tooltip"
-      :triggerElId="`xfactor_statement_${props.okrxableType}_${props.okrxableId}`" placement="left">
-      <ul class="text-danger text-left">
-        <li v-for="(error, index) in form.errors.all()" :key="index">
-          {{ error[0] }}
-        </li>
-      </ul>
-    </Tooltip>
+    <ul class="text-danger text-left">
+      <li v-for="(error, index) in form.errors.all()" :key="index">
+        {{ error[0] }}
+      </li>
+    </ul>
   </div>
 </template>
 <script setup lang="ts">

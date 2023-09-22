@@ -1,0 +1,236 @@
+<template>
+  <button @click="show" v-tippy="'Covert to Scoreboard'">
+    <ScoreboardIcon />
+  </button>
+  <Modal ref="modal">
+    <div class="w-[1100px] bg-white rounded">
+      <div class="flex items-center border-b px-6 py-4">
+        <p class="font-bold text-gray-900">Pick a date</p>
+        <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
+      </div>
+      <div v-if="parentOkrx" class="border-b p-3">
+        <div class="grid grid-cols-5 gap-4">
+          <div class="col-span-1 py-3 font-semibold">
+            Objective/KR1
+          </div>
+          <div class="col-span-4">
+            <div class="border rounded mb-2">
+              <div class="flex items-center" :class="{ 'border-b': parentOkrx.key_result_statement }">
+                <div class="pl-3">
+                  <ObjectiveIcon />
+                </div>
+                <div class="py-2 px-3">
+                  {{ parentOkrx.objective_statement }}
+                </div>
+              </div>
+              <div class="flex items-center" v-if="parentOkrx.key_result_statement">
+                <div class="pl-3">
+                  <KeyResultIcon />
+                </div>
+                <div class="py-2 px-3">
+                  {{ parentOkrx.key_result_statement }}
+                </div>
+              </div>
+            </div>
+            <div class="text-sm text-gray-500">
+              Stay focused on what it is your need to achieve.
+            </div>
+          </div>
+        </div>
+      </div>
+      <form @submit.prevent="saveAsDraft" @keydown="form.onKeydown($event)">
+        <div class="gap-y-4">
+          <div class="p-3">
+            <div class="grid grid-cols-5 gap-4 mt-3">
+              <div class="col-span-1 py-3">
+                <!--  -->
+              </div>
+              <div class="col-span-4 flex">
+                <XFactorIcon class="inline-block mr-2" />
+                <div>
+                  XFactor Details
+                  <div class="text-gray-500">
+                    Identify the XFactor that will help you achieve your objective.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="grid grid-cols-5 gap-4 mt-3">
+              <div class="col-span-1 py-3 font-semibold">
+                XFactor Statement
+              </div>
+              <div class="col-span-4">
+                <FormInput inputClass="text-sm" :form="form" field="xfactor_statement"
+                  placeholder="e.g Lead Outbound Calls" />
+              </div>
+            </div>
+            <div class="grid grid-cols-5 gap-4 mt-3">
+              <div class="col-span-1 py-3">
+                Verb
+              </div>
+              <div class="col-span-4">
+                <FormInput inputClass="text-sm" :form="form" field="action" placeholder="e.g Deliver" />
+              </div>
+            </div>
+            <Quantity :form="form" />
+            <div class="grid grid-cols-5 gap-4 mt-3">
+              <div class="col-span-1 py-3">
+                To Measure
+              </div>
+              <div class="col-span-4">
+                <FormInput inputClass="text-sm" :form="form" field="measure" placeholder="e.g outbound calls" />
+              </div>
+            </div>
+            <div class="grid grid-cols-5 gap-4 mt-3">
+              <div class="col-span-1 py-3">
+                Quality
+              </div>
+              <div class="col-span-4">
+                <FormInput inputClass="text-sm" :form="form" field="quality" placeholder="e.g using the latest matrix" />
+              </div>
+            </div>
+            <Consistency :form="form" />
+            <ByWhen :form="form" />
+          </div>
+          <div class="p-3">
+            <StatementPreview :form="form" />
+          </div>
+          <div class="border-t p-4 flex">
+            <div>
+              {{ okrx.okrxable_type }}
+            </div>
+            <div class="ml-auto space-x-3">
+              <Button :disabled="form.busy" type="submit" outline>
+                <spinner class="inline-block mr-2" v-if="form.busy && form.status == 'draft'" />
+                Save and Exit
+              </Button>
+              <Button :disabled="form.busy" type="button" @click="convert">
+                <spinner class="inline-block mr-2" v-if="form.busy && form.status == 'active'" />
+                Convert to Scoreboard
+              </Button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </Modal>
+</template>
+<script setup lang="ts">
+// npm dependencies
+import { computed, ref, watch } from 'vue';
+import { Button, Spinner } from 'flowbite-vue';
+
+// lib
+import Form from '@/lib/Form';
+
+// store
+import { userStore } from '@/stores/user';
+import { huddleStore } from '@/stores/huddle/huddle';
+import { okrxStore } from '@/stores/okrx/okrx';
+
+// common components
+import Modal from '@/components/atomic-design/molecules/Modal.vue';
+import ObjectiveIcon from '@/components/atomic-design/atoms/icons/okrx/Objective.vue';
+import ScoreboardIcon from '@/components/atomic-design/atoms/icons/okrx/Scoreboard.vue';
+import XFactorIcon from '@/components/atomic-design/atoms/icons/okrx/XFactor.vue';
+import KeyResultIcon from '@/components/atomic-design/atoms/icons/okrx/KeyResult.vue';
+import FormInput from '@/components/atomic-design/molecules/FormInput.vue';
+
+// relative components
+import Quantity from './components/Quantity.vue';
+import ByWhen from './components/ByWhen.vue';
+import StatementPreview from './components/StatementPreview.vue';
+import Consistency from './components/Consistency.vue';
+
+const props = defineProps({
+  okrx: {
+    type: Object,
+    required: true
+  },
+})
+
+// state
+const modal: any = ref(null)
+const form: any = ref(new Form({
+  xfactor_statement: null,
+  type: 'xfactor',
+  scoreboard_type: 'lead',
+
+  action: null,
+  quality: null,
+  measure: null,
+  frequency: 'daily',
+  measurement_type: 'number',
+  start_value: 0,
+  target_value: null,
+  start_date: null,
+  end_date: null,
+  is_target_date_range: 0,
+
+  enable_lower_upper_limits: null,
+  stretch_target_from: null,
+  stretch_target_to: null,
+
+  status: 'active',
+}))
+
+// computed
+const parentOkrx: any = computed(() => okrxStore().entries.find((okrx: any) => okrx.okrx_id == props.okrx.parent_id))
+const user = computed(() => {
+  if (props.okrx.okrxable_type == 'user') {
+    return userStore().entries.find((user: any) => user.user_id == props.okrx.okrxable_id)
+  }
+})
+const huddle = computed(() => {
+  if (props.okrx.okrxable_type == 'huddle') {
+    return huddleStore().entries.find((huddle: any) => huddle.huddle_id == props.okrx.okrxable_id)
+  }
+})
+
+function submit() {
+  okrxStore().patch(props.okrx.okrx_id, form.value)
+    .then(() => {
+      hide()
+    })
+}
+
+function saveAsDraft() {
+  form.value.status = 'draft'
+  submit()
+}
+
+function convert() {
+  form.value.status = 'active'
+  submit()
+}
+
+const show = () => {
+  form.value.fill(props.okrx)
+  form.value.operator = props.okrx.operator || '='
+  form.value.scoreboard_type = props.okrx.scoreboard_type || 'lead'
+  form.value.frequency = props.okrx.frequency || 'daily'
+  form.value.start_value = 0
+  if (modal.value) {
+    modal.value.show()
+  }
+}
+
+function hide() {
+  if (modal.value) {
+    modal.value.hide()
+  }
+}
+
+defineExpose({
+  show,
+  hide
+})
+
+watch(() => form.value.frequency, () => {
+  if (form.value.frequency != null) {
+    form.value.scoreboard_type = 'lead'
+  } else {
+    form.value.scoreboard_type = 'lag'
+  }
+})
+</script>

@@ -1,6 +1,7 @@
 {
   "cSpell.words": [
     "axios",
+    "chartjs",
     "composables",
     "datepicker",
     "flowbite",
@@ -14,7 +15,9 @@
     "okrx",
     "okrxable",
     "okrxs",
+    "passcode",
     "pinia",
+    "Roomable",
     "rushstack",
     "Swal",
     "sweetalert",
@@ -24,6 +27,8 @@
     "VITE",
     "vnode",
     "vuejs",
-    "vueuse"
+    "vueuse",
+    "xfactor",
+    "xfactors"
   ]
 }

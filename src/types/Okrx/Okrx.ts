@@ -3,6 +3,7 @@ import type OkrxMeasurementType from "@/enum/modules/okrx/OkrxMeasurementType"
 import type OkrxType from "@/enum/modules/okrx/OkrxType"
 import type ScoreboardType from "@/enum/modules/okrx/ScoreboardType"
 import type Status from "@/enum/modules/okrx/Status"
+import type { OkrxWaypoint } from "./OkrxWaypoint"
 
 type Okrx = {
   okrx_id: number,
@@ -45,6 +46,8 @@ type Okrx = {
   is_crossed_out: boolean,
   status: Status,
   order: number,
+
+  okrx_waypoints?: OkrxWaypoint[],
 }
 
 export type { Okrx }

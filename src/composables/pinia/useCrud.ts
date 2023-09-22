@@ -1,5 +1,4 @@
 import getSimpleProperties from '@/lib/GetSimpleProperties'
-import { isObject } from '@vueuse/core'
 import axios from 'axios'
 import type { Channel } from 'laravel-echo'
 import { ref } from 'vue'
@@ -15,20 +14,18 @@ export default function useCrud(options: {
 
   const insert = (entry: { [x: string]: any }) => {
     let found_match = false
-    entries.value = entries.value.map((i: { [x: string]: any }) => {
+    entries.value.map((i: any , index: number ) => {
       if (i[options.resource.identifier] == entry[options.resource.identifier]) {
         found_match = true
-
-        return {
+        entries.value[index] = {
           ...i,
-          ...getSimpleProperties(entry, options.allowComplexProps)
+          ...options.allowComplexProps === true ? entry : getSimpleProperties(entry, options.allowComplexProps)
         }
       }
-      return i
     })
 
     if (!found_match) {
-      entries.value.push(options.allowComplexProps ? entry : getSimpleProperties(entry, options.allowComplexProps))
+      entries.value.push(options.allowComplexProps === true ? entry : getSimpleProperties(entry, options.allowComplexProps))
     }
 
     if (options.seedRelatedModels) {
@@ -40,38 +37,19 @@ export default function useCrud(options: {
     _entries.map((entry: { [x: string]: any }) => {
       let match_found = false
 
-      entries.value = entries.value.map((i: { [x: string]: any }) => {
+      entries.value.map((i: { [x: string]: any }, index: number) => {
         if (i[options.resource.identifier] == entry[options.resource.identifier]) {
           match_found = true
-          let result = i
 
-          if (options.allowComplexProps === true) {
-            result = {
-              ...i,
-              ...entry
-            }
-          } else {
-            result = {
-              ...i,
-              ...getSimpleProperties(entry, options.allowComplexProps)
-            }
+          entries.value[index] = {
+            ...i,
+            ...options.allowComplexProps === true ? entry : getSimpleProperties(entry, options.allowComplexProps)
           }
-
-          return result
         }
-        return i
       })
 
       if (!match_found) {
-        let result
-
-        if (options.allowComplexProps === true) {
-          result = entry
-        } else {
-          result = getSimpleProperties(entry, options.allowComplexProps)
-        }
-
-        entries.value.push(result)
+        entries.value.push(options.allowComplexProps === true ? entry : getSimpleProperties(entry, options.allowComplexProps))
       }
 
       if (options.seedRelatedModels) {
