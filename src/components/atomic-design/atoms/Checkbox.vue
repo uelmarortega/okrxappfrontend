@@ -15,7 +15,7 @@
 </template>
 
 <script setup>
-const pros = defineProps({
+const props = defineProps({
   checked: Boolean,
   disabled: Boolean
 })
