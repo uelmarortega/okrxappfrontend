@@ -1,9 +1,10 @@
 <template>
-  <div class="relative">
+  <div class="relative z-10">
     <div class="absolute top-[50%] translate-y-[-50%] left-2">
       <ObjectiveIcon v-tippy="'Objective'" />
     </div>
     <input :class="inputClass" v-model="form.objective_statement" type="text" @change="submit"
+      name="objective_statement"
       @keydown.enter="$emit('showKeyResult')"
       :style="{ paddingRight: `${paddingRight}px` }"
       class="pl-8 p-1 bg-transparent border-0 border-gray-300 text-gray-900 text-sm rounded focus:ring-blue-500 focus:border-blue-500 block w-full dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
