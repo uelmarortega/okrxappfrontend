@@ -123,6 +123,28 @@ export default [
             name: 'team-members.list',
             component: () => import('@/views/Organization/children/TeamMembers/children/List/index.vue'),
           },
+          {
+            path: ':member_id',
+            name: 'member',
+            component: () => import('@/views/Organization/children/TeamMembers/children/Detail/index.vue'),
+            redirect: { name: 'member.profile' },
+            children: [
+              {
+                path: 'profile',
+                name: 'member.profile',
+                component: () => import('@/views/Organization/children/TeamMembers/children/Detail/children/Profile/index.vue'),
+              },
+              {
+                path: 'employment',
+                name: 'member.employment',
+                component: () => import('@/views/Organization/children/TeamMembers/children/Detail/children/Employment/index.vue'),
+              },
+              {
+                path: 'preferences',
+                name: 'member.preferences',
+              },
+            ],
+          },
         ]
       },
       {
