@@ -67,6 +67,7 @@ import {
   faChevronCircleRight,
   faHeadset,
   faDesktop,
+  faBan,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -212,7 +213,8 @@ library.add(
   faHeadset,
   faBullseyePointerSolid,
   faDesktop,
-  faCheckSolid
+  faCheckSolid,
+  faBan
 )
 
 export default {

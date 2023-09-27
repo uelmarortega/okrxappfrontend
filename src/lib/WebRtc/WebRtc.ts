@@ -93,7 +93,7 @@ export class WebRtc {
           this.mediaDeviceManager
         )
 
-        if (this.mediaDeviceManager.cameraEnabled) {
+        if (this.mediaDeviceManager.isCameraEnabled) {
           this.initiateVideoUploader()
         }
       })
@@ -103,7 +103,7 @@ export class WebRtc {
       this.mainHandle.on('unpublished', this.removeRemoteFeed)
 
       this.mediaDeviceManager.on('cameraEnabledChanged', () => {
-        if (this.mediaDeviceManager.cameraEnabled) {
+        if (this.mediaDeviceManager.isCameraEnabled) {
           this.initiateMainHandle()
         } else {
           this.videoHandle.destroy()

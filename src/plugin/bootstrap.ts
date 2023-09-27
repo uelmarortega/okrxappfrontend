@@ -16,6 +16,7 @@ declare global {
   var selfieSegmentationOnResults: Function
 }
 
+(window as any).selfieSegmentationOnResults = () => {}
 (window as any).initializeSelfieSegmentation = async function () {
   (window as any).selfieSegmentation = new SelfieSegmentation({
     locateFile: (file) => {
@@ -28,8 +29,8 @@ declare global {
   })
 
   selfieSegmentation.onResults((results: Results) => {
-    if (window.selfieSegmentationOnResults) {
-      window.selfieSegmentationOnResults(results)
+    if ((window as any).selfieSegmentationOnResults) {
+      (window as any).selfieSegmentationOnResults(results)
     }
   })
 }

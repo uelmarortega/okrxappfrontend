@@ -13,7 +13,7 @@ export default class VideoStream extends EventEmitter {
   constructor(public mediaDeviceManager: MediaDeviceManager) {
     super()
 
-    this.mediaDeviceManager.on('microphoneChanged', (microphone: InputDeviceInfo) => {
+    this.mediaDeviceManager.on('cameraChanged', (microphone: InputDeviceInfo) => {
       this.initialize()
     })
     this.virtualBackgroundDrawer = new VirtualBackgroundDrawer(mediaDeviceManager)
@@ -27,16 +27,17 @@ export default class VideoStream extends EventEmitter {
           }
         : true
       navigator.mediaDevices.getUserMedia({ audio: false, video }).then((stream: MediaStream) => {
-        this.setStream(stream)
-
         if (this.merger == null) {
           //  @ts-ignore
           this.merger = new VideoStreamMerger({
             width: this.getStreamResolutions(stream).width || 640,
             height: this.getStreamResolutions(stream).height || 480,
           })
+
+          this.merger.start()
         }
 
+        this.setStream(stream)
         resolve(this.stream)
       })
     })
@@ -45,11 +46,13 @@ export default class VideoStream extends EventEmitter {
   setStream(stream: MediaStream) {
     // replace the current audio stream
     if (this.stream) {
+      this.stopCurrentStream()
       this.merger.removeStream(this.stream)
     }
 
     // @ts-ignore
     this.merger.addStream(stream, {
+      mute: true,
       draw: async (ctx: CanvasRenderingContext2D, frame: any, done: Function) => {
         const draw_coordinates = this.getDrawCoordinates(frame)
 
@@ -110,6 +113,14 @@ export default class VideoStream extends EventEmitter {
   destroy() {
     if (this.merger) {
       this.merger.destroy()
+    }
+  }
+
+  stopCurrentStream() {
+    if (this.stream) {
+      this.stream.getTracks().map((track) => {
+        track.stop()
+      })
     }
   }
 }

@@ -7,10 +7,11 @@ export default class MediaDeviceManager extends EventEmitter {
   camera: InputDeviceInfo | null = null
   microphone: InputDeviceInfo | null = null
   speaker: InputDeviceInfo | null = null
-  cameraEnabled: boolean = true
-  microphoneEnabled: boolean = true
+  isCameraEnabled: boolean = true
+  isMicrophoneEnabled: boolean = true
   virtualBackground: DefaultVirtualBackgrounds = DefaultVirtualBackgrounds.systemBlur
-  isVirtualBackgroundEnabled: boolean = false
+  isVirtualBackgroundEnabled: boolean = true
+  isReady: boolean = false
 
   constructor() {
     super()
@@ -22,6 +23,11 @@ export default class MediaDeviceManager extends EventEmitter {
     this.camera = this.resolveDevice('videoinput', Cookies.get('camera'))
     this.microphone = this.resolveDevice('audioinput', Cookies.get('microphone'))
     this.speaker = this.resolveDevice('audiooutput', Cookies.get('speaker'))
+    this.isCameraEnabled = Cookies.get('isCameraEnabled') == 'true'
+    this.isMicrophoneEnabled = Cookies.get('isMicrophoneEnabled') == 'true'
+    this.virtualBackground = Cookies.get('virtualBackground') as DefaultVirtualBackgrounds || DefaultVirtualBackgrounds.systemBlur
+    console.log(this.virtualBackground)
+    this.isReady = true
   }
 
   setCamera(camera: InputDeviceInfo) {
@@ -43,18 +49,21 @@ export default class MediaDeviceManager extends EventEmitter {
   }
 
   setCameraEnabled(is_camera_enabled: boolean) {
-    this.cameraEnabled = is_camera_enabled
+    this.isCameraEnabled = is_camera_enabled
+    Cookies.set('isCameraEnabled', is_camera_enabled.toString())
     this.emit('cameraEnabledChanged', is_camera_enabled)
   }
 
   setMicrophoneEnabled(is_microphone_enabled: boolean) {
-    this.microphoneEnabled = is_microphone_enabled
+    this.isMicrophoneEnabled = is_microphone_enabled
+    Cookies.set('isMicrophoneEnabled', is_microphone_enabled.toString())
     this.emit('microphoneEnabledChanged', is_microphone_enabled)
   }
 
   setVirtualBackground(virtualBackground: DefaultVirtualBackgrounds) {
     this.virtualBackground = virtualBackground
     this.emit('virtualBackgroundChanged', virtualBackground)
+    Cookies.set('virtualBackground', virtualBackground)
   }
 
   setEnableVirtualBackground(isVirtualBackgroundEnabled: boolean) {

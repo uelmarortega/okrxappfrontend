@@ -1,6 +1,6 @@
 <template>
-  <Teleport to="body">
-    <Controls />
+  <Teleport to="body" v-if="isReady">
+    <Controls  />
     <FloatingVideoFeed :video-room="videoRoom"/>
     <ConfirmationDialog />
   </Teleport>
@@ -33,6 +33,7 @@ const props = defineProps({
 
 // computed
 const videoRoom = computed(() => videoRoomStore().entries.find((entry: VideoRoom) => entry.video_roomable_id === props.videoRoomableId && entry.video_roomable_type === props.videoRoomableType))
+const isReady = computed(() => videoRoomStore().mediaDeviceManager?.isReady)
 
 onMounted(() => {
   videoRoomStore().initializeMediaDeviceManager()

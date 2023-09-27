@@ -10,13 +10,18 @@ export default class VirtualBackgroundDrawer {
   segmentationResult!: Results
 
   constructor(public mediaDeviceManager: MediaDeviceManager) {
-    //
+    this.initialize()
+
+    this.mediaDeviceManager.on('virtualBackgroundChanged', (background: DefaultVirtualBackgrounds) => {
+      this.setBackground()
+    })
   }
 
   /**
    * Initialize Selfie Segmentation
    */
   initialize() {
+    this.setBackground()
     initializeSelfieSegmentation()
 
     selfieSegmentationOnResults = (results: Results) => { this.handleResults(results) }
@@ -29,7 +34,7 @@ export default class VirtualBackgroundDrawer {
     this.segmentationResult = results
   }
 
-  async setBackground(background: DefaultVirtualBackgrounds) {
+  async setBackground() {
     if (this.mediaDeviceManager.virtualBackground == DefaultVirtualBackgrounds.systemBlur) {
       //
     } else {

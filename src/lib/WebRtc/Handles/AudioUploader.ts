@@ -109,7 +109,7 @@ export default class AudioUploader extends EventEmitter {
       success: (jsep: any) => {
         const message = {
           request: 'configure',
-          audio: this.mediaDevicesManager.microphoneEnabled,
+          audio: this.mediaDevicesManager.isMicrophoneEnabled,
           audiocodec: 'opus'
         }
         this.handle.send({ message, jsep })
