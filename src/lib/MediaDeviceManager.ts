@@ -1,0 +1,156 @@
+import Cookies from 'js-cookie'
+import EventEmitter from 'eventemitter3'
+import DefaultVirtualBackgrounds from '@/enum/modules/video_room/DefaultVirtualBackgrounds'
+
+export default class MediaDeviceManager extends EventEmitter {
+  devices: InputDeviceInfo[] = []
+  camera: InputDeviceInfo | null = null
+  microphone: InputDeviceInfo | null = null
+  speaker: InputDeviceInfo | null = null
+  cameraEnabled: boolean = true
+  microphoneEnabled: boolean = true
+  virtualBackground: DefaultVirtualBackgrounds = DefaultVirtualBackgrounds.systemBlur
+  isVirtualBackgroundEnabled: boolean = false
+
+  constructor() {
+    super()
+  }
+
+  async initialize() {
+    this.listen()
+    await this.enumerateDevices()
+    this.camera = this.resolveDevice('videoinput', Cookies.get('camera'))
+    this.microphone = this.resolveDevice('audioinput', Cookies.get('microphone'))
+    this.speaker = this.resolveDevice('audiooutput', Cookies.get('speaker'))
+  }
+
+  setCamera(camera: InputDeviceInfo) {
+    this.camera = camera
+    Cookies.set('camera', camera.deviceId)
+    this.emit('cameraChanged', camera)
+  }
+
+  setMicrophone(microphone: InputDeviceInfo) {
+    this.microphone = microphone
+    Cookies.set('microphone', microphone.deviceId)
+    this.emit('microphoneChanged', microphone)
+  }
+
+  setSpeaker(speaker: InputDeviceInfo) {
+    this.speaker = speaker
+    Cookies.set('speaker', speaker.deviceId)
+    this.emit('speakerChanged', speaker)
+  }
+
+  setCameraEnabled(is_camera_enabled: boolean) {
+    this.cameraEnabled = is_camera_enabled
+    this.emit('cameraEnabledChanged', is_camera_enabled)
+  }
+
+  setMicrophoneEnabled(is_microphone_enabled: boolean) {
+    this.microphoneEnabled = is_microphone_enabled
+    this.emit('microphoneEnabledChanged', is_microphone_enabled)
+  }
+
+  setVirtualBackground(virtualBackground: DefaultVirtualBackgrounds) {
+    this.virtualBackground = virtualBackground
+    this.emit('virtualBackgroundChanged', virtualBackground)
+  }
+
+  setEnableVirtualBackground(isVirtualBackgroundEnabled: boolean) {
+    this.isVirtualBackgroundEnabled = isVirtualBackgroundEnabled
+    this.emit('isVirtualBackgroundEnabledChanged', isVirtualBackgroundEnabled)
+  }
+
+  resolveDevice(kind: MediaDeviceKind, deviceId?: string | undefined) {
+    const filtered_devices = this.devices.filter((device) => device.kind === kind)
+    let device: InputDeviceInfo | null = null
+
+    if (kind === 'videoinput') {
+      device =
+        filtered_devices.find((device) => device.deviceId === this.camera?.deviceId || device.deviceId == deviceId) ||
+        filtered_devices[0]
+    } else if (kind === 'audioinput') {
+      device =
+        filtered_devices.find((device) => device.deviceId === this.microphone?.deviceId || device.deviceId == deviceId) ||
+        filtered_devices[0]
+    } else if (kind === 'audiooutput') {
+      device =
+        filtered_devices.find((device) => device.deviceId === this.speaker?.deviceId || device.deviceId == deviceId) ||
+        filtered_devices[0]
+    }
+
+    return device
+  }
+
+  /**
+   * List all available devices
+   */
+  enumerateDevices(second_try: boolean = false) {
+    return new Promise((resolve, reject) => {
+      /**
+       * On second try disable video parameter. The user may have denied access to the camera or the camera is not available.
+       */
+      navigator.mediaDevices
+        .getUserMedia({ audio: true, video: !second_try })
+        .then((stream) => {
+          navigator.mediaDevices
+            .enumerateDevices()
+            .then((devices: any) => {
+              this.devices = devices
+              resolve(devices)
+            })
+            .finally(() => {
+              // stop stream
+              stream.getTracks().map((track) => {
+                track.stop()
+              })
+            })
+        })
+        .catch((error: any) => {
+          if (second_try) {
+            // throw error on second try
+            reject(error)
+          }
+
+          // check Exception type
+          switch (error.name) {
+            case 'NotFoundError':
+              resolve(this.enumerateDevices(true))
+              break
+            default:
+              console.log('UnknownError')
+              break
+          }
+        })
+    })
+  }
+
+  /**
+   * Listen to device changes
+   */
+  listen() {
+    try {
+      navigator.mediaDevices.addEventListener('devicechange', (event) => {
+        this.enumerateDevices().then(() => {
+          if (this.camera?.label != this.resolveDevice('videoinput')?.label) {
+            this.camera = this.resolveDevice('videoinput')
+            this.emit('cameraChanged', this.camera)
+          }
+
+          if (this.microphone?.label != this.resolveDevice('audioinput')?.label) {
+            this.microphone = this.resolveDevice('audioinput')
+            this.emit('microphoneChanged', this.microphone)
+          }
+
+          if (this.speaker?.label != this.resolveDevice('audiooutput')?.label) {
+            this.speaker = this.resolveDevice('audiooutput')
+            this.emit('speakerChanged', this.speaker)
+          }
+        })
+      })
+    } catch (error) {
+      console.log(error)
+    }
+  }
+}

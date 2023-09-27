@@ -1,6 +1,8 @@
 import useCrud from '@/composables/pinia/useCrud'
 import { defineStore } from 'pinia'
 import { videoRoomUserStore } from './video_room_user'
+import { ref } from 'vue'
+import MediaDevicesManager from '@/lib/MediaDeviceManager'
 
 export const videoRoomStore = defineStore('video_room', () => {
   const crud = useCrud({
@@ -15,7 +17,18 @@ export const videoRoomStore = defineStore('video_room', () => {
     }
   })
 
+  // media device manager
+  const mediaDeviceManager = ref<MediaDevicesManager>()
+  function initializeMediaDeviceManager() {
+    if (mediaDeviceManager.value == null) {
+      mediaDeviceManager.value = new MediaDevicesManager()
+      mediaDeviceManager.value.initialize()
+    }
+  }
+
   return {
-    ...crud
+    ...crud,
+    mediaDeviceManager,
+    initializeMediaDeviceManager
   }
 })

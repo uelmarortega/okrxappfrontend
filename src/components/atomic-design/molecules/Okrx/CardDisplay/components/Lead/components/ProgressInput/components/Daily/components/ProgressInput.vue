@@ -24,7 +24,6 @@ import type { OkrxEntry } from '@/types/Okrx/OkrxEntry';
 
 // store
 import { okrxEntryStore } from '@/stores/okrx/okrx_entry';
-import Form from '@/lib/Form';
 import useStringMath from '@/composables/utils/useStringMath';
 
 const props = defineProps({

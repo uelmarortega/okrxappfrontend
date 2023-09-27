@@ -16,4 +16,8 @@ export default class Form extends FormBase {
   patch(...args: any[]) {
     return super.patch(...args);
   }
+
+  fill(...args: any[]) {
+    return super.fill(...args);
+  }
 }

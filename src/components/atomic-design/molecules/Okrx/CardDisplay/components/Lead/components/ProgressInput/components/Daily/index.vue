@@ -14,10 +14,10 @@ import { computed, ref, type PropType } from 'vue';
 import type { OkrxWaypoint } from '@/types/Okrx/OkrxWaypoint';
 import type { Okrx } from '@/types/Okrx/Okrx';
 import type { DailyTarget } from '@/types/Okrx/DailyTarget';
+import type { OkrxEntry } from '@/types/Okrx/OkrxEntry';
 
 // relative components
 import ProgressInput from './components/ProgressInput.vue';
-import type { OkrxEntry } from '@/types/Okrx/OkrxEntry';
 
 const props = defineProps({
   okrx: {

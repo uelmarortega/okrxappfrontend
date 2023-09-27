@@ -66,6 +66,7 @@ import {
   faChevronCircleLeft,
   faChevronCircleRight,
   faHeadset,
+  faDesktop,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -104,6 +105,8 @@ import {
   faSearch as faSearchSolid,
   faEllipsisH as faEllipsisHSolid,
   faInfoCircle as faInfoCircleSolid,
+  faBullseyePointer as faBullseyePointerSolid,
+  faCheck as faCheckSolid,
 } from '@fortawesome/pro-solid-svg-icons'
 
 library.add(
@@ -207,6 +210,9 @@ library.add(
   faChevronCircleLeft,
   faChevronCircleRight,
   faHeadset,
+  faBullseyePointerSolid,
+  faDesktop,
+  faCheckSolid
 )
 
 export default {
