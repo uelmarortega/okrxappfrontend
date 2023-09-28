@@ -1,12 +1,13 @@
 <template>
   <div>
-    <div class="relative">
-      <div :class="toleranceClasses" class="flex h-full relative" :style="{ width: `${progressPercentage}%` }">
+    <div class="relative cursor-pointer" @click="edit">
+      <div :class="toleranceClasses" class="flex h-full relative transition-all duration-500" :style="{ width: `${progressPercentage}%` }">
         <div class="overflow-hidden text-white text-right absolute w-full">
           <div class="px-2"> {{ useOkrxMeasurementType().getValueWithMeasurementTypeStr(okrx.measurement_type, currentValue) }} </div>
         </div>
         <div class="px-2 ml-auto"> {{ useOkrxMeasurementType().getValueWithMeasurementTypeStr(okrx.measurement_type, currentValue) }} </div>
       </div>
+      <ProgressInput v-show="isEditing" @blur="isEditing = false" ref="progressInput" class="w-full absolute bottom-[1px]" :okrx="okrx" :okrxEntries="currentOkrxEntries" :currentValue="currentValue" :currentWaypoint="currentWaypoint" />
     </div>
     <div class="relative bg-gray-100">
       <div class="bg-gray-400 flex h-full relative" :style="{ width: `${waypointPercentage}%` }">
@@ -20,7 +21,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, type PropType } from 'vue';
+import { computed, ref, type PropType, nextTick } from 'vue';
 import { parseISO } from 'date-fns';
 
 // composables
@@ -33,10 +34,12 @@ import type { Okrx } from '@/types/Okrx/Okrx';
 import type { OkrxEntry } from '@/types/Okrx/OkrxEntry';
 
 // store
-import { okrxEntryStore } from '@/stores/okrx/okrx_entry';
 import useFloat from '@/composables/utils/useFloat';
 import useOkrxTargetValue from '@/composables/utils/Okrx/Lead/useOkrxTargetValue';
 import useOkrxProgress from '@/composables/utils/Okrx/Lead/useOkrxProgress';
+
+// relative components
+import ProgressInput from './components/ProgressInput.vue';
 
 const props = defineProps({
   okrx: {
@@ -52,6 +55,10 @@ const props = defineProps({
     required: true
   },
 })
+
+// state
+const isEditing = ref(false)
+const progressInput = ref<typeof ProgressInput>()
 
 // computed
 const currentOkrxEntries = computed(() => {
@@ -71,9 +78,9 @@ const currentValue = computed(() => {
 })
 const currentTargetValue = computed(() => useOkrxTargetValue().getCurrentTargetValue(props.okrx, props.currentWaypoint))
 const toleranceClasses = computed(() => {
-  const tolerance = useOkrxTolerance().getDailyFrequencyTolerance(props.okrx, currentValue.value, currentTargetValue.value)
+  const tolerance = useOkrxTolerance().getTolerance(props.okrx, currentValue.value, currentTargetValue.value)
 
-  return useOkrxTolerance().getToleranceClasses(props.okrx, tolerance)
+  return useOkrxTolerance().getToleranceClasses(props.okrx, tolerance).bg_class
 })
 const progressPercentage = computed(() => {
   return useOkrxProgress().getProgressPercentage(props.okrx, currentValue.value, props.currentWaypoint)
@@ -81,4 +88,13 @@ const progressPercentage = computed(() => {
 const waypointPercentage = computed(() => {
   return useOkrxProgress().getWaypointPercentage(props.okrx, props.currentWaypoint, currentTargetValue.value)
 })
+
+// functions
+function edit() {
+  isEditing.value = true
+
+  nextTick(() => {
+    progressInput.value?.focus()
+  })
+}
 </script>

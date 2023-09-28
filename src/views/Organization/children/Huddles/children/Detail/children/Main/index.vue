@@ -9,9 +9,8 @@
       <PerfectScrollbar class="!absolute member-list bg-slate-50 border-r p-4">
         <HuddleUsers :huddle="huddle" />
       </PerfectScrollbar>
-      <PerfectScrollbar v-if="huddleUserStore().current_user_id" class="!absolute okrx-display border-r p-4">
-        OKRx Scoreboards
-        <OkrxBrainstorm class="mt-3" :okrxable-id="huddle.huddle_id" okrxable-type="huddle" />
+      <PerfectScrollbar v-if="huddleUserStore().current_user_id" class="!absolute okrx-display border-r">
+        <OkrxDisplay class="mt-3" :huddle="huddle"/>
       </PerfectScrollbar>
       <div class="absolute main-content bg-gray-200">
         <PerfectScrollbar class="!absolute w-full h-full pb-[500px]">
@@ -28,11 +27,9 @@ import { PerfectScrollbar } from "vue3-perfect-scrollbar";
 // store
 import { huddleUserStore } from "@/stores/huddle/huddle_user";
 
-// common components
-import OkrxBrainstorm from "@/components/atomic-design/molecules/Okrx/Brainstorm/index.vue";
-
 // relative components
 import HuddleUsers from './components/HuddleUsers/index.vue';
+import OkrxDisplay from './components/OkrxDisplay/index.vue';
 
 defineProps({
   huddle: {

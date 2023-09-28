@@ -1,5 +1,6 @@
 import axios from 'axios'
 import Echo from 'laravel-echo'
+import type { Channel } from 'pusher-js'
 
 export default function InitializeLaravelEcho() {
   /**
@@ -18,9 +19,9 @@ export default function InitializeLaravelEcho() {
       key: import.meta.env.VITE_PUSHER_APP_KEY,
       cluster: import.meta.env.VITE_PUSHER_APP_CLUSTER,
       encrypted: true,
-      authorizer: (channel) => {
+      authorizer: (channel: Channel) => {
         return {
-          authorize: (socketId, callback) => {
+          authorize: (socketId: any, callback: any) => {
             axios
               .post(import.meta.env.VITE_API_URL + '/broadcasting/auth', {
                 socket_id: socketId,

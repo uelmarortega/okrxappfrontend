@@ -3,33 +3,53 @@ import type { Okrx } from '@/types/Okrx/Okrx'
 import useFloat from '../../useFloat'
 
 export default function useOkrxTolerance() {
-  function getDailyFrequencyTolerance(okrx: Okrx, current_value: number, target_value: number) {
+  function getTolerance(okrx: Okrx, current_value: number, target_value: number) {
     let tolerance = 0
 
     switch (okrx.frequency) {
       case 'daily':
-        switch (okrx.operator) {
-          case '=':
-          case '>':
-          case '≥':
-            tolerance = ((target_value - current_value) / target_value) * 100
-            if (target_value < 0) {
-              tolerance = tolerance * -1
-            }
-            break
-          case '<':
-          case '≤':
-            tolerance = ((target_value - current_value) / target_value) * 100
-            if (target_value >= 0) {
-              tolerance = tolerance * -1
-            }
-            break
+        if (okrx.enable_lower_upper_limits) {
+          tolerance = getLowerUpperLimitTolerance(okrx, current_value)
+        } else {
+          switch (okrx.operator) {
+            case '=':
+            case '>':
+            case '≥':
+              tolerance = ((target_value - current_value) / target_value) * 100
+              if (target_value < 0) {
+                tolerance = tolerance * -1
+              }
+              break
+            case '<':
+            case '≤':
+              tolerance = ((target_value - current_value) / target_value) * 100
+              if (target_value >= 0) {
+                tolerance = tolerance * -1
+              }
+              break
+          }
         }
         break
-      case 'fortnightly':
+      default:
         var target_diff = target_value - current_value
         tolerance = (target_diff / target_value) * 100
         break
+    }
+
+    return tolerance
+  }
+
+  function getLowerUpperLimitTolerance(okrx: Okrx, current_value: number) {
+    var tolerance = 0
+
+    if (current_value < okrx.lower_limit) {
+      tolerance = (current_value / okrx.lower_limit) * 100
+      tolerance = (tolerance - 100) * -1
+    } else if (current_value <= okrx.upper_limit) {
+      tolerance = 0
+    } else {
+      tolerance = (current_value / okrx.upper_limit) * 100
+      tolerance = tolerance - 100
     }
 
     return tolerance
@@ -45,51 +65,68 @@ export default function useOkrxTolerance() {
     tolerance: number,
     disregard_frequency: boolean = false
   ) {
+    let bg_class, color
+
     if (disregard_frequency) {
-      if (tolerance <= useFloat().customParseFloat(okrx.warning_tolerance_from)) {
-        return 'bg-success'
+      if (tolerance <= okrx.warning_tolerance_from) {
+        bg_class = 'bg-success'
+        color = '#34d188'
       } else if (
         tolerance >= okrx.warning_tolerance_from &&
         tolerance <= okrx.warning_tolerance_to
       ) {
-        return 'bg-warning'
+        bg_class = 'bg-warning'
+        color = '#ffa953'
       } else {
-        return 'bg-danger'
+        bg_class = 'bg-danger'
+        color = '#ff4e66'
       }
     } else {
       switch (okrx.frequency) {
         case 'daily':
           if (tolerance <= okrx.warning_tolerance_from) {
             if (okrx.operator == '<' || okrx.operator == '>') {
-              return tolerance < okrx.warning_tolerance_from ? 'bg-success' : 'bg-warning'
+              bg_class = tolerance < okrx.warning_tolerance_from ? 'bg-success' : 'bg-warning'
+              color = tolerance < okrx.warning_tolerance_from ? '#34d188' : '#ffa953'
             } else {
-              return 'bg-success'
+              bg_class = 'bg-success'
+              color = '#34d188'
             }
           } else if (
             tolerance >= okrx.warning_tolerance_from &&
             tolerance <= okrx.warning_tolerance_to
           ) {
-            return 'bg-warning'
+            bg_class = 'bg-warning'
+            color = '#ffa953'
           } else {
-            return 'bg-danger'
+            bg_class = 'bg-danger'
+            color = '#ff4e66'
           }
-        case 'fortnightly':
-          if (tolerance <= useFloat().customParseFloat(okrx.warning_tolerance_from)) {
-            return 'bg-success'
+        default:
+          if (tolerance <= okrx.warning_tolerance_from) {
+            bg_class = 'bg-success'
+            color = '#34d188'
           } else if (
             tolerance >= okrx.warning_tolerance_from &&
             tolerance <= okrx.warning_tolerance_to
           ) {
-            return 'bg-warning'
+            bg_class = 'bg-warning'
+            color = '#ffa953'
           } else {
-            return 'bg-danger'
+            bg_class = 'bg-danger'
+            color = '#ff4e66'
           }
       }
+    }
+
+    return {
+      bg_class,
+      color
     }
   }
 
   return {
-    getDailyFrequencyTolerance,
+    getTolerance,
     getToleranceClasses,
     getCumulativeTolerance
   }

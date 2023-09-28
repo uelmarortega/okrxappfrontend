@@ -17,31 +17,22 @@ export default function useOkrxWaypoint() {
     return okrxWaypointStore().entries.filter((i: OkrxWaypoint) => i.okrx_id == okrx.okrx_id).sort((a,b) => parseISO(a.date).getTime() - parseISO(b.date).getTime())
   }
 
-  function getCurrentWaypoints(okrx: Okrx, okrx_waypoints: Array<OkrxWaypoint>): { current_waypoint?: OkrxWaypoint, target_waypoint?: OkrxWaypoint } {
+  function getCurrentWaypoint(okrx: Okrx, okrx_waypoints: Array<OkrxWaypoint>) {
     let currentDate = new Date()
-    let current_waypoint
 
-    const target_waypoint = okrx_waypoints.find((waypoint: any, index) => {
+    return okrx_waypoints.slice(0).reverse().find((waypoint: any, index) => {
       const date = parseFromTimeZone(waypoint.date, {
         timeZone: useTimezone().getCurrentOrganizationTimezone()
       })
-      if (date.getTime() >= currentDate.getTime()) {
-        if (index > 0) {
-          current_waypoint = okrx_waypoints[index - 1]
-        }
 
-        return waypoint
+      if (date.getTime() <= currentDate.getTime()) {
+        return true
       }
     })
-
-    return {
-      current_waypoint,
-      target_waypoint
-    }
   }
 
   return {
     getWaypoints,
-    getCurrentWaypoints,
+    getCurrentWaypoint,
   }
 }

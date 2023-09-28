@@ -96,7 +96,7 @@ import Table from "@/components/atomic-design/molecules/Table.vue";
 const noData = ref(false);
 const query = computed(() => {
   return {
-    // 
+    // order_by: "drop huddles table",
   }
 })
 

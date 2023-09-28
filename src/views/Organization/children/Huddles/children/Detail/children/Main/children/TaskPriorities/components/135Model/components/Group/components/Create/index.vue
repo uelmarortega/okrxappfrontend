@@ -4,45 +4,47 @@
       <Fa class="mr-2" :icon="['fas', 'plus']" /> Add
     </Button>
 
-    <div v-else class="rounded border bg-white"
-      :class="form.errors.any() ? 'border-danger' : (isFocused ? 'border-primary' : '')"
-      :id="`${priority}-${huddleUser.user_id}`">
-      <div class="flex items-center border-b relative">
-        <div class="pl-2">
-          <TaskType v-model="form.task_type" />
+    <div v-else>
+      <div class="rounded border bg-white"
+        :class="form.errors.any() ? 'border-danger' : (isFocused ? 'border-primary' : '')"
+        :id="`${priority}-${huddleUser.user_id}`">
+        <div class="flex items-center border-b relative">
+          <div class="pl-2">
+            <TaskType v-model="form.task_type" />
+          </div>
+          <div class="grow">
+            <input v-if="!isSelectingTask" ref="input" v-model="form.title" @focus="isFocused = true"
+              class="w-full p-2 border-0 outline-none rounded-t" placeholder="Add a new task priority"
+              @keydown.enter="submit" @input="form.errors.clear('title')" :disabled="form.busy" />
+            <Input v-else :debounce="500" ref="searchInput" v-model="search" @update:modelValue="ignoreSearch = false"
+              class="w-full p-2 border-0 outline-none rounded-t" placeholder="Select existing task"
+              @click="isShowSearchResults = true" />
+          </div>
+          <div @click="selectExistingTask" class="pr-2 cursor-pointer">
+            <Fa icon="fas fa-search" :class="{ 'text-primary': isSelectingTask }" />
+          </div>
+          <InfiniteScroll v-if="isShowSearchResults && isSelectingTask" :query="taskQuery" :store="taskStore()"
+            identifier-field="task_id" class="!absolute w-full max-h-[300px] top-full translate-y-[1px]">
+            <template v-slot:body="item">
+              <TaskItem class="cursor-pointer hover:bg-gray-100" @click="selectTask(item)" :task="item" />
+            </template>
+          </InfiniteScroll>
         </div>
-        <div class="grow">
-          <input v-if="!isSelectingTask" ref="input" v-model="form.title" @focus="isFocused = true"
-            class="w-full p-2 border-0 outline-none rounded-t" placeholder="Add a new task priority"
-            @keydown.enter="submit" @input="form.errors.clear('title')" :disabled="form.busy" />
-          <Input v-else :debounce="500" ref="searchInput" v-model="search" @update:modelValue="ignoreSearch = false"
-            class="w-full p-2 border-0 outline-none rounded-t" placeholder="Select existing task"
-            @click="isShowSearchResults = true" />
+        <div class="flex p-2">
+          <div class="ml-auto">
+            <Button :disabled="form.busy" size="xs" outline class="mr-2 border-0" @click="isCreating = false" color="red">
+              Discard
+            </Button>
+            <Button :disabled="form.busy" size="xs" class="mr-2" @click="submit">
+              <spinner v-if="form.busy" class="inline-block mr-1" />
+              Create
+            </Button>
+          </div>
         </div>
-        <div @click="selectExistingTask" class="pr-2 cursor-pointer">
-          <Fa icon="fas fa-search" :class="{ 'text-primary': isSelectingTask }" />
-        </div>
-        <InfiniteScroll v-if="isShowSearchResults && isSelectingTask" :query="taskQuery" :store="taskStore()"
-          identifier-field="task_id" class="!absolute w-full max-h-[300px] top-full translate-y-[1px]">
-          <template v-slot:body="item">
-            <TaskItem class="cursor-pointer hover:bg-gray-100" @click="selectTask(item)" :task="item" />
-          </template>
-        </InfiniteScroll>
       </div>
-      <div class="flex p-2">
-        <div class="ml-auto">
-          <Button :disabled="form.busy" size="xs" outline class="mr-2 border-0" @click="isCreating = false" color="red">
-            Discard
-          </Button>
-          <Button :disabled="form.busy" size="xs" class="mr-2" @click="submit">
-            <spinner v-if="form.busy" class="inline-block mr-1" />
-            Create
-          </Button>
-        </div>
-      </div>
-    </div>
-    <ErrorIndicator ref="errorIndicator" v-if="form.errors.any()" :form="form"
+      <ErrorIndicator ref="errorIndicator" v-if="form.errors.any()" :form="form"
       :triggerElId="`${priority}-${huddleUser.user_id}`" />
+    </div>
   </div>
 </template>
 <script setup lang="ts">
