@@ -79,6 +79,13 @@ import Frequency from './components/Frequency.vue'
 // store
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 
+const props = defineProps({
+  filterQuery: {
+    type: Object,
+    required: true
+  }
+})
+
 const noData = ref(false)
 const query = computed(() => {
   return {
@@ -91,7 +98,8 @@ const query = computed(() => {
       'oneOnOneClient',
       'schedule',
       'oneOnOneClient.organization'
-    ]
+    ],
+    ...props.filterQuery
   }
 })
 
@@ -105,4 +113,3 @@ function mergeLoaded(data: any) {
   oneOnOneStore().merge(data.data)
 }
 </script>
-@/stores/one_on_one/one_on_one

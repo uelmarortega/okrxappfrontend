@@ -1,18 +1,5 @@
 <template>
   <div class="p-3">
-    <!-- <p class="font-semibold text-[20px]">Huddles</p>
-    <p class="text-base text-gray-600 mb-5">
-      Huddles are a great way to keep your team in sync. You can create a huddle for your team and
-      invite your team.
-    </p>
-    <div class="flex mb-3">
-      <div class="ml-auto flex border border-gray-500 rounded w-[300px]">
-        <input class="w-full rounded p-2 text-sm" type="text" placeholder="Search" />
-        <button class="w-auto flex justify-end items-center text-blue-500 p-2 hover:text-blue-400">
-          <Fa :icon="['fal', 'fa-search']" />
-        </button>
-      </div>
-    </div> -->
     <Table
       v-if="!noData"
       ref="jobPostTable"
@@ -110,6 +97,13 @@ import DaysInput from './components/DaysInput/index.vue'
 // store
 import { huddleStore } from '@/stores/huddle/huddle'
 
+const props = defineProps({
+  filterQuery: {
+    type: Object,
+    required: true
+  }
+})
+
 const noData = ref(false)
 const query = computed(() => {
   return {
@@ -121,7 +115,8 @@ const query = computed(() => {
       'schedule',
       'huddleClient',
       'huddleClient.organization'
-    ]
+    ],
+    ...props.filterQuery
   }
 })
 

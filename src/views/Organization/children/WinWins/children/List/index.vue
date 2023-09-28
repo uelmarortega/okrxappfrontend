@@ -77,6 +77,13 @@ import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 // store
 import { winWinReportStore } from '@/stores/win_Win/win_win_report'
 
+const props = defineProps({
+  filterQuery: {
+    type: Object,
+    required: true
+  }
+})
+
 const noData = ref(false)
 const query = computed(() => {
   return {
@@ -86,7 +93,8 @@ const query = computed(() => {
       'facilitator.profile',
       'winWinReportClient',
       'winWinReportClient.organization'
-    ]
+    ],
+    ...props.filterQuery
   }
 })
 

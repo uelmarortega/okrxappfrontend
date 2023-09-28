@@ -103,6 +103,13 @@ import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 // store
 import { retrospectiveStore } from '@/stores/retrospective/retrospective'
 
+const props = defineProps({
+  filterQuery: {
+    type: Object,
+    required: true
+  }
+})
+
 const noData = ref(false)
 const query = computed(() => {
   return {
@@ -116,7 +123,8 @@ const query = computed(() => {
       // 'retrospectiveActionItems',
       'schedule'
     ],
-    eager_load_counts: ['retrospectiveUsers', 'retrospectiveActionItems']
+    eager_load_counts: ['retrospectiveUsers', 'retrospectiveActionItems'],
+    ...props.filterQuery
   }
 })
 
