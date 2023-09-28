@@ -4,29 +4,28 @@ import type { Channel } from 'laravel-echo'
 import { ref } from 'vue'
 
 export default function useCrud(options: {
-  allowComplexProps?: boolean
+  allowComplexProps?: boolean | object
   resource: { identifier: string; path: string }
   seedRelatedModels: ((arg0: any) => void) | null
 }) {
-  const entries = ref([])
+  const entries = ref<Array<any>>([])
   const subscription_channels = ref([])
   const fetch_histories = ref([])
 
   const insert = (entry: { [x: string]: any }) => {
     let found_match = false
-    entries.value = entries.value.map((i: { [x: string]: any }) => {
+    entries.value.map((i: any , index: number ) => {
       if (i[options.resource.identifier] == entry[options.resource.identifier]) {
         found_match = true
-        return {
+        entries.value[index] = {
           ...i,
-          ...(options.allowComplexProps === true ? entry : getSimpleProperties(entry))
+          ...options.allowComplexProps === true ? entry : getSimpleProperties(entry, options.allowComplexProps)
         }
       }
-      return i
     })
 
     if (!found_match) {
-      entries.value.push(options.allowComplexProps === true ? entry : getSimpleProperties(entry))
+      entries.value.push(options.allowComplexProps === true ? entry : getSimpleProperties(entry, options.allowComplexProps))
     }
 
     if (options.seedRelatedModels) {
@@ -38,19 +37,19 @@ export default function useCrud(options: {
     _entries.map((entry: { [x: string]: any }) => {
       let match_found = false
 
-      entries.value = entries.value.map((i: { [x: string]: any }) => {
+      entries.value.map((i: { [x: string]: any }, index: number) => {
         if (i[options.resource.identifier] == entry[options.resource.identifier]) {
           match_found = true
-          return {
+
+          entries.value[index] = {
             ...i,
-            ...(options.allowComplexProps === true ? entry : getSimpleProperties(entry))
+            ...options.allowComplexProps === true ? entry : getSimpleProperties(entry, options.allowComplexProps)
           }
         }
-        return i
       })
 
       if (!match_found) {
-        entries.value.push(options.allowComplexProps === true ? entry : getSimpleProperties(entry))
+        entries.value.push(options.allowComplexProps === true ? entry : getSimpleProperties(entry, options.allowComplexProps))
       }
 
       if (options.seedRelatedModels) {
@@ -158,7 +157,7 @@ export default function useCrud(options: {
   }
 
   const patch = (
-    id: string,
+    id: number,
     form: { patch: (arg0: string, arg1: { signal: any }) => Promise<{ data: { data: any } }> },
     abort_controller = null,
     immediate: boolean = false
@@ -184,7 +183,7 @@ export default function useCrud(options: {
     })
   }
 
-  const destroy = (id: string, params?: any, abort_controller = null) => {
+  const destroy = (id: number, params?: any, abort_controller = null) => {
     return new Promise((resolve, reject) => {
       const object = {}
       object[options.resource.identifier] = id

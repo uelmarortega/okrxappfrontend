@@ -1,6 +1,7 @@
 <template>
   <div v-if="isLoaded">
     <router-view :huddle="huddle"/>
+    <VideoRoom :video-roomable-id="huddle.huddle_id" video-roomable-type="huddle" />
   </div>
 </template>
 <script setup lang="ts">
@@ -11,6 +12,8 @@ import { useRoute } from "vue-router";
 // stores
 import { huddleStore } from "@/stores/huddle/huddle";
 
+// common components
+import VideoRoom from '@/components/atomic-design/organisms/VideoRoom/index.vue'
 const route = useRoute()
 const huddle = computed(() => huddleStore().entries.find( (i: any) => i.huddle_id == route.params.huddle_id) )
 const isLoaded = ref(false)
@@ -27,7 +30,7 @@ const fetch = () => {
 }
 
 onMounted(async () => {
-  await huddleStore().listen(route.params.huddle_id.toString())
+  huddleStore().listen(route.params.huddle_id.toString())
   fetch()
 })
 </script>
