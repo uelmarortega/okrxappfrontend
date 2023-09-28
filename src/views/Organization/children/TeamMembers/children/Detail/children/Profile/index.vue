@@ -1,1 +1,1 @@
-<template>Profile</template>
+<template><div>profile</div></template>

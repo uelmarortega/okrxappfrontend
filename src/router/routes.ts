@@ -142,6 +142,7 @@ export default [
               {
                 path: 'preferences',
                 name: 'member.preferences',
+                component: () => import('@/views/Organization/children/TeamMembers/children/Detail/children/Preferences/index.vue'),
               },
             ],
           },
