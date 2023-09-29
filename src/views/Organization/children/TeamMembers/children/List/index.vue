@@ -4,7 +4,7 @@
       v-if="!noData"
       ref=""
       :query="query"
-      :ajaxUrl="'user'"
+      :ajaxUrl="'users'"
       identifierField="user_id"
       @initialLoaded="handleWhenLoaded"
     >
@@ -41,7 +41,7 @@
       <template v-slot:body="row">
         <td class="border-r border-b text-base py-2 px-4">
           <router-link :to="{ name: 'member', params: { member_id: row.user_id } }">
-            {{ row.name }}
+            {{ row }}
           </router-link>
         </td>
         <td class="border-r border-b text-base py-2 px-4 text-center">Position</td>
@@ -69,7 +69,15 @@ import Table from '@/components/atomic-design/molecules/Table.vue'
 const noData = ref(false)
 const query = computed(() => {
   return {
-    //
+    eager_loads: [
+          "profile",
+         // "todaysHuddleReports",
+          "currentOrganizationUser",
+        ],
+        eager_load_counts: ["activeAssignedTasks", "huddles"],
+        related: true,
+        status: 'all',
+        search: ''
   }
 })
 

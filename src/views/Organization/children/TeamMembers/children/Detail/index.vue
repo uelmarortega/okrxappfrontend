@@ -1,14 +1,16 @@
 <template>
-  <div class="p-3">
+  <div class="p-3 overflow-y-hidden">
     <BreadCrumbs
+      v-permission="'Team Members.view-all|Team Members.view-own'"
       :items="getEmploymentTabState === 'employment' ? breadCrumbsList : filteredBreadCrumbs"
       class="m-0 pb-2 capitalize"
     />
     <!-- add admin and user permission here -->
-    <div class="bg-white flex h-screen">
+    <div class="bg-white flex h-screen"
+    v-permission="'Team Members.view-all|Team Members.view-own'">
       <div class="left-panel h-full w-[240px] left-0 top-0 border-r border-gray-200 p-3">
         <div class="user-summary text-center p-3 mb-4" v-if="getSelectedUser">
-          <UserAvatar :value="getSelectedUser" size="90" class="member-avatar" />
+          <UserAvatar :value="getSelectedUser" size="90" class="w-24 h-24 bg-gray-100 text-center border border-gray-300 rounded-full relative overflow-hidden mx-auto" />
 
           <h6 class="text-gray-900 capitalize mb-1 font-medium">
             {{ getSelectedUser.profile.full_name }}
@@ -18,7 +20,7 @@
           </label>
 
           <!-- add status relationship here from current organization -->
-          <!-- <div class="status">
+          <div class="status">
             <a
               class="active"
               href="#"
@@ -30,38 +32,27 @@
             <a style="color: #ff4e66" class="deactivated" href="#" v-else
               >Deactivated</a
             >
-          </div> -->
+          </div>
         </div>
 
         <h5 class="font-normal content-title pb-2">User Account</h5>
-        <div class="member-profile-navs">
-          <RouterLink class="nav-item" :to="{ name: 'member.profile' }"> Profile </RouterLink>
-          <RouterLink class="nav-item" :to="{ name: 'member.scoreboards' }">
-            OKRx Scoreboards
-          </RouterLink>
-          <RouterLink class="nav-item" :to="{ name: 'member.employment' }"> Employment </RouterLink>
-          <RouterLink class="nav-item" :to="{ name: 'member.notifications' }">
-            Notifications
-          </RouterLink>
-          <RouterLink class="nav-item" :to="{ name: 'member.preferences' }">
-            Preferences
-          </RouterLink>
-          <RouterLink class="nav-item" :to="{ name: 'member.integrations' }">
-            Integrations
-          </RouterLink>
+        <div class="flex flex-col">
+            <RouterLink v-for="link in links" :key="link" class="w-full py-3 px-2 text-gray-600 hover:bg-gray-50 hover:text-primary transition-all ease-in-out duration-200" 
+            :class="{ 'text-primary bg-gray-50 rounded-md p-2': getActiveTab == link.when_active}"
+            :to="{ name: link.router_name }"> {{ link.tab_name }}</RouterLink>
         </div>
       </div>
 
 
       <!-- add conditional load here - check from old hba for structure -->
       <div
-        class="main-content flex-grow-1"
+        class="main-content flex-grow-1 w-full"
         :class="currentRoute == 'member.scoreboards' ? 'pt-0 pr-0' : 'p-3'"
       >
-        <div class="h-full relative flex flex-col">
-          <div class="flex-grow-1 relative">
+        <div class="h-full relative flex w-full">
+          <div class="flex-grow-1 relative w-full">
             <PerfectScrollbar class="absolute h-full w-full">
-              <router-view :getSelectedUser="getSelectedUser" />
+              <router-view :current_member="getSelectedUser" />
             </PerfectScrollbar>
           </div>
         </div>
@@ -73,32 +64,43 @@
 <script setup lang="ts">
 // npm dependencies
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
-import { computed, ref } from 'vue'
+import { computed, ref, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
 // store
 import { userStore } from '@/stores/user'
 import { authStore } from '@/stores/auth'
+import { profileStore } from '@/stores/profile'
 
 // common components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
-import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
 import BreadCrumbs from '@/components/atomic-design/atoms/BreadCrumbs.vue'
 
 //store
 const auth = computed(() => authStore().user)
 
+const profile = profileStore()
 const route = useRoute()
-const router = useRouter()
 
 //state
 const loaded = ref(false)
 
+
+const links = ref([{tab_name: 'Profile', router_name:'member.profile', when_active:'profile'},
+                    {tab_name: 'OKRx Scoreboards', router_name:'member.scoreboards', when_active:'scoreboards'},
+                    {tab_name: 'Employment', router_name:'member.employment',when_active:'employment'},
+                    {tab_name: 'Notifications', router_name:'member.notifications',when_active:'notification'},
+                    {tab_name: 'Preferences', router_name:'member.preferences', when_active:'preferences'},
+                    {tab_name: 'Integrations', router_name:'member.integrations',when_active:'integrations'}
+                ])
+
+
 //computed
 const getSelectedUser: any = computed(() =>
-  userStore().entries.find((i: any) => i.user_id == route.params.member_id)
+  route.params.member_id == auth.value.user_id ? 
+    userStore().entries.find((i: any) => i.user_id == route.params.member_id) : 
+    profile.entries.find((i: any) => i.user_id == route.params.member_id)
 )
-
 const positionTitle = computed(() => {
   return getSelectedUser.value.profile?.role || getSelectedUser.value?.title
 })
@@ -106,6 +108,7 @@ const positionTitle = computed(() => {
 const currentRoute: any = computed(() => {
   return route.name
 })
+
 
 const getActiveTab: any = computed(() => {
   let _activeTab = route.fullPath.split("/").pop()
@@ -125,7 +128,7 @@ const breadCrumbsList = computed(() => {
       active: true
     },
     {
-      text: auth.value.profile.full_name,
+      text: route.params.member_id == auth.value.user_id? auth.value.profile.full_name : getSelectedUser.value?.profile.full_name,
       active: true
     },
     {
@@ -143,32 +146,26 @@ const breadCrumbsList = computed(() => {
 const filteredBreadCrumbs: any = computed(() => {
   return breadCrumbsList.value.filter((item) => item.text !== 'Employment')
 })
+
+  //meth0d
+  const fetch = () => {
+    profile.find(route.params.member_id.toString(),
+    {eager_loads:['profile','currentOrganizationUser']})
+    .then(() => {
+      loaded.value = true
+    })
+}
+
+  onMounted(async () => {
+    await fetch()
+  })
+
 </script>
 
 <style lang="scss" scoped>
 .left-panel {
   .content-title {
     font-size: 18px;
-  }
-
-  .member-profile-navs {
-    display: flex;
-    flex-direction: column;
-    .nav-item {
-      width: 100%;
-      padding: 0.75rem 0.5rem;
-      color: var(--gray-600);
-      &:hover {
-        background-color: var(--gray-50);
-        border-radius: 4px;
-        color: var(--primary);
-      }
-      &.router-link-active {
-        color: var(--primary);
-        background-color: var(--gray-50);
-        border-radius: 4px;
-      }
-    }
   }
 }
 
