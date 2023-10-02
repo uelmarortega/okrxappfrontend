@@ -1,7 +1,7 @@
 <template>
   <div v-permission="'Retrospectives.view-all|Retrospectives.view-own'">
     <div
-      class="px-3 mt-[1rem] mb-[0.2rem] flex items-center whitespace-nowrap"
+      class="px-3 mt-[0.7rem] mb-[0.7rem] flex items-center whitespace-nowrap"
       v-if="currentRoute == 'retrospectives.list'"
     >
       <div class="mr-auto flex items-center">

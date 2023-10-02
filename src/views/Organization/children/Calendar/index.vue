@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="px-3 mt-[1rem] mb-[0.2rem] flex items-center whitespace-nowrap">
+    <div class="px-3 mt-[0.7rem] mb-[0.7rem] flex items-center whitespace-nowrap">
       <div class="mr-auto flex items-center">
         <h6 class="text-gray-700 font-semibold mb-0 mr-2">Calendar</h6>
       </div>
@@ -11,10 +11,12 @@
       <Button @click="create" class="rounded-md py-[0.5rem]" size="xs"> + Add </Button>
     </div>
 
-    <div class="flex-grow flex items-stretch border-t">
+    <div class="flex-grow flex items-stretch border-t h-full">
       <div class="bg-white border-r w-[300px]">
         <CalendarPreview />
-        <div class="border-t">test</div>
+        <div class="border-t">
+          <ActivityFilters />
+        </div>
       </div>
       <div class="flex-grow-1 relative">calendar selection</div>
     </div>
@@ -30,6 +32,7 @@ import { useRoute, useRouter } from 'vue-router'
 // relative components
 import Filters from './children/Filters/index.vue'
 import CalendarPreview from './children/CalendarPreview.vue'
+import ActivityFilters from './children/ActivityFilters.vue'
 
 const route = useRoute()
 const router = useRouter()
