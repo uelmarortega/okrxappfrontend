@@ -8,7 +8,7 @@
                class="mr-2 w-[22px] h-[15px]"
                :src="useMemberUtility().getSelectedNationalityFlag(form.citizenship)"
             />
-              <span >{{form.citizenship}}</span>
+              <span >{{form.citizenship ? form.citizenship : useMemberUtility().defaultCitizenship }}</span>
            </div>
        </template>
      </FormDropdown>
@@ -26,7 +26,7 @@ import useMemberUtility from '@/composables/utils/useMemberUtility'
 import type { Profile } from '@/types/Profile/Profile'
 
 //related component
-import FormDropdown from "../../FormDropdown.vue";
+import FormDropdown from "../../../components/FormDropdown";
 
 const options = ref(countries)
 

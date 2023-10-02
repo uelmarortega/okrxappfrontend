@@ -38,9 +38,9 @@ import {type PropType, ref,  computed, onMounted} from 'vue';
 import useGenerateOptions from '@/composables/utils/useGenererateOptions'
 import useGenerateDates from '@/composables/utils/useGenereteDates';
 
-//related component
-import FormInput from '../../FormInput.vue';
-import FormSelect from '../../FormSelect.vue';
+//relative components
+import FormInput from '../../../components/FormInput.vue';
+import FormSelect from '../../../components/FormSelect.vue';
 
 //type
 import type { Profile } from '@/types/Profile/Profile'

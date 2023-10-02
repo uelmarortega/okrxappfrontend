@@ -13,7 +13,12 @@ type Profile = {
     gender:string,
     civil_status:string,
     citizenship:string,
-    blood_type:string
+    blood_type:string,
+
+    personal_email:string,
+    mobile_number: string,
+    phone:string,
+    
   }
   
   export type { Profile }

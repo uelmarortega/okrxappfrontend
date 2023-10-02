@@ -1,39 +1,10 @@
 <template>
   <div class="p-3 overflow-y-hidden">
-    <BreadCrumbs
-      v-permission="'Team Members.view-all|Team Members.view-own'"
-      :items="getEmploymentTabState === 'employment' ? breadCrumbsList : filteredBreadCrumbs"
-      class="m-0 pb-2 capitalize"
-    />
     <!-- add admin and user permission here -->
     <div class="bg-white flex h-screen"
     v-permission="'Team Members.view-all|Team Members.view-own'">
       <div class="left-panel h-full w-[240px] left-0 top-0 border-r border-gray-200 p-3">
-        <div class="user-summary text-center p-3 mb-4" v-if="getSelectedUser">
-          <UserAvatar :value="getSelectedUser" size="90" class="w-24 h-24 bg-gray-100 text-center border border-gray-300 rounded-full relative overflow-hidden mx-auto" />
 
-          <h6 class="text-gray-900 capitalize mb-1 font-medium">
-            {{ getSelectedUser.profile.full_name }}
-          </h6>
-          <label class="text-center block mb-0">
-            {{ positionTitle }}
-          </label>
-
-          <!-- add status relationship here from current organization -->
-          <div class="status">
-            <a
-              class="active"
-              href="#"
-              v-if="
-                getSelectedUser.current_organization_user.status == 'active'
-              "
-              >Active</a
-            >
-            <a style="color: #ff4e66" class="deactivated" href="#" v-else
-              >Deactivated</a
-            >
-          </div>
-        </div>
 
         <h5 class="font-normal content-title pb-2">User Account</h5>
         <div class="flex flex-col">
@@ -52,7 +23,7 @@
         <div class="h-full relative flex w-full">
           <div class="flex-grow-1 relative w-full">
             <PerfectScrollbar class="absolute h-full w-full">
-              <router-view :current_member="getSelectedUser" />
+              <router-view :current_member="getSelectedUser"/>
             </PerfectScrollbar>
           </div>
         </div>
@@ -65,16 +36,13 @@
 // npm dependencies
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 import { computed, ref, onMounted } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { useRoute } from 'vue-router'
 
 // store
 import { userStore } from '@/stores/user'
 import { authStore } from '@/stores/auth'
 import { profileStore } from '@/stores/profile'
 
-// common components
-import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
-import BreadCrumbs from '@/components/atomic-design/atoms/BreadCrumbs.vue'
 
 //store
 const auth = computed(() => authStore().user)
@@ -86,12 +54,7 @@ const route = useRoute()
 const loaded = ref(false)
 
 
-const links = ref([{tab_name: 'Profile', router_name:'member.profile', when_active:'profile'},
-                    {tab_name: 'OKRx Scoreboards', router_name:'member.scoreboards', when_active:'scoreboards'},
-                    {tab_name: 'Employment', router_name:'member.employment',when_active:'employment'},
-                    {tab_name: 'Notifications', router_name:'member.notifications',when_active:'notification'},
-                    {tab_name: 'Preferences', router_name:'member.preferences', when_active:'preferences'},
-                    {tab_name: 'Integrations', router_name:'member.integrations',when_active:'integrations'}
+const links = ref([{tab_name: 'Profile', router_name:'team-member.profile', when_active:'profile'},
                 ])
 
 
@@ -121,31 +84,7 @@ const getEmploymentTabState: any = computed(() => {
   return route.fullPath.split('/').slice(-2)[0]
 })
 
-const breadCrumbsList = computed(() => {
-  let _list = [
-    {
-      text: 'Team Members',
-      active: true
-    },
-    {
-      text: route.params.member_id == auth.value.user_id? auth.value.profile.full_name : getSelectedUser.value?.profile.full_name,
-      active: true
-    },
-    {
-      text: 'Employment',
-      active: true
-    },
-    {
-      text: getActiveTab.value
-    },
-  ]
 
-  return _list
-})
-
-const filteredBreadCrumbs: any = computed(() => {
-  return breadCrumbsList.value.filter((item) => item.text !== 'Employment')
-})
 
   //meth0d
   const fetch = () => {

@@ -42,15 +42,15 @@ import { type PropType } from 'vue';
 import type { Profile } from '@/types/Profile/Profile'
 
 //related component
-import FirtName from '../PersonalInformation/components/FirstName.vue'
-import MiddleName from '../PersonalInformation/components/MiddleName.vue'
-import LastName from '../PersonalInformation/components/LastName.vue'
-import NameExt from '../PersonalInformation/components/NameExt.vue'
-import Birthday from '../PersonalInformation/components/Birthday.vue'
-import Gender from '../PersonalInformation/components/Gender.vue'
-import CivilStatus from '../PersonalInformation/components/CivilStatus.vue'
-import Citizenship from '../PersonalInformation/components/Citizenship.vue'
-import BloodType from '../PersonalInformation/components/BloodType.vue'
+import FirtName from '../PersonalInformation/children/FirstName.vue'
+import MiddleName from '../PersonalInformation/children/MiddleName.vue'
+import LastName from '../PersonalInformation/children/LastName.vue'
+import NameExt from '../PersonalInformation/children/NameExt.vue'
+import Birthday from '../PersonalInformation/children/Birthday.vue'
+import Gender from '../PersonalInformation/children/Gender.vue'
+import CivilStatus from '../PersonalInformation/children/CivilStatus.vue'
+import Citizenship from '../PersonalInformation/children/Citizenship.vue'
+import BloodType from '../PersonalInformation/children/BloodType.vue'
 
 
 defineProps({

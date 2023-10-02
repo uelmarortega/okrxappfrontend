@@ -57,7 +57,7 @@ export default function useMemberUtility() {
 
     const getSelectedNationalityFlag = (citizenship: any) => {
         try{
-            return findFlagUrlByNationality(citizenship == '' ? defaultCitizenship : citizenship)
+            return findFlagUrlByNationality(citizenship == null ? defaultCitizenship : citizenship)
         }catch (err) {
             console.log(err)
         }
