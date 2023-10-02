@@ -3,8 +3,15 @@
       <label class="text-gray-800" style="font-size: 15px">
         Personal Goals
       </label>
+      <div class="d-flex flex-column" style="gap: 0.5rem">
+        <GoalLists />
+    </div>
     </div>
   </template>
+  <script setup lang="ts">
+    import GoalLists from './children/GoalList.vue'
+
+  </script>
   
   <style lang="scss" scoped>
   .goals-list {
