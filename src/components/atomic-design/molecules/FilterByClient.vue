@@ -2,7 +2,9 @@
   <div>
     <Dropdown dontCloseOnContentClick align="right" width="[300px]">
       <template #trigger>
-        <Button class="py-[0.5rem]" color="light"> Filter by Client </Button>
+        <Button class="py-[0.5rem]" color="light" @click="loadClient">
+          Filter by Client<span v-if="selectedClient">: {{ selectedClient }}</span></Button
+        >
       </template>
 
       <template #content>
@@ -10,6 +12,7 @@
           <div class="font-regular p-3">Select Client</div>
 
           <InfiniteScroll
+            v-if="loaded"
             :query="{}"
             :store="organizationStore()"
             identifier-field="organization_id"
@@ -38,9 +41,16 @@ import InfiniteScroll from '@/components/atomic-design/molecules/InfiniteScroll.
 import { organizationStore } from '@/stores/organization/organization'
 
 const emits = defineEmits(['clientSelected'])
+const loaded = ref(false)
+const selectedClient = ref(null)
 
 function selectClient(client: any) {
   emits('clientSelected', client)
+  selectedClient.value = client.name
+}
+
+function loadClient() {
+  loaded.value = true
 }
 </script>
 

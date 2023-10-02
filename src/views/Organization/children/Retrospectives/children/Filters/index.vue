@@ -59,7 +59,7 @@ const filterQuery: any = computed(() => {
   return {
     search: search,
     role: selectedRoleFilter,
-    order_by: selectedOrderFilter,
+    order_direction: selectedOrderFilter,
     order: order
   }
 })

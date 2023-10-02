@@ -18,7 +18,8 @@
   <ButtonGroup v-model="selectedRoleFilter" :options="roleFilter" size="sm" class="mr-3" />
   <!-- client filter -->
   <FilterByClient class="mr-3" @client-selected="handleClient" />
-  <!-- column name -->
+  <!-- department filter -->
+  <FilterByDepartment class="mr-3" @department-selected="handleDepartment" />
 
   <Select @update:model-value="handleSort" :options="sortFilter" size="sm" hasAppended />
   <div class="input-group-append">
@@ -38,6 +39,7 @@ import Input from '@/components/atomic-design/atoms/Input.vue'
 import ButtonGroup from '@/components/atomic-design/atoms/ButtonGroups.vue'
 import Select from '@/components/atomic-design/atoms/Select.vue'
 import FilterByClient from '@/components/atomic-design/molecules/FilterByClient.vue'
+import FilterByDepartment from '@/components/atomic-design/molecules/FilterByDepartment.vue'
 
 const search = ref(null)
 const selectedRoleFilter = ref(null)
@@ -65,7 +67,7 @@ const filterQuery: any = computed(() => {
   return {
     search: search,
     role: selectedRoleFilter,
-    order_by: selectedOrderFilter,
+    order_direction: selectedOrderFilter,
     client_id: clientId,
     department_id: departmentId,
     order: order
@@ -89,6 +91,11 @@ function switchOrder() {
 //client
 function handleClient(client: any) {
   clientId.value = client.organization_id
+}
+
+//department
+function handleDepartment(department: any) {
+  departmentId.value = department.department_id
 }
 
 watch(
