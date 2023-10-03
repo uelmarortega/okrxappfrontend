@@ -1,3 +1,3 @@
 <template>
-  <div>profile index</div>
+    hi
 </template>

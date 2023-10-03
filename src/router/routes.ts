@@ -112,50 +112,34 @@ export default [
         component: () => import('@/views/Organization/children/GoalCanvas/index.vue'),
       },
       {
-        path: 'members',
-        name: 'members',
+        path: 'team-members',
+        name: 'team-members',
         meta: { label: 'Team Members' },
         component: () => import('@/views/Organization/children/TeamMembers/index.vue'),
-        redirect: { name: 'members.list' },
+        redirect: { name: 'team-members.list' },
         children: [
           {
             path: 'list',
-            name: 'members.list',
+            name: 'team-members.list',
             component: () => import('@/views/Organization/children/TeamMembers/children/List/index.vue'),
           },
 
           {
             path: ':member_id',
-            name: 'member',
+            name: 'team-member',
             component: () => import('@/views/Organization/children/TeamMembers/children/Detail/index.vue'),
-            redirect: { name: 'member.profile' },
+            //redirect: { name: 'member.profile' },
             children: [
               {
                 path: 'profile',
-                name: 'member.profile',
+                name: 'team-member.profile',
                 component: () => import('@/views/Organization/children/TeamMembers/children/Detail/children/Profile/index.vue'),
               },
-              {
-                path: 'scoreboards',
-                name: 'member.scoreboards',
-                component: () => import('@/views/Organization/children/TeamMembers/children/Detail/children/Scoreboard/index.vue'),
-              },
-              {
-                path: 'integrations',
-                name: 'member.integrations',
-              },
-              {
-                path: 'employment',
-                name: 'member.employment',
-                component: () => import('@/views/Organization/children/TeamMembers/children/Detail/children/Employment/index.vue'),
-              },
-              {
-                path: 'notifications',
-                name: 'member.notifications',
-              },
+
               {
                 path: 'preferences',
-                name: 'member.preferences',
+                name: 'team-member.preferences',
+                component: () => import('@/views/Organization/children/TeamMembers/children/Detail/children/Preferences/index.vue'),
               },
             ],
           },
