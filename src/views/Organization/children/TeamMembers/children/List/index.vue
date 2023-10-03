@@ -11,31 +11,29 @@
     >
       <template v-slot:header>
         <tr class="bg-gray-50 text-center th:border-r">
-          <th class="px-4 py-2 text-gray-700 text-center border-r font-normal text-base">Name</th>
-          <th class="px-4 py-2 text-gray-700 text-center border-r font-normal text-base">
-            Position
-          </th>
+          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Name</th>
+          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Position</th>
           <th
-            class="px-4 py-2 text-gray-700 text-center border-r font-normal text-base whitespace-nowrap"
+            class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base whitespace-nowrap"
             style="width: 350px"
           >
             Number of Huddles
           </th>
           <th
             style="width: 350px"
-            class="px-4 py-2 text-gray-700 text-center border-r font-normal text-base"
+            class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base"
           >
             Overall Attendance Rate
           </th>
           <th
             style="width: 350px"
-            class="px-4 py-2 text-gray-700 text-center border-r font-normal text-base"
+            class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base"
           >
             Total Active Tasks
           </th>
           <th
             style="width: 200px"
-            class="px-4 py-2 text-gray-700 text-center border-r font-normal text-base"
+            class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base"
           >
             Status
           </th>
