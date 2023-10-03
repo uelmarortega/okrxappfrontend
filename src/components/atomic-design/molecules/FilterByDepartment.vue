@@ -10,11 +10,24 @@
       </template>
 
       <template #content>
-        <div class="w-[200px]">
+        <div class="w-[300px]">
           <div class="font-regular p-3">Select Department</div>
 
+          <!-- selected section -->
+          <div class="border p-2 flex" v-if="selectedDepartment">
+            <p>{{ selectedDepartment }}</p>
+
+            <button
+              type="button"
+              class="absolute right-[0px] ml-auto px-3 hover:text-red-500"
+              @click="unselect"
+            >
+              <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" />
+            </button>
+          </div>
+
           <InfiniteScroll
-            v-if="loaded"
+            v-if="loaded && !selectedDepartment"
             :query="{}"
             :store="departmentStore()"
             identifier-field="department_id"
@@ -53,6 +66,10 @@ function selectClient(department: any) {
 
 function loadDepartment() {
   loaded.value = true
+}
+
+function unselect() {
+  selectedDepartment.value = null
 }
 </script>
 

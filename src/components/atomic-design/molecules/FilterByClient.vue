@@ -1,6 +1,6 @@
 <template>
   <div>
-    <Dropdown dontCloseOnContentClick align="right" width="[300px]">
+    <Dropdown dontCloseOnContentClick align="right" width="[350px]">
       <template #trigger>
         <Button class="py-[0.5rem]" color="light" @click="loadClient">
           Filter by Client<span v-if="selectedClient">: {{ selectedClient }}</span></Button
@@ -8,11 +8,24 @@
       </template>
 
       <template #content>
-        <div class="w-[200px]">
+        <div class="w-[350px]">
           <div class="font-regular p-3">Select Client</div>
 
+          <!-- selected section -->
+          <div class="border p-2 flex" v-if="selectedClient">
+            <p>{{ selectedClient }}</p>
+
+            <button
+              type="button"
+              class="absolute right-[0px] ml-auto px-3 hover:text-red-500"
+              @click="unselect"
+            >
+              <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" />
+            </button>
+          </div>
+
           <InfiniteScroll
-            v-if="loaded"
+            v-if="loaded && !selectedClient"
             :query="{}"
             :store="organizationStore()"
             identifier-field="organization_id"
@@ -51,6 +64,10 @@ function selectClient(client: any) {
 
 function loadClient() {
   loaded.value = true
+}
+
+function unselect() {
+  selectedClient.value = null
 }
 </script>
 
