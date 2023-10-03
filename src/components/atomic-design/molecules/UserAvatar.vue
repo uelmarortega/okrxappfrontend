@@ -16,6 +16,9 @@
 </template>
 
 <script setup>
+// npm dependencies
+import { computed, ref, watch } from 'vue'
+
 // common components
 import Avatar from '../atoms/Avatar.vue'
 
