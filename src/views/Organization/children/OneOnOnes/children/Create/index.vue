@@ -42,7 +42,8 @@ const form: any = ref(
     frequency: 'week',
     frequency_days: null,
     frequency_number: null,
-    frequency_on: null
+    frequency_on: null,
+    remind_minutes: 15,
   })
 )
 </script>

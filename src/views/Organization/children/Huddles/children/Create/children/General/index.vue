@@ -1,3 +1,66 @@
 <template>
-  <div>general view</div>
+  <div>
+    <h6 class="mb-4 font-normal text-gray-900">General Details</h6>
+    <div class="space-y-4">
+      <div class="space-y-2">
+        <label for="huddle_name" class="text-sm text-gray-900 font-normal"> Huddle Name </label>
+        <FormInput :form="form" field="name" />
+      </div>
+      <div class="space-y-2">
+        <label for="team_name" class="text-sm text-gray-900 font-normal"> Team Name </label>
+        <FormInput :form="form" field="team_name" />
+      </div>
+      <div class="space-y-2">
+        <div class="flex gap-x-6">
+          <div class="space-y-2 w-full">
+            <label for="department" class="text-sm text-gray-800 font-normal"> Department </label>
+            <FormInput :form="form" field="action" />
+          </div>
+          <div class="space-y-2 w-full">
+            <label for="leadership_coach" class="text-sm text-gray-800 font-normal"> Leadership Coach </label>
+            <FormInput :form="form" field="action" />
+          </div>
+        </div>
+      </div>
+      <div class="space-y-2 w-1/2">
+        <label for="client" class="text-sm text-gray-900 font-normal"> Client </label>
+        <FormInput :form="form" field="client" />
+      </div>
+      <div class="space-y-2 w-1/2">
+        <label for="huddle_format" class="text-sm text-gray-900 font-normal"> Huddle Format </label>
+        <div class="flex gap-x-4">
+          <RadioGroup
+            v-model="form.huddle_format"
+            :options="huddleFormatOptions"
+            name="huddle-format-radio"
+          />
+        </div>
+      </div>
+      <div>
+        <h6 class="font-normal text-gray-700">1-3-5 Task Panel Indicator</h6>
+        <h6 class="text-gray-500 text-sm">
+          Left border color and the subtle background for task cards.
+        </h6>
+      </div>
+    </div>
+  </div>
 </template>
+
+<script setup lang="ts">
+import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
+import RadioGroup from '@/components/atomic-design/molecules/RadioGroup.vue'
+import Top3Icon from '@/components/atomic-design/atoms/icons/huddle/Top3.vue'
+import Task135Icon from '@/components/atomic-design/atoms/icons/huddle/1-3-5.vue'
+
+const props = defineProps({
+  form: {
+    type: Object,
+    required: true
+  }
+})
+
+const huddleFormatOptions = [
+  { text: 'Top 3 Daily', value: 'top-3', icon: { name: Top3Icon, class: 'muted' } },
+  { text: '1-3-5 Model', value: '1-3-5-model', icon: { name: Task135Icon, class: 'muted' } }
+]
+</script>

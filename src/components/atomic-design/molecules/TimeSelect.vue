@@ -1,8 +1,8 @@
 <template>
-  <div class="flex items-center space-x-4">
-    <TimeSlot v-model="form.start_time" />
+  <div class="flex items-center gap-x-4">
+    <TimeSlot :selected="startTime" @change="$emit('update:startTime', $event.target.value)" />
     <Fa :icon="['fal', 'arrow-right']" />
-    <TimeSlot v-model="form.end_time" />
+    <TimeSlot :selected="endTime" @change="$emit('update:endTime', $event.target.value)" />
   </div>
 </template>
 
@@ -10,7 +10,11 @@
 import TimeSlot from '@/components/atomic-design/atoms/TimeSlot.vue'
 
 const props = defineProps({
-  form: {
+  startTime: {
+    type: String,
+    required: true,
+  },
+  endTime: {
     type: String,
     required: true
   }

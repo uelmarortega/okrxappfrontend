@@ -8,10 +8,12 @@
       :checked="checked"
       :disabled="disabled"
     />
-
-    <label for="default-radio" class="ml-2 text-[.875rem] font-normal leading-normal text-gray-700"
-      ><slot
-    /></label>
+    <label
+      :for="name"
+      class="ml-2 text-[.875rem] font-normal leading-normal text-gray-700"
+    >
+      <slot />
+    </label>
   </div>
 </template>
 

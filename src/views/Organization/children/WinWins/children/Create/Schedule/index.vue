@@ -26,7 +26,7 @@
           <label for="time_slot" class="text-[.875rem] text-gray-600 font-normal leading-normal">
             Time Slot
           </label>
-          <TimeSelect :form="form" />
+          <TimeSelect v-model:start-time="form.start_time" v-model:end-time="form.end_time" />
         </div>
       </div>
       <div class="space-y-1">

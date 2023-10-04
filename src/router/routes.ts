@@ -80,6 +80,7 @@ export default [
             name: 'huddles.create',
             component: () => import('@/views/Organization/children/Huddles/children/Create/index.vue'),
             meta: { label: 'Create New' },
+            redirect: { name: 'huddles.create.general' },
             children: [
               {
                 path: 'general', name: 'huddles.create.general',

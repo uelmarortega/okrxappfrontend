@@ -59,21 +59,21 @@ const macros = ref([
     icon: TeamMemberCheckInIcon,
     title: 'Team Member Check-in',
     description: "Get to know your team member's mood for the day",
-    checked: false,
+    checked: true,
     disabled: false
   },
   {
     icon: AgendaIcon,
     title: 'Agenda',
     description: 'List of important matters you need to discuss',
-    checked: false,
+    checked: true,
     disabled: false
   },
   {
     icon: OkrxIcon,
     title: 'Scoreboards',
     description: 'Goals and scoreboards to measure team members progress',
-    checked: false,
+    checked: true,
     disabled: false
   },
   {

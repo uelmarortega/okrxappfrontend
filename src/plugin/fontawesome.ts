@@ -63,6 +63,12 @@ import {
   faPhoneHangup,
   faClose,
   faCalendar,
+  faRetweet,
+  faRandom,
+  faBell,
+  faHourglass,
+  faHourglassHalf,
+  faInfoCircle,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -201,6 +207,13 @@ library.add(
   faEllipsisHSolid,
   faCalendar,
   faInfoCircleSolid,
+  faRetweet,
+  faRandom,
+  faBell,
+  faHourglass,
+  faHourglassHalf,
+  faInfoCircleSolid,
+  faInfoCircle
 )
 
 export default {
