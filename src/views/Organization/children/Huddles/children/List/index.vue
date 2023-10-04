@@ -1,5 +1,5 @@
 <template>
-  <div class="p-3">
+  <div class="p-3 pt-0">
     <Table
       v-if="!noData"
       ref="jobPostTable"

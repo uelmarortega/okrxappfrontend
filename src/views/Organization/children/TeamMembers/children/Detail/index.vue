@@ -51,11 +51,11 @@
 
       <!-- add conditional load here - check from old hba for structure -->
       <div
-        class="main-content flex-grow-1"
+        class="main-content grow"
         :class="currentRoute == 'member.scoreboards' ? 'pt-0 pr-0' : 'p-3'"
       >
         <div class="h-full relative flex flex-col">
-          <div class="flex-grow-1 relative">
+          <div class="grow relative">
             <PerfectScrollbar class="absolute h-full w-full">
               <router-view :getSelectedUser="getSelectedUser" />
             </PerfectScrollbar>

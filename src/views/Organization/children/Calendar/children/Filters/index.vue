@@ -10,8 +10,6 @@ import { ref, computed, watch } from 'vue'
 // common components
 import ButtonGroup from '@/components/atomic-design/atoms/ButtonGroups.vue'
 
-const selectedDateFilter = ref(null)
-
 const dateFilter = [
   { label: 'Day', value: 'day' },
   { label: 'Week', value: 'week' },
@@ -20,10 +18,16 @@ const dateFilter = [
 
 const emit = defineEmits(['filterQuery'])
 
-const filterQuery: any = computed(() => {
-  return {
-    role: selectedDateFilter
+const props = defineProps({
+  view: {
+    type: String,
+    required: true
   }
+})
+
+const selectedDateFilter = ref(props.view)
+const filterQuery: any = computed(() => {
+  return selectedDateFilter.value
 })
 
 watch(

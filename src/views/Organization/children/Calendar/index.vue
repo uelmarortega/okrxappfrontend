@@ -6,19 +6,23 @@
       </div>
 
       <!-- Filters -->
-      <Filters @filterQuery="filterQuery" />
+      <Filters @filterQuery="filterQuery" :view="view" />
 
       <Button @click="create" class="rounded-md py-[0.5rem]" size="xs"> + Add </Button>
     </div>
 
-    <div class="flex-grow flex items-stretch border-t h-full">
+    <div class="grow flex items-stretch border-t h-full">
       <div class="bg-white border-r w-[300px]">
         <CalendarPreview />
         <div class="border-t">
           <ActivityFilters />
         </div>
       </div>
-      <div class="flex-grow-1 relative">calendar selection</div>
+      <div class="grow relative">
+        <div class="grow text-center py-2 bg-white">
+          <DateNavigation :view="view" />
+        </div>
+      </div>
     </div>
   </div>
 </template>
@@ -33,11 +37,15 @@ import { useRoute, useRouter } from 'vue-router'
 import Filters from './children/Filters/index.vue'
 import CalendarPreview from './children/CalendarPreview.vue'
 import ActivityFilters from './children/ActivityFilters.vue'
+import CalendarDay from './children/CalendarDay/index.vue'
+
+import DateNavigation from './children/DateNavigation.vue'
 
 const route = useRoute()
 const router = useRouter()
 
 const query = ref({})
+const view = ref('week')
 
 //computed
 const currentRoute: any = computed(() => {
@@ -45,7 +53,7 @@ const currentRoute: any = computed(() => {
 })
 
 function filterQuery(filtered: any) {
-  query.value = filtered.value
+  view.value = filtered.value
 }
 
 function create() {
@@ -58,13 +66,4 @@ function create() {
     console.log('create calendar')
   }, 200)
 }
-
-watch(
-  query,
-  () => {
-    // set filter variables from $route.query
-    router.replace({ query: { ...query.value } })
-  },
-  { immediate: false }
-)
 </script>
