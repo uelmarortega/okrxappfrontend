@@ -1,3 +1,5 @@
+import type RemoteFeed from "@/lib/WebRtc/Handles/RemoteFeed"
+
 type VideoRoomUser = {
   video_room_user_id: number,
   organization_id: number,
@@ -8,8 +10,10 @@ type VideoRoomUser = {
   name: string,
   role: string,
   status: string,
-  is_video_on: boolean,
+  is_camera_on: boolean,
   is_microphone_on: boolean,
+
+  remote_feeds?: RemoteFeed[]
 }
 
 export type { VideoRoomUser }

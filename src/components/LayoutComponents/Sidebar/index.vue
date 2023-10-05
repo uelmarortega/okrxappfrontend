@@ -229,7 +229,6 @@ const currentOrganization = computed(() => authStore().currentOrganization)
 
 onBeforeMount(() => {
   const route = useRoute()
-  console.log(route.params)
 })
 </script>
 

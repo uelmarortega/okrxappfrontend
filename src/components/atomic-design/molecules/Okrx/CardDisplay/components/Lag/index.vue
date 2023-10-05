@@ -10,7 +10,7 @@
         <div @click="editCurrentValue" class="ml-auto relative z-10"> <span class="px-2 font-bold inline-block" v-tippy="'Current Progress'">{{ useOkrxMeasurementType().getValueWithMeasurementTypeStr(okrx.measurement_type, okrx.current_value) }}</span> </div>
       </div>
       <div @click="editCurrentValue" class="cursor-pointer h-[30px] absolute w-full bottom-[0px]"></div>
-      <ProgressInput ref="progressInput" @blur="isEditing = false" v-show="isEditing" class="w-full absolute bottom-[1px] z-10" :okrx="okrx" />
+      <ProgressInput ref="progressInput" @blur="isEditing = false" v-show="isEditing" class="w-full absolute bottom-[1px] z-20" :okrx="okrx" />
 
       <div class="flex relative p-2 cursor-default" @click="editOkrx">
         <div class="font-semibold" v-tippy="'Start'">

@@ -1,9 +1,9 @@
 import type MediaDeviceManager from '../MediaDeviceManager'
-import AudioUploader from './Handles/AudioUploader'
 import Janus from './Janus'
 import MainHandle from './Handles/MainHandle'
 import VideoUploader from './Handles/VideoUploader'
 import RemoteFeed from './Handles/RemoteFeed'
+import ScreenShare from './Handles/ScreenShare'
 
 export class WebRtc {
   // private properties
@@ -13,15 +13,17 @@ export class WebRtc {
 
   // public properties
   mainHandle!: MainHandle
-  audioHandle!: AudioUploader
   videoHandle!: VideoUploader
+  screenShareHandle!: ScreenShare
   remoteFeeds: RemoteFeed[] = []
+  isInitialized: boolean = false
+  status: 'connecting' | 'connected' | 'disconnected' = 'connecting'
 
   constructor(
     public userId: number,
     public roomId: string,
-    public server: String,
-    public iceServers: String[],
+    public server: string[],
+    public iceServers: RTCIceServer[],
     public interceptor: Function,
     public mediaDeviceManager: MediaDeviceManager
   ) {
@@ -30,16 +32,22 @@ export class WebRtc {
 
   connect() {
     return new Promise((resolve: Function, reject: Function) => {
-      this.#initiateJanus()
+      this.initiateJanus()
         .then(() => {
           //  @ts-ignore
           this.janus = new Janus({
             server: this.server,
             iceServers: this.iceServers,
-            success: () => {
+            success: async () => {
+              await this.initiateMainHandle()
+              this.isInitialized = true
+              this.status = 'connected'
               resolve()
             },
             error: (error: any) => {
+              console.error('janus init failed', error)
+              this.status = 'disconnected'
+              this.destroy()
               reject(error)
             },
             destroyed: () => {
@@ -49,12 +57,19 @@ export class WebRtc {
           })
         })
         .catch(() => {
+          console.error('janus init failed')
           reject()
         })
     })
   }
 
-  #initiateJanus() {
+  reconnect() {
+    this.status = 'connecting'
+    this.destroy()
+    this.connect()
+  }
+
+  private initiateJanus() {
     return new Promise((resolve: Function, reject: Function) => {
       // @ts-ignore
       if (!Janus.initDone) {
@@ -77,34 +92,22 @@ export class WebRtc {
         this.userId,
         this.opaqueId,
         this.roomId,
+        this.mediaDeviceManager,
         this.maxPublishers
       )
-      this.mainHandle.attach().then(() => {
+      this.mainHandle.connect().then(() => {
         resolve()
       })
 
-      this.mainHandle.on('joinedRoom', () => {
-        // publish the media stream
-        this.audioHandle = new AudioUploader(
-          this.janus,
-          this.userId,
-          this.opaqueId,
-          this.roomId,
-          this.mediaDeviceManager
-        )
+      this.mainHandle.on('joinedRoom', this.initiateVideoUploader, this)
 
-        if (this.mediaDeviceManager.isCameraEnabled) {
-          this.initiateVideoUploader()
-        }
-      })
+      this.mainHandle.on('newRemoteFeed', this.addRemoteFeed, this)
 
-      this.mainHandle.on('newRemoteFeed', this.addRemoteFeed)
-
-      this.mainHandle.on('unpublished', this.removeRemoteFeed)
+      this.mainHandle.on('unpublished', this.removeRemoteFeed, this)
 
       this.mediaDeviceManager.on('cameraEnabledChanged', () => {
         if (this.mediaDeviceManager.isCameraEnabled) {
-          this.initiateMainHandle()
+          this.initiateVideoUploader()
         } else {
           this.videoHandle.destroy()
         }
@@ -113,14 +116,26 @@ export class WebRtc {
   }
 
   initiateVideoUploader() {
-    this.videoHandle = new VideoUploader(
+    if (this.mediaDeviceManager.isCameraEnabled) {
+      this.videoHandle = new VideoUploader(
+        this.janus,
+        this.userId,
+        this.opaqueId,
+        this.roomId,
+        this.mediaDeviceManager
+      )
+      this.videoHandle.connect()
+    }
+  }
+
+  initiateScreenShare() {
+    this.screenShareHandle = new ScreenShare(
       this.janus,
       this.userId,
       this.opaqueId,
       this.roomId,
-      this.mediaDeviceManager
     )
-    this.videoHandle.connect()
+    return this.screenShareHandle.connect()
   }
 
   addRemoteFeed(id: string, display: string, audio: string, video: string) {
@@ -134,6 +149,11 @@ export class WebRtc {
       this.userId,
       this.mediaDeviceManager
     )
+
+    this.remoteFeeds.push(remote_feed)
+    if (remote_feed.type == 'audio' && this.userId != remote_feed.userId) {
+      this.remoteFeeds.find((i) => i.id == remote_feed.id)?.connect()
+    }
   }
 
   removeRemoteFeed(id: string) {
@@ -144,5 +164,27 @@ export class WebRtc {
         return true
       }
     })
+  }
+
+  destroy() {
+    // destroy remote feeds
+    this.remoteFeeds.forEach((remote_feed) => {
+      remote_feed.destroy()
+    })
+    this.remoteFeeds = []
+
+    // destroy handles
+    this.screenShareHandle?.destroy()
+    this.videoHandle?.destroy()
+    this.mainHandle?.destroy()
+
+    // remove event listeners
+    this.mainHandle?.removeListener('joinedRoom', this.initiateVideoUploader)
+    this.mainHandle?.removeListener('newRemoteFeed', this.addRemoteFeed)
+    this.mainHandle?.removeListener('unpublished', this.removeRemoteFeed)
+
+    // destroy janus
+    // @ts-ignore
+    this.janus?.destroy()
   }
 }

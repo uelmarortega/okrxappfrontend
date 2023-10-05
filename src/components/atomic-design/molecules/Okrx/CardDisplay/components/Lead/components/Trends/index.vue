@@ -84,7 +84,6 @@ onMounted(() => {
         currentStartingIndex.value = 0
       }
 
-      console.log(currentStartingIndex.value)
       return true
     }
   })

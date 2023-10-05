@@ -1,8 +1,12 @@
 import useCrud from '@/composables/pinia/useCrud'
 import { defineStore } from 'pinia'
 import { videoRoomUserStore } from './video_room_user'
-import { ref } from 'vue'
-import MediaDevicesManager from '@/lib/MediaDeviceManager'
+import useIceServers from '@/composables/utils/VideoRoom/useIceServers'
+import useMediaDeviceManager from '@/composables/utils/VideoRoom/useMediaDeviceManager'
+import useWebRtc from '@/composables/utils/VideoRoom/useWebRtc'
+import useBroadcastedData from '@/composables/utils/VideoRoom/useBroadcastedData'
+import useScreenShareControl from '@/composables/utils/VideoRoom/useScreenShareControl'
+import useFloatingVideoFeed from '@/composables/utils/VideoRoom/useFloatingVideoFeed'
 
 export const videoRoomStore = defineStore('video_room', () => {
   const crud = useCrud({
@@ -16,19 +20,28 @@ export const videoRoomStore = defineStore('video_room', () => {
       }
     }
   })
+  const useBroadcastedDataComposable = useBroadcastedData(crud)
 
-  // media device manager
-  const mediaDeviceManager = ref<MediaDevicesManager>()
-  function initializeMediaDeviceManager() {
-    if (mediaDeviceManager.value == null) {
-      mediaDeviceManager.value = new MediaDevicesManager()
-      mediaDeviceManager.value.initialize()
-    }
+  /**
+   * Listen to Broadcast Channel
+   */
+  async function listen (video_room_id: number) {
+    const channel = await crud.listen('VideoRooms.'+video_room_id)
+    channel.private_channel.listenForWhisper('broadcastData', (e: any) => {
+      useBroadcastedDataComposable.handleBroadcastedData(e)
+    })
   }
+
+  
 
   return {
     ...crud,
-    mediaDeviceManager,
-    initializeMediaDeviceManager
+    ...useIceServers(),
+    ...useMediaDeviceManager(),
+    ...useWebRtc(),
+    ...useScreenShareControl(),
+    ...useFloatingVideoFeed(),
+    ...useBroadcastedDataComposable,
+    listen,
   }
 })

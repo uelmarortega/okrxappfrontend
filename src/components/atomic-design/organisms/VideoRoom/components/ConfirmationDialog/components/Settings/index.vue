@@ -1,19 +1,20 @@
 <template>
-  <div class="grid grid-cols-3 gap-4 border-t">
+  <div>
     <div class="border-r">
       <!-- navigation -->
-
-      <div class="p-2">
-        <button @click="view = 'media-devices'" :class="{ 'text-primary bg-gray-200': view == 'media-devices' }"
-          class="rounded block text-right w-full p-3">
-          Media Devices
-        </button>
-      </div>
-      <div class="p-2">
-        <button @click="view = 'virtual-backgrounds'"
-          :class="{ 'text-primary bg-gray-200': view == 'virtual-backgrounds' }" class="rounded block text-right w-full p-3">
-          Virtual Background
-        </button>
+      <div class="flex border-b-2">
+        <div>
+          <button @click="view = 'media-devices'" :class="{ 'text-primary border-b-primary border-b': view == 'media-devices' }"
+            class="rounded-t block text-right w-full p-3">
+            Media Devices
+          </button>
+        </div>
+        <div>
+          <button @click="view = 'virtual-backgrounds'"
+            :class="{ 'text-primary border-b-primary border-b': view == 'virtual-backgrounds' }" class="rounded-t block text-right w-full p-3">
+            Virtual Background
+          </button>
+        </div>
       </div>
     </div>
     <div class="col-span-2 p-4">

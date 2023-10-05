@@ -1,6 +1,24 @@
 <template>
-  <Modal ref="modal">
-    <div class="w-[1100px] bg-white rounded">
+  <div class="h-full flex items-center">
+    <div v-if="isPermissionDenied" class="mx-auto text-center max-w-[400px]">
+      <div class="mb-3">
+        <Fa class="mx-auto text-[50px] text-danger" :icon="['fal', 'circle-exclamation']" />
+      </div>
+      Permission Denied. Please allow access to your camera and microphone.
+    </div>
+    <div v-if="isDeviceNotFound" class="mx-auto text-center max-w-[400px]">
+      <div class="mb-3">
+        <Fa class="mx-auto text-[50px] text-danger" :icon="['fal', 'circle-exclamation']" />
+      </div>
+      Unable to detect your microphone. Please check if your microphone is plugged in properly.
+    </div>
+    <div v-if="isUnknownError" class="mx-auto text-center max-w-[400px]">
+      <div class="mb-3">
+        <Fa class="mx-auto text-[50px] text-danger" :icon="['fal', 'circle-exclamation']" />
+      </div>
+      Something went wrong. Unable to access your camera and microphone.
+    </div>
+    <div v-else-if="isReady" class="mx-auto w-[1200px]">
       <div class="flex items-center border-b px-6 py-4">
         <div class="font-bold text-gray-900">
           Choose video and audio options
@@ -8,10 +26,9 @@
             Click <b>Join Room</b> afterwards.
           </div>
         </div>
-        <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
       </div>
-      <div class="max-h-[600px] overflow-auto">
-        <div class="p-4 max-w-[500px] mx-auto">
+      <div class="grid grid-cols-2 gap-4 p-4">
+        <div>
           <div class="bg-gray-500 rounded">
             <VideoPreview />
             <div class="p-3 flex border-t border-gray-600">
@@ -24,48 +41,77 @@
       </div>
       <div class="border-t flex p-4">
         <div class="ml-auto">
-          <Button size="xl" color="light" class="mr-2">Cancel</Button>
-          <Button size="xl" color="default">Join Room</Button>
+          <Button @click="cancel" size="xl" color="light" class="mr-2">Cancel</Button>
+          <Button @click="join" size="xl" color="default">Join Room</Button>
         </div>
       </div>
     </div>
-  </Modal>
+  </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref, onMounted } from 'vue';
+import { computed, onMounted, ref, type PropType } from 'vue';
 import { Button } from 'flowbite-vue'
 
-// common components
-import Modal from '@/components/atomic-design/molecules/Modal.vue';
+// store
+import { videoRoomStore } from '@/stores/video_room/video_room';
 
 // relative components
 import VideoPreview from './components/VideoPreview.vue';
 import VideoToggle from './components/VideoToggle.vue';
 import AudioToggle from './components/AudioToggle.vue';
 import Setting from './components/Settings/index.vue'
+import { useRouter } from 'vue-router';
+import type { VideoRoom } from '@/types/VideoRoom/VideoRoom';
+import type { VideoRoomUser } from '@/types/VideoRoom/VideoRoomUser';
+import { authStore } from '@/stores/auth';
+import { videoRoomUserStore } from '@/stores/video_room/video_room_user';
+
+const props = defineProps({
+  videoRoom: {
+    type: Object as PropType<VideoRoom>,
+    required: true,
+  },
+  leaveUrl: {
+    type: [Object, String],
+  },
+})
 
 // state
-const modal = ref<typeof Modal>()
+const isPermissionDenied = ref(false)
+const isDeviceNotFound = ref(false)
+const isUnknownError = ref(false)
+const router = useRouter()
 
-const show = () => {
-  if (modal.value) {
-    modal.value.show()
-  }
+// computed
+const isReady = computed(() => videoRoomStore().mediaDeviceManager?.isReady)
+const authVideoRoomUser = computed<VideoRoomUser>(() => videoRoomUserStore().entries.find((i: VideoRoomUser) => i.video_room_id == props.videoRoom.video_room_id && i.user_id == authStore().user.user_id))
+
+// functions
+function cancel() {
+  router.push(props.leaveUrl || { name: 'dashboard' })
 }
-
-function hide() {
-  if (modal.value) {
-    modal.value.hide()
-  }
+function join() {
+  videoRoomStore().initiateWebrtc(props.videoRoom.video_room_id)
+  
+  // update video room user is_microphone_enabled and is_camera_enabled
+  const form = new Form({
+    is_camera_on: videoRoomStore().mediaDeviceManager?.isCameraEnabled,
+    is_microphone_on: videoRoomStore().mediaDeviceManager?.isMicrophoneEnabled,
+  })
+  videoRoomUserStore().patch(authVideoRoomUser.value.video_room_user_id, form)
 }
 
 onMounted(() => {
-  show()
-})
-
-defineExpose({
-  show,
-  hide
+  videoRoomStore().initializeMediaDeviceManager()
+  videoRoomStore().mediaDeviceManager?.on('permissionDenied', () => {
+    isPermissionDenied.value = true
+  })
+  videoRoomStore().mediaDeviceManager?.on('deviceNotFound', () => {
+    isDeviceNotFound.value = true
+  })
+  videoRoomStore().mediaDeviceManager?.on('unknownError', () => {
+    isUnknownError.value = true
+  })
 })
 </script>

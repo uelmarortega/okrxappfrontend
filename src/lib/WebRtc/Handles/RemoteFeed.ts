@@ -3,100 +3,147 @@ import type MediaDeviceManager from '../../MediaDeviceManager'
 import SoundMeter from '../../SoundMeter'
 import Janus from '../Janus'
 import EventEmitter from 'eventemitter3'
+import IceState from '@/enum/modules/video_room/IceState'
 
 export default class RemoteFeed extends EventEmitter {
   handle: any
-  connected: boolean = false
+  state!: IceState
   soundMeter!: SoundMeter
   userId!: number
   type!: RemoteFeedType
   stream!: MediaStream
   audioElement!: HTMLAudioElement
+  currentSubstream: number = 0
+  slowLink: Boolean = false
+  slowLinkTimeout: any
+  reconnectInterval: any
 
   constructor(
     public id: string,
     public display: string,
     public privateId: string,
 
-    private janus: typeof Janus,
-    private opaqueId: string,
-    private roomId: string,
-    private subscriberUserId: number,
-    private mediaDevicesManager: MediaDeviceManager
+    public janus: typeof Janus,
+    public opaqueId: string,
+    public roomId: string,
+    public subscriberUserId: number,
+    public mediaDevicesManager: MediaDeviceManager
   ) {
     super()
 
     this.determineUserIdAndType()
-
-    if (this.userId != this.subscriberUserId) {
-      this.connect()
-    }
   }
 
-  private determineUserIdAndType() {
+  determineUserIdAndType() {
     var display_arr = this.display.split('-')
     this.userId = parseInt(display_arr[0])
 
     if (display_arr.length > 1) {
-      switch (display_arr[1]) {
-        case 'screen_share':
-          this.type = RemoteFeedType.ScreenShare
-          break
-        case 'video':
-          this.type = RemoteFeedType.Webcam
-          break
-      }
-    } else {
-      this.type = RemoteFeedType.Audio
+      this.type = display_arr[1] as RemoteFeedType
     }
   }
 
   connect() {
-    // @ts-ignore
-    this.janus.attach({
-      plugin: 'janus.plugin.videoroom',
-      opaqueId: this.opaqueId,
-      success: (handle: any) => {
-        this.handle = handle
-        this.subscribe()
-      },
-      onmessage: (msg: any, jsep: any) => {
-        if (jsep) {
-          // Answer and attach
-          this.handle.createAnswer({
-            jsep: jsep,
-            // Add data:true here if you want to subscribe to datachannels as well
-            // (obviously only works if the publisher offered them in the first place)
-            media: { audioSend: false, videoSend: false }, // We want recvonly audio/video
-            success: (jsep: any) => {
-              var body = { request: 'start', room: this.roomId }
-              this.handle.send({ message: body, jsep: jsep })
-            },
-            error: function (error: any) {
-              console.error('Webrtc error', error)
+    if (!this.handle && this.state == null) {
+      this.state = IceState.Pending
+      // @ts-ignore
+      this.janus.attach({
+        plugin: 'janus.plugin.videoroom',
+        opaqueId: this.opaqueId,
+        success: (handle: any) => {
+          this.handle = handle
+          this.subscribe()
+        },
+        onmessage: (msg: any, jsep: any) => {
+          var event = msg['videoroom']
+
+          if (event === 'event') {
+            var substream = msg['substream']
+            if (substream != null && substream != this.currentSubstream) {
+              this.setCurrentSubstream(this.currentSubstream, true)
             }
-          })
+          }
+
+          if (jsep) {
+            console.log('creating answer', this.type)
+            // Answer and attach
+            this.handle.createAnswer({
+              jsep: jsep,
+              // Add data:true here if you want to subscribe to datachannels as well
+              // (obviously only works if the publisher offered them in the first place)
+              media: { audioSend: false, videoSend: false }, // We want recvonly audio/video
+              success: (jsep: any) => {
+                var body = { request: 'start', room: this.roomId }
+                this.handle.send({ message: body, jsep: jsep })
+              },
+              error: (error: any) => {
+                console.log(this)
+                console.error('Webrtc error', error)
+              }
+            })
+          }
+        },
+        error: function (error: any) {
+          console.error(error)
+        },
+        iceState: (state: IceState) => {
+          this.state = state
+
+          if (this.type == RemoteFeedType.ScreenShare) {
+            console.log('iceState', state)
+          }
+
+          if (state === IceState.Failed || state === IceState.Disconnected) {
+            // trigger republish
+            this.reconnectInterval = setInterval(() => {
+              if (this.state === IceState.Failed || this.state === IceState.Disconnected) {
+                this.refresh()
+              } else if (this.state === IceState.Connected) {
+                clearInterval(this.reconnectInterval)
+              }
+            }, 5000)
+          }
+        },
+        onremotestream: (stream: MediaStream) => {
+          this.handleRemoteStream(stream)
+        },
+        slowLink: (uplink: any, lost: any) => {
+          if (lost > 5) {
+            this.setSlowLink()
+          }
         }
-      },
-      iceState: (state: string) => {
-        console.log(
-          'ICE state of this WebRTC PeerConnection (feed #' +
-            this.handle.getId() +
-            ') changed to ' +
-            state
-        )
-        switch (state) {
-          case 'connected':
-            this.connected = true
-            break
-          case 'disconnected':
-          case 'failed':
-            this.connected = false
-            break
-        }
-      },
-      onremotetrack: this.handleRemoteTrack
-    })
+      })
+    }
+  }
+
+  setSlowLink() {
+    this.slowLink = true
+    clearTimeout(this.slowLinkTimeout)
+    this.slowLinkTimeout = setTimeout(() => {
+      this.slowLink = false
+    }, 1000)
+  }
+
+  /**
+   *
+   */
+  setCurrentSubstream(substream: number, force = false) {
+    if (this.handle && this.type == RemoteFeedType.Webcam) {
+      if (this.currentSubstream != substream || force) {
+        this.currentSubstream = substream
+        this.handle.send({ message: { request: 'configure', substream: substream } })
+      }
+    }
+  }
+
+  refresh() {
+    if (this.handle) {
+      this.handle.send({
+        message: { request: 'configure', restart: true }
+      })
+    } else {
+      clearInterval(this.reconnectInterval)
+    }
   }
 
   subscribe() {
@@ -111,30 +158,15 @@ export default class RemoteFeed extends EventEmitter {
     this.handle.send({ message: subscribe })
   }
 
-  handleRemoteTrack(track: MediaStreamTrack, mid: any, on: any) {
-    var tracks = this.stream?.getTracks() || []
-
-    // map tracks and override similar kind
-    var found_match = false
-    tracks = tracks.map((i) => {
-      if (i.kind == track.kind) {
-        found_match = true
-        track.stop()
-        return track
-      }
-
-      return i
-    })
-
-    if (!found_match) {
-      tracks.push(track)
-    }
-
-    var stream = new MediaStream(tracks)
+  handleRemoteStream(stream: MediaStream) {
     this.stream = stream
 
     if (this.type == RemoteFeedType.Audio) {
-      this.soundMeter = new SoundMeter(this.stream)
+      if (!this.soundMeter) {
+        this.soundMeter = new SoundMeter()
+      }
+
+      this.soundMeter.setStream(this.stream)
       this.initializeAudio()
     }
   }
@@ -144,7 +176,6 @@ export default class RemoteFeed extends EventEmitter {
       this.audioElement = document.createElement('audio')
       this.audioElement.autoplay = true
     }
-
     this.audioElement.srcObject = this.stream
     this.setSpeaker(this.mediaDevicesManager.speaker?.deviceId || '')
   }
@@ -155,13 +186,24 @@ export default class RemoteFeed extends EventEmitter {
   }
 
   destroy() {
-    if (this.handle) {
-      this.handle.detach()
+    // clear reconnect interval
+    clearInterval(this.reconnectInterval)
+
+    this.disconnect()
+
+    if (this.soundMeter) {
       this.soundMeter.destroy()
     }
 
     this.destroyStream()
     this.handle = null
+  }
+
+  disconnect() {
+    if (this.handle) {
+      this.handle.detach()
+      this.handle = null
+    }
   }
 
   destroyStream() {

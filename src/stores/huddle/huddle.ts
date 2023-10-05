@@ -1,6 +1,9 @@
 import useCrud from '@/composables/pinia/useCrud'
 import { defineStore } from 'pinia'
 import { huddleUserStore } from './huddle_user'
+import type { Huddle } from '@/types/Huddle/Huddle'
+import { videoRoomStore } from '../video_room/video_room'
+import { sessionStore } from '../session/session'
 
 export const huddleStore = defineStore('huddle', () => {
   const crud = useCrud({
@@ -8,9 +11,18 @@ export const huddleStore = defineStore('huddle', () => {
       identifier: 'huddle_id',
       path: 'huddles'
     },
-    seedRelatedModels: (huddle) => {
+    seedRelatedModels: (huddle: Huddle) => {
       if (huddle.huddle_users) {
         huddleUserStore().merge(huddle.huddle_users)
+      }
+      if (huddle.video_room) {
+        videoRoomStore().insert(huddle.video_room)
+      }
+      if (huddle.todays_session) {
+        sessionStore().insert(huddle.todays_session)
+      }
+      if (huddle.latest_session) {
+        sessionStore().insert(huddle.latest_session)
       }
     }
   })

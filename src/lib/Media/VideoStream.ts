@@ -1,22 +1,21 @@
 // npm dependencies
 import { VideoStreamMerger } from 'video-stream-merger'
 
-import EventEmitter from 'eventemitter3'
 import VirtualBackgroundDrawer from './VirtualBackgroundDrawer'
 import type MediaDeviceManager from '../MediaDeviceManager'
 
-export default class VideoStream extends EventEmitter {
-  stream!: MediaStream | null
+export default class VideoStream {
+  rawStream!: MediaStream | null
   merger!: VideoStreamMerger
   virtualBackgroundDrawer: VirtualBackgroundDrawer
 
   constructor(public mediaDeviceManager: MediaDeviceManager) {
-    super()
-
-    this.mediaDeviceManager.on('cameraChanged', (microphone: InputDeviceInfo) => {
-      this.initialize()
-    })
+    this.mediaDeviceManager.on('cameraChanged', this.handleCameraChanged, this)
     this.virtualBackgroundDrawer = new VirtualBackgroundDrawer(mediaDeviceManager)
+  }
+
+  handleCameraChanged(camera: InputDeviceInfo) {
+    this.initialize()
   }
 
   initialize() {
@@ -38,16 +37,16 @@ export default class VideoStream extends EventEmitter {
         }
 
         this.setStream(stream)
-        resolve(this.stream)
+        resolve(this.rawStream)
       })
     })
   }
 
   setStream(stream: MediaStream) {
     // replace the current audio stream
-    if (this.stream) {
+    if (this.rawStream) {
       this.stopCurrentStream()
-      this.merger.removeStream(this.stream)
+      this.merger.removeStream(this.rawStream)
     }
 
     // @ts-ignore
@@ -68,7 +67,7 @@ export default class VideoStream extends EventEmitter {
         done()
       }
     })
-    this.stream = stream
+    this.rawStream = stream
   }
 
   /**
@@ -114,11 +113,16 @@ export default class VideoStream extends EventEmitter {
     if (this.merger) {
       this.merger.destroy()
     }
+
+    this.mediaDeviceManager.removeListener('cameraChanged', this.handleCameraChanged)
+
+    this.stopCurrentStream()
+    this.virtualBackgroundDrawer.destroy()
   }
 
   stopCurrentStream() {
-    if (this.stream) {
-      this.stream.getTracks().map((track) => {
+    if (this.rawStream) {
+      this.rawStream.getTracks().map((track) => {
         track.stop()
       })
     }

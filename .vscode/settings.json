@@ -5,8 +5,10 @@
     "Bitrates",
     "chartjs",
     "composables",
+    "datachannels",
     "datepicker",
     "dont",
+    "Dothis",
     "flowbite",
     "fontawesome",
     "fortawesome",
@@ -23,12 +25,16 @@
     "okrxs",
     "onevent",
     "onlocalstream",
+    "onremotestream",
     "onremotetrack",
     "passcode",
     "pinia",
     "ptype",
     "Roomable",
     "rushstack",
+    "SCREENSHARE",
+    "sessionable",
+    "substream",
     "Swal",
     "sweetalert",
     "tailwindcss",
@@ -43,6 +49,7 @@
     "vumeter",
     "webrtc",
     "xfactor",
-    "xfactors"
+    "xfactors",
+    "Xmark"
   ]
 }

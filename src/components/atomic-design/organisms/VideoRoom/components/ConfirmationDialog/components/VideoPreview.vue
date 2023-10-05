@@ -12,7 +12,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch, onUnmounted } from 'vue'
 
 // lib
 import VideoStream from '@/lib/Media/VideoStream';
@@ -36,6 +36,9 @@ onMounted(() => {
     videoStream.value = new VideoStream(mediaDeviceManager.value)
     videoStream.value.initialize()
   }
+})
+onUnmounted(() => {
+  videoStream.value?.destroy()
 })
 
 watch(() => stream.value, (stream) => {

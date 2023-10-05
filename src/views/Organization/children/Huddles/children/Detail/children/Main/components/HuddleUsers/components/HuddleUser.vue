@@ -1,7 +1,7 @@
 <template>
   <div @click="selectUser" :class="{ 'border-primary border-l-4': isSelected, 'cursor-pointer': selectable }"
     class="p-2 rounded border bg-white flex items-center ease-in-out duration-100 hover:shadow-md">
-    <UserAvatar :value="user" size="32" />
+    <UserAvatar :user="user" :size="32" />
     <div class="ml-3">
       <div class="font-medium">
         {{ user.profile.full_name }}
@@ -18,10 +18,10 @@ import { computed } from 'vue';
 
 // store
 import { userStore } from '@/stores/user';
+import { huddleUserStore } from '@/stores/huddle/huddle_user';
 
 // common components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue';
-import { huddleUserStore } from '@/stores/huddle/huddle_user';
 
 const props = defineProps({
   huddleUser: {

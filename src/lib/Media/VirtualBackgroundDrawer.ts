@@ -1,30 +1,28 @@
 import type MediaDeviceManager from '../MediaDeviceManager'
 import DefaultVirtualBackgrounds from '@/enum/modules/video_room/DefaultVirtualBackgrounds'
-import type { Results } from '@mediapipe/selfie_segmentation'
+import type { Results, SelfieSegmentation } from '@mediapipe/selfie_segmentation'
 
 export default class VirtualBackgroundDrawer {
   segmentationPerSecond: number = 10
   backgroundCanvas!: HTMLCanvasElement
   drawCoordinates!: any
   lastSegmentation: Date = new Date()
-  segmentationResult!: Results
+  segmentationResult!: Results|null
 
   constructor(public mediaDeviceManager: MediaDeviceManager) {
     this.initialize()
 
-    this.mediaDeviceManager.on('virtualBackgroundChanged', (background: DefaultVirtualBackgrounds) => {
-      this.setBackground()
-    })
+    this.mediaDeviceManager.on('virtualBackgroundChanged', this.setBackground, this)
   }
 
   /**
    * Initialize Selfie Segmentation
    */
   initialize() {
-    this.setBackground()
+    this.setBackground(this.mediaDeviceManager.virtualBackground)
     initializeSelfieSegmentation()
 
-    selfieSegmentationOnResults = (results: Results) => { this.handleResults(results) }
+    selfieSegmentation.onResults((results: Results) => { this.handleResults(results) })
   }
 
   /**
@@ -34,8 +32,8 @@ export default class VirtualBackgroundDrawer {
     this.segmentationResult = results
   }
 
-  async setBackground() {
-    if (this.mediaDeviceManager.virtualBackground == DefaultVirtualBackgrounds.systemBlur) {
+  async setBackground(background: DefaultVirtualBackgrounds) {
+    if (background == DefaultVirtualBackgrounds.systemBlur) {
       //
     } else {
       var image = new Image()
@@ -56,7 +54,7 @@ export default class VirtualBackgroundDrawer {
         console.error('something went wrong in loading virtual background', err)
       }
 
-      image.src = this.mediaDeviceManager.virtualBackground
+      image.src = background
     }
   }
 
@@ -194,5 +192,12 @@ export default class VirtualBackgroundDrawer {
         height: frame.videoHeight
       }
     }
+  }
+
+  /**
+   * Destroy
+   */
+  destroy() {
+    this.mediaDeviceManager.removeListener('virtualBackgroundChanged', this.setBackground)
   }
 }
