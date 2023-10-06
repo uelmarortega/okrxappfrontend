@@ -21,6 +21,7 @@
       <div class="grow relative">
         <div class="grow text-center py-2 bg-white">
           <DateNavigation :view="view" />
+          <CalendarDay v-if="view == 'day'" />
         </div>
       </div>
     </div>

@@ -1,14 +1,56 @@
 <template>
   <div class="calendar flex flex-col">
-    <div class="flex bg-white border-b items-center">
-      <div class="grow text-center py-2">data nav here</div>
-    </div>
-
     <div class="grow flex flex-col">
       <div class="flex bg-white border-b">
         <div class="border-r w-[150px]"></div>
-        <div class="grow p-2"></div>
+        <div class="grow p-2">{{ currentDay }}</div>
+      </div>
+
+      <div class="grow relative">
+        <PerfectScrollbar id="calendar-scrollbar" class="absolute h-full w-100">
+          <div class="flex items-stretch">
+            <div class="bg-white border-r" style="width: 150px"></div>
+            <div class="grow relative" ref="calendar-items-container">
+              <Row :time="time" :row-height="rowHeight" v-for="time in times" :key="time.value" />
+            </div>
+          </div>
+        </PerfectScrollbar>
       </div>
     </div>
   </div>
 </template>
+
+<script setup lang="ts">
+// npm dependencies
+import { startOfDay, endOfDay, format, addHours } from 'date-fns'
+import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
+import { onUnmounted, ref, watch, computed } from 'vue'
+
+// store
+import { fromDateFnsStore } from '@/stores/schedule/fromDateFns'
+
+// relative components
+import Row from './components/Row/index.vue'
+
+const rowHeight = ref(100)
+
+const currentDay = computed(() => {
+  return format(fromDateFnsStore().currentDate, 'iiii')
+})
+
+const times = computed(() => {
+  let start_of_day = startOfDay(fromDateFnsStore().currentDate)
+  let end_of_day = endOfDay(fromDateFnsStore().currentDate)
+  let meeting_times = []
+  while (start_of_day.getTime() <= end_of_day.getTime()) {
+    meeting_times.push({
+      date: start_of_day,
+      value: format(start_of_day, 'HH:mm'),
+      text: format(start_of_day, 'hh:mm aaa')
+    })
+    start_of_day = addHours(start_of_day, 1)
+  }
+
+  return meeting_times
+})
+</script>

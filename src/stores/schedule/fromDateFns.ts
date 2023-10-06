@@ -8,7 +8,7 @@ export const fromDateFnsStore = defineStore({
   }),
   getters: {
     currentDate() {
-      return this.currentDate
+      return startOfDay(new Date)
     }
   },
 
