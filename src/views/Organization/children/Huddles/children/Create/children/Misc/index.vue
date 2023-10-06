@@ -1,3 +1,3 @@
 <template>
-  <div>list here</div>
+  <div>misc view</div>
 </template>

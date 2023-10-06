@@ -2,10 +2,9 @@ import RemoteFeedType from '@/enum/modules/video_room/RemoteFeedType'
 import type MediaDeviceManager from '../../MediaDeviceManager'
 import SoundMeter from '../../SoundMeter'
 import Janus from '../Janus'
-import EventEmitter from 'eventemitter3'
 import IceState from '@/enum/modules/video_room/IceState'
 
-export default class RemoteFeed extends EventEmitter {
+export default class RemoteFeed {
   handle: any
   state!: IceState
   soundMeter!: SoundMeter
@@ -29,8 +28,6 @@ export default class RemoteFeed extends EventEmitter {
     public subscriberUserId: number,
     public mediaDevicesManager: MediaDeviceManager
   ) {
-    super()
-
     this.determineUserIdAndType()
   }
 
@@ -65,7 +62,7 @@ export default class RemoteFeed extends EventEmitter {
           }
 
           if (jsep) {
-            console.log('creating answer', this.type)
+            // console.log('creating answer', this.type)
             // Answer and attach
             this.handle.createAnswer({
               jsep: jsep,
@@ -77,21 +74,17 @@ export default class RemoteFeed extends EventEmitter {
                 this.handle.send({ message: body, jsep: jsep })
               },
               error: (error: any) => {
-                console.log(this)
-                console.error('Webrtc error', error)
+                // console.log(this)
+                // console.error('Webrtc error', error)
               }
             })
           }
         },
         error: function (error: any) {
-          console.error(error)
+          // console.error(error)
         },
         iceState: (state: IceState) => {
           this.state = state
-
-          if (this.type == RemoteFeedType.ScreenShare) {
-            console.log('iceState', state)
-          }
 
           if (state === IceState.Failed || state === IceState.Disconnected) {
             // trigger republish

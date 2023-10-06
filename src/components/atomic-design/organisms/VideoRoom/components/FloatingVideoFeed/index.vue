@@ -6,7 +6,7 @@
       <div v-show="placeholderPlacement == 'left'" class="left placeholder rounded z-50"></div>
       <div v-show="placeholderPlacement == 'right'" class="right placeholder rounded z-50"></div>
     </div>
-    <div ref="dummy" class="fixed bg-gray-900 transition-all duration-500 z-10" style="display: none;"></div>
+    <div ref="dummy" class="fixed bg-gray-900 transition-all duration-500 z-10 rounded" style="display: none;"></div>
 
     <div v-if="displayFloatingVideoFeed" ref="floatingVideoFeed"
       class="floating-video-feed fixed z-50 text-white" @mousedown="handleDragStart">

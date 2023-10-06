@@ -11,8 +11,8 @@
 </template>
 
 <script setup lang="ts">
-import { Tooltip } from "flowbite";
-import { computed, onMounted, ref } from "vue";
+import { Tooltip } from 'flowbite'
+import { computed, onMounted, ref } from 'vue'
 
 const props = defineProps({
   triggerElId: {
@@ -34,7 +34,7 @@ const props = defineProps({
 })
 
 // set the tooltip content element
-const targetEl = ref(null);
+const targetEl = ref(null)
 
 // computed
 const padding = computed(() => {
@@ -70,17 +70,17 @@ const options: any = {
   onToggle: () => {
       // console.log('tooltip is toggled');
   }
-};
+}
 
 /*
-* targetEl: required
-* triggerEl: required
-* options: optional
-*/
-const tooltip: any = ref(null);
+ * targetEl: required
+ * triggerEl: required
+ * options: optional
+ */
+const tooltip: any = ref(null)
 
 function show() {
-  tooltip.value.show();
+  tooltip.value.show()
 }
 
 function hide() {
@@ -91,7 +91,6 @@ onMounted(() => {
   // initTooltips()
   tooltip.value = new Tooltip(targetEl.value, document.getElementById(props.triggerElId), options)
 })
-
 
 defineExpose({
   show,
