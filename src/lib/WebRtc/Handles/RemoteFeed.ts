@@ -28,8 +28,6 @@ export default class RemoteFeed {
     public subscriberUserId: number,
     public mediaDevicesManager: MediaDeviceManager
   ) {
-    super()
-
     this.determineUserIdAndType()
   }
 
