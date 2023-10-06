@@ -105,7 +105,7 @@ const currentRoute: any = computed(() => {
 
 const getActiveTab: any = computed(() => {
   let _activeTab = route.fullPath.split('/').pop()
-  let _replace = _activeTab.replace(/_/g, ' ')
+  let _replace = _activeTab?.replace(/_/g, ' ')
 
   return _replace
 })
@@ -121,7 +121,7 @@ const breadCrumbsList = computed(() => {
       active: true
     },
     {
-      text: auth.value.profile.full_name,
+      text: auth.value.profile?.full_name,
       active: true
     },
     {
@@ -200,7 +200,6 @@ const filteredBreadCrumbs: any = computed(() => {
       font-weight: 500;
     }
   }
-
   .member-avatar {
     width: 90px;
     height: 90px;

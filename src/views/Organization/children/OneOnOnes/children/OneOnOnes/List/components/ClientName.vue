@@ -27,7 +27,7 @@ const props = defineProps({
 const currentOrganization = computed(() => authStore().currentOrganization)
 
 const client = computed(() => {
-  if (currentOrganization.organization_id != computedOneOnONe.organization_id) {
+  if (currentOrganization.value.organization_id != computedOneOnONe.value.organization_id) {
     return organization
   } else {
     return computedOneOnONe.value?.one_on_one_client?.client
@@ -44,4 +44,3 @@ const organization = computed(() =>
   organizationStore().entries.find((i: any) => i.organization_id == props.oneOnOne.organization_id)
 )
 </script>
-@/stores/one_on_one/one_on_one

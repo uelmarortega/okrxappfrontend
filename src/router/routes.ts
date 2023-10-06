@@ -226,7 +226,7 @@ export default [
         name: 'members',
         meta: { label: 'Team Members' },
         component: () => import('@/views/Organization/children/TeamMembers/index.vue'),
-        redirect: { name: 'members.list' },
+        redirect: { name: 'team-members.list' },
         children: [
           {
             path: 'list',
@@ -236,97 +236,25 @@ export default [
 
           {
             path: ':member_id',
-            name: 'member',
+            name: 'team-member',
             component: () => import('@/views/Organization/children/TeamMembers/children/Detail/index.vue'),
-            redirect: { name: 'member.profile' },
-            meta: { label: userName },
+            //redirect: { name: 'member.profile' },
             children: [
               {
                 path: 'profile',
-                name: 'member.profile',
-                meta: { label: 'Profile' },
+                name: 'team-member.profile',
                 component: () => import('@/views/Organization/children/TeamMembers/children/Detail/children/Profile/index.vue'),
               },
-              {
-                path: 'scoreboards',
-                name: 'member.scoreboards',
-                meta: { label: 'Scoreboards' },
-                component: () => import('@/views/Organization/children/TeamMembers/children/Detail/children/Scoreboard/index.vue'),
-              },
-              {
-                path: 'integrations',
-                name: 'member.integrations',
-                meta: { label: 'Integrations' },
-              },
-              {
-                path: 'employment',
-                name: 'member.employment',
-                meta: { label: 'Employment' },
-                component: () => import('@/views/Organization/children/TeamMembers/children/Detail/children/Employment/index.vue'),
-              },
-              {
-                path: 'notifications',
-                name: 'member.notifications',
-                meta: { label: 'Notifications' },
-              },
+
               {
                 path: 'preferences',
-                name: 'member.preferences',
-                meta: { label: 'Preferences' },
+                name: 'team-member.preferences',
+                component: () => import('@/views/Organization/children/TeamMembers/children/Detail/children/Preferences/index.vue'),
               },
             ],
           },
         ]
       },
-      // {
-      //   path: 'reporting',
-      //   name: 'reporting',
-      //   meta: { label: 'Reports' },
-      //   component: () => import('@/views/Organization/children/Reports/index.vue'),
-      //   redirect: { name: 'report_outs' },
-      //   children: [
-      //     {
-      //       path: 'report_outs',
-      //       name: 'report_outs',
-      //       meta: { label: 'Report Out' },
-      //       component: () => import('@/views/Organization/children/Reports/index.vue'),
-      //       redirect: { name: 'report_outs.index' },
-
-      //       children: [
-      //         {
-      //           path: '/',
-      //           name: 'report_outs.index',
-      //           component: () => import('@/views/Organization/children/Reports/children/ReportOuts/children/List/index.vue'),
-      //         }
-      //       ]
-      //     },
-      //     // {
-      //     //   path: 'huddles',
-      //     //   name: 'reporting.huddles',
-      //     //   meta: { label: 'Huddles' },
-      //     //   // component: () => import('@/views/Organization/children/ReportOuts/index.vue'),
-      //     // },
-      //     // {
-      //     //   path: 'one_on_ones',
-      //     //   name: 'reporting.one_on_ones',
-      //     //   meta: { label: '1:1 Meetings' },
-      //     //   // component: () => import('@/views/Organization/children/ReportOuts/index.vue'),
-      //     // },
-      //     // {
-      //     //   path: 'win_win_agreements',
-      //     //   name: 'reporting.win_win_agreements',
-      //     //   meta: { label: 'WIN:WIN Agreements' },
-      //     //   // component: () => import('@/views/Organization/children/ReportOuts/index.vue'),
-      //     // },
-      //     // {
-      //     //   path: 'login_reports',
-      //     //   name: 'reporting.login_reports',
-      //     //   meta: { label: 'Logins' },
-      //     //   // component: () => import('@/views/Organization/children/ReportOuts/index.vue'),
-      //     // },
-      //   ]
-
-      // },
       {
         path: 'reporting',
         name: 'reporting',

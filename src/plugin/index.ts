@@ -14,5 +14,6 @@ export default {
     app.use(perfectScrollbar)
     app.use(broadcasting)
     app.use(tippy)
+
   }
 }
