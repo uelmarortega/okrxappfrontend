@@ -82,9 +82,6 @@
 // npm dependencies
 import { computed, ref } from 'vue'
 
-// composables
-import { useDateFormatter } from '@/composables/utils/useDateFormatter'
-
 // common components
 import TimeSchedule from '@/components/atomic-design/atoms/TimeSchedule.vue'
 import Table from '@/components/atomic-design/molecules/Table.vue'

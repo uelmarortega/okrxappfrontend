@@ -17,9 +17,9 @@ import type { OkrxEntry } from '@/types/Okrx/OkrxEntry'
 export default function useOkrxCumulative() {
   function getCurrentCumulativeTarget(okrx: Okrx, okrx_waypoints: Array<OkrxWaypoint>): number {
     let total = 0
-    var current_date = new Date()
-    var goal_start_date = parseISO(okrx.start_date)
-    var goal_end_date = parseISO(okrx.end_date)
+    const current_date = new Date()
+    const goal_start_date = parseISO(okrx.start_date)
+    const goal_end_date = parseISO(okrx.end_date)
     switch (okrx.frequency) {
       case 'daily':
         okrx_waypoints.map((i: OkrxWaypoint) => {
@@ -38,11 +38,11 @@ export default function useOkrxCumulative() {
           ) {
             total += useFloat().customParseFloat(i.value)
           } else if (current_date.getTime() > parseISO(i.date).getTime()) {
-            var days_diff = differenceInDays(parseISO(i.date), current_date) + 1
-            var increment_per_day = i.value / useOkrxTargetValue().getCurrentTargetValue(okrx, i)
-            var current_index = 0
-            var start_date = parseISO(i.date)
-            var end_date = parseISO(i.date_to || '')
+            const days_diff = differenceInDays(parseISO(i.date), current_date) + 1
+            const increment_per_day = i.value / useOkrxTargetValue().getCurrentTargetValue(okrx, i)
+            let current_index = 0
+            const start_date = parseISO(i.date)
+            const end_date = parseISO(i.date_to || '')
 
             while (days_diff > current_index) {
               var date = addDays(parseISO(i.date), current_index)

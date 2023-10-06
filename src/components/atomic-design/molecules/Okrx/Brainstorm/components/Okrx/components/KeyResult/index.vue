@@ -3,7 +3,7 @@
     <div class="p-2 border-r">
       <KeyResultIcon v-tippy="'Key Result'" />
     </div>
-    <CardDisplay :okrx="okrx"/>
+    <CardDisplay class="grow" :okrx="okrx"/>
   </div>
   <div v-else class="relative">
     <div class="absolute top-[50%] translate-y-[-50%] left-2">
@@ -16,7 +16,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { onMounted, ref, watch } from 'vue';
+import { onMounted, ref, watch, type PropType } from 'vue';
 
 // lib
 import Form from "@/lib/Form";
@@ -27,10 +27,11 @@ import { okrxStore } from '@/stores/okrx/okrx';
 // common components
 import KeyResultIcon from '@/components/atomic-design/atoms/icons/okrx/KeyResult.vue';
 import CardDisplay from '@/components/atomic-design/molecules/Okrx/CardDisplay/index.vue'
+import type { Okrx } from '@/types/Okrx/Okrx';
 
 const props = defineProps({
   okrx: {
-    type: Object,
+    type: Object as PropType<Okrx>,
     required: true
   },
 })

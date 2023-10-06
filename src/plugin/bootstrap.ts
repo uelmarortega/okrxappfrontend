@@ -1,8 +1,43 @@
-import Pusher from 'pusher-js'
+import BasePusher from 'pusher-js'
 import InitializeLaravelEcho from '../lib/InitializeLaravelEcho'
-import Form from 'vform'
+import BaseForm from '@/lib/Form'
+import { SelfieSegmentation, type Results } from '@mediapipe/selfie_segmentation'
+import BaseSwal from 'sweetalert2';
 
-window.Pusher = Pusher
-window.Form = Form
+(window as any).Pusher = BasePusher;
+(window as any).Form = BaseForm;
+(window as any).Swal = BaseSwal;
+(window as any).initializeSelfieSegmentation;
+
+declare global {
+  class Form extends BaseForm {}
+  class Pusher extends BasePusher {}
+
+  let initializeSelfieSegmentation: Function
+  let selfieSegmentation: SelfieSegmentation
+  let selfieSegmentationOnResults: Function
+  let Swal: typeof BaseSwal
+}
+
+(window as any).selfieSegmentationOnResults = () => {}
+(window as any).initializeSelfieSegmentation = async function () {
+  if ((window as any).selfieSegmentation == null) {
+    (window as any).selfieSegmentation = new SelfieSegmentation({
+      locateFile: (file) => {
+        return `https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/${file}`
+      },
+    })
+
+    selfieSegmentation.setOptions({
+      modelSelection: 1,
+    })
+
+    selfieSegmentation.onResults((results: Results) => {
+      if ((window as any).selfieSegmentationOnResults) {
+        (window as any).selfieSegmentationOnResults(results)
+      }
+    })
+  }
+}
 
 InitializeLaravelEcho()

@@ -182,7 +182,7 @@ export default {
 
     this.fetchCookies()
   },
-  beforeDestroy() {
+  beforeUnmount() {
     this.invisibleThumb.removeEventListener('mousedown', this.handleDragStart)
     this.invisibleThumb.removeEventListener('touchstart', this.handleDragStart)
     this.invisibleThumb.removeEventListener('touchmove', this.handleDragMove)

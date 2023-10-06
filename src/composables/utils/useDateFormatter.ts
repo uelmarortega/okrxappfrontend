@@ -25,7 +25,7 @@ export const useDateFormatter = () => {
 
   const humanReadable = (str: string, placeholder: string) => {
     try {
-      var today = new Date()
+      const today = new Date()
       return formatDistance(parseISO(str), today, {
         addSuffix: true
       })

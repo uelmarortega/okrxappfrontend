@@ -112,7 +112,7 @@ const fetch = async (page = 1) => {
         page: page,
         per_page: perPage.value,
       },
-      signal: abortController.signal,
+      signal: abortController.value.signal,
     })
     .then(({ data }) => {
       isLoading.value = false;

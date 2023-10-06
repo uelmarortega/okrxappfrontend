@@ -1,6 +1,8 @@
 <template>
-  <Lag v-if="okrx.scoreboard_type == 'lag'" :okrx="okrx" />
-  <Lead v-else-if="okrx.scoreboard_type == 'lead'" :okrx="okrx" />
+  <div>
+    <Lag v-if="okrx.scoreboard_type == 'lag'" :okrx="okrx" />
+    <Lead v-else-if="okrx.scoreboard_type == 'lead'" :okrx="okrx" />
+  </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
