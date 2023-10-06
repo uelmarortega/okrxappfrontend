@@ -12,13 +12,20 @@ import { useRoute } from "vue-router";
 import { huddleStore } from "@/stores/huddle/huddle";
 
 const route = useRoute()
-const huddle = computed(() => huddleStore().entries.find( (i: any) => i.huddle_id == route.params.huddle_id) )
+
+// state
 const isLoaded = ref(false)
+
+// computed
+const huddle = computed(() => huddleStore().entries.find( (i: any) => i.huddle_id == route.params.huddle_id) )
 
 const fetch = () => {
   huddleStore().find(route.params.huddle_id.toString(), {
     eager_loads: [
-      'huddleUsers.user.profile'
+      'huddleUsers.user.profile',
+      'videoRoom',
+      'todaysSession',
+      'latestSession',
     ],
   })
   .then(() => {
@@ -27,7 +34,7 @@ const fetch = () => {
 }
 
 onMounted(async () => {
-  await huddleStore().listen(route.params.huddle_id.toString())
+  huddleStore().listen(route.params.huddle_id.toString())
   fetch()
 })
 </script>

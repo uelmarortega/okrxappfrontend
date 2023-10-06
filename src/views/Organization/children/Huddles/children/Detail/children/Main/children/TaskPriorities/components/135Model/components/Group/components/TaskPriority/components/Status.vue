@@ -15,7 +15,7 @@
     </template>
     <list-group>
       <list-group-item :disabled="status == taskPriority.status" @click="updateStatus(status)"
-        v-for="status in useTaskStatuses().statuses" :key="status">
+        v-for="status in taskStatuses" :key="status">
         {{ status }}
       </list-group-item>
     </list-group>
@@ -29,10 +29,11 @@ import { Dropdown, ListGroup, ListGroupItem } from 'flowbite-vue'
 // store
 import { taskPriorityStore } from '@/stores/task/task_priority';
 
+// enum
+import Enum from '@/enum';
+
 // composables
-import useTaskStatuses from '@/composables/utils/useTaskStatuses';
-import { ref } from 'vue';
-import Form from '@/lib/Form';
+import { onMounted, ref } from 'vue';
 
 const props = defineProps({
   taskPriority: {
@@ -43,8 +44,11 @@ const props = defineProps({
 
 // state
 const form: any = ref(new Form({
-  status: props.taskPriority.status
+  status: null
 }))
+
+// computed
+const taskStatuses = Object.values(Enum.Task.TaskStatus)
 
 function updateStatus(status: any) {
   form.value.status = status
@@ -53,4 +57,8 @@ function updateStatus(status: any) {
       form.value.reset()
     })
 }
+
+onMounted(() => {
+  form.value = props.taskPriority.status
+})
 </script>

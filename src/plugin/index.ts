@@ -4,6 +4,7 @@ import fontawesome from './fontawesome'
 import permission from './permission'
 import perfectScrollbar from './perfect-scrollbar'
 import broadcasting from './broadcasting'
+import tippy from './tippy'
 
 export default {
   install: (app: any) => {
@@ -12,5 +13,7 @@ export default {
     app.use(permission)
     app.use(perfectScrollbar)
     app.use(broadcasting)
+    app.use(tippy)
+
   }
 }

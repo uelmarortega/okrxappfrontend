@@ -1,6 +1,8 @@
 import useCrud from '@/composables/pinia/useCrud'
 import { defineStore } from 'pinia'
 import { authStore } from '../auth'
+import { okrxWaypointStore } from './okrx_waypoint'
+import { okrxEntryStore } from './okrx_entry'
 
 export const okrxStore = defineStore('okrx', () => {
   const crud = useCrud({
@@ -8,7 +10,16 @@ export const okrxStore = defineStore('okrx', () => {
       identifier: 'okrx_id',
       path: 'okrxs'
     },
-    seedRelatedModels: null
+    allowComplexProps: ['frequency_days'],
+    seedRelatedModels: (okrx) => {
+      if (okrx.okrx_waypoints) {
+        okrxWaypointStore().merge(okrx.okrx_waypoints)
+      }
+
+      if (okrx.okrx_entries) {
+        okrxEntryStore().merge(okrx.okrx_entries)
+      }
+    }
   })
 
   /**

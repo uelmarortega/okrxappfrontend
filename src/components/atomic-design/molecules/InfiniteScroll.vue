@@ -1,6 +1,10 @@
 <template>
-  <PerfectScrollbar ref="scrollbar" :options="{ wheelPropagation: false }" @ps-y-reach-end="onReachEnd"
-    class="bg-white rounded shadow-md top-[0px] z-50">
+  <PerfectScrollbar
+    ref="scrollbar"
+    :options="{ wheelPropagation: false }"
+    @ps-y-reach-end="onReachEnd"
+    class="bg-white rounded shadow-md top-[0px] z-50"
+  >
     <div v-for="(item, index) in items" :key="identifierField ? item[identifierField] : index">
       <slot name="body" v-bind="item" />
     </div>
@@ -16,18 +20,16 @@
         </div>
       </div>
     </div>
-    <div v-else-if="noResult" class="text-gray-500 p-2">
-      No Result
-    </div>
+    <div v-else-if="noResult" class="text-gray-500 p-2">No Result</div>
   </PerfectScrollbar>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { PerfectScrollbar } from "vue3-perfect-scrollbar";
-import { onUnmounted, ref, watch, type PropType, computed } from "vue";
+import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
+import { onUnmounted, ref, watch, type PropType, computed } from 'vue'
 
 // types
-import type { Store } from "@/types/Store";
+import type { Store } from '@/types/Store'
 
 const props = defineProps({
   query: {
@@ -39,8 +41,8 @@ const props = defineProps({
     required: true
   },
   identifierField: {
-    type: String,
-  },
+    type: String
+  }
 })
 
 // state
@@ -60,21 +62,22 @@ const noResult = computed(() => {
 
 // functions
 function fetch() {
-  if (isBusy.value) return;
+  if (isBusy.value) return
 
   isBusy.value = true
   if (abortController.value) {
-    abortController.value.abort();
+    abortController.value.abort()
   }
-  abortController.value = new AbortController();
+  abortController.value = new AbortController()
 
-  props.store.get({
-    params: {
-      ...props.query,
-      page: meta.value.current_page + 1
-    },
-    abort_controller: abortController.value
-  })
+  props.store
+    .get({
+      params: {
+        ...props.query,
+        page: meta.value.current_page + 1
+      },
+      abort_controller: abortController.value
+    })
     .then((data) => {
       items.value = [...items.value, ...data.data]
       meta.value = data.meta
@@ -96,12 +99,16 @@ function reset() {
 
 onUnmounted(() => {
   if (abortController.value) {
-    abortController.value.abort();
+    abortController.value.abort()
   }
 })
 
-watch(() => props.query, () => {
-  reset()
-  fetch()
-}, { immediate: true })
+watch(
+  () => props.query,
+  () => {
+    reset()
+    fetch()
+  },
+  { immediate: true }
+)
 </script>

@@ -63,6 +63,15 @@ import {
   faPhoneHangup,
   faClose,
   faCalendar,
+  faChevronCircleLeft,
+  faChevronCircleRight,
+  faHeadset,
+  faDesktop,
+  faBan,
+  faUpRightAndDownLeftFromCenter,
+  faCircleStop,
+  faCircleCheck,
+  faRedo,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -100,6 +109,16 @@ import {
   faPlus as faPlusSolid,
   faSearch as faSearchSolid,
   faEllipsisH as faEllipsisHSolid,
+  faInfoCircle as faInfoCircleSolid,
+  faBullseyePointer as faBullseyePointerSolid,
+  faCheck as faCheckSolid,
+  faWifi as faWifiSolid,
+  faVolumeXmark as faVolumeXmarkSolid,
+  faWifiSlash as faWifiSlashSolid,
+  faHeadset as faHeadsetSolid,
+  faVideo as faVideoSolid,
+  faSquare as faSquareSolid,
+  faWindowMinimize as faWindowMinimizeSolid,
 } from '@fortawesome/pro-solid-svg-icons'
 
 library.add(
@@ -199,6 +218,25 @@ library.add(
   faPlusSolid,
   faEllipsisHSolid,
   faCalendar,
+  faInfoCircleSolid,
+  faChevronCircleLeft,
+  faChevronCircleRight,
+  faHeadset,
+  faBullseyePointerSolid,
+  faDesktop,
+  faCheckSolid,
+  faBan,
+  faWifiSolid,
+  faVolumeXmarkSolid,
+  faWifiSlashSolid,
+  faHeadsetSolid,
+  faVideoSolid,
+  faUpRightAndDownLeftFromCenter,
+  faSquareSolid,
+  faCircleStop,
+  faCircleCheck,
+  faRedo,
+  faWindowMinimizeSolid,
 )
 
 export default {

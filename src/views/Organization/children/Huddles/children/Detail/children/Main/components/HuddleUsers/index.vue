@@ -23,5 +23,5 @@ const props = defineProps({
 })
 
 // computed
-const huddleUsers: any = computed(() => huddleUserStore().entries.filter((i: any) => i.huddle_id == props.huddle.huddle_id))
+const huddleUsers = computed(() => huddleUserStore().entries.filter((i: any) => i.huddle_id == props.huddle.huddle_id))
 </script>

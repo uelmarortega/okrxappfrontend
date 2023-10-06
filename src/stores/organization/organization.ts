@@ -7,6 +7,7 @@ export const organizationStore = defineStore('organization', () => {
       identifier: 'organization_id',
       path: 'organizations'
     },
+    allowComplexProps: true,
     seedRelatedModels: null
   })
 

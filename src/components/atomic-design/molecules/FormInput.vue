@@ -3,6 +3,7 @@
     <Input
       v-model="form[field]"
       :class="form.errors.has(field) ? ' border-danger' : ''"
+      class="text-sm"
       :type="type"
       :placeholder="placeholder"
       :autocomplete="autocomplete"

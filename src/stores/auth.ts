@@ -2,6 +2,7 @@ import { defineStore } from 'pinia'
 import axios from 'axios'
 import { userStore } from './user'
 import Cookies from 'js-cookie'
+import type { User } from '@/types/User/User'
 
 export const authStore = defineStore({
   id: 'auth',
@@ -19,7 +20,7 @@ export const authStore = defineStore({
     roles: []
   }),
   getters: {
-    user: (state): any =>
+    user: (state): User =>
       userStore().entries.find((i: { [x: string]: any }) => i.user_id == state.user_id),
     check() {
       return this.user
@@ -54,7 +55,7 @@ export const authStore = defineStore({
             redirect_uri: `${import.meta.env.VITE_APP_URL}/auth/callback`
           })
           .then(async (response) => {
-            const result = await this.fetchUser(response.data.access_token)
+            const result: any = await this.fetchUser(response.data.access_token)
 
             if (
               this.authentications.find(
