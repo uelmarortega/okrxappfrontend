@@ -4,8 +4,8 @@
       <UserAvatar
         :id="winWinUser.user_id"
         class="rounded-full hover:border-[3px] hover:border-green-300"
-        size="32"
-        :value="user"
+        :size="32"
+        :user="user"
       />
       <Tooltip
         ref="tooltip"

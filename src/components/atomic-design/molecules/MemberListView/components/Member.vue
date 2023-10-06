@@ -1,11 +1,11 @@
 <template>
-  <div class="positon-relative">
-    <div class="member position-relative">
+  <div class="relative">
+    <div class="member relative">
       <UserAvatar
         :id="tooltipId"
         class="rounded-full hover:border-[3px] hover:border-green-300"
-        size="32"
-        :value="member.user"
+        :size="32"
+        :user="member.user"
       />
       <Tooltip ref="tooltip" :triggerElId="tooltipId" placement="top" size="sm" class="w-40">
         <span class="capitalize"

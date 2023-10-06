@@ -4,8 +4,8 @@
       <UserAvatar
         :id="profile.user_id"
         class="rounded-full hover:border-[3px] hover:border-green-300"
-        :size="size"
-        :value="user"
+        :size="parseInt(size)"
+        :user="user"
       />
 
       <!-- online/offline indicator -->

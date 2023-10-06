@@ -5,7 +5,7 @@
     <div class="bg-white flex h-screen">
       <div class="left-panel h-full w-[240px] left-0 top-0 border-r border-gray-200 p-3">
         <div class="user-summary text-center p-3 mb-4" v-if="getSelectedUser">
-          <UserAvatar :value="getSelectedUser" size="90" class="member-avatar" />
+          <UserAvatar :user="getSelectedUser" :size="90" class="member-avatar" />
 
           <h6 class="text-gray-900 capitalize mb-1 font-medium">
             {{ getSelectedUser.profile.full_name }}
