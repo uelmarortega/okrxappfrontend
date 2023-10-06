@@ -31,7 +31,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { onMounted, computed } from 'vue'
+import { computed } from 'vue'
 import { Dropdown } from 'flowbite-vue'
 import { videoRoomStore } from '@/stores/video_room/video_room';
 

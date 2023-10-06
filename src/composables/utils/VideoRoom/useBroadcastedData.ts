@@ -17,7 +17,7 @@ export default function useBroadcastedData(crud: any) {
       }
 
       if (data.type == 'encouragement_emoji') {
-        var audio = document.createElement('audio')
+        const audio = document.createElement('audio')
         audio.src = '/audio/encouragement_emoji.mp3'
         audio.autoplay = true
         audio.volume = 0.02

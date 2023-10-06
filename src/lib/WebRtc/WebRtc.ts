@@ -70,7 +70,7 @@ export class WebRtc {
   }
 
   private initiateJanus() {
-    return new Promise((resolve: Function, reject: Function) => {
+    return new Promise((resolve: Function) => {
       // @ts-ignore
       if (!Janus.initDone) {
         Janus.init({
@@ -86,7 +86,7 @@ export class WebRtc {
   }
 
   initiateMainHandle() {
-    return new Promise((resolve: Function, reject: Function) => {
+    return new Promise((resolve: Function) => {
       this.mainHandle = new MainHandle(
         this.janus,
         this.userId,
@@ -138,7 +138,7 @@ export class WebRtc {
     return this.screenShareHandle.connect()
   }
 
-  addRemoteFeed(id: string, display: string, audio: string, video: string) {
+  addRemoteFeed(id: string, display: string) {
     const remote_feed = new RemoteFeed(
       id,
       display,

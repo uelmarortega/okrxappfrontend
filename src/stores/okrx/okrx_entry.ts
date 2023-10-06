@@ -15,7 +15,7 @@ export const okrxEntryStore = defineStore('okrx_entry', () => {
    * Listen to Broadcast Channel
    */
   const listen = (okrx_id: Number) => {
-    let channel_name = `organizations.${authStore().currentOrganization?.organization_id}.okrxs.${okrx_id}.okrx_entries}`
+    const channel_name = `organizations.${authStore().currentOrganization?.organization_id}.okrxs.${okrx_id}.okrx_entries}`
 
     crud.listen(channel_name).then((channel) => {
       if (!channel.existing) {

@@ -12,7 +12,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { onMounted, computed, ref } from 'vue';
+import { computed, ref } from 'vue';
 
 // composables
 import useSession from '@/composables/utils/Session/useSession'

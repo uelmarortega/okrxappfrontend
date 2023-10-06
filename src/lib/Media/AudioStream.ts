@@ -1,7 +1,6 @@
 // npm dependencies
 import { VideoStreamMerger } from 'video-stream-merger'
 
-import EventEmitter from 'eventemitter3'
 import type MediaDeviceManager from '../MediaDeviceManager'
 import Emitter from '@/lib/Emitter'
 
@@ -15,12 +14,12 @@ export default class AudioStream extends Emitter {
     this.mediaDeviceManager.on('microphoneChanged', this.handleMicrophoneChanged, this)
   }
 
-  handleMicrophoneChanged(camera: InputDeviceInfo) {
+  handleMicrophoneChanged() {
     this.initialize()
   }
 
   initialize() {
-    return new Promise((resolve: Function, reject: Function) => {
+    return new Promise((resolve: Function) => {
       const audio = this.mediaDeviceManager.microphone
         ? {
             deviceId: { exact: this.mediaDeviceManager.microphone.deviceId },

@@ -7,16 +7,16 @@ import type { Okrx } from '@/types/Okrx/Okrx'
 
 export default function useOkrxTargetValue() {
   function getCurrentTargetValue(okrx: Okrx, currentWaypoint: OkrxWaypoint) {
-    var daily_increment = currentWaypoint.value / getTotalOfEnabledDays(okrx, currentWaypoint)
+    const daily_increment = currentWaypoint.value / getTotalOfEnabledDays(okrx, currentWaypoint)
     /**
      * Calculate how many days have passed from start of the week
      */
-    var days_passed = 0
-    var current_waypoint_start_date = parseISO(currentWaypoint.date)
-    var current_waypoint_end_date = parseISO(currentWaypoint.date_to || '')
-    var lead_measure_start_date = parseISO(okrx.start_date)
-    var lead_measure_end_date = parseISO(okrx.end_date)
-    var current_date = new Date()
+    let days_passed = 0
+    let current_waypoint_start_date = parseISO(currentWaypoint.date)
+    const current_waypoint_end_date = parseISO(currentWaypoint.date_to || '')
+    const lead_measure_start_date = parseISO(okrx.start_date)
+    const lead_measure_end_date = parseISO(okrx.end_date)
+    const current_date = new Date()
 
     while (
       current_waypoint_start_date.getTime() <= current_date.getTime() &&

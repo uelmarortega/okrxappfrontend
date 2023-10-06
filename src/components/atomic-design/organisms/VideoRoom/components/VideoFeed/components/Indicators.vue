@@ -19,7 +19,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { type PropType, ref, computed } from 'vue';
+import { type PropType, computed } from 'vue';
 
 // types
 import type { VideoRoomUser } from '@/types/VideoRoom/VideoRoomUser';

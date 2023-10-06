@@ -1,6 +1,6 @@
 import type MediaDeviceManager from '../MediaDeviceManager'
 import DefaultVirtualBackgrounds from '@/enum/modules/video_room/DefaultVirtualBackgrounds'
-import type { Results, SelfieSegmentation } from '@mediapipe/selfie_segmentation'
+import type { Results } from '@mediapipe/selfie_segmentation'
 
 export default class VirtualBackgroundDrawer {
   segmentationPerSecond: number = 10
@@ -36,14 +36,14 @@ export default class VirtualBackgroundDrawer {
     if (background == DefaultVirtualBackgrounds.systemBlur) {
       //
     } else {
-      var image = new Image()
+      const image = new Image()
       image.crossOrigin = 'anonymous'
 
       image.onload = () => {
         this.backgroundCanvas = document.createElement('canvas')
         this.backgroundCanvas.width = image.width
         this.backgroundCanvas.height = image.height
-        var ctx = this.backgroundCanvas.getContext('2d')
+        const ctx = this.backgroundCanvas.getContext('2d')
         if (ctx) {
           ctx.drawImage(image, 0, 0)
           this.drawCoordinates = null
@@ -166,13 +166,13 @@ export default class VirtualBackgroundDrawer {
         height = this.backgroundCanvas.height
       }
 
-      var ratio = width / frame.videoWidth
+      const ratio = width / frame.videoWidth
 
       let m_width = frame.videoWidth * ratio
       let m_height = frame.videoHeight * ratio
 
-      var sx = 0
-      var sy = height - m_height
+      let sx = 0
+      let sy = height - m_height
 
       if (m_height > height) {
         m_height = height

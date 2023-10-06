@@ -35,7 +35,7 @@ export default class RemoteFeed extends EventEmitter {
   }
 
   determineUserIdAndType() {
-    var display_arr = this.display.split('-')
+    const display_arr = this.display.split('-')
     this.userId = parseInt(display_arr[0])
 
     if (display_arr.length > 1) {
@@ -55,10 +55,10 @@ export default class RemoteFeed extends EventEmitter {
           this.subscribe()
         },
         onmessage: (msg: any, jsep: any) => {
-          var event = msg['videoroom']
+          const event = msg['videoroom']
 
           if (event === 'event') {
-            var substream = msg['substream']
+            const substream = msg['substream']
             if (substream != null && substream != this.currentSubstream) {
               this.setCurrentSubstream(this.currentSubstream, true)
             }
@@ -73,7 +73,7 @@ export default class RemoteFeed extends EventEmitter {
               // (obviously only works if the publisher offered them in the first place)
               media: { audioSend: false, videoSend: false }, // We want recvonly audio/video
               success: (jsep: any) => {
-                var body = { request: 'start', room: this.roomId }
+                const body = { request: 'start', room: this.roomId }
                 this.handle.send({ message: body, jsep: jsep })
               },
               error: (error: any) => {
@@ -147,7 +147,7 @@ export default class RemoteFeed extends EventEmitter {
   }
 
   subscribe() {
-    var subscribe = {
+    const subscribe = {
       request: 'join',
       room: this.roomId,
       ptype: 'subscriber',

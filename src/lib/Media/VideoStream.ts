@@ -14,12 +14,12 @@ export default class VideoStream {
     this.virtualBackgroundDrawer = new VirtualBackgroundDrawer(mediaDeviceManager)
   }
 
-  handleCameraChanged(camera: InputDeviceInfo) {
+  handleCameraChanged() {
     this.initialize()
   }
 
   initialize() {
-    return new Promise((resolve: Function, reject: Function) => {
+    return new Promise((resolve: Function) => {
       const video = this.mediaDeviceManager.camera
         ? {
             deviceId: { exact: this.mediaDeviceManager.camera.deviceId },
@@ -77,14 +77,14 @@ export default class VideoStream {
    * @return {object}
    */
   getDrawCoordinates(frame: any) {
-    var width = frame.videoWidth
-    var height = frame.videoHeight
+    const width = frame.videoWidth
+    const height = frame.videoHeight
     
     // var r = this.getCoverResolution({ width, height })
-    var ratio = width / this.merger.width
+    const ratio = width / this.merger.width
 
-    var m_width = this.merger.width * ratio
-    var m_height = this.merger.height * ratio
+    const m_width = this.merger.width * ratio
+    const m_height = this.merger.height * ratio
 
     return {
       sx: 0,
@@ -104,7 +104,7 @@ export default class VideoStream {
    * @param {MediaStream} stream
    */
   getStreamResolutions(stream: MediaStream) {
-    var videoTracks = stream.getVideoTracks()
+    const videoTracks = stream.getVideoTracks()
     
     return videoTracks[0].getSettings()
   }

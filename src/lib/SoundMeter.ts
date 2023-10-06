@@ -24,7 +24,7 @@ export default class SoundMeter {
     this.destroySoundMeter()
 
     // Initialize AudioContext Object
-    var context = new AudioContext()
+    const context = new AudioContext()
 
     // Add an AudioWorkletProcessor from another script with addModule method
     await context.audioWorklet.addModule('/scripts/vumeter-processor.js')
@@ -42,7 +42,7 @@ export default class SoundMeter {
     // Here is where you can know the volume level.
     node.port.onmessage = (event) => {
       let _volume = 0
-      let _sensibility = 2 // Just to add any sensibility to our ecuation
+      const _sensibility = 2 // Just to add any sensibility to our ecuation
       if (event.data.volume) _volume = event.data.volume
       // leds((_volume * 100) / _sensibility)
       // console.log(_volume)

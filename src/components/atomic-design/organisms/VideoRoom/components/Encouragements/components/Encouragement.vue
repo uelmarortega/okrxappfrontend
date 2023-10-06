@@ -8,7 +8,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 
 // composables
 import useCustomEmojis from '@/composables/utils/CustomEmoji/useCustomEmojis';
@@ -30,11 +30,15 @@ const props = defineProps({
 })
 
 // state
-const localLeft = ref(props.left)
+const localLeft = ref()
 
 // computed
 const user = computed(() => userStore().entries.find((i) => i.user_id == props.encouragement.user_id))
 const custom_emoji = computed(() => props.encouragement.data)
+
+onMounted(() => {
+  localLeft.value = props.left
+})
 </script>
 <style lang="scss" scoped>
 .encouragement {

@@ -45,16 +45,16 @@ export default function useTooltip() {
       tooltipEl.classList.add('no-transform')
     }
 
-    var innerHtml = ''
-    var is_waypoint = tooltip.dataPoints[0].datasetIndex == 0
-    var is_lower_limit = tooltip.dataPoints[0].datasetIndex == 2
-    var is_upper_limit = tooltip.dataPoints[0].datasetIndex == 3
-    var data =
+    let innerHtml = ''
+    const is_waypoint = tooltip.dataPoints[0].datasetIndex == 0
+    const is_lower_limit = tooltip.dataPoints[0].datasetIndex == 2
+    const is_upper_limit = tooltip.dataPoints[0].datasetIndex == 3
+    const data =
       chart.config.data.datasets[tooltip.dataPoints[0].datasetIndex].data[
         tooltip.dataPoints[0].dataIndex
       ]
     const okrx: Okrx = chart.config._config.data.datasets[0].okrx
-    var operator = okrx.operator == '=' ? '' : okrx.operator
+    const operator = okrx.operator == '=' ? '' : okrx.operator
     const formatted_current_value = useOkrxMeasurementType().getValueWithMeasurementTypeStr(okrx.measurement_type, useFloat().customParseFloat(data.y))
     const formatted_current_target = useOkrxMeasurementType().getValueWithMeasurementTypeStr(okrx.measurement_type, useFloat().customParseFloat(data.target_value))
     const formatted_tolerance = useOkrxMeasurementType().getValueWithMeasurementTypeStr(okrx.measurement_type, useFloat().customParseFloat(data.tolerance))
@@ -150,8 +150,8 @@ export default function useTooltip() {
 
     tooltipEl.innerHTML = innerHtml
 
-    var positionY = chart.canvas.offsetTop
-    var positionX = chart.canvas.offsetLeft
+    const positionY = chart.canvas.offsetTop
+    const positionX = chart.canvas.offsetLeft
 
     // Display, position, and set styles for font
     tooltipEl.style.opacity = '1'

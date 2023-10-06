@@ -5,7 +5,7 @@ export default async (to, from, next) => {
 
   if (to.params.uuid && auth_store.check) {
     const auth = auth_store.user
-    var organization = auth.organizations.find((i) => i.uuid == to.params.uuid)
+    const organization = auth.organizations.find((i) => i.uuid == to.params.uuid)
 
     if (organization) {
       if (auth_store.current_organization_uuid != to.params.uuid) {

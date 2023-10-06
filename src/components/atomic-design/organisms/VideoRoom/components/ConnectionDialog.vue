@@ -20,9 +20,7 @@
 // npm dependencies
 import { videoRoomStore } from '@/stores/video_room/video_room';
 import { Spinner, Button } from 'flowbite-vue';
-import { computed, ref } from 'vue';
-
-const emit = defineEmits(['dismiss'])
+import { computed } from 'vue';
 
 // computed
 const webrtc = computed(() => videoRoomStore().webrtc)

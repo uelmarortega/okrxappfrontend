@@ -39,7 +39,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { computed, onMounted, ref, type PropType, onUnmounted } from 'vue';
-import { Button, Spinner } from 'flowbite-vue';
+import { Spinner } from 'flowbite-vue';
 
 // store
 import { videoRoomStore } from '@/stores/video_room/video_room'

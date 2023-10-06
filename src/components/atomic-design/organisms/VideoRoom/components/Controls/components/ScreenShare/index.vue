@@ -25,7 +25,7 @@ import { authStore } from '@/stores/auth';
 import ScreenSharePreview from './components/ScreenSharePreview.vue';
 import RemoteScreenShareView from './components/RemoteScreenShareView/index.vue'
 
-const props = defineProps({
+defineProps({
   videoRoom: {
     type: Object as PropType<VideoRoom>,
     required: true

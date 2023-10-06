@@ -10,7 +10,7 @@ export default class ScreenStream extends Emitter {
 
   initialize() {
     return new Promise((resolve: Function, reject: Function) => {
-      var constraints = {
+      const constraints = {
         audio: true,
         video: {
           frameRate: {

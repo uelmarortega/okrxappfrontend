@@ -55,7 +55,7 @@ export default class MainHandle extends Emitter {
   }
 
   attach() {
-    return new Promise((resolve: Function, reject: Function) => {
+    return new Promise((resolve: Function) => {
       // @ts-ignore
       this.janus.attach({
         plugin: 'janus.plugin.videoroom',
@@ -80,7 +80,7 @@ export default class MainHandle extends Emitter {
           }
         },
         webrtcState: (on: any) => {
-          console.log('Janus says our WebRTC PeerConnection is ' + (on ? 'up' : 'down') + ' now')
+          // console.log('Janus says our WebRTC PeerConnection is ' + (on ? 'up' : 'down') + ' now')
         },
         onmessage: (msg: any, jsep: any) => {
           const event = msg['videoroom']
@@ -127,7 +127,7 @@ export default class MainHandle extends Emitter {
           }
         },
         onlocalstream: (stream: MediaStream) => {
-          console.trace('onlocalstream', stream.getTracks())
+          // console.trace('onlocalstream', stream.getTracks())
         },
         slowLink: (uplink: any, lost: any) => {
           if (lost > 5) {
@@ -135,7 +135,7 @@ export default class MainHandle extends Emitter {
           }
         },
         mediaState: (medium: any, on: any) => {
-          console.log('Janus ' + (on ? 'started' : 'stopped') + ' receiving our ' + medium)
+        // console.log('Janus ' + (on ? 'started' : 'stopped') + ' receiving our ' + medium)
         }
       })
     })
@@ -188,7 +188,7 @@ export default class MainHandle extends Emitter {
   }
 
   private handlePublishers(publishers: Array<any>) {
-    for (var index in publishers) {
+    for (const index in publishers) {
       const id = publishers[index]['id']
       const display = publishers[index]['display']
       const audio = publishers[index]['audio_codec']
@@ -233,7 +233,7 @@ export default class MainHandle extends Emitter {
           message,
           jsep,
           error: (err: any) => {
-            console.log('error', err)
+            // console.log('error', err)
           }
         })
       },

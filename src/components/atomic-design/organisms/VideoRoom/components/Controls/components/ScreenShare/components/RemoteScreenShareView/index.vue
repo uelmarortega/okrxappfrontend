@@ -40,7 +40,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { type PropType, computed, onMounted, ref } from 'vue';
+import { type PropType, computed, ref } from 'vue';
 
 // lib
 import RemoteFeed from '@/lib/WebRtc/Handles/RemoteFeed';

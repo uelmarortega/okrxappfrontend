@@ -64,7 +64,7 @@ export default class VideoUploader extends Emitter {
           }
         },
         mediaState: (medium: any, on: any) => {
-          console.log('Janus ' + (on ? 'started' : 'stopped') + ' receiving our ' + medium)
+          // console.log('Janus ' + (on ? 'started' : 'stopped') + ' receiving our ' + medium)
         },
         onmessage: (msg: any, jsep: any) => {
           const event = msg['videoroom']
@@ -81,7 +81,7 @@ export default class VideoUploader extends Emitter {
           }
         },
         onlocalstream: (stream: MediaStream) => {
-          console.log('video track', stream.getTracks())
+          // console.log('video track', stream.getTracks())
         },
         slowLink: (uplink: any, lost: any) => {
           if (lost > 5) {
@@ -115,7 +115,6 @@ export default class VideoUploader extends Emitter {
   }
 
   iceRestart() {
-    console.log(this.videoStream.merger.result?.getTracks())
     this.publish(true)
   }
 

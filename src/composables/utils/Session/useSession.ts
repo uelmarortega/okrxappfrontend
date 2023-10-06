@@ -1,6 +1,5 @@
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 import { isSameDay, parseISO } from 'date-fns';
-import axios from 'axios'
 
 // enums
 import SessionStatus from "@/enum/modules/session/SessionStatus"
@@ -35,6 +34,7 @@ export default function useSession(sessionableId: number, sessionableType: strin
         return sessions.value[0]
       }
     }
+    return null
   })
 
   return {

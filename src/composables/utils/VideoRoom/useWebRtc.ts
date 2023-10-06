@@ -9,7 +9,7 @@ import type { VideoRoomUser } from '@/types/VideoRoom/VideoRoomUser'
 export default function useWebRtc() {
   const webrtc = ref<WebRtc | null>()
   const currentVideoRoomId = ref()
-  const janus_token_generator = useJanusTokenGenerator()
+  // const janus_token_generator = useJanusTokenGenerator()
 
   function initiateWebrtc(video_room_id: number) {
     currentVideoRoomId.value = video_room_id
@@ -59,7 +59,7 @@ export default function useWebRtc() {
   const mappedVideoRoomUsers = computed(() => {
     // map each video room user and add the corresponding remote_feeds
     // filter the list to only include users with remote_feeds
-    var items = videoRoomUserStore().entries.map((item: VideoRoomUser) => {
+    const items = videoRoomUserStore().entries.map((item: VideoRoomUser) => {
       return {
         ...item,
         remote_feeds:
@@ -80,8 +80,8 @@ export default function useWebRtc() {
     sortedSpeakers.value = []
   
     const other_users = mappedVideoRoomUsers.value.filter(i => i.user_id != authStore().user.user_id).sort((a, b) => {
-      var a_remote_audio_feed = a.remote_feeds?.find(i => i.type == 'audio')
-      var b_remote_audio_feed = b.remote_feeds?.find(i => i.type == 'audio')
+      const a_remote_audio_feed = a.remote_feeds?.find(i => i.type == 'audio')
+      const b_remote_audio_feed = b.remote_feeds?.find(i => i.type == 'audio')
   
       return (b_remote_audio_feed?.soundMeter?.volume || 0) - (a_remote_audio_feed?.soundMeter?.volume || 0)
     })

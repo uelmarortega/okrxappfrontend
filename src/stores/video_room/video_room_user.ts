@@ -19,7 +19,7 @@ export const videoRoomUserStore = defineStore('video_room_user', () => {
    * Listen to Broadcast Channel
    */
   const listen = (video_room_id: Number) => {
-    let channel_name = `VideoRoom.${video_room_id}.video_room_users`
+    const channel_name = `VideoRoom.${video_room_id}.video_room_users`
 
     return crud.listen(channel_name)
   }

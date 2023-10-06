@@ -45,9 +45,9 @@ const videoStream = computed(() => {
       case RemoteFeedType.ScreenShare:
         return videoRoomStore().webrtc?.screenShareHandle?.screenStream?.rawStream
     }
-  } else {
-    return props.videoFeed?.stream
   }
+
+  return props.videoFeed?.stream
 })
 
 // functions

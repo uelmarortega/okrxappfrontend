@@ -35,10 +35,6 @@ import type { VideoRoom } from '@/types/VideoRoom/VideoRoom';
 // composables
 import useStyler from '@/composables/utils/HtmlElement/useStyler';
 
-// store
-import { videoRoomUserStore } from '@/stores/video_room/video_room_user';
-import type { VideoRoomUser } from '@/types/VideoRoom/VideoRoomUser';
-
 // relative components
 import VideoFeeds from './components/VideoFeeds/index.vue'
 import { videoRoomStore } from '@/stores/video_room/video_room';

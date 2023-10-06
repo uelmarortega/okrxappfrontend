@@ -88,7 +88,7 @@ function expandView() {
 }
 
 watch(() => soundMeter.value, () => {
-  if (!isSelf) {
+  if (!isSelf.value) {
     console.log('soundMeter', soundMeter.value)
   }
   if (soundMeter.value) {

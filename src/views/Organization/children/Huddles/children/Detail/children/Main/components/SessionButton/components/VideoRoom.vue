@@ -5,7 +5,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref, type PropType } from "vue";
+import { computed, type PropType } from "vue";
 
 // common components
 import VideoRoomVue from '@/components/atomic-design/organisms/VideoRoom/index.vue'

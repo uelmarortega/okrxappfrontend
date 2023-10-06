@@ -106,7 +106,7 @@ export default function useCrud(options: {
        */
       if (use_fetch_history) {
         const match = fetch_histories.value.find((i: any) => {
-          let found_match = JSON.stringify(i) == JSON.stringify(params)
+          const found_match = JSON.stringify(i) == JSON.stringify(params)
 
           return found_match
         })
@@ -278,7 +278,7 @@ export default function useCrud(options: {
           }
         )
         .then(({ data }) => {
-          resolve()
+          resolve(data)
         })
         .catch((err) => {
           reject(err)

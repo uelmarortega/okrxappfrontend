@@ -20,7 +20,7 @@
 // npm dependencies
 import { videoRoomStore } from '@/stores/video_room/video_room';
 import { Select } from 'flowbite-vue'
-import { computed, onMounted, ref, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
 
 // state
 const camera = ref()

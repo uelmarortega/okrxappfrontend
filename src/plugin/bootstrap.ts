@@ -13,10 +13,10 @@ declare global {
   class Form extends BaseForm {}
   class Pusher extends BasePusher {}
 
-  var initializeSelfieSegmentation: Function
-  var selfieSegmentation: SelfieSegmentation
-  var selfieSegmentationOnResults: Function
-  var Swal: typeof BaseSwal
+  let initializeSelfieSegmentation: Function
+  let selfieSegmentation: SelfieSegmentation
+  let selfieSegmentationOnResults: Function
+  let Swal: typeof BaseSwal
 }
 
 (window as any).selfieSegmentationOnResults = () => {}
