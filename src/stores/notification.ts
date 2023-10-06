@@ -2,8 +2,6 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import axios from 'axios'
-import { getCurrentInstance } from 'vue'
-import type Echo from 'laravel-echo'
 
 // composables
 import useMerge from '@/composables/utils/useMerge'

@@ -1,18 +1,23 @@
 <template>
   <div>
-    <label for="selects" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">{{
-      title
-    }}</label>
+    <label
+      for="selects"
+      class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+      v-if="title"
+      >{{ title }}</label
+    >
     <select
       id="selects"
-      class="bg-gray-50 border border-gray-300 text-gray-900 text-base rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full"
-      :class="padding"
+      class="bg-gray-50 border border-gray-300 text-gray-900 text-base focus:ring-blue-500 focus:border-blue-500 block w-full"
+      :class="padding + rounded"
+      v-model="selected"
+      @change="handleUpdate"
     >
       <option
         v-for="(option, index) in options"
         :key="index"
         :class="[{ 'bg-white text-primary': modelValue === option.value }]"
-        @click="select(option.value)"
+        :value="option.value"
       >
         <slot name="selects" v-bind="option">{{ option.label }}</slot>
       </option>
@@ -21,7 +26,7 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 
 const props = defineProps({
   modelValue: {
@@ -36,11 +41,13 @@ const props = defineProps({
     type: String,
     default: 'md'
   },
-  title: String
+  title: String,
+  hasAppended: Boolean
 })
 
 const emits = defineEmits(['update:modelValue'])
 
+const selected = ref(null)
 const padding = computed(() => {
   if (props.size === 'sm') {
     return 'py-1'
@@ -51,7 +58,15 @@ const padding = computed(() => {
   }
 })
 
-function select(newValue) {
-  emits('update:modelValue', newValue)
+const rounded = computed(() => {
+  if (props.hasAppended) {
+    return ' rounded-l-md'
+  } else {
+    return ' rounded-lg'
+  }
+})
+
+function handleUpdate() {
+  emits('update:modelValue', selected.value)
 }
 </script>

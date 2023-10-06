@@ -34,7 +34,7 @@ import OkrxDisplayType from "@/enum/modules/okrx/OkrxDisplayType";
 import OkrxDisplays from '@/components/atomic-design/molecules/Okrx/OkrxDisplays/index.vue';
 import { huddleUserStore } from "@/stores/huddle/huddle_user";
 
-const props = defineProps({
+defineProps({
   huddle: {
     type: Object,
     required: true

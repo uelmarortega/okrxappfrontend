@@ -1,38 +1,32 @@
 <template>
-  <Avatar v-if="value.picture_url" :value="value.picture_url"/>
+  <Avatar v-if="user.picture_url" :value="user.picture_url"/>
   <div
     v-else
-    class="flex items-center justify-center rounded-full bg-slate-50 border"
+    class="flex items-center justify-center rounded-full bg-slate-50 border text-slate-950"
     :style="{
-      minWidth: `${props.size}px`,
-      minHeight: `${props.size}px`,
+      width: `${props.size}px`,
+      height: `${props.size}px`,
       fontSize: `${props.size / 2.5}px`,
     }"
   >
-    <span class="font-semibold uppercase">{{ getInitials(value.profile.full_name) }}</span>
+    <span class="font-semibold uppercase">{{ user.profile?.initials }}</span>
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 // common components
+import type { PropType } from 'vue';
 import Avatar from '../atoms/Avatar.vue';
+import type { User } from '@/types/User/User';
 
 const props = defineProps({
-  value: {
-    type: [Object],
-    default: null,
+  user: {
+    type: Object as PropType<User>,
+    required: true
   },
   size: {
-    type: [String, Number],
-    default: "32",
+    type: Number,
+    default: 32,
   },
 })
-
-// create a filter that will get the initial of the value
-const getInitials = (value) => {
-  if (!value) return null;
-  const names = value.split(" ");
-  if (names.length === 1) return names[0].charAt(0);
-  return `${names[0].charAt(0)}${names[names.length - 1].charAt(0)}`;
-};
 </script>

@@ -7,19 +7,22 @@ export default class VirtualBackgroundDrawer {
   backgroundCanvas!: HTMLCanvasElement
   drawCoordinates!: any
   lastSegmentation: Date = new Date()
-  segmentationResult!: Results
+  segmentationResult!: Results|null
 
   constructor(public mediaDeviceManager: MediaDeviceManager) {
-    //
+    this.initialize()
+
+    this.mediaDeviceManager.on('virtualBackgroundChanged', this.setBackground, this)
   }
 
   /**
    * Initialize Selfie Segmentation
    */
   initialize() {
+    this.setBackground(this.mediaDeviceManager.virtualBackground)
     initializeSelfieSegmentation()
 
-    selfieSegmentationOnResults = (results: Results) => { this.handleResults(results) }
+    selfieSegmentation.onResults((results: Results) => { this.handleResults(results) })
   }
 
   /**
@@ -30,17 +33,17 @@ export default class VirtualBackgroundDrawer {
   }
 
   async setBackground(background: DefaultVirtualBackgrounds) {
-    if (this.mediaDeviceManager.virtualBackground == DefaultVirtualBackgrounds.systemBlur) {
+    if (background == DefaultVirtualBackgrounds.systemBlur) {
       //
     } else {
-      var image = new Image()
+      const image = new Image()
       image.crossOrigin = 'anonymous'
 
       image.onload = () => {
         this.backgroundCanvas = document.createElement('canvas')
         this.backgroundCanvas.width = image.width
         this.backgroundCanvas.height = image.height
-        var ctx = this.backgroundCanvas.getContext('2d')
+        const ctx = this.backgroundCanvas.getContext('2d')
         if (ctx) {
           ctx.drawImage(image, 0, 0)
           this.drawCoordinates = null
@@ -51,7 +54,7 @@ export default class VirtualBackgroundDrawer {
         console.error('something went wrong in loading virtual background', err)
       }
 
-      image.src = this.mediaDeviceManager.virtualBackground
+      image.src = background
     }
   }
 
@@ -163,13 +166,13 @@ export default class VirtualBackgroundDrawer {
         height = this.backgroundCanvas.height
       }
 
-      var ratio = width / frame.videoWidth
+      const ratio = width / frame.videoWidth
 
       let m_width = frame.videoWidth * ratio
       let m_height = frame.videoHeight * ratio
 
-      var sx = 0
-      var sy = height - m_height
+      let sx = 0
+      let sy = height - m_height
 
       if (m_height > height) {
         m_height = height
@@ -189,5 +192,12 @@ export default class VirtualBackgroundDrawer {
         height: frame.videoHeight
       }
     }
+  }
+
+  /**
+   * Destroy
+   */
+  destroy() {
+    this.mediaDeviceManager.removeListener('virtualBackgroundChanged', this.setBackground)
   }
 }

@@ -29,11 +29,13 @@ import {
   DialogPanel,
   Dialog,
 } from '@headlessui/vue'
+const emit = defineEmits(['hidden'])
 
 const isOpen = ref(false)
 
 function hide() {
   isOpen.value = false
+  emit('hidden')
 }
 
 const show = () => {

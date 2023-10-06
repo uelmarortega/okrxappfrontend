@@ -1,16 +1,17 @@
 import Cookies from 'js-cookie'
-import EventEmitter from 'eventemitter3'
 import DefaultVirtualBackgrounds from '@/enum/modules/video_room/DefaultVirtualBackgrounds'
+import Emitter from '@/lib/Emitter'
 
-export default class MediaDeviceManager extends EventEmitter {
+export default class MediaDeviceManager extends Emitter {
   devices: InputDeviceInfo[] = []
   camera: InputDeviceInfo | null = null
   microphone: InputDeviceInfo | null = null
   speaker: InputDeviceInfo | null = null
-  cameraEnabled: boolean = true
-  microphoneEnabled: boolean = true
+  isCameraEnabled: boolean = true
+  isMicrophoneEnabled: boolean = true
   virtualBackground: DefaultVirtualBackgrounds = DefaultVirtualBackgrounds.systemBlur
-  isVirtualBackgroundEnabled: boolean = false
+  isVirtualBackgroundEnabled: boolean = true
+  isReady: boolean = false
 
   constructor() {
     super()
@@ -22,6 +23,13 @@ export default class MediaDeviceManager extends EventEmitter {
     this.camera = this.resolveDevice('videoinput', Cookies.get('camera'))
     this.microphone = this.resolveDevice('audioinput', Cookies.get('microphone'))
     this.speaker = this.resolveDevice('audiooutput', Cookies.get('speaker'))
+    this.isCameraEnabled = Cookies.get('isCameraEnabled') == 'true'
+    this.isMicrophoneEnabled = Cookies.get('isMicrophoneEnabled') == 'true'
+    this.virtualBackground =
+      (Cookies.get('virtualBackground') as DefaultVirtualBackgrounds) ||
+      DefaultVirtualBackgrounds.systemBlur
+    this.isVirtualBackgroundEnabled = Cookies.get('isVirtualBackgroundEnabled') == 'true'
+    this.isReady = true
   }
 
   setCamera(camera: InputDeviceInfo) {
@@ -43,22 +51,26 @@ export default class MediaDeviceManager extends EventEmitter {
   }
 
   setCameraEnabled(is_camera_enabled: boolean) {
-    this.cameraEnabled = is_camera_enabled
+    this.isCameraEnabled = is_camera_enabled
+    Cookies.set('isCameraEnabled', is_camera_enabled.toString())
     this.emit('cameraEnabledChanged', is_camera_enabled)
   }
 
   setMicrophoneEnabled(is_microphone_enabled: boolean) {
-    this.microphoneEnabled = is_microphone_enabled
+    this.isMicrophoneEnabled = is_microphone_enabled
+    Cookies.set('isMicrophoneEnabled', is_microphone_enabled.toString())
     this.emit('microphoneEnabledChanged', is_microphone_enabled)
   }
 
   setVirtualBackground(virtualBackground: DefaultVirtualBackgrounds) {
     this.virtualBackground = virtualBackground
     this.emit('virtualBackgroundChanged', virtualBackground)
+    Cookies.set('virtualBackground', virtualBackground)
   }
 
   setEnableVirtualBackground(isVirtualBackgroundEnabled: boolean) {
     this.isVirtualBackgroundEnabled = isVirtualBackgroundEnabled
+    Cookies.set('isVirtualBackgroundEnabled', isVirtualBackgroundEnabled.toString())
     this.emit('isVirtualBackgroundEnabledChanged', isVirtualBackgroundEnabled)
   }
 
@@ -68,16 +80,19 @@ export default class MediaDeviceManager extends EventEmitter {
 
     if (kind === 'videoinput') {
       device =
-        filtered_devices.find((device) => device.deviceId === this.camera?.deviceId || device.deviceId == deviceId) ||
-        filtered_devices[0]
+        filtered_devices.find(
+          (device) => device.deviceId === this.camera?.deviceId || device.deviceId == deviceId
+        ) || filtered_devices[0]
     } else if (kind === 'audioinput') {
       device =
-        filtered_devices.find((device) => device.deviceId === this.microphone?.deviceId || device.deviceId == deviceId) ||
-        filtered_devices[0]
+        filtered_devices.find(
+          (device) => device.deviceId === this.microphone?.deviceId || device.deviceId == deviceId
+        ) || filtered_devices[0]
     } else if (kind === 'audiooutput') {
       device =
-        filtered_devices.find((device) => device.deviceId === this.speaker?.deviceId || device.deviceId == deviceId) ||
-        filtered_devices[0]
+        filtered_devices.find(
+          (device) => device.deviceId === this.speaker?.deviceId || device.deviceId == deviceId
+        ) || filtered_devices[0]
     }
 
     return device
@@ -107,19 +122,28 @@ export default class MediaDeviceManager extends EventEmitter {
               })
             })
         })
-        .catch((error: any) => {
+        .catch((error: DOMException) => {
           if (second_try) {
             // throw error on second try
             reject(error)
+          } else {
+            resolve(this.enumerateDevices(true))
+            return
           }
 
           // check Exception type
           switch (error.name) {
             case 'NotFoundError':
-              resolve(this.enumerateDevices(true))
+              if (second_try) {
+                this.emit('deviceNotFound', error)
+              }
+              break
+            case 'NotAllowedError':
+              this.emit('permissionDenied', error)
               break
             default:
-              console.log('UnknownError')
+              console.error('UnknownError', error.name, second_try)
+              this.emit('unknownError', error)
               break
           }
         })

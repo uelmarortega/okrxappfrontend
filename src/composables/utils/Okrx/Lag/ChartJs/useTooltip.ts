@@ -45,10 +45,10 @@ export default function useTooltip() {
       tooltipEl.classList.add('no-transform')
     }
 
-    var innerHtml = ''
-    var is_waypoint = tooltip.dataPoints[0].datasetIndex == 1
-    var is_stretch_target = tooltip.dataPoints[0].datasetIndex == 2
-    var data = chart.config._config.data.datasets[tooltip.dataPoints[0].datasetIndex].data[
+    let innerHtml = ''
+    const is_waypoint = tooltip.dataPoints[0].datasetIndex == 1
+    const is_stretch_target = tooltip.dataPoints[0].datasetIndex == 2
+    const data = chart.config._config.data.datasets[tooltip.dataPoints[0].datasetIndex].data[
       tooltip.dataPoints[0].dataIndex
     ]
     const okrx: Okrx = chart.config._config.data.datasets[0].okrx
@@ -137,8 +137,8 @@ export default function useTooltip() {
 
     tooltipEl.innerHTML = innerHtml;
 
-    var positionY = chart.canvas.offsetTop;
-    var positionX = chart.canvas.offsetLeft;
+    const positionY = chart.canvas.offsetTop;
+    const positionX = chart.canvas.offsetLeft;
 
     // Display, position, and set styles for font
     tooltipEl.style.opacity = '1';

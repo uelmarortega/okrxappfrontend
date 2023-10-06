@@ -1,13 +1,45 @@
 <template>
   <Teleport to="body">
-    <Controls />
-    <FloatingVideoFeed :video-room="videoRoom"/>
-    <ConfirmationDialog />
+    <div v-if="webRtcStatus == 'pending'" class="top-0 left-0 fixed h-full w-full z-50 bg-gray-100 overflow-auto">
+      <div v-if="isSomethingWrong" class="h-full flex items-center justify-center">
+        <div class="mx-auto">
+          <div class="text-center mb-3">
+            <Fa class="mx-auto text-[50px] text-danger" :icon="['fal', 'circle-exclamation']"/>
+          </div>
+          <div> Something went wrong... </div>
+        </div>
+      </div>
+      <div v-else-if="isNotAllowed" class="h-full flex items-center justify-center">
+        <div class="mx-auto">
+          <div class="text-center mb-3">
+            <Fa class="mx-auto text-[50px] text-danger" :icon="['fal', 'lock']"/>
+          </div>
+          <div> You are not allowed to participate in this call. </div>
+          <div class="text-center mt-5">
+            <RouterLink class="text-primary" :to="leaveUrl"> Back to Home </RouterLink>
+          </div>
+        </div>
+      </div>
+      <div v-else-if="isLoading" class="h-full flex items-center justify-center">
+        <div class="mx-auto">
+          <Spinner class="mb-3 mx-auto" size="6" />
+          <div> Preparing Servers... </div>
+        </div>
+      </div>
+      <ConfirmationDialog v-else :video-room="videoRoom" :leaveUrl="leaveUrl" />
+    </div>
+    <div v-else>
+      <Controls :video-room="videoRoom" :leaveUrl="leaveUrl" />
+      <FloatingVideoFeed :video-room="videoRoom" />
+      <ConnectionDialog />
+      <Encouragements :video-room="videoRoom"/>
+    </div>
   </Teleport>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, onMounted } from 'vue';
+import { computed, onMounted, ref, type PropType, onUnmounted } from 'vue';
+import { Spinner } from 'flowbite-vue';
 
 // store
 import { videoRoomStore } from '@/stores/video_room/video_room'
@@ -15,26 +47,68 @@ import { videoRoomStore } from '@/stores/video_room/video_room'
 // types
 import type { VideoRoom } from '@/types/VideoRoom/VideoRoom'
 
+// store
+import { videoRoomUserStore } from '@/stores/video_room/video_room_user';
+
 // relative components
 import Controls from './components/Controls/index.vue'
 import FloatingVideoFeed from './components/FloatingVideoFeed/index.vue'
 import ConfirmationDialog from './components/ConfirmationDialog/index.vue'
+import ConnectionDialog from './components/ConnectionDialog.vue'
+import Encouragements from './components/Encouragements/index.vue'
+import type { VideoRoomUser } from '@/types/VideoRoom/VideoRoomUser';
+import { authStore } from '@/stores/auth';
 
 const props = defineProps({
-  videoRoomableId: {
-    type: Number,
+  videoRoom: {
+    type: Object as PropType<VideoRoom>,
     required: true,
   },
-  videoRoomableType: {
+  name: {
     type: String,
-    required: true,
+    default: 'Video Room'
+  },
+  leaveUrl: {
+    type: [Object,String],
+    default: () => ({ name: 'dashboard' })
   },
 })
 
 // computed
-const videoRoom = computed(() => videoRoomStore().entries.find((entry: VideoRoom) => entry.video_roomable_id === props.videoRoomableId && entry.video_roomable_type === props.videoRoomableType))
+const webRtcStatus = computed(() => videoRoomStore().webrtc?.status || 'pending')
+
+// state
+const isLoading = ref(true)
+const isSomethingWrong = ref(false)
+const isNotAllowed = ref(false)
+
+// functions
+function prepareVideoRoom() {
+  Promise.all([
+    videoRoomStore().listen(props.videoRoom.video_room_id),
+    videoRoomStore().fetchIceServers(),
+    videoRoomUserStore().listen(props.videoRoom.video_room_id),
+    videoRoomUserStore().get({ params: { video_room_id: props.videoRoom.video_room_id, not_paginated: true } })
+  ])
+  .then(() => {
+    isLoading.value = false
+    checkAccess()
+  })
+  .catch((error) => {
+    isSomethingWrong.value = true
+    console.error(error)
+  })
+}
+function checkAccess() {
+  // check if the current user is allowed to join the video room by checking if he is a participant.
+  const video_room_user = videoRoomUserStore().entries.find((i : VideoRoomUser) => i.video_room_id == props.videoRoom.video_room_id && i.user_id == authStore().user.user_id)
+  isNotAllowed.value = video_room_user == null
+}
 
 onMounted(() => {
-  videoRoomStore().initializeMediaDeviceManager()
+  prepareVideoRoom()
+})
+onUnmounted(() => {
+  videoRoomStore().destroyWebrtc()
 })
 </script>

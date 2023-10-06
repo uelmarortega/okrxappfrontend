@@ -78,11 +78,12 @@ onMounted(() => {
     if (isWithinInterval(current_date, { start: new Date(okrxWaypoint.date), end: parseISO(okrxWaypoint.date_to || '') })) {
       current_trend_index = index
 
-      if (current_trend_index > trendsPerPage.value) {
-        currentStartingIndex.value = current_trend_index - trendsPerPage.value
+      if (current_trend_index > trendsPerPage.value - 1) {
+        currentStartingIndex.value = current_trend_index - (trendsPerPage.value - 1)
       } else {
         currentStartingIndex.value = 0
       }
+
       return true
     }
   })

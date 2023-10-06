@@ -9,7 +9,7 @@
 // npm dependencies 
 import { ref } from 'vue';
 
-const props = defineProps({
+defineProps({
   form: {
     type: Object,
     required: true

@@ -99,13 +99,13 @@ const isSelectingTask = ref(false)
 const isShowSearchResults = ref(false)
 const form = ref(new Form({
   title: null,
-  priority_date: props.priorityDate,
-  priority: props.priority,
+  priority_date: null,
+  priority: null,
   task_type: 'task',
   task_id: null,
   order: null,
-  user_id: props.huddleUser.user_id,
-  huddle_id: props.huddleUser.huddle_id,
+  user_id: null,
+  huddle_id: null,
   status: 'today',
   eager_loads: ['task']
 }))
@@ -173,6 +173,11 @@ function reset() {
 }
 
 onMounted(() => {
+  form.value.priority_date = props.priorityDate
+  form.value.priority = props.priority
+  form.value.user_id = props.huddleUser.user_id
+  form.value.huddle_id = props.huddleUser.huddle_id
+
   onClickOutside(target, (event) => {
     isFocused.value = false
     isShowSearchResults.value = false

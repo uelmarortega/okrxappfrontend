@@ -1,15 +1,15 @@
 import getSimpleProperties from '@/lib/GetSimpleProperties'
 import axios from 'axios'
-import type { Channel } from 'laravel-echo'
+import type { Channel, PresenceChannel } from 'laravel-echo'
 import { ref } from 'vue'
 
 export default function useCrud(options: {
   allowComplexProps?: boolean | object
   resource: { identifier: string; path: string }
-  seedRelatedModels: ((arg0: any) => void) | null
+  seedRelatedModels?: ((arg0: any) => void) | null
 }) {
   const entries = ref<Array<any>>([])
-  const subscription_channels = ref([])
+  const subscription_channels = ref<Array<{ id?: number, name?: string, private_channel: PresenceChannel }>>([])
   const fetch_histories = ref([])
 
   const insert = (entry: { [x: string]: any }) => {
@@ -59,10 +59,11 @@ export default function useCrud(options: {
   }
 
   const remove = (entry: { [x: string]: any }) => {
-    entries.value = entries.value.filter(
-      (i: { [x: string]: any }) =>
-        i[options.resource.identifier] != entry[options.resource.identifier]
-    )
+    const index = entries.value.findIndex((i: any) => i[options.resource.identifier] != entry[options.resource.identifier])
+
+    if (index != -1) {
+      entries.value.splice(index, 1)
+    }
   }
 
   const find = (id: number | string, params?: any, abort_controller?: AbortController) => {
@@ -105,7 +106,7 @@ export default function useCrud(options: {
        */
       if (use_fetch_history) {
         const match = fetch_histories.value.find((i: any) => {
-          let found_match = JSON.stringify(i) == JSON.stringify(params)
+          const found_match = JSON.stringify(i) == JSON.stringify(params)
 
           return found_match
         })
@@ -216,6 +217,9 @@ export default function useCrud(options: {
           const _channel_name = !isNaN(parseInt(id)) ? `${options.resource.path}.${id}` : id
 
           const private_channel = window.Echo.private(_channel_name)
+          .listen('.created', (e: { model: any }) => {
+            insert(e.model)
+          })
             .listen('.updated', (e: { model: any }) => {
               insert(e.model)
             })
@@ -274,7 +278,7 @@ export default function useCrud(options: {
           }
         )
         .then(({ data }) => {
-          resolve()
+          resolve(data)
         })
         .catch((err) => {
           reject(err)

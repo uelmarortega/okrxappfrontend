@@ -7,7 +7,7 @@ export const taskStore = defineStore('task', () => {
       identifier: 'task_id',
       path: 'tasks'
     },
-    seedRelatedModels: (task) => {
+    seedRelatedModels: () => {
       //
     }
   })

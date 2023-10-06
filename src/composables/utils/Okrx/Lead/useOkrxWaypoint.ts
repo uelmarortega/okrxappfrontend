@@ -18,9 +18,9 @@ export default function useOkrxWaypoint() {
   }
 
   function getCurrentWaypoint(okrx: Okrx, okrx_waypoints: Array<OkrxWaypoint>) {
-    let currentDate = new Date()
+    const currentDate = new Date()
 
-    return okrx_waypoints.slice(0).reverse().find((waypoint: any, index) => {
+    return okrx_waypoints.slice(0).reverse().find((waypoint: any) => {
       const date = parseFromTimeZone(waypoint.date, {
         timeZone: useTimezone().getCurrentOrganizationTimezone()
       })

@@ -2,18 +2,28 @@
   <div class="flex">
     <div class="member">
       <UserAvatar
-        class="rounded-full border-3 border-white bg-white hover:border-green-500"
-        size="32"
-        :value="user"
+        :id="oneOnOneUser.one_on_one_user_id"
+        class="rounded-full hover:border-[3px] hover:border-green-300"
+        :size="32"
+        :user="user"
       />
+      <Tooltip
+        ref="tooltip"
+        :triggerElId="oneOnOneUser.one_on_one_user_id"
+        placement="top"
+        size="sm"
+        class="w-40"
+      >
+        <span class="capitalize">{{ user.profile.full_name }} ({{ role }}) </span>
+      </Tooltip>
     </div>
-    <div>
-      <div class="text-gray-800 font-semibold text-md">{{ user.profile.full_name }}</div>
-      <div class="text-gray-400 text-sm">
-        <span v-if="positionTitle">
-          {{ positionTitle }}
-        </span>
-        <span v-else> Unassigned </span>
+
+    <div class="ml-3">
+      <div class="font-medium text-left">
+        {{ user.profile.full_name }}
+      </div>
+      <div class="text-slate-400 text-sm text-ellipsis overflow-hidden text-left">
+        {{ user.profile.role || 'Unassigned' }}
       </div>
     </div>
   </div>
@@ -24,9 +34,10 @@ import { computed, ref } from 'vue'
 
 // atomic components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
+import Tooltip from '@/components/atomic-design/atoms/Tooltip.vue'
 
-// library
-import extractPositionTitle from '@/lib/Position'
+// store
+import { userStore } from '@/stores/user'
 
 const props = defineProps({
   oneOnOneUser: {
@@ -40,15 +51,9 @@ const props = defineProps({
 })
 
 //computed
-const user = computed(() => {
-  if (props.oneOnOneUser.role == props.role) {
-    return props.oneOnOneUser.user
-  }
-})
-
-const positionTitle = computed(() => {
-  return extractPositionTitle(user)
-})
+const user = computed(() =>
+  userStore().entries.find((i: any) => i.user_id == props.oneOnOneUser.user_id)
+)
 </script>
 
 <style lang="scss" scoped>

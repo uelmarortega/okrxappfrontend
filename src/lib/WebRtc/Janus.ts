@@ -33,8 +33,8 @@
 			return true;
 		}
 		if(window.navigator.userAgent.match('Chrome')) {
-			var chromever = parseInt(window.navigator.userAgent.match(/Chrome\/(.*) /)[1], 10);
-			var maxver = 33;
+			const chromever = parseInt(window.navigator.userAgent.match(/Chrome\/(.*) /)[1], 10);
+			let maxver = 33;
 			if(window.navigator.userAgent.match('Linux'))
 				maxver = 35;	// "known" crash in chrome 34 and 35 on linux
 			if(chromever >= 26 && chromever <= maxver) {
@@ -48,13 +48,13 @@
 		}
 	};
 	
-	var defaultExtension = {
+	const defaultExtension = {
 		// Screensharing Chrome Extension ID
 		extensionId: 'hapfgfdkleiggjjpfpenajgdnfckjpaj',
 		isInstalled: function() { return document.querySelector('#janus-extension-installed') !== null; },
 		getScreen: function (callback) {
-			var pending = window.setTimeout(function () {
-				var error = new Error('NavigatorUserMediaError');
+			const pending = window.setTimeout(function () {
+				const error = new Error('NavigatorUserMediaError');
 				error.name = 'The required Chrome extension is not installed: click <a href="#">here</a> to install it. (NOTE: this will need you to refresh the page)';
 				return callback(error);
 			}, 1000);
@@ -62,19 +62,19 @@
 			window.postMessage({ type: 'janusGetScreen', id: pending }, '*');
 		},
 		init: function () {
-			var cache = {};
+			const cache = {};
 			this.cache = cache;
 			// Wait for events from the Chrome Extension
 			window.addEventListener('message', function (event) {
 				if(event.origin != window.location.origin)
 					return;
 				if(event.data.type == 'janusGotScreen' && cache[event.data.id]) {
-					var callback = cache[event.data.id];
+					const callback = cache[event.data.id];
 					delete cache[event.data.id];
 	
 					if (event.data.sourceId === '') {
 						// user canceled
-						var error = new Error('NavigatorUserMediaError');
+						const error = new Error('NavigatorUserMediaError');
 						error.name = 'You cancelled the request for permission, giving up...';
 						callback(error);
 					} else {
@@ -88,9 +88,9 @@
 	};
 	
 	Janus.useDefaultDependencies = function (deps) {
-		var f = (deps && deps.fetch) || fetch;
-		var p = (deps && deps.Promise) || Promise;
-		var socketCls = (deps && deps.WebSocket) || WebSocket;
+		const f = (deps && deps.fetch) || fetch;
+		const p = (deps && deps.Promise) || Promise;
+		const socketCls = (deps && deps.WebSocket) || WebSocket;
 	
 		return {
 			newWebSocket: function(server, proto) { return new socketCls(server, proto); },
@@ -98,7 +98,7 @@
 			isArray: function(arr) { return Array.isArray(arr); },
 			webRTCAdapter: (deps && deps.adapter) || adapter,
 			httpAPICall: function(url, options) {
-				var fetchOptions = {
+				const fetchOptions = {
 					method: options.verb,
 					headers: {
 						'Accept': 'application/json, text/plain, */*'
@@ -115,7 +115,7 @@
 					fetchOptions.body = JSON.stringify(options.body);
 				}
 	
-				var fetching = f(url, fetchOptions).catch(function(error) {
+				let fetching = f(url, fetchOptions).catch(function(error) {
 					return p.reject({message: 'Probably a network error, is the server down?', error: error});
 				});
 	
@@ -125,7 +125,7 @@
 				 */
 	
 				if(options.timeout) {
-					var timeout = new p(function(resolve, reject) {
+					const timeout = new p(function(resolve, reject) {
 						var timerId = setTimeout(function() {
 							clearTimeout(timerId);
 							return reject({message: 'Request timed out', timeout: options.timeout});
@@ -159,19 +159,19 @@
 	};
 	
 	Janus.useOldDependencies = function (deps) {
-		var jq = (deps && deps.jQuery) || jQuery;
-		var socketCls = (deps && deps.WebSocket) || WebSocket;
+		const jq = (deps && deps.jQuery) || jQuery;
+		const socketCls = (deps && deps.WebSocket) || WebSocket;
 		return {
 			newWebSocket: function(server, proto) { return new socketCls(server, proto); },
 			isArray: function(arr) { return jq.isArray(arr); },
 			extension: (deps && deps.extension) || defaultExtension,
 			webRTCAdapter: (deps && deps.adapter) || adapter,
 			httpAPICall: function(url, options) {
-				var payload = options.body !== undefined ? {
+				const payload = options.body !== undefined ? {
 					contentType: 'application/json',
 					data: JSON.stringify(options.body)
 				} : {};
-				var credentials = options.withCredentials !== undefined ? {xhrFields: {withCredentials: options.withCredentials}} : {};
+				const credentials = options.withCredentials !== undefined ? {xhrFields: {withCredentials: options.withCredentials}} : {};
 	
 				return jq.ajax(jq.extend(payload, credentials, {
 					url: url,
@@ -207,8 +207,8 @@
 	Janus.stopAllTracks = function(stream) {
 		try {
 			// Try a MediaStreamTrack.stop() for each track
-			var tracks = stream.getTracks();
-			for(var mst of tracks) {
+			const tracks = stream.getTracks();
+			for(const mst of tracks) {
 				Janus.log(mst);
 				if(mst) {
 					mst.stop();
@@ -246,7 +246,7 @@
 				Janus.warn = console.warn.bind(console);
 				Janus.error = console.error.bind(console);
 			} else if(Array.isArray(options.debug)) {
-				for(var d of options.debug) {
+				for(const d of options.debug) {
 					switch(d) {
 						case "trace":
 							Janus.trace = console.trace.bind(console);
@@ -274,7 +274,7 @@
 			}
 			Janus.log("Initializing library");
 	
-			var usedDependencies = options.dependencies || Janus.useDefaultDependencies();
+			const usedDependencies = options.dependencies || Janus.useDefaultDependencies();
 			Janus.isArray = usedDependencies.isArray;
 			Janus.webRTCAdapter = usedDependencies.webRTCAdapter;
 			Janus.httpAPICall = usedDependencies.httpAPICall;
@@ -331,12 +331,12 @@
 			// Detect tab close: make sure we don't loose existing onbeforeunload handlers
 			// (note: for iOS we need to subscribe to a different event, 'pagehide', see
 			// https://gist.github.com/thehunmonkgroup/6bee8941a49b86be31a787fe8f4b8cfe)
-			var iOS = ['iPad', 'iPhone', 'iPod'].indexOf(navigator.platform) >= 0;
-			var eventName = iOS ? 'pagehide' : 'beforeunload';
-			var oldOBF = window["on" + eventName];
+			const iOS = ['iPad', 'iPhone', 'iPod'].indexOf(navigator.platform) >= 0;
+			const eventName = iOS ? 'pagehide' : 'beforeunload';
+			const oldOBF = window["on" + eventName];
 			window.addEventListener(eventName, function(event) {
 				Janus.log("Closing window");
-				for(var s in Janus.sessions) {
+				for(const s in Janus.sessions) {
 					if(Janus.sessions[s] && Janus.sessions[s].destroyOnUnload) {
 						Janus.log("Destroying session " + s);
 						Janus.sessions[s].destroy({unload: true, notifyDestroyed: false});
@@ -353,7 +353,7 @@
 				// Let's see if RTCRtpSender.getCapabilities() is there
 				if(RTCRtpSender && RTCRtpSender.getCapabilities && RTCRtpSender.getCapabilities("video") &&
 						RTCRtpSender.getCapabilities("video").codecs && RTCRtpSender.getCapabilities("video").codecs.length) {
-					for(var codec of RTCRtpSender.getCapabilities("video").codecs) {
+					for(const codec of RTCRtpSender.getCapabilities("video").codecs) {
 						if(codec && codec.mimeType && codec.mimeType.toLowerCase() === "video/vp8") {
 							Janus.safariVp8 = true;
 							break;
@@ -368,7 +368,7 @@
 				} else {
 					// We do it in a very ugly way, as there's no alternative...
 					// We create a PeerConnection to see if VP8 is in an offer
-					var testpc = new RTCPeerConnection({});
+					let testpc = new RTCPeerConnection({});
 					testpc.createOffer({offerToReceiveVideo: true}).then(function(offer) {
 						Janus.safariVp8 = offer.sdp.indexOf("VP8") !== -1;
 						if(Janus.safariVp8) {
@@ -399,7 +399,7 @@
 				Janus.unifiedPlan = false;
 			} else {
 				// Check if addTransceiver() throws an exception
-				var tempPc = new RTCPeerConnection();
+				const tempPc = new RTCPeerConnection();
 				try {
 					tempPc.addTransceiver('audio');
 					Janus.unifiedPlan = true;
@@ -422,10 +422,10 @@
 	
 	// Helper method to create random identifiers (e.g., transaction)
 	Janus.randomString = function(len) {
-		var charSet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-		var randomString = '';
-		for (var i = 0; i < len; i++) {
-			var randomPoz = Math.floor(Math.random() * charSet.length);
+		const charSet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+		let randomString = '';
+		for (let i = 0; i < len; i++) {
+			const randomPoz = Math.floor(Math.random() * charSet.length);
 			randomString += charSet.substring(randomPoz,randomPoz+1);
 		}
 		return randomString;
@@ -449,14 +449,14 @@
 			gatewayCallbacks.error("Invalid server url");
 			return {};
 		}
-		var websockets = false;
-		var ws = null;
-		var wsHandlers = {};
-		var wsKeepaliveTimeoutId = null;
-		var servers = null;
-		var serversIndex = 0;
-		var server = gatewayCallbacks.server;
-		var requestInterceptor = gatewayCallbacks.interceptor
+		let websockets = false;
+		let ws = null;
+		let wsHandlers = {};
+		let wsKeepaliveTimeoutId = null;
+		let servers = null;
+		let serversIndex = 0;
+		let server = gatewayCallbacks.server;
+		const requestInterceptor = gatewayCallbacks.interceptor
 	
 		if(Janus.isArray(server)) {
 			Janus.log("Multiple servers provided (" + server.length + "), will use the first that works");
@@ -472,27 +472,27 @@
 				Janus.log("Using REST API to contact Janus: " + server);
 			}
 		}
-		var iceServers = gatewayCallbacks.iceServers || [{urls: "stun:stun.l.google.com:19302"}];
-		var iceTransportPolicy = gatewayCallbacks.iceTransportPolicy;
-		var bundlePolicy = gatewayCallbacks.bundlePolicy;
+		const iceServers = gatewayCallbacks.iceServers || [{urls: "stun:stun.l.google.com:19302"}];
+		const iceTransportPolicy = gatewayCallbacks.iceTransportPolicy;
+		const bundlePolicy = gatewayCallbacks.bundlePolicy;
 		// Whether IPv6 candidates should be gathered
-		var ipv6Support = (gatewayCallbacks.ipv6 === true);
+		const ipv6Support = (gatewayCallbacks.ipv6 === true);
 		// Whether we should enable the withCredentials flag for XHR requests
-		var withCredentials = false;
+		let withCredentials = false;
 		if(gatewayCallbacks.withCredentials !== undefined && gatewayCallbacks.withCredentials !== null)
 			withCredentials = gatewayCallbacks.withCredentials === true;
 		// Optional max events
-		var maxev = 10;
+		let maxev = 10;
 		if(gatewayCallbacks.max_poll_events !== undefined && gatewayCallbacks.max_poll_events !== null)
 			maxev = gatewayCallbacks.max_poll_events;
 		if(maxev < 1)
 			maxev = 1;
 		// Token to use (only if the token based authentication mechanism is enabled)
-		var token = null;
+		let token = null;
 		if(gatewayCallbacks.token !== undefined && gatewayCallbacks.token !== null)
 			token = gatewayCallbacks.token;
 		// API secret to use (only if the shared API secret is enabled)
-		var apisecret = null;
+		let apisecret = null;
 		if(gatewayCallbacks.apisecret !== undefined && gatewayCallbacks.apisecret !== null)
 			apisecret = gatewayCallbacks.apisecret;
 		// Whether we should destroy this session when onbeforeunload is called
@@ -500,12 +500,12 @@
 		if(gatewayCallbacks.destroyOnUnload !== undefined && gatewayCallbacks.destroyOnUnload !== null)
 			this.destroyOnUnload = (gatewayCallbacks.destroyOnUnload === true);
 		// Some timeout-related values
-		var keepAlivePeriod = 25000;
+		let keepAlivePeriod = 25000;
 		if(gatewayCallbacks.keepAlivePeriod !== undefined && gatewayCallbacks.keepAlivePeriod !== null)
 			keepAlivePeriod = gatewayCallbacks.keepAlivePeriod;
 		if(isNaN(keepAlivePeriod))
 			keepAlivePeriod = 25000;
-		var longPollTimeout = 60000;
+		let longPollTimeout = 60000;
 		if(gatewayCallbacks.longPollTimeout !== undefined && gatewayCallbacks.longPollTimeout !== null)
 			longPollTimeout = gatewayCallbacks.longPollTimeout;
 		if(isNaN(longPollTimeout))
@@ -513,7 +513,7 @@
 	
 		// overrides for default maxBitrate values for simulcasting
 		function getMaxBitrates(simulcastMaxBitrates) {
-			var maxBitrates = {
+			const maxBitrates = {
 				high: 900000,
 				medium: 300000,
 				low: 100000,
@@ -531,12 +531,12 @@
 			return maxBitrates;
 		}
 	
-		var connected = false;
-		var sessionId = null;
-		var pluginHandles = {};
-		var that = this;
-		var retries = 0;
-		var transactions = {};
+		let connected = false;
+		let sessionId = null;
+		const pluginHandles = {};
+		const that = this;
+		let retries = 0;
+		const transactions = {};
 		createSession(gatewayCallbacks);
 	
 		// Public methods
@@ -562,7 +562,7 @@
 				Janus.warn("Is the server down? (connected=false)");
 				return;
 			}
-			var longpoll = server + "/" + sessionId + "?rid=" + new Date().getTime();
+			let longpoll = server + "/" + sessionId + "?rid=" + new Date().getTime();
 			if(maxev)
 				longpoll = longpoll + "&maxev=" + maxev;
 			if(token)
@@ -595,7 +595,7 @@
 				eventHandler();
 			if(!websockets && Janus.isArray(json)) {
 				// We got an array: it means we passed a maxev > 1, iterate on all objects
-				for(var i=0; i<json.length; i++) {
+				for(let i=0; i<json.length; i++) {
 					handleEvent(json[i], true);
 				}
 				return;
@@ -652,10 +652,10 @@
 					Janus.debug("This handle is not attached to this session");
 					return;
 				}
-				var candidate = json["candidate"];
+				const candidate = json["candidate"];
 				Janus.debug("Got a trickled candidate on session " + sessionId);
 				Janus.debug(candidate);
-				var config = pluginHandle.webrtcStuff;
+				const config = pluginHandle.webrtcStuff;
 				if(config.pc && config.remoteSdp) {
 					// Add candidate right now
 					Janus.debug("Adding remote candidate:", candidate);
@@ -774,31 +774,31 @@
 					Janus.warn("Missing sender...");
 					return;
 				}
-				var plugindata = json["plugindata"];
+				const plugindata = json["plugindata"];
 				if(!plugindata) {
 					Janus.warn("Missing plugindata...");
 					return;
 				}
 				Janus.debug("  -- Event is coming from " + sender + " (" + plugindata["plugin"] + ")");
-				var data = plugindata["data"];
+				const data = plugindata["data"];
 				Janus.debug(data);
 				var pluginHandle = pluginHandles[sender];
 				if(!pluginHandle) {
 					Janus.warn("This handle is not attached to this session");
 					return;
 				}
-				var jsep = json["jsep"];
+				const jsep = json["jsep"];
 				if(jsep) {
 					Janus.debug("Handling SDP as well...");
 					Janus.debug(jsep);
 				}
 	
-				var _event = pluginHandle.onevent;
+				const _event = pluginHandle.onevent;
 				if(_event) {
 					_event(json)
 				}
 	
-				var callback = pluginHandle.onmessage;
+				const callback = pluginHandle.onmessage;
 				if(callback) {
 					Janus.debug("Notifying application...");
 					// Send to callback specified when attaching plugin handle
@@ -825,7 +825,7 @@
 			if(!server || !websockets || !connected)
 				return;
 			wsKeepaliveTimeoutId = setTimeout(keepAlive, keepAlivePeriod);
-			var request = { "janus": "keepalive", "session_id": sessionId, "transaction": Janus.randomString(12) };
+			const request = { "janus": "keepalive", "session_id": sessionId, "transaction": Janus.randomString(12) };
 			if(token)
 				request["token"] = token;
 			if(apisecret)
@@ -835,8 +835,8 @@
 	
 		// Private method to create a session
 		function createSession(callbacks) {
-			var transaction = Janus.randomString(12);
-			var request = { "janus": "create", "transaction": transaction };
+			const transaction = Janus.randomString(12);
+			const request = { "janus": "create", "transaction": transaction };
 			if(callbacks["reconnect"]) {
 				// We're reconnecting, claim the session
 				connected = false;
@@ -927,7 +927,7 @@
 					}
 				};
 	
-				for(var eventName in wsHandlers) {
+				for(const eventName in wsHandlers) {
 					ws.addEventListener(eventName, wsHandlers[eventName]);
 				}
 	
@@ -990,8 +990,8 @@
 				return;
 			}
 			// We just need to send an "info" request
-			var transaction = Janus.randomString(12);
-			var request = { "janus": "info", "transaction": transaction };
+			const transaction = Janus.randomString(12);
+			const request = { "janus": "info", "transaction": transaction };
 			if(token)
 				request["token"] = token;
 			if(apisecret)
@@ -1036,11 +1036,11 @@
 			// FIXME This method triggers a success even when we fail
 			callbacks.success = (typeof callbacks.success == "function") ? callbacks.success : Janus.noop;
 			callbacks.error = (typeof callbacks.error == "function") ? callbacks.error : Janus.noop;
-			var unload = (callbacks.unload === true);
-			var notifyDestroyed = true;
+			const unload = (callbacks.unload === true);
+			let notifyDestroyed = true;
 			if(callbacks.notifyDestroyed !== undefined && callbacks.notifyDestroyed !== null)
 				notifyDestroyed = (callbacks.notifyDestroyed === true);
-			var cleanupHandles = (callbacks.cleanupHandles === true);
+			const cleanupHandles = (callbacks.cleanupHandles === true);
 			Janus.log("Destroying session " + sessionId + " (unload=" + unload + ")");
 			if(!sessionId) {
 				Janus.warn("No session to destroy");
@@ -1050,7 +1050,7 @@
 				return;
 			}
 			if(cleanupHandles) {
-				for(var handleId in pluginHandles)
+				for(const handleId in pluginHandles)
 					destroyHandle(handleId, { noRequest: true });
 			}
 			if(!connected) {
@@ -1060,7 +1060,7 @@
 				return;
 			}
 			// No need to destroy all handles first, Janus will do that itself
-			var request = { "janus": "destroy", "transaction": Janus.randomString(12) };
+			const request = { "janus": "destroy", "transaction": Janus.randomString(12) };
 			if(token)
 				request["token"] = token;
 			if(apisecret)
@@ -1086,8 +1086,8 @@
 			if(websockets) {
 				request["session_id"] = sessionId;
 	
-				var unbindWebSocket = function() {
-					for(var eventName in wsHandlers) {
+				const unbindWebSocket = function() {
+					for(const eventName in wsHandlers) {
 						ws.removeEventListener(eventName, wsHandlers[eventName]);
 					}
 					ws.removeEventListener('message', onUnbindMessage);
@@ -1099,7 +1099,7 @@
 				};
 	
 				var onUnbindMessage = function(event){
-					var data = JSON.parse(event.data);
+					const data = JSON.parse(event.data);
 					if(data.session_id == request.session_id && data.transaction == request.transaction) {
 						unbindWebSocket();
 						callbacks.success();
@@ -1176,16 +1176,16 @@
 				callbacks.error("Is the server down? (connected=false)");
 				return;
 			}
-			var plugin = callbacks.plugin;
+			const plugin = callbacks.plugin;
 			if(!plugin) {
 				Janus.error("Invalid plugin");
 				callbacks.error("Invalid plugin");
 				return;
 			}
-			var opaqueId = callbacks.opaqueId;
-			var handleToken = callbacks.token ? callbacks.token : token;
-			var transaction = Janus.randomString(12);
-			var request = { "janus": "attach", "plugin": plugin, "opaque_id": opaqueId, "transaction": transaction };
+			const opaqueId = callbacks.opaqueId;
+			const handleToken = callbacks.token ? callbacks.token : token;
+			const transaction = Janus.randomString(12);
+			const request = { "janus": "attach", "plugin": plugin, "opaque_id": opaqueId, "transaction": transaction };
 			if(handleToken)
 				request["token"] = handleToken;
 			if(apisecret)
@@ -1198,9 +1198,9 @@
 						callbacks.error("Ooops: " + json["error"].code + " " + json["error"].reason);
 						return;
 					}
-					var handleId = json.data["id"];
+					const handleId = json.data["id"];
 					Janus.log("Created handle: " + handleId);
-					var pluginHandle =
+					const pluginHandle =
 						{
 							session : that,
 							plugin : plugin,
@@ -1284,9 +1284,9 @@
 						callbacks.error("Ooops: " + json["error"].code + " " + json["error"].reason);
 						return;
 					}
-					var handleId = json.data["id"];
+					const handleId = json.data["id"];
 					Janus.log("Created handle: " + handleId);
-					var pluginHandle =
+					const pluginHandle =
 						{
 							session : that,
 							plugin : plugin,
@@ -1375,16 +1375,16 @@
 				callbacks.error("Is the server down? (connected=false)");
 				return;
 			}
-			var pluginHandle = pluginHandles[handleId];
+			const pluginHandle = pluginHandles[handleId];
 			if(!pluginHandle || !pluginHandle.webrtcStuff) {
 				Janus.warn("Invalid handle");
 				callbacks.error("Invalid handle");
 				return;
 			}
-			var message = callbacks.message;
-			var jsep = callbacks.jsep;
-			var transaction = Janus.randomString(12);
-			var request = { "janus": "message", "body": message, "transaction": transaction };
+			const message = callbacks.message;
+			const jsep = callbacks.jsep;
+			const transaction = Janus.randomString(12);
+			const request = { "janus": "message", "body": message, "transaction": transaction };
 			if(pluginHandle.token)
 				request["token"] = pluginHandle.token;
 			if(apisecret)
@@ -1407,14 +1407,14 @@
 					Janus.debug(json);
 					if(json["janus"] === "success") {
 						// We got a success, must have been a synchronous transaction
-						var plugindata = json["plugindata"];
+						const plugindata = json["plugindata"];
 						if(!plugindata) {
 							Janus.warn("Request succeeded, but missing plugindata...");
 							callbacks.success();
 							return;
 						}
 						Janus.log("Synchronous transaction successful (" + plugindata["plugin"] + ")");
-						var data = plugindata["data"];
+						const data = plugindata["data"];
 						Janus.debug(data);
 						callbacks.success(data);
 						return;
@@ -1444,14 +1444,14 @@
 					Janus.debug(json);
 					if(json["janus"] === "success") {
 						// We got a success, must have been a synchronous transaction
-						var plugindata = json["plugindata"];
+						const plugindata = json["plugindata"];
 						if(!plugindata) {
 							Janus.warn("Request succeeded, but missing plugindata...");
 							callbacks.success();
 							return;
 						}
 						Janus.log("Synchronous transaction successful (" + plugindata["plugin"] + ")");
-						var data = plugindata["data"];
+						const data = plugindata["data"];
 						Janus.debug(data);
 						callbacks.success(data);
 						return;
@@ -1482,12 +1482,12 @@
 				Janus.warn("Is the server down? (connected=false)");
 				return;
 			}
-			var pluginHandle = pluginHandles[handleId];
+			const pluginHandle = pluginHandles[handleId];
 			if(!pluginHandle || !pluginHandle.webrtcStuff) {
 				Janus.warn("Invalid handle");
 				return;
 			}
-			var request = { "janus": "trickle", "candidate": candidate, "transaction": Janus.randomString(12) };
+			const request = { "janus": "trickle", "candidate": candidate, "transaction": Janus.randomString(12) };
 			if(pluginHandle.token)
 				request["token"] = pluginHandle.token;
 			if(apisecret)
@@ -1520,32 +1520,32 @@
 	
 		// Private method to create a data channel
 		function createDataChannel(handleId, dclabel, dcprotocol, incoming, pendingData) {
-			var pluginHandle = pluginHandles[handleId];
+			const pluginHandle = pluginHandles[handleId];
 			if(!pluginHandle || !pluginHandle.webrtcStuff) {
 				Janus.warn("Invalid handle");
 				return;
 			}
-			var config = pluginHandle.webrtcStuff;
+			const config = pluginHandle.webrtcStuff;
 			if(!config.pc) {
 				Janus.warn("Invalid PeerConnection");
 				return;
 			}
-			var onDataChannelMessage = function(event) {
+			const onDataChannelMessage = function(event) {
 				Janus.log('Received message on data channel:', event);
-				var label = event.target.label;
+				const label = event.target.label;
 				pluginHandle.ondata(event.data, label);
 			};
-			var onDataChannelStateChange = function(event) {
+			const onDataChannelStateChange = function(event) {
 				Janus.log('Received state change on data channel:', event);
-				var label = event.target.label;
-				var protocol = event.target.protocol;
-				var dcState = config.dataChannel[label] ? config.dataChannel[label].readyState : "null";
+				const label = event.target.label;
+				const protocol = event.target.protocol;
+				const dcState = config.dataChannel[label] ? config.dataChannel[label].readyState : "null";
 				Janus.log('State change on <' + label + '> data channel: ' + dcState);
 				if(dcState === 'open') {
 					// Any pending messages to send?
 					if(config.dataChannel[label].pending && config.dataChannel[label].pending.length > 0) {
 						Janus.log("Sending pending messages on <" + label + ">:", config.dataChannel[label].pending.length);
-						for(var data of config.dataChannel[label].pending) {
+						for(const data of config.dataChannel[label].pending) {
 							Janus.log("Sending data on data channel <" + label + ">");
 							Janus.debug(data);
 							config.dataChannel[label].send(data);
@@ -1556,13 +1556,13 @@
 					pluginHandle.ondataopen(label, protocol);
 				}
 			};
-			var onDataChannelError = function(error) {
+			const onDataChannelError = function(error) {
 				Janus.error('Got error on data channel:', error);
 				// TODO
 			};
 			if(!incoming) {
 				// FIXME Add options (ordered, maxRetransmits, etc.)
-				var dcoptions = { ordered: true };
+				const dcoptions = { ordered: true };
 				if(dcprotocol)
 					dcoptions.protocol = dcprotocol;
 				config.dataChannel[dclabel] = config.pc.createDataChannel(dclabel, dcoptions);
@@ -1584,20 +1584,20 @@
 			callbacks = callbacks || {};
 			callbacks.success = (typeof callbacks.success == "function") ? callbacks.success : Janus.noop;
 			callbacks.error = (typeof callbacks.error == "function") ? callbacks.error : Janus.noop;
-			var pluginHandle = pluginHandles[handleId];
+			const pluginHandle = pluginHandles[handleId];
 			if(!pluginHandle || !pluginHandle.webrtcStuff) {
 				Janus.warn("Invalid handle");
 				callbacks.error("Invalid handle");
 				return;
 			}
-			var config = pluginHandle.webrtcStuff;
-			var data = callbacks.text || callbacks.data;
+			const config = pluginHandle.webrtcStuff;
+			const data = callbacks.text || callbacks.data;
 			if(!data) {
 				Janus.warn("Invalid data");
 				callbacks.error("Invalid data");
 				return;
 			}
-			var label = callbacks.label ? callbacks.label : Janus.dataChanDefaultLabel;
+			const label = callbacks.label ? callbacks.label : Janus.dataChanDefaultLabel;
 			if(!config.dataChannel[label]) {
 				// Create new data channel and wait for it to open
 				createDataChannel(handleId, label, callbacks.protocol, false, data, callbacks.protocol);
@@ -1620,18 +1620,18 @@
 			callbacks = callbacks || {};
 			callbacks.success = (typeof callbacks.success == "function") ? callbacks.success : Janus.noop;
 			callbacks.error = (typeof callbacks.error == "function") ? callbacks.error : Janus.noop;
-			var pluginHandle = pluginHandles[handleId];
+			const pluginHandle = pluginHandles[handleId];
 			if(!pluginHandle || !pluginHandle.webrtcStuff) {
 				Janus.warn("Invalid handle");
 				callbacks.error("Invalid handle");
 				return;
 			}
-			var config = pluginHandle.webrtcStuff;
+			const config = pluginHandle.webrtcStuff;
 			if(!config.dtmfSender) {
 				// Create the DTMF sender the proper way, if possible
 				if(config.pc) {
-					var senders = config.pc.getSenders();
-					var audioSender = senders.find(function(sender) {
+					const senders = config.pc.getSenders();
+					const audioSender = senders.find(function(sender) {
 						return sender.track && sender.track.kind === 'audio';
 					});
 					if(!audioSender) {
@@ -1651,20 +1651,20 @@
 					return;
 				}
 			}
-			var dtmf = callbacks.dtmf;
+			const dtmf = callbacks.dtmf;
 			if(!dtmf) {
 				Janus.warn("Invalid DTMF parameters");
 				callbacks.error("Invalid DTMF parameters");
 				return;
 			}
-			var tones = dtmf.tones;
+			const tones = dtmf.tones;
 			if(!tones) {
 				Janus.warn("Invalid DTMF string");
 				callbacks.error("Invalid DTMF string");
 				return;
 			}
-			var duration = (typeof dtmf.duration === 'number') ? dtmf.duration : 500; // We choose 500ms as the default duration for a tone
-			var gap = (typeof dtmf.gap === 'number') ? dtmf.gap : 50; // We choose 50ms as the default gap between tones
+			const duration = (typeof dtmf.duration === 'number') ? dtmf.duration : 500; // We choose 500ms as the default duration for a tone
+			const gap = (typeof dtmf.gap === 'number') ? dtmf.gap : 50; // We choose 50ms as the default gap between tones
 			Janus.debug("Sending DTMF string " + tones + " (duration " + duration + "ms, gap " + gap + "ms)");
 			config.dtmfSender.insertDTMF(tones, duration, gap);
 			callbacks.success();
@@ -1675,10 +1675,10 @@
 			callbacks = callbacks || {};
 			callbacks.success = (typeof callbacks.success == "function") ? callbacks.success : Janus.noop;
 			callbacks.error = (typeof callbacks.error == "function") ? callbacks.error : Janus.noop;
-			var noRequest = (callbacks.noRequest === true);
+			const noRequest = (callbacks.noRequest === true);
 			Janus.log("Destroying handle " + handleId + " (only-locally=" + noRequest + ")");
 			cleanupWebrtc(handleId);
-			var pluginHandle = pluginHandles[handleId];
+			const pluginHandle = pluginHandles[handleId];
 			if(!pluginHandle || pluginHandle.detached) {
 				// Plugin was already detached by Janus, calling detach again will return a handle not found error, so just exit here
 				delete pluginHandles[handleId];
@@ -1696,7 +1696,7 @@
 				callbacks.error("Is the server down? (connected=false)");
 				return;
 			}
-			var request = { "janus": "detach", "transaction": Janus.randomString(12) };
+			const request = { "janus": "detach", "transaction": Janus.randomString(12) };
 			if(pluginHandle.token)
 				request["token"] = pluginHandle.token;
 			if(apisecret)
@@ -1733,7 +1733,7 @@
 	
 		// WebRTC stuff
 		function streamsDone(handleId, jsep, media, callbacks, stream) {
-			var pluginHandle = pluginHandles[handleId];
+			const pluginHandle = pluginHandles[handleId];
 			if(!pluginHandle || !pluginHandle.webrtcStuff) {
 				Janus.warn("Invalid handle");
 				// Close all tracks if the given stream has been created internally
@@ -1743,14 +1743,14 @@
 				callbacks.error("Invalid handle");
 				return;
 			}
-			var config = pluginHandle.webrtcStuff;
+			const config = pluginHandle.webrtcStuff;
 			Janus.debug("streamsDone:", stream);
 			if(stream) {
 				Janus.debug("  -- Audio tracks:", stream.getAudioTracks());
 				Janus.debug("  -- Video tracks:", stream.getVideoTracks());
 			}
 			// We're now capturing the new stream: check if we're updating or if it's a new thing
-			var addTracks = false;
+			let addTracks = false;
 			if(!config.myStream || !media.update || config.streamExternal) {
 				config.myStream = stream;
 				if(!media.dontAddTracks) {
@@ -1764,7 +1764,7 @@
 					if(Janus.unifiedPlan) {
 						// Use Transceivers
 						Janus.log((media.replaceAudio ? "Replacing" : "Adding") + " audio track:", stream.getAudioTracks()[0]);
-						var audioTransceiver = null;
+						let audioTransceiver = null;
 						var transceivers = config.pc.getTransceivers();
 						if(transceivers && transceivers.length > 0) {
 							for(var t of transceivers) {
@@ -1791,7 +1791,7 @@
 					if(Janus.unifiedPlan) {
 						// Use Transceivers
 						Janus.log((media.replaceVideo ? "Replacing" : "Adding") + " video track:", stream.getVideoTracks()[0]);
-						var videoTransceiver = null;
+						let videoTransceiver = null;
 						var transceivers = config.pc.getTransceivers();
 						if(transceivers && transceivers.length > 0) {
 							for(var t of transceivers) {
@@ -1815,12 +1815,12 @@
 			}
 			// If we still need to create a PeerConnection, let's do that
 			if(!config.pc) {
-				var pc_config = {"iceServers": iceServers, "iceTransportPolicy": iceTransportPolicy, "bundlePolicy": bundlePolicy};
+				const pc_config = {"iceServers": iceServers, "iceTransportPolicy": iceTransportPolicy, "bundlePolicy": bundlePolicy};
 				if(Janus.webRTCAdapter.browserDetails.browser === "chrome") {
 					// For Chrome versions before 72, we force a plan-b semantic, and unified-plan otherwise
 					pc_config["sdpSemantics"] = (Janus.webRTCAdapter.browserDetails.version < 72) ? "plan-b" : "unified-plan";
 				}
-				var pc_constraints = {
+				const pc_constraints = {
 					"optional": [{"DtlsSrtpKeyAgreement": true}]
 				};
 				if(ipv6Support) {
@@ -1829,7 +1829,7 @@
 				// Any custom constraint to add?
 				if(callbacks.rtcConstraints && typeof callbacks.rtcConstraints === 'object') {
 					Janus.debug("Adding custom PeerConnection constraints:", callbacks.rtcConstraints);
-					for(var i in callbacks.rtcConstraints) {
+					for(const i in callbacks.rtcConstraints) {
 						pc_constraints.optional.push(callbacks.rtcConstraints[i]);
 					}
 				}
@@ -1875,7 +1875,7 @@
 					} else {
 						// JSON.stringify doesn't work on some WebRTC objects anymore
 						// See https://code.google.com/p/chromium/issues/detail?id=467366
-						var candidate = {
+						const candidate = {
 							"candidate": event.candidate.candidate,
 							"sdpMid": event.candidate.sdpMid,
 							"sdpMLineIndex": event.candidate.sdpMLineIndex
@@ -1896,7 +1896,7 @@
 					if(event.track.onended)
 						return;
 					if(config.receiverTransforms) {
-						var receiverStreams = null;
+						let receiverStreams = null;
 						if(event.track.kind === "audio" && config.receiverTransforms["audio"]) {
 							receiverStreams = event.receiver.createEncodedAudioStreams();
 						} else if(event.track.kind === "video" && config.receiverTransforms["video"]) {
@@ -1908,7 +1908,7 @@
 								.pipeTo(receiverStreams.writableStream);
 						}
 					}
-					var trackMutedTimeoutId = null;
+					let trackMutedTimeoutId = null;
 					Janus.log("Adding onended callback to track:", event.track);
 					event.track.onended = function(ev) {
 						Janus.log("Remote track removed:", ev);
@@ -1953,14 +1953,14 @@
 			}
 			if(addTracks && stream) {
 				Janus.log('Adding local stream');
-				var simulcast2 = (callbacks.simulcast2 === true);
+				const simulcast2 = (callbacks.simulcast2 === true);
 				stream.getTracks().forEach(function(track) {
 					Janus.log('Adding local track:', track);
 					if(!simulcast2) {
-						var sender = config.pc.addTrack(track, stream);
+						const sender = config.pc.addTrack(track, stream);
 						// Check if insertable streams are involved
 						if(sender && config.senderTransforms) {
-							var senderStreams = null;
+							let senderStreams = null;
 							if(sender.track.kind === "audio" && config.senderTransforms["audio"]) {
 								senderStreams = sender.createEncodedAudioStreams();
 							} else if(sender.track.kind === "video" && config.senderTransforms["video"]) {
@@ -1977,7 +1977,7 @@
 							config.pc.addTrack(track, stream);
 						} else {
 							Janus.log('Enabling rid-based simulcasting:', track);
-							var maxBitrates = getMaxBitrates(callbacks.simulcastMaxBitrates);
+							const maxBitrates = getMaxBitrates(callbacks.simulcastMaxBitrates);
 							config.pc.addTransceiver(track, {
 								direction: "sendrecv",
 								streams: [stream],
@@ -2014,8 +2014,8 @@
 						config.remoteSdp = jsep.sdp;
 						// Any trickle candidate we cached?
 						if(config.candidates && config.candidates.length > 0) {
-							for(var i = 0; i< config.candidates.length; i++) {
-								var candidate = config.candidates[i];
+							for(let i = 0; i< config.candidates.length; i++) {
+								const candidate = config.candidates[i];
 								Janus.debug("Adding remote candidate:", candidate);
 								if(!candidate || candidate.completed === true) {
 									// end-of-candidates
@@ -2037,7 +2037,7 @@
 			callbacks = callbacks || {};
 			callbacks.success = (typeof callbacks.success == "function") ? callbacks.success : Janus.noop;
 			callbacks.error = (typeof callbacks.error == "function") ? callbacks.error : webrtcError;
-			var jsep = callbacks.jsep;
+			const jsep = callbacks.jsep;
 			if(offer && jsep) {
 				Janus.error("Provided a JSEP to a createOffer");
 				callbacks.error("Provided a JSEP to a createOffer");
@@ -2049,14 +2049,14 @@
 			}
 			/* Check that callbacks.media is a (not null) Object */
 			callbacks.media = (typeof callbacks.media === 'object' && callbacks.media) ? callbacks.media : { audio: true, video: true };
-			var media = callbacks.media;
-			var pluginHandle = pluginHandles[handleId];
+			const media = callbacks.media;
+			const pluginHandle = pluginHandles[handleId];
 			if(!pluginHandle || !pluginHandle.webrtcStuff) {
 				Janus.warn("Invalid handle");
 				callbacks.error("Invalid handle");
 				return;
 			}
-			var config = pluginHandle.webrtcStuff;
+			const config = pluginHandle.webrtcStuff;
 			config.trickle = isTrickleEnabled(callbacks.trickle);
 			// Are we updating a session?
 			if(!config.pc) {
@@ -2201,7 +2201,7 @@
 			if(media.update && !config.streamExternal) {
 				if(media.removeAudio || media.replaceAudio) {
 					if(config.myStream && config.myStream.getAudioTracks() && config.myStream.getAudioTracks().length) {
-						var at = config.myStream.getAudioTracks()[0];
+						const at = config.myStream.getAudioTracks()[0];
 						Janus.log("Removing audio track:", at);
 						config.myStream.removeTrack(at);
 						try {
@@ -2209,13 +2209,13 @@
 						} catch(e) {}
 					}
 					if(config.pc.getSenders() && config.pc.getSenders().length) {
-						var ra = true;
+						let ra = true;
 						if(media.replaceAudio && Janus.unifiedPlan) {
 							// We can use replaceTrack
 							ra = false;
 						}
 						if(ra) {
-							for(var asnd of config.pc.getSenders()) {
+							for(const asnd of config.pc.getSenders()) {
 								if(asnd && asnd.track && asnd.track.kind === "audio") {
 									Janus.log("Removing audio sender:", asnd);
 									config.pc.removeTrack(asnd);
@@ -2226,7 +2226,7 @@
 				}
 				if(media.removeVideo || media.replaceVideo) {
 					if(config.myStream && config.myStream.getVideoTracks() && config.myStream.getVideoTracks().length) {
-						var vt = config.myStream.getVideoTracks()[0];
+						const vt = config.myStream.getVideoTracks()[0];
 						Janus.log("Removing video track:", vt);
 						config.myStream.removeTrack(vt);
 						try {
@@ -2234,13 +2234,13 @@
 						} catch(e) {}
 					}
 					if(config.pc.getSenders() && config.pc.getSenders().length) {
-						var rv = true;
+						let rv = true;
 						if(media.replaceVideo && Janus.unifiedPlan) {
 							// We can use replaceTrack
 							rv = false;
 						}
 						if(rv) {
-							for(var vsnd of config.pc.getSenders()) {
+							for(const vsnd of config.pc.getSenders()) {
 								if(vsnd && vsnd.track && vsnd.track.kind === "video") {
 									Janus.log("Removing video sender:", vsnd);
 									config.pc.removeTrack(vsnd);
@@ -2274,23 +2274,23 @@
 					callbacks.error("getUserMedia not available");
 					return;
 				}
-				var constraints = { mandatory: {}, optional: []};
+				let constraints = { mandatory: {}, optional: []};
 				pluginHandle.consentDialog(true);
-				var audioSupport = isAudioSendEnabled(media);
+				let audioSupport = isAudioSendEnabled(media);
 				if(audioSupport && media && typeof media.audio === 'object')
 					audioSupport = media.audio;
-				var videoSupport = isVideoSendEnabled(media);
+				let videoSupport = isVideoSendEnabled(media);
 				if(videoSupport && media) {
-					var simulcast = (callbacks.simulcast === true);
-					var simulcast2 = (callbacks.simulcast2 === true);
+					const simulcast = (callbacks.simulcast === true);
+					const simulcast2 = (callbacks.simulcast2 === true);
 					if((simulcast || simulcast2) && !jsep && !media.video)
 						media.video = "hires";
 					if(media.video && media.video != 'screen' && media.video != 'window') {
 						if(typeof media.video === 'object') {
 							videoSupport = media.video;
 						} else {
-							var width = 0;
-							var height = 0, maxHeight = 0;
+							let width = 0;
+							let height = 0, maxHeight = 0;
 							if(media.video === 'lowres') {
 								// Small resolution, 4:3
 								height = 240;
@@ -2401,8 +2401,8 @@
 								.catch(function(error) { pluginHandle.consentDialog(false); gsmCallback(error); });
 						}
 						if(Janus.webRTCAdapter.browserDetails.browser === 'chrome') {
-							var chromever = Janus.webRTCAdapter.browserDetails.version;
-							var maxver = 33;
+							const chromever = Janus.webRTCAdapter.browserDetails.version;
+							let maxver = 33;
 							if(window.navigator.userAgent.match('Linux'))
 								maxver = 35;	// "known" crash in chrome 34 and 35 on linux
 							if(chromever >= 26 && chromever <= maxver) {
@@ -2463,7 +2463,7 @@
 									callbackUserMedia(err, stream);
 									// Workaround for https://bugzilla.mozilla.org/show_bug.cgi?id=1045810
 									if (!err) {
-										var lastTime = stream.currentTime;
+										let lastTime = stream.currentTime;
 										var polly = window.setInterval(function () {
 											alert("Please don't use this. Polly thing.")
 											if(!stream)
@@ -2479,7 +2479,7 @@
 									}
 								});
 							} else {
-								var error = new Error('NavigatorUserMediaError');
+								const error = new Error('NavigatorUserMediaError');
 								error.name = 'Your version of Firefox does not support screen sharing, please install Firefox 33 (or more recent versions)';
 								pluginHandle.consentDialog(false);
 								callbacks.error(error);
@@ -2493,7 +2493,7 @@
 				if(!media || media.video !== 'screen') {
 					// Check whether all media sources are actually available or not
 					navigator.mediaDevices.enumerateDevices().then(function(devices) {
-						var audioExist = devices.some(function(device) {
+						const audioExist = devices.some(function(device) {
 							return device.kind === 'audioinput';
 						}),
 						videoExist = isScreenSendEnabled(media) || devices.some(function(device) {
@@ -2501,14 +2501,14 @@
 						});
 	
 						// Check whether a missing device is really a problem
-						var audioSend = isAudioSendEnabled(media);
-						var videoSend = isVideoSendEnabled(media);
-						var needAudioDevice = isAudioSendRequired(media);
-						var needVideoDevice = isVideoSendRequired(media);
+						const audioSend = isAudioSendEnabled(media);
+						const videoSend = isVideoSendEnabled(media);
+						const needAudioDevice = isAudioSendRequired(media);
+						const needVideoDevice = isVideoSendRequired(media);
 						if(audioSend || videoSend || needAudioDevice || needVideoDevice) {
 							// We need to send either audio or video
-							var haveAudioDevice = audioSend ? audioExist : false;
-							var haveVideoDevice = videoSend ? videoExist : false;
+							const haveAudioDevice = audioSend ? audioExist : false;
+							const haveVideoDevice = videoSend ? videoExist : false;
 							if(!haveAudioDevice && !haveVideoDevice) {
 								// FIXME Should we really give up, or just assume recvonly for both?
 								pluginHandle.consentDialog(false);
@@ -2525,7 +2525,7 @@
 							}
 						}
 	
-						var gumConstraints = {
+						const gumConstraints = {
 							audio: (audioExist && !media.keepAudio) ? audioSupport : false,
 							video: (videoExist && !media.keepVideo) ? videoSupport : false
 						};
@@ -2559,14 +2559,14 @@
 			callbacks = callbacks || {};
 			callbacks.success = (typeof callbacks.success == "function") ? callbacks.success : Janus.noop;
 			callbacks.error = (typeof callbacks.error == "function") ? callbacks.error : webrtcError;
-			var jsep = callbacks.jsep;
-			var pluginHandle = pluginHandles[handleId];
+			const jsep = callbacks.jsep;
+			const pluginHandle = pluginHandles[handleId];
 			if(!pluginHandle || !pluginHandle.webrtcStuff) {
 				Janus.warn("Invalid handle");
 				callbacks.error("Invalid handle");
 				return;
 			}
-			var config = pluginHandle.webrtcStuff;
+			const config = pluginHandle.webrtcStuff;
 			if(jsep) {
 				if(!config.pc) {
 					Janus.warn("Wait, no PeerConnection?? if this is an answer, use createAnswer and not handleRemoteJsep");
@@ -2579,8 +2579,8 @@
 						config.remoteSdp = jsep.sdp;
 						// Any trickle candidate we cached?
 						if(config.candidates && config.candidates.length > 0) {
-							for(var i = 0; i< config.candidates.length; i++) {
-								var candidate = config.candidates[i];
+							for(let i = 0; i< config.candidates.length; i++) {
+								const candidate = config.candidates[i];
 								Janus.debug("Adding remote candidate:", candidate);
 								if(!candidate || candidate.completed === true) {
 									// end-of-candidates
@@ -2605,27 +2605,27 @@
 			callbacks.success = (typeof callbacks.success == "function") ? callbacks.success : Janus.noop;
 			callbacks.error = (typeof callbacks.error == "function") ? callbacks.error : Janus.noop;
 			callbacks.customizeSdp = (typeof callbacks.customizeSdp == "function") ? callbacks.customizeSdp : Janus.noop;
-			var pluginHandle = pluginHandles[handleId];
+			const pluginHandle = pluginHandles[handleId];
 			if(!pluginHandle || !pluginHandle.webrtcStuff) {
 				Janus.warn("Invalid handle");
 				callbacks.error("Invalid handle");
 				return;
 			}
-			var config = pluginHandle.webrtcStuff;
-			var simulcast = (callbacks.simulcast === true);
+			const config = pluginHandle.webrtcStuff;
+			const simulcast = (callbacks.simulcast === true);
 			if(!simulcast) {
 				Janus.log("Creating offer (iceDone=" + config.iceDone + ")");
 			} else {
 				Janus.log("Creating offer (iceDone=" + config.iceDone + ", simulcast=" + simulcast + ")");
 			}
 			// https://code.google.com/p/webrtc/issues/detail?id=3508
-			var mediaConstraints = {};
+			const mediaConstraints = {};
 			if(Janus.unifiedPlan) {
 				// We can use Transceivers
-				var audioTransceiver = null, videoTransceiver = null;
-				var transceivers = config.pc.getTransceivers();
+				let audioTransceiver = null, videoTransceiver = null;
+				const transceivers = config.pc.getTransceivers();
 				if(transceivers && transceivers.length > 0) {
-					for(var t of transceivers) {
+					for(const t of transceivers) {
 						if((t.sender && t.sender.track && t.sender.track.kind === "audio") ||
 								(t.receiver && t.receiver.track && t.receiver.track.kind === "audio")) {
 							if(!audioTransceiver) {
@@ -2643,8 +2643,8 @@
 					}
 				}
 				// Handle audio (and related changes, if any)
-				var audioSend = isAudioSendEnabled(media);
-				var audioRecv = isAudioRecvEnabled(media);
+				const audioSend = isAudioSendEnabled(media);
+				const audioRecv = isAudioRecvEnabled(media);
 				if(!audioSend && !audioRecv) {
 					// Audio disabled: have we removed it?
 					if(media.removeAudio && audioTransceiver) {
@@ -2691,8 +2691,8 @@
 					}
 				}
 				// Handle video (and related changes, if any)
-				var videoSend = isVideoSendEnabled(media);
-				var videoRecv = isVideoRecvEnabled(media);
+				const videoSend = isVideoSendEnabled(media);
+				const videoRecv = isVideoRecvEnabled(media);
 				if(!videoSend && !videoRecv) {
 					// Video disabled: have we removed it?
 					if(media.removeVideo && videoTransceiver) {
@@ -2742,23 +2742,23 @@
 				mediaConstraints["offerToReceiveAudio"] = isAudioRecvEnabled(media);
 				mediaConstraints["offerToReceiveVideo"] = isVideoRecvEnabled(media);
 			}
-			var iceRestart = (callbacks.iceRestart === true);
+			const iceRestart = (callbacks.iceRestart === true);
 			if(iceRestart) {
 				mediaConstraints["iceRestart"] = true;
 			}
 			Janus.debug(mediaConstraints);
 			// Check if this is Firefox and we've been asked to do simulcasting
-			var sendVideo = isVideoSendEnabled(media);
+			const sendVideo = isVideoSendEnabled(media);
 			if(sendVideo && simulcast && Janus.webRTCAdapter.browserDetails.browser === "firefox") {
 				// FIXME Based on https://gist.github.com/voluntas/088bc3cc62094730647b
 				Janus.log("Enabling Simulcasting for Firefox (RID)");
-				var sender = config.pc.getSenders().find(function(s) {return s.track.kind === "video"});
+				const sender = config.pc.getSenders().find(function(s) {return s.track.kind === "video"});
 				if(sender) {
-					var parameters = sender.getParameters();
+					let parameters = sender.getParameters();
 					if(!parameters) {
 						parameters = {};
 					}
-					var maxBitrates = getMaxBitrates(callbacks.simulcastMaxBitrates);
+					const maxBitrates = getMaxBitrates(callbacks.simulcastMaxBitrates);
 					parameters.encodings = [
 						{ rid: "h", active: true, maxBitrate: maxBitrates.high },
 						{ rid: "m", active: true, maxBitrate: maxBitrates.medium, scaleResolutionDownBy: 2 },
@@ -2772,7 +2772,7 @@
 					Janus.debug(offer);
 					// JSON.stringify doesn't work on some WebRTC objects anymore
 					// See https://code.google.com/p/chromium/issues/detail?id=467366
-					var jsep = {
+					const jsep = {
 						"type": offer.type,
 						"sdp": offer.sdp
 					};
@@ -2811,27 +2811,27 @@
 			callbacks.success = (typeof callbacks.success == "function") ? callbacks.success : Janus.noop;
 			callbacks.error = (typeof callbacks.error == "function") ? callbacks.error : Janus.noop;
 			callbacks.customizeSdp = (typeof callbacks.customizeSdp == "function") ? callbacks.customizeSdp : Janus.noop;
-			var pluginHandle = pluginHandles[handleId];
+			const pluginHandle = pluginHandles[handleId];
 			if(!pluginHandle || !pluginHandle.webrtcStuff) {
 				Janus.warn("Invalid handle");
 				callbacks.error("Invalid handle");
 				return;
 			}
-			var config = pluginHandle.webrtcStuff;
-			var simulcast = (callbacks.simulcast === true);
+			const config = pluginHandle.webrtcStuff;
+			const simulcast = (callbacks.simulcast === true);
 			if(!simulcast) {
 				Janus.log("Creating answer (iceDone=" + config.iceDone + ")");
 			} else {
 				Janus.log("Creating answer (iceDone=" + config.iceDone + ", simulcast=" + simulcast + ")");
 			}
-			var mediaConstraints = null;
+			let mediaConstraints = null;
 			if(Janus.unifiedPlan) {
 				// We can use Transceivers
 				mediaConstraints = {};
-				var audioTransceiver = null, videoTransceiver = null;
-				var transceivers = config.pc.getTransceivers();
+				let audioTransceiver = null, videoTransceiver = null;
+				const transceivers = config.pc.getTransceivers();
 				if(transceivers && transceivers.length > 0) {
-					for(var t of transceivers) {
+					for(const t of transceivers) {
 						if((t.sender && t.sender.track && t.sender.track.kind === "audio") ||
 								(t.receiver && t.receiver.track && t.receiver.track.kind === "audio")) {
 							if(!audioTransceiver)
@@ -2847,8 +2847,8 @@
 					}
 				}
 				// Handle audio (and related changes, if any)
-				var audioSend = isAudioSendEnabled(media);
-				var audioRecv = isAudioRecvEnabled(media);
+				const audioSend = isAudioSendEnabled(media);
+				const audioRecv = isAudioRecvEnabled(media);
 				if(!audioSend && !audioRecv) {
 					// Audio disabled: have we removed it?
 					if(media.removeAudio && audioTransceiver) {
@@ -2911,8 +2911,8 @@
 					}
 				}
 				// Handle video (and related changes, if any)
-				var videoSend = isVideoSendEnabled(media);
-				var videoRecv = isVideoRecvEnabled(media);
+				const videoSend = isVideoSendEnabled(media);
+				const videoRecv = isVideoRecvEnabled(media);
 				if(!videoSend && !videoRecv) {
 					// Video disabled: have we removed it?
 					if(media.removeVideo && videoTransceiver) {
@@ -2991,16 +2991,16 @@
 			}
 			Janus.debug(mediaConstraints);
 			// Check if this is Firefox and we've been asked to do simulcasting
-			var sendVideo = isVideoSendEnabled(media);
+			const sendVideo = isVideoSendEnabled(media);
 			if(sendVideo && simulcast && Janus.webRTCAdapter.browserDetails.browser === "firefox") {
 				// FIXME Based on https://gist.github.com/voluntas/088bc3cc62094730647b
 				Janus.log("Enabling Simulcasting for Firefox (RID)");
-				var sender = config.pc.getSenders()[1];
+				const sender = config.pc.getSenders()[1];
 				Janus.log(sender);
-				var parameters = sender.getParameters();
+				const parameters = sender.getParameters();
 				Janus.log(parameters);
 	
-				var maxBitrates = getMaxBitrates(callbacks.simulcastMaxBitrates);
+				const maxBitrates = getMaxBitrates(callbacks.simulcastMaxBitrates);
 				sender.setParameters({encodings: [
 					{ rid: "high", active: true, priority: "high", maxBitrate: maxBitrates.high },
 					{ rid: "medium", active: true, priority: "medium", maxBitrate: maxBitrates.medium },
@@ -3012,7 +3012,7 @@
 					Janus.debug(answer);
 					// JSON.stringify doesn't work on some WebRTC objects anymore
 					// See https://code.google.com/p/chromium/issues/detail?id=467366
-					var jsep = {
+					const jsep = {
 						"type": answer.type,
 						"sdp": answer.sdp
 					};
@@ -3051,12 +3051,12 @@
 			callbacks = callbacks || {};
 			callbacks.success = (typeof callbacks.success == "function") ? callbacks.success : Janus.noop;
 			callbacks.error = (typeof callbacks.error == "function") ? callbacks.error : Janus.noop;
-			var pluginHandle = pluginHandles[handleId];
+			const pluginHandle = pluginHandles[handleId];
 			if(!pluginHandle || !pluginHandle.webrtcStuff) {
 				Janus.warn("Invalid handle, not sending anything");
 				return;
 			}
-			var config = pluginHandle.webrtcStuff;
+			const config = pluginHandle.webrtcStuff;
 			Janus.log("Sending offer/answer SDP...");
 			if(!config.mySdp) {
 				Janus.warn("Local SDP instance is invalid, not sending anything...");
@@ -3074,13 +3074,13 @@
 		}
 	
 		function getVolume(handleId, remote) {
-			var pluginHandle = pluginHandles[handleId];
+			const pluginHandle = pluginHandles[handleId];
 			if(!pluginHandle || !pluginHandle.webrtcStuff) {
 				Janus.warn("Invalid handle");
 				return 0;
 			}
-			var stream = remote ? "remote" : "local";
-			var config = pluginHandle.webrtcStuff;
+			const stream = remote ? "remote" : "local";
+			const config = pluginHandle.webrtcStuff;
 			if(!config.volume[stream])
 				config.volume[stream] = { value: 0 };
 			// Start getting the volume, if audioLevel in getStats is supported (apparently
@@ -3121,12 +3121,12 @@
 		}
 	
 		function isMuted(handleId, video) {
-			var pluginHandle = pluginHandles[handleId];
+			const pluginHandle = pluginHandles[handleId];
 			if(!pluginHandle || !pluginHandle.webrtcStuff) {
 				Janus.warn("Invalid handle");
 				return true;
 			}
-			var config = pluginHandle.webrtcStuff;
+			const config = pluginHandle.webrtcStuff;
 			if(!config.pc) {
 				Janus.warn("Invalid PeerConnection");
 				return true;
@@ -3153,12 +3153,12 @@
 		}
 	
 		function mute(handleId, video, mute) {
-			var pluginHandle = pluginHandles[handleId];
+			const pluginHandle = pluginHandles[handleId];
 			if(!pluginHandle || !pluginHandle.webrtcStuff) {
 				Janus.warn("Invalid handle");
 				return false;
 			}
-			var config = pluginHandle.webrtcStuff;
+			const config = pluginHandle.webrtcStuff;
 			if(!config.pc) {
 				Janus.warn("Invalid PeerConnection");
 				return false;
@@ -3187,12 +3187,12 @@
 		}
 	
 		function getBitrate(handleId) {
-			var pluginHandle = pluginHandles[handleId];
+			const pluginHandle = pluginHandles[handleId];
 			if(!pluginHandle || !pluginHandle.webrtcStuff) {
 				Janus.warn("Invalid handle");
 				return "Invalid handle";
 			}
-			var config = pluginHandle.webrtcStuff;
+			const config = pluginHandle.webrtcStuff;
 			if(!config.pc)
 				return "Invalid PeerConnection";
 			// Start getting the bitrate, if getStats is supported
@@ -3207,7 +3207,7 @@
 								stats.forEach(function (res) {
 									if(!res)
 										return;
-									var inStats = false;
+									let inStats = false;
 									// Check if these are statistics on incoming media
 									if((res.mediaType === "video" || res.id.toLowerCase().indexOf("video") > -1) &&
 											res.type === "inbound-rtp" && res.id.indexOf("rtcp") < 0) {
@@ -3228,10 +3228,10 @@
 											config.bitrate.tsbefore = config.bitrate.tsnow;
 										} else {
 											// Calculate bitrate
-											var timePassed = config.bitrate.tsnow - config.bitrate.tsbefore;
+											let timePassed = config.bitrate.tsnow - config.bitrate.tsbefore;
 											if(Janus.webRTCAdapter.browserDetails.browser === "safari")
 												timePassed = timePassed/1000;	// Apparently the timestamp is in microseconds, in Safari
-											var bitRate = Math.round((config.bitrate.bsnow - config.bitrate.bsbefore) * 8 / timePassed);
+											let bitRate = Math.round((config.bitrate.bsnow - config.bitrate.bsbefore) * 8 / timePassed);
 											if(Janus.webRTCAdapter.browserDetails.browser === "safari")
 												bitRate = parseInt(bitRate/1000);
 											config.bitrate.value = bitRate + ' kbits/sec';
@@ -3266,16 +3266,16 @@
 	
 		function cleanupWebrtc(handleId, hangupRequest) {
 			Janus.log("Cleaning WebRTC stuff");
-			var pluginHandle = pluginHandles[handleId];
+			const pluginHandle = pluginHandles[handleId];
 			if(!pluginHandle) {
 				// Nothing to clean
 				return;
 			}
-			var config = pluginHandle.webrtcStuff;
+			const config = pluginHandle.webrtcStuff;
 			if(config) {
 				if(hangupRequest === true) {
 					// Send a hangup request (we don't really care about the response)
-					var request = { "janus": "hangup", "transaction": Janus.randomString(12) };
+					const request = { "janus": "hangup", "transaction": Janus.randomString(12) };
 					if(pluginHandle.token)
 						request["token"] = pluginHandle.token;
 					if(apisecret)
@@ -3340,11 +3340,11 @@
 		function mungeSdpForSimulcasting(sdp) {
 			// Let's munge the SDP to add the attributes for enabling simulcasting
 			// (based on https://gist.github.com/ggarber/a19b4c33510028b9c657)
-			var lines = sdp.split("\r\n");
-			var video = false;
-			var ssrc = [ -1 ], ssrc_fid = [ -1 ];
-			var cname = null, msid = null, mslabel = null, label = null;
-			var insertAt = -1;
+			const lines = sdp.split("\r\n");
+			let video = false;
+			const ssrc = [ -1 ], ssrc_fid = [ -1 ];
+			let cname = null, msid = null, mslabel = null, label = null;
+			let insertAt = -1;
 			for(var i=0; i<lines.length; i++) {
 				var mline = lines[i].match(/m=(\w+) */);
 				if(mline) {
@@ -3370,7 +3370,7 @@
 				}
 				if(!video)
 					continue;
-				var fid = lines[i].match(/a=ssrc-group:FID (\d+) (\d+)/);
+				const fid = lines[i].match(/a=ssrc-group:FID (\d+) (\d+)/);
 				if(fid) {
 					ssrc[0] = fid[1];
 					ssrc_fid[0] = fid[2];
@@ -3438,7 +3438,7 @@
 					if(!video)
 						continue;
 					if(ssrc[0] < 0) {
-						var value = lines[i].match(/a=ssrc:(\d+)/);
+						const value = lines[i].match(/a=ssrc:(\d+)/);
 						if(value) {
 							ssrc[0] = value[1];
 							lines.splice(i, 1); i--;
@@ -3610,7 +3610,7 @@
 				return false;
 			if (typeof media.video !== 'object' || typeof media.video.mandatory !== 'object')
 				return false;
-			var constraints = media.video.mandatory;
+			const constraints = media.video.mandatory;
 			if (constraints.chromeMediaSource)
 				return constraints.chromeMediaSource === 'desktop' || constraints.chromeMediaSource === 'screen';
 			else if (constraints.mozMediaSource)

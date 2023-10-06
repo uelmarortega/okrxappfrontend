@@ -1,4 +1,3 @@
-import type { App } from 'vue'
 import axios from 'axios'
 import Echo from 'laravel-echo'
 import type { Channel } from 'pusher-js'
@@ -10,7 +9,7 @@ declare global {
 }
 
 export default {
-  install: (app: App) => {
+  install: () => {
     const disconnect = () => {
       if (window.Echo) {
         window.Echo.disconnect()

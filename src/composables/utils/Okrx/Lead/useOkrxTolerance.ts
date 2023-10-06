@@ -1,6 +1,5 @@
 // composables
 import type { Okrx } from '@/types/Okrx/Okrx'
-import useFloat from '../../useFloat'
 
 export default function useOkrxTolerance() {
   function getTolerance(okrx: Okrx, current_value: number, target_value: number) {
@@ -31,7 +30,7 @@ export default function useOkrxTolerance() {
         }
         break
       default:
-        var target_diff = target_value - current_value
+        const target_diff = target_value - current_value
         tolerance = (target_diff / target_value) * 100
         break
     }
@@ -40,7 +39,7 @@ export default function useOkrxTolerance() {
   }
 
   function getLowerUpperLimitTolerance(okrx: Okrx, current_value: number) {
-    var tolerance = 0
+    let tolerance = 0
 
     if (current_value < okrx.lower_limit) {
       tolerance = (current_value / okrx.lower_limit) * 100
@@ -56,7 +55,7 @@ export default function useOkrxTolerance() {
   }
 
   function getCumulativeTolerance(current_value: number, target_value: number) {
-    var target_diff = target_value - current_value
+    const target_diff = target_value - current_value
     return (target_diff / target_value) * 100
   }
 
@@ -116,6 +115,7 @@ export default function useOkrxTolerance() {
             bg_class = 'bg-danger'
             color = '#ff4e66'
           }
+          break
       }
     }
 
