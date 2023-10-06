@@ -4,7 +4,7 @@
     <p class="text-sm mb-5">
       Activate or de-activate macro-instruction available during your 1-on-1 meeting
     </p>
-    <div class="flex items-center h-12 rounded mb-5 hover:bg-[#F3F4F7]" v-for="macro in macros">
+    <div class="flex items-center h-12 rounded mb-5 hover:bg-[#F3F4F7]" v-for="(macro, index) in macros" :key="index">
       <div class="p-2">
         <component :is="macro.icon" class="w-6 h-full my-auto block"></component>
       </div>

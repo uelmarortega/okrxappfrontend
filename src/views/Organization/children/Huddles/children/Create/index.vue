@@ -11,7 +11,7 @@ import Form from '@/lib/Form'
 
 // common components
 import Create from '@/components/atomic-design/molecules/Create/index.vue'
-import { addMinutes, format, roundToNearestMinutes } from 'date-fns';
+import { start_time, end_time } from '@/composables/utils/useDefaultScheduleTime'
 
 const menuItems = ref<{ name: String; link: String }[]>([])
 menuItems.value = [
@@ -38,8 +38,6 @@ menuItems.value = [
 ]
 
 const moduleName = ref('Huddle')
-const start_time = roundToNearestMinutes(new Date(), { nearestTo: 5 })
-const end_time = addMinutes(start_time, 30)
 
 const form: any = ref(
   new Form({
@@ -83,8 +81,8 @@ const form: any = ref(
     presenters_rotation_enabled: false,
 
     // schedule fields
-    start_time: format(start_time, 'HH:mm:ss'),
-    end_time: format(end_time, 'HH:mm:ss'),
+    start_time: start_time,
+    end_time: end_time,
     frequency: null,
     frequency_number: 1,
     frequency_days: null,

@@ -5,10 +5,7 @@ import { useRoute, useRouter } from 'vue-router'
 // store
 import { userStore } from '@/stores/user';
 
-const route = useRoute()
 const userName = computed(() => userStore().entries.find((i: any) => i.user_id == 4)?.profile.full_name)
-
-
 
 export default [
   {
@@ -197,23 +194,24 @@ export default [
             path: 'create',
             name: 'retrospectives.create',
             component: () => import('@/views/Organization/children/Retrospectives/children/Create/index.vue'),
+            redirect: { name: 'retrospectives.create.general' },
             meta: { label: 'Create New' },
             children: [
               {
                 path: 'general', name: 'retrospectives.create.general',
-                // component: () => import('@/views/Organization/children/Retrospectives/children/Create/children/General/index.vue'),
+                component: () => import('@/views/Organization/children/Retrospectives/children/Create/General/index.vue'),
               },
               {
                 path: 'participants', name: 'retrospectives.create.participants',
-                // component: () => import('@/views/Organization/children/Retrospectives/children/Create/children/Schedule/index.vue'),
+                component: () => import('@/views/Organization/children/Retrospectives/children/Create/Participants/index.vue'),
               },
               {
                 path: 'retro_format', name: 'retrospectives.create.retro_format',
-                // component: () => import('@/views/Organization/children/Retrospectives/children/Create/children/FeedbackForms/index.vue'),
+                component: () => import('@/views/Organization/children/Retrospectives/children/Create/RetroFormat/index.vue'),
               },
               {
                 path: 'misc', name: 'retrospectives.create.misc',
-                // component: () => import('@/views/Organization/children/Retrospectives/children/Create/children/Components/index.vue'),
+                component: () => import('@/views/Organization/children/Retrospectives/children/Create/Misc/index.vue'),
               }
             ],
           },
@@ -299,6 +297,3 @@ export default [
     component: () => import('@/views/PageNotFound.vue')
   },
 ]
-
-
-console.log("route::", route)
