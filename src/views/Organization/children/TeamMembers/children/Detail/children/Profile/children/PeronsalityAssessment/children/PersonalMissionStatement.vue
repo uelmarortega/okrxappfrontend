@@ -1,16 +1,39 @@
 <template>
-
-      
-        <div class="flex flex-col position-relative text-sm">
+    <div class="flex flex-col position-relative text-sm">
         <label class="text-gray-600 mb-3">Personal Mission Statement</label>
-
-          <Textarea :modelValue="''" :placeholder="'--'"  class="p-1 custom-style" ></Textarea>
-       
-
+        <div class="flex flex-row">
+          <div class="flex relative" v-if="form.busy">
+            <spinner class="absolute left-[-21px]"/>
+          </div>
+            <Textarea v-model="form.mission_statement" :placeholder="'--'"  class="p-1 custom-style" @change="submit"></Textarea>
+        </div>
     </div>
 </template>
 <script setup lang="ts">
+import {ref} from 'vue';
+import { Spinner } from 'flowbite-vue';
+
+//atom-component
 import Textarea from '@/components/atomic-design/atoms/Textarea.vue';
+
+defineProps({
+    personalMissionStatement:{
+        type:Object,
+        default:null,
+    }
+})
+
+
+const form = ref<Form>(new Form({
+  mission_statement: ''
+}))
+
+function submit() {
+    console.log(form.value)
+    //update or store
+}
+
+
 </script>
 <style scoped>
 

@@ -9,10 +9,10 @@
           <!-- contact information -->   
       <ContactInformation :current_member="current_member"/>      
         <!-- address information -->    
-      <AddressInformation/>
+      <AddressInformation :profile="current_member?.profile"  v-if="current_member?.profile" />
 
          <!-- personality assessment -->
-      <PersonalityAssessment/>
+      <PersonalityAssessment :personalMissionStatement="personalMissionStatement"/>
 
 
        <!-- Personal Goals -->
@@ -21,6 +21,8 @@
   </div>
 </template>
 <script setup lang="ts">
+//npm 
+import {ref} from 'vue';
 
 // relative components
 import PersonalInformation from './children/PersonalInformation/index.vue';
@@ -29,13 +31,19 @@ import AddressInformation from './children/AddressInformation/index.vue';
 import PersonalityAssessment from './children/PeronsalityAssessment/index.vue'
 import PersonalGoalsList from './children/PersonalGoals/index.vue';
 
-import UserAvatarEditor from './components/AvatarEditor.vue';
+import UserAvatarEditor from './../../components/AvatarEditor.vue';
 
-defineProps({
+const props = defineProps({
     current_member:{
         type: Object,
         default: null
     }
+})
+
+const personalMissionStatement = ref({
+    user_id:props.current_member?.user_id,
+    mission_statement_id:1,
+    mission_statement:""
 })
 
 </script>

@@ -8,14 +8,13 @@
         :class="[{ 'custom-style': style == 2 }, padding, {'style-3': style == 3}]"
         :value="modelValue"
         style="font-size: small;"
+        @change="onChange(event)"
       >
         <option
           v-for="(option, index) in options"
           :key="index"
           :class="[{ 'bg-white text-primary': modelValue === option.value }]"
-          @click="select(option.value)"
           style="font-size: small;"
-          
         >
           <slot name="selects" v-bind="option">{{ option.name }}</slot>
         </option>
@@ -42,11 +41,16 @@
     style:{
       type:Number,
       default: 1
+    },
+    for:{
+      type:String,
+      required:true
     }
     
   })
   
-  const emits = defineEmits(['update:modelValue'])
+  const emits = defineEmits(['update:modelValueFormSelect'])
+ 
   
   const padding = computed(() => {
     if (props.size === 'sm') {
@@ -59,8 +63,8 @@
     return ''
   })
   
-  function select(newValue) {
-    emits('update:modelValue', newValue)
+  function onChange(newValue) {
+    emits('update:modelValueFormSelect', {value:event.target.value, for:props.for})
   }
   </script>
   

@@ -39,7 +39,7 @@
 </div>
 </template>
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue';
+import { ref, watch } from 'vue';
 
 import Input from '@/components/atomic-design/atoms/Input.vue';
 
@@ -47,13 +47,12 @@ import { PerfectScrollbar } from "vue3-perfect-scrollbar";
 
 
 const isOpen = ref(false)
-const selectedOption = ref(null)
 const inputValue = ref('')
 const scrollbar = ref(null)
 
 
-const emit = defineEmits(['change:inputValue'])
-defineProps({
+const emits = defineEmits(['change:inputValue','selectedOption'])
+const props = defineProps({
     options: {
     type: Object,
     required: true
@@ -65,20 +64,24 @@ defineProps({
   displayName:{
     type:String,
     require:false
+  },
+  for:{
+    type:String,
+    require:true
   }
   
 })
 
 
 watch(inputValue, (newValue) => {
-    emit('change:inputValue', newValue)
+    emits('change:inputValue', newValue)
 })
 
 const toggleDropdown = () => {
     isOpen.value = !isOpen.value;
 }
 const selectOption = (option:any) => {
-    selectedOption.value = option
     isOpen.value = false
+    emits('selectedOption', {value:option[props.displayName], for:props.for})
 }
 </script>

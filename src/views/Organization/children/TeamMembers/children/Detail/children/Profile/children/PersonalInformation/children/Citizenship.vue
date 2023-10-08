@@ -1,7 +1,11 @@
 <template>
   <div class="position-relative" role="group">
      <p class="mb-3 text-gray-600">Citizenship</p>
-     <FormDropdown :options="options" @change:input-value="getNationalities" :display-icon="true" :display-name="'demonym'">
+     <div class="flex flex-row">
+          <div class="flex items-center relative" v-if="form.busy">
+            <spinner class="absolute left-[-21px]"/>
+          </div>
+     <FormDropdown :options="options" @change:input-value="getNationalities" :display-icon="true" :display-name="'demonym'" @selected-option="updateProfile" :for="'citizenship'">
        <template #selected>
           <div class="flex" >
             <img
@@ -12,12 +16,14 @@
            </div>
        </template>
      </FormDropdown>
+     </div>
   </div>
 </template>
 <script setup lang="ts">
 //npm
 import { type PropType, ref, onMounted } from 'vue';
 import { countries } from "country-flags-svg";
+import { Spinner } from 'flowbite-vue';
 
 //utility
 import useMemberUtility from '@/composables/utils/useMemberUtility'
@@ -26,7 +32,10 @@ import useMemberUtility from '@/composables/utils/useMemberUtility'
 import type { Profile } from '@/types/Profile/Profile'
 
 //related component
-import FormDropdown from "../../../components/FormDropdown";
+import FormDropdown from "../../../../../components/FormDropdown";
+
+//store
+import { profileStore } from '@/stores/profile';
 
 const options = ref(countries)
 
@@ -37,7 +46,14 @@ const props = defineProps({
 })
 
 
-
+function updateProfile(value) {
+  if(value.for === 'citizenship'){
+    form.value.citizenship = value.value
+    profileStore().update(props.profile.profile_id, props.profile.user_id,form.value)
+  }
+  
+  
+}
 
 const getNationalities = (data) => {
   let regex = new RegExp(data, "i");
@@ -55,8 +71,6 @@ const getNationalities = (data) => {
 const form = ref<Form>(new Form({
   citizenship: ''
 }))
-
-console.log(form.value.citizenship)
 
 onMounted(async () => {
     form.value.fill(props.profile)

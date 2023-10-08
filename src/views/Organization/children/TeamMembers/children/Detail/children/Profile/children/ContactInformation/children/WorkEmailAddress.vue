@@ -2,7 +2,7 @@
     <div class="w-[50%] position-relative">
       <p class="mb-4 text-gray-600">
         Work Email Address <span class="text-gray-400">(Primary)</span>
-        <FormInput :form="form" :field="'email'" class="w-[300px]"  :placeholder="'--'" :readonly="true"></FormInput>
+        <FormInput :form="form" :field="'email'" class="w-[300px]"  :placeholder="'--'" :readonly="true"  :noBorder="true" :noPadding="true"></FormInput>
       </p>
     </div>
 </template>
@@ -11,7 +11,7 @@
 import { ref, onMounted } from 'vue';
 
 //relative components
-import FormInput from '../../../components/FormInput.vue';
+import FormInput from '../../../../../components/FormInput';
 
 
 const props = defineProps({

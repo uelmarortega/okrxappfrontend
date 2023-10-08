@@ -8,9 +8,19 @@
 
         </div>
           <!-- Personal Mission Statement -->
-        <PersonalMissionStatement/>
+        <PersonalMissionStatement :personal_mission_statement="personalMissionStatement"/>
     </div>
 </template>
 <script setup lang="ts">
 import PersonalMissionStatement from './children/PersonalMissionStatement.vue'
+
+defineProps({
+    personalMissionStatement:{
+        type:Object,
+        required:true
+    }
+})
+
+
+
 </script>

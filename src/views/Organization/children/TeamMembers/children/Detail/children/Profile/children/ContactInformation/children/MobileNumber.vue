@@ -2,29 +2,36 @@
       <div class="w-[50%] position-relative">
           <p class="mb-1 text-gray-600">
             Mobile Number
-            <span class="text-sm text-gray-400">(press enter to update)</span>
-            <VueTelInput v-model="form.mobile_number" 
-            :preferredCountries="['US', 'AU', 'ID', 'PH']"
-            mode="international"
-            class="vue-tel-input" 
-            autoFormat
-            inputOptions.showDialCode
-            validCharactersOnly
-            inputOptions.type="tel"
-            style="box-shadow: none"
-            :value="form.mobile_number"></VueTelInput>
-          </p>
+            <span class="text-sm text-gray-400">(press enter to update)</span>  </p>
+            <div class="flex flex-row" >
+              <div class="flex items-center relative" v-if="form.busy">
+                <spinner class="absolute left-[-21px]"/>
+              </div>
+              <VueTelInput
+              :preferredCountries="['US', 'AU', 'ID', 'PH']"
+              v-model="form.mobile_number"
+              mode="international"
+              class="vue-tel-input" 
+              autoFormat
+              validCharactersOnly
+              style="box-shadow: none;outline: none;"
+              @enter="updateProfile"/>
+            </div>
+
         </div>
 </template>
 <script setup lang="ts">
 //npm
 import { type PropType, ref, onMounted } from 'vue';
-
-import { VueTelInput } from 'vue3-tel-input';
-import 'vue3-tel-input/dist/vue3-tel-input.css';
+import { Spinner } from 'flowbite-vue';
+import {VueTelInput } from 'vue-tel-input';
+import 'vue-tel-input/vue-tel-input.css';
 
 //type
 import type { Profile } from '@/types/Profile/Profile'
+
+//store
+import { profileStore } from '@/stores/profile';
 
 
 const props = defineProps({
@@ -45,6 +52,10 @@ const initialValue = () => {
   }
 }
 
+function updateProfile() {
+   profileStore().update(props.profile.profile_id,props.profile.user_id, form.value)
+}
+
 onMounted(async () => {
   initialValue()
 })
@@ -56,6 +67,7 @@ onMounted(async () => {
   width: 280px;
   height: 30px;
   border: none;
+  
 }
 
 </style>

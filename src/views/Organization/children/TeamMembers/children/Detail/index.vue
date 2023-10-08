@@ -97,6 +97,7 @@ const getEmploymentTabState: any = computed(() => {
 
   onMounted(async () => {
     await fetch()
+    
   })
 
 </script>

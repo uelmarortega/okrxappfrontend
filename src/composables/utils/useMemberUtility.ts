@@ -1,6 +1,5 @@
 
 import { findFlagUrlByNationality, findFlagUrlByCountryName, countries } from "country-flags-svg";
-import { ref } from "vue";
 import axios from "axios";
 
 export default function useMemberUtility() {
@@ -21,7 +20,7 @@ export default function useMemberUtility() {
     const defaultCountry: string = 'Philippines'
 
     const bloodType: Array<Array> = [
-        { value: null, name: "--" },
+        { value: '--', name: "--" },
         { value: "A+", name: "A+" },
         { value: "A-", name: "A-" },
         { value: "B+", name: "B+" },
