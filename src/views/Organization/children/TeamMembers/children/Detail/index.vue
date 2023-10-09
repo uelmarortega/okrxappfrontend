@@ -88,6 +88,14 @@
   //computed
   const auth = computed(() => authStore().user)
 
+  profileStore().get({params:
+  {eager_loads:['profile','currentOrganizationUser','positions','huddles',''],
+    eager_load_counts: ['huddles', 'activeAssignedTasks'],
+    nested_with_counts:['huddles.completedSession']
+  }}).then(data => {
+    console.log(data)
+  })
+
   const profile = computed(() => {
       return profileStore().entries.find((user: any) => user.user_id == route.params.member_id.toString())   
   })
