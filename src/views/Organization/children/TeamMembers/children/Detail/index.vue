@@ -50,7 +50,7 @@
           <div class="h-full relative flex w-full">
             <div class="flex-grow-1 relative w-full">
               <PerfectScrollbar class="absolute h-full w-full">
-                <router-view :profile="getSelectedUser"/>
+                <router-view :current_member="getSelectedUser"/>
               </PerfectScrollbar>
             </div>
           </div>

@@ -8,7 +8,7 @@
     </p>
     <div class="w-full flex flex-col grow-1 mx-auto mt-4 container px-[12%]">
       <div class="w-full flex mb-9 ]">
-        <div class="w-1/2" v-if="profile?.email">
+        <div class="w-1/2" v-if="current_member?.email">
           <!-- EMAIL/USERNAME -->
           <p class="sub-content-label font-semibold text-[15px] mb-3" >Username</p>
 
@@ -21,11 +21,11 @@
         </div>
       
         <!-- UPDATE PASSWORD -->
-        <PasswordChange :profile="profile?.profile" />
+        <PasswordChange :profile="current_member?.profile" />
       
         
         <!-- DEACTIVATE ACCOUNT -->
-        <DeactivateAccount class="mt-5" :current_member="profile" />
+        <DeactivateAccount class="mt-5" :current_member="current_member" />
       
      </div>
   </div>
@@ -41,7 +41,7 @@ import DeactivateAccount from './children/DeactivateAccount';
 
 
 const props = defineProps({
-    profile:{
+  current_member:{
         type: Object,
         default:null
     }
@@ -52,7 +52,7 @@ const form = ref<Form>(new Form({
 }))
 
 onMounted(async () => {
-    form.value.fill(props.profile)
+    form.value.fill(props.current_member)
 })
 
 </script>

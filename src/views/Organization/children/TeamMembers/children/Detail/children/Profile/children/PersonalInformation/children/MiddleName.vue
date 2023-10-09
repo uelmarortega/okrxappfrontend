@@ -1,0 +1,44 @@
+<template>
+    <div class="pr-5 w-1/4" role="group">
+        <label class="text-gray-600">Middle Name</label>
+        <div class="flex flex-row">
+          <div class="flex items-center relative" v-if="form.busy">
+            <spinner class="absolute left-[-21px]"/>
+          </div>
+        <FormInput class="mt-1 w-full" :form="form" :field="'middle_name'" :placeholder="'--'" :noBorder="true" :noPadding="true"  @change="updateProfile" ></FormInput>
+        </div>
+    </div>
+</template>
+<script setup lang="ts">
+//npm
+import { type PropType, ref, onMounted } from 'vue';
+import { Spinner } from 'flowbite-vue';
+
+//relative components
+import FormInput from '../../../../../components/FormInput';
+
+//type
+import type { Profile } from '@/types/Profile/Profile'
+
+//store
+import { profileStore } from '@/stores/profile';
+
+const props = defineProps({
+  profile:{
+    type: Object as PropType<Profile>,
+  }
+})
+
+const form = ref<Form>(new Form({
+  middle_name: ''
+}))
+
+function updateProfile() {
+  profileStore().update(props.profile.profile_id,props.profile.user_id, form.value)
+}
+
+onMounted(async () => {
+    form.value.fill(props.profile)
+})
+
+</script>

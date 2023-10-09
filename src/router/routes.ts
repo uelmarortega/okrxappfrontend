@@ -110,12 +110,12 @@ export default [
         name: 'one-on-ones',
         meta: { label: '1:1 Meetings' },
         component: () => import('@/views/Organization/children/OneOnOnes/index.vue'),
-        redirect: { name: 'one_on_ones.list' },
+        redirect: { name: 'one_on_ones.list'},
         children: [
           {
             path: 'list',
             name: 'one_on_ones.list',
-            component: () => import('@/views/Organization/children/OneOnOnes/children/OneOnOnes/List/index.vue'),
+            component: () => import('@/views/Organization/children/OneOnOnes/children/List/index.vue'),
           },
           {
             path: 'create',
@@ -183,7 +183,7 @@ export default [
         name: 'retrospectives',
         meta: { label: 'Retrospectives' },
         component: () => import('@/views/Organization/children/Retrospectives/index.vue'),
-        redirect: { name: 'retrospectives.list' },
+        redirect: { name: 'retrospectives.list'},
         children: [
           {
             path: 'list',
@@ -245,7 +245,7 @@ export default [
                 name: 'member.profile',
                 component: () => import('@/views/Organization/children/TeamMembers/children/Detail/children/Profile/index.vue'),
               },
-
+             
               {
                 path: 'preferences',
                 name: 'member.preferences',
@@ -259,7 +259,7 @@ export default [
             ],
           },
         ]
-      },
+        },
       {
         path: 'reporting',
         name: 'reporting',
