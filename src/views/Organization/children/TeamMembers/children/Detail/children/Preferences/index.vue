@@ -35,7 +35,7 @@
 import {ref, onMounted} from "vue";
 
 //components
-import FormInput from '../Preferences/components/FormInput'
+import FormInput from '../../components/FormInput'
 import PasswordChange from './children/PasswordChange';
 import DeactivateAccount from './children/DeactivateAccount';
 

@@ -226,7 +226,7 @@ export default [
         name: 'members',
         meta: { label: 'Team Members' },
         component: () => import('@/views/Organization/children/TeamMembers/index.vue'),
-        redirect: { name: 'team-members.list' },
+        redirect: { name: 'members.list' },
         children: [
           {
             path: 'list',

@@ -23,8 +23,8 @@
               <a
                 class="active"
                 href="#"
-                v-if="
-                  getSelectedUser.current_organization_user?.status == 'active'
+                v-if="currentOrganizationUser &&
+                  currentOrganizationUser?.status == 'active'
                 "
                 >Active</a
               >
@@ -88,6 +88,14 @@
   //computed
   const auth = computed(() => authStore().user)
 
+  profileStore().get({params:
+  {eager_loads:['profile','currentOrganizationUser','positions','huddles',''],
+    eager_load_counts: ['huddles', 'activeAssignedTasks'],
+    nested_with_counts:['huddles.completedSession']
+  }}).then(data => {
+    console.log(data)
+  })
+
   const profile = computed(() => {
       return profileStore().entries.find((user: any) => user.user_id == route.params.member_id.toString())   
   })
@@ -97,6 +105,16 @@
       userStore().entries.find((i: any) => i.user_id == route.params.member_id) : 
       profile.value
   )
+
+  const currentOrganizationUser = computed(() => {
+    if(getSelectedUser.value.organizations){
+        return getSelectedUser.value.organizations.find((i: any) => i.uuid == authStore().current_organization_uuid)
+        
+    }else{
+        return getSelectedUser.value.current_organization_user
+    }
+
+})
 
   const positionTitle = computed(() => {
     return getSelectedUser.value.profile?.role || getSelectedUser.value?.title
