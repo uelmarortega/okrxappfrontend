@@ -23,8 +23,8 @@
               <a
                 class="active"
                 href="#"
-                v-if="
-                  getSelectedUser.current_organization_user?.status == 'active'
+                v-if="currentOrganizationUser &&
+                  currentOrganizationUser?.status == 'active'
                 "
                 >Active</a
               >
@@ -97,6 +97,16 @@
       userStore().entries.find((i: any) => i.user_id == route.params.member_id) : 
       profile.value
   )
+
+  const currentOrganizationUser = computed(() => {
+    if(getSelectedUser.value.organizations){
+        return getSelectedUser.value.organizations.find((i: any) => i.uuid == authStore().current_organization_uuid)
+        
+    }else{
+        return getSelectedUser.value.current_organization_user
+    }
+
+})
 
   const positionTitle = computed(() => {
     return getSelectedUser.value.profile?.role || getSelectedUser.value?.title
