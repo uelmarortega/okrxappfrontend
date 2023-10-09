@@ -1,6 +1,6 @@
 <template>
     <div class="px-3 overflow-y-hidden" v-if="loaded">
-      <BreadCrumbs 
+      <BreadCrumb
         v-permission="'Team Members.view-all|Team Members.view-own'"
         :breadCrumbs="getEmploymentTabState === 'employment' ? breadCrumbsList : filteredBreadCrumbs"
         class="mt-2 p-3 capitalize"
@@ -10,7 +10,7 @@
       v-permission="'Team Members.view-all|Team Members.view-own'">
         <div class="left-panel h-full w-[270px] left-0 top-0 border-r border-gray-200 p-3">
           <div class="user-summary text-center p-3 mb-4" v-if="getSelectedUser">
-            <UserAvatar :value="getSelectedUser" size="90" class="w-20 h-20 bg-gray-100 text-center border border-gray-300 rounded-full relative overflow-hidden mx-auto" />
+            <UserAvatar :user="getSelectedUser" :size="90" class="w-20 h-20 bg-gray-100 text-center border border-gray-300 rounded-full relative overflow-hidden mx-auto" />
   
             <h6 class="text-gray-900 capitalize mb-1 mt-2 font-medium">
               {{ getSelectedUser.profile.full_name }}
@@ -72,7 +72,7 @@
   
   // common components
   import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
-  import BreadCrumbs from '@/components/atomic-design/atoms/BreadCrumbs.vue'
+  import BreadCrumb from '@/components/atomic-design/atoms/BreadCrumb.vue'
   
   //route
   const route = useRoute()
