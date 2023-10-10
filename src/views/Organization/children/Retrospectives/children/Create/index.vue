@@ -1,6 +1,6 @@
 <template>
   <div>
-    <Create :menus="menuItems" :module-name="moduleName" :form="form" />
+    <Create :menus="menuItems" :module-name="moduleName" :module-list="moduleList" :form="form" />
   </div>
 </template>
 
@@ -34,6 +34,7 @@ menuItems.value = [
 ]
 
 const moduleName = ref('Retro Board')
+const moduleList = ref('retrospectives.list')
 
 const form: any = ref(
   new Form({
