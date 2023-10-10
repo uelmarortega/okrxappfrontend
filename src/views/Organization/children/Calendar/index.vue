@@ -19,7 +19,7 @@
         </div>
       </div>
       <div class="grow relative">
-        <div class="grow text-center py-2 bg-white">
+        <div class="grow">
           <DateNavigation :view="view" />
           <CalendarDay v-if="view == 'day'" />
         </div>

@@ -1,5 +1,5 @@
 <template>
-  <div class="date-navigation flex justify-center items-center">
+  <div class="date-navigation flex justify-center items-center border-b py-3 bg-white">
     <div>
       <button>
         <Fa :icon="['fal', 'chevron-left']" />
