@@ -26,7 +26,7 @@
           stroke="#4c5068"
           stroke-width="1"
         />
-        <circl
+        <circle
           id="Ellipse_626"
           data-name="Ellipse 626"
           cx="1.687"

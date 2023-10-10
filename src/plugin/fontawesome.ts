@@ -72,6 +72,14 @@ import {
   faCircleStop,
   faCircleCheck,
   faRedo,
+  faRetweet,
+  faRandom,
+  faBell,
+  faHourglass,
+  faHourglassHalf,
+  faInfoCircle,
+  faUserPlus,
+  faEye,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -237,6 +245,14 @@ library.add(
   faCircleCheck,
   faRedo,
   faWindowMinimizeSolid,
+  faRetweet,
+  faRandom,
+  faBell,
+  faHourglass,
+  faHourglassHalf,
+  faInfoCircle,
+  faUserPlus,
+  faEye,
 )
 
 export default {

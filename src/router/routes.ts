@@ -5,10 +5,7 @@ import { useRoute, useRouter } from 'vue-router'
 // store
 import { userStore } from '@/stores/user';
 
-const route = useRoute()
 const userName = computed(() => userStore().entries.find((i: any) => i.user_id == 4)?.profile.full_name)
-
-
 
 export default [
   {
@@ -80,6 +77,7 @@ export default [
             name: 'huddles.create',
             component: () => import('@/views/Organization/children/Huddles/children/Create/index.vue'),
             meta: { label: 'Create New' },
+            redirect: { name: 'huddles.create.general' },
             children: [
               {
                 path: 'general', name: 'huddles.create.general',
@@ -122,6 +120,7 @@ export default [
             name: 'one_on_ones.create',
             component: () => import('@/views/Organization/children/OneOnOnes/children/Create/index.vue'),
             meta: { label: 'Create New' },
+            redirect: { name: 'one_on_ones.create.general' },
             children: [
               {
                 path: 'general', name: 'one_on_ones.create.general',
@@ -157,22 +156,23 @@ export default [
             name: 'win_wins.create',
             component: () => import('@/views/Organization/children/WinWins/children/Create/index.vue'),
             meta: { label: 'Create New' },
+            redirect: { name: 'win_wins.create.general' },
             children: [
               {
                 path: 'overview', name: 'win_wins.create.general',
-                // component: () => import('@/views/Organization/children/WinWins/children/Create/children/General/index.vue'),
+                component: () => import('@/views/Organization/children/WinWins/children/Create/General/index.vue'),
               },
               {
                 path: 'schedule', name: 'win_wins.create.schedule',
-                // component: () => import('@/views/Organization/children/WinWins/children/Create/children/Schedule/index.vue'),
+                component: () => import('@/views/Organization/children/WinWins/children/Create/Schedule/index.vue'),
               },
               {
                 path: 'feedback_forms', name: 'win_wins.create.feedback_forms',
-                // component: () => import('@/views/Organization/children/WinWins/children/Create/children/FeedbackForms/index.vue'),
+                component: () => import('@/views/Organization/children/WinWins/children/Create/FeedbackForms/index.vue'),
               },
               {
                 path: 'components', name: 'win_wins.create.components',
-                // component: () => import('@/views/Organization/children/WinWins/children/Create/children/Components/index.vue'),
+                component: () => import('@/views/Organization/children/WinWins/children/Create/Components/index.vue'),
               }
             ],
           },
@@ -194,23 +194,24 @@ export default [
             path: 'create',
             name: 'retrospectives.create',
             component: () => import('@/views/Organization/children/Retrospectives/children/Create/index.vue'),
+            redirect: { name: 'retrospectives.create.general' },
             meta: { label: 'Create New' },
             children: [
               {
                 path: 'general', name: 'retrospectives.create.general',
-                // component: () => import('@/views/Organization/children/Retrospectives/children/Create/children/General/index.vue'),
+                component: () => import('@/views/Organization/children/Retrospectives/children/Create/General/index.vue'),
               },
               {
                 path: 'participants', name: 'retrospectives.create.participants',
-                // component: () => import('@/views/Organization/children/Retrospectives/children/Create/children/Schedule/index.vue'),
+                component: () => import('@/views/Organization/children/Retrospectives/children/Create/Participants/index.vue'),
               },
               {
                 path: 'retro_format', name: 'retrospectives.create.retro_format',
-                // component: () => import('@/views/Organization/children/Retrospectives/children/Create/children/FeedbackForms/index.vue'),
+                component: () => import('@/views/Organization/children/Retrospectives/children/Create/RetroFormat/index.vue'),
               },
               {
                 path: 'misc', name: 'retrospectives.create.misc',
-                // component: () => import('@/views/Organization/children/Retrospectives/children/Create/children/Components/index.vue'),
+                component: () => import('@/views/Organization/children/Retrospectives/children/Create/Misc/index.vue'),
               }
             ],
           },
@@ -290,6 +291,3 @@ export default [
     component: () => import('@/views/PageNotFound.vue')
   },
 ]
-
-
-console.log("route::", route)
