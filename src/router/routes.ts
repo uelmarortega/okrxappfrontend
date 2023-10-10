@@ -110,12 +110,12 @@ export default [
         name: 'one-on-ones',
         meta: { label: '1:1 Meetings' },
         component: () => import('@/views/Organization/children/OneOnOnes/index.vue'),
-        redirect: { name: 'one_on_ones.list'},
+        redirect: { name: 'one_on_ones.list' },
         children: [
           {
             path: 'list',
             name: 'one_on_ones.list',
-            component: () => import('@/views/Organization/children/OneOnOnes/children/List/index.vue'),
+            component: () => import('@/views/Organization/children/OneOnOnes/children/OneOnOnes/List/index.vue'),
           },
           {
             path: 'create',
