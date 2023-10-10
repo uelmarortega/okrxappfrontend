@@ -183,7 +183,7 @@ export default [
         name: 'retrospectives',
         meta: { label: 'Retrospectives' },
         component: () => import('@/views/Organization/children/Retrospectives/index.vue'),
-        redirect: { name: 'retrospectives.list'},
+        redirect: { name: 'retrospectives.list' },
         children: [
           {
             path: 'list',
