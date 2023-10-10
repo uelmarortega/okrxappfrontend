@@ -7,7 +7,6 @@
 <script setup lang="ts">
 // npm dependencies
 import { ref } from 'vue'
-import { ref } from 'vue'
 
 // common components
 import Create from '@/components/atomic-design/molecules/Create/index.vue'
