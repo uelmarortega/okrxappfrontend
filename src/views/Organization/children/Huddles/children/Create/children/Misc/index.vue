@@ -1,16 +1,16 @@
 <template>
   <div>
-    <h6 class="font-normal text-gray-800 mb-4">Facilitators</h6>
+    <h6 class="font-normal text-gray-900 leading-normal mb-4">Facilitators</h6>
     <div class="space-y-4">
       <div class="space-y-2">
         <div class="flex items-center justify-between">
           <div>
-            <label for="auto_rotate_members" class="text-base text-gray-900 font-normal">
+            <label for="auto_rotate_members" class="text-[.875rem] leading-normal text-gray-600 font-normal">
               Auto-Rote Members
             </label>
           </div>
           <div class="flex gap-x-6">
-            <p class="text-base text-gray-900 font-normal leading-normal">
+            <p class="text-[.875rem] leading-normal text-gray-600 font-normal">
               Presenters Auto Rotation
             </p>
             <YesNoToggle v-model="form.presenters_rotation_enabled" />
@@ -26,7 +26,7 @@
       </div>
       <div class="space-y-2">
         <div>
-          <p for="auto_rotate_members" class="text-base text-gray-900 font-normal">
+          <p for="auto_rotate_members" class="text-[.875rem] leading-normal text-gray-600 font-normal">
             Rotation
           </p>
         </div>

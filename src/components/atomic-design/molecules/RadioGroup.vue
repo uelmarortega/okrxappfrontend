@@ -19,7 +19,7 @@ import Radio from '@/components/atomic-design/atoms/Radio.vue'
 
 const props = defineProps({
   modelValue: {
-    type: String,
+    type: [String, Boolean],
     required: true
   },
   options: {

@@ -70,6 +70,7 @@ import {
   faHourglassHalf,
   faInfoCircle,
   faUserPlus,
+  faEye,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -215,7 +216,8 @@ library.add(
   faHourglassHalf,
   faInfoCircleSolid,
   faInfoCircle,
-  faUserPlus
+  faUserPlus,
+  faEye,
 )
 
 export default {

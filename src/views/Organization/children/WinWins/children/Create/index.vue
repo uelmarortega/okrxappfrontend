@@ -37,12 +37,31 @@ const moduleName = ref('WIN:WIN Agreement')
 
 const form: any = ref(
   new Form({
+    status: 'draft',
+    name: null,
+    role: null,
+    review_type: null,
+    user_id: null,
+
+    employment_start_date: null,
+    period_start_date: null,
+    period_end_date: null,
+   
     is_during_1_on_1: false,
+    one_on_one_id: null,
+
+    start_date: null,
     start_time: start_time,
     end_time: end_time,
+    
     add_client_poc: false,
     client_poc_is_existing_user: true,
-    call_to_action_format: 'textarea',
+    client_poc_user_id: null,
+    client_poc_first_name: null,
+    client_poc_last_name: null,
+    client_poc_role: null,
+    client_poc_email: null,
+
     huddle_setting: {
       huddle_id: null,
       is_all_huddles_selected: true,
@@ -50,6 +69,7 @@ const form: any = ref(
       start_date: null,
       end_date: null
     },
+
     scoreboard_setting: {
       huddle_id: null,
       is_all_huddles_selected: true,

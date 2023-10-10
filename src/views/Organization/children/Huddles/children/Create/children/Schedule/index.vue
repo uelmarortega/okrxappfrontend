@@ -1,20 +1,20 @@
 <template>
   <div>
-    <h6 class="font-normal text-gray-800">Schedule</h6>
+    <h6 class="font-normal text-gray-900 leading-normal">Schedule</h6>
     <h6 class="text-gray-500 text-sm mb-8">
       Date, time and frequency that the huddle is happening
     </h6>
     <div class="space-y-4">
       <div class="space-y-2 w-2/5">
-        <label for="start_date" class="text-sm text-gray-900 font-normal"> Start Date </label>
+        <label for="start_date" class="text-[.875rem] leading-normal text-gray-600 font-normal"> Start Date </label>
         <FormInput :form="form" field="start_date" />
       </div>
       <div class="space-y-2">
-        <label for="frequency" class="text-sm text-gray-900 font-normal">Frequency</label>
+        <label for="frequency" class="text-[.875rem] leading-normal text-gray-600 font-normal">Frequency</label>
         <RadioGroup v-model="form.is_recurring" :options="recuringOptions" name="is-recurring" />
       </div>
       <div class="space-y-2">
-        <label for="frequency" class="text-sm text-gray-900 font-normal">Time Slot</label>
+        <label for="frequency" class="text-[.875rem] leading-normal text-gray-600 font-normal">Time Slot</label>
         <div class="w-2/5">
           <TimeSelect v-model:start-time="form.start_time" v-model:end-time="form.end_time" />
         </div>

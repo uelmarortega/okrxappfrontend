@@ -20,7 +20,7 @@
           <label for="review_date" class="text-[.875rem] text-gray-600 font-normal leading-normal">
             Review Date
           </label>
-          <FormInput :form="form" />
+          <FormInput :form="form" field="start_date" />
         </div>
         <div class="space-y-1">
           <label for="time_slot" class="text-[.875rem] text-gray-600 font-normal leading-normal">
@@ -58,17 +58,13 @@ const props = defineProps({
   }
 })
 
-const schedulingOptions = computed(() => {
-  return [
-    { text: 'During 1:1 Session', value: true },
-    { text: 'Open Date', value: false }
-  ]
-})
+const schedulingOptions = [
+  { text: 'During 1:1 Session', value: true },
+  { text: 'Open Date', value: false }
+]
 
-const reminders = computed(() => {
-  return [
-    { label: '1 week before', value: 7 },
-    { label: '2 weeks before', value: 14 }
-  ]
-})
+const reminders = [
+  { label: '1 week before', value: 7 },
+  { label: '2 weeks before', value: 14 }
+]
 </script>

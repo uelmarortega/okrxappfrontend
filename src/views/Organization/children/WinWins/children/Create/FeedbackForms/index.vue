@@ -12,7 +12,7 @@
         >
           Self Evaluation
         </div>
-        <div class="px-4">Icon</div>
+        <div class="px-4"><Fa :icon="['fal', 'eye']" size="lg" /></div>
       </div>
       <div class="py-2 flex items-center justify-between border border-gray-300 rounded-md">
         <div
@@ -29,7 +29,7 @@
             </div>
           </div>
         </div>
-        <div class="px-4">Icon</div>
+        <div class="px-4"><Fa :icon="['fal', 'eye']" size="lg" /></div>
       </div>
       <div>
         <div class="flex items-center justify-between">

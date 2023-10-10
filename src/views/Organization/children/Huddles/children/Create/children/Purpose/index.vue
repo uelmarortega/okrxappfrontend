@@ -1,6 +1,6 @@
 <template>
   <div>
-    <h6 class="font-normal text-gray-800">
+    <h6 class="font-normal text-gray-900 leading-normal">
       Team Purpose
       <Fa :icon="['fal', 'info-circle']" class="text-primary mr-2" />
     </h6>

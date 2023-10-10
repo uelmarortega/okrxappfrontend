@@ -1,33 +1,33 @@
 <template>
   <div>
-    <h6 class="mb-4 font-normal text-gray-900">General Details</h6>
+    <h6 class="mb-4 font-normal text-gray-900 leading-normal">General Details</h6>
     <div class="space-y-4">
       <div class="space-y-2">
-        <label for="huddle_name" class="text-sm text-gray-900 font-normal"> Huddle Name </label>
+        <label for="huddle_name" class="text-[.875rem] leading-normal text-gray-600 font-normal"> Huddle Name </label>
         <FormInput :form="form" field="name" />
       </div>
       <div class="space-y-2">
-        <label for="team_name" class="text-sm text-gray-900 font-normal"> Team Name </label>
+        <label for="team_name" class="text-[.875rem] leading-normal text-gray-600 font-normal"> Team Name </label>
         <FormInput :form="form" field="team_name" />
       </div>
       <div class="space-y-2">
         <div class="flex gap-x-6">
           <div class="space-y-2 w-full">
-            <label for="department" class="text-sm text-gray-800 font-normal"> Department </label>
+            <label for="department" class="text-[.875rem] leading-normal text-gray-600 font-normal"> Department </label>
             <FormInput :form="form" field="action" />
           </div>
           <div class="space-y-2 w-full">
-            <label for="leadership_coach" class="text-sm text-gray-800 font-normal"> Leadership Coach </label>
+            <label for="leadership_coach" class="text-[.875rem] leading-normal text-gray-600 font-normal"> Leadership Coach </label>
             <FormInput :form="form" field="action" />
           </div>
         </div>
       </div>
       <div class="space-y-2 w-1/2">
-        <label for="client" class="text-sm text-gray-900 font-normal"> Client </label>
+        <label for="client" class="text-[.875rem] leading-normal text-gray-600 font-normal"> Client </label>
         <FormInput :form="form" field="client" />
       </div>
       <div class="space-y-2 w-1/2">
-        <label for="huddle_format" class="text-sm text-gray-900 font-normal"> Huddle Format </label>
+        <label for="huddle_format" class="text-[.875rem] leading-normal text-gray-600 font-normal"> Huddle Format </label>
         <div class="flex gap-x-4">
           <RadioGroup
             v-model="form.huddle_format"
