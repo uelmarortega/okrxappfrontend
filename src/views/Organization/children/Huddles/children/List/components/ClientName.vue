@@ -28,7 +28,7 @@ const client = computed(() => {
   if (currentOrganization.organization_id != props.huddle.organization_id) {
     return props.huddle.huddle_client?.client
   } else {
-    return props.huddle.huddle_client?.client
+    return props.huddle.huddle_client.client
   }
 })
 </script>
