@@ -1,10 +1,23 @@
 <template>
-  <main class="custom-multipane position-relative" :class="(isMinimized || forceMinimized) ? 'minimized' : ''">
-    <div class="sidebar bg-white" :class="isSidebarHovered ? 'is-sidebar-hovered' : ''"
-      :style="{ width: `${computedSidebarWidth}px` }">
-      <div class="sidebar-content-wrapper" @mouseover="handleSidebarHovered" @mouseleave="handleHoverLeave">
+  <main
+    class="custom-multipane position-relative"
+    :class="isMinimized || forceMinimized ? 'minimized' : ''"
+  >
+    <div
+      class="sidebar bg-white"
+      :class="isSidebarHovered ? 'is-sidebar-hovered' : ''"
+      :style="{ width: `${computedSidebarWidth}px` }"
+    >
+      <div
+        class="sidebar-content-wrapper"
+        @mouseover="handleSidebarHovered"
+        @mouseleave="handleHoverLeave"
+      >
         <div class="sidebar-items-container">
-          <slot name="sidebar" v-bind="{ isMinimized: (isMinimized || forceMinimized) && !isSidebarHovered }">
+          <slot
+            name="sidebar"
+            v-bind="{ isMinimized: (isMinimized || forceMinimized) && !isSidebarHovered }"
+          >
           </slot>
         </div>
       </div>
@@ -13,8 +26,13 @@
           <div class="border-line"></div>
         </div>
         <div class="btn-container">
-          <button v-if="!forceMinimized" @click="minimize(!isMinimized)" @mouseover="handleSidebarToggleHover"
-            @mouseleave="handleHoverLeave" class="toggle border bg-white rounded-full">
+          <button
+            v-if="!forceMinimized"
+            @click="minimize(!isMinimized)"
+            @mouseover="handleSidebarToggleHover"
+            @mouseleave="handleHoverLeave"
+            class="toggle border bg-white rounded-full"
+          >
             <Fa :icon="['fas', 'fa-angle-right']" v-if="isMinimized || forceMinimized" />
             <Fa :icon="['fas', 'fa-angle-left']" v-else />
           </button>
@@ -31,7 +49,7 @@
 <script>
 // npm dependencies
 import Cookies from 'js-cookie'
-import { PerfectScrollbar } from "vue3-perfect-scrollbar";
+import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 
 export default {
   components: {
@@ -39,10 +57,19 @@ export default {
   },
   computed: {
     forceMinimized() {
-      return this.$route.matched.some(({ name }) => name == 'huddle' || name == 'huddles.weekly_planner' || name == 'one_on_ones.detail')
+      return this.$route.matched.some(
+        ({ name }) =>
+          name == 'huddle' || name == 'huddles.weekly_planner' || name == 'one_on_ones.detail'
+      )
     },
     computedSidebarWidth() {
-      return this.isMinimized || this.forceMinimized ? (this.isSidebarHovered ? (this.sidebarWidth < this.sidebarContainerWidth ? this.sidebarDefaultWidth : this.sidebarWidth) : 60) : this.sidebarWidth
+      return this.isMinimized || this.forceMinimized
+        ? this.isSidebarHovered
+          ? this.sidebarWidth < this.sidebarContainerWidth
+            ? this.sidebarDefaultWidth
+            : this.sidebarWidth
+          : 60
+        : this.sidebarWidth
     },
     computedMainContentWidth() {
       return this.isMinimized || this.forceMinimized ? 60 : this.sidebarWidth
@@ -65,34 +92,40 @@ export default {
 
     // retain in cookies
     isMinimized: false,
-    sidebarWidth: 290,
+    sidebarWidth: 290
   }),
   methods: {
     handleDragStart(e) {
-      e.stopPropagation();
-      e.preventDefault();
+      e.stopPropagation()
+      e.preventDefault()
       this.isResizing = true
       this.triggerMinimize = false
 
       this.mouseInitialXPosition = e.x
       this.originalSidebarWidth = this.sidebar.offsetWidth
 
-      Object.assign(this.$el.querySelector('.sidebar').style, { transition: 'initial', 'z-index': 'initial' })
-      Object.assign(this.$el.querySelector('.main-content').style, { transition: 'initial', 'z-index': 2 })
+      Object.assign(this.$el.querySelector('.sidebar').style, {
+        transition: 'initial',
+        'z-index': 'initial'
+      })
+      Object.assign(this.$el.querySelector('.main-content').style, {
+        transition: 'initial',
+        'z-index': 2
+      })
 
       // jQuery(this.$el).find('.sidebar').css({ transition: 'initial', 'z-index': 'initial' })
       // jQuery(this.$el).find('.main-content').css({ transition: 'initial', 'z-index': 2 })
     },
     handleDragMove(e) {
       if (this.isResizing) {
-        e.preventDefault();
+        e.preventDefault()
 
         let x = e.x - this.mouseInitialXPosition
 
         x = this.originalSidebarWidth + x
         this.sidebarWidth = x
 
-        if (x < (this.sidebarContainerWidth)) {
+        if (x < this.sidebarContainerWidth) {
           this.triggerMinimize = true
         } else {
           this.triggerMinimize = false
@@ -101,15 +134,21 @@ export default {
     },
     handleDragEnd(e) {
       if (this.isResizing) {
-        e.preventDefault();
+        e.preventDefault()
         this.isResizing = false
 
         if (this.triggerMinimize || this.mouseInitialXPosition == e.x) {
           this.minimize(true)
         }
 
-        Object.assign(this.$el.querySelector('.sidebar').style, { transition: '300ms ease all', 'z-index': 2 })
-        Object.assign(this.$el.querySelector('.main-content').style, { transition: '300ms ease all', 'z-index': 'initial' })
+        Object.assign(this.$el.querySelector('.sidebar').style, {
+          transition: '300ms ease all',
+          'z-index': 2
+        })
+        Object.assign(this.$el.querySelector('.main-content').style, {
+          transition: '300ms ease all',
+          'z-index': 'initial'
+        })
 
         // jQuery(this.$el).find('.sidebar').css({ transition: '300ms ease all', 'z-index': 2 })
         // jQuery(this.$el).find('.main-content').css({ transition: '300ms ease all', 'z-index': 'initial' })
@@ -145,9 +184,12 @@ export default {
     handleHoverLeave(immediate) {
       if (this.isMinimized || this.forceMinimized) {
         clearTimeout(this.delayedHoverSetTimeout)
-        this.delayedHoverLeaveSetTimeout = setTimeout(() => {
-          this.isSidebarHovered = false
-        }, immediate ? 0 : 500)
+        this.delayedHoverLeaveSetTimeout = setTimeout(
+          () => {
+            this.isSidebarHovered = false
+          },
+          immediate ? 0 : 500
+        )
       }
     },
     fetchCookies() {
@@ -169,9 +211,12 @@ export default {
     this.sidebarContainerWidth = this.$el.querySelector('.sidebar-items-container').offsetWidth
 
     if (this.sidebarContainerWidth > this.sidebarDefaultWidth) {
-      this.sidebarContainerWidth = this.sidebarDefaultWidth - 50;
+      this.sidebarContainerWidth = this.sidebarDefaultWidth - 50
     }
-    Object.assign(this.$el.querySelector('.sidebar-items-container').style, { width: '100%', 'min-width': this.sidebarContainerWidth + 'px' })
+    Object.assign(this.$el.querySelector('.sidebar-items-container').style, {
+      width: '100%',
+      'min-width': this.sidebarContainerWidth + 'px'
+    })
     // jQuery(this.$el).find('.sidebar-items-container').css({ width: '100%', 'min-width': this.sidebarContainerWidth + 'px' })
 
     setTimeout(() => {
@@ -198,7 +243,7 @@ export default {
     sidebarWidth: {
       handler: function () {
         Cookies.set('sidebarWidth', this.sidebarWidth, { expires: 365 })
-      },
+      }
     },
     forceMinimized: {
       handler: function () {
@@ -259,7 +304,6 @@ $side-default-width: 290px;
           }
         }
       }
-
 
       .btn-container {
         position: absolute;

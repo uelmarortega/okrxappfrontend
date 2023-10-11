@@ -1,6 +1,6 @@
 <template>
   <label class="relative inline-flex items-center cursor-pointer">
-    <input type="checkbox" :checked="checked" class="sr-only peer" :disabled="disabled" />
+    <input type="checkbox" :checked="checked" value="" class="sr-only peer" :disabled="disabled" />
     <div
       class="w-8 h-4 bg-gray-200 rounded-full peer peer-focus:ring-4 peer-focus:ring-blue-300"
     ></div>

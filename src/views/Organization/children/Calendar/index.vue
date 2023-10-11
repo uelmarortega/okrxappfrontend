@@ -18,11 +18,11 @@
           <ActivityFilters />
         </div>
       </div>
+
       <div class="grow relative">
-        <div class="grow">
-          <DateNavigation :view="view" />
-          <CalendarDay v-if="view == 'day'" />
-        </div>
+        <CalendarDay v-if="view == 'day'" :view="view" />
+        <CalendarWeek v-if="view == 'week'" :view="view" />
+        <CalendarMonth v-if="view == 'month'" :view="view" />
       </div>
     </div>
   </div>
@@ -39,6 +39,8 @@ import Filters from './children/Filters/index.vue'
 import CalendarPreview from './children/CalendarPreview.vue'
 import ActivityFilters from './children/ActivityFilters.vue'
 import CalendarDay from './children/CalendarDay/index.vue'
+import CalendarWeek from './children/CalendarWeek/index.vue'
+import CalendarMonth from './children/CalendarMonth/index.vue'
 
 import DateNavigation from './children/DateNavigation.vue'
 

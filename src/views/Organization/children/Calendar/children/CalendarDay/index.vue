@@ -1,5 +1,11 @@
 <template>
   <div class="calendar flex flex-col">
+    <div class="flex bg-white border-b items-center">
+      <div class="grow text-center py-2">
+        <DateNavigation :view="view" />
+      </div>
+    </div>
+
     <div class="grow flex flex-col">
       <div class="flex bg-white border-b">
         <div class="border-r w-[150px]"></div>
@@ -31,6 +37,14 @@ import { fromDateFnsStore } from '@/stores/schedule/fromDateFns'
 
 // relative components
 import Row from './components/Row/index.vue'
+import DateNavigation from '../DateNavigation.vue'
+
+const props = defineProps({
+  view: {
+    type: String,
+    required: true
+  }
+})
 
 const rowHeight = ref(100)
 
@@ -54,3 +68,13 @@ const times = computed(() => {
   return meeting_times
 })
 </script>
+
+<style lang="scss" scoped>
+.calendar {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  height: 100%;
+  width: 100%;
+}
+</style>
