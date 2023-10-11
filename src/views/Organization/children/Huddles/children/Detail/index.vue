@@ -1,6 +1,6 @@
 <template>
-  <div v-if="isLoaded">
-    <router-view :huddle="huddle"/>
+  <div>
+    <router-view v-if="isLoaded" :huddle="huddle"/>
   </div>
 </template>
 <script setup lang="ts">
