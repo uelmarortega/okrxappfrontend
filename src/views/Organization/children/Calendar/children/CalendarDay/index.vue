@@ -13,7 +13,7 @@
       </div>
 
       <div class="grow relative">
-        <PerfectScrollbar id="calendar-scrollbar" class="absolute h-full w-100">
+        <PerfectScrollbar id="calendar-scrollbar" class="!absolute h-full w-full">
           <div class="flex items-stretch">
             <div class="bg-white border-r" style="width: 150px"></div>
             <div class="grow relative" ref="calendar-items-container">

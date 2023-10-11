@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="flex flex-col">
     <div class="px-3 mt-[0.7rem] mb-[0.7rem] flex items-center whitespace-nowrap">
       <div class="mr-auto flex items-center">
         <h6 class="text-gray-700 font-semibold mb-0 mr-2">Calendar</h6>
