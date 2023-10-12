@@ -49,6 +49,7 @@ import type { VideoRoom } from '@/types/VideoRoom/VideoRoom'
 
 // store
 import { videoRoomUserStore } from '@/stores/video_room/video_room_user';
+import { authStore } from '@/stores/auth';
 
 // relative components
 import Controls from './components/Controls/index.vue'
@@ -57,7 +58,6 @@ import ConfirmationDialog from './components/ConfirmationDialog/index.vue'
 import ConnectionDialog from './components/ConnectionDialog.vue'
 import Encouragements from './components/Encouragements/index.vue'
 import type { VideoRoomUser } from '@/types/VideoRoom/VideoRoomUser';
-import { authStore } from '@/stores/auth';
 
 const props = defineProps({
   videoRoom: {

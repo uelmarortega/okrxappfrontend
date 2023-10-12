@@ -29,4 +29,7 @@ const props = defineProps({
     default: 32,
   },
 })
+
+// computed
+// const isOnline
 </script>
