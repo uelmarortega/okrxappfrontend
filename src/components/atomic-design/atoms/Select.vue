@@ -8,9 +8,8 @@
     >
     <select
       id="selects"
-      class="bg-gray-50 border border-gray-300 text-gray-900 text-base focus:ring-blue-500 focus:border-blue-500 block w-full"
+      class="select-icon border border-gray-300 text-gray-900 text-base focus:ring-blue-500 focus:border-blue-500 block w-full"
       :class="padding + rounded"
-      v-model="selected"
       @change="handleUpdate"
     >
       <option
@@ -18,6 +17,7 @@
         :key="index"
         :class="[{ 'bg-white text-primary': modelValue === option.value }]"
         :value="option.value"
+        :selected="option.value === modelValue"
       >
         <slot name="selects" v-bind="option">{{ option.label }}</slot>
       </option>
@@ -26,11 +26,11 @@
 </template>
 
 <script setup>
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 
 const props = defineProps({
   modelValue: {
-    type: String,
+    type: [String, Number],
     default: ''
   },
   options: {
@@ -47,12 +47,11 @@ const props = defineProps({
 
 const emits = defineEmits(['update:modelValue'])
 
-const selected = ref(null)
 const padding = computed(() => {
   if (props.size === 'sm') {
     return 'py-1'
   } else if (props.size === 'md') {
-    return 'py-2.5'
+    return 'py-[0.375rem]'
   } else if (props.size === 'lg') {
     return 'py-4'
   }
@@ -66,7 +65,15 @@ const rounded = computed(() => {
   }
 })
 
-function handleUpdate() {
-  emits('update:modelValue', selected.value)
+function handleUpdate(event) {
+  emits('update:modelValue', event.target.value)
 }
 </script>
+
+<style scoped>
+.select-icon {
+  background: #fff
+    url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='5'%3E%3Cpath fill='%232F385B' d='M2 0L0 2h4zm0 5L0 3h4z'/%3E%3C/svg%3E")
+    no-repeat right 0.75rem center/8px 10px;
+}
+</style>

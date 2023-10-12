@@ -1,24 +1,32 @@
 <template>
   <div class="flex items-center">
     <input
-      id="default-radio"
       type="radio"
-      value=""
-      name="default-radio"
-      class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 focus:ring-blue-500"
+      :value="value"
+      :name="name"
+      class="w-4 h-4 text-blue-600 bg-white border-gray-500 focus:ring-blue-200 focus:ring-[3px] focus:ring-offset-0"
       :checked="checked"
       :disabled="disabled"
+      @change="$emit('update:modelValue', $event.target.value)"
     />
-
-    <label for="default-radio" class="ml-2 text-base text-gray-900 dark:text-gray-300"
-      ><slot
-    /></label>
+    <label :for="name" class="ml-2 text-[.875rem] font-normal leading-normal text-gray-700">
+      <slot />
+    </label>
   </div>
 </template>
 
 <script setup>
 const pros = defineProps({
+  modelValue: [String, Number, Boolean],
   checked: Boolean,
-  disabled: Boolean
+  disabled: Boolean,
+  name: {
+    type: String,
+    default: 'radio-component'
+  },
+  value: {
+    type: [String, Number, Boolean],
+    required: true
+  }
 })
 </script>

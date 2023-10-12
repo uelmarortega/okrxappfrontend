@@ -36,7 +36,7 @@ import { useRoute, useRouter } from 'vue-router'
 const props = defineProps({
   breadCrumbs: {
     type: Object,
-    required: true
+    // required: true
   }
 })
 
