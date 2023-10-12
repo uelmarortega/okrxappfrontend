@@ -47,7 +47,7 @@ import { Spinner, Toast } from 'flowbite-vue';
 import type { Profile } from '@/types/Profile/Profile';
 
 //components
-import FormInput from '../components/FormInput.vue'
+import FormInput from '../../../components/FormInput.vue'
 
 //store
 import { authStore } from '@/stores/auth';

@@ -19,12 +19,8 @@
   </div>
 </template>
 <script setup>
-// dependencies
-import {computed} from 'vue'
-
 // atoms
 import Input from '@/components/atomic-design/atoms/Input.vue'
-
 const props = defineProps({
   form: {
     type: Object,
@@ -65,7 +61,6 @@ const props = defineProps({
     default: false
   }
 })
-
 </script>
 <style scoped>
 .custom-style{
@@ -86,7 +81,6 @@ input::placeholder {
   font: 13px sans-serif;
   color: black;
 }
-
 .no-padding{
   padding: 2px
 }

@@ -1,0 +1,73 @@
+<template>
+      <div class="w-[50%] position-relative">
+          <p class="mb-1 text-gray-600">
+            Mobile Number
+            <span class="text-sm text-gray-400">(press enter to update)</span>  </p>
+            <div class="flex flex-row" >
+              <div class="flex items-center relative" v-if="form.busy">
+                <spinner class="absolute left-[-21px]"/>
+              </div>
+              <VueTelInput
+              :preferredCountries="['US', 'AU', 'ID', 'PH']"
+              v-model="form.mobile_number"
+              mode="international"
+              class="vue-tel-input" 
+              autoFormat
+              validCharactersOnly
+              style="box-shadow: none;outline: none;"
+              @enter="updateProfile"/>
+            </div>
+
+        </div>
+</template>
+<script setup lang="ts">
+//npm
+import { type PropType, ref, onMounted } from 'vue';
+import { Spinner } from 'flowbite-vue';
+import {VueTelInput } from 'vue-tel-input';
+import 'vue-tel-input/vue-tel-input.css';
+
+//type
+import type { Profile } from '@/types/Profile/Profile'
+
+//store
+import { profileStore } from '@/stores/profile';
+
+
+const props = defineProps({
+  profile:{
+    type: Object as PropType<Profile>,
+  }
+})
+
+const form = ref<Form>(new Form({
+  mobile_number: ''
+}))
+
+const initialValue = () => {
+  if(props.profile?.mobile_number === null){
+    form.value.mobile_number == ''
+  }else{
+    form.value.fill(props.profile)
+  }
+}
+
+function updateProfile() {
+   profileStore().update(props.profile.profile_id,props.profile.user_id, form.value)
+}
+
+onMounted(async () => {
+  initialValue()
+})
+
+
+</script>
+<style lang="scss" scoped>
+.vue-tel-input{
+  width: 280px;
+  height: 30px;
+  border: none;
+  
+}
+
+</style>

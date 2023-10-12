@@ -1,5 +1,5 @@
 <template>
-  <Avatar v-if="user.picture_url" :value="user.picture_url"/>
+  <Avatar v-if="user && user.picture_url" :value="user.picture_url"/>
   <div
     v-else
     class="flex items-center justify-center rounded-full bg-slate-50 border text-slate-950"
@@ -9,7 +9,7 @@
       fontSize: `${props.size / 2.5}px`,
     }"
   >
-    <span class="font-semibold uppercase">{{ user.profile?.initials }}</span>
+    <span v-if="user && user.profile" class="font-semibold uppercase">{{ user.profile?.initials }}</span>
   </div>
 </template>
 

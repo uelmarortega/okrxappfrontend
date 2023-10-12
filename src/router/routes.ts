@@ -226,7 +226,7 @@ export default [
         name: 'members',
         meta: { label: 'Team Members' },
         component: () => import('@/views/Organization/children/TeamMembers/index.vue'),
-        redirect: { name: 'team-members.list' },
+        redirect: { name: 'members.list' },
         children: [
           {
             path: 'list',
@@ -236,25 +236,30 @@ export default [
 
           {
             path: ':member_id',
-            name: 'team-member',
+            name: 'member',
             component: () => import('@/views/Organization/children/TeamMembers/children/Detail/index.vue'),
-            //redirect: { name: 'member.profile' },
+            redirect: { name: 'member.profile' },
             children: [
               {
                 path: 'profile',
-                name: 'team-member.profile',
+                name: 'member.profile',
                 component: () => import('@/views/Organization/children/TeamMembers/children/Detail/children/Profile/index.vue'),
               },
-
+             
               {
                 path: 'preferences',
-                name: 'team-member.preferences',
+                name: 'member.preferences',
                 component: () => import('@/views/Organization/children/TeamMembers/children/Detail/children/Preferences/index.vue'),
+              },
+              {
+                path: 'preferences',
+                name: 'member.employment',
+                component: () => import('@/views/Organization/children/TeamMembers/children/Detail/children/Employment/index.vue'),
               },
             ],
           },
         ]
-      },
+        },
       {
         path: 'reporting',
         name: 'reporting',

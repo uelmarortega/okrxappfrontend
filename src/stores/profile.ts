@@ -1,19 +1,19 @@
 import useCrud from '@/composables/pinia/useCrud'
-import { defineStore } from 'pinia'
+import { defineStore} from 'pinia'
+
 
 export const profileStore = defineStore('profile', () => {
-  
-  
+
   const crud = useCrud({
     resource: {
-      identifier: 'user_id',
-      path: 'users'
+      identifier: 'profile_id',
+      path: 'profiles'
     },
     allowComplexProps: true,
     seedRelatedModels: () => {
     }
   })
-  
+
   const changePassword  = (
     id: number,
     form: { patch: (arg0: string, arg1: { signal: any }) => Promise<{ data: { data: any } }> },
@@ -34,7 +34,6 @@ export const profileStore = defineStore('profile', () => {
     })
   }
 
-  
   
 
   return {

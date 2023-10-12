@@ -35,19 +35,17 @@
 import {ref, onMounted} from "vue";
 
 //components
-import FormInput from '../Preferences/components/FormInput'
+import FormInput from '../../components/FormInput'
 import PasswordChange from './children/PasswordChange';
 import DeactivateAccount from './children/DeactivateAccount';
 
 
 const props = defineProps({
-    current_member:{
+  current_member:{
         type: Object,
         default:null
     }
 })
-console.log(props.current_member)
-
 
 const form = ref<Form>(new Form({
   email: ''
