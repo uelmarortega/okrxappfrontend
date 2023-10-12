@@ -1,6 +1,6 @@
 <template>
   <div class="flex items-center gap-x-4">
-    <TimeSlot class="w-36px" :selected="startTime" @change="$emit('update:startTime', $event.target.value)" />
+    <TimeSlot class="w-36" :selected="startTime" @change="$emit('update:startTime', $event.target.value)" />
     <Fa :icon="['fal', 'arrow-right']" />
     <TimeSlot class="w-36" :selected="endTime" @change="$emit('update:endTime', $event.target.value)" />
     <p class="text-base text-gray-600 font-normal" v-if="showDuration && !isInvalidTimeRange">({{ duration }})</p>
@@ -13,7 +13,7 @@
 
 <script setup>
 import TimeSlot from '@/components/atomic-design/atoms/TimeSlot.vue'
-import { format, formatDistanceStrict, parseISO, toDate } from 'date-fns';
+import { format, formatDistanceStrict, parseISO } from 'date-fns';
 import { computed } from 'vue'
 
 const props = defineProps({

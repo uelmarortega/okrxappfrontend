@@ -80,6 +80,7 @@ import {
   faInfoCircle,
   faUserPlus,
   faEye,
+  faClock,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -253,6 +254,7 @@ library.add(
   faInfoCircle,
   faUserPlus,
   faEye,
+  faClock,
 )
 
 export default {

@@ -8,10 +8,11 @@
 // npm dependencies
 import { ref } from 'vue'
 import Form from '@/lib/Form'
+import { authStore } from '@/stores/auth'
+import { start_time, end_time } from '@/composables/utils/useDefaultScheduleTime'
 
 // common components
 import Create from '@/components/atomic-design/molecules/Create/index.vue'
-import { start_time, end_time } from '@/composables/utils/useDefaultScheduleTime'
 
 const menuItems = ref<{ name: String; link: String }[]>([])
 menuItems.value = [
@@ -56,7 +57,14 @@ const form: any = ref(
     weekends: true,
     weekdays: false,
     specific_days: false,
-    members: [],
+    members: [
+      {
+        user_id: authStore().user.user_id,
+        member_report_duration: null,
+        role: 'leader',
+        sort: 1
+      }
+    ],
     time: '07:30',
     default_duration_per_member: 2,
     remind: true,
