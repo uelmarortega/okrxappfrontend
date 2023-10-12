@@ -6,15 +6,12 @@
         <label for="date_time" class="text-[.875rem] leading-normal text-gray-600 font-normal">
           Date and Time
         </label>
-        <div class="flex items-center w-4/5 space-x-2">
-          <div class="flex-grow">
+        <div class="flex items-start w-4/5 space-x-2">
+          <div class="">
             <FormInput :form="form" />
           </div>
-          <div class="flex items-center space-x-4">
+          <div class="">
             <TimeSelect v-model:start-time="form.start_time" v-model:end-time="form.end_time" />
-            <div>
-              <p class="text-base text-gray-600 font-normal">(30 Minutes)</p>
-            </div>
           </div>
         </div>
       </div>

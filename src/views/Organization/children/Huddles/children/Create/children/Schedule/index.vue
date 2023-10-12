@@ -21,7 +21,7 @@
         <label for="frequency" class="text-[.875rem] leading-normal text-gray-600 font-normal"
           >Time Slot</label
         >
-        <div class="w-2/5">
+        <div class="w-7/12">
           <TimeSelect v-model:start-time="form.start_time" v-model:end-time="form.end_time" />
         </div>
         <YesNoToggleVue v-model="form.start_automatically" />

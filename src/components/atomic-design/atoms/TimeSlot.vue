@@ -2,11 +2,10 @@
   <select
     id="times"
     name="select"
-    class="h-[calc(1.5em+0.75rem+2px)] py-[0.375rem] pl-[0.75rem] pr-[1.75rem] font-normal leading-normal bg-white border border-gray-500 hover:border hover:border-gray-300 text-gray-900 text-sm rounded-[0.35rem] focus:ring-2 focus:ring-blue-300 block w-full select-icon"
+    class="h-[calc(1.5em+0.75rem+2px)] py-[0.375rem] pl-[0.75rem] !pr-[1.74rem] font-normal leading-normal bg-white border border-gray-500 hover:border hover:border-gray-300 text-gray-900 text-base rounded-[0.35rem] focus:ring-2 focus:ring-blue-300 select-icon"
   >
     <option
       v-for="(time, index) in meetingTimes"
-      class="text-base text-gray-900"
       :key="index"
       :value="time.value"
       :selected="time.value == selected"

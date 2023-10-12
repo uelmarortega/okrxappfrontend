@@ -15,7 +15,7 @@
         </label>
         <FormInput :form="form" />
       </div>
-      <div class="flex items-center space-x-6">
+      <div class="flex items-start space-x-6">
         <div class="space-y-1 w-[35%]">
           <label for="review_date" class="text-[.875rem] text-gray-600 font-normal leading-normal">
             Review Date
