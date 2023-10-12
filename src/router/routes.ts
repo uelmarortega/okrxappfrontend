@@ -95,10 +95,10 @@ export default [
                 path: 'purpose', name: 'huddles.create.purpose',
                 component: () => import('@/views/Organization/children/Huddles/children/Create/children/Purpose/index.vue'),
               },
-              // {
-              //   path: 'misc', name: 'huddles.create.misc',
-              //   component: () => import('@/views/Organization/children/Huddles/children/Create/children/Misc/index.vue'),
-              // }
+              {
+                path: 'misc', name: 'huddles.create.misc',
+                component: () => import('@/views/Organization/children/Huddles/children/Create/children/Misc/index.vue'),
+              }
             ],
           },
         ]
