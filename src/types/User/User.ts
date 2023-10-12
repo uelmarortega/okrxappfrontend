@@ -1,4 +1,4 @@
-import type { Profile } from "./Profile"
+import type { Profile } from "../Profile/Profile"
 
 type User = {
   user_id: number,
