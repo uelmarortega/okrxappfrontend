@@ -3,7 +3,7 @@
     <h6 class="mb-4 font-normal text-gray-900">General Details</h6>
     <div class="space-y-4">
       <div class="space-y-2">
-        <label for="custom_room_name" class="text-sm text-gray-800 font-normal">
+        <label for="custom_room_name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
           Custom Room Name
         </label>
         <FormInput :form="form" field="action" />
@@ -14,31 +14,31 @@
         </div>
       </div>
       <div class="space-y-2">
-        <label for="description" class="text-sm text-gray-800 font-normal">
+        <label for="description" class="text-[.875rem] leading-normal text-gray-600 font-normal">
           Description
         </label>
         <Textarea />
       </div>
       <div class="space-y-2">
-        <label for="Client" class="text-sm text-gray-800 font-normal">Client</label>
+        <label for="Client" class="text-[.875rem] leading-normal text-gray-600 font-normal">Client</label>
         <FormInput :form="form" field="action" />
         <div class="text-gray-500 text-xs">
           This 1-on-1 will appear on the client instance you select
         </div>
       </div>
       <div class="space-y-2">
-        <label for="participants" class="text-sm text-gray-800 font-normal">
+        <label for="participants" class="text-[.875rem] leading-normal text-gray-600 font-normal">
           Participants
         </label>
         <div class="flex space-x-4">
           <div class="space-y-2 w-full">
-            <label for="leader" class="text-sm text-gray-800 font-normal">
+            <label for="leader" class="text-[.875rem] leading-normal text-gray-600 font-normal">
               Leader
             </label>
             <FormInput :form="form" field="action" />
           </div>
           <div class="space-y-2 w-full">
-            <label for="member" class="text-sm text-gray-800 font-normal">
+            <label for="member" class="text-[.875rem] leading-normal text-gray-600 font-normal">
               Member
             </label>
             <FormInput :form="form" field="action" />

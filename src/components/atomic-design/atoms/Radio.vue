@@ -2,16 +2,14 @@
   <div class="flex items-center">
     <input
       type="radio"
-      value=""
+      :value="value"
       :name="name"
       class="w-4 h-4 text-blue-600 bg-white border-gray-500 focus:ring-blue-200 focus:ring-[3px] focus:ring-offset-0"
       :checked="checked"
       :disabled="disabled"
+      @change="$emit('update:modelValue', $event.target.value)"
     />
-    <label
-      :for="name"
-      class="ml-2 text-[.875rem] font-normal leading-normal text-gray-700"
-    >
+    <label :for="name" class="ml-2 text-[.875rem] font-normal leading-normal text-gray-700">
       <slot />
     </label>
   </div>
@@ -19,11 +17,16 @@
 
 <script setup>
 const pros = defineProps({
+  modelValue: [String, Number, Boolean],
   checked: Boolean,
   disabled: Boolean,
   name: {
     type: String,
     default: 'radio-component'
+  },
+  value: {
+    type: [String, Number, Boolean],
+    required: true
   }
 })
 </script>

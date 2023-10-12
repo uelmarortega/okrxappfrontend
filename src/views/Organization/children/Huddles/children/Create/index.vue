@@ -46,7 +46,6 @@ const form: any = ref(
     department_id: null,
     coach_id: null,
     client_id: null,
-    start_date: null,
     data_sharing: null,
     functional_team: null,
     team_name: null,
@@ -58,17 +57,6 @@ const form: any = ref(
     weekdays: false,
     specific_days: false,
     members: [],
-    days: {
-      days: [
-        { alias: 'M', name: 'Monday', day_of_week: 'day-2' },
-        { alias: 'T', name: 'Tuesday', day_of_week: 'day-3' },
-        { alias: 'W', name: 'Wednesday', day_of_week: 'day-4' },
-        { alias: 'Th', name: 'Thursday', day_of_week: 'day-5' },
-        { alias: 'F', name: 'Friday', day_of_week: 'day-6' },
-        { alias: 'Sa', name: 'Saturday', day_of_week: 'day-7' },
-        { alias: 'Su', name: 'Sunday', day_of_week: 'day-1' }
-      ]
-    },
     time: '07:30',
     default_duration_per_member: 2,
     remind: true,
@@ -82,13 +70,22 @@ const form: any = ref(
     presenters_rotation_enabled: false,
 
     // schedule fields
+    start_date: null,
     start_time: start_time,
     end_time: end_time,
-    frequency: null,
-    frequency_number: 1,
-    frequency_days: null,
-    frequency_on: null,
+
     is_recurring: true,
+    frequency: 'week',
+    frequency_number: 1,
+    frequency_on: null,
+    frequency_days: [
+      { alias: 'M', name: 'Monday', day_of_week: 'day-2' },
+      { alias: 'T', name: 'Tuesday', day_of_week: 'day-3' },
+      { alias: 'W', name: 'Wednesday', day_of_week: 'day-4' },
+      { alias: 'Th', name: 'Thursday', day_of_week: 'day-5' },
+      { alias: 'F', name: 'Friday', day_of_week: 'day-6' },
+    ],
+
     eager_loads: ['schedule.authScheduleUser']
   })
 )
