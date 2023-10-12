@@ -67,59 +67,16 @@
 </template>
 
 <script setup>
-import Select from '@/components/atomic-design/atoms/Select.vue'
 import YesNoToggleVue from '@/components/atomic-design/atoms/YesNoToggle.vue'
-import DaysInput from '@/components/atomic-design/molecules/DaysInput.vue'
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import InputMinute from '@/components/atomic-design/molecules/InputMinute.vue'
-import RadioGroup from '@/components/atomic-design/molecules/RadioGroup.vue'
 import TimeSelect from '@/components/atomic-design/molecules/TimeSelect.vue'
 import Frequency from '@/components/atomic-design/molecules/Frequency.vue'
-import { format } from 'date-fns'
-import { computed } from 'vue'
 
 const props = defineProps({
   form: {
     type: Object,
     required: true
   }
-})
-
-const startDate = computed(() => {
-  return props.form.start_date ? new Date(props.form.start_date) : new Date()
-})
-
-const recuringOptions = [
-  { text: 'Does not repeat', value: false },
-  { text: 'Repeat', value: true }
-]
-
-const frequencyMonthOptions = computed(() => {
-  let dayString = format(startDate.value, 'd')
-  let monthString = format(startDate.value, 'io eeee')
-  if (props.form.frequency === 'year') {
-    dayString = dayString.concat(' of ', format(startDate.value, 'MMMM'))
-    monthString = monthString.concat(' of ', format(startDate.value, 'MMMM'))
-  }
-
-  return [
-    { text: `On day ${dayString}`, value: 'day-of-month' },
-    { text: `On the ${monthString}`, value: 'day-of-week' }
-  ]
-})
-
-const frequency = [
-  { label: 'Day', value: 'day' },
-  { label: 'Week', value: 'week' },
-  { label: 'Month', value: 'month' },
-  { label: 'Year', value: 'year' }
-]
-
-const frequencyNumbers = computed(() => {
-  var numbers = []
-  for (var i = 1; i <= 100; i++) {
-    numbers.push({ label: i, value: i })
-  }
-  return numbers
 })
 </script>
