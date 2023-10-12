@@ -55,8 +55,8 @@ const sortFilter = [
   { label: 'Sort By Field', value: null },
   { label: 'Status', value: 'status' },
   { label: 'Date', value: 'date' },
-  { label: 'Team Member', value: 'team_member' },
-  { label: 'Type', value: 'type' },
+  { label: 'Team Member', value: 'member' },
+  { label: 'Type', value: 'review_type' },
   { label: 'Leader/Facilitator', value: 'facilitator' },
   { label: 'Client', value: 'client' }
 ]
@@ -66,10 +66,10 @@ const emit = defineEmits(['filterQuery'])
 const filterQuery: any = computed(() => {
   return {
     search: search,
-    role: selectedRoleFilter,
-    order_direction: selectedOrderFilter,
+    user_role: selectedRoleFilter,
+    order_by: selectedOrderFilter,
     client_id: clientId,
-    order: order
+    order_direction: order
   }
 })
 
