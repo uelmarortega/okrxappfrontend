@@ -20,7 +20,6 @@
           <div class="flex items-stretch">
             <div class="grow relative" ref="calendar-items-container">
               <Row
-                :filter="filter"
                 :row-height="rowHeight"
                 :week="week"
                 v-for="week in weeks"
@@ -51,7 +50,7 @@ import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 import { onUnmounted, ref, watch, computed } from 'vue'
 
 // store
-import { fromDateFnsStore } from '@/stores/schedule/fromDateFns'
+import { dateStore } from '@/stores/schedule/fromDateFns'
 
 // relative components
 import Row from './components/Row/index.vue'
@@ -67,12 +66,12 @@ const props = defineProps({
 const rowHeight = ref(100)
 
 const currentDay = computed(() => {
-  return format(fromDateFnsStore().currentDate, 'iiii')
+  return format(dateStore().currentDate, 'iiii')
 })
 
 const times = computed(() => {
-  let start_of_day = startOfDay(fromDateFnsStore().currentDate)
-  let end_of_day = endOfDay(fromDateFnsStore().currentDate)
+  let start_of_day = startOfDay(dateStore().currentDate)
+  let end_of_day = endOfDay(dateStore().currentDate)
   let meeting_times = []
   while (start_of_day.getTime() <= end_of_day.getTime()) {
     meeting_times.push({
@@ -90,10 +89,8 @@ const weekDays = computed(() => {
   var days = []
   var i = 0
 
-  while (
-    addDays(fromDateFnsStore().startOfWeek, i).getTime() <= fromDateFnsStore().endOfWeek.getTime()
-  ) {
-    var date = addDays(fromDateFnsStore().startOfWeek, i)
+  while (addDays(dateStore().startOfWeek, i).getTime() <= dateStore().endOfWeek.getTime()) {
+    var date = addDays(dateStore().startOfWeek, i)
     days.push({
       date: date,
       name: format(date, 'iiii'),
@@ -106,7 +103,7 @@ const weekDays = computed(() => {
 })
 
 const weeks = computed(() => {
-  var start_of_week = startOfWeek(fromDateFnsStore().currentMonth, { weekStartsOn: 0 })
+  var start_of_week = startOfWeek(dateStore().currentMonth, { weekStartsOn: 0 })
   var add = true
   var weeks = []
 
@@ -119,7 +116,7 @@ const weeks = computed(() => {
 
     start_of_week = addWeeks(start_of_week, 1)
 
-    if (!isSameMonth(start_of_week, fromDateFnsStore().currentMonth)) {
+    if (!isSameMonth(start_of_week, dateStore().currentMonth)) {
       add = false
     }
   }
@@ -158,3 +155,4 @@ const weeks = computed(() => {
   }
 }
 </style>
+@/stores/schedule/dateStore

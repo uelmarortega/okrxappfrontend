@@ -6,11 +6,14 @@
       </div>
     </div>
     <div class="middle-mark"></div>
-    <!-- <Day :time="time" /> -->
+    <Day :time="time" />
   </div>
 </template>
 
 <script setup lang="ts">
+// relative components
+import Day from './components/Day.vue'
+
 const props = defineProps({
   time: {
     type: Object,

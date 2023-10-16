@@ -37,7 +37,7 @@ import Tooltip from '@/components/atomic-design/atoms/Tooltip.vue'
 import CalendarPreview from './CalendarPreview.vue'
 
 // store
-import { fromDateFnsStore } from '@/stores/schedule/fromDateFns'
+import { dateStore } from '@/stores/schedule/date'
 
 const props = defineProps({
   view: {
@@ -48,15 +48,16 @@ const props = defineProps({
 
 const dateFormatSelected = computed(() => {
   if (props.view == 'day') {
-    return format(fromDateFnsStore().currentDate, 'dd MMMM yyyy')
+    return format(dateStore().currentDate, 'dd MMMM yyyy')
   } else if (props.view == 'week') {
     return (
-      format(fromDateFnsStore().startOfWeek, 'dd MMMM') +
+      format(dateStore().startOfWeek, 'dd MMMM') +
       ' - ' +
-      format(fromDateFnsStore().endOfWeek, 'dd MMMM yyyy')
+      format(dateStore().endOfWeek, 'dd MMMM yyyy')
     )
   } else if (props.view == 'month') {
-    return format(fromDateFnsStore().currentMonth, 'MMMM yyyy')
+    return format(dateStore().currentMonth, 'MMMM yyyy')
   }
 })
 </script>
+@/stores/schedule/dateStore

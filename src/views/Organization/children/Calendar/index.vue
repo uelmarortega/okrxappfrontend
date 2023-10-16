@@ -21,8 +21,8 @@
 
       <div class="grow relative">
         <CalendarDay v-if="view == 'day'" :view="view" />
-        <CalendarWeek v-if="view == 'week'" :view="view" />
-        <CalendarMonth v-if="view == 'month'" :view="view" />
+        <CalendarWeek v-else-if="view == 'week'" :view="view" />
+        <CalendarMonth v-else-if="view == 'month'" :view="view" />
       </div>
     </div>
   </div>
@@ -35,14 +35,14 @@ import { Button } from 'flowbite-vue'
 import { useRoute, useRouter } from 'vue-router'
 
 // relative components
-import Filters from './children/Filters/index.vue'
-import CalendarPreview from './children/CalendarPreview.vue'
-import ActivityFilters from './children/ActivityFilters.vue'
-import CalendarDay from './children/CalendarDay/index.vue'
-import CalendarWeek from './children/CalendarWeek/index.vue'
-import CalendarMonth from './children/CalendarMonth/index.vue'
+import Filters from './components/Filters/index.vue'
+import CalendarPreview from './components/CalendarPreview.vue'
+import ActivityFilters from './components/ActivityFilters.vue'
+import CalendarDay from './components/CalendarDay/index.vue'
+import CalendarWeek from './components/CalendarWeek/index.vue'
+import CalendarMonth from './components/CalendarMonth/index.vue'
 
-import DateNavigation from './children/DateNavigation.vue'
+import DateNavigation from './components/DateNavigation.vue'
 
 const route = useRoute()
 const router = useRouter()

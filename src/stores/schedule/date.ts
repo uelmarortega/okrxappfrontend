@@ -1,8 +1,8 @@
 import { defineStore } from "pinia";
 import { startOfDay, startOfWeek, endOfWeek, startOfMonth } from "date-fns";
 
-export const fromDateFnsStore = defineStore({
-  id: 'fromDateFns',
+export const dateStore = defineStore({
+  id: 'dateStore',
   state: () => ({
     currentDate: startOfDay(new Date),
     startOfWeek: startOfWeek(new Date, { weekStartsOn: 0}),
