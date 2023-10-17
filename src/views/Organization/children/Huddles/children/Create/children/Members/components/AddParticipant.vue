@@ -1,0 +1,188 @@
+<template>
+  <div class="relative">
+    <div class="flex items-start mt-2 shadow-sm">
+      <div
+        class="flex items-center justify-between p-2 gap-x-2 border border-gray-200 rounded-md w-full"
+      >
+        <div class="flex items-center gap-x-2">
+          <div
+            class="w-[42px] h-[42px] flex items-center justify-center rounded-full bg-slate-50 border text-slate-950"
+          >
+            <Fa :icon="['fal', 'user-plus']" class="w-5 h-5 text-gray-800 font-semibold" />
+          </div>
+          <p
+            class="text-blue-500 text-base hover:underline hover:cursor-pointer"
+            @click="handleClick"
+            v-if="!isClicked"
+          >
+            {{ label }}
+          </p>
+        </div>
+        <div v-if="isClicked" class="relative grow">
+          <input
+            ref="user_input"
+            type="text"
+            v-model="search"
+            @focus="getUsers"
+            @keydown.enter="enter"
+            class="w-full text-base p-1 border-x-0 border-t-0 border-b border-gray-300 focus:border-x-0 focus:border-t-0 focus:border-b focus:border-gray-300 focus:ring-0"
+          />
+          <Spinner class="absolute right-0 top-2" v-if="isLoading" />
+        </div>
+        <div class="flex items-center pl-2" v-if="hasDuration">
+          <div class="border border-gray-400 rounded-l-md w-8 text-center p-1">
+            <Fa :icon="['fal', 'clock']" class="text-gray-500" />
+          </div>
+          <div>
+            <input
+              type="number"
+              v-model="duration"
+              class="w-14 text-sm text-black px-1 py-[1.2px] border-gray-400 border-l-0 rounded-r-sm transition duration-150 ease-in-out focus:border-0 focus:ring-2 focus:ring-blue-200 focus:outline-none focus:appearance-none leading-[26px] [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+              @keydown.enter.prevent
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      ref="results"
+      class="max-h-96 left-0 right-0 z-50 absolute top-[calc(100% - 10px)] bg-white border border-t-0 border-gray-200 rounded-b-md overflow-auto"
+      @keyup.esc="() => (showResults = !showResults)"
+      v-if="showResults"
+    >
+      <div class="flex flex-col w-full" v-for="user in filteredUsers" :key="user.user_id">
+        <div
+          class="flex w-full items-center hover:bg-gray-300 hover:cursor-pointer"
+          @click="selectUser(user)"
+        >
+          <div class="p-2 flex gap-x-2">
+            <UserAvatar
+              id="add-members"
+              class="text-base font-semibold !text-gray-500"
+              :size="42"
+              :user="user"
+            />
+            <div>
+              <p class="text-gray-700 font-semibold leading-normal">{{ user.profile.full_name }}</p>
+              <p class="text-sm text-gray-500">{{ user.profile.role }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup>
+import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
+import { Spinner } from 'flowbite-vue'
+
+import { computed, nextTick, onMounted, ref } from 'vue'
+import { userStore } from '@/stores/user'
+import { useOnClickOutside } from '@/composables/utils/useOnClickOutside'
+
+const props = defineProps({
+  label: {
+    type: String,
+    required: true
+  },
+  selectedUsers: {
+    type: Array
+  },
+  hasDuration: {
+    type: Boolean,
+    default: true
+  }
+})
+
+const emit = defineEmits(['userSelect'])
+
+const isClicked = ref(false)
+const showResults = ref(false)
+const duration = ref(2)
+const search = ref(null)
+const users = ref(null)
+const results = ref(null)
+const user_input = ref(null)
+const isLoading = ref(false)
+
+onMounted(() => {
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      reset()
+    }
+  })
+})
+
+useOnClickOutside(results, handleClickOutside)
+
+const filteredUsers = computed(() => {
+  if (props.selectedUsers.length) {
+    return users.value.filter((i) => !props.selectedUsers.includes(i.user_id))
+  }
+
+  return users.value
+})
+
+async function handleClick() {
+  isClicked.value = true
+  await nextTick()
+  user_input.value.focus()
+}
+
+async function handleClickOutside(event) {
+  await nextTick()
+  if (event.target.tagName === 'INPUT' || document.activeElement === user_input.value) {
+    return
+  }
+
+  showResults.value = false
+}
+
+function fetchUsers() {
+  isLoading.value = true
+
+  userStore()
+    .get({
+      params: {
+        eager_loads: ['profile'],
+        search: search.value
+      }
+    })
+    .then((data) => {
+      users.value = data.data
+    })
+    .finally(() => {
+      isLoading.value = false
+    })
+}
+
+function getUsers() {
+  showResults.value = true
+
+  if (!users.value) {
+    fetchUsers()
+  }
+}
+
+function enter(event) {
+  event.preventDefault()
+  event.stopPropagation()
+
+  fetchUsers()
+  search.value = ''
+}
+
+function selectUser(user) {
+  emit('userSelect', {
+    user: user,
+    duration: duration.value
+  })
+  reset()
+}
+
+function reset() {
+  isClicked.value = false
+  showResults.value = false
+}
+</script>

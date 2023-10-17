@@ -1,0 +1,71 @@
+<template>
+  <div class="space-y-2">
+    <div
+      class="flex justify-between p-2 border border-gray-200 rounded-md"
+      v-for="participant in participants"
+      :key="participant.user.user_id"
+      @mouseover="hoveredDiv = participant.user.user_id"
+      @mouseleave="hoveredDiv = null"
+    >
+      <div class="flex items-start gap-x-2">
+        <UserAvatar
+          id="huddle-members"
+          class="text-base font-semibold !text-gray-500"
+          :size="42"
+          :user="participant.user"
+        />
+        <div>
+          <p class="text-gray-900 font-semibold leading-normal">
+            {{ participant.user.profile.full_name }}
+            <span
+              class="text-gray-500 text-sm"
+              v-if="participant.user.user_id === authStore().user.user_id"
+            >
+              (You)
+            </span>
+          </p>
+          <p class="text-sm text-gray-500">
+            {{ participant.user.profile.role }}
+          </p>
+        </div>
+      </div>
+      <div class="flex flex-col justify-between">
+        <div class="self-end cursor-pointer">
+          <Fa
+            :icon="['fal', 'times']"
+            class="text-red-500"
+            v-show="hoveredDiv === participant.user.user_id"
+            @click="$emit('removeParticipant', participant.user.user_id)"
+          />
+        </div>
+        <div class="flex items-center gap-x-2" v-if="hasDuration">
+          <Fa :icon="['fal', 'clock']" class="text-gray-500" />
+          <p class="text-gray-500 text-sm">{{ participant.duration }} mins</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup>
+import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
+import { authStore } from '@/stores/auth'
+import { ref } from 'vue'
+
+const props = defineProps({
+  participants: {
+    type: Array,
+    required: true
+  },
+  hasDuration: {
+    type: Boolean,
+    default: true
+  },
+  modelValue: {
+    type: Array,
+    required: true
+  }
+})
+
+const hoveredDiv = ref(null)
+</script>

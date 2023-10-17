@@ -3,37 +3,59 @@
     <h6 class="mb-4 font-normal text-gray-900 leading-normal">General Details</h6>
     <div class="space-y-4">
       <div class="space-y-2">
-        <label for="huddle_name" class="text-[.875rem] leading-normal text-gray-600 font-normal"> Huddle Name </label>
+        <label for="huddle_name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+          Huddle Name
+        </label>
         <FormInput :form="form" field="name" />
       </div>
       <div class="space-y-2">
-        <label for="team_name" class="text-[.875rem] leading-normal text-gray-600 font-normal"> Team Name </label>
+        <label for="team_name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+          Team Name
+        </label>
         <FormInput :form="form" field="team_name" />
       </div>
       <div class="space-y-2">
         <div class="flex gap-x-6">
           <div class="space-y-2 w-full">
-            <label for="department" class="text-[.875rem] leading-normal text-gray-600 font-normal"> Department </label>
+            <label for="department" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+              Department
+            </label>
             <FormInput :form="form" field="action" />
           </div>
           <div class="space-y-2 w-full">
-            <label for="leadership_coach" class="text-[.875rem] leading-normal text-gray-600 font-normal"> Leadership Coach </label>
+            <label
+              for="leadership_coach"
+              class="text-[.875rem] leading-normal text-gray-600 font-normal"
+            >
+              Leadership Coach
+            </label>
             <FormInput :form="form" field="action" />
           </div>
         </div>
       </div>
       <div class="space-y-2 w-1/2">
-        <label for="client" class="text-[.875rem] leading-normal text-gray-600 font-normal"> Client </label>
+        <label for="client" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+          Client
+        </label>
         <FormInput :form="form" field="client" />
       </div>
       <div class="space-y-2 w-1/2">
-        <label for="huddle_format" class="text-[.875rem] leading-normal text-gray-600 font-normal"> Huddle Format </label>
+        <label for="huddle_format" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+          Huddle Format
+        </label>
         <div class="flex gap-x-4">
-          <RadioGroup
-            v-model="form.huddle_format"
-            :options="huddleFormatOptions"
-            name="huddle-format-radio"
-          />
+          <Radio name="huddle_format" value="top-3" v-model="form.huddle_format">
+            <span class="flex items-center gap-x-2">
+              <Top3Icon class="muted" />
+              Top 3 Daily
+            </span>
+          </Radio>
+          <Radio name="huddle_format" value="1-3-5-model" v-model="form.huddle_format" checked>
+            <span class="flex items-center gap-x-2">
+              <Task135Icon class="muted" />
+              1-3-5 Model
+            </span>
+          </Radio>
         </div>
       </div>
       <div>
@@ -47,8 +69,8 @@
 </template>
 
 <script setup lang="ts">
+import Radio from '@/components/atomic-design/atoms/Radio.vue'
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
-import RadioGroup from '@/components/atomic-design/molecules/RadioGroup.vue'
 import Top3Icon from '@/components/atomic-design/atoms/icons/huddle/Top3.vue'
 import Task135Icon from '@/components/atomic-design/atoms/icons/huddle/1-3-5.vue'
 

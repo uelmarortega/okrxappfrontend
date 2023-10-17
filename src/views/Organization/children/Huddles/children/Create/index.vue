@@ -60,7 +60,7 @@ const form: any = ref(
     members: [
       {
         user_id: authStore().user.user_id,
-        member_report_duration: null,
+        member_report_duration: 2,
         role: 'leader',
         sort: 1
       }
