@@ -80,9 +80,4 @@ const props = defineProps({
     required: true
   }
 })
-
-const huddleFormatOptions = [
-  { text: 'Top 3 Daily', value: 'top-3', icon: { name: Top3Icon, class: 'muted' } },
-  { text: '1-3-5 Model', value: '1-3-5-model', icon: { name: Task135Icon, class: 'muted' } }
-]
 </script>
