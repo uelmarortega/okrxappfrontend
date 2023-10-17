@@ -24,7 +24,7 @@
         <div class="w-7/12">
           <TimeSelect v-model:start-time="form.start_time" v-model:end-time="form.end_time" />
         </div>
-        <YesNoToggleVue v-model="form.start_automatically" />
+        <YesNoToggle v-model="form.start_automatically" />
         <span class="ml-1 text-gray-500 font-[400] text-sm"
           >Automatically start huddle on the scheduled time</span
         >
@@ -46,7 +46,7 @@
       </div>
       <div class="space-y-2">
         <h1 class="font-normal text-gray-700">Notifications</h1>
-        <YesNoToggleVue v-model="form.remind" label="Send Reminder" />
+        <YesNoToggle v-model="form.remind" label="Send Reminder" />
       </div>
       <div class="space-y-1">
         <label for="remind_minutes" class="text-base text-gray-500 font-normal"
@@ -57,7 +57,7 @@
         </div>
       </div>
       <div class="space-y-2">
-        <YesNoToggleVue v-model="form.notify_users" label="Notify members after saving" />
+        <YesNoToggle v-model="form.notify_users" label="Notify members after saving" />
         <p class="text-base text-gray-500 font-normal">
           The huddle member and observers will receive an email invitation to this huddle.
         </p>
@@ -67,7 +67,7 @@
 </template>
 
 <script setup>
-import YesNoToggleVue from '@/components/atomic-design/atoms/YesNoToggle.vue'
+import YesNoToggle from '@/components/atomic-design/atoms/YesNoToggle.vue'
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import InputMinute from '@/components/atomic-design/molecules/InputMinute.vue'
 import TimeSelect from '@/components/atomic-design/molecules/TimeSelect.vue'

@@ -46,7 +46,7 @@
     </div>
     <div
       ref="results"
-      class="max-h-96 left-0 right-0 z-50 absolute top-[calc(100% - 10px)] bg-white border border-t-0 border-gray-200 rounded-b-md overflow-auto"
+      class="max-h-96 w-full left-0 right-0 z-10 absolute top-[calc(100% - 10px)] bg-white border border-t-0 border-gray-200 rounded-b-md overflow-auto"
       @keyup.esc="() => (showResults = !showResults)"
       v-if="showResults"
     >
@@ -136,7 +136,7 @@ async function handleClickOutside(event) {
     return
   }
 
-  showResults.value = false
+  reset()
 }
 
 function fetchUsers() {

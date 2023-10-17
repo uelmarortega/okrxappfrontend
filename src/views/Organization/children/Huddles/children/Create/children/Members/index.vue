@@ -4,8 +4,8 @@
     <h6 class="font-normal text-gray-600 mb-2">Main Participants of the huddle</h6>
     <ParticipantList
       :participants="members"
-      v-model="form.members"
       @remove-participant="removeMember"
+      @sorted="handleSort($event, 'member')"
     />
     <AddParticipant label="Add Member" :selectedUsers="selectedMembers" @user-select="addMember" />
 
@@ -17,9 +17,9 @@
       </h6>
       <ParticipantList
         :participants="observers"
-        v-model="form.members"
         @remove-participant="removeObserver"
         :hasDuration="false"
+        @sorted="handleSort($event, 'observer')"
       />
       <AddParticipant
         label="Add Observer"
@@ -48,7 +48,8 @@ const members = ref([])
 const observers = ref([])
 const selectedMembers = ref([])
 const selectedObservers = ref([])
-const sort = ref(0)
+const member_sort = ref(1)
+const observer_sort = ref(1)
 
 onMounted(() => {
   let authMember = userStore().entries.find((i) => i.user_id == props.form.members[0].user_id)
@@ -57,7 +58,7 @@ onMounted(() => {
     user: authMember,
     duration: props.form.members[0].member_report_duration
   })
-  sort.value += props.form.members[0].sort
+  member_sort.value += props.form.members[0].sort
 })
 
 function addMember(member) {
@@ -102,13 +103,11 @@ function removeObserver(observer_id) {
 }
 
 function addFormMember(member, role, hasDuration = true) {
-  sort.value++
-
   props.form.members.push({
     user_id: member.user.user_id,
     member_report_duration: hasDuration ? member.duration : null,
     role: role,
-    sort: sort.value
+    sort: role === 'member' ? member_sort.value++ : observer_sort.value++
   })
 }
 
@@ -118,5 +117,27 @@ function removeFormMember(member_id) {
 
 function isAlreadyAdded(user_id) {
   return props.form.members.find((member) => member.user_id == user_id) != null
+}
+
+function handleSort(data, role) {
+  let sorted = data.map((i, index) => {
+    return {
+      user_id: i.user.user_id,
+      sort: index + 1
+    }
+  })
+
+  props.form.members = props.form.members.map((i) => {
+    if (i.role === role) {
+      let user = sorted.find((y) => y.user_id === i.user_id)
+
+      return {
+        ...i,
+        sort: user.sort
+      }
+    }
+
+    return { ...i }
+  })
 }
 </script>
