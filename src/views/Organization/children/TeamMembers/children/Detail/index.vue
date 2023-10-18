@@ -10,7 +10,7 @@
           <UserAvatar :user="user" :size="90"
             class="w-20 h-20 bg-gray-100 text-center border border-gray-300 rounded-full relative overflow-hidden mx-auto" />
 
-          <h6 class="text-gray-900 capitalize mb-1 mt-2 font-medium">
+          <h6 class="text-gray-900 capitalize mb-1 mt-2 font-medium" v-if="profile">
             {{ profile.full_name }}
           </h6>
           <label class="text-center block mb-1">
@@ -75,11 +75,10 @@ const links = ref([{ tab_name: 'Profile', router_name: 'member.profile', when_ac
 
 const loaded = ref(false)
 
-//computed
-const auth = computed(() => authStore().user)
 
 const profile = computed(() => {
-  return profileStore().entries.find((user: any) => user.user_id == route.params.member_id.toString())
+  const entry = profileStore().entries.find((user: any) => user.user_id == route.params.member_id.toString())
+  return entry ? entry : user.value.profile
 })
 
 const user: any = computed(() => userStore().entries.find((i: any) => i.user_id == route.params.member_id))
@@ -95,7 +94,7 @@ const currentOrganizationUser = computed(() => {
 })
 
 const positionTitle = computed(() => {
-  return user.value.profile?.role || user.value?.title
+  return profile.value.role || profile.value?.title
 })
 
 
@@ -110,15 +109,9 @@ const getEmploymentTabState: any = computed(() => {
 })
 
 const breadCrumbsList = computed(() => {
-  let _list = [
-    {
-      label: profile.value?.full_name,
-    },
-    {
-      label: getActiveTab.value
-    },
-  ]
-
+  let _list = getEmploymentTabState.value !== 'employment' ?
+  [{label: profile.value?.full_name},{label: getActiveTab.value}] :   
+  [{label: profile.value?.full_name},{label:'Employment'},{label: getActiveTab.value}] 
   return _list
 })
 
@@ -129,7 +122,7 @@ const filteredBreadCrumbs: any = computed(() => {
 //meth0d
 const fetch = () => {
   userStore().find(route.params.member_id.toString(),
-    { eager_loads: ['profile', 'currentOrganizationUser'] })
+    { eager_loads: ['profile', 'currentOrganizationUser', 'organizations', 'employmentDetail.resultsCoach.profile', 'employmentDetail.client'] })
     .then(() => {
       loaded.value = true
     })

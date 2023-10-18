@@ -1,0 +1,101 @@
+<template>
+    <label class="mb-3 text-gray-600">Leadership Coach</label>
+    <UserSearchSelect 
+      ref="selectSearch" 
+      :placeholder="'Select Coach'" 
+      :input-class="'pl-[50px] h-11'" 
+      :inputWidth="'w-[222px]'" 
+      :query="query" 
+      :store="userStore()" 
+      :show-avatar="true" 
+      :display-text="displayText"
+      :inputValue="'full_name'" 
+      @removeItem="deleteCoach" 
+      :for="'leadership_coach'" 
+      @setSelectedItem="updateSelected" 
+      :expected-value="'user_id'" 
+      :initial-value="employmentDetail.results_coach" 
+      :disabled="!usePermission().hasPermission('Team Members.update-all')" />
+</template>
+<script setup lang="ts">
+//npm
+import { ref , type PropType, computed, onMounted} from 'vue';
+import Swal from 'sweetalert2';
+
+//store
+import { userStore } from '@/stores/user';
+import { employmentDetailsStore } from '@/stores/employment/employment_details';
+
+//related components
+import UserSearchSelect from '../../../../../../../components/SearchSelect.vue'
+
+//type
+import type { EmploymentDetail } from '@/types/Employment/EmploymentDetail'
+
+//use
+import usePermission from "@/composables/usePermission"
+
+const props = defineProps({
+  employmentDetail:{
+    type: Object as PropType<EmploymentDetail>,
+    required: true
+  },
+})
+
+const query = computed(() => {
+  return {
+    eager_loads: ['profile', 'positions'],
+  }
+})
+
+const form = ref<Form>(new Form({
+  result_coach:null
+}))
+
+const selectSearch = ref()
+
+const displayText = ref(['full_name', 'position'])
+
+function deleteCoach(value){
+  if(value.for === 'leadership_coach'){
+    Swal.fire({
+        title: `Unassign Results Coach`,
+        text: "Are you sure?",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonColor: '#df4740',
+        cancelButtonColor: '#e8e8e8',
+        confirmButtonText: 'Confirm',
+        cancelButtonText: "<p style='color:#555; font-weight: bold'> Cancel </p>",
+        customClass: {
+            actions: 'my-actions',
+            cancelButton: 'order-1 right-gap',
+            confirmButton: 'order-2',
+        }
+  }).then((result) => {
+    if(result.isConfirmed){
+      selectSearch.value.removeSuccess()
+      form.value.result_coach = null
+      employmentDetailsStore().patch(props.employmentDetail?.employment_detail_id, form.value)
+    }
+  })
+  }
+}
+
+function updateSelected(value){
+  if(value.for === 'leadership_coach'){
+    form.value.result_coach = value.value
+    employmentDetailsStore().patch(props.employmentDetail?.employment_detail_id, form.value)
+  }
+}
+
+onMounted(async () => {
+    form.value.fill(props.employmentDetail)
+})
+</script>  
+
+<style lang="scss">
+.my-actions { margin-right: 25px; }
+.order-1 { order: 1; }
+.order-2 { order: 2; }
+</style>

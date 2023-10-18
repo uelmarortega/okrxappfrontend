@@ -5,10 +5,11 @@
       }}</label>
       <select
         class="appearance-none"
-        :class="[{ 'custom-style': style == 2 }, padding, {'style-3': style == 3}]"
+        :class="[{ 'custom-style': style == 2 }, padding, {'style-3': style == 3}, widthSize]"
         :value="modelValue"
         style="font-size: small;"
         @change="onChange(event)"
+        :disabled="disabled"
       >
         <option
           v-for="(option, index) in options"
@@ -45,6 +46,14 @@
     for:{
       type:String,
       required:true
+    },
+    widthSize:{
+      type:String,
+      default: ''
+    },
+    disabled:{
+      type:Boolean,
+      default:false
     }
     
   })
@@ -60,7 +69,15 @@
     } else if (props.size === 'lg') {
       return 'py-4'
     }
-    return ''
+    return props.size
+  })
+
+  const widthSize = computed(() => {
+    if(props.widthSize === ''){
+      return ''
+    } else{
+      return props.widthSize
+    }
   })
   
   function onChange(newValue) {

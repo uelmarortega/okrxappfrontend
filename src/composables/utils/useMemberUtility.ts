@@ -53,6 +53,60 @@ export default function useMemberUtility() {
           },
 
     }
+    
+     const workLocations: Array<Array> = [
+        { value: '--', name: "--" },
+        { value: "work from home (WFH)", name: "Work from Home (WFH)" },
+        { value: "office", name: "Office" },
+        { value: "hybrid", name: "Hybrid" },
+     ]
+
+     const employmentCategories: Array<Array> = [
+        { value: "--", name: "--" },
+        { value: "probationary", name: "Probationary" },
+        { value: "regular", name: "Regular" },
+        { value: "temporary", name: "Temporary" },
+     ]
+
+     
+     const employmentStatuses: Array<Array> = [
+        { value: "--", name: "--" },
+        { value: "active", name: "Active" },
+        { value: "recalled", name: "Recalled" },
+        { value: "separated", name: "Separated" },
+        { value: "maternity", name: "Maternity" },
+     ]
+
+     const shiftSchedules: Array<Array> = [
+        { value: "--", name: "--" },
+        { value: "rws-shift-a", name: "RWS - Shift A (default) (8:00 am - 5:00 pm)" },
+        { value: "cws-shift-a", name: "CWS - Shift A (default) (7:00 am - 4:00 pm)" },
+        { value: "cws-shift-b", name: "CWS - Shift B (6:00 am - 3:00 pm)" },
+        { value: "cws-shift-c", name: "CWS - Shift C (10:00 am - 7:00 pm)" },
+        { value: "nss-shift-a", name: "NSS - Shift A (default) (10:00 pm - 6:00 am)" },
+        { value: "nss-shift-b", name: "NSS - Shift B (9:00 pm - 6:00 am)" },
+        { value: "nss-shift-c", name: "NSS - Shift C (10:00 pm - 7:00 am)" },
+        { value: "nss-shift-d", name: "NSS - Shift D (2:00 am - 11:00 am)" },
+        { value: "nss-shift-e", name: "NSS - Shift E (11:00 pm - 8:0 0am)" },
+     ]
+
+     const departmentOptions: Array<Array> = [
+        { value: "--", name: "--" },
+        { value: "internal", name: "Internal" },
+        { value: "client", name: "Client" },
+     ]
+
+     const tshirtSizes: Array<Array> = [
+        { value: "--", name: "--" },
+        { value: "xs", name: "XS" },
+        { value: "s", name: "S" },
+        { value: "m", name: "M" },
+        { value: "l", name: "L" },
+        { value: "xl", name: "XL" },
+        { value: "xxl", name: "XXL" },
+        { value: "xxxl", name: "XXXL" },
+     ]
+
 
     const getSelectedNationalityFlag = (citizenship: any) => {
         try{
@@ -89,15 +143,34 @@ export default function useMemberUtility() {
 
     }
 
+    
+    const extractPositionInUser = (user: any) => {
+        const positions = user.positions
+        let position = null
+        if(positions && positions.length > 0){
+            position  = [...positions].sort(
+                (a, b) => b.primary - a.primary
+                )[0]
+        }
+        return user.profile.role || position?.title || 'Unassigned'
+    }
+
     return {
         civilStatus,
         gender,
         defaultCitizenship,
         bloodType,
         addresses,
+        workLocations,
+        employmentCategories,
+        employmentStatuses,
+        shiftSchedules,
+        departmentOptions,
+        tshirtSizes,
 
         getSelectedNationalityFlag,
         getSelectedCountryFlag,
-        getStatesByCountry
+        getStatesByCountry,
+        extractPositionInUser
     }
 }
