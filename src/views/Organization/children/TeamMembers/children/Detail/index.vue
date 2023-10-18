@@ -99,10 +99,7 @@ const positionTitle = computed(() => {
 
 
 const getActiveTab: any = computed(() => {
-  let _splitPath = route.fullPath.split("/")
-  
-  let _activeTab = _splitPath.includes('employment') ? 'employment' : _splitPath.pop()
-  
+  let _activeTab = route.fullPath.split("/").pop()
   let _replace = _activeTab.replace(/_/g, ' ')
   return _replace;
 })
