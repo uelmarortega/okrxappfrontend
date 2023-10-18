@@ -1,17 +1,22 @@
 import { authStore } from '@/stores/auth'
+import { organizationUserPresenceStore } from '@/stores/organization/organization_user_presence'
 
-export default async (to, from, next) => {
+export default async (to: any, from: any, next: any) => {
   const auth_store = authStore()
 
   if (to.params.uuid && auth_store.check) {
     const auth = auth_store.user
-    var organization = auth.organizations.find((i) => i.uuid == to.params.uuid)
+    const organization = auth.organizations.find((i) => i.uuid == to.params.uuid)
 
     if (organization) {
       if (auth_store.current_organization_uuid != to.params.uuid) {
         auth_store.setCurrentOrganizationUuid(to.params.uuid)
         await auth_store.getUserRoles()
       }
+
+      // subscribe to organization user presence
+      organizationUserPresenceStore().subscribe(organization.organization_id)
+
       next()
     } else {
       next({ name: 'organization_selection' })

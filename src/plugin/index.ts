@@ -16,5 +16,6 @@ export default {
     app.use(broadcasting)
     app.use(tippy)
     app.use(vCalendar)
+
   }
 }

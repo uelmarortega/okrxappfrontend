@@ -54,6 +54,6 @@ function handleSorted(data: Array<any>) {
 }
 
 onMounted(() => {
-  const authHuddleUser: any = props.huddleUsers.find((i: any) => i.user_id === auth?.value?.user_id)
+  // 
 })
 </script>

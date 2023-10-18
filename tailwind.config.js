@@ -38,6 +38,7 @@ module.exports = {
         bold: "700",
       },
       fontSize: {
+        xs: "10px",
         sm: "12px",
         base: "13px",
         md: "16px",

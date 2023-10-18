@@ -65,7 +65,7 @@ function logout() {
 
 function profile() {
   router.push({
-    name: 'member',
+    name: 'member.profile',
     params: { member_id: auth.value.user_id }
   })
 }

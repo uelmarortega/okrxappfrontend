@@ -3,7 +3,7 @@
     <div v-for="one_on_one_user in oneOnOneUsers" :key="one_on_one_user.one_on_one_user_id">
       <participant-item :role="role" class="item" :oneOnOneUser="one_on_one_user" />
     </div>
-    <div class="text-gray-400" v-if="oneOnOneUsers.length == 0">No Assigned Participamts</div>
+    <div class="text-gray-400" v-if="oneOnOneUsers.length == 0">No Assigned Participants</div>
   </div>
 </template>
 <script setup lang="ts">
@@ -69,4 +69,3 @@ const oneOnOneUsers = computed((): any => {
   }
 }
 </style>
-@/stores/one_on_one/one_on_one_user

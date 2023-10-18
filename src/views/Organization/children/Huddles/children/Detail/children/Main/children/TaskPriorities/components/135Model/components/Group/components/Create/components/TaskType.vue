@@ -38,10 +38,10 @@ import TaskIcon from '@/components/atomic-design/atoms/icons/task/Task.vue'
 import PowerMoveIcon from '@/components/atomic-design/atoms/icons/task/PowerMove.vue'
 import RoadBlockIcon from '@/components/atomic-design/atoms/icons/task/RoadBlock.vue'
 
-const props = defineProps(['modelValue'])
+defineProps(['modelValue'])
 const emits = defineEmits(['update:modelValue'])
 
-function change(type) {
+function change(type: any) {
   emits('update:modelValue', type)
 }
 

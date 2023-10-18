@@ -48,7 +48,7 @@ import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 import { onUnmounted, ref, watch, computed } from 'vue'
 
 // store
-import { dateStore } from '@/stores/schedule/fromDateFns'
+import { dateStore } from '@/stores/schedule/date'
 
 // relative components
 import Row from './components/Row/index.vue'

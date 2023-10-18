@@ -1,21 +1,23 @@
 <template>
-  <div v-if="currentHuddleUser" class="p-3">
-    <div class="mb-3 flex">
-      <div>Task Priorities</div>
-      <div class="mx-auto">
-        <DateNavigation />
+  <div>
+    <div v-if="currentHuddleUser" class="p-3">
+      <div class="mb-3 flex">
+        <div>Task Priorities</div>
+        <div class="mx-auto">
+          <DateNavigation />
+        </div>
       </div>
-    </div>
 
-    <div v-if="taskPriorityFormat === '1-3-5-model'" class="bg-gray-100 rounded flex">
-      <div class="w-full">
-        <V135Model :huddleUser="currentHuddleUser" :date="previousDate" isPrevious/>
-      </div>
-      <div class="p-4 mt-10">
-        <Fa :icon="['fal', 'arrow-right']" class="text-slate-500" />
-      </div>
-      <div class="w-full">
-        <V135Model :huddleUser="currentHuddleUser" :date="currentDate"/>
+      <div v-if="taskPriorityFormat === '1-3-5-model'" class="bg-gray-100 rounded flex">
+        <div class="w-full">
+          <V135Model :huddleUser="currentHuddleUser" :date="previousDate" isPrevious/>
+        </div>
+        <div class="p-4 mt-10">
+          <Fa :icon="['fal', 'arrow-right']" class="text-slate-500" />
+        </div>
+        <div class="w-full">
+          <V135Model :huddleUser="currentHuddleUser" :date="currentDate"/>
+        </div>
       </div>
     </div>
   </div>

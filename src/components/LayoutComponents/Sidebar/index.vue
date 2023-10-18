@@ -137,7 +137,7 @@
       <RouterLink
         v-permission="'Team Members.view-all'"
         v-slot="{ href, isActive, navigate }"
-        :to="{ name: 'members' }"
+        :to="{ name: 'members.list' }"
         class="flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out"
       >
         <a
@@ -226,7 +226,6 @@ const currentOrganization = computed(() => authStore().currentOrganization)
 
 onBeforeMount(() => {
   const route = useRoute()
-  console.log(route.params)
 })
 </script>
 

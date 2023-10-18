@@ -13,7 +13,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, nextTick, ref, watch } from 'vue';
+import { computed, nextTick, ref, watch, onMounted, type PropType, getCurrentInstance } from 'vue';
 
 // store
 import { okrxStore } from '@/stores/okrx/okrx';
@@ -22,10 +22,11 @@ import { okrxStore } from '@/stores/okrx/okrx';
 import ObjectiveStatement from './components/ObjectiveStatement/index.vue';
 import KeyResult from './components/KeyResult/index.vue';
 import XFactorsVue from './components/XFactors/index.vue';
+import type { Okrx } from '@/types/Okrx/Okrx';
 
 const props = defineProps({
   okrx: {
-    type: Object,
+    type: Object as PropType<Okrx>,
     required: true
   },
 })
@@ -37,7 +38,10 @@ const keyResult: any = ref(null)
 const xFactorsVue: any = ref(null)
 
 // computed
-const xFactors = computed(() => okrxStore().entries.filter((entry: any) => entry.type == 'xfactor' && entry.parent_id == props.okrx.okrx_id).sort((a: any, b: any) => a.order - b.order))
+const okrxId = computed(() => props.okrx.okrx_id)
+const xFactors = computed(() => {
+  return okrxStore().entries.filter((entry: any) => entry.type == 'xfactor' && entry.parent_id == okrxId.value).sort((a: any, b: any) => a.order - b.order)
+})
 
 // functions
 function focusOnKeyResult() {

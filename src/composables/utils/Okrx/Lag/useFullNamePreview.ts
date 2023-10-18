@@ -5,7 +5,7 @@ import useOkrxMeasurementType from '../useOkrxMeasurementType'
 export default function useFullNamePreview() {
   function getFullNamePreview(okrx: any) {
     if (okrx.measure && okrx.action && okrx.target_value && okrx.end_date) {
-      var measurement_type = ''
+      let measurement_type = ''
       switch (okrx.measurement_type) {
         case 'percent':
           measurement_type = '%'
@@ -14,9 +14,9 @@ export default function useFullNamePreview() {
           measurement_type = '$'
       }
 
-      var end_date = format(parseISO(okrx.end_date), 'MMMM d, yyyy')
+      const end_date = format(parseISO(okrx.end_date), 'MMMM d, yyyy')
 
-      var preview = `<span style="text-transform: capitalize">${okrx.action}</span> <span style="text-transform: capitalize">${okrx.measure}</span> `
+      let preview = `<span style="text-transform: capitalize">${okrx.action}</span> <span style="text-transform: capitalize">${okrx.measure}</span> `
 
       if (okrx.start_value) {
         preview += `from ${useOkrxMeasurementType().getValueWithMeasurementTypeStr(measurement_type, okrx.start_value)} `

@@ -1,6 +1,5 @@
 <template>
   <div>
-    <pre>scheduleable_type: {{ form.scheduleable_type }}</pre>
     <div class="flex">
       <Button
         type="button"
@@ -34,13 +33,20 @@
         WIN:WIN Agreement</Button
       >
     </div>
+
+    <div class="mt-3">
+      <MeetingInputs :form="form" :participants="participants" />
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
 //npm dependencies
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { Button, Spinner } from 'flowbite-vue'
+
+//relative components
+import MeetingInputs from './components/MeetingInputs/index.vue'
 
 const props = defineProps({
   form: {

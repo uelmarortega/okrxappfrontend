@@ -39,7 +39,7 @@ const timeslots = computed(() => {
   ]
 })
 
-function createSchedule(index) {
+function createSchedule(index: any) {
   create.value.show()
 
   var timeslot = timeslots[index]

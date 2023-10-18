@@ -1,7 +1,7 @@
 <template>
   <div class="mt-3" v-if="isEnabled">
     <div class="text-sm font-medium mb-2">
-      <Catchup class="inline-block" /> <span class="text-danger">0</span> Catch Up
+      <Catchup class="inline-block" /> <span class="text-danger font-medium">{{ catchUpTaskPriorities.length }}</span> Catch Up
     </div>
     <div v-if="catchUpTaskPriorities.length === 0"
       class="absolute w-full bg-gray-50 rounded border border-dashed border-slate-300 p-3">

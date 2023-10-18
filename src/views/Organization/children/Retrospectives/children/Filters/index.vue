@@ -15,7 +15,7 @@
     </div>
   </div>
   <!-- role -->
-  <ButtonGroup v-model="selectedRoleFilter" :options="roleFilter" size="sm" class="mr-3" />
+  <ButtonGroup v-model="selectedStatusFilter" :options="statusFilter" size="sm" class="mr-3" />
   <!-- column name -->
   <Select @update:model-value="handleSort" :options="sortFilter" size="sm" hasAppended />
   <div class="input-group-append">
@@ -36,13 +36,13 @@ import ButtonGroup from '@/components/atomic-design/atoms/ButtonGroups.vue'
 import Select from '@/components/atomic-design/atoms/Select.vue'
 
 const search = ref(null)
-const selectedRoleFilter = ref(null)
+const selectedStatusFilter = ref(null)
 const selectedOrderFilter = ref(null)
 const order = ref('ASC')
 
-const roleFilter = [
+const statusFilter = [
   { label: 'All', value: null },
-  { label: 'On-schedule', value: 'pending' },
+  { label: 'On-schedule', value: 'on-schedule' },
   { label: 'In-progress', value: 'in-progress' },
   { label: 'Completed', value: 'completed' }
 ]
@@ -50,7 +50,7 @@ const sortFilter = [
   { label: 'Sort By Field', value: null },
   { label: 'Name', value: 'name' },
   { label: 'Status', value: 'status' },
-  { label: 'Schedule', value: 'schedule_date' }
+  { label: 'Schedule', value: 'schedule' }
 ]
 
 const emit = defineEmits(['filterQuery'])
@@ -58,9 +58,9 @@ const emit = defineEmits(['filterQuery'])
 const filterQuery: any = computed(() => {
   return {
     search: search,
-    role: selectedRoleFilter,
-    order_direction: selectedOrderFilter,
-    order: order
+    status: selectedStatusFilter,
+    order_by: selectedOrderFilter,
+    order_direction: order
   }
 })
 
@@ -79,7 +79,7 @@ function switchOrder() {
 }
 
 watch(
-  [search, selectedRoleFilter, selectedOrderFilter, order],
+  [search, selectedStatusFilter, selectedOrderFilter, order],
   () => {
     emit('filterQuery', filterQuery)
   },

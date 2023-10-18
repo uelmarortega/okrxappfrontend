@@ -33,8 +33,7 @@ import { taskPriorityStore } from '@/stores/task/task_priority';
 import Enum from '@/enum';
 
 // composables
-import { ref } from 'vue';
-import Form from '@/lib/Form';
+import { onMounted, ref } from 'vue';
 
 const props = defineProps({
   taskPriority: {
@@ -45,7 +44,7 @@ const props = defineProps({
 
 // state
 const form: any = ref(new Form({
-  status: props.taskPriority.status
+  status: null
 }))
 
 // computed
@@ -58,4 +57,8 @@ function updateStatus(status: any) {
       form.value.reset()
     })
 }
+
+onMounted(() => {
+  form.value = props.taskPriority.status
+})
 </script>
