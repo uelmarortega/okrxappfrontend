@@ -11,7 +11,7 @@
       :model-value="initialValue(form.employment_status)" 
       :for="'employment_status'"
       :widthSize="'w-[200px] px-[2px]'" 
-      @update:modelValueFormSelect="updateEmploymentDetails" 
+      @update:modelValueFormSelect="updateEmploymentProfile" 
       :disabled="!usePermission().hasPermission('Team Members.update-all')"/>
   </div>
 </template>
@@ -27,17 +27,17 @@ import FormSelect from '../../../../../../../components/FormSelect.vue';
 import useMemberUtility from '@/composables/utils/useMemberUtility'
 
 //type
-import type { EmploymentDetail } from '@/types/Employment/EmploymentDetail'
+import type { EmploymentProfile } from '@/types/Employment/EmploymentProfile'
 
 //store
-import { employmentDetailsStore } from '@/stores/employment/employment_details'
+import { employmentProfileStore } from '@/stores/employment/employment_profiles'
 
 //use
 import usePermission from "@/composables/usePermission"
 
 const props = defineProps({
-  employmentDetail:{
-    type: Object as PropType<EmploymentDetail>,
+  employmentProfile:{
+    type: Object as PropType<EmploymentProfile>,
     required: true
   },
 })
@@ -54,14 +54,14 @@ function initialValue(value:any){
   }
 }
 
-function updateEmploymentDetails(value:any) {
+function updateEmploymentProfile(value:any) {
   if(value.for === 'employment_status'){
     form.value.employment_status = value.value
-    employmentDetailsStore().patch(props.employmentDetail?.employment_detail_id, form.value)
+    employmentProfileStore().patch(props.employmentProfile?.employment_profile_id, form.value)
   }
 }
 
 onMounted(async () => {
-    form.value.fill(props.employmentDetail)
+    form.value.fill(props.employmentProfile)
 })
 </script>

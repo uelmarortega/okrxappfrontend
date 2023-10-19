@@ -1,12 +1,12 @@
 <template>
-  <div class="w-full mx-auto py-[50px] px-60" v-if="employmentDetail" v-permission="'Team Members.view-all|Team Members.view-own'" >
+  <div class="w-full mx-auto py-[50px] px-60" v-if="employmentProfile" v-permission="'Team Members.view-all|Team Members.view-own'" >
     <p class="sub-content-label mb-1 text-black-900 font-semibold text-[15px]">General Details</p>
     <span class="text-gray-600">Only authorized administrators have the ability to edit these fields.</span>
-    <GeneralDetails :employment-detail="employmentDetail" :current_member="current_member" v-if="current_member"/>
+    <GeneralDetails :employment-profile="employmentProfile" :current_member="current_member" v-if="current_member"/>
     <p class="sub-content-label mb-0 text-black-900 font-semibold text-[15px]">Client Details</p>
-    <ClientDetails :employment-detail="employmentDetail"/>
+    <ClientDetails :employment-profile="employmentProfile"/>
     <p class="sub-content-label mb-3 text-black-900 font-semibold text-[15px]">Set-up and Accessibility</p>
-    <SetUpAndAccessibilty :employment-detail="employmentDetail"/>
+    <SetUpAndAccessibilty :employment-profile="employmentProfile"/>
   </div>
 </template>
 <script setup lang="ts">
@@ -22,7 +22,7 @@ import SetUpAndAccessibilty from './components/Set-upAndAccessibility/index'
 import type { User } from '@/types/User/User'
 
 //store
-import { employmentDetailsStore } from '@/stores/employment/employment_details'
+import { employmentProfileStore } from '@/stores/employment/employment_profiles'
 
 const props = defineProps({
   current_member: {
@@ -36,16 +36,16 @@ const form = ref<Form>(new Form({
   work_email:''
 }))
 
-const employmentDetail = computed(() => {
-   let entry = employmentDetailsStore().entries.find((user: any) => user.user_id == props.current_member.user_id)   
-   return entry ? entry : props.current_member?.employment_detail  
+const employmentProfile= computed(() => {
+   let entry = employmentProfileStore().entries.find((user: any) => user.user_id == props.current_member.user_id)   
+   return entry ? entry : props.current_member?.employment_profile  
 })
 
 function storeGeneral() {
-  if(!props.current_member?.employment_detail){
+  if(!props.current_member?.employment_profile){
       form.value.fill(props.current_member)
       form.value.work_email = props.current_member?.email
-      employmentDetailsStore().post(form.value)
+      employmentProfileStore().post(form.value)
   }
 }
 

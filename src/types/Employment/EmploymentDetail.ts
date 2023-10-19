@@ -1,6 +1,6 @@
 
-type EmploymentDetail = {
-  employment_detail_id: number,
+type EmploymentProfile = {
+  employment_profile_id: number,
   user_id: number,
   work_location: string,
   hire_date: string,
@@ -15,4 +15,4 @@ type EmploymentDetail = {
   tshirt_size:string
 }
 
-export type { EmploymentDetail }
+export type { EmploymentProfile }

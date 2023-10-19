@@ -122,7 +122,7 @@ const filteredBreadCrumbs: any = computed(() => {
 //meth0d
 const fetch = () => {
   userStore().find(route.params.member_id.toString(),
-    { eager_loads: ['profile', 'currentOrganizationUser', 'organizations', 'employmentDetail.resultsCoach.profile', 'employmentDetail.client'] })
+    { eager_loads: ['profile', 'currentOrganizationUser', 'organizations', 'employmentProfile.resultsCoach.profile', 'employmentProfile.client'] })
     .then(() => {
       loaded.value = true
     })

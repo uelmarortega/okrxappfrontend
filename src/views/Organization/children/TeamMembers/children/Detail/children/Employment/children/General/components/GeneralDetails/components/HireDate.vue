@@ -19,7 +19,7 @@
     <datepicker 
       class="z-40" 
       calendar-class="hideTopBar !shadow-none !w-full border " 
-      @click="updateEmploymentDetails"
+      @click="updateEmploymentProfile"
       v-model="form.hire_date" 
       :inline="true" />
   </div>
@@ -36,17 +36,17 @@ import { Spinner } from 'flowbite-vue';
 import FormInput from '../../../../../../../components/FormInput'
 
 //type
-import type { EmploymentDetail } from '@/types/Employment/EmploymentDetail'
+import type { EmploymentProfile } from '@/types/Employment/EmploymentProfile'
 
 //store
-import { employmentDetailsStore } from '@/stores/employment/employment_details'
+import { employmentProfileStore } from '@/stores/employment/employment_profiles'
 
 //use
 import usePermission from "@/composables/usePermission"
 
 const props = defineProps({
-  employmentDetail:{
-    type: Object as PropType<EmploymentDetail>,
+  employmentProfile:{
+    type: Object as PropType<EmploymentProfile>,
     required: true
   },
 })
@@ -67,13 +67,14 @@ function enableShowDatePicker (){
     }
 }
 
-function updateEmploymentDetails(value) {
+function updateEmploymentProfile(value) {
     showDatePicker.value = false
-    employmentDetailsStore().patch(props.employmentDetail?.employment_detail_id, form.value)
+    form.value.hire_date = format(new Date(form.value.hire_date), "yyyy-MM-dd")
+    employmentProfileStore().patch(props.employmentProfile?.employment_profile_id, form.value)
 }
 
 onMounted(async () => {
-    form.value.fill(props.employmentDetail)
+    form.value.fill(props.employmentProfile)
 })
 
 </script>

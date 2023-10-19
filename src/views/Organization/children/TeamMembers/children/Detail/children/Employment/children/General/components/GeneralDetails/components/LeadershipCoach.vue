@@ -14,7 +14,7 @@
       :for="'leadership_coach'" 
       @setSelectedItem="updateSelected" 
       :expected-value="'user_id'" 
-      :initial-value="employmentDetail.results_coach" 
+      :initial-value="employmentProfile.results_coach" 
       :disabled="!usePermission().hasPermission('Team Members.update-all')" />
 </template>
 <script setup lang="ts">
@@ -24,20 +24,20 @@ import Swal from 'sweetalert2';
 
 //store
 import { userStore } from '@/stores/user';
-import { employmentDetailsStore } from '@/stores/employment/employment_details';
+import { employmentProfileStore } from '@/stores/employment/employment_profiles';
 
 //related components
 import UserSearchSelect from '../../../../../../../components/SearchSelect.vue'
 
 //type
-import type { EmploymentDetail } from '@/types/Employment/EmploymentDetail'
+import type { EmploymentProfile } from '@/types/Employment/EmploymentProfile'
 
 //use
 import usePermission from "@/composables/usePermission"
 
 const props = defineProps({
-  employmentDetail:{
-    type: Object as PropType<EmploymentDetail>,
+  employmentProfile:{
+    type: Object as PropType<EmploymentProfile>,
     required: true
   },
 })
@@ -76,7 +76,7 @@ function deleteCoach(value){
     if(result.isConfirmed){
       selectSearch.value.removeSuccess()
       form.value.result_coach = null
-      employmentDetailsStore().patch(props.employmentDetail?.employment_detail_id, form.value)
+      employmentProfileStore().patch(props.employmentProfile?.employment_profile_id, form.value)
     }
   })
   }
@@ -85,12 +85,12 @@ function deleteCoach(value){
 function updateSelected(value){
   if(value.for === 'leadership_coach'){
     form.value.result_coach = value.value
-    employmentDetailsStore().patch(props.employmentDetail?.employment_detail_id, form.value)
+    employmentProfileStore().patch(props.employmentProfile?.employment_profile_id, form.value)
   }
 }
 
 onMounted(async () => {
-    form.value.fill(props.employmentDetail)
+    form.value.fill(props.employmentProfile)
 })
 </script>  
 

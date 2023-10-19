@@ -11,7 +11,7 @@
       :placeholder="'--'"
       :noBorder="true" 
       :noPadding="true" 
-      @change="updateEmploymentDetails"  
+      @change="updateEmploymentProfile"  
       :readonly="!usePermission().hasPermission('Team Members.update-all')"/>
     </div>
   </div>   
@@ -25,17 +25,17 @@ import { Spinner } from 'flowbite-vue';
 import FormInput from '../../../../../../../components/FormInput.vue'
 
 //type
-import type { EmploymentDetail } from '@/types/Employment/EmploymentDetail';
+import type { EmploymentProfile } from '@/types/Employment/EmploymentProfile';
 
 //store
-import { employmentDetailsStore } from '@/stores/employment/employment_details'
+import { employmentProfileStore } from '@/stores/employment/employment_profiles'
 
 //use
 import usePermission from "@/composables/usePermission"
 
 const props = defineProps({
-    employmentDetail:{
-    type: Object as PropType<EmploymentDetail>,
+    employmentProfile:{
+    type: Object as PropType<EmploymentProfile>,
     default: null
     },
 })
@@ -44,12 +44,12 @@ const form = ref<Form>(new Form({
     client_email:''
 }))
 
-function updateEmploymentDetails() {
-  employmentDetailsStore().patch(props.employmentDetail?.employment_detail_id, form.value)
+function updateEmploymentProfile() {
+  employmentProfileStore().patch(props.employmentProfile?.employment_profile_id, form.value)
 }
 
 onMounted(async () => {
-    form.value.fill(props.employmentDetail)
+    form.value.fill(props.employmentProfile)
 })
 
 </script>

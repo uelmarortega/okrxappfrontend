@@ -1,33 +1,33 @@
 <template>
-<div class="w-full" v-if="employmentDetail" >
+<div class="w-full" v-if="employmentProfile" >
     <div class="w-full flex mb-4 mt-6"  >
         <div class="w-1/2 position-relative">
-            <WorkLocations :employment-detail="employmentDetail"/>
+            <WorkLocations :employment-profile="employmentProfile"/>
         </div>
         <div class="w-1/2 position-relative" >
-            <HireDate  :employment-detail="employmentDetail" /> 
+            <HireDate  :employment-profile="employmentProfile" /> 
         </div>
     </div>
     <div class="w-full flex mb-4  mt-[25px]">
         <div class="w-1/2 position-relative">
-            <EmploymentStatus  :employment-detail="employmentDetail" />
+            <EmploymentStatus  :employment-profile="employmentProfile" />
         </div>
         <div class="w-1/2 position-relative">
-            <EmploymentCategory :employment-detail="employmentDetail" /> 
+            <EmploymentCategory :employment-profile="employmentProfile" /> 
         </div>
     </div>
     <div class="w-full flex mb-4  mt-[25px]" >
         <div class="w-1/2 position-relative">
-            <ShiftSchedule  :employment-detail="employmentDetail" />
+            <ShiftSchedule  :employment-profile="employmentProfile" />
         </div>
         <div class="w-1/2 position-relative">
-            <LeadershipCoach :employment-detail="employmentDetail" /> 
+            <LeadershipCoach :employment-profile="employmentProfile" /> 
         </div>
     </div>
     <div class="w-full flex mb-4 mt-[25px]">
         <div class="flex flex-col w-1/2 position-relative">
-            <WorkEmail  :employment-detail="employmentDetail" />
-            <Department  :employment-detail="employmentDetail" />
+            <WorkEmail  :employment-profile="employmentProfile" />
+            <Department  :employment-profile="employmentProfile" />
             <Position :profile="current_member?.profile" v-if="current_member?.profile"/>
         </div>
         <div class="w-1/2 position-relative" >
@@ -54,13 +54,13 @@ import ClientListLinked from './components/ClientListLinked.vue'
 
 
 //type
-import type { EmploymentDetail } from '@/types/Employment/EmploymentDetail';
+import type { EmploymentProfile } from '@/types/Employment/EmploymentProfile';
 import type { User } from '@/types/User/User';
 
 
 defineProps({
-    employmentDetail:{
-    type: Object as PropType<EmploymentDetail>,
+    employmentProfile:{
+    type: Object as PropType<EmploymentProfile>,
     default: null
     },
     current_member:{

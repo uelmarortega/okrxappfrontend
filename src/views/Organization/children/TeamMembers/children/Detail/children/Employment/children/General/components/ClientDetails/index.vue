@@ -2,10 +2,10 @@
     <div class="w-full">
         <div class="w-full flex mb-4 mt-4">
             <div class="w-1/2 position-relative">
-                <ClientEmail :employment-detail="employmentDetail"/>
+                <ClientEmail :employment-profile="employmentProfile"/>
             </div>
             <div class="w-1/2 position-relative">
-                <ClientName  :employment-detail="employmentDetail"/>
+                <ClientName  :employment-profile="employmentProfile"/>
             </div>
         </div>
     </div>
@@ -19,12 +19,12 @@ import ClientEmail from './components/ClientEmail.vue';
 import ClientName from './components/ClientName.vue'
 
 //type
-import type { EmploymentDetail } from '@/types/Employment/EmploymentDetail';
+import type { EmploymentProfile } from '@/types/Employment/EmploymentProfile';
 import type { User } from '@/types/User/User';
 
 defineProps({
-    employmentDetail:{
-    type: Object as PropType<EmploymentDetail>,
+    employmentProfile:{
+    type: Object as PropType<EmploymentProfile>,
     default: null
     },
     current_member:{

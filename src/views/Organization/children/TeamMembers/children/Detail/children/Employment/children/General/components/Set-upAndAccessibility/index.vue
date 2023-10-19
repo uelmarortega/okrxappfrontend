@@ -1,6 +1,6 @@
 <template>
-    <div class="w-1/2 position-relative" v-if="employmentDetail">
-        <TShirtSizes :employment-detail="employmentDetail"/>
+    <div class="w-1/2 position-relative" v-if="employmentProfile">
+        <TShirtSizes :employment-profile="employmentProfile"/>
     </div>
 </template>
 <script setup lang="ts">
@@ -11,11 +11,11 @@ import {type PropType} from 'vue';
 import TShirtSizes from './components/T-ShirtSizes.vue';
 
 //type
-import type { EmploymentDetail } from '@/types/Employment/EmploymentDetail'
+import type { EmploymentProfile } from '@/types/Employment/EmploymentProfile'
 
 defineProps({
-  employmentDetail:{
-    type: Object as PropType<EmploymentDetail>,
+  employmentProfile:{
+    type: Object as PropType<EmploymentProfile>,
     required: true
   },
 })

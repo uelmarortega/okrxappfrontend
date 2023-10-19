@@ -1,13 +1,13 @@
 import useCrud from '@/composables/pinia/useCrud'
 import { defineStore } from 'pinia'
 
-export const employmentDetailsStore = defineStore('employment_details', () => {
+export const employmentProfileStore = defineStore('employment_profiles', () => {
   
   
   const crud = useCrud({
     resource: {
       identifier: 'user_id',
-      path: 'employment_details'
+      path: 'employment_profiles'
     },
     allowComplexProps: true,
     seedRelatedModels: () => {

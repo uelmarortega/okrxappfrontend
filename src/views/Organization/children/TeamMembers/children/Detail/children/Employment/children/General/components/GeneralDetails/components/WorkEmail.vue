@@ -20,11 +20,11 @@ import { ref , type PropType, onMounted} from 'vue';
 import FormInput from '../../../../../../../components/FormInput'
 
 //type
-import type { EmploymentDetail } from '@/types/Employment/EmploymentDetail'
+import type { EmploymentProfile } from '@/types/Employment/EmploymentProfile'
 
 const props = defineProps({
-  employmentDetail:{
-    type: Object as PropType<EmploymentDetail>,
+  employmentProfile:{
+    type: Object as PropType<EmploymentProfile>,
     required: true
   },
 })
@@ -34,7 +34,7 @@ const form = ref<Form>(new Form({
 }))
 
 onMounted(async () => {
-    form.value.fill(props.employmentDetail)
+    form.value.fill(props.employmentProfile)
 })
 
 

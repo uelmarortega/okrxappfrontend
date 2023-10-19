@@ -35,7 +35,7 @@
 import Textarea from '@/components/atomic-design/atoms/Textarea.vue'
 
 //store
-import { employmentDetailsStore } from '@/stores/employment/employment_details';
+import { employmentProfileStore } from '@/stores/employment/employment_profiles';
 
 //type
 import type { User } from '@/types/User/User';
@@ -129,7 +129,7 @@ const props = defineProps({
             selectSearch.value.removeSuccess()
             if(value.for === 'client_list'){
               form.value.organization_id = value.value
-              employmentDetailsStore().addOrganizationToUser(props.current_member?.user_id, form.value)
+              employmentProfileStore().addOrganizationToUser(props.current_member?.user_id, form.value)
             }
       }
     })
