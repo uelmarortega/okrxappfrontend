@@ -6,12 +6,12 @@
           <h1 class="text-gray-700 text-md font-medium leading-normal">Choose Image</h1>
         </div>
         <div>
-          <button type="button" @click.prevent="hide">
+          <button type="button" class="outline-none focus:outline-none" @click.prevent="hide">
             <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" />
           </button>
         </div>
       </div>
-      <div class="bg-white p-6">
+      <div class="bg-white p-6 rounded-b-md">
         <div class="flex items-center justify-center pb-4" v-if="selectedImage">
           <component :is="selectedImage" class="w-[200px] h-[200px]"></component>
         </div>

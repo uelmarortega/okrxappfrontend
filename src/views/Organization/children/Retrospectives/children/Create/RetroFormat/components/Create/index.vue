@@ -29,7 +29,7 @@
           <div class="mt-5">
             <button
               type="button"
-              class="px-3 py-2 text-white bg-primary leading-normal font-normal rounded-md hover:bg-blue-700"
+              class="px-3 py-2 text-white bg-primary leading-normal font-normal rounded-md hover:bg-blue-700 focus:outline-none"
               @click.prevent="chooseRetroFormatImage.show()"
             >
               Select Image
@@ -88,10 +88,54 @@
     <h6 class="text-gray-900 leading-normal font-normal mt-8 mb-3">Retro Columns</h6>
     <div class="bg-[#f6f7f8] border rounded-md relative grow select-none">
       <div class="w-full h-full absolute">
-        <div class="px-4 py-12 absolute">
-          <AddColumn />
+        <div class="w-full h-full absolute overflow-x-auto">
+          <div class="px-4 py-12 absolute whitespace-nowrap">
+            <Column
+              :columns="form.custom_retrospective_format.retrospective_tabs"
+              @removed="handleRemoveColumn"
+              @edited="handleEditColumn"
+            />
+
+            <div
+              class="align-middle cursor-pointer"
+              @click="addColumnModal.show()"
+              v-if="form.custom_retrospective_format.retrospective_tabs.length == 0"
+            >
+              <div
+                class="flex items-center justify-center px-3 py-2 bg-[#2d96ff12] w-[300px] h-[100px] rounded-md border border-primary border-dashed text-primary hover:bg-primary hover:text-white"
+              >
+                <div class="mr-3">
+                  <Fa :icon="['fal', 'plus']" size="2xl" />
+                </div>
+                <div>
+                  <h5 class="mb-0 line-clamp-2 text-lg font-semibold">Add Column</h5>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="absolute right-4 bottom-4"
+          v-if="form.custom_retrospective_format.retrospective_tabs.length"
+        >
+          <button
+            type="button"
+            class="px-3 py-2 text-white bg-primary leading-normal font-normal rounded-md hover:bg-blue-700 focus:outline-none"
+            @click.prevent="addColumnModal.show()"
+          >
+            <span class="mr-1">
+              <Fa :icon="['fal', 'plus']" />
+            </span>
+            Add Column
+          </button>
         </div>
       </div>
+      <ColumnModal
+        ref="addColumnModal"
+        :form="newForm"
+        title="Add Column"
+        @submit="handleCreatedColumn"
+      />
     </div>
   </div>
 </template>
@@ -99,9 +143,11 @@
 <script setup>
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import FormTextarea from '@/components/atomic-design/molecules/FormTextarea.vue'
-import AddColumn from './components/AddColumn.vue'
+import Column from './components/Column.vue'
+import ColumnModal from './components/ColumnModal.vue'
 import ChooseImage from './components/ChooseImage.vue'
 
+import Form from '@/lib/Form'
 import { ref } from 'vue'
 
 const props = defineProps({
@@ -112,4 +158,28 @@ const props = defineProps({
 })
 
 const chooseRetroFormatImage = ref(null)
+const addColumnModal = ref(null)
+const newForm = ref(new Form({ image: null, name: null, description: null }))
+
+function handleCreatedColumn(column) {
+  props.form.custom_retrospective_format.retrospective_tabs.push({
+    temp_id: new Date().getTime(),
+    name: column.name,
+    description: column.description,
+    image: column.image,
+    sort: props.form.custom_retrospective_format.retrospective_tabs.length + 1
+  })
+}
+
+function handleRemoveColumn(temp_id) {
+  props.form.custom_retrospective_format.retrospective_tabs =
+    props.form.custom_retrospective_format.retrospective_tabs.filter((i) => i.temp_id != temp_id)
+}
+
+function handleEditColumn(column) {
+  props.form.custom_retrospective_format.retrospective_tabs =
+    props.form.custom_retrospective_format.retrospective_tabs.map((tab) => {
+      return tab.temp_id == column.temp_id ? { ...tab, ...column } : tab
+    })
+}
 </script>
