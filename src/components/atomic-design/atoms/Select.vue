@@ -8,7 +8,7 @@
     >
     <select
       id="selects"
-      class="select-icon border border-gray-300 text-gray-900 text-base focus:ring-blue-500 focus:border-blue-500 block w-full"
+      class="select-icon border border-gray-300 text-gray-900 text-base block w-full no-focus no-focus-visible focus:ring-2 focus:ring-blue-300"
       :class="padding + rounded"
       @change="handleUpdate"
     >
@@ -70,10 +70,17 @@ function handleUpdate(event) {
 }
 </script>
 
-<style scoped>
+<style type="scss" scoped>
 .select-icon {
   background: #fff
     url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='5'%3E%3Cpath fill='%232F385B' d='M2 0L0 2h4zm0 5L0 3h4z'/%3E%3C/svg%3E")
     no-repeat right 0.75rem center/8px 10px;
+}
+
+.no-focus:focus {
+  border: none;
+}
+.no-focus-visible:focus-visible {
+  outline: none !important;
 }
 </style>

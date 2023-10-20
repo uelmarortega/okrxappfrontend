@@ -1,7 +1,7 @@
 <template>
   <div v-permission="'WIN:WIN Reports.view-all|WIN:WIN Reports.view-own'">
     <div
-      class="px-3 mt-[1rem] mb-[0.2rem] flex items-center whitespace-nowrap"
+      class="px-3 mt-[0.6rem] mb-[0.6rem] flex items-center whitespace-nowrap"
       v-if="currentRoute == 'win_wins.list'"
     >
       <div class="mr-auto flex items-center">
