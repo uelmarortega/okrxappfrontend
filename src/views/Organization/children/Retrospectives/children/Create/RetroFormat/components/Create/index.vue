@@ -154,7 +154,7 @@ const props = defineProps({
   form: {
     type: Object,
     required: true
-  }
+  },
 })
 
 const chooseRetroFormatImage = ref(null)

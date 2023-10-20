@@ -58,11 +58,11 @@
 <script setup>
 import Modal from '@/components/atomic-design/molecules/Modal.vue'
 
-import { retroFormats } from '@/composables/utils/Retrospective/useRetroFormats'
-import { computed, ref } from 'vue'
+import { computed, ref, inject } from 'vue'
 
 const modal = ref(null)
 const selectedImage = ref(null)
+const retroFormats = inject('retroFormats')
 
 const emit = defineEmits(['selected'])
 

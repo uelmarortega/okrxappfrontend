@@ -64,6 +64,7 @@ import Create from './components/Create/index.vue'
 import CustomFormatIcon from '@/components/atomic-design/atoms/icons/retrospective/CustomFormat.vue'
 
 import { retroFormats } from '@/composables/utils/Retrospective/useRetroFormats'
+import { provide } from 'vue'
 
 const props = defineProps({
   form: {
@@ -79,4 +80,6 @@ function selectRetroFormat(name: string) {
 function isRetroFormatSelected(name: string) {
   return props.form.retrospective_format == name
 }
+
+provide('retroFormats', retroFormats)
 </script>
