@@ -4,7 +4,7 @@
       type="radio"
       :value="value"
       :name="name"
-      class="w-4 h-4 text-blue-600 bg-white border-gray-500 focus:ring-blue-200 focus:ring-[3px] focus:ring-offset-0"
+      class="w-4 h-4 text-blue-600 bg-white border-gray-500 focus:ring-blue-300 focus:ring-[3px] focus:ring-offset-0"
       :checked="checked"
       :disabled="disabled"
       @change="$emit('update:modelValue', $event.target.value)"

@@ -1,27 +1,21 @@
 <template>
-  <PerfectScrollbar
-    ref="scrollbar"
-    :options="{ wheelPropagation: false }"
-    @ps-y-reach-end="onReachEnd"
-  >
-    <div :class="containerClass">
-      <div v-for="(item, index) in items" :key="identifierField ? item[identifierField] : index">
-        <slot name="body" v-bind="item" />
-      </div>
-      <div v-if="isBusy" class="animate-pulse flex space-x-4">
-        <div class="flex-1 p-3">
-          <div class="space-y-3">
-            <div class="h-2 bg-slate-400 rounded"></div>
-            <div class="grid grid-cols-3 gap-4">
-              <div class="h-2 bg-slate-400 rounded col-span-2"></div>
-              <div class="h-2 bg-slate-200 rounded col-span-1"></div>
-            </div>
-            <div class="h-2 bg-slate-400 rounded"></div>
+  <PerfectScrollbar ref="scrollbar" :options="{ wheelPropagation: false }" @ps-y-reach-end="onReachEnd">
+    <div v-for="(item, index) in items" :key="identifierField ? item[identifierField] : index">
+      <slot name="body" v-bind="item" />
+    </div>
+    <div v-if="isBusy" class="animate-pulse flex space-x-4">
+      <div class="flex-1 p-3">
+        <div class="space-y-3">
+          <div class="h-2 bg-slate-300 rounded"></div>
+          <div class="grid grid-cols-3 gap-4">
+            <div class="h-2 bg-slate-300 rounded col-span-2"></div>
+            <div class="h-2 bg-slate-200 rounded col-span-1"></div>
           </div>
+          <div class="h-2 bg-slate-300 rounded"></div>
         </div>
       </div>
-      <div v-else-if="noResult" class="text-gray-500 p-2">No Result</div>
     </div>
+    <div v-else-if="noResult" class="text-gray-500 p-2">No Result</div>
   </PerfectScrollbar>
 </template>
 <script setup lang="ts">

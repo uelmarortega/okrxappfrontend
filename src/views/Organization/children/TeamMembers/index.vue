@@ -1,7 +1,7 @@
 <template>
   <div v-permission="'Team Members.view-all'">
     <div
-      class="px-3 mt-[1rem] mb-[0.2rem] flex items-center whitespace-nowrap"
+      class="px-3 mt-[0.6em] mb-[0.6rem] flex items-center whitespace-nowrap"
       v-if="currentRoute == 'members.list'"
     >
       <div class="mr-auto flex items-center">

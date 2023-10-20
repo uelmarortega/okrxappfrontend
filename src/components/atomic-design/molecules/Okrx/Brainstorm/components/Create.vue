@@ -15,13 +15,14 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref } from "vue";
+import { ref } from 'vue'
+import { Input } from 'flowbite-vue'
 
 // lib
-import Form from "@/lib/Form";
+import Form from '@/lib/Form'
 
 // common components
-import { okrxStore } from "@/stores/okrx/okrx";
+import { okrxStore } from '@/stores/okrx/okrx'
 
 const props = defineProps({
   okrxableId: {
@@ -35,7 +36,7 @@ const props = defineProps({
   order: {
     type: Number,
     default: 0
-  },
+  }
 })
 
 // state
@@ -54,7 +55,8 @@ function submit() {
   form.value.okrxable_type = props.okrxableType
   form.value.order = props.order
 
-  okrxStore().post(form.value)
+  okrxStore()
+    .post(form.value)
     .then(() => {
       form.value.reset()
     })

@@ -5,7 +5,10 @@
       <div class="space-y-2">
         <div class="flex items-center justify-between">
           <div>
-            <label for="auto_rotate_members" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+            <label
+              for="auto_rotate_members"
+              class="text-[.875rem] leading-normal text-gray-600 font-normal"
+            >
               Auto-Rote Members
             </label>
           </div>
@@ -26,7 +29,10 @@
       </div>
       <div class="space-y-2">
         <div>
-          <p for="auto_rotate_members" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+          <p
+            for="auto_rotate_members"
+            class="text-[.875rem] leading-normal text-gray-600 font-normal"
+          >
             Rotation
           </p>
         </div>
@@ -37,15 +43,15 @@
               type="radio"
               value="loop"
               name="presenters_rotation"
-              class="w-4 h-4 text-blue-600 bg-white border-gray-500 focus:ring-blue-200 focus:ring-[3px] focus:ring-offset-0"
+              class="w-4 h-4 text-blue-600 bg-white border-gray-500 focus:ring-blue-300 focus:ring-[3px] focus:ring-offset-0"
               :checked="form.presenters_rotation === 'loop'"
             />
-            <Fa :icon="['fal', 'retweet']"  class="ml-2 mr-1 text-gray-700"/>
+            <Fa :icon="['fal', 'retweet']" class="ml-2 mr-1 text-gray-700" />
             <label
               for="presenters_rotation"
               class="text-[.875rem] font-normal leading-normal text-gray-700"
             >
-            Loop
+              Loop
             </label>
           </div>
           <div class="flex items-center">
@@ -54,15 +60,15 @@
               type="radio"
               value="shuffle"
               name="presenters_rotation"
-              class="w-4 h-4 text-blue-600 bg-white border-gray-500 focus:ring-blue-200 focus:ring-[3px] focus:ring-offset-0"
+              class="w-4 h-4 text-blue-600 bg-white border-gray-500 focus:ring-blue-300 focus:ring-[3px] focus:ring-offset-0"
               :checked="form.presenters_rotation === 'shuffle'"
             />
-            <Fa :icon="['fal', 'random']"  class="ml-2 mr-1 text-gray-700"/>
+            <Fa :icon="['fal', 'random']" class="ml-2 mr-1 text-gray-700" />
             <label
               for="presenters_rotation"
               class="text-[.875rem] font-normal leading-normal text-gray-700"
             >
-            Shuffle
+              Shuffle
             </label>
           </div>
         </div>

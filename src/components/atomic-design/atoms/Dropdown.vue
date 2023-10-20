@@ -18,7 +18,7 @@
       <div
         v-show="open"
         class="absolute z-50 mt-2 rounded-md shadow-lg"
-        :class="[widthClass, alignmentClasses]"
+        :class="[widthClass, alignmentClasses, forceWidth]"
         style="display: none"
         @click="open = dontCloseOnContentClick"
       >
@@ -49,7 +49,8 @@ const props = defineProps({
   dontCloseOnContentClick: {
     type: Boolean,
     default: false
-  }
+  },
+  fullWidth: Boolean
 })
 
 const closeOnEscape = (e) => {
@@ -74,6 +75,12 @@ const alignmentClasses = computed(() => {
     return 'origin-top-right right-0'
   } else {
     return 'origin-top'
+  }
+})
+
+const forceWidth = computed(() => {
+  if (props.fullWidth) {
+    return '!w-full'
   }
 })
 

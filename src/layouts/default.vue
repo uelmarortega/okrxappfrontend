@@ -7,7 +7,7 @@
         <template v-slot:sidebar="{ isMinimized }">
           <Sidebar class="sidebar" :isMinimized="isMinimized" />
         </template>
-        <router-view class="h-full"/>
+        <router-view class="h-full" />
       </CustomMultipane>
     </div>
   </div>
@@ -18,11 +18,9 @@
 import Header from '@/components/LayoutComponents/Header/index.vue'
 import Sidebar from '@/components/LayoutComponents/Sidebar/index.vue'
 import CustomMultipane from '@/components/LayoutComponents/CustomMultipane.vue'
-
 </script>
 <style scoped lang="scss">
 .main-content {
-
   .sidebar,
   .main-view {
     position: absolute;
