@@ -30,7 +30,7 @@
     </div>
     <div v-else>
       <Controls :video-room="videoRoom" :leaveUrl="leaveUrl" />
-      <FloatingVideoFeed :video-room="videoRoom" />
+      <FloatingVideoFeed :video-room="videoRoom" :disableFloatingVideoFeedForUserIds="disableFloatingVideoFeedForUserIds" />
       <ConnectionDialog />
       <Encouragements :video-room="videoRoom"/>
     </div>
@@ -71,6 +71,10 @@ const props = defineProps({
   leaveUrl: {
     type: [Object,String],
     default: () => ({ name: 'dashboard' })
+  },
+  disableFloatingVideoFeedForUserIds: {
+    type: Array as PropType<number[]>,
+    required: true
   },
 })
 

@@ -59,7 +59,7 @@ export default function useCrud(options: {
   }
 
   const remove = (entry: { [x: string]: any }) => {
-    const index = entries.value.findIndex((i: any) => i[options.resource.identifier] != entry[options.resource.identifier])
+    const index = entries.value.findIndex((i: any) => i[options.resource.identifier] == entry[options.resource.identifier])
 
     if (index != -1) {
       entries.value.splice(index, 1)
@@ -139,7 +139,7 @@ export default function useCrud(options: {
 
   const post = (
     form: { post: (arg0: string, arg1: { signal: any }) => Promise<{ data: { data: any } }> },
-    abort_controller: any = null
+    abort_controller: AbortController = null
   ) => {
     return new Promise((resolve, reject) => {
       form
@@ -160,7 +160,7 @@ export default function useCrud(options: {
   const patch = (
     id: number,
     form: { patch: (arg0: string, arg1: { signal: any }) => Promise<{ data: { data: any } }> },
-    abort_controller = null,
+    abort_controller: AbortController = null,
     immediate: boolean = false
   ) => {
     return new Promise((resolve, reject) => {

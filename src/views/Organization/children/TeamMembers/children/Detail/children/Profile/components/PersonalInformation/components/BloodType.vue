@@ -1,5 +1,5 @@
 <template>
-    <div class="position-relative">
+    <div class="relative">
       
       <p class="mb-1 text-gray-600">Blood Type</p>
       <div class="flex flex-row">

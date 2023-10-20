@@ -1,5 +1,5 @@
 <template>
-  <button @click="submit" class="py-1 px-3 focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center text-white bg-success">
+  <button @click="submit" class="py-1 px-2 text-md focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center text-white bg-success">
     <Fa class="mr-2" :icon="['fal', 'circle-play']" />
     Start
   </button>

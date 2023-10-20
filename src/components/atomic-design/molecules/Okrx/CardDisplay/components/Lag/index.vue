@@ -12,7 +12,7 @@
       <div @click="editCurrentValue" class="cursor-pointer h-[30px] absolute w-full bottom-[0px]"></div>
       <ProgressInput ref="progressInput" @blur="isEditing = false" v-show="isEditing" class="w-full absolute bottom-[1px] z-20" :okrx="okrx" />
 
-      <div class="flex relative p-2 cursor-default" @click="editOkrx">
+      <div class="flex relative p-2 cursor-default">
         <div class="font-semibold" v-tippy="'Start'">
           <!-- start value -->
           {{ useOkrxMeasurementType().getValueWithMeasurementTypeStr(okrx.measurement_type, okrx.start_value) }}
@@ -58,7 +58,6 @@
         </div>
       </div>
     </div>
-    <OkrxEditModal :okrx="okrx" ref="okrxEditModal"/>
   </div>
 </template>
 <script setup lang="ts">
@@ -76,9 +75,6 @@ import useFullNamePreview from '@/composables/utils/Okrx/Lag/useFullNamePreview'
 // types
 import type { Okrx } from '@/types/Okrx/Okrx'
 
-// common components
-import OkrxEditModal from '@/components/atomic-design/molecules/Okrx/EditModal/index.vue'
-
 // relative components
 import ProgressInput from './components/ProgressInput.vue'
 
@@ -90,7 +86,6 @@ const props = defineProps({
 })
 
 // state
-const okrxEditModal = ref<typeof OkrxEditModal>()
 const isEditing = ref(false)
 const progressInput = ref<typeof ProgressInput>()
 
@@ -121,7 +116,8 @@ function editCurrentValue() {
     progressInput.value?.focus()
   })
 }
-function editOkrx() {
-  okrxEditModal.value?.show()
-}
+
+defineExpose({
+  editCurrentValue
+})
 </script>

@@ -1,9 +1,9 @@
 <template>
   <div class="min-w-[100px] min-h-[100px] relative rounded bg-gray-900 text-white" :class="{ 'ring-4': isSpeaking }">
-    <VideoPlayer @click="expandView" :is-self="isSelf" :video-feed="videoRemoteFeed" v-if="isVideoEnabled" class="cursor-pointer rounded absolute object-cover w-[100%] h-[100%]" ref="videoElement" autoplay />
+    <VideoPlayer @click="expandView" :is-self="isSelf" :video-feed="videoRemoteFeed" v-if="isVideoEnabled" class="cursor-pointer rounded absolute object-cover w-[100%] h-[100%]" ref="videoElement" />
     <div class="absolute top-[50%] w-full translate-y-[-50%]" v-else>
       <div class="text-center p-3">
-        <UserAvatar :user="user" class="mx-auto mb-2" :size="40" />
+        <UserAvatar :user="user" class="inline-block mb-2" :size="40" />
         <div>
           <div class="truncate">{{ user.profile?.full_name }}</div>
           <div class="truncate text-gray-400 text-xs">{{ user.profile?.role }}</div>
@@ -26,19 +26,19 @@
 import { type PropType, computed, watch, ref } from 'vue';
 import { Spinner } from 'flowbite-vue';
 
+// composables
+import useSoundMeter from '@/composables/utils/VideoRoom/useSoundMeter';
+
 // types
 import type { VideoRoomUser } from '@/types/VideoRoom/VideoRoomUser';
-import { videoRoomStore } from '@/stores/video_room/video_room';
-import useSoundMeter from '@/composables/utils/VideoRoom/useSoundMeter';
+import type { User } from '@/types/User/User';
 
 // enum
 import IceState from '@/enum/modules/video_room/IceState'
 
-// types
-import type { User } from '@/types/User/User';
-
 // store
 import { userStore } from '@/stores/user';
+import { videoRoomStore } from '@/stores/video_room/video_room';
 
 // common components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue';
@@ -88,9 +88,6 @@ function expandView() {
 }
 
 watch(() => soundMeter.value, () => {
-  if (!isSelf.value) {
-    console.log('soundMeter', soundMeter.value)
-  }
   if (soundMeter.value) {
     soundMeterComposable.setSoundMeter(soundMeter.value)
   }

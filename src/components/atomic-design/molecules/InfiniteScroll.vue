@@ -3,24 +3,25 @@
     ref="scrollbar"
     :options="{ wheelPropagation: false }"
     @ps-y-reach-end="onReachEnd"
-    class="bg-white rounded shadow-md top-[0px] z-50"
   >
-    <div v-for="(item, index) in items" :key="identifierField ? item[identifierField] : index">
-      <slot name="body" v-bind="item" />
-    </div>
-    <div v-if="isBusy" class="animate-pulse flex space-x-4">
-      <div class="flex-1 p-3">
-        <div class="space-y-3">
-          <div class="h-2 bg-slate-400 rounded"></div>
-          <div class="grid grid-cols-3 gap-4">
-            <div class="h-2 bg-slate-400 rounded col-span-2"></div>
-            <div class="h-2 bg-slate-200 rounded col-span-1"></div>
+    <div :class="containerClass">
+      <div v-for="(item, index) in items" :key="identifierField ? item[identifierField] : index">
+        <slot name="body" v-bind="item" />
+      </div>
+      <div v-if="isBusy" class="animate-pulse flex space-x-4">
+        <div class="flex-1 p-3">
+          <div class="space-y-3">
+            <div class="h-2 bg-slate-400 rounded"></div>
+            <div class="grid grid-cols-3 gap-4">
+              <div class="h-2 bg-slate-400 rounded col-span-2"></div>
+              <div class="h-2 bg-slate-200 rounded col-span-1"></div>
+            </div>
+            <div class="h-2 bg-slate-400 rounded"></div>
           </div>
-          <div class="h-2 bg-slate-400 rounded"></div>
         </div>
       </div>
+      <div v-else-if="noResult" class="text-gray-500 p-2">No Result</div>
     </div>
-    <div v-else-if="noResult" class="text-gray-500 p-2">No Result</div>
   </PerfectScrollbar>
 </template>
 <script setup lang="ts">
@@ -34,7 +35,7 @@ import type { Store } from '@/types/Store'
 const props = defineProps({
   query: {
     type: Object,
-    required: true
+    default: () => ({})
   },
   store: {
     type: Object as PropType<Store>,
@@ -42,7 +43,11 @@ const props = defineProps({
   },
   identifierField: {
     type: String
-  }
+  },
+  containerClass: {
+    type: String,
+    default: ''
+  },
 })
 
 // state
@@ -101,6 +106,11 @@ onUnmounted(() => {
   if (abortController.value) {
     abortController.value.abort()
   }
+})
+
+defineExpose({
+  fetch,
+  reset
 })
 
 watch(

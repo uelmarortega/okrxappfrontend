@@ -81,6 +81,8 @@ import {
   faUserPlus,
   faEye,
   faClock,
+  faTriangleExclamation,
+  faArrowRotateLeft
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -128,9 +130,19 @@ import {
   faVideo as faVideoSolid,
   faSquare as faSquareSolid,
   faWindowMinimize as faWindowMinimizeSolid,
+  faMessageLines as faMessageLinesSolid,
+  faSignalBars as faSignalBarsSolid,
+  faChartLine as faChartLineSolid,
+  faFileLines as faFileLinesSolid,
+  faChartNetwork as faChartNetworkSolid,
 } from '@fortawesome/pro-solid-svg-icons'
 
+import {
+  faBoxArchive as faBoxArchiveDuotone,
+} from '@fortawesome/pro-duotone-svg-icons'
+
 library.add(
+  faBoxArchiveDuotone,
   faArrowLeft,
   faArrowRight,
   faArrowRotateRight,
@@ -255,6 +267,13 @@ library.add(
   faUserPlus,
   faEye,
   faClock,
+  faMessageLinesSolid,
+  faSignalBarsSolid,
+  faChartLineSolid,
+  faFileLinesSolid,
+  faChartNetworkSolid,
+  faTriangleExclamation,
+  faArrowRotateLeft
 )
 
 export default {

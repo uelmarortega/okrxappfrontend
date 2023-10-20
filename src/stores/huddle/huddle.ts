@@ -4,6 +4,7 @@ import { huddleUserStore } from './huddle_user'
 import type { Huddle } from '@/types/Huddle/Huddle'
 import { videoRoomStore } from '../video_room/video_room'
 import { sessionStore } from '../session/session'
+import { authStore } from '../auth'
 
 export const huddleStore = defineStore('huddle', () => {
   const crud = useCrud({
@@ -27,7 +28,17 @@ export const huddleStore = defineStore('huddle', () => {
     }
   })
 
+  /**
+   * Listen to Broadcast Channel
+   */
+  const listen = (huddle_id: string) => {
+    let channel_name = `organizations.${authStore().currentOrganization?.organization_id}.huddles.${huddle_id}`
+
+    return crud.listen(channel_name)
+  }
+
   return {
-    ...crud
+    ...crud,
+    listen
   }
 })

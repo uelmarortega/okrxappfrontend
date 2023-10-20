@@ -3,8 +3,7 @@
     <Dropdown dontCloseOnContentClick align="right" width="[350px]">
       <template #trigger>
         <Button class="py-[0.5rem]" color="light" @click="loadClient">
-          Filter by Client<span v-if="selectedClient">: {{ selectedClient }}</span></Button
-        >
+          Filter by Client<span v-if="selectedClient">: {{ selectedClient }}</span></Button>
       </template>
 
       <template #content>
@@ -12,27 +11,19 @@
           <div class="font-regular p-3">Select Client</div>
 
           <!-- selected section -->
-          <div class="border p-2 flex" v-if="selectedClient">
+          <div class="p-2 flex border-t" v-if="selectedClient">
             <p>{{ selectedClient }}</p>
 
-            <button
-              type="button"
-              class="absolute right-[0px] ml-auto px-3 hover:text-red-500"
-              @click="unselect"
-            >
+            <button type="button" class="absolute right-[0px] ml-auto px-3 hover:text-red-500" @click="unselect">
               <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" />
             </button>
           </div>
 
-          <InfiniteScroll
-            v-if="loaded && !selectedClient"
-            :query="{}"
-            :store="organizationStore()"
+          <InfiniteScroll v-if="loaded && !selectedClient" :store="organizationStore()"
             identifier-field="organization_id"
-            class="!absolute w-full max-h-[350px] top-full translate-y-[1px]"
-          >
+            class="max-h-[350px] bg-white border-t">
             <template v-slot:body="item">
-              <div class="cursor-pointer px-3 py-1" @click="selectClient(item)">
+              <div class="cursor-pointer px-3 py-1 hover:bg-gray-100" @click="selectClient(item)">
                 {{ item.name }}
               </div>
             </template>
@@ -67,6 +58,7 @@ function loadClient() {
 }
 
 function unselect() {
+  emits('clientSelected', null)
   selectedClient.value = null
 }
 </script>

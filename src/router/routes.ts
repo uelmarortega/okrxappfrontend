@@ -68,6 +68,26 @@ export default [
                     name: 'huddle.main.task_priorities',
                     component: () => import('@/views/Organization/children/Huddles/children/Detail/children/Main/children/TaskPriorities/index.vue')
                   },
+                  {
+                    path: 'power_moves',
+                    name: 'huddle.main.power_moves',
+                    component: () => import('@/views/Organization/children/Huddles/children/Detail/children/Main/children/PowerMoves/index.vue')
+                  },
+                  {
+                    path: 'kpis',
+                    name: 'huddle.main.kpis',
+                    component: () => import('@/views/Organization/children/Huddles/children/Detail/children/Main/children/Kpis/index.vue')
+                  },
+                  {
+                    path: 'history',
+                    name: 'huddle.main.history',
+                    component: () => import('@/views/Organization/children/Huddles/children/Detail/children/Main/children/History/index.vue')
+                  },
+                  {
+                    path: 'okrxs',
+                    name: 'huddle.main.okrxs',
+                    component: () => import('@/views/Organization/children/Huddles/children/Detail/children/Main/children/Okrxs/index.vue')
+                  },
                 ],
               },
             ],
@@ -113,7 +133,7 @@ export default [
           {
             path: 'list',
             name: 'one_on_ones.list',
-            component: () => import('@/views/Organization/children/OneOnOnes/children/OneOnOnes/List/index.vue'),
+            component: () => import('@/views/Organization/children/OneOnOnes/children/List/index.vue'),
           },
           {
             path: 'create',
@@ -136,7 +156,19 @@ export default [
               }
             ],
           },
-
+          {
+            path: ':one_on_one_id',
+            name: 'one_on_one',
+            component: () => import('@/views/Organization/children/OneOnOnes/children/Detail/index.vue'),
+            redirect: { name: "one_on_one.main" },
+            children: [
+              {
+                path: '1on1-room',
+                name: 'one_on_one.main',
+                component: () => import('@/views/Organization/children/OneOnOnes/children/Detail/children/Main/index.vue'),
+              },
+            ],
+          },
         ]
       },
       {

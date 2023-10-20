@@ -1,5 +1,5 @@
 <template>
-  <div v-if="okrx.status == 'active'" class="flex">
+  <div v-if="okrx.status != Status.Draft" class="flex">
     <div class="p-2 border-r">
       <KeyResultIcon v-tippy="'Key Result'" />
     </div>
@@ -18,8 +18,8 @@
 // npm dependencies
 import { onMounted, ref, watch, type PropType } from 'vue';
 
-// lib
-import Form from "@/lib/Form";
+// types
+import type { Okrx } from '@/types/Okrx/Okrx';
 
 // store
 import { okrxStore } from '@/stores/okrx/okrx';
@@ -27,7 +27,7 @@ import { okrxStore } from '@/stores/okrx/okrx';
 // common components
 import KeyResultIcon from '@/components/atomic-design/atoms/icons/okrx/KeyResult.vue';
 import CardDisplay from '@/components/atomic-design/molecules/Okrx/CardDisplay/index.vue'
-import type { Okrx } from '@/types/Okrx/Okrx';
+import Status from '@/enum/modules/okrx/Status';
 
 const props = defineProps({
   okrx: {

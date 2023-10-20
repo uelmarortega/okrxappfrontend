@@ -18,17 +18,17 @@
           <XFactorIcon />
         </button>
         <Converter :okrx="okrx" v-if="showConvertButton"/>
-        <Options :okrx="okrx"/>
+        <Options @restored="$emit('restored')" :okrx="okrx"/>
       </div>
     </div>
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, onMounted, ref, watch } from 'vue';
+import { computed, onMounted, ref, watch, type PropType } from 'vue';
 
-// lib
-import Form from "@/lib/Form";
+// types
+import type { Okrx } from '@/types/Okrx/Okrx';
 
 // store
 import { okrxStore } from '@/stores/okrx/okrx';
@@ -44,7 +44,7 @@ import Converter from './components/Converter/index.vue'
 
 const props = defineProps({
   okrx: {
-    type: Object,
+    type: Object as PropType<Okrx>,
     required: true
   },
   inputClass: {
@@ -59,7 +59,7 @@ const props = defineProps({
   },
 })
 
-defineEmits(['showKeyResult', 'showXFactor'])
+defineEmits(['showKeyResult', 'showXFactor', 'restored'])
 
 // state
 const form: any = ref(new Form({
