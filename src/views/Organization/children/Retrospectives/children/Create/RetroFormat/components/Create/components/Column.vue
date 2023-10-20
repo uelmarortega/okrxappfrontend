@@ -10,12 +10,14 @@
   >
     <transition-group type="transition" name="flip-list">
       <div
-        class="bg-[#f2f2f2] w-[300px] align-middle h-[100px] rounded-md py-2 px-3 border relative"
+        class="bg-[#f2f2f2] w-[300px] align-middle h-[100px] rounded-md py-2 px-3 border relative whitespace-nowrap"
         v-for="(column, index) in columns"
         :key="index"
+        @mouseover="hoveredDiv = column.temp_id"
+        @mouseleave="hoveredDiv = null"
       >
         <div class="flex">
-          <div class="flex items-center gap-x-2 grow">
+          <div class="flex items-start gap-x-1 grow">
             <div v-if="column.image">
               <component
                 :is="column.image"
@@ -23,25 +25,32 @@
               ></component>
             </div>
             <div class="grow">
-              <h5 class="mb-0 line-clamp-1 max-w-48" :id="'column_name_'+index">
+              <h5
+                class="mb-0 overflow-ellipsis whitespace-nowrap overflow-hidden"
+                :class="[column.image ? 'w-48' : 'w-60']"
+                :id="'column_name_' + index"
+              >
                 {{ column.name }}
               </h5>
               <Tooltip
                 ref="tooltip"
                 placement="top"
-                :triggerElId="'column_name_'+index"
+                :triggerElId="'column_name_' + index"
                 size="sm"
-                class="w-min"
+                class="max-w-48"
               >
                 <span class="capitalize">{{ column.name }}</span>
               </Tooltip>
-              <div class="text-gray-500 text-sm w-48 line-clamp-1" :id="'column_description_'+index">
+              <div
+                class="text-gray-500 text-sm line-clamp-3 absolute whitespace-break-spaces"
+                :id="'column_description_' + index"
+              >
                 {{ column.description }}
               </div>
               <Tooltip
                 ref="tooltip"
                 placement="bottom"
-                :triggerElId="'column_description_'+index"
+                :triggerElId="'column_description_' + index"
                 size="sm"
                 class="w-min"
               >
@@ -50,7 +59,7 @@
             </div>
           </div>
           <div class="ml-auto">
-            <Dropdown text="left" placement="left">
+            <Dropdown text="left" placement="left" class="!absolute right-2">
               <template #trigger>
                 <span class="cursor-pointer px-1">
                   <Fa :icon="['fas', 'ellipsis']"></Fa>
@@ -75,9 +84,10 @@
         </div>
 
         <div
-          class="active:cursor-grabbing cursor-grab handle block absolute bg-white rounded border translate-x-[-50%] p-[2px] top-[40%] left-0"
+          class="active:cursor-grabbing cursor-grab handle block absolute bg-white px-0.5 py-0.5 border translate-x-[-50%] p-[2px] top-[35%] left-0 shadow-sm"
+          v-show="hoveredDiv === column.temp_id"
         >
-          <Fa :icon="['fas', 'grip-dots-vertical']" />
+          <Fa :icon="['fas', 'grip-dots-vertical']" class="text-gray-400" />
         </div>
       </div>
     </transition-group>
@@ -106,6 +116,7 @@ const emit = defineEmits(['removed', 'edited'])
 
 const selectedColumn = ref(new Form())
 const editColumnModal = ref(null)
+const hoveredDiv = ref(null)
 const dragOptions = computed(() => {
   return {
     animation: 0,
