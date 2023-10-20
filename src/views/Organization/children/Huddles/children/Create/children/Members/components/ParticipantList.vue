@@ -12,8 +12,8 @@
         <div
           class="flex justify-between p-2 border border-gray-200 rounded-md"
           v-for="participant in participants"
-          :key="participant.user.user_id"
-          @mouseover="hoveredDiv = participant.user.user_id"
+          :key="participant.user_id"
+          @mouseover="hoveredDiv = participant.user_id"
           @mouseleave="hoveredDiv = null"
         >
           <div class="flex items-start gap-x-2">
@@ -21,20 +21,20 @@
               id="huddle-members"
               class="text-base font-semibold !text-gray-500"
               :size="42"
-              :user="participant.user"
+              :user="participant"
             />
             <div>
               <p class="text-gray-900 font-semibold leading-normal">
-                {{ participant.user.profile.full_name }}
+                {{ participant.profile.full_name }}
                 <span
                   class="text-gray-500 text-sm"
-                  v-if="participant.user.user_id === authStore().user.user_id"
+                  v-if="participant.user_id === authStore().user.user_id"
                 >
                   (You)
                 </span>
               </p>
               <p class="text-sm text-gray-500">
-                {{ participant.user.profile.role }}
+                {{ participant.profile.role }}
               </p>
             </div>
           </div>
@@ -43,11 +43,11 @@
               <Fa
                 :icon="['fal', 'times']"
                 class="text-red-500"
-                v-show="hoveredDiv === participant.user.user_id"
-                @click="$emit('removeParticipant', participant.user.user_id)"
+                v-show="hoveredDiv === participant.user_id"
+                @click="$emit('removeParticipant', participant.user_id)"
               />
             </div>
-            <div class="flex items-center gap-x-2" v-if="hasDuration">
+            <div class="flex items-center gap-x-2" v-if="participant.duration">
               <Fa :icon="['fal', 'clock']" class="text-gray-500" />
               <p class="text-gray-500 text-sm">{{ participant.duration }} mins</p>
             </div>
@@ -68,10 +68,6 @@ const props = defineProps({
   participants: {
     type: Array,
     required: true
-  },
-  hasDuration: {
-    type: Boolean,
-    default: true
   }
 })
 
@@ -79,7 +75,7 @@ const hoveredDiv = ref(null)
 const dragOptions = computed(() => {
   return {
     animation: 0,
-    group: 'description',
+    group: 'huddle_participants',
     disabled: false,
     ghostClass: 'ghost'
   }

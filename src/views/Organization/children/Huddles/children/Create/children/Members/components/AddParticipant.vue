@@ -117,7 +117,7 @@ onMounted(() => {
 useOnClickOutside(results, handleClickOutside)
 
 const filteredUsers = computed(() => {
-  if (props.selectedUsers.length) {
+  if (props.selectedUsers.length && users.value) {
     return users.value.filter((i) => !props.selectedUsers.includes(i.user_id))
   }
 
@@ -175,8 +175,8 @@ function enter(event) {
 
 function selectUser(user) {
   emit('userSelect', {
-    user: user,
-    duration: duration.value
+    ...user,
+    duration: props.hasDuration ? duration.value : null
   })
   reset()
 }

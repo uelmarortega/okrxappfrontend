@@ -7,7 +7,7 @@
       @remove-participant="removeMember"
       @sorted="handleSort"
     />
-    <AddParticipant label="Add Member" :selectedUsers="selectedMembers" @user-select="addMember" />
+    <AddParticipant label="Add Member" :selectedUsers="selectedUsers" @user-select="addMember" />
 
     <div class="mt-10">
       <h6 class="font-normal text-gray-900">Observers</h6>
@@ -18,13 +18,12 @@
       <ParticipantList
         :participants="observers"
         @remove-participant="removeObserver"
-        :hasDuration="false"
         @sorted="handleSort"
       />
       <AddParticipant
         label="Add Observer"
         :hasDuration="false"
-        :selectedUsers="selectedObservers"
+        :selectedUsers="selectedUsers"
         @user-select="addObserver"
       />
     </div>
@@ -35,7 +34,7 @@
 import ParticipantList from './components/ParticipantList.vue'
 import AddParticipant from './components/AddParticipant.vue'
 import { userStore } from '@/stores/user'
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 
 const props = defineProps({
   form: {
@@ -46,68 +45,63 @@ const props = defineProps({
 
 const members = ref([])
 const observers = ref([])
-const selectedMembers = ref([])
-const selectedObservers = ref([])
 const member_sort = ref(1)
 const observer_sort = ref(1)
+const selectedUsers = computed(() => {
+  return props.form.members.map((member) => member.user_id)
+})
 
 onMounted(() => {
   let authMember = userStore().entries.find((i) => i.user_id == props.form.members[0].user_id)
 
   members.value.push({
-    user: authMember,
+    ...authMember,
     duration: props.form.members[0].member_report_duration
   })
   member_sort.value += props.form.members[0].sort
 })
 
 function addMember(member) {
-  if (isAlreadyAdded(member.user.user_id)) {
+  if (isAlreadyAdded(member.user_id)) {
     return
   }
 
   addFormMember(member, 'member')
 
   members.value.push({
-    user: member.user,
+    ...member,
     duration: member.duration
   })
-
-  selectedMembers.value.push(member.user.user_id)
 }
 
 function removeMember(member_id) {
   removeFormMember(member_id, ['member', 'leader'])
-  members.value = members.value.filter((member) => member.user.user_id !== member_id)
-  selectedMembers.value = selectedMembers.value.filter((id) => id !== member_id)
+  members.value = members.value.filter((member) => member.user_id !== member_id)
   member_sort.value--
 }
 
 function addObserver(observer) {
-  if (isAlreadyAdded(observer.user.user_id)) {
+  if (isAlreadyAdded(observer.user_id)) {
     return
   }
 
-  addFormMember(observer, 'observer', false)
+  addFormMember(observer, 'observer')
 
   observers.value.push({
-    user: observer.user
+    ...observer
   })
-
-  selectedObservers.value.push(observer.user.user_id)
 }
 
 function removeObserver(observer_id) {
   removeFormMember(observer_id, 'observer')
-  observers.value = observers.value.filter((observer) => observer.user.user_id !== observer_id)
-  selectedObservers.value = selectedObservers.value.filter((id) => id !== observer_id)
+  observers.value = observers.value.filter((observer) => observer.user_id !== observer_id)
   observer_sort.value--
 }
 
-function addFormMember(member, role, hasDuration = true) {
+function addFormMember(member, role) {
   props.form.members.push({
-    user_id: member.user.user_id,
-    member_report_duration: hasDuration ? member.duration : null,
+    user_id: member.user_id,
+    member_report_duration: member.duration,
     role: role,
     sort: role === 'member' ? member_sort.value++ : observer_sort.value++
   })
@@ -128,7 +122,7 @@ function isAlreadyAdded(user_id) {
 
 function handleSort(members) {
   let re_sorted = members.map((i, index) => {
-    return { user_id: i.user.user_id, sort: index + 1 }
+    return { user_id: i.user_id, sort: index + 1 }
   })
 
   props.form.members = props.form.members.map((i) => {
