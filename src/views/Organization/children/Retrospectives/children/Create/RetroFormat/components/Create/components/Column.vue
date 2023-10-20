@@ -37,7 +37,7 @@
                 placement="top"
                 :triggerElId="'column_name_' + index"
                 size="sm"
-                class="max-w-48"
+                class="w-min"
               >
                 <span class="capitalize">{{ column.name }}</span>
               </Tooltip>

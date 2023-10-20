@@ -25,7 +25,11 @@
         <label for="retro_name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
           Individuals
         </label>
-        <div class="flex items-center justify-between border border-gray-300 px-4 py-3 rounded-md" v-for="user in users" :key="user.user_id">
+        <div
+          class="flex items-center justify-between border border-gray-300 px-4 py-3 rounded-md"
+          v-for="user in users"
+          :key="user.user_id"
+        >
           <div class="flex items-center gap-x-2">
             <UserAvatar
               id="retro_user_participant"
@@ -42,7 +46,10 @@
             <Fa :icon="['fal', 'trash-alt']" class="text-red-500" size="lg" />
           </div>
         </div>
-        <div class="p-4 bg-gray-200 flex items-center gap-x-2 rounded-md cursor-pointer" @click="showAddMember = !showAddMember">
+        <div
+          class="p-4 bg-gray-200 flex items-center gap-x-2 rounded-md cursor-pointer"
+          @click="showAddMember = !showAddMember"
+        >
           <Fa :icon="['fal', 'user-plus']" class="text-gray-700" />
           <h6 class="text-gray-700">Add Member</h6>
         </div>
@@ -56,10 +63,10 @@
 
 <script setup lang="ts">
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
-import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue';
+import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 
-import { authStore } from '@/stores/auth';
-import { onMounted, ref } from 'vue';
+import { authStore } from '@/stores/auth'
+import { onMounted, ref } from 'vue'
 
 const props = defineProps({
   form: {
@@ -69,7 +76,7 @@ const props = defineProps({
 })
 
 const showAddMember = ref(false)
-const users: any = ref([]) 
+const users: any = ref([])
 
 onMounted(() => {
   users.value.push({
