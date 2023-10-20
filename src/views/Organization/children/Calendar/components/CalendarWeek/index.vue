@@ -4,6 +4,8 @@
       <div class="grow text-center py-2">
         <DateNavigation :view="view" />
       </div>
+
+      <div class="px-3"></div>
     </div>
 
     <div class="grow flex flex-col">
@@ -32,7 +34,13 @@
           <div class="flex items-stretch">
             <div class="bg-white border-r" style="width: 150px"></div>
             <div class="grow relative" ref="calendar-items-container">
-              <Row :time="time" :row-height="rowHeight" v-for="time in times" :key="time.value" />
+              <Row
+                :time="time"
+                :rowHeight="rowHeight"
+                :weekDays="weekDays"
+                v-for="time in times"
+                :key="time.value"
+              />
             </div>
           </div>
         </PerfectScrollbar>

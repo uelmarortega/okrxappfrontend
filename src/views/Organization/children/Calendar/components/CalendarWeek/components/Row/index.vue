@@ -6,11 +6,16 @@
       </div>
     </div>
     <div class="middle-mark"></div>
-    <!-- <Day :time="time" /> -->
+    <div class="flex h-full">
+      <Day :time="time" :day="day" v-for="day in weekDays" :key="day.name" />
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
+// relative components
+import Day from './components/Day.vue'
+
 const props = defineProps({
   time: {
     type: Object,
@@ -19,6 +24,10 @@ const props = defineProps({
   rowHeight: {
     type: Number,
     default: 100
+  },
+  weekDays: {
+    type: Array,
+    default: () => []
   }
 })
 </script>
@@ -40,6 +49,13 @@ const props = defineProps({
     width: 100%;
     transform: translateY(-50%);
     border-top: 1px dashed #dbdbdb;
+  }
+
+  .day {
+    position: relative;
+    height: 100%;
+    width: calc(100% / 7);
+    border-right: 1px solid #dbdbdb;
   }
 }
 </style>

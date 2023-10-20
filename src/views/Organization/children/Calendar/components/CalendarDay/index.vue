@@ -30,10 +30,12 @@
 // npm dependencies
 import { startOfDay, endOfDay, format, addHours } from 'date-fns'
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
-import { onUnmounted, ref, watch, computed } from 'vue'
+import { onMounted, ref, watch, computed } from 'vue'
 
 // store
+import { authStore } from '@/stores/auth'
 import { dateStore } from '@/stores/schedule/date'
+import { scheduleStore } from '@/stores/schedule/schedule'
 
 // relative components
 import Row from './components/Row/index.vue'
@@ -43,11 +45,15 @@ const props = defineProps({
   view: {
     type: String,
     required: true
+  },
+  filter: {
+    type: Object,
+    required: true
   }
 })
 
 const rowHeight = ref(100)
-
+const rowWidth = ref(null)
 const currentDay = computed(() => {
   return format(dateStore().currentDate, 'iiii')
 })
@@ -66,6 +72,21 @@ const times = computed(() => {
   }
 
   return meeting_times
+})
+
+function fetch() {
+  scheduleStore().get({
+    params: {
+      eager_loads: ['authScheduleUser'],
+      date: format(dateStore().currentDate, 'yyyy-MM-dd'),
+      not_paginated: true,
+      user_id: authStore().user.user_id
+    }
+  })
+}
+
+onMounted(() => {
+  fetch()
 })
 </script>
 

@@ -78,6 +78,11 @@ const form: any = ref(
     frequency_on: 'day-of-month',
     participants: [],
 
+    // one on one fields
+    leader_user_id: null,
+    member_user_id: null,
+    observers: [],
+
     //winwin
     user_id: null,
     facilitator_id: null,
