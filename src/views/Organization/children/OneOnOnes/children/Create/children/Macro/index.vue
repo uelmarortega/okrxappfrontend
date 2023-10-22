@@ -4,7 +4,11 @@
     <p class="text-sm mb-5">
       Activate or de-activate macro-instruction available during your 1-on-1 meeting
     </p>
-    <div class="flex items-center h-12 rounded mb-5 hover:bg-[#F3F4F7]" v-for="(macro, index) in macros" :key="index">
+    <div
+      class="flex items-center h-12 rounded mb-5 hover:bg-[#F3F4F7]"
+      v-for="(macro, index) in macros"
+      :key="index"
+    >
       <div class="p-2">
         <component :is="macro.icon" class="w-6 h-full my-auto block"></component>
       </div>
@@ -27,7 +31,7 @@
             :disabled="macro.disabled"
           />
           <div
-            class="w-7 h-4 bg-gray-300 after:translate-x-[2px] peer-focus:outline-none peer-disabled:bg-blue-200 peer-disabled:border-blue-500 peer-focus:ring-3 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[1px] after:-left-[1px] peer-checked:after:bg-white after:bg-white  after:border after:rounded-full after:h-[14px] after:w-[14px] after:transition-all peer-checked:bg-blue-600"
+            class="w-7 h-4 bg-gray-300 after:translate-x-[2px] peer-focus:outline-none peer-disabled:bg-blue-200 peer-disabled:border-blue-500 peer-focus:ring-3 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[1px] after:-left-[1px] peer-checked:after:bg-white after:bg-white after:border after:rounded-full after:h-[14px] after:w-[14px] after:transition-all peer-checked:bg-blue-600"
           ></div>
         </label>
       </div>

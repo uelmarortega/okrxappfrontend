@@ -4,14 +4,15 @@
     :value="modelValue"
     @input="handleInput($event.target.value)"
     @change="handleInput($event.target.value, true)"
-    class="block w-full text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500"
+    class="block w-full h-[33.2px] sm:text-[13px] text-gray-900 border border-gray-300 rounded-md no-focus no-focus-visible focus:ring-2 focus:ring-blue-300"
+    :type="type"
   />
 </template>
 <script setup>
 // npm dependencies
-import { ref } from 'vue';
+import { ref } from 'vue'
 
-const props = defineProps(['modelValue', 'debounce'])
+const props = defineProps(['modelValue', 'debounce', 'type'])
 const emits = defineEmits(['update:modelValue'])
 
 let debounceTimeout = null
@@ -35,3 +36,12 @@ defineExpose({
   }
 })
 </script>
+
+<style type="scss" scoped>
+.no-focus:focus {
+  border: none;
+}
+.no-focus-visible:focus-visible {
+  outline: none !important;
+}
+</style>
