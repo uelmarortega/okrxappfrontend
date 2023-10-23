@@ -29,7 +29,17 @@
             >
               Leadership Coach
             </label>
-            <FormInput :form="form" field="action" />
+            <UserSearchSelect @selected-item="handleSelected" :label="'Coach'" ref="searchSelect" useSlot>
+              <template v-slot:default="item">
+                <div class="mr-1">
+                  <UserAvatar class="rounded-full" :size="32" :user="item" />
+                </div>
+                <div class="cursor-pointer pl-0">
+                  {{ item.profile.full_name }}
+                </div>
+              </template>
+            </UserSearchSelect>
+            {{ form.coach_id }}
           </div>
         </div>
       </div>
@@ -73,6 +83,9 @@ import Radio from '@/components/atomic-design/atoms/Radio.vue'
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import Top3Icon from '@/components/atomic-design/atoms/icons/huddle/Top3.vue'
 import Task135Icon from '@/components/atomic-design/atoms/icons/huddle/1-3-5.vue'
+import UserSearchSelect from '@/components/atomic-design/molecules/UserSearchSelect/index.vue'
+import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
+import { nextTick, ref } from 'vue'
 
 const props = defineProps({
   form: {
@@ -80,4 +93,8 @@ const props = defineProps({
     required: true
   }
 })
+
+function handleSelected(item: any) {
+  props.form.coach_id = item.user_id
+}
 </script>

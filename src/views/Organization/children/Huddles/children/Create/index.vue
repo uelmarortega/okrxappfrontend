@@ -13,6 +13,7 @@ import { start_time, end_time } from '@/composables/utils/useDefaultScheduleTime
 
 // common components
 import Create from '@/components/atomic-design/molecules/Create/index.vue'
+import { format } from 'date-fns'
 
 const menuItems = ref<{ name: String; link: String }[]>([])
 menuItems.value = [
@@ -78,7 +79,7 @@ const form: any = ref(
     presenters_rotation_enabled: false,
 
     // schedule fields
-    start_date: null,
+    start_date: format(new Date(), 'yyyy-MM-dd'),
     start_time: start_time,
     end_time: end_time,
 

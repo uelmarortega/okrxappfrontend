@@ -5,11 +5,11 @@
       Date, time and frequency that the huddle is happening
     </h6>
     <div class="space-y-4">
-      <div class="space-y-2 w-2/5">
+      <div class="space-y-2 w-1/3">
         <label for="start_date" class="text-[.875rem] leading-normal text-gray-600 font-normal">
           Start Date
         </label>
-        <FormInput :form="form" field="start_date" />
+        <DatePicker v-model="form.start_date" :min-date="new Date"/>
       </div>
       <div class="space-y-2">
         <label for="frequency" class="text-[.875rem] leading-normal text-gray-600 font-normal">
@@ -68,10 +68,10 @@
 
 <script setup>
 import YesNoToggle from '@/components/atomic-design/atoms/YesNoToggle.vue'
-import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import InputMinute from '@/components/atomic-design/molecules/InputMinute.vue'
 import TimeSelect from '@/components/atomic-design/molecules/TimeSelect.vue'
 import Frequency from '@/components/atomic-design/molecules/Frequency.vue'
+import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
 
 const props = defineProps({
   form: {

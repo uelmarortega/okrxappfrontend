@@ -128,6 +128,8 @@ import {
   faVideo as faVideoSolid,
   faSquare as faSquareSolid,
   faWindowMinimize as faWindowMinimizeSolid,
+  faCalendar as faCalendarSolid,
+  faCakeCandles as faCakeCandlesSolid,
 } from '@fortawesome/pro-solid-svg-icons'
 
 library.add(
@@ -255,6 +257,8 @@ library.add(
   faUserPlus,
   faEye,
   faClock,
+  faCalendarSolid,
+  faCakeCandlesSolid,
 )
 
 export default {
