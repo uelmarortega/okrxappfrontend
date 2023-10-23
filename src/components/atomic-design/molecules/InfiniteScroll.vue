@@ -11,12 +11,12 @@
     <div v-if="isBusy" class="animate-pulse flex space-x-4">
       <div class="flex-1 p-3">
         <div class="space-y-3">
-          <div class="h-2 bg-slate-400 rounded"></div>
+          <div class="h-2 bg-slate-300 rounded"></div>
           <div class="grid grid-cols-3 gap-4">
-            <div class="h-2 bg-slate-400 rounded col-span-2"></div>
+            <div class="h-2 bg-slate-300 rounded col-span-2"></div>
             <div class="h-2 bg-slate-200 rounded col-span-1"></div>
           </div>
-          <div class="h-2 bg-slate-400 rounded"></div>
+          <div class="h-2 bg-slate-300 rounded"></div>
         </div>
       </div>
     </div>
