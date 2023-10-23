@@ -42,7 +42,7 @@
             v-for="link in links"
             :key="link"
             class="w-full py-3 px-2 text-gray-600 hover:bg-gray-50 hover:text-primary transition-all ease-in-out duration-200"
-            :class="{ 'text-primary bg-gray-50 rounded-md p-2': getActiveTab == link.when_active }"
+            :class="{ 'text-primary bg-gray-50 rounded-md p-2': route.name.includes(link.when_active)}"
             :to="{ name: link.router_name }"
           >
             {{ link.tab_name }}</RouterLink
