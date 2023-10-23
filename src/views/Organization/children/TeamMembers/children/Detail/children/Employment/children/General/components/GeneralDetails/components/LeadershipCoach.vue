@@ -3,7 +3,7 @@
     <UserSearchSelect 
       ref="selectSearch" 
       :placeholder="'Select Coach'" 
-      :input-class="'pl-[50px] h-11'" 
+      :input-class="'pl-[50px] h-[40px]'" 
       :inputWidth="'w-[222px]'" 
       :query="query" 
       :store="userStore()" 

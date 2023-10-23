@@ -1,11 +1,19 @@
 <template>
   <div>
-    <button @click="toggleScreenShare" :class="isActive ? 'text-success' : 'text-white'"
-      class="w-[40px] p-2 focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center">
+    <button
+      @click="toggleScreenShare"
+      :class="isActive ? 'text-success' : 'text-white'"
+      class="w-[40px] p-2 focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center"
+    >
       <Fa :icon="['fal', 'desktop']" />
     </button>
     <ScreenSharePreview v-if="isActive" :video-room="videoRoom" :remoteFeed="remoteFeed" />
-    <RemoteScreenShareView v-if="!isSelf && isScreenShareViewExpand && remoteFeed" :video-room="videoRoom" :remote-feed="remoteFeed" :leaveUrl="leaveUrl" />
+    <RemoteScreenShareView
+      v-if="!isSelf && isScreenShareViewExpand && remoteFeed"
+      :video-room="videoRoom"
+      :remote-feed="remoteFeed"
+      :leaveUrl="leaveUrl"
+    />
   </div>
 </template>
 <script setup lang="ts">
@@ -13,16 +21,16 @@
 import { computed, type PropType, watch } from 'vue'
 
 // types
-import type { VideoRoom } from '@/types/VideoRoom/VideoRoom';
-import RemoteFeedType from '@/enum/modules/video_room/RemoteFeedType';
-import type RemoteFeed from '@/lib/WebRtc/Handles/RemoteFeed';
+import type { VideoRoom } from '@/types/VideoRoom/VideoRoom'
+import RemoteFeedType from '@/enum/modules/video_room/RemoteFeedType'
+import type RemoteFeed from '@/lib/WebRtc/Handles/RemoteFeed'
 
 // store
-import { videoRoomStore } from '@/stores/video_room/video_room';
-import { authStore } from '@/stores/auth';
+import { videoRoomStore } from '@/stores/video_room/video_room'
+import { authStore } from '@/stores/auth'
 
 // relative components
-import ScreenSharePreview from './components/ScreenSharePreview.vue';
+import ScreenSharePreview from './components/ScreenSharePreview.vue'
 import RemoteScreenShareView from './components/RemoteScreenShareView/index.vue'
 
 defineProps({
@@ -31,15 +39,17 @@ defineProps({
     required: true
   },
   leaveUrl: {
-    type: [Object,String],
+    type: [Object, String],
     default: () => ({ name: 'dashboard' })
-  },
+  }
 })
 
 // computed
 const webrtc = computed(() => videoRoomStore().webrtc)
 const remoteFeed = computed(() => {
-  return webrtc.value?.remoteFeeds?.find((feed) => feed.type === RemoteFeedType.ScreenShare) as RemoteFeed
+  return webrtc.value?.remoteFeeds?.find(
+    (feed) => feed.type === RemoteFeedType.ScreenShare
+  ) as RemoteFeed
 })
 const isScreenShareViewExpand = computed(() => videoRoomStore().isScreenShareViewExpand)
 const isActive = computed(() => {
@@ -52,23 +62,22 @@ function toggleScreenShare() {
   if (!isActive.value) {
     Swal.fire({
       title: 'Are you sure?',
-      text: "Start sharing your screen.",
+      text: 'Start sharing your screen.',
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#3085d6',
       cancelButtonColor: '#d33',
       confirmButtonText: 'Yes',
-      showLoaderOnConfirm: true,
+      showLoaderOnConfirm: true
     }).then((result) => {
       if (result.isConfirmed) {
         videoRoomStore().webrtc?.initiateScreenShare()
       }
     })
-
   } else {
     Swal.fire({
       title: 'Are you sure?',
-      text: "Stop sharing your screen.",
+      text: 'Stop sharing your screen.',
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#3085d6',
@@ -78,17 +87,20 @@ function toggleScreenShare() {
       allowOutsideClick: () => !Swal.isLoading(),
       preConfirm: () => {
         return videoRoomStore().webrtc?.screenShareHandle?.destroy()
-      },
+      }
     })
-
   }
 }
 
-watch(() => remoteFeed.value, () => {
-  if (remoteFeed.value && remoteFeed.value.userId != authStore().user.user_id) {
-    videoRoomStore().setIsScreenShareViewExpandExpanded(true)
-  } else {
-    videoRoomStore().setIsScreenShareViewExpandExpanded(false)
-  }
-}, { immediate: true })
+watch(
+  () => remoteFeed.value,
+  () => {
+    if (remoteFeed.value && remoteFeed.value.userId != authStore().user.user_id) {
+      videoRoomStore().setIsScreenShareViewExpandExpanded(true)
+    } else {
+      videoRoomStore().setIsScreenShareViewExpandExpanded(false)
+    }
+  },
+  { immediate: true }
+)
 </script>

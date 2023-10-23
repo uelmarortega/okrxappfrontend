@@ -4,7 +4,7 @@
   <SearchSelect 
       ref="selectSearch" 
       :placeholder="'Select to add to the Client'" 
-      :input-class="'h-11'" :inputWidth="'w-[222px]'" 
+      :input-class="'h-[40px]'" :inputWidth="'w-[222px]'" 
       :query="query" :store="organizationStore()" 
       :display-text="displayText" :inputValue="'name'"
       @removeItem="deleteClient" :for="'client_list'" 

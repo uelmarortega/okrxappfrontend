@@ -1,6 +1,6 @@
 <template>
     <div class="relative flex" @click="showOptionsClick">
-        <div class="absolute left-[8px] top-[15%]" v-if="showAvatar">
+        <div class="absolute left-[8px] pt-1" v-if="showAvatar">
             <UserAvatar v-if="selectedItem" :size="32"  :user="selectedItem"/>
             <Avatar v-else :value="AvatarUrl" />
         </div>
@@ -12,8 +12,8 @@
             @click="showQuery"   ref="inputField" 
             :disabled="disabled" 
             :readonly="readOnlyEnable" />
-        <div class="flex absolute w-[222px] right-2 h-11 items-center p-1 "  v-if="!disabled && !readOnlyEnable" >
-            <Fa v-if="selectedItem" :icon="['fal', 'times']" class="p-1 bg-white hover:text-rose-600" @click="removeItem" />
+        <div class="flex absolute w-[222px] right-2 h-10 items-center p-1 "  v-if="!disabled && !readOnlyEnable" >
+            <Fa v-if="selectedItem" :icon="['fal', 'times']" class="pr-1 pl-1 bg-white hover:text-rose-600" @click="removeItem" />
             <Fa  v-else :icon="['fal', 'chevron-down']"  class="bg-white p-1" @click="showQuery"/>
         </div>
     </div>

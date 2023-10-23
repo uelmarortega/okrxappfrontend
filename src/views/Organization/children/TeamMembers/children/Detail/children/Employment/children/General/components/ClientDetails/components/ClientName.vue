@@ -3,7 +3,7 @@
    <SearchSelect 
     ref="selectSearch" 
     :placeholder="'Select Client'" 
-    :input-class="'h-11'" 
+    :input-class="'h-11 h-[40px]'" 
     :inputWidth="'w-[222px]'" 
     :query="query" 
     :store="organizationStore()" 
