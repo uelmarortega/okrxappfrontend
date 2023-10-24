@@ -7,8 +7,10 @@
       </div>
 
       <div v-if="observers.length > 0">
-        <ObserverItem v-for="observer in observers" :key="observer.one_on_one_user_id" :oneOnOneUser="observer"
-          class="inline-block" />
+        <div v-for="observer in observers" :key="observer.one_on_one_user_id" :oneOnOneUser="observer"
+          class="inline-block mr-3">
+          <ObserverItem :oneOnOneUser="observer" />
+        </div>
       </div>
       <div v-else class="text-gray-500">
         No Observers

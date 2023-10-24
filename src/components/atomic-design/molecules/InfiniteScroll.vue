@@ -49,6 +49,7 @@ const items: any = ref([])
 const meta: any = ref({})
 const abortController: any = ref(null)
 const isBusy = ref(false)
+const scrollbar = ref<typeof PerfectScrollbar>()
 
 // computed
 const hasMore = computed(() => {
@@ -85,7 +86,8 @@ function fetch() {
 }
 
 function onReachEnd(event: any) {
-  if (meta.value.current_page < meta.value.last_page) {
+  // @ts-ignore
+  if (meta.value.current_page < meta.value.last_page && scrollbar.value?.$el.offsetHeight > 0) {
     fetch()
   }
 }

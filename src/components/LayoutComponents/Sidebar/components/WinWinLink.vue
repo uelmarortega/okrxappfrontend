@@ -1,7 +1,7 @@
 <template>
   <RouterLink
     v-slot="{ href, isActive, navigate }"
-    :to="{ name: 'win_wins' }"
+    :to="{ name: 'win_win_reports' }"
     class="flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out"
   >
     <div
@@ -30,7 +30,7 @@
       <div v-if="(isActive || hovered) && !isMinimized">
         <ul class="sub-links">
           <li>
-            <RouterLink v-slot="{ href, isActive, navigate }" :to="{ name: 'win_wins.list' }">
+            <RouterLink v-slot="{ href, isActive, navigate }" :to="{ name: 'win_win_reports.list' }">
               <a
                 :href="href"
                 @click="navigate"

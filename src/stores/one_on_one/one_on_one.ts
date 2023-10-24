@@ -4,6 +4,7 @@ import { oneOnOneUserStore } from './one_on_one_user'
 import { authStore } from '../auth'
 import { videoRoomStore } from '../video_room/video_room'
 import { sessionStore } from '../session/session'
+import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 
 export const oneOnOneStore = defineStore('one_on_one', () => {
   const crud = useCrud({
@@ -37,11 +38,16 @@ export const oneOnOneStore = defineStore('one_on_one', () => {
     let channel_name = `organizations.${authStore().currentOrganization
       ?.organization_id}.one_on_ones.${one_on_one_id}`
 
-    return crud.listen(channel_name)
+    crud.listen(channel_name).then((channel) => {
+      if (!channel.existing) {
+        oneOnOneUserStore().listen(channel.private_channel)
+      }
+    })
   }
 
   return {
     ...crud,
+    entries: crud.entries.value as OneOnOne[],
     listen
   }
 })

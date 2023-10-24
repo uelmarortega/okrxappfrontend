@@ -1,5 +1,5 @@
 <template>
-  <div v-if="isLoaded" class="h-full flex flex-col">
+  <div v-if="isLoaded && oneOnOne" class="h-full flex flex-col">
     <div class="border-b bg-white flex">
       <div class="flex-1 flex">
         <div class="text-lg p-3">
@@ -14,7 +14,7 @@
           Date Navigation here
         </div>
         <div class="text-lg p-3">
-          <SessionButton :oneOnOne="oneOnOne" />
+          <SessionControls v-if="authOneOnOneUser" :role="authOneOnOneUser.role" :sessionableId="oneOnOne.one_on_one_id" sessionableType="one_on_one" />
         </div>
       </div>
     </div>
@@ -45,23 +45,25 @@ import { useRoute } from "vue-router";
 
 // stores
 import { oneOnOneStore } from "@/stores/one_on_one/one_on_one";
+import { oneOnOneUserStore } from "@/stores/one_on_one/one_on_one_user";
+import { authStore } from "@/stores/auth";
 
-// types
-import type { OneOnOne } from "@/types/OneOnOne/OneOnOne";
+// common components
+import SessionControls from '@/components/atomic-design/organisms/SessionControls/index.vue'
 
 // relative components
 import Macros from './components/Macros/index.vue'
 import ParticipantsVideoFeed from './components/ParticipantsVideoFeed/index.vue'
 import Observers from './components/Observers/index.vue'
 import Notes from './components/Notes/index.vue'
-import SessionButton from './components/SessionButton/index.vue'
 
 // states
 const isLoaded = ref(false)
 const route = useRoute()
 
 // computed
-const oneOnOne = computed<OneOnOne>(() => oneOnOneStore().entries.find((i: any) => i.one_on_one_id == route.params.one_on_one_id))
+const oneOnOne = computed(() => oneOnOneStore().entries.find((i: any) => i.one_on_one_id == route.params.one_on_one_id))
+const authOneOnOneUser = computed(() => oneOnOneUserStore().entries.find((i: any) => i.one_on_one_id == route.params.one_on_one_id && i.user_id == authStore().user.user_id))
 
 // functions
 function fetch() {

@@ -5,7 +5,7 @@
           {{ huddle.name }}
       </div>
       <div class="ml-auto">
-        <SessionButton :sessionable-id="huddle.huddle_id" sessionable-type="huddle"/>
+        <SessionControls v-if="authHuddleUser" :role="authHuddleUser?.role" :sessionableId="huddle.huddle_id" sessionableType="huddle" />
       </div>
     </div>
     <div class="grow relative" :class="displayClass">
@@ -36,13 +36,16 @@ import { huddleUserStore } from "@/stores/huddle/huddle_user";
 // types
 import type { Huddle } from "@/types/Huddle/Huddle";
 
+// common components
+import SessionControls from '@/components/atomic-design/organisms/SessionControls/index.vue'
+
 // relative components
 import HuddleUsers from './components/HuddleUsers/index.vue';
 import OkrxDisplay from './components/OkrxDisplay/index.vue';
-import SessionButton from './components/SessionButton/index.vue'
 import Macros from './components/Macros/index.vue'
+import { authStore } from "@/stores/auth";
 
-defineProps({
+const props = defineProps({
   huddle: {
     type: Object as PropType<Huddle>,
     required: true
@@ -52,6 +55,7 @@ defineProps({
 const route = useRoute()
 
 // computed
+const authHuddleUser = computed(() => huddleUserStore().entries.find((i: any) => i.huddle_id == props.huddle.huddle_id && i.user_id == authStore().user.user_id))
 const displayClass = computed(() => {
   if (!isShowingOkrxDisplay.value && !isShowingHuddleUsers.value) {
     return 'hidden-huddle-user-okrx-display'

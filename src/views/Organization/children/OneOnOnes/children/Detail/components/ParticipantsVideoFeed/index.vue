@@ -1,7 +1,7 @@
 <template>
   <div class="p-3 flex gap-3">
     <Participant :oneOnOneUser="leader" class="bg-gray-300 flex-1 rounded border" />
-    <Participant :oneOnOneUser="member" class="bg-gray-300 flex-1 rounded border" />
+    <Participant role="Member" :oneOnOneUser="member" class="bg-gray-300 flex-1 rounded border" />
   </div>
 </template>
 <script setup lang="ts">

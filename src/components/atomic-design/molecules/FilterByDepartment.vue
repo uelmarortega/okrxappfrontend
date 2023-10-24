@@ -35,14 +35,13 @@
             </button>
           </div>
 
-          <InfiniteScroll v-if="loaded && !selectedDepartment" :query="{}" :store="departmentStore()"
+          <InfiniteScroll v-if="loaded && !selectedDepartment" :query="{ search: searchInput }" :store="departmentStore()"
             identifier-field="department_id" class="max-h-[350px] bg-white border-t">
             <template v-slot:body="item">
               <!-- Filter departments based on search input -->
               <div
                 class="cursor-pointer px-3 py-1"
                 @click="selectDepartment(item)"
-                v-if="item.name.toLowerCase().includes(searchInput.toLowerCase())"
               >
                 {{ item.name }}
               </div>

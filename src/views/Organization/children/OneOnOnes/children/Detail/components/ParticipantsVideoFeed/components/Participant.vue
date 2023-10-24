@@ -1,7 +1,7 @@
 <template>
   <div class="relative">
     <div :class="{ 'is-video-enabled absolute w-full h-full overflow-hidden z-10': isVideoEnabled }" @click="expandView">
-      <div class="role absolute top-[5px] left-[5px] text-sm bg-black/50 text-white px-1 rounded"> Leader </div>
+      <div class="role absolute top-[5px] left-[5px] text-sm bg-black/50 text-white px-1 rounded"> {{ role }} </div>
       <div class="name absolute bottom-[5px] left-[5px] text-sm bg-black/50 text-white px-1 rounded hidden">
         <div>{{ user.profile?.full_name }}</div>
         <div class="text-gray-400">{{ user.profile?.role }}</div>
@@ -9,9 +9,14 @@
     </div>
 
     <div class="absolute-center text-center" v-if="!isVideoEnabled">
-      <div class="inline-block rounded-full"
+      <div class="inline-block rounded-full relative"
         :class="{ 'ring-2 bg-blue-500 shadow-[0_0px_70px_-15px_rgba(0,0,0,0.3)] shadow-blue-500/80': isSpeaking }">
         <UserAvatar :user="user" class="inline-block" :size="100" />
+
+        <!-- online indicator -->
+        <div v-if="webrtc">
+          <div :class="isConnected ? 'bg-success' : 'bg-danger'" v-tippy="{ content: (isConnected ? `<span class='text-success'>Online</span>` : `<span class='text-danger'>Offline</span>`) }" class="absolute h-[15px] w-[15px]  rounded-full bottom-0 right-0"></div>
+        </div>
       </div>
       <div class="pt-3">
         <div class="font-semibold">{{ user.profile?.full_name }}</div>
@@ -66,6 +71,10 @@ const props = defineProps({
   oneOnOneUser: {
     type: Object as PropType<OneOnOneUser>,
     required: true
+  },
+  role: {
+    type: String,
+    default: 'Leader'
   },
 })
 

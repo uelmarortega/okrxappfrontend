@@ -13,13 +13,8 @@
           <!-- Search input field -->
           <div class="relative mr-3 pl-3 pb-1" v-if="!selectedClient">
             <div class="relative flex">
-              <Input
-                v-model="searchInput"
-                class="text-sm border border-gray-300 rounded-md py-2 px-3"
-                placeholder="Search Client"
-                :debounce="500"
-                style="width: 350px"
-              />
+              <Input v-model="searchInput" class="text-sm border border-gray-300 rounded-md py-2 px-3"
+                placeholder="Search Client" :debounce="500" style="width: 350px" />
               <div class="absolute inset-y-0 right-2 flex items-center">
                 <Fa :icon="['fal', 'search']" class="text-gray-600" />
               </div>
@@ -35,16 +30,11 @@
             </button>
           </div>
 
-          <InfiniteScroll v-if="loaded && !selectedClient" :store="organizationStore()"
-            identifier-field="organization_id"
-            class="max-h-[350px] bg-white border-t">
+          <InfiniteScroll v-if="loaded && !selectedClient" :store="organizationStore()" :query="{ search: searchInput }"
+            identifier-field="organization_id" class="max-h-[350px] bg-white border-t">
             <template v-slot:body="item">
               <!-- Filter clients based on search input -->
-              <div
-                class="cursor-pointer px-3 py-1"
-                @click="selectClient(item)"
-                v-if="item.name.toLowerCase().includes(searchInput.toLowerCase())"
-              >
+              <div class="cursor-pointer px-3 py-1 hover:bg-gray-200" @click="selectClient(item)">
                 {{ item.name }}
               </div>
             </template>

@@ -5,7 +5,7 @@
         <Member class="item" :member="member" :moduleType="moduleType" />
       </li>
       <li v-if="members.length > max">
-        <div class="mr-3 pt-2 text-xs text-muted">+ {{ members.length - max }} more</div>
+        <div class="mr-3 pt-2 text-xs text-muted whitespace-nowrap">+ {{ members.length - max }} more</div>
       </li>
     </ul>
   </div>

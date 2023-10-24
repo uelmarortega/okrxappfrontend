@@ -32,9 +32,14 @@ export const huddleStore = defineStore('huddle', () => {
    * Listen to Broadcast Channel
    */
   const listen = (huddle_id: string) => {
-    let channel_name = `organizations.${authStore().currentOrganization?.organization_id}.huddles.${huddle_id}`
+    let channel_name = `organizations.${authStore().currentOrganization
+      ?.organization_id}.huddles.${huddle_id}`
 
-    return crud.listen(channel_name)
+    crud.listen(channel_name).then((channel) => {
+      if (!channel.existing) {
+        huddleUserStore().listen(channel.private_channel)
+      }
+    })
   }
 
   return {
