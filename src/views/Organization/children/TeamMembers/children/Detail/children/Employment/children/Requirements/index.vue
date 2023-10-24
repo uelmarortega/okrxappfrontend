@@ -65,7 +65,6 @@ const form = ref<Form>(new Form({
 function storeRequirement() {
   if(!props.current_member?.employment_requirement){
       form.value.fill(props.current_member)
-      form.value.work_email = props.current_member?.email
       employmentRequirementStore().post(form.value)
   }
 }
