@@ -246,17 +246,28 @@ export default [
                 name: 'member.profile',
                 component: () => import('@/views/Organization/children/TeamMembers/children/Detail/children/Profile/index.vue'),
               },
+              {
+                path: 'employment',
+                name: 'member.employment',
+                component: () => import('@/views/Organization/children/TeamMembers/children/Detail/children/Employment/index.vue'),
+                redirect: { name: 'member.employment.general' },
+                children: [
+                  { path: 'general', name: 'member.employment.general',   component: () => import('@/views/Organization/children/TeamMembers/children/Detail/children/Employment/children/General/index.vue')},
+                  { path: 'dependents', name: 'member.employment.dependents',   component: () => import('@/views/Organization/children/TeamMembers/children/Detail/children/Employment/children/Dependents/index.vue')},
+                  { path: 'compensation_and_benefits', name: 'member.employment.compensation_and_benefits',   component: () => import('@/views/Organization/children/TeamMembers/children/Detail/children/Employment/children/CompensationAndBenefits/index.vue')},
+                  { path: 'requirements', name: 'member.employment.requirements',   component: () => import('@/views/Organization/children/TeamMembers/children/Detail/children/Employment/children/Requirements/index.vue')},
+                  { path: 'offboarding', name: 'member.employment.offboarding',   component: () => import('@/views/Organization/children/TeamMembers/children/Detail/children/Employment/children/Offboarding/index.vue')},
+                  { path: 'performance_record', name: 'member.employment.performance_record',   component: () => import('@/views/Organization/children/TeamMembers/children/Detail/children/Employment/children/PerformanceRecord/index.vue')},
+                ]
+              },
+
              
               {
                 path: 'preferences',
                 name: 'member.preferences',
                 component: () => import('@/views/Organization/children/TeamMembers/children/Detail/children/Preferences/index.vue'),
               },
-              {
-                path: 'preferences',
-                name: 'member.employment',
-                component: () => import('@/views/Organization/children/TeamMembers/children/Detail/children/Employment/index.vue'),
-              },
+
             ],
           },
         ]
