@@ -2,7 +2,7 @@
   <PerfectScrollbar
     ref="scrollbar"
     :options="{ wheelPropagation: false }"
-    @ps-y-reach-end="onReachEnd"
+    @ps-y-reach-end="onReachEnd($event)"
     class="bg-white rounded shadow-md top-[0px] z-50"
   >
     <div v-for="(item, index) in items" :key="identifierField ? item[identifierField] : index">
@@ -86,6 +86,10 @@ function fetch() {
 }
 
 function onReachEnd(event: any) {
+  if(event.target.scrollTop == 0) {
+    return
+  }
+  
   if (meta.value.current_page < meta.value.last_page) {
     fetch()
   }
