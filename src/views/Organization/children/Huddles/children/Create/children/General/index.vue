@@ -39,7 +39,6 @@
                 </div>
               </template>
             </UserSearchSelect>
-            {{ form.coach_id }}
           </div>
         </div>
       </div>
