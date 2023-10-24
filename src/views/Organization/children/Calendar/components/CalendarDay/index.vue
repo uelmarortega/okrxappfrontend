@@ -16,8 +16,9 @@
         <PerfectScrollbar id="calendar-scrollbar" class="!absolute h-full w-full">
           <div class="flex items-stretch">
             <div class="bg-white border-r" style="width: 150px"></div>
-            <div class="grow relative" ref="calendar-items-container">
+            <div class="grow relative" ref="createItemsContainer">
               <Row :time="time" :row-height="rowHeight" v-for="time in times" :key="time.value" />
+              <CalendarItems :filter="filter" :row-height="rowHeight" :row-width="rowWidth" />
             </div>
           </div>
         </PerfectScrollbar>
@@ -30,7 +31,7 @@
 // npm dependencies
 import { startOfDay, endOfDay, format, addHours } from 'date-fns'
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
-import { onMounted, ref, watch, computed } from 'vue'
+import { onMounted, ref, watch, computed, nextTick } from 'vue'
 
 // store
 import { authStore } from '@/stores/auth'
@@ -39,6 +40,7 @@ import { scheduleStore } from '@/stores/schedule/schedule'
 
 // relative components
 import Row from './components/Row/index.vue'
+import CalendarItems from './components/CalendarItems/index.vue'
 import DateNavigation from '../DateNavigation.vue'
 
 const props = defineProps({
@@ -52,8 +54,11 @@ const props = defineProps({
   }
 })
 
+const calendarItemsContainer: any = ref(null)
 const rowHeight = ref(100)
 const rowWidth = ref(null)
+const resizeObserver = ref(null)
+const rowMarginRight = ref(30)
 const currentDay = computed(() => {
   return format(dateStore().currentDate, 'iiii')
 })
@@ -83,6 +88,7 @@ function fetch() {
       user_id: authStore().user.user_id
     }
   })
+
 }
 
 onMounted(() => {

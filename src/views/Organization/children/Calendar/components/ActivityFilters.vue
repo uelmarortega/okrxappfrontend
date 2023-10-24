@@ -1,31 +1,30 @@
 <template>
   <div class="activities-filter p-3">
     <div>Activities</div>
-
     <div class="py-3">
       <div class="flex w-100 items-center mb-3">
-        <Switch>Daily Huddles</Switch>
+        <Switch v-model="filter.showHuddles">Daily Huddles</Switch>
         <div class="ml-auto">
           <div class="color-palette huddle"></div>
         </div>
       </div>
 
       <div class="flex w-100 items-center mb-3">
-        <Switch>Sprint Retrospectives</Switch>
+        <Switch v-model="filter.showRetrospectives">Sprint Retrospectives</Switch>
         <div class="ml-auto">
           <div class="color-palette retrospective"></div>
         </div>
       </div>
 
       <div class="flex w-100 items-center mb-3">
-        <Switch>WIN:WIN Agreements</Switch>
+        <Switch v-model="filter.showWinWinReports">WIN:WIN Agreements</Switch>
         <div class="ml-auto">
           <div class="color-palette win_win_report"></div>
         </div>
       </div>
 
       <div class="flex w-100 items-center mb-3">
-        <Switch>Report Outs</Switch>
+        <Switch v-model="filter.showReportOuts">Report Outs</Switch>
         <div class="ml-auto">
           <div class="color-palette report_out"></div>
         </div>
@@ -37,6 +36,14 @@
 <script setup lang="ts">
 //common components
 import Switch from '@/components/atomic-design/atoms/Switch.vue'
+
+const props = defineProps({
+  filter: {
+    type: Object,
+    required: true
+  },
+})
+
 </script>
 
 <style lang="scss" scoped>
@@ -51,18 +58,22 @@ import Switch from '@/components/atomic-design/atoms/Switch.vue'
     border: 1px solid #1560f6;
     background: #2d8fff42;
   }
+
   &.one_on_one {
     border: 1px solid #c252f6;
     background: #c252f642;
   }
+
   &.retrospective {
     border: 1px solid #ff8a3c;
     background: #ff8a3c42;
   }
+
   &.win_win_report {
     border: 1px solid #34d188;
     background: #34d18842;
   }
+
   &.report_out {
     border: 1px solid #ff4e66;
     background: #fe4e6647;

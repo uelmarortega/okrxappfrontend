@@ -5,7 +5,7 @@ export const dateStore = defineStore({
   id: 'dateStore',
   state: () => ({
     currentDate: startOfDay(new Date),
-    startOfWeek: startOfWeek(new Date, { weekStartsOn: 0}),
+    startOfWeek: startOfWeek(new Date, { weekStartsOn: 0 }),
     endOfWeek: endOfWeek(new Date, { weekStartsOn: 0 }),
     currentMonth: startOfMonth(new Date),
   }),
@@ -14,7 +14,7 @@ export const dateStore = defineStore({
       return startOfDay(new Date)
     },
     startOfWeek() {
-      return startOfWeek(new Date, { weekStartsOn: 0})
+      return startOfWeek(new Date, { weekStartsOn: 0 })
     },
     endOfWeek() {
       return endOfWeek(new Date, { weekStartsOn: 0 })

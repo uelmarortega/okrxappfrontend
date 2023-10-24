@@ -3,8 +3,7 @@
     <Dropdown dontCloseOnContentClick align="right" width="[350px]">
       <template #trigger>
         <Button class="py-[0.5rem]" color="light" @click="loadClient">
-          Filter by Client<span v-if="selectedClient">: {{ selectedClient }}</span></Button
-        >
+          Filter by Client<span v-if="selectedClient">: {{ selectedClient }}</span></Button>
       </template>
 
       <template #content>
@@ -14,13 +13,8 @@
           <!-- Search input field -->
           <div class="relative mr-3 pl-3 pb-1" v-if="!selectedClient">
             <div class="relative flex">
-              <Input
-                v-model="searchInput"
-                class="text-sm border border-gray-300 rounded-md py-2 px-3"
-                placeholder="Search Client"
-                :debounce="500"
-                style="width: 350px"
-              />
+              <Input v-model="searchInput" class="text-sm border border-gray-300 rounded-md py-2 px-3"
+                placeholder="Search Client" :debounce="500" style="width: 350px" />
               <div class="absolute inset-y-0 right-2 flex items-center">
                 <Fa :icon="['fal', 'search']" class="text-gray-600" />
               </div>
@@ -31,29 +25,17 @@
           <div class="border p-2 mr-1 ml-1 pl-3 flex" v-if="selectedClient">
             <p class="truncate w-[200px]">{{ selectedClient }}</p>
 
-            <button
-              type="button"
-              class="absolute right-[0px] ml-auto px-3 hover:text-red-500"
-              @click="unselect"
-            >
+            <button type="button" class="absolute right-[0px] ml-auto px-3 hover:text-red-500" @click="unselect">
               <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" />
             </button>
           </div>
 
-          <InfiniteScroll
-            v-if="loaded && !selectedClient"
-            :query="{}"
-            :store="organizationStore()"
-            identifier-field="organization_id"
-            class="!absolute w-full max-h-[350px] top-full translate-y-[1px]"
-          >
+          <InfiniteScroll v-if="loaded && !selectedClient" :query="{}" :store="organizationStore()"
+            identifier-field="organization_id" class="!absolute w-full max-h-[350px] top-full translate-y-[1px]">
             <template v-slot:body="item">
               <!-- Filter clients based on search input -->
-              <div
-                class="cursor-pointer px-3 py-1"
-                @click="selectClient(item)"
-                v-if="item.name.toLowerCase().includes(searchInput.toLowerCase())"
-              >
+              <div class="cursor-pointer px-3 py-1" @click="selectClient(item)"
+                v-if="item.name.toLowerCase().includes(searchInput.toLowerCase())">
                 {{ item.name }}
               </div>
             </template>
