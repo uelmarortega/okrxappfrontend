@@ -2,6 +2,7 @@ import useCrud from '@/composables/pinia/useCrud'
 import { defineStore } from 'pinia'
 import { organizationStore } from './organization/organization'
 import { profileStore } from './profile'
+import { employmentRequirementStore } from './employment/employment_requirement'
 
 export const userStore = defineStore('user', () => {
   const crud = useCrud({
@@ -19,6 +20,10 @@ export const userStore = defineStore('user', () => {
 
       if (user.profile) {
         profileStore().insert(user.profile)
+      }
+
+      if (user.employment_requirement) {
+        employmentRequirementStore().insert(user.employment_requirement)
       }
     }
   })
