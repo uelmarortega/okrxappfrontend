@@ -3,7 +3,7 @@
     <div class="member relative">
       <UserAvatar
         :id="tooltipId"
-        class="rounded-full hover:border-[3px] hover:border-green-300"
+        class="rounded-full hover:ring-2 hover:ring-green-300 hover:z-[1]"
         :size="32"
         :user="member.user"
       />

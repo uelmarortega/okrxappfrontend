@@ -1,5 +1,5 @@
 <template>
-    <div class="w-[50%] position-relative">
+    <div class="w-[50%] relative">
           <div class="mb-1 text-gray-600">
             Personal Email Address <span class="text-gray-400">(Optional)</span> </div>
             <div class="flex flex-row" >

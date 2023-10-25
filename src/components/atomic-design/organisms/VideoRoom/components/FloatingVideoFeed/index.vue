@@ -8,7 +8,7 @@
     </div>
     <div ref="dummy" class="fixed bg-gray-900 transition-all duration-500 z-10 rounded" style="display: none;"></div>
 
-    <div v-if="displayFloatingVideoFeed" ref="floatingVideoFeed"
+    <div v-if="displayFloatingVideoFeed && videoRoomUsers.length > 0" ref="floatingVideoFeed"
       class="floating-video-feed fixed z-50 text-white" @mousedown="handleDragStart">
       <div class="controls flex bg-gray-900 rounded-t">
         <div class="ml-auto">
@@ -43,6 +43,10 @@ const props = defineProps({
   videoRoom: {
     type: Object as PropType<VideoRoom>,
     required: true,
+  },
+  disableFloatingVideoFeedForUserIds: {
+    type: Array as PropType<number[]>,
+    required: true,
   }
 })
 
@@ -68,7 +72,7 @@ const savedCoordinates = ref<any>()
 const displayFloatingVideoFeed = ref(true)
 
 // computed
-const videoRoomUsers = computed(() => videoRoomStore().mappedVideoRoomUsers)
+const videoRoomUsers = computed(() => videoRoomStore().mappedVideoRoomUsers.filter((i: any) => !props.disableFloatingVideoFeedForUserIds.includes(i.user_id)))
 const isVideoFeedMinimized = computed(() => videoRoomStore().isFloatingVideoFeedMinimized)
 const exactDisplayableCount = computed(() => {
   var max = 0
@@ -119,7 +123,7 @@ function handleDragMove(e: any) {
 
     setIsDragging(x, y)
 
-    const coordinates = positionFloatingVideoFeed(top, left)
+    const coordinates: any = positionFloatingVideoFeed(top, left)
 
     setPlaceholderPosition(coordinates.top, coordinates.left, coordinates.max_top, coordinates.max_left)
   }
@@ -130,18 +134,20 @@ function setIsDragging(x_difference: number, y_difference: number) {
   }
 }
 function positionFloatingVideoFeed(top: number, left: number) {
-  let max_top = document.documentElement.clientHeight - (floatingVideoFeed.value?.offsetHeight || 0)
-  let max_left = document.documentElement.clientWidth - (floatingVideoFeed.value?.offsetWidth || 0)
+  if (floatingVideoFeed.value) {
+    let max_top = document.documentElement.clientHeight - (floatingVideoFeed.value?.offsetHeight || 0)
+    let max_left = document.documentElement.clientWidth - (floatingVideoFeed.value?.offsetWidth || 0)
 
-  top = top >= max_top ? max_top : (top < 0 ? 0 : top)
-  left = left >= max_left - 1 ? max_left : (left < 0 ? 0 : left)
+    top = top >= max_top ? max_top : (top < 0 ? 0 : top)
+    left = left >= max_left - 1 ? max_left : (left < 0 ? 0 : left)
 
-  floatingVideoFeed.value!.style.top = `${top}px`
-  floatingVideoFeed.value!.style.left = `${left}px`
-  floatingVideoFeed.value!.style.right = 'unset'
+    floatingVideoFeed.value!.style.top = `${top}px`
+    floatingVideoFeed.value!.style.left = `${left}px`
+    floatingVideoFeed.value!.style.right = 'unset'
 
-  return {
-    top, left, max_top, max_left
+    return {
+      top, left, max_top, max_left
+    }
   }
 }
 function handleDragEnd(ev: any) {

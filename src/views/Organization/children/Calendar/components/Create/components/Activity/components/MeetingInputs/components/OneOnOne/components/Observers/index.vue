@@ -24,7 +24,7 @@
       :label="'Observer'"
       ref="searchSelect"
       @selected-item="handleSelected"
-      :selected-users="observers"
+      :selected-user-ids="observerUsers.map((observer) => observer.user_id)"
       useSlot
     >
       <template v-slot:default="item">

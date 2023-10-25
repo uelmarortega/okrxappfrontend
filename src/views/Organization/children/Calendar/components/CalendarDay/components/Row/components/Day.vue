@@ -45,10 +45,10 @@ function createSchedule(index: any) {
   var timeslot = timeslots[index]
 
   nextTick(() => {
-    create.form.start_date = timeslot.date
-    create.form.end_date = timeslot.date
-    create.form.start_time = timeslot.start_time
-    create.form.end_time = timeslot.end_time
+    create.value.form.start_date = timeslot.date
+    create.value.form.end_date = timeslot.date
+    create.value.form.start_time = timeslot.start_time
+    create.value.form.end_time = timeslot.end_time
   })
 }
 </script>

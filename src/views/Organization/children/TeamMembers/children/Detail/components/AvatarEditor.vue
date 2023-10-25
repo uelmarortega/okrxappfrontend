@@ -1,5 +1,5 @@
 <template>
-    <div class="flex justify-center position-relative p-10">
+    <div class="flex justify-center relative p-10">
         <UserAvatar :size="125" :user="user" />
     </div>
     

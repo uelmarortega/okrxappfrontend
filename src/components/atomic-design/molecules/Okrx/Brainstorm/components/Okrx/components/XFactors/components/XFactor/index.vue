@@ -10,20 +10,18 @@
         v-model="form.xfactor_statement"
         type="text"
         :style="{ paddingRight: `${paddingRight}px` }"
-        :class="okrx.status == 'active' ? 'rounded-t border-b border-gray-300' : 'rounded'"
-        class="pl-8 border-0 text-gray-900 text-sm focus:ring-blue-300 focus:border-blue-500 block w-full p-1 px-3"
-        placeholder="Type your XFactor here"
-        required
-      />
+        :class="okrx.status != Status.Draft ? 'rounded-t border-b border-gray-300' : 'rounded'"
+        class="pl-8 border-0 text-gray-900 text-sm focus:ring-blue-500 focus:border-blue-500 block w-full p-1 px-3"
+        placeholder="Type your XFactor here" required>
 
       <div class="options absolute right-[10px] top-[50%] translate-y-[-50%] z-10">
         <div class="flex space-x-3">
           <Converter :okrx="okrx" v-if="showConvertButton" />
-          <Options :okrx="okrx" />
+          <Options @restored="$emit('restored')" :okrx="okrx" />
         </div>
       </div>
     </div>
-    <CardDisplay v-if="okrx.status == 'active'" :okrx="okrx" />
+    <CardDisplay v-if="okrx.status != Status.Draft" :okrx="okrx" />
   </div>
 </template>
 <script setup lang="ts">
@@ -46,6 +44,7 @@ import CardDisplay from '@/components/atomic-design/molecules/Okrx/CardDisplay/i
 // relative components
 import Options from './components/Options.vue'
 import Converter from './components/Converter/index.vue'
+import Status from '@/enum/modules/okrx/Status';
 
 const props = defineProps({
   okrx: {
