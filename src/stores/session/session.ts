@@ -14,7 +14,7 @@ export const sessionStore = defineStore('session', () => {
    * Listen to Broadcast Channel
    */
   const listen = (sessionable_id: number, sessionable_type: string) => {
-    let channel_name = `organizations.${authStore().currentOrganization
+    const channel_name = `organizations.${authStore().currentOrganization
       ?.organization_id}.sessions.${sessionable_id}.${sessionable_type}`
 
     crud.listen(channel_name).then((channel) => {

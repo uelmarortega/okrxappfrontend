@@ -4,7 +4,7 @@ import useOkrxMeasurementType from '../useOkrxMeasurementType'
 export default function useFullNamePreview() {
   function getFullNamePreview(okrx: any) {
     if (okrx.measure && okrx.action && okrx.target_value && okrx.quality && okrx.end_date) {
-      var quantity = useOkrxMeasurementType().getValueWithMeasurementTypeStr(okrx.measurement_type, okrx.target_value)
+      let quantity = useOkrxMeasurementType().getValueWithMeasurementTypeStr(okrx.measurement_type, okrx.target_value)
 
       if (okrx.operator != '=') {
         quantity = okrx.operator + '' + quantity

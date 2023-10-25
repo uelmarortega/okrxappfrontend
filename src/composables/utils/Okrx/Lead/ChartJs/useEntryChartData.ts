@@ -11,14 +11,14 @@ export default function useEntryChartData() {
     okrx_waypoints: OkrxWaypoint[],
     okrx_entries: OkrxEntry[]
   ) {
-    let data: Array<object> = []
+    const data: Array<object> = []
     let start_date = parseISO(okrx.start_date)
     const end_date = parseISO(okrx.end_date)
     let cumulative_value = 0
     let current_waypoint
 
     while (start_date.getTime() <= end_date.getTime()) {
-      let date = start_date
+      const date = start_date
 
       const entry = okrx_entries.find((i) => start_date.getTime() === parseISO(i.date).getTime())
       const _current_waypoint = okrx_waypoints.find(

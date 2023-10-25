@@ -2,14 +2,14 @@ import { authStore } from '@/stores/auth'
 import type { Channel } from 'laravel-echo'
 
 export default function useListenToVideoRoomCreation(crud: any) {
-  let private_channels: Array<{ channel_name: string; private_channel: Channel }> = []
+  const private_channels: Array<{ channel_name: string; private_channel: Channel }> = []
 
   /**
    * Listen to Video Room Creation
    *
    */
   async function listenToVideoRoomCreation(video_roomable_id: number, video_roomable_type: string) {
-    var channel_name = `organizations.${authStore().currentOrganization
+    const channel_name = `organizations.${authStore().currentOrganization
       ?.organization_id}.videoRooms.${video_roomable_id}.${video_roomable_type}`
 
     if (private_channels.find(i => i.channel_name == channel_name) == null) {

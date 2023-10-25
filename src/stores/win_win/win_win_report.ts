@@ -36,7 +36,7 @@ export const winWinReportStore = defineStore('win_win_report', () => {
    * Listen to Broadcast Channel
    */
   const listen = (win_win_report_id: string) => {
-    let channel_name = `organizations.${authStore().currentOrganization
+    const channel_name = `organizations.${authStore().currentOrganization
       ?.organization_id}.win_win_reports.${win_win_report_id}`
 
     return crud.listen(channel_name)

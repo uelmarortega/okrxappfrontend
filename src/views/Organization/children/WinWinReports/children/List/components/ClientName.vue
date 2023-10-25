@@ -25,7 +25,7 @@ const props = defineProps({
 const currentOrganization = computed(() => authStore().currentOrganization)
 
 const client = computed(() => {
-  if (currentOrganization.organization_id != props.winWin.organization_id) {
+  if (currentOrganization.value.organization_id != props.winWin.organization_id) {
     return props.winWin.win_win_report_client?.client
   } else {
     return props.winWin.win_win_report_client?.client

@@ -5,7 +5,7 @@ import useOkrxTargetValue from '../useOkrxTargetValue'
 
 export default function useWaypointChartData() {
   function getNoneDailyChartData(okrx: Okrx, okrxWaypoints: OkrxWaypoint[]) {
-    let data: Array<object> = []
+    const data: Array<object> = []
 
     okrxWaypoints.forEach((okrx_waypoint) => {
       let waypoint_start_date = parseISO(okrx_waypoint.date)

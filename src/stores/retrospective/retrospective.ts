@@ -37,7 +37,7 @@ export const retrospectiveStore = defineStore('retrospective', () => {
    * Listen to Broadcast Channel
    */
   const listen = (one_on_one_id: string) => {
-    let channel_name = `organizations.${authStore().currentOrganization
+    const channel_name = `organizations.${authStore().currentOrganization
       ?.organization_id}.retrospectives.${one_on_one_id}`
 
     crud.listen(channel_name).then((channel) => {

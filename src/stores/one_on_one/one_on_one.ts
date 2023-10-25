@@ -35,7 +35,7 @@ export const oneOnOneStore = defineStore('one_on_one', () => {
    * Listen to Broadcast Channel
    */
   const listen = (one_on_one_id: string) => {
-    let channel_name = `organizations.${authStore().currentOrganization
+    const channel_name = `organizations.${authStore().currentOrganization
       ?.organization_id}.one_on_ones.${one_on_one_id}`
 
     crud.listen(channel_name).then((channel) => {
