@@ -9,7 +9,7 @@
       />
       <Tooltip ref="tooltip" :triggerElId="tooltipId" placement="top" size="sm" class="w-40">
         <span class="capitalize"
-          >{{ member.user.profile.full_name }} ({{ member.user.profile.role }})
+          >{{ member.user?.profile.full_name }} ({{ member.user?.profile.role }})
         </span>
       </Tooltip>
     </div>
@@ -37,9 +37,9 @@ const props = defineProps({
 
 const tooltipId = computed(() => {
   if (props.moduleType == 'retrospective') {
-    return props.member.retrospective_user_id
+    return props.member?.retrospective_user_id
   } else if (props.moduleType == 'huddle') {
-    return props.member.huddle_user_id
+    return props.member?.huddle_user_id
   }
   // add other module here for unique tooltipID
 })

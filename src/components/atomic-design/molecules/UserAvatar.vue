@@ -50,7 +50,7 @@ const props = defineProps({
 // computed
 const isOnline = computed(() => organizationUserPresenceStore().onlineUsers.find(i => i.user_id == props.user.user_id) != null)
 const isBirthdayToday = computed(() => {
-  if (props.user.profile?.birth_day && props.user.profile?.birth_month) {
+  if (props.user?.profile?.birth_day && props.user?.profile?.birth_month) {
     var birth_date = new Date()
     birth_date.setDate(parseInt(props.user.profile?.birth_day))
     birth_date.setMonth(parseInt(props.user.profile?.birth_month) - 1)

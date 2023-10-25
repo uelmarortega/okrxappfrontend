@@ -20,7 +20,15 @@
             <label for="department" class="text-[.875rem] leading-normal text-gray-600 font-normal">
               Department
             </label>
-            <FormInput :form="form" field="action" />
+            <DepartmentSearchSelect
+              @selected-item="form.department_id = $event.department_id"
+              @clearItem="form.department_id = null"
+              useSlot
+            >
+              <template v-slot:default="item">
+                {{ item.name }}
+              </template>
+            </DepartmentSearchSelect>
           </div>
           <div class="space-y-2 w-full">
             <label
@@ -29,7 +37,12 @@
             >
               Leadership Coach
             </label>
-            <UserSearchSelect @selected-item="handleSelected" :label="'Coach'" ref="searchSelect" useSlot>
+            <UserSearchSelect
+              @selected-item="form.coach_id = $event.user_id"
+              @clearItem="form.coach_id = null"
+              :label="'Coach'"
+              useSlot
+            >
               <template v-slot:default="item">
                 <div class="mr-1">
                   <UserAvatar class="rounded-full" :size="32" :user="item" />
@@ -46,7 +59,15 @@
         <label for="client" class="text-[.875rem] leading-normal text-gray-600 font-normal">
           Client
         </label>
-        <FormInput :form="form" field="client" />
+        <ClientSearchSelect
+          @selected-item="form.client_id = $event.organization_id"
+          @clearItem="form.client_id = null"
+          useSlot
+        >
+          <template v-slot:default="item">
+            {{ item.name }}
+          </template>
+        </ClientSearchSelect>
       </div>
       <div class="space-y-2 w-1/2">
         <label for="huddle_format" class="text-[.875rem] leading-normal text-gray-600 font-normal">
@@ -84,7 +105,8 @@ import Top3Icon from '@/components/atomic-design/atoms/icons/huddle/Top3.vue'
 import Task135Icon from '@/components/atomic-design/atoms/icons/huddle/1-3-5.vue'
 import UserSearchSelect from '@/components/atomic-design/molecules/UserSearchSelect/index.vue'
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
-import { nextTick, ref } from 'vue'
+import ClientSearchSelect from '@/components/atomic-design/molecules/ClientSearchSelect.vue'
+import DepartmentSearchSelect from '@/components/atomic-design/molecules/DepartmentSearchSelect.vue'
 
 const props = defineProps({
   form: {
@@ -93,7 +115,4 @@ const props = defineProps({
   }
 })
 
-function handleSelected(item: any) {
-  props.form.coach_id = item.user_id
-}
 </script>

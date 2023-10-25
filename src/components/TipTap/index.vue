@@ -2,6 +2,7 @@
   <div :class="[border]" class="bg-white rounded">
     <div v-if="!hideToolbar" class="flex items-center border-b py-2 px-5">
       <button
+        type="button"
         data-dropdown-toggle="tiptapDropdown"
         data-dropdown-offset-distance="8"
         data-dropdown-offset-skidding="-5"
@@ -20,7 +21,7 @@
               })
             }"
             class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
-            @click="editor.chain().focus().toggleHeading({ level: 1 }).run()"
+            @click.prevent="editor.chain().focus().toggleHeading({ level: 1 }).run()"
           >
             Normal
           </button>
@@ -31,7 +32,7 @@
               })
             }"
             class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
-            @click="editor.chain().focus().toggleHeading({ level: 1 }).run()"
+            @click.prevent="editor.chain().focus().toggleHeading({ level: 1 }).run()"
           >
             <Fa :icon="['fal', 'h1']" />
           </button>
@@ -42,7 +43,7 @@
               })
             }"
             class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
-            @click="editor.chain().focus().toggleHeading({ level: 2 }).run()"
+            @click.prevent="editor.chain().focus().toggleHeading({ level: 2 }).run()"
           >
             <Fa :icon="['fal', 'h2']" />
           </button>
@@ -53,7 +54,7 @@
               })
             }"
             class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
-            @click="editor.chain().focus().toggleHeading({ level: 3 }).run()"
+            @click.prevent="editor.chain().focus().toggleHeading({ level: 3 }).run()"
           >
             <Fa :icon="['fal', 'h3']" />
           </button>
@@ -64,7 +65,7 @@
               })
             }"
             class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
-            @click="editor.chain().focus().toggleHeading({ level: 4 }).run()"
+            @click.prevent="editor.chain().focus().toggleHeading({ level: 4 }).run()"
           >
             <Fa :icon="['fal', 'h4']" />
           </button>
@@ -75,42 +76,42 @@
         <button
           :class="{ '!text-primary': editor.isActive('bold') }"
           class="text-gray-600 hover:text-gray-800"
-          @click="editor.chain().focus().toggleBold().run()"
+          @click.prevent="editor.chain().focus().toggleBold().run()"
         >
           <Fa :icon="['fas', 'b']" />
         </button>
         <button
           :class="{ '!text-primary': editor.isActive('italic') }"
           class="text-gray-600 hover:text-gray-800"
-          @click="editor.chain().focus().toggleItalic().run()"
+          @click.prevent="editor.chain().focus().toggleItalic().run()"
         >
           <Fa :icon="['fas', 'italic']" />
         </button>
         <button
           :class="{ '!text-primary': editor.isActive('underline') }"
           class="text-gray-600 hover:text-gray-800"
-          @click="editor.chain().focus().toggleUnderline().run()"
+          @click.prevent="editor.chain().focus().toggleUnderline().run()"
         >
           <Fa :icon="['fas', 'underline']" />
         </button>
         <button
           :class="{ '!text-primary': editor.isActive('strike') }"
           class="text-gray-600 hover:text-gray-800"
-          @click="editor.chain().focus().toggleStrike().run()"
+          @click.prevent="editor.chain().focus().toggleStrike().run()"
         >
           <Fa :icon="['fas', 'strikethrough']" />
         </button>
         <button
           :class="{ '!text-primary': editor.isActive('code') }"
           class="text-gray-600 hover:text-gray-800"
-          @click="editor.chain().focus().toggleCode().run()"
+          @click.prevent="editor.chain().focus().toggleCode().run()"
         >
           <Fa :icon="['fas', 'code']" />
         </button>
         <button
           :class="{ '!text-primary': editor.isActive('link') }"
           class="text-gray-600 hover:text-gray-800"
-          @click="toggleLink"
+          @click.prevent="toggleLink"
         >
           <Fa :icon="['fas', 'link']" />
         </button>
@@ -120,14 +121,14 @@
           <button
             :class="{ '!text-primary': editor.isActive('bulletList') }"
             class="text-gray-600 hover:text-gray-800"
-            @click="editor.chain().focus().toggleBulletList().run()"
+            @click.prevent="editor.chain().focus().toggleBulletList().run()"
           >
             <Fa :icon="['fas', 'list-ul']" />
           </button>
           <button
             :class="{ '!text-primary': editor.isActive('orderedList') }"
             class="text-gray-600 hover:text-gray-800"
-            @click="editor.chain().focus().toggleOrderedList().run()"
+            @click.prevent="editor.chain().focus().toggleOrderedList().run()"
           >
             <Fa :icon="['fas', 'list-ol']" />
           </button>
@@ -136,21 +137,21 @@
           <button
             :class="{ '!text-primary': editor.isActive({ textAlign: 'left' }) }"
             class="text-gray-600 hover:text-gray-800"
-            @click="editor.chain().focus().setTextAlign('left').run()"
+            @click.prevent="editor.chain().focus().setTextAlign('left').run()"
           >
             <Fa :icon="['fas', 'align-left']" />
           </button>
           <button
             :class="{ '!text-primary': editor.isActive({ textAlign: 'center' }) }"
             class="text-gray-600 hover:text-gray-800"
-            @click="editor.chain().focus().setTextAlign('center').run()"
+            @click.prevent="editor.chain().focus().setTextAlign('center').run()"
           >
             <Fa :icon="['fas', 'align-center']" />
           </button>
           <button
             :class="{ '!text-primary': editor.isActive({ textAlign: 'right' }) }"
             class="text-gray-600 hover:text-gray-800"
-            @click="editor.chain().focus().setTextAlign('right').run()"
+            @click.prevent="editor.chain().focus().setTextAlign('right').run()"
           >
             <Fa :icon="['fas', 'align-right']" />
           </button>
@@ -160,14 +161,14 @@
         <button
           :disabled="!editor.can().chain().focus().undo().run()"
           class="text-gray-700 cursor-pointer hover:text-primary"
-          @click="editor.chain().focus().undo().run()"
+          @click.prevent="editor.chain().focus().undo().run()"
         >
           <Fa :icon="['fal', 'rotate-right']" />
         </button>
         <button
           :disabled="!editor.can().chain().focus().redo().run()"
           class="text-gray-700 cursor-pointer hover:text-primary"
-          @click="editor.chain().focus().redo().run()"
+          @click.prevent="editor.chain().focus().redo().run()"
         >
           <Fa :icon="['fal', 'rotate-left']" />
         </button>
@@ -183,7 +184,7 @@
     <div v-if="!hideFooter" class="flex items-center border-t px-3 py-2">
       <button
         class="border-0 text-base px-3 py-1 rounded text-danger hover:bg-danger/[.15]"
-        @click="editor.commands.clearContent(true)"
+        @click.prevent="editor.commands.clearContent(true)"
       >
         Clear
       </button>
