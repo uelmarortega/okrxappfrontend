@@ -19,7 +19,7 @@
     <datepicker 
       class="z-40" 
       calendar-class="hideTopBar !shadow-none !w-full border " 
-      @click="updateEmploymentProfile"
+      @input="updateEmploymentProfile"
       v-model="form.hire_date" 
       :inline="true" />
   </div>
