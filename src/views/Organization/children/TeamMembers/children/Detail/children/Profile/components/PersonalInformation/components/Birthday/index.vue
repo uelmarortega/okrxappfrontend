@@ -1,5 +1,5 @@
 <template>
-  <div class="position-relative" role="group">
+  <div class="relative" role="group">
     <label class="mb-1 text-gray-600">Birthday</label>
     <div class="flex flex-row">
       <div class="flex items-center relative">

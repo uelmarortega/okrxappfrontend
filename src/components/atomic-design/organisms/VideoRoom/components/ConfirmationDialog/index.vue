@@ -77,6 +77,8 @@ const props = defineProps({
   },
 })
 
+const emit = defineEmits(['joined'])
+
 // state
 const isPermissionDenied = ref(false)
 const isDeviceNotFound = ref(false)
@@ -92,8 +94,9 @@ function cancel() {
   router.push(props.leaveUrl || { name: 'dashboard' })
 }
 function join() {
+  emit('joined')
   videoRoomStore().initiateWebrtc(props.videoRoom.video_room_id)
-  
+
   // update video room user is_microphone_enabled and is_camera_enabled
   const form = new Form({
     is_camera_on: videoRoomStore().mediaDeviceManager?.isCameraEnabled,

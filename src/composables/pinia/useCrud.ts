@@ -9,23 +9,31 @@ export default function useCrud(options: {
   seedRelatedModels?: ((arg0: any) => void) | null
 }) {
   const entries = ref<Array<any>>([])
-  const subscription_channels = ref<Array<{ id?: number, name?: string, private_channel: PresenceChannel }>>([])
+  const subscription_channels = ref<
+    Array<{ id?: number; name?: string; private_channel: PresenceChannel }>
+  >([])
   const fetch_histories = ref([])
 
   const insert = (entry: { [x: string]: any }) => {
     let found_match = false
-    entries.value.map((i: any , index: number ) => {
+    entries.value.map((i: any, index: number) => {
       if (i[options.resource.identifier] == entry[options.resource.identifier]) {
         found_match = true
         entries.value[index] = {
           ...i,
-          ...options.allowComplexProps === true ? entry : getSimpleProperties(entry, options.allowComplexProps)
+          ...(options.allowComplexProps === true
+            ? entry
+            : getSimpleProperties(entry, options.allowComplexProps))
         }
       }
     })
 
     if (!found_match) {
-      entries.value.push(options.allowComplexProps === true ? entry : getSimpleProperties(entry, options.allowComplexProps))
+      entries.value.push(
+        options.allowComplexProps === true
+          ? entry
+          : getSimpleProperties(entry, options.allowComplexProps)
+      )
     }
 
     if (options.seedRelatedModels) {
@@ -43,13 +51,19 @@ export default function useCrud(options: {
 
           entries.value[index] = {
             ...i,
-            ...options.allowComplexProps === true ? entry : getSimpleProperties(entry, options.allowComplexProps)
+            ...(options.allowComplexProps === true
+              ? entry
+              : getSimpleProperties(entry, options.allowComplexProps))
           }
         }
       })
 
       if (!match_found) {
-        entries.value.push(options.allowComplexProps === true ? entry : getSimpleProperties(entry, options.allowComplexProps))
+        entries.value.push(
+          options.allowComplexProps === true
+            ? entry
+            : getSimpleProperties(entry, options.allowComplexProps)
+        )
       }
 
       if (options.seedRelatedModels) {
@@ -59,7 +73,9 @@ export default function useCrud(options: {
   }
 
   const remove = (entry: { [x: string]: any }) => {
-    const index = entries.value.findIndex((i: any) => i[options.resource.identifier] != entry[options.resource.identifier])
+    const index = entries.value.findIndex(
+      (i: any) => i[options.resource.identifier] == entry[options.resource.identifier]
+    )
 
     if (index != -1) {
       entries.value.splice(index, 1)
@@ -139,7 +155,7 @@ export default function useCrud(options: {
 
   const post = (
     form: { post: (arg0: string, arg1: { signal: any }) => Promise<{ data: { data: any } }> },
-    abort_controller: any = null
+    abort_controller: AbortController = null
   ) => {
     return new Promise((resolve, reject) => {
       form
@@ -160,7 +176,7 @@ export default function useCrud(options: {
   const patch = (
     id: number,
     form: { patch: (arg0: string, arg1: { signal: any }) => Promise<{ data: { data: any } }> },
-    abort_controller = null,
+    abort_controller: AbortController = null,
     immediate: boolean = false
   ) => {
     return new Promise((resolve, reject) => {
@@ -217,9 +233,9 @@ export default function useCrud(options: {
           const _channel_name = !isNaN(parseInt(id)) ? `${options.resource.path}.${id}` : id
 
           const private_channel = window.Echo.private(_channel_name)
-          .listen('.created', (e: { model: any }) => {
-            insert(e.model)
-          })
+            .listen('.created', (e: { model: any }) => {
+              insert(e.model)
+            })
             .listen('.updated', (e: { model: any }) => {
               insert(e.model)
             })
@@ -286,6 +302,28 @@ export default function useCrud(options: {
     })
   }
 
+  /**
+   * Bulk store
+   */
+  function bulkStore(form: Form) {
+    return new Promise((resolve, reject) => {
+      form
+        .post(import.meta.env.VITE_BACKEND_URL + `/api/${options.resource.path}/bulk_store`)
+        .then(({ data }) => {
+          merge(data.data)
+
+          resolve(data)
+
+          if (use_fetch_history) {
+            fetch_histories.value.push(params)
+          }
+        })
+        .catch((error) => {
+          reject(error)
+        })
+    })
+  }
+
   return {
     entries,
     subscription_channels,
@@ -303,6 +341,7 @@ export default function useCrud(options: {
     patch,
     delete: destroy,
     sort,
+    bulkStore,
 
     // websocket
     listen: listen || listen

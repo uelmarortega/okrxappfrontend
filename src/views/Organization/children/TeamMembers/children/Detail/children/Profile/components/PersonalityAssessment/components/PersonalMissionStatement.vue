@@ -1,5 +1,5 @@
 <template>
-    <div class="flex flex-col position-relative text-sm">
+    <div class="flex flex-col relative text-sm">
         <label class="text-gray-600 mb-3">Personal Mission Statement</label>
         <div class="flex flex-row">
           <div class="flex relative" v-if="form.busy">

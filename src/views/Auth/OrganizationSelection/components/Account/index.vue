@@ -5,7 +5,7 @@
       <span class="text-primary"> {{ user.email }} </span>
     </div>
     <div
-      :class="index < organizations.length - 1 ? 'border-bottom' : ''"
+      :class="index < organizations.length - 1 ? 'border-b' : ''"
       v-for="(organization, index) in organizations"
       :key="organization.organization_id"
     >

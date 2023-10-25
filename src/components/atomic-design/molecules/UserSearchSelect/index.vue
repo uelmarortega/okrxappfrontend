@@ -77,7 +77,7 @@ const props = defineProps({
     type: String,
     default: 'User'
   },
-  selectedUsers: {
+  selectedUserIds: {
     type: Object
   },
   useSlot: Boolean

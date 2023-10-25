@@ -3,6 +3,7 @@ import { defineStore } from 'pinia'
 import { authStore } from '../auth'
 import { okrxWaypointStore } from './okrx_waypoint'
 import { okrxEntryStore } from './okrx_entry'
+import type { Okrx } from '@/types/Okrx/Okrx'
 
 export const okrxStore = defineStore('okrx', () => {
   const crud = useCrud({
@@ -11,13 +12,22 @@ export const okrxStore = defineStore('okrx', () => {
       path: 'okrxs'
     },
     allowComplexProps: ['frequency_days'],
-    seedRelatedModels: (okrx) => {
+    seedRelatedModels: (okrx: Okrx) => {
       if (okrx.okrx_waypoints) {
         okrxWaypointStore().merge(okrx.okrx_waypoints)
       }
 
       if (okrx.okrx_entries) {
         okrxEntryStore().merge(okrx.okrx_entries)
+      }
+
+      if (okrx.objective) {
+        okrxStore().insert(okrx.objective)
+      }
+
+      if (okrx.xfactors) {
+        console.log(okrx.xfactors)
+        okrxStore().merge(okrx.xfactors)
       }
     }
   })
@@ -49,6 +59,8 @@ export const okrxStore = defineStore('okrx', () => {
           .listen('.okrx.deleted', (e: { model: any }) => {
             crud.remove(e.model)
           })
+        okrxWaypointStore().listen(channel.private_channel)
+        okrxEntryStore().listen(channel.private_channel)
       }
     })
   }

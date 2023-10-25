@@ -1,34 +1,42 @@
 <template>
   <div>
     <div class="bg-white rounded border border-gray-300 ">
-      <ObjectiveStatement @showKeyResult="focusOnKeyResult" @showXFactor="showXFactors" :okrx="okrx"
+      <ObjectiveStatement @restored="$emit('restored')" @showKeyResult="focusOnKeyResult" @showXFactor="showXFactors" :okrx="okrx"
         :inputClass="isKeyResultVisible ? 'border-b rounded-b-none' : ''" :isKeyResultVisible="isKeyResultVisible"
         :isXFactorsVisible="isXFactorsVisible" />
       <KeyResult ref="keyResult" v-if="isKeyResultVisible" :okrx="okrx" />
     </div>
 
-    <XFactorsVue ref="xFactorsVue" v-if="isXFactorsVisible" :xFactors="xFactors" :okrxableId="okrx.okrxable_id"
-      :okrxableType="okrx.okrxable_type" :parentId="okrx.okrx_id" />
+    <XFactorsVue ref="xFactorsVue" v-if="isXFactorsVisible && !hideXfactors" :xFactors="xFactors"
+      :okrxableId="okrx.okrxable_id" :okrxableType="okrx.okrxable_type" :parentId="okrx.okrx_id" />
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, nextTick, ref, watch, onMounted, type PropType, getCurrentInstance } from 'vue';
+import { computed, nextTick, ref, watch, type PropType } from 'vue';
 
 // store
 import { okrxStore } from '@/stores/okrx/okrx';
+
+// types
+import type { Okrx } from '@/types/Okrx/Okrx';
+
+// enum
+import Status from '@/enum/modules/okrx/Status';
 
 // relative components
 import ObjectiveStatement from './components/ObjectiveStatement/index.vue';
 import KeyResult from './components/KeyResult/index.vue';
 import XFactorsVue from './components/XFactors/index.vue';
-import type { Okrx } from '@/types/Okrx/Okrx';
 
 const props = defineProps({
   okrx: {
     type: Object as PropType<Okrx>,
     required: true
   },
+  hideXfactors: {
+    type: Boolean,
+  }
 })
 
 // state
@@ -40,7 +48,12 @@ const xFactorsVue: any = ref(null)
 // computed
 const okrxId = computed(() => props.okrx.okrx_id)
 const xFactors = computed(() => {
-  return okrxStore().entries.filter((entry: any) => entry.type == 'xfactor' && entry.parent_id == okrxId.value).sort((a: any, b: any) => a.order - b.order)
+  return okrxStore().entries.filter((entry: any) => 
+  entry.type == 'xfactor' 
+  && entry.parent_id == okrxId.value
+  && entry.status != Status.Retired // exclude retired xFactors
+  )
+  .sort((a: any, b: any) => a.order - b.order)
 })
 
 // functions
@@ -66,7 +79,7 @@ watch(() => props.okrx.key_result_statement, () => {
   }
 }, { immediate: true })
 
-watch(() => xFactors, () => {
+watch(() => xFactors.value, () => {
   if (xFactors.value.length > 0) {
     isXFactorsVisible.value = true
   }

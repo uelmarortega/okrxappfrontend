@@ -1,14 +1,14 @@
 import { authStore } from '@/stores/auth'
 
 export default function usePermission() {
-  const hasPermission = (permission_string: string): boolean => {
+  function hasPermission(permission_string: string): boolean {
     /**
      * If the user a role of Super-Admin, then he has access to all permissions
      */
     if (
       authStore().roles.find(
         (i: { name: string; is_system_generated: boolean }) =>
-          i.name === 'Super Admin' && i.is_system_generated
+          (i.name === 'Super Admin' || i.name == 'Admin') && i.is_system_generated
       )
     )
       return true
@@ -32,7 +32,7 @@ export default function usePermission() {
       const missing_permission = permissions.find((permission: any) => {
         // check if user has permission
         let has_permission = false
-        authStore().roles.find((role) => {
+        authStore().roles.find((role: any) => {
           if (role.permissions.includes(permission)) {
             has_permission = true
             return true
@@ -55,7 +55,15 @@ export default function usePermission() {
     return is_granted
   }
 
+  function isAdmin() {
+    return authStore().roles.find(
+      (i: { name: string; is_system_generated: boolean }) =>
+        (i.name === 'Super Admin' || i.name == 'Admin') && i.is_system_generated
+    )
+  }
+
   return {
-    hasPermission
+    hasPermission,
+    isAdmin
   }
 }

@@ -38,5 +38,5 @@ const props = defineProps({
 const tooltipContent = ref(null)
 
 // computed
-const dailyTargets = computed(() => props.currentWaypoint.daily_targets as Array<DailyTarget>)
+const dailyTargets = computed(() => props.currentWaypoint.daily_targets as Array<DailyTarget> || [])
 </script>
