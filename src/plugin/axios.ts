@@ -4,7 +4,7 @@ import Swal from 'sweetalert2'
 // store
 import { authStore } from '@/stores/auth'
 
-export default function (app) {
+export default function (app: any) {
   // Request interceptor
   axios.interceptors.request.use((request) => {
     const auth_store = authStore()
@@ -13,6 +13,8 @@ export default function (app) {
     if (token && !request.headers.Authorization) {
       request.headers.Authorization = `Bearer ${token}`
     }
+
+    request.headers['X-Socket-Id'] = window.Echo.socketId()
 
     request.headers.OrganizationUUID =
       app.config.globalProperties.$route?.params?.uuid || auth_store.currentOrganization?.uuid
@@ -31,7 +33,7 @@ export default function (app) {
       if (error.response) {
         const { status } = error.response
         if (status === 401 && auth_store.token) {
-          if (!auth_store.revokeToken(auth_store.user_id)) {
+          if (!auth_store.revokeToken(auth_store.user_id || 0)) {
             Swal.fire({
               icon: 'warning',
               title: 'Login expired!',
@@ -57,7 +59,7 @@ export default function (app) {
 }
 
 let serverErrorModalShown = false
-async function serverError(response) {
+async function serverError(response: any) {
   if (serverErrorModalShown) {
     return
   }

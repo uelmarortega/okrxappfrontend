@@ -7,6 +7,7 @@ import useWebRtc from '@/composables/utils/VideoRoom/useWebRtc'
 import useBroadcastedData from '@/composables/utils/VideoRoom/useBroadcastedData'
 import useScreenShareControl from '@/composables/utils/VideoRoom/useScreenShareControl'
 import useFloatingVideoFeed from '@/composables/utils/VideoRoom/useFloatingVideoFeed'
+import useListenToVideoRoomCreation from '@/composables/utils/VideoRoom/useListenToVideoRoomCreation'
 
 export const videoRoomStore = defineStore('video_room', () => {
   const crud = useCrud({
@@ -25,8 +26,8 @@ export const videoRoomStore = defineStore('video_room', () => {
   /**
    * Listen to Broadcast Channel
    */
-  async function listen (video_room_id: number) {
-    const channel = await crud.listen('VideoRooms.'+video_room_id)
+  async function listen(video_room_id: number) {
+    const channel = await crud.listen('VideoRooms.' + video_room_id)
     channel.private_channel.listenForWhisper('broadcastData', (e: any) => {
       useBroadcastedDataComposable.handleBroadcastedData(e)
     })
@@ -36,12 +37,13 @@ export const videoRoomStore = defineStore('video_room', () => {
 
   return {
     ...crud,
+    ...useListenToVideoRoomCreation(crud),
     ...useIceServers(),
     ...useMediaDeviceManager(),
     ...useWebRtc(),
     ...useScreenShareControl(),
     ...useFloatingVideoFeed(),
     ...useBroadcastedDataComposable,
-    listen,
+    listen
   }
 })

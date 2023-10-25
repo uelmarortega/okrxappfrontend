@@ -110,7 +110,8 @@ export default function useWebRtc() {
     sortedSpeakers,
     mappedVideoRoomUsers,
     authVideoRoomUser,
+    currentVideoRoomId,
     initiateWebrtc,
-    destroyWebrtc
+    destroyWebrtc,
   }
 }

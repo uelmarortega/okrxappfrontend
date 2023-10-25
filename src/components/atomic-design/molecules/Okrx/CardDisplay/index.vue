@@ -1,12 +1,12 @@
 <template>
   <div>
-    <Lag v-if="okrx.scoreboard_type == 'lag'" :okrx="okrx" />
-    <Lead v-else-if="okrx.scoreboard_type == 'lead'" :okrx="okrx" />
+    <Lag ref="lag" v-if="okrx.scoreboard_type == 'lag'" :okrx="okrx" />
+    <Lead ref="lead" v-else-if="okrx.scoreboard_type == 'lead'" :okrx="okrx" />
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import type { PropType } from 'vue'
+import { ref, type PropType } from 'vue'
 
 // types
 import type { Okrx } from '@/types/Okrx/Okrx';
@@ -15,10 +15,27 @@ import type { Okrx } from '@/types/Okrx/Okrx';
 import Lag from './components/Lag/index.vue';
 import Lead from './components/Lead/index.vue';
 
-defineProps({
+const props = defineProps({
   okrx: {
     type: Object as PropType<Okrx>,
     required: true
   }
+})
+
+// state
+const lag = ref<typeof Lag>()
+const lead = ref<typeof Lead>()
+
+// functions
+function editCurrentValue() {
+  if (props.okrx.scoreboard_type == 'lag') {
+    lag.value?.editCurrentValue()
+  } else {
+    lead.value?.editCurrentValue()
+  }
+}
+
+defineExpose({
+  editCurrentValue
 })
 </script>

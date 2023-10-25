@@ -1,6 +1,6 @@
 <template>
            <div class="w-[50%]">
-          <div class="position-relative">
+          <div class="relative">
             <p class="mb-1 text-gray-600">
               Phone Number
               <span class="text-gray-400">(Optional)</span>   </p>
