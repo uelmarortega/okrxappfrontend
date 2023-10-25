@@ -1,5 +1,5 @@
 <template>
-  <div class="p-3">
+  <div class="p-3 pt-0">
     <Table
       v-if="!noData"
       ref=""
@@ -80,7 +80,9 @@
             <Status :status="row.schedule.status" />
           </p>
         </td>
-        <td class="border-r border-b text-base py-2 px-4 text-center">Actions</td>
+        <td class="border-r border-b text-base py-2 px-4 text-center">
+          <Action :retrospective="row" />
+        </td>
       </template>
     </Table>
     <div v-else class="grow mb-20 flex flex-col justify-center items-center">
@@ -102,6 +104,9 @@ import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 
 // store
 import { retrospectiveStore } from '@/stores/retrospective/retrospective'
+
+// relative components
+import Action from './components/Action.vue'
 
 const props = defineProps({
   filterQuery: {

@@ -63,6 +63,7 @@ const frequencies = computed(() => {
   const options = [
     { value: Enum.Okrx.Frequency.Daily, name: 'Daily' },
     { value: Enum.Okrx.Frequency.Weekly, name: 'Weekly' },
+    { value: Enum.Okrx.Frequency.Fortnightly, name: 'Fortnightly' },
     { value: Enum.Okrx.Frequency.Monthly, name: 'Monthly' },
     { value: null, name: 'None' },
   ];

@@ -26,6 +26,11 @@ const props = defineProps({
   },
   isSelf: {
     type: Boolean,
+  },
+  currentSubstream: {
+    type: Number,
+    required: false,
+    default: 0,
   }
 })
 
@@ -52,7 +57,7 @@ function hide() {
 function hidden() {
   // decrease video feed substream quality to 0
   if (props.videoFeed) {
-      props.videoFeed.setCurrentSubstream(0, true)
+      props.videoFeed.setCurrentSubstream(props.currentSubstream, true)
     }
 }
 

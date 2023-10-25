@@ -72,6 +72,17 @@ import {
   faCircleStop,
   faCircleCheck,
   faRedo,
+  faRetweet,
+  faRandom,
+  faBell,
+  faHourglass,
+  faHourglassHalf,
+  faInfoCircle,
+  faUserPlus,
+  faEye,
+  faClock,
+  faTriangleExclamation,
+  faArrowRotateLeft,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -119,9 +130,21 @@ import {
   faVideo as faVideoSolid,
   faSquare as faSquareSolid,
   faWindowMinimize as faWindowMinimizeSolid,
+  faMessageLines as faMessageLinesSolid,
+  faSignalBars as faSignalBarsSolid,
+  faChartLine as faChartLineSolid,
+  faFileLines as faFileLinesSolid,
+  faChartNetwork as faChartNetworkSolid,
+  faChartUser as faChartUserSolid,
 } from '@fortawesome/pro-solid-svg-icons'
 
+import {
+  faBoxArchive as faBoxArchiveDuotone,
+  faCommentsQuestion as faCommentsQuestionDuotone,
+} from '@fortawesome/pro-duotone-svg-icons'
+
 library.add(
+  faBoxArchiveDuotone,
   faArrowLeft,
   faArrowRight,
   faArrowRotateRight,
@@ -237,6 +260,24 @@ library.add(
   faCircleCheck,
   faRedo,
   faWindowMinimizeSolid,
+  faRetweet,
+  faRandom,
+  faBell,
+  faHourglass,
+  faHourglassHalf,
+  faInfoCircle,
+  faUserPlus,
+  faEye,
+  faClock,
+  faMessageLinesSolid,
+  faSignalBarsSolid,
+  faChartLineSolid,
+  faFileLinesSolid,
+  faChartNetworkSolid,
+  faTriangleExclamation,
+  faArrowRotateLeft,
+  faChartUserSolid,
+  faCommentsQuestionDuotone,
 )
 
 export default {

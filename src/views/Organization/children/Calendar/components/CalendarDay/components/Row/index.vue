@@ -1,0 +1,48 @@
+<template>
+  <div class="calendar-row" :style="{ height: rowHeight + 'px' }">
+    <div class="row-time flex flex-col border-b">
+      <div class="time py-1">
+        {{ time.text }}
+      </div>
+    </div>
+    <div class="middle-mark"></div>
+    <Day :time="time" />
+  </div>
+</template>
+
+<script setup lang="ts">
+// relative components
+import Day from './components/Day.vue'
+
+const props = defineProps({
+  time: {
+    type: Object,
+    required: true
+  },
+  rowHeight: {
+    type: Number,
+    default: 100
+  }
+})
+</script>
+
+<style lang="scss" scoped>
+.calendar-row {
+  position: relative;
+  .row-time {
+    position: absolute;
+    right: 0px;
+    height: 100%;
+    width: calc(100% + 100px);
+    border-color: #dbdbdb !important;
+  }
+
+  .middle-mark {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    transform: translateY(-50%);
+    border-top: 1px dashed #dbdbdb;
+  }
+}
+</style>

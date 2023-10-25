@@ -1,5 +1,5 @@
 <template>
-  <div class="position-relative" role="group">
+  <div class="relative" role="group">
     <p class="mb-3 text-gray-600">Citizenship</p>
     <div class="flex flex-row">
       <div class="flex items-center relative" v-if="form.busy">

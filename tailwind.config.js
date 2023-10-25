@@ -1,3 +1,5 @@
+import colors from './src/theme/colors'
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
@@ -28,6 +30,7 @@ module.exports = {
           800: "#2F385B",
           900: "#0B153E",
         },
+        green: colors.green
       },
       fontFamily: {
         sans: ["Inter"],
@@ -38,6 +41,7 @@ module.exports = {
         bold: "700",
       },
       fontSize: {
+        xs: "10px",
         sm: "12px",
         base: "13px",
         md: "16px",

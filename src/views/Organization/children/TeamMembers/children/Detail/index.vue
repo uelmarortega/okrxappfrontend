@@ -1,14 +1,22 @@
 <template>
   <div class="px-3 overflow-y-hidden" v-if="loaded">
-    <BreadCrumb v-permission="'Team Members.view-all|Team Members.view-own'"
+    <BreadCrumb
+      v-permission="'Team Members.view-all|Team Members.view-own'"
       :breadCrumbs="getEmploymentTabState === 'employment' ? breadCrumbsList : filteredBreadCrumbs"
-      class="mt-2 p-3 capitalize" />
+      class="mt-2 p-3 capitalize"
+    />
     <!-- add admin and user permission here -->
-    <div class="bg-white flex h-screen" v-permission="'Team Members.view-all|Team Members.view-own'">
+    <div
+      class="bg-white flex h-screen"
+      v-permission="'Team Members.view-all|Team Members.view-own'"
+    >
       <div class="left-panel h-full w-[270px] left-0 top-0 border-r border-gray-200 p-3">
         <div class="user-summary text-center p-3 mb-4" v-if="user">
-          <UserAvatar :user="user" :size="90"
-            class="w-20 h-20 bg-gray-100 text-center border border-gray-300 rounded-full relative overflow-hidden mx-auto" />
+          <UserAvatar
+            :user="user"
+            :size="90"
+            class="w-20 h-20 bg-gray-100 text-center border border-gray-300 rounded-full relative overflow-hidden mx-auto"
+          />
 
           <h6 class="text-gray-900 capitalize mb-1 mt-2 font-medium" v-if="profile">
             {{ profile.full_name }}
@@ -18,22 +26,29 @@
           </label>
 
           <div class="status">
-            <a class="active" href="#" v-if="currentOrganizationUser &&
-              currentOrganizationUser?.status == 'active'
-              ">Active</a>
+            <a
+              class="active"
+              href="#"
+              v-if="currentOrganizationUser && currentOrganizationUser?.status == 'active'"
+              >Active</a
+            >
             <a style="color: #ff4e66" class="deactivated" href="#" v-else>Deactivated</a>
           </div>
         </div>
 
         <h5 class="font-normal content-title pb-2">User Account</h5>
         <div class="flex flex-col">
-          <RouterLink v-for="link in links" :key="link"
+          <RouterLink
+            v-for="link in links"
+            :key="link"
             class="w-full py-3 px-2 text-gray-600 hover:bg-gray-50 hover:text-primary transition-all ease-in-out duration-200"
             :class="{ 'text-primary bg-gray-50 rounded-md p-2': getActiveTab == link.when_active }"
-            :to="{ name: link.router_name }"> {{ link.tab_name }}</RouterLink>
+            :to="{ name: link.router_name }"
+          >
+            {{ link.tab_name }}</RouterLink
+          >
         </div>
       </div>
-
 
       <!-- add conditional load here - check from old hba for structure -->
       <div class="main-content flex-grow-1 w-full">
@@ -48,7 +63,7 @@
     </div>
   </div>
 </template>
-  
+
 <script setup lang="ts">
 // npm dependencies
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
@@ -68,9 +83,10 @@ import BreadCrumb from '@/components/atomic-design/atoms/BreadCrumb.vue'
 const route = useRoute()
 
 //data
-const links = ref([{ tab_name: 'Profile', router_name: 'member.profile', when_active: 'profile' },
-{ tab_name: 'Employment', router_name: 'member.employment', when_active: 'employment' },
-{ tab_name: 'Preferences', router_name: 'member.preferences', when_active: 'preferences' },
+const links = ref([
+  { tab_name: 'Profile', router_name: 'member.profile', when_active: 'profile' },
+  { tab_name: 'Employment', router_name: 'member.employment', when_active: 'employment' },
+  { tab_name: 'Preferences', router_name: 'member.preferences', when_active: 'preferences' }
 ])
 
 const loaded = ref(false)
@@ -81,27 +97,28 @@ const profile = computed(() => {
   return entry ? entry : user.value.profile
 })
 
-const user: any = computed(() => userStore().entries.find((i: any) => i.user_id == route.params.member_id))
+const user: any = computed(() =>
+  userStore().entries.find((i: any) => i.user_id == route.params.member_id)
+)
 
 const currentOrganizationUser = computed(() => {
   if (user.value.organizations) {
-    return user.value.organizations.find((i: any) => i.uuid == authStore().current_organization_uuid)
-
+    return user.value.organizations.find(
+      (i: any) => i.uuid == authStore().current_organization_uuid
+    )
   } else {
     return user.value.current_organization_user
   }
-
 })
 
 const positionTitle = computed(() => {
   return profile.value.role || profile.value?.title
 })
 
-
 const getActiveTab: any = computed(() => {
-  let _activeTab = route.fullPath.split("/").pop()
+  let _activeTab = route.fullPath.split('/').pop()
   let _replace = _activeTab.replace(/_/g, ' ')
-  return _replace;
+  return _replace
 })
 
 const getEmploymentTabState: any = computed(() => {
@@ -111,11 +128,11 @@ const getEmploymentTabState: any = computed(() => {
 const breadCrumbsList = computed(() => {
   let _list = [
     {
-      label: profile.value?.full_name,
+      label: profile.value?.full_name
     },
     {
       label: getActiveTab.value
-    },
+    }
   ]
 
   return _list
@@ -127,8 +144,10 @@ const filteredBreadCrumbs: any = computed(() => {
 
 //meth0d
 const fetch = () => {
-  userStore().find(route.params.member_id.toString(),
-    { eager_loads: ['profile', 'currentOrganizationUser'] })
+  userStore()
+    .find(route.params.member_id.toString(), {
+      eager_loads: ['profile', 'currentOrganizationUser']
+    })
     .then(() => {
       loaded.value = true
     })
@@ -137,9 +156,8 @@ const fetch = () => {
 onMounted(async () => {
   fetch()
 })
-
 </script>
-  
+
 <style lang="scss" scoped>
 .left-panel {
   .content-title {
@@ -154,9 +172,11 @@ onMounted(async () => {
   .status {
     .active {
       color: #34d188;
-      background: linear-gradient(90deg,
-          rgba(52, 209, 136, 0.15) 100%,
-          rgba(52, 209, 136, 0.15) 100%);
+      background: linear-gradient(
+        90deg,
+        rgba(52, 209, 136, 0.15) 100%,
+        rgba(52, 209, 136, 0.15) 100%
+      );
       padding: 2px 15px;
       border: 1px solid #34d188;
       font-size: 11px;
@@ -166,9 +186,11 @@ onMounted(async () => {
 
     .deactivated {
       color: #ff4e66;
-      background: linear-gradient(90deg,
-          rgba(255, 78, 102, 0.15) 100%,
-          rgba(255, 78, 102, 0.15) 100%);
+      background: linear-gradient(
+        90deg,
+        rgba(255, 78, 102, 0.15) 100%,
+        rgba(255, 78, 102, 0.15) 100%
+      );
       padding: 2px 15px;
       border: 1px solid #ff4e66;
       font-size: 11px;
@@ -178,4 +200,3 @@ onMounted(async () => {
   }
 }
 </style>
-  

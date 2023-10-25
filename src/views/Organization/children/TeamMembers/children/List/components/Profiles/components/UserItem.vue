@@ -81,6 +81,7 @@ import Tooltip from '@/components/atomic-design/atoms/Tooltip.vue'
 
 // store
 import { userStore } from '@/stores/user'
+import { organizationUserPresenceStore } from '@/stores/organization/organization_user_presence'
 
 const props = defineProps({
   profile: {
@@ -102,8 +103,10 @@ const user = computed(() =>
 
 // temporarily set to true while member presences data is not yet ready
 const isActive = computed(() => {
-  return true
+  return isOnline.value
 })
+
+const isOnline = computed(() => organizationUserPresenceStore().onlineUsers.find(i => i.user_id == props.profile.user_id) != null)
 
 const isBirthdayToday = computed(() => {
   if (props.profile.birth_day && props.profile.birth_month) {

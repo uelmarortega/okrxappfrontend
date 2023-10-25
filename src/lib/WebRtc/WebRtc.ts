@@ -56,8 +56,8 @@ export class WebRtc {
             interceptor: this.interceptor
           })
         })
-        .catch(() => {
-          console.error('janus init failed')
+        .catch((err) => {
+          console.error('janus init failed', err)
           reject()
         })
     })

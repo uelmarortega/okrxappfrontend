@@ -1,13 +1,19 @@
 <template>
   <div class="relative create-xfactor">
-    <div class="absolute left-[-22px] top-[50%] translate-y-[-50%] border rounded ">
-      <XFactorIcon/>
+    <div class="absolute left-[-22px] top-[50%] translate-y-[-50%] border rounded">
+      <XFactorIcon />
     </div>
-    <input ref="input" v-model="form.xfactor_statement" type="text"
-      :class="form.errors.any() ? '!border-danger focus:ring-red-500' : ''" @keydown.enter="submit"
+    <input
+      ref="input"
+      v-model="form.xfactor_statement"
+      type="text"
+      :class="form.errors.any() ? '!border-danger focus:ring-red-500' : ''"
+      @keydown.enter="submit"
       @keydown="form.errors.clear('xfactor_statement')"
-      class="bg-gray-50 border border-dashed border-gray-300 hover:border-gray-500 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-1 px-3 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-      placeholder="Type your XFactor here" required>
+      class="bg-gray-50 border border-dashed border-gray-300 hover:border-gray-500 text-gray-900 text-sm rounded-lg focus:ring-blue-300 focus:border-blue-500 block w-full p-1 px-3 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-300 dark:focus:border-blue-500"
+      placeholder="Type your XFactor here"
+      required
+    />
 
     <ul class="text-danger text-left">
       <li v-for="(error, index) in form.errors.all()" :key="index">
@@ -18,17 +24,17 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref } from "vue";
+import { ref } from 'vue'
 
 // lib
-import Form from "@/lib/Form";
+import Form from '@/lib/Form'
 
 // store
-import { okrxStore } from "@/stores/okrx/okrx";
+import { okrxStore } from '@/stores/okrx/okrx'
 
 // common components
-import Tooltip from '@/components/atomic-design/atoms/Tooltip.vue';
-import XFactorIcon from '@/components/atomic-design/atoms/icons/okrx/XFactor.vue';
+import Tooltip from '@/components/atomic-design/atoms/Tooltip.vue'
+import XFactorIcon from '@/components/atomic-design/atoms/icons/okrx/XFactor.vue'
 
 const props = defineProps({
   parentId: {
@@ -46,29 +52,31 @@ const props = defineProps({
   order: {
     type: Number,
     default: 0
-  },
+  }
 })
 
 // state
 const input: any = ref(null)
-const form: any = ref(new Form({
-  parent_id: null,
-  okrxable_id: null,
-  okrxable_type: null,
-  xfactor_statement: null,
-  type: 'xfactor',
-  order: null,
-}))
+const form: any = ref(
+  new Form({
+    parent_id: null,
+    okrxable_id: null,
+    okrxable_type: null,
+    xfactor_statement: null,
+    type: 'xfactor',
+    order: null
+  })
+)
 const tooltip: any = ref(null)
 
 // function
 function submit() {
-  form.value.parent_id = props.parentId,
-  form.value.okrxable_id = props.okrxableId
+  ;(form.value.parent_id = props.parentId), (form.value.okrxable_id = props.okrxableId)
   form.value.okrxable_type = props.okrxableType
   form.value.order = props.order
 
-  okrxStore().post(form.value)
+  okrxStore()
+    .post(form.value)
     .then(() => {
       form.value.reset()
     })
