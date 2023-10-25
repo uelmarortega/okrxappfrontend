@@ -25,7 +25,7 @@ import { Button } from 'flowbite-vue'
 import { useRoute, useRouter } from 'vue-router'
 
 // relative components
-import Filters from './children/Filters/index.vue'
+import Filters from './children/List/components/Filters/index.vue'
 
 const route = useRoute()
 const router = useRouter()
