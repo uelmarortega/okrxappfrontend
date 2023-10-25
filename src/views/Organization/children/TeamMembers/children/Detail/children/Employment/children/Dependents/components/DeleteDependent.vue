@@ -49,7 +49,7 @@ function remove() {
         }
   }).then((result) => {
     if(result.isConfirmed){
-      employmentDependentStore().deleteDependents(props.activeItem)
+      employmentDependentStore().delete(props.activeItem)
     }
   })
 }

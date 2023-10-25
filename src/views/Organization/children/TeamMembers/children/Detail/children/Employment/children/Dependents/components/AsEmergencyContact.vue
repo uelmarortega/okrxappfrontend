@@ -4,7 +4,7 @@
       :options="useMemberUtility().emergencyContactOptions"
       :widthSize="'w-[180px] px-[2px]'" 
       :style="2" 
-      :model-value="covenrtValue(form.as_emergency_contact)" 
+      :model-value="convertValue(form.as_emergency_contact)" 
       :for="'as_emergency_contact'"
       @update:modelValueFormSelect="updateEmploymentDependent" />
 </template>
@@ -35,25 +35,17 @@ const props = defineProps({
 const emits = defineEmits(['showSpiner'])
 
 const form = ref<Form>(new Form({
-   as_emergency_contact:''
+   as_emergency_contact:null
 }))
 
-function covenrtValue(value:any){
-  if(value === null){
-    return '--'
-  }else if(value === '--'){
-    return null
-  }else if(typeof value !== 'string'){
-    return value === 1 ? 'Yes' : 'No'
-  }else{
-    return value === 'Yes' ? 1 : 0
-  }
+function convertValue(value:any){
+  return value === null ? '--' : value
 }
 
 function updateEmploymentDependent(value:any) {
   if(value.for === 'as_emergency_contact'){
     emits('showSpiner', true)
-    form.value.as_emergency_contact = covenrtValue(value.value)
+    form.value.as_emergency_contact = value.value === '--' ? null : value.value
     employmentDependentStore().patch(props.employmentDependent?.employment_dependent_id, form.value).then(() => {
       emits('showSpiner', false)
     })

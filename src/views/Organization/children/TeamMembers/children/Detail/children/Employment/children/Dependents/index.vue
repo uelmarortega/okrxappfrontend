@@ -13,10 +13,10 @@
         >
         <template v-slot:header>
             <tr class="bg-gray-50">
-                <th class="text-start px-4 py-3 text-gray-700 border font-bold">Full Name</th>
-                <th class="text-start px-4 py-2 text-gray-700 border font-bold">Relationship</th>
-                <th class="text-start px-4 py-2 text-gray-700 border font-bold">Contact Number</th>
-                <th class="text-start px-4 py-2 text-gray-700 border font-bold">As Emergency Contact</th>
+                <th class="text-start px-4 py-3 w-[248px] text-gray-700 border font-bold">Full Name</th>
+                <th class="text-start px-4 py-2 w-[148px] text-gray-700 border font-bold">Relationship</th>
+                <th class="text-start px-4 py-2 w-[224px] text-gray-700 border font-bold">Contact Number</th>
+                <th class="text-start px-4 py-2 w-[222px] text-gray-700 border font-bold">As Emergency Contact</th>
             </tr>
         </template>
       <template v-slot:body="row">

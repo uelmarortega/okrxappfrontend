@@ -56,18 +56,18 @@ export default function useMemberUtility() {
 
     const relationshipOptions: Array<Array> = [
         { value: '--', name: "--" },
-        { value: "Parent", name: "Parent" },
-        { value: "Spouse", name: "Spouse" },
-        { value: "Aunt", name: "Aunt" },
-        { value: "Uncle", name: "Uncle" },
-        { value: "Sibling", name: "Sibling" },
-        { value: "Cousin", name: "Cousin" },
-        { value: "Friend", name: "Friend" },
+        { value: "parent", name: "Parent" },
+        { value: "spouse", name: "Spouse" },
+        { value: "aunt", name: "Aunt" },
+        { value: "uncle", name: "Uncle" },
+        { value: "sibling", name: "Sibling" },
+        { value: "cousin", name: "Cousin" },
+        { value: "friend", name: "Friend" },
 
     ]
 
     const emergencyContactOptions: Array<Array> = [
-        { value: '--', name: "--" },
+        { value: null, name: "--" },
         { value: 1, name: "Yes" },
         { value: 0, name: "No" },
     ]

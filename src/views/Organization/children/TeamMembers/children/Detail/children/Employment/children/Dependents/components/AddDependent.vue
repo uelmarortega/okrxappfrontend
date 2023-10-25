@@ -18,7 +18,7 @@
             :options="useMemberUtility().relationshipOptions"
             :widthSize="'w-[250px] px-[2px]'" 
             :style="2" 
-            :model-value="initialValue(form.relationship)" 
+            :model-value="convertValue(form.relationship)" 
             :for="'add_relationship'"
             @update:modelValueFormSelect="updateAddDependentForm" />
         </td>
@@ -37,7 +37,7 @@
             :options="useMemberUtility().emergencyContactOptions"
             :widthSize="'w-[180px] px-[2px]'" 
             :style="2" 
-            :model-value="covenrtValue(form.as_emergency_contact)" 
+            :model-value="convertValue(form.as_emergency_contact)" 
             :for="'as_emergency_contact'"
             @update:modelValueFormSelect="updateAddDependentForm"/>
         </td>
@@ -94,24 +94,8 @@ const form = ref<Form>(new Form({
     user_id:null
 }))
 
-function initialValue(value:any){
-  if(!value){
-    return '--'
-  }else{
-    return value[0].toUpperCase() + value.slice(1)
-  }
-}
-
-function covenrtValue(value:any){
-  if(value === null){
-    return '--'
-  }else if(value === '--'){
-    return null
-  }else if(typeof value !== 'string'){
-    return value === 1 ? 'Yes' : 'No'
-  }else{
-    return value === 'Yes' ? 1 : 0
-  }
+function convertValue(value:any){
+  return value === null ? '--' : value
 }
 
 function cancel(){
@@ -130,10 +114,10 @@ function addDependent(){
 
 function updateAddDependentForm(value:any){
     if(value.for === 'add_relationship'){
-    form.value.relationship = value.value.toLowerCase()
+    form.value.relationship = value.value === '--' ? null : value.value
   }
   if(value.for === 'as_emergency_contact'){
-    form.value.as_emergency_contact = covenrtValue(value.value)
+    form.value.as_emergency_contact = value.value === '--' ? null : value.value
   }
 }
 
