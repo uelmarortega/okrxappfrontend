@@ -40,7 +40,7 @@
     padding-bottom: 18px;
 
     &.router-link-active {
-      border-bottom: 3px solid #1560f6;
+      border-b: 3px solid #1560f6;
       color: #1560f6;
     }
   }

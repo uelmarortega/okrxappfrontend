@@ -64,7 +64,7 @@ const form: any = ref(
 //setRole
 function handleRole(role: any) {
   console.log('selected role', role)
-  form.role.value = role
+  form.value.role.value = role
 }
 
 function remove() {

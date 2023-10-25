@@ -26,11 +26,11 @@
           <div> Preparing Servers... </div>
         </div>
       </div>
-      <ConfirmationDialog v-else :video-room="videoRoom" :leaveUrl="leaveUrl" />
+      <ConfirmationDialog @joined="handleJoined" v-else :video-room="videoRoom" :leaveUrl="leaveUrl" />
     </div>
     <div v-else>
       <Controls :video-room="videoRoom" :leaveUrl="leaveUrl" />
-      <FloatingVideoFeed :video-room="videoRoom" />
+      <FloatingVideoFeed :video-room="videoRoom" :disableFloatingVideoFeedForUserIds="disableFloatingVideoFeedForUserIds" />
       <ConnectionDialog />
       <Encouragements :video-room="videoRoom"/>
     </div>
@@ -72,7 +72,13 @@ const props = defineProps({
     type: [Object,String],
     default: () => ({ name: 'dashboard' })
   },
+  disableFloatingVideoFeedForUserIds: {
+    type: Array as PropType<number[]>,
+    required: true
+  },
 })
+
+const emits = defineEmits(['joined'])
 
 // computed
 const webRtcStatus = computed(() => videoRoomStore().webrtc?.status || 'pending')
@@ -103,6 +109,9 @@ function checkAccess() {
   // check if the current user is allowed to join the video room by checking if he is a participant.
   const video_room_user = videoRoomUserStore().entries.find((i : VideoRoomUser) => i.video_room_id == props.videoRoom.video_room_id && i.user_id == authStore().user.user_id)
   isNotAllowed.value = video_room_user == null
+}
+function handleJoined() {
+  emits('joined')
 }
 
 onMounted(() => {

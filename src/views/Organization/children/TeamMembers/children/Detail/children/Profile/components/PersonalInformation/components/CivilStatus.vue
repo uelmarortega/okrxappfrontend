@@ -1,5 +1,5 @@
 <template>
-  <div class="position-relative">
+  <div class="relative">
     <label class="mb-1 text-gray-600">Civil Status</label>
     <div class="flex flex-row">
           <div class="flex items-center relative" v-if="form.busy">

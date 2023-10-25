@@ -1,0 +1,160 @@
+<template>
+  <div v-if="isLoaded && winWinReport" class="h-full flex flex-col">
+    <div class="grow flex">
+      <div class="grow flex">
+        <div class="flex-1 relative">
+          <PerfectScrollbar class="!absolute w-full h-full flex flex-col">
+            <div class="mb-3">
+              <BreadCrumb />
+            </div>
+
+            <div class="p-3">
+              <div class="bg-white rounded border flex">
+                <div class="p-3">
+                  <TeamMemberAvatar :winWinReport="winWinReport" />
+                </div>
+                <div class="border-l grow flex flex-col">
+                  <div class="grow p-3 border-b flex">
+                    <div class="text-lg font-semibold">
+                      {{ user.profile?.full_name }}
+                    </div>
+                    <div class="ml-auto">
+                      <SessionControls v-if="role" :role="role" :sessionableId="winWinReport.win_win_report_id" sessionableType="win_win_report" />
+                    </div>
+                  </div>
+                  <div class="flex border-b">
+                    <div class="flex-1 p-3 border-r">
+                      <span class="text-gray-500">
+                        Position:
+                      </span>
+                      <span class="font-semibold">
+                        {{ user.profile?.role }}
+                      </span>
+                    </div>
+                    <div class="flex-1 p-3 border-r">
+                      <span class="text-gray-500">
+                        Client:
+                      </span>
+                      <span class="font-semibold">
+                        GoTeam Inc.
+                      </span>
+                    </div>
+                    <div class="flex-1 p-3">
+                      <span class="text-gray-500">
+                        Employment Start Date:
+                      </span>
+                      <span class="font-semibold">
+                        {{ useDateFormatter().formatDate(winWinReport.employment_date) }}
+                      </span>
+                    </div>
+                  </div>
+                  <div class="flex">
+                    <div class="flex-1 p-3 border-r">
+                      <span class="text-gray-500">
+                        Employment Category:
+                      </span>
+                      <span class="font-semibold">
+                        {{ user.employment_profile?.employment_category || '--' }}
+                      </span>
+                    </div>
+                    <div class="flex-1 flex p-3 border-r">
+                      <div class="text-gray-500">
+                        Reviewer / Facilitator:
+                      </div>
+                      <Facilitator :winWinReport="winWinReport" />
+                    </div>
+                    <div class="flex-1 p-3">
+                      <span class="text-gray-500">
+                        Period Covered (for this report):
+                      </span>
+                      <span class="font-semibold">
+                        {{ useDateFormatter().formatDate(winWinReport.period_start_date) }} - {{ useDateFormatter().formatDate(winWinReport.period_end_date) }}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grow px-3 pb-3 flex">
+              <div class="relative grow">
+                <router-view :winWinReport="winWinReport" />
+              </div>
+            </div>
+          </PerfectScrollbar>
+        </div>
+      </div>
+      <div class="bg-white border-l relative w-[60px]">
+        <Macros />
+      </div>
+    </div>
+  </div>
+</template>
+<script setup lang="ts">
+// npm dependencies
+import { PerfectScrollbar } from "vue3-perfect-scrollbar";
+import { computed, onMounted, ref } from "vue";
+import { useRoute } from "vue-router";
+
+// composables
+import { useDateFormatter } from "@/composables/utils/useDateFormatter";
+
+// stores
+import { winWinReportStore } from "@/stores/win_win/win_win_report";
+import { userStore } from "@/stores/user";
+
+// types
+import type { WinWinReport } from "@/types/WinWinReport/WinWinReport";
+import type { User } from "@/types/User/User";
+
+// common components
+import BreadCrumb from '@/components/atomic-design/atoms/BreadCrumb.vue'
+import SessionControls from '@/components/atomic-design/organisms/SessionControls/index.vue'
+
+// relative components
+import Macros from './components/Macros/index.vue'
+import TeamMemberAvatar from "./components/TeamMemberAvatar.vue";
+import Facilitator from './components/Facilitator.vue'
+import { authStore } from "@/stores/auth";
+import usePermission from "@/composables/usePermission";
+
+// states
+const isLoaded = ref(false)
+const route = useRoute()
+
+// computed
+const winWinReport = computed(() => winWinReportStore().entries.find((i: any) => i.win_win_report_id == route.params.win_win_report_id))
+const user = computed<User>(() => userStore().entries.find((i: any) => i.user_id == winWinReport.value?.user_id))
+const role = computed(() => {
+  if (winWinReport.value?.user_id == authStore().user.user_id) {
+    return 'member'
+  } else if (winWinReport.value?.facilitator_id == authStore().user.user_id) {
+    return 'facilitator'
+  } else {
+    return usePermission().isAdmin() ? 'observer' : null
+  }
+})
+
+// functions
+function fetch() {
+  winWinReportStore().find(route.params.win_win_report_id.toString(), {
+    eager_loads: [
+      'user.profile',
+      'user.employmentProfile',
+      'facilitator.profile',
+      'winWinReportClient',
+      'videoRoom',
+      'todaysSession',
+      'latestSession',
+    ],
+  })
+    .then(() => {
+      isLoaded.value = true
+    })
+}
+
+onMounted(async () => {
+  winWinReportStore().listen(route.params.win_win_report_id.toString())
+  fetch()
+})
+</script>

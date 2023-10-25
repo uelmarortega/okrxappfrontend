@@ -4,9 +4,12 @@
       Quantity
     </div>
     <div class="col-span-4">
-      <div class="grid grid-cols-8 space-x-3">
+      <div class="flex gap-2">
         <div class="flex col-span-2 items-center">
           <Select class="col-span-1" v-model="form.operator" :options="operators" size="sm" />
+        </div>
+        <div class="flex col-span-2 items-center">
+          <Select class="col-span-1" v-model="form.measurement_type" :options="measurementTypes" size="sm" />
         </div>
         <div class="col-span-2">
           <FormInput inputClass="text-sm" :form="form" field="target_value"
@@ -42,6 +45,15 @@ const operators = computed(() => {
     { value: Enum.Okrx.Operator.GreaterThanOrEqual, name: '≥ (greater than or equal to)' },
     { value: Enum.Okrx.Operator.LessThan, name: '< (less than)' },
     { value: Enum.Okrx.Operator.LessThanOrEqual, name: '≤ (less than or equal to)' },
+  ];
+
+  return options
+})
+const measurementTypes = computed(() => {
+  const options = [
+    { value: Enum.Okrx.OkrxMeasurementType.Number, name: '#' },
+    { value: Enum.Okrx.OkrxMeasurementType.Percentage, name: '%' },
+    { value: Enum.Okrx.OkrxMeasurementType.Money, name: '$' },
   ];
 
   return options

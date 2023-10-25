@@ -1,5 +1,5 @@
 <template>
-      <div class="w-[50%] position-relative">
+      <div class="w-[50%] relative">
           <p class="mb-1 text-gray-600">
             Mobile Number
             <span class="text-sm text-gray-400">(press enter to update)</span>  </p>

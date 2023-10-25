@@ -6,7 +6,7 @@
       height: `${props.size}px`,
       fontSize: `${props.size / 2.5}px`,
     }">
-      <span v-if="user && user.profile" class="font-semibold uppercase">{{ user.profile?.initials }}</span>
+      <span v-if="user && user.profile" class="font-semibold uppercase block">{{ user.profile?.initials }}</span>
     </div>
 
     <div :id="'active-indicator-' + user.profile?.user_id" v-if="isShowOnlineIndicator" class="active-indicator"

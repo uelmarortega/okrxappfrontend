@@ -1,18 +1,8 @@
 <template>
-  <main
-    class="custom-multipane position-relative"
-    :class="isMinimized || forceMinimized ? 'minimized' : ''"
-  >
-    <div
-      class="sidebar bg-white"
-      :class="isSidebarHovered ? 'is-sidebar-hovered' : ''"
-      :style="{ width: `${computedSidebarWidth}px` }"
-    >
-      <div
-        class="sidebar-content-wrapper"
-        @mouseover="handleSidebarHovered"
-        @mouseleave="handleHoverLeave"
-      >
+  <main class="custom-multipane" :class="(isMinimized || forceMinimized) ? 'minimized' : ''">
+    <div class="sidebar bg-white" :class="isSidebarHovered ? 'is-sidebar-hovered' : ''"
+      :style="{ width: `${computedSidebarWidth}px` }">
+      <div class="sidebar-content-wrapper" @mouseover="handleSidebarHovered" @mouseleave="handleHoverLeave">
         <div class="sidebar-items-container">
           <slot
             name="sidebar"

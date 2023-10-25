@@ -59,7 +59,7 @@
       </RouterLink>
 
       <RouterLink v-permission="'WIN:WIN Reports.view-all|WIN:WIN Reports.view-own'" v-slot="{ href, isActive, navigate }"
-        :to="{ name: 'win_wins' }"
+        :to="{ name: 'win_win_reports' }"
         class="flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
         <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"
           class="sidebar-link flex items-center rounded mb-[5px]">
@@ -107,14 +107,14 @@
         </a>
       </RouterLink>
 
-      <RouterLink v-slot="{ href, isActive, navigate }" :to="{ name: 'report_outs' }"
+      <RouterLink v-slot="{ href, isActive, navigate }" :to="{ name: 'report_out' }"
         class="flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
         <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"
           class="sidebar-link flex items-center rounded mb-[5px]">
           <div class="p-[10px] w-43 image rounded">
-            <ReportsIcon :class="isActive ? (isMinimized ? 'white' : 'primary') : 'gray-dark'" />
+            <ReportOutIcon :class="isActive ? (isMinimized ? 'white' : 'primary') : 'gray-dark'" />
           </div>
-          <div class="p-[10px] pl-[15px] link-label">Reports Out</div>
+          <div class="p-[10px] pl-[15px] link-label">Report Outs</div>
         </a>
       </RouterLink>
 
@@ -157,6 +157,7 @@ import RetrospectiveIcon from '@/components/atomic-design/molecules/icons/sideba
 import GoalCanvasIcon from '@/components/atomic-design/molecules/icons/sidebar/goal-canvas.vue'
 import TeamMembersIcon from '@/components/atomic-design/molecules/icons/sidebar/team-members.vue'
 import ReportsIcon from '@/components/atomic-design/molecules/icons/sidebar/reports.vue'
+import ReportOutIcon from '@/components/atomic-design/molecules/icons/sidebar/report-out.vue'
 import SettingsIcon from '@/components/atomic-design/molecules/icons/sidebar/settings.vue'
 import WinWinIcon from '@/components/atomic-design/molecules/icons/sidebar/win-win.vue'
 import OrgThumbnail from '@/components/atomic-design/molecules/OrgThumbnail.vue'
