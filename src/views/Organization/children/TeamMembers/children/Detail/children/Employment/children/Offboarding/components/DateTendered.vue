@@ -5,6 +5,7 @@
         <div class="flex items-center relative" v-if="form.busy">
           <spinner class="absolute left-[-21px] bottom-2"/>
         </div>
+
         <FormInput 
           class="mt-1 w-[250px]" 
           :form="form" 
@@ -16,12 +17,13 @@
           @click="enableShowDatePicker"/>
       </div>
       <div v-if="showDatePicker" class=" absolute w-[300px]">
+
       <datepicker 
         class="z-40" 
         calendar-class="hideTopBar !shadow-none !w-full border " 
         v-model="form.date_tendered" 
         :value="form.date_tendered" 
-        @click="updateEmploymentOffboarding"
+        @input="updateEmploymentOffboarding"
         :inline="true" />
     </div>
     </div> 
@@ -29,7 +31,7 @@
   <script setup lang="ts">
   //npm
   import Datepicker from 'vuejs3-datepicker';
-  import { ref, onMounted, type PropType} from 'vue';
+  import { ref, onMounted, type PropType, watch} from 'vue';
   import { format } from "date-fns";
   import { Spinner } from 'flowbite-vue';
   //related components

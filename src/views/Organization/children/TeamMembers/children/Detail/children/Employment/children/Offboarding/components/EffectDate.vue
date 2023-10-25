@@ -21,7 +21,7 @@
         calendar-class="hideTopBar !shadow-none !w-full border " 
         v-model="form.date_effect" 
         :value="form.date_effect" 
-        @click="updateEmploymentOffboarding"
+        @input="updateEmploymentOffboarding"
         :inline="true" />
     </div>
     </div> 

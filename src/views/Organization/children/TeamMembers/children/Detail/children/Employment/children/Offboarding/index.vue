@@ -2,7 +2,7 @@
 <div class="w-full mx-auto py-[50px] px-60" v-permission="'Team Members.view-all|Team Members.view-own'" >
     <p class="sub-content-label mb-1 text-black-900 font-semibold text-[15px]">Resignation</p>
     <span class="text-gray-600">Only authorized administrators have the ability to edit these fields.</span>
-    <div class="w-full mt-6 ">
+    <div class="w-full mt-6 " v-if="employmentOffboarding">
         <div class="w-full flex mb-6"  >
             <div class="w-1/2 position-relative">
                 <DateTendered :employment-offboarding="employmentOffboarding"/>
