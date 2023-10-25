@@ -246,7 +246,7 @@ export default [
                 name: 'member.profile',
                 component: () => import('@/views/Organization/children/TeamMembers/children/Detail/children/Profile/index.vue'),
               },
-             
+
               {
                 path: 'preferences',
                 name: 'member.preferences',
@@ -260,27 +260,42 @@ export default [
             ],
           },
         ]
-        },
+      },
+      {
+        path: 'report_outs',
+        name: 'report_outs',
+        meta: { label: 'Report Outs' },
+        component: () => import('@/views/Organization/children/ReportsOut/index.vue'),
+        redirect: { name: 'report_outs.list' },
+        children: [
+          {
+            path: 'list',
+            name: 'report_outs.list',
+            component: () => import('@/views/Organization/children/ReportsOut/children/List/index.vue'),
+          },
+        ]
+      },
+
       {
         path: 'reporting',
         name: 'reporting',
         meta: { label: 'Reports' },
         component: () => import('@/views/Organization/children/Reports/index.vue'),
-        redirect: { name: 'report_outs.index' },
+        redirect: { name: 'huddle.index' },
         children: [
           {
-            path: 'report_outs',
-            name: 'report_outs.index',
-            meta: { label: 'Report Out' },
+            path: 'huddle',
+            name: 'huddle.index',
+            meta: { label: 'Huddle' },
             component: () => import('@/views/Organization/children/Reports/children/ReportOuts/children/List/index.vue'),
             children: [
               {
                 path: '/',
-                name: 'report_outs.list',
+                name: 'huddle.list',
                 component: () => import('@/views/Organization/children/Reports/children/ReportOuts/children/List/index.vue'),
-              }
+              },
             ]
-          }
+          },
         ]
       },
       {

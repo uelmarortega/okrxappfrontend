@@ -2,9 +2,9 @@
   <div class="flex h-full flex-col">
     <div class="bg-white">
       <div class="panel-nav border-b flex px-2">
-        <div>
-          <RouterLink :to="{ name: 'report_outs.index' }" class="nav-item block px-3">
-            Report Out
+        <div class="flex">
+          <RouterLink :to="{ name: 'huddle.index' }" class="nav-item block px-3">
+            Huddles
           </RouterLink>
         </div>
         <!-- <div>
@@ -38,6 +38,7 @@
     color: inherit;
     padding-top: 16.5px;
     padding-bottom: 18px;
+
     &.router-link-active {
       border-bottom: 3px solid #1560f6;
       color: #1560f6;
