@@ -4,6 +4,7 @@ import type OkrxType from "@/enum/modules/okrx/OkrxType"
 import type ScoreboardType from "@/enum/modules/okrx/ScoreboardType"
 import type Status from "@/enum/modules/okrx/Status"
 import type { OkrxWaypoint } from "./OkrxWaypoint"
+import type { OkrxEntry } from "./OkrxEntry"
 
 type Okrx = {
   okrx_id: number,
@@ -47,7 +48,15 @@ type Okrx = {
   status: Status,
   order: number,
 
+  // counts
+  active_xfactors_count: number,
+  retired_xfactors_count: number,
+  xfactors_count: number,
+
   okrx_waypoints?: OkrxWaypoint[],
+  okrx_entries?: OkrxEntry[],
+  objective?: Okrx,
+  xfactors?: Okrx[],
 }
 
 export type { Okrx }

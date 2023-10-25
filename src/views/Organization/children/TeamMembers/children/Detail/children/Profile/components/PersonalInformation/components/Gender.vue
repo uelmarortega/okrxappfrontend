@@ -1,5 +1,5 @@
 <template>
-  <div class="flex flex-col position-relative h-full">
+  <div class="flex flex-col relative h-full">
     <label class="mb-1 text-gray-600">Gender</label>
     <div class="flex flex-row">
       <div class="flex items-center relative" v-if="form.busy">

@@ -24,7 +24,8 @@ type Huddle = {
 
   huddle_users: HuddleUser[],
   video_room: VideoRoom,
-  todays_session: Session
+  todays_session: Session,
+  latest_session: Session
 }
 
 export type { Huddle }
