@@ -16,6 +16,7 @@
           :key="index"
           :class="[{ 'bg-white text-primary': modelValue === option.value }]"
           style="font-size: small;"
+          :value="option.value"
         >
           <slot name="selects" v-bind="option">{{ option.name }}</slot>
         </option>

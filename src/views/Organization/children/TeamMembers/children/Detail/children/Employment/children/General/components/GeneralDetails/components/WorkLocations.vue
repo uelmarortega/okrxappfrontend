@@ -55,8 +55,7 @@ function initialValue(value:any){
 
 function updateEmploymentProfile(value:any) {
   if(value.for === 'work_location'){
-    form.value.work_location = value.value
-    console.log()
+    form.value.work_location = value.value === '--' ? null : value.value
     employmentProfileStore().patch(props.employmentProfile?.employment_profile_id, form.value)
   }
 }

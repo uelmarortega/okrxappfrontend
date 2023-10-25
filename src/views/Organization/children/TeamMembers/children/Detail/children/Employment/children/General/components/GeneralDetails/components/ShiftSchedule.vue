@@ -56,7 +56,7 @@ function initialValue(value:any){
 
 function updateEmploymentProfile(value:any) {
   if(value.for === 'shift_schedule'){
-    form.value.shift_schedule = value.value
+    form.value.shift_schedule = value.value === '--' ? null : value.value
     employmentProfileStore().patch(props.employmentProfile?.employment_profile_id, form.value)
   }
  

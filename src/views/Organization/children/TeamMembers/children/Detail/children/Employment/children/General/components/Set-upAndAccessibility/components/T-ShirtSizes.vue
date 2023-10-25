@@ -56,7 +56,7 @@ function initialValue(value:any){
 
 function updateEmploymentProfile(value:any) {
   if(value.for === 'tshirt_size'){
-    form.value.tshirt_size = value.value
+    form.value.tshirt_size = value.value === '--' ? null : value.value
     employmentProfileStore().patch(props.employmentProfile?.employment_profile_id, form.value)
   }
 }

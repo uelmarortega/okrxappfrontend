@@ -59,7 +59,7 @@ function initialValue(value:any){
 
 function updateEmploymentProfile(value:any) {
   if(value.for === 'department'){
-    form.value.department = value.value
+    form.value.department = value.value === '--' ? null : value.value
     employmentProfileStore().patch(props.employmentProfile?.employment_profile_id, form.value)
   }
 }
