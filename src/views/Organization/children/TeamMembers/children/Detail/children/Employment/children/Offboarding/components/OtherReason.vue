@@ -5,12 +5,12 @@
           <div class="flex relative" v-if="form.busy && form.reason !== null">
             <spinner class="absolute left-[-21px]"/>
           </div>
-            <Textarea v-model="form.reason" :placeholder="'--'"  class="p-1 custom-style" :disabled="enableReasonText" @change="updateEmploymentOffboarding"></Textarea>
+            <Textarea v-model="form.reason" :placeholder="'--'"  class="p-1 custom-style" :disabled="enableReasonText" @change="updateEmploymentOffboarding" ></Textarea>
         </div>
     </div>
 </template>
 <script setup lang="ts">
-import {ref, watch, type PropType,onMounted} from 'vue';
+import {ref, type PropType,onMounted} from 'vue';
 import { Spinner } from 'flowbite-vue';
 
 //atom-component
@@ -21,6 +21,9 @@ import Textarea from '@/components/atomic-design/atoms/Textarea.vue';
 
   //type
 import type { EmploymentOffboarding } from '@/types/Employment/EmploymentOffboarding'
+
+  //use
+  import usePermission from "@/composables/usePermission"
 
 const props = defineProps({
     reasonForLeaving:{
@@ -33,7 +36,7 @@ const props = defineProps({
     }
 })
 
-const enableReasonText = ref(false)
+const enableReasonText = ref(true)
 
 
 const form = ref<Form>(new Form({
@@ -46,14 +49,17 @@ function updateEmploymentOffboarding(){
 }
 
 function updateFormReason(value:any){
-    if(value !== 'others'){
-        enableReasonText.value = true
-        form.value.reason = null
-        updateEmploymentOffboarding()
-    }else{
-        enableReasonText.value = false
+    if(usePermission().hasPermission('Team Members.update-all')){
+        if(value !== 'others'){
+            enableReasonText.value = true
+            form.value.reason = null
+            updateEmploymentOffboarding()
+        }else{
+            enableReasonText.value = false
+        }
     }
 }
+    
 
 onMounted(async() =>{
     form.value.fill(props.employmentOffboarding)

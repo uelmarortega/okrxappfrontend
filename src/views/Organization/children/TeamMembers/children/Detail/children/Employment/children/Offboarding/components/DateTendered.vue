@@ -42,6 +42,7 @@
   import { employmentOffboardingStore } from '@/stores/employment/employment_offboarding'
   //use
   import usePermission from "@/composables/usePermission"
+  
 
   const showDatePicker = ref(false)
 
@@ -65,7 +66,6 @@
 function updateEmploymentOffboarding() {
     showDatePicker.value = false
     form.value.date_tendered = format(new Date(form.value.date_tendered), "yyyy-MM-dd")
-    console.log(form.value.date_tendered)
     employmentOffboardingStore().patch(props.employmentOffboarding?.employment_offboarding_id, form.value)
 }
 

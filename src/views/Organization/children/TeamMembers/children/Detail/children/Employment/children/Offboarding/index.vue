@@ -79,6 +79,7 @@ function receiveValue(value:any) {
 
 function setValueReason(value: any){
     reasonForLeaving.value = value
+    otherReason.value.updateFormReason(value)
 }
 
 onMounted(async () => {
