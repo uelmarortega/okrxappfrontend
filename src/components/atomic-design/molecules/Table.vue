@@ -138,9 +138,8 @@ onMounted(() => {
 });
 
 watch([currentPage, perPage, () => props.query], () => {
-  console
   fetch(currentPage.value);
-});
+}, {deep: true});
 
 defineExpose({
   fetch,

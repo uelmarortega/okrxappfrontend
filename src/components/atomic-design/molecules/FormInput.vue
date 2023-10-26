@@ -8,6 +8,7 @@
       :autocomplete="autocomplete"
       :readonly="readonly"
       :name="field"
+      :size="size"
     />
     <div
       class="text-danger text-base text-center w-full py-2 mt-2 rounded bg-danger/[.15]"
@@ -17,13 +18,12 @@
     </div>
   </div>
 </template>
-<script setup>
-// dependencies
-
+<script setup lang="ts">
 // atoms
 import Input from '@/components/atomic-design/atoms/Input.vue'
+import { type PropType } from 'vue';
 
-const pros = defineProps({
+const props = defineProps({
   form: {
     type: Object,
     required: true
@@ -45,6 +45,10 @@ const pros = defineProps({
   },
   readonly: {
     type: Boolean
-  }
+  },
+  size: {
+    type: String as PropType<'sm' | 'md' | 'lg'>,
+    default: 'md'
+  },
 })
 </script>

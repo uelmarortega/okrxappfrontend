@@ -97,7 +97,7 @@ export default function useMemberUtility() {
     const getStatesByCountry =  async (country:any) => {
         const result = countries.find((i) => i.name == country);
 
-            var config = {
+            const config = {
                 method: "get",
                 url: `https://api.countrystatecity.in/v1/countries/${result?.iso2}/states`,
                 headers: {

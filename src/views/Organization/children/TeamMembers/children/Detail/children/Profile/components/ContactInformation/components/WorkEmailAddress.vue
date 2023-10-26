@@ -1,5 +1,5 @@
 <template>
-    <div class="w-[50%] position-relative">
+    <div class="w-[50%] relative">
       <p class="mb-4 text-gray-600">
         Work Email Address <span class="text-gray-400">(Primary)</span>
         <FormInput :form="form" :field="'email'" class="w-[300px]"  :placeholder="'--'" :readonly="true"  :noBorder="true" :noPadding="true"></FormInput>
