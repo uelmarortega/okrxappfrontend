@@ -32,7 +32,7 @@ const meetingTimes = computed(() => {
   while (start_of_day.getTime() <= endOfDay(new Date()).getTime()) {
     meeting_times.push({
       date: start_of_day,
-      value: format(start_of_day, 'HH:mm'),
+      value: format(start_of_day, 'HH:mm:ss'),
       text: format(start_of_day, 'h:mm bbb')
     })
     start_of_day = addMinutes(start_of_day, 5)
