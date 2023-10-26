@@ -2,6 +2,7 @@
   <div class="">
     <h6 class="font-normal text-gray-900">Members</h6>
     <h6 class="font-normal text-gray-600 mb-2">Main Participants of the huddle</h6>
+    <HasError :form="form" field="members"/>
     <ParticipantList
       :participants="members"
       @remove-participant="removeMember"
@@ -33,6 +34,8 @@
 <script setup>
 import ParticipantList from './components/ParticipantList.vue'
 import AddParticipant from './components/AddParticipant.vue'
+import { HasError } from 'vform/src/components/tailwind'
+
 import { userStore } from '@/stores/user'
 import { computed, onMounted, ref } from 'vue'
 
@@ -56,14 +59,18 @@ onMounted(() => {
 
   members.value.push({
     ...authMember,
-    duration: props.form.members[0].member_report_duration
+    duration: props.form.members[0].report_minutes
   })
-  member_sort.value += props.form.members[0].sort
+  member_sort.value += props.form.members[0].order
 })
 
 function addMember(member) {
   if (isAlreadyAdded(member.user_id)) {
     return
+  }
+
+  if(props.form.errors.has('members')) {
+    props.form.errors.clear('members')
   }
 
   addFormMember(member, 'member')
@@ -101,10 +108,11 @@ function removeObserver(observer_id) {
 function addFormMember(member, role) {
   props.form.members.push({
     user_id: member.user_id,
-    member_report_duration: member.duration,
+    report_minutes: member.duration,
     role: role,
-    sort: role === 'member' ? member_sort.value++ : observer_sort.value++
+    order: role === 'member' ? member_sort.value++ : observer_sort.value++
   })
+  console.info(props.form.members)
 }
 
 function removeFormMember(member_id, role) {
@@ -112,7 +120,7 @@ function removeFormMember(member_id, role) {
     .filter((member) => member.user_id !== member_id)
     .map((member, index) => {
       let role_match = Array.isArray(role) ? role.includes(member.role) : member.role === role
-      return role_match ? { ...member, sort: index + 1 } : { ...member }
+      return role_match ? { ...member, order: index + 1 } : { ...member }
     })
 }
 
@@ -122,12 +130,12 @@ function isAlreadyAdded(user_id) {
 
 function handleSort(members) {
   let re_sorted = members.map((i, index) => {
-    return { user_id: i.user_id, sort: index + 1 }
+    return { user_id: i.user_id, order: index + 1 }
   })
 
   props.form.members = props.form.members.map((i) => {
     let new_user = re_sorted.find((y) => y.user_id === i.user_id)
-    return new_user ? { ...i, sort: new_user.sort } : { ...i }
+    return new_user ? { ...i, order: new_user.order } : { ...i }
   })
 }
 </script>

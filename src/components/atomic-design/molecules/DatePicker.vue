@@ -39,7 +39,7 @@
 </template>
 
 <script setup>
-import { useOnClickOutside } from '@/composables/utils/useOnClickOutside'
+import { onClickOutside } from '@vueuse/core';
 import { format } from 'date-fns'
 import { computed, ref } from 'vue'
 
@@ -72,7 +72,7 @@ const dateFormatString = computed(() => {
   return format(date.value, 'iiii, MMMM d, yyyy')
 })
 
-useOnClickOutside(datepicker, () => (isOpen.value = false))
+onClickOutside(datepicker, () => (isOpen.value = false))
 
 function handleDayClick() {
   emit('update:modelValue', format(date.value, 'yyyy-MM-dd'))

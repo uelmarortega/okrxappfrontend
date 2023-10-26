@@ -9,21 +9,21 @@
         <label for="start_date" class="text-[.875rem] leading-normal text-gray-600 font-normal">
           Start Date
         </label>
-        <DatePicker v-model="form.start_date" :min-date="new Date()" />
+        <DatePicker id="start_date" v-model="form.start_date" :min-date="new Date()" />
       </div>
 
       <div class="space-y-2">
         <label for="frequency" class="text-[.875rem] leading-normal text-gray-600 font-normal">
           Frequency
         </label>
-        <Frequency :form="form" />
+        <Frequency id="frequency" :form="form" />
       </div>
 
       <div class="space-y-2">
-        <label for="frequency" class="text-[.875rem] leading-normal text-gray-600 font-normal"
+        <label for="time_slot" class="text-[.875rem] leading-normal text-gray-600 font-normal"
           >Time Slot</label
         >
-        <div class="w-7/12">
+        <div id="time_slot" class="w-7/12">
           <TimeSelect v-model:start-time="form.start_time" v-model:end-time="form.end_time" />
         </div>
         <YesNoToggle v-model="form.start_automatically" />
@@ -40,17 +40,19 @@
           >
           <div>
             <InputMinute
+              id="default_duration_per_member"
               v-model="form.default_duration_per_member"
               text="minute(s)"
               :icon="{ type: 'fal', name: 'hourglass-half' }"
             />
+            <HasError :form="form" field="default_duration_per_member"/>
           </div>
         </div>
       </div>
 
       <div class="space-y-2">
         <h6 class="font-normal text-gray-700">Notifications</h6>
-        <YesNoToggle v-model="form.remind" label="Send Reminder" />
+        <YesNoToggle v-model="form.enable_reminder" label="Send Reminder" />
       </div>
 
       <div class="space-y-1">
@@ -58,7 +60,8 @@
           >Members will be notified before the huddle starts.</label
         >
         <div>
-          <InputMinute v-model="form.remind_minutes" />
+          <InputMinute id="remind_minutes" v-model="form.remind_minutes" />
+          <HasError :form="form" field="remind_minutes"/>
         </div>
       </div>
 
@@ -78,6 +81,7 @@ import InputMinute from '@/components/atomic-design/molecules/InputMinute.vue'
 import TimeSelect from '@/components/atomic-design/molecules/TimeSelect.vue'
 import Frequency from '@/components/atomic-design/molecules/Frequency.vue'
 import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
+import { HasError } from 'vform/src/components/tailwind'
 
 const props = defineProps({
   form: {

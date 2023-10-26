@@ -30,14 +30,16 @@
           <Spinner class="absolute right-0 top-2" v-if="isLoading" />
         </div>
         <div class="flex items-center pl-2" v-if="hasDuration">
-          <div class="border border-gray-400 rounded-l-md w-8 text-center p-1">
+          <div
+            class="flex items-center justify-center border border-gray-400 rounded-l-md w-8 text-center h-7"
+          >
             <Fa :icon="['fal', 'clock']" class="text-gray-500" />
           </div>
           <div>
             <input
               type="number"
               v-model="duration"
-              class="w-14 text-sm text-black px-1 py-[1.2px] border-gray-400 border-l-0 rounded-r-sm transition duration-150 ease-in-out focus:border-0 focus:ring-2 focus:ring-blue-200 focus:outline-none focus:appearance-none leading-[26px] [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+              class="w-10 text-sm text-black px-1 h-7 border-gray-400 border-l-0 rounded-r-sm transition duration-150 ease-in-out focus:border-0 focus:ring-2 focus:ring-blue-200 focus:outline-none focus:appearance-none leading-[26px] [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
               @keydown.enter.prevent
             />
           </div>
@@ -79,7 +81,7 @@ import { Spinner } from 'flowbite-vue'
 
 import { computed, nextTick, onMounted, ref } from 'vue'
 import { userStore } from '@/stores/user'
-import { useOnClickOutside } from '@/composables/utils/useOnClickOutside'
+import { onClickOutside } from '@vueuse/core'
 
 const props = defineProps({
   label: {
@@ -114,7 +116,7 @@ onMounted(() => {
   })
 })
 
-useOnClickOutside(results, handleClickOutside)
+onClickOutside(results, handleClickOutside)
 
 const filteredUsers = computed(() => {
   if (props.selectedUsers.length && users.value) {

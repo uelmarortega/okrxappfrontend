@@ -64,18 +64,20 @@ import Dropdown from '@/components/atomic-design/atoms/Dropdown.vue'
 // stores
 import { organizationStore } from '@/stores/organization/organization'
 
+//composables
+import { useDebounceFn } from '@vueuse/core'
+
 const searchInput = ref('')
 const selected = ref('')
 const emits = defineEmits(['selectedItem', 'clearItem'])
 
 const props = defineProps({
-  selectedUsers: {
-    type: Object
+  selectedClient: {
+    type: Number
   },
   useSlot: Boolean
 })
 
-let debounceTimeout: any = null
 const isLoaded = ref(false)
 const clientSearchInput = ref(null)
 const query = computed(() => {
@@ -98,13 +100,9 @@ function clear() {
   clientSearchInput.value.focus()
 }
 
-function handleChange(event: any) {
-  clearTimeout(debounceTimeout)
-
-  debounceTimeout = setTimeout(() => {
-    searchInput.value = event.target.value
-  }, 500)
-}
+const handleChange = useDebounceFn((event) => {
+  searchInput.value = event.target.value
+}, 500)
 
 defineExpose({
   clear

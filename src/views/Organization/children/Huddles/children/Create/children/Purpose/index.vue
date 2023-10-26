@@ -6,7 +6,7 @@
     </h6>
     <div class="mt-4">
       <TipTapEditor
-        v-model="form.manifesto"
+        v-model="form.team_purpose"
         placeholder="Description..."
         height="h-48"
         class="mb-5"
