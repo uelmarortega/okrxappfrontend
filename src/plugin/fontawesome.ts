@@ -83,6 +83,10 @@ import {
   faClock,
   faTriangleExclamation,
   faArrowRotateLeft,
+  faThumbtack,
+  faUserCheck,
+  faCircleO,
+  faFlagSwallowtail,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -136,6 +140,9 @@ import {
   faFileLines as faFileLinesSolid,
   faChartNetwork as faChartNetworkSolid,
   faChartUser as faChartUserSolid,
+  faChevronDown as faChevronDownSolid,
+  faChevronUp as faChevronUpSolid,
+  faCakeCandles as faCakeCandlesSolid,
 } from '@fortawesome/pro-solid-svg-icons'
 
 import {
@@ -278,6 +285,13 @@ library.add(
   faArrowRotateLeft,
   faChartUserSolid,
   faCommentsQuestionDuotone,
+  faChevronDownSolid,
+  faChevronUpSolid,
+  faCakeCandlesSolid,
+  faThumbtack,
+  faUserCheck,
+  faCircleO,
+  faFlagSwallowtail,
 )
 
 export default {

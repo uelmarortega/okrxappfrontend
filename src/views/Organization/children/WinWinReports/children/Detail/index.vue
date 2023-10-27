@@ -13,7 +13,7 @@
                 <div class="p-3">
                   <TeamMemberAvatar :winWinReport="winWinReport" />
                 </div>
-                <div class="border-l grow flex flex-col">
+                <div v-if="user" class="border-l grow flex flex-col">
                   <div class="grow p-3 border-b flex">
                     <div class="text-lg font-semibold">
                       {{ user.profile?.full_name }}
@@ -103,10 +103,6 @@ import { useDateFormatter } from "@/composables/utils/useDateFormatter";
 import { winWinReportStore } from "@/stores/win_win/win_win_report";
 import { userStore } from "@/stores/user";
 
-// types
-import type { WinWinReport } from "@/types/WinWinReport/WinWinReport";
-import type { User } from "@/types/User/User";
-
 // common components
 import BreadCrumb from '@/components/atomic-design/atoms/BreadCrumb.vue'
 import SessionControls from '@/components/atomic-design/organisms/SessionControls/index.vue'
@@ -124,7 +120,7 @@ const route = useRoute()
 
 // computed
 const winWinReport = computed(() => winWinReportStore().entries.find((i: any) => i.win_win_report_id == route.params.win_win_report_id))
-const user = computed<User>(() => userStore().entries.find((i: any) => i.user_id == winWinReport.value?.user_id))
+const user = computed(() => userStore().entries.find((i: any) => i.user_id == winWinReport.value?.user_id))
 const role = computed(() => {
   if (winWinReport.value?.user_id == authStore().user.user_id) {
     return 'member'

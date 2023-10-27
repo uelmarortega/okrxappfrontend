@@ -1,13 +1,18 @@
+// composables
+import useSession from '@/composables/utils/Session/useSession'
 import useCrud from '@/composables/pinia/useCrud'
+
 import { defineStore } from 'pinia'
 import { authStore } from '../auth'
+import { sessionAttendanceStore } from './session_attendance'
 
 export const sessionStore = defineStore('session', () => {
   const crud = useCrud({
     resource: {
       identifier: 'session_id',
       path: 'sessions'
-    }
+    },
+    allowComplexProps: ['meta']
   })
 
   /**
@@ -29,12 +34,14 @@ export const sessionStore = defineStore('session', () => {
           .listen('.session.deleted', (e: { model: any }) => {
             crud.remove(e.model)
           })
+        sessionAttendanceStore().listen(channel.private_channel)
       }
     })
   }
 
   return {
     ...crud,
-    listen
+    listen,
+    ...useSession(crud)
   }
 })

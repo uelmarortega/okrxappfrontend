@@ -1,0 +1,80 @@
+<template>
+  <div v-if="isLoaded && reportOut" class="h-full flex flex-col">
+    <div class="bg-white border-b flex p-3">
+      <div>
+        <div class="text-lg font-semibold">
+          {{ reportOut.name }}
+        </div>
+      </div>
+      <div class="ml-auto">
+        <SessionControls v-if="role" :role="role" :sessionableId="reportOut.report_out_id" sessionableType="report_out" isNotRecurring />
+      </div>
+    </div>
+    <div class="grow flex">
+      <div class="relative w-[350px] border-r bg-white">
+        <Reporters :reportOut="reportOut"/>
+      </div>
+      <div class="grow flex flex-col">
+        <Navigation :reportOut="reportOut" />
+        <div class="grow">
+          <RouterView :reportOut="reportOut"  />
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+<script setup lang="ts">
+// npm dependencies
+import { computed, onMounted, ref } from "vue";
+import { useRoute } from "vue-router";
+
+// stores
+import { authStore } from "@/stores/auth";
+import { reportOutStore } from "@/stores/report_out/report_out";
+import { reportOutReporterStore } from "@/stores/report_out/report_out_reporter";
+import { reportOutCollaboratorStore } from "@/stores/report_out/report_out_collaborator";
+
+// common components
+import SessionControls from '@/components/atomic-design/organisms/SessionControls/index.vue'
+
+// relative components
+import Reporters from './components/Reporters/index.vue'
+import Navigation from './components/Navigation/index.vue'
+
+// states
+const isLoaded = ref(false)
+const route = useRoute()
+
+// computed
+const reportOut = computed(() => reportOutStore().entries.find((i: any) => i.report_out_id == route.params.report_out_id))
+const authReportOutReporter = computed(() => reportOutReporterStore().entries.find((i) => i.report_out_id == reportOut.value?.report_out_id && i.reporter_id == authStore().user.user_id && i.reporter_type == 'user'))
+const authReportOutCollaborator = computed(() => reportOutCollaboratorStore().entries.find((i) => i.report_out_id == reportOut.value?.report_out_id && i.user_id == authStore().user.user_id))
+const role = computed(() => {
+  if (authReportOutReporter.value) {
+    return 'reporter'
+  } else if (authReportOutCollaborator.value) {
+    return 'collaborator'
+  }
+})
+
+// functions
+function fetch() {
+  reportOutStore().find(route.params.report_out_id.toString(), {
+    eager_loads: [
+      'reportOutReporters.reporter',
+      'reportOutCollaborators.user.profile',
+      'videoRoom',
+      'todaysSession',
+      'latestSession',
+    ],
+  })
+    .then(() => {
+      isLoaded.value = true
+    })
+}
+
+onMounted(async () => {
+  reportOutStore().listen(route.params.report_out_id.toString())
+  fetch()
+})
+</script>

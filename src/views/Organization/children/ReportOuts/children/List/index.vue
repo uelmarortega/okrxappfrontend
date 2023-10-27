@@ -1,5 +1,19 @@
 <template>
   <div class="p-3 pt-0">
+    <div class="px-3 mt-[0.6rem] mb-[0.6rem] flex items-center whitespace-nowrap">
+      <div class="mr-auto flex items-center">
+        <h6 class="text-gray-700 font-semibold mb-0 mr-2">Report Outs</h6>
+      </div>
+
+      <!-- Filters -->
+      <Filters :query="query" />
+
+      <div v-permission="'Report Outs.create'" class="ml-3">
+        <!-- <RouterLink v-slot="{ href, navigate }" :to="{ name: 'reports_out.create' }">
+          <Button :href="href" class="rounded-md py-[0.5rem]" size="xs"> + Add </Button>
+        </RouterLink> -->
+      </div>
+    </div>
     <Table v-if="!noData" ref="" :query="query" :ajaxUrl="'report_outs'" identifierField="report_out_id"
       @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded">
       <template v-slot:header>
@@ -42,7 +56,9 @@
             <Status :status="row.schedule.status" />
           </p>
         </td>
-        <td class="border-r border-b text-base py-2 px-4 text-center">Actions</td>
+        <td class="border-r border-b text-base py-2 px-4 text-center">
+          <Action :reportOut="row" />
+        </td>
       </template>
     </Table>
     <div v-else class="grow mb-20 flex flex-col justify-center items-center">
@@ -52,19 +68,23 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref, watch } from 'vue'
+import { ref, watch } from 'vue'
+import { Button } from 'flowbite-vue'
 
 // common components
 import Table from '@/components/atomic-design/molecules/Table.vue'
 import Status from '@/components/atomic-design/atoms/Status.vue'
 
+// store
+import { reportOutStore } from '@/stores/report_out/report_out'
+
 // relative components
+import Filters from './components/Filters/index.vue'
 import Coverage from './components/Coverage.vue'
 import Author from './components/Author.vue'
 import ReportOutDate from './components/ReportOutDate.vue'
-
-// store
-import { reportOutStore } from '@/stores/report_out/report_out'
+import Action from './components/Action.vue'
+import { useRouter } from 'vue-router'
 
 const props = defineProps({
   filterQuery: {
@@ -73,16 +93,20 @@ const props = defineProps({
   }
 })
 
+const router = useRouter()
+
+// state
 const noData = ref(false)
-const query = computed(() => {
-  return {
-    eager_loads: [
-      'author.profile',
-      'authReportOutCollaborator',
-      'schedule'
-    ],
-    ...props.filterQuery
-  }
+const query = ref({
+  eager_loads: [
+    'author.profile',
+    'authReportOutCollaborator',
+    'schedule'
+  ],
+  search: null,
+  status: null,
+  order_by: null,
+  order_direction: 'ASC'
 })
 
 function handleWhenLoaded(data: any) {
@@ -95,6 +119,14 @@ function mergeLoaded(data: any) {
   reportOutStore().merge(data.data)
 }
 
+watch(
+  query,
+  () => {
+    // set filter variables from $route.query
+    router.replace({ query: { ...query.value } })
+  },
+  { immediate: false }
+)
 </script>
 
 <style lang="scss" scoped>

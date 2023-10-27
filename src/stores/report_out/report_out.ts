@@ -1,5 +1,10 @@
 import useCrud from '@/composables/pinia/useCrud'
+import type { ReportOut } from '@/types/ReportOut/ReportOut'
 import { defineStore } from 'pinia'
+import { videoRoomStore } from '../video_room/video_room'
+import { sessionStore } from '../session/session'
+import { reportOutCollaboratorStore } from './report_out_collaborator'
+import { reportOutReporterStore } from './report_out_reporter'
 
 export const reportOutStore = defineStore('report_out', () => {
   const crud = useCrud({
@@ -8,11 +13,28 @@ export const reportOutStore = defineStore('report_out', () => {
       path: 'report_outs'
     },
     allowComplexProps: ['author'],
-    seedRelatedModels: null
+    seedRelatedModels: (report_out) => {
+      if (report_out.report_out_collaborators) {
+        reportOutCollaboratorStore().merge(report_out.report_out_collaborators)
+      }
+      if (report_out.report_out_reporters) {
+        reportOutReporterStore().merge(report_out.report_out_reporters)
+      }
+      if (report_out.video_room) {
+        videoRoomStore().insert(report_out.video_room)
+      }
+      if (report_out.todays_session) {
+        sessionStore().insert(report_out.todays_session)
+      }
+      if (report_out.latest_session) {
+        sessionStore().insert(report_out.latest_session)
+      }
+    }
   })
 
   return {
-    ...crud
+    ...crud,
+    entries: crud.entries.value as ReportOut[],
   }
 })
 

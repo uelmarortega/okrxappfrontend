@@ -4,7 +4,7 @@
     :sort="sort" animation="200" ghost-class="ghost" @change="updateSort">
     <div class="item relative" :class="`${itemClass} ${itemsNoMarginBottom ? '' : 'mb-2'}`"
       v-for="(item, index) in localList" :key="identifierField ? item[identifierField] : index">
-      <slot name="body" v-bind="{ ...item, index }" />
+      <slot name="body" v-bind="{ item, index }" />
       <div v-if="!hideHandle"
         :class="handleButtonTop ? '' : 'translate-y-[-50%] top-[50%]'"
         :style="{ top: handleButtonTop }"

@@ -1,6 +1,6 @@
 <template>
   <div v-if="isLoaded && oneOnOne" class="h-full flex flex-col">
-    <div class="border-b bg-white flex">
+    <div class="border-b bg-white flex items-center">
       <div class="flex-1 flex">
         <div class="text-lg p-3">
           {{ oneOnOne.name }}
@@ -9,12 +9,12 @@
           timer here
         </div>
       </div>
-      <div class="flex-1 flex">
-        <div class="mx-auto text-lg p-3">
-          Date Navigation here
+      <div class="flex-1 flex items-center">
+        <div class="mx-auto">
+          <DateNavigation :oneOnOne="oneOnOne"/>
         </div>
-        <div class="text-lg p-3">
-          <SessionControls v-if="authOneOnOneUser" :role="authOneOnOneUser.role" :sessionableId="oneOnOne.one_on_one_id" sessionableType="one_on_one" />
+        <div class="text-lg px-3">
+          <SessionControls :disableFloatingVideoFeedForUserIds="disableFloatingVideoFeedForUserIds" v-if="authOneOnOneUser" :role="authOneOnOneUser.role" :sessionableId="oneOnOne.one_on_one_id" sessionableType="one_on_one" />
         </div>
       </div>
     </div>
@@ -29,7 +29,9 @@
             </div>
           </PerfectScrollbar>
         </div>
-        <div class="flex-1 relative border-l bg-gray-50"></div>
+        <div class="flex-1 relative border-l bg-gray-50">
+          <router-view :oneOnOne="oneOnOne" />
+        </div>
       </div>
       <div class="bg-white border-l relative w-[60px]">
         <Macros />
@@ -56,6 +58,7 @@ import Macros from './components/Macros/index.vue'
 import ParticipantsVideoFeed from './components/ParticipantsVideoFeed/index.vue'
 import Observers from './components/Observers/index.vue'
 import Notes from './components/Notes/index.vue'
+import DateNavigation from './components/DateNavigation/index.vue'
 
 // states
 const isLoaded = ref(false)
@@ -64,6 +67,7 @@ const route = useRoute()
 // computed
 const oneOnOne = computed(() => oneOnOneStore().entries.find((i: any) => i.one_on_one_id == route.params.one_on_one_id))
 const authOneOnOneUser = computed(() => oneOnOneUserStore().entries.find((i: any) => i.one_on_one_id == route.params.one_on_one_id && i.user_id == authStore().user.user_id))
+const disableFloatingVideoFeedForUserIds = computed(() => oneOnOneUserStore().entries.filter((i: any) => i.one_on_one_id == route.params.one_on_one_id && i.role != 'observer').map((i: any) => i.user_id))
 
 // functions
 function fetch() {

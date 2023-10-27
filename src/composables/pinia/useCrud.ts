@@ -19,12 +19,19 @@ export default function useCrud(options: {
     entries.value.map((i: any, index: number) => {
       if (i[options.resource.identifier] == entry[options.resource.identifier]) {
         found_match = true
-        entries.value[index] = {
-          ...i,
+        var duplicate = { ...entry }
+        delete duplicate[options.resource.identifier]
+        Object.assign(entries.value[index], {
           ...(options.allowComplexProps === true
-            ? entry
-            : getSimpleProperties(entry, options.allowComplexProps))
-        }
+            ? duplicate
+            : getSimpleProperties(duplicate, options.allowComplexProps))
+        })
+        // entries.value[index] = {
+        //   ...i,
+        //   ...(options.allowComplexProps === true
+        //     ? entry
+        //     : getSimpleProperties(entry, options.allowComplexProps))
+        // }
       }
     })
 
@@ -48,13 +55,19 @@ export default function useCrud(options: {
       entries.value.map((i: { [x: string]: any }, index: number) => {
         if (i[options.resource.identifier] == entry[options.resource.identifier]) {
           match_found = true
-
-          entries.value[index] = {
-            ...i,
+          var duplicate = { ...entry }
+          delete duplicate[options.resource.identifier]
+          Object.assign(entries.value[index], {
             ...(options.allowComplexProps === true
-              ? entry
-              : getSimpleProperties(entry, options.allowComplexProps))
-          }
+              ? duplicate
+              : getSimpleProperties(duplicate, options.allowComplexProps))
+          })
+          // entries.value[index] = {
+          //   ...i,
+          //   ...(options.allowComplexProps === true
+          //     ? entry
+          //     : getSimpleProperties(entry, options.allowComplexProps))
+          // }
         }
       })
 
@@ -176,7 +189,7 @@ export default function useCrud(options: {
   const patch = (
     id: number,
     form: { patch: (arg0: string, arg1: { signal: any }) => Promise<{ data: { data: any } }> },
-    abort_controller: AbortController = null,
+    abort_controller: AbortController | null = null,
     immediate: boolean = false
   ) => {
     return new Promise((resolve, reject) => {
@@ -192,7 +205,10 @@ export default function useCrud(options: {
         })
         .then(({ data: { data } }) => {
           resolve(data)
-          insert(data)
+
+          if (!immediate) {
+            insert(data)
+          }
         })
         .catch((error) => {
           reject(error)

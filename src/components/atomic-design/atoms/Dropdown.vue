@@ -63,6 +63,8 @@ const alignmentClasses = computed(() => {
     return 'origin-top-left left-0'
   } else if (props.align === 'right') {
     return 'origin-top-right right-0'
+  }  else if (props.align === 'center') {
+    return 'origin-top-right left-[50%] translate-x-[-50%]'
   } else {
     return 'origin-top'
   }

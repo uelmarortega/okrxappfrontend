@@ -2,7 +2,7 @@
   <!-- search -->
   <div class="relative mr-3">
     <div class="relative flex">
-      <Input v-model="search"
+      <Input v-model="query.search"
         class="text-sm border border-gray-300 rounded-md py-2 px-3 focus:ring focus:ring-blue-300 focus:border-blue-300"
         placeholder="Search Report Outs" :debounce="500" style="width: 280px" />
       <div class="absolute inset-y-0 right-2 flex items-center">
@@ -11,19 +11,18 @@
     </div>
   </div>
   <!-- role -->
-  <ButtonGroup v-model="selectedStatusFilter" :options="statusFilter" size="sm" class="mr-3" />
+  <ButtonGroup v-model="query.status" :options="statusFilter" size="sm" class="mr-3" />
   <!-- column name -->
   <Select @update:model-value="handleSort" :options="sortFilter" size="sm" hasAppended />
   <div class="input-group-append">
     <Button color="light" class="rounded-none rounded-r-md py-[0.45rem]" @click="switchOrder">{{
-      order
+      query.order_direction
     }}</Button>
   </div>
 </template>
 
 <script setup lang="ts">
 //npm dependencies
-import { ref, computed, watch } from 'vue'
 import { Button } from 'flowbite-vue'
 
 // common components
@@ -31,10 +30,12 @@ import Input from '@/components/atomic-design/atoms/Input.vue'
 import ButtonGroup from '@/components/atomic-design/atoms/ButtonGroups.vue'
 import Select from '@/components/atomic-design/atoms/Select.vue'
 
-const search = ref(null)
-const selectedStatusFilter = ref(null)
-const selectedOrderFilter = ref(null)
-const order = ref('ASC')
+const props = defineProps({
+  query: {
+    type: Object,
+    required: true
+  },
+})
 
 const statusFilter = [
   { label: 'All', value: null },
@@ -49,38 +50,19 @@ const sortFilter = [
   { label: 'Schedule', value: 'schedule' }
 ]
 
-const emit = defineEmits(['filterQuery'])
-
-const filterQuery: any = computed(() => {
-  return {
-    search: search,
-    status: selectedStatusFilter,
-    order_by: selectedOrderFilter,
-    order_direction: order
-  }
-})
-
 //sort
 function handleSort(sort: any) {
-  selectedOrderFilter.value = sort
+  props.query.order_by = sort
 }
 
 //sort
 function switchOrder() {
-  if (order.value == 'ASC') {
-    order.value = 'DESC'
+  if (props.query.order_direction == 'ASC') {
+    props.query.order_direction = 'DESC'
     return
   }
-  order.value = 'ASC'
+  props.query.order_direction = 'ASC'
 }
-
-watch(
-  [search, selectedStatusFilter, selectedOrderFilter, order],
-  () => {
-    emit('filterQuery', filterQuery)
-  },
-  { immediate: false }
-)
 </script>
 
 <style scoped>

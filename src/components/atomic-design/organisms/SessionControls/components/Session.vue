@@ -1,6 +1,6 @@
 <template>
   <div>
-    <VideoRoomVue @joined="attend" v-if="session.status == 'in-progress' && videoRoom && isLoaded" :videoRoom="videoRoom" :disableFloatingVideoFeedForUserIds="disableFloatingVideoFeedForUserIds" />
+    <VideoRoomVue @joined="attend" v-if="videoRoom && isLoaded" :videoRoom="videoRoom" :disableFloatingVideoFeedForUserIds="disableFloatingVideoFeedForUserIds" />
   </div>
 </template>
 <script setup lang="ts">
@@ -42,28 +42,39 @@ const isLoaded = ref(false)
 // computed
 const videoRoom = computed<VideoRoom>(() => videoRoomStore().entries.find((i: any) => i.video_roomable_id == props.session.sessionable_id && i.video_roomable_type == props.session.sessionable_type))
 const authVideoRoomUser = computed<VideoRoomUser>(() => videoRoomUserStore().entries.find((i: any) => i.user_id == authStore().user.user_id && i.video_room_id == videoRoom.value?.video_room_id))
+const sessionAttendance = computed(() => sessionAttendanceStore().entries.find((i) => i.user_id == authStore().user.user_id && i.session_id == props.session.session_id))
 
 // functions
 async function createCreateVideoRoomUser() {
-  if (authVideoRoomUser.value) return
+  if (!authVideoRoomUser.value) {
+    const form = new Form({
+      video_room_id: videoRoom.value?.video_room_id,
+      user_id: authStore().user.user_id,
+    })
 
-  const form = new Form({
-    video_room_id: videoRoom.value?.video_room_id,
-    user_id: authStore().user.user_id,
-  })
-
-  await videoRoomUserStore().post(form)
+    await videoRoomUserStore().post(form)
+  }
 
   isLoaded.value = true
 }
 async function attend() {
-  const form = new Form({
-    session_id: props.session.session_id,
-    user_id: authStore().user.user_id,
-    role: props.role,
+  // fetch session attendances
+  await sessionAttendanceStore().get({
+    params: {
+      session_id: props.session.session_id,
+      not_paginated: true
+    }
   })
+  
+  if (!sessionAttendance.value) {
+    const form = new Form({
+      session_id: props.session.session_id,
+      user_id: authStore().user.user_id,
+      role: props.role,
+    })
 
-  sessionAttendanceStore().post(form)
+    sessionAttendanceStore().post(form)
+  }
 }
 
 onMounted(() => {
