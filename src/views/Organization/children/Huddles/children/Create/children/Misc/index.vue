@@ -16,14 +16,14 @@
             <p class="text-[.875rem] leading-normal text-gray-600 font-normal">
               Presenters Auto Rotation
             </p>
-            <YesNoToggle v-model="form.presenters_rotation_enabled" />
+            <YesNoToggle v-model="form.rotation_enabled" />
           </div>
         </div>
         <div class="flex gap-x-4">
           <RadioGroup
-            v-model="form.presenters_rotation_frequency"
+            v-model="form.rotation_frequency"
             :options="presentersRotationFrequencyoptions"
-            name="presenters_rotation_frequency"
+            name="rotation_frequency"
           />
         </div>
       </div>
@@ -39,16 +39,17 @@
         <div class="flex gap-x-6">
           <div class="flex items-center">
             <input
-              v-model="form.presenters_rotation"
+              id="rotation_type_loop"
+              v-model="form.rotation_type"
               type="radio"
               value="loop"
-              name="presenters_rotation"
+              name="rotation_type"
               class="w-4 h-4 text-blue-600 bg-white border-gray-500 focus:ring-blue-300 focus:ring-[3px] focus:ring-offset-0"
-              :checked="form.presenters_rotation === 'loop'"
+              :checked="form.rotation_type === 'loop'"
             />
             <Fa :icon="['fal', 'retweet']" class="ml-2 mr-1 text-gray-700" />
             <label
-              for="presenters_rotation"
+              for="rotation_type_loop"
               class="text-[.875rem] font-normal leading-normal text-gray-700"
             >
               Loop
@@ -56,16 +57,17 @@
           </div>
           <div class="flex items-center">
             <input
-              v-model="form.presenters_rotation"
+              id="rotation_type_shuffle"
+              v-model="form.rotation_type"
               type="radio"
               value="shuffle"
-              name="presenters_rotation"
+              name="rotation_type"
               class="w-4 h-4 text-blue-600 bg-white border-gray-500 focus:ring-blue-300 focus:ring-[3px] focus:ring-offset-0"
-              :checked="form.presenters_rotation === 'shuffle'"
+              :checked="form.rotation_type === 'shuffle'"
             />
             <Fa :icon="['fal', 'random']" class="ml-2 mr-1 text-gray-700" />
             <label
-              for="presenters_rotation"
+              for="rotation_type_shuffle"
               class="text-[.875rem] font-normal leading-normal text-gray-700"
             >
               Shuffle
@@ -94,9 +96,4 @@ const presentersRotationFrequencyoptions = [
   { text: 'Weekly', value: 'weekly' },
   { text: 'Monthly', value: 'monthly' }
 ]
-
-// const presentersRotation = [
-// { text: 'Loop', value: 'loop', icon: { name: retweetIcon, class: ''} },
-// { text: 'Shuffle', value: 'shuffle' },
-// ]
 </script>

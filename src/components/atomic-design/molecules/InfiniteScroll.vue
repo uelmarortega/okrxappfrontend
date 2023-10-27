@@ -1,5 +1,9 @@
 <template>
-  <PerfectScrollbar ref="scrollbar" :options="{ wheelPropagation: false }" @ps-y-reach-end="onReachEnd">
+  <PerfectScrollbar
+    ref="scrollbar"
+    :options="{ wheelPropagation: false }"
+    @ps-y-reach-end="onReachEnd"
+  >
     <div v-for="(item, index) in items" :key="identifierField ? item[identifierField] : index">
       <slot name="body" v-bind="item" />
     </div>
@@ -41,7 +45,7 @@ const props = defineProps({
   containerClass: {
     type: String,
     default: ''
-  },
+  }
 })
 
 // state

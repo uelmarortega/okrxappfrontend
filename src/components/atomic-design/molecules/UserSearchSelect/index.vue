@@ -2,7 +2,7 @@
   <div class="w-100">
     <Dropdown align="right" fullWidth>
       <template #trigger>
-        <div class="relative">
+        <div class="relative" @click="isLoaded = true">
           <div class="relative">
             <div class="avatar-container">
               <UserAvatar v-if="selected" class="rounded-full" :size="32" :user="selected" />
@@ -32,6 +32,7 @@
 
       <template #content>
         <InfiniteScroll
+          v-if="isLoaded"
           :query="query"
           :store="userStore()"
           identifierField="user_id"
@@ -83,6 +84,7 @@ const props = defineProps({
   useSlot: Boolean
 })
 
+const isLoaded = ref(false)
 const query = computed(() => {
   return {
     eager_loads: ['profile'],

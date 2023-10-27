@@ -1,6 +1,6 @@
 <template>
   <div class="relative">
-    <div @click="open = !open" class="relative z-50">
+    <div @click="open = !open" class="relative">
       <slot name="trigger" v-bind="{ show }" />
     </div>
 

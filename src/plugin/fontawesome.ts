@@ -136,6 +136,8 @@ import {
   faFileLines as faFileLinesSolid,
   faChartNetwork as faChartNetworkSolid,
   faChartUser as faChartUserSolid,
+  faCalendar as faCalendarSolid,
+  faCakeCandles as faCakeCandlesSolid,
 } from '@fortawesome/pro-solid-svg-icons'
 
 import {
@@ -278,6 +280,8 @@ library.add(
   faArrowRotateLeft,
   faChartUserSolid,
   faCommentsQuestionDuotone,
+  faCalendarSolid,
+  faCakeCandlesSolid,
 )
 
 export default {
