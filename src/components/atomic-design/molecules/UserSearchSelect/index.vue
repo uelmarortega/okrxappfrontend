@@ -89,7 +89,7 @@ const query = computed(() => {
   return {
     eager_loads: ['profile'],
     //make sure there's exception in the backend
-    exceptions: props.selectedUsers?.users.map((i) => i.user.user_id)
+    exceptions: props.selectedUserIds?.users.map((i) => i.user.user_id)
   }
 })
 

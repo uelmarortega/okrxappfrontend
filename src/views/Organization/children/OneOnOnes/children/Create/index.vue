@@ -6,10 +6,7 @@
       :module-list="moduleList"
       :form="form"
       :store="oneOnOneStore()"
-      @successful="
-        (data) =>
-          router.push({ name: 'one_on_ones', params: { one_on_one_id: data.one_on_one_id } })
-      "
+      @successful="redirect"
     />
   </div>
 </template>
@@ -33,7 +30,7 @@ menuItems.value = [
   {
     name: 'General',
     link: 'one_on_ones.create.general',
-    fields: ['name', 'description', 'client_id', 'name', 'leader_user_id', 'member_user_id']
+    fields: ['name', 'description', 'client_id', 'leader_user_id', 'member_user_id']
   },
   {
     name: 'Schedule',
@@ -87,10 +84,10 @@ const form: any = ref(
 
     leader_user_id: null,
     member_user_id: null,
-    observers: null,
+    observers: [],
 
     enable_reminder: true,
-    remind_minutes: 15,
+    reminder_minutes: 15,
 
     start_date: format(new Date(), 'yyyy-MM-dd'),
     start_time: start_time,
@@ -113,14 +110,17 @@ const form: any = ref(
     enable_scoreboards: true,
     enable_top_priorities: true,
     enable_clear_a_path: true,
-    enable_notes: true,
     enable_coaching: true,
     enable_room_history: true,
     enable_frameworks: true,
     enable_kpi: false,
     enable_power_moves: false,
     enable_message_broadcast: true,
-    enable_calendar: false
+    enable_calendar: false,
+    enable_notes: true
   })
 )
+function redirect(data: any) {
+  router.push({ name: 'one_on_one', params: { one_on_one_id: data.one_on_one_id } })
+}
 </script>

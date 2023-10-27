@@ -21,7 +21,7 @@
         <label for="description" class="text-[.875rem] leading-normal text-gray-600 font-normal">
           Description
         </label>
-        <Textarea id="description" v-model="form.description" />
+        <FormTextarea id="description" :form="form" field="description" />
       </div>
 
       <div class="space-y-2">
@@ -54,8 +54,9 @@
             </label>
             <UserSearchSelect
               id="leader"
-              @selected-item="form.leader_user_id = $event.user_id"
+              @selected-item="addLeader"
               @clearItem="form.leader_user_id = null"
+              :selected-user-ids="excludedUsers"
               :label="'Leader'"
               useSlot
             >
@@ -75,8 +76,9 @@
             </label>
             <UserSearchSelect
               id="member"
-              @selected-item="form.member_user_id = $event.user_id"
+              @selected-item="addMember"
               @clearItem="form.member_user_id = null"
+              :selected-user-ids="excludedUsers"
               :label="'Team Member'"
               useSlot
             >
@@ -95,18 +97,33 @@
 
       <div class="space-y-2">
         <label for="observers" class="text-sm text-gray-900 font-normal"> Observers </label>
-        <div class="flex items-center gap-x-2" v-if="observers.length" v-for="observer in observers">
-          <UserAvatar
-            id="one_on_one_observer"
-            class="text-base font-semibold !text-gray-500"
-            :size="35"
-            :user="observer"
-          />
-          <div class="flex flex-col">
-            <p class="text-gray-600 font-medium leading-normal">
-              {{ observer.profile.full_name }}
-            </p>
-            <p class="text-sm text-gray-500">{{ observer.profile.role }}</p>
+        <div
+          class="flex items-center justify-between border border-gray-300 px-3 py-2 rounded-md"
+          v-if="observers.length"
+          v-for="observer in observers"
+          :key="observer.user_id"
+        >
+          <div class="flex items-center gap-x-2">
+            <UserAvatar
+              id="retro_user_participant"
+              class="text-base font-semibold !text-gray-500"
+              :size="35"
+              :user="observer"
+            />
+            <div class="flex flex-col">
+              <p class="text-gray-600 font-base leading-normal">
+                {{ observer.profile?.full_name }}
+              </p>
+              <p class="text-sm text-gray-500">{{ observer.profile?.role }}</p>
+            </div>
+          </div>
+          <div class="cursor-pointer">
+            <Fa
+              :icon="['fal', 'trash-alt']"
+              class="text-red-500"
+              size="lg"
+              @click="removeObserver(observer.user_id)"
+            />
           </div>
         </div>
 
@@ -122,9 +139,9 @@
         <UserSearchSelect
           v-if="showAddObserver"
           :label="'Observer'"
-          ref="searchSelect"
+          ref="selectObserver"
           @selected-item="addObserver"
-          :selected-user-ids="observers.map((observer) => observer.user_id)"
+          :selected-user-ids="excludedUsers"
           useSlot
         >
           <template v-slot:default="item">
@@ -144,11 +161,13 @@
 <script setup lang="ts">
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import CheckBox from '@/components/atomic-design/atoms/Checkbox.vue'
-import Textarea from '@/components/atomic-design/atoms/Textarea.vue'
 import UserSearchSelect from '@/components/atomic-design/molecules/UserSearchSelect/index.vue'
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 import ClientSearchSelect from '@/components/atomic-design/molecules/ClientSearchSelect.vue'
+import FormTextarea from '@/components/atomic-design/molecules/FormTextarea.vue'
+
 import { nextTick, ref } from 'vue'
+import type { User } from '@/types/User/User'
 
 const props = defineProps({
   form: {
@@ -158,16 +177,40 @@ const props = defineProps({
 })
 
 const showAddObserver: any = ref(false)
-const observers: any = ref([])
+const observers = ref<User[]>([])
 const selectObserver: any = ref(null)
+const excludedUsers = ref<Array<Number>>([])
 
-function addObserver(user: any) {
+function addLeader(user: User) {
+  props.form.leader_user_id = user.user_id
+  excludedUsers.value.push(user.user_id)
+}
+
+function addMember(user: User) {
+  props.form.member_user_id = user.user_id
+  excludedUsers.value.push(user.user_id)
+}
+
+async function addObserver(user: User) {
   observers.value.push(user)
-  props.form.observers = user.user_id
+  props.form.observers.push(user.user_id)
+  excludedUsers.value.push(user.user_id)
 
-  nextTick(() => {
-    //clear search result
-    selectObserver.value.clear()
-  })
+  await nextTick()
+
+  selectObserver.value.clear()
+}
+
+function removeObserver(user_id: Number) {
+  observers.value = observers.value.filter(
+    (observer: { user_id: Number }) => observer.user_id != user_id
+  )
+  props.form.observers = props.form.observers.filter(
+    (observer_id: Number) => observer_id != user_id
+  )
+
+  excludedUsers.value = excludedUsers.value.filter(
+    (excluded_id: Number) => excluded_id != user_id
+  )
 }
 </script>
