@@ -6,6 +6,7 @@
       :module-list="moduleList"
       :form="form"
       :store="huddleStore()"
+      @successful="(data) => router.push({ name: 'huddle', params: { huddle_id: data.huddle_id } })"
     />
   </div>
 </template>
@@ -17,7 +18,10 @@ import Form from '@/lib/Form'
 import { authStore } from '@/stores/auth'
 import { start_time, end_time } from '@/composables/utils/useDefaultScheduleTime'
 import { format } from 'date-fns'
+
+//store
 import { huddleStore } from '@/stores/huddle/huddle'
+import { useRouter } from 'vue-router'
 
 // common components
 import Create from '@/components/atomic-design/molecules/Create/index.vue'
@@ -69,6 +73,7 @@ const menuItems = ref<{ name: String; link: String; fields: Array<string> }[]>([
   }
 ])
 
+const router = useRouter()
 const moduleName = ref('Huddle')
 const moduleList = ref('huddles.list')
 

@@ -20,8 +20,7 @@
 <script setup>
 defineProps({
   modelValue: {
-    type: Number,
-    required: true
+    type: [String, Number],
   },
   icon: {
     type: Object,

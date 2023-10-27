@@ -46,10 +46,27 @@
                         {{ menu.name }}
                       </div>
                       <div
+                        :id="`form_errors_${menu.name.toLowerCase()}`"
                         class="flex items-center justify-center rounded-full bg-red-500 text-white text-sm px-2 py-0.5"
                         v-if="form.errors.hasAny(...menu.fields)"
                       >
-                        {{ form.errors.only(...menu.fields).length }}
+                        <div>
+                          {{ form.errors.only(...menu.fields).length }}
+                        </div>
+                        <Tooltip
+                          ref="tooltip"
+                          placement="top"
+                          :triggerElId="`form_errors_${menu.name.toLowerCase()}`"
+                          size="xl"
+                          class=""
+                        >
+                          <span class="text-white">Invalid Fields</span>
+                          <ul class="text-red-500 mt-3">
+                            <li v-for="error in form.errors.only(...menu.fields)">
+                              <p>{{ error }}</p>
+                            </li>
+                          </ul>
+                        </Tooltip>
                       </div>
                     </div>
                     <!-- add an error catch here  -->
@@ -91,6 +108,7 @@ import Swal from 'sweetalert2'
 
 // common components
 import BreadCrumb from '@/components/atomic-design/atoms/BreadCrumb.vue'
+import Tooltip from '@/components/atomic-design/atoms/Tooltip.vue'
 
 // lib
 import Form from '@/lib/Form'
@@ -103,7 +121,6 @@ const router = useRouter()
 
 // types
 import type { Store } from '@/types/Store'
-import { profileStore } from '@/stores/profile'
 
 // props
 const props = defineProps({
@@ -128,6 +145,9 @@ const props = defineProps({
     required: true
   }
 })
+
+//emits
+const emit = defineEmits(['successful', 'failed'])
 
 function discard() {
   Swal.fire({
@@ -154,9 +174,10 @@ function submit() {
   props.store
     .post(props.form)
     .then((data: any) => {
-      router.push({ name: 'huddle', params: { huddle_id: data.huddle_id } })
+      emit('successful', data)
     })
     .catch((error: any) => {
+      emit('failed', error)
       console.error(error)
     })
 }
