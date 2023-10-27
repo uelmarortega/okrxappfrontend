@@ -11,28 +11,31 @@
       <!-- Filters -->
       <Filters @filterQuery="filterQuery" />
 
-      <div>
-        <Button @click="create" class="rounded-md py-[0.5rem]" size="xs"> + Add </Button>
-      </div>
+      <div><AddTeamMember/></div>
     </div>
 
     <router-view :filterQuery="query" />
+
   </div>
 </template>
 
 <script setup lang="ts">
 //npm dependencies
 import { computed, ref, watch } from 'vue'
-import { Button } from 'flowbite-vue'
+
 import { useRoute, useRouter } from 'vue-router'
 
 // relative components
 import Filters from './children/Filters/index.vue'
+import AddTeamMember from './components/AddTeamMember/index'
+
 
 const route = useRoute()
 const router = useRouter()
 
 const query = ref({})
+
+
 
 //computed
 const currentRoute: any = computed(() => {
@@ -43,15 +46,6 @@ function filterQuery(filtered: any) {
   query.value = filtered.value
 }
 
-function create() {
-  setTimeout(() => {
-    // router.push({
-    //   name: 'one_on_ones.create',
-    //   query: route.query
-    // })
-    // popup create
-  }, 200)
-}
 
 watch(
   query,
