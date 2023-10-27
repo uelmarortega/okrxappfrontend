@@ -95,11 +95,47 @@
 
       <div class="space-y-2">
         <label for="observers" class="text-sm text-gray-900 font-normal"> Observers </label>
-        <div class="p-4 bg-gray-200 flex items-center gap-x-2 rounded-md cursor-pointer" @click="showAddObserver = !showAddObserver">
+        <div class="flex items-center gap-x-2" v-if="observers.length" v-for="observer in observers">
+          <UserAvatar
+            id="one_on_one_observer"
+            class="text-base font-semibold !text-gray-500"
+            :size="35"
+            :user="observer"
+          />
+          <div class="flex flex-col">
+            <p class="text-gray-600 font-medium leading-normal">
+              {{ observer.profile.full_name }}
+            </p>
+            <p class="text-sm text-gray-500">{{ observer.profile.role }}</p>
+          </div>
+        </div>
+
+        <div
+          v-if="observers.length == 0"
+          class="p-4 bg-gray-200 flex items-center gap-x-2 rounded-md cursor-pointer"
+          @click="showAddObserver = !showAddObserver"
+        >
           <Fa :icon="['fal', 'user-plus']" class="text-gray-700" />
           <h6 class="text-gray-700">Add Observer</h6>
         </div>
-        <FormInput :form="form" field="action" />
+
+        <UserSearchSelect
+          v-if="showAddObserver"
+          :label="'Observer'"
+          ref="searchSelect"
+          @selected-item="addObserver"
+          :selected-user-ids="observers.map((observer) => observer.user_id)"
+          useSlot
+        >
+          <template v-slot:default="item">
+            <div class="mr-1">
+              <UserAvatar class="rounded-full" :size="32" :user="item" />
+            </div>
+            <div class="cursor-pointer pl-0">
+              {{ item.profile.full_name }}
+            </div>
+          </template>
+        </UserSearchSelect>
       </div>
     </div>
   </div>
@@ -112,7 +148,7 @@ import Textarea from '@/components/atomic-design/atoms/Textarea.vue'
 import UserSearchSelect from '@/components/atomic-design/molecules/UserSearchSelect/index.vue'
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 import ClientSearchSelect from '@/components/atomic-design/molecules/ClientSearchSelect.vue'
-import { ref } from 'vue'
+import { nextTick, ref } from 'vue'
 
 const props = defineProps({
   form: {
@@ -121,5 +157,17 @@ const props = defineProps({
   }
 })
 
-const showAddObserver = ref(false)
+const showAddObserver: any = ref(false)
+const observers: any = ref([])
+const selectObserver: any = ref(null)
+
+function addObserver(user: any) {
+  observers.value.push(user)
+  props.form.observers = user.user_id
+
+  nextTick(() => {
+    //clear search result
+    selectObserver.value.clear()
+  })
+}
 </script>
