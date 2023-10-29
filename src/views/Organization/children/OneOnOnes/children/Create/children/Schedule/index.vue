@@ -6,7 +6,7 @@
         <label for="date_time" class="text-[.875rem] leading-normal text-gray-600 font-normal">
           Date and Time
         </label>
-        <div class="flex items-start w-4/5 space-x-2">
+        <div class="flex items-start space-x-2">
           <div class="">
             <DatePicker v-model="form.start_date" :expanded="false" />
           </div>
