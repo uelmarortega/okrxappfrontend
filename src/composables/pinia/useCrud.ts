@@ -19,7 +19,7 @@ export default function useCrud(options: {
     entries.value.map((i: any, index: number) => {
       if (i[options.resource.identifier] == entry[options.resource.identifier]) {
         found_match = true
-        var duplicate = { ...entry }
+        const duplicate = { ...entry }
         delete duplicate[options.resource.identifier]
         Object.assign(entries.value[index], {
           ...(options.allowComplexProps === true
@@ -55,7 +55,7 @@ export default function useCrud(options: {
       entries.value.map((i: { [x: string]: any }, index: number) => {
         if (i[options.resource.identifier] == entry[options.resource.identifier]) {
           match_found = true
-          var duplicate = { ...entry }
+          const duplicate = { ...entry }
           delete duplicate[options.resource.identifier]
           Object.assign(entries.value[index], {
             ...(options.allowComplexProps === true

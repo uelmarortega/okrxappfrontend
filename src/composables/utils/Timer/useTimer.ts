@@ -10,7 +10,7 @@ export default function useTimer() {
     let milliseconds = timer.time_run_in_milliseconds || 0
 
     if (timer.status == TimerStatus.InProgress) {
-      var diff = (timerStore().dateTime.getTime() - timer.start_timestamp)
+      const diff = (timerStore().dateTime.getTime() - timer.start_timestamp)
       milliseconds += diff > 0 ? diff : 0
     }
 
@@ -44,7 +44,7 @@ export default function useTimer() {
   }
 
   function getTimerClasses(timer: Timer, time_left: number | null = null) {
-    let _milliseconds = time_left || 0
+    const _milliseconds = time_left || 0
     
     const progress = _milliseconds / timer.allocated_time * 100
 
