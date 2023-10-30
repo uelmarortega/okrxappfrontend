@@ -38,6 +38,7 @@
             id="employee_name"
             @selected-item="handleSelectEmployee"
             @clearItem="handleRemoveEmployee"
+            :selected-user-ids="selectedUserIds"
             label="Team Member"
             useSlot
           >
@@ -58,8 +59,9 @@
           </label>
           <UserSearchSelect
             id="reviewer"
-            @selected-item="form.facilitator_id = $event.user_id"
+            @selected-item="handleSelectReviewer"
             @clearItem="form.facilitator_id = null"
+            :selected-user-ids="selectedUserIds"
             label="Reviewer/Facilitator"
             useSlot
           >
@@ -99,7 +101,7 @@
           >
             Period Covered <span class="text-sm text-gray-500">(for this report)</span>
           </label>
-          <div class="flex items-center gap-x-4">
+          <div class="flex items-center gap-x-2">
             <DatePicker
               id="period_start_date"
               v-model="form.period_start_date"
@@ -127,15 +129,11 @@
         <label for="observers" class="text-[.875rem] text-gray-600 font-normal leading-normal">
           Observers
         </label>
-        <div class="relative" v-if="selectedObservers.length">
-          <MemberListView :members="selectedObservers" moduleType="huddle" />
-        </div>
-        <div
-          id="add_observer"
-          class="flex items-center justify-center border border-dashed border-gray-300 bg-gray-200 text-gray-600 rounded-full h-7 w-7 hover:cursor-pointer hover:bg-gray-100 hover:text-primary"
-        >
-          <Fa :icon="['fal', 'plus']" @click="isSelectObserverClicked = !isSelectObserverClicked" />
-        </div>
+        <UserList
+          :user-list="selectedObservers"
+          @remove="handleRemoveObserver"
+          @add-user="multipleUserSelectorModal?.show"
+        />
         <Tooltip
           ref="tooltip"
           placement="right"
@@ -145,26 +143,14 @@
         >
           <span class="capitalize">Add Observer</span>
         </Tooltip>
-        <div v-if="isSelectObserverClicked">
-          <UserSearchSelect
-            id="observers"
-            ref="selectObserver"
-            @selected-item="handleSelectedObserver"
-            label="Observer"
-            useSlot
-          >
-            <template v-slot:default="item">
-              <div class="mr-1">
-                <UserAvatar class="rounded-full" :size="32" :user="item" />
-              </div>
-              <div class="cursor-pointer pl-0">
-                {{ item.profile.full_name }}
-              </div>
-            </template>
-          </UserSearchSelect>
-        </div>
       </div>
     </div>
+    <MultipleSelectorModal
+      ref="multipleUserSelectorModal"
+      label="Select Observers"
+      :exclude-user-ids="selectedUserIds"
+      @submit="handleSelectedObserver"
+    />
   </div>
 </template>
 
@@ -177,12 +163,14 @@ import ClientSearchSelect from '@/components/atomic-design/molecules/ClientSearc
 import Select from '@/components/atomic-design/atoms/Select.vue'
 import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
 import Tooltip from '@/components/atomic-design/atoms/Tooltip.vue'
-import MemberListView from '@/components/atomic-design/molecules/MemberListView/index.vue'
+import UserList from './components/UserList.vue'
+import MultipleSelectorModal from '@/components/atomic-design/molecules/User/MultipleSelectorModal/index.vue'
 
 //vue
 import { computed, nextTick, ref, watch } from 'vue'
 
 //types
+import type { User } from '@/types/User/User'
 
 const props = defineProps({
   form: {
@@ -195,9 +183,9 @@ const clientName = ref('')
 const employeeFullName = ref('')
 const selectedUserIds = ref<Array<Number>>([])
 
-const selectObserver = ref(null)
-const isSelectObserverClicked = ref(false)
-const selectedObservers = ref([])
+const selectObserver = ref<InstanceType<typeof UserSearchSelect> | null>(null)
+const multipleUserSelectorModal = ref<typeof MultipleSelectorModal | null>(null)
+const selectedObservers = ref<{ user: User }[]>([])
 
 const review_options = [
   { label: 'Select Review Type', value: null },
@@ -230,9 +218,9 @@ function handleRemoveClient() {
   clientName.value = ''
 }
 
-function handleSelectEmployee(user: any) {
+function handleSelectEmployee(user: User) {
   props.form.user_id = user.user_id
-  employeeFullName.value = user.profile.full_name
+  employeeFullName.value = user.profile?.full_name!
   selectedUserIds.value.push(user.user_id)
 }
 
@@ -241,13 +229,27 @@ function handleRemoveEmployee() {
   employeeFullName.value = ''
 }
 
-async function handleSelectedObserver(user: any) {
-  props.form.observers.push(user.user_id)
-  selectedObservers.value.push({user: user})
+function handleSelectReviewer(user: User) {
+  props.form.facilitator_id = user.user_id
   selectedUserIds.value.push(user.user_id)
+}
+
+async function handleSelectedObserver(users: User[]) {
+  props.form.observers = users.map((user) => user.user_id)
+  selectedObservers.value = users.map((user) => ({ user: user }))
+  users.forEach((user) => selectedUserIds.value.push(user.user_id))
 
   await nextTick
-  selectObserver.value.clear()
+  selectObserver.value?.clear()
+}
+
+function handleRemoveObserver(observer: any) {
+  props.form.observers = props.form.observers.filter(
+    (observer_id: { observer_id: any }) => observer_id !== observer.user_id
+  )
+  selectedObservers.value = selectedObservers.value.filter(
+    (i) => i.user.user_id !== observer.user_id
+  )
 }
 
 watch(customTitle, () => (props.form.name = customTitle))

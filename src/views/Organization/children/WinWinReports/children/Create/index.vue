@@ -85,12 +85,14 @@ const form: any = ref(
     period_start_date: null,
     period_end_date: null,
 
-    is_during_1_on_1: false,
+    is_during_1_on_1: true,
     one_on_one_id: null,
 
     start_date: null,
     start_time: start_time,
     end_time: end_time,
+    frequency: 'quarterly',
+    days_reminder: 14,
 
     add_client_poc: false,
     client_poc_is_existing_user: true,
@@ -99,6 +101,8 @@ const form: any = ref(
     client_poc_last_name: null,
     client_poc_role: null,
     client_poc_email: null,
+
+    win_win_feedback_forms: [],
 
     huddle_setting: {
       huddle_id: null,
@@ -114,7 +118,9 @@ const form: any = ref(
       scope: 'all-time',
       start_date: null,
       end_date: null
-    }
+    },
+
+    call_to_action_format: 'textarea',
   })
 )
 </script>
