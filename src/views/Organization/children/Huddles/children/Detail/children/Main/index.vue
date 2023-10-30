@@ -44,7 +44,7 @@ import type { Huddle } from "@/types/Huddle/Huddle";
 
 // common components
 import SessionControls from '@/components/atomic-design/organisms/SessionControls/index.vue'
-import SessionTimer from '@/components/atomic-design/organisms/SessionTimer/index.vue'
+import SessionTimer from '@/components/atomic-design/organisms/Timer/SessionTimer/index.vue'
 
 // relative components
 import HuddleUsers from './components/HuddleUsers/index.vue';

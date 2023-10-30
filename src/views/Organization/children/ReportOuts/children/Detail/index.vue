@@ -1,12 +1,15 @@
 <template>
   <div v-if="isLoaded && reportOut" class="h-full flex flex-col">
-    <div class="bg-white border-b flex p-3">
-      <div>
+    <div class="bg-white border-b flex items-center">
+      <div class="p-3">
         <div class="text-lg font-semibold">
           {{ reportOut.name }}
         </div>
       </div>
-      <div class="ml-auto flex">
+      <div class="mx-auto">
+        <CountdownTimer :timerableId="reportOut.report_out_id" timerableType="report_out" />
+      </div>
+      <div class="flex p-3 items-center">
         <SessionTimer class="mr-3" />
         <SessionControls v-if="role" :role="role" :sessionableId="reportOut.report_out_id" sessionableType="report_out" isNotRecurring />
       </div>
@@ -37,7 +40,8 @@ import { reportOutCollaboratorStore } from "@/stores/report_out/report_out_colla
 
 // common components
 import SessionControls from '@/components/atomic-design/organisms/SessionControls/index.vue'
-import SessionTimer from '@/components/atomic-design/organisms/SessionTimer/index.vue'
+import SessionTimer from '@/components/atomic-design/organisms/Timer/SessionTimer/index.vue'
+import CountdownTimer from '@/components/atomic-design/organisms/Timer/CountdownTimer/index.vue'
 
 // relative components
 import Reporters from './components/Reporters/index.vue'
@@ -68,6 +72,7 @@ function fetch() {
       'videoRoom',
       'todaysSession',
       'latestSession',
+      'countdownTimer',
     ],
   })
     .then(() => {

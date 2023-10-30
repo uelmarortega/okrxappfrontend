@@ -107,7 +107,7 @@ import { userStore } from "@/stores/user";
 // common components
 import BreadCrumb from '@/components/atomic-design/atoms/BreadCrumb.vue'
 import SessionControls from '@/components/atomic-design/organisms/SessionControls/index.vue'
-import SessionTimer from '@/components/atomic-design/organisms/SessionTimer/index.vue'
+import SessionTimer from '@/components/atomic-design/organisms/Timer/SessionTimer/index.vue'
 
 // relative components
 import Macros from './components/Macros/index.vue'

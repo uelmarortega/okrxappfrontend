@@ -5,6 +5,7 @@ import { videoRoomStore } from '../video_room/video_room'
 import { sessionStore } from '../session/session'
 import { reportOutCollaboratorStore } from './report_out_collaborator'
 import { reportOutReporterStore } from './report_out_reporter'
+import { timerStore } from '../timer'
 
 export const reportOutStore = defineStore('report_out', () => {
   const crud = useCrud({
@@ -28,6 +29,9 @@ export const reportOutStore = defineStore('report_out', () => {
       }
       if (report_out.latest_session) {
         sessionStore().insert(report_out.latest_session)
+      }
+      if (report_out.countdown_timer) {
+        timerStore().insert(report_out.countdown_timer)
       }
     }
   })

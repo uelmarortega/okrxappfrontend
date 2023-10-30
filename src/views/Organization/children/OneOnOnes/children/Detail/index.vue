@@ -55,7 +55,7 @@ import { authStore } from "@/stores/auth";
 
 // common components
 import SessionControls from '@/components/atomic-design/organisms/SessionControls/index.vue'
-import SessionTimer from '@/components/atomic-design/organisms/SessionTimer/index.vue'
+import SessionTimer from '@/components/atomic-design/organisms/Timer/SessionTimer/index.vue'
 
 // relative components
 import Macros from './components/Macros/index.vue'

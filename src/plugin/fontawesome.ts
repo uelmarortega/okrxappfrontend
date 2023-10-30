@@ -87,6 +87,7 @@ import {
   faUserCheck,
   faCircleO,
   faFlagSwallowtail,
+  faTimer,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -112,7 +113,7 @@ import {
   faOutdent,
   faSpinnerThird as faSpinnerThirdSolid,
   faCircleCheck as faCircleCheckSolid,
-  faPlay,
+  faPlay as faPlaySolid,
   faAlignLeft as faAlignLeftSolid,
   faAlignCenter as faAlignCenterSolid,
   faAlignRight as faAlignRightSolid,
@@ -232,7 +233,7 @@ library.add(
   faMessageBot,
   faFileLines,
   faCircleCheckSolid,
-  faPlay,
+  faPlaySolid,
   faChartLine,
   faMessageExclamation,
   faAlignLeftSolid,
@@ -292,6 +293,7 @@ library.add(
   faUserCheck,
   faCircleO,
   faFlagSwallowtail,
+  faTimer
 )
 
 export default {
