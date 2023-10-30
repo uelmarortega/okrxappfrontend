@@ -37,6 +37,7 @@ import { ref, computed } from 'vue';
 import AvatarCropper from "vue-avatar-cropper";
 import * as $ from 'jquery';
 import Swal from 'sweetalert2';
+import Vapor from 'laravel-vapor';
 
 //components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue';
@@ -44,6 +45,9 @@ import Dropdown from '@/components/atomic-design/atoms/Dropdown.vue';
 
 //store
 import { authStore } from '@/stores/auth';
+
+//use
+import { useDataURLToBlob } from '@/composables/utils/useDataURLToBlob';
 
 //props
 defineProps({
@@ -77,6 +81,25 @@ function show() {
 
 function uploadHandler(data: any) {
   uploading.value = true
+  var canvas = data.getCroppedCanvas()
+  console.log(authStore().token)
+  Vapor.store( useDataURLToBlob().dataURLToBlob(canvas.toDataURL('image/jpeg')),
+  {
+    progress: progress => {
+    ///
+    },
+    headers:{
+      common:{
+        Authorization:  `Bearer ${authStore().token}`
+      }
+    },
+    signedStorageUrl:`${import.meta.env.VITE_BACKEND_URL}/api/vapor/signed-storage-url`,
+
+  }).then(async response => {
+    console.log(response)
+  })
+
+  
 }
 
 
