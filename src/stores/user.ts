@@ -2,6 +2,7 @@ import useCrud from '@/composables/pinia/useCrud'
 import { defineStore } from 'pinia'
 import { organizationStore } from './organization/organization'
 import { profileStore } from './profile'
+import type { User } from '@/types/User/User'
 
 export const userStore = defineStore('user', () => {
   const crud = useCrud({
@@ -24,6 +25,7 @@ export const userStore = defineStore('user', () => {
   })
 
   return {
-    ...crud
+    ...crud,
+    entries: crud.entries.value as User[],
   }
 })

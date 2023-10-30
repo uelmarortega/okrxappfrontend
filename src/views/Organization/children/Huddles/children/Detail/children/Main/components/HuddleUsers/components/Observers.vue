@@ -12,15 +12,15 @@
       </div>
     </div>
     <Draggable v-show="expanded" class="relative min-h-[50px]" :list="memberHuddleUsers" @sorted="handleSorted" group="huddle_users" identifier-field="huddle_user_id">
-      <template v-slot:body="item">
-        <HuddleUser :huddle-user="item" :selectable="false"/>
+      <template v-slot:body="{ item }">
+        <HuddleUser :huddle-user="item" :huddle="huddle" :selectable="false"/>
       </template>
     </Draggable>
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, ref, type PropType } from 'vue';
 
 // store
 import { authStore } from '@/stores/auth';
@@ -30,11 +30,16 @@ import { huddleUserStore } from '@/stores/huddle/huddle_user';
 import Draggable from '@/components/atomic-design/molecules/Draggable.vue';
 
 // relative components
-import HuddleUser from './HuddleUser.vue';
+import HuddleUser from './HuddleUser/index.vue';
+import type { Huddle } from '@/types/Huddle/Huddle';
 
 const props = defineProps({
   huddleUsers: {
     type: Array<any>,
+    required: true
+  },
+  huddle: {
+    type: Object as PropType<Huddle>,
     required: true
   }
 })

@@ -1,12 +1,16 @@
 <template>
   <div v-if="isLoaded && retrospective" class="h-full flex flex-col">
-    <div class="bg-white border-b flex p-3">
-      <div>
+    <div class="bg-white border-b flex items-center">
+      <div class="p-3">
         <div class="text-lg font-semibold">
           {{ retrospective.name }}
         </div>
       </div>
-      <div class="ml-auto">
+      <div class="mx-auto">
+        <CountdownTimer :timerableId="retrospective.retrospective_id" timerableType="retrospective" />
+      </div>
+      <div class="flex p-3">
+        <SessionTimer class="mr-3" />
         <SessionControls v-if="authRetrospectiveUser" :role="authRetrospectiveUser.role" :sessionableId="retrospective.retrospective_id" sessionableType="retrospective" />
       </div>
     </div>
@@ -44,6 +48,8 @@ import { retrospectiveUserStore } from "@/stores/retrospective/retrospective_use
 
 // common components
 import SessionControls from '@/components/atomic-design/organisms/SessionControls/index.vue'
+import SessionTimer from '@/components/atomic-design/organisms/Timer/SessionTimer/index.vue'
+import CountdownTimer from '@/components/atomic-design/organisms/Timer/CountdownTimer/index.vue'
 
 // relative components
 import Participants from './components/Participants/index.vue'
@@ -65,6 +71,7 @@ function fetch() {
       'videoRoom',
       'todaysSession',
       'latestSession',
+      'countdownTimer',
     ],
   })
     .then(() => {

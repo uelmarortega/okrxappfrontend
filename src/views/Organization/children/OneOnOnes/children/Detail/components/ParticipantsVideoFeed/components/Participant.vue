@@ -1,5 +1,5 @@
 <template>
-  <div class="relative">
+  <div class="relative" v-if="user">
     <div :class="{ 'is-video-enabled absolute w-full h-full overflow-hidden z-10': isVideoEnabled }" @click="expandView">
       <div class="role absolute top-[5px] left-[5px] text-sm bg-black/50 text-white px-1 rounded"> {{ role }} </div>
       <div class="name absolute bottom-[5px] left-[5px] text-sm bg-black/50 text-white px-1 rounded hidden">
@@ -83,8 +83,8 @@ const expandedView = ref<typeof ExpandedView>()
 const soundMeterComposable = useSoundMeter()
 
 // computed
-const user = computed<User>(() => userStore().entries.find((entry: any) => entry.user_id === props.oneOnOneUser.user_id))
-const currentVideoRoom = computed<VideoRoom>(() => videoRoomStore().entries.find((i: any) => i.video_room_id == videoRoomStore().currentVideoRoomId))
+const user = computed(() => userStore().entries.find((entry: any) => entry.user_id === props.oneOnOneUser.user_id))
+const currentVideoRoom = computed(() => videoRoomStore().entries.find((i: any) => i.video_room_id == videoRoomStore().currentVideoRoomId))
 const webrtc = computed(() => videoRoomStore().webrtc)
 const isSelf = computed(() => props.oneOnOneUser.user_id == webrtc.value?.userId)
 const isVideoEnabled = computed(() => (isSelf.value ? videoRoomStore().mediaDeviceManager?.isCameraEnabled : videoRemoteFeed.value != null) && webrtc.value != null)

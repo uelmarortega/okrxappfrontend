@@ -28,7 +28,7 @@ const emits = defineEmits(['started'])
 const videoRoom = computed(() => videoRoomStore().entries.find((i: any) => i.video_roomable_id == props.sessionableId && i.video_roomable_type == props.sessionableType))
 
 // state
-const forms = ref<Form>(new Form({
+const form = ref<Form>(new Form({
   sessionable_id: null,
   sessionable_type: null,
   status: 'in-progress',
@@ -36,9 +36,10 @@ const forms = ref<Form>(new Form({
 
 // functions
 function submit() {
-  forms.value.sessionable_id = props.sessionableId
-  forms.value.sessionable_type = props.sessionableType
-  forms.value.status = 'in-progress'
+  form.value.sessionable_id = props.sessionableId
+  form.value.sessionable_type = props.sessionableType
+  form.value.status = 'in-progress'
+  form.value.meta = sessionStore().meta
 
   Swal.fire({
     title: 'Are you sure?',
@@ -53,7 +54,7 @@ function submit() {
     preConfirm: () => {
       return Promise.all([
         createVideoRoom(),
-        sessionStore().post(forms.value)
+        sessionStore().post(form.value)
       ])
     },
   }).then((result) => {
