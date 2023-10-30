@@ -90,6 +90,9 @@
       </div>
     </div>
   </div>
+  <div class="absolute-center" v-else>
+    <LoadingIndicator />
+  </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
@@ -108,6 +111,7 @@ import { userStore } from "@/stores/user";
 import BreadCrumb from '@/components/atomic-design/atoms/BreadCrumb.vue'
 import SessionControls from '@/components/atomic-design/organisms/SessionControls/index.vue'
 import SessionTimer from '@/components/atomic-design/organisms/Timer/SessionTimer/index.vue'
+import LoadingIndicator from "@/components/atomic-design/molecules/LoadingIndicator.vue"
 
 // relative components
 import Macros from './components/Macros/index.vue'

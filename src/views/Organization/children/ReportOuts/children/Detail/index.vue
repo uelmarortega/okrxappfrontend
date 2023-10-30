@@ -26,6 +26,9 @@
       </div>
     </div>
   </div>
+  <div class="absolute-center" v-else>
+    <LoadingIndicator />
+  </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
@@ -42,6 +45,7 @@ import { reportOutCollaboratorStore } from "@/stores/report_out/report_out_colla
 import SessionControls from '@/components/atomic-design/organisms/SessionControls/index.vue'
 import SessionTimer from '@/components/atomic-design/organisms/Timer/SessionTimer/index.vue'
 import CountdownTimer from '@/components/atomic-design/organisms/Timer/CountdownTimer/index.vue'
+import LoadingIndicator from "@/components/atomic-design/molecules/LoadingIndicator.vue"
 
 // relative components
 import Reporters from './components/Reporters/index.vue'
