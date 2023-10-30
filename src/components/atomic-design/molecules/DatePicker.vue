@@ -57,6 +57,10 @@ const props = defineProps({
   maxDate: {
     type: Date
   },
+  format: {
+    type: String,
+    default: 'iiii, MMMM d, yyyy',
+  },
   expanded: {
     type: Boolean,
     default: true
@@ -65,16 +69,18 @@ const props = defineProps({
 
 const emit = defineEmits(['update:modelValue'])
 
-const date = ref(props.modelValue ? new Date(props.modelValue) : new Date())
+const date = ref(props.modelValue ? new Date(props.modelValue) : null)
 const datepicker = ref(null)
 const isOpen = ref(false)
 const dateFormatString = computed(() => {
-  return format(date.value, 'iiii, MMMM d, yyyy')
+  return date.value ? format(date.value, props.format) : 'No Date Selected'
 })
 
 onClickOutside(datepicker, () => (isOpen.value = false))
 
 function handleDayClick() {
+  if(date.value === 'No Date Selected') return
+  
   emit('update:modelValue', format(date.value, 'yyyy-MM-dd'))
   isOpen.value = false
 }
