@@ -11,7 +11,7 @@
         </label>
         <FormInput id="custom_room_name" :form="form" field="name" />
         <div>
-          <CheckBox :checked="true">
+          <CheckBox v-model="enableAutogenerate">
             Auto-generate room name format after selecting the participants
           </CheckBox>
         </div>
@@ -77,7 +77,7 @@
             <UserSearchSelect
               id="member"
               @selected-item="addMember"
-              @clearItem="form.member_user_id = null"
+              @clearItem="removeMember"
               :selected-user-ids="excludedUsers"
               :label="'Team Member'"
               useSlot
@@ -166,7 +166,7 @@ import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 import ClientSearchSelect from '@/components/atomic-design/molecules/ClientSearchSelect.vue'
 import FormTextarea from '@/components/atomic-design/molecules/FormTextarea.vue'
 
-import { nextTick, ref } from 'vue'
+import { nextTick, ref, watchEffect } from 'vue'
 import type { User } from '@/types/User/User'
 
 const props = defineProps({
@@ -180,6 +180,8 @@ const showAddObserver: any = ref(false)
 const observers = ref<User[]>([])
 const selectObserver: any = ref(null)
 const excludedUsers = ref<Array<Number>>([])
+const enableAutogenerate = ref(true)
+const memberFirstName = ref('')
 
 function addLeader(user: User) {
   props.form.leader_user_id = user.user_id
@@ -189,6 +191,12 @@ function addLeader(user: User) {
 function addMember(user: User) {
   props.form.member_user_id = user.user_id
   excludedUsers.value.push(user.user_id)
+  memberFirstName.value = user.profile?.first_name!
+}
+
+function removeMember() {
+  props.form.member_user_id = null
+  memberFirstName.value = ''
 }
 
 async function addObserver(user: User) {
@@ -209,8 +217,14 @@ function removeObserver(user_id: Number) {
     (observer_id: Number) => observer_id != user_id
   )
 
-  excludedUsers.value = excludedUsers.value.filter(
-    (excluded_id: Number) => excluded_id != user_id
-  )
+  excludedUsers.value = excludedUsers.value.filter((excluded_id: Number) => excluded_id != user_id)
 }
+
+watchEffect(() => {
+  if (enableAutogenerate.value && memberFirstName.value) {
+    props.form.name = `1 on 1 session with ${memberFirstName.value}`
+  } else {
+    props.form.name = null
+  }
+})
 </script>
