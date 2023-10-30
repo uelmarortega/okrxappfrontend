@@ -40,7 +40,9 @@
       </div>
     </div>
   </div>
-  <div v-else></div>
+  <div class="absolute-center" v-else>
+    <LoadingIndicator />
+  </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
@@ -56,6 +58,7 @@ import { authStore } from "@/stores/auth";
 // common components
 import SessionControls from '@/components/atomic-design/organisms/SessionControls/index.vue'
 import SessionTimer from '@/components/atomic-design/organisms/Timer/SessionTimer/index.vue'
+import LoadingIndicator from "@/components/atomic-design/molecules/LoadingIndicator.vue";
 
 // relative components
 import Macros from './components/Macros/index.vue'
