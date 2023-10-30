@@ -26,7 +26,7 @@ export default function useSession(crud: any) {
       )
       .sort(
         (a: Session, b: Session) =>
-          parseISO(b.session_date).getTime() - parseISO(a.session_date).getTime()
+        b.session_id - a.session_id
       )
   )
 

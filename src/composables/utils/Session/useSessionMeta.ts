@@ -11,7 +11,7 @@ export default function useSession(crud: any, session: Ref<Session|null>) {
   const localMeta = ref<any>()
 
   // computed
-  const meta = computed(() => {
+  const meta = computed<{ current_user_id: number, current_page: string }>(() => {
     if (!sessionAttendanceStore().authSessionAttendance?.meta?.is_in_control_view && session.value?.status === SessionStatus.InProgress) {
       return session.value?.meta
     } else {

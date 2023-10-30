@@ -5,6 +5,7 @@ import useCrud from '@/composables/pinia/useCrud'
 import { defineStore } from 'pinia'
 import { authStore } from '../auth'
 import { sessionAttendanceStore } from './session_attendance'
+import { timerStore } from '../timer'
 
 export const sessionStore = defineStore('session', () => {
   const crud = useCrud({
@@ -12,7 +13,12 @@ export const sessionStore = defineStore('session', () => {
       identifier: 'session_id',
       path: 'sessions'
     },
-    allowComplexProps: ['meta']
+    allowComplexProps: ['meta'],
+    seedRelatedModels: (session) => {
+      if (session.stopwatch) {
+        timerStore().insert(session.stopwatch)
+      }
+    }
   })
 
   /**
@@ -35,6 +41,7 @@ export const sessionStore = defineStore('session', () => {
             crud.remove(e.model)
           })
         sessionAttendanceStore().listen(channel.private_channel)
+        timerStore().listenToSessionAttendanceTimer(channel.private_channel)
       }
     })
   }

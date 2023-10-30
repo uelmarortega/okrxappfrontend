@@ -18,8 +18,9 @@
                     <div class="text-lg font-semibold">
                       {{ user.profile?.full_name }}
                     </div>
-                    <div class="ml-auto">
-                      <SessionControls v-if="role" :role="role" :sessionableId="winWinReport.win_win_report_id" sessionableType="win_win_report" />
+                    <div class="ml-auto flex">
+                      <SessionTimer class="mr-3" />
+                      <SessionControls v-if="role" :role="role" :sessionableId="winWinReport.win_win_report_id" sessionableType="win_win_report" isNotRecurring />
                     </div>
                   </div>
                   <div class="flex border-b">
@@ -106,6 +107,7 @@ import { userStore } from "@/stores/user";
 // common components
 import BreadCrumb from '@/components/atomic-design/atoms/BreadCrumb.vue'
 import SessionControls from '@/components/atomic-design/organisms/SessionControls/index.vue'
+import SessionTimer from '@/components/atomic-design/organisms/SessionTimer/index.vue'
 
 // relative components
 import Macros from './components/Macros/index.vue'

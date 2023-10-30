@@ -1,20 +1,22 @@
 <template>
   <div v-if="isLoaded && oneOnOne" class="h-full flex flex-col">
     <div class="border-b bg-white flex items-center">
-      <div class="flex-1 flex">
+      <div class="flex-1 flex items-center">
         <div class="text-lg p-3">
           {{ oneOnOne.name }}
         </div>
-        <div class="ml-auto text-lg p-3 pr-[40px]">
-          timer here
+        <div class="ml-auto pr-[40px]">
+          <SessionTimer />
         </div>
       </div>
       <div class="flex-1 flex items-center">
         <div class="mx-auto">
-          <DateNavigation :oneOnOne="oneOnOne"/>
+          <DateNavigation :oneOnOne="oneOnOne" />
         </div>
         <div class="text-lg px-3">
-          <SessionControls :disableFloatingVideoFeedForUserIds="disableFloatingVideoFeedForUserIds" v-if="authOneOnOneUser" :role="authOneOnOneUser.role" :sessionableId="oneOnOne.one_on_one_id" sessionableType="one_on_one" />
+          <SessionControls :disableFloatingVideoFeedForUserIds="disableFloatingVideoFeedForUserIds"
+            v-if="authOneOnOneUser" :role="authOneOnOneUser.role" :sessionableId="oneOnOne.one_on_one_id"
+            sessionableType="one_on_one" />
         </div>
       </div>
     </div>
@@ -38,6 +40,7 @@
       </div>
     </div>
   </div>
+  <div v-else></div>
 </template>
 <script setup lang="ts">
 // npm dependencies
@@ -52,6 +55,7 @@ import { authStore } from "@/stores/auth";
 
 // common components
 import SessionControls from '@/components/atomic-design/organisms/SessionControls/index.vue'
+import SessionTimer from '@/components/atomic-design/organisms/SessionTimer/index.vue'
 
 // relative components
 import Macros from './components/Macros/index.vue'

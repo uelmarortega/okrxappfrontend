@@ -6,7 +6,8 @@
           {{ reportOut.name }}
         </div>
       </div>
-      <div class="ml-auto">
+      <div class="ml-auto flex">
+        <SessionTimer class="mr-3" />
         <SessionControls v-if="role" :role="role" :sessionableId="reportOut.report_out_id" sessionableType="report_out" isNotRecurring />
       </div>
     </div>
@@ -36,6 +37,7 @@ import { reportOutCollaboratorStore } from "@/stores/report_out/report_out_colla
 
 // common components
 import SessionControls from '@/components/atomic-design/organisms/SessionControls/index.vue'
+import SessionTimer from '@/components/atomic-design/organisms/SessionTimer/index.vue'
 
 // relative components
 import Reporters from './components/Reporters/index.vue'

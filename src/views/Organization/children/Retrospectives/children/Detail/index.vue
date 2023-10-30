@@ -6,7 +6,11 @@
           {{ retrospective.name }}
         </div>
       </div>
-      <div class="ml-auto">
+      <div class="mx-auto">
+        <CountdownTimer :timerableId="retrospective.retrospective_id" timerableType="retrospective" />
+      </div>
+      <div class="flex">
+        <SessionTimer class="mr-3" />
         <SessionControls v-if="authRetrospectiveUser" :role="authRetrospectiveUser.role" :sessionableId="retrospective.retrospective_id" sessionableType="retrospective" />
       </div>
     </div>
@@ -44,10 +48,12 @@ import { retrospectiveUserStore } from "@/stores/retrospective/retrospective_use
 
 // common components
 import SessionControls from '@/components/atomic-design/organisms/SessionControls/index.vue'
+import SessionTimer from '@/components/atomic-design/organisms/SessionTimer/index.vue'
 
 // relative components
 import Participants from './components/Participants/index.vue'
 import Navigation from './components/Navigation/index.vue'
+import CountdownTimer from './components/CountdownTimer/index.vue'
 
 // states
 const isLoaded = ref(false)

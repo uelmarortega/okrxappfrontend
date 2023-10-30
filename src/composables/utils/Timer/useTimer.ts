@@ -1,0 +1,76 @@
+// types
+import TimerStatus from '@/enum/modules/timer/TimerStatus'
+import TimerType from '@/enum/modules/timer/TimerType'
+import { timerStore } from '@/stores/timer'
+import type { Timer } from '@/types/Timer/Timer'
+
+export default function useTimer() {
+  // functions
+  function getTotalTimeRun(timer: Timer) {
+    let milliseconds = timer.time_run_in_milliseconds || 0
+
+    if (timer.status == TimerStatus.InProgress) {
+      var diff = (timerStore().dateTime.getTime() - timer.start_timestamp)
+      milliseconds += diff > 0 ? diff : 0
+    }
+
+    return milliseconds
+  }
+  
+  function getTimeLeft(timer: Timer) {
+    let _milliseconds = getTotalTimeRun(timer)
+
+    if (timer.type == TimerType.Countdown) {
+      _milliseconds = timer.allocated_time - _milliseconds
+    }
+
+    return _milliseconds
+  }
+
+  function getTimeRunString(timer: Timer, time_run: number | null = null) {
+    // make sure value is always positive
+    let _milliseconds = Math.abs(time_run || 0)
+
+    if (time_run === null) {
+      // if milliseconds is not provided, get the total time run
+      _milliseconds = getTotalTimeRun(timer)
+    }
+
+    const hours = Math.floor(_milliseconds / 3600000)
+    const minutes = Math.floor((_milliseconds - hours * 3600000) / 60000)
+    const seconds = Math.floor((_milliseconds - hours * 3600000 - minutes * 60000) / 1000)
+
+    return `${(time_run || 0) < 0 ? '-' : ''}${placeZeros(hours)}:${placeZeros(minutes)}:${placeZeros(seconds)}`
+  }
+
+  function getTimerClasses(timer: Timer, time_left: number | null = null) {
+    let _milliseconds = time_left || 0
+    
+    const progress = _milliseconds / timer.allocated_time * 100
+
+    if (_milliseconds < 0) {
+      return {
+        color: 'text-danger'
+      }
+    } else if (progress <= 20) {
+      return {
+        color: 'text-warning'
+      }
+    } else {
+      return {
+        color: 'text-success'
+      }
+    }
+  }
+
+  function placeZeros(num: number) {
+    return ('00' + num).slice(-2)
+  }
+
+  return {
+    getTotalTimeRun,
+    getTimeRunString,
+    getTimerClasses,
+    getTimeLeft,
+  }
+}

@@ -16,14 +16,14 @@
     <Draggable v-show="expanded" class="relative min-h-[50px]" :list="memberHuddleUsers" @sorted="handleSorted"
       group="huddle_users" identifier-field="huddle_user_id">
       <template v-slot:body="{ item }">
-        <HuddleUser :huddle-user="item" />
+        <HuddleUser :huddle-user="item"  :huddle="huddle" />
       </template>
     </Draggable>
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, ref, type PropType } from 'vue';
 
 // store
 import { authStore } from '@/stores/auth';
@@ -35,12 +35,17 @@ import Draggable from '@/components/atomic-design/molecules/Draggable.vue';
 import ControlViewLabel from '@/components/atomic-design/organisms/SessionControls/components/ControlViewLabel.vue';
 
 // relative components
-import HuddleUser from './HuddleUser.vue';
+import HuddleUser from './HuddleUser/index.vue';
 import SessionStatus from '@/enum/modules/session/SessionStatus';
+import type { Huddle } from '@/types/Huddle/Huddle';
 
 const props = defineProps({
   huddleUsers: {
     type: Array<any>,
+    required: true
+  },
+  huddle: {
+    type: Object as PropType<Huddle>,
     required: true
   }
 })

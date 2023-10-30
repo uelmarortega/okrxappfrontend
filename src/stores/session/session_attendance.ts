@@ -5,6 +5,7 @@ import useCrud from '@/composables/pinia/useCrud'
 import type { SessionAttendance } from '@/types/Session/SessionAttendance'
 import { defineStore } from 'pinia'
 import type { Channel } from 'laravel-echo'
+import { timerStore } from '../timer'
 
 export const sessionAttendanceStore = defineStore('session_attendance', () => {
   const crud = useCrud({
@@ -13,6 +14,11 @@ export const sessionAttendanceStore = defineStore('session_attendance', () => {
       path: 'session_attendances'
     },
     allowComplexProps: ['meta'],
+    seedRelatedModels: (entry: any) => {
+      if (entry.timers) {
+        timerStore().merge(entry.timers)
+      }
+    }
   })
 
   /**

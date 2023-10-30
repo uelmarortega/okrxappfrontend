@@ -24,8 +24,8 @@ const fetch = () => {
     eager_loads: [
       'huddleUsers.user.profile',
       'videoRoom',
-      'todaysSession',
-      'latestSession',
+      'todaysSession.stopwatch',
+      'latestSession.stopwatch',
     ],
   })
   .then(() => {

@@ -1,7 +1,7 @@
 <template>
   <div class="relative">
     <div @click="open = !open" class="relative z-50">
-      <slot name="trigger" v-bind="{ show }" />
+      <slot name="trigger" v-bind="{ show, close }" />
     </div>
 
     <!-- Full Screen Dropdown Overlay -->
@@ -13,7 +13,7 @@
       <div v-show="open" class="absolute z-50 mt-2 rounded-md shadow-lg"
         :class="[widthClass, alignmentClasses, forceWidth]" style="display: none" @click="open = dontCloseOnContentClick">
         <div class="rounded-md ring-1 ring-black ring-opacity-5" :class="contentClasses">
-          <slot name="content" />
+          <slot name="content" v-bind="{ close }" />
         </div>
       </div>
     </Transition>

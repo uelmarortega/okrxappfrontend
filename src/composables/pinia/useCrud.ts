@@ -167,7 +167,7 @@ export default function useCrud(options: {
   }
 
   const post = (
-    form: { post: (arg0: string, arg1: { signal: any }) => Promise<{ data: { data: any } }> },
+    form: Form,
     abort_controller: AbortController = null
   ) => {
     return new Promise((resolve, reject) => {
@@ -243,7 +243,7 @@ export default function useCrud(options: {
     return new Promise((resolve, reject) => {
       try {
         let channel = subscription_channels.value.find(
-          (i: { id: any }) => !isNaN(parseInt(id) ? i.id == id : i.name == id)
+          (i: { id: any }) => !isNaN(parseInt(id)) ? i.id == id : i.name == id
         )
         if (!channel) {
           const _channel_name = !isNaN(parseInt(id)) ? `${options.resource.path}.${id}` : id
