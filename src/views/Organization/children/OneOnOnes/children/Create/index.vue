@@ -105,19 +105,21 @@ const form: any = ref(
       }
     ],
 
-    enable_agenda: true,
-    enable_checkin: true,
-    enable_scoreboards: true,
-    enable_top_priorities: true,
-    enable_clear_a_path: true,
-    enable_coaching: true,
-    enable_room_history: true,
-    enable_frameworks: true,
-    enable_kpi: false,
-    enable_power_moves: false,
-    enable_message_broadcast: true,
-    enable_calendar: false,
-    enable_notes: true
+    macros: {
+      agenda: true,
+      checkin: true,
+      scoreboards: true,
+      top_priorities: true,
+      clear_a_path: true,
+      coaching: true,
+      room_history: true,
+      frameworks: true,
+      kpi: false,
+      power_moves: false,
+      message_broadcast: true,
+      calendar: false,
+      notes: true
+    }
   })
 )
 function redirect(data: any) {

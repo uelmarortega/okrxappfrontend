@@ -57,70 +57,70 @@ const props = defineProps({
   }
 })
 
-const macrosCheck = toRefs(props.form)
+const macrosCheck = toRefs(props.form.macros)
 
 const macros = ref([
   {
     icon: markRaw(TeamMemberCheckInIcon),
     title: 'Team Member Check-in',
     description: "Get to know your team member's mood for the day",
-    checked: macrosCheck.enable_checkin,
+    checked: macrosCheck.checkin,
     disabled: false
   },
   {
     icon: markRaw(AgendaIcon),
     title: 'Agenda',
     description: 'List of important matters you need to discuss',
-    checked: macrosCheck.enable_agenda,
+    checked: macrosCheck.agenda,
     disabled: false
   },
   {
     icon: markRaw(OkrxIcon),
     title: 'Scoreboards',
     description: 'Goals and scoreboards to measure team members progress',
-    checked: macrosCheck.enable_scoreboards,
+    checked: macrosCheck.scoreboards,
     disabled: false
   },
   {
     icon: markRaw(ClearAPathIcon),
     title: 'Clear-a-Path',
     description: 'Tasks that needs to be performed to solve someone else roadblock',
-    checked: macrosCheck.enable_clear_a_path,
+    checked: macrosCheck.clear_a_path,
     disabled: false
   },
   {
     icon: markRaw(FrameworksIcon),
     title: 'Frameworks',
     description: 'Available helpful frameworks visible during your session as training guide',
-    checked: macrosCheck.enable_frameworks,
+    checked: macrosCheck.frameworks,
     disabled: false
   },
   {
     icon: markRaw(TopPrioritytIcon),
     title: 'Top Priority',
     description: 'Big, medium and small things that team members must perform for the day',
-    checked: macrosCheck.enable_top_priorities,
+    checked: macrosCheck.top_priorities,
     disabled: false
   },
   {
     icon: markRaw(CoachingHistoryIcon),
     title: 'Coaching History',
     description: 'Helping your team member to unlock their personal potential',
-    checked: macrosCheck.enable_coaching,
+    checked: macrosCheck.coaching,
     disabled: false
   },
   {
     icon: markRaw(CalendarIcon),
     title: 'Room History',
     description: 'Review and refer to your previous sessions',
-    checked: macrosCheck.enable_calendar,
+    checked: macrosCheck.calendar,
     disabled: true
   },
   {
     icon: markRaw(KeepNotestIcon),
     title: 'Keep Notes',
     description: 'Allow participants to take down notes during the meeting',
-    checked: macrosCheck.enable_notes,
+    checked: macrosCheck.notes,
     disabled: true
   }
 ])
