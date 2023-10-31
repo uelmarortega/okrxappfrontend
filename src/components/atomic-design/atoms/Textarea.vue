@@ -1,7 +1,7 @@
 <template>
   <textarea
     :value="modelValue"
-    class="block p-2.5 text-base w-full h-full text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-300 focus:border-blue-500 resize-none"
+    class="block p-2.5 text-base w-full h-full text-gray-900 bg-white rounded-lg border border-gray-300 focus:ring-blue-300 focus:border-blue-500 resize-none"
     :placeholder="placeholder"
     @input="handleInput($event.target.value)"
   ></textarea>

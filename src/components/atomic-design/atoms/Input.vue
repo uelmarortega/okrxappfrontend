@@ -5,7 +5,7 @@
     @input="handleInput($event.target.value)"
     @change="handleInput($event.target.value, true)"
     :class="inputClass"
-    class="block w-full h-[33.2px] sm:text-[13px] text-gray-900 border border-gray-300 rounded-md no-focus no-focus-visible focus:ring-2 focus:ring-blue-300"
+    class="block w-full h-[33.2px] sm:text-[13px] text-gray-900 border border-gray-300 rounded-md no-focus-visible focus:ring-2 focus:ring-blue-300"
     :type="type"
   />
 </template>
@@ -51,9 +51,6 @@ defineExpose({
 </script>
 
 <style type="scss" scoped>
-.no-focus:focus {
-  border: none;
-}
 .no-focus-visible:focus-visible {
   outline: none !important;
 }
