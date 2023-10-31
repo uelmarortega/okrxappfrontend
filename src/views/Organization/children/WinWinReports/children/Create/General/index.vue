@@ -60,7 +60,7 @@
           <UserSearchSelect
             id="reviewer"
             @selected-item="handleSelectReviewer"
-            @clearItem="form.facilitator_id = null"
+            @clearItem="handleRemoveReviewer"
             :selected-user-ids="selectedUserIds"
             label="Reviewer/Facilitator"
             useSlot
@@ -222,16 +222,44 @@ function handleSelectEmployee(user: User) {
   props.form.user_id = user.user_id
   employeeFullName.value = user.profile?.full_name!
   selectedUserIds.value.push(user.user_id)
+
+  props.form.win_win_feedback_forms.push({
+    assignee: user.user_id,
+    is_auto_assign_facilitator: false,
+    is_auto_assign_member: true,
+    is_enabled: true,
+    user: user
+  })
 }
 
 function handleRemoveEmployee() {
   props.form.user_id = null
   employeeFullName.value = ''
+
+  props.form.win_win_feedback_forms = props.form.win_win_feedback_forms.filter(
+    (ff: { is_auto_assign_member: boolean }) => ff.is_auto_assign_member !== true
+  )
 }
 
 function handleSelectReviewer(user: User) {
   props.form.facilitator_id = user.user_id
   selectedUserIds.value.push(user.user_id)
+
+  props.form.win_win_feedback_forms.push({
+    assignee: user.user_id,
+    is_auto_assign_facilitator: true,
+    is_auto_assign_member: false,
+    is_enabled: true,
+    user: user
+  })
+}
+
+function handleRemoveReviewer(user: any) {
+  props.form.facilitator_id = null
+
+  props.form.win_win_feedback_forms = props.form.win_win_feedback_forms.filter(
+    (ff: { assignee: number }) => ff.assignee !== user.user_id
+  )
 }
 
 async function handleSelectedObserver(users: User[]) {

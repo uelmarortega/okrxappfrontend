@@ -8,9 +8,23 @@
     <div class="space-y-4">
       <div class="py-2 flex items-center justify-between border border-gray-300 rounded-md">
         <div
-          class="text-gray-700 px-4 py-2 w-full text-[.875rem] leading-normal border-r border-gray-300"
+          class="text-gray-700 px-3 py-1 w-full text-[.875rem] leading-normal border-r border-gray-300"
         >
-          Self Evaluation
+          <div class="flex items-center justify-between">
+            Self Evaluation
+            <div id="self_evaluation_member" v-if="selfEvaluationUser">
+              <UserAvatar :size="32" :user="selfEvaluationUser" />
+            </div>
+            <Tooltip
+              ref="tooltip"
+              triggerElId="self_evaluation_member"
+              placement="bottom"
+              size="sm"
+              class="w-fit whitespace-nowrap !px-1"
+            >
+              <span class="capitalize"> {{ selfEvaluationUser?.profile?.full_name }} </span>
+            </Tooltip>
+          </div>
         </div>
         <div class="px-4"><Fa :icon="['fal', 'eye']" size="lg" /></div>
       </div>
@@ -23,9 +37,9 @@
             <div>Team Feedback</div>
             <div>
               <UserList
-                :user-list="selectedTeamMembers"
+                :user-list="teamFeedbackUsers"
                 @remove="handleRemoveTeamMembers"
-                @add-user="addTeamMember"
+                @add-user="selectTeamFeedbackUsers?.show()"
               />
             </div>
           </div>
@@ -132,7 +146,11 @@
           </div>
         </div>
       </div>
-      <MultipleSelectorModal ref="multipleUserSelectorModal" @submit="handleAddTeamMember" />
+      <SelectParticipants
+        ref="selectTeamFeedbackUsers"
+        @exclude-user-ids="form.win_win_feedback_forms.map((ff: any) => ff.assignee)"
+        @submit="handleAddTeamMembers"
+      />
     </div>
   </div>
 </template>
@@ -145,10 +163,11 @@ import RadioGroup from '@/components/atomic-design/molecules/RadioGroup.vue'
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 import UserSearchSelect from '@/components/atomic-design/molecules/UserSearchSelect/index.vue'
 import UserList from '../General/components/UserList.vue'
-import MultipleSelectorModal from '@/components/atomic-design/molecules/User/MultipleSelectorModal/index.vue' 
+import SelectParticipants from './components/SelectParticipants.vue'
+import Tooltip from '@/components/atomic-design/atoms/Tooltip.vue'
 
 //vue
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 
 //types
 import type { User } from '@/types/User/User'
@@ -160,24 +179,51 @@ const props = defineProps({
   }
 })
 
-const selectedTeamMembers = ref<{ user: User }[]>([])
-const multipleUserSelectorModal = ref<typeof MultipleSelectorModal>()
+const selectTeamFeedbackUsers = ref<typeof SelectParticipants | null>(null)
 const clientPocOptions = [
   { text: 'HBA User', value: true },
   { text: 'Guest User', value: false }
 ]
 
-function handleAddTeamMember(user: User[]) {
-  props.form
-}
+const selfEvaluationUser = computed(() => {
+  let member = props.form.win_win_feedback_forms.find(
+    (ff: { is_auto_assign_member: boolean }) => ff.is_auto_assign_member === true
+  )
+
+  if (props.form.win_win_feedback_forms.length && member != null) {
+    return member.user
+  } else {
+    return null
+  }
+})
+
+const teamFeedbackUsers = computed(() => {
+  let feedback_users = props.form.win_win_feedback_forms.filter(
+    (ff: { is_auto_assign_member: boolean }) => ff.is_auto_assign_member === false
+  )
+
+  if (feedback_users) {
+    return feedback_users
+  } else {
+    return null
+  }
+})
 
 function handleRemoveTeamMembers(user: User) {
-
+  props.form.win_win_feedback_forms = props.form.win_win_feedback_forms.filter(
+    (ff: { user: any }) => ff.user.user_id !== user.user_id
+  )
 }
 
-function addTeamMember() {
-  if (multipleUserSelectorModal.value) {
-    multipleUserSelectorModal.value.show()
-  }
+function handleAddTeamMembers(users: User[]) {
+  users.map((user) => {
+    props.form.win_win_feedback_forms.push({
+      assignee: user.user_id,
+      is_auto_assign_facilitator: true,
+      is_auto_assign_member: false,
+      is_enabled: true,
+      user: user
+    })
+  })
 }
 </script>
