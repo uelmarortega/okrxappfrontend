@@ -14,16 +14,17 @@
             Self Evaluation
             <div id="self_evaluation_member" v-if="selfEvaluationUser">
               <UserAvatar :size="32" :user="selfEvaluationUser" />
+
+              <Tooltip
+                ref="tooltip"
+                triggerElId="self_evaluation_member"
+                placement="bottom"
+                size="sm"
+                class="w-fit whitespace-nowrap !px-1"
+              >
+                <span class="capitalize"> {{ selfEvaluationUser?.profile?.full_name }} </span>
+              </Tooltip>
             </div>
-            <Tooltip
-              ref="tooltip"
-              triggerElId="self_evaluation_member"
-              placement="bottom"
-              size="sm"
-              class="w-fit whitespace-nowrap !px-1"
-            >
-              <span class="capitalize"> {{ selfEvaluationUser?.profile?.full_name }} </span>
-            </Tooltip>
           </div>
         </div>
         <div class="px-4"><Fa :icon="['fal', 'eye']" size="lg" /></div>
@@ -190,11 +191,7 @@ const selfEvaluationUser = computed(() => {
     (ff: { is_auto_assign_member: boolean }) => ff.is_auto_assign_member === true
   )
 
-  if (props.form.win_win_feedback_forms.length && member != null) {
-    return member.user
-  } else {
-    return null
-  }
+  return member ? member.user : null
 })
 
 const teamFeedbackUsers = computed(() => {
@@ -202,11 +199,7 @@ const teamFeedbackUsers = computed(() => {
     (ff: { is_auto_assign_member: boolean }) => ff.is_auto_assign_member === false
   )
 
-  if (feedback_users) {
-    return feedback_users
-  } else {
-    return null
-  }
+  return feedback_users ?? null
 })
 
 function handleRemoveTeamMembers(user: User) {
