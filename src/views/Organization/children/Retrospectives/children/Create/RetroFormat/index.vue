@@ -1,11 +1,16 @@
 <template>
-  <div>
+  <Create :form="form" v-if="form.is_using_custom_format" />
+
+  <div v-else>
     <h6 class="font-normal text-gray-900 leading-normal">Retro Format</h6>
     <h6 class="font-normal text-gray-600 leading-normal mb-4">
       Enjoy our ready-to-use retrospective formats.
     </h6>
     <div class="space-y-4">
-      <div class="flex items-center rounded-md border border-gray-300 cursor-pointer">
+      <div
+        class="flex items-center rounded-md border border-gray-300 cursor-pointer"
+        @click="form.is_using_custom_format = true"
+      >
         <div>
           <component :is="CustomFormatIcon" class="w-[152px] h-[128px] rounded-l-md"></component>
         </div>
@@ -18,7 +23,7 @@
       </div>
       <div
         :class="[isRetroFormatSelected(retroFormat.name) ? 'border-primary shadow-md' : '']"
-        class="flex rounded-md border border-gray-300 cursor-pointer"
+        class="flex rounded-md border border-gray-300 cursor-pointer transition duration-150"
         v-for="(retroFormat, index) in retroFormats"
         :key="index"
         @click="selectRetroFormat(retroFormat.name)"
@@ -30,13 +35,13 @@
           <div class="flex flex-col justify-center grow">
             <div>
               <h6 class="font-semibold text-md text-gray-700 leading-normal">
-              {{ retroFormat.name }}
-            </h6>
+                {{ retroFormat.name }}
+              </h6>
             </div>
             <div class="break-words w-[38rem]">
               <h6 class="text-gray-700 leading-normal mb-4">
-              {{ retroFormat.description }}
-            </h6>
+                {{ retroFormat.description }}
+              </h6>
             </div>
           </div>
           <div>
@@ -55,15 +60,11 @@
 </template>
 
 <script setup lang="ts">
+import Create from './components/Create/index.vue'
 import CustomFormatIcon from '@/components/atomic-design/atoms/icons/retrospective/CustomFormat.vue'
-import GoTeamRetroIcon from '@/components/atomic-design/atoms/icons/retrospective/Formats/GoTeamRetro/GoTeamRetroIcon.vue'
-import StartStopContinueIcon from '@/components/atomic-design/atoms/icons/retrospective/Formats/StartStopContinue/StartStopContinueIcon.vue'
-// import WhatWentWellIcon from '@/components/atomic-design/atoms/icons/retrospective/Formats/WhatWentWell/WhatWentWellIcon.vue'
-// import FourLIcon from '@/components/atomic-design/atoms/icons/retrospective/4L/FourLIcon.vue'
-// import GladSadMadIcon from '@/components/atomic-design/atoms/icons/retrospective/GladSadMad/GladSadMadIcon.vue'
-// import ChildhoodBlockIcon from '@/components/atomic-design/atoms/icons/retrospective/ChildhoodBlock/ChildhoodBlockIcon.vue'
-// import TheVoyageIcon from '@/components/atomic-design/atoms/icons/retrospective/TheVoyage/TheVoyageIcon.vue'
-import { markRaw } from 'vue'
+
+import { retroFormats } from '@/composables/utils/Retrospective/useRetroFormats'
+import { provide } from 'vue'
 
 const props = defineProps({
   form: {
@@ -72,20 +73,6 @@ const props = defineProps({
   }
 })
 
-const retroFormats = [
-  {
-    name: 'GoTeam Retro',
-    description:
-      'Lead the team to high trust conversations and practice the 13 Behaviors of Trust.',
-    icon: markRaw(GoTeamRetroIcon)
-  },
-  {
-    name: 'Start, Stop, Continue',
-    description: 'Help your team members identify what they need to start doing, stop doing and continue to become even more effective.',
-    icon: markRaw(StartStopContinueIcon)
-  }
-]
-
 function selectRetroFormat(name: string) {
   props.form.retrospective_format = name
 }
@@ -93,4 +80,6 @@ function selectRetroFormat(name: string) {
 function isRetroFormatSelected(name: string) {
   return props.form.retrospective_format == name
 }
+
+provide('retroFormats', retroFormats)
 </script>
