@@ -13,7 +13,7 @@
       </div>
       <div class="bg-white p-6 rounded-b-md">
         <div class="flex items-center justify-center pb-4" v-if="selectedImage">
-          <component :is="selectedImage" class="w-[200px] h-[200px]"></component>
+          <img :src="`/src/assets/${selectedImage}`" class="w-[200px] h-[200px]" />
         </div>
         <div class="grid grid-cols-6 gap-4">
           <div
@@ -36,7 +36,7 @@
               />
             </div>
             <div>
-              <component :is="image" class="w-[50px] h-[50px]"></component>
+              <img :src="`/src/assets/${image}`" class="w-[50px] h-[50px]" />
             </div>
           </div>
         </div>
@@ -67,12 +67,12 @@ const retroFormats = inject('retroFormats')
 const emit = defineEmits(['selected'])
 
 const images = computed(() => {
-  let images = retroFormats.filter((i) => i.icon).map((i) => i.icon)
+  let images = retroFormats.value.filter((i) => i.img).map((i) => i.img)
 
-  retroFormats.map((format) => {
+  retroFormats.value.map((format) => {
     format.tabs.map((tab) => {
-      if (tab.icon) {
-        images.push(tab.icon)
+      if (tab.img) {
+        images.push(tab.img)
       }
     })
   })

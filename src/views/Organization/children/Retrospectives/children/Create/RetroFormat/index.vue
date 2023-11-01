@@ -12,7 +12,11 @@
         @click="form.is_using_custom_format = true"
       >
         <div>
-          <component :is="CustomFormatIcon" class="w-[152px] h-[128px] rounded-l-md"></component>
+          <img
+            alt="Select Custom Retro Format icon"
+            src="/src/assets/images/retrospective/custom.svg"
+            class="w-[152px] h-[128px] rounded-l-md"
+          />
         </div>
         <div class="pl-4">
           <h6 class="font-semibold text-md text-gray-700 leading-normal">Custom Format</h6>
@@ -22,6 +26,7 @@
         </div>
       </div>
       <div
+        v-if="retroFormats.length"
         :class="[isRetroFormatSelected(retroFormat.name) ? 'border-primary shadow-md' : '']"
         class="flex rounded-md border border-gray-300 cursor-pointer transition duration-150"
         v-for="(retroFormat, index) in retroFormats"
@@ -29,7 +34,11 @@
         @click="selectRetroFormat(retroFormat.name)"
       >
         <div class="">
-          <component :is="retroFormat.icon" class="w-[128px] h-[128px] rounded-l-md"></component>
+          <img
+            :alt="retroFormat.description"
+            :src="`/src/assets/${retroFormat.img}`"
+            class="w-[128px] h-[128px] rounded-l-md"
+          />
         </div>
         <div class="pl-4 pr-3 py-2 flex grow">
           <div class="flex flex-col justify-center grow">
@@ -60,11 +69,14 @@
 </template>
 
 <script setup lang="ts">
+//components
 import Create from './components/Create/index.vue'
-import CustomFormatIcon from '@/components/atomic-design/atoms/icons/retrospective/CustomFormat.vue'
 
-import { retroFormats } from '@/composables/utils/Retrospective/useRetroFormats'
-import { provide } from 'vue'
+//vue
+import { onMounted, provide, ref } from 'vue'
+
+//utils
+import axios from 'axios'
 
 const props = defineProps({
   form: {
@@ -73,12 +85,29 @@ const props = defineProps({
   }
 })
 
+const retroFormats: any = ref([])
+
+onMounted(() => {
+  fetchRetroFormatTemplates()
+})
+
 function selectRetroFormat(name: string) {
   props.form.retrospective_format = name
 }
 
 function isRetroFormatSelected(name: string) {
   return props.form.retrospective_format == name
+}
+
+async function fetchRetroFormatTemplates() {
+  await axios
+    .get(import.meta.env.VITE_BACKEND_URL + '/api/retrospective_formats/templates')
+    .then((templates) => {
+      retroFormats.value = templates.data
+    })
+    .catch((error) => {
+      console.log('error fetching retro formats', error)
+    })
 }
 
 provide('retroFormats', retroFormats)

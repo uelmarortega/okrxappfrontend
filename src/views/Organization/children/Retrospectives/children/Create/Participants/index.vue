@@ -54,24 +54,31 @@
         </label>
         <div
           class="flex items-center justify-between border border-gray-300 px-4 py-3 rounded-md"
-          v-if="users.length"
-          v-for="user in users"
-          :key="user.user_id"
+          v-if="members.length"
+          v-for="member in members"
+          :key="member.user_id"
         >
           <div class="flex items-center gap-x-2">
             <UserAvatar
               id="retro_user_participant"
               class="text-base font-semibold !text-gray-500"
               :size="35"
-              :user="user"
+              :user="member"
             />
             <div class="flex flex-col">
-              <p class="text-gray-600 font-medium leading-normal">{{ user.profile?.full_name }}</p>
-              <p class="text-sm text-gray-500">{{ user.profile?.role }}</p>
+              <p class="text-gray-600 font-medium leading-normal">
+                {{ member.profile?.full_name }}
+              </p>
+              <p class="text-sm text-gray-500">{{ member.profile?.role }}</p>
             </div>
           </div>
           <div class="cursor-pointer">
-            <Fa :icon="['fal', 'trash-alt']" class="text-red-500" size="lg" />
+            <Fa
+              :icon="['fal', 'trash-alt']"
+              class="text-red-500"
+              size="lg"
+              @click="removeMember(member)"
+            />
           </div>
         </div>
         <div
@@ -106,7 +113,6 @@ import { nextTick, ref } from 'vue'
 //types
 import type { User } from '@/types/User/User'
 import type { Huddle } from '@/types/Huddle/Huddle'
-
 interface selectedHuddle {
   id: number
   name: string
@@ -120,7 +126,7 @@ const props = defineProps({
 })
 
 const showAddMember = ref(false)
-const users = ref<User[]>([])
+const members = ref<User[]>([])
 const membersSelect = ref<typeof SearchSelect | null>(null)
 const huddleSelect = ref<typeof HuddleSearchSelect | null>(null)
 const huddleSelected = ref<selectedHuddle[]>([])
@@ -138,5 +144,18 @@ function removeHuddle(huddle: selectedHuddle) {
   huddleSelected.value = huddleSelected.value.filter((h) => h.id !== huddle.id)
 }
 
-function handleMemberSelected() {}
+function handleMemberSelected(user: User) {
+  props.form.participants.push({ user_id: user.user_id, role: 'contributor' })
+  members.value.push(user)
+
+  membersSelect.value?.clear()
+}
+
+function removeMember(member: User) {
+  props.form.participants = props.form.participants.filter(
+    (participant: { user_id: number }) => participant.user_id !== member.user_id
+  )
+
+  members.value = members.value.filter((f) => f.user_id !== member.user_id)
+}
 </script>

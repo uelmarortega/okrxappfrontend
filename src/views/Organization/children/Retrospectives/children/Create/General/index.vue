@@ -72,7 +72,7 @@
           ref="facilitatorSelect"
           label="Facilitators"
           @selectedItem="handleFacilitatorSelected"
-          :exclude-user-ids="facilitators.map((facilitator) => facilitator.user_id)"
+          :exclude-user-ids="form.participants.map((participant: any) => participant.user_id)"
         />
         <span class="text-gray-400 text-base font-normal">You can add multiple entries</span>
       </div>

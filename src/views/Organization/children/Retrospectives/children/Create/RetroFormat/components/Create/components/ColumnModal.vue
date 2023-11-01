@@ -36,7 +36,7 @@
           <div class="flex flex-col items-center" v-else>
             <label for="image" class="text-center text-gray-600 mb-1">Image</label>
             <div>
-              <component :is="form.image" class="w-full border border-gray-100"></component>
+              <img :src="`/src/assets/${form.image}`" class="w-full border border-gray-100" />
             </div>
             <div class="flex gap-x-6 justify-center mt-2">
               <button
