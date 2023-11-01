@@ -40,6 +40,8 @@ const tooltipId = computed(() => {
     return props.member?.retrospective_user_id
   } else if (props.moduleType == 'huddle') {
     return props.member?.huddle_user_id
+  }else if (props.moduleType == 'user') {
+    return props.member?.user.user_id
   }
   // add other module here for unique tooltipID
 })

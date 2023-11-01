@@ -9,18 +9,29 @@
           name="scheduling-options"
         />
       </div>
-      <div class="space-y-1">
+
+      <div class="space-y-1" v-if="form.is_during_1_on_1">
         <label for="1_1_session" class="text-[.875rem] text-gray-600 font-normal leading-normal">
           Select your 1:1 Session
         </label>
-        <FormInput :form="form" />
+        <OneOnOneSearchSelect
+          id="client"
+          @selected-item="handleOneOneOneSelected"
+          @clearItem="handleOneOneOneRemoved"
+          useSlot
+        >
+          <template v-slot:default="item">
+            {{ item.name }}
+          </template>
+        </OneOnOneSearchSelect>
       </div>
+
       <div class="flex items-start space-x-6">
         <div class="space-y-1 w-[35%]">
           <label for="review_date" class="text-[.875rem] text-gray-600 font-normal leading-normal">
             Review Date
           </label>
-          <FormInput :form="form" field="start_date" />
+          <DatePicker id="start_date" v-model="form.start_date" :disabled-dates="disabledDates" />
         </div>
         <div class="space-y-1">
           <label for="time_slot" class="text-[.875rem] text-gray-600 font-normal leading-normal">
@@ -29,12 +40,13 @@
           <TimeSelect v-model:start-time="form.start_time" v-model:end-time="form.end_time" />
         </div>
       </div>
+
       <div class="space-y-1">
         <label for="send_reminders" class="text-[.875rem] text-gray-900 font-normal leading-normal">
           Send Reminders
         </label>
         <div class="w-1/2">
-          <Select :form="form" :options="reminders" />
+          <Select :form="form.days_reminder" :options="reminders" />
         </div>
         <h6 class="text-gray-600 leading-normal">
           Within these days before the review, the WIN:WIN structure cannot be changed.
@@ -44,12 +56,17 @@
   </div>
 </template>
 
-<script setup>
-import { computed } from 'vue'
+<script setup lang="ts">
 import RadioGroup from '@/components/atomic-design/molecules/RadioGroup.vue'
-import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import TimeSelect from '@/components/atomic-design/molecules/TimeSelect.vue'
 import Select from '@/components/atomic-design/atoms/Select.vue'
+import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
+import OneOnOneSearchSelect from '@/components/atomic-design/molecules/OneOnOneSearchSelect.vue'
+
+import { computed, ref } from 'vue'
+
+//types
+import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 
 const props = defineProps({
   form: {
@@ -67,4 +84,25 @@ const reminders = [
   { label: '1 week before', value: 7 },
   { label: '2 weeks before', value: 14 }
 ]
+
+const selectedOneOnOne = ref<OneOnOne | null>(null)
+const disabledDates = computed(() => {
+  if (props.form.is_during_1_on_1 && selectedOneOnOne.value?.schedule?.is_recurring) {
+    return [1, 2, 3, 4, 5, 6, 7].filter(
+      (day) =>
+        day !==
+        Number(selectedOneOnOne.value?.schedule?.frequency_days[0].day_of_week.split('-')[1])
+    )
+  }
+})
+
+function handleOneOneOneSelected(one_on_one: OneOnOne) {
+  props.form.one_on_one_id = one_on_one.one_on_one_id
+  selectedOneOnOne.value = one_on_one
+}
+
+function handleOneOneOneRemoved(one_on_one: OneOnOne) {
+  props.form.one_on_one_id = null
+  selectedOneOnOne.value = null
+}
 </script>
