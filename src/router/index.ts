@@ -230,16 +230,7 @@ async function afterEach() {
  * @return {Object}
  */
 function scrollBehavior(
-  to: {
-    hash: any
-    matched: {
-      filter: (arg0: (i: any) => any) => {
-        (): any
-        new (): any
-        slice: { (arg0: number): [any]; new (): any }
-      }
-    }
-  },
+  to: any,
   from: any,
   savedPosition: any
 ) {

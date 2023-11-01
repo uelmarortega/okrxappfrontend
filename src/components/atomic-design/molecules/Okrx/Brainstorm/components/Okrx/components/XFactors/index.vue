@@ -1,7 +1,7 @@
 <template>
   <div class="pl-7 pt-3 pb-3 xfactors">
     <Draggable class="relative" :list="xFactors" @sorted="handleSorted" :group="'xfactors'" handleButtonTop="5px" identifier-field="okrx_id">
-      <template v-slot:body="item">
+      <template v-slot:body="{ item }">
         <xFactorVue :okrx="item" />
       </template>
     </Draggable>

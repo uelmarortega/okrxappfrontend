@@ -8,6 +8,7 @@ import useBroadcastedData from '@/composables/utils/VideoRoom/useBroadcastedData
 import useScreenShareControl from '@/composables/utils/VideoRoom/useScreenShareControl'
 import useFloatingVideoFeed from '@/composables/utils/VideoRoom/useFloatingVideoFeed'
 import useListenToVideoRoomCreation from '@/composables/utils/VideoRoom/useListenToVideoRoomCreation'
+import type { VideoRoom } from '@/types/VideoRoom/VideoRoom'
 
 export const videoRoomStore = defineStore('video_room', () => {
   const crud = useCrud({
@@ -37,6 +38,7 @@ export const videoRoomStore = defineStore('video_room', () => {
 
   return {
     ...crud,
+    entries: crud.entries.value as VideoRoom[],
     ...useListenToVideoRoomCreation(crud),
     ...useIceServers(),
     ...useMediaDeviceManager(),

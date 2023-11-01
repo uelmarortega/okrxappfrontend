@@ -226,6 +226,38 @@ export default [
                   import(
                     '@/views/Organization/children/OneOnOnes/children/Detail/children/Main/index.vue'
                   )
+              },
+              {
+                path: 'check_in',
+                name: 'one_on_one.check_in',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/OneOnOnes/children/Detail/children/CheckIn/index.vue'
+                  )
+              },
+              {
+                path: 'okrxs',
+                name: 'one_on_one.okrxs',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/OneOnOnes/children/Detail/children/Okrxs/index.vue'
+                  )
+              },
+              {
+                path: 'agendas',
+                name: 'one_on_one.agendas',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/OneOnOnes/children/Detail/children/Agendas/index.vue'
+                  )
+              },
+              {
+                path: 'task_priorities',
+                name: 'one_on_one.task_priorities',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/OneOnOnes/children/Detail/children/TaskPriorities/index.vue'
+                  )
               }
             ]
           }
@@ -468,31 +500,73 @@ export default [
         ]
       },
       {
+        path: 'report_outs',
+        name: 'report_outs',
+        meta: { label: 'Report Outs' },
+        component: () => import('@/views/Organization/children/ReportOuts/index.vue'),
+        redirect: { name: 'report_outs.list' },
+        children: [
+          {
+            path: 'list',
+            name: 'report_outs.list',
+            component: () => import('@/views/Organization/children/ReportOuts/children/List/index.vue'),
+          },
+          {
+            path: ':report_out_id',
+            name: 'report_out',
+            component: () =>
+              import('@/views/Organization/children/ReportOuts/children/Detail/index.vue'),
+            redirect: { name: 'report_outs.wins' },
+            children: [
+              {
+                path: 'wins',
+                name: 'report_outs.wins',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/ReportOuts/children/Detail/children/Wins/index.vue'
+                  )
+              },
+              {
+                path: 'okrxs',
+                name: 'report_outs.okrxs',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/ReportOuts/children/Detail/children/Okrxs/index.vue'
+                  )
+              },
+              {
+                path: 'kpis',
+                name: 'report_outs.kpis',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/ReportOuts/children/Detail/children/Kpis/index.vue'
+                  )
+              },
+            ]
+          }
+        ]
+      },
+
+      {
         path: 'reporting',
         name: 'reporting',
         meta: { label: 'Reports' },
         component: () => import('@/views/Organization/children/Reports/index.vue'),
-        redirect: { name: 'report_outs.index' },
+        redirect: { name: 'huddle.index' },
         children: [
           {
-            path: 'report_outs',
-            name: 'report_outs.index',
-            meta: { label: 'Report Out' },
-            component: () =>
-              import(
-                '@/views/Organization/children/Reports/children/ReportOuts/children/List/index.vue'
-              ),
+            path: 'huddle',
+            name: 'huddle.index',
+            meta: { label: 'Huddle' },
+            component: () => import('@/views/Organization/children/Reports/children/ReportOuts/children/List/index.vue'),
             children: [
               {
                 path: '/',
-                name: 'report_outs.list',
-                component: () =>
-                  import(
-                    '@/views/Organization/children/Reports/children/ReportOuts/children/List/index.vue'
-                  )
-              }
+                name: 'huddle.list',
+                component: () => import('@/views/Organization/children/Reports/children/ReportOuts/children/List/index.vue'),
+              },
             ]
-          }
+          },
         ]
       },
       {
