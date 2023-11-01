@@ -9,17 +9,44 @@
         <label for="retro_name" class="text-[.875rem] leading-normal text-gray-600 font-normal"
           >Select from Huddle Group
         </label>
-        <div class="flex items-center gap-x-1 border border-gray-300 rounded p-1">
-          <div class="flex items-center gap-x-3 bg-gray-200 px-3 py-1.5 rounded cursor-auto">
-            <p class="text-[.875rem] font-normal leading-relaxed text-gray-600">Rosabel Ypil</p>
-            <Fa :icon="['fal', 'times']" size="lg" class="text-red-500 cursor-pointer" />
-          </div>
-          <div class="flex items-center gap-x-3 bg-gray-200 px-3 py-1.5 rounded cursor-auto">
-            <p class="text-[.875rem] font-normal leading-relaxed text-gray-600">Team Sample</p>
-            <Fa :icon="['fal', 'times']" size="lg" class="text-red-500 cursor-pointer" />
+        <div
+          class="grid grid-cols-2 items-center gap-1 border border-gray-300 rounded p-1"
+          v-if="huddleSelected.length"
+        >
+          <div
+            class="flex items-center justify-between bg-gray-200 px-3 py-1.5 rounded cursor-auto"
+            v-for="huddle in huddleSelected"
+            :key="huddle.id"
+          >
+            <div>
+              <p class="text-[.875rem] font-normal leading-relaxed text-gray-600">
+                {{ huddle.name }}
+              </p>
+            </div>
+            <div>
+              <Fa
+                :icon="['fal', 'times']"
+                size="lg"
+                class="text-red-500 cursor-pointer"
+                @click="removeHuddle(huddle)"
+              />
+            </div>
           </div>
         </div>
-        <FormInput :form="form" field="name" />
+        <HuddleSearchSelect
+          ref="huddleSelect"
+          id="client"
+          @selected-item="handleSelectHuddle"
+          :exclude-huddle-ids="huddleSelected.map((huddle) => huddle.id)"
+          useSlot
+        >
+          <template v-slot:default="item">
+            <div class="block space-y-1">
+              <p>{{ item.name }}</p>
+              <p class="text-sm text-gray-500">{{ item.huddle_users.length }} team members</p>
+            </div>
+          </template>
+        </HuddleSearchSelect>
       </div>
       <div class="space-y-2">
         <label for="retro_name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
@@ -27,6 +54,7 @@
         </label>
         <div
           class="flex items-center justify-between border border-gray-300 px-4 py-3 rounded-md"
+          v-if="users.length"
           v-for="user in users"
           :key="user.user_id"
         >
@@ -38,8 +66,8 @@
               :user="user"
             />
             <div class="flex flex-col">
-              <p class="text-gray-600 font-medium leading-normal">{{ user.profile.full_name }}</p>
-              <p class="text-sm text-gray-500">{{ user.profile.role }}</p>
+              <p class="text-gray-600 font-medium leading-normal">{{ user.profile?.full_name }}</p>
+              <p class="text-sm text-gray-500">{{ user.profile?.role }}</p>
             </div>
           </div>
           <div class="cursor-pointer">
@@ -54,7 +82,12 @@
           <h6 class="text-gray-700">Add Member</h6>
         </div>
         <div v-if="showAddMember">
-          <FormInput :form="form" field="name" />
+          <SearchSelect
+            ref="membersSelect"
+            label="Members"
+            @selectedItem="handleMemberSelected"
+            :exclude-user-ids="form.participants.map((participant: User) => participant.user_id)"
+          />
         </div>
       </div>
     </div>
@@ -62,11 +95,22 @@
 </template>
 
 <script setup lang="ts">
-import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
+//components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
+import HuddleSearchSelect from '@/components/atomic-design/molecules/HuddleSearchSelect.vue'
+import SearchSelect from '@/components/atomic-design/molecules/User/SearchSelect.vue'
 
-import { authStore } from '@/stores/auth'
-import { onMounted, ref } from 'vue'
+//vue
+import { nextTick, ref } from 'vue'
+
+//types
+import type { User } from '@/types/User/User'
+import type { Huddle } from '@/types/Huddle/Huddle'
+
+interface selectedHuddle {
+  id: number
+  name: string
+}
 
 const props = defineProps({
   form: {
@@ -76,11 +120,23 @@ const props = defineProps({
 })
 
 const showAddMember = ref(false)
-const users: any = ref([])
+const users = ref<User[]>([])
+const membersSelect = ref<typeof SearchSelect | null>(null)
+const huddleSelect = ref<typeof HuddleSearchSelect | null>(null)
+const huddleSelected = ref<selectedHuddle[]>([])
 
-onMounted(() => {
-  users.value.push({
-    ...authStore().user
-  })
-})
+async function handleSelectHuddle(huddle: Huddle) {
+  props.form.huddle_ids.push(huddle.huddle_id)
+  huddleSelected.value.push({ id: huddle.huddle_id, name: huddle.name })
+
+  await nextTick
+  huddleSelect.value?.clear()
+}
+
+function removeHuddle(huddle: selectedHuddle) {
+  props.form.huddle_ids = props.form.huddle_ids.filter((id: number) => id !== huddle.id)
+  huddleSelected.value = huddleSelected.value.filter((h) => h.id !== huddle.id)
+}
+
+function handleMemberSelected() {}
 </script>

@@ -10,7 +10,7 @@
             </div>
             <Input v-model="searchInput"
               class="text-sm border border-gray-300 rounded-md pl-[50px] pr-[25px] h-[40px] px-3"
-              :placeholder="`Select a ${label}`" :debounce="500" @keydown.enter="show" />
+              :placeholder="`Select ${label}`" :debounce="500" @keydown.enter="show" />
 
             <button v-if="selected" type="button" class="absolute inset-y-0 right-2 flex items-center hover:text-red-500"
               @click="clear">
@@ -71,7 +71,7 @@ const emits = defineEmits(['selectedItem', 'clearItem'])
 const props = defineProps({
   label: {
     type: String,
-    default: 'User'
+    default: 'a User'
   },
   excludeUserIds: {
     type: Object
