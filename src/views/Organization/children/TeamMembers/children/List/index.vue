@@ -40,10 +40,11 @@
         </tr>
       </template>
       <template v-slot:body="row">
-        <td class="border-r border-b text-base py-2 px-4">
+        <td class="flex border-r text-base py-2 px-4">
           <router-link :to="{ name: 'member', params: { member_id: row.user_id } }">
             <UserProfile :user="row" />
           </router-link>
+          <ResendInviteBtn :user="row"/>
         </td>
         <td class="border-r border-b text-base py-2 px-4">
           <span v-if="row.profile.role">{{ row.profile.role }}</span
@@ -80,6 +81,7 @@ import Status from '@/components/atomic-design/atoms/Status.vue'
 
 // relative components
 import UserProfile from './components/Profiles/index.vue'
+import ResendInviteBtn from './components/ResendInviteBtn.vue'
 
 // store
 import { userStore } from '@/stores/user'

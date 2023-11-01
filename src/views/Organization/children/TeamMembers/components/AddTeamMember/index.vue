@@ -33,7 +33,8 @@
           <FormInput
             class="mt-1 h-[15px]" 
             :form="form" 
-            :field="'email'"  />
+            :field="'email'" 
+            :type="'email'" />
         </div>
         <div class="w-full flex flex-col"  >
           <label class="mb-1 text-gray-700 text-[12px]">Role</label>
@@ -65,6 +66,7 @@ import { userStore } from '@/stores/user';
 
 const modal: any = ref(null)
 
+const emit = defineEmits(['reloadData'])
 
 const form = ref<Form>(new Form({
     first_name: null,
@@ -83,8 +85,10 @@ function close(){
 }
 
 function addMember(){
-  userStore().post(form.value).then((data) =>{
-    console.log(data)
-  })
+  userStore().post(form.value).then(() =>{
+    form.value.reset()
+    modal.value.hide()
+    emit('reloadData',{})
+ })
 }
 </script>

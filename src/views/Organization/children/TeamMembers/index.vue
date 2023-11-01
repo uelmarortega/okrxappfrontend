@@ -11,7 +11,7 @@
       <!-- Filters -->
       <Filters @filterQuery="filterQuery" />
 
-      <div><AddTeamMember/></div>
+      <div><AddTeamMember @reloadData="filterQuery"/></div>
     </div>
 
     <router-view :filterQuery="query" />
