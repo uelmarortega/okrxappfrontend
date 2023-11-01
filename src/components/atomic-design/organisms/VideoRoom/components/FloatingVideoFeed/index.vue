@@ -170,7 +170,7 @@ function handleDragEnd(ev: any) {
         case 'bottom':
           left = placeholderLeft.value
           isHorizontal.value = true
-          top = document.documentElement.clientHeight - ((placeholders.value?.querySelector('.bottom') as HTMLElement).offsetHeight || 0)
+          top = document.documentElement.clientHeight - ((placeholders.value?.querySelector('.bottom') as HTMLElement).offsetHeight || 0) - 20
           break;
         case 'left':
           top = placeholderTop.value

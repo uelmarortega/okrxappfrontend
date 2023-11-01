@@ -2,7 +2,7 @@
   <div>
     <PerfectScrollbar class="!absolute w-full h-full p-2">
       <Draggable hideHandle :list="retrospectiveUsers" @sorted="handleSorted" :group="'participants'" handleButtonTop="5px" identifier-field="retrospective_id">
-        <template v-slot:body="item">
+        <template v-slot:body="{ item }">
           <Participant class="mb-3 handle cursor-grab" :retrospective-user="item" />
         </template>
       </Draggable>

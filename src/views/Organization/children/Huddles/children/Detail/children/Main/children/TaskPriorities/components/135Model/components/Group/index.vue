@@ -22,7 +22,7 @@
         </div>
         <Draggable hideHandle class="relative min-h-[50px]" :list="noneCatchupTaskPriorities" @sorted="handleSorted" :sort="!isDatePassed"
           :group="group" identifier-field="task_priority_id">
-          <template v-slot:body="item">
+          <template v-slot:body="{ item }">
             <TaskPriority :taskPriority="item" />
           </template>
         </Draggable>
@@ -52,6 +52,7 @@ import useSort from '@/composables/utils/useSort'
 import TaskPriority from './components/TaskPriority/index.vue';
 import Create from './components/Create/index.vue'
 import CatchUpTasks from './components/CatchUpTasks.vue';
+import { sessionStore } from '@/stores/session/session';
 
 const props = defineProps({
   huddleUser: {
@@ -91,7 +92,7 @@ const taskPriorities = computed(() => taskPriorityStore().entries.filter(
 ).sort((a: any, b: any) => a.order - b.order))
 const noneCatchupTaskPriorities = computed(() => taskPriorities.value.filter((i: any) => !i.is_catch_up))
 const catchUpTaskPriorities = computed(() => taskPriorities.value.filter((i: any) => i.is_catch_up))
-const canAddMore = computed(() => !props.readOnly && taskPriorities.value.length < props.limit && props.currentDate && huddleUserStore().current_user_id)
+const canAddMore = computed(() => !props.readOnly && taskPriorities.value.length < props.limit && props.currentDate && sessionStore().meta?.current_user_id)
 const isDatePassed = computed(() => isBefore(parseISO(props.currentDate), startOfDay(new Date)))
 const group = computed(() => {
   if (isDatePassed.value) {
