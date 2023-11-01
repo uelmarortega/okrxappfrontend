@@ -33,11 +33,11 @@
 </template>
 <script setup lang="ts">
 //npm 
-import { ref, computed } from 'vue';
+import { ref, computed, onMounted } from 'vue';
 import AvatarCropper from "vue-avatar-cropper";
 import * as $ from 'jquery';
 import Swal from 'sweetalert2';
-import Vapor from 'laravel-vapor';
+import Vapor from 'laravel-vapor'
 
 //components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue';
@@ -45,14 +45,21 @@ import Dropdown from '@/components/atomic-design/atoms/Dropdown.vue';
 
 //store
 import { authStore } from '@/stores/auth';
-
+import { userStore } from '@/stores/user';
 //use
-import { useDataURLToBlob } from '@/composables/utils/useDataURLToBlob';
+import { useFileUploader } from '@/composables/utils/useFileUploader';
+import { usePictureFormatter } from '@/composables/utils/usePictureFormatter'
 
 //props
-defineProps({
+const props = defineProps({
   user: Object,
 })
+
+const form = ref<Form>(new Form({
+  file_key: null,
+  thumbnail_key:null,
+  user_id:null
+}))
 
 
 const uploader = computed(() =>{
@@ -60,7 +67,8 @@ const uploader = computed(() =>{
     headers: {
       "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
       Authorization: `Bearer ${authStore().token}`,
-      Accept: 'application/json'
+      Accept: 'application/json',
+
       },
       labels: {
           submit: "Done",
@@ -82,24 +90,22 @@ function show() {
 function uploadHandler(data: any) {
   uploading.value = true
   var canvas = data.getCroppedCanvas()
-  console.log(authStore().token)
-  Vapor.store( useDataURLToBlob().dataURLToBlob(canvas.toDataURL('image/jpeg')),
-  {
-    progress: progress => {
+  useFileUploader().uploadHandler(
+    usePictureFormatter().dataURLToBlob(canvas.toDataURL('image/jpeg')),
+    {progress: progress => {
     ///
     },
-    headers:{
-      common:{
-        Authorization:  `Bearer ${authStore().token}`
-      }
-    },
-    signedStorageUrl:`${import.meta.env.VITE_BACKEND_URL}/api/vapor/signed-storage-url`,
-
-  }).then(async response => {
-    console.log(response)
+  }).then((response) => {
+    useFileUploader().createThumbnail(canvas,{
+      progress: progress => {}
+    }).then((thumbnail_key) => {
+      form.value.file_key = response.key
+      form.value.thumbnail_key = thumbnail_key.key
+      userStore().acknowledgeAvatar(props.user?.user_id, form.value).then(() => {
+        uploading.value = false
+      })
+    })
   })
-
-  
 }
 
 
@@ -121,9 +127,15 @@ function removeAvatar(){
   }).then(async (result) => {
     if(result.isConfirmed){
       removing.value = true
+      userStore().removeAvatar(props.user?.user_id).then(() => {
+        removing.value = false
+      })
     }
   })
 }
 
+onMounted(async () => {
+    form.value.fill(props.user)
+})
 
 </script>
