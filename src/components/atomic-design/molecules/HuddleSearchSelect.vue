@@ -5,7 +5,7 @@
         <div class="relative" @click="isLoaded = true">
           <div class="relative">
             <Input
-              ref="clientSearchInput"
+              ref="huddleSearchInput"
               :value="selected"
               @input="handleChange"
               @change="searchInput = $event.target.value"
@@ -72,18 +72,19 @@ const selected = ref('')
 const emits = defineEmits(['selectedItem', 'clearItem'])
 
 const props = defineProps({
-  selectedClient: {
-    type: Number
+  excludeHuddleIds: {
+    type: Array
   },
   useSlot: Boolean
 })
 
 const isLoaded = ref(false)
-const clientSearchInput = ref<typeof Input | null>(null)
+const huddleSearchInput = ref<typeof Input | null>(null)
 const query = computed(() => {
   return {
     search: searchInput.value,
-    eager_loads: ['huddleUsers.user.profile']
+    eager_loads: ['huddleUsers.user.profile'],
+    exceptions: props.excludeHuddleIds
   }
 })
 
@@ -98,7 +99,7 @@ function clear() {
   selected.value = ''
   searchInput.value = ''
 
-  clientSearchInput.value?.focus()
+  huddleSearchInput.value?.focus()
 }
 
 const handleChange = useDebounceFn((event) => {
