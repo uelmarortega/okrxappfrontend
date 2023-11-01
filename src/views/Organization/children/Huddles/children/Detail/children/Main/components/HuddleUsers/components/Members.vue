@@ -11,30 +11,41 @@
         </button>
       </div>
     </div>
-    <Draggable v-show="expanded" class="relative min-h-[50px]" :list="memberHuddleUsers" @sorted="handleSorted" group="huddle_users" identifier-field="huddle_user_id">
-      <template v-slot:body="item">
-        <HuddleUser :huddle-user="item" />
+
+    <ControlViewLabel />
+    <Draggable v-show="expanded" class="relative min-h-[50px]" :list="memberHuddleUsers" @sorted="handleSorted"
+      group="huddle_users" identifier-field="huddle_user_id">
+      <template v-slot:body="{ item }">
+        <HuddleUser :huddle-user="item"  :huddle="huddle" />
       </template>
     </Draggable>
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, ref, type PropType } from 'vue';
 
 // store
 import { authStore } from '@/stores/auth';
 import { huddleUserStore } from '@/stores/huddle/huddle_user';
+import { sessionStore } from '@/stores/session/session';
 
 // common components
 import Draggable from '@/components/atomic-design/molecules/Draggable.vue';
+import ControlViewLabel from '@/components/atomic-design/organisms/SessionControls/components/ControlViewLabel.vue';
 
 // relative components
-import HuddleUser from './HuddleUser.vue';
+import HuddleUser from './HuddleUser/index.vue';
+import SessionStatus from '@/enum/modules/session/SessionStatus';
+import type { Huddle } from '@/types/Huddle/Huddle';
 
 const props = defineProps({
   huddleUsers: {
     type: Array<any>,
+    required: true
+  },
+  huddle: {
+    type: Object as PropType<Huddle>,
     required: true
   }
 })
@@ -56,10 +67,16 @@ function handleSorted(data: Array<any>) {
 onMounted(() => {
   const authHuddleUser: any = memberHuddleUsers.value.find((i: any) => i.user_id === auth?.value?.user_id)
 
-  if (authHuddleUser) {
-    huddleUserStore().setCurrentUser(authHuddleUser.user_id)
-  } else if (props.huddleUsers.length > 0) {
-    huddleUserStore().setCurrentUser(memberHuddleUsers.value[0]?.user_id)
+  if (sessionStore().currentSession?.status != SessionStatus.InProgress) {
+    if (authHuddleUser) {
+      sessionStore().setMeta({
+        current_user_id: authHuddleUser.user_id
+      })
+    } else if (props.huddleUsers.length > 0) {
+      sessionStore().setMeta({
+        current_user_id: memberHuddleUsers.value[0]?.user_id
+      })
+    }
   }
 })
 </script>

@@ -46,6 +46,7 @@ import { taskPriorityStore } from '@/stores/task/task_priority';
 import { huddleUserStore } from '@/stores/huddle/huddle_user';
 import { useDateFormatter } from '@/composables/utils/useDateFormatter';
 import { taskStore } from '@/stores/task/task';
+import { sessionStore } from '@/stores/session/session';
 
 const props = defineProps({
   huddleUser: {
@@ -78,7 +79,7 @@ const isDatePassed = computed(() => {
 function getCurrentOrEarlierPriorityDate() {
   if (!isDatePassed.value) return props.date
 
-  const task_priorities = taskPriorityStore().entries.filter((i: any) => i.user_id === huddleUserStore().current_user_id).sort((a: any, b: any) => b.priority_date.localeCompare(a.priority_date))
+  const task_priorities = taskPriorityStore().entries.filter((i: any) => i.user_id === sessionStore().meta?.current_user_id).sort((a: any, b: any) => b.priority_date.localeCompare(a.priority_date))
   return task_priorities.find((i: any) => i.priority_date <= currentDate.value)?.priority_date
 }
 
@@ -90,7 +91,7 @@ function fetch() {
 
   isLoading.value = true
   const params: any = {
-    user_id: huddleUserStore().current_user_id,
+    user_id: sessionStore().meta?.current_user_id,
     not_paginated: true,
     eager_loads: ['task'],
     huddle_id: props.huddleUser.huddle_id

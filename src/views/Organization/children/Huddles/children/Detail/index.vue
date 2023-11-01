@@ -1,6 +1,9 @@
 <template>
   <div>
     <router-view v-if="isLoaded" :huddle="huddle"/>
+    <div class="absolute-center" v-else>
+      <LoadingIndicator />
+    </div>
   </div>
 </template>
 <script setup lang="ts">
@@ -10,6 +13,9 @@ import { useRoute } from "vue-router";
 
 // stores
 import { huddleStore } from "@/stores/huddle/huddle";
+
+// common components
+import LoadingIndicator from "@/components/atomic-design/molecules/LoadingIndicator.vue";
 
 const route = useRoute()
 
@@ -24,8 +30,8 @@ const fetch = () => {
     eager_loads: [
       'huddleUsers.user.profile',
       'videoRoom',
-      'todaysSession',
-      'latestSession',
+      'todaysSession.stopwatch',
+      'latestSession.stopwatch',
     ],
   })
   .then(() => {
