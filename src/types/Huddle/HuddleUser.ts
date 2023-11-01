@@ -9,7 +9,7 @@ type HuddleUser = {
 
   role: string,
   task_priority_format: boolean,
-  report_minutes: string,
+  report_minutes: number,
   order: string,
 
   is_synched: string,

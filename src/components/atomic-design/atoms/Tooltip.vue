@@ -16,7 +16,6 @@ import { computed, onMounted, ref } from 'vue'
 
 const props = defineProps({
   triggerElId: {
-    type: String,
     required: true
   },
   theme: {

@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="whitespace-nowrap">
     <day
       :day="day"
       :readOnly="readOnly"

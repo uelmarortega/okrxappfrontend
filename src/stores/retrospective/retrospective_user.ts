@@ -1,6 +1,8 @@
 import useCrud from '@/composables/pinia/useCrud'
 import { defineStore } from 'pinia'
 import { userStore } from '../user'
+import type { RetrospectiveUser } from '@/types/Retrospective/RetrospectiveUser'
+import type { Channel } from 'laravel-echo'
 
 export const retrospectiveUserStore = defineStore('retrospective_user', () => {
   const crud = useCrud({
@@ -9,11 +11,33 @@ export const retrospectiveUserStore = defineStore('retrospective_user', () => {
       path: 'retrospective_users'
     },
     allowComplexProps: false,
-    seedRelatedModels: null,
+    seedRelatedModels: (retrospective_user) => {
+      if (retrospective_user.user) {
+        userStore().insert(retrospective_user.user)
+      }
+    },
   })
 
+  /**
+   * Listen to Broadcast Channel
+   */
+  const listen = (channel: Channel) => {
+    channel
+      .listen('.retrospectiveUser.created', (e: { model: any }) => {
+        crud.insert(e.model)
+      })
+      .listen('.retrospectiveUser.updated', (e: { model: any }) => {
+        crud.insert(e.model)
+      })
+      .listen('.retrospectiveUser.deleted', (e: { model: any }) => {
+        crud.remove(e.model)
+      })
+  }
+
   return {
-    ...crud
+    ...crud,
+    entries: crud.entries.value as RetrospectiveUser[],
+    listen,
   }
 })
 

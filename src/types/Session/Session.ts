@@ -13,7 +13,7 @@ type Session = {
   started_at: string,
   ended_at: string,
   is_latest_of_the_day: string,
-  meta: string,
+  meta: any,
   session_date: string,
 }
 

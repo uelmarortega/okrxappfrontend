@@ -8,10 +8,10 @@
         <slot name="body" v-bind="row" />
       </template>
     </Table>
-    <div v-if="items.length === 0" class="text-center p-8 text-gray-600 text-base">
+    <div v-if="items.length === 0" class="text-center p-8 text-gray-600 text-base border bg-white">
       {{ noResultMessage }}
     </div>
-    <div class="flex items-center justify-between px-5 py-2 border-x border-b">
+    <div class="flex items-center justify-between px-5 py-2 border-x border-b bg-white">
       <p class="text-sm text-gray-600"><span class="text-primary">{{ meta?.total ?? 0 }}</span> found</p>
       <Pagination v-if="meta" v-model="currentPage" :meta="meta" :showCount="perPage" />
       <!-- <Pagination v-model="currentPage" :total-pages="meta?.last_page" show-icons></Pagination> -->
@@ -138,9 +138,8 @@ onMounted(() => {
 });
 
 watch([currentPage, perPage, () => props.query], () => {
-  console
   fetch(currentPage.value);
-});
+}, {deep: true});
 
 defineExpose({
   fetch,

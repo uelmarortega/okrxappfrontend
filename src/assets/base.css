@@ -55,7 +55,6 @@
 *::after {
   box-sizing: border-box;
   margin: 0;
-  font-weight: normal;
 }
 
 body {
@@ -103,4 +102,11 @@ body {
     .tw-container,.tw-container-lg,.tw-container-md,.tw-container-sm,.tw-container-xl {
         max-width:1140px
     }
+}
+
+.absolute-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
 }

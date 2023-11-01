@@ -1,0 +1,69 @@
+<template>
+  <div>
+    <StartBtn v-if="status == null" :sessionableId="sessionableId" :sessionableType="sessionableType"/>
+    <div v-else-if="currentSession">
+      <InProgressBtn v-if="status === 'in-progress'" :session="currentSession"/>  
+      <StoppedBtn v-if="status === 'stopped'" :session="currentSession"/>
+      <CompletedBtn v-else-if="status === 'completed'" :sessionableId="sessionableId" :sessionableType="sessionableType" />
+    </div>
+
+    <SessionVue ref="videoRoom" v-if="currentSession" :key="currentSession.session_id" :role="role" :session="currentSession" :disableFloatingVideoFeedForUserIds="disableFloatingVideoFeedForUserIds"/>
+  </div>
+</template>
+<script setup lang="ts">
+// npm dependencies
+import { computed, ref, onMounted, type PropType, onUnmounted, watch } from 'vue';
+
+// stores
+import { sessionStore } from '@/stores/session/session';
+import { videoRoomStore } from '@/stores/video_room/video_room';
+
+// relative components
+import StartBtn from './components/StartBtn.vue';
+import InProgressBtn from './components/InProgressBtn.vue';
+import SessionVue from './components/Session.vue'
+import StoppedBtn from './components/StoppedBtn.vue';
+import CompletedBtn from './components/CompletedBtn.vue'
+
+const props = defineProps({
+  sessionableId: {
+    type: Number,
+    required: true
+  },
+  sessionableType: {
+    type: String,
+    required: true
+  },
+  role: {
+    type: String,
+    required: true
+  },
+  isNotRecurring: {
+    type: Boolean
+  },
+  disableFloatingVideoFeedForUserIds: {
+    type: Array as PropType<number[]>,
+    default: () => ([])
+  },
+})
+
+// state
+const videoRoom = ref<typeof SessionVue>()
+
+// computed
+const status = computed(() => sessionStore().currentSession?.status)
+const currentSession = computed(() => sessionStore().currentSession)
+
+onMounted(() => {
+  sessionStore().setMeta(null)
+  sessionStore().setSessionable(props.sessionableId, props.sessionableType, props.isNotRecurring)
+  sessionStore().listen(props.sessionableId, props.sessionableType)
+
+  // listen to Video Room Creation
+  videoRoomStore().listenToVideoRoomCreation(props.sessionableId, props.sessionableType)
+})
+
+onUnmounted(() => {
+  sessionStore().clearSessionable()
+})
+</script>
