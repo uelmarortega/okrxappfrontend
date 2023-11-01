@@ -143,7 +143,6 @@ import {
   faChartUser as faChartUserSolid,
   faChevronDown as faChevronDownSolid,
   faChevronUp as faChevronUpSolid,
-  faCakeCandles as faCakeCandlesSolid,
   faCalendar as faCalendarSolid,
   faCakeCandles as faCakeCandlesSolid,
 } from '@fortawesome/pro-solid-svg-icons'
@@ -295,7 +294,7 @@ library.add(
   faUserCheck,
   faCircleO,
   faFlagSwallowtail,
-  faTimer
+  faTimer,
   faCalendarSolid,
   faCakeCandlesSolid,
 )
