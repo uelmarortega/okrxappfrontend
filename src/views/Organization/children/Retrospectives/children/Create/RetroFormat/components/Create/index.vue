@@ -164,7 +164,7 @@ function handleCreatedColumn(column) {
     name: column.name,
     description: column.description,
     image: column.image,
-    sort: props.form.custom_retrospective_format.retrospective_tabs.length + 1
+    order: props.form.custom_retrospective_format.retrospective_tabs.length + 1
   })
 }
 
