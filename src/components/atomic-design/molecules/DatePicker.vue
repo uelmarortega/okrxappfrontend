@@ -6,15 +6,17 @@
       </div>
       <div>
         <div
-          class="flex items-center w-full h-[33.2px] sm:text-[13px]text-sm border border-gray-300 rounded-md pl-[40px] pr-[10px]"
+          id="date-string"
+          class="flex items-center w-full h-[33.2px] sm:text-[13px]text-sm border rounded-md pl-[40px] pr-[10px]"
           :class="[
             isOpen ? 'ring-2 ring-blue-300' : '',
-            date === null ? 'text-gray-500' : 'text-gray-900 '
+            date === null ? 'text-gray-500' : 'text-gray-900 ',
+            form.errors.has(field) ? 'border-red-500' : 'border-gray-300'
           ]"
-          id="date-string"
         >
           {{ dateFormatString }}
         </div>
+        <HasError :form="form" :field="field" />
       </div>
     </div>
 
@@ -43,13 +45,20 @@
 </template>
 
 <script setup>
+import { HasError } from 'vform/src/components/tailwind'
+
 import { onClickOutside } from '@vueuse/core'
 import { format } from 'date-fns'
 import { computed, ref } from 'vue'
 
 const props = defineProps({
-  modelValue: {
-    type: String
+  form: {
+    type: Object,
+    required: true
+  },
+  field: {
+    type: String,
+    required: true
   },
   titlePosition: {
     type: String,
@@ -74,9 +83,7 @@ const props = defineProps({
   }
 })
 
-const emit = defineEmits(['update:modelValue'])
-
-const date = ref(props.modelValue ? new Date(props.modelValue) : null)
+const date = ref(props.form[props.field] ? new Date(props.form[props.field]) : null)
 const datepicker = ref(null)
 const isOpen = ref(false)
 const dateFormatString = computed(() => {
@@ -97,7 +104,10 @@ onClickOutside(datepicker, () => (isOpen.value = false))
 function handleDayClick() {
   if (!date.value) return
 
-  emit('update:modelValue', format(date.value, 'yyyy-MM-dd'))
+  props.form[props.field] = format(date.value, 'yyyy-MM-dd')
   isOpen.value = false
+  if (props.form.errors.has(props.field)) {
+    props.form.errors.clear(props.field)
+  }
 }
 </script>

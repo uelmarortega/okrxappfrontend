@@ -35,13 +35,15 @@
               >
                 <DatePicker
                   id="huddle_setting_start_date"
-                  v-model="form.huddle_setting.start_date"
+                  :form="form"
+                  field="huddle_setting.start_date"
                   :expanded="false"
                 />
                 <Fa :icon="['fal', 'arrow-right']" />
                 <DatePicker
                   id="huddle_setting_end_date"
-                  v-model="form.huddle_setting.end_date"
+                  :form="form"
+                  field="huddle_setting.end_date"
                   :expanded="false"
                 />
               </div>
@@ -78,13 +80,15 @@
               >
                 <DatePicker
                   id="scoreboard_setting_start_date"
-                  v-model="form.scoreboard_setting.start_date"
+                  :form="form"
+                  field="scoreboard_setting.start_date"
                   :expanded="false"
                 />
                 <Fa :icon="['fal', 'arrow-right']" />
                 <DatePicker
                   id="scoreboard_setting_end_date"
-                  v-model="form.scoreboard_setting.end_date"
+                  :form="form"
+                  field="scoreboard_setting.end_date"
                   :expanded="false"
                 />
               </div>

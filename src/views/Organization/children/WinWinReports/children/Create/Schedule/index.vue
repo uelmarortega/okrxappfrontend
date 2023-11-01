@@ -31,7 +31,7 @@
           <label for="review_date" class="text-[.875rem] text-gray-600 font-normal leading-normal">
             Review Date
           </label>
-          <DatePicker id="start_date" v-model="form.start_date" :disabled-dates="disabledDates" />
+          <DatePicker id="start_date" :form="form" field="start_date" :disabled-dates="disabledDates" />
         </div>
         <div class="space-y-1">
           <label for="time_slot" class="text-[.875rem] text-gray-600 font-normal leading-normal">

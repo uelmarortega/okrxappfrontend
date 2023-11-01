@@ -6,9 +6,9 @@
         <label for="date_time" class="text-[.875rem] leading-normal text-gray-600 font-normal">
           Date and Time
         </label>
-        <div class="flex items-start space-x-2">
+        <div class="flex items-start space-x-2" id="date_time">
           <div class="">
-            <DatePicker v-model="form.start_date" :expanded="false" />
+            <DatePicker :form="form" field="start_date" :expanded="false" />
           </div>
           <div class="">
             <TimeSelect v-model:start-time="form.start_time" v-model:end-time="form.end_time" />

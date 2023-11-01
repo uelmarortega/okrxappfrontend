@@ -34,7 +34,8 @@ menuItems.value = [
       'description',
       'start_date',
       'start_time',
-      'end_time'
+      'end_time',
+      'participants'
     ],
   },
   {

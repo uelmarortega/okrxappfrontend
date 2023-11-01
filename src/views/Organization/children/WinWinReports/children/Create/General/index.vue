@@ -92,7 +92,7 @@
           >
             Employee Start Date
           </label>
-          <DatePicker id="employee_start_date" v-model="form.start_date" :expanded="false" />
+          <DatePicker id="employee_start_date" :form="form" field="employee_start_date" :expanded="false" />
         </div>
         <div class="space-y-1">
           <label
@@ -104,14 +104,16 @@
           <div class="flex items-center gap-x-2">
             <DatePicker
               id="period_start_date"
-              v-model="form.period_start_date"
+              :form="form"
+              field="period_start_date"
               format="iii, MMM d, yyyy"
               :expanded="false"
             />
             <Fa :icon="['fal', 'arrow-right']" />
             <DatePicker
               id="period_end_date"
-              v-model="form.period_end_date"
+              :form="form"
+              field="period_end_date"
               format="iii, MMM d, yyyy"
               :expanded="false"
             />
