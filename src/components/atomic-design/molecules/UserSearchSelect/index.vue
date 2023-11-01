@@ -104,7 +104,7 @@ function select(item: any) {
 }
 
 function clear() {
-  emits('clearItem')
+  emits('clearItem', selected.value)
   selected.value = null
   searchInput.value = ''
 }

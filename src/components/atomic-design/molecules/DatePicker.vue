@@ -6,8 +6,11 @@
       </div>
       <div>
         <div
-          class="flex items-center w-full h-[33.2px] sm:text-[13px] text-gray-900 text-sm border border-gray-300 rounded-md pl-[40px] pr-[10px]"
-          :class="[isOpen ? 'ring-2 ring-blue-300' : '']"
+          class="flex items-center w-full h-[33.2px] sm:text-[13px]text-sm border border-gray-300 rounded-md pl-[40px] pr-[10px]"
+          :class="[
+            isOpen ? 'ring-2 ring-blue-300' : '',
+            date === null ? 'text-gray-500' : 'text-gray-900 '
+          ]"
           id="date-string"
         >
           {{ dateFormatString }}
@@ -32,6 +35,7 @@
           :min-date="minDate"
           :max-date="maxDate"
           :expanded="expanded"
+          :disabled-dates="disabledDate"
         />
       </div>
     </Transition>
@@ -39,7 +43,7 @@
 </template>
 
 <script setup>
-import { onClickOutside } from '@vueuse/core';
+import { onClickOutside } from '@vueuse/core'
 import { format } from 'date-fns'
 import { computed, ref } from 'vue'
 
@@ -57,24 +61,42 @@ const props = defineProps({
   maxDate: {
     type: Date
   },
+  format: {
+    type: String,
+    default: 'iiii, MMMM d, yyyy'
+  },
   expanded: {
     type: Boolean,
     default: true
+  },
+  disabledDates: {
+    type: Array
   }
 })
 
 const emit = defineEmits(['update:modelValue'])
 
-const date = ref(props.modelValue ? new Date(props.modelValue) : new Date())
+const date = ref(props.modelValue ? new Date(props.modelValue) : null)
 const datepicker = ref(null)
 const isOpen = ref(false)
 const dateFormatString = computed(() => {
-  return format(date.value, 'iiii, MMMM d, yyyy')
+  return date.value ? format(date.value, props.format) : 'No Date Selected'
+})
+const disabledDate = computed(() => {
+  return [
+    {
+      repeat: {
+        weekdays: props.disabledDates
+      }
+    }
+  ]
 })
 
 onClickOutside(datepicker, () => (isOpen.value = false))
 
 function handleDayClick() {
+  if (!date.value) return
+
   emit('update:modelValue', format(date.value, 'yyyy-MM-dd'))
   isOpen.value = false
 }
