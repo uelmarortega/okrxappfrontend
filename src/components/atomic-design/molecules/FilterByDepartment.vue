@@ -13,13 +13,9 @@
           <!-- Search input field -->
           <div class="relative mr-3 pl-3 pb-1" v-if="!selectedDepartment">
             <div class="relative flex">
-              <Input
-                v-model="searchInput"
+              <Input v-model="searchInput"
                 class="text-sm border border-gray-300 rounded-md py-2 px-3 focus:ring focus:ring-blue-300 focus:border-blue-300"
-                placeholder="Search Department"
-                :debounce="500"
-                style="width: 350px"
-              />
+                placeholder="Search Department" :debounce="500" style="width: 350px" />
               <div class="absolute inset-y-0 right-2 flex items-center">
                 <Fa :icon="['fal', 'search']" class="text-gray-600" />
               </div>
@@ -39,10 +35,7 @@
             identifier-field="department_id" class="max-h-[350px] bg-white border-t">
             <template v-slot:body="item">
               <!-- Filter departments based on search input -->
-              <div
-                class="cursor-pointer px-3 py-1"
-                @click="selectDepartment(item)"
-              >
+              <div class="cursor-pointer px-3 py-1" @click="selectDepartment(item)">
                 {{ item.name }}
               </div>
             </template>
@@ -81,6 +74,7 @@ function loadDepartment() {
 }
 
 function unselect() {
+  emits('departmentSelected', null)
   selectedDepartment.value = null
 }
 </script>
