@@ -3,7 +3,7 @@ import { findFlagUrlByNationality, findFlagUrlByCountryName, countries } from "c
 import axios from "axios";
 
 export default function useMemberUtility() {
-    const civilStatus: Array<Array> = [
+    const civilStatus: Array<object> = [
         { value: '--', name: "--" },
         { value: "Single", name: "Single" },
         { value: "Married", name: "Married" },
@@ -19,7 +19,7 @@ export default function useMemberUtility() {
     const defaultCitizenship: string = 'Filipino'
     const defaultCountry: string = 'Philippines'
 
-    const bloodType: Array<Array> = [
+    const bloodType: Array<object> = [
         { value: '--', name: "--" },
         { value: "A+", name: "A+" },
         { value: "A-", name: "A-" },
@@ -53,15 +53,69 @@ export default function useMemberUtility() {
           },
 
     }
+    
+     const workLocations: Array<object> = [
+        { value: '--', name: "--" },
+        { value: "work from home (WFH)", name: "Work from Home (WFH)" },
+        { value: "office", name: "Office" },
+        { value: "hybrid", name: "Hybrid" },
+     ]
 
-    const resignationType: Array<Array> = [
+     const employmentCategories: Array<object> = [
+        { value: "--", name: "--" },
+        { value: "probationary", name: "Probationary" },
+        { value: "regular", name: "Regular" },
+        { value: "temporary", name: "Temporary" },
+     ]
+
+     
+     const employmentStatuses: Array<object> = [
+        { value: "--", name: "--" },
+        { value: "active", name: "Active" },
+        { value: "recalled", name: "Recalled" },
+        { value: "separated", name: "Separated" },
+        { value: "maternity", name: "Maternity" },
+     ]
+
+     const shiftSchedules: Array<object> = [
+        { value: "--", name: "--" },
+        { value: "rws-shift-a", name: "RWS - Shift A (default) (8:00 am - 5:00 pm)" },
+        { value: "cws-shift-a", name: "CWS - Shift A (default) (7:00 am - 4:00 pm)" },
+        { value: "cws-shift-b", name: "CWS - Shift B (6:00 am - 3:00 pm)" },
+        { value: "cws-shift-c", name: "CWS - Shift C (10:00 am - 7:00 pm)" },
+        { value: "nss-shift-a", name: "NSS - Shift A (default) (10:00 pm - 6:00 am)" },
+        { value: "nss-shift-b", name: "NSS - Shift B (9:00 pm - 6:00 am)" },
+        { value: "nss-shift-c", name: "NSS - Shift C (10:00 pm - 7:00 am)" },
+        { value: "nss-shift-d", name: "NSS - Shift D (2:00 am - 11:00 am)" },
+        { value: "nss-shift-e", name: "NSS - Shift E (11:00 pm - 8:0 0am)" },
+     ]
+
+     const departmentOptions: Array<object> = [
+        { value: "--", name: "--" },
+        { value: "internal", name: "Internal" },
+        { value: "client", name: "Client" },
+     ]
+
+     const tshirtSizes: Array<object> = [
+        { value: "--", name: "--" },
+        { value: "xs", name: "XS" },
+        { value: "s", name: "S" },
+        { value: "m", name: "M" },
+        { value: "l", name: "L" },
+        { value: "xl", name: "XL" },
+        { value: "xxl", name: "XXL" },
+        { value: "xxxl", name: "XXXL" },
+     ]
+
+
+    const resignationType: Array<object> = [
         { value: '--', name: "--" },
         { value: "voluntary", name: "Voluntary" },
         { value: "fired", name: "Fired" },
         { value: "layoff", name: "Layoff" },
       ]
 
-      const leavingOptions: Array<Array> = [
+      const leavingOptions: Array<object> = [
         { value: '--', name: "--" },
         { value: "personal_family", name: "Personal Family" },
         { value: "migration", name: "Migration" },
@@ -111,17 +165,36 @@ export default function useMemberUtility() {
 
     }
 
+    
+    const extractPositionInUser = (user: any) => {
+        const positions = user.positions
+        let position = null
+        if(positions && positions.length > 0){
+            position  = [...positions].sort(
+                (a, b) => b.primary - a.primary
+                )[0]
+        }
+        return user.profile.role || position?.title || 'Unassigned'
+    }
+
     return {
         civilStatus,
         gender,
         defaultCitizenship,
         bloodType,
         addresses,
+        workLocations,
+        employmentCategories,
+        employmentStatuses,
+        shiftSchedules,
+        departmentOptions,
+        tshirtSizes,
         resignationType,
         leavingOptions,
 
         getSelectedNationalityFlag,
         getSelectedCountryFlag,
-        getStatesByCountry
+        getStatesByCountry,
+        extractPositionInUser
     }
 }

@@ -483,7 +483,6 @@ export default <(RouteRecordRaw)[]>[
                   { path: 'performance_record', name: 'member.employment.performance_record',   component: () => import('@/views/Organization/children/TeamMembers/children/Detail/children/Employment/children/PerformanceRecord/index.vue')},
                 ]
               },
-             
               {
                 path: 'preferences',
                 name: 'member.preferences',

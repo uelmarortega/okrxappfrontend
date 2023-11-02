@@ -11,6 +11,7 @@ import type { User } from '@/types/User/User'
 // stores
 import { organizationStore } from './organization/organization'
 import { profileStore } from './profile'
+import { employmentProfileStore } from './employment/employment_profiles'
 
 export const userStore = defineStore('user', () => {
   const crud = useCrud({
@@ -28,6 +29,9 @@ export const userStore = defineStore('user', () => {
 
       if (user.profile) {
         profileStore().insert(user.profile)
+      }
+      if (user.employment_details) {
+        employmentProfileStore().insert(user.employment_profile)
       }
     }
   })
