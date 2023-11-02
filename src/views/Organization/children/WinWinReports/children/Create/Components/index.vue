@@ -37,6 +37,7 @@
                   id="huddle_setting_start_date"
                   :form="form"
                   field="huddle_setting.start_date"
+                  format="iii, MMM d, yyyy"
                   :expanded="false"
                 />
                 <Fa :icon="['fal', 'arrow-right']" />
@@ -44,6 +45,7 @@
                   id="huddle_setting_end_date"
                   :form="form"
                   field="huddle_setting.end_date"
+                  format="iii, MMM d, yyyy"
                   :expanded="false"
                 />
               </div>
@@ -81,7 +83,8 @@
                 <DatePicker
                   id="scoreboard_setting_start_date"
                   :form="form"
-                  field="scoreboard_setting.start_date"
+                  field="[scoreboard_setting][start_date]"
+                  format="iii, MMM d, yyyy"
                   :expanded="false"
                 />
                 <Fa :icon="['fal', 'arrow-right']" />
@@ -89,6 +92,7 @@
                   id="scoreboard_setting_end_date"
                   :form="form"
                   field="scoreboard_setting.end_date"
+                  format="iii, MMM d, yyyy"
                   :expanded="false"
                 />
               </div>

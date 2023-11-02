@@ -11,14 +11,14 @@
           :class="[
             isOpen ? 'ring-2 ring-blue-300' : '',
             date === null ? 'text-gray-500' : 'text-gray-900 ',
-            form.errors.has(field) ? 'border-red-500' : 'border-gray-300'
+            form.errors.has(field) ? 'border-red-300' : 'border-gray-300'
           ]"
         >
           {{ dateFormatString }}
         </div>
-        <HasError :form="form" :field="field" />
       </div>
     </div>
+    <HasError :form="form" :field="field" />
 
     <Transition
       enter-active-class="transition ease-out duration-200"
@@ -32,7 +32,6 @@
         <VDatePicker
           v-model="date"
           mode="date"
-          @dayclick="handleDayClick"
           :title-position="titlePosition"
           :min-date="minDate"
           :max-date="maxDate"
@@ -49,7 +48,7 @@ import { HasError } from 'vform/src/components/tailwind'
 
 import { onClickOutside } from '@vueuse/core'
 import { format } from 'date-fns'
-import { computed, ref } from 'vue'
+import { computed, ref, toRef } from 'vue'
 
 const props = defineProps({
   form: {
@@ -83,7 +82,25 @@ const props = defineProps({
   }
 })
 
-const date = ref(props.form[props.field] ? new Date(props.form[props.field]) : null)
+const date = computed({
+  get() {
+    let dateValue = props.field.split('.').reduce((o, i) => o[i], props.form)
+
+    return dateValue ? new Date(dateValue) : null
+  },
+  set(value) {
+    if (!value) return
+    let modelValue = getModelValue()
+
+    modelValue.value = format(value, 'yyyy-MM-dd')
+
+    isOpen.value = false
+    if (props.form.errors.has(props.field)) {
+      props.form.errors.clear(props.field)
+    }
+  }
+})
+
 const datepicker = ref(null)
 const isOpen = ref(false)
 const dateFormatString = computed(() => {
@@ -101,13 +118,13 @@ const disabledDate = computed(() => {
 
 onClickOutside(datepicker, () => (isOpen.value = false))
 
-function handleDayClick() {
-  if (!date.value) return
-
-  props.form[props.field] = format(date.value, 'yyyy-MM-dd')
-  isOpen.value = false
-  if (props.form.errors.has(props.field)) {
-    props.form.errors.clear(props.field)
+const getModelValue = () => {
+  if (!props.field.includes('.')) {
+    return toRef(props.form, props.field)
   }
+
+  let [a, b] = props.field.split('.')
+
+  return toRef(props.form[a], b)
 }
 </script>
