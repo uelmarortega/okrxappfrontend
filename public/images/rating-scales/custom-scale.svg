@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="16" viewBox="0 0 60 16">
+  <g id="Group_5129" data-name="Group 5129" transform="translate(-37.87 -38.039)">
+    <g id="Rectangle_3107" data-name="Rectangle 3107" transform="translate(59.87 38.039)" fill="#f3f4f7" stroke="#b9bac1" stroke-width="1" stroke-dasharray="2 1">
+      <rect width="16" height="16" rx="8" stroke="none"/>
+      <rect x="0.5" y="0.5" width="15" height="15" rx="7.5" fill="none"/>
+    </g>
+    <g id="Rectangle_3108" data-name="Rectangle 3108" transform="translate(81.87 38.039)" fill="#f3f4f7" stroke="#b9bac1" stroke-width="1" stroke-dasharray="2 1">
+      <rect width="16" height="16" rx="8" stroke="none"/>
+      <rect x="0.5" y="0.5" width="15" height="15" rx="7.5" fill="none"/>
+    </g>
+    <g id="Rectangle_3109" data-name="Rectangle 3109" transform="translate(37.87 38.039)" fill="#f3f4f7" stroke="#b9bac1" stroke-width="1" stroke-dasharray="2 1">
+      <rect width="16" height="16" rx="8" stroke="none"/>
+      <rect x="0.5" y="0.5" width="15" height="15" rx="7.5" fill="none"/>
+    </g>
+  </g>
+</svg>

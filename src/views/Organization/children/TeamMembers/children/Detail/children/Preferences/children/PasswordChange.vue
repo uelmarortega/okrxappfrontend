@@ -41,7 +41,7 @@
 <script setup lang="ts">
 //npm
 import { ref, type PropType} from 'vue';
-import { Spinner, Toast } from 'flowbite-vue';
+import { Spinner} from 'flowbite-vue';
 
 //type
 import type { Profile } from '@/types/Profile/Profile';
@@ -71,13 +71,13 @@ const form = ref<Form>(new Form({
 //method
 const submitPasswordForm = () => {
     if(authStore().user_id === props.profile?.user_id){
-      console.log('request password')
-   //   profileStore().changePassword(authStore().user_id, form.value)
-   // .then(() => {
-   //   setTimeout(() => {
-    //         logout();
-   //         }, 4000);
-   // })
+     profileStore().changePassword(authStore()?.user_id, form.value)
+    .then(() => {
+      console.log('Password change successfully.')
+      setTimeout(() => {
+             logout();
+            }, 4000);
+    })
     }else{
       console.log('Only the user has the ability to edit their own password.')
     }

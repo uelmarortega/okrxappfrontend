@@ -42,7 +42,7 @@
             v-for="link in links"
             :key="link"
             class="w-full py-3 px-2 text-gray-600 hover:bg-gray-50 hover:text-primary transition-all ease-in-out duration-200"
-            :class="{ 'text-primary bg-gray-50 rounded-md p-2': getActiveTab == link.when_active }"
+            :class="{ 'text-primary bg-gray-50 rounded-md p-2': route.name.includes(link.when_active)}"
             :to="{ name: link.router_name }"
           >
             {{ link.tab_name }}</RouterLink
@@ -93,7 +93,8 @@ const loaded = ref(false)
 
 
 const profile = computed(() => {
-  return profileStore().entries.find((user: any) => user.user_id == route.params.member_id.toString())
+  const entry = profileStore().entries.find((user: any) => user.user_id == route.params.member_id.toString())
+  return entry ? entry : user.value.profile
 })
 
 const user: any = computed(() =>
@@ -125,15 +126,9 @@ const getEmploymentTabState: any = computed(() => {
 })
 
 const breadCrumbsList = computed(() => {
-  let _list = [
-    {
-      label: profile.value?.full_name,
-    },
-    {
-      label: getActiveTab.value
-    },
-  ]
-
+  let _list = getEmploymentTabState.value !== 'employment' ?
+  [{label: profile.value?.full_name},{label: getActiveTab.value}] :   
+  [{label: profile.value?.full_name},{label:'Employment'},{label: getActiveTab.value}] 
   return _list
 })
 
@@ -144,7 +139,7 @@ const filteredBreadCrumbs: any = computed(() => {
 //meth0d
 const fetch = () => {
   userStore().find(route.params.member_id.toString(),
-    { eager_loads: ['profile', 'currentOrganizationUser'] })
+    { eager_loads: ['profile', 'currentOrganizationUser', 'employmentRequirement', 'organizations', 'employmentProfile.resultsCoach.profile', 'employmentProfile.client', 'employmentOffboarding'] })
     .then(() => {
       loaded.value = true
     })

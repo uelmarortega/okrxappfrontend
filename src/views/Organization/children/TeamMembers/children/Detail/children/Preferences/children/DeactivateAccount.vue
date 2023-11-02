@@ -29,16 +29,16 @@
                                
                             <button
                                 class="text-center text-red-600 shadow-none text-sm  px-4 py-1 border border-red-500 text-red-500 hover:bg-red-500 hover:text-white rounded cursor-pointer"
-                                @click="reactive"
-                                v-permission="'Team Members.view-all |Team Members.update-all '"
+                                @click="deactivate"
+                                v-permission="'Team Members.update-all '"
                                 v-if="currentOrganizationUser && currentOrganizationUser.status === 'active'"
                             >
                                 Deactivate
                             </button>
                             <button
                             class="text-center text-blue-600 shadow-none text-sm  px-4 py-1 border border-blue-500 text-blue-500  hover:bg-blue-500 hover:text-white rounded cursor-pointer"
-                            @click="deactivate"
-                                v-permission="'Team Members.view-all |Team Members.update-all '"
+                            @click="reactivate"
+                                v-permission="'Team Members.update-all '"
                                 v-else
                             >
                                 Activate
@@ -57,6 +57,7 @@ import Swal from 'sweetalert2';
 
 //store
 import { authStore } from '@/stores/auth';
+import { userStore } from '@/stores/user';
 
 const props = defineProps({
   current_member: {
@@ -92,12 +93,14 @@ function deactivate() {
         }
   }).then((result) => {
     if(result.isConfirmed){
-        console.log('deactivate user')
+        userStore().deactivateUser(props.current_member?.user_id) .then(() => {
+              console.log("Account Deactivated successfully.")
+            });
     }
   })
 }
 
-function reactive() {
+function reactivate() {
     Swal.fire({
         title: `Reactivate ${props.current_member.profile.first_name}'s account.`,
         text: "Are you sure about this?",
@@ -114,7 +117,9 @@ function reactive() {
         }
   }).then((result) => {
     if(result.isConfirmed){
-        console.log('activate user')
+        userStore().reactivateUser(props.current_member?.user_id) .then(() => {
+              console.log("Account Reactivated successfully.")
+            });
     }
   })
 }
