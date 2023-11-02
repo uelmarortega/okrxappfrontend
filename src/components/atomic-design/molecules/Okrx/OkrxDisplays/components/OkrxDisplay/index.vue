@@ -10,8 +10,8 @@
       <div class="border-t pl-7 pr-3 pt-3 children" v-show="okrxDisplay.is_children_visible">
         <Draggable class="relative" :list="children" @sorted="handleSorted" :group="'xfactors'" handleButtonTop="5px"
           identifier-field="okrx_id">
-          <template v-slot:body="item">
-            <index class="child" :okrxDisplay="item" :class="item.index + 1 == children.length ? 'last-child' : ''" />
+          <template v-slot:body="{ item, index}">
+            <index class="child" :okrxDisplay="item" :class="index + 1 == children.length ? 'last-child' : ''" />
           </template>
         </Draggable>
       </div>

@@ -3,7 +3,7 @@ import { findFlagUrlByNationality, findFlagUrlByCountryName, countries } from "c
 import axios from "axios";
 
 export default function useMemberUtility() {
-    const civilStatus: Array<Array> = [
+    const civilStatus: Array<object> = [
         { value: '--', name: "--" },
         { value: "Single", name: "Single" },
         { value: "Married", name: "Married" },
@@ -19,7 +19,7 @@ export default function useMemberUtility() {
     const defaultCitizenship: string = 'Filipino'
     const defaultCountry: string = 'Philippines'
 
-    const bloodType: Array<Array> = [
+    const bloodType: Array<object> = [
         { value: '--', name: "--" },
         { value: "A+", name: "A+" },
         { value: "A-", name: "A-" },
@@ -54,14 +54,14 @@ export default function useMemberUtility() {
 
     }
     
-     const workLocations: Array<Array> = [
+     const workLocations: Array<object> = [
         { value: '--', name: "--" },
         { value: "work from home (WFH)", name: "Work from Home (WFH)" },
         { value: "office", name: "Office" },
         { value: "hybrid", name: "Hybrid" },
      ]
 
-     const employmentCategories: Array<Array> = [
+     const employmentCategories: Array<object> = [
         { value: "--", name: "--" },
         { value: "probationary", name: "Probationary" },
         { value: "regular", name: "Regular" },
@@ -69,7 +69,7 @@ export default function useMemberUtility() {
      ]
 
      
-     const employmentStatuses: Array<Array> = [
+     const employmentStatuses: Array<object> = [
         { value: "--", name: "--" },
         { value: "active", name: "Active" },
         { value: "recalled", name: "Recalled" },
@@ -77,7 +77,7 @@ export default function useMemberUtility() {
         { value: "maternity", name: "Maternity" },
      ]
 
-     const shiftSchedules: Array<Array> = [
+     const shiftSchedules: Array<object> = [
         { value: "--", name: "--" },
         { value: "rws-shift-a", name: "RWS - Shift A (default) (8:00 am - 5:00 pm)" },
         { value: "cws-shift-a", name: "CWS - Shift A (default) (7:00 am - 4:00 pm)" },
@@ -90,13 +90,13 @@ export default function useMemberUtility() {
         { value: "nss-shift-e", name: "NSS - Shift E (11:00 pm - 8:0 0am)" },
      ]
 
-     const departmentOptions: Array<Array> = [
+     const departmentOptions: Array<object> = [
         { value: "--", name: "--" },
         { value: "internal", name: "Internal" },
         { value: "client", name: "Client" },
      ]
 
-     const tshirtSizes: Array<Array> = [
+     const tshirtSizes: Array<object> = [
         { value: "--", name: "--" },
         { value: "xs", name: "XS" },
         { value: "s", name: "S" },
@@ -106,6 +106,28 @@ export default function useMemberUtility() {
         { value: "xxl", name: "XXL" },
         { value: "xxxl", name: "XXXL" },
      ]
+
+
+    const resignationType: Array<object> = [
+        { value: '--', name: "--" },
+        { value: "voluntary", name: "Voluntary" },
+        { value: "fired", name: "Fired" },
+        { value: "layoff", name: "Layoff" },
+      ]
+
+      const leavingOptions: Array<object> = [
+        { value: '--', name: "--" },
+        { value: "personal_family", name: "Personal Family" },
+        { value: "migration", name: "Migration" },
+        { value: "sickness", name: "Sickness" },
+        { value: 'career_progression', name: 'Career Progression' },
+        { value: 'shift_schedule', name: 'Shift Schedule' },
+        { value: 'compensation', name: 'Compensation' },
+        { value: 'location', name: 'Location' },
+        { value: 'performance', name: 'Performance' },
+        { value: 'others', name: 'Others' },
+      ]
+
 
 
     const getSelectedNationalityFlag = (citizenship: any) => {
@@ -167,6 +189,8 @@ export default function useMemberUtility() {
         shiftSchedules,
         departmentOptions,
         tshirtSizes,
+        resignationType,
+        leavingOptions,
 
         getSelectedNationalityFlag,
         getSelectedCountryFlag,

@@ -22,7 +22,7 @@
       handleButtonTop="5px"
       identifier-field="okrx_id"
     >
-      <template v-slot:body="item">
+      <template v-slot:body="{ item }">
         <OkrxDisplayVue class="mb-3" :okrx-display="item" />
       </template>
     </Draggable>
