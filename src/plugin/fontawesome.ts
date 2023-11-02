@@ -88,6 +88,7 @@ import {
   faCircleO,
   faFlagSwallowtail,
   faTimer,
+  faCopy,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -149,6 +150,7 @@ import {
 import {
   faBoxArchive as faBoxArchiveDuotone,
   faCommentsQuestion as faCommentsQuestionDuotone,
+  faMessages as faMessagesDuotone,
 } from '@fortawesome/pro-duotone-svg-icons'
 
 library.add(
@@ -293,7 +295,9 @@ library.add(
   faUserCheck,
   faCircleO,
   faFlagSwallowtail,
-  faTimer
+  faTimer,
+  faCopy,
+  faMessagesDuotone
 )
 
 export default {

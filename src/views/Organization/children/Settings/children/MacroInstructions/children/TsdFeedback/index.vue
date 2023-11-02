@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="border-b">
+    <div class="border-b flex">
       <div class="text-lg font-semibold pb-3">
         Customize 360 Degree Feedback
       </div>

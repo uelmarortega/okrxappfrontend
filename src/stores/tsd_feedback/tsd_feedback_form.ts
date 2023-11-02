@@ -4,6 +4,7 @@ import { defineStore } from 'pinia'
 // types
 import type { TsdFeedbackForm } from '@/types/TsdFeedback/TsdFeedbackForm'
 import { formStore } from '../form/form'
+import { tsdFeedbackFormUserStore } from './tsd_feedback_form_user'
 
 export const tsdFeedbackFormStore = defineStore('tsd_feedback_form', () => {
   const crud = useCrud({
@@ -13,8 +14,10 @@ export const tsdFeedbackFormStore = defineStore('tsd_feedback_form', () => {
     },
     seedRelatedModels: (tsd_feedback_form) => {
       if (tsd_feedback_form.form) {
-        console.log('tsd_feedback_form.form', tsd_feedback_form.form)
         formStore().insert(tsd_feedback_form.form)
+      }
+      if (tsd_feedback_form.tsd_feedback_form_users) {
+        tsdFeedbackFormUserStore().merge(tsd_feedback_form.tsd_feedback_form_users)
       }
     }
   })

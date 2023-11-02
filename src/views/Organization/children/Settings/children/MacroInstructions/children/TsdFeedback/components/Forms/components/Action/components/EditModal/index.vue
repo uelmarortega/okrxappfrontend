@@ -3,7 +3,9 @@
     <div class="w-[1100px] bg-white rounded">
       <div class="flex items-center border-b px-6 py-4">
         <p class="font-bold text-gray-900">Edit Template</p>
-        <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
+
+        <Status class="ml-auto mr-6" :tsd-feedback="tsdFeedback" />
+        <Fa :icon="['fal', 'times']" class="cursor-pointer" @click="hide" />
       </div>
       <div class="flex">
         <div class="grow flex flex-col">
@@ -31,17 +33,7 @@
         </div>
         <div class="bg-gray-100 w-[400px]">
           <div class="min-h-[500px] relative">
-            <PerfectScrollbar class="p-3 !absolute w-full h-full">
-              <div class="flex mb-3">
-                <div class="text-gray-600">
-                  Feedback Forms
-                </div>
-                <div class="ml-auto">
-                  <!--  -->
-                </div>
-              </div>
-              <Forms :tsdFeedback="tsdFeedback" />
-            </PerfectScrollbar>
+            <Forms :tsdFeedback="tsdFeedback" />
           </div>
         </div>
       </div>
@@ -63,6 +55,7 @@ import FormTextarea from '@/components/atomic-design/molecules/FormTextarea.vue'
 
 // relative components
 import Forms from './components/Forms/index.vue'
+import Status from './components/Status.vue'
 
 const props = defineProps({
   tsdFeedback: {

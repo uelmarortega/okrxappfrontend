@@ -2,6 +2,8 @@
   <input
     ref="input"
     :value="modelValue"
+    :required="required"
+    @keydown.enter="$emit('enter')"
     @input="handleInput($event.target.value)"
     @change="handleInput($event.target.value, true)"
     :class="inputClass"
@@ -13,7 +15,7 @@
 // npm dependencies
 import { ref, computed } from 'vue'
 
-const props = defineProps(['modelValue', 'debounce', 'type', 'size'])
+const props = defineProps(['modelValue', 'debounce', 'type', 'size', 'required'])
 const emits = defineEmits(['update:modelValue'])
 
 let debounceTimeout = null
@@ -24,10 +26,10 @@ const inputClass = computed(() => {
   switch(props.size) {
     case 'sm':
       return 'px-2 py-1 text-sm'
-    case 'md':
-      return 'px-3 py-2 text-base'
     case 'lg':
       return 'px-4 py-3 text-lg'
+    default:
+      return 'px-3 py-2 text-base'
   }
 })
 

@@ -2,54 +2,159 @@
   <Modal ref="modal">
     <div class="w-[1100px] bg-white rounded">
       <div class="flex items-center border-b px-6 py-4">
-        <p class="font-bold text-gray-900">Edit Template</p>
+        <p class="font-bold text-gray-900">Edit Form</p>
         <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
       </div>
-      <div class="flex">
-        <div class="grow flex flex-col">
-          <div class="grow p-4">
-            <div class="mb-3">
-              <div class="text-gray-500 mb-1">
-                Name
-              </div>
-              <FormInput inputClass="+text-sm" :form="form" field="name" placeholder="Name of your template" />
-            </div>
-            <div class="mb-3">
-              <div class="text-gray-500 mb-1">
-                Description
-              </div>
-              <FormTextarea inputClass="+text-sm" :form="form" field="description" placeholder="Description" />
-            </div>
-          </div>
-          <div class="border-t flex p-3">
-            <div class="ml-auto">
-              <Button>
-                Save
-              </Button>
-            </div>
-          </div>
-        </div>
-        <div class="bg-gray-100 w-[400px]">
-          <div class="min-h-[500px] relative">
-            <PerfectScrollbar class="p-3 !absolute w-full h-full">
-              <div class="flex mb-3">
-                <div class="text-gray-600">
-                  Feedback Forms
+      <div v-if="isLoaded">
+        <div class="flex h-[700px]">
+          <div class="grow relative">
+            <PerfectScrollbar class="!absolute w-full h-full">
+              <div class="p-4">
+                <div>
+                  <div class="mb-3">
+                    <div class="text-gray-500 mb-1">
+                      Name
+                    </div>
+                    <FormInput inputClass="+text-sm" :form="vform" field="title" placeholder="Name of your form" />
+                  </div>
+                  <div class="mb-3">
+                    <div class="text-gray-500 mb-1">
+                      Description
+                    </div>
+                    <FormTextarea inputClass="+text-sm" :form="vform" field="description" placeholder="Description" />
+                  </div>
                 </div>
-                <div class="ml-auto">
-                  <!--  -->
+                <div class="flex gap-3">
+                  <div class="flex-1">
+                    <div class="border rounded flex p-3">
+                      <div>
+                        Auto assign to team member
+                        <Fa :icon="['fal', 'info-circle']" />
+                      </div>
+                      <div class="ml-auto">
+                        <Toggle v-model="vform.is_auto_assign_member" />
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flex-1">
+                    <div class="border rounded flex p-3">
+                      <div>
+                        Auto assign to facilitator
+                        <Fa :icon="['fal', 'info-circle']" />
+                      </div>
+                      <div class="ml-auto">
+                        <Toggle v-model="vform.is_auto_assign_facilitator" />
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
-              <Forms :tsdFeedback="tsdFeedback" />
+              <FieldSet :form="vform" />
             </PerfectScrollbar>
           </div>
+          <div class="bg-gray-100 w-[300px] flex flex-col">
+            <FormFieldSettings :form="vform" v-if="formFieldStore().currentFormFieldId" />
+            <RatingScales v-else />
+          </div>
         </div>
+        <div class="border-t flex p-3">
+          <div class="ml-auto">
+            <Button @click="submit" :disabled="vform.busy">
+              <div class="flex">
+                <Spinner v-if="vform.busy" class="mr-2" />
+                Save
+              </div>
+            </Button>
+          </div>
+        </div>
+      </div>
+      <div v-else class="p-6 flex">
+        <Spinner class="mx-auto" size="7" />
       </div>
     </div>
   </Modal>
 </template>
 <script setup lang="ts">
+// npm dependencies
+import { ref, type PropType } from 'vue';
+import { Button, Spinner, Toggle } from 'flowbite-vue';
+
+// types
+import { type Form as FormType } from '@/types/Form/Form';
+import type { TsdFeedbackForm } from '@/types/TsdFeedback/TsdFeedbackForm';
+
+// stores
+import { formStore } from '@/stores/form/form';
+import { formFieldStore } from '@/stores/form/form_field';
+
 // common components
 import Modal from '@/components/atomic-design/molecules/Modal.vue';
+import FormInput from '@/components/atomic-design/molecules/FormInput.vue';
+import FormTextarea from '@/components/atomic-design/molecules/FormTextarea.vue';
 
+// relative components
+import RatingScales from './components/RatingScales/index.vue';
+import FieldSet from './components/FieldSet/index.vue'
+import FormFieldSettings from './components/FormFieldSettings/index.vue'
+import { tsdFeedbackFormStore } from '@/stores/tsd_feedback/tsd_feedback_form';
+
+const props = defineProps({
+  form: {
+    type: Object as PropType<FormType>,
+    required: true
+  },
+  tsdFeedbackForm: {
+    type: Object as PropType<TsdFeedbackForm>,
+    required: true
+  },
+})
+
+// state
+const isLoaded = ref(false)
+const modal = ref<InstanceType<typeof Modal>>()
+const vform = ref<Form>(new Form({
+  title: null,
+  description: null,
+  is_auto_assign_member: null,
+  is_auto_assign_facilitator: null,
+  fields: [],
+}))
+
+// functions
+function submit() {
+  vform.value.eager_loads = ['form']
+  tsdFeedbackFormStore().patch(props.tsdFeedbackForm.tsd_feedback_form_id, vform.value)
+    .then(() => {
+      hide()
+    })
+}
+function show() {
+  isLoaded.value = false
+  vform.value.fill(props.tsdFeedbackForm)
+  vform.value.title = props.form.title
+  vform.value.description = props.form.description
+  modal.value?.show()
+  formFieldStore().setCurrentFormFieldId(null)
+  fetch()
+}
+function hide() {
+  modal.value?.hide()
+}
+async function fetch() {
+  await formStore().find(props.form.form_id, {
+    eager_loads: ['formFields'],
+  })
+    .then((data: any) => {
+      vform.value.fields = data.form_fields
+    })
+
+  isLoaded.value = true
+}
+
+defineExpose({
+  show,
+  hide
+})
+
+// 
 </script>

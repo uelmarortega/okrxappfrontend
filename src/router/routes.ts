@@ -1,6 +1,6 @@
-import { RouterLink } from 'vue-router'
+import { type RouteRecordRaw } from 'vue-router'
 
-export default <(typeof RouterLink)[]>[
+export default <(RouteRecordRaw)[]>[
   {
     path: '/',
     name: 'login',
@@ -608,7 +608,14 @@ export default <(typeof RouterLink)[]>[
             ]
           }
         ]
-      }
+      },
+
+
+      {
+        path: 'win_win_report_tsd_feedback_form/:win_win_report_id/:tsd_feedback_form_id',
+        name: 'tsd_feedback_form',
+        component: () => import('@/views/Organization/children/WinWinReportTsdFeedbackForm/index.vue'),
+      },
     ]
   },
   {
