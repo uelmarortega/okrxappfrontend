@@ -75,7 +75,6 @@ defineEmits(['showKeyResult', 'showXFactor', 'restored'])
 const form: any = ref(
   new Form({
     objective_statement: null,
-    type: 'okr'
   })
 )
 

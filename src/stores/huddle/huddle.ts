@@ -44,6 +44,7 @@ export const huddleStore = defineStore('huddle', () => {
 
   return {
     ...crud,
+    entries: crud.entries.value as Huddle[],
     listen
   }
 })

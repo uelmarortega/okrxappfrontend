@@ -5,6 +5,7 @@ import { authStore } from '../auth'
 import { sessionStore } from '../session/session'
 import { videoRoomStore } from '../video_room/video_room'
 import type { WinWinReport } from '@/types/WinWinReport/WinWinReport'
+import { tsdFeedbackStore } from '../tsd_feedback/tsd_feedback'
 
 export const winWinReportStore = defineStore('win_win_report', () => {
   const crud = useCrud({
@@ -28,6 +29,9 @@ export const winWinReportStore = defineStore('win_win_report', () => {
       }
       if (win_win_report.video_room) {
         videoRoomStore().insert(win_win_report.video_room)
+      }
+      if (win_win_report.tsd_feedback) {
+        tsdFeedbackStore().insert(win_win_report.tsd_feedback)
       }
     }
   })

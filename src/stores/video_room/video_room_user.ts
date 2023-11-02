@@ -1,6 +1,7 @@
 import useCrud from '@/composables/pinia/useCrud'
 import { defineStore } from 'pinia'
 import { userStore } from '../user'
+import type { VideoRoomUser } from '@/types/VideoRoom/VideoRoomUser'
 
 export const videoRoomUserStore = defineStore('video_room_user', () => {
   const crud = useCrud({
@@ -26,6 +27,7 @@ export const videoRoomUserStore = defineStore('video_room_user', () => {
 
   return {
     ...crud,
+    entries: crud.entries.value as VideoRoomUser[],
     listen
   }
 })

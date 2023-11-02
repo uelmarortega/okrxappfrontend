@@ -1,8 +1,16 @@
-import useCrud from '@/composables/pinia/useCrud'
+// npm dependencies
 import { defineStore } from 'pinia'
+import axios from 'axios'
+
+// composables
+import useCrud from '@/composables/pinia/useCrud'
+
+// types
+import type { User } from '@/types/User/User'
+
+// stores
 import { organizationStore } from './organization/organization'
 import { profileStore } from './profile'
-import axios from 'axios'
 
 export const userStore = defineStore('user', () => {
   const crud = useCrud({
@@ -67,6 +75,7 @@ export const userStore = defineStore('user', () => {
 
   return {
     ...crud,
+    entries: crud.entries.value as User[],
     deactivateUser,
     reactivateUser
   }
