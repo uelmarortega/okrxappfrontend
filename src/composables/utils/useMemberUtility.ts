@@ -54,6 +54,28 @@ export default function useMemberUtility() {
 
     }
 
+    const resignationType: Array<Array> = [
+        { value: '--', name: "--" },
+        { value: "voluntary", name: "Voluntary" },
+        { value: "fired", name: "Fired" },
+        { value: "layoff", name: "Layoff" },
+      ]
+
+      const leavingOptions: Array<Array> = [
+        { value: '--', name: "--" },
+        { value: "personal_family", name: "Personal Family" },
+        { value: "migration", name: "Migration" },
+        { value: "sickness", name: "Sickness" },
+        { value: 'career_progression', name: 'Career Progression' },
+        { value: 'shift_schedule', name: 'Shift Schedule' },
+        { value: 'compensation', name: 'Compensation' },
+        { value: 'location', name: 'Location' },
+        { value: 'performance', name: 'Performance' },
+        { value: 'others', name: 'Others' },
+      ]
+
+
+
     const getSelectedNationalityFlag = (citizenship: any) => {
         try{
             return findFlagUrlByNationality(citizenship == null ? defaultCitizenship : citizenship)
@@ -95,6 +117,8 @@ export default function useMemberUtility() {
         defaultCitizenship,
         bloodType,
         addresses,
+        resignationType,
+        leavingOptions,
 
         getSelectedNationalityFlag,
         getSelectedCountryFlag,
