@@ -130,6 +130,24 @@ export default function useMemberUtility() {
 
 
 
+    const relationshipOptions: Array<Array> = [
+        { value: '--', name: "--" },
+        { value: "parent", name: "Parent" },
+        { value: "spouse", name: "Spouse" },
+        { value: "aunt", name: "Aunt" },
+        { value: "uncle", name: "Uncle" },
+        { value: "sibling", name: "Sibling" },
+        { value: "cousin", name: "Cousin" },
+        { value: "friend", name: "Friend" },
+
+    ]
+
+    const emergencyContactOptions: Array<Array> = [
+        { value: null, name: "--" },
+        { value: 1, name: "Yes" },
+        { value: 0, name: "No" },
+    ]
+
     const getSelectedNationalityFlag = (citizenship: any) => {
         try{
             return findFlagUrlByNationality(citizenship == null ? defaultCitizenship : citizenship)
@@ -183,6 +201,8 @@ export default function useMemberUtility() {
         defaultCitizenship,
         bloodType,
         addresses,
+        relationshipOptions,
+        emergencyContactOptions,
         workLocations,
         employmentCategories,
         employmentStatuses,
