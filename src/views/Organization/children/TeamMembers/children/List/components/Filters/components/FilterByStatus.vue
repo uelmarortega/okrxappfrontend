@@ -3,18 +3,15 @@
     <Dropdown dontCloseOnContentClick align="right" width="[200px]">
       <template #trigger>
         <Button class="py-[0.5rem]" color="light">
-          Filter by Status<span
-            v-if="selectedStatus"
-            class="capitalize font-medium"
-            :class="coloredStatus"
-            >: {{ selectedStatus }}
+          Filter by Status<span v-if="selectedStatus" class="capitalize font-medium" :class="coloredStatus">: {{
+            selectedStatus }}
           </span>
         </Button>
       </template>
 
       <template #content>
         <div class="text-left px-4">
-          <div class="cursor-pointer px-3 py-1" @click="selectStatus('none')">None</div>
+          <div class="cursor-pointer px-3 py-1" @click="selectStatus('all')">None</div>
           <div class="cursor-pointer px-3 py-1" @click="selectStatus('active')">
             <span class="text-success">Active</span>
           </div>
@@ -46,6 +43,8 @@ const coloredStatus = computed(() => {
     return 'text-success'
   } else if (selectedStatus.value == 'deactivated') {
     return 'text-danger'
+  } else if (selectedStatus.value == 'all') {
+    return 'text-primary'
   }
 })
 </script>

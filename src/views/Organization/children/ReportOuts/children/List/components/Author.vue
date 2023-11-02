@@ -1,8 +1,7 @@
 <template>
   <div class="flex">
     <div class="member">
-      <UserAvatar :id="author.user_id" class="rounded-full hover:border-[3px] hover:border-green-300" :size="32"
-        :user="author" />
+      <UserAvatar :id="author.user_id" class="rounded-full hover:ring-2 hover:ring-green-300" :size="32" :user="author" />
       <Tooltip ref="tooltip" :triggerElId="author.user_id" placement="top" size="sm" class="w-40">
         <span class="capitalize">{{ author.profile.full_name }} ({{ author.profile.role }}) </span>
       </Tooltip>
