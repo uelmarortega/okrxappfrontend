@@ -102,10 +102,12 @@ import { useRoute } from "vue-router";
 
 // composables
 import { useDateFormatter } from "@/composables/utils/useDateFormatter";
+import usePermission from "@/composables/usePermission";
 
 // stores
 import { winWinReportStore } from "@/stores/win_win/win_win_report";
 import { userStore } from "@/stores/user";
+import { authStore } from "@/stores/auth";
 
 // common components
 import BreadCrumb from '@/components/atomic-design/atoms/BreadCrumb.vue'
@@ -117,8 +119,6 @@ import LoadingIndicator from "@/components/atomic-design/molecules/LoadingIndica
 import Macros from './components/Macros/index.vue'
 import TeamMemberAvatar from "./components/TeamMemberAvatar.vue";
 import Facilitator from './components/Facilitator.vue'
-import { authStore } from "@/stores/auth";
-import usePermission from "@/composables/usePermission";
 
 // states
 const isLoaded = ref(false)

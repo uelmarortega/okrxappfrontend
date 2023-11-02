@@ -1,15 +1,6 @@
-// npm dependencies
-import { computed, ref } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { type RouteRecordRaw } from 'vue-router'
 
-// store
-import { userStore } from '@/stores/user'
-
-const userName = computed(
-  () => userStore().entries.find((i: any) => i.user_id == 4)?.profile.full_name
-)
-
-export default [
+export default <(RouteRecordRaw)[]>[
   {
     path: '/',
     name: 'login',
@@ -509,7 +500,8 @@ export default [
           {
             path: 'list',
             name: 'report_outs.list',
-            component: () => import('@/views/Organization/children/ReportOuts/children/List/index.vue'),
+            component: () =>
+              import('@/views/Organization/children/ReportOuts/children/List/index.vue')
           },
           {
             path: ':report_out_id',
@@ -541,7 +533,7 @@ export default [
                   import(
                     '@/views/Organization/children/ReportOuts/children/Detail/children/Kpis/index.vue'
                   )
-              },
+              }
             ]
           }
         ]
@@ -558,22 +550,72 @@ export default [
             path: 'huddle',
             name: 'huddle.index',
             meta: { label: 'Huddle' },
-            component: () => import('@/views/Organization/children/Reports/children/ReportOuts/children/List/index.vue'),
+            component: () =>
+              import(
+                '@/views/Organization/children/Reports/children/ReportOuts/children/List/index.vue'
+              ),
             children: [
               {
                 path: '/',
                 name: 'huddle.list',
-                component: () => import('@/views/Organization/children/Reports/children/ReportOuts/children/List/index.vue'),
-              },
+                component: () =>
+                  import(
+                    '@/views/Organization/children/Reports/children/ReportOuts/children/List/index.vue'
+                  )
+              }
             ]
-          },
+          }
         ]
       },
       {
         path: 'settings',
+        meta: { label: 'Settings' },
         name: 'settings',
-        component: () => import('@/views/Organization/children/Settings/index.vue')
-      }
+        component: () => import('@/views/Organization/children/Settings/index.vue'),
+        redirect: { name: 'settings.general' },
+        children: [
+          {
+            path: 'general',
+            name: 'settings.general',
+            meta: { label: 'General' },
+            component: () =>
+              import('@/views/Organization/children/Settings/children/General/index.vue')
+          },
+          {
+            path: 'macro_instructions',
+            name: 'settings.macro_instructions',
+            meta: { label: 'Macro Instructions' },
+            redirect: { name: 'settings.macro_instructions.list' },
+            component: () =>
+              import('@/views/Organization/children/Settings/children/MacroInstructions/index.vue'),
+            children: [
+              {
+                path: 'list',
+                name: 'settings.macro_instructions.list',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/Settings/children/MacroInstructions/children/List/index.vue'
+                  )
+              },
+              {
+                path: 'tsd_feedback',
+                name: 'settings.macro_instructions.tsd_feedback',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/Settings/children/MacroInstructions/children/TsdFeedback/index.vue'
+                  )
+              }
+            ]
+          }
+        ]
+      },
+
+
+      {
+        path: 'win_win_report_tsd_feedback_form/:win_win_report_id/:tsd_feedback_form_id',
+        name: 'tsd_feedback_form',
+        component: () => import('@/views/Organization/children/WinWinReportTsdFeedbackForm/index.vue'),
+      },
     ]
   },
   {
