@@ -3,7 +3,7 @@
     <Input
       v-model="form[field]"
       class="custom-style h-9"
-      :class="[{'custom-style-disable-hover':hideHover }, {'border-rose-600':form.errors && form.errors.has(field)},{'no-padding' :noPadding},{'no-border': noBorder}]"
+      :class="[{'custom-style-disable-hover':hideHover }, {'border-rose-600':form.errors && form.errors.has(field)},{'no-padding' :noPadding},{'no-border': noBorder}, addClass]"
       :type="type"
       :placeholder="placeholder"
       :autocomplete="autocomplete"
@@ -64,7 +64,7 @@ const props = defineProps({
 </script>
 <style scoped>
 .custom-style{
-  background-color: transparent;
+  background-color: white;
 }
 .custom-style:hover{
   background-color: ghostwhite;

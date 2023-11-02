@@ -12,7 +12,7 @@
     <AddressInformation :profile="profile" />
 
     <!-- personality assessment -->
-    <PersonalityAssessment :personalMissionStatement="personalMissionStatement" />
+    <PersonalityAssessment :personalMissionStatement="personalMissionStatement" :current_member="current_member" />
 
 
     <!-- Personal Goals -->
@@ -39,7 +39,7 @@ const props = defineProps({
   current_member: {
     type: Object as PropType<User>,
     default: null
-  }
+  },
 })
 
 const personalMissionStatement = ref({

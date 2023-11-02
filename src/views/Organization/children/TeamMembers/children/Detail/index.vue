@@ -51,7 +51,7 @@
       </div>
 
       <!-- add conditional load here - check from old hba for structure -->
-      <div class="main-content flex-grow-1 w-full">
+      <div class="main-content flex-grow-1 w-full pb-2">
         <div class="h-full relative flex w-full">
           <div class="flex-grow-1 relative w-full">
             <PerfectScrollbar class="absolute h-full w-full">
@@ -149,7 +149,7 @@ const filteredBreadCrumbs: any = computed(() => {
 const fetch = () => {
   userStore()
     .find(route.params.member_id.toString(), {
-      eager_loads: ['profile', 'currentOrganizationUser']
+      eager_loads: ['profile', 'currentOrganizationUser', 'birdProfile', 'loveLanguage']
     })
     .then(() => {
       loaded.value = true
