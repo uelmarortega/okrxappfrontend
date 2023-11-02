@@ -34,6 +34,7 @@ import { taskPriorityStore } from '@/stores/task/task_priority';
 // relative components
 import V135Model from './components/135Model/index.vue';
 import DateNavigation from './components/DateNavigation/index.vue';
+import { sessionStore } from '@/stores/session/session';
 
 const props = defineProps({
   huddle: {
@@ -43,7 +44,7 @@ const props = defineProps({
 })
 
 // computed
-const currentHuddleUser = computed((): any => huddleUserStore().entries.find((i:any) => i.user_id === huddleUserStore().current_user_id))
+const currentHuddleUser = computed((): any => huddleUserStore().entries.find((i:any) => i.user_id === sessionStore().meta?.current_user_id))
 const taskPriorityFormat = computed(() => currentHuddleUser?.value?.task_priority_format || props.huddle.task_priority_format)
 const currentDate = computed(() => taskPriorityStore().current_date)
 const previousDate = computed(() => {

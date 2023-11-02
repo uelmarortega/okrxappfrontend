@@ -22,7 +22,7 @@
       <div>
         <span class="text-sm"> Individual Scoreboards </span>
       </div>
-      <OkrxDisplays class="mt-3" :okrxDisplayableId="huddle.huddle_id" okrxDisplayableType="huddle" :okrxDisplayType="OkrxDisplayType.User" :ownerId="huddleUserStore().current_user_id" />
+      <OkrxDisplays class="mt-3" :okrxDisplayableId="huddle.huddle_id" okrxDisplayableType="huddle" :okrxDisplayType="OkrxDisplayType.User" :ownerId="sessionStore().meta?.current_user_id" />
     </div>
   </div>
 </template>
@@ -33,6 +33,7 @@ import OkrxDisplayType from "@/enum/modules/okrx/OkrxDisplayType";
 // common components
 import OkrxDisplays from '@/components/atomic-design/molecules/Okrx/OkrxDisplays/index.vue';
 import { huddleUserStore } from "@/stores/huddle/huddle_user";
+import { sessionStore } from "@/stores/session/session";
 
 defineProps({
   huddle: {

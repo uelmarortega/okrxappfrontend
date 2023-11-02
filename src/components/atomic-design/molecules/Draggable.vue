@@ -1,16 +1,19 @@
 <template>
-  <VueDraggableNext :class="className" :list="localList" :handle="handle" :draggable="'.item'" @end="emit('end', $event)"
-    @choose="emit('choose', $event)" @add="emit('add', $event)" @sort="emit('sort', $event)" :move="move" :group="group"
-    :sort="sort" animation="200" ghost-class="ghost" @change="updateSort">
+  <VueDraggableNext :class="(orientation == 'horizontal' ? 'horizontal' : 'list-group') + ' ' + className" :list="localList"
+    :handle="handle" :draggable="'.item'" @end="emit('end', $event)" @choose="emit('choose', $event)"
+    @add="emit('add', $event)" @sort="emit('sort', $event)" :move="move" :group="group" :sort="sort" animation="200"
+    ghost-class="ghost" @change="updateSort">
     <div class="item relative" :class="`${itemClass} ${itemsNoMarginBottom ? '' : 'mb-2'}`"
       v-for="(item, index) in localList" :key="identifierField ? item[identifierField] : index">
-      <slot name="body" v-bind="{ ...item, index }" />
-      <div v-if="!hideHandle"
-        :class="handleButtonTop ? '' : 'translate-y-[-50%] top-[50%]'"
+      <slot name="body" v-bind="{ item, index }" />
+      <div v-if="!hideHandle" :class="handleButtonTop ? '' : 'translate-y-[-50%] top-[50%]'"
         :style="{ top: handleButtonTop }"
         class="active:cursor-grabbing cursor-grab hidden handle default-handle absolute bg-white rounded border translate-x-[-50%] p-[2px]">
         <Fa :icon="['fas', 'grip-dots-vertical']" />
       </div>
+    </div>
+    <div v-if="$slots.footer" slot="footer" role="group" aria-label="Basic example" key="footer" class="_footer">
+      <slot name="footer" />
     </div>
   </VueDraggableNext>
 </template>
@@ -66,6 +69,10 @@ const props = defineProps({
   handleButtonTop: {
     type: String,
   },
+  orientation: {
+    type: String,
+    default: 'vertical'
+  },
 })
 const emit = defineEmits(['sorted', 'end', 'choose', 'add', 'sort'])
 
@@ -85,7 +92,16 @@ watch(() => props.list, () => {
   background: #c8ebfb;
 }
 
-.item:hover > .default-handle {
+.item:hover>.default-handle {
   display: block;
+}
+
+.horizontal {
+  display: inline-block;
+
+  .item {
+    display: inline-block;
+    vertical-align: top;
+  }
 }
 </style>

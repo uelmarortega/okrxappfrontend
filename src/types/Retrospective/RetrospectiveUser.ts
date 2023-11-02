@@ -6,6 +6,7 @@ type RetrospectiveUser = {
 
   role: string,
   is_done: string,
+  order: number,
 
   created_at: string,
   updated_at: string,

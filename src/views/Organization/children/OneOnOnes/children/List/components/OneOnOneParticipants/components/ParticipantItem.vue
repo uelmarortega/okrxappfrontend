@@ -1,19 +1,9 @@
 <template>
   <div class="flex">
     <div class="member">
-      <UserAvatar
-        :id="oneOnOneUser.one_on_one_user_id"
-        class="rounded-full hover:ring-2 hover:ring-green-300"
-        :size="32"
-        :user="user"
-      />
-      <Tooltip
-        ref="tooltip"
-        :triggerElId="oneOnOneUser.one_on_one_user_id"
-        placement="top"
-        size="sm"
-        class="w-40"
-      >
+      <UserAvatar :id="oneOnOneUser.one_on_one_user_id" class="rounded-full hover:ring-2 hover:ring-green-300" :size="32"
+        :user="user" />
+      <Tooltip ref="tooltip" :triggerElId="oneOnOneUser.one_on_one_user_id" placement="top" size="sm" class="w-40">
         <span class="capitalize">{{ user.profile.full_name }} ({{ role }}) </span>
       </Tooltip>
     </div>

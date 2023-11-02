@@ -1,1 +1,1 @@
-<template>dependents</template>
+<template>Dependents</template>

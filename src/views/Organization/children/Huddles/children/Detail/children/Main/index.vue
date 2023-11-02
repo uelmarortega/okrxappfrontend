@@ -1,10 +1,14 @@
 <template>
   <div class="absolute h-full w-full flex flex-col">
     <div class="border-b bg-white p-3 flex items-center">
-      <div class="w-[350px] truncate">
+      <div class="w-[350px] truncate text-lg font-semibold">
           {{ huddle.name }}
       </div>
-      <div class="ml-auto">
+      <div class="mx-auto flex">
+        <MemberTimer class="mr-3" />
+        <SessionTimer />
+      </div>
+      <div>
         <SessionControls v-if="authHuddleUser" :role="authHuddleUser?.role" :sessionableId="huddle.huddle_id" sessionableType="huddle" />
       </div>
     </div>
@@ -12,7 +16,7 @@
       <PerfectScrollbar v-if="isShowingHuddleUsers" class="!absolute member-list bg-slate-50 border-r p-4">
         <HuddleUsers :huddle="huddle" />
       </PerfectScrollbar>
-      <PerfectScrollbar v-if="huddleUserStore().current_user_id && isShowingOkrxDisplay" class="!absolute okrx-display border-r">
+      <PerfectScrollbar v-if="sessionStore().meta?.current_user_id && isShowingOkrxDisplay" class="!absolute okrx-display border-r">
         <OkrxDisplay class="mt-3" :huddle="huddle"/>
       </PerfectScrollbar>
       <div class="absolute main-content bg-gray-200">
@@ -32,18 +36,21 @@ import { useRoute } from "vue-router";
 
 // store
 import { huddleUserStore } from "@/stores/huddle/huddle_user";
+import { authStore } from "@/stores/auth";
+import { sessionStore } from "@/stores/session/session";
 
 // types
 import type { Huddle } from "@/types/Huddle/Huddle";
 
 // common components
 import SessionControls from '@/components/atomic-design/organisms/SessionControls/index.vue'
+import SessionTimer from '@/components/atomic-design/organisms/Timer/SessionTimer/index.vue'
 
 // relative components
 import HuddleUsers from './components/HuddleUsers/index.vue';
 import OkrxDisplay from './components/OkrxDisplay/index.vue';
 import Macros from './components/Macros/index.vue'
-import { authStore } from "@/stores/auth";
+import MemberTimer from './components/MemberTimer/index.vue'
 
 const props = defineProps({
   huddle: {

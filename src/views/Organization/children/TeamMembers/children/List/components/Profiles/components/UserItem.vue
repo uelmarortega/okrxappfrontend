@@ -1,63 +1,7 @@
 <template>
   <div class="flex">
     <div class="member">
-      <UserAvatar
-        :id="profile.user_id"
-        class="rounded-full hover:border-[3px] hover:border-green-300"
-        :size="parseInt(size)"
-        :user="user"
-      />
-
-      <!-- online/offline indicator -->
-      <div
-        :id="'active-indicator-' + profile.user_id"
-        v-if="showOnlineIndicator"
-        class="active-indicator"
-        :class="'active-indicator-' + size"
-      >
-        <div :class="isActive ? 'bg-success' : 'bg-danger'"></div>
-      </div>
-
-      <!-- birthday indicator -->
-      <div
-        :id="'birthday-indicator-' + profile.user_id"
-        v-if="isBirthdayToday"
-        class="birthday-indicator text-danger"
-      >
-        <Fa :icon="['fas', 'cake-candles']" />
-      </div>
-
-      <Tooltip
-        v-if="showOnlineIndicator"
-        ref="tooltip"
-        :triggerElId="'active-indicator-' + profile.user_id"
-        placement="top"
-        size="sm"
-        class="w-[60px] text-center"
-      >
-        <div :class="isActive ? 'text-success' : 'text-danger'">
-          {{ isActive ? 'online' : 'offline' }}
-        </div>
-      </Tooltip>
-
-      <Tooltip
-        v-if="isBirthdayToday"
-        ref="tooltip"
-        :triggerElId="'birthday-indicator-' + profile.user_id"
-        placement="top"
-        size="sm"
-        class="w-40 text-center"
-      >
-        <div class="flex">
-          <div class="mr-2 text-danger">
-            <Fa :icon="['fal', 'cake-candles']" />
-          </div>
-          <div class="text-left">
-            It's <b>{{ profile.first_name }}</b
-            >'s birthday today!
-          </div>
-        </div>
-      </Tooltip>
+      <UserAvatar :id="profile.user_id" class="rounded-full " :size="parseInt(size)" :user="user" isShowOnlineIndicator />
     </div>
 
     <div class="ml-3">
@@ -133,6 +77,7 @@ const isBirthdayToday = computed(() => {
     right: 0px;
     transform: translateX(10%) translateY(10%);
     z-index: 1;
+
     &.active-indicator-small {
       div {
         height: 10px;
