@@ -1,27 +1,53 @@
 <template>
-  <div class="flex">
+  <div class="flex cursor-pointer relative" @click="userSelector.selectUser">
     <div class="mx-auto relative">
-      <SoundMeter v-if="soundMeter" :expandSize="5" :soundMeter="soundMeter" />
-      <UserAvatar :user="user" :size="40" />
+      <div class="rounded-full"
+        :class="(userSelector.isSelectedInControlView.value ? 'ring-warning ring-4 shadow-md' : (userSelector.isSelected.value ? 'ring-primary ring-4 shadow-md' : ''))">
+        <SoundMeter v-if="videoRoomUserComposable.soundMeter.value && !videoRoomUserComposable.isMuted.value" :expandSize="5" :soundMeter="videoRoomUserComposable.soundMeter.value" />
+        <UserAvatar v-if="user" :user="user" :size="40" />
+      </div>
     </div>
+    <div v-if="userSelector.inControlView.value" class="absolute top-[-2px] left-[-2px]"
+      v-tippy="{ content: 'In Control View' }">
+      <ControlIcon class="warning h-[15px]" />
+    </div>
+
+    <!-- online indicator -->
+    <div v-if="videoRoomUserComposable.webrtc.value">
+      <div :class="videoRoomUserComposable.isConnected.value ? 'bg-success' : 'bg-danger'"
+        v-tippy="{ content: (videoRoomUserComposable.isConnected.value ? `<span class='text-success'>Online</span>` : `<span class='text-danger'>Offline</span>`) }"
+        class="absolute h-[10px] w-[10px]  rounded-full bottom-0 right-0"></div>
+
+      <div v-if="videoRoomUserComposable.isMuted.value && videoRoomUserComposable.isConnected.value" class="absolute bottom-[-4px] left-[5px] text-[12px] text-danger" v-tippy="{ content: 'Muted' }">
+        <Fa :icon="['fas', 'volume-xmark']" />
+      </div>
+    </div>
+
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies 
 import { type PropType, computed } from 'vue';
 
+// composables
+import useUserSelector from '@/composables/utils/Session/useUserSelector';
+
 // types
 import type { RetrospectiveUser } from '@/types/Retrospective/RetrospectiveUser';
+
+// enums
+import RemoteFeedType from '@/enum/modules/video_room/RemoteFeedType';
 
 // stores
 import { userStore } from '@/stores/user';
 import { authStore } from '@/stores/auth';
+import { videoRoomStore } from '@/stores/video_room/video_room';
 
 // common components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 import SoundMeter from '@/components/atomic-design/organisms/VideoRoom/components/SoundMeter.vue';
-import { videoRoomStore } from '@/stores/video_room/video_room';
-import RemoteFeedType from '@/enum/modules/video_room/RemoteFeedType';
+import ControlIcon from '@/components/atomic-design/atoms/icons/videoRoom/Control.vue'
+import useVideoRoomUser from '@/composables/utils/VideoRoom/useVideoRoomUser';
 
 const props = defineProps({
   retrospectiveUser: {
@@ -30,15 +56,10 @@ const props = defineProps({
   }
 })
 
+// states
+const userSelector = useUserSelector(props.retrospectiveUser.user_id)
+const videoRoomUserComposable = useVideoRoomUser(props.retrospectiveUser.user_id)
+
 // computed
 const user = computed(() => userStore().entries.find(i => i.user_id == props.retrospectiveUser.user_id))
-const isSelf = computed(() => props.retrospectiveUser.user_id == authStore().user.user_id)
-const soundMeter = computed(() => {
-  if (isSelf.value) {
-    return videoRoomStore().webrtc?.mainHandle?.soundMeter
-  } else {
-    const audio_remote_feed = videoRoomStore().webrtc?.remoteFeeds?.find((feed) => feed.type == RemoteFeedType.Audio)
-    return audio_remote_feed?.soundMeter
-  }
-})
 </script>

@@ -12,7 +12,7 @@
           <template #prefix>
             <Fa :icon="['fal', 'redo']"></Fa>
           </template>
-          Reconduct Huddle
+          Reconduct Session
         </list-group-item>
       </list-group>
     </dropdown>
