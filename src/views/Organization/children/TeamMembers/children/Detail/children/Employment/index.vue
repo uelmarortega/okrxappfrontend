@@ -31,6 +31,7 @@ import type { User } from '@/types/User/User';
 
 const route = useRoute()
 const router = useRouter()
+
 defineProps({
   current_member: {
     type: Object as PropType<User>,
