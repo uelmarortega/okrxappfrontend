@@ -1,0 +1,99 @@
+image: node:16.17.0
+
+definitions:
+  steps:
+    - step: &testbuild
+        name: Build
+        script:
+          - cp .npmrc.pipeline .npmrc
+          - yarn
+        artifacts:
+          - node_modules/**
+
+
+pipelines:
+  default:
+     - step: *testbuild
+
+  branches:
+    dev-master:
+      - step: *testbuild
+
+      - step:
+          name: Deploy
+          deployment: development
+          script:
+            - cp .npmrc.pipeline .npmrc
+            - cp .env.pipeline .env
+            - sed -i "s~APP_ENV=local~APP_ENV=$APP_ENV~g" .env
+            - sed -i "s~VITE_OPENAI_API_KEY=~VITE_OPENAI_API_KEY=$OPENAI_API_KEY~g" .env
+            - sed -i "s~VITE_OPENAI_API_KEY=~VITE_OPENAI_API_KEY=$OPENAI_API_ORG_ID~g" .env
+            - yarn build
+            - pipe: atlassian/aws-s3-deploy:1.1.0
+              variables:
+                AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID # Optional if already defined in the context or OIDC used.
+                AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY # Optional if already defined in the context or OIDC used.
+                AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION # Optional if already defined in the context or OIDC used. 
+                S3_BUCKET: 'dev.okrx.app'
+                ACL: "public-read"
+                LOCAL_PATH: "dist"
+            - pipe: atlassian/aws-cloudfront-invalidate:0.6.0
+              variables:
+                AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID
+                AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
+                AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION
+                DISTRIBUTION_ID: 'ESZV0WUCN76QA'
+    staging:
+      - step: *testbuild
+
+      - step:
+          name: Deploy
+          deployment: staging
+          script:
+            - cp .npmrc.pipeline .npmrc
+            - cp .env.pipeline .env
+            - sed -i "s~APP_ENV=local~APP_ENV=$APP_ENV~g" .env
+            - sed -i "s~VITE_OPENAI_API_KEY=~VITE_OPENAI_API_KEY=$OPENAI_API_KEY~g" .env
+            - sed -i "s~VITE_OPENAI_API_KEY=~VITE_OPENAI_API_KEY=$OPENAI_API_ORG_ID~g" .env
+            - yarn build
+            - pipe: atlassian/aws-s3-deploy:1.1.0
+              variables:
+                AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID # Optional if already defined in the context or OIDC used.
+                AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY # Optional if already defined in the context or OIDC used.
+                AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION # Optional if already defined in the context or OIDC used.
+                S3_BUCKET: 'staging.interviewroom.ai-frontend'
+                ACL: "public-read"
+                LOCAL_PATH: "dist"
+            - pipe: atlassian/aws-cloudfront-invalidate:0.6.0
+              variables:
+                AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID
+                AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
+                AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION
+                DISTRIBUTION_ID: 'E2QTP7A06VH136'
+    master:
+      - step: *testbuild
+
+      - step:
+          name: Deploy
+          deployment: production
+          script:
+            - cp .npmrc.pipeline .npmrc
+            - cp .env.pipeline .env
+            - sed -i "s~APP_ENV=local~APP_ENV=$APP_ENV~g" .env
+            - sed -i "s~VITE_OPENAI_API_KEY=~VITE_OPENAI_API_KEY=$OPENAI_API_KEY~g" .env
+            - sed -i "s~VITE_OPENAI_API_KEY=~VITE_OPENAI_API_KEY=$OPENAI_API_ORG_ID~g" .env
+            - yarn build
+            - pipe: atlassian/aws-s3-deploy:1.1.0
+              variables:
+                AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID # Optional if already defined in the context or OIDC used.
+                AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY # Optional if already defined in the context or OIDC used.
+                AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION # Optional if already defined in the context or OIDC used.
+                S3_BUCKET: 'prod.interviewroom.ai-frontend'
+                ACL: "public-read"
+                LOCAL_PATH: "dist"
+            - pipe: atlassian/aws-cloudfront-invalidate:0.6.0
+              variables:
+                AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID
+                AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
+                AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION
+                DISTRIBUTION_ID: 'E3LJ07SFSL96TE'
