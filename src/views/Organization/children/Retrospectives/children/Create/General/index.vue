@@ -21,7 +21,7 @@
               Schedule
             </label>
             <div class="flex-grow">
-              <FormInput :form="form" field="start_date" />
+              <DatePicker id="start_date" :form="form" field="start_date" :min-date="new Date()" />
             </div>
           </div>
           <div class="space-y-2">
@@ -38,22 +38,84 @@
         <label for="facilitator" class="text-[.875rem] leading-normal text-gray-600 font-normal"
           >Facilitator</label
         >
-        <FormInput :form="form" field="name" />
-        <span class="text-gray-500 font-normal">You can add multiple entries</span>
+        <div
+          class="grid grid-cols-3 items-center gap-1 border border-gray-300 rounded p-1"
+          v-if="facilitators.length"
+        >
+          <div
+            class="flex items-center justify-between gap-x-2 bg-gray-200 px-2 py-1.5 rounded cursor-auto"
+            v-for="facilitator in facilitators"
+            :key="facilitator.user_id"
+          >
+            <div class="flex items-center gap-x-1">
+              <UserAvatar class="rounded-full" :size="40" :user="facilitator" />
+              <div>
+                <p class="text-base font-normal leading-normal text-gray-600">
+                  {{ facilitator.profile?.full_name }}
+                </p>
+                <p class="text-sm font-normal leading-normal text-gray-600">
+                  {{ facilitator.profile?.role }}
+                </p>
+              </div>
+            </div>
+            <div>
+              <Fa
+                :icon="['fal', 'times']"
+                size="lg"
+                class="text-red-500 cursor-pointer"
+                @click="removeFacilitator(facilitator)"
+              />
+            </div>
+          </div>
+        </div>
+        <SearchSelect
+          ref="facilitatorSelect"
+          label="Facilitators"
+          @selectedItem="handleFacilitatorSelected"
+          :exclude-user-ids="form.participants.map((participant: any) => participant.user_id)"
+        />
+        <span class="text-gray-400 text-base font-normal">You can add multiple entries</span>
       </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
+//components
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import Textarea from '@/components/atomic-design/atoms/Textarea.vue'
 import TimeSelect from '@/components/atomic-design/molecules/TimeSelect.vue'
+import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
+import SearchSelect from '@/components/atomic-design/molecules/User/SearchSelect.vue'
+import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 
-defineProps({
+//vue
+import { ref } from 'vue'
+
+//types
+import type { User } from '@/types/User/User'
+
+const props = defineProps({
   form: {
     type: Object,
     required: true
   }
 })
+
+const facilitatorSelect = ref<typeof SearchSelect | null>(null)
+const facilitators = ref<User[]>([])
+
+function handleFacilitatorSelected(user: User) {
+  props.form.participants.push({ user_id: user.user_id, role: 'facilitator' })
+  facilitators.value.push(user)
+  facilitatorSelect.value?.clear()
+}
+
+function removeFacilitator(facilitator: User) {
+  props.form.participants = props.form.participants.filter(
+    (participant: { user_id: number }) => participant.user_id !== facilitator.user_id
+  )
+
+  facilitators.value = facilitators.value.filter((f) => f.user_id !== facilitator.user_id)
+}
 </script>

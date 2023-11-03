@@ -6,7 +6,7 @@
       :id="idProp"
       :name="name"
       :required="required"
-      class="w-4 h-4 text-blue-600 bg-white border-gray-500 focus:ring-blue-300 focus:ring-[3px] focus:ring-offset-0"
+      class="w-4 h-4 text-blue-600 bg-white border-gray-500 focus:ring-blue-300 focus:ring-[3px] focus:ring-offset-0 disabled:bg-gray-200 disabled:checked:bg-blue-300"
       :checked="checked"
       :disabled="disabled || readonly"
       @change="$emit('update:modelValue', $event.target.value)"
