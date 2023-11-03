@@ -16,6 +16,7 @@
     >
       {{ form.errors.get(field) }}
     </div>
+    </div>
   </template>
   <script setup>
   //npm
@@ -74,7 +75,6 @@
   function focusVisible(){
     inputField.value.focus()
   }
-})
 </script>
 <style scoped>
 .custom-style{
