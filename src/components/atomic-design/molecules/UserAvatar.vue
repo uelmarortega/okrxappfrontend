@@ -14,8 +14,18 @@
       <div :class="isOnline ? 'bg-success' : 'bg-danger'"></div>
     </div>
 
+
+    <Tooltip v-if="isShowOnlineIndicator" ref="tooltip" :triggerElId="'active-indicator-' + user.profile?.user_id"
+      placement="top" size="sm" class="w-[60px] text-center">
+      <div :class="isOnline ? 'text-success' : 'text-danger'">
+        {{ isOnline ? 'online' : 'offline' }}
+      </div>
+    </Tooltip>
+
+
     <!-- birthday indicator -->
-    <div :id="'birthday-indicator-' + user.profile?.user_id" v-if="isBirthdayToday" class="birthday-indicator text-danger">
+    <div :id="'birthday-indicator-' + user.profile?.user_id" v-if="isBirthdayToday"
+      class="birthday-indicator text-danger">
       <Fa :icon="['fas', 'cake-candles']" />
     </div>
   </div>
@@ -28,6 +38,7 @@ import { isSameDay } from 'date-fns';
 import { computed, type PropType } from 'vue';
 import Avatar from '../atoms/Avatar.vue';
 import type { User } from '@/types/User/User';
+import Tooltip from '@/components/atomic-design/atoms/Tooltip.vue'
 
 // stores
 import { organizationUserPresenceStore } from '@/stores/organization/organization_user_presence';
@@ -59,3 +70,42 @@ const isBirthdayToday = computed(() => {
   }
 })
 </script>
+
+<style lang="scss" scoped>
+.active-indicator {
+  position: absolute;
+  bottom: 0px;
+  right: 0px;
+  transform: translateX(10%) translateY(10%);
+  z-index: 1;
+
+  &.active-indicator-small {
+    div {
+      height: 10px;
+      width: 10px;
+    }
+  }
+
+  div {
+    height: 15px;
+    width: 15px;
+    border-radius: 50%;
+    border: 2px solid white;
+  }
+
+  .bg-success {
+    background-color: #34d188 !important;
+  }
+
+  .bg-danger {
+    background-color: #ff4e66 !important;
+  }
+}
+
+.birthday-indicator {
+  position: absolute;
+  top: -5px;
+  left: 0px;
+  z-index: 1;
+}
+</style>

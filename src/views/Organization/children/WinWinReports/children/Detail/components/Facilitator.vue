@@ -1,6 +1,6 @@
 <template>
   <div class="pl-3">
-    <div class="flex items-center">
+    <div v-if="facilitator" class="flex items-center">
       <div class="mr-2">
         <UserAvatar :user="facilitator" />
       </div>
@@ -8,7 +8,7 @@
         <div>
           {{ facilitator.profile?.full_name }}
         </div>
-        <div class="text-gray-500">
+        <div class="text-gray-500 text-sm">
           {{ facilitator.profile?.role }}
         </div>
       </div>
@@ -22,7 +22,6 @@ import { computed, type PropType } from 'vue';
 
 // types
 import type { WinWinReport } from '@/types/WinWinReport/WinWinReport';
-import type { User } from '@/types/User/User';
 
 // stores
 import { userStore } from '@/stores/user';
@@ -38,5 +37,5 @@ const props = defineProps({
 })
 
 // computed
-const facilitator = computed<User>(() => userStore().entries.find((i: any) => i.user_id == props.winWinReport.facilitator_id))
+const facilitator = computed(() => userStore().entries.find((i: any) => i.user_id == props.winWinReport.facilitator_id))
 </script>

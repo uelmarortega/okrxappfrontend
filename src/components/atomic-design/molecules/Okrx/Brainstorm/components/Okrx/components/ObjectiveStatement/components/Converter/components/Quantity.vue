@@ -20,7 +20,7 @@
         </div>
       </div>
       <div class="mt-3">
-        <Toggle v-model="form.enable_stretch_target" label="Small" />
+        <Toggle v-model="form.enable_stretch_target" />
       </div>
       <div v-if="form.enable_stretch_target == 1" class="grid grid-cols-8 space-x-3">
         <div class="flex col-span-3 items-center">

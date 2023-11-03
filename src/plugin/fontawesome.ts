@@ -90,6 +90,7 @@ import {
   faTimer,
   faAngleUp,
   faAngleDown,
+  faCopy,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -152,6 +153,7 @@ import {
 import {
   faBoxArchive as faBoxArchiveDuotone,
   faCommentsQuestion as faCommentsQuestionDuotone,
+  faMessages as faMessagesDuotone,
 } from '@fortawesome/pro-duotone-svg-icons'
 
 library.add(
@@ -297,6 +299,8 @@ library.add(
   faCircleO,
   faFlagSwallowtail,
   faTimer,
+  faCopy,
+  faMessagesDuotone,
   faCalendarSolid,
   faCakeCandlesSolid,
   faAngleUp,

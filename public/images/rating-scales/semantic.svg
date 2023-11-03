@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="33" viewBox="0 0 60 33">
+  <g id="Group_5128" data-name="Group 5128" transform="translate(-34.87 -21.039)">
+    <text id="A" transform="translate(39.87 32.039)" fill="#787e95" font-size="10" font-family="SegoeUI, Segoe UI" letter-spacing="0.003em"><tspan x="0" y="0">A</tspan></text>
+    <text id="Z" transform="translate(83.87 32.039)" fill="#787e95" font-size="10" font-family="SegoeUI, Segoe UI" letter-spacing="0.003em"><tspan x="0" y="0">Z</tspan></text>
+    <g id="Rectangle_3104" data-name="Rectangle 3104" transform="translate(56.87 38.039)" fill="#f3f4f7" stroke="#b9bac1" stroke-width="1" stroke-dasharray="2 1">
+      <rect width="16" height="16" rx="8" stroke="none"/>
+      <rect x="0.5" y="0.5" width="15" height="15" rx="7.5" fill="none"/>
+    </g>
+    <g id="Rectangle_3105" data-name="Rectangle 3105" transform="translate(78.87 38.039)" fill="#f3f4f7" stroke="#b9bac1" stroke-width="1" stroke-dasharray="2 1">
+      <rect width="16" height="16" rx="8" stroke="none"/>
+      <rect x="0.5" y="0.5" width="15" height="15" rx="7.5" fill="none"/>
+    </g>
+    <g id="Rectangle_3106" data-name="Rectangle 3106" transform="translate(34.87 38.039)" fill="#f3f4f7" stroke="#b9bac1" stroke-width="1" stroke-dasharray="2 1">
+      <rect width="16" height="16" rx="8" stroke="none"/>
+      <rect x="0.5" y="0.5" width="15" height="15" rx="7.5" fill="none"/>
+    </g>
+  </g>
+</svg>
