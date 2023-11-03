@@ -507,8 +507,6 @@ export default <(RouteRecordRaw)[]>[
             name: 'report_outs.list',
             component: () =>
               import('@/views/Organization/children/ReportOuts/children/List/index.vue')
-            component: () =>
-              import('@/views/Organization/children/ReportOuts/children/List/index.vue')
           },
           {
             path: ':report_out_id',
