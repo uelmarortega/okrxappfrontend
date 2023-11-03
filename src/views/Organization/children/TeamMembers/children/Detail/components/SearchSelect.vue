@@ -12,20 +12,20 @@
             @click="showQuery"   ref="inputField" 
             :disabled="disabled" 
             :readonly="readOnlyEnable" />
-        <div class="flex absolute w-[222px] right-2 h-10 items-center p-1 "  v-if="!disabled && !readOnlyEnable" >
+        <div class="flex absolute w-[222px] right-3 h-10 items-center p-1 "  v-if="!disabled && !readOnlyEnable" >
             <Fa v-if="selectedItem" :icon="['fal', 'times']" class="pr-1 pl-1 bg-white hover:text-rose-600" @click="removeItem" />
             <Fa  v-else :icon="['fal', 'chevron-down']"  class="bg-white p-1" @click="showQuery"/>
         </div>
     </div>
-    <div class="relative w-[220px]">
+    <div class="relative w-[220px] ">
         <InfiniteScroll
             v-if="specialShowOptions"
             :query="query"
             :store="store"
             identifier-field="organization_id"
-            class="!absolute w-full max-h-[350px] top-full translate-y-[1px] ">
+            class="!absolute w-full max-h-[350px] top-full translate-y-[1px] z-50 bg-white border drop-shadow-md">
             <template v-slot:body="item">
-                <div class="flex cursor-pointer px-3 py-3 hover:bg-gray-50" @click="selectItem(item)" v-if="hideEntry(item)">
+                <div class="flex cursor-pointer px-3 py-3 hover:bg-gray-50  items-center" @click="selectItem(item)" v-if="hideEntry(item)">
                     <UserAvatar v-if="item && showAvatar"  :size="40" :user="item"/>
                     <div class="flex-col pl-1">
                        <div class=" text-[14px]" v-for="text in displayText" :key="text"> 
