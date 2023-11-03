@@ -9,7 +9,8 @@
               :value="selected"
               @input="handleChange"
               @change="searchInput = $event.target.value"
-              class="text-sm border border-gray-300 rounded pr-[25px] pl-3 py-2"
+              class="text-sm border border-gray-300 pr-[25px] pl-3 py-2"
+              :class="[hasAppended ? 'rounded-l-none rounded-r-md' : 'rounded']"
               placeholder="Select Huddle"
             />
 
@@ -75,7 +76,8 @@ const props = defineProps({
   excludeHuddleIds: {
     type: Array
   },
-  useSlot: Boolean
+  useSlot: Boolean,
+  hasAppended: Boolean,
 })
 
 const isLoaded = ref(false)

@@ -88,6 +88,8 @@ import {
   faCircleO,
   faFlagSwallowtail,
   faTimer,
+  faAngleUp,
+  faAngleDown,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -297,6 +299,8 @@ library.add(
   faTimer,
   faCalendarSolid,
   faCakeCandlesSolid,
+  faAngleUp,
+  faAngleDown,
 )
 
 export default {

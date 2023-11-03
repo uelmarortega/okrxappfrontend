@@ -509,7 +509,8 @@ export default [
           {
             path: 'list',
             name: 'report_outs.list',
-            component: () => import('@/views/Organization/children/ReportOuts/children/List/index.vue'),
+            component: () =>
+              import('@/views/Organization/children/ReportOuts/children/List/index.vue')
           },
           {
             path: ':report_out_id',
@@ -541,7 +542,41 @@ export default [
                   import(
                     '@/views/Organization/children/ReportOuts/children/Detail/children/Kpis/index.vue'
                   )
+              }
+            ]
+          },
+          {
+            path: 'create',
+            name: 'report_outs.create',
+            component: () =>
+              import('@/views/Organization/children/ReportOuts/children/Create/index.vue'),
+            meta: { label: 'Create New' },
+            redirect: { name: 'report_outs.create.general' },
+            children: [
+              {
+                path: 'general',
+                name: 'report_outs.create.general',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/ReportOuts/children/Create/children/General/index.vue'
+                  )
               },
+              {
+                path: 'reporting_groups',
+                name: 'report_outs.create.reporting_groups',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/ReportOuts/children/Create/children/ReportingGroup/index.vue'
+                  )
+              },
+              {
+                path: 'collaboratos',
+                name: 'report_outs.create.collaborators',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/ReportOuts/children/Create/children/Collaborators/index.vue'
+                  )
+              }
             ]
           }
         ]
@@ -558,15 +593,21 @@ export default [
             path: 'huddle',
             name: 'huddle.index',
             meta: { label: 'Huddle' },
-            component: () => import('@/views/Organization/children/Reports/children/ReportOuts/children/List/index.vue'),
+            component: () =>
+              import(
+                '@/views/Organization/children/Reports/children/ReportOuts/children/List/index.vue'
+              ),
             children: [
               {
                 path: '/',
                 name: 'huddle.list',
-                component: () => import('@/views/Organization/children/Reports/children/ReportOuts/children/List/index.vue'),
-              },
+                component: () =>
+                  import(
+                    '@/views/Organization/children/Reports/children/ReportOuts/children/List/index.vue'
+                  )
+              }
             ]
-          },
+          }
         ]
       },
       {

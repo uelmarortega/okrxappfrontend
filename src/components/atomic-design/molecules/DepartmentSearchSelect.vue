@@ -8,7 +8,8 @@
             :value="selected"
             @input="handleChange"
             @change="searchInput = $event.target.value"
-            class="text-sm border border-gray-300 rounded pr-[25px] pl-3 py-2"
+            class="text-base border border-gray-300 pr-[25px] pl-3"
+            :class="[hasAppended ? 'rounded-l-none rounded-r-md' : 'rounded', padding]"
             placeholder="Select Department"
           />
 
@@ -51,7 +52,7 @@
 
 <script setup lang="ts">
 //npm dependencies
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed } from 'vue'
 import { Button } from 'flowbite-vue'
 
 // common components
@@ -73,14 +74,31 @@ const props = defineProps({
   selectedDepartment: {
     type: Number
   },
-  useSlot: Boolean
+  size: {
+    type: String,
+    default: 'sm',
+  },
+  useSlot: Boolean,
+  hasAppended: Boolean,
+  eagerLoad: Array,
 })
 
 const isLoaded = ref(false)
 const clientSearchInput = ref(null)
 const query = computed(() => {
   return {
-    search: searchInput.value
+    search: searchInput.value,
+    eager_loads: props.eagerLoad
+  }
+})
+
+const padding = computed(() => {
+  if (props.size === 'sm') {
+    return 'py-1'
+  } else if (props.size === 'md') {
+    return 'py-[0.375rem]'
+  } else if (props.size === 'lg') {
+    return 'py-4'
   }
 })
 

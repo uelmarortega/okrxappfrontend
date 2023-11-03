@@ -8,7 +8,7 @@
     >
     <select
       id="selects"
-      class="select-icon border border-gray-300 text-gray-900 text-base block w-full no-focus no-focus-visible focus:ring-2 focus:ring-blue-300"
+      class="select-icon border border-gray-300 text-gray-900 text-base block w-full no-focus-visible focus:ring-2 focus:ring-blue-300"
       :class="padding + rounded"
       @change="handleUpdate"
     >
@@ -61,7 +61,7 @@ const rounded = computed(() => {
   if (props.hasAppended) {
     return ' rounded-l-md'
   } else {
-    return ' rounded-lg'
+    return ' rounded-lg no-focus'
   }
 })
 
