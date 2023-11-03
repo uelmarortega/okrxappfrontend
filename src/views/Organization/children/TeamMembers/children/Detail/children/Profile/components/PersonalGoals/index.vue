@@ -1,5 +1,5 @@
 <template>
-    <div class="mb-5">
+    <div class="mb-[80px]">
       <div class="flex items-center relative">
            <label class="text-gray-800" style="font-size: 15px">
             Personal Goals
