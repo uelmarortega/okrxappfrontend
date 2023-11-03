@@ -84,34 +84,7 @@
   function onChange(newValue) {
     emits('update:modelValueFormSelect', {value:event.target.value, for:props.for})
   }
-  
-})
 
-const emits = defineEmits(['update:modelValueFormSelect'])
-
-
-const padding = computed(() => {
-  if (props.size === 'sm') {
-    return 'py-1'
-  } else if (props.size === 'md') {
-    return 'py-2.5'
-  } else if (props.size === 'lg') {
-    return 'py-4'
-  }
-  return props.size
-})
-
-const widthSize = computed(() => {
-  if(props.widthSize === ''){
-    return ''
-  } else{
-    return props.widthSize
-  }
-})
-
-function onChange(newValue) {
-  emits('update:modelValueFormSelect', {value:event.target.value, for:props.for})
-}
 </script>
 
 <style scoped>

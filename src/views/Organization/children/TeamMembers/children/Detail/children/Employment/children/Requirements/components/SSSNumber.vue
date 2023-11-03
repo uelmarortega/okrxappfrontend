@@ -47,7 +47,9 @@ const props = defineProps({
   }
 
   onMounted(async() => {
-    form.value.fill(props.employment_requirement)
+    if(props.employment_requirement){
+      form.value.fill(props.employment_requirement)
+    }
   })
   
   </script>
