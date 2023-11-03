@@ -50,6 +50,7 @@ import Button from "@/components/atomic-design/atoms/Button.vue";
 
 // relative components
 import RetiredOkrxs from './components/RetiredOkrxs.vue'
+import { sessionStore } from "@/stores/session/session";
 
 const props = defineProps({
   huddle: {
@@ -67,7 +68,7 @@ const okrxableId = computed(() => {
   if (okrxableType.value == 'huddle') {
     return props.huddle?.huddle_id
   } else {
-    return huddleUserStore().current_user_id
+    return sessionStore().meta?.current_user_id
   }
 })
 

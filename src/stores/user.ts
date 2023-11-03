@@ -1,7 +1,18 @@
-import useCrud from '@/composables/pinia/useCrud'
+// npm dependencies
 import { defineStore } from 'pinia'
+import axios from 'axios'
+
+// composables
+import useCrud from '@/composables/pinia/useCrud'
+
+// types
+import type { User } from '@/types/User/User'
+
+// stores
 import { organizationStore } from './organization/organization'
 import { profileStore } from './profile'
+import { employmentRequirementStore } from './employment/employment_requirement'
+import { employmentProfileStore } from './employment/employment_profiles'
 
 export const userStore = defineStore('user', () => {
   const crud = useCrud({
@@ -20,8 +31,57 @@ export const userStore = defineStore('user', () => {
       if (user.profile) {
         profileStore().insert(user.profile)
       }
+
+      if (user.employment_requirement) {
+        employmentRequirementStore().insert(user.employment_requirement)
+      }
+
+      if (user.employment_details) {
+        employmentProfileStore().insert(user.employment_profile)
+      }
     }
   })
+
+  const deactivateUser  = (
+    id: number,
+    abort_controller: AbortController|null = null,
+    immediate: boolean = false
+  ) => {
+    return new Promise((resolve, reject) => {
+      axios
+        .post(import.meta.env.VITE_BACKEND_URL + `/api/users/` + id+`/deactivate`, {
+          signal: abort_controller ? abort_controller.signal : null
+        })
+        .then(({ data: { data } }) => {
+          crud.insert(data)
+          resolve(data)
+        })
+        .catch((error) => {
+          reject(error)
+        })
+    })
+  }
+  
+
+  const reactivateUser  = (
+    id: number,
+    abort_controller: AbortController|null = null,
+    immediate: boolean = false
+  ) => {
+    return new Promise((resolve, reject) => {
+      axios
+        .post(import.meta.env.VITE_BACKEND_URL + `/api/users/` + id+`/reactivate`, {
+          signal: abort_controller ? abort_controller.signal : null
+        })
+        .then(({ data: { data } }) => {
+          crud.insert(data)
+          resolve(data)
+        })
+        .catch((error) => {
+          reject(error)
+        })
+    })
+  }
 
   const resendInvitation = (
     id: number,
@@ -43,9 +103,11 @@ export const userStore = defineStore('user', () => {
     })
   }
 
-
   return {
     ...crud,
+    entries: crud.entries.value as User[],
+    deactivateUser,
+    reactivateUser,
     resendInvitation
   }
 })

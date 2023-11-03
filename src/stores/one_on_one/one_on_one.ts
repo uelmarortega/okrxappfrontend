@@ -6,6 +6,9 @@ import { videoRoomStore } from '../video_room/video_room'
 import { sessionStore } from '../session/session'
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 
+// composables
+import useDateNavigation from '@/composables/utils/OneOnOne/useDateNavigation'
+
 export const oneOnOneStore = defineStore('one_on_one', () => {
   const crud = useCrud({
     resource: {
@@ -48,6 +51,7 @@ export const oneOnOneStore = defineStore('one_on_one', () => {
   return {
     ...crud,
     entries: crud.entries.value as OneOnOne[],
-    listen
+    listen,
+    ...useDateNavigation()
   }
 })
