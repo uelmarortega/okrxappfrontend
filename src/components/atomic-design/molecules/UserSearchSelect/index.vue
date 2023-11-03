@@ -10,7 +10,7 @@
             </div>
             <Input v-model="searchInput"
               class="text-sm border border-gray-300 rounded-md pl-[50px] pr-[25px] h-[40px] px-3"
-              :placeholder="`Select a ${label}`" :debounce="500" />
+              :placeholder="`Select a ${label}`" :debounce="500" @click="loadUser" />
 
             <button v-if="selected" type="button" class="absolute inset-y-0 right-2 flex items-center hover:text-red-500"
               @click="clear">
@@ -24,12 +24,11 @@
       </template>
 
       <template #content>
-        <InfiniteScroll :query="query" :store="userStore()" identifierField="user_id"
-          class="w-full max-h-[200px] top-full translate-y-[1px]">
+        <InfiniteScroll v-if="loaded && selected" :query="{ search: searchInput }" :store="userStore()"
+          identifierField="user_id" class="w-full max-h-[200px] top-full translate-y-[1px]">
           <template v-slot:body="item">
             <!-- item -->
-            <div class="flex px-3 py-1 items-center" @click="select(item)"
-              v-if="item.profile.first_name.toLowerCase().includes(searchInput.toLowerCase())">
+            <div class="flex px-3 py-1 items-center" @click="select(item)">
               <slot v-if="useSlot" v-bind="item" />
             </div>
           </template>
@@ -54,6 +53,7 @@ import Avatar from '@/components/atomic-design/atoms/Avatar.vue'
 // stores
 import { userStore } from '@/stores/user'
 
+const loaded = ref(false)
 const searchInput = ref('')
 const selected = ref(null)
 const emits = defineEmits(['selectedItem', 'clearItem'])
@@ -81,10 +81,14 @@ const noImage = computed(() => {
   return '/src/assets/images/avatar/avatar.svg'
 })
 
+function loadUser() {
+  loaded.value = true
+}
+
 function select(item: any) {
   emits('selectedItem', item)
-  selected.value = item
-  searchInput.value = item.profile.full_name
+  selected.value = item.profile.full_name
+  // searchInput.value = item.profile.full_name
 }
 
 function clear() {
