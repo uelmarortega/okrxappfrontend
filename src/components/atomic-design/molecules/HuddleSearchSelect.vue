@@ -1,7 +1,7 @@
 <template>
   <div class="w-100">
     <Dropdown align="right" fullWidth>
-      <template #trigger>
+      <template #trigger="{ show }">
         <div class="relative" @click="isLoaded = true">
           <div class="relative">
             <Input
@@ -9,6 +9,7 @@
               :value="selected"
               @input="handleChange"
               @change="searchInput = $event.target.value"
+              @keydown.enter="show"
               class="text-sm border border-gray-300 pr-[25px] pl-3 py-2"
               :class="[hasAppended ? 'rounded-l-none rounded-r-md' : 'rounded']"
               placeholder="Select Huddle"
@@ -54,7 +55,7 @@
 
 <script setup lang="ts">
 //npm dependencies
-import { ref, computed } from 'vue'
+import { ref, computed, nextTick } from 'vue'
 import { Button } from 'flowbite-vue'
 
 // common components
@@ -69,7 +70,7 @@ import { huddleStore } from '@/stores/huddle/huddle'
 import { useDebounceFn } from '@vueuse/core'
 
 const searchInput = ref('')
-const selected = ref('')
+const selected = ref(null)
 const emits = defineEmits(['selectedItem', 'clearItem'])
 
 const props = defineProps({
@@ -77,7 +78,7 @@ const props = defineProps({
     type: Array
   },
   useSlot: Boolean,
-  hasAppended: Boolean,
+  hasAppended: Boolean
 })
 
 const isLoaded = ref(false)
@@ -91,17 +92,15 @@ const query = computed(() => {
 })
 
 function select(item: any) {
-  emits('selectedItem', item)
   selected.value = item.name
   searchInput.value = ''
+  emits('selectedItem', item)
 }
 
 function clear() {
   emits('clearItem')
-  selected.value = ''
+  selected.value = null
   searchInput.value = ''
-
-  huddleSearchInput.value?.focus()
 }
 
 const handleChange = useDebounceFn((event) => {

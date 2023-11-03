@@ -71,8 +71,8 @@ const selected = ref('')
 const emits = defineEmits(['selectedItem', 'clearItem'])
 
 const props = defineProps({
-  selectedDepartment: {
-    type: Number
+  excludeDepartmentIds: {
+    type: Array
   },
   size: {
     type: String,
@@ -88,7 +88,8 @@ const clientSearchInput = ref(null)
 const query = computed(() => {
   return {
     search: searchInput.value,
-    eager_loads: props.eagerLoad
+    eager_loads: props.eagerLoad,
+    exceptions: props.excludeDepartmentIds
   }
 })
 

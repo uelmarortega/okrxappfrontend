@@ -14,6 +14,7 @@
         label="Team Member"
         size="sm"
         @selectedItem="handleSelectTeamMember"
+        @keydown.enter.prevent="handleSelectTeamMember"
         :exclude-user-ids="selectedUserIds"
         has-appended
       />
@@ -22,6 +23,7 @@
         ref="huddleSelect"
         id="client"
         @selected-item="handleSelectHuddle"
+        @keydown.enter.prevent="handleSelectHuddle"
         :exclude-huddle-ids="selectedUserIds"
         useSlot
         has-appended
@@ -38,7 +40,8 @@
         ref="departmentSelect"
         id="department"
         @selected-item="handleSelectDepartment"
-        @clearItem=""
+        @keydown.enter.prevent="handleSelectDepartment"
+        :exclude-department-ids="selectedDepartmentIds"
         useSlot
         has-appended
         size="lg"
@@ -72,6 +75,8 @@ const props = defineProps({
 })
 
 const selectedUserIds = ref<number[]>([])
+const selectedHuddleIds = ref<number[]>([])
+const selectedDepartmentIds = ref<number[]>([])
 const selectedGroup = ref('individual')
 const individualSelect = ref<typeof SearchSelect>()
 const huddleSelect = ref<typeof HuddleSearchSelect>()
@@ -117,7 +122,7 @@ function handleCustomSelect(event: any) {
   event.target.value = ''
 }
 
-async function handleSelectHuddle(huddle: Huddle) {
+function handleSelectHuddle(huddle: Huddle) {
   const huddle_users = huddle.huddle_users.map((huddle_user, index) => {
     selectedUserIds.value.push(huddle_user.user.user_id)
     return {
@@ -128,6 +133,8 @@ async function handleSelectHuddle(huddle: Huddle) {
     }
   })
 
+  selectedHuddleIds.value.push(huddle.huddle_id)
+
   emit('selected', {
     children: huddle_users,
     reporter: huddle,
@@ -135,12 +142,12 @@ async function handleSelectHuddle(huddle: Huddle) {
     reporter_id: huddle.huddle_id
   })
 
-  await nextTick
   huddleSelect.value?.clear()
 }
 
 async function handleSelectDepartment(department: Department) {
   const department_huddles = department.huddles?.map((huddle) => {
+    selectedHuddleIds.value.push(huddle.huddle_id)
     return {
       reporter_id: huddle.huddle_id,
       reporter_type: 'huddle',
@@ -159,6 +166,8 @@ async function handleSelectDepartment(department: Department) {
         })
     }
   })
+
+  selectedDepartmentIds.value.push(department.department_id)
 
   emit('selected', {
     reporter_id: department.department_id,

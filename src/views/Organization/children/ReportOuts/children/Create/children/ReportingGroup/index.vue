@@ -63,14 +63,13 @@ function handleSelected(reporter: Reporter) {
 }
 
 function handleRemove(reporter: Reporter) {
-  console.log('remove', reporter)
   props.form.participants.reporters = props.form.participants.reporters.filter((r: Reporter) => {
-    if (r.reporter_type !== reporter.reporter_type) {
-      return false
-    }
-
-    return r.reporter_id !== reporter.reporter_id
+    return r.reporter_id !== reporter.reporter_id  
+  }).map((reporter: Reporter, index: number) => {
+    return {...reporter, sort: index + 1 }
   })
+  sort.value--
+  console.log('after remove', props.form.participants.reporters)
 }
 
 function sortUp(reporter: Reporter) {
@@ -85,8 +84,6 @@ function sortUp(reporter: Reporter) {
       return item
     })
   }
-
-  console.log('resort', props.form.participants.reporters)
 }
 
 function sortDown(reporter: Reporter) {
@@ -101,7 +98,5 @@ function sortDown(reporter: Reporter) {
       return item
     })
   }
-
-  console.log('resort down', props.form.participants.reporters)
 }
 </script>
