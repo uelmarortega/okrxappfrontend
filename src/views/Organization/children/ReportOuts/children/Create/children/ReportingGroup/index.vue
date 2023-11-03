@@ -59,7 +59,6 @@ const sort = ref(1)
 
 function handleSelected(reporter: Reporter) {
   props.form.participants.reporters.push({ ...reporter, sort: sort.value++ })
-  console.log(props.form.participants.reporters)
 }
 
 function handleRemove(reporter: Reporter) {
@@ -69,7 +68,6 @@ function handleRemove(reporter: Reporter) {
     return {...reporter, sort: index + 1 }
   })
   sort.value--
-  console.log('after remove', props.form.participants.reporters)
 }
 
 function sortUp(reporter: Reporter) {
