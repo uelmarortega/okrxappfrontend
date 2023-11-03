@@ -4,25 +4,33 @@
     <div class="w-[600px] bg-white rounded">
       <div class="flex px-4 py-4">
         <div>
-          <h3 class="text-2xl font-bold">Select Users</h3>
+          <h3 class="text-2xl font-bold">{{ label }}</h3>
         </div>
         <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
       </div>
       <div>
         <div class="p-4">
-          <SearchSelect ref="searchSelect" @selectedItem="handleSelectedItem" :exclude-user-ids="computedExcludeUserIds" />
+          <SearchSelect
+            ref="searchSelect"
+            @selectedItem="handleSelectedItem"
+            :exclude-user-ids="computedExcludeUserIds"
+          />
 
           <div class="mt-3" v-if="selectedUsers.length > 0">
-            <div class="text-sm text-gray-600 mb-2">
-              Selected Users
-            </div>
-            
-            <Item class="mr-3 mb-3" :user="user" v-for="user in selectedUsers" :key="user.user_id" @remove="handleRemove" />
+            <div class="text-sm text-gray-600 mb-2">Selected Users</div>
+
+            <Item
+              class="mr-3 mb-3"
+              :user="user"
+              v-for="user in selectedUsers"
+              :key="user.user_id"
+              @remove="handleRemove"
+            />
           </div>
         </div>
         <div class="flex mt-5 p-3 border-t">
           <div class="ml-auto">
-            <button class="mr-5" @click="hide"> Cancel </Button>
+            <button class="mr-5" @click="hide">Cancel</button>
             <Button :disabled="selectedUsers.length == 0" @click="submit" variant="primary">
               Submit
             </Button>
@@ -34,24 +42,28 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref } from 'vue';
+import { computed, ref } from 'vue'
 
 // types
-import { type User } from '@/types/User/User';
+import { type User } from '@/types/User/User'
 
 // common components
-import Modal from '@/components/atomic-design/molecules/Modal.vue';
-import Button from '@/components/atomic-design/atoms/Button.vue';
-import SearchSelect from '../SearchSelect.vue';
+import Modal from '@/components/atomic-design/molecules/Modal.vue'
+import Button from '@/components/atomic-design/atoms/Button.vue'
+import SearchSelect from '../SearchSelect.vue'
 
 // relative components
 import Item from './components/Item.vue'
 
 const props = defineProps({
+  label: {
+    type: String,
+    default: 'Select Users'
+  },
   excludeUserIds: {
     type: Array<Number>,
-    default: () => ([])
-  },
+    default: () => []
+  }
 })
 
 const emit = defineEmits(['submit'])

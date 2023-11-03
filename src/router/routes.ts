@@ -540,6 +540,40 @@ export default <(RouteRecordRaw)[]>[
                   )
               }
             ]
+          },
+          {
+            path: 'create',
+            name: 'report_outs.create',
+            component: () =>
+              import('@/views/Organization/children/ReportOuts/children/Create/index.vue'),
+            meta: { label: 'Create New' },
+            redirect: { name: 'report_outs.create.general' },
+            children: [
+              {
+                path: 'general',
+                name: 'report_outs.create.general',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/ReportOuts/children/Create/children/General/index.vue'
+                  )
+              },
+              {
+                path: 'reporting_groups',
+                name: 'report_outs.create.reporting_groups',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/ReportOuts/children/Create/children/ReportingGroup/index.vue'
+                  )
+              },
+              {
+                path: 'collaboratos',
+                name: 'report_outs.create.collaborators',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/ReportOuts/children/Create/children/Collaborators/index.vue'
+                  )
+              }
+            ]
           }
         ]
       },

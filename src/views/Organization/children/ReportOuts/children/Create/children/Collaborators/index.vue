@@ -1,0 +1,139 @@
+<template>
+  <div>
+    <h6 class="font-normal text-gray-900 leading-normal">General Details</h6>
+    <h6 class="mb-4 font-normal text-gray-600 leading-normal">
+      Search a group or specify team members to participate during the retrospective
+    </h6>
+    <div class="space-y-4">
+      <div>
+        <Table :items="form.participants.collaborators">
+          <template v-slot:header>
+            <tr class="bg-gray-50 th:border">
+              <th class="px-4 py-2 text-gray-700 text-left border font-normal text-normal">
+                Collaborator
+              </th>
+              <th class="px-4 py-2 text-gray-700 text-center border font-normal text-normal">
+                Read
+              </th>
+              <th class="px-4 py-2 text-gray-700 text-center border font-normal text-normal">
+                Write
+              </th>
+            </tr>
+          </template>
+
+          <template v-slot:body="row">
+            <td class="border text-base py-3 px-4">
+              <div class="flex items-center justify-between">
+                <div class="flex gap-x-2">
+                  <UserAvatar class="rounded-full" :size="40" :user="row.user" />
+                  <div>
+                    <p class="text-base font-normal leading-normal text-gray-600">
+                      {{ row.user.profile?.full_name }}
+                    </p>
+                    <p class="text-sm font-normal leading-normal text-gray-600">
+                      {{ row.user.profile?.role }}
+                    </p>
+                  </div>
+                </div>
+                <div>
+                  <Fa
+                    :icon="['fal', 'lock']"
+                    v-if="row.user_id === authStore().user.user_id"
+                    size="md"
+                  />
+                  <Fa
+                    :icon="['fal', 'trash-alt']"
+                    @click="removeCollaborator(row.user_id)"
+                    class="text-red-500 cursor-pointer"
+                    size="md"
+                    v-else
+                  />
+                </div>
+              </div>
+            </td>
+            <td class="border text-center align-middle py-2 px-4">
+              <Radio
+                class="justify-center"
+                :name="`permission_for_user_${row.user_id}`"
+                v-model="row.permission"
+                :checked="row.permission === 'read'"
+                :disabled="row.user_id === authStore().user.user_id"
+              />
+            </td>
+            <td class="border text-center py-2 px-4">
+              <Radio
+                class="justify-center"
+                :name="`permission_for_user_${row.user_id}`"
+                v-model="row.permission"
+                :checked="row.permission === 'write'"
+                :disabled="row.user_id === authStore().user.user_id"
+              />
+            </td>
+          </template>
+        </Table>
+      </div>
+      <div>
+        <button
+          v-if="isClicked === false"
+          type="button"
+          @click="isClicked = true"
+          class="border border-blue-600 px-2.5 py-1.5 text-blue-600 rounded-md hover:bg-blue-600 hover:text-white transition ease-in"
+        >
+          <Fa :icon="['fal', 'plus']" />
+          Add
+        </button>
+        <SearchSelect
+          v-if="isClicked"
+          ref="collaboratorSelect"
+          label="Team Member"
+          @selectedItem="handleCollaboratorSelected"
+          :exclude-user-ids="
+            form.participants.collaborators.map((collaborator: any) => collaborator.user_id)
+          "
+        />
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+//components
+import Table from '@/components/atomic-design/atoms/Table.vue'
+import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
+import Radio from '@/components/atomic-design/atoms/Radio.vue'
+import SearchSelect from '@/components/atomic-design/molecules/User/SearchSelect.vue'
+
+//utils
+import { ref } from 'vue'
+import { authStore } from '@/stores/auth'
+
+//types
+import type { User } from '@/types/User/User'
+
+const props = defineProps({
+  form: {
+    type: Object,
+    required: true
+  }
+})
+
+const isClicked = ref(false)
+const collaboratorSelect = ref<typeof SearchSelect | null>(null)
+
+function handleCollaboratorSelected(user: User) {
+  props.form.participants.collaborators.push({
+    user_id: user.user_id,
+    permission: 'write',
+    role: null,
+    user: user
+  })
+
+  collaboratorSelect.value?.clear()
+}
+
+function removeCollaborator(user_id: Number) {
+  props.form.participants.collaborators = props.form.participants.collaborators.filter(
+    (collaborator: { user_id: Number }) => collaborator.user_id !== user_id
+  )
+}
+</script>

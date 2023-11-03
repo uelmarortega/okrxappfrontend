@@ -88,6 +88,8 @@ import {
   faCircleO,
   faFlagSwallowtail,
   faTimer,
+  faAngleUp,
+  faAngleDown,
   faCopy,
 } from '@fortawesome/pro-light-svg-icons'
 
@@ -145,6 +147,7 @@ import {
   faPaperPlane as faPaperPlane,
   faChevronDown as faChevronDownSolid,
   faChevronUp as faChevronUpSolid,
+  faCalendar as faCalendarSolid,
   faCakeCandles as faCakeCandlesSolid,
 } from '@fortawesome/pro-solid-svg-icons'
 
@@ -299,7 +302,10 @@ library.add(
   faFlagSwallowtail,
   faTimer,
   faCopy,
-  faMessagesDuotone
+  faMessagesDuotone,
+  faCalendarSolid,
+  faAngleUp,
+  faAngleDown,
 )
 
 export default {

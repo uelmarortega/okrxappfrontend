@@ -9,8 +9,9 @@
               <Avatar v-else :src="noImage" :size="32" />
             </div>
             <Input v-model="searchInput"
-              class="text-sm border border-gray-300 rounded-md pl-[50px] pr-[25px] h-[40px] px-3"
-              :placeholder="`Select a ${label}`" :debounce="500" @keydown.enter="show" />
+              class="text-sm border border-gray-300 pl-[50px] pr-[25px] px-3"
+              :class="[hasAppended ? 'rounded-l-none rounded-r-md' : 'rounded-md', height]"
+              :placeholder="`Select ${label}`" :debounce="500" @keydown.enter="show" />
 
             <button v-if="selected" type="button" class="absolute inset-y-0 right-2 flex items-center hover:text-red-500"
               @click="clear">
@@ -71,12 +72,17 @@ const emits = defineEmits(['selectedItem', 'clearItem'])
 const props = defineProps({
   label: {
     type: String,
-    default: 'User'
+    default: 'a User'
   },
   excludeUserIds: {
     type: Object
   },
-  useSlot: Boolean
+  size: {
+    type: String,
+    default: 'md'
+  },
+  useSlot: Boolean,
+  hasAppended: Boolean
 })
 
 const query = computed(() => {
@@ -87,6 +93,15 @@ const query = computed(() => {
     exceptions: props.excludeUserIds
   }
 })
+
+const height = computed(() => {
+  if(props.size === 'sm') {
+    return 'h-[33.2px]'
+  }else {
+    return 'h-[40px]'
+  }
+})
+
 
 const noImage = computed(() => {
   return '/src/assets/images/avatar/avatar.svg'

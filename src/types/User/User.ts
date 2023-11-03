@@ -8,7 +8,7 @@ type User = {
   picture_url: string,
 
   profile?: Profile,
-  employment_profile: EmploymentProfile
+  employment_profile?: EmploymentProfile
 }
 
 export type { User }
