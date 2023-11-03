@@ -15,7 +15,7 @@
           <label class=" text-gray-600"
             >Current email address</label
           >
-          <FormInput :form="form" :field="'email'" :hideHover="true" :addClass="'text-[13px]'" :no-border="true"
+          <FormInput :form="form" :field="'email'" :hideHover="true" :addClass="'h-8 text-[13px]'" :no-border="true"
           class="mt-1" :size="'sm'" :disableBorder="true" :placeholder="'--'" :noPadding="true" readonly/>
         </div>
         </div>

@@ -1,8 +1,7 @@
 <template>
-    <div class="flex justify-center relative p-10">
-        <UserAvatar :size="125" :user="user" />
-    </div>
-    
+  <div class="flex justify-center relative p-10">
+    <UserAvatar :size="125" :user="user" />
+  </div>
 </template>
 <script setup lang="ts">
 //components

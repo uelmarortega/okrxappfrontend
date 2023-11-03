@@ -16,49 +16,63 @@
     >
       {{ form.errors.get(field) }}
     </div>
-  </div>
-</template>
-<script setup>
-// atoms
-import Input from '@/components/atomic-design/atoms/Input.vue'
-const props = defineProps({
-  form: {
-    type: Object,
-    required: true
-  },
-  field: {
-    type: String,
-    required: true
-  },
-  placeholder: {
-    type: String
-  },
-  type: {
-    type: String,
-    default: 'text'
-  },
-  autocomplete: {
-    type: String,
-    default: 'off'
-  },
-  readonly: {
-    type: Boolean
-  },
-  hideHover:{
-    type: Boolean,
-    default: false
-  },
-  addClass:{
-    type: String,
-    default: ''
-  },
-  noPadding:{
-    type: Boolean,
-    default: false
-  },
-  noBorder:{
-    type: Boolean,
-    default: false
+  </template>
+  <script setup>
+  //npm
+  import { ref } from 'vue';
+
+  // atoms
+  import Input from '@/components/atomic-design/atoms/Input.vue'
+
+  const props = defineProps({
+    form: {
+      type: Object,
+      required: true
+    },
+    field: {
+      type: String,
+      required: true
+    },
+    placeholder: {
+      type: String
+    },
+    type: {
+      type: String,
+      default: 'text'
+    },
+    autocomplete: {
+      type: String,
+      default: 'off'
+    },
+    readonly: {
+      type: Boolean
+    },
+    hideHover:{
+      type: Boolean,
+      default: false
+    },
+    addClass:{
+      type: String,
+      default: 'h-9'
+    },
+    noPadding:{
+      type: Boolean,
+      default: false
+    },
+    noBorder:{
+      type: Boolean,
+      default: false
+    },
+    disabled:{
+      type: Boolean,
+      default: false
+    }
+  })
+
+  const inputField=ref()
+
+  function focusVisible(){
+    inputField.value.focus()
   }
 })
 </script>
