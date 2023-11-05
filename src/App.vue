@@ -1,6 +1,6 @@
 <script>
 import { shallowRef } from 'vue'
-import { timerStore } from '@/stores/timer';
+import { timerStore } from '@/stores/timer'
 
 var layouts = {}
 

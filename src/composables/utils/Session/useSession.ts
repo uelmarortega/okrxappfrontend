@@ -1,4 +1,4 @@
-import { computed, ref, watch } from 'vue'
+import { computed, ref } from 'vue'
 import { isSameDay, parseISO } from 'date-fns'
 
 // composables
@@ -24,10 +24,7 @@ export default function useSession(crud: any) {
         (i: Session) =>
           i.sessionable_id === sessionableId.value && i.sessionable_type === sessionableType.value
       )
-      .sort(
-        (a: Session, b: Session) =>
-        b.session_id - a.session_id
-      )
+      .sort((a: Session, b: Session) => b.session_id - a.session_id)
   )
 
   const latestInProgressSession = computed(() =>

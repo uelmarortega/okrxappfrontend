@@ -2,7 +2,6 @@ import { computed, ref } from 'vue'
 import { WebRtc } from '@/lib/WebRtc/WebRtc'
 import { authStore } from '@/stores/auth'
 import { videoRoomStore } from '@/stores/video_room/video_room'
-import useJanusTokenGenerator from './useJanusTokenGenerator'
 import { videoRoomUserStore } from '@/stores/video_room/video_room_user'
 import type { VideoRoomUser } from '@/types/VideoRoom/VideoRoomUser'
 
@@ -27,7 +26,7 @@ export default function useWebRtc() {
     return new Promise<WebRtc | undefined | null>((resolve, reject) => {
       if (media_device_manager) {
         webrtc.value = new WebRtc(
-          auth.user_id,
+          auth?.user_id || 0,
           room_id,
           server,
           ice_servers,
@@ -62,8 +61,7 @@ export default function useWebRtc() {
     const items = videoRoomUserStore().entries.map((item: VideoRoomUser) => {
       return {
         ...item,
-        remote_feeds:
-          webrtc.value?.remoteFeeds.filter((i) => i.userId == item.user_id) || []
+        remote_feeds: webrtc.value?.remoteFeeds.filter((i) => i.userId == item.user_id) || []
       }
     })
 
@@ -73,19 +71,29 @@ export default function useWebRtc() {
         i.video_room_id == currentVideoRoomId.value
     )
   })
-  const authVideoRoomUser = computed(() => mappedVideoRoomUsers.value.find(i => i.user_id == authStore().user.user_id) as VideoRoomUser)
+  const authVideoRoomUser = computed(
+    () =>
+      mappedVideoRoomUsers.value.find(
+        (i) => i.user_id == authStore().user?.user_id
+      ) as VideoRoomUser
+  )
 
   function sortItems() {
     // sort videoRoomUsers based on voice volume
     sortedSpeakers.value = []
-  
-    const other_users = mappedVideoRoomUsers.value.filter(i => i.user_id != authStore().user.user_id).sort((a, b) => {
-      const a_remote_audio_feed = a.remote_feeds?.find(i => i.type == 'audio')
-      const b_remote_audio_feed = b.remote_feeds?.find(i => i.type == 'audio')
-  
-      return (b_remote_audio_feed?.soundMeter?.volume || 0) - (a_remote_audio_feed?.soundMeter?.volume || 0)
-    })
-  
+
+    const other_users = mappedVideoRoomUsers.value
+      .filter((i) => i.user_id != authStore().user?.user_id)
+      .sort((a, b) => {
+        const a_remote_audio_feed = a.remote_feeds?.find((i) => i.type == 'audio')
+        const b_remote_audio_feed = b.remote_feeds?.find((i) => i.type == 'audio')
+
+        return (
+          (b_remote_audio_feed?.soundMeter?.volume || 0) -
+          (a_remote_audio_feed?.soundMeter?.volume || 0)
+        )
+      })
+
     sortedSpeakers.value = sortedSpeakers.value.concat(other_users)
   }
 
@@ -112,6 +120,6 @@ export default function useWebRtc() {
     authVideoRoomUser,
     currentVideoRoomId,
     initiateWebrtc,
-    destroyWebrtc,
+    destroyWebrtc
   }
 }

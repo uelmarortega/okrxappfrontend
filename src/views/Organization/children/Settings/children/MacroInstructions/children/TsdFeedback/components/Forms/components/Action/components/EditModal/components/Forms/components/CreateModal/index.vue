@@ -12,16 +12,22 @@
               <div class="p-4">
                 <div>
                   <div class="mb-3">
-                    <div class="text-gray-500 mb-1">
-                      Name
-                    </div>
-                    <FormInput inputClass="+text-sm" :form="vform" field="title" placeholder="Name of your form" />
+                    <div class="text-gray-500 mb-1">Name</div>
+                    <FormInput
+                      inputClass="+text-sm"
+                      :form="vform"
+                      field="title"
+                      placeholder="Name of your form"
+                    />
                   </div>
                   <div class="mb-3">
-                    <div class="text-gray-500 mb-1">
-                      Description
-                    </div>
-                    <FormTextarea inputClass="+text-sm" :form="vform" field="description" placeholder="Description" />
+                    <div class="text-gray-500 mb-1">Description</div>
+                    <FormTextarea
+                      inputClass="+text-sm"
+                      :form="vform"
+                      field="description"
+                      placeholder="Description"
+                    />
                   </div>
                 </div>
                 <div class="flex gap-3">
@@ -73,23 +79,23 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref, type PropType } from 'vue';
-import { Button, Spinner, Toggle } from 'flowbite-vue';
+import { ref, type PropType } from 'vue'
+import { Button, Spinner, Toggle } from 'flowbite-vue'
 
 // types
-import type { TsdFeedback } from '@/types/TsdFeedback/TsdFeedback';
+import type { TsdFeedback } from '@/types/TsdFeedback/TsdFeedback'
 
 // stores
-import { formFieldStore } from '@/stores/form/form_field';
-import { tsdFeedbackFormStore } from '@/stores/tsd_feedback/tsd_feedback_form';
+import { formFieldStore } from '@/stores/form/form_field'
+import { tsdFeedbackFormStore } from '@/stores/tsd_feedback/tsd_feedback_form'
 
 // common components
-import Modal from '@/components/atomic-design/molecules/Modal.vue';
-import FormInput from '@/components/atomic-design/molecules/FormInput.vue';
-import FormTextarea from '@/components/atomic-design/molecules/FormTextarea.vue';
+import Modal from '@/components/atomic-design/molecules/Modal.vue'
+import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
+import FormTextarea from '@/components/atomic-design/molecules/FormTextarea.vue'
 
 // relative components
-import RatingScales from './components/RatingScales/index.vue';
+import RatingScales from './components/RatingScales/index.vue'
 import FieldSet from './components/FieldSet/index.vue'
 import FormFieldSettings from './components/FormFieldSettings/index.vue'
 
@@ -101,20 +107,22 @@ const props = defineProps({
   order: {
     type: Number,
     required: true
-  },
+  }
 })
 
 // state
 const modal = ref<InstanceType<typeof Modal>>()
-const vform = ref<Form>(new Form({
-  tsd_feedback_id: null,
-  title: null,
-  description: null,
-  is_auto_assign_member: false,
-  is_auto_assign_facilitator: false,
-  fields: [],
-  eager_loads: ['form'],
-}))
+const vform = ref<Form>(
+  new Form({
+    tsd_feedback_id: null,
+    title: null,
+    description: null,
+    is_auto_assign_member: false,
+    is_auto_assign_facilitator: false,
+    fields: [],
+    eager_loads: ['form']
+  })
+)
 
 // functions
 async function submit() {
@@ -136,5 +144,5 @@ defineExpose({
   hide
 })
 
-// 
+//
 </script>

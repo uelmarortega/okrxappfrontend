@@ -6,7 +6,13 @@
       :module-list="moduleList"
       :form="form"
       :store="retrospectiveStore()"
-      @successful="(data) => router.push({ name: 'retrospective', params: { retrospective_id: data.retrospective_id } })"
+      @successful="
+        (data) =>
+          router.push({
+            name: 'retrospective',
+            params: { retrospective_id: data.retrospective_id }
+          })
+      "
     />
   </div>
 </template>
@@ -29,34 +35,22 @@ menuItems.value = [
   {
     name: 'General',
     link: 'retrospectives.create.general',
-    fields: [
-      'name',
-      'description',
-      'start_date',
-      'start_time',
-      'end_time',
-      'participants'
-    ],
+    fields: ['name', 'description', 'start_date', 'start_time', 'end_time', 'participants']
   },
   {
     name: 'Participants',
     link: 'retrospectives.create.participants',
-    fields: ['huddle_ids'],
+    fields: ['huddle_ids']
   },
   {
     name: 'Retro Format',
     link: 'retrospectives.create.retro_format',
-    fields: [
-      'retrospective_format'
-    ],
+    fields: ['retrospective_format']
   },
   {
     name: 'Misc',
     link: 'retrospectives.create.misc',
-    fields: [
-      'is_anonymous_entries',
-      'is_with_random_question'
-    ],
+    fields: ['is_anonymous_entries', 'is_with_random_question']
   }
 ]
 
@@ -72,7 +66,7 @@ const form: any = ref(
     start_time: start_time,
     end_time: end_time,
     participants: [],
-    
+
     huddle_ids: [],
 
     retrospective_format: 'GoTeam Retro',
@@ -85,7 +79,7 @@ const form: any = ref(
     },
 
     is_anonymous_entries: false,
-    is_with_random_question: true,
+    is_with_random_question: true
   })
 )
 </script>

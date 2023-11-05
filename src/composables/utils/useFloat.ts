@@ -25,7 +25,9 @@ export default function useFloat() {
   }
 
   function placeCommas(number: number) {
-    return customParseFloat(number).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')
+    return customParseFloat(number)
+      .toString()
+      .replace(/\B(?=(\d{3})+(?!\d))/g, ',')
   }
 
   return {

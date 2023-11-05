@@ -1,5 +1,3 @@
 <template>
-  <div>
-    Values
-  </div>
+  <div>Values</div>
 </template>

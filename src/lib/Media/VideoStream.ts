@@ -22,7 +22,7 @@ export default class VideoStream {
     return new Promise((resolve: Function) => {
       const video = this.mediaDeviceManager.camera
         ? {
-            deviceId: { exact: this.mediaDeviceManager.camera.deviceId },
+            deviceId: { exact: this.mediaDeviceManager.camera.deviceId }
           }
         : true
       navigator.mediaDevices.getUserMedia({ audio: false, video }).then((stream: MediaStream) => {
@@ -30,7 +30,7 @@ export default class VideoStream {
           //  @ts-ignore
           this.merger = new VideoStreamMerger({
             width: this.getStreamResolutions(stream).width || 640,
-            height: this.getStreamResolutions(stream).height || 480,
+            height: this.getStreamResolutions(stream).height || 480
           })
 
           this.merger.start()
@@ -58,9 +58,16 @@ export default class VideoStream {
         if (this.mediaDeviceManager.isVirtualBackgroundEnabled) {
           await this.virtualBackgroundDrawer.sendFrame(frame, ctx, draw_coordinates)
         } else {
-          ctx.drawImage(frame,
-            draw_coordinates.sx, draw_coordinates.sy, draw_coordinates.sWidth, draw_coordinates.sHeight,
-            draw_coordinates.x, draw_coordinates.y, draw_coordinates.width, draw_coordinates.height
+          ctx.drawImage(
+            frame,
+            draw_coordinates.sx,
+            draw_coordinates.sy,
+            draw_coordinates.sWidth,
+            draw_coordinates.sHeight,
+            draw_coordinates.x,
+            draw_coordinates.y,
+            draw_coordinates.width,
+            draw_coordinates.height
           )
         }
 
@@ -79,7 +86,7 @@ export default class VideoStream {
   getDrawCoordinates(frame: any) {
     const width = frame.videoWidth
     const height = frame.videoHeight
-    
+
     // var r = this.getCoverResolution({ width, height })
     const ratio = width / this.merger.width
 
@@ -100,12 +107,12 @@ export default class VideoStream {
 
   /**
    * Get Media Stream Resolutions
-   * 
+   *
    * @param {MediaStream} stream
    */
   getStreamResolutions(stream: MediaStream) {
     const videoTracks = stream.getVideoTracks()
-    
+
     return videoTracks[0].getSettings()
   }
 

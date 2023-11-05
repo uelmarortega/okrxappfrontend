@@ -9,11 +9,11 @@
 import { ref, type PropType } from 'vue'
 
 // types
-import type { Okrx } from '@/types/Okrx/Okrx';
+import type { Okrx } from '@/types/Okrx/Okrx'
 
 // relative components
-import Lag from './components/Lag/index.vue';
-import Lead from './components/Lead/index.vue';
+import Lag from './components/Lag/index.vue'
+import Lead from './components/Lead/index.vue'
 
 const props = defineProps({
   okrx: {

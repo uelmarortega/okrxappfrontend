@@ -1,5 +1,11 @@
 <template>
-  <Button disabled v-if="taskPriority.has_catch_up" size="xs" class="!py-1 task-placeholder" :class="taskPriority.status">
+  <Button
+    disabled
+    v-if="taskPriority.has_catch_up"
+    size="xs"
+    class="!py-1 task-placeholder"
+    :class="taskPriority.status"
+  >
     <span class="mr-2">
       {{ taskPriority.status }}
     </span>
@@ -14,8 +20,12 @@
       </Button>
     </template>
     <list-group>
-      <list-group-item :disabled="status == taskPriority.status" @click="updateStatus(status)"
-        v-for="status in taskStatuses" :key="status">
+      <list-group-item
+        :disabled="status == taskPriority.status"
+        @click="updateStatus(status)"
+        v-for="status in taskStatuses"
+        :key="status"
+      >
         {{ status }}
       </list-group-item>
     </list-group>
@@ -27,32 +37,35 @@ import { Button } from 'flowbite-vue'
 import { Dropdown, ListGroup, ListGroupItem } from 'flowbite-vue'
 
 // store
-import { taskPriorityStore } from '@/stores/task/task_priority';
+import { taskPriorityStore } from '@/stores/task/task_priority'
 
 // enum
-import Enum from '@/enum';
+import Enum from '@/enum'
 
 // composables
-import { onMounted, ref } from 'vue';
+import { onMounted, ref } from 'vue'
 
 const props = defineProps({
   taskPriority: {
     type: Object,
     required: true
-  },
+  }
 })
 
 // state
-const form: any = ref(new Form({
-  status: null
-}))
+const form: any = ref(
+  new Form({
+    status: null
+  })
+)
 
 // computed
 const taskStatuses = Object.values(Enum.Task.TaskStatus)
 
 function updateStatus(status: any) {
   form.value.status = status
-  taskPriorityStore().patch(props.taskPriority.task_priority_id, form.value, null, true)
+  taskPriorityStore()
+    .patch(props.taskPriority.task_priority_id, form.value, null, true)
     .then(() => {
       form.value.reset()
     })

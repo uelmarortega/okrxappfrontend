@@ -1,6 +1,5 @@
 import useCrud from '@/composables/pinia/useCrud'
 import type { ReportOutCollaborator } from '@/types/ReportOut/ReportOutCollaborator'
-import type { ReportOutReporter } from '@/types/ReportOut/ReportOutReporter'
 import { defineStore } from 'pinia'
 
 export const reportOutCollaboratorStore = defineStore('report_out_collaborator', () => {
@@ -15,7 +14,6 @@ export const reportOutCollaboratorStore = defineStore('report_out_collaborator',
 
   return {
     ...crud,
-    entries: crud.entries.value as ReportOutCollaborator[],
+    entries: crud.entries.value as ReportOutCollaborator[]
   }
 })
-

@@ -45,7 +45,7 @@
               text="minute(s)"
               :icon="{ type: 'fal', name: 'hourglass-half' }"
             />
-            <HasError :form="form" field="default_duration_per_member"/>
+            <HasError :form="form" field="default_duration_per_member" />
           </div>
         </div>
       </div>
@@ -61,7 +61,7 @@
         >
         <div>
           <InputMinute id="remind_minutes" v-model="form.remind_minutes" />
-          <HasError :form="form" field="remind_minutes"/>
+          <HasError :form="form" field="remind_minutes" />
         </div>
       </div>
 
@@ -83,7 +83,7 @@ import Frequency from '@/components/atomic-design/molecules/Frequency.vue'
 import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
 import { HasError } from 'vform/src/components/tailwind'
 
-const props = defineProps({
+defineProps({
   form: {
     type: Object,
     required: true

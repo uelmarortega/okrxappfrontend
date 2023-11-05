@@ -12,9 +12,9 @@
 <script setup lang="ts">
 // common components
 import RadioGroup from '@/components/atomic-design/molecules/RadioGroup.vue'
-import { ref } from 'vue';
+import { ref } from 'vue'
 
-const props = defineProps({
+defineProps({
   field: {
     type: Object,
     required: true
@@ -26,6 +26,6 @@ const model = ref(false)
 
 const options = [
   { text: 'Yes', value: 'yes' },
-  { text: 'No', value: 'no' },
+  { text: 'No', value: 'no' }
 ]
 </script>

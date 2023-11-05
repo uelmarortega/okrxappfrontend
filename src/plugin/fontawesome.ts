@@ -90,7 +90,7 @@ import {
   faTimer,
   faAngleUp,
   faAngleDown,
-  faCopy,
+  faCopy
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -147,13 +147,13 @@ import {
   faChevronDown as faChevronDownSolid,
   faChevronUp as faChevronUpSolid,
   faCalendar as faCalendarSolid,
-  faCakeCandles as faCakeCandlesSolid,
+  faCakeCandles as faCakeCandlesSolid
 } from '@fortawesome/pro-solid-svg-icons'
 
 import {
   faBoxArchive as faBoxArchiveDuotone,
   faCommentsQuestion as faCommentsQuestionDuotone,
-  faMessages as faMessagesDuotone,
+  faMessages as faMessagesDuotone
 } from '@fortawesome/pro-duotone-svg-icons'
 
 library.add(
@@ -304,7 +304,7 @@ library.add(
   faCalendarSolid,
   faCakeCandlesSolid,
   faAngleUp,
-  faAngleDown,
+  faAngleDown
 )
 
 export default {

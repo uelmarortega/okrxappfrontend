@@ -1,16 +1,20 @@
 <template>
   <div class="px-1">
-    <FormSelect :size="'sm'" :model-value="convertInitialValueMonth(convertMonth(form.birth_month))"
-      :options="useGenerateOptions().generateOptionOneDimention(useGenerateDates().monthShort, 'Month')" :style="3"
-      @update:model-value-form-select="updateProfile" :for="'month'" />
-
+    <FormSelect
+      :size="'sm'"
+      :model-value="convertInitialValueMonth(convertMonth(form.birth_month))"
+      :options="
+        useGenerateOptions().generateOptionOneDimention(useGenerateDates().monthShort, 'Month')
+      "
+      :style="3"
+      @update:model-value-form-select="updateProfile"
+      :for="'month'"
+    />
   </div>
 </template>
 <script setup lang="ts">
-
 //npm dependencies
-import { type PropType, ref, onMounted } from 'vue';
-
+import { type PropType, ref, onMounted } from 'vue'
 
 //utility
 import useGenerateOptions from '@/composables/utils/useGenererateOptions'
@@ -21,10 +25,9 @@ import FormSelect from '../../../../../../../components/FormSelect.vue'
 //type
 import type { Profile } from '@/types/Profile/Profile'
 
-
 //store
-import { profileStore } from '@/stores/profile';
-import useGenerateDates from '@/composables/utils/useGenereteDates';
+import { profileStore } from '@/stores/profile'
+import useGenerateDates from '@/composables/utils/useGenereteDates'
 
 const props = defineProps({
   profile: {
@@ -33,21 +36,26 @@ const props = defineProps({
   }
 })
 
-
-const form = ref<Form>(new Form({
-  birth_month: '',
-}))
+const form = ref<Form>(
+  new Form({
+    birth_month: ''
+  })
+)
 
 const emits = defineEmits(['showSpinner', 'updateValueMonth'])
 
 function updateProfile(value: any) {
   emits('showSpinner', true)
   if (value.for === 'month') {
-    form.value.birth_month = (useGenerateDates().monthShort.indexOf(value.value) + 1).toString().padStart(2, '0')
-    profileStore().patch(props.profile.profile_id, form.value).then(() => {
-      emits('updateValueMonth', form.value.birth_month)
-      emits('showSpinner', false)
-    })
+    form.value.birth_month = (useGenerateDates().monthShort.indexOf(value.value) + 1)
+      .toString()
+      .padStart(2, '0')
+    profileStore()
+      .patch(props.profile.profile_id, form.value)
+      .then(() => {
+        emits('updateValueMonth', form.value.birth_month)
+        emits('showSpinner', false)
+      })
   }
 }
 
@@ -63,7 +71,6 @@ const convertMonth = (value: any) => {
     return useGenerateDates().monthShort[value - 1]
   }
   return value
-
 }
 
 onMounted(async () => {

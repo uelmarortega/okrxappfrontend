@@ -1,6 +1,9 @@
 <template>
   <div>
-    <div class="px-3 mt-[0.6em] mb-[0.6rem] flex items-center whitespace-nowrap" v-if="currentRoute == 'members.list'">
+    <div
+      class="px-3 mt-[0.6em] mb-[0.6rem] flex items-center whitespace-nowrap"
+      v-if="currentRoute == 'members.list'"
+    >
       <div class="mr-auto flex items-center">
         <h6 class="text-gray-700 font-semibold mb-0 mr-2">Team Members</h6>
       </div>
@@ -16,23 +19,43 @@
     </div>
 
     <div class="p-3 pt-0">
-      <Table v-if="!noData" ref="" :query="query" :ajaxUrl="'users'" identifierField="user_id"
-        @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded">
+      <Table
+        v-if="!noData"
+        ref=""
+        :query="query"
+        :ajaxUrl="'users'"
+        identifierField="user_id"
+        @initialLoaded="handleWhenLoaded"
+        @loaded="mergeLoaded"
+      >
         <template v-slot:header>
           <tr class="bg-gray-50 text-center th:border-r">
             <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Name</th>
-            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Position</th>
-            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base whitespace-nowrap"
-              style="width: 350px">
+            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+              Position
+            </th>
+            <th
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base whitespace-nowrap"
+              style="width: 350px"
+            >
               Number of Huddles
             </th>
-            <th style="width: 350px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+            <th
+              style="width: 350px"
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base"
+            >
               Overall Attendance Rate
             </th>
-            <th style="width: 350px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+            <th
+              style="width: 350px"
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base"
+            >
               Total Active Tasks
             </th>
-            <th style="width: 200px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+            <th
+              style="width: 200px"
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base"
+            >
               Status
             </th>
           </tr>
@@ -44,7 +67,8 @@
             </router-link>
           </td>
           <td class="border-r border-b text-base py-2 px-4">
-            <span v-if="row.profile.role">{{ row.profile.role }}</span><span v-else>Unassigned</span>
+            <span v-if="row.profile.role">{{ row.profile.role }}</span
+            ><span v-else>Unassigned</span>
           </td>
           <td class="border-r border-b text-base py-2 px-4 text-center">{{ row.huddles_count }}</td>
           <td class="border-r border-b text-base py-2 px-4 text-center">undefined</td>
@@ -52,7 +76,10 @@
             {{ row.active_assigned_tasks_count }}
           </td>
           <td class="border-r border-b text-base py-2 px-12 text-center">
-            <Status v-if="row.current_organization_user" :status="row.current_organization_user.status" />
+            <Status
+              v-if="row.current_organization_user"
+              :status="row.current_organization_user.status"
+            />
           </td>
         </template>
       </Table>
@@ -65,11 +92,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { computed, ref, watch } from 'vue'
-import { Button } from 'flowbite-vue'
 import { useRoute, useRouter } from 'vue-router'
-
-// composables
-import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 
 // common components
 import Table from '@/components/atomic-design/molecules/Table.vue'
@@ -87,14 +110,13 @@ const router = useRouter()
 const noData = ref(false)
 const query = ref({
   search: null,
-  status: "all",
+  status: 'all',
   eager_loads: ['profile', 'currentOrganizationUser'],
-  eager_load_counts: ['huddles', 'activeAssignedTasks'],
+  eager_load_counts: ['huddles', 'activeAssignedTasks']
 })
 const currentRoute: any = computed(() => {
   return route.name
 })
-
 
 function handleWhenLoaded(data: any) {
   if (!data.data.length) {

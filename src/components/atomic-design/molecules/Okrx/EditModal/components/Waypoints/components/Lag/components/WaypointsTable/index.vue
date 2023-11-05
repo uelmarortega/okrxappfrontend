@@ -5,16 +5,30 @@
         <tr class="rounded-t bg-gray-100">
           <td class="border-b border-r">Waypoint</td>
           <td class="border-b border-r">Value (Y axis)</td>
-          <td class="border-b border-r" v-if="okrx.enable_stretch_target">Stretch Target Value (Y axis)
+          <td class="border-b border-r" v-if="okrx.enable_stretch_target">
+            Stretch Target Value (Y axis)
           </td>
           <td class="border-b">Date (X axis)</td>
         </tr>
       </thead>
       <tbody>
-        <StartWaypoint @create="addBelowStartDate" :okrx="okrx" :tableWidth="tableWidth" :canAddBelow="canAddBelow" />
-        <WaypointItem @create="addWaypoint" :okrxWaypoints="okrxWaypoints" :tableWidth="tableWidth"
-          v-for="(waypoint, index) in okrxWaypoints" :key="waypoint.temp_id" :index="index" :okrxWaypoint="waypoint" :okrx="okrx" />
-        <TargetWaypoint :okrx="okrx"/>
+        <StartWaypoint
+          @create="addBelowStartDate"
+          :okrx="okrx"
+          :tableWidth="tableWidth"
+          :canAddBelow="canAddBelow"
+        />
+        <WaypointItem
+          @create="addWaypoint"
+          :okrxWaypoints="okrxWaypoints"
+          :tableWidth="tableWidth"
+          v-for="(waypoint, index) in okrxWaypoints"
+          :key="waypoint.temp_id"
+          :index="index"
+          :okrxWaypoint="waypoint"
+          :okrx="okrx"
+        />
+        <TargetWaypoint :okrx="okrx" />
       </tbody>
     </div>
     <!-- <button v-if="!adding && waypoints.length == 0" @click="addBelowStartDate" type="button"
@@ -24,29 +38,29 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { type PropType, computed, ref, onMounted } from 'vue';
-import { addDays, differenceInDays, format, parseISO } from 'date-fns';
+import { type PropType, computed, ref, onMounted } from 'vue'
+import { addDays, differenceInDays, format, parseISO } from 'date-fns'
 
 // composables
-import useFloat from '@/composables/utils/useFloat';
+import useFloat from '@/composables/utils/useFloat'
 
 // types
-import type { Okrx } from '@/types/Okrx/Okrx';
-import type { OkrxWaypoint } from '@/types/Okrx/OkrxWaypoint';
+import type { Okrx } from '@/types/Okrx/Okrx'
+import type { OkrxWaypoint } from '@/types/Okrx/OkrxWaypoint'
 
 // stores
-import { okrxWaypointStore } from '@/stores/okrx/okrx_waypoint';
+import { okrxWaypointStore } from '@/stores/okrx/okrx_waypoint'
 
 // relative components
-import StartWaypoint from './components/StartWaypoint.vue';
-import WaypointItem from './components/WaypointItem.vue';
-import TargetWaypoint from './components/TargetWaypoint.vue';
+import StartWaypoint from './components/StartWaypoint.vue'
+import WaypointItem from './components/WaypointItem.vue'
+import TargetWaypoint from './components/TargetWaypoint.vue'
 
 const props = defineProps({
   okrx: {
     type: Object as PropType<Okrx>,
     required: true
-  },
+  }
 })
 
 // state
@@ -55,16 +69,21 @@ const waypointsTable = ref()
 const tableWidth = ref(0)
 
 // computed
-const okrxWaypoints = computed(() => okrxWaypointStore().entries.filter((i: OkrxWaypoint) => i.okrx_id == props.okrx.okrx_id).sort((a, b) => parseISO(a.date).getTime() - parseISO(b.date).getTime()))
+const okrxWaypoints = computed(() =>
+  okrxWaypointStore()
+    .entries.filter((i: OkrxWaypoint) => i.okrx_id == props.okrx.okrx_id)
+    .sort((a, b) => parseISO(a.date).getTime() - parseISO(b.date).getTime())
+)
 const canAddBelow = computed(() => {
+  let date_a
+  let date_b
   if (okrxWaypoints.value.length > 0) {
     var _waypoint = okrxWaypoints.value[0]
-    var date_a = parseISO(props.okrx.start_date)
-    var date_b = parseISO(_waypoint.date)
-
+    date_a = parseISO(props.okrx.start_date)
+    date_b = parseISO(_waypoint.date)
   } else {
-    var date_a = parseISO(props.okrx.start_date)
-    var date_b = parseISO(props.okrx.end_date)
+    date_a = parseISO(props.okrx.start_date)
+    date_b = parseISO(props.okrx.end_date)
   }
 
   var date_diff = differenceInDays(date_b, date_a)
@@ -83,29 +102,28 @@ function addWaypoint(waypoint: any) {
   })
 
   isBusy.value = true
-  okrxWaypointStore().post(form)
-    .then((data) => {
-      // 
-    })
-    .catch((err) => {
-      // toastr here
-    })
+  okrxWaypointStore()
+    .post(form)
     .finally(() => {
       isBusy.value = false
     })
 }
 function addBelowStartDate() {
+  let date_a
+  let date_b
+  let value_a
+  let value_b
   if (okrxWaypoints.value.length > 0) {
     var _waypoint = okrxWaypoints.value[0]
-    var value_a = props.okrx.start_value
-    var value_b = _waypoint.value
-    var date_a = parseISO(props.okrx.start_date)
-    var date_b = parseISO(_waypoint.date)
+    value_a = props.okrx.start_value
+    value_b = _waypoint.value
+    date_a = parseISO(props.okrx.start_date)
+    date_b = parseISO(_waypoint.date)
   } else {
-    var date_a = parseISO(props.okrx.start_date)
-    var date_b = parseISO(props.okrx.end_date)
-    var value_a = props.okrx.start_value
-    var value_b: any = props.okrx.target_value
+    date_a = parseISO(props.okrx.start_date)
+    date_b = parseISO(props.okrx.end_date)
+    value_a = props.okrx.start_value
+    value_b = props.okrx.target_value
   }
 
   var date_diff = differenceInDays(date_b, date_a)
@@ -114,17 +132,18 @@ function addBelowStartDate() {
   var waypoint: any = {
     index: 0,
     date: null,
-    value: null,
+    value: null
   }
   if (date_diff <= 1) {
     return false
   }
 
   waypoint.date = format(addDays(date_a, Math.round(date_diff / 2)), 'yyyy-MM-dd')
-  waypoint.value = useFloat().customParseFloat(value_b) + (Math.round(value_diff / 2))
+  waypoint.value = useFloat().customParseFloat(value_b) + Math.round(value_diff / 2)
 
   if (props.okrx.enable_stretch_target) {
-    waypoint.stretch_target = (props.okrx.stretch_target_from - props.okrx.start_value) + waypoint.value
+    waypoint.stretch_target =
+      props.okrx.stretch_target_from - props.okrx.start_value + waypoint.value
   }
 
   addWaypoint(waypoint)

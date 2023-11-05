@@ -3,7 +3,10 @@
     <Dropdown dontCloseOnContentClick align="right" width="[300px]">
       <template #trigger>
         <Button class="py-[0.5rem]" color="light" @click="loadDepartment">
-          Filter by Department<span v-if="selectedDepartment">: {{ selectedDepartment }}</span></Button>
+          Filter by Department<span v-if="selectedDepartment"
+            >: {{ selectedDepartment }}</span
+          ></Button
+        >
       </template>
 
       <template #content>
@@ -13,9 +16,13 @@
           <!-- Search input field -->
           <div class="relative mr-3 pl-3 pb-1" v-if="!selectedDepartment">
             <div class="relative flex">
-              <Input v-model="searchInput"
+              <Input
+                v-model="searchInput"
                 class="text-sm border border-gray-300 rounded-md py-2 px-3 focus:ring focus:ring-blue-300 focus:border-blue-300"
-                placeholder="Search Department" :debounce="500" style="width: 350px" />
+                placeholder="Search Department"
+                :debounce="500"
+                style="width: 350px"
+              />
               <div class="absolute inset-y-0 right-2 flex items-center">
                 <Fa :icon="['fal', 'search']" class="text-gray-600" />
               </div>
@@ -26,13 +33,22 @@
           <div class="border p-2 mr-1 ml-1 pl-3 flex" v-if="selectedDepartment">
             <p class="truncate w-[200px]">{{ selectedDepartment }}</p>
 
-            <button type="button" class="absolute right-[0px] ml-auto px-3 hover:text-red-500" @click="unselect">
+            <button
+              type="button"
+              class="absolute right-[0px] ml-auto px-3 hover:text-red-500"
+              @click="unselect"
+            >
               <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" />
             </button>
           </div>
 
-          <InfiniteScroll v-if="loaded && !selectedDepartment" :query="{ search: searchInput }" :store="departmentStore()"
-            identifier-field="department_id" class="max-h-[350px] bg-white border-t">
+          <InfiniteScroll
+            v-if="loaded && !selectedDepartment"
+            :query="{ search: searchInput }"
+            :store="departmentStore()"
+            identifier-field="department_id"
+            class="max-h-[350px] bg-white border-t"
+          >
             <template v-slot:body="item">
               <!-- Filter departments based on search input -->
               <div class="cursor-pointer px-3 py-1" @click="selectDepartment(item)">
@@ -48,7 +64,7 @@
 
 <script setup lang="ts">
 //npm dependencies
-import { ref, computed, watch } from 'vue'
+import { ref } from 'vue'
 import { Button } from 'flowbite-vue'
 
 // common components

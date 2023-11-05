@@ -55,9 +55,18 @@ export default function useTooltip() {
       ]
     const okrx: Okrx = chart.config._config.data.datasets[0].okrx
     const operator = okrx.operator == '=' ? '' : okrx.operator
-    const formatted_current_value = useOkrxMeasurementType().getValueWithMeasurementTypeStr(okrx.measurement_type, useFloat().customParseFloat(data.y))
-    const formatted_current_target = useOkrxMeasurementType().getValueWithMeasurementTypeStr(okrx.measurement_type, useFloat().customParseFloat(data.target_value))
-    const formatted_tolerance = useOkrxMeasurementType().getValueWithMeasurementTypeStr(okrx.measurement_type, useFloat().customParseFloat(data.tolerance))
+    const formatted_current_value = useOkrxMeasurementType().getValueWithMeasurementTypeStr(
+      okrx.measurement_type,
+      useFloat().customParseFloat(data.y)
+    )
+    const formatted_current_target = useOkrxMeasurementType().getValueWithMeasurementTypeStr(
+      okrx.measurement_type,
+      useFloat().customParseFloat(data.target_value)
+    )
+    const formatted_tolerance = useOkrxMeasurementType().getValueWithMeasurementTypeStr(
+      okrx.measurement_type,
+      useFloat().customParseFloat(data.tolerance)
+    )
     const formatted_date = format(parseISO(data.x), 'dd MMMM yyyy')
 
     if (tooltip.dataPoints.length > 1) {
@@ -81,9 +90,7 @@ export default function useTooltip() {
           data.tolerance > 0
             ? `
             <div>
-                <span class="text-muted text-xs">Tolerance:</span> <span style="color:${
-                  data.color
-                }!important">-${formatted_tolerance}%</span>
+                <span class="text-muted text-xs">Tolerance:</span> <span style="color:${data.color}!important">-${formatted_tolerance}%</span>
             </div>
             `
             : ''
@@ -126,18 +133,14 @@ export default function useTooltip() {
       </div>`
       if (data.exceed_upper_limit) {
         innerHtml += `<div>
-        <span class="text-muted text-xs">Exceeded Upper Limit:</span> <span style="color:${
-          data.color
-        }!important">${formatted_tolerance}%</span>
+        <span class="text-muted text-xs">Exceeded Upper Limit:</span> <span style="color:${data.color}!important">${formatted_tolerance}%</span>
         </div>`
       } else {
         innerHtml += `${
           data.tolerance > 0
             ? `
             <div>
-                <span class="text-muted text-xs">Tolerance:</span> <span style="color:${
-                  data.color
-                }!important">-${formatted_tolerance}%</span>
+                <span class="text-muted text-xs">Tolerance:</span> <span style="color:${data.color}!important">-${formatted_tolerance}%</span>
             </div>
             `
             : ''

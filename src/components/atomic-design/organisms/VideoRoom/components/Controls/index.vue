@@ -61,7 +61,7 @@ import Encouragement from './components/Encouragement/index.vue'
 import MinimizedFloatingVideoFeed from './components/MinimizedFloatingVideoFeed/index.vue'
 import ControlView from './components/ControlView.vue'
 
-const props = defineProps({
+defineProps({
   videoRoom: {
     type: Object as PropType<VideoRoom>,
     required: true

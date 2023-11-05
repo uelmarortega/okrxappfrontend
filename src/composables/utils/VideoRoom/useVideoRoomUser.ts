@@ -20,8 +20,7 @@ export default function useVideoRoomUser(user_id: number) {
   const videoRoomUser = computed(() =>
     videoRoomUserStore().entries.find(
       (entry) =>
-        entry.video_room_id === currentVideoRoom.value?.video_room_id &&
-        entry.user_id === user_id
+        entry.video_room_id === currentVideoRoom.value?.video_room_id && entry.user_id === user_id
     )
   )
   const audioRemoteFeed = computed(
@@ -37,13 +36,9 @@ export default function useVideoRoomUser(user_id: number) {
   })
   const isConnected = computed(() => {
     if (isSelf.value) {
-      return (
-        videoRoomStore().webrtc?.mainHandle?.state == IceState.Connected
-      )
+      return videoRoomStore().webrtc?.mainHandle?.state == IceState.Connected
     } else {
-      return (
-        audioRemoteFeed.value?.state == IceState.Connected
-      )
+      return audioRemoteFeed.value?.state == IceState.Connected
     }
   })
   const isSpeaking = computed(() => {

@@ -1,29 +1,19 @@
 <template>
   <div>
     <div class="my-3 flex">
-      <div>
-        Templates
-      </div>
+      <div>Templates</div>
 
       <div class="ml-auto">
-        <Button @click="add">
-          + Add Form
-        </Button>
+        <Button @click="add"> + Add Form </Button>
       </div>
     </div>
 
     <Table ref="table" :query="query" :ajaxUrl="'tsd_feedbacks'" identifierField="tsd_feedback_id">
       <template v-slot:header>
         <tr class="bg-gray-50 th:border-r">
-          <th class="px-4 py-2 text-gray-700 border-r font-bold text-base">
-            Template
-          </th>
-          <th class="px-4 py-2 text-gray-700 border-r font-bold text-base">
-            Date Added
-          </th>
-          <th class="px-4 py-2 text-gray-700 border-r font-bold text-base">
-            Actions
-          </th>
+          <th class="px-4 py-2 text-gray-700 border-r font-bold text-base">Template</th>
+          <th class="px-4 py-2 text-gray-700 border-r font-bold text-base">Date Added</th>
+          <th class="px-4 py-2 text-gray-700 border-r font-bold text-base">Actions</th>
         </tr>
       </template>
       <template v-slot:body="row">
@@ -44,10 +34,10 @@
 <script setup lang="ts">
 // npm dependencies
 import { ref } from 'vue'
-import { Button } from 'flowbite-vue';
+import { Button } from 'flowbite-vue'
 
 // composables
-import { useDateFormatter } from '@/composables/utils/useDateFormatter';
+import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 
 // common components
 import Table from '@/components/atomic-design/molecules/Table.vue'
@@ -60,7 +50,7 @@ import CreateModal from './components/CreateModal.vue'
 const table = ref<InstanceType<typeof Table>>()
 const createModal = ref<InstanceType<typeof CreateModal>>()
 const query = ref({
-  is_template: 1,
+  is_template: 1
 })
 
 // functions

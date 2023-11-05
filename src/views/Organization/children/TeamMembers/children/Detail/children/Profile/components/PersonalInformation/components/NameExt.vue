@@ -5,25 +5,31 @@
       <div class="flex items-center relative" v-if="form.busy">
         <spinner class="absolute left-[-21px]" />
       </div>
-      <FormInput class="mt-1" :form="form" :field="'name_extension'" :placeholder="'--'" :noBorder="true"
-        :noPadding="true" @change="updateProfile"></FormInput>
+      <FormInput
+        class="mt-1"
+        :form="form"
+        :field="'name_extension'"
+        :placeholder="'--'"
+        :noBorder="true"
+        :noPadding="true"
+        @change="updateProfile"
+      ></FormInput>
     </div>
   </div>
 </template>
 <script setup lang="ts">
 //npm
-import { type PropType, ref, onMounted } from 'vue';
-import { Spinner } from 'flowbite-vue';
+import { type PropType, ref, onMounted } from 'vue'
+import { Spinner } from 'flowbite-vue'
 
 //relative components
-import FormInput from './../../../../../components/FormInput.vue';
+import FormInput from './../../../../../components/FormInput.vue'
 
 //type
-import type { Profile } from '@/types/Profile/Profile';
-
+import type { Profile } from '@/types/Profile/Profile'
 
 //store
-import { profileStore } from '@/stores/profile';
+import { profileStore } from '@/stores/profile'
 
 const props = defineProps({
   profile: {
@@ -32,14 +38,15 @@ const props = defineProps({
   }
 })
 
-const form = ref<Form>(new Form({
-  name_extension: ''
-}))
+const form = ref<Form>(
+  new Form({
+    name_extension: ''
+  })
+)
 
 function updateProfile() {
   profileStore().patch(props.profile.profile_id, form.value)
 }
-
 
 onMounted(async () => {
   form.value.fill(props.profile)

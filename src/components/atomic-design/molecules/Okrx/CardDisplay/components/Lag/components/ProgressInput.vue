@@ -1,23 +1,28 @@
 <template>
-  <input @blur="$emit('blur')" ref="input" class="w-full border-0 py-1" @change="submit" v-model="form.current_value"
-    type="text" />
+  <input
+    @blur="$emit('blur')"
+    ref="input"
+    class="w-full border-0 py-1"
+    @change="submit"
+    v-model="form.current_value"
+    type="text"
+  />
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { type PropType, ref, watch } from 'vue';
+import { type PropType, ref, watch } from 'vue'
 
 // types
-import type { Okrx } from '@/types/Okrx/Okrx';
+import type { Okrx } from '@/types/Okrx/Okrx'
 
 // store
-import { okrxStore } from '@/stores/okrx/okrx';
+import { okrxStore } from '@/stores/okrx/okrx'
 
 // lib
-import Form from '@/lib/Form';
+import Form from '@/lib/Form'
 
 // composables
-import useStringMath from '@/composables/utils/useStringMath';
-
+import useStringMath from '@/composables/utils/useStringMath'
 
 const emits = defineEmits(['blur'])
 
@@ -25,15 +30,17 @@ const props = defineProps({
   okrx: {
     type: Object as PropType<Okrx>,
     required: true
-  },
+  }
 })
 
 // state
 const input = ref<HTMLElement>()
-const form = ref<Form>(new Form({
-  current_value: null,
-  eager_loads: ['okrxEntries'],
-}))
+const form = ref<Form>(
+  new Form({
+    current_value: null,
+    eager_loads: ['okrxEntries']
+  })
+)
 
 // functions
 function submit() {
@@ -51,9 +58,13 @@ function focus() {
   input.value?.focus()
 }
 
-watch(() => props.okrx.current_value, () => {
-  form.value.current_value = props.okrx.current_value
-}, { immediate: true })
+watch(
+  () => props.okrx.current_value,
+  () => {
+    form.value.current_value = props.okrx.current_value
+  },
+  { immediate: true }
+)
 
 defineExpose({
   focus

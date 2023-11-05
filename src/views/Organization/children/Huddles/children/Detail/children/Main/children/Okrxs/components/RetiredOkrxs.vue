@@ -1,26 +1,37 @@
 <template>
-  <InfiniteScroll ref="infiniteScroll" :query="query" identifier-field="organization_id" :store="okrxStore()"
-    class="!absolute w-full h-full p-4" containerClass="max-w-[1000px] mx-auto">
+  <InfiniteScroll
+    ref="infiniteScroll"
+    :query="query"
+    identifier-field="organization_id"
+    :store="okrxStore()"
+    class="!absolute w-full h-full p-4"
+    containerClass="max-w-[1000px] mx-auto"
+  >
     <template v-slot:body="item">
       <div class="mb-3">
         <OkrxVue v-if="item.type == OkrxType.Okr" @restored="refresh" :okrx="item" hideXfactors />
-        <XfactorVue @restored="refresh" v-else-if="item.type == OkrxType.Xfactor" :okrx="item" hideXfactors />
+        <XfactorVue
+          @restored="refresh"
+          v-else-if="item.type == OkrxType.Xfactor"
+          :okrx="item"
+          hideXfactors
+        />
       </div>
     </template>
   </InfiniteScroll>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref } from "vue";
+import { computed, ref } from 'vue'
 
 // enums
-import OkrxType from "@/enum/modules/okrx/OkrxType"
+import OkrxType from '@/enum/modules/okrx/OkrxType'
 
 // stores
-import { okrxStore } from "@/stores/okrx/okrx";
+import { okrxStore } from '@/stores/okrx/okrx'
 
 // common components
-import InfiniteScroll from "@/components/atomic-design/molecules/InfiniteScroll.vue";
+import InfiniteScroll from '@/components/atomic-design/molecules/InfiniteScroll.vue'
 import OkrxVue from '@/components/atomic-design/molecules/Okrx/Brainstorm/components/Okrx/index.vue'
 import XfactorVue from '@/components/atomic-design/molecules/Okrx/Brainstorm/components/Okrx/components/XFactors/components/XFactor/index.vue'
 

@@ -9,7 +9,7 @@
 </template>
 
 <script setup>
-const pros = defineProps({
+defineProps({
   checked: Boolean,
   disabled: Boolean
 })

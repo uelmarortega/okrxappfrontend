@@ -22,14 +22,16 @@ export default function useOkrxTolerance() {
 
     const start_date_to_end_date_days_diff = differenceInDays(
       parseISO(end_date),
-      parseISO(start_date),
+      parseISO(start_date)
     )
 
     const waypoint_increment = useFloat().customParseFloat(
       (target_waypoint?.value || okrx.target_value) - (current_waypoint?.value || okrx.start_value)
     )
     const daily_increment =
-      waypoint_increment != 0 && start_date_to_end_date_days_diff != 0 ? waypoint_increment / start_date_to_end_date_days_diff : 0
+      waypoint_increment != 0 && start_date_to_end_date_days_diff != 0
+        ? waypoint_increment / start_date_to_end_date_days_diff
+        : 0
 
     // stretch target
     const stretch_target_waypoint_increment = useFloat().customParseFloat(
@@ -72,8 +74,12 @@ export default function useOkrxTolerance() {
       stretch_target_daily_increment,
 
       // current
-      current_target_value: (current_waypoint?.value || okrx.start_value) + (start_date_to_current_date_diff * daily_increment),
-      current_stretch_target_value: (current_waypoint?.stretch_target || okrx.stretch_target_from) + (start_date_to_current_date_diff * stretch_target_daily_increment),
+      current_target_value:
+        (current_waypoint?.value || okrx.start_value) +
+        start_date_to_current_date_diff * daily_increment,
+      current_stretch_target_value:
+        (current_waypoint?.stretch_target || okrx.stretch_target_from) +
+        start_date_to_current_date_diff * stretch_target_daily_increment
     }
   }
 
@@ -93,7 +99,12 @@ export default function useOkrxTolerance() {
     }
   }
 
-  function getToleranceClasses(okrx: Okrx, current_value: number, current_stretch_target: number, tolerance: number) {
+  function getToleranceClasses(
+    okrx: Okrx,
+    current_value: number,
+    current_stretch_target: number,
+    tolerance: number
+  ) {
     let bg_class
     let color
 

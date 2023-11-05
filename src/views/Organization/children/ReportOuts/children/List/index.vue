@@ -1,7 +1,9 @@
 <template>
   <div>
-    <div class="px-3 mt-[0.6rem] mb-[0.6rem] flex items-center whitespace-nowrap"
-      v-if="currentRoute == 'report_outs.list'">
+    <div
+      class="px-3 mt-[0.6rem] mb-[0.6rem] flex items-center whitespace-nowrap"
+      v-if="currentRoute == 'report_outs.list'"
+    >
       <div class="mr-auto flex items-center">
         <h6 class="text-gray-700 font-semibold mb-0 mr-2">Report Outs</h6>
       </div>
@@ -16,8 +18,15 @@
       </div>
     </div>
     <div class="p-3 pt-0">
-      <Table v-if="!noData" ref="" :query="query" :ajaxUrl="'report_outs'" identifierField="report_out_id"
-        @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded">
+      <Table
+        v-if="!noData"
+        ref=""
+        :query="query"
+        :ajaxUrl="'report_outs'"
+        identifierField="report_out_id"
+        @initialLoaded="handleWhenLoaded"
+        @loaded="mergeLoaded"
+      >
         <template v-slot:header>
           <tr class="bg-gray-50 text-center th:border-r">
             <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
@@ -26,16 +35,20 @@
             <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
               Coverage
             </th>
-            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
-              Author
-            </th>
+            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Author</th>
             <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
               Schedule
             </th>
-            <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+            <th
+              style="width: 170px"
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base"
+            >
               Status
             </th>
-            <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+            <th
+              style="width: 170px"
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base"
+            >
               Actions
             </th>
           </tr>
@@ -72,7 +85,6 @@
 <script setup lang="ts">
 // npm dependencies
 import { computed, ref, watch } from 'vue'
-import { Button } from 'flowbite-vue'
 import { useRoute, useRouter } from 'vue-router'
 
 // common components
@@ -94,11 +106,7 @@ const route = useRoute()
 const router = useRouter()
 const noData = ref(false)
 const query = ref({
-  eager_loads: [
-    'author.profile',
-    'authReportOutCollaborator',
-    'schedule'
-  ],
+  eager_loads: ['author.profile', 'authReportOutCollaborator', 'schedule'],
   search: null,
   status: null,
   order_by: null,

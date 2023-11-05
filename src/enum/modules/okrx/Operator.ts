@@ -3,7 +3,7 @@ enum Operator {
   GreaterThan = '>',
   GreaterThanOrEqual = '≥',
   LessThan = '<',
-  LessThanOrEqual = '≤',
+  LessThanOrEqual = '≤'
 }
 
-export default Operator;
+export default Operator

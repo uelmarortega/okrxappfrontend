@@ -70,10 +70,10 @@ const form: any = ref(
       reporters: [],
       collaborators: [
         {
-          user_id: authStore().user.user_id,
+          user_id: authStore().user?.user_id,
           permission: 'write',
           role: 'owner',
-          user: authStore().user,
+          user: authStore().user
         }
       ]
     }

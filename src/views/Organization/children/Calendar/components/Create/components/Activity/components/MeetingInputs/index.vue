@@ -26,7 +26,7 @@ import Retrospective from './components/Retrospective/index.vue'
 import OneOnOne from './components/OneOnOne/index.vue'
 import WinWinReport from './components/WinWinReport/index.vue'
 
-const props = defineProps({
+defineProps({
   form: {
     type: Object,
     required: true

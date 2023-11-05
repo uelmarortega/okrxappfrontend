@@ -11,12 +11,13 @@ export default function useIceServers() {
         return
       }
 
-      axios.get(import.meta.env.VITE_BACKEND_URL + `/api/video_rooms/ice_servers/`)
-      .then(({data: {ice_servers}}) => {
-        iceServers.value = ice_servers as RTCIceServer[]
-        resolve(ice_servers)
-      })
-      .catch(reject)
+      axios
+        .get(import.meta.env.VITE_BACKEND_URL + `/api/video_rooms/ice_servers/`)
+        .then(({ data: { ice_servers } }) => {
+          iceServers.value = ice_servers as RTCIceServer[]
+          resolve(ice_servers)
+        })
+        .catch(reject)
     })
   }
 

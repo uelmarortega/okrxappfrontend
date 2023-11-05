@@ -22,7 +22,7 @@
 // atoms
 import Textarea from '@/components/atomic-design/atoms/Textarea.vue'
 
-const pros = defineProps({
+defineProps({
   form: {
     type: Object,
     required: true

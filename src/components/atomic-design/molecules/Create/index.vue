@@ -62,7 +62,10 @@
                         >
                           <span class="text-white">Invalid Fields</span>
                           <ul class="text-red-500 mt-3">
-                            <li v-for="error in form.errors.only(...menu.fields)">
+                            <li
+                              v-for="(error, index) in form.errors.only(...menu.fields)"
+                              :key="index"
+                            >
                               <p>{{ error }}</p>
                             </li>
                           </ul>
@@ -105,18 +108,14 @@
 import { type PropType } from 'vue'
 import { Button, Spinner } from 'flowbite-vue'
 import Swal from 'sweetalert2'
+import { useRouter } from 'vue-router'
 
 // common components
 import BreadCrumb from '@/components/atomic-design/atoms/BreadCrumb.vue'
 import Tooltip from '@/components/atomic-design/atoms/Tooltip.vue'
 
-// lib
-import Form from '@/lib/Form'
-
 // store
-import { useRoute, useRouter } from 'vue-router'
 
-const route = useRoute()
 const router = useRouter()
 
 // types
@@ -133,7 +132,7 @@ const props = defineProps({
     required: true
   },
   menus: {
-    type: Array,
+    type: Array<any>,
     required: true
   },
   form: {

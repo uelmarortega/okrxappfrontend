@@ -14,17 +14,18 @@
         <Fa :icon="['fal', 'plus']" size="sm" />
         Add
       </button>
-      <Reporter
-        v-if="props.form.participants.reporters.length"
-        v-for="reporters in props.form.participants.reporters.sort(
-          (a: Reporter, b: Reporter) => a.sort - b.sort
-        )"
-        :reporters="reporters"
-        :key="reporters.sort"
-        @remove="handleRemove"
-        @moveup="sortUp"
-        @movedown="sortDown"
-      />
+      <div v-if="props.form.participants.reporters.length">
+        <VReporter
+          v-for="reporters in props.form.participants.reporters.sort(
+            (a: Reporter, b: Reporter) => a.sort - b.sort
+          )"
+          :reporters="reporters"
+          :key="reporters.sort"
+          @remove="handleRemove"
+          @moveup="sortUp"
+          @movedown="sortDown"
+        />
+      </div>
       <Groups v-if="isClicked" :form="form" @selected="handleSelected" />
     </div>
   </div>
@@ -33,7 +34,7 @@
 <script setup lang="ts">
 //components
 import Groups from './components/Groups.vue'
-import Reporter from './components/Reporter.vue'
+import VReporter from './components/Reporter.vue'
 
 //vue
 import { ref } from 'vue'
@@ -62,11 +63,13 @@ function handleSelected(reporter: Reporter) {
 }
 
 function handleRemove(reporter: Reporter) {
-  props.form.participants.reporters = props.form.participants.reporters.filter((r: Reporter) => {
-    return r.reporter_id !== reporter.reporter_id  
-  }).map((reporter: Reporter, index: number) => {
-    return {...reporter, sort: index + 1 }
-  })
+  props.form.participants.reporters = props.form.participants.reporters
+    .filter((r: Reporter) => {
+      return r.reporter_id !== reporter.reporter_id
+    })
+    .map((reporter: Reporter, index: number) => {
+      return { ...reporter, sort: index + 1 }
+    })
   sort.value--
 }
 

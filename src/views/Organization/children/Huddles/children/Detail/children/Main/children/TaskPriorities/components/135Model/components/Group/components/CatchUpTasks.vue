@@ -1,18 +1,25 @@
 <template>
   <div class="mt-3" v-if="isEnabled">
     <div class="text-sm font-medium mb-2">
-      <Catchup class="inline-block" /> <span class="text-danger font-medium">{{ catchUpTaskPriorities.length }}</span> Catch Up
+      <Catchup class="inline-block" />
+      <span class="text-danger font-medium">{{ catchUpTaskPriorities.length }}</span> Catch Up
     </div>
-    <div v-if="catchUpTaskPriorities.length === 0"
-      class="absolute w-full bg-gray-50 rounded border border-dashed border-slate-300 p-3">
-      <span class="text-gray-500 text-sm">
-        Drag task from previous day
-      </span>
+    <div
+      v-if="catchUpTaskPriorities.length === 0"
+      class="absolute w-full bg-gray-50 rounded border border-dashed border-slate-300 p-3"
+    >
+      <span class="text-gray-500 text-sm"> Drag task from previous day </span>
     </div>
     <div class="relative z-10">
-      <Draggable hideHandle class="relative min-h-[50px]" :list="catchUpTaskPriorities" @sorted="handleSorted" :sort="!isDatePassed"
+      <Draggable
+        hideHandle
+        class="relative min-h-[50px]"
+        :list="catchUpTaskPriorities"
+        @sorted="handleSorted"
+        :sort="!isDatePassed"
         identifier-field="task_priority_id"
-        :group="group">
+        :group="group"
+      >
         <template v-slot:body="{ item }">
           <TaskPriority :taskPriority="item" />
         </template>
@@ -22,17 +29,17 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed } from 'vue';
+import { computed } from 'vue'
 
 // composables
-import useSort from '@/composables/utils/useSort';
+import useSort from '@/composables/utils/useSort'
 
 // common components
-import Catchup from '@/components/atomic-design/atoms/icons/task/Catchup.vue';
-import Draggable from '@/components/atomic-design/molecules/Draggable.vue';
+import Catchup from '@/components/atomic-design/atoms/icons/task/Catchup.vue'
+import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
 
 // relative components
-import TaskPriority from './TaskPriority/index.vue';
+import TaskPriority from './TaskPriority/index.vue'
 
 const props = defineProps({
   taskPrioritiesCount: {
@@ -44,7 +51,7 @@ const props = defineProps({
     required: true
   },
   isDatePassed: {
-    type: Boolean,
+    type: Boolean
   },
   limit: {
     type: Number,
@@ -57,7 +64,7 @@ const props = defineProps({
   currentDate: {
     type: [String],
     required: true
-  },
+  }
 })
 
 // computed
@@ -71,19 +78,23 @@ const group = computed(() => {
   }
 })
 const isEnabled = computed(() => {
-  return props.catchUpTaskPriorities.length > 0 || (props.taskPrioritiesCount < props.limit && !props.isDatePassed)
+  return (
+    props.catchUpTaskPriorities.length > 0 ||
+    (props.taskPrioritiesCount < props.limit && !props.isDatePassed)
+  )
 })
 
 // functions
 function handleSorted(data: Array<object>) {
-  useSort().sortTaskPriorities(data, {
-    props: {
-      priority_date: props.currentDate,
-      priority: props.priority
-    }
-  })
+  useSort()
+    .sortTaskPriorities(data, {
+      props: {
+        priority_date: props.currentDate,
+        priority: props.priority
+      }
+    })
     .then(() => {
-      // 
+      //
     })
 }
 </script>

@@ -1,10 +1,9 @@
-import { computed, ref, watch, type Ref, onMounted, nextTick } from 'vue'
+import { computed, watch, onMounted, nextTick } from 'vue'
 
 // stores
 import { sessionAttendanceStore } from '@/stores/session/session_attendance'
 
 // types
-import type { Session } from '@/types/Session/Session'
 import SessionStatus from '@/enum/modules/session/SessionStatus'
 import { sessionStore } from '@/stores/session/session'
 import { useRoute, useRouter } from 'vue-router'
@@ -65,6 +64,6 @@ export default function useMacroControl() {
 
   return {
     updateCurrentPage,
-    getClass,
+    getClass
   }
 }

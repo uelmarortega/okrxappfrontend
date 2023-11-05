@@ -8,6 +8,6 @@ export default function useMediaStreamTrackRemover() {
   }
 
   return {
-    removeTrack,
+    removeTrack
   }
 }

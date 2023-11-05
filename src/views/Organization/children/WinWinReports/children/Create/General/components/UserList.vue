@@ -57,7 +57,7 @@ import { ref, type PropType } from 'vue'
 
 import { type User } from '@/types/User/User'
 
-const props = defineProps({
+defineProps({
   userList: {
     type: Array as PropType<Array<{ user: User }>>,
     required: true

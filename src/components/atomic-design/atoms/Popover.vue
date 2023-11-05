@@ -41,6 +41,7 @@ const padding = computed(() => {
   } else if (props.size === 'lg') {
     return 'py-4'
   }
+  return
 })
 
 const theming = computed(() => {
@@ -49,6 +50,7 @@ const theming = computed(() => {
   } else if (props.theme === 'dark') {
     return ' text-white bg-gray-900'
   }
+  return
 })
 
 onMounted(() => {

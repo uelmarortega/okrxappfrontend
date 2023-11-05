@@ -53,7 +53,6 @@
 <script setup lang="ts">
 //npm dependencies
 import { ref, computed } from 'vue'
-import { Button } from 'flowbite-vue'
 
 // common components
 import InfiniteScroll from '@/components/atomic-design/molecules/InfiniteScroll.vue'
@@ -76,11 +75,11 @@ const props = defineProps({
   },
   size: {
     type: String,
-    default: 'sm',
+    default: 'sm'
   },
   useSlot: Boolean,
   hasAppended: Boolean,
-  eagerLoad: Array,
+  eagerLoad: Array
 })
 
 const isLoaded = ref(false)
@@ -101,6 +100,7 @@ const padding = computed(() => {
   } else if (props.size === 'lg') {
     return 'py-4'
   }
+  return
 })
 
 function select(item: any) {

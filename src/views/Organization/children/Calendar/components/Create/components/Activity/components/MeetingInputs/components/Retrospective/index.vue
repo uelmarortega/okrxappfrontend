@@ -20,7 +20,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, onMounted } from 'vue'
+import { onMounted } from 'vue'
 
 // store
 import { authStore } from '@/stores/auth'

@@ -38,6 +38,6 @@ export const sessionAttendanceStore = defineStore('session_attendance', () => {
     ...crud,
     entries: crud.entries.value as SessionAttendance[],
     listen,
-    ...useSessionAttendance(crud),
+    ...useSessionAttendance(crud)
   }
 })

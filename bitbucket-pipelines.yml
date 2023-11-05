@@ -7,6 +7,8 @@ definitions:
         script:
           - cp .npmrc.pipeline .npmrc
           - yarn
+          - yarn lint
+          - yarn build
         artifacts:
           - node_modules/**
 

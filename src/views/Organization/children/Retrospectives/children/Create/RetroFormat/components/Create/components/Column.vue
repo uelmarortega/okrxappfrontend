@@ -106,7 +106,7 @@ import Swal from 'sweetalert2'
 import Form from '@/lib/Form'
 import { computed, ref } from 'vue'
 
-const props = defineProps({
+defineProps({
   columns: {
     type: Array,
     required: true

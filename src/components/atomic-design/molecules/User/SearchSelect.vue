@@ -8,13 +8,21 @@
               <UserAvatar v-if="selected" class="rounded-full" :size="32" :user="selected" />
               <Avatar v-else :src="noImage" :size="32" />
             </div>
-            <Input v-model="searchInput"
+            <Input
+              v-model="searchInput"
               class="text-sm border border-gray-300 pl-[50px] pr-[25px] px-3"
               :class="[hasAppended ? 'rounded-l-none rounded-r-md' : 'rounded-md', height]"
-              :placeholder="`Select ${label}`" :debounce="500" @keydown.enter="show" />
+              :placeholder="`Select ${label}`"
+              :debounce="500"
+              @keydown.enter="show"
+            />
 
-            <button v-if="selected" type="button" class="absolute inset-y-0 right-2 flex items-center hover:text-red-500"
-              @click="clear">
+            <button
+              v-if="selected"
+              type="button"
+              class="absolute inset-y-0 right-2 flex items-center hover:text-red-500"
+              @click="clear"
+            >
               <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" />
             </button>
             <button type="button" class="absolute inset-y-0 right-2 flex items-center" v-else>
@@ -25,11 +33,18 @@
       </template>
 
       <template #content>
-        <InfiniteScroll :query="query" :store="userStore()" identifierField="user_id"
-          class="w-full max-h-[200px] top-full">
+        <InfiniteScroll
+          :query="query"
+          :store="userStore()"
+          identifierField="user_id"
+          class="w-full max-h-[200px] top-full"
+        >
           <template v-slot:body="item">
             <!-- item -->
-            <div class="flex px-3 py-1 items-center hover:bg-gray-100 cursor-pointer" @click="select(item)">
+            <div
+              class="flex px-3 py-1 items-center hover:bg-gray-100 cursor-pointer"
+              @click="select(item)"
+            >
               <slot v-if="useSlot" v-bind="item" />
               <div v-else class="flex">
                 <UserAvatar :user="item" class="rounded-full" :size="32" />
@@ -52,8 +67,7 @@
 
 <script setup lang="ts">
 //npm dependencies
-import { ref, computed, watch, type PropType } from 'vue'
-import { Button } from 'flowbite-vue'
+import { ref, computed } from 'vue'
 
 // common components
 import InfiniteScroll from '@/components/atomic-design/molecules/InfiniteScroll.vue'
@@ -95,13 +109,12 @@ const query = computed(() => {
 })
 
 const height = computed(() => {
-  if(props.size === 'sm') {
+  if (props.size === 'sm') {
     return 'h-[33.2px]'
-  }else {
+  } else {
     return 'h-[40px]'
   }
 })
-
 
 const noImage = computed(() => {
   return '/src/assets/images/avatar/avatar.svg'

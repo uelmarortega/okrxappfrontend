@@ -55,7 +55,10 @@
     </div>
   </div>
   <div class="pl-[30px] mt-2" v-if="reporters.children?.length">
-    <div v-for="(children, index) in reporters.children">
+    <div
+      v-for="(children, index) in reporters.children"
+      :key="children.reporter_id + '-' + children.reporter_type"
+    >
       <div
         class="relative before:absolute before:-left-[15px] before:-top-[10px] before:h-[calc(100%+10px)] before:w-[1px] before:bg-gray-300 after:absolute after:-left-[15px] after:top-[25px] after:h-[1px] after:w-5 after:bg-gray-300"
         :class="[index == reporters.children.length - 1 ? 'before:h-[calc(10px+25px)]' : '']"
@@ -70,7 +73,7 @@
 <script setup lang="ts">
 //components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
-import Groups from './Groups.vue';
+import Groups from './Groups.vue'
 
 //vue
 import { computed, ref, type PropType } from 'vue'
@@ -90,8 +93,6 @@ const props = defineProps({
     required: true
   }
 })
-
-const emit = defineEmits(['update', 'remove', 'moveup', 'movedown'])
 
 const isAddingAChild = ref(false)
 const reporterTypeName = computed(() => {
