@@ -4,18 +4,25 @@ import useOkrxMeasurementType from '../useOkrxMeasurementType'
 export default function useFullNamePreview() {
   function getFullNamePreview(okrx: any) {
     if (okrx.measure && okrx.action && okrx.target_value && okrx.quality && okrx.end_date) {
-      let quantity = useOkrxMeasurementType().getValueWithMeasurementTypeStr(okrx.measurement_type, okrx.target_value)
+      let quantity = useOkrxMeasurementType().getValueWithMeasurementTypeStr(
+        okrx.measurement_type,
+        okrx.target_value
+      )
 
       if (okrx.operator != '=') {
         quantity = okrx.operator + '' + quantity
       }
 
-      return `<span style="text-transform: capitalize">${okrx.action}</span> ${quantity} <span style="text-transform: capitalize">${okrx.measure}</span>, using ${okrx.quality}, ${getFrequencyLabel(okrx.frequency)}.`
+      return `<span style="text-transform: capitalize">${
+        okrx.action
+      }</span> ${quantity} <span style="text-transform: capitalize">${okrx.measure}</span>, using ${
+        okrx.quality
+      }, ${getFrequencyLabel(okrx.frequency)}.`
     }
   }
 
   function getFrequencyLabel(frequency: string) {
-    switch(frequency) {
+    switch (frequency) {
       case 'daily':
         return 'per day'
       case 'weekly':

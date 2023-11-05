@@ -46,11 +46,14 @@ function setAsActive(day) {
     return
   }
 
-  if(isActive(day)) {
-    if(props.modelValue.length > 1) {
-        emit('update:modelValue', props.modelValue.filter(i => i.name != day.name))
+  if (isActive(day)) {
+    if (props.modelValue.length > 1) {
+      emit(
+        'update:modelValue',
+        props.modelValue.filter((i) => i.name != day.name)
+      )
     }
-  }else {
+  } else {
     props.modelValue.push(day)
   }
 }

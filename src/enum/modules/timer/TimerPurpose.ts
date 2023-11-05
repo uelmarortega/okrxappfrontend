@@ -1,6 +1,6 @@
 enum TimerPurpose {
   Default = 'default',
-  HuddleReporting = 'huddle_reporting',
+  HuddleReporting = 'huddle_reporting'
 }
 
-export default TimerPurpose;
+export default TimerPurpose

@@ -54,7 +54,6 @@
 <script setup lang="ts">
 //npm dependencies
 import { ref, computed } from 'vue'
-import { Button } from 'flowbite-vue'
 
 // common components
 import InfiniteScroll from '@/components/atomic-design/molecules/InfiniteScroll.vue'
@@ -71,7 +70,7 @@ const searchInput = ref('')
 const selected = ref('')
 const emits = defineEmits(['selectedItem', 'clearItem'])
 
-const props = defineProps({
+defineProps({
   selectedClient: {
     type: Number
   },

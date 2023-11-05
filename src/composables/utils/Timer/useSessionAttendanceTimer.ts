@@ -17,6 +17,6 @@ export default function useSessionAttendanceTimer(crud: any) {
   }
 
   return {
-    listenToSessionAttendanceTimer,
+    listenToSessionAttendanceTimer
   }
 }

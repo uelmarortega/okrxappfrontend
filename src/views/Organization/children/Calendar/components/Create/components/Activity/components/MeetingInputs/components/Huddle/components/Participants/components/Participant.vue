@@ -30,7 +30,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed, onMounted, watch } from 'vue'
+import { ref } from 'vue'
 
 // atomic components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
@@ -71,7 +71,7 @@ function handleRole(role: any) {
 
 function remove() {
   props.participants.users = props.participants.users.filter(
-    (i) => i.user.user_id != props.participant.user.user_id
+    (i: any) => i.user.user_id != props.participant.user.user_id
   )
 }
 

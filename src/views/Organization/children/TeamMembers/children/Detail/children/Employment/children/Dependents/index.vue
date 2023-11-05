@@ -1,19 +1,28 @@
 <template>
   <div class="w-full mx-auto py-[50px] px-60">
     <div class="flex flex-row">
-      <label class="text-[#0b153e] text-[15px] font-semibold mr-2 ">Family Members</label>
+      <label class="text-[#0b153e] text-[15px] font-semibold mr-2">Family Members</label>
       <div class="flex items-center" v-if="show">
         <spinner /><span class="ml-1">Adding ...</span>
       </div>
-
     </div>
-    <Table class="mt-[10px]" :items="employmentDependents" :identifier-field="'employment_dependent_id'">
+    <Table
+      class="mt-[10px]"
+      :items="employmentDependents"
+      :identifier-field="'employment_dependent_id'"
+    >
       <template v-slot:header>
         <tr class="bg-gray-50">
           <th class="text-start px-4 py-3 w-[248px] text-gray-700 border font-bold">Full Name</th>
-          <th class="text-start px-4 py-2 w-[148px] text-gray-700 border font-bold">Relationship</th>
-          <th class="text-start px-4 py-2 w-[224px] text-gray-700 border font-bold">Contact Number</th>
-          <th class="text-start px-4 py-2 w-[222px] text-gray-700 border font-bold">As Emergency Contact</th>
+          <th class="text-start px-4 py-2 w-[148px] text-gray-700 border font-bold">
+            Relationship
+          </th>
+          <th class="text-start px-4 py-2 w-[224px] text-gray-700 border font-bold">
+            Contact Number
+          </th>
+          <th class="text-start px-4 py-2 w-[222px] text-gray-700 border font-bold">
+            As Emergency Contact
+          </th>
         </tr>
       </template>
       <template v-slot:body="row">
@@ -29,33 +38,41 @@
         <td class="px-4 py-4 border text-base" @click="selectItem(row.employment_dependent_id)">
           <AsEmergencyContact :employmentDependent="row" @show-spiner="isShowSpinner" />
         </td>
-        <DeleteDependent :activeItem="activeItem" :identifier="row.employment_dependent_id" />
+        <DeleteDependent :activeItem="activeItem || 0" :identifier="row.employment_dependent_id" />
       </template>
     </Table>
-    <AddDependent v-if="isAdd" @closeAddForm="close()" @show-spiner="isShowSpinner" @update-added="employmentEntries" />
-    <button class="text-[#1560F6] mt-3 hover:bg-[#1560F6] rounded-md p-[4px] hover:text-white" @click="add()"
-      v-if="!isAdd">
-      <Fa :icon="['fal', 'plus']" class="w-[7px]" /><span class="text-[12px]"> Add Family Member</span>
+    <AddDependent
+      v-if="isAdd"
+      @closeAddForm="close()"
+      @show-spiner="isShowSpinner"
+      @update-added="employmentEntries"
+    />
+    <button
+      class="text-[#1560F6] mt-3 hover:bg-[#1560F6] rounded-md p-[4px] hover:text-white"
+      @click="add()"
+      v-if="!isAdd"
+    >
+      <Fa :icon="['fal', 'plus']" class="w-[7px]" /><span class="text-[12px]">
+        Add Family Member</span
+      >
     </button>
   </div>
 </template>
 <script setup lang="ts">
-//npm 
+//npm
 import { type PropType, computed, ref, onMounted } from 'vue'
-import { Spinner } from 'flowbite-vue';
-
+import { Spinner } from 'flowbite-vue'
 
 // atom components
 import Table from '@/components/atomic-design/atoms/Table.vue'
 
 //common components
-import FullName from './components/FullName'
-import Relationship from './components/Relationship'
-import ContactNo from './components/ContactNo'
-import AsEmergencyContact from './components/AsEmergencyContact'
-import DeleteDependent from './components/DeleteDependent'
+import FullName from './components/FullName.vue'
+import Relationship from './components/Relationship.vue'
+import ContactNo from './components/ContactNo.vue'
+import AsEmergencyContact from './components/AsEmergencyContact.vue'
+import DeleteDependent from './components/DeleteDependent.vue'
 import AddDependent from './components/AddDependent.vue'
-
 
 //type
 import type { User } from '@/types/User/User'
@@ -71,8 +88,9 @@ const props = defineProps({
 })
 
 const employmentDependents = computed(() => {
-  return employmentDependentStore().entries.filter((user: any) => user.user_id === props.current_member?.user_id)
-
+  return employmentDependentStore().entries.filter(
+    (user: any) => user.user_id === props.current_member?.user_id
+  )
 })
 
 const activeItem = ref(null)
@@ -106,7 +124,6 @@ function employmentEntries() {
       not_paginated: true
     }
   })
-
 }
 onMounted(async () => {
   employmentEntries()

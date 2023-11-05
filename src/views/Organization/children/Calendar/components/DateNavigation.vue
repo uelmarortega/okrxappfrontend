@@ -27,8 +27,8 @@
 
 <script setup lang="ts">
 //npm dependencies
-import { ref, computed, watch } from 'vue'
-import { format, addDays, subDays } from 'date-fns'
+import { computed } from 'vue'
+import { format } from 'date-fns'
 
 //common components
 import Tooltip from '@/components/atomic-design/atoms/Tooltip.vue'
@@ -58,6 +58,6 @@ const dateFormatSelected = computed(() => {
   } else if (props.view == 'month') {
     return format(dateStore().currentMonth, 'MMMM yyyy')
   }
+  return ''
 })
 </script>
-@/stores/schedule/dateStore

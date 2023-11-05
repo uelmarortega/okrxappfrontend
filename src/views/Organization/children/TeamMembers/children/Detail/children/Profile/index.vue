@@ -12,28 +12,29 @@
     <AddressInformation :profile="profile" />
 
     <!-- personality assessment -->
-    <PersonalityAssessment :personalMissionStatement="personalMissionStatement" />
-
+    <PersonalityAssessment
+      :personalMissionStatement="personalMissionStatement"
+      :current_member="current_member"
+    />
 
     <!-- Personal Goals -->
     <PersonalGoalsList />
-
   </div>
 </template>
 <script setup lang="ts">
-//npm 
-import { ref, type PropType, computed } from 'vue';
+//npm
+import { ref, type PropType, computed, onMounted } from 'vue'
 
 // relative components
-import PersonalInformation from './components/PersonalInformation/index.vue';
-import ContactInformation from './components/ContactInformation/index.vue';
-import AddressInformation from './components/AddressInformation/index.vue';
+import PersonalInformation from './components/PersonalInformation/index.vue'
+import ContactInformation from './components/ContactInformation/index.vue'
+import AddressInformation from './components/AddressInformation/index.vue'
 import PersonalityAssessment from './components/PersonalityAssessment/index.vue'
-import PersonalGoalsList from './components/PersonalGoals/index.vue';
+import PersonalGoalsList from './components/PersonalGoals/index.vue'
 
-import UserAvatarEditor from './../../components/AvatarEditor.vue';
-import type { User } from '@/types/User/User';
-import { profileStore } from '@/stores/profile';
+import UserAvatarEditor from './../../components/AvatarEditor.vue'
+import type { User } from '@/types/User/User'
+import { profileStore } from '@/stores/profile'
 
 const props = defineProps({
   current_member: {
@@ -42,16 +43,19 @@ const props = defineProps({
   }
 })
 
-const personalMissionStatement = ref({
-  user_id: props.current_member?.user_id,
+const personalMissionStatement = ref<any>({
+  user_id: null,
   mission_statement_id: 1,
-  mission_statement: ""
+  mission_statement: ''
 })
 
 
 // computed
-const profile = computed(() => profileStore().entries.find((i) => i.user_id == props.current_member.user_id))
+const profile = computed(() =>
+  profileStore().entries.find((i) => i.user_id == props.current_member.user_id)
+)
 
+onMounted(() => {
+  personalMissionStatement.value.user_id = props.current_member?.user_id
+})
 </script>
-
-  

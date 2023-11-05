@@ -8,23 +8,25 @@
 import { ref, onMounted } from 'vue'
 
 // common components
-import FormInput from '@/components/atomic-design/molecules/FormInput.vue';
+import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 
 const props = defineProps({
   options: {
     type: Array<any>,
     required: true
-  },
+  }
 })
 
 const emits = defineEmits(['created'])
 
 // states
 const input = ref<InstanceType<typeof FormInput>>()
-const form = ref<Form>(new Form({
-  label: null,
-  value: null
-}))
+const form = ref<Form>(
+  new Form({
+    label: null,
+    value: null
+  })
+)
 
 // functions
 function submit() {
@@ -38,6 +40,6 @@ function submit() {
 
 onMounted(() => {
   form.value.value = parseInt(props.options[props.options.length - 1]?.value) + 1 || 1
-  input.value?.focus()  
+  input.value?.focus()
 })
 </script>

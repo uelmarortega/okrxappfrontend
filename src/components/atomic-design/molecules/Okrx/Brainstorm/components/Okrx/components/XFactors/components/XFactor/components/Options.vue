@@ -25,7 +25,11 @@
           </template>
           Retire
         </list-group-item>
-        <list-group-item v-else-if="okrx.status == Status.Draft" @click="remove" class="!text-danger">
+        <list-group-item
+          v-else-if="okrx.status == Status.Draft"
+          @click="remove"
+          class="!text-danger"
+        >
           <template #prefix>
             <Fa :icon="['fal', 'trash-alt']"></Fa>
           </template>
@@ -46,29 +50,29 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref, type PropType } from 'vue';
+import { ref, type PropType } from 'vue'
 import { Dropdown, ListGroup, ListGroupItem } from 'flowbite-vue'
-import Swal from 'sweetalert2';
+import Swal from 'sweetalert2'
 
 // types
-import type { Okrx } from '@/types/Okrx/Okrx';
+import type { Okrx } from '@/types/Okrx/Okrx'
 
 // store
-import { okrxStore } from '@/stores/okrx/okrx';
+import { okrxStore } from '@/stores/okrx/okrx'
 
 // enum
-import Status from '@/enum/modules/okrx/Status';
+import Status from '@/enum/modules/okrx/Status'
 
 // common components
 import OkrxEditModal from '@/components/atomic-design/molecules/Okrx/EditModal/index.vue'
-import RetireOkrxModal from '@/components/atomic-design/molecules/Okrx/RetireOkrxModal.vue';
-import RestoreOkrxModal from '@/components/atomic-design/molecules/Okrx/RestoreOkrxModal.vue';
+import RetireOkrxModal from '@/components/atomic-design/molecules/Okrx/RetireOkrxModal.vue'
+import RestoreOkrxModal from '@/components/atomic-design/molecules/Okrx/RestoreOkrxModal.vue'
 
 const props = defineProps({
   okrx: {
     type: Object as PropType<Okrx>,
     required: true
-  },
+  }
 })
 
 // state
@@ -89,7 +93,7 @@ function restore() {
 function remove() {
   Swal.fire({
     title: 'Are you sure?',
-    text: "This cannot be undone.",
+    text: 'This cannot be undone.',
     icon: 'warning',
     showCancelButton: true,
     confirmButtonColor: '#3085d6',
@@ -99,14 +103,10 @@ function remove() {
     allowOutsideClick: () => !Swal.isLoading(),
     preConfirm: () => {
       return okrxStore().delete(props.okrx.okrx_id)
-    },
+    }
   }).then((result) => {
     if (result.isConfirmed) {
-      Swal.fire(
-        'Removed!',
-        'OKRx Removed.',
-        'success'
-      )
+      Swal.fire('Removed!', 'OKRx Removed.', 'success')
     }
   })
 }

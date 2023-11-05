@@ -97,33 +97,34 @@
 
       <div class="space-y-2">
         <label for="observers" class="text-sm text-gray-900 font-normal"> Observers </label>
-        <div
-          class="flex items-center justify-between border border-gray-300 px-3 py-2 rounded-md"
-          v-if="observers.length"
-          v-for="observer in observers"
-          :key="observer.user_id"
-        >
-          <div class="flex items-center gap-x-2">
-            <UserAvatar
-              id="retro_user_participant"
-              class="text-base font-semibold !text-gray-500"
-              :size="35"
-              :user="observer"
-            />
-            <div class="flex flex-col">
-              <p class="text-gray-600 font-base leading-normal">
-                {{ observer.profile?.full_name }}
-              </p>
-              <p class="text-sm text-gray-500">{{ observer.profile?.role }}</p>
+        <div v-if="observers.length">
+          <div
+            class="flex items-center justify-between border border-gray-300 px-3 py-2 rounded-md"
+            v-for="observer in observers"
+            :key="observer.user_id"
+          >
+            <div class="flex items-center gap-x-2">
+              <UserAvatar
+                id="retro_user_participant"
+                class="text-base font-semibold !text-gray-500"
+                :size="35"
+                :user="observer"
+              />
+              <div class="flex flex-col">
+                <p class="text-gray-600 font-base leading-normal">
+                  {{ observer.profile?.full_name }}
+                </p>
+                <p class="text-sm text-gray-500">{{ observer.profile?.role }}</p>
+              </div>
             </div>
-          </div>
-          <div class="cursor-pointer">
-            <Fa
-              :icon="['fal', 'trash-alt']"
-              class="text-red-500"
-              size="lg"
-              @click="removeObserver(observer.user_id)"
-            />
+            <div class="cursor-pointer">
+              <Fa
+                :icon="['fal', 'trash-alt']"
+                class="text-red-500"
+                size="lg"
+                @click="removeObserver(observer.user_id)"
+              />
+            </div>
           </div>
         </div>
 

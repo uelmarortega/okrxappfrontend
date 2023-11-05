@@ -4,6 +4,7 @@ import type { Okrx } from '@/types/Okrx/Okrx'
 export default function useOkrxTolerance() {
   function getTolerance(okrx: Okrx, current_value: number, target_value: number) {
     let tolerance = 0
+    let target_diff
 
     switch (okrx.frequency) {
       case 'daily':
@@ -30,7 +31,7 @@ export default function useOkrxTolerance() {
         }
         break
       default:
-        const target_diff = target_value - current_value
+        target_diff = target_value - current_value
         tolerance = (target_diff / target_value) * 100
         break
     }
@@ -101,6 +102,7 @@ export default function useOkrxTolerance() {
             bg_class = 'bg-danger'
             color = '#ff4e66'
           }
+          break
         default:
           if (tolerance <= okrx.warning_tolerance_from) {
             bg_class = 'bg-success'

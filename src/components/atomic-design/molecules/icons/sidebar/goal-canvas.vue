@@ -1,6 +1,12 @@
 <template>
   <IconSvg>
-    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" :class="class">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="18"
+      height="18"
+      viewBox="0 0 18 18"
+      :class="vClass"
+    >
       <g id="icon-goal-canvas" transform="translate(-2 -0.996)">
         <path
           id="Path_1896"
@@ -32,7 +38,7 @@
 import IconSvg from '@/components/atomic-design/atoms/IconSvg.vue'
 
 defineProps({
-  class: {
+  vClass: {
     type: String,
     default: ''
   }

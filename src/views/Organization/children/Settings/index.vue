@@ -13,10 +13,18 @@
           <div class="grow flex min-h-[600px]">
             <div class="border-r p-4 relative w-[260px]">
               <div class="listed-links">
-
-                <RouterLink v-for="(menu, index) in menus" :key="index" v-slot="{ href, isActive, navigate }"
-                  :to="{ name: menu.route }">
-                  <a :href="href" @click="navigate" :class="{ 'link-active': isActive }" class="rounded link-item flex">
+                <RouterLink
+                  v-for="(menu, index) in menus"
+                  :key="index"
+                  v-slot="{ href, isActive, navigate }"
+                  :to="{ name: menu.route }"
+                >
+                  <a
+                    :href="href"
+                    @click="navigate"
+                    :class="{ 'link-active': isActive }"
+                    class="rounded link-item flex"
+                  >
                     <div>{{ menu.label }}</div>
                   </a>
                 </RouterLink>
@@ -39,6 +47,6 @@ import BreadCrumb from '@/components/atomic-design/atoms/BreadCrumb.vue'
 
 const menus = [
   { route: 'settings.general', label: 'General' },
-  { route: 'settings.macro_instructions', label: 'Macro Instructions' },
+  { route: 'settings.macro_instructions', label: 'Macro Instructions' }
 ]
 </script>

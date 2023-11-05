@@ -1,8 +1,9 @@
 import { authStore } from '@/stores/auth'
 
-export default (to, from, next) => {
+export default (to: any, from: any, next: any) => {
   const auth_store = authStore()
-  if (auth_store.check && to.query.force == undefined) {
+
+  if (auth_store.user && to.query.force == undefined) {
     next({ name: 'organization_selection', replace: true })
   } else {
     next()

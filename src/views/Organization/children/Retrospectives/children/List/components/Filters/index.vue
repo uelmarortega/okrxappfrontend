@@ -2,9 +2,13 @@
   <!-- search -->
   <div class="relative mr-3">
     <div class="relative flex">
-      <Input v-model="query.search"
+      <Input
+        v-model="query.search"
         class="text-sm border border-gray-300 rounded-md py-2 px-3 focus:ring focus:ring-blue-300 focus:border-blue-300"
-        placeholder="Search 1-on-1" :debounce="500" style="width: 280px" />
+        placeholder="Search 1-on-1"
+        :debounce="500"
+        style="width: 280px"
+      />
       <div class="absolute inset-y-0 right-2 flex items-center">
         <Fa :icon="['fal', 'search']" class="text-gray-600" />
       </div>
@@ -23,7 +27,7 @@
 
 <script setup lang="ts">
 //npm dependencies
-import { ref, computed, watch } from 'vue'
+import { computed } from 'vue'
 import { Button } from 'flowbite-vue'
 
 // common components
@@ -35,24 +39,24 @@ const props = defineProps({
   query: {
     type: Object,
     required: true
-  },
+  }
 })
 
 // computed
-const statusFilter = computed(() => ([
+const statusFilter = computed(() => [
   { label: 'All', value: null },
   { label: 'On-schedule', value: 'on-schedule' },
   { label: 'In-progress', value: 'in-progress' },
   { label: 'Completed', value: 'completed' }
-]))
-const sortFilter = computed(() => ([
+])
+const sortFilter = computed(() => [
   { label: 'Sort By Field', value: null },
   { label: 'Name', value: 'name' },
   { label: 'Status', value: 'status' },
   { label: 'Schedule', value: 'schedule' }
-]))
+])
 
-// functions 
+// functions
 function handleSort(sort: any) {
   props.query.order_by = sort
 }

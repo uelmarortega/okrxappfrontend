@@ -1,28 +1,36 @@
 <template>
   <div class="px-1">
-    <FormSelect :size="'sm'" :model-value="convertInitialValueYear(form.birth_year)"
-      :options="useGenerateOptions().generateOptionOneDimention(useGenerateDates().generateYearsFromCurrent('1950'), 'Year')"
-      :style="3" @update:model-value-form-select="updateProfile" :for="'year'"></FormSelect>
+    <FormSelect
+      :size="'sm'"
+      :model-value="convertInitialValueYear(form.birth_year)"
+      :options="
+        useGenerateOptions().generateOptionOneDimention(
+          useGenerateDates().generateYearsFromCurrent('1950'),
+          'Year'
+        )
+      "
+      :style="3"
+      @update:model-value-form-select="updateProfile"
+      :for="'year'"
+    ></FormSelect>
   </div>
 </template>
 <script setup lang="ts">
 //npm dependencies
-import { type PropType, ref, onMounted } from 'vue';
+import { type PropType, ref, onMounted } from 'vue'
 
 //utility
-import useGenerateOptions from '@/composables/utils/useGenererateOptions';
-import useGenerateDates from '@/composables/utils/useGenereteDates';
-
+import useGenerateOptions from '@/composables/utils/useGenererateOptions'
+import useGenerateDates from '@/composables/utils/useGenereteDates'
 
 //relative components
-import FormSelect from '../../../../../../../components/FormSelect.vue';
+import FormSelect from '../../../../../../../components/FormSelect.vue'
 
 //type
 import type { Profile } from '@/types/Profile/Profile'
 
-
 //store
-import { profileStore } from '@/stores/profile';
+import { profileStore } from '@/stores/profile'
 
 const props = defineProps({
   profile: {
@@ -31,9 +39,11 @@ const props = defineProps({
   }
 })
 
-const form = ref<Form>(new Form({
-  birth_year: ''
-}))
+const form = ref<Form>(
+  new Form({
+    birth_year: ''
+  })
+)
 
 const convertInitialValueYear = (value: any) => {
   if (value === null) {
@@ -48,18 +58,16 @@ function updateProfile(value: any) {
   emits('showSpinner', true)
   if (value.for === 'year') {
     form.value.birth_year = value.value
-    profileStore().patch(props.profile.profile_id, form.value).then(() => {
-      emits('updateValueYear', value.value)
-      emits('showSpinner', false)
-    })
+    profileStore()
+      .patch(props.profile.profile_id, form.value)
+      .then(() => {
+        emits('updateValueYear', value.value)
+        emits('showSpinner', false)
+      })
   }
-
 }
-
-
 
 onMounted(async () => {
   form.value.fill(props.profile)
 })
 </script>
-

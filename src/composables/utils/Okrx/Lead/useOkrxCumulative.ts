@@ -1,9 +1,3 @@
-// npm dependencies
-import { parseFromTimeZone } from 'date-fns-timezone'
-
-// composables
-import useTimezone from '../../useTimezone'
-
 // types
 import type { Okrx } from '@/types/Okrx/Okrx'
 import type { OkrxWaypoint } from '@/types/Okrx/OkrxWaypoint'
@@ -45,7 +39,7 @@ export default function useOkrxCumulative() {
             const end_date = parseISO(i.date_to || '')
 
             while (days_diff > current_index) {
-              var date = addDays(parseISO(i.date), current_index)
+              const date = addDays(parseISO(i.date), current_index)
               if (
                 okrx.frequency_days.find((x: any) => format(date, 'iiiiii') == x) &&
                 goal_start_date.getTime() <= date.getTime() &&
@@ -99,6 +93,6 @@ export default function useOkrxCumulative() {
   return {
     getCurrentCumulativeTarget,
     getOverallCumulativeTarget,
-    getCumulativeProgress,
+    getCumulativeProgress
   }
 }

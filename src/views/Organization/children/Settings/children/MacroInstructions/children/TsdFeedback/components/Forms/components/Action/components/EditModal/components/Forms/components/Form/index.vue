@@ -16,30 +16,32 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, type PropType, ref } from 'vue';
+import { computed, type PropType, ref } from 'vue'
 
 // types
-import type { TsdFeedbackForm } from '@/types/TsdFeedback/TsdFeedbackForm';
+import type { TsdFeedbackForm } from '@/types/TsdFeedback/TsdFeedbackForm'
 
 // stores
-import { formStore } from '@/stores/form/form';
+import { formStore } from '@/stores/form/form'
 
 // relative components
 import EditModal from './components/EditModal/index.vue'
-import { tsdFeedbackFormStore } from '@/stores/tsd_feedback/tsd_feedback_form';
+import { tsdFeedbackFormStore } from '@/stores/tsd_feedback/tsd_feedback_form'
 
 const props = defineProps({
   tsdFeedbackForm: {
     type: Object as PropType<TsdFeedbackForm>,
     required: true
-  },
+  }
 })
 
 // states
-const editModal = ref<InstanceType<typeof EditModal>>();
+const editModal = ref<InstanceType<typeof EditModal>>()
 
 // computed
-const form = computed(() => formStore().entries.find((i) => i.form_id == props.tsdFeedbackForm.form_id))
+const form = computed(() =>
+  formStore().entries.find((i) => i.form_id == props.tsdFeedbackForm.form_id)
+)
 
 // functions
 function edit() {
@@ -48,7 +50,7 @@ function edit() {
 function remove() {
   Swal.fire({
     title: 'Are you sure?',
-    text: "This cannot be undone.",
+    text: 'This cannot be undone.',
     icon: 'warning',
     showCancelButton: true,
     confirmButtonColor: '#3085d6',
@@ -57,8 +59,8 @@ function remove() {
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading(),
     preConfirm: () => {
-      return tsdFeedbackFormStore().delete(props.tsdFeedbackForm.tsd_feedback_form_id)
-    },
+      return tsdFeedbackFormStore().delete(props.tsdFeedbackForm.tsd_feedback_form_id || 0)
+    }
   })
 }
 </script>

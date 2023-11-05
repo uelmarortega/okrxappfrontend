@@ -19,7 +19,7 @@
 import { startOfDay, endOfDay, format, addMinutes } from 'date-fns'
 import { computed } from 'vue'
 
-const props = defineProps({
+defineProps({
   selected: {
     type: String,
     required: true

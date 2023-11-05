@@ -34,8 +34,6 @@ export const videoRoomStore = defineStore('video_room', () => {
     })
   }
 
-  
-
   return {
     ...crud,
     entries: crud.entries.value as VideoRoom[],

@@ -18,9 +18,15 @@
           </div>
         </div>
 
-
         <div class="p-3">
-          <Select @change="handleChange" :disabled="timer?.status === TimerStatus.InProgress" class="col-span-1" v-model="form.allocated_time" :options="allocatedTimeOptions" size="sm" />
+          <Select
+            @change="handleChange"
+            :disabled="timer?.status === TimerStatus.InProgress"
+            class="col-span-1"
+            v-model="form.allocated_time"
+            :options="allocatedTimeOptions"
+            size="sm"
+          />
         </div>
         <div class="flex p-3">
           <div class="ml-auto">
@@ -28,11 +34,23 @@
               <Fa class="mr-2" :icon="['fal', 'rotate-left']" />
               Reset
             </Button>
-            <Button v-if="timer?.status === TimerStatus.InProgress && timeLeft > 0" outline @click.stop="pauseTimer();">
+            <Button
+              v-if="timer?.status === TimerStatus.InProgress && timeLeft > 0"
+              outline
+              @click.stop="pauseTimer()"
+            >
               <Fa class="mr-2" :icon="['fas', 'pause']" />
               Pause
             </Button>
-            <Button v-else @click.stop="startTimer(); close();">
+            <Button
+              v-else
+              @click.stop="
+                () => {
+                  startTimer()
+                  close()
+                }
+              "
+            >
               <Fa class="mr-2" :icon="['fas', 'play']" />
               Start
             </Button>
@@ -44,20 +62,20 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, onMounted, ref, watch } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue'
 import { Button, Select } from 'flowbite-vue'
 
 // enums
-import TimerPurpose from '@/enum/modules/timer/TimerPurpose';
+import TimerPurpose from '@/enum/modules/timer/TimerPurpose'
 
 // stores
-import { timerStore } from '@/stores/timer';
+import { timerStore } from '@/stores/timer'
 
 // common components
 import Dropdown from '@/components/atomic-design/atoms/Dropdown.vue'
-import TimerType from '@/enum/modules/timer/TimerType';
-import TimerStatus from '@/enum/modules/timer/TimerStatus';
-import useTimer from '@/composables/utils/Timer/useTimer';
+import TimerType from '@/enum/modules/timer/TimerType'
+import TimerStatus from '@/enum/modules/timer/TimerStatus'
+import useTimer from '@/composables/utils/Timer/useTimer'
 
 const props = defineProps({
   timerableId: {
@@ -67,20 +85,22 @@ const props = defineProps({
   timerableType: {
     type: String,
     required: true
-  },
+  }
 })
 
 // states
-const form = ref<Form>(new Form({
-  timerable_id: null,
-  timerable_type: null,
-  type: TimerType.Countdown,
-  allocated_time: '300000',
-  status: null
-}))
+const form = ref<Form>(
+  new Form({
+    timerable_id: null,
+    timerable_type: null,
+    type: TimerType.Countdown,
+    allocated_time: '300000',
+    status: null
+  })
+)
 
 // computed
-const allocatedTimeOptions = computed(() => ([
+const allocatedTimeOptions = computed(() => [
   { value: (60000).toString(), name: '1 minute' },
   { value: (120000).toString(), name: '2 minutes' },
   { value: (180000).toString(), name: '3 minutes' },
@@ -90,9 +110,16 @@ const allocatedTimeOptions = computed(() => ([
   { value: (420000).toString(), name: '7 minutes' },
   { value: (480000).toString(), name: '8 minutes' },
   { value: (540000).toString(), name: '9 minutes' },
-  { value: (600000).toString(), name: '10 minutes' },
-]))
-const timer = computed(() => timerStore().entries.find((i) => i.timerable_id == props.timerableId && i.timerable_type == props.timerableType && i.purpose == TimerPurpose.Default))
+  { value: (600000).toString(), name: '10 minutes' }
+])
+const timer = computed(() =>
+  timerStore().entries.find(
+    (i) =>
+      i.timerable_id == props.timerableId &&
+      i.timerable_type == props.timerableType &&
+      i.purpose == TimerPurpose.Default
+  )
+)
 const timeLeft = computed(() => {
   if (!timer.value) return 0
   var time_left = useTimer().getTimeLeft(timer.value)
@@ -139,9 +166,13 @@ onMounted(() => {
   timerStore().listen(props.timerableId, props.timerableType)
 })
 
-watch(() => timer.value, () => {
-  if (timer.value) {
-    form.value.fill(timer.value)
-  }
-}, { immediate: true })
+watch(
+  () => timer.value,
+  () => {
+    if (timer.value) {
+      form.value.fill(timer.value)
+    }
+  },
+  { immediate: true }
+)
 </script>

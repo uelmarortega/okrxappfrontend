@@ -1,14 +1,17 @@
 <template>
-  <button @click="toggleControlView" class="w-[40px] p-2 focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center">
+  <button
+    @click="toggleControlView"
+    class="w-[40px] p-2 focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center"
+  >
     <ControlIcon :class="isActive ? 'success' : ''" />
   </button>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed } from 'vue';
+import { computed } from 'vue'
 
 // stores
-import { sessionAttendanceStore } from '@/stores/session/session_attendance';
+import { sessionAttendanceStore } from '@/stores/session/session_attendance'
 
 // common components
 import ControlIcon from '@/components/atomic-design/atoms/icons/videoRoom/Control.vue'
@@ -24,6 +27,11 @@ function toggleControlView() {
       is_in_control_view: !isActive.value
     }
   })
-  sessionAttendanceStore().patch(sessionAttendance.value?.session_attendance_id || 0, form, null, true)
+  sessionAttendanceStore().patch(
+    sessionAttendance.value?.session_attendance_id || 0,
+    form,
+    null,
+    true
+  )
 }
 </script>

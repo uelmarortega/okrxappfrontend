@@ -12,19 +12,19 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed } from 'vue';
+import { computed } from 'vue'
 
 // composables
-import { useDateFormatter } from '@/composables/utils/useDateFormatter';
+import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 
 // common components
-import Tooltip from '@/components/atomic-design/atoms/Tooltip.vue';
+import Tooltip from '@/components/atomic-design/atoms/Tooltip.vue'
 
 const props = defineProps({
   taskPriority: {
     type: Object,
     required: true
-  },
+  }
 })
 
 // tooltip id

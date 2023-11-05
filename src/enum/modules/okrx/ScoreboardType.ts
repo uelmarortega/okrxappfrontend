@@ -1,6 +1,6 @@
 enum ScoreboardType {
   Lag = 'lag',
-  Lead = 'lead',
+  Lead = 'lead'
 }
 
-export default ScoreboardType;
+export default ScoreboardType

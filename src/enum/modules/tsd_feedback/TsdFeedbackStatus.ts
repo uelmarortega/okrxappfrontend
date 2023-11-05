@@ -1,6 +1,6 @@
 enum TsdFeedbackStatus {
   Draft = 'draft',
-  Published = 'published',
+  Published = 'published'
 }
 
-export default TsdFeedbackStatus;
+export default TsdFeedbackStatus

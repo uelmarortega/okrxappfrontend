@@ -13,9 +13,7 @@
       </div>
 
       <div>
-        <div class="mb-1 text-gray-500">
-          Your Answer
-        </div>
+        <div class="mb-1 text-gray-500">Your Answer</div>
         <div>
           <textarea class="w-full h-[100px] border rounded p-2"></textarea>
         </div>
@@ -32,8 +30,8 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { PerfectScrollbar } from "vue3-perfect-scrollbar";
+import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 
 // common components
-import Button from "@/components/atomic-design/atoms/Button.vue";
+import Button from '@/components/atomic-design/atoms/Button.vue'
 </script>

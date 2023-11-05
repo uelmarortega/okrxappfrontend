@@ -24,9 +24,19 @@
     </div>
 
     <div v-if="isExpanded && form" class="p-3 border-t">
-      <Form @submitted="isEditingResponse = false" v-if="isEditingResponse" :readonly="readonly" :form="form" :userId="userId" />
+      <Form
+        @submitted="isEditingResponse = false"
+        v-if="isEditingResponse"
+        :readonly="readonly"
+        :form="form"
+        :userId="userId"
+      />
       <div v-else>
-        <Fa class="text-success mr-3" :icon="['fal', 'circle-check']" /> Your response has been submitted. <span @click="isEditingResponse = true" class="cursor-pointer text-primary">Edit Response</span>
+        <Fa class="text-success mr-3" :icon="['fal', 'circle-check']" /> Your response has been
+        submitted.
+        <span @click="isEditingResponse = true" class="cursor-pointer text-primary"
+          >Edit Response</span
+        >
       </div>
     </div>
   </div>
@@ -36,18 +46,18 @@
 import { type PropType, computed, ref, onBeforeMount } from 'vue'
 
 // types
-import type { TsdFeedbackForm } from '@/types/TsdFeedback/TsdFeedbackForm';
+import type { TsdFeedbackForm } from '@/types/TsdFeedback/TsdFeedbackForm'
 
 // stores
-import { formStore } from '@/stores/form/form';
-import { userStore } from '@/stores/user';
+import { formStore } from '@/stores/form/form'
+import { userStore } from '@/stores/user'
 
 // relative components
 import UserDetails from './components/UserDetails.vue'
 import Form from './components/Form/index.vue'
-import { formResponseStore } from '@/stores/form/form_response';
-import { formFieldStore } from '@/stores/form/form_field';
-import { useDateFormatter } from '@/composables/utils/useDateFormatter';
+import { formResponseStore } from '@/stores/form/form_response'
+import { formFieldStore } from '@/stores/form/form_field'
+import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 
 const props = defineProps({
   tsdFeedbackForm: {
@@ -68,14 +78,27 @@ const isExpanded = ref(true)
 const isEditingResponse = ref(true)
 
 // computed
-const form = computed(() => formStore().entries.find(i => i.form_id === props.tsdFeedbackForm.form_id))
-const user = computed(() => userStore().entries.find(i => i.user_id === props.userId))
-const formFields = computed(() => formFieldStore().entries.filter(i => i.form_id === form.value?.form_id).sort((a, b) => a.order - b.order))
-const formResponses = computed(() => formResponseStore().entries.filter(i => i.user_id === props.userId && formFields.value.map(j => j.form_field_id).includes(i.form_field_id)))
+const form = computed(() =>
+  formStore().entries.find((i) => i.form_id === props.tsdFeedbackForm.form_id)
+)
+const user = computed(() => userStore().entries.find((i) => i.user_id === props.userId))
+const formFields = computed(() =>
+  formFieldStore()
+    .entries.filter((i) => i.form_id === form.value?.form_id)
+    .sort((a, b) => a.order - b.order)
+)
+const formResponses = computed(() =>
+  formResponseStore().entries.filter(
+    (i) =>
+      i.user_id === props.userId &&
+      formFields.value.map((j) => j.form_field_id).includes(i.form_field_id)
+  )
+)
 const responseDate = computed(() => {
   if (formResponses.value.length > 0) {
     return useDateFormatter().formatDateTime(formResponses.value[0].created_at)
   }
+  return null
 })
 
 onBeforeMount(() => {

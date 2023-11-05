@@ -1,6 +1,6 @@
 <template>
-  <div class="observer-item flex p-3 bg-white border rounded relative">
-    <UserAvatar :user="user"/>
+  <div v-if="user" class="observer-item flex p-3 bg-white border rounded relative">
+    <UserAvatar :user="user" />
     <div class="ml-3">
       <div>
         {{ user.profile?.full_name }}
@@ -18,18 +18,17 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, type PropType } from 'vue';
+import { computed, type PropType } from 'vue'
 
 // types
-import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser';
-import type { User } from '@/types/User/User';
+import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
 
 // stores
-import { userStore } from '@/stores/user';
+import { userStore } from '@/stores/user'
 
 // common components
-import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue';
-import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user';
+import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
+import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
 
 const props = defineProps({
   oneOnOneUser: {
@@ -39,13 +38,15 @@ const props = defineProps({
 })
 
 // computed
-const user = computed<User>(() => userStore().entries.find((i: User) => i.user_id == props.oneOnOneUser.user_id))
+const user = computed(() =>
+  userStore().entries.find((i) => i.user_id == props.oneOnOneUser.user_id)
+)
 
 // functions
 function remove() {
   Swal.fire({
     title: 'Are you sure?',
-    text: "Your are about to remove an observer.",
+    text: 'Your are about to remove an observer.',
     icon: 'warning',
     showCancelButton: true,
     confirmButtonColor: '#3085d6',
@@ -55,14 +56,10 @@ function remove() {
     allowOutsideClick: () => !Swal.isLoading(),
     preConfirm: () => {
       return oneOnOneUserStore().delete(props.oneOnOneUser.one_on_one_user_id)
-    },
+    }
   }).then((result) => {
     if (result.isConfirmed) {
-      Swal.fire(
-        'Removed!',
-        'Observer Removed.',
-        'success'
-      )
+      Swal.fire('Removed!', 'Observer Removed.', 'success')
     }
   })
 }

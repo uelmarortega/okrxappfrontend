@@ -5,7 +5,7 @@
       width="16"
       height="16"
       viewBox="0 0 16 16"
-      :class="class"
+      :class="vClass"
     >
       <path
         id="icon-overview"
@@ -21,7 +21,7 @@
 import IconSvg from '@/components/atomic-design/atoms/IconSvg.vue'
 
 defineProps({
-  class: {
+  vClass: {
     type: String,
     default: ''
   }

@@ -13,6 +13,9 @@
   </div>
 </template>
 <script setup lang="ts">
+// npm dependencies
+import type { PropType } from 'vue'
+
 // common components
 import ImageContainer from '@/components/atomic-design/molecules/ImageContainer.vue'
 
@@ -22,7 +25,7 @@ defineProps({
     required: true
   },
   user: {
-    type: Object,
+    type: Object as PropType<any>,
     required: true
   }
 })

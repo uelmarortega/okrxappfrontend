@@ -25,42 +25,43 @@
           </h6>
         </div>
       </div>
-      <div
-        v-if="retroFormats.length"
-        :class="[isRetroFormatSelected(retroFormat.name) ? 'border-primary shadow-md' : '']"
-        class="flex rounded-md border border-gray-300 cursor-pointer transition duration-150"
-        v-for="(retroFormat, index) in retroFormats"
-        :key="index"
-        @click="selectRetroFormat(retroFormat.name)"
-      >
-        <div class="">
-          <img
-            :alt="retroFormat.description"
-            :src="`/src/assets/${retroFormat.img}`"
-            class="w-[128px] h-[128px] rounded-l-md"
-          />
-        </div>
-        <div class="pl-4 pr-3 py-2 flex grow">
-          <div class="flex flex-col justify-center grow">
-            <div>
-              <h6 class="font-semibold text-md text-gray-700 leading-normal">
-                {{ retroFormat.name }}
-              </h6>
-            </div>
-            <div class="break-words w-[38rem]">
-              <h6 class="text-gray-700 leading-normal mb-4">
-                {{ retroFormat.description }}
-              </h6>
-            </div>
-          </div>
-          <div>
-            <input
-              class="rounded-md focus:ring-offset-0"
-              type="checkbox"
-              :checked="retroFormat.name === props.form.retrospective_format"
-              :value="retroFormat.name"
-              @change="selectRetroFormat(retroFormat.name)"
+      <div v-if="retroFormats.length">
+        <div
+          :class="[isRetroFormatSelected(retroFormat.name) ? 'border-primary shadow-md' : '']"
+          class="flex rounded-md border border-gray-300 cursor-pointer transition duration-150"
+          v-for="(retroFormat, index) in retroFormats"
+          :key="index"
+          @click="selectRetroFormat(retroFormat.name)"
+        >
+          <div class="">
+            <img
+              :alt="retroFormat.description"
+              :src="`/src/assets/${retroFormat.img}`"
+              class="w-[128px] h-[128px] rounded-l-md"
             />
+          </div>
+          <div class="pl-4 pr-3 py-2 flex grow">
+            <div class="flex flex-col justify-center grow">
+              <div>
+                <h6 class="font-semibold text-md text-gray-700 leading-normal">
+                  {{ retroFormat.name }}
+                </h6>
+              </div>
+              <div class="break-words w-[38rem]">
+                <h6 class="text-gray-700 leading-normal mb-4">
+                  {{ retroFormat.description }}
+                </h6>
+              </div>
+            </div>
+            <div>
+              <input
+                class="rounded-md focus:ring-offset-0"
+                type="checkbox"
+                :checked="retroFormat.name === props.form.retrospective_format"
+                :value="retroFormat.name"
+                @change="selectRetroFormat(retroFormat.name)"
+              />
+            </div>
           </div>
         </div>
       </div>

@@ -1,7 +1,9 @@
 <template>
   <div>
-    <div class="px-3 mt-[0.6em] mb-[0.6rem] flex items-center whitespace-nowrap"
-      v-if="currentRoute == 'one_on_ones.list'">
+    <div
+      class="px-3 mt-[0.6em] mb-[0.6rem] flex items-center whitespace-nowrap"
+      v-if="currentRoute == 'one_on_ones.list'"
+    >
       <div class="mr-auto flex items-center">
         <h6 class="text-gray-700 font-semibold mb-0 mr-2">1-on-1 Meetings</h6>
       </div>
@@ -11,14 +13,23 @@
 
       <div v-permission="'1:1 Meetings.create'" class="ml-3">
         <RouterLink v-slot="{ href, navigate }" :to="{ name: 'one_on_ones.create' }">
-          <Button :href="href" @click="navigate" class="rounded-md py-[0.5rem]" size="xs"> + Add </Button>
+          <Button :href="href" @click="navigate" class="rounded-md py-[0.5rem]" size="xs">
+            + Add
+          </Button>
         </RouterLink>
       </div>
     </div>
 
     <div class="p-3 pt-0">
-      <Table v-if="!noData" ref="" :query="query" :ajaxUrl="'one_on_ones'" identifierField="one_on_one_id"
-        @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded">
+      <Table
+        v-if="!noData"
+        ref=""
+        :query="query"
+        :ajaxUrl="'one_on_ones'"
+        identifierField="one_on_one_id"
+        @initialLoaded="handleWhenLoaded"
+        @loaded="mergeLoaded"
+      >
         <template v-slot:header>
           <tr class="bg-gray-50 text-center th:border-r">
             <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
@@ -29,13 +40,22 @@
             </th>
             <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Leader</th>
             <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Member</th>
-            <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+            <th
+              style="width: 170px"
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base"
+            >
               Frequency
             </th>
-            <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+            <th
+              style="width: 170px"
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base"
+            >
               Time
             </th>
-            <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center font-bold text-base">
+            <th
+              style="width: 170px"
+              class="px-4 py-2 text-gray-700 text-center font-bold text-base"
+            >
               Action Today
             </th>
           </tr>
@@ -109,7 +129,7 @@ const query = ref({
     'oneOnOneClient',
     'schedule',
     'oneOnOneClient.organization'
-  ],
+  ]
 })
 const currentRoute: any = computed(() => {
   return route.name

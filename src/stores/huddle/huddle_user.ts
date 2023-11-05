@@ -1,7 +1,6 @@
 import useCrud from '@/composables/pinia/useCrud'
 import { defineStore } from 'pinia'
 import { userStore } from '../user'
-import { ref } from 'vue'
 import type { Channel } from 'laravel-echo'
 import type { HuddleUser } from '@/types/Huddle/HuddleUser'
 
@@ -37,6 +36,6 @@ export const huddleUserStore = defineStore('huddle_user', () => {
   return {
     ...crud,
     entries: crud.entries.value as HuddleUser[],
-    listen,
+    listen
   }
 })

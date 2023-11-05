@@ -16,6 +16,6 @@ export const departmentStore = defineStore('department', () => {
 
   return {
     ...crud,
-    entries: crud.entries.value as Department[],
+    entries: crud.entries.value as Department[]
   }
 })
