@@ -49,6 +49,7 @@ const personalMissionStatement = ref<any>({
   mission_statement: ''
 })
 
+
 // computed
 const profile = computed(() =>
   profileStore().entries.find((i) => i.user_id == props.current_member.user_id)

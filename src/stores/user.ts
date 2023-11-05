@@ -74,10 +74,30 @@ export const userStore = defineStore('user', () => {
     })
   }
 
+  const resendInvitation = (
+    id: number,
+    form: Form,
+    abort_controller: AbortController|undefined = undefined,
+  ) => {
+    return new Promise((resolve, reject) => {
+      form
+        .post(import.meta.env.VITE_BACKEND_URL + `/api/users/` + id+`/resend_invitation`, {
+          signal: abort_controller ? abort_controller.signal : null
+        })
+        .then(({ data: { data } }: any) => {
+          resolve(data)
+        })
+        .catch((error: any) => {
+          reject(error)
+        })
+    })
+  }
+
   return {
     ...crud,
     entries: crud.entries.value as User[],
     deactivateUser,
-    reactivateUser
+    reactivateUser,
+    resendInvitation
   }
 })

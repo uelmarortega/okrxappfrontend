@@ -144,6 +144,7 @@ import {
   faFileLines as faFileLinesSolid,
   faChartNetwork as faChartNetworkSolid,
   faChartUser as faChartUserSolid,
+  faPaperPlane as faPaperPlane,
   faChevronDown as faChevronDownSolid,
   faChevronUp as faChevronUpSolid,
   faCalendar as faCalendarSolid,
@@ -291,6 +292,7 @@ library.add(
   faArrowRotateLeft,
   faChartUserSolid,
   faCommentsQuestionDuotone,
+  faPaperPlane,
   faChevronDownSolid,
   faChevronUpSolid,
   faCakeCandlesSolid,
@@ -302,7 +304,6 @@ library.add(
   faCopy,
   faMessagesDuotone,
   faCalendarSolid,
-  faCakeCandlesSolid,
   faAngleUp,
   faAngleDown
 )
