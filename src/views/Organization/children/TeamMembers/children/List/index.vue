@@ -1,9 +1,6 @@
 <template>
   <div>
-    <div
-      class="px-3 mt-[0.6em] mb-[0.6rem] flex items-center whitespace-nowrap"
-      v-if="currentRoute == 'members.list'"
-    >
+    <div class="px-3 mt-[0.6em] mb-[0.6rem] flex items-center whitespace-nowrap" v-if="currentRoute == 'members.list'">
       <div class="mr-auto flex items-center">
         <h6 class="text-gray-700 font-semibold mb-0 mr-2">Team Members</h6>
       </div>
@@ -12,7 +9,10 @@
       <Filters :query="query" />
 
       <div v-permission="'Team Members.create'" class="ml-3">
-        <div><AddTeamMember @reloadData="query"/></div>
+        <div>
+          <!-- @vue-ignore -->
+          <AddTeamMember @reloadData="query" />
+        </div>
         <!-- <RouterLink v-slot="{ href, navigate }" :to="{ name: 'members.create' }">
           <Button :href="href" @click="navigate" class="rounded-md py-[0.5rem]" size="xs"> + Add </Button>
         </RouterLink> -->
@@ -20,43 +20,25 @@
     </div>
 
     <div class="p-3 pt-0">
-      <Table
-        v-if="!noData"
-        ref=""
-        :query="query"
-        :ajaxUrl="'users'"
-        identifierField="user_id"
-        @initialLoaded="handleWhenLoaded"
-        @loaded="mergeLoaded"
-      >
+      <Table v-if="!noData" ref="" :query="query" :ajaxUrl="'users'" identifierField="user_id"
+        @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded">
         <template v-slot:header>
           <tr class="bg-gray-50 text-center th:border-r">
             <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Name</th>
             <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
               Position
             </th>
-            <th
-              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base whitespace-nowrap"
-              style="width: 350px"
-            >
+            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base whitespace-nowrap"
+              style="width: 350px">
               Number of Huddles
             </th>
-            <th
-              style="width: 350px"
-              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base"
-            >
+            <th style="width: 350px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
               Overall Attendance Rate
             </th>
-            <th
-              style="width: 350px"
-              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base"
-            >
+            <th style="width: 350px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
               Total Active Tasks
             </th>
-            <th
-              style="width: 200px"
-              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base"
-            >
+            <th style="width: 200px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
               Status
             </th>
           </tr>
@@ -66,11 +48,10 @@
             <router-link :to="{ name: 'member', params: { member_id: row.user_id } }">
               <UserProfile :user="row" />
             </router-link>
-            <ResendInviteBtn :user="row"/>
+            <ResendInviteBtn :user="row" />
           </td>
           <td class="border-r border-b text-base py-2 px-4">
-            <span v-if="row.profile.role">{{ row.profile.role }}</span
-            ><span v-else>Unassigned</span>
+            <span v-if="row.profile.role">{{ row.profile.role }}</span><span v-else>Unassigned</span>
           </td>
           <td class="border-r border-b text-base py-2 px-4 text-center">{{ row.huddles_count }}</td>
           <td class="border-r border-b text-base py-2 px-4 text-center">undefined</td>
@@ -78,10 +59,7 @@
             {{ row.active_assigned_tasks_count }}
           </td>
           <td class="border-r border-b text-base py-2 px-12 text-center">
-            <Status
-              v-if="row.current_organization_user"
-              :status="row.current_organization_user.status"
-            />
+            <Status v-if="row.current_organization_user" :status="row.current_organization_user.status" />
           </td>
         </template>
       </Table>
@@ -104,7 +82,7 @@ import Status from '@/components/atomic-design/atoms/Status.vue'
 import Filters from './components/Filters/index.vue'
 import UserProfile from './components/Profiles/index.vue'
 import ResendInviteBtn from './components/ResendInviteBtn.vue'
-import AddTeamMember from './components/AddTeamMember/index'
+import AddTeamMember from './components/AddTeamMember/index.vue'
 
 // store
 import { userStore } from '@/stores/user'

@@ -59,7 +59,7 @@ import {  ref } from 'vue'
 import { Button, Spinner } from 'flowbite-vue'
 // common components
 import Modal from '@/components/atomic-design/molecules/Modal.vue';
-import FormInput from '../../../Detail/components/FormInput'
+import FormInput from '../../../Detail/components/FormInput.vue'
 
 //store
 import { userStore } from '@/stores/user';
