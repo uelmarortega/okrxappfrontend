@@ -8,6 +8,7 @@ definitions:
           - cp .npmrc.pipeline .npmrc
           - yarn
           - yarn lint
+          - node -v
           - yarn build
         artifacts:
           - node_modules/**
