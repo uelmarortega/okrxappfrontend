@@ -5,7 +5,7 @@
       width="19.129"
       height="19.829"
       viewBox="0 0 19.129 19.829"
-      :class="vClass"
+      :class="$attrs.class"
     >
       <path
         id="Icon_metro-cog"
@@ -21,10 +21,7 @@
 <script setup>
 import IconSvg from '@/components/atomic-design/atoms/IconSvg.vue'
 
-defineProps({
-  vClass: {
-    type: String,
-    default: ''
-  }
+defineOptions({
+  inheritAttrs: false
 })
 </script>

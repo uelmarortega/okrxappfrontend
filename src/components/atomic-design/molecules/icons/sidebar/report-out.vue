@@ -5,7 +5,7 @@
       width="16"
       height="20"
       viewBox="0 0 16 20"
-      :class="vClass"
+      :class="$attrs.class"
     >
       <g
         id="icon-report_outs"
@@ -27,10 +27,7 @@
 <script setup>
 import IconSvg from '@/components/atomic-design/atoms/IconSvg.vue'
 
-defineProps({
-  vClass: {
-    type: String,
-    default: ''
-  }
+defineOptions({
+  inheritAttrs: false
 })
 </script>

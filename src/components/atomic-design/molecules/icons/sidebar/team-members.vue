@@ -5,7 +5,7 @@
       width="20.027"
       height="16.054"
       viewBox="0 0 20.027 16.054"
-      :class="vClass"
+      :class="$attrs.class"
     >
       <g id="icon-team-members" transform="translate(-4.135)">
         <path
@@ -30,10 +30,7 @@
 <script setup>
 import IconSvg from '@/components/atomic-design/atoms/IconSvg.vue'
 
-defineProps({
-  vClass: {
-    type: String,
-    default: ''
-  }
+defineOptions({
+  inheritAttrs: false
 })
 </script>

@@ -19,9 +19,11 @@
       :id="'active-indicator-' + user.profile?.user_id"
       v-if="isShowOnlineIndicator"
       class="active-indicator"
-      :class="'active-indicator-' + size"
     >
-      <div :class="isOnline ? 'bg-success' : 'bg-danger'"></div>
+      <div :class="isOnline ? 'bg-success' : 'bg-danger'" :style="{
+        width: `${props.size / 3}px`,
+        height: `${props.size / 3}px`
+      }"></div>
     </div>
 
     <Tooltip
@@ -100,13 +102,6 @@ const isBirthdayToday = computed(() => {
   right: 0px;
   transform: translateX(10%) translateY(10%);
   z-index: 1;
-
-  &.active-indicator-small {
-    div {
-      height: 10px;
-      width: 10px;
-    }
-  }
 
   div {
     height: 15px;

@@ -5,7 +5,7 @@
       width="18"
       height="18"
       viewBox="0 0 18 18"
-      :class="vClass"
+      :class="$attrs.class"
     >
       <path
         id="icon-win-win"
@@ -20,10 +20,7 @@
 <script setup>
 import IconSvg from '@/components/atomic-design/atoms/IconSvg.vue'
 
-defineProps({
-  vClass: {
-    type: String,
-    default: ''
-  }
+defineOptions({
+  inheritAttrs: false
 })
 </script>

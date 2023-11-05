@@ -5,7 +5,7 @@
       width="16"
       height="19.999"
       viewBox="0 0 16 19.999"
-      :class="vClass"
+      :class="$attrs.class"
     >
       <path
         id="_15414300521579156633"
@@ -21,10 +21,7 @@
 <script setup>
 import IconSvg from '@/components/atomic-design/atoms/IconSvg.vue'
 
-defineProps({
-  vClass: {
-    type: String,
-    default: ''
-  }
+defineOptions({
+  inheritAttrs: false
 })
 </script>
