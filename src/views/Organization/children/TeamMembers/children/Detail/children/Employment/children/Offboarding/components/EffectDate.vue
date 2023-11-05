@@ -30,6 +30,7 @@
 </template>
 <script setup lang="ts">
 //npm
+// @ts-ignore
 import Datepicker from 'vuejs3-datepicker'
 import { computed, ref, onMounted, type PropType } from 'vue'
 import { format } from 'date-fns'

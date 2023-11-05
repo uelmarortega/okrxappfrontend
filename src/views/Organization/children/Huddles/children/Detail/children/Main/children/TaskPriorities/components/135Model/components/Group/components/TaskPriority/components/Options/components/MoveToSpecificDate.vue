@@ -41,6 +41,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { ref } from 'vue'
+// @ts-ignore
 import Datepicker from 'vuejs3-datepicker'
 import { format, parseISO } from 'date-fns'
 import { Spinner } from 'flowbite-vue'
