@@ -14,9 +14,6 @@
 // npm dependencies
 import { computed, ref, type PropType } from 'vue'
 
-// types
-import type { VideoRoomUser } from '@/types/VideoRoom/VideoRoomUser'
-
 // store
 import { videoRoomStore } from '@/stores/video_room/video_room'
 
@@ -42,10 +39,10 @@ const form = ref<Form>(
 
 // computed
 const mediaDeviceManager = computed(() => videoRoomStore().webrtc?.mediaDeviceManager)
-const authVideoRoomUser = computed<VideoRoomUser>(() =>
+const authVideoRoomUser = computed(() =>
   videoRoomUserStore().entries.find(
-    (i: VideoRoomUser) =>
-      i.video_room_id == props.videoRoom.video_room_id && i.user_id == authStore().user.user_id
+    (i) =>
+      i.video_room_id == props.videoRoom.video_room_id && i.user_id == authStore().user?.user_id
   )
 )
 
@@ -53,6 +50,6 @@ const authVideoRoomUser = computed<VideoRoomUser>(() =>
 function handleClick() {
   mediaDeviceManager.value?.setCameraEnabled(!mediaDeviceManager.value?.isCameraEnabled)
   form.value.is_camera_on = mediaDeviceManager.value?.isCameraEnabled
-  videoRoomUserStore().patch(authVideoRoomUser.value.video_room_user_id, form.value)
+  videoRoomUserStore().patch(authVideoRoomUser.value?.video_room_user_id || 0, form.value)
 }
 </script>

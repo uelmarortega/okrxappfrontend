@@ -10,12 +10,16 @@ export default function (app: any) {
     const auth_store = authStore()
     const token = auth_store.token
 
+    // @ts-ignore
     if (token && !request.headers.Authorization) {
+      // @ts-ignore
       request.headers.Authorization = `Bearer ${token}`
     }
 
+    // @ts-ignore
     request.headers['X-Socket-Id'] = window.Echo.socketId()
 
+    // @ts-ignore
     request.headers.OrganizationUUID =
       app.config.globalProperties.$route?.params?.uuid || auth_store.currentOrganization?.uuid
 

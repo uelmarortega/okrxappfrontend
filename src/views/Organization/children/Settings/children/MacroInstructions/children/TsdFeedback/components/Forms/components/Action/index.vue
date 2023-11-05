@@ -11,14 +11,14 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref, type PropType, computed } from 'vue';
+import { ref, type PropType, computed } from 'vue'
 
 // types
-import type { TsdFeedback } from '@/types/TsdFeedback/TsdFeedback';
+import type { TsdFeedback } from '@/types/TsdFeedback/TsdFeedback'
 
 // relative components
-import EditModal from './components/EditModal/index.vue';
-import { tsdFeedbackStore } from '@/stores/tsd_feedback/tsd_feedback';
+import EditModal from './components/EditModal/index.vue'
+import { tsdFeedbackStore } from '@/stores/tsd_feedback/tsd_feedback'
 
 const props = defineProps({
   tsdFeedback: {
@@ -27,15 +27,18 @@ const props = defineProps({
   }
 })
 
-const emits = defineEmits([
-  'deleted'
-])
+const emits = defineEmits(['deleted'])
 
 // states
-const editModal = ref<InstanceType<typeof EditModal>>();
+const editModal = ref<InstanceType<typeof EditModal>>()
 
 // computed
-const computedTsdFeedback = computed(() => tsdFeedbackStore().entries.find(i => i.tsd_feedback_id === props.tsdFeedback.tsd_feedback_id) || props.tsdFeedback)
+const computedTsdFeedback = computed(
+  () =>
+    tsdFeedbackStore().entries.find(
+      (i) => i.tsd_feedback_id === props.tsdFeedback.tsd_feedback_id
+    ) || props.tsdFeedback
+)
 
 // functions
 function edit() {
@@ -44,7 +47,7 @@ function edit() {
 function remove() {
   Swal.fire({
     title: 'Are you sure?',
-    text: "This cannot be undone.",
+    text: 'This cannot be undone.',
     icon: 'warning',
     showCancelButton: true,
     confirmButtonColor: '#3085d6',
@@ -54,9 +57,8 @@ function remove() {
     allowOutsideClick: () => !Swal.isLoading(),
     preConfirm: () => {
       return tsdFeedbackStore().delete(props.tsdFeedback.tsd_feedback_id)
-    },
-  })
-  .then((result) => {
+    }
+  }).then((result) => {
     if (result.isConfirmed) {
       emits('deleted')
     }

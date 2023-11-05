@@ -1,6 +1,19 @@
 <template>
   <div>
-    <Create :menus="menuItems" :module-name="moduleName" :form="form" />
+    <Create
+      :menus="menuItems"
+      :module-name="moduleName"
+      :module-list="moduleList"
+      :form="form"
+      :store="winWinReportStore()"
+      @successful="
+        (data) =>
+          router.push({
+            name: 'win_win_report',
+            params: { win_win_report_id: data.win_win_report_id }
+          })
+      "
+    />
   </div>
 </template>
 
@@ -13,47 +26,63 @@ import Form from '@/lib/Form'
 import Create from '@/components/atomic-design/molecules/Create/index.vue'
 import { start_time, end_time } from '@/composables/utils/useDefaultScheduleTime'
 
-const menuItems = ref<{ name: String; link: String }[]>([])
+//store
+import { winWinReportStore } from '@/stores/win_win/win_win_report'
+import { useRouter } from 'vue-router'
+
+const menuItems = ref<{ name: String; link: String; fields: Array<string> }[]>([])
 menuItems.value = [
   {
     name: 'General',
-    link: 'win_win_reports.create.general'
+    link: 'win_win_reports.create.general',
+    fields: ['status', 'name', 'review_type', 'client_id', 'role', 'user_id', 'facilitator_id']
   },
   {
     name: 'Schedule',
-    link: 'win_win_reports.create.schedule'
+    link: 'win_win_reports.create.schedule',
+    fields: ['start_date', 'start_time', 'end_time']
   },
   {
     name: 'Feedback Forms',
-    link: 'win_win_reports.create.feedback_forms'
+    link: 'win_win_reports.create.feedback_forms',
+    fields: ['win_win_feedback_forms']
   },
   {
     name: 'Components',
-    link: 'win_win_reports.create.components'
+    link: 'win_win_reports.create.components',
+    fields: ['huddle_setting', 'scoreboard_setting']
   }
 ]
 
+const router = useRouter()
 const moduleName = ref('WIN:WIN Agreement')
+const moduleList = ref('win_win_reports.list')
 
 const form: any = ref(
   new Form({
     status: 'draft',
     name: null,
-    role: null,
+    role: 'Unassigned',
     review_type: null,
+    client_id: null,
     user_id: null,
+    facilitator_id: null,
+    observers: [],
+    tsd_feedback_id: null,
 
     employment_start_date: null,
     period_start_date: null,
     period_end_date: null,
-   
-    is_during_1_on_1: false,
+
+    is_during_1_on_1: true,
     one_on_one_id: null,
 
     start_date: null,
     start_time: start_time,
     end_time: end_time,
-    
+    frequency: 'quarterly',
+    days_reminder: 14,
+
     add_client_poc: false,
     client_poc_is_existing_user: true,
     client_poc_user_id: null,
@@ -61,6 +90,8 @@ const form: any = ref(
     client_poc_last_name: null,
     client_poc_role: null,
     client_poc_email: null,
+
+    win_win_feedback_forms: [],
 
     huddle_setting: {
       huddle_id: null,
@@ -76,7 +107,9 @@ const form: any = ref(
       scope: 'all-time',
       start_date: null,
       end_date: null
-    }
+    },
+
+    call_to_action_format: 'textarea'
   })
 )
 </script>

@@ -42,14 +42,10 @@ export const userStore = defineStore('user', () => {
     }
   })
 
-  const deactivateUser  = (
-    id: number,
-    abort_controller: AbortController|null = null,
-    immediate: boolean = false
-  ) => {
+  const deactivateUser = (id: number, abort_controller: AbortController | null = null) => {
     return new Promise((resolve, reject) => {
       axios
-        .post(import.meta.env.VITE_BACKEND_URL + `/api/users/` + id+`/deactivate`, {
+        .post(import.meta.env.VITE_BACKEND_URL + `/api/users/` + id + `/deactivate`, {
           signal: abort_controller ? abort_controller.signal : null
         })
         .then(({ data: { data } }) => {
@@ -61,16 +57,11 @@ export const userStore = defineStore('user', () => {
         })
     })
   }
-  
 
-  const reactivateUser  = (
-    id: number,
-    abort_controller: AbortController|null = null,
-    immediate: boolean = false
-  ) => {
+  const reactivateUser = (id: number, abort_controller: AbortController | null = null) => {
     return new Promise((resolve, reject) => {
       axios
-        .post(import.meta.env.VITE_BACKEND_URL + `/api/users/` + id+`/reactivate`, {
+        .post(import.meta.env.VITE_BACKEND_URL + `/api/users/` + id + `/reactivate`, {
           signal: abort_controller ? abort_controller.signal : null
         })
         .then(({ data: { data } }) => {
@@ -78,6 +69,25 @@ export const userStore = defineStore('user', () => {
           resolve(data)
         })
         .catch((error) => {
+          reject(error)
+        })
+    })
+  }
+
+  const resendInvitation = (
+    id: number,
+    form: Form,
+    abort_controller: AbortController|undefined = undefined,
+  ) => {
+    return new Promise((resolve, reject) => {
+      form
+        .post(import.meta.env.VITE_BACKEND_URL + `/api/users/` + id+`/resend_invitation`, {
+          signal: abort_controller ? abort_controller.signal : null
+        })
+        .then(({ data: { data } }: any) => {
+          resolve(data)
+        })
+        .catch((error: any) => {
           reject(error)
         })
     })
@@ -87,6 +97,7 @@ export const userStore = defineStore('user', () => {
     ...crud,
     entries: crud.entries.value as User[],
     deactivateUser,
-    reactivateUser
+    reactivateUser,
+    resendInvitation
   }
 })

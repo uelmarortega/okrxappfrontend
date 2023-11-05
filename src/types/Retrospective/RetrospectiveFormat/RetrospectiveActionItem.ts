@@ -1,16 +1,16 @@
 type RetrospectiveActionItem = {
-  retrospective_action_item_id: number,
-  retrospective_id: number,
-  created_by?: number,
-  user_id: number,
-  action_itemable_id: number,
-  action_itemable_type: string,
+  retrospective_action_item_id: number
+  retrospective_id: number
+  created_by?: number
+  user_id: number
+  action_itemable_id: number
+  action_itemable_type: string
 
-  title: string,
-  order: string,
+  title: string
+  order: string
 
-  created_at: string,
-  updated_at: string,
+  created_at: string
+  updated_at: string
 }
 
 export type { RetrospectiveActionItem }

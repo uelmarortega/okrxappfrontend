@@ -1,7 +1,26 @@
 <template>
-  <div v-if="user" @click="() => { if (!selectable) return; userSelector.selectUser() }" :class="(userSelector.isSelectedInControlView.value ? 'border-warning border-l-4 shadow-md' : ( userSelector.isSelected.value ? 'border-primary border-l-4 shadow-md' : '' )) + ( selectable ? ' cursor-pointer': '' )"
-    class="p-3 rounded border bg-white flex items-center ease-in-out duration-100 hover:shadow-md relative">
-    <div v-if="userSelector.inControlView.value" class="absolute top-[1px] left-[1px]" v-tippy="{ content: 'In Control View' }">
+  <div
+    v-if="user"
+    @click="
+      () => {
+        if (!selectable) return
+        userSelector.selectUser()
+      }
+    "
+    :class="
+      (userSelector.isSelectedInControlView.value
+        ? 'border-warning border-l-4 shadow-md'
+        : userSelector.isSelected.value
+        ? 'border-primary border-l-4 shadow-md'
+        : '') + (selectable ? ' cursor-pointer' : '')
+    "
+    class="p-3 rounded border bg-white flex items-center ease-in-out duration-100 hover:shadow-md relative"
+  >
+    <div
+      v-if="userSelector.inControlView.value"
+      class="absolute top-[1px] left-[1px]"
+      v-tippy="{ content: 'In Control View' }"
+    >
       <ControlIcon class="warning h-[15px]" />
     </div>
 
@@ -27,24 +46,24 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, type PropType } from 'vue';
+import { computed, type PropType } from 'vue'
 
 // composables
-import useUserSelector from '@/composables/utils/Session/useUserSelector';
+import useUserSelector from '@/composables/utils/Session/useUserSelector'
 
 // store
-import { userStore } from '@/stores/user';
+import { userStore } from '@/stores/user'
 
 // types
-import type { HuddleUser } from '@/types/Huddle/HuddleUser';
+import type { HuddleUser } from '@/types/Huddle/HuddleUser'
 
 // common components
-import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue';
+import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 import ControlIcon from '@/components/atomic-design/atoms/icons/videoRoom/Control.vue'
 
 // relative components
 import Timer from './components/Timer.vue'
-import type { Huddle } from '@/types/Huddle/Huddle';
+import type { Huddle } from '@/types/Huddle/Huddle'
 
 const props = defineProps({
   huddleUser: {
@@ -62,8 +81,10 @@ const props = defineProps({
 })
 
 // computed
-const user = computed(() => userStore().entries.find((i: any) => i.user_id == props.huddleUser.user_id))
+const user = computed(() =>
+  userStore().entries.find((i: any) => i.user_id == props.huddleUser.user_id)
+)
+const userSelector = computed(() => useUserSelector(props.huddleUser.user_id))
 
 // states
-const userSelector = useUserSelector(props.huddleUser.user_id)
 </script>

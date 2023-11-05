@@ -12,7 +12,9 @@
         :style="{ paddingRight: `${paddingRight}px` }"
         :class="okrx.status != Status.Draft ? 'rounded-t border-b border-gray-300' : 'rounded'"
         class="pl-8 border-0 text-gray-900 text-sm focus:ring-blue-500 focus:border-blue-500 block w-full p-1 px-3"
-        placeholder="Type your XFactor here" required>
+        placeholder="Type your XFactor here"
+        required
+      />
 
       <div class="options absolute right-[10px] top-[50%] translate-y-[-50%] z-10">
         <div class="flex space-x-3">
@@ -44,7 +46,7 @@ import CardDisplay from '@/components/atomic-design/molecules/Okrx/CardDisplay/i
 // relative components
 import Options from './components/Options.vue'
 import Converter from './components/Converter/index.vue'
-import Status from '@/enum/modules/okrx/Status';
+import Status from '@/enum/modules/okrx/Status'
 
 const props = defineProps({
   okrx: {

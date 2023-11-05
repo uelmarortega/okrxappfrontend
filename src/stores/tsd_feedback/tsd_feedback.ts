@@ -20,7 +20,6 @@ export const tsdFeedbackStore = defineStore('tsd_feedback', () => {
 
   return {
     ...crud,
-    entries: crud.entries.value as TsdFeedback[],
+    entries: crud.entries.value as TsdFeedback[]
   }
 })
-

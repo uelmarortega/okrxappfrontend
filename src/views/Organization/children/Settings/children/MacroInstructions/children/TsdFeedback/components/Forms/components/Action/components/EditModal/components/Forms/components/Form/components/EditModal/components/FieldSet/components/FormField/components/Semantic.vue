@@ -11,8 +11,13 @@
       </div>
       <div class="flex-1" v-for="(option, index) in options" :key="index">
         <div class="flex">
-          <Radio class="mx-auto" disabled name="radio" :value="option.value"
-            @change="$emit('update:modelValue', option.value)">
+          <Radio
+            class="mx-auto"
+            disabled
+            name="radio"
+            :value="option.value"
+            @change="$emit('update:modelValue', option.value)"
+          >
           </Radio>
         </div>
         <div class="text-center">
@@ -27,7 +32,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed } from 'vue';
+import { computed } from 'vue'
 
 // common components
 import Radio from '@/components/atomic-design/atoms/Radio.vue'
@@ -40,7 +45,9 @@ const props = defineProps({
 })
 
 const option1 = computed(() => props.field.meta_data.options[0])
-const option2 = computed(() => props.field.meta_data.options[props.field.meta_data.options.length - 1])
+const option2 = computed(
+  () => props.field.meta_data.options[props.field.meta_data.options.length - 1]
+)
 const options = computed(() => {
   var start_value = parseInt(option1.value?.value)
   var end_value = parseInt(option2.value?.value)
@@ -50,7 +57,7 @@ const options = computed(() => {
   for (var i = start_value; i <= end_value; i++) {
     values.push({
       value: i,
-      text: i,
+      text: i
     })
   }
 

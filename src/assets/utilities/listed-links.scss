@@ -1,23 +1,23 @@
 .listed-links {
   .link-item {
-      padding: 10px;
-      margin-bottom: 5px;
-      color: #2f385b;
-      cursor: pointer;
-      display: block;
+    padding: 10px;
+    margin-bottom: 5px;
+    color: #2f385b;
+    cursor: pointer;
+    display: block;
 
-      &.link-active {
-          color: #1560f6;
-          background: #f3f4f7;
-      }
+    &.link-active {
+      color: #1560f6;
+      background: #f3f4f7;
+    }
 
-      &:hover {
-          background: #f3f4f7;
-      }
+    &:hover {
+      background: #f3f4f7;
+    }
 
-      &.disabled {
-          color: #b7b9cc !important;
-          pointer-events: none;
-      }
+    &.disabled {
+      color: #b7b9cc !important;
+      pointer-events: none;
+    }
   }
 }

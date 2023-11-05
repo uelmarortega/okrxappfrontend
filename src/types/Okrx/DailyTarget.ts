@@ -1,6 +1,6 @@
 type DailyTarget = {
-  day: string,
-  date: string,
+  day: string
+  date: string
   value: number
 }
 

@@ -1,28 +1,42 @@
 <template>
   <tr class="waypoint-create-form">
     <td style="width: 25%" class="border-b border-r relative">
-      <div v-if="canAddBelow" :style="`width: ${tableWidth}px`" class="add-btn" @click="$emit('create')">
+      <div
+        v-if="canAddBelow"
+        :style="`width: ${tableWidth}px`"
+        class="add-btn"
+        @click="$emit('create')"
+      >
         <div class="line"></div>
         <button class="btn bg-primary text-white rounded-full h-[20px] w-[20px]">+</button>
       </div>
       A
     </td>
     <td style="width: 25%" class="border-b border-r text-right">
-      <input v-model="localStartValue" @change="validateTargetValue" type="number" class="text-right">
+      <input
+        v-model="localStartValue"
+        @change="validateTargetValue"
+        type="number"
+        class="text-right"
+      />
     </td>
     <td style="width: 25%" class="border-b border-r text-right" v-if="okrx.enable_stretch_target">
-      <input v-model="localStretchTargetFrom" @change="validateStretchTargetFrom" type="number"
-        class="text-right">
+      <input
+        v-model="localStretchTargetFrom"
+        @change="validateStretchTargetFrom"
+        type="number"
+        class="text-right"
+      />
     </td>
     <td style="width: 25%" class="border-b text-right !px-3">{{ startDate }}</td>
   </tr>
 </template>
 <script setup lang="ts">
-import useFloat from '@/composables/utils/useFloat';
-import { okrxStore } from '@/stores/okrx/okrx';
-import type { Okrx } from '@/types/Okrx/Okrx';
-import { format, parseISO } from 'date-fns';
-import { ref, type PropType, watch, computed } from 'vue';
+import useFloat from '@/composables/utils/useFloat'
+import { okrxStore } from '@/stores/okrx/okrx'
+import type { Okrx } from '@/types/Okrx/Okrx'
+import { format, parseISO } from 'date-fns'
+import { ref, type PropType, watch, computed } from 'vue'
 
 const props = defineProps({
   okrx: {
@@ -41,10 +55,12 @@ const props = defineProps({
 // state
 const localStartValue = ref()
 const localStretchTargetFrom = ref()
-const form = ref<Form>(new Form({
-  start_value: null,
-  stretch_target_from: null,
-}))
+const form = ref<Form>(
+  new Form({
+    start_value: null,
+    stretch_target_from: null
+  })
+)
 
 // computed
 const startDate = computed(() => format(parseISO(props.okrx.start_date), 'dd/MM/yyyy'))
@@ -57,9 +73,9 @@ function validateTargetValue() {
     localStartValue.value = useFloat().customParseFloat(localStartValue.value)
     form.value.start_value = localStartValue.value
     okrxStore().patch(props.okrx.okrx_id, form.value)
-      .then(data => {
-        // toastr.success('Successfully updated waypoint.', 'Success!')
-      })
+    // .then((data) => {
+    //   // toastr.success('Successfully updated waypoint.', 'Success!')
+    // })
   }
 }
 function validateStretchTargetFrom() {
@@ -69,17 +85,21 @@ function validateStretchTargetFrom() {
     localStretchTargetFrom.value = useFloat().customParseFloat(localStretchTargetFrom.value)
     form.value.stretch_target_from = localStretchTargetFrom.value
     okrxStore().patch(props.okrx.okrx_id, form.value)
-      .then(data => {
-        // toastr.success('Successfully updated waypoint.', 'Success!')
-      })
+    // .then((data) => {
+    //   // toastr.success('Successfully updated waypoint.', 'Success!')
+    // })
   }
 }
 
-watch(() => props.okrx, () => {
-  form.value.fill(props.okrx)
-  localStartValue.value = props.okrx.start_value
-  localStretchTargetFrom.value = props.okrx.stretch_target_from
-}, { immediate: true })
+watch(
+  () => props.okrx,
+  () => {
+    form.value.fill(props.okrx)
+    localStartValue.value = props.okrx.start_value
+    localStretchTargetFrom.value = props.okrx.stretch_target_from
+  },
+  { immediate: true }
+)
 </script>
 <style lang="scss" scoped>
 .waypoint-create-form {

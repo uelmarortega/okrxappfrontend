@@ -69,12 +69,6 @@
 </template>
 
 <script setup lang="ts">
-// npm dependencies
-import { ref, onMounted } from 'vue'
-
-// store
-import { authStore } from '@/stores/auth'
-
 // common components
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import Frequency from '@/components/atomic-design/molecules/Frequency.vue'

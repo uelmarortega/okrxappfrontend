@@ -1,8 +1,8 @@
-import Emitter from "../Emitter"
+import Emitter from '../Emitter'
 
 export default class ScreenStream extends Emitter {
   rawStream!: MediaStream | null
-  maxFrameRate: number = (import.meta.env.VITE_JANUS_SCREENSHARE_MAX_FPS) || 15
+  maxFrameRate: number = import.meta.env.VITE_JANUS_SCREENSHARE_MAX_FPS || 15
 
   handleCameraChanged() {
     this.initialize()
@@ -18,18 +18,20 @@ export default class ScreenStream extends Emitter {
           }
         }
       }
-      navigator.mediaDevices.getDisplayMedia(constraints).then((stream: MediaStream) => {
-        // stop current stream
-        this.stopCurrentStream()
+      navigator.mediaDevices
+        .getDisplayMedia(constraints)
+        .then((stream: MediaStream) => {
+          // stop current stream
+          this.stopCurrentStream()
 
-        this.rawStream = stream
+          this.rawStream = stream
 
-        resolve(this.rawStream)
-        this.detectOnStreamEnded(this.rawStream)
-      })
-      .catch((err) => {
-        reject(err)
-      })
+          resolve(this.rawStream)
+          this.detectOnStreamEnded(this.rawStream)
+        })
+        .catch((err) => {
+          reject(err)
+        })
     })
   }
 

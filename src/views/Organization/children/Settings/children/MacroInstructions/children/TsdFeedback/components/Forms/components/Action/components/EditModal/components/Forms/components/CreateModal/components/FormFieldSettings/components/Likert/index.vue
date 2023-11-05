@@ -1,32 +1,39 @@
 <template>
   <div>
     <div class="mb-3">
-      <div class="mb-1">
-        Input Label
-      </div>
+      <div class="mb-1">Input Label</div>
       <FormTextarea @keydown="update" :form="form" field="label" />
     </div>
 
     <div>
-      <div class="mb-2">
-        Selectable Items
-      </div>
+      <div class="mb-2">Selectable Items</div>
 
       <div>
-        <Item class="mb-2" v-for="(option, index) in options" :key="option.id" :option="option" @updated="handleOptionUpdated" @removed="handleOptionRemoved" />
+        <Item
+          class="mb-2"
+          v-for="option in options"
+          :key="option.id"
+          :option="option"
+          @updated="handleOptionUpdated"
+          @removed="handleOptionRemoved"
+        />
       </div>
       <div class="mb-3">
         <button v-if="!isCreating" @click="isCreating = true" class="text-primary">
           + Add Item
         </button>
       </div>
-      <Create class="mb-3" v-if="isCreating" :options="options" @created="handleOptionCreated" @cancelled="isCreating = false" />
+      <Create
+        class="mb-3"
+        v-if="isCreating"
+        :options="options"
+        @created="handleOptionCreated"
+        @cancelled="isCreating = false"
+      />
     </div>
-    
+
     <div class="mb-3 flex">
-      <div>
-        Set as required
-      </div>
+      <div>Set as required</div>
       <div class="ml-auto">
         <Toggle @change="update" v-model="form.is_required" />
       </div>
@@ -36,10 +43,10 @@
 <script setup lang="ts">
 // npm dependencies
 import { ref, type PropType, onMounted, computed } from 'vue'
-import { Button, Toggle } from 'flowbite-vue';
+import { Toggle } from 'flowbite-vue'
 
 // types
-import type { FormField } from '@/types/Form/FormField';
+import type { FormField } from '@/types/Form/FormField'
 
 // common components
 import FormTextarea from '@/components/atomic-design/molecules/FormTextarea.vue'
@@ -59,16 +66,22 @@ const emits = defineEmits(['updated'])
 
 // states
 const isCreating = ref(false)
-const form = ref<Form>(new Form({
-  type: '',
-  label: '',
-  description: null,
-  placeholder: '',
-  is_required: false,
-}))
+const form = ref<Form>(
+  new Form({
+    type: '',
+    label: '',
+    description: null,
+    placeholder: '',
+    is_required: false
+  })
+)
 
 // computed
-const options = computed(() => props.formField.meta_data.options.sort((a: any, b: any) => parseInt(a.value) - parseInt(b.value)))
+const options = computed(() =>
+  [...props.formField.meta_data.options].sort(
+    (a: any, b: any) => parseInt(a.value) - parseInt(b.value)
+  )
+)
 
 // functions
 function update() {
@@ -82,10 +95,7 @@ function handleOptionCreated(data: any) {
     ...props.formField,
     meta_data: {
       ...props.formField.meta_data,
-      options: [
-        ...options.value,
-        data
-      ]
+      options: [...options.value, data]
     }
   })
 
@@ -111,7 +121,7 @@ function handleOptionRemoved(data: any) {
     ...props.formField,
     meta_data: {
       ...props.formField.meta_data,
-      options: options.value.filter((option: any) => option.id !== data.id  )
+      options: options.value.filter((option: any) => option.id !== data.id)
     }
   })
 }

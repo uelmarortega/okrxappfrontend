@@ -22,7 +22,6 @@ export const tsdFeedbackFormUserStore = defineStore('tsd_feedback_form_user', ()
 
   return {
     ...crud,
-    entries: crud.entries.value as TsdFeedbackFormUser[],
+    entries: crud.entries.value as TsdFeedbackFormUser[]
   }
 })
-

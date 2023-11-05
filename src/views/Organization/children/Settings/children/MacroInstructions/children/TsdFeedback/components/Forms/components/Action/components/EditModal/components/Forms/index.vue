@@ -1,18 +1,19 @@
-
 <template>
   <PerfectScrollbar v-if="isLoaded" class="p-3 !absolute w-full h-full">
     <div class="flex mb-3">
-      <div class="text-gray-600">
-        Feedback Forms
-      </div>
+      <div class="text-gray-600">Feedback Forms</div>
       <div class="ml-auto">
-        <Button @click="add">
-          + Add Form
-        </Button>
+        <Button @click="add"> + Add Form </Button>
       </div>
     </div>
-    <Draggable class="relative" :list="tsdFeedbackForms" @sorted="handleSorted" :group="'tsdFeedbackForms'"
-      handleButtonTop="5px" identifier-field="tsd_feedback_form_id">
+    <Draggable
+      class="relative"
+      :list="tsdFeedbackForms"
+      @sorted="handleSorted"
+      :group="'tsdFeedbackForms'"
+      handleButtonTop="5px"
+      identifier-field="tsd_feedback_form_id"
+    >
       <template v-slot:body="{ item }">
         <Form :tsd-feedback-form="item" />
       </template>
@@ -25,17 +26,17 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref, type PropType, computed, onMounted } from 'vue';
-import { Spinner, Button } from 'flowbite-vue';
+import { ref, type PropType, computed, onMounted } from 'vue'
+import { Spinner, Button } from 'flowbite-vue'
 
 // types
-import type { TsdFeedback } from '@/types/TsdFeedback/TsdFeedback';
+import type { TsdFeedback } from '@/types/TsdFeedback/TsdFeedback'
 
 // stores
-import { tsdFeedbackFormStore } from '@/stores/tsd_feedback/tsd_feedback_form';
+import { tsdFeedbackFormStore } from '@/stores/tsd_feedback/tsd_feedback_form'
 
 // common components
-import Draggable from '@/components/atomic-design/molecules/Draggable.vue';
+import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
 
 // relative components
 import Form from './components/Form/index.vue'
@@ -53,7 +54,11 @@ const isLoaded = ref(false)
 const createModal = ref<InstanceType<typeof CreateModal>>()
 
 // computed
-const tsdFeedbackForms = computed(() => tsdFeedbackFormStore().entries.filter((i) => i.tsd_feedback_id == props.tsdFeedback.tsd_feedback_id).sort((a, b) => a.order - b.order))
+const tsdFeedbackForms = computed(() =>
+  tsdFeedbackFormStore()
+    .entries.filter((i) => i.tsd_feedback_id == props.tsdFeedback.tsd_feedback_id)
+    .sort((a, b) => a.order - b.order)
+)
 
 // functions
 function add() {
@@ -63,14 +68,12 @@ async function fetch() {
   await tsdFeedbackFormStore().get({
     params: {
       tsd_feedback_id: props.tsdFeedback.tsd_feedback_id,
-      eager_loads: ['form'],
+      eager_loads: ['form']
     }
   })
   isLoaded.value = true
 }
-function handleSorted(data: Array<any>) {
-  // 
-}
+function handleSorted() {}
 
 onMounted(() => {
   fetch()

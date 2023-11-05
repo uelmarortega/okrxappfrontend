@@ -22,7 +22,11 @@ export const formStore = defineStore('form', () => {
   })
 
   // functions
-  function submitResponse(form_id: number, form: Form, abort_controller: AbortController|null = null) {
+  function submitResponse(
+    form_id: number,
+    form: Form,
+    abort_controller: AbortController | null = null
+  ) {
     return new Promise((resolve, reject) => {
       form
         .post(import.meta.env.VITE_BACKEND_URL + `/api/forms/${form_id}/submit_response`, {
@@ -42,6 +46,6 @@ export const formStore = defineStore('form', () => {
   return {
     ...crud,
     entries: crud.entries.value as FormType[],
-    submitResponse,
+    submitResponse
   }
 })

@@ -1,7 +1,7 @@
 import { authStore } from '@/stores/auth'
 import { notificationStore } from '@/stores/notification'
 
-export default async (to, from, next) => {
+export default async (to: any, from: any, next: any) => {
   const auth_store = authStore()
   if (!auth_store.check) {
     if (auth_store.token) {

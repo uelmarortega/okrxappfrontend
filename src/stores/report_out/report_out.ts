@@ -38,7 +38,6 @@ export const reportOutStore = defineStore('report_out', () => {
 
   return {
     ...crud,
-    entries: crud.entries.value as ReportOut[],
+    entries: crud.entries.value as ReportOut[]
   }
 })
-

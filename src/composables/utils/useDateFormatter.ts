@@ -1,5 +1,5 @@
 // npm dependencies
-import { format, formatDistance, parseISO } from "date-fns"
+import { format, formatDistance, parseISO } from 'date-fns'
 
 /**
  * A composable for formatting dates.
@@ -7,7 +7,7 @@ import { format, formatDistance, parseISO } from "date-fns"
  * @returns {object}
  */
 export const useDateFormatter = () => {
-  const formatDate = (date: Date|string, format_str = 'dd MMMM yyyy') => {
+  const formatDate = (date: Date | string, format_str = 'dd MMMM yyyy') => {
     try {
       return format(date instanceof Date ? date : parseISO(date), format_str)
     } catch (err) {
@@ -15,7 +15,7 @@ export const useDateFormatter = () => {
     }
   }
 
-  const formatDateTime = (date: Date|string) => {
+  const formatDateTime = (date: Date | string) => {
     try {
       return format(date instanceof Date ? date : parseISO(date), 'd MMM y, hh:mm a')
     } catch (err) {
@@ -35,11 +35,11 @@ export const useDateFormatter = () => {
     }
   }
 
-  const humanReadableTimeString = (seconds: Number, placeholder: string) => {
+  const humanReadableTimeString = (seconds: number, placeholder: string) => {
     try {
-      const hours = Math.floor(((seconds * 1000) / 60000) / 60)
-      const minutes = Math.floor(((seconds * 1000) % 3.6e+6) / 60000)
-      const _seconds = (((seconds * 1000) % 60000) / 1000).toFixed(0)
+      const hours = Math.floor((seconds * 1000) / 60000 / 60)
+      const minutes = Math.floor(((seconds * 1000) % 3.6e6) / 60000)
+      const _seconds = parseFloat((((seconds * 1000) % 60000) / 1000).toFixed(0))
 
       let str = ''
 
@@ -65,5 +65,5 @@ export const useDateFormatter = () => {
     formatDateTime,
     humanReadable,
     humanReadableTimeString
-  };
-};
+  }
+}

@@ -5,14 +5,14 @@
 </template>
 
 <script setup lang="ts">
-const props = defineProps({
+defineProps({
   status: {
     type: String,
     required: true
   }
 })
 
-function parseStatus(status) {
+function parseStatus(status: any) {
   switch (status) {
     case 'completed':
       return '__completed'

@@ -1,5 +1,8 @@
 <template>
-  <div class="form-field p-2 hover:bg-gray-100 hover:shadow rounded" :class="isSelected ? 'ring-primary ring-1 bg-gray-100 shadow' : ''">
+  <div
+    class="form-field p-2 hover:bg-gray-100 hover:shadow rounded"
+    :class="isSelected ? 'ring-primary ring-1 bg-gray-100 shadow' : ''"
+  >
     <SingleInput v-if="field.type == 'single-input'" :field="field" />
     <Textarea v-else-if="field.type == 'textarea'" :field="field" />
     <YesNo v-else-if="field.type == 'yes-no'" :field="field" />
@@ -9,10 +12,16 @@
 
     <div class="absolute right-[5px] top-[5px] options">
       <!-- edit and delete options -->
-      <button @click="edit" class="hover:text-primary w-[30px] h-[30px] rounded-full border bg-white">
+      <button
+        @click="edit"
+        class="hover:text-primary w-[30px] h-[30px] rounded-full border bg-white"
+      >
         <Fa :icon="['fal', 'pen']" />
       </button>
-      <button @click="$emit('remove', field)" class="hover:text-danger w-[30px] h-[30px] rounded-full border bg-white">
+      <button
+        @click="$emit('remove', field)"
+        class="hover:text-danger w-[30px] h-[30px] rounded-full border bg-white"
+      >
         <Fa :icon="['fal', 'trash-alt']" />
       </button>
     </div>
@@ -39,7 +48,7 @@ const props = defineProps({
   field: {
     type: Object as PropType<FormField>,
     required: true
-  },
+  }
 })
 
 // computed

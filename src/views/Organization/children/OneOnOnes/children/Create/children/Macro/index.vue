@@ -25,9 +25,8 @@
         <label class="relative inline-flex items-center mb-5 cursor-pointer">
           <input
             type="checkbox"
-            value=""
             class="sr-only peer"
-            :checked="macro.checked"
+            v-model="macro.checked"
             :disabled="macro.disabled"
           />
           <div
@@ -49,7 +48,7 @@ import TopPrioritytIcon from '@/components/atomic-design/atoms/icons/macro/TopPr
 import CoachingHistoryIcon from '@/components/atomic-design/atoms/icons/macro/CoachingHistory.vue'
 import CalendarIcon from '@/components/atomic-design/atoms/icons/macro/Calendar.vue'
 import KeepNotestIcon from '@/components/atomic-design/atoms/icons/macro/KeepNotes.vue'
-import { ref } from 'vue'
+import { markRaw, onBeforeMount, ref, toRefs } from 'vue'
 
 const props = defineProps({
   form: {
@@ -58,69 +57,75 @@ const props = defineProps({
   }
 })
 
+let macrosCheck
+
 const macros = ref([
   {
-    icon: TeamMemberCheckInIcon,
+    icon: markRaw(TeamMemberCheckInIcon),
     title: 'Team Member Check-in',
     description: "Get to know your team member's mood for the day",
-    checked: true,
+    checked: macrosCheck.checkin,
     disabled: false
   },
   {
-    icon: AgendaIcon,
+    icon: markRaw(AgendaIcon),
     title: 'Agenda',
     description: 'List of important matters you need to discuss',
-    checked: true,
+    checked: macrosCheck.agenda,
     disabled: false
   },
   {
-    icon: OkrxIcon,
+    icon: markRaw(OkrxIcon),
     title: 'Scoreboards',
     description: 'Goals and scoreboards to measure team members progress',
-    checked: true,
+    checked: macrosCheck.scoreboards,
     disabled: false
   },
   {
-    icon: ClearAPathIcon,
+    icon: markRaw(ClearAPathIcon),
     title: 'Clear-a-Path',
     description: 'Tasks that needs to be performed to solve someone else roadblock',
-    checked: true,
+    checked: macrosCheck.clear_a_path,
     disabled: false
   },
   {
-    icon: FrameworksIcon,
+    icon: markRaw(FrameworksIcon),
     title: 'Frameworks',
     description: 'Available helpful frameworks visible during your session as training guide',
-    checked: true,
+    checked: macrosCheck.frameworks,
     disabled: false
   },
   {
-    icon: TopPrioritytIcon,
+    icon: markRaw(TopPrioritytIcon),
     title: 'Top Priority',
     description: 'Big, medium and small things that team members must perform for the day',
-    checked: true,
+    checked: macrosCheck.top_priorities,
     disabled: false
   },
   {
-    icon: CoachingHistoryIcon,
+    icon: markRaw(CoachingHistoryIcon),
     title: 'Coaching History',
     description: 'Helping your team member to unlock their personal potential',
-    checked: true,
+    checked: macrosCheck.coaching,
     disabled: false
   },
   {
-    icon: CalendarIcon,
+    icon: markRaw(CalendarIcon),
     title: 'Room History',
     description: 'Review and refer to your previous sessions',
-    checked: false,
+    checked: macrosCheck.calendar,
     disabled: true
   },
   {
-    icon: KeepNotestIcon,
+    icon: markRaw(KeepNotestIcon),
     title: 'Keep Notes',
     description: 'Allow participants to take down notes during the meeting',
-    checked: false,
+    checked: macrosCheck.notes,
     disabled: true
   }
 ])
+
+onBeforeMount(() => {
+  macrosCheck = toRefs(props.form.macros)
+})
 </script>

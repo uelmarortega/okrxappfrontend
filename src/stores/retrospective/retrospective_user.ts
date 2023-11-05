@@ -15,7 +15,7 @@ export const retrospectiveUserStore = defineStore('retrospective_user', () => {
       if (retrospective_user.user) {
         userStore().insert(retrospective_user.user)
       }
-    },
+    }
   })
 
   /**
@@ -37,7 +37,6 @@ export const retrospectiveUserStore = defineStore('retrospective_user', () => {
   return {
     ...crud,
     entries: crud.entries.value as RetrospectiveUser[],
-    listen,
+    listen
   }
 })
-

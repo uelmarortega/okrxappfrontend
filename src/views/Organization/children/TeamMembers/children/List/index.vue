@@ -9,6 +9,10 @@
       <Filters :query="query" />
 
       <div v-permission="'Team Members.create'" class="ml-3">
+        <div>
+          <!-- @vue-ignore -->
+          <AddTeamMember @reloadData="query" />
+        </div>
         <!-- <RouterLink v-slot="{ href, navigate }" :to="{ name: 'members.create' }">
           <Button :href="href" @click="navigate" class="rounded-md py-[0.5rem]" size="xs"> + Add </Button>
         </RouterLink> -->
@@ -21,7 +25,9 @@
         <template v-slot:header>
           <tr class="bg-gray-50 text-center th:border-r">
             <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Name</th>
-            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Position</th>
+            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+              Position
+            </th>
             <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base whitespace-nowrap"
               style="width: 350px">
               Number of Huddles
@@ -38,10 +44,11 @@
           </tr>
         </template>
         <template v-slot:body="row">
-          <td class="border-r border-b text-base py-2 px-4">
+          <td class="flex border-r border-b text-base py-2 px-4">
             <router-link :to="{ name: 'member', params: { member_id: row.user_id } }">
               <UserProfile :user="row" />
             </router-link>
+            <ResendInviteBtn :user="row" />
           </td>
           <td class="border-r border-b text-base py-2 px-4">
             <span v-if="row.profile.role">{{ row.profile.role }}</span><span v-else>Unassigned</span>
@@ -65,11 +72,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { computed, ref, watch } from 'vue'
-import { Button } from 'flowbite-vue'
 import { useRoute, useRouter } from 'vue-router'
-
-// composables
-import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 
 // common components
 import Table from '@/components/atomic-design/molecules/Table.vue'
@@ -78,6 +81,8 @@ import Status from '@/components/atomic-design/atoms/Status.vue'
 // relative components
 import Filters from './components/Filters/index.vue'
 import UserProfile from './components/Profiles/index.vue'
+import ResendInviteBtn from './components/ResendInviteBtn.vue'
+import AddTeamMember from './components/AddTeamMember/index.vue'
 
 // store
 import { userStore } from '@/stores/user'
@@ -87,14 +92,13 @@ const router = useRouter()
 const noData = ref(false)
 const query = ref({
   search: null,
-  status: "all",
+  status: 'all',
   eager_loads: ['profile', 'currentOrganizationUser'],
-  eager_load_counts: ['huddles', 'activeAssignedTasks'],
+  eager_load_counts: ['huddles', 'activeAssignedTasks']
 })
 const currentRoute: any = computed(() => {
   return route.name
 })
-
 
 function handleWhenLoaded(data: any) {
   if (!data.data.length) {

@@ -10,7 +10,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 
 const props = defineProps({
   day: {

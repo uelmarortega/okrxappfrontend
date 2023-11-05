@@ -1,7 +1,7 @@
 enum OkrxMeasurementType {
   Number = 'number',
   Percentage = 'percentage',
-  Money = 'money',
+  Money = 'money'
 }
 
-export default OkrxMeasurementType;
+export default OkrxMeasurementType

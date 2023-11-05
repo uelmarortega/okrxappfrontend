@@ -14,25 +14,30 @@ import { okrxWaypointStore } from '@/stores/okrx/okrx_waypoint'
 
 export default function useOkrxWaypoint() {
   function getWaypoints(okrx: Okrx): Array<OkrxWaypoint> {
-    return okrxWaypointStore().entries.filter((i: OkrxWaypoint) => i.okrx_id == okrx.okrx_id).sort((a,b) => parseISO(a.date).getTime() - parseISO(b.date).getTime())
+    return okrxWaypointStore()
+      .entries.filter((i: OkrxWaypoint) => i.okrx_id == okrx.okrx_id)
+      .sort((a, b) => parseISO(a.date).getTime() - parseISO(b.date).getTime())
   }
 
   function getCurrentWaypoint(okrx: Okrx, okrx_waypoints: Array<OkrxWaypoint>) {
     const currentDate = new Date()
 
-    return okrx_waypoints.slice(0).reverse().find((waypoint: any) => {
-      const date = parseFromTimeZone(waypoint.date, {
-        timeZone: useTimezone().getCurrentOrganizationTimezone()
-      })
+    return okrx_waypoints
+      .slice(0)
+      .reverse()
+      .find((waypoint: any) => {
+        const date = parseFromTimeZone(waypoint.date, {
+          timeZone: useTimezone().getCurrentOrganizationTimezone()
+        })
 
-      if (date.getTime() <= currentDate.getTime()) {
-        return true
-      }
-    })
+        if (date.getTime() <= currentDate.getTime()) {
+          return true
+        }
+      })
   }
 
   return {
     getWaypoints,
-    getCurrentWaypoint,
+    getCurrentWaypoint
   }
 }

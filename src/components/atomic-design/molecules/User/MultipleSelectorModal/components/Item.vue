@@ -10,7 +10,11 @@
           {{ user.profile?.role }}
         </div>
 
-        <div @click="$emit('remove', user)" class="absolute top-[3px] right-[5px] text-danger cursor-pointer" v-tippy="'Remove'">
+        <div
+          @click="$emit('remove', user)"
+          class="absolute top-[3px] right-[5px] text-danger cursor-pointer"
+          v-tippy="'Remove'"
+        >
           <Fa :icon="['fal', 'close']" />
         </div>
       </div>
@@ -18,14 +22,14 @@
   </div>
 </template>
 <script setup lang="ts">
-import { type PropType } from 'vue';
+import { type PropType } from 'vue'
 
 // types
-import { type User } from '@/types/User/User';
+import { type User } from '@/types/User/User'
 
 // common components
-import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue';
-const props = defineProps({
+import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
+defineProps({
   user: {
     type: Object as PropType<User>,
     required: true

@@ -1,4 +1,4 @@
-import { addMinutes, roundToNearestMinutes, format } from "date-fns";
+import { addMinutes, roundToNearestMinutes, format } from 'date-fns'
 
 const startTime = () => roundToNearestMinutes(new Date(), { nearestTo: 5 })
 const endTime = () => addMinutes(startTime(), 30)
