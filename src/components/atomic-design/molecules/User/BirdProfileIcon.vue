@@ -35,6 +35,7 @@ const props = defineProps({
 const mouseHover = ref(false)
 
 const birdProfile = computed(() => {
+    // @ts-ignore
     return props.user?.bird_profile ? props.user?.bird_profile : false
 })
 

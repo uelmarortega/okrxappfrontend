@@ -70,16 +70,17 @@ const scores = ref([
 ])
 
 const loveLanguage = computed(() => {
+    // @ts-ignore
     return props.user?.love_language ? props.user?.love_language : false
 })
 
 const primaryLoveLanguage = computed(() => {
-    let sortedScores = scores.value.sort((a, b) => b.value - a.value);
+    let sortedScores = [...scores.value].sort((a: any, b: any) => b.value - a.value);
     return sortedScores[0]
 })
 
 const secondaryLoveLanguage = computed(() => {
-    let sortedScores = scores.value.sort((a, b) => b.value - a.value);
+    let sortedScores = [...scores.value].sort((a: any, b: any) => b.value - a.value);
     return sortedScores[1]
 })
 
