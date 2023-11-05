@@ -22,9 +22,7 @@ export default function useUserSelector(user_id: number) {
       sessionAttendanceStore().authSessionAttendance?.meta?.is_in_control_view
     )
   })
-  const sessionAttendance = computed(() =>
-    sessionAttendanceStore().getSessionAttendance(user_id)
-  )
+  const sessionAttendance = computed(() => sessionAttendanceStore().getSessionAttendance(user_id))
   const inControlView = computed(() => sessionAttendance.value?.meta?.is_in_control_view || false)
 
   // functions
@@ -38,6 +36,6 @@ export default function useUserSelector(user_id: number) {
     isSelected,
     isSelectedInControlView,
     selectUser,
-    inControlView,
+    inControlView
   }
 }

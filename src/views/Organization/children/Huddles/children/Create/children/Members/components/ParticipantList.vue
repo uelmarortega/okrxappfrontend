@@ -64,7 +64,7 @@ import { VueDraggableNext } from 'vue-draggable-next'
 import { authStore } from '@/stores/auth'
 import { computed, ref } from 'vue'
 
-const props = defineProps({
+defineProps({
   participants: {
     type: Array,
     required: true

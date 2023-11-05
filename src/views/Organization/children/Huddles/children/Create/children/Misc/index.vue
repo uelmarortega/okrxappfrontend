@@ -83,7 +83,7 @@
 import YesNoToggle from '@/components/atomic-design/atoms/YesNoToggle.vue'
 import RadioGroup from '@/components/atomic-design/molecules/RadioGroup.vue'
 
-const props = defineProps({
+defineProps({
   form: {
     type: Object,
     required: true

@@ -1,28 +1,44 @@
 <template>
-    <div class="flex w-[50%] items-center">
-        <img class="rounded-full border mr-2" src="@/assets/images/love_languages/physical_touch.svg" />
-        <div>
-            <p>Physical Touch</p>
-            <p class="text-[11px] text-red-400" v-if="loveLanguage && loveLanguage.primary === 'physical_touch'">Primary</p>
-            <p class="text-[11px] text-orange-400"  v-if="loveLanguage && loveLanguage.secondary === 'physical_touch'">Secondary</p>
-        </div>
+  <div class="flex w-[50%] items-center">
+    <img class="rounded-full border mr-2" src="@/assets/images/love_languages/physical_touch.svg" />
+    <div>
+      <p>Physical Touch</p>
+      <p
+        class="text-[11px] text-red-400"
+        v-if="loveLanguage && loveLanguage.primary === 'physical_touch'"
+      >
+        Primary
+      </p>
+      <p
+        class="text-[11px] text-orange-400"
+        v-if="loveLanguage && loveLanguage.secondary === 'physical_touch'"
+      >
+        Secondary
+      </p>
     </div>
-    <div class="flex w-[50%] justify-end">
-        <FormInput :form="form" :field="'physical_touch_score'" class="mt-1 w-[60px]" :add-class="'border-gray-500'" @change="updateLoveLanguage"/>              
-    </div>
+  </div>
+  <div class="flex w-[50%] justify-end">
+    <FormInput
+      :form="form"
+      :field="'physical_touch_score'"
+      class="mt-1 w-[60px]"
+      :add-class="'border-gray-500'"
+      @change="updateLoveLanguage"
+    />
+  </div>
 </template>
 <script setup lang="ts">
 import { ref, type PropType, onMounted } from 'vue'
 //related component
 import FormInput from './../../../../../../../components/FormInput.vue'
 //type
-import type { LoveLanguage } from '@/types/Profile/LoveLanguage';
+import type { LoveLanguage } from '@/types/Profile/LoveLanguage'
 
 //store
-import { loveLanguageStore } from '@/stores/love_language';
+import { loveLanguageStore } from '@/stores/love_language'
 
 const props = defineProps({
-    loveLanguage: {
+  loveLanguage: {
     type: Object as PropType<LoveLanguage>,
     default: null
   }
@@ -30,24 +46,28 @@ const props = defineProps({
 
 const emits = defineEmits(['updateScore'])
 
-const form = ref<Form>(new Form({
-  physical_touch_score: null
-}))
+const form = ref<Form>(
+  new Form({
+    physical_touch_score: null
+  })
+)
 
-
-function updateLoveLanguage(){
-    form.value.physical_touch_score = Number(form.value.physical_touch_score)
-    emits('updateScore',{name:'physical_touch', value:form.value.physical_touch_score})
-    loveLanguageStore().patch(props.loveLanguage?.language_id, form.value).then(() => {
-            console.log('success')
-           }).catch(() => {
-            console.log('error')
-           })
+function updateLoveLanguage() {
+  form.value.physical_touch_score = Number(form.value.physical_touch_score)
+  emits('updateScore', { name: 'physical_touch', value: form.value.physical_touch_score })
+  loveLanguageStore()
+    .patch(props.loveLanguage?.language_id, form.value)
+    .then(() => {
+      console.log('success')
+    })
+    .catch(() => {
+      console.log('error')
+    })
 }
 
-onMounted(async() => {
-    if(props.loveLanguage){
-        form.value.fill(props.loveLanguage)
-    }
+onMounted(async () => {
+  if (props.loveLanguage) {
+    form.value.fill(props.loveLanguage)
+  }
 })
 </script>

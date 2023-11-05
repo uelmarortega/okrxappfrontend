@@ -7,8 +7,16 @@
     <div class="p-2 bg-gray-100 rounded border flex">
       <div class="flex-1" v-for="(option, index) in options" :key="index">
         <div class="flex">
-          <Radio :readonly="readonly" :required="field.is_required" @change="handleChange" v-model="model" class="mx-auto" :name="'radio-'+field.form_field_id.toString()"
-          :idProp="'radio-' + field.form_field_id + '-' + option.value" :value="option.value">
+          <Radio
+            :readonly="readonly"
+            :required="field.is_required"
+            @change="handleChange"
+            v-model="model"
+            class="mx-auto"
+            :name="'radio-' + field.form_field_id.toString()"
+            :idProp="'radio-' + field.form_field_id + '-' + option.value"
+            :value="option.value"
+          >
           </Radio>
         </div>
         <label :for="'radio-' + field.form_field_id + '-' + option.value" class="block text-center">
@@ -20,11 +28,11 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, watch } from 'vue';
-import { ref, type PropType } from 'vue';
+import { computed, watch } from 'vue'
+import { ref, type PropType } from 'vue'
 
 // types
-import type { FormField } from '@/types/Form/FormField';
+import type { FormField } from '@/types/Form/FormField'
 
 // common components
 import Radio from '@/components/atomic-design/atoms/Radio.vue'
@@ -51,7 +59,7 @@ const options = computed(() => {
   var values = props.field.meta_data.options.map((i: any) => {
     return {
       value: i.value,
-      text: i.label,
+      text: i.label
     }
   })
 
@@ -80,13 +88,19 @@ function handleChange() {
   }
 }
 
-watch(() => props.form, () => {
-  const form_response = props.form.form_responses.find((i: any) => i.form_field_id === props.field.form_field_id)
-  console.log(form_response)
-  if (form_response && model.value !== form_response.value) {
-    model.value = form_response.value
-  }
-}, { immediate: true })
+watch(
+  () => props.form,
+  () => {
+    const form_response = props.form.form_responses.find(
+      (i: any) => i.form_field_id === props.field.form_field_id
+    )
+    console.log(form_response)
+    if (form_response && model.value !== form_response.value) {
+      model.value = form_response.value
+    }
+  },
+  { immediate: true }
+)
 </script>
 <style lang="scss">
 .custom-radio-group {

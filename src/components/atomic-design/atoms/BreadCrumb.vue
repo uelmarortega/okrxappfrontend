@@ -30,12 +30,13 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { computed, type PropType } from 'vue'
+import { useRoute } from 'vue-router'
 
 const props = defineProps({
   breadCrumbs: {
-    type: Object,
+    type: Array as PropType<Array<any>>,
+    default: () => []
     // required: true
   }
 })
@@ -43,7 +44,7 @@ const props = defineProps({
 const route = useRoute()
 
 const links = computed(() => {
-  var links = []
+  var links: Array<any> = []
 
   route.matched.map((i) => {
     if (i.meta?.label) {
@@ -57,7 +58,6 @@ const links = computed(() => {
   if (props.breadCrumbs?.length > 0) {
     links = [...links, ...props.breadCrumbs]
   }
-
   return links
 })
 

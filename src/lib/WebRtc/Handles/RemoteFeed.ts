@@ -72,17 +72,17 @@ export default class RemoteFeed {
               success: (jsep: any) => {
                 const body = { request: 'start', room: this.roomId }
                 this.handle.send({ message: body, jsep: jsep })
-              },
-              error: (error: any) => {
-                // console.log(this)
-                // console.error('Webrtc error', error)
               }
+              // error: (error: any) => {
+              //   // console.log(this)
+              //   // console.error('Webrtc error', error)
+              // }
             })
           }
         },
-        error: function (error: any) {
-          // console.error(error)
-        },
+        // error: function (error: any) {
+        //   // console.error(error)
+        // },
         iceState: (state: IceState) => {
           this.state = state
 

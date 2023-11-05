@@ -6,39 +6,56 @@
           <i class="fal fa-trash-alt"></i>
         </button>
       </div>
-      <input @change="validateName" v-model="localName" type="text" class="text-center">
-      <div v-if="canAddBelow" :style="`width: ${tableWidth}px`" class="add-btn" @click="$emit('create')">
+      <input @change="validateName" v-model="localName" type="text" class="text-center" />
+      <div
+        v-if="canAddBelow"
+        :style="`width: ${tableWidth}px`"
+        class="add-btn"
+        @click="$emit('create')"
+      >
         <div class="line"></div>
         <button class="btn bg-primary text-white rounded-full h-[20px] w-[20px]">+</button>
       </div>
     </td>
     <td class="border-r border-b">
-      <input v-model="localValue" @change="validateValue" type="number" class="text-right">
+      <input v-model="localValue" @change="validateValue" type="number" class="text-right" />
     </td>
     <td class="border-r border-b" v-if="okrx.enable_stretch_target">
-      <input v-model="localStretchTarget" @change="validateStretchTarget" type="number" class="text-right">
+      <input
+        v-model="localStretchTarget"
+        @change="validateStretchTarget"
+        type="number"
+        class="text-right"
+      />
     </td>
     <td class="border-b">
       <div class="relative">
-        <input v-model="localDate" @change="blurDate" type="date" :min="minDate" :max="maxDate" class="text-right">
+        <input
+          v-model="localDate"
+          @change="blurDate"
+          type="date"
+          :min="minDate"
+          :max="maxDate"
+          class="text-right"
+        />
       </div>
     </td>
   </tr>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { addDays, differenceInDays, format, parseISO } from 'date-fns';
-import { ref, type PropType, watch, computed } from 'vue';
+import { addDays, differenceInDays, format, parseISO } from 'date-fns'
+import { ref, type PropType, watch, computed } from 'vue'
 
 // composables
-import useFloat from '@/composables/utils/useFloat';
+import useFloat from '@/composables/utils/useFloat'
 
 // stores
-import { okrxWaypointStore } from '@/stores/okrx/okrx_waypoint';
+import { okrxWaypointStore } from '@/stores/okrx/okrx_waypoint'
 
 // types
-import type { Okrx } from '@/types/Okrx/Okrx';
-import type { OkrxWaypoint } from '@/types/Okrx/OkrxWaypoint';
+import type { Okrx } from '@/types/Okrx/Okrx'
+import type { OkrxWaypoint } from '@/types/Okrx/OkrxWaypoint'
 
 const props = defineProps({
   okrxWaypoint: {
@@ -60,22 +77,22 @@ const props = defineProps({
   tableWidth: {
     type: Number,
     required: true
-  },
+  }
 })
-
-const emits = defineEmits(['create'])
 
 // state
 const localName = ref('')
 const localValue = ref(0)
 const localStretchTarget = ref(0)
 const localDate = ref()
-const form = ref<Form>(new Form({
-  name: null,
-  value: 0,
-  stretch_target: null,
-  date: null,
-}))
+const form = ref<Form>(
+  new Form({
+    name: null,
+    value: 0,
+    stretch_target: null,
+    date: null
+  })
+)
 
 // computed
 const minDate = computed(() => {
@@ -133,7 +150,7 @@ function blurDate() {
 function remove() {
   Swal.fire({
     title: 'Are you sure?',
-    text: "This cannot be undone.",
+    text: 'This cannot be undone.',
     icon: 'warning',
     showCancelButton: true,
     confirmButtonColor: '#3085d6',
@@ -143,63 +160,64 @@ function remove() {
     allowOutsideClick: () => !Swal.isLoading(),
     preConfirm: () => {
       return okrxWaypointStore().delete(props.okrxWaypoint.okrx_waypoint_id || 0)
-    },
+    }
   }).then((result) => {
     if (result.isConfirmed) {
-      Swal.fire(
-        'Removed!',
-        'OKRx Waypoint Removed.',
-        'success'
-      )
+      Swal.fire('Removed!', 'OKRx Waypoint Removed.', 'success')
     }
   })
 }
-function addWaypointBelow() {
-  var date_a, date_b, value_a, value_b
+// function addWaypointBelow() {
+//   var date_a, date_b, value_a, value_b
 
-  if (props.okrxWaypoints.length > 1 && props.index != props.okrxWaypoints.length - 1) {
-    var _waypoint = props.okrxWaypoints[props.index + 1]
-    value_a = form.value.value
-    value_b = _waypoint.value
-    date_a = parseISO(form.value.date)
-    date_b = parseISO(_waypoint.date)
-  } else {
-    value_a = form.value.value
-    value_b = props.okrx.target_value
-    date_a = parseISO(form.value.date)
-    date_b = parseISO(props.okrx.end_date)
-  }
+//   if (props.okrxWaypoints.length > 1 && props.index != props.okrxWaypoints.length - 1) {
+//     var _waypoint = props.okrxWaypoints[props.index + 1]
+//     value_a = form.value.value
+//     value_b = _waypoint.value
+//     date_a = parseISO(form.value.date)
+//     date_b = parseISO(_waypoint.date)
+//   } else {
+//     value_a = form.value.value
+//     value_b = props.okrx.target_value
+//     date_a = parseISO(form.value.date)
+//     date_b = parseISO(props.okrx.end_date)
+//   }
 
-  var date_diff = differenceInDays(date_b, date_a)
-  var value_diff = useFloat().customParseFloat(value_a) - useFloat().customParseFloat(value_b)
+//   var date_diff = differenceInDays(date_b, date_a)
+//   var value_diff = useFloat().customParseFloat(value_a) - useFloat().customParseFloat(value_b)
 
-  var waypoint = {
-    index: props.index + 1,
-    date: null as any,
-    value: null as any,
-    stretch_target: null as any,
-  }
-  if (date_diff <= 1) {
-    return false
-  }
+//   var waypoint = {
+//     index: props.index + 1,
+//     date: null as any,
+//     value: null as any,
+//     stretch_target: null as any
+//   }
+//   if (date_diff <= 1) {
+//     return false
+//   }
 
-  waypoint.date = format(addDays(date_a, Math.round(date_diff / 2)), 'yyyy-MM-dd')
-  waypoint.value = useFloat().customParseFloat(value_b) + (Math.round(value_diff / 2))
+//   waypoint.date = format(addDays(date_a, Math.round(date_diff / 2)), 'yyyy-MM-dd')
+//   waypoint.value = useFloat().customParseFloat(value_b) + Math.round(value_diff / 2)
 
-  if (props.okrx.enable_stretch_target) {
-    waypoint.stretch_target = (props.okrx.stretch_target_from - props.okrx.start_value) + waypoint.value
-  }
+//   if (props.okrx.enable_stretch_target) {
+//     waypoint.stretch_target =
+//       props.okrx.stretch_target_from - props.okrx.start_value + waypoint.value
+//   }
 
-  emits('create', waypoint)
-}
+//   emits('create', waypoint)
+// }
 
-watch(() => props.okrxWaypoint, () => {
-  form.value.fill(props.okrxWaypoint)
-  localName.value = props.okrxWaypoint.name
-  localValue.value = props.okrxWaypoint.value
-  localStretchTarget.value = props.okrxWaypoint.stretch_target
-  localDate.value = props.okrxWaypoint.date
-}, { immediate: true })
+watch(
+  () => props.okrxWaypoint,
+  () => {
+    form.value.fill(props.okrxWaypoint)
+    localName.value = props.okrxWaypoint.name
+    localValue.value = props.okrxWaypoint.value
+    localStretchTarget.value = props.okrxWaypoint.stretch_target
+    localDate.value = props.okrxWaypoint.date
+  },
+  { immediate: true }
+)
 </script>
 <style lang="scss" scoped>
 .waypoint-create-form {

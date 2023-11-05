@@ -3,7 +3,13 @@
     <Input
       v-model="form[field]"
       class="custom-style h-9"
-      :class="[{'custom-style-disable-hover':hideHover }, {'border-rose-600':form.errors && form.errors.has(field)},{'no-padding' :noPadding},{'no-border': noBorder}, addClass]"
+      :class="[
+        { 'custom-style-disable-hover': hideHover },
+        { 'border-rose-600': form.errors && form.errors.has(field) },
+        { 'no-padding': noPadding },
+        { 'no-border': noBorder },
+        addClass
+      ]"
       :type="type"
       :placeholder="placeholder"
       :autocomplete="autocomplete"
@@ -16,89 +22,94 @@
     >
       {{ form.errors.get(field) }}
     </div>
-    </div>
-  </template>
-  <script setup>
-  //npm
-  import { ref } from 'vue';
+  </div>
+</template>
+<script setup>
+// atoms
+import Input from '@/components/atomic-design/atoms/Input.vue'
 
-  // atoms
-  import Input from '@/components/atomic-design/atoms/Input.vue'
-
-  const props = defineProps({
-    form: {
-      type: Object,
-      required: true
-    },
-    field: {
-      type: String,
-      required: true
-    },
-    placeholder: {
-      type: String
-    },
-    type: {
-      type: String,
-      default: 'text'
-    },
-    autocomplete: {
-      type: String,
-      default: 'off'
-    },
-    readonly: {
-      type: Boolean
-    },
-    hideHover:{
-      type: Boolean,
-      default: false
-    },
-    addClass:{
-      type: String,
-      default: 'h-9'
-    },
-    noPadding:{
-      type: Boolean,
-      default: false
-    },
-    noBorder:{
-      type: Boolean,
-      default: false
-    },
-    disabled:{
-      type: Boolean,
-      default: false
-    }
-  })
-
-  const inputField=ref()
-
-  function focusVisible(){
-    inputField.value.focus()
+defineProps({
+  form: {
+    type: Object,
+    required: true
+  },
+  field: {
+    type: String,
+    required: true
+  },
+  placeholder: {
+    type: String
+  },
+  type: {
+    type: String,
+    default: 'text'
+  },
+  autocomplete: {
+    type: String,
+    default: 'off'
+  },
+  readonly: {
+    type: Boolean
+  },
+  hideHover: {
+    type: Boolean,
+    default: false
+  },
+  addClass: {
+    type: String,
+    default: 'h-9'
+  },
+  noPadding: {
+    type: Boolean,
+    default: false
+  },
+  noBorder: {
+    type: Boolean,
+    default: false
+  },
+  disabled: {
+    type: Boolean,
+    default: false
   }
+})
+
+// const inputField = ref()
+
+// function focusVisible() {
+//   inputField.value.focus()
+// }
 </script>
 <style scoped>
-.custom-style{
+.custom-style {
   background-color: white;
 }
-.custom-style:hover{
+
+.custom-style:hover {
   background-color: ghostwhite;
 }
-.custom-style:focus{
-  border-color: #007bff; /* Change the border color when in focus */
-  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25); /* Add a shadow when in focus */
+
+.custom-style:focus {
+  border-color: #007bff;
+  /* Change the border color when in focus */
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+  /* Add a shadow when in focus */
 }
-.custom-style-disable-hover:hover{
+
+.custom-style-disable-hover:hover {
   background-color: transparent;
 }
+
 input,
 input::placeholder {
   font: 13px sans-serif;
   color: black;
 }
-.no-padding{
-  padding: 2px
+
+.no-padding {
+  padding: 2px;
 }
-.no-border{
+
+.no-border {
   border: none;
 }
 </style>

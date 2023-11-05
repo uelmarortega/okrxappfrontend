@@ -9,7 +9,7 @@
 // npm dependencies
 import { onMounted, ref } from 'vue'
 import { Toggle } from 'flowbite-vue'
-import { videoRoomStore } from '@/stores/video_room/video_room';
+import { videoRoomStore } from '@/stores/video_room/video_room'
 
 // state
 const toggle = ref(false)

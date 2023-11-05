@@ -197,7 +197,7 @@
 </template>
 
 <script setup>
-import { ref, onBeforeUnmount, computed, watch, onMounted } from 'vue'
+import { onBeforeUnmount, computed, watch, onMounted } from 'vue'
 import { Editor, EditorContent } from '@tiptap/vue-3'
 import { StarterKit } from '@tiptap/starter-kit'
 import { Underline } from '@tiptap/extension-underline'
@@ -242,8 +242,18 @@ const props = defineProps({
   }
 })
 
-const editor = ref(
-  new Editor({
+const localValue = computed(() => props.value)
+
+// computed
+const selectedHeading = computed(() => {
+  if (editor.value.isActive('heading', { level: 1 })) {
+    return 'H1'
+  } else {
+    return 'Normal'
+  }
+})
+const editor = computed(() => {
+  return new Editor({
     content: props.modelValue,
     extensions: [
       StarterKit,
@@ -269,19 +279,9 @@ const editor = ref(
       emits('update:modelValue', content)
     }
   })
-)
-
-const localValue = computed(() => props.value)
-
-const selectedHeading = computed(() => {
-  if (editor.value.isActive('heading', { level: 1 })) {
-    return 'H1'
-  } else {
-    return 'Normal'
-  }
 })
 
-watch(localValue, (value, oldValue) => {
+watch(localValue, (value) => {
   const sanitizedValue = value.replace(/(<([^>]+)>)/gi, '')
 
   if (sanitizedValue.length === 0) {
@@ -348,14 +348,17 @@ const toggleLink = () => {
 
   a {
     color: #1560f6 !important;
-    ::hover {
+
+    &:hover {
       text-decoration: underline !important;
     }
   }
 }
+
 .ProseMirror:focus {
   outline: none;
 }
+
 h1 {
   font-size: 1.875rem;
 }

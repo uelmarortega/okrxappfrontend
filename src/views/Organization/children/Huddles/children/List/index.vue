@@ -1,6 +1,9 @@
 <template>
   <div>
-    <div class="px-3 mt-[0.6em] mb-[0.6rem] flex items-center whitespace-nowrap" v-if="currentRoute == 'huddles.list'">
+    <div
+      class="px-3 mt-[0.6em] mb-[0.6rem] flex items-center whitespace-nowrap"
+      v-if="currentRoute == 'huddles.list'"
+    >
       <div class="mr-auto flex items-center">
         <h6 class="text-gray-700 font-semibold mb-0 mr-2">Huddles</h6>
       </div>
@@ -9,14 +12,23 @@
 
       <div v-permission="'Huddles.create'" class="ml-3">
         <RouterLink v-slot="{ href, navigate }" :to="{ name: 'huddles.create' }">
-          <Button :href="href" @click="navigate" class="rounded-md py-[0.5rem]" size="xs"> + Add </Button>
+          <Button :href="href" @click="navigate" class="rounded-md py-[0.5rem]" size="xs">
+            + Add
+          </Button>
         </RouterLink>
       </div>
     </div>
 
     <div class="p-3 pt-0">
-      <Table v-if="!noData" ref="jobPostTable" :query="query" :ajaxUrl="'huddles'" identifierField="huddle_id"
-        @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded">
+      <Table
+        v-if="!noData"
+        ref="jobPostTable"
+        :query="query"
+        :ajaxUrl="'huddles'"
+        identifierField="huddle_id"
+        @initialLoaded="handleWhenLoaded"
+        @loaded="mergeLoaded"
+      >
         <template v-slot:header>
           <tr class="bg-gray-50 text-center th:border-r">
             <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
@@ -25,8 +37,10 @@
             <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
               Department
             </th>
-            <th style="width: 280px"
-              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base whitespace-nowrap">
+            <th
+              style="width: 280px"
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base whitespace-nowrap"
+            >
               Team
             </th>
             <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Client</th>
@@ -36,13 +50,22 @@
             <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
               Frequency
             </th>
-            <th style="width: 110px" class="px-4 py-2 text-gray-700 text-center font-bold text-base">
+            <th
+              style="width: 110px"
+              class="px-4 py-2 text-gray-700 text-center font-bold text-base"
+            >
               Time
             </th>
-            <th style="width: 150px" class="px-4 py-2 text-gray-700 text-center font-bold text-base">
+            <th
+              style="width: 150px"
+              class="px-4 py-2 text-gray-700 text-center font-bold text-base"
+            >
               Attendance
             </th>
-            <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center font-bold text-base">
+            <th
+              style="width: 170px"
+              class="px-4 py-2 text-gray-700 text-center font-bold text-base"
+            >
               Meeting
             </th>
           </tr>
@@ -124,7 +147,7 @@ const query = ref({
     'schedule',
     'huddleClient',
     'huddleClient.organization'
-  ],
+  ]
 })
 
 const currentRoute: any = computed(() => {

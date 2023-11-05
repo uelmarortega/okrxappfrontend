@@ -46,6 +46,7 @@ const timeslots = computed(() => {
 function createSchedule(index: any) {
   create.value.show()
 
+  // @ts-ignore
   var timeslot = timeslots[index]
 
   nextTick(() => {

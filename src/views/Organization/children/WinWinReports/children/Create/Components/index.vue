@@ -136,7 +136,7 @@ import Accordion from './components/Accordion.vue'
 import RadioGroup from '@/components/atomic-design/molecules/RadioGroup.vue'
 import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
 
-const props = defineProps({
+defineProps({
   form: {
     type: Object,
     required: true

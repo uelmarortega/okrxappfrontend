@@ -2,12 +2,11 @@ import BasePusher from 'pusher-js'
 import InitializeLaravelEcho from '../lib/InitializeLaravelEcho'
 import BaseForm from '@/lib/Form'
 import { SelfieSegmentation, type Results } from '@mediapipe/selfie_segmentation'
-import BaseSwal from 'sweetalert2';
-
-(window as any).Pusher = BasePusher;
-(window as any).Form = BaseForm;
-(window as any).Swal = BaseSwal;
-(window as any).initializeSelfieSegmentation;
+import BaseSwal from 'sweetalert2'
+;(window as any).Pusher = BasePusher
+;(window as any).Form = BaseForm
+;(window as any).Swal = BaseSwal
+;(window as any).initializeSelfieSegmentation
 
 declare global {
   class Form extends BaseForm {}
@@ -19,22 +18,22 @@ declare global {
   let Swal: typeof BaseSwal
 }
 
-(window as any).selfieSegmentationOnResults = () => {}
-(window as any).initializeSelfieSegmentation = async function () {
+;(window as any).selfieSegmentationOnResults = () => {}
+;(window as any).initializeSelfieSegmentation = async function () {
   if ((window as any).selfieSegmentation == null) {
-    (window as any).selfieSegmentation = new SelfieSegmentation({
+    ;(window as any).selfieSegmentation = new SelfieSegmentation({
       locateFile: (file) => {
         return `https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/${file}`
-      },
+      }
     })
 
     selfieSegmentation.setOptions({
-      modelSelection: 1,
+      modelSelection: 1
     })
 
     selfieSegmentation.onResults((results: Results) => {
       if ((window as any).selfieSegmentationOnResults) {
-        (window as any).selfieSegmentationOnResults(results)
+        ;(window as any).selfieSegmentationOnResults(results)
       }
     })
   }

@@ -1,7 +1,7 @@
 enum VideoRoomStatus {
   Pending = 'pending',
   InProgress = 'in-progress',
-  Ended = 'ended',
+  Ended = 'ended'
 }
 
-export default VideoRoomStatus;
+export default VideoRoomStatus

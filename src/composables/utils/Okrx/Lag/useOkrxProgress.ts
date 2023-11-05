@@ -17,9 +17,7 @@ export default function useOkrxProgress() {
 
   function getStretchTargetProgress(okrx: Okrx, current_stretch_target: number) {
     const progress_percent =
-      ((current_stretch_target - okrx.start_value) /
-        (okrx.target_value - okrx.start_value)) *
-      100
+      ((current_stretch_target - okrx.start_value) / (okrx.target_value - okrx.start_value)) * 100
 
     return progress_percent >= 100 ? 100 : progress_percent
   }

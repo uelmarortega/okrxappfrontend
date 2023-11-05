@@ -56,8 +56,7 @@
 
 <script setup lang="ts">
 //npm dependencies
-import { ref, computed, watch, type PropType } from 'vue'
-import { Button } from 'flowbite-vue'
+import { ref, computed } from 'vue'
 
 // common components
 import InfiniteScroll from '@/components/atomic-design/molecules/InfiniteScroll.vue'

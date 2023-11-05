@@ -11,24 +11,25 @@
     <list-group>
       <list-group-item :disabled="modelValue === 'task'" @click="change('task')">
         <template #prefix>
-          <TaskIcon class="w-4 h-4 fill-current"/>
+          <TaskIcon class="w-4 h-4 fill-current" />
         </template>
         Task
       </list-group-item>
       <list-group-item :disabled="modelValue === 'power-move'" @click="change('power-move')">
         <template #prefix>
-          <PowerMoveIcon class="w-4 h-4 fill-current"/>
+          <PowerMoveIcon class="w-4 h-4 fill-current" />
         </template>
         Power Move
       </list-group-item>
       <list-group-item :disabled="modelValue === 'road-block'" @click="change('road-block')">
         <template #prefix>
-          <RoadBlockIcon class="w-4 h-4 fill-current"/>
+          <RoadBlockIcon class="w-4 h-4 fill-current" />
         </template>
         Road Block
       </list-group-item>
     </list-group>
-</dropdown></template>
+  </dropdown>
+</template>
 <script setup lang="ts">
 // npm dependencies
 import { Dropdown, ListGroup, ListGroupItem } from 'flowbite-vue'
@@ -44,6 +45,4 @@ const emits = defineEmits(['update:modelValue'])
 function change(type: any) {
   emits('update:modelValue', type)
 }
-
-
 </script>

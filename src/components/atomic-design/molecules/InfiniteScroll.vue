@@ -56,9 +56,9 @@ const isBusy = ref(false)
 const scrollbar = ref<typeof PerfectScrollbar>()
 
 // computed
-const hasMore = computed(() => {
-  return meta.value.current_page < meta.value.last_page
-})
+// const hasMore = computed(() => {
+//   return meta.value.current_page < meta.value.last_page
+// })
 
 const noResult = computed(() => {
   return !isBusy.value && items.value.length === 0
@@ -89,7 +89,7 @@ function fetch() {
     })
 }
 
-function onReachEnd(event: any) {
+function onReachEnd() {
   // @ts-ignore
   if (meta.value.current_page < meta.value.last_page && scrollbar.value?.$el.offsetHeight > 0) {
     fetch()

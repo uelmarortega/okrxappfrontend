@@ -29,7 +29,6 @@ export const reportOutReporterStore = defineStore('report_out_reporter', () => {
   return {
     ...crud,
     entries: crud.entries.value as ReportOutReporter[],
-    ...useReportOutReporterSelector(crud),
+    ...useReportOutReporterSelector()
   }
 })
-

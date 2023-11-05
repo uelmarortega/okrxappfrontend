@@ -6,7 +6,7 @@
       </button>
     </div>
     <div>
-      <DatePicker/>
+      <DatePicker />
     </div>
     <div>
       <button @click="next" class="px-2 py-1 active:ring-2 focus:ring-2 rounded ml-3">
@@ -18,18 +18,18 @@
 <script setup lang="ts">
 // npm dependencies
 import { type PropType } from 'vue'
-import { addDays, subDays } from 'date-fns';
+import { addDays, subDays } from 'date-fns'
 
 // types
-import type { OneOnOne } from '@/types/OneOnOne/OneOnOne';
+import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 
 // stores
-import { oneOnOneStore } from '@/stores/one_on_one/one_on_one';
+import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 
 // relative components
 import DatePicker from './components/DatePicker.vue'
 
-const props = defineProps({
+defineProps({
   oneOnOne: {
     type: Object as PropType<OneOnOne>,
     required: true

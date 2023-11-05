@@ -1,33 +1,23 @@
 <template>
   <div>
     <div class="mb-3">
-      <div class="mb-1">
-        Input Label
-      </div>
+      <div class="mb-1">Input Label</div>
       <FormTextarea @keydown="update" :form="form" field="label" />
     </div>
     <div class="mb-3">
-      <div class="mb-1">
-        Min
-      </div>
+      <div class="mb-1">Min</div>
       <FormInput @keydown="update" type="number" :form="form" field="min" />
     </div>
     <div class="mb-3">
-      <div class="mb-1">
-        Max
-      </div>
+      <div class="mb-1">Max</div>
       <FormInput @keydown="update" :form="form" field="max" />
     </div>
     <div class="mb-3">
-      <div class="mb-1">
-        Step
-      </div>
+      <div class="mb-1">Step</div>
       <FormInput @keydown="update" :form="form" field="step" />
     </div>
     <div class="mb-3 flex">
-      <div>
-        Set as required
-      </div>
+      <div>Set as required</div>
       <div class="ml-auto">
         <Toggle @change="update" v-model="form.is_required" />
       </div>
@@ -37,14 +27,14 @@
 <script setup lang="ts">
 // npm dependencies
 import { ref, type PropType, onMounted } from 'vue'
-import { Button, Spinner, Toggle } from 'flowbite-vue';
+import { Toggle } from 'flowbite-vue'
 
 // types
-import type { FormField } from '@/types/Form/FormField';
+import type { FormField } from '@/types/Form/FormField'
 
 // common components
 import FormTextarea from '@/components/atomic-design/molecules/FormTextarea.vue'
-import FormInput from '@/components/atomic-design/molecules/FormInput.vue';
+import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 
 const props = defineProps({
   formField: {
@@ -56,13 +46,15 @@ const props = defineProps({
 const emits = defineEmits(['updated'])
 
 // states
-const form = ref<Form>(new Form({
-  label: '',
-  min: '',
-  max: '',
-  step: '',
-  is_required: false,
-}))
+const form = ref<Form>(
+  new Form({
+    label: '',
+    min: '',
+    max: '',
+    step: '',
+    is_required: false
+  })
+)
 
 // functions
 function update() {
@@ -73,7 +65,7 @@ function update() {
     meta_data: {
       min: form.value.min,
       max: form.value.max,
-      step: form.value.step,
+      step: form.value.step
     }
   })
 }

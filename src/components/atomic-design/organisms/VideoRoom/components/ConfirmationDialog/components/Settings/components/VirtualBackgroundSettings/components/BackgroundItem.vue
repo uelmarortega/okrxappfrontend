@@ -1,10 +1,21 @@
 <template>
   <div class="cursor-pointer" @click="selectBackground">
-    <div class="relative w-[100px] h-[60px] border rounded mb-1" :class="{ 'ring-2' : isSelected}">
-      <Fa class="text-lg text-danger absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" v-if="background.value == null" :icon="['fal', 'ban']" />
-      <img class="w-full h-full object-cover rounded" v-else-if="background.value == DefaultVirtualBackgrounds.systemBlur"
-        src="/images/virtual-backgrounds/blur.svg">
-      <img class="w-full h-full object-cover rounded" v-else-if="background.value" :src="background.value">
+    <div class="relative w-[100px] h-[60px] border rounded mb-1" :class="{ 'ring-2': isSelected }">
+      <Fa
+        class="text-lg text-danger absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]"
+        v-if="background.value == null"
+        :icon="['fal', 'ban']"
+      />
+      <img
+        class="w-full h-full object-cover rounded"
+        v-else-if="background.value == DefaultVirtualBackgrounds.systemBlur"
+        src="/images/virtual-backgrounds/blur.svg"
+      />
+      <img
+        class="w-full h-full object-cover rounded"
+        v-else-if="background.value"
+        :src="background.value"
+      />
     </div>
     <div>
       {{ background.label }}
@@ -13,15 +24,15 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import DefaultVirtualBackgrounds from '@/enum/modules/video_room/DefaultVirtualBackgrounds';
-import { videoRoomStore } from '@/stores/video_room/video_room';
-import { computed, type PropType } from 'vue';
+import DefaultVirtualBackgrounds from '@/enum/modules/video_room/DefaultVirtualBackgrounds'
+import { videoRoomStore } from '@/stores/video_room/video_room'
+import { computed, type PropType } from 'vue'
 
 const props = defineProps({
   background: {
-    type: Object as PropType<{ value: DefaultVirtualBackgrounds | null, label: string }>,
-    required: true,
-  },
+    type: Object as PropType<{ value: DefaultVirtualBackgrounds | null; label: string }>,
+    required: true
+  }
 })
 
 // computed

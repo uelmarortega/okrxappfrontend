@@ -1,20 +1,38 @@
 <template>
   <div v-if="currentDate">
     <div class="flex mb-3 p-3">
-      <div class="font-medium">
-        Previous Day
-      </div>
+      <div class="font-medium">Previous Day</div>
       <div class="ml-auto font-medium">
         {{ useDateFormatter().formatDate(currentDate) }}
       </div>
     </div>
     <div v-if="!isLoading">
-      <Group class="mb-3 border-b" :readOnly="isDatePassed" :limit="1" :huddleUser="huddleUser" :currentDate="currentDate"
-        priority="1-big" label="1 Big Thing" />
-      <Group class="mb-3 border-b" :readOnly="isDatePassed" :limit="3" :huddleUser="huddleUser" :currentDate="currentDate"
-        priority="3-medium" label="3 Medium Things" />
-      <Group :readOnly="isDatePassed" :limit="5" :huddleUser="huddleUser" :currentDate="currentDate" priority="5-small"
-        label="5 Small Things" />
+      <Group
+        class="mb-3 border-b"
+        :readOnly="isDatePassed"
+        :limit="1"
+        :huddleUser="huddleUser"
+        :currentDate="currentDate"
+        priority="1-big"
+        label="1 Big Thing"
+      />
+      <Group
+        class="mb-3 border-b"
+        :readOnly="isDatePassed"
+        :limit="3"
+        :huddleUser="huddleUser"
+        :currentDate="currentDate"
+        priority="3-medium"
+        label="3 Medium Things"
+      />
+      <Group
+        :readOnly="isDatePassed"
+        :limit="5"
+        :huddleUser="huddleUser"
+        :currentDate="currentDate"
+        priority="5-small"
+        label="5 Small Things"
+      />
     </div>
     <div v-else class="animate-pulse space-y-6">
       <div class="mb-3 border-b p-3">
@@ -37,16 +55,15 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, onMounted, ref, watch } from 'vue';
-import { parseISO, startOfDay } from 'date-fns';
+import { computed, onMounted, ref, watch } from 'vue'
+import { parseISO, startOfDay } from 'date-fns'
 
 // relative components
-import Group from './components/Group/index.vue';
-import { taskPriorityStore } from '@/stores/task/task_priority';
-import { huddleUserStore } from '@/stores/huddle/huddle_user';
-import { useDateFormatter } from '@/composables/utils/useDateFormatter';
-import { taskStore } from '@/stores/task/task';
-import { sessionStore } from '@/stores/session/session';
+import Group from './components/Group/index.vue'
+import { taskPriorityStore } from '@/stores/task/task_priority'
+import { useDateFormatter } from '@/composables/utils/useDateFormatter'
+import { taskStore } from '@/stores/task/task'
+import { sessionStore } from '@/stores/session/session'
 
 const props = defineProps({
   huddleUser: {
@@ -79,15 +96,17 @@ const isDatePassed = computed(() => {
 function getCurrentOrEarlierPriorityDate() {
   if (!isDatePassed.value) return props.date
 
-  const task_priorities = taskPriorityStore().entries.filter((i: any) => i.user_id === sessionStore().meta?.current_user_id).sort((a: any, b: any) => b.priority_date.localeCompare(a.priority_date))
+  const task_priorities = taskPriorityStore()
+    .entries.filter((i: any) => i.user_id === sessionStore().meta?.current_user_id)
+    .sort((a: any, b: any) => b.priority_date.localeCompare(a.priority_date))
   return task_priorities.find((i: any) => i.priority_date <= currentDate.value)?.priority_date
 }
 
 function fetch() {
   if (abortController.value) {
-    abortController.value.abort();
+    abortController.value.abort()
   }
-  abortController.value = new AbortController();
+  abortController.value = new AbortController()
 
   isLoading.value = true
   const params: any = {
@@ -103,11 +122,12 @@ function fetch() {
     params.priority_date = currentDate.value
   }
 
-  taskPriorityStore().get({
-    params,
-    use_fetch_history: true,
-    abort_controller: abortController.value
-  })
+  taskPriorityStore()
+    .get({
+      params,
+      use_fetch_history: true,
+      abort_controller: abortController.value
+    })
     .then(() => {
       if (props.isPrevious) {
         const date = getCurrentOrEarlierPriorityDate()
@@ -122,7 +142,7 @@ function fetch() {
     })
 }
 
-onMounted(async() => {
+onMounted(async () => {
   currentDate.value = props.date
 
   await taskPriorityStore().listen(props.huddleUser.huddle_id)
@@ -130,9 +150,11 @@ onMounted(async() => {
   fetch()
 })
 
-watch(() => [props.date, props.huddleUser], () => {
-  currentDate.value = props.date
-  fetch()
-})
-
+watch(
+  () => [props.date, props.huddleUser],
+  () => {
+    currentDate.value = props.date
+    fetch()
+  }
+)
 </script>

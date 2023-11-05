@@ -14,18 +14,21 @@ export default function useSoundMeter() {
     return (soundMeter.value?.volume || 0) > 0.05
   })
 
-  watch(() => passTheLimit.value, (value) => {
-    if (value) {
-      isSpeaking.value = true
-      clearTimeout(speakingTimeout.value)
-      speakingTimeout.value = setTimeout(() => {
-        isSpeaking.value = false
-      }, 2000)
+  watch(
+    () => passTheLimit.value,
+    (value) => {
+      if (value) {
+        isSpeaking.value = true
+        clearTimeout(speakingTimeout.value)
+        speakingTimeout.value = setTimeout(() => {
+          isSpeaking.value = false
+        }, 2000)
+      }
     }
-  })
+  )
 
   return {
     isSpeaking,
-    setSoundMeter,
+    setSoundMeter
   }
 }

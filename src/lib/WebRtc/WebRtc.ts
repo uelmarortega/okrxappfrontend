@@ -129,12 +129,7 @@ export class WebRtc {
   }
 
   initiateScreenShare() {
-    this.screenShareHandle = new ScreenShare(
-      this.janus,
-      this.userId,
-      this.opaqueId,
-      this.roomId,
-    )
+    this.screenShareHandle = new ScreenShare(this.janus, this.userId, this.opaqueId, this.roomId)
     return this.screenShareHandle.connect()
   }
 

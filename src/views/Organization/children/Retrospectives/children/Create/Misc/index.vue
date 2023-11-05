@@ -23,7 +23,7 @@
 <script setup lang="ts">
 import YesNoToggleVue from '@/components/atomic-design/atoms/YesNoToggle.vue'
 
-const props = defineProps({
+defineProps({
   form: {
     type: Object,
     required: true

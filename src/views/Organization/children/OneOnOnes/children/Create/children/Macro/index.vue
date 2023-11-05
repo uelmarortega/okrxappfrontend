@@ -48,7 +48,7 @@ import TopPrioritytIcon from '@/components/atomic-design/atoms/icons/macro/TopPr
 import CoachingHistoryIcon from '@/components/atomic-design/atoms/icons/macro/CoachingHistory.vue'
 import CalendarIcon from '@/components/atomic-design/atoms/icons/macro/Calendar.vue'
 import KeepNotestIcon from '@/components/atomic-design/atoms/icons/macro/KeepNotes.vue'
-import { markRaw, ref, toRefs } from 'vue'
+import { markRaw, onBeforeMount, ref, toRefs } from 'vue'
 
 const props = defineProps({
   form: {
@@ -57,7 +57,7 @@ const props = defineProps({
   }
 })
 
-const macrosCheck = toRefs(props.form.macros)
+let macrosCheck
 
 const macros = ref([
   {
@@ -124,4 +124,8 @@ const macros = ref([
     disabled: true
   }
 ])
+
+onBeforeMount(() => {
+  macrosCheck = toRefs(props.form.macros)
+})
 </script>

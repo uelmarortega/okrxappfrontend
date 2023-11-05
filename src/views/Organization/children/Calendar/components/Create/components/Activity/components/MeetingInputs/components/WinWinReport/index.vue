@@ -105,12 +105,6 @@
 </template>
 
 <script setup lang="ts">
-// npm dependencies
-import { ref, onMounted, nextTick } from 'vue'
-
-// store
-import { authStore } from '@/stores/auth'
-
 // common components
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import UserSearchSelect from '@/components/atomic-design/molecules/UserSearchSelect/index.vue'

@@ -9,7 +9,11 @@ export default function useOkrxProgress() {
     return progress_percent >= 100 ? 100 : progress_percent
   }
 
-  function getProgressPercentage(okrx: Okrx, current_value: number, current_waypoint: OkrxWaypoint) {
+  function getProgressPercentage(
+    okrx: Okrx,
+    current_value: number,
+    current_waypoint: OkrxWaypoint
+  ) {
     const progress_percent = (current_value / current_waypoint.value) * 100
 
     return progress_percent >= 100 ? 100 : progress_percent

@@ -5,12 +5,23 @@
       <div class="flex items-center relative" v-if="form.busy">
         <spinner class="absolute left-[-21px]" />
       </div>
-      <FormDropdown :options="options" @change:input-value="getNationalities" :display-icon="true"
-        :display-name="'demonym'" @selected-option="updateProfile" :for="'citizenship'">
+      <FormDropdown
+        :options="options"
+        @change:input-value="getNationalities"
+        :display-icon="true"
+        :display-name="'demonym'"
+        @selected-option="updateProfile"
+        :for="'citizenship'"
+      >
         <template #selected>
           <div class="flex">
-            <img class="mr-2 w-[22px] h-[15px]" :src="useMemberUtility().getSelectedNationalityFlag(form.citizenship)" />
-            <span>{{ form.citizenship ? form.citizenship : useMemberUtility().defaultCitizenship }}</span>
+            <img
+              class="mr-2 w-[22px] h-[15px]"
+              :src="useMemberUtility().getSelectedNationalityFlag(form.citizenship)"
+            />
+            <span>{{
+              form.citizenship ? form.citizenship : useMemberUtility().defaultCitizenship
+            }}</span>
           </div>
         </template>
       </FormDropdown>
@@ -19,9 +30,9 @@
 </template>
 <script setup lang="ts">
 //npm
-import { type PropType, ref, onMounted } from 'vue';
-import { countries } from "country-flags-svg";
-import { Spinner } from 'flowbite-vue';
+import { type PropType, ref, onMounted } from 'vue'
+import { countries } from 'country-flags-svg'
+import { Spinner } from 'flowbite-vue'
 
 //utility
 import useMemberUtility from '@/composables/utils/useMemberUtility'
@@ -30,12 +41,12 @@ import useMemberUtility from '@/composables/utils/useMemberUtility'
 import type { Profile } from '@/types/Profile/Profile'
 
 //related component
-import FormDropdown from "../../../../../components/FormDropdown.vue";
+import FormDropdown from '../../../../../components/FormDropdown.vue'
 
 //store
-import { profileStore } from '@/stores/profile';
+import { profileStore } from '@/stores/profile'
 
-const options = ref(countries)
+const options = ref<any>(countries)
 
 const props = defineProps({
   profile: {
@@ -44,36 +55,29 @@ const props = defineProps({
   }
 })
 
-
 function updateProfile(value: any) {
   if (value.for === 'citizenship') {
     form.value.citizenship = value.value
     profileStore().patch(props.profile.profile_id, form.value)
   }
-
-
 }
 
 const getNationalities = (data: any) => {
-  let regex = new RegExp(data, "i");
+  let regex = new RegExp(data, 'i')
   // Tests for a match.
   if (data != '') {
-    options.value = countries.filter((country) =>
-      regex.test(country.demonym)
-    );
+    options.value = countries.filter((country) => regex.test(country.demonym))
 
     return options
-
   }
-
 }
-const form = ref<Form>(new Form({
-  citizenship: ''
-}))
+const form = ref<Form>(
+  new Form({
+    citizenship: ''
+  })
+)
 
 onMounted(async () => {
   form.value.fill(props.profile)
 })
-
-
 </script>

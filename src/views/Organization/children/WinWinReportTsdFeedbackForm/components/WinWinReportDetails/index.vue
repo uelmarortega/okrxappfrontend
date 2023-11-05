@@ -11,25 +11,17 @@
       </div>
       <div class="flex border-b">
         <div class="flex-1 p-3 border-r">
-          <div class="text-gray-500 mb-1">
-            Position:
-          </div>
+          <div class="text-gray-500 mb-1">Position:</div>
           <div class="font-semibold">
             {{ user.profile?.role }}
           </div>
         </div>
         <div class="flex-1 p-3 border-r">
-          <div class="text-gray-500 mb-1">
-            Client:
-          </div>
-          <div class="font-semibold">
-            GoTeam Inc.
-          </div>
+          <div class="text-gray-500 mb-1">Client:</div>
+          <div class="font-semibold">GoTeam Inc.</div>
         </div>
         <div class="flex-1 p-3">
-          <div class="text-gray-500 mb-1">
-            Employment Start Date:
-          </div>
+          <div class="text-gray-500 mb-1">Employment Start Date:</div>
           <div class="font-semibold">
             {{ useDateFormatter().formatDate(winWinReport.employment_date) }}
           </div>
@@ -37,26 +29,20 @@
       </div>
       <div class="flex">
         <div class="flex-1 p-3 border-r">
-          <div class="text-gray-500 mb-1">
-            Employment Category:
-          </div>
+          <div class="text-gray-500 mb-1">Employment Category:</div>
           <div class="font-semibold">
             {{ user.employment_profile?.employment_category || '--' }}
           </div>
         </div>
         <div class="flex-1 p-3 border-r">
-          <div class="text-gray-500 mb-1">
-            Reviewer / Facilitator:
-          </div>
+          <div class="text-gray-500 mb-1">Reviewer / Facilitator:</div>
           <Facilitator :winWinReport="winWinReport" />
         </div>
         <div class="flex-1 p-3">
-          <div class="text-gray-500 mb-1">
-            Period Covered (for this report):
-          </div>
+          <div class="text-gray-500 mb-1">Period Covered (for this report):</div>
           <div class="font-semibold">
-            {{ useDateFormatter().formatDate(winWinReport.period_start_date) }} - {{
-              useDateFormatter().formatDate(winWinReport.period_end_date) }}
+            {{ useDateFormatter().formatDate(winWinReport.period_start_date) }} -
+            {{ useDateFormatter().formatDate(winWinReport.period_end_date) }}
           </div>
         </div>
       </div>
@@ -65,20 +51,20 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { type PropType, computed } from 'vue';
+import { type PropType, computed } from 'vue'
 
 // types
-import type { WinWinReport } from '@/types/WinWinReport/WinWinReport';
+import type { WinWinReport } from '@/types/WinWinReport/WinWinReport'
 
 // stores
-import { userStore } from '@/stores/user';
+import { userStore } from '@/stores/user'
 
 // common components
-import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue';
-import { useDateFormatter } from '@/composables/utils/useDateFormatter';
+import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
+import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 
 // relative components
-import Facilitator from './components/Facilitator.vue';
+import Facilitator from './components/Facilitator.vue'
 
 const props = defineProps({
   winWinReport: {
@@ -88,5 +74,7 @@ const props = defineProps({
 })
 
 // computed
-const user = computed(() => userStore().entries.find(i => i.user_id === props.winWinReport.user_id))
+const user = computed(() =>
+  userStore().entries.find((i) => i.user_id === props.winWinReport.user_id)
+)
 </script>

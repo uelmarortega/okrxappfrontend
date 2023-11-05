@@ -1,26 +1,36 @@
 <template>
-  <div class="flex">
+  <div class="flex" v-if="user">
     <div class="member">
-      <UserAvatar :id="winWinUser.user_id" class="rounded-full hover:ring-2 hover:ring-green-300" :size="32"
-        :user="user" />
-      <Tooltip ref="tooltip" :triggerElId="winWinUser.user_id" placement="top" size="sm" class="w-40">
-        <span class="capitalize">{{ user.profile.full_name }} ({{ user.profile.role }}) </span>
+      <UserAvatar
+        :id="winWinUser.user_id"
+        class="rounded-full hover:ring-2 hover:ring-green-300"
+        :size="32"
+        :user="user"
+      />
+      <Tooltip
+        ref="tooltip"
+        :triggerElId="winWinUser.user_id"
+        placement="top"
+        size="sm"
+        class="w-40"
+      >
+        <span class="capitalize">{{ user.profile?.full_name }} ({{ user.profile?.role }}) </span>
       </Tooltip>
     </div>
 
     <div class="ml-3">
       <div class="font-medium text-left">
-        {{ user.profile.full_name }}
+        {{ user.profile?.full_name }}
       </div>
       <div class="text-slate-400 text-sm text-ellipsis overflow-hidden text-left">
-        {{ user.profile.role || 'Unassigned' }}
+        {{ user.profile?.role || 'Unassigned' }}
       </div>
     </div>
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 
 // atomic components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'

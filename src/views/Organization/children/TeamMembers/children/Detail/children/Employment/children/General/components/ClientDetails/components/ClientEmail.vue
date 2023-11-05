@@ -3,53 +3,56 @@
     <label class="mb-1 text-gray-600">Client Email</label>
     <div class="flex flex-row">
       <div class="flex items-center relative" v-if="form.busy">
-        <spinner class="absolute left-[-21px] bottom-2"/>
+        <spinner class="absolute left-[-21px] bottom-2" />
       </div>
-     <FormInput 
-      class="mt-1 w-[200px]" 
-      :form="form" :field="'client_email'" 
-      :placeholder="'--'"
-      :noBorder="true" 
-      :noPadding="true" 
-      @change="updateEmploymentProfile"  
-      :readonly="!usePermission().hasPermission('Team Members.update-all')"/>
+      <FormInput
+        class="mt-1 w-[200px]"
+        :form="form"
+        :field="'client_email'"
+        :placeholder="'--'"
+        :noBorder="true"
+        :noPadding="true"
+        @change="updateEmploymentProfile"
+        :readonly="!usePermission().hasPermission('Team Members.update-all')"
+      />
     </div>
-  </div>   
+  </div>
 </template>
 <script setup lang="ts">
 //npm
-import { type PropType,onMounted, ref} from 'vue';
-import { Spinner } from 'flowbite-vue';
+import { type PropType, onMounted, ref } from 'vue'
+import { Spinner } from 'flowbite-vue'
 
 //related components
 import FormInput from '../../../../../../../components/FormInput.vue'
 
 //type
-import type { EmploymentProfile } from '@/types/Employment/EmploymentProfile';
+import type { EmploymentProfile } from '@/types/Employment/EmploymentProfile'
 
 //store
 import { employmentProfileStore } from '@/stores/employment/employment_profiles'
 
 //use
-import usePermission from "@/composables/usePermission"
+import usePermission from '@/composables/usePermission'
 
 const props = defineProps({
-    employmentProfile:{
+  employmentProfile: {
     type: Object as PropType<EmploymentProfile>,
     default: null
-    },
+  }
 })
 
-const form = ref<Form>(new Form({
-    client_email:''
-}))
+const form = ref<Form>(
+  new Form({
+    client_email: ''
+  })
+)
 
 function updateEmploymentProfile() {
   employmentProfileStore().patch(props.employmentProfile?.employment_profile_id, form.value)
 }
 
 onMounted(async () => {
-    form.value.fill(props.employmentProfile)
+  form.value.fill(props.employmentProfile)
 })
-
 </script>

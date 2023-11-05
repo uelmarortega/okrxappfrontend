@@ -3,8 +3,11 @@
     <Dropdown dontCloseOnContentClick align="right" width="[200px]">
       <template #trigger>
         <Button class="py-[0.5rem]" color="light">
-          Filter by Status<span v-if="selectedStatus" class="capitalize font-medium" :class="coloredStatus">: {{
-            selectedStatus }}
+          Filter by Status<span
+            v-if="selectedStatus"
+            class="capitalize font-medium"
+            :class="coloredStatus"
+            >: {{ selectedStatus }}
           </span>
         </Button>
       </template>
@@ -26,7 +29,7 @@
 
 <script setup lang="ts">
 // common components
-import { ref, computed, watch } from 'vue'
+import { ref, computed } from 'vue'
 import Dropdown from '@/components/atomic-design/atoms/Dropdown.vue'
 import { Button } from 'flowbite-vue'
 
@@ -46,6 +49,8 @@ const coloredStatus = computed(() => {
   } else if (selectedStatus.value == 'all') {
     return 'text-primary'
   }
+
+  return ''
 })
 </script>
 

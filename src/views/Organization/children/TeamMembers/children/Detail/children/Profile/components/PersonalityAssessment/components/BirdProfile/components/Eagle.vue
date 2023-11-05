@@ -1,31 +1,43 @@
 <template>
-    <div class="flex w-[50%] items-center">
-        <img class="rounded-full border mr-2" src="@/assets/images/bird_profile/eagle.svg" /> 
-        <div>
-            <p>Eagle</p>
-            <p class="text-[11px] text-red-400" v-if="birdProfile && birdProfile.primary === 'eagle'">Primary</p>
-            <p class="text-[11px] text-orange-400"  v-if="birdProfile && birdProfile.secondary === 'eagle'">Secondary</p>
-        </div>
-            
+  <div class="flex w-[50%] items-center">
+    <img class="rounded-full border mr-2" src="@/assets/images/bird_profile/eagle.svg" />
+    <div>
+      <p>Eagle</p>
+      <p class="text-[11px] text-red-400" v-if="birdProfile && birdProfile.primary === 'eagle'">
+        Primary
+      </p>
+      <p
+        class="text-[11px] text-orange-400"
+        v-if="birdProfile && birdProfile.secondary === 'eagle'"
+      >
+        Secondary
+      </p>
     </div>
-    <div class="flex w-[50%] justify-center">
-        <FormInput :form="form" :field="'eagle_score'" class="mt-1 w-[60px]" :add-class="'border-gray-500'" @change="updateBirdProfile"/>              
-    </div>
+  </div>
+  <div class="flex w-[50%] justify-center">
+    <FormInput
+      :form="form"
+      :field="'eagle_score'"
+      class="mt-1 w-[60px]"
+      :add-class="'border-gray-500'"
+      @change="updateBirdProfile"
+    />
+  </div>
 </template>
 <script setup lang="ts">
-//npm 
-import { type PropType,ref, onMounted} from 'vue';
+//npm
+import { type PropType, ref, onMounted } from 'vue'
 //related component
 import FormInput from './../../../../../../../components/FormInput.vue'
 
 //type
-import type { BirdProfile } from '@/types/BirdProfile';
+import type { BirdProfile } from '@/types/BirdProfile'
 
 //store
-import { birdProfileStore } from '@/stores/bird_profile';
+import { birdProfileStore } from '@/stores/bird_profile'
 
 const props = defineProps({
-    birdProfile: {
+  birdProfile: {
     type: Object as PropType<BirdProfile>,
     default: null
   }
@@ -33,24 +45,28 @@ const props = defineProps({
 
 const emits = defineEmits(['updateScore'])
 
-const form = ref<Form>(new Form({
-  eagle_score: null,
-}))
+const form = ref<Form>(
+  new Form({
+    eagle_score: null
+  })
+)
 
-function updateBirdProfile(){
-    form.value.eagle_score = Number(form.value.eagle_score)
-    emits('updateScore',{name:'eagle', value:form.value.eagle_score})
-    birdProfileStore().patch(props.birdProfile?.bird_profile_id, form.value).then(()=>{
-            console.log('updated')
-        }).catch(() => {
-            console.log('error')
-        })
-   
+function updateBirdProfile() {
+  form.value.eagle_score = Number(form.value.eagle_score)
+  emits('updateScore', { name: 'eagle', value: form.value.eagle_score })
+  birdProfileStore()
+    .patch(props.birdProfile?.bird_profile_id, form.value)
+    .then(() => {
+      console.log('updated')
+    })
+    .catch(() => {
+      console.log('error')
+    })
 }
 
 onMounted(() => {
-    if(props.birdProfile){
-        form.value.fill(props.birdProfile)
-    }
+  if (props.birdProfile) {
+    form.value.fill(props.birdProfile)
+  }
 })
 </script>

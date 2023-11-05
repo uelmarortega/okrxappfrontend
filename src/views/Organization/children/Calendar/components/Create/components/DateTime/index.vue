@@ -18,7 +18,7 @@
 import TimeSelect from '@/components/atomic-design/molecules/TimeSelect.vue'
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 
-const props = defineProps({
+defineProps({
   form: {
     type: Object,
     required: true

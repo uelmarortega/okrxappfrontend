@@ -7,7 +7,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { computed } from 'vue'
-import { format, nextDay, setHours, setMinutes } from 'date-fns'
+import { format } from 'date-fns'
 
 // common libs
 import GetZonedTimeToUtc from '@/lib/Schedule/GetZonedTimeToUtc'

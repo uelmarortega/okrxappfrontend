@@ -1,7 +1,7 @@
 <template>
   <div class="scale text-center">
     <div class="flex">
-      <img class="mx-auto" :src="formField.icon" alt="">
+      <img class="mx-auto" :src="formField.icon" alt="" />
     </div>
     <div>
       {{ formField.name }}
@@ -14,8 +14,8 @@ export default {
     formField: {
       type: Object,
       required: true
-    },
-  },
+    }
+  }
 }
 </script>
 <style lang="scss" scoped>

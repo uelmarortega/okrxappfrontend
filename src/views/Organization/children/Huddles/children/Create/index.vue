@@ -94,7 +94,7 @@ const form: any = ref(
     rotation_frequency: 'adhoc',
     members: [
       {
-        user_id: authStore().user.user_id,
+        user_id: authStore().user?.user_id,
         report_minutes: 2,
         role: 'leader',
         order: 1

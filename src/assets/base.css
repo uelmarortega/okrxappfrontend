@@ -66,7 +66,7 @@ body {
     background-color 0.5s;
   line-height: 1.6;
   font-family: Inter;
-  font-size: .875rem;
+  font-size: 0.875rem;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -81,27 +81,37 @@ body {
 }
 
 @media (min-width: 576px) {
-    .tw-container,.tw-container-sm {
-        max-width:540px
-    }
+  .tw-container,
+  .tw-container-sm {
+    max-width: 540px;
+  }
 }
 
 @media (min-width: 768px) {
-    .tw-container,.tw-container-md,.tw-container-sm {
-        max-width:720px
-    }
+  .tw-container,
+  .tw-container-md,
+  .tw-container-sm {
+    max-width: 720px;
+  }
 }
 
 @media (min-width: 992px) {
-    .tw-container,.tw-container-lg,.tw-container-md,.tw-container-sm {
-        max-width:960px
-    }
+  .tw-container,
+  .tw-container-lg,
+  .tw-container-md,
+  .tw-container-sm {
+    max-width: 960px;
+  }
 }
 
 @media (min-width: 1200px) {
-    .tw-container,.tw-container-lg,.tw-container-md,.tw-container-sm,.tw-container-xl {
-        max-width:1140px
-    }
+  .tw-container,
+  .tw-container-lg,
+  .tw-container-md,
+  .tw-container-sm,
+  .tw-container-xl {
+    max-width: 1140px;
+  }
 }
 
 .absolute-center {
