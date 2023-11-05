@@ -40,6 +40,7 @@ const height = computed(() => {
   } else if (props.size === 'lg') {
     return '!min-h-[36px]'
   }
+  return
 })
 
 function select(newValue) {

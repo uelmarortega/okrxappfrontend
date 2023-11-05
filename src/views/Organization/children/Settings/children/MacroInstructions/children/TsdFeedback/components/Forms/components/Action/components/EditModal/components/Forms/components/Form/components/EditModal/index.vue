@@ -12,16 +12,22 @@
               <div class="p-4">
                 <div>
                   <div class="mb-3">
-                    <div class="text-gray-500 mb-1">
-                      Name
-                    </div>
-                    <FormInput inputClass="+text-sm" :form="vform" field="title" placeholder="Name of your form" />
+                    <div class="text-gray-500 mb-1">Name</div>
+                    <FormInput
+                      inputClass="+text-sm"
+                      :form="vform"
+                      field="title"
+                      placeholder="Name of your form"
+                    />
                   </div>
                   <div class="mb-3">
-                    <div class="text-gray-500 mb-1">
-                      Description
-                    </div>
-                    <FormTextarea inputClass="+text-sm" :form="vform" field="description" placeholder="Description" />
+                    <div class="text-gray-500 mb-1">Description</div>
+                    <FormTextarea
+                      inputClass="+text-sm"
+                      :form="vform"
+                      field="description"
+                      placeholder="Description"
+                    />
                   </div>
                 </div>
                 <div class="flex gap-3">
@@ -76,27 +82,27 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref, type PropType } from 'vue';
-import { Button, Spinner, Toggle } from 'flowbite-vue';
+import { ref, type PropType } from 'vue'
+import { Button, Spinner, Toggle } from 'flowbite-vue'
 
 // types
-import { type Form as FormType } from '@/types/Form/Form';
-import type { TsdFeedbackForm } from '@/types/TsdFeedback/TsdFeedbackForm';
+import { type Form as FormType } from '@/types/Form/Form'
+import type { TsdFeedbackForm } from '@/types/TsdFeedback/TsdFeedbackForm'
 
 // stores
-import { formStore } from '@/stores/form/form';
-import { formFieldStore } from '@/stores/form/form_field';
+import { formStore } from '@/stores/form/form'
+import { formFieldStore } from '@/stores/form/form_field'
 
 // common components
-import Modal from '@/components/atomic-design/molecules/Modal.vue';
-import FormInput from '@/components/atomic-design/molecules/FormInput.vue';
-import FormTextarea from '@/components/atomic-design/molecules/FormTextarea.vue';
+import Modal from '@/components/atomic-design/molecules/Modal.vue'
+import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
+import FormTextarea from '@/components/atomic-design/molecules/FormTextarea.vue'
 
 // relative components
-import RatingScales from './components/RatingScales/index.vue';
+import RatingScales from './components/RatingScales/index.vue'
 import FieldSet from './components/FieldSet/index.vue'
 import FormFieldSettings from './components/FormFieldSettings/index.vue'
-import { tsdFeedbackFormStore } from '@/stores/tsd_feedback/tsd_feedback_form';
+import { tsdFeedbackFormStore } from '@/stores/tsd_feedback/tsd_feedback_form'
 
 const props = defineProps({
   form: {
@@ -106,24 +112,27 @@ const props = defineProps({
   tsdFeedbackForm: {
     type: Object as PropType<TsdFeedbackForm>,
     required: true
-  },
+  }
 })
 
 // state
 const isLoaded = ref(false)
 const modal = ref<InstanceType<typeof Modal>>()
-const vform = ref<Form>(new Form({
-  title: null,
-  description: null,
-  is_auto_assign_member: null,
-  is_auto_assign_facilitator: null,
-  fields: [],
-}))
+const vform = ref<Form>(
+  new Form({
+    title: null,
+    description: null,
+    is_auto_assign_member: null,
+    is_auto_assign_facilitator: null,
+    fields: []
+  })
+)
 
 // functions
 function submit() {
   vform.value.eager_loads = ['form']
-  tsdFeedbackFormStore().patch(props.tsdFeedbackForm.tsd_feedback_form_id, vform.value)
+  tsdFeedbackFormStore()
+    .patch(props.tsdFeedbackForm.tsd_feedback_form_id || 0, vform.value)
     .then(() => {
       hide()
     })
@@ -141,9 +150,10 @@ function hide() {
   modal.value?.hide()
 }
 async function fetch() {
-  await formStore().find(props.form.form_id, {
-    eager_loads: ['formFields'],
-  })
+  await formStore()
+    .find(props.form.form_id, {
+      eager_loads: ['formFields']
+    })
     .then((data: any) => {
       vform.value.fields = data.form_fields
     })
@@ -156,5 +166,5 @@ defineExpose({
   hide
 })
 
-// 
+//
 </script>

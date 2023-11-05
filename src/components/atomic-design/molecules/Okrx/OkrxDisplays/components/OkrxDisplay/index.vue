@@ -8,10 +8,20 @@
         <ExpandBtn :okrx-display="okrxDisplay" />
       </div>
       <div class="border-t pl-7 pr-3 pt-3 children" v-show="okrxDisplay.is_children_visible">
-        <Draggable class="relative" :list="children" @sorted="handleSorted" :group="'xfactors'" handleButtonTop="5px"
-          identifier-field="okrx_id">
-          <template v-slot:body="{ item, index}">
-            <index class="child" :okrxDisplay="item" :class="index + 1 == children.length ? 'last-child' : ''" />
+        <Draggable
+          class="relative"
+          :list="children"
+          @sorted="handleSorted"
+          :group="'xfactors'"
+          handleButtonTop="5px"
+          identifier-field="okrx_id"
+        >
+          <template v-slot:body="{ item, index }">
+            <index
+              class="child"
+              :okrxDisplay="item"
+              :class="index + 1 == children.length ? 'last-child' : ''"
+            />
           </template>
         </Draggable>
       </div>
@@ -20,21 +30,21 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, type PropType } from 'vue';
+import { computed, type PropType } from 'vue'
 
 // types
-import type { OkrxDisplay } from '@/types/Okrx/OkrxDisplay';
+import type { OkrxDisplay } from '@/types/Okrx/OkrxDisplay'
 
 // common components
-import Draggable from '@/components/atomic-design/molecules/Draggable.vue';
+import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
 
 // store
-import { okrxDisplayStore } from '@/stores/okrx/okrx_display';
+import { okrxDisplayStore } from '@/stores/okrx/okrx_display'
 
 // relative components
-import Okr from './components/Okr/index.vue';
-import XFactor from './components/XFactor/index.vue';
-import ExpandBtn from './components/ExpandBtn.vue';
+import Okr from './components/Okr/index.vue'
+import XFactor from './components/XFactor/index.vue'
+import ExpandBtn from './components/ExpandBtn.vue'
 
 const props = defineProps({
   okrxDisplay: {
@@ -84,7 +94,7 @@ function handleSorted(data: OkrxDisplay[]) {
     }
 
     &::after {
-      content: "";
+      content: '';
       position: absolute;
       height: 1px;
       width: 16px;

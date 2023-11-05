@@ -5,7 +5,7 @@ import type { BroadcastedData } from '@/types/VideoRoom/BroadcastedData'
 export default function useBroadcastedData(crud: any) {
   const broadcastedDataEntries = ref<Array<any>>([])
 
-  function handleBroadcastedData (data: BroadcastedData) {
+  function handleBroadcastedData(data: BroadcastedData) {
     if (data.remove) {
       broadcastedDataEntries.value = broadcastedDataEntries.value.filter((i) => i.id != data.id)
     } else {
@@ -25,9 +25,11 @@ export default function useBroadcastedData(crud: any) {
     }
   }
 
-  function broadcastData (data: BroadcastedData, video_room_id: number) {
-    const channel = crud.subscription_channels.value.find((i: any) => i.name == 'VideoRooms.'+video_room_id)
-    data.user_id = authStore().user.user_id
+  function broadcastData(data: BroadcastedData, video_room_id: number) {
+    const channel = crud.subscription_channels.value.find(
+      (i: any) => i.name == 'VideoRooms.' + video_room_id
+    )
+    data.user_id = authStore().user?.user_id
     if (!data.id) {
       data.id = Math.random().toString(36).substring(7)
     }
@@ -41,6 +43,6 @@ export default function useBroadcastedData(crud: any) {
   return {
     broadcastedDataEntries,
     handleBroadcastedData,
-    broadcastData,
+    broadcastData
   }
 }

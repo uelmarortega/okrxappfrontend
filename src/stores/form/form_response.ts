@@ -11,13 +11,12 @@ export const formResponseStore = defineStore('form_response', () => {
   const crud = useCrud({
     resource: {
       identifier: 'form_response_id',
-      path: 'form_responses',
-    },
+      path: 'form_responses'
+    }
   })
 
   return {
     ...crud,
-    entries: crud.entries.value as FormResponse[],
+    entries: crud.entries.value as FormResponse[]
   }
 })
-

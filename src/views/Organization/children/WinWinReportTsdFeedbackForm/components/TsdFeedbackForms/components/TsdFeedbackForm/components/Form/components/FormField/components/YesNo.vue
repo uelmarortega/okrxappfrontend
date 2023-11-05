@@ -5,15 +5,22 @@
       <span v-if="field.is_required" class="text-danger">*</span>
     </label>
     <div class="p-2 bg-gray-100 rounded border">
-      <RadioGroup :readonly="readonly" :required="field.is_required" @change="handleChange" v-model="model" :options="options" :name="'radio-'+field.form_field_id.toString()" />
+      <RadioGroup
+        :readonly="readonly"
+        :required="field.is_required"
+        @change="handleChange"
+        v-model="model"
+        :options="options"
+        :name="'radio-' + field.form_field_id.toString()"
+      />
     </div>
   </div>
 </template>
 <script setup lang="ts">
 // common components
 import RadioGroup from '@/components/atomic-design/molecules/RadioGroup.vue'
-import type { FormField } from '@/types/Form/FormField';
-import { ref, type PropType, watch } from 'vue';
+import type { FormField } from '@/types/Form/FormField'
+import { ref, type PropType, watch } from 'vue'
 
 const props = defineProps({
   field: {
@@ -34,7 +41,7 @@ const model = ref()
 
 const options = [
   { text: 'Yes', value: 'yes' },
-  { text: 'No', value: 'no' },
+  { text: 'No', value: 'no' }
 ]
 
 // functions
@@ -59,11 +66,17 @@ function handleChange() {
   }
 }
 
-watch(() => props.form, () => {
-  const form_response = props.form.form_responses.find((i: any) => i.form_field_id === props.field.form_field_id)
-  console.log(form_response)
-  if (form_response && model.value !== form_response.value) {
-    model.value = form_response.value
-  }
-}, { immediate: true })
+watch(
+  () => props.form,
+  () => {
+    const form_response = props.form.form_responses.find(
+      (i: any) => i.form_field_id === props.field.form_field_id
+    )
+    console.log(form_response)
+    if (form_response && model.value !== form_response.value) {
+      model.value = form_response.value
+    }
+  },
+  { immediate: true }
+)
 </script>

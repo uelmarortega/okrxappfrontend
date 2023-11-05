@@ -14,7 +14,7 @@
 // relative components
 import Day from './components/Day.vue'
 
-const props = defineProps({
+defineProps({
   time: {
     type: Object,
     required: true

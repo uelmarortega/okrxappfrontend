@@ -21,8 +21,9 @@ const router = useRouter()
 onMounted(() => {
   const code_verifier = Cookies.get('code_verifier')
 
+  // @ts-ignore
   authStore()
-    .convertAuthCodeToToken(route.query.code, code_verifier)
+    .convertAuthCodeToToken(route.query.code + '', code_verifier || '')
     .then(() => {
       router.push({ name: 'organization_selection' })
     })

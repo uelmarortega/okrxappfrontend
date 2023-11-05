@@ -31,7 +31,11 @@ export default function useOkrxWaypoint() {
     ].sort((a, b) => parseISO(a.date).getTime() - parseISO(b.date).getTime())
   }
 
-  function getCurrentWaypoints(okrx: Okrx, okrx_waypoints: Array<OkrxWaypoint>, date?: Date): { current_waypoint?: OkrxWaypoint, target_waypoint?: OkrxWaypoint } {
+  function getCurrentWaypoints(
+    okrx: Okrx,
+    okrx_waypoints: Array<OkrxWaypoint>,
+    date?: Date
+  ): { current_waypoint?: OkrxWaypoint; target_waypoint?: OkrxWaypoint } {
     const currentDate = date || new Date()
     let current_waypoint
 
@@ -56,6 +60,6 @@ export default function useOkrxWaypoint() {
 
   return {
     getWaypoints,
-    getCurrentWaypoints,
+    getCurrentWaypoints
   }
 }

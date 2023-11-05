@@ -4,7 +4,7 @@ enum SessionStatus {
   Stopped = 'stopped',
   Completed = 'completed',
   Missed = 'missed',
-  Cancelled = 'cancelled',
+  Cancelled = 'cancelled'
 }
 
-export default SessionStatus;
+export default SessionStatus

@@ -10,13 +10,13 @@ export default function useTimer() {
     let milliseconds = timer.time_run_in_milliseconds || 0
 
     if (timer.status == TimerStatus.InProgress) {
-      const diff = (timerStore().dateTime.getTime() - timer.start_timestamp)
+      const diff = timerStore().dateTime.getTime() - timer.start_timestamp
       milliseconds += diff > 0 ? diff : 0
     }
 
     return milliseconds
   }
-  
+
   function getTimeLeft(timer: Timer) {
     let _milliseconds = getTotalTimeRun(timer)
 
@@ -40,13 +40,15 @@ export default function useTimer() {
     const minutes = Math.floor((_milliseconds - hours * 3600000) / 60000)
     const seconds = Math.floor((_milliseconds - hours * 3600000 - minutes * 60000) / 1000)
 
-    return `${(time_run || 0) < 0 ? '-' : ''}${placeZeros(hours)}:${placeZeros(minutes)}:${placeZeros(seconds)}`
+    return `${(time_run || 0) < 0 ? '-' : ''}${placeZeros(hours)}:${placeZeros(
+      minutes
+    )}:${placeZeros(seconds)}`
   }
 
   function getTimerClasses(timer: Timer, time_left: number | null = null) {
     const _milliseconds = time_left || 0
-    
-    const progress = _milliseconds / timer.allocated_time * 100
+
+    const progress = (_milliseconds / timer.allocated_time) * 100
 
     if (_milliseconds < 0) {
       return {
@@ -71,6 +73,6 @@ export default function useTimer() {
     getTotalTimeRun,
     getTimeRunString,
     getTimerClasses,
-    getTimeLeft,
+    getTimeLeft
   }
 }

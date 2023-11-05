@@ -4,17 +4,17 @@
       <Fa :icon="['fal', 'thumbtack']" class="mr-2" />
     </div>
     <div>
-      You are currently in control view. <br /> <span @click="stopControlView" class="font-bold cursor-pointer"> Click here to stop. </span>
+      You are currently in control view. <br />
+      <span @click="stopControlView" class="font-bold cursor-pointer"> Click here to stop. </span>
     </div>
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed } from 'vue';
+import { computed } from 'vue'
 
 // stores
-import { sessionAttendanceStore } from '@/stores/session/session_attendance';
-
+import { sessionAttendanceStore } from '@/stores/session/session_attendance'
 
 // computed
 const authSessionAttendance = computed(() => sessionAttendanceStore().authSessionAttendance)
@@ -28,6 +28,11 @@ function stopControlView() {
       is_in_control_view: false
     }
   })
-  sessionAttendanceStore().patch(authSessionAttendance.value?.session_attendance_id || 0, form, null, true)
+  sessionAttendanceStore().patch(
+    authSessionAttendance.value?.session_attendance_id || 0,
+    form,
+    null,
+    true
+  )
 }
 </script>

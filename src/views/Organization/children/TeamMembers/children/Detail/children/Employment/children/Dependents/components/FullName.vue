@@ -1,18 +1,20 @@
 <template>
-     <FormInput 
-      class="mt-1 w-[200px]" 
-      :form="form" :field="'full_name'" 
-      :placeholder="'--'" 
-      :noBorder="true" 
-      :noPadding="true"
-      @change="updateEmploymentDependent"/>
+  <FormInput
+    class="mt-1 w-[200px]"
+    :form="form"
+    :field="'full_name'"
+    :placeholder="'--'"
+    :noBorder="true"
+    :noPadding="true"
+    @change="updateEmploymentDependent"
+  />
 </template>
 <script setup lang="ts">
 //npm
-import { ref , type PropType, onMounted} from 'vue';
+import { ref, type PropType, onMounted } from 'vue'
 
 //related component
-import FormInput from '../../../../../components/FormInput.vue';
+import FormInput from '../../../../../components/FormInput.vue'
 
 //type
 import type { EmploymentDependent } from '@/types/Employment/EmploymentDependent'
@@ -21,30 +23,30 @@ import type { EmploymentDependent } from '@/types/Employment/EmploymentDependent
 import { employmentDependentStore } from '@/stores/employment/employment_dependents'
 
 const props = defineProps({
-  employmentDependent:{
+  employmentDependent: {
     type: Object as PropType<EmploymentDependent>,
     required: true
-  },
+  }
 })
 
 const emits = defineEmits(['showSpiner'])
 
-const form = ref<Form>(new Form({
-    full_name:''
-}))
+const form = ref<Form>(
+  new Form({
+    full_name: ''
+  })
+)
 
 function updateEmploymentDependent() {
   emits('showSpiner', true)
-  employmentDependentStore().patch(props.employmentDependent?.employment_dependent_id, form.value).then(() => {
-    emits('showSpiner', false)
-  })
+  employmentDependentStore()
+    .patch(props.employmentDependent?.employment_dependent_id, form.value)
+    .then(() => {
+      emits('showSpiner', false)
+    })
 }
 
 onMounted(async () => {
-    form.value.fill(props.employmentDependent)
+  form.value.fill(props.employmentDependent)
 })
-
-
-
-
 </script>

@@ -1,25 +1,44 @@
 <template>
-  <VueDraggableNext :class="(orientation == 'horizontal' ? 'horizontal' : 'list-group') + ' ' + className" :list="localList"
-    :handle="handle" :draggable="'.item'" @end="emit('end', $event)" @choose="emit('choose', $event)"
-    @add="emit('add', $event)" @sort="emit('sort', $event)" :move="move" :group="group" :sort="sort" animation="200"
-    ghost-class="ghost" @change="updateSort">
-    <div class="item relative" :class="`${itemClass} ${itemsNoMarginBottom ? '' : 'mb-2'}`"
-      v-for="(item, index) in localList" :key="identifierField ? item[identifierField] : index">
+  <VueDraggableNext
+    :class="(orientation == 'horizontal' ? 'horizontal' : 'list-group') + ' ' + className"
+    :list="localList"
+    :handle="handle"
+    :draggable="'.item'"
+    @end="emit('end', $event)"
+    @choose="emit('choose', $event)"
+    @add="emit('add', $event)"
+    @sort="emit('sort', $event)"
+    :move="move"
+    :group="group"
+    :sort="sort"
+    animation="200"
+    ghost-class="ghost"
+    @change="updateSort"
+  >
+    <div
+      class="item relative"
+      :class="`${itemClass} ${itemsNoMarginBottom ? '' : 'mb-2'}`"
+      v-for="(item, index) in localList"
+      :key="identifierField ? item[identifierField] : index"
+    >
       <slot name="body" v-bind="{ item, index }" />
-      <div v-if="!hideHandle" :class="handleButtonTop ? '' : 'translate-y-[-50%] top-[50%]'"
+      <div
+        v-if="!hideHandle"
+        :class="handleButtonTop ? '' : 'translate-y-[-50%] top-[50%]'"
         :style="{ top: handleButtonTop }"
-        class="active:cursor-grabbing cursor-grab hidden handle default-handle absolute bg-white rounded border translate-x-[-50%] p-[2px]">
+        class="active:cursor-grabbing cursor-grab hidden handle default-handle absolute bg-white rounded border translate-x-[-50%] p-[2px]"
+      >
         <Fa :icon="['fas', 'grip-dots-vertical']" />
       </div>
     </div>
-    <div v-if="$slots.footer" slot="footer" role="group" aria-label="Basic example" key="footer" class="_footer">
+    <div v-if="$slots.footer" role="group" aria-label="Basic example" key="footer" class="_footer">
       <slot name="footer" />
     </div>
   </VueDraggableNext>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref, watch } from 'vue';
+import { ref, watch } from 'vue'
 import { VueDraggableNext } from 'vue-draggable-next'
 
 const props = defineProps({
@@ -36,10 +55,10 @@ const props = defineProps({
     required: true
   },
   group: {
-    type: [String, Object],
+    type: [String, Object]
   },
   move: {
-    type: Function,
+    type: Function
   },
   sort: {
     default: true
@@ -53,7 +72,7 @@ const props = defineProps({
     required: false
   },
   noPleaseHolder: {
-    type: Boolean,
+    type: Boolean
   },
   className: {
     type: String,
@@ -67,24 +86,28 @@ const props = defineProps({
     type: Boolean
   },
   handleButtonTop: {
-    type: String,
+    type: String
   },
   orientation: {
     type: String,
     default: 'vertical'
-  },
+  }
 })
 const emit = defineEmits(['sorted', 'end', 'choose', 'add', 'sort'])
 
-const localList = ref(<any>[])
+const localList = ref<Array<any>>([])
 
 function updateSort() {
   emit('sorted', localList.value)
 }
 
-watch(() => props.list, () => {
-  localList.value = [...props.list]
-}, { immediate: true })
+watch(
+  () => props.list,
+  () => {
+    localList.value = [...props.list]
+  },
+  { immediate: true }
+)
 </script>
 <style scoped lang="scss">
 .ghost {
@@ -92,7 +115,7 @@ watch(() => props.list, () => {
   background: #c8ebfb;
 }
 
-.item:hover>.default-handle {
+.item:hover > .default-handle {
   display: block;
 }
 

@@ -1,12 +1,18 @@
 <template>
   <div class="flex">
-    <div class="member">
-      <UserAvatar :id="profile.user_id" class="rounded-full " :size="parseInt(size)" :user="user" isShowOnlineIndicator />
+    <div class="member" v-if="user">
+      <UserAvatar
+        :id="profile.user_id"
+        class="rounded-full"
+        :size="parseInt(size)"
+        :user="user"
+        isShowOnlineIndicator
+      />
     </div>
 
-    <div class="ml-3">
+    <div class="ml-3" v-if="user">
       <div class="font-medium text-left">
-        {{ user.profile.full_name }}
+        {{ user.profile?.full_name }}
       </div>
       <div class="text-slate-400 text-sm text-ellipsis overflow-hidden text-left">
         {{ user.email || 'n/a' }}
@@ -16,16 +22,13 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref } from 'vue'
-import { isSameDay } from 'date-fns'
+import { computed } from 'vue'
 
 // atomic components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
-import Tooltip from '@/components/atomic-design/atoms/Tooltip.vue'
 
 // store
 import { userStore } from '@/stores/user'
-import { organizationUserPresenceStore } from '@/stores/organization/organization_user_presence'
 
 const props = defineProps({
   profile: {
@@ -44,23 +47,6 @@ const props = defineProps({
 const user = computed(() =>
   userStore().entries.find((i: any) => i.user_id == props.profile.user_id)
 )
-
-// temporarily set to true while member presences data is not yet ready
-const isActive = computed(() => {
-  return isOnline.value
-})
-
-const isOnline = computed(() => organizationUserPresenceStore().onlineUsers.find(i => i.user_id == props.profile.user_id) != null)
-
-const isBirthdayToday = computed(() => {
-  if (props.profile.birth_day && props.profile.birth_month) {
-    var birth_date = new Date()
-    birth_date.setDate(parseInt(props.profile.birth_day))
-    birth_date.setMonth(parseInt(props.profile.birth_month) - 1)
-
-    return isSameDay(birth_date, new Date())
-  }
-})
 </script>
 
 <style lang="scss" scoped>

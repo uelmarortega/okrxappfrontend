@@ -1,5 +1,3 @@
 <template>
-  <div>
-    Agenda
-  </div>
+  <div>Agenda</div>
 </template>

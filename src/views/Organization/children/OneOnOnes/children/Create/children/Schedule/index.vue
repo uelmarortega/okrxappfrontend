@@ -44,7 +44,7 @@ import InputMinute from '@/components/atomic-design/molecules/InputMinute.vue'
 import Frequency from '@/components/atomic-design/molecules/Frequency.vue'
 import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
 
-const props = defineProps({
+defineProps({
   form: {
     type: Object,
     required: true

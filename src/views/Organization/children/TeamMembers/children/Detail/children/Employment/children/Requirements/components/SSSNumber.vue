@@ -1,32 +1,32 @@
 <template>
-    <div class="mb-5">
-      <label class="mb-1 text-gray-600">
-        SSS Number
-      </label>
-      <div class="flex flex-row">
-        <div class="flex items-center relative" v-if="form.busy">
-            <spinner class="absolute left-[-21px] bottom-[9px]"/>
-        </div>
-        <FormInput 
-            class="mt-1 w-[210px]" 
-            :form="form" :field="'sss'" 
-            :placeholder="'--'" 
-            :noBorder="true" 
-            :noPadding="true" 
-            @change="updateRequirement"/>
-        </div>
+  <div class="mb-5">
+    <label class="mb-1 text-gray-600"> SSS Number </label>
+    <div class="flex flex-row">
+      <div class="flex items-center relative" v-if="form.busy">
+        <spinner class="absolute left-[-21px] bottom-[9px]" />
+      </div>
+      <FormInput
+        class="mt-1 w-[210px]"
+        :form="form"
+        :field="'sss'"
+        :placeholder="'--'"
+        :noBorder="true"
+        :noPadding="true"
+        @change="updateRequirement"
+      />
     </div>
-  </template>
-  <script setup lang="ts">
-  //npm
-  import { ref , type PropType, onMounted} from 'vue';
-  import { Spinner } from 'flowbite-vue';
-  
-  //related components
-  import FormInput from '../../../../../components/FormInput'
-  
- //type
- import type { EmploymentRequirement } from '@/types/Employment/EmploymentRequirement'
+  </div>
+</template>
+<script setup lang="ts">
+//npm
+import { ref, type PropType, onMounted } from 'vue'
+import { Spinner } from 'flowbite-vue'
+
+//related components
+import FormInput from '../../../../../components/FormInput.vue'
+
+//type
+import type { EmploymentRequirement } from '@/types/Employment/EmploymentRequirement'
 
 //store
 import { employmentRequirementStore } from '@/stores/employment/employment_requirement'
@@ -37,19 +37,23 @@ const props = defineProps({
     default: null
   }
 })
-  
-  const form = ref<Form>(new Form({
-      sss:''
-  }))
 
-  function updateRequirement() {
-    employmentRequirementStore().patch(props.employment_requirement?.employment_requirement_id, form.value)
-  }
-
-  onMounted(async() => {
-    if(props.employment_requirement){
-      form.value.fill(props.employment_requirement)
-    }
+const form = ref<Form>(
+  new Form({
+    sss: ''
   })
-  
-  </script>
+)
+
+function updateRequirement() {
+  employmentRequirementStore().patch(
+    props.employment_requirement?.employment_requirement_id,
+    form.value
+  )
+}
+
+onMounted(async () => {
+  if (props.employment_requirement) {
+    form.value.fill(props.employment_requirement)
+  }
+})
+</script>

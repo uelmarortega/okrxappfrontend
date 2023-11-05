@@ -2,7 +2,7 @@ enum TimerStatus {
   Pending = 'pending',
   InProgress = 'in-progress',
   Paused = 'paused',
-  Stopped = 'stopped',
+  Stopped = 'stopped'
 }
 
-export default TimerStatus;
+export default TimerStatus

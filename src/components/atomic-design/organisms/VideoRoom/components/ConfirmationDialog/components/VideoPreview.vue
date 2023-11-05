@@ -1,11 +1,17 @@
 <template>
   <div class="relative">
-    <video v-show="isCameraEnabled" class="rounded-t absolute object-cover w-[100%] h-[100%]" ref="videoElement" autoplay />
-    <div v-if="!isCameraEnabled" class="absolute top-[50%] translate-y-[-50%] left-[50%] translate-x-[-50%] text-white text-center">
+    <video
+      v-show="isCameraEnabled"
+      class="rounded-t absolute object-cover w-[100%] h-[100%]"
+      ref="videoElement"
+      autoplay
+    />
+    <div
+      v-if="!isCameraEnabled"
+      class="absolute top-[50%] translate-y-[-50%] left-[50%] translate-x-[-50%] text-white text-center"
+    >
       <Fa :icon="['fal', 'video-slash']" />
-      <div class="text-center">
-        Your camera is turned off
-      </div>
+      <div class="text-center">Your camera is turned off</div>
     </div>
     <Spatial class="w-[100%]" />
   </div>
@@ -15,13 +21,13 @@
 import { computed, onMounted, ref, watch, onUnmounted } from 'vue'
 
 // lib
-import VideoStream from '@/lib/Media/VideoStream';
+import VideoStream from '@/lib/Media/VideoStream'
 
 // store
-import { videoRoomStore } from '@/stores/video_room/video_room';
+import { videoRoomStore } from '@/stores/video_room/video_room'
 
 // common components
-import Spatial from '@/components/atomic-design/atoms/icons/Spatial.vue';
+import Spatial from '@/components/atomic-design/atoms/icons/Spatial.vue'
 
 const videoElement = ref<HTMLVideoElement>()
 const videoStream = ref<VideoStream>()
@@ -41,9 +47,12 @@ onUnmounted(() => {
   videoStream.value?.destroy()
 })
 
-watch(() => stream.value, (stream) => {
-  if (videoElement.value && stream) {
-    videoElement.value.srcObject = stream
+watch(
+  () => stream.value,
+  (stream) => {
+    if (videoElement.value && stream) {
+      videoElement.value.srcObject = stream
+    }
   }
-})
+)
 </script>

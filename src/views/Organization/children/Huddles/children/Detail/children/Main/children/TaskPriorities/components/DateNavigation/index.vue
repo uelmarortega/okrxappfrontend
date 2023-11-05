@@ -1,13 +1,21 @@
 <template>
   <div class="flex items-center text-sm">
     <div>
-      <button @click="goPreviousWeek" title="Go to Previous Week" class="btn text-muted mr-1 px-2 btn-sm">
+      <button
+        @click="goPreviousWeek"
+        title="Go to Previous Week"
+        class="btn text-muted mr-1 px-2 btn-sm"
+      >
         <Fa :icon="['fas', 'fa-angle-left']" />
       </button>
     </div>
-    <day :day="day" v-for="day in days" :key="day.date" @click.native="selectDate(day)" />
+    <day :day="day" v-for="day in days" :key="day.date" @click.stop="selectDate(day)" />
     <div>
-      <button @click="goNextWeek" title="Go to Following Week" class="btn ml-1 text-muted px-2 btn-sm">
+      <button
+        @click="goNextWeek"
+        title="Go to Following Week"
+        class="btn ml-1 text-muted px-2 btn-sm"
+      >
         <Fa :icon="['fas', 'fa-angle-right']" />
       </button>
     </div>
@@ -18,7 +26,7 @@
 import { startOfWeek, addDays, subWeeks, format, parseISO, lastDayOfWeek, addWeeks } from 'date-fns'
 
 // store
-import { taskPriorityStore } from '@/stores/task/task_priority';
+import { taskPriorityStore } from '@/stores/task/task_priority'
 
 // local components
 import Day from './components/Day'
@@ -39,7 +47,7 @@ export default {
         { day: 'Thursday', label: 'T' },
         { day: 'Friday', label: 'F' },
         { day: 'Saturday', label: 'S' },
-        { day: 'Sunday', label: 'S' },
+        { day: 'Sunday', label: 'S' }
       ]
 
       var start_of_week = startOfWeek(this.selectedDate, { weekStartsOn: 1 })
@@ -50,7 +58,7 @@ export default {
           date: format(addDays(start_of_week, index), 'y-LL-dd')
         }
       })
-    },
+    }
   },
   methods: {
     selectDate(day) {
@@ -61,9 +69,12 @@ export default {
       taskPriorityStore().current_date = date
     },
     goPreviousWeek() {
-      var date = format(lastDayOfWeek(subWeeks(this.selectedDate, 1), { weekStartsOn: 1 }), 'y-LL-dd')
+      var date = format(
+        lastDayOfWeek(subWeeks(this.selectedDate, 1), { weekStartsOn: 1 }),
+        'y-LL-dd'
+      )
       taskPriorityStore().current_date = date
     }
-  },
+  }
 }
 </script>

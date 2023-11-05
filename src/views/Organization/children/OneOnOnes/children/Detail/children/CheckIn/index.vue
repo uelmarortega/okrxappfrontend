@@ -1,5 +1,3 @@
 <template>
-  <div>
-    Check-in
-  </div>
+  <div>Check-in</div>
 </template>

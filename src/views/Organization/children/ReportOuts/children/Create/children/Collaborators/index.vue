@@ -38,7 +38,7 @@
                 <div>
                   <Fa
                     :icon="['fal', 'lock']"
-                    v-if="row.user_id === authStore().user.user_id"
+                    v-if="row.user_id === authStore().user?.user_id"
                     size="md"
                   />
                   <Fa
@@ -57,7 +57,7 @@
                 :name="`permission_for_user_${row.user_id}`"
                 v-model="row.permission"
                 :checked="row.permission === 'read'"
-                :disabled="row.user_id === authStore().user.user_id"
+                :disabled="row.user_id === authStore().user?.user_id"
               />
             </td>
             <td class="border text-center py-2 px-4">
@@ -66,7 +66,7 @@
                 :name="`permission_for_user_${row.user_id}`"
                 v-model="row.permission"
                 :checked="row.permission === 'write'"
-                :disabled="row.user_id === authStore().user.user_id"
+                :disabled="row.user_id === authStore().user?.user_id"
               />
             </td>
           </template>

@@ -1,11 +1,12 @@
 <template>
   <div class="h-[200px]">
+    <!-- @vue-ignore -->
     <Bar :data="chartData" :options="chartOptions" />
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { Bar } from "vue-chartjs";
+import { Bar } from 'vue-chartjs'
 import {
   Chart as ChartJS,
   Title,
@@ -18,27 +19,27 @@ import {
   LineElement,
   TimeScale
 } from 'chart.js'
-import 'chartjs-adapter-date-fns';
-import { computed, type PropType } from "vue";
-import { parseISO } from "date-fns";
+import 'chartjs-adapter-date-fns'
+import { computed, type PropType } from 'vue'
+import { parseISO } from 'date-fns'
 
 // types
-import type { Okrx } from "@/types/Okrx/Okrx";
-import type { OkrxEntry } from "@/types/Okrx/OkrxEntry";
-import type { DailyTarget } from "@/types/Okrx/DailyTarget";
+import type { Okrx } from '@/types/Okrx/Okrx'
+import type { OkrxEntry } from '@/types/Okrx/OkrxEntry'
+import type { DailyTarget } from '@/types/Okrx/DailyTarget'
 
 // store
-import { okrxEntryStore } from "@/stores/okrx/okrx_entry";
+import { okrxEntryStore } from '@/stores/okrx/okrx_entry'
 
 // composables
-import useOkrxTolerance from "@/composables/utils/Okrx/Lead/useOkrxTolerance";
-import useOkrxWaypoint from "@/composables/utils/Okrx/Lead/useOkrxWaypoint";
-import useFloat from "@/composables/utils/useFloat";
-import useTooltip from "@/composables/utils/Okrx/Lead/ChartJs/useTooltip";
-import useDaysOfWeek from "@/composables/utils/useDaysOfWeek";
-import Frequency from "@/enum/modules/okrx/Frequency";
-import useWaypointChartData from "@/composables/utils/Okrx/Lead/ChartJs/useWaypointChartData";
-import useEntryChartData from "@/composables/utils/Okrx/Lead/ChartJs/useEntryChartData";
+import useOkrxTolerance from '@/composables/utils/Okrx/Lead/useOkrxTolerance'
+import useOkrxWaypoint from '@/composables/utils/Okrx/Lead/useOkrxWaypoint'
+import useFloat from '@/composables/utils/useFloat'
+import useTooltip from '@/composables/utils/Okrx/Lead/ChartJs/useTooltip'
+import useDaysOfWeek from '@/composables/utils/useDaysOfWeek'
+import Frequency from '@/enum/modules/okrx/Frequency'
+import useWaypointChartData from '@/composables/utils/Okrx/Lead/ChartJs/useWaypointChartData'
+import useEntryChartData from '@/composables/utils/Okrx/Lead/ChartJs/useEntryChartData'
 
 ChartJS.register(
   CategoryScale,
@@ -49,7 +50,7 @@ ChartJS.register(
   Title,
   Tooltip,
   Legend,
-  TimeScale,
+  TimeScale
 )
 
 const props = defineProps({
@@ -70,7 +71,7 @@ const okrxWaypointData = computed(() => {
         data.push({
           name: useDaysOfWeek().days.find((i: any) => i.value == target.day)?.full_label,
           y: target.value,
-          x: target.date,
+          x: target.date
         })
       })
     })
@@ -80,7 +81,9 @@ const okrxWaypointData = computed(() => {
     return useWaypointChartData().getNoneDailyChartData(props.okrx, okrxWaypoints.value)
   }
 })
-const okrxEntries = computed<OkrxEntry[]>(() => okrxEntryStore().entries.filter((entry: OkrxEntry) => entry.okrx_id == props.okrx.okrx_id))
+const okrxEntries = computed<OkrxEntry[]>(() =>
+  okrxEntryStore().entries.filter((entry: OkrxEntry) => entry.okrx_id == props.okrx.okrx_id)
+)
 const okrxEntryData = computed(() => {
   if (props.okrx.frequency == Frequency.Daily) {
     let data: Array<object> = []
@@ -95,13 +98,13 @@ const okrxEntryData = computed(() => {
           data.push({
             y: entry.value,
             x: entry.date,
-            ...getToleranceAttributes(entry, target),
+            ...getToleranceAttributes(entry, target)
           })
         } else {
           data.push({
             y: 0,
             x: target.date,
-            ...getToleranceAttributes({ value: 0, date: target.date }, target),
+            ...getToleranceAttributes({ value: 0, date: target.date }, target)
           })
         }
       })
@@ -110,7 +113,11 @@ const okrxEntryData = computed(() => {
     return data
   }
 
-  return useEntryChartData().getNoneDailyChartData(props.okrx, okrxWaypoints.value, okrxEntries.value)
+  return useEntryChartData().getNoneDailyChartData(
+    props.okrx,
+    okrxWaypoints.value,
+    okrxEntries.value
+  )
 })
 const chartData = computed(() => {
   var data: any = {
@@ -128,7 +135,7 @@ const chartData = computed(() => {
         pointRadius: 0.01,
         pointHoverRadius: 4,
         stepped: 'middle',
-        type: 'line',
+        type: 'line'
       },
       {
         barPercentage: 1,
@@ -139,8 +146,8 @@ const chartData = computed(() => {
         data: okrxEntryData.value,
         backgroundColor: okrxEntryData.value.map((i: any) => i.color),
         pointBackgroundColor: returnSegmentBorderColor,
-        pointBorderColor: returnSegmentBorderColor,
-      },
+        pointBorderColor: returnSegmentBorderColor
+      }
     ]
   }
 
@@ -160,14 +167,14 @@ const chartData = computed(() => {
     data.datasets.push({
       label: 'Lower Limit',
       backgroundColor: (context: any) => {
-        const chart = context.chart;
-        const { ctx, chartArea } = chart;
+        const chart = context.chart
+        const { ctx, chartArea } = chart
 
         if (!chartArea) {
           // This case happens on initial chart load
-          return;
+          return
         }
-        return getGradient(ctx, chartArea);
+        return getGradient(ctx, chartArea)
       },
       borderColor: '#98c7fd',
       borderWidth: 1,
@@ -193,14 +200,14 @@ const chartData = computed(() => {
     data.datasets.push({
       label: 'Upper Limit',
       backgroundColor: (context: any) => {
-        const chart = context.chart;
-        const { ctx, chartArea } = chart;
+        const chart = context.chart
+        const { ctx, chartArea } = chart
 
         if (!chartArea) {
           // This case happens on initial chart load
-          return;
+          return
         }
-        return getGradient(ctx, chartArea);
+        return getGradient(ctx, chartArea)
       },
       borderColor: '#2D8FFF',
       borderWidth: 1,
@@ -223,11 +230,11 @@ const chartOptions = computed(() => ({
     backgroundColor: '#f3f7fa'
   },
   legend: {
-    position: 'bottom',
+    position: 'bottom'
   },
   tooltips: {
     mode: 'index',
-    intersect: false,
+    intersect: false
   },
   hover: {
     mode: 'nearest',
@@ -253,32 +260,38 @@ const chartOptions = computed(() => ({
       max: maximumY.value,
       ticks: {
         beginAtZero: true,
-        stepSize: 5,
-      },
-    },
+        stepSize: 5
+      }
+    }
   },
   plugins: {
     legend: {
       position: 'bottom',
-      display: false,
+      display: false
     },
     tooltip: {
       enabled: false,
       external: useTooltip().externalTooltipHandler
     }
-  },
+  }
 }))
 const maximumY = computed(() => {
   var max = 5
-  okrxWaypoints.value.map(okrx_waypoint => {
+  okrxWaypoints.value.map((okrx_waypoint) => {
     if (props.okrx.frequency == Frequency.Daily) {
       const daily_targets = okrx_waypoint.daily_targets
 
-      daily_targets?.map(target => {
-        max = max <= useFloat().customParseFloat(target.value) ? useFloat().customParseFloat(target.value) + 5 : max
+      daily_targets?.map((target) => {
+        max =
+          max <= useFloat().customParseFloat(target.value)
+            ? useFloat().customParseFloat(target.value) + 5
+            : max
       })
     } else {
-      max = max <= useFloat().customParseFloat(okrx_waypoint.value) ? useFloat().customParseFloat(okrx_waypoint.value) + 5 : max
+      max =
+        max <= useFloat().customParseFloat(okrx_waypoint.value)
+          ? useFloat().customParseFloat(okrx_waypoint.value) + 5
+          : max
     }
   })
 
@@ -314,19 +327,19 @@ function getToleranceAttributes(okrx_entry: OkrxEntry | any, target: DailyTarget
   }
 }
 function getGradient(ctx: any, chartArea: any) {
-  let width, height, gradient;
-  const chartWidth = chartArea.right - chartArea.left;
-  const chartHeight = chartArea.bottom - chartArea.top;
+  let width, height, gradient
+  const chartWidth = chartArea.right - chartArea.left
+  const chartHeight = chartArea.bottom - chartArea.top
   if (!gradient || width !== chartWidth || height !== chartHeight) {
     // Create the gradient because this is either the first render
     // or the size of the chart has changed
-    width = chartWidth;
-    height = chartHeight;
-    gradient = ctx.createLinearGradient(0, chartArea.bottom, 0, chartArea.top);
-    gradient.addColorStop(1, '#cfe5ff');
-    gradient.addColorStop(0, 'white');
+    width = chartWidth
+    height = chartHeight
+    gradient = ctx.createLinearGradient(0, chartArea.bottom, 0, chartArea.top)
+    gradient.addColorStop(1, '#cfe5ff')
+    gradient.addColorStop(0, 'white')
   }
 
-  return gradient;
+  return gradient
 }
 </script>

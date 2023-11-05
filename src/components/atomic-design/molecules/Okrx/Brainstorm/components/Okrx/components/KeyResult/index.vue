@@ -25,7 +25,7 @@
 import { onMounted, ref, watch, type PropType } from 'vue'
 
 // types
-import type { Okrx } from '@/types/Okrx/Okrx';
+import type { Okrx } from '@/types/Okrx/Okrx'
 
 // store
 import { okrxStore } from '@/stores/okrx/okrx'
@@ -33,7 +33,7 @@ import { okrxStore } from '@/stores/okrx/okrx'
 // common components
 import KeyResultIcon from '@/components/atomic-design/atoms/icons/okrx/KeyResult.vue'
 import CardDisplay from '@/components/atomic-design/molecules/Okrx/CardDisplay/index.vue'
-import Status from '@/enum/modules/okrx/Status';
+import Status from '@/enum/modules/okrx/Status'
 
 const props = defineProps({
   okrx: {
