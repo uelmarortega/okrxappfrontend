@@ -26,7 +26,7 @@ import { ref, type PropType, onMounted } from 'vue'
 //related component
 import FormInput from './../../../../../../../components/FormInput.vue'
 //type
-import type { BirdProfile } from '@/types/BirdProfile'
+import type { BirdProfile } from '@/types/Profile/BirdProfile'
 
 //store
 import { birdProfileStore } from '@/stores/bird_profile'

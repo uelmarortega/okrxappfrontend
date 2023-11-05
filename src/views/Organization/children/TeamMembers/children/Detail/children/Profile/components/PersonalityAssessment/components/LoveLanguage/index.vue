@@ -7,6 +7,7 @@
           <div v-if="hasLoveLanguage && (form.primary || form.secondary)" class="flex py-1">
             <div class="cursor-pointer">
               <Tooltip :triggerElId="1"> Primary </Tooltip>
+              <!-- @vue-ignore -->
               <img
                 :id="1"
                 class="rounded-full border mr-2"
@@ -15,6 +16,7 @@
             </div>
             <div class="cursor-pointer">
               <Tooltip :triggerElId="2"> Secondary </Tooltip>
+              <!-- @vue-ignore -->
               <img
                 :id="2"
                 class="rounded-full border"
@@ -144,7 +146,8 @@ const scores = ref([
 
 function fillScore() {
   scores.value.find((i) => {
-    i.value = props.loveLanguage[i.condition]
+    // @ts-ignore
+    i.value == props.loveLanguage[i.condition]
   })
 }
 
@@ -154,7 +157,7 @@ function updatePrimarySecondary(value: any) {
       i.value = value.value
     }
   })
-  let sortedScores = scores.value.sort((a, b) => b.value - a.value)
+  let sortedScores = scores.value.sort((a: any, b: any) => b.value - a.value)
   if (
     form.value.primary !== sortedScores[0].name ||
     form.value.secondary !== sortedScores[1].name

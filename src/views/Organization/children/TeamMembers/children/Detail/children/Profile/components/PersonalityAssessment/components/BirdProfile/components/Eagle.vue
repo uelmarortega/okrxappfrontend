@@ -31,7 +31,7 @@ import { type PropType, ref, onMounted } from 'vue'
 import FormInput from './../../../../../../../components/FormInput.vue'
 
 //type
-import type { BirdProfile } from '@/types/BirdProfile'
+import type { BirdProfile } from '@/types/Profile/BirdProfile'
 
 //store
 import { birdProfileStore } from '@/stores/bird_profile'
