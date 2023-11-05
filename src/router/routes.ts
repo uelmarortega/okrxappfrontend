@@ -1,6 +1,6 @@
 import { type RouteRecordRaw } from 'vue-router'
 
-export default <(RouteRecordRaw)[]>[
+export default <RouteRecordRaw[]>[
   {
     path: '/',
     name: 'login',
@@ -472,15 +472,60 @@ export default <(RouteRecordRaw)[]>[
               {
                 path: 'employment',
                 name: 'member.employment',
-                component: () => import('@/views/Organization/children/TeamMembers/children/Detail/children/Employment/index.vue'),
+                component: () =>
+                  import(
+                    '@/views/Organization/children/TeamMembers/children/Detail/children/Employment/index.vue'
+                  ),
                 redirect: { name: 'member.employment.general' },
                 children: [
-                  { path: 'general', name: 'member.employment.general',   component: () => import('@/views/Organization/children/TeamMembers/children/Detail/children/Employment/children/General/index.vue')},
-                  { path: 'dependents', name: 'member.employment.dependents',   component: () => import('@/views/Organization/children/TeamMembers/children/Detail/children/Employment/children/Dependents/index.vue')},
-                  { path: 'compensation_and_benefits', name: 'member.employment.compensation_and_benefits',   component: () => import('@/views/Organization/children/TeamMembers/children/Detail/children/Employment/children/CompensationAndBenefits/index.vue')},
-                  { path: 'requirements', name: 'member.employment.requirements',   component: () => import('@/views/Organization/children/TeamMembers/children/Detail/children/Employment/children/Requirements/index.vue')},
-                  { path: 'offboarding', name: 'member.employment.offboarding',   component: () => import('@/views/Organization/children/TeamMembers/children/Detail/children/Employment/children/Offboarding/index.vue')},
-                  { path: 'performance_record', name: 'member.employment.performance_record',   component: () => import('@/views/Organization/children/TeamMembers/children/Detail/children/Employment/children/PerformanceRecord/index.vue')},
+                  {
+                    path: 'general',
+                    name: 'member.employment.general',
+                    component: () =>
+                      import(
+                        '@/views/Organization/children/TeamMembers/children/Detail/children/Employment/children/General/index.vue'
+                      )
+                  },
+                  {
+                    path: 'dependents',
+                    name: 'member.employment.dependents',
+                    component: () =>
+                      import(
+                        '@/views/Organization/children/TeamMembers/children/Detail/children/Employment/children/Dependents/index.vue'
+                      )
+                  },
+                  {
+                    path: 'compensation_and_benefits',
+                    name: 'member.employment.compensation_and_benefits',
+                    component: () =>
+                      import(
+                        '@/views/Organization/children/TeamMembers/children/Detail/children/Employment/children/CompensationAndBenefits/index.vue'
+                      )
+                  },
+                  {
+                    path: 'requirements',
+                    name: 'member.employment.requirements',
+                    component: () =>
+                      import(
+                        '@/views/Organization/children/TeamMembers/children/Detail/children/Employment/children/Requirements/index.vue'
+                      )
+                  },
+                  {
+                    path: 'offboarding',
+                    name: 'member.employment.offboarding',
+                    component: () =>
+                      import(
+                        '@/views/Organization/children/TeamMembers/children/Detail/children/Employment/children/Offboarding/index.vue'
+                      )
+                  },
+                  {
+                    path: 'performance_record',
+                    name: 'member.employment.performance_record',
+                    component: () =>
+                      import(
+                        '@/views/Organization/children/TeamMembers/children/Detail/children/Employment/children/PerformanceRecord/index.vue'
+                      )
+                  }
                 ]
               },
               {
@@ -490,9 +535,9 @@ export default <(RouteRecordRaw)[]>[
                   import(
                     '@/views/Organization/children/TeamMembers/children/Detail/children/Preferences/index.vue'
                   )
-              },
-            ],
-          },
+              }
+            ]
+          }
         ]
       },
       {
@@ -537,6 +582,40 @@ export default <(RouteRecordRaw)[]>[
                 component: () =>
                   import(
                     '@/views/Organization/children/ReportOuts/children/Detail/children/Kpis/index.vue'
+                  )
+              }
+            ]
+          },
+          {
+            path: 'create',
+            name: 'report_outs.create',
+            component: () =>
+              import('@/views/Organization/children/ReportOuts/children/Create/index.vue'),
+            meta: { label: 'Create New' },
+            redirect: { name: 'report_outs.create.general' },
+            children: [
+              {
+                path: 'general',
+                name: 'report_outs.create.general',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/ReportOuts/children/Create/children/General/index.vue'
+                  )
+              },
+              {
+                path: 'reporting_groups',
+                name: 'report_outs.create.reporting_groups',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/ReportOuts/children/Create/children/ReportingGroup/index.vue'
+                  )
+              },
+              {
+                path: 'collaboratos',
+                name: 'report_outs.create.collaborators',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/ReportOuts/children/Create/children/Collaborators/index.vue'
                   )
               }
             ]
@@ -615,12 +694,12 @@ export default <(RouteRecordRaw)[]>[
         ]
       },
 
-
       {
         path: 'win_win_report_tsd_feedback_form/:win_win_report_id/:tsd_feedback_form_id',
         name: 'tsd_feedback_form',
-        component: () => import('@/views/Organization/children/WinWinReportTsdFeedbackForm/index.vue'),
-      },
+        component: () =>
+          import('@/views/Organization/children/WinWinReportTsdFeedbackForm/index.vue')
+      }
     ]
   },
   {

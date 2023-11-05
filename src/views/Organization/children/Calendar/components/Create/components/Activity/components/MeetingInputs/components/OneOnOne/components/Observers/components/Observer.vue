@@ -26,14 +26,8 @@
 </template>
 
 <script setup lang="ts">
-// npm dependencies
-import { ref, computed, onMounted, watch } from 'vue'
-
 // atomic components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
-
-// lib
-import Form from '@/lib/Form'
 
 const props = defineProps({
   observer: {
@@ -57,15 +51,9 @@ const props = defineProps({
 //   })
 // )
 
-//setRole
-function handleRole(role: any) {
-  // console.log('selected role', role)
-  // form.role.value = role
-}
-
 function remove() {
   props.observers.users = props.observers.users.filter(
-    (i) => i.user.user_id != props.observer.user.user_id
+    (i: any) => i.user.user_id != props.observer.user.user_id
   )
 }
 </script>

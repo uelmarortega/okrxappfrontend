@@ -7,11 +7,13 @@
         </div>
         <WinWinReportDetails class="mb-3" :win-win-report="winWinReport" />
 
-        <div class="py-4 text-gray-600 font-semibold">
-          Feedback Form
-        </div>
+        <div class="py-4 text-gray-600 font-semibold">Feedback Form</div>
 
-        <TsdFeedbackForms v-if="tsdFeedbackForm" :winWinReport="winWinReport" :tsdFeedbackForm="tsdFeedbackForm" />
+        <TsdFeedbackForms
+          v-if="tsdFeedbackForm"
+          :winWinReport="winWinReport"
+          :tsdFeedbackForm="tsdFeedbackForm"
+        />
       </div>
     </PerfectScrollbar>
   </div>
@@ -19,17 +21,16 @@
 <script setup lang="ts">
 // npm dependencies
 import { onMounted, computed, ref } from 'vue'
-import { useRoute } from 'vue-router';
-import { Button } from 'flowbite-vue';
+import { useRoute } from 'vue-router'
 
 // stores
-import { tsdFeedbackFormStore } from '@/stores/tsd_feedback/tsd_feedback_form';
-import { winWinReportStore } from '@/stores/win_win/win_win_report';
+import { tsdFeedbackFormStore } from '@/stores/tsd_feedback/tsd_feedback_form'
+import { winWinReportStore } from '@/stores/win_win/win_win_report'
 
 // relative components
-import WinWinReportDetails from './components/WinWinReportDetails/index.vue';
-import TsdFeedbackForms from './components/TsdFeedbackForms/index.vue';
-import { authStore } from '@/stores/auth';
+import WinWinReportDetails from './components/WinWinReportDetails/index.vue'
+import TsdFeedbackForms from './components/TsdFeedbackForms/index.vue'
+import { authStore } from '@/stores/auth'
 
 const route = useRoute()
 
@@ -37,9 +38,16 @@ const route = useRoute()
 const isLoaded = ref(false)
 
 // computed
-const winWinReport = computed(() => winWinReportStore().entries.find(i => i.win_win_report_id == parseInt(route.params.win_win_report_id.toString())))
-const tsdFeedbackForm = computed(() => tsdFeedbackFormStore().entries.find(i => i.tsd_feedback_form_id == route.params.tsd_feedback_form_id.toString()))
-
+const winWinReport = computed(() =>
+  winWinReportStore().entries.find(
+    (i) => i.win_win_report_id == parseInt(route.params.win_win_report_id.toString())
+  )
+)
+const tsdFeedbackForm = computed(() =>
+  tsdFeedbackFormStore().entries.find(
+    (i) => i.tsd_feedback_form_id == parseInt(route.params.tsd_feedback_form_id.toString())
+  )
+)
 
 // functions
 function fetchWinWinReport() {
@@ -48,14 +56,14 @@ function fetchWinWinReport() {
       'user.profile',
       'facilitator.profile',
       'schedule',
-      'tsdFeedback.tsdFeedbackForms.tsdFeedbackFormUsers.user.profile',
-    ],
+      'tsdFeedback.tsdFeedbackForms.tsdFeedbackFormUsers.user.profile'
+    ]
   })
 }
 function fetchTsdFeedbackForm() {
   let eager_loads = ['form.formFields.authFormResponse']
 
-  if (winWinReport.value?.facilitator_id == authStore().user.user_id || true) {
+  if (winWinReport.value?.facilitator_id == authStore().user?.user_id) {
     eager_loads = ['form.formFields.formResponses']
   }
 
@@ -64,7 +72,7 @@ function fetchTsdFeedbackForm() {
   })
 }
 
-onMounted(async() => {
+onMounted(async () => {
   await fetchWinWinReport()
   await fetchTsdFeedbackForm()
   isLoaded.value = true

@@ -42,14 +42,10 @@ export const userStore = defineStore('user', () => {
     }
   })
 
-  const deactivateUser  = (
-    id: number,
-    abort_controller: AbortController|null = null,
-    immediate: boolean = false
-  ) => {
+  const deactivateUser = (id: number, abort_controller: AbortController | null = null) => {
     return new Promise((resolve, reject) => {
       axios
-        .post(import.meta.env.VITE_BACKEND_URL + `/api/users/` + id+`/deactivate`, {
+        .post(import.meta.env.VITE_BACKEND_URL + `/api/users/` + id + `/deactivate`, {
           signal: abort_controller ? abort_controller.signal : null
         })
         .then(({ data: { data } }) => {
@@ -61,16 +57,11 @@ export const userStore = defineStore('user', () => {
         })
     })
   }
-  
 
-  const reactivateUser  = (
-    id: number,
-    abort_controller: AbortController|null = null,
-    immediate: boolean = false
-  ) => {
+  const reactivateUser = (id: number, abort_controller: AbortController | null = null) => {
     return new Promise((resolve, reject) => {
       axios
-        .post(import.meta.env.VITE_BACKEND_URL + `/api/users/` + id+`/reactivate`, {
+        .post(import.meta.env.VITE_BACKEND_URL + `/api/users/` + id + `/reactivate`, {
           signal: abort_controller ? abort_controller.signal : null
         })
         .then(({ data: { data } }) => {

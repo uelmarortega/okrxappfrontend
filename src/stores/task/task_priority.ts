@@ -94,21 +94,25 @@ export const taskPriorityStore = defineStore('task_priority', () => {
    * Listen to Broadcast Channel
    */
   const listen = (huddle_id: Number) => {
-    crud.listen(`organizations.${authStore().currentOrganization
-      ?.organization_id}.huddles.${huddle_id}.task_priorities`).then((channel) => {
-      if (!channel.existing) {
-        channel.private_channel
-          .listen('.taskPriority.created', (e: { model: any }) => {
-            crud.insert(e.model)
-          })
-          .listen('.taskPriority.updated', (e: { model: any }) => {
-            crud.insert(e.model)
-          })
-          .listen('.taskPriority.deleted', (e: { model: any }) => {
-            crud.remove(e.model)
-          })
-      }
-    })
+    crud
+      .listen(
+        `organizations.${authStore().currentOrganization
+          ?.organization_id}.huddles.${huddle_id}.task_priorities`
+      )
+      .then((channel) => {
+        if (!channel.existing) {
+          channel.private_channel
+            .listen('.taskPriority.created', (e: { model: any }) => {
+              crud.insert(e.model)
+            })
+            .listen('.taskPriority.updated', (e: { model: any }) => {
+              crud.insert(e.model)
+            })
+            .listen('.taskPriority.deleted', (e: { model: any }) => {
+              crud.remove(e.model)
+            })
+        }
+      })
   }
 
   /**

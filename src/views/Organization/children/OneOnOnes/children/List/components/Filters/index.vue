@@ -30,7 +30,7 @@
 
 <script setup lang="ts">
 //npm dependencies
-import { ref, computed, watch } from 'vue'
+import { computed } from 'vue'
 import { Button } from 'flowbite-vue'
 
 // common components
@@ -43,23 +43,23 @@ const props = defineProps({
   query: {
     type: Object,
     required: true
-  },
+  }
 })
 
 // computed
-const roleFilter = computed(() => ([
+const roleFilter = computed(() => [
   { label: 'All', value: null },
   { label: 'Leader', value: 'leader' },
   { label: 'Member', value: 'member' },
   { label: 'Observer', value: 'observer' }
-]))
-const sortFilter = computed(() => ([
+])
+const sortFilter = computed(() => [
   { label: 'Sort By Field', value: null },
   { label: 'Name', value: 'name' },
   { label: 'Client', value: 'client' }
-]))
+])
 
-// functions 
+// functions
 function handleSort(sort: any) {
   props.query.order_by = sort
 }

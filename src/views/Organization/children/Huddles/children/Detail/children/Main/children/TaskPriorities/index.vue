@@ -10,13 +10,13 @@
 
       <div v-if="taskPriorityFormat === '1-3-5-model'" class="bg-gray-100 rounded flex">
         <div class="w-full">
-          <V135Model :huddleUser="currentHuddleUser" :date="previousDate" isPrevious/>
+          <V135Model :huddleUser="currentHuddleUser" :date="previousDate" isPrevious />
         </div>
         <div class="p-4 mt-10">
           <Fa :icon="['fal', 'arrow-right']" class="text-slate-500" />
         </div>
         <div class="w-full">
-          <V135Model :huddleUser="currentHuddleUser" :date="currentDate"/>
+          <V135Model :huddleUser="currentHuddleUser" :date="currentDate" />
         </div>
       </div>
     </div>
@@ -24,17 +24,17 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed } from 'vue';
-import { format, parseISO } from 'date-fns';
+import { computed } from 'vue'
+import { format, parseISO } from 'date-fns'
 
 // store
-import { huddleUserStore } from '@/stores/huddle/huddle_user';
-import { taskPriorityStore } from '@/stores/task/task_priority';
+import { huddleUserStore } from '@/stores/huddle/huddle_user'
+import { taskPriorityStore } from '@/stores/task/task_priority'
 
 // relative components
-import V135Model from './components/135Model/index.vue';
-import DateNavigation from './components/DateNavigation/index.vue';
-import { sessionStore } from '@/stores/session/session';
+import V135Model from './components/135Model/index.vue'
+import DateNavigation from './components/DateNavigation/index.vue'
+import { sessionStore } from '@/stores/session/session'
 
 const props = defineProps({
   huddle: {
@@ -44,8 +44,12 @@ const props = defineProps({
 })
 
 // computed
-const currentHuddleUser = computed((): any => huddleUserStore().entries.find((i:any) => i.user_id === sessionStore().meta?.current_user_id))
-const taskPriorityFormat = computed(() => currentHuddleUser?.value?.task_priority_format || props.huddle.task_priority_format)
+const currentHuddleUser = computed((): any =>
+  huddleUserStore().entries.find((i: any) => i.user_id === sessionStore().meta?.current_user_id)
+)
+const taskPriorityFormat = computed(
+  () => currentHuddleUser?.value?.task_priority_format || props.huddle.task_priority_format
+)
 const currentDate = computed(() => taskPriorityStore().current_date)
 const previousDate = computed(() => {
   const date = parseISO(currentDate.value)

@@ -29,10 +29,10 @@ export default function useStringMath() {
     function fMulDiv(eq: string) {
       while (eq.search(mulDiv) !== -1) {
         eq = eq.replace(mulDiv, (a: string): any => {
-            const sides: any = mulDiv.exec(a)
-            const result = sides[2] === '*' ? sides[1] * sides[3] : sides[1] / sides[3]
-            return result >= 0 ? '+' + result : result
-          })
+          const sides: any = mulDiv.exec(a)
+          const result = sides[2] === '*' ? sides[1] * sides[3] : sides[1] / sides[3]
+          return result >= 0 ? '+' + result : result
+        })
       }
       return eq
     }
@@ -43,9 +43,9 @@ export default function useStringMath() {
       })
       while (eq.search(plusMin) !== -1) {
         eq = eq.replace(plusMin, (a): any => {
-            const sides: any = plusMin.exec(a)
-            return sides[2] === '+' ? +sides[1] + +sides[3] : sides[1] - sides[3]
-          })
+          const sides: any = plusMin.exec(a)
+          return sides[2] === '+' ? +sides[1] + +sides[3] : sides[1] - sides[3]
+        })
       }
       return eq
     }

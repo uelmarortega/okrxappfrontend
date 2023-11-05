@@ -36,7 +36,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, onMounted } from 'vue'
+import { ref } from 'vue'
 import { Spinner } from 'flowbite-vue'
 import { format } from 'date-fns'
 

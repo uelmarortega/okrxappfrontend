@@ -13,9 +13,9 @@
 </template>
 <script setup lang="ts">
 // common components
-import Input from '@/components/atomic-design/atoms/Input.vue';
+import Input from '@/components/atomic-design/atoms/Input.vue'
 
-const props = defineProps({
+defineProps({
   field: {
     type: Object,
     required: true

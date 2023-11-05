@@ -3,7 +3,13 @@
     <div class="placeholder text-muted" :class="minimizeLabel ? 'minimize-placeholder' : ''">
       {{ placeholder }}
     </div>
-    <input class="out outline-none !ring-0" v-model="form[field]" :name="field" :type="type" :class="inputClass" />
+    <input
+      class="out outline-none !ring-0"
+      v-model="form[field]"
+      :name="field"
+      :type="type"
+      :class="inputClass"
+    />
 
     <div v-if="form.errors.has(field)" class="text-xs text-danger">
       {{ form.errors.get(field) }}

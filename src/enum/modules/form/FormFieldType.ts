@@ -4,7 +4,7 @@ enum FormFieldType {
   YesNo = 'yes-no',
   Numeric = 'numeric',
   Likert = 'likert',
-  Semantic = 'semantic',
+  Semantic = 'semantic'
 }
 
-export default FormFieldType;
+export default FormFieldType

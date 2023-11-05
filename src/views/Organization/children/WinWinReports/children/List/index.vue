@@ -1,7 +1,9 @@
 <template>
   <div>
-    <div class="px-3 mt-[0.6em] mb-[0.6rem] flex items-center whitespace-nowrap"
-      v-if="currentRoute == 'win_win_reports.list'">
+    <div
+      class="px-3 mt-[0.6em] mb-[0.6rem] flex items-center whitespace-nowrap"
+      v-if="currentRoute == 'win_win_reports.list'"
+    >
       <div class="mr-auto flex items-center">
         <h6 class="text-gray-700 font-semibold mb-0 mr-2">WIN:WIN Agreements</h6>
       </div>
@@ -11,19 +13,34 @@
 
       <div v-permission="'WIN:WIN Reports.create'" class="ml-3">
         <RouterLink v-slot="{ href, navigate }" :to="{ name: 'win_win_reports.create' }">
-          <Button :href="href" @click="navigate" class="rounded-md py-[0.5rem]" size="xs"> + Add </Button>
+          <Button :href="href" @click="navigate" class="rounded-md py-[0.5rem]" size="xs">
+            + Add
+          </Button>
         </RouterLink>
       </div>
     </div>
     <div class="p-3 pt-0">
-      <Table v-if="!noData" ref="" :query="query" :ajaxUrl="'win_win_reports'" identifierField="win_win_report_id"
-        @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded">
+      <Table
+        v-if="!noData"
+        ref=""
+        :query="query"
+        :ajaxUrl="'win_win_reports'"
+        identifierField="win_win_report_id"
+        @initialLoaded="handleWhenLoaded"
+        @loaded="mergeLoaded"
+      >
         <template v-slot:header>
           <tr class="bg-gray-50 text-center th:border-r">
-            <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+            <th
+              style="width: 170px"
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base"
+            >
               Status
             </th>
-            <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+            <th
+              style="width: 170px"
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base"
+            >
               Schedule
             </th>
             <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Member</th>
@@ -34,7 +51,10 @@
               Leader/Facilitator
             </th>
             <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Client</th>
-            <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center font-bold text-base">
+            <th
+              style="width: 170px"
+              class="px-4 py-2 text-gray-700 text-center font-bold text-base"
+            >
               Action
             </th>
           </tr>
@@ -108,7 +128,7 @@ const query = ref({
     'facilitator.profile',
     'winWinReportClient',
     'winWinReportClient.organization'
-  ],
+  ]
 })
 
 const currentRoute: any = computed(() => {
@@ -134,4 +154,3 @@ watch(
   { immediate: false }
 )
 </script>
-

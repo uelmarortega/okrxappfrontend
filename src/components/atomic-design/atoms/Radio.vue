@@ -6,19 +6,23 @@
       :id="idProp"
       :name="name"
       :required="required"
-      class="w-4 h-4 text-blue-600 bg-white border-gray-500 focus:ring-blue-300 focus:ring-[3px] focus:ring-offset-0"
+      class="w-4 h-4 text-blue-600 bg-white border-gray-500 focus:ring-blue-300 focus:ring-[3px] focus:ring-offset-0 disabled:bg-gray-200 disabled:checked:bg-blue-300"
       :checked="checked"
       :disabled="disabled || readonly"
       @change="$emit('update:modelValue', $event.target.value)"
     />
-    <label v-if="$slots.default" :for="idProp" class="ml-2 text-[.875rem] font-normal leading-normal text-gray-700">
+    <label
+      v-if="$slots.default"
+      :for="idProp"
+      class="ml-2 text-[.875rem] font-normal leading-normal text-gray-700"
+    >
       <slot />
     </label>
   </div>
 </template>
 
 <script setup>
-const pros = defineProps({
+defineProps({
   modelValue: [String, Number, Boolean],
   checked: Boolean,
   disabled: Boolean,
@@ -39,7 +43,7 @@ const pros = defineProps({
     default: false
   },
   readonly: {
-    type: Boolean,
+    type: Boolean
   }
 })
 </script>

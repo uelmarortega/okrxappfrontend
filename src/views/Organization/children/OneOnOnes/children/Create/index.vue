@@ -1,6 +1,13 @@
 <template>
   <div>
-    <Create :menus="menuItems" :module-name="moduleName" :module-list="moduleList" :form="form" />
+    <Create
+      :menus="menuItems"
+      :module-name="moduleName"
+      :module-list="moduleList"
+      :form="form"
+      :store="oneOnOneStore()"
+      @successful="redirect"
+    />
   </div>
 </template>
 
@@ -14,22 +21,52 @@ import Create from '@/components/atomic-design/molecules/Create/index.vue'
 import { start_time, end_time } from '@/composables/utils/useDefaultScheduleTime'
 import { format } from 'date-fns'
 
-const menuItems = ref<{ name: String; link: String }[]>([])
+//store
+import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
+import { useRouter } from 'vue-router'
+
+const menuItems = ref<{ name: String; link: String; fields: Array<string> }[]>([])
 menuItems.value = [
   {
     name: 'General',
-    link: 'one_on_ones.create.general'
+    link: 'one_on_ones.create.general',
+    fields: ['name', 'description', 'client_id', 'leader_user_id', 'member_user_id']
   },
   {
     name: 'Schedule',
-    link: 'one_on_ones.create.schedule'
+    link: 'one_on_ones.create.schedule',
+    fields: [
+      'start_date',
+      'start_time',
+      'end_time',
+      'frequency',
+      'frequency_on',
+      'frequency_number',
+      'frequency_days'
+    ]
   },
   {
     name: 'Macro',
-    link: 'one_on_ones.create.macro'
+    link: 'one_on_ones.create.macro',
+    fields: [
+      'enable_agenda',
+      'enable_checkin',
+      'enable_scoreboards',
+      'enable_top_priorities',
+      'enable_clear_a_path',
+      'enable_notes',
+      'enable_coaching',
+      'enable_room_history',
+      'enable_frameworks',
+      'enable_kpi',
+      'enable_power_moves',
+      'enable_message_broadcast',
+      'enable_calendar'
+    ]
   }
 ]
 
+const router = useRouter()
 const moduleName = ref('1:1 Meeting Room')
 const moduleList = ref('one_on_ones.list')
 
@@ -41,10 +78,20 @@ function dayInitial() {
 
 const form: any = ref(
   new Form({
+    name: null,
+    description: null,
+    client_id: null,
+
+    leader_user_id: null,
+    member_user_id: null,
+    observers: [],
+
     enable_reminder: true,
+    reminder_minutes: 15,
+
+    start_date: format(new Date(), 'yyyy-MM-dd'),
     start_time: start_time,
     end_time: end_time,
-    remind_minutes: 15,
 
     is_recurring: true,
     frequency: 'week',
@@ -56,7 +103,26 @@ const form: any = ref(
         name: format(new Date(), 'iiii'),
         day_of_week: 'day-' + format(new Date(), 'e')
       }
-    ]
+    ],
+
+    macros: {
+      agenda: true,
+      checkin: true,
+      scoreboards: true,
+      top_priorities: true,
+      clear_a_path: true,
+      coaching: true,
+      room_history: true,
+      frameworks: true,
+      kpi: false,
+      power_moves: false,
+      message_broadcast: true,
+      calendar: false,
+      notes: true
+    }
   })
 )
+function redirect(data: any) {
+  router.push({ name: 'one_on_one', params: { one_on_one_id: data.one_on_one_id } })
+}
 </script>

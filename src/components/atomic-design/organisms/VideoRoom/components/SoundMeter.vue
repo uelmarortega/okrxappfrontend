@@ -1,7 +1,10 @@
 <template>
   <div>
     <div v-if="rippleEffect" class="speaking" :class="animateSpeaking ? 'active' : ''"></div>
-    <div :style="`transform: translateY(-50%) translateX(-50%) scale(${1 + scale})`" class="sound-meter"></div>
+    <div
+      :style="`transform: translateY(-50%) translateX(-50%) scale(${1 + scale})`"
+      class="sound-meter"
+    ></div>
   </div>
 </template>
 <script lang="ts">
@@ -38,7 +41,7 @@ export default {
       }
 
       return scale
-    },
+    }
   },
   data: () => ({
     speakingTimeout: null as any,
@@ -65,7 +68,7 @@ export default {
       },
       immediate: true
     }
-  },
+  }
 }
 </script>
 <style lang="scss" scoped>

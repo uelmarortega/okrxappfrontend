@@ -79,9 +79,9 @@ export default class MainHandle extends Emitter {
             }, 5000)
           }
         },
-        webrtcState: (on: any) => {
-          // console.log('Janus says our WebRTC PeerConnection is ' + (on ? 'up' : 'down') + ' now')
-        },
+        // webrtcState: (on: any) => {
+        //   // console.log('Janus says our WebRTC PeerConnection is ' + (on ? 'up' : 'down') + ' now')
+        // },
         onmessage: (msg: any, jsep: any) => {
           const event = msg['videoroom']
 
@@ -126,17 +126,17 @@ export default class MainHandle extends Emitter {
             this.handle.handleRemoteJsep({ jsep })
           }
         },
-        onlocalstream: (stream: MediaStream) => {
-          // console.trace('onlocalstream', stream.getTracks())
-        },
+        // onlocalstream: (stream: MediaStream) => {
+        //   // console.trace('onlocalstream', stream.getTracks())
+        // },
         slowLink: (uplink: any, lost: any) => {
           if (lost > 5) {
             this.setSlowLink()
           }
-        },
-        mediaState: (medium: any, on: any) => {
-        // console.log('Janus ' + (on ? 'started' : 'stopped') + ' receiving our ' + medium)
         }
+        // mediaState: (medium: any, on: any) => {
+        //   // console.log('Janus ' + (on ? 'started' : 'stopped') + ' receiving our ' + medium)
+        // }
       })
     })
   }
@@ -217,7 +217,7 @@ export default class MainHandle extends Emitter {
         videoRecv: false,
         audioSend: true,
         videoSend: false,
-        dontAddTracks: refresh,
+        dontAddTracks: refresh
       },
       iceRestart: refresh,
       stream: this.audioStream.merger.result,
@@ -231,10 +231,10 @@ export default class MainHandle extends Emitter {
         }
         this.handle.send({
           message,
-          jsep,
-          error: (err: any) => {
-            // console.log('error', err)
-          }
+          jsep
+          // error: (err: any) => {
+          //   // console.log('error', err)
+          // }
         })
       },
       error: (error: any) => {

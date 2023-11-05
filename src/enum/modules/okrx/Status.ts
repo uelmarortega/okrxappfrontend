@@ -1,7 +1,7 @@
 enum Status {
   Draft = 'draft',
   Active = 'active',
-  Retired = 'retired',
+  Retired = 'retired'
 }
 
-export default Status;
+export default Status

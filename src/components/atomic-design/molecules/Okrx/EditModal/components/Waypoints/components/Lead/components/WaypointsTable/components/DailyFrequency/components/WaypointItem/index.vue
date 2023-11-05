@@ -6,28 +6,33 @@
     <td class="border-r border-b">
       {{ useDateFormatter().formatDate(waypoint.date) }}
     </td>
-    <td class="border-r border-b">
+    <td class="border-r border-b" v-if="waypoint.date_to">
       {{ useDateFormatter().formatDate(waypoint.date_to) }}
     </td>
-    <DayInput :target="target" v-for="target in (waypoint.daily_targets || [])" :key="target.day"
-      :okrx="okrx" :waypoint="waypoint" />
+    <DayInput
+      :target="target"
+      v-for="target in waypoint.daily_targets || []"
+      :key="target.day"
+      :okrx="okrx"
+      :waypoint="waypoint"
+    />
   </tr>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { type PropType } from 'vue';
+import { type PropType } from 'vue'
 
 // types
-import type { OkrxWaypoint } from '@/types/Okrx/OkrxWaypoint';
-import type { Okrx } from '@/types/Okrx/Okrx';
+import type { OkrxWaypoint } from '@/types/Okrx/OkrxWaypoint'
+import type { Okrx } from '@/types/Okrx/Okrx'
 
 // composables
-import { useDateFormatter } from '@/composables/utils/useDateFormatter';
+import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 
 // relative components
 import DayInput from './components/DayInput.vue'
 
-const props = defineProps({
+defineProps({
   waypoint: {
     type: Object as PropType<OkrxWaypoint>,
     required: true
@@ -35,6 +40,6 @@ const props = defineProps({
   okrx: {
     type: Object as PropType<Okrx>,
     required: true
-  },
+  }
 })
 </script>

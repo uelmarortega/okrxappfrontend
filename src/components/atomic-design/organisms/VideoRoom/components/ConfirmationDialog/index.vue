@@ -22,9 +22,7 @@
       <div class="flex items-center border-b px-6 py-4">
         <div class="font-bold text-gray-900">
           Choose video and audio options
-          <div class="text-sm text-gray-500">
-            Click <b>Join Room</b> afterwards.
-          </div>
+          <div class="text-sm text-gray-500">Click <b>Join Room</b> afterwards.</div>
         </div>
       </div>
       <div class="grid grid-cols-2 gap-4 p-4">
@@ -50,31 +48,30 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, onMounted, ref, type PropType } from 'vue';
+import { computed, onMounted, ref, type PropType } from 'vue'
 import { Button } from 'flowbite-vue'
 
 // store
-import { videoRoomStore } from '@/stores/video_room/video_room';
+import { videoRoomStore } from '@/stores/video_room/video_room'
 
 // relative components
-import VideoPreview from './components/VideoPreview.vue';
-import VideoToggle from './components/VideoToggle.vue';
-import AudioToggle from './components/AudioToggle.vue';
+import VideoPreview from './components/VideoPreview.vue'
+import VideoToggle from './components/VideoToggle.vue'
+import AudioToggle from './components/AudioToggle.vue'
 import Setting from './components/Settings/index.vue'
-import { useRouter } from 'vue-router';
-import type { VideoRoom } from '@/types/VideoRoom/VideoRoom';
-import type { VideoRoomUser } from '@/types/VideoRoom/VideoRoomUser';
-import { authStore } from '@/stores/auth';
-import { videoRoomUserStore } from '@/stores/video_room/video_room_user';
+import { useRouter } from 'vue-router'
+import type { VideoRoom } from '@/types/VideoRoom/VideoRoom'
+import { authStore } from '@/stores/auth'
+import { videoRoomUserStore } from '@/stores/video_room/video_room_user'
 
 const props = defineProps({
   videoRoom: {
     type: Object as PropType<VideoRoom>,
-    required: true,
+    required: true
   },
   leaveUrl: {
-    type: [Object, String],
-  },
+    type: [Object, String]
+  }
 })
 
 const emit = defineEmits(['joined'])
@@ -87,7 +84,12 @@ const router = useRouter()
 
 // computed
 const isReady = computed(() => videoRoomStore().mediaDeviceManager?.isReady)
-const authVideoRoomUser = computed<VideoRoomUser>(() => videoRoomUserStore().entries.find((i: VideoRoomUser) => i.video_room_id == props.videoRoom.video_room_id && i.user_id == authStore().user.user_id))
+const authVideoRoomUser = computed(() =>
+  videoRoomUserStore().entries.find(
+    (i) =>
+      i.video_room_id == props.videoRoom.video_room_id && i.user_id == authStore().user?.user_id
+  )
+)
 
 // functions
 function cancel() {
@@ -100,9 +102,9 @@ function join() {
   // update video room user is_microphone_enabled and is_camera_enabled
   const form = new Form({
     is_camera_on: videoRoomStore().mediaDeviceManager?.isCameraEnabled,
-    is_microphone_on: videoRoomStore().mediaDeviceManager?.isMicrophoneEnabled,
+    is_microphone_on: videoRoomStore().mediaDeviceManager?.isMicrophoneEnabled
   })
-  videoRoomUserStore().patch(authVideoRoomUser.value.video_room_user_id, form)
+  videoRoomUserStore().patch(authVideoRoomUser.value?.video_room_user_id || 0, form)
 }
 
 onMounted(() => {

@@ -1,5 +1,3 @@
 <template>
-  <div>
-    General Details
-  </div>
+  <div>General Details</div>
 </template>

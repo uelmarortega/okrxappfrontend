@@ -6,44 +6,60 @@
           <td class="border-b border-r">Waypoint</td>
           <td class="border-b border-r">Start</td>
           <td class="border-b border-r">End</td>
-          <td class="border-b w-[60px]" v-b-tooltip.hover :title="day.full_label" v-for="day in useWeek().weekDays"
-            :key="day.value">{{ day.label }}</td>
+          <td
+            class="border-b w-[60px]"
+            v-b-tooltip.hover
+            :title="day.full_label"
+            v-for="day in useWeek().weekDays"
+            :key="day.value"
+          >
+            {{ day.label }}
+          </td>
         </tr>
       </thead>
       <tbody>
-        <WaypointItem :okrx="okrx" :waypoint="waypoint" v-for="(waypoint, index) in okrxWaypoints" :key="waypoint.okrx_waypoint_id"
-          :index="index" />
+        <WaypointItem
+          :okrx="okrx"
+          :waypoint="waypoint"
+          v-for="(waypoint, index) in okrxWaypoints"
+          :key="waypoint.okrx_waypoint_id"
+          :index="index"
+        />
       </tbody>
     </div>
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, type PropType } from 'vue';
-import { parseISO } from 'date-fns';
+import { computed, type PropType } from 'vue'
+import { parseISO } from 'date-fns'
 
 // composables
-import useWeek from '@/composables/utils/useWeek';
+import useWeek from '@/composables/utils/useWeek'
 
 // types
-import type { Okrx } from '@/types/Okrx/Okrx';
-import type { OkrxWaypoint } from '@/types/Okrx/OkrxWaypoint';
+import type { Okrx } from '@/types/Okrx/Okrx'
+import type { OkrxWaypoint } from '@/types/Okrx/OkrxWaypoint'
 
 // stores
-import { okrxWaypointStore } from '@/stores/okrx/okrx_waypoint';
+import { okrxWaypointStore } from '@/stores/okrx/okrx_waypoint'
 
 // relative components
-import WaypointItem from './components/WaypointItem/index.vue';
+import WaypointItem from './components/WaypointItem/index.vue'
 
 const props = defineProps({
   okrx: {
     type: Object as PropType<Okrx>,
     required: true
-  },
+  }
 })
 
 // computed
-const okrxWaypoints = computed<OkrxWaypoint[]>(() => okrxWaypointStore().entries.filter((i: OkrxWaypoint) => i.okrx_id == props.okrx.okrx_id).sort((a, b) => parseISO(a.date).getTime() - parseISO(b.date).getTime()))
+const okrxWaypoints = computed<OkrxWaypoint[]>(() =>
+  okrxWaypointStore()
+    .entries.filter((i: OkrxWaypoint) => i.okrx_id == props.okrx.okrx_id)
+    .sort((a, b) => parseISO(a.date).getTime() - parseISO(b.date).getTime())
+)
 </script>
 <style lang="scss" scoped>
 .waypoints-table {
@@ -96,4 +112,5 @@ const okrxWaypoints = computed<OkrxWaypoint[]>(() => okrxWaypointStore().entries
       opacity: 1;
     }
   }
-}</style>
+}
+</style>

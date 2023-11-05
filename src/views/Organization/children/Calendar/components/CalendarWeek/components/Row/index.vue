@@ -16,7 +16,7 @@
 // relative components
 import Day from './components/Day.vue'
 
-const props = defineProps({
+defineProps({
   time: {
     type: Object,
     required: true
@@ -26,7 +26,7 @@ const props = defineProps({
     default: 100
   },
   weekDays: {
-    type: Array,
+    type: Array<any>,
     default: () => []
   }
 })

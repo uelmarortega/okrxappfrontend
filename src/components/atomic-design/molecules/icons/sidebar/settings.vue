@@ -5,7 +5,7 @@
       width="19.129"
       height="19.829"
       viewBox="0 0 19.129 19.829"
-      :class="class"
+      :class="vClass"
     >
       <path
         id="Icon_metro-cog"
@@ -22,7 +22,7 @@
 import IconSvg from '@/components/atomic-design/atoms/IconSvg.vue'
 
 defineProps({
-  class: {
+  vClass: {
     type: String,
     default: ''
   }

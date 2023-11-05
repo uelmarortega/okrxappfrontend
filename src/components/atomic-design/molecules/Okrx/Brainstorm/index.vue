@@ -24,7 +24,12 @@
         <Okrx :okrx="item" />
       </template>
     </Draggable>
-    <Create ref="create" :okrxableId="okrxableId" :okrxableType="okrxableType" :order="okrxs.length + 1" />
+    <Create
+      ref="create"
+      :okrxableId="okrxableId"
+      :okrxableType="okrxableType"
+      :order="okrxs.length + 1"
+    />
   </div>
 </template>
 <script setup lang="ts">
@@ -40,7 +45,7 @@ import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
 // relative components
 import Okrx from './components/Okrx/index.vue'
 import Create from './components/Create.vue'
-import Status from '@/enum/modules/okrx/Status';
+import Status from '@/enum/modules/okrx/Status'
 
 const props = defineProps({
   okrxableId: {
@@ -59,12 +64,18 @@ const isLoading = ref(false)
 const create = ref<typeof Create>()
 
 // computed
-const okrxs: any = computed(() => okrxStore().entries.filter((entry: any) => {
-  return entry.okrxable_id === props.okrxableId 
-  && entry.okrxable_type === props.okrxableType 
-  && entry.type === 'okr'
-  && entry.status !== Status.Retired // exclude retired scoreboards
-}).sort((a: any, b: any) => a.order - b.order))
+const okrxs: any = computed(() =>
+  okrxStore()
+    .entries.filter((entry: any) => {
+      return (
+        entry.okrxable_id === props.okrxableId &&
+        entry.okrxable_type === props.okrxableType &&
+        entry.type === 'okr' &&
+        entry.status !== Status.Retired
+      ) // exclude retired scoreboards
+    })
+    .sort((a: any, b: any) => a.order - b.order)
+)
 
 // functions
 function fetch() {

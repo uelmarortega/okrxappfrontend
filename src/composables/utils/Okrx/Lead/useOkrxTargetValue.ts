@@ -6,7 +6,7 @@ import type { OkrxWaypoint } from '@/types/Okrx/OkrxWaypoint'
 import type { Okrx } from '@/types/Okrx/Okrx'
 
 export default function useOkrxTargetValue() {
-  function getCurrentTargetValue(okrx: Okrx, currentWaypoint: OkrxWaypoint, date = new Date) {
+  function getCurrentTargetValue(okrx: Okrx, currentWaypoint: OkrxWaypoint, date = new Date()) {
     const daily_increment = currentWaypoint.value / getTotalOfEnabledDays(okrx, currentWaypoint)
     /**
      * Calculate how many days have passed from start of the week
@@ -57,6 +57,6 @@ export default function useOkrxTargetValue() {
 
   return {
     getCurrentTargetValue,
-    getTotalOfEnabledDays,
+    getTotalOfEnabledDays
   }
 }

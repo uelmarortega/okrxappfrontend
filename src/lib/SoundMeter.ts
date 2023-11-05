@@ -4,7 +4,7 @@ export default class SoundMeter {
   mic!: MediaStreamAudioSourceNode
 
   constructor() {
-    // 
+    //
   }
 
   /**

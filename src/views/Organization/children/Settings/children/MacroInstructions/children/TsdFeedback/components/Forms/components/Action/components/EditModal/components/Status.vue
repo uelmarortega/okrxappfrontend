@@ -9,30 +9,30 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref, type PropType, watch } from 'vue';
-import { Toggle } from 'flowbite-vue';
+import { ref, type PropType, watch } from 'vue'
+import { Toggle } from 'flowbite-vue'
 
 // types
-import type { TsdFeedback } from '@/types/TsdFeedback/TsdFeedback';
+import type { TsdFeedback } from '@/types/TsdFeedback/TsdFeedback'
 
 // enum
-import TsdFeedbackStatus from "@/enum/modules/tsd_feedback/TsdFeedbackStatus"
-import { tsdFeedbackStore } from '@/stores/tsd_feedback/tsd_feedback';
+import TsdFeedbackStatus from '@/enum/modules/tsd_feedback/TsdFeedbackStatus'
+import { tsdFeedbackStore } from '@/stores/tsd_feedback/tsd_feedback'
 
 const props = defineProps({
   tsdFeedback: {
     type: Object as PropType<TsdFeedback>,
-    required: true,
-  },
+    required: true
+  }
 })
 
 // states
-const isPublished = ref(false);
+const isPublished = ref(false)
 
 // functions
 function handleChange() {
   const form = new Form({
-    status: isPublished.value ? TsdFeedbackStatus.Published : TsdFeedbackStatus.Draft,
+    status: isPublished.value ? TsdFeedbackStatus.Published : TsdFeedbackStatus.Draft
   })
 
   Swal.fire({
@@ -47,16 +47,19 @@ function handleChange() {
     allowOutsideClick: () => !Swal.isLoading(),
     preConfirm: () => {
       return tsdFeedbackStore().patch(props.tsdFeedback.tsd_feedback_id, form, null, true)
-    },
-  })
-  .then((result) => {
+    }
+  }).then((result) => {
     if (!result.isConfirmed) {
       isPublished.value = !isPublished.value
     }
   })
 }
 
-watch(() => props.tsdFeedback.status, () => {
-  isPublished.value = props.tsdFeedback.status === TsdFeedbackStatus.Published
-}, { immediate: true })
+watch(
+  () => props.tsdFeedback.status,
+  () => {
+    isPublished.value = props.tsdFeedback.status === TsdFeedbackStatus.Published
+  },
+  { immediate: true }
+)
 </script>

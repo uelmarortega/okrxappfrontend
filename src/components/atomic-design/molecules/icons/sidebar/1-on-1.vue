@@ -5,7 +5,7 @@
       width="17"
       height="13.548"
       viewBox="0 0 17 13.548"
-      :class="class"
+      :class="vClass"
     >
       <g id="icon-one_on_one" data-name="Group 2580" transform="translate(0.5 0.636)">
         <path
@@ -53,7 +53,7 @@
 import IconSvg from '@/components/atomic-design/atoms/IconSvg.vue'
 
 defineProps({
-  class: {
+  vClass: {
     type: String,
     default: ''
   }

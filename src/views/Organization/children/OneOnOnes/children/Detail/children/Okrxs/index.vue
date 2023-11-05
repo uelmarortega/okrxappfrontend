@@ -1,8 +1,6 @@
 <template>
-  <div>
-    OKRx
-  </div>
+  <div>OKRx</div>
 </template>
 <script setup lang="ts">
-// 
+//
 </script>

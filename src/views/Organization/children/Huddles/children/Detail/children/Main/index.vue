@@ -2,22 +2,33 @@
   <div class="absolute h-full w-full flex flex-col">
     <div class="border-b bg-white p-3 flex items-center">
       <div class="w-[350px] truncate text-lg font-semibold">
-          {{ huddle.name }}
+        {{ huddle.name }}
       </div>
       <div class="mx-auto flex">
         <MemberTimer class="mr-3" />
         <SessionTimer />
       </div>
       <div>
-        <SessionControls v-if="authHuddleUser" :role="authHuddleUser?.role" :sessionableId="huddle.huddle_id" sessionableType="huddle" />
+        <SessionControls
+          v-if="authHuddleUser"
+          :role="authHuddleUser?.role"
+          :sessionableId="huddle.huddle_id"
+          sessionableType="huddle"
+        />
       </div>
     </div>
     <div class="grow relative" :class="displayClass">
-      <PerfectScrollbar v-if="isShowingHuddleUsers" class="!absolute member-list bg-slate-50 border-r p-4">
+      <PerfectScrollbar
+        v-if="isShowingHuddleUsers"
+        class="!absolute member-list bg-slate-50 border-r p-4"
+      >
         <HuddleUsers :huddle="huddle" />
       </PerfectScrollbar>
-      <PerfectScrollbar v-if="sessionStore().meta?.current_user_id && isShowingOkrxDisplay" class="!absolute okrx-display border-r">
-        <OkrxDisplay class="mt-3" :huddle="huddle"/>
+      <PerfectScrollbar
+        v-if="sessionStore().meta?.current_user_id && isShowingOkrxDisplay"
+        class="!absolute okrx-display border-r"
+      >
+        <OkrxDisplay class="mt-3" :huddle="huddle" />
       </PerfectScrollbar>
       <div class="absolute main-content bg-gray-200">
         <PerfectScrollbar class="!absolute w-full h-full">
@@ -30,25 +41,25 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { PerfectScrollbar } from "vue3-perfect-scrollbar";
-import { computed, type PropType } from "vue";
-import { useRoute } from "vue-router";
+import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
+import { computed, type PropType } from 'vue'
+import { useRoute } from 'vue-router'
 
 // store
-import { huddleUserStore } from "@/stores/huddle/huddle_user";
-import { authStore } from "@/stores/auth";
-import { sessionStore } from "@/stores/session/session";
+import { huddleUserStore } from '@/stores/huddle/huddle_user'
+import { authStore } from '@/stores/auth'
+import { sessionStore } from '@/stores/session/session'
 
 // types
-import type { Huddle } from "@/types/Huddle/Huddle";
+import type { Huddle } from '@/types/Huddle/Huddle'
 
 // common components
 import SessionControls from '@/components/atomic-design/organisms/SessionControls/index.vue'
 import SessionTimer from '@/components/atomic-design/organisms/Timer/SessionTimer/index.vue'
 
 // relative components
-import HuddleUsers from './components/HuddleUsers/index.vue';
-import OkrxDisplay from './components/OkrxDisplay/index.vue';
+import HuddleUsers from './components/HuddleUsers/index.vue'
+import OkrxDisplay from './components/OkrxDisplay/index.vue'
 import Macros from './components/Macros/index.vue'
 import MemberTimer from './components/MemberTimer/index.vue'
 
@@ -62,13 +73,18 @@ const props = defineProps({
 const route = useRoute()
 
 // computed
-const authHuddleUser = computed(() => huddleUserStore().entries.find((i: any) => i.huddle_id == props.huddle.huddle_id && i.user_id == authStore().user.user_id))
+const authHuddleUser = computed(() =>
+  huddleUserStore().entries.find(
+    (i: any) => i.huddle_id == props.huddle.huddle_id && i.user_id == authStore().user?.user_id
+  )
+)
 const displayClass = computed(() => {
   if (!isShowingOkrxDisplay.value && !isShowingHuddleUsers.value) {
     return 'hidden-huddle-user-okrx-display'
   } else if (!isShowingOkrxDisplay.value) {
     return 'hidden-okrx-display'
   }
+  return ''
 })
 const isShowingOkrxDisplay = computed(() => {
   /**

@@ -2,7 +2,6 @@ import { defineStore } from 'pinia'
 import axios from 'axios'
 import { userStore } from './user'
 import Cookies from 'js-cookie'
-import type { User } from '@/types/User/User'
 
 export const authStore = defineStore({
   id: 'auth',
@@ -20,15 +19,13 @@ export const authStore = defineStore({
     roles: []
   }),
   getters: {
-    user: (state): User =>
-      userStore().entries.find((i: { [x: string]: any }) => i.user_id == state.user_id),
+    user: (state) => userStore().entries.find((i) => i.user_id == state.user_id),
     check() {
       return this.user
     },
     currentOrganization() {
-      return this.user?.organizations.find(
-        (i: { [x: string]: any }) => i.uuid == this.current_organization_uuid
-      )
+      // @ts-ignore
+      return this.user?.organizations.find((i: any) => i.uuid == this.current_organization_uuid)
     },
     authenticatedAccounts(): any[] {
       return userStore().entries.filter((i: { [x: string]: any }) =>

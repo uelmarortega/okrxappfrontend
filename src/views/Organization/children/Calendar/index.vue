@@ -32,9 +32,8 @@
 
 <script setup lang="ts">
 //npm dependencies
-import { computed, ref, watch } from 'vue'
+import { ref } from 'vue'
 import { Button } from 'flowbite-vue'
-import { useRoute, useRouter } from 'vue-router'
 
 // relative components
 import Filters from './components/Filters/index.vue'
@@ -43,13 +42,8 @@ import ActivityFilters from './components/ActivityFilters.vue'
 import CalendarDay from './components/CalendarDay/index.vue'
 import CalendarWeek from './components/CalendarWeek/index.vue'
 import CalendarMonth from './components/CalendarMonth/index.vue'
-import DateNavigation from './components/DateNavigation.vue'
 import Create from '@/views/Organization/children/Calendar/components/Create/index.vue'
 
-const route = useRoute()
-const router = useRouter()
-
-const query = ref({})
 const view = ref('week')
 const create: any = ref(null)
 const filter = ref({
@@ -58,11 +52,6 @@ const filter = ref({
   showRetrospectives: true,
   showWinWinReports: true,
   showReportOuts: true
-})
-
-//computed
-const currentRoute: any = computed(() => {
-  return route.name
 })
 
 function filterQuery(filtered: any) {

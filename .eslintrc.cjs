@@ -24,5 +24,11 @@ module.exports = {
   },
   rules: {
     'vue/multi-word-component-names': 0,
+    "vue/no-mutating-props": ["error", {
+      "shallowOnly": true
+    }],
+    "vue/return-in-computed-property": ["error", {
+      "treatUndefinedAsUnspecified": false
+    }]
   },
 }

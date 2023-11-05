@@ -1,22 +1,28 @@
 <template>
   <div ref="listVideoFeed" class="p-4 flex-col flex items-center justify-center">
-    <VideoFeeds :video-room="videoRoom" :videoRoomUsers="videoRoomUsers" :displayableCount="exactDisplayableCount" :item-width="itemWidth" :item-height="itemHeight" />
+    <VideoFeeds
+      :video-room="videoRoom"
+      :videoRoomUsers="videoRoomUsers"
+      :displayableCount="exactDisplayableCount"
+      :item-width="itemWidth"
+      :item-height="itemHeight"
+    />
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref, type PropType, onMounted, onUnmounted } from 'vue';
+import { computed, ref, type PropType, onMounted, onUnmounted } from 'vue'
 
 // types
-import type { VideoRoom } from '@/types/VideoRoom/VideoRoom';
+import type { VideoRoom } from '@/types/VideoRoom/VideoRoom'
 
 // store
-import { videoRoomStore } from '@/stores/video_room/video_room';
+import { videoRoomStore } from '@/stores/video_room/video_room'
 
 // relative components
-import VideoFeeds from '@/components/atomic-design/organisms/VideoRoom/components/FloatingVideoFeed/components/VideoFeeds/index.vue';
+import VideoFeeds from '@/components/atomic-design/organisms/VideoRoom/components/FloatingVideoFeed/components/VideoFeeds/index.vue'
 
-const props = defineProps({
+defineProps({
   videoRoom: {
     type: Object as PropType<VideoRoom>,
     required: true

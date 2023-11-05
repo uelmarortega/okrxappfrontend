@@ -11,15 +11,15 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { type PropType } from 'vue';
+import { type PropType } from 'vue'
 
 // types
-import type { User } from '@/types/User/User';
+import type { User } from '@/types/User/User'
 
 // common components
-import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue';
+import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 
-const props = defineProps({
+defineProps({
   user: {
     type: Object as PropType<User>,
     required: true

@@ -7,7 +7,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 
 // relative components
 import UserItem from './components/UserItem.vue'
