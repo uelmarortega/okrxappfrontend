@@ -1,9 +1,14 @@
 <template>
-  <div class="mb-5">
-    <div class="flex items-center relative">
-      <label class="text-gray-800" style="font-size: 15px"> Personal Goals </label>
-      <div class="ml-2 flex" v-if="showSpinner">
-        <spinner /> <span class="text-sm ml-[1px]">Updating ...</span>
+  <div>
+    <div class="mb-[80px]">
+      <div class="flex items-center relative">
+        <label class="text-gray-800" style="font-size: 15px"> Personal Goals </label>
+        <div class="ml-2 flex" v-if="showSpinner">
+          <spinner /> <span class="text-sm ml-[1px]">Updating ...</span>
+        </div>
+      </div>
+      <div class="flex flex-col mt-3" style="gap: 0.5rem">
+        <GoalLists @show-spinner="receiveSpinnerValue" :goals="goals" @removeGoal="removeGoal" />
       </div>
     </div>
     <div class="flex flex-col mt-3" style="gap: 0.5rem">
@@ -47,6 +52,7 @@ function removeGoal(value: any) {
     cursor: pointer;
     display: none;
   }
+
   &:hover {
     .remove-btn {
       display: block;

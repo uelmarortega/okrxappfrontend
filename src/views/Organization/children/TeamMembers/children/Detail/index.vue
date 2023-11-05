@@ -53,7 +53,7 @@
       </div>
 
       <!-- add conditional load here - check from old hba for structure -->
-      <div class="main-content flex-grow-1 w-full">
+      <div class="main-content flex-grow-1 w-full pb-2">
         <div class="h-full relative flex w-full">
           <div class="flex-grow-1 relative w-full">
             <PerfectScrollbar class="absolute h-full w-full">
@@ -155,7 +155,9 @@ const fetch = () => {
         'organizations',
         'employmentProfile.resultsCoach.profile',
         'employmentProfile.client',
-        'employmentOffboarding'
+        'employmentOffboarding',
+        'birdProfile',
+        'loveLanguage'
       ]
     })
     .then(() => {

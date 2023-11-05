@@ -12,7 +12,10 @@
     <AddressInformation :profile="profile" />
 
     <!-- personality assessment -->
-    <PersonalityAssessment :personalMissionStatement="personalMissionStatement" />
+    <PersonalityAssessment
+      :personalMissionStatement="personalMissionStatement"
+      :current_member="current_member"
+    />
 
     <!-- Personal Goals -->
     <PersonalGoalsList />

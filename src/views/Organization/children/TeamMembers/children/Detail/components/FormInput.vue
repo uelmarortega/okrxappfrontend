@@ -2,21 +2,19 @@
   <div>
     <Input
       v-model="form[field]"
-      class="custom-style"
+      class="custom-style h-9"
       :class="[
         { 'custom-style-disable-hover': hideHover },
-        `${addClass}`,
         { 'border-rose-600': form.errors && form.errors.has(field) },
         { 'no-padding': noPadding },
-        { 'no-border': noBorder }
+        { 'no-border': noBorder },
+        addClass
       ]"
       :type="type"
       :placeholder="placeholder"
       :autocomplete="autocomplete"
       :readonly="readonly"
       :name="field"
-      ref="inputField"
-      :disabled="disabled"
     />
     <div
       class="text-danger text-base w-full py-2 mt-[-10px] rounded"
@@ -27,9 +25,6 @@
   </div>
 </template>
 <script setup>
-//npm
-import { ref } from 'vue'
-
 // atoms
 import Input from '@/components/atomic-design/atoms/Input.vue'
 
@@ -78,36 +73,30 @@ defineProps({
   }
 })
 
-const inputField = ref()
+// const inputField = ref()
 
-function focusVisible() {
-  inputField.value.focus()
-}
-
-defineExpose({
-  focusVisible
-})
+// function focusVisible() {
+//   inputField.value.focus()
+// }
 </script>
 <style scoped>
 .custom-style {
-  background-color: transparent;
+  background-color: white;
 }
+
 .custom-style:hover {
   background-color: ghostwhite;
 }
+
 .custom-style:focus {
-  border-color: #007bff; /* Change the border color when in focus */
-  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25); /* Add a shadow when in focus */
-}
-.custom-style-disable-hover:hover {
-  background-color: transparent;
+  border-color: #007bff;
+  /* Change the border color when in focus */
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+  /* Add a shadow when in focus */
 }
 
-.custom-style:disabled {
-  background-color: #e8e9ee;
-}
-.custom-style-disable-hover:disabled {
-  background-color: #e8e9ee;
+.custom-style-disable-hover:hover {
+  background-color: transparent;
 }
 
 input,
@@ -115,9 +104,11 @@ input::placeholder {
   font: 13px sans-serif;
   color: black;
 }
+
 .no-padding {
   padding: 2px;
 }
+
 .no-border {
   border: none;
 }

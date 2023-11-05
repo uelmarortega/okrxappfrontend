@@ -89,15 +89,20 @@ function onChange() {
   background-color: transparent;
   border: none;
 }
+
 .custom-style:hover {
   background-color: ghostwhite;
   border-radius: 10px;
 }
+
 .custom-style:focus {
-  border-color: #007bff; /* Change the border color when in focus */
-  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25); /* Add a shadow when in focus */
+  border-color: #007bff;
+  /* Change the border color when in focus */
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+  /* Add a shadow when in focus */
   border-radius: 10px;
 }
+
 .style-3 {
   border-radius: 10px;
   font-size: small;
