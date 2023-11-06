@@ -53,7 +53,7 @@ function resendInvite() {
   form.value.new_user = true
   // @ts-ignore
   userStore()
-    .resendInvitation(props.user?.user_id, form.value)
+    .resendInvitation(props.user?.user_id || 0, form.value)
     .then(() => {
       inviteSent.value = true
       console.log('Sent')
