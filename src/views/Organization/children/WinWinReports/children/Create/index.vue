@@ -76,7 +76,7 @@ const moduleList = ref('win_win_reports.list')
 
 const form: any = ref(
   new Form({
-    status: 'draft',
+    status: 'on-schedule',
     name: null,
     role: 'Unassigned',
     review_type: null,
