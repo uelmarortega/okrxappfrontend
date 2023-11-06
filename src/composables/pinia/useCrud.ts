@@ -136,6 +136,10 @@ export default function useCrud(options: {
           return found_match
         })
 
+        if (use_fetch_history) {
+          fetch_histories.value.push(params)
+        }
+
         if (match) {
           resolve()
           return
@@ -151,10 +155,6 @@ export default function useCrud(options: {
           merge(data.data)
 
           resolve(data)
-
-          if (use_fetch_history) {
-            fetch_histories.value.push(params)
-          }
         })
         .catch((error) => {
           reject(error)

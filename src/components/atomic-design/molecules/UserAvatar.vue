@@ -20,10 +20,13 @@
       v-if="isShowOnlineIndicator"
       class="active-indicator"
     >
-      <div :class="isOnline ? 'bg-success' : 'bg-danger'" :style="{
-        width: `${props.size / 3}px`,
-        height: `${props.size / 3}px`
-      }"></div>
+      <div
+        :class="isOnline ? 'bg-success' : 'bg-danger'"
+        :style="{
+          width: `${props.size / 3}px`,
+          height: `${props.size / 3}px`
+        }"
+      ></div>
     </div>
 
     <Tooltip

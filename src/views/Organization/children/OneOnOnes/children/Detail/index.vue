@@ -35,7 +35,7 @@
             </div>
           </PerfectScrollbar>
         </div>
-        <div class="flex-1 relative border-l bg-gray-50">
+        <div v-if="!isVideoFeedExpanded" class="flex-1 relative border-l bg-gray-50">
           <router-view :oneOnOne="oneOnOne" />
         </div>
       </div>
@@ -76,6 +76,7 @@ const isLoaded = ref(false)
 const route = useRoute()
 
 // computed
+const isVideoFeedExpanded = computed(() => route.name == 'one_on_one.main')
 const oneOnOne = computed(() =>
   oneOnOneStore().entries.find((i: any) => i.one_on_one_id == route.params.one_on_one_id)
 )
