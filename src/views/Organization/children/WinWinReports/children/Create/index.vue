@@ -1,13 +1,8 @@
 <template>
   <div>
-    <Create
-      :menus="menuItems"
-      :module-name="moduleName"
-      :module-list="moduleList"
-      :form="form"
+    <Create :menus="menuItems" :module-name="moduleName" :module-list="moduleList" :form="form"
       :store="winWinReportStore()"
-      @successful="(data) => router.push({ name: 'win_win_report', params: { win_win_report_id: data.win_win_report_id } })"
-    />
+      @successful="(data) => router.push({ name: 'win_win_report', params: { win_win_report_id: data.win_win_report_id } })" />
   </div>
 </template>
 
@@ -37,6 +32,7 @@ menuItems.value = [
       'role',
       'user_id',
       'facilitator_id',
+      'tsd_feedback_id'
     ]
   },
   {
@@ -89,7 +85,7 @@ const form: any = ref(
     facilitator_id: null,
     observers: [],
     tsd_feedback_id: null,
-    
+
     employment_date: null,
     period_start_date: null,
     period_end_date: null,

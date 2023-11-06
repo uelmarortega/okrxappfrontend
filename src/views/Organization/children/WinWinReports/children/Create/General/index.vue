@@ -4,6 +4,13 @@
     <div class="space-y-4">
       <div class="space-y-1">
         <label for="review_type" class="text-[.875rem] text-gray-600 font-normal leading-normal">
+          Select from template
+        </label>
+        <Select v-model="form.tsd_feedback_id" :options="template_options" />
+      </div>
+
+      <div class="space-y-1">
+        <label for="review_type" class="text-[.875rem] text-gray-600 font-normal leading-normal">
           Select type of review
         </label>
         <Select v-model="form.review_type" :options="review_options" />
@@ -13,12 +20,7 @@
         <label for="client" class="text-[.875rem] text-gray-600 font-normal leading-normal">
           Client
         </label>
-        <ClientSearchSelect
-          id="client"
-          @selected-item="handleSelectClient"
-          @clearItem="handleRemoveClient"
-          useSlot
-        >
+        <ClientSearchSelect id="client" @selected-item="handleSelectClient" @clearItem="handleRemoveClient" useSlot>
           <template v-slot:default="item">
             {{ item.name }}
           </template>
@@ -28,20 +30,11 @@
       <h1 class="text-gray-900 text-[.875rem] leading-normal">Report Overview</h1>
       <div class="flex items-center space-x-2">
         <div class="space-y-1 w-full">
-          <label
-            for="employee_name"
-            class="text-[.875rem] text-gray-600 font-normal leading-normal"
-          >
+          <label for="employee_name" class="text-[.875rem] text-gray-600 font-normal leading-normal">
             Employee Name
           </label>
-          <UserSearchSelect
-            id="employee_name"
-            @selected-item="handleSelectEmployee"
-            @clearItem="handleRemoveEmployee"
-            :selected-user-ids="selectedUserIds"
-            label="Team Member"
-            useSlot
-          >
+          <UserSearchSelect id="employee_name" @selected-item="handleSelectEmployee" @clearItem="handleRemoveEmployee"
+            :selected-user-ids="selectedUserIds" label="Team Member" useSlot>
             <template v-slot:default="item">
               <div class="mr-1">
                 <UserAvatar class="rounded-full" :size="32" :user="item" />
@@ -57,14 +50,8 @@
           <label for="reviewer" class="text-[.875rem] text-gray-600 font-normal leading-normal">
             Reviewer/Facilitator
           </label>
-          <UserSearchSelect
-            id="reviewer"
-            @selected-item="handleSelectReviewer"
-            @clearItem="handleRemoveReviewer"
-            :selected-user-ids="selectedUserIds"
-            label="Reviewer/Facilitator"
-            useSlot
-          >
+          <UserSearchSelect id="reviewer" @selected-item="handleSelectReviewer" @clearItem="handleRemoveReviewer"
+            :selected-user-ids="selectedUserIds" label="Reviewer/Facilitator" useSlot>
             <template v-slot:default="item">
               <div class="mr-1">
                 <UserAvatar class="rounded-full" :size="32" :user="item" />
@@ -86,37 +73,21 @@
 
       <div class="flex space-x-2">
         <div class="space-y-1 w-1/2">
-          <label
-            for="employee_start_date"
-            class="text-[.875rem] text-gray-600 font-normal leading-normal"
-          >
+          <label for="employee_start_date" class="text-[.875rem] text-gray-600 font-normal leading-normal">
             Employee Start Date
           </label>
           <DatePicker id="employee_start_date" :form="form" field="employment_date" :expanded="false" />
         </div>
         <div class="space-y-1">
-          <label
-            for="period_covered"
-            class="text-[.875rem] text-gray-600 font-normal leading-normal"
-          >
+          <label for="period_covered" class="text-[.875rem] text-gray-600 font-normal leading-normal">
             Period Covered <span class="text-sm text-gray-500">(for this report)</span>
           </label>
           <div class="flex gap-x-2">
-            <DatePicker
-              id="period_start_date"
-              :form="form"
-              field="period_start_date"
-              format="iii, MMM d, yyyy"
-              :expanded="false"
-            />
+            <DatePicker id="period_start_date" :form="form" field="period_start_date" format="iii, MMM d, yyyy"
+              :expanded="false" />
             <Fa :icon="['fal', 'arrow-right']" class="self-center" />
-            <DatePicker
-              id="period_end_date"
-              :form="form"
-              field="period_end_date"
-              format="iii, MMM d, yyyy"
-              :expanded="false"
-            />
+            <DatePicker id="period_end_date" :form="form" field="period_end_date" format="iii, MMM d, yyyy"
+              :expanded="false" />
           </div>
         </div>
       </div>
@@ -131,28 +102,15 @@
         <label for="observers" class="text-[.875rem] text-gray-600 font-normal leading-normal">
           Observers
         </label>
-        <UserList
-          :user-list="selectedObservers"
-          @remove="handleRemoveObserver"
-          @add-user="multipleUserSelectorModal?.show"
-        />
-        <Tooltip
-          ref="tooltip"
-          placement="right"
-          triggerElId="add_observer"
-          size="sm"
-          class="w-[105px]"
-        >
+        <UserList :user-list="selectedObservers" @remove="handleRemoveObserver"
+          @add-user="multipleUserSelectorModal?.show" />
+        <Tooltip ref="tooltip" placement="right" triggerElId="add_observer" size="sm" class="w-[105px]">
           <span class="capitalize">Add Observer</span>
         </Tooltip>
       </div>
     </div>
-    <MultipleSelectorModal
-      ref="multipleUserSelectorModal"
-      label="Select Observers"
-      :exclude-user-ids="selectedUserIds"
-      @submit="handleSelectedObserver"
-    />
+    <MultipleSelectorModal ref="multipleUserSelectorModal" label="Select Observers" :exclude-user-ids="selectedUserIds"
+      @submit="handleSelectedObserver" />
   </div>
 </template>
 
@@ -169,10 +127,13 @@ import UserList from './components/UserList.vue'
 import MultipleSelectorModal from '@/components/atomic-design/molecules/User/MultipleSelectorModal/index.vue'
 
 //vue
-import { computed, nextTick, ref, watch } from 'vue'
+import { computed, nextTick, ref, watch, onMounted } from 'vue'
 
 //types
 import type { User } from '@/types/User/User'
+
+//store
+import { tsdFeedbackStore } from '@/stores/tsd_feedback/tsd_feedback'
 
 const props = defineProps({
   form: {
@@ -189,6 +150,7 @@ const selectObserver = ref<InstanceType<typeof UserSearchSelect> | null>(null)
 const multipleUserSelectorModal = ref<typeof MultipleSelectorModal | null>(null)
 const selectedObservers = ref<{ user: User }[]>([])
 
+const template_options = ref<{ label: string, value: string }[]>([])
 const review_options = [
   { label: 'Select Review Type', value: null },
   { label: 'No Cadence/Out-of-Period Review', value: 'No Cadence/Out-of-Period Review' },
@@ -198,6 +160,10 @@ const review_options = [
   { label: 'Quarterly Review', value: 'Quarterly Review' },
   { label: 'Annual Performance Review', value: 'Annual Performance Review' }
 ]
+
+onMounted(() => {
+  fetchTemplates()
+})
 
 const customTitle = computed(() => {
   if (
@@ -280,6 +246,24 @@ function handleRemoveObserver(observer: any) {
   selectedObservers.value = selectedObservers.value.filter(
     (i) => i.user.user_id !== observer.user_id
   )
+}
+
+function fetchTemplates() {
+  tsdFeedbackStore()
+    .get({
+      params: {
+        status: 'published',
+        is_template: 1,
+      }
+    }).then((template) => {
+      template_options.value = template.data.map((template: { name: string; tsd_feedback_id: string }) => {
+        return { label: template.name, value: template.tsd_feedback_id }
+      })
+
+      props.form.tsd_feedback_id = template_options.value[0]['value']
+    }).catch(error => {
+      console.log('error fetching tsd tempalates', error)
+    })
 }
 
 watch(customTitle, () => (props.form.name = customTitle))
