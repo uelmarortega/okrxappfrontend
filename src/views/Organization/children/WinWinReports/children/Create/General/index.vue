@@ -6,7 +6,7 @@
         <label for="review_type" class="text-[.875rem] text-gray-600 font-normal leading-normal">
           Select type of review
         </label>
-        <Select :form="form" :options="review_options" />
+        <Select v-model="form.review_type" :options="review_options" />
       </div>
 
       <div class="space-y-1">
@@ -84,7 +84,7 @@
         <FormInput id="role" :form="form" field="role" />
       </div>
 
-      <div class="flex items-center space-x-2">
+      <div class="flex space-x-2">
         <div class="space-y-1 w-1/2">
           <label
             for="employee_start_date"
@@ -92,7 +92,7 @@
           >
             Employee Start Date
           </label>
-          <DatePicker id="employee_start_date" :form="form" field="employee_start_date" :expanded="false" />
+          <DatePicker id="employee_start_date" :form="form" field="employment_date" :expanded="false" />
         </div>
         <div class="space-y-1">
           <label
@@ -101,7 +101,7 @@
           >
             Period Covered <span class="text-sm text-gray-500">(for this report)</span>
           </label>
-          <div class="flex items-center gap-x-2">
+          <div class="flex gap-x-2">
             <DatePicker
               id="period_start_date"
               :form="form"
@@ -109,7 +109,7 @@
               format="iii, MMM d, yyyy"
               :expanded="false"
             />
-            <Fa :icon="['fal', 'arrow-right']" />
+            <Fa :icon="['fal', 'arrow-right']" class="self-center" />
             <DatePicker
               id="period_end_date"
               :form="form"

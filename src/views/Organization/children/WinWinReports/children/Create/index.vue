@@ -59,8 +59,17 @@ menuItems.value = [
     name: 'Components',
     link: 'win_win_reports.create.components',
     fields: [
-      'huddle_setting',
-      'scoreboard_setting'
+      'huddle_setting.huddle_id',
+      'huddle_setting.is_all_huddles_selected',
+      'huddle_setting.scope',
+      'huddle_setting.start_date',
+      'huddle_setting.end_date',
+      'scoreboard_setting.huddle_id',
+      'scoreboard_setting.is_all_huddles_selected',
+      'scoreboard_setting.scope',
+      'scoreboard_setting.start_date',
+      'scoreboard_setting.end_date',
+      'scoreboard_setting.ownership',
     ]
   }
 ]
@@ -81,11 +90,11 @@ const form: any = ref(
     observers: [],
     tsd_feedback_id: null,
     
-    employment_start_date: null,
+    employment_date: null,
     period_start_date: null,
     period_end_date: null,
 
-    is_during_1_on_1: true,
+    is_during_1on1: true,
     one_on_one_id: null,
 
     start_date: null,
@@ -117,7 +126,8 @@ const form: any = ref(
       is_all_huddles_selected: true,
       scope: 'all-time',
       start_date: null,
-      end_date: null
+      end_date: null,
+      ownership: 'individual',
     },
 
     call_to_action_format: 'textarea',

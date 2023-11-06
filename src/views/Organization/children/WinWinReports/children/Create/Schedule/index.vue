@@ -4,13 +4,13 @@
     <div class="space-y-4">
       <div class="flex space-x-4">
         <RadioGroup
-          v-model="form.is_during_1_on_1"
+          v-model="form.is_during_1on1"
           :options="schedulingOptions"
           name="scheduling-options"
         />
       </div>
 
-      <div class="space-y-1" v-if="form.is_during_1_on_1">
+      <div class="space-y-1" v-if="form.is_during_1on1">
         <label for="1_1_session" class="text-[.875rem] text-gray-600 font-normal leading-normal">
           Select your 1:1 Session
         </label>

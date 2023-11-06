@@ -1,5 +1,5 @@
 <template>
-  <div class="flex items-center">
+  <div class="flex flex-wrap items-center">
     <Radio :readonly="readonly" :required="required" :disabled="disabled" class="mr-5" v-for="(option, index) in options" :key="index" :name="name" :idProp="name+'-'+option.value" :value="option.value"
       :checked="modelValue === option.value" @change="$emit('update:modelValue', option.value)">
       <span class="px-1 inline-block" v-if="option.icon">
