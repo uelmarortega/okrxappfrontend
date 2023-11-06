@@ -76,7 +76,12 @@
           <label for="employee_start_date" class="text-[.875rem] text-gray-600 font-normal leading-normal">
             Employee Start Date
           </label>
-          <DatePicker id="employee_start_date" :form="form" field="employment_date" :expanded="false" />
+          <DatePicker
+            id="employee_start_date"
+            :form="form"
+            field="employee_start_date"
+            :expanded="false"
+          />
         </div>
         <div class="space-y-1">
           <label for="period_covered" class="text-[.875rem] text-gray-600 font-normal leading-normal">
@@ -174,6 +179,8 @@ const customTitle = computed(() => {
   ) {
     return `WIN:WIN ${props.form.period_start_date} to ${props.form.period_end_date} ${clientName.value} for ${employeeFullName.value} - ${props.form.role}`
   }
+
+  return ''
 })
 
 function handleSelectClient(client: any) {

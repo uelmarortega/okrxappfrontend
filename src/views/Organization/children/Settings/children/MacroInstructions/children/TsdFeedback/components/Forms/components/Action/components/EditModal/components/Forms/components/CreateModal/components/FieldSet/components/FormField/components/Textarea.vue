@@ -12,9 +12,9 @@
 </template>
 <script setup lang="ts">
 // common components
-import Textarea from '@/components/atomic-design/atoms/Textarea.vue';
+import Textarea from '@/components/atomic-design/atoms/Textarea.vue'
 
-const props = defineProps({
+defineProps({
   field: {
     type: Object,
     required: true

@@ -10,10 +10,17 @@
     </div>
 
     <div class="p-2">
-      <RouterLink v-slot="{ href, isActive, navigate }" :to="{ name: 'dashboard' }"
-        class="flex mt-1 w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
-        <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"
-          class="sidebar-link flex items-center rounded mb-[5px]">
+      <RouterLink
+        v-slot="{ href, isActive, navigate }"
+        :to="{ name: 'dashboard' }"
+        class="flex mt-1 w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out"
+      >
+        <a
+          :href="href"
+          @click="navigate"
+          :class="{ 'router-link-active': isActive }"
+          class="sidebar-link flex items-center rounded mb-[5px]"
+        >
           <div class="p-[10px] w-43 image rounded">
             <DashboardIcon :class="isActive ? (isMinimized ? 'white' : 'primary') : 'gray-dark'" />
           </div>
@@ -21,10 +28,17 @@
         </a>
       </RouterLink>
 
-      <RouterLink v-slot="{ href, isActive, navigate }" :to="{ name: 'calendar' }"
-        class="flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
-        <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"
-          class="sidebar-link flex items-center rounded mb-[5px]">
+      <RouterLink
+        v-slot="{ href, isActive, navigate }"
+        :to="{ name: 'calendar' }"
+        class="flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out"
+      >
+        <a
+          :href="href"
+          @click="navigate"
+          :class="{ 'router-link-active': isActive }"
+          class="sidebar-link flex items-center rounded mb-[5px]"
+        >
           <div class="p-[10px] w-43 image rounded">
             <CalendarIcon :class="isActive ? (isMinimized ? 'white' : 'primary') : 'gray-dark'" />
           </div>
@@ -32,62 +46,108 @@
         </a>
       </RouterLink>
 
-      <RouterLink v-permission="'Huddles.view-all|Huddles.view-own'" v-slot="{ href, isActive, navigate }"
+      <RouterLink
+        v-permission="'Huddles.view-all|Huddles.view-own'"
+        v-slot="{ href, isActive, navigate }"
         :to="{ name: 'huddles' }"
-        class="flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
-        <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"
-          class="sidebar-link flex items-center rounded mb-[5px]">
+        class="flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out"
+      >
+        <a
+          :href="href"
+          @click="navigate"
+          :class="{ 'router-link-active': isActive }"
+          class="sidebar-link flex items-center rounded mb-[5px]"
+        >
           <div class="p-[10px] w-43 image rounded">
-            <HuddleIcon :class="isActive ? (isMinimized ? 'white' : 'primary') : 'gray-dark'" :isMinimized="isMinimized"
-              :isActive="isActive" />
+            <HuddleIcon
+              :class="isActive ? (isMinimized ? 'white' : 'primary') : 'gray-dark'"
+              :isMinimized="isMinimized"
+              :isActive="isActive"
+            />
           </div>
           <div class="p-[10px] pl-[15px] link-label">Huddles</div>
         </a>
       </RouterLink>
 
-      <RouterLink v-permission="'1:1 Meetings.view-all|1:1 Meetings.view-own'" v-slot="{ href, isActive, navigate }"
+      <RouterLink
+        v-permission="'1:1 Meetings.view-all|1:1 Meetings.view-own'"
+        v-slot="{ href, isActive, navigate }"
         :to="{ name: 'one-on-ones' }"
-        class="flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
-        <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"
-          class="sidebar-link flex items-center rounded mb-[5px]">
+        class="flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out"
+      >
+        <a
+          :href="href"
+          @click="navigate"
+          :class="{ 'router-link-active': isActive }"
+          class="sidebar-link flex items-center rounded mb-[5px]"
+        >
           <div class="p-[10px] w-43 image rounded">
-            <OneOnOneIcon :class="isActive ? (isMinimized ? 'white' : 'primary') : 'gray-dark'" :isMinimized="isMinimized"
-              :isActive="isActive" />
+            <OneOnOneIcon
+              :class="isActive ? (isMinimized ? 'white' : 'primary') : 'gray-dark'"
+              :isMinimized="isMinimized"
+              :isActive="isActive"
+            />
           </div>
           <div class="p-[10px] pl-[15px] link-label">1:1 Meetings</div>
         </a>
       </RouterLink>
 
-      <RouterLink v-permission="'WIN:WIN Reports.view-all|WIN:WIN Reports.view-own'" v-slot="{ href, isActive, navigate }"
+      <RouterLink
+        v-permission="'WIN:WIN Reports.view-all|WIN:WIN Reports.view-own'"
+        v-slot="{ href, isActive, navigate }"
         :to="{ name: 'win_win_reports' }"
-        class="flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
-        <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"
-          class="sidebar-link flex items-center rounded mb-[5px]">
+        class="flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out"
+      >
+        <a
+          :href="href"
+          @click="navigate"
+          :class="{ 'router-link-active': isActive }"
+          class="sidebar-link flex items-center rounded mb-[5px]"
+        >
           <div class="p-[10px] w-43 image rounded">
-            <WinWinIcon :class="isActive ? (isMinimized ? 'white' : 'primary') : 'gray-dark'" :isMinimized="isMinimized"
-              :isActive="isActive" />
+            <WinWinIcon
+              :class="isActive ? (isMinimized ? 'white' : 'primary') : 'gray-dark'"
+              :isMinimized="isMinimized"
+              :isActive="isActive"
+            />
           </div>
           <div class="p-[10px] pl-[15px] link-label">WIN:WIN Agreements</div>
         </a>
       </RouterLink>
 
-      <RouterLink v-permission="'Retrospectives.view-all|Retrospectives.view-own'" v-slot="{ href, isActive, navigate }"
+      <RouterLink
+        v-permission="'Retrospectives.view-all|Retrospectives.view-own'"
+        v-slot="{ href, isActive, navigate }"
         :to="{ name: 'retrospectives' }"
-        class="flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
-        <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"
-          class="sidebar-link flex items-center rounded mb-[5px]">
+        class="flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out"
+      >
+        <a
+          :href="href"
+          @click="navigate"
+          :class="{ 'router-link-active': isActive }"
+          class="sidebar-link flex items-center rounded mb-[5px]"
+        >
           <div class="p-[10px] w-43 image rounded">
-            <RetrospectiveIcon :class="isActive ? (isMinimized ? 'white' : 'primary') : 'gray-dark'" />
+            <RetrospectiveIcon
+              :class="isActive ? (isMinimized ? 'white' : 'primary') : 'gray-dark'"
+            />
           </div>
           <div class="p-[10px] pl-[15px] link-label">Retrospectives</div>
         </a>
       </RouterLink>
 
-      <RouterLink v-permission="'Goal Canvas.view-all|Goal Canvas.manage'" v-slot="{ href, isActive, navigate }"
+      <RouterLink
+        v-permission="'Goal Canvas.view-all|Goal Canvas.manage'"
+        v-slot="{ href, isActive, navigate }"
         :to="{ name: 'goal-canvas' }"
-        class="flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
-        <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"
-          class="sidebar-link flex items-center rounded mb-[5px]">
+        class="flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out"
+      >
+        <a
+          :href="href"
+          @click="navigate"
+          :class="{ 'router-link-active': isActive }"
+          class="sidebar-link flex items-center rounded mb-[5px]"
+        >
           <div class="p-[10px] w-43 image rounded">
             <GoalCanvasIcon :class="isActive ? (isMinimized ? 'white' : 'primary') : 'gray-dark'" />
           </div>
@@ -95,22 +155,38 @@
         </a>
       </RouterLink>
 
-      <RouterLink v-permission="'Team Members.view-all'" v-slot="{ href, isActive, navigate }"
+      <RouterLink
+        v-permission="'Team Members.view-all'"
+        v-slot="{ href, isActive, navigate }"
         :to="{ name: 'members.list' }"
-        class="flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
-        <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"
-          class="sidebar-link flex items-center rounded mb-[5px]">
+        class="flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out"
+      >
+        <a
+          :href="href"
+          @click="navigate"
+          :class="{ 'router-link-active': isActive }"
+          class="sidebar-link flex items-center rounded mb-[5px]"
+        >
           <div class="p-[10px] w-43 image rounded">
-            <TeamMembersIcon :class="isActive ? (isMinimized ? 'white' : 'primary') : 'gray-dark'" />
+            <TeamMembersIcon
+              :class="isActive ? (isMinimized ? 'white' : 'primary') : 'gray-dark'"
+            />
           </div>
           <div class="p-[10px] pl-[15px] link-label">Team Members</div>
         </a>
       </RouterLink>
 
-      <RouterLink v-slot="{ href, isActive, navigate }" :to="{ name: 'report_outs' }"
-        class="flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
-        <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"
-          class="sidebar-link flex items-center rounded mb-[5px]">
+      <RouterLink
+        v-slot="{ href, isActive, navigate }"
+        :to="{ name: 'report_outs' }"
+        class="flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out"
+      >
+        <a
+          :href="href"
+          @click="navigate"
+          :class="{ 'router-link-active': isActive }"
+          class="sidebar-link flex items-center rounded mb-[5px]"
+        >
           <div class="p-[10px] w-43 image rounded">
             <ReportOutIcon :class="isActive ? (isMinimized ? 'white' : 'primary') : 'gray-dark'" />
           </div>
@@ -118,10 +194,17 @@
         </a>
       </RouterLink>
 
-      <RouterLink v-slot="{ href, isActive, navigate }" :to="{ name: 'reporting' }"
-        class="flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
-        <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"
-          class="sidebar-link flex items-center rounded mb-[5px]">
+      <RouterLink
+        v-slot="{ href, isActive, navigate }"
+        :to="{ name: 'reporting' }"
+        class="flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out"
+      >
+        <a
+          :href="href"
+          @click="navigate"
+          :class="{ 'router-link-active': isActive }"
+          class="sidebar-link flex items-center rounded mb-[5px]"
+        >
           <div class="p-[10px] w-43 image rounded">
             <ReportsIcon :class="isActive ? (isMinimized ? 'white' : 'primary') : 'gray-dark'" />
           </div>
@@ -130,10 +213,17 @@
       </RouterLink>
 
       <!-- should have admin permission here for settings -->
-      <RouterLink v-slot="{ href, isActive, navigate }" :to="{ name: 'settings' }"
-        class="flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
-        <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"
-          class="sidebar-link flex items-center rounded mb-[5px]">
+      <RouterLink
+        v-slot="{ href, isActive, navigate }"
+        :to="{ name: 'settings' }"
+        class="flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out"
+      >
+        <a
+          :href="href"
+          @click="navigate"
+          :class="{ 'router-link-active': isActive }"
+          class="sidebar-link flex items-center rounded mb-[5px]"
+        >
           <div class="p-[10px] w-43 image rounded">
             <SettingsIcon :class="isActive ? (isMinimized ? 'white' : 'primary') : 'gray-dark'" />
           </div>
@@ -145,8 +235,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { onBeforeMount, computed } from 'vue'
-import { useRoute } from 'vue-router'
+import { computed } from 'vue'
 
 // common components
 import DashboardIcon from '@/components/atomic-design/molecules/icons/sidebar/dashboard.vue'
@@ -170,10 +259,6 @@ defineProps({
 })
 
 const currentOrganization = computed(() => authStore().currentOrganization)
-
-onBeforeMount(() => {
-  const route = useRoute()
-})
 </script>
 
 <style lang="scss">

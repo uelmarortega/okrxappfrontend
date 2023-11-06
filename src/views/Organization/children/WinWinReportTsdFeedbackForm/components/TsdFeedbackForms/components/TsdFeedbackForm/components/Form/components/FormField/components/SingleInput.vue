@@ -5,7 +5,13 @@
       <span v-if="field.is_required" class="text-danger">*</span>
     </label>
 
-    <Input :readonly="readonly" @change="handleChange" :required="field.is_required" v-model="model" :placeholder="field.placeholder" />
+    <Input
+      :readonly="readonly"
+      @change="handleChange"
+      :required="field.is_required"
+      v-model="model"
+      :placeholder="field.placeholder"
+    />
     <div v-if="field.description" class="text-gray-500 text-sm">
       {{ field.description }}
     </div>
@@ -13,8 +19,8 @@
 </template>
 <script setup lang="ts">
 // common components
-import Input from '@/components/atomic-design/atoms/Input.vue';
-import { ref, type PropType, watch } from 'vue';
+import Input from '@/components/atomic-design/atoms/Input.vue'
+import { ref, type PropType, watch } from 'vue'
 
 const props = defineProps({
   field: {
@@ -55,10 +61,16 @@ function handleChange() {
   }
 }
 
-watch(() => props.form, () => {
-  const form_response = props.form.form_responses.find((i: any) => i.form_field_id === props.field.form_field_id)
-  if (form_response && model.value !== form_response.value) {
-    model.value = form_response.value
-  }
-}, { immediate: true })
+watch(
+  () => props.form,
+  () => {
+    const form_response = props.form.form_responses.find(
+      (i: any) => i.form_field_id === props.field.form_field_id
+    )
+    if (form_response && model.value !== form_response.value) {
+      model.value = form_response.value
+    }
+  },
+  { immediate: true }
+)
 </script>

@@ -20,8 +20,8 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { sessionStore } from '@/stores/session/session';
-import { ref } from 'vue';
+import { sessionStore } from '@/stores/session/session'
+import { ref } from 'vue'
 import { Dropdown, ListGroup, ListGroupItem } from 'flowbite-vue'
 
 const props = defineProps({
@@ -38,11 +38,13 @@ const props = defineProps({
 const emits = defineEmits(['started'])
 
 // state
-const forms = ref<Form>(new Form({
-  sessionable_id: null,
-  sessionable_type: null,
-  status: 'in-progress',
-}))
+const forms = ref<Form>(
+  new Form({
+    sessionable_id: null,
+    sessionable_type: null,
+    status: 'in-progress'
+  })
+)
 
 // functions
 function submit() {
@@ -52,7 +54,7 @@ function submit() {
 
   Swal.fire({
     title: 'Are you sure?',
-    text: "Reconduct Huddle Session",
+    text: 'Reconduct Huddle Session',
     icon: 'warning',
     showCancelButton: true,
     confirmButtonColor: '#3085d6',
@@ -62,12 +64,11 @@ function submit() {
     allowOutsideClick: () => !Swal.isLoading(),
     preConfirm: () => {
       return sessionStore().post(forms.value)
-    },
+    }
   }).then((result) => {
     if (result.isConfirmed) {
       emits('started')
     }
   })
-
 }
 </script>

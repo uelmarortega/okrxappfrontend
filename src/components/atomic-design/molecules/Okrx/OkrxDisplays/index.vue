@@ -91,7 +91,7 @@ const okrxDisplays = computed(() => {
 
   okrx_displays = okrx_displays.map((okrx_display: OkrxDisplay) => {
     const children = okrx_displays
-      .map((_okrx_display: OkrxDisplay, index) => {
+      .map((_okrx_display: OkrxDisplay) => {
         const okrx: Okrx = okrxStore().entries.find(
           (okrx: Okrx) => okrx.okrx_id === _okrx_display.okrx_id
         )

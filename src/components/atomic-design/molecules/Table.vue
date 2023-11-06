@@ -12,13 +12,17 @@
       {{ noResultMessage }}
     </div>
     <div class="flex items-center justify-between px-5 py-2 border-x border-b bg-white">
-      <p class="text-sm text-gray-600"><span class="text-primary">{{ meta?.total ?? 0 }}</span> found</p>
+      <p class="text-sm text-gray-600">
+        <span class="text-primary">{{ meta?.total ?? 0 }}</span> found
+      </p>
       <Pagination v-if="meta" v-model="currentPage" :meta="meta" :showCount="perPage" />
       <!-- <Pagination v-model="currentPage" :total-pages="meta?.last_page" show-icons></Pagination> -->
       <div>
         <span class="text-sm text-gray-700 mr-3">Show</span>
-        <select v-model="perPage"
-          class="border-gray-300 bg-white rounded py-0 text-base mt-1 h-[32px] focus:ring-0 focus:outline-none">
+        <select
+          v-model="perPage"
+          class="border-gray-300 bg-white rounded py-0 text-base mt-1 h-[32px] focus:ring-0 focus:outline-none"
+        >
           <option :value="5">5</option>
           <option :value="10">10</option>
           <option :value="15">15</option>
@@ -49,7 +53,7 @@
   </div>
 </template>
 <script setup>
-import axios from "axios"
+import axios from 'axios'
 import { computed, onMounted, ref, watch } from 'vue'
 import Table from '@/components/atomic-design/atoms/Table.vue'
 import Pagination from '@/components/atomic-design/atoms/Pagination.vue'
@@ -58,21 +62,21 @@ import Pagination from '@/components/atomic-design/atoms/Pagination.vue'
 const props = defineProps({
   query: {
     type: Object,
-    default: {},
+    default: () => ({})
   },
   ajaxUrl: {
     type: String,
-    required: true,
+    required: true
   },
   identifierField: {
     type: String,
-    default: "id",
+    default: 'id'
   },
   noResultMessage: {
     type: String,
-    default: "No results found",
-  },
-});
+    default: 'No results found'
+  }
+})
 
 const result = ref(null)
 const loadedOnce = ref(false)
@@ -85,8 +89,8 @@ const currentPage = ref(1)
 const initialLoaded = ref(false)
 
 const items = computed(() => {
-  return result.value?.data || [];
-});
+  return result.value?.data || []
+})
 
 const meta = computed(() => {
   return result.value?.meta
@@ -99,25 +103,25 @@ const meta = computed(() => {
  */
 const fetch = async (page = 1) => {
   if (abortController.value) {
-    abortController.value.abort();
+    abortController.value.abort()
   }
 
-  abortController.value = new AbortController();
+  abortController.value = new AbortController()
 
-  isLoading.value = true;
+  isLoading.value = true
   await axios
     .get(import.meta.env.VITE_BACKEND_URL + `/api/${props.ajaxUrl}`, {
       params: {
         ...props.query,
         page: page,
-        per_page: perPage.value,
+        per_page: perPage.value
       },
-      signal: abortController.value.signal,
+      signal: abortController.value.signal
     })
     .then(({ data }) => {
-      isLoading.value = false;
-      result.value = data;
-      loadedOnce.value = true;
+      isLoading.value = false
+      result.value = data
+      loadedOnce.value = true
       emit('loaded', data)
 
       scrollTop()
@@ -130,20 +134,24 @@ const fetch = async (page = 1) => {
 }
 
 function scrollTop() {
-  table.value.$el.closest(".ps").scrollTop = 0;
+  table.value.$el.closest('.ps').scrollTop = 0
 }
 
 onMounted(() => {
-  fetch();
-});
+  fetch()
+})
 
-watch([currentPage, perPage, () => props.query], () => {
-  fetch(currentPage.value);
-}, {deep: true});
+watch(
+  [currentPage, perPage, () => props.query],
+  () => {
+    fetch(currentPage.value)
+  },
+  { deep: true }
+)
 
 defineExpose({
-  fetch,
-});
+  fetch
+})
 </script>
 <style lang="scss" scoped>
 .loading-indicator {
@@ -153,7 +161,7 @@ defineExpose({
   height: 100%;
   top: 0px;
   left: 0px;
-  background-color: hsla(0, 0%, 100%, .3);
+  background-color: hsla(0, 0%, 100%, 0.3);
 
   .spinner {
     position: absolute;

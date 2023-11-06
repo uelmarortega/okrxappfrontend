@@ -2,7 +2,7 @@
   <div class="">
     <h6 class="font-normal text-gray-900">Members</h6>
     <h6 class="font-normal text-gray-600 mb-2">Main Participants of the huddle</h6>
-    <HasError :form="form" field="members"/>
+    <HasError :form="form" field="members" />
     <ParticipantList
       :participants="members"
       @remove-participant="removeMember"
@@ -69,7 +69,7 @@ function addMember(member) {
     return
   }
 
-  if(props.form.errors.has('members')) {
+  if (props.form.errors.has('members')) {
     props.form.errors.clear('members')
   }
 

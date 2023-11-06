@@ -21,6 +21,6 @@ export default function useOkrxMeasurementType() {
 
   return {
     getMeasurementTypeAlias,
-    getValueWithMeasurementTypeStr,
+    getValueWithMeasurementTypeStr
   }
 }

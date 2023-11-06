@@ -23,7 +23,7 @@ const input = ref(null)
 
 // computed
 const inputClass = computed(() => {
-  switch(props.size) {
+  switch (props.size) {
     case 'sm':
       return 'px-2 py-1 text-sm'
     case 'lg':

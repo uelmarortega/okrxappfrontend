@@ -14,7 +14,7 @@
 </template>
 
 <script setup>
-const pros = defineProps({
+defineProps({
   items: {
     type: Object,
     required: true

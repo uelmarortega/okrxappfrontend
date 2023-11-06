@@ -30,7 +30,10 @@
       <div v-if="(isActive || hovered) && !isMinimized">
         <ul class="sub-links">
           <li>
-            <RouterLink v-slot="{ href, isActive, navigate }" :to="{ name: 'win_win_reports.list' }">
+            <RouterLink
+              v-slot="{ href, isActive, navigate }"
+              :to="{ name: 'win_win_reports.list' }"
+            >
               <a
                 :href="href"
                 @click="navigate"
@@ -49,7 +52,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref } from 'vue'
+import { ref } from 'vue'
 
 // common components
 import WinWinIcon from '@/components/atomic-design/molecules/icons/sidebar/win-win.vue'

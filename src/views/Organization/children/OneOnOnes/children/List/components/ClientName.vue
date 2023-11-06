@@ -9,7 +9,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 
 // stores
 import { authStore } from '@/stores/auth'
@@ -34,7 +34,7 @@ const client = computed(() => {
   }
 })
 
-const computedOneOnONe = computed(
+const computedOneOnONe = computed<any>(
   () =>
     oneOnOneStore().entries.find((i: any) => i.one_on_one_id == props.oneOnOne.one_on_one_id) ||
     props.oneOnOne

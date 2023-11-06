@@ -53,7 +53,7 @@
 // npm dependencies
 import { startOfDay, endOfDay, format, addHours, addDays } from 'date-fns'
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
-import { onUnmounted, ref, watch, computed } from 'vue'
+import { ref, computed } from 'vue'
 
 // store
 import { dateStore } from '@/stores/schedule/date'
@@ -62,7 +62,7 @@ import { dateStore } from '@/stores/schedule/date'
 import Row from './components/Row/index.vue'
 import DateNavigation from '../DateNavigation.vue'
 
-const props = defineProps({
+defineProps({
   view: {
     type: String,
     required: true
@@ -75,11 +75,8 @@ const weekDays = computed(() => {
   var days = []
   var i = 0
 
-  while (
-    addDays(dateStore().startOfWeek, i, { weekStartsOn: 0 }).getTime() <=
-    dateStore().endOfWeek.getTime()
-  ) {
-    var date = addDays(dateStore().startOfWeek, i, { weekStartsOn: 0 })
+  while (addDays(dateStore().startOfWeek, i).getTime() <= dateStore().endOfWeek.getTime()) {
+    var date = addDays(dateStore().startOfWeek, i)
     days.push({
       date: date,
       name: format(date, 'iiii'),
@@ -141,4 +138,3 @@ const today = computed(() => {
   }
 }
 </style>
-@/stores/schedule/dateStore

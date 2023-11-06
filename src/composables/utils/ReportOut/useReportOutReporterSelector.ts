@@ -1,6 +1,6 @@
-import { computed, ref } from "vue"
+import { ref } from 'vue'
 
-export default function useReportOutReporterSelector(crud: any) {
+export default function useReportOutReporterSelector() {
   const currentReporterId = ref()
 
   function setCurrentReporter(report_out_reporter_id: number) {
@@ -8,6 +8,6 @@ export default function useReportOutReporterSelector(crud: any) {
   }
   return {
     currentReporterId,
-    setCurrentReporter,
+    setCurrentReporter
   }
 }

@@ -10,36 +10,45 @@
         </tr>
       </thead>
       <tbody>
-        <waypoint-item :okrx="okrx" :waypoint="waypoint"
-          v-for="(waypoint, index) in okrxWaypoints" :key="waypoint.okrx_waypoint_id" :index="index" />
+        <waypoint-item
+          :okrx="okrx"
+          :waypoint="waypoint"
+          v-for="(waypoint, index) in okrxWaypoints"
+          :key="waypoint.okrx_waypoint_id"
+          :index="index"
+        />
       </tbody>
     </div>
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, type PropType } from 'vue';
-import { parseISO } from 'date-fns';
+import { computed, type PropType } from 'vue'
+import { parseISO } from 'date-fns'
 
 // types
-import type { Okrx } from '@/types/Okrx/Okrx';
-import type { OkrxWaypoint } from '@/types/Okrx/OkrxWaypoint';
+import type { Okrx } from '@/types/Okrx/Okrx'
+import type { OkrxWaypoint } from '@/types/Okrx/OkrxWaypoint'
 
 // stores
-import { okrxWaypointStore } from '@/stores/okrx/okrx_waypoint';
+import { okrxWaypointStore } from '@/stores/okrx/okrx_waypoint'
 
 // relative components
-import WaypointItem from './components/WaypointItem.vue';
+import WaypointItem from './components/WaypointItem.vue'
 
 const props = defineProps({
   okrx: {
     type: Object as PropType<Okrx>,
     required: true
-  },
+  }
 })
 
 // computed
-const okrxWaypoints = computed<OkrxWaypoint[]>(() => okrxWaypointStore().entries.filter((i: OkrxWaypoint) => i.okrx_id == props.okrx.okrx_id).sort((a, b) => parseISO(a.date).getTime() - parseISO(b.date).getTime()))
+const okrxWaypoints = computed<OkrxWaypoint[]>(() =>
+  okrxWaypointStore()
+    .entries.filter((i: OkrxWaypoint) => i.okrx_id == props.okrx.okrx_id)
+    .sort((a, b) => parseISO(a.date).getTime() - parseISO(b.date).getTime())
+)
 </script>
 <style lang="scss" scoped>
 .waypoints-table {

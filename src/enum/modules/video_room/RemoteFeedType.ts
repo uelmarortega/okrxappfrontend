@@ -1,7 +1,7 @@
 enum RemoteFeedType {
   Audio = 'audio',
   Webcam = 'webcam',
-  ScreenShare = 'screen_share',
+  ScreenShare = 'screen_share'
 }
 
-export default RemoteFeedType;
+export default RemoteFeedType

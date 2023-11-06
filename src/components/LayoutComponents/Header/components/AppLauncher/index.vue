@@ -16,10 +16,12 @@
             <OrganizationItem :organization="currentOrganization" :user="authStore().user" />
           </div>
           <div class="border-t">
-            <div v-if="otherOrganizations.length > 0">
+            <div v-if="otherOrganizations.length > 0 && authStore().user">
               <div class="font-medium px-3 pt-3">Switch To</div>
               <button
-                @click="selectOrganization(authStore().user, organization)"
+                @click="
+                  selectOrganization({ user_id: authStore().user?.user_id || 0 }, organization)
+                "
                 class="block w-full hover:bg-gray-100 px-3 py-2"
                 v-for="organization in otherOrganizations"
                 :key="organization.organization_id"
@@ -42,6 +44,7 @@
             </div>
           </div>
           <div class="border-t">
+            <!-- @vue-ignore -->
             <RouterLink
               :to="{ name: 'login', query: { force: true } }"
               target="_blank"
@@ -80,7 +83,7 @@ const otherOrganizations = computed(() =>
 
 const otherAuthenticatedAccounts = computed(() => {
   return authStore().authenticatedAccounts.filter((account) => {
-    return account.user_id !== authStore().user.user_id
+    return account.user_id !== authStore().user?.user_id
   })
 })
 

@@ -13,7 +13,7 @@ export const formFieldStore = defineStore('form_field', () => {
   const crud = useCrud({
     resource: {
       identifier: 'form_field_id',
-      path: 'form_fields',
+      path: 'form_fields'
     },
     allowComplexProps: ['meta_data'],
     seedRelatedModels: (form_field) => {
@@ -29,7 +29,6 @@ export const formFieldStore = defineStore('form_field', () => {
   return {
     ...crud,
     entries: crud.entries.value as FormField[],
-    ...useFormFieldSelector(crud),
+    ...useFormFieldSelector()
   }
 })
-

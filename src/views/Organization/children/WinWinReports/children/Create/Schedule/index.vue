@@ -31,7 +31,12 @@
           <label for="review_date" class="text-[.875rem] text-gray-600 font-normal leading-normal">
             Review Date
           </label>
-          <DatePicker id="start_date" :form="form" field="start_date" :disabled-dates="disabledDates" />
+          <DatePicker
+            id="start_date"
+            :form="form"
+            field="start_date"
+            :disabled-dates="disabledDates"
+          />
         </div>
         <div class="space-y-1">
           <label for="time_slot" class="text-[.875rem] text-gray-600 font-normal leading-normal">
@@ -94,6 +99,7 @@ const disabledDates = computed(() => {
         Number(selectedOneOnOne.value?.schedule?.frequency_days[0].day_of_week.split('-')[1])
     )
   }
+  return undefined
 })
 
 function handleOneOneOneSelected(one_on_one: OneOnOne) {
@@ -101,7 +107,7 @@ function handleOneOneOneSelected(one_on_one: OneOnOne) {
   selectedOneOnOne.value = one_on_one
 }
 
-function handleOneOneOneRemoved(one_on_one: OneOnOne) {
+function handleOneOneOneRemoved() {
   props.form.one_on_one_id = null
   selectedOneOnOne.value = null
 }

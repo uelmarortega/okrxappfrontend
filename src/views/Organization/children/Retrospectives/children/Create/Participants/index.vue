@@ -48,13 +48,12 @@
           </template>
         </HuddleSearchSelect>
       </div>
-      <div class="space-y-2">
+      <div class="space-y-2" v-if="members.length">
         <label for="retro_name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
           Individuals
         </label>
         <div
           class="flex items-center justify-between border border-gray-300 px-4 py-3 rounded-md"
-          v-if="members.length"
           v-for="member in members"
           :key="member.user_id"
         >

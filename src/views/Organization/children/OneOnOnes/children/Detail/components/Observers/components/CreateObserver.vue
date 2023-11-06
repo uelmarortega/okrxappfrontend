@@ -4,22 +4,26 @@
     <button v-else @click="addObservers" class="px-3 text-primary" v-tippy="'Add Observer'">
       <Fa :icon="['fal', 'plus']" />
     </button>
-    <MultipleUserSelectorModal :exclude-user-ids="oneOnOneUsers.map(i => i.user_id)" @submit="handleSubmit" ref="multipleUserSelectorModal" />
+    <MultipleUserSelectorModal
+      :exclude-user-ids="oneOnOneUsers.map((i) => i.user_id)"
+      @submit="handleSubmit"
+      ref="multipleUserSelectorModal"
+    />
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref, type PropType } from 'vue';
-import { Spinner } from 'flowbite-vue';
+import { ref, type PropType } from 'vue'
+import { Spinner } from 'flowbite-vue'
 
 // types
-import type { OneOnOne } from '@/types/OneOnOne/OneOnOne';
-import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser';
+import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
+import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
 
 // common components
 import MultipleUserSelectorModal from '@/components/atomic-design/molecules/User/MultipleSelectorModal/index.vue'
-import type { User } from '@/types/User/User';
-import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user';
+import type { User } from '@/types/User/User'
+import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
 
 const props = defineProps({
   oneOnOne: {
@@ -34,10 +38,12 @@ const props = defineProps({
 
 // state
 const multipleUserSelectorModal = ref<typeof MultipleUserSelectorModal>()
-const form = ref<Form>(new Form({
-  items: [],
-  one_on_one_id: null
-}))
+const form = ref<Form>(
+  new Form({
+    items: [],
+    one_on_one_id: null
+  })
+)
 
 // functions
 function addObservers() {
@@ -46,7 +52,7 @@ function addObservers() {
   }
 }
 function handleSubmit(users: User[]) {
-  form.value.items = users.map((user) => ({ user_id : user.user_id, role: 'observer' }))
+  form.value.items = users.map((user) => ({ user_id: user.user_id, role: 'observer' }))
   form.value.one_on_one_id = props.oneOnOne.one_on_one_id
 
   // store selected users and store insert them as observers

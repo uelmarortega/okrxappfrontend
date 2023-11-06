@@ -1,12 +1,8 @@
 <template>
   <div class="flex mt-6 p-4 bg-gray-200 rounded border border-gray-300 items-center">
     <div class="grow">
-      <div class="text-lg">
-        Scoreboard Retirement
-      </div>
-      <div>
-        Your scoreboard will be transferred to the list of retired scoreboards.
-      </div>
+      <div class="text-lg">Scoreboard Retirement</div>
+      <div>Your scoreboard will be transferred to the list of retired scoreboards.</div>
     </div>
     <div>
       <Button outlined @click="retire" size="sm" variant="danger">Retire Scoreboard</Button>
@@ -19,17 +15,17 @@
 import { type PropType, ref } from 'vue'
 
 // types
-import type { Okrx } from '@/types/Okrx/Okrx';
+import type { Okrx } from '@/types/Okrx/Okrx'
 
 // common components
-import RetireOkrxModal from '@/components/atomic-design/molecules/Okrx/RetireOkrxModal.vue';
-import Button from '@/components/atomic-design/atoms/Button.vue';
+import RetireOkrxModal from '@/components/atomic-design/molecules/Okrx/RetireOkrxModal.vue'
+import Button from '@/components/atomic-design/atoms/Button.vue'
 
-const props = defineProps({
+defineProps({
   okrx: {
     type: Object as PropType<Okrx>,
     required: true
-  },
+  }
 })
 
 // state

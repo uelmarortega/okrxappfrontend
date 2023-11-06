@@ -1,25 +1,40 @@
 <template>
   <div class="flex items-center">
-    <div @click="navigateLeft" class="cursor-pointer text-xs text-gray-400 hover:text-gray-800 mr-1" v-if="isLeftNavigationVisible">
-      <Fa :icon="['fal', 'chevron-circle-left']"/>
+    <div
+      @click="navigateLeft"
+      class="cursor-pointer text-xs text-gray-400 hover:text-gray-800 mr-1"
+      v-if="isLeftNavigationVisible"
+    >
+      <Fa :icon="['fal', 'chevron-circle-left']" />
     </div>
     <div class="grid grid-flow-col auto-cols-auto gap-1 grow">
-      <Trend @click="$emit('selected', trend)" v-for="trend in trends" :key="trend.okrx_waypoint_id" :okrx="okrx" :okrx-waypoint="trend" :selectedWaypoint="selectedWaypoint" />
+      <Trend
+        @click="$emit('selected', trend)"
+        v-for="trend in trends"
+        :key="trend.okrx_waypoint_id"
+        :okrx="okrx"
+        :okrx-waypoint="trend"
+        :selectedWaypoint="selectedWaypoint"
+      />
     </div>
-    <div @click="navigateRight" class="cursor-pointer text-xs text-gray-400 hover:text-gray-800 ml-1" v-if="isRightNavigationVisible">
-      <Fa :icon="['fal', 'chevron-circle-right']"/>
+    <div
+      @click="navigateRight"
+      class="cursor-pointer text-xs text-gray-400 hover:text-gray-800 ml-1"
+      v-if="isRightNavigationVisible"
+    >
+      <Fa :icon="['fal', 'chevron-circle-right']" />
     </div>
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, type PropType, ref, onMounted } from 'vue';
-import { isWithinInterval, parseISO } from 'date-fns';
+import { computed, type PropType, ref, onMounted } from 'vue'
+import { isWithinInterval, parseISO } from 'date-fns'
 
 // types
-import type { Okrx } from '@/types/Okrx/Okrx';
-import type { OkrxWaypoint } from '@/types/Okrx/OkrxWaypoint';
-import type { OkrxEntry } from '@/types/Okrx/OkrxEntry';
+import type { Okrx } from '@/types/Okrx/Okrx'
+import type { OkrxWaypoint } from '@/types/Okrx/OkrxWaypoint'
+import type { OkrxEntry } from '@/types/Okrx/OkrxEntry'
 
 // relative components
 import Trend from './components/Trend.vue'
@@ -40,7 +55,7 @@ const props = defineProps({
   okrxEntries: {
     type: Array as PropType<OkrxEntry[]>,
     required: true
-  },
+  }
 })
 
 const currentStartingIndex = ref(0)
@@ -75,7 +90,12 @@ onMounted(() => {
   let current_trend_index = 0
   const current_date = new Date()
   props.okrxWaypoints.find((okrxWaypoint, index) => {
-    if (isWithinInterval(current_date, { start: new Date(okrxWaypoint.date), end: parseISO(okrxWaypoint.date_to || '') })) {
+    if (
+      isWithinInterval(current_date, {
+        start: new Date(okrxWaypoint.date),
+        end: parseISO(okrxWaypoint.date_to || '')
+      })
+    ) {
       current_trend_index = index
 
       if (current_trend_index > trendsPerPage.value - 1) {

@@ -19,7 +19,7 @@
 <script setup>
 import TipTapEditor from '@/components/TipTap/index.vue'
 
-const props = defineProps({
+defineProps({
   form: {
     type: Object,
     required: true

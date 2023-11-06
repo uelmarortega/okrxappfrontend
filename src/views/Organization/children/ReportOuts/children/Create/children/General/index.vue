@@ -13,10 +13,7 @@
       </div>
 
       <div class="space-y-2">
-        <label
-          for="date_coverage"
-          class="text-[.875rem] leading-normal text-gray-600 font-normal"
-        >
+        <label for="date_coverage" class="text-[.875rem] leading-normal text-gray-600 font-normal">
           Date Coverage
         </label>
         <div class="flex w-1/4" id="date_coverage">
@@ -57,7 +54,7 @@
         </label>
         <div class="flex items-start space-x-2" id="schedule">
           <div class="">
-            <DatePicker :form="form" field="start_date" :expanded="false" :min-date="new Date" />
+            <DatePicker :form="form" field="start_date" :expanded="false" :min-date="new Date()" />
           </div>
           <div class="">
             <TimeSelect v-model:start-time="form.start_time" v-model:end-time="form.end_time" />
@@ -71,14 +68,13 @@
 <script setup lang="ts">
 //components
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
-import Select from '@/components/atomic-design/atoms/Select.vue'
 import TimeSelect from '@/components/atomic-design/molecules/TimeSelect.vue'
 import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
 
 //utils
 import { addYears, eachYearOfInterval, format, subYears } from 'date-fns'
 
-const props = defineProps({
+defineProps({
   form: {
     type: Object,
     required: true

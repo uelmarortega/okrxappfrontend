@@ -11,14 +11,18 @@
       :disabled="disabled || readonly"
       @change="$emit('update:modelValue', $event.target.value)"
     />
-    <label v-if="$slots.default" :for="idProp" class="ml-2 text-[.875rem] font-normal leading-normal text-gray-700">
+    <label
+      v-if="$slots.default"
+      :for="idProp"
+      class="ml-2 text-[.875rem] font-normal leading-normal text-gray-700"
+    >
       <slot />
     </label>
   </div>
 </template>
 
 <script setup>
-const pros = defineProps({
+defineProps({
   modelValue: [String, Number, Boolean],
   checked: Boolean,
   disabled: Boolean,
@@ -39,7 +43,7 @@ const pros = defineProps({
     default: false
   },
   readonly: {
-    type: Boolean,
+    type: Boolean
   }
 })
 </script>

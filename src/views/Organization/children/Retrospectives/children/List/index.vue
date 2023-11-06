@@ -1,7 +1,9 @@
 <template>
   <div>
-    <div class="px-3 mt-[0.6em] mb-[0.6rem] flex items-center whitespace-nowrap"
-      v-if="currentRoute == 'retrospectives.list'">
+    <div
+      class="px-3 mt-[0.6em] mb-[0.6rem] flex items-center whitespace-nowrap"
+      v-if="currentRoute == 'retrospectives.list'"
+    >
       <div class="mr-auto flex items-center">
         <h6 class="text-gray-700 font-semibold mb-0 mr-2">Retrospectives</h6>
       </div>
@@ -11,13 +13,22 @@
 
       <div v-permission="'Retrospectives.create'" class="ml-3">
         <RouterLink v-slot="{ href, navigate }" :to="{ name: 'retrospectives.create' }">
-          <Button :href="href" @click="navigate" class="rounded-md py-[0.5rem]" size="xs"> + Add </Button>
+          <Button :href="href" @click="navigate" class="rounded-md py-[0.5rem]" size="xs">
+            + Add
+          </Button>
         </RouterLink>
       </div>
     </div>
     <div class="p-3 pt-0">
-      <Table v-if="!noData" ref="" :query="query" :ajaxUrl="'retrospectives'" identifierField="retrospective_id"
-        @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded">
+      <Table
+        v-if="!noData"
+        ref=""
+        :query="query"
+        :ajaxUrl="'retrospectives'"
+        identifierField="retrospective_id"
+        @initialLoaded="handleWhenLoaded"
+        @loaded="mergeLoaded"
+      >
         <template v-slot:header>
           <tr class="bg-gray-50 text-center th:border-r">
             <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
@@ -26,19 +37,34 @@
             <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
               Facilitator
             </th>
-            <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+            <th
+              style="width: 170px"
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base"
+            >
               Schedule
             </th>
-            <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+            <th
+              style="width: 170px"
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base"
+            >
               Members
             </th>
-            <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+            <th
+              style="width: 170px"
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base"
+            >
               Action Items
             </th>
-            <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+            <th
+              style="width: 170px"
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base"
+            >
               Status
             </th>
-            <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+            <th
+              style="width: 170px"
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base"
+            >
               Actions
             </th>
           </tr>
@@ -56,7 +82,10 @@
             </div>
           </td>
           <td class="border-r border-b text-base py-2 px-4">
-            <MemberListView :members="row.retrospective_facilitators" :moduleType="'retrospective'" />
+            <MemberListView
+              :members="row.retrospective_facilitators"
+              :moduleType="'retrospective'"
+            />
           </td>
           <td class="border-r border-b text-base py-2 px-4">
             <p class="whitespace-nowrap text-center" v-if="row.schedule">
@@ -125,12 +154,11 @@ const query = ref({
     // 'retrospectiveActionItems',
     'schedule'
   ],
-  eager_load_counts: ['retrospectiveUsers', 'retrospectiveActionItems'],
+  eager_load_counts: ['retrospectiveUsers', 'retrospectiveActionItems']
 })
 const currentRoute: any = computed(() => {
   return route.name
 })
-
 
 function handleWhenLoaded(data: any) {
   if (!data.data.length) {

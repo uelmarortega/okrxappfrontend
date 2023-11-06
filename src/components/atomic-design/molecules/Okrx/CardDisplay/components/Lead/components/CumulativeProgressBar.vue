@@ -1,19 +1,33 @@
 <template>
   <div>
     <div class="relative">
-      <div :class="toleranceClasses" class="flex h-full relative" :style="{ width: `${progressPercentage}%` }">
+      <div
+        :class="toleranceClasses"
+        class="flex h-full relative"
+        :style="{ width: `${progressPercentage}%` }"
+      >
         <!-- Current Progress -->
         <div class="overflow-hidden text-white text-right absolute w-full">
-          <div> 
+          <div>
             <span class="px-2 font-bold inline-block" v-tippy="'Cumulative Progress'">
-              {{ useOkrxMeasurementType().getValueWithMeasurementTypeStr(okrx.measurement_type, cumulativeProgress) }}
+              {{
+                useOkrxMeasurementType().getValueWithMeasurementTypeStr(
+                  okrx.measurement_type,
+                  cumulativeProgress
+                )
+              }}
             </span>
           </div>
         </div>
         <div class="ml-auto">
           <span class="px-2 font-bold inline-block" v-tippy="'Cumulative Progress'">
-            {{ useOkrxMeasurementType().getValueWithMeasurementTypeStr(okrx.measurement_type, cumulativeProgress) }}
-          </span> 
+            {{
+              useOkrxMeasurementType().getValueWithMeasurementTypeStr(
+                okrx.measurement_type,
+                cumulativeProgress
+              )
+            }}
+          </span>
         </div>
       </div>
     </div>
@@ -23,14 +37,24 @@
         <div class="overflow-hidden text-white text-right absolute w-full">
           <div>
             <span class="px-2 font-bold inline-block" v-tippy="'Target'">
-              {{ useOkrxMeasurementType().getValueWithMeasurementTypeStr(okrx.measurement_type, waypointTarget) }}
-            </span> 
+              {{
+                useOkrxMeasurementType().getValueWithMeasurementTypeStr(
+                  okrx.measurement_type,
+                  waypointTarget
+                )
+              }}
+            </span>
           </div>
         </div>
         <div class="ml-auto">
           <span class="px-2 font-bold inline-block" v-tippy="'Target'">
-            {{ useOkrxMeasurementType().getValueWithMeasurementTypeStr(okrx.measurement_type, waypointTarget) }}
-          </span>  
+            {{
+              useOkrxMeasurementType().getValueWithMeasurementTypeStr(
+                okrx.measurement_type,
+                waypointTarget
+              )
+            }}
+          </span>
         </div>
       </div>
     </div>
@@ -38,18 +62,18 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, type PropType } from 'vue';
+import { computed, type PropType } from 'vue'
 
 // types
-import type { Okrx } from '@/types/Okrx/Okrx';
-import type { OkrxWaypoint } from '@/types/Okrx/OkrxWaypoint';
-import type { OkrxEntry } from '@/types/Okrx/OkrxEntry';
+import type { Okrx } from '@/types/Okrx/Okrx'
+import type { OkrxWaypoint } from '@/types/Okrx/OkrxWaypoint'
+import type { OkrxEntry } from '@/types/Okrx/OkrxEntry'
 
 // composables
-import useOkrxCumulative from '@/composables/utils/Okrx/Lead/useOkrxCumulative';
-import useOkrxProgress from '@/composables/utils/Okrx/Lead/useOkrxProgress';
-import useOkrxTolerance from '@/composables/utils/Okrx/Lead/useOkrxTolerance';
-import useOkrxMeasurementType from '@/composables/utils/Okrx/useOkrxMeasurementType';
+import useOkrxCumulative from '@/composables/utils/Okrx/Lead/useOkrxCumulative'
+import useOkrxProgress from '@/composables/utils/Okrx/Lead/useOkrxProgress'
+import useOkrxTolerance from '@/composables/utils/Okrx/Lead/useOkrxTolerance'
+import useOkrxMeasurementType from '@/composables/utils/Okrx/useOkrxMeasurementType'
 
 const props = defineProps({
   okrx: {
@@ -67,15 +91,24 @@ const props = defineProps({
   okrxWaypoints: {
     type: Array as PropType<OkrxWaypoint[]>,
     required: true
-  },
+  }
 })
 
 // computed
-const cumulativeProgress = computed(() => useOkrxCumulative().getCumulativeProgress(props.okrx, props.okrxEntries))
-const waypointTarget = computed(() => useOkrxCumulative().getCurrentCumulativeTarget(props.okrx, props.okrxWaypoints))
-const overallCumulativeTarget = computed(() => useOkrxCumulative().getOverallCumulativeTarget(props.okrx, props.okrxWaypoints))
+const cumulativeProgress = computed(() =>
+  useOkrxCumulative().getCumulativeProgress(props.okrx, props.okrxEntries)
+)
+const waypointTarget = computed(() =>
+  useOkrxCumulative().getCurrentCumulativeTarget(props.okrx, props.okrxWaypoints)
+)
+const overallCumulativeTarget = computed(() =>
+  useOkrxCumulative().getOverallCumulativeTarget(props.okrx, props.okrxWaypoints)
+)
 const toleranceClasses = computed(() => {
-  const tolerance = useOkrxTolerance().getCumulativeTolerance(cumulativeProgress.value, waypointTarget.value)
+  const tolerance = useOkrxTolerance().getCumulativeTolerance(
+    cumulativeProgress.value,
+    waypointTarget.value
+  )
 
   return useOkrxTolerance().getToleranceClasses(props.okrx, tolerance, true).bg_class
 })

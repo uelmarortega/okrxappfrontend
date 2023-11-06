@@ -20,11 +20,11 @@
 <script setup>
 defineProps({
   modelValue: {
-    type: [String, Number],
+    type: [String, Number]
   },
   icon: {
     type: Object,
-    default: { type: 'fal', name: 'bell' }
+    default: () => ({ type: 'fal', name: 'bell' })
   },
   text: {
     type: String,

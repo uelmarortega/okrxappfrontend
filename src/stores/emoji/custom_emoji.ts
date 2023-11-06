@@ -7,7 +7,7 @@ export const customEmojiStore = defineStore('custom_emoji', () => {
       identifier: 'custom_emoji_id',
       path: 'custom_emojis'
     },
-    seedRelatedModels: null,
+    seedRelatedModels: null
   })
 
   async function get() {

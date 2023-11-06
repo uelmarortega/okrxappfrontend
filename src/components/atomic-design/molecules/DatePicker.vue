@@ -48,7 +48,7 @@
 import { HasError } from 'vform/src/components/tailwind'
 
 import { onClickOutside } from '@vueuse/core'
-import { format } from 'date-fns'
+import { format as vformat } from 'date-fns'
 import { computed, ref, toRef } from 'vue'
 
 const props = defineProps({
@@ -93,7 +93,7 @@ const date = computed({
     if (!value) return
     let modelValue = getModelValue()
 
-    modelValue.value = format(value, 'yyyy-MM-dd')
+    modelValue.value = vformat(value, 'yyyy-MM-dd')
 
     isOpen.value = false
     if (props.form.errors.has(props.field)) {
@@ -105,7 +105,7 @@ const date = computed({
 const datepicker = ref(null)
 const isOpen = ref(false)
 const dateFormatString = computed(() => {
-  return date.value ? format(date.value, props.format) : 'No Date Selected'
+  return date.value ? vformat(date.value, props.format) : 'No Date Selected'
 })
 const disabledDate = computed(() => {
   return [

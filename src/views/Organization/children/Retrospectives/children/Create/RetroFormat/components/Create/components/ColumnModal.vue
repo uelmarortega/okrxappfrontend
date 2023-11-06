@@ -94,14 +94,14 @@ import ChooseImage from './ChooseImage.vue'
 import { ref } from 'vue'
 
 const props = defineProps({
-    title: {
-        type: String,
-        required: true,
-    },
-    form: {
-        type: Object,
-        required: true,
-    }
+  title: {
+    type: String,
+    required: true
+  },
+  form: {
+    type: Object,
+    required: true
+  }
 })
 
 const emit = defineEmits(['created'])

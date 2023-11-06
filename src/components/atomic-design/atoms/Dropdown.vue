@@ -7,11 +7,21 @@
     <!-- Full Screen Dropdown Overlay -->
     <div v-show="open" class="fixed inset-0 z-40" @click="open = false"></div>
 
-    <Transition enter-active-class="transition ease-out duration-200" enter-from-class="opacity-0 scale-95"
-      enter-to-class="opacity-100 scale-100" leave-active-class="transition ease-in duration-75"
-      leave-from-class="opacity-100 scale-100" leave-to-class="opacity-0 scale-95">
-      <div v-show="open" class="absolute z-50 mt-2 rounded-md shadow-lg"
-        :class="[widthClass, alignmentClasses, forceWidth]" style="display: none" @click="open = dontCloseOnContentClick">
+    <Transition
+      enter-active-class="transition ease-out duration-200"
+      enter-from-class="opacity-0 scale-95"
+      enter-to-class="opacity-100 scale-100"
+      leave-active-class="transition ease-in duration-75"
+      leave-from-class="opacity-100 scale-100"
+      leave-to-class="opacity-0 scale-95"
+    >
+      <div
+        v-show="open"
+        class="absolute z-50 mt-2 rounded-md shadow-lg"
+        :class="[widthClass, alignmentClasses, forceWidth]"
+        style="display: none"
+        @click="open = dontCloseOnContentClick"
+      >
         <div class="rounded-md ring-1 ring-black ring-opacity-5" :class="contentClasses">
           <slot name="content" v-bind="{ close }" />
         </div>
@@ -63,7 +73,7 @@ const alignmentClasses = computed(() => {
     return 'origin-top-left left-0'
   } else if (props.align === 'right') {
     return 'origin-top-right right-0'
-  }  else if (props.align === 'center') {
+  } else if (props.align === 'center') {
     return 'origin-top-right left-[50%] translate-x-[-50%]'
   } else {
     return 'origin-top'
@@ -74,6 +84,7 @@ const forceWidth = computed(() => {
   if (props.fullWidth) {
     return '!w-full'
   }
+  return
 })
 
 const open = ref(false)

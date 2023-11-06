@@ -23,12 +23,12 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { type PropType, ref } from 'vue';
+import { type PropType, ref } from 'vue'
 
 // atoms
 import Input from '@/components/atomic-design/atoms/Input.vue'
 
-const props = defineProps({
+defineProps({
   form: {
     type: Object,
     required: true
@@ -54,7 +54,7 @@ const props = defineProps({
   size: {
     type: String as PropType<'sm' | 'md' | 'lg'>,
     default: 'md'
-  },
+  }
 })
 
 const input = ref<InstanceType<typeof Input>>()

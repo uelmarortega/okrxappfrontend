@@ -55,6 +55,7 @@ const padding = computed(() => {
   } else if (props.size === 'lg') {
     return 'py-4'
   }
+  return
 })
 
 const rounded = computed(() => {

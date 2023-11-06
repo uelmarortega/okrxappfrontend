@@ -2,7 +2,14 @@
   <div>
     <Create :menus="menuItems" :module-name="moduleName" :module-list="moduleList" :form="form"
       :store="winWinReportStore()"
-      @successful="(data) => router.push({ name: 'win_win_report', params: { win_win_report_id: data.win_win_report_id } })" />
+      @successful="
+        (data) =>
+          router.push({
+            name: 'win_win_report',
+            params: { win_win_report_id: data.win_win_report_id }
+          })
+      "
+    />
   </div>
 </template>
 
@@ -24,32 +31,17 @@ menuItems.value = [
   {
     name: 'General',
     link: 'win_win_reports.create.general',
-    fields: [
-      'status',
-      'name',
-      'review_type',
-      'client_id',
-      'role',
-      'user_id',
-      'facilitator_id',
-      'tsd_feedback_id'
-    ]
+    fields: ['status', 'name', 'review_type', 'client_id', 'role', 'user_id', 'facilitator_id']
   },
   {
     name: 'Schedule',
     link: 'win_win_reports.create.schedule',
-    fields: [
-      'start_date',
-      'start_time',
-      'end_time',
-    ]
+    fields: ['start_date', 'start_time', 'end_time']
   },
   {
     name: 'Feedback Forms',
     link: 'win_win_reports.create.feedback_forms',
-    fields: [
-      'win_win_feedback_forms'
-    ]
+    fields: ['win_win_feedback_forms']
   },
   {
     name: 'Components',
@@ -86,7 +78,7 @@ const form: any = ref(
     observers: [],
     tsd_feedback_id: null,
 
-    employment_date: null,
+    employment_start_date: null,
     period_start_date: null,
     period_end_date: null,
 
@@ -126,7 +118,7 @@ const form: any = ref(
       ownership: 'individual',
     },
 
-    call_to_action_format: 'textarea',
+    call_to_action_format: 'textarea'
   })
 )
 </script>

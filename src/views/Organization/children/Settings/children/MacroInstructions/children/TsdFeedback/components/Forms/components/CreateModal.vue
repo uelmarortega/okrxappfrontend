@@ -11,16 +11,22 @@
       <div>
         <div class="p-4">
           <div class="mb-3">
-            <div class="text-gray-500 mb-1">
-              Name
-            </div>
-            <FormInput inputClass="+text-sm" :form="form" field="name" placeholder="Name of your template" />
+            <div class="text-gray-500 mb-1">Name</div>
+            <FormInput
+              inputClass="+text-sm"
+              :form="form"
+              field="name"
+              placeholder="Name of your template"
+            />
           </div>
           <div class="mb-3">
-            <div class="text-gray-500 mb-1">
-              Description
-            </div>
-            <FormTextarea inputClass="+text-sm" :form="form" field="description" placeholder="Description" />
+            <div class="text-gray-500 mb-1">Description</div>
+            <FormTextarea
+              inputClass="+text-sm"
+              :form="form"
+              field="description"
+              placeholder="Description"
+            />
           </div>
         </div>
       </div>
@@ -39,24 +45,26 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref } from 'vue';
-import { Button, Spinner } from 'flowbite-vue';
+import { ref } from 'vue'
+import { Button, Spinner } from 'flowbite-vue'
 
 // common components
-import Modal from '@/components/atomic-design/molecules/Modal.vue';
-import FormInput from '@/components/atomic-design/molecules/FormInput.vue';
-import FormTextarea from '@/components/atomic-design/molecules/FormTextarea.vue';
-import { tsdFeedbackStore } from '@/stores/tsd_feedback/tsd_feedback';
+import Modal from '@/components/atomic-design/molecules/Modal.vue'
+import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
+import FormTextarea from '@/components/atomic-design/molecules/FormTextarea.vue'
+import { tsdFeedbackStore } from '@/stores/tsd_feedback/tsd_feedback'
 
-const emits = defineEmits(['created']);
+const emits = defineEmits(['created'])
 
 // states
-const modal = ref<InstanceType<typeof Modal>>();
-const form = ref<Form>(new Form({
-  name: null,
-  description: null,
-  is_template: true,
-}))
+const modal = ref<InstanceType<typeof Modal>>()
+const form = ref<Form>(
+  new Form({
+    name: null,
+    description: null,
+    is_template: true
+  })
+)
 
 // functions
 async function submit() {
@@ -75,6 +83,6 @@ function hide() {
 
 defineExpose({
   show,
-  hide,
+  hide
 })
 </script>

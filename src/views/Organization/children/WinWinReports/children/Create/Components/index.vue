@@ -163,7 +163,7 @@ import RadioGroup from '@/components/atomic-design/molecules/RadioGroup.vue'
 import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
 import HuddleSearchSelect from '@/components/atomic-design/molecules/HuddleSearchSelect.vue'
 
-const props = defineProps({
+defineProps({
   form: {
     type: Object,
     required: true
