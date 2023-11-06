@@ -83,6 +83,14 @@ import {
   faClock,
   faTriangleExclamation,
   faArrowRotateLeft,
+  faThumbtack,
+  faUserCheck,
+  faCircleO,
+  faFlagSwallowtail,
+  faTimer,
+  faAngleUp,
+  faAngleDown,
+  faCopy
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -108,7 +116,7 @@ import {
   faOutdent,
   faSpinnerThird as faSpinnerThirdSolid,
   faCircleCheck as faCircleCheckSolid,
-  faPlay,
+  faPlay as faPlaySolid,
   faAlignLeft as faAlignLeftSolid,
   faAlignCenter as faAlignCenterSolid,
   faAlignRight as faAlignRightSolid,
@@ -136,12 +144,18 @@ import {
   faFileLines as faFileLinesSolid,
   faChartNetwork as faChartNetworkSolid,
   faChartUser as faChartUserSolid,
-  faCameraCircle as faCameraCircle
+  faCameraCircle as faCameraCircle,
+  faPaperPlane as faPaperPlane,
+  faChevronDown as faChevronDownSolid,
+  faChevronUp as faChevronUpSolid,
+  faCalendar as faCalendarSolid,
+  faCakeCandles as faCakeCandlesSolid
 } from '@fortawesome/pro-solid-svg-icons'
 
 import {
   faBoxArchive as faBoxArchiveDuotone,
   faCommentsQuestion as faCommentsQuestionDuotone,
+  faMessages as faMessagesDuotone
 } from '@fortawesome/pro-duotone-svg-icons'
 
 library.add(
@@ -226,7 +240,7 @@ library.add(
   faMessageBot,
   faFileLines,
   faCircleCheckSolid,
-  faPlay,
+  faPlaySolid,
   faChartLine,
   faMessageExclamation,
   faAlignLeftSolid,
@@ -279,7 +293,21 @@ library.add(
   faArrowRotateLeft,
   faChartUserSolid,
   faCommentsQuestionDuotone,
-  faCameraCircle
+  faCameraCircle,
+  faPaperPlane,
+  faChevronDownSolid,
+  faChevronUpSolid,
+  faCakeCandlesSolid,
+  faThumbtack,
+  faUserCheck,
+  faCircleO,
+  faFlagSwallowtail,
+  faTimer,
+  faCopy,
+  faMessagesDuotone,
+  faCalendarSolid,
+  faAngleUp,
+  faAngleDown
 )
 
 export default {

@@ -42,8 +42,8 @@
 
 <script setup lang="ts">
 //npm dependencies
-import { ref, computed, onMounted } from 'vue'
-import { Button, Spinner } from 'flowbite-vue'
+import { computed } from 'vue'
+import { Button } from 'flowbite-vue'
 
 //relative components
 import MeetingInputs from './components/MeetingInputs/index.vue'
@@ -63,7 +63,7 @@ const scheduleableType = computed(() => {
   return props.form.scheduleable_type
 })
 
-function setType(type) {
+function setType(type: any) {
   return (props.form.scheduleable_type = type)
 }
 </script>

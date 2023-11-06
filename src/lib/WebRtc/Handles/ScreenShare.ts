@@ -20,7 +20,7 @@ export default class ScreenShare extends Emitter {
     private janus: typeof Janus,
     private userId: number,
     private opaqueId: string,
-    private roomId: string,
+    private roomId: string
   ) {
     super()
     this.screenStream = new ScreenStream()
@@ -37,68 +37,69 @@ export default class ScreenShare extends Emitter {
 
   private attach() {
     return new Promise((resolve: Function, reject: Function) => {
-      this.screenStream.initialize()
-      .then(() => {
-        this.isActive = true
+      this.screenStream
+        .initialize()
+        .then(() => {
+          this.isActive = true
 
-        // @ts-ignore
-        this.janus.attach({
-          plugin: 'janus.plugin.videoroom',
-          opaqueId: this.opaqueId,
-          success: (handle: any) => {
-            this.handle = handle
-            this.joinRoom()
-            resolve()
-          },
-          iceState: (state: any) => {
-            // console.log('ICE state changed to ' + state)
-            this.state = state
+          // @ts-ignore
+          this.janus.attach({
+            plugin: 'janus.plugin.videoroom',
+            opaqueId: this.opaqueId,
+            success: (handle: any) => {
+              this.handle = handle
+              this.joinRoom()
+              resolve()
+            },
+            iceState: (state: any) => {
+              // console.log('ICE state changed to ' + state)
+              this.state = state
 
-            if (state === IceState.Failed || state === IceState.Disconnected) {
-              // trigger republish
-              this.reconnectInterval = setInterval(() => {
-                if (this.state === IceState.Failed || this.state === IceState.Disconnected) {
-                  this.iceRestart()
-                } else if (this.state === IceState.Connected) {
-                  clearInterval(this.reconnectInterval)
-                }
-              }, 10000)
-            }
-          },
-          mediaState: (medium: any, on: any) => {
-            console.log('Janus ' + (on ? 'started' : 'stopped') + ' receiving our ' + medium)
-          },
-          onmessage: (msg: any, jsep: any) => {
-            const event = msg['videoroom']
+              if (state === IceState.Failed || state === IceState.Disconnected) {
+                // trigger republish
+                this.reconnectInterval = setInterval(() => {
+                  if (this.state === IceState.Failed || this.state === IceState.Disconnected) {
+                    this.iceRestart()
+                  } else if (this.state === IceState.Connected) {
+                    clearInterval(this.reconnectInterval)
+                  }
+                }, 10000)
+              }
+            },
+            mediaState: (medium: any, on: any) => {
+              console.log('Janus ' + (on ? 'started' : 'stopped') + ' receiving our ' + medium)
+            },
+            onmessage: (msg: any, jsep: any) => {
+              const event = msg['videoroom']
 
-            switch (event) {
-              case 'joined':
-                this.publish()
-                break
-            }
+              switch (event) {
+                case 'joined':
+                  this.publish()
+                  break
+              }
 
-            if (jsep) {
-              // console.log('Handling SDP as well...', jsep)
-              this.handle.handleRemoteJsep({ jsep: jsep })
+              if (jsep) {
+                // console.log('Handling SDP as well...', jsep)
+                this.handle.handleRemoteJsep({ jsep: jsep })
+              }
+            },
+            onlocalstream: (stream: MediaStream) => {
+              console.log('video track', stream.getTracks())
+            },
+            slowLink: (uplink: any, lost: any) => {
+              if (lost > 5) {
+                this.setSlowLink()
+              }
             }
-          },
-          onlocalstream: (stream: MediaStream) => {
-            console.log('video track', stream.getTracks())
-          },
-          slowLink: (uplink: any, lost: any) => {
-            if (lost > 5) {
-              this.setSlowLink()
-            }
-          }
+          })
         })
-      })
-      .catch((err) => {
-        console.error('Failed to initialize screen stream', err)
-        // set active to false. This is an indicator that the user has denied access to screen.
-        this.isActive = false
-        reject(err)
-        return 
-      })
+        .catch((err) => {
+          console.error('Failed to initialize screen stream', err)
+          // set active to false. This is an indicator that the user has denied access to screen.
+          this.isActive = false
+          reject(err)
+          return
+        })
     })
   }
 
@@ -135,7 +136,7 @@ export default class ScreenShare extends Emitter {
         videoRecv: false,
         audioSend: true,
         videoSend: true,
-        dontAddTracks: refresh,
+        dontAddTracks: refresh
       },
       iceRestart: refresh,
       stream: this.screenStream.rawStream,
@@ -157,7 +158,7 @@ export default class ScreenShare extends Emitter {
 
   destroy() {
     this.isActive = false
-    
+
     // clear reconnect interval
     clearInterval(this.reconnectInterval)
 

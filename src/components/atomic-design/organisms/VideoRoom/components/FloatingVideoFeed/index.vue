@@ -6,47 +6,62 @@
       <div v-show="placeholderPlacement == 'left'" class="left placeholder rounded z-50"></div>
       <div v-show="placeholderPlacement == 'right'" class="right placeholder rounded z-50"></div>
     </div>
-    <div ref="dummy" class="fixed bg-gray-900 transition-all duration-500 z-10 rounded" style="display: none;"></div>
+    <div
+      ref="dummy"
+      class="fixed bg-gray-900 transition-all duration-500 z-10 rounded"
+      style="display: none"
+    ></div>
 
-    <div v-if="displayFloatingVideoFeed && videoRoomUsers.length > 0" ref="floatingVideoFeed"
-      class="floating-video-feed fixed z-50 text-white" @mousedown="handleDragStart">
+    <div
+      v-if="displayFloatingVideoFeed && videoRoomUsers.length > 0"
+      ref="floatingVideoFeed"
+      class="floating-video-feed fixed z-50 text-white"
+      @mousedown="handleDragStart"
+    >
       <div class="controls flex bg-gray-900 rounded-t">
         <div class="ml-auto">
-          <button @click="videoRoomStore().setFloatVideoFeedMinimized(true)" class="text-white px-2 hover:bg-gray-300/50"
-            title="Minimize">
+          <button
+            @click="videoRoomStore().setFloatVideoFeedMinimized(true)"
+            class="text-white px-2 hover:bg-gray-300/50"
+            title="Minimize"
+          >
             <Fa :icon="['fas', 'window-minimize']" />
           </button>
         </div>
       </div>
       <div class="bg-gray-900 rounded shadow video-container">
-        <VideoFeeds :video-room="videoRoom" :video-room-users="videoRoomUsers" :displayable-count="exactDisplayableCount"
-          :is-horizontal="isHorizontal" />
+        <VideoFeeds
+          :video-room="videoRoom"
+          :video-room-users="videoRoomUsers"
+          :displayable-count="exactDisplayableCount"
+          :is-horizontal="isHorizontal"
+        />
       </div>
     </div>
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { type PropType, ref, onMounted, onUnmounted, computed, watch, nextTick } from 'vue';
+import { type PropType, ref, onMounted, onUnmounted, computed, watch, nextTick } from 'vue'
 
 // types
-import type { VideoRoom } from '@/types/VideoRoom/VideoRoom';
+import type { VideoRoom } from '@/types/VideoRoom/VideoRoom'
 
 // composables
-import useStyler from '@/composables/utils/HtmlElement/useStyler';
+import useStyler from '@/composables/utils/HtmlElement/useStyler'
 
 // relative components
 import VideoFeeds from './components/VideoFeeds/index.vue'
-import { videoRoomStore } from '@/stores/video_room/video_room';
+import { videoRoomStore } from '@/stores/video_room/video_room'
 
 const props = defineProps({
   videoRoom: {
     type: Object as PropType<VideoRoom>,
-    required: true,
+    required: true
   },
   disableFloatingVideoFeedForUserIds: {
     type: Array as PropType<number[]>,
-    required: true,
+    required: true
   }
 })
 
@@ -72,7 +87,11 @@ const savedCoordinates = ref<any>()
 const displayFloatingVideoFeed = ref(true)
 
 // computed
-const videoRoomUsers = computed(() => videoRoomStore().mappedVideoRoomUsers.filter((i: any) => !props.disableFloatingVideoFeedForUserIds.includes(i.user_id)))
+const videoRoomUsers = computed(() =>
+  videoRoomStore().mappedVideoRoomUsers.filter(
+    (i: any) => !props.disableFloatingVideoFeedForUserIds.includes(i.user_id)
+  )
+)
 const isVideoFeedMinimized = computed(() => videoRoomStore().isFloatingVideoFeedMinimized)
 const exactDisplayableCount = computed(() => {
   var max = 0
@@ -101,9 +120,15 @@ const estimatedDimension = computed(() => {
   }
 
   if (!isHorizontal.value) {
-    return { width: (estimateDisplayableCount.value * itemWidth.value) + margin, height: itemHeight.value }
+    return {
+      width: estimateDisplayableCount.value * itemWidth.value + margin,
+      height: itemHeight.value
+    }
   } else {
-    return { height: (estimateDisplayableCount.value * itemHeight.value) + margin, width: itemWidth.value }
+    return {
+      height: estimateDisplayableCount.value * itemHeight.value + margin,
+      width: itemWidth.value
+    }
   }
 })
 
@@ -111,7 +136,10 @@ const estimatedDimension = computed(() => {
 function handleDragStart(e: any) {
   isMouseDown.value = true
   mouseInitialPosition.value = { x: e.x, y: e.y }
-  panelInitialPosition.value = { x: floatingVideoFeed.value?.offsetLeft || 0, y: floatingVideoFeed.value?.offsetTop || 0 }
+  panelInitialPosition.value = {
+    x: floatingVideoFeed.value?.offsetLeft || 0,
+    y: floatingVideoFeed.value?.offsetTop || 0
+  }
   placeholderPlacement.value = null
 }
 function handleDragMove(e: any) {
@@ -125,7 +153,12 @@ function handleDragMove(e: any) {
 
     const coordinates: any = positionFloatingVideoFeed(top, left)
 
-    setPlaceholderPosition(coordinates.top, coordinates.left, coordinates.max_top, coordinates.max_left)
+    setPlaceholderPosition(
+      coordinates.top,
+      coordinates.left,
+      coordinates.max_top,
+      coordinates.max_left
+    )
   }
 }
 function setIsDragging(x_difference: number, y_difference: number) {
@@ -135,25 +168,30 @@ function setIsDragging(x_difference: number, y_difference: number) {
 }
 function positionFloatingVideoFeed(top: number, left: number) {
   if (floatingVideoFeed.value) {
-    let max_top = document.documentElement.clientHeight - (floatingVideoFeed.value?.offsetHeight || 0)
-    let max_left = document.documentElement.clientWidth - (floatingVideoFeed.value?.offsetWidth || 0)
+    let max_top =
+      document.documentElement.clientHeight - (floatingVideoFeed.value?.offsetHeight || 0)
+    let max_left =
+      document.documentElement.clientWidth - (floatingVideoFeed.value?.offsetWidth || 0)
 
-    top = top >= max_top ? max_top : (top < 0 ? 0 : top)
-    left = left >= max_left - 1 ? max_left : (left < 0 ? 0 : left)
+    top = top >= max_top ? max_top : top < 0 ? 0 : top
+    left = left >= max_left - 1 ? max_left : left < 0 ? 0 : left
 
     floatingVideoFeed.value!.style.top = `${top}px`
     floatingVideoFeed.value!.style.left = `${left}px`
     floatingVideoFeed.value!.style.right = 'unset'
 
     return {
-      top, left, max_top, max_left
+      top,
+      left,
+      max_top,
+      max_left
     }
   }
 }
 function handleDragEnd(ev: any) {
   if (isMouseDown.value) {
     if (ev) {
-      ev.preventDefault();
+      ev.preventDefault()
     }
 
     isMouseDown.value = false
@@ -166,21 +204,26 @@ function handleDragEnd(ev: any) {
         case 'top':
           left = placeholderLeft.value
           isHorizontal.value = true
-          break;
+          break
         case 'bottom':
           left = placeholderLeft.value
           isHorizontal.value = true
-          top = document.documentElement.clientHeight - ((placeholders.value?.querySelector('.bottom') as HTMLElement).offsetHeight || 0)
-          break;
+          top =
+            document.documentElement.clientHeight -
+            ((placeholders.value?.querySelector('.bottom') as HTMLElement).offsetHeight || 0) -
+            20
+          break
         case 'left':
           top = placeholderTop.value
           isHorizontal.value = false
-          break;
+          break
         case 'right':
           top = placeholderTop.value
           isHorizontal.value = false
-          left = document.documentElement.clientWidth - ((placeholders.value?.querySelector('.right') as HTMLElement).offsetWidth || 0)
-          break;
+          left =
+            document.documentElement.clientWidth -
+            ((placeholders.value?.querySelector('.right') as HTMLElement).offsetWidth || 0)
+          break
       }
 
       floatingVideoFeed.value!.style.top = `${top}px`
@@ -197,8 +240,7 @@ function setPlaceholderPosition(top: number, left: number, max_top: number, max_
 
     if (top < 20) {
       placeholderPlacement.value = 'top'
-    }
-    else if (top > (max_top - 20)) {
+    } else if (top > max_top - 20) {
       placeholderPlacement.value = 'bottom'
     } else {
       placeholderPlacement.value = null
@@ -206,18 +248,24 @@ function setPlaceholderPosition(top: number, left: number, max_top: number, max_
 
     var _max_left = document.documentElement.clientWidth - estimated_width
 
-    placeholderLeft.value = left >= _max_left - 1 ? _max_left : (left < 0 ? 0 : left)
+    placeholderLeft.value = left >= _max_left - 1 ? _max_left : left < 0 ? 0 : left
 
     if (placeholderPlacement.value) {
-      useStyler().setStyle('.top, .bottom', { left: placeholderLeft.value + 'px', width: `${estimated_width}px` } as CSSStyleDeclaration, placeholders.value)
+      useStyler().setStyle(
+        '.top, .bottom',
+        {
+          left: placeholderLeft.value + 'px',
+          width: `${estimated_width}px`
+        } as CSSStyleDeclaration,
+        placeholders.value
+      )
     }
   } else {
     var estimated_height = estimatedDimension.value.height
 
     if (left < 20) {
       placeholderPlacement.value = 'left'
-    }
-    else if (left > (max_left - 20)) {
+    } else if (left > max_left - 20) {
       placeholderPlacement.value = 'right'
     } else {
       placeholderPlacement.value = null
@@ -225,10 +273,17 @@ function setPlaceholderPosition(top: number, left: number, max_top: number, max_
 
     var _max_top = document.documentElement.clientHeight - estimated_height
 
-    placeholderTop.value = top >= _max_top - 1 ? _max_top : (top < 0 ? 0 : top)
+    placeholderTop.value = top >= _max_top - 1 ? _max_top : top < 0 ? 0 : top
 
     if (placeholderPlacement.value) {
-      useStyler().setStyle('.left, .right', { top: placeholderTop.value + 'px', height: `${estimated_height}px` } as CSSStyleDeclaration, placeholders.value)
+      useStyler().setStyle(
+        '.left, .right',
+        {
+          top: placeholderTop.value + 'px',
+          height: `${estimated_height}px`
+        } as CSSStyleDeclaration,
+        placeholders.value
+      )
     }
   }
 }
@@ -249,11 +304,11 @@ function minimize(bool: boolean) {
       top: bounding_rect?.y,
       left: bounding_rect?.x,
       height: bounding_rect?.height,
-      width: bounding_rect?.width,
+      width: bounding_rect?.width
     }
     displayFloatingVideoFeed.value = false
 
-    const control = document.getElementById('minimized-floating-video-feed');
+    const control = document.getElementById('minimized-floating-video-feed')
     if (control) {
       // set style to element
       if (dummy.value) {
@@ -314,9 +369,12 @@ onUnmounted(() => {
 
   resizeObserver.unobserve(document.documentElement)
 })
-watch(() => isVideoFeedMinimized.value, (value) => {
-  minimize(value)
-})
+watch(
+  () => isVideoFeedMinimized.value,
+  (value) => {
+    minimize(value)
+  }
+)
 </script>
 <style scoped lang="scss">
 .being-dragged {
@@ -358,7 +416,7 @@ watch(() => isVideoFeedMinimized.value, (value) => {
   &.bottom {
     height: 116px;
     width: 116px;
-    left: 0px
+    left: 0px;
   }
 
   &.left,

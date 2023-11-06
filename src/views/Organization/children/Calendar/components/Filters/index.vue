@@ -5,7 +5,7 @@
 
 <script setup lang="ts">
 //npm dependencies
-import { ref, computed, watch } from 'vue'
+import { ref, computed, watch, onMounted } from 'vue'
 
 // common components
 import ButtonGroup from '@/components/atomic-design/atoms/ButtonGroups.vue'
@@ -25,9 +25,13 @@ const props = defineProps({
   }
 })
 
-const selectedDateFilter = ref(props.view)
+const selectedDateFilter = ref()
 const filterQuery: any = computed(() => {
   return selectedDateFilter.value
+})
+
+onMounted(() => {
+  selectedDateFilter.value = props.view
 })
 
 watch(

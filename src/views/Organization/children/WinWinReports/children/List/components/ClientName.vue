@@ -9,7 +9,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 
 // stores
 import { authStore } from '@/stores/auth'

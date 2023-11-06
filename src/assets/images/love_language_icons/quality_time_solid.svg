@@ -1,0 +1,14 @@
+<svg id="icon-quality-time" xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60">
+  <g id="Ellipse_317" data-name="Ellipse 317" fill="#ffc048" stroke="#ffc048" stroke-width="0.75">
+    <circle cx="30" cy="30" r="30" stroke="none"/>
+    <circle cx="30" cy="30" r="29.625" fill="none"/>
+  </g>
+  <g id="smartwatch" transform="translate(48.864 20.116) rotate(90)">
+    <g id="Group_1372" data-name="Group 1372">
+      <g id="Group_1371" data-name="Group 1371">
+        <path id="Path_1399" data-name="Path 1399" d="M16.023,8.693,15.4,0H4.367L3.749,8.693A4.325,4.325,0,0,0,0,12.974V24.094a4.325,4.325,0,0,0,3.746,4.281l.618,8.693H15.4l.621-8.693a4.325,4.325,0,0,0,3.746-4.281V12.974A4.325,4.325,0,0,0,16.023,8.693ZM5.518,1.236h8.735l.529,7.414H4.988Zm8.735,34.6H5.518l-.529-7.414h9.793Zm4.282-11.738a3.093,3.093,0,0,1-3.089,3.089H4.325a3.093,3.093,0,0,1-3.089-3.089V12.974A3.093,3.093,0,0,1,4.325,9.885H15.445a3.093,3.093,0,0,1,3.089,3.089Z" fill="#fff"/>
+        <path id="Path_1400" data-name="Path 1400" d="M4.325,6.8H0V8.032H5.56V0H4.325Z" transform="translate(4.942 11.121)" fill="#fff"/>
+      </g>
+    </g>
+  </g>
+</svg>

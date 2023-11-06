@@ -65,13 +65,10 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref, watch } from 'vue'
+import { computed, ref } from 'vue'
 
 // common components
 import Table from '@/components/atomic-design/molecules/Table.vue'
-import TimeSchedule from '@/components/atomic-design/atoms/TimeSchedule.vue'
-
-// relative components
 
 // store
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
@@ -102,4 +99,3 @@ function mergeLoaded(data: any) {
   oneOnOneStore().merge(data.data)
 }
 </script>
-@/stores/one_on_one/one_on_one

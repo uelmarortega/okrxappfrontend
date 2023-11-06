@@ -27,18 +27,18 @@
         <button v-tippy="'Add XFactors'" v-if="!isXFactorsVisible" @click="$emit('showXFactor')">
           <XFactorIcon />
         </button>
-        <Converter :okrx="okrx" v-if="showConvertButton"/>
-        <Options @restored="$emit('restored')" :okrx="okrx"/>
+        <Converter :okrx="okrx" v-if="showConvertButton" />
+        <Options @restored="$emit('restored')" :okrx="okrx" />
       </div>
     </div>
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, onMounted, ref, watch, type PropType } from 'vue';
+import { computed, onMounted, ref, watch, type PropType } from 'vue'
 
 // types
-import type { Okrx } from '@/types/Okrx/Okrx';
+import type { Okrx } from '@/types/Okrx/Okrx'
 
 // store
 import { okrxStore } from '@/stores/okrx/okrx'
@@ -74,8 +74,7 @@ defineEmits(['showKeyResult', 'showXFactor', 'restored'])
 // state
 const form: any = ref(
   new Form({
-    objective_statement: null,
-    type: 'okr'
+    objective_statement: null
   })
 )
 

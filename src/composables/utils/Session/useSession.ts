@@ -1,31 +1,36 @@
-import { computed } from 'vue'
-import { isSameDay, parseISO } from 'date-fns';
+import { computed, ref } from 'vue'
+import { isSameDay, parseISO } from 'date-fns'
+
+// composables
+import useSessionMeta from '@/composables/utils/Session/useSessionMeta'
 
 // enums
-import SessionStatus from "@/enum/modules/session/SessionStatus"
+import SessionStatus from '@/enum/modules/session/SessionStatus'
 
 // store
-import { sessionStore } from '@/stores/session/session';
+import { timerStore } from '@/stores/timer'
 
 // types
-import type { Session } from "@/types/Session/Session"
-import { timerStore } from '@/stores/timer';
+import type { Session } from '@/types/Session/Session'
 
-export default function useSession(sessionableId: number, sessionableType: string) {
+export default function useSession(crud: any) {
+  const sessionableId = ref<number>()
+  const sessionableType = ref<string>()
+  const isNotRecurring = ref<boolean>(false)
+
   const sessions = computed<Session[]>(() =>
-    sessionStore()
-      .entries.filter(
+    crud.entries.value
+      .filter(
         (i: Session) =>
-          i.sessionable_id === sessionableId && i.sessionable_type === sessionableType
+          i.sessionable_id === sessionableId.value && i.sessionable_type === sessionableType.value
       )
-      .sort(
-        (a: Session, b: Session) =>
-          parseISO(b.session_date).getTime() - parseISO(a.session_date).getTime()
-      )
+      .sort((a: Session, b: Session) => b.session_id - a.session_id)
   )
+
   const latestInProgressSession = computed(() =>
-    sessions.value.find((i) => i.status === SessionStatus.InProgress)
+    sessions.value.find((i) => i.status === SessionStatus.InProgress || isNotRecurring.value)
   )
+
   const currentSession = computed(() => {
     if (latestInProgressSession.value) {
       return latestInProgressSession.value
@@ -34,12 +39,29 @@ export default function useSession(sessionableId: number, sessionableType: strin
         return sessions.value[0]
       }
     }
+
     return null
   })
+
+  // functions
+  function setSessionable(id: number, type: string, is_not_recurring: boolean = false) {
+    sessionableId.value = id
+    sessionableType.value = type
+    isNotRecurring.value = is_not_recurring
+  }
+
+  function clearSessionable() {
+    sessionableId.value = undefined
+    sessionableType.value = undefined
+    isNotRecurring.value = false
+  }
 
   return {
     sessions,
     latestInProgressSession,
-    currentSession
+    currentSession,
+    setSessionable,
+    ...useSessionMeta(crud, currentSession),
+    clearSessionable
   }
 }

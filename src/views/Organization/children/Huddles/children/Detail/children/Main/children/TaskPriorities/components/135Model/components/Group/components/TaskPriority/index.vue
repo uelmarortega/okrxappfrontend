@@ -1,5 +1,11 @@
 <template>
-  <div class="rounded border bg-white min-h-[50px] p-2" :class="{ 'opacity-80': taskPriority.has_catch_up, 'handle cursor-grab active:cursor-grabbing': !taskPriority.has_catch_up }">
+  <div
+    class="rounded border bg-white min-h-[50px] p-2"
+    :class="{
+      'opacity-80': taskPriority.has_catch_up,
+      'handle cursor-grab active:cursor-grabbing': !taskPriority.has_catch_up
+    }"
+  >
     <div v-if="task" class="flex mb-3 items-start">
       <div class="grow">
         {{ task.title }}
@@ -9,30 +15,32 @@
     <div class="flex items-center">
       <DueDate :taskPriority="taskPriority" />
       <Priority :taskPriority="taskPriority" />
-      <Status :taskPriority="taskPriority"/>
+      <Status :taskPriority="taskPriority" />
     </div>
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed } from 'vue';
+import { computed } from 'vue'
 
 // store
 import { taskStore } from '@/stores/task/task'
 
 // relative components
-import Options from './components/Options/index.vue';
-import DueDate from './components/DueDate.vue';
-import Status from './components/Status.vue';
-import Priority from './components/Priority.vue';
+import Options from './components/Options/index.vue'
+import DueDate from './components/DueDate.vue'
+import Status from './components/Status.vue'
+import Priority from './components/Priority.vue'
 
 const props = defineProps({
   taskPriority: {
     type: Object,
     required: true
-  },
+  }
 })
 
 // computed
-const task = computed(() => taskStore().entries.find((i: any) => i.task_id === props.taskPriority.task_id))
+const task = computed(() =>
+  taskStore().entries.find((i: any) => i.task_id === props.taskPriority.task_id)
+)
 </script>

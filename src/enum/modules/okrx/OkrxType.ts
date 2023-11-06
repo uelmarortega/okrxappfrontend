@@ -1,6 +1,6 @@
 enum OkrxType {
   Okr = 'okr',
-  Xfactor = 'xfactor',
+  Xfactor = 'xfactor'
 }
 
-export default OkrxType;
+export default OkrxType

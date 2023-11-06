@@ -33,7 +33,6 @@ import Form from '@/lib/Form'
 import { okrxStore } from '@/stores/okrx/okrx'
 
 // common components
-import Tooltip from '@/components/atomic-design/atoms/Tooltip.vue'
 import XFactorIcon from '@/components/atomic-design/atoms/icons/okrx/XFactor.vue'
 
 const props = defineProps({

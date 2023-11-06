@@ -1,6 +1,9 @@
 import useCrud from '@/composables/pinia/useCrud'
 import { defineStore } from 'pinia'
 
+// types
+import type { Department } from '@/types/Department/Department'
+
 export const departmentStore = defineStore('department', () => {
   const crud = useCrud({
     resource: {
@@ -12,6 +15,7 @@ export const departmentStore = defineStore('department', () => {
   })
 
   return {
-    ...crud
+    ...crud,
+    entries: crud.entries.value as Department[]
   }
 })

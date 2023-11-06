@@ -1,5 +1,5 @@
-import TaskStatus from "./TaskStatus";
+import TaskStatus from './TaskStatus'
 
 export default {
-  TaskStatus,
-};
+  TaskStatus
+}

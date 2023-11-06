@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import routes from './routes'
+// @ts-ignore
 import NProgress from 'nprogress'
 import type { App } from 'vue'
 
@@ -180,6 +181,7 @@ function callMiddleware(middleware: any[], to: any, from: any) {
         if (typeof middleware === 'function') {
           middleware(to, from, _next, params)
         } else if (route_middlewares[middleware]) {
+          // @ts-ignore
           route_middlewares[middleware](to, from, _next, params)
         } else {
           throw Error(`Undefined middleware [${middleware}]`)
@@ -187,6 +189,7 @@ function callMiddleware(middleware: any[], to: any, from: any) {
       }
     }
 
+    // @ts-ignore
     _next()
   })
 }
@@ -202,6 +205,7 @@ async function getRouteMiddlewares() {
   for (const key in modules) {
     const file = await modules[key]()
 
+    // @ts-ignore
     files[key.replace(/^.*[\\/]|(\.ts$)/g, '')] = file.default
   }
 
@@ -229,20 +233,7 @@ async function afterEach() {
  * @param  {Object|undefined} savedPosition
  * @return {Object}
  */
-function scrollBehavior(
-  to: {
-    hash: any
-    matched: {
-      filter: (arg0: (i: any) => any) => {
-        (): any
-        new (): any
-        slice: { (arg0: number): [any]; new (): any }
-      }
-    }
-  },
-  from: any,
-  savedPosition: any
-) {
+function scrollBehavior(to: any, from: any, savedPosition: any) {
   if (savedPosition) {
     return savedPosition
   }

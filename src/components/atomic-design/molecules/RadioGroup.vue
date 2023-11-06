@@ -1,7 +1,14 @@
 <template>
-  <div class="flex items-center space-x-0.5" v-for="(option, index) in options" :key="index">
+  <div class="flex items-center">
     <Radio
+      :readonly="readonly"
+      :required="required"
+      :disabled="disabled"
+      class="mr-5"
+      v-for="(option, index) in options"
+      :key="index"
       :name="name"
+      :idProp="name + '-' + option.value"
       :value="option.value"
       :checked="modelValue === option.value"
       @change="$emit('update:modelValue', option.value)"
@@ -17,7 +24,7 @@
 <script setup>
 import Radio from '@/components/atomic-design/atoms/Radio.vue'
 
-const props = defineProps({
+defineProps({
   modelValue: {
     type: [String, Boolean],
     required: true
@@ -33,6 +40,13 @@ const props = defineProps({
   disabled: {
     type: Boolean,
     default: false
+  },
+  required: {
+    type: Boolean,
+    default: false
+  },
+  readonly: {
+    type: Boolean
   }
 })
 </script>

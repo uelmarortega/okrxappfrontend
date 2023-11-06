@@ -36,10 +36,10 @@
 <script setup lang="ts">
 // npm dependencies
 import {
-  startOfDay,
-  endOfDay,
+  // startOfDay,
+  // endOfDay,
   format,
-  addHours,
+  // addHours,
   startOfWeek,
   endOfWeek,
   addWeeks,
@@ -47,7 +47,7 @@ import {
   addDays
 } from 'date-fns'
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
-import { onUnmounted, ref, watch, computed } from 'vue'
+import { ref, computed } from 'vue'
 
 // store
 import { dateStore } from '@/stores/schedule/date'
@@ -56,7 +56,7 @@ import { dateStore } from '@/stores/schedule/date'
 import Row from './components/Row/index.vue'
 import DateNavigation from '../DateNavigation.vue'
 
-const props = defineProps({
+defineProps({
   view: {
     type: String,
     required: true
@@ -65,25 +65,25 @@ const props = defineProps({
 
 const rowHeight = ref(100)
 
-const currentDay = computed(() => {
-  return format(dateStore().currentDate, 'iiii')
-})
+// const currentDay = computed(() => {
+//   return format(dateStore().currentDate, 'iiii')
+// })
 
-const times = computed(() => {
-  let start_of_day = startOfDay(dateStore().currentDate)
-  let end_of_day = endOfDay(dateStore().currentDate)
-  let meeting_times = []
-  while (start_of_day.getTime() <= end_of_day.getTime()) {
-    meeting_times.push({
-      date: start_of_day,
-      value: format(start_of_day, 'HH:mm'),
-      text: format(start_of_day, 'hh:mm aaa')
-    })
-    start_of_day = addHours(start_of_day, 1)
-  }
+// const times = computed(() => {
+//   let start_of_day = startOfDay(dateStore().currentDate)
+//   let end_of_day = endOfDay(dateStore().currentDate)
+//   let meeting_times = []
+//   while (start_of_day.getTime() <= end_of_day.getTime()) {
+//     meeting_times.push({
+//       date: start_of_day,
+//       value: format(start_of_day, 'HH:mm'),
+//       text: format(start_of_day, 'hh:mm aaa')
+//     })
+//     start_of_day = addHours(start_of_day, 1)
+//   }
 
-  return meeting_times
-})
+//   return meeting_times
+// })
 
 const weekDays = computed(() => {
   var days = []
@@ -102,7 +102,7 @@ const weekDays = computed(() => {
   return days
 })
 
-const weeks = computed(() => {
+const weeks = computed<any>(() => {
   var start_of_week = startOfWeek(dateStore().currentMonth, { weekStartsOn: 0 })
   var add = true
   var weeks = []

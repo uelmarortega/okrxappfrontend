@@ -24,7 +24,7 @@
       :label="'Participant'"
       ref="searchSelect"
       @selected-item="handleSelected"
-      :selected-user-ids="participants.map((participant) => participant.user_id)"
+      :selected-user-ids="participants.map((participant: any) => participant.user_id)"
       useSlot
     >
       <template v-slot:default="item">
@@ -42,7 +42,7 @@
 <script setup lang="ts">
 //npm dependencies
 import { ref, computed, nextTick } from 'vue'
-import { Button, Spinner } from 'flowbite-vue'
+import { Button } from 'flowbite-vue'
 
 //common components
 import UserSearchSelect from '@/components/atomic-design/molecules/UserSearchSelect/index.vue'

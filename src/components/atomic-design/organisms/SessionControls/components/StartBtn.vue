@@ -1,15 +1,17 @@
 <template>
-  <button @click="submit"
-    class="py-1 px-2 text-md focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center text-white bg-success">
+  <button
+    @click="submit"
+    class="py-1 px-2 text-md focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center text-white bg-success"
+  >
     <Fa class="mr-2" :icon="['fal', 'circle-play']" />
     Start
   </button>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { sessionStore } from '@/stores/session/session';
-import { videoRoomStore } from '@/stores/video_room/video_room';
-import { computed, ref } from 'vue';
+import { sessionStore } from '@/stores/session/session'
+import { videoRoomStore } from '@/stores/video_room/video_room'
+import { computed, ref } from 'vue'
 
 const props = defineProps({
   sessionableId: {
@@ -25,24 +27,32 @@ const props = defineProps({
 const emits = defineEmits(['started'])
 
 // computed
-const videoRoom = computed(() => videoRoomStore().entries.find((i: any) => i.video_roomable_id == props.sessionableId && i.video_roomable_type == props.sessionableType))
+const videoRoom = computed(() =>
+  videoRoomStore().entries.find(
+    (i: any) =>
+      i.video_roomable_id == props.sessionableId && i.video_roomable_type == props.sessionableType
+  )
+)
 
 // state
-const forms = ref<Form>(new Form({
-  sessionable_id: null,
-  sessionable_type: null,
-  status: 'in-progress',
-}))
+const form = ref<Form>(
+  new Form({
+    sessionable_id: null,
+    sessionable_type: null,
+    status: 'in-progress'
+  })
+)
 
 // functions
 function submit() {
-  forms.value.sessionable_id = props.sessionableId
-  forms.value.sessionable_type = props.sessionableType
-  forms.value.status = 'in-progress'
+  form.value.sessionable_id = props.sessionableId
+  form.value.sessionable_type = props.sessionableType
+  form.value.status = 'in-progress'
+  form.value.meta = sessionStore().meta
 
   Swal.fire({
     title: 'Are you sure?',
-    text: "Start Huddle Session",
+    text: 'Start Huddle Session',
     icon: 'warning',
     showCancelButton: true,
     confirmButtonColor: '#3085d6',
@@ -51,17 +61,13 @@ function submit() {
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading(),
     preConfirm: () => {
-      return Promise.all([
-        createVideoRoom(),
-        sessionStore().post(forms.value)
-      ])
-    },
+      return Promise.all([createVideoRoom(), sessionStore().post(form.value)])
+    }
   }).then((result) => {
     if (result.isConfirmed) {
       emits('started')
     }
   })
-
 }
 async function createVideoRoom() {
   if (!videoRoom.value) {
@@ -69,7 +75,7 @@ async function createVideoRoom() {
     var form = new Form({
       name: 'Video Room',
       video_roomable_id: props.sessionableId,
-      video_roomable_type: props.sessionableType,
+      video_roomable_type: props.sessionableType
     })
 
     await videoRoomStore().post(form)

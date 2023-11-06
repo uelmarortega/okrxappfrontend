@@ -1,14 +1,17 @@
 <template>
   <div>
     <Input
+      ref="input"
       v-model="form[field]"
-      :class="form.errors && form.errors.has(field) ? ' border-danger' : ''"
+      @keydown="form.errors.clear(field)"
+      :class="form.errors && form.errors.has(field) ? ' !border-danger focus:ring-red-300' : ''"
       :type="type"
       :placeholder="placeholder"
       :autocomplete="autocomplete"
       :readonly="readonly"
       :name="field"
       :size="size"
+      @enter="$emit('enter')"
     />
     <div
       class="text-danger text-base text-center w-full py-2 mt-2 rounded bg-danger/[.15]"
@@ -19,11 +22,13 @@
   </div>
 </template>
 <script setup lang="ts">
+// npm dependencies
+import { type PropType, ref } from 'vue'
+
 // atoms
 import Input from '@/components/atomic-design/atoms/Input.vue'
-import { type PropType } from 'vue';
 
-const props = defineProps({
+defineProps({
   form: {
     type: Object,
     required: true
@@ -49,6 +54,14 @@ const props = defineProps({
   size: {
     type: String as PropType<'sm' | 'md' | 'lg'>,
     default: 'md'
-  },
+  }
+})
+
+const input = ref<InstanceType<typeof Input>>()
+
+defineExpose({
+  focus: () => {
+    input.value?.focus()
+  }
 })
 </script>
