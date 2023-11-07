@@ -22,7 +22,7 @@ import { type PropType } from 'vue'
 // atomic components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 
-const props = defineProps({
+defineProps({
   author: {
     type: Object as PropType<any>,
     required: true

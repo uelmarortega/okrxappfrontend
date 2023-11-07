@@ -117,7 +117,6 @@ import { computed, ref } from 'vue'
 
 //types
 import type { User } from '@/types/User/User'
-import { placements } from '@popperjs/core'
 
 const props = defineProps({
   form: {

@@ -34,7 +34,6 @@ import { isSameDay } from 'date-fns'
 import { computed, type PropType } from 'vue'
 import Avatar from '../atoms/Avatar.vue'
 import type { User } from '@/types/User/User'
-import Tooltip from '@/components/atomic-design/atoms/Tooltip.vue'
 
 // stores
 import { organizationUserPresenceStore } from '@/stores/organization/organization_user_presence'
