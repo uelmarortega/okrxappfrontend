@@ -50,7 +50,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 
 // stores

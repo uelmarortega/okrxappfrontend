@@ -3,7 +3,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { onMounted, ref } from 'vue';
+import { ref } from 'vue';
 
 // stores
 import { agendaItemStore } from '@/stores/macro/agenda_item';
