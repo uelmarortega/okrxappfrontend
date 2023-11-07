@@ -71,7 +71,7 @@ const isBirthdayToday = computed(() => {
 })
 
 const tooltipContent = computed(() => {
-  if (isOnline) {
+  if (isOnline.value) {
     return `<div class="text-success">online</div>`
   } else {
     return `<div class="text-danger">offline</div>`
