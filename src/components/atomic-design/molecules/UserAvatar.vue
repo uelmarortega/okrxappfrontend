@@ -1,50 +1,27 @@
 <template>
   <div class="relative">
     <Avatar v-if="user && user.picture_url" :value="user.picture_url" />
-    <div
-      v-else
-      class="flex rounded-full bg-slate-50 border text-slate-950"
-      :style="{
-        width: `${props.size}px`,
-        height: `${props.size}px`,
-        fontSize: `${props.size / 2.5}px`
-      }"
-    >
+    <div v-else class="flex rounded-full bg-slate-50 border text-slate-950" :style="{
+      width: `${props.size}px`,
+      height: `${props.size}px`,
+      fontSize: `${props.size / 2.5}px`
+    }">
       <div v-if="user && user.profile" class="absolute-center font-semibold uppercase">
         {{ user.profile?.initials }}
       </div>
     </div>
 
-    <div
-      :id="'active-indicator-' + user.profile?.user_id"
-      v-if="isShowOnlineIndicator"
-      class="active-indicator"
-    >
+    <div :id="'active-indicator-' + user.profile?.user_id" v-if="isShowOnlineIndicator" class="active-indicator"
+      v-tippy="{ content: tooltipContent, placement: 'top' }">
       <div :class="isOnline ? 'bg-success' : 'bg-danger'" :style="{
         width: `${props.size / 3}px`,
         height: `${props.size / 3}px`
       }"></div>
     </div>
 
-    <Tooltip
-      v-if="isShowOnlineIndicator"
-      ref="tooltip"
-      :triggerElId="'active-indicator-' + user.profile?.user_id"
-      placement="top"
-      size="sm"
-      class="w-[60px] text-center"
-    >
-      <div :class="isOnline ? 'text-success' : 'text-danger'">
-        {{ isOnline ? 'online' : 'offline' }}
-      </div>
-    </Tooltip>
-
     <!-- birthday indicator -->
-    <div
-      :id="'birthday-indicator-' + user.profile?.user_id"
-      v-if="isBirthdayToday"
-      class="birthday-indicator text-danger"
-    >
+    <div :id="'birthday-indicator-' + user.profile?.user_id" v-if="isBirthdayToday"
+      class="birthday-indicator text-danger">
       <Fa :icon="['fas', 'cake-candles']" />
     </div>
   </div>
@@ -92,6 +69,14 @@ const isBirthdayToday = computed(() => {
   }
 
   return null
+})
+
+const tooltipContent = computed(() => {
+  if (isOnline) {
+    return `<div class="text-success">online</div>`
+  } else {
+    return `<div class="text-danger">offline</div>`
+  }
 })
 </script>
 
