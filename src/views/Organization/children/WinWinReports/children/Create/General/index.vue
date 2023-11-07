@@ -73,13 +73,13 @@
 
       <div class="flex space-x-2">
         <div class="space-y-1 w-1/2">
-          <label for="employee_start_date" class="text-[.875rem] text-gray-600 font-normal leading-normal">
+          <label for="employment_date" class="text-[.875rem] text-gray-600 font-normal leading-normal">
             Employee Start Date
           </label>
           <DatePicker
-            id="employee_start_date"
+            id="employment_date"
             :form="form"
-            field="employee_start_date"
+            field="employment_date"
             :expanded="false"
           />
         </div>
