@@ -1,22 +1,12 @@
 <template>
   <div>
-    <Input
-      ref="input"
-      v-model="form[field]"
-      @keydown="form.errors.clear(field)"
-      :class="form.errors && form.errors.has(field) ? ' !border-danger focus:ring-red-300' : ''"
-      :type="type"
-      :placeholder="placeholder"
-      :autocomplete="autocomplete"
-      :readonly="readonly"
-      :name="field"
-      :size="size"
-      @enter="$emit('enter')"
-    />
-    <div
-      class="text-danger text-base text-center w-full py-2 mt-2 rounded bg-danger/[.15]"
-      v-if="form.errors && form.errors.has(field)"
-    >
+    <Input ref="input" v-model="form[field]" @keydown="form.errors.clear(field)"
+      :disabled="disabled"
+      :class="(form.errors && form.errors.has(field) ? ' !border-danger focus:ring-red-300' : '') + ' ' + inputClass"
+      :type="type" :placeholder="placeholder" :autocomplete="autocomplete" :readonly="readonly" :name="field" :size="size"
+      @enter="$emit('enter')" />
+    <div class="text-danger text-base text-center w-full py-2 mt-2 rounded bg-danger/[.15]"
+      v-if="form.errors && form.errors.has(field)">
       {{ form.errors.get(field) }}
     </div>
   </div>
@@ -54,7 +44,14 @@ defineProps({
   size: {
     type: String as PropType<'sm' | 'md' | 'lg'>,
     default: 'md'
-  }
+  },
+  inputClass: {
+    type: String,
+    default: ''
+  },
+  disabled: {
+    type: Boolean
+  },
 })
 
 const input = ref<InstanceType<typeof Input>>()

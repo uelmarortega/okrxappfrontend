@@ -23,4 +23,8 @@ export default class Form extends FormBase {
   fill(...args: any[]) {
     return super.fill(...args)
   }
+
+  reset() {
+    return super.reset()
+  }
 }

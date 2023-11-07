@@ -5,7 +5,7 @@
         <Spinner />
       </div>
     </div>
-    <button v-else @click="createSession" class="text-primary">Write a Check-in</button>
+    <button v-else @click="createSession" class="text-primary">{{ label }}</button>
   </div>
 </template>
 <script setup lang="ts">
@@ -25,6 +25,10 @@ import { sessionStore } from '@/stores/session/session'
 const props = defineProps({
   oneOnOne: {
     type: Object as PropType<OneOnOne>,
+    required: true
+  },
+  label: {
+    type: String,
     required: true
   }
 })

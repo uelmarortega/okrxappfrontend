@@ -90,7 +90,8 @@ import {
   faTimer,
   faAngleUp,
   faAngleDown,
-  faCopy
+  faCopy,
+  faHandPointUp,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -305,7 +306,8 @@ library.add(
   faMessagesDuotone,
   faCalendarSolid,
   faAngleUp,
-  faAngleDown
+  faAngleDown,
+  faHandPointUp,
 )
 
 export default {

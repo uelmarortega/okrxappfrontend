@@ -9,7 +9,7 @@
 
       <template #content>
         <div class="flex">
-          <VDatePicker class="mx-auto" borderless v-model="oneOnOneStore().currentDate" mode="date" />
+          <VDatePicker v-model="module" class="mx-auto" borderless mode="date" />
         </div>
       </template>
     </Dropdown>
@@ -21,7 +21,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { onMounted, watch, type PropType, computed } from 'vue'
+import { onMounted, type PropType, computed, ref } from 'vue'
 
 // composables
 import { useDateFormatter } from '@/composables/utils/useDateFormatter'
@@ -31,39 +31,30 @@ import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 
 // common components
 import Dropdown from '@/components/atomic-design/atoms/Dropdown.vue'
-import { sessionStore } from '@/stores/session/session';
-import { format, isSameDay, startOfDay } from 'date-fns';
+import { isSameDay, startOfDay } from 'date-fns';
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne';
 import { timerStore } from '@/stores/timer';
 
-const props = defineProps({
+defineProps({
   oneOnOne: {
     type: Object as PropType<OneOnOne>,
     required: true
   }
 })
 
+// states
+const module = ref<Date>()
+
 // computed
 const isToday = computed(() => isSameDay(timerStore().date, oneOnOneStore().currentDate))
 
-// functiosn
+// functions
 function setToToday() {
   oneOnOneStore().setCurrentDate(startOfDay(new Date))
 }
 
 onMounted(() => {
   oneOnOneStore().setCurrentDate(new Date())
-})
-
-watch(() => oneOnOneStore().currentDate, () => {
-  console.log(oneOnOneStore().currentDate)
-  sessionStore().get({
-    params: {
-      sessionable_id: props.oneOnOne.one_on_one_id,
-      sessionable_type: 'one_on_one',
-      session_date: format(oneOnOneStore().currentDate, 'yyyy-MM-dd')
-    },
-    use_fetch_history: true
-  })
+  module.value = oneOnOneStore().currentDate
 })
 </script>
