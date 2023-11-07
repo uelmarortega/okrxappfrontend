@@ -1,5 +1,5 @@
 <template>
-  <PerfectScrollbar class="!absolute w-full h-full p-4">
+  <div class="p-4">
     <div class="container" v-if="currentSession">
       <div class="text-lg font-semibold mb-5">Team Member Check-in</div>
 
@@ -30,10 +30,10 @@
           Check-ins allow for ongoing communication between a manager and a team member, ensuring
           that they feel valued, heard, and supported.
         </div>
-        <CreateSession :one-on-one="oneOnOne" />
+        <CreateSession label="Write a Check-in" :one-on-one="oneOnOne" />
       </div>
     </div>
-  </PerfectScrollbar>
+  </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
@@ -48,7 +48,7 @@ import { sessionStore } from '@/stores/session/session'
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 
 // relative components
-import CreateSession from './components/CreateSession.vue'
+import CreateSession from '../CreateSession.vue'
 import ReleaseWord from './components/ReleaseWord.vue'
 import PowerWord from './components/PowerWord.vue'
 import MemberFeeling from './components/MemberFeeling.vue'

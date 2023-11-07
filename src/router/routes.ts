@@ -243,6 +243,14 @@ export default <RouteRecordRaw[]>[
                   )
               },
               {
+                path: 'action_items',
+                name: 'one_on_one.action_items',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/OneOnOnes/children/Detail/children/ActionItems/index.vue'
+                  )
+              },
+              {
                 path: 'task_priorities',
                 name: 'one_on_one.task_priorities',
                 component: () =>
