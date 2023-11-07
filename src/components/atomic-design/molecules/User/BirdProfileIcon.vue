@@ -12,10 +12,6 @@ import { type PropType, computed, ref } from 'vue';
 //type
 import type { User } from '@/types/User/User';
 
-
-//atomic 
-import Tooltip from '../../atoms/Tooltip.vue';
-
 const props = defineProps({
     user: {
         type: Object as PropType<User>,
