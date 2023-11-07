@@ -15,7 +15,7 @@
           <UserAvatar
             :user="user"
             :size="90"
-            class="w-20 h-20 bg-gray-100 text-center border border-gray-300 rounded-full relative overflow-hidden mx-auto"
+            class="w-[90px] h-[90px] bg-gray-100 text-center border border-gray-300 rounded-full relative overflow-hidden mx-auto"
           />
 
           <h6 class="text-gray-900 capitalize mb-1 mt-2 font-medium" v-if="profile">

@@ -8,15 +8,24 @@ import { usePictureFormatter } from '@/composables/utils/usePictureFormatter'
  * @returns {object}
  */
 export const useFileUploader = () => {
-  const uploadHandler = (file, options = {}) => {
+  type options = {
+    progress?: any,
+    abort_controller?: AbortController | null,
+    signedStorageUrl?: any
+    [key:string] :any
+  }
+
+  const uploadHandler = (file: any, options:options = {}) => {
     return new Promise((resolve, reject) => {
       Vapor.store(file, {
         progress: progress => {
+         
           if (options.progress) {
             options.progress(progress);
           }
         },
-        signal: options.abort_controller ? options.abort_controller.signal : null,
+         //  @ts-ignore
+        signal:options.abort_controller ? options.abort_controller.signal : undefined,
         signedStorageUrl: import.meta.env.VITE_BACKEND_URL+(options?.signedStorageUrl || '/api/vapor/signed-storage-url'),
         headers: {
           Authorization: `Bearer ${authStore().token}`
@@ -30,15 +39,16 @@ export const useFileUploader = () => {
     })
   }
 
-  const createThumbnail = (canvas:any, options = {}) => {
+  const createThumbnail = (canvas:any, options:options = {}) => {
     return new Promise((resolve, reject) => {
+       //  @ts-ignore
       Vapor.store(usePictureFormatter().dataURLToBlob(usePictureFormatter().downScaleCanvas(canvas, 0.5).toDataURL('image/jpeg')), {
         progress: progress => {
           if (options.progress) {
             options.progress(progress);
           }
         },
-        signal: options.abort_controller ? options.abort_controller.signal : null,
+        signal: options.abort_controller ? options.abort_controller.signal : undefined,
         signedStorageUrl: import.meta.env.VITE_BACKEND_URL+(options?.signedStorageUrl || '/api/vapor/signed-storage-url'),
         headers: {
           Authorization: `Bearer ${authStore().token}`

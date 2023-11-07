@@ -15,6 +15,7 @@ export const usePictureFormatter = () => {
         }
 
         const blob = new Blob([ab], {type: mimeString});
+        //@ts-ignore
         blob.name = 'blob.'+mimeString.split('/')[1]
         return blob
       } catch (err) {
@@ -132,7 +133,7 @@ export const usePictureFormatter = () => {
           var resCV = document.createElement('canvas');
           resCV.width = tw;
           resCV.height = th;
-          var resCtx = resCV.getContext('2d');
+          var resCtx = resCV.getContext('2d')!;
           var imgRes = resCtx.getImageData(0, 0, tw, th);
           var tByteBuffer = imgRes.data;
           // convert float32 array into a UInt8Clamped Array
