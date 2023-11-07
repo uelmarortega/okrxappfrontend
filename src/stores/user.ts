@@ -97,7 +97,6 @@ export const userStore = defineStore('user', () => {
     id: number,
     form: { post: (arg0: string, arg1: { signal: any }) => Promise<{ data: { data: any } }> },
     abort_controller: AbortController | null = null,
-    immediate: boolean = false
   ) => {
     return new Promise((resolve, reject) => {
       form
@@ -117,7 +116,6 @@ export const userStore = defineStore('user', () => {
   const removeAvatar = (
     id: number,
     abort_controller: AbortController | null = null,
-    immediate: boolean = false
   ) => {
     return new Promise((resolve, reject) => {
       axios

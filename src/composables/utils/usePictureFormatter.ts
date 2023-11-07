@@ -10,7 +10,7 @@ export const usePictureFormatter = () => {
           // write the bytes of the string to an ArrayBuffer
         const ab = new ArrayBuffer(byteString.length);
         const ia = new Uint8Array(ab);
-        for (var i = 0; i < byteString.length; i++) {
+        for (let i = 0; i < byteString.length; i++) {
             ia[i] = byteString.charCodeAt(i);
         }
 
@@ -26,23 +26,23 @@ export const usePictureFormatter = () => {
     const downScaleCanvas = (cv:any, scale:any) => {
       try {
         if (!(scale < 1) || !(scale > 0)) throw ('scale must be a positive number <1 ');
-          var sqScale = scale * scale; // square scale = area of source pixel within target
-          var sw = cv.width; // source image width
-          var sh = cv.height; // source image height
-          var tw = Math.floor(sw * scale); // target image width
-          var th = Math.floor(sh * scale); // target image height
-          var sx = 0, sy = 0, sIndex = 0; // source x,y, index within source array
-          var tx = 0, ty = 0, yIndex = 0, tIndex = 0; // target x,y, x,y index within target array
-          var tX = 0, tY = 0; // rounded tx, ty
-          var w = 0, nw = 0, wx = 0, nwx = 0, wy = 0, nwy = 0; // weight / next weight x / y
+          const sqScale = scale * scale; // square scale = area of source pixel within target
+          const sw = cv.width; // source image width
+          const sh = cv.height; // source image height
+          const tw = Math.floor(sw * scale); // target image width
+          const th = Math.floor(sh * scale); // target image height
+          let sx = 0, sy = 0, sIndex = 0; // source x,y, index within source array
+          let tx = 0, ty = 0, yIndex = 0, tIndex = 0; // target x,y, x,y index within target array
+          let tX = 0, tY = 0; // rounded tx, ty
+          let w = 0, nw = 0, wx = 0, nwx = 0, wy = 0, nwy = 0; // weight / next weight x / y
           // weight is weight of current source point within target.
           // next weight is weight of current source point within next target's point.
-          var crossX = false; // does scaled px cross its current px right border ?
-          var crossY = false; // does scaled px cross its current px bottom border ?
-          var sBuffer = cv.getContext('2d').
+          let crossX = false; // does scaled px cross its current px right border ?
+          let crossY = false; // does scaled px cross its current px bottom border ?
+          const sBuffer = cv.getContext('2d').
           getImageData(0, 0, sw, sh).data; // source buffer 8 bit rgba
-          var tBuffer = new Float32Array(3 * tw * th); // target buffer Float32 rgb
-          var sR = 0, sG = 0,  sB = 0; // source's current point r,g,b
+          const tBuffer = new Float32Array(3 * tw * th); // target buffer Float32 rgb
+          let sR = 0, sG = 0,  sB = 0; // source's current point r,g,b
           /* untested !
           var sA = 0;  //source alpha  */    
 
@@ -130,14 +130,14 @@ export const usePictureFormatter = () => {
           } // end for sy
 
           // create result canvas
-          var resCV = document.createElement('canvas');
+          const resCV = document.createElement('canvas');
           resCV.width = tw;
           resCV.height = th;
-          var resCtx = resCV.getContext('2d')!;
-          var imgRes = resCtx.getImageData(0, 0, tw, th);
-          var tByteBuffer = imgRes.data;
+          const resCtx = resCV.getContext('2d')!;
+          const imgRes = resCtx.getImageData(0, 0, tw, th);
+          const tByteBuffer = imgRes.data;
           // convert float32 array into a UInt8Clamped Array
-          var pxIndex = 0; //  
+          let pxIndex = 0; //  
           for (sIndex = 0, tIndex = 0; pxIndex < tw * th; sIndex += 3, tIndex += 4, pxIndex++) {
               tByteBuffer[tIndex] = Math.ceil(tBuffer[sIndex]);
               tByteBuffer[tIndex + 1] = Math.ceil(tBuffer[sIndex + 1]);

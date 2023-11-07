@@ -91,7 +91,7 @@ function uploadHandler(data: any) {
   useFileUploader().uploadHandler(
     usePictureFormatter().dataURLToBlob(canvas.toDataURL('image/jpeg')),
     {
-      progress: (progress:any) => {
+      progress: () => {
         ///
       },
     }).then((response : any) => {
