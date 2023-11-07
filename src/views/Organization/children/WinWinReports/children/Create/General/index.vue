@@ -76,12 +76,7 @@
           <label for="employment_date" class="text-[.875rem] text-gray-600 font-normal leading-normal">
             Employee Start Date
           </label>
-          <DatePicker
-            id="employment_date"
-            :form="form"
-            field="employment_date"
-            :expanded="false"
-          />
+          <DatePicker id="employment_date" :form="form" field="employment_date" :expanded="false" />
         </div>
         <div class="space-y-1">
           <label for="period_covered" class="text-[.875rem] text-gray-600 font-normal leading-normal">
@@ -107,11 +102,8 @@
         <label for="observers" class="text-[.875rem] text-gray-600 font-normal leading-normal">
           Observers
         </label>
-        <UserList :user-list="selectedObservers" @remove="handleRemoveObserver"
+        <UserList label="Add Observer" :user-list="selectedObservers" @remove="handleRemoveObserver"
           @add-user="multipleUserSelectorModal?.show" />
-        <Tooltip ref="tooltip" placement="right" triggerElId="add_observer" size="sm" class="w-[105px]">
-          <span class="capitalize">Add Observer</span>
-        </Tooltip>
       </div>
     </div>
     <MultipleSelectorModal ref="multipleUserSelectorModal" label="Select Observers" :exclude-user-ids="selectedUserIds"
@@ -127,7 +119,6 @@ import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 import ClientSearchSelect from '@/components/atomic-design/molecules/ClientSearchSelect.vue'
 import Select from '@/components/atomic-design/atoms/Select.vue'
 import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
-import Tooltip from '@/components/atomic-design/atoms/Tooltip.vue'
 import UserList from './components/UserList.vue'
 import MultipleSelectorModal from '@/components/atomic-design/molecules/User/MultipleSelectorModal/index.vue'
 
