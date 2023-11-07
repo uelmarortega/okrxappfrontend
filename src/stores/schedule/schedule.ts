@@ -1,5 +1,5 @@
 import useCrud from '@/composables/pinia/useCrud'
-import { defineStore } from "pinia";
+import { defineStore } from 'pinia'
 
 export const scheduleStore = defineStore('schedule', () => {
   const crud = useCrud({

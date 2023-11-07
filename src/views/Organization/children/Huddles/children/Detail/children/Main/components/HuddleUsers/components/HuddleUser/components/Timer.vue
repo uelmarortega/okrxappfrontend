@@ -1,36 +1,46 @@
 <template>
   <div v-if="sessionAttendance" class="flex items-center">
-    <div class="text-gray-400 text-sm">
-      {{ allocatedMinutes }} minutes
-    </div>
+    <div class="text-gray-400 text-sm">{{ allocatedMinutes }} minutes</div>
     <div v-if="session?.status == SessionStatus.InProgress">
-      <button @click="toggleTimer"
-        class="block relative ml-2 h-[14px] w-[14px] rounded-full text-inherit focus:ring-4 focus:ring-blue-200">
-        <Fa v-if="timer?.status == TimerStatus.InProgress" class="absolute-center text-danger"
-          :icon="['fal', 'circle-stop']" />
+      <button
+        @click="toggleTimer"
+        class="block relative ml-2 h-[14px] w-[14px] rounded-full text-inherit focus:ring-4 focus:ring-blue-200"
+      >
+        <Fa
+          v-if="timer?.status == TimerStatus.InProgress"
+          class="absolute-center text-danger"
+          :icon="['fal', 'circle-stop']"
+        />
         <Fa v-else class="absolute-center" :icon="['fal', 'circle-play']" />
       </button>
     </div>
-    <div v-if="timer" class="progress-line absolute w-full h-[1px] bg-gray-300 left-0 bottom-[-5px]">
-      <div :style="`width: ${progress}%`" :class="timer?.status == TimerStatus.InProgress ? 'bg-success' : 'bg-gray-400'" class="thumb absolute top-[50%] translate-y-[-50%] left-0 h-[2px]"></div>
+    <div
+      v-if="timer"
+      class="progress-line absolute w-full h-[1px] bg-gray-300 left-0 bottom-[-5px]"
+    >
+      <div
+        :style="`width: ${progress}%`"
+        :class="timer?.status == TimerStatus.InProgress ? 'bg-success' : 'bg-gray-400'"
+        class="thumb absolute top-[50%] translate-y-[-50%] left-0 h-[2px]"
+      ></div>
     </div>
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { type PropType, computed, ref } from 'vue';
+import { type PropType, computed, ref } from 'vue'
 
 // types
-import type { HuddleUser } from '@/types/Huddle/HuddleUser';
-import type { Huddle } from '@/types/Huddle/Huddle';
-import TimerType from '@/enum/modules/timer/TimerType';
-import { sessionAttendanceStore } from '@/stores/session/session_attendance';
-import { timerStore } from '@/stores/timer';
-import TimerStatus from '@/enum/modules/timer/TimerStatus';
-import TimerPurpose from '@/enum/modules/timer/TimerPurpose';
-import useTimer from '@/composables/utils/Timer/useTimer';
-import { sessionStore } from '@/stores/session/session';
-import SessionStatus from '@/enum/modules/session/SessionStatus';
+import type { HuddleUser } from '@/types/Huddle/HuddleUser'
+import type { Huddle } from '@/types/Huddle/Huddle'
+import TimerType from '@/enum/modules/timer/TimerType'
+import { sessionAttendanceStore } from '@/stores/session/session_attendance'
+import { timerStore } from '@/stores/timer'
+import TimerStatus from '@/enum/modules/timer/TimerStatus'
+import TimerPurpose from '@/enum/modules/timer/TimerPurpose'
+import useTimer from '@/composables/utils/Timer/useTimer'
+import { sessionStore } from '@/stores/session/session'
+import SessionStatus from '@/enum/modules/session/SessionStatus'
 
 const props = defineProps({
   huddleUser: {
@@ -45,18 +55,30 @@ const props = defineProps({
 
 // computed
 const session = computed(() => sessionStore().currentSession)
-const allocatedMinutes = computed(() => props.huddleUser.report_minutes || props.huddle.default_report_minutes_per_member)
-const sessionAttendance = computed(() => sessionAttendanceStore().getSessionAttendance(props.huddleUser.user_id))
+const allocatedMinutes = computed(
+  () => props.huddleUser.report_minutes || props.huddle.default_report_minutes_per_member
+)
+const sessionAttendance = computed(() =>
+  sessionAttendanceStore().getSessionAttendance(props.huddleUser.user_id)
+)
 const allocatedTimeInMilliseconds = computed(() => allocatedMinutes.value * 60 * 1000)
-const timer = computed(() => timerStore().entries.find(
-  i => i.timerable_id == sessionAttendance.value?.session_attendance_id
-    && i.timerable_type == 'session_attendance'
-    && i.type == TimerType.Countdown
-    && i.purpose == TimerPurpose.HuddleReporting
-))
-const timeRun = computed(() => { if (timer.value) { return useTimer().getTotalTimeRun(timer.value) } return 0 })
+const timer = computed(() =>
+  timerStore().entries.find(
+    (i) =>
+      i.timerable_id == sessionAttendance.value?.session_attendance_id &&
+      i.timerable_type == 'session_attendance' &&
+      i.type == TimerType.Countdown &&
+      i.purpose == TimerPurpose.HuddleReporting
+  )
+)
+const timeRun = computed(() => {
+  if (timer.value) {
+    return useTimer().getTotalTimeRun(timer.value)
+  }
+  return 0
+})
 const progress = computed(() => {
-  const _progress = Math.floor(timeRun.value / allocatedTimeInMilliseconds.value * 100)
+  const _progress = Math.floor((timeRun.value / allocatedTimeInMilliseconds.value) * 100)
 
   if (_progress > 100) {
     return 100
@@ -65,14 +87,16 @@ const progress = computed(() => {
 })
 
 // states
-const form = ref<Form>(new Form({
-  timerable_id: null,
-  timerable_type: null,
-  type: TimerType.Countdown,
-  allocated_time: null,
-  status: TimerStatus.InProgress,
-  purpose: TimerPurpose.HuddleReporting,
-}))
+const form = ref<Form>(
+  new Form({
+    timerable_id: null,
+    timerable_type: null,
+    type: TimerType.Countdown,
+    allocated_time: null,
+    status: TimerStatus.InProgress,
+    purpose: TimerPurpose.HuddleReporting
+  })
+)
 
 // functions
 function toggleTimer() {

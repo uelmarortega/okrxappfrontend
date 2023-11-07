@@ -14,7 +14,6 @@
 
 <script setup>
 import { onMounted, computed, ref, onBeforeUnmount } from 'vue'
-import { initTooltips } from 'flowbite'
 
 const props = defineProps({
   id: String,
@@ -33,7 +32,6 @@ const props = defineProps({
 })
 
 const tooltipEl = ref(null)
-const tooltip = ref(null)
 
 const padding = computed(() => {
   if (props.size === 'sm') {
@@ -43,6 +41,7 @@ const padding = computed(() => {
   } else if (props.size === 'lg') {
     return 'py-4'
   }
+  return
 })
 
 const theming = computed(() => {
@@ -51,6 +50,7 @@ const theming = computed(() => {
   } else if (props.theme === 'dark') {
     return ' text-white bg-gray-900'
   }
+  return
 })
 
 // function show() {

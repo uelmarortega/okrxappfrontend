@@ -1,4 +1,4 @@
-import { authStore } from "@/stores/auth"
+import { authStore } from '@/stores/auth'
 
 export default function useTimezone() {
   function getOrganizationTimezone(organization: any) {

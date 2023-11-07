@@ -8,4 +8,4 @@ enum TaskStatus {
   Completed = 'completed'
 }
 
-export default TaskStatus;
+export default TaskStatus

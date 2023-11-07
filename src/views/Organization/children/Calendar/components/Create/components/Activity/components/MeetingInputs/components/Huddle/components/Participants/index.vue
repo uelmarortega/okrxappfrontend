@@ -1,32 +1,16 @@
 <template>
   <div class="mb-2">
     <div class="mb-2">
-      <Participant
-        :participants="participants"
-        :participant="huddle_user"
-        v-for="huddle_user in huddleUsers"
-        :key="huddle_user.user.user_id"
-      />
+      <Participant :participants="participants" :participant="huddle_user" v-for="huddle_user in huddleUsers"
+        :key="huddle_user.user.user_id" />
     </div>
-    <Button
-      type="button"
-      @click="add"
-      v-if="isAdding == false"
-      outline
-      color="light"
-      class="border rounded-[50px] bg-slate-50 hover:bg-slate-100 !px-3"
-    >
-      <Fa :icon="['fal', 'user-plus']" class="text-gray-600 mr-2" />Add Participant</Button
-    >
+    <Button type="button" @click="add" v-if="isAdding == false" outline color="light"
+      class="border rounded-[50px] bg-slate-50 hover:bg-slate-100 !px-3">
+      <Fa :icon="['fal', 'user-plus']" class="text-gray-600 mr-2" />Add Participant
+    </Button>
 
-    <UserSearchSelect
-      v-if="isAdding"
-      :label="'Participant'"
-      ref="searchSelect"
-      @selected-item="handleSelected"
-      :selected-user-ids="participants.map((participant) => participant.user_id)"
-      useSlot
-    >
+    <UserSearchSelect v-if="isAdding" :label="'Participant'" ref="searchSelect" :selected-user-ids="selectedUserIds"
+      @selected-item="handleSelected" useSlot>
       <template v-slot:default="item">
         <div class="mr-1">
           <UserAvatar class="rounded-full" :size="32" :user="item" />
@@ -53,7 +37,7 @@ import Participant from './components/Participant.vue'
 
 const isAdding = ref(false)
 const searchSelect: any = ref(null)
-
+const selectedUserIds = ref<number[]>([])
 const props = defineProps({
   form: {
     type: Object,
@@ -86,5 +70,8 @@ function handleSelected(item: any) {
     //clear search result
     searchSelect.value.clear()
   })
+
+  selectedUserIds.value.push(item.user_id)
+  console.log("selected:::", selectedUserIds.value)
 }
 </script>

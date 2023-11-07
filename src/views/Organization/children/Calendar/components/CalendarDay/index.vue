@@ -43,7 +43,7 @@ import Row from './components/Row/index.vue'
 import CalendarItems from './components/CalendarItems/index.vue'
 import DateNavigation from '../DateNavigation.vue'
 
-const props = defineProps({
+defineProps({
   view: {
     type: String,
     required: true
@@ -85,7 +85,7 @@ function fetch() {
       eager_loads: ['authScheduleUser'],
       date: format(dateStore().currentDate, 'yyyy-MM-dd'),
       not_paginated: true,
-      user_id: authStore().user.user_id
+      user_id: authStore().user?.user_id
     }
   })
 

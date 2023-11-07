@@ -15,13 +15,13 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { onMounted } from 'vue';
+import { onMounted } from 'vue'
 
 // composables
-import { useDateFormatter } from '@/composables/utils/useDateFormatter';
+import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 
 // stores
-import { oneOnOneStore } from '@/stores/one_on_one/one_on_one';
+import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 
 // common components
 import Dropdown from '@/components/atomic-design/atoms/Dropdown.vue'

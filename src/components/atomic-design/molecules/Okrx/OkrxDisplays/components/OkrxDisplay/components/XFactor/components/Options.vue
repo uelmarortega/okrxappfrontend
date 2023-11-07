@@ -18,22 +18,22 @@
 <script setup lang="ts">
 // npm dependencies
 import { Dropdown, ListGroup, ListGroupItem } from 'flowbite-vue'
-import Swal from 'sweetalert2';
+import Swal from 'sweetalert2'
 
 // store
-import { okrxStore } from '@/stores/okrx/okrx';
+import { okrxStore } from '@/stores/okrx/okrx'
 
 const props = defineProps({
   okrx: {
     type: Object,
     required: true
-  },
+  }
 })
 
 function remove() {
   Swal.fire({
     title: 'Are you sure?',
-    text: "This cannot be undone.",
+    text: 'This cannot be undone.',
     icon: 'warning',
     showCancelButton: true,
     confirmButtonColor: '#3085d6',
@@ -43,14 +43,10 @@ function remove() {
     allowOutsideClick: () => !Swal.isLoading(),
     preConfirm: () => {
       return okrxStore().delete(props.okrx.okrx_id)
-    },
+    }
   }).then((result) => {
     if (result.isConfirmed) {
-      Swal.fire(
-        'Removed!',
-        'OKRx Removed.',
-        'success'
-      )
+      Swal.fire('Removed!', 'OKRx Removed.', 'success')
     }
   })
 }

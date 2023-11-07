@@ -1,6 +1,13 @@
 <template>
   <div>
-    <Create :menus="menuItems" :module-name="moduleName" :module-list="moduleList" :form="form" />
+    <Create
+      :menus="menuItems"
+      :module-name="moduleName"
+      :module-list="moduleList"
+      :form="form"
+      :store="huddleStore()"
+      @successful="(data) => router.push({ name: 'huddle', params: { huddle_id: data.huddle_id } })"
+    />
   </div>
 </template>
 
@@ -10,91 +17,113 @@ import { ref } from 'vue'
 import Form from '@/lib/Form'
 import { authStore } from '@/stores/auth'
 import { start_time, end_time } from '@/composables/utils/useDefaultScheduleTime'
+import { format } from 'date-fns'
+
+//store
+import { huddleStore } from '@/stores/huddle/huddle'
+import { useRouter } from 'vue-router'
 
 // common components
 import Create from '@/components/atomic-design/molecules/Create/index.vue'
 
-const menuItems = ref<{ name: String; link: String }[]>([])
-menuItems.value = [
+const menuItems = ref<{ name: String; link: String; fields: Array<string> }[]>([
   {
     name: 'General',
-    link: 'huddles.create.general'
+    link: 'huddles.create.general',
+    fields: [
+      'name',
+      'team_name',
+      'department_id',
+      'coach_id',
+      'client_id',
+      'client_data_sharing',
+      'task_priority_format'
+    ]
   },
   {
     name: 'Members',
-    link: 'huddles.create.members'
+    link: 'huddles.create.members',
+    fields: ['members']
   },
   {
     name: 'Schedule',
-    link: 'huddles.create.schedule'
+    link: 'huddles.create.schedule',
+    fields: [
+      'start_date',
+      'frequency',
+      'frequency_number',
+      'frequency_days',
+      'start_time',
+      'end_time',
+      'enable_reminder',
+      'remind_minutes',
+      'default_duration_per_member',
+      'notify_users'
+    ]
   },
   {
     name: 'Team Purpose',
-    link: 'huddles.create.purpose'
+    link: 'huddles.create.purpose',
+    fields: ['team_purpose']
   },
   {
     name: 'Misc',
-    link: 'huddles.create.misc'
+    link: 'huddles.create.misc',
+    fields: ['rotation_enabled', 'rotation_frequency', 'rotation_type']
   }
-]
+])
 
+const router = useRouter()
 const moduleName = ref('Huddle')
 const moduleList = ref('huddles.list')
 
 const form: any = ref(
   new Form({
+    //details
     name: null,
+    team_name: null,
+    team_purpose: null,
     department_id: null,
     coach_id: null,
     client_id: null,
-    data_sharing: null,
-    functional_team: null,
-    team_name: null,
-    manifesto: null,
-    huddle_format: '1-3-5-model',
-    task_priority_colors: { '1_big': '#0FBCF9', '3_medium': '#FFC048', '5_small': '#FA4D95' },
-    passcode: null,
-    weekends: true,
-    weekdays: false,
-    specific_days: false,
+    client_data_sharing: 'only-client-facing-team-member',
+    task_priority_format: '1-3-5-model',
+    default_duration_per_member: 2,
+    rotation_enabled: false,
+    rotation_type: 'loop',
+    rotation_frequency: 'adhoc',
     members: [
       {
-        user_id: authStore().user.user_id,
-        member_report_duration: null,
+        user_id: authStore().user?.user_id,
+        report_minutes: 2,
         role: 'leader',
-        sort: 1
+        order: 1
       }
     ],
-    time: '07:30',
-    default_duration_per_member: 2,
-    remind: true,
-    remind_minutes: 15,
-    allow_notes: false,
-    notify_users: true,
-    start_automatically: false,
-    huddle_tabs: ['kanban', 'top-3'],
-    presenters_rotation_frequency: 'adhoc',
-    presenters_rotation: 'loop',
-    presenters_rotation_enabled: false,
 
     // schedule fields
-    start_date: null,
+    start_date: format(new Date(), 'yyyy-MM-dd'),
     start_time: start_time,
     end_time: end_time,
 
+    //notifications
+    enable_reminder: true,
+    remind_minutes: 15,
+    allow_notes: false,
+    start_automatically: false,
+    notify_users: true,
+
+    //frequency
     is_recurring: true,
     frequency: 'week',
     frequency_number: 1,
-    frequency_on: null,
     frequency_days: [
       { alias: 'M', name: 'Monday', day_of_week: 'day-2' },
       { alias: 'T', name: 'Tuesday', day_of_week: 'day-3' },
       { alias: 'W', name: 'Wednesday', day_of_week: 'day-4' },
       { alias: 'Th', name: 'Thursday', day_of_week: 'day-5' },
-      { alias: 'F', name: 'Friday', day_of_week: 'day-6' },
-    ],
-
-    eager_loads: ['schedule.authScheduleUser']
+      { alias: 'F', name: 'Friday', day_of_week: 'day-6' }
+    ]
   })
 )
 </script>

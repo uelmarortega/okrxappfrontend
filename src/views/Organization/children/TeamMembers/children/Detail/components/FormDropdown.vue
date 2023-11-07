@@ -22,9 +22,9 @@
         >
           <div class="flex" v-if="displayIcon">
             <img class="mr-2 w-[22px] h-[15px]" :src="option.flag" />
-            <span>{{ option[displayName] }}</span>
+            <span>{{ option[displayName || ''] }}</span>
           </div>
-          <div v-else>{{ option[displayName] ? option[displayName] : option }}</div>
+          <div v-else>{{ option[displayName || ''] ? option[displayName || ''] : option }}</div>
         </div>
       </PerfectScrollbar>
     </div>
@@ -33,8 +33,6 @@
 </template>
 <script setup lang="ts">
 import { ref, watch } from 'vue'
-
-import Input from '@/components/atomic-design/atoms/Input.vue'
 
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 
@@ -45,7 +43,7 @@ const scrollbar = ref(null)
 const emits = defineEmits(['change:inputValue', 'selectedOption'])
 const props = defineProps({
   options: {
-    type: Object,
+    type: Array<any>,
     required: true
   },
   displayIcon: {
@@ -71,6 +69,6 @@ const toggleDropdown = () => {
 }
 const selectOption = (option: any) => {
   isOpen.value = false
-  emits('selectedOption', { value: option[props.displayName], for: props.for })
+  emits('selectedOption', { value: option[props.displayName || ''], for: props.for })
 }
 </script>

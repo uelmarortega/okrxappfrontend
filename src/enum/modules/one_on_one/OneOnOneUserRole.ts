@@ -1,7 +1,7 @@
 enum OneOnOneUserRole {
   Leader = 'leader',
   Member = 'member',
-  Observer = 'observer',
+  Observer = 'observer'
 }
 
-export default OneOnOneUserRole;
+export default OneOnOneUserRole

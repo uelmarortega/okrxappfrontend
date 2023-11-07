@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <g id="icon-words-affirmation" transform="translate(0 -0.297)">
+    <circle id="Ellipse_314" data-name="Ellipse 314" cx="12" cy="12" r="12" transform="translate(0 0.297)" fill="#ffc145"/>
+    <g id="Icon_feather-clock" data-name="Icon feather-clock" transform="translate(4.416 4.416)">
+      <path id="Path_2083" data-name="Path 2083" d="M18.168,10.584A7.584,7.584,0,1,1,10.584,3,7.584,7.584,0,0,1,18.168,10.584Z" transform="translate(-3 -3)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+      <path id="Path_2084" data-name="Path 2084" d="M18,9v4.55l3.034,1.517" transform="translate(-10.416 -5.966)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+    </g>
+  </g>
+</svg>

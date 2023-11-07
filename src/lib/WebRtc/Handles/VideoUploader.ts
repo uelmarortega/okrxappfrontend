@@ -38,7 +38,7 @@ export default class VideoUploader extends Emitter {
   }
 
   private attach() {
-    return new Promise((resolve: Function, reject: Function) => {
+    return new Promise((resolve: Function) => {
       // @ts-ignore
       this.janus.attach({
         plugin: 'janus.plugin.videoroom',
@@ -63,9 +63,9 @@ export default class VideoUploader extends Emitter {
             }, 10000)
           }
         },
-        mediaState: (medium: any, on: any) => {
-          // console.log('Janus ' + (on ? 'started' : 'stopped') + ' receiving our ' + medium)
-        },
+        // mediaState: (medium: any, on: any) => {
+        //   // console.log('Janus ' + (on ? 'started' : 'stopped') + ' receiving our ' + medium)
+        // },
         onmessage: (msg: any, jsep: any) => {
           const event = msg['videoroom']
 
@@ -80,9 +80,9 @@ export default class VideoUploader extends Emitter {
             this.handle.handleRemoteJsep({ jsep: jsep })
           }
         },
-        onlocalstream: (stream: MediaStream) => {
-          // console.log('video track', stream.getTracks())
-        },
+        // onlocalstream: (stream: MediaStream) => {
+        //   // console.log('video track', stream.getTracks())
+        // },
         slowLink: (uplink: any, lost: any) => {
           if (lost > 5) {
             this.setSlowLink()
@@ -133,7 +133,7 @@ export default class VideoUploader extends Emitter {
         videoRecv: false,
         audioSend: false,
         videoSend: true,
-        dontAddTracks: refresh,
+        dontAddTracks: refresh
       },
       iceRestart: refresh,
       simulcast: !refresh,

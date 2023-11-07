@@ -66,6 +66,6 @@ export const timerStore = defineStore('timer', () => {
     dateTime,
     date,
     initiateTimer,
-    ...useSessionAttendanceTimer(crud),
+    ...useSessionAttendanceTimer(crud)
   }
 })

@@ -5,7 +5,7 @@
       type="checkbox"
       value=""
       class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-300"
-      :checked="checked"
+      v-model="check"
       :disabled="disabled"
     />
     <label for="default-checkbox" class="ml-2 text-base text-gray-900 dark:text-gray-300"
@@ -14,11 +14,14 @@
   </div>
 </template>
 
-<script setup>
-import { computed } from 'vue'
+<script setup lang="ts">
+import { useVModel } from '@vueuse/core'
 
 const props = defineProps({
-  checked: Boolean,
+  modelValue: Boolean,
   disabled: Boolean
 })
+
+const emit = defineEmits(['update:modelValue'])
+const check = useVModel(props, 'modelValue', emit)
 </script>

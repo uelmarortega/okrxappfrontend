@@ -33,11 +33,10 @@ export const oneOnOneUserStore = defineStore('one_on_one_user', () => {
         crud.remove(e.model)
       })
   }
-  
+
   return {
     ...crud,
     entries: crud.entries.value as OneOnOneUser[],
     listen
   }
 })
-

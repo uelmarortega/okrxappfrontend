@@ -1,24 +1,16 @@
 <template>
   <div class="px-3 overflow-y-hidden" v-if="loaded">
-    <BreadCrumb
-      v-permission="'Team Members.view-all|Team Members.view-own'"
+    <BreadCrumb v-permission="'Team Members.view-all|Team Members.view-own'"
       :breadCrumbs="getEmploymentTabState === 'employment' ? breadCrumbsList : filteredBreadCrumbs"
-      class="mt-2 p-3 capitalize"
-    />
+      class="mt-2 p-3 capitalize" />
     <!-- add admin and user permission here -->
-    <div
-      class="bg-white flex h-screen"
-      v-permission="'Team Members.view-all|Team Members.view-own'"
-    >
+    <div class="bg-white flex h-screen" v-permission="'Team Members.view-all|Team Members.view-own'">
       <div class="left-panel h-full w-[270px] left-0 top-0 border-r border-gray-200 p-3">
         <div class="user-summary text-center p-3 mb-4" v-if="user">
-          <UserAvatar
-            :user="user"
-            :size="90"
-            class="w-20 h-20 bg-gray-100 text-center border border-gray-300 rounded-full relative overflow-hidden mx-auto"
-          />
+          <UserAvatar :user="user" :size="90"
+            class="w-20 h-20 bg-gray-100 text-center border border-gray-300 rounded-full relative overflow-hidden mx-auto" />
 
-          <h6 class="text-gray-900 capitalize mb-1 mt-2 font-medium">
+          <h6 class="text-gray-900 capitalize mb-1 mt-2 font-medium" v-if="profile">
             {{ profile.full_name }}
           </h6>
           <label class="text-center block mb-1">
@@ -26,32 +18,25 @@
           </label>
 
           <div class="status">
-            <a
-              class="active"
-              href="#"
-              v-if="currentOrganizationUser && currentOrganizationUser?.status == 'active'"
-              >Active</a
-            >
+            <a class="active" href="#"
+              v-if="currentOrganizationUser && currentOrganizationUser?.status == 'active'">Active</a>
             <a style="color: #ff4e66" class="deactivated" href="#" v-else>Deactivated</a>
           </div>
         </div>
 
         <h5 class="font-normal content-title pb-2">User Account</h5>
         <div class="flex flex-col">
-          <RouterLink
-            v-for="link in links"
-            :key="link"
+          <RouterLink v-for="link in links" :key="link.tab_name"
             class="w-full py-3 px-2 text-gray-600 hover:bg-gray-50 hover:text-primary transition-all ease-in-out duration-200"
-            :class="{ 'text-primary bg-gray-50 rounded-md p-2': getActiveTab == link.when_active }"
-            :to="{ name: link.router_name }"
-          >
-            {{ link.tab_name }}</RouterLink
-          >
+            :class="{
+              'text-primary bg-gray-50 rounded-md p-2': getIsTabActive(link)
+            }" :to="{ name: link.router_name }">
+            {{ link.tab_name }}</RouterLink>
         </div>
       </div>
 
       <!-- add conditional load here - check from old hba for structure -->
-      <div class="main-content flex-grow-1 w-full">
+      <div class="main-content flex-grow-1 w-full pb-2">
         <div class="h-full relative flex w-full">
           <div class="flex-grow-1 relative w-full">
             <PerfectScrollbar class="absolute h-full w-full">
@@ -91,13 +76,11 @@ const links = ref([
 
 const loaded = ref(false)
 
-//computed
-const auth = computed(() => authStore().user)
-
 const profile = computed(() => {
-  return profileStore().entries.find(
+  const entry = profileStore().entries.find(
     (user: any) => user.user_id == route.params.member_id.toString()
   )
+  return entry ? entry : user.value.profile
 })
 
 const user: any = computed(() =>
@@ -115,11 +98,11 @@ const currentOrganizationUser = computed(() => {
 })
 
 const positionTitle = computed(() => {
-  return user.value.profile?.role || user.value?.title
+  return profile.value.role || profile.value?.title
 })
 
 const getActiveTab: any = computed(() => {
-  let _activeTab = route.fullPath.split('/').pop()
+  let _activeTab: any = route.fullPath.split('/').pop()
   let _replace = _activeTab.replace(/_/g, ' ')
   return _replace
 })
@@ -129,15 +112,14 @@ const getEmploymentTabState: any = computed(() => {
 })
 
 const breadCrumbsList = computed(() => {
-  let _list = [
-    {
-      label: profile.value?.full_name
-    },
-    {
-      label: getActiveTab.value
-    }
-  ]
-
+  let _list =
+    getEmploymentTabState.value !== 'employment'
+      ? [{ label: profile.value?.full_name }, { label: getActiveTab.value }]
+      : [
+        { label: profile.value?.full_name },
+        { label: 'Employment' },
+        { label: getActiveTab.value }
+      ]
   return _list
 })
 
@@ -149,11 +131,25 @@ const filteredBreadCrumbs: any = computed(() => {
 const fetch = () => {
   userStore()
     .find(route.params.member_id.toString(), {
-      eager_loads: ['profile', 'currentOrganizationUser']
+      eager_loads: [
+        'profile',
+        'currentOrganizationUser',
+        'employmentRequirement',
+        'organizations',
+        'employmentProfile.resultsCoach.profile',
+        'employmentProfile.client',
+        'employmentOffboarding',
+        'birdProfile',
+        'loveLanguage'
+      ]
     })
     .then(() => {
       loaded.value = true
     })
+}
+function getIsTabActive(link: any) {
+  // @ts-ignore
+  return route.name.includes(link.when_active)
 }
 
 onMounted(async () => {
@@ -175,11 +171,9 @@ onMounted(async () => {
   .status {
     .active {
       color: #34d188;
-      background: linear-gradient(
-        90deg,
-        rgba(52, 209, 136, 0.15) 100%,
-        rgba(52, 209, 136, 0.15) 100%
-      );
+      background: linear-gradient(90deg,
+          rgba(52, 209, 136, 0.15) 100%,
+          rgba(52, 209, 136, 0.15) 100%);
       padding: 2px 15px;
       border: 1px solid #34d188;
       font-size: 11px;
@@ -189,11 +183,9 @@ onMounted(async () => {
 
     .deactivated {
       color: #ff4e66;
-      background: linear-gradient(
-        90deg,
-        rgba(255, 78, 102, 0.15) 100%,
-        rgba(255, 78, 102, 0.15) 100%
-      );
+      background: linear-gradient(90deg,
+          rgba(255, 78, 102, 0.15) 100%,
+          rgba(255, 78, 102, 0.15) 100%);
       padding: 2px 15px;
       border: 1px solid #ff4e66;
       font-size: 11px;

@@ -6,14 +6,14 @@
   </ul>
 </template>
 <script setup lang="ts">
-// npm dependencies 
-import { ref } from 'vue';
+// npm dependencies
+import { ref } from 'vue'
 
 defineProps({
   form: {
     type: Object,
     required: true
-  },
+  }
 })
 
 const tooltip: any = ref(null)

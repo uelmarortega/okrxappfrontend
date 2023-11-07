@@ -7,6 +7,7 @@
         v-for="emoji in customEmojis"
         :key="emoji.name"
       >
+        <!-- @vue-ignore -->
         <component markRaw :is="useCustomEmojis().getComponent(emoji.name)" />
       </div>
     </div>

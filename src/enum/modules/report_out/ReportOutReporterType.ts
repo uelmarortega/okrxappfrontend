@@ -1,7 +1,7 @@
 enum ReportOutReporterType {
   Department = 'department',
   Huddle = 'huddle',
-  User = 'user',
+  User = 'user'
 }
 
-export default ReportOutReporterType;
+export default ReportOutReporterType

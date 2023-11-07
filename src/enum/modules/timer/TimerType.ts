@@ -1,6 +1,6 @@
 enum TimerType {
   Stopwatch = 'stopwatch',
-  Countdown = 'countdown',
+  Countdown = 'countdown'
 }
 
-export default TimerType;
+export default TimerType

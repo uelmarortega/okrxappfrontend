@@ -21,12 +21,34 @@
               />
             </div>
             <h6 class="font-normal text-gray-700">Date Range</h6>
-            <div class="flex flex-wrap gap-x-4 gap-y-2 w-2/5">
-              <RadioGroup
-                v-model="form.huddle_setting.scope"
-                :options="dateRangeOptions"
-                name="huddle-setting-date-range"
-              />
+            <div class="flex justify-between">
+              <div class="flex flex-wrap gap-x-4 gap-y-2 w-2/5">
+                <RadioGroup
+                  v-model="form.huddle_setting.scope"
+                  :options="dateRangeOptions"
+                  name="huddle-setting-date-range"
+                />
+              </div>
+              <div
+                class="flex items-center self-end gap-x-2"
+                v-if="form.huddle_setting.scope === 'specific-range'"
+              >
+                <DatePicker
+                  id="huddle_setting_start_date"
+                  :form="form"
+                  field="huddle_setting.start_date"
+                  format="iii, MMM d, yyyy"
+                  :expanded="false"
+                />
+                <Fa :icon="['fal', 'arrow-right']" />
+                <DatePicker
+                  id="huddle_setting_end_date"
+                  :form="form"
+                  field="huddle_setting.end_date"
+                  format="iii, MMM d, yyyy"
+                  :expanded="false"
+                />
+              </div>
             </div>
           </div>
         </Accordion>
@@ -46,12 +68,34 @@
               />
             </div>
             <h6 class="font-normal text-gray-700">Date Range</h6>
-            <div class="flex flex-wrap gap-2 w-2/5">
-              <RadioGroup
-                v-model="form.scoreboard_setting.scope"
-                :options="dateRangeOptions"
-                name="scoreboard-date-range"
-              />
+            <div class="flex justify-between">
+              <div class="flex flex-wrap gap-2 w-2/5">
+                <RadioGroup
+                  v-model="form.scoreboard_setting.scope"
+                  :options="dateRangeOptions"
+                  name="scoreboard-date-range"
+                />
+              </div>
+              <div
+                class="flex items-center self-end gap-x-2"
+                v-if="form.scoreboard_setting.scope === 'specific-range'"
+              >
+                <DatePicker
+                  id="scoreboard_setting_start_date"
+                  :form="form"
+                  field="[scoreboard_setting][start_date]"
+                  format="iii, MMM d, yyyy"
+                  :expanded="false"
+                />
+                <Fa :icon="['fal', 'arrow-right']" />
+                <DatePicker
+                  id="scoreboard_setting_end_date"
+                  :form="form"
+                  field="scoreboard_setting.end_date"
+                  format="iii, MMM d, yyyy"
+                  :expanded="false"
+                />
+              </div>
             </div>
           </div>
         </Accordion>
@@ -88,11 +132,11 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
 import Accordion from './components/Accordion.vue'
 import RadioGroup from '@/components/atomic-design/molecules/RadioGroup.vue'
+import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
 
-const props = defineProps({
+defineProps({
   form: {
     type: Object,
     required: true
@@ -104,18 +148,14 @@ const huddleOptions = [
   { text: 'All Huddle', value: true }
 ]
 
-const dateRangeOptions = computed(() => {
-  return [
-    { text: 'All Time', value: 'all-time' },
-    { text: 'Within the Quarter', value: 'within-quarter' },
-    { text: 'Specific Range', value: 'specific-range' }
-  ]
-})
+const dateRangeOptions = [
+  { text: 'All Time', value: 'all-time' },
+  { text: 'Within the Quarter', value: 'within-quarter' },
+  { text: 'Specific Range', value: 'specific-range' }
+]
 
-const agendaOptions = computed(() => {
-  return [
-    { text: 'Checklist', value: 'checklist' },
-    { text: 'Textarea', value: 'textarea' }
-  ]
-})
+const agendaOptions = [
+  { text: 'Checklist', value: 'checklist' },
+  { text: 'Textarea', value: 'textarea' }
+]
 </script>

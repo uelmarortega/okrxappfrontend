@@ -6,23 +6,34 @@
         <spinner class="absolute left-[-21px]" />
       </div>
       <div class="flex items-center h-full w-20">
-        <Radio @change="handleChange" class="px-1" v-model="form.gender" value="male" label="Male" />
-        <Radio @change="handleChange" class="px-1" v-model="form.gender" value="female" label="Female" />
+        <Radio
+          @change="handleChange"
+          class="px-1"
+          v-model="form.gender"
+          value="male"
+          label="Male"
+        />
+        <Radio
+          @change="handleChange"
+          class="px-1"
+          v-model="form.gender"
+          value="female"
+          label="Female"
+        />
       </div>
     </div>
   </div>
 </template>
 <script setup lang="ts">
 //npm
-import { type PropType, ref, onMounted, watch } from 'vue';
-import { Radio, Spinner } from 'flowbite-vue';
+import { type PropType, ref, onMounted } from 'vue'
+import { Radio, Spinner } from 'flowbite-vue'
 
 //type
 import type { Profile } from '@/types/Profile/Profile'
 
-
 //store
-import { profileStore } from '@/stores/profile';
+import { profileStore } from '@/stores/profile'
 
 const props = defineProps({
   profile: {
@@ -31,9 +42,11 @@ const props = defineProps({
   }
 })
 
-const form = ref<Form>(new Form({
-  gender: ''
-}))
+const form = ref<Form>(
+  new Form({
+    gender: ''
+  })
+)
 
 // functions
 function handleChange() {
@@ -43,5 +56,4 @@ function handleChange() {
 onMounted(async () => {
   form.value.fill(props.profile)
 })
-
 </script>

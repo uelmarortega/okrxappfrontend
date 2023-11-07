@@ -3,9 +3,7 @@
     <span class="mr-2">
       {{ quarter }}
     </span>
-    <span class="text-sm text-muted">
-      ({{ dateRangeLabel }})
-    </span>
+    <span class="text-sm text-muted"> ({{ dateRangeLabel }}) </span>
   </div>
 </template>
 
@@ -17,7 +15,7 @@ import { computed } from 'vue'
 const props = defineProps({
   reportOut: {
     type: Object,
-    required: true,
+    required: true
   }
 })
 
@@ -32,10 +30,12 @@ const quarter = computed(() => {
     case 4:
       return 'Q4'
   }
+
+  return ''
 })
 
 const dateRangeLabel = computed(() => {
-  var date = new Date
+  var date = new Date()
   date.setFullYear(props.reportOut.coverage.year)
 
   var start_date = addQuarters(startOfYear(date), props.reportOut.coverage.quarter - 1)

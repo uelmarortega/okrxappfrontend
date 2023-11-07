@@ -4,8 +4,10 @@ import { organizationUserPresenceStore } from '@/stores/organization/organizatio
 export default async (to: any, from: any, next: any) => {
   const auth_store = authStore()
 
+  // @ts-ignore
   if (to.params.uuid && auth_store.check) {
     const auth = auth_store.user
+    // @ts-ignore
     const organization = auth.organizations.find((i) => i.uuid == to.params.uuid)
 
     if (organization) {

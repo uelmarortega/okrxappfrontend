@@ -2,7 +2,7 @@ enum Frequency {
   Daily = 'daily',
   Fortnightly = 'fortnightly',
   Weekly = 'weekly',
-  Monthly = 'monthly',
+  Monthly = 'monthly'
 }
 
-export default Frequency;
+export default Frequency
