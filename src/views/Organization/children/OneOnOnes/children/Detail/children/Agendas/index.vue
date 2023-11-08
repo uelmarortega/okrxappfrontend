@@ -31,24 +31,24 @@
 <script setup lang="ts">
 // npm dependencies
 import { computed, watch, type PropType, onMounted } from 'vue'
+import { format } from 'date-fns';
 
 // stores
 import { sessionStore } from '@/stores/session/session';
 import { agendaItemStore } from '@/stores/macro/agenda_item';
+import { oneOnOneStore } from '@/stores/one_on_one/one_on_one';
 
 // types
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne';
+import type { AgendaItem } from '@/types/Macro/AgendaItem';
 
 // common components
 import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
-import type { AgendaItem } from '@/types/Macro/AgendaItem';
 
 // relative components
 import CreateSession from '../CreateSession.vue'
 import CreateAgendaItem from './components/Create.vue'
 import VAgendaItem from './components/AgendaItem/index.vue';
-import { format } from 'date-fns';
-import { oneOnOneStore } from '@/stores/one_on_one/one_on_one';
 
 defineProps({
   oneOnOne: {

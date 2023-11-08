@@ -92,6 +92,7 @@ import {
   faAngleDown,
   faCopy,
   faHandPointUp,
+  faComment,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -149,7 +150,8 @@ import {
   faChevronDown as faChevronDownSolid,
   faChevronUp as faChevronUpSolid,
   faCalendar as faCalendarSolid,
-  faCakeCandles as faCakeCandlesSolid
+  faCakeCandles as faCakeCandlesSolid,
+  faUsers as faUsersSolid,
 } from '@fortawesome/pro-solid-svg-icons'
 
 import {
@@ -308,6 +310,8 @@ library.add(
   faAngleUp,
   faAngleDown,
   faHandPointUp,
+  faComment,
+  faUsersSolid,
 )
 
 export default {

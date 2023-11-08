@@ -3,7 +3,7 @@
     <Avatar v-if="user && user.picture_url" :value="user.picture_url" />
     <div
       v-else
-      class="flex rounded-full bg-slate-50 border text-slate-950"
+      class="flex rounded-full bg-slate-50 border text-slate-950 relative"
       :style="{
         width: `${props.size}px`,
         height: `${props.size}px`,

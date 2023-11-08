@@ -1,0 +1,62 @@
+<template>
+  <div class="bg-white rounded hover:shadow p-3">
+    <div v-if="user" class="flex mb-3">
+      <div class="mr-3">
+        <UserAvatar :user="user" />
+      </div>
+      <div>
+        <div>
+          {{ user.profile?.full_name }}
+        </div>
+        <div class="text-gray-500 text-sm">
+          {{ user.profile?.role }}
+        </div>
+      </div>
+      <div v-if="responseDate" class="ml-auto text-sm text-gray-500">
+        {{ useDateFormatter().formatDateTime(responseDate) }}
+      </div>
+    </div>
+
+    <FormResponse v-show="responseDate" @emitResponseDate="handleResponseDate" :form="form" :userId="userId" />
+    <div v-if="!responseDate" class="text-gray-500"> No response yet. </div>
+  </div>
+</template>
+<script setup lang="ts">
+// npm dependencies
+import { type PropType, computed, ref } from 'vue';
+
+// types
+import type { Form as FormType } from '@/types/Form/Form'
+
+// stores
+import { userStore } from '@/stores/user';
+
+// common components
+import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue';
+
+// relative components
+import FormResponse from './components/FormResponse/index.vue'
+import { useDateFormatter } from '@/composables/utils/useDateFormatter';
+
+const props = defineProps({
+  form: {
+    type: Object as PropType<FormType>,
+    required: true
+  },
+  userId: {
+    type: Number,
+    required: true
+  },
+})
+
+// states
+const responseDate = ref()
+
+// computed
+const user = computed(() => userStore().entries.find(entry => entry.user_id == props.userId))
+
+// functions
+function handleResponseDate(response_date: string) {
+  responseDate.value = response_date
+}
+</script>

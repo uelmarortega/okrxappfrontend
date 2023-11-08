@@ -340,6 +340,25 @@ export default <RouteRecordRaw[]>[
                   import(
                     '@/views/Organization/children/WinWinReports/children/Detail/children/Okrx/index.vue'
                   )
+              },
+              {
+                path: 'tsd_feedback',
+                name: 'win_win_report.tsd_feedback',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/WinWinReports/children/Detail/children/TsdFeedback/index.vue'
+                  ),
+                redirect: { name: 'win_win_report.tsd_feedback.forms' },
+                children: [
+                  {
+                    path: 'forms',
+                    name: 'win_win_report.tsd_feedback.forms',
+                    component: () =>
+                      import(
+                        '@/views/Organization/children/WinWinReports/children/Detail/children/TsdFeedback/children/Forms/index.vue'
+                      )
+                  }
+                ]
               }
             ]
           }

@@ -147,7 +147,8 @@ function fetch() {
         'winWinReportClient',
         'videoRoom',
         'todaysSession',
-        'latestSession'
+        'latestSession',
+        'tsdFeedback',
       ]
     })
     .then(() => {
