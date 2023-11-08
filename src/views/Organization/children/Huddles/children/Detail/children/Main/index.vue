@@ -35,7 +35,7 @@
           <RouterView :huddle="huddle" />
         </PerfectScrollbar>
       </div>
-      <Macros class="absolute macros border-l" />
+      <Macros :macroableId="huddle.huddle_id" macroableType="huddle" class="absolute macros border-l" />
     </div>
   </div>
 </template>

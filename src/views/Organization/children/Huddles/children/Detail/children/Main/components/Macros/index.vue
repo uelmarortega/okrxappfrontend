@@ -71,7 +71,7 @@
       <button class="block relative w-full h-[40px] rounded mb-2 text-lg">
         <Fa
           :icon="['fas', 'message-lines']"
-          class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]"
+          class="absolute-center"
         />
       </button>
       <router-link :to="{ name: 'huddle.main.history' }" custom v-slot="{ href, navigate, route }">
@@ -117,6 +117,9 @@
         </a>
       </router-link>
     </PerfectScrollbar>
+    <div class="expand-panel absolute h-full w-[400px] bg-white right-full border-l shadow-lg">
+      <ChatWidget :chatableId="macroableId" :chatableType="macroableType" />
+    </div>
   </div>
 </template>
 <script setup lang="ts">
@@ -131,6 +134,20 @@ import TaskPriority from '@/components/atomic-design/atoms/icons/huddle/TaskPrio
 import PowerMove from '@/components/atomic-design/atoms/icons/huddle/PowerMove.vue'
 import Kpi from '@/components/atomic-design/atoms/icons/huddle/Kpi.vue'
 import OKRx from '@/components/atomic-design/atoms/icons/huddle/OKRx.vue'
+
+// relative components
+import ChatWidget from './components/ChatWidget/index.vue'
+
+defineProps({
+  macroableId: {
+    type: Number,
+    required: true
+  },
+  macroableType: {
+    type: String,
+    required: true
+  },
+})
 
 // state
 const macroControl = useMacroControl()
