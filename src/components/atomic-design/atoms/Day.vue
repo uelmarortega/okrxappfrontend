@@ -1,21 +1,16 @@
 <template>
   <div>
-    <div
-      :id="day.name"
+    <div :id="day.name"
       class="text-sm font-bold flex items-center justify-center rounded-full w-7 h-7 relative cursor-pointer select-none"
       :class="[isActive ? activeClass : inActiveClass]"
-    >
+      v-tippy="{ content: `<span class='capitalize'>${day.name}</span>`, placement: 'top' }">
       {{ day.alias }}
     </div>
-    <Tooltip ref="tooltip" placement="top" :triggerElId="day.name" size="sm" class="w-min">
-      <span class="capitalize">{{ day.name }}</span>
-    </Tooltip>
   </div>
 </template>
 
 <script setup>
 import { computed } from 'vue'
-import Tooltip from '@/components/atomic-design/atoms/Tooltip.vue'
 
 const props = defineProps({
   day: {

@@ -1,14 +1,9 @@
 <template>
-  <div class="text-sm cursor-default" :id="tooltipId">
+  <div class="text-sm cursor-default" :id="tooltipId"
+    v-tippy="{ content: `<div class='text-sm'><span> Due Date: </span> ${useDateFormatter().formatDate(taskPriority.due_date)} </div>` }">
     <Fa :icon="['fal', 'calendar']" class="inline-block mr-2" />
     {{ useDateFormatter().formatDate(taskPriority.priority_date, 'MMMM dd') }}
   </div>
-  <Tooltip ref="tooltip" :triggerElId="tooltipId">
-    <div>
-      <span> Due Date: </span>
-      {{ useDateFormatter().formatDate(taskPriority.due_date) }}
-    </div>
-  </Tooltip>
 </template>
 <script setup lang="ts">
 // npm dependencies
@@ -16,9 +11,6 @@ import { computed } from 'vue'
 
 // composables
 import { useDateFormatter } from '@/composables/utils/useDateFormatter'
-
-// common components
-import Tooltip from '@/components/atomic-design/atoms/Tooltip.vue'
 
 const props = defineProps({
   taskPriority: {

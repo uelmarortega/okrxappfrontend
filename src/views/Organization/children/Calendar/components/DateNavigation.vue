@@ -6,12 +6,7 @@
       </button>
     </div>
     <div class="px-3">
-      <a
-        href="javascript:void(0)"
-        class="cursor-pointer text-primary"
-        ref="current-date"
-        id="current-date"
-      >
+      <a href="javascript:void(0)" class="cursor-pointer text-primary" ref="current-date" id="current-date">
         {{ dateFormatSelected }}
       </a>
 
