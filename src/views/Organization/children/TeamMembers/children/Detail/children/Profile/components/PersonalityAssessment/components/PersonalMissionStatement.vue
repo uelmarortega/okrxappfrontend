@@ -11,33 +11,64 @@
         class="p-1 custom-style"
         @change="submit"
       ></Textarea>
+      
     </div>
   </div>
 </template>
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, onMounted, type PropType } from 'vue'
 import { Spinner } from 'flowbite-vue'
 
 //atom-component
 import Textarea from '@/components/atomic-design/atoms/Textarea.vue'
 
-defineProps({
+//type
+import type { MissionStatement } from '@/types/Profile/MissionStatement'
+
+//store
+import { missionStatementStore } from '@/stores/mission_statement'
+
+const props = defineProps({
   personalMissionStatement: {
-    type: Object,
+    type: Object as PropType<MissionStatement>,
+    default: null
+  },
+  userId: {
+    type: Number,
     default: null
   }
 })
 
-const form = ref<Form>(
+const form = props.personalMissionStatement ? 
+  ref<Form>(
   new Form({
+    mission_statement_id:null,
     mission_statement: ''
-  })
-)
+  })) :
+  ref<Form>(
+  new Form({
+    mission_statement: '',
+    user_id: null
+  })) 
 
 function submit() {
-  console.log(form.value)
-  //update or store
+  console.log(props.personalMissionStatement)
+  if(props.personalMissionStatement){
+    missionStatementStore().patch(props.personalMissionStatement.mission_statement_id, form.value).then(() => {
+      console.log('Personal mission has been updated successfully.')
+    })
+  }else{
+    form.value.user_id = props.userId
+    missionStatementStore().post(form.value).then(() => {
+      console.log('Personal mission statement has been added')
+    })
+  }
 }
+onMounted(async() => {
+  if(props.personalMissionStatement){
+    form.value.fill(props.personalMissionStatement)
+  }
+})
 </script>
 <style scoped>
 .custom-style {

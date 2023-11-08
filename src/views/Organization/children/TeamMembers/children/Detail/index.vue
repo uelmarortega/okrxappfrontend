@@ -157,7 +157,8 @@ const fetch = () => {
         'employmentProfile.client',
         'employmentOffboarding',
         'birdProfile',
-        'loveLanguage'
+        'loveLanguage',
+        'personalMissionStatement'
       ]
     })
     .then(() => {

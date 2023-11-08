@@ -15,18 +15,24 @@
       </div>
     </div>
     <!-- Personal Mission Statement -->
-    <PersonalMissionStatement :personal_mission_statement="personalMissionStatement" />
+    <PersonalMissionStatement 
+      :personalMissionStatement="personal_mission_statement"   
+      :userId="current_member?.user_id"
+    />
   </div>
 </template>
 <script setup lang="ts">
+//npm
+import { computed } from 'vue'
 //related component
 import PersonalMissionStatement from './components/PersonalMissionStatement.vue'
 import LoveLanguage from './components/LoveLanguage/index.vue'
 import BirdProfiles from './components/BirdProfile/index.vue'
+//store
+import { missionStatementStore } from '@/stores/mission_statement'
 
-defineProps({
+const props = defineProps({
   personalMissionStatement: {
-    type: Object,
     required: true
   },
   current_member: {
@@ -34,4 +40,9 @@ defineProps({
     default: null
   }
 })
+
+const personal_mission_statement = computed(() => 
+  missionStatementStore().entries.find((i) => i.user_id == props.current_member.user_id)
+)
+
 </script>
