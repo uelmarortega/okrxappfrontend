@@ -32,7 +32,7 @@
   </svg>
 </template>
 <script setup lang="ts">
-const props = defineProps({
+defineProps({
   isActive: {
     type: Boolean,
   }
