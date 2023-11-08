@@ -2,7 +2,7 @@
   <div class="flex items-center relative w-[590px] mt-3">
     <Fa :icon="['fal', 'check']" class="text-primary mr-2" />
     <Input
-      v-model="mission_statement"
+      v-model="goal"
       type="text"
       placeholder="Type your goal"
       class="h-[30px] custom-style text-[14px] px-2"
@@ -23,30 +23,45 @@
 import { ref, watch } from 'vue'
 //atom component
 import Input from '@/components/atomic-design/atoms/Input.vue'
+//store
+import { userPersonalGoal } from '@/stores/user_personal_goal';
+
+const props = defineProps({
+  userId:{
+    type:Number,
+    required:true
+  }
+})
 
 const form = ref<Form>(
   new Form({
-    mission_statement: '',
-    user_id: 1
+    goal: '',
+    user_id: null
   })
 )
 
-const mission_statement = ref('')
+const goal = ref('')
 
 const goalInput = ref(false)
 
 const emits = defineEmits(['submitAddGoal'])
 
-watch(mission_statement, (newValue) => {
+watch(goal, (newValue) => {
   goalInput.value = newValue.length > 0
 })
 
 function addGoal() {
   if (goalInput.value) {
-    form.value.mission_statement = mission_statement.value
-    emits('submitAddGoal', { value: form.value, submit: true })
+    emits('submitAddGoal', true)
+    form.value.goal = goal.value
+    form.value.user_id = props.userId
+    userPersonalGoal().post(form.value).then(() => {
+      emits('submitAddGoal', false)
+      goal.value = ''
+      console.log('Goal has been added')
+    })
   }
-  mission_statement.value = ''
+
 }
 </script>
 <style scoped>

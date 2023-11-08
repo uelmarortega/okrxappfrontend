@@ -1,13 +1,14 @@
 <template>
-  <div class="flex relative" v-if="personal_mission_statement.id === id">
+  <div class="flex relative w-[570px] " v-if="goal.user_personal_goal_id === id">
     <Input
-      v-model="form.mission_statement"
+      v-model="form.goal"
       type="text"
-      class="h-[30px] w-[480px] custom-style text-[14px]"
+      class="h-[30px] custom-style text-[14px]"
+      v-on:keyup.enter="submit"
     />
     <button
       type="button"
-      class="text-white bg-blue-700 hover:bg-blue-800 font-medium text-sm px-2 py-[3px] mt-[3px] absolute right-1 rounded-sm"
+      class="text-white bg-blue-700 hover:bg-blue-800 font-medium text-sm px-2 py-[4px] mt-1 absolute right-1 rounded-sm"
       @click="submit"
     >
       Save
@@ -16,14 +17,20 @@
 </template>
 <script setup lang="ts">
 //npm
-import { onMounted, ref } from 'vue'
+import { onMounted, ref, type PropType} from 'vue'
 
 //atom component
 import Input from '@/components/atomic-design/atoms/Input.vue'
 
+//type
+import type { PersonalGoal } from '@/types/Profile/PersonalGoal';
+
+//store
+import { userPersonalGoal } from '@/stores/user_personal_goal'
+
 const props = defineProps({
-  personal_mission_statement: {
-    type: Object,
+  goal: {
+    type: Object as PropType<PersonalGoal>,
     required: true
   },
   id: {
@@ -32,23 +39,27 @@ const props = defineProps({
   }
 })
 
-const emits = defineEmits(['submittedGoal'])
+const emits = defineEmits(['submittedGoal','onLoadClick'])
 
 const form = ref<Form>(
   new Form({
-    mission_statement: '',
-    mission_statement_id: '',
-    user_id: ''
+    goal: ''
   })
 )
 
+
+
 function submit() {
-  console.log('submit')
-  emits('submittedGoal', true)
+  emits('onLoadClick', true)
+  userPersonalGoal().patch(props.goal.user_personal_goal_id, form.value).then(() =>  
+   {emits('submittedGoal', false)
+   console.log('Personal goal has been updated successfully.')
+  })
+
 }
 
 onMounted(() => {
-  form.value.fill(props.personal_mission_statement)
+  form.value.fill(props.goal)
 })
 </script>
 <style scoped>
