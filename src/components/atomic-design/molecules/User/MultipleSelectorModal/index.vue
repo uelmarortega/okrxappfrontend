@@ -82,6 +82,7 @@ const computedExcludeUserIds = computed(() => {
 function submit() {
   hide()
   emit('submit', selectedUsers.value)
+  selectedUsers.value = []
 }
 function handleSelectedItem(data: any) {
   selectedUsers.value.push(data)

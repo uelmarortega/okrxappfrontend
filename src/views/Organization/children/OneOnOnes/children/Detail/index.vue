@@ -59,6 +59,7 @@ import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 // common components
 import SessionTimer from '@/components/atomic-design/organisms/Timer/SessionTimer/index.vue'
 import LoadingIndicator from '@/components/atomic-design/molecules/LoadingIndicator.vue'
+import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
 
 // relative components
 import Macros from './components/Macros/index.vue'
@@ -68,7 +69,6 @@ import Notes from './components/Notes/index.vue'
 import DateNavigation from './components/DateNavigation/index.vue'
 import SessionControls from './components/SessionControls.vue'
 import useSessionFetcher from '@/composables/utils/OneOnOne/useSessionFetcher'
-import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
 
 // states
 const isLoaded = ref(false)

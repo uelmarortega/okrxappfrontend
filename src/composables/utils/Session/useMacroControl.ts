@@ -27,12 +27,13 @@ export default function useMacroControl() {
   }
   function getClass(route_name: any) {
     if (currentSessionStatus.value == SessionStatus.InProgress) {
-      if (isInControlView.value && currentPage.value == route_name) {
+      if (isInControlView.value && currentPage.value.indexOf(route_name) > -1) {
         return 'bg-orange-200 text-primary'
-      } else if (route_name == sessionCurrentPage.value) {
+      } else if (sessionCurrentPage.value.indexOf(route_name) > -1) {
         return 'bg-blue-200 text-primary'
       }
-    } else if (route_name == route.name) {
+      
+    } else if ((route.name?.toString() || '').indexOf(route_name) > -1) {
       return 'bg-slate-200 text-primary'
     }
   }
