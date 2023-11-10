@@ -1,0 +1,134 @@
+<template>
+  <div v-if="isSelf" class="p-3 flex items-center chat-item relative is-self justify-end">
+    <div class="items-end justify-end flex">
+      <div>
+        <div class="mr-3" v-if="hasReplayChat">
+          <div class="text-sm mb-2 text-right" v-if="replyingToUser">
+            <Fa :icon="['fal', 'reply']" class="inline-block mr-1" />
+            {{ replyingToUser.profile?.full_name }}
+          </div>
+          <div class="flex justify-end">
+            <div class="relative">
+              <div v-html="replyChat?.message" class="bg-gray-200 rounded-t p-2 relative"></div>
+              <div class="absolute rounded-b w-full h-5 left-0 top-full bg-gray-200"></div>
+            </div>
+          </div>
+        </div>
+        <div class="flex">
+          <div class="p-3 options">
+            <Options :chat="chat" />
+          </div>
+          <div class="bg-primary text-white p-3 rounded message mr-3 mb-1">
+            <div v-html="chat.message"></div>
+          </div>
+        </div>
+      </div>
+      <div v-if="user">
+        <UserAvatar isShowOnlineIndicator :user="user" />
+      </div>
+    </div>
+  </div>
+  <div v-else class="p-3 flex items-end chat-item relative">
+    <div v-if="user">
+      <UserAvatar isShowOnlineIndicator :user="user" />
+    </div>
+    <div>
+      <div class="ml-3" v-if="hasReplayChat">
+        <div class="text-sm mb-2" v-if="replyingToUser">
+          <Fa :icon="['fal', 'reply']" class="inline-block mr-1" />
+          {{ replyingToUser.profile?.full_name }}
+        </div>
+        <div class="flex">
+          <div class="relative">
+            <div v-html="replyChat?.message" class="bg-gray-200 rounded-t p-2 relative"></div>
+            <div class="absolute rounded-b w-full h-5 left-0 top-full bg-gray-200"></div>
+          </div>
+        </div>
+      </div>
+      <div class="flex">
+        <div class="bg-white p-3 rounded message ml-3 mb-1">
+          <div v-html="chat.message"></div>
+        </div>
+        <div class="p-3 options">
+          <Options :chat="chat" />
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+<script setup lang="ts">
+// npm dependencies
+import { type PropType, computed } from 'vue';
+
+// types
+import type { Chat } from '@/types/Chat/Chat'
+
+// stores
+import { authStore } from '@/stores/auth';
+import { userStore } from '@/stores/user';
+import { chatStore } from '@/stores/chat/chat';
+
+// common components
+import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue';
+
+// relative components
+import Options from './components/Options/index.vue'
+
+const props = defineProps({
+  chat: {
+    type: Object as PropType<Chat>,
+    required: true
+  }
+})
+
+// computed
+const isSelf = computed(() => props.chat.user_id === authStore().user?.user_id)
+const user = computed(() => userStore().entries.find((i) => i.user_id === props.chat.user_id))
+const hasReplayChat = computed(() => props.chat.reply_chat_id !== null)
+const replyChat = computed(() => chatStore().entries.find((i) => i.chat_id === props.chat.reply_chat_id))
+const replyingToUser = computed(() => userStore().entries.find(i => i.user_id === replyChat.value?.user_id))
+</script>
+<style scoped lang="scss">
+.chat-item {
+  .message {
+    position: relative;
+    border-bottom-left-radius: 0px;
+
+    &::before {
+      content: "";
+      position: absolute;
+      right: 100%;
+      bottom: 0;
+      border-bottom: 10px solid #fff;
+      border-left: 10px solid transparent;
+    }
+  }
+
+  &.is-self {
+    .message {
+      border-bottom-left-radius: 10px;
+      border-bottom-right-radius: 0px;
+
+      &::before {
+        content: "";
+        position: absolute;
+        border-left: none;
+        left: 100%;
+        bottom: 0;
+        border-bottom: 10px solid #1560f6;
+        border-right: 10px solid transparent;
+      }
+    }
+  }
+
+  .options {
+    opacity: 0;
+  }
+
+  &:hover {
+    .options {
+      opacity: 1;
+    }
+  }
+}
+</style>

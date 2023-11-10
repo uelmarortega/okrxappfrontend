@@ -1,0 +1,156 @@
+<template>
+  <PerfectScrollbar @ps-scroll-y="handleScroll" ref="scrollable"
+    class="!absolute h-full w-full">
+    <div class="p-3">
+      <div class="p-3" v-if="isLoading">
+        <LoaderPlaceholder />
+      </div>
+      <DailyChat :group="group" v-for="group in dailyChatGroups" :key="group.date" />
+    </div>
+  </PerfectScrollbar>
+</template>
+<script setup lang="ts">
+// npm dependencies
+import { computed, nextTick, onMounted, ref, watch } from 'vue';
+import { isSameDay, parseISO, startOfDay } from 'date-fns';
+
+// stores
+import { chatStore } from '@/stores/chat/chat';
+
+// common components
+import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
+
+// relative components
+import DailyChat from './components/DailyChat/index.vue'
+
+const props = defineProps({
+  chatableId: {
+    type: Number,
+    required: true
+  },
+  chatableType: {
+    type: String,
+    required: true
+  },
+})
+
+// state
+const meta = ref()
+const isKeepBottom = ref(true)
+const scrollable = ref()
+
+// computed
+const chats = computed(() => chatStore().entries.filter(i => i.chatable_id === props.chatableId && i.chatable_type === props.chatableType).sort((a, b) => a.chat_id - b.chat_id))
+const dailyChatGroups = computed(() => {
+  let groups: any[] = []
+
+  chats.value.map((chat) => {
+    var group_index = 0
+    var group = groups.find((i: any, index) => {
+      var match = isSameDay(i.date, parseISO(chat.created_at))
+      if (match) {
+        group_index = index
+        return true
+      }
+      return false
+    })
+    var is_new_group = false
+
+    if (group) {
+      group.chats.push(chat)
+    } else {
+      is_new_group = true
+      group = {
+        date: startOfDay(parseISO(chat.created_at)),
+        chats: [chat]
+      }
+    }
+
+    if (is_new_group) {
+      groups.push(group)
+    } else {
+      groups[group_index] = group
+    }
+  })
+
+  return groups
+})
+const currentEarliestChat = computed(() => {
+  if (chats.value.length === 0) return
+  return chats.value[0]
+})
+const isMoreFetchable = computed(() => {
+  if (!meta.value) return true
+  return meta.value.current_page < meta.value.last_page
+})
+const scrollableElement = computed<HTMLElement>(() => scrollable.value?.ps.element)
+const isLoading = ref(false)
+const originalScrollHeight = ref(0)
+
+// functions
+async function fetch() {
+  if (!isLoading.value) {
+    isLoading.value = true
+    const params: any = {
+      chatable_id: props.chatableId,
+      chatable_type: props.chatableType,
+      eager_loads: ['user.profile', 'replyChat.user.profile']
+    }
+
+    if (currentEarliestChat.value) {
+      params.earlier_than = currentEarliestChat.value.chat_id
+    }
+
+    await chatStore().get({
+      params,
+    })
+      .then((data: any) => {
+        isLoading.value = false
+        meta.value = data.meta
+
+        if (isKeepBottom.value) {
+          setTimeout(() => {
+            toBottomMost()
+          }, 100)
+        }
+      })
+  }
+}
+function toBottomMost() {
+  scrollableElement.value.scrollTop = scrollableElement.value.scrollHeight - scrollableElement.value.offsetHeight
+}
+function handleScroll(evt: Event) {
+  // detect if scroll is at bottom most
+  const target = evt.target as HTMLElement
+  if (target.scrollTop === 0) {
+    if (isMoreFetchable.value) {
+      fetch()
+      .then(() => {
+        nextTick(() => {
+          scrollableElement.value.scrollTop = scrollableElement.value.scrollHeight - originalScrollHeight.value
+        })
+      })
+      nextTick(() => {
+        originalScrollHeight.value = scrollableElement.value.scrollHeight
+      })
+    }
+  } else {
+    isKeepBottom.value = target.scrollTop + target.offsetHeight >= target.scrollHeight
+  }
+}
+
+onMounted(() => {
+  fetch()
+})
+
+watch(() => chatStore().newChat, () => {
+  nextTick(() => {
+    toBottomMost()
+  })
+})
+
+defineExpose({
+  isKeepBottom,
+  toBottomMost,
+})
+</script>

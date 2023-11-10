@@ -1,15 +1,18 @@
 <template>
   <div class="flex flex-col">
-    <div v-if="!hideToolbar" class="flex items-center border-b py-2 px-5">
-      <div class="font-semibold">
+    <div v-if="editor" class="flex items-center border-b py-2 px-5">
+      <div v-if="label" class="font-semibold mr-auto">
         Keep Notes
+      </div>
+      <div v-if="$slots.prependToolbar" class="ml-5">
+        <slot name="prependToolbar" />
       </div>
       <button
         type="button"
         data-dropdown-toggle="tiptapDropdown"
         data-dropdown-offset-distance="8"
         data-dropdown-offset-skidding="-5"
-        class="ml-auto flex items-center justify-between text-base px-3 py-1.5 rounded w-[94px] text-gray-700 transition-colors hover:bg-gray-100"
+        class="flex items-center justify-between text-base px-3 py-1.5 rounded w-[94px] text-gray-700 transition-colors hover:bg-gray-100"
       >
         <p class="my-0 font-medium">{{ selectedHeading }}</p>
         <Fa :icon="['fal', 'chevron-down']" class="ml-2" />
@@ -119,75 +122,20 @@
           <Fa :icon="['fal', 'link']" />
         </button>
       </div>
-      <div class="flex items-center">
-        <div class="flex items-center gap-x-5 ml-5 pl-5 border-l border-gray-400">
-          <button
-            :class="{ '!text-primary': editor.isActive('bulletList') }"
-            class="text-gray-600 hover:text-gray-800"
-            @click.prevent="editor.chain().focus().toggleBulletList().run()"
-          >
-            <Fa :icon="['fas', 'list-ul']" />
-          </button>
-          <button
-            :class="{ '!text-primary': editor.isActive('orderedList') }"
-            class="text-gray-600 hover:text-gray-800"
-            @click.prevent="editor.chain().focus().toggleOrderedList().run()"
-          >
-            <Fa :icon="['fas', 'list-ol']" />
-          </button>
-        </div>
-        <div class="flex items-center gap-x-5 border-l border-gray-400 pl-5 ml-5">
-          <button
-            :class="{ '!text-primary': editor.isActive({ textAlign: 'left' }) }"
-            class="text-gray-600 hover:text-gray-800"
-            @click.prevent="editor.chain().focus().setTextAlign('left').run()"
-          >
-            <Fa :icon="['fas', 'align-left']" />
-          </button>
-          <button
-            :class="{ '!text-primary': editor.isActive({ textAlign: 'center' }) }"
-            class="text-gray-600 hover:text-gray-800"
-            @click.prevent="editor.chain().focus().setTextAlign('center').run()"
-          >
-            <Fa :icon="['fas', 'align-center']" />
-          </button>
-          <button
-            :class="{ '!text-primary': editor.isActive({ textAlign: 'right' }) }"
-            class="text-gray-600 hover:text-gray-800"
-            @click.prevent="editor.chain().focus().setTextAlign('right').run()"
-          >
-            <Fa :icon="['fas', 'align-right']" />
-          </button>
-        </div>
-      </div>
-      <div class="flex items-center gap-x-5 ml-5">
-        <button
-          :disabled="!editor.can().chain().focus().undo().run()"
-          class="text-gray-700 cursor-pointer hover:text-primary"
-          @click.prevent="editor.chain().focus().undo().run()"
-        >
-          <Fa :icon="['fal', 'rotate-right']" />
-        </button>
-        <button
-          :disabled="!editor.can().chain().focus().redo().run()"
-          class="text-gray-700 cursor-pointer hover:text-primary"
-          @click.prevent="editor.chain().focus().redo().run()"
-        >
-          <Fa :icon="['fal', 'rotate-left']" />
-        </button>
+      <div v-if="$slots.appendToolbar" class="ml-5">
+        <slot name="appendToolbar" />
       </div>
     </div>
     <EditorContent
       ref="editorContent"
       :editor="editor"
-      class="text-[14px] grow p-3"
+      class="text-[14px] grow"
       style="word-break: break-word"
     />
   </div>
 </template>
-
-<script setup>
-import { onBeforeUnmount, computed, watch, onMounted } from 'vue'
+<script setup lang="ts">
+import { onBeforeUnmount, watch, onMounted, ref, computed } from 'vue'
 import { Editor, EditorContent } from '@tiptap/vue-3'
 import { StarterKit } from '@tiptap/starter-kit'
 import { Underline } from '@tiptap/extension-underline'
@@ -196,38 +144,51 @@ import { TextAlign } from '@tiptap/extension-text-align'
 import { Link } from '@tiptap/extension-link'
 import { initFlowbite } from 'flowbite'
 
-const emits = defineEmits(['update:modelValue'])
+const emits = defineEmits(['update:modelValue', 'focus', 'blur'])
 const props = defineProps({
   modelValue: {
     type: String,
     default: ''
   },
-  status: {
-    type: String,
-    default: null
-  },
-  hideToolbar: {
-    type: Boolean,
-    default: false
-  },
   placeholder: {
     type: String,
     default: 'Start typing or adding content...'
+  },
+  label: {
+    type: String,
+  },
+  debounce: {
+    type: Number,
+    default: 0
   }
 })
 
-const localValue = computed(() => props.value)
+// states
+const isFocused = ref(false)
+const editor = ref<Editor>()
 
 // computed
 const selectedHeading = computed(() => {
-  if (editor.value.isActive('heading', { level: 1 })) {
+  if (editor.value?.isActive('heading', { level: 1 })) {
     return 'H1'
   } else {
     return 'Normal'
   }
 })
-const editor = computed(() => {
-  return new Editor({
+
+watch(() => props.modelValue, () => {
+  if (props.modelValue !== editor.value?.getHTML()) {
+    editor.value?.commands.setContent(props.modelValue)
+  }
+})
+
+// initialize components based on data attribute selectors
+onMounted(() => {
+  initFlowbite()
+
+  let debounceTimeout: any
+
+  editor.value = new Editor({
     content: props.modelValue,
     extensions: [
       StarterKit,
@@ -250,51 +211,49 @@ const editor = computed(() => {
     onUpdate: ({ editor }) => {
       const content = editor.getHTML()
       // Emit the custom event with the updated content
-      emits('update:modelValue', content)
-    }
+      if (debounceTimeout) {
+        clearTimeout(debounceTimeout)
+      }
+
+      if (props.debounce > 0) {
+        debounceTimeout = setTimeout(() => {
+          emits('update:modelValue', content)
+        }, props.debounce)
+      } else {
+        emits('update:modelValue', content)
+      }
+    },
+    onFocus: () => {
+      isFocused.value = true
+      emits('focus')
+    },
+    onBlur: () => {
+      isFocused.value = false
+      emits('blur')
+    },
   })
 })
 
-watch(localValue, (value) => {
-  const sanitizedValue = value.replace(/(<([^>]+)>)/gi, '')
-
-  if (sanitizedValue.length === 0) {
-    return
-  }
-
-  const isSame = editor.value.getHTML() === value
-
-  if (isSame) {
-    return
-  }
-
-  editor.value.commands.setContent(value, false)
-})
-
-// initialize components based on data attribute selectors
-onMounted(() => {
-  initFlowbite()
-})
-
 onBeforeUnmount(() => {
-  editor.value.destroy()
+  editor.value?.destroy()
 })
 
 const toggleLink = () => {
-  if (editor.value.isActive('link')) {
-    return editor.value.chain().focus().unsetLink().run()
+  if (editor.value?.isActive('link')) {
+    return editor.value?.chain().focus().unsetLink().run()
   } else {
     const url = prompt('Enter the URL:')
     if (url) {
-      editor.value.chain().focus().toggleLink({ href: url }).run()
+      editor.value?.chain().focus().toggleLink({ href: url }).run()
     }
   }
 }
 </script>
-
 <style lang="scss">
 .ProseMirror {
   height: 100%;
+  padding: 1rem;
+
   p.is-editor-empty:first-child::before {
     content: attr(data-placeholder);
     float: left;
@@ -303,15 +262,11 @@ const toggleLink = () => {
     height: 0;
   }
 
-  p {
-    margin-bottom: 1rem;
-  }
-
   li {
     margin: 0;
   }
 
-  li > p {
+  li>p {
     margin: 0;
   }
 

@@ -1,7 +1,7 @@
 type Chat = {
   chat_id: number
   user_id: number
-  replay_chat_id: number
+  reply_chat_id: number
 
   chatable_id: number
   chatable_type: string,

@@ -46,7 +46,7 @@ import type { AgendaItem } from '@/types/Macro/AgendaItem';
 import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
 
 // relative components
-import CreateSession from '../CreateSession.vue'
+import CreateSession from '../../components/CreateSession.vue'
 import CreateAgendaItem from './components/Create.vue'
 import VAgendaItem from './components/AgendaItem/index.vue';
 

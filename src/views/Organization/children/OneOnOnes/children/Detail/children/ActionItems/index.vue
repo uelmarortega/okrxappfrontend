@@ -46,7 +46,7 @@ import type { OneOnOne } from '@/types/OneOnOne/OneOnOne';
 import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
 
 // relative components
-import CreateSession from '../CreateSession.vue'
+import CreateSession from '../../components/CreateSession.vue'
 import CreateActionItem from './components/Create.vue'
 import VActionItem from './components/ActionItem/index.vue';
 

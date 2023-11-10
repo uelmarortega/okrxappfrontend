@@ -93,6 +93,7 @@ import {
   faCopy,
   faHandPointUp,
   faComment,
+  faReply,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -146,7 +147,7 @@ import {
   faFileLines as faFileLinesSolid,
   faChartNetwork as faChartNetworkSolid,
   faChartUser as faChartUserSolid,
-  faPaperPlane as faPaperPlane,
+  faPaperPlane as faPaperPlaneSolid,
   faChevronDown as faChevronDownSolid,
   faChevronUp as faChevronUpSolid,
   faCalendar as faCalendarSolid,
@@ -157,7 +158,8 @@ import {
 import {
   faBoxArchive as faBoxArchiveDuotone,
   faCommentsQuestion as faCommentsQuestionDuotone,
-  faMessages as faMessagesDuotone
+  faMessages as faMessagesDuotone,
+  faNotes as faNotesDuotone,
 } from '@fortawesome/pro-duotone-svg-icons'
 
 library.add(
@@ -295,7 +297,7 @@ library.add(
   faArrowRotateLeft,
   faChartUserSolid,
   faCommentsQuestionDuotone,
-  faPaperPlane,
+  faPaperPlaneSolid,
   faChevronDownSolid,
   faChevronUpSolid,
   faCakeCandlesSolid,
@@ -312,6 +314,8 @@ library.add(
   faHandPointUp,
   faComment,
   faUsersSolid,
+  faReply,
+  faNotesDuotone,
 )
 
 export default {

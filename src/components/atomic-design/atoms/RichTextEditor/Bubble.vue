@@ -1,0 +1,184 @@
+<template>
+  <div v-if="editor" class="flex flex-col" :class="{ 'ring-2 ring-blue-300 shadow-sm': isFocused }">
+    <bubble-menu :editor="editor" :tippy-options="{ duration: 100 }" v-if="editor">
+      <div class="flex gap-x-5 border-gray-400 ml-2">
+        <button :class="{ '!text-primary': editor.isActive('bold') }" class="text-white hover:text-gray-400"
+          @click.prevent="editor.chain().focus().toggleBold().run()">
+          <Fa :icon="['fas', 'b']" />
+        </button>
+        <button :class="{ '!text-primary': editor.isActive('italic') }" class="text-white hover:text-gray-400"
+          @click.prevent="editor.chain().focus().toggleItalic().run()">
+          <Fa :icon="['fas', 'italic']" />
+        </button>
+        <button :class="{ '!text-primary': editor.isActive('underline') }" class="text-white hover:text-gray-400"
+          @click.prevent="editor.chain().focus().toggleUnderline().run()">
+          <Fa :icon="['fas', 'underline']" />
+        </button>
+        <button :class="{ '!text-primary': editor.isActive('strike') }" class="text-white hover:text-gray-400"
+          @click.prevent="editor.chain().focus().toggleStrike().run()">
+          <Fa :icon="['fas', 'strikethrough']" />
+        </button>
+        <button :class="{ '!text-primary': editor.isActive('code') }" class="text-white hover:text-gray-400"
+          @click.prevent="editor.chain().focus().toggleCode().run()">
+          <Fa :icon="['fas', 'code']" />
+        </button>
+        <button :class="{ '!text-primary': editor.isActive('link') }" class="text-white hover:text-gray-400"
+          @click.prevent="toggleLink">
+          <Fa :icon="['fal', 'link']" />
+        </button>
+      </div>
+    </bubble-menu>
+    <EditorContent ref="editorContent" :editor="editor" class="text-[14px] grow"
+      style="word-break: break-word" />
+  </div>
+</template>
+
+<script setup lang="ts">
+import { onBeforeUnmount, watch, onMounted, ref } from 'vue'
+import { BubbleMenu, Editor, EditorContent } from '@tiptap/vue-3'
+import { StarterKit } from '@tiptap/starter-kit'
+import { Underline } from '@tiptap/extension-underline'
+import { Placeholder } from '@tiptap/extension-placeholder'
+import { TextAlign } from '@tiptap/extension-text-align'
+import { Link } from '@tiptap/extension-link'
+import { initFlowbite } from 'flowbite'
+import CustomKeyDownHandler from '@/lib/Tiptap/CustomKeyDownHandler'
+
+const emits = defineEmits(['update:modelValue', 'focus', 'blur'])
+const props = defineProps({
+  modelValue: {
+    type: String,
+    default: ''
+  },
+  placeholder: {
+    type: String,
+    default: 'Start typing or adding content...'
+  }
+})
+
+// states
+const isFocused = ref(false)
+const editor = ref<Editor>()
+
+watch(() => props.modelValue, () => {
+  if (props.modelValue !== editor.value?.getHTML()) {
+    editor.value?.commands.setContent(props.modelValue)
+  }
+})
+
+// initialize components based on data attribute selectors
+onMounted(() => {
+  initFlowbite()
+
+  editor.value = new Editor({
+    content: props.modelValue,
+    extensions: [
+      CustomKeyDownHandler,
+      StarterKit,
+      Underline,
+      TextAlign.configure({
+        types: ['heading', 'paragraph']
+      }),
+      Placeholder.configure({
+        placeholder: props.placeholder,
+        emptyEditorClass: 'is-editor-empty'
+      }),
+      Link.configure({
+        HTMLAttributes: {
+          target: '_blank', // open link in a new tab
+          rel: 'noopener noreferrer' // recommended for security
+        },
+        openOnClick: false
+      })
+    ],
+    onUpdate: ({ editor }) => {
+      const content = editor.getHTML()
+      // Emit the custom event with the updated content
+      emits('update:modelValue', content)
+    },
+    onFocus: () => {
+      isFocused.value = true
+      emits('focus')
+    },
+    onBlur: () => {
+      isFocused.value = false
+      emits('blur')
+    },
+  })
+})
+
+onBeforeUnmount(() => {
+  editor.value?.destroy()
+})
+
+const toggleLink = () => {
+  if (editor.value?.isActive('link')) {
+    return editor.value?.chain().focus().unsetLink().run()
+  } else {
+    const url = prompt('Enter the URL:')
+    if (url) {
+      editor.value?.chain().focus().toggleLink({ href: url }).run()
+    }
+  }
+}
+</script>
+<style lang="scss">
+.ProseMirror {
+  height: 100%;
+  padding: 1rem;
+
+  p.is-editor-empty:first-child::before {
+    content: attr(data-placeholder);
+    float: left;
+    color: var(--gray-300);
+    pointer-events: none;
+    height: 0;
+  }
+
+  li {
+    margin: 0;
+  }
+
+  li>p {
+    margin: 0;
+  }
+
+  ul,
+  ol {
+    list-style: revert;
+    padding-left: 1rem;
+  }
+
+  a {
+    color: #1560f6 !important;
+
+    &:hover {
+      text-decoration: underline !important;
+    }
+  }
+}
+
+.ProseMirror:focus {
+  outline: none;
+}
+
+h1 {
+  font-size: 1.875rem;
+}
+
+h2 {
+  font-size: 1.5rem;
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+h4 {
+  font-size: 1.125rem;
+}
+
+h5 {
+  font-size: 1rem;
+}
+</style>
