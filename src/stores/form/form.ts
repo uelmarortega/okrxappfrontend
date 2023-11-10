@@ -7,6 +7,7 @@ import type { Form as FormType } from '@/types/Form/Form'
 // stores
 import { formFieldStore } from '@/stores/form/form_field'
 import { formResponseStore } from './form_response'
+import { authStore } from '../auth'
 
 export const formStore = defineStore('form', () => {
   const crud = useCrud({
@@ -43,9 +44,29 @@ export const formStore = defineStore('form', () => {
     })
   }
 
+  /**
+   * Listen to Broadcast Channel
+   */
+  const listen = (form_id: number) => {
+    const channel_name = `organizations.${authStore().currentOrganization
+      ?.organization_id}.forms.${form_id}`
+
+    crud.listen(channel_name).then((channel) => {
+      if (!channel.existing) {
+        channel.private_channel
+          .listen('.form.updated', (e: { model: any }) => {
+            crud.insert(e.model)
+          })
+        formFieldStore().listen(channel.private_channel)
+        formResponseStore().listen(channel.private_channel)
+      }
+    })
+  }
+
   return {
     ...crud,
     entries: crud.entries.value as FormType[],
-    submitResponse
+    submitResponse,
+    listen,
   }
 })

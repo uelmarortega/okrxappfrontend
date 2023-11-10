@@ -7,31 +7,34 @@
         </div>
       </div>
       <div class="mx-auto">
-        <CountdownTimer
-          :timerableId="retrospective.retrospective_id"
-          timerableType="retrospective"
-        />
+        <CountdownTimer :timerableId="retrospective.retrospective_id" timerableType="retrospective" />
       </div>
       <div class="flex p-3">
         <SessionTimer class="mr-3" />
-        <SessionControls
-          v-if="authRetrospectiveUser"
-          :role="authRetrospectiveUser.role"
-          :sessionableId="retrospective.retrospective_id"
-          sessionableType="retrospective"
-        />
+        <SessionControls v-if="authRetrospectiveUser" isNotRecurring :role="authRetrospectiveUser.role"
+          :sessionableId="retrospective.retrospective_id" sessionableType="retrospective" />
       </div>
     </div>
     <div class="grow flex">
       <div class="grow flex flex-col">
-        <div class="p-4">
-          <Navigation :retrospective="retrospective" />
+        <div class="p-4" v-if="session">
+          <Navigation :session="session" :retrospective="retrospective" />
         </div>
         <div class="flex-1 relative">
           <PerfectScrollbar class="!absolute w-full h-full flex flex-col">
-            <div class="grow px-3 pb-3 flex">
-              <div class="relative grow">
-                <router-view :retrospective="retrospective" />
+            <router-view v-if="session" :retrospective="retrospective" />
+            <div v-else class="absolute-center">
+              <div class="text-center">
+                <RetrospectiveIcon class="mx-auto" width="100px" height="100px" />
+                <div class="text-lg my-4">
+                  Retrospective
+                </div>
+                <div class="max-w-[500px] text-gray-500">
+                  Commonly referred to as a "Sprint Retrospective" in an Agile context, is an important meeting that's
+                  held at the end of each project, phase, or sprint. The aim is to reflect on what happened, identify what
+                  worked well, determine the areas for improvement, and define concrete actions to implement in the next
+                  sprint or project.
+                </div>
               </div>
             </div>
           </PerfectScrollbar>
@@ -56,12 +59,14 @@ import { useRoute } from 'vue-router'
 import { retrospectiveStore } from '@/stores/retrospective/retrospective'
 import { authStore } from '@/stores/auth'
 import { retrospectiveUserStore } from '@/stores/retrospective/retrospective_user'
+import { sessionStore } from '@/stores/session/session'
 
 // common components
 import SessionControls from '@/components/atomic-design/organisms/SessionControls/index.vue'
 import SessionTimer from '@/components/atomic-design/organisms/Timer/SessionTimer/index.vue'
 import CountdownTimer from '@/components/atomic-design/organisms/Timer/CountdownTimer/index.vue'
 import LoadingIndicator from '@/components/atomic-design/molecules/LoadingIndicator.vue'
+import RetrospectiveIcon from '@/components/atomic-design/atoms/icons/retrospective/retrospective.vue'
 
 // relative components
 import Participants from './components/Participants/index.vue'
@@ -82,6 +87,7 @@ const authRetrospectiveUser = computed(() =>
       i.user_id == authStore().user?.user_id
   )
 )
+const session = computed(() => sessionStore().currentSession)
 
 // functions
 function fetch() {
@@ -92,7 +98,8 @@ function fetch() {
         'videoRoom',
         'todaysSession',
         'latestSession',
-        'countdownTimer'
+        'countdownTimer',
+        'questionForm.formFields.formResponses'
       ]
     })
     .then(() => {

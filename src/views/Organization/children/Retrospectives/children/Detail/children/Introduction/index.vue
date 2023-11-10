@@ -4,26 +4,15 @@
       <div class="mb-5 text-center text-5xl text-primary">
         <Fa :icon="['fad', 'comments-question']" />
       </div>
-      <div class="mb-3 text-center text-lg text-gray-700">
-        What is one of your greatest achievements?
-      </div>
+      <Question v-if="questionForm" :form="questionForm" />
 
       <div class="text-center mb-3">
-        <Button size="md" outlined> Generate Question </Button>
+        <Button @click="generateQuestion" size="md" outlined> Generate Question </Button>
       </div>
 
-      <div>
-        <div class="mb-1 text-gray-500">Your Answer</div>
-        <div>
-          <textarea class="w-full h-[100px] border rounded p-2"></textarea>
-        </div>
-        <div class="text-sm text-gray-500">
-          You can keep it short/brief. The facilitator will initiate the discussion.
-        </div>
-
-        <div class="text-right mt-4">
-          <Button> Submit </Button>
-        </div>
+      <div v-if="questionForm">
+        <SelectedAnswer v-if="currentUserId" :userId="currentUserId" :form="questionForm" />
+        <Answer v-else :form="questionForm" />
       </div>
     </div>
   </PerfectScrollbar>
@@ -31,7 +20,56 @@
 <script setup lang="ts">
 // npm dependencies
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
+import { computed, ref, type PropType, onMounted, watch } from 'vue';
 
 // common components
 import Button from '@/components/atomic-design/atoms/Button.vue'
+
+// types
+import type { Retrospective } from '@/types/Retrospective/Retrospective';
+
+// stores
+import { formStore } from '@/stores/form/form';
+import { retrospectiveStore } from '@/stores/retrospective/retrospective';
+import { sessionStore } from '@/stores/session/session';
+
+// relative components
+import Question from './components/Question.vue'
+import Answer from './components/Answer.vue'
+import SelectedAnswer from './components/SelectedAnswer.vue';
+
+const props = defineProps({
+  retrospective: {
+    type: Object as PropType<Retrospective>,
+    required: true,
+  },
+})
+
+// states
+const isGeneratingQuestion = ref(false)
+
+// computed
+const questionForm = computed(() => formStore().entries.find(i => i.form_id === props.retrospective.question_form_id))
+const currentUserId = computed(() => sessionStore().meta?.current_user_id)
+
+// functions
+function generateQuestion() {
+  isGeneratingQuestion.value = true
+  retrospectiveStore().generateQuestionForm(props.retrospective.retrospective_id)
+  .finally(() => {
+    isGeneratingQuestion.value = false
+  })
+}
+
+onMounted(() => {
+  if (!questionForm.value) {
+    generateQuestion()
+  }
+})
+
+watch(() => questionForm.value, () => {
+  if (questionForm.value) {
+    formStore().listen(questionForm.value.form_id)
+  }
+}, { immediate: true })
 </script>

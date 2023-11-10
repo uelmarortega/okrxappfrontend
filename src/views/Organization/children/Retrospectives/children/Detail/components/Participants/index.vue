@@ -13,6 +13,7 @@
           <Participant class="mb-3 handle cursor-grab" :retrospective-user="item" />
         </template>
       </Draggable>
+      <Create :retrospective="retrospective" :retrospective-users="retrospectiveUsers" />
     </PerfectScrollbar>
   </div>
 </template>
@@ -33,6 +34,7 @@ import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
 
 // relative components
 import Participant from './components/Participant.vue'
+import Create from './components/Create.vue'
 
 const props = defineProps({
   retrospective: {

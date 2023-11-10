@@ -6,6 +6,8 @@ import { sessionStore } from '../session/session'
 import type { Retrospective } from '@/types/Retrospective/Retrospective'
 import { authStore } from '../auth'
 import { timerStore } from '../timer'
+import axios from 'axios'
+import { formStore } from '../form/form'
 
 export const retrospectiveStore = defineStore('retrospective', () => {
   const crud = useCrud({
@@ -34,6 +36,9 @@ export const retrospectiveStore = defineStore('retrospective', () => {
       if (retrospective.countdown_timer) {
         timerStore().insert(retrospective.countdown_timer)
       }
+      if (retrospective.question_form) {
+        formStore().insert(retrospective.question_form)
+      }
     }
   })
 
@@ -51,9 +56,21 @@ export const retrospectiveStore = defineStore('retrospective', () => {
     })
   }
 
+  function generateQuestionForm(retrospective_id: number) {
+    return new Promise((resolve: any) => {
+      axios
+        .post(import.meta.env.VITE_BACKEND_URL + `/api/retrospectives/${retrospective_id}/generate_question_form`)
+        .then(({ data: { data } }) => {
+          crud.insert(data)
+          resolve()
+        })
+    })
+  }
+
   return {
     ...crud,
     entries: crud.entries.value as Retrospective[],
-    listen
+    listen,
+    generateQuestionForm
   }
 })
