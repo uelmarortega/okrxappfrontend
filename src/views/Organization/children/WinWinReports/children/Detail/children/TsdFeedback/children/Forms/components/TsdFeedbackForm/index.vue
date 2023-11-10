@@ -7,7 +7,7 @@
       <div>
         {{ form.title }}
       </div>
-      <div class="ml-5">
+      <div class="ml-5" v-if="!tsdFeedbackForm.is_auto_assign_member">
         <button :class="isShowAssignees ? 'bg-gray-300' : ''" class="px-1 rounded"  @click="isShowAssignees = !isShowAssignees">
           <Fa :icon="['fas', 'users']" />
         </button>
@@ -42,7 +42,7 @@ const props = defineProps({
 })
 
 // states
-const isShowAssignees = ref(true)
+const isShowAssignees = ref(false)
 
 // computed
 const form = computed(() => formStore().entries.find(i => i.form_id === props.tsdFeedbackForm.form_id))

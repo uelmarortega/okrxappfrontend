@@ -24,7 +24,7 @@
           <PerfectScrollbar class="!absolute w-full h-full">
             <div class="flex flex-col h-full min-h-[400px]">
               <ParticipantsVideoFeed :one-on-one="oneOnOne" />
-              <Notes class="flex-1" />
+              <Notes :one-on-one="oneOnOne" class="flex-1" />
               <Observers :oneOnOne="oneOnOne" />
             </div>
           </PerfectScrollbar>

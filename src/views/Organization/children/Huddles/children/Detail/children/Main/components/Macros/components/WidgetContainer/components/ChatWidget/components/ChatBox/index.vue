@@ -1,0 +1,58 @@
+<template>
+  <div class="border-t p-3 bg-slate-200 flex">
+    <div class="grow">
+      <BubbleRichTextEditor v-model="form.message" @keydown.enter="handleEnter" class="bg-white rounded" />
+    </div>
+    <button class="px-4 active:ring-2 active:ring-blue-300">
+      <Spinner v-if="form.busy" />
+      <Fa v-else :icon="['fas', 'paper-plane']" />
+    </button>
+  </div>
+</template>
+<script setup lang="ts">
+// npm dependencies
+import { ref } from 'vue';
+import { Spinner } from 'flowbite-vue';
+
+// stores
+import { chatStore } from '@/stores/chat/chat';
+
+// common components
+import BubbleRichTextEditor from '@/components/atomic-design/atoms/RichTextEditor/Bubble.vue'
+
+const props = defineProps({
+  chatableId: {
+    type: Number,
+    required: true
+  },
+  chatableType: {
+    type: String,
+    required: true
+  },
+})
+
+// states
+const form = ref<Form>(new Form({
+  chatable_id: null,
+  chatable_type: null,
+  message: null,
+}))
+
+const emits = defineEmits(['created'])
+
+// functions
+function handleEnter(evt: KeyboardEvent) {
+  form.value.chatable_id = props.chatableId
+  form.value.chatable_type = props.chatableType
+
+  if (evt.key == 'Enter' && !(evt.ctrlKey || evt.shiftKey) && form.value.message) {
+    chatStore().post(form.value)
+    .then((data) => {
+      form.value.reset()
+      setTimeout(() => {
+        emits('created', data)
+      }, 200)
+    })
+  }
+}
+</script>

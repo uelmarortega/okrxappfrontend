@@ -48,7 +48,7 @@ import { sessionStore } from '@/stores/session/session'
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 
 // relative components
-import CreateSession from '../CreateSession.vue'
+import CreateSession from '../../components/CreateSession.vue'
 import ReleaseWord from './components/ReleaseWord.vue'
 import PowerWord from './components/PowerWord.vue'
 import MemberFeeling from './components/MemberFeeling.vue'
