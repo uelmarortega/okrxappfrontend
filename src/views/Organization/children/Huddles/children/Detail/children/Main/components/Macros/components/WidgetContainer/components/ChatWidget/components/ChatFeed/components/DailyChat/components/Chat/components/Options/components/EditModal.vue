@@ -46,8 +46,6 @@ const props = defineProps({
   },
 })
 
-const emit = defineEmits(['submit'])
-
 // state
 const modal = ref<typeof Modal>()
 const form = ref<Form>(new Form({

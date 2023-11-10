@@ -69,11 +69,6 @@ const privacy = ref<NotePrivacy>(NotePrivacy.Private)
 // computed
 const session = computed(() => sessionStore().currentSession)
 
-// functions
-function handlePrivacyChange(_privacy: NotePrivacy) {
-  privacy.value = _privacy
-}
-
 watch(() => session.value, () => {
   noteStore().listen(session.value?.session_id || 0, 'session')
 })
