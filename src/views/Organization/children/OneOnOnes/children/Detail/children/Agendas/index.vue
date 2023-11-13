@@ -68,7 +68,7 @@ const agendaItems = computed(() => agendaItemStore().entries
   .sort((a, b) => a.order - b.order)
 )
 
-// functions
+// methods
 function handleSorted(data: AgendaItem[]) {
   agendaItemStore().sort({
     sort_data: data.map((i, index: number) => ({ agenda_item_id: i.agenda_item_id, order: index + 1 }))

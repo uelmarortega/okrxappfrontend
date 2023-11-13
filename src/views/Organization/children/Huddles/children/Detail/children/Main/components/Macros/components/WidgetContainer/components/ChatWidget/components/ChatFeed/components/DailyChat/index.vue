@@ -63,7 +63,7 @@ const timestampPositionTop = computed(() => {
   }
 })
 
-// functions
+// methods
 function handleScroll() {
   positionTop.value = (groupElement.value?.offsetTop || 0) - (scrollableElement.value?.scrollTop || 0)
 }

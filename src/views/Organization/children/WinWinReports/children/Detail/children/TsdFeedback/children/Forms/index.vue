@@ -37,7 +37,7 @@ const isLoaded = ref(false)
 // computed
 const tsdFeedbackForms = computed(() => tsdFeedbackFormStore().entries.filter(entry => entry.tsd_feedback_id === props.winWinReport.tsd_feedback_id))
 
-// functions
+// methods
 async function fetch() {
   await tsdFeedbackFormStore().get({
     params: {

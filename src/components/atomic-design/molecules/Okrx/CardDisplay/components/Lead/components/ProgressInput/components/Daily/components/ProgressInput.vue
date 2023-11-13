@@ -149,7 +149,7 @@ const classes = computed(() => {
   return
 })
 
-// functions
+// methods
 function submit() {
   if (form.value.value) {
     form.value.value = useStringMath().stringMath(form.value.value)

@@ -53,7 +53,7 @@ const query = ref({
   is_template: 1
 })
 
-// functions
+// methods
 function add() {
   createModal.value?.show()
 }

@@ -35,7 +35,7 @@ const form = ref<Form>(new Form({
 }))
 const input = ref<InstanceType<typeof FormInput>>()
 
-// functions
+// methods
 function submit() {
   agendaItemStore().post(form.value)
     .then(() => {

@@ -32,7 +32,7 @@ const birdProfile = computed(() => {
 
 const birdProfileImage = computed(() => {
     if (birdProfile.value) {
-        return mouseHover.value ? `/src/assets/images/bird_profile_combo/active/${birdProfile.value.primary_bird}-${birdProfile.value.secondary_bird}-active.svg` : `/src/assets/images/bird_profile_combo/default/${birdProfile.value.primary_bird}-${birdProfile.value.secondary_bird}.svg`
+        return mouseHover.value ? `images/bird_profile_combo/active/${birdProfile.value.primary_bird}-${birdProfile.value.secondary_bird}-active.svg` : `images/bird_profile_combo/default/${birdProfile.value.primary_bird}-${birdProfile.value.secondary_bird}.svg`
     } else {
         return ''
     }

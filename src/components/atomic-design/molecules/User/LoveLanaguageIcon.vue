@@ -77,13 +77,13 @@ const secondaryLoveLanguage = computed(() => {
 })
 
 const primaryLoveLanguageImage = computed(() => {
-    return primaryMouseHover.value ? `/src/assets/images/love_language_icons/${primaryLoveLanguage.value.picture_name}_solid.svg` :
-        `/src/assets/images/love_language_icons/${primaryLoveLanguage.value.picture_name}.svg`
+    return primaryMouseHover.value ? `images/love_language_icons/${primaryLoveLanguage.value.picture_name}_solid.svg` :
+        `images/love_language_icons/${primaryLoveLanguage.value.picture_name}.svg`
 })
 
 const secondaryLoveLanguageImage = computed(() => {
-    return secondaryMouseHover.value ? `/src/assets/images/love_language_icons/${secondaryLoveLanguage.value.picture_name}_solid.svg` :
-        `/src/assets/images/love_language_icons/${secondaryLoveLanguage.value.picture_name}.svg`
+    return secondaryMouseHover.value ? `images/love_language_icons/${secondaryLoveLanguage.value.picture_name}_solid.svg` :
+        `images/love_language_icons/${secondaryLoveLanguage.value.picture_name}.svg`
 })
 
 function fillScore() {

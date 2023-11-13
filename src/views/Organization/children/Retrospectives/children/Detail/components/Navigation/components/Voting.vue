@@ -55,7 +55,7 @@ const props = defineProps({
 const isActive = computed(() => props.index == props.currentStepIndex)
 const isDone = computed(() => props.index < props.currentStepIndex)
 
-// functions
+// methods
 function navigate() {
   sessionStore().setMeta({
     current_page: 'retrospective.voting'

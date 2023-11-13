@@ -53,7 +53,7 @@ const formResponse = computed(() => formResponseStore().entries.find(i => i.form
 const responseValue = computed(() => (formResponse.value?.value || '').replace(/[\n\r]/g,'<br/>'))
 const user = computed(() => userStore().entries.find(i => i.user_id === props.userId))
 
-// functions
+// methods
 function close() {
   sessionStore().setMeta({ current_user_id: null })
 }

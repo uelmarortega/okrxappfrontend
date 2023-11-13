@@ -52,7 +52,7 @@ const form = ref<Form>(new Form({
   message: null
 }))
 
-// functions
+// methods
 function submit() {
   chatStore().patch(props.chat.chat_id, form.value)
   hide()

@@ -55,7 +55,7 @@ const form = ref<Form>(
   })
 )
 
-// functions
+// methods
 function add() {
   if (multipleUserSelectorModal.value) {
     multipleUserSelectorModal.value.show()

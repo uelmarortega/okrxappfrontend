@@ -172,9 +172,9 @@ function mergeLoaded(data: any) {
 
 function retroImage(retro: any) {
   if (retro?.retrospective_format) {
-    return `/src/assets${retro.retrospective_format?.img}`
+    return `${retro.retrospective_format?.img}`
   } else {
-    return '/src/assets/images/placeholder-image.png'
+    return '/images/placeholder-image.png'
   }
 }
 

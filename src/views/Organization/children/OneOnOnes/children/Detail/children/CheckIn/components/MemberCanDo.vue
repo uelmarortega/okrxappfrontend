@@ -36,7 +36,7 @@ let abortController: AbortController
 // computed
 const memberCanDo = computed(() => props.session.meta?.member_can_do)
 
-// functions
+// methods
 function handleChange() {
   if (abortController) {
     abortController.abort()

@@ -86,7 +86,7 @@ const sessionFetcher = computed(() => {
   return
 })
 
-// functions
+// methods
 function fetch() {
   oneOnOneStore()
     .find(route.params.one_on_one_id.toString(), {

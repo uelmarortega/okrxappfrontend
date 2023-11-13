@@ -117,7 +117,7 @@ const height = computed(() => {
 })
 
 const noImage = computed(() => {
-  return '/src/assets/images/avatar/avatar.svg'
+  return '/images/avatar/avatar.svg'
 })
 
 function select(item: any) {

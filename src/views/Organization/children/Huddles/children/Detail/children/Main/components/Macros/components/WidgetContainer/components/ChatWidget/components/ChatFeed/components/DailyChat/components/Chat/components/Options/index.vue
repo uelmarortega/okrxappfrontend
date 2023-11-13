@@ -46,7 +46,7 @@ const props = defineProps({
 // states
 const editModal = ref<InstanceType<typeof EditModal>>()
 
-// functions
+// methods
 function edit() {
   editModal.value?.show()
 }

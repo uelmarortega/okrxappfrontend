@@ -153,6 +153,7 @@ import {
   faCalendar as faCalendarSolid,
   faCakeCandles as faCakeCandlesSolid,
   faUsers as faUsersSolid,
+  faThumbsUp as faThumbsUpSolid,
 } from '@fortawesome/pro-solid-svg-icons'
 
 import {
@@ -316,6 +317,7 @@ library.add(
   faUsersSolid,
   faReply,
   faNotesDuotone,
+  faThumbsUpSolid,
 )
 
 export default {

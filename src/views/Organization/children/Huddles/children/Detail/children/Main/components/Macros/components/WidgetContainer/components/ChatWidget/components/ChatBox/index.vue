@@ -40,7 +40,7 @@ const form = ref<Form>(new Form({
 
 const emits = defineEmits(['created'])
 
-// functions
+// methods
 function handleEnter(evt: KeyboardEvent) {
   form.value.chatable_id = props.chatableId
   form.value.chatable_type = props.chatableType

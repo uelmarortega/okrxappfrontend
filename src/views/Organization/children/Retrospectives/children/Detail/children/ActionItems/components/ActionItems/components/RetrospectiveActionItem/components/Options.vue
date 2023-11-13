@@ -1,0 +1,64 @@
+<template>
+  <dropdown text="Bottom" placement="left">
+    <template #trigger>
+      <span class="cursor-pointer px-1">
+        <Fa :icon="['fas', 'ellipsis-v']"></Fa>
+      </span>
+    </template>
+    <list-group>
+      <list-group-item @click="$emit('edit')">
+        <template #prefix>
+          <Fa :icon="['fal', 'pen']"></Fa>
+        </template>
+        Edit
+      </list-group-item>
+      <list-group-item @click="remove" class="!text-danger">
+        <template #prefix>
+          <Fa :icon="['fal', 'trash-alt']"></Fa>
+        </template>
+        Delete
+      </list-group-item>
+    </list-group>
+  </dropdown>
+</template>
+<script setup lang="ts">
+// npm dependencies
+import { Dropdown, ListGroup, ListGroupItem } from 'flowbite-vue'
+import { type PropType } from 'vue';
+
+// stores
+import { retrospectiveEntryStore } from '@/stores/retrospective/retrospective_entry';
+
+// types
+import type { RetrospectiveActionItem } from '@/types/Retrospective/RetrospectiveFormat/RetrospectiveActionItem';
+import { retrospectiveActionItemStore } from '@/stores/retrospective/retrospective_action_item';
+
+const props = defineProps({
+  retrospectiveActionItem: {
+    type: Object as PropType<RetrospectiveActionItem>,
+    required: true
+  }
+})
+
+// methods
+function remove() {
+  Swal.fire({
+    title: 'Are you sure?',
+    text: 'This cannot be undone.',
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: '#3085d6',
+    cancelButtonColor: '#d33',
+    confirmButtonText: 'Yes, remove it!',
+    showLoaderOnConfirm: true,
+    allowOutsideClick: () => !Swal.isLoading(),
+    preConfirm: () => {
+      return retrospectiveActionItemStore().delete(props.retrospectiveActionItem.retrospective_action_item_id)
+    }
+  }).then((result) => {
+    if (result.isConfirmed) {
+      // 
+    }
+  })
+}
+</script>

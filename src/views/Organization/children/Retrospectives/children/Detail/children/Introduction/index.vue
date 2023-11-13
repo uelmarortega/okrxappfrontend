@@ -52,7 +52,7 @@ const isGeneratingQuestion = ref(false)
 const questionForm = computed(() => formStore().entries.find(i => i.form_id === props.retrospective.question_form_id))
 const currentUserId = computed(() => sessionStore().meta?.current_user_id)
 
-// functions
+// methods
 function generateQuestion() {
   isGeneratingQuestion.value = true
   retrospectiveStore().generateQuestionForm(props.retrospective.retrospective_id)

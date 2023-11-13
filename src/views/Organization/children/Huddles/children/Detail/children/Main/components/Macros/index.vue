@@ -91,7 +91,7 @@ const macroControl = useMacroControl()
 const widgetContainer = ref<InstanceType<typeof WidgetContainer>>()
 const isWidgetExpanded = ref(false)
 
-// functions
+// methods
 function expandWidget(yes: boolean) {
   isWidgetExpanded.value = yes
   widgetContainer.value?.expand(yes)

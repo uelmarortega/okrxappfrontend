@@ -36,7 +36,7 @@ defineProps({
   }
 })
 
-// functions
+// methods
 function next() {
   oneOnOneStore().setCurrentDate(addDays(oneOnOneStore().currentDate, 1))
 }

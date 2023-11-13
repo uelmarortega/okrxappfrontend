@@ -9,8 +9,9 @@
       <div class="mx-auto">
         <CountdownTimer :timerableId="retrospective.retrospective_id" timerableType="retrospective" />
       </div>
-      <div class="flex p-3">
+      <div class="flex p-3 items-center">
         <SessionTimer class="mr-3" />
+        <RetrospectiveUserControls :retrospective="retrospective" />
         <SessionControls v-if="authRetrospectiveUser" isNotRecurring :role="authRetrospectiveUser.role"
           :sessionableId="retrospective.retrospective_id" sessionableType="retrospective" />
       </div>
@@ -71,6 +72,7 @@ import RetrospectiveIcon from '@/components/atomic-design/atoms/icons/retrospect
 // relative components
 import Participants from './components/Participants/index.vue'
 import Navigation from './components/Navigation/index.vue'
+import RetrospectiveUserControls from './components/RetrospectiveUserControls/index.vue'
 
 // states
 const isLoaded = ref(false)
@@ -89,7 +91,7 @@ const authRetrospectiveUser = computed(() =>
 )
 const session = computed(() => sessionStore().currentSession)
 
-// functions
+// methods
 function fetch() {
   retrospectiveStore()
     .find(route.params.retrospective_id.toString(), {
@@ -99,7 +101,10 @@ function fetch() {
         'todaysSession',
         'latestSession',
         'countdownTimer',
-        'questionForm.formFields.formResponses'
+        'questionForm.formFields.formResponses',
+        'retrospectiveFormat.retrospectiveTabs.retrospectiveEntries.user.profile',
+        'retrospectiveFormat.retrospectiveTabs.retrospectiveEntries.emojiReactions',
+        'retrospectiveActionItems.user.profile'
       ]
     })
     .then(() => {
@@ -108,7 +113,7 @@ function fetch() {
 }
 
 onMounted(async () => {
-  retrospectiveStore().listen(route.params.retrospective_id.toString())
+  retrospectiveStore().listen(parseInt(route.params.retrospective_id.toString()))
   fetch()
 })
 </script>

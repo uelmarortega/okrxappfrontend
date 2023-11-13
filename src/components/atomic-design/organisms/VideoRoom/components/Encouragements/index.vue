@@ -38,7 +38,7 @@ const encouragements = computed(() =>
   videoRoomStore().broadcastedDataEntries.filter((i) => i.type == 'encouragement_emoji')
 )
 
-// functions
+// methods
 function getRandomLeft(index: number) {
   if (index == 0) {
     return 50

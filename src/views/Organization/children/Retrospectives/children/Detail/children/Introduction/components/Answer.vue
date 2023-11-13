@@ -65,7 +65,7 @@ const textarea = ref<InstanceType<typeof Textarea>>()
 const formField = computed(() => formFieldStore().entries.find(i => i.form_id === props.form.form_id))
 const formResponse = computed(() => formResponseStore().entries.find(i => i.form_field_id === formField.value?.form_field_id && i.user_id === authStore().user?.user_id))
 
-// functions
+// methods
 async function submit() {
   vform.value.form_field_id = formField.value?.form_field_id
   vform.value.user_id = authStore().user?.user_id

@@ -16,7 +16,7 @@ export default function useSessionAttendance(crud: any) {
 
   const authSessionAttendance = computed(() => getSessionAttendance(authStore().user?.user_id || 0))
 
-  // functions
+  // methods
   function getSessionAttendance(user_id: number) {
     return sessionAttendances.value.find((i) => i.user_id === user_id)
   }

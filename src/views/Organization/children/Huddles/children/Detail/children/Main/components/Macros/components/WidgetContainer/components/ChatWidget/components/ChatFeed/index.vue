@@ -87,7 +87,7 @@ const scrollableElement = computed<HTMLElement>(() => scrollable.value?.ps.eleme
 const isLoading = ref(false)
 const originalScrollHeight = ref(0)
 
-// functions
+// methods
 async function fetch() {
   if (!isLoading.value) {
     isLoading.value = true

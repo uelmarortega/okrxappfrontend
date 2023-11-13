@@ -7,12 +7,12 @@
           <div v-if="hasLoveLanguage && (form.primary || form.secondary)" class="flex py-1">
             <div class="cursor-pointer">
               <!-- @vue-ignore -->
-              <img :id="1" class="rounded-full border mr-2" :src="`/src/assets/images/love_languages/${form.primary}.svg`"
+              <img :id="1" class="rounded-full border mr-2" :src="`/images/love_languages/${form.primary}.svg`"
                 v-tippy="'Primary'" />
             </div>
             <div class="cursor-pointer">
               <!-- @vue-ignore -->
-              <img :id="2" class="rounded-full border" :src="`/src/assets/images/love_languages/${form.secondary}.svg`"
+              <img :id="2" class="rounded-full border" :src="`/images/love_languages/${form.secondary}.svg`"
                 v-tippy="'Secondary'" />
             </div>
           </div>

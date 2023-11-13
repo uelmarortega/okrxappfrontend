@@ -31,7 +31,7 @@ const isExpanded = ref(false)
 const expandPanel = ref<HTMLElement>()
 const displayedInitially = ref(false)
 
-// functions
+// methods
 let timeout: any
 function expand(yes: boolean) {
   if (!displayedInitially.value) {

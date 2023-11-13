@@ -98,7 +98,7 @@ const form = ref<Form>(
   })
 )
 
-// functions
+// methods
 function toggleTimer() {
   form.value.timerable_id = sessionAttendance.value?.session_attendance_id
   form.value.timerable_type = 'session_attendance'

@@ -25,7 +25,7 @@ export const timerStore = defineStore('timer', () => {
     }
   })
 
-  // functions
+  // methods
   function initiateTimer() {
     setInterval(() => {
       dateTime.value = new Date()

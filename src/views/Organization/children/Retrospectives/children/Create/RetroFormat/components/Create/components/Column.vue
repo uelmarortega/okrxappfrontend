@@ -8,7 +8,7 @@
         <div class="flex">
           <div class="flex items-start gap-x-1 grow">
             <div v-if="column.image">
-              <img :alt="column.description" :src="`/src/assets/${column.image}`"
+              <img :alt="column.description" :src="`${column.image}`"
                 class="w-[50px] h-[50px] border border-gray-100" />
             </div>
             <div class="grow">

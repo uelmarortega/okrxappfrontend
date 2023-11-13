@@ -26,7 +26,7 @@ const form = ref<Form>(new Form({
   is_checked: null
 }))
 
-// functions
+// methods
 function handleChange() {
   agendaItemStore().patch(props.agendaItem.agenda_item_id, form.value, null, true)
 }

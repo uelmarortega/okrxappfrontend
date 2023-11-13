@@ -80,7 +80,7 @@ const retireOkrxModal = ref<typeof RetireOkrxModal>()
 const okrxEditModal = ref<typeof OkrxEditModal>()
 const restoreOkrxModal = ref<typeof RestoreOkrxModal>()
 
-// functions
+// methods
 function editOkrx(view: string) {
   okrxEditModal.value?.show(view)
 }

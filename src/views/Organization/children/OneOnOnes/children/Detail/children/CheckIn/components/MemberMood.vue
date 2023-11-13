@@ -74,7 +74,7 @@ let abortController: AbortController
 // computed
 const memberMood = computed(() => props.session.meta?.member_mood)
 
-// functions
+// methods
 function handleClick(mood: number) {
   if (abortController) {
     abortController.abort()

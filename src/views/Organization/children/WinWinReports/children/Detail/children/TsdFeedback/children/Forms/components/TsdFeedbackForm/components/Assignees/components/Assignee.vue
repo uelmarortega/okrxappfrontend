@@ -32,7 +32,7 @@ const props = defineProps({
 // computed
 const user = computed(() => userStore().entries.find((i) => i.user_id === props.tsdFeedbackFormUser.user_id))
 
-// functions
+// methods
 function remove() {
   Swal.fire({
     title: 'Are you sure?',

@@ -68,7 +68,7 @@ const actionItems = computed(() => actionItemStore().entries
   .sort((a, b) => a.order - b.order)
 )
 
-// functions
+// methods
 function handleSorted(data: ActionItem[]) {
   actionItemStore().sort({
     sort_data: data.map((i, index: number) => ({ action_item_id: i.action_item_id, order: index + 1 }))

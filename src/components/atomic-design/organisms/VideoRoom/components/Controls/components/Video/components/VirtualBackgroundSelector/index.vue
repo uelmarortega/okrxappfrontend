@@ -58,7 +58,7 @@ const virtualBackgrounds = computed(() => {
 // state
 const isVisible = ref(false)
 
-// functions
+// methods
 function show() {
   isVisible.value = true
 }

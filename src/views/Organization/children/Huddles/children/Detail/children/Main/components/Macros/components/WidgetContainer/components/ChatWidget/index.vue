@@ -44,7 +44,7 @@ const props = defineProps({
 // states
 const chatFeed = ref<InstanceType <typeof ChatFeed>>()
 
-// functions
+// methods
 function handleCreated() {
   chatFeed.value?.toBottomMost()
 }

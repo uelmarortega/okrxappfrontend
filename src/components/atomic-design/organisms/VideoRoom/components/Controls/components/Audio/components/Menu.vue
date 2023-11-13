@@ -65,7 +65,7 @@ const speakers = computed(
 const currentMicrophone = computed(() => videoRoomStore().mediaDeviceManager?.microphone)
 const currentSpeaker = computed(() => videoRoomStore().mediaDeviceManager?.speaker)
 
-// functions
+// methods
 function changeMicrophone(device: InputDeviceInfo) {
   videoRoomStore().mediaDeviceManager?.setMicrophone(device)
 }

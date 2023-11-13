@@ -55,7 +55,7 @@ const responseDate = ref()
 // computed
 const user = computed(() => userStore().entries.find(entry => entry.user_id == props.userId))
 
-// functions
+// methods
 function handleResponseDate(response_date: string) {
   responseDate.value = response_date
 }

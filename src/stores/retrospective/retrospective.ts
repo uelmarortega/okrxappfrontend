@@ -4,10 +4,13 @@ import { retrospectiveUserStore } from './retrospective_user'
 import { videoRoomStore } from '../video_room/video_room'
 import { sessionStore } from '../session/session'
 import type { Retrospective } from '@/types/Retrospective/Retrospective'
-import { authStore } from '../auth'
 import { timerStore } from '../timer'
 import axios from 'axios'
 import { formStore } from '../form/form'
+import { retrospectiveEntryStore } from './retrospective_entry'
+import { retrospectiveActionItemStore } from './retrospective_action_item'
+import { retrospectiveFormatStore } from './retrospective_format'
+import useEmojiReactionListener from '@/composables/utils/Emoji/useEmojiReactionListener'
 
 export const retrospectiveStore = defineStore('retrospective', () => {
   const crud = useCrud({
@@ -20,7 +23,6 @@ export const retrospectiveStore = defineStore('retrospective', () => {
       if (retrospective.retrospective_facilitators) {
         retrospectiveUserStore().merge(retrospective.retrospective_facilitators)
       }
-
       if (retrospective.retrospective_users) {
         retrospectiveUserStore().merge(retrospective.retrospective_users)
       }
@@ -39,19 +41,25 @@ export const retrospectiveStore = defineStore('retrospective', () => {
       if (retrospective.question_form) {
         formStore().insert(retrospective.question_form)
       }
+      if (retrospective.retrospective_format) {
+        retrospectiveFormatStore().insert(retrospective.retrospective_format)
+      }
+      if (retrospective.retrospective_action_items) {
+        retrospectiveActionItemStore().merge(retrospective.retrospective_action_items)
+      }
     }
   })
 
   /**
    * Listen to Broadcast Channel
    */
-  const listen = (one_on_one_id: string) => {
-    const channel_name = `organizations.${authStore().currentOrganization
-      ?.organization_id}.retrospectives.${one_on_one_id}`
-
-    crud.listen(channel_name).then((channel) => {
+  const listen = (retrospective_id: number) => {
+    crud.listen(retrospective_id).then((channel) => {
       if (!channel.existing) {
         retrospectiveUserStore().listen(channel.private_channel)
+        retrospectiveEntryStore().listen(channel.private_channel)
+        retrospectiveActionItemStore().listen(channel.private_channel)
+        useEmojiReactionListener().listen(channel.private_channel)
       }
     })
   }

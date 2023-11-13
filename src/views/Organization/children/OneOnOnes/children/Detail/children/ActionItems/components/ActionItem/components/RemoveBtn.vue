@@ -22,7 +22,7 @@ const props = defineProps({
   }
 })
 
-// functions
+// methods
 function remove() {
   Swal.fire({
     title: 'Are you sure?',

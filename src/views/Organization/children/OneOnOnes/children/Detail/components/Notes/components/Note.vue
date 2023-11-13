@@ -64,7 +64,7 @@ const note = computed(() => noteStore().entries.find((i) => i.noteable_id == pro
   && (props.privacy === NotePrivacy.Private ? i.created_by == authStore().user?.user_id : true)
   ))
 
-// functions
+// methods
 function handleUpdated() {
   if (abortController) {
     abortController.abort()

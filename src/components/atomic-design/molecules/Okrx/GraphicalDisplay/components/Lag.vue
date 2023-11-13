@@ -185,7 +185,7 @@ const chartOptions = computed<any>(() => ({
   }
 }))
 
-// functions
+// methods
 function returnSegmentBorderColor(ctx: any) {
   return ctx.p1.raw.color
 }

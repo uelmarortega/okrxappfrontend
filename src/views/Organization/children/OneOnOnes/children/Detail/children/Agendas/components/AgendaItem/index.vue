@@ -35,7 +35,7 @@ const form = ref<Form>(new Form({
 }))
 let abortController: AbortController
 
-// functions
+// methods
 function submit() {
   if (abortController) {
     abortController.abort()

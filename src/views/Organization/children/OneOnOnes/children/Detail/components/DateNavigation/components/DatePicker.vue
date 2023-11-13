@@ -48,7 +48,7 @@ const module = ref<Date>()
 // computed
 const isToday = computed(() => isSameDay(timerStore().date, oneOnOneStore().currentDate))
 
-// functions
+// methods
 function setToToday() {
   oneOnOneStore().setCurrentDate(startOfDay(new Date))
 }

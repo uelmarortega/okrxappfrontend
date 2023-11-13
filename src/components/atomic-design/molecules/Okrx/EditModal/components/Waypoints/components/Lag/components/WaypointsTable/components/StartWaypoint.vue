@@ -65,7 +65,7 @@ const form = ref<Form>(
 // computed
 const startDate = computed(() => format(parseISO(props.okrx.start_date), 'dd/MM/yyyy'))
 
-// functions
+// methods
 function validateTargetValue() {
   if (Number.isNaN(useFloat().customParseFloat(localStartValue.value))) {
     localStartValue.value = form.value.start_value
