@@ -153,6 +153,56 @@ export default <RouteRecordRaw[]>[
                   )
               }
             ]
+          },
+          {
+            path: 'edit/:huddle_id',
+            name: 'huddles.edit',
+            component: () =>
+              import('@/views/Organization/children/Huddles/children/Edit/index.vue'),
+            meta: { label: 'Edit' },
+            redirect: { name: 'huddles.edit.general' },
+            children: [
+              {
+                path: 'general',
+                name: 'huddles.edit.general',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/Huddles/children/Edit/children/General/index.vue'
+                  )
+              },
+              {
+                path: 'members',
+                name: 'huddles.edit.members',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/Huddles/children/Edit/children/Members/index.vue'
+                  )
+              },
+              {
+                path: 'schedule',
+                name: 'huddles.edit.schedule',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/Huddles/children/Edit/children/Schedule/index.vue'
+                  )
+              },
+              {
+                path: 'purpose',
+                name: 'huddles.edit.purpose',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/Huddles/children/Edit/children/Purpose/index.vue'
+                  )
+              },
+              {
+                path: 'misc',
+                name: 'huddles.edit.misc',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/Huddles/children/Edit/children/Misc/index.vue'
+                  )
+              }
+            ]
           }
         ]
       },

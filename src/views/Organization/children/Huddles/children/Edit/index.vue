@@ -1,0 +1,120 @@
+<template>
+  <div>
+    <Update :menus="menuItems" :module-name="moduleName" :module-list="moduleList" :form="form"
+      :id="route.params.huddle_id.toString()" :eager-loads="eagerLoad" :store="huddleStore()"
+      @successful="(data) => router.push({ name: 'huddle', params: { huddle_id: data.huddle_id } })" />
+  </div>
+</template>
+
+<script setup lang="ts">
+// npm dependencies
+import { ref } from 'vue'
+import Form from '@/lib/Form'
+import { authStore } from '@/stores/auth'
+import { start_time, end_time } from '@/composables/utils/useDefaultScheduleTime'
+import { format } from 'date-fns'
+
+//store
+import { huddleStore } from '@/stores/huddle/huddle'
+
+import { useRouter, useRoute } from 'vue-router'
+// common components
+import Update from '@/components/atomic-design/molecules/Update/index.vue'
+
+const menuItems = ref<{ name: String; link: String; fields: Array<string> }[]>([
+  {
+    name: 'General',
+    link: 'huddles.edit.general',
+    fields: [
+      'name',
+      'team_name',
+      'department_id',
+      'coach_id',
+      'client_id',
+      'client_data_sharing',
+      'task_priority_format'
+    ]
+  },
+  {
+    name: 'Members',
+    link: 'huddles.edit.members',
+    fields: ['members']
+  },
+  {
+    name: 'Schedule',
+    link: 'huddles.edit.schedule',
+    fields: [
+      'start_date',
+      'frequency',
+      'frequency_number',
+      'frequency_days',
+      'start_time',
+      'end_time',
+      'enable_reminder',
+      'remind_minutes',
+      'default_duration_per_member',
+      'notify_users'
+    ]
+  },
+  {
+    name: 'Team Purpose',
+    link: 'huddles.edit.purpose',
+    fields: ['team_purpose']
+  },
+  {
+    name: 'Misc',
+    link: 'huddles.edit.misc',
+    fields: ['rotation_enabled', 'rotation_frequency', 'rotation_type']
+  }
+])
+
+const router = useRouter()
+const route = useRoute()
+const moduleName = ref('Huddle')
+const moduleList = ref('huddles.list')
+const eagerLoad = [
+  'huddleClient.organization',
+  'schedule'
+]
+
+const form: any = ref(
+  new Form({
+    //details
+    name: null,
+    team_name: null,
+    team_purpose: null,
+    department_id: null,
+    coach_id: null,
+    client_id: null,
+    task_priority_format: '1-3-5-model',
+    default_duration_per_member: 2,
+    rotation_enabled: false,
+    rotation_type: 'loop',
+    rotation_frequency: 'adhoc',
+
+    // schedule fields
+    start_date: format(new Date(), 'yyyy-MM-dd'),
+    start_time: start_time,
+    end_time: end_time,
+
+    //notifications
+    enable_reminder: true,
+    remind_minutes: 15,
+    allow_notes: false,
+    start_automatically: false,
+    notify_users: true,
+
+    //frequency
+    is_recurring: true,
+    frequency: 'week',
+    frequency_number: 1,
+    frequency_days: [
+      { alias: 'M', name: 'Monday', day_of_week: 'day-2' },
+      { alias: 'T', name: 'Tuesday', day_of_week: 'day-3' },
+      { alias: 'W', name: 'Wednesday', day_of_week: 'day-4' },
+      { alias: 'Th', name: 'Thursday', day_of_week: 'day-5' },
+      { alias: 'F', name: 'Friday', day_of_week: 'day-6' }
+    ]
+  })
+)
+</script>

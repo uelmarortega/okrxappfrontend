@@ -1,0 +1,145 @@
+<template>
+  <div>
+    <h6 class="mb-4 font-normal text-gray-900 leading-normal">General Details</h6>
+    <div class="space-y-4">
+      <div class="space-y-2">
+        <label for="huddle_name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+          Huddle Name
+        </label>
+        <FormInput id="huddle_name" :form="form" field="name" />
+      </div>
+
+      <div class="space-y-2">
+        <label for="team_name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+          Team Name
+        </label>
+        <FormInput id="team_name" :form="form" field="team_name" />
+      </div>
+
+      <div class="space-y-2">
+        <div class="flex gap-x-6">
+          <div class="space-y-2 w-full">
+            <label for="department" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+              Department
+            </label>
+            <DepartmentSearchSelect
+              id="department"
+              @selected-item="form.department_id = $event.department_id"
+              @clearItem="form.department_id = null"
+              useSlot
+            >
+              <template v-slot:default="item">
+                {{ item.name }}
+              </template>
+            </DepartmentSearchSelect>
+          </div>
+          <div class="space-y-2 w-full">
+            <label
+              for="leadership_coach"
+              class="text-[.875rem] leading-normal text-gray-600 font-normal"
+            >
+              Leadership Coach
+            </label>
+            <UserSearchSelect
+              id="leadership_coach"
+              @selected-item="form.coach_id = $event.user_id"
+              @clearItem="form.coach_id = null"
+              :label="'Coach'"
+              useSlot
+            >
+              <template v-slot:default="item">
+                <div class="mr-1">
+                  <UserAvatar class="rounded-full" :size="32" :user="item" />
+                </div>
+                <div class="cursor-pointer pl-0">
+                  {{ item.profile.full_name }}
+                </div>
+              </template>
+            </UserSearchSelect>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-2 w-1/2">
+        <label for="client" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+          Client
+        </label>
+        <ClientSearchSelect
+          id="client"
+          @selected-item="form.client_id = $event.organization_id"
+          @clearItem="form.client_id = null"
+          useSlot
+        >
+          <template v-slot:default="item">
+            {{ item.name }}
+          </template>
+        </ClientSearchSelect>
+        <div class="mt-1" v-if="form.client_id">
+          <label
+            for="data_sharing_client"
+            class="text-[.875rem] leading-normal text-gray-600 font-normal"
+          >
+            Data Sharing to Client
+          </label>
+          <div class="flex mt-1 gap-x-4">
+            <RadioGroup
+              id="data_sharing_client"
+              v-model="form.client_data_sharing"
+              :options="clientSharingOptions"
+              name="data_sharing_client"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-2 w-1/2">
+        <label for="huddle_format" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+          Huddle Format
+        </label>
+        <div id="huddle_format" class="flex gap-x-4">
+          <Radio name="huddle_format" value="top-3" v-model="form.task_priority_format">
+            <span class="flex items-center gap-x-2">
+              <Top3Icon class="muted" />
+              Top 3 Daily
+            </span>
+          </Radio>
+          <Radio
+            name="huddle_format"
+            value="1-3-5-model"
+            v-model="form.task_priority_format"
+            checked
+          >
+            <span class="flex items-center gap-x-2">
+              <Task135Icon class="muted" />
+              1-3-5 Model
+            </span>
+          </Radio>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import Radio from '@/components/atomic-design/atoms/Radio.vue'
+import RadioGroup from '@/components/atomic-design/molecules/RadioGroup.vue'
+import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
+import Top3Icon from '@/components/atomic-design/atoms/icons/huddle/Top3.vue'
+import Task135Icon from '@/components/atomic-design/atoms/icons/huddle/1-3-5.vue'
+import UserSearchSelect from '@/components/atomic-design/molecules/UserSearchSelect/index.vue'
+import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
+import ClientSearchSelect from '@/components/atomic-design/molecules/ClientSearchSelect.vue'
+import DepartmentSearchSelect from '@/components/atomic-design/molecules/DepartmentSearchSelect.vue'
+
+defineProps({
+  form: {
+    type: Object,
+    required: true
+  }
+})
+
+const clientSharingOptions = [
+  { text: 'Only Client Facing Team Member', value: 'only-client-facing-team-member' },
+  { text: 'Share all info', value: 'all-info' }
+]
+</script>
