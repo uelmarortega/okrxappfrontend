@@ -19,6 +19,6 @@ export const retrospectiveFormatStore = defineStore('retrospective_format', () =
 
   return {
     ...crud,
-    entries: crud.entries.value as RetrospectiveFormat[],
+    entries: crud.entries.value as RetrospectiveFormat[]
   }
 })

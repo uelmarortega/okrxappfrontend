@@ -1,9 +1,29 @@
 <template>
   <div v-if="session" class="rounded bg-white grid grid-cols-4 border">
-    <Introduction :session="session" :index="0" :currentStepIndex="currentStepIndex" :retrospective="retrospective" />
-    <RetroEntries :session="session" :index="1" :currentStepIndex="currentStepIndex" :retrospective="retrospective" />
-    <Voting :session="session" :index="2" :currentStepIndex="currentStepIndex" :retrospective="retrospective" />
-    <ActionItems :session="session" :index="3" :currentStepIndex="currentStepIndex" :retrospective="retrospective" />
+    <Introduction
+      :session="session"
+      :index="0"
+      :currentStepIndex="currentStepIndex"
+      :retrospective="retrospective"
+    />
+    <RetroEntries
+      :session="session"
+      :index="1"
+      :currentStepIndex="currentStepIndex"
+      :retrospective="retrospective"
+    />
+    <Voting
+      :session="session"
+      :index="2"
+      :currentStepIndex="currentStepIndex"
+      :retrospective="retrospective"
+    />
+    <ActionItems
+      :session="session"
+      :index="3"
+      :currentStepIndex="currentStepIndex"
+      :retrospective="retrospective"
+    />
   </div>
 </template>
 <script setup lang="ts">
@@ -62,7 +82,10 @@ onMounted(() => {
   })
 })
 
-watch(() => currentPage.value, () => {
-  router.replace({ name: currentPage.value })
-})
+watch(
+  () => currentPage.value,
+  () => {
+    router.replace({ name: currentPage.value })
+  }
+)
 </script>

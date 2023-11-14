@@ -7,13 +7,21 @@
         </div>
       </div>
       <div class="mx-auto">
-        <CountdownTimer :timerableId="retrospective.retrospective_id" timerableType="retrospective" />
+        <CountdownTimer
+          :timerableId="retrospective.retrospective_id"
+          timerableType="retrospective"
+        />
       </div>
-      <div class="flex p-3 items-center">
+      <div class="flex px-3 items-center">
+        <RetrospectiveUserControls :retrospective="retrospective" class="border-r mr-3" />
         <SessionTimer class="mr-3" />
-        <RetrospectiveUserControls :retrospective="retrospective" />
-        <SessionControls v-if="authRetrospectiveUser" isNotRecurring :role="authRetrospectiveUser.role"
-          :sessionableId="retrospective.retrospective_id" sessionableType="retrospective" />
+        <SessionControls
+          v-if="authRetrospectiveUser"
+          isNotRecurring
+          :role="authRetrospectiveUser.role"
+          :sessionableId="retrospective.retrospective_id"
+          sessionableType="retrospective"
+        />
       </div>
     </div>
     <div class="grow flex">
@@ -27,14 +35,13 @@
             <div v-else class="absolute-center">
               <div class="text-center">
                 <RetrospectiveIcon class="mx-auto" width="100px" height="100px" />
-                <div class="text-lg my-4">
-                  Retrospective
-                </div>
+                <div class="text-lg my-4">Retrospective</div>
                 <div class="max-w-[500px] text-gray-500">
-                  Commonly referred to as a "Sprint Retrospective" in an Agile context, is an important meeting that's
-                  held at the end of each project, phase, or sprint. The aim is to reflect on what happened, identify what
-                  worked well, determine the areas for improvement, and define concrete actions to implement in the next
-                  sprint or project.
+                  Commonly referred to as a "Sprint Retrospective" in an Agile context, is an
+                  important meeting that's held at the end of each project, phase, or sprint. The
+                  aim is to reflect on what happened, identify what worked well, determine the areas
+                  for improvement, and define concrete actions to implement in the next sprint or
+                  project.
                 </div>
               </div>
             </div>

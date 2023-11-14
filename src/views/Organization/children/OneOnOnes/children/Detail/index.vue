@@ -31,7 +31,7 @@
         </div>
         <div v-if="!isVideoFeedExpanded" class="flex-1 relative border-l bg-gray-50">
           <div v-if="sessionFetcher?.isFetchingSession.value" class="p-6 absolute-center w-[80%]">
-            <LoaderPlaceholder/>
+            <LoaderPlaceholder />
           </div>
           <PerfectScrollbar v-else class="!absolute w-full h-full">
             <router-view :oneOnOne="oneOnOne" />

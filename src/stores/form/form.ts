@@ -53,10 +53,9 @@ export const formStore = defineStore('form', () => {
 
     crud.listen(channel_name).then((channel) => {
       if (!channel.existing) {
-        channel.private_channel
-          .listen('.form.updated', (e: { model: any }) => {
-            crud.insert(e.model)
-          })
+        channel.private_channel.listen('.form.updated', (e: { model: any }) => {
+          crud.insert(e.model)
+        })
         formFieldStore().listen(channel.private_channel)
         formResponseStore().listen(channel.private_channel)
       }
@@ -67,6 +66,6 @@ export const formStore = defineStore('form', () => {
     ...crud,
     entries: crud.entries.value as FormType[],
     submitResponse,
-    listen,
+    listen
   }
 })

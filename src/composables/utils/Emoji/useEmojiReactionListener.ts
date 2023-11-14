@@ -17,6 +17,6 @@ export default function useEmojiReactionListener() {
   }
 
   return {
-    listen,
+    listen
   }
 }

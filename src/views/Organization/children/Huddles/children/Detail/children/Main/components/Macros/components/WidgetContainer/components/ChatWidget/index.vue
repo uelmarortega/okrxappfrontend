@@ -5,9 +5,7 @@
         <div class="text-lg pr-3">
           <Fa :icon="['fas', 'message-lines']" />
         </div>
-        <div>
-          Team Chat
-        </div>
+        <div>Team Chat</div>
       </div>
       <div class="ml-auto">
         <button class="p-3" @click="$emit('close')">
@@ -23,12 +21,12 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { onMounted, ref } from 'vue';
+import { onMounted, ref } from 'vue'
 
 // relative components
 import ChatFeed from './components/ChatFeed/index.vue'
 import ChatBox from './components/ChatBox/index.vue'
-import { chatStore } from '@/stores/chat/chat';
+import { chatStore } from '@/stores/chat/chat'
 
 const props = defineProps({
   chatableId: {
@@ -38,11 +36,11 @@ const props = defineProps({
   chatableType: {
     type: String,
     required: true
-  },
+  }
 })
 
 // states
-const chatFeed = ref<InstanceType <typeof ChatFeed>>()
+const chatFeed = ref<InstanceType<typeof ChatFeed>>()
 
 // methods
 function handleCreated() {

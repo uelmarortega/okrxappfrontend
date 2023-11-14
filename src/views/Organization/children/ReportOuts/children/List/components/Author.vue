@@ -1,8 +1,16 @@
 <template>
   <div class="flex">
     <div class="member">
-      <UserAvatar :id="author.user_id" class="rounded-full hover:ring-2 hover:ring-green-300" :size="32" :user="author"
-        v-tippy="{ content: `<span class='capitalize text-sm'>${author.profile.full_name} </br>(${author.profile.role}) </span>`, placement: 'top' }" />
+      <UserAvatar
+        :id="author.user_id"
+        class="rounded-full hover:ring-2 hover:ring-green-300"
+        :size="32"
+        :user="author"
+        v-tippy="{
+          content: `<span class='capitalize text-sm'>${author.profile.full_name} </br>(${author.profile.role}) </span>`,
+          placement: 'top'
+        }"
+      />
     </div>
 
     <div class="ml-3">
@@ -28,7 +36,6 @@ defineProps({
     required: true
   }
 })
-
 </script>
 
 <style lang="scss" scoped>

@@ -54,7 +54,10 @@ function addObservers() {
   }
 }
 function handleSubmit(users: User[]) {
-  form.value.items = users.map((user, index) => ({ user_id: user.user_id, order: props.retrospectiveUsers.length + index + 1 }))
+  form.value.items = users.map((user, index) => ({
+    user_id: user.user_id,
+    order: props.retrospectiveUsers.length + index + 1
+  }))
   form.value.retrospective_id = props.retrospective.retrospective_id
 
   // store selected users and store insert them as observers

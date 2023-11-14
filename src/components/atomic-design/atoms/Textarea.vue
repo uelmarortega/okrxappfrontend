@@ -18,7 +18,7 @@ const emits = defineEmits(['update:modelValue'])
 // states
 const textarea = ref<HTMLElement>()
 
-let debounceTimeout: number = 0
+let debounceTimeout: any = 0
 
 const handleInput = (value: any) => {
   if (props.debounce) {

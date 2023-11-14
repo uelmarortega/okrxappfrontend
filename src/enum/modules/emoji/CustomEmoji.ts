@@ -10,7 +10,7 @@ enum CustomEmoji {
   Party = 'Party',
   HandUp = 'Hand UP',
   RaiseQuestion = 'Raise question',
-  Ear = 'Ear',
+  Ear = 'Ear'
 }
 
 export default CustomEmoji

@@ -7,17 +7,27 @@
           <div v-if="hasBirdProfile && (form.primary || form.secondary)" class="flex py-1">
             <div class="cursor-pointer">
               <!-- @vue-ignore -->
-              <img :id="1" class="rounded-full border mr-2" :src="`/images/bird_profile/${form.primary}.svg`"
-                v-tippy="'Primary'" />
+              <img
+                :id="1"
+                class="rounded-full border mr-2"
+                :src="`/images/bird_profile/${form.primary}.svg`"
+                v-tippy="'Primary'"
+              />
             </div>
             <div class="cursor-pointer">
               <!-- @vue-ignore -->
-              <img :id="2" class="rounded-full border" :src="`/images/bird_profile/${form.secondary}.svg`"
-                v-tippy="'Secondary'" />
+              <img
+                :id="2"
+                class="rounded-full border"
+                :src="`/images/bird_profile/${form.secondary}.svg`"
+                v-tippy="'Secondary'"
+              />
             </div>
           </div>
-          <div v-else
-            class="flex rounded-full border w-6 h-6 items-center justify-center border-dashed border-gray-500 cursor-pointer">
+          <div
+            v-else
+            class="flex rounded-full border w-6 h-6 items-center justify-center border-dashed border-gray-500 cursor-pointer"
+          >
             <Fa :icon="['fal', 'plus']" class="text-gray-500" />
           </div>
         </template>

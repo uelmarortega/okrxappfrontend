@@ -19,6 +19,6 @@ export const retrospectiveTabStore = defineStore('retrospective_tab', () => {
 
   return {
     ...crud,
-    entries: crud.entries.value as RetrospectiveTab[],
+    entries: crud.entries.value as RetrospectiveTab[]
   }
 })

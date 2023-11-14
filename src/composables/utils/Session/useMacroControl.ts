@@ -32,7 +32,6 @@ export default function useMacroControl() {
       } else if (sessionCurrentPage.value.indexOf(route_name) > -1) {
         return 'bg-blue-200 text-primary'
       }
-      
     } else if ((route.name?.toString() || '').indexOf(route_name) > -1) {
       return 'bg-slate-200 text-primary'
     }

@@ -1,25 +1,50 @@
 <template>
-  <VueDraggableNext v-show="columns.length" class="w-full inline-flex gap-x-2" :list="columns"
-    @change="$emit('sorted', columns)" v-bind="dragOptions" @start="isDragging = true" @end="isDragging = false">
+  <VueDraggableNext
+    v-show="columns.length"
+    class="w-full inline-flex gap-x-2"
+    :list="columns"
+    @change="$emit('sorted', columns)"
+    v-bind="dragOptions"
+    @start="isDragging = true"
+    @end="isDragging = false"
+  >
     <transition-group type="transition" name="flip-list">
-      <div class="bg-[#f2f2f2] w-[300px] align-middle h-[100px] rounded-md py-2 px-3 border relative whitespace-nowrap"
-        v-for="(column, index) in columns" :key="index" @mouseover="hoveredDiv = column.temp_id"
-        @mouseleave="hoveredDiv = null">
+      <div
+        class="bg-[#f2f2f2] w-[300px] align-middle h-[100px] rounded-md py-2 px-3 border relative whitespace-nowrap"
+        v-for="(column, index) in columns"
+        :key="index"
+        @mouseover="hoveredDiv = column.temp_id"
+        @mouseleave="hoveredDiv = null"
+      >
         <div class="flex">
           <div class="flex items-start gap-x-1 grow">
             <div v-if="column.image">
-              <img :alt="column.description" :src="`${column.image}`"
-                class="w-[50px] h-[50px] border border-gray-100" />
+              <img
+                :alt="column.description"
+                :src="`${column.image}`"
+                class="w-[50px] h-[50px] border border-gray-100"
+              />
             </div>
             <div class="grow">
-              <h5 class="mb-0 overflow-ellipsis whitespace-nowrap overflow-hidden"
-                :class="[column.image ? 'w-48' : 'w-60']" :id="'column_name_' + index"
-                v-tippy="{ content: `<span class='capitalize text-sm'>${column.name} </span>`, placement: 'top' }">
+              <h5
+                class="mb-0 overflow-ellipsis whitespace-nowrap overflow-hidden"
+                :class="[column.image ? 'w-48' : 'w-60']"
+                :id="'column_name_' + index"
+                v-tippy="{
+                  content: `<span class='capitalize text-sm'>${column.name} </span>`,
+                  placement: 'top'
+                }"
+              >
                 {{ column.name }}
               </h5>
-              <div class="text-gray-500 text-sm line-clamp-3 absolute whitespace-break-spaces"
+              <div
+                class="text-gray-500 text-sm line-clamp-3 absolute whitespace-break-spaces"
                 :id="'column_description_' + index"
-                v-tippy="{ content: `<span class='capitalize text-sm'>${column.description} </span>`, placement: 'bottom' }">
+                v-tippy="{
+                  content: `<span class='capitalize text-sm'>${column.description} </span>`,
+                  placement: 'bottom'
+                }"
+              >
                 {{ column.description }}
               </div>
             </div>
@@ -51,7 +76,8 @@
 
         <div
           class="active:cursor-grabbing cursor-grab handle block absolute bg-white px-0.5 py-0.5 border translate-x-[-50%] p-[2px] top-[35%] left-0 shadow-sm"
-          v-show="hoveredDiv === column.temp_id">
+          v-show="hoveredDiv === column.temp_id"
+        >
           <Fa :icon="['fas', 'grip-dots-vertical']" class="text-gray-400" />
         </div>
       </div>

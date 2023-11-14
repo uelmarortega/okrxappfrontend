@@ -24,14 +24,13 @@
 <script setup lang="ts">
 // npm dependencies
 import { Dropdown, ListGroup, ListGroupItem } from 'flowbite-vue'
-import { type PropType } from 'vue';
+import { type PropType } from 'vue'
 
 // stores
-import { retrospectiveEntryStore } from '@/stores/retrospective/retrospective_entry';
+import { retrospectiveActionItemStore } from '@/stores/retrospective/retrospective_action_item'
 
 // types
-import type { RetrospectiveActionItem } from '@/types/Retrospective/RetrospectiveFormat/RetrospectiveActionItem';
-import { retrospectiveActionItemStore } from '@/stores/retrospective/retrospective_action_item';
+import type { RetrospectiveActionItem } from '@/types/Retrospective/RetrospectiveFormat/RetrospectiveActionItem'
 
 const props = defineProps({
   retrospectiveActionItem: {
@@ -53,11 +52,13 @@ function remove() {
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading(),
     preConfirm: () => {
-      return retrospectiveActionItemStore().delete(props.retrospectiveActionItem.retrospective_action_item_id)
+      return retrospectiveActionItemStore().delete(
+        props.retrospectiveActionItem.retrospective_action_item_id
+      )
     }
   }).then((result) => {
     if (result.isConfirmed) {
-      // 
+      //
     }
   })
 }

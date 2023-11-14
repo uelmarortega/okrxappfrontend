@@ -29,8 +29,8 @@ import { computed, type PropType } from 'vue'
 
 // types
 import type { Retrospective } from '@/types/Retrospective/Retrospective'
-import type { Session } from '@/types/Session/Session';
-import { sessionStore } from '@/stores/session/session';
+import type { Session } from '@/types/Session/Session'
+import { sessionStore } from '@/stores/session/session'
 
 const props = defineProps({
   index: {

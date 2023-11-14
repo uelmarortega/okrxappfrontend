@@ -26,7 +26,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { type PropType, ref } from 'vue';
+import { type PropType, ref } from 'vue'
 import { Dropdown, ListGroup, ListGroupItem } from 'flowbite-vue'
 
 // types
@@ -34,7 +34,7 @@ import type { Chat } from '@/types/Chat/Chat'
 
 // relative components
 import EditModal from './components/EditModal.vue'
-import { chatStore } from '@/stores/chat/chat';
+import { chatStore } from '@/stores/chat/chat'
 
 const props = defineProps({
   chat: {
@@ -70,5 +70,4 @@ function remove() {
     }
   })
 }
-
 </script>

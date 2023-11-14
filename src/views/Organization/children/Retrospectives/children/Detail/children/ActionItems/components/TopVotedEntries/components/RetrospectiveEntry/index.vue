@@ -1,5 +1,8 @@
 <template>
-  <div class="bg-white mb-2 p-3 rounded hover:shadow" :class="{'opacity-50 !bg-gray-300' : retrospectiveActionItem}">
+  <div
+    class="bg-white mb-2 p-3 rounded hover:shadow"
+    :class="{ 'opacity-50 !bg-gray-300': retrospectiveActionItem }"
+  >
     <div class="flex">
       <div>
         {{ retrospectiveEntry.title }}
@@ -22,20 +25,20 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, type PropType } from 'vue';
+import { computed, type PropType } from 'vue'
 
 // types
-import type { RetrospectiveEntry } from '@/types/Retrospective/RetrospectiveFormat/RetrospectiveEntry';
+import type { RetrospectiveEntry } from '@/types/Retrospective/RetrospectiveFormat/RetrospectiveEntry'
 
 // stores
-import { userStore } from '@/stores/user';
+import { userStore } from '@/stores/user'
 
 // common components
-import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue';
+import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 
 // relative components
 import Votes from './components/Votes.vue'
-import { retrospectiveActionItemStore } from '@/stores/retrospective/retrospective_action_item';
+import { retrospectiveActionItemStore } from '@/stores/retrospective/retrospective_action_item'
 
 const props = defineProps({
   retrospectiveEntry: {
@@ -45,6 +48,12 @@ const props = defineProps({
 })
 
 // computed
-const user = computed(() => userStore().entries.find(i => i.user_id === props.retrospectiveEntry.user_id))
-const retrospectiveActionItem = computed(() => retrospectiveActionItemStore().entries.find(i => i.retrospective_entry_id === props.retrospectiveEntry.retrospective_entry_id))
+const user = computed(() =>
+  userStore().entries.find((i) => i.user_id === props.retrospectiveEntry.user_id)
+)
+const retrospectiveActionItem = computed(() =>
+  retrospectiveActionItemStore().entries.find(
+    (i) => i.retrospective_entry_id === props.retrospectiveEntry.retrospective_entry_id
+  )
+)
 </script>

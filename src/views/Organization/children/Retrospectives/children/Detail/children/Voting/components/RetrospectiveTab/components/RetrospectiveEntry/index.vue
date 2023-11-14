@@ -14,10 +14,10 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { type PropType } from 'vue';
+import { type PropType } from 'vue'
 
 // types
-import type { RetrospectiveEntry } from '@/types/Retrospective/RetrospectiveFormat/RetrospectiveEntry';
+import type { RetrospectiveEntry } from '@/types/Retrospective/RetrospectiveFormat/RetrospectiveEntry'
 
 // common components
 import Vote from './components/Vote.vue'

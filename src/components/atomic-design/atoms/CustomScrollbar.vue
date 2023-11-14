@@ -1,22 +1,28 @@
 <template>
-  <PerfectScrollbar ref="perfectScrollbar" :class="computedClass" @ps-y-reach-start="putScrollTop = false" @ps-y-reach-end="putScrollBottom = false"
-    @ps-scroll-up="putScrollBottom = true" @ps-scroll-down="putScrollTop = true"
-    class="!absolute h-full w-full">
+  <PerfectScrollbar
+    ref="perfectScrollbar"
+    :class="computedClass"
+    @ps-y-reach-start="putScrollTop = false"
+    @ps-y-reach-end="putScrollBottom = false"
+    @ps-scroll-up="putScrollBottom = true"
+    @ps-scroll-down="putScrollTop = true"
+    class="!absolute h-full w-full"
+  >
     <slot />
   </PerfectScrollbar>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref } from 'vue';
+import { computed, ref } from 'vue'
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 
 const props = defineProps({
   autoBorderTop: {
-    type: Boolean,
+    type: Boolean
   },
   autoBorderBottom: {
-    type: Boolean,
-  },
+    type: Boolean
+  }
 })
 
 // states
@@ -42,7 +48,9 @@ const computedClass = computed(() => {
 // methods
 function scrollToBottomMost() {
   if (perfectScrollbar.value) {
-    perfectScrollbar.value.ps.element.scrollTop = perfectScrollbar.value.ps.element.scrollHeight - perfectScrollbar.value.ps.element.offsetHeight
+    perfectScrollbar.value.ps.element.scrollTop =
+      perfectScrollbar.value.ps.element.scrollHeight -
+      perfectScrollbar.value.ps.element.offsetHeight
   }
 }
 

@@ -1,8 +1,15 @@
 <template>
-  <div ref="expandPanel"
-    class="transition-all duration-500 absolute h-full w-0 bg-white right-full border-l shadow-lg z-10">
+  <div
+    ref="expandPanel"
+    class="transition-all duration-500 absolute h-full w-0 bg-white right-full border-l shadow-lg z-10"
+  >
     <div v-if="displayedInitially" class="content w-[400px] h-full absolute">
-      <ChatWidget @close="handleClose" class="grow" :chatableId="macroableId" :chatableType="macroableType" />
+      <ChatWidget
+        @close="handleClose"
+        class="grow"
+        :chatableId="macroableId"
+        :chatableType="macroableType"
+      />
     </div>
   </div>
 </template>
@@ -21,7 +28,7 @@ defineProps({
   macroableType: {
     type: String,
     required: true
-  },
+  }
 })
 
 const emits = defineEmits(['close'])
@@ -42,22 +49,22 @@ function expand(yes: boolean) {
     isExpanded.value = yes
     var content = expandPanel.value.querySelector('.content') as HTMLElement
 
-    expandPanel.value.style.overflow = 'hidden';
+    expandPanel.value.style.overflow = 'hidden'
     if (content && yes) {
-      content.style.display ='block'
+      content.style.display = 'block'
     }
 
     if (yes) {
-      expandPanel.value.style.width = '400px';
+      expandPanel.value.style.width = '400px'
     } else {
-      expandPanel.value.style.width = '0px';
+      expandPanel.value.style.width = '0px'
     }
 
     clearTimeout(timeout)
 
     timeout = setTimeout(() => {
       if (expandPanel.value) {
-        expandPanel.value.style.overflow = 'visible';
+        expandPanel.value.style.overflow = 'visible'
         if (content && !yes) {
           content.style.display = 'none'
         }

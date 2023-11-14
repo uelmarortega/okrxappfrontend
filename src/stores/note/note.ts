@@ -10,7 +10,7 @@ export const noteStore = defineStore('note', () => {
     resource: {
       identifier: 'note_id',
       path: 'notes'
-    },
+    }
   })
 
   /**
@@ -39,6 +39,6 @@ export const noteStore = defineStore('note', () => {
   return {
     ...crud,
     entries: crud.entries.value as Note[],
-    listen,
+    listen
   }
 })

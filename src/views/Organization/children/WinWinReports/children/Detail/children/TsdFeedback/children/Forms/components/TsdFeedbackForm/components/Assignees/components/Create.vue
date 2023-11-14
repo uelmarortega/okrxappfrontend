@@ -1,15 +1,11 @@
 <template>
   <div>
-    <div v-if="form.busy" class="flex">
-      <Spinner class="mr-3" /> Adding...
-    </div>
+    <div v-if="form.busy" class="flex"><Spinner class="mr-3" /> Adding...</div>
     <button v-else @click="add" class="hover:bg-gray-200 px-3 py-1 flex items-center rounded">
       <div class="mr-2">
         <Fa :icon="['fal', 'plus']" />
       </div>
-      <div>
-        Add Assignee
-      </div>
+      <div>Add Assignee</div>
     </button>
 
     <MultipleUserSelectorModal
@@ -21,16 +17,16 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { type PropType, ref } from 'vue';
+import { type PropType, ref } from 'vue'
 import { Spinner } from 'flowbite-vue'
 
 // types
-import type { TsdFeedbackForm } from '@/types/TsdFeedback/TsdFeedbackForm';
-import type { User } from '@/types/User/User';
-import type { TsdFeedbackFormUser } from '@/types/TsdFeedback/TsdFeedbackFormUser';
+import type { TsdFeedbackForm } from '@/types/TsdFeedback/TsdFeedbackForm'
+import type { User } from '@/types/User/User'
+import type { TsdFeedbackFormUser } from '@/types/TsdFeedback/TsdFeedbackFormUser'
 
 // stores
-import { tsdFeedbackFormUserStore } from '@/stores/tsd_feedback/tsd_feedback_form_user';
+import { tsdFeedbackFormUserStore } from '@/stores/tsd_feedback/tsd_feedback_form_user'
 
 // common components
 import MultipleUserSelectorModal from '@/components/atomic-design/molecules/User/MultipleSelectorModal/index.vue'
@@ -43,7 +39,7 @@ const props = defineProps({
   tsdFeedbackFormUsers: {
     type: Object as PropType<TsdFeedbackFormUser[]>,
     required: true
-  },
+  }
 })
 
 // states

@@ -28,6 +28,6 @@ export const chatStore = defineStore('chat', () => {
   return {
     ...crud,
     entries: crud.entries.value as Chat[],
-    ...useChatListener(crud),
+    ...useChatListener(crud)
   }
 })

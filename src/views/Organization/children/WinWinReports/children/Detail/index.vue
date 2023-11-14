@@ -148,7 +148,7 @@ function fetch() {
         'videoRoom',
         'todaysSession',
         'latestSession',
-        'tsdFeedback',
+        'tsdFeedback'
       ]
     })
     .then(() => {

@@ -171,11 +171,7 @@ function mergeLoaded(data: any) {
 }
 
 function retroImage(retro: any) {
-  if (retro?.retrospective_format) {
-    return `${retro.retrospective_format?.img}`
-  } else {
-    return '/images/placeholder-image.png'
-  }
+  return retro.retrospective_format?.img || '/images/placeholder-image.png'
 }
 
 watch(

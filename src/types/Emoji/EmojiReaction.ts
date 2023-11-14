@@ -5,10 +5,10 @@ type EmojiReaction = {
   custom_emoji_id: number
   reactionable_id: number
   reactionable_type: string
-  unicode: string,
+  unicode: string
 
-  created_at: string,
-  updated_at: string,
+  created_at: string
+  updated_at: string
 }
 
 export type { EmojiReaction }

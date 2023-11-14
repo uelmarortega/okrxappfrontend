@@ -1,6 +1,5 @@
 <template>
-  <PerfectScrollbar @ps-scroll-y="handleScroll" ref="scrollable"
-    class="!absolute h-full w-full">
+  <PerfectScrollbar @ps-scroll-y="handleScroll" ref="scrollable" class="!absolute h-full w-full">
     <div class="p-3">
       <div class="p-3" v-if="isLoading">
         <LoaderPlaceholder />
@@ -11,11 +10,11 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, nextTick, onMounted, ref, watch } from 'vue';
-import { isSameDay, parseISO, startOfDay } from 'date-fns';
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
+import { isSameDay, parseISO, startOfDay } from 'date-fns'
 
 // stores
-import { chatStore } from '@/stores/chat/chat';
+import { chatStore } from '@/stores/chat/chat'
 
 // common components
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
@@ -31,7 +30,7 @@ const props = defineProps({
   chatableType: {
     type: String,
     required: true
-  },
+  }
 })
 
 // state
@@ -40,7 +39,13 @@ const isKeepBottom = ref(true)
 const scrollable = ref()
 
 // computed
-const chats = computed(() => chatStore().entries.filter(i => i.chatable_id === props.chatableId && i.chatable_type === props.chatableType).sort((a, b) => a.chat_id - b.chat_id))
+const chats = computed(() =>
+  chatStore()
+    .entries.filter(
+      (i) => i.chatable_id === props.chatableId && i.chatable_type === props.chatableType
+    )
+    .sort((a, b) => a.chat_id - b.chat_id)
+)
 const dailyChatGroups = computed(() => {
   let groups: any[] = []
 
@@ -101,9 +106,10 @@ async function fetch() {
       params.earlier_than = currentEarliestChat.value.chat_id
     }
 
-    await chatStore().get({
-      params,
-    })
+    await chatStore()
+      .get({
+        params
+      })
       .then((data: any) => {
         isLoading.value = false
         meta.value = data.meta
@@ -117,17 +123,18 @@ async function fetch() {
   }
 }
 function toBottomMost() {
-  scrollableElement.value.scrollTop = scrollableElement.value.scrollHeight - scrollableElement.value.offsetHeight
+  scrollableElement.value.scrollTop =
+    scrollableElement.value.scrollHeight - scrollableElement.value.offsetHeight
 }
 function handleScroll(evt: Event) {
   // detect if scroll is at bottom most
   const target = evt.target as HTMLElement
   if (target.scrollTop === 0) {
     if (isMoreFetchable.value) {
-      fetch()
-      .then(() => {
+      fetch().then(() => {
         nextTick(() => {
-          scrollableElement.value.scrollTop = scrollableElement.value.scrollHeight - originalScrollHeight.value
+          scrollableElement.value.scrollTop =
+            scrollableElement.value.scrollHeight - originalScrollHeight.value
         })
       })
       nextTick(() => {
@@ -143,14 +150,17 @@ onMounted(() => {
   fetch()
 })
 
-watch(() => chatStore().newChat, () => {
-  nextTick(() => {
-    toBottomMost()
-  })
-})
+watch(
+  () => chatStore().newChat,
+  () => {
+    nextTick(() => {
+      toBottomMost()
+    })
+  }
+)
 
 defineExpose({
   isKeepBottom,
-  toBottomMost,
+  toBottomMost
 })
 </script>

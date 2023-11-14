@@ -4,10 +4,10 @@ type CustomEmoji = {
 
   name: string
   path: string
-  order: string
+  order: number
 
-  created_at: string,
-  updated_at: string,
+  created_at: string
+  updated_at: string
 }
 
 export type { CustomEmoji }

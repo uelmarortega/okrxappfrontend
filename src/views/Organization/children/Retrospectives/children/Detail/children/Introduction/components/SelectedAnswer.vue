@@ -13,33 +13,31 @@
           </div>
         </div>
       </div>
-      <Button class="ml-auto" @click="close">
-        Close
-      </Button>
+      <Button class="ml-auto" @click="close"> Close </Button>
     </div>
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, type PropType } from 'vue';
+import { computed, type PropType } from 'vue'
 
 // types
 import { type Form as FormType } from '@/types/Form/Form'
 
 // stores
-import { formFieldStore } from '@/stores/form/form_field';
-import { formResponseStore } from '@/stores/form/form_response';
+import { formFieldStore } from '@/stores/form/form_field'
+import { formResponseStore } from '@/stores/form/form_response'
 
 // common components
 import Button from '@/components/atomic-design/atoms/Button.vue'
-import { userStore } from '@/stores/user';
-import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue';
-import { sessionStore } from '@/stores/session/session';
+import { userStore } from '@/stores/user'
+import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
+import { sessionStore } from '@/stores/session/session'
 
 const props = defineProps({
   form: {
     type: Object as PropType<FormType>,
-    required: true,
+    required: true
   },
   userId: {
     type: Number,
@@ -48,10 +46,16 @@ const props = defineProps({
 })
 
 // computed
-const formField = computed(() => formFieldStore().entries.find(i => i.form_id === props.form.form_id))
-const formResponse = computed(() => formResponseStore().entries.find(i => i.form_field_id === formField.value?.form_field_id && i.user_id === props.userId))
-const responseValue = computed(() => (formResponse.value?.value || '').replace(/[\n\r]/g,'<br/>'))
-const user = computed(() => userStore().entries.find(i => i.user_id === props.userId))
+const formField = computed(() =>
+  formFieldStore().entries.find((i) => i.form_id === props.form.form_id)
+)
+const formResponse = computed(() =>
+  formResponseStore().entries.find(
+    (i) => i.form_field_id === formField.value?.form_field_id && i.user_id === props.userId
+  )
+)
+const responseValue = computed(() => (formResponse.value?.value || '').replace(/[\n\r]/g, '<br/>'))
+const user = computed(() => userStore().entries.find((i) => i.user_id === props.userId))
 
 // methods
 function close() {

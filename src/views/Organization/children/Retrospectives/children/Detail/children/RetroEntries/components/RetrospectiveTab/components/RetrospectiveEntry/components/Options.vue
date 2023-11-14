@@ -24,11 +24,11 @@
 <script setup lang="ts">
 // npm dependencies
 import { Dropdown, ListGroup, ListGroupItem } from 'flowbite-vue'
-import { type PropType } from 'vue';
+import { type PropType } from 'vue'
 
 // types
-import type { RetrospectiveEntry } from '@/types/Retrospective/RetrospectiveFormat/RetrospectiveEntry';
-import { retrospectiveEntryStore } from '@/stores/retrospective/retrospective_entry';
+import type { RetrospectiveEntry } from '@/types/Retrospective/RetrospectiveFormat/RetrospectiveEntry'
+import { retrospectiveEntryStore } from '@/stores/retrospective/retrospective_entry'
 
 const props = defineProps({
   retrospectiveEntry: {
@@ -54,7 +54,7 @@ function remove() {
     }
   }).then((result) => {
     if (result.isConfirmed) {
-      // 
+      //
     }
   })
 }

@@ -7,13 +7,13 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { type PropType } from 'vue';
+import { type PropType } from 'vue'
 
 // types
-import type { ActionItem } from '@/types/Macro/ActionItem';
+import type { ActionItem } from '@/types/Macro/ActionItem'
 
 // stores
-import { actionItemStore } from '@/stores/macro/action_item';
+import { actionItemStore } from '@/stores/macro/action_item'
 
 const props = defineProps({
   actionItem: {
@@ -39,7 +39,7 @@ function remove() {
     }
   }).then((result) => {
     if (result.isConfirmed) {
-      // 
+      //
     }
   })
 }

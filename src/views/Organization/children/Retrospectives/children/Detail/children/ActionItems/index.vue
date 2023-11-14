@@ -6,14 +6,14 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { type PropType } from 'vue';
+import { type PropType } from 'vue'
 
 // types
-import type { Retrospective } from '@/types/Retrospective/Retrospective';
+import type { Retrospective } from '@/types/Retrospective/Retrospective'
 
 // relative components
-import TopVotedEntries from './components/TopVotedEntries/index.vue';
-import ActionItems from './components/ActionItems/index.vue';
+import TopVotedEntries from './components/TopVotedEntries/index.vue'
+import ActionItems from './components/ActionItems/index.vue'
 
 defineProps({
   retrospective: {

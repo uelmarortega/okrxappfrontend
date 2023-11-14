@@ -7,11 +7,16 @@
     </h6>
     <div class="space-y-4">
       <div class="py-2 flex items-center justify-between border border-gray-300 rounded-md">
-        <div class="text-gray-700 px-3 py-1 w-full text-[.875rem] leading-normal border-r border-gray-300">
+        <div
+          class="text-gray-700 px-3 py-1 w-full text-[.875rem] leading-normal border-r border-gray-300"
+        >
           <div class="flex items-center justify-between">
             Self Evaluation
-            <div id="self_evaluation_member" v-if="selfEvaluationUser"
-              v-tippy="{ content: selfEvaluationUser?.profile?.full_name, placement: 'top' }">
+            <div
+              id="self_evaluation_member"
+              v-if="selfEvaluationUser"
+              v-tippy="{ content: selfEvaluationUser?.profile?.full_name, placement: 'top' }"
+            >
               <UserAvatar :size="32" :user="selfEvaluationUser" />
             </div>
           </div>
@@ -22,12 +27,17 @@
       </div>
 
       <div class="py-2 flex items-center justify-between border border-gray-300 rounded-md">
-        <div class="text-gray-700 px-3 py-1 w-full text-[.875rem] leading-normal border-r border-gray-300">
+        <div
+          class="text-gray-700 px-3 py-1 w-full text-[.875rem] leading-normal border-r border-gray-300"
+        >
           <div class="flex items-center justify-between">
             <div>Team Feedback</div>
             <div>
-              <UserList :user-list="teamFeedbackUsers" @remove="handleRemoveTeamMembers"
-                @add-user="selectTeamFeedbackUsers?.show()" />
+              <UserList
+                :user-list="teamFeedbackUsers"
+                @remove="handleRemoveTeamMembers"
+                @add-user="selectTeamFeedbackUsers?.show()"
+              />
             </div>
           </div>
         </div>
@@ -49,11 +59,20 @@
 
       <div class="space-y-5" v-if="form.add_client_poc">
         <div class="flex space-x-4">
-          <RadioGroup v-model="form.client_poc_is_existing_user" :options="clientPocOptions" name="client_poc_options" />
+          <RadioGroup
+            v-model="form.client_poc_is_existing_user"
+            :options="clientPocOptions"
+            name="client_poc_options"
+          />
         </div>
-        <UserSearchSelect v-if="form.client_poc_is_existing_user" id="client_poc_user"
-          @selected-item="form.client_poc_user_id = $event.user_id" @clearItem="form.client_poc_user_id = null"
-          label="Team Member" useSlot>
+        <UserSearchSelect
+          v-if="form.client_poc_is_existing_user"
+          id="client_poc_user"
+          @selected-item="form.client_poc_user_id = $event.user_id"
+          @clearItem="form.client_poc_user_id = null"
+          label="Team Member"
+          useSlot
+        >
           <template v-slot:default="item">
             <div class="mr-1">
               <UserAvatar class="rounded-full" :size="32" :user="item" />
@@ -66,38 +85,71 @@
         <div class="flex flex-col gap-y-4" v-if="!form.client_poc_is_existing_user">
           <div class="flex gap-x-6">
             <div class="w-full">
-              <label for="client_poc_first_name" class="text-[.875rem] text-gray-600 font-normal leading-normal">
+              <label
+                for="client_poc_first_name"
+                class="text-[.875rem] text-gray-600 font-normal leading-normal"
+              >
                 First Name
               </label>
-              <FormInput id="client_poc_first_name" name="add_client_poc_first_name" :form="form"
-                field="client_poc_first_name" />
+              <FormInput
+                id="client_poc_first_name"
+                name="add_client_poc_first_name"
+                :form="form"
+                field="client_poc_first_name"
+              />
             </div>
             <div class="w-full">
-              <label for="client_poc_last_name" class="text-[.875rem] text-gray-600 font-normal leading-normal">
+              <label
+                for="client_poc_last_name"
+                class="text-[.875rem] text-gray-600 font-normal leading-normal"
+              >
                 Last Name
               </label>
-              <FormInput id="client_poc_last_name" name="add_client_poc_end_name" :form="form"
-                field="client_poc_last_name" />
+              <FormInput
+                id="client_poc_last_name"
+                name="add_client_poc_end_name"
+                :form="form"
+                field="client_poc_last_name"
+              />
             </div>
           </div>
           <div class="flex gap-x-6">
             <div class="w-full">
-              <label for="client_poc_role" class="text-[.875rem] text-gray-600 font-normal leading-normal">
+              <label
+                for="client_poc_role"
+                class="text-[.875rem] text-gray-600 font-normal leading-normal"
+              >
                 Role/Position Title
               </label>
-              <FormInput id="client_poc_role" name="add_client_poc_role" :form="form" field="client_poc_role" />
+              <FormInput
+                id="client_poc_role"
+                name="add_client_poc_role"
+                :form="form"
+                field="client_poc_role"
+              />
             </div>
             <div class="w-full">
-              <label for="client_poc_email" class="text-[.875rem] text-gray-600 font-normal leading-normal">
+              <label
+                for="client_poc_email"
+                class="text-[.875rem] text-gray-600 font-normal leading-normal"
+              >
                 Email
               </label>
-              <FormInput id="client_poc_email" name="add_client_poc_end_name" :form="form" field="client_poc_email" />
+              <FormInput
+                id="client_poc_email"
+                name="add_client_poc_end_name"
+                :form="form"
+                field="client_poc_email"
+              />
             </div>
           </div>
         </div>
       </div>
-      <SelectParticipants ref="selectTeamFeedbackUsers"
-        @exclude-user-ids="form.win_win_feedback_forms.map((ff: any) => ff.assignee)" @submit="handleAddTeamMembers" />
+      <SelectParticipants
+        ref="selectTeamFeedbackUsers"
+        @exclude-user-ids="form.win_win_feedback_forms.map((ff: any) => ff.assignee)"
+        @submit="handleAddTeamMembers"
+      />
     </div>
   </div>
 </template>

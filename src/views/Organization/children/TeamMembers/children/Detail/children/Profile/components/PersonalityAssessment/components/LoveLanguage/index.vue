@@ -7,17 +7,27 @@
           <div v-if="hasLoveLanguage && (form.primary || form.secondary)" class="flex py-1">
             <div class="cursor-pointer">
               <!-- @vue-ignore -->
-              <img :id="1" class="rounded-full border mr-2" :src="`/images/love_languages/${form.primary}.svg`"
-                v-tippy="'Primary'" />
+              <img
+                :id="1"
+                class="rounded-full border mr-2"
+                :src="`/images/love_languages/${form.primary}.svg`"
+                v-tippy="'Primary'"
+              />
             </div>
             <div class="cursor-pointer">
               <!-- @vue-ignore -->
-              <img :id="2" class="rounded-full border" :src="`/images/love_languages/${form.secondary}.svg`"
-                v-tippy="'Secondary'" />
+              <img
+                :id="2"
+                class="rounded-full border"
+                :src="`/images/love_languages/${form.secondary}.svg`"
+                v-tippy="'Secondary'"
+              />
             </div>
           </div>
-          <div v-else
-            class="flex rounded-full border w-6 h-6 items-center justify-center border-dashed border-gray-500 cursor-pointer">
+          <div
+            v-else
+            class="flex rounded-full border w-6 h-6 items-center justify-center border-dashed border-gray-500 cursor-pointer"
+          >
             <Fa :icon="['fal', 'plus']" class="text-gray-500" />
           </div>
         </template>
@@ -43,12 +53,18 @@
             </div>
             <div class="text-sm w-full flex flex-row hover:bg-gray-300">
               <div class="flex px-6 py-2 w-full">
-                <ReceivingGifts :loveLanguage="loveLanguage" @updateScore="updatePrimarySecondary" />
+                <ReceivingGifts
+                  :loveLanguage="loveLanguage"
+                  @updateScore="updatePrimarySecondary"
+                />
               </div>
             </div>
             <div class="text-sm w-full flex flex-row hover:bg-gray-300">
               <div class="flex px-6 py-2 w-full">
-                <WordsOfAffirmation :loveLanguage="loveLanguage" @updateScore="updatePrimarySecondary" />
+                <WordsOfAffirmation
+                  :loveLanguage="loveLanguage"
+                  @updateScore="updatePrimarySecondary"
+                />
               </div>
             </div>
           </div>

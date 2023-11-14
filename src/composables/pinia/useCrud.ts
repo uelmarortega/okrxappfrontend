@@ -245,7 +245,12 @@ export default function useCrud(options: {
         })
         if (!channel) {
           // @ts-ignore
-          const _channel_name: any = typeof id != 'string' ? `organizations.${authStore().currentOrganization?.organization_id}.${options.resource.path}.${id}` : id
+          const _channel_name: any =
+            typeof id != 'string'
+              ? `organizations.${authStore().currentOrganization?.organization_id}.${
+                  options.resource.path
+                }.${id}`
+              : id
 
           const private_channel = window.Echo.private(_channel_name)
             .listen('.created', (e: { model: any }) => {

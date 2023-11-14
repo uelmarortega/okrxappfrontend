@@ -1,4 +1,4 @@
-import type NotePrivacy from "@/enum/modules/note/NotePrivacy"
+import type NotePrivacy from '@/enum/modules/note/NotePrivacy'
 
 type Note = {
   note_id: number

@@ -13,9 +13,9 @@
         </div>
       </div>
       <div :class="isActive || isDone ? 'text-primary' : ''">Voting</div>
-      <div class="ml-auto">
-        <span> 0 of 5 </span>
-        <span class="text-gray-500"> answers </span>
+      <div class="ml-auto" v-if="isActive || isDone">
+        <span> {{ teamVotes.length }} of {{ totalAllocatedVotes }} </span>
+        <span class="text-gray-500"> registered votes </span>
       </div>
     </div>
     <div>
@@ -29,8 +29,13 @@ import { computed, type PropType } from 'vue'
 
 // types
 import type { Retrospective } from '@/types/Retrospective/Retrospective'
-import type { Session } from '@/types/Session/Session';
-import { sessionStore } from '@/stores/session/session';
+import type { Session } from '@/types/Session/Session'
+import { sessionStore } from '@/stores/session/session'
+import { retrospectiveFormatStore } from '@/stores/retrospective/retrospective_format'
+import { retrospectiveTabStore } from '@/stores/retrospective/retrospective_tab'
+import { retrospectiveEntryStore } from '@/stores/retrospective/retrospective_entry'
+import { emojiReactionStore } from '@/stores/emoji/emoji_reaction'
+import { retrospectiveUserStore } from '@/stores/retrospective/retrospective_user'
 
 const props = defineProps({
   index: {
@@ -54,6 +59,42 @@ const props = defineProps({
 // computed
 const isActive = computed(() => props.index == props.currentStepIndex)
 const isDone = computed(() => props.index < props.currentStepIndex)
+const retrospectiveUsers = computed(() =>
+  retrospectiveUserStore().entries.filter(
+    (i) => i.retrospective_id === props.retrospective.retrospective_id
+  )
+)
+const retrospectiveFormat = computed(() =>
+  retrospectiveFormatStore().entries.find(
+    (i) => i.retrospective_id === props.retrospective.retrospective_id
+  )
+)
+const retrospectiveTabs = computed(() =>
+  retrospectiveTabStore().entries.filter(
+    (i) => i.retrospective_format_id === retrospectiveFormat.value?.retrospective_format_id
+  )
+)
+const retrospectiveEntries = computed(() =>
+  retrospectiveEntryStore().entries.filter(
+    (i) =>
+      retrospectiveTabs.value.find((j) => j.retrospective_tab_id === i.retrospective_tab_id) != null
+  )
+)
+const teamVotes = computed(() =>
+  emojiReactionStore().entries.filter(
+    (emoji_reaction) =>
+      emoji_reaction.reactionable_type === 'retrospective_entry' &&
+      retrospectiveEntries.value.find(
+        (i) => i.retrospective_entry_id === emoji_reaction.reactionable_id
+      ) != null
+  )
+)
+const allocatedVotesPerParticipant = computed(
+  () => props.retrospective.allocated_votes_count_per_member
+)
+const totalAllocatedVotes = computed(
+  () => allocatedVotesPerParticipant.value * retrospectiveUsers.value.length
+)
 
 // methods
 function navigate() {

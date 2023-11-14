@@ -4,14 +4,24 @@
       <div class="text-lg font-semibold mb-5">Action Items</div>
 
       <div>
-        <Draggable class="relative" :list="actionItems" @sorted="handleSorted" :group="'xfactors'" handleButtonTop="5px"
-          identifier-field="okrx_id">
+        <Draggable
+          class="relative"
+          :list="actionItems"
+          @sorted="handleSorted"
+          :group="'xfactors'"
+          handleButtonTop="5px"
+          identifier-field="okrx_id"
+        >
           <template v-slot:body="{ item }">
             <VActionItem :actionItem="item" />
           </template>
         </Draggable>
-        <CreateActionItem ref="vCreate" :actionable-id="currentSession.session_id" actionable-type="session"
-          :order="actionItems.length + 1" />
+        <CreateActionItem
+          ref="vCreate"
+          :actionable-id="currentSession.session_id"
+          actionable-type="session"
+          :order="actionItems.length + 1"
+        />
       </div>
     </div>
     <div v-else class="absolute-center text-center">
@@ -31,16 +41,16 @@
 <script setup lang="ts">
 // npm dependencies
 import { computed, watch, type PropType } from 'vue'
-import { format } from 'date-fns';
+import { format } from 'date-fns'
 
 // stores
-import { sessionStore } from '@/stores/session/session';
-import { oneOnOneStore } from '@/stores/one_on_one/one_on_one';
-import { actionItemStore } from '@/stores/macro/action_item';
+import { sessionStore } from '@/stores/session/session'
+import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
+import { actionItemStore } from '@/stores/macro/action_item'
 
 // types
-import type { ActionItem } from '@/types/Macro/ActionItem';
-import type { OneOnOne } from '@/types/OneOnOne/OneOnOne';
+import type { ActionItem } from '@/types/Macro/ActionItem'
+import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 
 // common components
 import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
@@ -48,7 +58,7 @@ import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
 // relative components
 import CreateSession from '../../components/CreateSession.vue'
 import CreateActionItem from './components/Create.vue'
-import VActionItem from './components/ActionItem/index.vue';
+import VActionItem from './components/ActionItem/index.vue'
 
 defineProps({
   oneOnOne: {
@@ -63,29 +73,41 @@ const currentSession = computed(() =>
     (i) => i.session_date === format(oneOnOneStore().currentDate, 'yyyy-MM-dd')
   )
 )
-const actionItems = computed(() => actionItemStore().entries
-  .filter(item => item.actionable_id === currentSession.value?.session_id && item.actionable_type === 'session')
-  .sort((a, b) => a.order - b.order)
+const actionItems = computed(() =>
+  actionItemStore()
+    .entries.filter(
+      (item) =>
+        item.actionable_id === currentSession.value?.session_id &&
+        item.actionable_type === 'session'
+    )
+    .sort((a, b) => a.order - b.order)
 )
 
 // methods
 function handleSorted(data: ActionItem[]) {
   actionItemStore().sort({
-    sort_data: data.map((i, index: number) => ({ action_item_id: i.action_item_id, order: index + 1 }))
+    sort_data: data.map((i, index: number) => ({
+      action_item_id: i.action_item_id,
+      order: index + 1
+    }))
   })
 }
 
-watch(() => currentSession.value?.session_id, () => {
-  if (currentSession.value) {
-    actionItemStore().listen(currentSession.value?.session_id, 'session')
+watch(
+  () => currentSession.value?.session_id,
+  () => {
+    if (currentSession.value) {
+      actionItemStore().listen(currentSession.value?.session_id, 'session')
 
-    actionItemStore().get({
-      params: {
-        actionable_id: currentSession.value?.session_id,
-        actionable_type: 'session'
-      },
-      use_fetch_history: true
-    })
-  }
-}, { immediate: true })
+      actionItemStore().get({
+        params: {
+          actionable_id: currentSession.value?.session_id,
+          actionable_type: 'session'
+        },
+        use_fetch_history: true
+      })
+    }
+  },
+  { immediate: true }
+)
 </script>

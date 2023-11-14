@@ -1,6 +1,13 @@
 <template>
-  <div class="text-sm cursor-default" :id="tooltipId"
-    v-tippy="{ content: `<div class='text-sm'><span> Due Date: </span> ${useDateFormatter().formatDate(taskPriority.due_date)} </div>` }">
+  <div
+    class="text-sm cursor-default"
+    :id="tooltipId"
+    v-tippy="{
+      content: `<div class='text-sm'><span> Due Date: </span> ${useDateFormatter().formatDate(
+        taskPriority.due_date
+      )} </div>`
+    }"
+  >
     <Fa :icon="['fal', 'calendar']" class="inline-block mr-2" />
     {{ useDateFormatter().formatDate(taskPriority.priority_date, 'MMMM dd') }}
   </div>

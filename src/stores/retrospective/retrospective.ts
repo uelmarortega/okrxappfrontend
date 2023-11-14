@@ -67,7 +67,10 @@ export const retrospectiveStore = defineStore('retrospective', () => {
   function generateQuestionForm(retrospective_id: number) {
     return new Promise((resolve: any) => {
       axios
-        .post(import.meta.env.VITE_BACKEND_URL + `/api/retrospectives/${retrospective_id}/generate_question_form`)
+        .post(
+          import.meta.env.VITE_BACKEND_URL +
+            `/api/retrospectives/${retrospective_id}/generate_question_form`
+        )
         .then(({ data: { data } }) => {
           crud.insert(data)
           resolve()

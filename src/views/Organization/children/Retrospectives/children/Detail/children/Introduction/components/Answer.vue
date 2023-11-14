@@ -12,17 +12,13 @@
       <Button v-if="isEditing" :disabled="vform.busy" @click="submit">
         <div class="flex items-center">
           <Spinner v-if="vform.busy" class="mr-2" />
-          <div>
-            Submit
-          </div>
+          <div>Submit</div>
         </div>
       </Button>
       <Button v-else @click="edit">
         <div class="flex items-center">
           <Fa :icon="['fal', 'pen']" class="mr-2" />
-          <div>
-            Edit
-          </div>
+          <div>Edit</div>
         </div>
       </Button>
     </div>
@@ -30,40 +26,49 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref, type PropType, watch, nextTick } from 'vue';
-import { Spinner } from 'flowbite-vue';
+import { computed, ref, type PropType, watch, nextTick } from 'vue'
+import { Spinner } from 'flowbite-vue'
 
 // types
 import { type Form as FormType } from '@/types/Form/Form'
 
 // stores
-import { formFieldStore } from '@/stores/form/form_field';
-import { authStore } from '@/stores/auth';
+import { formFieldStore } from '@/stores/form/form_field'
+import { authStore } from '@/stores/auth'
 
 // common components
-import Textarea from '@/components/atomic-design/atoms/Textarea.vue';
+import Textarea from '@/components/atomic-design/atoms/Textarea.vue'
 import Button from '@/components/atomic-design/atoms/Button.vue'
-import { formResponseStore } from '@/stores/form/form_response';
+import { formResponseStore } from '@/stores/form/form_response'
 
 const props = defineProps({
   form: {
     type: Object as PropType<FormType>,
-    required: true,
-  },
+    required: true
+  }
 })
 
 // states
 const isEditing = ref(false)
-const vform = ref<Form>(new Form({
-  form_field_id: null,
-  user_id: null,
-  value: null,
-}))
+const vform = ref<Form>(
+  new Form({
+    form_field_id: null,
+    user_id: null,
+    value: null
+  })
+)
 const textarea = ref<InstanceType<typeof Textarea>>()
 
 // computed
-const formField = computed(() => formFieldStore().entries.find(i => i.form_id === props.form.form_id))
-const formResponse = computed(() => formResponseStore().entries.find(i => i.form_field_id === formField.value?.form_field_id && i.user_id === authStore().user?.user_id))
+const formField = computed(() =>
+  formFieldStore().entries.find((i) => i.form_id === props.form.form_id)
+)
+const formResponse = computed(() =>
+  formResponseStore().entries.find(
+    (i) =>
+      i.form_field_id === formField.value?.form_field_id && i.user_id === authStore().user?.user_id
+  )
+)
 
 // methods
 async function submit() {
@@ -85,11 +90,15 @@ function edit() {
   })
 }
 
-watch(() => formResponse.value, () => {
-  if (formResponse.value) {
-    vform.value.value = formResponse.value.value
-  } else {
-    isEditing.value = true
-  }
-}, { immediate: true })
+watch(
+  () => formResponse.value,
+  () => {
+    if (formResponse.value) {
+      vform.value.value = formResponse.value.value
+    } else {
+      isEditing.value = true
+    }
+  },
+  { immediate: true }
+)
 </script>

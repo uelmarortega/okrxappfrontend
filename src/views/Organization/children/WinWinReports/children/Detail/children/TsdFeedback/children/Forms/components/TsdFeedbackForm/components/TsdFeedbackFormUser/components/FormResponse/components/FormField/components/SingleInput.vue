@@ -15,9 +15,9 @@ const props = defineProps({
   form: {
     type: Object as PropType<Form>,
     required: true
-  },
+  }
 })
 
 // computed
-const response = computed(() => (props.form.value || '').replace(/[\n\r]/g,'<br/>'))
+const response = computed(() => (props.form.value || '').replace(/[\n\r]/g, '<br/>'))
 </script>

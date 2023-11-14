@@ -45,19 +45,20 @@ export const retrospectiveActionItemStore = defineStore('retrospective_action_it
     abort_controller?: AbortController
   }) => {
     return new Promise<void>((resolve, reject) => {
-      crud.sort({ sort_data, abort_controller })
-      .then(({ data }: any) => {
-        sort_data.map((i: any) => {
-          if (i.create_new) {
-            crud.remove(i)
-          }
+      crud
+        .sort({ sort_data, abort_controller })
+        .then(({ data }: any) => {
+          sort_data.map((i: any) => {
+            if (i.create_new) {
+              crud.remove(i)
+            }
+          })
+
+          crud.merge(data)
+
+          resolve()
         })
-
-        crud.merge(data)
-
-        resolve()
-      })
-      .catch(reject)
+        .catch(reject)
     })
   }
 

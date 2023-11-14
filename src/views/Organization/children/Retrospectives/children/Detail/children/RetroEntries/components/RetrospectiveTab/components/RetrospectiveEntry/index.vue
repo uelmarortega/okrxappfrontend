@@ -22,14 +22,10 @@
       </div>
       <div v-if="isEditing" class="ml-auto mt-2 flex items-center">
         <div>
-          <button @click="isEditing = false" class="text-danger p-2">
-            Cancel
-          </button>
+          <button @click="isEditing = false" class="text-danger p-2">Cancel</button>
         </div>
         <div>
-          <Button @click="submit" size="sm">
-            Submit
-          </Button>
+          <Button @click="submit" size="sm"> Submit </Button>
         </div>
       </div>
     </div>
@@ -37,22 +33,22 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref, type PropType, nextTick } from 'vue';
-import { Button, Spinner } from 'flowbite-vue';
+import { computed, ref, type PropType, nextTick } from 'vue'
+import { Button } from 'flowbite-vue'
 
 // types
-import type { RetrospectiveEntry } from '@/types/Retrospective/RetrospectiveFormat/RetrospectiveEntry';
+import type { RetrospectiveEntry } from '@/types/Retrospective/RetrospectiveFormat/RetrospectiveEntry'
 
 // stores
-import { userStore } from '@/stores/user';
+import { userStore } from '@/stores/user'
 
 // common components
-import UserAvatarVue from '@/components/atomic-design/molecules/UserAvatar.vue';
+import UserAvatarVue from '@/components/atomic-design/molecules/UserAvatar.vue'
 
 // relative components
 import Options from './components/Options.vue'
-import Textarea from '@/components/atomic-design/atoms/Textarea.vue';
-import { retrospectiveEntryStore } from '@/stores/retrospective/retrospective_entry';
+import Textarea from '@/components/atomic-design/atoms/Textarea.vue'
+import { retrospectiveEntryStore } from '@/stores/retrospective/retrospective_entry'
 
 const props = defineProps({
   retrospectiveEntry: {
@@ -63,13 +59,17 @@ const props = defineProps({
 
 // state
 const isEditing = ref(false)
-const form = ref<Form>(new Form({
-  title: null
-}))
-const vTextarea = ref<InstanceType <typeof Textarea>>()
+const form = ref<Form>(
+  new Form({
+    title: null
+  })
+)
+const vTextarea = ref<InstanceType<typeof Textarea>>()
 
 // computed
-const user = computed(() => userStore().entries.find(i => i.user_id === props.retrospectiveEntry.user_id))
+const user = computed(() =>
+  userStore().entries.find((i) => i.user_id === props.retrospectiveEntry.user_id)
+)
 
 // methods
 function handleEdit() {
@@ -80,7 +80,12 @@ function handleEdit() {
   })
 }
 function submit() {
-  retrospectiveEntryStore().patch(props.retrospectiveEntry.retrospective_entry_id, form.value, null, true)
+  retrospectiveEntryStore().patch(
+    props.retrospectiveEntry.retrospective_entry_id,
+    form.value,
+    null,
+    true
+  )
   isEditing.value = false
 }
 </script>

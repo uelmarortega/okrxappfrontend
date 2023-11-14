@@ -1,7 +1,12 @@
 <template>
   <div class="bg-white border rounded">
     <div>
-      <Textarea ref="vTextarea" @keydown.enter.prevent="submit" v-model="form.title" class="border-0 rounded-b-none relative" />
+      <Textarea
+        ref="vTextarea"
+        @keydown.enter.prevent="submit"
+        v-model="form.title"
+        class="border-0 rounded-b-none relative"
+      />
     </div>
     <div class="border-t flex p-2">
       <div v-if="user" class="flex items-center">
@@ -13,9 +18,7 @@
         </div>
       </div>
       <div class="ml-auto">
-        <button :disabled="form.busy" @click="form.reset()" class="text-danger p-2">
-          Clear
-        </button>
+        <button :disabled="form.busy" @click="form.reset()" class="text-danger p-2">Clear</button>
         <Button :disabled="form.busy" @click="submit" size="sm">
           <div class="flex">
             <Spinner v-if="form.busy" class="mr-2" />
@@ -28,20 +31,20 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref, type PropType, computed } from 'vue';
-import { Button, Spinner } from 'flowbite-vue';
+import { ref, type PropType, computed } from 'vue'
+import { Button, Spinner } from 'flowbite-vue'
 
 // types
-import type { RetrospectiveEntry } from '@/types/Retrospective/RetrospectiveFormat/RetrospectiveEntry';
-import type { RetrospectiveTab } from '@/types/Retrospective/RetrospectiveFormat/RetrospectiveTab';
+import type { RetrospectiveEntry } from '@/types/Retrospective/RetrospectiveFormat/RetrospectiveEntry'
+import type { RetrospectiveTab } from '@/types/Retrospective/RetrospectiveFormat/RetrospectiveTab'
 
 // stores
-import { authStore } from '@/stores/auth';
-import { retrospectiveEntryStore } from '@/stores/retrospective/retrospective_entry';
+import { authStore } from '@/stores/auth'
+import { retrospectiveEntryStore } from '@/stores/retrospective/retrospective_entry'
 
 // common components
-import Textarea from '@/components/atomic-design/atoms/Textarea.vue';
-import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue';
+import Textarea from '@/components/atomic-design/atoms/Textarea.vue'
+import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 
 const props = defineProps({
   retrospectiveTab: {
@@ -51,16 +54,18 @@ const props = defineProps({
   retrospectiveEntries: {
     type: Array as PropType<RetrospectiveEntry[]>,
     required: true
-  },
+  }
 })
 
 // states
-const form = ref<Form>(new Form({
-  retrospective_tab_id: null,
-  user_id: null,
-  title: null,
-  order: null
-}))
+const form = ref<Form>(
+  new Form({
+    retrospective_tab_id: null,
+    user_id: null,
+    title: null,
+    order: null
+  })
+)
 const vTextarea = ref<HTMLElement>()
 
 // computed
@@ -75,13 +80,14 @@ function submit() {
     form.value.user_id = authStore().user?.user_id
     form.value.order = props.retrospectiveEntries.length + 1
 
-    retrospectiveEntryStore().post(form.value)
-    .then(() => {
-      form.value.reset()
-      vTextarea.value?.focus()
+    retrospectiveEntryStore()
+      .post(form.value)
+      .then(() => {
+        form.value.reset()
+        vTextarea.value?.focus()
 
-      emits('created')
-    })
+        emits('created')
+      })
   }
 }
 </script>

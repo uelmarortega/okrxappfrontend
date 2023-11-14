@@ -10,7 +10,11 @@
       </div>
       <div>
         <div class="p-4">
-          <BubbleRichTextEditor v-model="form.message" @keydown.enter="submit" class="bg-gray-200 rounded" />
+          <BubbleRichTextEditor
+            v-model="form.message"
+            @keydown.enter="submit"
+            class="bg-gray-200 rounded"
+          />
         </div>
         <div class="flex mt-5 p-3 border-t">
           <div class="ml-auto">
@@ -30,27 +34,29 @@
 <script setup lang="ts">
 // npm dependencies
 import { ref, type PropType } from 'vue'
-import { Spinner } from 'flowbite-vue';
+import { Spinner } from 'flowbite-vue'
 
 // common components
 import Modal from '@/components/atomic-design/molecules/Modal.vue'
 import Button from '@/components/atomic-design/atoms/Button.vue'
-import type { Chat } from '@/types/Chat/Chat';
+import type { Chat } from '@/types/Chat/Chat'
 import BubbleRichTextEditor from '@/components/atomic-design/atoms/RichTextEditor/Bubble.vue'
-import { chatStore } from '@/stores/chat/chat';
+import { chatStore } from '@/stores/chat/chat'
 
 const props = defineProps({
   chat: {
     type: Object as PropType<Chat>,
     required: true
-  },
+  }
 })
 
 // state
 const modal = ref<typeof Modal>()
-const form = ref<Form>(new Form({
-  message: null
-}))
+const form = ref<Form>(
+  new Form({
+    message: null
+  })
+)
 
 // methods
 function submit() {

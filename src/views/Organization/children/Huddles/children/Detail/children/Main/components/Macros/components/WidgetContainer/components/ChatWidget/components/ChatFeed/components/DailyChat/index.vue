@@ -1,9 +1,14 @@
-
 <template>
   <div ref="groupElement" class="relative">
-    <div class="date-stamp relative flex py-3" :class="timestampPositionTop ? 'is-active z-10' : ''"
-      :style="{ transform: `translateY(${timestampPositionTop}px)` }">
-      <div :class="timestampPositionTop ? 'shadow bg-white rounded-full font-semibold' : ''" class="transition-all duration-200 label mx-auto bg-gray-100 relative px-3">
+    <div
+      class="date-stamp relative flex py-3"
+      :class="timestampPositionTop ? 'is-active z-10' : ''"
+      :style="{ transform: `translateY(${timestampPositionTop}px)` }"
+    >
+      <div
+        :class="timestampPositionTop ? 'shadow bg-white rounded-full font-semibold' : ''"
+        class="transition-all duration-200 label mx-auto bg-gray-100 relative px-3"
+      >
         {{ timestamp }}
       </div>
     </div>
@@ -13,14 +18,14 @@
 <script setup lang="ts">
 // npm dependencies
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import { isSameDay, isSameYear, isYesterday } from 'date-fns';
-import { format } from 'date-fns';
+import { isSameDay, isSameYear, isYesterday } from 'date-fns'
+import { format } from 'date-fns'
 
 // types
-import { type Chat as ChatType } from '@/types/Chat/Chat';
+import { type Chat as ChatType } from '@/types/Chat/Chat'
 
 // stores
-import { timerStore } from '@/stores/timer';
+import { timerStore } from '@/stores/timer'
 
 // relative components
 import Chat from './components/Chat/index.vue'
@@ -40,10 +45,10 @@ const height = ref(0)
 // computed
 const chats = computed<ChatType[]>(() => props.group.chats)
 const timestamp = computed(() => {
-  var date = props.group.date;
+  var date = props.group.date
 
   if (isSameDay(date, timerStore().date)) {
-    return 'Today';
+    return 'Today'
   } else if (isYesterday(date)) {
     return 'Yesterday'
   } else if (isSameYear(date, timerStore().date)) {
@@ -57,7 +62,7 @@ const timestampPositionTop = computed(() => {
   if (positionTop.value < 1) {
     var top = positionTop.value * -1
 
-    return top > (height.value) ? height.value : top
+    return top > height.value ? height.value : top
   } else {
     return 0
   }
@@ -65,7 +70,8 @@ const timestampPositionTop = computed(() => {
 
 // methods
 function handleScroll() {
-  positionTop.value = (groupElement.value?.offsetTop || 0) - (scrollableElement.value?.scrollTop || 0)
+  positionTop.value =
+    (groupElement.value?.offsetTop || 0) - (scrollableElement.value?.scrollTop || 0)
 }
 
 let resizeObserver: ResizeObserver
@@ -91,7 +97,7 @@ onBeforeUnmount(() => {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    content: "";
+    content: '';
     width: 100%;
     height: 1px;
     background-color: rgba(0, 0, 0, 0.164);

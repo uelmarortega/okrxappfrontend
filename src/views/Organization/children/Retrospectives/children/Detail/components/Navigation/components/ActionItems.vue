@@ -13,10 +13,6 @@
         </div>
       </div>
       <div :class="isActive || isDone ? 'text-primary' : ''">Action Items</div>
-      <div class="ml-auto">
-        <span> 0 of 5 </span>
-        <span class="text-gray-500"> answers </span>
-      </div>
     </div>
   </div>
 </template>
@@ -25,8 +21,8 @@
 import { computed, type PropType } from 'vue'
 
 import type { Retrospective } from '@/types/Retrospective/Retrospective'
-import type { Session } from '@/types/Session/Session';
-import { sessionStore } from '@/stores/session/session';
+import type { Session } from '@/types/Session/Session'
+import { sessionStore } from '@/stores/session/session'
 
 const props = defineProps({
   index: {
