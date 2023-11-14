@@ -1,21 +1,8 @@
 <template>
   <div class="flex" v-if="user">
     <div class="member">
-      <UserAvatar
-        :id="winWinUser.user_id"
-        class="rounded-full hover:ring-2 hover:ring-green-300"
-        :size="32"
-        :user="user"
-      />
-      <Tooltip
-        ref="tooltip"
-        :triggerElId="winWinUser.user_id"
-        placement="top"
-        size="sm"
-        class="w-40"
-      >
-        <span class="capitalize">{{ user.profile?.full_name }} ({{ user.profile?.role }}) </span>
-      </Tooltip>
+      <UserAvatar :id="winWinUser.user_id" class="rounded-full hover:ring-2 hover:ring-green-300" :size="32" :user="user"
+        v-tippy="{ content: `<span class='capitalize text-sm'>${user.profile?.full_name} </br>(${user.profile?.role}) </span>`, placement: 'top' }" />
     </div>
 
     <div class="ml-3">
@@ -34,7 +21,6 @@ import { computed } from 'vue'
 
 // atomic components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
-import Tooltip from '@/components/atomic-design/atoms/Tooltip.vue'
 
 // store
 import { userStore } from '@/stores/user'

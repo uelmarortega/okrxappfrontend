@@ -1,23 +1,11 @@
 <template>
   <div>
-    <div
-      class="day ml-1 rounded text-center p-1"
-      :class="cssClass"
-      :data-tooltip-target="useDateFormatter().formatDate(day.date)"
-      data-tooltip-trigger="hover"
-      :title="useDateFormatter().formatDate(day.date)"
-      :id="useDateFormatter().formatDate(day.date)"
-    >
+    <div class="day ml-1 rounded text-center p-1" :class="cssClass"
+      :data-tooltip-target="useDateFormatter().formatDate(day.date)" data-tooltip-trigger="hover"
+      :title="useDateFormatter().formatDate(day.date)" :id="useDateFormatter().formatDate(day.date)"
+      v-tippy="{ content: `<div class='text-center'><span class='text-success'> ${day.day} </span><div class='text-xs'> ${useDateFormatter().formatDate(day.date)} </div></div>`, placement: 'bottom' }">
       {{ day.label }}
     </div>
-    <Tooltip ref="tooltip" :triggerElId="useDateFormatter().formatDate(day.date) + ''">
-      <div class="text-center">
-        <span class="text-success"> {{ day.day }} </span>
-        <div class="text-xs">
-          {{ useDateFormatter().formatDate(day.date) }}
-        </div>
-      </div>
-    </Tooltip>
   </div>
 </template>
 <script setup lang="ts">
@@ -30,9 +18,6 @@ import { computed } from 'vue'
 
 // composables
 import { useDateFormatter } from '@/composables/utils/useDateFormatter'
-
-// common components
-import Tooltip from '@/components/atomic-design/atoms/Tooltip.vue'
 
 const props = defineProps({
   day: {
