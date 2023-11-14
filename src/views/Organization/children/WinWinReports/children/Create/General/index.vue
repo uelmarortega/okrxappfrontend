@@ -20,7 +20,12 @@
         <label for="client" class="text-[.875rem] text-gray-600 font-normal leading-normal">
           Client
         </label>
-        <ClientSearchSelect id="client" @selected-item="handleSelectClient" @clearItem="handleRemoveClient" useSlot>
+        <ClientSearchSelect
+          id="client"
+          @selected-item="handleSelectClient"
+          @clearItem="handleRemoveClient"
+          useSlot
+        >
           <template v-slot:default="item">
             {{ item.name }}
           </template>
@@ -30,11 +35,20 @@
       <h1 class="text-gray-900 text-[.875rem] leading-normal">Report Overview</h1>
       <div class="flex items-center space-x-2">
         <div class="space-y-1 w-full">
-          <label for="employee_name" class="text-[.875rem] text-gray-600 font-normal leading-normal">
+          <label
+            for="employee_name"
+            class="text-[.875rem] text-gray-600 font-normal leading-normal"
+          >
             Employee Name
           </label>
-          <UserSearchSelect id="employee_name" @selected-item="handleSelectEmployee" @clearItem="handleRemoveEmployee"
-            :selected-user-ids="selectedUserIds" label="Team Member" useSlot>
+          <UserSearchSelect
+            id="employee_name"
+            @selected-item="handleSelectEmployee"
+            @clearItem="handleRemoveEmployee"
+            :selected-user-ids="selectedUserIds"
+            label="Team Member"
+            useSlot
+          >
             <template v-slot:default="item">
               <div class="mr-1">
                 <UserAvatar class="rounded-full" :size="32" :user="item" />
@@ -50,8 +64,14 @@
           <label for="reviewer" class="text-[.875rem] text-gray-600 font-normal leading-normal">
             Reviewer/Facilitator
           </label>
-          <UserSearchSelect id="reviewer" @selected-item="handleSelectReviewer" @clearItem="handleRemoveReviewer"
-            :selected-user-ids="selectedUserIds" label="Reviewer/Facilitator" useSlot>
+          <UserSearchSelect
+            id="reviewer"
+            @selected-item="handleSelectReviewer"
+            @clearItem="handleRemoveReviewer"
+            :selected-user-ids="selectedUserIds"
+            label="Reviewer/Facilitator"
+            useSlot
+          >
             <template v-slot:default="item">
               <div class="mr-1">
                 <UserAvatar class="rounded-full" :size="32" :user="item" />
@@ -79,7 +99,10 @@
           <DatePicker id="employment_date" :form="form" field="employment_date" :expanded="false" />
         </div>
         <div class="space-y-1">
-          <label for="period_covered" class="text-[.875rem] text-gray-600 font-normal leading-normal">
+          <label
+            for="period_covered"
+            class="text-[.875rem] text-gray-600 font-normal leading-normal"
+          >
             Period Covered <span class="text-sm text-gray-500">(for this report)</span>
           </label>
           <div class="flex gap-x-2">
@@ -106,8 +129,12 @@
           @add-user="multipleUserSelectorModal?.show" />
       </div>
     </div>
-    <MultipleSelectorModal ref="multipleUserSelectorModal" label="Select Observers" :exclude-user-ids="selectedUserIds"
-      @submit="handleSelectedObserver" />
+    <MultipleSelectorModal
+      ref="multipleUserSelectorModal"
+      label="Select Observers"
+      :exclude-user-ids="selectedUserIds"
+      @submit="handleSelectedObserver"
+    />
   </div>
 </template>
 

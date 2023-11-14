@@ -6,7 +6,11 @@
       </button>
     </div>
     <div>
-      <DatePicker />
+      <DatePicker
+        :one-on-one="oneOnOne"
+        @loadingSession="$emit('loadingSession')"
+        @loaded-session="$emit('loadedSession')"
+      />
     </div>
     <div>
       <button @click="next" class="px-2 py-1 active:ring-2 focus:ring-2 rounded ml-3">
@@ -36,7 +40,7 @@ defineProps({
   }
 })
 
-// functions
+// methods
 function next() {
   oneOnOneStore().setCurrentDate(addDays(oneOnOneStore().currentDate, 1))
 }

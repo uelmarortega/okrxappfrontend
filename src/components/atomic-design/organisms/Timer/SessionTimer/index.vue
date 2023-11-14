@@ -1,5 +1,5 @@
 <template>
-  <div class="flex items-center">
+  <div class="flex items-center" v-if="timer">
     <div class="text-gray-400 mr-3 font-semibold">Session Duration</div>
     <div class="text-lg">
       <div v-if="timer">

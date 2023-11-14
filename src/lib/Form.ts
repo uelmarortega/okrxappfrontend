@@ -4,6 +4,8 @@ import FormBase from 'vform'
 
 export default class Form extends FormBase {
   [x: string]: any
+  busy: boolean = false
+
   constructor(data: any = {}) {
     super(data)
 
@@ -20,5 +22,9 @@ export default class Form extends FormBase {
 
   fill(...args: any[]) {
     return super.fill(...args)
+  }
+
+  reset() {
+    return super.reset()
   }
 }

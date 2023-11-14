@@ -1,4 +1,5 @@
 import { authStore } from '@/stores/auth'
+import { customEmojiStore } from '@/stores/emoji/custom_emoji'
 import { organizationUserPresenceStore } from '@/stores/organization/organization_user_presence'
 
 export default async (to: any, from: any, next: any) => {
@@ -18,6 +19,8 @@ export default async (to: any, from: any, next: any) => {
 
       // subscribe to organization user presence
       organizationUserPresenceStore().subscribe(organization.organization_id)
+      // get custom emojis
+      customEmojiStore().get()
 
       next()
     } else {

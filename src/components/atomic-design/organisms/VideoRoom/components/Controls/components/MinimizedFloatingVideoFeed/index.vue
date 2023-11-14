@@ -63,7 +63,7 @@ const soundMeter = computed(() => {
   return null
 })
 
-// functions
+// methods
 function getCurrentSpeaker() {
   const local_audio_volume = videoRoomStore().mediaDeviceManager?.isMicrophoneEnabled
     ? videoRoomStore().webrtc?.mainHandle?.soundMeter.volume || 0

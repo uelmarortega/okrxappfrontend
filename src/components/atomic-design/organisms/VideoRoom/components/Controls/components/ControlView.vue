@@ -20,7 +20,7 @@ import ControlIcon from '@/components/atomic-design/atoms/icons/videoRoom/Contro
 const sessionAttendance = computed(() => sessionAttendanceStore().authSessionAttendance)
 const isActive = computed(() => sessionAttendance.value?.meta?.is_in_control_view || false)
 
-// functions
+// methods
 function toggleControlView() {
   const form = new Form({
     meta: {

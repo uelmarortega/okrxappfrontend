@@ -31,7 +31,7 @@ defineProps({
 // state
 const retireOkrxModal = ref<typeof RetireOkrxModal>()
 
-// functions
+// methods
 function retire() {
   retireOkrxModal.value?.show()
 }

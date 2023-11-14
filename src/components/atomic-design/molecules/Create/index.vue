@@ -4,15 +4,25 @@
       <div class="mb-4">
         <BreadCrumb />
       </div>
-      <form @submit.prevent="submit" @keydown="form.onKeydown($event)" class="p-3 tw-container"
-        :id="`create_${moduleName.toLowerCase()}_module`">
+      <form
+        @submit.prevent="submit"
+        @keydown="form.onKeydown($event)"
+        class="p-3 tw-container"
+        :id="`create_${moduleName.toLowerCase()}_module`"
+      >
         <div class="bg-white shadow-xl rounded-md">
           <div class="border-b p-4 flex items-center">
             <div class="text-lg text-gray-900 mb-0 mr-auto capitalize">
               Create New {{ moduleName }}
             </div>
             <p @click="discard" class="cursor-pointer text-red-500 mb-0 ml-auto mr-3">Discard</p>
-            <Button type="button" outline class="!text-base !px-2 !py-1 !rounded" @click="submit" :disabled="form.busy">
+            <Button
+              type="button"
+              outline
+              class="!text-base !px-2 !py-1 !rounded"
+              @click="submit"
+              :disabled="form.busy"
+            >
               <spinner class="inline-block mr-2" v-if="form.busy" />
               Save
             </Button>
@@ -21,24 +31,43 @@
           <div class="flex min-h-[600px]">
             <div class="border-r p-4 relative w-[260px]">
               <div class="listed-links">
-                <RouterLink v-for="(menu, index) in menus" :key="index" v-slot="{ href, isActive, navigate }"
-                  :to="{ name: menu.link }">
-                  <a :href="href" @click="navigate" :class="{ 'link-active': isActive }" class="rounded link-item flex">
+                <RouterLink
+                  v-for="(menu, index) in menus"
+                  :key="index"
+                  v-slot="{ href, isActive, navigate }"
+                  :to="{ name: menu.link }"
+                >
+                  <a
+                    :href="href"
+                    @click="navigate"
+                    :class="{ 'link-active': isActive }"
+                    class="rounded link-item flex"
+                  >
                     <div class="flex items-center justify-between">
                       <div>
                         {{ menu.name }}
                       </div>
-                      <div :id="`form_errors_${menu.name.toLowerCase()}`"
+                      <div
+                        :id="`form_errors_${menu.name.toLowerCase()}`"
                         class="flex items-center justify-center rounded-full bg-red-500 text-white text-sm px-2 py-0.5"
-                        v-if="form.errors.hasAny(...menu.fields)">
+                        v-if="form.errors.hasAny(...menu.fields)"
+                      >
                         <div>
                           {{ form.errors.only(...menu.fields).length }}
                         </div>
-                        <Tooltip ref="tooltip" placement="top" :triggerElId="`form_errors_${menu.name.toLowerCase()}`"
-                          size="xl" class="">
+                        <Tooltip
+                          ref="tooltip"
+                          placement="top"
+                          :triggerElId="`form_errors_${menu.name.toLowerCase()}`"
+                          size="xl"
+                          class=""
+                        >
                           <span class="text-white">Invalid Fields</span>
                           <ul class="text-red-500 mt-3">
-                            <li v-for="(error, index) in form.errors.only(...menu.fields)" :key="index">
+                            <li
+                              v-for="(error, index) in form.errors.only(...menu.fields)"
+                              :key="index"
+                            >
                               <p>{{ error }}</p>
                             </li>
                           </ul>
@@ -59,7 +88,13 @@
 
           <div class="border-t border-b p-3 flex items-center">
             <p @click="discard" class="cursor-pointer text-red-500 mb-0 ml-auto mr-3">Discard</p>
-            <Button type="button" class="!text-base !px-2 !py-1 !rounded" outline @click="submit" :disabled="form.busy">
+            <Button
+              type="button"
+              class="!text-base !px-2 !py-1 !rounded"
+              outline
+              @click="submit"
+              :disabled="form.busy"
+            >
               <spinner class="inline-block mr-2" v-if="form.busy" />
               Save
             </Button>

@@ -95,7 +95,7 @@ const isDeleting = ref(false)
 const fullNamePreview = computed(() => useFullNamePreview().getFullNamePreview(props.okrx))
 const activeXfactorsCount = computed(() => props.okrx.active_xfactors_count)
 
-// functions
+// methods
 function retire() {
   if (!isDeleting.value) {
     okrxStore()

@@ -79,7 +79,7 @@ const paddingRight = computed(() => {
   return padding
 })
 
-// functions
+// methods
 function submit() {
   okrxStore().patch(props.okrx.okrx_id, form.value)
 }

@@ -26,7 +26,7 @@ const props = defineProps({
 const lag = ref<typeof Lag>()
 const lead = ref<typeof Lead>()
 
-// functions
+// methods
 function editCurrentValue() {
   if (props.okrx.scoreboard_type == 'lag') {
     lag.value?.editCurrentValue()

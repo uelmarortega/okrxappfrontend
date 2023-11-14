@@ -68,7 +68,7 @@ const memberHuddleUsers: any = computed(() =>
 )
 const auth = computed(() => authStore().user)
 
-// functions
+// methods
 function handleSorted(data: Array<any>) {
   huddleUserStore().sort({
     sort_data: data.map((i: any, index: number) => ({

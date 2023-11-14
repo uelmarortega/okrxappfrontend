@@ -1,5 +1,11 @@
 <template>
   <div>
+    <WidgetContainer
+      @close="isWidgetExpanded = false"
+      ref="widgetContainer"
+      :macroableId="macroableId"
+      :macroableType="macroableType"
+    />
     <PerfectScrollbar class="!absolute w-full h-full p-2">
       <router-link
         :to="{ name: 'huddle.main.task_priorities' }"
@@ -68,11 +74,12 @@
           />
         </a>
       </router-link>
-      <button class="block relative w-full h-[40px] rounded mb-2 text-lg">
-        <Fa
-          :icon="['fas', 'message-lines']"
-          class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]"
-        />
+      <button
+        :class="{ 'text-primary': isWidgetExpanded }"
+        @click="expandWidget(!isWidgetExpanded)"
+        class="block relative w-full h-[40px] rounded mb-2 text-lg"
+      >
+        <Fa :icon="['fas', 'message-lines']" class="absolute-center" />
       </button>
       <router-link :to="{ name: 'huddle.main.history' }" custom v-slot="{ href, navigate, route }">
         <a
@@ -121,6 +128,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
+import { ref } from 'vue'
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 
 // composables
@@ -132,6 +140,28 @@ import PowerMove from '@/components/atomic-design/atoms/icons/huddle/PowerMove.v
 import Kpi from '@/components/atomic-design/atoms/icons/huddle/Kpi.vue'
 import OKRx from '@/components/atomic-design/atoms/icons/huddle/OKRx.vue'
 
+// relative components
+import WidgetContainer from './components/WidgetContainer/index.vue'
+
+defineProps({
+  macroableId: {
+    type: Number,
+    required: true
+  },
+  macroableType: {
+    type: String,
+    required: true
+  }
+})
+
 // state
 const macroControl = useMacroControl()
+const widgetContainer = ref<InstanceType<typeof WidgetContainer>>()
+const isWidgetExpanded = ref(false)
+
+// methods
+function expandWidget(yes: boolean) {
+  isWidgetExpanded.value = yes
+  widgetContainer.value?.expand(yes)
+}
 </script>

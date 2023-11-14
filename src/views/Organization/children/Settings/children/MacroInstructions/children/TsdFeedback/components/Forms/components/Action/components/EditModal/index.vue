@@ -77,7 +77,7 @@ const form = ref<Form>(
   })
 )
 
-// functions
+// methods
 function show() {
   form.value.fill(props.tsdFeedback)
   modal.value?.show()

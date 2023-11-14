@@ -1,9 +1,11 @@
 <template>
   <div>
-    <div :id="day.name"
+    <div
+      :id="day.name"
       class="text-sm font-bold flex items-center justify-center rounded-full w-7 h-7 relative cursor-pointer select-none"
       :class="[isActive ? activeClass : inActiveClass]"
-      v-tippy="{ content: `<span class='capitalize'>${day.name}</span>`, placement: 'top' }">
+      v-tippy="{ content: `<span class='capitalize'>${day.name}</span>`, placement: 'top' }"
+    >
       {{ day.alias }}
     </div>
   </div>

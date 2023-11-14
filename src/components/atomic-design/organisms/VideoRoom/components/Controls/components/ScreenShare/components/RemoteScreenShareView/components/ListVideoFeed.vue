@@ -43,7 +43,7 @@ const exactDisplayableCount = computed(() => {
   return Math.min(max, videoRoomUsers.value.length)
 })
 
-// functions
+// methods
 function recalibrate() {
   const vh = Math.max(listVideoFeed.value?.clientHeight || 0)
   const vw = Math.max(listVideoFeed.value?.clientWidth || 0)

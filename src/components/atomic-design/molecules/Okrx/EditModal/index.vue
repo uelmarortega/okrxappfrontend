@@ -103,7 +103,7 @@ const view = ref<'status' | 'waypoints' | 'description' | 'settings' | 'connecti
 const objectiveState = computed(() => props.okrx.objective_statement)
 const fullNamePreview = computed(() => useFullNamePreview().getFullNamePreview(props.okrx))
 
-// functions
+// methods
 function show(_view: typeof view.value = 'status') {
   if (modal.value) {
     modal.value.show()
