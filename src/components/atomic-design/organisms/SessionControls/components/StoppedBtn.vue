@@ -40,7 +40,7 @@ const forms = ref<Form>(
   })
 )
 
-// functions
+// methods
 function submit(status: SessionStatus) {
   forms.value.status = status
 

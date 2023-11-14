@@ -59,7 +59,7 @@ const sortFilter = computed(() => [
   { label: 'Client', value: 'client' }
 ])
 
-// functions
+// methods
 function handleSort(sort: any) {
   props.query.order_by = sort
 }

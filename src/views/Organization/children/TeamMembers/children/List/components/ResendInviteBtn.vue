@@ -1,7 +1,12 @@
 <template>
-  <div id="1" class="flex  items-end relative ml-4 cursor-pointer" v-if="isStatusPending" @click="resendInvite"
-    v-tippy="'Resend Invite'">
-    <div class="rounded-full border  py-1">
+  <div
+    id="1"
+    class="flex items-end relative ml-4 cursor-pointer"
+    v-if="isStatusPending"
+    @click="resendInvite"
+    v-tippy="'Resend Invite'"
+  >
+    <div class="rounded-full border py-1">
       <Fa :icon="['fa', 'check']" class="text-green-700 px-2" v-if="inviteSent && !form.busy" />
       <Fa :icon="['fa', 'paper-plane']" class="text-indigo-700 px-2" v-else-if="!form.busy" />
       <div class="px-1" v-else>

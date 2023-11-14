@@ -50,7 +50,7 @@ const videoStream = computed(() => {
   return props.videoFeed?.stream
 })
 
-// functions
+// methods
 function connect() {
   if (props.videoFeed && !props.videoFeed.handle && !props.isSelf) {
     props.videoFeed.connect()

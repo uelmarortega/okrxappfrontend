@@ -25,10 +25,12 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { useRouter } from 'vue-router'
 import { computed, type PropType } from 'vue'
 
+// types
 import type { Retrospective } from '@/types/Retrospective/Retrospective'
+import type { Session } from '@/types/Session/Session'
+import { sessionStore } from '@/stores/session/session'
 
 const props = defineProps({
   index: {
@@ -42,20 +44,21 @@ const props = defineProps({
   retrospective: {
     type: Object as PropType<Retrospective>,
     required: true
+  },
+  session: {
+    type: Object as PropType<Session>,
+    required: true
   }
 })
-
-// state
-const router = useRouter()
 
 // computed
 const isActive = computed(() => props.index == props.currentStepIndex)
 const isDone = computed(() => props.index < props.currentStepIndex)
 
-// functions
+// methods
 function navigate() {
-  router.push({
-    name: 'retrospective.introduction'
+  sessionStore().setMeta({
+    current_page: 'retrospective.introduction'
   })
 }
 </script>

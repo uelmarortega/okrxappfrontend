@@ -22,7 +22,7 @@ export default function useSession(crud: any, session: Ref<Session | null>) {
     }
   })
 
-  // functions
+  // methods
   function setMeta(_meta: any) {
     if (_meta == null) {
       // set meta to null

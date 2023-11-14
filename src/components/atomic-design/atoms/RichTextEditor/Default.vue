@@ -1,9 +1,7 @@
 <template>
   <div class="flex flex-col">
     <div v-if="editor" class="flex items-center border-b py-2 px-5">
-      <div v-if="label" class="font-semibold mr-auto">
-        Keep Notes
-      </div>
+      <div v-if="label" class="font-semibold mr-auto">Keep Notes</div>
       <div v-if="$slots.prependToolbar" class="ml-5">
         <slot name="prependToolbar" />
       </div>
@@ -155,7 +153,7 @@ const props = defineProps({
     default: 'Start typing or adding content...'
   },
   label: {
-    type: String,
+    type: String
   },
   debounce: {
     type: Number,
@@ -176,11 +174,14 @@ const selectedHeading = computed(() => {
   }
 })
 
-watch(() => props.modelValue, () => {
-  if (props.modelValue !== editor.value?.getHTML()) {
-    editor.value?.commands.setContent(props.modelValue)
+watch(
+  () => props.modelValue,
+  () => {
+    if (props.modelValue !== editor.value?.getHTML()) {
+      editor.value?.commands.setContent(props.modelValue)
+    }
   }
-})
+)
 
 // initialize components based on data attribute selectors
 onMounted(() => {
@@ -230,7 +231,7 @@ onMounted(() => {
     onBlur: () => {
       isFocused.value = false
       emits('blur')
-    },
+    }
   })
 })
 
@@ -266,7 +267,7 @@ const toggleLink = () => {
     margin: 0;
   }
 
-  li>p {
+  li > p {
     margin: 0;
   }
 

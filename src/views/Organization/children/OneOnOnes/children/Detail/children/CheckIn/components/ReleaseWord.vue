@@ -34,7 +34,7 @@ let abortController: AbortController
 // computed
 const releaseWord = computed(() => props.session.meta?.release_word)
 
-// functions
+// methods
 function handleChange() {
   if (abortController) {
     abortController.abort()

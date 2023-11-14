@@ -1,26 +1,35 @@
 <template>
-  <div v-if="user" class="assignee relative hover:z-10 hover:rounded-full hover:ring-2 hover:ring-green-300"
-    v-tippy="{ content: `<div>${user.profile?.full_name}</div> <div class='text-sm'>${user.profile?.role}</div>`, placement: 'bottom' }">
+  <div
+    v-if="user"
+    class="assignee relative hover:z-10 hover:rounded-full hover:ring-2 hover:ring-green-300"
+    v-tippy="{
+      content: `<div>${user.profile?.full_name}</div> <div class='text-sm'>${user.profile?.role}</div>`,
+      placement: 'bottom'
+    }"
+  >
     <UserAvatar :user="user" />
 
-    <button @click="remove" class="remove-btn absolute right-[-5px] top-[-5px] bg-danger text-white block rounded-full h-[15px] w-[15px] text-[10px]">
-      <Fa :icon="['fal', 'close']"/>
+    <button
+      @click="remove"
+      class="remove-btn absolute right-[-5px] top-[-5px] bg-danger text-white block rounded-full h-[15px] w-[15px] text-[10px]"
+    >
+      <Fa :icon="['fal', 'close']" />
     </button>
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { type PropType, computed } from 'vue';
+import { type PropType, computed } from 'vue'
 
 // types
-import type { TsdFeedbackFormUser } from '@/types/TsdFeedback/TsdFeedbackFormUser';
+import type { TsdFeedbackFormUser } from '@/types/TsdFeedback/TsdFeedbackFormUser'
 
 // stores
-import { userStore } from '@/stores/user';
+import { userStore } from '@/stores/user'
 
 // common components
-import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue';
-import { tsdFeedbackFormUserStore } from '@/stores/tsd_feedback/tsd_feedback_form_user';
+import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
+import { tsdFeedbackFormUserStore } from '@/stores/tsd_feedback/tsd_feedback_form_user'
 
 const props = defineProps({
   tsdFeedbackFormUser: {
@@ -30,9 +39,11 @@ const props = defineProps({
 })
 
 // computed
-const user = computed(() => userStore().entries.find((i) => i.user_id === props.tsdFeedbackFormUser.user_id))
+const user = computed(() =>
+  userStore().entries.find((i) => i.user_id === props.tsdFeedbackFormUser.user_id)
+)
 
-// functions
+// methods
 function remove() {
   Swal.fire({
     title: 'Are you sure?',
@@ -49,7 +60,7 @@ function remove() {
     }
   }).then((result) => {
     if (result.isConfirmed) {
-      // 
+      //
     }
   })
 }

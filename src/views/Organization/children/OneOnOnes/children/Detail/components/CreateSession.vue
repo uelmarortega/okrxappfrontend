@@ -42,7 +42,7 @@ const form = ref<Form>(
   })
 )
 
-// functions
+// methods
 function createSession() {
   sessionStore().post(form.value)
 }

@@ -98,7 +98,7 @@ const isActive = computed(
   () => props.reportOut.current_reporter_id == props.reportOutReporter.report_out_reporter_id
 )
 
-// functions
+// methods
 function expand() {
   const form = new Form({
     is_expanded: null

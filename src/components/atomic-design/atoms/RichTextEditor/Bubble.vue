@@ -2,34 +2,56 @@
   <div v-if="editor" class="flex flex-col" :class="{ 'ring-2 ring-blue-300 shadow-sm': isFocused }">
     <bubble-menu :editor="editor" :tippy-options="{ duration: 100 }" v-if="editor">
       <div class="flex gap-x-5 border-gray-400 ml-2">
-        <button :class="{ '!text-primary': editor.isActive('bold') }" class="text-white hover:text-gray-400"
-          @click.prevent="editor.chain().focus().toggleBold().run()">
+        <button
+          :class="{ '!text-primary': editor.isActive('bold') }"
+          class="text-white hover:text-gray-400"
+          @click.prevent="editor.chain().focus().toggleBold().run()"
+        >
           <Fa :icon="['fas', 'b']" />
         </button>
-        <button :class="{ '!text-primary': editor.isActive('italic') }" class="text-white hover:text-gray-400"
-          @click.prevent="editor.chain().focus().toggleItalic().run()">
+        <button
+          :class="{ '!text-primary': editor.isActive('italic') }"
+          class="text-white hover:text-gray-400"
+          @click.prevent="editor.chain().focus().toggleItalic().run()"
+        >
           <Fa :icon="['fas', 'italic']" />
         </button>
-        <button :class="{ '!text-primary': editor.isActive('underline') }" class="text-white hover:text-gray-400"
-          @click.prevent="editor.chain().focus().toggleUnderline().run()">
+        <button
+          :class="{ '!text-primary': editor.isActive('underline') }"
+          class="text-white hover:text-gray-400"
+          @click.prevent="editor.chain().focus().toggleUnderline().run()"
+        >
           <Fa :icon="['fas', 'underline']" />
         </button>
-        <button :class="{ '!text-primary': editor.isActive('strike') }" class="text-white hover:text-gray-400"
-          @click.prevent="editor.chain().focus().toggleStrike().run()">
+        <button
+          :class="{ '!text-primary': editor.isActive('strike') }"
+          class="text-white hover:text-gray-400"
+          @click.prevent="editor.chain().focus().toggleStrike().run()"
+        >
           <Fa :icon="['fas', 'strikethrough']" />
         </button>
-        <button :class="{ '!text-primary': editor.isActive('code') }" class="text-white hover:text-gray-400"
-          @click.prevent="editor.chain().focus().toggleCode().run()">
+        <button
+          :class="{ '!text-primary': editor.isActive('code') }"
+          class="text-white hover:text-gray-400"
+          @click.prevent="editor.chain().focus().toggleCode().run()"
+        >
           <Fa :icon="['fas', 'code']" />
         </button>
-        <button :class="{ '!text-primary': editor.isActive('link') }" class="text-white hover:text-gray-400"
-          @click.prevent="toggleLink">
+        <button
+          :class="{ '!text-primary': editor.isActive('link') }"
+          class="text-white hover:text-gray-400"
+          @click.prevent="toggleLink"
+        >
           <Fa :icon="['fal', 'link']" />
         </button>
       </div>
     </bubble-menu>
-    <EditorContent ref="editorContent" :editor="editor" class="text-[14px] grow"
-      style="word-break: break-word" />
+    <EditorContent
+      ref="editorContent"
+      :editor="editor"
+      class="text-[14px] grow"
+      style="word-break: break-word"
+    />
   </div>
 </template>
 
@@ -60,11 +82,14 @@ const props = defineProps({
 const isFocused = ref(false)
 const editor = ref<Editor>()
 
-watch(() => props.modelValue, () => {
-  if (props.modelValue !== editor.value?.getHTML()) {
-    editor.value?.commands.setContent(props.modelValue)
+watch(
+  () => props.modelValue,
+  () => {
+    if (props.modelValue !== editor.value?.getHTML()) {
+      editor.value?.commands.setContent(props.modelValue)
+    }
   }
-})
+)
 
 // initialize components based on data attribute selectors
 onMounted(() => {
@@ -103,7 +128,7 @@ onMounted(() => {
     onBlur: () => {
       isFocused.value = false
       emits('blur')
-    },
+    }
   })
 })
 
@@ -139,7 +164,7 @@ const toggleLink = () => {
     margin: 0;
   }
 
-  li>p {
+  li > p {
     margin: 0;
   }
 

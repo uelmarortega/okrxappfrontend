@@ -124,7 +124,7 @@ const vform = ref<Form>(
   })
 )
 
-// functions
+// methods
 async function submit() {
   vform.value.tsd_feedback_id = props.tsdFeedback.tsd_feedback_id
   await tsdFeedbackFormStore().post(vform.value)

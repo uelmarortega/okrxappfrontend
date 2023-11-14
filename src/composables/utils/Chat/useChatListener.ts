@@ -34,6 +34,6 @@ export default function useChatListener(crud: any) {
 
   return {
     newChat,
-    listen,
+    listen
   }
 }

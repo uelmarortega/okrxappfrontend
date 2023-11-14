@@ -34,7 +34,7 @@ let abortController: AbortController
 // computed
 const powerWord = computed(() => props.session.meta?.power_word)
 
-// functions
+// methods
 function handleChange() {
   if (abortController) {
     abortController.abort()

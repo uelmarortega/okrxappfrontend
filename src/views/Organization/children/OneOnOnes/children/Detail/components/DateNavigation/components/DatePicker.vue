@@ -13,7 +13,11 @@
         </div>
       </template>
     </Dropdown>
-    <div v-if="!isToday" class="text-gray-500 text-sm text-center cursor-pointer" @click="setToToday">
+    <div
+      v-if="!isToday"
+      class="text-gray-500 text-sm text-center cursor-pointer"
+      @click="setToToday"
+    >
       <Fa :icon="['fal', 'undo']" />
       return to current date
     </div>
@@ -31,9 +35,9 @@ import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 
 // common components
 import Dropdown from '@/components/atomic-design/atoms/Dropdown.vue'
-import { isSameDay, startOfDay } from 'date-fns';
-import type { OneOnOne } from '@/types/OneOnOne/OneOnOne';
-import { timerStore } from '@/stores/timer';
+import { isSameDay, startOfDay } from 'date-fns'
+import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
+import { timerStore } from '@/stores/timer'
 
 defineProps({
   oneOnOne: {
@@ -48,9 +52,9 @@ const module = ref<Date>()
 // computed
 const isToday = computed(() => isSameDay(timerStore().date, oneOnOneStore().currentDate))
 
-// functions
+// methods
 function setToToday() {
-  oneOnOneStore().setCurrentDate(startOfDay(new Date))
+  oneOnOneStore().setCurrentDate(startOfDay(new Date()))
 }
 
 onMounted(() => {

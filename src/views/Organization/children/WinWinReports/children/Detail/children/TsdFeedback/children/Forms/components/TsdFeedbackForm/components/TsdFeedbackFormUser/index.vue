@@ -17,26 +17,31 @@
       </div>
     </div>
 
-    <FormResponse v-show="responseDate" @emitResponseDate="handleResponseDate" :form="form" :userId="userId" />
-    <div v-if="!responseDate" class="text-gray-500"> No response yet. </div>
+    <FormResponse
+      v-show="responseDate"
+      @emitResponseDate="handleResponseDate"
+      :form="form"
+      :userId="userId"
+    />
+    <div v-if="!responseDate" class="text-gray-500">No response yet.</div>
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { type PropType, computed, ref } from 'vue';
+import { type PropType, computed, ref } from 'vue'
 
 // types
 import type { Form as FormType } from '@/types/Form/Form'
 
 // stores
-import { userStore } from '@/stores/user';
+import { userStore } from '@/stores/user'
 
 // common components
-import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue';
+import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 
 // relative components
 import FormResponse from './components/FormResponse/index.vue'
-import { useDateFormatter } from '@/composables/utils/useDateFormatter';
+import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 
 const props = defineProps({
   form: {
@@ -46,16 +51,16 @@ const props = defineProps({
   userId: {
     type: Number,
     required: true
-  },
+  }
 })
 
 // states
 const responseDate = ref()
 
 // computed
-const user = computed(() => userStore().entries.find(entry => entry.user_id == props.userId))
+const user = computed(() => userStore().entries.find((entry) => entry.user_id == props.userId))
 
-// functions
+// methods
 function handleResponseDate(response_date: string) {
   responseDate.value = response_date
 }

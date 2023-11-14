@@ -1,6 +1,6 @@
 enum NotePrivacy {
   Private = 'private',
-  Shared = 'shared',
+  Shared = 'shared'
 }
 
 export default NotePrivacy

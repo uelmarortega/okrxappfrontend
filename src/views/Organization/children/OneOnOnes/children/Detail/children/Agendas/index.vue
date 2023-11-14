@@ -4,14 +4,24 @@
       <div class="text-lg font-semibold mb-5">Meeting Agenda</div>
 
       <div>
-        <Draggable class="relative" :list="agendaItems" @sorted="handleSorted" :group="'agenda_items'"
-          handleButtonTop="5px" identifier-field="okrx_id">
+        <Draggable
+          class="relative"
+          :list="agendaItems"
+          @sorted="handleSorted"
+          :group="'agenda_items'"
+          handleButtonTop="5px"
+          identifier-field="okrx_id"
+        >
           <template v-slot:body="{ item }">
             <VAgendaItem :agendaItem="item" />
           </template>
         </Draggable>
-        <CreateAgendaItem ref="vCreate" :agendable-id="currentSession.session_id" agendable-type="session"
-          :order="agendaItems.length + 1" />
+        <CreateAgendaItem
+          ref="vCreate"
+          :agendable-id="currentSession.session_id"
+          agendable-type="session"
+          :order="agendaItems.length + 1"
+        />
       </div>
     </div>
     <div v-else class="absolute-center text-center">
@@ -31,16 +41,16 @@
 <script setup lang="ts">
 // npm dependencies
 import { computed, watch, type PropType, onMounted } from 'vue'
-import { format } from 'date-fns';
+import { format } from 'date-fns'
 
 // stores
-import { sessionStore } from '@/stores/session/session';
-import { agendaItemStore } from '@/stores/macro/agenda_item';
-import { oneOnOneStore } from '@/stores/one_on_one/one_on_one';
+import { sessionStore } from '@/stores/session/session'
+import { agendaItemStore } from '@/stores/macro/agenda_item'
+import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 
 // types
-import type { OneOnOne } from '@/types/OneOnOne/OneOnOne';
-import type { AgendaItem } from '@/types/Macro/AgendaItem';
+import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
+import type { AgendaItem } from '@/types/Macro/AgendaItem'
 
 // common components
 import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
@@ -48,7 +58,7 @@ import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
 // relative components
 import CreateSession from '../../components/CreateSession.vue'
 import CreateAgendaItem from './components/Create.vue'
-import VAgendaItem from './components/AgendaItem/index.vue';
+import VAgendaItem from './components/AgendaItem/index.vue'
 
 defineProps({
   oneOnOne: {
@@ -63,33 +73,43 @@ const currentSession = computed(() =>
     (i) => i.session_date === format(oneOnOneStore().currentDate, 'yyyy-MM-dd')
   )
 )
-const agendaItems = computed(() => agendaItemStore().entries
-  .filter(item => item.agenda_itemable_id === currentSession.value?.session_id && item.agenda_itemable_type === 'session')
-  .sort((a, b) => a.order - b.order)
+const agendaItems = computed(() =>
+  agendaItemStore()
+    .entries.filter(
+      (item) =>
+        item.agenda_itemable_id === currentSession.value?.session_id &&
+        item.agenda_itemable_type === 'session'
+    )
+    .sort((a, b) => a.order - b.order)
 )
 
-// functions
+// methods
 function handleSorted(data: AgendaItem[]) {
   agendaItemStore().sort({
-    sort_data: data.map((i, index: number) => ({ agenda_item_id: i.agenda_item_id, order: index + 1 }))
+    sort_data: data.map((i, index: number) => ({
+      agenda_item_id: i.agenda_item_id,
+      order: index + 1
+    }))
   })
 }
 
-onMounted(() => {
+onMounted(() => {})
 
-})
+watch(
+  () => currentSession.value?.session_id,
+  () => {
+    if (currentSession.value) {
+      agendaItemStore().listen(currentSession.value?.session_id || 0, 'session')
 
-watch(() => currentSession.value?.session_id, () => {
-  if (currentSession.value) {
-    agendaItemStore().listen(currentSession.value?.session_id || 0, 'session')
-
-    agendaItemStore().get({
-      params: {
-        agenda_itemable_id: currentSession.value?.session_id,
-        agenda_itemable_type: 'session'
-      },
-      use_fetch_history: true
-    })
-  }
-}, { immediate: true })
+      agendaItemStore().get({
+        params: {
+          agenda_itemable_id: currentSession.value?.session_id,
+          agenda_itemable_type: 'session'
+        },
+        use_fetch_history: true
+      })
+    }
+  },
+  { immediate: true }
+)
 </script>

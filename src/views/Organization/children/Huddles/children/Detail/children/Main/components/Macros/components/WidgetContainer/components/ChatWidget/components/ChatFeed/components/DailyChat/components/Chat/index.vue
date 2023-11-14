@@ -58,18 +58,18 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { type PropType, computed } from 'vue';
+import { type PropType, computed } from 'vue'
 
 // types
 import type { Chat } from '@/types/Chat/Chat'
 
 // stores
-import { authStore } from '@/stores/auth';
-import { userStore } from '@/stores/user';
-import { chatStore } from '@/stores/chat/chat';
+import { authStore } from '@/stores/auth'
+import { userStore } from '@/stores/user'
+import { chatStore } from '@/stores/chat/chat'
 
 // common components
-import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue';
+import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 
 // relative components
 import Options from './components/Options/index.vue'
@@ -85,8 +85,12 @@ const props = defineProps({
 const isSelf = computed(() => props.chat.user_id === authStore().user?.user_id)
 const user = computed(() => userStore().entries.find((i) => i.user_id === props.chat.user_id))
 const hasReplayChat = computed(() => props.chat.reply_chat_id !== null)
-const replyChat = computed(() => chatStore().entries.find((i) => i.chat_id === props.chat.reply_chat_id))
-const replyingToUser = computed(() => userStore().entries.find(i => i.user_id === replyChat.value?.user_id))
+const replyChat = computed(() =>
+  chatStore().entries.find((i) => i.chat_id === props.chat.reply_chat_id)
+)
+const replyingToUser = computed(() =>
+  userStore().entries.find((i) => i.user_id === replyChat.value?.user_id)
+)
 </script>
 <style scoped lang="scss">
 .chat-item {
@@ -95,7 +99,7 @@ const replyingToUser = computed(() => userStore().entries.find(i => i.user_id ==
     border-bottom-left-radius: 0px;
 
     &::before {
-      content: "";
+      content: '';
       position: absolute;
       right: 100%;
       bottom: 0;
@@ -110,7 +114,7 @@ const replyingToUser = computed(() => userStore().entries.find(i => i.user_id ==
       border-bottom-right-radius: 0px;
 
       &::before {
-        content: "";
+        content: '';
         position: absolute;
         border-left: none;
         left: 100%;

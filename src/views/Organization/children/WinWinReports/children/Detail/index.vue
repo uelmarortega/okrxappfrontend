@@ -136,7 +136,7 @@ const role = computed(() => {
   }
 })
 
-// functions
+// methods
 function fetch() {
   winWinReportStore()
     .find(route.params.win_win_report_id.toString(), {
@@ -148,7 +148,7 @@ function fetch() {
         'videoRoom',
         'todaysSession',
         'latestSession',
-        'tsdFeedback',
+        'tsdFeedback'
       ]
     })
     .then(() => {

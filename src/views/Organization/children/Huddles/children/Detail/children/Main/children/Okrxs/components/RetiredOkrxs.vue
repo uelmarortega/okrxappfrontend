@@ -46,7 +46,7 @@ const query = computed(() => ({
   eager_loads: ['okrxWaypoints', 'okrxEntries']
 }))
 
-// functions
+// methods
 function refresh() {
   infiniteScroll.value?.reset()
   infiniteScroll.value?.fetch()

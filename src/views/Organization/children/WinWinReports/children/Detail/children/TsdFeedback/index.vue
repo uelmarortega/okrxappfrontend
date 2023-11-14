@@ -5,9 +5,17 @@
     </div>
     <div class="relative grow flex">
       <div class="border-r w-[300px] p-4">
-        <router-link :to="{ name: 'win_win_report.tsd_feedback.forms' }" custom v-slot="{ isActive, href, navigate }">
-          <a :class="{ 'bg-gray-100 text-primary': isActive }" class="block relative p-3 rounded mb-2" :href="href"
-            @click="navigate">
+        <router-link
+          :to="{ name: 'win_win_report.tsd_feedback.forms' }"
+          custom
+          v-slot="{ isActive, href, navigate }"
+        >
+          <a
+            :class="{ 'bg-gray-100 text-primary': isActive }"
+            class="block relative p-3 rounded mb-2"
+            :href="href"
+            @click="navigate"
+          >
             <Fa :icon="['fal', 'comment']" class="mr-3" />
             Feedback Form
           </a>
@@ -23,15 +31,15 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { type PropType } from 'vue';
+import { type PropType } from 'vue'
 
 // types
-import type { WinWinReport } from '@/types/WinWinReport/WinWinReport';
+import type { WinWinReport } from '@/types/WinWinReport/WinWinReport'
 
 defineProps({
   winWinReport: {
     type: Object as PropType<WinWinReport>,
     required: true
-  },
+  }
 })
 </script>

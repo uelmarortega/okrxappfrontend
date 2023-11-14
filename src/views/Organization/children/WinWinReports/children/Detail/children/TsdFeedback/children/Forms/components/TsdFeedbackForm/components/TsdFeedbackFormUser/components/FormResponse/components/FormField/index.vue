@@ -4,16 +4,29 @@
       {{ vFormField.label }}
     </label>
     <div v-if="formResponse">
-      <SingleInput readonly :form="form" v-if="vFormField.type == 'single-input'" :field="vFormField" />
-      <Textarea readonly :form="form" v-else-if="vFormField.type == 'textarea'" :field="vFormField" />
+      <SingleInput
+        readonly
+        :form="form"
+        v-if="vFormField.type == 'single-input'"
+        :field="vFormField"
+      />
+      <Textarea
+        readonly
+        :form="form"
+        v-else-if="vFormField.type == 'textarea'"
+        :field="vFormField"
+      />
       <YesNo readonly :form="form" v-else-if="vFormField.type == 'yes-no'" :field="vFormField" />
       <Numeric readonly :form="form" v-else-if="vFormField.type == 'numeric'" :field="vFormField" />
       <Likert readonly :form="form" v-else-if="vFormField.type == 'likert'" :field="vFormField" />
-      <Semantic readonly :form="form" v-else-if="vFormField.type == 'semantic'" :field="vFormField" />
+      <Semantic
+        readonly
+        :form="form"
+        v-else-if="vFormField.type == 'semantic'"
+        :field="vFormField"
+      />
     </div>
-    <div v-else class="p-3 text-gray-500 bg-gray-100 rounded">
-      No Response.
-    </div>
+    <div v-else class="p-3 text-gray-500 bg-gray-100 rounded">No Response.</div>
   </div>
 </template>
 <script setup lang="ts">
@@ -40,17 +53,23 @@ const props = defineProps({
 })
 
 // states
-const form = ref<Form>(new Form({
-  value: null
-}))
+const form = ref<Form>(
+  new Form({
+    value: null
+  })
+)
 
 // computed
 const vFormField = computed<FormFieldType>(() => props.formField.form_field)
 const formResponse = computed<FormResponseType>(() => props.formField.form_response)
 
-watch(() => props.formField, () => {
-  form.value = new Form({
-    value: formResponse.value?.value
-  })
-}, { immediate: true })
+watch(
+  () => props.formField,
+  () => {
+    form.value = new Form({
+      value: formResponse.value?.value
+    })
+  },
+  { immediate: true }
+)
 </script>

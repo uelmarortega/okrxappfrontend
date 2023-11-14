@@ -8,7 +8,7 @@ export const agendaItemStore = defineStore('agenda_item', () => {
     resource: {
       identifier: 'agenda_item_id',
       path: 'agenda_items'
-    },
+    }
   })
 
   /**
