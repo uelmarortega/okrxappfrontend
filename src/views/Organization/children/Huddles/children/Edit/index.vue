@@ -1,25 +1,25 @@
 <template>
   <div>
-    <Update :menus="menuItems" :module-name="moduleName" :module-list="moduleList" :form="form"
-      :id="route.params.huddle_id.toString()" :eager-loads="eagerLoad" :store="huddleStore()"
-      @successful="(data) => router.push({ name: 'huddle', params: { huddle_id: data.huddle_id } })" />
+    <Update :menus="menuItems" :module-name="moduleName" :module-list="moduleList" :form="form" @submit="handleSubmit" />
   </div>
 </template>
 
 <script setup lang="ts">
+// common components
+import Update from '@/components/atomic-design/molecules/Update/index.vue'
+
 // npm dependencies
-import { ref } from 'vue'
-import Form from '@/lib/Form'
-import { authStore } from '@/stores/auth'
-import { start_time, end_time } from '@/composables/utils/useDefaultScheduleTime'
-import { format } from 'date-fns'
+import { onBeforeMount, ref } from 'vue'
+import { useRouter, useRoute } from 'vue-router'
 
 //store
 import { huddleStore } from '@/stores/huddle/huddle'
 
-import { useRouter, useRoute } from 'vue-router'
-// common components
-import Update from '@/components/atomic-design/molecules/Update/index.vue'
+//composables
+import { start_time, end_time } from '@/composables/utils/useDefaultScheduleTime'
+
+//types
+import type { HuddleUser } from '@/types/Huddle/HuddleUser'
 
 const menuItems = ref<{ name: String; link: String; fields: Array<string> }[]>([
   {
@@ -70,12 +70,8 @@ const menuItems = ref<{ name: String; link: String; fields: Array<string> }[]>([
 
 const router = useRouter()
 const route = useRoute()
-const moduleName = ref('Huddle')
 const moduleList = ref('huddles.list')
-const eagerLoad = [
-  'huddleClient.organization',
-  'schedule'
-]
+const moduleName = ref('')
 
 const form: any = ref(
   new Form({
@@ -83,23 +79,31 @@ const form: any = ref(
     name: null,
     team_name: null,
     team_purpose: null,
+
+    department: null,
     department_id: null,
+
+    coach: null,
     coach_id: null,
+
+    client: null,
     client_id: null,
+
+    client_data_sharing: 'only-client-facing-team-member',
     task_priority_format: '1-3-5-model',
-    default_duration_per_member: 2,
+    default_report_minutes_per_member: 2,
     rotation_enabled: false,
     rotation_type: 'loop',
     rotation_frequency: 'adhoc',
+    participants: [],
 
     // schedule fields
-    start_date: format(new Date(), 'yyyy-MM-dd'),
     start_time: start_time,
     end_time: end_time,
 
     //notifications
     enable_reminder: true,
-    remind_minutes: 15,
+    reminder_minutes: 15,
     allow_notes: false,
     start_automatically: false,
     notify_users: true,
@@ -117,4 +121,92 @@ const form: any = ref(
     ]
   })
 )
+
+function fetchHuddle() {
+  huddleStore()
+    .find(route.params.huddle_id.toString(), {
+      eager_loads: [
+        'huddleClient.organization',
+        'huddleUsers.user.profile',
+        'huddleUsers.user.positions',
+        'department',
+        'coach',
+        'schedule'
+      ]
+    })
+    .then((huddle: any) => {
+      moduleName.value = `Huddle: ${huddle.team_name}`
+      form.value.name = huddle.name
+      form.value.team_name = huddle.team_name
+      form.value.team_purpose = huddle.team_purpose
+      form.value.default_report_minutes_per_member = huddle.default_report_minutes_per_member
+      form.value.task_priority_format = huddle.task_priority_format
+      form.value.rotation_enabled = huddle.rotation_enabled
+      form.value.rotation_type = huddle.rotation_type
+      form.value.rotation_frequency = huddle.rotation_frequency
+
+      if (huddle.huddle_client) {
+        form.value.update({
+          client: huddle.huddle_client.client,
+          client_id: huddle.huddle_client.organization_id,
+          client_data_sharing: huddle.huddle_client.client_data_sharing
+        })
+      }
+
+      if (huddle.huddle_users) {
+        const participants = huddle.huddle_users
+          .map((huddle_user: HuddleUser) => {
+            return {
+              ...huddle_user,
+              ...huddle_user.user,
+              duration: huddle_user.report_minutes ?? huddle.default_report_minutes_per_member
+            }
+          })
+
+        form.value.update({
+          participants: participants,
+        })
+
+        console.log(form.value.participants)
+      }
+
+      if (huddle.coach) {
+        form.value.update({
+          coach: huddle.coach,
+          coach_id: huddle.user_id
+        })
+      }
+
+      if (huddle.department) {
+        form.value.update({
+          department: huddle.department,
+          department_id: huddle.department_id
+        })
+      }
+
+      if (huddle.schedule) {
+        form.value.update({
+          schedule_id: huddle.schedule.schedule_id,
+          start_time: huddle.schedule.start_time,
+          end_time: huddle.schedule.end_time,
+          is_recurring: huddle.schedule.is_recurring,
+          frequency: huddle.schedule.frequency,
+          frequency_days: huddle.schedule.frequency_days,
+          frequency_number: huddle.schedule.frequency_number,
+          enable_reminder: huddle.schedule.enable_reminder,
+          reminder_minutes: huddle.schedule.reminder_minutes
+        })
+      }
+      console.log('fetch', huddle)
+    })
+    .catch((error: any) => {
+      console.error('error', error)
+    })
+}
+
+function handleSubmit() {
+
+}
+
+onBeforeMount(() => fetchHuddle())
 </script>

@@ -104,6 +104,7 @@ const handleChange = useDebounceFn((event) => {
 }, 500)
 
 defineExpose({
-  clear
+  clear,
+  select
 })
 </script>

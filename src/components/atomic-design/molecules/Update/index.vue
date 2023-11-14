@@ -4,7 +4,7 @@
       <div class="mb-4">
         <BreadCrumb />
       </div>
-      <form @submit.prevent="submit" @keydown="form.onKeydown($event)" class="p-3 tw-container"
+      <form @keydown="form.onKeydown($event)" class="p-3 tw-container"
         :id="`create_${moduleName.toLowerCase()}_module`">
         <div class="bg-white shadow-xl rounded-md">
           <div class="border-b p-4 flex items-center">
@@ -12,7 +12,7 @@
               Edit {{ moduleName }}
             </div>
             <p @click="discard" class="cursor-pointer text-red-500 mb-0 ml-auto mr-3">Discard</p>
-            <Button type="button" outline class="!text-base !px-2 !py-1 !rounded" @click="submit" :disabled="form.busy">
+            <Button type="button" outline class="!text-base !px-2 !py-1 !rounded" @click="$event('submit')" :disabled="form.busy">
               <spinner class="inline-block mr-2" v-if="form.busy" />
               Save
             </Button>
@@ -50,7 +50,7 @@
                 </RouterLink>
               </div>
             </div>
-            <router-view class="p-6 grow" :form="form" :details="details"></router-view>
+            <router-view class="p-6 grow" :form="form"></router-view>
           </div>
 
           <div class="border-t border-b p-3 flex items-center justify-between">
@@ -62,7 +62,7 @@
             </div>
             <div class="flex items-center">
               <p @click="discard" class="cursor-pointer text-red-500 mb-0 ml-auto mr-3">Discard</p>
-              <Button type="button" class="!text-base !px-2 !py-1 !rounded" outline @click="submit" :disabled="form.busy">
+              <Button type="button" class="!text-base !px-2 !py-1 !rounded" outline @click="$event('submit')" :disabled="form.busy">
                 <spinner class="inline-block mr-2" v-if="form.busy" />
                 Save
               </Button>
@@ -76,7 +76,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, type PropType, onMounted } from 'vue'
+import { type PropType } from 'vue'
 import { Button, Spinner } from 'flowbite-vue'
 import Swal from 'sweetalert2'
 import { useRouter } from 'vue-router'
@@ -84,9 +84,6 @@ import { useRouter } from 'vue-router'
 // common components
 import BreadCrumb from '@/components/atomic-design/atoms/BreadCrumb.vue'
 import Tooltip from '@/components/atomic-design/atoms/Tooltip.vue'
-
-// types
-import type { Store } from '@/types/Store'
 
 // props
 const props = defineProps({
@@ -105,27 +102,14 @@ const props = defineProps({
   form: {
     type: Object,
     required: true
-  },
-  id: {
-    type: String,
-    required: true,
-  },
-  eagerLoads: {
-    type: Array,
-    required: true,
-  },
-  store: {
-    type: Object as PropType<Store>,
-    required: true
   }
 })
 
 //refs
 const router = useRouter()
-const details = ref({})
 
 //emits
-const emit = defineEmits(['successful', 'failed'])
+const emit = defineEmits(['submit', 'failed'])
 
 function discard() {
   Swal.fire({
@@ -147,33 +131,4 @@ function discard() {
     }
   })
 }
-
-function submit() {
-  props.store
-    .post(props.form)
-    .then((data: any) => {
-      emit('successful', data)
-    })
-    .catch((error: any) => {
-      emit('failed', error)
-      console.error(error)
-    })
-}
-
-function fetch() {
-  props.store
-    .find(props.id, {
-      eager_loads: props.eagerLoads
-    })
-    .then((data: any) => {
-      details.value = data
-      console.log('fetch', data)
-    })
-    .catch((error: any) => {
-      console.error('error', error)
-    })
-
-}
-
-onMounted(() => fetch())
 </script>

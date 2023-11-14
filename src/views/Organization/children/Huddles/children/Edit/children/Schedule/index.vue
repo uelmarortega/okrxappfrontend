@@ -27,7 +27,7 @@
           <label for="default_duration_per_member" class="text-base text-gray-500 font-normal">Time allocated for each
             member to report</label>
           <div>
-            <InputMinute id="default_duration_per_member" v-model="form.default_duration_per_member" text="minute(s)"
+            <InputMinute id="default_duration_per_member" v-model="form.default_report_minutes_per_member" text="minute(s)"
               :icon="{ type: 'fal', name: 'hourglass-half' }" />
             <HasError :form="form" field="default_duration_per_member" />
           </div>
@@ -43,7 +43,7 @@
         <label for="remind_minutes" class="text-base text-gray-500 font-normal">Members will be notified before the huddle
           starts.</label>
         <div>
-          <InputMinute id="remind_minutes" v-model="form.remind_minutes" />
+          <InputMinute id="remind_minutes" v-model="form.reminder_minutes" />
           <HasError :form="form" field="remind_minutes" />
         </div>
       </div>
@@ -64,19 +64,12 @@ import InputMinute from '@/components/atomic-design/molecules/InputMinute.vue'
 import TimeSelect from '@/components/atomic-design/molecules/TimeSelect.vue'
 import Frequency from '@/components/atomic-design/molecules/Frequency.vue'
 import { HasError } from 'vform/src/components/tailwind'
-import { onMounted, ref } from 'vue'
+import { onUpdated, ref, watch } from 'vue'
 
 const props = defineProps({
   form: {
     type: Object,
     required: true
-  },
-  details: {
-    type: Object,
   }
-})
-
-onMounted(() => {
-  console.log(props.details)
 })
 </script>

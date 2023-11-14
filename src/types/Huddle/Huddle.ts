@@ -1,3 +1,4 @@
+import type { Schedule } from '../Schedule/Schedule'
 import type { Session } from '../Session/Session'
 import type { VideoRoom } from '../VideoRoom/VideoRoom'
 import type { HuddleUser } from './HuddleUser'
@@ -24,6 +25,7 @@ type Huddle = {
 
   huddle_users: HuddleUser[]
   video_room: VideoRoom
+  schedule?: Schedule
   todays_session: Session
   latest_session: Session
 }

@@ -112,7 +112,6 @@ function addFormMember(member, role) {
     role: role,
     order: role === 'member' ? member_sort.value++ : observer_sort.value++
   })
-  console.info(props.form.members)
 }
 
 function removeFormMember(member_id, role) {

@@ -41,7 +41,7 @@
           <div>
             <InputMinute
               id="default_duration_per_member"
-              v-model="form.default_duration_per_member"
+              v-model="form.default_report_minutes_per_member"
               text="minute(s)"
               :icon="{ type: 'fal', name: 'hourglass-half' }"
             />
@@ -60,7 +60,7 @@
           >Members will be notified before the huddle starts.</label
         >
         <div>
-          <InputMinute id="remind_minutes" v-model="form.remind_minutes" />
+          <InputMinute id="remind_minutes" v-model="form.reminder_minutes" />
           <HasError :form="form" field="remind_minutes" />
         </div>
       </div>

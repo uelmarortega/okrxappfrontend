@@ -22,31 +22,19 @@
             <label for="department" class="text-[.875rem] leading-normal text-gray-600 font-normal">
               Department
             </label>
-            <DepartmentSearchSelect
-              id="department"
-              @selected-item="form.department_id = $event.department_id"
-              @clearItem="form.department_id = null"
-              useSlot
-            >
+            <DepartmentSearchSelect id="department" ref="departmentSelect"
+              @selected-item="form.department_id = $event.department_id" @clearItem="form.department_id = null" useSlot>
               <template v-slot:default="item">
                 {{ item.name }}
               </template>
             </DepartmentSearchSelect>
           </div>
           <div class="space-y-2 w-full">
-            <label
-              for="leadership_coach"
-              class="text-[.875rem] leading-normal text-gray-600 font-normal"
-            >
+            <label for="leadership_coach" class="text-[.875rem] leading-normal text-gray-600 font-normal">
               Leadership Coach
             </label>
-            <UserSearchSelect
-              id="leadership_coach"
-              @selected-item="form.coach_id = $event.user_id"
-              @clearItem="form.coach_id = null"
-              :label="'Coach'"
-              useSlot
-            >
+            <UserSearchSelect id="leadership_coach" ref="coachSelect" @selected-item="form.coach_id = $event.user_id"
+              @clearItem="form.coach_id = null" :label="'Coach'" useSlot>
               <template v-slot:default="item">
                 <div class="mr-1">
                   <UserAvatar class="rounded-full" :size="32" :user="item" />
@@ -64,30 +52,19 @@
         <label for="client" class="text-[.875rem] leading-normal text-gray-600 font-normal">
           Client
         </label>
-        <ClientSearchSelect
-          id="client"
-          @selected-item="form.client_id = $event.organization_id"
-          @clearItem="form.client_id = null"
-          useSlot
-        >
+        <ClientSearchSelect id="client" ref="clientSelect" @selected-item="form.client_id = $event.organization_id"
+          @clearItem="form.client_id = null" useSlot>
           <template v-slot:default="item">
             {{ item.name }}
           </template>
         </ClientSearchSelect>
         <div class="mt-1" v-if="form.client_id">
-          <label
-            for="data_sharing_client"
-            class="text-[.875rem] leading-normal text-gray-600 font-normal"
-          >
+          <label for="data_sharing_client" class="text-[.875rem] leading-normal text-gray-600 font-normal">
             Data Sharing to Client
           </label>
           <div class="flex mt-1 gap-x-4">
-            <RadioGroup
-              id="data_sharing_client"
-              v-model="form.client_data_sharing"
-              :options="clientSharingOptions"
-              name="data_sharing_client"
-            />
+            <RadioGroup id="data_sharing_client" v-model="form.client_data_sharing" :options="clientSharingOptions"
+              name="data_sharing_client" />
           </div>
         </div>
       </div>
@@ -103,12 +80,7 @@
               Top 3 Daily
             </span>
           </Radio>
-          <Radio
-            name="huddle_format"
-            value="1-3-5-model"
-            v-model="form.task_priority_format"
-            checked
-          >
+          <Radio name="huddle_format" value="1-3-5-model" v-model="form.task_priority_format" checked>
             <span class="flex items-center gap-x-2">
               <Task135Icon class="muted" />
               1-3-5 Model
@@ -121,6 +93,7 @@
 </template>
 
 <script setup lang="ts">
+//components
 import Radio from '@/components/atomic-design/atoms/Radio.vue'
 import RadioGroup from '@/components/atomic-design/molecules/RadioGroup.vue'
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
@@ -131,15 +104,36 @@ import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 import ClientSearchSelect from '@/components/atomic-design/molecules/ClientSearchSelect.vue'
 import DepartmentSearchSelect from '@/components/atomic-design/molecules/DepartmentSearchSelect.vue'
 
-defineProps({
+//vue
+import { watchEffect, ref } from 'vue'
+
+const props = defineProps({
   form: {
     type: Object,
     required: true
   }
 })
 
+const departmentSelect = ref<typeof DepartmentSearchSelect | null>(null)
+const clientSelect = ref<typeof ClientSearchSelect | null>(null)
+const coachSelect = ref<typeof UserSearchSelect | null>(null)
+
 const clientSharingOptions = [
   { text: 'Only Client Facing Team Member', value: 'only-client-facing-team-member' },
   { text: 'Share all info', value: 'all-info' }
 ]
+
+watchEffect(() => {
+  if (props.form.department) {
+    departmentSelect.value?.select(props.form.department)
+  }
+
+  if (props.form.client) {
+    clientSelect.value?.select(props.form.client)
+  }
+
+  if (props.form.coach) {
+    coachSelect.value?.select(props.form.coach)
+  }
+})
 </script>
