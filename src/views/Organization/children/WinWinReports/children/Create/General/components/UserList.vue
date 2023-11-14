@@ -34,7 +34,6 @@
 <script setup lang="ts">
 // components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
-import Tooltip from '@/components/atomic-design/atoms/Tooltip.vue'
 
 //vue
 import { ref, type PropType } from 'vue'

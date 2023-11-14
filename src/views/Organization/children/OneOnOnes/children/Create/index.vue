@@ -49,19 +49,18 @@ menuItems.value = [
     name: 'Macro',
     link: 'one_on_ones.create.macro',
     fields: [
-      'enable_agenda',
-      'enable_checkin',
-      'enable_scoreboards',
-      'enable_top_priorities',
-      'enable_clear_a_path',
-      'enable_notes',
-      'enable_coaching',
-      'enable_room_history',
-      'enable_frameworks',
-      'enable_kpi',
-      'enable_power_moves',
-      'enable_message_broadcast',
-      'enable_calendar'
+      'macros.agenda',
+      'macros.checkin',
+      'macros.scoreboards',
+      'macros.top_priorities',
+      'macros.clear_a_path',
+      'macros.notes',
+      'macros.coaching',
+      'macros.room_history',
+      'macros.frameworks',
+      'macros.kpi',
+      'macros.power_moves',
+      'macros.calendar'
     ]
   }
 ]
@@ -106,19 +105,15 @@ const form: any = ref(
     ],
 
     macros: {
-      agenda: true,
       checkin: true,
+      agenda: true,
       scoreboards: true,
-      top_priorities: true,
       clear_a_path: true,
+      frameworks: true,
+      top_priorities: true,
       coaching: true,
       room_history: true,
-      frameworks: true,
-      kpi: false,
-      power_moves: false,
-      message_broadcast: true,
-      calendar: false,
-      notes: true
+      notes: true,
     }
   })
 )
