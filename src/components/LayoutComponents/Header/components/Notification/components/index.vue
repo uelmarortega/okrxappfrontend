@@ -12,8 +12,8 @@
                     class="max-h-[94%]"
                 >
                 <div v-for="(item, index) in notificationStore().entries" :key="'notification_id' ? item['notification_id'] : index">
-                    <div class="border-b hover:bg-[#f8f8f8]">
-                        {{ item }}
+                    <div class="border-b hover:bg-[#f8f8f8] p-3">
+                        {{ item.type }}
                     </div>
                 </div>
 
