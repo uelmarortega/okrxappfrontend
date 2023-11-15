@@ -20,10 +20,7 @@
       <div v-else-if="reportOutReporter?.reporter_type == ReportOutReporterType.Huddle">
         {{ huddle?.name }}
       </div>
-      <div
-        class="flex items-center"
-        v-else-if="reportOutReporter?.reporter_type == ReportOutReporterType.User"
-      >
+      <div class="flex items-center" v-else-if="reportOutReporter?.reporter_type == ReportOutReporterType.User">
         <div class="mr-2">
           <UserAvatar v-if="user" :user="user" />
         </div>
@@ -36,18 +33,36 @@
     </div>
 
     <div class="border-l flex">
-      <RouterLink v-slot="{ isActive }" class="p-3 relative" :to="{ name: 'report_outs.wins' }">
-        <span :class="{ 'text-primary': isActive }"> Wins </span>
-        <div v-if="isActive" class="w-full h-[2px] bg-primary absolute left-0 bottom-0"></div>
-      </RouterLink>
-      <RouterLink v-slot="{ isActive }" class="p-3 relative" :to="{ name: 'report_outs.okrxs' }">
-        <span :class="{ 'text-primary': isActive }"> Scoreboards </span>
-        <div v-if="isActive" class="w-full h-[2px] bg-primary absolute left-0 bottom-0"></div>
-      </RouterLink>
-      <RouterLink v-slot="{ isActive }" class="p-3 relative" :to="{ name: 'report_outs.kpis' }">
-        <span :class="{ 'text-primary': isActive }"> KPIs </span>
-        <div v-if="isActive" class="w-full h-[2px] bg-primary absolute left-0 bottom-0"></div>
-      </RouterLink>
+      <router-link :to="{ name: 'report_outs.wins' }" custom v-slot="{ route, isActive, href, navigate }">
+        <a class="block relative p-3" :href="href" @click="(evt) => {
+            navigate(evt)
+            macroControl.updateCurrentPage(route.name)
+          }
+          " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary' : '')">
+          <span> Wins </span>
+          <div v-if="isActive" class="w-full h-[2px] bg-primary absolute left-0 bottom-0"></div>
+        </a>
+      </router-link>
+      <router-link :to="{ name: 'report_outs.okrxs' }" custom v-slot="{ route, isActive, href, navigate }">
+        <a class="block relative p-3" :href="href" @click="(evt) => {
+            navigate(evt)
+            macroControl.updateCurrentPage(route.name)
+          }
+          " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary' : '')">
+          <span> Scoreboards </span>
+          <div v-if="isActive" class="w-full h-[2px] bg-primary absolute left-0 bottom-0"></div>
+        </a>
+      </router-link>
+      <router-link :to="{ name: 'report_outs.kpis' }" custom v-slot="{ route, isActive, href, navigate }">
+        <a class="block relative p-3" :href="href" @click="(evt) => {
+            navigate(evt)
+            macroControl.updateCurrentPage(route.name)
+          }
+          " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary' : '')">
+          <span> KPIs </span>
+          <div v-if="isActive" class="w-full h-[2px] bg-primary absolute left-0 bottom-0"></div>
+        </a>
+      </router-link>
     </div>
   </div>
 </template>
@@ -69,18 +84,23 @@ import ReportOutReporterType from '@/enum/modules/report_out/ReportOutReporterTy
 
 // common components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
+import { sessionStore } from '@/stores/session/session'
+import useMacroControl from '@/composables/utils/Session/useMacroControl'
 
-const props = defineProps({
+defineProps({
   reportOut: {
     type: Object as PropType<ReportOut>,
     required: true
   }
 })
 
+// state
+const macroControl = useMacroControl()
+
 // computed
 const reportOutReporter = computed(() =>
   reportOutReporterStore().entries.find(
-    (i) => i.report_out_reporter_id == props.reportOut.current_reporter_id
+    (i) => sessionStore().meta?.report_out_reporter_id == i.report_out_reporter_id
   )
 )
 const user = computed(() =>

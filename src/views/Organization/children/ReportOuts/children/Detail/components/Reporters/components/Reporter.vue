@@ -66,7 +66,7 @@ import ReportOutReporterType from '@/enum/modules/report_out/ReportOutReporterTy
 // common components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 import type { ReportOut } from '@/types/ReportOut/ReportOut'
-import { reportOutStore } from '@/stores/report_out/report_out'
+import { sessionStore } from '@/stores/session/session'
 
 const props = defineProps({
   reportOutReporter: {
@@ -95,7 +95,7 @@ const children = computed(() =>
   )
 )
 const isActive = computed(
-  () => props.reportOut.current_reporter_id == props.reportOutReporter.report_out_reporter_id
+  () => sessionStore().meta?.report_out_reporter_id == props.reportOutReporter.report_out_reporter_id
 )
 
 // methods
@@ -109,10 +109,6 @@ function expand() {
   reportOutReporterStore().patch(props.reportOutReporter.report_out_reporter_id, form, null, true)
 }
 function select() {
-  const form = new Form({
-    current_reporter_id: props.reportOutReporter.report_out_reporter_id
-  })
-
-  reportOutStore().patch(props.reportOut.report_out_id, form, null, true)
+  sessionStore().setMeta({ report_out_reporter_id: props.reportOutReporter.report_out_reporter_id })
 }
 </script>

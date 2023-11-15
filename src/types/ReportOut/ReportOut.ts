@@ -8,7 +8,7 @@ type ReportOut = {
   current_reporter_id?: number
 
   name: string
-  coverage: string
+  coverage: any
   current_section: string
 
   created_at: string

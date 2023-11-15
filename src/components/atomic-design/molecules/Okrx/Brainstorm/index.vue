@@ -12,24 +12,13 @@
     </div>
   </div>
   <div v-else>
-    <Draggable
-      class="relative min-h-[50px]"
-      :list="okrxs"
-      @sorted="handleSorted"
-      :group="'okrx'"
-      handleButtonTop="5px"
-      identifier-field="okrx_id"
-    >
+    <Draggable class="relative min-h-[50px]" :list="okrxs" @sorted="handleSorted" :group="'okrx'" handleButtonTop="5px"
+      identifier-field="okrx_id">
       <template v-slot:body="{ item }">
-        <Okrx :okrx="item" />
+        <Okrx :okrx="item" :stateFilter="stateFilter" :isIncludeRetired="isIncludeRetired" :readOnly="readOnly" />
       </template>
     </Draggable>
-    <Create
-      ref="create"
-      :okrxableId="okrxableId"
-      :okrxableType="okrxableType"
-      :order="okrxs.length + 1"
-    />
+    <Create v-if="!readOnly" ref="create" :okrxableId="okrxableId" :okrxableType="okrxableType" :order="okrxs.length + 1" />
   </div>
 </template>
 <script setup lang="ts">
@@ -55,6 +44,20 @@ const props = defineProps({
   okrxableType: {
     type: String,
     required: true
+  },
+  query: {
+    type: Object,
+    default: () => ({})
+  },
+  stateFilter: {
+    type: Function,
+  },
+  isIncludeRetired: {
+    type: Boolean,
+    default: false
+  },
+  readOnly: {
+    type: Boolean
   }
 })
 
@@ -67,12 +70,19 @@ const create = ref<typeof Create>()
 const okrxs: any = computed(() =>
   okrxStore()
     .entries.filter((entry: any) => {
-      return (
-        entry.okrxable_id === props.okrxableId &&
+      let match = entry.okrxable_id === props.okrxableId &&
         entry.okrxable_type === props.okrxableType &&
-        entry.type === 'okr' &&
-        entry.status !== Status.Retired
-      ) // exclude retired scoreboards
+        entry.type === 'okr'
+      
+      if (!props.isIncludeRetired) {
+        match = match && entry.status !== Status.Retired
+      }
+
+      if (props.stateFilter) {
+        match = match && props.stateFilter(entry)
+      }
+
+      return match
     })
     .sort((a: any, b: any) => a.order - b.order)
 )
@@ -86,7 +96,8 @@ function fetch() {
         okrxable_id: props.okrxableId,
         okrxable_type: props.okrxableType,
         not_paginated: true,
-        eager_loads: ['okrxWaypoints', 'okrxEntries']
+        eager_loads: ['okrxWaypoints', 'okrxEntries'],
+        ...props.query,
       },
       abort_controller: abortController.value,
       use_fetch_history: true

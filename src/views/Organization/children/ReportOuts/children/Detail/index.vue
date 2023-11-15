@@ -24,9 +24,9 @@
       <div class="relative w-[350px] border-r bg-white">
         <Reporters :reportOut="reportOut" />
       </div>
-      <div class="grow flex flex-col">
+      <div class="flex-1 flex flex-col">
         <Navigation :reportOut="reportOut" />
-        <div class="grow">
+        <div class="grow relative">
           <RouterView :reportOut="reportOut" />
         </div>
       </div>
@@ -108,7 +108,7 @@ function fetch() {
 }
 
 onMounted(async () => {
-  reportOutStore().listen(route.params.report_out_id.toString())
+  reportOutStore().listen(parseInt(route.params.report_out_id.toString()))
   fetch()
 })
 </script>
