@@ -1,4 +1,5 @@
 import useCrud from '@/composables/pinia/useCrud'
+import type { CustomEmoji } from '@/types/Emoji/CustomEmoji'
 import { defineStore } from 'pinia'
 
 export const customEmojiStore = defineStore('custom_emoji', () => {
@@ -20,6 +21,7 @@ export const customEmojiStore = defineStore('custom_emoji', () => {
 
   return {
     ...crud,
+    entries: crud.entries.value as CustomEmoji[],
     get
   }
 })

@@ -57,7 +57,7 @@ const props = defineProps({
 const okrx = computed(() => props.okrxDisplay.okrx)
 const children = computed(() => props.okrxDisplay.children || [])
 
-// functions
+// methods
 function handleSorted(data: OkrxDisplay[]) {
   okrxDisplayStore().sort({
     sort_data: data.map((i, index: number) => ({ okrx_id: i.okrx_id, order: index + 1 }))

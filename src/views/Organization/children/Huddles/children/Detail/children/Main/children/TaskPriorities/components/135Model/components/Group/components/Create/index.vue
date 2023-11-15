@@ -158,7 +158,7 @@ const taskQuery = computed(() => ({
   assigned_user_id: props.huddleUser.user_id
 }))
 
-// functions
+// methods
 function selectTask(task: any) {
   form.value.task_id = task.task_id
   form.value.title = task.title

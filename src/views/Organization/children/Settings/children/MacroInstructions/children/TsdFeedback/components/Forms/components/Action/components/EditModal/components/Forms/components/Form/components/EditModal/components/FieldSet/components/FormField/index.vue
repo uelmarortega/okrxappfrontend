@@ -54,7 +54,7 @@ const props = defineProps({
 // computed
 const isSelected = computed(() => props.field.form_field_id == formFieldStore().currentFormFieldId)
 
-// functions
+// methods
 function edit() {
   formFieldStore().setCurrentFormFieldId(props.field.form_field_id)
 }

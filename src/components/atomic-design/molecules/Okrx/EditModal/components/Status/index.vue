@@ -43,7 +43,7 @@ defineProps({
 // state
 const cardDisplay = ref<typeof CardDisplay>()
 
-// functions
+// methods
 function focusUpdate() {
   cardDisplay.value?.editCurrentValue()
 }

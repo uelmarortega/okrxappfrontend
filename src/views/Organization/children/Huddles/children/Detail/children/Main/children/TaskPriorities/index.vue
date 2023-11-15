@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div v-if="currentHuddleUser" class="p-3">
+    <div v-if="currentHuddleUser" class="p-4">
       <div class="mb-3 flex">
         <div>Task Priorities</div>
         <div class="mx-auto">
@@ -8,7 +8,7 @@
         </div>
       </div>
 
-      <div v-if="taskPriorityFormat === '1-3-5-model'" class="bg-gray-100 rounded flex">
+      <div v-if="taskPriorityFormat === '1-3-5-model'" class="bg-gray-100 rounded flex mb-10">
         <div class="w-full">
           <V135Model :huddleUser="currentHuddleUser" :date="previousDate" isPrevious />
         </div>

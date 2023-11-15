@@ -76,7 +76,7 @@ const formResponses = computed(() =>
   )
 )
 
-// functions
+// methods
 async function submit() {
   await formStore().submitResponse(props.form.form_id, vform.value)
   emits('submitted')

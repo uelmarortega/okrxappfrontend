@@ -54,7 +54,7 @@ const xFactors = computed(() => {
     .sort((a: any, b: any) => a.order - b.order)
 })
 
-// functions
+// methods
 function focusOnKeyResult() {
   isKeyResultVisible.value = true
 

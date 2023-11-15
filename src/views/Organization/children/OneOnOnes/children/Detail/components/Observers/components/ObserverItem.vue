@@ -42,7 +42,7 @@ const user = computed(() =>
   userStore().entries.find((i) => i.user_id == props.oneOnOneUser.user_id)
 )
 
-// functions
+// methods
 function remove() {
   Swal.fire({
     title: 'Are you sure?',

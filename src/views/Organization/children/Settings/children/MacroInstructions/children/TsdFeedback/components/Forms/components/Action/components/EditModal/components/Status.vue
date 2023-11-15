@@ -29,7 +29,7 @@ const props = defineProps({
 // states
 const isPublished = ref(false)
 
-// functions
+// methods
 function handleChange() {
   const form = new Form({
     status: isPublished.value ? TsdFeedbackStatus.Published : TsdFeedbackStatus.Draft

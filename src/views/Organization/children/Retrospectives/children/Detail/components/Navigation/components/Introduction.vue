@@ -1,10 +1,8 @@
 <template>
   <div @click="navigate" class="cursor-pointer flex items-center font-semibold text-gray-600">
     <div class="px-6 flex grow items-center">
-      <div
-        :class="isActive ? 'border-primary text-primary' : isDone ? 'bg-primary text-white' : ''"
-        class="border rounded-full h-[30px] w-[30px] relative mr-3"
-      >
+      <div :class="isActive ? 'border-primary text-primary' : isDone ? 'bg-primary text-white' : ''"
+        class="border rounded-full h-[30px] w-[30px] relative mr-3">
         <div class="absolute-center">
           <span v-if="!isDone">1</span>
           <span v-else>
@@ -14,7 +12,7 @@
       </div>
       <div :class="isActive || isDone ? 'text-primary' : ''">Introduction</div>
       <div class="ml-auto">
-        <span> 0 of 5 </span>
+        <span> {{ formResponses.length }} of {{ retrospectiveUsers.length }} </span>
         <span class="text-gray-500"> answers </span>
       </div>
     </div>
@@ -25,10 +23,15 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { useRouter } from 'vue-router'
 import { computed, type PropType } from 'vue'
 
+// types
 import type { Retrospective } from '@/types/Retrospective/Retrospective'
+import type { Session } from '@/types/Session/Session'
+import { sessionStore } from '@/stores/session/session'
+import { formFieldStore } from '@/stores/form/form_field';
+import { formResponseStore } from '@/stores/form/form_response';
+import { retrospectiveUserStore } from '@/stores/retrospective/retrospective_user';
 
 const props = defineProps({
   index: {
@@ -42,20 +45,27 @@ const props = defineProps({
   retrospective: {
     type: Object as PropType<Retrospective>,
     required: true
+  },
+  session: {
+    type: Object as PropType<Session>,
+    required: true
   }
 })
-
-// state
-const router = useRouter()
 
 // computed
 const isActive = computed(() => props.index == props.currentStepIndex)
 const isDone = computed(() => props.index < props.currentStepIndex)
+const retrospectiveUsers = computed(() => retrospectiveUserStore().entries.filter(i => i.retrospective_id === props.retrospective.retrospective_id))
+const formField = computed(() => formFieldStore().entries.find(entry => entry.form_id === props.retrospective.question_form_id))
+const formResponses = computed(() => formResponseStore().entries.filter(entry =>
+  entry.form_field_id === formField.value?.form_field_id
+  && retrospectiveUsers.value.find(i => i.user_id === entry.user_id) != null
+))
 
-// functions
+// methods
 function navigate() {
-  router.push({
-    name: 'retrospective.introduction'
+  sessionStore().setMeta({
+    current_page: 'retrospective.introduction'
   })
 }
 </script>

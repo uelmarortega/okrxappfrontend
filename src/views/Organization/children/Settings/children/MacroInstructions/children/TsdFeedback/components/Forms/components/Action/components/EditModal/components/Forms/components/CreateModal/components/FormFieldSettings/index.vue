@@ -88,7 +88,7 @@ const currentFormField = computed<FormField>(() =>
   )
 )
 
-// functions
+// methods
 function handleUpdated(data: FormField) {
   props.form.fields = props.form.fields.map((field: any) => {
     if (field.form_field_id === data.form_field_id) {
