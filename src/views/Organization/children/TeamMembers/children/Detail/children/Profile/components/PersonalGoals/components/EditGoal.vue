@@ -4,7 +4,7 @@
       v-model="form.goal"
       type="text"
       class="h-[30px] custom-style text-[14px]"
-      v-on:keyup.enter="submit"
+      @enter="submit"
     />
     <button
       type="button"
