@@ -2,6 +2,7 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import axios from 'axios'
+import { parseISO } from 'date-fns'
 
 // composables
 import useMerge from '@/composables/utils/useMerge'
@@ -17,20 +18,18 @@ export const notificationStore = defineStore('notification', () => {
   }
 
   const fetch = (): Promise<unknown> | undefined => {
-    if (!meta.value || (meta.value.last_page > meta.value.current_page && meta.value.total != 0)) {
+    if (Object.keys(meta.value).length === 0|| (meta.value.last_page > meta.value.current_page && meta.value.total != 0)) {
       return new Promise((resolve, reject) => {
         const latest_notification = entries.value.sort(
-          (a: any, b: any) => a.notification_id - b.notification_id
+          (a: any, b: any) => parseISO(a.created_at).getTime() - parseISO(b.created_at).getTime()
         )[0]
         const params: any = {}
-
         if (latest_notification) {
-          params.earlier_than = latest_notification.notification_id
+          params.earlier_than = latest_notification.created_at
         }
-
         axios
-          .get(import.meta.env.VITE_BACKEND_URL + '/api/notifications', {
-            params
+          .get(import.meta.env.VITE_BACKEND_URL + '/api/notifications/', {
+            params,
           })
           .then((response: any) => {
             merge(response.data.data)
@@ -43,6 +42,8 @@ export const notificationStore = defineStore('notification', () => {
       })
     }
   }
+
+  
 
   const listen = () => {
     if (window.Echo) {
