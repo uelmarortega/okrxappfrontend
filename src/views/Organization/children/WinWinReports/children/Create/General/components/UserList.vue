@@ -27,6 +27,12 @@
               >
                 <Fa :icon="['fal', 'times']" size="xs" class="text-white" />
               </div>
+              <Tooltip ref="tooltip" :triggerElId="`observer_id_${user.user.user_id}`" placement="bottom" size="sm"
+                class="w-fit whitespace-nowrap !px-1">
+                <span class="capitalize">
+                  {{ user.user?.profile?.full_name }}
+                </span>
+              </Tooltip>
             </div>
           </div>
         </div>
@@ -51,6 +57,7 @@ import { ref, type PropType } from 'vue'
 import { type User } from '@/types/User/User'
 
 defineProps({
+  label: String,
   userList: {
     type: Array as PropType<Array<{ user: User }>>,
     required: true

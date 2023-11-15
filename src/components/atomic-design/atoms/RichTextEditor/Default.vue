@@ -2,121 +2,84 @@
   <div class="flex flex-col">
     <div v-if="editor" class="flex items-center border-b py-2 px-5">
       <div v-if="label" class="font-semibold mr-auto">Keep Notes</div>
-      <div v-if="$slots.prependToolbar" class="ml-5">
+      <div v-if="$slots.prependToolbar">
         <slot name="prependToolbar" />
       </div>
-      <button
-        type="button"
-        data-dropdown-toggle="tiptapDropdown"
-        data-dropdown-offset-distance="8"
+      <button type="button" data-dropdown-toggle="tiptapDropdown" data-dropdown-offset-distance="8"
         data-dropdown-offset-skidding="-5"
-        class="flex items-center justify-between text-base px-3 py-1.5 rounded w-[94px] text-gray-700 transition-colors hover:bg-gray-100"
-      >
+        class="flex items-center justify-between text-base px-3 py-1.5 rounded w-[94px] text-gray-700 transition-colors hover:bg-gray-100">
         <p class="my-0 font-medium">{{ selectedHeading }}</p>
         <Fa :icon="['fal', 'chevron-down']" class="ml-2" />
       </button>
       <!-- Dropdown menu -->
       <div id="tiptapDropdown" class="z-10 hidden bg-white rounded-lg shadow-md">
         <div class="flex flex-col">
-          <button
-            :class="{
-              'bg-gray-100 text-primary': editor.isActive('heading', {
-                level: 5
-              })
-            }"
-            class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
-            @click.prevent="editor.chain().focus().toggleHeading({ level: 1 }).run()"
-          >
+          <button :class="{
+            'bg-gray-100 text-primary': editor.isActive('heading', {
+              level: 5
+            })
+          }" class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
+            @click.prevent="editor.chain().focus().toggleHeading({ level: 1 }).run()">
             Normal
           </button>
-          <button
-            :class="{
-              'bg-gray-100 text-primary': editor.isActive('heading', {
-                level: 1
-              })
-            }"
-            class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
-            @click.prevent="editor.chain().focus().toggleHeading({ level: 1 }).run()"
-          >
+          <button :class="{
+            'bg-gray-100 text-primary': editor.isActive('heading', {
+              level: 1
+            })
+          }" class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
+            @click.prevent="editor.chain().focus().toggleHeading({ level: 1 }).run()">
             <Fa :icon="['fal', 'h1']" />
           </button>
-          <button
-            :class="{
-              'bg-gray-100 text-primary': editor.isActive('heading', {
-                level: 2
-              })
-            }"
-            class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
-            @click.prevent="editor.chain().focus().toggleHeading({ level: 2 }).run()"
-          >
+          <button :class="{
+            'bg-gray-100 text-primary': editor.isActive('heading', {
+              level: 2
+            })
+          }" class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
+            @click.prevent="editor.chain().focus().toggleHeading({ level: 2 }).run()">
             <Fa :icon="['fal', 'h2']" />
           </button>
-          <button
-            :class="{
-              'bg-gray-100 text-primary': editor.isActive('heading', {
-                level: 3
-              })
-            }"
-            class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
-            @click.prevent="editor.chain().focus().toggleHeading({ level: 3 }).run()"
-          >
+          <button :class="{
+            'bg-gray-100 text-primary': editor.isActive('heading', {
+              level: 3
+            })
+          }" class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
+            @click.prevent="editor.chain().focus().toggleHeading({ level: 3 }).run()">
             <Fa :icon="['fal', 'h3']" />
           </button>
-          <button
-            :class="{
-              'bg-gray-100 text-primary': editor.isActive('heading', {
-                level: 4
-              })
-            }"
-            class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
-            @click.prevent="editor.chain().focus().toggleHeading({ level: 4 }).run()"
-          >
+          <button :class="{
+            'bg-gray-100 text-primary': editor.isActive('heading', {
+              level: 4
+            })
+          }" class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
+            @click.prevent="editor.chain().focus().toggleHeading({ level: 4 }).run()">
             <Fa :icon="['fal', 'h4']" />
           </button>
         </div>
       </div>
 
       <div class="flex gap-x-5 border-l border-gray-400 pl-5 ml-2">
-        <button
-          :class="{ '!text-primary': editor.isActive('bold') }"
-          class="text-gray-600 hover:text-gray-800"
-          @click.prevent="editor.chain().focus().toggleBold().run()"
-        >
+        <button :class="{ '!text-primary': editor.isActive('bold') }" class="text-gray-600 hover:text-gray-800"
+          @click.prevent="editor.chain().focus().toggleBold().run()">
           <Fa :icon="['fas', 'b']" />
         </button>
-        <button
-          :class="{ '!text-primary': editor.isActive('italic') }"
-          class="text-gray-600 hover:text-gray-800"
-          @click.prevent="editor.chain().focus().toggleItalic().run()"
-        >
+        <button :class="{ '!text-primary': editor.isActive('italic') }" class="text-gray-600 hover:text-gray-800"
+          @click.prevent="editor.chain().focus().toggleItalic().run()">
           <Fa :icon="['fas', 'italic']" />
         </button>
-        <button
-          :class="{ '!text-primary': editor.isActive('underline') }"
-          class="text-gray-600 hover:text-gray-800"
-          @click.prevent="editor.chain().focus().toggleUnderline().run()"
-        >
+        <button :class="{ '!text-primary': editor.isActive('underline') }" class="text-gray-600 hover:text-gray-800"
+          @click.prevent="editor.chain().focus().toggleUnderline().run()">
           <Fa :icon="['fas', 'underline']" />
         </button>
-        <button
-          :class="{ '!text-primary': editor.isActive('strike') }"
-          class="text-gray-600 hover:text-gray-800"
-          @click.prevent="editor.chain().focus().toggleStrike().run()"
-        >
+        <button :class="{ '!text-primary': editor.isActive('strike') }" class="text-gray-600 hover:text-gray-800"
+          @click.prevent="editor.chain().focus().toggleStrike().run()">
           <Fa :icon="['fas', 'strikethrough']" />
         </button>
-        <button
-          :class="{ '!text-primary': editor.isActive('code') }"
-          class="text-gray-600 hover:text-gray-800"
-          @click.prevent="editor.chain().focus().toggleCode().run()"
-        >
+        <button :class="{ '!text-primary': editor.isActive('code') }" class="text-gray-600 hover:text-gray-800"
+          @click.prevent="editor.chain().focus().toggleCode().run()">
           <Fa :icon="['fas', 'code']" />
         </button>
-        <button
-          :class="{ '!text-primary': editor.isActive('link') }"
-          class="text-gray-600 hover:text-gray-800"
-          @click.prevent="toggleLink"
-        >
+        <button :class="{ '!text-primary': editor.isActive('link') }" class="text-gray-600 hover:text-gray-800"
+          @click.prevent="toggleLink">
           <Fa :icon="['fal', 'link']" />
         </button>
       </div>
@@ -124,12 +87,11 @@
         <slot name="appendToolbar" />
       </div>
     </div>
-    <EditorContent
-      ref="editorContent"
-      :editor="editor"
-      class="text-[14px] grow"
-      style="word-break: break-word"
-    />
+    <div class="grow relative">
+      <PerfectScrollbar id="calendar-scrollbar" class="w-full h-full" :class="{ '!absolute' : autoScroll }">
+        <EditorContent ref="editorContent" :editor="editor" class="text-[14px] h-full" style="word-break: break-word" />
+      </PerfectScrollbar>
+    </div>
   </div>
 </template>
 <script setup lang="ts">
@@ -142,7 +104,7 @@ import { TextAlign } from '@tiptap/extension-text-align'
 import { Link } from '@tiptap/extension-link'
 import { initFlowbite } from 'flowbite'
 
-const emits = defineEmits(['update:modelValue', 'focus', 'blur'])
+const emits = defineEmits(['update:modelValue', 'focus', 'blur', 'change'])
 const props = defineProps({
   modelValue: {
     type: String,
@@ -158,6 +120,9 @@ const props = defineProps({
   debounce: {
     type: Number,
     default: 0
+  },
+  autoScroll: {
+    type: Boolean
   }
 })
 
@@ -219,9 +184,11 @@ onMounted(() => {
       if (props.debounce > 0) {
         debounceTimeout = setTimeout(() => {
           emits('update:modelValue', content)
+          emits('change', content)
         }, props.debounce)
       } else {
         emits('update:modelValue', content)
+        emits('change', content)
       }
     },
     onFocus: () => {
@@ -267,7 +234,7 @@ const toggleLink = () => {
     margin: 0;
   }
 
-  li > p {
+  li>p {
     margin: 0;
   }
 

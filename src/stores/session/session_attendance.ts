@@ -6,6 +6,7 @@ import type { SessionAttendance } from '@/types/Session/SessionAttendance'
 import { defineStore } from 'pinia'
 import type { Channel } from 'laravel-echo'
 import { timerStore } from '../timer'
+import { userStore } from '../user'
 
 export const sessionAttendanceStore = defineStore('session_attendance', () => {
   const crud = useCrud({
@@ -17,6 +18,9 @@ export const sessionAttendanceStore = defineStore('session_attendance', () => {
     seedRelatedModels: (entry: any) => {
       if (entry.timers) {
         timerStore().merge(entry.timers)
+      }
+      if (entry.user) {
+        userStore().insert(entry.user)
       }
     }
   })

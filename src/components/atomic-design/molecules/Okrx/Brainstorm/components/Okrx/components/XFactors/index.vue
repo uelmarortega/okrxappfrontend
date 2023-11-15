@@ -1,5 +1,5 @@
 <template>
-  <div class="pl-7 pt-3 pb-3 xfactors">
+  <div class="pl-7 pt-3 pb-3 xfactors" :class="{ 'readonly': readOnly }">
     <Draggable
       class="relative"
       :list="xFactors"
@@ -13,6 +13,7 @@
       </template>
     </Draggable>
     <Create
+      v-if="!readOnly"
       ref="createVue"
       :parent-id="parentId"
       :okrxable-id="okrxableId"
@@ -49,6 +50,9 @@ defineProps({
   xFactors: {
     type: Array<object>,
     required: true
+  },
+  readOnly: {
+    type: Boolean
   }
 })
 
@@ -83,6 +87,12 @@ defineExpose({
     background: rgb(216 219 226 / var(--tw-border-opacity));
     height: calc(100% - 30px);
     width: 1px;
+  }
+
+  &.readonly {
+    &::before {
+      height: calc(100% - 143px);
+    }
   }
 }
 </style>

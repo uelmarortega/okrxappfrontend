@@ -268,9 +268,9 @@ export default function useCrud(options: {
           }
 
           if (typeof id == 'string') {
-            channel.id = id
-          } else {
             channel.name = id
+          } else {
+            channel.id = id
           }
 
           subscription_channels.value.push(channel)

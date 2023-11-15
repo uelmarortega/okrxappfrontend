@@ -54,7 +54,7 @@
 </template>
 <script setup>
 import axios from 'axios'
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch, onUnmounted } from 'vue'
 import Table from '@/components/atomic-design/atoms/Table.vue'
 import Pagination from '@/components/atomic-design/atoms/Pagination.vue'
 // import { Pagination } from 'flowbite-vue'
@@ -139,6 +139,12 @@ function scrollTop() {
 
 onMounted(() => {
   fetch()
+})
+
+onUnmounted(() => {
+  if (abortController.value) {
+    abortController.value.abort()
+  }
 })
 
 watch(

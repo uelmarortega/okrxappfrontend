@@ -29,7 +29,7 @@ export default function useMacroControl() {
     if (currentSessionStatus.value == SessionStatus.InProgress) {
       if (isInControlView.value && currentPage.value.indexOf(route_name) > -1) {
         return 'bg-orange-200 text-primary'
-      } else if (sessionCurrentPage.value.indexOf(route_name) > -1) {
+      } else if ((sessionCurrentPage.value || '').indexOf(route_name) > -1) {
         return 'bg-blue-200 text-primary'
       }
     } else if ((route.name?.toString() || '').indexOf(route_name) > -1) {

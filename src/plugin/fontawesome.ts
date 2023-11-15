@@ -161,10 +161,14 @@ import {
   faBoxArchive as faBoxArchiveDuotone,
   faCommentsQuestion as faCommentsQuestionDuotone,
   faMessages as faMessagesDuotone,
-  faNotes as faNotesDuotone
+  faNotes as faNotesDuotone,
+  faForwardStep as faForwardStepDuotone,
+  faBackwardStep as faBackwardStepDuotone
 } from '@fortawesome/pro-duotone-svg-icons'
 
 library.add(
+  faForwardStepDuotone,
+  faBackwardStepDuotone,
   faBoxArchiveDuotone,
   faArrowLeft,
   faArrowRight,
