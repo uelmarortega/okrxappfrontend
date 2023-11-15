@@ -4,7 +4,7 @@
       <h6 class="mb-2">Completed Reviews</h6>
       <Table
         :items="sample"
-        :identifier-field="id"
+        :identifier-field="'id'"
       >
         <template v-slot:header>
           <tr class="bg-gray-50">
