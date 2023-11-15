@@ -22,7 +22,7 @@ import { computed } from 'vue'
 // relative components
 import UserDropdown from './components/UserDropdown.vue'
 import AppLauncher from './components/AppLauncher/index.vue'
-import Notification from './components/Notification/index'
+import Notification from './components/Notification/index.vue'
 
 // store
 import { authStore } from '@/stores/auth'

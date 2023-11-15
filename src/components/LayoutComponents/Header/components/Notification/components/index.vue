@@ -42,6 +42,7 @@ function fetch(){
 const emits = defineEmits(['closeNotification'])
 
 function onReachEnd() {
+//@ts-ignore
   if(scrollbar.value?.$el.scrollTop + scrollbar.value?.$el.clientHeight <= scrollbar.value?.$el.scrollHeight){
     fetch()
   }
