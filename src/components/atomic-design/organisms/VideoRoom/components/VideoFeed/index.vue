@@ -104,7 +104,7 @@ const isConnected = computed(() => {
   }
 })
 
-// functions
+// methods
 function expandView() {
   if (expandedView.value) {
     expandedView.value.show()

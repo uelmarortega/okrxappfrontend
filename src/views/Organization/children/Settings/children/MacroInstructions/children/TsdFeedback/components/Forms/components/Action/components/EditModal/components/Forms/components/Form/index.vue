@@ -43,7 +43,7 @@ const form = computed(() =>
   formStore().entries.find((i) => i.form_id == props.tsdFeedbackForm.form_id)
 )
 
-// functions
+// methods
 function edit() {
   editModal.value?.show()
 }

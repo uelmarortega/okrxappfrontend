@@ -17,23 +17,23 @@ export const useFileUploader = () => {
 
   const uploadHandler = (file: any, options:options = {}) => {
     return new Promise((resolve, reject) => {
+       //  @ts-ignore
       Vapor.store(file, {
-        progress: progress => {
+        progress: (progress:any) => {
          
           if (options.progress) {
             options.progress(progress);
           }
         },
-         //  @ts-ignore
-        signal:options.abort_controller ? options.abort_controller.signal : undefined,
+           //  @ts-ignore
         signedStorageUrl: import.meta.env.VITE_BACKEND_URL+(options?.signedStorageUrl || '/api/vapor/signed-storage-url'),
         headers: {
           Authorization: `Bearer ${authStore().token}`
         }
-      }).then(response => {
+      }).then((response:any) => {
         resolve(response)
       })
-      .catch(err => {
+      .catch((err:any)=> {
         reject(err)
       })
     })
@@ -43,20 +43,20 @@ export const useFileUploader = () => {
     return new Promise((resolve, reject) => {
        //  @ts-ignore
       Vapor.store(usePictureFormatter().dataURLToBlob(usePictureFormatter().downScaleCanvas(canvas, 0.5).toDataURL('image/jpeg')), {
-        progress: progress => {
+        progress: (progress:any) => {
           if (options.progress) {
             options.progress(progress);
           }
         },
-        signal: options.abort_controller ? options.abort_controller.signal : undefined,
+           //  @ts-ignore
         signedStorageUrl: import.meta.env.VITE_BACKEND_URL+(options?.signedStorageUrl || '/api/vapor/signed-storage-url'),
         headers: {
           Authorization: `Bearer ${authStore().token}`
         }
-      }).then(response => {
+      }).then((response:any) => {
         resolve(response)
       })
-      .catch(err => {
+      .catch((err:any) => {
         reject(err)
       })
   })

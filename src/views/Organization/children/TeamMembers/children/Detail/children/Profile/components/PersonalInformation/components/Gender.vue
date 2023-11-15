@@ -48,7 +48,7 @@ const form = ref<Form>(
   })
 )
 
-// functions
+// methods
 function handleChange() {
   profileStore().patch(props.profile.profile_id, form.value)
 }

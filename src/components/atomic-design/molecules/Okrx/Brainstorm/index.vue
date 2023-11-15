@@ -77,7 +77,7 @@ const okrxs: any = computed(() =>
     .sort((a: any, b: any) => a.order - b.order)
 )
 
-// functions
+// methods
 function fetch() {
   isLoading.value = true
   okrxStore()

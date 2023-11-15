@@ -60,7 +60,7 @@ const okrxEntry = computed(() =>
 const dayAcronym = computed(() => props.dailyTarget.day.substring(0, 1))
 const isToday = computed(() => isSameDay(new Date(), parseISO(props.dailyTarget.date)))
 
-// functions
+// methods
 function submit() {
   if (form.value.value) {
     form.value.value = useStringMath().stringMath(form.value.value)

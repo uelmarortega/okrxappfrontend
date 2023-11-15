@@ -69,7 +69,7 @@ const options = computed(() =>
   )
 )
 
-// functions
+// methods
 function update() {
   emits('updated', {
     ...props.formField,

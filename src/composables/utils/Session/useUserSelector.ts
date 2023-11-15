@@ -25,7 +25,7 @@ export default function useUserSelector(user_id: number) {
   const sessionAttendance = computed(() => sessionAttendanceStore().getSessionAttendance(user_id))
   const inControlView = computed(() => sessionAttendance.value?.meta?.is_in_control_view || false)
 
-  // functions
+  // methods
   function selectUser() {
     sessionStore().setMeta({
       current_user_id: user_id

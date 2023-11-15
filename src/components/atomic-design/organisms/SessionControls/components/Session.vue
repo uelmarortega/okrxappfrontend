@@ -63,7 +63,7 @@ const sessionAttendance = computed(() =>
   )
 )
 
-// functions
+// methods
 async function createCreateVideoRoomUser() {
   if (!authVideoRoomUser.value) {
     const form = new Form({

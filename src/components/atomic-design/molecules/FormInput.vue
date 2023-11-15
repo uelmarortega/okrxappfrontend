@@ -4,7 +4,12 @@
       ref="input"
       v-model="form[field]"
       @keydown="form.errors.clear(field)"
-      :class="form.errors && form.errors.has(field) ? ' !border-danger focus:ring-red-300' : ''"
+      :disabled="disabled"
+      :class="
+        (form.errors && form.errors.has(field) ? ' !border-danger focus:ring-red-300' : '') +
+        ' ' +
+        inputClass
+      "
       :type="type"
       :placeholder="placeholder"
       :autocomplete="autocomplete"
@@ -54,6 +59,13 @@ defineProps({
   size: {
     type: String as PropType<'sm' | 'md' | 'lg'>,
     default: 'md'
+  },
+  inputClass: {
+    type: String,
+    default: ''
+  },
+  disabled: {
+    type: Boolean
   }
 })
 

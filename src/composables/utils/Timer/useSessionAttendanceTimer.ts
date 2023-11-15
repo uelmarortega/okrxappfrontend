@@ -2,7 +2,7 @@
 import type { Channel } from 'laravel-echo'
 
 export default function useSessionAttendanceTimer(crud: any) {
-  // functions
+  // methods
   /**
    * Listen to Broadcast Channel
    */

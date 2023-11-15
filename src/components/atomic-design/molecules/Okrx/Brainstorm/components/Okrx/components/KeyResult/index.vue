@@ -51,7 +51,7 @@ const form: any = ref(
   })
 )
 
-// functions
+// methods
 function submit() {
   okrxStore().patch(props.okrx.okrx_id, form.value)
 }

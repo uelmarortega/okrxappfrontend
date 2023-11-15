@@ -43,7 +43,7 @@ export default function useSession(crud: any) {
     return null
   })
 
-  // functions
+  // methods
   function setSessionable(id: number, type: string, is_not_recurring: boolean = false) {
     sessionableId.value = id
     sessionableType.value = type

@@ -91,7 +91,7 @@ const authVideoRoomUser = computed(() =>
   )
 )
 
-// functions
+// methods
 function cancel() {
   router.push(props.leaveUrl || { name: 'dashboard' })
 }

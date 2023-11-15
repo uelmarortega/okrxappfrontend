@@ -53,10 +53,7 @@ const customEmojis = computed(() =>
   [...customEmojiStore().entries].sort((a, b) => a.order - b.order)
 )
 
-// functions
-function fetch() {
-  customEmojiStore().get()
-}
+// methods
 function sendReaction(custom_emoji: any) {
   videoRoomStore().broadcastData(
     {
@@ -69,7 +66,6 @@ function sendReaction(custom_emoji: any) {
 }
 
 onMounted(() => {
-  fetch()
   showEmojis.value = props.isShownByDefault
 })
 </script>

@@ -98,7 +98,7 @@ const isLoading = ref(true)
 const isSomethingWrong = ref(false)
 const isNotAllowed = ref(false)
 
-// functions
+// methods
 function prepareVideoRoom() {
   Promise.all([
     videoRoomStore().listen(props.videoRoom.video_room_id),

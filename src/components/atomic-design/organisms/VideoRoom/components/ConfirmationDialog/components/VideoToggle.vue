@@ -14,7 +14,7 @@ import { videoRoomStore } from '@/stores/video_room/video_room'
 // state
 const cameraToggle = ref(false)
 
-// functions
+// methods
 function handleCameraEnabledChange() {
   videoRoomStore().mediaDeviceManager?.setCameraEnabled(cameraToggle.value)
 }

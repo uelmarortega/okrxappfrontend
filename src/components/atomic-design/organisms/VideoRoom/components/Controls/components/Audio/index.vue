@@ -48,7 +48,7 @@ const authVideoRoomUser = computed(() =>
   )
 )
 
-// functions
+// methods
 function handleClick() {
   mediaDeviceManager.value?.setMicrophoneEnabled(!mediaDeviceManager.value?.isMicrophoneEnabled)
   form.value.is_microphone_on = mediaDeviceManager.value?.isMicrophoneEnabled

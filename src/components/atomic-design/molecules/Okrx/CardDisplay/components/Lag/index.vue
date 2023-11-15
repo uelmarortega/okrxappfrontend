@@ -193,7 +193,7 @@ const toleranceClasses = computed(() =>
   )
 )
 
-// functions
+// methods
 function editCurrentValue() {
   isEditing.value = true
 

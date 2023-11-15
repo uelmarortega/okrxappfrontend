@@ -89,7 +89,7 @@ const role = computed(() => {
   return null
 })
 
-// functions
+// methods
 function fetch() {
   reportOutStore()
     .find(route.params.report_out_id.toString(), {

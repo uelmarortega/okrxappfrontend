@@ -77,7 +77,7 @@ const currentOkrxEntry = computed(() =>
   props.okrxEntries.find((entry) => entry.date === format(currentDate.value, 'yyyy-MM-dd'))
 )
 
-// functions
+// methods
 function submit() {
   if (setFormCurrentVal()) {
     form.value.okrx_id = props.okrx.okrx_id

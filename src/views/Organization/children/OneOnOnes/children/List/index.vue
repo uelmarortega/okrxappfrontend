@@ -135,7 +135,7 @@ const currentRoute: any = computed(() => {
   return route.name
 })
 
-// functions
+// methods
 function handleWhenLoaded(data: any) {
   if (!data.data.length) {
     noData.value = true
