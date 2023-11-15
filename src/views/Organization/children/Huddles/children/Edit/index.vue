@@ -159,7 +159,6 @@ function fetchHuddle() {
             return {
               ...huddle_user,
               ...huddle_user.user,
-              duration: huddle_user.report_minutes ?? huddle.default_report_minutes_per_member
             }
           })
 
@@ -167,7 +166,7 @@ function fetchHuddle() {
           participants: participants,
         })
 
-        console.log(form.value.participants)
+        console.log('participants', form.value.participants)
       }
 
       if (huddle.coach) {
@@ -197,7 +196,6 @@ function fetchHuddle() {
           reminder_minutes: huddle.schedule.reminder_minutes
         })
       }
-      console.log('fetch', huddle)
     })
     .catch((error: any) => {
       console.error('error', error)

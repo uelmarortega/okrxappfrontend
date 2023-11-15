@@ -8,7 +8,7 @@ type HuddleUser = {
   created_by?: number
 
   role: string
-  task_priority_format: boolean
+  task_priority_format: string
   report_minutes: number
   order: string
 
