@@ -25,7 +25,7 @@
 //npm
 import { computed } from 'vue'
 //related component
-import PersonalMissionStatement from './components/PersonalMissionStatement.vue'
+import PersonalMissionStatement from './components/PersonalMissionStatement/index.vue'
 import LoveLanguage from './components/LoveLanguage/index.vue'
 import BirdProfiles from './components/BirdProfile/index.vue'
 //store
