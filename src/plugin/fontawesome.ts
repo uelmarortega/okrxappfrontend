@@ -97,6 +97,7 @@ import {
   faReply,
   faVolumeXmark,
   faVolumeHigh,
+  faFileArrowUp,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -157,7 +158,8 @@ import {
   faCalendar as faCalendarSolid,
   faCakeCandles as faCakeCandlesSolid,
   faUsers as faUsersSolid,
-  faThumbsUp as faThumbsUpSolid
+  faThumbsUp as faThumbsUpSolid,
+  faQuestionCircle as faQuestionCircleSolid,
 } from '@fortawesome/pro-solid-svg-icons'
 
 import {
@@ -330,6 +332,8 @@ library.add(
   faThumbsUpSolid,
   faVolumeXmark,
   faVolumeHigh,
+  faQuestionCircleSolid,
+  faFileArrowUp
 )
 
 export default {

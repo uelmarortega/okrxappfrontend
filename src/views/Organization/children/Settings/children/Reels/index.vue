@@ -1,7 +1,13 @@
 <template>
   <div>
-    <div class="p-6">
+    <div class="p-6 flex">
       <div class="text-lg font-semibold">Video Reels</div>
+      <div class="ml-auto">
+        <Button @click="create">
+          <Fa :icon="['fal', 'plus']" class="mr-2"/>
+          Add
+        </Button>
+      </div>
     </div>
 
     <Table @loaded="handleLoaded" ref="table" :query="query" :ajaxUrl="'reels'" identifierField="reel_id" tableClass="border-x-0">
@@ -40,11 +46,13 @@
         </td>
       </template>
     </Table>
+    <Create @created="reload" ref="createModal" />
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
 import { ref } from 'vue'
+import { Button } from 'flowbite-vue'
 
 // stores
 import { reelStore } from '@/stores/reel/reel';
@@ -62,6 +70,7 @@ import Status from './components/Status.vue'
 import Action from './components/Action.vue'
 import ThumbnailPreview from './components/ThumbnailPreview.vue';
 import Detail from './components/Detail.vue';
+import Create from './components/Create/index.vue'
 
 // state
 const query = ref({
@@ -69,8 +78,15 @@ const query = ref({
   eager_loads: ['creator.profile', 'files.organization'],
 })
 const table = ref<InstanceType <typeof Table>>()
+const createModal = ref<InstanceType <typeof Create>>()
 
 // methods
+function reload() {
+  table.value?.fetch()
+}
+function create() {
+  createModal.value?.show()
+}
 function handleLoaded(data: any) {
   reelStore().merge(data.data)
 }

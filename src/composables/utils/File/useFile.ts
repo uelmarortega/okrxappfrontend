@@ -1,4 +1,5 @@
-import useFloat from './useFloat'
+import { authStore } from '@/stores/auth'
+import useFloat from '../useFloat'
 
 export default function useFile() {
   function getHumanReadableFileSize(bytes: number) {
@@ -46,6 +47,6 @@ export default function useFile() {
 
   return {
     getHumanReadableFileSize,
-    getHumanReadableDuration
+    getHumanReadableDuration,
   }
 }

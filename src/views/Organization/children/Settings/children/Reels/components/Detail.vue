@@ -16,7 +16,7 @@
 import { computed, type PropType } from 'vue';
 
 // composables
-import useFile from '@/composables/utils/useFile';
+import useFile from '@/composables/utils/File/useFile';
 
 // types
 import type { Reel } from '@/types/Reel/Reel';

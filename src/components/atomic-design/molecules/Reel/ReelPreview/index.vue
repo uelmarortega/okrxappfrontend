@@ -1,7 +1,7 @@
 <template>
   <Modal ref="modal">
-    <div class="h-[710px] w-[400px] bg-white rounded relative">
-      <VideoFeed v-if="file" class="video-feed ml-auto" :muted="muted" :reel="reel" />
+    <div class="h-[710px] w-[400px] rounded relative bg-white">
+      <VideoFeed v-if="file" class="video-feed" :muted="muted" :reel="reel" />
 
       <div class="header p-4 flex">
         <div class="flex grow items-center" v-if="creator">
@@ -38,13 +38,15 @@ import { ref, type PropType, computed } from 'vue'
 // types
 import type { Reel } from '@/types/Reel/Reel'
 
+// stores
+import { userStore } from '@/stores/user';
+
 // common components
 import Modal from '@/components/atomic-design/molecules/Modal.vue'
+import UserAvatar from '../../UserAvatar.vue';
 
 // relative components
 import VideoFeed from './components/VideoFeed/index.vue'
-import { userStore } from '@/stores/user';
-import UserAvatar from '../../UserAvatar.vue';
 
 const props = defineProps({
   reel: {
