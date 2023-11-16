@@ -1,10 +1,8 @@
 <template>
     <div>
         <Fa :id="'notification'" :icon="['fal', 'bell']" class="text-gray-600 cursor-pointer " 
-        :class="{ 'notification-bell-active': onClick }" @click="onClick = true"/> 
-        <Tooltip ref="tooltip" :triggerElId="'notification'" placement="top" size="sm">
-            <span>Notifications</span>
-        </Tooltip>
+        :class="{ 'notification-bell-active': onClick }" @click="onClick = true" v-tippy="'Primary'"/> 
+       
     </div>
    <NotificationLists v-if="onClick" @closeNotification="onClick = false"/>
 </template>
