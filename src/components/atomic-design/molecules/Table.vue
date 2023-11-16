@@ -1,6 +1,6 @@
 <template>
   <div class="relative">
-    <Table ref="table" :items="items" :identifierField="identifierField" class="border bg-white">
+    <Table ref="table" :items="items" :identifierField="identifierField" class="border bg-white" :class="tableClass">
       <template v-slot:header>
         <slot name="header" />
       </template>
@@ -75,7 +75,11 @@ const props = defineProps({
   noResultMessage: {
     type: String,
     default: 'No results found'
-  }
+  },
+  tableClass: {
+    type: String,
+    default: ''
+  },
 })
 
 const result = ref(null)

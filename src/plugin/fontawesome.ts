@@ -94,7 +94,9 @@ import {
   faCopy,
   faHandPointUp,
   faComment,
-  faReply
+  faReply,
+  faVolumeXmark,
+  faVolumeHigh,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -137,6 +139,7 @@ import {
   faCheck as faCheckSolid,
   faWifi as faWifiSolid,
   faVolumeXmark as faVolumeXmarkSolid,
+  faVolumeHigh as faVolumeHighSolid,
   faWifiSlash as faWifiSlashSolid,
   faHeadset as faHeadsetSolid,
   faVideo as faVideoSolid,
@@ -276,6 +279,7 @@ library.add(
   faBan,
   faWifiSolid,
   faVolumeXmarkSolid,
+  faVolumeHighSolid,
   faWifiSlashSolid,
   faHeadsetSolid,
   faVideoSolid,
@@ -323,7 +327,9 @@ library.add(
   faUsersSolid,
   faReply,
   faNotesDuotone,
-  faThumbsUpSolid
+  faThumbsUpSolid,
+  faVolumeXmark,
+  faVolumeHigh,
 )
 
 export default {
