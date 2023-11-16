@@ -42,7 +42,7 @@ import RoomHistoryIcon from '@/components/atomic-design/atoms/icons/macro/RoomHi
 import KeepNotesIcon from '@/components/atomic-design/atoms/icons/macro/KeepNotes.vue'
 
 //vue
-import { markRaw, ref, toRefs } from 'vue'
+import { markRaw, onMounted, ref } from 'vue'
 
 const props = defineProps({
   form: {
@@ -51,71 +51,75 @@ const props = defineProps({
   }
 })
 
-let macrosCheck = toRefs(props.form.macros)
+const macrosCheck = ref<any>(null)
 
 const macros = ref([
   {
     icon: markRaw(TeamMemberCheckInIcon),
     title: 'Team Member Check-in',
     description: "Get to know your team member's mood for the day",
-    checked: macrosCheck.checkin,
+    checked: macrosCheck.value?.checkin,
     disabled: false
   },
   {
     icon: markRaw(AgendaIcon),
     title: 'Agenda',
     description: 'List of important matters you need to discuss',
-    checked: macrosCheck.agenda,
+    checked: macrosCheck.value?.agenda,
     disabled: false
   },
   {
     icon: markRaw(OkrxIcon),
     title: 'Scoreboards',
     description: 'Goals and scoreboards to measure team members progress',
-    checked: macrosCheck.scoreboards,
+    checked: macrosCheck.value?.scoreboards,
     disabled: false
   },
   {
     icon: markRaw(ClearAPathIcon),
     title: 'Clear-a-Path',
     description: 'Tasks that needs to be performed to solve someone else roadblock',
-    checked: macrosCheck.clear_a_path,
+    checked: macrosCheck.value?.clear_a_path,
     disabled: false
   },
   {
     icon: markRaw(FrameworksIcon),
     title: 'Frameworks',
     description: 'Available helpful frameworks visible during your session as training guide',
-    checked: macrosCheck.frameworks,
+    checked: macrosCheck.value?.frameworks,
     disabled: false
   },
   {
     icon: markRaw(TopPrioritytIcon),
     title: 'Top Priority',
     description: 'Big, medium and small things that team members must perform for the day',
-    checked: macrosCheck.top_priorities,
+    checked: macrosCheck.value?.top_priorities,
     disabled: false
   },
   {
     icon: markRaw(CoachingHistoryIcon),
     title: 'Coaching History',
     description: 'Helping your team member to unlock their personal potential',
-    checked: macrosCheck.coaching,
+    checked: macrosCheck.value?.coaching,
     disabled: false
   },
   {
     icon: markRaw(RoomHistoryIcon),
     title: 'Room History',
     description: 'Review and refer to your previous sessions',
-    checked: macrosCheck.room_history,
+    checked: macrosCheck.value?.room_history,
     disabled: true
   },
   {
     icon: markRaw(KeepNotesIcon),
     title: 'Keep Notes',
     description: 'Allow participants to take down notes during the meeting',
-    checked: macrosCheck.notes,
+    checked: macrosCheck.value?.notes,
     disabled: true
   }
 ])
+
+onMounted(() => {
+  macrosCheck.value = props.form.macros
+})
 </script>
