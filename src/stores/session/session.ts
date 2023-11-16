@@ -19,6 +19,9 @@ export const sessionStore = defineStore('session', () => {
       if (session.stopwatch) {
         timerStore().insert(session.stopwatch)
       }
+      if (session.attendances) {
+        sessionAttendanceStore().merge(session.attendances)
+      }
     }
   })
 

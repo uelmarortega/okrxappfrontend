@@ -5,7 +5,7 @@
   <RickTextEditor
     v-else
     :debounce="1000"
-    @update:modelValue="handleUpdated"
+    @change="handleUpdated"
     v-model="form.text"
     label="Keep Notes"
     class="h-full"

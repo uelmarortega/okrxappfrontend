@@ -30,6 +30,7 @@ type Schedule = {
   frequency: Frequency
   frequency_days: Array<FrequencyDays>
   frequency_number: number
+  timezone: string,
 
   reminder_minutes: number
 

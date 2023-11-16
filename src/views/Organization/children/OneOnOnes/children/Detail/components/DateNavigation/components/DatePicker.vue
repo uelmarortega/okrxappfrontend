@@ -9,7 +9,7 @@
 
       <template #content>
         <div class="flex">
-          <VDatePicker v-model="module" class="mx-auto" borderless mode="date" />
+          <VDatePicker v-model="currentDate" class="mx-auto" borderless mode="date" />
         </div>
       </template>
     </Dropdown>
@@ -26,18 +26,20 @@
 <script setup lang="ts">
 // npm dependencies
 import { onMounted, type PropType, computed, ref } from 'vue'
+import { isSameDay, startOfDay } from 'date-fns'
 
 // composables
 import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 
 // stores
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
+import { timerStore } from '@/stores/timer'
+
+// types
+import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 
 // common components
 import Dropdown from '@/components/atomic-design/atoms/Dropdown.vue'
-import { isSameDay, startOfDay } from 'date-fns'
-import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
-import { timerStore } from '@/stores/timer'
 
 defineProps({
   oneOnOne: {
@@ -47,7 +49,7 @@ defineProps({
 })
 
 // states
-const module = ref<Date>()
+const currentDate = ref<Date>()
 
 // computed
 const isToday = computed(() => isSameDay(timerStore().date, oneOnOneStore().currentDate))
@@ -59,6 +61,6 @@ function setToToday() {
 
 onMounted(() => {
   oneOnOneStore().setCurrentDate(new Date())
-  module.value = oneOnOneStore().currentDate
+  currentDate.value = oneOnOneStore().currentDate
 })
 </script>

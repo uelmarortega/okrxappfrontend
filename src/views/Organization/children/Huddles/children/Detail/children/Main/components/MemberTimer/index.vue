@@ -1,5 +1,5 @@
 <template>
-  <div class="flex items-center">
+  <div v-if="timer" class="flex items-center">
     <div class="text-gray-400 mr-3 font-semibold">Member Timer</div>
     <div class="text-lg">
       <div v-if="timer" :class="textColor">
