@@ -1,4 +1,3 @@
-import { authStore } from '@/stores/auth'
 import useFloat from '../useFloat'
 
 export default function useFile() {
