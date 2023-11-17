@@ -19,7 +19,8 @@
       </div>
       <div class="pl-4 relative top-2 right-3">
         <label class="relative inline-flex items-center mb-5 cursor-pointer">
-          <input type="checkbox" class="sr-only peer" v-model="macro.checked" :disabled="macro.disabled" />
+          <input type="checkbox" class="sr-only peer" :value="macro.checked" v-model="macro.checked"
+            @change="handleChange($event, macro.alias)" :disabled="macro.disabled" />
           <div
             class="w-7 h-4 bg-gray-300 after:translate-x-[2px] peer-focus:outline-none peer-disabled:bg-blue-200 peer-disabled:border-blue-500 peer-focus:ring-3 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[1px] after:-left-[1px] peer-checked:after:bg-white after:bg-white after:border after:rounded-full after:h-[14px] after:w-[14px] after:transition-all peer-checked:bg-blue-600">
           </div>
@@ -42,7 +43,7 @@ import RoomHistoryIcon from '@/components/atomic-design/atoms/icons/macro/RoomHi
 import KeepNotesIcon from '@/components/atomic-design/atoms/icons/macro/KeepNotes.vue'
 
 //vue
-import { markRaw, ref, toRefs } from 'vue'
+import { markRaw, ref } from 'vue'
 
 const props = defineProps({
   form: {
@@ -51,71 +52,82 @@ const props = defineProps({
   }
 })
 
-let macrosCheck = toRefs(props.form.macros)
-
 const macros = ref([
   {
     icon: markRaw(TeamMemberCheckInIcon),
     title: 'Team Member Check-in',
+    alias: 'checkin',
     description: "Get to know your team member's mood for the day",
-    checked: macrosCheck.checkin,
+    checked: props.form.macros.checkin,
     disabled: false
   },
   {
     icon: markRaw(AgendaIcon),
     title: 'Agenda',
+    alias: 'agenda',
     description: 'List of important matters you need to discuss',
-    checked: macrosCheck.agenda,
+    checked: props.form.macros.agenda,
     disabled: false
   },
   {
     icon: markRaw(OkrxIcon),
     title: 'Scoreboards',
+    alias: 'scoreboards',
     description: 'Goals and scoreboards to measure team members progress',
-    checked: macrosCheck.scoreboards,
+    checked: props.form.macros.scoreboards,
     disabled: false
   },
   {
     icon: markRaw(ClearAPathIcon),
     title: 'Clear-a-Path',
+    alias: 'clear_a_path',
     description: 'Tasks that needs to be performed to solve someone else roadblock',
-    checked: macrosCheck.clear_a_path,
+    checked: props.form.macros.clear_a_path,
     disabled: false
   },
   {
     icon: markRaw(FrameworksIcon),
     title: 'Frameworks',
+    alias: 'frameworks',
     description: 'Available helpful frameworks visible during your session as training guide',
-    checked: macrosCheck.frameworks,
+    checked: props.form.macros.frameworks,
     disabled: false
   },
   {
     icon: markRaw(TopPrioritytIcon),
     title: 'Top Priority',
+    alias: 'top_priorities',
     description: 'Big, medium and small things that team members must perform for the day',
-    checked: macrosCheck.top_priorities,
+    checked: props.form.macros.top_priorities,
     disabled: false
   },
   {
     icon: markRaw(CoachingHistoryIcon),
     title: 'Coaching History',
+    alias: 'coaching',
     description: 'Helping your team member to unlock their personal potential',
-    checked: macrosCheck.coaching,
+    checked: props.form.macros.coaching,
     disabled: false
   },
   {
     icon: markRaw(RoomHistoryIcon),
     title: 'Room History',
+    alias: 'room_history',
     description: 'Review and refer to your previous sessions',
-    checked: macrosCheck.room_history,
+    checked: props.form.macros.room_history,
     disabled: true
   },
   {
     icon: markRaw(KeepNotesIcon),
     title: 'Keep Notes',
+    alias: 'notes',
     description: 'Allow participants to take down notes during the meeting',
-    checked: macrosCheck.notes,
+    checked: props.form.macros.notes,
     disabled: true
   }
 ])
+
+function handleChange(event: Event, alias: string) {
+  props.form.macros[alias] = (event.target as HTMLInputElement).value
+}
 </script>
