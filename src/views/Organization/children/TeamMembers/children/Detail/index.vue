@@ -36,9 +36,9 @@
       </div>
 
       <!-- add conditional load here - check from old hba for structure -->
-      <div class="main-content flex-grow-1 w-full pb-2">
+      <div class="main-content groww-full pb-2">
         <div class="h-full relative flex w-full">
-          <div class="flex-grow-1 relative w-full">
+          <div class="growrelative w-full">
             <PerfectScrollbar class="absolute h-full w-full">
               <router-view :current_member="user" />
             </PerfectScrollbar>

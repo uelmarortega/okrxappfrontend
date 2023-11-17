@@ -16,11 +16,12 @@
       </div>
 
       <div class="grow relative">
-        <PerfectScrollbar id="calendar-scrollbar" class="absolute h-full w-full">
-          <div class="flex items-stretch">
-            <div class="grow relative" ref="calendar-items-container">
+        <PerfectScrollbar id="calendar-scrollbar" class="!absolute h-full w-full">
+          <div class="flex h-full">
+            <div class="grow relative" ref="calendarItemsContainer">
               <Row
                 :row-height="rowHeight"
+                :filter="filter"
                 :week="week"
                 v-for="week in weeks"
                 :key="week.start_date"
@@ -47,50 +48,38 @@ import {
   addDays
 } from 'date-fns'
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue'
 
-// store
-import { dateStore } from '@/stores/schedule/date'
+// stores
+import { scheduleStore } from '@/stores/schedule/schedule'
 
 // relative components
 import Row from './components/Row/index.vue'
 import DateNavigation from '../DateNavigation.vue'
+import { authStore } from '@/stores/auth'
 
 defineProps({
   view: {
     type: String,
     required: true
-  }
+  },
+  filter: {
+    type: Object,
+    required: true
+  },
 })
 
+// state
 const rowHeight = ref(100)
-
-// const currentDay = computed(() => {
-//   return format(dateStore().currentDate, 'iiii')
-// })
-
-// const times = computed(() => {
-//   let start_of_day = startOfDay(dateStore().currentDate)
-//   let end_of_day = endOfDay(dateStore().currentDate)
-//   let meeting_times = []
-//   while (start_of_day.getTime() <= end_of_day.getTime()) {
-//     meeting_times.push({
-//       date: start_of_day,
-//       value: format(start_of_day, 'HH:mm'),
-//       text: format(start_of_day, 'hh:mm aaa')
-//     })
-//     start_of_day = addHours(start_of_day, 1)
-//   }
-
-//   return meeting_times
-// })
+const isLoading = ref(false)
+const calendarItemsContainer = ref<HTMLElement>()
 
 const weekDays = computed(() => {
   var days = []
   var i = 0
 
-  while (addDays(dateStore().startOfWeek, i).getTime() <= dateStore().endOfWeek.getTime()) {
-    var date = addDays(dateStore().startOfWeek, i)
+  while (addDays(scheduleStore().startOfWeek, i).getTime() <= scheduleStore().endOfWeek.getTime()) {
+    var date = addDays(scheduleStore().startOfWeek, i)
     days.push({
       date: date,
       name: format(date, 'iiii'),
@@ -103,7 +92,7 @@ const weekDays = computed(() => {
 })
 
 const weeks = computed<any>(() => {
-  var start_of_week = startOfWeek(dateStore().currentMonth, { weekStartsOn: 0 })
+  var start_of_week = startOfWeek(scheduleStore().currentMonth, { weekStartsOn: 0 })
   var add = true
   var weeks = []
 
@@ -116,12 +105,58 @@ const weeks = computed<any>(() => {
 
     start_of_week = addWeeks(start_of_week, 1)
 
-    if (!isSameMonth(start_of_week, dateStore().currentMonth)) {
+    if (!isSameMonth(start_of_week, scheduleStore().currentMonth)) {
       add = false
     }
   }
 
   return weeks
+})
+
+// methods
+let abortController: AbortController
+function fetch() {
+  if (abortController) {
+    abortController.abort()
+  }
+
+  abortController = new AbortController()
+  isLoading.value = true
+  scheduleStore().get({
+    params: {
+      eager_loads: ['authScheduleUser'],
+      date_range: {
+        from: format(scheduleStore().currentDate, 'yyyy-MM-dd'),
+        to: format(scheduleStore().currentDate, 'yyyy-MM-dd'),
+      },
+      not_paginated: true,
+      user_id: authStore().user?.user_id
+    },
+    use_fetch_history: true,
+    abort_controller: abortController
+  })
+  .then(() => {
+    isLoading.value = false
+  })
+}
+let resizeObserver: ResizeObserver
+onMounted(() => {
+  fetch()
+
+  resizeObserver = new ResizeObserver(() => {
+    rowHeight.value = (calendarItemsContainer.value?.offsetHeight || 0)  / weeks.value.length
+  })
+
+  if (calendarItemsContainer.value) {
+    resizeObserver.observe(calendarItemsContainer.value)
+  }
+})
+onBeforeUnmount(() => {
+  resizeObserver.disconnect()
+})
+
+watch(() => scheduleStore().currentMonth, () => {
+  fetch()
 })
 </script>
 
@@ -155,4 +190,3 @@ const weeks = computed<any>(() => {
   }
 }
 </style>
-@/stores/schedule/dateStore

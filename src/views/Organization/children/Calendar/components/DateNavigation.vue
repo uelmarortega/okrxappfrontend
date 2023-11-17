@@ -1,26 +1,20 @@
 <template>
   <div class="date-navigation flex justify-center items-center py-2 bg-white">
-    <div>
-      <button>
-        <Fa :icon="['fal', 'chevron-left']" />
-      </button>
-    </div>
+    <button @click="prev">
+      <Fa :icon="['fal', 'arrow-left']" />
+    </button>
     <div class="px-3">
-      <a
-        href="javascript:void(0)"
-        class="cursor-pointer text-primary"
-        ref="current-date"
-        id="current-date"
-      >
-        {{ dateFormatSelected }}
-      </a>
-
-      <Tooltip ref="tooltip" triggerElId="current-date" theme="light" class="border">
-        <CalendarPreview />
-      </Tooltip>
+      <Popper trigger="hover">
+        <template #trigger>
+          <a href="javascript:void(0)" class="cursor-pointer text-primary">
+            {{ dateFormatSelected }}
+          </a>
+        </template>
+        <CalendarPreview :view="view" />
+      </Popper>
     </div>
-    <button>
-      <Fa :icon="['fal', 'chevron-right']" />
+    <button @click="next">
+      <Fa :icon="['fal', 'arrow-right']" />
     </button>
   </div>
 </template>
@@ -28,16 +22,16 @@
 <script setup lang="ts">
 //npm dependencies
 import { computed } from 'vue'
-import { format } from 'date-fns'
+import { addDays, addMonths, addWeeks, endOfWeek, format, startOfMonth, startOfWeek, subDays, subMonths, subWeeks } from 'date-fns'
 
-//common components
-import Tooltip from '@/components/atomic-design/atoms/Tooltip.vue'
+// common components
+import Popper from '@/components/atomic-design/atoms/Popper.vue'
 
 //relative components
 import CalendarPreview from './CalendarPreview.vue'
 
 // store
-import { dateStore } from '@/stores/schedule/date'
+import { scheduleStore } from '@/stores/schedule/schedule'
 
 const props = defineProps({
   view: {
@@ -48,16 +42,38 @@ const props = defineProps({
 
 const dateFormatSelected = computed(() => {
   if (props.view == 'day') {
-    return format(dateStore().currentDate, 'dd MMMM yyyy')
+    return format(scheduleStore().currentDate, 'dd MMMM yyyy')
   } else if (props.view == 'week') {
     return (
-      format(dateStore().startOfWeek, 'dd MMMM') +
+      format(startOfWeek(scheduleStore().currentDate), 'dd MMMM') +
       ' - ' +
-      format(dateStore().endOfWeek, 'dd MMMM yyyy')
+      format(endOfWeek(scheduleStore().currentDate), 'dd MMMM yyyy')
     )
   } else if (props.view == 'month') {
-    return format(dateStore().currentMonth, 'MMMM yyyy')
+    return format(startOfMonth(scheduleStore().currentDate), 'MMMM yyyy')
   }
   return ''
 })
+
+// methods
+function prev() {
+  switch (props.view) {
+    case 'day':
+      return scheduleStore().setCurrentDate(subDays(scheduleStore().currentDate, 1))
+    case 'week':
+      return scheduleStore().setCurrentDate(subWeeks(scheduleStore().currentDate, 1))
+    case 'month':
+      return scheduleStore().setCurrentDate(subMonths(scheduleStore().currentDate, 1))
+  }
+}
+function next() {
+  switch (props.view) {
+    case 'day':
+      return scheduleStore().setCurrentDate(addDays(scheduleStore().currentDate, 1))
+    case 'week':
+      return scheduleStore().setCurrentDate(addWeeks(scheduleStore().currentDate, 1))
+    case 'month':
+      return scheduleStore().setCurrentDate(addMonths(scheduleStore().currentDate, 1))
+  }
+}
 </script>

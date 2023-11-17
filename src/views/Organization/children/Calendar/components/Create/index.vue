@@ -42,7 +42,6 @@ import Modal from '@/components/atomic-design/molecules/Modal.vue'
 import Activity from './components/Activity/index.vue'
 
 // store
-import { dateStore } from '@/stores/schedule/date'
 import { scheduleStore } from '@/stores/schedule/schedule'
 
 const modal: any = ref(null)
@@ -50,8 +49,8 @@ const form: any = ref(
   new Form({
     scheduleable_type: 'huddle',
     title: null,
-    start_date: format(dateStore().currentDate, 'yyyy-MM-dd'),
-    end_date: format(dateStore().currentDate, 'yyyy-MM-dd'),
+    start_date: format(scheduleStore().currentDate, 'yyyy-MM-dd'),
+    end_date: format(scheduleStore().currentDate, 'yyyy-MM-dd'),
     start_time: start_time,
     end_time: end_time,
     is_all_day_event: false,
@@ -105,8 +104,8 @@ function submit() {
 
 function prefillForm() {
   form.scheduleable_type = 'huddle'
-  form.start_date = format(dateStore().currentDate, 'yyyy-MM-dd')
-  form.end_date = format(dateStore().currentDate, 'yyyy-MM-dd')
+  form.start_date = format(scheduleStore().currentDate, 'yyyy-MM-dd')
+  form.end_date = format(scheduleStore().currentDate, 'yyyy-MM-dd')
   form.frequency = 'day'
   form.frequency_on = 'day-of-month'
   form.frequency_number = 1
