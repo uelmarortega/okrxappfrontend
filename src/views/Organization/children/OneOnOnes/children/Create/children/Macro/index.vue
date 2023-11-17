@@ -51,71 +51,71 @@ const props = defineProps({
   }
 })
 
-let macrosCheck = toRefs(props.form.macros)
+// let macrosCheck = toRefs(props.form.macros)
 
-const macros = ref([
-  {
-    icon: markRaw(TeamMemberCheckInIcon),
-    title: 'Team Member Check-in',
-    description: "Get to know your team member's mood for the day",
-    checked: macrosCheck.checkin,
-    disabled: false
-  },
-  {
-    icon: markRaw(AgendaIcon),
-    title: 'Agenda',
-    description: 'List of important matters you need to discuss',
-    checked: macrosCheck.agenda,
-    disabled: false
-  },
-  {
-    icon: markRaw(OkrxIcon),
-    title: 'Scoreboards',
-    description: 'Goals and scoreboards to measure team members progress',
-    checked: macrosCheck.scoreboards,
-    disabled: false
-  },
-  {
-    icon: markRaw(ClearAPathIcon),
-    title: 'Clear-a-Path',
-    description: 'Tasks that needs to be performed to solve someone else roadblock',
-    checked: macrosCheck.clear_a_path,
-    disabled: false
-  },
-  {
-    icon: markRaw(FrameworksIcon),
-    title: 'Frameworks',
-    description: 'Available helpful frameworks visible during your session as training guide',
-    checked: macrosCheck.frameworks,
-    disabled: false
-  },
-  {
-    icon: markRaw(TopPrioritytIcon),
-    title: 'Top Priority',
-    description: 'Big, medium and small things that team members must perform for the day',
-    checked: macrosCheck.top_priorities,
-    disabled: false
-  },
-  {
-    icon: markRaw(CoachingHistoryIcon),
-    title: 'Coaching History',
-    description: 'Helping your team member to unlock their personal potential',
-    checked: macrosCheck.coaching,
-    disabled: false
-  },
-  {
-    icon: markRaw(RoomHistoryIcon),
-    title: 'Room History',
-    description: 'Review and refer to your previous sessions',
-    checked: macrosCheck.room_history,
-    disabled: true
-  },
-  {
-    icon: markRaw(KeepNotesIcon),
-    title: 'Keep Notes',
-    description: 'Allow participants to take down notes during the meeting',
-    checked: macrosCheck.notes,
-    disabled: true
-  }
-])
+// const macros = ref([
+//   {
+//     icon: markRaw(TeamMemberCheckInIcon),
+//     title: 'Team Member Check-in',
+//     description: "Get to know your team member's mood for the day",
+//     checked: macrosCheck.checkin,
+//     disabled: false
+//   },
+//   {
+//     icon: markRaw(AgendaIcon),
+//     title: 'Agenda',
+//     description: 'List of important matters you need to discuss',
+//     checked: macrosCheck.agenda,
+//     disabled: false
+//   },
+//   {
+//     icon: markRaw(OkrxIcon),
+//     title: 'Scoreboards',
+//     description: 'Goals and scoreboards to measure team members progress',
+//     checked: macrosCheck.scoreboards,
+//     disabled: false
+//   },
+//   {
+//     icon: markRaw(ClearAPathIcon),
+//     title: 'Clear-a-Path',
+//     description: 'Tasks that needs to be performed to solve someone else roadblock',
+//     checked: macrosCheck.clear_a_path,
+//     disabled: false
+//   },
+//   {
+//     icon: markRaw(FrameworksIcon),
+//     title: 'Frameworks',
+//     description: 'Available helpful frameworks visible during your session as training guide',
+//     checked: macrosCheck.frameworks,
+//     disabled: false
+//   },
+//   {
+//     icon: markRaw(TopPrioritytIcon),
+//     title: 'Top Priority',
+//     description: 'Big, medium and small things that team members must perform for the day',
+//     checked: macrosCheck.top_priorities,
+//     disabled: false
+//   },
+//   {
+//     icon: markRaw(CoachingHistoryIcon),
+//     title: 'Coaching History',
+//     description: 'Helping your team member to unlock their personal potential',
+//     checked: macrosCheck.coaching,
+//     disabled: false
+//   },
+//   {
+//     icon: markRaw(RoomHistoryIcon),
+//     title: 'Room History',
+//     description: 'Review and refer to your previous sessions',
+//     checked: macrosCheck.room_history,
+//     disabled: true
+//   },
+//   {
+//     icon: markRaw(KeepNotesIcon),
+//     title: 'Keep Notes',
+//     description: 'Allow participants to take down notes during the meeting',
+//     checked: macrosCheck.notes,
+//     disabled: true
+//   }
+// ])
 </script>
