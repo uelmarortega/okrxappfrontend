@@ -55,7 +55,7 @@
 
           <div class="border-t border-b p-3 flex items-center justify-between">
             <div class="flex items-center ml-3">
-              <button type="button" class="outline-none border-none text-red-500">
+              <button type="button" @click="emit('delete')" class="outline-none border-none text-red-500">
                 <Fa :icon="['fal', 'trash-alt']" class="mr-1" />
                 Delete
               </button>
@@ -76,7 +76,6 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { type PropType } from 'vue'
 import { Button, Spinner } from 'flowbite-vue'
 import Swal from 'sweetalert2'
 import { useRouter } from 'vue-router'
@@ -109,7 +108,7 @@ const props = defineProps({
 const router = useRouter()
 
 //emits
-const emit = defineEmits(['submit', 'failed'])
+const emit = defineEmits(['submit', 'failed', 'delete'])
 
 function discard() {
   Swal.fire({

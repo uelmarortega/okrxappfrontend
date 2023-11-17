@@ -1,6 +1,7 @@
 <template>
   <div>
-    <Update :menus="menuItems" :module-name="moduleName" :module-list="moduleList" :form="form" @submit="handleSubmit" />
+    <Update :menus="menuItems" :module-name="moduleName" :module-list="moduleList" :form="form" @submit="handleSubmit"
+      @delete="handleDelete" />
   </div>
 </template>
 
@@ -10,7 +11,8 @@ import Update from '@/components/atomic-design/molecules/Update/index.vue'
 
 // npm dependencies
 import { onBeforeMount, ref } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
+import Swal from 'sweetalert2'
 
 //store
 import { huddleStore } from '@/stores/huddle/huddle'
@@ -68,6 +70,7 @@ const menuItems = ref<{ name: String; link: String; fields: Array<string> }[]>([
   }
 ])
 
+const router = useRouter()
 const route = useRoute()
 const moduleList = ref('huddles.list')
 const moduleName = ref('')
@@ -134,7 +137,7 @@ function fetchHuddle() {
       ]
     })
     .then((huddle: any) => {
-      moduleName.value = `Huddle: ${huddle.team_name}`
+      moduleName.value = `Huddle: ${huddle.name}`
       form.value.name = huddle.name
       form.value.team_name = huddle.team_name
       form.value.team_purpose = huddle.team_purpose
@@ -211,6 +214,29 @@ function handleSubmit() {
       console.log(result)
     })
     .catch(error => console.error('error in updating huddle', error))
+}
+
+function handleDelete() {
+  Swal.fire({
+    title: `You are about to delete ${form.value.name}.`,
+    text: 'Are you sure?',
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: '#3085d6',
+    cancelButtonColor: '#d33',
+    confirmButtonText: 'Confirm',
+    showLoaderOnConfirm: true,
+    allowOutsideClick: () => !Swal.isLoading()
+  }).then((result) => {
+    if (result.isConfirmed) {
+      huddleStore()
+        .delete(Number(route.params.huddle_id))
+        .then(() => {
+          router.push({ name: 'huddles' })
+        })
+      Swal.close()
+    }
+  })
 }
 
 onBeforeMount(() => fetchHuddle())
