@@ -66,7 +66,7 @@ const form = ref<Form>(
   })
 )
 
-// functions
+// methods
 async function submit() {
   await tsdFeedbackStore().post(form.value)
   emits('created')

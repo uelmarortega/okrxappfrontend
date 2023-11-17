@@ -310,7 +310,7 @@ const maximumY = computed(() => {
   return max
 })
 
-// functions
+// methods
 function returnSegmentBorderColor(ctx: any) {
   return ctx.p1.raw.color
 }

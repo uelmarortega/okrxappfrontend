@@ -28,6 +28,7 @@ type Huddle = {
   schedule?: Schedule
   todays_session: Session
   latest_session: Session
+  schedule?: Schedule
 }
 
 export type { Huddle }

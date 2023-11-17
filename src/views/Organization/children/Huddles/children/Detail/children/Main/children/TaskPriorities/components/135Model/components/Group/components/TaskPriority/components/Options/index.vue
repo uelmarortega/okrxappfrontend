@@ -51,7 +51,7 @@ const canBeRemoved = computed(() => !isDatePassed.value)
 const canBeMovedToASpecificDate = computed(() => !props.taskPriority.has_catch_up)
 const hasOptions = computed(() => canBeRemoved.value || canBeMovedToASpecificDate.value)
 
-// functions
+// methods
 function moveDate() {
   if (moveToSpecificDate.value) {
     moveToSpecificDate.value.show()

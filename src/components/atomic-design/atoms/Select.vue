@@ -78,9 +78,6 @@ function handleUpdate(event) {
     no-repeat right 0.75rem center/8px 10px;
 }
 
-.no-focus:focus {
-  border: none;
-}
 .no-focus-visible:focus-visible {
   outline: none !important;
 }

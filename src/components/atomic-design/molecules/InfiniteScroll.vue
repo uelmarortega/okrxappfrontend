@@ -64,7 +64,7 @@ const noResult = computed(() => {
   return !isBusy.value && items.value.length === 0
 })
 
-// functions
+// methods
 function fetch() {
   if (isBusy.value) return
 

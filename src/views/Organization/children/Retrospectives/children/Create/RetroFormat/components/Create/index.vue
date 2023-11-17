@@ -41,7 +41,7 @@
         <label for="image" class="text-center text-gray-600 mb-1">Image</label>
         <div>
           <img
-            :src="`/src/assets/${form.custom_retrospective_format.img}`"
+            :src="`${form.custom_retrospective_format.img}`"
             class="w-full border border-gray-100"
           />
         </div>

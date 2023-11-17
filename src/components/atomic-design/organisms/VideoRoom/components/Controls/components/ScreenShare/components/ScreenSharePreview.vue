@@ -76,7 +76,7 @@ const webrtc = computed(() => videoRoomStore().webrtc)
 const isSelf = computed(() => webrtc.value?.screenShareHandle?.isActive)
 const user = computed(() => userStore().entries.find((i) => i.user_id == props.remoteFeed?.userId))
 
-// functions
+// methods
 function handleDragStart(e: any) {
   isMouseDown.value = true
   mouseInitialPosition.value = { x: e.x, y: e.y }

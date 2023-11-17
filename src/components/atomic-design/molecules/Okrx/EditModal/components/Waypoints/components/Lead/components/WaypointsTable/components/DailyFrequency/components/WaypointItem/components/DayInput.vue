@@ -53,7 +53,7 @@ const isDisabled = computed(() => {
   return false
 })
 
-// functions
+// methods
 function submit() {
   form.value.daily_targets = (props.waypoint.daily_targets || []).map((target: DailyTarget) => {
     if (target.day === props.target.day) {

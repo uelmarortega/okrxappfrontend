@@ -121,7 +121,7 @@ const okrxDisplays = computed(() => {
     .sort((a, b) => a.order - b.order)
 })
 
-// functions
+// methods
 function handleSorted(data: OkrxDisplay[]) {
   okrxDisplayStore().sort({
     sort_data: data.map((i, index: number) => ({ okrx_id: i.okrx_id, order: index + 1 }))

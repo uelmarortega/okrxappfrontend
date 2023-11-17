@@ -60,7 +60,7 @@ const tsdFeedbackForms = computed(() =>
     .sort((a, b) => a.order - b.order)
 )
 
-// functions
+// methods
 function add() {
   createModal.value?.show()
 }

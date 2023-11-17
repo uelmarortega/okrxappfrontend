@@ -9,7 +9,7 @@
       :class="(isToday ? 'border-primary ' : '') + classes"
       class="p-0 text-sm w-full text-center border border-gray-300 border-b-0 leading-none"
     />
-    <div class="absolute text-center top-full w-full text-[10px] text-gray-600">
+    <div class="absolute text-center top-full w-full text-[10px] text-gray-600 whitespace-nowrap">
       {{ dayAcronym }} / {{ targetStr }}
     </div>
   </div>
@@ -149,7 +149,7 @@ const classes = computed(() => {
   return
 })
 
-// functions
+// methods
 function submit() {
   if (form.value.value) {
     form.value.value = useStringMath().stringMath(form.value.value)

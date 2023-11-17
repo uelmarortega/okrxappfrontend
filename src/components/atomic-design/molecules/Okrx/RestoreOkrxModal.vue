@@ -102,7 +102,7 @@ const retiredXfactorsCount = computed(
   () => okrxStore().entries.find((i) => i.okrx_id == props.okrx.okrx_id).retired_xfactors_count
 )
 
-// functions
+// methods
 function restore() {
   okrxStore()
     .patch(props.okrx.okrx_id, form.value)

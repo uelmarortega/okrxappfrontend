@@ -44,7 +44,7 @@ const props = defineProps({
 // computed
 const fields = computed(() => [...props.form.fields].sort((a: any, b: any) => a.order - b.order))
 
-// functions
+// methods
 function handleRemove(data: any) {
   Swal.fire({
     title: `Remove Form Field`,

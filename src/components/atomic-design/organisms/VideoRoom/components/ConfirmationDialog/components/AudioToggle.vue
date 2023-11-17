@@ -14,7 +14,7 @@ import { videoRoomStore } from '@/stores/video_room/video_room'
 // state
 const toggle = ref(false)
 
-// functions
+// methods
 function handleMicrophoneEnabledChange() {
   videoRoomStore().mediaDeviceManager?.setMicrophoneEnabled(toggle.value)
 }

@@ -5,9 +5,12 @@ import { defineStore } from 'pinia'
 import useCrud from '@/composables/pinia/useCrud'
 import useFormFieldSelector from '@/composables/utils/Form/useFormFieldSelector'
 
+// stores
+import { formResponseStore } from './form_response'
+
 // types
 import type { FormField } from '@/types/Form/FormField'
-import { formResponseStore } from './form_response'
+import type { Channel } from 'laravel-echo'
 
 export const formFieldStore = defineStore('form_field', () => {
   const crud = useCrud({
@@ -26,9 +29,26 @@ export const formFieldStore = defineStore('form_field', () => {
     }
   })
 
+  /**
+   * Listen to Broadcast Channel
+   */
+  const listen = (channel: Channel) => {
+    channel
+      .listen('.formField.created', (e: { model: any }) => {
+        crud.insert(e.model)
+      })
+      .listen('.formField.updated', (e: { model: any }) => {
+        crud.insert(e.model)
+      })
+      .listen('.formField.deleted', (e: { model: any }) => {
+        crud.delete(e.model)
+      })
+  }
+
   return {
     ...crud,
     entries: crud.entries.value as FormField[],
-    ...useFormFieldSelector()
+    ...useFormFieldSelector(),
+    listen
   }
 })

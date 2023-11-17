@@ -56,7 +56,7 @@ const form = ref<Form>(
   })
 )
 
-// functions
+// methods
 function update() {
   emits('updated', {
     ...props.formField,

@@ -17,8 +17,7 @@ import { computed } from 'vue'
 
 const props = defineProps({
   modelValue: {
-    type: String,
-    default: ''
+    type: [String, Boolean],
   },
   options: {
     type: Array,

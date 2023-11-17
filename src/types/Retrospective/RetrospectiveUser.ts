@@ -5,7 +5,7 @@ type RetrospectiveUser = {
   user_id: number
 
   role: string
-  is_done: string
+  is_done_on_activity: string
   order: number
 
   created_at: string
