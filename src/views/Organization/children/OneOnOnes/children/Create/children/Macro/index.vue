@@ -43,7 +43,7 @@ import RoomHistoryIcon from '@/components/atomic-design/atoms/icons/macro/RoomHi
 import KeepNotesIcon from '@/components/atomic-design/atoms/icons/macro/KeepNotes.vue'
 
 //vue
-import { markRaw, ref } from 'vue'
+import { markRaw, onBeforeMount, ref } from 'vue'
 
 const props = defineProps({
   form: {
@@ -52,80 +52,84 @@ const props = defineProps({
   }
 })
 
-const macros = ref([
-  {
-    icon: markRaw(TeamMemberCheckInIcon),
-    title: 'Team Member Check-in',
-    alias: 'checkin',
-    description: "Get to know your team member's mood for the day",
-    checked: props.form.macros.checkin,
-    disabled: false
-  },
-  {
-    icon: markRaw(AgendaIcon),
-    title: 'Agenda',
-    alias: 'agenda',
-    description: 'List of important matters you need to discuss',
-    checked: props.form.macros.agenda,
-    disabled: false
-  },
-  {
-    icon: markRaw(OkrxIcon),
-    title: 'Scoreboards',
-    alias: 'scoreboards',
-    description: 'Goals and scoreboards to measure team members progress',
-    checked: props.form.macros.scoreboards,
-    disabled: false
-  },
-  {
-    icon: markRaw(ClearAPathIcon),
-    title: 'Clear-a-Path',
-    alias: 'clear_a_path',
-    description: 'Tasks that needs to be performed to solve someone else roadblock',
-    checked: props.form.macros.clear_a_path,
-    disabled: false
-  },
-  {
-    icon: markRaw(FrameworksIcon),
-    title: 'Frameworks',
-    alias: 'frameworks',
-    description: 'Available helpful frameworks visible during your session as training guide',
-    checked: props.form.macros.frameworks,
-    disabled: false
-  },
-  {
-    icon: markRaw(TopPrioritytIcon),
-    title: 'Top Priority',
-    alias: 'top_priorities',
-    description: 'Big, medium and small things that team members must perform for the day',
-    checked: props.form.macros.top_priorities,
-    disabled: false
-  },
-  {
-    icon: markRaw(CoachingHistoryIcon),
-    title: 'Coaching History',
-    alias: 'coaching',
-    description: 'Helping your team member to unlock their personal potential',
-    checked: props.form.macros.coaching,
-    disabled: false
-  },
-  {
-    icon: markRaw(RoomHistoryIcon),
-    title: 'Room History',
-    alias: 'room_history',
-    description: 'Review and refer to your previous sessions',
-    checked: props.form.macros.room_history,
-    disabled: true
-  },
-  {
-    icon: markRaw(KeepNotesIcon),
-    title: 'Keep Notes',
-    alias: 'notes',
-    description: 'Allow participants to take down notes during the meeting',
-    checked: props.form.macros.notes,
-    disabled: true
-  }
-])
+const macros = ref()
+
+onBeforeMount(() => {
+  macros.value = [
+    {
+      icon: markRaw(TeamMemberCheckInIcon),
+      title: 'Team Member Check-in',
+      alias: 'checkin',
+      description: "Get to know your team member's mood for the day",
+      checked: props.form.macros.checkin,
+      disabled: false
+    },
+    {
+      icon: markRaw(AgendaIcon),
+      title: 'Agenda',
+      alias: 'agenda',
+      description: 'List of important matters you need to discuss',
+      checked: props.form.macros.agenda,
+      disabled: false
+    },
+    {
+      icon: markRaw(OkrxIcon),
+      title: 'Scoreboards',
+      alias: 'scoreboards',
+      description: 'Goals and scoreboards to measure team members progress',
+      checked: props.form.macros.scoreboards,
+      disabled: false
+    },
+    {
+      icon: markRaw(ClearAPathIcon),
+      title: 'Clear-a-Path',
+      alias: 'clear_a_path',
+      description: 'Tasks that needs to be performed to solve someone else roadblock',
+      checked: props.form.macros.clear_a_path,
+      disabled: false
+    },
+    {
+      icon: markRaw(FrameworksIcon),
+      title: 'Frameworks',
+      alias: 'frameworks',
+      description: 'Available helpful frameworks visible during your session as training guide',
+      checked: props.form.macros.frameworks,
+      disabled: false
+    },
+    {
+      icon: markRaw(TopPrioritytIcon),
+      title: 'Top Priority',
+      alias: 'top_priorities',
+      description: 'Big, medium and small things that team members must perform for the day',
+      checked: props.form.macros.top_priorities,
+      disabled: false
+    },
+    {
+      icon: markRaw(CoachingHistoryIcon),
+      title: 'Coaching History',
+      alias: 'coaching',
+      description: 'Helping your team member to unlock their personal potential',
+      checked: props.form.macros.coaching,
+      disabled: false
+    },
+    {
+      icon: markRaw(RoomHistoryIcon),
+      title: 'Room History',
+      alias: 'room_history',
+      description: 'Review and refer to your previous sessions',
+      checked: props.form.macros.room_history,
+      disabled: true
+    },
+    {
+      icon: markRaw(KeepNotesIcon),
+      title: 'Keep Notes',
+      alias: 'notes',
+      description: 'Allow participants to take down notes during the meeting',
+      checked: props.form.macros.notes,
+      disabled: true
+    }
+  ]
+})
 
 function handleChange(event: Event, alias: string) {
   props.form.macros[alias] = (event.target as HTMLInputElement).value
