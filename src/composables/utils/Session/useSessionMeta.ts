@@ -11,18 +11,18 @@ export default function useSession(crud: any, session: Ref<Session | null>) {
   const localMeta = ref<any>()
 
   // computed
-  const meta = computed<{ current_user_id: number; current_page: string }>(() => {
+  const meta = computed<{ current_user_id: number; current_page: string, [x: string]: any }>(() => {
     if (
       !sessionAttendanceStore().authSessionAttendance?.meta?.is_in_control_view &&
       session.value?.status === SessionStatus.InProgress
     ) {
-      return session.value?.meta
+      return session.value?.meta || localMeta.value
     } else {
       return localMeta.value
     }
   })
 
-  // functions
+  // methods
   function setMeta(_meta: any) {
     if (_meta == null) {
       // set meta to null

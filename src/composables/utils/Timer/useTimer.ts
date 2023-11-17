@@ -5,7 +5,7 @@ import { timerStore } from '@/stores/timer'
 import type { Timer } from '@/types/Timer/Timer'
 
 export default function useTimer() {
-  // functions
+  // methods
   function getTotalTimeRun(timer: Timer) {
     let milliseconds = timer.time_run_in_milliseconds || 0
 

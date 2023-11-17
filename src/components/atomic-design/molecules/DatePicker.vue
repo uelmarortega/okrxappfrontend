@@ -18,7 +18,6 @@
         </div>
       </div>
     </div>
-    <HasError :form="form" :field="field" />
 
     <Transition
       enter-active-class="transition ease-out duration-200"
@@ -40,7 +39,9 @@
         />
       </div>
     </Transition>
+    <HasError :form="form" :field="field" />
   </div>
+  
 </template>
 
 <script setup>

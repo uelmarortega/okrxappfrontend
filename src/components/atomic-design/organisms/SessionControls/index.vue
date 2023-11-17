@@ -1,7 +1,7 @@
 <template>
   <div>
     <StartBtn
-      v-if="status == null"
+      v-if="status == null || status === SessionStatus.Pending"
       :sessionableId="sessionableId"
       :sessionableType="sessionableType"
     />
@@ -39,6 +39,7 @@ import InProgressBtn from './components/InProgressBtn.vue'
 import SessionVue from './components/Session.vue'
 import StoppedBtn from './components/StoppedBtn.vue'
 import CompletedBtn from './components/CompletedBtn.vue'
+import SessionStatus from '@/enum/modules/session/SessionStatus'
 
 const props = defineProps({
   sessionableId: {

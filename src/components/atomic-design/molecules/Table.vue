@@ -1,6 +1,6 @@
 <template>
   <div class="relative">
-    <Table ref="table" :items="items" :identifierField="identifierField" class="border bg-white">
+    <Table ref="table" :items="items" :identifierField="identifierField" class="border bg-white" :class="tableClass">
       <template v-slot:header>
         <slot name="header" />
       </template>
@@ -54,7 +54,7 @@
 </template>
 <script setup>
 import axios from 'axios'
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch, onUnmounted } from 'vue'
 import Table from '@/components/atomic-design/atoms/Table.vue'
 import Pagination from '@/components/atomic-design/atoms/Pagination.vue'
 // import { Pagination } from 'flowbite-vue'
@@ -75,7 +75,11 @@ const props = defineProps({
   noResultMessage: {
     type: String,
     default: 'No results found'
-  }
+  },
+  tableClass: {
+    type: String,
+    default: ''
+  },
 })
 
 const result = ref(null)
@@ -139,6 +143,12 @@ function scrollTop() {
 
 onMounted(() => {
   fetch()
+})
+
+onUnmounted(() => {
+  if (abortController.value) {
+    abortController.value.abort()
+  }
 })
 
 watch(

@@ -31,7 +31,7 @@
 // npm dependencies
 import { startOfDay, endOfDay, format, addHours } from 'date-fns'
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
-import { onMounted, ref, watch, computed, nextTick } from 'vue'
+import { onMounted, ref, computed } from 'vue'
 
 // store
 import { authStore } from '@/stores/auth'

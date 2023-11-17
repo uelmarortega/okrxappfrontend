@@ -33,7 +33,7 @@
       <template #content>
         <InfiniteScroll
           v-if="isLoaded"
-          :query="query"
+          :query="computedQuery"
           :store="huddleStore()"
           identifierField="user_id"
           class="w-full max-h-[200px] top-full translate-y-[1px]"
@@ -77,16 +77,21 @@ const props = defineProps({
     type: Array
   },
   useSlot: Boolean,
-  hasAppended: Boolean
+  hasAppended: Boolean,
+  query: {
+    type: Object,
+    default: () => ({})
+  }
 })
 
 const isLoaded = ref(false)
 const huddleSearchInput = ref<typeof Input | null>(null)
-const query = computed(() => {
+const computedQuery = computed(() => {
   return {
     search: searchInput.value,
     eager_loads: ['huddleUsers.user.profile'],
-    exceptions: props.excludeHuddleIds
+    exceptions: props.excludeHuddleIds,
+    ...props.query
   }
 })
 
@@ -107,6 +112,7 @@ const handleChange = useDebounceFn((event) => {
 }, 500)
 
 defineExpose({
-  clear
+  clear,
+  select
 })
 </script>

@@ -147,7 +147,7 @@ const measurementTypes = computed(() => [
   { text: 'Amount ($)', value: 'amount' }
 ])
 
-// functions
+// methods
 function submit() {
   okrxStore().patch(props.okrx.okrx_id, form.value)
 }

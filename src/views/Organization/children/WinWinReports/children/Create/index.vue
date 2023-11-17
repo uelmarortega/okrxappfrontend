@@ -1,19 +1,12 @@
 <template>
   <div>
-    <Create
-      :menus="menuItems"
-      :module-name="moduleName"
-      :module-list="moduleList"
-      :form="form"
-      :store="winWinReportStore()"
-      @successful="
-        (data) =>
-          router.push({
-            name: 'win_win_report',
-            params: { win_win_report_id: data.win_win_report_id }
-          })
-      "
-    />
+    <Create :menus="menuItems" :module-name="moduleName" :module-list="moduleList" :form="form"
+      :store="winWinReportStore()" @successful="(data) =>
+        router.push({
+          name: 'win_win_report',
+          params: { win_win_report_id: data.win_win_report_id }
+        })
+        " />
   </div>
 </template>
 
@@ -35,7 +28,18 @@ menuItems.value = [
   {
     name: 'General',
     link: 'win_win_reports.create.general',
-    fields: ['status', 'name', 'review_type', 'client_id', 'role', 'user_id', 'facilitator_id']
+    fields: [
+      'status',
+      'name',
+      'review_type',
+      'client_id',
+      'role',
+      'user_id',
+      'facilitator_id',
+      'employment_date',
+      'period_start_date',
+      'period_end_date'
+    ]
   },
   {
     name: 'Schedule',
@@ -50,7 +54,19 @@ menuItems.value = [
   {
     name: 'Components',
     link: 'win_win_reports.create.components',
-    fields: ['huddle_setting', 'scoreboard_setting']
+    fields: [
+      'huddle_setting.huddle_id',
+      'huddle_setting.is_all_huddles_selected',
+      'huddle_setting.scope',
+      'huddle_setting.start_date',
+      'huddle_setting.end_date',
+      'scoreboard_setting.huddle_id',
+      'scoreboard_setting.is_all_huddles_selected',
+      'scoreboard_setting.scope',
+      'scoreboard_setting.start_date',
+      'scoreboard_setting.end_date',
+      'scoreboard_setting.ownership',
+    ]
   }
 ]
 
@@ -60,7 +76,7 @@ const moduleList = ref('win_win_reports.list')
 
 const form: any = ref(
   new Form({
-    status: 'draft',
+    status: 'on-schedule',
     name: null,
     role: 'Unassigned',
     review_type: null,
@@ -70,11 +86,11 @@ const form: any = ref(
     observers: [],
     tsd_feedback_id: null,
 
-    employment_start_date: null,
+    employment_date: null,
     period_start_date: null,
     period_end_date: null,
 
-    is_during_1_on_1: true,
+    is_during_1on1: true,
     one_on_one_id: null,
 
     start_date: null,
@@ -106,7 +122,8 @@ const form: any = ref(
       is_all_huddles_selected: true,
       scope: 'all-time',
       start_date: null,
-      end_date: null
+      end_date: null,
+      ownership: 'individual',
     },
 
     call_to_action_format: 'textarea'

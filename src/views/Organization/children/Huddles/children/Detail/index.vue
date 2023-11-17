@@ -34,7 +34,8 @@ const fetch = () => {
         'huddleUsers.user.profile',
         'videoRoom',
         'todaysSession.stopwatch',
-        'latestSession.stopwatch'
+        'latestSession.stopwatch',
+        'schedule',
       ]
     })
     .then(() => {

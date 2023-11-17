@@ -1,4 +1,5 @@
 import getSimpleProperties from '@/lib/GetSimpleProperties'
+import { authStore } from '@/stores/auth'
 import axios from 'axios'
 import type { Channel, PresenceChannel } from 'laravel-echo'
 import { ref } from 'vue'
@@ -244,7 +245,12 @@ export default function useCrud(options: {
         })
         if (!channel) {
           // @ts-ignore
-          const _channel_name: any = typeof id != 'string' ? `${options.resource.path}.${id}` : id
+          const _channel_name: any =
+            typeof id != 'string'
+              ? `organizations.${authStore().currentOrganization?.organization_id}.${
+                  options.resource.path
+                }.${id}`
+              : id
 
           const private_channel = window.Echo.private(_channel_name)
             .listen('.created', (e: { model: any }) => {
@@ -262,9 +268,9 @@ export default function useCrud(options: {
           }
 
           if (typeof id == 'string') {
-            channel.id = id
-          } else {
             channel.name = id
+          } else {
+            channel.id = id
           }
 
           subscription_channels.value.push(channel)

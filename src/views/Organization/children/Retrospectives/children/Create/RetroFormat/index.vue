@@ -14,7 +14,7 @@
         <div>
           <img
             alt="Select Custom Retro Format icon"
-            src="/src/assets/images/retrospective/custom.svg"
+            src="/images/retrospective/custom.svg"
             class="w-[152px] h-[128px] rounded-l-md"
           />
         </div>
@@ -36,7 +36,7 @@
           <div class="">
             <img
               :alt="retroFormat.description"
-              :src="`/src/assets/${retroFormat.img}`"
+              :src="`${retroFormat.img}`"
               class="w-[128px] h-[128px] rounded-l-md"
             />
           </div>

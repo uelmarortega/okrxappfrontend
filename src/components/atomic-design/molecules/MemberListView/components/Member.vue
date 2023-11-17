@@ -2,11 +2,10 @@
   <div class="relative">
     <div class="member relative">
       <UserAvatar :id="tooltipId" class="rounded-full hover:ring-2 hover:ring-green-300 hover:z-[1]" :size="32"
-        :user="member.user" />
-      <Tooltip ref="tooltip" :triggerElId="tooltipId" placement="top" size="sm" class="w-40">
-        <span class="capitalize">{{ member.user?.profile.full_name }} ({{ member.user?.profile.role }})
-        </span>
-      </Tooltip>
+        :user="member.user" v-tippy="{
+          content: `<span class='capitalize text-sm'>${member.user?.profile.full_name} </br>(${member.user?.profile.role}) </span>`,
+          placement: 'top'
+        }" />
     </div>
   </div>
 </template>
@@ -17,7 +16,6 @@ import { computed } from 'vue'
 
 // atomic components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
-import Tooltip from '@/components/atomic-design/atoms/Tooltip.vue'
 
 const props = defineProps({
   member: {

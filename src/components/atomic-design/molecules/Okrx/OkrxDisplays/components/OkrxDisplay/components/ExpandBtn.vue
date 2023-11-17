@@ -27,7 +27,7 @@ const form = ref<Form>(
   })
 )
 
-// functions
+// methods
 function submit() {
   form.value.is_children_visible = !form.value.is_children_visible
   okrxDisplayStore().patch(props.okrxDisplay.okrx_display_id, form.value, null, true)
