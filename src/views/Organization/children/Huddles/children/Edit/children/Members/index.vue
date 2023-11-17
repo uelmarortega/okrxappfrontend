@@ -44,6 +44,7 @@ type NewParticipant = User & Duration
 type Participant = HuddleUser & NewParticipant
 type Role = "member" | "observer"
 
+//props
 const props = defineProps({
   form: {
     type: Object,
@@ -51,6 +52,7 @@ const props = defineProps({
   }
 })
 
+//data
 const route = useRoute()
 const members = computed(() => {
   return props.form.participants
@@ -136,8 +138,8 @@ function handleSorted(participants: Array<Participant>) {
     sort_data: re_sorted
   }).then(() => {
     props.form.participants = props.form.participants.map((i: Participant) => {
-      let new_user = re_sorted.find((y) => y.huddle_user_id === i.huddle_user_id)
-      return new_user ? { ...i, order: new_user.order } : { ...i }
+      let new_sorted = re_sorted.find((y) => y.huddle_user_id === i.huddle_user_id)
+      return new_sorted ? { ...i, order: new_sorted.order } : { ...i }
     })
   })
 }

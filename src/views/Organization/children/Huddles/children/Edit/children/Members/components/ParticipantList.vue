@@ -64,7 +64,7 @@
                     </template>
                     Make Secondary Leader
                   </ListGroupItem>
-                  <ListGroupItem @click="$emit('resendInvitation', participant)"
+                  <ListGroupItem @click="resendInvitationAlert(participant)"
                     class="!text-gray-700 text-base flex items-center"
                     v-if="participant.role === 'member' || participant.role === 'observer'">
                     <template #prefix>
@@ -153,9 +153,27 @@ function removeParticipantAlert(participant: User) {
     cancelButtonColor: '#d33',
     confirmButtonText: 'Confirm',
     allowOutsideClick: () => !Swal.isLoading()
-  }).then((result) => {
-    if (result.isConfirmed) {
+  }).then((action) => {
+    if (action.isConfirmed) {
       emit('removeParticipant', participant)
+      Swal.close()
+    }
+  })
+}
+
+function resendInvitationAlert(participant: User) {
+  Swal.fire({
+    title: 'Are you sure?',
+    text: `You are about to resend huddle invitation for ${participant.profile?.full_name}.`,
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: '#3085d6',
+    cancelButtonColor: '#d33',
+    confirmButtonText: 'Confirm',
+    allowOutsideClick: () => !Swal.isLoading()
+  }).then((action) => {
+    if (action.isConfirmed) {
+      emit('resendInvitation', participant)
       Swal.close()
     }
   })
@@ -174,8 +192,8 @@ function changeRoleTo(participant: Participant, role: string) {
     cancelButtonColor: '#d33',
     confirmButtonText: 'Confirm',
     allowOutsideClick: () => !Swal.isLoading()
-  }).then((result) => {
-    if (result.isConfirmed) {
+  }).then((action) => {
+    if (action.isConfirmed) {
       emit('changeRole', { participant: participant, role: role })
       Swal.close()
     }

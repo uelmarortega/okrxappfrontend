@@ -10,7 +10,7 @@ import Update from '@/components/atomic-design/molecules/Update/index.vue'
 
 // npm dependencies
 import { onBeforeMount, ref } from 'vue'
-import { useRouter, useRoute } from 'vue-router'
+import { useRoute } from 'vue-router'
 
 //store
 import { huddleStore } from '@/stores/huddle/huddle'
@@ -68,7 +68,6 @@ const menuItems = ref<{ name: String; link: String; fields: Array<string> }[]>([
   }
 ])
 
-const router = useRouter()
 const route = useRoute()
 const moduleList = ref('huddles.list')
 const moduleName = ref('')
@@ -203,7 +202,15 @@ function fetchHuddle() {
 }
 
 function handleSubmit() {
-
+  huddleStore()
+    .patch(
+      Number(route.params.huddle_id),
+      form.value
+    )
+    .then(result => {
+      console.log(result)
+    })
+    .catch(error => console.error('error in updating huddle', error))
 }
 
 onBeforeMount(() => fetchHuddle())

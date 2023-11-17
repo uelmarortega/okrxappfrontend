@@ -12,7 +12,7 @@
               Edit {{ moduleName }}
             </div>
             <p @click="discard" class="cursor-pointer text-red-500 mb-0 ml-auto mr-3">Discard</p>
-            <Button type="button" outline class="!text-base !px-2 !py-1 !rounded" @click="$event('submit')" :disabled="form.busy">
+            <Button type="button" outline class="!text-base !px-2 !py-1 !rounded" @click="$emit('submit')" :disabled="form.busy">
               <spinner class="inline-block mr-2" v-if="form.busy" />
               Save
             </Button>
@@ -62,7 +62,7 @@
             </div>
             <div class="flex items-center">
               <p @click="discard" class="cursor-pointer text-red-500 mb-0 ml-auto mr-3">Discard</p>
-              <Button type="button" class="!text-base !px-2 !py-1 !rounded" outline @click="$event('submit')" :disabled="form.busy">
+              <Button type="button" class="!text-base !px-2 !py-1 !rounded" outline @click="$emit('submit')" :disabled="form.busy">
                 <spinner class="inline-block mr-2" v-if="form.busy" />
                 Save
               </Button>
