@@ -16,6 +16,7 @@
       :readonly="readonly"
       :name="field"
       :size="size"
+      :min="min"
       @enter="$emit('enter')"
     />
     <div
@@ -66,6 +67,10 @@ defineProps({
   },
   disabled: {
     type: Boolean
+  },
+  min: {
+    type: String,
+    default: ''
   }
 })
 

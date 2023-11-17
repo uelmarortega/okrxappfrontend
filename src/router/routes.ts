@@ -717,7 +717,14 @@ export default <RouteRecordRaw[]>[
                   )
               }
             ]
-          }
+          },
+          {
+            path: 'reels',
+            name: 'settings.reels',
+            meta: { label: 'Video Reels' },
+            component: () =>
+              import('@/views/Organization/children/Settings/children/Reels/index.vue')
+          },
         ]
       },
 
