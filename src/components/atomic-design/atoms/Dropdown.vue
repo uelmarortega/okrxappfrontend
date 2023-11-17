@@ -1,7 +1,7 @@
 <template>
   <div class="relative">
-    <div @click="open = !open">
-      <slot name="trigger" />
+    <div @click="open = !open" class="relative">
+      <slot name="trigger" v-bind="{ show, close }" />
     </div>
 
     <!-- Full Screen Dropdown Overlay -->
@@ -23,7 +23,7 @@
         @click="open = dontCloseOnContentClick"
       >
         <div class="rounded-md ring-1 ring-black ring-opacity-5" :class="contentClasses">
-          <slot name="content" />
+          <slot name="content" v-bind="{ close }" />
         </div>
       </div>
     </Transition>
@@ -73,6 +73,8 @@ const alignmentClasses = computed(() => {
     return 'origin-top-left left-0'
   } else if (props.align === 'right') {
     return 'origin-top-right right-0'
+  } else if (props.align === 'center') {
+    return 'origin-top-right left-[50%] translate-x-[-50%]'
   } else {
     return 'origin-top'
   }
@@ -82,15 +84,20 @@ const forceWidth = computed(() => {
   if (props.fullWidth) {
     return '!w-full'
   }
+  return
 })
 
 const open = ref(false)
 
+function show() {
+  open.value = true
+}
 function close() {
   open.value = false
 }
 
 defineExpose({
-  close
+  close,
+  show
 })
 </script>

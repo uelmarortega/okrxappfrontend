@@ -1,18 +1,30 @@
 <template>
   <div class="text-white" :class="{ 'flex items-center': isHorizontal }">
     <div class="relative z-10" v-if="isPaginated">
-      <button @click="showPrevious" :disabled="!canGoPrevious" class="active:ring-2 p-1 rounded w-full"
-        :class="isHorizontal ? 'h-[116px] p-3' : 'w-[116px]'">
+      <button
+        @click="showPrevious"
+        :disabled="!canGoPrevious"
+        class="active:ring-2 p-1 rounded w-full"
+        :class="isHorizontal ? 'h-[116px] p-3' : 'w-[116px]'"
+      >
         <Fa :icon="['fal', isHorizontal ? 'chevron-left' : 'chevron-up']" />
       </button>
     </div>
-    <div class="border border-gray-950 rounded" :style="{ height: itemHeight + 'px', width: itemWidth + 'px' }"
-      v-for="item in displayableItems" :key="item.video_room_user_id">
+    <div
+      class="border border-gray-950 rounded"
+      :style="{ height: itemHeight + 'px', width: itemWidth + 'px' }"
+      v-for="item in displayableItems"
+      :key="item.video_room_user_id"
+    >
       <VideoFeed class="w-full h-full" :video-room-user="item" />
     </div>
     <div v-if="isPaginated">
-      <button @click="showNext" :disabled="!canGoNext" class="active:ring-2 p-2 rounded w-full"
-        :class="isHorizontal ? 'h-[116px] p-3' : 'w-[116px]'">
+      <button
+        @click="showNext"
+        :disabled="!canGoNext"
+        class="active:ring-2 p-2 rounded w-full"
+        :class="isHorizontal ? 'h-[116px] p-3' : 'w-[116px]'"
+      >
         <Fa :icon="['fal', isHorizontal ? 'chevron-right' : 'chevron-down']" />
       </button>
     </div>
@@ -20,15 +32,15 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref, type PropType } from 'vue';
+import { computed, ref, type PropType } from 'vue'
 
 // types
-import type { VideoRoom } from '@/types/VideoRoom/VideoRoom';
-import type { VideoRoomUser } from '@/types/VideoRoom/VideoRoomUser';
+import type { VideoRoom } from '@/types/VideoRoom/VideoRoom'
+import type { VideoRoomUser } from '@/types/VideoRoom/VideoRoomUser'
 
 // relative components
 import VideoFeed from '@/components/atomic-design/organisms/VideoRoom/components/VideoFeed/index.vue'
-import { videoRoomStore } from '@/stores/video_room/video_room';
+import { videoRoomStore } from '@/stores/video_room/video_room'
 
 const props = defineProps({
   videoRoom: {
@@ -40,7 +52,7 @@ const props = defineProps({
     required: true
   },
   isHorizontal: {
-    type: Boolean,
+    type: Boolean
   },
   itemHeight: {
     type: Number,
@@ -60,7 +72,7 @@ const videoRoomUsers = computed(() => videoRoomStore().mappedVideoRoomUsers)
 const sortedSpeakers = computed(() => {
   let items: VideoRoomUser[] = []
   if (videoRoomStore().authVideoRoomUser) {
-    items = [videoRoomStore().authVideoRoomUser] 
+    items = [videoRoomStore().authVideoRoomUser]
   }
 
   return items.concat(videoRoomStore().sortedSpeakers)
@@ -69,22 +81,25 @@ const displayableItems = computed(() => {
   if (props.displayableCount > sortedSpeakers.value.length) {
     return sortedSpeakers.value
   } else {
-    return sortedSpeakers.value.slice(currentStartIndex.value, props.displayableCount + currentStartIndex.value)
+    return sortedSpeakers.value.slice(
+      currentStartIndex.value,
+      props.displayableCount + currentStartIndex.value
+    )
   }
 })
 const isPaginated = computed(() => {
   return sortedSpeakers.value.length > props.displayableCount
 })
 const canGoNext = computed(() => {
-  return (displayableItems.value.length + currentStartIndex.value) < videoRoomUsers.value.length
+  return displayableItems.value.length + currentStartIndex.value < videoRoomUsers.value.length
 })
 const canGoPrevious = computed(() => {
   return currentStartIndex.value > 0
 })
 
-// functions
+// methods
 function showNext() {
-  if (canGoNext.value) { 
+  if (canGoNext.value) {
     currentStartIndex.value++
   }
 }

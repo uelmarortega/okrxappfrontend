@@ -1,11 +1,14 @@
 import { authStore } from '@/stores/auth'
+import { customEmojiStore } from '@/stores/emoji/custom_emoji'
 import { organizationUserPresenceStore } from '@/stores/organization/organization_user_presence'
 
 export default async (to: any, from: any, next: any) => {
   const auth_store = authStore()
 
+  // @ts-ignore
   if (to.params.uuid && auth_store.check) {
     const auth = auth_store.user
+    // @ts-ignore
     const organization = auth.organizations.find((i) => i.uuid == to.params.uuid)
 
     if (organization) {
@@ -16,6 +19,8 @@ export default async (to: any, from: any, next: any) => {
 
       // subscribe to organization user presence
       organizationUserPresenceStore().subscribe(organization.organization_id)
+      // get custom emojis
+      customEmojiStore().get()
 
       next()
     } else {

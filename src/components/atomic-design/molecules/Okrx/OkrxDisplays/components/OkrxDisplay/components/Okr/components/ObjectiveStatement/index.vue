@@ -46,7 +46,6 @@ import type { OkrxDisplay } from '@/types/Okrx/OkrxDisplay'
 // common components
 import ObjectiveIcon from '@/components/atomic-design/atoms/icons/okrx/Objective.vue'
 import KeyResultIcon from '@/components/atomic-design/atoms/icons/okrx/KeyResult.vue'
-import XFactorIcon from '@/components/atomic-design/atoms/icons/okrx/XFactor.vue'
 
 // relative components
 import Options from './components/Options.vue'
@@ -111,7 +110,7 @@ const paddingRight = computed(() => {
   return padding
 })
 
-// functions
+// methods
 function submit() {
   okrxStore().patch(props.okrx.okrx_id, form.value)
 }

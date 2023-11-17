@@ -1,30 +1,36 @@
 // composables
-import { format, parseISO } from 'date-fns'
 import useOkrxMeasurementType from '../useOkrxMeasurementType'
 
 export default function useFullNamePreview() {
   function getFullNamePreview(okrx: any) {
-    if (okrx.measure && okrx.action && okrx.target_value && okrx.end_date) {
-      let measurement_type = ''
-      switch (okrx.measurement_type) {
-        case 'percent':
-          measurement_type = '%'
-          break
-        case 'amount':
-          measurement_type = '$'
+    if (okrx.measure && okrx.action && okrx.target_value && okrx.quality && okrx.end_date) {
+      let quantity = useOkrxMeasurementType().getValueWithMeasurementTypeStr(
+        okrx.measurement_type,
+        okrx.target_value
+      )
+
+      if (okrx.operator != '=') {
+        quantity = okrx.operator + '' + quantity
       }
 
-      const end_date = format(parseISO(okrx.end_date), 'MMMM d, yyyy')
+      return `<span style="text-transform: capitalize">${
+        okrx.action
+      }</span> ${quantity} <span style="text-transform: capitalize">${okrx.measure}</span>, using ${
+        okrx.quality
+      }, ${getFrequencyLabel(okrx.frequency)}.`
+    }
+  }
 
-      let preview = `<span style="text-transform: capitalize">${okrx.action}</span> <span style="text-transform: capitalize">${okrx.measure}</span> `
-
-      if (okrx.start_value) {
-        preview += `from ${useOkrxMeasurementType().getValueWithMeasurementTypeStr(measurement_type, okrx.start_value)} `
-      }
-
-      preview += `to ${useOkrxMeasurementType().getValueWithMeasurementTypeStr(measurement_type, okrx.target_value)} by ${end_date}`
-
-      return preview
+  function getFrequencyLabel(frequency: string) {
+    switch (frequency) {
+      case 'daily':
+        return 'per day'
+      case 'weekly':
+        return 'per week'
+      case 'fortnightly':
+        return 'per fortnight'
+      case 'monthly':
+        return 'per month'
     }
   }
 

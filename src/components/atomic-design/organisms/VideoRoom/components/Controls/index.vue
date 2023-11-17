@@ -20,11 +20,7 @@
       </div>
       <Encouragement :videoRoom="videoRoom" />
       <div>
-        <button
-          class="w-[40px] p-2 focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center"
-        >
-          <ControlIcon />
-        </button>
+        <ControlView />
       </div>
       <div>
         <button
@@ -54,7 +50,6 @@ import { type PropType } from 'vue'
 import type { VideoRoom } from '@/types/VideoRoom/VideoRoom'
 
 // common components
-import ControlIcon from '@/components/atomic-design/atoms/icons/videoRoom/Control.vue'
 import FullScreenIcon from '@/components/atomic-design/atoms/icons/videoRoom/FullScreen.vue'
 import ChatIcon from '@/components/atomic-design/atoms/icons/videoRoom/Chat.vue'
 
@@ -64,8 +59,9 @@ import Video from './components/Video/index.vue'
 import ScreenShare from './components/ScreenShare/index.vue'
 import Encouragement from './components/Encouragement/index.vue'
 import MinimizedFloatingVideoFeed from './components/MinimizedFloatingVideoFeed/index.vue'
+import ControlView from './components/ControlView.vue'
 
-const props = defineProps({
+defineProps({
   videoRoom: {
     type: Object as PropType<VideoRoom>,
     required: true

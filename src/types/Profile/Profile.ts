@@ -23,6 +23,9 @@ type Profile = {
   phone: string
 
   role: string
+  use_both_address: string
+  permanent_address: string
+  current_address: string
 }
 
 export type { Profile }

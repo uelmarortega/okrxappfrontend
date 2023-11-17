@@ -4,11 +4,7 @@
     <p class="text-sm mb-5">
       Activate or de-activate macro-instruction available during your 1-on-1 meeting
     </p>
-    <div
-      class="flex items-center h-12 rounded mb-5 hover:bg-[#F3F4F7]"
-      v-for="(macro, index) in macros"
-      :key="index"
-    >
+    <div class="flex items-center h-12 rounded mb-5 hover:bg-[#F3F4F7]" v-for="(macro, index) in macros" :key="index">
       <div class="p-2">
         <component :is="macro.icon" class="w-6 h-full my-auto block"></component>
       </div>
@@ -23,23 +19,19 @@
       </div>
       <div class="pl-4 relative top-2 right-3">
         <label class="relative inline-flex items-center mb-5 cursor-pointer">
-          <input
-            type="checkbox"
-            value=""
-            class="sr-only peer"
-            :checked="macro.checked"
-            :disabled="macro.disabled"
-          />
+          <input type="checkbox" class="sr-only peer" :value="macro.checked" v-model="macro.checked"
+            @change="handleChange($event, macro.alias)" :disabled="macro.disabled" />
           <div
-            class="w-7 h-4 bg-gray-300 after:translate-x-[2px] peer-focus:outline-none peer-disabled:bg-blue-200 peer-disabled:border-blue-500 peer-focus:ring-3 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[1px] after:-left-[1px] peer-checked:after:bg-white after:bg-white after:border after:rounded-full after:h-[14px] after:w-[14px] after:transition-all peer-checked:bg-blue-600"
-          ></div>
+            class="w-7 h-4 bg-gray-300 after:translate-x-[2px] peer-focus:outline-none peer-disabled:bg-blue-200 peer-disabled:border-blue-500 peer-focus:ring-3 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[1px] after:-left-[1px] peer-checked:after:bg-white after:bg-white after:border after:rounded-full after:h-[14px] after:w-[14px] after:transition-all peer-checked:bg-blue-600">
+          </div>
         </label>
       </div>
     </div>
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
+//components
 import TeamMemberCheckInIcon from '@/components/atomic-design/atoms/icons/macro/TeamMemberCheckIn.vue'
 import AgendaIcon from '@/components/atomic-design/atoms/icons/macro/Agenda.vue'
 import OkrxIcon from '@/components/atomic-design/atoms/icons/macro/Okrx.vue'
@@ -47,9 +39,11 @@ import ClearAPathIcon from '@/components/atomic-design/atoms/icons/macro/ClearAP
 import FrameworksIcon from '@/components/atomic-design/atoms/icons/macro/Frameworks.vue'
 import TopPrioritytIcon from '@/components/atomic-design/atoms/icons/macro/TopPriority.vue'
 import CoachingHistoryIcon from '@/components/atomic-design/atoms/icons/macro/CoachingHistory.vue'
-import CalendarIcon from '@/components/atomic-design/atoms/icons/macro/Calendar.vue'
-import KeepNotestIcon from '@/components/atomic-design/atoms/icons/macro/KeepNotes.vue'
-import { ref } from 'vue'
+import RoomHistoryIcon from '@/components/atomic-design/atoms/icons/macro/RoomHistory.vue'
+import KeepNotesIcon from '@/components/atomic-design/atoms/icons/macro/KeepNotes.vue'
+
+//vue
+import { markRaw, ref } from 'vue'
 
 const props = defineProps({
   form: {
@@ -60,67 +54,80 @@ const props = defineProps({
 
 const macros = ref([
   {
-    icon: TeamMemberCheckInIcon,
+    icon: markRaw(TeamMemberCheckInIcon),
     title: 'Team Member Check-in',
+    alias: 'checkin',
     description: "Get to know your team member's mood for the day",
-    checked: true,
+    checked: props.form.macros.checkin,
     disabled: false
   },
   {
-    icon: AgendaIcon,
+    icon: markRaw(AgendaIcon),
     title: 'Agenda',
+    alias: 'agenda',
     description: 'List of important matters you need to discuss',
-    checked: true,
+    checked: props.form.macros.agenda,
     disabled: false
   },
   {
-    icon: OkrxIcon,
+    icon: markRaw(OkrxIcon),
     title: 'Scoreboards',
+    alias: 'scoreboards',
     description: 'Goals and scoreboards to measure team members progress',
-    checked: true,
+    checked: props.form.macros.scoreboards,
     disabled: false
   },
   {
-    icon: ClearAPathIcon,
+    icon: markRaw(ClearAPathIcon),
     title: 'Clear-a-Path',
+    alias: 'clear_a_path',
     description: 'Tasks that needs to be performed to solve someone else roadblock',
-    checked: true,
+    checked: props.form.macros.clear_a_path,
     disabled: false
   },
   {
-    icon: FrameworksIcon,
+    icon: markRaw(FrameworksIcon),
     title: 'Frameworks',
+    alias: 'frameworks',
     description: 'Available helpful frameworks visible during your session as training guide',
-    checked: true,
+    checked: props.form.macros.frameworks,
     disabled: false
   },
   {
-    icon: TopPrioritytIcon,
+    icon: markRaw(TopPrioritytIcon),
     title: 'Top Priority',
+    alias: 'top_priorities',
     description: 'Big, medium and small things that team members must perform for the day',
-    checked: true,
+    checked: props.form.macros.top_priorities,
     disabled: false
   },
   {
-    icon: CoachingHistoryIcon,
+    icon: markRaw(CoachingHistoryIcon),
     title: 'Coaching History',
+    alias: 'coaching',
     description: 'Helping your team member to unlock their personal potential',
-    checked: true,
+    checked: props.form.macros.coaching,
     disabled: false
   },
   {
-    icon: CalendarIcon,
+    icon: markRaw(RoomHistoryIcon),
     title: 'Room History',
+    alias: 'room_history',
     description: 'Review and refer to your previous sessions',
-    checked: false,
+    checked: props.form.macros.room_history,
     disabled: true
   },
   {
-    icon: KeepNotestIcon,
+    icon: markRaw(KeepNotesIcon),
     title: 'Keep Notes',
+    alias: 'notes',
     description: 'Allow participants to take down notes during the meeting',
-    checked: false,
+    checked: props.form.macros.notes,
     disabled: true
   }
 ])
+
+function handleChange(event: Event, alias: string) {
+  props.form.macros[alias] = (event.target as HTMLInputElement).value
+}
 </script>

@@ -1,32 +1,39 @@
 <template>
-    <div class="w-[50%] position-relative">
-      <p class="mb-4 text-gray-600">
-        Work Email Address <span class="text-gray-400">(Primary)</span>
-        <FormInput :form="form" :field="'email'" class="w-[300px]"  :placeholder="'--'" :readonly="true"  :noBorder="true" :noPadding="true"></FormInput>
-      </p>
-    </div>
+  <div class="w-[50%] relative">
+    <p class="mb-4 text-gray-600">
+      Work Email Address <span class="text-gray-400">(Primary)</span>
+      <FormInput
+        :form="form"
+        :field="'email'"
+        class="w-[300px]"
+        :placeholder="'--'"
+        :readonly="true"
+        :noBorder="true"
+        :noPadding="true"
+      ></FormInput>
+    </p>
+  </div>
 </template>
 <script setup lang="ts">
 //npm
-import { ref, onMounted } from 'vue';
+import { ref, onMounted } from 'vue'
 
 //relative components
-import FormInput from '../../../../../components/FormInput';
-
+import FormInput from '../../../../../components/FormInput.vue'
 
 const props = defineProps({
-  current_member:{
-    type: Object,
+  current_member: {
+    type: Object
   }
 })
 
-const form = ref<Form>(new Form({
-  email: ''
-}))
-
+const form = ref<Form>(
+  new Form({
+    email: ''
+  })
+)
 
 onMounted(async () => {
-    form.value.fill(props.current_member)
+  form.value.fill(props.current_member)
 })
-
 </script>

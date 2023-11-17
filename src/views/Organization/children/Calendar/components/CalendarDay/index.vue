@@ -31,7 +31,7 @@
 // npm dependencies
 import { startOfDay, endOfDay, format, addHours } from 'date-fns'
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
-import { onMounted, ref, watch, computed, nextTick } from 'vue'
+import { onMounted, ref, computed } from 'vue'
 
 // store
 import { authStore } from '@/stores/auth'
@@ -43,7 +43,7 @@ import Row from './components/Row/index.vue'
 import CalendarItems from './components/CalendarItems/index.vue'
 import DateNavigation from '../DateNavigation.vue'
 
-const props = defineProps({
+defineProps({
   view: {
     type: String,
     required: true
@@ -85,7 +85,7 @@ function fetch() {
       eager_loads: ['authScheduleUser'],
       date: format(dateStore().currentDate, 'yyyy-MM-dd'),
       not_paginated: true,
-      user_id: authStore().user.user_id
+      user_id: authStore().user?.user_id
     }
   })
 

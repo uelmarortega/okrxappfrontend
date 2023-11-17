@@ -44,18 +44,14 @@
 
           <InfiniteScroll
             v-if="loaded && !selectedDepartment"
-            :query="{}"
+            :query="{ search: searchInput }"
             :store="departmentStore()"
             identifier-field="department_id"
-            class="!absolute w-full max-h-[350px] top-full translate-y-[1px]"
+            class="max-h-[350px] bg-white border-t"
           >
             <template v-slot:body="item">
               <!-- Filter departments based on search input -->
-              <div
-                class="cursor-pointer px-3 py-1"
-                @click="selectDepartment(item)"
-                v-if="item.name.toLowerCase().includes(searchInput.toLowerCase())"
-              >
+              <div class="cursor-pointer px-3 py-1" @click="selectDepartment(item)">
                 {{ item.name }}
               </div>
             </template>
@@ -68,7 +64,7 @@
 
 <script setup lang="ts">
 //npm dependencies
-import { ref, computed, watch } from 'vue'
+import { ref } from 'vue'
 import { Button } from 'flowbite-vue'
 
 // common components
@@ -94,6 +90,7 @@ function loadDepartment() {
 }
 
 function unselect() {
+  emits('departmentSelected', null)
   selectedDepartment.value = null
 }
 </script>

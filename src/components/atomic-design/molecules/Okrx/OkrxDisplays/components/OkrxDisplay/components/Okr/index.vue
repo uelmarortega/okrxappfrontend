@@ -1,27 +1,33 @@
 <template>
   <div>
     <div class="rounded">
-      <ObjectiveStatement @showKeyResult="focusOnKeyResult" @showXFactor="showXFactors" :okrx="okrx" :okrxDisplay="okrxDisplay"
-        :inputClass="isKeyResultVisible ? 'border-b rounded-b-none' : ''" :isKeyResultVisible="isKeyResultVisible"
-        :isXFactorsVisible="isXFactorsVisible" />
+      <ObjectiveStatement
+        @showKeyResult="focusOnKeyResult"
+        @showXFactor="showXFactors"
+        :okrx="okrx"
+        :okrxDisplay="okrxDisplay"
+        :inputClass="isKeyResultVisible ? 'border-b rounded-b-none' : ''"
+        :isKeyResultVisible="isKeyResultVisible"
+        :isXFactorsVisible="isXFactorsVisible"
+      />
       <KeyResult ref="keyResult" v-if="isKeyResultVisible" :okrx="okrx" />
     </div>
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, nextTick, ref, watch, type PropType } from 'vue';
+import { computed, nextTick, ref, watch, type PropType } from 'vue'
 
 // store
-import { okrxStore } from '@/stores/okrx/okrx';
+import { okrxStore } from '@/stores/okrx/okrx'
 
 // types
-import type { Okrx } from '@/types/Okrx/Okrx';
+import type { Okrx } from '@/types/Okrx/Okrx'
 
 // relative components
-import ObjectiveStatement from './components/ObjectiveStatement/index.vue';
-import KeyResult from './components/KeyResult/index.vue';
-import type { OkrxDisplay } from '@/types/Okrx/OkrxDisplay';
+import ObjectiveStatement from './components/ObjectiveStatement/index.vue'
+import KeyResult from './components/KeyResult/index.vue'
+import type { OkrxDisplay } from '@/types/Okrx/OkrxDisplay'
 
 const props = defineProps({
   okrx: {
@@ -43,10 +49,12 @@ const xFactorsVue: any = ref(null)
 // computed
 const okrxId = computed(() => props.okrx.okrx_id)
 const xFactors = computed(() => {
-  return okrxStore().entries.filter((entry: any) => entry.type == 'xfactor' && entry.parent_id == okrxId.value).sort((a: any, b: any) => a.order - b.order)
+  return okrxStore()
+    .entries.filter((entry: any) => entry.type == 'xfactor' && entry.parent_id == okrxId.value)
+    .sort((a: any, b: any) => a.order - b.order)
 })
 
-// functions
+// methods
 function focusOnKeyResult() {
   isKeyResultVisible.value = true
 
@@ -63,17 +71,25 @@ function showXFactors() {
   })
 }
 
-watch(() => props.okrx.key_result_statement, () => {
-  if (props.okrx.key_result_statement) {
-    isKeyResultVisible.value = true
-  }
-}, { immediate: true })
+watch(
+  () => props.okrx.key_result_statement,
+  () => {
+    if (props.okrx.key_result_statement) {
+      isKeyResultVisible.value = true
+    }
+  },
+  { immediate: true }
+)
 
-watch(() => xFactors, () => {
-  if (xFactors.value.length > 0) {
-    isXFactorsVisible.value = true
+watch(
+  () => xFactors,
+  () => {
+    if (xFactors.value.length > 0) {
+      isXFactorsVisible.value = true
+    }
+  },
+  {
+    immediate: true
   }
-}, {
-  immediate: true
-})
+)
 </script>

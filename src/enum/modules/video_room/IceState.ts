@@ -4,7 +4,7 @@ enum IceState {
   Checking = 'checking',
   Connected = 'connected',
   Failed = 'failed',
-  Disconnected = 'disconnected',
+  Disconnected = 'disconnected'
 }
 
-export default IceState;
+export default IceState

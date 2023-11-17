@@ -5,10 +5,7 @@
 </template>
 
 <script setup lang="ts">
-//npm dependencies
-import { addDays, isSameWeek } from 'date-fns'
-
-const props = defineProps({
+defineProps({
   week: {
     type: Object,
     required: true
@@ -18,8 +15,8 @@ const props = defineProps({
     default: 100
   },
   filter: {
-    type: Object,
-    required: true
+    type: Object
+    // required: true
   }
 })
 </script>

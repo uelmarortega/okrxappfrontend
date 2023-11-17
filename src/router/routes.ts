@@ -1,13 +1,6 @@
-// npm dependencies
-import { computed, ref } from 'vue';
-import { useRoute, useRouter } from 'vue-router'
+import { type RouteRecordRaw } from 'vue-router'
 
-// store
-import { userStore } from '@/stores/user';
-
-const userName = computed(() => userStore().entries.find((i: any) => i.user_id == 4)?.profile.full_name)
-
-export default [
+export default <RouteRecordRaw[]>[
   {
     path: '/',
     name: 'login',
@@ -37,14 +30,14 @@ export default [
       {
         path: 'calendar',
         name: 'calendar',
-        component: () => import('@/views/Organization/children/Calendar/index.vue'),
+        component: () => import('@/views/Organization/children/Calendar/index.vue')
       },
       {
         path: 'huddles',
         name: 'huddles',
         meta: { label: 'Huddles' },
         component: () => import('@/views/Organization/children/Huddles/index.vue'),
-        redirect: { name: "huddles.list" },
+        redirect: { name: 'huddles.list' },
         children: [
           {
             path: 'list',
@@ -54,53 +47,113 @@ export default [
           {
             path: ':huddle_id',
             name: 'huddle',
-            component: () => import('@/views/Organization/children/Huddles/children/Detail/index.vue'),
-            redirect: { name: "huddle.main" },
+            component: () =>
+              import('@/views/Organization/children/Huddles/children/Detail/index.vue'),
+            redirect: { name: 'huddle.main' },
             children: [
               {
                 path: 'main',
                 name: 'huddle.main',
-                component: () => import('@/views/Organization/children/Huddles/children/Detail/children/Main/index.vue'),
-                redirect: { name: "huddle.main.task_priorities" },
+                component: () =>
+                  import(
+                    '@/views/Organization/children/Huddles/children/Detail/children/Main/index.vue'
+                  ),
+                redirect: { name: 'huddle.main.task_priorities' },
                 children: [
                   {
                     path: 'task_priorities',
                     name: 'huddle.main.task_priorities',
-                    component: () => import('@/views/Organization/children/Huddles/children/Detail/children/Main/children/TaskPriorities/index.vue')
+                    component: () =>
+                      import(
+                        '@/views/Organization/children/Huddles/children/Detail/children/Main/children/TaskPriorities/index.vue'
+                      )
                   },
-                ],
-              },
-            ],
+                  {
+                    path: 'power_moves',
+                    name: 'huddle.main.power_moves',
+                    component: () =>
+                      import(
+                        '@/views/Organization/children/Huddles/children/Detail/children/Main/children/PowerMoves/index.vue'
+                      )
+                  },
+                  {
+                    path: 'kpis',
+                    name: 'huddle.main.kpis',
+                    component: () =>
+                      import(
+                        '@/views/Organization/children/Huddles/children/Detail/children/Main/children/Kpis/index.vue'
+                      )
+                  },
+                  {
+                    path: 'history',
+                    name: 'huddle.main.history',
+                    component: () =>
+                      import(
+                        '@/views/Organization/children/Huddles/children/Detail/children/Main/children/History/index.vue'
+                      )
+                  },
+                  {
+                    path: 'okrxs',
+                    name: 'huddle.main.okrxs',
+                    component: () =>
+                      import(
+                        '@/views/Organization/children/Huddles/children/Detail/children/Main/children/Okrxs/index.vue'
+                      )
+                  }
+                ]
+              }
+            ]
           },
           {
             path: 'create',
             name: 'huddles.create',
-            component: () => import('@/views/Organization/children/Huddles/children/Create/index.vue'),
+            component: () =>
+              import('@/views/Organization/children/Huddles/children/Create/index.vue'),
             meta: { label: 'Create New' },
             redirect: { name: 'huddles.create.general' },
             children: [
               {
-                path: 'general', name: 'huddles.create.general',
-                component: () => import('@/views/Organization/children/Huddles/children/Create/children/General/index.vue'),
+                path: 'general',
+                name: 'huddles.create.general',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/Huddles/children/Create/children/General/index.vue'
+                  )
               },
               {
-                path: 'members', name: 'huddles.create.members',
-                component: () => import('@/views/Organization/children/Huddles/children/Create/children/Members/index.vue'),
+                path: 'members',
+                name: 'huddles.create.members',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/Huddles/children/Create/children/Members/index.vue'
+                  )
               },
               {
-                path: 'schedule', name: 'huddles.create.schedule',
-                component: () => import('@/views/Organization/children/Huddles/children/Create/children/Schedule/index.vue'),
+                path: 'schedule',
+                name: 'huddles.create.schedule',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/Huddles/children/Create/children/Schedule/index.vue'
+                  )
               },
               {
-                path: 'purpose', name: 'huddles.create.purpose',
-                component: () => import('@/views/Organization/children/Huddles/children/Create/children/Purpose/index.vue'),
+                path: 'purpose',
+                name: 'huddles.create.purpose',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/Huddles/children/Create/children/Purpose/index.vue'
+                  )
               },
               {
-                path: 'misc', name: 'huddles.create.misc',
-                component: () => import('@/views/Organization/children/Huddles/children/Create/children/Misc/index.vue'),
+                path: 'misc',
+                name: 'huddles.create.misc',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/Huddles/children/Create/children/Misc/index.vue'
+                  )
               }
-            ],
-          },
+            ]
+          }
         ]
       },
       {
@@ -113,69 +166,202 @@ export default [
           {
             path: 'list',
             name: 'one_on_ones.list',
-            component: () => import('@/views/Organization/children/OneOnOnes/children/OneOnOnes/List/index.vue'),
+            component: () =>
+              import('@/views/Organization/children/OneOnOnes/children/List/index.vue')
           },
           {
             path: 'create',
             name: 'one_on_ones.create',
-            component: () => import('@/views/Organization/children/OneOnOnes/children/Create/index.vue'),
+            component: () =>
+              import('@/views/Organization/children/OneOnOnes/children/Create/index.vue'),
             meta: { label: 'Create New' },
             redirect: { name: 'one_on_ones.create.general' },
             children: [
               {
-                path: 'general', name: 'one_on_ones.create.general',
-                component: () => import('@/views/Organization/children/OneOnOnes/children/Create/children/General/index.vue'),
+                path: 'general',
+                name: 'one_on_ones.create.general',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/OneOnOnes/children/Create/children/General/index.vue'
+                  )
               },
               {
-                path: 'schedule', name: 'one_on_ones.create.schedule',
-                component: () => import('@/views/Organization/children/OneOnOnes/children/Create/children/Schedule/index.vue'),
+                path: 'schedule',
+                name: 'one_on_ones.create.schedule',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/OneOnOnes/children/Create/children/Schedule/index.vue'
+                  )
               },
               {
-                path: 'macro', name: 'one_on_ones.create.macro',
-                component: () => import('@/views/Organization/children/OneOnOnes/children/Create/children/Macro/index.vue'),
+                path: 'macro',
+                name: 'one_on_ones.create.macro',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/OneOnOnes/children/Create/children/Macro/index.vue'
+                  )
               }
-            ],
+            ]
           },
-
+          {
+            path: ':one_on_one_id',
+            name: 'one_on_one',
+            component: () =>
+              import('@/views/Organization/children/OneOnOnes/children/Detail/index.vue'),
+            redirect: { name: 'one_on_one.main' },
+            children: [
+              {
+                path: 'main',
+                name: 'one_on_one.main',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/OneOnOnes/children/Detail/children/Main/index.vue'
+                  )
+              },
+              {
+                path: 'check_in',
+                name: 'one_on_one.check_in',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/OneOnOnes/children/Detail/children/CheckIn/index.vue'
+                  )
+              },
+              {
+                path: 'okrxs',
+                name: 'one_on_one.okrxs',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/OneOnOnes/children/Detail/children/Okrxs/index.vue'
+                  )
+              },
+              {
+                path: 'agendas',
+                name: 'one_on_one.agendas',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/OneOnOnes/children/Detail/children/Agendas/index.vue'
+                  )
+              },
+              {
+                path: 'action_items',
+                name: 'one_on_one.action_items',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/OneOnOnes/children/Detail/children/ActionItems/index.vue'
+                  )
+              },
+              {
+                path: 'task_priorities',
+                name: 'one_on_one.task_priorities',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/OneOnOnes/children/Detail/children/TaskPriorities/index.vue'
+                  )
+              }
+            ]
+          }
         ]
       },
       {
-        path: 'win_wins',
-        name: 'win_wins',
+        path: 'win_win_reports',
+        name: 'win_win_reports',
         meta: { label: 'WIN:WIN Agreements' },
-        component: () => import('@/views/Organization/children/WinWins/index.vue'),
-        redirect: { name: 'win_wins.list' },
+        component: () => import('@/views/Organization/children/WinWinReports/index.vue'),
+        redirect: { name: 'win_win_reports.list' },
         children: [
           {
             path: 'list',
-            name: 'win_wins.list',
-            component: () => import('@/views/Organization/children/WinWins/children/List/index.vue'),
+            name: 'win_win_reports.list',
+            component: () =>
+              import('@/views/Organization/children/WinWinReports/children/List/index.vue')
           },
           {
             path: 'create',
-            name: 'win_wins.create',
-            component: () => import('@/views/Organization/children/WinWins/children/Create/index.vue'),
+            name: 'win_win_reports.create',
+            component: () =>
+              import('@/views/Organization/children/WinWinReports/children/Create/index.vue'),
             meta: { label: 'Create New' },
-            redirect: { name: 'win_wins.create.general' },
+            redirect: { name: 'win_win_reports.create.general' },
             children: [
               {
-                path: 'overview', name: 'win_wins.create.general',
-                component: () => import('@/views/Organization/children/WinWins/children/Create/General/index.vue'),
+                path: 'overview',
+                name: 'win_win_reports.create.general',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/WinWinReports/children/Create/General/index.vue'
+                  )
               },
               {
-                path: 'schedule', name: 'win_wins.create.schedule',
-                component: () => import('@/views/Organization/children/WinWins/children/Create/Schedule/index.vue'),
+                path: 'schedule',
+                name: 'win_win_reports.create.schedule',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/WinWinReports/children/Create/Schedule/index.vue'
+                  )
               },
               {
-                path: 'feedback_forms', name: 'win_wins.create.feedback_forms',
-                component: () => import('@/views/Organization/children/WinWins/children/Create/FeedbackForms/index.vue'),
+                path: 'feedback_forms',
+                name: 'win_win_reports.create.feedback_forms',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/WinWinReports/children/Create/FeedbackForms/index.vue'
+                  )
               },
               {
-                path: 'components', name: 'win_wins.create.components',
-                component: () => import('@/views/Organization/children/WinWins/children/Create/Components/index.vue'),
+                path: 'components',
+                name: 'win_win_reports.create.components',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/WinWinReports/children/Create/Components/index.vue'
+                  )
               }
-            ],
+            ]
           },
+          {
+            path: ':win_win_report_id',
+            name: 'win_win_report',
+            component: () =>
+              import('@/views/Organization/children/WinWinReports/children/Detail/index.vue'),
+            redirect: { name: 'win_win_report.huddle_statistics' },
+            meta: { label: 'Detail' },
+            children: [
+              {
+                path: 'huddle_statistics',
+                name: 'win_win_report.huddle_statistics',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/WinWinReports/children/Detail/children/HuddleStatistics/index.vue'
+                  )
+              },
+              {
+                path: 'okrx',
+                name: 'win_win_report.okrx',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/WinWinReports/children/Detail/children/Okrx/index.vue'
+                  )
+              },
+              {
+                path: 'tsd_feedback',
+                name: 'win_win_report.tsd_feedback',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/WinWinReports/children/Detail/children/TsdFeedback/index.vue'
+                  ),
+                redirect: { name: 'win_win_report.tsd_feedback.forms' },
+                children: [
+                  {
+                    path: 'forms',
+                    name: 'win_win_report.tsd_feedback.forms',
+                    component: () =>
+                      import(
+                        '@/views/Organization/children/WinWinReports/children/Detail/children/TsdFeedback/children/Forms/index.vue'
+                      )
+                  }
+                ]
+              }
+            ]
+          }
         ]
       },
       {
@@ -188,39 +374,98 @@ export default [
           {
             path: 'list',
             name: 'retrospectives.list',
-            component: () => import('@/views/Organization/children/Retrospectives/children/List/index.vue'),
+            component: () =>
+              import('@/views/Organization/children/Retrospectives/children/List/index.vue')
           },
           {
             path: 'create',
             name: 'retrospectives.create',
-            component: () => import('@/views/Organization/children/Retrospectives/children/Create/index.vue'),
+            component: () =>
+              import('@/views/Organization/children/Retrospectives/children/Create/index.vue'),
             redirect: { name: 'retrospectives.create.general' },
             meta: { label: 'Create New' },
             children: [
               {
-                path: 'general', name: 'retrospectives.create.general',
-                component: () => import('@/views/Organization/children/Retrospectives/children/Create/General/index.vue'),
+                path: 'general',
+                name: 'retrospectives.create.general',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/Retrospectives/children/Create/General/index.vue'
+                  )
               },
               {
-                path: 'participants', name: 'retrospectives.create.participants',
-                component: () => import('@/views/Organization/children/Retrospectives/children/Create/Participants/index.vue'),
+                path: 'participants',
+                name: 'retrospectives.create.participants',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/Retrospectives/children/Create/Participants/index.vue'
+                  )
               },
               {
-                path: 'retro_format', name: 'retrospectives.create.retro_format',
-                component: () => import('@/views/Organization/children/Retrospectives/children/Create/RetroFormat/index.vue'),
+                path: 'retro_format',
+                name: 'retrospectives.create.retro_format',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/Retrospectives/children/Create/RetroFormat/index.vue'
+                  )
               },
               {
-                path: 'misc', name: 'retrospectives.create.misc',
-                component: () => import('@/views/Organization/children/Retrospectives/children/Create/Misc/index.vue'),
+                path: 'misc',
+                name: 'retrospectives.create.misc',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/Retrospectives/children/Create/Misc/index.vue'
+                  )
               }
-            ],
+            ]
           },
+          {
+            path: ':retrospective_id',
+            name: 'retrospective',
+            component: () =>
+              import('@/views/Organization/children/Retrospectives/children/Detail/index.vue'),
+            redirect: { name: 'retrospective.introduction' },
+            children: [
+              {
+                path: 'introduction',
+                name: 'retrospective.introduction',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/Retrospectives/children/Detail/children/Introduction/index.vue'
+                  )
+              },
+              {
+                path: 'entries',
+                name: 'retrospective.entries',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/Retrospectives/children/Detail/children/RetroEntries/index.vue'
+                  )
+              },
+              {
+                path: 'voting',
+                name: 'retrospective.voting',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/Retrospectives/children/Detail/children/Voting/index.vue'
+                  )
+              },
+              {
+                path: 'action_items',
+                name: 'retrospective.action_items',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/Retrospectives/children/Detail/children/ActionItems/index.vue'
+                  )
+              }
+            ]
+          }
         ]
       },
       {
         path: 'goal-canvas',
         name: 'goal-canvas',
-        component: () => import('@/views/Organization/children/GoalCanvas/index.vue'),
+        component: () => import('@/views/Organization/children/GoalCanvas/index.vue')
       },
       {
         path: 'members',
@@ -232,52 +477,202 @@ export default [
           {
             path: 'list',
             name: 'members.list',
-            component: () => import('@/views/Organization/children/TeamMembers/children/List/index.vue'),
+            component: () =>
+              import('@/views/Organization/children/TeamMembers/children/List/index.vue')
           },
 
           {
             path: ':member_id',
             name: 'member',
-            component: () => import('@/views/Organization/children/TeamMembers/children/Detail/index.vue'),
+            component: () =>
+              import('@/views/Organization/children/TeamMembers/children/Detail/index.vue'),
             redirect: { name: 'member.profile' },
             children: [
               {
                 path: 'profile',
                 name: 'member.profile',
-                component: () => import('@/views/Organization/children/TeamMembers/children/Detail/children/Profile/index.vue'),
+                component: () =>
+                  import(
+                    '@/views/Organization/children/TeamMembers/children/Detail/children/Profile/index.vue'
+                  )
               },
-             
+              {
+                path: 'employment',
+                name: 'member.employment',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/TeamMembers/children/Detail/children/Employment/index.vue'
+                  ),
+                redirect: { name: 'member.employment.general' },
+                children: [
+                  {
+                    path: 'general',
+                    name: 'member.employment.general',
+                    component: () =>
+                      import(
+                        '@/views/Organization/children/TeamMembers/children/Detail/children/Employment/children/General/index.vue'
+                      )
+                  },
+                  {
+                    path: 'dependents',
+                    name: 'member.employment.dependents',
+                    component: () =>
+                      import(
+                        '@/views/Organization/children/TeamMembers/children/Detail/children/Employment/children/Dependents/index.vue'
+                      )
+                  },
+                  {
+                    path: 'compensation_and_benefits',
+                    name: 'member.employment.compensation_and_benefits',
+                    component: () =>
+                      import(
+                        '@/views/Organization/children/TeamMembers/children/Detail/children/Employment/children/CompensationAndBenefits/index.vue'
+                      )
+                  },
+                  {
+                    path: 'requirements',
+                    name: 'member.employment.requirements',
+                    component: () =>
+                      import(
+                        '@/views/Organization/children/TeamMembers/children/Detail/children/Employment/children/Requirements/index.vue'
+                      )
+                  },
+                  {
+                    path: 'offboarding',
+                    name: 'member.employment.offboarding',
+                    component: () =>
+                      import(
+                        '@/views/Organization/children/TeamMembers/children/Detail/children/Employment/children/Offboarding/index.vue'
+                      )
+                  },
+                  {
+                    path: 'performance_record',
+                    name: 'member.employment.performance_record',
+                    component: () =>
+                      import(
+                        '@/views/Organization/children/TeamMembers/children/Detail/children/Employment/children/PerformanceRecord/index.vue'
+                      )
+                  }
+                ]
+              },
               {
                 path: 'preferences',
                 name: 'member.preferences',
-                component: () => import('@/views/Organization/children/TeamMembers/children/Detail/children/Preferences/index.vue'),
+                component: () =>
+                  import(
+                    '@/views/Organization/children/TeamMembers/children/Detail/children/Preferences/index.vue'
+                  )
+              }
+            ]
+          }
+        ]
+      },
+      {
+        path: 'report_outs',
+        name: 'report_outs',
+        meta: { label: 'Report Outs' },
+        component: () => import('@/views/Organization/children/ReportOuts/index.vue'),
+        redirect: { name: 'report_outs.list' },
+        children: [
+          {
+            path: 'list',
+            name: 'report_outs.list',
+            component: () =>
+              import('@/views/Organization/children/ReportOuts/children/List/index.vue')
+          },
+          {
+            path: ':report_out_id',
+            name: 'report_out',
+            component: () =>
+              import('@/views/Organization/children/ReportOuts/children/Detail/index.vue'),
+            redirect: { name: 'report_outs.wins' },
+            children: [
+              {
+                path: 'wins',
+                name: 'report_outs.wins',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/ReportOuts/children/Detail/children/Wins/index.vue'
+                  )
               },
               {
-                path: 'preferences',
-                name: 'member.employment',
-                component: () => import('@/views/Organization/children/TeamMembers/children/Detail/children/Employment/index.vue'),
+                path: 'okrxs',
+                name: 'report_outs.okrxs',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/ReportOuts/children/Detail/children/Okrxs/index.vue'
+                  )
               },
-            ],
+              {
+                path: 'kpis',
+                name: 'report_outs.kpis',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/ReportOuts/children/Detail/children/Kpis/index.vue'
+                  )
+              }
+            ]
           },
+          {
+            path: 'create',
+            name: 'report_outs.create',
+            component: () =>
+              import('@/views/Organization/children/ReportOuts/children/Create/index.vue'),
+            meta: { label: 'Create New' },
+            redirect: { name: 'report_outs.create.general' },
+            children: [
+              {
+                path: 'general',
+                name: 'report_outs.create.general',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/ReportOuts/children/Create/children/General/index.vue'
+                  )
+              },
+              {
+                path: 'reporting_groups',
+                name: 'report_outs.create.reporting_groups',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/ReportOuts/children/Create/children/ReportingGroup/index.vue'
+                  )
+              },
+              {
+                path: 'collaboratos',
+                name: 'report_outs.create.collaborators',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/ReportOuts/children/Create/children/Collaborators/index.vue'
+                  )
+              }
+            ]
+          }
         ]
-        },
+      },
+
       {
         path: 'reporting',
         name: 'reporting',
         meta: { label: 'Reports' },
         component: () => import('@/views/Organization/children/Reports/index.vue'),
-        redirect: { name: 'report_outs.index' },
+        redirect: { name: 'huddle.index' },
         children: [
           {
-            path: 'report_outs',
-            name: 'report_outs.index',
-            meta: { label: 'Report Out' },
-            component: () => import('@/views/Organization/children/Reports/children/ReportOuts/children/List/index.vue'),
+            path: 'huddle',
+            name: 'huddle.index',
+            meta: { label: 'Huddle' },
+            component: () =>
+              import(
+                '@/views/Organization/children/Reports/children/ReportOuts/children/List/index.vue'
+              ),
             children: [
               {
                 path: '/',
-                name: 'report_outs.list',
-                component: () => import('@/views/Organization/children/Reports/children/ReportOuts/children/List/index.vue'),
+                name: 'huddle.list',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/Reports/children/ReportOuts/children/List/index.vue'
+                  )
               }
             ]
           }
@@ -285,14 +680,65 @@ export default [
       },
       {
         path: 'settings',
+        meta: { label: 'Settings' },
         name: 'settings',
         component: () => import('@/views/Organization/children/Settings/index.vue'),
+        redirect: { name: 'settings.general' },
+        children: [
+          {
+            path: 'general',
+            name: 'settings.general',
+            meta: { label: 'General' },
+            component: () =>
+              import('@/views/Organization/children/Settings/children/General/index.vue')
+          },
+          {
+            path: 'macro_instructions',
+            name: 'settings.macro_instructions',
+            meta: { label: 'Macro Instructions' },
+            redirect: { name: 'settings.macro_instructions.list' },
+            component: () =>
+              import('@/views/Organization/children/Settings/children/MacroInstructions/index.vue'),
+            children: [
+              {
+                path: 'list',
+                name: 'settings.macro_instructions.list',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/Settings/children/MacroInstructions/children/List/index.vue'
+                  )
+              },
+              {
+                path: 'tsd_feedback',
+                name: 'settings.macro_instructions.tsd_feedback',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/Settings/children/MacroInstructions/children/TsdFeedback/index.vue'
+                  )
+              }
+            ]
+          },
+          {
+            path: 'reels',
+            name: 'settings.reels',
+            meta: { label: 'Video Reels' },
+            component: () =>
+              import('@/views/Organization/children/Settings/children/Reels/index.vue')
+          },
+        ]
       },
+
+      {
+        path: 'win_win_report_tsd_feedback_form/:win_win_report_id/:tsd_feedback_form_id',
+        name: 'tsd_feedback_form',
+        component: () =>
+          import('@/views/Organization/children/WinWinReportTsdFeedbackForm/index.vue')
+      }
     ]
   },
   {
     path: '/:catchAll(.*)',
     name: 'not-found',
     component: () => import('@/views/PageNotFound.vue')
-  },
+  }
 ]

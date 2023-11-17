@@ -1,7 +1,11 @@
 <template>
   <Modal @hidden="hidden" ref="modal">
     <div class="h-[700px] w-[1000px] bg-white rounded relative">
-      <VideoPlayer class="rounded absolute object-cover w-[100%] h-[100%]" :video-feed="videoFeed" :is-self="isSelf" />
+      <VideoPlayer
+        class="rounded absolute object-cover w-[100%] h-[100%]"
+        :video-feed="videoFeed"
+        :is-self="isSelf"
+      />
       <div class="flex items-center text-white px-6 py-4 relative">
         <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer text-lg" @click="hide" />
       </div>
@@ -10,22 +14,27 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref, type PropType } from 'vue';
+import { ref, type PropType } from 'vue'
 
 // common components
-import Modal from '@/components/atomic-design/molecules/Modal.vue';
+import Modal from '@/components/atomic-design/molecules/Modal.vue'
 
 // relative components
-import VideoPlayer from './VideoPlayer.vue';
-import type RemoteFeed from '@/lib/WebRtc/Handles/RemoteFeed';
+import VideoPlayer from './VideoPlayer.vue'
+import type RemoteFeed from '@/lib/WebRtc/Handles/RemoteFeed'
 
 const props = defineProps({
   videoFeed: {
     type: Object as PropType<RemoteFeed>,
-    required: false,
+    required: false
   },
   isSelf: {
-    type: Boolean,
+    type: Boolean
+  },
+  currentSubstream: {
+    type: Number,
+    required: false,
+    default: 0
   }
 })
 
@@ -52,8 +61,8 @@ function hide() {
 function hidden() {
   // decrease video feed substream quality to 0
   if (props.videoFeed) {
-      props.videoFeed.setCurrentSubstream(0, true)
-    }
+    props.videoFeed.setCurrentSubstream(props.currentSubstream, true)
+  }
 }
 
 defineExpose({

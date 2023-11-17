@@ -1,6 +1,11 @@
 import useCrud from '@/composables/pinia/useCrud'
 import { defineStore } from 'pinia'
 import { userStore } from '../user'
+import { authStore } from '../auth'
+import { sessionStore } from '../session/session'
+import { videoRoomStore } from '../video_room/video_room'
+import type { WinWinReport } from '@/types/WinWinReport/WinWinReport'
+import { tsdFeedbackStore } from '../tsd_feedback/tsd_feedback'
 
 export const winWinReportStore = defineStore('win_win_report', () => {
   const crud = useCrud({
@@ -16,11 +21,34 @@ export const winWinReportStore = defineStore('win_win_report', () => {
       if (win_win_report.facilitator) {
         userStore().insert(win_win_report.facilitator)
       }
+      if (win_win_report.todays_session) {
+        sessionStore().insert(win_win_report.todays_session)
+      }
+      if (win_win_report.latest_session) {
+        sessionStore().insert(win_win_report.latest_session)
+      }
+      if (win_win_report.video_room) {
+        videoRoomStore().insert(win_win_report.video_room)
+      }
+      if (win_win_report.tsd_feedback) {
+        tsdFeedbackStore().insert(win_win_report.tsd_feedback)
+      }
     }
   })
 
+  /**
+   * Listen to Broadcast Channel
+   */
+  const listen = (win_win_report_id: string) => {
+    const channel_name = `organizations.${authStore().currentOrganization
+      ?.organization_id}.win_win_reports.${win_win_report_id}`
+
+    return crud.listen(channel_name)
+  }
+
   return {
-    ...crud
+    ...crud,
+    entries: crud.entries.value as WinWinReport[],
+    listen
   }
 })
-

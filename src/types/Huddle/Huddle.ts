@@ -1,30 +1,33 @@
-import type { Session } from "../Session/Session"
-import type { VideoRoom } from "../VideoRoom/VideoRoom"
-import type { HuddleUser } from "./HuddleUser"
+import type { Schedule } from '../Schedule/Schedule'
+import type { Session } from '../Session/Session'
+import type { VideoRoom } from '../VideoRoom/VideoRoom'
+import type { HuddleUser } from './HuddleUser'
 
 type Huddle = {
-  huddle_id: number,
-  organization_id: number,
-  created_by?: number,
-  video_roomable_id: number,
-  video_roomable_type: string,
+  huddle_id: number
+  organization_id: number
+  created_by?: number
+  video_roomable_id: number
+  video_roomable_type: string
 
-  name: string,
-  team_name: boolean,
-  team_purpose: string,
-  task_priority_format: string,
+  name: string
+  team_name: boolean
+  team_purpose: string
+  task_priority_format: string
 
-  rotated_at: string,
-  rotation_enabled: boolean,
-  rotation_type: string,
-  rotation_frequency: string,
-  default_report_minutes_per_member: number,
+  rotated_at: string
+  rotation_enabled: boolean
+  rotation_type: string
+  rotation_frequency: string
+  default_report_minutes_per_member: number
 
-  scoreboards_display: string,
+  scoreboards_display: string
 
-  huddle_users: HuddleUser[],
-  video_room: VideoRoom,
+  huddle_users: HuddleUser[]
+  video_room: VideoRoom
   todays_session: Session
+  latest_session: Session
+  schedule?: Schedule
 }
 
 export type { Huddle }

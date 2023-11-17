@@ -3,7 +3,6 @@
     ref="scrollbar"
     :options="{ wheelPropagation: false }"
     @ps-y-reach-end="onReachEnd"
-    class="bg-white rounded shadow-md top-[0px] z-50"
   >
     <div v-for="(item, index) in items" :key="identifierField ? item[identifierField] : index">
       <slot name="body" v-bind="item" />
@@ -34,7 +33,7 @@ import type { Store } from '@/types/Store'
 const props = defineProps({
   query: {
     type: Object,
-    required: true
+    default: () => ({})
   },
   store: {
     type: Object as PropType<Store>,
@@ -42,6 +41,10 @@ const props = defineProps({
   },
   identifierField: {
     type: String
+  },
+  containerClass: {
+    type: String,
+    default: ''
   }
 })
 
@@ -50,17 +53,18 @@ const items: any = ref([])
 const meta: any = ref({})
 const abortController: any = ref(null)
 const isBusy = ref(false)
+const scrollbar = ref<typeof PerfectScrollbar>()
 
 // computed
-const hasMore = computed(() => {
-  return meta.value.current_page < meta.value.last_page
-})
+// const hasMore = computed(() => {
+//   return meta.value.current_page < meta.value.last_page
+// })
 
 const noResult = computed(() => {
   return !isBusy.value && items.value.length === 0
 })
 
-// functions
+// methods
 function fetch() {
   if (isBusy.value) return
 
@@ -85,8 +89,9 @@ function fetch() {
     })
 }
 
-function onReachEnd(event: any) {
-  if (meta.value.current_page < meta.value.last_page) {
+function onReachEnd() {
+  // @ts-ignore
+  if (meta.value.current_page < meta.value.last_page && scrollbar.value?.$el.offsetHeight > 0) {
     fetch()
   }
 }
@@ -101,6 +106,11 @@ onUnmounted(() => {
   if (abortController.value) {
     abortController.value.abort()
   }
+})
+
+defineExpose({
+  fetch,
+  reset
 })
 
 watch(

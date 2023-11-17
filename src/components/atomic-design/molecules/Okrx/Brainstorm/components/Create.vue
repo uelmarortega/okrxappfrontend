@@ -1,12 +1,13 @@
 <template>
   <div>
     <input
+      ref="input"
       v-model="form.objective_statement"
       type="text"
       :class="form.errors.any() ? '!border-danger focus:ring-red-500' : ''"
       @keydown.enter="submit"
       @keydown="form.errors.clear('objective_statement')"
-      class="bg-gray-50 border border-dashed border-gray-300 hover:border-gray-500 text-gray-900 text-sm rounded-lg focus:ring-blue-300 focus:border-blue-500 block w-full p-1 px-3 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-300 dark:focus:border-blue-500"
+      class="create-objective-input bg-gray-50 border border-dashed border-gray-300 hover:border-gray-500 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-1 px-3 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
       placeholder="Type your Objective here"
       required
     />
@@ -21,13 +22,11 @@
 <script setup lang="ts">
 // npm dependencies
 import { ref } from 'vue'
-import { Input } from 'flowbite-vue'
 
 // lib
 import Form from '@/lib/Form'
 
 // common components
-import Tooltip from '@/components/atomic-design/atoms/Tooltip.vue'
 import { okrxStore } from '@/stores/okrx/okrx'
 
 const props = defineProps({
@@ -55,7 +54,7 @@ const form: any = ref(
     order: null
   })
 )
-const tooltip: any = ref(null)
+const input = ref<any>()
 
 // function
 function submit() {
@@ -68,8 +67,12 @@ function submit() {
     .then(() => {
       form.value.reset()
     })
-    .catch(() => {
-      tooltip.value.show()
-    })
 }
+function focus() {
+  input.value?.focus()
+}
+
+defineExpose({
+  focus
+})
 </script>

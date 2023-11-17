@@ -155,7 +155,7 @@ export default class MediaDeviceManager extends Emitter {
    */
   listen() {
     try {
-      navigator.mediaDevices.addEventListener('devicechange', (event) => {
+      navigator.mediaDevices.addEventListener('devicechange', () => {
         this.enumerateDevices().then(() => {
           if (this.camera?.label != this.resolveDevice('videoinput')?.label) {
             this.camera = this.resolveDevice('videoinput')

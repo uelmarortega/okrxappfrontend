@@ -1,31 +1,47 @@
 import getSimpleProperties from '@/lib/GetSimpleProperties'
+import { authStore } from '@/stores/auth'
 import axios from 'axios'
 import type { Channel, PresenceChannel } from 'laravel-echo'
 import { ref } from 'vue'
 
 export default function useCrud(options: {
-  allowComplexProps?: boolean | object
+  allowComplexProps?: boolean | object | any
   resource: { identifier: string; path: string }
   seedRelatedModels?: ((arg0: any) => void) | null
 }) {
   const entries = ref<Array<any>>([])
-  const subscription_channels = ref<Array<{ id?: number, name?: string, private_channel: PresenceChannel }>>([])
-  const fetch_histories = ref([])
+  const subscription_channels = ref<
+    Array<{ id?: number | string; name?: string; private_channel: PresenceChannel }>
+  >([])
+  const fetch_histories = ref<any[]>([])
 
   const insert = (entry: { [x: string]: any }) => {
     let found_match = false
-    entries.value.map((i: any , index: number ) => {
+    entries.value.map((i: any, index: number) => {
       if (i[options.resource.identifier] == entry[options.resource.identifier]) {
         found_match = true
-        entries.value[index] = {
-          ...i,
-          ...options.allowComplexProps === true ? entry : getSimpleProperties(entry, options.allowComplexProps)
-        }
+        const duplicate = { ...entry }
+        delete duplicate[options.resource.identifier]
+        Object.assign(entries.value[index], {
+          ...(options.allowComplexProps === true
+            ? duplicate
+            : getSimpleProperties(duplicate, options.allowComplexProps))
+        })
+        // entries.value[index] = {
+        //   ...i,
+        //   ...(options.allowComplexProps === true
+        //     ? entry
+        //     : getSimpleProperties(entry, options.allowComplexProps))
+        // }
       }
     })
 
     if (!found_match) {
-      entries.value.push(options.allowComplexProps === true ? entry : getSimpleProperties(entry, options.allowComplexProps))
+      entries.value.push(
+        options.allowComplexProps === true
+          ? entry
+          : getSimpleProperties(entry, options.allowComplexProps)
+      )
     }
 
     if (options.seedRelatedModels) {
@@ -40,16 +56,28 @@ export default function useCrud(options: {
       entries.value.map((i: { [x: string]: any }, index: number) => {
         if (i[options.resource.identifier] == entry[options.resource.identifier]) {
           match_found = true
-
-          entries.value[index] = {
-            ...i,
-            ...options.allowComplexProps === true ? entry : getSimpleProperties(entry, options.allowComplexProps)
-          }
+          const duplicate = { ...entry }
+          delete duplicate[options.resource.identifier]
+          Object.assign(entries.value[index], {
+            ...(options.allowComplexProps === true
+              ? duplicate
+              : getSimpleProperties(duplicate, options.allowComplexProps))
+          })
+          // entries.value[index] = {
+          //   ...i,
+          //   ...(options.allowComplexProps === true
+          //     ? entry
+          //     : getSimpleProperties(entry, options.allowComplexProps))
+          // }
         }
       })
 
       if (!match_found) {
-        entries.value.push(options.allowComplexProps === true ? entry : getSimpleProperties(entry, options.allowComplexProps))
+        entries.value.push(
+          options.allowComplexProps === true
+            ? entry
+            : getSimpleProperties(entry, options.allowComplexProps)
+        )
       }
 
       if (options.seedRelatedModels) {
@@ -59,7 +87,9 @@ export default function useCrud(options: {
   }
 
   const remove = (entry: { [x: string]: any }) => {
-    const index = entries.value.findIndex((i: any) => i[options.resource.identifier] != entry[options.resource.identifier])
+    const index = entries.value.findIndex(
+      (i: any) => i[options.resource.identifier] == entry[options.resource.identifier]
+    )
 
     if (index != -1) {
       entries.value.splice(index, 1)
@@ -89,17 +119,13 @@ export default function useCrud(options: {
     use_fetch_history
   }: {
     params?: any
-    abort_controller?: AbortController
+    abort_controller?: AbortController | undefined
     use_fetch_history?: Boolean
   } = {}): Promise<{
-    data: {
-      [x: string]
-    }
-    meta: {
-      [x: string]
-    }
+    data: any
+    meta: any
   }> => {
-    return new Promise((resolve, reject) => {
+    return new Promise((resolve: any, reject: any) => {
       /**
        * If use_fetch_history is true, we will only fetch the data if the params doesn't exist in the fetch_histories
        * Match the params and it's attributes to avoid duplicate fetches
@@ -120,7 +146,7 @@ export default function useCrud(options: {
       axios
         .get(import.meta.env.VITE_BACKEND_URL + `/api/${options.resource.path}/`, {
           params,
-          signal: abort_controller ? abort_controller.signal : null
+          signal: abort_controller ? abort_controller.signal : undefined
         })
         .then(({ data }) => {
           merge(data.data)
@@ -137,21 +163,18 @@ export default function useCrud(options: {
     })
   }
 
-  const post = (
-    form: { post: (arg0: string, arg1: { signal: any }) => Promise<{ data: { data: any } }> },
-    abort_controller: any = null
-  ) => {
+  const post = (form: Form, abort_controller: AbortController | undefined = undefined) => {
     return new Promise((resolve, reject) => {
       form
         .post(import.meta.env.VITE_BACKEND_URL + `/api/${options.resource.path}/`, {
           signal: abort_controller ? abort_controller.signal : null
         })
-        .then(({ data: { data } }) => {
+        .then(({ data: { data } }: any) => {
           insert(data)
 
           resolve(data)
         })
-        .catch((error) => {
+        .catch((error: any) => {
           reject(error)
         })
     })
@@ -159,8 +182,8 @@ export default function useCrud(options: {
 
   const patch = (
     id: number,
-    form: { patch: (arg0: string, arg1: { signal: any }) => Promise<{ data: { data: any } }> },
-    abort_controller = null,
+    form: Form,
+    abort_controller: AbortController | null = null,
     immediate: boolean = false
   ) => {
     return new Promise((resolve, reject) => {
@@ -174,25 +197,32 @@ export default function useCrud(options: {
         .patch(import.meta.env.VITE_BACKEND_URL + `/api/${options.resource.path}/` + id, {
           signal: abort_controller ? abort_controller.signal : null
         })
-        .then(({ data: { data } }) => {
+        .then(({ data: { data } }: any) => {
           resolve(data)
-          insert(data)
+
+          if (!immediate) {
+            insert(data)
+          }
         })
-        .catch((error) => {
+        .catch((error: any) => {
           reject(error)
         })
     })
   }
 
-  const destroy = (id: number, params?: any, abort_controller = null) => {
+  const destroy = (
+    id: number,
+    params?: any,
+    abort_controller: AbortController | undefined = undefined
+  ) => {
     return new Promise((resolve, reject) => {
-      const object = {}
+      const object: any = {}
       object[options.resource.identifier] = id
 
       axios
         .delete(import.meta.env.VITE_BACKEND_URL + `/api/${options.resource.path}/` + id, {
           params,
-          signal: abort_controller ? abort_controller.signal : null
+          signal: abort_controller ? abort_controller.signal : undefined
         })
         .then(({ data: { data } }) => {
           remove(object)
@@ -208,18 +238,24 @@ export default function useCrud(options: {
   const listen = (
     id: Number | String
   ): Promise<{ private_channel: Channel; existing?: Boolean }> => {
-    return new Promise((resolve, reject) => {
+    return new Promise((resolve: any, reject: any) => {
       try {
-        let channel = subscription_channels.value.find(
-          (i: { id: any }) => !isNaN(parseInt(id) ? i.id == id : i.name == id)
-        )
+        let channel: any = subscription_channels.value.find((i: any) => {
+          return typeof id != 'string' ? i.id == id : i.name == id
+        })
         if (!channel) {
-          const _channel_name = !isNaN(parseInt(id)) ? `${options.resource.path}.${id}` : id
+          // @ts-ignore
+          const _channel_name: any =
+            typeof id != 'string'
+              ? `organizations.${authStore().currentOrganization?.organization_id}.${
+                  options.resource.path
+                }.${id}`
+              : id
 
           const private_channel = window.Echo.private(_channel_name)
-          .listen('.created', (e: { model: any }) => {
-            insert(e.model)
-          })
+            .listen('.created', (e: { model: any }) => {
+              insert(e.model)
+            })
             .listen('.updated', (e: { model: any }) => {
               insert(e.model)
             })
@@ -231,10 +267,10 @@ export default function useCrud(options: {
             private_channel
           }
 
-          if (!isNaN(parseInt(id))) {
-            channel.id = id
-          } else {
+          if (typeof id == 'string') {
             channel.name = id
+          } else {
+            channel.id = id
           }
 
           subscription_channels.value.push(channel)
@@ -286,6 +322,24 @@ export default function useCrud(options: {
     })
   }
 
+  /**
+   * Bulk store
+   */
+  function bulkStore(form: Form) {
+    return new Promise((resolve: any, reject: any) => {
+      form
+        .post(import.meta.env.VITE_BACKEND_URL + `/api/${options.resource.path}/bulk_store`)
+        .then(({ data }: any) => {
+          merge(data.data)
+
+          resolve(data)
+        })
+        .catch((error: any) => {
+          reject(error)
+        })
+    })
+  }
+
   return {
     entries,
     subscription_channels,
@@ -303,6 +357,7 @@ export default function useCrud(options: {
     patch,
     delete: destroy,
     sort,
+    bulkStore,
 
     // websocket
     listen: listen || listen

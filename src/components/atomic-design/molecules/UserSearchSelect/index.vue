@@ -2,7 +2,7 @@
   <div class="w-100">
     <Dropdown align="right" fullWidth>
       <template #trigger>
-        <div class="relative">
+        <div class="relative" @click="isLoaded = true">
           <div class="relative">
             <div class="avatar-container">
               <UserAvatar v-if="selected" class="rounded-full" :size="32" :user="selected" />
@@ -32,6 +32,7 @@
 
       <template #content>
         <InfiniteScroll
+          v-if="isLoaded"
           :query="query"
           :store="userStore()"
           identifierField="user_id"
@@ -55,8 +56,7 @@
 
 <script setup lang="ts">
 //npm dependencies
-import { ref, computed, watch, type PropType } from 'vue'
-import { Button } from 'flowbite-vue'
+import { ref, computed } from 'vue'
 
 // common components
 import InfiniteScroll from '@/components/atomic-design/molecules/InfiniteScroll.vue'
@@ -77,22 +77,23 @@ const props = defineProps({
     type: String,
     default: 'User'
   },
-  selectedUsers: {
-    type: Object
+  selectedUserIds: {
+    type: Array<Number>
   },
   useSlot: Boolean
 })
 
+const isLoaded = ref(false)
 const query = computed(() => {
   return {
     eager_loads: ['profile'],
     //make sure there's exception in the backend
-    exceptions: props.selectedUsers?.users.map((i) => i.user.user_id)
+    exceptions: props.selectedUserIds
   }
 })
 
 const noImage = computed(() => {
-  return '/src/assets/images/avatar/avatar.svg'
+  return '/images/avatar/avatar.svg'
 })
 
 function select(item: any) {
@@ -102,7 +103,7 @@ function select(item: any) {
 }
 
 function clear() {
-  emits('clearItem')
+  emits('clearItem', selected.value)
   selected.value = null
   searchInput.value = ''
 }

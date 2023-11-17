@@ -4,14 +4,14 @@
 @import './utilities/listed-links.scss';
 @import './utilities/chart.scss';
 @import './utilities/okrx.scss';
-@import "nprogress/nprogress.css";
+@import 'nprogress/nprogress.css';
 @import 'v-calendar/style.css';
+@import "video.js/dist/video-js.css";
 @tailwind base;
-@tailwind components;
 @tailwind utilities;
+@tailwind components;
 
 #app {
   margin: 0 auto;
-  font-weight: normal;
   height: 100vh;
 }

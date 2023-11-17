@@ -1,23 +1,30 @@
 // npm dependencies
-import FormBase from 'vform';
+// @ts-ignore
+import FormBase from 'vform'
 
 export default class Form extends FormBase {
-[x: string]: any;
+  [x: string]: any
+  busy: boolean = false
+
   constructor(data: any = {}) {
-    super(data);
+    super(data)
 
     Object.assign(this, data)
   }
 
   post(...args: any[]) {
-    return super.post(...args);
+    return super.post(...args)
   }
 
   patch(...args: any[]) {
-    return super.patch(...args);
+    return super.patch(...args)
   }
 
   fill(...args: any[]) {
-    return super.fill(...args);
+    return super.fill(...args)
+  }
+
+  reset() {
+    return super.reset()
   }
 }

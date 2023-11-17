@@ -1,13 +1,23 @@
 <template>
   <div>
     <Input
+      ref="input"
       v-model="form[field]"
-      :class="form.errors && form.errors.has(field) ? ' border-danger' : ''"
+      @keydown="form.errors.clear(field)"
+      :disabled="disabled"
+      :class="
+        (form.errors && form.errors.has(field) ? ' !border-danger focus:ring-red-300' : '') +
+        ' ' +
+        inputClass
+      "
       :type="type"
       :placeholder="placeholder"
       :autocomplete="autocomplete"
       :readonly="readonly"
       :name="field"
+      :size="size"
+      :min="min"
+      @enter="$emit('enter')"
     />
     <div
       class="text-danger text-base text-center w-full py-2 mt-2 rounded bg-danger/[.15]"
@@ -17,13 +27,14 @@
     </div>
   </div>
 </template>
-<script setup>
-// dependencies
+<script setup lang="ts">
+// npm dependencies
+import { type PropType, ref } from 'vue'
 
 // atoms
 import Input from '@/components/atomic-design/atoms/Input.vue'
 
-const pros = defineProps({
+defineProps({
   form: {
     type: Object,
     required: true
@@ -45,6 +56,29 @@ const pros = defineProps({
   },
   readonly: {
     type: Boolean
+  },
+  size: {
+    type: String as PropType<'sm' | 'md' | 'lg'>,
+    default: 'md'
+  },
+  inputClass: {
+    type: String,
+    default: ''
+  },
+  disabled: {
+    type: Boolean
+  },
+  min: {
+    type: String,
+    default: ''
+  }
+})
+
+const input = ref<InstanceType<typeof Input>>()
+
+defineExpose({
+  focus: () => {
+    input.value?.focus()
   }
 })
 </script>

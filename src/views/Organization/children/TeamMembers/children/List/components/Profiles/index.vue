@@ -1,13 +1,13 @@
 <template>
   <div class="member-list flex items-center">
     <div>
-      <UserItem class="item" :profile="member" showOnlineIndicator size="40" />
+      <UserItem class="item" :profile="member" size="40" />
     </div>
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 
 // relative components
 import UserItem from './components/UserItem.vue'
@@ -31,6 +31,7 @@ const member: any = computed(() =>
 .member-list {
   .item {
     margin: 0 -10px;
+
     &:first-child {
       margin-left: 0;
     }

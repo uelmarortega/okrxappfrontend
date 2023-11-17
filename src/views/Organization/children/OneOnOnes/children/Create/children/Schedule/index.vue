@@ -6,9 +6,9 @@
         <label for="date_time" class="text-[.875rem] leading-normal text-gray-600 font-normal">
           Date and Time
         </label>
-        <div class="flex items-start w-4/5 space-x-2">
+        <div class="flex items-start space-x-2" id="date_time">
           <div class="">
-            <FormInput :form="form" />
+            <DatePicker :form="form" field="start_date" :expanded="false" />
           </div>
           <div class="">
             <TimeSelect v-model:start-time="form.start_time" v-model:end-time="form.end_time" />
@@ -31,20 +31,20 @@
           <YesNoToggle v-model="form.enable_reminder" label="Send Reminder" />
         </div>
         <p class="text-gray-500 text-sm">Members will be notified before the 1-on-1 starts.</p>
-        <InputMinute v-model="form.remind_minutes" />
+        <InputMinute v-model="form.reminder_minutes" />
       </div>
     </div>
   </div>
 </template>
 
 <script setup>
-import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import YesNoToggle from '@/components/atomic-design/atoms/YesNoToggle.vue'
 import TimeSelect from '@/components/atomic-design/molecules/TimeSelect.vue'
 import InputMinute from '@/components/atomic-design/molecules/InputMinute.vue'
 import Frequency from '@/components/atomic-design/molecules/Frequency.vue'
+import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
 
-const props = defineProps({
+defineProps({
   form: {
     type: Object,
     required: true

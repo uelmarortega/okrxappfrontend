@@ -1,10 +1,10 @@
 <template>
-  <div>
+  <div class="whitespace-nowrap">
     <day
       :day="day"
       :readOnly="readOnly"
       :active="isActive(day)"
-      @click.native="setAsActive(day)"
+      @click.stop="setAsActive(day)"
       v-for="day in days"
       :key="day.alias"
     />

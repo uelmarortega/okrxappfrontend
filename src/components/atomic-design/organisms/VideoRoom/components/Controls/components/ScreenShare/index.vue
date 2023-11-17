@@ -57,7 +57,7 @@ const isActive = computed(() => {
 })
 const isSelf = computed(() => webrtc.value?.screenShareHandle?.isActive)
 
-// functions
+// methods
 function toggleScreenShare() {
   if (!isActive.value) {
     Swal.fire({
@@ -95,7 +95,7 @@ function toggleScreenShare() {
 watch(
   () => remoteFeed.value,
   () => {
-    if (remoteFeed.value && remoteFeed.value.userId != authStore().user.user_id) {
+    if (remoteFeed.value && remoteFeed.value.userId != authStore().user?.user_id) {
       videoRoomStore().setIsScreenShareViewExpandExpanded(true)
     } else {
       videoRoomStore().setIsScreenShareViewExpandExpanded(false)

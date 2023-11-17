@@ -9,12 +9,12 @@
 // npm dependencies
 import { onMounted, ref } from 'vue'
 import { Toggle } from 'flowbite-vue'
-import { videoRoomStore } from '@/stores/video_room/video_room';
+import { videoRoomStore } from '@/stores/video_room/video_room'
 
 // state
 const cameraToggle = ref(false)
 
-// functions
+// methods
 function handleCameraEnabledChange() {
   videoRoomStore().mediaDeviceManager?.setCameraEnabled(cameraToggle.value)
 }

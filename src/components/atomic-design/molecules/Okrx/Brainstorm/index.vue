@@ -12,19 +12,13 @@
     </div>
   </div>
   <div v-else>
-    <Draggable
-      class="relative min-h-[50px]"
-      :list="okrxs"
-      @sorted="handleSorted"
-      :group="'okrx'"
-      handleButtonTop="5px"
-      identifier-field="okrx_id"
-    >
-      <template v-slot:body="item">
-        <Okrx :okrx="item" />
+    <Draggable class="relative min-h-[50px]" :list="okrxs" @sorted="handleSorted" :group="'okrx'" handleButtonTop="5px"
+      identifier-field="okrx_id">
+      <template v-slot:body="{ item }">
+        <Okrx :okrx="item" :stateFilter="stateFilter" :isIncludeRetired="isIncludeRetired" :readOnly="readOnly" />
       </template>
     </Draggable>
-    <Create :okrxableId="okrxableId" :okrxableType="okrxableType" :order="okrxs.length + 1" />
+    <Create v-if="!readOnly" ref="create" :okrxableId="okrxableId" :okrxableType="okrxableType" :order="okrxs.length + 1" />
   </div>
 </template>
 <script setup lang="ts">
@@ -40,6 +34,7 @@ import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
 // relative components
 import Okrx from './components/Okrx/index.vue'
 import Create from './components/Create.vue'
+import Status from '@/enum/modules/okrx/Status'
 
 const props = defineProps({
   okrxableId: {
@@ -49,27 +44,50 @@ const props = defineProps({
   okrxableType: {
     type: String,
     required: true
+  },
+  query: {
+    type: Object,
+    default: () => ({})
+  },
+  stateFilter: {
+    type: Function,
+  },
+  isIncludeRetired: {
+    type: Boolean,
+    default: false
+  },
+  readOnly: {
+    type: Boolean
   }
 })
 
 // state
 const abortController: any = ref(null)
 const isLoading = ref(false)
+const create = ref<typeof Create>()
 
 // computed
 const okrxs: any = computed(() =>
   okrxStore()
     .entries.filter((entry: any) => {
-      return (
-        entry.okrxable_id === props.okrxableId &&
+      let match = entry.okrxable_id === props.okrxableId &&
         entry.okrxable_type === props.okrxableType &&
         entry.type === 'okr'
-      )
+      
+      if (!props.isIncludeRetired) {
+        match = match && entry.status !== Status.Retired
+      }
+
+      if (props.stateFilter) {
+        match = match && props.stateFilter(entry)
+      }
+
+      return match
     })
     .sort((a: any, b: any) => a.order - b.order)
 )
 
-// functions
+// methods
 function fetch() {
   isLoading.value = true
   okrxStore()
@@ -78,7 +96,8 @@ function fetch() {
         okrxable_id: props.okrxableId,
         okrxable_type: props.okrxableType,
         not_paginated: true,
-        eager_loads: ['okrxWaypoints', 'okrxEntries']
+        eager_loads: ['okrxWaypoints', 'okrxEntries'],
+        ...props.query,
       },
       abort_controller: abortController.value,
       use_fetch_history: true
@@ -94,6 +113,15 @@ function handleSorted(data: Array<any>) {
     sort_data: data.map((i: any, index: number) => ({ okrx_id: i.okrx_id, order: index + 1 }))
   })
 }
+
+// create
+function focusCreate() {
+  create.value?.focus()
+}
+
+defineExpose({
+  focusCreate
+})
 
 // watch
 watch(

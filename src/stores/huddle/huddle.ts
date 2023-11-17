@@ -4,6 +4,8 @@ import { huddleUserStore } from './huddle_user'
 import type { Huddle } from '@/types/Huddle/Huddle'
 import { videoRoomStore } from '../video_room/video_room'
 import { sessionStore } from '../session/session'
+import { authStore } from '../auth'
+import { scheduleStore } from '../schedule/schedule'
 
 export const huddleStore = defineStore('huddle', () => {
   const crud = useCrud({
@@ -24,10 +26,29 @@ export const huddleStore = defineStore('huddle', () => {
       if (huddle.latest_session) {
         sessionStore().insert(huddle.latest_session)
       }
+      if (huddle.schedule) {
+        scheduleStore().insert(huddle.schedule)
+      }
     }
   })
 
+  /**
+   * Listen to Broadcast Channel
+   */
+  const listen = (huddle_id: string) => {
+    const channel_name = `organizations.${authStore().currentOrganization
+      ?.organization_id}.huddles.${huddle_id}`
+
+    crud.listen(channel_name).then((channel) => {
+      if (!channel.existing) {
+        huddleUserStore().listen(channel.private_channel)
+      }
+    })
+  }
+
   return {
-    ...crud
+    ...crud,
+    entries: crud.entries.value as Huddle[],
+    listen
   }
 })

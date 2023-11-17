@@ -1,21 +1,21 @@
-import type { User } from "../User/User"
+import type { User } from '../User/User'
 
 type HuddleUser = {
-  huddle_user_id: number,
-  organization_id: number,
-  user_id: number,
-  huddle_id: number,
-  created_by?: number,
+  huddle_user_id: number
+  organization_id: number
+  user_id: number
+  huddle_id: number
+  created_by?: number
 
-  role: string,
-  task_priority_format: boolean,
-  report_minutes: string,
-  order: string,
+  role: string
+  task_priority_format: boolean
+  report_minutes: number
+  order: string
 
-  is_synched: string,
-  synched_huddle_ids: boolean,
+  is_synched: string
+  synched_huddle_ids: boolean
 
-  user: User,
+  user: User
 }
 
 export type { HuddleUser }

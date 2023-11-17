@@ -9,6 +9,7 @@ import useCrud from '@/composables/pinia/useCrud'
 
 // store
 import { taskStore } from './task'
+import { authStore } from '../auth'
 
 export const taskPriorityStore = defineStore('task_priority', () => {
   const current_date = ref(format(new Date(), 'yyyy-MM-dd'))
@@ -25,7 +26,7 @@ export const taskPriorityStore = defineStore('task_priority', () => {
     }
   })
 
-  const destroy = (id: string, params?: any, abort_controller: any = null) => {
+  const destroy = (id: number, params?: any, abort_controller: any = null) => {
     const task_id = crud.entries.value.find(
       (task_priority: any) => task_priority.task_priority_id == id
     )?.task_id
@@ -93,20 +94,25 @@ export const taskPriorityStore = defineStore('task_priority', () => {
    * Listen to Broadcast Channel
    */
   const listen = (huddle_id: Number) => {
-    crud.listen(`huddles.${huddle_id}.task_priorities`).then((channel) => {
-      if (!channel.existing) {
-        channel.private_channel
-          .listen('.taskPriority.created', (e: { model: any }) => {
-            crud.insert(e.model)
-          })
-          .listen('.taskPriority.updated', (e: { model: any }) => {
-            crud.insert(e.model)
-          })
-          .listen('.taskPriority.deleted', (e: { model: any }) => {
-            crud.remove(e.model)
-          })
-      }
-    })
+    crud
+      .listen(
+        `organizations.${authStore().currentOrganization
+          ?.organization_id}.huddles.${huddle_id}.task_priorities`
+      )
+      .then((channel) => {
+        if (!channel.existing) {
+          channel.private_channel
+            .listen('.taskPriority.created', (e: { model: any }) => {
+              crud.insert(e.model)
+            })
+            .listen('.taskPriority.updated', (e: { model: any }) => {
+              crud.insert(e.model)
+            })
+            .listen('.taskPriority.deleted', (e: { model: any }) => {
+              crud.remove(e.model)
+            })
+        }
+      })
   }
 
   /**

@@ -19,10 +19,16 @@ export default function useFullNamePreview() {
       let preview = `<span style="text-transform: capitalize">${okrx.action}</span> <span style="text-transform: capitalize">${okrx.measure}</span> `
 
       if (okrx.start_value) {
-        preview += `from ${useOkrxMeasurementType().getValueWithMeasurementTypeStr(measurement_type, okrx.start_value)} `
+        preview += `from ${useOkrxMeasurementType().getValueWithMeasurementTypeStr(
+          measurement_type,
+          okrx.start_value
+        )} `
       }
 
-      preview += `to ${useOkrxMeasurementType().getValueWithMeasurementTypeStr(measurement_type, okrx.target_value)} by ${end_date}`
+      preview += `to ${useOkrxMeasurementType().getValueWithMeasurementTypeStr(
+        measurement_type,
+        okrx.target_value
+      )} by ${end_date}`
 
       return preview
     }

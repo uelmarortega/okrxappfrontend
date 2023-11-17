@@ -24,32 +24,34 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref } from 'vue';
+import { computed, ref } from 'vue'
 import { Dropdown, ListGroup, ListGroupItem } from 'flowbite-vue'
-import { isBefore, parseISO, startOfDay } from 'date-fns';
-import Swal from 'sweetalert2';
+import { isBefore, parseISO, startOfDay } from 'date-fns'
+import Swal from 'sweetalert2'
 
 // relative components
 import MoveToSpecificDate from './components/MoveToSpecificDate.vue'
-import { taskPriorityStore } from '@/stores/task/task_priority';
+import { taskPriorityStore } from '@/stores/task/task_priority'
 
 const props = defineProps({
   taskPriority: {
     type: Object,
     required: true
-  },
+  }
 })
 
 // state
 const moveToSpecificDate: any = ref(null)
 
 // computed
-const isDatePassed = computed(() => isBefore(parseISO(props.taskPriority.priority_date), startOfDay(new Date)))
+const isDatePassed = computed(() =>
+  isBefore(parseISO(props.taskPriority.priority_date), startOfDay(new Date()))
+)
 const canBeRemoved = computed(() => !isDatePassed.value)
 const canBeMovedToASpecificDate = computed(() => !props.taskPriority.has_catch_up)
 const hasOptions = computed(() => canBeRemoved.value || canBeMovedToASpecificDate.value)
 
-// functions
+// methods
 function moveDate() {
   if (moveToSpecificDate.value) {
     moveToSpecificDate.value.show()
@@ -59,7 +61,7 @@ function moveDate() {
 function remove() {
   Swal.fire({
     title: 'Are you sure?',
-    text: "You can still add this task to your priorities.",
+    text: 'You can still add this task to your priorities.',
     icon: 'warning',
     showCancelButton: true,
     confirmButtonColor: '#3085d6',
@@ -69,14 +71,10 @@ function remove() {
     allowOutsideClick: () => !Swal.isLoading(),
     preConfirm: () => {
       return taskPriorityStore().delete(props.taskPriority.task_priority_id)
-    },
+    }
   }).then((result) => {
     if (result.isConfirmed) {
-      Swal.fire(
-        'Removed!',
-        'Task Priority Removed.',
-        'success'
-      )
+      Swal.fire('Removed!', 'Task Priority Removed.', 'success')
     }
   })
 }

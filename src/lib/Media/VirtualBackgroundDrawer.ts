@@ -7,7 +7,7 @@ export default class VirtualBackgroundDrawer {
   backgroundCanvas!: HTMLCanvasElement
   drawCoordinates!: any
   lastSegmentation: Date = new Date()
-  segmentationResult!: Results|null
+  segmentationResult!: Results | null
 
   constructor(public mediaDeviceManager: MediaDeviceManager) {
     this.initialize()
@@ -22,7 +22,9 @@ export default class VirtualBackgroundDrawer {
     this.setBackground(this.mediaDeviceManager.virtualBackground)
     initializeSelfieSegmentation()
 
-    selfieSegmentation.onResults((results: Results) => { this.handleResults(results) })
+    selfieSegmentation.onResults((results: Results) => {
+      this.handleResults(results)
+    })
   }
 
   /**
@@ -102,7 +104,10 @@ export default class VirtualBackgroundDrawer {
 
     ctx.globalCompositeOperation = 'source-out'
 
-    if (this.backgroundCanvas && this.mediaDeviceManager.virtualBackground != DefaultVirtualBackgrounds.systemBlur) {
+    if (
+      this.backgroundCanvas &&
+      this.mediaDeviceManager.virtualBackground != DefaultVirtualBackgrounds.systemBlur
+    ) {
       ctx.drawImage(
         this.backgroundCanvas,
         this.drawCoordinates.sx,

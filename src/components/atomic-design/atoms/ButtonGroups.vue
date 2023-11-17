@@ -17,8 +17,7 @@ import { computed } from 'vue'
 
 const props = defineProps({
   modelValue: {
-    type: String,
-    default: ''
+    type: [String, Boolean],
   },
   options: {
     type: Array,
@@ -40,6 +39,7 @@ const height = computed(() => {
   } else if (props.size === 'lg') {
     return '!min-h-[36px]'
   }
+  return
 })
 
 function select(newValue) {

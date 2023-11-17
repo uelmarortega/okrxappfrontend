@@ -56,8 +56,8 @@ export class WebRtc {
             interceptor: this.interceptor
           })
         })
-        .catch(() => {
-          console.error('janus init failed')
+        .catch((err) => {
+          console.error('janus init failed', err)
           reject()
         })
     })
@@ -129,12 +129,7 @@ export class WebRtc {
   }
 
   initiateScreenShare() {
-    this.screenShareHandle = new ScreenShare(
-      this.janus,
-      this.userId,
-      this.opaqueId,
-      this.roomId,
-    )
+    this.screenShareHandle = new ScreenShare(this.janus, this.userId, this.opaqueId, this.roomId)
     return this.screenShareHandle.connect()
   }
 

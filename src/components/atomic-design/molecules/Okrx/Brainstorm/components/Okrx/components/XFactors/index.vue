@@ -1,26 +1,40 @@
 <template>
-  <div class="pl-7 pt-3 pb-3 xfactors">
-    <Draggable class="relative" :list="xFactors" @sorted="handleSorted" :group="'xfactors'" handleButtonTop="5px" identifier-field="okrx_id">
-      <template v-slot:body="item">
+  <div class="pl-7 pt-3 pb-3 xfactors" :class="{ 'readonly': readOnly }">
+    <Draggable
+      class="relative"
+      :list="xFactors"
+      @sorted="handleSorted"
+      :group="'xfactors'"
+      handleButtonTop="5px"
+      identifier-field="okrx_id"
+    >
+      <template v-slot:body="{ item }">
         <xFactorVue :okrx="item" />
       </template>
     </Draggable>
-    <Create ref="createVue" :parent-id="parentId" :okrxable-id="okrxableId" :okrxable-type="okrxableType" :order="xFactors.length+1"/>
+    <Create
+      v-if="!readOnly"
+      ref="createVue"
+      :parent-id="parentId"
+      :okrxable-id="okrxableId"
+      :okrxable-type="okrxableType"
+      :order="xFactors.length + 1"
+    />
   </div>
 </template>
 <script setup lang="ts">
 // store
-import { okrxStore } from '@/stores/okrx/okrx';
+import { okrxStore } from '@/stores/okrx/okrx'
 
 // common components
-import Draggable from '@/components/atomic-design/molecules/Draggable.vue';
+import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
 
 // relative components
-import Create from './components/Create.vue';
+import Create from './components/Create.vue'
 import xFactorVue from './components/XFactor/index.vue'
-import { ref } from 'vue';
+import { ref } from 'vue'
 
-const props = defineProps({
+defineProps({
   parentId: {
     type: [String, Number],
     required: true
@@ -37,6 +51,9 @@ const props = defineProps({
     type: Array<object>,
     required: true
   },
+  readOnly: {
+    type: Boolean
+  }
 })
 
 // state
@@ -45,7 +62,7 @@ const createVue: any = ref(null)
 // function
 function handleSorted(data: Array<any>) {
   okrxStore().sort({
-    sort_data: data.map((i: any, index: number) => ({ okrx_id: i.okrx_id, order: index + 1 })),
+    sort_data: data.map((i: any, index: number) => ({ okrx_id: i.okrx_id, order: index + 1 }))
   })
 }
 
@@ -70,6 +87,12 @@ defineExpose({
     background: rgb(216 219 226 / var(--tw-border-opacity));
     height: calc(100% - 30px);
     width: 1px;
+  }
+
+  &.readonly {
+    &::before {
+      height: calc(100% - 143px);
+    }
   }
 }
 </style>

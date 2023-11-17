@@ -5,7 +5,7 @@
       width="16.405"
       height="16.405"
       viewBox="0 0 16.405 16.405"
-      :class="class"
+      :class="$attrs.class"
     >
       <g id="icon-huddle" transform="translate(-0.297 -3.306)">
         <circle
@@ -60,11 +60,11 @@
 <script setup>
 import IconSvg from '@/components/atomic-design/atoms/IconSvg.vue'
 
+defineOptions({
+  inheritAttrs: false
+})
+
 defineProps({
-  class: {
-    type: String,
-    default: ''
-  },
   isMinimized: Boolean,
   isActive: Boolean
 })

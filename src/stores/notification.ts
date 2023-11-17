@@ -16,12 +16,14 @@ export const notificationStore = defineStore('notification', () => {
     entries.value = useMerge().mergeEntries(entries.value, _entries, 'notification_id')
   }
 
-  const fetch = (): Promise<unknown>|undefined => {
+  const fetch = (): Promise<unknown> | undefined => {
     if (!meta.value || (meta.value.last_page > meta.value.current_page && meta.value.total != 0)) {
       return new Promise((resolve, reject) => {
-        const latest_notification = entries.value.sort((a:any,b:any) => a.notification_id - b.notification_id)[0]
-        const params:any = {}
-        
+        const latest_notification = entries.value.sort(
+          (a: any, b: any) => a.notification_id - b.notification_id
+        )[0]
+        const params: any = {}
+
         if (latest_notification) {
           params.earlier_than = latest_notification.notification_id
         }
@@ -43,12 +45,13 @@ export const notificationStore = defineStore('notification', () => {
   }
 
   const listen = () => {
-    if(window.Echo) {
-      window.Echo.private(`App.Models.User.${authStore().user?.user_id}`)
-      .notification((notification: any) => {
-        merge([notification])
-        unread_notifications_count.value++
-      })
+    if (window.Echo) {
+      window.Echo.private(`App.Models.User.${authStore().user?.user_id}`).notification(
+        (notification: any) => {
+          merge([notification])
+          unread_notifications_count.value++
+        }
+      )
     }
   }
 

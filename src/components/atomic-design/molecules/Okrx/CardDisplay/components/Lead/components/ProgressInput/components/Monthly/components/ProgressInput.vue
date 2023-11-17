@@ -1,23 +1,29 @@
 <template>
-  <input @blur="$emit('blur')" ref="input" class="w-full border-0 py-1" @change="submit" v-model="formCurrentVal"
-    type="text" />
+  <input
+    @blur="$emit('blur')"
+    ref="input"
+    class="w-full border-0 py-1"
+    @change="submit"
+    v-model="formCurrentVal"
+    type="text"
+  />
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { type PropType, ref, watch, computed } from 'vue';
-import { parseISO, format } from 'date-fns';
+import { type PropType, ref, watch, computed } from 'vue'
+import { parseISO, format } from 'date-fns'
 
 // types
-import type { Okrx } from '@/types/Okrx/Okrx';
-import type { OkrxEntry } from '@/types/Okrx/OkrxEntry';
-import type { OkrxWaypoint } from '@/types/Okrx/OkrxWaypoint';
+import type { Okrx } from '@/types/Okrx/Okrx'
+import type { OkrxEntry } from '@/types/Okrx/OkrxEntry'
+import type { OkrxWaypoint } from '@/types/Okrx/OkrxWaypoint'
 
 // lib
-import Form from '@/lib/Form';
+import Form from '@/lib/Form'
 
 // composables
-import useStringMath from '@/composables/utils/useStringMath';
-import { okrxEntryStore } from '@/stores/okrx/okrx_entry';
+import useStringMath from '@/composables/utils/useStringMath'
+import { okrxEntryStore } from '@/stores/okrx/okrx_entry'
 
 const emits = defineEmits(['blur'])
 
@@ -37,16 +43,18 @@ const props = defineProps({
   currentWaypoint: {
     type: Object as PropType<OkrxWaypoint>,
     required: true
-  },
+  }
 })
 
 // state
 const input = ref<HTMLElement>()
-const form = ref<Form>(new Form({
-  okrx_id: null,
-  value: null,
-  date: null,
-}))
+const form = ref<Form>(
+  new Form({
+    okrx_id: null,
+    value: null,
+    date: null
+  })
+)
 const formCurrentVal = ref<string>('')
 
 // computed
@@ -65,9 +73,11 @@ const currentDate = computed(() => {
     return start_date
   }
 })
-const currentOkrxEntry = computed(() => props.okrxEntries.find((entry) => entry.date === format(currentDate.value, 'yyyy-MM-dd')))
+const currentOkrxEntry = computed(() =>
+  props.okrxEntries.find((entry) => entry.date === format(currentDate.value, 'yyyy-MM-dd'))
+)
 
-// functions
+// methods
 function submit() {
   if (setFormCurrentVal()) {
     form.value.okrx_id = props.okrx.okrx_id
@@ -92,9 +102,13 @@ function focus() {
   input.value?.focus()
 }
 
-watch(() => props.currentValue, () => {
-  formCurrentVal.value = props.currentValue.toString()
-}, { immediate: true })
+watch(
+  () => props.currentValue,
+  () => {
+    formCurrentVal.value = props.currentValue.toString()
+  },
+  { immediate: true }
+)
 
 defineExpose({
   focus

@@ -30,12 +30,16 @@
             </button>
           </div>
 
-          <InfiniteScroll v-if="loaded && !selectedClient" :query="{}" :store="organizationStore()"
-            identifier-field="organization_id" class="!absolute w-full max-h-[350px] top-full translate-y-[1px]">
+          <InfiniteScroll
+            v-if="loaded && !selectedClient"
+            :store="organizationStore()"
+            :query="{ search: searchInput }"
+            identifier-field="organization_id"
+            class="max-h-[350px] bg-white border-t"
+          >
             <template v-slot:body="item">
               <!-- Filter clients based on search input -->
-              <div class="cursor-pointer px-3 py-1" @click="selectClient(item)"
-                v-if="item.name.toLowerCase().includes(searchInput.toLowerCase())">
+              <div class="cursor-pointer px-3 py-1 hover:bg-gray-200" @click="selectClient(item)">
                 {{ item.name }}
               </div>
             </template>
@@ -48,7 +52,7 @@
 
 <script setup lang="ts">
 //npm dependencies
-import { ref, computed, watch } from 'vue'
+import { ref } from 'vue'
 import { Button } from 'flowbite-vue'
 
 // common components
@@ -74,6 +78,7 @@ function loadClient() {
 }
 
 function unselect() {
+  emits('clientSelected', null)
   selectedClient.value = null
 }
 </script>

@@ -16,7 +16,6 @@ import { computed, onMounted, ref } from 'vue'
 
 const props = defineProps({
   triggerElId: {
-    type: String,
     required: true
   },
   theme: {
@@ -55,22 +54,11 @@ const theming = computed(() => {
   } else if (props.theme === 'dark') {
     return ' text-white bg-gray-900'
   }
+  return
 })
 
 // options with default values
-const options: any = {
-  placement: props.placement,
-  triggerType: 'hover',
-  onHide: () => {
-      // console.log('tooltip is shown');
-  },
-  onShow: () => {
-      // console.log('tooltip is hidden');
-  },
-  onToggle: () => {
-      // console.log('tooltip is toggled');
-  }
-}
+let options: any
 
 /*
  * targetEl: required
@@ -89,7 +77,25 @@ function hide() {
 
 onMounted(() => {
   // initTooltips()
-  tooltip.value = new Tooltip(targetEl.value, document.getElementById(props.triggerElId), options)
+  tooltip.value = new Tooltip(
+    targetEl.value,
+    document.getElementById(props.triggerElId + ''),
+    options
+  )
+
+  options = {
+    placement: props.placement,
+    triggerType: 'hover',
+    onHide: () => {
+      // console.log('tooltip is shown');
+    },
+    onShow: () => {
+      // console.log('tooltip is hidden');
+    },
+    onToggle: () => {
+      // console.log('tooltip is toggled');
+    }
+  }
 })
 
 defineExpose({

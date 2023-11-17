@@ -19,7 +19,7 @@
 
         <!-- screen sharer label -->
         <div class="absolute p-1" v-if="!isNameHidden">
-          <div class="text-slate-300 bg-slate-950 px-3 py-1 rounded">
+          <div v-if="user" class="text-slate-300 bg-slate-950 px-3 py-1 rounded">
             {{ user.profile?.first_name }}'s Screen
           </div>
         </div>
@@ -104,7 +104,7 @@ const user = computed(() =>
   userStore().entries.find((i: User) => i.user_id == props.remoteFeed.userId)
 )
 
-// functions
+// methods
 function autoHideName() {
   isNameHidden.value = false
   clearTimeout(autoHideNameTimeout.value)

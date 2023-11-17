@@ -2,37 +2,43 @@
   <Teleport to="body">
     <div v-if="isShowEmojis">
       <TransitionGroup name="slide-fade">
-        <Encouragement :encouragement="encouragement" :left="getRandomLeft(index)"
-          v-for="(encouragement, index) in encouragements" :key="encouragement.id" />
+        <Encouragement
+          :encouragement="encouragement"
+          :left="getRandomLeft(index)"
+          v-for="(encouragement, index) in encouragements"
+          :key="encouragement.id"
+        />
       </TransitionGroup>
     </div>
   </Teleport>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { type PropType, computed, watch } from 'vue';
+import { type PropType, computed, watch } from 'vue'
 
 // store
-import type { VideoRoom } from '@/types/VideoRoom/VideoRoom';
+import type { VideoRoom } from '@/types/VideoRoom/VideoRoom'
 
 // relative components
 import Encouragement from './components/Encouragement.vue'
-import { videoRoomStore } from '@/stores/video_room/video_room';
+import { videoRoomStore } from '@/stores/video_room/video_room'
 
-const props = defineProps({
+defineProps({
   videoRoom: {
     type: Object as PropType<VideoRoom>,
     required: true
-  },
+  }
 })
 
 // computed
 const isShowEmojis = computed(() => {
   return !videoRoomStore().isScreenShareViewExpand
 })
-const encouragements = computed(() => videoRoomStore().broadcastedDataEntries.filter((i) => i.type == 'encouragement_emoji'))
+const encouragements = computed(() =>
+  videoRoomStore().broadcastedDataEntries.filter((i) => i.type == 'encouragement_emoji')
+)
 
-// functions
+// methods
 function getRandomLeft(index: number) {
   if (index == 0) {
     return 50
@@ -44,12 +50,15 @@ function getRandomLeft(index: number) {
 }
 
 function getRandomArbitrary(min: number, max: number) {
-  return Math.random() * (max - min) + min;
+  return Math.random() * (max - min) + min
 }
 
-watch(() => encouragements.value, () => {
-  console.log(encouragements.value)
-})
+watch(
+  () => encouragements.value,
+  () => {
+    console.log(encouragements.value)
+  }
+)
 </script>
 <style lang="scss" scoped>
 /*
@@ -62,12 +71,12 @@ watch(() => encouragements.value, () => {
 }
 
 .slide-fade-leave-active {
-    top: 50%;
+  top: 50%;
   transition: all 0.8s cubic-bezier(1, 0.5, 0.8, 1);
 }
 
 .slide-fade-leave-to {
-    position: fixed;
+  position: fixed;
   transform: translateY(20px);
   top: 50%;
   opacity: 0;

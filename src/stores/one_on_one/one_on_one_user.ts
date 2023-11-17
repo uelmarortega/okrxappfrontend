@@ -1,6 +1,8 @@
 import useCrud from '@/composables/pinia/useCrud'
 import { defineStore } from 'pinia'
 import { userStore } from '../user'
+import type { Channel } from 'laravel-echo'
+import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
 
 export const oneOnOneUserStore = defineStore('one_on_one_user', () => {
   const crud = useCrud({
@@ -16,8 +18,25 @@ export const oneOnOneUserStore = defineStore('one_on_one_user', () => {
     }
   })
 
+  /**
+   * Listen to Broadcast Channel
+   */
+  const listen = (channel: Channel) => {
+    channel
+      .listen('.huddleUser.created', (e: { model: any }) => {
+        crud.insert(e.model)
+      })
+      .listen('.huddleUser.updated', (e: { model: any }) => {
+        crud.insert(e.model)
+      })
+      .listen('.huddleUser.deleted', (e: { model: any }) => {
+        crud.remove(e.model)
+      })
+  }
+
   return {
-    ...crud
+    ...crud,
+    entries: crud.entries.value as OneOnOneUser[],
+    listen
   }
 })
-

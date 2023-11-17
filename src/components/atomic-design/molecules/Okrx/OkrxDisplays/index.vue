@@ -22,7 +22,7 @@
       handleButtonTop="5px"
       identifier-field="okrx_id"
     >
-      <template v-slot:body="item">
+      <template v-slot:body="{ item }">
         <OkrxDisplayVue class="mb-3" :okrx-display="item" />
       </template>
     </Draggable>
@@ -91,7 +91,7 @@ const okrxDisplays = computed(() => {
 
   okrx_displays = okrx_displays.map((okrx_display: OkrxDisplay) => {
     const children = okrx_displays
-      .map((_okrx_display: OkrxDisplay, index) => {
+      .map((_okrx_display: OkrxDisplay) => {
         const okrx: Okrx = okrxStore().entries.find(
           (okrx: Okrx) => okrx.okrx_id === _okrx_display.okrx_id
         )
@@ -121,7 +121,7 @@ const okrxDisplays = computed(() => {
     .sort((a, b) => a.order - b.order)
 })
 
-// functions
+// methods
 function handleSorted(data: OkrxDisplay[]) {
   okrxDisplayStore().sort({
     sort_data: data.map((i, index: number) => ({ okrx_id: i.okrx_id, order: index + 1 }))

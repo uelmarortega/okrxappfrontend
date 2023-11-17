@@ -3,25 +3,25 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { type PropType, computed, watch, ref, onUnmounted, onMounted } from 'vue';
+import { type PropType, computed, watch, ref, onUnmounted, onMounted } from 'vue'
 
 // types
-import type RemoteFeed from '@/lib/WebRtc/Handles/RemoteFeed';
-import { videoRoomStore } from '@/stores/video_room/video_room';
-import RemoteFeedType from '@/enum/modules/video_room/RemoteFeedType';
+import type RemoteFeed from '@/lib/WebRtc/Handles/RemoteFeed'
+import { videoRoomStore } from '@/stores/video_room/video_room'
+import RemoteFeedType from '@/enum/modules/video_room/RemoteFeedType'
 
 const props = defineProps({
   videoFeed: {
     type: Object as PropType<RemoteFeed>,
-    required: false,
+    required: false
   },
   isSelf: {
-    type: Boolean,
+    type: Boolean
   },
   type: {
     type: String,
     default: RemoteFeedType.Webcam
-  },
+  }
 })
 
 const emits = defineEmits(['loaded'])
@@ -50,7 +50,7 @@ const videoStream = computed(() => {
   return props.videoFeed?.stream
 })
 
-// functions
+// methods
 function connect() {
   if (props.videoFeed && !props.videoFeed.handle && !props.isSelf) {
     props.videoFeed.connect()
@@ -58,7 +58,12 @@ function connect() {
 }
 function disconnect() {
   // disconnect only if there are no other display of this video feed by using the identifierClass
-  if (props.videoFeed && !props.videoFeed.handle && !props.isSelf && document.getElementsByClassName(identifierClass.value).length == 1) {
+  if (
+    props.videoFeed &&
+    !props.videoFeed.handle &&
+    !props.isSelf &&
+    document.getElementsByClassName(identifierClass.value).length == 1
+  ) {
     props.videoFeed.disconnect()
   }
 }
@@ -68,9 +73,13 @@ function setVideoElement() {
   }
 }
 
-watch(() => videoStream.value, () => {
-  setVideoElement()
-}, { immediate: true })
+watch(
+  () => videoStream.value,
+  () => {
+    setVideoElement()
+  },
+  { immediate: true }
+)
 
 onMounted(() => {
   connect()
@@ -83,9 +92,12 @@ onMounted(() => {
   }
 })
 
-watch(() => props.videoFeed, () => {
-  // connect()
-})
+watch(
+  () => props.videoFeed,
+  () => {
+    // connect()
+  }
+)
 
 onUnmounted(() => {
   if (videoElement.value) {

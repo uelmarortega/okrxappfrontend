@@ -5,7 +5,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { Line } from "vue-chartjs";
+import { Line } from 'vue-chartjs'
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -17,21 +17,21 @@ import {
   Legend,
   TimeScale
 } from 'chart.js'
-import 'chartjs-adapter-date-fns';
-import { computed, type PropType } from "vue";
-import { parseISO } from "date-fns";
+import 'chartjs-adapter-date-fns'
+import { computed, type PropType } from 'vue'
+import { parseISO } from 'date-fns'
 
 // types
-import type { Okrx } from "@/types/Okrx/Okrx";
-import type { OkrxEntry } from "@/types/Okrx/OkrxEntry";
+import type { Okrx } from '@/types/Okrx/Okrx'
+import type { OkrxEntry } from '@/types/Okrx/OkrxEntry'
 
 // store
-import { okrxEntryStore } from "@/stores/okrx/okrx_entry";
+import { okrxEntryStore } from '@/stores/okrx/okrx_entry'
 
 // composables
-import useOkrxTolerance from "@/composables/utils/Okrx/Lag/useOkrxTolerance";
-import useOkrxWaypoint from "@/composables/utils/Okrx/Lag/useOkrxWaypoint";
-import useTooltip from '@/composables/utils/Okrx/Lag/ChartJs/useTooltip';
+import useOkrxTolerance from '@/composables/utils/Okrx/Lag/useOkrxTolerance'
+import useOkrxWaypoint from '@/composables/utils/Okrx/Lag/useOkrxWaypoint'
+import useTooltip from '@/composables/utils/Okrx/Lag/ChartJs/useTooltip'
 
 ChartJS.register(
   CategoryScale,
@@ -41,7 +41,7 @@ ChartJS.register(
   Title,
   Tooltip,
   Legend,
-  TimeScale,
+  TimeScale
 )
 
 const props = defineProps({
@@ -53,24 +53,45 @@ const props = defineProps({
 
 // computed
 const okrxWaypoints = computed(() => useOkrxWaypoint().getWaypoints(props.okrx))
-const okrxEntries = computed<OkrxEntry[]>(() => okrxEntryStore().entries.filter((entry: OkrxEntry) => entry.okrx_id == props.okrx.okrx_id))
+const okrxEntries = computed<OkrxEntry[]>(() =>
+  okrxEntryStore().entries.filter((entry: OkrxEntry) => entry.okrx_id == props.okrx.okrx_id)
+)
 const okrxEntryData = computed(() => {
   return okrxEntries.value.map((entry) => {
-    const current_waypoints = useOkrxWaypoint().getCurrentWaypoints(props.okrx, okrxWaypoints.value, parseISO(entry.date))
-    const tolerance_params = useOkrxTolerance().getToleranceParams(props.okrx, current_waypoints.current_waypoint, current_waypoints.target_waypoint, parseISO(entry.date))
-    const tolerance = useOkrxTolerance().getTolerance(tolerance_params.start_value, entry.value, props.okrx.target_value, tolerance_params.current_target_value)
-    const color = useOkrxTolerance().getToleranceClasses(props.okrx, entry.value, tolerance_params.current_stretch_target_value, tolerance).color
+    const current_waypoints = useOkrxWaypoint().getCurrentWaypoints(
+      props.okrx,
+      okrxWaypoints.value,
+      parseISO(entry.date)
+    )
+    const tolerance_params = useOkrxTolerance().getToleranceParams(
+      props.okrx,
+      current_waypoints.current_waypoint,
+      current_waypoints.target_waypoint,
+      parseISO(entry.date)
+    )
+    const tolerance = useOkrxTolerance().getTolerance(
+      tolerance_params.start_value,
+      entry.value,
+      props.okrx.target_value,
+      tolerance_params.current_target_value
+    )
+    const color = useOkrxTolerance().getToleranceClasses(
+      props.okrx,
+      entry.value,
+      tolerance_params.current_stretch_target_value,
+      tolerance
+    ).color
     return {
       y: entry.value,
       x: entry.date,
       color: color,
       tolerance,
       stretch_target: tolerance_params.current_stretch_target_value,
-      current_target: tolerance_params.current_target_value,
+      current_target: tolerance_params.current_target_value
     }
   })
 })
-const chartData = computed(() => {
+const chartData = computed<any>(() => {
   var data = {
     datasets: [
       {
@@ -78,7 +99,7 @@ const chartData = computed(() => {
         lineTension: 0,
         data: okrxEntryData.value,
         fill: false,
-        pointBackgroundColor: okrxEntryData.value.map(i => i.color),
+        pointBackgroundColor: okrxEntryData.value.map((i) => i.color),
         segment: {
           borderColor: returnSegmentBorderColor,
           backgroundColor: returnSegmentBorderColor
@@ -88,35 +109,33 @@ const chartData = computed(() => {
         backgroundColor: '#6189DA',
         borderColor: '#6189DA',
         lineTension: 0,
-        data: okrxWaypoints.value.map(i => ({
+        data: okrxWaypoints.value.map((i) => ({
           y: i.value,
           x: i.date,
           name: i.name
         })),
-        fill: false,
+        fill: false
       }
     ]
   }
 
   if (props.okrx.enable_stretch_target) {
-    data.datasets.push(
-      {
-        backgroundColor: '#c151f5',
-        borderColor: '#c151f5',
-        lineTension: 0,
-        data: okrxWaypoints.value.map(i => ({
-          y: i.stretch_target,
-          x: i.date,
-          name: i.name
-        })),
-        fill: false,
-      }
-    )
+    data.datasets.push({
+      backgroundColor: '#c151f5',
+      borderColor: '#c151f5',
+      lineTension: 0,
+      data: okrxWaypoints.value.map((i) => ({
+        y: i.stretch_target,
+        x: i.date,
+        name: i.name
+      })),
+      fill: false
+    })
   }
 
   return data
 })
-const chartOptions = computed(() => ({
+const chartOptions = computed<any>(() => ({
   maintainAspectRatio: false,
   animation: false,
   responsive: true,
@@ -124,11 +143,11 @@ const chartOptions = computed(() => ({
     backgroundColor: '#f3f7fa'
   },
   legend: {
-    position: 'bottom',
+    position: 'bottom'
   },
   tooltips: {
     mode: 'index',
-    intersect: false,
+    intersect: false
   },
   hover: {
     mode: 'nearest',
@@ -141,8 +160,8 @@ const chartOptions = computed(() => ({
         unit: 'day',
         displayFormats: {
           week: 'MMM dd, yyyy'
-        },
-      },
+        }
+      }
     },
     y: {
       display: true,
@@ -150,23 +169,23 @@ const chartOptions = computed(() => ({
         beginAtZero: true
       },
       gridLines: {
-        display: false,
-      },
-    },
+        display: false
+      }
+    }
   },
   plugins: {
     legend: {
       position: 'bottom',
-      display: false,
+      display: false
     },
     tooltip: {
       enabled: false,
       external: useTooltip().externalTooltipHandler
     }
-  },
+  }
 }))
 
-// functions
+// methods
 function returnSegmentBorderColor(ctx: any) {
   return ctx.p1.raw.color
 }
