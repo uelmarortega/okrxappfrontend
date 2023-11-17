@@ -14,7 +14,7 @@
           class="text-danger px-3 py-1.5 text-base rounded hover:bg-danger/[.15]">
           Discard
         </button>
-        <button :disabled="form.busy" class="text-white bg-primary px-3 py-1.5 text-base rounded" @create="submit">
+        <button :disabled="form.busy" class="text-white bg-primary px-3 py-1.5 text-base rounded" @click="submit">
           <spinner v-if="form.busy" class="inline-block mr-1" />
           Save
         </button>
@@ -43,6 +43,7 @@ import Activity from './components/Activity/index.vue'
 
 // store
 import { dateStore } from '@/stores/schedule/date'
+import { scheduleStore } from '@/stores/schedule/schedule'
 
 const modal: any = ref(null)
 const form: any = ref(
@@ -53,7 +54,7 @@ const form: any = ref(
     end_date: format(dateStore().currentDate, 'yyyy-MM-dd'),
     start_time: start_time,
     end_time: end_time,
-    is_all_day_event: null,
+    is_all_day_event: false,
     is_recurring: true,
     frequency: 'day',
     frequency_number: 1,
@@ -87,11 +88,62 @@ const form: any = ref(
 const participants: any = ref({ users: [] })
 
 function submit() {
-
+  //TODO
+  //expand and fixed small components
+  //simple submission to expand soon after uelmar's display of meetings..
+  if (validateParticipants()) {
+    scheduleStore().post(form.value)
+      .then((data: any) => {
+        console.log("success", data)
+        hide()
+      })
+      .catch((error: any) => {
+        console.error(error)
+      })
+  }
 }
+
+function prefillForm() {
+  form.scheduleable_type = 'huddle'
+  form.start_date = format(dateStore().currentDate, 'yyyy-MM-dd')
+  form.end_date = format(dateStore().currentDate, 'yyyy-MM-dd')
+  form.frequency = 'day'
+  form.frequency_on = 'day-of-month'
+  form.frequency_number = 1
+  form.is_recurring = true
+}
+
+function validateParticipants() {
+  switch (form.scheduleable_type) {
+    case 'huddle':
+      if (participants.users.length == 0) {
+        return false
+      }
+      break
+    case 'one_on_one':
+      // 
+      break
+    case 'win_win_report':
+      // 
+      break
+    case 'retrospective':
+      // 
+      break
+  }
+
+  form.value.participants = participants.value.users.map((i) => ({
+    role: i.role,
+    user_id: i.user_id,
+  }));
+
+  return true
+}
+
 
 function show() {
   modal.value.show()
+  form.reset()
+  prefillForm()
 }
 
 function hide() {
