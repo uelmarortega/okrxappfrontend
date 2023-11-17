@@ -54,6 +54,10 @@ defineProps({
   }
 })
 
+const isLoading = ref(false)
+
+
+
 const calendarItemsContainer: any = ref(null)
 const rowHeight = ref(100)
 const rowWidth = ref(null)
@@ -61,6 +65,10 @@ const resizeObserver = ref(null)
 const rowMarginRight = ref(30)
 const currentDay = computed(() => {
   return format(dateStore().currentDate, 'iiii')
+})
+
+const fetchHistory = computed(() => {
+  return scheduleStore().fetch_histories.find(i => i.schedule == format(dateStore().currentDate, 'yyyy-MM-dd') && i.user_id == authStore().user?.user_id)
 })
 
 const times = computed(() => {
@@ -80,14 +88,23 @@ const times = computed(() => {
 })
 
 function fetch() {
-  scheduleStore().get({
-    params: {
-      eager_loads: ['authScheduleUser'],
-      date: format(dateStore().currentDate, 'yyyy-MM-dd'),
-      not_paginated: true,
-      user_id: authStore().user?.user_id
-    }
+  // if (!fetchHistory) {
+  return new Promise((resolve, reject) => {
+    isLoading.value = true
+    scheduleStore().get({
+      params: {
+        eager_loads: ['authScheduleUser'],
+        date: format(dateStore().currentDate, 'yyyy-MM-dd'),
+        not_paginated: true,
+        user_id: authStore().user?.user_id,
+      },
+      use_fetch_history: true
+    })
+      .then(() => {
+        isLoading.value = false
+      })
   })
+  // }
 
 }
 

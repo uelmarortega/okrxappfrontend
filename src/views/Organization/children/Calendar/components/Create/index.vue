@@ -1,31 +1,20 @@
 <template>
   <Modal ref="modal" title="">
-    <div
-      class="bg-white rounded"
-      :class="form.scheduleable_type == 'win_win_report' ? 'w-[1100px]' : 'w-[800px]'"
-    >
+    <div class="bg-white rounded" :class="form.scheduleable_type == 'win_win_report' ? 'w-[1100px]' : 'w-[800px]'">
       <div class="flex items-center border-b px-4 py-4">
         <p class="text-gray-900">Create new meeting</p>
         <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
       </div>
 
-      <form
-        class="mb-3 min-h-[500px] px-4"
-        @keydown="form.onKeydown($event)"
-        @submit.prevent="submit"
-      >
+      <form class="mb-3 min-h-[500px] px-4" @keydown="form.onKeydown($event)" @submit.prevent="submit">
         <Activity class="my-4" :form="form" :participants="participants" />
       </form>
       <div class="flex items-center justify-between pb-3 px-4">
-        <button
-          type="button"
-          @click="hide"
-          :disabled="form.busy"
-          class="text-danger px-3 py-1.5 text-base rounded hover:bg-danger/[.15]"
-        >
+        <button type="button" @click="hide" :disabled="form.busy"
+          class="text-danger px-3 py-1.5 text-base rounded hover:bg-danger/[.15]">
           Discard
         </button>
-        <button :disabled="form.busy" class="text-white bg-primary px-3 py-1.5 text-base rounded">
+        <button :disabled="form.busy" class="text-white bg-primary px-3 py-1.5 text-base rounded" @create="submit">
           <spinner v-if="form.busy" class="inline-block mr-1" />
           Save
         </button>
@@ -98,7 +87,7 @@ const form: any = ref(
 const participants: any = ref({ users: [] })
 
 function submit() {
-  console.log('submit clicked:::')
+
 }
 
 function show() {
