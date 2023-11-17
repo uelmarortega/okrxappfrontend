@@ -8,7 +8,7 @@
 // npm dependencies
 import { computed } from 'vue'
 
-const props = defineProps({
+defineProps({
   day: {
     type: Object,
     required: true
