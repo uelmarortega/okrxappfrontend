@@ -13,7 +13,7 @@
       </div>
       <div class="bg-white p-6 rounded-b-md">
         <div class="flex items-center justify-center pb-4" v-if="selectedImage">
-          <img :src="`/src/assets/${selectedImage}`" class="w-[200px] h-[200px]" />
+          <img :src="`${selectedImage}`" class="w-[200px] h-[200px]" />
         </div>
         <div class="grid grid-cols-6 gap-4">
           <div
@@ -36,7 +36,7 @@
               />
             </div>
             <div>
-              <img :src="`/src/assets/${image}`" class="w-[50px] h-[50px]" />
+              <img :src="`${image}`" class="w-[50px] h-[50px]" />
             </div>
           </div>
         </div>

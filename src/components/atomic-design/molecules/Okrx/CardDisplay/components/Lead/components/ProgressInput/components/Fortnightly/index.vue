@@ -148,7 +148,7 @@ const waypointPercentage = computed(() => {
   )
 })
 
-// functions
+// methods
 function edit() {
   isEditing.value = true
 

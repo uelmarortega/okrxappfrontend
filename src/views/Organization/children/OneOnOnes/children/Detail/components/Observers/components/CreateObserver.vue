@@ -19,11 +19,13 @@ import { Spinner } from 'flowbite-vue'
 // types
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
+import type { User } from '@/types/User/User'
+
+// stores
+import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
 
 // common components
 import MultipleUserSelectorModal from '@/components/atomic-design/molecules/User/MultipleSelectorModal/index.vue'
-import type { User } from '@/types/User/User'
-import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
 
 const props = defineProps({
   oneOnOne: {
@@ -45,7 +47,7 @@ const form = ref<Form>(
   })
 )
 
-// functions
+// methods
 function addObservers() {
   if (multipleUserSelectorModal.value) {
     multipleUserSelectorModal.value.show()

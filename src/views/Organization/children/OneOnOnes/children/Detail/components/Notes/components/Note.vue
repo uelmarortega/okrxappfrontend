@@ -1,0 +1,132 @@
+<template>
+  <div class="p-4" v-if="!isLoadedOnce">
+    <LoaderPlaceholder />
+  </div>
+  <RickTextEditor
+    v-else
+    :debounce="1000"
+    @change="handleUpdated"
+    v-model="form.text"
+    label="Keep Notes"
+    class="h-full"
+  >
+    <template #prependToolbar>
+      <div v-if="form.busy" class="flex mr-5 items-center">
+        <Spinner class="mr-2" />
+        Saving...
+      </div>
+    </template>
+    <template #appendToolbar>
+      <slot name="appendToolbar" />
+    </template>
+  </RickTextEditor>
+</template>
+<script setup lang="ts">
+// npm dependencies
+import { ref, type PropType, nextTick, watch, computed } from 'vue'
+import { Spinner } from 'flowbite-vue'
+
+// stores
+import { noteStore } from '@/stores/note/note'
+import { authStore } from '@/stores/auth'
+
+// types
+import type { Session } from '@/types/Session/Session'
+
+// common components
+import RickTextEditor from '@/components/atomic-design/atoms/RichTextEditor/Default.vue'
+import NotePrivacy from '@/enum/modules/note/NotePrivacy'
+import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
+
+const props = defineProps({
+  session: {
+    type: Object as PropType<Session>,
+    required: true
+  },
+  privacy: {
+    type: String as PropType<NotePrivacy>,
+    required: true
+  },
+  isVisible: {
+    type: Boolean
+  }
+})
+
+let abortController: AbortController
+
+// states
+const form = ref<Form>(
+  new Form({
+    noteable_id: null,
+    noteable_type: null,
+    text: null,
+    privacy: null
+  })
+)
+const isLoadedOnce = ref(false)
+
+// computed
+const note = computed(() =>
+  noteStore().entries.find(
+    (i) =>
+      i.noteable_id == props.session.session_id &&
+      i.noteable_type == 'session' &&
+      i.privacy == props.privacy &&
+      (props.privacy === NotePrivacy.Private ? i.created_by == authStore().user?.user_id : true)
+  )
+)
+
+// methods
+function handleUpdated() {
+  if (abortController) {
+    abortController.abort()
+  }
+
+  abortController = new AbortController()
+
+  form.value.privacy = props.privacy
+  form.value.noteable_id = props.session.session_id
+  form.value.noteable_type = 'session'
+
+  nextTick(() => {
+    noteStore().post(form.value, abortController)
+  })
+}
+function fetch() {
+  if (!isLoadedOnce.value) {
+    const params: any = {
+      noteable_id: props.session.session_id,
+      noteable_type: 'session',
+      privacy: props.privacy
+    }
+
+    if (props.privacy === NotePrivacy.Private) {
+      params.created_by = authStore().user?.user_id
+    }
+
+    noteStore()
+      .get({
+        params
+      })
+      .then(() => {
+        isLoadedOnce.value = true
+      })
+  }
+}
+
+watch(
+  () => props.isVisible,
+  () => {
+    if (props.isVisible) {
+      fetch()
+    }
+  },
+  { immediate: true }
+)
+watch(
+  () => note.value?.text,
+  () => {
+    form.value.text = note.value?.text
+  }
+)
+</script>

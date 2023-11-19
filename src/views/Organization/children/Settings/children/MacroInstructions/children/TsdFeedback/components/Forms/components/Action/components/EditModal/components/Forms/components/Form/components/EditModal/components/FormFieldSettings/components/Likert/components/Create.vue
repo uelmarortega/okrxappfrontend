@@ -28,7 +28,7 @@ const form = ref<Form>(
   })
 )
 
-// functions
+// methods
 function submit() {
   if (form.value.label) {
     emits('created', {

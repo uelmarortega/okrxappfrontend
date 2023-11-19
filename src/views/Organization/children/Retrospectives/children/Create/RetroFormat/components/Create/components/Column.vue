@@ -21,7 +21,7 @@
             <div v-if="column.image">
               <img
                 :alt="column.description"
-                :src="`/src/assets/${column.image}`"
+                :src="`${column.image}`"
                 class="w-[50px] h-[50px] border border-gray-100"
               />
             </div>
@@ -30,33 +30,23 @@
                 class="mb-0 overflow-ellipsis whitespace-nowrap overflow-hidden"
                 :class="[column.image ? 'w-48' : 'w-60']"
                 :id="'column_name_' + index"
+                v-tippy="{
+                  content: `<span class='capitalize text-sm'>${column.name} </span>`,
+                  placement: 'top'
+                }"
               >
                 {{ column.name }}
               </h5>
-              <Tooltip
-                ref="tooltip"
-                placement="top"
-                :triggerElId="'column_name_' + index"
-                size="sm"
-                class="w-min"
-              >
-                <span class="capitalize">{{ column.name }}</span>
-              </Tooltip>
               <div
                 class="text-gray-500 text-sm line-clamp-3 absolute whitespace-break-spaces"
                 :id="'column_description_' + index"
+                v-tippy="{
+                  content: `<span class='capitalize text-sm'>${column.description} </span>`,
+                  placement: 'bottom'
+                }"
               >
                 {{ column.description }}
               </div>
-              <Tooltip
-                ref="tooltip"
-                placement="bottom"
-                :triggerElId="'column_description_' + index"
-                size="sm"
-                class="w-min"
-              >
-                <span class="capitalize">{{ column.description }}</span>
-              </Tooltip>
             </div>
           </div>
           <div class="ml-auto">
@@ -99,7 +89,6 @@
 <script setup>
 import { VueDraggableNext } from 'vue-draggable-next'
 import { Dropdown, ListGroup, ListGroupItem } from 'flowbite-vue'
-import Tooltip from '@/components/atomic-design/atoms/Tooltip.vue'
 import ColumnModal from './ColumnModal.vue'
 import Swal from 'sweetalert2'
 
@@ -161,9 +150,11 @@ function openEditModal(column) {
 .flip-list-move {
   transition: transform 0.5s;
 }
+
 .no-move {
   transition: transform 0s;
 }
+
 .ghost {
   opacity: 0.5;
   background: #c8ebfb;

@@ -46,7 +46,7 @@ const authVideoRoomUser = computed(() =>
   )
 )
 
-// functions
+// methods
 function handleClick() {
   mediaDeviceManager.value?.setCameraEnabled(!mediaDeviceManager.value?.isCameraEnabled)
   form.value.is_camera_on = mediaDeviceManager.value?.isCameraEnabled

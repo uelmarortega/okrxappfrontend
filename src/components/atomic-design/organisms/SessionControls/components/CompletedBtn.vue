@@ -46,7 +46,7 @@ const forms = ref<Form>(
   })
 )
 
-// functions
+// methods
 function submit() {
   forms.value.sessionable_id = props.sessionableId
   forms.value.sessionable_type = props.sessionableType

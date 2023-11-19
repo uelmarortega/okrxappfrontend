@@ -47,6 +47,29 @@
           />
         </a>
       </router-link>
+      <router-link
+        :to="{ name: 'win_win_report.tsd_feedback' }"
+        custom
+        v-slot="{ route, isActive, href, navigate }"
+      >
+        <a
+          class="block relative w-full h-[40px] rounded mb-2 text-lg"
+          :href="href"
+          @click="
+            (evt) => {
+              navigate(evt)
+              macroControl.updateCurrentPage(route.name)
+            }
+          "
+          :class="macroControl.getClass(route.name)"
+        >
+          <TsdFeedback
+            :is-active="isActive"
+            class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] dark"
+            width="20"
+          />
+        </a>
+      </router-link>
     </PerfectScrollbar>
   </div>
 </template>
@@ -59,6 +82,7 @@ import useMacroControl from '@/composables/utils/Session/useMacroControl'
 
 // common components
 import OKRx from '@/components/atomic-design/atoms/icons/huddle/OKRx.vue'
+import TsdFeedback from '@/components/atomic-design/atoms/icons/macro/TsdFeedback.vue'
 
 // state
 const macroControl = useMacroControl()

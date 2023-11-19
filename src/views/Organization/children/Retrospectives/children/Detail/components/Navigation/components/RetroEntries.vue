@@ -13,8 +13,8 @@
         </div>
       </div>
       <div :class="isActive || isDone ? 'text-primary' : ''">Retro Entries</div>
-      <div class="ml-auto">
-        <span> 0 of 5 </span>
+      <div class="ml-auto" v-if="isActive || isDone">
+        <span> {{ doneRetrospectiveUsersCount }} of {{ totalRetrospectiveUsersCount }} </span>
         <span class="text-gray-500"> answers </span>
       </div>
     </div>
@@ -27,8 +27,11 @@
 // npm dependencies
 import { computed, type PropType } from 'vue'
 
+// types
 import type { Retrospective } from '@/types/Retrospective/Retrospective'
-import { useRouter } from 'vue-router'
+import type { Session } from '@/types/Session/Session'
+import { sessionStore } from '@/stores/session/session'
+import { retrospectiveUserStore } from '@/stores/retrospective/retrospective_user'
 
 const props = defineProps({
   index: {
@@ -42,20 +45,30 @@ const props = defineProps({
   retrospective: {
     type: Object as PropType<Retrospective>,
     required: true
+  },
+  session: {
+    type: Object as PropType<Session>,
+    required: true
   }
 })
-
-// state
-const router = useRouter()
 
 // computed
 const isActive = computed(() => props.index == props.currentStepIndex)
 const isDone = computed(() => props.index < props.currentStepIndex)
+const retrospectiveUsers = computed(() =>
+  retrospectiveUserStore().entries.filter(
+    (i) => i.retrospective_id === props.retrospective.retrospective_id
+  )
+)
+const totalRetrospectiveUsersCount = computed(() => retrospectiveUsers.value.length)
+const doneRetrospectiveUsersCount = computed(
+  () => retrospectiveUsers.value.filter((i) => i.is_done_on_activity).length
+)
 
-// functions
+// methods
 function navigate() {
-  router.push({
-    name: 'retrospective.entries'
+  sessionStore().setMeta({
+    current_page: 'retrospective.entries'
   })
 }
 </script>

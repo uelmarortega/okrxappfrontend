@@ -5,6 +5,7 @@ import type { Huddle } from '@/types/Huddle/Huddle'
 import { videoRoomStore } from '../video_room/video_room'
 import { sessionStore } from '../session/session'
 import { authStore } from '../auth'
+import { scheduleStore } from '../schedule/schedule'
 
 export const huddleStore = defineStore('huddle', () => {
   const crud = useCrud({
@@ -24,6 +25,9 @@ export const huddleStore = defineStore('huddle', () => {
       }
       if (huddle.latest_session) {
         sessionStore().insert(huddle.latest_session)
+      }
+      if (huddle.schedule) {
+        scheduleStore().insert(huddle.schedule)
       }
     }
   })

@@ -40,7 +40,7 @@ const computedTsdFeedback = computed(
     ) || props.tsdFeedback
 )
 
-// functions
+// methods
 function edit() {
   editModal.value?.show()
 }

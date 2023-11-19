@@ -61,7 +61,7 @@ const memberHuddleUsers: any = computed(() =>
     .sort((a: any, b: any) => a.order - b.order)
 )
 
-// functions
+// methods
 function handleSorted(data: Array<any>) {
   huddleUserStore().sort({
     sort_data: data.map((i: any, index: number) => ({

@@ -20,9 +20,22 @@
                 name="huddle-setting-is_all_huddles_selected"
               />
             </div>
+            <HuddleSearchSelect
+              v-if="form.huddle_setting.is_all_huddles_selected === false"
+              id="specific_huddle"
+              @selected-item="form.huddle_setting.huddle_id = $event.huddle_id"
+              useSlot
+            >
+              <template v-slot:default="item">
+                <div class="block space-y-1">
+                  <p>{{ item.name }}</p>
+                  <p class="text-sm text-gray-500">{{ item.huddle_users.length }} team members</p>
+                </div>
+              </template>
+            </HuddleSearchSelect>
             <h6 class="font-normal text-gray-700">Date Range</h6>
             <div class="flex justify-between">
-              <div class="flex flex-wrap gap-x-4 gap-y-2 w-2/5">
+              <div class="flex flex-wrap gap-x-4 gap-y-2 w-2/5 whitespace-nowrap">
                 <RadioGroup
                   v-model="form.huddle_setting.scope"
                   :options="dateRangeOptions"
@@ -67,6 +80,19 @@
                 name="okrx-setting-is_all_huddles_selected"
               />
             </div>
+            <HuddleSearchSelect
+              v-if="form.scoreboard_setting.is_all_huddles_selected === false"
+              id="specific_huddle"
+              @selected-item="form.scoreboard_setting.huddle_id = $event.huddle_id"
+              useSlot
+            >
+              <template v-slot:default="item">
+                <div class="block space-y-1">
+                  <p>{{ item.name }}</p>
+                  <p class="text-sm text-gray-500">{{ item.huddle_users.length }} team members</p>
+                </div>
+              </template>
+            </HuddleSearchSelect>
             <h6 class="font-normal text-gray-700">Date Range</h6>
             <div class="flex justify-between">
               <div class="flex flex-wrap gap-2 w-2/5">
@@ -83,7 +109,7 @@
                 <DatePicker
                   id="scoreboard_setting_start_date"
                   :form="form"
-                  field="[scoreboard_setting][start_date]"
+                  field="scoreboard_setting.start_date"
                   format="iii, MMM d, yyyy"
                   :expanded="false"
                 />
@@ -135,6 +161,7 @@
 import Accordion from './components/Accordion.vue'
 import RadioGroup from '@/components/atomic-design/molecules/RadioGroup.vue'
 import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
+import HuddleSearchSelect from '@/components/atomic-design/molecules/HuddleSearchSelect.vue'
 
 defineProps({
   form: {

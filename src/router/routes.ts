@@ -243,6 +243,14 @@ export default <RouteRecordRaw[]>[
                   )
               },
               {
+                path: 'action_items',
+                name: 'one_on_one.action_items',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/OneOnOnes/children/Detail/children/ActionItems/index.vue'
+                  )
+              },
+              {
                 path: 'task_priorities',
                 name: 'one_on_one.task_priorities',
                 component: () =>
@@ -332,6 +340,25 @@ export default <RouteRecordRaw[]>[
                   import(
                     '@/views/Organization/children/WinWinReports/children/Detail/children/Okrx/index.vue'
                   )
+              },
+              {
+                path: 'tsd_feedback',
+                name: 'win_win_report.tsd_feedback',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/WinWinReports/children/Detail/children/TsdFeedback/index.vue'
+                  ),
+                redirect: { name: 'win_win_report.tsd_feedback.forms' },
+                children: [
+                  {
+                    path: 'forms',
+                    name: 'win_win_report.tsd_feedback.forms',
+                    component: () =>
+                      import(
+                        '@/views/Organization/children/WinWinReports/children/Detail/children/TsdFeedback/children/Forms/index.vue'
+                      )
+                  }
+                ]
               }
             ]
           }
@@ -690,7 +717,14 @@ export default <RouteRecordRaw[]>[
                   )
               }
             ]
-          }
+          },
+          {
+            path: 'reels',
+            name: 'settings.reels',
+            meta: { label: 'Video Reels' },
+            component: () =>
+              import('@/views/Organization/children/Settings/children/Reels/index.vue')
+          },
         ]
       },
 

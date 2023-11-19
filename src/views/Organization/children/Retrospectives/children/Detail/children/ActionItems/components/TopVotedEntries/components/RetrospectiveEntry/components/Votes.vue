@@ -1,0 +1,34 @@
+<template>
+  <div class="py-2 px-3 border rounded" :class="emojiReaction ? 'text-primary' : 'text-gray-500'">
+    <Fa :icon="['fas', 'thumbs-up']" class="mr-3" />
+    {{ emojiReactions.length }}
+  </div>
+</template>
+<script setup lang="ts">
+// npm dependencies
+import { computed, type PropType } from 'vue'
+
+// types
+import type { RetrospectiveEntry } from '@/types/Retrospective/RetrospectiveFormat/RetrospectiveEntry'
+import { emojiReactionStore } from '@/stores/emoji/emoji_reaction'
+import { authStore } from '@/stores/auth'
+
+const props = defineProps({
+  retrospectiveEntry: {
+    type: Object as PropType<RetrospectiveEntry>,
+    required: true
+  }
+})
+
+// computed
+const emojiReaction = computed(() =>
+  emojiReactions.value.find((i) => i.user_id === authStore().user?.user_id)
+)
+const emojiReactions = computed(() => {
+  return emojiReactionStore().entries.filter(
+    (i) =>
+      i.reactionable_id === props.retrospectiveEntry.retrospective_entry_id &&
+      i.reactionable_type === 'retrospective_entry'
+  )
+})
+</script>

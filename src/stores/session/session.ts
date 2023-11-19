@@ -6,6 +6,7 @@ import { defineStore } from 'pinia'
 import { authStore } from '../auth'
 import { sessionAttendanceStore } from './session_attendance'
 import { timerStore } from '../timer'
+import type { Session } from '@/types/Session/Session'
 
 export const sessionStore = defineStore('session', () => {
   const crud = useCrud({
@@ -17,6 +18,9 @@ export const sessionStore = defineStore('session', () => {
     seedRelatedModels: (session) => {
       if (session.stopwatch) {
         timerStore().insert(session.stopwatch)
+      }
+      if (session.attendances) {
+        sessionAttendanceStore().merge(session.attendances)
       }
     }
   })
@@ -48,6 +52,7 @@ export const sessionStore = defineStore('session', () => {
 
   return {
     ...crud,
+    entries: crud.entries.value as Session[],
     listen,
     ...useSession(crud)
   }

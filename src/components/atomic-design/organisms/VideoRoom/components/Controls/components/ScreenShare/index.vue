@@ -57,7 +57,7 @@ const isActive = computed(() => {
 })
 const isSelf = computed(() => webrtc.value?.screenShareHandle?.isActive)
 
-// functions
+// methods
 function toggleScreenShare() {
   if (!isActive.value) {
     Swal.fire({

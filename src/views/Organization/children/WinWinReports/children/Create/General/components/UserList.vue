@@ -15,6 +15,10 @@
                 class="rounded-full hover:ring-2 hover:ring-green-300 hover:z-[1]"
                 :size="32"
                 :user="user.user"
+                v-tippy="{
+                  content: `<span class='capitalize text-sm'>${user.user?.profile?.full_name} </span>`,
+                  placement: 'top'
+                }"
               />
               <div
                 v-show="hoveredUser === user.user.user_id"
@@ -23,13 +27,8 @@
               >
                 <Fa :icon="['fal', 'times']" size="xs" class="text-white" />
               </div>
-              <Tooltip
-                ref="tooltip"
-                :triggerElId="`observer_id_${user.user.user_id}`"
-                placement="bottom"
-                size="sm"
-                class="w-fit whitespace-nowrap !px-1"
-              >
+              <Tooltip ref="tooltip" :triggerElId="`observer_id_${user.user.user_id}`" placement="bottom" size="sm"
+                class="w-fit whitespace-nowrap !px-1">
                 <span class="capitalize">
                   {{ user.user?.profile?.full_name }}
                 </span>
@@ -41,6 +40,7 @@
       <li
         class="flex items-center justify-center border border-dashed border-gray-300 bg-gray-200 text-gray-600 rounded-full h-7 w-7 hover:cursor-pointer hover:bg-gray-100 hover:text-primary"
         @click="$emit('addUser', $event)"
+        v-tippy="'Add Observer'"
       >
         <Fa :icon="['fal', 'plus']" />
       </li>
@@ -50,7 +50,6 @@
 <script setup lang="ts">
 // components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
-import Tooltip from '@/components/atomic-design/atoms/Tooltip.vue'
 
 //vue
 import { ref, type PropType } from 'vue'
@@ -58,6 +57,7 @@ import { ref, type PropType } from 'vue'
 import { type User } from '@/types/User/User'
 
 defineProps({
+  label: String,
   userList: {
     type: Array as PropType<Array<{ user: User }>>,
     required: true
