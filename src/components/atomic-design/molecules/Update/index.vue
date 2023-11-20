@@ -5,11 +5,11 @@
         <BreadCrumb />
       </div>
       <form @keydown="form.onKeydown($event)" class="p-3 tw-container"
-        :id="`create_${moduleName.toLowerCase()}_module`">
+        :id="`update_${moduleName.toLowerCase()}_module`">
         <div class="bg-white shadow-xl rounded-md">
           <div class="border-b p-4 flex items-center">
             <div class="text-lg text-gray-900 mb-0 mr-auto capitalize">
-              Edit {{ moduleName }}
+              Edit {{ title }}
             </div>
             <p @click="discard" class="cursor-pointer text-red-500 mb-0 ml-auto mr-3">Discard</p>
             <Button type="button" outline class="!text-base !px-2 !py-1 !rounded" @click="$emit('submit')" :disabled="form.busy">
@@ -87,6 +87,10 @@ import Tooltip from '@/components/atomic-design/atoms/Tooltip.vue'
 // props
 const props = defineProps({
   moduleName: {
+    type: String,
+    required: true
+  },
+  title: {
     type: String,
     required: true
   },

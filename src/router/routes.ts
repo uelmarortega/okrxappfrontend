@@ -254,6 +254,32 @@ export default <RouteRecordRaw[]>[
             ]
           },
           {
+            path: 'edit/:one_on_one_id',
+            name: 'one_on_ones.edit',
+            component: () =>
+              import('@/views/Organization/children/OneOnOnes/children/Edit/index.vue'),
+            meta: { label: 'Edit' },
+            redirect: { name: 'one_on_ones.edit.detail' },
+            children: [
+              {
+                path: 'detail',
+                name: 'one_on_ones.edit.detail',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/OneOnOnes/children/Edit/children/Detail/index.vue'
+                  )
+              },
+              {
+                path: 'macro',
+                name: 'one_on_ones.edit.macro',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/OneOnOnes/children/Edit/children/Macro/index.vue'
+                  )
+              },
+            ]
+          },
+          {
             path: ':one_on_one_id',
             name: 'one_on_one',
             component: () =>
@@ -787,7 +813,7 @@ export default <RouteRecordRaw[]>[
     ]
   },
   {
-    path: '/:catchAll(.*)',
+    path: '/:pathMatch(.*)*',
     name: 'not-found',
     component: () => import('@/views/PageNotFound.vue')
   }

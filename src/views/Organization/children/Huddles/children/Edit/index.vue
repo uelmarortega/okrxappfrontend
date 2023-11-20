@@ -1,7 +1,7 @@
 <template>
   <div>
-    <Update :menus="menuItems" :module-name="moduleName" :module-list="moduleList" :form="form" @submit="handleSubmit"
-      @delete="handleDelete" />
+    <Update :menus="menuItems" :module-name="moduleName" :module-list="moduleList" :title="title" :form="form"
+      @submit="handleSubmit" @delete="handleDelete" />
   </div>
 </template>
 
@@ -73,7 +73,8 @@ const menuItems = ref<{ name: String; link: String; fields: Array<string> }[]>([
 const router = useRouter()
 const route = useRoute()
 const moduleList = ref('huddles.list')
-const moduleName = ref('')
+const moduleName = ref('Huddle')
+const title = ref()
 
 const form: any = ref(
   new Form({
@@ -137,7 +138,7 @@ function fetchHuddle() {
       ]
     })
     .then((huddle: any) => {
-      moduleName.value = `Huddle: ${huddle.name}`
+      title.value = `Huddle: ${huddle.name}`
       form.value.name = huddle.name
       form.value.team_name = huddle.team_name
       form.value.team_purpose = huddle.team_purpose
@@ -167,8 +168,6 @@ function fetchHuddle() {
         form.value.update({
           participants: participants,
         })
-
-        console.log('participants', form.value.participants)
       }
 
       if (huddle.coach) {
