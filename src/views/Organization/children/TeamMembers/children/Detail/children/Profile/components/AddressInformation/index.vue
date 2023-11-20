@@ -2,10 +2,11 @@
   <div class="mt-8" v-if="profile?.profile_id">
     <div class="mb-6 pb-4 border-b-[1px] text-sm">
       <CurrentAddress
-        :current_address="profile?.current_address"
+        :currentAddress="profile?.current_address"
         :profile_id="profile.profile_id"
         :user_id="profile.user_id"
         ref="currentAddress"
+        v-if="profile?.current_address"
       />
       <div class="flex">
         <Checkbox
@@ -18,7 +19,7 @@
       </div>
     </div>
     <PermanentAddress
-      :permanent_address="profile?.permanent_address"
+      :permanentAddress="profile?.permanent_address"
       :profile_id="profile.profile_id"
       :user_id="profile.user_id"
       v-if="!form.use_both_address && profile?.permanent_address"
