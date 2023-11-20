@@ -6,8 +6,6 @@
         <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
       </div>
 
-      <pre>{{ form.value_type }}</pre>
-
       <form class="mb-3 min-h-[500px] px-4" @keydown="form.onKeydown($event)" @submit.prevent="submit">
         <div class="my-4">
           <div class="py-2">
@@ -69,8 +67,11 @@
       </form>
 
       <div class="flex items-center justify-between pb-3 px-4">
+        <pre>{{ huddleUsers }} </pre>
+        <!-- <UserMiniView :user="huddleUsers" /> -->
 
-        user here
+
+
         <!-- 
         <button :disabled="form.busy" class="text-white bg-primary px-3 py-1.5 text-base rounded">
           <Spinner v-if="form.busy" class="inline-block mr-1" />
@@ -83,18 +84,24 @@
 </template>
 <script setup lang="ts">
 //npm dependencies
-import { ref, computed } from 'vue'
+import { ref, computed, type PropType } from 'vue'
 import { Spinner } from 'flowbite-vue'
 import { addDays, parseISO, subDays, format } from 'date-fns'
+import { useRoute } from 'vue-router'
 
 // lib
 import Form from '@/lib/Form'
+
+// store
+import { huddleUserStore } from '@/stores/huddle/huddle_user'
 
 // common components
 import Select from '@/components/atomic-design/atoms/Select.vue'
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import Modal from '@/components/atomic-design/molecules/Modal.vue'
+import UserMiniView from '@/components/atomic-design/molecules/User/MiniView.vue'
 
+const route = useRoute()
 const modal: any = ref(null)
 const currentView = 'table'
 const form: any = ref(
@@ -121,8 +128,11 @@ const valueTypes = computed(() => {
   return options
 })
 
+const huddleUsers = computed(() =>
+  huddleUserStore().entries.filter((i: any) => i.huddle_id == route.params.huddle_id)
+)
+
 function handleValueType(type: any) {
-  console.log("type::", type)
   form.value_type.value = type
 }
 
