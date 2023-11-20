@@ -32,6 +32,9 @@ export const reportOutStore = defineStore('report_out', () => {
       if (report_out.latest_session) {
         sessionStore().insert(report_out.latest_session)
       }
+      if (report_out.date_session) {
+        sessionStore().insert(report_out.date_session)
+      }
       if (report_out.countdown_timer) {
         timerStore().insert(report_out.countdown_timer)
       }

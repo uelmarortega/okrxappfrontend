@@ -8,7 +8,7 @@
     <div class="rounded mb-3 w-[400px] flex grow flex-col place-items-center">
       <div class="w-full">
         <div class="mb-3 container px-3 text-gray-900">Choose Organization</div>
-        <div class="flex-grow-1 relative">
+        <div class="growrelative">
           <!-- <CustomScrollbar autoBorderTop noPadding class="absolute h-full w-full"> -->
           <div class="container p-1 px-3">
             <Account class="mb-3" :user="auth" />

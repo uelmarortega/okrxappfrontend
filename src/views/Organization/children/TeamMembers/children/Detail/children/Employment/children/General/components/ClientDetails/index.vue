@@ -1,10 +1,10 @@
 <template>
   <div class="w-full">
     <div class="w-full flex mb-4 mt-4">
-      <div class="w-1/2 position-relative">
+      <div class="w-1/2 relative">
         <ClientEmail :employment-profile="employmentProfile" />
       </div>
-      <div class="w-1/2 position-relative">
+      <div class="w-1/2 relative">
         <ClientName :employment-profile="employmentProfile" />
       </div>
     </div>

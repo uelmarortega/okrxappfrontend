@@ -1,5 +1,5 @@
 <template>
-  <div class="flex flex-col position-relative">
+  <div class="flex flex-col relative">
     <label class="mb-1 text-gray-600">If reason is others, please specify:</label>
     <div class="flex flex-row">
       <div class="flex relative" v-if="form.busy && form.reason !== null">

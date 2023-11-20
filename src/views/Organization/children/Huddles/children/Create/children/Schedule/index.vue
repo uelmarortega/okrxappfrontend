@@ -20,31 +20,22 @@
       </div>
 
       <div class="space-y-2">
-        <label for="time_slot" class="text-[.875rem] leading-normal text-gray-600 font-normal"
-          >Time Slot</label
-        >
+        <label for="time_slot" class="text-[.875rem] leading-normal text-gray-600 font-normal">Time Slot</label>
         <div id="time_slot" class="w-7/12">
           <TimeSelect v-model:start-time="form.start_time" v-model:end-time="form.end_time" />
         </div>
         <YesNoToggle v-model="form.start_automatically" />
-        <span class="ml-1 text-gray-500 font-[400] text-sm"
-          >Automatically start huddle on the scheduled time</span
-        >
+        <span class="ml-1 text-gray-500 font-[400] text-sm">Automatically start huddle on the scheduled time</span>
       </div>
 
       <div>
         <h6 class="font-normal text-gray-700 mb-2">Report duration per member</h6>
         <div class="space-y-1">
-          <label for="default_duration_per_member" class="text-base text-gray-500 font-normal"
-            >Time allocated for each member to report</label
-          >
+          <label for="default_duration_per_member" class="text-base text-gray-500 font-normal">Time allocated for each
+            member to report</label>
           <div>
-            <InputMinute
-              id="default_duration_per_member"
-              v-model="form.default_duration_per_member"
-              text="minute(s)"
-              :icon="{ type: 'fal', name: 'hourglass-half' }"
-            />
+            <InputMinute id="default_duration_per_member" v-model="form.default_duration_per_member" text="minute(s)"
+              :icon="{ type: 'fal', name: 'hourglass-half' }" />
             <HasError :form="form" field="default_duration_per_member" />
           </div>
         </div>
@@ -56,9 +47,8 @@
       </div>
 
       <div class="space-y-1">
-        <label for="remind_minutes" class="text-base text-gray-500 font-normal"
-          >Members will be notified before the huddle starts.</label
-        >
+        <label for="remind_minutes" class="text-base text-gray-500 font-normal">Members will be notified before the huddle
+          starts.</label>
         <div>
           <InputMinute id="remind_minutes" v-model="form.remind_minutes" />
           <HasError :form="form" field="remind_minutes" />

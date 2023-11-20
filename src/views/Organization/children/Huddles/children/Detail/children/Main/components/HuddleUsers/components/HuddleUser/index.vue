@@ -14,7 +14,7 @@
         ? 'border-primary border-l-4 shadow-md'
         : '') + (selectable ? ' cursor-pointer' : '')
     "
-    class="p-3 rounded border bg-white flex items-center ease-in-out duration-100 hover:shadow-md relative"
+    class="p-2 rounded border bg-white flex items-center ease-in-out duration-100 hover:shadow-md relative"
   >
     <div
       v-if="userSelector.inControlView.value"
@@ -27,8 +27,13 @@
     <UserAvatar :user="user" :size="32" />
     <div class="ml-3 grow relative h-[42px]">
       <div class="relative h-[21px]">
-        <div class="absolute font-medium w-full text-ellipsis whitespace-nowrap overflow-hidden">
-          {{ user.profile?.full_name }}
+        <div class="absolute w-full flex">
+          <div class="font-medium grow text-ellipsis whitespace-nowrap overflow-hidden">
+            {{ user.profile?.full_name }}
+          </div>
+          <div>
+            <Options :huddleUser="huddleUser" />
+          </div>
         </div>
       </div>
       <div class="flex h-[18px] relative">
@@ -56,6 +61,7 @@ import { userStore } from '@/stores/user'
 
 // types
 import type { HuddleUser } from '@/types/Huddle/HuddleUser'
+import type { Huddle } from '@/types/Huddle/Huddle'
 
 // common components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
@@ -63,7 +69,7 @@ import ControlIcon from '@/components/atomic-design/atoms/icons/videoRoom/Contro
 
 // relative components
 import Timer from './components/Timer.vue'
-import type { Huddle } from '@/types/Huddle/Huddle'
+import Options from './components/Options/index.vue'
 
 const props = defineProps({
   huddleUser: {

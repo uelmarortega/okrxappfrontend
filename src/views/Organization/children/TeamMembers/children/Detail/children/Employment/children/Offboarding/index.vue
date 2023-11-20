@@ -9,18 +9,18 @@
     >
     <div class="w-full mt-6" v-if="employmentOffboarding">
       <div class="w-full flex mb-6">
-        <div class="w-1/2 position-relative">
+        <div class="w-1/2 relative">
           <DateTendered :employment-offboarding="employmentOffboarding" />
         </div>
-        <div class="w-1/2 position-relative">
+        <div class="w-1/2 relative">
           <EffectDate :employment-offboarding="employmentOffboarding" />
         </div>
       </div>
       <div class="w-full flex mb-6">
-        <div class="w-1/2 position-relative">
+        <div class="w-1/2 relative">
           <ResignationType :employment-offboarding="employmentOffboarding" />
         </div>
-        <div class="w-1/2 position-relative">
+        <div class="w-1/2 relative">
           <ReasonForLeaving
             :employment-offboarding="employmentOffboarding"
             @getValueReasonForLeaving="receiveValue"
@@ -29,7 +29,7 @@
         </div>
       </div>
       <div class="w-full flex">
-        <div class="w-1/2 position-relative">
+        <div class="w-1/2 relative">
           <OtherReason
             :employment-offboarding="employmentOffboarding"
             :reasonForLeaving="reasonForLeaving"

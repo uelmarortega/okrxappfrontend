@@ -44,7 +44,12 @@
     <div class="grow relative">
       <PerfectScrollbar class="!absolute w-full h-full">
         <div class="p-4 container !max-w-[1200px] mx-auto">
-          <AttendanceTable v-for="session in sessions" :session="session" :key="session.session_id" />
+          <div v-if="sessions.length > 0">
+            <AttendanceTable v-for="session in sessions" :session="session" :key="session.session_id" />
+          </div>
+          <div v-else class="text-gray-500">
+            No sessions found for this date.
+          </div>
         </div>
       </PerfectScrollbar>
     </div>

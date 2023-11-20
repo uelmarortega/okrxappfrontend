@@ -1,16 +1,11 @@
 <template>
   <div class="relative">
     <div class="member relative">
-      <UserAvatar
-        :id="tooltipId"
-        class="rounded-full hover:ring-2 hover:ring-green-300 hover:z-[1]"
-        :size="32"
-        :user="member.user"
-        v-tippy="{
-          content: `<span class='capitalize text-sm'>${member.user?.profile.full_name} </br>(${member.user?.profile.role}) </span>`,
+      <UserAvatar v-if="user" :id="tooltipId" class="rounded-full hover:ring-2 hover:ring-green-300 hover:z-[1]" :size="32"
+        :user="user" v-tippy="{
+          content: `<span class='capitalize text-sm'>${user?.profile?.full_name} </br>(${user?.profile?.role}) </span>`,
           placement: 'top'
-        }"
-      />
+        }" />
     </div>
   </div>
 </template>
@@ -21,6 +16,7 @@ import { computed } from 'vue'
 
 // atomic components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
+import { userStore } from '@/stores/user';
 
 const props = defineProps({
   member: {
@@ -33,6 +29,8 @@ const props = defineProps({
   }
 })
 
+// computed
+const user = computed(() => userStore().entries.find(i => i.user_id === props.member?.user_id))
 const tooltipId = computed(() => {
   if (props.moduleType == 'retrospective') {
     return props.member?.retrospective_user_id

@@ -13,11 +13,11 @@
 
       <form class="px-8 pt-8 pb-6" @submit.prevent="addMember" @keydown="form.onKeydown($event)">
         <div class="w-full flex h-[75px]">
-          <div class="w-1/2 position-relative pr-1 w-[210px]">
+          <div class="w-1/2 relative pr-1 w-[210px]">
             <label class="text-gray-700 text-[12px]">First Name</label>
             <FormInput class="mt-1 h-[15px]" :form="form" :field="'first_name'" />
           </div>
-          <div class="w-1/2 position-relative pl-1 ml-5">
+          <div class="w-1/2 relative pl-1 ml-5">
             <label class="text-gray-700 text-[12px]">Last Name</label>
             <FormInput class="mt-1 h-[15px]" :form="form" :field="'last_name'" />
           </div>

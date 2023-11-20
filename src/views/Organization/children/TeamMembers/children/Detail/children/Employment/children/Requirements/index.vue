@@ -11,23 +11,23 @@
     >
     <div class="w-full mt-6">
       <div class="w-full flex">
-        <div class="w-1/2 position-relative">
+        <div class="w-1/2 relative">
           <BIRTIN :employment_requirement="employmentRequirement" />
         </div>
-        <div class="w-1/2 position-relative">
+        <div class="w-1/2 relative">
           <SSSNumber :employment_requirement="employmentRequirement" />
         </div>
       </div>
       <div class="w-full flex">
-        <div class="w-1/2 position-relative">
+        <div class="w-1/2 relative">
           <HDMFNumber :employment_requirement="employmentRequirement" />
         </div>
-        <div class="w-1/2 position-relative">
+        <div class="w-1/2 relative">
           <PHICNumber :employment_requirement="employmentRequirement" />
         </div>
       </div>
       <div class="w-full flex">
-        <div class="w-1/2 position-relative">
+        <div class="w-1/2 relative">
           <UMIDNumber :employment_requirement="employmentRequirement" />
         </div>
       </div>
