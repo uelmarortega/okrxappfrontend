@@ -103,19 +103,19 @@ function submit() {
 }
 
 function prefillForm() {
-  form.scheduleable_type = 'huddle'
-  form.start_date = format(scheduleStore().currentDate, 'yyyy-MM-dd')
-  form.end_date = format(scheduleStore().currentDate, 'yyyy-MM-dd')
-  form.frequency = 'day'
-  form.frequency_on = 'day-of-month'
-  form.frequency_number = 1
-  form.is_recurring = true
+  form.value.scheduleable_type = 'huddle'
+  form.value.start_date = format(scheduleStore().currentDate, 'yyyy-MM-dd')
+  form.value.end_date = format(scheduleStore().currentDate, 'yyyy-MM-dd')
+  form.value.frequency = 'day'
+  form.value.frequency_on = 'day-of-month'
+  form.value.frequency_number = 1
+  form.value.is_recurring = true
 }
 
 function validateParticipants() {
-  switch (form.scheduleable_type) {
+  switch (form.value.scheduleable_type) {
     case 'huddle':
-      if (participants.users.length == 0) {
+      if (participants.value.users.length == 0) {
         return false
       }
       break
@@ -130,7 +130,7 @@ function validateParticipants() {
       break
   }
 
-  form.value.participants = participants.value.users.map((i) => ({
+  form.value.participants = participants.value.users.map((i: any) => ({
     role: i.role,
     user_id: i.user_id,
   }));
@@ -141,7 +141,7 @@ function validateParticipants() {
 
 function show() {
   modal.value.show()
-  form.reset()
+  form.value.reset()
   prefillForm()
 }
 

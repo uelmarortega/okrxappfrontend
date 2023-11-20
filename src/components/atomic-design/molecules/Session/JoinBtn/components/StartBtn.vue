@@ -9,12 +9,17 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
+import { computed, ref } from 'vue'
+
+// utils
 import useModule from '@/composables/utils/useModule';
+
+// enums
 import Model from '@/enum/modules/Model';
+
+// stores
 import { sessionStore } from '@/stores/session/session'
 import { videoRoomStore } from '@/stores/video_room/video_room'
-import { computed, ref } from 'vue'
-import { useRouter } from 'vue-router';
 
 const props = defineProps({
   sessionableId: {
@@ -45,7 +50,6 @@ const form = ref<Form>(
     status: 'in-progress'
   })
 )
-const router = useRouter()
 
 // methods
 function submit() {

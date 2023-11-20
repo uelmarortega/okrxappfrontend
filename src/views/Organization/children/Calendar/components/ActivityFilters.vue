@@ -44,7 +44,7 @@
 //common components
 import Switch from '@/components/atomic-design/atoms/Switch.vue'
 
-const props = defineProps({
+defineProps({
   filter: {
     type: Object,
     required: true

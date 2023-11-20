@@ -5,8 +5,10 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
+import { type PropType } from 'vue'
+
+// types
 import type { Session } from '@/types/Session/Session'
-import { ref, type PropType } from 'vue'
 
 defineProps({
   session: {

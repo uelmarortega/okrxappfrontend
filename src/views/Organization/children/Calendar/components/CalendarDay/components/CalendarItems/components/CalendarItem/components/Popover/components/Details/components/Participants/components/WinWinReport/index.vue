@@ -19,18 +19,14 @@
 import { computed, type PropType } from 'vue';
 
 // stores
-import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user';
+import { winWinReportStore } from '@/stores/win_win/win_win_report';
+import { userStore } from '@/stores/user';
 
 // types
 import type { Schedule } from '@/types/Schedule/Schedule';
 
-// enums
-import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole';
-
 // relative components
 import Participant from './components/Participant.vue'
-import { userStore } from '@/stores/user';
-import { winWinReportStore } from '@/stores/win_win/win_win_report';
 
 const props = defineProps({
   schedule: {
