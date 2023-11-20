@@ -10,6 +10,13 @@
       </div>
 
       <div class="flex w-100 items-center mb-3">
+        <Switch v-model="filter.showOneOnOnes">1:1 Meetings</Switch>
+        <div class="ml-auto">
+          <div class="color-palette one_on_one"></div>
+        </div>
+      </div>
+
+      <div class="flex w-100 items-center mb-3">
         <Switch v-model="filter.showRetrospectives">Sprint Retrospectives</Switch>
         <div class="ml-auto">
           <div class="color-palette retrospective"></div>

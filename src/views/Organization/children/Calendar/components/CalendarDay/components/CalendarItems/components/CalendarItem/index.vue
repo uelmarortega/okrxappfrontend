@@ -2,15 +2,16 @@
   <div>
     <div class="calendar-item flex flex-col" @click="show"
       :style="{ top: top + 'px', height: height + 'px', width: width + 'px', left: left + 'px' }">
-      <button ref="calendar-item" class="flex flex-col grow p-1">
-        <div class="item-details rounded px-1 grow w-full flex"
-          :style="{ border: colors.border, background: colors.background, color: colors.color }">
-          <div class="text-ellipsis overflow-hidden whitespace-nowrap">
-            {{ schedule.title }}
+      <Popover :referenceProps="{ class: 'grow flex-col flex' }" :schedule="schedule" :date="date">
+        <button ref="calendar-item" class="flex flex-col grow p-1">
+          <div class="item-details rounded px-1 grow w-full flex"
+            :style="{ border: colors.border, background: colors.background, color: colors.color }">
+            <div class="text-ellipsis overflow-hidden whitespace-nowrap">
+              {{ schedule.title }}
+            </div>
           </div>
-        </div>
-
-      </button>
+        </button>
+      </Popover>
     </div>
   </div>
 </template>
@@ -21,6 +22,9 @@ import { computed, type PropType } from 'vue';
 // types
 import type { Schedule } from '@/types/Schedule/Schedule';
 import useSchedule from '@/composables/utils/Schedule/useSchedule';
+
+// relative components
+import Popover from './components/Popover/index.vue';
 
 const props = defineProps({
   schedule: {

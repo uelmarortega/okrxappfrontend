@@ -4,13 +4,15 @@
       <Fa :icon="['fal', 'arrow-left']" />
     </button>
     <div class="px-3">
-      <Popper trigger="hover">
+      <Popper trigger="click-to-open">
         <template #trigger>
           <a href="javascript:void(0)" class="cursor-pointer text-primary">
             {{ dateFormatSelected }}
           </a>
         </template>
-        <CalendarPreview :view="view" />
+        <template #default="{ close }">
+          <CalendarPreview @click="close" :view="view" />
+        </template>
       </Popper>
     </div>
     <button @click="next">

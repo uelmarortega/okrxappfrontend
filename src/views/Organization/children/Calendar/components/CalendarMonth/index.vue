@@ -37,15 +37,12 @@
 <script setup lang="ts">
 // npm dependencies
 import {
-  // startOfDay,
-  // endOfDay,
   format,
-  // addHours,
   startOfWeek,
   endOfWeek,
   addWeeks,
   isSameMonth,
-  addDays
+  addDays,
 } from 'date-fns'
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue'
@@ -126,8 +123,8 @@ function fetch() {
     params: {
       eager_loads: ['authScheduleUser'],
       date_range: {
-        from: format(scheduleStore().currentDate, 'yyyy-MM-dd'),
-        to: format(scheduleStore().currentDate, 'yyyy-MM-dd'),
+        from: format(startOfWeek(scheduleStore().currentMonth), 'yyyy-MM-dd'),
+        to: format(endOfWeek(scheduleStore().endOfMonth), 'yyyy-MM-dd'),
       },
       not_paginated: true,
       user_id: authStore().user?.user_id

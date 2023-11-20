@@ -3,10 +3,7 @@
     <div class="flex mb-3">
       <div class="text-slate-400">Members ({{ memberHuddleUsers.length }})</div>
       <div class="ml-auto">
-        <button
-          @click="expanded = !expanded"
-          class="rounded-full h-[25px] w-[25px] bg-white border"
-        >
+        <button @click="expanded = !expanded" class="rounded-full h-[25px] w-[25px] bg-white border">
           <Fa v-if="expanded" :icon="['fal', 'chevron-up']" />
           <Fa v-else :icon="['fal', 'chevron-down']" />
         </button>
@@ -14,14 +11,8 @@
     </div>
 
     <ControlViewLabel />
-    <Draggable
-      v-show="expanded"
-      class="relative min-h-[50px]"
-      :list="memberHuddleUsers"
-      @sorted="handleSorted"
-      group="huddle_users"
-      identifier-field="huddle_user_id"
-    >
+    <Draggable v-show="expanded" class="relative min-h-[50px]" :list="memberHuddleUsers" @sorted="handleSorted"
+      group="huddle_users" identifier-field="huddle_user_id">
       <template v-slot:body="{ item }">
         <HuddleUser :huddle-user="item" :huddle="huddle" />
       </template>
@@ -84,14 +75,14 @@ onMounted(() => {
     (i: any) => i.user_id === auth?.value?.user_id
   )
 
-  if (sessionStore().currentSession?.status != SessionStatus.InProgress) {
-    if (authHuddleUser) {
-      sessionStore().setMeta({
-        current_user_id: authHuddleUser.user_id
-      })
-    } else if (props.huddleUsers.length > 0) {
+  if (sessionStore().meta?.current_user_id == null) {
+    if (sessionStore().currentSession?.status == SessionStatus.InProgress) {
       sessionStore().setMeta({
         current_user_id: memberHuddleUsers.value[0]?.user_id
+      })
+    } else {
+      sessionStore().setMeta({
+        current_user_id: authHuddleUser?.user_id || memberHuddleUsers.value[0]?.user_id
       })
     }
   }

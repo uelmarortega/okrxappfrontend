@@ -142,8 +142,8 @@ function fetch() {
     params: {
       eager_loads: ['authScheduleUser'],
       date_range: {
-        from: format(scheduleStore().currentDate, 'yyyy-MM-dd'),
-        to: format(scheduleStore().currentDate, 'yyyy-MM-dd'),
+        from: format(scheduleStore().startOfWeek, 'yyyy-MM-dd'),
+        to: format(scheduleStore().endOfWeek, 'yyyy-MM-dd'),
       },
       not_paginated: true,
       user_id: authStore().user?.user_id

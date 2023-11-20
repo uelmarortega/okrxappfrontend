@@ -1,3 +1,4 @@
+import type Model from '@/enum/modules/Model'
 import type ScheduleFrequency from '@/enum/modules/schedule/ScheduleFrequency'
 import type ScheduleFrequencyOn from '@/enum/modules/schedule/ScheduleFrequencyOn'
 
@@ -13,7 +14,7 @@ type Schedule = {
   created_by?: number
 
   scheduleable_id: number
-  scheduleable_type: string
+  scheduleable_type: Model
 
   title: string
   description: string

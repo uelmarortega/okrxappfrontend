@@ -1,5 +1,4 @@
 // composables
-import getZonedTimeToUtc from '@/lib/Schedule/GetZonedTimeToUtc'
 import { scheduleUserStore } from '@/stores/schedule/schedule_user'
 import type { Schedule } from '@/types/Schedule/Schedule'
 import { differenceInDays, differenceInMonths, differenceInWeeks, differenceInYears, endOfDay, format, getWeekOfMonth, parseISO, startOfDay, startOfMonth, startOfWeek, startOfYear } from 'date-fns'
@@ -209,9 +208,9 @@ export default function useSchedule() {
         }
       case 'report_out':
         return {
-          border: '1px solid var(--danger)',
+          border: '1px solid #ff4e66',
           background: '#fe4e6647',
-          color: 'var(--danger)'
+          color: '#ff4e66'
         }
       default:
         return {}
