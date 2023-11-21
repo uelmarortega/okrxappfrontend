@@ -1,38 +1,42 @@
 <template>
-  <div v-for="(goal, index) in goals" :key="index" class="goals-list flex w-1/2 mb-1">
-    <div class="flex">
+  <div v-for="(goal, index) in goals" :key="index" class="goals-list flex mb-1">
+    <div class="flex w-full">
       <div class="flex items-center">
         <Fa :icon="['fal', 'check']" class="text-primary mr-2" />
         <p
           class="mb-0 text-sm"
           @click="editGoalItem(goal)"
-          v-if="!editedGoal || editGoalId !== goal.id"
+          v-if="!editedGoal || editGoalId !== goal.user_personal_goal_id"
         >
-          {{ goal.mission_statement }}
+          {{ goal.goal }}
         </p>
         <Fa
           :icon="['fal', 'xmark']"
           class="ml-2 text-danger remove-btn"
-          @click="remove(goal.id)"
+          @click="remove(goal.user_personal_goal_id)"
           v-if="!editedGoal"
         />
       </div>
       <EditGoal
         v-if="editedGoal"
-        :personal_mission_statement="goal"
+        :goal="goal"
         @submitted-goal="submitEditGoal"
-        :id="editGoalId"
+        @on-load-click="setSpinnerTrue"
+        :id="editGoalId!"
       />
     </div>
   </div>
 </template>
-<script setup lnag="ts">
+<script setup lang="ts">
 //npm
-import { ref } from 'vue'
+import { ref} from 'vue'
 import Swal from 'sweetalert2'
 
 //common related
 import EditGoal from './EditGoal.vue'
+
+//store
+import { userPersonalGoal } from '@/stores/user_personal_goal'
 
 defineProps({
   goals: {
@@ -40,15 +44,16 @@ defineProps({
     required: true
   }
 })
+
 const emits = defineEmits(['showSpinner', 'removeGoal'])
 const editGoalId = ref(null)
 
-function editGoalItem(goal) {
+function editGoalItem(goal:any) {
   editedGoal.value = true
-  editGoalId.value = goal.id
+  editGoalId.value = goal.user_personal_goal_id
 }
 
-function remove(id) {
+function remove(id:number) {
   Swal.fire({
     title: `Remove Goal`,
     text: 'Are you sure to remove this goal?',
@@ -65,14 +70,20 @@ function remove(id) {
     }
   }).then((result) => {
     if (result.isConfirmed) {
-      emits('removeGoal', id)
+      userPersonalGoal().delete(id).then(() => {
+        console.log('Goal has been deleted successfully.')
+      })
     }
   })
 }
 
-function submitEditGoal(value) {
+function submitEditGoal(value:any) {
   editedGoal.value = false
   editGoalId.value = null
+  emits('showSpinner', value)
+}
+
+function setSpinnerTrue(value:any){
   emits('showSpinner', value)
 }
 

@@ -18,7 +18,7 @@
     />
 
     <!-- Personal Goals -->
-    <PersonalGoalsList />
+    <PersonalGoalsList :current_member="current_member" />
   </div>
 </template>
 <script setup lang="ts">
