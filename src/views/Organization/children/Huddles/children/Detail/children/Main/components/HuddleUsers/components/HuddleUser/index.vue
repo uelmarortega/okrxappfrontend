@@ -1,38 +1,39 @@
 <template>
-  <div
-    v-if="user"
-    @click="
-      () => {
-        if (!selectable) return
-        userSelector.selectUser()
-      }
-    "
-    :class="
-      (userSelector.isSelectedInControlView.value
-        ? 'border-warning border-l-4 shadow-md'
-        : userSelector.isSelected.value
+  <div v-if="user" @click="() => {
+      if (!selectable) return
+      userSelector.selectUser()
+    }
+    " :class="(userSelector.isSelectedInControlView.value
+      ? 'border-warning border-l-4 shadow-md'
+      : userSelector.isSelected.value
         ? 'border-primary border-l-4 shadow-md'
         : '') + (selectable ? ' cursor-pointer' : '')
-    "
-    class="p-2 rounded border bg-white flex items-center ease-in-out duration-100 hover:shadow-md relative"
-  >
-    <div
-      v-if="userSelector.inControlView.value"
-      class="absolute top-[1px] left-[1px]"
-      v-tippy="{ content: 'In Control View' }"
-    >
+    " class="p-2 rounded border bg-white flex items-center ease-in-out duration-100 hover:shadow-md relative">
+    <div v-if="userSelector.inControlView.value" class="absolute top-[1px] left-[1px]"
+      v-tippy="{ content: 'In Control View' }">
       <ControlIcon class="warning h-[15px]" />
     </div>
 
-    <UserAvatar :user="user" :size="32" />
+    <div>
+      <div class="relative">
+        <UserAvatar :user="user" :size="32" />
+        <div v-tippy="huddleUser.role === HuddleUserRole.Leader ? 'Leader' : 'Secondary Leader'" v-if="huddleUser.role === HuddleUserRole.Leader || huddleUser.role === HuddleUserRole.SecondaryLeader"
+          class="absolute w-[12px] h-[12px] bg-white rounded-full top-0 right-[-4px]">
+          <Fa :icon="['fal', 'flag']" :class="huddleUser.role === HuddleUserRole.Leader ? 'text-success' : ''"
+            class="text-[10px] absolute-center"></Fa>
+        </div>
+      </div>
+    </div>
     <div class="ml-3 grow relative h-[42px]">
       <div class="relative h-[21px]">
         <div class="absolute w-full flex">
           <div class="font-medium grow text-ellipsis whitespace-nowrap overflow-hidden">
             {{ user.profile?.full_name }}
           </div>
+          <BirdProfileIcon class="opacity-40 hover:opacity-100" height="h-4" :user="user"/>
+          <LoveLanguageIcon height="h-4" :user="user"/>
           <div>
-            <Options :huddleUser="huddleUser" />
+            <Options v-if="!readonly" :huddleUser="huddleUser" />
           </div>
         </div>
       </div>
@@ -66,10 +67,13 @@ import type { Huddle } from '@/types/Huddle/Huddle'
 // common components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 import ControlIcon from '@/components/atomic-design/atoms/icons/videoRoom/Control.vue'
+import BirdProfileIcon from '@/components/atomic-design/molecules/User/BirdProfileIcon.vue'
+import LoveLanguageIcon from '@/components/atomic-design/molecules/User/LoveLanguageIcon.vue'
 
 // relative components
 import Timer from './components/Timer.vue'
 import Options from './components/Options/index.vue'
+import HuddleUserRole from '@/enum/modules/huddle/HuddleUserRole'
 
 const props = defineProps({
   huddleUser: {
@@ -83,6 +87,9 @@ const props = defineProps({
   huddle: {
     type: Object as PropType<Huddle>,
     required: true
+  },
+  readonly: {
+    type: Boolean
   }
 })
 

@@ -1,0 +1,76 @@
+<template>
+  <Popper ref="popper" trigger="click-to-toggle" :referenceProps="{ class: 'inline-block' }">
+    <template #trigger>
+      <div class="py-2 cursor-pointer">
+        <div class="inline-block bg-white rounded p-1">
+          <div v-if="filter.okrxable_type === 'huddle'" class="p-1">
+            <Fa :icon="['fal', 'users']" class="mr-2" />Team Scoreboards
+          </div>
+          <div v-else-if="user" class="flex items-center">
+            <div class="mr-2">
+              <UserAvatar :user="user" />
+            </div>
+            <div>
+              {{ user.profile?.first_name }}'s Scoreboards
+              <div class="text-sm text-gray-500">
+                {{ user.profile?.role }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </template>
+    <template #default="{ close }">
+      <div class="w-[300px] rounded border py-2">
+        <list-group-item @click="setOkrxableType('huddle'); close();">
+          <template #prefix>
+            <div class="px-2">
+              <Fa :icon="['fal', 'users']"></Fa>
+            </div>
+          </template>
+          Team Scoreboards
+        </list-group-item>
+        <list-group-item @click="setOkrxableType('user'); close();" v-if="user" class="border-b-0">
+          <template #prefix>
+            <UserAvatar :user="user" />
+          </template>
+          <div>
+            {{ user.profile?.first_name }}'s Scoreboards
+            <div class="text-sm text-gray-500">
+              {{ user.profile?.role }}
+            </div>
+          </div>
+        </list-group-item>
+      </div>
+    </template>
+  </Popper>
+</template>
+<script setup lang="ts">
+// npm dependencies
+import { computed } from 'vue';
+import { ListGroupItem } from 'flowbite-vue'
+
+// stores
+import { sessionStore } from '@/stores/session/session';
+import { userStore } from '@/stores/user';
+
+// common components
+import Popper from '@/components/atomic-design/atoms/Popper.vue';
+import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue';
+
+
+const props = defineProps({
+  filter: {
+    type: Object,
+    required: true
+  }
+})
+
+// computed
+const user = computed(() => userStore().entries.find(i => i.user_id === sessionStore().meta?.current_user_id))
+
+// methods
+function setOkrxableType(type: string) {
+  props.filter.okrxable_type = type
+}
+</script>

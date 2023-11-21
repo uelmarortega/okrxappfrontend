@@ -1,5 +1,5 @@
 <template>
-  <div v-if="isLoaded && oneOnOne" class="h-full flex flex-col">
+  <div v-if="isViewable && oneOnOne" class="h-full flex flex-col">
     <div class="border-b bg-white flex items-center">
       <div class="flex-1 flex items-center">
         <div class="text-lg p-3">
@@ -43,6 +43,7 @@
       </div>
     </div>
   </div>
+  <UnableToAccessPage v-else-if="isLoaded" />
   <div class="absolute-center" v-else>
     <LoadingIndicator />
   </div>
@@ -60,6 +61,7 @@ import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 import SessionTimer from '@/components/atomic-design/organisms/Timer/SessionTimer/index.vue'
 import LoadingIndicator from '@/components/atomic-design/molecules/LoadingIndicator.vue'
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
+import UnableToAccessPage from '@/components/atomic-design/atoms/UnableToAccessPage.vue'
 
 // relative components
 import Macros from './components/Macros/index.vue'
@@ -69,6 +71,7 @@ import Notes from './components/Notes/index.vue'
 import DateNavigation from './components/DateNavigation/index.vue'
 import SessionControls from './components/SessionControls.vue'
 import useSessionFetcher from '@/composables/utils/OneOnOne/useSessionFetcher'
+import useOneOnOne from '@/composables/utils/OneOnOne/useOneOnOne'
 
 // states
 const isLoaded = ref(false)
@@ -82,6 +85,12 @@ const oneOnOne = computed(() =>
 const sessionFetcher = computed(() => {
   if (oneOnOne.value) {
     return useSessionFetcher(oneOnOne.value.one_on_one_id, 'one_on_one')
+  }
+  return
+})
+const isViewable = computed(() => {
+  if (isLoaded.value && oneOnOne.value) {
+    return useOneOnOne().checkIfAuthCanView(oneOnOne.value)
   }
   return
 })

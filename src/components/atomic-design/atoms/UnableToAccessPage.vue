@@ -1,0 +1,13 @@
+<template>
+  <div class="absolute-center text-3xl">
+    <div class="text-center mb-3 text-warning">
+      <Fa :icon="['fal', 'triangle-exclamation']" class="text-[100px]" />
+    </div>
+    <div class="text-center">
+      Page Not Found
+      <div class="text-sm text-gray-500">
+        You might not have access to this page or it might have been deleted.
+      </div>
+    </div>
+  </div>
+</template>

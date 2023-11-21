@@ -13,6 +13,8 @@ import { organizationStore } from './organization/organization'
 import { profileStore } from './profile'
 import { employmentRequirementStore } from './employment/employment_requirement'
 import { employmentProfileStore } from './employment/employment_profiles'
+import { birdProfileStore } from './bird_profile'
+import { loveLanguageStore } from './love_language'
 
 export const userStore = defineStore('user', () => {
   const crud = useCrud({
@@ -27,18 +29,22 @@ export const userStore = defineStore('user', () => {
           organizationStore().insert(organization)
         })
       }
-
       if (user.profile) {
         profileStore().insert(user.profile)
       }
-
       if (user.employment_requirement) {
         employmentRequirementStore().insert(user.employment_requirement)
       }
-
       if (user.employment_details) {
         employmentProfileStore().insert(user.employment_profile)
       }
+      if (user.bird_profile) {
+        birdProfileStore().insert(user.bird_profile)
+      }
+      if(user.love_language) {
+        loveLanguageStore().insert(user.love_language)
+      }
+
     }
   })
 
