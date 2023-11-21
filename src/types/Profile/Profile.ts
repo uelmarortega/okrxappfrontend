@@ -1,6 +1,7 @@
 type Profile = {
   profile_id: number
   user_id: number
+  avatar: string
 
   full_name: string
   initials: string

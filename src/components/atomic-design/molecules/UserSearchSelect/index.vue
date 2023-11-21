@@ -94,7 +94,8 @@ function clear() {
 }
 
 defineExpose({
-  clear
+  clear,
+  select
 })
 </script>
 

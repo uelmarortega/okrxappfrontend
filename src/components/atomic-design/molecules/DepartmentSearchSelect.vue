@@ -65,6 +65,9 @@ import { departmentStore } from '@/stores/department/department'
 //composables
 import { useDebounceFn } from '@vueuse/core'
 
+//type
+import type { Department } from '@/types/Department/Department'
+
 const searchInput = ref('')
 const selected = ref('')
 const emits = defineEmits(['selectedItem', 'clearItem'])
@@ -103,7 +106,7 @@ const padding = computed(() => {
   return
 })
 
-function select(item: any) {
+function select(item: Department) {
   emits('selectedItem', item)
   selected.value = item.name
   searchInput.value = ''
@@ -122,6 +125,7 @@ const handleChange = useDebounceFn((event) => {
 }, 500)
 
 defineExpose({
-  clear
+  clear,
+  select
 })
 </script>

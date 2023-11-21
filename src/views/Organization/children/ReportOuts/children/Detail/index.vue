@@ -1,5 +1,5 @@
 <template>
-  <div v-if="isLoaded && reportOut" class="h-full flex flex-col">
+  <div v-if="isViewable && reportOut" class="h-full flex flex-col">
     <div class="bg-white border-b flex items-center">
       <div class="p-3">
         <div class="text-lg font-semibold">
@@ -32,6 +32,7 @@
       </div>
     </div>
   </div>
+  <UnableToAccessPage v-else-if="isLoaded" />
   <div class="absolute-center" v-else>
     <LoadingIndicator />
   </div>
@@ -52,10 +53,12 @@ import SessionControls from '@/components/atomic-design/organisms/SessionControl
 import SessionTimer from '@/components/atomic-design/organisms/Timer/SessionTimer/index.vue'
 import CountdownTimer from '@/components/atomic-design/organisms/Timer/CountdownTimer/index.vue'
 import LoadingIndicator from '@/components/atomic-design/molecules/LoadingIndicator.vue'
+import UnableToAccessPage from '@/components/atomic-design/atoms/UnableToAccessPage.vue'
 
 // relative components
 import Reporters from './components/Reporters/index.vue'
 import Navigation from './components/Navigation/index.vue'
+import useReportOut from '@/composables/utils/ReportOut/useReportOut'
 
 // states
 const isLoaded = ref(false)
@@ -87,6 +90,12 @@ const role = computed(() => {
   }
 
   return null
+})
+const isViewable = computed(() => {
+  if (isLoaded.value && reportOut.value) {
+    return useReportOut().checkIfAuthCanView(reportOut.value)
+  }
+  return
 })
 
 // methods

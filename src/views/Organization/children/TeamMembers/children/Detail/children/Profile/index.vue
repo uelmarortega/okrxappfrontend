@@ -1,8 +1,8 @@
 <template>
   <div class="mx-auto w-full px-[150px]" id="profile">
-    <div class="w-full flex justify-center mt-10">
-      <!-- avatar-->
-      <UserAvatarEditor :user="current_member" v-if="current_member"  />
+    <div class="w-full flex justify-center p-10 mt-5">
+      <!-- personal information-->
+      <UserAvatarEditor :user="current_member" v-if="current_member" />
     </div>
     <!-- personal information-->
     <PersonalInformation :profile="profile" />

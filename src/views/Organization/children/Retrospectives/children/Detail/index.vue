@@ -1,5 +1,5 @@
 <template>
-  <div v-if="isLoaded && retrospective" class="h-full flex flex-col">
+  <div v-if="isViewable && retrospective" class="h-full flex flex-col">
     <div class="bg-white border-b flex items-center">
       <div class="p-3">
         <div class="text-lg font-semibold">
@@ -53,6 +53,7 @@
       </div>
     </div>
   </div>
+  <UnableToAccessPage v-else-if="isLoaded" />
   <div class="absolute-center" v-else>
     <LoadingIndicator />
   </div>
@@ -75,11 +76,13 @@ import SessionTimer from '@/components/atomic-design/organisms/Timer/SessionTime
 import CountdownTimer from '@/components/atomic-design/organisms/Timer/CountdownTimer/index.vue'
 import LoadingIndicator from '@/components/atomic-design/molecules/LoadingIndicator.vue'
 import RetrospectiveIcon from '@/components/atomic-design/atoms/icons/retrospective/retrospective.vue'
+import UnableToAccessPage from '@/components/atomic-design/atoms/UnableToAccessPage.vue'
 
 // relative components
 import Participants from './components/Participants/index.vue'
 import Navigation from './components/Navigation/index.vue'
 import RetrospectiveUserControls from './components/RetrospectiveUserControls/index.vue'
+import useRetrospective from '@/composables/utils/Retrospective/useRetrospective'
 
 // states
 const isLoaded = ref(false)
@@ -97,6 +100,12 @@ const authRetrospectiveUser = computed(() =>
   )
 )
 const session = computed(() => sessionStore().currentSession)
+const isViewable = computed(() => {
+  if (isLoaded.value && retrospective.value) {
+    return useRetrospective().checkIfAuthCanView(retrospective.value)
+  }
+  return
+})
 
 // methods
 function fetch() {

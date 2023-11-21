@@ -1,23 +1,25 @@
 <template>
   <div class="flex" v-if="loveLanguage">
-    <img
-      :id="`${user.user_id}-primary-love`"
-      class="rounded-full mr-1"
-      :class="height"
-      :src="primaryLoveLanguageImage"
-      @mouseenter="primaryMouseHover = true"
-      @mouseleave="primaryMouseHover = false"
-      v-tippy="{ content: `${primaryLoveLanguage.value}% - ${primaryLoveLanguage.name}` }"
-    />
-    <img
-      :id="`${user.user_id}-secondary-love`"
-      class="rounded-full"
-      :class="height"
-      :src="secondaryLoveLanguageImage"
-      @mouseenter="secondaryMouseHover = true"
-      @mouseleave="secondaryMouseHover = false"
-      v-tippy="{ content: `${secondaryLoveLanguage.value}% - ${secondaryLoveLanguage.name}` }"
-    />
+    <div v-tippy="{ content: `${primaryLoveLanguage.value}% - ${primaryLoveLanguage.name}` }">
+      <img
+        :id="`${user.user_id}-primary-love`"
+        class="rounded-full mr-1"
+        :class="height"
+        :src="primaryLoveLanguageImage"
+        @mouseenter="primaryMouseHover = true"
+        @mouseleave="primaryMouseHover = false"
+      />
+    </div>
+    <div v-tippy="{ content: `${secondaryLoveLanguage.value}% - ${secondaryLoveLanguage.name}` }">
+      <img
+        :id="`${user.user_id}-secondary-love`"
+        class="rounded-full"
+        :class="height"
+        :src="secondaryLoveLanguageImage"
+        @mouseenter="secondaryMouseHover = true"
+        @mouseleave="secondaryMouseHover = false"
+      />
+    </div>
   </div>
 </template>
 <script setup lang="ts">
@@ -68,6 +70,7 @@ const scores = ref([
   },
   {
     name: 'Words of Affirmation',
+    picture_name: 'words_of_affirmation',
     condition: 'words_of_affirmation_score',
     value: null
   }
@@ -90,20 +93,24 @@ const secondaryLoveLanguage = computed(() => {
 
 const primaryLoveLanguageImage = computed(() => {
   return primaryMouseHover.value
-    ? `images/love_language_icons/${primaryLoveLanguage.value.picture_name}_solid.svg`
-    : `images/love_language_icons/${primaryLoveLanguage.value.picture_name}.svg`
+    ? `/images/love_language_icons/${primaryLoveLanguage.value.picture_name}_solid.svg`
+    : `/images/love_language_icons/${primaryLoveLanguage.value.picture_name}.svg`
 })
 
 const secondaryLoveLanguageImage = computed(() => {
   return secondaryMouseHover.value
-    ? `images/love_language_icons/${secondaryLoveLanguage.value.picture_name}_solid.svg`
-    : `images/love_language_icons/${secondaryLoveLanguage.value.picture_name}.svg`
+    ? `/images/love_language_icons/${secondaryLoveLanguage.value.picture_name}_solid.svg`
+    : `/images/love_language_icons/${secondaryLoveLanguage.value.picture_name}.svg`
 })
 
 function fillScore() {
   scores.value.find((i) => {
     i.value = loveLanguage.value[i.condition]
   })
+
+  if (props.user.user_id == 4) {
+    console.log(scores)
+  }
 }
 
 onMounted(() => {

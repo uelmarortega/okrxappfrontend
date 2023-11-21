@@ -17,6 +17,9 @@
   <!-- status -->
   <ButtonGroup v-model="query.status" :options="statusFilter" size="sm" class="mr-3" />
 
+  <!-- role -->
+  <ButtonGroup v-model="query.role" :options="roleOptions" size="sm" class="mr-3" />
+
   <Select @update:model-value="handleSort" :options="sortFilter" size="sm" hasAppended />
   <div class="input-group-append">
     <Button color="light" class="rounded-none rounded-r-md py-[0.45rem]" @click="switchOrder">
@@ -48,6 +51,11 @@ const statusFilter = computed(() => [
   { label: 'On-schedule', value: 'on-schedule' },
   { label: 'In-progress', value: 'in-progress' },
   { label: 'Completed', value: 'completed' }
+])
+const roleOptions = computed(() => [
+  { label: 'All', value: null },
+  { label: 'Facilitator', value: 'facilitator' },
+  { label: 'Contributor', value: 'contributor' },
 ])
 const sortFilter = computed(() => [
   { label: 'Sort By Field', value: null },

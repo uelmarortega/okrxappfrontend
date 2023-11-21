@@ -32,6 +32,9 @@ export const huddleStore = defineStore('huddle', () => {
       if (huddle.schedule) {
         scheduleStore().insert(huddle.schedule)
       }
+      if(huddle.auth_huddle_user) {
+        huddleUserStore().insert(huddle.auth_huddle_user)
+      }
     }
   })
 

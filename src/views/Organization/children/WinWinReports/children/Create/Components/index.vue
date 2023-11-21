@@ -2,7 +2,7 @@
   <div class="">
     <h6 class="font-normal text-gray-900">Components</h6>
     <h6 class="font-normal text-gray-600 mb-4">
-      You can customise the information included into this WIN:WIN Agreement for the following
+      You can customize the information included into this WIN:WIN Agreement for the following
       components
     </h6>
     <div class="space-y-4">
