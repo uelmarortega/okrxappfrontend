@@ -1,9 +1,9 @@
 <template>
     <router-link :to="notificationRedirectRoute" class="flex" >
-        <div class="mr-2">
-            <img width="50" src="@/assets/images/notification/huddle/huddle_completed.svg" />
+        <div class="w-[60px]">
+            <img width="40" src="@/assets/images/notification/huddle/huddle_completed.svg" />
         </div>
-        <div>
+        <div class="ml-3">
             <span class="text-[0.78rem] text-[#535A78]"> You have completed today’s <b>{{notification.data.huddle.name}}</b> huddle. Check history.</span>
             <div class="text-xs text-gray-500">{{currentDate}}</div>
         </div>

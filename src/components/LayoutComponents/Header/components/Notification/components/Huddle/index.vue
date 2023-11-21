@@ -1,7 +1,16 @@
 <template>
-    <div class="border-b hover:bg-[#f8f8f8] p-3">
+    <div class="border-b hover:bg-[#f8f8f8] py-3 pl-4">
         <OngoingHuddleReminder :notification="notification" :current-date="currentDate" v-if="notification.type=='App\\Notifications\\Huddle\\OnGoingHuddleReminder'"/>
         <AttendedHuddle :notification="notification" :current-date="currentDate" v-if="notification.type=='App\\Notifications\\Huddle\\AttendedHuddle'" />
+        <HuddleAssessor :notification="notification"  :current-date="currentDate" v-if="notification.type=='App\\Notifications\\Huddle\\HuddleAssessor'"/>
+        <HuddleMissed :notification="notification"  :current-date="currentDate" v-if="notification.type=='App\\Notifications\\Huddle\\MissedHuddle'"/>
+        <HuddleNewMember :notification="notification"  :current-date="currentDate" v-if="notification.type=='App\\Notifications\\Huddle\\HuddleNewMember'"/>
+        <HuddleRated :notification="notification"  :current-date="currentDate" v-if="notification.type=='App\\Notifications\\Huddle\\HuddleRated'"/>
+        <PreHuddleReminder :notification="notification" :current-date="currentDate" v-if="notification.type=='App\\Notifications\\Huddle\\PreHuddleReminder'"/>
+        <HuddleNewObserver :notification="notification" :current-date="currentDate" v-if="notification.type=='App\\Notifications\\Huddle\\HuddleNewObserver'"/>
+        <HuddleUpdate :notification="notification" :current-date="currentDate" v-if="notification.type=='App\\Notifications\\Huddle\\HuddleUpdate'"/>
+        <HuddleAdded :notification="notification" :current-date="currentDate" v-if="notification.type=='App\\Notifications\\Huddle\\HuddleUserCreated'"/>
+        <HuddleAdded :notification="notification" :current-date="currentDate" v-if="notification.type=='App\\Notifications\\Huddle\\HuddleCreated'"/>
     </div>
 </template>
 <script setup lang="ts">
@@ -11,6 +20,14 @@ import { formatDistance, parseISO} from 'date-fns'
 //related components
 import OngoingHuddleReminder from './components/OngoingHuddleReminder.vue';
 import AttendedHuddle from './components/AttendedHuddle.vue';
+import HuddleAssessor from './components/HuddleAssessor.vue';
+import HuddleMissed from './components/HuddleMissed.vue';
+import HuddleNewMember from './components/HuddleNewMember.vue';
+import HuddleRated from './components/HuddleRated.vue';
+import PreHuddleReminder from './components/PreHuddleReminder.vue';
+import HuddleNewObserver from './components/HuddleNewObserver.vue'
+import HuddleUpdate from './components/HuddleUpdate.vue';
+import HuddleAdded from './components/HuddleAdded.vue';
 //type
 import type { Notification } from '@/types/Notification/Notification'
 

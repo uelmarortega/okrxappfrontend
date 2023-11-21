@@ -1,9 +1,9 @@
 <template>
     <router-link :to="notificationRedirectRoute" class="flex" >
-        <div class="mr-2">
-            <img width="50" src="@/assets/images/notification/huddle/huddle_started.svg" />
+        <div class="w-[50px]" >
+            <img width="45" src="@/assets/images/notification/huddle/huddle_started.svg" />
         </div>
-        <div>
+        <div class="ml-3">
             <span class="text-[0.78rem] text-[#535A78]">Your huddle group <b>{{notification.data.huddle.name}}</b> has started. Join.</span>
             <div class="text-xs text-gray-500">{{currentDate}}</div>
         </div>
@@ -27,7 +27,7 @@ const props = defineProps({
 })
 
 const notificationRedirectRoute = computed(() => {
-    return {name:'huddle.main', params:{huddle_id: props.notification.data.huddle_id}}
+    return { name: 'huddle.main', params: {huddle_id: props.notification.data.huddle_id}}
 })
 
 </script>
