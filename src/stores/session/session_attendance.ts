@@ -1,5 +1,5 @@
 // composables
-import useSessionAttendance from '@/composables/utils/Session/useSessionAttendance'
+import useSessionAttendance from '@/composables/pinia/Session/useSessionAttendance'
 import useCrud from '@/composables/pinia/useCrud'
 
 import type { SessionAttendance } from '@/types/Session/SessionAttendance'

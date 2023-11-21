@@ -18,6 +18,7 @@ import { reportOutReporterStore } from '@/stores/report_out/report_out_reporter'
 import Reporter from './components/Reporter.vue'
 import { sessionStore } from '@/stores/session/session'
 import { authStore } from '@/stores/auth'
+import type { ReportOutReporter } from '@/types/ReportOut/ReportOutReporter'
 
 const props = defineProps({
   reportOut: {
@@ -27,13 +28,30 @@ const props = defineProps({
 })
 
 // computed
-const reportOutReporters = computed(() => reportOutReporterStore().entries.filter((i) => i.report_out_id === props.reportOut.report_out_id))
+const reportOutReporters = computed(() => reportOutReporterStore().entries.filter((i) => i.report_out_id === props.reportOut.report_out_id).sort((a, b) => a.order - b.order))
 const parentReporters = computed(() => reportOutReporters.value.filter((i) => i.parent_id === null))
 
+// methods
+function expandParentNode(report_out_reporter: ReportOutReporter) {
+  if (report_out_reporter.parent_id) {
+    const parent = reportOutReporters.value.find((i) => i.report_out_reporter_id === report_out_reporter.parent_id)
+    if (parent) {
+      const form = new Form({
+        is_expanded: true
+      })
+      reportOutReporterStore().patch(parent.report_out_reporter_id, form)
+      expandParentNode(parent)
+    }
+  }
+}
+
 onMounted(() => {
+  sessionStore().reset()
   if (!sessionStore().meta?.report_out_reporter_id && reportOutReporters.value.length > 0) {
     const reporter = reportOutReporters.value.find((i) => i.reporter_type == 'user' && i.reporter_id == authStore().user?.user_id)
     sessionStore().setMeta({ report_out_reporter_id: reporter?.report_out_reporter_id || reportOutReporters.value[0]?.report_out_reporter_id })
+
+    expandParentNode(reporter || reportOutReporters.value[0])
   }
 })
 </script>

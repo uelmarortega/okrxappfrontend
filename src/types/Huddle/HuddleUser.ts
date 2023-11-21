@@ -11,7 +11,7 @@ type HuddleUser = {
   role: HuddleUserRole
   task_priority_format: boolean
   report_minutes: number
-  order: string
+  order: number
 
   is_synched: string
   synched_huddle_ids: boolean

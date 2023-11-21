@@ -1,5 +1,5 @@
 // composables
-import useSession from '@/composables/utils/Session/useSession'
+import useSession from '@/composables/pinia/Session/useSession'
 import useCrud from '@/composables/pinia/useCrud'
 
 import { defineStore } from 'pinia'

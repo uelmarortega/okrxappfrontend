@@ -1,0 +1,81 @@
+<template>
+  <div :class="parseStatus(status)" class="__report-status">
+    {{ status }}
+  </div>
+</template>
+
+<script setup lang="ts">
+// npm dependencies
+import { computed, type PropType } from 'vue';
+
+// types
+import type { Retrospective } from '@/types/Retrospective/Retrospective';
+import useSession from '@/composables/utils/Session/useSession';
+import Model from '@/enum/modules/Model';
+
+const props = defineProps({
+  retrospective: {
+    type: Object as PropType<Retrospective>,
+    required: true
+  }
+})
+
+// computed
+const status = computed(() => useSession().getLatestSession(props.retrospective.retrospective_id, Model.Retrospective).status)
+
+function parseStatus(status: any) {
+  switch (status) {
+    case 'completed':
+      return '__completed'
+    case 'on-schedule':
+      return '__on-schedule'
+    case 'draft':
+      return '__draft'
+    case 'active':
+      return '__active'
+    case 'deactivated':
+      return '__deactivated'
+  }
+}
+</script>
+
+<style lang="scss" scoped>
+.__report-status {
+  padding: 0.15rem 0.5rem;
+  border-radius: 3px;
+  text-align: center;
+  text-transform: capitalize;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+
+  &.__completed {
+    color: #1560f6;
+    border: 1px solid #1560f6;
+    background-color: #1560f633;
+  }
+
+  &.__on-schedule {
+    color: #34d188;
+    border: 1px solid #34d188;
+    background-color: #34d18833;
+  }
+  &.__draft {
+    color: #ffa953;
+    border: 1px solid #ffa953;
+    background-color: #ffa95333;
+  }
+
+  &.__active {
+    color: #34d188;
+    border: 1px solid #34d188;
+    background-color: #34d18833;
+  }
+
+  &.__deactivated {
+    color: #ff4e66;
+    border: 1px solid #ff4e66;
+    background-color: #ffa95333;
+  }
+}
+</style>

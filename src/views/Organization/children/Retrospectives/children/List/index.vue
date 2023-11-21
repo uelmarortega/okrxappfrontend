@@ -71,15 +71,17 @@
         </template>
         <template v-slot:body="row">
           <td class="border-r border-b text-base py-2 px-4">
-            <div class="flex items-center">
-              <img :src="retroImage(row)" class="retro-format-image" />
-              <div class="ml-3 mr-auto">
-                <p class="mb-0 text-primary">{{ row.name }}</p>
-                <p v-if="row.retrospective_format" class="mb-0 text-gray-500">
-                  {{ row.retrospective_format.name }}
-                </p>
+            <router-link :to="{ name: 'retrospective', params: { retrospective_id: row.retrospective_id } }">
+              <div class="flex items-center">
+                <img :src="retroImage(row)" class="retro-format-image" />
+                <div class="ml-3 mr-auto">
+                  <p class="mb-0 text-primary">{{ row.name }}</p>
+                  <p v-if="row.retrospective_format" class="mb-0 text-gray-500">
+                    {{ row.retrospective_format.name }}
+                  </p>
+                </div>
               </div>
-            </div>
+            </router-link>
           </td>
           <td class="border-r border-b text-base py-2 px-4">
             <MemberListView
@@ -100,7 +102,7 @@
           </td>
           <td class="border-r border-b text-base py-2 px-4 text-center">
             <p class="whitespace-nowrap text-center" v-if="row.schedule">
-              <Status :status="row.schedule.status" />
+              <Status :retrospective="row" />
             </p>
           </td>
           <td class="border-r border-b text-base py-2 px-4 text-center">
@@ -122,7 +124,6 @@ import { useRoute, useRouter } from 'vue-router'
 
 // common components
 import Table from '@/components/atomic-design/molecules/Table.vue'
-import Status from '@/components/atomic-design/atoms/Status.vue'
 import MemberListView from '@/components/atomic-design/molecules/MemberListView/index.vue'
 
 // composables
@@ -134,6 +135,7 @@ import { retrospectiveStore } from '@/stores/retrospective/retrospective'
 // relative components
 import Filters from './components/Filters/index.vue'
 import Action from './components/Action.vue'
+import Status from './components/Status.vue'
 
 // states
 const route = useRoute()
@@ -142,17 +144,17 @@ const noData = ref(false)
 const query = ref({
   search: null,
   status: null,
+  role: null,
   order_by: null,
   order_direction: 'ASC',
   eager_loads: [
-    // 'retrospectiveUsers',
     'retrospectiveFormat',
     'retrospectiveFacilitators',
     'retrospectiveFacilitators.user',
     'retrospectiveFacilitators.user.profile',
     'authRetrospectiveUser',
-    // 'retrospectiveActionItems',
-    'schedule'
+    'schedule',
+    'latestSession',
   ],
   eager_load_counts: ['retrospectiveUsers', 'retrospectiveActionItems']
 })

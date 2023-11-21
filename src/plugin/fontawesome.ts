@@ -100,6 +100,9 @@ import {
   faFileArrowUp,
   faRightToBracket,
   faFlag,
+  faUserSlash,
+  faSignInAlt,
+  faUsers,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -337,7 +340,10 @@ library.add(
   faQuestionCircleSolid,
   faFileArrowUp,
   faRightToBracket,
-  faFlag
+  faFlag,
+  faUserSlash,
+  faSignInAlt,
+  faUsers,
 )
 
 export default {

@@ -13,11 +13,9 @@ import { computed, type PropType } from 'vue'
 
 // types
 import type { Session } from '@/types/Session/Session'
-import { sessionStore } from '@/stores/session/session';
 import useModule from '@/composables/utils/useModule';
-import Model from '@/enum/modules/Model';
 
-defineProps({
+const props = defineProps({
   session: {
     type: Object as PropType<Session>,
     required: true
@@ -26,6 +24,6 @@ defineProps({
 
 // computed
 const link = computed(() => {
-  return useModule().getModuleLink(sessionStore().currentSession?.sessionable_id || 0, sessionStore().currentSession?.sessionable_type || Model.Huddle)
+  return useModule().getModuleLink(props.session.sessionable_id, props.session.sessionable_type)
 })
 </script>
