@@ -13,7 +13,7 @@
 
     <div class="grow flex items-stretch border-t h-full">
       <div class="bg-white border-r w-[300px]">
-        <CalendarPreview />
+        <CalendarPreview :view="view" />
         <div class="border-t">
           <ActivityFilters :filter="filter" />
         </div>
@@ -21,8 +21,8 @@
 
       <div class="grow relative">
         <CalendarDay v-if="view == 'day'" :view="view" :filter="filter" />
-        <CalendarWeek v-else-if="view == 'week'" :view="view" />
-        <CalendarMonth v-else-if="view == 'month'" :view="view" />
+        <CalendarWeek v-else-if="view == 'week'" :view="view" :filter="filter" />
+        <CalendarMonth v-else-if="view == 'month'" :view="view" :filter="filter" />
       </div>
     </div>
 

@@ -4,7 +4,7 @@
       <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
         Name
       </label>
-      <FormInput :form="form" field="name" />
+      <FormInput :form="form" field="title" />
     </div>
 
     <div class="py-2">

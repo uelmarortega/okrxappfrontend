@@ -35,6 +35,9 @@ export const retrospectiveStore = defineStore('retrospective', () => {
       if (retrospective.latest_session) {
         sessionStore().insert(retrospective.latest_session)
       }
+      if (retrospective.date_session) {
+        sessionStore().insert(retrospective.date_session)
+      }
       if (retrospective.countdown_timer) {
         timerStore().insert(retrospective.countdown_timer)
       }

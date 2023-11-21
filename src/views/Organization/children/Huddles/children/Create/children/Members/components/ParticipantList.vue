@@ -1,35 +1,17 @@
 <template>
   <div>
-    <VueDraggableNext
-      class="w-full space-y-2"
-      :list="participants"
-      @change="$emit('sorted', participants)"
-      v-bind="dragOptions"
-      @start="isDragging = true"
-      @end="isDragging = false"
-    >
+    <VueDraggableNext class="w-full space-y-2" :list="participants" @change="$emit('sorted', participants)"
+      v-bind="dragOptions" @start="isDragging = true" @end="isDragging = false">
       <transition-group type="transition" name="flip-list">
-        <div
-          class="flex justify-between p-2 border border-gray-200 rounded-md"
-          v-for="participant in participants"
-          :key="participant.user_id"
-          @mouseover="hoveredDiv = participant.user_id"
-          @mouseleave="hoveredDiv = null"
-        >
+        <div class="flex justify-between p-2 border border-gray-200 rounded-md" v-for="participant in participants"
+          :key="participant.user_id" @mouseover="hoveredDiv = participant.user_id" @mouseleave="hoveredDiv = null">
           <div class="flex items-start gap-x-2">
-            <UserAvatar
-              id="huddle-members"
-              class="text-base font-semibold !text-gray-500"
-              :size="42"
-              :user="participant"
-            />
+            <UserAvatar id="huddle-members" class="text-base font-semibold !text-gray-500" :size="42"
+              :user="participant" />
             <div>
               <p class="text-gray-900 font-semibold leading-normal">
                 {{ participant.profile.full_name }}
-                <span
-                  class="text-gray-500 text-sm"
-                  v-if="participant.user_id === authStore().user.user_id"
-                >
+                <span class="text-gray-500 text-sm" v-if="participant.user_id === authStore().user.user_id">
                   (You)
                 </span>
               </p>
@@ -40,12 +22,8 @@
           </div>
           <div class="flex flex-col justify-between">
             <div class="self-end cursor-pointer">
-              <Fa
-                :icon="['fal', 'times']"
-                class="text-red-500"
-                v-show="hoveredDiv === participant.user_id"
-                @click="$emit('removeParticipant', participant.user_id)"
-              />
+              <Fa :icon="['fal', 'times']" class="text-red-500" v-show="hoveredDiv === participant.user_id"
+                @click="$emit('removeParticipant', participant.user_id)" />
             </div>
             <div class="flex items-center gap-x-2" v-if="participant.duration">
               <Fa :icon="['fal', 'clock']" class="text-gray-500" />
@@ -86,9 +64,11 @@ const dragOptions = computed(() => {
 .flip-list-move {
   transition: transform 0.5s;
 }
+
 .no-move {
   transition: transform 0s;
 }
+
 .ghost {
   opacity: 0.5;
   background: #c8ebfb;
