@@ -8,19 +8,12 @@
               <UserAvatar v-if="selected" class="rounded-full" :size="32" :user="selected" />
               <Avatar v-else :src="noImage" :size="32" />
             </div>
-            <Input
-              v-model="searchInput"
+            <Input v-model="searchInput"
               class="text-sm border border-gray-300 rounded-md pl-[50px] pr-[25px] h-[40px] px-3"
-              :placeholder="`Select a ${label}`"
-              :debounce="500"
-            />
+              :placeholder="`Select a ${label}`" :debounce="500" />
 
-            <button
-              v-if="selected"
-              type="button"
-              class="absolute inset-y-0 right-2 flex items-center hover:text-red-500"
-              @click="clear"
-            >
+            <button v-if="selected" type="button" class="absolute inset-y-0 right-2 flex items-center hover:text-red-500"
+              @click="clear">
               <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" />
             </button>
             <button type="button" class="absolute inset-y-0 right-2 flex items-center" v-else>
@@ -31,20 +24,12 @@
       </template>
 
       <template #content>
-        <InfiniteScroll
-          v-if="isLoaded"
-          :query="query"
-          :store="userStore()"
-          identifierField="user_id"
-          class="w-full max-h-[200px] top-full translate-y-[1px]"
-        >
+        <InfiniteScroll v-if="isLoaded" :query="query" :store="userStore()" identifierField="user_id"
+          class="w-full max-h-[200px] top-full translate-y-[1px]">
           <template v-slot:body="item">
             <!-- item -->
-            <div
-              class="flex px-3 py-1 items-center"
-              @click="select(item)"
-              v-if="item.profile.first_name.toLowerCase().includes(searchInput.toLowerCase())"
-            >
+            <div class="flex px-3 py-1 items-center" @click="select(item)"
+              v-if="item.profile.first_name.toLowerCase().includes(searchInput.toLowerCase())">
               <slot v-if="useSlot" v-bind="item" />
             </div>
           </template>
@@ -109,7 +94,8 @@ function clear() {
 }
 
 defineExpose({
-  clear
+  clear,
+  select
 })
 </script>
 

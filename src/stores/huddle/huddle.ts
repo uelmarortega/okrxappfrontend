@@ -13,7 +13,7 @@ export const huddleStore = defineStore('huddle', () => {
       identifier: 'huddle_id',
       path: 'huddles'
     },
-    seedRelatedModels: (huddle: Huddle) => {
+    seedRelatedModels: (huddle: any) => {
       if (huddle.huddle_users) {
         huddleUserStore().merge(huddle.huddle_users)
       }
@@ -26,8 +26,14 @@ export const huddleStore = defineStore('huddle', () => {
       if (huddle.latest_session) {
         sessionStore().insert(huddle.latest_session)
       }
+      if (huddle.date_session) {
+        sessionStore().insert(huddle.date_session)
+      }
       if (huddle.schedule) {
         scheduleStore().insert(huddle.schedule)
+      }
+      if(huddle.auth_huddle_user) {
+        huddleUserStore().insert(huddle.auth_huddle_user)
       }
     }
   })

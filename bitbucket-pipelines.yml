@@ -6,9 +6,9 @@ definitions:
         name: Build
         script:
           - cp .npmrc.pipeline .npmrc
-          - yarn
-          - yarn lint
-          - yarn build
+          - npm i
+          - npm run lint
+          - npm run build
         artifacts:
           - node_modules/**
 

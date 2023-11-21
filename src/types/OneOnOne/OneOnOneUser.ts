@@ -1,3 +1,4 @@
+import type OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole'
 import type { User } from '../User/User'
 
 type OneOnOneUser = {
@@ -6,7 +7,7 @@ type OneOnOneUser = {
   created_by?: number
   user_id: number
 
-  role: string
+  role: OneOnOneUserRole
 
   created_at: string
   updated_at: string

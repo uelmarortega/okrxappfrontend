@@ -4,7 +4,7 @@
       <div class="mb-4">
         <BreadCrumb />
       </div>
-      <div class="grow p-3 tw-container" id="1_1_meeting_form">
+      <div class="grow p-3 container" id="1_1_meeting_form">
         <div class="bg-white shadow-xl rounded-md h-full flex flex-col">
           <div class="border-b p-4 flex items-center">
             <div class="text-lg text-gray-900 mb-0 mr-auto capitalize">Settings</div>
@@ -31,7 +31,7 @@
               </div>
             </div>
             <div class="grow relative">
-              <PerfectScrollbar class="p-6 !absolute w-full h-full">
+              <PerfectScrollbar class="!absolute w-full h-full">
                 <router-view></router-view>
               </PerfectScrollbar>
             </div>
@@ -47,6 +47,7 @@ import BreadCrumb from '@/components/atomic-design/atoms/BreadCrumb.vue'
 
 const menus = [
   { route: 'settings.general', label: 'General' },
-  { route: 'settings.macro_instructions', label: 'Macro Instructions' }
+  { route: 'settings.macro_instructions', label: 'Macro Instructions' },
+  { route: 'settings.reels', label: 'Video Reels' },
 ]
 </script>

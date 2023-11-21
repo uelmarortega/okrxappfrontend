@@ -1,0 +1,43 @@
+<template>
+  <div class="relative">
+    <div class="member relative">
+      <UserAvatar v-if="user" class="rounded-full hover:ring-2 hover:ring-green-300 hover:z-[1]" :size="32"
+        :user="user" v-tippy="{
+          content: `<span class='capitalize text-sm'>${user?.profile?.full_name} </br>(${user?.profile?.role}) </span>`,
+          placement: 'top'
+        }" />
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+// npm dependencies
+import { computed, type PropType } from 'vue'
+
+// atomic components
+import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
+import { userStore } from '@/stores/user';
+import type { ReportOutReporter } from '@/types/ReportOut/ReportOutReporter';
+
+const props = defineProps({
+  reporter: {
+    type: Object as PropType<ReportOutReporter>,
+    required: true
+  },
+})
+
+// computed
+const user = computed(() => userStore().entries.find(i => i.user_id === props.reporter?.reporter_id))
+</script>
+
+<style lang="scss" scoped>
+.member {
+  margin-left: -0.3rem;
+}
+
+.leader-badge {
+  position: absolute;
+  bottom: -5px;
+  right: -5px;
+}
+</style>

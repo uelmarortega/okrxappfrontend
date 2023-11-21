@@ -43,19 +43,15 @@
               style="width: 170px"
               class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base"
             >
-              Status
-            </th>
-            <th
-              style="width: 170px"
-              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base"
-            >
               Actions
             </th>
           </tr>
         </template>
         <template v-slot:body="row">
-          <td class="border-r border-b text-base py-2 px-4">
-            {{ row.name }}
+          <td class="border-r border-b text-base py-2 px-4 text-primary">
+            <router-link :to="{ name: 'report_out', params: { report_out_id: row.report_out_id } }">
+              {{ row.name }}
+            </router-link>
           </td>
           <td class="border-r border-b text-base py-2 px-4">
             <Coverage :reportOut="row" />
@@ -65,11 +61,6 @@
           </td>
           <td class="border-r border-b text-base text-left py-2 px-4">
             <ReportOutDate :reportOut="row" />
-          </td>
-          <td class="border-r border-b text-base py-2 px-4 text-center">
-            <p class="whitespace-nowrap text-center" v-if="row.schedule">
-              <Status :status="row.schedule.status" />
-            </p>
           </td>
           <td class="border-r border-b text-base py-2 px-4 text-center">
             <Action :reportOut="row" />
@@ -89,7 +80,6 @@ import { useRoute, useRouter } from 'vue-router'
 
 // common components
 import Table from '@/components/atomic-design/molecules/Table.vue'
-import Status from '@/components/atomic-design/atoms/Status.vue'
 
 // store
 import { reportOutStore } from '@/stores/report_out/report_out'
@@ -106,9 +96,10 @@ const route = useRoute()
 const router = useRouter()
 const noData = ref(false)
 const query = ref({
-  eager_loads: ['author.profile', 'authReportOutCollaborator', 'schedule'],
+  eager_loads: ['author.profile', 'authReportOutCollaborator', 'schedule', 'latestSession'],
   search: null,
   status: null,
+  role: null,
   order_by: null,
   order_direction: 'ASC'
 })
@@ -162,4 +153,3 @@ watch(
   }
 }
 </style>
-@/stores/report_out/report_out

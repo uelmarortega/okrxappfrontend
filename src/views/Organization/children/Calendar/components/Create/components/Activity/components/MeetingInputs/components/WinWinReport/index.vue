@@ -4,7 +4,7 @@
       <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
         Name
       </label>
-      <FormInput :form="form" field="name" />
+      <FormInput :form="form" field="title" />
     </div>
 
     <div class="flex">
@@ -12,13 +12,8 @@
         <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
           Employee Name
         </label>
-        <UserSearchSelect
-          :label="'Team Member'"
-          ref="searchSelect"
-          @selected-item="handleSelectedMember"
-          @clear-item="clearItem"
-          useSlot
-        >
+        <UserSearchSelect :label="'Team Member'" ref="searchSelect" @selected-item="handleSelectedMember"
+          @clear-item="clearItem" useSlot>
           <template v-slot:default="item">
             <div class="mr-1">
               <UserAvatar class="rounded-full" :size="32" :user="item" />
@@ -34,12 +29,7 @@
         <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
           Reviewer/Facilitator
         </label>
-        <UserSearchSelect
-          :label="'Team Member'"
-          ref="searchSelect"
-          @selected-item="handleSelectedLeader"
-          useSlot
-        >
+        <UserSearchSelect :label="'Team Member'" ref="searchSelect" @selected-item="handleSelectedLeader" useSlot>
           <template v-slot:default="item">
             <div class="mr-1">
               <UserAvatar class="rounded-full" :size="32" :user="item" />
@@ -61,19 +51,12 @@
       </div>
 
       <div class="py-2 w-[50%]">
-        <label
-          for="employment_start_date"
-          class="text-[.875rem] leading-normal text-gray-600 font-normal"
-        >
+        <label for="employment_start_date" class="text-[.875rem] leading-normal text-gray-600 font-normal">
           Employment Start Date
         </label>
 
-        <FormInput
-          :form="form"
-          field="employment_start_date"
-          type="date"
-          class="bg-white bg-white border-gray-300 text-gray-900 text-base rounded-[0.35rem]"
-        />
+        <FormInput :form="form" field="employment_start_date" type="date"
+          class="bg-white bg-white border-gray-300 text-gray-900 text-base rounded-[0.35rem]" />
       </div>
     </div>
 
@@ -84,18 +67,10 @@
         </label>
 
         <div class="flex">
-          <FormInput
-            :form="form"
-            field="period_start_date"
-            type="date"
-            class="w-[50%] bg-white bg-white border-gray-300 text-gray-900 text-base rounded-[0.35rem] mr-4"
-          />
-          <FormInput
-            :form="form"
-            field="period_end_date"
-            type="date"
-            class="w-[50%] bg-white bg-white border-gray-300 text-gray-900 text-base rounded-[0.35rem] mr-2"
-          />
+          <FormInput :form="form" field="period_start_date" type="date"
+            class="w-[50%] bg-white bg-white border-gray-300 text-gray-900 text-base rounded-[0.35rem] mr-4" />
+          <FormInput :form="form" field="period_end_date" type="date"
+            class="w-[50%] bg-white bg-white border-gray-300 text-gray-900 text-base rounded-[0.35rem] mr-2" />
         </div>
       </div>
     </div>

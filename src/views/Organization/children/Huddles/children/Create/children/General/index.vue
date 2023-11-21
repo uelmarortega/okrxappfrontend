@@ -22,31 +22,19 @@
             <label for="department" class="text-[.875rem] leading-normal text-gray-600 font-normal">
               Department
             </label>
-            <DepartmentSearchSelect
-              id="department"
-              @selected-item="form.department_id = $event.department_id"
-              @clearItem="form.department_id = null"
-              useSlot
-            >
+            <DepartmentSearchSelect id="department" @selected-item="form.department_id = $event.department_id"
+              @clearItem="form.department_id = null" useSlot>
               <template v-slot:default="item">
                 {{ item.name }}
               </template>
             </DepartmentSearchSelect>
           </div>
           <div class="space-y-2 w-full">
-            <label
-              for="leadership_coach"
-              class="text-[.875rem] leading-normal text-gray-600 font-normal"
-            >
+            <label for="leadership_coach" class="text-[.875rem] leading-normal text-gray-600 font-normal">
               Leadership Coach
             </label>
-            <UserSearchSelect
-              id="leadership_coach"
-              @selected-item="form.coach_id = $event.user_id"
-              @clearItem="form.coach_id = null"
-              :label="'Coach'"
-              useSlot
-            >
+            <UserSearchSelect id="leadership_coach" @selected-item="form.coach_id = $event.user_id"
+              @clearItem="form.coach_id = null" :label="'Coach'" useSlot>
               <template v-slot:default="item">
                 <div class="mr-1">
                   <UserAvatar class="rounded-full" :size="32" :user="item" />
@@ -64,30 +52,19 @@
         <label for="client" class="text-[.875rem] leading-normal text-gray-600 font-normal">
           Client
         </label>
-        <ClientSearchSelect
-          id="client"
-          @selected-item="form.client_id = $event.organization_id"
-          @clearItem="form.client_id = null"
-          useSlot
-        >
+        <ClientSearchSelect id="client" @selected-item="form.client_id = $event.organization_id"
+          @clearItem="form.client_id = null" useSlot>
           <template v-slot:default="item">
             {{ item.name }}
           </template>
         </ClientSearchSelect>
         <div class="mt-1" v-if="form.client_id">
-          <label
-            for="data_sharing_client"
-            class="text-[.875rem] leading-normal text-gray-600 font-normal"
-          >
+          <label for="data_sharing_client" class="text-[.875rem] leading-normal text-gray-600 font-normal">
             Data Sharing to Client
           </label>
           <div class="flex mt-1 gap-x-4">
-            <RadioGroup
-              id="data_sharing_client"
-              v-model="form.client_data_sharing"
-              :options="clientSharingOptions"
-              name="data_sharing_client"
-            />
+            <RadioGroup id="data_sharing_client" v-model="form.client_data_sharing" :options="clientSharingOptions"
+              name="data_sharing_client" />
           </div>
         </div>
       </div>
@@ -103,12 +80,7 @@
               Top 3 Daily
             </span>
           </Radio>
-          <Radio
-            name="huddle_format"
-            value="1-3-5-model"
-            v-model="form.task_priority_format"
-            checked
-          >
+          <Radio name="huddle_format" value="1-3-5-model" v-model="form.task_priority_format" checked>
             <span class="flex items-center gap-x-2">
               <Task135Icon class="muted" />
               1-3-5 Model

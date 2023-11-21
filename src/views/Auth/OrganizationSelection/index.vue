@@ -1,24 +1,17 @@
 <template>
-  <PerfectScrollbar
-    class="organization_selection bg-gray-50 flex flex-col h-full place-items-center"
-  >
+  <PerfectScrollbar class="organization_selection bg-gray-50 flex flex-col h-full place-items-center">
     <div class="self-start text-center w-full flex justify-center place-items-center grow">
       <img src="@/assets/logo/okrx-logo.svg" />
     </div>
     <div class="rounded mb-3 w-[400px] flex grow flex-col place-items-center">
       <div class="w-full">
         <div class="mb-3 container px-3 text-gray-900">Choose Organization</div>
-        <div class="flex-grow-1 relative">
+        <div class="growrelative">
           <!-- <CustomScrollbar autoBorderTop noPadding class="absolute h-full w-full"> -->
           <div class="container p-1 px-3">
             <Account class="mb-3" :user="auth" />
 
-            <Account
-              v-for="account in otherAuthenticatedAccounts"
-              :key="account.user_id"
-              class="mb-3"
-              :user="account"
-            />
+            <Account v-for="account in otherAuthenticatedAccounts" :key="account.user_id" class="mb-3" :user="account" />
           </div>
 
           <!-- </CustomScrollbar> -->
@@ -30,6 +23,7 @@
 <script>
 // npm dependencies
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
+import Cookies from 'js-cookie'
 
 export default {
   layout: 'basic',
@@ -38,7 +32,7 @@ export default {
 </script>
 <script setup>
 // npm dependencies
-import { computed } from 'vue'
+import { computed, onMounted } from 'vue'
 
 // store
 import { authStore } from '@/stores/auth'
@@ -57,5 +51,13 @@ const otherAuthenticatedAccounts = computed(() => {
   return authStore().authenticatedAccounts.filter((account) => {
     return account.user_id !== auth.value.user_id
   })
+})
+
+onMounted(() => {
+  if (Cookies.get('intended_url')) {
+    var url = Cookies.get('intended_url')
+    Cookies.remove('intended_url')
+    window.location.href = url
+  }
 })
 </script>

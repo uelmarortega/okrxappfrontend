@@ -1,6 +1,6 @@
 <template>
   <div class="space-y-1">
-    <RadioGroup v-model="form.is_recurring" :options="recuringOptions" name="is-recurring" />
+    <RadioGroup v-model="form.is_recurring" :options="recurringOptions" name="is-recurring" />
     <div class="bg-gray-100 p-4 space-y-2" v-if="form.is_recurring">
       <p class="text-[.875rem] leading-normal text-gray-700 font-normal">Repeat Every</p>
       <div class="flex gap-x-2">
@@ -49,7 +49,7 @@ const startDate = computed(() => {
   return props.form.start_date ? new Date(props.form.start_date) : new Date()
 })
 
-const recuringOptions: any = [
+const recurringOptions: any = [
   { text: 'Does not repeat', value: false },
   { text: 'Repeat', value: true }
 ]

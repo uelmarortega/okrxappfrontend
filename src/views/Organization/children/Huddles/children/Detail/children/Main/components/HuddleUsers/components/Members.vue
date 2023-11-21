@@ -3,10 +3,7 @@
     <div class="flex mb-3">
       <div class="text-slate-400">Members ({{ memberHuddleUsers.length }})</div>
       <div class="ml-auto">
-        <button
-          @click="expanded = !expanded"
-          class="rounded-full h-[25px] w-[25px] bg-white border"
-        >
+        <button @click="expanded = !expanded" class="rounded-full h-[25px] w-[25px] bg-white border">
           <Fa v-if="expanded" :icon="['fal', 'chevron-up']" />
           <Fa v-else :icon="['fal', 'chevron-down']" />
         </button>
@@ -14,28 +11,31 @@
     </div>
 
     <ControlViewLabel />
-    <Draggable
-      v-show="expanded"
-      class="relative min-h-[50px]"
-      :list="memberHuddleUsers"
-      @sorted="handleSorted"
-      group="huddle_users"
-      identifier-field="huddle_user_id"
-    >
+    <Draggable v-show="expanded" class="relative min-h-[50px]" :list="memberHuddleUsers" @sorted="handleSorted"
+      :sort="!readonly"
+      group="huddle_users" identifier-field="huddle_user_id">
       <template v-slot:body="{ item }">
-        <HuddleUser :huddle-user="item" :huddle="huddle" />
+        <HuddleUser :readonly="readonly" :huddle-user="item" :huddle="huddle" />
       </template>
     </Draggable>
+
+    <AddMembers v-if="!readonly" :huddle="huddle" :role="HuddleUserRole.Member" :huddleUsers="huddleUsers" />
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
 import { computed, onMounted, ref, type PropType } from 'vue'
 
+// types
+import type { Huddle } from '@/types/Huddle/Huddle'
+
 // store
 import { authStore } from '@/stores/auth'
 import { huddleUserStore } from '@/stores/huddle/huddle_user'
 import { sessionStore } from '@/stores/session/session'
+
+// enums
+import SessionStatus from '@/enum/modules/session/SessionStatus'
 
 // common components
 import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
@@ -43,8 +43,8 @@ import ControlViewLabel from '@/components/atomic-design/organisms/SessionContro
 
 // relative components
 import HuddleUser from './HuddleUser/index.vue'
-import SessionStatus from '@/enum/modules/session/SessionStatus'
-import type { Huddle } from '@/types/Huddle/Huddle'
+import HuddleUserRole from '@/enum/modules/huddle/HuddleUserRole'
+import AddMembers from './AddMembers.vue'
 
 const props = defineProps({
   huddleUsers: {
@@ -54,6 +54,9 @@ const props = defineProps({
   huddle: {
     type: Object as PropType<Huddle>,
     required: true
+  },
+  readonly: {
+    type: Boolean
   }
 })
 
@@ -64,7 +67,6 @@ const expanded = ref(true)
 const memberHuddleUsers: any = computed(() =>
   props.huddleUsers
     .filter((i: any) => i.role != 'observer')
-    .sort((a: any, b: any) => a.order - b.order)
 )
 const auth = computed(() => authStore().user)
 
@@ -84,14 +86,15 @@ onMounted(() => {
     (i: any) => i.user_id === auth?.value?.user_id
   )
 
-  if (sessionStore().currentSession?.status != SessionStatus.InProgress) {
-    if (authHuddleUser) {
-      sessionStore().setMeta({
-        current_user_id: authHuddleUser.user_id
-      })
-    } else if (props.huddleUsers.length > 0) {
+  sessionStore().reset()
+  if (sessionStore().meta?.current_user_id == null) {
+    if (sessionStore().currentSession?.status == SessionStatus.InProgress) {
       sessionStore().setMeta({
         current_user_id: memberHuddleUsers.value[0]?.user_id
+      })
+    } else {
+      sessionStore().setMeta({
+        current_user_id: authHuddleUser?.user_id || memberHuddleUsers.value[0]?.user_id
       })
     }
   }

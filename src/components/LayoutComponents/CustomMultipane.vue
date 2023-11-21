@@ -1,20 +1,10 @@
 <template>
   <main class="custom-multipane" :class="isMinimized || forceMinimized ? 'minimized' : ''">
-    <div
-      class="sidebar bg-white"
-      :class="isSidebarHovered ? 'is-sidebar-hovered' : ''"
-      :style="{ width: `${computedSidebarWidth}px` }"
-    >
-      <div
-        class="sidebar-content-wrapper"
-        @mouseover="handleSidebarHovered"
-        @mouseleave="handleHoverLeave"
-      >
+    <div class="sidebar bg-white" :class="isSidebarHovered ? 'is-sidebar-hovered' : ''"
+      :style="{ width: `${computedSidebarWidth}px` }">
+      <div class="sidebar-content-wrapper" @mouseover="handleSidebarHovered" @mouseleave="handleHoverLeave">
         <div class="sidebar-items-container">
-          <slot
-            name="sidebar"
-            v-bind="{ isMinimized: (isMinimized || forceMinimized) && !isSidebarHovered }"
-          >
+          <slot name="sidebar" v-bind="{ isMinimized: (isMinimized || forceMinimized) && !isSidebarHovered }">
           </slot>
         </div>
       </div>
@@ -23,13 +13,8 @@
           <div class="border-line"></div>
         </div>
         <div class="btn-container">
-          <button
-            v-if="!forceMinimized"
-            @click="minimize(!isMinimized)"
-            @mouseover="handleSidebarToggleHover"
-            @mouseleave="handleHoverLeave"
-            class="toggle border bg-white rounded-full"
-          >
+          <button v-if="!forceMinimized" @click="minimize(!isMinimized)" @mouseover="handleSidebarToggleHover"
+            @mouseleave="handleHoverLeave" class="toggle border bg-white rounded-full">
             <Fa :icon="['fas', 'fa-angle-right']" v-if="isMinimized || forceMinimized" />
             <Fa :icon="['fas', 'fa-angle-left']" v-else />
           </button>
@@ -53,12 +38,6 @@ export default {
     PerfectScrollbar
   },
   computed: {
-    forceMinimized() {
-      return this.$route.matched.some(
-        ({ name }) =>
-          name == 'huddle' || name == 'huddles.weekly_planner' || name == 'one_on_ones.detail'
-      )
-    },
     computedSidebarWidth() {
       return this.isMinimized || this.forceMinimized
         ? this.isSidebarHovered
@@ -86,10 +65,11 @@ export default {
     isSidebarHovered: false,
     delayedHoverLeaveSetTimeout: null,
     delayedHoverSetTimeout: null,
+    forceMinimized: false,
 
     // retain in cookies
     isMinimized: false,
-    sidebarWidth: 290
+    sidebarWidth: 290,
   }),
   methods: {
     handleDragStart(e) {
@@ -204,9 +184,9 @@ export default {
     document.addEventListener('mousemove', this.handleDragMove)
     document.addEventListener('mouseup', this.handleDragEnd)
 
+
     // get the width of the sidebar container
     this.sidebarContainerWidth = this.$el.querySelector('.sidebar-items-container').offsetWidth
-
     if (this.sidebarContainerWidth > this.sidebarDefaultWidth) {
       this.sidebarContainerWidth = this.sidebarDefaultWidth - 50
     }
@@ -214,15 +194,20 @@ export default {
       width: '100%',
       'min-width': this.sidebarContainerWidth + 'px'
     })
-    // jQuery(this.$el).find('.sidebar-items-container').css({ width: '100%', 'min-width': this.sidebarContainerWidth + 'px' })
 
     setTimeout(() => {
       Object.assign(this.$el.querySelector('.sidebar').style, { transition: '300ms ease all' })
       Object.assign(this.$el.querySelector('.main-content').style, { transition: '300ms ease all' })
-      // jQuery(this.$el).find('.sidebar, .main-content').css({ transition: '300ms ease all' })
     }, 500)
 
     this.fetchCookies()
+    
+    setTimeout(() => {
+      this.forceMinimized = this.$route.matched.some(
+        ({ name }) =>
+          name == 'huddle' || name == 'huddles.weekly_planner' || name == 'one_on_ones.detail'
+      )
+    }, 100)
   },
   beforeUnmount() {
     this.invisibleThumb.removeEventListener('mousedown', this.handleDragStart)

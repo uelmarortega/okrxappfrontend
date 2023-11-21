@@ -1,28 +1,16 @@
 <template>
   <div>
-    <StartBtn
-      v-if="status == null || status === SessionStatus.Pending"
-      :sessionableId="sessionableId"
-      :sessionableType="sessionableType"
-    />
+    <StartBtn :readonly="!isAbleToStartSession" v-if="status == null || status === SessionStatus.Pending"
+      :sessionableId="sessionableId" :sessionableType="sessionableType" />
     <div v-else-if="currentSession">
-      <InProgressBtn v-if="status === 'in-progress'" :session="currentSession" />
-      <StoppedBtn v-if="status === 'stopped'" :session="currentSession" />
-      <CompletedBtn
-        v-else-if="status === 'completed'"
-        :sessionableId="sessionableId"
-        :sessionableType="sessionableType"
-      />
+      <InProgressBtn :readonly="!isAbleToStartSession" v-if="status === 'in-progress'" :session="currentSession" />
+      <StoppedBtn :readonly="!isAbleToStartSession" v-if="status === 'stopped'" :session="currentSession" />
+      <CompletedBtn :readonly="!isAbleToStartSession" v-else-if="status === 'completed'" :sessionableId="sessionableId"
+        :sessionableType="sessionableType" />
     </div>
 
-    <SessionVue
-      ref="videoRoom"
-      v-if="currentSession"
-      :key="currentSession.session_id"
-      :role="role"
-      :session="currentSession"
-      :disableFloatingVideoFeedForUserIds="disableFloatingVideoFeedForUserIds"
-    />
+    <SessionVue ref="videoRoom" v-if="currentSession" :key="currentSession.session_id" :role="role"
+      :session="currentSession" :disableFloatingVideoFeedForUserIds="disableFloatingVideoFeedForUserIds" />
   </div>
 </template>
 <script setup lang="ts">
@@ -40,6 +28,11 @@ import SessionVue from './components/Session.vue'
 import StoppedBtn from './components/StoppedBtn.vue'
 import CompletedBtn from './components/CompletedBtn.vue'
 import SessionStatus from '@/enum/modules/session/SessionStatus'
+import Model from '@/enum/modules/Model'
+import useHuddle from '@/composables/utils/Huddle/useHuddle'
+import useOneOnOne from '@/composables/utils/OneOnOne/useOneOnOne'
+import useWinWinReport from '@/composables/utils/WinWinReport/useWinWinReport'
+import useRetrospective from '@/composables/utils/Retrospective/useRetrospective'
 
 const props = defineProps({
   sessionableId: {
@@ -69,6 +62,20 @@ const videoRoom = ref<typeof SessionVue>()
 // computed
 const status = computed(() => sessionStore().currentSession?.status)
 const currentSession = computed(() => sessionStore().currentSession)
+const isAbleToStartSession = computed(() => {
+  switch(props.sessionableType) {
+    case Model.Huddle:
+      return useHuddle().checkIfAuthCanStartSession(props.sessionableId)
+    case Model.OneOnOne:
+      return useOneOnOne().checkIfAuthCanStartSession(props.sessionableId)
+    case Model.WinWinReport:
+      return useWinWinReport().checkIfAuthCanStartSession(props.sessionableId)
+    case Model.Retrospective:
+      return useRetrospective().checkIfAuthCanStartSession(props.sessionableId)
+      // add for each module
+  }
+  return true
+})
 
 onMounted(() => {
   sessionStore().setMeta(null)
