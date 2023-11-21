@@ -16,7 +16,7 @@
                 </span>
               </p>
               <p class="text-sm text-gray-500">
-                {{ participant.profile.role }}
+                {{ participant.profile.role ?? 'Unassigned' }}
               </p>
             </div>
           </div>
