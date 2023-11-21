@@ -37,7 +37,7 @@ import AgendaIcon from '@/components/atomic-design/atoms/icons/macro/Agenda.vue'
 import OkrxIcon from '@/components/atomic-design/atoms/icons/macro/Okrx.vue'
 import ClearAPathIcon from '@/components/atomic-design/atoms/icons/macro/ClearAPath.vue'
 import FrameworksIcon from '@/components/atomic-design/atoms/icons/macro/Frameworks.vue'
-import TopPrioritytIcon from '@/components/atomic-design/atoms/icons/macro/TopPriority.vue'
+import TopPriorityIcon from '@/components/atomic-design/atoms/icons/macro/TopPriority.vue'
 import CoachingHistoryIcon from '@/components/atomic-design/atoms/icons/macro/CoachingHistory.vue'
 import RoomHistoryIcon from '@/components/atomic-design/atoms/icons/macro/RoomHistory.vue'
 import KeepNotesIcon from '@/components/atomic-design/atoms/icons/macro/KeepNotes.vue'
@@ -97,7 +97,7 @@ onBeforeMount(() => {
       disabled: false
     },
     {
-      icon: markRaw(TopPrioritytIcon),
+      icon: markRaw(TopPriorityIcon),
       title: 'Top Priority',
       alias: 'top_priorities',
       description: 'Big, medium and small things that team members must perform for the day',
