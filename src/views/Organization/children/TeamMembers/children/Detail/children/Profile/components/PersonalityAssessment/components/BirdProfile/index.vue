@@ -10,7 +10,7 @@
               <img
                 :id="1"
                 class="rounded-full border mr-2"
-                :src="`/images/bird_profile/${form.primary}.svg`"
+                :src="`/src/assets/images/bird_profile/${form.primary}.svg`"
                 v-tippy="'Primary'"
               />
             </div>
@@ -19,7 +19,7 @@
               <img
                 :id="2"
                 class="rounded-full border"
-                :src="`/images/bird_profile/${form.secondary}.svg`"
+                :src="`/src/assets/images/bird_profile/${form.secondary}.svg`"
                 v-tippy="'Secondary'"
               />
             </div>
