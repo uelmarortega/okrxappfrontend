@@ -31,6 +31,9 @@ export const oneOnOneStore = defineStore('one_on_one', () => {
       if (one_on_one.latest_session) {
         sessionStore().insert(one_on_one.latest_session)
       }
+      if (one_on_one.date_session) {
+        sessionStore().insert(one_on_one.date_session)
+      }
     }
   })
 

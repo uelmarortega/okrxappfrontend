@@ -20,7 +20,7 @@ import { sessionAttendanceStore } from '@/stores/session/session_attendance'
 const authSessionAttendance = computed(() => sessionAttendanceStore().authSessionAttendance)
 const isInControlView = computed(() => authSessionAttendance.value?.meta?.is_in_control_view)
 
-// functions
+// methods
 function stopControlView() {
   const form = new Form({
     meta: {

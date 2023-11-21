@@ -21,7 +21,7 @@
     </div>
     <div
       v-if="userSelector.inControlView.value"
-      class="absolute top-[-2px] left-[-2px]"
+      class="absolute top-[0px] left-[0px]"
       v-tippy="{ content: 'In Control View' }"
     >
       <ControlIcon class="warning h-[15px]" />

@@ -153,6 +153,56 @@ export default <RouteRecordRaw[]>[
                   )
               }
             ]
+          },
+          {
+            path: 'edit/:huddle_id',
+            name: 'huddles.edit',
+            component: () =>
+              import('@/views/Organization/children/Huddles/children/Edit/index.vue'),
+            meta: { label: 'Edit' },
+            redirect: { name: 'huddles.edit.general' },
+            children: [
+              {
+                path: 'general',
+                name: 'huddles.edit.general',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/Huddles/children/Edit/children/General/index.vue'
+                  )
+              },
+              {
+                path: 'members',
+                name: 'huddles.edit.members',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/Huddles/children/Edit/children/Members/index.vue'
+                  )
+              },
+              {
+                path: 'schedule',
+                name: 'huddles.edit.schedule',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/Huddles/children/Edit/children/Schedule/index.vue'
+                  )
+              },
+              {
+                path: 'purpose',
+                name: 'huddles.edit.purpose',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/Huddles/children/Edit/children/Purpose/index.vue'
+                  )
+              },
+              {
+                path: 'misc',
+                name: 'huddles.edit.misc',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/Huddles/children/Edit/children/Misc/index.vue'
+                  )
+              }
+            ]
           }
         ]
       },
@@ -201,6 +251,32 @@ export default <RouteRecordRaw[]>[
                     '@/views/Organization/children/OneOnOnes/children/Create/children/Macro/index.vue'
                   )
               }
+            ]
+          },
+          {
+            path: 'edit/:one_on_one_id',
+            name: 'one_on_ones.edit',
+            component: () =>
+              import('@/views/Organization/children/OneOnOnes/children/Edit/index.vue'),
+            meta: { label: 'Edit' },
+            redirect: { name: 'one_on_ones.edit.detail' },
+            children: [
+              {
+                path: 'detail',
+                name: 'one_on_ones.edit.detail',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/OneOnOnes/children/Edit/children/Detail/index.vue'
+                  )
+              },
+              {
+                path: 'macro',
+                name: 'one_on_ones.edit.macro',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/OneOnOnes/children/Edit/children/Macro/index.vue'
+                  )
+              },
             ]
           },
           {
@@ -318,6 +394,48 @@ export default <RouteRecordRaw[]>[
             ]
           },
           {
+            path: 'edit/:win_win_report_id',
+            name: 'win_win_reports.edit',
+            component: () =>
+              import('@/views/Organization/children/WinWinReports/children/Edit/index.vue'),
+            meta: { label: 'Edit' },
+            redirect: { name: 'win_win_reports.edit.general' },
+            children: [
+              {
+                path: 'overview',
+                name: 'win_win_reports.edit.general',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/WinWinReports/children/Edit/General/index.vue'
+                  )
+              },
+              {
+                path: 'schedule',
+                name: 'win_win_reports.edit.schedule',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/WinWinReports/children/Edit/Schedule/index.vue'
+                  )
+              },
+              {
+                path: 'feedback_forms',
+                name: 'win_win_reports.edit.feedback_forms',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/WinWinReports/children/Edit/FeedbackForms/index.vue'
+                  )
+              },
+              {
+                path: 'components',
+                name: 'win_win_reports.edit.components',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/WinWinReports/children/Edit/Components/index.vue'
+                  )
+              }
+            ]
+          },
+          {
             path: ':win_win_report_id',
             name: 'win_win_report',
             component: () =>
@@ -340,6 +458,25 @@ export default <RouteRecordRaw[]>[
                   import(
                     '@/views/Organization/children/WinWinReports/children/Detail/children/Okrx/index.vue'
                   )
+              },
+              {
+                path: 'tsd_feedback',
+                name: 'win_win_report.tsd_feedback',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/WinWinReports/children/Detail/children/TsdFeedback/index.vue'
+                  ),
+                redirect: { name: 'win_win_report.tsd_feedback.forms' },
+                children: [
+                  {
+                    path: 'forms',
+                    name: 'win_win_report.tsd_feedback.forms',
+                    component: () =>
+                      import(
+                        '@/views/Organization/children/WinWinReports/children/Detail/children/TsdFeedback/children/Forms/index.vue'
+                      )
+                  }
+                ]
               }
             ]
           }
@@ -500,14 +637,6 @@ export default <RouteRecordRaw[]>[
                     component: () =>
                       import(
                         '@/views/Organization/children/TeamMembers/children/Detail/children/Employment/children/Dependents/index.vue'
-                      )
-                  },
-                  {
-                    path: 'compensation_and_benefits',
-                    name: 'member.employment.compensation_and_benefits',
-                    component: () =>
-                      import(
-                        '@/views/Organization/children/TeamMembers/children/Detail/children/Employment/children/CompensationAndBenefits/index.vue'
                       )
                   },
                   {
@@ -698,7 +827,14 @@ export default <RouteRecordRaw[]>[
                   )
               }
             ]
-          }
+          },
+          {
+            path: 'reels',
+            name: 'settings.reels',
+            meta: { label: 'Video Reels' },
+            component: () =>
+              import('@/views/Organization/children/Settings/children/Reels/index.vue')
+          },
         ]
       },
 
@@ -711,7 +847,7 @@ export default <RouteRecordRaw[]>[
     ]
   },
   {
-    path: '/:catchAll(.*)',
+    path: '/:pathMatch(.*)*',
     name: 'not-found',
     component: () => import('@/views/PageNotFound.vue')
   }

@@ -7,11 +7,11 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { type PropType } from 'vue';
+import { type PropType } from 'vue'
 
 // types
-import type { AgendaItem } from '@/types/Macro/AgendaItem';
-import { agendaItemStore } from '@/stores/macro/agenda_item';
+import type { AgendaItem } from '@/types/Macro/AgendaItem'
+import { agendaItemStore } from '@/stores/macro/agenda_item'
 
 const props = defineProps({
   agendaItem: {
@@ -20,7 +20,7 @@ const props = defineProps({
   }
 })
 
-// functions
+// methods
 function remove() {
   Swal.fire({
     title: 'Are you sure?',
@@ -37,7 +37,7 @@ function remove() {
     }
   }).then((result) => {
     if (result.isConfirmed) {
-      // 
+      //
     }
   })
 }

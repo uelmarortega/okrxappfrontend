@@ -49,7 +49,7 @@ const tsdFeedbackForm = computed(() =>
   )
 )
 
-// functions
+// methods
 function fetchWinWinReport() {
   return winWinReportStore().find(route.params.win_win_report_id.toString(), {
     eager_loads: [

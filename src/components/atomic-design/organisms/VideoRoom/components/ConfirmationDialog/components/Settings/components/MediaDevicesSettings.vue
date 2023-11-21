@@ -51,7 +51,7 @@ const speakers = computed(() =>
 )
 const mediaDeviceManager = computed(() => videoRoomStore().mediaDeviceManager)
 
-// functions
+// methods
 function handChangeCamera() {
   const device = devices.value.find((device) => device.deviceId == camera.value)
   if (device) {

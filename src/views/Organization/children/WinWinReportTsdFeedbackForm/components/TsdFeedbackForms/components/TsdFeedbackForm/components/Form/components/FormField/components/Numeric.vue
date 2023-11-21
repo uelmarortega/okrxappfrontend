@@ -71,7 +71,7 @@ const options = computed(() => {
   return values
 })
 
-// functions
+// methods
 function handleChange() {
   let is_match_found = false
   props.form.form_responses = props.form.form_responses.map((i: any) => {

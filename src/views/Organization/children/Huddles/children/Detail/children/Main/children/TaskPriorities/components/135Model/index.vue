@@ -92,7 +92,7 @@ const isDatePassed = computed(() => {
   return date.getTime() < startOfDay(new Date()).getTime()
 })
 
-// functions
+// methods
 function getCurrentOrEarlierPriorityDate() {
   if (!isDatePassed.value) return props.date
 

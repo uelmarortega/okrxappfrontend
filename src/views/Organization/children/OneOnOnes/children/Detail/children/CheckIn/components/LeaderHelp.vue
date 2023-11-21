@@ -36,7 +36,7 @@ let abortController: AbortController
 // computed
 const leaderHelp = computed(() => props.session.meta?.leader_help)
 
-// functions
+// methods
 function handleChange() {
   if (abortController) {
     abortController.abort()

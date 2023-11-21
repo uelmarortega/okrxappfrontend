@@ -5,6 +5,7 @@ import type { Huddle } from '@/types/Huddle/Huddle'
 import { videoRoomStore } from '../video_room/video_room'
 import { sessionStore } from '../session/session'
 import { authStore } from '../auth'
+import { scheduleStore } from '../schedule/schedule'
 
 export const huddleStore = defineStore('huddle', () => {
   const crud = useCrud({
@@ -12,7 +13,7 @@ export const huddleStore = defineStore('huddle', () => {
       identifier: 'huddle_id',
       path: 'huddles'
     },
-    seedRelatedModels: (huddle: Huddle) => {
+    seedRelatedModels: (huddle: any) => {
       if (huddle.huddle_users) {
         huddleUserStore().merge(huddle.huddle_users)
       }
@@ -24,6 +25,15 @@ export const huddleStore = defineStore('huddle', () => {
       }
       if (huddle.latest_session) {
         sessionStore().insert(huddle.latest_session)
+      }
+      if (huddle.date_session) {
+        sessionStore().insert(huddle.date_session)
+      }
+      if (huddle.schedule) {
+        scheduleStore().insert(huddle.schedule)
+      }
+      if(huddle.auth_huddle_user) {
+        huddleUserStore().insert(huddle.auth_huddle_user)
       }
     }
   })

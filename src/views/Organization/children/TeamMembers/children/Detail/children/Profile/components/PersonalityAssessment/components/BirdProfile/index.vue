@@ -6,21 +6,21 @@
         <template #trigger>
           <div v-if="hasBirdProfile && (form.primary || form.secondary)" class="flex py-1">
             <div class="cursor-pointer">
-              <Tooltip :triggerElId="1"> Primary </Tooltip>
               <!-- @vue-ignore -->
               <img
                 :id="1"
                 class="rounded-full border mr-2"
                 :src="`/src/assets/images/bird_profile/${form.primary}.svg`"
+                v-tippy="'Primary'"
               />
             </div>
             <div class="cursor-pointer">
-              <Tooltip :triggerElId="2"> Secondary </Tooltip>
               <!-- @vue-ignore -->
               <img
                 :id="2"
                 class="rounded-full border"
                 :src="`/src/assets/images/bird_profile/${form.secondary}.svg`"
+                v-tippy="'Secondary'"
               />
             </div>
           </div>
@@ -79,8 +79,6 @@ import type { BirdProfile } from '@/types/Profile/BirdProfile'
 
 //store
 import { birdProfileStore } from '@/stores/bird_profile'
-
-import Tooltip from '@/components/atomic-design/atoms/Tooltip.vue'
 
 const props = defineProps({
   birdProfile: {

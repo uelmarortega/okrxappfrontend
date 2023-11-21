@@ -1,11 +1,10 @@
 <template>
-  <Tooltip :triggerElId="1"> Resend Invite </Tooltip>
-
   <div
     id="1"
     class="flex items-end relative ml-4 cursor-pointer"
     v-if="isStatusPending"
     @click="resendInvite"
+    v-tippy="'Resend Invite'"
   >
     <div class="rounded-full border py-1">
       <Fa :icon="['fa', 'check']" class="text-green-700 px-2" v-if="inviteSent && !form.busy" />
@@ -25,9 +24,6 @@ import { Spinner } from 'flowbite-vue'
 import { type User } from '@/types/User/User'
 //store
 import { userStore } from '@/stores/user'
-
-//atomic component
-import Tooltip from '@/components/atomic-design/atoms/Tooltip.vue'
 
 const props = defineProps({
   user: {

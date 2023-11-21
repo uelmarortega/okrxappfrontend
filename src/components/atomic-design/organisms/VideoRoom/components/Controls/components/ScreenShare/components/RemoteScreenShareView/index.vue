@@ -104,7 +104,7 @@ const user = computed(() =>
   userStore().entries.find((i: User) => i.user_id == props.remoteFeed.userId)
 )
 
-// functions
+// methods
 function autoHideName() {
   isNameHidden.value = false
   clearTimeout(autoHideNameTimeout.value)

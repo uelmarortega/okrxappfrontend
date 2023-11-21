@@ -3,12 +3,13 @@ type ReportOutReporter = {
   report_out_id: number
   reference_report_out_id?: number
   parent_id?: number
+  huddle_id?: number
   reporter_id?: number
   reporter_type?: string
 
   name: string
+  is_displaying_team_scoreboards: boolean
   is_expanded: boolean
-  is_selected: boolean
   is_referencing_previous_report_out_wins: boolean
   is_referencing_previous_scoreboards: boolean
   order: number

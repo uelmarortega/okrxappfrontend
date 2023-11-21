@@ -8,7 +8,7 @@ export const actionItemStore = defineStore('action_item', () => {
     resource: {
       identifier: 'action_item_id',
       path: 'action_items'
-    },
+    }
   })
 
   /**

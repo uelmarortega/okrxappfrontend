@@ -1,5 +1,5 @@
 <template>
-  <div v-if="isLoaded && winWinReport" class="h-full flex flex-col">
+  <div v-if="isViewable && winWinReport" class="h-full flex flex-col">
     <div class="grow flex">
       <div class="grow flex">
         <div class="flex-1 relative">
@@ -18,7 +18,7 @@
                     <div class="text-lg font-semibold">
                       {{ user.profile?.full_name }}
                     </div>
-                    <div class="ml-auto flex">
+                    <div class="ml-auto flex items-center">
                       <SessionTimer class="mr-3" />
                       <SessionControls
                         v-if="role"
@@ -83,6 +83,7 @@
       </div>
     </div>
   </div>
+  <UnableToAccessPage v-else-if="isLoaded" />
   <div class="absolute-center" v-else>
     <LoadingIndicator />
   </div>
@@ -107,6 +108,7 @@ import BreadCrumb from '@/components/atomic-design/atoms/BreadCrumb.vue'
 import SessionControls from '@/components/atomic-design/organisms/SessionControls/index.vue'
 import SessionTimer from '@/components/atomic-design/organisms/Timer/SessionTimer/index.vue'
 import LoadingIndicator from '@/components/atomic-design/molecules/LoadingIndicator.vue'
+import UnableToAccessPage from '@/components/atomic-design/atoms/UnableToAccessPage.vue'
 
 // relative components
 import Macros from './components/Macros/index.vue'
@@ -116,6 +118,7 @@ import Facilitator from './components/Facilitator.vue'
 // states
 const isLoaded = ref(false)
 const route = useRoute()
+const isViewable = ref()
 
 // computed
 const winWinReport = computed(() =>
@@ -136,7 +139,7 @@ const role = computed(() => {
   }
 })
 
-// functions
+// methods
 function fetch() {
   winWinReportStore()
     .find(route.params.win_win_report_id.toString(), {
@@ -147,11 +150,17 @@ function fetch() {
         'winWinReportClient',
         'videoRoom',
         'todaysSession',
-        'latestSession'
+        'latestSession',
+        'tsdFeedback'
       ]
     })
     .then(() => {
       isLoaded.value = true
+      isViewable.value = true
+    })
+    .catch(() => {
+      isLoaded.value = true
+      isViewable.value = false
     })
 }
 

@@ -1,5 +1,5 @@
 <template>
-  <div v-if="isLoaded && oneOnOne" class="h-full flex flex-col">
+  <div v-if="isViewable && oneOnOne" class="h-full flex flex-col">
     <div class="border-b bg-white flex items-center">
       <div class="flex-1 flex items-center">
         <div class="text-lg p-3">
@@ -24,14 +24,14 @@
           <PerfectScrollbar class="!absolute w-full h-full">
             <div class="flex flex-col h-full min-h-[400px]">
               <ParticipantsVideoFeed :one-on-one="oneOnOne" />
-              <Notes class="flex-1" />
+              <Notes :one-on-one="oneOnOne" class="flex-1" />
               <Observers :oneOnOne="oneOnOne" />
             </div>
           </PerfectScrollbar>
         </div>
         <div v-if="!isVideoFeedExpanded" class="flex-1 relative border-l bg-gray-50">
           <div v-if="sessionFetcher?.isFetchingSession.value" class="p-6 absolute-center w-[80%]">
-            <LoaderPlaceholder/>
+            <LoaderPlaceholder />
           </div>
           <PerfectScrollbar v-else class="!absolute w-full h-full">
             <router-view :oneOnOne="oneOnOne" />
@@ -43,6 +43,7 @@
       </div>
     </div>
   </div>
+  <UnableToAccessPage v-else-if="isLoaded" />
   <div class="absolute-center" v-else>
     <LoadingIndicator />
   </div>
@@ -59,6 +60,8 @@ import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 // common components
 import SessionTimer from '@/components/atomic-design/organisms/Timer/SessionTimer/index.vue'
 import LoadingIndicator from '@/components/atomic-design/molecules/LoadingIndicator.vue'
+import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
+import UnableToAccessPage from '@/components/atomic-design/atoms/UnableToAccessPage.vue'
 
 // relative components
 import Macros from './components/Macros/index.vue'
@@ -68,7 +71,7 @@ import Notes from './components/Notes/index.vue'
 import DateNavigation from './components/DateNavigation/index.vue'
 import SessionControls from './components/SessionControls.vue'
 import useSessionFetcher from '@/composables/utils/OneOnOne/useSessionFetcher'
-import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
+import useOneOnOne from '@/composables/utils/OneOnOne/useOneOnOne'
 
 // states
 const isLoaded = ref(false)
@@ -85,8 +88,14 @@ const sessionFetcher = computed(() => {
   }
   return
 })
+const isViewable = computed(() => {
+  if (isLoaded.value && oneOnOne.value) {
+    return useOneOnOne().checkIfAuthCanView(oneOnOne.value)
+  }
+  return
+})
 
-// functions
+// methods
 function fetch() {
   oneOnOneStore()
     .find(route.params.one_on_one_id.toString(), {

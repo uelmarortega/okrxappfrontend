@@ -44,7 +44,7 @@ const isSelected = computed(() => {
   return props.background.value === videoRoomStore().mediaDeviceManager?.virtualBackground
 })
 
-// functions
+// methods
 function selectBackground() {
   if (props.background.value) {
     videoRoomStore().mediaDeviceManager?.setEnableVirtualBackground(true)

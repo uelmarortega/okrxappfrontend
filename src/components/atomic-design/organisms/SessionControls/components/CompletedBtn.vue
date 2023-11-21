@@ -1,7 +1,7 @@
 <template>
   <div>
-    <span class="text-success bg-gray-100 rounded px-3 py-2 font-semibold mr-2">Completed</span>
-    <dropdown text="Bottom" placement="left">
+    <span class="text-success bg-gray-100 rounded px-3 py-1 font-semibold mr-2 border-success border">Completed</span>
+    <dropdown v-if="!readonly" text="Bottom" placement="left">
       <template #trigger>
         <span class="cursor-pointer px-1">
           <Fa :icon="['fas', 'ellipsis-v']"></Fa>
@@ -32,7 +32,10 @@ const props = defineProps({
   sessionableType: {
     type: String,
     required: true
-  }
+  },
+  readonly: {
+    type: Boolean,
+  },
 })
 
 const emits = defineEmits(['started'])
@@ -46,7 +49,7 @@ const forms = ref<Form>(
   })
 )
 
-// functions
+// methods
 function submit() {
   forms.value.sessionable_id = props.sessionableId
   forms.value.sessionable_type = props.sessionableType

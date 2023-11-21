@@ -1,3 +1,4 @@
+import type HuddleUserRole from '@/enum/modules/huddle/HuddleUserRole'
 import type { User } from '../User/User'
 
 type HuddleUser = {
@@ -7,10 +8,10 @@ type HuddleUser = {
   huddle_id: number
   created_by?: number
 
-  role: string
-  task_priority_format: boolean
+  role: HuddleUserRole
+  task_priority_format: string
   report_minutes: number
-  order: string
+  order: number
 
   is_synched: string
   synched_huddle_ids: boolean

@@ -97,7 +97,7 @@ const canGoPrevious = computed(() => {
   return currentStartIndex.value > 0
 })
 
-// functions
+// methods
 function showNext() {
   if (canGoNext.value) {
     currentStartIndex.value++

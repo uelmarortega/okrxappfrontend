@@ -1,11 +1,86 @@
 <template>
   <div class="p-3">
-    <div class="bg-yellow-50 min-h-[300px] h-full border rounded">
-      <RickTextEditor class="h-full" />
+    <div class="bg-yellow-50 min-h-[200px] h-full border rounded relative">
+      <div v-if="session" class="h-full">
+        <Note
+          :isVisible="privacy === NotePrivacy.Private"
+          v-show="privacy === NotePrivacy.Private"
+          :session="session"
+          :privacy="NotePrivacy.Private"
+        >
+          <template #appendToolbar>
+            <Select v-model="privacy" :options="privacyOptions" size="sm" />
+          </template>
+        </Note>
+        <Note
+          :isVisible="privacy === NotePrivacy.Shared"
+          v-show="privacy === NotePrivacy.Shared"
+          :session="session"
+          :privacy="NotePrivacy.Shared"
+        >
+          <template #appendToolbar>
+            <Select v-model="privacy" :options="privacyOptions" size="sm" />
+          </template>
+        </Note>
+      </div>
+      <div v-else class="absolute-center text-center">
+        <div class="text-primary mb-3">
+          <Fa :icon="['fad', 'notes']" class="text-[50px]" />
+        </div>
+        <div>
+          <div class="text-lg">Keep Notes</div>
+          <div class="text-sm mb-3">
+            Simple yet powerful tool for jotting down important details and ideas.
+          </div>
+          <CreateSession label="Write Notes" :one-on-one="oneOnOne" />
+        </div>
+      </div>
     </div>
   </div>
 </template>
 <script setup lang="ts">
+// npm dependencies
+import { computed, ref, type PropType, watch } from 'vue'
+
+// stores
+import { sessionStore } from '@/stores/session/session'
+
+// types
+import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
+
+// types
+import CreateSession from '../CreateSession.vue'
+import NotePrivacy from '@/enum/modules/note/NotePrivacy'
+
 // common components
-import RickTextEditor from '@/components/atomic-design/atoms/RichTextEditor.vue'
+import Select from '@/components/atomic-design/atoms/Select.vue'
+
+// relative components
+import Note from './components/Note.vue'
+import { noteStore } from '@/stores/note/note'
+
+defineProps({
+  oneOnOne: {
+    type: Object as PropType<OneOnOne>,
+    required: true
+  }
+})
+
+const privacyOptions = [
+  { label: 'Private', value: NotePrivacy.Private },
+  { label: 'Shared', value: NotePrivacy.Shared }
+]
+
+// states
+const privacy = ref<NotePrivacy>(NotePrivacy.Private)
+
+// computed
+const session = computed(() => sessionStore().currentSession)
+
+watch(
+  () => session.value,
+  () => {
+    noteStore().listen(session.value?.session_id || 0, 'session')
+  }
+)
 </script>

@@ -5,6 +5,9 @@ import { departmentStore } from '../department/department'
 import { huddleStore } from '../huddle/huddle'
 import { userStore } from '../user'
 import useReportOutReporterSelector from '@/composables/utils/ReportOut/useReportOutReporterSelector'
+import { reportOutStore } from './report_out'
+import { reportOutWinStore } from './report_out_win'
+import type { Channel } from 'laravel-echo'
 
 export const reportOutReporterStore = defineStore('report_out_reporter', () => {
   const crud = useCrud({
@@ -23,12 +26,35 @@ export const reportOutReporterStore = defineStore('report_out_reporter', () => {
       if (report_out_reporter.user) {
         userStore().insert(report_out_reporter.user)
       }
+      if (report_out_reporter.report_out) {
+        reportOutStore().insert(report_out_reporter.report_out)
+      }
+      if (report_out_reporter.report_out_win) {
+        reportOutWinStore().insert(report_out_reporter.report_out_win)
+      }
     }
   })
+
+  /**
+   * Listen to Broadcast Channel
+   */
+  const listen = (channel: Channel) => {
+    channel
+      .listen('.reportOutReporter.created', (e: { model: any }) => {
+        crud.insert(e.model)
+      })
+      .listen('.reportOutReporter.updated', (e: { model: any }) => {
+        crud.insert(e.model)
+      })
+      .listen('.reportOutReporter.deleted', (e: { model: any }) => {
+        crud.remove(e.model)
+      })
+  }
 
   return {
     ...crud,
     entries: crud.entries.value as ReportOutReporter[],
-    ...useReportOutReporterSelector()
+    ...useReportOutReporterSelector(),
+    listen
   }
 })

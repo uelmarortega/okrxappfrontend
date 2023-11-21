@@ -1,5 +1,5 @@
 <template>
-  <div v-if="isLoaded && reportOut" class="h-full flex flex-col">
+  <div v-if="isViewable && reportOut" class="h-full flex flex-col">
     <div class="bg-white border-b flex items-center">
       <div class="p-3">
         <div class="text-lg font-semibold">
@@ -24,14 +24,15 @@
       <div class="relative w-[350px] border-r bg-white">
         <Reporters :reportOut="reportOut" />
       </div>
-      <div class="grow flex flex-col">
+      <div class="flex-1 flex flex-col">
         <Navigation :reportOut="reportOut" />
-        <div class="grow">
+        <div class="grow relative">
           <RouterView :reportOut="reportOut" />
         </div>
       </div>
     </div>
   </div>
+  <UnableToAccessPage v-else-if="isLoaded" />
   <div class="absolute-center" v-else>
     <LoadingIndicator />
   </div>
@@ -52,10 +53,12 @@ import SessionControls from '@/components/atomic-design/organisms/SessionControl
 import SessionTimer from '@/components/atomic-design/organisms/Timer/SessionTimer/index.vue'
 import CountdownTimer from '@/components/atomic-design/organisms/Timer/CountdownTimer/index.vue'
 import LoadingIndicator from '@/components/atomic-design/molecules/LoadingIndicator.vue'
+import UnableToAccessPage from '@/components/atomic-design/atoms/UnableToAccessPage.vue'
 
 // relative components
 import Reporters from './components/Reporters/index.vue'
 import Navigation from './components/Navigation/index.vue'
+import useReportOut from '@/composables/utils/ReportOut/useReportOut'
 
 // states
 const isLoaded = ref(false)
@@ -88,8 +91,14 @@ const role = computed(() => {
 
   return null
 })
+const isViewable = computed(() => {
+  if (isLoaded.value && reportOut.value) {
+    return useReportOut().checkIfAuthCanView(reportOut.value)
+  }
+  return
+})
 
-// functions
+// methods
 function fetch() {
   reportOutStore()
     .find(route.params.report_out_id.toString(), {
@@ -108,7 +117,7 @@ function fetch() {
 }
 
 onMounted(async () => {
-  reportOutStore().listen(route.params.report_out_id.toString())
+  reportOutStore().listen(parseInt(route.params.report_out_id.toString()))
   fetch()
 })
 </script>

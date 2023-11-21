@@ -8,9 +8,10 @@
     >
     <select
       id="selects"
-      class="select-icon border border-gray-300 text-gray-900 text-base block w-full no-focus-visible focus:ring-2 focus:ring-blue-300"
+      class="disabled:text-gray-700 disabled:bg-gray-200 select-icon border border-gray-300 text-gray-900 text-base block w-full no-focus-visible focus:ring-2 focus:ring-blue-300 "
       :class="padding + rounded"
       @change="handleUpdate"
+      :disabled="disabled"
     >
       <option
         v-for="(option, index) in options"
@@ -42,7 +43,8 @@ const props = defineProps({
     default: 'md'
   },
   title: String,
-  hasAppended: Boolean
+  hasAppended: Boolean,
+  disabled: Boolean
 })
 
 const emits = defineEmits(['update:modelValue'])
@@ -78,9 +80,6 @@ function handleUpdate(event) {
     no-repeat right 0.75rem center/8px 10px;
 }
 
-.no-focus:focus {
-  border: none;
-}
 .no-focus-visible:focus-visible {
   outline: none !important;
 }
