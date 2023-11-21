@@ -1,0 +1,30 @@
+<svg id="Component_6_1" data-name="Component 6 – 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="36" height="36" viewBox="0 0 36 36">
+  <defs>
+    <linearGradient id="linear-gradient" x1="0.5" x2="0.5" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#2559fd"/>
+      <stop offset="1" stop-color="#2d8fff"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-3" x1="0" y1="0.5" x2="1" y2="0.5" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient-4" x1="0.5" x2="0.5" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#2d8fff"/>
+      <stop offset="1" stop-color="#2559fd"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-5" x1="0" y1="0.415" x2="1" y2="0.449" xlink:href="#linear-gradient-4"/>
+    <clipPath id="clip-path">
+      <rect id="Rectangle_1609" data-name="Rectangle 1609" width="9.415" height="5.991" transform="translate(0 0)" stroke="#707070" stroke-width="1" fill="url(#linear-gradient)"/>
+    </clipPath>
+  </defs>
+  <g id="Ellipse_748" data-name="Ellipse 748" fill="#f9fafc" stroke="#e8e9ee" stroke-width="1">
+    <circle cx="18" cy="18" r="18" stroke="none"/>
+    <circle cx="18" cy="18" r="17.5" fill="none"/>
+  </g>
+  <g id="Group_2192" data-name="Group 2192" transform="translate(17.697 3.471) rotate(45)">
+    <path id="Path_1717" data-name="Path 1717" d="M0,1.639,1.785,3.424a2.383,2.383,0,1,1,0,2.946L0,8.155A4.9,4.9,0,1,0,0,1.639Z" transform="translate(11.569 5.163)" fill="url(#linear-gradient)"/>
+    <path id="Path_1714" data-name="Path 1714" d="M1.639,8.552,3.424,6.767a2.383,2.383,0,1,1,2.946,0L8.155,8.552a4.9,4.9,0,1,0-6.516,0Z" transform="translate(5.163 0)" fill="url(#linear-gradient-3)"/>
+    <path id="Path_1716" data-name="Path 1716" d="M8.552,8.155,6.767,6.37a2.382,2.382,0,1,1,0-2.946L8.552,1.639a4.9,4.9,0,1,0,0,6.516Z" transform="translate(0 5.163)" fill="url(#linear-gradient-4)"/>
+    <path id="Path_1715" data-name="Path 1715" d="M8.155,0,6.37,1.785a2.382,2.382,0,1,1-2.946,0L1.639,0A4.9,4.9,0,1,0,8.155,0Z" transform="translate(5.163 11.568)" fill="url(#linear-gradient-5)"/>
+    <g id="Mask_Group_4" data-name="Mask Group 4" transform="translate(11.559 9.205)" clip-path="url(#clip-path)">
+      <path id="Path_1718" data-name="Path 1718" d="M0,1.639,1.785,3.424a2.383,2.383,0,1,1,0,2.946L0,8.155A4.9,4.9,0,1,0,0,1.639Z" transform="translate(0.01 -4.042)" fill="url(#linear-gradient)"/>
+    </g>
+  </g>
+</svg>
