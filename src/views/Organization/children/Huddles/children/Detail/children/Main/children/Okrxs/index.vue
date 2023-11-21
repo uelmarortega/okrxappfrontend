@@ -51,7 +51,7 @@ import CustomScrollbar from '@/components/atomic-design/atoms/CustomScrollbar.vu
 import RetiredOkrxs from './components/RetiredOkrxs.vue'
 import OkrxableSelector from './components/OkrxableSelector.vue'
 
-const props = defineProps({
+defineProps({
   huddle: {
     type: Object as PropType<Huddle>,
     required: true

@@ -93,7 +93,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { Button } from 'flowbite-vue'
 import { useRoute, useRouter } from 'vue-router'
 
@@ -111,7 +111,6 @@ import DaysInput from './components/DaysInput/index.vue'
 import Filters from './components/Filters/index.vue'
 import Action from './components/Action.vue'
 import Attendance from './components/Attendance.vue'
-import { authStore } from '@/stores/auth'
 
 const route = useRoute()
 const router = useRouter()

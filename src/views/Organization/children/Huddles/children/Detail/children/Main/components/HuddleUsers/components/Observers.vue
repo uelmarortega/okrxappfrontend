@@ -21,7 +21,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, onMounted, ref, type PropType } from 'vue'
+import { computed, ref, type PropType } from 'vue'
 
 // store
 import { huddleUserStore } from '@/stores/huddle/huddle_user'
