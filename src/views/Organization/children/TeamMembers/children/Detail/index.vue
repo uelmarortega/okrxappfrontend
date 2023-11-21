@@ -141,6 +141,7 @@ const fetch = () => {
         'employmentOffboarding',
         'birdProfile',
         'loveLanguage',
+        'personalMissionStatement',
         'userPersonalGoals'
       ]
     })

@@ -13,7 +13,7 @@
 
     <!-- personality assessment -->
     <PersonalityAssessment
-      :personalMissionStatement="personalMissionStatement"
+      :personalMissionStatement="current_member?.personal_mission_statement"
       :current_member="current_member"
     />
 
@@ -23,7 +23,7 @@
 </template>
 <script setup lang="ts">
 //npm
-import { ref, type PropType, computed, onMounted } from 'vue'
+import { type PropType, computed, onMounted } from 'vue'
 
 // relative components
 import PersonalInformation from './components/PersonalInformation/index.vue'
@@ -34,7 +34,11 @@ import PersonalGoalsList from './components/PersonalGoals/index.vue'
 
 import UserAvatarEditor from './../../components/AvatarEditor.vue'
 import type { User } from '@/types/User/User'
+
+//store
 import { profileStore } from '@/stores/profile'
+import { missionStatementStore } from '@/stores/mission_statement'
+
 
 const props = defineProps({
   current_member: {
@@ -43,18 +47,14 @@ const props = defineProps({
   }
 })
 
-const personalMissionStatement = ref<any>({
-  user_id: null,
-  mission_statement_id: 1,
-  mission_statement: ''
-})
-
 // computed
 const profile = computed(() =>
   profileStore().entries.find((i) => i.user_id == props.current_member.user_id)
 )
 
 onMounted(() => {
-  personalMissionStatement.value.user_id = props.current_member?.user_id
+  if(props.current_member?.personal_mission_statement){
+    missionStatementStore().insert(props.current_member?.personal_mission_statement)
+  }
 })
 </script>
