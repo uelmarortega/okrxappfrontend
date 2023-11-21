@@ -25,7 +25,6 @@ type Huddle = {
 
   huddle_users: HuddleUser[]
   video_room: VideoRoom
-  schedule?: Schedule
   todays_session: Session
   latest_session: Session
   schedule?: Schedule
