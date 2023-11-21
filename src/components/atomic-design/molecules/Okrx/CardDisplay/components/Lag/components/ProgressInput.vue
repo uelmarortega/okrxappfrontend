@@ -42,7 +42,7 @@ const form = ref<Form>(
   })
 )
 
-// functions
+// methods
 function submit() {
   if (form.value.current_value) {
     form.value.current_value = useStringMath().stringMath(form.value.current_value)
@@ -53,7 +53,7 @@ function submit() {
   }
 }
 
-// functions
+// methods
 function focus() {
   input.value?.focus()
 }

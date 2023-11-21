@@ -1,4 +1,5 @@
 import getSimpleProperties from '@/lib/GetSimpleProperties'
+import { authStore } from '@/stores/auth'
 import axios from 'axios'
 import type { Channel, PresenceChannel } from 'laravel-echo'
 import { ref } from 'vue'
@@ -95,16 +96,43 @@ export default function useCrud(options: {
     }
   }
 
-  const find = (id: number | string, params?: any, abort_controller?: AbortController) => {
+  const find = (id: number | string, params?: any, abort_controller?: AbortController|null, use_fetch_history?: boolean) => {
     return new Promise((resolve, reject) => {
+      /**
+       * If use_fetch_history is true, we will only fetch the data if the params doesn't exist in the fetch_histories
+       * Match the params and it's attributes to avoid duplicate fetches
+       */
+      if (use_fetch_history) {
+        const match = fetch_histories.value.find((i: any) => {
+          const found_match = JSON.stringify(i) == JSON.stringify({
+            id,
+            ...params
+          })
+
+          return found_match
+        })
+
+        if (match) {
+          resolve(entries.value.find(i => i[options.resource.identifier] == id))
+          return
+        }
+      }
+
       axios
         .get(import.meta.env.VITE_BACKEND_URL + `/api/${options.resource.path}/` + id, {
           params,
-          signal: abort_controller?.signal
+          signal: abort_controller ? abort_controller.signal : undefined
         })
         .then(({ data: { data } }) => {
           resolve(data)
           insert(data)
+
+          if (use_fetch_history) {
+            fetch_histories.value.push({
+              id,
+              ...params
+            })
+          }
         })
         .catch((error) => {
           reject(error)
@@ -244,7 +272,12 @@ export default function useCrud(options: {
         })
         if (!channel) {
           // @ts-ignore
-          const _channel_name: any = typeof id != 'string' ? `${options.resource.path}.${id}` : id
+          const _channel_name: any =
+            typeof id != 'string'
+              ? `organizations.${authStore().currentOrganization?.organization_id}.${
+                  options.resource.path
+                }.${id}`
+              : id
 
           const private_channel = window.Echo.private(_channel_name)
             .listen('.created', (e: { model: any }) => {
@@ -262,9 +295,9 @@ export default function useCrud(options: {
           }
 
           if (typeof id == 'string') {
-            channel.id = id
-          } else {
             channel.name = id
+          } else {
+            channel.id = id
           }
 
           subscription_channels.value.push(channel)

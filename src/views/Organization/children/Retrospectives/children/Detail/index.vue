@@ -1,5 +1,5 @@
 <template>
-  <div v-if="isLoaded && retrospective" class="h-full flex flex-col">
+  <div v-if="isViewable && retrospective" class="h-full flex flex-col">
     <div class="bg-white border-b flex items-center">
       <div class="p-3">
         <div class="text-lg font-semibold">
@@ -12,10 +12,12 @@
           timerableType="retrospective"
         />
       </div>
-      <div class="flex p-3">
+      <div class="flex px-3 items-center">
+        <RetrospectiveUserControls :retrospective="retrospective" class="border-r mr-3" />
         <SessionTimer class="mr-3" />
         <SessionControls
           v-if="authRetrospectiveUser"
+          isNotRecurring
           :role="authRetrospectiveUser.role"
           :sessionableId="retrospective.retrospective_id"
           sessionableType="retrospective"
@@ -24,14 +26,23 @@
     </div>
     <div class="grow flex">
       <div class="grow flex flex-col">
-        <div class="p-4">
-          <Navigation :retrospective="retrospective" />
+        <div class="p-4" v-if="session">
+          <Navigation :session="session" :retrospective="retrospective" />
         </div>
         <div class="flex-1 relative">
           <PerfectScrollbar class="!absolute w-full h-full flex flex-col">
-            <div class="grow px-3 pb-3 flex">
-              <div class="relative grow">
-                <router-view :retrospective="retrospective" />
+            <router-view v-if="session" :retrospective="retrospective" />
+            <div v-else class="absolute-center">
+              <div class="text-center">
+                <RetrospectiveIcon class="mx-auto" width="100px" height="100px" />
+                <div class="text-lg my-4">Retrospective</div>
+                <div class="max-w-[500px] text-gray-500">
+                  Commonly referred to as a "Sprint Retrospective" in an Agile context, is an
+                  important meeting that's held at the end of each project, phase, or sprint. The
+                  aim is to reflect on what happened, identify what worked well, determine the areas
+                  for improvement, and define concrete actions to implement in the next sprint or
+                  project.
+                </div>
               </div>
             </div>
           </PerfectScrollbar>
@@ -42,6 +53,7 @@
       </div>
     </div>
   </div>
+  <UnableToAccessPage v-else-if="isLoaded" />
   <div class="absolute-center" v-else>
     <LoadingIndicator />
   </div>
@@ -56,16 +68,21 @@ import { useRoute } from 'vue-router'
 import { retrospectiveStore } from '@/stores/retrospective/retrospective'
 import { authStore } from '@/stores/auth'
 import { retrospectiveUserStore } from '@/stores/retrospective/retrospective_user'
+import { sessionStore } from '@/stores/session/session'
 
 // common components
 import SessionControls from '@/components/atomic-design/organisms/SessionControls/index.vue'
 import SessionTimer from '@/components/atomic-design/organisms/Timer/SessionTimer/index.vue'
 import CountdownTimer from '@/components/atomic-design/organisms/Timer/CountdownTimer/index.vue'
 import LoadingIndicator from '@/components/atomic-design/molecules/LoadingIndicator.vue'
+import RetrospectiveIcon from '@/components/atomic-design/atoms/icons/retrospective/retrospective.vue'
+import UnableToAccessPage from '@/components/atomic-design/atoms/UnableToAccessPage.vue'
 
 // relative components
 import Participants from './components/Participants/index.vue'
 import Navigation from './components/Navigation/index.vue'
+import RetrospectiveUserControls from './components/RetrospectiveUserControls/index.vue'
+import useRetrospective from '@/composables/utils/Retrospective/useRetrospective'
 
 // states
 const isLoaded = ref(false)
@@ -82,8 +99,15 @@ const authRetrospectiveUser = computed(() =>
       i.user_id == authStore().user?.user_id
   )
 )
+const session = computed(() => sessionStore().currentSession)
+const isViewable = computed(() => {
+  if (isLoaded.value && retrospective.value) {
+    return useRetrospective().checkIfAuthCanView(retrospective.value)
+  }
+  return
+})
 
-// functions
+// methods
 function fetch() {
   retrospectiveStore()
     .find(route.params.retrospective_id.toString(), {
@@ -92,7 +116,11 @@ function fetch() {
         'videoRoom',
         'todaysSession',
         'latestSession',
-        'countdownTimer'
+        'countdownTimer',
+        'questionForm.formFields.formResponses',
+        'retrospectiveFormat.retrospectiveTabs.retrospectiveEntries.user.profile',
+        'retrospectiveFormat.retrospectiveTabs.retrospectiveEntries.emojiReactions',
+        'retrospectiveActionItems.user.profile'
       ]
     })
     .then(() => {
@@ -101,7 +129,7 @@ function fetch() {
 }
 
 onMounted(async () => {
-  retrospectiveStore().listen(route.params.retrospective_id.toString())
+  retrospectiveStore().listen(parseInt(route.params.retrospective_id.toString()))
   fetch()
 })
 </script>

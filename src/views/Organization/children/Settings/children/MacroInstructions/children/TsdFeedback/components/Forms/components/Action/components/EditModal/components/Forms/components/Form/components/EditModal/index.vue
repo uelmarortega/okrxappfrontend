@@ -128,7 +128,7 @@ const vform = ref<Form>(
   })
 )
 
-// functions
+// methods
 function submit() {
   vform.value.eager_loads = ['form']
   tsdFeedbackFormStore()

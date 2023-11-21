@@ -117,7 +117,7 @@ const canAddBelow = computed(() => {
   return date_diff > 1
 })
 
-// functions
+// methods
 function validateName() {
   var str = localName.value.replace(' ', '')
   if (str) {

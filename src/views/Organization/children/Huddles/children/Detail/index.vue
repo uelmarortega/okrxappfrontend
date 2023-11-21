@@ -1,6 +1,7 @@
 <template>
   <div>
-    <router-view v-if="isLoaded" :huddle="huddle" />
+    <router-view v-if="isViewable" :huddle="huddle" />
+    <UnableToAccessPage v-else-if="isLoaded" />
     <div class="absolute-center" v-else>
       <LoadingIndicator />
     </div>
@@ -11,11 +12,15 @@
 import { computed, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 
+// composables
+import useHuddle from '@/composables/utils/Huddle/useHuddle';
+
 // stores
 import { huddleStore } from '@/stores/huddle/huddle'
 
 // common components
 import LoadingIndicator from '@/components/atomic-design/molecules/LoadingIndicator.vue'
+import UnableToAccessPage from '@/components/atomic-design/atoms/UnableToAccessPage.vue'
 
 const route = useRoute()
 
@@ -26,15 +31,24 @@ const isLoaded = ref(false)
 const huddle = computed(() =>
   huddleStore().entries.find((i: any) => i.huddle_id == route.params.huddle_id)
 )
+const isViewable = computed(() => {
+  if (isLoaded.value && huddle.value) {
+    return useHuddle().checkIfAuthCanView(huddle.value)
+  }
+  return
+})
 
 const fetch = () => {
   huddleStore()
     .find(route.params.huddle_id.toString(), {
       eager_loads: [
         'huddleUsers.user.profile',
+        'huddleUsers.user.birdProfile',
+        'huddleUsers.user.loveLanguage',
         'videoRoom',
         'todaysSession.stopwatch',
-        'latestSession.stopwatch'
+        'latestSession.stopwatch',
+        'schedule',
       ]
     })
     .then(() => {

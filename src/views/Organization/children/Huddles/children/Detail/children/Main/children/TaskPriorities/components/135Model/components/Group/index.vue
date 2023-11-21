@@ -138,7 +138,7 @@ const group = computed(() => {
   }
 })
 
-// functions
+// methods
 function handleSorted(data: Array<object>) {
   useSort()
     .sortTaskPriorities(data, {

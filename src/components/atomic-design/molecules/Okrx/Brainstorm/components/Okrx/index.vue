@@ -20,6 +20,7 @@
       :okrxableId="okrx.okrxable_id"
       :okrxableType="okrx.okrxable_type"
       :parentId="okrx.okrx_id"
+      :readOnly="readOnly"
     />
   </div>
 </template>
@@ -48,6 +49,16 @@ const props = defineProps({
   },
   hideXfactors: {
     type: Boolean
+  },
+  stateFilter: {
+    type: Function,
+  },
+  isIncludeRetired: {
+    type: Boolean,
+    default: false
+  },
+  readOnly: {
+    type: Boolean
   }
 })
 
@@ -62,13 +73,24 @@ const okrxId = computed(() => props.okrx.okrx_id)
 const xFactors = computed(() => {
   return okrxStore()
     .entries.filter(
-      (entry: any) =>
-        entry.type == 'xfactor' && entry.parent_id == okrxId.value && entry.status != Status.Retired // exclude retired xFactors
+      (entry: any) => {
+        let match = entry.type == 'xfactor' && entry.parent_id == okrxId.value
+
+        if (props.stateFilter) {
+          match = match && props.stateFilter(entry)
+        }
+
+        if (!props.isIncludeRetired) {
+          match = match && entry.status !== Status.Retired
+        }
+        return match
+      }
+        
     )
     .sort((a: any, b: any) => a.order - b.order)
 })
 
-// functions
+// methods
 function focusOnKeyResult() {
   isKeyResultVisible.value = true
 

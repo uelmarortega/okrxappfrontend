@@ -12,22 +12,18 @@
         >
           <div class="flex items-center justify-between">
             Self Evaluation
-            <div id="self_evaluation_member" v-if="selfEvaluationUser">
+            <div
+              id="self_evaluation_member"
+              v-if="selfEvaluationUser"
+              v-tippy="{ content: selfEvaluationUser?.profile?.full_name, placement: 'top' }"
+            >
               <UserAvatar :size="32" :user="selfEvaluationUser" />
-
-              <Tooltip
-                ref="tooltip"
-                triggerElId="self_evaluation_member"
-                placement="bottom"
-                size="sm"
-                class="w-fit whitespace-nowrap !px-1"
-              >
-                <span class="capitalize"> {{ selfEvaluationUser?.profile?.full_name }} </span>
-              </Tooltip>
             </div>
           </div>
         </div>
-        <div class="px-4"><Fa :icon="['fal', 'eye']" size="lg" /></div>
+        <div class="px-4">
+          <Fa :icon="['fal', 'eye']" size="lg" />
+        </div>
       </div>
 
       <div class="py-2 flex items-center justify-between border border-gray-300 rounded-md">
@@ -45,7 +41,9 @@
             </div>
           </div>
         </div>
-        <div class="px-4"><Fa :icon="['fal', 'eye']" size="lg" /></div>
+        <div class="px-4">
+          <Fa :icon="['fal', 'eye']" size="lg" />
+        </div>
       </div>
 
       <div>
@@ -54,7 +52,7 @@
           <YesNoToggle v-model="form.add_client_poc" />
         </div>
         <div class="text-gray-700">
-          The client will recieve a link of the feedback form once the team member completes his/her
+          The client will receive a link of the feedback form once the team member completes his/her
           self evaluation form.
         </div>
       </div>
@@ -165,7 +163,6 @@ import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 import UserSearchSelect from '@/components/atomic-design/molecules/UserSearchSelect/index.vue'
 import UserList from '../General/components/UserList.vue'
 import SelectParticipants from './components/SelectParticipants.vue'
-import Tooltip from '@/components/atomic-design/atoms/Tooltip.vue'
 
 //vue
 import { computed, ref } from 'vue'

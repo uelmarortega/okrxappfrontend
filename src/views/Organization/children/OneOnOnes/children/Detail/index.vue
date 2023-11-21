@@ -1,5 +1,5 @@
 <template>
-  <div v-if="isLoaded && oneOnOne" class="h-full flex flex-col">
+  <div v-if="isViewable && oneOnOne" class="h-full flex flex-col">
     <div class="border-b bg-white flex items-center">
       <div class="flex-1 flex items-center">
         <div class="text-lg p-3">
@@ -14,13 +14,7 @@
           <DateNavigation :oneOnOne="oneOnOne" />
         </div>
         <div class="text-lg px-3">
-          <SessionControls
-            :disableFloatingVideoFeedForUserIds="disableFloatingVideoFeedForUserIds"
-            v-if="authOneOnOneUser"
-            :role="authOneOnOneUser.role"
-            :sessionableId="oneOnOne.one_on_one_id"
-            sessionableType="one_on_one"
-          />
+          <SessionControls :oneOnOne="oneOnOne" />
         </div>
       </div>
     </div>
@@ -30,13 +24,18 @@
           <PerfectScrollbar class="!absolute w-full h-full">
             <div class="flex flex-col h-full min-h-[400px]">
               <ParticipantsVideoFeed :one-on-one="oneOnOne" />
-              <Notes class="flex-1" />
+              <Notes :one-on-one="oneOnOne" class="flex-1" />
               <Observers :oneOnOne="oneOnOne" />
             </div>
           </PerfectScrollbar>
         </div>
-        <div class="flex-1 relative border-l bg-gray-50">
-          <router-view :oneOnOne="oneOnOne" />
+        <div v-if="!isVideoFeedExpanded" class="flex-1 relative border-l bg-gray-50">
+          <div v-if="sessionFetcher?.isFetchingSession.value" class="p-6 absolute-center w-[80%]">
+            <LoaderPlaceholder />
+          </div>
+          <PerfectScrollbar v-else class="!absolute w-full h-full">
+            <router-view :oneOnOne="oneOnOne" />
+          </PerfectScrollbar>
         </div>
       </div>
       <div class="bg-white border-l relative w-[60px]">
@@ -44,6 +43,7 @@
       </div>
     </div>
   </div>
+  <UnableToAccessPage v-else-if="isLoaded" />
   <div class="absolute-center" v-else>
     <LoadingIndicator />
   </div>
@@ -56,13 +56,12 @@ import { useRoute } from 'vue-router'
 
 // stores
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
-import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
-import { authStore } from '@/stores/auth'
 
 // common components
-import SessionControls from '@/components/atomic-design/organisms/SessionControls/index.vue'
 import SessionTimer from '@/components/atomic-design/organisms/Timer/SessionTimer/index.vue'
 import LoadingIndicator from '@/components/atomic-design/molecules/LoadingIndicator.vue'
+import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
+import UnableToAccessPage from '@/components/atomic-design/atoms/UnableToAccessPage.vue'
 
 // relative components
 import Macros from './components/Macros/index.vue'
@@ -70,34 +69,37 @@ import ParticipantsVideoFeed from './components/ParticipantsVideoFeed/index.vue'
 import Observers from './components/Observers/index.vue'
 import Notes from './components/Notes/index.vue'
 import DateNavigation from './components/DateNavigation/index.vue'
+import SessionControls from './components/SessionControls.vue'
+import useSessionFetcher from '@/composables/utils/OneOnOne/useSessionFetcher'
+import useOneOnOne from '@/composables/utils/OneOnOne/useOneOnOne'
 
 // states
 const isLoaded = ref(false)
 const route = useRoute()
 
 // computed
+const isVideoFeedExpanded = computed(() => route.name == 'one_on_one.main')
 const oneOnOne = computed(() =>
   oneOnOneStore().entries.find((i: any) => i.one_on_one_id == route.params.one_on_one_id)
 )
-const authOneOnOneUser = computed(() =>
-  oneOnOneUserStore().entries.find(
-    (i: any) =>
-      i.one_on_one_id == route.params.one_on_one_id && i.user_id == authStore().user?.user_id
-  )
-)
-const disableFloatingVideoFeedForUserIds = computed(() =>
-  oneOnOneUserStore()
-    .entries.filter(
-      (i: any) => i.one_on_one_id == route.params.one_on_one_id && i.role != 'observer'
-    )
-    .map((i: any) => i.user_id)
-)
+const sessionFetcher = computed(() => {
+  if (oneOnOne.value) {
+    return useSessionFetcher(oneOnOne.value.one_on_one_id, 'one_on_one')
+  }
+  return
+})
+const isViewable = computed(() => {
+  if (isLoaded.value && oneOnOne.value) {
+    return useOneOnOne().checkIfAuthCanView(oneOnOne.value)
+  }
+  return
+})
 
-// functions
+// methods
 function fetch() {
   oneOnOneStore()
     .find(route.params.one_on_one_id.toString(), {
-      eager_loads: ['oneOnOneUsers.user.profile', 'videoRoom', 'todaysSession', 'latestSession']
+      eager_loads: ['oneOnOneUsers.user.profile', 'videoRoom', 'latestSession']
     })
     .then(() => {
       isLoaded.value = true

@@ -55,7 +55,7 @@ import VirtualBackgroundSelector from './VirtualBackgroundSelector/index.vue'
 
 const virtualBackgroundSelector = ref()
 
-// functions
+// methods
 function changeCamera(device: InputDeviceInfo) {
   videoRoomStore().mediaDeviceManager?.setCamera(device)
 }

@@ -1,7 +1,7 @@
 // npm dependencies
 import { ref } from 'vue'
 import { defineStore } from 'pinia'
-import { isSameDay } from 'date-fns'
+import { isSameDay, startOfDay } from 'date-fns'
 
 // composables
 import useCrud from '@/composables/pinia/useCrud'
@@ -25,13 +25,13 @@ export const timerStore = defineStore('timer', () => {
     }
   })
 
-  // functions
+  // methods
   function initiateTimer() {
     setInterval(() => {
       dateTime.value = new Date()
 
       if (!isSameDay(date.value, new Date())) {
-        date.value = new Date()
+        date.value = startOfDay(new Date())
       }
     }, 1000)
   }

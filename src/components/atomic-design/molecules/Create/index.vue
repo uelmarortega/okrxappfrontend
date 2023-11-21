@@ -1,7 +1,9 @@
 <template>
   <div class="flex h-full">
     <div class="p-4 h-full flex-grow flex flex-col">
-      <div class="mb-4"><BreadCrumb /></div>
+      <div class="mb-4">
+        <BreadCrumb />
+      </div>
       <form
         @submit.prevent="submit"
         @keydown="form.onKeydown($event)"

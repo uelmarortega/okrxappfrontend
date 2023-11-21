@@ -132,7 +132,7 @@ const estimatedDimension = computed(() => {
   }
 })
 
-// functions
+// methods
 function handleDragStart(e: any) {
   isMouseDown.value = true
   mouseInitialPosition.value = { x: e.x, y: e.y }

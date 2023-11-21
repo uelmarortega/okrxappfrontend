@@ -1,11 +1,16 @@
 <template>
   <button
+    v-if="!readonly"
     @click="submit"
     class="py-1 px-2 text-md focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center text-white bg-success"
   >
     <Fa class="mr-2" :icon="['fal', 'circle-play']" />
     Start
   </button>
+  <div v-else class="rounded border px-2 py-1 bg-gray-100">
+    <Fa :icon="['fal', 'circle-info']" class="text-primary mr-2" v-tippy="'Session will be initiated by your leader'" />
+    Pending
+  </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
@@ -21,7 +26,10 @@ const props = defineProps({
   sessionableType: {
     type: String,
     required: true
-  }
+  },
+  readonly: {
+    type: Boolean,
+  },
 })
 
 const emits = defineEmits(['started'])
@@ -43,7 +51,7 @@ const form = ref<Form>(
   })
 )
 
-// functions
+// methods
 function submit() {
   form.value.sessionable_id = props.sessionableId
   form.value.sessionable_type = props.sessionableType

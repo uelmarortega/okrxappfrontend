@@ -1,36 +1,36 @@
 <template>
   <div class="w-full" v-if="employmentProfile">
     <div class="w-full flex mb-4 mt-6">
-      <div class="w-1/2 position-relative">
+      <div class="w-1/2 relative">
         <WorkLocations :employment-profile="employmentProfile" />
       </div>
-      <div class="w-1/2 position-relative">
+      <div class="w-1/2 relative">
         <HireDate :employment-profile="employmentProfile" />
       </div>
     </div>
     <div class="w-full flex mb-4 mt-[25px]">
-      <div class="w-1/2 position-relative">
+      <div class="w-1/2 relative">
         <EmploymentStatus :employment-profile="employmentProfile" />
       </div>
-      <div class="w-1/2 position-relative">
+      <div class="w-1/2 relative">
         <EmploymentCategory :employment-profile="employmentProfile" />
       </div>
     </div>
     <div class="w-full flex mb-4 mt-[25px]">
-      <div class="w-1/2 position-relative">
+      <div class="w-1/2 relative">
         <ShiftSchedule :employment-profile="employmentProfile" />
       </div>
-      <div class="w-1/2 position-relative">
+      <div class="w-1/2 relative">
         <LeadershipCoach :employment-profile="employmentProfile" />
       </div>
     </div>
     <div class="w-full flex mb-4 mt-[25px]">
-      <div class="flex flex-col w-1/2 position-relative">
+      <div class="flex flex-col w-1/2 relative">
         <WorkEmail :employment-profile="employmentProfile" />
         <Department :employment-profile="employmentProfile" />
         <Position :profile="current_member?.profile" v-if="current_member?.profile" />
       </div>
-      <div class="w-1/2 position-relative">
+      <div class="w-1/2 relative">
         <ClientListLinked :current_member="current_member" v-if="current_member" />
       </div>
     </div>

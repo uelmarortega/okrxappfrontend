@@ -1,11 +1,17 @@
 // composables
-import useSession from '@/composables/utils/Session/useSession'
+import useSession from '@/composables/pinia/Session/useSession'
 import useCrud from '@/composables/pinia/useCrud'
 
 import { defineStore } from 'pinia'
 import { authStore } from '../auth'
 import { sessionAttendanceStore } from './session_attendance'
 import { timerStore } from '../timer'
+import type { Session } from '@/types/Session/Session'
+import { huddleStore } from '../huddle/huddle'
+import { oneOnOneStore } from '../one_on_one/one_on_one'
+import { winWinReportStore } from '../win_win/win_win_report'
+import { retrospectiveStore } from '../retrospective/retrospective'
+import { reportOutStore } from '../report_out/report_out'
 
 export const sessionStore = defineStore('session', () => {
   const crud = useCrud({
@@ -17,6 +23,24 @@ export const sessionStore = defineStore('session', () => {
     seedRelatedModels: (session) => {
       if (session.stopwatch) {
         timerStore().insert(session.stopwatch)
+      }
+      if (session.attendances) {
+        sessionAttendanceStore().merge(session.attendances)
+      }
+      if (session.huddle) {
+        huddleStore().insert(session.huddle)
+      }
+      if (session.one_on_one) {
+        oneOnOneStore().insert(session.one_on_one)
+      }
+      if (session.win_win_report) {
+        winWinReportStore().insert(session.win_win_report)
+      }
+      if (session.retrospective) {
+        retrospectiveStore().insert(session.retrospective)
+      }
+      if (session.report_out) {
+        reportOutStore().insert(session.report_out)
       }
     }
   })
@@ -48,6 +72,7 @@ export const sessionStore = defineStore('session', () => {
 
   return {
     ...crud,
+    entries: crud.entries.value as Session[],
     listen,
     ...useSession(crud)
   }

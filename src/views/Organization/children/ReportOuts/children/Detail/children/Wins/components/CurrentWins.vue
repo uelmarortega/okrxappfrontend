@@ -1,0 +1,132 @@
+<template>
+  <div class="relative flex flex-col">
+    <div class="border-b flex items-center">
+      <div class="flex px-3 py-2 items-center">
+        <Fa :icon="['fad', 'forward-step']" class="mr-2" />
+        <div>
+          Current Wins
+        </div>
+      </div>
+      <div class="flex border rounded ml-auto mr-3">
+        <div class="border-r px-2">
+          Q{{ quarter }}
+        </div>
+        <div class="px-2">
+          {{ year }}
+        </div>
+      </div>
+    </div>
+    <div v-if="isLoaded" class="grow">
+      <RickTextEditor v-if="reportOutWin" :debounce="1000" @change="handleUpdated" autoScroll v-model="form.text" class="h-full">
+        <template #appendToolbar>
+          <div v-if="form.busy" class="flex mr-5 items-center">
+            <Spinner class="mr-2" />
+            Saving...
+          </div>
+        </template>
+      </RickTextEditor>
+      <div v-else class="absolute-center">
+        <Button @click="create">
+          <Fa :icon="['fal', 'pen']" class="mr-2" />
+          Write Wins
+        </Button>
+      </div>
+    </div>
+    <div v-else class="p-5">
+      <LoaderPlaceholder />
+    </div>
+  </div>
+</template>
+<script setup lang="ts">
+// npm dependencies
+import { computed, ref, type PropType, watch, onMounted } from 'vue';
+import { Button, Spinner } from 'flowbite-vue';
+import { getQuarter, setQuarter, startOfQuarter } from 'date-fns';
+
+// types
+import type { ReportOutReporter } from '@/types/ReportOut/ReportOutReporter';
+import type { ReportOut } from '@/types/ReportOut/ReportOut';
+
+// stores
+import { reportOutWinStore } from '@/stores/report_out/report_out_win';
+
+// common components
+import RickTextEditor from '@/components/atomic-design/atoms/RichTextEditor/Default.vue'
+import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue';
+
+const props = defineProps({
+  reportOutReporter: {
+    type: Object as PropType<ReportOutReporter>,
+    required: true,
+  },
+  reportOut: {
+    type: Object as PropType<ReportOut>,
+    required: true,
+  },
+})
+
+// state
+const form = ref<Form>(new Form({
+  text: null
+}))
+const isLoaded = ref(false)
+
+// computed
+const reportOutWin = computed(() => reportOutWinStore().entries.find(i => i.report_out_reporter_id === props.reportOutReporter.report_out_reporter_id && i.is_previous === false))
+const quarter = computed(() => {
+  if (startDate.value) {
+    return getQuarter(startDate.value)
+  }
+  return
+})
+const year = computed(() => {
+  if (startDate.value) {
+    return startDate.value.getFullYear()
+  }
+  return
+
+})
+const startDate = computed(() => {
+  switch (props.reportOut.coverage?.coverage) {
+    case 'quarter':
+      var date = new Date()
+      date.setFullYear(props.reportOut.coverage?.year)
+      date = setQuarter(date, props.reportOut.coverage?.quarter)
+      return startOfQuarter(date)
+  }
+  return
+})
+
+// methods
+function fetch() {
+  isLoaded.value = false
+  reportOutWinStore().get({
+    params: {
+      report_out_reporter_id: props.reportOutReporter.report_out_reporter_id,
+      is_previous: 0
+    },
+  })
+    .finally(() => {
+      isLoaded.value = true
+    })
+}
+function handleUpdated() {
+  if (reportOutWin.value) {
+    reportOutWinStore().patch(reportOutWin.value?.report_out_win_id, form.value, null, true)
+  }
+}
+function create() {
+  form.value.report_out_reporter_id = props.reportOutReporter.report_out_reporter_id
+  reportOutWinStore().post(form.value)
+}
+
+onMounted(() => {
+  fetch()
+})
+
+watch(() => reportOutWin.value?.text, () => {
+  if (reportOutWin.value) {
+    form.value.text = reportOutWin.value.text
+  }
+}, { immediate: true })
+</script>

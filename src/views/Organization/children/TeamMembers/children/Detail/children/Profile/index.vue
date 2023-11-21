@@ -1,6 +1,6 @@
 <template>
   <div class="mx-auto w-full px-[150px]" id="profile">
-    <div class="w-full flex justify-center">
+    <div class="w-full flex justify-center p-10 mt-5">
       <!-- personal information-->
       <UserAvatarEditor :user="current_member" v-if="current_member" />
     </div>
@@ -48,7 +48,6 @@ const personalMissionStatement = ref<any>({
   mission_statement_id: 1,
   mission_statement: ''
 })
-
 
 // computed
 const profile = computed(() =>

@@ -1,6 +1,8 @@
-import type Frequency from '@/enum/modules/okrx/Frequency'
+import type Model from '@/enum/modules/Model'
+import type ScheduleFrequency from '@/enum/modules/schedule/ScheduleFrequency'
+import type ScheduleFrequencyOn from '@/enum/modules/schedule/ScheduleFrequencyOn'
 
-interface FrequencyDays {
+type FrequencyDays = {
   alias: String
   name: string
   day_of_week: string
@@ -12,7 +14,7 @@ type Schedule = {
   created_by?: number
 
   scheduleable_id: number
-  scheduleable_type: string
+  scheduleable_type: Model
 
   title: string
   description: string
@@ -27,9 +29,12 @@ type Schedule = {
   is_recurring_until: string
   is_all_day_event: boolean
 
-  frequency: Frequency
-  frequency_days: Array<FrequencyDays>
+  frequency: ScheduleFrequency
+  frequency_days: FrequencyDays[]
   frequency_number: number
+  frequency_on: ScheduleFrequencyOn,
+  timezone: string,
+  formatted_time: string
 
   reminder_minutes: number
 

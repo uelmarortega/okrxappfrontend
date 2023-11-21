@@ -91,7 +91,7 @@ const canAddBelow = computed(() => {
   return date_diff > 1
 })
 
-// functions
+// methods
 function addWaypoint(waypoint: any) {
   var form = new Form({
     name: 'Way Point',
