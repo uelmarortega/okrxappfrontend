@@ -394,6 +394,48 @@ export default <RouteRecordRaw[]>[
             ]
           },
           {
+            path: 'edit/:win_win_report_id',
+            name: 'win_win_reports.edit',
+            component: () =>
+              import('@/views/Organization/children/WinWinReports/children/Edit/index.vue'),
+            meta: { label: 'Edit' },
+            redirect: { name: 'win_win_reports.edit.general' },
+            children: [
+              {
+                path: 'overview',
+                name: 'win_win_reports.edit.general',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/WinWinReports/children/Edit/General/index.vue'
+                  )
+              },
+              {
+                path: 'schedule',
+                name: 'win_win_reports.edit.schedule',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/WinWinReports/children/Edit/Schedule/index.vue'
+                  )
+              },
+              {
+                path: 'feedback_forms',
+                name: 'win_win_reports.edit.feedback_forms',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/WinWinReports/children/Edit/FeedbackForms/index.vue'
+                  )
+              },
+              {
+                path: 'components',
+                name: 'win_win_reports.edit.components',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/WinWinReports/children/Edit/Components/index.vue'
+                  )
+              }
+            ]
+          },
+          {
             path: ':win_win_report_id',
             name: 'win_win_report',
             component: () =>
