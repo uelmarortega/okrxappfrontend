@@ -1,4 +1,5 @@
 <template>
+          <!-- @vue-ignore -->
     <router-link :to="notificationRedirectRoute" class="flex" >
         <div class="w-[60px]">
             <img width="40" src="@/assets/images/notification/huddle/huddle_completed.svg" />

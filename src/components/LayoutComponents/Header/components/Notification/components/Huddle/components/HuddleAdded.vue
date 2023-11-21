@@ -1,4 +1,5 @@
 <template>
+    <!-- @vue-ignore -->
     <router-link :to="notificationRedirectRoute" class="flex" >
         <UserAvatar
             :user="notifier"

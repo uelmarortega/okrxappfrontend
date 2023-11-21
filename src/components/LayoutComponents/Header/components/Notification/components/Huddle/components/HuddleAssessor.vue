@@ -15,7 +15,7 @@ import { computed, type PropType } from 'vue';
 //type
 import type { Notification } from '@/types/Notification/Notification'
 
-const props = defineProps({
+defineProps({
     notification:{
         type: Object as PropType<Notification>,
         required:true

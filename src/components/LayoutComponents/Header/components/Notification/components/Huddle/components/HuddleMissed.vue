@@ -27,8 +27,7 @@ const props = defineProps({
 })
 
 const notificationRedirectRoute = computed(() => {
-       //To route huddle assessment
-       return '/'
+       return { name: 'huddle.main.history', params: {huddle_id: props.notification.data.huddle_id}}
 })
 
 </script>
