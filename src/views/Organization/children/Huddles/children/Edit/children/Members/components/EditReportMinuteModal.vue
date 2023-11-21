@@ -81,7 +81,6 @@ function saveReportMinute() {
         editedParticipant.report_minutes = Number(reportMinutes.value)
       }
     })
-    .catch(error => { })
 
   hide()
 }

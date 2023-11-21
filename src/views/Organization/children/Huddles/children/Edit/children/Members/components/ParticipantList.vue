@@ -43,7 +43,7 @@
                     </template>
                     Change Task Priority Format
                   </ListGroupItem>
-                  <ListGroupItem @click="" class="!text-gray-700 text-base flex items-center"
+                  <ListGroupItem class="!text-gray-700 text-base flex items-center"
                     v-if="participant.role === 'observer'">
                     <template #prefix>
                       <Fa :icon="['fal', 'user-gear']" class="mr-2" />
