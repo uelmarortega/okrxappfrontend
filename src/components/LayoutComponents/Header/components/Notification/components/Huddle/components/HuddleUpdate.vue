@@ -1,11 +1,13 @@
 <template>
-    <router-link :to="notificationRedirectRoute" class="flex" >
-        <UserAvatar
-            :user="updatedBy"
-            :size="45"
-            class="w-[45px] h-[45px] items-center"
-          />
-        <div class="ml-3">
+    <router-link :to="notificationRedirectRoute" class="flex flex-row" >
+        <div class="w-[60px]">
+            <UserAvatar
+                :user="updatedBy"
+                :size="45"
+                class="w-[45px] h-[45px] items-center"
+            />
+        </div>
+        <div class="w-[310px]">
             <span class="text-[0.78rem] text-[#535A78]"> <b>{{notification.data.updatedBy.profile.first_name}} {{notification.data.updatedBy.profile.last_name}}</b> updated the details for <b>{{notification.data.huddle_name}}</b></span>
             <div class="text-xs text-gray-500">{{currentDate}}</div>
         </div>

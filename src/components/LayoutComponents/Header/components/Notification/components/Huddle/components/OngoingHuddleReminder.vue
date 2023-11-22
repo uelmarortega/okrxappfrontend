@@ -1,9 +1,9 @@
 <template>
-    <router-link :to="notificationRedirectRoute" class="flex" >
-        <div class="w-[50px]" >
-            <img width="45" src="@/assets/images/notification/huddle/huddle_started.svg" />
+    <router-link :to="notificationRedirectRoute" class="flex flex-row" >
+        <div class="w-[60px]" >
+            <img width="40" src="@/assets/images/notification/huddle/huddle_started.svg" />
         </div>
-        <div class="ml-3">
+        <div class="w-[310px]">
             <span class="text-[0.78rem] text-[#535A78]">Your huddle group <b>{{notification.data.huddle.name}}</b> has started. Join.</span>
             <div class="text-xs text-gray-500">{{currentDate}}</div>
         </div>
