@@ -52,7 +52,7 @@
           <YesNoToggle v-model="form.add_client_poc" />
         </div>
         <div class="text-gray-700">
-          The client will recieve a link of the feedback form once the team member completes his/her
+          The client will receive a link of the feedback form once the team member completes his/her
           self evaluation form.
         </div>
       </div>

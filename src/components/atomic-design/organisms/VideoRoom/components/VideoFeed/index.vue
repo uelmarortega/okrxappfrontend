@@ -1,16 +1,7 @@
 <template>
-  <div
-    class="min-w-[100px] min-h-[100px] relative rounded bg-gray-900 text-white"
-    :class="{ 'ring-4': isSpeaking }"
-  >
-    <VideoPlayer
-      @click="expandView"
-      :is-self="isSelf"
-      :video-feed="videoRemoteFeed"
-      v-if="isVideoEnabled"
-      class="cursor-pointer rounded absolute object-cover w-[100%] h-[100%]"
-      ref="videoElement"
-    />
+  <div class="min-w-[100px] min-h-[100px] relative rounded bg-gray-900 text-white" :class="{ 'ring-4': isSpeaking }">
+    <VideoPlayer @click="expandView" :is-self="isSelf" :video-feed="videoRemoteFeed" v-if="isVideoEnabled"
+      class="cursor-pointer rounded absolute object-cover w-[100%] h-[100%]" ref="videoElement" />
     <div class="absolute top-[50%] w-full translate-y-[-50%]" v-else>
       <div v-if="user" class="text-center p-3">
         <UserAvatar :user="user" class="inline-block mb-2" :size="40" />
@@ -28,12 +19,7 @@
     </div>
 
     <Indicators :video-room-user="videoRoomUser" :is-self="isSelf" />
-    <ExpandedView
-      ref="expandedView"
-      v-if="isVideoEnabled"
-      :video-feed="videoRemoteFeed"
-      :is-self="isSelf"
-    />
+    <ExpandedView ref="expandedView" v-if="isVideoEnabled" :video-feed="videoRemoteFeed" :is-self="isSelf" />
   </div>
 </template>
 <script setup lang="ts">

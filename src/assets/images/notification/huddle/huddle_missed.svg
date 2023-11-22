@@ -1,0 +1,8 @@
+<svg id="Component_4_1" data-name="Component 4 – 1" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
+  <circle id="Ellipse_742" data-name="Ellipse 742" cx="18" cy="18" r="18" fill="rgba(255,78,102,0.2)"/>
+  <g id="Icon_feather-info" data-name="Icon feather-info" transform="translate(29.262 29.262) rotate(180)">
+    <path id="Path_2207" data-name="Path 2207" d="M19.523,11.262A8.262,8.262,0,1,1,11.262,3,8.262,8.262,0,0,1,19.523,11.262Z" fill="none" stroke="#ff4e66" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <path id="Path_2208" data-name="Path 2208" d="M18,21.3V18" transform="translate(-6.738 -6.738)" fill="none" stroke="#ff4e66" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <path id="Path_2209" data-name="Path 2209" d="M18,12h0" transform="translate(-6.738 -4.043)" fill="none" stroke="#ff4e66" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+  </g>
+</svg>

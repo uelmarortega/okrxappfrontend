@@ -13,11 +13,8 @@
                     class="max-h-[94%]"
                     v-else-if="hasNotification"
                 >
-                <div v-for="(item, index) in notificationStore().entries" :key="'notification_id' ? item['notification_id'] : index">
-                    <div class="border-b hover:bg-[#f8f8f8] p-3">
-                        {{ item.type }}
-                    </div>
-                    
+                <div v-for="(notification, index) in notificationStore().entries" :key="'notification_id' ? notification['notification_id'] : index">
+                    <HuddleNotification :notification="notification" v-if="isMatch('huddle', notification.type)" />
                 </div>
               
                 </PerfectScrollbar>
@@ -39,6 +36,8 @@ import { onClickOutside } from '@vueuse/core'
 import { notificationStore } from '@/stores/notification';
 //atom component
 import LoaderPlaceholder from '../components/LoaderPlaceHolder.vue';
+//related component
+import HuddleNotification from './Huddle/index.vue'
 
 const scrollbar = ref<typeof PerfectScrollbar>()
 const notificationPanel = ref(null)
@@ -64,6 +63,15 @@ function onReachEnd() {
 onClickOutside(notificationPanel, () => 
    emits('closeNotification')
 )
+
+function isMatch(component:string, type: any){
+    var notification_types = {
+        "huddle" : "App\\Notifications\\Huddle",
+    }
+    return type.includes(notification_types[component as keyof typeof notification_types])
+}
+
+
 
 
 onMounted(async() =>{

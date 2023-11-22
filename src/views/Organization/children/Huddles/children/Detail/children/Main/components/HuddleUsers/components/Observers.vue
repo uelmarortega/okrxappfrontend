@@ -3,42 +3,39 @@
     <div class="flex mb-3">
       <div class="text-slate-400">Observers ({{ memberHuddleUsers.length }})</div>
       <div class="ml-auto">
-        <button
-          @click="expanded = !expanded"
-          class="rounded-full h-[25px] w-[25px] bg-white border"
-        >
+        <button @click="expanded = !expanded" class="rounded-full h-[25px] w-[25px] bg-white border">
           <Fa v-if="expanded" :icon="['fal', 'chevron-up']" />
           <Fa v-else :icon="['fal', 'chevron-down']" />
         </button>
       </div>
     </div>
-    <Draggable
-      v-show="expanded"
-      class="relative min-h-[50px]"
-      :list="memberHuddleUsers"
-      @sorted="handleSorted"
-      group="huddle_users"
-      identifier-field="huddle_user_id"
-    >
+    <Draggable v-show="expanded" class="relative min-h-[50px]" :list="memberHuddleUsers" @sorted="handleSorted"
+      group="huddle_users" identifier-field="huddle_user_id">
       <template v-slot:body="{ item }">
         <HuddleUser :huddle-user="item" :huddle="huddle" :selectable="false" />
       </template>
     </Draggable>
+
+    <AddMembers :huddle="huddle" :role="HuddleUserRole.Observer" :huddleUsers="huddleUsers" />
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, onMounted, ref, type PropType } from 'vue'
+import { computed, ref, type PropType } from 'vue'
 
 // store
 import { huddleUserStore } from '@/stores/huddle/huddle_user'
+
+// types
+import type { Huddle } from '@/types/Huddle/Huddle'
 
 // common components
 import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
 
 // relative components
 import HuddleUser from './HuddleUser/index.vue'
-import type { Huddle } from '@/types/Huddle/Huddle'
+import AddMembers from './AddMembers.vue'
+import HuddleUserRole from '@/enum/modules/huddle/HuddleUserRole'
 
 const props = defineProps({
   huddleUsers: {
@@ -58,7 +55,6 @@ const expanded = ref(true)
 const memberHuddleUsers: any = computed(() =>
   props.huddleUsers
     .filter((i: any) => i.role == 'observer')
-    .sort((a: any, b: any) => a.order - b.order)
 )
 
 // methods
@@ -71,8 +67,4 @@ function handleSorted(data: Array<any>) {
     }))
   })
 }
-
-onMounted(() => {
-  //
-})
 </script>

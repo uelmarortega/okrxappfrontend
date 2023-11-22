@@ -9,7 +9,7 @@
       </div>
       <div class="profile-setting-info">
         <h6 class="font-bold text-right capitalize text-gray-700">{{ auth.profile?.full_name }}</h6>
-        <p class="text-right text-sm font-bold">{{ auth.profile?.role }}</p>
+        <p class="text-right text-sm font-semibold text-gray-500">{{ auth.profile?.role }}</p>
       </div>
       <UserDropdown class="mx-3" />
     </div>

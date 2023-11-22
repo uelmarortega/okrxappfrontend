@@ -1,12 +1,12 @@
 <template>
-  <div>
-    <button
-      @click="submit(SessionStatus.Stopped)"
-      class="py-1 px-3 focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center text-white bg-danger"
-    >
-      <Fa class="mr-2" :icon="['fal', 'circle-stop']" />
-      Stop
-    </button>
+  <button @click="submit(SessionStatus.Stopped)"
+    v-if="!readonly"
+    class="py-1 px-3 focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center text-white bg-danger">
+    <Fa class="mr-2" :icon="['fal', 'circle-stop']" />
+    Stop
+  </button>
+  <div v-else class="rounded border border-warning px-2 bg-warning/10 text-warning font-semibold">
+    In Progress
   </div>
 </template>
 <script setup lang="ts">
@@ -20,7 +20,10 @@ const props = defineProps({
   session: {
     type: Object as PropType<Session>,
     required: true
-  }
+  },
+  readonly: {
+    type: Boolean
+  },
 })
 
 // state

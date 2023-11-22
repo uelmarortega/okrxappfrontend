@@ -16,7 +16,7 @@
 import { ref, computed } from 'vue'
 
 const props = defineProps(['modelValue', 'debounce', 'type', 'size', 'required'])
-const emits = defineEmits(['update:modelValue'])
+const emits = defineEmits(['update:modelValue','enter'])
 
 let debounceTimeout = null
 const input = ref(null)

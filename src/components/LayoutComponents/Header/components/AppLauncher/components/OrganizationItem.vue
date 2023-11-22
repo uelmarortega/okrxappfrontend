@@ -7,7 +7,7 @@
       width="42px"
       :src="organization.brand"
     />
-    <div class="font-medium">
+    <div class="flex-1 font-medium text-ellipsis whitespace-nowrap overflow-hidden text-left">
       {{ organization.name }}
     </div>
   </div>

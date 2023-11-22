@@ -4,7 +4,7 @@
       <slot name="header" />
     </thead>
     <tbody>
-      <tr v-for="row in items" :key="row[identifierField]" class="border-b">
+      <tr v-for="row in items" :key="row[identifierField]" class="border-b hover:bg-gray-100">
         <slot name="body" v-bind="row" />
       </tr>
     </tbody>

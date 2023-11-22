@@ -1,7 +1,7 @@
 <template>
   <div class="relative flex" @click="showOptionsClick">
     <div class="absolute left-[8px] pt-1" v-if="showAvatar">
-      <UserAvatar v-if="selectedItem" :size="32" :user="selectedItem" />
+      <UserAvatar v-if="selectedItem" :size="32" :user="selectedItem" class="w-[32px] h-[32px]"/>
       <Avatar v-else :value="AvatarUrl" />
     </div>
     <FormInput
@@ -42,7 +42,7 @@
           @click="selectItem(item)"
           v-if="hideEntry(item)"
         >
-          <UserAvatar v-if="item && showAvatar" :size="40" :user="item" />
+          <UserAvatar v-if="item && showAvatar" :size="40" :user="item" class="w-[40px] h-[40px]"/>
           <div class="flex-col pl-1">
             <div class="text-[14px]" v-for="text in displayText" :key="text">
               <span v-if="text !== 'position'">{{
@@ -124,7 +124,6 @@ const props = defineProps({
     required: true
   },
   initialValue: {
-    type: String,
     required: true
   },
   openOptions: {

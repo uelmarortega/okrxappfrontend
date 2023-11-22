@@ -19,6 +19,9 @@
           <V135Model :huddleUser="currentHuddleUser" :date="currentDate" />
         </div>
       </div>
+      <div v-else class="text-gray-500 p-3">
+        Only 1-3-5 Model is supported at the moment.
+      </div>
     </div>
   </div>
 </template>

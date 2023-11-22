@@ -43,9 +43,9 @@ const attributes = computed(() => {
       return [
         {
           highlight: {
-            start: { fillMode: 'outline' },
+            start: { fillMode: 'light' },
             base: { fillMode: 'light' },
-            end: { fillMode: 'outline' },
+            end: { fillMode: 'light' },
           },
           dates: { start: scheduleStore().startOfWeek, end: scheduleStore().endOfWeek },
         },
@@ -56,7 +56,11 @@ const attributes = computed(() => {
             end: { color: 'gray', fillMode: 'light' },
           },
           dates: { start: startOfWeek(timerStore().date), end: endOfWeek(timerStore().date) },
-        }
+        },
+        {
+          highlight: true,
+          dates: timerStore().date,
+        },
       ]
     case 'month':
       return [
