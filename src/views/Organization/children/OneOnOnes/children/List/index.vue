@@ -121,7 +121,6 @@ const query = ref({
   client_id: null,
   order_direction: 'ASC',
   eager_loads: [
-    'organization',
     'oneOnOneUsers',
     'oneOnOneUsers.user',
     'oneOnOneUsers.user.profile',
