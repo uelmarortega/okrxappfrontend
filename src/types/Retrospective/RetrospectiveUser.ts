@@ -1,3 +1,5 @@
+import type { User } from '../User/User'
+
 type RetrospectiveUser = {
   retrospective_user_id: number
   retrospective_id: number
@@ -10,6 +12,8 @@ type RetrospectiveUser = {
 
   created_at: string
   updated_at: string
+
+  user: User
 }
 
 export type { RetrospectiveUser }

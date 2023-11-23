@@ -83,6 +83,8 @@ const props = defineProps({
   }
 })
 
+const emit = defineEmits(['dayClick'])
+
 const date = computed({
   get() {
     let dateValue = props.field.split('.').reduce((o, i) => o[i], props.form)
@@ -94,6 +96,8 @@ const date = computed({
     let modelValue = getModelValue()
 
     modelValue.value = vformat(value, 'yyyy-MM-dd')
+
+    emit('dayClick', vformat(value, 'yyyy-MM-dd'))
 
     isOpen.value = false
     if (props.form.errors.has(props.field)) {
