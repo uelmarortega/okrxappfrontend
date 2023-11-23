@@ -640,14 +640,6 @@ export default <RouteRecordRaw[]>[
                       )
                   },
                   {
-                    path: 'compensation_and_benefits',
-                    name: 'member.employment.compensation_and_benefits',
-                    component: () =>
-                      import(
-                        '@/views/Organization/children/TeamMembers/children/Detail/children/Employment/children/CompensationAndBenefits/index.vue'
-                      )
-                  },
-                  {
                     path: 'requirements',
                     name: 'member.employment.requirements',
                     component: () =>

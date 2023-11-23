@@ -10,7 +10,7 @@
               <img
                 :id="1"
                 class="rounded-full border mr-2"
-                :src="`/images/love_languages/${form.primary}.svg`"
+                :src="`/src/assets/images/love_languages/${form.primary}.svg`"
                 v-tippy="'Primary'"
               />
             </div>
@@ -19,7 +19,7 @@
               <img
                 :id="2"
                 class="rounded-full border"
-                :src="`/images/love_languages/${form.secondary}.svg`"
+                :src="`/src/assets/images/love_languages/${form.secondary}.svg`"
                 v-tippy="'Secondary'"
               />
             </div>
