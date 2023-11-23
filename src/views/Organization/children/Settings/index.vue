@@ -47,6 +47,7 @@ import BreadCrumb from '@/components/atomic-design/atoms/BreadCrumb.vue'
 
 const menus = [
   { route: 'settings.general', label: 'General' },
+  { route: 'settings.roles', label: 'Roles and Permissions' },
   { route: 'settings.macro_instructions', label: 'Macro Instructions' },
   { route: 'settings.reels', label: 'Video Reels' },
 ]

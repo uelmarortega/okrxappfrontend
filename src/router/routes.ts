@@ -835,6 +835,13 @@ export default <RouteRecordRaw[]>[
             component: () =>
               import('@/views/Organization/children/Settings/children/Reels/index.vue')
           },
+          {
+            path: 'roles',
+            name: 'settings.roles',
+            meta: { label: 'Roles and Permissions' },
+            component: () =>
+              import('@/views/Organization/children/Settings/children/Roles/index.vue')
+          },
         ]
       },
 

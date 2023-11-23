@@ -1,7 +1,12 @@
 <template>
-  <div>
+  <div v-if="isLoaded"
+    v-permission:win_win_report="{ id: route.params.win_win_report_id, and: 'WIN:WIN Reports.update-own', or: 'WIN:WIN Reports.update-all' }"
+    possiblyRenderUnableToAccessPage>
     <Update :menus="menuItems" :module-name="moduleName" :module-list="moduleList" :form="form" :title="title"
       @submit="handleSubmit" @delete="handleDelete" />
+  </div>
+  <div class="absolute-center" v-else>
+    <LoadingIndicator />
   </div>
 </template>
 
@@ -9,6 +14,7 @@
 // common components
 import Update from '@/components/atomic-design/molecules/Update/index.vue'
 import { start_time, end_time } from '@/composables/utils/useDefaultScheduleTime'
+import LoadingIndicator from '@/components/atomic-design/molecules/LoadingIndicator.vue'
 
 // npm dependencies
 import { onMounted, ref } from 'vue'
@@ -75,6 +81,8 @@ const moduleName = ref('WIN:WIN Agreement')
 const moduleList = ref('win_win_reports.list')
 const title = ref('Win:Win Report')
 
+// state
+const isLoaded = ref(false)
 const form: any = ref(
   new Form({
     status: 'on-schedule',
@@ -141,6 +149,7 @@ const form: any = ref(
 
 //function
 function fetchWinWin() {
+  isLoaded.value = false
   winWinReportStore()
     .find(route.params.win_win_report_id.toString(), {
       eager_loads: [
@@ -156,6 +165,7 @@ function fetchWinWin() {
       ]
     })
     .then((win_win_report: any) => {
+      isLoaded.value = true
       form.value.update({
         name: win_win_report.name,
         role: win_win_report.role,

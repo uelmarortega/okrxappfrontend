@@ -33,7 +33,7 @@ export default function usePermission() {
         // check if user has permission
         let has_permission = false
         authStore().roles.find((role: any) => {
-          if (role.permissions.includes(permission)) {
+          if (role.permissions.find((i: any) => i.name == permission)) {
             has_permission = true
             return true
           }
