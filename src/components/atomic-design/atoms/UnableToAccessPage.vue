@@ -1,7 +1,7 @@
 <template>
   <div class="absolute-center text-3xl">
     <div class="text-center mb-3 text-warning">
-      <Fa :icon="['fal', 'triangle-exclamation']" class="text-[100px]" />
+      <FontAwesomeIcon :icon="['fal', 'triangle-exclamation']" class="text-[100px]" />
     </div>
     <div class="text-center">
       Page Not Found
@@ -11,3 +11,6 @@
     </div>
   </div>
 </template>
+<script setup lang="ts">
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
+</script>

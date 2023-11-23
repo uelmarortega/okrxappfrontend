@@ -30,5 +30,6 @@ export default function useReportOut() {
   return {
     checkIfAuthCanStartSession,
     checkIfAuthCanView,
+    getAuthReportOutReporter,
   }
 }

@@ -67,7 +67,7 @@
             <ClientName :huddle="row" />
           </td>
           <td class="border-r border-b text-base py-2 px-4">
-            <MemberListView :members="row.huddle_users" :moduleType="'huddle'" />
+            <Members :huddle="row" />
           </td>
           <td class="border-r border-b text-base py-2 px-4 text-center">
             <DaysInput :value="getFrequencyDays(row)" readOnly />
@@ -103,7 +103,6 @@ import { huddleStore } from '@/stores/huddle/huddle'
 // common components
 import TimeSchedule from '@/components/atomic-design/atoms/TimeSchedule.vue'
 import Table from '@/components/atomic-design/molecules/Table.vue'
-import MemberListView from '@/components/atomic-design/molecules/MemberListView/index.vue'
 
 // relative components
 import ClientName from './components/ClientName.vue'
@@ -111,6 +110,7 @@ import DaysInput from './components/DaysInput/index.vue'
 import Filters from './components/Filters/index.vue'
 import Action from './components/Action.vue'
 import Attendance from './components/Attendance.vue'
+import Members from './components/Members/index.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -123,9 +123,7 @@ const query = ref({
   department_id: null,
   order_direction: 'ASC',
   eager_loads: [
-    'huddleUsers',
-    'huddleUsers.user',
-    'huddleUsers.user.profile',
+    'limitedHuddleUsers.user.profile',
     'department',
     'schedule',
     'huddleClient',
@@ -135,6 +133,7 @@ const query = ref({
     'authHuddleUser',
   ],
   eager_load_counts: [
+    'huddleUsers',
     'presentAttendances',
     'absentAttendances',
     'vacationLeaveAttendances',

@@ -41,6 +41,7 @@ export default function useHuddle() {
   return {
     checkIfAuthCanStartSession,
     checkIfAuthCanEditHuddle,
-    checkIfAuthCanView
+    checkIfAuthCanView,
+    getAuthHuddleUser
   }
 }

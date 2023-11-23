@@ -138,7 +138,9 @@ const fetch = async (page = 1) => {
 }
 
 function scrollTop() {
-  table.value.$el.closest('.ps').scrollTop = 0
+  if (table.value.$el.closest('.ps')) {
+    table.value.$el.closest('.ps').scrollTop = 0
+  }
 }
 
 onMounted(() => {

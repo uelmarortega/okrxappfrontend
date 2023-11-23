@@ -215,7 +215,6 @@ function goToPage(page) {
   if (page !== '...' && page !== currentPage.value) {
     currentPage.value = page
     emit('update:modelValue', page)
-    console.log(page)
   }
 }
 

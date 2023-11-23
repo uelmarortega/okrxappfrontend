@@ -15,9 +15,16 @@ export default function useWinWinReport() {
     win_win_report.user_id === authStore().user_id ||
     usePermission().hasPermission('WIN:WIN Reports.view-all')
   }
+  function checkIfAuthIsParticipantOf(win_win_report_id: number) {
+    const win_win_report = winWinReportStore().entries.find(i => i.win_win_report_id === win_win_report_id)
+    return win_win_report?.facilitator_id === authStore().user_id || 
+    win_win_report?.created_by === authStore().user_id || 
+    win_win_report?.user_id === authStore().user_id
+  }
 
   return {
     checkIfAuthCanStartSession,
-    checkIfAuthCanView
+    checkIfAuthCanView,
+    checkIfAuthIsParticipantOf
   }
 }

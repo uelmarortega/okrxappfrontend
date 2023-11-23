@@ -169,6 +169,7 @@ import {
   faUsers as faUsersSolid,
   faThumbsUp as faThumbsUpSolid,
   faQuestionCircle as faQuestionCircleSolid,
+  faUserPlus as faUserPlusSolid,
 } from '@fortawesome/pro-solid-svg-icons'
 
 import {
@@ -352,6 +353,7 @@ library.add(
   faUserSlash,
   faSignInAlt,
   faUsers,
+  faUserPlusSolid,
 )
 
 export default {
