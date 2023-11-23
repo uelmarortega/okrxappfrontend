@@ -30,6 +30,7 @@ export default function useModule() {
           params: { report_out_id: id }
         }
     }
+    return {}
   }
 
   return {

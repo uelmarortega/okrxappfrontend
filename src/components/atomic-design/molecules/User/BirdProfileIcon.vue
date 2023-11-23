@@ -1,5 +1,5 @@
 <template>
-  <div v-if="birdProfile">
+  <div v-if="birdProfile?.primary_bird && birdProfile?.secondary_bird" v-tippy="{ content: tooltipContent, placement: 'top' }">
     <img
       :id="`${user.user_id}-bird`"
       class="rounded-full mr-2"
@@ -7,7 +7,6 @@
       :src="birdProfileImage"
       @mouseenter="mouseHover = true"
       @mouseleave="mouseHover = false"
-      v-tippy="{ content: tooltipContent, placement: 'top' }"
     />
   </div>
 </template>
@@ -39,8 +38,8 @@ const birdProfile = computed(() => {
 const birdProfileImage = computed(() => {
   if (birdProfile.value) {
     return mouseHover.value
-      ? `images/bird_profile_combo/active/${birdProfile.value.primary_bird}-${birdProfile.value.secondary_bird}-active.svg`
-      : `images/bird_profile_combo/default/${birdProfile.value.primary_bird}-${birdProfile.value.secondary_bird}.svg`
+      ? `/images/bird_profile_combo/active/${birdProfile.value.primary_bird.toLowerCase()}-${birdProfile.value.secondary_bird.toLowerCase()}-active.svg`
+      : `/images/bird_profile_combo/default/${birdProfile.value.primary_bird.toLowerCase()}-${birdProfile.value.secondary_bird.toLowerCase()}.svg`
   } else {
     return ''
   }

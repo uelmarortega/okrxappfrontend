@@ -23,7 +23,7 @@
     >
       <slot name="body" v-bind="{ item, index }" />
       <div
-        v-if="!hideHandle"
+        v-if="!hideHandle && sort"
         :class="handleButtonTop ? '' : 'translate-y-[-50%] top-[50%]'"
         :style="{ top: handleButtonTop }"
         class="active:cursor-grabbing cursor-grab hidden handle default-handle absolute bg-white rounded border translate-x-[-50%] p-[2px]"

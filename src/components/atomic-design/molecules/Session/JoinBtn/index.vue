@@ -1,7 +1,7 @@
 <template>
   <div v-if="!isLoading">
     <div v-if="isDateToday">
-      <StartBtn v-if="status === 'pending'" :sessionableId="sessionableId" :sessionableType="sessionableType" />
+      <StartBtn :readonly="!isAbleToStartSession" v-if="status === 'pending'" :sessionableId="sessionableId" :sessionableType="sessionableType" />
       <div v-else-if="currentSession">
         <InProgressBtn v-if="status === 'in-progress'" :session="currentSession" />
         <StoppedBtn v-if="status === 'stopped'" :session="currentSession" />
@@ -29,17 +29,27 @@
 import { computed, onMounted, ref, type PropType } from 'vue'
 import { Spinner } from 'flowbite-vue'
 import { format, isBefore, isToday } from 'date-fns'
+import { startOfDay } from 'date-fns'
+
+// composables
+import useHuddle from '@/composables/utils/Huddle/useHuddle'
 
 // stores
 import { sessionStore } from '@/stores/session/session'
+import { timerStore } from '@/stores/timer'
+
+// enums
+import Model from '@/enum/modules/Model'
+import SessionStatus from '@/enum/modules/session/SessionStatus'
 
 // relative components
 import StartBtn from './components/StartBtn.vue'
 import InProgressBtn from './components/InProgressBtn.vue'
 import StoppedBtn from './components/StoppedBtn.vue'
 import CompletedBtn from './components/CompletedBtn.vue'
-import SessionStatus from '@/enum/modules/session/SessionStatus'
-import { startOfDay } from 'date-fns'
+import useOneOnOne from '@/composables/utils/OneOnOne/useOneOnOne'
+import useWinWinReport from '@/composables/utils/WinWinReport/useWinWinReport'
+import useRetrospective from '@/composables/utils/Retrospective/useRetrospective'
 
 const props = defineProps({
   sessionableId: {
@@ -47,7 +57,7 @@ const props = defineProps({
     required: true
   },
   sessionableType: {
-    type: String,
+    type: String as PropType<Model>,
     required: true
   },
   isNotRecurring: {
@@ -59,7 +69,7 @@ const props = defineProps({
   },
   date: {
     type: Date,
-    default: () => new Date()
+    default: () => timerStore().date
   },
   isSessionNotLoaded: {
     type: Boolean
@@ -80,12 +90,32 @@ const status = computed(() => {
     return SessionStatus.Pending
   }
 })
-const currentSession = computed(() => sessionStore().entries.filter((session) =>
-  session.session_date === format(props.date, 'yyyy-MM-dd')
-  && session.sessionable_id === props.sessionableId
-  && session.sessionable_type === props.sessionableType)
+const currentSession = computed(() => sessionStore().entries.filter((session) => {
+  let match = session.sessionable_id === props.sessionableId
+  && session.sessionable_type === props.sessionableType
+
+  if (!props.isNotRecurring) {
+    match = match && session.session_date === format(props.date, 'yyyy-MM-dd')
+  }
+  
+  return match
+})
   .sort((a, b) => b.session_id - a.session_id)[0] || null
 )
+const isAbleToStartSession = computed(() => {
+  switch(props.sessionableType) {
+    case Model.Huddle:
+      return useHuddle().checkIfAuthCanStartSession(props.sessionableId)
+    case Model.OneOnOne:
+      return useOneOnOne().checkIfAuthCanStartSession(props.sessionableId)
+    case Model.WinWinReport:
+      return useWinWinReport().checkIfAuthCanStartSession(props.sessionableId)
+    case Model.Retrospective:
+      return useRetrospective().checkIfAuthCanStartSession(props.sessionableId)
+      // add for each module
+  }
+  return true
+})
 
 // methods
 function fetch() {
@@ -103,7 +133,6 @@ function fetch() {
 }
 
 onMounted(() => {
-  sessionStore().setSessionable(props.sessionableId, props.sessionableType, props.isNotRecurring)
   sessionStore().listen(props.sessionableId, props.sessionableType)
   if (props.isSessionNotLoaded) {
     fetch()

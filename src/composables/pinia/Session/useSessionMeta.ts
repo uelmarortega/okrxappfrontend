@@ -47,7 +47,9 @@ export default function useSession(crud: any, session: Ref<Session | null>) {
       }
     }
   }
-
+  function reset() {
+    localMeta.value = null
+  }
   watch(
     () => session.value?.status,
     () => {
@@ -61,6 +63,7 @@ export default function useSession(crud: any, session: Ref<Session | null>) {
   return {
     localMeta,
     meta,
-    setMeta
+    setMeta,
+    reset
   }
 }

@@ -15,17 +15,13 @@
           <div class="p-3">
             <OrganizationItem :organization="currentOrganization" :user="authStore().user" />
           </div>
-          <div class="border-t">
+          <PerfectScrollbar class="border-t max-h-[400px]">
             <div v-if="otherOrganizations.length > 0 && authStore().user">
               <div class="font-medium px-3 pt-3">Switch To</div>
-              <button
-                @click="
-                  selectOrganization({ user_id: authStore().user?.user_id || 0 }, organization)
-                "
-                class="block w-full hover:bg-gray-100 px-3 py-2"
-                v-for="organization in otherOrganizations"
-                :key="organization.organization_id"
-              >
+              <button @click="
+                selectOrganization({ user_id: authStore().user?.user_id || 0 }, organization)
+                " class="block w-full hover:bg-gray-100 px-3 py-2" v-for="organization in otherOrganizations"
+                :key="organization.organization_id">
                 <OrganizationItem :organization="organization" :user="authStore().user" />
               </button>
             </div>
@@ -33,23 +29,16 @@
               <div class="font-medium px-3 pt-3">
                 Access <span class="text-primary">{{ account.email }}</span>
               </div>
-              <button
-                @click="selectOrganization(account, organization)"
-                class="block w-full hover:bg-gray-100 px-3 py-2"
-                v-for="organization in account.organizations"
-                :key="organization.organization_id"
-              >
+              <button @click="selectOrganization(account, organization)" class="block w-full hover:bg-gray-100 px-3 py-2"
+                v-for="organization in account.organizations" :key="organization.organization_id">
                 <OrganizationItem :organization="organization" :user="account" />
               </button>
             </div>
-          </div>
+          </PerfectScrollbar>
           <div class="border-t">
             <!-- @vue-ignore -->
-            <RouterLink
-              :to="{ name: 'login', query: { force: true } }"
-              target="_blank"
-              class="block w-full hover:bg-gray-100 px-3 py-2"
-            >
+            <RouterLink :to="{ name: 'login', query: { force: true } }" target="_blank"
+              class="block w-full hover:bg-gray-100 px-3 py-2">
               Sign in another account
             </RouterLink>
           </div>

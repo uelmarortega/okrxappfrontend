@@ -1,7 +1,7 @@
 <template>
   <div class="border-r page-links" :class="{ 'expanded': isMinimized }">
     <div class="organization-brand flex items-center p-2 border-b">
-      <div class="mr-2">
+      <div class="mr-2 ml-1">
         <org-thumbnail opacity :imgSrc="currentOrganization.brand" />
       </div>
       <div class="font-medium mb-0 text-black truncate organization-name">

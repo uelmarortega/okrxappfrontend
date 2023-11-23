@@ -118,7 +118,7 @@ const router = useRouter()
 const noData = ref(false)
 const query = ref({
   search: null,
-  role: null,
+  auth_role: null,
   order_by: null,
   client_id: null,
   order_direction: 'ASC',
