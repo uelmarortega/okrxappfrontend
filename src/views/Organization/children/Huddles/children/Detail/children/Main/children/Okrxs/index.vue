@@ -25,8 +25,8 @@
     </div>
     <div class="grow relative px-3">
       <CustomScrollbar autoBorderTop v-show="view == 'active'" class="!absolute w-full h-full pb-[500px] px-2 border-gray-300">
-        <Brainstorm v-show="filter.okrxable_type === 'huddle'" ref="brainstorm" :okrxable-id="huddle.huddle_id" okrxable-type="huddle" />
-        <Brainstorm v-show="filter.okrxable_type === 'user'" ref="brainstorm" :okrxable-id="sessionStore().meta?.current_user_id" okrxable-type="user" />
+        <Brainstorm v-show="filter.okrxable_type === 'huddle'" ref="huddleBrainstorm" :okrxable-id="huddle.huddle_id" okrxable-type="huddle" />
+        <Brainstorm v-show="filter.okrxable_type === 'user'" ref="userBrainstorm" :okrxable-id="sessionStore().meta?.current_user_id" okrxable-type="user" />
       </CustomScrollbar>
       <RetiredOkrxs v-if="view == 'retired'" />
     </div>
@@ -59,7 +59,8 @@ defineProps({
 })
 
 // state
-const brainstorm = ref<typeof Brainstorm>()
+const huddleBrainstorm = ref<InstanceType <typeof Brainstorm>>()
+const userBrainstorm = ref<InstanceType <typeof Brainstorm>>()
 const filter = ref({
   okrxable_type: 'huddle'
 })
@@ -67,6 +68,10 @@ const view = ref<'active' | 'retired'>('active')
 
 // function
 function create() {
-  brainstorm.value?.focusCreate()
+  if (filter.value.okrxable_type === 'huddle') {
+    huddleBrainstorm.value?.focusCreate()
+  } else {
+    userBrainstorm.value?.focusCreate()
+  }
 }
 </script>

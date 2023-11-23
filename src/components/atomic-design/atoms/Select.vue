@@ -47,7 +47,7 @@ const props = defineProps({
   disabled: Boolean
 })
 
-const emits = defineEmits(['update:modelValue'])
+const emits = defineEmits(['update:modelValue', 'change'])
 
 const padding = computed(() => {
   if (props.size === 'sm') {
@@ -69,6 +69,7 @@ const rounded = computed(() => {
 })
 
 function handleUpdate(event) {
+  emits('change')
   emits('update:modelValue', event.target.value)
 }
 </script>

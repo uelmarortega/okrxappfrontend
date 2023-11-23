@@ -1,12 +1,12 @@
 <template>
-  <Popper ref="popper" @hide="handleHide" @show="isTeleportDisabled = false" :popper-props="{ class: 'bg-white shadow-lg rounded z-20' }" :trigger="trigger"
+  <Popper ref="popper" @hide="handleHide" @show="isTeleportDisabled = false" :popper-props="{ class: 'bg-white shadow-lg rounded z-20 border' }" :trigger="trigger"
     :placement="placement"
     :teleport-props="{ to: 'body', disabled: isTeleportDisabled }" :transition-props="{ name: 'fade' }" :referenceProps="referenceProps">
     <template #reference>
       <slot name="trigger" />
     </template>
-    <div @click="update">
-      <slot v-if="!isTeleportDisabled" v-bind="{ close }" />
+    <div @click="update" v-if="!isTeleportDisabled">
+      <slot v-bind="{ close }" />
     </div>
     <div id="arrow" data-popper-arrow></div>
   </Popper>
@@ -50,7 +50,6 @@ function handleHide() {
   }, 500)
 }
 function update() {
-  console.log(popper.value)
   popper.value?.instance?.update()
 }
 

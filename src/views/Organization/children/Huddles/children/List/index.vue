@@ -17,7 +17,7 @@
     </div>
 
     <div class="p-3 pt-0">
-      <Table v-if="!noData" ref="jobPostTable" :query="query" :ajaxUrl="'huddles'" identifierField="huddle_id"
+      <Table v-if="!noData" ref="table" :query="query" :ajaxUrl="'huddles'" identifierField="huddle_id"
         @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded">
         <template v-slot:header>
           <tr class="bg-gray-50 text-center th:border-r">
@@ -80,8 +80,8 @@
           <td class="border-r border-b text-base py-2 px-4 text-center">
             <Attendance :huddle="row" />
           </td>
-          <td class="border-r border-b text-base py-2 px-4 text-center">
-            <Action :huddle="row" />
+          <td class="border-r border-b text-base py-2 px-4">
+            <Action :huddle="row" @removed="reload" />
           </td>
         </template>
       </Table>
@@ -112,6 +112,8 @@ import Action from './components/Action.vue'
 import Attendance from './components/Attendance.vue'
 import Members from './components/Members/index.vue'
 
+// state
+const table = ref<InstanceType<typeof Table>>()
 const route = useRoute()
 const router = useRouter()
 const noData = ref(false)
@@ -159,6 +161,9 @@ function getFrequencyDays(huddle: any) {
   var schedule = huddle.schedule
 
   return schedule?.frequency_days
+}
+function reload() {
+  table.value?.fetch()
 }
 
 watch(

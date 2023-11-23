@@ -23,6 +23,7 @@ type Huddle = {
 
   scoreboards_display: string
 
+  limited_huddle_users?: HuddleUser[]
   huddle_users: HuddleUser[]
   video_room: VideoRoom
   todays_session: Session

@@ -20,28 +20,47 @@ export default function useHuddle() {
     )
   }
 
-  function checkIfAuthCanEditHuddle(huddle: Huddle) {
-    const auth_huddle_user = getAuthHuddleUser(huddle.huddle_id)
-
-    return (
-      auth_huddle_user?.role === HuddleUserRole.Leader ||
-      auth_huddle_user?.role === HuddleUserRole.SecondaryLeader ||
-      usePermission().hasPermission('Huddles.update-all') ||
-      (huddle.created_by == authStore().user?.user_id &&
-        usePermission().hasPermission('Huddles.update-own'))
-    )
-  }
-
   function checkIfAuthCanView(huddle: Huddle) {
     const auth_huddle_user = getAuthHuddleUser(huddle.huddle_id)
 
-    return auth_huddle_user || usePermission().hasPermission('Huddles.view-all') || huddle.created_by === authStore().user?.user_id
+    return (
+      auth_huddle_user ||
+      usePermission().hasPermission('Huddles.view-all') ||
+      huddle.created_by === authStore().user?.user_id
+    )
+  }
+
+  function checkIfAuthCanEdit(huddle: Huddle) {
+    const auth_huddle_user = getAuthHuddleUser(huddle.huddle_id)
+
+    return (
+      ((auth_huddle_user?.role === HuddleUserRole.Leader ||
+        auth_huddle_user?.role === HuddleUserRole.SecondaryLeader ||
+        huddle.created_by == authStore().user?.user_id) &&
+        usePermission().hasPermission('Huddles.update-own')) ||
+      usePermission().hasPermission('Huddles.update-all')
+    )
+  }
+
+  function checkIfAuthCanDelete(huddle: Huddle) {
+    const auth_huddle_user = getAuthHuddleUser(huddle.huddle_id)
+
+    return (
+      ((auth_huddle_user?.role === HuddleUserRole.Leader ||
+        auth_huddle_user?.role === HuddleUserRole.SecondaryLeader ||
+        huddle.created_by == authStore().user?.user_id) &&
+        usePermission().hasPermission('Huddles.delete-own')) ||
+      usePermission().hasPermission('Huddles.delete-all')
+    )
   }
 
   return {
     checkIfAuthCanStartSession,
-    checkIfAuthCanEditHuddle,
+    getAuthHuddleUser,
+
+    // crud permission check
     checkIfAuthCanView,
-    getAuthHuddleUser
+    checkIfAuthCanEdit,
+    checkIfAuthCanDelete,
   }
 }

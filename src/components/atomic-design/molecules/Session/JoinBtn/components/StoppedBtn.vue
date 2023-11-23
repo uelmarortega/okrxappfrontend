@@ -1,5 +1,5 @@
 <template>
-  <div class="text-danger">
+  <div class="text-danger py-1 px-3 border rounded">
     Stopped
   </div>
 </template>
