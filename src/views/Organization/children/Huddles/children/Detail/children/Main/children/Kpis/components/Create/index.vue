@@ -59,6 +59,9 @@
             <div v-if="!form.start_date || !form.end_date" class="text-gray-600 p-3 text-center bg-light rounded">
               Waypoints need a start date and an end date.
             </div>
+            <div v-else>
+              <WaypointsTable v-if="currentView == 'table'" :form="form" />
+            </div>
 
           </div>
 
@@ -67,16 +70,13 @@
       </form>
 
       <div class="flex items-center justify-between pb-3 px-4">
-        <pre>{{ huddleUsers }} </pre>
         <!-- <UserMiniView :user="huddleUsers" /> -->
 
 
-
-        <!-- 
         <button :disabled="form.busy" class="text-white bg-primary px-3 py-1.5 text-base rounded">
           <Spinner v-if="form.busy" class="inline-block mr-1" />
           Save
-        </button> -->
+        </button>
       </div>
 
     </div>
@@ -100,6 +100,9 @@ import Select from '@/components/atomic-design/atoms/Select.vue'
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import Modal from '@/components/atomic-design/molecules/Modal.vue'
 import UserMiniView from '@/components/atomic-design/molecules/User/MiniView.vue'
+
+// relative components
+import WaypointsTable from './components/WaypointsTable/index.vue'
 
 const route = useRoute()
 const modal: any = ref(null)
