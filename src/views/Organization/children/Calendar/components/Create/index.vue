@@ -9,8 +9,6 @@
       <form class="mb-3 min-h-[500px] px-4" @keydown="form.onKeydown($event)" @submit.prevent="submit">
         <Activity class="my-4" :form="form" :participants="participants" />
 
-        <pre>test: {{ dynamicData }}</pre>
-
       </form>
       <div class="flex items-center justify-between pb-3 px-4">
         <button type="button" @click="hide" :disabled="form.busy"
