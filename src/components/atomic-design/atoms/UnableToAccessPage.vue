@@ -1,5 +1,5 @@
 <template>
-  <div class="absolute-center text-3xl">
+  <div class="absolute-center text-3xl" id="unable-to-access-page">
     <div class="text-center mb-3 text-warning">
       <FontAwesomeIcon :icon="['fal', 'triangle-exclamation']" class="text-[100px]" />
     </div>

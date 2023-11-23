@@ -1,5 +1,5 @@
 <template>
-  <div class="flex h-full">
+  <div class="flex h-full" v-admin possiblyRenderUnableToAccessPage>
     <div class="p-4 h-full flex-grow flex flex-col">
       <div class="mb-4">
         <BreadCrumb />

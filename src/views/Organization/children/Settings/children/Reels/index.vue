@@ -14,7 +14,7 @@
     </div>
 
     <Table @loaded="handleLoaded" ref="table" :query="query" :ajaxUrl="'reels'" identifierField="reel_id"
-      tableClass="border-x-0">
+      class="border-x-0">
       <template v-slot:header>
         <tr class="bg-gray-50 th:border-r">
           <th class="px-4 py-2 text-gray-700 border-r font-bold text-base">Preview</th>

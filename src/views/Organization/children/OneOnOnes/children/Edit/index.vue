@@ -1,17 +1,18 @@
 <template>
-  <div v-if="isViewable" v-permission:test="'1:1 Meetings.update-own|1:1 Meetings.update-all'" possiblyRenderUnableToAccessPage>
+  <div v-if="isLoaded"
+    v-permission:one_on_one="{ id: route.params.one_on_one_id, and: '1:1 Meetings.update-own', or: '1:1 Meetings.update-all' }"
+    possiblyRenderUnableToAccessPage>
     <Update :menus="menuItems" :module-name="moduleName" :module-list="moduleList" :form="form" :title="title"
       @submit="handleSubmit" @delete="handleDelete" />
-  </div>
-  <UnableToAccessPage v-else-if="isLoaded" />
-  <div class="absolute-center" v-else>
-    <LoadingIndicator />
   </div>
 </template>
 
 <script setup lang="ts">
-// npm dependencies
-import { ref, onMounted, computed } from 'vue'
+// common components
+import Update from '@/components/atomic-design/molecules/Update/index.vue'
+
+// dependencies
+import { ref, onMounted } from 'vue'
 import Form from '@/lib/Form'
 import Swal from 'sweetalert2'
 
@@ -24,12 +25,6 @@ import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
 
 //enum
 import MacroName from '@/enum/modules/macro/MacroName'
-import useOneOnOne from '@/composables/utils/OneOnOne/useOneOnOne'
-
-// common components
-import Update from '@/components/atomic-design/molecules/Update/index.vue'
-import LoadingIndicator from '@/components/atomic-design/molecules/LoadingIndicator.vue'
-import UnableToAccessPage from '@/components/atomic-design/atoms/UnableToAccessPage.vue'
 
 //data
 const menuItems = ref<{ name: String; link: String; fields: Array<string> }[]>([])
@@ -59,14 +54,14 @@ menuItems.value = [
   }
 ]
 
-// state
-const isLoaded = ref(false)
 const route = useRoute()
 const router = useRouter()
 const moduleName = ref('OneOnOne')
 const title = ref('')
 const moduleList = ref('one_on_ones.list')
 
+// state
+const isLoaded = ref(false)
 const form: any = ref(
   new Form({
     description: null,
@@ -100,18 +95,6 @@ const form: any = ref(
     }
   })
 )
-
-// computed
-const oneOnOne = computed(() =>
-  oneOnOneStore().entries.find((i: any) => i.one_on_one_id == route.params.one_on_one_id)
-)
-const isViewable = computed(() => {
-  if (isLoaded.value && oneOnOne.value) {
-    return useOneOnOne().checkIfAuthCanView(oneOnOne.value)
-  }
-  return
-})
-
 
 //functions
 function fetchOneOnOne() {
