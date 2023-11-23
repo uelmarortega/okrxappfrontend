@@ -1,6 +1,6 @@
 <template>
-  <div v-if="isLoaded"
-    v-permission:one_on_one="{ id: route.params.one_on_one_id, and: '1:1 Meetings.update-own', or: '1:1 Meetings.update-all' }"
+  <div v-if="isLoaded && oneOnOne"
+    v-permission="useOneOnOne().checkIfAuthCanEdit(oneOnOne)"
     possiblyRenderUnableToAccessPage>
     <Update :menus="menuItems" :module-name="moduleName" :module-list="moduleList" :form="form" :title="title"
       @submit="handleSubmit" @delete="handleDelete" />
@@ -12,7 +12,7 @@
 import Update from '@/components/atomic-design/molecules/Update/index.vue'
 
 // dependencies
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, computed } from 'vue'
 import Form from '@/lib/Form'
 import Swal from 'sweetalert2'
 
@@ -25,6 +25,7 @@ import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
 
 //enum
 import MacroName from '@/enum/modules/macro/MacroName'
+import useOneOnOne from '@/composables/utils/OneOnOne/useOneOnOne'
 
 //data
 const menuItems = ref<{ name: String; link: String; fields: Array<string> }[]>([])
@@ -95,6 +96,9 @@ const form: any = ref(
     }
   })
 )
+
+// computed
+const oneOnOne = computed(() => oneOnOneStore().entries.find(i => i.one_on_one_id === Number(route.params.one_on_one_id)))
 
 //functions
 function fetchOneOnOne() {

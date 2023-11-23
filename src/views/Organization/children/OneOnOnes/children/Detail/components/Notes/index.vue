@@ -1,25 +1,17 @@
 <template>
   <div class="p-3">
     <div class="bg-yellow-50 min-h-[200px] h-full border rounded relative">
-      <div v-if="session" class="h-full">
-        <Note
-          :isVisible="privacy === NotePrivacy.Private"
-          v-show="privacy === NotePrivacy.Private"
-          :session="session"
-          :privacy="NotePrivacy.Private"
-        >
+      <div v-if="currentSession" class="h-full">
+        <Note :isVisible="privacy === NotePrivacy.Private" v-show="privacy === NotePrivacy.Private"
+          :session="currentSession" :privacy="NotePrivacy.Private">
           <template #appendToolbar>
-            <Select v-model="privacy" :options="privacyOptions" size="sm" />
+            <Select @change="handlePrivacyChange" v-model="privacy" :options="privacyOptions" size="sm" />
           </template>
         </Note>
-        <Note
-          :isVisible="privacy === NotePrivacy.Shared"
-          v-show="privacy === NotePrivacy.Shared"
-          :session="session"
-          :privacy="NotePrivacy.Shared"
-        >
+        <Note :isVisible="privacy === NotePrivacy.Shared" v-show="privacy === NotePrivacy.Shared"
+          :session="currentSession" :privacy="NotePrivacy.Shared">
           <template #appendToolbar>
-            <Select v-model="privacy" :options="privacyOptions" size="sm" />
+            <Select @change="handlePrivacyChange" v-model="privacy" :options="privacyOptions" size="sm" />
           </template>
         </Note>
       </div>
@@ -40,7 +32,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref, type PropType, watch } from 'vue'
+import { computed, ref, type PropType, watch, onMounted } from 'vue'
 
 // stores
 import { sessionStore } from '@/stores/session/session'
@@ -58,6 +50,9 @@ import Select from '@/components/atomic-design/atoms/Select.vue'
 // relative components
 import Note from './components/Note.vue'
 import { noteStore } from '@/stores/note/note'
+import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
+import { format } from 'date-fns'
+import Cookies from 'js-cookie'
 
 defineProps({
   oneOnOne: {
@@ -72,15 +67,30 @@ const privacyOptions = [
 ]
 
 // states
-const privacy = ref<NotePrivacy>(NotePrivacy.Private)
+const privacy = ref<NotePrivacy>(NotePrivacy.Shared)
 
 // computed
-const session = computed(() => sessionStore().currentSession)
+const currentSession = computed(() =>
+  sessionStore().entries.find(
+    (i) => i.session_date === format(oneOnOneStore().currentDate, 'yyyy-MM-dd')
+  )
+)
+
+// methods
+function handlePrivacyChange() {
+  setTimeout(() => {
+    Cookies.set('note_privacy', privacy.value)
+  }, 100);
+}
+
+onMounted(() => {
+  privacy.value = Cookies.get('note_privacy') as NotePrivacy || NotePrivacy.Shared
+})
 
 watch(
-  () => session.value,
+  () => currentSession.value,
   () => {
-    noteStore().listen(session.value?.session_id || 0, 'session')
+    noteStore().listen(currentSession.value?.session_id || 0, 'session')
   }
 )
 </script>

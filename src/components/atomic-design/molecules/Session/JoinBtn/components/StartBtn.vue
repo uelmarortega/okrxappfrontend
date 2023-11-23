@@ -1,13 +1,9 @@
 <template>
   <button v-if="!readonly" @click="submit"
-    class="py-1 px-2 text-md focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center text-white bg-success">
+    class="mr-2 whitespace-nowrap py-1 px-2 text-md focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center text-white bg-success">
     <Fa class="mr-2" :icon="['fal', 'circle-play']" />
     Start
   </button>
-  <router-link v-else :to="link" class="border px-3 py-2 rounded text-primary">
-    View
-    <Fa class="ml-2" :icon="['fal', 'arrow-right']" />
-  </router-link>
 </template>
 <script setup lang="ts">
 // npm dependencies

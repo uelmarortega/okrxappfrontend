@@ -2,7 +2,7 @@
   <div v-if="!isLoading">
     <div v-if="isDateToday">
       <StartBtn :readonly="!isAbleToStartSession" v-if="status === 'pending'" :sessionableId="sessionableId" :sessionableType="sessionableType" />
-      <div v-else-if="currentSession">
+      <div v-else-if="currentSession" class="mr-2">
         <InProgressBtn v-if="status === 'in-progress'" :session="currentSession" />
         <StoppedBtn v-if="status === 'stopped'" :session="currentSession" />
         <CompletedBtn v-else-if="status === 'completed'" :sessionableId="sessionableId"

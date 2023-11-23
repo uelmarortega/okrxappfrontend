@@ -38,43 +38,7 @@ export default function useModule() {
     return {}
   }
 
-  function checkModuleAccess({
-    module_type,
-    module_id,
-    and_permission,
-    or_permission
-  }: {
-    module_type: Model
-    module_id: number
-    and_permission?: string
-    or_permission?: string
-  }) {
-    if (or_permission && usePermission().hasPermission(or_permission)) {
-      return true
-    }
-
-
-    if (and_permission && !usePermission().hasPermission(and_permission)) {
-      return false
-    }
-
-    switch (module_type) {
-      case 'huddle':
-        return useHuddle().getAuthHuddleUser(module_id) != null
-      case 'one_on_one':
-        return useOneOnOne().getAuthOneOnOneUser(module_id) != null
-      case 'retrospective':
-        return useRetrospective().getAuthRetrospectiveUser(module_id) != null
-      case 'win_win_report':
-        return useWinWinReport().checkIfAuthIsParticipantOf(module_id)
-      case 'report_out':
-        return useReportOut().getAuthReportOutReporter(module_id) != null
-    }
-    return false
-  }
-
   return {
     getModuleLink,
-    checkModuleAccess
   }
 }

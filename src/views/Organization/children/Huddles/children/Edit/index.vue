@@ -1,6 +1,6 @@
 <template>
-  <div v-if="isLoaded"
-    v-permission:huddle="{ id: route.params.huddle_id, and: 'Huddles.update-own', or: 'Huddles.update-all' }"
+  <div v-if="isLoaded && huddle"
+    v-permission="useHuddle().checkIfAuthCanEdit(huddle)"
     possiblyRenderUnableToAccessPage>
     <Update :menus="menuItems" :module-name="moduleName" :module-list="moduleList" :title="title" :form="form"
       @submit="handleSubmit" @delete="handleDelete" />
@@ -12,7 +12,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { onBeforeMount, ref } from 'vue'
+import { computed, onBeforeMount, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import Swal from 'sweetalert2'
 
@@ -28,6 +28,7 @@ import LoadingIndicator from '@/components/atomic-design/molecules/LoadingIndica
 
 //types
 import type { HuddleUser } from '@/types/Huddle/HuddleUser'
+import useHuddle from '@/composables/utils/Huddle/useHuddle'
 
 const menuItems = ref<{ name: String; link: String; fields: Array<string> }[]>([
   {
@@ -132,6 +133,9 @@ const form: any = ref(
     ]
   })
 )
+
+// computed
+const huddle = computed(() => huddleStore().entries.find(i=> i.huddle_id === Number(route.params.huddle_id)))
 
 function fetchHuddle() {
   isLoaded.value = false
