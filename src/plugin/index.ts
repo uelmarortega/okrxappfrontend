@@ -6,6 +6,7 @@ import perfectScrollbar from './perfect-scrollbar'
 import broadcasting from './broadcasting'
 import tippy from './tippy'
 import vCalendar from 'v-calendar'
+import vToast from 'vue-toast-notification'
 
 export default {
   install: (app: any) => {
@@ -16,5 +17,6 @@ export default {
     app.use(broadcasting)
     app.use(tippy)
     app.use(vCalendar)
+    app.use(vToast)
   }
 }
