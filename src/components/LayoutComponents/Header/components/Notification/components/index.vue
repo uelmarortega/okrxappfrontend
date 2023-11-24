@@ -14,6 +14,7 @@
                 >
                     <div v-for="notification in notificationStore().entries" :key="notification.notification_id">
                         <HuddleNotification :notification="notification" v-if="isMatch('huddle', notification.type)" />
+                        <WinWinNotification :notification="notification" v-if="isMatch('win_win', notification.type)" />
                     </div>
               
                 </div>
@@ -36,6 +37,7 @@ import { notificationStore } from '@/stores/notification';
 import LoaderPlaceholder from '../components/LoaderPlaceHolder.vue';
 //related component
 import HuddleNotification from './Huddle/index.vue'
+import WinWinNotification from './WinWin/index.vue'
 
 const scrollbar = ref<HTMLElement | null>(null)
 const notificationPanel = ref(null)
@@ -47,7 +49,6 @@ function fetch(){
     notificationStore().fetch()?.then(() => {
         isLoaded.value = true
     })
-
 }
 
 useInfiniteScroll(scrollbar,
@@ -66,6 +67,7 @@ onClickOutside(notificationPanel, () => {
 function isMatch(component:string, type: any){
     var notification_types = {
         "huddle" : "App\\Notifications\\Huddle",
+        "win_win" : "App\\Notifications\\WinWin",
     }
     return type.includes(notification_types[component as keyof typeof notification_types])
 }
