@@ -45,7 +45,7 @@ export default function (app: any) {
               reverseButtons: true,
               confirmButtonText: 'ok'
             }).then(() => {
-              app.config.globalProperties.$router.push({ name: 'login' })
+              window.location.reload()
             })
           } else {
             window.location.reload()

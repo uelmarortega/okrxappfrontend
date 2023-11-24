@@ -1,22 +1,14 @@
 <template>
   <div class="px-3 overflow-y-hidden" v-if="loaded">
-    <BreadCrumb
-      v-permission="'Team Members.view-all|Team Members.view-own'"
+    <BreadCrumb v-permission="'Team Members.view-all|Team Members.view-own'"
       :breadCrumbs="getEmploymentTabState === 'employment' ? breadCrumbsList : filteredBreadCrumbs"
-      class="mt-2 p-3 capitalize"
-    />
+      class="mt-2 p-3 capitalize" />
     <!-- add admin and user permission here -->
-    <div
-      class="bg-white flex h-screen"
-      v-permission="'Team Members.view-all|Team Members.view-own'"
-    >
+    <div class="bg-white flex h-screen" v-permission="'Team Members.view-all|Team Members.view-own'">
       <div class="left-panel h-full w-[270px] left-0 top-0 border-r border-gray-200 p-3">
         <div class="user-summary text-center p-3 mb-4" v-if="user">
-          <UserAvatar
-            :user="user"
-            :size="90"
-            class="w-20 h-20 bg-gray-100 text-center border border-gray-300 rounded-full relative overflow-hidden mx-auto"
-          />
+          <UserAvatar :user="user" :size="90"
+            class="w-20 h-20 bg-gray-100 text-center border border-gray-300 rounded-full relative overflow-hidden mx-auto" />
 
           <h6 class="text-gray-900 capitalize mb-1 mt-2 font-medium" v-if="profile">
             {{ profile.full_name }}
@@ -26,36 +18,27 @@
           </label>
 
           <div class="status">
-            <a
-              class="active"
-              href="#"
-              v-if="currentOrganizationUser && currentOrganizationUser?.status == 'active'"
-              >Active</a
-            >
+            <a class="active" href="#"
+              v-if="currentOrganizationUser && currentOrganizationUser?.status == 'active'">Active</a>
             <a style="color: #ff4e66" class="deactivated" href="#" v-else>Deactivated</a>
           </div>
         </div>
 
         <h5 class="font-normal content-title pb-2">User Account</h5>
         <div class="flex flex-col">
-          <RouterLink
-            v-for="link in links"
-            :key="link.tab_name"
+          <RouterLink v-for="link in links" :key="link.tab_name"
             class="w-full py-3 px-2 text-gray-600 hover:bg-gray-50 hover:text-primary transition-all ease-in-out duration-200"
             :class="{
               'text-primary bg-gray-50 rounded-md p-2': getIsTabActive(link)
-            }"
-            :to="{ name: link.router_name }"
-          >
-            {{ link.tab_name }}</RouterLink
-          >
+            }" :to="{ name: link.router_name }">
+            {{ link.tab_name }}</RouterLink>
         </div>
       </div>
 
       <!-- add conditional load here - check from old hba for structure -->
-      <div class="main-content flex-grow-1 w-full pb-2">
+      <div class="main-content grow w-full pb-2">
         <div class="h-full relative flex w-full">
-          <div class="flex-grow-1 relative w-full">
+          <div class="grow relative w-full">
             <PerfectScrollbar class="absolute h-full w-full">
               <router-view :current_member="user" />
             </PerfectScrollbar>
@@ -133,10 +116,10 @@ const breadCrumbsList = computed(() => {
     getEmploymentTabState.value !== 'employment'
       ? [{ label: profile.value?.full_name }, { label: getActiveTab.value }]
       : [
-          { label: profile.value?.full_name },
-          { label: 'Employment' },
-          { label: getActiveTab.value }
-        ]
+        { label: profile.value?.full_name },
+        { label: 'Employment' },
+        { label: getActiveTab.value }
+      ]
   return _list
 })
 
@@ -157,7 +140,9 @@ const fetch = () => {
         'employmentProfile.client',
         'employmentOffboarding',
         'birdProfile',
-        'loveLanguage'
+        'loveLanguage',
+        'personalMissionStatement',
+        'userPersonalGoals'
       ]
     })
     .then(() => {
@@ -188,11 +173,9 @@ onMounted(async () => {
   .status {
     .active {
       color: #34d188;
-      background: linear-gradient(
-        90deg,
-        rgba(52, 209, 136, 0.15) 100%,
-        rgba(52, 209, 136, 0.15) 100%
-      );
+      background: linear-gradient(90deg,
+          rgba(52, 209, 136, 0.15) 100%,
+          rgba(52, 209, 136, 0.15) 100%);
       padding: 2px 15px;
       border: 1px solid #34d188;
       font-size: 11px;
@@ -202,11 +185,9 @@ onMounted(async () => {
 
     .deactivated {
       color: #ff4e66;
-      background: linear-gradient(
-        90deg,
-        rgba(255, 78, 102, 0.15) 100%,
-        rgba(255, 78, 102, 0.15) 100%
-      );
+      background: linear-gradient(90deg,
+          rgba(255, 78, 102, 0.15) 100%,
+          rgba(255, 78, 102, 0.15) 100%);
       padding: 2px 15px;
       border: 1px solid #ff4e66;
       font-size: 11px;

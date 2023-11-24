@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div v-permission="'Huddles.create'" possiblyRenderUnableToAccessPage>
     <Create
       :menus="menuItems"
       :module-name="moduleName"
@@ -88,7 +88,7 @@ const form: any = ref(
     client_id: null,
     client_data_sharing: 'only-client-facing-team-member',
     task_priority_format: '1-3-5-model',
-    default_duration_per_member: 2,
+    default_report_minutes_per_member: 2,
     rotation_enabled: false,
     rotation_type: 'loop',
     rotation_frequency: 'adhoc',
@@ -108,7 +108,7 @@ const form: any = ref(
 
     //notifications
     enable_reminder: true,
-    remind_minutes: 15,
+    reminder_minutes: 15,
     allow_notes: false,
     start_automatically: false,
     notify_users: true,

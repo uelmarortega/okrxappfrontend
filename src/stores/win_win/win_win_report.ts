@@ -27,6 +27,9 @@ export const winWinReportStore = defineStore('win_win_report', () => {
       if (win_win_report.latest_session) {
         sessionStore().insert(win_win_report.latest_session)
       }
+      if (win_win_report.date_session) {
+        sessionStore().insert(win_win_report.date_session)
+      }
       if (win_win_report.video_room) {
         videoRoomStore().insert(win_win_report.video_room)
       }

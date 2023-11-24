@@ -1,0 +1,92 @@
+<template>
+  <Popper ref="popper" trigger="click-to-open">
+    <template #trigger>
+      <button class="px-2 hover:text-gray-900 text-gray-600">
+        <Fa :icon="['fas', 'ellipsis-v']" />
+      </button>
+    </template>
+
+    <div class="w-[250px] border rounded py-2">
+      <list-group-item @click="changeRole(HuddleUserRole.Leader)" v-if="huddleUser.role === HuddleUserRole.Member">
+        <template #prefix>
+          <Fa :icon="['fal', 'flag']" class="text-success"></Fa>
+        </template>
+        Make Leader
+      </list-group-item>
+      <list-group-item @click="changeRole(HuddleUserRole.SecondaryLeader)" v-if="huddleUser.role === HuddleUserRole.Member">
+        <template #prefix>
+          <Fa :icon="['fal', 'flag']"></Fa>
+        </template>
+        Make Secondary Leader
+      </list-group-item>
+      <list-group-item @click="changeRole(HuddleUserRole.Member)" v-if="huddleUser.role !== HuddleUserRole.Member">
+        <template #prefix>
+          <Fa :icon="['fal', 'user-slash']"></Fa>
+        </template>
+        Remove Leader Role
+      </list-group-item>
+      <list-group-item @click="remove" class="!text-danger">
+        <template #prefix>
+          <Fa :icon="['fal', 'trash-alt']"></Fa>
+        </template>
+        Remove
+      </list-group-item>
+    </div>
+  </Popper>
+</template>
+<script setup lang="ts">
+// npm dependencies
+import { computed, type PropType } from 'vue';
+import { ListGroupItem } from 'flowbite-vue'
+
+// types
+import type { HuddleUser } from '@/types/Huddle/HuddleUser';
+
+// stores
+import { huddleUserStore } from '@/stores/huddle/huddle_user';
+import { userStore } from '@/stores/user';
+
+// enums
+import HuddleUserRole from '@/enum/modules/huddle/HuddleUserRole';
+
+// common components
+import Popper from '@/components/atomic-design/atoms/Popper.vue';
+
+const props = defineProps({
+  huddleUser: {
+    type: Object as PropType<HuddleUser>,
+    required: true
+  },
+})
+
+// computed
+const user = computed(() => userStore().entries.find(i => i.user_id === props.huddleUser.user_id))
+
+// methods
+function remove() {
+  Swal.fire({
+    title: 'Are you sure?',
+    text: `Remove ${user.value?.profile?.first_name} from this huddle?`,
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: '#3085d6',
+    cancelButtonColor: '#d33',
+    confirmButtonText: 'Yes, remove it!',
+    showLoaderOnConfirm: true,
+    allowOutsideClick: () => !Swal.isLoading(),
+    preConfirm: () => {
+      return huddleUserStore().delete(props.huddleUser.huddle_user_id)
+    }
+  }).then((result) => {
+    if (result.isConfirmed) {
+      Swal.fire('Removed!', 'Member removed from huddle.', 'success')
+    }
+  })
+}
+function changeRole(role: HuddleUserRole) {
+  const form = new Form({
+    role
+  })
+  huddleUserStore().patch(props.huddleUser.huddle_user_id, form, null, true)
+}
+</script>

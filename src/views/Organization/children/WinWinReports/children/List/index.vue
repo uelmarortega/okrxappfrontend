@@ -22,7 +22,7 @@
     <div class="p-3 pt-0">
       <Table
         v-if="!noData"
-        ref=""
+        ref="table"
         :query="query"
         :ajaxUrl="'win_win_reports'"
         identifierField="win_win_report_id"
@@ -80,7 +80,7 @@
             <ClientName :winWin="row" />
           </td>
           <td class="border-r border-b text-base py-2 px-4 text-center">
-            <Action :winWinReport="row" />
+            <Action :winWinReport="row" @removed="reload" />
           </td>
         </template>
       </Table>
@@ -113,12 +113,14 @@ import WinWinParticipants from './components/WinWinParticipants/index.vue'
 import ClientName from './components/ClientName.vue'
 import Action from './components/Action.vue'
 
+// state
+const table = ref<InstanceType < typeof Table>>()
 const route = useRoute()
 const router = useRouter()
 const noData = ref(false)
 const query = ref({
   search: null,
-  role: null,
+  auth_role: null,
   order_by: null,
   client_id: null,
   order_direction: 'ASC',
@@ -135,14 +137,17 @@ const currentRoute: any = computed(() => {
   return route.name
 })
 
+// methods
 function handleWhenLoaded(data: any) {
   if (!data.data.length) {
     noData.value = true
   }
 }
-
 function mergeLoaded(data: any) {
   winWinReportStore().merge(data.data)
+}
+function reload() {
+  table.value?.fetch()
 }
 
 watch(

@@ -1,9 +1,6 @@
 <template>
   <div>
-    <div
-      class="px-3 mt-[0.6em] mb-[0.6rem] flex items-center whitespace-nowrap"
-      v-if="currentRoute == 'huddles.list'"
-    >
+    <div class="p-3 flex items-center whitespace-nowrap" v-if="currentRoute == 'huddles.list'">
       <div class="mr-auto flex items-center">
         <h6 class="text-gray-700 font-semibold mb-0 mr-2">Huddles</h6>
       </div>
@@ -20,15 +17,8 @@
     </div>
 
     <div class="p-3 pt-0">
-      <Table
-        v-if="!noData"
-        ref="jobPostTable"
-        :query="query"
-        :ajaxUrl="'huddles'"
-        identifierField="huddle_id"
-        @initialLoaded="handleWhenLoaded"
-        @loaded="mergeLoaded"
-      >
+      <Table v-if="!noData" ref="table" :query="query" :ajaxUrl="'huddles'" identifierField="huddle_id"
+        @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded">
         <template v-slot:header>
           <tr class="bg-gray-50 text-center th:border-r">
             <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
@@ -38,9 +28,7 @@
               Department
             </th>
             <th
-              style="width: 280px"
-              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base whitespace-nowrap"
-            >
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base whitespace-nowrap">
               Team
             </th>
             <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Client</th>
@@ -50,23 +38,14 @@
             <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
               Frequency
             </th>
-            <th
-              style="width: 110px"
-              class="px-4 py-2 text-gray-700 text-center font-bold text-base"
-            >
+            <th style="width: 110px" class="px-4 py-2 text-gray-700 text-center font-bold text-base">
               Time
             </th>
-            <th
-              style="width: 150px"
-              class="px-4 py-2 text-gray-700 text-center font-bold text-base"
-            >
+            <th style="width: 150px" class="px-4 py-2 text-gray-700 text-center font-bold text-base">
               Attendance
             </th>
-            <th
-              style="width: 170px"
-              class="px-4 py-2 text-gray-700 text-center font-bold text-base"
-            >
-              Meeting
+            <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center font-bold text-base">
+              Action
             </th>
           </tr>
         </template>
@@ -88,7 +67,7 @@
             <ClientName :huddle="row" />
           </td>
           <td class="border-r border-b text-base py-2 px-4">
-            <MemberListView :members="row.huddle_users" :moduleType="'huddle'" />
+            <Members :huddle="row" />
           </td>
           <td class="border-r border-b text-base py-2 px-4 text-center">
             <DaysInput :value="getFrequencyDays(row)" readOnly />
@@ -99,9 +78,11 @@
             </p>
           </td>
           <td class="border-r border-b text-base py-2 px-4 text-center">
-            <span class="text-xs text-gray-500">Not Available</span>
+            <Attendance :huddle="row" />
           </td>
-          <td class="border-r border-b text-base py-2 px-4 text-center">view</td>
+          <td class="border-r border-b text-base py-2 px-4">
+            <Action :huddle="row" @removed="reload" />
+          </td>
         </template>
       </Table>
       <div v-else class="grow mb-20 flex flex-col justify-center items-center">
@@ -116,19 +97,23 @@ import { computed, ref, watch } from 'vue'
 import { Button } from 'flowbite-vue'
 import { useRoute, useRouter } from 'vue-router'
 
+// store
+import { huddleStore } from '@/stores/huddle/huddle'
+
 // common components
 import TimeSchedule from '@/components/atomic-design/atoms/TimeSchedule.vue'
 import Table from '@/components/atomic-design/molecules/Table.vue'
-import MemberListView from '@/components/atomic-design/molecules/MemberListView/index.vue'
 
 // relative components
 import ClientName from './components/ClientName.vue'
 import DaysInput from './components/DaysInput/index.vue'
 import Filters from './components/Filters/index.vue'
+import Action from './components/Action.vue'
+import Attendance from './components/Attendance.vue'
+import Members from './components/Members/index.vue'
 
-// store
-import { huddleStore } from '@/stores/huddle/huddle'
-
+// state
+const table = ref<InstanceType<typeof Table>>()
 const route = useRoute()
 const router = useRouter()
 const noData = ref(false)
@@ -140,14 +125,22 @@ const query = ref({
   department_id: null,
   order_direction: 'ASC',
   eager_loads: [
-    'huddleUsers',
-    'huddleUsers.user',
-    'huddleUsers.user.profile',
+    'limitedHuddleUsers.user.profile',
     'department',
     'schedule',
     'huddleClient',
-    'huddleClient.organization'
-  ]
+    'huddleClient.organization',
+    'todaysSession',
+    'latestSession',
+    'authHuddleUser',
+  ],
+  eager_load_counts: [
+    'huddleUsers',
+    'presentAttendances',
+    'absentAttendances',
+    'vacationLeaveAttendances',
+    'sickLeaveAttendances',
+  ],
 })
 
 const currentRoute: any = computed(() => {
@@ -168,6 +161,9 @@ function getFrequencyDays(huddle: any) {
   var schedule = huddle.schedule
 
   return schedule?.frequency_days
+}
+function reload() {
+  table.value?.fetch()
 }
 
 watch(

@@ -12,7 +12,7 @@
     </div>
   </div>
   <div v-else>
-    <Draggable class="relative min-h-[50px]" :list="okrxs" @sorted="handleSorted" :group="'okrx'" handleButtonTop="5px"
+    <Draggable class="relative min-h-[20px]" :list="okrxs" @sorted="handleSorted" :group="'okrx'" handleButtonTop="5px"
       identifier-field="okrx_id">
       <template v-slot:body="{ item }">
         <Okrx :okrx="item" :stateFilter="stateFilter" :isIncludeRetired="isIncludeRetired" :readOnly="readOnly" />

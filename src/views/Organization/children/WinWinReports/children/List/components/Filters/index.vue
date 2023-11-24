@@ -15,7 +15,7 @@
     </div>
   </div>
   <!-- role -->
-  <ButtonGroup v-model="query.role" :options="roleFilter" size="sm" class="mr-3" />
+  <ButtonGroup v-model="query.auth_role" :options="roleFilter" size="sm" class="mr-3" />
   <!-- client filter -->
   <FilterByClient class="mr-3" @client-selected="handleClient" />
   <!-- column name -->

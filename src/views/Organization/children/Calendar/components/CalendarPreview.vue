@@ -1,15 +1,101 @@
 <template>
   <div>
-    <v-calendar
-      ref="v-calendar"
-      class="custom-calendar border-none"
-      style="width: 100%"
-      is-expanded
-    ></v-calendar>
+    <v-calendar @dayclick="handleClick" @did-move="handleMove" :attributes="attributes" ref="calendar"
+      class="custom-calendar border-none" style="width: 100%" is-expanded></v-calendar>
   </div>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+// npm dependencies
+import { scheduleStore } from '@/stores/schedule/schedule';
+import { timerStore } from '@/stores/timer';
+import { endOfWeek, isSameMonth, startOfWeek } from 'date-fns';
+import { computed, ref, watch } from 'vue';
+
+const props = defineProps({
+  view: {
+    type: String,
+    required: true
+  }
+})
+
+// state
+const calendar = ref<any>()
+
+// computed
+const attributes = computed(() => {
+  switch (props.view) {
+    case 'day':
+      return [
+        {
+          highlight: true,
+          dates: scheduleStore().currentDate,
+        },
+        {
+          highlight: {
+            color: 'gray',
+            fillMode: 'light',
+          },
+          dates: timerStore().date,
+        }
+      ]
+    case 'week':
+      return [
+        {
+          highlight: {
+            start: { fillMode: 'light' },
+            base: { fillMode: 'light' },
+            end: { fillMode: 'light' },
+          },
+          dates: { start: scheduleStore().startOfWeek, end: scheduleStore().endOfWeek },
+        },
+        {
+          highlight: {
+            start: { color: 'gray', fillMode: 'light' },
+            base: { color: 'gray', fillMode: 'light' },
+            end: { color: 'gray', fillMode: 'light' },
+          },
+          dates: { start: startOfWeek(timerStore().date), end: endOfWeek(timerStore().date) },
+        },
+        {
+          highlight: true,
+          dates: timerStore().date,
+        },
+      ]
+    case 'month':
+      return [
+        {
+          highlight: {
+            color: 'gray',
+            fillMode: 'light',
+          },
+          dates: timerStore().date,
+        }
+      ]
+  }
+  return
+})
+
+// methods
+function handleClick(evt: any) {
+  scheduleStore().setCurrentDate(evt.date)
+}
+function handleMove(evt: any) {
+  if (!isSameMonth(scheduleStore().currentDate, evt[0].monthComps.firstDayOfMonth)) {
+    scheduleStore().setCurrentDate(evt[0].monthComps.firstDayOfMonth)
+  }
+}
+
+// watch
+watch(() => scheduleStore().currentDate, () => {
+  if (!isSameMonth(scheduleStore().currentDate, calendar.value.pages[0].monthComps.firstDayOfMonth)) {
+    calendar.value.move({
+      month: scheduleStore().currentDate.getMonth() + 1,
+      year: scheduleStore().currentDate.getFullYear()
+    })
+  }
+})
+</script>
 
 <style lang="scss" scoped>
 .custom-calendar {

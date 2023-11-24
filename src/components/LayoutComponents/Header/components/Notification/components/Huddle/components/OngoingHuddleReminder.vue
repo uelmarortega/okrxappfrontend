@@ -1,0 +1,33 @@
+<template>
+    <router-link :to="notificationRedirectRoute" class="flex" >
+        <div class="w-[50px]" >
+            <img width="45" src="@/assets/images/notification/huddle/huddle_started.svg" />
+        </div>
+        <div class="ml-3">
+            <span class="text-[0.78rem] text-[#535A78]">Your huddle group <b>{{notification.data.huddle.name}}</b> has started. Join.</span>
+            <div class="text-xs text-gray-500">{{currentDate}}</div>
+        </div>
+    </router-link>
+</template>
+<script setup lang="ts">
+//npm
+import { computed, type PropType } from 'vue';
+//type
+import type { Notification } from '@/types/Notification/Notification'
+
+const props = defineProps({
+    notification:{
+        type: Object as PropType<Notification>,
+        required:true
+    },
+    currentDate:{
+        type:String,
+        required:true
+    }
+})
+
+const notificationRedirectRoute = computed(() => {
+    return { name: 'huddle.main', params: {huddle_id: props.notification.data.huddle_id}}
+})
+
+</script>

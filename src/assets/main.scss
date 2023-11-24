@@ -1,6 +1,9 @@
 @import './base.css';
 @import './fonts.css';
 @import './utilities/task.scss';
+@import './utilities/calendar.scss';
+@import './utilities/animations.scss';
+@import './utilities/popper.scss';
 @import './utilities/listed-links.scss';
 @import './utilities/chart.scss';
 @import './utilities/okrx.scss';
@@ -14,4 +17,8 @@
 #app {
   margin: 0 auto;
   height: 100vh;
+}
+
+[hidden] {
+  display: none!important;
 }

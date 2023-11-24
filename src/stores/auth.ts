@@ -201,7 +201,7 @@ export const authStore = defineStore({
      */
     getUserRoles() {
       return new Promise((resolve) => {
-        axios.get(import.meta.env.VITE_BACKEND_URL + '/api/user_roles').then(({ data }) => {
+        axios.get(import.meta.env.VITE_BACKEND_URL + '/api/user/roles').then(({ data }) => {
           this.roles = data.data
           resolve(data)
         })

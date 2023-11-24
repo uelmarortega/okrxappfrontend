@@ -1,5 +1,5 @@
 <template>
-  <div class="w-1/2 position-relative" v-if="employmentProfile">
+  <div class="w-1/2 relative" v-if="employmentProfile">
     <TShirtSizes :employment-profile="employmentProfile" />
   </div>
 </template>

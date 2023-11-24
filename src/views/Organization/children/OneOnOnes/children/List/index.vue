@@ -23,7 +23,7 @@
     <div class="p-3 pt-0">
       <Table
         v-if="!noData"
-        ref=""
+        ref="table"
         :query="query"
         :ajaxUrl="'one_on_ones'"
         identifierField="one_on_one_id"
@@ -64,7 +64,11 @@
           <td class="border-r border-b text-base py-2 px-4">
             <ClientName :oneOnOne="row" />
           </td>
-          <td class="border-r border-b text-base py-2 px-4">{{ row.name }}</td>
+          <td class="border-r border-b text-base py-2 px-4">
+            <router-link class="text-primary" :to="{ name: 'one_on_one.main', params: { one_on_one_id: row.one_on_one_id } }">
+              {{ row.name }}
+            </router-link>
+          </td>
           <td class="border-r border-b text-base py-2 px-4">
             <OneOnOneParticipants :oneOnOne="row" :role="'leader'" />
           </td>
@@ -80,7 +84,7 @@
             </p>
           </td>
           <td class="border-r border-b text-base py-2 px-4 text-center">
-            <Action :one-on-one="row" />
+            <Action :one-on-one="row" @removed="reload" />
           </td>
         </template>
       </Table>
@@ -111,6 +115,7 @@ import Frequency from './components/Frequency.vue'
 import Action from './components/Action.vue'
 
 // states
+const table = ref<InstanceType < typeof Table>>()
 const route = useRoute()
 const router = useRouter()
 const noData = ref(false)
@@ -121,7 +126,6 @@ const query = ref({
   client_id: null,
   order_direction: 'ASC',
   eager_loads: [
-    'organization',
     'oneOnOneUsers',
     'oneOnOneUsers.user',
     'oneOnOneUsers.user.profile',
@@ -143,6 +147,9 @@ function handleWhenLoaded(data: any) {
 }
 function mergeLoaded(data: any) {
   oneOnOneStore().merge(data.data)
+}
+function reload() {
+  table.value?.fetch()
 }
 
 watch(

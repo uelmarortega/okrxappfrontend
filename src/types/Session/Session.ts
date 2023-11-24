@@ -1,10 +1,11 @@
+import type Model from '@/enum/modules/Model'
 import type SessionStatus from '@/enum/modules/session/SessionStatus'
 
 type Session = {
   session_id: number
   organization_id: number
   sessionable_id: number
-  sessionable_type: string
+  sessionable_type: Model
   created_by?: number
   stopped_by?: number
 

@@ -16,14 +16,15 @@
           :index="index" />
       </tbody>
     </div>
-    <button @click="addWaypoint({ index: waypoints.length })" class="text-primary px-3 py-1.5 text-base">
+    <button @click="addWaypoint({ index: waypoints.length, sort: waypoints.length })"
+      class="text-primary px-3 py-1.5 text-base">
       + Add Row
     </button>
   </div>
 </template>
 <script>
 // npm dependencies
-import { addDays, differenceInDays, format } from 'date-fns'
+import { format } from 'date-fns'
 import { parseISO } from 'date-fns/fp'
 
 // local components
@@ -49,12 +50,14 @@ export default {
     initialWaypoints() {
       return [
         {
+          sort: 0,
           target_date: this.startDate,
           value: null,
           target_value: null,
           temp_id: new Date().getTime() + 'first'
         },
         {
+          sort: 1,
           target_date: this.endDate,
           value: null,
           target_value: null,

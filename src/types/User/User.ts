@@ -1,5 +1,7 @@
 import type { Profile } from '../Profile/Profile'
 import type { EmploymentProfile } from '../Employment/EmploymentProfile'
+import type { MissionStatement } from '../Profile/MissionStatement'
+
 
 type User = {
   user_id: number
@@ -10,6 +12,8 @@ type User = {
   profile?: Profile
   employment_profile?: EmploymentProfile
   organizations: Array<any>
+  personal_mission_statement: MissionStatement
+  user_personal_goals: Array<any>
 }
 
 export type { User }

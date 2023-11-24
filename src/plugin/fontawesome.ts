@@ -92,6 +92,7 @@ import {
   faAngleUp,
   faAngleDown,
   faCopy,
+  faUserGear,
   faHandPointUp,
   faComment,
   faReply,
@@ -99,6 +100,11 @@ import {
   faVolumeHigh,
   faFileArrowUp,
   faTable,
+  faRightToBracket,
+  faFlag,
+  faUserSlash,
+  faSignInAlt,
+  faUsers,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -153,14 +159,18 @@ import {
   faFileLines as faFileLinesSolid,
   faChartNetwork as faChartNetworkSolid,
   faChartUser as faChartUserSolid,
+  faCameraCircle as faCameraCircle,
+  faPaperPlane as faPaperPlane,
   faPaperPlane as faPaperPlaneSolid,
   faChevronDown as faChevronDownSolid,
   faChevronUp as faChevronUpSolid,
   faCalendar as faCalendarSolid,
   faCakeCandles as faCakeCandlesSolid,
+  faUserSlash as faUserSlashSolid,
   faUsers as faUsersSolid,
   faThumbsUp as faThumbsUpSolid,
   faQuestionCircle as faQuestionCircleSolid,
+  faUserPlus as faUserPlusSolid,
 } from '@fortawesome/pro-solid-svg-icons'
 
 import {
@@ -311,6 +321,8 @@ library.add(
   faArrowRotateLeft,
   faChartUserSolid,
   faCommentsQuestionDuotone,
+  faCameraCircle,
+  faPaperPlane,
   faPaperPlaneSolid,
   faChevronDownSolid,
   faChevronUpSolid,
@@ -325,6 +337,8 @@ library.add(
   faCalendarSolid,
   faAngleUp,
   faAngleDown,
+  faUserSlashSolid,
+  faUserGear,
   faHandPointUp,
   faComment,
   faUsersSolid,
@@ -335,7 +349,13 @@ library.add(
   faVolumeHigh,
   faQuestionCircleSolid,
   faFileArrowUp,
-  faTable
+  faTable,
+  faRightToBracket,
+  faFlag,
+  faUserSlash,
+  faSignInAlt,
+  faUsers,
+  faUserPlusSolid,
 )
 
 export default {

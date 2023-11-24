@@ -71,11 +71,12 @@
 
       <div class="flex items-center justify-between pb-3 px-4">
         <!-- <UserMiniView :user="huddleUsers" /> -->
-
-        <button @click="submit" :disabled="form.busy" class="text-white bg-primary px-3 py-1.5 text-base rounded">
-          <Spinner v-if="form.busy" class="inline-block mr-1" />
-          Save
-        </button>
+        <div class="ml-auto">
+          <button @click="submit" :disabled="form.busy" class="text-white bg-primary px-3 py-1.5 text-base rounded">
+            <Spinner v-if="form.busy" class="inline-block mr-1" />
+            Save
+          </button>
+        </div>
       </div>
 
     </div>
@@ -106,6 +107,10 @@ const props = defineProps({
   huddle: {
     type: Object,
     required: true
+  },
+  kpiLength: {
+    type: Number,
+    default: 0
   }
 })
 
@@ -143,7 +148,6 @@ const huddleUsers = computed(() =>
 )
 
 
-
 function handleValueType(type: any) {
   form.value.value_type = type
 }
@@ -154,7 +158,14 @@ function show() {
   form.value.huddle_id = props.huddle.huddle_id
   form.value.user_id = huddleUsers.value[0].user_id
   form.value.kpiable_id = props.huddle.huddle_id
-  form.value.sort = 1
+
+  if (props.kpiLength == 0) {
+    form.value.sort = 0
+  } else if (props.kpiLength == 1) {
+    form.value.sort = 1
+  } else {
+    form.value.sort = props.kpiLength + 1
+  }
 }
 
 function hide() {
@@ -165,7 +176,8 @@ function hide() {
 
 function submit() {
   kpiStore().post(form.value).then((data: any) => {
-    console.log("success", data)
+    console.log("kpi added", data)
+    hide()
   }).catch((error: any) => {
     console.log("failed", error)
   })

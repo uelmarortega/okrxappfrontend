@@ -66,7 +66,7 @@
           </svg>
         </div>
       </li>
-      <li v-for="page in displayedPages" :key="page">
+      <li v-for="(page, index) in displayedPages" :key="index">
         <div
           class="flex items-center justify-center px-3 w-7 h-7 rounded-md text-gray-700 cursor-pointer hover:bg-gray-100"
           :class="{
@@ -215,7 +215,6 @@ function goToPage(page) {
   if (page !== '...' && page !== currentPage.value) {
     currentPage.value = page
     emit('update:modelValue', page)
-    console.log(page)
   }
 }
 

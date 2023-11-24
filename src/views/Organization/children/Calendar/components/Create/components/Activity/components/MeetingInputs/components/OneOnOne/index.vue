@@ -4,7 +4,7 @@
       <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
         Name
       </label>
-      <FormInput :form="form" field="name" />
+      <FormInput :form="form" field="title" />
     </div>
 
     <div class="flex">
@@ -12,13 +12,8 @@
         <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
           Leader
         </label>
-        <UserSearchSelect
-          :label="'Leader'"
-          ref="searchSelect"
-          @selected-item="handleSelectedLeader"
-          @clear-item="clearLeader"
-          useSlot
-        >
+        <UserSearchSelect :label="'Leader'" ref="searchSelect" @selected-item="handleSelectedLeader"
+          @clear-item="clearLeader" useSlot>
           <template v-slot:default="item">
             <div class="mr-1">
               <UserAvatar class="rounded-full" :size="32" :user="item" />
@@ -34,13 +29,8 @@
         <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
           Team Member
         </label>
-        <UserSearchSelect
-          :label="'Team Member'"
-          ref="searchSelect"
-          @selected-item="handleSelectedMember"
-          @clear-item="clearMember"
-          useSlot
-        >
+        <UserSearchSelect :label="'Team Member'" ref="searchSelect" @selected-item="handleSelectedMember"
+          @clear-item="clearMember" useSlot>
           <template v-slot:default="item">
             <div class="mr-1">
               <UserAvatar class="rounded-full" :size="32" :user="item" />

@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div v-permission="'1:1 Meetings.create'" possiblyRenderUnableToAccessPage>
     <Create
       :menus="menuItems"
       :module-name="moduleName"
@@ -80,6 +80,7 @@ const form: any = ref(
     name: null,
     description: null,
     client_id: null,
+    client_data_sharing: null,
 
     leader_user_id: null,
     member_user_id: null,
