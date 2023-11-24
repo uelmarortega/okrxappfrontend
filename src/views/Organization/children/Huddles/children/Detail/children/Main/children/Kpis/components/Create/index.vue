@@ -6,7 +6,7 @@
         <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
       </div>
 
-      <form class="mb-3 min-h-[500px] px-4" @keydown="form.onKeydown($event)" @submit.prevent="submit">
+      <form class="mb-3 min-h-[450px] px-4 border-b" @keydown="form.onKeydown($event)" @submit.prevent="submit">
         <div class="my-4">
           <div class="py-2">
             <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
@@ -47,11 +47,13 @@
                 Data metrics that can be measured and reported in a table or graphical format.
               </div>
               <div class="ml-auto">
-                <button @click="currentView = 'table'" :class="{ 'text-primary': currentView == 'table' }">
-                  <i class="fal fa-table"></i>
+                <button class="p-0 px-1" @click="currentView = 'table'"
+                  :class="{ 'text-primary': currentView == 'table' }">
+                  <Fa :icon="['fal', 'table']"></Fa>
                 </button>
-                <button @click="currentView = 'graph'" :class="{ 'text-primary': currentView == 'graph' }">
-                  <i class="fal fa-chart-outline"></i>
+                <button class="p-0 px-1" @click="currentView = 'graph'"
+                  :class="{ 'text-primary': currentView == 'graph' }">
+                  <Fa :icon="['fal', 'chart-line']"></Fa>
                 </button>
               </div>
             </div>
@@ -61,19 +63,16 @@
             </div>
             <div v-else>
               <WaypointsTable v-if="currentView == 'table'" :form="form" />
+              <GraphicalPresentation v-else :form="form" />
             </div>
-
           </div>
-
-
         </div>
       </form>
 
       <div class="flex items-center justify-between pb-3 px-4">
         <!-- <UserMiniView :user="huddleUsers" /> -->
 
-
-        <button :disabled="form.busy" class="text-white bg-primary px-3 py-1.5 text-base rounded">
+        <button @click="submit" :disabled="form.busy" class="text-white bg-primary px-3 py-1.5 text-base rounded">
           <Spinner v-if="form.busy" class="inline-block mr-1" />
           Save
         </button>
@@ -86,27 +85,32 @@
 //npm dependencies
 import { ref, computed, type PropType } from 'vue'
 import { Spinner } from 'flowbite-vue'
-import { addDays, parseISO, subDays, format } from 'date-fns'
-import { useRoute } from 'vue-router'
-
 // lib
 import Form from '@/lib/Form'
 
 // store
 import { huddleUserStore } from '@/stores/huddle/huddle_user'
+import { kpiStore } from '@/stores/kpi/kpi'
 
 // common components
 import Select from '@/components/atomic-design/atoms/Select.vue'
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import Modal from '@/components/atomic-design/molecules/Modal.vue'
-import UserMiniView from '@/components/atomic-design/molecules/User/MiniView.vue'
+
 
 // relative components
 import WaypointsTable from './components/WaypointsTable/index.vue'
+import GraphicalPresentation from './components/GraphicalPresentation.vue'
 
-const route = useRoute()
+const props = defineProps({
+  huddle: {
+    type: Object,
+    required: true
+  }
+})
+
 const modal: any = ref(null)
-const currentView = 'table'
+const currentView = ref('table')
 const form: any = ref(
   new Form({
     huddle_id: null,
@@ -117,7 +121,10 @@ const form: any = ref(
     start_date: null,
     end_date: null,
     current_view: "graph",
-    waypoints: []
+    waypoints: [],
+    kpiable_id: null,
+    kpiable_type: "huddle",
+    sort: null
   })
 )
 
@@ -132,21 +139,36 @@ const valueTypes = computed(() => {
 })
 
 const huddleUsers = computed(() =>
-  huddleUserStore().entries.filter((i: any) => i.huddle_id == route.params.huddle_id)
+  huddleUserStore().entries.filter((i: any) => i.huddle_id == props.huddle.huddle_id)
 )
 
+
+
 function handleValueType(type: any) {
-  form.value_type.value = type
+  form.value.value_type = type
 }
 
 function show() {
   modal.value.show()
+
+  form.value.huddle_id = props.huddle.huddle_id
+  form.value.user_id = huddleUsers.value[0].user_id
+  form.value.kpiable_id = props.huddle.huddle_id
+  form.value.sort = 1
 }
 
 function hide() {
   if (modal.value) {
     modal.value.hide()
   }
+}
+
+function submit() {
+  kpiStore().post(form.value).then((data: any) => {
+    console.log("success", data)
+  }).catch((error: any) => {
+    console.log("failed", error)
+  })
 }
 
 defineExpose({

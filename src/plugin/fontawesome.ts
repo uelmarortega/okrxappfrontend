@@ -98,6 +98,7 @@ import {
   faVolumeXmark,
   faVolumeHigh,
   faFileArrowUp,
+  faTable,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -333,7 +334,8 @@ library.add(
   faVolumeXmark,
   faVolumeHigh,
   faQuestionCircleSolid,
-  faFileArrowUp
+  faFileArrowUp,
+  faTable
 )
 
 export default {

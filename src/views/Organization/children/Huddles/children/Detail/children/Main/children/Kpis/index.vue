@@ -15,14 +15,14 @@
           </div>
         </div>
       </div>
-      <Create ref="create" />
+      <Create ref="create" :huddle="huddle" />
     </PerfectScrollbar>
   </div>
 </template>
 <script setup lang="ts">
 
 //npm dependencies
-import { ref } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 
 //common components
@@ -30,10 +30,44 @@ import Button from '@/components/atomic-design/atoms/Button.vue'
 import Kpi from '@/components/atomic-design/atoms/icons/huddle/Kpi.vue'
 import Create from './components/Create/index.vue'
 
+//store
+import { kpiStore } from '@/stores/kpi/kpi'
+import { huddleUserStore } from '@/stores/huddle/huddle_user'
+
+const props = defineProps({
+  huddle: {
+    type: Object,
+    required: true
+  }
+})
+
 const create: any = ref(null)
+const kpiSort = ref(null)
+const huddleUsers = computed(() =>
+  huddleUserStore().entries.filter((i: any) => i.huddle_id == props.huddle.huddle_id)
+)
+
 
 function createKPI() {
   create.value.show()
 }
+
+function fetch() {
+  kpiStore().get({
+    params: {
+      huddle_id: props.huddle.huddle_id,
+      user_id: huddleUsers.value[0].user_id,
+      eager_loads: ['kpiWaypoints']
+    }
+  })
+    .then((data) => {
+      console.log("data kpi fetch:::", data)
+    })
+}
+
+onMounted(() => {
+  fetch()
+})
+
 
 </script>
