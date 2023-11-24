@@ -17,7 +17,6 @@
 <script setup lang="ts">
 //npm
 import { computed, type PropType } from 'vue';
-import { format } from 'date-fns';
 //type
 import type { Notification } from '@/types/Notification/Notification'
 //related components

@@ -18,15 +18,15 @@ import type { Notification } from '@/types/Notification/Notification'
 //related components
 import WinWInIcon from './WinWInIcon.vue';
 
-const props = defineProps({
-notification:{
-  type: Object as PropType<Notification>,
-  required:true
-},
-currentDate:{
-  type:String,
-  required:true
-}
+defineProps({
+  notification:{
+    type: Object as PropType<Notification>,
+    required:true
+  },
+  currentDate:{
+    type:String,
+    required:true
+  }
 })
 
 const notificationRedirectRoute = computed(() => {
