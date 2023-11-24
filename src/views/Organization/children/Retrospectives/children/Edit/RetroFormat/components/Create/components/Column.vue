@@ -3,7 +3,7 @@
     @change="$emit('sorted', columns)" v-bind="dragOptions" @start="isDragging = true" @end="isDragging = false">
     <transition-group type="transition" name="flip-list">
       <div class="bg-[#f2f2f2] w-[300px] align-middle h-[100px] rounded-md py-2 px-3 border relative whitespace-nowrap"
-        v-for="(column, index) in columns" :key="index" @mouseover="hoveredDiv = column.temp_id"
+        v-for="(column, index) in columns" :key="column.retrospective_tab_id" @mouseover="hoveredDiv = column.retrospective_tab_id"
         @mouseleave="hoveredDiv = null">
         <div class="flex">
           <div class="flex items-start gap-x-1 grow">
@@ -41,7 +41,7 @@
                   </template>
                   Edit
                 </ListGroupItem>
-                <ListGroupItem @click="remove(column.temp_id)" class="!text-danger">
+                <ListGroupItem @click="remove(column.retrospective_tab_id)" class="!text-danger">
                   <template #prefix>
                     <Fa :icon="['fal', 'trash-alt']"></Fa>
                   </template>
@@ -54,7 +54,7 @@
 
         <div
           class="active:cursor-grabbing cursor-grab handle block absolute bg-white px-0.5 py-0.5 border translate-x-[-50%] p-[2px] top-[35%] left-0 shadow-sm"
-          v-show="hoveredDiv === column.temp_id">
+          v-show="hoveredDiv === column.retrospective_tab_id">
           <Fa :icon="['fas', 'grip-dots-vertical']" class="text-gray-400" />
         </div>
       </div>

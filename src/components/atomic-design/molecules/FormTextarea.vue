@@ -7,6 +7,7 @@
       :autocomplete="autocomplete"
       :readonly="readonly"
       :name="field"
+      @input="$emit('input', $event.target.value)"
     />
     <div
       class="text-danger text-base text-center w-full py-2 mt-2 rounded bg-danger/[.15]"
@@ -42,4 +43,6 @@ defineProps({
     type: Boolean
   }
 })
+
+defineEmits(['input'])
 </script>

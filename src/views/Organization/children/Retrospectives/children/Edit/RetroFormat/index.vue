@@ -9,7 +9,7 @@
     <div class="space-y-4">
       <div
         class="flex items-center rounded-md border border-gray-300 cursor-pointer"
-        @click="form.is_using_custom_format = true"
+        @click="handleSwitchFormat"
       >
         <div>
           <img
@@ -31,7 +31,7 @@
           class="flex rounded-md border border-gray-300 cursor-pointer transition duration-150"
           v-for="(retroFormat, index) in retroFormats"
           :key="index"
-          @click="selectRetroFormat(retroFormat.name)"
+          @click="updateRetroFormatConfirmation(retroFormat)"
         >
           <div class="">
             <img
@@ -57,9 +57,9 @@
               <input
                 class="rounded-md focus:ring-offset-0"
                 type="checkbox"
-                :checked="retroFormat.name === props.form.retrospective_format"
+                :checked="retroFormat.name === props.form.retrospective_format_name"
                 :value="retroFormat.name"
-                @change="selectRetroFormat(retroFormat.name)"
+                @change="updateRetroFormatConfirmation(retroFormat)"
               />
             </div>
           </div>
@@ -78,6 +78,14 @@ import { onMounted, provide, ref } from 'vue'
 
 //utils
 import axios from 'axios'
+import { useRoute } from 'vue-router';
+
+//store
+import { retrospectiveStore } from '@/stores/retrospective/retrospective';
+
+//type
+import type { RetrospectiveTemplate } from '@/types/Retrospective/RetrospectiveFormat/RetrospectiveTemplate'
+import { retrospectiveFormatStore } from '@/stores/retrospective/retrospective_format';
 
 const props = defineProps({
   form: {
@@ -86,18 +94,59 @@ const props = defineProps({
   }
 })
 
+const route = useRoute()
 const retroFormats: any = ref([])
 
 onMounted(() => {
   fetchRetroFormatTemplates()
 })
 
-function selectRetroFormat(name: string) {
-  props.form.retrospective_format = name
+function updateRetroFormatConfirmation(template: RetrospectiveTemplate) {
+  Swal.fire({
+    title: 'Are you sure?',
+    text: 'This will reset/remove all the retrospective entries.',
+    icon: 'warning',
+    showCancelButton: true,
+    showConfirmButton: true,
+    confirmButtonColor: '#3085d6',
+    cancelButtonColor: '#d33',
+    confirmButtonText: 'Confirm',
+    allowOutsideClick: () => !Swal.isLoading()
+  }).then((action) => {
+    if (action.isConfirmed) {
+      updateOrCreateRetroFormat({
+        name: template.name,
+        description: template.description,
+        img: template.image
+      })
+      props.form.retrospective_format_name = template.name
+      Swal.close()
+    }
+  })
+
+}
+function handleSwitchFormat() {
+  Swal.fire({
+    title: 'Switch to Custom Format?',
+    text: 'Are you sure?',
+    icon: 'warning',
+    showCancelButton: true,
+    showConfirmButton: true,
+    confirmButtonColor: '#3085d6',
+    cancelButtonColor: '#d33',
+    confirmButtonText: 'Confirm',
+    allowOutsideClick: () => !Swal.isLoading()
+  }).then((action) => {
+    if (action.isConfirmed) {
+      updateRetroDetails({is_using_custom_format: true})
+      props.form.is_using_custom_format = true
+      Swal.close()
+    }
+  })
 }
 
 function isRetroFormatSelected(name: string) {
-  return props.form.retrospective_format == name
+  return props.form.retrospective_format_name == name
 }
 
 async function fetchRetroFormatTemplates() {
@@ -109,6 +158,41 @@ async function fetchRetroFormatTemplates() {
     .catch((error) => {
       console.log('error fetching retro formats', error)
     })
+}
+
+
+function updateRetroDetails(details: {}) {
+  retrospectiveStore()
+    .patch(
+      Number(route.params.retrospective_id),
+      new Form({ ...details })
+    )
+    .then(() => {
+    })
+    .catch(error => console.error(error))
+}
+
+function updateOrCreateRetroFormat(details: {}) {
+  const store = retrospectiveFormatStore()
+
+  if(props.form.retrospective_format) {
+    store.patch(
+      Number(props.form.retrospective_format.retrospective_format_id),
+      new Form({ ...details })
+    )
+    .then(() => {
+    })
+    .catch(error => console.error(error))
+  }else {
+    store.post(new Form({
+      'retrospective_id': route.params.retrospective_id,
+      ...details
+    }))
+    .then(() => {
+    })
+    .catch(error => console.error(error))
+  }
+
 }
 
 provide('retroFormats', retroFormats)

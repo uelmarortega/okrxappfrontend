@@ -17,7 +17,7 @@
       </div>
       <div class="bg-white p-6 rounded-b-md">
         <div class="flex flex-col items-center justify-center w-full">
-          <div class="flex flex-col items-center justify-center" v-if="!form.image">
+          <div class="flex flex-col items-center justify-center" v-if="!form.img">
             <label for="image" class="text-gray-700 mb-1">Image</label>
             <p class="text-gray-500 text-center leading-normal">
               Select an image from our library.
@@ -36,7 +36,7 @@
           <div class="flex flex-col items-center" v-else>
             <label for="image" class="text-center text-gray-600 mb-1">Image</label>
             <div>
-              <img :src="`${form.image}`" class="w-full border border-gray-100" />
+              <img :src="`${form.img}`" class="w-full border border-gray-100" />
             </div>
             <div class="flex gap-x-6 justify-center mt-2">
               <button
@@ -49,13 +49,13 @@
               <button
                 type="button"
                 class="text-sm font-medium leading-normal text-danger border-0 bg-transparent hover:underline"
-                @click.prevent="form.image = null"
+                @click.prevent="form.img = null"
               >
                 Remove
               </button>
             </div>
           </div>
-          <ChooseImage ref="chooseRetroFormatImage" @selected="form.image = $event" />
+          <ChooseImage ref="chooseRetroFormatImage" @selected="form.img = $event" />
           <div class="flex flex-col gap-y-4 w-full">
             <div class="space-y-2">
               <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal"
@@ -126,11 +126,6 @@ function validateFields() {
   if (!props.form.name) {
     valid = false
     errors.name = 'Name is required.'
-  }
-
-  if (!props.form.description) {
-    valid = false
-    errors.description = 'Description is required.'
   }
 
   props.form.errors.set(errors)

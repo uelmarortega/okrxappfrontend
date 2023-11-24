@@ -18,9 +18,6 @@ import { start_time, end_time } from '@/composables/utils/useDefaultScheduleTime
 import { retrospectiveStore } from '@/stores/retrospective/retrospective'
 import { useRouter, useRoute } from 'vue-router'
 
-//types
-import type { Huddle } from '@/types/Huddle/Huddle'
-
 const menuItems = ref<{ name: String; link: String; fields: Array<string> }[]>([])
 menuItems.value = [
   {
@@ -63,14 +60,11 @@ const form: any = ref(
 
     huddles: [],
 
-    retrospective_format: 'GoTeam Retro',
+    retrospective_format: null,
+    retrospective_format_name: '',
     is_using_custom_format: false,
-    custom_retrospective_format: {
-      img: null,
-      name: null,
-      description: null,
-      retrospective_tabs: []
-    },
+    custom_retrospective_format_name: '',
+    custom_retrospective_format_description: '',
 
     is_anonymous_entries: false,
     is_with_random_question: true
@@ -108,16 +102,15 @@ function fetchRetrospective() {
       }
 
       if (retrospective.retrospective_huddles) {
-        form.value.huddles = retrospective.retrospective_huddles.map((retro_huddles: { huddle: Huddle }) => {
-          return { ...retro_huddles.huddle }
-        })
+        form.value.huddles = retrospective.retrospective_huddles
       }
 
       if (retrospective.retrospective_format) {
-        form.value.retrospective_format = retrospective.retrospective_format.name
+        form.value.retrospective_format = retrospective.retrospective_format
+        form.value.retrospective_format_name = retrospective.retrospective_format.name
         if (retrospective.is_using_custom_format) {
-          form.value.custom_retrospective_format.img = retrospective.retrospective_format.img
-          form.value.custom_retrospective_format.retrospective_tabs = retrospective.retrospective_format.retrospective_tabs
+          form.value.custom_retrospective_format_name = retrospective.retrospective_format.name
+          form.value.custom_retrospective_format_description = retrospective.retrospective_format.description
         }
       }
     })
@@ -125,7 +118,26 @@ function fetchRetrospective() {
 }
 
 function handleDelete() {
-
+  Swal.fire({
+    title: 'Discard New Retro Board',
+    text: 'Are you sure?',
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: '#3085d6',
+    cancelButtonColor: '#d33',
+    confirmButtonText: 'Confirm',
+    showLoaderOnConfirm: true,
+    allowOutsideClick: () => !Swal.isLoading()
+  }).then((result) => {
+    if (result.isConfirmed) {
+      retrospectiveStore()
+        .delete(Number(route.params.retrospective_id))
+        .then(() => {
+          router.push({ name: 'retrospectives' })
+        })
+      Swal.close()
+    }
+  })
 }
 
 onBeforeMount(() => fetchRetrospective())

@@ -30,7 +30,7 @@
               Time Slot
             </label>
             <div>
-              <TimeSelect v-model:start-time="form.start_time" v-model:end-time="form.end_time" />
+              <TimeSelect v-model:start-time="start_time" v-model:end-time="end_time" />
             </div>
           </div>
         </div>
@@ -110,6 +110,24 @@ const description = computed({
   },
   set(description) {
     updateRetroDetails({ description })
+  }
+})
+
+const start_time = computed({
+  get() {
+    return props.form.start_time
+  },
+  set(start_time: string) {
+    updateSchedule({ start_time })
+  }
+})
+
+const end_time = computed({
+  get() {
+    return props.form.end_time
+  },
+  set(end_time: string) {
+    updateSchedule({ end_time })
   }
 })
 
