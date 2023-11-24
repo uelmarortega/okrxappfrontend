@@ -1,7 +1,13 @@
 <template>
-  <div>
+  <div v-if="isLoaded && winWinReport"
+    v-permission="useWinWinReport().checkIfAuthCanEdit(winWinReport)"
+    possiblyRenderUnableToAccessPage>
     <Update :menus="menuItems" :module-name="moduleName" :module-list="moduleList" :form="form" :title="title"
       @submit="handleSubmit" @delete="handleDelete" />
+  </div>
+  <UnableToAccessPage v-else-if="isLoaded" />
+  <div class="absolute-center" v-else>
+    <LoadingIndicator />
   </div>
 </template>
 
@@ -9,9 +15,10 @@
 // common components
 import Update from '@/components/atomic-design/molecules/Update/index.vue'
 import { start_time, end_time } from '@/composables/utils/useDefaultScheduleTime'
+import LoadingIndicator from '@/components/atomic-design/molecules/LoadingIndicator.vue'
 
 // npm dependencies
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import Form from '@/lib/Form'
 import Swal from 'sweetalert2'
 
@@ -21,6 +28,8 @@ import { useRouter, useRoute } from 'vue-router'
 
 //type
 import type { TsdFeedbackForm } from '@/types/TsdFeedback/TsdFeedbackForm'
+import useWinWinReport from '@/composables/utils/WinWinReport/useWinWinReport'
+import UnableToAccessPage from '@/components/atomic-design/atoms/UnableToAccessPage.vue'
 
 const menuItems = ref<{ name: String; link: String; fields: Array<string> }[]>([])
 menuItems.value = [
@@ -75,6 +84,8 @@ const moduleName = ref('WIN:WIN Agreement')
 const moduleList = ref('win_win_reports.list')
 const title = ref('Win:Win Report')
 
+// state
+const isLoaded = ref(false)
 const form: any = ref(
   new Form({
     status: 'on-schedule',
@@ -139,8 +150,12 @@ const form: any = ref(
   })
 )
 
+// computed
+const winWinReport = computed(() => winWinReportStore().entries.find(i => i.win_win_report_id === Number(route.params.win_win_report_id)))  
+
 //function
 function fetchWinWin() {
+  isLoaded.value = false
   winWinReportStore()
     .find(route.params.win_win_report_id.toString(), {
       eager_loads: [
@@ -156,6 +171,7 @@ function fetchWinWin() {
       ]
     })
     .then((win_win_report: any) => {
+      isLoaded.value = true
       form.value.update({
         name: win_win_report.name,
         role: win_win_report.role,
@@ -221,6 +237,7 @@ function fetchWinWin() {
     })
     .catch((error: any) => {
       console.error('error fetching win win', error)
+      isLoaded.value = true
     })
 }
 

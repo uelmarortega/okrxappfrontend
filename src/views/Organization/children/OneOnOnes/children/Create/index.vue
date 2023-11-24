@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div v-permission="'1:1 Meetings.create'" possiblyRenderUnableToAccessPage>
     <Create
       :menus="menuItems"
       :module-name="moduleName"

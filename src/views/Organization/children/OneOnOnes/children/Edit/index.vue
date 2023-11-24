@@ -1,5 +1,7 @@
 <template>
-  <div>
+  <div v-if="isLoaded && oneOnOne"
+    v-permission="useOneOnOne().checkIfAuthCanEdit(oneOnOne)"
+    possiblyRenderUnableToAccessPage>
     <Update :menus="menuItems" :module-name="moduleName" :module-list="moduleList" :form="form" :title="title"
       @submit="handleSubmit" @delete="handleDelete" />
   </div>
@@ -10,7 +12,7 @@
 import Update from '@/components/atomic-design/molecules/Update/index.vue'
 
 // dependencies
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, computed } from 'vue'
 import Form from '@/lib/Form'
 import Swal from 'sweetalert2'
 
@@ -23,6 +25,7 @@ import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
 
 //enum
 import MacroName from '@/enum/modules/macro/MacroName'
+import useOneOnOne from '@/composables/utils/OneOnOne/useOneOnOne'
 
 //data
 const menuItems = ref<{ name: String; link: String; fields: Array<string> }[]>([])
@@ -58,6 +61,8 @@ const moduleName = ref('OneOnOne')
 const title = ref('')
 const moduleList = ref('one_on_ones.list')
 
+// state
+const isLoaded = ref(false)
 const form: any = ref(
   new Form({
     description: null,
@@ -92,8 +97,12 @@ const form: any = ref(
   })
 )
 
+// computed
+const oneOnOne = computed(() => oneOnOneStore().entries.find(i => i.one_on_one_id === Number(route.params.one_on_one_id)))
+
 //functions
 function fetchOneOnOne() {
+  isLoaded.value = false
   oneOnOneStore()
     .find(route.params.one_on_one_id.toString(), {
       eager_loads: [
@@ -105,6 +114,7 @@ function fetchOneOnOne() {
       ]
     })
     .then((one_on_one: any) => {
+      isLoaded.value = true
       title.value = `: ${one_on_one.name}`
       form.value.name = one_on_one.name
       form.value.description = one_on_one.description

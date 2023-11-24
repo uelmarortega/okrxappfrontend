@@ -9,6 +9,13 @@ export default function useWinWinReport() {
 
     return win_win_report?.facilitator_id === authStore().user_id
   }
+  function checkIfAuthIsParticipantOf(win_win_report_id: number) {
+    const win_win_report = winWinReportStore().entries.find(i => i.win_win_report_id === win_win_report_id)
+    return win_win_report?.facilitator_id === authStore().user_id || 
+    win_win_report?.created_by === authStore().user_id || 
+    win_win_report?.user_id === authStore().user_id
+  }
+
   function checkIfAuthCanView(win_win_report: WinWinReport) {
     return win_win_report?.facilitator_id === authStore().user_id || 
     win_win_report?.created_by === authStore().user_id || 
@@ -16,8 +23,31 @@ export default function useWinWinReport() {
     usePermission().hasPermission('WIN:WIN Reports.view-all')
   }
 
+  function checkIfAuthCanEdit(win_win_report: WinWinReport) {
+    return (
+      ((win_win_report.facilitator_id === authStore().user?.user_id ||
+      win_win_report.created_by == authStore().user?.user_id) &&
+        usePermission().hasPermission('WIN:WIN Reports.update-own')) ||
+      usePermission().hasPermission('WIN:WIN Reports.update-all')
+    )
+  }
+
+  function checkIfAuthCanDelete(win_win_report: WinWinReport) {
+    return (
+      ((win_win_report.facilitator_id === authStore().user?.user_id ||
+      win_win_report.created_by == authStore().user?.user_id) &&
+        usePermission().hasPermission('WIN:WIN Reports.delete-own')) ||
+      usePermission().hasPermission('WIN:WIN Reports.delete-all')
+    )
+  }
+
   return {
     checkIfAuthCanStartSession,
-    checkIfAuthCanView
+    checkIfAuthIsParticipantOf,
+
+    // view, edit delete permissions
+    checkIfAuthCanView,
+    checkIfAuthCanEdit,
+    checkIfAuthCanDelete,
   }
 }

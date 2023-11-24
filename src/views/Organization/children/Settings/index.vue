@@ -1,5 +1,5 @@
 <template>
-  <div class="flex h-full">
+  <div class="flex h-full" v-admin possiblyRenderUnableToAccessPage>
     <div class="p-4 h-full flex-grow flex flex-col">
       <div class="mb-4">
         <BreadCrumb />
@@ -47,6 +47,7 @@ import BreadCrumb from '@/components/atomic-design/atoms/BreadCrumb.vue'
 
 const menus = [
   { route: 'settings.general', label: 'General' },
+  { route: 'settings.roles', label: 'Roles and Permissions' },
   { route: 'settings.macro_instructions', label: 'Macro Instructions' },
   { route: 'settings.reels', label: 'Video Reels' },
 ]

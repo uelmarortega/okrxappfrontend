@@ -1,6 +1,6 @@
 <template>
-  <div class="relative">
-    <Table ref="table" :items="items" :identifierField="identifierField" class="border bg-white" :class="tableClass">
+  <div class="relative border">
+    <Table ref="table" :items="items" :identifierField="identifierField" class="bg-white" :class="tableClass">
       <template v-slot:header>
         <slot name="header" />
       </template>
@@ -8,10 +8,15 @@
         <slot name="body" v-bind="row" />
       </template>
     </Table>
-    <div v-if="items.length === 0" class="text-center p-8 text-gray-600 text-base border bg-white">
+    <div v-if="!initialLoaded && isLoading" class="flex bg-white border-b">
+      <div class="mx-auto p-4">
+        <Spinner size="10" />
+      </div>
+    </div>
+    <div v-else-if="items.length === 0 && !isLoading" class="text-center p-8 text-gray-600 text-base border-b bg-white">
       {{ noResultMessage }}
     </div>
-    <div class="flex items-center justify-between px-5 py-2 border-x border-b bg-white">
+    <div class="flex items-center justify-between px-5 py-2 bg-white">
       <p class="text-sm text-gray-600">
         <span class="text-primary">{{ meta?.total ?? 0 }}</span> found
       </p>
@@ -36,25 +41,12 @@
         <div class="h-2.5 bg-gray-600 rounded-full w-8/12 animate-pulse" />
       </div>
     </div>
-    <table v-else-if="isLoading" class="absolute w-full top-0 bg-white">
-      <thead class="border-b bg-[#F9FAFC]">
-        <th v-for="i in 5" :key="i" class="p-5 border">
-          <div class="h-2.5 bg-gray-200 rounded-full w-8/12 animate-pulse" />
-        </th>
-      </thead>
-      <tbody>
-        <tr v-for="i in 3" :key="i" class="border">
-          <td v-for="i in 5" :key="i" class="border px-5 py-8">
-            <div class="h-2.5 bg-gray-200 rounded-full w-9/12 animate-pulse" />
-          </td>
-        </tr>
-      </tbody>
-    </table>
   </div>
 </template>
 <script setup>
 import axios from 'axios'
 import { computed, onMounted, ref, watch, onUnmounted } from 'vue'
+import { Spinner } from 'flowbite-vue'
 import Table from '@/components/atomic-design/atoms/Table.vue'
 import Pagination from '@/components/atomic-design/atoms/Pagination.vue'
 // import { Pagination } from 'flowbite-vue'
@@ -138,7 +130,9 @@ const fetch = async (page = 1) => {
 }
 
 function scrollTop() {
-  table.value.$el.closest('.ps').scrollTop = 0
+  if (table.value.$el.closest('.ps')) {
+    table.value.$el.closest('.ps').scrollTop = 0
+  }
 }
 
 onMounted(() => {

@@ -1,14 +1,19 @@
-import type Model from "@/enum/modules/Model"
+import type Model from '@/enum/modules/Model'
+import useHuddle from './Huddle/useHuddle'
+import useOneOnOne from './OneOnOne/useOneOnOne'
+import usePermission from '../usePermission'
+import useRetrospective from './Retrospective/useRetrospective'
+import useWinWinReport from './WinWinReport/useWinWinReport'
+import useReportOut from './ReportOut/useReportOut'
 
 export default function useModule() {
   function getModuleLink(id: number, type: Model) {
     switch (type) {
       case 'huddle':
-        return{
+        return {
           name: 'huddle.main',
           params: { huddle_id: id }
         }
-        break
       case 'one_on_one':
         return {
           name: 'one_on_one.main',
@@ -34,6 +39,6 @@ export default function useModule() {
   }
 
   return {
-    getModuleLink
+    getModuleLink,
   }
 }

@@ -1,16 +1,20 @@
 <template>
   <div>
-    <div class="p-6 flex">
-      <div class="text-lg font-semibold">Video Reels</div>
+    <div class="p-6 flex items-center">
+      <div class="text-lg font-semibold mr-3">Video Reels</div>
+      <Input v-model="query.search"
+        class="text-sm border border-gray-300 rounded-md py-2 px-3 focus:ring focus:ring-blue-300 focus:border-blue-300"
+        placeholder="Search Video Reel" :debounce="500" style="width: 280px" />
       <div class="ml-auto">
         <Button @click="create">
-          <Fa :icon="['fal', 'plus']" class="mr-2"/>
+          <Fa :icon="['fal', 'plus']" class="mr-2" />
           Add
         </Button>
       </div>
     </div>
 
-    <Table @loaded="handleLoaded" ref="table" :query="query" :ajaxUrl="'reels'" identifierField="reel_id" tableClass="border-x-0">
+    <Table @loaded="handleLoaded" ref="table" :query="query" :ajaxUrl="'reels'" identifierField="reel_id"
+      class="border-x-0">
       <template v-slot:header>
         <tr class="bg-gray-50 th:border-r">
           <th class="px-4 py-2 text-gray-700 border-r font-bold text-base">Preview</th>
@@ -62,6 +66,7 @@ import { useDateFormatter } from '@/composables/utils/useDateFormatter';
 
 // common components
 import Table from '@/components/atomic-design/molecules/Table.vue'
+import Input from '@/components/atomic-design/atoms/Input.vue'
 
 // relative components
 import Caption from './components/Caption.vue'
@@ -77,8 +82,8 @@ const query = ref({
   search: null,
   eager_loads: ['creator.profile', 'files.organization'],
 })
-const table = ref<InstanceType <typeof Table>>()
-const createModal = ref<InstanceType <typeof Create>>()
+const table = ref<InstanceType<typeof Table>>()
+const createModal = ref<InstanceType<typeof Create>>()
 
 // methods
 function reload() {

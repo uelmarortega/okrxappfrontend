@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div v-permission="'WIN:WIN Reports.create'" possiblyRenderUnableToAccessPage>
     <Create :menus="menuItems" :module-name="moduleName" :module-list="moduleList" :form="form"
       :store="winWinReportStore()" @successful="(data) =>
         router.push({

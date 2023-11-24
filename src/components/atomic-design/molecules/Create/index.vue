@@ -79,11 +79,7 @@
                 </RouterLink>
               </div>
             </div>
-            <router-view class="p-6 grow" :form="form" v-slot="{ Component }">
-              <keep-alive>
-                <component :is="Component" />
-              </keep-alive>
-            </router-view>
+            <router-view class="p-6 grow" :form="form" />
           </div>
 
           <div class="border-t border-b p-3 flex items-center">
