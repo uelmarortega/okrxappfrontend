@@ -1,7 +1,7 @@
 <template>
   <div>
     <Update :menus="menuItems" :module-name="moduleName" :module-list="moduleList" :title="title" :form="form"
-      @delete="handleDelete" />
+      :show-save-button="false" @delete="handleDelete" />
   </div>
 </template>
 
