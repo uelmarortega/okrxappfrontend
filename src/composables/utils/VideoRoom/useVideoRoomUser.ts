@@ -30,9 +30,19 @@ export default function useVideoRoomUser(user_id: number) {
       )
   )
   const soundMeter = computed(() => {
-    return isSelf.value
-      ? videoRoomStore().webrtc?.mainHandle?.soundMeter
-      : audioRemoteFeed.value?.soundMeter
+    if (!isMuted.value) {
+      return isSelf.value
+        ? videoRoomStore().webrtc?.mainHandle?.soundMeter
+        : audioRemoteFeed.value?.soundMeter
+    }
+    return
+  })
+  const isConnecting = computed(() => {
+    if (isSelf.value) {
+      return videoRoomStore().webrtc?.mainHandle?.state != IceState.Connected
+    } else {
+      return audioRemoteFeed.value && audioRemoteFeed.value.state != IceState.Connected
+    }
   })
   const isConnected = computed(() => {
     if (isSelf.value) {
@@ -64,6 +74,7 @@ export default function useVideoRoomUser(user_id: number) {
     soundMeter,
     isConnected,
     isSpeaking,
-    isMuted
+    isMuted,
+    isConnecting
   }
 }

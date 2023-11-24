@@ -1,5 +1,5 @@
 <template>
-  <button @click="submit" class="rounded-full h-[25px] w-[25px] bg-white border">
+  <button @click="submit" class="rounded-full h-[20px] w-[20px] bg-white border">
     <Fa v-if="form.is_children_visible" :icon="['fal', 'chevron-up']" />
     <Fa v-else :icon="['fal', 'chevron-down']" />
   </button>

@@ -10,13 +10,13 @@
       </div>
     </div>
     <Draggable v-show="expanded" class="relative min-h-[50px]" :list="memberHuddleUsers" @sorted="handleSorted"
-      group="huddle_users" identifier-field="huddle_user_id">
+      :sort="!readonly" group="huddle_users" identifier-field="huddle_user_id">
       <template v-slot:body="{ item }">
         <HuddleUser :huddle-user="item" :huddle="huddle" :selectable="false" />
       </template>
     </Draggable>
 
-    <AddMembers :huddle="huddle" :role="HuddleUserRole.Observer" :huddleUsers="huddleUsers" />
+    <AddMembers v-if="!readonly" :huddle="huddle" :role="HuddleUserRole.Observer" :huddleUsers="huddleUsers" />
   </div>
 </template>
 <script setup lang="ts">
@@ -45,6 +45,9 @@ const props = defineProps({
   huddle: {
     type: Object as PropType<Huddle>,
     required: true
+  },
+  readonly: {
+    type: Boolean
   }
 })
 

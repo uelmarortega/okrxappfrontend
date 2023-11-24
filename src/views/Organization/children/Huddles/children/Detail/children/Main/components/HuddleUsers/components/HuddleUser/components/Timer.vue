@@ -2,27 +2,16 @@
   <div v-if="sessionAttendance" class="flex items-center">
     <div class="text-gray-400 text-sm">{{ allocatedMinutes }} minutes</div>
     <div v-if="session?.status == SessionStatus.InProgress">
-      <button
-        @click="toggleTimer"
-        class="block relative ml-2 h-[14px] w-[14px] rounded-full text-inherit focus:ring-4 focus:ring-blue-200"
-      >
-        <Fa
-          v-if="timer?.status == TimerStatus.InProgress"
-          class="absolute-center text-danger"
-          :icon="['fal', 'circle-stop']"
-        />
+      <button @click="toggleTimer"
+        class="block relative ml-2 h-[14px] w-[14px] rounded-full text-inherit focus:ring-4 focus:ring-blue-200">
+        <Fa v-if="timer?.status == TimerStatus.InProgress" class="absolute-center text-danger"
+          :icon="['fal', 'circle-stop']" />
         <Fa v-else class="absolute-center" :icon="['fal', 'circle-play']" />
       </button>
     </div>
-    <div
-      v-if="timer"
-      class="progress-line absolute w-full h-[1px] bg-gray-300 left-0 bottom-[-5px]"
-    >
-      <div
-        :style="`width: ${progress}%`"
-        :class="timer?.status == TimerStatus.InProgress ? 'bg-success' : 'bg-gray-400'"
-        class="thumb absolute top-[50%] translate-y-[-50%] left-0 h-[2px]"
-      ></div>
+    <div v-if="timer" class="progress-line absolute w-full h-[1px] bg-gray-300 left-0 bottom-[-5px]">
+      <div :style="`width: ${progress}%`" :class="timer?.status == TimerStatus.InProgress ? 'bg-success' : 'bg-gray-400'"
+        class="thumb absolute translate-y-[-50%] left-0 h-[2px]"></div>
     </div>
   </div>
 </template>
@@ -41,6 +30,7 @@ import TimerPurpose from '@/enum/modules/timer/TimerPurpose'
 import useTimer from '@/composables/utils/Timer/useTimer'
 import { sessionStore } from '@/stores/session/session'
 import SessionStatus from '@/enum/modules/session/SessionStatus'
+import useStopRunningTimer from '@/composables/utils/Timer/useStopRunningTimer'
 
 const props = defineProps({
   huddleUser: {
@@ -99,7 +89,7 @@ const form = ref<Form>(
 )
 
 // methods
-function toggleTimer() {
+async function toggleTimer() {
   form.value.timerable_id = sessionAttendance.value?.session_attendance_id
   form.value.timerable_type = 'session_attendance'
   form.value.allocated_time = allocatedTimeInMilliseconds.value
@@ -115,9 +105,13 @@ function toggleTimer() {
   }
 
   if (timer.value) {
-    timerStore().patch(timer.value.timer_id, form.value, null, true)
+    await timerStore().patch(timer.value.timer_id, form.value, null, true)
   } else {
-    timerStore().post(form.value)
+    await timerStore().post(form.value)
+  }
+
+  if (timer.value?.status == TimerStatus.InProgress) {
+    useStopRunningTimer().stopRunningCountdownTimer(timer.value)
   }
 }
 </script>
