@@ -38,7 +38,7 @@
       <ProvinceState
         :address="permanent_address"
         @changeStateValue="setPermanentStateValue"
-        :for="'permanent_state_address'"
+        :forContent="'permanent_state_address'"
       />
       <div class="w-[50%]">
         <p class="mb-1 text-gray-600">Region</p>
@@ -56,7 +56,7 @@
     <div class="w-full flex">
       <Country
         :address="permanent_address"
-        :for="'permanent_country_address'"
+        :forContent="'permanent_country_address'"
         @selectedCountryOption="setPermanentCountryValue"
       />
       <div class="w-[50%]">
@@ -143,6 +143,7 @@ function setPermanentStateValue(value: any) {
 }
 
 function setPermanentCountryValue(value: any) {
+  console.log(value)
   if (value.for === 'permanent_country_address') {
     permanent_address.value.country = value.value
     updateProfile()
