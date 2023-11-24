@@ -84,7 +84,7 @@
 </template>
 <script setup lang="ts">
 //npm dependencies
-import { ref, computed, type PropType } from 'vue'
+import { ref, computed } from 'vue'
 import { Spinner } from 'flowbite-vue'
 // lib
 import Form from '@/lib/Form'

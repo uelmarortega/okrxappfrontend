@@ -66,9 +66,11 @@ export default {
     }
   },
   computed: {
+    // @vue-ignore
     minDate() {
       return addDays(parseISO(this.startDate), 1)
     },
+    // @vue-ignore
     maxDate() {
       return parseISO(this.endDate)
     },
@@ -94,6 +96,7 @@ export default {
     waypointString() {
       return this.waypoint.target_date + '-' + this.waypoint.value + '-' + this.waypoint.target_value
     },
+    // @vue-ignore
     previousWaypoint() {
       if (this.index > 0) {
         for (var i = this.index - 1; i > -1; i--) {
@@ -103,6 +106,7 @@ export default {
         }
       }
     },
+    // @vue-ignore
     nextWaypoint() {
       if (this.index < this.waypoints.length - 1) {
         for (var i = this.index + 1; i < this.waypoints.length; i++) {
@@ -112,6 +116,7 @@ export default {
         }
       }
     },
+    // @vue-ignore
     minDate() {
       if (this.previousWaypoint?.target_date) {
         var date = addDays(parseISO(this.previousWaypoint.target_date), 1)
@@ -119,6 +124,7 @@ export default {
         return format(date, 'yyyy-MM-dd')
       }
     },
+    // @vue-ignore
     maxDate() {
       if (this.nextWaypoint?.target_date) {
         var date = subDays(parseISO(this.nextWaypoint.target_date), 1)

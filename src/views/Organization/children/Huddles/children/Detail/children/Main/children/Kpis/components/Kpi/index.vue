@@ -38,7 +38,7 @@
 <script setup lang="ts">
 
 //npm dependencies
-import { ref, computed, type PropType } from 'vue'
+import { ref, computed } from 'vue'
 import { parseISO } from 'date-fns'
 
 //common components

@@ -33,7 +33,6 @@ export default {
       return this.waypoints.filter(i => !isNaN(useFloat().customParseFloat(i.target_value)))
     },
     chartConfig() {
-      var vue = this
       var config = {
         type: 'line',
         data: {
@@ -129,11 +128,14 @@ export default {
 
       return datasets
     },
+    // @vue-ignore 
     firstWaypoint() {
       if (this.validWaypoints.length > 0) {
         return this.validWaypoints[0]
       }
     },
+
+    // @vue-ignore 
     lastWaypoint() {
       if (this.validWaypoints.length > 0) {
         return this.validWaypoints[this.validWaypoints.length - 1]
@@ -210,8 +212,8 @@ export default {
 
             tolerance = (target_diff / current_target) * 100
           } else {
-            var target_diff = current_target - data.value
-            tolerance = (target_diff / current_target) * 100
+            var target_diff1 = current_target - data.value
+            tolerance = (target_diff1 / current_target) * 100
           }
         }
 

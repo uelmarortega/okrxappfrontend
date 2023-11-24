@@ -25,13 +25,13 @@
 // npm dependencies
 import { format } from 'date-fns'
 import { parseISO } from 'date-fns/fp'
-import Swal from 'sweetalert2'
+// import Swal from 'sweetalert2'
 
 // local components
 import WaypointItem from './components/WaypointItem'
 
 // lib
-import Form from '@/lib/Form'
+// import Form from '@/lib/Form'
 
 // store
 import { kpiWaypointStore } from '@/stores/kpi/kpi_waypoint'
@@ -74,11 +74,13 @@ export default {
         }
       ]
     },
+    // @vue-ignore
     waypointStartDate() {
       if (this.validWaypoints.length > 0) {
         return this.validWaypoints[0].target_date
       }
     },
+    // @vue-ignore
     waypointEndDate() {
       if (this.validWaypoints.length > 0) {
         return this.validWaypoints[this.validWaypoints.length - 1].target_date
@@ -170,7 +172,7 @@ export default {
 
     window.addEventListener('resize', this.tableResizeEventHandler)
   },
-  beforeDestroy() {
+  beforeUnmount() {
     window.removeEventListener('resize', this.tableResizeEventHandler)
   },
   watch: {
