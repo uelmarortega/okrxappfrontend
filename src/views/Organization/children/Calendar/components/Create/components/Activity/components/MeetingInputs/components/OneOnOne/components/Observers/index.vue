@@ -48,7 +48,7 @@ function add() {
 }
 
 function remove(observer: any) {
-  props.form.observers = props.form.observers.filter((item) => item.user.user_id !== observer)
+  props.form.observers = props.form.observers.filter((item: any) => item.user.user_id !== observer)
 }
 
 function handleSelected(item: any) {
