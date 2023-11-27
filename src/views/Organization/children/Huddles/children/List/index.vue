@@ -17,7 +17,7 @@
     </div>
 
     <div class="p-3 pt-0">
-      <Table v-if="!noData" ref="jobPostTable" :query="query" :ajaxUrl="'huddles'" identifierField="huddle_id"
+      <Table v-if="!noData" ref="table" :query="query" :ajaxUrl="'huddles'" identifierField="huddle_id"
         @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded">
         <template v-slot:header>
           <tr class="bg-gray-50 text-center th:border-r">
@@ -67,7 +67,7 @@
             <ClientName :huddle="row" />
           </td>
           <td class="border-r border-b text-base py-2 px-4">
-            <MemberListView :members="row.huddle_users" :moduleType="'huddle'" />
+            <Members :huddle="row" />
           </td>
           <td class="border-r border-b text-base py-2 px-4 text-center">
             <DaysInput :value="getFrequencyDays(row)" readOnly />
@@ -80,8 +80,8 @@
           <td class="border-r border-b text-base py-2 px-4 text-center">
             <Attendance :huddle="row" />
           </td>
-          <td class="border-r border-b text-base py-2 px-4 text-center">
-            <Action :huddle="row" />
+          <td class="border-r border-b text-base py-2 px-4">
+            <Action :huddle="row" @removed="reload" />
           </td>
         </template>
       </Table>
@@ -103,7 +103,6 @@ import { huddleStore } from '@/stores/huddle/huddle'
 // common components
 import TimeSchedule from '@/components/atomic-design/atoms/TimeSchedule.vue'
 import Table from '@/components/atomic-design/molecules/Table.vue'
-import MemberListView from '@/components/atomic-design/molecules/MemberListView/index.vue'
 
 // relative components
 import ClientName from './components/ClientName.vue'
@@ -111,7 +110,10 @@ import DaysInput from './components/DaysInput/index.vue'
 import Filters from './components/Filters/index.vue'
 import Action from './components/Action.vue'
 import Attendance from './components/Attendance.vue'
+import Members from './components/Members/index.vue'
 
+// state
+const table = ref<InstanceType<typeof Table>>()
 const route = useRoute()
 const router = useRouter()
 const noData = ref(false)
@@ -123,9 +125,7 @@ const query = ref({
   department_id: null,
   order_direction: 'ASC',
   eager_loads: [
-    'huddleUsers',
-    'huddleUsers.user',
-    'huddleUsers.user.profile',
+    'limitedHuddleUsers.user.profile',
     'department',
     'schedule',
     'huddleClient',
@@ -135,6 +135,7 @@ const query = ref({
     'authHuddleUser',
   ],
   eager_load_counts: [
+    'huddleUsers',
     'presentAttendances',
     'absentAttendances',
     'vacationLeaveAttendances',
@@ -160,6 +161,9 @@ function getFrequencyDays(huddle: any) {
   var schedule = huddle.schedule
 
   return schedule?.frequency_days
+}
+function reload() {
+  table.value?.fetch()
 }
 
 watch(

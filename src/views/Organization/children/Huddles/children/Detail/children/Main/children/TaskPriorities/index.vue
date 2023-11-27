@@ -27,28 +27,31 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed } from 'vue'
+import { computed, type PropType } from 'vue'
 import { format, parseISO } from 'date-fns'
+
+// types
+import type { Huddle } from '@/types/Huddle/Huddle'
 
 // store
 import { huddleUserStore } from '@/stores/huddle/huddle_user'
 import { taskPriorityStore } from '@/stores/task/task_priority'
+import { sessionStore } from '@/stores/session/session'
 
 // relative components
 import V135Model from './components/135Model/index.vue'
 import DateNavigation from './components/DateNavigation/index.vue'
-import { sessionStore } from '@/stores/session/session'
 
 const props = defineProps({
   huddle: {
-    type: Object,
+    type: Object as PropType<Huddle>,
     required: true
   }
 })
 
 // computed
 const currentHuddleUser = computed((): any =>
-  huddleUserStore().entries.find((i: any) => i.user_id === sessionStore().meta?.current_user_id)
+  huddleUserStore().entries.find((i: any) => i.huddle_id === props.huddle.huddle_id && i.user_id === sessionStore().meta?.current_user_id)
 )
 const taskPriorityFormat = computed(
   () => currentHuddleUser?.value?.task_priority_format || props.huddle.task_priority_format

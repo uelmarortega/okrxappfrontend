@@ -44,12 +44,12 @@
             >
               Number of Huddles
             </th>
-            <th
+            <!-- <th
               style="width: 350px"
               class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base"
             >
               Overall Attendance Rate
-            </th>
+            </th> -->
             <th
               style="width: 350px"
               class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base"
@@ -76,7 +76,7 @@
             ><span v-else>Unassigned</span>
           </td>
           <td class="border-r border-b text-base py-2 px-4 text-center">{{ row.huddles_count }}</td>
-          <td class="border-r border-b text-base py-2 px-4 text-center">undefined</td>
+          <!-- <td class="border-r border-b text-base py-2 px-4 text-center">undefined</td> -->
           <td class="border-r border-b text-base py-2 px-4 text-center">
             {{ row.active_assigned_tasks_count }}
           </td>

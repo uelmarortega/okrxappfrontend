@@ -2,10 +2,11 @@
   <div>
     <Textarea
       v-model="form[field]"
-      :class="form.errors.has(field) ? ' border-danger' : ''"
+      :class="form.errors.has(field) ? ' !border-danger' : ''"
       :placeholder="placeholder"
       :autocomplete="autocomplete"
       :readonly="readonly"
+      :disabled="disabled"
       :name="field"
     />
     <div
@@ -40,6 +41,9 @@ defineProps({
   },
   readonly: {
     type: Boolean
-  }
+  },
+  disabled: {
+    type: Boolean
+  },
 })
 </script>

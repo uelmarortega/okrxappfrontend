@@ -1,14 +1,13 @@
-import type Model from "@/enum/modules/Model"
+import type Model from '@/enum/modules/Model'
 
 export default function useModule() {
   function getModuleLink(id: number, type: Model) {
     switch (type) {
       case 'huddle':
-        return{
+        return {
           name: 'huddle.main',
           params: { huddle_id: id }
         }
-        break
       case 'one_on_one':
         return {
           name: 'one_on_one.main',
@@ -34,6 +33,6 @@ export default function useModule() {
   }
 
   return {
-    getModuleLink
+    getModuleLink,
   }
 }

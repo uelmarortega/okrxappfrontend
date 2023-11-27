@@ -12,10 +12,11 @@
                     class=" overflow-y-auto max-h-full"
                     v-else-if="hasNotification"
                 >
-                    <div v-for="notification in notificationStore().entries" :key="notification.notification_id">
-                        <HuddleNotification :notification="notification" v-if="isMatch('huddle', notification.type)" />
-                        <WinWinNotification :notification="notification" v-if="isMatch('win_win', notification.type)" />
-                    </div>
+                <div v-for="(notification, index) in notificationStore().entries" :key="'notification_id' ? notification['notification_id'] : index" @click="$emit('closeNotification')">
+                    <HuddleNotification :notification="notification" v-if="isMatch('huddle', notification.type)" />
+                    <OneOnOne  :notification="notification" v-if="isMatch('one_on_one', notification.type)" />
+                    <WinWinNotification :notification="notification" v-if="isMatch('win_win', notification.type)" />
+                </div>
               
                 </div>
                 <div class="p-4" v-else>
@@ -29,7 +30,7 @@
 </template>
 <script setup lang="ts">
 //npm
-import { ref, computed} from 'vue';
+import { ref, computed, onMounted} from 'vue';
 import { useInfiniteScroll,  onClickOutside} from '@vueuse/core'
 //store
 import { notificationStore } from '@/stores/notification';
@@ -38,6 +39,7 @@ import LoaderPlaceholder from '../components/LoaderPlaceHolder.vue';
 //related component
 import HuddleNotification from './Huddle/index.vue'
 import WinWinNotification from './WinWin/index.vue'
+import OneOnOne from './OneOneOne/index.vue'
 
 const scrollbar = ref<HTMLElement | null>(null)
 const notificationPanel = ref(null)
@@ -68,6 +70,7 @@ function isMatch(component:string, type: any){
     var notification_types = {
         "huddle" : "App\\Notifications\\Huddle",
         "win_win" : "App\\Notifications\\WinWin",
+        "one_on_one" : "App\\Notifications\\OneOnOne",
     }
     return type.includes(notification_types[component as keyof typeof notification_types])
 }
@@ -83,6 +86,15 @@ function notificationShow(){
 
 defineExpose({
     notificationShow
+})
+
+onMounted(async() =>{
+    if(notificationStore().entries.length === 0){
+        fetch()
+    }else{
+        isLoaded.value = true
+    }
+    
 })
 
 </script>

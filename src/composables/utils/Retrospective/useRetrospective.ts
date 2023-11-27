@@ -23,6 +23,7 @@ export default function useRetrospective() {
 
   return {
     checkIfAuthCanStartSession,
-    checkIfAuthCanView
+    checkIfAuthCanView,
+    getAuthRetrospectiveUser
   }
 }

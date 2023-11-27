@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div v-permission="'Huddles.create'" possiblyRenderUnableToAccessPage>
     <Create
       :menus="menuItems"
       :module-name="moduleName"

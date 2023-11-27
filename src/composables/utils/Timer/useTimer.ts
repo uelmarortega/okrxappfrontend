@@ -69,10 +69,15 @@ export default function useTimer() {
     return ('00' + num).slice(-2)
   }
 
+  function getRunningTimers() {
+    return timerStore().entries.filter(i => i.status === TimerStatus.InProgress)
+  }
+
   return {
     getTotalTimeRun,
     getTimeRunString,
     getTimerClasses,
-    getTimeLeft
+    getTimeLeft,
+    getRunningTimers
   }
 }

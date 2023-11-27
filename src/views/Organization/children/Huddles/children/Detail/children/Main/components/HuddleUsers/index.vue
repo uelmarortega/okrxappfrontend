@@ -28,5 +28,5 @@ const props = defineProps({
 const huddleUsers = computed(() =>
   huddleUserStore().entries.filter((i: any) => i.huddle_id == props.huddle.huddle_id).sort((a: any, b: any) => a.order - b.order)
 )
-const hasWriteAccess = computed(() => useHuddle().checkIfAuthCanEditHuddle(props.huddle))
+const hasWriteAccess = computed(() => useHuddle().checkIfAuthCanEdit(props.huddle))
 </script>

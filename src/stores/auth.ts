@@ -37,7 +37,8 @@ export const authStore = defineStore({
     getRedirectUrl() {
       return axios.get(import.meta.env.VITE_BACKEND_URL + '/auth/redirect', {
         params: {
-          client_id: import.meta.env.VITE_PASSPORT_CLIENT_ID
+          client_id: import.meta.env.VITE_PASSPORT_CLIENT_ID,
+          redirect_uri: import.meta.env.VITE_APP_URL+'/auth/callback'
         }
       })
     },
@@ -201,7 +202,7 @@ export const authStore = defineStore({
      */
     getUserRoles() {
       return new Promise((resolve) => {
-        axios.get(import.meta.env.VITE_BACKEND_URL + '/api/user_roles').then(({ data }) => {
+        axios.get(import.meta.env.VITE_BACKEND_URL + '/api/user/roles').then(({ data }) => {
           this.roles = data.data
           resolve(data)
         })

@@ -1,11 +1,13 @@
 <template>
-    <router-link :to="notificationRedirectRoute" class="flex" >
-        <UserAvatar
-            :user="notifier"
-            :size="45"
-            class="w-[45px] h-[45px] items-center"
-          />
-        <div class="ml-3">
+    <router-link :to="notificationRedirectRoute" class="flex flex-row" >
+        <div class="w-[60px]">
+            <UserAvatar
+                :user="notifier"
+                :size="45"
+                class="w-[45px] h-[45px] items-center"
+            />
+        </div>
+        <div class="w-[310px]">
             <span class="text-[0.78rem] text-[#535A78]"><b>{{notifier.profile.first_name}} {{notifier.profile.last_name}}</b> added you as an observer in <b>{{notification.data.huddle_name}}</b></span>
             <div class="text-xs text-gray-500">{{currentDate}}</div>
         </div>

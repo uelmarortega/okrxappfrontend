@@ -6,6 +6,7 @@
       @change:input-value="filterStates"
       :display-name="'name'"
       @selectedOption="selectedState"
+      :for="forContent"
     >
       <template #selected>
         <div class="flex">
@@ -42,7 +43,7 @@ const props = defineProps({
     type: Object,
     required: true
   },
-  for: {
+  forContent: {
     type: String,
     required: true
   }
