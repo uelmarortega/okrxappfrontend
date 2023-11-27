@@ -2,31 +2,38 @@ image: node:16.17.0
 
 definitions:
   steps:
-    - step: &testbuild
+    - step: &test
+        name: Test
+        script:
+          - npm i
+          - npm run lint
+        artifacts:
+          - node_modules/**
+          - dist/**
+    - step: &build
         name: Build
         script:
           - cp .npmrc.pipeline .npmrc
           - cp .env.pipeline .env
-          - npm i
-          - npm run lint
-          - yarn build
-        artifacts:
-          - node_modules/**
-          - dist/**
+          - npm run build
 
 
 pipelines:
   default:
-     - step: *testbuild
+     - step: *test
+     - step: *build
 
   branches:
     dev-master:
-      - step: *testbuild
+      - step: *test
 
       - step:
           name: Deploy
           deployment: development
           script:
+            - cp .npmrc.pipeline .npmrc
+            - cp .env.pipeline .env
+            - npm run build
             - pipe: atlassian/aws-s3-deploy:1.1.0
               variables:
                 AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID # Optional if already defined in the context or OIDC used.
@@ -42,12 +49,15 @@ pipelines:
                 AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION
                 DISTRIBUTION_ID: 'ESZV0WUCN76QA'
     staging:
-      - step: *testbuild
+      - step: *test
 
       - step:
           name: Deploy
           deployment: staging
           script:
+            - cp .npmrc.pipeline .npmrc
+            - cp .env.pipeline .env
+            - npm run build
             - pipe: atlassian/aws-s3-deploy:1.1.0
               variables:
                 AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID # Optional if already defined in the context or OIDC used.
