@@ -8,7 +8,7 @@
     </div>
     <div
       ref="dummy"
-      class="fixed bg-gray-900 transition-all duration-500 z-10 rounded"
+      class="fixed bg-gray-900 transition-all duration-300 z-10 rounded min-w-[114px]"
       style="display: none"
     ></div>
 
@@ -296,8 +296,12 @@ function recalibrate() {
 }
 function setInitialPosition() {
   positionFloatingVideoFeed(64, 10)
+
+  if (isVideoFeedMinimized.value) {
+    minimize(true, true)
+  }
 }
-function minimize(bool: boolean) {
+function minimize(bool: boolean, dont_animate?: boolean) {
   if (bool) {
     const bounding_rect = floatingVideoFeed.value?.getBoundingClientRect()
     savedCoordinates.value = {
@@ -316,7 +320,7 @@ function minimize(bool: boolean) {
         dummy.value.style.left = savedCoordinates.value.left + 'px'
         dummy.value.style.height = savedCoordinates.value.height + 'px'
         dummy.value.style.width = savedCoordinates.value.width + 'px'
-        dummy.value.style.display = 'block'
+        dummy.value.style.display = dont_animate ? 'none' : 'block'
         setTimeout(() => {
           // copy position from control element to dummy
           const bounding_rect = control.getBoundingClientRect()

@@ -1,5 +1,5 @@
 <template>
-  <div class="flex items-center">
+  <div class="flex items-center justify-end">
     <JoinBtn :sessionableId="oneOnOne.one_on_one_id" :sessionableType="Model.OneOnOne" />
     <router-link :to="{ name: 'one_on_one.main', params: { one_on_one_id: oneOnOne.one_on_one_id } }"
       class="whitespace-nowrap border px-3 py-1 rounded text-primary bg-white">

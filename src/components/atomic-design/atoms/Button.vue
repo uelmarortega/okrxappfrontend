@@ -8,7 +8,7 @@ import { computed, type PropType } from 'vue'
 
 const props = defineProps({
   variant: {
-    type: String as PropType<'primary' | 'secondary' | 'danger' | 'warning' | 'success'>,
+    type: String as PropType<'primary' | 'secondary' | 'danger' | 'warning' | 'success' | 'light'>,
     default: 'primary'
   },
   size: {
@@ -25,28 +25,30 @@ const variantClass = computed(() => {
   if (!props.outlined) {
     switch (props.variant) {
       case 'primary':
-        return 'text-white bg-blue-600 hover:bg-blue-700 focus:ring-4 focus:ring-blue-200 rounded-lg dark:bg-blue-600 dark:hover:bg-blue-500 focus:outline-none dark:focus:ring-blue-600'
+        return 'text-white bg-blue-600 hover:bg-blue-700 focus:ring-4 focus:ring-blue-200 rounded dark:bg-blue-600 dark:hover:bg-blue-500 focus:outline-none dark:focus:ring-blue-600'
       case 'danger':
-        return 'text-white bg-red-500 hover:bg-red-600 focus:ring-4 focus:ring-red-200 rounded-lg dark:bg-red-600 dark:hover:bg-red-500 focus:outline-none dark:focus:ring-red-600'
+        return 'text-white bg-red-500 hover:bg-red-600 focus:ring-4 focus:ring-red-200 rounded dark:bg-red-600 dark:hover:bg-red-500 focus:outline-none dark:focus:ring-red-600'
       case 'warning':
-        return 'text-white bg-yellow-500 hover:bg-yellow-600 focus:ring-4 focus:ring-yellow-200 rounded-lg dark:bg-yellow-600 dark:hover:bg-yellow-500 focus:outline-none dark:focus:ring-yellow-600'
+        return 'text-white bg-yellow-500 hover:bg-yellow-600 focus:ring-4 focus:ring-yellow-200 rounded dark:bg-yellow-600 dark:hover:bg-yellow-500 focus:outline-none dark:focus:ring-yellow-600'
       case 'secondary':
-        return 'text-white bg-gray-500 hover:bg-gray-600 focus:ring-4 focus:ring-gray-200 rounded-lg dark:bg-gray-600 dark:hover:bg-gray-500 focus:outline-none dark:focus:ring-gray-600'
+        return 'text-white bg-gray-500 hover:bg-gray-600 focus:ring-4 focus:ring-gray-200 rounded dark:bg-gray-600 dark:hover:bg-gray-500 focus:outline-none dark:focus:ring-gray-600'
       case 'success':
-        return 'text-white bg-green-500 hover:bg-green-600 focus:ring-4 focus:ring-green-200 rounded-lg dark:bg-green-600 dark:hover:bg-green-500 focus:outline-none dark:focus:ring-green-600'
+        return 'text-white bg-success hover:bg-green-600 focus:ring-4 focus:ring-green-200 rounded dark:bg-green-600 dark:hover:bg-green-500 focus:outline-none dark:focus:ring-green-600'
+      case 'light':
+        return 'text-gray-800 border border-gray-200 bg-light hover:bg-gray-200 focus:ring-4 focus:ring-gray-200 rounded dark:bg-gray-600 dark:hover:bg-gray-500 focus:outline-none dark:focus:ring-gray-600'
     }
   } else {
     switch (props.variant) {
       case 'primary':
-        return 'border text-blue-600 border-blue-600 hover:text-white hover:bg-blue-600 focus:ring-4 focus:ring-blue-200 rounded-lg dark:text-blue-600 dark:border-blue-600 dark:hover:text-white dark:hover:bg-blue-500 dark:focus:ring-blue-600 dark:focus:border-blue-600 focus:outline-none'
+        return 'border text-blue-600 border-blue-600 hover:text-white hover:bg-blue-600 focus:ring-4 focus:ring-blue-200 rounded dark:text-blue-600 dark:border-blue-600 dark:hover:text-white dark:hover:bg-blue-500 dark:focus:ring-blue-600 dark:focus:border-blue-600 focus:outline-none'
       case 'danger':
-        return 'border text-red-500 border-red-500 hover:text-white hover:bg-red-500 focus:ring-4 focus:ring-red-200 rounded-lg dark:text-red-500 dark:border-red-500 dark:hover:text-white dark:hover:bg-red-500 dark:focus:ring-red-600 dark:focus:border-red-600 focus:outline-none'
+        return 'border text-red-500 border-red-500 hover:text-white hover:bg-red-500 focus:ring-4 focus:ring-red-200 rounded dark:text-red-500 dark:border-red-500 dark:hover:text-white dark:hover:bg-red-500 dark:focus:ring-red-600 dark:focus:border-red-600 focus:outline-none'
       case 'warning':
-        return 'border text-yellow-500 border-yellow-500 hover:text-white hover:bg-yellow-500 focus:ring-4 focus:ring-yellow-200 rounded-lg dark:text-yellow-500 dark:border-yellow-500 dark:hover:text-white dark:hover:bg-yellow-500 dark:focus:ring-yellow-600 dark:focus:border-yellow-600 focus:outline-none'
+        return 'border text-yellow-500 border-yellow-500 hover:text-white hover:bg-yellow-500 focus:ring-4 focus:ring-yellow-200 rounded dark:text-yellow-500 dark:border-yellow-500 dark:hover:text-white dark:hover:bg-yellow-500 dark:focus:ring-yellow-600 dark:focus:border-yellow-600 focus:outline-none'
       case 'secondary':
-        return 'border text-gray-500 border-gray-500 hover:text-white hover:bg-gray-500 focus:ring-4 focus:ring-gray-200 rounded-lg dark:text-gray-500 dark:border-gray-500 dark:hover:text-white dark:hover:bg-gray-500 dark:focus:ring-gray-600 dark:focus:border-gray-600 focus:outline-none'
+        return 'border text-gray-500 border-gray-500 hover:text-white hover:bg-gray-500 focus:ring-4 focus:ring-gray-200 rounded dark:text-gray-500 dark:border-gray-500 dark:hover:text-white dark:hover:bg-gray-500 dark:focus:ring-gray-600 dark:focus:border-gray-600 focus:outline-none'
       case 'success':
-        return 'border text-green-500 border-green-500 hover:text-white hover:bg-green-500 focus:ring-4 focus:ring-green-200 rounded-lg dark:text-green-500 dark:border-green-500 dark:hover:text-white dark:hover:bg-green-500 dark:focus:ring-green-600 dark:focus:border-green-600 focus:outline-none'
+        return 'border text-green-500 border-green-500 hover:text-white hover:bg-green-500 focus:ring-4 focus:ring-green-200 rounded dark:text-green-500 dark:border-green-500 dark:hover:text-white dark:hover:bg-green-500 dark:focus:ring-green-600 dark:focus:border-green-600 focus:outline-none'
     }
   }
   return
@@ -56,7 +58,7 @@ const sizeClass = computed(() => {
     case 'sm':
       return 'px-2 py-1 text-sm'
     case 'md':
-      return 'px-4 py-2 text-md'
+      return 'py-1 px-2 text-md'
     case 'lg':
       return 'px-6 py-3 text-lg'
   }

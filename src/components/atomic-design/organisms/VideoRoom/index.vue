@@ -85,6 +85,9 @@ const props = defineProps({
   disableFloatingVideoFeedForUserIds: {
     type: Array as PropType<number[]>,
     required: true
+  },
+  isFloatingVideoFeedMinimizedByDefault: {
+    type: Boolean,
   }
 })
 
@@ -131,6 +134,7 @@ function handleJoined() {
 
 onMounted(() => {
   prepareVideoRoom()
+  videoRoomStore().setFloatVideoFeedMinimized(props.isFloatingVideoFeedMinimizedByDefault)
 })
 onUnmounted(() => {
   videoRoomStore().destroyWebrtc()

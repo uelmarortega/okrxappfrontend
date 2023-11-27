@@ -5,7 +5,7 @@
     <Fa class="mr-2" :icon="['fal', 'circle-stop']" />
     Stop
   </button>
-  <div v-else class="rounded border border-warning px-2 bg-warning/10 text-warning font-semibold">
+  <div v-else class="rounded border border-warning px-2 py-1 bg-warning/10 text-warning font-semibold">
     In Progress
   </div>
 </template>

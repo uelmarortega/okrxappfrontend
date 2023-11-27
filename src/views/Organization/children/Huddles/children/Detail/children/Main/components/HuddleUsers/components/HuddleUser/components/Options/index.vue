@@ -1,7 +1,7 @@
 <template>
-  <Popper ref="popper" trigger="click-to-open">
+  <Popper ref="popper" trigger="click-to-toggle">
     <template #trigger>
-      <button class="px-2 hover:text-gray-900 text-gray-600">
+      <button class="px-2 hover:bg-light text-sm hover:text-gray-900 text-gray-600 rounded">
         <Fa :icon="['fas', 'ellipsis-v']" />
       </button>
     </template>

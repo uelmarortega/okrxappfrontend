@@ -24,10 +24,8 @@
       <!-- <Pagination v-model="currentPage" :total-pages="meta?.last_page" show-icons></Pagination> -->
       <div>
         <span class="text-sm text-gray-700 mr-3">Show</span>
-        <select
-          v-model="perPage"
-          class="border-gray-300 bg-white rounded py-0 text-base mt-1 h-[32px] focus:ring-0 focus:outline-none"
-        >
+        <select v-model="perPage"
+          class="border-gray-300 bg-white rounded py-0 text-base mt-1 h-[32px] focus:ring-0 focus:outline-none">
           <option :value="5">5</option>
           <option :value="10">10</option>
           <option :value="15">15</option>
@@ -146,9 +144,16 @@ onUnmounted(() => {
 })
 
 watch(
-  [currentPage, perPage, () => props.query],
+  [currentPage, perPage],
   () => {
     fetch(currentPage.value)
+  },
+  { deep: true }
+)
+
+watch(() => props.query,
+  () => {
+    fetch()
   },
   { deep: true }
 )

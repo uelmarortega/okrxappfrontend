@@ -5,6 +5,7 @@
       v-if="session.status == SessionStatus.InProgress && videoRoom && isLoaded"
       :videoRoom="videoRoom"
       :disableFloatingVideoFeedForUserIds="disableFloatingVideoFeedForUserIds"
+      :isFloatingVideoFeedMinimizedByDefault="isFloatingVideoFeedMinimizedByDefault"
     />
   </div>
 </template>
@@ -37,6 +38,9 @@ const props = defineProps({
   role: {
     type: String,
     required: true
+  },
+  isFloatingVideoFeedMinimizedByDefault: {
+    type: Boolean
   }
 })
 
