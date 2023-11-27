@@ -7,6 +7,7 @@
       :display-icon="true"
       :display-name="'name'"
       @selectedOption="selectedCountry"
+      :for="forContent"
     >
       <template #selected>
         <div class="flex">
@@ -36,7 +37,7 @@ defineProps({
     type: Object,
     required: true
   },
-  for: {
+  forContent: {
     type: String,
     required: true
   }
@@ -56,6 +57,7 @@ const getCountries = (data: any) => {
 }
 
 function selectedCountry(value: any) {
+
   emits('selectedCountryOption', value)
 }
 </script>
