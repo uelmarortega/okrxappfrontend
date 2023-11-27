@@ -2,7 +2,7 @@
   <Popper ref="popper" trigger="click-to-toggle" :referenceProps="{ class: 'inline-block' }">
     <template #trigger>
       <div class="py-2 cursor-pointer">
-        <div class="inline-block bg-white rounded p-1">
+        <div class="inline-block bg-white rounded px-1">
           <div v-if="filter.okrxable_type === 'huddle'" class="p-1">
             <Fa :icon="['fal', 'users']" class="mr-2" />Team Scoreboards
           </div>
