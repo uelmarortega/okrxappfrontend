@@ -45,7 +45,7 @@ pipelines:
                 AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
                 AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION
                 DISTRIBUTION_ID: 'ESZV0WUCN76QA'
-    # staging:
+    staging:
       - step: *testbuild
 
       - step:
