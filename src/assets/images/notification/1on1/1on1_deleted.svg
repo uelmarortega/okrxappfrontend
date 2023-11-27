@@ -1,0 +1,17 @@
+<svg id="Component_3_1" data-name="Component 3 – 1" xmlns="http://www.w3.org/2000/svg" width="37" height="36" viewBox="0 0 37 36">
+  <g id="Ellipse_745" data-name="Ellipse 745" fill="#fff" stroke="#e8e9ee" stroke-width="1">
+    <circle cx="18" cy="18" r="18" stroke="none"/>
+    <circle cx="18" cy="18" r="17.5" fill="none"/>
+  </g>
+  <g id="Group_2580" data-name="Group 2580" transform="translate(10.125 11.318)">
+    <path id="Icon_material-plus-one" data-name="Icon material-plus-one" d="M21.75,8.531v1.738L24.1,9.791v10.12h1.881V7.5Z" transform="translate(-21.75 -7.5)" fill="#1560f6" stroke="#1560f6" stroke-width="1"/>
+    <path id="Icon_material-plus-one-2" data-name="Icon material-plus-one" d="M21.75,8.531v1.738L24.1,9.791v10.12h1.881V7.5Z" transform="translate(-9.983 -7.5)" fill="#1560f6" stroke="#1560f6" stroke-width="1"/>
+    <circle id="Ellipse_626" data-name="Ellipse 626" cx="1.687" cy="1.687" r="1.687" transform="translate(6.886 3.084)" fill="#1560f6"/>
+    <circle id="Ellipse_627" data-name="Ellipse 627" cx="1.687" cy="1.687" r="1.687" transform="translate(6.886 8.829)" fill="#1560f6"/>
+  </g>
+  <circle id="Ellipse_746" data-name="Ellipse 746" cx="8" cy="8" r="8" transform="translate(21)" fill="#ff4e66"/>
+  <g id="Icon_feather-trash" data-name="Icon feather-trash" transform="translate(20.486 0.541)">
+    <path id="Path_2213" data-name="Path 2213" d="M4.5,9h8.026" transform="translate(0 -4.216)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+    <path id="Path_2214" data-name="Path 2214" d="M13.743,4.784v6.243a.892.892,0,0,1-.892.892H8.392a.892.892,0,0,1-.892-.892V4.784m1.338,0V3.892A.892.892,0,0,1,9.729,3h1.784a.892.892,0,0,1,.892.892v.892" transform="translate(-2.108)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+  </g>
+</svg>

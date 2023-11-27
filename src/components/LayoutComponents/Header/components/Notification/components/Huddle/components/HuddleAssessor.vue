@@ -1,9 +1,9 @@
 <template>
-    <router-link :to="notificationRedirectRoute" class="flex" >
-        <div class="w-[50px]">
+    <router-link :to="notificationRedirectRoute" class="flex flex-row" >
+        <div class="w-[60px]">
             <img width="40" src="@/assets/images/notification/huddle/huddle_rate_assign.svg" />
         </div>
-        <div class="ml-2">
+        <div class="w-[310px]">
             <span class="text-[0.78rem] text-[#535A78]">You have been assigned to rate the <b>{{notification.data.huddle_name}}</b></span>
             <div class="text-xs text-gray-500">{{currentDate}}</div>
         </div>
