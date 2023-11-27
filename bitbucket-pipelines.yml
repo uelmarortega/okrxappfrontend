@@ -9,7 +9,7 @@ definitions:
           - cp .env.pipeline .env
           - npm i
           - npm run lint
-          - npm run build
+          - yarn build
         artifacts:
           - node_modules/**
           - dist/**
