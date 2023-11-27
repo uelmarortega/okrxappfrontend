@@ -6,6 +6,7 @@ definitions:
         name: Build
         script:
           - cp .npmrc.pipeline .npmrc
+          - cp .env.pipeline .env
           - npm i
           - npm run lint
           - npm run build
@@ -50,10 +51,9 @@ pipelines:
 
       - step:
           name: Deploy
-          deployment: Staging
+          deployment: staging
           script:
             - cp .npmrc.pipeline .npmrc
-            - cp .env.pipeline .env
             - sed -i "s~APP_ENV=local~APP_ENV=$APP_ENV~g" .env
             - sed -i "s~VITE_OPENAI_API_KEY=~VITE_OPENAI_API_KEY=$OPENAI_API_KEY~g" .env
             - sed -i "s~VITE_OPENAI_API_KEY=~VITE_OPENAI_API_KEY=$OPENAI_API_ORG_ID~g" .env
