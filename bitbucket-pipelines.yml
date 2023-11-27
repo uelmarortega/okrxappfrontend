@@ -5,15 +5,14 @@ definitions:
     - step: &test
         name: Test
         script:
+          - cp .npmrc.pipeline .npmrc
           - npm i
           - npm run lint
         artifacts:
           - node_modules/**
-          - dist/**
     - step: &build
         name: Build
         script:
-          - cp .npmrc.pipeline .npmrc
           - cp .env.pipeline .env
           - npm run build
 
