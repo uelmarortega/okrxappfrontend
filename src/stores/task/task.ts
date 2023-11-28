@@ -1,4 +1,5 @@
 import useCrud from '@/composables/pinia/useCrud'
+import type { Task } from '@/types/Task/Task'
 import { defineStore } from 'pinia'
 
 export const taskStore = defineStore('task', () => {
@@ -34,6 +35,7 @@ export const taskStore = defineStore('task', () => {
 
   return {
     ...crud,
+    entries: crud.entries.value as Task[],
     listen
   }
 })

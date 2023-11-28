@@ -11,7 +11,7 @@
 
     <div class="p-2">
       <!-- <RouterLink v-slot="{ href, isActive, navigate }" :to="{ name: 'dashboard' }"
-        class="mb-3 flex mt-1 w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
+        class="mb-1 flex mt-1 w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
         <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"
           class="sidebar-link flex items-center rounded">
           <div class="p-[10px] w-43 image rounded">
@@ -22,7 +22,7 @@
       </RouterLink> -->
 
       <RouterLink v-slot="{ href, isActive, navigate }" :to="{ name: 'calendar' }"
-        class="mb-3 flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
+        class="mb-1 flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
         <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"
           class="sidebar-link flex items-center rounded">
           <div class="p-[10px] w-43 image rounded">
@@ -34,7 +34,7 @@
 
       <RouterLink v-permission="'Huddles.view-all|Huddles.view-own'" v-slot="{ href, isActive, navigate }"
         :to="{ name: 'huddles' }"
-        class="mb-3 flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
+        class="mb-1 flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
         <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"
           class="sidebar-link flex items-center rounded">
           <div class="p-[10px] w-43 image rounded">
@@ -47,7 +47,7 @@
 
       <RouterLink v-permission="'1:1 Meetings.view-all|1:1 Meetings.view-own'" v-slot="{ href, isActive, navigate }"
         :to="{ name: 'one-on-ones' }"
-        class="mb-3 flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
+        class="mb-1 flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
         <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"
           class="sidebar-link flex items-center rounded">
           <div class="p-[10px] w-43 image rounded">
@@ -60,7 +60,7 @@
 
       <RouterLink v-permission="'WIN:WIN Reports.view-all|WIN:WIN Reports.view-own'" v-slot="{ href, isActive, navigate }"
         :to="{ name: 'win_win_reports' }"
-        class="mb-3 flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
+        class="mb-1 flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
         <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"
           class="sidebar-link flex items-center rounded">
           <div class="p-[10px] w-43 image rounded">
@@ -73,7 +73,7 @@
 
       <RouterLink v-permission="'Retrospectives.view-all|Retrospectives.view-own'" v-slot="{ href, isActive, navigate }"
         :to="{ name: 'retrospectives' }"
-        class="mb-3 flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
+        class="mb-1 flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
         <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"
           class="sidebar-link flex items-center rounded">
           <div class="p-[10px] w-43 image rounded">
@@ -85,7 +85,7 @@
 
       <!-- <RouterLink v-permission="'Goal Canvas.view-all|Goal Canvas.manage'" v-slot="{ href, isActive, navigate }"
         :to="{ name: 'goal-canvas' }"
-        class="mb-3 flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
+        class="mb-1 flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
         <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"
           class="sidebar-link flex items-center rounded">
           <div class="p-[10px] w-43 image rounded">
@@ -97,7 +97,7 @@
 
       <RouterLink v-permission="'Team Members.view-all'" v-slot="{ href, isActive, navigate }"
         :to="{ name: 'members.list' }"
-        class="mb-3 flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
+        class="mb-1 flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
         <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"
           class="sidebar-link flex items-center rounded">
           <div class="p-[10px] w-43 image rounded">
@@ -109,7 +109,7 @@
 
       <RouterLink v-permission="'Report Outs.view-all|Report Outs.view-own'" v-slot="{ href, isActive, navigate }"
         :to="{ name: 'report_outs' }"
-        class="mb-3 flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
+        class="mb-1 flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
         <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"
           class="sidebar-link flex items-center rounded">
           <div class="p-[10px] w-43 image rounded">
@@ -120,7 +120,7 @@
       </RouterLink>
 
       <!-- <RouterLink v-permission="'Reports.view-huddle-reports|Reports.view-1on1-reports|Reports.view-win:win-reports|Reports.view-login-reports'" v-slot="{ href, isActive, navigate }" :to="{ name: 'reporting' }"
-        class="mb-3 flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
+        class="mb-1 flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
         <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"
           class="sidebar-link flex items-center rounded">
           <div class="p-[10px] w-43 image rounded">
@@ -132,7 +132,7 @@
 
       <!-- should have admin permission here for settings -->
       <RouterLink v-admin v-slot="{ href, isActive, navigate }" :to="{ name: 'settings' }"
-        class="mb-3 flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
+        class="mb-1 flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
         <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"
           class="sidebar-link flex items-center rounded">
           <div class="p-[10px] w-43 image rounded">
