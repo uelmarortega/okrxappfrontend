@@ -53,7 +53,7 @@ const props = defineProps({
 })
 
 // state
-const form: any = ref(
+const form = ref<Form>(
   new Form({
     status: null
   })
@@ -72,6 +72,6 @@ function updateStatus(status: any) {
 }
 
 onMounted(() => {
-  form.value = props.taskPriority.status
+  form.value.status = props.taskPriority.status
 })
 </script>

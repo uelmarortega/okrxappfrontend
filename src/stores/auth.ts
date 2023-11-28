@@ -37,7 +37,8 @@ export const authStore = defineStore({
     getRedirectUrl() {
       return axios.get(import.meta.env.VITE_BACKEND_URL + '/auth/redirect', {
         params: {
-          client_id: import.meta.env.VITE_PASSPORT_CLIENT_ID
+          client_id: import.meta.env.VITE_PASSPORT_CLIENT_ID,
+          redirect_uri: import.meta.env.VITE_APP_URL+'/auth/callback'
         }
       })
     },

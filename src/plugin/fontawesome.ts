@@ -104,6 +104,8 @@ import {
   faUserSlash,
   faSignInAlt,
   faUsers,
+  faBook,
+  faTowerBroadcast,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -354,6 +356,8 @@ library.add(
   faSignInAlt,
   faUsers,
   faUserPlusSolid,
+  faBook,
+  faTowerBroadcast,
 )
 
 export default {

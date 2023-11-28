@@ -51,6 +51,7 @@
         :catchUpTaskPriorities="catchUpTaskPriorities"
         :current-date="currentDate"
         :priority="priority"
+        :limit="limit"
       />
     </div>
   </div>

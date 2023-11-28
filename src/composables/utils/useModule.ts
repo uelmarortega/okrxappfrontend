@@ -1,10 +1,4 @@
 import type Model from '@/enum/modules/Model'
-import useHuddle from './Huddle/useHuddle'
-import useOneOnOne from './OneOnOne/useOneOnOne'
-import usePermission from '../usePermission'
-import useRetrospective from './Retrospective/useRetrospective'
-import useWinWinReport from './WinWinReport/useWinWinReport'
-import useReportOut from './ReportOut/useReportOut'
 
 export default function useModule() {
   function getModuleLink(id: number, type: Model) {

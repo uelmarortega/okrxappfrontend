@@ -1,6 +1,6 @@
 <template>
   <div>
-    <span class="text-success bg-gray-100 rounded px-3 py-1 font-semibold mr-2 border-success border">Completed</span>
+    <span class="text-success bg-gray-100 rounded px-2 py-1 font-semibold mr-2 border-success border">Completed</span>
     <dropdown v-if="!readonly" text="Bottom" placement="left">
       <template #trigger>
         <span class="cursor-pointer px-1">

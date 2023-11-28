@@ -39,7 +39,7 @@
     <ProvinceState
       :address="current_address"
       @changeStateValue="setPresentStateValue"
-      :for="'present_state_address'"
+      :forContent="'present_state_address'"
     />
     <div class="w-[50%]">
       <p class="mb-1 text-gray-600">Region</p>
@@ -57,7 +57,7 @@
   <div class="w-full flex mb-3">
     <Country
       :address="current_address"
-      :for="'present_country_address'"
+      :forContent="'present_country_address'"
       @selectedCountryOption="setPresentCountryValue"
     />
     <div class="w-[50%]">

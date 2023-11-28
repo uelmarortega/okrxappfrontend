@@ -10,7 +10,7 @@
     </div>
 
     <div class="p-2">
-      <RouterLink v-slot="{ href, isActive, navigate }" :to="{ name: 'dashboard' }"
+      <!-- <RouterLink v-slot="{ href, isActive, navigate }" :to="{ name: 'dashboard' }"
         class="mb-3 flex mt-1 w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
         <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"
           class="sidebar-link flex items-center rounded">
@@ -19,7 +19,7 @@
           </div>
           <div class="p-[10px] pl-[15px] link-label">Dashboard</div>
         </a>
-      </RouterLink>
+      </RouterLink> -->
 
       <RouterLink v-slot="{ href, isActive, navigate }" :to="{ name: 'calendar' }"
         class="mb-3 flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
@@ -83,7 +83,7 @@
         </a>
       </RouterLink>
 
-      <RouterLink v-permission="'Goal Canvas.view-all|Goal Canvas.manage'" v-slot="{ href, isActive, navigate }"
+      <!-- <RouterLink v-permission="'Goal Canvas.view-all|Goal Canvas.manage'" v-slot="{ href, isActive, navigate }"
         :to="{ name: 'goal-canvas' }"
         class="mb-3 flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
         <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"
@@ -93,7 +93,7 @@
           </div>
           <div class="p-[10px] pl-[15px] link-label">Goal Canvas</div>
         </a>
-      </RouterLink>
+      </RouterLink> -->
 
       <RouterLink v-permission="'Team Members.view-all'" v-slot="{ href, isActive, navigate }"
         :to="{ name: 'members.list' }"
@@ -119,7 +119,7 @@
         </a>
       </RouterLink>
 
-      <RouterLink v-permission="'Reports.view-huddle-reports|Reports.view-1on1-reports|Reports.view-win:win-reports|Reports.view-login-reports'" v-slot="{ href, isActive, navigate }" :to="{ name: 'reporting' }"
+      <!-- <RouterLink v-permission="'Reports.view-huddle-reports|Reports.view-1on1-reports|Reports.view-win:win-reports|Reports.view-login-reports'" v-slot="{ href, isActive, navigate }" :to="{ name: 'reporting' }"
         class="mb-3 flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
         <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"
           class="sidebar-link flex items-center rounded">
@@ -128,7 +128,7 @@
           </div>
           <div class="p-[10px] pl-[15px] link-label">Reports</div>
         </a>
-      </RouterLink>
+      </RouterLink> -->
 
       <!-- should have admin permission here for settings -->
       <RouterLink v-admin v-slot="{ href, isActive, navigate }" :to="{ name: 'settings' }"

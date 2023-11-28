@@ -12,13 +12,13 @@
     </button>
     <button
       @click="submit(SessionStatus.InProgress)"
-      class="py-1 px-3 focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center text-white bg-warning"
+      class="py-1 px-2 focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center text-white bg-warning"
     >
       <Fa class="mr-2" :icon="['fal', 'circle-play']" />
       Continue
     </button>
   </div>
-  <div v-else class="rounded border border-danger px-2 bg-danger/10 text-danger font-semibold">
+  <div v-else class="rounded border border-danger px-2 py-1 bg-danger/10 text-danger font-semibold">
     Stopped
   </div>
 </template>
