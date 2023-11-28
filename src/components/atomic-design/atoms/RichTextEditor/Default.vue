@@ -230,7 +230,7 @@ defineExpose({
 })
 </script>
 <style lang="scss" scoped>
-.ProseMirror {
+:deep(.ProseMirror) {
   height: 100%;
   padding: 1rem;
 
@@ -263,29 +263,5 @@ defineExpose({
       text-decoration: underline !important;
     }
   }
-}
-
-.ProseMirror:focus {
-  outline: none;
-}
-
-h1 {
-  font-size: 1.875rem;
-}
-
-h2 {
-  font-size: 1.5rem;
-}
-
-h3 {
-  font-size: 1.25rem;
-}
-
-h4 {
-  font-size: 1.125rem;
-}
-
-h5 {
-  font-size: 1rem;
 }
 </style>
