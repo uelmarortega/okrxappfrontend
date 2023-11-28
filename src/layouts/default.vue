@@ -10,7 +10,7 @@
         </span>
       </div>
       <div class="px-3 text-sm">
-        This is version of OKRx.app is for testing purposes only. Please do not use this version for actual work.
+        This version of OKRx.app is for testing purposes only. Please do not use this version for actual work.
       </div>
       <div class="ml-auto cursor-pointer">
         <Fa :icon="['fal', 'times']" class="text-[20px]" @click="isVersionIndicatorVisible = false" />
