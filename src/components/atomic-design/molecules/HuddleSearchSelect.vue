@@ -1,7 +1,7 @@
 <template>
   <div class="w-100">
     <Dropdown align="right" fullWidth>
-      <template #trigger="{ show }">
+      <template #trigger>
         <div class="relative" @click="isLoaded = true">
           <div class="relative">
             <Input
@@ -9,7 +9,6 @@
               :value="selected"
               @input="handleChange"
               @change="searchInput = $event.target.value"
-              @keydown.enter="show"
               class="text-sm border border-gray-300 pr-[25px] pl-3 py-2"
               :class="[hasAppended ? 'rounded-l-none rounded-r-md' : 'rounded']"
               placeholder="Select Huddle"
@@ -69,19 +68,19 @@ import { huddleStore } from '@/stores/huddle/huddle'
 import { useDebounceFn } from '@vueuse/core'
 
 const searchInput = ref('')
-const selected = ref(null)
+const selected = ref('')
 const emits = defineEmits(['selectedItem', 'clearItem'])
 
 const props = defineProps({
   excludeHuddleIds: {
     type: Array
   },
-  useSlot: Boolean,
-  hasAppended: Boolean,
   query: {
     type: Object,
     default: () => ({})
-  }
+  },
+  useSlot: Boolean,
+  hasAppended: Boolean
 })
 
 const isLoaded = ref(false)
@@ -103,8 +102,10 @@ function select(item: any) {
 
 function clear() {
   emits('clearItem')
-  selected.value = null
+  selected.value = ''
   searchInput.value = ''
+  // @ts-ignore: Object is possibly 'null'.
+  huddleSearchInput.value.focus()
 }
 
 const handleChange = useDebounceFn((event) => {

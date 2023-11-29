@@ -92,6 +92,8 @@ const form: any = ref(
     name: null,
     role: 'Unassigned',
     review_type: null,
+
+    tsd_feedback: null,
     tsd_feedback_id: null,
 
     user: null,
@@ -180,7 +182,6 @@ function fetchWinWin() {
         user_id: win_win_report.user_id,
         facilitator: win_win_report.facilitator,
         facilitator_id: win_win_report.facilitator_id,
-        tsd_feedback_id: win_win_report.tsd_feedback_id,
         huddle_setting: win_win_report.huddle_setting,
         scoreboard_setting: win_win_report.scoreboard_setting,
         employment_date: win_win_report.employment_date,
@@ -191,6 +192,7 @@ function fetchWinWin() {
       })
 
       if (win_win_report.tsd_feedback) {
+        form.value.tsd_feedback = win_win_report.tsd_feedback
         form.value.tsd_feedback_id = win_win_report.tsd_feedback_id
       }
 

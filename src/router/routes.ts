@@ -539,6 +539,48 @@ export default <RouteRecordRaw[]>[
             ]
           },
           {
+            path: 'edit/:retrospective_id',
+            name: 'retrospectives.edit',
+            component: () =>
+              import('@/views/Organization/children/Retrospectives/children/Edit/index.vue'),
+            redirect: { name: 'retrospectives.edit.general' },
+            meta: { label: 'Edit' },
+            children: [
+              {
+                path: 'general',
+                name: 'retrospectives.edit.general',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/Retrospectives/children/Edit/General/index.vue'
+                  )
+              },
+              {
+                path: 'participants',
+                name: 'retrospectives.edit.participants',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/Retrospectives/children/Edit/Participants/index.vue'
+                  )
+              },
+              {
+                path: 'retro_format',
+                name: 'retrospectives.edit.retro_format',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/Retrospectives/children/Edit/RetroFormat/index.vue'
+                  )
+              },
+              {
+                path: 'misc',
+                name: 'retrospectives.edit.misc',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/Retrospectives/children/Edit/Misc/index.vue'
+                  )
+              }
+            ]
+          },
+          {
             path: ':retrospective_id',
             name: 'retrospective',
             component: () =>

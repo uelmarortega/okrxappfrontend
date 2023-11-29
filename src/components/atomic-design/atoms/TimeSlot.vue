@@ -22,7 +22,7 @@ import { computed } from 'vue'
 defineProps({
   selected: {
     type: String,
-    required: true
+    default: '12:00:00'
   }
 })
 

@@ -4,18 +4,20 @@
       <div class="mb-4">
         <BreadCrumb />
       </div>
-      <form @keydown="form.onKeydown($event)" class="p-3 tw-container"
-        :id="`update_${moduleName.toLowerCase()}_module`">
+      <form @keydown="form.onKeydown($event)" class="p-3 tw-container" :id="`update_${moduleName.toLowerCase()}_module`">
         <div class="bg-white shadow-xl rounded-md">
           <div class="border-b p-4 flex items-center">
             <div class="text-lg text-gray-900 mb-0 mr-auto capitalize">
               Edit {{ title }}
             </div>
-            <p @click="discard" class="cursor-pointer text-red-500 mb-0 ml-auto mr-3">Discard</p>
-            <Button type="button" outline class="!text-base !px-2 !py-1 !rounded" @click="$emit('submit')" :disabled="form.busy">
-              <spinner class="inline-block mr-2" v-if="form.busy" />
-              Save
-            </Button>
+            <template v-if="showSaveButton">
+              <p @click="discard" class="cursor-pointer text-red-500 mb-0 ml-auto mr-3">Discard</p>
+              <Button type="button" outline class="!text-base !px-2 !py-1 !rounded" @click="$emit('submit')"
+                :disabled="form.busy">
+                <spinner class="inline-block mr-2" v-if="form.busy" />
+                Save
+              </Button>
+            </template>
           </div>
 
           <div class="flex min-h-[600px]">
@@ -60,9 +62,10 @@
                 Delete
               </button>
             </div>
-            <div class="flex items-center">
+            <div v-if="showSaveButton" class="flex items-center">
               <p @click="discard" class="cursor-pointer text-red-500 mb-0 ml-auto mr-3">Discard</p>
-              <Button type="button" class="!text-base !px-2 !py-1 !rounded" outline @click="$emit('submit')" :disabled="form.busy">
+              <Button type="button" class="!text-base !px-2 !py-1 !rounded" outline @click="$emit('submit')"
+                :disabled="form.busy">
                 <spinner class="inline-block mr-2" v-if="form.busy" />
                 Save
               </Button>
@@ -105,7 +108,11 @@ const props = defineProps({
   form: {
     type: Object,
     required: true
-  }
+  },
+  showSaveButton: {
+    type: Boolean,
+    default: true
+  },
 })
 
 //refs

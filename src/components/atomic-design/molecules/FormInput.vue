@@ -18,6 +18,7 @@
       :size="size"
       :min="min"
       @enter="$emit('enter')"
+      @input="$emit('input', $event.target.value)"
     />
     <div
       class="text-danger text-base text-center w-full py-2 mt-2 rounded bg-danger/[.15]"
@@ -73,6 +74,8 @@ defineProps({
     default: ''
   }
 })
+
+defineEmits(['input', 'enter'])
 
 const input = ref<InstanceType<typeof Input>>()
 
