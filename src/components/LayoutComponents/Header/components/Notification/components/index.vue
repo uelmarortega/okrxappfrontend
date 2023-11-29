@@ -15,6 +15,7 @@
                 <div v-for="(notification, index) in notificationStore().entries" :key="'notification_id' ? notification['notification_id'] : index" @click="$emit('closeNotification')">
                     <HuddleNotification :notification="notification" v-if="isMatch('huddle', notification.type)" />
                     <OneOnOne  :notification="notification" v-if="isMatch('one_on_one', notification.type)" />
+                    <RetrospectiveNotification  :notification="notification" v-if="isMatch('retrospective', notification.type)"/>
                 </div>
               
                 </div>
@@ -38,6 +39,7 @@ import LoaderPlaceholder from '../components/LoaderPlaceHolder.vue';
 //related component
 import HuddleNotification from './Huddle/index.vue'
 import OneOnOne from './OneOneOne/index.vue'
+import RetrospectiveNotification from './Retrospective/index.vue'
 
 const scrollbar = ref<HTMLElement | null>(null)
 const notificationPanel = ref(null)
@@ -69,6 +71,7 @@ function isMatch(component:string, type: any){
     var notification_types = {
         "huddle" : "App\\Notifications\\Huddle",
         "one_on_one" : "App\\Notifications\\OneOnOne",
+        "retrospective":"App\\Notifications\\Retrospective"
     }
     return type.includes(notification_types[component as keyof typeof notification_types])
 }
