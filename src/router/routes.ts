@@ -791,11 +791,45 @@ export default <RouteRecordRaw[]>[
                   )
               },
               {
-                path: 'collaboratos',
+                path: 'collaborators',
                 name: 'report_outs.create.collaborators',
                 component: () =>
                   import(
                     '@/views/Organization/children/ReportOuts/children/Create/children/Collaborators/index.vue'
+                  )
+              }
+            ]
+          },
+          {
+            path: 'edit/:report_out_id',
+            name: 'report_outs.edit',
+            component: () =>
+              import('@/views/Organization/children/ReportOuts/children/Edit/index.vue'),
+            meta: { label: 'Edit' },
+            redirect: { name: 'report_outs.edit.general' },
+            children: [
+              {
+                path: 'general',
+                name: 'report_outs.edit.general',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/ReportOuts/children/Edit/children/General/index.vue'
+                  )
+              },
+              {
+                path: 'reporting_groups',
+                name: 'report_outs.edit.reporting_groups',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/ReportOuts/children/Edit/children/ReportingGroup/index.vue'
+                  )
+              },
+              {
+                path: 'collaborators',
+                name: 'report_outs.edit.collaborators',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/ReportOuts/children/Edit/children/Collaborators/index.vue'
                   )
               }
             ]
