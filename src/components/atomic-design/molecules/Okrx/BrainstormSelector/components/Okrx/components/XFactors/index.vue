@@ -49,12 +49,9 @@ const props = defineProps({
   }
 })
 
-// state
-const createVue: any = ref(null)
-
 const emits = defineEmits(['updateFormOkrxIds'])
 const checkboxModels = ref<number[]>([])
-const getCheckboxModel = (itemId: number) => checkboxModels.value[itemId] ?? false;
+const getCheckboxModel = (itemId: number) => checkboxModels.value[itemId];
 const updateCheckboxModel = (itemId: number, isChecked: boolean) => {
   if (isChecked) {
     checkboxModels.value.push(itemId);
@@ -77,14 +74,6 @@ function handleSorted(data: Array<any>) {
   })
 }
 
-function create() {
-  createVue.value.focus()
-}
-
-
-defineExpose({
-  create
-})
 </script>
 <style scoped lang="scss">
 .xfactors {

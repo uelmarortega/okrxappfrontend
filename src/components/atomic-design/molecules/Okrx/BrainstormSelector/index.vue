@@ -68,7 +68,6 @@ const props = defineProps({
 // state
 const abortController: any = ref(null)
 const isLoading = ref(false)
-const create = ref<typeof Create>()
 
 // computed
 const okrxs: any = computed(() =>
@@ -117,15 +116,6 @@ function handleSorted(data: Array<any>) {
     sort_data: data.map((i: any, index: number) => ({ okrx_id: i.okrx_id, order: index + 1 }))
   })
 }
-
-// create
-function focusCreate() {
-  create.value?.focus()
-}
-
-defineExpose({
-  focusCreate
-})
 
 // watch
 watch(
