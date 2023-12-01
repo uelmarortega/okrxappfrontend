@@ -5,67 +5,34 @@
     </Button>
 
     <div v-else>
-      <div
-        class="rounded border bg-white"
+      <div class="rounded border bg-white"
         :class="form.errors.any() ? 'border-danger' : isFocused ? 'border-primary' : ''"
-        :id="`${priority}-${huddleUser.user_id}`"
-      >
+        :id="`${priority}-${huddleUser.user_id}`">
         <div class="flex items-center border-b relative">
           <div class="pl-2">
             <TaskType v-model="form.task_type" />
           </div>
           <div class="grow">
-            <input
-              v-if="!isSelectingTask"
-              ref="input"
-              v-model="form.title"
-              @focus="isFocused = true"
-              class="w-full p-2 border-0 outline-none rounded-t"
-              placeholder="Add a new task priority"
-              @keydown.enter="submit"
-              @input="form.errors.clear('title')"
-              :disabled="form.busy"
-            />
-            <Input
-              v-else
-              :debounce="500"
-              ref="searchInput"
-              v-model="search"
-              @update:modelValue="ignoreSearch = false"
-              class="w-full p-2 border-0 outline-none rounded-t"
-              placeholder="Select existing task"
-              @click="isShowSearchResults = true"
-            />
+            <input v-if="!isSelectingTask" ref="input" v-model="form.title" @focus="isFocused = true"
+              class="w-full p-2 border-0 outline-none rounded-t" placeholder="Add a new task priority"
+              @keydown.enter="submit" @input="form.errors.clear('title')" :disabled="form.busy" />
+            <Input v-else :debounce="500" ref="searchInput" v-model="search" @update:modelValue="ignoreSearch = false"
+              class="w-full p-2 border-0 outline-none rounded-t" placeholder="Select existing task"
+              @click="isShowSearchResults = true" />
           </div>
           <div @click="selectExistingTask" class="pr-2 cursor-pointer">
             <Fa icon="fas fa-search" :class="{ 'text-primary': isSelectingTask }" />
           </div>
-          <InfiniteScroll
-            v-if="isShowSearchResults && isSelectingTask"
-            :query="taskQuery"
-            :store="taskStore()"
-            identifier-field="task_id"
-            class="!absolute w-full max-h-[300px] top-full translate-y-[1px]"
-          >
+          <InfiniteScroll v-if="isShowSearchResults && isSelectingTask" :query="taskQuery" :store="taskStore()"
+            identifier-field="task_id" class="!absolute w-full max-h-[300px] top-full translate-y-[1px]">
             <template v-slot:body="item">
-              <TaskItem
-                class="cursor-pointer hover:bg-gray-100"
-                @click="selectTask(item)"
-                :task="item"
-              />
+              <TaskItem class="cursor-pointer hover:bg-gray-100" @click="selectTask(item)" :task="item" />
             </template>
           </InfiniteScroll>
         </div>
         <div class="flex p-2">
           <div class="ml-auto">
-            <Button
-              :disabled="form.busy"
-              size="xs"
-              outline
-              class="mr-2 border-0"
-              @click="isCreating = false"
-              color="red"
-            >
+            <Button :disabled="form.busy" size="xs" outline class="mr-2 border-0" @click="isCreating = false" color="red">
               Discard
             </Button>
             <Button :disabled="form.busy" size="xs" class="mr-2" @click="submit">
@@ -75,13 +42,12 @@
           </div>
         </div>
       </div>
-      <ErrorIndicator
-        ref="errorIndicator"
-        v-if="form.errors.any()"
-        :form="form"
-        :triggerElId="`${priority}-${huddleUser.user_id}`"
-      />
+      <ErrorIndicator ref="errorIndicator" v-if="form.errors.any()" :form="form"
+        :triggerElId="`${priority}-${huddleUser.user_id}`" />
     </div>
+
+    <PowerMoves ref="powerMoves" :form="formTaskPowerMove" @submit-okrx-ids="submit" />
+
   </div>
 </template>
 <script setup lang="ts">
@@ -106,6 +72,7 @@ import Input from '@/components/atomic-design/atoms/Input.vue'
 import TaskType from './components/TaskType.vue'
 import TaskItem from './components/TaskItem.vue'
 import ErrorIndicator from './components/ErrorIndicator.vue'
+import PowerMoves from './components/PowerMoves/index.vue'
 
 const props = defineProps({
   priority: {
@@ -134,6 +101,7 @@ const isCreating = ref(false)
 const isFocused = ref(false)
 const isSelectingTask = ref(false)
 const isShowSearchResults = ref(false)
+const powerMoves: any = ref(null)
 const form = ref(
   new Form({
     title: null,
@@ -148,6 +116,23 @@ const form = ref(
     eager_loads: ['task']
   })
 )
+
+const formTaskPowerMove = ref(
+  new Form({
+    title: null,
+    start_date: null,
+    due_date: null,
+    assigned_user_id: null,
+    huddle_id: null,
+    status: 'today',
+    type: 'power-move',
+    priority: null,
+    order: null,
+    okrx_ids: [],
+    eager_loads: ['powerMoves']
+  })
+)
+
 const search = ref('')
 const ignoreSearch = ref(false)
 const errorIndicator = ref<InstanceType<typeof ErrorIndicator>>()
@@ -187,24 +172,56 @@ function selectExistingTask() {
 }
 
 function submit() {
-  form.value.order = props.order
-  if (!isSelectingTask.value) {
-    form.value.task_id = null
-  }
 
-  taskPriorityStore()
-    .post(form.value)
-    .then(() => {
+  //if type is power-move, call taskStore and trigger okrx selector
+  if (form.value.task_type == 'power-move') {
+    formTaskPowerMove.value.title = form.value.title
+    formTaskPowerMove.value.order = props.order
+
+    if (formTaskPowerMove.value.okrx_ids.length === 0) {
+      powerMoves.value.show()
+      return;
+    }
+
+    taskStore().post(formTaskPowerMove.value).then((data: any) => {
+
+      form.value.task_id = data.task_id
+      form.value.order = props.order
+
+      //trigger task priority that has taskID prepared
+      taskPriorityStore()
+        .post(form.value)
+
       reset()
       nextTick(() => {
         input.value?.focus()
       })
-    })
-    .catch(() => {
+
+    }).catch(() => {
       nextTick(() => {
         errorIndicator.value?.show()
       })
     })
+  } else {
+    if (!isSelectingTask.value) {
+      form.value.task_id = null
+    }
+    form.value.order = props.order
+    taskPriorityStore()
+      .post(form.value)
+      .then(() => {
+        reset()
+        nextTick(() => {
+          input.value?.focus()
+        })
+      })
+      .catch(() => {
+        nextTick(() => {
+          errorIndicator.value?.show()
+        })
+      })
+  }
+
 }
 
 function reset() {
@@ -217,6 +234,12 @@ onMounted(() => {
   form.value.priority = props.priority
   form.value.user_id = props.huddleUser.user_id
   form.value.huddle_id = props.huddleUser.huddle_id
+
+  //power-moves
+  formTaskPowerMove.value.huddle_id = props.huddleUser.huddle_id
+  formTaskPowerMove.value.priority = props.priority
+  formTaskPowerMove.value.assigned_user_id = props.huddleUser.user_id
+
 
   onClickOutside(target, () => {
     isFocused.value = false

@@ -61,4 +61,5 @@ const previousDate = computed(() => {
   const date = parseISO(currentDate.value)
   return format(date.setDate(date.getDate() - 1), 'yyyy-MM-dd')
 })
+
 </script>

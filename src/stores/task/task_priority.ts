@@ -10,6 +10,8 @@ import useCrud from '@/composables/pinia/useCrud'
 // store
 import { taskStore } from './task'
 import { authStore } from '../auth'
+import { powerMoveStore } from '../power_moves/power_move'
+
 
 export const taskPriorityStore = defineStore('task_priority', () => {
   const current_date = ref(format(new Date(), 'yyyy-MM-dd'))
@@ -19,9 +21,15 @@ export const taskPriorityStore = defineStore('task_priority', () => {
       identifier: 'task_priority_id',
       path: 'task_priorities'
     },
+    allowComplexProps: true,
     seedRelatedModels: (task_priority) => {
       if (task_priority.task) {
         taskStore().insert(task_priority.task)
+      }
+      if (task_priority.task.power_moves) {
+        task_priority.task.power_moves.forEach((powerMove: any) => {
+          powerMoveStore().insert(powerMove)
+        })
       }
     }
   })

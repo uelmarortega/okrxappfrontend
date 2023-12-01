@@ -18,7 +18,8 @@
         <Okrx :okrx="item" :stateFilter="stateFilter" :isIncludeRetired="isIncludeRetired" :readOnly="readOnly" />
       </template>
     </Draggable>
-    <Create v-if="!readOnly" ref="create" :okrxableId="okrxableId" :okrxableType="okrxableType" :order="okrxs.length + 1" />
+    <Create v-if="!readOnly" ref="create" :okrxableId="okrxableId" :okrxableType="okrxableType"
+      :order="okrxs.length + 1" />
   </div>
 </template>
 <script setup lang="ts">
@@ -58,7 +59,7 @@ const props = defineProps({
   },
   readOnly: {
     type: Boolean
-  }
+  },
 })
 
 // state
@@ -73,7 +74,7 @@ const okrxs: any = computed(() =>
       let match = entry.okrxable_id === props.okrxableId &&
         entry.okrxable_type === props.okrxableType &&
         entry.type === 'okr'
-      
+
       if (!props.isIncludeRetired) {
         match = match && entry.status !== Status.Retired
       }
