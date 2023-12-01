@@ -51,7 +51,9 @@ const props = defineProps({
 
 const emits = defineEmits(['updateFormOkrxIds'])
 const checkboxModels = ref<number[]>([])
+// @ts-ignore
 const getCheckboxModel = (itemId: number) => checkboxModels.value[itemId];
+// @ts-ignore
 const updateCheckboxModel = (itemId: number, isChecked: boolean) => {
   if (isChecked) {
     checkboxModels.value.push(itemId);

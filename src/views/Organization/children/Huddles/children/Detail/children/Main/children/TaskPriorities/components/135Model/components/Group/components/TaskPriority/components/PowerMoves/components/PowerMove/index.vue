@@ -1,7 +1,7 @@
 <template>
   <div class="power-move border border-gray-200 rounded text-sm bg-light point-this">
     <div>
-      <ObjectiveKeyResult ref="ObjectiveKeyResult" :statement="statement" v-if="okrx.type == 'okr'" />
+      <ObjectiveKeyResult ref="ObjectiveKeyResult" :statement="statement" v-if="okrxHistory.type == 'okr'" />
       <XFactor ref="XFactor" :statement="statement" v-else />
     </div>
   </div>
@@ -9,7 +9,7 @@
 
 <script setup lang="ts">
 //npm dependencies
-import { computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 
 // store
 import { okrxStore } from '@/stores/okrx/okrx'
@@ -25,15 +25,25 @@ const props = defineProps({
   },
 })
 
+const okrxHistory = ref()
 const okrx: any = computed(() => okrxStore().entries.find(i => i.okrx_id === props.powerMove.okrx_id))
 const statement = computed(() => {
-  if (okrx.value.type == 'okr') {
-    return okrx.value.objective_statement
+  if (okrxHistory?.value.type == 'okr') {
+    return okrxHistory.value.objective_statement
   } else {
-    return okrx.value.xfactor_statement
+    return okrxHistory.value.xfactor_statement
   }
-
 })
+
+watch(
+  () => okrxStore().entries.values,
+  () => {
+    okrxHistory.value = okrx.value
+  },
+  {
+    immediate: true
+  }
+)
 </script>
 
 <style lang="scss" scoped>
