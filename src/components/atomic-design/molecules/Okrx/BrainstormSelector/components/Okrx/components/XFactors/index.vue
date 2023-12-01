@@ -3,6 +3,7 @@
     <Draggable class="relative" :list="xFactors" @sorted="handleSorted" :group="'xfactors'" handleButtonTop="5px"
       identifier-field="okrx_id" hideHandle>
       <template v-slot:body="{ item }">
+        <!-- @vue-ignore -->
         <CheckBox :modelValue="getCheckboxModel(item.okrx_id)"
           @update:model-value="updateCheckboxModel(item.okrx_id, $event)">
           <xFactorVue :okrx="item" class="ml-7" />
@@ -51,9 +52,7 @@ const props = defineProps({
 
 const emits = defineEmits(['updateFormOkrxIds'])
 const checkboxModels = ref<number[]>([])
-// @ts-ignore
-const getCheckboxModel = (itemId: number) => checkboxModels.value[itemId];
-// @ts-ignore
+const getCheckboxModel = (itemId: number) => checkboxModels.value[itemId] ?? false;
 const updateCheckboxModel = (itemId: number, isChecked: boolean) => {
   if (isChecked) {
     checkboxModels.value.push(itemId);
