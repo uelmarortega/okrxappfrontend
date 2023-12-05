@@ -110,6 +110,7 @@ const props = defineProps({
     type: [String, Number],
     default: 1
   },
+  status: String,
   enablePowerMoveOption: Boolean
 })
 
@@ -267,6 +268,8 @@ onMounted(() => {
 
   if (props.enablePowerMoveOption) {
     form.value.task_type == 'power-move'
+    form.value.status = props.status
+    formTaskPowerMove.value.status = props.status
   }
 
 
@@ -279,6 +282,8 @@ onMounted(() => {
 watchEffect(() => {
   if (props.enablePowerMoveOption) {
     form.value.task_type = 'power-move'
+    form.value.status = props.status
+    formTaskPowerMove.value.status = props.status
   }
 })
 </script>

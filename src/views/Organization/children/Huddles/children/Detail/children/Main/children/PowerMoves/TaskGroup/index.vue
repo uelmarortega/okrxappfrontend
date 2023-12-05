@@ -43,7 +43,7 @@
           <spinner class="inline-block mr-2" />
         </div>
         <div>
-          <Create class="mt-2" :huddleUser="huddleUser" :priority="''" :priorityDate="currentDate"
+          <Create class="mt-2" :huddleUser="huddleUser" :priority="''" :priorityDate="currentDate" :status="status"
             enablePowerMoveOption />
         </div>
 
