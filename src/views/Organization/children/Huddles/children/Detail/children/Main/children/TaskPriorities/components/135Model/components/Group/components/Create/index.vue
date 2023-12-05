@@ -110,7 +110,9 @@ const props = defineProps({
     type: [String, Number],
     default: 1
   },
-  status: String,
+  status: {
+    type: String,
+  },
   enablePowerMoveOption: Boolean
 })
 
