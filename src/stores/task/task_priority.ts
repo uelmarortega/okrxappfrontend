@@ -10,7 +10,6 @@ import useCrud from '@/composables/pinia/useCrud'
 // store
 import { taskStore } from './task'
 import { authStore } from '../auth'
-import { powerMoveStore } from '../power_moves/power_move'
 
 import type { TaskPriority } from '@/types/Task/TaskPriority'
 
@@ -26,11 +25,6 @@ export const taskPriorityStore = defineStore('task_priority', () => {
     seedRelatedModels: (task_priority) => {
       if (task_priority.task) {
         taskStore().insert(task_priority.task)
-      }
-      if (task_priority.task.power_moves) {
-        task_priority.task.power_moves.forEach((powerMove: any) => {
-          powerMoveStore().insert(powerMove)
-        })
       }
     }
   })

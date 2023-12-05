@@ -1,6 +1,7 @@
 import useCrud from '@/composables/pinia/useCrud'
 import type { Task } from '@/types/Task/Task'
 import { defineStore } from 'pinia'
+import { powerMoveStore } from '../power_moves/power_move'
 
 export const taskStore = defineStore('task', () => {
   const crud = useCrud({
@@ -8,6 +9,14 @@ export const taskStore = defineStore('task', () => {
       identifier: 'task_id',
       path: 'tasks'
     },
+    allowComplexProps: ['powerMoves'],
+    seedRelatedModels: (task) => {
+      if (task.power_moves) {
+        task.power_moves.forEach((powerMove: any) => {
+          powerMoveStore().insert(powerMove)
+        })
+      }
+    }
   })
 
   /**

@@ -9,7 +9,7 @@
         :class="form.errors.any() ? 'border-danger' : isFocused ? 'border-primary' : ''"
         :id="`${priority}-${huddleUser.user_id}`">
         <div class="flex items-center border-b relative">
-          <div class="pl-2">
+          <div class="pl-2" :class="enablePowerMoveOption ? 'hidden' : ''">
             <TaskType v-model="form.task_type" />
           </div>
           <div class="grow">
@@ -31,6 +31,17 @@
           </InfiniteScroll>
         </div>
         <div class="flex p-2">
+          <div v-if="enablePowerMoveOption">
+            <div class="flex items-center">
+              <DueDateSettings class="mr-2" :form="formTaskPowerMove" />
+              <PrioritySettings class="mr-2" :formTaskPowerMove="formTaskPowerMove" :form="form" />
+              <div class="point-this">
+                <img :src="`/src/assets/images/icons/chart-${formTaskPowerMove.okrx_ids > 0 ? 'colored' : 'gray'}.svg`"
+                  width="15" @click="showBrainstormSelector" />
+              </div>
+            </div>
+          </div>
+
           <div class="ml-auto">
             <Button :disabled="form.busy" size="xs" outline class="mr-2 border-0" @click="isCreating = false" color="red">
               Discard
@@ -42,7 +53,13 @@
           </div>
         </div>
       </div>
+
+      <!-- task priority -->
       <ErrorIndicator ref="errorIndicator" v-if="form.errors.any()" :form="form"
+        :triggerElId="`${priority}-${huddleUser.user_id}`" />
+
+      <!-- task with power move -->
+      <ErrorIndicator ref="errorIndicator" v-if="formTaskPowerMove.errors.any()" :form="formTaskPowerMove"
         :triggerElId="`${priority}-${huddleUser.user_id}`" />
     </div>
 
@@ -52,7 +69,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, onMounted, ref, nextTick } from 'vue'
+import { computed, onMounted, ref, nextTick, watchEffect } from 'vue'
 import { Button } from 'flowbite-vue'
 import { onClickOutside } from '@vueuse/core'
 import { Spinner } from 'flowbite-vue'
@@ -73,6 +90,8 @@ import TaskType from './components/TaskType.vue'
 import TaskItem from './components/TaskItem.vue'
 import ErrorIndicator from './components/ErrorIndicator.vue'
 import PowerMoves from './components/PowerMoves/index.vue'
+import PrioritySettings from './components/PowerMoves/components/Settings/Priority.vue'
+import DueDateSettings from './components/PowerMoves/components/Settings/DueDate/index.vue'
 
 const props = defineProps({
   priority: {
@@ -90,7 +109,8 @@ const props = defineProps({
   order: {
     type: [String, Number],
     default: 1
-  }
+  },
+  enablePowerMoveOption: Boolean
 })
 
 // state
@@ -177,7 +197,6 @@ function submit() {
   if (form.value.task_type == 'power-move') {
     formTaskPowerMove.value.title = form.value.title
     formTaskPowerMove.value.order = props.order
-
     if (formTaskPowerMove.value.okrx_ids.length === 0) {
       powerMoves.value.show()
       return;
@@ -187,16 +206,16 @@ function submit() {
 
       form.value.task_id = data.task_id
       form.value.order = props.order
+      form.value.priority = props.priority || form.value.priority
 
       //trigger task priority that has taskID prepared
       taskPriorityStore()
-        .post(form.value)
-
-      reset()
-      nextTick(() => {
-        input.value?.focus()
-      })
-
+        .post(form.value).then(() => {
+          form.value.title = null
+          nextTick(() => {
+            input.value?.focus()
+          })
+        })
     }).catch(() => {
       nextTick(() => {
         errorIndicator.value?.show()
@@ -229,6 +248,12 @@ function reset() {
   isSelectingTask.value = false
 }
 
+function showBrainstormSelector() {
+  powerMoves.value.show()
+}
+
+
+
 onMounted(() => {
   form.value.priority_date = props.priorityDate
   form.value.priority = props.priority
@@ -240,10 +265,20 @@ onMounted(() => {
   formTaskPowerMove.value.priority = props.priority
   formTaskPowerMove.value.assigned_user_id = props.huddleUser.user_id
 
+  if (props.enablePowerMoveOption) {
+    form.value.task_type == 'power-move'
+  }
+
 
   onClickOutside(target, () => {
     isFocused.value = false
     isShowSearchResults.value = false
   })
+})
+
+watchEffect(() => {
+  if (props.enablePowerMoveOption) {
+    form.value.task_type = 'power-move'
+  }
 })
 </script>
