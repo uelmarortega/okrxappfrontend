@@ -31,7 +31,7 @@ import { type PropType, ref } from 'vue'
 import Input from '@/components/atomic-design/atoms/Input.vue'
 
 // @ts-ignore
-import HasError from 'vform/src/components/tailwind'
+import { HasError } from 'vform/src/components/tailwind'
 
 defineProps({
   form: {
