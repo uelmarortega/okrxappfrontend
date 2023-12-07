@@ -7,7 +7,7 @@
       <div>
         <div
           id="date-string"
-          class="flex items-center w-full h-[33.2px] sm:text-[13px]text-sm border rounded-md pl-[40px] pr-[10px]"
+          class="flex items-center w-full h-[33.2px] text-base border rounded-md pl-[40px] pr-[10px]"
           :class="[
             isOpen ? 'ring-2 ring-blue-300' : '',
             date === null ? 'text-gray-500' : 'text-gray-900 ',

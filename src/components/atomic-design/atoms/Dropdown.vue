@@ -17,7 +17,7 @@
     >
       <div
         v-show="open"
-        class="absolute z-50 mt-2 rounded-md shadow-lg"
+        class="absolute z-50 mt-1 rounded-md shadow-lg"
         :class="[widthClass, alignmentClasses, forceWidth]"
         style="display: none"
         @click="open = dontCloseOnContentClick"

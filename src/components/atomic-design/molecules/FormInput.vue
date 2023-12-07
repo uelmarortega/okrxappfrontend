@@ -20,12 +20,7 @@
       @enter="$emit('enter')"
       @input="$emit('input', $event.target.value)"
     />
-    <div
-      class="text-danger text-base text-center w-full py-2 mt-2 rounded bg-danger/[.15]"
-      v-if="form.errors && form.errors.has(field)"
-    >
-      {{ form.errors.get(field) }}
-    </div>
+   <HasError :form="form" :field="field" />
   </div>
 </template>
 <script setup lang="ts">
@@ -34,6 +29,7 @@ import { type PropType, ref } from 'vue'
 
 // atoms
 import Input from '@/components/atomic-design/atoms/Input.vue'
+import { HasError } from 'vform/src/components/tailwind'
 
 defineProps({
   form: {
