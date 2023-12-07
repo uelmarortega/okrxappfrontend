@@ -19,16 +19,13 @@
 
 <script setup lang="ts">
 // npm dependencies
-import type AttendanceVue from '@/views/Organization/children/Huddles/children/List/components/Attendance.vue';
 import { computed, type PropType } from 'vue'
 import { parseISO, format } from 'date-fns'
 
 // types
 import type { Session } from '@/types/Session/Session'
-import type { Timer } from '@/types/Timer/Timer'
 
 // stores
-import { timerStore } from '@/stores/timer'
 import { sessionAttendanceStore } from '@/stores/session/session_attendance'
 
 // relative components
