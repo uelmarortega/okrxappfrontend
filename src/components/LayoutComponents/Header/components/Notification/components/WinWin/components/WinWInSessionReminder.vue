@@ -5,8 +5,11 @@
     <WinWInIcon class="gray-dark" width="40" height="40"/>
   </div>
   <div class="w-[310px]">
-      <span class="text-[0.78rem] text-[#535A78]">
+      <span class="text-[0.78rem] text-[#535A78]" v-if="authStore().user_id === winWinReportPeriod.user_id || !employee || !employee.profile">
             Your WIN:WIN will start within 15mins. <b>{{winWinReportPeriod.name}}</b>. View Details.
+      </span>
+      <span class="text-[0.78rem] text-[#535A78]" v-else>
+             WIN:WIN Review for {{ employee.profile.full_name }} will start within 15mins. <b>{{winWinReportPeriod.name}}</b>. View Details.
       </span>
       <div class="text-xs text-gray-500">{{currentDate}}</div>
   </div>
@@ -19,6 +22,8 @@ import { computed, type PropType } from 'vue';
 import type { Notification } from '@/types/Notification/Notification'
 //related components
 import WinWInIcon from './WinWInIcon.vue';
+//store
+import { authStore } from '@/stores/auth'
 
 const props = defineProps({
 notification:{
@@ -36,9 +41,12 @@ const notificationRedirectRoute = computed(() => {
 })
 
 const winWinReportPeriod = computed(() => {
-    return props.notification.data.win_win_report_period
+    return props.notification.data.win_win_report_period ? props.notification.data.win_win_report_period : props.notification.data.win_win_report
 })
 
 
+const employee = computed(() => {
+  return props.notification.data.employee
+})
 
 </script>
