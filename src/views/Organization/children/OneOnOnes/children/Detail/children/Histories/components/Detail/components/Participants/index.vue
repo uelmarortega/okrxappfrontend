@@ -27,6 +27,7 @@
         <td>
           <div class="pl-3 mb-3 flex">
             <Frequency isDefaultWeekly :oneOnOne="oneOnOne" class="mr-1" /> <span class="mr-1">@</span>
+            <!-- @vue-ignore -->
             <TimeSchedule :time="oneOnOne.schedule" />
           </div>
         </td>

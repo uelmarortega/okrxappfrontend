@@ -63,9 +63,9 @@
           macroControl.updateCurrentPage(route.name)
         }
           " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary' : '')">
-          <HistoryActive class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" width="25"
+          <HistoryActive class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :width="25"
             v-if="macroControl.getClass(route.name)" />
-          <HistoryInActive class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" width="25"
+          <HistoryInActive class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :width="25"
             v-else />
         </a>
       </router-link>

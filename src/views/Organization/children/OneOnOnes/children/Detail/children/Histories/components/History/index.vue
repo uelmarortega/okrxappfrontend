@@ -1,5 +1,6 @@
 <template>
   <div class="mt-3">
+    <!-- @vue-ignore -->
     <Session :session="session" v-for="session in sessions" :key="session.session_id" />
     <div v-if="currentPage < lastPage" class="text-center">
       <button v-if="!busy" class="text-muted text-gray-500 underline" @click="loadMore()">{{ leftToLoad }}
@@ -35,7 +36,7 @@ const props = defineProps({
 // state
 const busy = ref(false)
 const currentDate = ref(new Date())
-const meta = ref(null)
+const meta = ref({})
 
 // computed
 const sessions = computed(() => sessionStore().entries.filter(i =>
@@ -60,9 +61,12 @@ function fetch(page = 1) {
   }))
 }
 
+//@ts-ignore
 const currentPage = computed(() => meta.value?.current_page)
+//@ts-ignore
 const lastPage = computed(() => meta.value?.last_page)
-const leftToLoad = computed(() => meta.value.total - meta.value.to)
+//@ts-ignore
+const leftToLoad = computed(() => meta.value.total - meta.value?.to)
 
 function loadMore() {
   fetch(currentPage.value + 1)
