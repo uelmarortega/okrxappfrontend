@@ -51,7 +51,7 @@
           Send Reminders
         </label>
         <div class="w-1/2">
-          <Select :form="form.days_reminder" :options="reminders" />
+          <Select :form="form" field="days_reminder" :options="reminders" />
         </div>
         <h6 class="text-gray-600 leading-normal">
           Within these days before the review, the WIN:WIN structure cannot be changed.

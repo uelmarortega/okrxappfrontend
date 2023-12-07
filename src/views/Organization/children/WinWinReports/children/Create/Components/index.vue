@@ -13,7 +13,7 @@
         >
           <div class="space-y-4">
             <h6 class="font-normal text-gray-700">Select Huddle</h6>
-            <div class="flex space-x-4">
+            <div class="flex basis-14 space-x-4">
               <RadioGroup
                 v-model="form.huddle_setting.is_all_huddles_selected"
                 :options="huddleOptions"
@@ -35,10 +35,11 @@
             </HuddleSearchSelect>
             <h6 class="font-normal text-gray-700">Date Range</h6>
             <div class="flex justify-between">
-              <div class="flex flex-wrap gap-x-4 gap-y-2 w-2/5 whitespace-nowrap">
+              <div class="flex gap-x-4 gap-y-2 w-1/2 whitespace-nowrap">
                 <RadioGroup
                   v-model="form.huddle_setting.scope"
                   :options="dateRangeOptions"
+                  :class="'flex-wrap'"
                   name="huddle-setting-date-range"
                 />
               </div>
@@ -99,6 +100,7 @@
                 <RadioGroup
                   v-model="form.scoreboard_setting.scope"
                   :options="dateRangeOptions"
+                  :class="'flex-wrap'"
                   name="scoreboard-date-range"
                 />
               </div>
@@ -147,6 +149,7 @@
               <RadioGroup
                 v-model="form.call_to_action_format"
                 :options="agendaOptions"
+                :class="'flex-wrap'"
                 name="agenda-options"
               />
             </div>

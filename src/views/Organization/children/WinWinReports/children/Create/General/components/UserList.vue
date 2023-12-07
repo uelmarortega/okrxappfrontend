@@ -22,7 +22,7 @@
       </li>
       <li
         class="flex items-center justify-center border border-dashed border-gray-300 bg-gray-200 text-gray-600 rounded-full h-7 w-7 hover:cursor-pointer hover:bg-gray-100 hover:text-primary"
-        @click="$emit('addUser', $event)" v-tippy="'Add Observer'">
+        @click="$emit('addUser', $event)" v-tippy="label">
         <Fa :icon="['fal', 'plus']" />
       </li>
     </ul>
@@ -45,7 +45,7 @@ defineProps({
   },
   max: {
     default: 5
-  }
+  },
 })
 
 const hoveredUser = ref<Number | null>(null)
