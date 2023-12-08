@@ -49,9 +49,16 @@ export default {
     },
     computedMainContentWidth() {
       return this.isMinimized || this.forceMinimized ? 60 : this.sidebarWidth
+    },
+    forceMinimized() {
+      return this.isInitialized && this.$route.matched.some(
+        ({ name }) =>
+          name == 'huddle' || name == 'huddles.weekly_planner' || name == 'one_on_ones.detail'
+      )
     }
   },
   data: () => ({
+    isInitialized: false,
     isResizing: false,
     mouseInitialXPosition: 0,
     invisibleThumb: null,
@@ -65,7 +72,6 @@ export default {
     isSidebarHovered: false,
     delayedHoverLeaveSetTimeout: null,
     delayedHoverSetTimeout: null,
-    forceMinimized: false,
 
     // retain in cookies
     isMinimized: false,
@@ -203,10 +209,7 @@ export default {
     this.fetchCookies()
     
     setTimeout(() => {
-      this.forceMinimized = this.$route.matched.some(
-        ({ name }) =>
-          name == 'huddle' || name == 'huddles.weekly_planner' || name == 'one_on_ones.detail'
-      )
+      this.isInitialized = true
     }, 100)
   },
   beforeUnmount() {

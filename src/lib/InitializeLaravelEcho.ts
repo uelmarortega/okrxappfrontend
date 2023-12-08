@@ -14,6 +14,7 @@ export default function InitializeLaravelEcho() {
   }
 
   try {
+    console.log(import.meta.env.VITE_PUSHER_APP_KEY)
     window.Echo = new Echo({
       broadcaster: 'pusher',
       key: import.meta.env.VITE_PUSHER_APP_KEY,

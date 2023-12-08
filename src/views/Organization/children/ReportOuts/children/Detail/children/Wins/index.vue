@@ -3,9 +3,9 @@
     <div class="flex gap-4 px-4 py-3">
       <!-- @vue-ignore -->
       <Radio @change="handleChange" class="w-[170px]" v-model="form.is_referencing_previous_report_out_wins"
-        :value="false" label="Compare to previous" />
+        :value="true" label="Compare to previous" />
       <!-- @vue-ignore -->
-      <Radio @change="handleChange" class="block" v-model="form.is_referencing_previous_report_out_wins" :value="true"
+      <Radio @change="handleChange" class="block" v-model="form.is_referencing_previous_report_out_wins" :value="false"
         label="Current only" />
     </div>
 

@@ -35,11 +35,6 @@ const notificationRedirectRoute = computed(() => {
    return '/'
 })
 
-const notifier = computed(() => {
- 
-    return props.notification.data.notifier
-})
-
 const retrospective = computed(() => {
     return props.notification.data.retrospective
 })

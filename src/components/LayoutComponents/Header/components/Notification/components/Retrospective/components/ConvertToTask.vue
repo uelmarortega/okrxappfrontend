@@ -19,8 +19,6 @@
 import { computed, type PropType } from 'vue';
 //type
 import type { Notification } from '@/types/Notification/Notification'
-//related component
-import RetrospectiveIcon from './RetrospectiveIcon.vue';
 // common components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 
