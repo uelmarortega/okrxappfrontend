@@ -1,6 +1,6 @@
 <template>
   <div>
-    <ul class="flex py-0 pr-[0.35rem] pl-0 list-none [&>*:not(:first-child)]:-ml-[0.3rem]">
+    <ul class="flex flex-wrap py-0 pr-[0.35rem] pl-0 list-none [&>*:not(:first-child)]:-ml-[0.3rem]">
       <li v-for="user in userList" :key="user.user.user_id" @mouseover="hoveredUser = user.user.user_id"
         @mouseleave="hoveredUser = null">
         <div class="inline-block">

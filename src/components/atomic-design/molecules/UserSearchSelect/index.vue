@@ -8,10 +8,9 @@
               <UserAvatar v-if="selected" class="rounded-full" :size="32" :user="selected" />
               <Avatar v-else :src="noImage" :size="32" />
             </div>
-            <Input v-model="searchInput"
-              class="text-sm border rounded-md pl-[50px] pr-[25px] h-[40px] px-3"
-              :class="form?.errors.has(field) ? 'border-red-500' : 'border-gray-300'"
-              :placeholder="`Select a ${label}`" :debounce="500" />
+            <Input v-model="searchInput" class="text-sm border rounded-md pl-[50px] pr-[25px] h-[40px] px-3"
+              :class="form?.errors.has(field) ? 'border-red-500' : 'border-gray-300'" :placeholder="`Select a ${label}`"
+              :debounce="500" />
 
             <button v-if="selected" type="button" class="absolute inset-y-0 right-2 flex items-center hover:text-red-500"
               @click="clear">
@@ -22,7 +21,6 @@
             </button>
           </div>
         </div>
-        <HasError v-if="form" :form="form" :field="field" />
       </template>
 
       <template #content>
@@ -38,6 +36,7 @@
         </InfiniteScroll>
       </template>
     </Dropdown>
+    <HasError v-if="form" :form="form" :field="field" />
   </div>
 </template>
 
@@ -92,7 +91,7 @@ function select(item: any) {
   selected.value = item
   searchInput.value = item.profile.full_name
 
-  if(props.form && props.field) {
+  if (props.form && props.field) {
     if (props.form.errors.has(props.field)) {
       props.form.errors.clear(props.field)
     }
