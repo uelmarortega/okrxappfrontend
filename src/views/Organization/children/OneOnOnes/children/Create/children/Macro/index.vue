@@ -132,6 +132,6 @@ onBeforeMount(() => {
 })
 
 function handleChange(event: Event, alias: string) {
-  props.form.macros[alias] = (event.target as HTMLInputElement).value
+  props.form.macros[alias] = ((event.target as HTMLInputElement).value === "true")
 }
 </script>

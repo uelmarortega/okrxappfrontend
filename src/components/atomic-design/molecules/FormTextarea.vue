@@ -8,14 +8,10 @@
       :readonly="readonly"
       :disabled="disabled"
       :name="field"
+      @keydown="form.errors.clear(field)"
       @input="$emit('input', $event.target.value)"
     />
-    <div
-      class="text-danger text-base text-center w-full py-2 mt-2 rounded bg-danger/[.15]"
-      v-if="form.errors.has(field)"
-    >
-      {{ form.errors.get(field) }}
-    </div>
+    <HasError :form="form" :field="field" />
   </div>
 </template>
 <script setup lang="ts">
@@ -23,6 +19,8 @@
 
 // atoms
 import Textarea from '@/components/atomic-design/atoms/Textarea.vue'
+// @ts-ignore
+import { HasError } from 'vform/src/components/tailwind'
 
 defineProps({
   form: {

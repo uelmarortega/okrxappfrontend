@@ -79,10 +79,13 @@ const form: any = ref(
   new Form({
     name: null,
     description: null,
+    client: null,
     client_id: null,
     client_data_sharing: null,
 
+    leader: null,
     leader_user_id: null,
+    member: null,
     member_user_id: null,
     observers: [],
 
