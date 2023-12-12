@@ -9,16 +9,10 @@
       <Fa :icon="['fal', 'user-plus']" class="text-gray-600 mr-2" />Add Participant
     </Button>
 
-    <UserSearchSelect v-if="isAdding" :label="'Participant'" ref="searchSelect" @selected-item="handleSelected" useSlot>
-      <template v-slot:default="item">
-        <div class="mr-1">
-          <UserAvatar class="rounded-full" :size="32" :user="item" />
-        </div>
-        <div class="cursor-pointer pl-0">
-          {{ item.profile.full_name }}
-        </div>
-      </template>
-    </UserSearchSelect>
+    <SearchSelect v-if="isAdding" ref="searchSelect" label="Participant" @selectedItem="handleSelected"
+      :exclude-user-ids="participants.users.map((participant: any) => participant.user.user_id)" />
+
+
   </div>
 </template>
 
@@ -30,6 +24,7 @@ import { Button } from 'flowbite-vue'
 //common components
 import UserSearchSelect from '@/components/atomic-design/molecules/UserSearchSelect/index.vue'
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
+import SearchSelect from '@/components/atomic-design/molecules/User/SearchSelect.vue'
 
 //relative components
 import Participant from './components/Participant.vue'

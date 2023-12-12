@@ -13,12 +13,7 @@
     </div>
 
     <div class="ml-2">
-      <Select
-        @update:model-value="handleRole"
-        :options="roles"
-        v-model:model-value="participant.role"
-        size="sm"
-      />
+      <Select @update:model-value="handleRole" :options="roles" v-model:model-value="participant.role" size="sm" />
     </div>
     <div class="ml-2">
       <button @click.prevent="remove" class="hover:text-red-500">
@@ -30,7 +25,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref } from 'vue'
+import { ref, onMounted, watch } from 'vue'
 
 // atomic components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
@@ -70,16 +65,12 @@ function handleRole(role: any) {
 }
 
 function remove() {
+
+  console.log("participants::", props.participants)
+
   props.participants.users = props.participants.users.filter(
     (i: any) => i.user.user_id != props.participant.user.user_id
   )
 }
 
-// onMounted(() => {
-//   form.fill(props.participant)
-// })
-
-// watch(props.participant, () => {
-//   form.fill(props.participant)
-// })
 </script>
