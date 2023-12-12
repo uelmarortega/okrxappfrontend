@@ -1,16 +1,8 @@
 <template>
   <div class="flex items-center gap-x-4">
-    <TimeSlot
-      class="w-36"
-      :selected="startTime"
-      @change="$emit('update:startTime', $event.target.value)"
-    />
+    <TimeSlot class="w-36" :selected="startTime" @change="$emit('update:startTime', $event.target.value)" />
     <Fa :icon="['fal', 'arrow-right']" />
-    <TimeSlot
-      class="w-36"
-      :selected="endTime"
-      @change="$emit('update:endTime', $event.target.value)"
-    />
+    <TimeSlot class="w-36" :selected="endTime" @change="$emit('update:endTime', $event.target.value)" />
     <p class="text-base text-gray-600 font-normal" v-if="showDuration && !isInvalidTimeRange">
       ({{ duration }})
     </p>

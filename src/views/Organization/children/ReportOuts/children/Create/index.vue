@@ -1,16 +1,9 @@
 <template>
   <div>
-    <Create
-      :menus="menuItems"
-      :module-name="moduleName"
-      :module-list="moduleList"
-      :form="form"
-      :store="reportOutStore()"
-      @successful="
-        (data) =>
+    <Create :menus="menuItems" :module-name="moduleName" :module-list="moduleList" :form="form" :store="reportOutStore()"
+      @successful="(data) =>
           router.push({ name: 'report_outs', params: { report_out_id: data.report_out_id } })
-      "
-    />
+        " />
   </div>
 </template>
 
@@ -38,12 +31,12 @@ const menuItems = ref<{ name: String; link: String; fields: Array<string> }[]>([
   {
     name: 'Reporting Group',
     link: 'report_outs.create.reporting_groups',
-    fields: ['participants.reporters']
+    fields: ['reporters']
   },
   {
     name: 'Collaborators',
     link: 'report_outs.create.collaborators',
-    fields: ['participants.collaborators']
+    fields: ['collaborators']
   }
 ])
 
@@ -66,17 +59,16 @@ const form: any = ref(
     start_time: start_time,
     end_time: end_time,
 
-    participants: {
-      reporters: [],
-      collaborators: [
-        {
-          user_id: authStore().user?.user_id,
-          permission: 'write',
-          role: 'owner',
-          user: authStore().user
-        }
-      ]
-    }
+    reporters: [],
+
+    collaborators: [
+      {
+        user_id: authStore().user?.user_id,
+        permission: 'write',
+        role: 'owner',
+        user: authStore().user
+      }
+    ]
   })
 )
 </script>

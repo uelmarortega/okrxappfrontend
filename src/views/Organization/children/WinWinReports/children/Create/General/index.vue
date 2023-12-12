@@ -6,14 +6,14 @@
         <label for="review_type" class="text-[.875rem] text-gray-600 font-normal leading-normal">
           Select from template
         </label>
-        <Select v-model="form.tsd_feedback_id" :options="template_options" />
+        <Select v-model="form.tsd_feedback_id" :options="form.templates" />
       </div>
 
       <div class="space-y-1">
         <label for="review_type" class="text-[.875rem] text-gray-600 font-normal leading-normal">
           Select type of review
         </label>
-        <Select v-model="form.review_type" :options="review_options" />
+        <Select :form="form" field="review_type" :options="review_options" />
       </div>
 
       <div class="space-y-1">
@@ -33,7 +33,7 @@
       </div>
 
       <h1 class="text-gray-900 text-[.875rem] leading-normal">Report Overview</h1>
-      <div class="flex items-center space-x-2">
+      <div class="flex items-start space-x-2">
         <div class="space-y-1 w-full">
           <label
             for="employee_name"
@@ -46,6 +46,8 @@
             @selected-item="handleSelectEmployee"
             @clearItem="handleRemoveEmployee"
             :selected-user-ids="selectedUserIds"
+            :form="form"
+            field="user_id"
             label="Team Member"
             useSlot
           >
@@ -69,6 +71,8 @@
             @selected-item="handleSelectReviewer"
             @clearItem="handleRemoveReviewer"
             :selected-user-ids="selectedUserIds"
+            :form="form"
+            field="facilitator_id"
             label="Reviewer/Facilitator"
             useSlot
           >
@@ -150,13 +154,10 @@ import UserList from './components/UserList.vue'
 import MultipleSelectorModal from '@/components/atomic-design/molecules/User/MultipleSelectorModal/index.vue'
 
 //vue
-import { computed, nextTick, ref, watch, onMounted } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 
 //types
 import type { User } from '@/types/User/User'
-
-//store
-import { tsdFeedbackStore } from '@/stores/tsd_feedback/tsd_feedback'
 
 const props = defineProps({
   form: {
@@ -173,7 +174,6 @@ const selectObserver = ref<InstanceType<typeof UserSearchSelect> | null>(null)
 const multipleUserSelectorModal = ref<typeof MultipleSelectorModal | null>(null)
 const selectedObservers = ref<{ user: User }[]>([])
 
-const template_options = ref<{ label: string, value: string }[]>([])
 const review_options = [
   { label: 'Select Review Type', value: null },
   { label: 'No Cadence/Out-of-Period Review', value: 'No Cadence/Out-of-Period Review' },
@@ -183,10 +183,6 @@ const review_options = [
   { label: 'Quarterly Review', value: 'Quarterly Review' },
   { label: 'Annual Performance Review', value: 'Annual Performance Review' }
 ]
-
-onMounted(() => {
-  fetchTemplates()
-})
 
 const customTitle = computed(() => {
   if (
@@ -271,24 +267,6 @@ function handleRemoveObserver(observer: any) {
   selectedObservers.value = selectedObservers.value.filter(
     (i) => i.user.user_id !== observer.user_id
   )
-}
-
-function fetchTemplates() {
-  tsdFeedbackStore()
-    .get({
-      params: {
-        status: 'published',
-        is_template: 1,
-      }
-    }).then((template) => {
-      template_options.value = template.data.map((template: { name: string; tsd_feedback_id: string }) => {
-        return { label: template.name, value: template.tsd_feedback_id }
-      })
-
-      props.form.tsd_feedback_id = template_options.value[0]['value']
-    }).catch(error => {
-      console.log('error fetching tsd tempalates', error)
-    })
 }
 
 watch(customTitle, () => (props.form.name = customTitle))
