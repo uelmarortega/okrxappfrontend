@@ -334,6 +334,14 @@ export default <RouteRecordRaw[]>[
                   import(
                     '@/views/Organization/children/OneOnOnes/children/Detail/children/TaskPriorities/index.vue'
                   )
+              },
+              {
+                path: 'one_on_one_histories',
+                name: 'one_on_one.histories',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/OneOnOnes/children/Detail/children/Histories/index.vue'
+                  )
               }
             ]
           }
