@@ -2,7 +2,7 @@
   <div class="day flex flex-col">
     <div @click="createSchedule(0)" class="timeslot point-this"></div>
     <div @click="createSchedule(1)" class="timeslot point-this"></div>
-    <Create ref="create" />
+    <Create ref="createRef" />
   </div>
 </template>
 
@@ -25,7 +25,8 @@ const props = defineProps({
   }
 })
 
-const create: any = ref(null)
+const createRef: any = ref(null)
+
 const timeslots = computed(() => {
   var date = parseISO(format(props.day.date, 'yyyy-MM-dd ') + props.time.value)
 
@@ -33,27 +34,31 @@ const timeslots = computed(() => {
     {
       date: format(date, 'yyyy-MM-dd'),
       start_time: format(date, 'HH:mm:ss'),
-      end_time: format(addMinutes(date, 30), 'HH:mm:ss')
+      end_time: format(addMinutes(date, 30), 'HH:mm:ss'),
     },
     {
       date: format(date, 'yyyy-MM-dd'),
       start_time: format(addMinutes(date, 30), 'HH:mm:ss'),
-      end_time: format(addMinutes(date, 60), 'HH:mm:ss')
-    }
-  ]
+      end_time: format(addMinutes(date, 60), 'HH:mm:ss'),
+    },
+  ];
+
 })
 
 function createSchedule(index: any) {
-  create.value.show()
+  createRef.value.show()
 
-  // @ts-ignore
-  var timeslot = timeslots[index]
+  var timeslot = timeslots.value[index]
 
   nextTick(() => {
-    create.value.form.start_date = timeslot.date
-    create.value.form.end_date = timeslot.date
-    create.value.form.start_time = timeslot.start_time
-    create.value.form.end_time = timeslot.end_time
+
+    console.log("timeslot:::", timeslot)
+
+    createRef.value.form.start_date = timeslot.date
+    createRef.value.form.end_date = timeslot.date
+    createRef.value.form.start_time = timeslot.start_time
+    createRef.value.form.end_time = timeslot.end_time
+
   })
 }
 </script>
@@ -64,6 +69,7 @@ function createSchedule(index: any) {
   height: 100%;
   width: 100%;
 }
+
 .timeslot {
   height: 50%;
 
