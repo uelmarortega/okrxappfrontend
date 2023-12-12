@@ -19,7 +19,7 @@
               @selected-item="form.huddle_setting.huddle_id = $event.huddle_id" useSlot>
               <template v-slot:default="item">
                 <div class="block space-y-1">
-                  <p>{{ item.name }}</p>
+                  <p class="text-sm">{{ item.name }}</p>
                   <p class="text-sm text-gray-500">{{ item.huddle_users.length }} team members</p>
                 </div>
               </template>
@@ -54,7 +54,7 @@
               @selected-item="form.scoreboard_setting.huddle_id = $event.huddle_id" useSlot>
               <template v-slot:default="item">
                 <div class="block space-y-1">
-                  <p>{{ item.name }}</p>
+                  <p class="text-sm">{{ item.name }}</p>
                   <p class="text-sm text-gray-500">{{ item.huddle_users.length }} team members</p>
                 </div>
               </template>

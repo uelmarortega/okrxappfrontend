@@ -146,7 +146,7 @@ function fetchHuddle() {
         'huddleUsers.user.profile',
         'huddleUsers.user.positions',
         'department',
-        'coach',
+        'coach.profile',
         'schedule'
       ]
     })

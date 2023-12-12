@@ -14,10 +14,7 @@
       </div>
 
       <div>
-        <button
-          @click.prevent="remove"
-          class="hover:text-red-500 border rounded-full w-[1.8rem] h-[1.8rem] ml-4"
-        >
+        <button @click.prevent="remove" class="hover:text-red-500 border rounded-full w-[1.8rem] h-[1.8rem] ml-4">
           <Fa :icon="['fal', 'times']" />
         </button>
       </div>
@@ -28,6 +25,8 @@
 <script setup lang="ts">
 // atomic components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
+
+const emits = defineEmits(['removeObserver'])
 
 const props = defineProps({
   observer: {
@@ -40,20 +39,7 @@ const props = defineProps({
   }
 })
 
-// const roles = [
-//   { value: 'facilitator', label: 'Facilitator' },
-//   { value: 'contributor', label: 'Contributor' }
-// ]
-
-// const form: any = ref(
-//   new Form({
-//     role: null
-//   })
-// )
-
 function remove() {
-  props.observers.users = props.observers.users.filter(
-    (i: any) => i.user.user_id != props.observer.user.user_id
-  )
+  emits('removeObserver', props.observer.user.user_id)
 }
 </script>

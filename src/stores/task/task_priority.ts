@@ -11,6 +11,8 @@ import useCrud from '@/composables/pinia/useCrud'
 import { taskStore } from './task'
 import { authStore } from '../auth'
 
+import type { TaskPriority } from '@/types/Task/TaskPriority'
+
 export const taskPriorityStore = defineStore('task_priority', () => {
   const current_date = ref(format(new Date(), 'yyyy-MM-dd'))
 
@@ -19,6 +21,7 @@ export const taskPriorityStore = defineStore('task_priority', () => {
       identifier: 'task_priority_id',
       path: 'task_priorities'
     },
+    allowComplexProps: true,
     seedRelatedModels: (task_priority) => {
       if (task_priority.task) {
         taskStore().insert(task_priority.task)
@@ -139,6 +142,7 @@ export const taskPriorityStore = defineStore('task_priority', () => {
 
   return {
     ...crud,
+    entries: crud.entries.value as TaskPriority[],
     current_date,
     listen,
     delete: destroy,

@@ -79,7 +79,7 @@ const reportOutWin = computed(() => {
   if (props.reportOutReporter.reference_report_out_id && props.reportOutReporter.is_referencing_previous_report_out_wins) {
     const report_out_user = reportOutReporterStore().entries.find(i => i.report_out_id === props.reportOutReporter.reference_report_out_id && i.reporter_id === props.reportOutReporter.reporter_id && i.reporter_type === props.reportOutReporter.reporter_type)
     if (report_out_user) {
-      return reportOutWinStore().entries.find(i => i.report_out_reporter_id === report_out_user.report_out_reporter_id && i.is_previous === true)
+      return reportOutWinStore().entries.find(i => i.report_out_reporter_id === report_out_user.report_out_reporter_id)
     }
   }
   return reportOutWinStore().entries.find(i => i.report_out_reporter_id === props.reportOutReporter.report_out_reporter_id && i.is_previous === true)

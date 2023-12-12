@@ -31,13 +31,22 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
+// components
 import ParticipantList from './components/ParticipantList.vue'
 import AddParticipant from './components/AddParticipant.vue'
+// @ts-ignore
 import { HasError } from 'vform/src/components/tailwind'
 
-import { userStore } from '@/stores/user'
-import { computed, onMounted, ref } from 'vue'
+// vue
+import { computed } from 'vue'
+
+// types
+import type { User } from '@/types/User/User'; 
+interface ReportMinutes {
+  report_minutes: number
+}
+type Participant = User & ReportMinutes
 
 const props = defineProps({
   form: {
@@ -46,25 +55,27 @@ const props = defineProps({
   }
 })
 
-const members = ref([])
-const observers = ref([])
-const member_sort = ref(1)
-const observer_sort = ref(1)
+const members = computed(() => {
+  return props.form.members
+    .filter((member: { role: string; }) => member.role === 'member' || member.role === 'leader')
+    .map((member: { user: User; report_minutes: ReportMinutes; order: number; }) => {
+      return {...member.user, report_minutes: member.report_minutes, order: member.order}
+    })
+    .sort((a: { order: number; }, b: { order: number; }) => a.order - b.order)
+})
+const observers = computed(() => {
+  return props.form.members
+    .filter((member: { role: string; }) => member.role === 'observer')
+    .map((member: { user: User; report_minutes: ReportMinutes; order: number; }) => {
+      return {...member.user, ...member.report_minutes, order: member.order}
+    })
+    .sort((a: { order: number; }, b: { order: number; }) => a.order - b.order)
+})
 const selectedUsers = computed(() => {
-  return props.form.members.map((member) => member.user_id)
+  return props.form.members.map((member: { user_id: number; }) => member.user_id)
 })
 
-onMounted(() => {
-  let authMember = userStore().entries.find((i) => i.user_id == props.form.members[0].user_id)
-
-  members.value.push({
-    ...authMember,
-    duration: props.form.members[0].report_minutes
-  })
-  member_sort.value += props.form.members[0].order
-})
-
-function addMember(member) {
+function addMember(member: Participant) {
   if (isAlreadyAdded(member.user_id)) {
     return
   }
@@ -74,67 +85,63 @@ function addMember(member) {
   }
 
   addFormMember(member, 'member')
-
-  members.value.push({
-    ...member,
-    duration: member.duration
-  })
 }
 
-function removeMember(member_id) {
+function removeMember(member_id: number) {
   removeFormMember(member_id, ['member', 'leader'])
-  members.value = members.value.filter((member) => member.user_id !== member_id)
-  member_sort.value--
 }
 
-function addObserver(observer) {
+function addObserver(observer: Participant) {
   if (isAlreadyAdded(observer.user_id)) {
     return
   }
 
   addFormMember(observer, 'observer')
-
-  observers.value.push({
-    ...observer
-  })
 }
 
-function removeObserver(observer_id) {
+function removeObserver(observer_id: number) {
   removeFormMember(observer_id, 'observer')
-  observers.value = observers.value.filter((observer) => observer.user_id !== observer_id)
-  observer_sort.value--
 }
 
-function addFormMember(member, role) {
+function addFormMember(member: Participant, role: string) {
   props.form.members.push({
     user_id: member.user_id,
-    report_minutes: member.duration,
+    user: member,
+    report_minutes: member.report_minutes,
     role: role,
-    order: role === 'member' ? member_sort.value++ : observer_sort.value++
+    order: getLatestOrder(role) + 1
   })
 }
 
-function removeFormMember(member_id, role) {
+function removeFormMember(member_id: number, role: string[] | string) {
   props.form.members = props.form.members
-    .filter((member) => member.user_id !== member_id)
-    .map((member, index) => {
+    .filter((member: { user_id: number; }) => member.user_id !== member_id)
+    .map((member: { role: string; }, index: number) => {
       let role_match = Array.isArray(role) ? role.includes(member.role) : member.role === role
       return role_match ? { ...member, order: index + 1 } : { ...member }
     })
 }
 
-function isAlreadyAdded(user_id) {
-  return props.form.members.find((member) => member.user_id == user_id) != null
+function isAlreadyAdded(user_id: number) {
+  return props.form.members.find((member: { user_id: number; }) => member.user_id == user_id) != null
 }
 
-function handleSort(members) {
-  let re_sorted = members.map((i, index) => {
+function handleSort(participants: Participant[]) {
+  let re_sorted = participants.map((i, index) => {
     return { user_id: i.user_id, order: index + 1 }
   })
 
-  props.form.members = props.form.members.map((i) => {
+  props.form.members = props.form.members.map((i: { user_id: number; }) => {
     let new_user = re_sorted.find((y) => y.user_id === i.user_id)
     return new_user ? { ...i, order: new_user.order } : { ...i }
   })
+}
+
+function getLatestOrder(role: string) {
+  if (role === 'member') {
+    return props.form.members.filter((member: { role: string; }) => member.role === 'member' || member.role === 'leader').length
+  } else {
+    return props.form.members.filter((member: { role: string; }) => member.role === 'observer').length
+  }
 }
 </script>

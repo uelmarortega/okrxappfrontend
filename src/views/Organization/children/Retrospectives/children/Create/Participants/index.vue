@@ -6,43 +6,26 @@
     </h6>
     <div class="space-y-4">
       <div class="space-y-2">
-        <label for="retro_name" class="text-[.875rem] leading-normal text-gray-600 font-normal"
-          >Select from Huddle Group
+        <label for="retro_name" class="text-[.875rem] leading-normal text-gray-600 font-normal">Select from Huddle Group
         </label>
-        <div
-          class="grid grid-cols-2 items-center gap-1 border border-gray-300 rounded p-1"
-          v-if="huddleSelected.length"
-        >
-          <div
-            class="flex items-center justify-between bg-gray-200 px-3 py-1.5 rounded cursor-auto"
-            v-for="huddle in huddleSelected"
-            :key="huddle.id"
-          >
+        <div class="grid grid-cols-2 items-center gap-1 border border-gray-300 rounded p-1" v-if="huddleSelected.length">
+          <div class="flex items-center justify-between bg-gray-200 px-3 py-1.5 rounded cursor-auto"
+            v-for="huddle in huddleSelected" :key="huddle.id">
             <div>
               <p class="text-[.875rem] font-normal leading-relaxed text-gray-600">
                 {{ huddle.name }}
               </p>
             </div>
             <div>
-              <Fa
-                :icon="['fal', 'times']"
-                size="lg"
-                class="text-red-500 cursor-pointer"
-                @click="removeHuddle(huddle)"
-              />
+              <Fa :icon="['fal', 'times']" size="lg" class="text-red-500 cursor-pointer" @click="removeHuddle(huddle)" />
             </div>
           </div>
         </div>
-        <HuddleSearchSelect
-          ref="huddleSelect"
-          id="client"
-          @selected-item="handleSelectHuddle"
-          :exclude-huddle-ids="huddleSelected.map((huddle) => huddle.id)"
-          useSlot
-        >
+        <HuddleSearchSelect ref="huddleSelect" id="client" @selected-item="handleSelectHuddle"
+          :exclude-huddle-ids="huddleSelected.map((huddle) => huddle.id)" useSlot>
           <template v-slot:default="item">
             <div class="block space-y-1">
-              <p>{{ item.name }}</p>
+              <p class="text-sm">{{ item.name }}</p>
               <p class="text-sm text-gray-500">{{ item.huddle_users.length }} team members</p>
             </div>
           </template>
@@ -52,18 +35,11 @@
         <label for="retro_name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
           Individuals
         </label>
-        <div
-          class="flex items-center justify-between border border-gray-300 px-4 py-3 rounded-md"
-          v-for="member in members"
-          :key="member.user_id"
-        >
+        <div class="flex items-center justify-between border border-gray-300 px-4 py-3 rounded-md"
+          v-for="member in members" :key="member.user_id">
           <div class="flex items-center gap-x-2">
-            <UserAvatar
-              id="retro_user_participant"
-              class="text-base font-semibold !text-gray-500"
-              :size="35"
-              :user="member"
-            />
+            <UserAvatar id="retro_user_participant" class="text-base font-semibold !text-gray-500" :size="35"
+              :user="member" />
             <div class="flex flex-col">
               <p class="text-gray-600 font-medium leading-normal">
                 {{ member.profile?.full_name }}
@@ -72,29 +48,18 @@
             </div>
           </div>
           <div class="cursor-pointer">
-            <Fa
-              :icon="['fal', 'trash-alt']"
-              class="text-red-500"
-              size="lg"
-              @click="removeMember(member)"
-            />
+            <Fa :icon="['fal', 'trash-alt']" class="text-red-500" size="lg" @click="removeMember(member)" />
           </div>
         </div>
-        <div
-          class="p-4 bg-gray-200 flex items-center gap-x-2 rounded-md cursor-pointer"
-          @click="showAddMember = !showAddMember"
-        >
-          <Fa :icon="['fal', 'user-plus']" class="text-gray-700" />
-          <h6 class="text-gray-700">Add Member</h6>
-        </div>
-        <div v-if="showAddMember">
-          <SearchSelect
-            ref="membersSelect"
-            label="Members"
-            @selectedItem="handleMemberSelected"
-            :exclude-user-ids="form.participants.map((participant: User) => participant.user_id)"
-          />
-        </div>
+      </div>
+      <div class="p-4 bg-gray-200 flex items-center gap-x-2 rounded-md cursor-pointer"
+        @click="showAddMember = !showAddMember">
+        <Fa :icon="['fal', 'user-plus']" class="text-gray-700" />
+        <h6 class="text-gray-700">Add Member</h6>
+      </div>
+      <div v-if="showAddMember">
+        <SearchSelect ref="membersSelect" label="Members" @selectedItem="handleMemberSelected"
+          :exclude-user-ids="form.participants.map((participant: User) => participant.user_id)" />
       </div>
     </div>
   </div>

@@ -12,33 +12,14 @@
         <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
           Employee Name
         </label>
-        <UserSearchSelect :label="'Team Member'" ref="searchSelect" @selected-item="handleSelectedMember"
-          @clear-item="clearItem" useSlot>
-          <template v-slot:default="item">
-            <div class="mr-1">
-              <UserAvatar class="rounded-full" :size="32" :user="item" />
-            </div>
-            <div class="cursor-pointer pl-0">
-              {{ item.profile.full_name }}
-            </div>
-          </template>
-        </UserSearchSelect>
+        <SearchSelect ref="searchSelect" label="Team Member" @selectedItem="handleSelectedMember" />
       </div>
 
       <div class="py-2 w-[50%]">
         <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
           Reviewer/Facilitator
         </label>
-        <UserSearchSelect :label="'Team Member'" ref="searchSelect" @selected-item="handleSelectedLeader" useSlot>
-          <template v-slot:default="item">
-            <div class="mr-1">
-              <UserAvatar class="rounded-full" :size="32" :user="item" />
-            </div>
-            <div class="cursor-pointer pl-0">
-              {{ item.profile.full_name }}
-            </div>
-          </template>
-        </UserSearchSelect>
+        <SearchSelect ref="searchSelect" label="Team Member" @selectedItem="handleSelectedLeader" />
       </div>
     </div>
 
@@ -84,6 +65,7 @@
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import UserSearchSelect from '@/components/atomic-design/molecules/UserSearchSelect/index.vue'
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
+import SearchSelect from '@/components/atomic-design/molecules/User/SearchSelect.vue'
 
 // relative components
 import DateTime from '../../../../../DateTime/index.vue'
