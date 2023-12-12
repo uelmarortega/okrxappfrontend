@@ -178,7 +178,7 @@ function enter(event) {
 function selectUser(user) {
   emit('userSelect', {
     ...user,
-    duration: props.hasDuration ? duration.value : null
+    report_minutes: props.hasDuration ? duration.value : null
   })
   reset()
 }

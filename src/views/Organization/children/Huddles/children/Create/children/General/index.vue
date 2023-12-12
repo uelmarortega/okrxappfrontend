@@ -22,8 +22,8 @@
             <label for="department" class="text-[.875rem] leading-normal text-gray-600 font-normal">
               Department
             </label>
-            <DepartmentSearchSelect id="department" @selected-item="form.department_id = $event.department_id"
-              @clearItem="form.department_id = null" useSlot>
+            <DepartmentSearchSelect ref="departmentSelect" id="department" @selected-item="handleSelectDepartment"
+              @clearItem="handleRemoveDepartment" useSlot>
               <template v-slot:default="item">
                 {{ item.name }}
               </template>
@@ -33,17 +33,8 @@
             <label for="leadership_coach" class="text-[.875rem] leading-normal text-gray-600 font-normal">
               Leadership Coach
             </label>
-            <UserSearchSelect id="leadership_coach" @selected-item="form.coach_id = $event.user_id"
-              @clearItem="form.coach_id = null" :label="'Coach'" useSlot>
-              <template v-slot:default="item">
-                <div class="mr-1">
-                  <UserAvatar class="rounded-full" :size="32" :user="item" />
-                </div>
-                <div class="cursor-pointer pl-0">
-                  {{ item.profile.full_name }}
-                </div>
-              </template>
-            </UserSearchSelect>
+            <SearchSelect ref="coachSelect" id="leadership_coach" label="Coach" @selectedItem="handleSelectCoach" @clearItem="handleRemoveCoach"
+              :excludeUserIds="[form.leader_user_id]" :form="form" field="coach_id" />            
           </div>
         </div>
       </div>
@@ -52,8 +43,8 @@
         <label for="client" class="text-[.875rem] leading-normal text-gray-600 font-normal">
           Client
         </label>
-        <ClientSearchSelect id="client" @selected-item="form.client_id = $event.organization_id"
-          @clearItem="form.client_id = null" useSlot>
+        <ClientSearchSelect ref="clientSelect" id="client" @selected-item="handleSelectClient"
+          @clearItem="handleRemoveClient" useSlot>
           <template v-slot:default="item">
             {{ item.name }}
           </template>
@@ -93,25 +84,79 @@
 </template>
 
 <script setup lang="ts">
+//components
 import Radio from '@/components/atomic-design/atoms/Radio.vue'
 import RadioGroup from '@/components/atomic-design/molecules/RadioGroup.vue'
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import Top3Icon from '@/components/atomic-design/atoms/icons/huddle/Top3.vue'
 import Task135Icon from '@/components/atomic-design/atoms/icons/huddle/1-3-5.vue'
-import UserSearchSelect from '@/components/atomic-design/molecules/UserSearchSelect/index.vue'
-import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 import ClientSearchSelect from '@/components/atomic-design/molecules/ClientSearchSelect.vue'
 import DepartmentSearchSelect from '@/components/atomic-design/molecules/DepartmentSearchSelect.vue'
+import SearchSelect from '@/components/atomic-design/molecules/User/SearchSelect.vue'
 
-defineProps({
+//vue
+import { ref, watchEffect } from 'vue'
+
+//types
+import type { Department } from '@/types/Department/Department'
+import type { User } from '@/types/User/User'
+
+const props = defineProps({
   form: {
     type: Object,
     required: true
   }
 })
 
+const departmentSelect = ref<typeof DepartmentSearchSelect | null>(null)
+const coachSelect = ref<typeof SearchSelect | null>(null)
+const clientSelect = ref<typeof ClientSearchSelect | null>(null)
 const clientSharingOptions = [
   { text: 'Only Client Facing Team Member', value: 'only-client-facing-team-member' },
   { text: 'Share all info', value: 'all-info' }
 ]
+
+function handleSelectDepartment(department: Department) {
+  props.form.department = department
+  props.form.department_id = department.department_id
+}
+
+function handleRemoveDepartment() {
+  props.form.department = null
+  props.form.department_id = null
+}
+
+function handleSelectCoach(user: User) {
+  props.form.coach = user
+  props.form.coach_id = user.user_id
+}
+
+function handleRemoveCoach() {
+  props.form.coach = null
+  props.form.coach_id = null
+}
+
+function handleSelectClient(organization: any) {
+  props.form.client = organization
+  props.form.client_id = organization.organization_id
+}
+
+function handleRemoveClient() {
+  props.form.client = null
+  props.form.client_id = null
+}
+
+watchEffect(() => {
+  if(props.form.department) {
+    departmentSelect.value?.select(props.form.department)
+  }
+
+  if(props.form.coach) {
+    coachSelect.value?.select(props.form.coach)
+  }
+
+  if(props.form.client) {
+    clientSelect.value?.select(props.form.client)
+  }
+})
 </script>

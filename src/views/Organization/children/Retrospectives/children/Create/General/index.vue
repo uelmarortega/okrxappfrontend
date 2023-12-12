@@ -57,8 +57,7 @@
           </div>
         </div>
         <SearchSelect ref="facilitatorSelect" label="Facilitators" @selectedItem="handleFacilitatorSelected"
-          :exclude-user-ids="form.participants.map((participant: any) => participant.user_id)" />
-        <HasError :form="form" field="participants" />
+          :exclude-user-ids="form.participants.map((participant: any) => participant.user_id)" :form="form" field="participants" />
         <span class="text-gray-400 text-base font-normal">You can add multiple entries</span>
       </div>
     </div>
@@ -73,8 +72,6 @@ import TimeSelect from '@/components/atomic-design/molecules/TimeSelect.vue'
 import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
 import SearchSelect from '@/components/atomic-design/molecules/User/SearchSelect.vue'
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
-// @ts-ignore
-import { HasError } from 'vform/src/components/tailwind'
 
 //vue
 import { ref } from 'vue'
