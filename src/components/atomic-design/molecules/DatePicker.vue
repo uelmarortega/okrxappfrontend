@@ -11,7 +11,7 @@
           :class="[
             isOpen ? 'ring-2 ring-blue-300' : '',
             date === null ? 'text-gray-500' : 'text-gray-900 ',
-            form.errors.has(field) ? 'border-red-300' : 'border-gray-300'
+            form.errors.has(field) ? 'border-red-500' : 'border-gray-300'
           ]"
         >
           {{ dateFormatString }}

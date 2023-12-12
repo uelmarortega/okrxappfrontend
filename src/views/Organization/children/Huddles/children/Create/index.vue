@@ -83,9 +83,6 @@ const form: any = ref(
     name: null,
     team_name: null,
     team_purpose: null,
-    department_id: null,
-    coach_id: null,
-    client_id: null,
     client_data_sharing: 'only-client-facing-team-member',
     task_priority_format: '1-3-5-model',
     default_report_minutes_per_member: 2,
@@ -95,11 +92,21 @@ const form: any = ref(
     members: [
       {
         user_id: authStore().user?.user_id,
+        user: authStore().user,
         report_minutes: 2,
         role: 'leader',
         order: 1
       }
     ],
+
+    department: null,
+    department_id: null,
+
+    coach: null,
+    coach_id: null,
+
+    client: null,
+    client_id: null,
 
     // schedule fields
     start_date: format(new Date(), 'yyyy-MM-dd'),

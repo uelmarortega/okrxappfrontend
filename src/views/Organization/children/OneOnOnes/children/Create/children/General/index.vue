@@ -3,10 +3,7 @@
     <h6 class="mb-4 font-normal text-gray-900">General Details</h6>
     <div class="space-y-4">
       <div class="space-y-2">
-        <label
-          for="custom_room_name"
-          class="text-[.875rem] leading-normal text-gray-600 font-normal"
-        >
+        <label for="custom_room_name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
           Custom Room Name
         </label>
         <FormInput id="custom_room_name" :form="form" field="name" />
@@ -25,20 +22,14 @@
       </div>
 
       <div class="space-y-2">
-        <label for="client" class="text-[.875rem] leading-normal text-gray-600 font-normal"
-          >Client</label
-        >
-        <ClientSearchSelect
-          id="client"
-          @selected-item="form.client_id = $event.organization_id"
-          @clearItem="form.client_id = null"
-          useSlot
-        >
+        <label for="client" class="text-[.875rem] leading-normal text-gray-600 font-normal">Client</label>
+        <ClientSearchSelect ref="clientRef" id="client" @selected-item="addClient"
+          @clearItem="removeClient" useSlot>
           <template v-slot:default="item">
             {{ item.name }}
           </template>
         </ClientSearchSelect>
-        <div class="text-gray-500 text-xs">
+        <div class="text-gray-500 text-sm">
           This 1-on-1 will appear on the client instance you select
         </div>
       </div>
@@ -52,45 +43,15 @@
             <label for="leader" class="text-[.875rem] leading-normal text-gray-600 font-normal">
               Leader
             </label>
-            <UserSearchSelect
-              id="leader"
-              @selected-item="addLeader"
-              @clearItem="form.leader_user_id = null"
-              :selected-user-ids="excludedUsers"
-              :label="'Leader'"
-              useSlot
-            >
-              <template v-slot:default="item">
-                <div class="mr-1">
-                  <UserAvatar class="rounded-full" :size="32" :user="item" />
-                </div>
-                <div class="cursor-pointer pl-0">
-                  {{ item.profile.full_name }}
-                </div>
-              </template>
-            </UserSearchSelect>
+            <SearchSelect ref="leaderRef" id="leader" label="Leader" @selectedItem="addLeader" @clearItem="removeLeader" :excludeUserIds="[form.member_user_id]"
+              :form="form" field="leader_user_id" />
           </div>
           <div class="space-y-2 w-full">
             <label for="member" class="text-[.875rem] leading-normal text-gray-600 font-normal">
               Team Member
             </label>
-            <UserSearchSelect
-              id="member"
-              @selected-item="addMember"
-              @clearItem="removeMember"
-              :selected-user-ids="excludedUsers"
-              :label="'Team Member'"
-              useSlot
-            >
-              <template v-slot:default="item">
-                <div class="mr-1">
-                  <UserAvatar class="rounded-full" :size="32" :user="item" />
-                </div>
-                <div class="cursor-pointer pl-0">
-                  {{ item.profile.full_name }}
-                </div>
-              </template>
-            </UserSearchSelect>
+            <SearchSelect ref="memberRef" id="member" label="Team Member" @selectedItem="addMember" @clearItem="removeMember"
+              :excludeUserIds="[form.leader_user_id]" :form="form" field="member_user_id" />
           </div>
         </div>
       </div>
@@ -98,18 +59,11 @@
       <div class="space-y-2">
         <label for="observers" class="text-sm text-gray-900 font-normal"> Observers </label>
         <div v-if="observers.length">
-          <div
-            class="flex items-center justify-between border border-gray-300 px-3 py-2 rounded-md"
-            v-for="observer in observers"
-            :key="observer.user_id"
-          >
+          <div class="flex items-center justify-between border border-gray-300 px-3 py-2 rounded-md mb-2"
+            v-for="observer in observers" :key="observer.user_id">
             <div class="flex items-center gap-x-2">
-              <UserAvatar
-                id="retro_user_participant"
-                class="text-base font-semibold !text-gray-500"
-                :size="35"
-                :user="observer"
-              />
+              <UserAvatar id="retro_user_participant" class="text-base font-semibold !text-gray-500" :size="35"
+                :user="observer" />
               <div class="flex flex-col">
                 <p class="text-gray-600 font-base leading-normal">
                   {{ observer.profile?.full_name }}
@@ -118,56 +72,37 @@
               </div>
             </div>
             <div class="cursor-pointer">
-              <Fa
-                :icon="['fal', 'trash-alt']"
-                class="text-red-500"
-                size="lg"
-                @click="removeObserver(observer.user_id)"
-              />
+              <Fa :icon="['fal', 'trash-alt']" class="text-red-500" size="lg" @click="removeObserver(observer.user_id)" />
             </div>
           </div>
         </div>
 
-        <div
-          v-if="observers.length == 0"
-          class="p-4 bg-gray-200 flex items-center gap-x-2 rounded-md cursor-pointer"
-          @click="showAddObserver = !showAddObserver"
-        >
+        <div v-if="observers.length == 0" class="p-4 bg-gray-200 flex items-center gap-x-2 rounded-md cursor-pointer"
+          @click="showAddObserver = !showAddObserver">
           <Fa :icon="['fal', 'user-plus']" class="text-gray-700" />
           <h6 class="text-gray-700">Add Observer</h6>
         </div>
 
-        <UserSearchSelect
-          v-if="showAddObserver"
-          :label="'Observer'"
-          ref="selectObserver"
-          @selected-item="addObserver"
-          :selected-user-ids="excludedUsers"
-          useSlot
-        >
-          <template v-slot:default="item">
-            <div class="mr-1">
-              <UserAvatar class="rounded-full" :size="32" :user="item" />
-            </div>
-            <div class="cursor-pointer pl-0">
-              {{ item.profile.full_name }}
-            </div>
-          </template>
-        </UserSearchSelect>
+        <SearchSelect v-if="showAddObserver" ref="selectObserver" label="Observer" @selectedItem="addObserver"
+          :exclude-user-ids="excludedUsers" />
       </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
+//components
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import CheckBox from '@/components/atomic-design/atoms/Checkbox.vue'
-import UserSearchSelect from '@/components/atomic-design/molecules/UserSearchSelect/index.vue'
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 import ClientSearchSelect from '@/components/atomic-design/molecules/ClientSearchSelect.vue'
 import FormTextarea from '@/components/atomic-design/molecules/FormTextarea.vue'
+import SearchSelect from '@/components/atomic-design/molecules/User/SearchSelect.vue'
 
+//dependencies
 import { nextTick, ref, watchEffect } from 'vue'
+
+//types
 import type { User } from '@/types/User/User'
 
 const props = defineProps({
@@ -178,6 +113,9 @@ const props = defineProps({
 })
 
 const showAddObserver: any = ref(false)
+const clientRef = ref<typeof ClientSearchSelect | null>(null)
+const leaderRef = ref<typeof SearchSelect | null>(null)
+const memberRef = ref<typeof SearchSelect | null>(null)
 const observers = ref<User[]>([])
 const selectObserver: any = ref(null)
 const excludedUsers = ref<Array<Number>>([])
@@ -185,17 +123,25 @@ const enableAutogenerate = ref(true)
 const memberFirstName = ref('')
 
 function addLeader(user: User) {
+  props.form.leader = user
   props.form.leader_user_id = user.user_id
   excludedUsers.value.push(user.user_id)
 }
 
+function removeLeader() {
+  props.form.leader = null
+  props.form.leader_user_id = null
+}
+
 function addMember(user: User) {
+  props.form.member = user
   props.form.member_user_id = user.user_id
   excludedUsers.value.push(user.user_id)
   memberFirstName.value = user.profile?.first_name!
 }
 
 function removeMember() {
+  props.form.member = null
   props.form.member_user_id = null
   memberFirstName.value = ''
 }
@@ -221,9 +167,36 @@ function removeObserver(user_id: Number) {
   excludedUsers.value = excludedUsers.value.filter((excluded_id: Number) => excluded_id != user_id)
 }
 
+function addClient(client: any) {
+  props.form.client = client
+  props.form.client_id = client.organization_id
+}
+
+function removeClient() {
+  props.form.client = null
+  props.form.client_id = null
+}
+
+watchEffect(() => {
+  if(props.form.leader) {
+    leaderRef.value?.select(props.form.leader)
+  }
+
+  if(props.form.member) {
+    memberRef.value?.select(props.form.member)
+  }
+
+  if(props.form.client) {
+    clientRef.value?.select(props.form.client)
+  }
+})
+
 watchEffect(() => {
   if (enableAutogenerate.value && memberFirstName.value) {
     props.form.name = `1 on 1 session with ${memberFirstName.value}`
+    if (props.form.errors.has('name')) {
+      props.form.errors.clear('name')
+    }
   } else {
     props.form.name = null
   }
