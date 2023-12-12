@@ -124,13 +124,10 @@ import UserList from './components/UserList.vue'
 import MultipleSelectorModal from '@/components/atomic-design/molecules/User/MultipleSelectorModal/index.vue'
 
 //vue
-import { computed, nextTick, ref, watch, onMounted, watchEffect } from 'vue'
+import { computed, nextTick, ref, watch, watchEffect } from 'vue'
 
 //types
 import type { User } from '@/types/User/User'
-
-//store
-import { tsdFeedbackStore } from '@/stores/tsd_feedback/tsd_feedback'
 
 const props = defineProps({
   form: {
@@ -160,10 +157,6 @@ const review_options = [
   { label: 'Quarterly Review', value: 'Quarterly Review' },
   { label: 'Annual Performance Review', value: 'Annual Performance Review' }
 ]
-
-onMounted(() => {
-  fetchTemplates()
-})
 
 const customTitle = computed(() => {
   if (
@@ -226,22 +219,6 @@ function handleRemoveObserver(observer: any) {
   )
 }
 
-function fetchTemplates() {
-  tsdFeedbackStore()
-    .get({
-      params: {
-        status: 'published',
-        is_template: 1,
-      }
-    }).then((template) => {
-      template_options.value = template.data.map((template: { name: string; tsd_feedback_id: string }) => {
-        return { label: template.name, value: template.tsd_feedback_id }
-      })
-    }).catch(error => {
-      console.log('error fetching tsd templates', error)
-    })
-}
-
 watch(customTitle, () => (props.form.name = customTitle))
 
 watchEffect(() => {
@@ -259,6 +236,10 @@ watchEffect(() => {
 
   if (props.form.observers) {
     selectedObservers.value = (props.form.observers)
+  }
+
+  if (props.form.tsd_feedback) {
+    template_options.value = [{label: props.form.tsd_feedback.name, value: props.form.tsd_feedback.tsd_feedback_id}]
   }
 })
 </script>

@@ -12,7 +12,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 import Form from '@/lib/Form'
 
 // common components
@@ -21,6 +21,7 @@ import { start_time, end_time } from '@/composables/utils/useDefaultScheduleTime
 
 //store
 import { winWinReportStore } from '@/stores/win_win/win_win_report'
+import { tsdFeedbackStore } from '@/stores/tsd_feedback/tsd_feedback'
 import { useRouter } from 'vue-router'
 
 const menuItems = ref<{ name: String; link: String; fields: Array<string> }[]>([])
@@ -78,12 +79,14 @@ const form: any = ref(
   new Form({
     status: 'on-schedule',
     name: null,
-    role: 'Unassigned',
+    role: '',
     review_type: null,
     client_id: null,
     user_id: null,
     facilitator_id: null,
     observers: [],
+
+    templates: [],
     tsd_feedback_id: null,
 
     employment_date: null,
@@ -129,4 +132,27 @@ const form: any = ref(
     call_to_action_format: 'textarea'
   })
 )
+
+function fetchTemplates() {
+  tsdFeedbackStore()
+    .get({
+      params: {
+        status: 'published',
+        is_template: 1,
+      }
+    }).then((template) => {
+      form.value.templates = template.data.map((template: { name: string; tsd_feedback_id: string }) => {
+        return { label: template.name, value: template.tsd_feedback_id }
+      })
+
+      form.value.tsd_feedback_id = template.data[0]['tsd_feedback_id']
+      console.log(form.value.tsd_feedback_id)
+    }).catch(error => {
+      console.log('error fetching tsd templates', error)
+    })
+}
+
+onMounted(() => {
+  fetchTemplates()
+})
 </script>

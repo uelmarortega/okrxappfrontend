@@ -10,6 +10,7 @@ import useCrud from '@/composables/pinia/useCrud'
 // store
 import { taskStore } from './task'
 import { authStore } from '../auth'
+import type { TaskPriority } from '@/types/Task/TaskPriority'
 
 export const taskPriorityStore = defineStore('task_priority', () => {
   const current_date = ref(format(new Date(), 'yyyy-MM-dd'))
@@ -139,6 +140,7 @@ export const taskPriorityStore = defineStore('task_priority', () => {
 
   return {
     ...crud,
+    entries: crud.entries.value as TaskPriority[],
     current_date,
     listen,
     delete: destroy,

@@ -129,4 +129,7 @@ watch(() => reportOutWin.value?.text, () => {
     form.value.text = reportOutWin.value.text
   }
 }, { immediate: true })
+watch(() => [props.reportOutReporter.reporter_id, props.reportOutReporter.reporter_type], () => {
+  fetch()
+})
 </script>
