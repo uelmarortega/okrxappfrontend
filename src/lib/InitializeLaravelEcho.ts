@@ -24,7 +24,7 @@ export default function InitializeLaravelEcho() {
         return {
           authorize: (socketId: any, callback: any) => {
             axios
-              .post(import.meta.env.VITE_API_URL + '/broadcasting/auth', {
+              .post(import.meta.env.VITE_API_URL + '/api/broadcasting/auth', {
                 socket_id: socketId,
                 channel_name: channel.name
               })

@@ -41,6 +41,7 @@
       <FloatingVideoFeed
         :video-room="videoRoom"
         :disableFloatingVideoFeedForUserIds="disableFloatingVideoFeedForUserIds"
+        :isFloatingVideoFeedMinimizedIfNoVideo="isFloatingVideoFeedMinimizedIfNoVideo"
       />
       <ConnectionDialog />
       <Encouragements :video-room="videoRoom" />
@@ -86,7 +87,7 @@ const props = defineProps({
     type: Array as PropType<number[]>,
     required: true
   },
-  isFloatingVideoFeedMinimizedByDefault: {
+  isFloatingVideoFeedMinimizedIfNoVideo: {
     type: Boolean,
   }
 })
@@ -134,7 +135,6 @@ function handleJoined() {
 
 onMounted(() => {
   prepareVideoRoom()
-  videoRoomStore().setFloatVideoFeedMinimized(props.isFloatingVideoFeedMinimizedByDefault)
 })
 onUnmounted(() => {
   videoRoomStore().destroyWebrtc()

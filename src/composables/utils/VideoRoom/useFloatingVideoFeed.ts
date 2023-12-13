@@ -1,7 +1,7 @@
 import { ref } from 'vue'
 
 export default function useFloatingVideoFeed() {
-  const isFloatingVideoFeedMinimized = ref(false)
+  const isFloatingVideoFeedMinimized = ref<null|boolean>(null)
 
   function setFloatVideoFeedMinimized(bool: boolean) {
     isFloatingVideoFeedMinimized.value = bool

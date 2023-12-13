@@ -25,8 +25,8 @@
               </button>
             </div>
           </div>
-          <button class="p-2">
-            <Fa :icon="['fal', 'times']" @click="close" />
+          <button class="p-2" @click="close">
+            <Fa :icon="['fal', 'times']" />
           </button>
         </div>
         <div>
