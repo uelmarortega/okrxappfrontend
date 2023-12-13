@@ -18,10 +18,11 @@ declare global {
   let Swal: typeof BaseSwal
 }
 
-;(window as any).selfieSegmentationOnResults = () => {}
-;(window as any).initializeSelfieSegmentation = async function () {
+(window as any).selfieSegmentationOnResults = () => {}
+(window as any).initializeSelfieSegmentation = async function () {
   if ((window as any).selfieSegmentation == null) {
-    (window as any).selfieSegmentation = new SelfieSegmentation({
+    // @ts-ignore
+    (window as any).selfieSegmentation = new (SelfieSegmentation || window.SelfieSegmentation)({
       locateFile: (file) => {
         return `https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/${file}`
       }
