@@ -96,7 +96,7 @@ function submit() {
   //simple submission to expand soon after uelmar's display of meetings..
   if (validateParticipants()) {
     scheduleStore().post(form.value)
-      .then((data: any) => {
+      .then(() => {
         $toast.success('Schedule created', {
           position: 'top-right',
         })

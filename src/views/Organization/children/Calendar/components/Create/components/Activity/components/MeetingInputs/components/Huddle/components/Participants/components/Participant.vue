@@ -25,7 +25,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, onMounted, watch } from 'vue'
+import { ref } from 'vue'
 
 // atomic components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
