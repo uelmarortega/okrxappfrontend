@@ -75,7 +75,7 @@ export const taskPriorityStore = defineStore('task_priority', () => {
     return new Promise<void>((resolve, reject) => {
       axios
         .post(
-          `/api/task_priorities/sort`,
+          `${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/task_priorities/sort`,
           {
             sort_data
           },
@@ -125,7 +125,7 @@ export const taskPriorityStore = defineStore('task_priority', () => {
     return new Promise((resolve, reject) => {
       form
         .patch(
-          `/api/task_priorities/${id}/move_to_specific_date`,
+          `${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/task_priorities/${id}/move_to_specific_date`,
           {
             signal: abort_controller ? abort_controller.signal : null
           }

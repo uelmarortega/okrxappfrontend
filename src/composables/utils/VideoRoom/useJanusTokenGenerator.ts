@@ -18,7 +18,7 @@ export default function useJanusTokenGenerator() {
         }
       }
       axios
-        .get(`/api/video_rooms/generate_janus_token/`)
+        .get(`${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/video_rooms/generate_janus_token/`)
         .then(({ data: { janus_token } }) => {
           janusToken.value = janus_token
           resolve(janus_token)

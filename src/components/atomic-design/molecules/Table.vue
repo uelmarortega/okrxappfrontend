@@ -104,7 +104,7 @@ const fetch = async (page = 1) => {
 
   isLoading.value = true
   await axios
-    .get(`/api/${props.ajaxUrl}`, {
+    .get(import.meta.env.VITE_BACKEND_URL + `/api/${props.ajaxUrl}`, {
       params: {
         ...props.query,
         page: page,

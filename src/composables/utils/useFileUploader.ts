@@ -26,7 +26,7 @@ export const useFileUploader = () => {
           }
         },
            //  @ts-ignore
-        signedStorageUrl: (options?.signedStorageUrl || '/api/vapor/signed-storage-url'),
+        signedStorageUrl: `${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}${(options?.signedStorageUrl || '/api/vapor/signed-storage-url')}`,
         headers: {
           Authorization: `Bearer ${authStore().token}`
         }
@@ -49,7 +49,7 @@ export const useFileUploader = () => {
           }
         },
            //  @ts-ignore
-        signedStorageUrl: (options?.signedStorageUrl || '/api/vapor/signed-storage-url'),
+        signedStorageUrl: `${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}${(options?.signedStorageUrl || '/api/vapor/signed-storage-url')}`,
         headers: {
           Authorization: `Bearer ${authStore().token}`
         }
