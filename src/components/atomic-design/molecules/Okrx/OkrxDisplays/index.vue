@@ -18,7 +18,7 @@
       class="relative"
       :list="okrxDisplays"
       @sorted="handleSorted"
-      :group="'okrx'"
+      :group="`okrx-${okrxDisplayType}`"
       handleButtonTop="5px"
       identifier-field="okrx_id"
     >
