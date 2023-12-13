@@ -6,7 +6,10 @@
         class="block relative ml-2 h-[14px] w-[14px] rounded-full text-inherit focus:ring-4 focus:ring-blue-200">
         <Fa v-if="timer?.status == TimerStatus.InProgress" class="absolute-center text-danger"
           :icon="['fal', 'circle-stop']" />
-        <Fa v-else class="absolute-center" :icon="['fal', 'circle-play']" />
+        <div v-else>
+          <Spinner v-if="!timer && form.busy" />
+          <Fa v-else class="absolute-center" :icon="['fal', 'circle-play']" />
+        </div>
       </button>
     </div>
     <div v-if="timer" class="progress-line absolute w-full h-[1px] bg-gray-300 left-0 bottom-[-5px]">
@@ -18,6 +21,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { type PropType, computed, ref } from 'vue'
+import { Spinner } from 'flowbite-vue'
 
 // types
 import type { HuddleUser } from '@/types/Huddle/HuddleUser'
