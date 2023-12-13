@@ -14,7 +14,7 @@
           v-if="authHuddleUser"
           :role="authHuddleUser?.role"
           :sessionableId="huddle.huddle_id"
-          isFloatingVideoFeedMinimizedByDefault
+          isFloatingVideoFeedMinimizedIfNoVideo
           sessionableType="huddle"
         />
       </div>

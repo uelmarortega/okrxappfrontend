@@ -1,12 +1,13 @@
 <template>
-  <div>
+  <div v-if="session.status == SessionStatus.InProgress">
     <VideoRoomVue
       @joined="attend"
-      v-if="session.status == SessionStatus.InProgress && videoRoom && isLoaded"
+      v-if="videoRoom && isLoaded"
       :videoRoom="videoRoom"
       :disableFloatingVideoFeedForUserIds="disableFloatingVideoFeedForUserIds"
-      :isFloatingVideoFeedMinimizedByDefault="isFloatingVideoFeedMinimizedByDefault"
+      :isFloatingVideoFeedMinimizedIfNoVideo="isFloatingVideoFeedMinimizedIfNoVideo"
     />
+    <div v-else class="bg-white fixed w-full h-full top-0 left-0 z-10"></div>
   </div>
 </template>
 <script setup lang="ts">
@@ -39,7 +40,7 @@ const props = defineProps({
     type: String,
     required: true
   },
-  isFloatingVideoFeedMinimizedByDefault: {
+  isFloatingVideoFeedMinimizedIfNoVideo: {
     type: Boolean
   }
 })
