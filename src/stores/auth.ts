@@ -61,7 +61,7 @@ export const authStore = defineStore({
               )
             ) {
               axios.post(
-                '/api/logout',
+                `${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/logout`,
                 {},
                 {
                   headers: {
@@ -128,7 +128,7 @@ export const authStore = defineStore({
           }
         }
 
-        axios.get('/api/user', options).then(({ data }) => {
+        axios.get(`${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/user`, options).then(({ data }) => {
           if (set_auth) {
             this.setAuth(data.data)
           }
@@ -187,7 +187,7 @@ export const authStore = defineStore({
     logout() {
       return new Promise((resolve) => {
         axios
-          .post('/api/logout', {
+          .post(`${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/logout`, {
             token_ids: this.authentications.map((account: { token_id: any }) => account.token_id)
           })
           .then(() => {
@@ -202,7 +202,7 @@ export const authStore = defineStore({
      */
     getUserRoles() {
       return new Promise((resolve) => {
-        axios.get('/api/user/roles').then(({ data }) => {
+        axios.get(`${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/user/roles`).then(({ data }) => {
           this.roles = data.data
           resolve(data)
         })

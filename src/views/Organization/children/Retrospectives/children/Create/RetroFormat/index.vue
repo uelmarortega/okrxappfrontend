@@ -102,7 +102,7 @@ function isRetroFormatSelected(name: string) {
 
 async function fetchRetroFormatTemplates() {
   await axios
-    .get('/api/retrospective_formats/templates')
+    .get(`${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/retrospective_formats/templates`)
     .then((templates) => {
       retroFormats.value = templates.data
     })
