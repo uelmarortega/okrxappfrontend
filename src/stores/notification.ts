@@ -25,7 +25,7 @@ export const notificationStore = defineStore('notification', () => {
           params.earlier_than = latest_notification.created_at
         }
         axios
-          .get(import.meta.env.VITE_BACKEND_URL + '/api/notifications/', {
+          .get('/api/notifications/', {
             params,
           })
           .then((response: any) => {

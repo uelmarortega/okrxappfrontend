@@ -26,7 +26,6 @@ export const useFileUploader = () => {
         },
         //  @ts-ignore
         signedStorageUrl:
-          import.meta.env.VITE_BACKEND_URL +
           (options?.signedStorageUrl || '/api/vapor/signed-storage-url'),
         headers: {
           Authorization: `Bearer ${authStore().token}`

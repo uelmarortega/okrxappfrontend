@@ -121,7 +121,7 @@ function handleChangeRole(member: { participant: Participant, role: String }) {
 }
 
 function handleResendInvitation(participant: Participant) {
-  axios.post(import.meta.env.VITE_BACKEND_URL + `/api/huddle_users/${participant.huddle_user_id}/resend_invitation`)
+  axios.post(`/api/huddle_users/${participant.huddle_user_id}/resend_invitation`)
     .then((result: any) => {
       console.log(result)
     })

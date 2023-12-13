@@ -28,7 +28,7 @@ export default {
           return {
             authorize: (socketId: string, callback: Function) => {
               axios
-                .post(import.meta.env.VITE_BACKEND_URL + '/api/broadcasting/auth', {
+                .post('/api/broadcasting/auth', {
                   socket_id: socketId,
                   channel_name: channel.name
                 })

@@ -20,7 +20,7 @@ export const profileStore = defineStore('profile', () => {
   ) => {
     return new Promise((resolve, reject) => {
       form
-        .patch(import.meta.env.VITE_BACKEND_URL + `/api/users/` + id + `/password_change`, {
+        .patch(`/api/users/` + id + `/password_change`, {
           signal: abort_controller ? abort_controller.signal : null
         })
         .then(({ data: { data } }) => {
@@ -35,7 +35,7 @@ export const profileStore = defineStore('profile', () => {
   // methods
   function acknowledgeAvatar(profile_id: number, file_key: string) {
     return new Promise((resolve, reject) => {
-      axios.patch(import.meta.env.VITE_BACKEND_URL + `/api/profiles/${profile_id}/acknowledge_avatar`, { file_key: file_key })
+      axios.patch(`/api/profiles/${profile_id}/acknowledge_avatar`, { file_key: file_key })
       .then(({ data: { data } }: any) => {
         userStore().insert({
           user_id: data.user_id,
@@ -51,7 +51,7 @@ export const profileStore = defineStore('profile', () => {
   }
   function removeAvatar(profile_id: number) {
     return new Promise((resolve, reject) => {
-      axios.patch(import.meta.env.VITE_BACKEND_URL + `/api/profiles/${profile_id}/remove_avatar`)
+      axios.patch(`/api/profiles/${profile_id}/remove_avatar`)
       .then(({ data: { data } }: any) => {
         userStore().insert({
           user_id: data.user_id,
