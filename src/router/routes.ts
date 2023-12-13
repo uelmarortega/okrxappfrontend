@@ -478,7 +478,25 @@ export default <RouteRecordRaw[]>[
                       )
                   }
                 ]
-              }
+              },
+              {
+                path: 'one_on_one_stats',
+                name: 'win_win_report.one_on_one_stats',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/WinWinReports/children/Detail/children/OneOnOneStatistics/index.vue'
+                  ),
+                children: [
+                  {
+                    path: ':one_on_one_id/logs',
+                    name: 'win_win_reports.one_on_one_stats.logs',
+                    component: () =>
+                      import(
+                        '@/views/Organization/children/WinWinReports/children/Detail/children/OneOnOneStatistics/components/Logs/index.vue'
+                      )
+                  }
+                ]
+              },
             ]
           }
         ]
