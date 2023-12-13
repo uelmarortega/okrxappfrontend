@@ -119,7 +119,7 @@ export default function useCrud(options: {
       }
 
       axios
-        .get(import.meta.env.VITE_BACKEND_URL + `/api/${options.resource.path}/` + id, {
+        .get(`/api/${options.resource.path}/` + id, {
           params,
           signal: abort_controller ? abort_controller.signal : undefined
         })
@@ -171,7 +171,7 @@ export default function useCrud(options: {
       }
 
       axios
-        .get(import.meta.env.VITE_BACKEND_URL + `/api/${options.resource.path}/`, {
+        .get(`/api/${options.resource.path}/`, {
           params,
           signal: abort_controller ? abort_controller.signal : undefined
         })
@@ -193,7 +193,7 @@ export default function useCrud(options: {
   const post = (form: Form, abort_controller: AbortController | undefined = undefined) => {
     return new Promise((resolve, reject) => {
       form
-        .post(import.meta.env.VITE_BACKEND_URL + `/api/${options.resource.path}/`, {
+        .post(`/api/${options.resource.path}/`, {
           signal: abort_controller ? abort_controller.signal : null
         })
         .then(({ data: { data } }: any) => {
@@ -221,7 +221,7 @@ export default function useCrud(options: {
       }
 
       form
-        .patch(import.meta.env.VITE_BACKEND_URL + `/api/${options.resource.path}/` + id, {
+        .patch(`/api/${options.resource.path}/` + id, {
           signal: abort_controller ? abort_controller.signal : null
         })
         .then(({ data: { data } }: any) => {
@@ -247,7 +247,7 @@ export default function useCrud(options: {
       object[options.resource.identifier] = id
 
       axios
-        .delete(import.meta.env.VITE_BACKEND_URL + `/api/${options.resource.path}/` + id, {
+        .delete(`/api/${options.resource.path}/` + id, {
           params,
           signal: abort_controller ? abort_controller.signal : undefined
         })
@@ -332,7 +332,7 @@ export default function useCrud(options: {
 
       axios
         .post(
-          import.meta.env.VITE_BACKEND_URL + `/api/${options.resource.path}/sort`,
+          `/api/${options.resource.path}/sort`,
           {
             sort_data: sort_data.map((i: any) => ({ ...i, id: i[options.resource.identifier] }))
           },
@@ -355,7 +355,7 @@ export default function useCrud(options: {
   function bulkStore(form: Form) {
     return new Promise((resolve: any, reject: any) => {
       form
-        .post(import.meta.env.VITE_BACKEND_URL + `/api/${options.resource.path}/bulk_store`)
+        .post(`/api/${options.resource.path}/bulk_store`)
         .then(({ data }: any) => {
           merge(data.data)
 
