@@ -8,6 +8,7 @@
 
       <form class="mb-3 min-h-[500px] px-4" @keydown="form.onKeydown($event)" @submit.prevent="submit">
         <Activity class="my-4" :form="form" :participants="participants" />
+
       </form>
       <div class="flex items-center justify-between pb-3 px-4">
         <button type="button" @click="hide" :disabled="form.busy"
@@ -28,6 +29,8 @@
 import { ref } from 'vue'
 import { Spinner } from 'flowbite-vue'
 import { format } from 'date-fns'
+import { useToast } from 'vue-toast-notification';
+import 'vue-toast-notification/dist/theme-bootstrap.css';
 
 // lib
 import Form from '@/lib/Form'
@@ -44,6 +47,7 @@ import Activity from './components/Activity/index.vue'
 // store
 import { scheduleStore } from '@/stores/schedule/schedule'
 
+const $toast = useToast();
 const modal: any = ref(null)
 const form: any = ref(
   new Form({
@@ -93,7 +97,9 @@ function submit() {
   if (validateParticipants()) {
     scheduleStore().post(form.value)
       .then((data: any) => {
-        console.log("success", data)
+        $toast.success('Schedule created', {
+          position: 'top-right',
+        })
         hide()
       })
       .catch((error: any) => {
@@ -130,10 +136,12 @@ function validateParticipants() {
       break
   }
 
-  form.value.participants = participants.value.users.map((i: any) => ({
-    role: i.role,
-    user_id: i.user_id,
-  }));
+  if (form.value.scheduleable_type == 'huddle' || form.value.scheduleable_type == 'retrospective') {
+    form.value.participants = participants.value.users.map((i: any) => ({
+      role: i.role,
+      user_id: i.user.user_id,
+    }));
+  }
 
   return true
 }

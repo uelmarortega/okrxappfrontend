@@ -197,7 +197,7 @@
 </template>
 
 <script setup>
-import { onBeforeUnmount, computed, watch, onMounted } from 'vue'
+import { onBeforeUnmount, computed, watch, onMounted, toRef } from 'vue'
 import { Editor, EditorContent } from '@tiptap/vue-3'
 import { StarterKit } from '@tiptap/starter-kit'
 import { Underline } from '@tiptap/extension-underline'
@@ -243,42 +243,41 @@ const props = defineProps({
 })
 
 const localValue = computed(() => props.value)
+const placeholder = toRef(props, 'placeholder')
 
 // computed
 const selectedHeading = computed(() => {
-  if (editor.value.isActive('heading', { level: 1 })) {
+  if (editor.isActive('heading', { level: 1 })) {
     return 'H1'
   } else {
     return 'Normal'
   }
 })
-const editor = computed(() => {
-  return new Editor({
-    content: props.modelValue,
-    extensions: [
-      StarterKit,
-      Underline,
-      TextAlign.configure({
-        types: ['heading', 'paragraph']
-      }),
-      Placeholder.configure({
-        placeholder: props.placeholder,
-        emptyEditorClass: 'is-editor-empty'
-      }),
-      Link.configure({
-        HTMLAttributes: {
-          target: '_blank', // open link in a new tab
-          rel: 'noopener noreferrer' // recommended for security
-        },
-        openOnClick: false
-      })
-    ],
-    onUpdate: ({ editor }) => {
-      const content = editor.getHTML()
-      // Emit the custom event with the updated content
-      emits('update:modelValue', content)
-    }
-  })
+const editor = new Editor({
+  content: props.modelValue,
+  extensions: [
+    StarterKit,
+    Underline,
+    TextAlign.configure({
+      types: ['heading', 'paragraph']
+    }),
+    Placeholder.configure({
+      placeholder: placeholder.value,
+      emptyEditorClass: 'is-editor-empty'
+    }),
+    Link.configure({
+      HTMLAttributes: {
+        target: '_blank', // open link in a new tab
+        rel: 'noopener noreferrer' // recommended for security
+      },
+      openOnClick: false
+    })
+  ],
+  onUpdate: ({ editor }) => {
+    const content = editor.getHTML()
+    // Emit the custom event with the updated content
+    emits('update:modelValue', content)
+  }
 })
 
 watch(localValue, (value) => {
@@ -288,13 +287,13 @@ watch(localValue, (value) => {
     return
   }
 
-  const isSame = editor.value.getHTML() === value
+  const isSame = editor.getHTML() === value
 
   if (isSame) {
     return
   }
 
-  editor.value.commands.setContent(value, false)
+  editor.commands.setContent(value, false)
 })
 
 // initialize components based on data attribute selectors
@@ -303,16 +302,16 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
-  editor.value.destroy()
+  editor.destroy()
 })
 
 const toggleLink = () => {
-  if (editor.value.isActive('link')) {
-    return editor.value.chain().focus().unsetLink().run()
+  if (editor.isActive('link')) {
+    return editor.chain().focus().unsetLink().run()
   } else {
     const url = prompt('Enter the URL:')
     if (url) {
-      editor.value.chain().focus().toggleLink({ href: url }).run()
+      editor.chain().focus().toggleLink({ href: url }).run()
     }
   }
 }

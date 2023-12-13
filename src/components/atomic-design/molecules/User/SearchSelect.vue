@@ -10,8 +10,8 @@
             </div>
             <Input
               v-model="searchInput"
-              class="text-sm border border-gray-300 pl-[50px] pr-[25px] px-3"
-              :class="[hasAppended ? 'rounded-l-none rounded-r-md' : 'rounded-md', height]"
+              class="text-sm border pl-[50px] pr-[25px] px-3"
+              :class="[hasAppended ? 'rounded-l-none rounded-r-md' : 'rounded-md', height, form?.errors.has(field) ? 'border-red-500' : 'border-gray-300']"
               :placeholder="`Select ${label}`"
               :debounce="500"
               @keydown.enter="show"
@@ -62,6 +62,7 @@
         </InfiniteScroll>
       </template>
     </Dropdown>
+    <HasError v-if="form" :form="form" :field="field" />
   </div>
 </template>
 
@@ -75,6 +76,8 @@ import Input from '@/components/atomic-design/atoms/Input.vue'
 import Dropdown from '@/components/atomic-design/atoms/Dropdown.vue'
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 import Avatar from '@/components/atomic-design/atoms/Avatar.vue'
+//@ts-ignore
+import { HasError } from 'vform/src/components/tailwind'
 
 // stores
 import { userStore } from '@/stores/user'
@@ -96,7 +99,9 @@ const props = defineProps({
     default: 'md'
   },
   useSlot: Boolean,
-  hasAppended: Boolean
+  hasAppended: Boolean,
+  form: Object,
+  field: String,
 })
 
 const query = computed(() => {
@@ -124,6 +129,12 @@ function select(item: any) {
   selected.value = item
   searchInput.value = item.profile.full_name
   emits('selectedItem', item)
+
+  if (props.form && props.field) {
+    if (props.form.errors.has(props.field)) {
+      props.form.errors.clear(props.field)
+    }
+  }
 }
 
 function clear() {
@@ -133,7 +144,8 @@ function clear() {
 }
 
 defineExpose({
-  clear
+  clear,
+  select
 })
 </script>
 

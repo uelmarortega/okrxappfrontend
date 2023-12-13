@@ -25,7 +25,7 @@
           </h6>
         </div>
       </div>
-      <div v-if="retroFormats.length">
+      <div class="space-y-4" v-if="retroFormats.length">
         <div
           :class="[isRetroFormatSelected(retroFormat.name) ? 'border-primary shadow-md' : '']"
           class="flex rounded-md border border-gray-300 cursor-pointer transition duration-150"

@@ -1,6 +1,6 @@
 <template>
   <div>
-    <ul class="flex py-0 pr-[0.35rem] pl-0 list-none [&>*:not(:first-child)]:-ml-[0.3rem]">
+    <ul class="flex flex-wrap py-0 pr-[0.35rem] pl-0 list-none [&>*:not(:first-child)]:-ml-[0.3rem]">
       <li
         v-for="user in userList"
         :key="user.user.user_id"
@@ -34,7 +34,7 @@
       <li
         class="flex items-center justify-center border border-dashed border-gray-300 bg-gray-200 text-gray-600 rounded-full h-7 w-7 hover:cursor-pointer hover:bg-gray-100 hover:text-primary"
         @click="$emit('addUser', $event)"
-        v-tippy="'Add Observer'"
+        v-tippy="label"
       >
         <Fa :icon="['fal', 'plus']" />
       </li>

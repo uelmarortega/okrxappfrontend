@@ -7,32 +7,12 @@
       </div>
     </div>
     <div v-if="!isLoading">
-      <Group
-        class="mb-3 border-b"
-        :readOnly="isDatePassed"
-        :limit="1"
-        :huddleUser="huddleUser"
-        :currentDate="currentDate"
-        priority="1-big"
-        label="1 Big Thing"
-      />
-      <Group
-        class="mb-3 border-b"
-        :readOnly="isDatePassed"
-        :limit="3"
-        :huddleUser="huddleUser"
-        :currentDate="currentDate"
-        priority="3-medium"
-        label="3 Medium Things"
-      />
-      <Group
-        :readOnly="isDatePassed"
-        :limit="5"
-        :huddleUser="huddleUser"
-        :currentDate="currentDate"
-        priority="5-small"
-        label="5 Small Things"
-      />
+      <Group class="mb-3 border-b" :readOnly="isDatePassed" :limit="1" :huddleUser="huddleUser" :currentDate="currentDate"
+        priority="1-big" label="1 Big Thing" />
+      <Group class="mb-3 border-b" :readOnly="isDatePassed" :limit="3" :huddleUser="huddleUser" :currentDate="currentDate"
+        priority="3-medium" label="3 Medium Things" />
+      <Group :readOnly="isDatePassed" :limit="5" :huddleUser="huddleUser" :currentDate="currentDate" priority="5-small"
+        label="5 Small Things" />
     </div>
     <div v-else class="animate-pulse space-y-6">
       <div class="mb-3 border-b p-3">
@@ -112,7 +92,7 @@ function fetch() {
   const params: any = {
     user_id: sessionStore().meta?.current_user_id,
     not_paginated: true,
-    eager_loads: ['task'],
+    eager_loads: ['task.powerMoves.okrx'],
     huddle_id: props.huddleUser.huddle_id
   }
 
@@ -140,6 +120,8 @@ function fetch() {
     .catch(() => {
       isLoading.value = false
     })
+
+
 }
 
 onMounted(async () => {

@@ -1,3 +1,5 @@
+import type { User } from '../User/User'
+
 import type RetrospectiveUserRole from "@/enum/modules/retrospective_user/RetrospectiveUserRole"
 
 type RetrospectiveUser = {
@@ -12,6 +14,8 @@ type RetrospectiveUser = {
 
   created_at: string
   updated_at: string
+
+  user: User
 }
 
 export type { RetrospectiveUser }

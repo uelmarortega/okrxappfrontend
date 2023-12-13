@@ -10,7 +10,7 @@
   </div>
   <div class="w-[310px]">
       <span class="text-[0.78rem] text-[#535A78]">
-        You have been assigned to answer "360 Degree Feedback"  form for <b>{{employee.profile.first_name}} {{employee.profile.last_name}}</b>'s WIN:WIN Report scheduled on <b>{{ format(parseISO(reviewDate), "dd LLLL yyyy") }}</b> at <b>{{ reviewTime}}</b>
+        You have been assigned to answer "360 Degree Feedback" form for <b>{{employee.profile.first_name}} {{employee.profile.last_name}}</b>'s WIN:WIN Report scheduled on <b>{{ format(parseISO(reviewDate), "dd LLLL yyyy") }}</b> at <b>{{ tConvert(reviewTime) }}</b>
       </span>
       <div class="text-xs text-gray-500">{{currentDate}}</div>
   </div>
@@ -53,5 +53,17 @@ const reviewTime = computed(() => {
     return props.notification.data.review_time
 })
 
+
+function tConvert (time:any) {
+  // Check correct time format and split into components
+  time = time.toString ().match (/^([01]\d|2[0-3])(:)([0-5]\d)(:[0-5]\d)?$/) || [time];
+
+  if (time.length > 1) { // If time format correct
+    time = time.slice (1);  // Remove full string match value
+    time[5] = +time[0] < 12 ? 'AM' : 'PM'; // Set AM/PM
+    time[0] = +time[0] % 12 || 12; // Adjust hours
+  }
+  return time.join (''); // return adjusted time or original string
+}
 
 </script>
