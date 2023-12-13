@@ -935,8 +935,13 @@ export default <RouteRecordRaw[]>[
         name: 'tsd_feedback_form',
         component: () =>
           import('@/views/Organization/children/WinWinReportTsdFeedbackForm/index.vue')
-      }
+      },
     ]
+  },
+  {
+    path: '/invitation/:user/:organization',
+    name: 'invitation',
+    component: () => import('@/views/Auth/Verification/index.vue')
   },
   {
     path: '/:pathMatch(.*)*',

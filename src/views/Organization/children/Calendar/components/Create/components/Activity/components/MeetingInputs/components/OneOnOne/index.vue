@@ -42,9 +42,7 @@
 // common components
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import Frequency from '@/components/atomic-design/molecules/Frequency.vue'
-import UserSearchSelect from '@/components/atomic-design/molecules/UserSearchSelect/index.vue'
 import SearchSelect from '@/components/atomic-design/molecules/User/SearchSelect.vue'
-import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 
 // relative components
 import Observers from './components/Observers/index.vue'
@@ -67,13 +65,13 @@ function handleSelectedLeader(item: any) {
   props.form.leader_user_id = item.user_id
 }
 
-function clearLeader() {
-  props.form.leader_user_id = null
-}
+//function clearLeader() {
+ /// props.form.leader_user_id = null
+//}
 
-function clearMember() {
-  props.form.member_user_id = null
-}
+//function clearMember() {
+ // props.form.member_user_id = null
+//}
 
 // onMounted(() => {
 //   props.participants.users = [
