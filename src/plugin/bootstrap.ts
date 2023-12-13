@@ -21,7 +21,7 @@ declare global {
 ;(window as any).selfieSegmentationOnResults = () => {}
 ;(window as any).initializeSelfieSegmentation = async function () {
   if ((window as any).selfieSegmentation == null) {
-    ;(window as any).selfieSegmentation = new SelfieSegmentation({
+    (window as any).selfieSegmentation = new SelfieSegmentation({
       locateFile: (file) => {
         return `https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/${file}`
       }
