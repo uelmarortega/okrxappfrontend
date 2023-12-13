@@ -22,8 +22,6 @@ import { ref, computed, nextTick } from 'vue'
 import { Button } from 'flowbite-vue'
 
 //common components
-import UserSearchSelect from '@/components/atomic-design/molecules/UserSearchSelect/index.vue'
-import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 import SearchSelect from '@/components/atomic-design/molecules/User/SearchSelect.vue'
 
 //relative components
