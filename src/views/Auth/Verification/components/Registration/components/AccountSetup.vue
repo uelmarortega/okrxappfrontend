@@ -100,8 +100,11 @@ function submit(){
     form.value.post(import.meta.env.VITE_BACKEND_URL+`/api/invitation/${route.params.user}/${route.params.organization}?expires=${route.query.expires}&signature=${route.query.signature}`)
         .then(() =>{
             router.push({ name: 'organization_selection' })
-        }).catch(() => {
-            emits('sendError')
+        }).catch((err:any) => {
+            if(err.response.status == 400) {
+                     emits('sendError')
+                }
+         
         })
 }
 
