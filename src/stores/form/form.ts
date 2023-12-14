@@ -30,7 +30,7 @@ export const formStore = defineStore('form', () => {
   ) {
     return new Promise((resolve, reject) => {
       form
-        .post(`${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/forms/${form_id}/submit_response`, {
+        .post(`${import.meta.env.VITE_BACKEND_URL}/api/forms/${form_id}/submit_response`, {
           signal: abort_controller ? abort_controller.signal : null
         })
         .then(({ data: { data } }: any) => {
