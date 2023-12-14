@@ -19,10 +19,7 @@
       </div>
       <div class="flex items-center p-3">
         <div>
-          <RouterLink
-            v-slot="{ href, navigate }"
-            :to="{ name: 'settings.macro_instructions.tsd_feedback' }"
-          >
+          <RouterLink v-slot="{ href, navigate }" :to="{ name: 'settings.macro_instructions.tsd_feedback' }">
             <Button :href="href" @click="navigate" size="sm" color="light"> Manage </Button>
           </RouterLink>
         </div>
