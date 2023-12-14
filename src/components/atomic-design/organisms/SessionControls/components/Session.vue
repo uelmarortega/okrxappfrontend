@@ -12,7 +12,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref, type PropType, onMounted } from 'vue'
+import { computed, ref, type PropType, onMounted, onUnmounted } from 'vue'
 
 // common components
 import VideoRoomVue from '@/components/atomic-design/organisms/VideoRoom/index.vue'
@@ -26,6 +26,7 @@ import { sessionAttendanceStore } from '@/stores/session/session_attendance'
 // types
 import type { Session } from '@/types/Session/Session'
 import SessionStatus from '@/enum/modules/session/SessionStatus'
+import { sessionStore } from '@/stores/session/session'
 
 const props = defineProps({
   session: {
@@ -104,5 +105,11 @@ onMounted(async () => {
     }
   })
   createCreateVideoRoomUser()
+
+  sessionStore().join(props.session.sessionable_id, props.session.sessionable_type)
+})
+
+onUnmounted(() => {
+  sessionStore().leave(props.session.sessionable_id, props.session.sessionable_type)
 })
 </script>
