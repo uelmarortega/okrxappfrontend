@@ -1,7 +1,7 @@
 <template>
-  <div v-if="storedOneOnOne">
+  <div v-if="oneOnOne">
     <div class="content">
-      <p class="mb-3">{{ storedOneOnOne.name }}</p>
+      <p class="mb-3">test {{ storedOneOnOne.name }}</p>
       <Statistics class="mb-3" :oneOnOne="storedOneOnOne" />
       <Calendar class="mb-3" :oneOnOne="storedOneOnOne" />
     </div>
@@ -13,7 +13,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, onMounted, watchEffect } from 'vue'
+import { ref, computed, onMounted, watchEffect } from 'vue'
 
 // stores
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
@@ -26,18 +26,22 @@ import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholde
 import Statistics from './components/Statistics/index.vue'
 import Calendar from './components/Calendar/index.vue'
 
-const props = defineProps({
-  oneOnOne: {
-    type: Object,
-    required: true
-  }
-})
+// const props = defineProps({
+//   oneOnOne: {
+//     type: Object,
+//     required: true
+//   }
+// })
 
 const route = useRoute()
 const router = useRouter()
+const emits = defineEmits(['loaded'])
+const oneOnOne = ref()
 
-const storedOneOnOne = ref()
-// const storedOneOnOne
+const storedOneOnOne = computed(() =>
+  oneOnOneStore().entries.find((i: any) => i.one_on_one_id == route.params.one_on_one_id.toString())
+)
+
 function fetchOne() {
   oneOnOneStore().find(route.params.one_on_one_id.toString(), {
     eager_loads: [
@@ -47,7 +51,8 @@ function fetchOne() {
     eager_load_counts: ['completedOneOnOneSessions', 'missedOneOnOneSessions'],
   })
     .then((data: any) => {
-      storedOneOnOne.value = data
+      oneOnOne.value = data
+      // emits('loaded', data)
     })
 }
 

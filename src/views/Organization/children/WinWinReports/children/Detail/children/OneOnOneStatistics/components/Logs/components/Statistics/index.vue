@@ -145,6 +145,7 @@ function fetch() {
   })
     .then(() => {
       isLoading.value = false
+      console.log("fetched:xxx")
     })
 }
 
