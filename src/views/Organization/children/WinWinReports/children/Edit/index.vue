@@ -1,9 +1,26 @@
 <template>
-  <div v-if="isLoaded && winWinReport"
-    v-permission="useWinWinReport().checkIfAuthCanEdit(winWinReport)"
+  <div v-if="isLoaded && winWinReport" v-permission="useWinWinReport().checkIfAuthCanEdit(winWinReport)"
     possiblyRenderUnableToAccessPage>
     <Update :menus="menuItems" :module-name="moduleName" :module-list="moduleList" :form="form" :title="title"
-      @submit="handleSubmit" @delete="handleDelete" />
+      @submit="handleSubmit" @delete="handleDelete">
+      <template v-slot:action_button>
+        <div class="flex items-center justify-center">
+          <button v-if="form.status === 'draft'" type="button" class="w-11/12 py-1.5 text-base text-center
+         bg-emerald-400 text-white rounded hover:bg-emerald-500">
+            <Fa :icon="['fal', 'play']" class="mr-1" />
+            Initiate WIN:WIN Agreement
+          </button>
+          <RouterLink v-else
+            :to="{ name: 'win_win_report', params: { win_win_report_id: winWinReport.win_win_report_id } }">
+            <button type="button" class="px-2 py-1.5 text-base text-center
+         bg-gray-100 text-gray-600 border rounded border-gray-300 hover:bg-gray-300">
+              <Fa :icon="['fal', 'eye']" class="mr-1" />
+              View WIN:WIN Agreement
+            </button>
+          </RouterLink>
+        </div>
+      </template>
+    </Update>
   </div>
   <UnableToAccessPage v-else-if="isLoaded" />
   <div class="absolute-center" v-else>
@@ -14,8 +31,9 @@
 <script setup lang="ts">
 // common components
 import Update from '@/components/atomic-design/molecules/Update/index.vue'
-import { start_time, end_time } from '@/composables/utils/useDefaultScheduleTime'
 import LoadingIndicator from '@/components/atomic-design/molecules/LoadingIndicator.vue'
+import useWinWinReport from '@/composables/utils/WinWinReport/useWinWinReport'
+import UnableToAccessPage from '@/components/atomic-design/atoms/UnableToAccessPage.vue'
 
 // npm dependencies
 import { computed, onMounted, ref } from 'vue'
@@ -28,8 +46,6 @@ import { useRouter, useRoute } from 'vue-router'
 
 //type
 import type { TsdFeedbackForm } from '@/types/TsdFeedback/TsdFeedbackForm'
-import useWinWinReport from '@/composables/utils/WinWinReport/useWinWinReport'
-import UnableToAccessPage from '@/components/atomic-design/atoms/UnableToAccessPage.vue'
 
 const menuItems = ref<{ name: String; link: String; fields: Array<string> }[]>([])
 menuItems.value = [
@@ -92,6 +108,8 @@ const form: any = ref(
     name: null,
     role: 'Unassigned',
     review_type: null,
+
+    tsd_feedback: null,
     tsd_feedback_id: null,
 
     user: null,
@@ -114,8 +132,8 @@ const form: any = ref(
     one_on_one_id: null,
 
     start_date: null,
-    start_time: start_time,
-    end_time: end_time,
+    start_time: '',
+    end_time: '',
     frequency: 'quarterly',
     days_reminder: 14,
 
@@ -151,7 +169,7 @@ const form: any = ref(
 )
 
 // computed
-const winWinReport = computed(() => winWinReportStore().entries.find(i => i.win_win_report_id === Number(route.params.win_win_report_id)))  
+const winWinReport = computed(() => winWinReportStore().entries.find(i => i.win_win_report_id === Number(route.params.win_win_report_id)))
 
 //function
 function fetchWinWin() {
@@ -173,6 +191,7 @@ function fetchWinWin() {
     .then((win_win_report: any) => {
       isLoaded.value = true
       form.value.update({
+        status: win_win_report.status,
         name: win_win_report.name,
         role: win_win_report.role,
         review_type: win_win_report.review_type,
@@ -180,7 +199,6 @@ function fetchWinWin() {
         user_id: win_win_report.user_id,
         facilitator: win_win_report.facilitator,
         facilitator_id: win_win_report.facilitator_id,
-        tsd_feedback_id: win_win_report.tsd_feedback_id,
         huddle_setting: win_win_report.huddle_setting,
         scoreboard_setting: win_win_report.scoreboard_setting,
         employment_date: win_win_report.employment_date,
@@ -191,6 +209,7 @@ function fetchWinWin() {
       })
 
       if (win_win_report.tsd_feedback) {
+        form.value.tsd_feedback = win_win_report.tsd_feedback
         form.value.tsd_feedback_id = win_win_report.tsd_feedback_id
       }
 
@@ -249,8 +268,9 @@ function handleSubmit() {
     )
     .then(result => {
       console.log(result)
+      //add toaster here
     })
-    .catch(error => console.error('error in updating win:win', error))
+    .catch(error => console.error('error in updating win:win', error))//add toaster here
 }
 
 function handleDelete() {

@@ -1,11 +1,15 @@
 <template>
   <div class="schedule p-[2px]">
-    <button ref="calendar-item" class="btn w-full relative block">
-      <div class="schedule-title text-left rounded px-1 text-ellipsis whitespace-nowrap overflow-hidden absolute h-full w-full"
-        :style="{ border: colors.border, background: colors.background, color: colors.color }">
-        {{ schedule.title }}
-      </div>
-    </button>
+    <Popover :referenceProps="{ class: 'grow flex-col flex' }" :schedule="schedule" :date="currentDate">
+      <button ref="calendar-item" class="btn w-full relative block">
+        <div
+          class="schedule-title text-left rounded px-1 text-ellipsis whitespace-nowrap overflow-hidden absolute h-full w-full"
+          :style="{ border: colors.border, background: colors.background, color: colors.color }">
+          {{ schedule.title }}
+        </div>
+
+      </button>
+    </Popover>
   </div>
 </template>
 <script setup lang="ts">
@@ -16,15 +20,26 @@ import { computed, type PropType } from 'vue';
 import type { Schedule } from '@/types/Schedule/Schedule';
 import useSchedule from '@/composables/utils/Schedule/useSchedule';
 
+// stores
+import { scheduleStore } from '@/stores/schedule/schedule';
+
+// relative components
+import Popover from '@/views/Organization/children/Calendar/components/CalendarDay/components/CalendarItems/components/CalendarItem/components/Popover/index.vue'
+
 const props = defineProps({
   schedule: {
     type: Object as PropType<Schedule>,
     required: true
   },
+  date: {
+    type: Date,
+    required: false
+  }
 })
 
 // computed
 const colors = computed(() => useSchedule().getColors(props.schedule))
+const currentDate = computed(() => props.date || scheduleStore().currentDate)
 </script>
 <style lang="scss" scoped>
 .schedule {

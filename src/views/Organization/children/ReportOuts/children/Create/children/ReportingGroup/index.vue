@@ -14,9 +14,9 @@
         <Fa :icon="['fal', 'plus']" size="sm" />
         Add
       </button>
-      <div v-if="props.form.participants.reporters.length">
+      <div v-if="props.form.reporters.length">
         <VReporter
-          v-for="reporters in props.form.participants.reporters.sort(
+          v-for="reporters in props.form.reporters.sort(
             (a: Reporter, b: Reporter) => a.sort - b.sort
           )"
           :reporters="reporters"
@@ -59,11 +59,15 @@ const isClicked = ref(false)
 const sort = ref(1)
 
 function handleSelected(reporter: Reporter) {
-  props.form.participants.reporters.push({ ...reporter, sort: sort.value++ })
+  if(props.form.errors.has('reporters')) {
+    props.form.errors.clear('reporters')
+  }
+
+  props.form.reporters.push({ ...reporter, sort: sort.value++ })
 }
 
 function handleRemove(reporter: Reporter) {
-  props.form.participants.reporters = props.form.participants.reporters
+  props.form.reporters = props.form.reporters
     .filter((r: Reporter) => {
       return r.reporter_id !== reporter.reporter_id
     })
@@ -76,7 +80,7 @@ function handleRemove(reporter: Reporter) {
 function sortUp(reporter: Reporter) {
   let sort = reporter.sort - 1
   if (sort >= 1) {
-    props.form.participants.reporters = props.form.participants.reporters.map((item: Reporter) => {
+    props.form.reporters = props.form.reporters.map((item: Reporter) => {
       if (sort === item.sort) {
         return { ...item, sort: sort + 1 }
       } else if (item.reporter_id === reporter.reporter_id) {

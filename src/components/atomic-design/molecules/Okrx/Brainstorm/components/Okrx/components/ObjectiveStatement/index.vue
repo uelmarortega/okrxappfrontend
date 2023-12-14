@@ -1,5 +1,5 @@
 <template>
-  <div class="relative z-10">
+  <div class="relative">
     <div class="absolute top-[50%] translate-y-[-50%] left-2">
       <ObjectiveIcon v-tippy="'Objective'" />
     </div>
@@ -15,7 +15,7 @@
       placeholder="Type your Objective here"
       required
     />
-    <div class="options absolute right-[10px] top-[50%] translate-y-[-50%]">
+    <div class="options absolute right-[10px] top-[7px]">
       <div class="flex space-x-3">
         <button
           v-tippy="'Add Key Result'"

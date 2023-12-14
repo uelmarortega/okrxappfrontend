@@ -10,6 +10,7 @@ import useCrud from '@/composables/pinia/useCrud'
 // store
 import { taskStore } from './task'
 import { authStore } from '../auth'
+
 import type { TaskPriority } from '@/types/Task/TaskPriority'
 
 export const taskPriorityStore = defineStore('task_priority', () => {
@@ -20,6 +21,7 @@ export const taskPriorityStore = defineStore('task_priority', () => {
       identifier: 'task_priority_id',
       path: 'task_priorities'
     },
+    allowComplexProps: true,
     seedRelatedModels: (task_priority) => {
       if (task_priority.task) {
         taskStore().insert(task_priority.task)
@@ -73,7 +75,7 @@ export const taskPriorityStore = defineStore('task_priority', () => {
     return new Promise<void>((resolve, reject) => {
       axios
         .post(
-          import.meta.env.VITE_BACKEND_URL + `/api/task_priorities/sort`,
+          `${import.meta.env.VITE_BACKEND_URL}/api/task_priorities/sort`,
           {
             sort_data
           },
@@ -123,7 +125,7 @@ export const taskPriorityStore = defineStore('task_priority', () => {
     return new Promise((resolve, reject) => {
       form
         .patch(
-          import.meta.env.VITE_BACKEND_URL + `/api/task_priorities/${id}/move_to_specific_date`,
+          `${import.meta.env.VITE_BACKEND_URL}/api/task_priorities/${id}/move_to_specific_date`,
           {
             signal: abort_controller ? abort_controller.signal : null
           }

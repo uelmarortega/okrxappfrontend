@@ -8,25 +8,28 @@
     >
     <select
       id="selects"
-      class="disabled:text-gray-700 disabled:bg-gray-200 select-icon border border-gray-300 text-gray-900 text-base block w-full no-focus-visible focus:ring-2 focus:ring-blue-300 "
-      :class="padding + rounded"
+      class="disabled:text-gray-700 disabled:bg-gray-200 select-icon border text-gray-900 text-base block w-full no-focus-visible focus:ring-2 focus:ring-blue-300 "
+      :class="[padding, rounded, error]"
       @change="handleUpdate"
       :disabled="disabled"
     >
       <option
         v-for="(option, index) in options"
         :key="index"
-        :class="[{ 'bg-white text-primary': modelValue === option.value }]"
+        :class="[{ 'bg-white text-primary': value === option.value }]"
         :value="option.value"
-        :selected="option.value === modelValue"
+        :selected="option.value === value"
       >
         <slot name="selects" v-bind="option">{{ option.label }}</slot>
       </option>
     </select>
+    <HasError v-if="form" :form="form" :field="field" />
   </div>
 </template>
 
 <script setup>
+import { HasError } from 'vform/src/components/tailwind'
+
 import { computed } from 'vue'
 
 const props = defineProps({
@@ -42,12 +45,26 @@ const props = defineProps({
     type: String,
     default: 'md'
   },
+  hasError: {
+    type: Boolean,
+    default: false
+  },
+  form: Object,
+  field: String,
   title: String,
   hasAppended: Boolean,
-  disabled: Boolean
+  disabled: Boolean,
 })
 
 const emits = defineEmits(['update:modelValue', 'change'])
+
+const value = computed(() => {
+  if(props.form && props.field) {
+    return props.form[props.field]
+  } else {
+    return props.modelValue
+  }
+})
 
 const padding = computed(() => {
   if (props.size === 'sm') {
@@ -68,9 +85,24 @@ const rounded = computed(() => {
   }
 })
 
+const error = computed(() => {
+  if (props.form && props.field && props.form.errors.has(props.field) || props.hasError) {
+    return 'border-red-500'
+  } else {
+    return 'border-gray-300'
+  }
+})
+
 function handleUpdate(event) {
   emits('change')
-  emits('update:modelValue', event.target.value)
+  if (props.form && props.field) {
+    props.form[props.field] = event.target.value
+    if (props.form.errors.has(props.field)) {
+      props.form.errors.clear(props.field)
+    }
+  } else {
+    emits('update:modelValue', event.target.value)
+  }
 }
 </script>
 

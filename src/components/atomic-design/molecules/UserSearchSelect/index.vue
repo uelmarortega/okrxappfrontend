@@ -8,9 +8,9 @@
               <UserAvatar v-if="selected" class="rounded-full" :size="32" :user="selected" />
               <Avatar v-else :src="noImage" :size="32" />
             </div>
-            <Input v-model="searchInput"
-              class="text-sm border border-gray-300 rounded-md pl-[50px] pr-[25px] h-[40px] px-3"
-              :placeholder="`Select a ${label}`" :debounce="500" />
+            <Input v-model="searchInput" class="text-sm border rounded-md pl-[50px] pr-[25px] h-[40px] px-3"
+              :class="form?.errors.has(field) ? 'border-red-500' : 'border-gray-300'" :placeholder="`Select a ${label}`"
+              :debounce="500" />
 
             <button v-if="selected" type="button" class="absolute inset-y-0 right-2 flex items-center hover:text-red-500"
               @click="clear">
@@ -36,6 +36,7 @@
         </InfiniteScroll>
       </template>
     </Dropdown>
+    <HasError v-if="form" :form="form" :field="field" />
   </div>
 </template>
 
@@ -49,6 +50,8 @@ import Input from '@/components/atomic-design/atoms/Input.vue'
 import Dropdown from '@/components/atomic-design/atoms/Dropdown.vue'
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 import Avatar from '@/components/atomic-design/atoms/Avatar.vue'
+//@ts-ignore
+import { HasError } from 'vform/src/components/tailwind'
 
 // stores
 import { userStore } from '@/stores/user'
@@ -65,7 +68,9 @@ const props = defineProps({
   selectedUserIds: {
     type: Array<Number>
   },
-  useSlot: Boolean
+  useSlot: Boolean,
+  form: Object,
+  field: String,
 })
 
 const isLoaded = ref(false)
@@ -85,6 +90,12 @@ function select(item: any) {
   emits('selectedItem', item)
   selected.value = item
   searchInput.value = item.profile.full_name
+
+  if (props.form && props.field) {
+    if (props.form.errors.has(props.field)) {
+      props.form.errors.clear(props.field)
+    }
+  }
 }
 
 function clear() {

@@ -16,7 +16,7 @@
 
     <div>
       <div class="relative">
-        <Webrtc :huddle-user="huddleUser"/>
+        <Webrtc :huddle-user="huddleUser" />
         <UserAvatar :user="user" :size="32" />
         <div v-tippy="huddleUser.role === HuddleUserRole.Leader ? 'Leader' : 'Secondary Leader'"
           v-if="huddleUser.role === HuddleUserRole.Leader || huddleUser.role === HuddleUserRole.SecondaryLeader"

@@ -6,36 +6,22 @@
       <div v-show="placeholderPlacement == 'left'" class="left placeholder rounded z-50"></div>
       <div v-show="placeholderPlacement == 'right'" class="right placeholder rounded z-50"></div>
     </div>
-    <div
-      ref="dummy"
-      class="fixed bg-gray-900 transition-all duration-300 z-10 rounded min-w-[114px]"
-      style="display: none"
-    ></div>
+    <div ref="dummy" class="fixed bg-gray-900 transition-all duration-300 z-10 rounded min-w-[114px]"
+      style="display: none"></div>
 
-    <div
-      v-if="displayFloatingVideoFeed && videoRoomUsers.length > 0"
-      ref="floatingVideoFeed"
-      class="floating-video-feed fixed z-50 text-white"
-      @mousedown="handleDragStart"
-    >
+    <div v-if="displayFloatingVideoFeed && videoRoomUsers.length > 0" ref="floatingVideoFeed"
+      class="floating-video-feed fixed z-50 text-white" @mousedown="handleDragStart">
       <div class="controls flex bg-gray-900 rounded-t">
         <div class="ml-auto">
-          <button
-            @click="videoRoomStore().setFloatVideoFeedMinimized(true)"
-            class="text-white px-2 hover:bg-gray-300/50"
-            title="Minimize"
-          >
+          <button @click="videoRoomStore().setFloatVideoFeedMinimized(true)" class="text-white px-2 hover:bg-gray-300/50"
+            title="Minimize">
             <Fa :icon="['fas', 'window-minimize']" />
           </button>
         </div>
       </div>
       <div class="bg-gray-900 rounded shadow video-container">
-        <VideoFeeds
-          :video-room="videoRoom"
-          :video-room-users="videoRoomUsers"
-          :displayable-count="exactDisplayableCount"
-          :is-horizontal="isHorizontal"
-        />
+        <VideoFeeds :video-room="videoRoom" :video-room-users="videoRoomUsers" :displayable-count="exactDisplayableCount"
+          :is-horizontal="isHorizontal" />
       </div>
     </div>
   </div>
@@ -53,6 +39,8 @@ import useStyler from '@/composables/utils/HtmlElement/useStyler'
 // relative components
 import VideoFeeds from './components/VideoFeeds/index.vue'
 import { videoRoomStore } from '@/stores/video_room/video_room'
+import type RemoteFeed from '@/lib/WebRtc/Handles/RemoteFeed'
+import RemoteFeedType from '@/enum/modules/video_room/RemoteFeedType'
 
 const props = defineProps({
   videoRoom: {
@@ -62,6 +50,9 @@ const props = defineProps({
   disableFloatingVideoFeedForUserIds: {
     type: Array as PropType<number[]>,
     required: true
+  },
+  isFloatingVideoFeedMinimizedIfNoVideo: {
+    type: Boolean
   }
 })
 
@@ -92,6 +83,11 @@ const videoRoomUsers = computed(() =>
     (i: any) => !props.disableFloatingVideoFeedForUserIds.includes(i.user_id)
   )
 )
+const isAnyVideoOn = computed(() => {
+  return videoRoomUsers.value
+    .find((i: { [x: string]: any, remote_feeds: RemoteFeed[] }) => i.remote_feeds.find(i => i.type === RemoteFeedType.Webcam) != null) != null ||
+    videoRoomStore().webrtc?.mediaDeviceManager.isCameraEnabled
+})
 const isVideoFeedMinimized = computed(() => videoRoomStore().isFloatingVideoFeedMinimized)
 const exactDisplayableCount = computed(() => {
   var max = 0
@@ -335,7 +331,7 @@ function minimize(bool: boolean, dont_animate?: boolean) {
     }
   } else {
     if (dummy.value) {
-      dummy.value.style.display = 'block'
+      dummy.value.style.display = dont_animate ? 'none' : 'block'
       setTimeout(() => {
         if (dummy.value) {
           dummy.value.style.top = savedCoordinates.value.top + 'px'
@@ -366,6 +362,12 @@ onMounted(() => {
 
   resizeObserver.observe(document.documentElement)
   setInitialPosition()
+  
+  if (props.isFloatingVideoFeedMinimizedIfNoVideo) {
+    if (isVideoFeedMinimized.value === null) {
+      minimize(!isAnyVideoOn.value, true)
+    }
+  }
 })
 onUnmounted(() => {
   document.removeEventListener('mousemove', handleDragMove)
@@ -376,8 +378,19 @@ onUnmounted(() => {
 watch(
   () => isVideoFeedMinimized.value,
   (value) => {
-    minimize(value)
+    if (value !== null) {
+      minimize(value)
+    }
   }
+)
+
+watch(
+  () => isAnyVideoOn.value,
+  (value) => {
+    if (isVideoFeedMinimized.value === null) {
+      minimize(!value, true)
+    }
+  },
 )
 </script>
 <style scoped lang="scss">
@@ -405,6 +418,7 @@ watch(
       border-top-left-radius: 0px;
       border-top-right-radius: 0px;
     }
+
     .controls {
       opacity: 1;
     }

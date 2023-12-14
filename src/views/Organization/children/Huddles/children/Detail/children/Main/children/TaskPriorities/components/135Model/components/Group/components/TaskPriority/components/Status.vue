@@ -1,11 +1,5 @@
 <template>
-  <Button
-    disabled
-    v-if="taskPriority.has_catch_up"
-    size="xs"
-    class="!py-1 task-placeholder"
-    :class="taskPriority.status"
-  >
+  <Button disabled v-if="taskPriority.has_catch_up" size="xs" class="!py-1 task-placeholder" :class="taskPriority.status">
     <span class="mr-2">
       {{ taskPriority.status }}
     </span>
@@ -20,12 +14,8 @@
       </Button>
     </template>
     <list-group>
-      <list-group-item
-        :disabled="status == taskPriority.status"
-        @click="updateStatus(status)"
-        v-for="status in taskStatuses"
-        :key="status"
-      >
+      <list-group-item :disabled="status == taskPriority.status" @click="updateStatus(status)"
+        v-for="status in taskStatuses" :key="status">
         {{ status }}
       </list-group-item>
     </list-group>

@@ -149,11 +149,14 @@
 import { computed } from 'vue'
 
 // common components
+// import DashboardIcon from '@/components/atomic-design/molecules/icons/sidebar/dashboard.vue'
 import CalendarIcon from '@/components/atomic-design/molecules/icons/sidebar/calendar.vue'
 import HuddleIcon from '@/components/atomic-design/molecules/icons/sidebar/huddle.vue'
 import OneOnOneIcon from '@/components/atomic-design/molecules/icons/sidebar/1-on-1.vue'
 import RetrospectiveIcon from '@/components/atomic-design/molecules/icons/sidebar/retrospective.vue'
+// import GoalCanvasIcon from '@/components/atomic-design/molecules/icons/sidebar/goal-canvas.vue'
 import TeamMembersIcon from '@/components/atomic-design/molecules/icons/sidebar/team-members.vue'
+// import ReportsIcon from '@/components/atomic-design/molecules/icons/sidebar/reports.vue'
 import ReportOutIcon from '@/components/atomic-design/molecules/icons/sidebar/report-out.vue'
 import SettingsIcon from '@/components/atomic-design/molecules/icons/sidebar/settings.vue'
 import WinWinIcon from '@/components/atomic-design/molecules/icons/sidebar/win-win.vue'

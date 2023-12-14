@@ -29,6 +29,7 @@ pipelines:
       - step:
           name: Deploy
           deployment: development
+          size: 2x
           script:
             - cp .npmrc.pipeline .npmrc
             - cp .env.pipeline .env
@@ -53,6 +54,7 @@ pipelines:
       - step:
           name: Deploy
           deployment: staging
+          size: 2x
           script:
             - cp .npmrc.pipeline .npmrc
             - cp .env.pipeline .env
@@ -77,6 +79,7 @@ pipelines:
       - step:
           name: Deploy
           deployment: production
+          size: 2x
           script:
             - cp .npmrc.pipeline .npmrc
             - cp .env.pipeline .env

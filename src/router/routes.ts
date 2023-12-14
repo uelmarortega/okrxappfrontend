@@ -334,6 +334,14 @@ export default <RouteRecordRaw[]>[
                   import(
                     '@/views/Organization/children/OneOnOnes/children/Detail/children/TaskPriorities/index.vue'
                   )
+              },
+              {
+                path: 'one_on_one_histories',
+                name: 'one_on_one.histories',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/OneOnOnes/children/Detail/children/Histories/index.vue'
+                  )
               }
             ]
           }
@@ -557,6 +565,48 @@ export default <RouteRecordRaw[]>[
             ]
           },
           {
+            path: 'edit/:retrospective_id',
+            name: 'retrospectives.edit',
+            component: () =>
+              import('@/views/Organization/children/Retrospectives/children/Edit/index.vue'),
+            redirect: { name: 'retrospectives.edit.general' },
+            meta: { label: 'Edit' },
+            children: [
+              {
+                path: 'general',
+                name: 'retrospectives.edit.general',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/Retrospectives/children/Edit/General/index.vue'
+                  )
+              },
+              {
+                path: 'participants',
+                name: 'retrospectives.edit.participants',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/Retrospectives/children/Edit/Participants/index.vue'
+                  )
+              },
+              {
+                path: 'retro_format',
+                name: 'retrospectives.edit.retro_format',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/Retrospectives/children/Edit/RetroFormat/index.vue'
+                  )
+              },
+              {
+                path: 'misc',
+                name: 'retrospectives.edit.misc',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/Retrospectives/children/Edit/Misc/index.vue'
+                  )
+              }
+            ]
+          },
+          {
             path: ':retrospective_id',
             name: 'retrospective',
             component: () =>
@@ -767,11 +817,45 @@ export default <RouteRecordRaw[]>[
                   )
               },
               {
-                path: 'collaboratos',
+                path: 'collaborators',
                 name: 'report_outs.create.collaborators',
                 component: () =>
                   import(
                     '@/views/Organization/children/ReportOuts/children/Create/children/Collaborators/index.vue'
+                  )
+              }
+            ]
+          },
+          {
+            path: 'edit/:report_out_id',
+            name: 'report_outs.edit',
+            component: () =>
+              import('@/views/Organization/children/ReportOuts/children/Edit/index.vue'),
+            meta: { label: 'Edit' },
+            redirect: { name: 'report_outs.edit.general' },
+            children: [
+              {
+                path: 'general',
+                name: 'report_outs.edit.general',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/ReportOuts/children/Edit/children/General/index.vue'
+                  )
+              },
+              {
+                path: 'reporting_groups',
+                name: 'report_outs.edit.reporting_groups',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/ReportOuts/children/Edit/children/ReportingGroup/index.vue'
+                  )
+              },
+              {
+                path: 'collaborators',
+                name: 'report_outs.edit.collaborators',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/ReportOuts/children/Edit/children/Collaborators/index.vue'
                   )
               }
             ]
