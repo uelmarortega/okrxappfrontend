@@ -9,12 +9,11 @@ export default function useSessionPresence() {
 
   // methods
   function join(
-    sessionable_id: number,
-    sessionable_type: string
+    session_id: number,
   ): Promise<{ private_channel: Channel; existing?: Boolean }> {
     return new Promise((resolve, reject) => {
       const channel_name = `organizations.${authStore().currentOrganization
-        ?.organization_id}.sessions.${sessionable_id}.${sessionable_type}`
+        ?.organization_id}.presence-session.${session_id}`
 
       const private_channel = window.Echo.join(channel_name).here((users: Array<{ user_id: number, full_name: string }>) => {
         const channel = {
@@ -34,9 +33,9 @@ export default function useSessionPresence() {
     })
   }
 
-  function leave(sessionable_id: number, sessionable_type: string) {
+  function leave(session_id: number) {
     const channel_name = `organizations.${authStore().currentOrganization
-      ?.organization_id}.sessions.${sessionable_id}.${sessionable_type}`
+      ?.organization_id}.presence-session.${session_id}`
 
     const index = presence_channels.value.findIndex(
       (i) => i.channel_name == channel_name

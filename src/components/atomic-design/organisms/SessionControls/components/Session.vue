@@ -106,10 +106,10 @@ onMounted(async () => {
   })
   createCreateVideoRoomUser()
 
-  sessionStore().join(props.session.sessionable_id, props.session.sessionable_type)
+  sessionStore().join(props.session.session_id)
 })
 
 onUnmounted(() => {
-  sessionStore().leave(props.session.sessionable_id, props.session.sessionable_type)
+  sessionStore().leave(props.session.session_id)
 })
 </script>
