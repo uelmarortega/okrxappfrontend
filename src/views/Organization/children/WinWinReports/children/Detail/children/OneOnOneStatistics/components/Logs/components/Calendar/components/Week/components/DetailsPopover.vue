@@ -42,5 +42,6 @@ const props = defineProps({
 })
 
 // state
-const participants = computed(() => props.day.one_on_one_session?.attendances.map(i => i.user))
+// @ts-ignore
+const participants = computed(() => props.day.one_on_one_session?.attendances.map((i => i.user)))
 </script>

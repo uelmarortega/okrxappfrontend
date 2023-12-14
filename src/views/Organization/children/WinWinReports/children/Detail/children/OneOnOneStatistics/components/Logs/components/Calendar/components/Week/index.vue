@@ -34,6 +34,7 @@ const days = computed(() => {
   for (var i = 0; i < 7; i++) {
     days.push({
       date: start_date,
+      // @ts-ignore
       one_on_one_session: props.oneOnOneSessions.find(i => isSameDay(parseISO(i.session_date), start_date)),
     })
 
