@@ -23,7 +23,7 @@
           </th>
         </tr>
       </template>
-      <template v-slot:body="row" class="test-class">
+      <template v-slot:body="row">
         <td class="border-r border-b text-base py-2 px-4"
           :class="row.one_on_one_id == oneOnOne?.one_on_one_id ? 'bg-blue-50' : ''" @click="handleClicked(row)">
           <ClientName :oneOnOne="row" />

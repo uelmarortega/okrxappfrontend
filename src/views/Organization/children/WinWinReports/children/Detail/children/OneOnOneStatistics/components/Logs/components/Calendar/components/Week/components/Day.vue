@@ -11,7 +11,7 @@
 
 <script setup lang="ts">
 //npm dependencies
-import { ref, computed } from 'vue'
+import { computed } from 'vue'
 
 // relative
 import DetailsPopover from './DetailsPopover.vue'

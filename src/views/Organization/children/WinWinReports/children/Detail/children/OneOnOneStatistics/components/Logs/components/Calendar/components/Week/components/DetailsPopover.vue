@@ -4,11 +4,14 @@
       <slot />
     </template>
 
-    <template #default="{ close }">
+    <template #default>
       <div class="w-[150px] px-2 py-2 rounded">
         <div class="text-left">
-          <UserAvatar class="inline-block mr-1" v-for="participant in participants" :key="participant.user_id"
-            :user="participant" :size="32" />
+          <UserAvatar class="inline-block mr-1 rounded-full hover:ring-2 hover:ring-green-300"
+            v-for="participant in participants" :key="participant.user_id" :user="participant" :size="32" v-tippy="{
+              content: `<span class='capitalize text-sm'>${participant.profile?.full_name} </br>(${participant.profile.role}) </span>`,
+              placement: 'top'
+            }" />
         </div>
         <div v-if="day?.one_on_one_session?.status == 'in-progress'">
           <span class="text-warning">IN-PROGRESS</span>
@@ -16,8 +19,8 @@
         <div v-else-if="day?.one_on_one_session?.status == 'completed'">
           <span class="">Duration:</span> --
         </div>
-        <div v-else-if="day?.one_on_one_session?.status == 'paused'" class="text-danger">PAUSED</div>
-        <div v-else-if="day?.one_on_one_session?.status == 'missed'" class="text-danger">MISSED</div>
+        <div v-else-if="day?.one_on_one_session?.status == 'paused'" class="text-danger text-center">PAUSED</div>
+        <div v-else-if="day?.one_on_one_session?.status == 'missed'" class="text-danger text-center">MISSED</div>
       </div>
     </template>
   </Popper>
@@ -26,9 +29,6 @@
 <script setup lang="ts">
 // npm dependencies
 import { computed } from 'vue';
-
-// composables
-import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 
 // common components
 import Popper from '@/components/atomic-design/atoms/Popper.vue';
@@ -43,6 +43,4 @@ const props = defineProps({
 
 // state
 const participants = computed(() => props.day.one_on_one_session?.attendances.map(i => i.user))
-// @ts-ignore
-const duration = computed(() => useDateFormatter().humanReadableTimeString(props.day.one_on_one_session?.duration || 0) * 1000)
 </script>

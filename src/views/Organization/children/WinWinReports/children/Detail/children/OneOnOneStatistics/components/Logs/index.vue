@@ -28,7 +28,6 @@ import Statistics from './components/Statistics/index.vue'
 import Calendar from './components/Calendar/index.vue'
 
 const route = useRoute()
-const emits = defineEmits(['loaded'])
 const oneOnOne = ref()
 
 const storedOneOnOne = computed(() =>

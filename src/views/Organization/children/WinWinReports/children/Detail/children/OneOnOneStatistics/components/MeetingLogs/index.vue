@@ -49,7 +49,7 @@ import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 import ListView from './components/ListView/index.vue'
 
 
-const props = defineProps({
+defineProps({
   winWinReport: {
     type: Object as PropType<WinWinReport>,
     required: true
