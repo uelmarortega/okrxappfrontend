@@ -23,7 +23,6 @@ import { Button } from 'flowbite-vue'
 
 //common components
 import SearchSelect from '@/components/atomic-design/molecules/User/SearchSelect.vue'
-import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 
 //relative components
 import Participant from './components/Participant.vue'
