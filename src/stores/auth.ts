@@ -61,7 +61,7 @@ export const authStore = defineStore({
               )
             ) {
               axios.post(
-                `${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/logout`,
+                `${import.meta.env.VITE_BACKEND_URL}/api/logout`,
                 {},
                 {
                   headers: {
@@ -187,7 +187,7 @@ export const authStore = defineStore({
     logout() {
       return new Promise((resolve) => {
         axios
-          .post(`${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/logout`, {
+          .post(`${import.meta.env.VITE_BACKEND_URL}/api/logout`, {
             token_ids: this.authentications.map((account: { token_id: any }) => account.token_id)
           })
           .then(() => {

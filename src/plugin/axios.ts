@@ -18,6 +18,8 @@ export default function (app: any) {
 
     // @ts-ignore
     request.headers['X-Socket-Id'] = window.Echo.socketId()
+    request.headers['Access-Control-Max-Age'] = 7200
+
 
     // @ts-ignore
     request.headers.OrganizationUUID =

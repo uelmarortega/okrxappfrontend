@@ -18,7 +18,7 @@ export const employmentProfileStore = defineStore('employment_profiles', () => {
   ) => {
     return new Promise((resolve, reject) => {
       form
-        .patch(`${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/users/` + id + `/link_client`, {
+        .patch(`${import.meta.env.VITE_BACKEND_URL}/api/users/` + id + `/link_client`, {
           signal: abort_controller ? abort_controller.signal : null
         })
         .then(({ data: { data } }) => {
