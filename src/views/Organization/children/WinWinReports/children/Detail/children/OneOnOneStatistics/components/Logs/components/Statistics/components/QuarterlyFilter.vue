@@ -44,7 +44,7 @@
 
 <script setup lang="ts">
 //npm dependencies
-import { ref, computed, onMounted } from 'vue'
+import { computed, onMounted } from 'vue'
 import { addYears, parseISO } from 'date-fns'
 import { ListGroup, ListGroupItem } from 'flowbite-vue'
 
@@ -79,7 +79,7 @@ const customClass = computed(() => {
   return 'px-2 h-full text-sm text-gray-700 !bg-white  w-full whitespace-nowrap transition-colors !min-h-[28px]'
 })
 
-function setSelectedYear(year) {
+function setSelectedYear(year: any) {
   props.scope.year = year
 }
 

@@ -49,7 +49,7 @@
 <script setup lang="ts">
 
 // npm dependencies
-import { ref, computed, onMounted, watch, type PropType } from 'vue'
+import { ref, computed, onMounted, watch } from 'vue'
 import { setQuarter, startOfQuarter, endOfQuarter, format } from 'date-fns'
 import { Spinner } from 'flowbite-vue'
 

@@ -13,12 +13,6 @@
 //npm dependencies
 import { ref, computed } from 'vue'
 
-// composables
-import { useDateFormatter } from '@/composables/utils/useDateFormatter'
-
-// common components
-import Popper from '@/components/atomic-design/atoms/Popper.vue';
-
 // relative
 import DetailsPopover from './DetailsPopover.vue'
 
@@ -29,9 +23,6 @@ const props = defineProps({
   }
 })
 
-const popper = ref<InstanceType<typeof Popper>>()
-
-const participants = computed(() => props.day.one_on_one_session?.attendances.map(i => i.user))
 const dayClass = computed(() => {
   switch (props.day.one_on_one_session?.status) {
     case 'in-progress':
@@ -44,6 +35,4 @@ const dayClass = computed(() => {
       return ''
   }
 })
-
-const duration = computed(() => useDateFormatter().humanReadableTimeString(props.day.one_on_one_session?.duration || 0) * 1000)
 </script>

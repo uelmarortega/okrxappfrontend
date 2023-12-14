@@ -42,10 +42,10 @@
       </div>
       <div class="flex mt-3">
         <div class="mr-3">
-          <i class="fa-solid fa-square text-success-200 mr-1"></i> <span class="text-success">Completed</span>
+          <Fa class="text-green-200" :icon="['fa', 'square']" /> <span class="text-success">Completed</span>
         </div>
         <div>
-          <i class="fa-solid fa-square text-danger-200 mr-1"></i> <span class="text-danger">Missed</span>
+          <Fa class="text-red-200" :icon="['fa', 'square']" /> <span class="text-danger">Missed</span>
         </div>
       </div>
     </div>

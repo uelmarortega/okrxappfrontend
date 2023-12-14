@@ -36,7 +36,7 @@
 
 <script setup lang="ts">
 //npm dependencies
-import { ref, computed, type PropType, watch } from 'vue'
+import { ref, type PropType, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router';
 
 // types
@@ -102,17 +102,6 @@ watch(route, () => {
   if (route.name === 'one_on_ones.list') {
     isShowRightPanel.value = false;
   }
-
-
-  // Hide and set to default when re-clicking statistic navigation
-  // if (route.name === 'win_win_reports.one_on_one_stats.logs') {
-  //   isShowRightPanel.value = false;
-  //   const element = document.querySelector<HTMLElement>('.left-panel');
-  //   if (element) {
-  //     mainContentWidth.value = element.offsetWidth / 1;
-  //   }
-  // }
-
 
 }, { immediate: true })
 

@@ -3,6 +3,7 @@
     <div class="border-b p-3">
       <div class="font-semibold text-lg">1:1 Statistics</div>
     </div>
+
     <div class="relative grow">
       <PerfectScrollbar class="!absolute w-full h-full p-3">
         <div>
@@ -30,7 +31,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed, type PropType, watch } from 'vue'
+import { ref, computed, type PropType } from 'vue'
 import { endOfMonth, endOfQuarter, endOfWeek, endOfYear, format, startOfMonth, startOfQuarter, startOfWeek, startOfYear } from 'date-fns'
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 
