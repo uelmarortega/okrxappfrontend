@@ -1,23 +1,15 @@
 <template>
   <div class="flex items-center gap-x-4">
-    <TimeSlot
-      class="w-36"
-      :selected="startTime"
-      @change="$emit('update:startTime', $event.target.value)"
-    />
+    <TimeSlot :class="[isInvalidTimeRange ? 'border-red-500' : 'border-gray-300']" class="w-36" :selected="startTime" @change="$emit('update:startTime', $event.target.value)" />
     <Fa :icon="['fal', 'arrow-right']" />
-    <TimeSlot
-      class="w-36"
-      :selected="endTime"
-      @change="$emit('update:endTime', $event.target.value)"
-    />
+    <TimeSlot :class="[isInvalidTimeRange ? 'border-red-500' : 'border-gray-300']" class="w-36" :selected="endTime" @change="$emit('update:endTime', $event.target.value)" />
     <p class="text-base text-gray-600 font-normal" v-if="showDuration && !isInvalidTimeRange">
       ({{ duration }})
     </p>
   </div>
   <div class="text-red-500 mt-1" v-if="isInvalidTimeRange">
-    <p class="text-sm">Invalid Time</p>
-    <p class="text-xs">Start time should not be greater than end time.</p>
+    <p class="text-base">Invalid Time</p>
+    <p class="text-sm">Start time should not be greater than end time.</p>
   </div>
 </template>
 

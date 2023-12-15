@@ -17,6 +17,7 @@
           :noBorder="true"
           :noPadding="true"
           @change="updateProfile"
+          type="number"
         ></FormInput>
       </div>
     </div>

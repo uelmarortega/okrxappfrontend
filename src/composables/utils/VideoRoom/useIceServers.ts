@@ -12,7 +12,7 @@ export default function useIceServers() {
       }
 
       axios
-        .get(import.meta.env.VITE_BACKEND_URL + `/api/video_rooms/ice_servers/`)
+        .get(`${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/video_rooms/ice_servers/`)
         .then(({ data: { ice_servers } }) => {
           iceServers.value = ice_servers as RTCIceServer[]
           resolve(ice_servers)

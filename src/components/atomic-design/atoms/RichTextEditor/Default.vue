@@ -88,7 +88,7 @@
       </div>
     </div>
     <div class="grow relative">
-      <PerfectScrollbar id="calendar-scrollbar" class="w-full h-full" :class="{ '!absolute' : autoScroll }">
+      <PerfectScrollbar id="calendar-scrollbar" class="w-full h-full" :class="{ '!absolute': autoScroll }">
         <EditorContent ref="editorContent" :editor="editor" class="text-[14px] h-full" style="word-break: break-word" />
       </PerfectScrollbar>
     </div>
@@ -97,8 +97,10 @@
 <script setup lang="ts">
 import { onBeforeUnmount, watch, onMounted, ref, computed } from 'vue'
 import { Editor, EditorContent } from '@tiptap/vue-3'
+import TextStyle from '@tiptap/extension-text-style'
 import { StarterKit } from '@tiptap/starter-kit'
 import { Underline } from '@tiptap/extension-underline'
+import { Color } from '@tiptap/extension-color'
 import { Placeholder } from '@tiptap/extension-placeholder'
 import { TextAlign } from '@tiptap/extension-text-align'
 import { Link } from '@tiptap/extension-link'
@@ -159,6 +161,8 @@ onMounted(() => {
     extensions: [
       StarterKit,
       Underline,
+      Color,
+      TextStyle,
       TextAlign.configure({
         types: ['heading', 'paragraph']
       }),
@@ -206,6 +210,10 @@ onBeforeUnmount(() => {
   editor.value?.destroy()
 })
 
+// methods
+function focus() {
+  editor.value?.commands.focus('end')
+}
 const toggleLink = () => {
   if (editor.value?.isActive('link')) {
     return editor.value?.chain().focus().unsetLink().run()
@@ -216,9 +224,13 @@ const toggleLink = () => {
     }
   }
 }
+
+defineExpose({
+  focus
+})
 </script>
-<style lang="scss">
-.ProseMirror {
+<style lang="scss" scoped>
+:deep(.ProseMirror) {
   height: 100%;
   padding: 1rem;
 
@@ -251,29 +263,5 @@ const toggleLink = () => {
       text-decoration: underline !important;
     }
   }
-}
-
-.ProseMirror:focus {
-  outline: none;
-}
-
-h1 {
-  font-size: 1.875rem;
-}
-
-h2 {
-  font-size: 1.5rem;
-}
-
-h3 {
-  font-size: 1.25rem;
-}
-
-h4 {
-  font-size: 1.125rem;
-}
-
-h5 {
-  font-size: 1rem;
 }
 </style>

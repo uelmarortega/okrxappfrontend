@@ -8,11 +8,13 @@
         <MemberTimer class="mr-3" />
         <SessionTimer />
       </div>
+      <TeamPurpose class="mr-3" :huddle="huddle" />
       <div>
         <SessionControls
           v-if="authHuddleUser"
           :role="authHuddleUser?.role"
           :sessionableId="huddle.huddle_id"
+          isFloatingVideoFeedMinimizedIfNoVideo
           sessionableType="huddle"
         />
       </div>
@@ -66,6 +68,7 @@ import HuddleUsers from './components/HuddleUsers/index.vue'
 import OkrxDisplay from './components/OkrxDisplay/index.vue'
 import Macros from './components/Macros/index.vue'
 import MemberTimer from './components/MemberTimer/index.vue'
+import TeamPurpose from './components/TeamPurpose.vue'
 
 const props = defineProps({
   huddle: {

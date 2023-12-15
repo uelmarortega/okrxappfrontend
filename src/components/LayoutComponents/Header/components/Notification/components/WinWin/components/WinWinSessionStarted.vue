@@ -1,0 +1,43 @@
+<template>
+    <!-- @vue-ignore -->
+<router-link :to="notificationRedirectRoute" class="flex flex-row" >
+  <div class="w-[60px]">
+    <WinWInIcon class="gray-dark" width="40" height="40"/>
+  </div>
+  <div class="w-[310px]">
+      <span class="text-[0.78rem] text-[#535A78]" v-if="authStore().user_id === employee.user_id || !employee">Your <b>WIN:WIN Review Session</b> has started.</span>
+      <span class="text-[0.78rem] text-[#535A78]" v-else><b>{{ employee.profile.full_name }}'s WIN:WIN Review</b> Session has started.</span>
+      <div class="text-xs text-gray-500">{{currentDate}}</div>
+  </div>
+</router-link>
+</template>
+<script setup lang="ts">
+//npm
+import { computed, type PropType } from 'vue';
+//type
+import type { Notification } from '@/types/Notification/Notification'
+//related components
+import WinWInIcon from './WinWInIcon.vue';
+//store
+import { authStore } from '@/stores/auth'
+
+const props = defineProps({
+  notification:{
+    type: Object as PropType<Notification>,
+    required:true
+  },
+  currentDate:{
+    type:String,
+    required:true
+  }
+})
+
+const notificationRedirectRoute = computed(() => {
+return '/'
+})
+
+const employee = computed(() => {
+    return props.notification.data.employee
+})
+
+</script>

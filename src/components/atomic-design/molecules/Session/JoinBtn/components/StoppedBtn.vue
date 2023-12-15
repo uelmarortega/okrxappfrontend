@@ -1,7 +1,7 @@
 <template>
-  <div class="text-danger py-1 px-3 border rounded">
+  <span class="text-danger py-1 px-3 border rounded">
     Stopped
-  </div>
+  </span>
 </template>
 <script setup lang="ts">
 // npm dependencies

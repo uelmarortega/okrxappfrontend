@@ -1,12 +1,13 @@
 <template>
-    <router-link :to="notificationRedirectRoute" class="flex" >
+    <router-link :to="notificationRedirectRoute" class="flex flex-row" >
+        <div class="w-[60px]">
             <UserAvatar
             :user="assessor"
             :size="45"
             class="w-[45px] h-[45px] items-center"
           />
-
-        <div class="ml-3">
+        </div>
+        <div class="w-[310px]">
             <span class="text-[0.78rem] text-[#535A78]"><b>{{assessor.profile.first_name}} {{assessor.profile.last_name}}</b> rated <b>{{notification.data.huddle_name}}</b></span>
             <div class="text-xs text-gray-500">{{currentDate}}</div>
         </div>

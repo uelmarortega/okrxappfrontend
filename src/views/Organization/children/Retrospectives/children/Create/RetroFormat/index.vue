@@ -25,7 +25,7 @@
           </h6>
         </div>
       </div>
-      <div v-if="retroFormats.length">
+      <div class="space-y-4" v-if="retroFormats.length">
         <div
           :class="[isRetroFormatSelected(retroFormat.name) ? 'border-primary shadow-md' : '']"
           class="flex rounded-md border border-gray-300 cursor-pointer transition duration-150"
@@ -102,7 +102,7 @@ function isRetroFormatSelected(name: string) {
 
 async function fetchRetroFormatTemplates() {
   await axios
-    .get(import.meta.env.VITE_BACKEND_URL + '/api/retrospective_formats/templates')
+    .get(`${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/retrospective_formats/templates`)
     .then((templates) => {
       retroFormats.value = templates.data
     })

@@ -5,67 +5,45 @@
     </Button>
 
     <div v-else>
-      <div
-        class="rounded border bg-white"
+      <div class="rounded border bg-white"
         :class="form.errors.any() ? 'border-danger' : isFocused ? 'border-primary' : ''"
-        :id="`${priority}-${huddleUser.user_id}`"
-      >
+        :id="`${priority}-${huddleUser.user_id}`">
         <div class="flex items-center border-b relative">
-          <div class="pl-2">
+          <div class="pl-2" :class="enablePowerMoveOption ? 'hidden' : ''">
             <TaskType v-model="form.task_type" />
           </div>
           <div class="grow">
-            <input
-              v-if="!isSelectingTask"
-              ref="input"
-              v-model="form.title"
-              @focus="isFocused = true"
-              class="w-full p-2 border-0 outline-none rounded-t"
-              placeholder="Add a new task priority"
-              @keydown.enter="submit"
-              @input="form.errors.clear('title')"
-              :disabled="form.busy"
-            />
-            <Input
-              v-else
-              :debounce="500"
-              ref="searchInput"
-              v-model="search"
-              @update:modelValue="ignoreSearch = false"
-              class="w-full p-2 border-0 outline-none rounded-t"
-              placeholder="Select existing task"
-              @click="isShowSearchResults = true"
-            />
+            <input v-if="!isSelectingTask" ref="input" v-model="form.title" @focus="isFocused = true"
+              class="w-full p-2 border-0 outline-none rounded-t" placeholder="Add a new task priority"
+              @keydown.enter="submit" @input="form.errors.clear('title')" :disabled="form.busy" />
+            <Input v-else :debounce="500" ref="searchInput" v-model="search" @update:modelValue="ignoreSearch = false"
+              class="w-full p-2 border-0 outline-none rounded-t" placeholder="Select existing task"
+              @click="isShowSearchResults = true" />
           </div>
           <div @click="selectExistingTask" class="pr-2 cursor-pointer">
             <Fa icon="fas fa-search" :class="{ 'text-primary': isSelectingTask }" />
           </div>
-          <InfiniteScroll
-            v-if="isShowSearchResults && isSelectingTask"
-            :query="taskQuery"
-            :store="taskStore()"
-            identifier-field="task_id"
-            class="!absolute w-full max-h-[300px] top-full translate-y-[1px]"
-          >
+          <InfiniteScroll v-if="isShowSearchResults && isSelectingTask" :query="taskQuery" :store="taskStore()"
+            identifier-field="task_id" class="!absolute w-full max-h-[300px] top-full translate-y-[1px]">
             <template v-slot:body="item">
-              <TaskItem
-                class="cursor-pointer hover:bg-gray-100"
-                @click="selectTask(item)"
-                :task="item"
-              />
+              <TaskItem class="cursor-pointer hover:bg-gray-100" @click="selectTask(item)" :task="item" />
             </template>
           </InfiniteScroll>
         </div>
         <div class="flex p-2">
+          <div v-if="enablePowerMoveOption">
+            <div class="flex items-center">
+              <DueDateSettings class="mr-2" :form="formTaskPowerMove" />
+              <PrioritySettings class="mr-2" :formTaskPowerMove="formTaskPowerMove" :form="form" />
+              <div class="point-this">
+                <img :src="`/src/assets/images/icons/chart-${formTaskPowerMove.okrx_ids > 0 ? 'colored' : 'gray'}.svg`"
+                  width="15" @click="showBrainstormSelector" />
+              </div>
+            </div>
+          </div>
+
           <div class="ml-auto">
-            <Button
-              :disabled="form.busy"
-              size="xs"
-              outline
-              class="mr-2 border-0"
-              @click="isCreating = false"
-              color="red"
-            >
+            <Button :disabled="form.busy" size="xs" outline class="mr-2 border-0" @click="isCreating = false" color="red">
               Discard
             </Button>
             <Button :disabled="form.busy" size="xs" class="mr-2" @click="submit">
@@ -75,18 +53,23 @@
           </div>
         </div>
       </div>
-      <ErrorIndicator
-        ref="errorIndicator"
-        v-if="form.errors.any()"
-        :form="form"
-        :triggerElId="`${priority}-${huddleUser.user_id}`"
-      />
+
+      <!-- task priority -->
+      <ErrorIndicator ref="errorIndicator" v-if="form.errors.any()" :form="form"
+        :triggerElId="`${priority}-${huddleUser.user_id}`" />
+
+      <!-- task with power move -->
+      <ErrorIndicator ref="errorIndicator" v-if="formTaskPowerMove.errors.any()" :form="formTaskPowerMove"
+        :triggerElId="`${priority}-${huddleUser.user_id}`" />
     </div>
+
+    <PowerMoves ref="powerMoves" :form="formTaskPowerMove" @submit-okrx-ids="submit" />
+
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, onMounted, ref, nextTick } from 'vue'
+import { computed, onMounted, ref, nextTick, watchEffect } from 'vue'
 import { Button } from 'flowbite-vue'
 import { onClickOutside } from '@vueuse/core'
 import { Spinner } from 'flowbite-vue'
@@ -106,6 +89,9 @@ import Input from '@/components/atomic-design/atoms/Input.vue'
 import TaskType from './components/TaskType.vue'
 import TaskItem from './components/TaskItem.vue'
 import ErrorIndicator from './components/ErrorIndicator.vue'
+import PowerMoves from './components/PowerMoves/index.vue'
+import PrioritySettings from './components/PowerMoves/components/Settings/Priority.vue'
+import DueDateSettings from './components/PowerMoves/components/Settings/DueDate/index.vue'
 
 const props = defineProps({
   priority: {
@@ -123,7 +109,11 @@ const props = defineProps({
   order: {
     type: [String, Number],
     default: 1
-  }
+  },
+  status: {
+    type: String,
+  },
+  enablePowerMoveOption: Boolean
 })
 
 // state
@@ -134,6 +124,7 @@ const isCreating = ref(false)
 const isFocused = ref(false)
 const isSelectingTask = ref(false)
 const isShowSearchResults = ref(false)
+const powerMoves: any = ref(null)
 const form = ref(
   new Form({
     title: null,
@@ -148,6 +139,23 @@ const form = ref(
     eager_loads: ['task']
   })
 )
+
+const formTaskPowerMove = ref(
+  new Form({
+    title: null,
+    start_date: null,
+    due_date: null,
+    assigned_user_id: null,
+    huddle_id: null,
+    status: 'today',
+    type: 'power-move',
+    priority: null,
+    order: null,
+    okrx_ids: [],
+    eager_loads: ['powerMoves']
+  })
+)
+
 const search = ref('')
 const ignoreSearch = ref(false)
 const errorIndicator = ref<InstanceType<typeof ErrorIndicator>>()
@@ -187,24 +195,55 @@ function selectExistingTask() {
 }
 
 function submit() {
-  form.value.order = props.order
-  if (!isSelectingTask.value) {
-    form.value.task_id = null
-  }
 
-  taskPriorityStore()
-    .post(form.value)
-    .then(() => {
-      reset()
-      nextTick(() => {
-        input.value?.focus()
-      })
-    })
-    .catch(() => {
+  //if type is power-move, call taskStore and trigger okrx selector
+  if (form.value.task_type == 'power-move') {
+    formTaskPowerMove.value.title = form.value.title
+    formTaskPowerMove.value.order = props.order
+    if (formTaskPowerMove.value.okrx_ids.length === 0) {
+      powerMoves.value.show()
+      return;
+    }
+
+    taskStore().post(formTaskPowerMove.value).then((data: any) => {
+
+      form.value.task_id = data.task_id
+      form.value.order = props.order
+      form.value.priority = props.priority || form.value.priority
+
+      //trigger task priority that has taskID prepared
+      taskPriorityStore()
+        .post(form.value).then(() => {
+          form.value.title = null
+          nextTick(() => {
+            input.value?.focus()
+          })
+        })
+    }).catch(() => {
       nextTick(() => {
         errorIndicator.value?.show()
       })
     })
+  } else {
+    if (!isSelectingTask.value) {
+      form.value.task_id = null
+    }
+    form.value.order = props.order
+    taskPriorityStore()
+      .post(form.value)
+      .then(() => {
+        reset()
+        nextTick(() => {
+          input.value?.focus()
+        })
+      })
+      .catch(() => {
+        nextTick(() => {
+          errorIndicator.value?.show()
+        })
+      })
+  }
+
 }
 
 function reset() {
@@ -212,15 +251,41 @@ function reset() {
   isSelectingTask.value = false
 }
 
+function showBrainstormSelector() {
+  powerMoves.value.show()
+}
+
+
+
 onMounted(() => {
   form.value.priority_date = props.priorityDate
   form.value.priority = props.priority
   form.value.user_id = props.huddleUser.user_id
   form.value.huddle_id = props.huddleUser.huddle_id
 
+  //power-moves
+  formTaskPowerMove.value.huddle_id = props.huddleUser.huddle_id
+  formTaskPowerMove.value.priority = props.priority
+  formTaskPowerMove.value.assigned_user_id = props.huddleUser.user_id
+
+  if (props.enablePowerMoveOption) {
+    form.value.task_type == 'power-move'
+    form.value.status = props.status
+    formTaskPowerMove.value.status = props.status
+  }
+
+
   onClickOutside(target, () => {
     isFocused.value = false
     isShowSearchResults.value = false
   })
+})
+
+watchEffect(() => {
+  if (props.enablePowerMoveOption) {
+    form.value.task_type = 'power-move'
+    form.value.status = props.status
+    formTaskPowerMove.value.status = props.status
+  }
 })
 </script>

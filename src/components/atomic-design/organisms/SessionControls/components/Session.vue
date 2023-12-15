@@ -1,16 +1,18 @@
 <template>
-  <div>
+  <div v-if="session.status == SessionStatus.InProgress">
     <VideoRoomVue
       @joined="attend"
-      v-if="session.status == SessionStatus.InProgress && videoRoom && isLoaded"
+      v-if="videoRoom && isLoaded"
       :videoRoom="videoRoom"
       :disableFloatingVideoFeedForUserIds="disableFloatingVideoFeedForUserIds"
+      :isFloatingVideoFeedMinimizedIfNoVideo="isFloatingVideoFeedMinimizedIfNoVideo"
     />
+    <div v-else class="bg-white fixed w-full h-full top-0 left-0 z-10"></div>
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref, type PropType, onMounted } from 'vue'
+import { computed, ref, type PropType, onMounted, onUnmounted } from 'vue'
 
 // common components
 import VideoRoomVue from '@/components/atomic-design/organisms/VideoRoom/index.vue'
@@ -24,6 +26,7 @@ import { sessionAttendanceStore } from '@/stores/session/session_attendance'
 // types
 import type { Session } from '@/types/Session/Session'
 import SessionStatus from '@/enum/modules/session/SessionStatus'
+import { sessionStore } from '@/stores/session/session'
 
 const props = defineProps({
   session: {
@@ -37,6 +40,9 @@ const props = defineProps({
   role: {
     type: String,
     required: true
+  },
+  isFloatingVideoFeedMinimizedIfNoVideo: {
+    type: Boolean
   }
 })
 
@@ -99,5 +105,11 @@ onMounted(async () => {
     }
   })
   createCreateVideoRoomUser()
+
+  sessionStore().join(props.session.session_id)
+})
+
+onUnmounted(() => {
+  sessionStore().leave(props.session.session_id)
 })
 </script>

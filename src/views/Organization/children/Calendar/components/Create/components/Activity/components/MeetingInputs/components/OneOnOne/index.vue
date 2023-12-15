@@ -12,34 +12,14 @@
         <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
           Leader
         </label>
-        <UserSearchSelect :label="'Leader'" ref="searchSelect" @selected-item="handleSelectedLeader"
-          @clear-item="clearLeader" useSlot>
-          <template v-slot:default="item">
-            <div class="mr-1">
-              <UserAvatar class="rounded-full" :size="32" :user="item" />
-            </div>
-            <div class="cursor-pointer pl-0">
-              {{ item.profile.full_name }}
-            </div>
-          </template>
-        </UserSearchSelect>
+        <SearchSelect ref="searchSelect" label="Leader" @selectedItem="handleSelectedLeader" />
       </div>
 
       <div class="py-2 w-[50%]">
         <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
           Team Member
         </label>
-        <UserSearchSelect :label="'Team Member'" ref="searchSelect" @selected-item="handleSelectedMember"
-          @clear-item="clearMember" useSlot>
-          <template v-slot:default="item">
-            <div class="mr-1">
-              <UserAvatar class="rounded-full" :size="32" :user="item" />
-            </div>
-            <div class="cursor-pointer pl-0">
-              {{ item.profile.full_name }}
-            </div>
-          </template>
-        </UserSearchSelect>
+        <SearchSelect ref="searchSelect" label="Member" @selectedItem="handleSelectedMember" />
       </div>
     </div>
 
@@ -62,8 +42,7 @@
 // common components
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import Frequency from '@/components/atomic-design/molecules/Frequency.vue'
-import UserSearchSelect from '@/components/atomic-design/molecules/UserSearchSelect/index.vue'
-import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
+import SearchSelect from '@/components/atomic-design/molecules/User/SearchSelect.vue'
 
 // relative components
 import Observers from './components/Observers/index.vue'
@@ -86,13 +65,13 @@ function handleSelectedLeader(item: any) {
   props.form.leader_user_id = item.user_id
 }
 
-function clearLeader() {
-  props.form.leader_user_id = null
-}
+//function clearLeader() {
+ /// props.form.leader_user_id = null
+//}
 
-function clearMember() {
-  props.form.member_user_id = null
-}
+//function clearMember() {
+ // props.form.member_user_id = null
+//}
 
 // onMounted(() => {
 //   props.participants.users = [

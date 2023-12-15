@@ -51,7 +51,7 @@ export const userStore = defineStore('user', () => {
   const deactivateUser = (id: number, abort_controller: AbortController | null = null) => {
     return new Promise((resolve, reject) => {
       axios
-        .post(import.meta.env.VITE_BACKEND_URL + `/api/users/` + id + `/deactivate`, {
+        .post(`${import.meta.env.VITE_BACKEND_URL}/api/users/` + id + `/deactivate`, {
           signal: abort_controller ? abort_controller.signal : null
         })
         .then(({ data: { data } }) => {
@@ -67,7 +67,7 @@ export const userStore = defineStore('user', () => {
   const reactivateUser = (id: number, abort_controller: AbortController | null = null) => {
     return new Promise((resolve, reject) => {
       axios
-        .post(import.meta.env.VITE_BACKEND_URL + `/api/users/` + id + `/reactivate`, {
+        .post(`${import.meta.env.VITE_BACKEND_URL}/api/users/` + id + `/reactivate`, {
           signal: abort_controller ? abort_controller.signal : null
         })
         .then(({ data: { data } }) => {
@@ -87,7 +87,7 @@ export const userStore = defineStore('user', () => {
   ) => {
     return new Promise((resolve, reject) => {
       form
-        .post(import.meta.env.VITE_BACKEND_URL + `/api/users/` + id + `/resend_invitation`, {
+        .post(`${import.meta.env.VITE_BACKEND_URL}/api/users/` + id + `/resend_invitation`, {
           signal: abort_controller ? abort_controller.signal : null
         })
         .then(({ data: { data } }: any) => {
@@ -106,7 +106,7 @@ export const userStore = defineStore('user', () => {
   ) => {
     return new Promise((resolve, reject) => {
       form
-        .post(import.meta.env.VITE_BACKEND_URL + `/api/users/` + id+`/avatar/acknowledge`, {
+        .post(`${import.meta.env.VITE_BACKEND_URL}/api/users/` + id+`/avatar/acknowledge`, {
           signal: abort_controller ? abort_controller.signal : undefined
         })
         .then(({ data: { data } }) => {
@@ -125,7 +125,7 @@ export const userStore = defineStore('user', () => {
   ) => {
     return new Promise((resolve, reject) => {
       axios
-        .post(import.meta.env.VITE_BACKEND_URL + `/api/users/` + id+`/avatar/remove_picture`, {
+        .post(`${import.meta.env.VITE_BACKEND_URL}/api/users/` + id+`/avatar/remove_picture`, {
           signal: abort_controller ? abort_controller.signal : undefined
         })
         .then(({ data: { data } }) => {

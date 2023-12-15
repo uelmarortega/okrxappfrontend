@@ -6,11 +6,11 @@
         @showXFactor="showXFactors"
         :okrx="okrx"
         :okrxDisplay="okrxDisplay"
-        :inputClass="isKeyResultVisible ? 'border-b rounded-b-none' : ''"
-        :isKeyResultVisible="isKeyResultVisible"
+        :inputClass="isKeyResultVisible || okrx.status === Status.Active ? 'border-b rounded-b-none' : ''"
+        :isKeyResultVisible="isKeyResultVisible || okrx.status === Status.Active"
         :isXFactorsVisible="isXFactorsVisible"
       />
-      <KeyResult ref="keyResult" v-if="isKeyResultVisible" :okrx="okrx" />
+      <KeyResult ref="keyResult" v-if="isKeyResultVisible || okrx.status === Status.Active" :okrx="okrx" />
     </div>
   </div>
 </template>
@@ -28,6 +28,7 @@ import type { Okrx } from '@/types/Okrx/Okrx'
 import ObjectiveStatement from './components/ObjectiveStatement/index.vue'
 import KeyResult from './components/KeyResult/index.vue'
 import type { OkrxDisplay } from '@/types/Okrx/OkrxDisplay'
+import Status from '@/enum/modules/okrx/Status'
 
 const props = defineProps({
   okrx: {

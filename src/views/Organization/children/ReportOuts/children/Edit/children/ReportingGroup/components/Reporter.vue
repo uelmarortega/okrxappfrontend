@@ -1,0 +1,177 @@
+<template>
+  <div class="flex items-center px-1 py-2 rounded group hover:bg-gray-100">
+    <div class="mr-3">
+      <div class="rounded bg-gray-200 text-gray-500 px-2 py-1 whitespace-nowrap">
+        {{ reporterTypeName }}
+      </div>
+    </div>
+
+    <div v-if="reporters.reporter_type === 'user'" class="">
+      <div class="flex gap-x-2">
+        <UserAvatar class="rounded-full" :size="32" :user="reporters.user" />
+        <div>
+          <p class="text-base font-normal leading-normal text-gray-900">
+            {{ reporters.user.profile?.full_name }}
+          </p>
+          <p class="text-sm font-normal leading-normal text-gray-600">
+            {{ reporters.user.profile?.role }}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div v-if="reporters.reporter_type === 'huddle'">
+      {{ reporters.huddle.name }}
+    </div>
+
+    <div v-if="reporters.reporter_type === 'department'">
+      {{ reporters.department.name }}
+    </div>
+
+    <div v-if="reporters.reporter_type === null">
+      {{ reporters.name }}
+    </div>
+
+    <div class="ml-auto opacity-0 group-hover:opacity-100 flex items-center gap-x-2">
+      <button type="button" v-if="reporters.reporter_type !== 'user'" @click="isAddingAChild = true"
+        class="bg-gray-200 rounded px-2.5 py-1.5 hover:bg-gray-300">
+        <Fa :icon="['fal', 'plus']" size="xs" />
+      </button>
+      <button type="button" @click="$emit('remove', reporters)"
+        class="bg-gray-200 rounded px-2.5 py-1.5 hover:bg-gray-300">
+        <Fa :icon="['fal', 'trash-alt']" size="xs" />
+      </button>
+      <div class="px-1">
+        <button type="button" @click="$emit('moveUp', reporters)" class="block p-0 leading-none">
+          <Fa :icon="['fal', 'angle-up']" />
+        </button>
+        <button type="button" @click="$emit('moveDown', reporters)" class="block p-0 leading-none">
+          <Fa :icon="['fal', 'angle-down']" />
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="pl-[30px] mt-2" v-if="reporters.children?.length">
+    <div v-for="(children, index) in reporters.children" :key="children.reporter_id + '-' + children.reporter_type">
+      <div
+        class="relative before:absolute before:-left-[15px] before:-top-[10px] before:h-[calc(100%+10px)] before:w-[1px] before:bg-gray-300 after:absolute after:-left-[15px] after:top-[25px] after:h-[1px] after:w-5 after:bg-gray-300"
+        :class="[index == reporters.children?.length - 1 ? 'before:h-[calc(10px+25px)]' : '']">
+        <Reporter :reporters="children" @remove="handleRemove" />
+      </div>
+    </div>
+    <Groups v-if="isAddingAChild" :except="reporters.reporter_type" @selected="handleSelected" />
+  </div>
+</template>
+
+<script setup lang="ts">
+//components
+import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
+import Groups from './Groups.vue'
+
+//vue
+import { computed, ref, type PropType } from 'vue'
+
+//store
+import { reportOutReporterStore } from '@/stores/report_out/report_out_reporter'
+
+//types
+import type { ReportOutReporter } from '@/types/ReportOut/ReportOutReporter';
+interface children {
+  children?: Array<ReportOutReporter>
+}
+type ReporterType = ReportOutReporter & children
+interface Reporter {
+  children?: Array<Reporter>
+  name?: string
+  reporter?: any
+  reporter_id: number
+  reporter_type: string
+  sort: number
+}
+
+const props = defineProps({
+  reporters: {
+    type: Object as PropType<ReporterType>,
+    required: true
+  }
+})
+
+defineEmits(['remove', 'moveUp', 'moveDown'])
+
+const isAddingAChild = ref(false)
+const reporterTypeName = computed(() => {
+  let name: any = {
+    user: 'Team Member',
+    huddle: 'Huddle',
+    department: 'Department',
+    null: 'Custom Team'
+  }
+
+  return name[props.reporters.reporter_type]
+})
+
+function handleSelected(new_reporter: Reporter) {
+  let new_child_reporter = {
+    ...new_reporter,
+    report_out_id: props.reporters.report_out_id,
+    order: props.reporters.children ? props.reporters.children.length + 1 : 0,
+    eager_loads: ['reporter', 'reporterChildren.reporter']
+  }
+
+  reportOutReporterStore()
+    .post(
+      new Form(new_child_reporter)
+    )
+    .then((result: any) => {
+      props.reporters.children?.push({ ...result })
+    })
+    .catch(error => console.error(error))
+
+  isAddingAChild.value = false
+}
+
+function handleRemove(child_reporter: ReporterType) {
+  Swal.fire({
+    title: `Remove ${message(child_reporter)}`,
+    text: 'Are you sure?',
+    icon: 'warning',
+    showCancelButton: true,
+    showConfirmButton: true,
+    confirmButtonColor: '#3085d6',
+    cancelButtonColor: '#d33',
+    confirmButtonText: 'Confirm',
+    allowOutsideClick: () => !Swal.isLoading()
+  }).then((action) => {
+    if (action.isConfirmed) {
+      reportOutReporterStore()
+        .delete(child_reporter.report_out_reporter_id)
+        .then(() => {
+          props.reporters.children = props.reporters.children?.filter((r: ReportOutReporter) => {
+            return r.report_out_reporter_id !== child_reporter.report_out_reporter_id
+          })
+            .map((reporter: ReportOutReporter, index: number) => {
+              return { ...reporter, sort: index + 1 }
+            })
+        })
+        .catch(error => console.error(error))
+      Swal.close()
+    }
+  })
+}
+
+function message(reporter: ReportOutReporter) {
+  if (reporter.reporter_type === 'user') {
+    return reporter.user.profile?.full_name
+  }
+  
+  if (reporter.reporter_type === 'huddle') {
+    return reporter.huddle.name
+  }
+  
+  if (reporter.reporter_type === 'department') {
+    return reporter.department.name
+  }
+
+  return reporter.name
+}
+</script>

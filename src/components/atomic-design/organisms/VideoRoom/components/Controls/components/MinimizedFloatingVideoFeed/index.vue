@@ -1,5 +1,5 @@
 <template>
-  <div class="relative w-[25px]" id="minimized-floating-video-feed">
+  <div class="relative" id="minimized-floating-video-feed">
     <div v-if="videoRoomStore().isFloatingVideoFeedMinimized">
       <SoundMeter v-if="soundMeter" :expandSize="5" :soundMeter="soundMeter" />
       <UserAvatarVue
@@ -53,7 +53,7 @@ const soundMeter = computed(() => {
     videoRoomStore().mediaDeviceManager?.isMicrophoneEnabled
   ) {
     return videoRoomStore().webrtc?.mainHandle?.soundMeter
-  } else if ((currentSpeaker.value?.remote_feeds || []).length > 0) {
+  } else if ((currentSpeaker.value?.is_microphone_on && currentSpeaker.value?.remote_feeds || []).length > 0) {
     const audio_remote_feed = currentSpeaker.value?.remote_feeds?.find(
       (feed) => feed.type == RemoteFeedType.Audio
     )

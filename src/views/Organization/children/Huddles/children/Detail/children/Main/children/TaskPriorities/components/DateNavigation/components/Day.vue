@@ -3,8 +3,6 @@
     <div
       class="day ml-1 rounded text-center p-1"
       :class="cssClass"
-      :data-tooltip-target="useDateFormatter().formatDate(day.date)"
-      data-tooltip-trigger="hover"
       :title="useDateFormatter().formatDate(day.date)"
       :id="useDateFormatter().formatDate(day.date)"
       v-tippy="{

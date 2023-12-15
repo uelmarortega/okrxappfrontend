@@ -73,5 +73,6 @@
     "xfactor",
     "xfactors",
     "Xmark"
-  ]
+  ],
+  "editor.inlineSuggest.showToolbar": "onHover"
 }

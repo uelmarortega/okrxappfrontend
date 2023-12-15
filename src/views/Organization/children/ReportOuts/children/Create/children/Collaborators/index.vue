@@ -6,7 +6,7 @@
     </h6>
     <div class="space-y-4">
       <div>
-        <Table :items="form.participants.collaborators">
+        <Table :items="form.collaborators">
           <template v-slot:header>
             <tr class="bg-gray-50 th:border">
               <th class="px-4 py-2 text-gray-700 text-left border font-normal text-normal">
@@ -39,13 +39,11 @@
                   <Fa
                     :icon="['fal', 'lock']"
                     v-if="row.user_id === authStore().user?.user_id"
-                    size="md"
                   />
                   <Fa
                     :icon="['fal', 'trash-alt']"
                     @click="removeCollaborator(row.user_id)"
                     class="text-red-500 cursor-pointer"
-                    size="md"
                     v-else
                   />
                 </div>
@@ -56,6 +54,7 @@
                 class="justify-center"
                 :name="`permission_for_user_${row.user_id}`"
                 v-model="row.permission"
+                :value="row.permission"
                 :checked="row.permission === 'read'"
                 :disabled="row.user_id === authStore().user?.user_id"
               />
@@ -65,6 +64,7 @@
                 class="justify-center"
                 :name="`permission_for_user_${row.user_id}`"
                 v-model="row.permission"
+                :value="row.permission"
                 :checked="row.permission === 'write'"
                 :disabled="row.user_id === authStore().user?.user_id"
               />
@@ -88,7 +88,7 @@
           label="Team Member"
           @selectedItem="handleCollaboratorSelected"
           :exclude-user-ids="
-            form.participants.collaborators.map((collaborator: any) => collaborator.user_id)
+            form.collaborators.map((collaborator: any) => collaborator.user_id)
           "
         />
       </div>
@@ -121,7 +121,11 @@ const isClicked = ref(false)
 const collaboratorSelect = ref<typeof SearchSelect | null>(null)
 
 function handleCollaboratorSelected(user: User) {
-  props.form.participants.collaborators.push({
+  if(props.form.errors.has('collaborators')) {
+    props.form.errors.clear('collaborators')
+  }
+
+  props.form.collaborators.push({
     user_id: user.user_id,
     permission: 'write',
     role: null,
@@ -132,7 +136,7 @@ function handleCollaboratorSelected(user: User) {
 }
 
 function removeCollaborator(user_id: Number) {
-  props.form.participants.collaborators = props.form.participants.collaborators.filter(
+  props.form.collaborators = props.form.collaborators.filter(
     (collaborator: { user_id: Number }) => collaborator.user_id !== user_id
   )
 }

@@ -7,11 +7,11 @@
       <div>
         <div
           id="date-string"
-          class="flex items-center w-full h-[33.2px] sm:text-[13px]text-sm border rounded-md pl-[40px] pr-[10px]"
+          class="flex items-center w-full h-[33.2px] text-base border rounded-md pl-[40px] pr-[10px]"
           :class="[
             isOpen ? 'ring-2 ring-blue-300' : '',
             date === null ? 'text-gray-500' : 'text-gray-900 ',
-            form.errors.has(field) ? 'border-red-300' : 'border-gray-300'
+            form.errors.has(field) ? 'border-red-500' : 'border-gray-300'
           ]"
         >
           {{ dateFormatString }}
@@ -83,6 +83,8 @@ const props = defineProps({
   }
 })
 
+const emit = defineEmits(['dayClick'])
+
 const date = computed({
   get() {
     let dateValue = props.field.split('.').reduce((o, i) => o[i], props.form)
@@ -94,6 +96,8 @@ const date = computed({
     let modelValue = getModelValue()
 
     modelValue.value = vformat(value, 'yyyy-MM-dd')
+
+    emit('dayClick', vformat(value, 'yyyy-MM-dd'))
 
     isOpen.value = false
     if (props.form.errors.has(props.field)) {

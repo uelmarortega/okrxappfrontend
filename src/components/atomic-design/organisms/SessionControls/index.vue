@@ -9,8 +9,8 @@
         :sessionableType="sessionableType" />
     </div>
 
-    <SessionVue ref="videoRoom" v-if="currentSession" :key="currentSession.session_id" :role="role"
-      :session="currentSession" :disableFloatingVideoFeedForUserIds="disableFloatingVideoFeedForUserIds" />
+    <SessionVue ref="videoRoom" v-if="status === SessionStatus.InProgress && currentSession" :key="currentSession.session_id" :role="role"
+      :session="currentSession" :disableFloatingVideoFeedForUserIds="disableFloatingVideoFeedForUserIds" :isFloatingVideoFeedMinimizedIfNoVideo="isFloatingVideoFeedMinimizedIfNoVideo" />
   </div>
 </template>
 <script setup lang="ts">
@@ -53,6 +53,9 @@ const props = defineProps({
   disableFloatingVideoFeedForUserIds: {
     type: Array as PropType<number[]>,
     default: () => []
+  },
+  isFloatingVideoFeedMinimizedIfNoVideo: {
+    type: Boolean
   }
 })
 

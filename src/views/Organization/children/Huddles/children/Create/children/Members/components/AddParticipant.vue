@@ -46,38 +46,41 @@
         </div>
       </div>
     </div>
-    <div
-      ref="results"
-      class="max-h-96 w-full left-0 right-0 z-10 absolute top-[calc(100% - 10px)] bg-white border border-t-0 border-gray-200 rounded-b-md overflow-auto"
-      @keyup.esc="() => (showResults = !showResults)"
-      v-if="showResults"
-    >
-      <div class="flex flex-col w-full" v-for="user in filteredUsers" :key="user.user_id">
-        <div
-          class="flex w-full items-center hover:bg-gray-300 hover:cursor-pointer"
-          @click="selectUser(user)"
-        >
-          <div class="p-2 flex gap-x-2">
-            <UserAvatar
-              id="add-members"
-              class="text-base font-semibold !text-gray-500"
-              :size="42"
-              :user="user"
-            />
-            <div>
-              <p class="text-gray-700 font-semibold leading-normal">{{ user.profile.full_name }}</p>
-              <p class="text-sm text-gray-500">{{ user.profile.role }}</p>
+    <div class="left-0 right-0 z-10 absolute top-[calc(100% - 10px)]">
+      <PerfectScrollbar
+        ref="results"
+        class="max-h-96 w-full bg-white border border-t-0 border-gray-200 rounded-b-md overflow-auto"
+        @keyup.esc="() => (showResults = !showResults)"
+        v-if="showResults"
+      >
+        <div class="flex flex-col w-full" v-for="user in filteredUsers" :key="user.user_id">
+          <div
+            class="flex w-full items-center hover:bg-gray-300 hover:cursor-pointer"
+            @click="selectUser(user)"
+          >
+            <div class="p-2 flex gap-x-2">
+              <UserAvatar
+                id="add-members"
+                class="text-base font-semibold !text-gray-500"
+                :size="42"
+                :user="user"
+              />
+              <div>
+                <p class="text-gray-700 font-semibold leading-normal">{{ user.profile.full_name }}</p>
+                <p class="text-sm text-gray-500">{{ user.profile.role }}</p>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </div>
+      </PerfectScrollbar>
+  </div>
   </div>
 </template>
 
 <script setup>
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 import { Spinner } from 'flowbite-vue'
+import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 
 import { computed, nextTick, onMounted, ref } from 'vue'
 import { userStore } from '@/stores/user'
@@ -178,7 +181,7 @@ function enter(event) {
 function selectUser(user) {
   emit('userSelect', {
     ...user,
-    duration: props.hasDuration ? duration.value : null
+    report_minutes: props.hasDuration ? duration.value : null
   })
   reset()
 }

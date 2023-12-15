@@ -41,6 +41,7 @@
       <FloatingVideoFeed
         :video-room="videoRoom"
         :disableFloatingVideoFeedForUserIds="disableFloatingVideoFeedForUserIds"
+        :isFloatingVideoFeedMinimizedIfNoVideo="isFloatingVideoFeedMinimizedIfNoVideo"
       />
       <ConnectionDialog />
       <Encouragements :video-room="videoRoom" />
@@ -85,6 +86,9 @@ const props = defineProps({
   disableFloatingVideoFeedForUserIds: {
     type: Array as PropType<number[]>,
     required: true
+  },
+  isFloatingVideoFeedMinimizedIfNoVideo: {
+    type: Boolean,
   }
 })
 
