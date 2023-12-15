@@ -60,6 +60,7 @@ import { startOfWeek, format, addMonths, startOfMonth, subMonths, parseISO, endO
 
 // store
 import { sessionStore } from '@/stores/session/session';
+import { sessionAttendanceStore } from '@/stores/session/session_attendance';
 
 // relative components
 import Week from './components/Week/index.vue'
