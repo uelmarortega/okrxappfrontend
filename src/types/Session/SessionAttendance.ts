@@ -6,7 +6,8 @@ type SessionAttendance = {
   role: string
   is_present: boolean
   reason_for_absence: string
-  meta: any
+  meta: any,
+  user: any,
 }
 
 export type { SessionAttendance }
