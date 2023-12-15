@@ -3,7 +3,7 @@
     <template #trigger>
       <div class="py-2 cursor-pointer">
         <div class="inline-block bg-white rounded px-1">
-          <div v-if="filter.okrxable_type === 'huddle'" class="p-1">
+          <div v-if="filter.okrxable_type === 'team'" class="p-1">
             <Fa :icon="['fal', 'users']" class="mr-2" />Team Scoreboards
           </div>
           <div v-else-if="user" class="flex items-center">

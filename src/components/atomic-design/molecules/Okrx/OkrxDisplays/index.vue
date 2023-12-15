@@ -1,5 +1,5 @@
 <template>
-  <div ref="display">
+  <div ref="display" class="flex flex-col">
     <div v-if="isLoading" class="animate-pulse flex space-x-4">
       <div class="flex-1 p-3">
         <div class="space-y-3">
@@ -12,21 +12,13 @@
         </div>
       </div>
     </div>
-    <Draggable
-      ref="draggable"
-      v-else-if="okrxDisplays.length !== 0"
-      class="relative"
-      :list="okrxDisplays"
-      @sorted="handleSorted"
-      :group="`okrx-${okrxDisplayType}`"
-      handleButtonTop="5px"
-      identifier-field="okrx_id"
-    >
+    <div class="text-sm text-slate-400 absolute" v-if="okrxDisplays.length === 0">Nothing to display.</div>
+    <Draggable ref="draggable" class="relative grow" :list="okrxDisplays"
+      @sorted="handleSorted" :group="`okrx-display-${okrxDisplayType}`" handleButtonTop="5px" identifier-field="okrx_id">
       <template v-slot:body="{ item }">
         <OkrxDisplayVue class="mb-3" :okrx-display="item" />
       </template>
     </Draggable>
-    <div class="text-sm text-slate-400" v-else>Nothing to display.</div>
   </div>
 </template>
 <script setup lang="ts">
@@ -49,6 +41,7 @@ import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
 
 // relative components
 import OkrxDisplayVue from './components/OkrxDisplay/index.vue'
+import useOkrxDisplaySort from '@/composables/utils/Okrx/OkrxDisplay/useOkrxDisplaySort'
 
 const props = defineProps({
   okrxDisplayableId: {
@@ -64,7 +57,7 @@ const props = defineProps({
     required: true
   },
   ownerId: {
-    type: Number,
+    type: Number as PropType<number | null>,
     required: false
   }
 })
@@ -92,8 +85,8 @@ const okrxDisplays = computed(() => {
   okrx_displays = okrx_displays.map((okrx_display: OkrxDisplay) => {
     const children = okrx_displays
       .map((_okrx_display: OkrxDisplay) => {
-        const okrx: Okrx = okrxStore().entries.find(
-          (okrx: Okrx) => okrx.okrx_id === _okrx_display.okrx_id
+        const okrx = okrxStore().entries.find(
+          (okrx) => okrx.okrx_id === _okrx_display.okrx_id
         )
 
         if (okrx?.parent_id === okrx_display.okrx_id) {
@@ -105,6 +98,7 @@ const okrxDisplays = computed(() => {
         }
       })
       .filter((i) => i !== undefined)
+      .sort((a: any, b: any) => a.order - b.order)
 
     return {
       ...okrx_display,
@@ -123,9 +117,7 @@ const okrxDisplays = computed(() => {
 
 // methods
 function handleSorted(data: OkrxDisplay[]) {
-  okrxDisplayStore().sort({
-    sort_data: data.map((i, index: number) => ({ okrx_id: i.okrx_id, order: index + 1 }))
-  })
+  useOkrxDisplaySort().sort(data, props.okrxDisplayableId, props.okrxDisplayableType, props.okrxDisplayType, props.ownerId)
 }
 function fetch() {
   isLoading.value = true

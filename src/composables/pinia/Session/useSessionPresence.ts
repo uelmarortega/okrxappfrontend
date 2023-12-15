@@ -11,7 +11,7 @@ export default function useSessionPresence() {
   function join(
     session_id: number,
   ): Promise<{ private_channel: Channel; existing?: Boolean }> {
-    return new Promise((resolve, reject) => {
+    return new Promise((resolve) => {
       const channel_name = `organizations.${authStore().currentOrganization
         ?.organization_id}.presence-session.${session_id}`
 
@@ -55,13 +55,17 @@ export default function useSessionPresence() {
   }
 
   function removeUserPresence(channel_name: string, user_id: number) {
-    const index = presence_channels.value.findIndex(
-      (i) => i.channel_name == channel_name
-    )
-
-    if (index != -1) {
-      presence_channels.value.splice(index, 1)
+    const channel = presence_channels.value.find((channel) => channel.channel_name === channel_name)
+    if (channel) {
+      const index = channel.users.findIndex(
+        (i) => i.user_id == user_id
+      )
+  
+      if (index != -1) {
+        channel.users.splice(index, 1)
+      }
     }
+    
   }
 
   return {

@@ -44,9 +44,11 @@
 // enum
 import OkrxDisplayType from '@/enum/modules/okrx/OkrxDisplayType'
 
+// stores
+import { sessionStore } from '@/stores/session/session'
+
 // common components
 import OkrxDisplays from '@/components/atomic-design/molecules/Okrx/OkrxDisplays/index.vue'
-import { sessionStore } from '@/stores/session/session'
 
 defineProps({
   huddle: {

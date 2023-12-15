@@ -67,6 +67,7 @@ export const okrxStore = defineStore('okrx', () => {
 
   return {
     ...crud,
+    entries: crud.entries.value as Okrx[],
     listen
   }
 })
