@@ -4,7 +4,7 @@
       class="relative"
       :list="xFactors"
       @sorted="handleSorted"
-      :group="'xfactors'"
+      :group="sortGroup"
       handleButtonTop="5px"
       identifier-field="okrx_id"
     >
@@ -32,9 +32,9 @@ import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
 // relative components
 import Create from './components/Create.vue'
 import xFactorVue from './components/XFactor/index.vue'
-import { ref } from 'vue'
+import { ref, type PropType, computed } from 'vue'
 
-defineProps({
+const props = defineProps({
   parentId: {
     type: [String, Number],
     required: true
@@ -53,11 +53,29 @@ defineProps({
   },
   readOnly: {
     type: Boolean
-  }
+  },
+  mode: {
+    type: String as PropType<'okrx' | 'okrx-display-team' | 'okrx-display-user'>,
+    default: 'okrx'
+  },
 })
 
 // state
 const createVue: any = ref(null)
+
+// computed
+const sortGroup = computed(() => {
+  switch(props.mode) {
+    case 'okrx':
+      return 'xfactors'
+    case 'okrx-display-team':
+      return { name: 'okrx-display-team', pull: 'clone', put: false }
+    case 'okrx-display-user':
+      return { name: 'okrx-display-user', pull: 'clone', put: false }
+    default:
+      return
+  }
+})
 
 // function
 function handleSorted(data: Array<any>) {

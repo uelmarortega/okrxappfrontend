@@ -21,6 +21,7 @@
       :okrxableType="okrx.okrxable_type"
       :parentId="okrx.okrx_id"
       :readOnly="readOnly"
+      :mode="mode"
     />
   </div>
 </template>
@@ -59,7 +60,11 @@ const props = defineProps({
   },
   readOnly: {
     type: Boolean
-  }
+  },
+  mode: {
+    type: String as PropType<'okrx' | 'okrx-display-team' | 'okrx-display-user'>,
+    default: 'okrx'
+  },
 })
 
 // state

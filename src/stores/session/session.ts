@@ -12,6 +12,7 @@ import { oneOnOneStore } from '../one_on_one/one_on_one'
 import { winWinReportStore } from '../win_win/win_win_report'
 import { retrospectiveStore } from '../retrospective/retrospective'
 import { reportOutStore } from '../report_out/report_out'
+import useSessionPresence from '@/composables/pinia/Session/useSessionPresence'
 
 export const sessionStore = defineStore('session', () => {
   const crud = useCrud({
@@ -74,6 +75,7 @@ export const sessionStore = defineStore('session', () => {
     ...crud,
     entries: crud.entries.value as Session[],
     listen,
-    ...useSession(crud)
+    ...useSession(crud),
+    ...useSessionPresence(),
   }
 })
