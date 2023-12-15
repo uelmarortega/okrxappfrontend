@@ -63,8 +63,6 @@
 <script setup lang="ts">
 // common components
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
-import UserSearchSelect from '@/components/atomic-design/molecules/UserSearchSelect/index.vue'
-import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 import SearchSelect from '@/components/atomic-design/molecules/User/SearchSelect.vue'
 
 // relative components
@@ -102,10 +100,6 @@ function handleSelectedLeader(item: any) {
 
   //set facilitator_id
   props.form.facilitator_id = item.user_id
-}
-
-function clearItem() {
-  props.form.role = null
 }
 
 // onMounted(() => {
