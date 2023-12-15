@@ -102,6 +102,10 @@ function handleSelectedLeader(item: any) {
   props.form.facilitator_id = item.user_id
 }
 
+//function clearItem() {
+// props.form.role = null
+//}
+
 // onMounted(() => {
 //   props.participants.users = [
 //     {

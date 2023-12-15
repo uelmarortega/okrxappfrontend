@@ -9,13 +9,13 @@
         :sessionableType="sessionableType" />
     </div>
 
-    <SessionVue ref="videoRoom" v-if="currentSession" :key="currentSession.session_id" :role="role"
+    <SessionVue ref="videoRoom" v-if="status === SessionStatus.InProgress && currentSession" :key="currentSession.session_id" :role="role"
       :session="currentSession" :disableFloatingVideoFeedForUserIds="disableFloatingVideoFeedForUserIds" :isFloatingVideoFeedMinimizedIfNoVideo="isFloatingVideoFeedMinimizedIfNoVideo" />
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref, onMounted, type PropType, onUnmounted } from 'vue'
+import { computed, ref, onMounted, type PropType, onUnmounted, watch } from 'vue'
 
 // stores
 import { sessionStore } from '@/stores/session/session'

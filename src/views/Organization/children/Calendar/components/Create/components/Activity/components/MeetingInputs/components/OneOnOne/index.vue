@@ -65,6 +65,14 @@ function handleSelectedLeader(item: any) {
   props.form.leader_user_id = item.user_id
 }
 
+//function clearLeader() {
+/// props.form.leader_user_id = null
+//}
+
+//function clearMember() {
+// props.form.member_user_id = null
+//}
+
 // onMounted(() => {
 //   props.participants.users = [
 //     {
