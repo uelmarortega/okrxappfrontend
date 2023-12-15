@@ -66,10 +66,10 @@ const dateFilter = [
 const selectedDateFilter = ref('all-time')
 const currentOrganization = computed(() => authStore().currentOrganization)
 const getDateRange = (startFn: any, endFn: any) => ({
-  session_date_range: {
+  session_date_range: JSON.stringify({
     "from": format(startFn(new Date()), 'yyyy-MM-dd'),
     "to": format(endFn(new Date()), 'yyyy-MM-dd'),
-  },
+  }),
 });
 
 const query = computed(() => {
