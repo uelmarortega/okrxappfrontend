@@ -7,9 +7,10 @@
     <template #default>
       <div class="w-[150px] px-2 py-2 rounded">
         <div class="text-left">
+          <!-- @vue-ignore -->
           <UserAvatar class="inline-block mr-1 rounded-full hover:ring-2 hover:ring-green-300"
-            v-for="participant in participants" :key="participant.user_id" :user="participant" :size="32" v-tippy="{
-              content: `<span class='capitalize text-sm'>${participant.profile?.full_name} </br>(${participant.profile.role}) </span>`,
+            v-for="participant in participants" :key="participant.user_id" :user="participant.user" :size="32" v-tippy="{
+              content: `<span class='capitalize text-sm'>${participant.user.profile?.full_name} </br>(${participant.user.profile?.role}) </span>`,
               placement: 'top'
             }" />
         </div>
@@ -30,6 +31,9 @@
 // npm dependencies
 import { computed } from 'vue';
 
+// store
+import { sessionAttendanceStore } from '@/stores/session/session_attendance';
+
 // common components
 import Popper from '@/components/atomic-design/atoms/Popper.vue';
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
@@ -43,5 +47,5 @@ const props = defineProps({
 
 // state
 // @ts-ignore
-const participants = computed(() => props.day.one_on_one_session?.attendances.map((i => i.user)))
+const participants = computed(() => sessionAttendanceStore().entries.filter(i => i.session_id == props.day?.one_on_one_session?.session_id))
 </script>
