@@ -79,12 +79,14 @@ export default {
       if (this.validWaypoints.length > 0) {
         return this.validWaypoints[0].target_date
       }
+      return
     },
     // @vue-ignore
     waypointEndDate() {
       if (this.validWaypoints.length > 0) {
         return this.validWaypoints[this.validWaypoints.length - 1].target_date
       }
+      return
     },
     validWaypoints() {
       return this.sortedWaypoints.filter(i => i.target_date)

@@ -133,6 +133,7 @@ export default {
       if (this.validWaypoints.length > 0) {
         return this.validWaypoints[0]
       }
+      return
     },
 
     // @vue-ignore 
@@ -140,6 +141,7 @@ export default {
       if (this.validWaypoints.length > 0) {
         return this.validWaypoints[this.validWaypoints.length - 1]
       }
+      return
     }
   },
   data: () => ({

@@ -69,11 +69,13 @@ export default {
       if (this.validWaypoints.length > 0) {
         return this.validWaypoints[0].target_date
       }
+      return
     },
     waypointEndDate() {
       if (this.validWaypoints.length > 0) {
         return this.validWaypoints[this.validWaypoints.length - 1].target_date
       }
+      return
     },
     validWaypoints() {
       return this.sortedWaypoints.filter(i => i.target_date)
@@ -126,7 +128,7 @@ export default {
     this.waypoints = this.form.waypoints
     this.isAdding = this.waypoints.length == 0
   },
-  beforeDestroy() {
+  beforeUnmount() {
     window.removeEventListener('resize', this.tableResizeEventHandler)
   },
   watch: {

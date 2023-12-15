@@ -66,14 +66,14 @@ export default {
     }
   },
   computed: {
-    // @vue-ignore
-    minDate() {
-      return addDays(parseISO(this.startDate), 1)
-    },
-    // @vue-ignore
-    maxDate() {
-      return parseISO(this.endDate)
-    },
+    // // @vue-ignore
+    // minDate() {
+    //   return addDays(parseISO(this.startDate), 1)
+    // },
+    // // @vue-ignore
+    // maxDate() {
+    //   return parseISO(this.endDate)
+    // },
     canAddBelow() {
       var date_a, date_b
 
@@ -105,6 +105,7 @@ export default {
           }
         }
       }
+      return
     },
     // @vue-ignore
     nextWaypoint() {
@@ -115,6 +116,7 @@ export default {
           }
         }
       }
+      return
     },
     // @vue-ignore
     minDate() {
@@ -123,6 +125,7 @@ export default {
 
         return format(date, 'yyyy-MM-dd')
       }
+      return
     },
     // @vue-ignore
     maxDate() {
@@ -131,6 +134,7 @@ export default {
 
         return format(date, 'yyyy-MM-dd')
       }
+      return
     },
   },
   data: () => ({

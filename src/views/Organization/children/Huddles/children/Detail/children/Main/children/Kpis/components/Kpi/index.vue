@@ -71,7 +71,7 @@ const form: any = ref(
 const waypoints = computed(() => kpiWaypointStore().entries.sort((a, b) => parseISO(a.target_date).getTime() - parseISO(b.target_date).getTime()))
 // const waypoints = computed(() => kpiWaypointStore().entries.filter(i => i.kpi_id === props.kpi.kpi_id)).sort((a, b) => parseISO(a.target_date).getTime() - parseISO(b.target_date).getTime())
 
-function updateCurrentView(view) {
+function updateCurrentView(view: any) {
   form.value.current_view = view
 
   kpiStore().patch(props.kpi.kpi_id, form.value)

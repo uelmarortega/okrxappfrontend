@@ -66,12 +66,12 @@ export default {
     }
   },
   computed: {
-    minDate() {
-      return addDays(parseISO(this.startDate), 1)
-    },
-    maxDate() {
-      return parseISO(this.endDate)
-    },
+    // minDate() {
+    //   return addDays(parseISO(this.startDate), 1)
+    // },
+    // maxDate() {
+    //   return parseISO(this.endDate)
+    // },
     canAddBelow() {
       var date_a, date_b
 
@@ -102,6 +102,7 @@ export default {
           }
         }
       }
+      return
     },
     nextWaypoint() {
       if (this.index < this.waypoints.length - 1) {
@@ -111,6 +112,7 @@ export default {
           }
         }
       }
+      return
     },
     minDate() {
       if (this.previousWaypoint?.target_date) {
@@ -118,6 +120,7 @@ export default {
 
         return format(date, 'yyyy-MM-dd')
       }
+      return
     },
     maxDate() {
       if (this.nextWaypoint?.target_date) {
@@ -125,6 +128,7 @@ export default {
 
         return format(date, 'yyyy-MM-dd')
       }
+      return
     },
   },
   data: () => ({

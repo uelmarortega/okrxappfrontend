@@ -9,7 +9,7 @@
 <script>
 // npm dependencies
 import Chart from 'chart.js/auto'
-import { differenceInDays, isSameDay, format, parseISO } from 'date-fns'
+import { differenceInDays, parseISO } from 'date-fns'
 import 'chartjs-adapter-date-fns'
 
 // relative components
@@ -36,7 +36,6 @@ export default {
       return this.waypoints.filter(i => !isNaN(useFloat().customParseFloat(i.target_value)))
     },
     chartConfig() {
-      var vue = this
       var config = {
         type: 'line',
         data: {
@@ -136,11 +135,13 @@ export default {
       if (this.validWaypoints.length > 0) {
         return this.validWaypoints[0]
       }
+      return
     },
     lastWaypoint() {
       if (this.validWaypoints.length > 0) {
         return this.validWaypoints[this.validWaypoints.length - 1]
       }
+      return
     }
   },
   data: () => ({
@@ -207,15 +208,15 @@ export default {
           }
         }
 
-
+        let target_diff = 0
 
         if (current_target && current_target - data.value != 0) {
           if (this.firstWaypoint && this.lastWaypoint && parseFloat(this.firstWaypoint.target_value) > parseFloat(this.lastWaypoint.target_value)) {
-            var target_diff = data.value - current_target
+            target_diff = data.value - current_target
 
             tolerance = (target_diff / current_target) * 100
           } else {
-            var target_diff = current_target - data.value
+            target_diff = current_target - data.value
             tolerance = (target_diff / current_target) * 100
           }
         }
