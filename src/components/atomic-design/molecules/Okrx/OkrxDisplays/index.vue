@@ -12,7 +12,7 @@
         </div>
       </div>
     </div>
-    <div class="text-sm text-slate-400 absolute" v-if="okrxDisplays.length === 0">Nothing to display.</div>
+    <div class="text-sm text-slate-400 absolute" v-else-if="okrxDisplays.length === 0">Nothing to display.</div>
     <Draggable ref="draggable" class="relative grow" :list="okrxDisplays"
       @sorted="handleSorted" :group="`okrx-display-${okrxDisplayType}`" handleButtonTop="5px" identifier-field="okrx_id">
       <template v-slot:body="{ item }">
