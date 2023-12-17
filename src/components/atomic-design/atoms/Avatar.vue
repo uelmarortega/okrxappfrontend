@@ -24,13 +24,15 @@ const emits = defineEmits(['imageLoaded'])
 
 // methods
 function loadImage() {
-  var image = new Image
+  if (props.value) {
+    var image = new Image
 
-  image.onload = () => {
-    emits('imageLoaded')
+    image.onload = () => {
+      emits('imageLoaded')
+    }
+
+    image.src = props.value
   }
-
-  image.src = props.value
 }
 
 watch(() => props.value, () => {
