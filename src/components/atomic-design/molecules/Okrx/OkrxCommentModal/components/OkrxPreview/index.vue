@@ -16,7 +16,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, nextTick, ref, watch, type PropType } from 'vue'
+import { nextTick, ref, watch, type PropType } from 'vue'
 
 // types
 import type { Okrx } from '@/types/Okrx/Okrx'
@@ -57,9 +57,6 @@ const props = defineProps({
 const isKeyResultVisible = ref(false)
 const isXFactorsVisible = ref(false)
 const keyResult: any = ref(null)
-
-// computed
-const okrxId = computed(() => props.okrx.okrx_id)
 
 // methods
 function focusOnKeyResult() {
