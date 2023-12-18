@@ -57,7 +57,7 @@
     width="19.142"
     height="18.344"
     viewBox="0 0 19.142 18.344"
-    class="icon absolute-center"
+    class="icon"
   >
     <path
       id="Path_1542"

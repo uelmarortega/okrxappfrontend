@@ -98,9 +98,7 @@ const emits = defineEmits(['restored'])
 
 // computed
 const fullNamePreview = computed(() => useFullNamePreview().getFullNamePreview(props.okrx))
-const retiredXfactorsCount = computed(
-  () => okrxStore().entries.find((i) => i.okrx_id == props.okrx.okrx_id).retired_xfactors_count
-)
+const retiredXfactorsCount = computed(() => okrxStore().entries.find((i) => i.okrx_id == props.okrx.okrx_id)?.retired_xfactors_count || 0)
 
 // methods
 function restore() {

@@ -27,8 +27,7 @@
             <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
               Department
             </th>
-            <th
-              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base whitespace-nowrap">
+            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base whitespace-nowrap">
               Team
             </th>
             <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Client</th>

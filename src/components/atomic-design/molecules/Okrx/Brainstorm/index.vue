@@ -12,10 +12,10 @@
     </div>
   </div>
   <div v-else>
-    <Draggable class="relative min-h-[20px]" :list="okrxs" @sorted="handleSorted" :group="'okrx'" handleButtonTop="5px"
+    <Draggable class="relative min-h-[20px]" :list="okrxs" @sorted="handleSorted" :group="sortGroup" handleButtonTop="5px"
       identifier-field="okrx_id">
       <template v-slot:body="{ item }">
-        <Okrx :okrx="item" :stateFilter="stateFilter" :isIncludeRetired="isIncludeRetired" :readOnly="readOnly" />
+        <Okrx :okrx="item" :stateFilter="stateFilter" :isIncludeRetired="isIncludeRetired" :readOnly="readOnly" :mode="mode" />
       </template>
     </Draggable>
     <Create v-if="!readOnly" ref="create" :okrxableId="okrxableId" :okrxableType="okrxableType"
@@ -24,7 +24,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref, watch } from 'vue'
+import { computed, ref, watch, type PropType } from 'vue'
 
 // store
 import { okrxStore } from '@/stores/okrx/okrx'
@@ -60,6 +60,10 @@ const props = defineProps({
   readOnly: {
     type: Boolean
   },
+  mode: {
+    type: String as PropType<'okrx' | 'okrx-display-team' | 'okrx-display-user'>,
+    default: 'okrx'
+  },
 })
 
 // state
@@ -68,7 +72,19 @@ const isLoading = ref(false)
 const create = ref<typeof Create>()
 
 // computed
-const okrxs: any = computed(() =>
+const sortGroup = computed(() => {
+  switch(props.mode) {
+    case 'okrx':
+      return 'okrx'
+    case 'okrx-display-team':
+      return { name: 'okrx-display-team', pull: 'clone', put: false }
+    case 'okrx-display-user':
+      return { name: 'okrx-display-user', pull: 'clone', put: false }
+    default: 
+      return
+  }
+})
+const okrxs = computed(() =>
   okrxStore()
     .entries.filter((entry: any) => {
       let match = entry.okrxable_id === props.okrxableId &&

@@ -15,7 +15,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref, onMounted, type PropType, onUnmounted, watch } from 'vue'
+import { computed, ref, onMounted, type PropType, onUnmounted } from 'vue'
 
 // stores
 import { sessionStore } from '@/stores/session/session'

@@ -5,11 +5,13 @@ import { authStore } from '../auth'
 import { videoRoomStore } from '../video_room/video_room'
 import { sessionStore } from '../session/session'
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
+import { ref } from 'vue'
 
 // composables
 import useDateNavigation from '@/composables/utils/OneOnOne/useDateNavigation'
 
 export const oneOnOneStore = defineStore('one_on_one', () => {
+  const statisticNumbers = ref([])
   const crud = useCrud({
     resource: {
       identifier: 'one_on_one_id',
@@ -55,6 +57,7 @@ export const oneOnOneStore = defineStore('one_on_one', () => {
     ...crud,
     entries: crud.entries.value as OneOnOne[],
     listen,
-    ...useDateNavigation()
+    ...useDateNavigation(),
+    statisticNumbers
   }
 })

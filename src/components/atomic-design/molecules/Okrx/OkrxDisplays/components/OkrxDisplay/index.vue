@@ -38,13 +38,11 @@ import type { OkrxDisplay } from '@/types/Okrx/OkrxDisplay'
 // common components
 import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
 
-// store
-import { okrxDisplayStore } from '@/stores/okrx/okrx_display'
-
 // relative components
 import Okr from './components/Okr/index.vue'
 import XFactor from './components/XFactor/index.vue'
 import ExpandBtn from './components/ExpandBtn.vue'
+import useOkrxDisplaySort from '@/composables/utils/Okrx/OkrxDisplay/useOkrxDisplaySort'
 
 const props = defineProps({
   okrxDisplay: {
@@ -59,9 +57,7 @@ const children = computed(() => props.okrxDisplay.children || [])
 
 // methods
 function handleSorted(data: OkrxDisplay[]) {
-  okrxDisplayStore().sort({
-    sort_data: data.map((i, index: number) => ({ okrx_id: i.okrx_id, order: index + 1 }))
-  })
+  useOkrxDisplaySort().sort(data, props.okrxDisplay.okrx_displayable_id, props.okrxDisplay.okrx_displayable_type, props.okrxDisplay.type, props.okrxDisplay.owner_id)
 }
 </script>
 <style scoped lang="scss">
