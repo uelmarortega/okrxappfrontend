@@ -13,22 +13,16 @@
         </button>
       </div>
     </div>
-    <div class="grow relative">
-      <ChatFeed ref="chatFeed" :chatable-id="chatableId" :chatable-type="chatableType" />
+    <div class="grow">
+      <ChatWidget :chatable-id="chatableId" :chatable-type="chatableType" />
     </div>
-    <ChatBox @created="handleCreated" :chatable-id="chatableId" :chatable-type="chatableType" />
   </div>
 </template>
 <script setup lang="ts">
-// npm dependencies
-import { onMounted, ref } from 'vue'
+// common components
+import ChatWidget from '@/components/atomic-design/organisms/ChatWidget/index.vue'
 
-// relative components
-import ChatFeed from './components/ChatFeed/index.vue'
-import ChatBox from './components/ChatBox/index.vue'
-import { chatStore } from '@/stores/chat/chat'
-
-const props = defineProps({
+defineProps({
   chatableId: {
     type: Number,
     required: true
@@ -37,17 +31,5 @@ const props = defineProps({
     type: String,
     required: true
   }
-})
-
-// states
-const chatFeed = ref<InstanceType<typeof ChatFeed>>()
-
-// methods
-function handleCreated() {
-  chatFeed.value?.toBottomMost()
-}
-
-onMounted(() => {
-  chatStore().listen(props.chatableId, props.chatableType)
 })
 </script>
