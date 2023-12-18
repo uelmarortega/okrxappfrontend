@@ -63,13 +63,15 @@
 <script setup lang="ts">
 import { onBeforeUnmount, watch, onMounted, ref } from 'vue'
 import { BubbleMenu, Editor, EditorContent } from '@tiptap/vue-3'
+import Image from '@tiptap/extension-image';
 import { StarterKit } from '@tiptap/starter-kit'
 import { Underline } from '@tiptap/extension-underline'
 import { Placeholder } from '@tiptap/extension-placeholder'
 import { TextAlign } from '@tiptap/extension-text-align'
 import { Link } from '@tiptap/extension-link'
 import { initFlowbite } from 'flowbite'
-import CustomKeyDownHandler from '@/lib/Tiptap/CustomKeyDownHandler'
+import CustomKeyDownHandler from '@/lib/Tiptap/extensions/CustomKeyDownHandler'
+import handleDrop from '@/lib/Tiptap/HandleDrop';
 
 const emits = defineEmits(['update:modelValue', 'focus', 'blur'])
 const props = defineProps({
@@ -125,6 +127,7 @@ onMounted(() => {
       CustomKeyDownHandler,
       StarterKit,
       Underline,
+      Image,
       TextAlign.configure({
         types: ['heading', 'paragraph']
       }),
@@ -152,7 +155,10 @@ onMounted(() => {
     onBlur: () => {
       isFocused.value = false
       emits('blur')
-    }
+    },
+    editorProps: {
+      handleDrop: handleDrop
+    },
   })
 })
 
