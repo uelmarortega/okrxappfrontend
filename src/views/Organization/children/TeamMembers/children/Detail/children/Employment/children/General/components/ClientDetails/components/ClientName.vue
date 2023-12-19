@@ -21,6 +21,8 @@
 <script setup lang="ts">
 //npm
 import { computed, ref, type PropType, onMounted } from 'vue'
+import {useToast} from 'vue-toast-notification';
+import 'vue-toast-notification/dist/theme-sugar.css';
 
 import { organizationStore } from '@/stores/organization/organization'
 
@@ -62,14 +64,18 @@ function deleteClientName(value: any) {
   if (value.for === 'client_name') {
     selectSearch.value.removeSuccess()
     form.value.client_id = null
-    employmentProfileStore().patch(props.employmentProfile?.employment_profile_id, form.value)
+    employmentProfileStore().patch(props.employmentProfile?.employment_profile_id, form.value).then(() => {
+      useToast().success('Client name has been updated successfully.',{position: 'top-right'})
+    })
   }
 }
 
 function updateSelected(value: any) {
   if (value.for === 'client_name') {
     form.value.client_id = value.value
-    employmentProfileStore().patch(props.employmentProfile?.employment_profile_id, form.value)
+    employmentProfileStore().patch(props.employmentProfile?.employment_profile_id, form.value).then(() => {
+      useToast().success('Client name has been updated successfully.',{position: 'top-right'})
+    })
   }
 }
 

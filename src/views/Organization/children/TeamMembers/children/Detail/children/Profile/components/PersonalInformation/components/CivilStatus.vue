@@ -21,6 +21,8 @@
 //npm
 import { type PropType, ref, onMounted } from 'vue'
 import { Spinner } from 'flowbite-vue'
+import {useToast} from 'vue-toast-notification';
+import 'vue-toast-notification/dist/theme-sugar.css';
 
 //utility
 import useMemberUtility from '@/composables/utils/useMemberUtility'
@@ -56,7 +58,9 @@ const form = ref<Form>(
 function updateProfile(value: any) {
   if (value.for === 'civil_status') {
     ;(form.value.civil_status = value.value),
-      profileStore().patch(props.profile.profile_id, form.value)
+      profileStore().patch(props.profile.profile_id, form.value).then(() => {
+        useToast().success('Civil Status has been updated successfully.',{position: 'top-right'})
+      })
   }
 }
 onMounted(async () => {

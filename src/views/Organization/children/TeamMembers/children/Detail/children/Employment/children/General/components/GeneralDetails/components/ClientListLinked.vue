@@ -30,6 +30,8 @@
 //npm
 import { computed, ref, type PropType, onMounted } from 'vue'
 import Swal from 'sweetalert2'
+import {useToast} from 'vue-toast-notification';
+import 'vue-toast-notification/dist/theme-sugar.css';
 
 import { organizationStore } from '@/stores/organization/organization'
 
@@ -95,7 +97,7 @@ const form = ref<Form>(
 function deleteClient(value: any) {
   if (value.for === 'client_list') {
     Swal.fire({
-      title: `Unassign Results Coach`,
+      title: `Remove ${props.current_member.profile.full_name} account to the client.`,
       text: 'Are you sure?',
       icon: 'warning',
       showCancelButton: true,
@@ -117,9 +119,10 @@ function deleteClient(value: any) {
 }
 
 function updateSelected(value: any) {
+  let client_name = organizationStore().entries.find((i) => i.organization_id === value.value).name
   if (value.for === 'client_list') {
     Swal.fire({
-      title: `Add (Chim) Cherry's account to Active Foot Clinic client.`,
+      title: `Add ${props.current_member.profile.full_name} account to ${client_name} client.`,
       text: 'Are you sure about this?',
       icon: 'warning',
       showCancelButton: true,
@@ -137,7 +140,9 @@ function updateSelected(value: any) {
         selectSearch.value.removeSuccess()
         if (value.for === 'client_list') {
           form.value.organization_id = value.value
-          employmentProfileStore().addOrganizationToUser(props.current_member?.user_id, form.value)
+          employmentProfileStore().addOrganizationToUser(props.current_member?.user_id, form.value).then(() => {
+            useToast().success('Add to client successfully!',{position: 'top-right'})
+          })
         }
       }
     })
