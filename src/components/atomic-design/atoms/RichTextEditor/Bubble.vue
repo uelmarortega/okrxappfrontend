@@ -72,6 +72,7 @@ import { Link } from '@tiptap/extension-link'
 import { initFlowbite } from 'flowbite'
 import CustomKeyDownHandler from '@/lib/Tiptap/extensions/CustomKeyDownHandler'
 import handleDrop from '@/lib/Tiptap/HandleDrop';
+import handlePaste from '@/lib/Tiptap/HandlePaste';
 
 const emits = defineEmits(['update:modelValue', 'focus', 'blur'])
 const props = defineProps({
@@ -157,7 +158,8 @@ onMounted(() => {
       emits('blur')
     },
     editorProps: {
-      handleDrop: handleDrop
+      handleDrop: handleDrop,
+      handlePaste: handlePaste,
     },
   })
 })

@@ -12,7 +12,7 @@
         {{ timestamp }}
       </div>
     </div>
-    <Chat :chat="chat" v-for="chat in chats" :key="chat.chat_id" />
+    <Chat :chat="chat" v-for="chat in chats" :key="chat.chat_id" @imgLoaded="$evt => $emit('imgLoaded')" />
   </div>
 </template>
 <script setup lang="ts">

@@ -4,7 +4,7 @@
       <div class="p-3" v-if="isLoading">
         <LoaderPlaceholder />
       </div>
-      <DailyChat :group="group" v-for="group in dailyChatGroups" :key="group.date" />
+      <DailyChat :group="group" v-for="group in dailyChatGroups" :key="group.date" @imgLoaded="handleImageLoaded" />
     </div>
   </PerfectScrollbar>
 </template>
@@ -125,6 +125,13 @@ async function fetch() {
 function toBottomMost() {
   scrollableElement.value.scrollTop =
     scrollableElement.value.scrollHeight - scrollableElement.value.offsetHeight
+}
+function handleImageLoaded() {
+  if (isKeepBottom.value) {
+    nextTick(() => {
+      toBottomMost()
+    })
+  }
 }
 function handleScroll(evt: Event) {
   // detect if scroll is at bottom most

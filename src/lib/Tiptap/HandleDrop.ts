@@ -59,6 +59,7 @@ export default function handleDrop(view: any, event: any, slice: any, moved: any
                   })
                   const node = schema.nodes.image.create({ src: import.meta.env.VITE_BACKEND_URL+response.route }) // creates the image element
                   const transaction = view.state.tr.insert(coordinates.pos, node) // places it in the correct position
+                  console.log(view)
                   return view.dispatch(transaction)
                 })
             })
