@@ -1,0 +1,59 @@
+<template>
+  <div class="flex flex-col">
+    <div class="border-b px-3 py-2 font-semibold">
+      <ChatGptIcon class="success inline-block dark mr-2" isActive width="20" />
+      Chat GPT Suggestions
+    </div>
+    <div class="grow">
+      <ObjectiveKeyResultGenerator v-show="view == 'okr'" class="grow" :user="user"
+        :huddle="huddle" :okrxableType="okrxableType"
+        @generateXFactors="generateXFactors" />
+      <XFactorGenerator ref="xFactorGenerator" v-show="view == 'x-factor'" class="grow" :user="user"
+        :huddle="huddle" :okrxableType="okrxableType" />
+    </div>
+  </div>
+</template>
+<script setup lang="ts">
+// npm dependencies
+import { ref, type PropType, computed } from 'vue';
+
+// custom types
+import type { Huddle } from '@/types/Huddle/Huddle';
+
+// stores
+import { userStore } from '@/stores/user';
+import { sessionStore } from '@/stores/session/session';
+
+// common components
+import ChatGptIcon from '@/components/atomic-design/atoms/icons/macro/ChatGpt.vue'
+
+// relative components
+import ObjectiveKeyResultGenerator from './components/ObjectiveKeyResultGenerator/index.vue'
+import XFactorGenerator from './components/XFactorGenerator/index.vue'
+
+defineProps({
+  huddle: {
+    type: Object as PropType<Huddle>,
+    required: true
+  },
+  okrxableType: {
+    type: String as PropType<'huddle' | 'user'>,
+    required: true
+  },
+})
+
+// states
+const view = ref<'okr' | 'x-factor'>('okr')
+const xFactorGenerator = ref<InstanceType<typeof XFactorGenerator>>()
+
+// computed
+const user = computed(() => {
+  return userStore().entries.find(i => i.user_id === sessionStore().meta?.current_user_id)
+})
+
+// functions
+function generateXFactors(data: any) {
+  view.value = 'x-factor'
+  xFactorGenerator.value?.generateXFactors(data)
+}
+</script>

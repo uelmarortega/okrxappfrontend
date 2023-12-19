@@ -100,29 +100,7 @@
         </a>
       </router-link>
       <div class="border-t"></div>
-      <router-link
-        :to="{ name: 'huddle.main.okrxs' }"
-        custom
-        v-slot="{ isActive, href, navigate, route }"
-      >
-        <a
-          class="block relative w-full h-[40px] rounded mb-2 text-lg"
-          :href="href"
-          @click="
-            (evt) => {
-              navigate(evt)
-              macroControl.updateCurrentPage(route.name)
-            }
-          "
-          :class="macroControl.getClass(route.name)"
-        >
-          <OKRx
-            :is-active="isActive"
-            class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] dark"
-            width="20"
-          />
-        </a>
-      </router-link>
+      <Okrx :macroControl="macroControl"/>
     </PerfectScrollbar>
   </div>
 </template>
@@ -138,10 +116,10 @@ import useMacroControl from '@/composables/utils/Session/useMacroControl'
 import TaskPriority from '@/components/atomic-design/atoms/icons/huddle/TaskPriority.vue'
 import PowerMove from '@/components/atomic-design/atoms/icons/huddle/PowerMove.vue'
 import Kpi from '@/components/atomic-design/atoms/icons/huddle/Kpi.vue'
-import OKRx from '@/components/atomic-design/atoms/icons/huddle/OKRx.vue'
 
 // relative components
 import WidgetContainer from './components/WidgetContainer/index.vue'
+import Okrx from './components/Okrx.vue'
 
 defineProps({
   macroableId: {

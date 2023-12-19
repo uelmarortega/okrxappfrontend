@@ -49,6 +49,7 @@ const fetch = () => {
         'todaysSession.stopwatch',
         'latestSession.stopwatch',
         'schedule',
+        'department'
       ]
     })
     .then(() => {
