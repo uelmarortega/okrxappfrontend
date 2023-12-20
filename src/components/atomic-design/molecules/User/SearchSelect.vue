@@ -137,15 +137,21 @@ function select(item: any) {
   }
 }
 
+function defaultSelected(item: any) {
+  selected.value = item
+  searchInput.value = item.profile.full_name
+}
+
 function clear() {
-  emits('clearItem')
+  emits('clearItem', selected.value)
   selected.value = null
   searchInput.value = ''
 }
 
 defineExpose({
   clear,
-  select
+  select,
+  defaultSelected
 })
 </script>
 

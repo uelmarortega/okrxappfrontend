@@ -7,6 +7,7 @@
       :participants="members"
       @remove-participant="removeMember"
       @sorted="handleSort"
+      @update-report-minute="handleEditReportMinute"
     />
     <AddParticipant label="Add Member" :selectedUsers="selectedUsers" @user-select="addMember" />
 
@@ -120,6 +121,14 @@ function removeFormMember(member_id: number, role: string[] | string) {
       let role_match = Array.isArray(role) ? role.includes(member.role) : member.role === role
       return role_match ? { ...member, order: index + 1 } : { ...member }
     })
+}
+
+function handleEditReportMinute(details: {user_id: number, report_minutes: number}) {
+  const member = props.form.members.find((member: { user_id: number; }) => member.user_id === details.user_id)
+
+  if (member) {
+    member.report_minutes = details.report_minutes
+  }
 }
 
 function isAlreadyAdded(user_id: number) {

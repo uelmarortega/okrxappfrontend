@@ -1,23 +1,31 @@
 <template>
   <div v-permission="'WIN:WIN Reports.create'" possiblyRenderUnableToAccessPage>
     <Create :menus="menuItems" :module-name="moduleName" :module-list="moduleList" :form="form"
-      :store="winWinReportStore()" @successful="(data) =>
-        router.push({
-          name: 'win_win_report',
-          params: { win_win_report_id: data.win_win_report_id }
-        })
-        " />
+      :store="winWinReportStore()" @successful="redirectToWinWinEdit">
+      <template v-slot:action_button>
+        <div class="flex items-center justify-center">
+          <button type="button" @click="initiateWinWinReport" :disabled="form.busy" class="w-11/12 py-1.5 text-base text-center
+         bg-emerald-400 text-white rounded hover:bg-emerald-500 disabled:bg-green-300">
+            <spinner class="inline-block mr-2" v-if="form.busy" />
+            <Fa :icon="['fal', 'play']" v-else class="mr-1" />
+            Initiate WIN:WIN Agreement
+          </button>
+        </div>
+      </template>
+      </Create>
   </div>
 </template>
 
 <script setup lang="ts">
 // npm dependencies
 import { ref, onMounted } from 'vue'
-import Form from '@/lib/Form'
+import { useToast } from 'vue-toast-notification'
+import 'vue-toast-notification/dist/theme-bootstrap.css'
 
 // common components
 import Create from '@/components/atomic-design/molecules/Create/index.vue'
 import { start_time, end_time } from '@/composables/utils/useDefaultScheduleTime'
+import { Spinner } from 'flowbite-vue'
 
 //store
 import { winWinReportStore } from '@/stores/win_win/win_win_report'
@@ -45,12 +53,12 @@ menuItems.value = [
   {
     name: 'Schedule',
     link: 'win_win_reports.create.schedule',
-    fields: ['start_date', 'start_time', 'end_time']
+    fields: ['start_date', 'start_time', 'end_time', 'one_on_one_id']
   },
   {
     name: 'Feedback Forms',
     link: 'win_win_reports.create.feedback_forms',
-    fields: ['win_win_feedback_forms']
+    fields: []
   },
   {
     name: 'Components',
@@ -71,19 +79,27 @@ menuItems.value = [
   }
 ]
 
+const toast = useToast()
 const router = useRouter()
 const moduleName = ref('WIN:WIN Agreement')
 const moduleList = ref('win_win_reports.list')
 
 const form: any = ref(
   new Form({
-    status: 'on-schedule',
+    status: 'draft',
     name: null,
     role: '',
     review_type: null,
+
+    client: null,
     client_id: null,
+
+    user: null,
     user_id: null,
+
+    facilitator: null,
     facilitator_id: null,
+
     observers: [],
 
     templates: [],
@@ -146,10 +162,35 @@ function fetchTemplates() {
       })
 
       form.value.tsd_feedback_id = template.data[0]['tsd_feedback_id']
-      console.log(form.value.tsd_feedback_id)
     }).catch(error => {
       console.log('error fetching tsd templates', error)
     })
+}
+
+function initiateWinWinReport() {
+  form.value.status = 'on-schedule'
+
+  winWinReportStore()
+    .post(form.value)
+    .then((result: any) => {
+      router.push({
+        name: 'win_win_report',
+        params: { win_win_report_id: result.win_win_report_id }
+      })
+    })
+    .catch(() => {
+      toast.error('Failed to initiate Win:Win.', {
+        position: 'top-right',
+      })
+      form.value.status = 'draft'
+    })
+}
+
+function redirectToWinWinEdit(data: any) {
+  router.push({
+    name: 'win_win_reports.edit',
+    params: { win_win_report_id: data.win_win_report_id }
+  })
 }
 
 onMounted(() => {

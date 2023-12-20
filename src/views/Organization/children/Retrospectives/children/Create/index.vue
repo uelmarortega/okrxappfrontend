@@ -18,13 +18,14 @@
 </template>
 
 <script setup lang="ts">
-// npm dependencies
-import { ref } from 'vue'
-
 // common components
 import Create from '@/components/atomic-design/molecules/Create/index.vue'
 import Form from '@/lib/Form'
 import { start_time, end_time } from '@/composables/utils/useDefaultScheduleTime'
+
+//utils
+import axios from 'axios'
+import { onMounted, ref } from 'vue'
 
 //store
 import { retrospectiveStore } from '@/stores/retrospective/retrospective'
@@ -65,21 +66,41 @@ const form: any = ref(
     start_date: null,
     start_time: start_time,
     end_time: end_time,
+
+    huddles: [],
+    facilitators: [],
+    members: [],
+
     participants: [],
 
     huddle_ids: [],
 
     retrospective_format: 'GoTeam Retro',
     is_using_custom_format: false,
-    custom_retrospective_format: {
-      img: null,
-      name: null,
-      description: null,
-      retrospective_tabs: []
-    },
+    custom_retrospective_format_name: null,
+    custom_retrospective_format_description: null,
+    custom_retrospective_format_img: null,
+    custom_retrospective_format_retrospective_tabs: [],
+    
+    templates: [],
 
     is_anonymous_entries: false,
     is_with_random_question: true
   })
 )
+
+async function fetchRetroFormatTemplates() {
+  await axios
+    .get(`${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/retrospective_formats/templates`)
+    .then((templates) => {
+      form.value.templates = templates.data
+    })
+    .catch((error) => {
+      console.log('error fetching retro formats', error)
+    })
+}
+
+onMounted(() => {
+  fetchRetroFormatTemplates()
+})
 </script>

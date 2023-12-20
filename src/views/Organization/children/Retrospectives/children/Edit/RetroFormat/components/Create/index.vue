@@ -118,6 +118,8 @@ import Form from '@/lib/Form'
 import { ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { useDebounceFn } from '@vueuse/core'
+import { useToast } from 'vue-toast-notification'
+import 'vue-toast-notification/dist/theme-bootstrap.css'
 
 //store
 import { retrospectiveTabStore } from '@/stores/retrospective/retrospective_tab'
@@ -140,6 +142,7 @@ const props = defineProps({
   }
 })
 
+const toast = useToast()
 const route = useRoute()
 const chooseRetroFormatImage = ref<typeof ChooseImage | null>(null)
 const addColumnModal = ref<typeof ColumnModal | null>(null)
@@ -147,20 +150,20 @@ const newForm = ref(new Form({ image: null, name: null, description: null }))
 
 //functions
 const handleEditedName = useDebounceFn((name: string) => {
-  updateRetroFormatDetails({ name })
+  updateRetroFormatDetails({ name }, 'Custom retro format name updated')
 }, 700)
 
 const handleEditedDescription = useDebounceFn((description: string) => {
-  updateRetroFormatDetails({ description })
+  updateRetroFormatDetails({ description }, 'Custom retro format description updated')
 }, 700)
 
 function handleSelectedImage(img: string) {
-  updateRetroFormatDetails({ img })
+  updateRetroFormatDetails({ img }, 'Custom retro format image updated')
   props.form.retrospective_format.img = img
 }
 
 function handleRemoveImage() {
-  updateRetroFormatDetails({ img: null })
+  updateRetroFormatDetails({ img: null }, 'Custom retro format image removed')
   props.form.retrospective_format.img = null
 }
 
@@ -232,32 +235,46 @@ function handleSwitchFormat() {
     allowOutsideClick: () => !Swal.isLoading()
   }).then((action) => {
     if (action.isConfirmed) {
-      updateRetroDetails({ is_using_custom_format: false })
+      updateRetroDetails({ is_using_custom_format: false }, 'Switched to ready to use format')
       props.form.is_using_custom_format = false
       Swal.close()
     }
   })
 }
 
-function updateRetroDetails(details: {}) {
+function updateRetroDetails(details: {}, message: string) {
   retrospectiveStore()
     .patch(
       Number(route.params.retrospective_id),
       new Form({ ...details })
     )
     .then(() => {
+      toast.success(message, {
+        position: 'top-right',
+      })
     })
-    .catch(error => console.error(error))
+    .catch(() => {
+      toast.error('Something went wrong.', {
+        position: 'top-right',
+      })
+    })
 }
 
-function updateRetroFormatDetails(details: {}) {
+function updateRetroFormatDetails(details: {}, message: string) {
   retrospectiveFormatStore()
     .patch(
       Number(props.form.retrospective_format.retrospective_format_id),
       new Form({ ...details })
     )
     .then(() => {
+      toast.success(message, {
+        position: 'top-right',
+      })
     })
-    .catch(error => console.error(error))
+    .catch(() => {
+      toast.error('Something went wrong.', {
+        position: 'top-right',
+      })
+    })
 }
 </script>

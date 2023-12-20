@@ -18,6 +18,8 @@
           id="client"
           @selected-item="handleOneOneOneSelected"
           @clearItem="handleOneOneOneRemoved"
+          :form="form"
+          field="one_on_one_id"
           useSlot
         >
           <template v-slot:default="item">

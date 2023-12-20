@@ -8,9 +8,9 @@
       <div class="space-y-2">
         <label for="retro_name" class="text-[.875rem] leading-normal text-gray-600 font-normal">Select from Huddle Group
         </label>
-        <div class="grid grid-cols-2 items-center gap-1 border border-gray-300 rounded p-1" v-if="huddleSelected.length">
+        <div class="grid grid-cols-2 items-center gap-1 border border-gray-300 rounded p-1" v-if="form.huddles.length">
           <div class="flex items-center justify-between bg-gray-200 px-3 py-1.5 rounded cursor-auto"
-            v-for="huddle in huddleSelected" :key="huddle.id">
+            v-for="huddle in form.huddles" :key="huddle.id">
             <div>
               <p class="text-[.875rem] font-normal leading-relaxed text-gray-600">
                 {{ huddle.name }}
@@ -21,8 +21,8 @@
             </div>
           </div>
         </div>
-        <HuddleSearchSelect ref="huddleSelect" id="client" @selected-item="handleSelectHuddle"
-          :exclude-huddle-ids="huddleSelected.map((huddle) => huddle.id)" useSlot>
+        <HuddleSearchSelect ref="huddleSelect" id="huddle" @selected-item="handleSelectHuddle"
+          :exclude-huddle-ids="form.huddle_ids" useSlot>
           <template v-slot:default="item">
             <div class="block space-y-1">
               <p class="text-sm">{{ item.name }}</p>
@@ -31,12 +31,12 @@
           </template>
         </HuddleSearchSelect>
       </div>
-      <div class="space-y-2" v-if="members.length">
+      <div class="space-y-2" v-if="form.members.length">
         <label for="retro_name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
           Individuals
         </label>
         <div class="flex items-center justify-between border border-gray-300 px-4 py-3 rounded-md"
-          v-for="member in members" :key="member.user_id">
+          v-for="member in form.members" :key="member.user_id">
           <div class="flex items-center gap-x-2">
             <UserAvatar id="retro_user_participant" class="text-base font-semibold !text-gray-500" :size="35"
               :user="member" />
@@ -90,14 +90,12 @@ const props = defineProps({
 })
 
 const showAddMember = ref(false)
-const members = ref<User[]>([])
 const membersSelect = ref<typeof SearchSelect | null>(null)
 const huddleSelect = ref<typeof HuddleSearchSelect | null>(null)
-const huddleSelected = ref<selectedHuddle[]>([])
 
 async function handleSelectHuddle(huddle: Huddle) {
   props.form.huddle_ids.push(huddle.huddle_id)
-  huddleSelected.value.push({ id: huddle.huddle_id, name: huddle.name })
+  props.form.huddles.push({ id: huddle.huddle_id, name: huddle.name })
 
   await nextTick
   huddleSelect.value?.clear()
@@ -105,12 +103,12 @@ async function handleSelectHuddle(huddle: Huddle) {
 
 function removeHuddle(huddle: selectedHuddle) {
   props.form.huddle_ids = props.form.huddle_ids.filter((id: number) => id !== huddle.id)
-  huddleSelected.value = huddleSelected.value.filter((h) => h.id !== huddle.id)
+  props.form.huddles = props.form.huddles.filter((h: { id: number }) => h.id !== huddle.id)
 }
 
 function handleMemberSelected(user: User) {
   props.form.participants.push({ user_id: user.user_id, role: 'contributor' })
-  members.value.push(user)
+  props.form.members.push(user)
 
   membersSelect.value?.clear()
 }
@@ -120,6 +118,6 @@ function removeMember(member: User) {
     (participant: { user_id: number }) => participant.user_id !== member.user_id
   )
 
-  members.value = members.value.filter((f) => f.user_id !== member.user_id)
+  props.form.members = props.form.members.filter((f: { user_id: number }) => f.user_id !== member.user_id)
 }
 </script>

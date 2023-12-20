@@ -5,9 +5,10 @@
       @submit="handleSubmit" @delete="handleDelete">
       <template v-slot:action_button>
         <div class="flex items-center justify-center">
-          <button v-if="form.status === 'draft'" type="button" class="w-11/12 py-1.5 text-base text-center
-         bg-emerald-400 text-white rounded hover:bg-emerald-500">
-            <Fa :icon="['fal', 'play']" class="mr-1" />
+          <button type="button" v-if="status === 'draft'" @click="handleSubmit(true)" :disabled="form.busy" class="w-11/12 py-1.5 text-base text-center
+         bg-emerald-400 text-white rounded hover:bg-emerald-500 disabled:bg-green-300">
+            <spinner class="inline-block mr-2" v-if="form.busy" />
+            <Fa :icon="['fal', 'play']" v-else class="mr-1" />
             Initiate WIN:WIN Agreement
           </button>
           <RouterLink v-else
@@ -34,6 +35,7 @@ import Update from '@/components/atomic-design/molecules/Update/index.vue'
 import LoadingIndicator from '@/components/atomic-design/molecules/LoadingIndicator.vue'
 import useWinWinReport from '@/composables/utils/WinWinReport/useWinWinReport'
 import UnableToAccessPage from '@/components/atomic-design/atoms/UnableToAccessPage.vue'
+import { Spinner } from 'flowbite-vue'
 
 // npm dependencies
 import { computed, onMounted, ref } from 'vue'
@@ -68,7 +70,7 @@ menuItems.value = [
   {
     name: 'Schedule',
     link: 'win_win_reports.edit.schedule',
-    fields: ['start_date', 'start_time', 'end_time']
+    fields: ['start_date', 'start_time', 'end_time', 'one_on_one_id']
   },
   {
     name: 'Feedback Forms',
@@ -99,6 +101,7 @@ const route = useRoute()
 const moduleName = ref('WIN:WIN Agreement')
 const moduleList = ref('win_win_reports.list')
 const title = ref('Win:Win Report')
+const status = ref()
 
 // state
 const isLoaded = ref(false)
@@ -190,6 +193,7 @@ function fetchWinWin() {
     })
     .then((win_win_report: any) => {
       isLoaded.value = true
+      status.value = win_win_report.status
       form.value.update({
         status: win_win_report.status,
         name: win_win_report.name,
@@ -205,7 +209,7 @@ function fetchWinWin() {
         period_start_date: win_win_report.period_start_date,
         period_end_date: win_win_report.period_end_date,
         is_during_1on1: win_win_report.is_during_1on1,
-        days_reminder: win_win_report.days_reminder
+        days_reminder: win_win_report.days_reminder ?? 14
       })
 
       if (win_win_report.tsd_feedback) {
@@ -260,17 +264,30 @@ function fetchWinWin() {
     })
 }
 
-function handleSubmit() {
+function handleSubmit(initiate = false) {
+  if (initiate) {
+    form.value.status = 'on-schedule'
+  } else {
+    form.value.status = 'draft'
+  }
+
   winWinReportStore()
     .patch(
       Number(route.params.win_win_report_id),
       form.value
     )
-    .then(result => {
-      console.log(result)
-      //add toaster here
+    .then((result: any) => {
+      if (form.value.status === 'on-schedule') {
+        router.push({
+          name: 'win_win_report',
+          params: { win_win_report_id: result.win_win_report_id }
+        })
+      }
     })
-    .catch(error => console.error('error in updating win:win', error))//add toaster here
+    .catch(error => {
+      console.error('error in updating win:win', error)
+      form.value.status = 'draft'
+    })
 }
 
 function handleDelete() {

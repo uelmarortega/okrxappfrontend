@@ -6,7 +6,7 @@
       :module-list="moduleList"
       :form="form"
       :store="huddleStore()"
-      @successful="(data) => router.push({ name: 'huddle', params: { huddle_id: data.huddle_id } })"
+      @successful="handleSuccess"
     />
   </div>
 </template>
@@ -18,6 +18,8 @@ import Form from '@/lib/Form'
 import { authStore } from '@/stores/auth'
 import { start_time, end_time } from '@/composables/utils/useDefaultScheduleTime'
 import { format } from 'date-fns'
+import { useToast } from 'vue-toast-notification'
+import 'vue-toast-notification/dist/theme-bootstrap.css'
 
 //store
 import { huddleStore } from '@/stores/huddle/huddle'
@@ -25,6 +27,9 @@ import { useRouter } from 'vue-router'
 
 // common components
 import Create from '@/components/atomic-design/molecules/Create/index.vue'
+
+//types
+import type { Huddle } from '@/types/Huddle/Huddle'
 
 const menuItems = ref<{ name: String; link: String; fields: Array<string> }[]>([
   {
@@ -73,6 +78,7 @@ const menuItems = ref<{ name: String; link: String; fields: Array<string> }[]>([
   }
 ])
 
+const toast = useToast()
 const router = useRouter()
 const moduleName = ref('Huddle')
 const moduleList = ref('huddles.list')
@@ -133,4 +139,11 @@ const form: any = ref(
     ]
   })
 )
+
+function handleSuccess(huddle: Huddle) {
+  toast.success('Huddle Group successfully created.', {
+    position: 'top-right',
+  })
+  router.push({ name: 'huddle', params: { huddle_id: huddle.huddle_id } })
+}
 </script>
