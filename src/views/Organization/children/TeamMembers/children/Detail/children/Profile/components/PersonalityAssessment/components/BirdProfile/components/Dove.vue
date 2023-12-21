@@ -23,6 +23,8 @@
 </template>
 <script setup lang="ts">
 import { ref, type PropType, onMounted } from 'vue'
+import {useToast} from 'vue-toast-notification';
+import 'vue-toast-notification/dist/theme-sugar.css';
 //related component
 import FormInput from './../../../../../../../components/FormInput.vue'
 //type
@@ -52,10 +54,10 @@ function updateBirdProfile() {
   birdProfileStore()
     .patch(props.birdProfile?.bird_profile_id, form.value)
     .then(() => {
-      console.log('updated')
+      useToast().success('Bird profile has been updated successfully.',{position: 'top-right'})
     })
     .catch(() => {
-      console.log('error')
+      useToast().error('Error in updating the filed.',{position: 'top-right'})
     })
 }
 

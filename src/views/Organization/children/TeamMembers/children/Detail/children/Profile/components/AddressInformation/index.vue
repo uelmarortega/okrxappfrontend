@@ -11,9 +11,9 @@
       <div class="flex">
         <Checkbox
           class="mb-3"
-          :checked="form.use_both_address"
+          v-model="form.use_both_address"
           @click="updateProfile"
-          value="1"
+          value="true"
         ></Checkbox>
         <p class="text-gray-600">Also use as my permanent address</p>
       </div>
@@ -29,6 +29,8 @@
 <script setup lang="ts">
 //npm
 import { type PropType, ref, onMounted } from 'vue'
+import {useToast} from 'vue-toast-notification';
+import 'vue-toast-notification/dist/theme-sugar.css';
 
 //type
 import type { Profile } from '@/types/Profile/Profile'
@@ -63,7 +65,14 @@ function updateProfile() {
   if (form.value.use_both_address) {
     currentAddress.value.copyCurrentAddress()
   }
-  profileStore().patch(props.profile.profile_id, form.value)
+  profileStore().patch(props.profile.profile_id, form.value).then(() => {
+    if(form.value.use_both_address){
+      useToast().success('Copied present address sucessfully.',{position: 'top-right'})
+    }else{
+      useToast().success('Uncopied present address sucessfully.',{position: 'top-right'})
+    }
+    
+  })
 }
 
 onMounted(async () => {

@@ -34,34 +34,38 @@
           <label for="employee_name" class="text-[.875rem] text-gray-600 font-normal leading-normal">
             Employee Name
           </label>
-          <UserSearchSelect id="employee_name" ref="employeeSelect" @selected-item="handleSelectEmployee"
-            @clearItem="handleRemoveEmployee" :selected-user-ids="selectedUserIds" label="Team Member" useSlot>
-            <template v-slot:default="item">
-              <div class="mr-1">
-                <UserAvatar class="rounded-full" :size="32" :user="item" />
-              </div>
-              <div class="cursor-pointer pl-0">
-                {{ item.profile.full_name }}
-              </div>
-            </template>
-          </UserSearchSelect>
+          <SearchSelect ref="employeeSelect" id="employee_name" label="Team Member" @selectedItem="handleSelectEmployee"
+            @clearItem="handleRemoveEmployee" :excludeUserIds="[form.facilitator_id]"
+            :addition-query="filterMemberByClient" :form="form" field="user_id" />
         </div>
 
         <div class="space-y-1 w-full">
           <label for="reviewer" class="text-[.875rem] text-gray-600 font-normal leading-normal">
             Reviewer/Facilitator
           </label>
-          <UserSearchSelect id="reviewer" ref="facilitatorSelect" @selected-item="handleSelectReviewer"
-            @clearItem="handleRemoveReviewer" :selected-user-ids="selectedUserIds" label="Reviewer/Facilitator" useSlot>
-            <template v-slot:default="item">
-              <div class="mr-1">
-                <UserAvatar class="rounded-full" :size="32" :user="item" />
-              </div>
-              <div class="cursor-pointer pl-0">
-                {{ item.profile.full_name }}
-              </div>
-            </template>
-          </UserSearchSelect>
+          <SearchSelect ref="facilitatorSelect" id="reviewer" label="Reviewer/Facilitator"
+            @selectedItem="handleSelectFacilitator" @clearItem="handleRemoveFacilitator" :excludeUserIds="[form.user_id]"
+            :addition-query="filterLeaderByClient" :form="form" field="facilitator_id" />
+        </div>
+      </div>
+
+      <div v-if="canShareToGoTeam" class="w-1/2">
+        <div class="text-gray-300" v-if="form.organization_id === 1">
+          This is created from the <b class="text-gray-700">GoTeam</b> instance.
+        </div>
+        <div v-else class="space-y-1">
+          <p class="text-gray-900 font-semibold text-sm">
+            Shared to <span class="font-bold">Go.team</span>
+          </p>
+          <div class="text-gray-500 font-semibold text-base">
+            Since this WIN:WIN Agreement is for <span class="text-gray-700">Go.team</span> member. You can allow Go.team
+            to
+            access this.
+          </div>
+          <div class="flex items-center  gap-x-1">
+            <input type="checkbox" id="checkbox" class="rounded border border-gray-300 focus:ring-0 focus:ring-transparent" value="all-info" v-model="form.client_data_sharing" />
+            <label for="checkbox" class="text-base text-gray-900">Share data to Go.team</label>
+          </div>
         </div>
       </div>
 
@@ -116,7 +120,7 @@
 //components
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import UserSearchSelect from '@/components/atomic-design/molecules/UserSearchSelect/index.vue'
-import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
+import SearchSelect from '@/components/atomic-design/molecules/User/SearchSelect.vue'
 import ClientSearchSelect from '@/components/atomic-design/molecules/ClientSearchSelect.vue'
 import Select from '@/components/atomic-design/atoms/Select.vue'
 import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
@@ -124,10 +128,13 @@ import UserList from './components/UserList.vue'
 import MultipleSelectorModal from '@/components/atomic-design/molecules/User/MultipleSelectorModal/index.vue'
 
 //vue
-import { computed, nextTick, ref, watch, watchEffect } from 'vue'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 
 //types
 import type { User } from '@/types/User/User'
+
+//store
+import { authStore } from '@/stores/auth'
 
 const props = defineProps({
   form: {
@@ -140,8 +147,8 @@ const clientName = ref('')
 const employeeFullName = ref('')
 const selectedUserIds = ref<Array<Number>>([])
 const clientSearchSelect = ref<typeof ClientSearchSelect | null>(null)
-const facilitatorSelect = ref<typeof UserSearchSelect | null>(null)
-const employeeSelect = ref<typeof UserSearchSelect | null>(null)
+const facilitatorSelect = ref<typeof SearchSelect | null>(null)
+const employeeSelect = ref<typeof SearchSelect | null>(null)
 
 const selectObserver = ref<InstanceType<typeof UserSearchSelect> | null>(null)
 const multipleUserSelectorModal = ref<typeof MultipleSelectorModal | null>(null)
@@ -171,6 +178,24 @@ const customTitle = computed(() => {
   return ''
 })
 
+const filterLeaderByClient = computed(() => {
+  return {
+    include_with_client_id: props.form.client_id
+  }
+})
+
+const filterMemberByClient = computed(() => {
+  return {
+    client_id: props.form.client_id
+  }
+})
+
+const canShareToGoTeam = computed(() => {
+  let hasGoTeamMember = props.form.user.is_goteam_team_member
+
+  return hasGoTeamMember && !authStore().isCurrentOrganizationGoTeam
+})
+
 function handleSelectClient(client: any) {
   props.form.client_id = client.organization_id
   clientName.value = client.name
@@ -192,12 +217,12 @@ function handleRemoveEmployee() {
   employeeFullName.value = ''
 }
 
-function handleSelectReviewer(user: User) {
+function handleSelectFacilitator(user: User) {
   props.form.facilitator_id = user.user_id
   selectedUserIds.value.push(user.user_id)
 }
 
-function handleRemoveReviewer() {
+function handleRemoveFacilitator() {
   props.form.facilitator_id = null
 }
 
@@ -221,17 +246,17 @@ function handleRemoveObserver(observer: any) {
 
 watch(customTitle, () => (props.form.name = customTitle))
 
-watchEffect(() => {
+onMounted(() => {
   if (props.form.client) {
     clientSearchSelect.value?.select(props.form.client)
   }
 
   if (props.form.user) {
-    facilitatorSelect.value?.select(props.form.facilitator)
+    facilitatorSelect.value?.defaultSelected(props.form.facilitator)
   }
 
   if (props.form.facilitator) {
-    employeeSelect.value?.select(props.form.user)
+    employeeSelect.value?.defaultSelected(props.form.user)
   }
 
   if (props.form.observers) {
@@ -239,7 +264,7 @@ watchEffect(() => {
   }
 
   if (props.form.tsd_feedback) {
-    template_options.value = [{label: props.form.tsd_feedback.name, value: props.form.tsd_feedback.tsd_feedback_id}]
+    template_options.value = [{ label: props.form.tsd_feedback.name, value: props.form.tsd_feedback.tsd_feedback_id }]
   }
 })
 </script>

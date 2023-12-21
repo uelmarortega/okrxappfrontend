@@ -10,6 +10,9 @@
 <script setup lang="ts">
 //npm
 import Swal from 'sweetalert2'
+import {useToast} from 'vue-toast-notification';
+import 'vue-toast-notification/dist/theme-sugar.css';
+
 
 //store
 import { employmentDependentStore } from '@/stores/employment/employment_dependents'
@@ -42,7 +45,11 @@ function remove() {
     }
   }).then((result) => {
     if (result.isConfirmed) {
-      employmentDependentStore().delete(props.activeItem)
+      employmentDependentStore().delete(props.activeItem).then(() => {
+        useToast().success('Dependent has been deleted successfully.',{position: 'top-right'})
+      }).catch(() => {
+        useToast().error('Error deleting the field.',{position: 'top-right'})
+      })
     }
   })
 }

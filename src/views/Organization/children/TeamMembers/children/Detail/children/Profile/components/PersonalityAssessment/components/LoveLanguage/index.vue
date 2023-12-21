@@ -164,12 +164,6 @@ function updatePrimarySecondary(value: any) {
     form.value.secondary = sortedScores[1].name
     loveLanguageStore()
       .patch(props.loveLanguage?.language_id, form.value)
-      .then(() => {
-        console.log('success')
-      })
-      .catch(() => {
-        console.log('error')
-      })
   }
 }
 
