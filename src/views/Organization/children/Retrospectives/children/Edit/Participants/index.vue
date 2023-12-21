@@ -72,8 +72,10 @@ import HuddleSearchSelect from '@/components/atomic-design/molecules/HuddleSearc
 import SearchSelect from '@/components/atomic-design/molecules/User/SearchSelect.vue'
 
 //dependencies
-import { nextTick, ref, watchEffect } from 'vue'
+import { nextTick, ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
+import { useToast } from 'vue-toast-notification'
+import 'vue-toast-notification/dist/theme-bootstrap.css'
 
 //store
 import { retrospectiveUserStore } from '@/stores/retrospective/retrospective_user'
@@ -91,6 +93,7 @@ const props = defineProps({
   }
 })
 
+const toast = useToast()
 const route = useRoute()
 const showAddMember = ref(false)
 const members = ref<RetrospectiveUser[]>([])
@@ -108,8 +111,15 @@ async function handleSelectHuddle(huddle: Huddle) {
     .then((result: any) => {
       props.form.huddles.push({ ...result })
       huddle_ids.value.push(huddle.huddle_id)
+      toast.success('A huddle has been added', {
+        position: 'top-right',
+      })
     })
-    .catch((error: any) => console.error(error))
+    .catch(() => {
+      toast.error('Something went wrong.', {
+        position: 'top-right',
+      })
+    })
 
   await nextTick
   huddleSelect.value?.clear()
@@ -121,8 +131,15 @@ function removeHuddle(retro_huddle: RetrospectiveHuddle) {
     .then(() => {
       props.form.huddles = props.form.huddles.filter((h: { huddle_id: number }) => h.huddle_id !== retro_huddle.huddle_id)
       huddle_ids.value = huddle_ids.value.filter(id => id !== retro_huddle.huddle_id)
+      toast.success('A huddle has been removed', {
+        position: 'top-right',
+      })
     })
-    .catch(error => console.error(error))
+    .catch(() => {
+      toast.error('Something went wrong.', {
+        position: 'top-right',
+      })
+    })
 }
 
 function handleMemberSelected(user: RetrospectiveUser) {
@@ -136,8 +153,15 @@ function handleMemberSelected(user: RetrospectiveUser) {
     }))
     .then((result: any) => {
       members.value.push({ ...result })
+      toast.success('A participant has been added', {
+        position: 'top-right',
+      })
     })
-    .catch(error => console.error(error))
+    .catch(() => {
+      toast.error('Something went wrong.', {
+        position: 'top-right',
+      })
+    })
     .finally(() => membersSelect.value?.clear())
 }
 
@@ -146,11 +170,18 @@ function removeMember(member: RetrospectiveUser) {
     .delete(member.retrospective_user_id)
     .then(() => {
       members.value = members.value.filter((f) => f.user_id !== member.user_id)
+      toast.success('A participant has been removed', {
+        position: 'top-right',
+      })
     })
-    .catch(error => console.error(error))
+    .catch(() => {
+      toast.error('Something went wrong.', {
+        position: 'top-right',
+      })
+    })
 }
 
-watchEffect(() => {
+onMounted(() => {
   if (props.form.participants) {
     members.value = props.form.participants
       .filter((participant: { role: string }) => participant.role !== 'facilitator')

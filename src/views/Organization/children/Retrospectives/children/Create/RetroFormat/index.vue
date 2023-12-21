@@ -25,11 +25,11 @@
           </h6>
         </div>
       </div>
-      <div class="space-y-4" v-if="retroFormats.length">
+      <div class="space-y-4" v-if="form.templates.length">
         <div
           :class="[isRetroFormatSelected(retroFormat.name) ? 'border-primary shadow-md' : '']"
           class="flex rounded-md border border-gray-300 cursor-pointer transition duration-150"
-          v-for="(retroFormat, index) in retroFormats"
+          v-for="(retroFormat, index) in form.templates"
           :key="index"
           @click="selectRetroFormat(retroFormat.name)"
         >
@@ -74,10 +74,7 @@
 import Create from './components/Create/index.vue'
 
 //vue
-import { onMounted, provide, ref } from 'vue'
-
-//utils
-import axios from 'axios'
+import { provide, ref, onMounted } from 'vue'
 
 const props = defineProps({
   form: {
@@ -86,10 +83,10 @@ const props = defineProps({
   }
 })
 
-const retroFormats: any = ref([])
+const retroFormats: any = ref()
 
 onMounted(() => {
-  fetchRetroFormatTemplates()
+  retroFormats.value = props.form.templates
 })
 
 function selectRetroFormat(name: string) {
@@ -98,17 +95,6 @@ function selectRetroFormat(name: string) {
 
 function isRetroFormatSelected(name: string) {
   return props.form.retrospective_format == name
-}
-
-async function fetchRetroFormatTemplates() {
-  await axios
-    .get(`${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/retrospective_formats/templates`)
-    .then((templates) => {
-      retroFormats.value = templates.data
-    })
-    .catch((error) => {
-      console.log('error fetching retro formats', error)
-    })
 }
 
 provide('retroFormats', retroFormats)

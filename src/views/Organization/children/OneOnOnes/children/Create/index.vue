@@ -14,7 +14,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { ref } from 'vue'
-import Form from '@/lib/Form'
+import { useToast } from 'vue-toast-notification'
 
 // common components
 import Create from '@/components/atomic-design/molecules/Create/index.vue'
@@ -65,6 +65,7 @@ menuItems.value = [
   }
 ]
 
+const toast = useToast()
 const router = useRouter()
 const moduleName = ref('1:1 Meeting Room')
 const moduleList = ref('one_on_ones.list')
@@ -78,6 +79,7 @@ function dayInitial() {
 const form: any = ref(
   new Form({
     name: null,
+    enableAutogenerate: true,
     description: null,
     client: null,
     client_id: null,
@@ -122,6 +124,7 @@ const form: any = ref(
   })
 )
 function redirect(data: any) {
+  toast.success('1-on-1 Meeting Room Created')
   router.push({ name: 'one_on_one', params: { one_on_one_id: data.one_on_one_id } })
 }
 </script>

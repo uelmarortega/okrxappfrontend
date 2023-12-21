@@ -27,6 +27,10 @@ export const authStore = defineStore({
       // @ts-ignore
       return this.user?.organizations.find((i: any) => i.uuid == this.current_organization_uuid)
     },
+    isCurrentOrganizationGoTeam() {
+      // @ts-ignore
+      return this.currentOrganization.organization_id === 1
+    },
     authenticatedAccounts(): any[] {
       return userStore().entries.filter((i: { [x: string]: any }) =>
         this.authentications.find((account: { user_id: number }) => account.user_id == i.user_id)
