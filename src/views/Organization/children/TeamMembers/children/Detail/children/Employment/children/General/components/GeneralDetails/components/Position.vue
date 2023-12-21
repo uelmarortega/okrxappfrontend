@@ -22,6 +22,8 @@
 //npm
 import { type PropType, ref, onMounted } from 'vue'
 import { Spinner } from 'flowbite-vue'
+import {useToast} from 'vue-toast-notification';
+import 'vue-toast-notification/dist/theme-sugar.css';
 
 //related components
 import FormInput from '../../../../../../../components/FormInput.vue'
@@ -49,7 +51,11 @@ const form = ref<Form>(
 )
 
 function updateProfile() {
-  profileStore().patch(props.profile.profile_id, form.value)
+  profileStore().patch(props.profile.profile_id, form.value).then(() => {
+      useToast().success('Position has been updated successfully.',{position: 'top-right'})
+    }).catch(() => {
+      useToast().error('Error in updating the field.',{position: 'top-right'})
+    })
 }
 
 onMounted(async () => {

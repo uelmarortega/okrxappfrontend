@@ -73,6 +73,8 @@
 //npm
 import { onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
+import {useToast} from 'vue-toast-notification';
+import 'vue-toast-notification/dist/theme-sugar.css';
 
 //related components
 import FormInput from '../../../../../components/FormInput.vue'
@@ -111,7 +113,9 @@ function cancel() {
 
 function addDependent() {
   emits('showSpiner', true)
-  employmentDependentStore().post(form.value)
+  employmentDependentStore().post(form.value).then(() => {
+      useToast().success('Dependent has been added successfully.',{position: 'top-right'})
+    })
   emits('showSpiner', false)
   form.value.reset()
   emits('updateAdded')

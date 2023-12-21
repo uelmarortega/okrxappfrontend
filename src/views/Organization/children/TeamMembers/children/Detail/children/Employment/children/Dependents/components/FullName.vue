@@ -12,6 +12,8 @@
 <script setup lang="ts">
 //npm
 import { ref, type PropType, onMounted } from 'vue'
+import {useToast} from 'vue-toast-notification';
+import 'vue-toast-notification/dist/theme-sugar.css';
 
 //related component
 import FormInput from '../../../../../components/FormInput.vue'
@@ -43,6 +45,7 @@ function updateEmploymentDependent() {
     .patch(props.employmentDependent?.employment_dependent_id, form.value)
     .then(() => {
       emits('showSpiner', false)
+      useToast().success('Dependent been updated successfully.',{position: 'top-right'})
     })
 }
 

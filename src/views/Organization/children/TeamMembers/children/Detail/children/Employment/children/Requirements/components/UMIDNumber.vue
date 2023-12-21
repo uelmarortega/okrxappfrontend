@@ -21,6 +21,8 @@
 //npm
 import { ref, type PropType, onMounted } from 'vue'
 import { Spinner } from 'flowbite-vue'
+import {useToast} from 'vue-toast-notification';
+import 'vue-toast-notification/dist/theme-sugar.css';
 
 //related components
 import FormInput from '@/views/Organization/children/TeamMembers/children/Detail/components/FormInput.vue'
@@ -47,7 +49,11 @@ function updateRequirement() {
   employmentRequirementStore().patch(
     props.employment_requirement?.employment_requirement_id,
     form.value
-  )
+  ).then(() => {
+    useToast().success('UMID been updated successfully.',{position: 'top-right'})
+  }).catch(() => {
+      useToast().error('Error in updating the field.',{position: 'top-right'})
+    })
 }
 
 onMounted(async () => {

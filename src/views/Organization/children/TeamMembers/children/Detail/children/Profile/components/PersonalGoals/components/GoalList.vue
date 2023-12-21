@@ -31,6 +31,8 @@
 //npm
 import { ref} from 'vue'
 import Swal from 'sweetalert2'
+import {useToast} from 'vue-toast-notification';
+import 'vue-toast-notification/dist/theme-sugar.css';
 
 //common related
 import EditGoal from './EditGoal.vue'
@@ -71,7 +73,7 @@ function remove(id:number) {
   }).then((result) => {
     if (result.isConfirmed) {
       userPersonalGoal().delete(id).then(() => {
-        console.log('Goal has been deleted successfully.')
+        useToast().success('Goal has been deleted successfully.',{position: 'top-right'})
       })
     }
   })

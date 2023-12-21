@@ -18,6 +18,8 @@
 <script setup lang="ts">
 //npm
 import { onMounted, ref, type PropType} from 'vue'
+import {useToast} from 'vue-toast-notification';
+import 'vue-toast-notification/dist/theme-sugar.css';
 
 //atom component
 import Input from '@/components/atomic-design/atoms/Input.vue'
@@ -53,7 +55,7 @@ function submit() {
   emits('onLoadClick', true)
   userPersonalGoal().patch(props.goal.user_personal_goal_id, form.value).then(() =>  
    {emits('submittedGoal', false)
-   console.log('Personal goal has been updated successfully.')
+   useToast().success('Personal goal has been updated successfully.',{position: 'top-right'})
   })
 
 }

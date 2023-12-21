@@ -25,6 +25,8 @@
 //npm
 import { type PropType, ref, onMounted } from 'vue'
 import { Spinner } from 'flowbite-vue'
+import {useToast} from 'vue-toast-notification';
+import 'vue-toast-notification/dist/theme-sugar.css';
 // @ts-ignore
 import { VueTelInput } from 'vue-tel-input'
 import 'vue-tel-input/vue-tel-input.css'
@@ -56,7 +58,11 @@ const initialValue = () => {
 }
 
 function updateProfile() {
-  profileStore().patch(props.profile?.profile_id || 0, form.value)
+  profileStore().patch(props.profile?.profile_id || 0, form.value).then(() => {
+    useToast().success('Mobile has been updated successfully.',{position: 'top-right'})
+  }).catch(() => {
+    useToast().error('Phone number formatted incorrectly.',{position: 'top-right'})
+  })
 }
 
 onMounted(async () => {
