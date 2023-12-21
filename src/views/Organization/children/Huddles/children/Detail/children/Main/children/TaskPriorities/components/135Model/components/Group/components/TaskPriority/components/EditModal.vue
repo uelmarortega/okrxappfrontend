@@ -1,15 +1,27 @@
 <template>
   <Modal ref="modal">
-    <div class="w-[1100px] bg-white rounded">
+    <div class="w-[500px] bg-white rounded">
       <div class="flex items-center border-b px-4 py-4">
         <p class="font-bold">
           Edit Task Priority
         </p>
         <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
       </div>
-      <div class="min-h-[500px] relative">
+      <div class="relative p-4">
         <div>
+          <div class="text-[.875rem] leading-normal text-gray-600 font-normal mb-1">Task Tile</div>
           <FormInput inputClass="text-sm" :form="form" field="title" placeholder="Task Title" />
+        </div>
+      </div>
+      <div class="flex mt-5 p-3 border-t">
+        <div class="ml-auto">
+          <button class="mr-5" @click="hide">Cancel</button>
+          <Button :disabled="form.busy" @click="submit" variant="primary">
+            <div class="flex items-center">
+              <Spinner v-if="form.busy" class="mr-2" />
+              Submit
+            </div>
+          </Button>
         </div>
       </div>
     </div>
@@ -17,16 +29,21 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref, type PropType } from 'vue'
+import { ref, type PropType, computed } from 'vue'
+import { Spinner } from 'flowbite-vue'
 
 // types
 import type { TaskPriority } from '@/types/Task/TaskPriority';
 
+// stores
+import { taskStore } from '@/stores/task/task';
+
 // common components
 import Modal from '@/components/atomic-design/molecules/Modal.vue'
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
+import Button from '@/components/atomic-design/atoms/Button.vue'
 
-defineProps({
+const props = defineProps({
   taskPriority: {
     type: Object as PropType<TaskPriority>,
     required: true
@@ -39,10 +56,13 @@ const form = ref<Form>(new Form({
   title: null
 }))
 
+// computed
+const task = computed(() => taskStore().entries.find(i => i.task_id === props.taskPriority.task_id))
+
 // methods
 function show() {
   if (modal.value) {
-    form.value.title = 
+    form.value.title = task.value?.title
     modal.value.show()
   }
 }
@@ -50,6 +70,12 @@ function hide() {
   if (modal.value) {
     modal.value.hide()
   }
+}
+function submit() {
+  if (task.value)
+    taskStore().patch(task.value?.task_id, form.value, null, true)
+
+  hide()
 }
 
 defineExpose({
