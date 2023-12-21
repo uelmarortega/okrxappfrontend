@@ -36,9 +36,9 @@
       </div>
       <div class="space-y-2">
         <label for="facilitator" class="text-[.875rem] leading-normal text-gray-600 font-normal">Facilitator</label>
-        <div class="grid grid-cols-3 items-center gap-1 border border-gray-300 rounded p-1" v-if="facilitators.length">
+        <div class="grid grid-cols-3 items-center gap-1 border border-gray-300 rounded p-1" v-if="form.facilitators.length">
           <div class="flex items-center justify-between gap-x-2 bg-gray-200 px-2 py-1.5 rounded cursor-auto"
-            v-for="facilitator in facilitators" :key="facilitator.user_id">
+            v-for="facilitator in form.facilitators" :key="facilitator.user_id">
             <div class="flex items-center gap-x-1">
               <UserAvatar class="rounded-full" :size="40" :user="facilitator" />
               <div>
@@ -87,7 +87,6 @@ const props = defineProps({
 })
 
 const facilitatorSelect = ref<typeof SearchSelect | null>(null)
-const facilitators = ref<User[]>([])
 
 function handleFacilitatorSelected(user: User) {
   if (props.form.errors.has('participants')) {
@@ -95,7 +94,7 @@ function handleFacilitatorSelected(user: User) {
   }
   
   props.form.participants.push({ user_id: user.user_id, role: 'facilitator' })
-  facilitators.value.push(user)
+  props.form.facilitators.push(user)
   facilitatorSelect.value?.clear()
 }
 
@@ -104,6 +103,6 @@ function removeFacilitator(facilitator: User) {
     (participant: { user_id: number }) => participant.user_id !== facilitator.user_id
   )
 
-  facilitators.value = facilitators.value.filter((f) => f.user_id !== facilitator.user_id)
+  props.form.facilitators = props.form.facilitators.filter((f: { user_id: number }) => f.user_id !== facilitator.user_id)
 }
 </script>

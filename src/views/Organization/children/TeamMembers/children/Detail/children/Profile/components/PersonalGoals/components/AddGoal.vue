@@ -21,6 +21,8 @@
 <script setup lang="ts">
 //npm
 import { ref, watch } from 'vue'
+import {useToast} from 'vue-toast-notification';
+import 'vue-toast-notification/dist/theme-sugar.css';
 //atom component
 import Input from '@/components/atomic-design/atoms/Input.vue'
 //store
@@ -58,7 +60,7 @@ function addGoal() {
     userPersonalGoal().post(form.value).then(() => {
      emits('submitAddGoal', false)
       goal.value = ''
-      console.log('Goal has been added')
+      useToast().success('Goal has been added successfully.',{position: 'top-right'})
    })
   }
 }

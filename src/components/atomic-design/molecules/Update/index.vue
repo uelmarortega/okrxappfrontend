@@ -39,7 +39,7 @@
                         <Tooltip ref="tooltip" placement="top" :triggerElId="`form_errors_${menu.name.toLowerCase()}`"
                           size="xl" class="">
                           <span class="text-white">Invalid Fields</span>
-                          <ul class="text-red-500 mt-3">
+                          <ul class="text-red-500 mt-3 list-disc px-2">
                             <li v-for="(error, index) in form.errors.only(...menu.fields)" :key="index">
                               <p>{{ error }}</p>
                             </li>
@@ -124,7 +124,7 @@ const emit = defineEmits(['submit', 'failed', 'delete'])
 
 function discard() {
   Swal.fire({
-    title: `Discard Create ${props.moduleName}`,
+    title: `Discard Edit ${props.moduleName}`,
     text: 'Are you sure?',
     icon: 'warning',
     showCancelButton: true,

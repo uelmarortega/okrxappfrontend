@@ -7,7 +7,8 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, onBeforeMount } from 'vue'
+import { ref, onMounted } from 'vue'
+import axios from 'axios'
 
 // common components
 import Update from '@/components/atomic-design/molecules/Update/index.vue'
@@ -59,6 +60,8 @@ const form: any = ref(
     participants: [],
 
     huddles: [],
+
+    templates: [],
 
     retrospective_format: null,
     retrospective_format_name: '',
@@ -140,5 +143,19 @@ function handleDelete() {
   })
 }
 
-onBeforeMount(() => fetchRetrospective())
+async function fetchRetroFormatTemplates() {
+  await axios
+    .get(`${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/retrospective_formats/templates`)
+    .then((templates) => {
+      form.value.templates = templates.data
+    })
+    .catch((error) => {
+      console.log('error fetching retro formats', error)
+    })
+}
+
+onMounted(() => {
+  fetchRetrospective()
+  fetchRetroFormatTemplates()
+})
 </script>

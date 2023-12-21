@@ -27,17 +27,21 @@
             </div>
             <div class="flex items-center gap-x-2" v-if="participant.report_minutes">
               <Fa :icon="['fal', 'clock']" class="text-gray-500" />
-              <p class="text-gray-500 text-sm">{{ participant.report_minutes }} mins</p>
+              <button type="button" @click="openEditReportMinuteModal(participant)">
+                <p class="text-gray-500 text-sm">{{ participant.report_minutes }} mins</p>
+              </button>
             </div>
           </div>
         </div>
       </transition-group>
     </VueDraggableNext>
+    <EditReportMinuteModal ref="reportMinuteModal" @update-report-minute="handleUpdateReportMinute" />
   </div>
 </template>
 
 <script setup lang="ts">
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
+import EditReportMinuteModal from './EditReportMinuteModal.vue'
 import { VueDraggableNext } from 'vue-draggable-next'
 import { authStore } from '@/stores/auth'
 import { computed, ref } from 'vue'
@@ -56,6 +60,10 @@ defineProps({
   }
 })
 
+const emit = defineEmits(['updateReportMinute', 'removeParticipant', 'sorted'])
+
+const reportMinuteModal = ref<typeof EditReportMinuteModal | null>(null)
+const editedParticipant = ref()
 const isDragging = ref(false)
 const hoveredDiv = ref(0)
 const dragOptions = computed(() => {
@@ -66,6 +74,23 @@ const dragOptions = computed(() => {
     ghostClass: 'ghost'
   }
 })
+
+function openEditReportMinuteModal(participant: Participant) {
+  if (reportMinuteModal.value) {
+    reportMinuteModal.value.selectParticipant(participant)
+    editedParticipant.value = participant.user_id
+    reportMinuteModal.value.show()
+  }
+}
+
+function handleUpdateReportMinute(report_minutes: number) {
+  emit('updateReportMinute', {
+    user_id: editedParticipant.value,
+    report_minutes: report_minutes
+  })
+
+  editedParticipant.value = null
+}
 </script>
 
 <style scoped>

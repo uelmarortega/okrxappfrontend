@@ -29,7 +29,7 @@
           </div>
 
           <div class="flex min-h-[600px]">
-            <div class="border-r p-4 relative w-[260px]">
+            <div class="border-r flex flex-col justify-between p-4 relative w-[260px]">
               <div class="listed-links">
                 <RouterLink
                   v-for="(menu, index) in menus"
@@ -78,6 +78,7 @@
                   </a>
                 </RouterLink>
               </div>
+              <slot name="action_button"></slot>
             </div>
             <router-view class="p-6 grow" :form="form" />
           </div>

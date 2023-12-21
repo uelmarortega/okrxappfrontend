@@ -19,7 +19,8 @@
       </div>
       <div class="pl-4 relative top-2 right-3">
         <label class="relative inline-flex items-center mb-5 cursor-pointer">
-          <input type="checkbox" class="sr-only peer" v-model="macro.checked" :disabled="macro.disabled" />
+          <input type="checkbox" class="sr-only peer" :value="macro.checked" v-model="macro.checked"
+            @change="handleChange($event, macro.alias)" :disabled="macro.disabled" />
           <div
             class="w-7 h-4 bg-gray-300 after:translate-x-[2px] peer-focus:outline-none peer-disabled:bg-blue-200 peer-disabled:border-blue-500 peer-focus:ring-3 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[1px] after:-left-[1px] peer-checked:after:bg-white after:bg-white after:border after:rounded-full after:h-[14px] after:w-[14px] after:transition-all peer-checked:bg-blue-600">
           </div>
@@ -41,8 +42,14 @@ import CoachingHistoryIcon from '@/components/atomic-design/atoms/icons/macro/Co
 import RoomHistoryIcon from '@/components/atomic-design/atoms/icons/macro/RoomHistory.vue'
 import KeepNotesIcon from '@/components/atomic-design/atoms/icons/macro/KeepNotes.vue'
 
-//vue
-import { markRaw, watchEffect, ref, toRefs } from 'vue'
+//utils
+import { markRaw, onBeforeMount, ref } from 'vue'
+import { useRoute } from 'vue-router'
+import { useToast } from 'vue-toast-notification'
+import 'vue-toast-notification/dist/theme-bootstrap.css'
+
+//type
+import { macrosStore } from '@/stores/macro/macros'
 
 const props = defineProps({
   form: {
@@ -51,18 +58,18 @@ const props = defineProps({
   }
 })
 
+const toast = useToast()
+const route = useRoute()
 const macros = ref()
 
-watchEffect(() => {
-  const macroRefs = toRefs(props.form.macros)
-
+onBeforeMount(() => {
   macros.value = [
     {
       icon: markRaw(TeamMemberCheckInIcon),
       title: 'Team Member Check-in',
       alias: 'checkin',
       description: "Get to know your team member's mood for the day",
-      checked: macroRefs.checkin,
+      checked: props.form.macros.checkin,
       disabled: false
     },
     {
@@ -70,7 +77,7 @@ watchEffect(() => {
       title: 'Agenda',
       alias: 'agenda',
       description: 'List of important matters you need to discuss',
-      checked: macroRefs.agenda,
+      checked: props.form.macros.agenda,
       disabled: false
     },
     {
@@ -78,7 +85,7 @@ watchEffect(() => {
       title: 'Scoreboards',
       alias: 'scoreboards',
       description: 'Goals and scoreboards to measure team members progress',
-      checked: macroRefs.scoreboards,
+      checked: props.form.macros.scoreboards,
       disabled: false
     },
     {
@@ -86,7 +93,7 @@ watchEffect(() => {
       title: 'Clear-a-Path',
       alias: 'clear_a_path',
       description: 'Tasks that needs to be performed to solve someone else roadblock',
-      checked: macroRefs.clear_a_path,
+      checked: props.form.macros.clear_a_path,
       disabled: false
     },
     {
@@ -94,7 +101,7 @@ watchEffect(() => {
       title: 'Frameworks',
       alias: 'frameworks',
       description: 'Available helpful frameworks visible during your session as training guide',
-      checked: macroRefs.frameworks,
+      checked: props.form.macros.frameworks,
       disabled: false
     },
     {
@@ -102,7 +109,7 @@ watchEffect(() => {
       title: 'Top Priority',
       alias: 'top_priorities',
       description: 'Big, medium and small things that team members must perform for the day',
-      checked: macroRefs.top_priorities,
+      checked: props.form.macros.top_priorities,
       disabled: false
     },
     {
@@ -110,7 +117,7 @@ watchEffect(() => {
       title: 'Coaching History',
       alias: 'coaching',
       description: 'Helping your team member to unlock their personal potential',
-      checked: macroRefs.coaching,
+      checked: props.form.macros.coaching,
       disabled: false
     },
     {
@@ -118,7 +125,7 @@ watchEffect(() => {
       title: 'Room History',
       alias: 'room_history',
       description: 'Review and refer to your previous sessions',
-      checked: macroRefs.room_history,
+      checked: props.form.macros.room_history,
       disabled: true
     },
     {
@@ -126,9 +133,31 @@ watchEffect(() => {
       title: 'Keep Notes',
       alias: 'notes',
       description: 'Allow participants to take down notes during the meeting',
-      checked: macroRefs.notes,
+      checked: props.form.macros.notes,
       disabled: true
     }
   ]
 })
+
+function handleChange(event: Event, alias: string) {
+  const is_enabled = ((event.target as HTMLInputElement).value === "true")
+
+  macrosStore().post(
+    new Form({
+      macroable_id: Number(route.params.one_on_one_id),
+      macroable_type: 'one_on_one',
+      name: alias,
+      is_enabled: is_enabled
+    })
+  ).then(() => {
+    props.form.macros[alias] = is_enabled
+    toast.success('Macro Updated', {
+      position: 'top-right',
+    })
+  }).catch(() => {
+    toast.error('Something went wrong.', {
+      position: 'top-right',
+    })
+  })
+}
 </script>

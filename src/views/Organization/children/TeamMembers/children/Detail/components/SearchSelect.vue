@@ -33,7 +33,7 @@
       v-if="specialShowOptions"
       :query="query"
       :store="store"
-      identifier-field="organization_id"
+      :identifier-field="expectedValue"
       class="!absolute w-full max-h-[350px] top-full translate-y-[1px] z-50 bg-white border drop-shadow-md"
     >
       <template v-slot:body="item">
@@ -170,7 +170,8 @@ function showOptionsClick() {
 }
 
 function showQuery() {
-  inputField.value.focusVisible()
+  // inputField.value.focusVisible()
+  
 }
 
 function selectItem(value: any) {
