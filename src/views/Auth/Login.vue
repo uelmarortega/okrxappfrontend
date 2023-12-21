@@ -15,16 +15,16 @@ export default {
 
 <script setup lang="ts">
 // npm dependencies
-import Cookies from 'js-cookie'
 import { onMounted } from 'vue'
-//
+import { useRoute } from 'vue-router';
+
 // store
 import { authStore } from '@/stores/auth'
 
-onMounted(async () => {
-  const url = await authStore().getRedirectUrl()
+const route = useRoute()
 
-  Cookies.set('code_verifier', url.data.code_verifier)
-  window.location.href = url.data.url
+onMounted(async () => {
+  const url = await authStore().getRedirectUrl(route.query?.internal === 'fallback')
+  window.location.href = url
 })
 </script>
