@@ -111,9 +111,11 @@ const form: any = ref(
     name: null,
     role: 'Unassigned',
     review_type: null,
+    organization_id: null,
 
     tsd_feedback: null,
     tsd_feedback_id: null,
+    client_data_sharing: '',
 
     user: null,
     user_id: null,
@@ -197,6 +199,7 @@ function fetchWinWin() {
       form.value.update({
         status: win_win_report.status,
         name: win_win_report.name,
+        organization_id: win_win_report.organization_id,
         role: win_win_report.role,
         review_type: win_win_report.review_type,
         user: win_win_report.user,

@@ -35,7 +35,8 @@
             Employee Name
           </label>
           <SearchSelect ref="employeeSelect" id="employee_name" label="Team Member" @selectedItem="handleSelectEmployee"
-            @clearItem="handleRemoveEmployee" :excludeUserIds="[form.facilitator_id]" :form="form" field="user_id" />
+            @clearItem="handleRemoveEmployee" :excludeUserIds="[form.facilitator_id]"
+            :addition-query="filterMemberByClient" :form="form" field="user_id" />
         </div>
 
         <div class="space-y-1 w-full">
@@ -44,7 +45,7 @@
           </label>
           <SearchSelect ref="facilitatorSelect" id="reviewer" label="Reviewer/Facilitator"
             @selectedItem="handleSelectFacilitator" @clearItem="handleRemoveFacilitator" :excludeUserIds="[form.user_id]"
-            :form="form" field="facilitator_id" />
+            :addition-query="filterLeaderByClient" :form="form" field="facilitator_id" />
         </div>
       </div>
 
@@ -151,6 +152,18 @@ const customTitle = computed(() => {
   }
 
   return ''
+})
+
+const filterLeaderByClient = computed(() => {
+  return {
+    include_with_client_id: props.form.client_id
+  }
+})
+
+const filterMemberByClient = computed(() => {
+  return {
+    client_id: props.form.client_id
+  }
 })
 
 function handleSelectClient(client: any) {

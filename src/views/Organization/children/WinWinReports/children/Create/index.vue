@@ -93,6 +93,7 @@ const form: any = ref(
 
     client: null,
     client_id: null,
+    client_data_sharing: 'all-info',
 
     user: null,
     user_id: null,

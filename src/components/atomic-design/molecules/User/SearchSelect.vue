@@ -98,6 +98,7 @@ const props = defineProps({
     type: String,
     default: 'md'
   },
+  additionQuery: Object,
   useSlot: Boolean,
   hasAppended: Boolean,
   form: Object,
@@ -109,7 +110,8 @@ const query = computed(() => {
     search: searchInput.value,
     eager_loads: ['profile'],
     //make sure there's exception in the backend
-    exceptions: props.excludeUserIds
+    exceptions: props.excludeUserIds,
+    ...props.additionQuery
   }
 })
 
