@@ -7,7 +7,8 @@
         <ActionItemAddedAsNewOKR  :notification="notification" :current-date="currentDate" v-if="notification.type == 'App\\Notifications\\Retrospective\\RetrospectiveUser\\RetrospectiveNotificationToNewOKrx'"/>
         <ActionItemAddedAsNewOKR  :notification="notification" :current-date="currentDate" v-if="notification.type == 'App\\Notifications\\Retrospective\\RetrospectiveUser\\RetrospectiveNotificationToNewOKrxUser'"/>
         <ReportIsReady  :notification="notification" :current-date="currentDate" v-if="notification.type == 'App\\Notifications\\Retrospective\\RetrospectiveUser\\RetrospectiveFacilitatorNotification'"/>
-   </div>
+        <RetrospectiveReminder :notification="notification" :current-date="currentDate" v-if="notification.type == 'App\\Notifications\\Retrospective\\RetrospectiveReminder'"/>
+ </div>
 </template>
 <script setup lang="ts">
 //npm
@@ -20,6 +21,7 @@ import RetrospectiveUserInviteWithoutNotification from './components/Retrospecti
 import ConvertTotTask from './components/ConvertToTask.vue'
 import ActionItemAddedAsNewOKR from './components/ActionItemAddedAsNewOKR.vue';
 import ReportIsReady from './components/ReportIsReady.vue';
+import RetrospectiveReminder from './components/RetrospectiveReminder.vue';
 
 //type
 import type { Notification } from '@/types/Notification/Notification'

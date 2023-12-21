@@ -1,16 +1,18 @@
 <template>
-    <Teleport to="body" v-if="onClick">
-        <div  class="absolute z-50 top-0 right-0 h-full w-full bg-neutral-500/50 shadow-xl transition-all duration-300 ease-in-out ">
-            <div class="absolute z-50 top-0 right-0 h-full w-[400px] bg-white transition-all" ref="notificationPanel" >
+    <Teleport to="body" >
+        <div :class="{'absolute z-50 top-0 right-0 h-full w-full bg-neutral-500/50 shadow-xl ': onClick}">
+            <div class="absolute z-50 top-0 right-0 h-full w-[400px] bg-white " ref="notificationPanel"
+            :class="[{'dismiss' : !onClick}, {'selected': onClick}]" >
                 <div class="p-4 border-b-2">
                     <span class="font-bold">Notifications</span>
                     <Fa :icon="['fal', 'times']" class="text-gray-600 cursor-pointer float-right hover:text-gray-800 " @click="onClick = false"/> 
                 </div>
-                <LoaderPlaceholder class="p-5" v-if="!isLoaded"/>
+
                 <div
                     ref="scrollbar"
-                    class=" overflow-y-auto max-h-full"
-                    v-else-if="hasNotification"
+                    class=" overflow-y-auto max-h-[94.5%]"
+                    v-if="hasNotification"
+                    @click="onClick=false"
                 >
                 <div v-for="(notification, index) in notificationStore().entries" :key="'notification_id' ? notification['notification_id'] : index" @click="$emit('closeNotification')">
                     <HuddleNotification :notification="notification" v-if="isMatch('huddle', notification.type)" />
@@ -18,10 +20,13 @@
                     <WinWinNotification :notification="notification" v-if="isMatch('win_win', notification.type)" />
                     <RetrospectiveNotification  :notification="notification" v-if="isMatch('retrospective', notification.type)"/>
                 </div>
+                <LoaderPlaceholder v-if="!isLoaded" class="p-5"/>
                 </div>
+               
                 <div class="p-4" v-else>
                     <span class="text-gray-600 text-[14px]">No Notifications</span>
                 </div>
+             
             </div>
         </div>
 
@@ -30,7 +35,7 @@
 </template>
 <script setup lang="ts">
 //npm
-import { ref, computed, onMounted} from 'vue';
+import { ref, computed, onMounted, watch} from 'vue';
 import { useInfiniteScroll,  onClickOutside} from '@vueuse/core'
 //store
 import { notificationStore } from '@/stores/notification';
@@ -46,12 +51,20 @@ const scrollbar = ref<HTMLElement | null>(null)
 const notificationPanel = ref(null)
 const isLoaded = ref(false)
 const onClick = ref(false)
+const dataCount = ref(0)
 
 
 function fetch(){
-    notificationStore().fetch()?.then(() => {
-        isLoaded.value = true
+    if(dataCount.value == 15 || dataCount.value == 0){
+        isLoaded.value = false
+        notificationStore().fetch()?.then((data:any) => {
+            dataCount.value = data.data.data.length
+        setTimeout(() => {
+            isLoaded.value = true
+        }, 3000);
     })
+  }
+   
 }
 
 useInfiniteScroll(scrollbar,
@@ -84,10 +97,19 @@ function notificationShow(){
            isLoaded.value = true
     }
     onClick.value = !onClick.value
+    isLoaded.value = true
 }
 
 defineExpose({
     notificationShow
+})
+
+watch(() => onClick.value, () => {
+ if(onClick.value){
+  if(notificationStore().unread_notifications_count > 0){
+    notificationStore().markAllAsRead()
+  }
+ }
 })
 
 onMounted(async() =>{
@@ -96,7 +118,7 @@ onMounted(async() =>{
     }else{
         isLoaded.value = true
     }
-    
+   
 })
 
 </script>
@@ -140,4 +162,49 @@ onMounted(async() =>{
   
 }
 
+.selected {
+  animation: slide-in 0.3s forwards;
+  -webkit-animation: slide-in 0.3s forwards;
+}
+
+.dismiss {
+  animation: slide-out 0.3s forwards;
+  -webkit-animation: slide-out 0.3s forwards;
+}
+
+@keyframes slide-in {
+  0% {
+    -webkit-transform: translateX(100%);
+  }
+  100% {
+    -webkit-transform: translateX(0%);
+  }
+}
+
+@-webkit-keyframes slide-in {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+@keyframes slide-out {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@-webkit-keyframes slide-out {
+  0% {
+    -webkit-transform: translateX(0%);
+  }
+  100% {
+    -webkit-transform: translateX(100%);
+  }
+}
 </style>

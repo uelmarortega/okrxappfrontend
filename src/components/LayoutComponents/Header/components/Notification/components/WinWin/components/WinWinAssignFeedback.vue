@@ -64,6 +64,7 @@ const formTitle = computed(() => {
 })
 
 function tConvert (time:any) {
+  if(time){
   // Check correct time format and split into components
   time = time.toString ().match (/^([01]\d|2[0-3])(:)([0-5]\d)(:[0-5]\d)?$/) || [time];
 
@@ -75,6 +76,10 @@ function tConvert (time:any) {
   }
 
   return time.join (''); // return adjusted time or original string
+  }else{
+    return "8:00 AM"
+  }
+  
 }
 
 </script>
