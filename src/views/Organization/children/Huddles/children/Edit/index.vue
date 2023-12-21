@@ -15,6 +15,8 @@
 import { computed, onBeforeMount, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import Swal from 'sweetalert2'
+import { useToast } from 'vue-toast-notification'
+import 'vue-toast-notification/dist/theme-bootstrap.css'
 
 //store
 import { huddleStore } from '@/stores/huddle/huddle'
@@ -77,6 +79,7 @@ const menuItems = ref<{ name: String; link: String; fields: Array<string> }[]>([
   }
 ])
 
+const toast = useToast()
 const router = useRouter()
 const route = useRoute()
 const moduleList = ref('huddles.list')
@@ -224,10 +227,16 @@ function handleSubmit() {
       Number(route.params.huddle_id),
       form.value
     )
-    .then(result => {
-      console.log(result)
+    .then(() => {
+      toast.success('Huddle Group successfully updated.', {
+        position: 'top-right',
+      })
     })
-    .catch(error => console.error('error in updating huddle', error))
+    .catch(() => {
+      toast.error('Something went wrong.', {
+        position: 'top-right',
+      })
+    })
 }
 
 function handleDelete() {

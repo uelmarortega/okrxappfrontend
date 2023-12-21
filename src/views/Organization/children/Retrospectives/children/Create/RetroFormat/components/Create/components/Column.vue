@@ -18,17 +18,17 @@
       >
         <div class="flex">
           <div class="flex items-start gap-x-1 grow">
-            <div v-if="column.image">
+            <div v-if="column.img">
               <img
                 :alt="column.description"
-                :src="`${column.image}`"
+                :src="`${column.img}`"
                 class="w-[50px] h-[50px] border border-gray-100"
               />
             </div>
             <div class="grow">
               <h5
                 class="mb-0 overflow-ellipsis whitespace-nowrap overflow-hidden"
-                :class="[column.image ? 'w-48' : 'w-60']"
+                :class="[column.img ? 'w-48' : 'w-60']"
                 :id="'column_name_' + index"
                 v-tippy="{
                   content: `<span class='capitalize text-sm'>${column.name} </span>`,

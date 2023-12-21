@@ -78,6 +78,8 @@ import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 import { computed, ref, watchEffect } from 'vue'
 import { useRoute } from 'vue-router'
 import { useDebounceFn } from '@vueuse/core'
+import { useToast } from 'vue-toast-notification'
+import 'vue-toast-notification/dist/theme-bootstrap.css'
 
 //types
 import type { User } from '@/types/User/User'
@@ -95,13 +97,14 @@ const props = defineProps({
   }
 })
 
+const toast = useToast()
 const route = useRoute()
 const facilitatorSelect = ref<typeof SearchSelect | null>(null)
 const facilitators = ref<RetrospectiveUser[]>([])
 
 //function
 const handleEditedName = useDebounceFn((name: string) => {
-  updateRetroDetails({ name })
+  updateRetroDetails({ name }, 'Name Updated')
 }, 700)
 
 const description = computed({
@@ -109,7 +112,7 @@ const description = computed({
     return props.form.description
   },
   set(description) {
-    updateRetroDetails({ description })
+    updateRetroDetails({ description }, 'Description Updated')
   }
 })
 
@@ -118,7 +121,8 @@ const start_time = computed({
     return props.form.start_time
   },
   set(start_time: string) {
-    updateSchedule({ start_time })
+    props.form.start_time = start_time
+    updateSchedule({ start_time }, 'Start Time Updated')
   }
 })
 
@@ -127,12 +131,13 @@ const end_time = computed({
     return props.form.end_time
   },
   set(end_time: string) {
-    updateSchedule({ end_time })
+    props.form.end_time = end_time
+    updateSchedule({ end_time }, 'End Time Updated')
   }
 })
 
 function handleDayClick(start_date: string) {
-  updateSchedule({ start_date })
+  updateSchedule({ start_date }, 'Schedule Updated')
 }
 
 function handleFacilitatorSelected(user: User) {
@@ -145,10 +150,16 @@ function handleFacilitatorSelected(user: User) {
       'eager_loads': ['user.profile']
     }))
     .then((result: any) => {
-      console.log(result)
       facilitators.value.push({ ...result })
+      toast.success('Facilitator Added', {
+        position: 'top-right',
+      })
     })
-    .catch(error => console.error(error))
+    .catch(() => {
+      toast.error('Something went wrong.', {
+        position: 'top-right',
+      })
+    })
     .finally(() => facilitatorSelect.value?.clear())
 }
 
@@ -157,32 +168,51 @@ function removeFacilitator(facilitator: RetrospectiveUser) {
     .delete(facilitator.retrospective_user_id)
     .then(() => {
       facilitators.value = facilitators.value.filter((f) => f.user_id !== facilitator.user_id)
+      toast.success('Facilitator Removed', {
+        position: 'top-right',
+      })
     })
-    .catch(error => console.error(error))
+    .catch(() => {
+      toast.error('Something went wrong.', {
+        position: 'top-right',
+      })
+    })
 }
 
-function updateRetroDetails(details: {}) {
+function updateRetroDetails(details: {}, message: string) {
   retrospectiveStore()
     .patch(
       Number(route.params.retrospective_id),
       new Form({ ...details })
     )
-    .then((result) => {
-      console.log(result)
+    .then(() => {
+      toast.success(message, {
+        position: 'top-right',
+      })
     })
-    .catch(error => console.error(error))
+    .catch(() => {
+      toast.error('Something went wrong.', {
+        position: 'top-right',
+      })
+    })
 }
 
-function updateSchedule(details: {}) {
+function updateSchedule(details: {}, message: string) {
   scheduleStore()
     .patch(
       Number(props.form.schedule_id),
       new Form({ ...details })
     )
-    .then((result) => {
-      console.log(result)
+    .then(() => {
+      toast.success(message, {
+        position: 'top-right',
+      })
     })
-    .catch(error => console.error(error))
+    .catch(() => {
+      toast.error('Something went wrong.', {
+        position: 'top-right',
+      })
+    })
 }
 
 watchEffect(() => {

@@ -8,7 +8,7 @@
         </label>
         <FormInput id="custom_room_name" :form="form" field="name" />
         <div>
-          <CheckBox v-model="enableAutogenerate">
+          <CheckBox v-model="form.enableAutogenerate">
             Auto-generate room name format after selecting the participants
           </CheckBox>
         </div>
@@ -23,8 +23,7 @@
 
       <div class="space-y-2">
         <label for="client" class="text-[.875rem] leading-normal text-gray-600 font-normal">Client</label>
-        <ClientSearchSelect ref="clientRef" id="client" @selected-item="addClient"
-          @clearItem="removeClient" useSlot>
+        <ClientSearchSelect ref="clientRef" id="client" @selected-item="addClient" @clearItem="removeClient" useSlot>
           <template v-slot:default="item">
             {{ item.name }}
           </template>
@@ -43,15 +42,15 @@
             <label for="leader" class="text-[.875rem] leading-normal text-gray-600 font-normal">
               Leader
             </label>
-            <SearchSelect ref="leaderRef" id="leader" label="Leader" @selectedItem="addLeader" @clearItem="removeLeader" :excludeUserIds="[form.member_user_id]"
-              :form="form" field="leader_user_id" />
+            <SearchSelect ref="leaderRef" id="leader" label="Leader" @selectedItem="addLeader" @clearItem="removeLeader"
+              :excludeUserIds="[form.member_user_id]" :form="form" field="leader_user_id" />
           </div>
           <div class="space-y-2 w-full">
             <label for="member" class="text-[.875rem] leading-normal text-gray-600 font-normal">
               Team Member
             </label>
-            <SearchSelect ref="memberRef" id="member" label="Team Member" @selectedItem="addMember" @clearItem="removeMember"
-              :excludeUserIds="[form.leader_user_id]" :form="form" field="member_user_id" />
+            <SearchSelect ref="memberRef" id="member" label="Team Member" @selectedItem="addMember"
+              @clearItem="removeMember" :excludeUserIds="[form.leader_user_id]" :form="form" field="member_user_id" />
           </div>
         </div>
       </div>
@@ -119,7 +118,6 @@ const memberRef = ref<typeof SearchSelect | null>(null)
 const observers = ref<User[]>([])
 const selectObserver: any = ref(null)
 const excludedUsers = ref<Array<Number>>([])
-const enableAutogenerate = ref(true)
 const memberFirstName = ref('')
 
 function addLeader(user: User) {
@@ -178,27 +176,32 @@ function removeClient() {
 }
 
 watchEffect(() => {
-  if(props.form.leader) {
+  if (props.form.leader) {
     leaderRef.value?.select(props.form.leader)
   }
 
-  if(props.form.member) {
+  if (props.form.member) {
     memberRef.value?.select(props.form.member)
   }
 
-  if(props.form.client) {
+  if (props.form.client) {
     clientRef.value?.select(props.form.client)
   }
 })
 
 watchEffect(() => {
-  if (enableAutogenerate.value && memberFirstName.value) {
-    props.form.name = `1 on 1 session with ${memberFirstName.value}`
-    if (props.form.errors.has('name')) {
-      props.form.errors.clear('name')
+  if (props.form.enableAutogenerate) {
+    if (memberFirstName.value) {
+      if (!props.form.name) {
+        props.form.name = `1 on 1 session with ${memberFirstName.value}`
+      }
+
+      if (props.form.errors.has('name')) {
+        props.form.errors.clear('name')
+      }
+    } else {
+      props.form.name = null
     }
-  } else {
-    props.form.name = null
   }
 })
 </script>
