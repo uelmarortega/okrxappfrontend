@@ -34,7 +34,7 @@
             <LoaderPlaceholder />
           </div>
           <PerfectScrollbar v-else class="!absolute w-full h-full">
-            <router-view :oneOnOne="oneOnOne" />
+            <router-view :oneOnOne="oneOnOne" :currentDate="currentDate" />
           </PerfectScrollbar>
         </div>
       </div>
@@ -53,6 +53,7 @@
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 import { computed, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
+import { format } from 'date-fns'
 
 // stores
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
@@ -76,6 +77,7 @@ import useOneOnOne from '@/composables/utils/OneOnOne/useOneOnOne'
 // states
 const isLoaded = ref(false)
 const route = useRoute()
+const currentDate = format(new Date, 'y-LL-dd')
 
 // computed
 const isVideoFeedExpanded = computed(() => route.name == 'one_on_one.main')

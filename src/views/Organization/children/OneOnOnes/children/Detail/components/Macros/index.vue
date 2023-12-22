@@ -69,6 +69,18 @@
             v-else />
         </a>
       </router-link>
+      <router-link :to="{ name: 'one_on_one.coaching' }" custom v-slot="{ route, isActive, href, navigate }">
+        <a class="block relative w-full h-[40px] rounded mb-2" :href="href" @click="(evt) => {
+          navigate(evt)
+          macroControl.updateCurrentPage(route.name)
+        }
+          " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary' : '')">
+          <HistoryActive class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :width="25"
+            v-if="macroControl.getClass(route.name)" />
+          <HistoryInActive class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :width="25"
+            v-else />
+        </a>
+      </router-link>
     </PerfectScrollbar>
   </div>
 </template>

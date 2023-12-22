@@ -342,6 +342,14 @@ export default <RouteRecordRaw[]>[
                   import(
                     '@/views/Organization/children/OneOnOnes/children/Detail/children/Histories/index.vue'
                   )
+              },
+              {
+                path: 'one_on_one_coaching',
+                name: 'one_on_one.coaching',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/OneOnOnes/children/Detail/children/Coaching/index.vue'
+                  )
               }
             ]
           }
