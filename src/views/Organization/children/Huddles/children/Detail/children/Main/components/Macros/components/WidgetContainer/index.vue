@@ -1,7 +1,7 @@
 <template>
   <div
     ref="expandPanel"
-    class="transition-all duration-500 absolute h-full w-0 bg-white right-full border-l shadow-lg z-10"
+    class="transition-all duration-500 absolute h-full w-0 bg-white right-full border-l shadow-lg z-20"
   >
     <div v-if="displayedInitially" class="content w-[400px] h-full absolute">
       <ChatWidget

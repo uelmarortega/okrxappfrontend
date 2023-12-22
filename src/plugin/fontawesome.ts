@@ -106,7 +106,8 @@ import {
   faUsers,
   faBook,
   faTowerBroadcast,
-  faPlay
+  faPlay,
+  faArrowsUpDownLeftRight,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -359,7 +360,8 @@ library.add(
   faUserPlusSolid,
   faBook,
   faTowerBroadcast,
-  faPlay
+  faPlay,
+  faArrowsUpDownLeftRight,
 )
 
 export default {

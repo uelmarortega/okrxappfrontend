@@ -36,6 +36,8 @@ import Datepicker from 'vuejs3-datepicker'
 import { ref, onMounted, type PropType } from 'vue'
 import { format } from 'date-fns'
 import { Spinner } from 'flowbite-vue'
+import {useToast} from 'vue-toast-notification';
+import 'vue-toast-notification/dist/theme-sugar.css';
 //related components
 import FormInput from '../../../../../components/FormInput.vue'
 //type
@@ -72,7 +74,11 @@ function updateEmploymentOffboarding() {
   employmentOffboardingStore().patch(
     props.employmentOffboarding?.employment_offboarding_id,
     form.value
-  )
+  ).then(() => {
+    useToast().success('Date tendered been updated successfully.',{position: 'top-right'})
+  }).catch(() => {
+      useToast().error('Error in updating the field.',{position: 'top-right'})
+    })
 }
 
 onMounted(async () => {

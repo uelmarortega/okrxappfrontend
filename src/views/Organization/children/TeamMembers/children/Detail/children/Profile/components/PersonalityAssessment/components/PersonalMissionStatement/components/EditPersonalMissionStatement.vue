@@ -9,6 +9,8 @@
 <script setup lang="ts">
 //npm
 import { type PropType, ref, onMounted } from 'vue';
+import {useToast} from 'vue-toast-notification';
+import 'vue-toast-notification/dist/theme-sugar.css';
 //type
 import type { MissionStatement } from '@/types/Profile/MissionStatement'
 
@@ -40,7 +42,7 @@ const form =  ref<Form>(
 function submit() {
     emits('showSpinner')
     missionStatementStore().patch(props.personalMissionStatement.mission_statement_id, form.value).then(() => {
-      console.log('Personal mission has been updated successfully.')
+      useToast().success('Personal mission has been updated successfully.',{position: 'top-right'})
       emits('hideSpinner')
     })
 }

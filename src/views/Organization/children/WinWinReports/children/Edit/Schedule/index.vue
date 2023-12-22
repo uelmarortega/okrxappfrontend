@@ -11,7 +11,7 @@
           Select your 1:1 Session
         </label>
         <OneOnOneSearchSelect id="client" ref="selectOneOnOne" @selected-item="handleOneOneOneSelected"
-          @clearItem="handleOneOneOneRemoved" useSlot>
+          @clearItem="handleOneOneOneRemoved" :form="form" field="one_on_one_id" useSlot>
           <template v-slot:default="item">
             {{ item.name }}
           </template>

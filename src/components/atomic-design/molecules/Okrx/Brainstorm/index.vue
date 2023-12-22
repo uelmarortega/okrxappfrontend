@@ -11,15 +11,19 @@
       </div>
     </div>
   </div>
-  <div v-else>
+  <div class="relative" :style="{ opacity: isSorting ? '0.6' : '1' }" v-else>
     <Draggable class="relative min-h-[20px]" :list="okrxs" @sorted="handleSorted" :group="sortGroup" handleButtonTop="5px"
       identifier-field="okrx_id">
       <template v-slot:body="{ item }">
-        <Okrx :okrx="item" :stateFilter="stateFilter" :isIncludeRetired="isIncludeRetired" :readOnly="readOnly" :mode="mode" />
+        <Okrx :okrx="item" :stateFilter="stateFilter" :isIncludeRetired="isIncludeRetired" :readOnly="readOnly"
+          :mode="mode" />
       </template>
     </Draggable>
     <Create v-if="!readOnly" ref="create" :okrxableId="okrxableId" :okrxableType="okrxableType"
       :order="okrxs.length + 1" />
+
+    <!-- overlay when sorting is in-progress -->
+    <div v-if="isSorting" class="absolute w-full h-full top-0 left-0 z-10 cursor-wait"></div>
   </div>
 </template>
 <script setup lang="ts">
@@ -36,6 +40,7 @@ import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
 import Okrx from './components/Okrx/index.vue'
 import Create from './components/Create.vue'
 import Status from '@/enum/modules/okrx/Status'
+import useOkrxSort from '@/composables/utils/Okrx/useOkrxSort'
 
 const props = defineProps({
   okrxableId: {
@@ -70,17 +75,18 @@ const props = defineProps({
 const abortController: any = ref(null)
 const isLoading = ref(false)
 const create = ref<typeof Create>()
+const isSorting = ref(false)
 
 // computed
 const sortGroup = computed(() => {
-  switch(props.mode) {
+  switch (props.mode) {
     case 'okrx':
-      return 'okrx'
+      return 'okr'
     case 'okrx-display-team':
       return { name: 'okrx-display-team', pull: 'clone', put: false }
     case 'okrx-display-user':
       return { name: 'okrx-display-user', pull: 'clone', put: false }
-    default: 
+    default:
       return
   }
 })
@@ -125,10 +131,10 @@ function fetch() {
 }
 
 // function
-function handleSorted(data: Array<any>) {
-  okrxStore().sort({
-    sort_data: data.map((i: any, index: number) => ({ okrx_id: i.okrx_id, order: index + 1 }))
-  })
+async function handleSorted(data: Array<any>) {
+  isSorting.value = true
+  await useOkrxSort().sort(data, props.okrxableId, props.okrxableType)
+  isSorting.value = false
 }
 
 // create

@@ -6,6 +6,7 @@ import { videoRoomStore } from '../video_room/video_room'
 import { sessionStore } from '../session/session'
 import { authStore } from '../auth'
 import { scheduleStore } from '../schedule/schedule'
+import { departmentStore } from '../department/department'
 
 export const huddleStore = defineStore('huddle', () => {
   const crud = useCrud({
@@ -35,6 +36,9 @@ export const huddleStore = defineStore('huddle', () => {
       }
       if (huddle.schedule) {
         scheduleStore().insert(huddle.schedule)
+      }
+      if (huddle.department) {
+        departmentStore().insert(huddle.department)
       }
     }
   })

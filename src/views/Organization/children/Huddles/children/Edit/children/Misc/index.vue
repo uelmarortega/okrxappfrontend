@@ -9,7 +9,7 @@
               for="auto_rotate_members"
               class="text-[.875rem] leading-normal text-gray-600 font-normal"
             >
-              Auto-Rote Members
+            Auto-Rotate Members
             </label>
           </div>
           <div class="flex gap-x-6">
@@ -22,7 +22,7 @@
         <div class="flex gap-x-4">
           <RadioGroup
             v-model="form.rotation_frequency"
-            :options="presentersRotationFrequencyoptions"
+            :options="presentersRotationFrequencyOptions"
             name="rotation_frequency"
           />
         </div>
@@ -90,7 +90,7 @@ defineProps({
   }
 })
 
-const presentersRotationFrequencyoptions = [
+const presentersRotationFrequencyOptions = [
   { text: 'Adhoc', value: 'adhoc' },
   { text: 'Daily', value: 'daily' },
   { text: 'Weekly', value: 'weekly' },

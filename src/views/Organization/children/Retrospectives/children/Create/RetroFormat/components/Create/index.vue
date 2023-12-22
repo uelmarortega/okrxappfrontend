@@ -19,7 +19,7 @@
     </div>
 
     <div class="flex flex-wrap gap-x-6 mt-3">
-      <div class="basis-1/4" v-if="!form.custom_retrospective_format.img">
+      <div class="basis-1/4" v-if="!form.custom_retrospective_format_img">
         <div
           class="flex flex-col items-center justify-center border border-gray-300 px-6 py-4 bg-gray-100 rounded-md"
         >
@@ -41,7 +41,7 @@
         <label for="image" class="text-center text-gray-600 mb-1">Image</label>
         <div>
           <img
-            :src="`${form.custom_retrospective_format.img}`"
+            :src="`${form.custom_retrospective_format_img}`"
             class="w-full border border-gray-100"
           />
         </div>
@@ -56,7 +56,7 @@
           <button
             type="button"
             class="text-sm font-medium leading-normal text-danger border-0 bg-transparent hover:underline"
-            @click.prevent="form.custom_retrospective_format.img = null"
+            @click.prevent="form.custom_retrospective_format_img = null"
           >
             Remove
           </button>
@@ -64,7 +64,7 @@
       </div>
       <ChooseImage
         ref="chooseRetroFormatImage"
-        @selected="form.custom_retrospective_format.img = $event"
+        @selected="form.custom_retrospective_format_img = $event"
       />
       <div class="grow">
         <div class="flex flex-col gap-y-4">
@@ -72,14 +72,14 @@
             <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal"
               >Name</label
             >
-            <FormInput :form="form" field="custom_retrospective_format.name" />
+            <FormInput :form="form" field="custom_retrospective_format_name" />
           </div>
           <div class="space-y-2">
             <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
               Description
               <span class="text-gray-500 text-sm">(Optional)</span>
             </label>
-            <FormTextarea :form="form" field="custom_retrospective_format.description" />
+            <FormTextarea :form="form" field="custom_retrospective_format_description" />
           </div>
         </div>
       </div>
@@ -91,7 +91,7 @@
         <div class="w-full h-full absolute overflow-x-auto">
           <div class="px-4 py-12 absolute whitespace-nowrap">
             <Column
-              :columns="form.custom_retrospective_format.retrospective_tabs"
+              :columns="form.custom_retrospective_format_retrospective_tabs"
               @removed="handleRemoveColumn"
               @edited="handleEditColumn"
             />
@@ -99,7 +99,7 @@
             <div
               class="align-middle cursor-pointer"
               @click="addColumnModal.show()"
-              v-if="form.custom_retrospective_format.retrospective_tabs.length == 0"
+              v-if="form.custom_retrospective_format_retrospective_tabs.length == 0"
             >
               <div
                 class="flex items-center justify-center px-3 py-2 bg-[#2d96ff12] w-[300px] h-[100px] rounded-md border border-primary border-dashed text-primary hover:bg-primary hover:text-white"
@@ -116,7 +116,7 @@
         </div>
         <div
           class="absolute right-4 bottom-4"
-          v-if="form.custom_retrospective_format.retrospective_tabs.length"
+          v-if="form.custom_retrospective_format_retrospective_tabs.length"
         >
           <button
             type="button"
@@ -159,26 +159,26 @@ const props = defineProps({
 
 const chooseRetroFormatImage = ref(null)
 const addColumnModal = ref(null)
-const newForm = ref(new Form({ image: null, name: null, description: null }))
+const newForm = ref(new Form({ img: null, name: null, description: null }))
 
 function handleCreatedColumn(column) {
-  props.form.custom_retrospective_format.retrospective_tabs.push({
+  props.form.custom_retrospective_format_retrospective_tabs.push({
     temp_id: new Date().getTime(),
     name: column.name,
     description: column.description,
-    image: column.image,
-    order: props.form.custom_retrospective_format.retrospective_tabs.length + 1
+    img: column.img,
+    order: props.form.custom_retrospective_format_retrospective_tabs.length + 1
   })
 }
 
 function handleRemoveColumn(temp_id) {
-  props.form.custom_retrospective_format.retrospective_tabs =
-    props.form.custom_retrospective_format.retrospective_tabs.filter((i) => i.temp_id != temp_id)
+  props.form.custom_retrospective_format_retrospective_tabs =
+    props.form.custom_retrospective_format_retrospective_tabs.filter((i) => i.temp_id != temp_id)
 }
 
 function handleEditColumn(column) {
-  props.form.custom_retrospective_format.retrospective_tabs =
-    props.form.custom_retrospective_format.retrospective_tabs.map((tab) => {
+  props.form.custom_retrospective_format_retrospective_tabs =
+    props.form.custom_retrospective_format_retrospective_tabs.map((tab) => {
       return tab.temp_id == column.temp_id ? { ...tab, ...column } : tab
     })
 }
