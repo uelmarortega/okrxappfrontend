@@ -39,7 +39,7 @@ export const authStore = defineStore({
     }
   },
   actions: {
-    async getRedirectUrl(use_fallback: boolean = false) {
+    async getRedirectUrl(use_fallback: boolean = true) {
       if (use_fallback) {
         Cookies.set('authorization_in_use', 'fallback')
         const { data } = await axios.get(import.meta.env.VITE_BACKEND_URL + '/auth/redirect', {

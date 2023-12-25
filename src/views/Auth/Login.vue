@@ -24,7 +24,7 @@ import { authStore } from '@/stores/auth'
 const route = useRoute()
 
 onMounted(async () => {
-  const url = await authStore().getRedirectUrl(route.query?.internal === 'fallback' || import.meta.env.VITE_USE_LOGIN_FALLBACK)
+  const url = await authStore().getRedirectUrl(import.meta.env.VITE_USE_GOTEAM_APP_LOGIN !== 'true')
   window.location.href = url
 })
 </script>
