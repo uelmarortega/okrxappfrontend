@@ -9,7 +9,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { format, parseISO, addMinutes } from 'date-fns'
-import { computed, nextTick, ref } from 'vue'
+import { computed, ref } from 'vue'
 
 // relative components
 import Create from '@/views/Organization/children/Calendar/components/Create/index.vue'
@@ -21,8 +21,12 @@ const props = defineProps({
   }
 })
 
-const create: any = ref(null)
-const timeslots = computed(() => {
+const create = ref<InstanceType <typeof Create>>()
+const timeslots = computed<{
+  date: string
+  start_time: string
+  end_time: string
+}[]>(() => {
   var date = parseISO(format(props.time.date, 'yyyy-MM-dd ') + props.time.value)
 
   return [
@@ -40,16 +44,13 @@ const timeslots = computed(() => {
 })
 
 function createSchedule(index: any) {
-  create.value.show()
-
-  // @ts-ignore
-  var timeslot = timeslots[index]
-
-  nextTick(() => {
-    create.value.form.start_date = timeslot.date
-    create.value.form.end_date = timeslot.date
-    create.value.form.start_time = timeslot.start_time
-    create.value.form.end_time = timeslot.end_time
+  var timeslot = timeslots.value[index]
+  
+  create.value?.show({
+    start_date: timeslot.date,
+    end_date: timeslot.date,
+    start_time: timeslot.start_time,
+    end_time: timeslot.end_time
   })
 }
 </script>

@@ -1,32 +1,27 @@
 <template>
-  <div class="calendar flex flex-col">
-    <div class="flex bg-white border-b items-center">
-      <div class="grow text-center py-2">
-        <DateNavigation :view="view" />
-      </div>
+  <div class="grow flex flex-col">
+    <div class="flex bg-white border-b">
+      <div class="border-r w-[150px]"></div>
+      <div class="grow p-2">{{ currentDay }}</div>
     </div>
 
-    <div class="grow flex flex-col">
-      <div class="flex bg-white border-b">
-        <div class="border-r w-[150px]"></div>
-        <div class="grow p-2">{{ currentDay }}</div>
-      </div>
+    <div class="grow relative">
+      <PerfectScrollbar id="calendar-scrollbar" class="!absolute h-full w-full">
+        <div class="flex items-stretch">
+          <div class="bg-white border-r" style="width: 150px"></div>
+          <div class="grow relative" ref="calendarItemsContainer">
+            <Row :time="time" :row-height="rowHeight" v-for="time in times" :key="time.value" />
+            <CalendarItems :filter="filter" :row-height="rowHeight" :row-width="rowWidth" />
 
-      <div class="grow relative">
-        <PerfectScrollbar id="calendar-scrollbar" class="!absolute h-full w-full">
-          <div class="flex items-stretch">
-            <div class="bg-white border-r" style="width: 150px"></div>
-            <div class="grow relative" ref="calendarItemsContainer">
-              <Row :time="time" :row-height="rowHeight" v-for="time in times" :key="time.value" />
-              <CalendarItems :filter="filter" :row-height="rowHeight" :row-width="rowWidth" />
-            </div>
+            <CurrentHourIndicator isFrequencyDay :startOfWeek="scheduleStore().startOfWeek"
+              :endOfWeek="scheduleStore().endOfWeek" :rowWidth="rowWidth" :rowHeight="rowHeight" />
           </div>
-        </PerfectScrollbar>
+        </div>
+      </PerfectScrollbar>
 
-        <div v-if="isLoading" class="absolute w-full h-full left-0 top-0 z-10">
-          <div class="absolute-center">
-            <Spinner size="10" />
-          </div>
+      <div v-if="isLoading" class="absolute w-full h-full left-0 top-0 z-10">
+        <div class="absolute-center">
+          <Spinner size="10" />
         </div>
       </div>
     </div>
@@ -38,6 +33,7 @@
 import { startOfDay, endOfDay, format, addHours } from 'date-fns'
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 import { onMounted, ref, computed, watch, onBeforeUnmount } from 'vue'
+import { Spinner } from 'flowbite-vue'
 
 // store
 import { authStore } from '@/stores/auth'
@@ -46,8 +42,7 @@ import { scheduleStore } from '@/stores/schedule/schedule'
 // relative components
 import Row from './components/Row/index.vue'
 import CalendarItems from './components/CalendarItems/index.vue'
-import DateNavigation from '../DateNavigation.vue'
-import { Spinner } from 'flowbite-vue'
+import CurrentHourIndicator from '../CalendarWeek/components/CurrentHourIndicator.vue'
 
 defineProps({
   view: {
@@ -128,13 +123,3 @@ watch(() => scheduleStore().currentDate, () => {
   fetch()
 })
 </script>
-
-<style lang="scss" scoped>
-.calendar {
-  position: absolute;
-  top: 0px;
-  left: 0px;
-  height: 100%;
-  width: 100%;
-}
-</style>

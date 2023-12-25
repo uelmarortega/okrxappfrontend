@@ -235,6 +235,7 @@ function fetchSession() {
     params: {
       sessionable_id: props.oneOnOne.one_on_one_id,
       sessionable_type: 'one_on_one',
+      session_id: 13184,
       has_relationship_not_null: 'coachingLog'
     }
   }).then((data) => {
@@ -245,7 +246,7 @@ function fetchSession() {
 
 onMounted(() => {
   // fetchLog()
-  fetchSession()
+  // fetchSession()
   form.value.leader_id = oneOnOneUsers.value.find((i: any) => i.role == 'leader')?.user_id
   form.value.member_id = oneOnOneUsers.value.find((i: any) => i.role == 'member')?.user_id
 })

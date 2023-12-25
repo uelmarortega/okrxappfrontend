@@ -1,5 +1,6 @@
 <template>
   <div>
+    <pre>test:: {{ coachingLog }}</pre>
     <div class="flex mb-2">
       <div>
         <label for="exampleInputEmail1" class="text-[.875rem] leading-normal text-gray-600 font-normal">Coaching Log

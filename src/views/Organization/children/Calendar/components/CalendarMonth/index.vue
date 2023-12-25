@@ -1,35 +1,21 @@
 <template>
-  <div class="calendar flex flex-col">
-    <div class="flex bg-white border-b items-center">
-      <div class="grow text-center py-2">
-        <DateNavigation :view="view" />
+  <div class="grow flex flex-col">
+    <div class="flex bg-white border-b">
+      <div class="grow flex week-days">
+        <div class="day p-2 text-center" v-for="day in weekDays" :key="day.name">
+          {{ day.name }}
+        </div>
       </div>
     </div>
 
-    <div class="grow flex flex-col">
-      <div class="flex bg-white border-b">
-        <div class="grow flex week-days">
-          <div class="day p-2 text-center" v-for="day in weekDays" :key="day.name">
-            {{ day.name }}
+    <div class="grow relative">
+      <PerfectScrollbar id="calendar-scrollbar" class="!absolute h-full w-full">
+        <div class="flex h-full">
+          <div class="grow relative" ref="calendarItemsContainer">
+            <Row :row-height="rowHeight" :filter="filter" :week="week" v-for="week in weeks" :key="week.start_date" />
           </div>
         </div>
-      </div>
-
-      <div class="grow relative">
-        <PerfectScrollbar id="calendar-scrollbar" class="!absolute h-full w-full">
-          <div class="flex h-full">
-            <div class="grow relative" ref="calendarItemsContainer">
-              <Row
-                :row-height="rowHeight"
-                :filter="filter"
-                :week="week"
-                v-for="week in weeks"
-                :key="week.start_date"
-              />
-            </div>
-          </div>
-        </PerfectScrollbar>
-      </div>
+      </PerfectScrollbar>
     </div>
   </div>
 </template>
@@ -52,7 +38,6 @@ import { scheduleStore } from '@/stores/schedule/schedule'
 
 // relative components
 import Row from './components/Row/index.vue'
-import DateNavigation from '../DateNavigation.vue'
 import { authStore } from '@/stores/auth'
 
 defineProps({
@@ -132,16 +117,16 @@ function fetch() {
     use_fetch_history: true,
     abort_controller: abortController
   })
-  .then(() => {
-    isLoading.value = false
-  })
+    .then(() => {
+      isLoading.value = false
+    })
 }
 let resizeObserver: ResizeObserver
 onMounted(() => {
   fetch()
 
   resizeObserver = new ResizeObserver(() => {
-    rowHeight.value = (calendarItemsContainer.value?.offsetHeight || 0)  / weeks.value.length
+    rowHeight.value = (calendarItemsContainer.value?.offsetHeight || 0) / weeks.value.length
   })
 
   if (calendarItemsContainer.value) {
@@ -158,32 +143,26 @@ watch(() => scheduleStore().currentMonth, () => {
 </script>
 
 <style lang="scss" scoped>
-.calendar {
-  position: absolute;
-  top: 0px;
-  left: 0px;
-  height: 100%;
-  width: 100%;
+.week-days {
+  height: 35.19px;
 
-  .week-days {
-    height: 35.19px;
-    .day {
-      width: calc(100% / 7);
-      border-right: 1px solid #e5ecf4;
-    }
+  .day {
+    width: calc(100% / 7);
+    border-right: 1px solid #e5ecf4;
   }
+}
 
-  .calendar-items {
-    position: absolute;
-    left: 0px;
-    top: 0px;
-    width: 100%;
+.calendar-items {
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  width: 100%;
+  height: 100%;
+
+  .calendar-column {
     height: 100%;
-    .calendar-column {
-      height: 100%;
-      border-right: 1px solid #dbdbdb !important;
-      width: calc(100% / 7);
-    }
+    border-right: 1px solid #dbdbdb !important;
+    width: calc(100% / 7);
   }
 }
 </style>
