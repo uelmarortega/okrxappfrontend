@@ -42,6 +42,7 @@ import { okrxStore } from '@/stores/okrx/okrx'
 
 // types
 import type { OkrxDisplay } from '@/types/Okrx/OkrxDisplay'
+import type { Okrx } from '@/types/Okrx/Okrx'
 
 // common components
 import ObjectiveIcon from '@/components/atomic-design/atoms/icons/okrx/Objective.vue'
@@ -53,7 +54,7 @@ import Converter from './components/Converter/index.vue'
 
 const props = defineProps({
   okrx: {
-    type: Object,
+    type: Object as PropType<Okrx>,
     required: true
   },
   okrxDisplay: {

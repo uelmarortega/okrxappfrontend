@@ -1,39 +1,63 @@
 <template>
-  <dropdown text="Bottom" placement="left">
-    <template #trigger>
-      <span class="cursor-pointer px-1">
-        <Fa :icon="['fas', 'ellipsis-v']"></Fa>
-      </span>
-    </template>
-    <list-group>
-      <list-group-item @click="remove" class="!text-danger">
-        <template #prefix>
-          <Fa :icon="['fal', 'trash-alt']"></Fa>
-        </template>
-        Delete
-      </list-group-item>
-    </list-group>
-  </dropdown>
+  <div>
+    <dropdown text="Bottom" placement="left">
+      <template #trigger>
+        <span class="cursor-pointer px-1">
+          <Fa :icon="['fas', 'ellipsis-v']"></Fa>
+        </span>
+      </template>
+      <list-group>
+        <list-group-item @click="editOkrx('description')">
+          <template #prefix>
+            <Fa :icon="['fal', 'pen']"></Fa>
+          </template>
+          Edit
+        </list-group-item>
+        <list-group-item @click="remove" class="!text-danger">
+          <template #prefix>
+            <Fa :icon="['fal', 'trash-alt']"></Fa>
+          </template>
+          Remove
+        </list-group-item>
+      </list-group>
+    </dropdown>
+
+    <OkrxEditModal :okrx="okrx" ref="okrxEditModal" />
+  </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
 import { Dropdown, ListGroup, ListGroupItem } from 'flowbite-vue'
+import { ref, type PropType } from 'vue';
 import Swal from 'sweetalert2'
 
 // store
 import { okrxStore } from '@/stores/okrx/okrx'
 
+// custom types
+import type { Okrx } from '@/types/Okrx/Okrx';
+
+// common components
+import OkrxEditModal from '@/components/atomic-design/molecules/Okrx/EditModal/index.vue'
+
 const props = defineProps({
   okrx: {
-    type: Object,
+    type: Object as PropType<Okrx>,
     required: true
   }
 })
 
+// state
+const okrxEditModal = ref<InstanceType<typeof OkrxEditModal>>()
+
+// functions
+function editOkrx(view: any) {
+  okrxEditModal.value?.show(view)
+}
 function remove() {
   Swal.fire({
     title: 'Are you sure?',
-    text: 'This cannot be undone.',
+    text: 'You can put this back to display again.',
     icon: 'warning',
     showCancelButton: true,
     confirmButtonColor: '#3085d6',
