@@ -3,6 +3,7 @@
     v-permission="useHuddle().checkIfAuthCanEdit(huddle)"
     possiblyRenderUnableToAccessPage>
     <Update :menus="menuItems" :module-name="moduleName" :module-list="moduleList" :title="title" :form="form"
+      :huddle="huddle"
       @submit="handleSubmit" @delete="handleDelete" />
   </div>
   <div class="absolute-center" v-else>
@@ -133,7 +134,7 @@ const form: any = ref(
       { alias: 'W', name: 'Wednesday', day_of_week: 'day-4' },
       { alias: 'Th', name: 'Thursday', day_of_week: 'day-5' },
       { alias: 'F', name: 'Friday', day_of_week: 'day-6' }
-    ]
+    ],
   })
 )
 
@@ -208,6 +209,7 @@ function fetchHuddle() {
           start_time: huddle.schedule.start_time,
           end_time: huddle.schedule.end_time,
           is_recurring: huddle.schedule.is_recurring,
+          start_date: huddle.schedule.start_date,
           frequency: huddle.schedule.frequency,
           frequency_days: huddle.schedule.frequency_days,
           frequency_number: huddle.schedule.frequency_number,

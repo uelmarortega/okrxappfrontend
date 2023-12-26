@@ -1,3 +1,4 @@
+import type { Ref } from 'vue'
 import useCrud from '@/composables/pinia/useCrud'
 import useScheduleCalendarNavigator from '@/composables/utils/Schedule/useScheduleCalendarNavigator'
 import type { Schedule } from '@/types/Schedule/Schedule'
@@ -37,7 +38,7 @@ export const scheduleStore = defineStore('schedule', () => {
 
   return {
     ...crud,
-    entries: crud.entries.value as Schedule[],
+    entries: crud.entries as Ref<Schedule[]>,
     ...useScheduleCalendarNavigator(),
     delete: destroy,
   }
