@@ -1,6 +1,6 @@
 <template>
   <div v-if="link">
-    <router-link ref="reportOutLink" class="block text-inherit p-1 hover:text-primary" :to="link">
+    <router-link ref="moreInfoLink" class="block text-inherit p-1 hover:text-primary" :to="link">
       <Fa :icon="['fal', 'info-circle']" class="mr-2" />
       More Info
     </router-link>
@@ -12,10 +12,10 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, type PropType } from 'vue';
+import { computed, ref, type PropType } from 'vue';
 import { useToast } from 'vue-toast-notification';
-import 'vue-toast-notification/dist/theme-bootstrap.css';
 import useClipboard from 'vue-clipboard3';
+import type { RouterLink } from 'vue-router';
 
 // types
 import type { Schedule } from '@/types/Schedule/Schedule';
@@ -28,6 +28,9 @@ const props = defineProps({
   },
 })
 
+// state
+const moreInfoLink = ref<InstanceType<typeof RouterLink>>()
+
 // computed
 const link = computed(() => useModule().getModuleLink(props.schedule.scheduleable_id, props.schedule.scheduleable_type))
 const $toast = useToast();
@@ -35,8 +38,8 @@ const { toClipboard } = useClipboard()
 
 // methods
 function copyLink() {
-
-  toClipboard('copy')
+  // @ts-ignore
+  toClipboard(moreInfoLink.value?.$el.href)
 
   $toast.success('Link copied', {
     position: 'top-right',

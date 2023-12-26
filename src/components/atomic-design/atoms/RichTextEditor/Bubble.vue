@@ -1,5 +1,5 @@
 <template>
-  <div v-if="editor" class="flex flex-col" :class="{ 'ring-2 ring-blue-300 shadow-sm': isFocused }">
+  <div v-if="editor" class="flex flex-col relative" :class="{ 'ring-2 ring-blue-300 shadow-sm': isFocused }">
     <bubble-menu :editor="editor" :tippy-options="{ duration: 100 }" v-if="editor">
       <div class="flex gap-x-5 border-gray-400 ml-2">
         <button
@@ -52,19 +52,27 @@
       class="text-[14px] grow"
       style="word-break: break-word"
     />
+
+    <div v-if="disabled" class="absolute w-full h-full z-30">
+      <!-- focuses here when editor is disabled -->
+      <button ref="disableButton"></button>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import { onBeforeUnmount, watch, onMounted, ref } from 'vue'
 import { BubbleMenu, Editor, EditorContent } from '@tiptap/vue-3'
+import Image from '@tiptap/extension-image';
 import { StarterKit } from '@tiptap/starter-kit'
 import { Underline } from '@tiptap/extension-underline'
 import { Placeholder } from '@tiptap/extension-placeholder'
 import { TextAlign } from '@tiptap/extension-text-align'
 import { Link } from '@tiptap/extension-link'
 import { initFlowbite } from 'flowbite'
-import CustomKeyDownHandler from '@/lib/Tiptap/CustomKeyDownHandler'
+import CustomKeyDownHandler from '@/lib/Tiptap/extensions/CustomKeyDownHandler'
+import handleDrop from '@/lib/Tiptap/HandleDrop';
+import handlePaste from '@/lib/Tiptap/HandlePaste';
 
 const emits = defineEmits(['update:modelValue', 'focus', 'blur'])
 const props = defineProps({
@@ -75,12 +83,16 @@ const props = defineProps({
   placeholder: {
     type: String,
     default: 'Start typing or adding content...'
-  }
+  },
+  disabled: {
+    type: Boolean,
+  },
 })
 
 // states
 const isFocused = ref(false)
 const editor = ref<Editor>()
+const disableButton = ref<HTMLButtonElement>()
 
 watch(
   () => props.modelValue,
@@ -90,6 +102,21 @@ watch(
     }
   }
 )
+
+// functions
+const toggleLink = () => {
+  if (editor.value?.isActive('link')) {
+    return editor.value?.chain().focus().unsetLink().run()
+  } else {
+    const url = prompt('Enter the URL:')
+    if (url) {
+      editor.value?.chain().focus().toggleLink({ href: url }).run()
+    }
+  }
+}
+function focus() {
+  editor.value?.commands.focus()
+}
 
 // initialize components based on data attribute selectors
 onMounted(() => {
@@ -101,6 +128,7 @@ onMounted(() => {
       CustomKeyDownHandler,
       StarterKit,
       Underline,
+      Image,
       TextAlign.configure({
         types: ['heading', 'paragraph']
       }),
@@ -128,7 +156,11 @@ onMounted(() => {
     onBlur: () => {
       isFocused.value = false
       emits('blur')
-    }
+    },
+    editorProps: {
+      handleDrop: handleDrop,
+      handlePaste: handlePaste,
+    },
   })
 })
 
@@ -136,16 +168,15 @@ onBeforeUnmount(() => {
   editor.value?.destroy()
 })
 
-const toggleLink = () => {
-  if (editor.value?.isActive('link')) {
-    return editor.value?.chain().focus().unsetLink().run()
-  } else {
-    const url = prompt('Enter the URL:')
-    if (url) {
-      editor.value?.chain().focus().toggleLink({ href: url }).run()
-    }
+watch(() => disableButton.value, () => {
+  if (disableButton.value) {
+    disableButton.value.focus()
   }
-}
+})
+
+defineExpose({
+  focus
+})
 </script>
 <style lang="scss">
 .ProseMirror {

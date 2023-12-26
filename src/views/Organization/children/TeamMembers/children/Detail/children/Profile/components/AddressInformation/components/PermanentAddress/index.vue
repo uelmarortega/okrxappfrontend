@@ -78,6 +78,8 @@
 //npm
 import { onMounted, ref, computed } from 'vue'
 import { Spinner } from 'flowbite-vue'
+import {useToast} from 'vue-toast-notification';
+import 'vue-toast-notification/dist/theme-sugar.css';
 
 //related components
 import ProvinceState from '../../components/ProvinceState.vue'
@@ -152,7 +154,9 @@ function setPermanentCountryValue(value: any) {
 
 function updateProfile() {
   form.value.permanent_address = JSON.stringify(permanent_address.value)
-  profileStore().patch(props.profile_id, form.value)
+  profileStore().patch(props.profile_id, form.value).then(() => {
+    useToast().success('Permanent address has been updated successfully.',{position: 'top-right'})
+  })
 }
 
 onMounted(async () => {

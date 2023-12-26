@@ -6,10 +6,9 @@
         <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
       </div>
 
-      <form class="mb-3 min-h-[500px] px-4" @keydown="form.onKeydown($event)" @submit.prevent="submit">
+      <div class="mb-3 min-h-[500px] px-4">
         <Activity class="my-4" :form="form" :participants="participants" />
-
-      </form>
+      </div>
       <div class="flex items-center justify-between pb-3 px-4">
         <button type="button" @click="hide" :disabled="form.busy"
           class="text-danger px-3 py-1.5 text-base rounded hover:bg-danger/[.15]">
@@ -30,7 +29,6 @@ import { ref } from 'vue'
 import { Spinner } from 'flowbite-vue'
 import { format } from 'date-fns'
 import { useToast } from 'vue-toast-notification';
-import 'vue-toast-notification/dist/theme-bootstrap.css';
 
 // lib
 import Form from '@/lib/Form'
@@ -46,10 +44,11 @@ import Activity from './components/Activity/index.vue'
 
 // store
 import { scheduleStore } from '@/stores/schedule/schedule'
+import type { TimeSlot } from '@/types/Schedule/TimeSlot';
 
 const $toast = useToast();
 const modal: any = ref(null)
-const form: any = ref(
+const form = ref<Form>(
   new Form({
     scheduleable_type: 'huddle',
     title: null,
@@ -59,7 +58,7 @@ const form: any = ref(
     end_time: end_time,
     is_all_day_event: false,
     is_recurring: true,
-    frequency: 'day',
+    frequency: 'week',
     frequency_number: 1,
     frequency_days: [
       { alias: 'M', name: 'Monday', day_of_week: 'day-2' },
@@ -84,7 +83,8 @@ const form: any = ref(
     period_start_date: null,
     period_end_date: null,
     review_date: null,
-    review_time: null
+    review_time: null,
+    eager_loads: ['authScheduleUser'],
   })
 )
 
@@ -108,11 +108,13 @@ function submit() {
   }
 }
 
-function prefillForm() {
+function prefillForm(time_slot?: TimeSlot) {
   form.value.scheduleable_type = 'huddle'
-  form.value.start_date = format(scheduleStore().currentDate, 'yyyy-MM-dd')
-  form.value.end_date = format(scheduleStore().currentDate, 'yyyy-MM-dd')
-  form.value.frequency = 'day'
+  form.value.start_date = time_slot?.start_date || format(scheduleStore().currentDate, 'yyyy-MM-dd')
+  form.value.end_date = time_slot?.end_date || format(scheduleStore().currentDate, 'yyyy-MM-dd')
+  form.value.start_time = time_slot?.start_time || start_time
+  form.value.end_time = time_slot?.end_time || end_time
+  form.value.frequency = 'week'
   form.value.frequency_on = 'day-of-month'
   form.value.frequency_number = 1
   form.value.is_recurring = true
@@ -147,10 +149,10 @@ function validateParticipants() {
 }
 
 
-function show() {
+function show(time_slot?: TimeSlot) {
   modal.value.show()
   form.value.reset()
-  prefillForm()
+  prefillForm(time_slot)
 }
 
 function hide() {

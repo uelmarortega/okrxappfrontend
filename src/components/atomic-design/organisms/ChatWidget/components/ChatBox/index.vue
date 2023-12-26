@@ -2,7 +2,9 @@
   <div class="border-t p-3 bg-slate-200 flex">
     <div class="grow">
       <BubbleRichTextEditor
+        ref="bubbleRichTextEditor"
         v-model="form.message"
+        :disabled="form.busy"
         @keydown.enter="handleEnter"
         class="bg-white rounded"
       />
@@ -43,6 +45,7 @@ const form = ref<Form>(
     message: null
   })
 )
+const bubbleRichTextEditor = ref<InstanceType<typeof BubbleRichTextEditor>>()
 
 const emits = defineEmits(['created'])
 
@@ -56,10 +59,18 @@ function handleEnter(evt: KeyboardEvent) {
       .post(form.value)
       .then((data) => {
         form.value.reset()
+        bubbleRichTextEditor.value?.focus()
         setTimeout(() => {
           emits('created', data)
         }, 200)
       })
   }
 }
+function focus() {
+  bubbleRichTextEditor.value?.focus()
+}
+
+defineExpose({
+  focus
+})
 </script>

@@ -4,7 +4,7 @@
     <img src="@/assets/logo/okrx-logo.svg" class="mr-8 w-[130px]" />
 
     <div class="ml-auto flex items-center" v-if="auth">
-      <div class="px-3">
+      <div class="px-5">
         <Notification  />
       </div>
       <div class="profile-setting-info">

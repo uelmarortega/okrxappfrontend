@@ -15,16 +15,13 @@ export default {
 
 <script setup lang="ts">
 // npm dependencies
-import Cookies from 'js-cookie'
 import { onMounted } from 'vue'
-//
+
 // store
 import { authStore } from '@/stores/auth'
 
 onMounted(async () => {
-  const url = await authStore().getRedirectUrl()
-
-  Cookies.set('code_verifier', url.data.code_verifier)
-  window.location.href = url.data.url
+  const url = await authStore().getRedirectUrl(import.meta.env.VITE_USE_GOTEAM_APP_LOGIN !== 'true')
+  window.location.href = url
 })
 </script>

@@ -7,7 +7,7 @@
 </template>
 
 <script setup lang="ts">
-import { watch } from 'vue';
+import { ref, watch } from 'vue';
 
 const props = defineProps({
   value: {
@@ -22,12 +22,16 @@ const props = defineProps({
 
 const emits = defineEmits(['imageLoaded'])
 
+// state
+const isImageLoaded = ref(false)
+
 // methods
 function loadImage() {
   var image = new Image
 
   image.onload = () => {
     emits('imageLoaded')
+    isImageLoaded.value = true
   }
 
   image.src = props.value

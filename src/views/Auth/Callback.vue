@@ -8,7 +8,6 @@ export default {
 </script>
 <script setup lang="ts">
 // npm dependencies
-import Cookies from 'js-cookie'
 import { onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
@@ -19,11 +18,9 @@ const route = useRoute()
 const router = useRouter()
 
 onMounted(() => {
-  const code_verifier = Cookies.get('code_verifier')
-
   // @ts-ignore
   authStore()
-    .convertAuthCodeToToken(route.query.code + '', code_verifier || '')
+    .convertAuthCodeToToken(route.query.code?.toString() || '', route.query.state?.toString() || '')
     .then(() => {
       router.push({ name: 'organization_selection' })
     })

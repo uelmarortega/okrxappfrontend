@@ -2,17 +2,17 @@
   <div ref="groupElement" class="relative">
     <div
       class="date-stamp relative flex py-3"
-      :class="timestampPositionTop ? 'is-active z-10' : ''"
+      :class="timestampPositionTop ? 'is-active z-10' : 'text-gray-500'"
       :style="{ transform: `translateY(${timestampPositionTop}px)` }"
     >
       <div
         :class="timestampPositionTop ? 'shadow bg-white rounded-full font-semibold' : ''"
-        class="transition-all duration-200 label mx-auto bg-gray-100 relative px-3"
+        class="transition-all duration-200 label mx-auto bg-gray-100 relative px-3 text-sm"
       >
         {{ timestamp }}
       </div>
     </div>
-    <Chat :chat="chat" v-for="chat in chats" :key="chat.chat_id" />
+    <Chat :chat="chat" v-for="chat in chats" :key="chat.chat_id" @imgLoaded="$evt => $emit('imgLoaded')" />
   </div>
 </template>
 <script setup lang="ts">

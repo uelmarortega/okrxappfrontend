@@ -16,13 +16,15 @@ export const notificationStore = defineStore('notification', () => {
     entries.value = useMerge().mergeEntries(entries.value, _entries, 'notification_id')
   }
 
+
+
   const fetch = (): Promise<unknown> | undefined => {
     if (Object.keys(meta.value).length === 0|| (meta.value.last_page > meta.value.current_page && meta.value.total != 0)) {
       return new Promise((resolve, reject) => {
         const latest_notification = entries.value[entries.value.length-1]
         const params: any = {}
         if (latest_notification) {
-          params.earlier_than = latest_notification.created_at
+          params.earlier_than = latest_notification.notification_id
         }
         axios
           .get(`${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/notifications/`, {
@@ -31,6 +33,7 @@ export const notificationStore = defineStore('notification', () => {
           .then((response: any) => {
             merge(response.data.data)
             meta.value = response.data.meta
+            unread_notifications_count.value = response.data.meta.unread_notifications_count
             resolve(response)
           })
           .catch((error: any) => {
@@ -43,14 +46,50 @@ export const notificationStore = defineStore('notification', () => {
   
 
   const listen = () => {
-    if (window.Echo) {
-      window.Echo.private(`App.Models.User.${authStore().user?.user_id}`).notification(
-        (notification: any) => {
-          merge([notification])
-          unread_notifications_count.value++
-        }
-      )
-    }
+      if (window.Echo) {
+        window.Echo.private(`App.Models.User.${authStore().user_id}`).notification(
+          (notification: any) => {  
+            if(!entries.value.find((i:any) => i.notification_id == notification.id)){
+              unread_notifications_count.value++
+            }
+            useMerge().mergeEntriesFromWebsocket(entries.value,[{
+              data : notification,
+              notification_id: notification.id,
+              type: notification.type,
+              created_at:notification.created_at
+            }],'notification_id')
+           
+          }
+        )
+      }
+  }
+
+  const markAllAsRead = (): Promise<unknown> | undefined  => {
+    return new Promise((resolve, reject) => {
+      axios
+        .patch(`${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/account/notifications/markAsRead`)
+        .then((response: any) => {
+          unread_notifications_count.value = 0
+          resolve(response)
+        })
+        .catch((error: any) => {
+          reject(error)
+        })
+    })
+  }
+
+  const fetchUnreadNotificationsCount = (): Promise<unknown> | undefined  => {
+    return new Promise((resolve, reject) => {
+      axios
+        .get(`${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/notifications/unread_notifications_count`)
+        .then((response: any) => {
+          meta.value.unread_notifications_count = response.data
+          resolve(response)
+        })
+        .catch((error: any) => {
+          reject(error)
+        })
+    })
   }
 
   return {
@@ -58,6 +97,8 @@ export const notificationStore = defineStore('notification', () => {
     meta,
     unread_notifications_count,
     fetch,
-    listen
+    listen,
+    markAllAsRead,
+    fetchUnreadNotificationsCount
   }
 })

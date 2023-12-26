@@ -66,7 +66,7 @@ function remove() {
     }
   }).then((result) => {
     if (result.isConfirmed) {
-      Swal.fire('Removed!', 'Message Removed.', 'success')
+      // 
     }
   })
 }

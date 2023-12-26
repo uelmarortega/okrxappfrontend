@@ -52,7 +52,6 @@ const props = defineProps({
   },
   identifierField: {
     type: String,
-    required: true
   },
   group: {
     type: [String, Object]

@@ -96,7 +96,12 @@ export default function useCrud(options: {
     }
   }
 
-  const find = (id: number | string, params?: any, abort_controller?: AbortController|null, use_fetch_history?: boolean) => {
+  const find = (
+    id: number | string,
+    params?: any,
+    abort_controller?: AbortController | null,
+    use_fetch_history?: boolean
+  ) => {
     return new Promise((resolve, reject) => {
       /**
        * If use_fetch_history is true, we will only fetch the data if the params doesn't exist in the fetch_histories
@@ -104,25 +109,32 @@ export default function useCrud(options: {
        */
       if (use_fetch_history) {
         const match = fetch_histories.value.find((i: any) => {
-          const found_match = JSON.stringify(i) == JSON.stringify({
-            id,
-            ...params
-          })
+          const found_match =
+            JSON.stringify(i) ==
+            JSON.stringify({
+              id,
+              ...params
+            })
 
           return found_match
         })
 
         if (match) {
-          resolve(entries.value.find(i => i[options.resource.identifier] == id))
+          resolve(entries.value.find((i) => i[options.resource.identifier] == id))
           return
         }
       }
 
       axios
-        .get(`${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/${options.resource.path}/` + id, {
-          params,
-          signal: abort_controller ? abort_controller.signal : undefined
-        })
+        .get(
+          `${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/${
+            options.resource.path
+          }/` + id,
+          {
+            params,
+            signal: abort_controller ? abort_controller.signal : undefined
+          }
+        )
         .then(({ data: { data } }) => {
           resolve(data)
           insert(data)
@@ -171,10 +183,15 @@ export default function useCrud(options: {
       }
 
       axios
-        .get(`${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/${options.resource.path}/`, {
-          params,
-          signal: abort_controller ? abort_controller.signal : undefined
-        })
+        .get(
+          `${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/${
+            options.resource.path
+          }/`,
+          {
+            params,
+            signal: abort_controller ? abort_controller.signal : undefined
+          }
+        )
         .then(({ data }) => {
           merge(data.data)
 
@@ -240,11 +257,16 @@ export default function useCrud(options: {
   const destroy = (
     id: number,
     params?: any,
-    abort_controller: AbortController | undefined = undefined
+    abort_controller: AbortController | null = null,
+    immediate: boolean = false
   ) => {
     return new Promise((resolve, reject) => {
       const object: any = {}
       object[options.resource.identifier] = id
+
+      if (immediate) {
+        remove(object)
+      }
 
       axios
         .delete(`${import.meta.env.VITE_BACKEND_URL}/api/${options.resource.path}/` + id, {
@@ -367,6 +389,16 @@ export default function useCrud(options: {
     })
   }
 
+  /**
+   * Clear entries
+   */
+  function clear() {
+    console.log('clearing', entries.value)
+    entries.value = []
+    subscription_channels.value = []
+    fetch_histories.value = []
+  }
+
   return {
     entries,
     subscription_channels,
@@ -376,6 +408,7 @@ export default function useCrud(options: {
     insert,
     merge,
     remove,
+    clear,
 
     // Http methods
     get,

@@ -1,13 +1,45 @@
 <template>
-  <div v-if="isSelf" class="p-3 flex items-center chat-item relative is-self justify-end">
-    <div class="items-end justify-end flex">
+  <div ref="chatItem">
+    <div v-if="isSelf" class="p-3 flex items-center chat-item relative is-self justify-end">
+      <div class="items-end justify-end flex">
+        <div>
+          <div class="mr-3" v-if="hasReplayChat">
+            <div class="text-sm mb-2 text-right" v-if="replyingToUser">
+              <Fa :icon="['fal', 'reply']" class="inline-block mr-1" />
+              {{ replyingToUser.profile?.full_name }}
+            </div>
+            <div class="flex justify-end">
+              <div class="relative">
+                <div v-html="replyChat?.message" class="bg-gray-200 rounded-t p-2 relative"></div>
+                <div class="absolute rounded-b w-full h-5 left-0 top-full bg-gray-200"></div>
+              </div>
+            </div>
+          </div>
+          <div class="flex">
+            <div class="p-3 options">
+              <Options :chat="chat" />
+            </div>
+            <div class="bg-primary text-white p-3 rounded message mr-3 mb-1">
+              <div v-html="chat.message"></div>
+            </div>
+          </div>
+        </div>
+        <div v-if="user">
+          <UserAvatar isShowOnlineIndicator :user="user" />
+        </div>
+      </div>
+    </div>
+    <div v-else class="p-3 flex items-end chat-item relative">
+      <div v-if="user">
+        <UserAvatar isShowOnlineIndicator :user="user" />
+      </div>
       <div>
-        <div class="mr-3" v-if="hasReplayChat">
-          <div class="text-sm mb-2 text-right" v-if="replyingToUser">
+        <div class="ml-3" v-if="hasReplayChat">
+          <div class="text-sm mb-2" v-if="replyingToUser">
             <Fa :icon="['fal', 'reply']" class="inline-block mr-1" />
             {{ replyingToUser.profile?.full_name }}
           </div>
-          <div class="flex justify-end">
+          <div class="flex">
             <div class="relative">
               <div v-html="replyChat?.message" class="bg-gray-200 rounded-t p-2 relative"></div>
               <div class="absolute rounded-b w-full h-5 left-0 top-full bg-gray-200"></div>
@@ -15,42 +47,12 @@
           </div>
         </div>
         <div class="flex">
+          <div class="bg-white p-3 rounded message ml-3 mb-1">
+            <div v-html="chat.message"></div>
+          </div>
           <div class="p-3 options">
             <Options :chat="chat" />
           </div>
-          <div class="bg-primary text-white p-3 rounded message mr-3 mb-1">
-            <div v-html="chat.message"></div>
-          </div>
-        </div>
-      </div>
-      <div v-if="user">
-        <UserAvatar isShowOnlineIndicator :user="user" />
-      </div>
-    </div>
-  </div>
-  <div v-else class="p-3 flex items-end chat-item relative">
-    <div v-if="user">
-      <UserAvatar isShowOnlineIndicator :user="user" />
-    </div>
-    <div>
-      <div class="ml-3" v-if="hasReplayChat">
-        <div class="text-sm mb-2" v-if="replyingToUser">
-          <Fa :icon="['fal', 'reply']" class="inline-block mr-1" />
-          {{ replyingToUser.profile?.full_name }}
-        </div>
-        <div class="flex">
-          <div class="relative">
-            <div v-html="replyChat?.message" class="bg-gray-200 rounded-t p-2 relative"></div>
-            <div class="absolute rounded-b w-full h-5 left-0 top-full bg-gray-200"></div>
-          </div>
-        </div>
-      </div>
-      <div class="flex">
-        <div class="bg-white p-3 rounded message ml-3 mb-1">
-          <div v-html="chat.message"></div>
-        </div>
-        <div class="p-3 options">
-          <Options :chat="chat" />
         </div>
       </div>
     </div>
@@ -58,7 +60,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { type PropType, computed } from 'vue'
+import { type PropType, computed, watch, ref, onMounted } from 'vue'
 
 // types
 import type { Chat } from '@/types/Chat/Chat'
@@ -81,6 +83,11 @@ const props = defineProps({
   }
 })
 
+const emits = defineEmits(['imgLoaded'])
+
+// states
+const chatItem = ref<HTMLElement>()
+
 // computed
 const isSelf = computed(() => props.chat.user_id === authStore().user?.user_id)
 const user = computed(() => userStore().entries.find((i) => i.user_id === props.chat.user_id))
@@ -91,6 +98,25 @@ const replyChat = computed(() =>
 const replyingToUser = computed(() =>
   userStore().entries.find((i) => i.user_id === replyChat.value?.user_id)
 )
+
+// functions
+function listenToImageLoaded() {
+  const images = chatItem.value?.querySelectorAll('.message img') || []
+
+  images.forEach((img) => {
+    img.addEventListener('load', () => {
+      emits('imgLoaded')
+    })
+  })
+}
+
+onMounted(() => {
+  listenToImageLoaded()
+})
+
+watch(() => props.chat, () => {
+  listenToImageLoaded()
+})
 </script>
 <style scoped lang="scss">
 .chat-item {
