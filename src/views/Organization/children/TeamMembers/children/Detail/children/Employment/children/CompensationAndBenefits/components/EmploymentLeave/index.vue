@@ -34,12 +34,13 @@
           </th>
         </tr>
       </template>
-      <template v-slot:body="row">
+      <template v-slot:body="row" v-if="enablePermission">
         <td class="px-3 py-3 border text-base">
-            <LeaveTypeForm :employmentLeave="row" @show-spiner="enableSpinner"/>
+            <LeaveTypeForm :employmentLeave="row" @show-spiner="enableSpinner" />
         </td>
         <td class="px-3 py-3 border text-base">
-            <UnitsForm :employmentLeave="row" @show-spiner="enableSpinner"/>
+            <UnitsForm :employmentLeave="row" @show-spiner="enableSpinner"
+              v-if="usePermission().hasPermission('Team Members.update-all')"/>
         </td>
         <td class="px-3 py-3 border text-base">
           <NextAccrualForm :employmentLeave="row" @show-spiner="enableSpinner"/>
@@ -57,14 +58,38 @@
           <PeddingApproval :employmentLeave="row" @show-spiner="enableSpinner"/>
         </td>
       </template>
+      <template v-slot:body="row" v-else>
+        <td class="px-3 py-3 border text-base h-[70px] w-[25%]">
+          <span>{{ row.leave_type }}</span>
+        </td>
+        <td class="px-3 py-3 border text-base">
+          <span>{{ row.units[0].toUpperCase() + row.units.slice(1) }}</span>
+        </td>
+        <td class="px-3 py-3 border text-base">
+          <span>{{ format(new Date(row.next_accrual), 'dd MMM yyyy') }}</span>
+        </td>
+        <td class="px-3 py-3 border text-base w-[5%]">
+          <span>{{ row.earned }}</span>
+        </td>
+        <td class="px-3 py-3 border text-base w-[5%]">
+          <span>{{ row.approved }}</span>
+        </td>
+        <td class="px-3 py-3 border text-base w-[5%]">
+          <span>{{ row.balance }}</span>
+        </td>
+        <td class="px-3 py-3 border text-base">
+          <span>{{ row.pending_approval }}</span>
+        </td>
+      </template>
     </Table>
 </template>
 <script setup lang="ts">
 //npm
-import { ref, type PropType } from 'vue'
+import { ref, type PropType, computed } from 'vue'
 import { Spinner } from 'flowbite-vue'
 import {useToast} from 'vue-toast-notification';
-  import 'vue-toast-notification/dist/theme-sugar.css';
+import 'vue-toast-notification/dist/theme-sugar.css';
+import { format } from 'date-fns'
 
 // atom components
 import Table from '@/components/atomic-design/atoms/Table.vue'
@@ -81,6 +106,8 @@ import PeddingApproval from './components/PendingApproval.vue'
 //type
 import type { User } from '@/types/User/User'
 import type { EmploymentLeave } from '@/types/Employment/EmploymentLeave'
+  //use
+  import usePermission from '@/composables/usePermission'
 
 
 
@@ -97,6 +124,10 @@ defineProps({
 })
 
 const busy = ref(false)
+
+const enablePermission = computed(() => {
+  return usePermission().hasPermission('Team Members.update-all')
+})
 
 function enableSpinner(value:any){
   busy.value = value
