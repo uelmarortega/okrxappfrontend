@@ -27,16 +27,22 @@
 //components
 import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
 
+//utils
+import type { PropType } from 'vue'
+
+//types
+import type { CoreValue } from '@/types/CoreValue/CoreValue'
+
 defineProps({
   coreValues: {
-    type: Array,
+    type: Array as PropType<Array<CoreValue>>,
     required: true,
   }
 })
 
 const emit = defineEmits(['selectCoreValue', 'deleteCoreValue', 'sorted'])
 
-function handleSorted(coreValues: Array<any>) {
+function handleSorted(coreValues: Array<CoreValue>) {
   let re_sorted = coreValues.map((i: any, index: number) => ({
     core_value_id: i.core_value_id,
     sort: index + 1,

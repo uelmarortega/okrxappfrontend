@@ -90,6 +90,12 @@ import { organizationStore } from '@/stores/organization/organization'
 import { authStore } from '@/stores/auth'
 import { coreValueStore } from '@/stores/organization/core_values'
 
+//types
+import type { CoreValue } from '@/types/CoreValue/CoreValue'
+import type { Industry } from '@/types/Industry/Industry'
+interface IsUpdated { is_updated: boolean }
+type CoreValueWithIsUpdated = CoreValue & IsUpdated
+
 const industriesOption = ref([])
 const toast = useToast()
 const coreValuesModal = ref<typeof CoreValuesModal | null>(null)
@@ -131,7 +137,7 @@ function handleAddIndustry(industry_id: number) {
   })
 }
 
-function handleRemoveIndustry(industry: any) {
+function handleRemoveIndustry(industry: Industry) {
   currentOrganization.value.industries = currentOrganization.value.industries.filter((ind: { industry_id: number }) => ind.industry_id !== industry.industry_id)
 
   updateOrganization({
@@ -167,11 +173,11 @@ function openCoreValueModal(coreValue: object | undefined) {
   coreValuesModal.value?.show()
 }
 
-function handleInputCoreValue(coreValue: any) {
+function handleInputCoreValue(coreValue: CoreValueWithIsUpdated) {
   if (!coreValue) { return }
 
   if (coreValue.is_updated) {
-    currentOrganization.value.core_values = currentOrganization.value.core_values.map((core_value: any) => {
+    currentOrganization.value.core_values = currentOrganization.value.core_values.map((core_value: CoreValue) => {
       return core_value.core_value_id === coreValue.core_value_id ? { ...core_value, title: coreValue.title, description: coreValue.description } : core_value
     })
   } else {
@@ -179,8 +185,7 @@ function handleInputCoreValue(coreValue: any) {
   }
 }
 
-function handleDeleteCoreValue(coreValue: any) {
-  console.log(coreValue)
+function handleDeleteCoreValue(coreValue: CoreValue) {
   Swal.fire({
     title: 'Delete this Core Value?',
     text: 'Are you sure?',
@@ -202,7 +207,7 @@ function handleDeleteCoreValue(coreValue: any) {
   })
 }
 
-function handleSorted(coreValues: Array<any>) {
+function handleSorted(coreValues: Array<CoreValue>) {
   coreValueStore().sort({
     sort_data: coreValues
   })
