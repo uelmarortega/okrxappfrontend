@@ -56,6 +56,11 @@ import { nextTick, ref } from 'vue';
 //store
 import { coreValueStore } from '@/stores/organization/core_values'
 
+//types
+import type { CoreValue } from '@/types/CoreValue/CoreValue'
+interface Count { count: number }
+type CoreValueWithCount = CoreValue & Count
+
 const emit = defineEmits(['updatedCoreValue'])
 
 const titleRef = ref<typeof Input>()
@@ -67,7 +72,7 @@ const selectCoreValueForm = ref(new Form({
   sort: 0
 }))
 
-function selectedCoreValue(coreValue: any) {
+function selectedCoreValue(coreValue: CoreValueWithCount) {
   if (coreValue) {
     selectCoreValueForm.value.update({
       core_value_id: coreValue.core_value_id,
