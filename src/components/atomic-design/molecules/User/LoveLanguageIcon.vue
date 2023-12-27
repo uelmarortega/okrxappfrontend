@@ -107,10 +107,6 @@ function fillScore() {
   scores.value.find((i) => {
     i.value = loveLanguage.value[i.condition]
   })
-
-  if (props.user.user_id == 4) {
-    console.log(scores)
-  }
 }
 
 onMounted(() => {

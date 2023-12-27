@@ -31,7 +31,7 @@ const props = defineProps({
   }
 })
 
-const emit = defineEmits(['update:modelValue'])
+const emit = defineEmits(['update:modelValue', 'change'])
 
 const days = computed(() => useDays().days.value)
 
@@ -54,5 +54,6 @@ function setAsActive(day) {
   } else {
     props.modelValue.push(day)
   }
+  emit('change')
 }
 </script>

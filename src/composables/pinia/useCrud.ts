@@ -389,6 +389,16 @@ export default function useCrud(options: {
     })
   }
 
+  /**
+   * Clear entries
+   */
+  function clear() {
+    console.log('clearing', entries.value)
+    entries.value = []
+    subscription_channels.value = []
+    fetch_histories.value = []
+  }
+
   return {
     entries,
     subscription_channels,
@@ -398,6 +408,7 @@ export default function useCrud(options: {
     insert,
     merge,
     remove,
+    clear,
 
     // Http methods
     get,

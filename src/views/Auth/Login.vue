@@ -16,12 +16,9 @@ export default {
 <script setup lang="ts">
 // npm dependencies
 import { onMounted } from 'vue'
-//import { useRoute } from 'vue-router';
 
 // store
 import { authStore } from '@/stores/auth'
-
-//const route = useRoute()
 
 onMounted(async () => {
   const url = await authStore().getRedirectUrl(import.meta.env.VITE_USE_GOTEAM_APP_LOGIN !== 'true')

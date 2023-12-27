@@ -6,10 +6,8 @@
         <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
       </div>
 
-      <div class="mt-5">
-        <center>
+      <div class="mt-5 text-center">
           <ButtonGroup v-model="goalCategory" :options="goalCategoryOptions" size="sm" class="w-[200px]" />
-        </center>
       </div>
 
       <div class="p-3">
@@ -34,6 +32,7 @@
 <script setup lang="ts">
 //npm dependencies
 import { ref } from 'vue'
+import { Spinner } from 'flowbite-vue'
 
 // common components
 import Modal from '@/components/atomic-design/molecules/Modal.vue'
