@@ -15,6 +15,7 @@ import { employmentRequirementStore } from './employment/employment_requirement'
 import { employmentProfileStore } from './employment/employment_profiles'
 import { birdProfileStore } from './bird_profile'
 import { loveLanguageStore } from './love_language'
+import { employmentLeaveStore } from './employment/employment_leaves'
 
 export const userStore = defineStore('user', () => {
   const crud = useCrud({
@@ -44,7 +45,12 @@ export const userStore = defineStore('user', () => {
       if(user.love_language) {
         loveLanguageStore().insert(user.love_language)
       }
-
+      if(user.employment_leaves){
+        user.employment_leaves.forEach((i:any) => {
+          employmentLeaveStore().insert(i)
+        })
+     
+      }
     }
   })
 
