@@ -181,6 +181,7 @@ function handleRemoveClient() {
 function handleSelectEmployee(user: User) {
   props.form.user = user
   props.form.user_id = user.user_id
+  props.form.role = user.profile?.role
   employeeFullName.value = user.profile?.full_name!
   selectedUserIds.value.push(user.user_id)
 

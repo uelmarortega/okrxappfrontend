@@ -16,9 +16,8 @@
         <RetrospectiveUserControls :retrospective="retrospective" class="border-r mr-3" />
         <SessionTimer class="mr-3" />
         <SessionControls
-          v-if="authRetrospectiveUser"
           isNotRecurring
-          :role="authRetrospectiveUser.role"
+          :role="authRetrospectiveUser?.role || 'guest'"
           :sessionableId="retrospective.retrospective_id"
           sessionableType="retrospective"
         />
@@ -114,7 +113,6 @@ function fetch() {
       eager_loads: [
         'retrospectiveUsers.user.profile',
         'videoRoom',
-        'todaysSession',
         'latestSession',
         'countdownTimer',
         'questionForm.formFields.formResponses',

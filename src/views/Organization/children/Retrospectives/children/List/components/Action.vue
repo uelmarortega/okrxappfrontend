@@ -1,6 +1,6 @@
 <template>
   <div class="flex items-center justify-end">
-    <JoinBtn :sessionableId="retrospective.retrospective_id" :sessionableType="Model.Retrospective" />
+    <JoinBtn :sessionableId="retrospective.retrospective_id" :sessionableType="Model.Retrospective" isNotRecurring />
     <router-link :to="{ name: 'retrospective', params: { retrospective_id: retrospective.retrospective_id } }"
       class="whitespace-nowrap border px-3 py-1 rounded text-primary bg-white">
       View

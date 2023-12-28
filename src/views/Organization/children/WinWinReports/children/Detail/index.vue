@@ -20,6 +20,10 @@
                     </div>
                     <div class="ml-auto flex items-center">
                       <SessionTimer class="mr-3" />
+                      <Button v-if="useWinWinReport().checkIfAuthCanEdit(winWinReport)" :to="{ name: 'win_win_reports.edit', params: { win_win_report_id: winWinReport.win_win_report_id } }" variant="light" class="mr-2">
+                        <Fa :icon="['fal', 'pen']" class="mr-2" />
+                        Edit
+                      </Button>
                       <SessionControls
                         v-if="role"
                         :role="role"
@@ -109,11 +113,13 @@ import SessionControls from '@/components/atomic-design/organisms/SessionControl
 import SessionTimer from '@/components/atomic-design/organisms/Timer/SessionTimer/index.vue'
 import LoadingIndicator from '@/components/atomic-design/molecules/LoadingIndicator.vue'
 import UnableToAccessPage from '@/components/atomic-design/atoms/UnableToAccessPage.vue'
+import Button from '@/components/atomic-design/atoms/Button.vue'
 
 // relative components
 import Macros from './components/Macros/index.vue'
 import TeamMemberAvatar from './components/TeamMemberAvatar.vue'
 import Facilitator from './components/Facilitator.vue'
+import useWinWinReport from '@/composables/utils/WinWinReport/useWinWinReport'
 
 // states
 const isLoaded = ref(false)

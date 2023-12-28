@@ -11,6 +11,7 @@ import { retrospectiveEntryStore } from './retrospective_entry'
 import { retrospectiveActionItemStore } from './retrospective_action_item'
 import { retrospectiveFormatStore } from './retrospective_format'
 import useEmojiReactionListener from '@/composables/utils/Emoji/useEmojiReactionListener'
+import type { Ref } from 'vue'
 
 export const retrospectiveStore = defineStore('retrospective', () => {
   const crud = useCrud({
@@ -80,7 +81,7 @@ export const retrospectiveStore = defineStore('retrospective', () => {
 
   return {
     ...crud,
-    entries: crud.entries.value as Retrospective[],
+    entries: crud.entries as Ref<Retrospective[]>,
     listen,
     generateQuestionForm
   }
