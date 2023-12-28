@@ -17,6 +17,8 @@
         <SessionTimer class="mr-3" />
         <SessionControls
           isNotRecurring
+          isDefaultEmojiHidden
+          isChatDisabled
           :role="authRetrospectiveUser?.role || 'guest'"
           :sessionableId="retrospective.retrospective_id"
           sessionableType="retrospective"
@@ -28,7 +30,7 @@
         <div class="p-4" v-if="session">
           <Navigation :session="session" :retrospective="retrospective" />
         </div>
-        <div class="flex-1 relative">
+        <div class="flex-1 relative" :class="session?.status === SessionStatus.InProgress ? 'mb-[35px]' : ''">
           <PerfectScrollbar class="!absolute w-full h-full flex flex-col">
             <router-view v-if="session" :retrospective="retrospective" />
             <div v-else class="absolute-center">
@@ -82,6 +84,7 @@ import Participants from './components/Participants/index.vue'
 import Navigation from './components/Navigation/index.vue'
 import RetrospectiveUserControls from './components/RetrospectiveUserControls/index.vue'
 import useRetrospective from '@/composables/utils/Retrospective/useRetrospective'
+import SessionStatus from '@/enum/modules/session/SessionStatus'
 
 // states
 const isLoaded = ref(false)

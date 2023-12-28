@@ -3,7 +3,7 @@
     @click="submit"
     :disabled="form.busy"
     class="py-2 px-3 border rounded"
-    :class="emojiReaction ? 'text-primary' : 'text-gray-500'"
+    :class="(emojiReaction ? 'text-primary' : (isVoteAllocationReached ? 'text-gray-300' : 'text-gray-500 hover:text-primary'))"
   >
     <Fa :icon="['fas', 'thumbs-up']" />
   </button>
@@ -23,7 +23,10 @@ const props = defineProps({
   retrospectiveEntry: {
     type: Object as PropType<RetrospectiveEntry>,
     required: true
-  }
+  },
+  isVoteAllocationReached: {
+    type: Boolean,
+  },
 })
 
 // state
@@ -53,7 +56,7 @@ const emojiReaction = computed(() =>
 function submit() {
   if (emojiReaction.value) {
     emojiReactionStore().delete(emojiReaction.value.emoji_reaction_id)
-  } else {
+  } else if(!props.isVoteAllocationReached) {
     form.value.reactionable_id = props.retrospectiveEntry.retrospective_entry_id
     form.value.reactionable_type = 'retrospective_entry'
     form.value.user_id = authStore().user?.user_id
