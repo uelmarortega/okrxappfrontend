@@ -88,6 +88,7 @@ const startDate = computed(() => {
     case 'specific-range':
       return props.winWinReport.huddle_setting?.start_date || props.winWinReport.period_start_date
   }
+  return
 })
 const endDate = computed(() => {
   switch(props.winWinReport.huddle_setting?.scope) {
@@ -97,6 +98,7 @@ const endDate = computed(() => {
     case 'specific-range':
       return props.winWinReport.huddle_setting?.end_date || props.winWinReport.period_end_date
   }
+  return
 })
 const query = computed(() => ({
   eager_loads: ['schedule', 'department', 'userAttendance'],
