@@ -4,7 +4,7 @@
       <div class="grow flex">
         <div class="flex-1 relative">
           <PerfectScrollbar class="!absolute w-full h-full flex flex-col">
-            <div class="mb-3">
+            <div class="p-4">
               <BreadCrumb />
             </div>
 

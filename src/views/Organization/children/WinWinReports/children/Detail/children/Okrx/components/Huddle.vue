@@ -23,8 +23,8 @@ import type { Huddle } from '@/types/Huddle/Huddle';
 import type { WinWinReport } from '@/types/WinWinReport/WinWinReport';
 
 // common components
-import UserAvatarGroup from '@/components/atomic-design/molecules/UserAvatarGroup.vue';
 import Brainstorm from '@/components/atomic-design/molecules/Okrx/Brainstorm/index.vue'
+import UserAvatarGroup from '@/components/atomic-design/molecules/UserAvatarGroup.vue';
 
 const props = defineProps({
   winWinReport: {
