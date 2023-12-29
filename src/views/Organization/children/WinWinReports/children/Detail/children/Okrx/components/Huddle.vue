@@ -39,5 +39,5 @@ const props = defineProps({
 
 // computed
 const query = computed(() => ({ include_retired: true, date_range: { from: format(parseISO(props.winWinReport.period_start_date), 'yyyy-MM-dd'), to: format(parseISO(props.winWinReport.period_end_date), 'yyyy-MM-dd') } }))
-const users = computed(() => props.huddle.limited_huddle_users?.map(i => i.user))
+const users = computed(() => props.huddle.limited_huddle_users?.map(i => i.user) || [])
 </script>
