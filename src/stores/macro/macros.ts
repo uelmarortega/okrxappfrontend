@@ -8,7 +8,7 @@ export const macrosStore = defineStore('macro', () => {
       identifier: 'macro_id',
       path: 'macros'
     },
-    allowComplexProps: false,
+    allowComplexProps: ['meta'],
   })
 
   return {

@@ -101,7 +101,7 @@ export default function useCrud(options: {
     params?: any,
     abort_controller?: AbortController | null,
     use_fetch_history?: boolean
-  ) => {
+  ): Promise<any> => {
     return new Promise((resolve, reject) => {
       /**
        * If use_fetch_history is true, we will only fetch the data if the params doesn't exist in the fetch_histories
