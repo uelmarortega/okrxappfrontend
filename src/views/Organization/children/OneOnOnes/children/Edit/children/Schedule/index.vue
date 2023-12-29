@@ -1,13 +1,16 @@
 <template>
   <div>
-    <h6 class="mb-4 font-normal text-gray-900">Schedule</h6>
-    <div class="space-y-4">
+    <div v-if="schedule" class="space-y-4">
+      <h6 class="font-normal text-gray-900">Schedule</h6>
+      <div class="text-gray-600 font-normal">
+        Date, time and frequency that the 1on1 is happening
+      </div>
       <div class="space-y-2">
         <label for="date_time" class="text-[.875rem] leading-normal text-gray-600 font-normal">
           Time
         </label>
         <div class="flex items-start space-x-2" id="date_time">
-          <TimeSelect v-model:start-time="start_time" v-model:end-time="end_time" />
+          <TimeSelect @change="updateSchedule" v-model:start-time="form.start_time" v-model:end-time="form.end_time" />
         </div>
       </div>
       <div class="space-y-2">
@@ -15,106 +18,93 @@
           Frequency
         </label>
         <div>
-          <Frequency :form="form" />
+          <Frequency @change="updateSchedule" :form="form" />
+        </div>
+        <div v-if="schedule && !form.is_recurring" class="space-y-2 w-1/3">
+          <label for="start_date" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+            Start Date
+          </label>
+          <DatePicker id="start_date" @dayClick="updateSchedule" :form="form" field="start_date" :min-date="new Date()" />
         </div>
       </div>
     </div>
+    <CreateSchedule v-else-if="oneOnOne" :oneOnOne="oneOnOne" />
   </div>
 </template>
 
 <script setup lang="ts">
-//components
-import TimeSelect from '@/components/atomic-design/molecules/TimeSelect.vue'
-import Frequency from '@/components/atomic-design/molecules/Frequency.vue'
-
 //utils
-import { computed, watch } from 'vue'
+import { computed, watch, type PropType } from 'vue'
 import { useToast } from 'vue-toast-notification'
 import 'vue-toast-notification/dist/theme-bootstrap.css'
+import { useRoute } from 'vue-router'
 
 //store
 import { scheduleStore } from '@/stores/schedule/schedule'
+import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
+
+// common components
+import TimeSelect from '@/components/atomic-design/molecules/TimeSelect.vue'
+import Frequency from '@/components/atomic-design/molecules/Frequency.vue'
+import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
+
+// relative components
+import CreateSchedule from './components/CreateSchedule.vue'
+import Model from '@/enum/modules/Model'
 
 const props = defineProps({
   form: {
-    type: Object,
+    type: Object as PropType<Form>,
     required: true
   }
 })
 
 const toast = useToast()
+const route = useRoute()
 
-const start_time = computed({
-  get() {
-    return props.form.start_time
-  },
-  set(start_time: string) {
-    props.form.start_time = start_time
-    updateSchedule({ start_time }, 'Start Time Updated')
+const oneOnOne = computed(() => oneOnOneStore().entries.find(i => i.one_on_one_id == Number(route.params.one_on_one_id)))
+
+const schedule = computed(() => scheduleStore().entries.find(i => i.scheduleable_type == Model.OneOnOne && i.scheduleable_id == oneOnOne.value?.one_on_one_id))
+
+let abortController: AbortController
+
+function updateSchedule() {
+  if (abortController) {
+    abortController.abort()
   }
-})
+  abortController = new AbortController()
 
-const end_time = computed({
-  get() {
-    return props.form.end_time
-  },
-  set(end_time: string) {
-    props.form.end_time = end_time
-    updateSchedule({ end_time }, 'End Time Updated')
-  }
-})
-
-function updateSchedule(details: {}, message: string) {
   scheduleStore()
     .patch(
-      Number(props.form.schedule_id),
-      new Form({ ...details })
+      Number(schedule.value?.schedule_id),
+      props.form,
+      abortController
     )
     .then(() => {
-      toast.success(message, {
+      toast.success('Schedule Updated', {
         position: 'top-right',
       })
     })
-    .catch(() => {
-      toast.error('Something went wrong.', {
-        position: 'top-right',
-      })
+    .catch((error) => {
+      if (error.response?.status == 500) {
+        toast.error('Something went wrong.', {
+          position: 'top-right',
+        })
+      }
     })
 }
 
-watch(() => props.form.is_recurring, () => {
-  updateSchedule({
-    ...props.form.is_recurring,
-    ...props.form.frequency,
-    ...props.form.frequency_number,
-    ...props.form.frequency_on,
-    ...props.form.frequency_days,
-  }, 'Schedule Updated')
-})
-
-watch(() => props.form.frequency, () => {
-  updateSchedule({
-    ...props.form.frequency,
-  }, 'Schedule Updated')
-})
-
-watch(() => props.form.frequency_number, () => {
-  updateSchedule({
-    ...props.form.frequency_number,
-  }, 'Schedule Updated')
-})
-
-watch(() => props.form.frequency_on, () => {
-  updateSchedule({
-    ...props.form.frequency_on,
-  }, 'Schedule Updated')
-})
-
-watch(() => props.form.frequency_days, (frequency_days) => {
-  console.log(props.form.frequency_days)
-  updateSchedule({
-    frequency_days: frequency_days,
-  }, 'Schedule Updated')
-}, { deep: true })
+watch(() => schedule.value, () => {
+  if (schedule.value) {
+    props.form.start_date = schedule.value.start_date
+    props.form.start_time = schedule.value.start_time
+    props.form.end_time = schedule.value.end_time
+    props.form.is_recurring = schedule.value.is_recurring
+    props.form.frequency = schedule.value.frequency
+    props.form.frequency_number = schedule.value.frequency_number
+    props.form.frequency_on = schedule.value.frequency_on
+    props.form.frequency_days = schedule.value.frequency_days
+  }
+}, { immediate: true })
 
 </script>

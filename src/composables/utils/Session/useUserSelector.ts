@@ -27,9 +27,15 @@ export default function useUserSelector(user_id: number) {
 
   // methods
   function selectUser() {
-    sessionStore().setMeta({
-      current_user_id: user_id
-    })
+    if (sessionStore().meta?.current_user_id !== user_id) {
+      sessionStore().setMeta({
+        current_user_id: user_id
+      })
+    } else {
+      sessionStore().setMeta({
+        current_user_id: null
+      })
+    }
   }
 
   return {

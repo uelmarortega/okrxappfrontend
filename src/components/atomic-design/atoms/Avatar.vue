@@ -1,5 +1,5 @@
 <template>
-  <img v-if="isImageLoaded" class="rounded-full border" :src="value" :style="{
+  <img class="rounded-full border" :src="value" :style="{
     minWidth: `${props.size}px`,
     minHeight: `${props.size}px`,
     fontSize: `${props.size / 2.5}px`

@@ -43,8 +43,9 @@ import Introduction from './components/Introduction.vue'
 import RetroEntries from './components/RetroEntries.vue'
 import Voting from './components/Voting.vue'
 import ActionItems from './components/ActionItems.vue'
+import SessionStatus from '@/enum/modules/session/SessionStatus'
 
-defineProps({
+const props = defineProps({
   retrospective: {
     type: Object as PropType<Retrospective>,
     required: true
@@ -77,13 +78,19 @@ const currentStepIndex = computed(() => {
 })
 
 onMounted(() => {
-  sessionStore().setMeta({
-    current_page: route.name
-  })
+  if (props.session.status == SessionStatus.InProgress) {
+    if (currentPage.value == null) {
+      sessionStore().setMeta({
+        current_page: 'retrospective.introduction'  
+      })
+    } else {
+      router.replace({ name: currentPage.value })
+    }
+  }
 })
 
 watch(
-  () => currentPage.value,
+  () => [currentPage.value, props.session.status, props.session.session_id],
   () => {
     router.replace({ name: currentPage.value })
   }

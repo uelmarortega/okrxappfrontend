@@ -25,6 +25,8 @@
         Remove from Calendar
       </button>
     </div>
+
+    <RemoveScheduleDialog :schedule="schedule" ref="removeScheduleDialog" />
   </div>
   <div v-else class="px-2 pb-2">
     <LoaderPlaceholder />
@@ -37,6 +39,9 @@ import { format } from 'date-fns';
 
 // composables
 import { useDateFormatter } from '@/composables/utils/useDateFormatter';
+
+// enums
+import Model from '@/enum/modules/Model';
 
 // types
 import type { Schedule } from '@/types/Schedule/Schedule';
@@ -60,7 +65,7 @@ import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholde
 // relative components
 import Participants from './components/Participants/index.vue'
 import Link from './components/Link.vue';
-import Model from '@/enum/modules/Model';
+import RemoveScheduleDialog from './components/RemoveScheduleDialog.vue'
 
 const props = defineProps({
   schedule: {
@@ -72,10 +77,11 @@ const props = defineProps({
     required: true
   },
 })
+const emits = defineEmits(['loaded', 'hidePopover'])
 
 // state
 const isLoading = ref(true)
-const emits = defineEmits(['loaded', 'hidePopover'])
+const removeScheduleDialog = ref<InstanceType<typeof RemoveScheduleDialog>>()
 
 // methods
 async function fetch() {
@@ -119,7 +125,7 @@ async function fetch() {
   })
 }
 function remove() {
-  // 
+  removeScheduleDialog.value?.show()
 }
 
 onBeforeMount(() => {

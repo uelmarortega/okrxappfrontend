@@ -4,6 +4,7 @@
       ref="input"
       v-model="form[field]"
       @keydown="form.errors.clear(field)"
+      @change="form.errors.clear(field)"
       :disabled="disabled"
       :class="
         (form.errors && form.errors.has(field) ? ' !border-danger focus:ring-red-300' : '') +

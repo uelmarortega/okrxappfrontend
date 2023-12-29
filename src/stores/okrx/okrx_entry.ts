@@ -1,6 +1,8 @@
 import useCrud from '@/composables/pinia/useCrud'
 import { defineStore } from 'pinia'
 import type { Channel } from 'laravel-echo'
+import type { Ref } from 'vue'
+import type { OkrxEntry } from '@/types/Okrx/OkrxEntry'
 
 export const okrxEntryStore = defineStore('okrx_entry', () => {
   const crud = useCrud({
@@ -29,6 +31,7 @@ export const okrxEntryStore = defineStore('okrx_entry', () => {
 
   return {
     ...crud,
+    entries: crud.entries as Ref<OkrxEntry[]>,
     listen
   }
 })

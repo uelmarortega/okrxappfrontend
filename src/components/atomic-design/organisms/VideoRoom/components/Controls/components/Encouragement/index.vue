@@ -42,7 +42,7 @@ const props = defineProps({
   isShownByDefault: {
     type: Boolean,
     default: true
-  }
+  },
 })
 
 // state

@@ -36,6 +36,8 @@ import Frequency from '@/components/atomic-design/molecules/Frequency.vue'
 // relative components
 import Participants from './components/Participants/index.vue'
 import DateTime from '../../../../../DateTime/index.vue'
+import ScheduleFrequency from '@/enum/modules/schedule/ScheduleFrequency'
+import useDays from '@/composables/utils/Schedule/useDays'
 
 const props = defineProps({
   form: {
@@ -55,5 +57,10 @@ onMounted(() => {
       role: 'leader'
     }
   ]
+
+  props.form.is_recurring = true
+  props.form.frequency = ScheduleFrequency.Week
+  props.form.frequency_number = 1
+  props.form.frequency_days = useDays().weekDays.value
 })
 </script>

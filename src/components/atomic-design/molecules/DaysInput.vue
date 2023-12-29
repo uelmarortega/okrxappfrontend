@@ -12,6 +12,12 @@
 </template>
 
 <script setup>
+// npm dependencies
+import { computed } from 'vue';
+
+// composables
+import useDays from '@/composables/utils/Schedule/useDays';
+
 import Day from '@/components/atomic-design/atoms/Day.vue'
 
 const props = defineProps({
@@ -25,17 +31,9 @@ const props = defineProps({
   }
 })
 
-const emit = defineEmits(['update:modelValue'])
+const emit = defineEmits(['update:modelValue', 'change'])
 
-const days = [
-  { alias: 'M', name: 'Monday', day_of_week: 'day-2' },
-  { alias: 'T', name: 'Tuesday', day_of_week: 'day-3' },
-  { alias: 'W', name: 'Wednesday', day_of_week: 'day-4' },
-  { alias: 'Th', name: 'Thursday', day_of_week: 'day-5' },
-  { alias: 'F', name: 'Friday', day_of_week: 'day-6' },
-  { alias: 'Sa', name: 'Saturday', day_of_week: 'day-7' },
-  { alias: 'Su', name: 'Sunday', day_of_week: 'day-1' }
-]
+const days = computed(() => useDays().days.value)
 
 function isActive(currentDay) {
   return props.modelValue.find((day) => day.name == currentDay.name) != null
@@ -56,5 +54,6 @@ function setAsActive(day) {
   } else {
     props.modelValue.push(day)
   }
+  emit('change')
 }
 </script>

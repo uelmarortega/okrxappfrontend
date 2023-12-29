@@ -15,6 +15,7 @@ import { employmentRequirementStore } from './employment/employment_requirement'
 import { employmentProfileStore } from './employment/employment_profiles'
 import { birdProfileStore } from './bird_profile'
 import { loveLanguageStore } from './love_language'
+import type { Ref } from 'vue'
 
 export const userStore = defineStore('user', () => {
   const crud = useCrud({
@@ -142,7 +143,7 @@ export const userStore = defineStore('user', () => {
     ...crud,
     acknowledgeAvatar,
     removeAvatar,
-    entries: crud.entries.value as User[],
+    entries: crud.entries as Ref<User[]>,
     deactivateUser,
     reactivateUser,
     resendInvitation

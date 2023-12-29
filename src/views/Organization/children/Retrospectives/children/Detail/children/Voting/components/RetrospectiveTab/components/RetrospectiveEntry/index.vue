@@ -7,7 +7,7 @@
     </div>
     <div class="flex mt-2">
       <div class="ml-auto">
-        <Vote :retrospective-entry="retrospectiveEntry" />
+        <Vote :retrospective-entry="retrospectiveEntry" :isVoteAllocationReached="isVoteAllocationReached" />
       </div>
     </div>
   </div>
@@ -26,6 +26,9 @@ defineProps({
   retrospectiveEntry: {
     type: Object as PropType<RetrospectiveEntry>,
     required: true
-  }
+  },
+  isVoteAllocationReached: {
+    type: Boolean,
+  },
 })
 </script>

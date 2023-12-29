@@ -12,14 +12,14 @@
         <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
           Employee Name
         </label>
-        <SearchSelect ref="searchSelect" label="Team Member" @selectedItem="handleSelectedMember" />
+        <SearchSelect ref="leaderSearchSelect" label="Team Member" :form="form" field="user_id" @clearItem="form.user_id = null" @selectedItem="handleSelectedMember" />
       </div>
 
       <div class="py-2 w-[50%]">
         <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
           Reviewer/Facilitator
         </label>
-        <SearchSelect ref="searchSelect" label="Team Member" @selectedItem="handleSelectedLeader" />
+        <SearchSelect ref="searchSelect" label="Team Member" :form="form" field="facilitator_id" @clearItem="form.facilitator_id = null" @selectedItem="handleSelectedLeader" />
       </div>
     </div>
 
@@ -32,11 +32,11 @@
       </div>
 
       <div class="py-2 w-[50%]">
-        <label for="employment_start_date" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+        <label for="employment_date" class="text-[.875rem] leading-normal text-gray-600 font-normal">
           Employment Start Date
         </label>
 
-        <FormInput :form="form" field="employment_start_date" type="date"
+        <FormInput :form="form" field="employment_date" type="date"
           class="bg-white bg-white border-gray-300 text-gray-900 text-base rounded-[0.35rem]" />
       </div>
     </div>
@@ -67,6 +67,8 @@ import SearchSelect from '@/components/atomic-design/molecules/User/SearchSelect
 
 // relative components
 import DateTime from '../../../../../DateTime/index.vue'
+import { onMounted, ref } from 'vue';
+import { authStore } from '@/stores/auth';
 
 const props = defineProps({
   form: {
@@ -78,6 +80,9 @@ const props = defineProps({
     required: true
   }
 })
+
+// state
+const leaderSearchSelect = ref<InstanceType <typeof SearchSelect>>()
 
 function handleSelectedMember(item: any) {
   props.participants.users.push({
@@ -106,12 +111,12 @@ function handleSelectedLeader(item: any) {
 // props.form.role = null
 //}
 
-// onMounted(() => {
-//   props.participants.users = [
-//     {
-//       user: authStore().user,
-//       role: 'leader'
-//     }
-//   ]
-// })
+onMounted(() => {
+  leaderSearchSelect.value?.select(authStore().user)
+  
+  props.form.is_recurring = false
+  props.form.frequency = null
+  props.form.frequency_number = 1
+  props.form.frequency_days = null
+})
 </script>

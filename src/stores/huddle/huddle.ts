@@ -19,6 +19,9 @@ export const huddleStore = defineStore('huddle', () => {
       if (huddle.huddle_users) {
         huddleUserStore().merge(huddle.huddle_users)
       }
+      if (huddle.current_huddle_user) {
+        huddleUserStore().insert(huddle.current_huddle_user)
+      }
       if(huddle.auth_huddle_user) {
         huddleUserStore().insert(huddle.auth_huddle_user)
       }

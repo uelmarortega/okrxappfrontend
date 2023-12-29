@@ -6,9 +6,9 @@ const configuration = new Configuration({
 
 const openai = new OpenAIApi(configuration);
 
-const prompt = async (prompt, options) => {
+const prompt = async (prompt: any, options: any) => {
     try {
-        var current_response_index = 0
+        let current_response_index = 0
         
         await openai.createCompletion({
             model: "text-davinci-003",
@@ -17,11 +17,11 @@ const prompt = async (prompt, options) => {
             max_tokens: 1709,
             stream: true,
         }, { ...options, responseType: 'stream', onDownloadProgress: (data) => {
-            var responses = data.currentTarget.response.split('\n\n')
+            const responses = data.currentTarget.response.split('\n\n')
             responses.splice(responses.length - 1, 1)
 
-            for(var i = current_response_index; i < responses.length; i++) {
-                var response = responses[i]
+            for(let i = current_response_index; i < responses.length; i++) {
+                let response = responses[i]
                 response = response.replace('data: ', '')
                 try {
                     response = JSON.parse(response)
@@ -39,10 +39,10 @@ const prompt = async (prompt, options) => {
         } });
 
         options.done()
-    } catch (error) {
+    } catch (error: any) {
         if (error.response?.status) {
             console.error(error.response.status, error.message);
-            error.response.data.on('data', data => {
+            error.response.data.on('data', (data: any) => {
                 const message = data.toString();
                 try {
                     const parsed = JSON.parse(message);

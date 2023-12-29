@@ -4,12 +4,24 @@
     <h6 class="text-gray-600 font-normal mb-6">
       Date, time and frequency that the huddle is happening
     </h6>
-    <div class="space-y-4">
+    <div class="space-y-4" v-if="schedule || form.reschedule">
+      <div v-if="!schedule" class="space-y-2 w-1/3">
+        <label for="start_date" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+          Start Date
+        </label>
+        <DatePicker id="start_date" :form="form" field="start_date" :min-date="new Date()" />
+      </div>
       <div class="space-y-2">
         <label for="frequency" class="text-[.875rem] leading-normal text-gray-600 font-normal">
           Frequency
         </label>
         <Frequency id="frequency" :form="form" />
+      </div>
+      <div v-if="schedule && !form.is_recurring" class="space-y-2 w-1/3">
+        <label for="start_date" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+          Start Date
+        </label>
+        <DatePicker id="start_date" :form="form" field="start_date" :min-date="new Date()" />
       </div>
 
       <div class="space-y-2">
@@ -55,20 +67,51 @@
         </p>
       </div>
     </div>
+    <div class="space-y-4 bg-gray-100 p-4 rounded" v-else>
+      <div>
+        <p class="text-base text-gray-500 font-normal">
+          This huddle is does not have a schedule.
+        </p>
+        <Button @click="form.reschedule = true" class="mt-4" type="button" variant="primary">
+          <Fa :icon="['fal', 'calendar']" class="mr-3"/>
+          Reschedule
+        </Button>
+      </div>
+    </div>
   </div>
 </template>
+<script setup lang="ts">
+// npm dependencies
+import { computed } from 'vue'
+import { Button } from 'flowbite-vue'
+import { useRoute } from 'vue-router'
+// @ts-ignore
+import { HasError } from 'vform/src/components/tailwind'
 
-<script setup>
+// stores
+import { scheduleStore } from '@/stores/schedule/schedule'
+import { huddleStore } from '@/stores/huddle/huddle'
+
+// enums
+import Model from '@/enum/modules/Model'
+
+// common components
 import YesNoToggle from '@/components/atomic-design/atoms/YesNoToggle.vue'
 import InputMinute from '@/components/atomic-design/molecules/InputMinute.vue'
 import TimeSelect from '@/components/atomic-design/molecules/TimeSelect.vue'
 import Frequency from '@/components/atomic-design/molecules/Frequency.vue'
-import { HasError } from 'vform/src/components/tailwind'
+import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
 
 defineProps({
   form: {
     type: Object,
     required: true
-  }
+  },
 })
+
+const route = useRoute()
+
+// computed
+const huddle = computed(() => huddleStore().entries.find(i=> i.huddle_id === Number(route.params.huddle_id)))
+const schedule = computed(() => scheduleStore().entries.find(i => i.scheduleable_id === huddle.value?.huddle_id && i.scheduleable_type === Model.Huddle))
 </script>

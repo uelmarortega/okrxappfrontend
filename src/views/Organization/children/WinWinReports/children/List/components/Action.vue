@@ -1,6 +1,6 @@
 <template>
   <div class="flex items-center justify-end">
-    <JoinBtn :sessionableId="winWinReport.win_win_report_id" :sessionableType="Model.WinWinReport" />
+    <JoinBtn :sessionableId="winWinReport.win_win_report_id" :sessionableType="Model.WinWinReport" isNotRecurring />
     <router-link :to="{ name: 'win_win_report.huddle_statistics', params: { win_win_report_id: winWinReport.win_win_report_id } }"
       class="whitespace-nowrap border px-3 py-1 rounded text-primary bg-white">
       View
