@@ -11,9 +11,10 @@
       <div v-html="text"></div>
     </div>
     <div v-else>
-      <button type="button" @click="openEditTextModal" class="flex items-center justify-center px-2 py-1 text-gray-700 font-normal">
+      <button type="button" @click="openEditTextModal"
+        class="capitalize flex items-center justify-center px-2 py-1 text-gray-700 font-normal border-none outline-none ring-0">
         <Fa :icon="['fal', 'pen']" class="mr-3" />
-        Write you company {{ placeholder }}
+        Write your company {{ placeholder }}
       </button>
     </div>
   </div>
