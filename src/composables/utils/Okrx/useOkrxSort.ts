@@ -59,6 +59,11 @@ export default function useOkrxSort() {
       if (okrx.goal) {
         data.objective_statement = okrx.goal
         data.key_result_statement = okrx.outcome
+        data.action = okrx.action
+        data.measure = okrx.measure
+        data.measurement_type = okrx.measurement_type
+        data.start_value = okrx.start_value
+        data.target_value = okrx.target_value
         data.type = OkrxType.Okr
         data.status = Status.Draft
       } else {

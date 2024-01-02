@@ -5,7 +5,7 @@
         <div class="text-lg mb-4">
           Top Priorities
         </div>
-        <HuddleSearchSelect ref="huddleSelect" id="client" :query="{ member_user_id: memberOneOnOneUser?.user_id }" @selectedItem="handleSelectedHuddle" useSlot notClearable>
+        <HuddleSearchSelect ref="huddleSelect" id="client" @selectedItem="handleSelectedHuddle" :query="query" useSlot notClearable>
           <template v-slot:default="item">
             <div class="block space-y-1">
               <p>{{ item.name }}</p>
@@ -14,8 +14,11 @@
           </template>
         </HuddleSearchSelect>
       </div>
-      <div class="p-4 mb-5">
+      <div class="p-4 mb-5" v-if="taskPriorityFormat === '1-3-5-model'">
         <V135Model v-if="authHuddleUser" :huddleUser="authHuddleUser" :date="format(oneOnOneStore().currentDate, 'yyyy-MM-dd')" />
+      </div>
+      <div v-else class="text-gray-500 p-3">
+        Only 1-3-5 Model is supported at the moment.
       </div>
     </div>
     <div v-else class="p-4">
@@ -64,6 +67,10 @@ const macro = computed(() => macrosStore().entries.find(i => i.macroable_id === 
   i.macroable_type === Model.OneOnOne &&
   i.name === MacroName.top_priorities))
 const authHuddleUser = computed(() => huddleUserStore().entries.find(i => i.huddle_id === macro.value?.meta?.huddle_id && i.user_id === memberOneOnOneUser.value?.user_id))
+const query = computed(() => ({ member_user_id: memberOneOnOneUser.value?.user_id }))
+const taskPriorityFormat = computed(
+  () => authHuddleUser?.value?.task_priority_format || huddleStore().entries.find(i => i.huddle_id === macro.value?.meta?.huddle_id)?.task_priority_format
+)
 
 // state
 const isLoaded = ref(false)
