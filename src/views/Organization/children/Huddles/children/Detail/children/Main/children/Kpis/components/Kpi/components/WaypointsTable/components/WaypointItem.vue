@@ -1,32 +1,30 @@
 <template>
-  <tr class="waypoint-create-form text-center">
-    <td class="border-r border-b relative">
+  <tr class="waypoint-create-form text-center relative">
+    <td class="border-r border-b">
       <div v-if="index == 0" @click="$emit('create', { index })" class="add-btn add-top"
         :style="`width: ${tableWidth}px`">
         <div class="line"></div>
-        <button class="btn text-white bg-primary p-1.5 py-0.5 text-base rounded-full">+</button>
+        <button class="btn text-white bg-primary p-0 text-base rounded-full">+</button>
       </div>
       <div class="delete-btn">
-        <button @click="remove" class="p-0 text-danger">
+        <button @click="remove" class="p-0 text-danger bg-white px-4">
           <Fa :icon="['fal', 'trash-alt']"></Fa>
         </button>
       </div>
-      <input :min="minDate" :max="maxDate" v-model="form.target_date" type="date" class="text-center">
+      <input :min="minDate" :max="maxDate" v-model="form.target_date" type="date" class="text-center" @change="handleChange">
       <div v-if="canAddBelow" @click="addWaypointBelow" class="add-btn" :style="`width: ${tableWidth}px`">
         <div class="line"></div>
-        <button class="btn text-white bg-primary p-1.5 py-0.5 text-base rounded-full">+</button>
+        <button class="btn text-white bg-primary p-0 text-base rounded-full">+</button>
       </div>
     </td>
     <td class="border-r border-b">
-      <div v-b-tooltip.hover :title="!form.target_date ? 'Date is required' : ''">
-        <input v-model="form.value" type="number" class="text-center" :class="'inputV_' + form.target_date"
-          @click="focusEventHandler(form.target_date)" @mouseup="blurEventHandler(form.target_date)">
+      <div v-tippy="!form.target_date ? 'Date is required' : ''">
+        <input v-model="form.value" type="number" class="text-center" :class="'inputV_' + form.target_date" @change="handleChange">
       </div>
     </td>
     <td class="border-b">
-      <div v-b-tooltip.hover :title="!form.target_date ? 'Date is required' : ''">
-        <input v-model="form.target_value" type="number" class="text-center" :class="'inputT_' + form.target_date"
-          @click="focusEventHandler(form.target_date)" @mouseup="blurEventHandler(form.target_date)">
+      <div v-tippy="!form.target_date ? 'Date is required' : ''">
+        <input v-model="form.target_value" type="number" class="text-center" :class="'inputT_' + form.target_date" @change="handleChange">
       </div>
     </td>
   </tr>
@@ -35,6 +33,12 @@
 // npm dependencies
 import { addDays, format, subDays, differenceInDays } from 'date-fns'
 import { parseISO } from 'date-fns/fp'
+
+// stores
+import { kpiWaypointStore } from '@/stores/kpi/kpi_waypoint'
+
+// composables
+import useFloat from '@/composables/utils/useFloat'
 
 export default {
   props: {
@@ -66,12 +70,6 @@ export default {
     }
   },
   computed: {
-    // minDate() {
-    //   return addDays(parseISO(this.startDate), 1)
-    // },
-    // maxDate() {
-    //   return parseISO(this.endDate)
-    // },
     canAddBelow() {
       var date_a, date_b
 
@@ -137,6 +135,8 @@ export default {
       value: 0,
       target_value: null,
     }),
+    debounceTimeout: null,
+    abortController: null
   }),
   methods: {
     remove() {
@@ -160,11 +160,11 @@ export default {
 
         waypoint.target_date = format(addDays(parseISO(this.waypoint.target_date), (date_diff / 2)), 'yyyy-MM-dd')
         if (!isNaN(value_diff)) {
-          waypoint.value = customParseFloat(this.waypoint.value) + (value_diff / 2)
+          waypoint.value = useFloat().customParseFloat(this.waypoint.value) + (value_diff / 2)
         }
 
         if (!isNaN(target_value_diff)) {
-          waypoint.target_value = customParseFloat(this.waypoint.target_value) + (target_value_diff / 2)
+          waypoint.target_value = useFloat().customParseFloat(this.waypoint.target_value) + (target_value_diff / 2)
         }
 
         waypoint.index = this.index + 1
@@ -172,21 +172,18 @@ export default {
 
       this.$emit('create', waypoint)
     },
-    focusEventHandler: function (data) {
-      if (data) {
-        $('inputV_' + data).trigger("focus");
+    handleChange() {
+      clearTimeout(this.debounceTimeout)
+
+      if (this.abortController) {
+        this.abortController.abort()
       }
+      this.abortController = new AbortController()
+
+      this.debounceTimeout = setTimeout(() => {
+        kpiWaypointStore().patch(this.waypoint.kpi_waypoint_id, this.form, this.abortController)
+      }, 500)
     },
-    blurEventHandler: function (data) {
-      if (data) {
-        $('inputT_' + data).trigger("blur");
-      }
-    }
-  },
-  mounted() {
-    if (this.waypoint.temp_id == this.tempId) {
-      this.$el.getElementsByTagName('input')[0].focus()
-    }
   },
   watch: {
     formWaypointString: {
@@ -217,8 +214,10 @@ export default {
     border: none;
     padding: 5px 10px;
     width: calc(100% - 3px);
+    position: relative;
 
     &:focus {
+      z-index: 1;
       border-color: #8bdffc;
       box-shadow: 0 0 0 0.2rem rgba(15, 188, 249, 0.25);
     }
@@ -267,8 +266,9 @@ export default {
   .delete-btn {
     position: absolute;
     opacity: 0;
-    left: 5px;
+    right: 5px;
     top: 5px;
+    z-index: 1;
   }
 
   &:hover {

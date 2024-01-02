@@ -30,17 +30,19 @@
 </template>
 
 <script setup lang="ts">
+// npm dependencies
+import { computed, onMounted, ref } from 'vue'
+import { Spinner } from 'flowbite-vue'
+import Swal from 'sweetalert2'
+
+// composables
+import { start_time, end_time } from '@/composables/utils/useDefaultScheduleTime'
+
 // common components
 import Update from '@/components/atomic-design/molecules/Update/index.vue'
 import LoadingIndicator from '@/components/atomic-design/molecules/LoadingIndicator.vue'
 import useWinWinReport from '@/composables/utils/WinWinReport/useWinWinReport'
 import UnableToAccessPage from '@/components/atomic-design/atoms/UnableToAccessPage.vue'
-import { Spinner } from 'flowbite-vue'
-
-// npm dependencies
-import { computed, onMounted, ref } from 'vue'
-import Form from '@/lib/Form'
-import Swal from 'sweetalert2'
 
 //store
 import { winWinReportStore } from '@/stores/win_win/win_win_report'
@@ -137,8 +139,8 @@ const form: any = ref(
     one_on_one_id: null,
 
     start_date: null,
-    start_time: '',
-    end_time: '',
+    start_time: start_time,
+    end_time: end_time,
     frequency: 'quarterly',
     days_reminder: 14,
 
@@ -185,6 +187,7 @@ function fetchWinWin() {
         'winWinReportClient.organization',
         'winWinReportPoc',
         'tsdFeedback.tsdFeedbackForms.tsdFeedbackFormUsers.user.profile',
+        'tsdFeedback.tsdFeedbackForms.form',
         'oneOnOne.schedule',
         'user.profile',
         'user.positions',
@@ -268,7 +271,7 @@ function fetchWinWin() {
 }
 
 function handleSubmit(initiate = false) {
-  if (initiate) {
+  if (initiate || winWinReport.value?.status == 'on-schedule') {
     form.value.status = 'on-schedule'
   } else {
     form.value.status = 'draft'
@@ -286,6 +289,10 @@ function handleSubmit(initiate = false) {
           params: { win_win_report_id: result.win_win_report_id }
         })
       }
+
+      toast.success('Win:Win Report successfully updated.', {
+        position: 'top-right',
+      })
     })
     .catch(error => {
       console.error('error in updating win:win', error)

@@ -43,9 +43,13 @@ const isInvalidTimeRange = computed(() => {
 })
 
 const duration = computed(() => {
-  let startTime = parseISO(format(new Date(), 'yyyy-MM-dd ') + props.startTime)
-  let endTime = parseISO(format(new Date(), 'yyyy-MM-dd ') + props.endTime)
+  try {
+    let startTime = parseISO(format(new Date(), 'yyyy-MM-dd ') + props.startTime)
+    let endTime = parseISO(format(new Date(), 'yyyy-MM-dd ') + props.endTime)
 
-  return formatDistanceStrict(startTime, endTime)
+    return formatDistanceStrict(startTime, endTime)
+  } catch (error) {
+    return null
+  }
 })
 </script>

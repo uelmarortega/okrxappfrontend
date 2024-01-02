@@ -34,7 +34,7 @@
       </PerfectScrollbar>
       <div class="absolute main-content bg-gray-200">
         <PerfectScrollbar class="!absolute w-full h-full">
-          <RouterView :huddle="huddle" />
+          <RouterView :huddle="huddle" :userId="sessionStore().meta?.current_user_id" />
         </PerfectScrollbar>
       </div>
       <Macros

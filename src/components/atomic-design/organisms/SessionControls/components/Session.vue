@@ -1,12 +1,9 @@
 <template>
   <div v-if="session.status == SessionStatus.InProgress">
-    <VideoRoomVue
-      @joined="attend"
-      v-if="videoRoom && isLoaded"
-      :videoRoom="videoRoom"
+    <VideoRoomVue @joined="attend" v-if="videoRoom && isLoaded" :videoRoom="videoRoom"
       :disableFloatingVideoFeedForUserIds="disableFloatingVideoFeedForUserIds"
-      :isFloatingVideoFeedMinimizedIfNoVideo="isFloatingVideoFeedMinimizedIfNoVideo"
-    />
+      :isChatDisabled="isChatDisabled"
+      :isFloatingVideoFeedMinimizedIfNoVideo="isFloatingVideoFeedMinimizedIfNoVideo" :isDefaultEmojiHidden="isDefaultEmojiHidden" />
     <div v-else class="bg-white fixed w-full h-full top-0 left-0 z-10"></div>
   </div>
 </template>
@@ -43,7 +40,13 @@ const props = defineProps({
   },
   isFloatingVideoFeedMinimizedIfNoVideo: {
     type: Boolean
-  }
+  },
+  isDefaultEmojiHidden: {
+    type: Boolean
+  },
+  isChatDisabled: {
+    type: Boolean
+  },
 })
 
 // state
@@ -78,6 +81,7 @@ async function createCreateVideoRoomUser() {
     })
 
     await videoRoomUserStore().post(form)
+    .catch(() => {})
   }
 
   isLoaded.value = true
@@ -104,8 +108,7 @@ onMounted(async () => {
       eager_loads: ['timers']
     }
   })
-  createCreateVideoRoomUser()
-
+  await createCreateVideoRoomUser()
   sessionStore().join(props.session.session_id)
 })
 

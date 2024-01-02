@@ -11,18 +11,18 @@
     </div>
     <div class="grow justify-center flex items-center">
       <ScreenShare :video-room="videoRoom" :leaveUrl="leaveUrl" />
-      <div>
+      <!-- <div>
         <button
           class="w-[40px] p-2 focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center"
         >
           <FullScreenIcon />
         </button>
-      </div>
-      <Encouragement :videoRoom="videoRoom" />
+      </div> -->
+      <Encouragement :videoRoom="videoRoom" :isShownByDefault="!isDefaultEmojiHidden" />
       <div>
         <ControlView />
       </div>
-      <div>
+      <div v-if="!isChatDisabled">
         <button
           class="w-[40px] p-2 focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center"
         >
@@ -50,7 +50,7 @@ import { type PropType } from 'vue'
 import type { VideoRoom } from '@/types/VideoRoom/VideoRoom'
 
 // common components
-import FullScreenIcon from '@/components/atomic-design/atoms/icons/videoRoom/FullScreen.vue'
+// import FullScreenIcon from '@/components/atomic-design/atoms/icons/videoRoom/FullScreen.vue'
 import ChatIcon from '@/components/atomic-design/atoms/icons/videoRoom/Chat.vue'
 
 // relative components
@@ -69,7 +69,13 @@ defineProps({
   leaveUrl: {
     type: [Object, String],
     default: () => ({ name: 'dashboard' })
-  }
+  },
+  isDefaultEmojiHidden: {
+    type: Boolean
+  },
+  isChatDisabled: {
+    type: Boolean,
+  },
 })
 
 //

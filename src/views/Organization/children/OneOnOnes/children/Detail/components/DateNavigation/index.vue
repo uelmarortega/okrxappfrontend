@@ -5,8 +5,9 @@
         <Fa :icon="['fal', 'arrow-left']" />
       </button>
     </div>
-    <div>
+    <div class="min-w-[250px] flex">
       <DatePicker
+        class="mx-auto"
         :one-on-one="oneOnOne"
         @loadingSession="$emit('loadingSession')"
         @loaded-session="$emit('loadedSession')"

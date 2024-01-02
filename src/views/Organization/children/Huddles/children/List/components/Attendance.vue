@@ -24,8 +24,7 @@ export default {
   computed: {
     attendanceRate() {
       if (this.huddle.present_attendances_count && this.huddle.absent_attendances_count) {
-        var total_leaves = this.huddle.vacation_leave_attendances_count + this.huddle.sick_leave_attendances_count
-        var attendance_rate = (this.huddle.present_attendances_count / (this.huddle.present_attendances_count + this.huddle.absent_attendances_count - total_leaves)) * 100
+        var attendance_rate = (this.huddle.present_attendances_count / (this.huddle.present_attendances_count + this.huddle.absent_attendances_count)) * 100
         return Math.round((attendance_rate + Number.EPSILON) * 100) / 100
       }
       return 0

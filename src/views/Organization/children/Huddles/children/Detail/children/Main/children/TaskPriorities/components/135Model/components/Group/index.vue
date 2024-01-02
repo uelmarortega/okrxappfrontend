@@ -74,7 +74,6 @@ import useSort from '@/composables/utils/useSort'
 import TaskPriority from './components/TaskPriority/index.vue'
 import Create from './components/Create/index.vue'
 import CatchUpTasks from './components/CatchUpTasks.vue'
-import { sessionStore } from '@/stores/session/session'
 
 const props = defineProps({
   huddleUser: {
@@ -125,8 +124,7 @@ const canAddMore = computed(
   () =>
     !props.readOnly &&
     taskPriorities.value.length < props.limit &&
-    props.currentDate &&
-    sessionStore().meta?.current_user_id
+    props.currentDate
 )
 const isDatePassed = computed(() => isBefore(parseISO(props.currentDate), startOfDay(new Date())))
 const group = computed(() => {

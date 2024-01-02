@@ -3,6 +3,7 @@ import { defineStore } from 'pinia'
 import { userStore } from '../user'
 import type { Channel } from 'laravel-echo'
 import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
+import type { Ref } from 'vue'
 
 export const oneOnOneUserStore = defineStore('one_on_one_user', () => {
   const crud = useCrud({
@@ -36,7 +37,7 @@ export const oneOnOneUserStore = defineStore('one_on_one_user', () => {
 
   return {
     ...crud,
-    entries: crud.entries.value as OneOnOneUser[],
+    entries: crud.entries as Ref<OneOnOneUser[]>,
     listen
   }
 })

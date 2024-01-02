@@ -23,6 +23,11 @@ type Huddle = {
 
   scoreboards_display: string
 
+  present_attendances_count: number
+  absent_attendances_count: number
+  vacation_leave_attendances_count: number
+  sick_leave_attendances_count: number
+
   limited_huddle_users?: HuddleUser[]
   huddle_users: HuddleUser[]
   video_room: VideoRoom

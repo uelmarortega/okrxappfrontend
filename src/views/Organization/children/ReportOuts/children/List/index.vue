@@ -1,9 +1,7 @@
 <template>
   <div>
-    <div
-      class="px-3 mt-[0.6rem] mb-[0.6rem] flex items-center whitespace-nowrap"
-      v-if="currentRoute == 'report_outs.list'"
-    >
+    <div class="px-3 mt-[0.6rem] mb-[0.6rem] flex items-center whitespace-nowrap"
+      v-if="currentRoute == 'report_outs.list'">
       <div class="mr-auto flex items-center">
         <h6 class="text-gray-700 font-semibold mb-0 mr-2">Report Outs</h6>
       </div>
@@ -12,21 +10,16 @@
       <Filters :query="query" />
 
       <div v-permission="'Report Outs.create'" class="ml-3">
-        <!-- <RouterLink v-slot="{ href, navigate }" :to="{ name: 'report_outs.create' }">
-          <Button :href="href" class="rounded-md py-[0.5rem]" size="xs"> + Add </Button>
-        </RouterLink> -->
+        <RouterLink v-slot="{ href, navigate }" :to="{ name: 'report_outs.create' }">
+          <Button :href="href" @click="navigate" class="rounded-md py-[0.5rem]" size="xs">
+            + Add
+          </Button>
+        </RouterLink>
       </div>
     </div>
     <div class="p-3 pt-0">
-      <Table
-        v-if="!noData"
-        ref=""
-        :query="query"
-        :ajaxUrl="'report_outs'"
-        identifierField="report_out_id"
-        @initialLoaded="handleWhenLoaded"
-        @loaded="mergeLoaded"
-      >
+      <Table v-if="!noData" ref="" :query="query" :ajaxUrl="'report_outs'" identifierField="report_out_id"
+        @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded">
         <template v-slot:header>
           <tr class="bg-gray-50 text-center th:border-r">
             <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
@@ -39,10 +32,7 @@
             <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
               Schedule
             </th>
-            <th
-              style="width: 170px"
-              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base"
-            >
+            <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
               Actions
             </th>
           </tr>
@@ -77,6 +67,7 @@
 // npm dependencies
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { Button } from 'flowbite-vue'
 
 // common components
 import Table from '@/components/atomic-design/molecules/Table.vue'
