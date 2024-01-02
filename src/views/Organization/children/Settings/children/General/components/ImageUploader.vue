@@ -1,7 +1,6 @@
 <template>
   <div class="inline-block relative">
-    <Avatar v-if="isBrandUrlLoaded" :value="organization.brand" :size="128" @image-loaded="isBrandUrlLoaded = true" />
-    <Avatar v-else value="/images/avatar/avatar.svg" :size="128" />
+    <Avatar :value="organization.brand" placeholder="/images/placeholder-image.png" :size="128" @image-loaded="isBrandUrlLoaded = true" />
     <div class="absolute right-0 bottom-8">
       <Dropdown text="right" placement="left" class="!absolute right-2">
         <template #trigger>
