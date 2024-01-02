@@ -340,7 +340,7 @@ export default function useCrud(options: {
   }
 
   /**
-   * Sort task priorities
+   * Sort
    */
   const sort = ({
     sort_data,

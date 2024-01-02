@@ -7,6 +7,7 @@ import { sessionStore } from '../session/session'
 import { authStore } from '../auth'
 import { scheduleStore } from '../schedule/schedule'
 import { departmentStore } from '../department/department'
+import type { Ref } from 'vue'
 
 export const huddleStore = defineStore('huddle', () => {
   const crud = useCrud({
@@ -62,7 +63,7 @@ export const huddleStore = defineStore('huddle', () => {
 
   return {
     ...crud,
-    entries: crud.entries.value as Huddle[],
+    entries: crud.entries as Ref<Huddle[]>,
     listen
   }
 })

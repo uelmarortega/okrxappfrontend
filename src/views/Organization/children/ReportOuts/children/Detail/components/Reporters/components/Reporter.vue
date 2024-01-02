@@ -6,30 +6,25 @@
           <Fa :icon="['fas', reportOutReporter.is_expanded ? 'chevron-up' : 'chevron-down']" />
         </button>
       </div>
-      <div
-        class="p-2 cursor-pointer hover:bg-gray-200 grow rounded"
-        :class="{ '!bg-primary text-white': isActive }"
-        @click="select"
-      >
+      <div class="p-2 cursor-pointer hover:bg-gray-200 grow rounded" :class="(isSelectedInControlView
+        ? '!bg-warning shadow-md text-white'
+        : isSelected
+          ? '!bg-primary shadow-md text-white'
+          : '')
+        " @click="select">
         <div v-if="reportOutReporter.reporter_type === ReportOutReporterType.Department">
           {{ department?.name }}
         </div>
         <div v-else-if="reportOutReporter.reporter_type === ReportOutReporterType.Huddle">
           {{ huddle?.name }}
         </div>
-        <div
-          v-else-if="reportOutReporter.reporter_type === ReportOutReporterType.User"
-          class="flex"
-        >
+        <div v-else-if="reportOutReporter.reporter_type === ReportOutReporterType.User" class="flex">
           <UserAvatar class="mr-2" v-if="user" :user="user" />
           <div>
             <div class="line-clamp-1">
               {{ user?.profile?.full_name }}
             </div>
-            <div
-              :class="{ 'text-white grow rounded': isActive }"
-              class="text-sm text-gray-600 line-clamp-1"
-            >
+            <div :class="{ 'text-white grow rounded': isSelectedInControlView || isSelected }" class="text-sm text-gray-600 line-clamp-1">
               {{ user?.profile?.role }}
             </div>
           </div>
@@ -38,12 +33,8 @@
     </div>
 
     <div class="pl-5" v-show="children.length > 0 && props.reportOutReporter.is_expanded">
-      <Reporter
-        :reportOut="reportOut"
-        :report-out-reporter="report_out_reporter"
-        v-for="report_out_reporter in children"
-        :key="report_out_reporter.report_out_reporter_id"
-      />
+      <Reporter :reportOut="reportOut" :report-out-reporter="report_out_reporter" v-for="report_out_reporter in children"
+        :key="report_out_reporter.report_out_reporter_id" />
     </div>
   </div>
 </template>
@@ -67,6 +58,8 @@ import ReportOutReporterType from '@/enum/modules/report_out/ReportOutReporterTy
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 import type { ReportOut } from '@/types/ReportOut/ReportOut'
 import { sessionStore } from '@/stores/session/session'
+import SessionStatus from '@/enum/modules/session/SessionStatus'
+import { sessionAttendanceStore } from '@/stores/session/session_attendance'
 
 const props = defineProps({
   reportOutReporter: {
@@ -94,9 +87,20 @@ const children = computed(() =>
     (i) => i.parent_id === props.reportOutReporter.report_out_reporter_id
   )
 )
-const isActive = computed(
-  () => sessionStore().meta?.report_out_reporter_id == props.reportOutReporter.report_out_reporter_id
-)
+const isSelected = computed(() => {
+  return (
+    props.reportOutReporter.report_out_reporter_id ===
+    (sessionStore().currentSession?.status == SessionStatus.InProgress
+      ? sessionStore().currentSession?.meta?.report_out_reporter_id
+      : sessionStore().meta?.report_out_reporter_id)
+  )
+})
+const isSelectedInControlView = computed(() => {
+  return (
+    props.reportOutReporter.report_out_reporter_id === sessionStore().localMeta?.report_out_reporter_id &&
+    sessionAttendanceStore().authSessionAttendance?.meta?.is_in_control_view
+  )
+})
 
 // methods
 function expand() {
