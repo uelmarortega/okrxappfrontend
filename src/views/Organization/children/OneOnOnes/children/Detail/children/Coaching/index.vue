@@ -329,7 +329,7 @@ onBeforeMount(() => {
   fetchUserSignature()
 
   // Autopopulate form with existing data, if available
-  if (session) {
+  if (session.value) {
     form.value.fill(coachingLog?.value)
   } else {
     console.log("must generate a session")
