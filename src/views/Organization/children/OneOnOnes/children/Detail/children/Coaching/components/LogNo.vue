@@ -1,6 +1,5 @@
 <template>
   <div>
-    <pre>test:: {{ coachingLog }}</pre>
     <div class="flex mb-2">
       <div>
         <label for="exampleInputEmail1" class="text-[.875rem] leading-normal text-gray-600 font-normal">Coaching Log
@@ -39,11 +38,6 @@ import { sessionStore } from '@/stores/session/session';
 import { coachingLogStore } from '@/stores/macro/coaching_log';
 import { authStore } from '@/stores/auth'
 
-// common components
-import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
-
-
-
 const props = defineProps({
   oneOnOne: {
     type: Object as PropType<OneOnOne>,
@@ -71,19 +65,23 @@ const sessionForm: any = ref(
 )
 
 const coachingLog = computed(() => {
+  // @ts-ignore
   if (props.session) {
     return coachingLogStore().entries.find(i => i.session_id == props.session?.session_id || props.session?.coaching_log)
   }
+  return;
 })
 
 const coachingLogNo = computed(() => {
-  if (coachingLog) {
+  // @ts-ignore
+  if (coachingLog.value) {
     if (coachingLog.value?.coaching_log_id < 1000) {
       return ('0000' + coachingLog.value?.coaching_log_id).slice(-4)
     } else {
       return coachingLog.value?.coaching_log_id
     }
   }
+  return;
 })
 
 async function generateId() {
@@ -94,8 +92,7 @@ async function generateId() {
   props.form.session_id = props.session?.session_id
   props.form.organization_id = authStore().currentOrganization?.organization_id
 
-  // console.log("form:::", props.form)
-  // return
+  // @ts-ignore
   coachingLogStore().post(props.form)
 }
 

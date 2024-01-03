@@ -1,7 +1,6 @@
 <template>
   <div class="p-4">
-    <pre>dsdsd{{ coachingLog }}</pre>
-    <div class="container" v-if="oneOnOne">
+    <div class="container pb-[100px]" v-if="oneOnOne">
       <div class="text-lg font-semibold mb-5">Coaching</div>
       <div class="mb-3">
         <div class="content">
@@ -10,7 +9,8 @@
               <LogNo :oneOnOne="oneOnOne" :session="session" :form="form" :currentDate="currentDate" />
             </div>
             <div class="mb-3 w-full md:w-1/2 pl-2">
-              <Period :oneOnOne="oneOnOne" :form="form" />
+              <Period :oneOnOne="oneOnOne" :form="form" :session="session" @store-session="handleStoreSession"
+                @update-session="handleUpdateSession" />
             </div>
           </div>
         </div>
@@ -20,10 +20,12 @@
         <div class="content">
           <div class="flex flex-wrap">
             <div class="mb-3 w-full md:w-1/2 pr-2">
-              <Purpose :form="form" :oneOnOne="oneOnOne" />
+              <Purpose :form="form" :oneOnOne="oneOnOne" :session="session" @store-session="handleStoreSession"
+                @update-session="handleUpdateSession" />
             </div>
             <div class="mb-3 w-full md:w-1/2 pl-2">
-              <ActionItem :form="form" :oneOnOne="oneOnOne" />
+              <ActionItem :form="form" :oneOnOne="oneOnOne" :session="session" @store-session="handleStoreSession"
+                @update-session="handleUpdateSession" />
             </div>
           </div>
         </div>
@@ -40,7 +42,8 @@
                   Employee Movement Form Number
                 </label>
 
-                <FormInput class="grow" inputClass="text-sm" :form="form" field="employee_movement_form_number" />
+                <FormInput class="grow" inputClass="text-sm" :form="form" field="employee_movement_form_number"
+                  ref="employee_movement_form_number" @change="submit" />
               </div>
             </div>
           </div>
@@ -55,8 +58,8 @@
             Topics Discussed
           </label>
 
-          <FormTextarea :form="form" id="desired_results" field="topics_discussed"
-            placeholder="What is our agenda/concern/issue/challenges" />
+          <FormTextarea :form="form" id="topics_discussed" field="topics_discussed"
+            placeholder="What is our agenda/concern/issue/challenges" @change="submit" />
         </div>
       </div>
 
@@ -68,7 +71,7 @@
           </label>
 
           <FormTextarea :form="form" id="desired_results" field="desired_results"
-            placeholder="What do we expect from this session?" />
+            placeholder="What do we expect from this session?" @change="submit" />
         </div>
       </div>
 
@@ -80,7 +83,8 @@
           </label>
 
           <FormTextarea :form="form" id="team_member_response" field="team_member_response"
-            placeholder="What are the expectations set by the team member? What is his/her perspective?" />
+            placeholder="What are the expectations set by the team member? What is his/her perspective?"
+            @change="submit" />
         </div>
       </div>
 
@@ -92,26 +96,61 @@
           </label>
 
           <FormTextarea :form="form" id="coach_feedback" field="coach_feedback"
-            placeholder="Comments or feedback from the coach" />
+            placeholder="Comments or feedback from the coach" @change="submit" />
         </div>
       </div>
 
       <!-- NEXT SESSION -->
-      <NextSession :form="form" :oneOnOne="oneOnOne" />
+      <NextSession :form="form" :oneOnOne="oneOnOne" :session="session" class="mb-7" @store-session="handleStoreSession"
+        @update-session="handleUpdateSession" />
+
+      <Agenda :form="form" :oneOnOne="oneOnOne" :session="session" :coachingLog="coachingLog" class="mb-7"
+        v-if="form.set_next_schedule" @store-session="handleStoreSession" @update-session="handleUpdateSession" />
 
       <!-- ACKNOWLEDGEMENT -->
+      <Acknowledgement :form="form" :oneOnOne="oneOnOne" :coachingLog="coachingLog" :session="session" class="mb-7"
+        @update-session="handleUpdateSession" />
 
 
+      <!-- SUMMARIES AND ACTIONS -->
+      <div class="text-center border-t pt-3" v-if="coachingLog">
+        <ViewSummary ref="viewSummary" :coachingLog="coachingLog" :oneOnOne="oneOnOne" @download="handleDownload"
+          :busy="busy" />
+        <Button color="light" size="sm" class="mr-2" @click="handleViewSummary">
+          <Fa :icon="['fal', 'file-alt']" class="mr-1" /> View Summary
+        </Button>
+
+        <div class="inline-block mr-2" v-tooltip.hover
+          :title="!isAcknowledged ? 'Coaching log needs to be acknowledged by the leader and member before you can send an email.' : ''">
+          <SendToEmail :coachingLog="coachingLog" @send-form="handleSendForm" />
+        </div>
+
+        <div class="inline-block mr-2" v-tooltip.hover
+          :title="!isAcknowledged ? 'Coaching log needs to be acknowledged by the leader and member before you can download the pdf file.' : ''">
+          <Button color="light" size="sm" class="mr-2" :disabled="!isAcknowledged" @click="handleDownload">
+            <Spinner v-if="busy" class="mr-1 inline-block" />
+            <Fa :icon="['fal', 'file-pdf']" class="mr-1" v-else />
+            Download to PDF
+          </Button>
+        </div>
+      </div>
     </div>
     <div v-else class="absolute-center text-center">
       <LoaderPlaceholder />
+    </div>
+
+    <div class="fixed" style="opacity: 0;">
+      <SummaryCoaching ref="summaries" v-if="coachingLog" :coachingLog="coachingLog" :oneOnOne="oneOnOne" />
     </div>
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed, type PropType, onMounted } from 'vue'
+import { ref, computed, type PropType, onMounted, onBeforeMount, nextTick } from 'vue'
 import { format, parseISO } from 'date-fns'
+import { useToast } from 'vue-toast-notification';
+import { Button, Spinner } from 'flowbite-vue'
+import jsPDF from "jspdf"
 
 // types
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
@@ -119,16 +158,15 @@ import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
 
 // stores
 import { sessionStore } from '@/stores/session/session'
-import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 import { coachingLogStore } from '@/stores/macro/coaching_log'
 import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
-import { authStore } from '@/stores/auth'
+import { userSignatureStore } from '@/stores/user_signature/user_signature'
 
 // lib
 import Form from '@/lib/Form'
 
 // common components
-import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue';
+import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
 import FormTextarea from '@/components/atomic-design/molecules/FormTextarea.vue'
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 
@@ -138,8 +176,11 @@ import Period from './components/Period.vue'
 import Purpose from './components/Purpose.vue'
 import ActionItem from './components/ActionItem.vue'
 import NextSession from './components/NextSession.vue'
-import { useDebounce } from '@vueuse/core'
-
+import Acknowledgement from './components/Acknowledgement/index.vue'
+import Agenda from './components/Agenda/index.vue'
+import SendToEmail from './components/SendMailButton.vue'
+import ViewSummary from './components/ViewSummary/index.vue'
+import SummaryCoaching from './components/ViewSummary/components/summary.vue'
 
 
 
@@ -154,8 +195,10 @@ const props = defineProps({
   },
 })
 
-const view = ref('overview')
-const isLoading = ref(false)
+const busy = ref(false)
+const viewSummary: any = ref(null)
+const summaries: any = ref(null)
+const $toast = useToast()
 
 // computed
 const session = computed(() =>
@@ -164,23 +207,16 @@ const session = computed(() =>
   )
 )
 
-const coachingLog = computed(() => {
-  // if (session) {
-  return coachingLogStore().entries.find(i => i.session_id == session.value?.session_id || session.value?.coaching_log)
-  // }
-})
-
-
-// const handleEditedTopics = useDebounce((name: string) => {
-//   handleChange({ name })
-// }, 700)
-
-
+const isAcknowledged = computed(() => coachingLog?.value?.leader_acknowledged && coachingLog?.value?.member_acknowledged)
+const coachingLog = computed(() =>
+  coachingLogStore().entries.find((i: any) => i.session_id == session.value?.session_id) || session.value?.coaching_log
+)
 const oneOnOneUsers = computed<OneOnOneUser[]>(() =>
   oneOnOneUserStore().entries.filter(
     (entry: OneOnOneUser) => entry.one_on_one_id === props.oneOnOne.one_on_one_id
   )
 )
+const isPerformanceImprovementPlan = computed(() => coachingLog?.value.purpose == 'performance_improvement_plan')
 
 const form = ref(new Form({
   session_id: null,
@@ -194,60 +230,110 @@ const form = ref(new Form({
   action_item: null,
   employee_movement_form_number: null,
   set_next_schedule: null,
+  next_agenda_json: [],
+  purpose: null,
 
   leader_id: null,
-  member_id: null
+  member_id: null,
+  leader_acknowledged: null,
+  member_acknowledged: null,
 }))
 
+function handleViewSummary() {
+  if (isPerformanceImprovementPlan.value && coachingLog?.value.employee_movement_form_number == null) {
+    $toast.error('Employee Movement Form field is empty', {
+      position: 'top-right',
+    })
+  } else {
+    viewSummary.value.show()
+  }
+}
+function handleSendForm() {
+  nextTick(() => {
+    $toast.error('Employee Movement Form field is empty', {
+      position: 'top-right',
+    })
+  })
+}
+function handleDownload() {
+  busy.value = true
+  if (isPerformanceImprovementPlan.value && coachingLog?.value.employee_movement_form_number == null) {
+    nextTick(() => {
+      $toast.error('Employee Movement Form field is empty', {
+        position: 'top-right',
+      })
+    })
+  } else {
+    const doc = new jsPDF({
+      orientation: 'p',
+      unit: 'pt',
+      format: 'letter',
+    });
 
-// function fetchLog() {
-//   isLoading.value = true
-//   coachingLogStore().get({
-//     params: {
-//       session_id: session.value?.session_id,
-//       organization_id: authStore().currentOrganization?.organization_id,
-//     }
-//   }).then((data) => {
-//     isLoading.value = false
-//     console.log("data fetch:::", data)
-//   })
-// }
-
-// const handleChange = useDebounce((description: string) => {
-//   updateCoachingLog({ description })
-// }, 700)
-
-
-
-// function handleChange(details: {}) {
-//   coachingLogStore()
-//     .patch(Number(coachingLog?.value?.coaching_log_id),
-//       new Form({ ...details }))
-//     .then(() => {
-//     })
-//     .catch(error => console.error(error))
-// }
-
-
+    doc.html(summaries.value.$el, {
+      callback: (pdf) => {
+        pdf.save();
+      },
+      x: 10,
+      y: 10,
+    });
+    setTimeout(() => {
+      busy.value = false
+    }, 500)
+  }
+}
 
 function fetchSession() {
-  sessionStore().get({
-    params: {
-      sessionable_id: props.oneOnOne.one_on_one_id,
-      sessionable_type: 'one_on_one',
-      session_id: 13184,
-      has_relationship_not_null: 'coachingLog'
-    }
-  }).then((data) => {
-    console.log("data:::", data)
-  })
+  // @ts-ignore
+  if (session.value) {
+    sessionStore().find(session.value?.session_id, { eager_loads: ["coachingLog"] })
+  }
+}
+
+function fetchUserSignature() {
+  userSignatureStore().get()
+}
+
+function handleStoreSession() {
+  console.log("store")
 }
 
 
+function handleUpdateSession() {
+  form.value.session_id = session.value?.session_id
+  form.value.busy = true
+  coachingLogStore().patch(Number(coachingLog.value?.coaching_log_id), new Form({ ...form.value }))
+    .then(() => {
+      $toast.success('Coaching Log Updated', {
+        position: 'top-right',
+      })
+      form.value.busy = false
+    })
+}
+
+function submit() {
+  if (!session.value) {
+    handleStoreSession()
+  } else {
+    handleUpdateSession()
+  }
+}
+
 onMounted(() => {
-  // fetchLog()
-  // fetchSession()
   form.value.leader_id = oneOnOneUsers.value.find((i: any) => i.role == 'leader')?.user_id
   form.value.member_id = oneOnOneUsers.value.find((i: any) => i.role == 'member')?.user_id
 })
+
+onBeforeMount(() => {
+  fetchSession()
+  fetchUserSignature()
+
+  // Autopopulate form with existing data, if available
+  if (session) {
+    form.value.fill(coachingLog?.value)
+  } else {
+    console.log("must generate a session")
+  }
+})
+
 </script>

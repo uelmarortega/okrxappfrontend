@@ -4,23 +4,31 @@
       <label class="text-[.875rem] leading-normal text-gray-600 font-normal">Period of coaching</label>
     </div>
     <div class="period-covered flex items-center w-full">
-      <FormInput inputClass="text-md !h-[37.9px]" :form="form" field="coaching_period_start_date" type="date" />
+      <FormInput inputClass="text-md !h-[37.9px]" :form="form" field="coaching_period_start_date" type="date"
+        @change="handleChange" />
       <div class="p-2">
         <Fa :icon="['fal', 'arrow-right']" />
       </div>
-      <FormInput inputClass="text-md !h-[37.9px]" :form="form" field="coaching_period_end_date" type="date" />
+      <FormInput inputClass="text-md !h-[37.9px]" :form="form" field="coaching_period_end_date" type="date"
+        @change="handleChange" />
+    </div>
+    <div class="text-sm text-danger">
+      {{ errorMessage }}
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, computed, type PropType, onMounted } from 'vue'
+// npm dependencies
+import { ref, type PropType } from 'vue'
+import { parseISO } from 'date-fns';
 
 // types
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 
 // common components
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
+
 
 const props = defineProps({
   oneOnOne: {
@@ -34,6 +42,40 @@ const props = defineProps({
     type: Object,
     required: true
   },
+  session: {
+    type: Object
+  }
 })
+
+const emits = defineEmits(['storeSession', 'updateSession'])
+const errorMessage = ref()
+function validateDates() {
+  try {
+    var start_date = parseISO(props.form.coaching_period_start_date)
+    var end_date = parseISO(props.form.coaching_period_end_date)
+
+    if (start_date.getTime() > end_date.getTime()) {
+      errorMessage.value = 'Start date should not be greater than the end date.'
+    } else {
+      errorMessage.value = null
+      return true
+    }
+  } catch (err) {
+    errorMessage.value = null
+  }
+}
+
+function handleChange() {
+  if (validateDates()) {
+    if (!props.session) {
+      emits('storeSession')
+    } else {
+      setTimeout(() => {
+        emits('updateSession')
+      }, 100)
+    }
+  }
+}
+
 
 </script>

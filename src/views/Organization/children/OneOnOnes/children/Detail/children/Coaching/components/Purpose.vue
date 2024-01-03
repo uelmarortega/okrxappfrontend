@@ -10,7 +10,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed, type PropType, onMounted } from 'vue'
+import { computed, type PropType } from 'vue'
 
 // types
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
@@ -28,8 +28,12 @@ const props = defineProps({
     type: Object,
     required: true
   },
+  session: {
+    type: Object,
+  }
 })
 
+const emits = defineEmits(['storeSession', 'updateSession'])
 const options = computed(() => [
   { value: null, label: '-Please Select-' },
   { value: 'performance', label: 'Performance' },
@@ -40,8 +44,13 @@ const options = computed(() => [
 
 
 function handleChange() {
-
+  if (!props.session) {
+    emits('storeSession')
+  } else {
+    setTimeout(() => {
+      emits('updateSession')
+    }, 100)
+  }
 }
-
 
 </script>
