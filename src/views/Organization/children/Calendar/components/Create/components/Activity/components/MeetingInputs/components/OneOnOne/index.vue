@@ -12,14 +12,14 @@
         <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
           Leader
         </label>
-        <SearchSelect ref="searchSelect" label="Leader" @selectedItem="handleSelectedLeader" />
+        <SearchSelect ref="leaderSearchSelect" label="Leader" :form="form" field="leader_user_id" @selectedItem="handleSelectedLeader" />
       </div>
 
       <div class="py-2 w-[50%]">
         <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
           Team Member
         </label>
-        <SearchSelect ref="searchSelect" label="Member" @selectedItem="handleSelectedMember" />
+        <SearchSelect ref="searchSelect" label="Member" :form="form" field="member_user_id" @selectedItem="handleSelectedMember" />
       </div>
     </div>
 
@@ -39,6 +39,9 @@
 </template>
 
 <script setup lang="ts">
+// npm dependencies
+import { onMounted, ref } from 'vue'
+
 // common components
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import Frequency from '@/components/atomic-design/molecules/Frequency.vue'
@@ -47,6 +50,9 @@ import SearchSelect from '@/components/atomic-design/molecules/User/SearchSelect
 // relative components
 import Observers from './components/Observers/index.vue'
 import DateTime from '../../../../../DateTime/index.vue'
+import { authStore } from '@/stores/auth'
+import useDays from '@/composables/utils/Schedule/useDays'
+import ScheduleFrequency from '@/enum/modules/schedule/ScheduleFrequency'
 
 const props = defineProps({
   form: {
@@ -54,6 +60,9 @@ const props = defineProps({
     required: true
   }
 })
+
+// state
+const leaderSearchSelect = ref<InstanceType <typeof SearchSelect>>()
 
 function handleSelectedMember(item: any) {
   //set user_id
@@ -73,12 +82,12 @@ function handleSelectedLeader(item: any) {
 // props.form.member_user_id = null
 //}
 
-// onMounted(() => {
-//   props.participants.users = [
-//     {
-//       user: authStore().user,
-//       role: 'leader'
-//     }
-//   ]
-// })
+onMounted(() => {
+  leaderSearchSelect.value?.select(authStore().user)
+  
+  props.form.is_recurring = true
+  props.form.frequency = ScheduleFrequency.Week
+  props.form.frequency_number = 2
+  props.form.frequency_days = [useDays().getCurrentDay(props.form.start_date)]
+})
 </script>

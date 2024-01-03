@@ -1,18 +1,24 @@
 <template>
   <div class="avatar-group" v-if="users.length > 0" :class="avatarGroupClass">
     <UserAvatar class="first-avatar" :size="users.length == 1 ? 40 : 32" :user="users[0]" />
-    <UserAvatar class="second-avatar" v-if="users.length > 1" :size="32" :user="users[1]" />
-    <UserAvatar class="third-avatar" v-if="users.length > 2" :size="32" :user="users[2]" />
+    <UserAvatar class="second-avatar" v-if="users[1]" :size="32" :user="users[1]" />
+    <UserAvatar class="third-avatar" v-if="users[2]" :size="32" :user="users[2]" />
   </div>
 </template>
-<script>
+<script lang="ts">
+// npm dependencies
+import type { PropType } from 'vue'
+
+// custom types
+import type { User } from '@/types/User/User'
+
 // common components
 import UserAvatar from './UserAvatar.vue'
 
 export default {
   props: {
     users: {
-      type: Array,
+      type: Array as PropType<User[]>,
       required: true
     }
   },
@@ -82,4 +88,5 @@ export default {
       bottom: 0px;
     }
   }
-}</style>
+}
+</style>

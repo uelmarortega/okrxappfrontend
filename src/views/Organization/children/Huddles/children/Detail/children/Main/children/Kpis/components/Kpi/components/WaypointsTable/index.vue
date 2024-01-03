@@ -10,7 +10,7 @@
       </thead>
       <tbody>
         <waypoint-item @create="addWaypoint" @addEmptyRow="addWaypoint({ sort: waypoints.length })"
-          @remove="removeWaypoint" :waypoints="sortedWaypoints" :targetValue="kpi.target_value"
+          @remove="removeWaypoint" :waypoints="waypoints" :targetValue="kpi.target_value"
           :startDate="kpi.start_date" :endDate="kpi.end_date" :tableWidth="tableWidth" :waypoint="waypoint"
           :tempId="tempId" v-for="(waypoint, index) in waypoints" :key="waypoint.kpi_waypoint_id" :index="index" />
       </tbody>
@@ -23,26 +23,23 @@
 </template>
 <script>
 // npm dependencies
-import { format } from 'date-fns'
-import { parseISO } from 'date-fns/fp'
-// import Swal from 'sweetalert2'
+import { format, parseISO } from 'date-fns'
 
 // local components
 import WaypointItem from './components/WaypointItem'
 
-// lib
-// import Form from '@/lib/Form'
-
 // store
 import { kpiWaypointStore } from '@/stores/kpi/kpi_waypoint'
-
-// composables
-import useFloat from '@/composables/utils/useFloat'
+import { kpiStore } from '@/stores/kpi/kpi'
 
 export default {
   props: {
     kpi: {
       type: Object,
+      required: true
+    },
+    waypoints: {
+      type: Array,
       required: true
     }
   },
@@ -52,27 +49,6 @@ export default {
     },
     endDate() {
       return format(parseISO(this.kpi.end_date), 'yyyy-MM-dd')
-    },
-    sortedWaypoints() {
-      return [...this.waypoints].sort((a, b) => parseISO(a.target_date).getTime() - parseISO(b.target_date).getTime())
-    },
-    initialWaypoints() {
-      return [
-        {
-          sort: 0,
-          target_date: this.startDate,
-          value: null,
-          target_value: null,
-          temp_id: new Date().getTime() + 'first'
-        },
-        {
-          sort: 1,
-          target_date: this.endDate,
-          value: null,
-          target_value: null,
-          temp_id: new Date().getTime() + 'last'
-        }
-      ]
     },
     // @vue-ignore
     waypointStartDate() {
@@ -89,87 +65,59 @@ export default {
       return
     },
     validWaypoints() {
-      return this.sortedWaypoints.filter(i => i.target_date)
+      return this.waypoints.filter(i => i.target_date)
     }
   },
   components: {
     WaypointItem,
   },
+  data: () => ({
+    tempId: null,
+    isAdding: false,
+    tableWidth: 764.8,
+  }),
   methods: {
     async addWaypoint(waypoint) {
-      // var form = new Form({
-      //   ...waypoint,
-      //   kpi_id: this.kpi.kpi_id,
-      // })
-      // this.isBusy = true
+      const form = new Form({
+        kpi_id: this.kpi.kpi_id,
+        value: waypoint.value,
+        target_value: waypoint.target_value,
+        target_date: waypoint.target_date,
+      })
 
-      // // await this.sortSiblings(waypoint)
+      this.isBusy = true
 
-      // kpiWaypointStore().post(this.form).then((data) => {
-      //   this.isBusy = false
-      //   this.tempId = data.kpi_waypoint_id
-      // })
-      this.tempId = new Date().getTime()
-      waypoint.temp_id = this.tempId
-
-      this.waypoints.splice(waypoint.index, 0, waypoint)
+      kpiWaypointStore().post(form)
+        .then((data) => {
+          this.isBusy = false
+          this.tempId = data.kpi_waypoint_id
+        })
     },
     tableResizeEventHandler() {
-      this.tableWidth = jQuery(this.$refs['waypoints-table']).width()
-      console.log("table width:::", this.tableWidth)
+      this.tableWidth = this.$refs['waypoints-table'].offsetWidth
     },
     removeWaypoint(waypoint) {
-      // Swal.fire({
-      //   title: `Remove Waypoint`,
-      //   text: 'Are you sure?',
-      //   icon: 'warning',
-      //   showCancelButton: true,
-      //   confirmButtonColor: '#3085d6',
-      //   cancelButtonColor: '#d33',
-      //   confirmButtonText: 'Confirm',
-      //   showLoaderOnConfirm: true,
-      //   allowOutsideClick: () => !Swal.isLoading()
-      // }).then((result) => {
-      //   if (result.isConfirmed) {
-      //     Swal.close()
-      //     kpiWaypointStore().delete(this.kpi.kpi_waypoint_id)
-      //   }
-      // })
-      this.waypoints = this.waypoints.filter(i => i.temp_id != waypoint.temp_id)
-    },
-    waypointUpdated(waypoint) {
-      this.waypoints = this.waypoints.map(i => {
-        if (i.temp_id == waypoint.temp_id) {
-          return waypoint
+      Swal.fire({
+        title: `Remove Waypoint`,
+        text: 'Are you sure?',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#d33',
+        confirmButtonText: 'Confirm',
+        showLoaderOnConfirm: true,
+        allowOutsideClick: () => !Swal.isLoading()
+      }).then((result) => {
+        if (result.isConfirmed) {
+          Swal.close()
+          kpiWaypointStore().delete(waypoint.kpi_waypoint_id)
         }
-        return i
-      })
-    },
-    sortSiblings(waypoint) {
-      var siblings_below = this.waypoints.filter(i => i.sort >= waypoint.sort)
-
-      var sort_data = siblings_below.map(item => {
-        return {
-          kpi_waypoint_id: item.kpi_waypoint_id,
-          sort: useFloat().customParseFloat(item.sort) + 1
-        }
-      })
-
-      return kpiWaypointStore().sort({
-        sort_data: sort_data
       })
     },
   },
-  data: () => ({
-    tempId: null,
-    waypoints: [],
-    isAdding: false,
-    tableWidth: '764.8',
-  }),
   mounted() {
-
     setTimeout(() => {
-      this.tableWidth = jQuery(this.$refs['waypoints-table']).width()
+      this.tableWidth = this.$refs['waypoints-table'].offsetWidth
     }, 500)
 
     window.addEventListener('resize', this.tableResizeEventHandler)
@@ -178,48 +126,53 @@ export default {
     window.removeEventListener('resize', this.tableResizeEventHandler)
   },
   watch: {
-    // waypoints: function () {
-    //   this.kpi.waypoints = this.waypoints
-    // },
     startDate: function () {
       if (this.validWaypoints.length > 1) {
-        var first_waypoint = this.validWaypoints[0]
-        this.waypoints = this.waypoints.map((item) => {
-          if (item.target_date == first_waypoint.target_date) {
-            return {
-              ...item,
+        const first_waypoint = this.waypoints[0]
+        if (first_waypoint) {
+          if (this.startDate != first_waypoint.target_date) {
+            const form = new Form({
               target_date: this.startDate
-            }
+            })
+
+            kpiWaypointStore().patch(first_waypoint.kpi_waypoint_id, form)
           }
-          return item
-        })
+        }
       }
     },
     endDate: function () {
       if (this.validWaypoints.length > 1) {
-        var last_waypoint = this.validWaypoints[this.validWaypoints.length - 1]
-        this.waypoints = this.waypoints.map((item) => {
-          if (item.target_date == last_waypoint.target_date) {
-            return {
-              ...item,
+        const last_waypoint = this.waypoints[this.waypoints.length - 1]
+        if (last_waypoint) {
+          if (this.endDate != last_waypoint.target_date) {
+            const form = new Form({
               target_date: this.endDate
-            }
+            })
+
+            kpiWaypointStore().patch(last_waypoint.kpi_waypoint_id, form)
           }
-          return item
-        })
+        }
       }
     },
     waypointStartDate: function () {
       if (this.validWaypoints.length > 1) {
         if (this.waypointStartDate != this.kpi.start_date) {
-          this.kpi.start_date = this.waypointStartDate
+          const form = new Form({
+            start_date: this.waypointStartDate
+          })
+
+          kpiStore().patch(this.kpi.kpi_id, form)
         }
       }
     },
     waypointEndDate: function () {
       if (this.validWaypoints.length > 1) {
         if (this.waypointEndDate != this.kpi.end_date) {
-          this.kpi.end_date = this.waypointEndDate
+          const form = new Form({
+            end_date: this.waypointEndDate
+          })
+
+          kpiStore().patch(this.kpi.kpi_id, form)
         }
       }
     }

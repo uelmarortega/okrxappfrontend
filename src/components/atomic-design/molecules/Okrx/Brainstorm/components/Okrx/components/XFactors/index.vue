@@ -1,5 +1,5 @@
 <template>
-  <div class="pl-7 pt-3 pb-3 xfactors" :class="{ 'readonly': readOnly }">
+  <div class="pl-7 pt-3 pb-3 xfactors" :class="{ 'readonly': readOnly }" :style="{ opacity: isSorting ? '0.6' : '1' }">
     <Draggable
       class="relative"
       :list="xFactors"
@@ -20,14 +20,17 @@
       :okrxable-type="okrxableType"
       :order="xFactors.length + 1"
     />
+
+    <!-- overlay when sorting is in-progress -->
+    <div v-if="isSorting" class="absolute w-full h-full top-0 left-0 z-10 cursor-wait"></div>
   </div>
 </template>
 <script setup lang="ts">
-// store
-import { okrxStore } from '@/stores/okrx/okrx'
-
 // common components
 import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
+
+// composables
+import useOkrxSort from '@/composables/utils/Okrx/useOkrxSort'
 
 // relative components
 import Create from './components/Create.vue'
@@ -36,11 +39,11 @@ import { ref, type PropType, computed } from 'vue'
 
 const props = defineProps({
   parentId: {
-    type: [String, Number],
+    type: Number,
     required: true
   },
   okrxableId: {
-    type: [String, Number],
+    type: Number,
     required: true
   },
   okrxableType: {
@@ -62,6 +65,7 @@ const props = defineProps({
 
 // state
 const createVue: any = ref(null)
+const isSorting = ref(false)
 
 // computed
 const sortGroup = computed(() => {
@@ -78,10 +82,10 @@ const sortGroup = computed(() => {
 })
 
 // function
-function handleSorted(data: Array<any>) {
-  okrxStore().sort({
-    sort_data: data.map((i: any, index: number) => ({ okrx_id: i.okrx_id, order: index + 1 }))
-  })
+async function handleSorted(data: Array<any>) {
+  isSorting.value = true
+  await useOkrxSort().sort(data, props.okrxableId, props.okrxableType, props.parentId)
+  isSorting.value = false
 }
 
 function create() {

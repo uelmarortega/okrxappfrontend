@@ -1,17 +1,6 @@
 <template>
   <div class="flex flex-col">
-    <div class="px-3 mt-[0.7rem] mb-[0.8rem] flex items-center whitespace-nowrap">
-      <div class="mr-auto flex items-center">
-        <h6 class="text-gray-700 font-semibold mb-0 mr-2">Calendar</h6>
-      </div>
-
-      <!-- Filters -->
-      <Filters @filterQuery="filterQuery" :view="view" />
-
-      <Button @click="createSchedule" class="rounded-md py-[0.5rem]" size="xs"> + Add </Button>
-    </div>
-
-    <div class="grow flex items-stretch border-t h-full">
+    <div class="grow flex items-stretch h-full">
       <div class="bg-white border-r w-[300px]">
         <CalendarPreview :view="view" />
         <div class="border-t">
@@ -19,7 +8,17 @@
         </div>
       </div>
 
-      <div class="grow relative">
+      <div class="grow relative flex flex-col">
+        <div class="flex bg-white border-b items-center px-3">
+          <h6 class="text-gray-700 font-semibold mb-0 mr-2">Calendar</h6>
+          <div class="grow text-center py-2">
+            <DateNavigation :view="view" />
+          </div>
+          <!-- Filters -->
+          <Filters @filterQuery="filterQuery" :view="view" />
+
+          <Button @click="createSchedule" class="rounded-md py-[0.5rem]" size="xs"> + Add </Button>
+        </div>
         <CalendarDay v-if="view == 'day'" :view="view" :filter="filter" />
         <CalendarWeek v-else-if="view == 'week'" :view="view" :filter="filter" />
         <CalendarMonth v-else-if="view == 'month'" :view="view" :filter="filter" />
@@ -32,8 +31,11 @@
 
 <script setup lang="ts">
 //npm dependencies
-import { ref } from 'vue'
+import { onBeforeMount, ref } from 'vue'
 import { Button } from 'flowbite-vue'
+
+// stores
+import { scheduleStore } from '@/stores/schedule/schedule'
 
 // relative components
 import Filters from './components/Filters/index.vue'
@@ -43,6 +45,7 @@ import CalendarDay from './components/CalendarDay/index.vue'
 import CalendarWeek from './components/CalendarWeek/index.vue'
 import CalendarMonth from './components/CalendarMonth/index.vue'
 import Create from '@/views/Organization/children/Calendar/components/Create/index.vue'
+import DateNavigation from './components/DateNavigation.vue'
 
 const view = ref('week')
 const create: any = ref(null)
@@ -61,4 +64,8 @@ function filterQuery(filtered: any) {
 function createSchedule() {
   create.value.show()
 }
+
+onBeforeMount(() => {
+  scheduleStore().clear()
+})
 </script>

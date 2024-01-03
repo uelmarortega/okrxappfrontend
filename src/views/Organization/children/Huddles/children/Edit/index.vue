@@ -3,6 +3,7 @@
     v-permission="useHuddle().checkIfAuthCanEdit(huddle)"
     possiblyRenderUnableToAccessPage>
     <Update :menus="menuItems" :module-name="moduleName" :module-list="moduleList" :title="title" :form="form"
+      :huddle="huddle"
       @submit="handleSubmit" @delete="handleDelete" />
   </div>
   <div class="absolute-center" v-else>
@@ -15,6 +16,8 @@
 import { computed, onBeforeMount, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import Swal from 'sweetalert2'
+import { useToast } from 'vue-toast-notification'
+import 'vue-toast-notification/dist/theme-bootstrap.css'
 
 //store
 import { huddleStore } from '@/stores/huddle/huddle'
@@ -77,6 +80,7 @@ const menuItems = ref<{ name: String; link: String; fields: Array<string> }[]>([
   }
 ])
 
+const toast = useToast()
 const router = useRouter()
 const route = useRoute()
 const moduleList = ref('huddles.list')
@@ -130,7 +134,7 @@ const form: any = ref(
       { alias: 'W', name: 'Wednesday', day_of_week: 'day-4' },
       { alias: 'Th', name: 'Thursday', day_of_week: 'day-5' },
       { alias: 'F', name: 'Friday', day_of_week: 'day-6' }
-    ]
+    ],
   })
 )
 
@@ -205,6 +209,7 @@ function fetchHuddle() {
           start_time: huddle.schedule.start_time,
           end_time: huddle.schedule.end_time,
           is_recurring: huddle.schedule.is_recurring,
+          start_date: huddle.schedule.start_date,
           frequency: huddle.schedule.frequency,
           frequency_days: huddle.schedule.frequency_days,
           frequency_number: huddle.schedule.frequency_number,
@@ -224,10 +229,16 @@ function handleSubmit() {
       Number(route.params.huddle_id),
       form.value
     )
-    .then(result => {
-      console.log(result)
+    .then(() => {
+      toast.success('Huddle Group successfully updated.', {
+        position: 'top-right',
+      })
     })
-    .catch(error => console.error('error in updating huddle', error))
+    .catch(() => {
+      toast.error('Something went wrong.', {
+        position: 'top-right',
+      })
+    })
 }
 
 function handleDelete() {

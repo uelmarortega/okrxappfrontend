@@ -260,14 +260,22 @@ export default <RouteRecordRaw[]>[
             component: () =>
               import('@/views/Organization/children/OneOnOnes/children/Edit/index.vue'),
             meta: { label: 'Edit' },
-            redirect: { name: 'one_on_ones.edit.detail' },
+            redirect: { name: 'one_on_ones.edit.general' },
             children: [
               {
-                path: 'detail',
-                name: 'one_on_ones.edit.detail',
+                path: 'general',
+                name: 'one_on_ones.edit.general',
                 component: () =>
                   import(
-                    '@/views/Organization/children/OneOnOnes/children/Edit/children/Detail/index.vue'
+                    '@/views/Organization/children/OneOnOnes/children/Edit/children/General/index.vue'
+                  )
+              },
+              {
+                path: 'schedule',
+                name: 'one_on_ones.edit.schedule',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/OneOnOnes/children/Edit/children/Schedule/index.vue'
                   )
               },
               {
@@ -277,7 +285,7 @@ export default <RouteRecordRaw[]>[
                   import(
                     '@/views/Organization/children/OneOnOnes/children/Edit/children/Macro/index.vue'
                   )
-              },
+              }
             ]
           },
           {
@@ -709,6 +717,14 @@ export default <RouteRecordRaw[]>[
                       )
                   },
                   {
+                    path: 'compensation_and_benefits',
+                    name: 'member.employment.compensation_and_benefits',
+                    component: () =>
+                      import(
+                        '@/views/Organization/children/TeamMembers/children/Detail/children/Employment/children/CompensationAndBenefits/index.vue'
+                      )
+                  },
+                  {
                     path: 'requirements',
                     name: 'member.employment.requirements',
                     component: () =>
@@ -896,7 +912,7 @@ export default <RouteRecordRaw[]>[
         meta: { label: 'Settings' },
         name: 'settings',
         component: () => import('@/views/Organization/children/Settings/index.vue'),
-        redirect: { name: 'settings.roles' },
+        redirect: { name: 'settings.general' },
         children: [
           {
             path: 'general',

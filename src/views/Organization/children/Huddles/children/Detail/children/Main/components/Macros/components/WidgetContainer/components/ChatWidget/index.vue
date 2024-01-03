@@ -13,22 +13,17 @@
         </button>
       </div>
     </div>
-    <div class="grow relative">
-      <ChatFeed ref="chatFeed" :chatable-id="chatableId" :chatable-type="chatableType" />
+    <div class="grow">
+      <ChatWidget ref="chatWidget" :chatable-id="chatableId" :chatable-type="chatableType" />
     </div>
-    <ChatBox @created="handleCreated" :chatable-id="chatableId" :chatable-type="chatableType" />
   </div>
 </template>
 <script setup lang="ts">
-// npm dependencies
-import { onMounted, ref } from 'vue'
+// common components
+import ChatWidget from '@/components/atomic-design/organisms/ChatWidget/index.vue'
+import { ref } from 'vue';
 
-// relative components
-import ChatFeed from './components/ChatFeed/index.vue'
-import ChatBox from './components/ChatBox/index.vue'
-import { chatStore } from '@/stores/chat/chat'
-
-const props = defineProps({
+defineProps({
   chatableId: {
     type: Number,
     required: true
@@ -39,15 +34,14 @@ const props = defineProps({
   }
 })
 
-// states
-const chatFeed = ref<InstanceType<typeof ChatFeed>>()
+const chatWidget = ref<InstanceType<typeof ChatWidget>>()
 
-// methods
-function handleCreated() {
-  chatFeed.value?.toBottomMost()
-}
-
-onMounted(() => {
-  chatStore().listen(props.chatableId, props.chatableType)
+defineExpose({
+  focus: () => {
+    chatWidget.value?.focus()
+  },
+  messageFeedToBottomMost: () => {
+    chatWidget.value?.messageFeedToBottomMost()
+  }
 })
 </script>

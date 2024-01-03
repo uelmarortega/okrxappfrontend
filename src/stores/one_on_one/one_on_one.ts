@@ -9,6 +9,7 @@ import { ref } from 'vue'
 
 // composables
 import useDateNavigation from '@/composables/utils/OneOnOne/useDateNavigation'
+import { scheduleStore } from '../schedule/schedule'
 
 export const oneOnOneStore = defineStore('one_on_one', () => {
   const statisticNumbers = ref([])
@@ -35,6 +36,9 @@ export const oneOnOneStore = defineStore('one_on_one', () => {
       }
       if (one_on_one.date_session) {
         sessionStore().insert(one_on_one.date_session)
+      }
+      if (one_on_one.schedule) {
+        scheduleStore().insert(one_on_one.schedule)
       }
     }
   })

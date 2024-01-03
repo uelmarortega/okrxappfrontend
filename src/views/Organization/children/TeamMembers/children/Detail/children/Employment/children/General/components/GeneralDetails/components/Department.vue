@@ -22,6 +22,8 @@
 //npm
 import { ref, onMounted, type PropType } from 'vue'
 import { Spinner } from 'flowbite-vue'
+import {useToast} from 'vue-toast-notification';
+import 'vue-toast-notification/dist/theme-sugar.css';
 
 //related components
 import FormSelect from '../../../../../../../components/FormSelect.vue'
@@ -62,7 +64,11 @@ function initialValue(value: any) {
 function updateEmploymentProfile(value: any) {
   if (value.for === 'department') {
     form.value.department = value.value === '--' ? null : value.value
-    employmentProfileStore().patch(props.employmentProfile?.employment_profile_id, form.value)
+    employmentProfileStore().patch(props.employmentProfile?.employment_profile_id, form.value).then(() => {
+      useToast().success('Department has been updated successfully.',{position: 'top-right'})
+    }).catch(() => {
+      useToast().error('Error in updating the field.',{position: 'top-right'})
+    })
   }
 }
 

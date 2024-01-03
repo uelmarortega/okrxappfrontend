@@ -28,6 +28,7 @@
           <XFactorIcon />
         </button>
         <Converter :okrx="okrx" v-if="showConvertButton" />
+        <Comments :okrx="okrx" />
         <Options @restored="$emit('restored')" :okrx="okrx" />
       </div>
     </div>
@@ -51,6 +52,7 @@ import XFactorIcon from '@/components/atomic-design/atoms/icons/okrx/XFactor.vue
 // relative components
 import Options from './components/Options.vue'
 import Converter from './components/Converter/index.vue'
+import Comments from './components/Comments/index.vue'
 
 const props = defineProps({
   okrx: {

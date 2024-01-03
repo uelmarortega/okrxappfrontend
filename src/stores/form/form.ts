@@ -8,6 +8,7 @@ import type { Form as FormType } from '@/types/Form/Form'
 import { formFieldStore } from '@/stores/form/form_field'
 import { formResponseStore } from './form_response'
 import { authStore } from '../auth'
+import type { Ref } from 'vue'
 
 export const formStore = defineStore('form', () => {
   const crud = useCrud({
@@ -64,7 +65,7 @@ export const formStore = defineStore('form', () => {
 
   return {
     ...crud,
-    entries: crud.entries.value as FormType[],
+    entries: crud.entries as Ref<FormType[]>,
     submitResponse,
     listen
   }

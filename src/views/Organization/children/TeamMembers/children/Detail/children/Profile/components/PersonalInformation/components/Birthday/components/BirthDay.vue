@@ -21,6 +21,8 @@
 <script setup lang="ts">
 //npm dependencies
 import { type PropType, ref, onMounted } from 'vue'
+import {useToast} from 'vue-toast-notification';
+import 'vue-toast-notification/dist/theme-sugar.css';
 
 //utility
 import useGenerateOptions from '@/composables/utils/useGenererateOptions'
@@ -66,6 +68,7 @@ function updateProfile(value: any) {
       .then(() => {
         emits('showSpinner', false)
         emits('updateBirthDay', value.value)
+        useToast().success('Birthdate has been updated successfully.',{position: 'top-right'})
       })
   }
 }

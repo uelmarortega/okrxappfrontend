@@ -39,6 +39,7 @@
             <input
               type="number"
               v-model="duration"
+              v-tippy="'Report Duration in Minutes'"
               class="w-10 text-sm text-black px-1 h-7 border-gray-400 border-l-0 rounded-r-sm transition duration-150 ease-in-out focus:border-0 focus:ring-2 focus:ring-blue-200 focus:outline-none focus:appearance-none leading-[26px] [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
               @keydown.enter.prevent
             />

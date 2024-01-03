@@ -6,7 +6,9 @@
       <span class="underline">Review Date</span>
     </h6>
     <div class="space-y-4">
-      <div class="py-2 flex items-center justify-between border border-gray-300 rounded-md">
+      <FeedbackForm v-for="tsd_feedback_form in tsdFeedbackForms" :key="tsd_feedback_form.tsd_feedback_form_id" :tsd-feedback-form="tsd_feedback_form" />
+
+      <!-- <div class="py-2 flex items-center justify-between border border-gray-300 rounded-md">
         <div class="text-gray-700 px-3 py-1 w-full text-[.875rem] leading-normal border-r border-gray-300">
           <div class="flex items-center justify-between">
             Self Evaluation
@@ -34,7 +36,7 @@
         <div class="px-4">
           <Fa :icon="['fal', 'eye']" size="lg" />
         </div>
-      </div>
+      </div> -->
 
       <div>
         <div class="flex items-center justify-between">
@@ -103,20 +105,27 @@
 </template>
 
 <script setup lang="ts">
-//components
+// npm dependencies
+import { computed, ref } from 'vue'
+import { useRoute } from 'vue-router'
+
+//types
+import type { User } from '@/types/User/User'
+
+// stores
+import { tsdFeedbackFormStore } from '@/stores/tsd_feedback/tsd_feedback_form'
+import { winWinReportStore } from '@/stores/win_win/win_win_report'
+
+// common components
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import YesNoToggle from '@/components/atomic-design/atoms/YesNoToggle.vue'
 import RadioGroup from '@/components/atomic-design/molecules/RadioGroup.vue'
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 import UserSearchSelect from '@/components/atomic-design/molecules/UserSearchSelect/index.vue'
-import UserList from '../General/components/UserList.vue'
+
+// relative components
 import SelectParticipants from './components/SelectParticipants.vue'
-
-//vue
-import { computed, ref } from 'vue'
-
-//types
-import type { User } from '@/types/User/User'
+import FeedbackForm from './components/FeedbackForm/index.vue'
 
 const props = defineProps({
   form: {
@@ -131,27 +140,11 @@ const clientPocOptions = [
   { text: 'Guest User', value: false }
 ]
 
-const selfEvaluationUser = computed(() => {
-  let member = props.form.win_win_feedback_forms.find(
-    (ff: { is_auto_assign_member: boolean }) => ff.is_auto_assign_member === true
-  )
+const route = useRoute()
 
-  return member ? member.user : null
-})
-
-const teamFeedbackUsers = computed(() => {
-  let feedback_users = props.form.win_win_feedback_forms.filter(
-    (ff: { is_auto_assign_member: boolean }) => ff.is_auto_assign_member === false
-  )
-
-  return feedback_users ?? null
-})
-
-function handleRemoveTeamMembers(user: User) {
-  props.form.win_win_feedback_forms = props.form.win_win_feedback_forms.filter(
-    (ff: { user: any }) => ff.user.user_id !== user.user_id
-  )
-}
+// computed
+const winWinReport = computed(() => winWinReportStore().entries.find(i => i.win_win_report_id === Number(route.params.win_win_report_id)))
+const tsdFeedbackForms = computed(() => tsdFeedbackFormStore().entries.filter(i => i.tsd_feedback_id === winWinReport.value?.tsd_feedback_id))
 
 function handleAddTeamMembers(users: User[]) {
   users.map((user) => {

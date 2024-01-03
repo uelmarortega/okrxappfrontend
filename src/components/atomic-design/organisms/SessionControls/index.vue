@@ -10,7 +10,7 @@
     </div>
 
     <SessionVue ref="videoRoom" v-if="status === SessionStatus.InProgress && currentSession" :key="currentSession.session_id" :role="role"
-      :session="currentSession" :disableFloatingVideoFeedForUserIds="disableFloatingVideoFeedForUserIds" :isFloatingVideoFeedMinimizedIfNoVideo="isFloatingVideoFeedMinimizedIfNoVideo" />
+      :session="currentSession" :isDefaultEmojiHidden="isDefaultEmojiHidden" :isChatDisabled="isChatDisabled" :disableFloatingVideoFeedForUserIds="disableFloatingVideoFeedForUserIds" :isFloatingVideoFeedMinimizedIfNoVideo="isFloatingVideoFeedMinimizedIfNoVideo" />
   </div>
 </template>
 <script setup lang="ts">
@@ -56,7 +56,13 @@ const props = defineProps({
   },
   isFloatingVideoFeedMinimizedIfNoVideo: {
     type: Boolean
-  }
+  },
+  isDefaultEmojiHidden: {
+    type: Boolean
+  },
+  isChatDisabled: {
+    type: Boolean
+  },
 })
 
 // state

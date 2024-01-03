@@ -27,6 +27,8 @@
 //npm
 import { type PropType, ref, onMounted } from 'vue'
 import { Spinner } from 'flowbite-vue'
+import {useToast} from 'vue-toast-notification';
+import 'vue-toast-notification/dist/theme-sugar.css';
 
 //type
 import type { Profile } from '@/types/Profile/Profile'
@@ -50,7 +52,9 @@ const form = ref<Form>(
 )
 
 function updateProfile() {
-  profileStore().patch(props.profile?.profile_id || 0, form.value)
+  profileStore().patch(props.profile?.profile_id || 0, form.value).then(() => {
+    useToast().success('Phone has been updated successfully.',{position: 'top-right'})
+  })
 }
 
 onMounted(async () => {

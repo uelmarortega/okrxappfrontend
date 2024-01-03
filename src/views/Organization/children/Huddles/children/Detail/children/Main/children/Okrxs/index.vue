@@ -25,21 +25,27 @@
         <OkrxableSelector :filter="filter" />
       </div>
       <div class="grow relative px-3">
-        <CustomScrollbar autoBorderTop v-show="view == 'active'" class="!absolute w-full h-full pb-[500px] px-2 border-gray-300">
-          <Brainstorm v-show="filter.okrxable_type === 'team'" ref="huddleBrainstorm" :okrxable-id="huddle.huddle_id" okrxable-type="huddle" :mode="brainstormMode" />
-          <Brainstorm v-show="filter.okrxable_type === 'user'" ref="userBrainstorm" :okrxable-id="sessionStore().meta?.current_user_id" okrxable-type="user" :mode="brainstormMode" />
+        <CustomScrollbar autoBorderTop v-show="view == 'active'"
+          class="!absolute w-full h-full pb-[500px] px-2 border-gray-300">
+          <Brainstorm v-show="filter.okrxable_type === 'team'" ref="huddleBrainstorm" :okrxable-id="huddle.huddle_id"
+            okrxable-type="huddle" :mode="brainstormMode" />
+          <Brainstorm v-show="filter.okrxable_type === 'user'" ref="userBrainstorm"
+            :okrxable-id="sessionStore().meta?.current_user_id" okrxable-type="user" :mode="brainstormMode" />
         </CustomScrollbar>
         <RetiredOkrxs v-if="view == 'retired'" />
       </div>
     </div>
-    <div class="ml-auto bg-white border-l w-[400px]">
-      <OkrxDisplays class="h-full" :huddle="huddle" :okrxable-type="filter.okrxable_type" />
+    <div class="ml-auto bg-white border-l w-[400px] sidebar-content">
+      <ChatGptGenerationPanel class="h-full" :okrxableType="filter.okrxable_type === 'team' ? 'huddle' : 'user'"
+        :huddle="huddle" v-if="currentSidebarContent === 'chatgpt'" />
+      <OkrxDisplays v-else class="h-full" :huddle="huddle" :okrxable-type="filter.okrxable_type" />
     </div>
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
 import { type PropType, ref, computed } from 'vue'
+import { useRoute } from 'vue-router'
 
 // types
 import type { Huddle } from '@/types/Huddle/Huddle'
@@ -51,6 +57,7 @@ import { sessionStore } from '@/stores/session/session'
 import Brainstorm from '@/components/atomic-design/molecules/Okrx/Brainstorm/index.vue'
 import Button from '@/components/atomic-design/atoms/Button.vue'
 import CustomScrollbar from '@/components/atomic-design/atoms/CustomScrollbar.vue'
+import ChatGptGenerationPanel from '@/components/atomic-design/organisms/Okrx/ChatGptGenerationPanel/index.vue'
 
 // relative components
 import RetiredOkrxs from './components/RetiredOkrxs.vue'
@@ -65,21 +72,29 @@ defineProps({
   }
 })
 
+const route = useRoute()
+
 // state
-const huddleBrainstorm = ref<InstanceType <typeof Brainstorm>>()
-const userBrainstorm = ref<InstanceType <typeof Brainstorm>>()
+const huddleBrainstorm = ref<InstanceType<typeof Brainstorm>>()
+const userBrainstorm = ref<InstanceType<typeof Brainstorm>>()
 const filter = ref<{ okrxable_type: OkrxDisplayType }>({
   okrxable_type: OkrxDisplayType.Team
 })
 const view = ref<'active' | 'retired'>('active')
 
 // computed
+const currentSidebarContent = computed(() => {
+  return route.query.sub
+})
 const brainstormMode = computed(() => {
-  if (filter.value.okrxable_type === 'team') {
-    return 'okrx-display-team'
-  } else {
-    return 'okrx-display-user'
+  if (!route.query.sub) {
+    if (filter.value.okrxable_type === 'team') {
+      return 'okrx-display-team'
+    } else {
+      return 'okrx-display-user'
+    }
   }
+  return 'okrx'
 })
 
 // function

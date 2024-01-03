@@ -62,6 +62,8 @@ import { addYears, eachYearOfInterval, format, subYears } from 'date-fns'
 import { useRoute } from 'vue-router'
 import { useDebounceFn } from '@vueuse/core'
 import { computed } from 'vue'
+import { useToast } from 'vue-toast-notification'
+import 'vue-toast-notification/dist/theme-bootstrap.css'
 
 //store
 import { reportOutStore } from '@/stores/report_out/report_out';
@@ -74,6 +76,7 @@ const props = defineProps({
   }
 })
 
+const toast = useToast()
 const route = useRoute()
 const quarterOptions = [
   { label: 'Q1', value: 1 },
@@ -90,7 +93,7 @@ const yearIntervalOptions = eachYearOfInterval({
 })
 
 const handleEditedName = useDebounceFn((name: string) => {
-  updateReportOutDetails({ name })
+  updateReportOutDetails({ name }, 'Report Out Name Updated')
 }, 700)
 
 const coverage_quarter = computed({
@@ -98,7 +101,7 @@ const coverage_quarter = computed({
     return props.form.coverage.quarter
   },
   set(quarter: string) {
-    updateReportOutDetails({ coverage: { ...props.form.coverage, quarter } })
+    updateReportOutDetails({ coverage: { ...props.form.coverage, quarter } }, 'Report Out Coverage Updated')
   }
 })
 
@@ -107,12 +110,12 @@ const coverage_year = computed({
     return props.form.coverage.year
   },
   set(year: string) {
-    updateReportOutDetails({ coverage: { ...props.form.coverage, year } })
+    updateReportOutDetails({ coverage: { ...props.form.coverage, year } }, 'Report Out Coverage Updated')
   }
 })
 
 const start_date = (start_date: string) => {
-  updateSchedule({ start_date })
+  updateSchedule({ start_date }, 'Report Out schedule updated')
 }
 
 const start_time = computed({
@@ -120,10 +123,11 @@ const start_time = computed({
     return props.form.start_time
   },
   set(start_time: string) {
-    updateSchedule({ 
+    props.form.start_time = start_time
+    updateSchedule({
       start_time,
       end_time: props.form.end_time,
-    })
+    }, 'Report Out start time updated')
   }
 })
 
@@ -132,35 +136,48 @@ const end_time = computed({
     return props.form.end_time
   },
   set(end_time: string) {
-    updateSchedule({ 
+    props.form.end_time = end_time
+    updateSchedule({
       start_time: props.form.start_time,
-      end_time 
-    })
+      end_time
+    }, 'Report Out end time updated')
   }
 })
 
-function updateReportOutDetails(details: {}) {
+function updateReportOutDetails(details: {}, message: string) {
   reportOutStore()
     .patch(
       Number(route.params.report_out_id),
       new Form({ ...details })
     )
-    .then((result) => {
-      console.log(result)
+    .then(() => {
+      toast.success(message, {
+        position: 'top-right',
+      })
     })
-    .catch(error => console.error(error))
+    .catch(() => {
+      toast.error('Something went wrong.', {
+        position: 'top-right',
+      })
+    })
 }
 
-function updateSchedule(details: {}) {
+function updateSchedule(details: {}, message: string) {
   scheduleStore()
     .patch(
       Number(props.form.schedule_id),
       new Form({ ...details })
     )
-    .then((result) => {
-      console.log(result)
+    .then(() => {
+      toast.success(message, {
+        position: 'top-right',
+      })
     })
-    .catch(error => console.error(error))
+    .catch(() => {
+      toast.error('Something went wrong.', {
+        position: 'top-right',
+      })
+    })
 }
 </script>
 

@@ -65,6 +65,8 @@
 <script setup lang="ts">
 //npm
 import { type PropType, computed, onMounted, ref } from 'vue'
+
+
 // common components
 import Dropdown from '@/components/atomic-design/atoms/Dropdown.vue'
 
@@ -147,12 +149,6 @@ function updatePrimarySecondary(value: any) {
     form.value.secondary = sortedScores[1].name
     birdProfileStore()
       .patch(props.birdProfile?.bird_profile_id, form.value)
-      .then(() => {
-        console.log('updated')
-      })
-      .catch(() => {
-        console.log('error')
-      })
   }
 }
 

@@ -1,10 +1,11 @@
 <template>
   <div
     ref="expandPanel"
-    class="transition-all duration-500 absolute h-full w-0 bg-white right-full border-l shadow-lg z-10"
+    class="transition-all duration-500 absolute h-full w-0 bg-white right-full border-l shadow-lg z-20"
   >
     <div v-if="displayedInitially" class="content w-[400px] h-full absolute">
       <ChatWidget
+        ref="chatWidget"
         @close="handleClose"
         class="grow"
         :chatableId="macroableId"
@@ -15,7 +16,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref } from 'vue'
+import { nextTick, ref } from 'vue'
 
 // relative components
 import ChatWidget from './components/ChatWidget/index.vue'
@@ -37,6 +38,7 @@ const emits = defineEmits(['close'])
 const isExpanded = ref(false)
 const expandPanel = ref<HTMLElement>()
 const displayedInitially = ref(false)
+const chatWidget = ref<InstanceType<typeof ChatWidget>>()
 
 // methods
 let timeout: any
@@ -48,6 +50,11 @@ function expand(yes: boolean) {
   if (expandPanel.value) {
     isExpanded.value = yes
     var content = expandPanel.value.querySelector('.content') as HTMLElement
+
+    nextTick(() => {
+      chatWidget.value?.focus()
+      chatWidget.value?.messageFeedToBottomMost()
+    })
 
     expandPanel.value.style.overflow = 'hidden'
     if (content && yes) {

@@ -36,6 +36,9 @@ import { retrospectiveTabStore } from '@/stores/retrospective/retrospective_tab'
 import { retrospectiveEntryStore } from '@/stores/retrospective/retrospective_entry'
 import { emojiReactionStore } from '@/stores/emoji/emoji_reaction'
 import { retrospectiveUserStore } from '@/stores/retrospective/retrospective_user'
+import useRetrospective from '@/composables/utils/Retrospective/useRetrospective'
+import SessionStatus from '@/enum/modules/session/SessionStatus'
+import { sessionAttendanceStore } from '@/stores/session/session_attendance'
 
 const props = defineProps({
   index: {
@@ -98,8 +101,16 @@ const totalAllocatedVotes = computed(
 
 // methods
 function navigate() {
-  sessionStore().setMeta({
-    current_page: 'retrospective.voting'
-  })
+  if (props.session.status === SessionStatus.InProgress && !sessionAttendanceStore().authSessionAttendance?.meta?.is_in_control_view) {
+    if (useRetrospective().checkIfAuthCanEdit(props.retrospective)) {
+      sessionStore().setMeta({
+        current_page: 'retrospective.voting'
+      })
+    }
+  } else {
+    sessionStore().setMeta({
+      current_page: 'retrospective.voting'
+    })
+  }
 }
 </script>

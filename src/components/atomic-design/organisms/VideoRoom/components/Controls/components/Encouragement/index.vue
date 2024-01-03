@@ -13,6 +13,7 @@
     </div>
     <button
       @click="showEmojis = !showEmojis"
+      v-tippy="{ content: 'Emojis' }"
       class="w-[40px] text-white p-2 focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center"
     >
       <Fa v-if="showEmojis" :icon="['fas', 'face-smile']" />
@@ -42,7 +43,7 @@ const props = defineProps({
   isShownByDefault: {
     type: Boolean,
     default: true
-  }
+  },
 })
 
 // state

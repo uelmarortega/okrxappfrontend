@@ -142,7 +142,8 @@ const fetch = () => {
         'birdProfile',
         'loveLanguage',
         'personalMissionStatement',
-        'userPersonalGoals'
+        'userPersonalGoals',
+        'employmentLeaves'
       ]
     })
     .then(() => {
