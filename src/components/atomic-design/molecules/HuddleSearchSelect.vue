@@ -15,7 +15,7 @@
             />
 
             <button
-              v-if="selected"
+              v-if="selected && !notClearable"
               type="button"
               class="absolute inset-y-0 right-2 flex items-center hover:text-red-500"
               @click="clear"
@@ -80,7 +80,8 @@ const props = defineProps({
     default: () => ({})
   },
   useSlot: Boolean,
-  hasAppended: Boolean
+  hasAppended: Boolean,
+  notClearable: Boolean
 })
 
 const isLoaded = ref(false)

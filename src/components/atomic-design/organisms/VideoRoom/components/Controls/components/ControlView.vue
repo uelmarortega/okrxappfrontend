@@ -1,6 +1,7 @@
 <template>
   <button
     @click="toggleControlView"
+    v-tippy="{ content: isActive ? 'Exit Control View' : 'Control View' }"
     class="w-[40px] p-2 focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center"
   >
     <ControlIcon :class="isActive ? 'success' : ''" />

@@ -32,6 +32,9 @@ import { sessionStore } from '@/stores/session/session'
 import { formFieldStore } from '@/stores/form/form_field';
 import { formResponseStore } from '@/stores/form/form_response';
 import { retrospectiveUserStore } from '@/stores/retrospective/retrospective_user';
+import SessionStatus from '@/enum/modules/session/SessionStatus';
+import useRetrospective from '@/composables/utils/Retrospective/useRetrospective';
+import { sessionAttendanceStore } from '@/stores/session/session_attendance';
 
 const props = defineProps({
   index: {
@@ -64,8 +67,16 @@ const formResponses = computed(() => formResponseStore().entries.filter(entry =>
 
 // methods
 function navigate() {
-  sessionStore().setMeta({
-    current_page: 'retrospective.introduction'
-  })
+  if (props.session.status === SessionStatus.InProgress && !sessionAttendanceStore().authSessionAttendance?.meta?.is_in_control_view) {
+    if (useRetrospective().checkIfAuthCanEdit(props.retrospective)) {
+      sessionStore().setMeta({
+        current_page: 'retrospective.introduction'
+      })
+    }
+  } else {
+    sessionStore().setMeta({
+      current_page: 'retrospective.introduction'
+    })
+  }
 }
 </script>

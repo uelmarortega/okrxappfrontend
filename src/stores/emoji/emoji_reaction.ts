@@ -1,6 +1,7 @@
 import useCrud from '@/composables/pinia/useCrud'
 import type { EmojiReaction } from '@/types/Emoji/EmojiReaction'
 import { defineStore } from 'pinia'
+import type { Ref } from 'vue'
 
 export const emojiReactionStore = defineStore('emoji_reaction', () => {
   const crud = useCrud({
@@ -13,6 +14,6 @@ export const emojiReactionStore = defineStore('emoji_reaction', () => {
 
   return {
     ...crud,
-    entries: crud.entries.value as EmojiReaction[]
+    entries: crud.entries as Ref<EmojiReaction[]>
   }
 })

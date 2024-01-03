@@ -24,13 +24,13 @@
             </div>
           </div>
         </div>
-        <div v-if="user">
+        <div v-if="user" class="flex-none">
           <UserAvatar isShowOnlineIndicator :user="user" />
         </div>
       </div>
     </div>
     <div v-else class="p-3 flex items-end chat-item relative">
-      <div v-if="user">
+      <div v-if="user" class="flex-none">
         <UserAvatar isShowOnlineIndicator :user="user" />
       </div>
       <div>

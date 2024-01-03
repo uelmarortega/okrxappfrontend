@@ -109,6 +109,8 @@ import {
   faPlay,
   faArrowsUpDownLeftRight,
   faFilePdf,
+  faCamera,
+  faUpload,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -363,7 +365,9 @@ library.add(
   faTowerBroadcast,
   faPlay,
   faArrowsUpDownLeftRight,
-  faFilePdf
+  faFilePdf,
+  faCamera,
+  faUpload,
 )
 
 export default {

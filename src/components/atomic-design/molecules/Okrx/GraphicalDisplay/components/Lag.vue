@@ -19,7 +19,7 @@ import {
 } from 'chart.js'
 import 'chartjs-adapter-date-fns'
 import { computed, type PropType } from 'vue'
-import { parseISO } from 'date-fns'
+import { format, isSameDay, parseISO } from 'date-fns'
 
 // types
 import type { Okrx } from '@/types/Okrx/Okrx'
@@ -56,8 +56,27 @@ const okrxWaypoints = computed(() => useOkrxWaypoint().getWaypoints(props.okrx))
 const okrxEntries = computed<OkrxEntry[]>(() =>
   okrxEntryStore().entries.filter((entry: OkrxEntry) => entry.okrx_id == props.okrx.okrx_id)
 )
+const formattedOkrxEntries = computed(() => {
+  var entries: any[] = okrxEntries.value
+
+  if (okrxEntries.value.find(i => isSameDay(parseISO(i.date), parseISO(props.okrx.start_date))) == null) {
+    entries.unshift({
+      value: props.okrx.start_value,
+      date: props.okrx.start_date
+    })
+  }
+
+  if (okrxEntries.value.find(i => isSameDay(parseISO(i.date), new Date)) == null) {
+    entries.push({
+      value: props.okrx.current_value,
+      date: format(new Date, 'yyyy-MM-dd')
+    })
+  }
+
+  return entries
+})
 const okrxEntryData = computed(() => {
-  return okrxEntries.value.map((entry) => {
+  return formattedOkrxEntries.value.map((entry) => {
     const current_waypoints = useOkrxWaypoint().getCurrentWaypoints(
       props.okrx,
       okrxWaypoints.value,

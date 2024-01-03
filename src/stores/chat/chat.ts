@@ -8,6 +8,8 @@ import type { Chat } from '@/types/Chat/Chat'
 import { defineStore } from 'pinia'
 
 import { userStore } from '../user'
+import useChatReader from '@/composables/utils/Chat/useChatReader'
+import useChatWidget from '@/composables/utils/Chat/useChatWidget'
 
 export const chatStore = defineStore('chat', () => {
   const crud = useCrud({
@@ -28,6 +30,8 @@ export const chatStore = defineStore('chat', () => {
   return {
     ...crud,
     entries: crud.entries.value as Chat[],
-    ...useChatListener(crud)
+    ...useChatListener(crud),
+    ...useChatReader(),
+    ...useChatWidget(),
   }
 })

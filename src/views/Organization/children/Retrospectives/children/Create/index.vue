@@ -30,6 +30,8 @@ import { onMounted, ref } from 'vue'
 //store
 import { retrospectiveStore } from '@/stores/retrospective/retrospective'
 import { useRouter } from 'vue-router'
+import { authStore } from '@/stores/auth'
+import RetrospectiveUserRole from '@/enum/modules/retrospective_user/RetrospectiveUserRole'
 
 const menuItems = ref<{ name: String; link: String; fields: Array<string> }[]>([])
 menuItems.value = [
@@ -59,7 +61,7 @@ const router = useRouter()
 const moduleName = ref('Retro Board')
 const moduleList = ref('retrospectives.list')
 
-const form: any = ref(
+const form = ref<Form>(
   new Form({
     name: null,
     description: null,
@@ -102,5 +104,7 @@ async function fetchRetroFormatTemplates() {
 
 onMounted(() => {
   fetchRetroFormatTemplates()
+  form.value.facilitators = [authStore().user]
+  form.value.participants = [{user_id: authStore().user?.user_id, role: RetrospectiveUserRole.Facilitator}]
 })
 </script>

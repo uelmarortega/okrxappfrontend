@@ -6,7 +6,7 @@ type Macros = {
   name: string
   description: string
 
-  meta: string
+  meta: any
   enabled_modules: string
   is_enabled: boolean
 

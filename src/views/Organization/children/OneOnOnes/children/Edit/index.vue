@@ -160,25 +160,16 @@ function fetchOneOnOne() {
         form.value.client_id = one_on_one.one_on_one_client.organization_id
       }
 
-      form.value.schedule_id = one_on_one.schedule.schedule_id
-      form.value.start_time = one_on_one.schedule.start_time
-      form.value.end_time = one_on_one.schedule.end_time
-      form.value.is_recurring = one_on_one.schedule.is_recurring
-      form.value.frequency = one_on_one.schedule.frequency
-      form.value.frequency_number = one_on_one.schedule.frequency_number
-      form.value.frequency_on = one_on_one.schedule.frequency_on
-      form.value.frequency_days = one_on_one.schedule.frequency_days
-
       if (one_on_one.macros) {
-        form.value.macros.agenda = one_on_one.macros.find((macro: { name: string }) => macro.name === MacroName.agenda)['is_enabled']
-        form.value.macros.checkin = one_on_one.macros.find((macro: { name: string }) => macro.name === MacroName.checkin)['is_enabled']
-        form.value.macros.scoreboards = one_on_one.macros.find((macro: { name: string }) => macro.name === MacroName.scoreboards)['is_enabled']
-        form.value.macros.clear_a_path = one_on_one.macros.find((macro: { name: string }) => macro.name === MacroName.clear_a_path)['is_enabled']
-        form.value.macros.frameworks = one_on_one.macros.find((macro: { name: string }) => macro.name === MacroName.frameworks)['is_enabled']
-        form.value.macros.top_priorities = one_on_one.macros.find((macro: { name: string }) => macro.name === MacroName.top_priorities)['is_enabled']
-        form.value.macros.coaching = one_on_one.macros.find((macro: { name: string }) => macro.name === MacroName.coaching)['is_enabled']
-        form.value.macros.room_history = one_on_one.macros.find((macro: { name: string }) => macro.name === MacroName.room_history)['is_enabled']
-        form.value.macros.notes = one_on_one.macros.find((macro: { name: string }) => macro.name === MacroName.notes)['is_enabled']
+        form.value.macros.agenda = one_on_one.macros.find((macro: { name: string }) => macro.name === MacroName.agenda)?.['is_enabled']
+        form.value.macros.checkin = one_on_one.macros.find((macro: { name: string }) => macro.name === MacroName.checkin)?.['is_enabled']
+        form.value.macros.scoreboards = one_on_one.macros.find((macro: { name: string }) => macro.name === MacroName.scoreboards)?.['is_enabled']
+        form.value.macros.clear_a_path = one_on_one.macros.find((macro: { name: string }) => macro.name === MacroName.clear_a_path)?.['is_enabled']
+        form.value.macros.frameworks = one_on_one.macros.find((macro: { name: string }) => macro.name === MacroName.frameworks)?.['is_enabled']
+        form.value.macros.top_priorities = one_on_one.macros.find((macro: { name: string }) => macro.name === MacroName.top_priorities)?.['is_enabled']
+        form.value.macros.coaching = one_on_one.macros.find((macro: { name: string }) => macro.name === MacroName.coaching)?.['is_enabled']
+        form.value.macros.room_history = one_on_one.macros.find((macro: { name: string }) => macro.name === MacroName.room_history)?.['is_enabled']
+        form.value.macros.notes = one_on_one.macros.find((macro: { name: string }) => macro.name === MacroName.notes)?.['is_enabled']
       }
     })
     .catch((error: any) => {

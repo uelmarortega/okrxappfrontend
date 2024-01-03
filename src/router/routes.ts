@@ -725,6 +725,14 @@ export default <RouteRecordRaw[]>[
                       )
                   },
                   {
+                    path: 'compensation_and_benefits',
+                    name: 'member.employment.compensation_and_benefits',
+                    component: () =>
+                      import(
+                        '@/views/Organization/children/TeamMembers/children/Detail/children/Employment/children/CompensationAndBenefits/index.vue'
+                      )
+                  },
+                  {
                     path: 'requirements',
                     name: 'member.employment.requirements',
                     component: () =>
@@ -912,7 +920,7 @@ export default <RouteRecordRaw[]>[
         meta: { label: 'Settings' },
         name: 'settings',
         component: () => import('@/views/Organization/children/Settings/index.vue'),
-        redirect: { name: 'settings.roles' },
+        redirect: { name: 'settings.general' },
         children: [
           {
             path: 'general',

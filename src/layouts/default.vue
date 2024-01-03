@@ -5,7 +5,7 @@
         <Fa :icon="['fal', 'triangle-exclamation']" class="text-[20px]" />
       </div>
       <div class="text-lg border-r px-3">
-        Alpha <span class="text-sm">
+        Beta <span class="text-sm">
           Version
         </span>
       </div>

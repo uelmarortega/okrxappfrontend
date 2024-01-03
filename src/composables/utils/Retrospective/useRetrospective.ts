@@ -16,14 +16,38 @@ export default function useRetrospective() {
   }
 
   function checkIfAuthCanView(retrospective: Retrospective) {
-    const auth_huddle_user = getAuthRetrospectiveUser(retrospective.retrospective_id)
+    const auth_retrospective_user = getAuthRetrospectiveUser(retrospective.retrospective_id)
 
-    return auth_huddle_user || usePermission().hasPermission('Retrospectives.view-all') || retrospective.created_by === authStore().user?.user_id
+    return auth_retrospective_user || usePermission().hasPermission('Retrospectives.view-all') || retrospective.created_by === authStore().user?.user_id
+  }
+
+  function checkIfAuthCanEdit(retrospective: Retrospective) {
+    const auth_retrospective_user = getAuthRetrospectiveUser(retrospective.retrospective_id)
+
+    return (
+      ((auth_retrospective_user?.role === RetrospectiveUserRole.Facilitator ||
+      retrospective.created_by == authStore().user?.user_id) &&
+        usePermission().hasPermission('Retrospectives.update-own')) ||
+      usePermission().hasPermission('Retrospectives.update-all')
+    )
+  }
+
+  function checkIfAuthCanDelete(retrospective: Retrospective) {
+    const auth_retrospective_user = getAuthRetrospectiveUser(retrospective.retrospective_id)
+
+    return (
+      ((auth_retrospective_user?.role === RetrospectiveUserRole.Facilitator ||
+      retrospective.created_by == authStore().user?.user_id) &&
+        usePermission().hasPermission('Retrospectives.update-own')) ||
+      usePermission().hasPermission('Retrospectives.update-all')
+    )
   }
 
   return {
     checkIfAuthCanStartSession,
     checkIfAuthCanView,
-    getAuthRetrospectiveUser
+    getAuthRetrospectiveUser,
+    checkIfAuthCanEdit,
+    checkIfAuthCanDelete
   }
 }

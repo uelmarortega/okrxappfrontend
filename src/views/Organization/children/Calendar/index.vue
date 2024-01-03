@@ -31,8 +31,11 @@
 
 <script setup lang="ts">
 //npm dependencies
-import { ref } from 'vue'
+import { onBeforeMount, ref } from 'vue'
 import { Button } from 'flowbite-vue'
+
+// stores
+import { scheduleStore } from '@/stores/schedule/schedule'
 
 // relative components
 import Filters from './components/Filters/index.vue'
@@ -61,4 +64,8 @@ function filterQuery(filtered: any) {
 function createSchedule() {
   create.value.show()
 }
+
+onBeforeMount(() => {
+  scheduleStore().clear()
+})
 </script>

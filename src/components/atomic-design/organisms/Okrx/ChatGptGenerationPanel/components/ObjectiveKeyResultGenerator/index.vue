@@ -103,6 +103,7 @@ export default {
             return departmentStore().entries.find(i => i.department_id === this.huddle.department_id)
         },
         objectiveKeyResults() {
+            console.log(this.result)
             var split = this.result.split('')
             var items = []
 
@@ -138,9 +139,15 @@ export default {
             prompt += '\n[{'
             prompt += '\n"goal": "Slam dunk seats",'
             prompt += '\n"outcome": "Hire new team members from 100 to 600 by July 2023",'
+            prompt += '\n"action": "Hire",'
+            prompt += '\n"measure": "new team members",'
+            prompt += '\n"measurement_type": "number", // this can be number, percentage, or money'
+            prompt += '\n"start_value": "100", // this needs to be a number'
+            prompt += '\n"target_value": "600", // this needs to be a number'
             prompt += '\n}]'
             prompt += '\n\nGOAL - Big hairy audacious goal. Should be concise.'
             prompt += '\n\nOUTCOME - Should be measureable and composed of a verb, action, starting value and target value, and an end date.'
+            prompt += '\n\nExtract the following from the outcome: action, measure, start_value, target_value'
             prompt += '\n\n'
             prompt += 'Give suggestions in a JSON format:'
             return prompt

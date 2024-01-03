@@ -101,7 +101,7 @@ export default function useCrud(options: {
     params?: any,
     abort_controller?: AbortController | null,
     use_fetch_history?: boolean
-  ) => {
+  ): Promise<any> => {
     return new Promise((resolve, reject) => {
       /**
        * If use_fetch_history is true, we will only fetch the data if the params doesn't exist in the fetch_histories
@@ -340,7 +340,7 @@ export default function useCrud(options: {
   }
 
   /**
-   * Sort task priorities
+   * Sort
    */
   const sort = ({
     sort_data,
@@ -389,6 +389,16 @@ export default function useCrud(options: {
     })
   }
 
+  /**
+   * Clear entries
+   */
+  function clear() {
+    console.log('clearing', entries.value)
+    entries.value = []
+    subscription_channels.value = []
+    fetch_histories.value = []
+  }
+
   return {
     entries,
     subscription_channels,
@@ -398,6 +408,7 @@ export default function useCrud(options: {
     insert,
     merge,
     remove,
+    clear,
 
     // Http methods
     get,

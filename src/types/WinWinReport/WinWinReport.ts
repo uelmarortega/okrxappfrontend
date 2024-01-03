@@ -20,6 +20,14 @@ type WinWinReport = {
   is_during_1on1: string
   feedback_reminders_sent_at: string
 
+  huddle_setting: {
+    scope: 'within-quarter'|'specific-range',
+    start_date: string,
+    end_date: string,
+    huddle_id: number,
+    is_all_huddles_selected: any
+  },
+
   created_at: string
   updated_at: string
 
