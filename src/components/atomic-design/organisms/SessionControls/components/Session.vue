@@ -4,7 +4,7 @@
       :disableFloatingVideoFeedForUserIds="disableFloatingVideoFeedForUserIds"
       :isChatDisabled="isChatDisabled"
       :isFloatingVideoFeedMinimizedIfNoVideo="isFloatingVideoFeedMinimizedIfNoVideo" :isDefaultEmojiHidden="isDefaultEmojiHidden" />
-    <div v-else class="bg-white fixed w-full h-full top-0 left-0 z-10"></div>
+    <div v-else class="bg-white fixed w-full h-full top-0 left-0 z-50"></div>
   </div>
 </template>
 <script setup lang="ts">
