@@ -103,7 +103,6 @@ export default {
             return departmentStore().entries.find(i => i.department_id === this.huddle.department_id)
         },
         objectiveKeyResults() {
-            console.log(this.result)
             var split = this.result.split('')
             var items = []
 

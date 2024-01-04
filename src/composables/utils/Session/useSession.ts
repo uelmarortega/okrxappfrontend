@@ -15,8 +15,17 @@ export default function useSession() {
     return getSessions(sessionable_id, sessionable_type)[0]
   }
 
+  function getSessionByDate(
+    sessionable_id: number,
+    sessionable_type: string,
+    date: string
+  ) {
+    return getSessions(sessionable_id, sessionable_type).find(i => i.session_date === date)
+  }
+
   return {
     getSessions,
     getLatestSession,
+    getSessionByDate
   }
 }

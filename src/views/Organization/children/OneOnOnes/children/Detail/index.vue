@@ -34,7 +34,7 @@
             <LoaderPlaceholder />
           </div>
           <PerfectScrollbar v-else class="!absolute w-full h-full">
-            <router-view :oneOnOne="oneOnOne" />
+            <router-view :oneOnOne="oneOnOne" :currentDate="currentDate" />
           </PerfectScrollbar>
         </div>
       </div>
@@ -82,6 +82,7 @@ import SessionControls from './components/SessionControls.vue'
 // states
 const isLoaded = ref(false)
 const route = useRoute()
+const currentDate = format(new Date, 'y-LL-dd')
 const isFetchingSession = ref(true)
 let abortController: AbortController
 

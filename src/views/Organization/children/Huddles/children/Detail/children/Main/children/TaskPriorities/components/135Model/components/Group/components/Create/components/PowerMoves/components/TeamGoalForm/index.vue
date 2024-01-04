@@ -28,20 +28,27 @@
 
 <script setup lang="ts">
 //npm dependencies
-import { ref } from 'vue'
+import { ref, type PropType, onMounted } from 'vue'
 
 //common components
 import HuddleSearchSelect from '@/components/atomic-design/molecules/HuddleSearchSelect.vue'
 import BrainstormSelector from '@/components/atomic-design/molecules/Okrx/BrainstormSelector/index.vue'
+import type { Huddle } from '@/types/Huddle/Huddle';
 
-defineProps({
+const props = defineProps({
   form: {
     type: Object,
     required: true
-  }
+  },
+  huddle: {
+    type: Object as PropType<Huddle>,
+  },
 })
 
+// state
 const currentHuddle: any = ref(null)
+const huddleSelect = ref<InstanceType<typeof HuddleSearchSelect>>()
+
 function handleSelectedItem(data: any) {
   currentHuddle.value = data
 }
@@ -49,5 +56,11 @@ function handleSelectedItem(data: any) {
 function removeSelectedItem() {
   currentHuddle.value = null
 }
+
+onMounted(() => {
+  if (props.huddle) {
+    huddleSelect.value?.select(props.huddle)
+  }
+})
 
 </script>
