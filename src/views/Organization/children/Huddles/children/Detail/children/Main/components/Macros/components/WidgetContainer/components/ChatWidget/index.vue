@@ -14,13 +14,14 @@
       </div>
     </div>
     <div class="grow">
-      <ChatWidget :chatable-id="chatableId" :chatable-type="chatableType" />
+      <ChatWidget ref="chatWidget" :chatable-id="chatableId" :chatable-type="chatableType" />
     </div>
   </div>
 </template>
 <script setup lang="ts">
 // common components
 import ChatWidget from '@/components/atomic-design/organisms/ChatWidget/index.vue'
+import { ref } from 'vue';
 
 defineProps({
   chatableId: {
@@ -30,6 +31,17 @@ defineProps({
   chatableType: {
     type: String,
     required: true
+  }
+})
+
+const chatWidget = ref<InstanceType<typeof ChatWidget>>()
+
+defineExpose({
+  focus: () => {
+    chatWidget.value?.focus()
+  },
+  messageFeedToBottomMost: () => {
+    chatWidget.value?.messageFeedToBottomMost()
   }
 })
 </script>

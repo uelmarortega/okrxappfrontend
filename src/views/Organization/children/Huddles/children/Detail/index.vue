@@ -50,7 +50,10 @@ const fetch = () => {
         'latestSession.stopwatch',
         'schedule',
         'department'
-      ]
+      ],
+      eager_load_counts: [
+        'unreadChats'
+      ],
     })
     .then(() => {
       isLoaded.value = true

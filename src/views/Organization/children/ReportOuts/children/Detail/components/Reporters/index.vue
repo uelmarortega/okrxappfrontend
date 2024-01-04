@@ -1,9 +1,17 @@
 <template>
-  <PerfectScrollbar class="!absolute w-full h-full p-3">
-    <div class="text-sm mb-3 font-semibold text-gray-500">Reporters</div>
-    <Reporter class="mb-2 bg-white border" :reportOut="reportOut" :report-out-reporter="report_out_reporter"
-      v-for="report_out_reporter in parentReporters" :key="report_out_reporter.report_out_reporter_id" />
-  </PerfectScrollbar>
+  <div class="h-full flex flex-col">
+    <div class="grow relative">
+      <PerfectScrollbar class="!absolute w-full h-full p-3">
+        <div class="text-sm mb-3 font-semibold text-gray-500">Reporters</div>
+        <Reporter class="mb-2 bg-white border" :reportOut="reportOut" :report-out-reporter="report_out_reporter"
+          v-for="report_out_reporter in parentReporters" :key="report_out_reporter.report_out_reporter_id" />
+      </PerfectScrollbar>
+    </div>
+    <div v-if="isInControlView" class="bg-warning text-white p-3 cursor-pointer" @click="toggleControlView">
+      <Fa :icon="['fal', 'triangle-exclamation']" class="mr-2" /> You are in control view.
+      <b>Exit control view</b>
+    </div>
+  </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
@@ -19,6 +27,7 @@ import Reporter from './components/Reporter.vue'
 import { sessionStore } from '@/stores/session/session'
 import { authStore } from '@/stores/auth'
 import type { ReportOutReporter } from '@/types/ReportOut/ReportOutReporter'
+import { sessionAttendanceStore } from '@/stores/session/session_attendance'
 
 const props = defineProps({
   reportOut: {
@@ -30,6 +39,7 @@ const props = defineProps({
 // computed
 const reportOutReporters = computed(() => reportOutReporterStore().entries.filter((i) => i.report_out_id === props.reportOut.report_out_id).sort((a, b) => a.order - b.order))
 const parentReporters = computed(() => reportOutReporters.value.filter((i) => i.parent_id === null))
+const isInControlView = computed(() => sessionAttendanceStore().authSessionAttendance?.meta?.is_in_control_view)
 
 // methods
 function expandParentNode(report_out_reporter: ReportOutReporter) {
@@ -43,6 +53,19 @@ function expandParentNode(report_out_reporter: ReportOutReporter) {
       expandParentNode(parent)
     }
   }
+}
+function toggleControlView() {
+  const form = new Form({
+    meta: {
+      is_in_control_view: false
+    }
+  })
+  sessionAttendanceStore().patch(
+    sessionAttendanceStore().authSessionAttendance?.session_attendance_id || 0,
+    form,
+    null,
+    true
+  )
 }
 
 onMounted(() => {

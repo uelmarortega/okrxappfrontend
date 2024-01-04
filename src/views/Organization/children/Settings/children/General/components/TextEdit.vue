@@ -1,5 +1,5 @@
 <template>
-  <div class="group relative min-h-[150px] rounded border border-gray-300 px-4 py-2 hover:bg-[#f3f4f7] hover:opacity-100">
+  <div class="group relative min-h-[150px] rounded border border-gray-300 px-3 py-2 hover:bg-[#f3f4f7] hover:opacity-100">
     <div v-if="text">
       <div
         class="absolute top-4 right-4 opacity-0 transform translate-x-[20px] transition duration-200 ease-in-out group-hover:opacity-100 group-hover:translate-x-0">
@@ -10,10 +10,11 @@
       </div>
       <div v-html="text"></div>
     </div>
-    <div v-else class="p-3">
-      <button type="button" class="border border-gray-300 rounded-full flex items-center justify-center px-2 py-1">
-        <Fa :icon="['fal', 'pen']" />
-        Write you {{ placeholder }}
+    <div v-else>
+      <button type="button" @click="openEditTextModal"
+        class="capitalize flex items-center justify-center px-2 py-1 text-gray-700 font-normal border-none outline-none ring-0">
+        <Fa :icon="['fal', 'pen']" class="mr-3" />
+        Write your company {{ placeholder }}
       </button>
     </div>
   </div>

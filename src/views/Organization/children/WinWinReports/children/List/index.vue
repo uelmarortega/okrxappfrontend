@@ -129,7 +129,8 @@ const query = ref({
     'user.profile',
     'facilitator.profile',
     'winWinReportClient',
-    'winWinReportClient.organization'
+    'winWinReportClient.organization',
+    'latestSession'
   ]
 })
 

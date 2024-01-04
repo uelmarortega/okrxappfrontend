@@ -68,6 +68,7 @@ import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
 import RetrospectiveEntry from './components/RetrospectiveEntry/index.vue'
 import Create from './components/Create.vue'
 import { authStore } from '@/stores/auth'
+import { sessionStore } from '@/stores/session/session'
 
 const props = defineProps({
   retrospective: {
@@ -89,7 +90,9 @@ const retrospectiveEntries = computed(() =>
       var is_match = i.retrospective_tab_id === props.retrospectiveTab.retrospective_tab_id
 
       if (is_match && props.retrospective.is_entries_hidden) {
-        is_match = is_match && i.user_id === authStore().user?.user_id
+        is_match = i.user_id === authStore().user?.user_id
+      } else if (is_match && sessionStore().meta?.current_user_id) {
+        is_match = i.user_id === sessionStore().meta?.current_user_id
       }
 
       return is_match

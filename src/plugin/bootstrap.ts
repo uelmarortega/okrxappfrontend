@@ -3,9 +3,12 @@ import InitializeLaravelEcho from '../lib/InitializeLaravelEcho'
 import BaseForm from '@/lib/Form'
 import { SelfieSegmentation, type Results } from '@mediapipe/selfie_segmentation'
 import BaseSwal from 'sweetalert2'
+import { useToast, type ToastPluginApi }  from 'vue-toast-notification'
+
 ;(window as any).Pusher = BasePusher
 ;(window as any).Form = BaseForm
 ;(window as any).Swal = BaseSwal
+;(window as any).toast = useToast()
 ;(window as any).initializeSelfieSegmentation
 
 declare global {
@@ -16,6 +19,7 @@ declare global {
   let selfieSegmentation: SelfieSegmentation
   let selfieSegmentationOnResults: Function
   let Swal: typeof BaseSwal
+  let toast: ToastPluginApi
 }
 
 (window as any).selfieSegmentationOnResults = () => {}

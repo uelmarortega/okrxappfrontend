@@ -16,7 +16,7 @@
         <Select :form="form" field="review_type" :options="review_options" />
       </div>
 
-      <div class="space-y-1">
+      <div class="space-y-1" v-if="authStore().isCurrentOrganizationGoTeam">
         <label for="client" class="text-[.875rem] text-gray-600 font-normal leading-normal">
           Client
         </label>
@@ -110,6 +110,9 @@ import SearchSelect from '@/components/atomic-design/molecules/User/SearchSelect
 //vue
 import { computed, nextTick, watchEffect, ref, watch } from 'vue'
 
+//store
+import { authStore } from '@/stores/auth'
+
 //types
 import type { User } from '@/types/User/User'
 
@@ -181,6 +184,7 @@ function handleRemoveClient() {
 function handleSelectEmployee(user: User) {
   props.form.user = user
   props.form.user_id = user.user_id
+  props.form.role = user.profile?.role
   employeeFullName.value = user.profile?.full_name!
   selectedUserIds.value.push(user.user_id)
 
@@ -227,8 +231,8 @@ function handleRemoveFacilitator(user: User) {
 }
 
 async function handleSelectedObserver(users: User[]) {
-  props.form.observers = users.map((user) => user.user_id)
-  selectedObservers.value = users.map((user) => ({ user: user }))
+  props.form.observers.push(...users.map((user) => user.user_id))
+  selectedObservers.value.push(...users.map((user) => ({ user: user })))
   users.forEach((user) => selectedUserIds.value.push(user.user_id))
 
   await nextTick

@@ -2,6 +2,7 @@
   <div>
     <button
       @click="toggleScreenShare"
+      v-tippy="{ content: isActive ? (isSelf ? 'Stop sharing your screen' : (screenSharer ? `${screenSharer.profile?.first_name}'s screen is being shared.` : '')) : 'Share your screen' }"
       :class="isActive ? 'text-success' : 'text-white'"
       class="w-[40px] p-2 focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center"
     >
@@ -32,6 +33,7 @@ import { authStore } from '@/stores/auth'
 // relative components
 import ScreenSharePreview from './components/ScreenSharePreview.vue'
 import RemoteScreenShareView from './components/RemoteScreenShareView/index.vue'
+import { userStore } from '@/stores/user'
 
 defineProps({
   videoRoom: {
@@ -56,6 +58,7 @@ const isActive = computed(() => {
   return videoRoomStore().webrtc?.screenShareHandle?.isActive || remoteFeed.value != null
 })
 const isSelf = computed(() => webrtc.value?.screenShareHandle?.isActive)
+const screenSharer = computed(() => userStore().entries.find(i => i.user_id === remoteFeed.value?.userId))
 
 // methods
 function toggleScreenShare() {
@@ -74,7 +77,7 @@ function toggleScreenShare() {
         videoRoomStore().webrtc?.initiateScreenShare()
       }
     })
-  } else {
+  } else if (isSelf.value) {
     Swal.fire({
       title: 'Are you sure?',
       text: 'Stop sharing your screen.',

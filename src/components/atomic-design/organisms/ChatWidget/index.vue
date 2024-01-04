@@ -39,12 +39,16 @@ function handleCreated() {
 function focus() {
   chatBox.value?.focus()
 }
+function messageFeedToBottomMost() {
+  chatFeed.value?.toBottomMost()
+}
 
 onMounted(() => {
   chatStore().listen(props.chatableId, props.chatableType)
 })
 
 defineExpose({
-  focus
+  focus,
+  messageFeedToBottomMost
 })
 </script>

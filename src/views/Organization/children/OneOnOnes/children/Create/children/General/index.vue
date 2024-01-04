@@ -57,9 +57,9 @@
 
       <div class="space-y-2">
         <label for="observers" class="text-sm text-gray-900 font-normal"> Observers </label>
-        <div v-if="observers.length">
+        <div v-if="form.observer_users.length">
           <div class="flex items-center justify-between border border-gray-300 px-3 py-2 rounded-md mb-2"
-            v-for="observer in observers" :key="observer.user_id">
+            v-for="observer in form.observer_users" :key="observer.user_id">
             <div class="flex items-center gap-x-2">
               <UserAvatar id="retro_user_participant" class="text-base font-semibold !text-gray-500" :size="35"
                 :user="observer" />
@@ -76,14 +76,14 @@
           </div>
         </div>
 
-        <div v-if="observers.length == 0" class="p-4 bg-gray-200 flex items-center gap-x-2 rounded-md cursor-pointer"
+        <div v-if="!showAddObserver" class="p-4 bg-gray-200 flex items-center gap-x-2 rounded-md cursor-pointer"
           @click="showAddObserver = !showAddObserver">
           <Fa :icon="['fal', 'user-plus']" class="text-gray-700" />
           <h6 class="text-gray-700">Add Observer</h6>
         </div>
 
         <SearchSelect v-if="showAddObserver" ref="selectObserver" label="Observer" @selectedItem="addObserver"
-          :exclude-user-ids="excludedUsers" />
+          :exclude-user-ids="form.observers" />
       </div>
     </div>
   </div>
@@ -115,15 +115,12 @@ const showAddObserver: any = ref(false)
 const clientRef = ref<typeof ClientSearchSelect | null>(null)
 const leaderRef = ref<typeof SearchSelect | null>(null)
 const memberRef = ref<typeof SearchSelect | null>(null)
-const observers = ref<User[]>([])
 const selectObserver: any = ref(null)
-const excludedUsers = ref<Array<Number>>([])
 const memberFirstName = ref('')
 
 function addLeader(user: User) {
   props.form.leader = user
   props.form.leader_user_id = user.user_id
-  excludedUsers.value.push(user.user_id)
 }
 
 function removeLeader() {
@@ -134,7 +131,6 @@ function removeLeader() {
 function addMember(user: User) {
   props.form.member = user
   props.form.member_user_id = user.user_id
-  excludedUsers.value.push(user.user_id)
   memberFirstName.value = user.profile?.first_name!
 }
 
@@ -145,9 +141,8 @@ function removeMember() {
 }
 
 async function addObserver(user: User) {
-  observers.value.push(user)
+  props.form.observer_users.push(user)
   props.form.observers.push(user.user_id)
-  excludedUsers.value.push(user.user_id)
 
   await nextTick()
 
@@ -155,14 +150,12 @@ async function addObserver(user: User) {
 }
 
 function removeObserver(user_id: Number) {
-  observers.value = observers.value.filter(
+  props.form.observer_users = props.form.observer_users.filter(
     (observer: { user_id: Number }) => observer.user_id != user_id
   )
   props.form.observers = props.form.observers.filter(
     (observer_id: Number) => observer_id != user_id
   )
-
-  excludedUsers.value = excludedUsers.value.filter((excluded_id: Number) => excluded_id != user_id)
 }
 
 function addClient(client: any) {

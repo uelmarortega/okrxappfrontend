@@ -17,6 +17,7 @@
           :sessionableId="reportOut.report_out_id"
           sessionableType="report_out"
           isNotRecurring
+          isChatDisabled
         />
       </div>
     </div>
