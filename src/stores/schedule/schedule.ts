@@ -6,6 +6,12 @@ import { defineStore } from 'pinia'
 import { scheduleUserStore } from './schedule_user'
 import ScheduleDeleteOption from '@/enum/modules/schedule/ScheduleDeleteOption'
 import useRemoveScheduleable from '@/composables/pinia/Schedule/useRemoveScheduleable'
+import { huddleStore } from '../huddle/huddle'
+import { oneOnOneStore } from '../one_on_one/one_on_one'
+import { winWinReportStore } from '../win_win/win_win_report'
+import { retrospectiveStore } from '../retrospective/retrospective'
+import { reportOutStore } from '../report_out/report_out'
+import { authStore } from '../auth'
 
 export const scheduleStore = defineStore('schedule', () => {
   const crud = useCrud({
@@ -17,6 +23,26 @@ export const scheduleStore = defineStore('schedule', () => {
     seedRelatedModels: (schedule: any) => {
       if (schedule.auth_schedule_user) {
         scheduleUserStore().insert(schedule.auth_schedule_user)
+      }
+
+      if (schedule.huddle) {
+        huddleStore().insert(schedule.huddle)
+      }
+
+      if (schedule.one_on_one) {
+        oneOnOneStore().insert(schedule.one_on_one)
+      }
+
+      if (schedule.win_win_report) {
+        winWinReportStore().insert(schedule.win_win_report)
+      }
+
+      if (schedule.retrospective) {
+        retrospectiveStore().insert(schedule.retrospective)
+      }
+
+      if (schedule.report_out) {
+        reportOutStore().insert(schedule.report_out)
       }
     }
   })
@@ -36,10 +62,18 @@ export const scheduleStore = defineStore('schedule', () => {
     return crud.delete(id, params, abort_controller, immediate)
   }
 
+  /**
+   * Listen to Broadcast Channel
+   */
+  async function listen() {
+    return crud.listen(`organizations.${authStore().currentOrganization?.organization_id}.schedules`)
+  }
+
   return {
     ...crud,
     entries: crud.entries as Ref<Schedule[]>,
     ...useScheduleCalendarNavigator(),
     delete: destroy,
+    listen,
   }
 })

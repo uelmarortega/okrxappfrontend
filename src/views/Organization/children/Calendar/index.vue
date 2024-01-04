@@ -66,6 +66,8 @@ function createSchedule() {
 }
 
 onBeforeMount(() => {
-  scheduleStore().clear()
+  scheduleStore().listen()
+  scheduleStore().entries = []
+  scheduleStore().fetch_histories = []
 })
 </script>
