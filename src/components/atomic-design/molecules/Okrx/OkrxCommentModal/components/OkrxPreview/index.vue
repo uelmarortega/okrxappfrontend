@@ -28,6 +28,7 @@ import OkrxType from '@/enum/modules/okrx/OkrxType'
 import ObjectiveStatement from './components/ObjectiveStatement/index.vue'
 import KeyResult from '@/components/atomic-design/molecules/Okrx/Brainstorm/components/Okrx/components/KeyResult/index.vue'
 import XFactor from './components/XFactor/index.vue'
+import Status from '@/enum/modules/okrx/Status'
 
 const props = defineProps({
   okrx: {
@@ -70,7 +71,7 @@ function focusOnKeyResult() {
 watch(
   () => props.okrx.key_result_statement,
   () => {
-    if (props.okrx.key_result_statement) {
+    if (props.okrx.key_result_statement || props.okrx.status === Status.Active) {
       isKeyResultVisible.value = true
     }
   },

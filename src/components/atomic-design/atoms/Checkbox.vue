@@ -8,9 +8,9 @@
       v-model="check"
       :disabled="disabled"
     />
-    <label for="default-checkbox" class="ml-2 text-base text-gray-900 dark:text-gray-300"
+    <div for="default-checkbox" class="ml-2 text-base text-gray-900 dark:text-gray-300 grow"
       ><slot
-    /></label>
+    /></div>
   </div>
 </template>
 

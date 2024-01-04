@@ -50,6 +50,7 @@ import CompletedBtn from './components/CompletedBtn.vue'
 import useOneOnOne from '@/composables/utils/OneOnOne/useOneOnOne'
 import useWinWinReport from '@/composables/utils/WinWinReport/useWinWinReport'
 import useRetrospective from '@/composables/utils/Retrospective/useRetrospective'
+import useReportOut from '@/composables/utils/ReportOut/useReportOut'
 
 const props = defineProps({
   sessionableId: {
@@ -112,6 +113,8 @@ const isAbleToStartSession = computed(() => {
       return useWinWinReport().checkIfAuthCanStartSession(props.sessionableId)
     case Model.Retrospective:
       return useRetrospective().checkIfAuthCanStartSession(props.sessionableId)
+    case Model.ReportOut:
+      return useReportOut().checkIfAuthCanStartSession(props.sessionableId)
       // add for each module
   }
   return true
