@@ -67,7 +67,7 @@ const props = defineProps({
 })
 
 const isLoaded = ref(false)
-const oneOnOneSearchInput = ref(null)
+const oneOnOneSearchInput = ref<HTMLInputElement | null>(null)
 const query = computed(() => {
   return {
     eager_loads: ['schedule'],
@@ -91,8 +91,7 @@ function clear() {
   emits('clearItem')
   selected.value = ''
   searchInput.value = ''
-  // @ts-ignore: Object is possibly 'null'.
-  oneOnOneSearchInput.value.focus()
+  oneOnOneSearchInput.value?.focus()
 }
 
 const handleChange = useDebounceFn((event) => {
