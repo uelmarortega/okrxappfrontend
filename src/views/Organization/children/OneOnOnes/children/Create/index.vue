@@ -89,6 +89,8 @@ const form: any = ref(
     leader_user_id: null,
     member: null,
     member_user_id: null,
+
+    observer_users: [],
     observers: [],
 
     enable_reminder: true,

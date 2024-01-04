@@ -48,7 +48,7 @@
         </div>
       </div>
 
-      <div class="space-y-2 w-1/2">
+      <div class="space-y-2 w-1/2" v-if="authStore().isCurrentOrganizationGoTeam">
         <label for="client" class="text-[.875rem] leading-normal text-gray-600 font-normal">
           Client
         </label>
@@ -106,6 +106,9 @@ import DepartmentSearchSelect from '@/components/atomic-design/molecules/Departm
 
 //vue
 import { watchEffect, ref } from 'vue'
+
+//store
+import { authStore } from '@/stores/auth'
 
 const props = defineProps({
   form: {
