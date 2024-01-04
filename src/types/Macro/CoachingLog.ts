@@ -17,7 +17,7 @@ type CoachingLog = {
   set_next_schedule: boolean
   next_schedule_date: string
   next_schedule_time: string
-  next_agenda_json: string
+  next_agenda_json: any
 
   leader_acknowledged: boolean
   member_acknowledged: boolean

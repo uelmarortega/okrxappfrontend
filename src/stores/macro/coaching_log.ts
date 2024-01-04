@@ -15,7 +15,7 @@ export const coachingLogStore = defineStore('coaching_log', () => {
   function sendMail(coaching: object) {
     return new Promise((resolve, reject) => {
       // @ts-ignore
-      axios.post(`${import.meta.env.VITE_BACKEND_URL}/api/coaching_logs/${coaching?.coaching_log_id}/send_mail`)
+      axios.post(`${import.meta.env.VITE_BACKEND_URL}/api/coaching_logs/${coaching?.coaching_log_id}/send_email`)
         .then(({ data: { data } }: any) => {
           resolve(data)
         })
