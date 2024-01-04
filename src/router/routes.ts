@@ -513,6 +513,50 @@ export default <RouteRecordRaw[]>[
                   }
                 ]
               },
+              {
+                path: 'complete',
+                name: 'win_win_report.complete',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/WinWinReports/children/Detail/children/Complete/index.vue'
+                  ),
+                meta: { label: 'Complete' },
+                redirect: { name: 'win_win_report.complete.general' },
+                children: [
+                  {
+                    path: 'overview',
+                    name: 'win_win_report.complete.general',
+                    component: () =>
+                      import(
+                        '@/views/Organization/children/WinWinReports/children/Create/General/index.vue'
+                      )
+                  },
+                  {
+                    path: 'schedule',
+                    name: 'win_win_report.complete.schedule',
+                    component: () =>
+                      import(
+                        '@/views/Organization/children/WinWinReports/children/Create/Schedule/index.vue'
+                      )
+                  },
+                  {
+                    path: 'feedback_forms',
+                    name: 'win_win_report.complete.feedback_forms',
+                    component: () =>
+                      import(
+                        '@/views/Organization/children/WinWinReports/children/Create/FeedbackForms/index.vue'
+                      )
+                  },
+                  {
+                    path: 'components',
+                    name: 'win_win_report.complete.components',
+                    component: () =>
+                      import(
+                        '@/views/Organization/children/WinWinReports/children/Create/Components/index.vue'
+                      )
+                  }
+                ]
+              }
             ]
           }
         ]
@@ -960,7 +1004,7 @@ export default <RouteRecordRaw[]>[
             meta: { label: 'Roles and Permissions' },
             component: () =>
               import('@/views/Organization/children/Settings/children/Roles/index.vue')
-          },
+          }
         ]
       },
 
@@ -969,7 +1013,7 @@ export default <RouteRecordRaw[]>[
         name: 'tsd_feedback_form',
         component: () =>
           import('@/views/Organization/children/WinWinReportTsdFeedbackForm/index.vue')
-      },
+      }
     ]
   },
   {

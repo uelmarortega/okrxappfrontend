@@ -20,10 +20,13 @@
                     </div>
                     <div class="ml-auto flex items-center">
                       <SessionTimer class="mr-3" />
-                      <Button v-if="useWinWinReport().checkIfAuthCanEdit(winWinReport)" :to="{ name: 'win_win_reports.edit', params: { win_win_report_id: winWinReport.win_win_report_id } }" variant="light" class="mr-2">
-                        <Fa :icon="['fal', 'pen']" class="mr-2" />
-                        Edit
-                      </Button>
+                      <CompleteWinWinVue class="mr-2" :win-win-report="winWinReport"/>
+                      <div>
+                        <Button v-if="useWinWinReport().checkIfAuthCanEdit(winWinReport)" :to="{ name: 'win_win_reports.edit', params: { win_win_report_id: winWinReport.win_win_report_id } }" variant="light" class="mr-2">
+                          <Fa :icon="['fal', 'pen']" class="mr-2" />
+                          Edit
+                        </Button>
+                      </div>
                       <SessionControls
                         v-if="role"
                         :role="role"
@@ -101,6 +104,7 @@ import { useRoute } from 'vue-router'
 // composables
 import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 import usePermission from '@/composables/usePermission'
+import useWinWinReport from '@/composables/utils/WinWinReport/useWinWinReport'
 
 // stores
 import { winWinReportStore } from '@/stores/win_win/win_win_report'
@@ -109,7 +113,6 @@ import { authStore } from '@/stores/auth'
 
 // common components
 import BreadCrumb from '@/components/atomic-design/atoms/BreadCrumb.vue'
-import SessionControls from '@/components/atomic-design/organisms/SessionControls/index.vue'
 import SessionTimer from '@/components/atomic-design/organisms/Timer/SessionTimer/index.vue'
 import LoadingIndicator from '@/components/atomic-design/molecules/LoadingIndicator.vue'
 import UnableToAccessPage from '@/components/atomic-design/atoms/UnableToAccessPage.vue'
@@ -119,7 +122,8 @@ import Button from '@/components/atomic-design/atoms/Button.vue'
 import Macros from './components/Macros/index.vue'
 import TeamMemberAvatar from './components/TeamMemberAvatar.vue'
 import Facilitator from './components/Facilitator.vue'
-import useWinWinReport from '@/composables/utils/WinWinReport/useWinWinReport'
+import SessionControls from './components/SessionControls/index.vue'
+import CompleteWinWinVue from './components/CompleteWinWin.vue'
 
 // states
 const isLoaded = ref(false)
@@ -158,7 +162,8 @@ function fetch() {
         'todaysSession',
         'latestSession',
         'tsdFeedback'
-      ]
+      ],
+      eager_load_counts: ['child'],
     })
     .then(() => {
       isLoaded.value = true

@@ -5,7 +5,7 @@
       <div v-else-if="currentSession" class="mr-2">
         <InProgressBtn v-if="status === 'in-progress'" :session="currentSession" />
         <StoppedBtn v-if="status === 'stopped'" :session="currentSession" />
-        <CompletedBtn v-else-if="status === 'completed'" :sessionableId="sessionableId"
+        <CompletedBtn v-else-if="status === 'completed' && !dontShowCompleted" :sessionableId="sessionableId"
           :sessionableType="sessionableType" />
       </div>
     </div>
@@ -75,6 +75,9 @@ const props = defineProps({
   isSessionNotLoaded: {
     type: Boolean
   },
+  dontShowCompleted: {
+    type: Boolean
+  }
 })
 
 // state
