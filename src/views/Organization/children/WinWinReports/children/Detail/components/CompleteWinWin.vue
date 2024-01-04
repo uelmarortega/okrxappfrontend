@@ -27,7 +27,7 @@ import type { WinWinReport } from '@/types/WinWinReport/WinWinReport';
 // common components
 import Button from '@/components/atomic-design/atoms/Button.vue'
 
-const props = defineProps({
+defineProps({
   winWinReport: {
     type: Object as PropType<WinWinReport>,
     required: true

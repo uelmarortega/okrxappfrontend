@@ -11,15 +11,8 @@
 // npm dependencies
 import { computed, ref, onMounted, type PropType, onUnmounted } from 'vue'
 
-// composables
-import useHuddle from '@/composables/utils/Huddle/useHuddle'
-import useOneOnOne from '@/composables/utils/OneOnOne/useOneOnOne'
-import useWinWinReport from '@/composables/utils/WinWinReport/useWinWinReport'
-import useRetrospective from '@/composables/utils/Retrospective/useRetrospective'
-
 // enums
 import SessionStatus from '@/enum/modules/session/SessionStatus'
-import Model from '@/enum/modules/Model'
 
 // stores
 import { sessionStore } from '@/stores/session/session'
@@ -69,20 +62,6 @@ const videoRoom = ref<typeof SessionVue>()
 // computed
 const status = computed(() => sessionStore().currentSession?.status)
 const currentSession = computed(() => sessionStore().currentSession)
-const isAbleToStartSession = computed(() => {
-  switch(props.sessionableType) {
-    case Model.Huddle:
-      return useHuddle().checkIfAuthCanStartSession(props.sessionableId)
-    case Model.OneOnOne:
-      return useOneOnOne().checkIfAuthCanStartSession(props.sessionableId)
-    case Model.WinWinReport:
-      return useWinWinReport().checkIfAuthCanStartSession(props.sessionableId)
-    case Model.Retrospective:
-      return useRetrospective().checkIfAuthCanStartSession(props.sessionableId)
-      // add for each module
-  }
-  return true
-})
 
 onMounted(() => {
   sessionStore().setMeta(null)
