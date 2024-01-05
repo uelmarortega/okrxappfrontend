@@ -57,6 +57,11 @@ type Okrx = {
   okrx_entries?: OkrxEntry[]
   objective?: Okrx
   xfactors?: Okrx[]
+
+  recipient_id: number
+  recipient_count:number
+  
+  contributors_count: number
 }
 
 export type { Okrx }
