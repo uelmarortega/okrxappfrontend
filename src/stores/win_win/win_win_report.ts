@@ -6,6 +6,7 @@ import { sessionStore } from '../session/session'
 import { videoRoomStore } from '../video_room/video_room'
 import type { WinWinReport } from '@/types/WinWinReport/WinWinReport'
 import { tsdFeedbackStore } from '../tsd_feedback/tsd_feedback'
+import { scheduleStore } from '../schedule/schedule'
 
 export const winWinReportStore = defineStore('win_win_report', () => {
   const crud = useCrud({
@@ -35,6 +36,9 @@ export const winWinReportStore = defineStore('win_win_report', () => {
       }
       if (win_win_report.tsd_feedback) {
         tsdFeedbackStore().insert(win_win_report.tsd_feedback)
+      }
+      if (win_win_report.schedule) {
+        scheduleStore().insert(win_win_report.schedule)
       }
     }
   })
