@@ -237,21 +237,22 @@ export default {
         },
         submit() {
             this.canceCurrentRequest()
-            this.abortController = new AbortController()
 
             this.result = ''
             this.loading = true
             this.compositePrompt = this.prompt + this.formatterPrompt
             this.currentBatchResult = ''
             openAi(this.compositePrompt, {
+                abort_controller: (controller) => {
+                    this.abortController = controller
+                },
                 stream_event: (data) => {
-                    this.result += data.choices[0].text
-                    this.currentBatchResult += data.choices[0].text
+                    this.result += data
+                    this.currentBatchResult += data
                 },
                 done: () => {
                     this.loading = false
                 },
-                signal: this.abortController.signal,
                 error: () => {
                     this.somethingWentWrong = true
                 }
@@ -259,7 +260,6 @@ export default {
         },
         moreSuggestions() {
             this.canceCurrentRequest()
-            this.abortController = new AbortController()
 
             this.loading = true
             this.compositePrompt += this.currentBatchResult
@@ -267,14 +267,16 @@ export default {
             this.compositePrompt += 'Give more suggestions in a JSON format:'
             this.currentBatchResult = ''
             openAi(this.compositePrompt, {
+                abort_controller: (controller) => {
+                    this.abortController = controller
+                },
                 stream_event: (data) => {
-                    this.result += data.choices[0].text
-                    this.currentBatchResult += data.choices[0].text
+                    this.result += data
+                    this.currentBatchResult += data
                 },
                 done: () => {
                     this.loading = false
                 },
-                signal: this.abortController.signal,
                 error: () => {
                     this.somethingWentWrong = true
                 }

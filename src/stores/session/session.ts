@@ -21,7 +21,7 @@ export const sessionStore = defineStore('session', () => {
       identifier: 'session_id',
       path: 'sessions'
     },
-    allowComplexProps: ['meta', 'cochingLog'],
+    allowComplexProps: ['meta'],
     seedRelatedModels: (session) => {
       if (session.stopwatch) {
         timerStore().insert(session.stopwatch)

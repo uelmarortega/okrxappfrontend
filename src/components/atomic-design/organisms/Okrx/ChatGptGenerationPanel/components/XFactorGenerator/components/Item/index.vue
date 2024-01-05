@@ -5,7 +5,7 @@
                 <XFactorIcon v-tippy="'XFactor'" />
             </div>
             <div class="grow">
-                {{xFactor.verb}} {{xFactor.quantity}} {{xFactor.action}}, {{xFactor.quality}}, {{xFactor.consistency}}.
+                <span class="capitalize">{{xFactor.verb}}</span> {{xFactor.quantity}} {{xFactor.action}}, {{xFactor.quality}}, {{xFactor.consistency}}.
             </div>
         </div>
     </div>

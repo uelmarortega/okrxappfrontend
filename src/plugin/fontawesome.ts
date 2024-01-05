@@ -1,6 +1,7 @@
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import { library } from '@fortawesome/fontawesome-svg-core'
 import {
+  faArrowDown,
   faArrowLeft,
   faArrowRight,
   faArrowUpRightFromSquare,
@@ -189,6 +190,7 @@ import {
 } from '@fortawesome/pro-duotone-svg-icons'
 
 library.add(
+  faArrowDown,
   faForwardStepDuotone,
   faBackwardStepDuotone,
   faBoxArchiveDuotone,
