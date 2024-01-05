@@ -13,6 +13,7 @@ import { winWinReportStore } from '../win_win/win_win_report'
 import { retrospectiveStore } from '../retrospective/retrospective'
 import { reportOutStore } from '../report_out/report_out'
 import useSessionPresence from '@/composables/pinia/Session/useSessionPresence'
+import { coachingLogStore } from '../macro/coaching_log'
 
 export const sessionStore = defineStore('session', () => {
   const crud = useCrud({
@@ -42,6 +43,9 @@ export const sessionStore = defineStore('session', () => {
       }
       if (session.report_out) {
         reportOutStore().insert(session.report_out)
+      }
+      if (session.coaching_log) {
+        coachingLogStore().insert(session.coaching_log)
       }
     }
   })

@@ -1,16 +1,9 @@
 <template>
   <div>
-    <Textarea
-      v-model="form[field]"
-      :class="form.errors.has(field) ? ' !border-danger' : ''"
-      :placeholder="placeholder"
-      :autocomplete="autocomplete"
-      :readonly="readonly"
-      :disabled="disabled"
-      :name="field"
-      @keydown="form.errors.clear(field)"
-      @input="$emit('input', $event.target.value)"
-    />
+    <Textarea v-model="form[field]" :class="form.errors.has(field) ? ' !border-danger' : ''" :placeholder="placeholder"
+      :autocomplete="autocomplete" :readonly="readonly" :disabled="disabled" :name="field"
+      @keydown="form.errors.clear(field)" @change="form.errors.clear(field)"
+      @input="$emit('input', $event.target.value)" />
     <HasError :form="form" :field="field" />
   </div>
 </template>

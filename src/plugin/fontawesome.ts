@@ -100,7 +100,6 @@ import {
   faVolumeXmark,
   faVolumeHigh,
   faFileArrowUp,
-  faTable,
   faRightToBracket,
   faFlag,
   faUserSlash,
@@ -110,6 +109,7 @@ import {
   faTowerBroadcast,
   faPlay,
   faArrowsUpDownLeftRight,
+  faFilePdf,
   faCamera,
   faUpload,
 } from '@fortawesome/pro-light-svg-icons'
@@ -357,7 +357,6 @@ library.add(
   faVolumeHigh,
   faQuestionCircleSolid,
   faFileArrowUp,
-  faTable,
   faRightToBracket,
   faFlag,
   faUserSlash,
@@ -368,6 +367,7 @@ library.add(
   faTowerBroadcast,
   faPlay,
   faArrowsUpDownLeftRight,
+  faFilePdf,
   faCamera,
   faUpload,
 )
