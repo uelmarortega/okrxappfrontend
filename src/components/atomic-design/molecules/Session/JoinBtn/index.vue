@@ -5,7 +5,7 @@
       <div v-else-if="currentSession" class="mr-2">
         <InProgressBtn v-if="status === 'in-progress'" :session="currentSession" />
         <StoppedBtn v-if="status === 'stopped'" :session="currentSession" />
-        <CompletedBtn v-else-if="status === 'completed'" :sessionableId="sessionableId"
+        <CompletedBtn v-else-if="status === 'completed' && !dontShowCompleted" :sessionableId="sessionableId"
           :sessionableType="sessionableType" />
       </div>
     </div>
@@ -50,6 +50,7 @@ import CompletedBtn from './components/CompletedBtn.vue'
 import useOneOnOne from '@/composables/utils/OneOnOne/useOneOnOne'
 import useWinWinReport from '@/composables/utils/WinWinReport/useWinWinReport'
 import useRetrospective from '@/composables/utils/Retrospective/useRetrospective'
+import useReportOut from '@/composables/utils/ReportOut/useReportOut'
 
 const props = defineProps({
   sessionableId: {
@@ -74,6 +75,9 @@ const props = defineProps({
   isSessionNotLoaded: {
     type: Boolean
   },
+  dontShowCompleted: {
+    type: Boolean
+  }
 })
 
 // state
@@ -112,6 +116,8 @@ const isAbleToStartSession = computed(() => {
       return useWinWinReport().checkIfAuthCanStartSession(props.sessionableId)
     case Model.Retrospective:
       return useRetrospective().checkIfAuthCanStartSession(props.sessionableId)
+    case Model.ReportOut:
+      return useReportOut().checkIfAuthCanStartSession(props.sessionableId)
       // add for each module
   }
   return true

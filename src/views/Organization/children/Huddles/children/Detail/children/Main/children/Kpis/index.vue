@@ -36,7 +36,7 @@
           </div>
         </div>
       </div>
-      <Create ref="create" :huddle="huddle" :kpiLength="kpiCurrentSort" />
+      <!-- <Create ref="create" :huddle="huddle" :kpiLength="kpiCurrentSort" /> -->
     </PerfectScrollbar>
   </div>
 </template>
@@ -52,7 +52,7 @@ import Model from '@/enum/modules/Model'
 //common components
 import Button from '@/components/atomic-design/atoms/Button.vue'
 import VKpi from '@/components/atomic-design/atoms/icons/huddle/Kpi.vue'
-import Create from './components/Create/index.vue'
+// import Create from './components/Create/index.vue'
 import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
 

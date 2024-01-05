@@ -20,20 +20,27 @@
 
 <script setup lang="ts">
 //npm dependencies
-import { ref } from 'vue'
+import { ref, type PropType, onMounted } from 'vue'
 
 //common components
 import SearchSelect from '@/components/atomic-design/molecules/User/SearchSelect.vue'
 import BrainstormSelector from '@/components/atomic-design/molecules/Okrx/BrainstormSelector/index.vue'
+import type { User } from '@/types/User/User';
 
-defineProps({
+const props = defineProps({
   form: {
     type: Object,
     required: true
-  }
+  },
+  user: {
+    type: Object as PropType<User>,
+  },
 })
 
+// state
+const searchSelect = ref<InstanceType<typeof SearchSelect>>()
 const currentUser: any = ref(null)
+
 function handleSelectedItem(data: any) {
   currentUser.value = data
 }
@@ -41,5 +48,11 @@ function handleSelectedItem(data: any) {
 function removeSelectedItem() {
   currentUser.value = null
 }
+
+onMounted(() => {
+  if (props.user) {
+    searchSelect.value?.select(props.user)
+  }
+})
 
 </script>

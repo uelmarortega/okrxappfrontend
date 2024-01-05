@@ -1,0 +1,86 @@
+<template>
+  <Modal ref="modal" title="">
+    <div class="bg-white rounded w-[800px]">
+      <div class="flex items-center border-b px-4 py-4">
+        <p class="text-gray-900">Coaching Summary</p>
+        <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
+      </div>
+
+      <div class="mb-3 min-h-[200px] px-4 max-w-[600px] mx-auto">
+        <div class="pt-4">
+          <div class="flex mb-2">
+            <div class="text-lg font-semibold">Coaching</div>
+
+          </div>
+
+          <!-- SUMMARIES -->
+          <SummaryCoaching :coachingLog="coachingLog" />
+        </div>
+      </div>
+
+      <div class="text-center border-t border-gray-300 py-4" v-if="coachingLog">
+        <Button color="light" size="sm" class="mr-2" @click="hide">
+          <Fa :icon="['fal', 'close']" class="mr-1" /> Close Summary
+        </Button>
+        <div class="inline-block mr-2" v-tooltip.hover
+          :title="!isAcknowledged ? 'Coaching log needs to be acknowledged by the leader and member before you can send an email.' : ''">
+          <SendToEmail :coachingLog="coachingLog" />
+        </div>
+        <div class="inline-block mr-2" v-tooltip.hover
+          :title="!isAcknowledged ? 'Coaching log needs to be acknowledged by the leader and member before you can download the pdf file.' : ''">
+          <Button color="light" size="sm" class="mr-2" :disabled="!isAcknowledged" @click="emits('download')">
+            <Spinner v-if="busy" class="mr-1 inline-block" />
+            <Fa :icon="['fal', 'file-pdf']" class="mr-1" v-else />
+
+            Download to PDF
+          </Button>
+        </div>
+
+      </div>
+
+    </div>
+  </Modal>
+</template>
+
+<script setup lang="ts">
+// npm dependencies
+import { ref, computed } from 'vue'
+import { Button, Spinner } from 'flowbite-vue'
+
+// common components
+import Modal from '@/components/atomic-design/molecules/Modal.vue'
+
+// relative components
+import SummaryCoaching from './components/summary.vue'
+import SendToEmail from '../SendMailButton.vue'
+
+const props = defineProps({
+  coachingLog: {
+    type: Object,
+    required: true
+  },
+  busy: {
+    type: Boolean,
+  }
+})
+
+const emits = defineEmits(['download', 'send'])
+const modal: any = ref(null)
+const isAcknowledged = computed(() => props.coachingLog?.leader_acknowledged && props.coachingLog?.member_acknowledged)
+
+function show() {
+  modal.value.show()
+}
+
+function hide() {
+  if (modal.value) {
+    modal.value.hide()
+  }
+}
+
+defineExpose({
+  show,
+  hide
+})
+
+</script>

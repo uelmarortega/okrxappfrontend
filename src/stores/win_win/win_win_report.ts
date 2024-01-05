@@ -13,7 +13,7 @@ export const winWinReportStore = defineStore('win_win_report', () => {
       identifier: 'win_win_report_id',
       path: 'win_win_reports'
     },
-    allowComplexProps: ['schedule','facilitator', 'huddle_setting'],
+    allowComplexProps: ['schedule','facilitator', 'huddle_setting', 'scoreboard_setting', 'win_win_report_client'],
     seedRelatedModels: (win_win_report) => {
       if (win_win_report.user) {
         userStore().insert(win_win_report.user)

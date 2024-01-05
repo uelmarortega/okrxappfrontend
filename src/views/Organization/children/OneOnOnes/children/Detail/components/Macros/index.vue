@@ -69,6 +69,18 @@
             v-else />
         </a>
       </router-link>
+      <router-link :to="{ name: 'one_on_one.coaching' }" custom v-slot="{ route, isActive, href, navigate }">
+        <a class="block relative w-full h-[40px] rounded mb-2" :href="href" @click="(evt) => {
+          navigate(evt)
+          macroControl.updateCurrentPage(route.name)
+        }
+          " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary' : '')">
+          <CoachingActive class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :width="25"
+            v-if="macroControl.getClass(route.name)" />
+          <CoachingInactive class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :width="25"
+            v-else />
+        </a>
+      </router-link>
     </PerfectScrollbar>
   </div>
 </template>
@@ -84,6 +96,8 @@ import TaskPriority from '@/components/atomic-design/atoms/icons/huddle/TaskPrio
 import OKRx from '@/components/atomic-design/atoms/icons/huddle/OKRx.vue'
 import HistoryActive from '@/components/atomic-design/atoms/icons/oneOnOne/history-active.vue'
 import HistoryInActive from '@/components/atomic-design/atoms/icons/oneOnOne/history-inactive.vue'
+import CoachingActive from '@/components/atomic-design/atoms/icons/oneOnOne/coaching-active.vue'
+import CoachingInactive from '@/components/atomic-design/atoms/icons/oneOnOne/coaching-inactive.vue'
 
 // state
 const macroControl = useMacroControl()

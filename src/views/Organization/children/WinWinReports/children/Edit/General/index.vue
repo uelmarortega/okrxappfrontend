@@ -16,7 +16,7 @@
         <Select v-model="form.review_type" :options="review_options" />
       </div>
 
-      <div class="space-y-1">
+      <div class="space-y-1" v-if="authStore().isCurrentOrganizationGoTeam">
         <label for="client" class="text-[.875rem] text-gray-600 font-normal leading-normal">
           Client
         </label>
@@ -227,8 +227,8 @@ function handleRemoveFacilitator() {
 }
 
 async function handleSelectedObserver(users: User[]) {
-  props.form.observers_id = users.map((user) => user.user_id)
-  selectedObservers.value = users.map((user) => ({ user: user }))
+  props.form.observers_id.push(...users.map((user) => user.user_id))
+  selectedObservers.value.push(...users.map((user) => ({ user: user })))
   users.forEach((user) => selectedUserIds.value.push(user.user_id))
 
   await nextTick

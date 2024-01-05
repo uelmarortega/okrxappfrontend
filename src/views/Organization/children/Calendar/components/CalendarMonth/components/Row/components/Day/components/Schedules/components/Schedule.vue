@@ -15,6 +15,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { computed, type PropType } from 'vue';
+import { format } from 'date-fns';
 
 // types
 import type { Schedule } from '@/types/Schedule/Schedule';
@@ -31,15 +32,15 @@ const props = defineProps({
     type: Object as PropType<Schedule>,
     required: true
   },
-  date: {
+  day: {
     type: Date,
-    required: false
+    required: true
   }
 })
 
 // computed
-const colors = computed(() => useSchedule().getColors(props.schedule))
-const currentDate = computed(() => props.date || scheduleStore().currentDate)
+const colors = computed(() => useSchedule().getColors(props.schedule, format(props.day, 'yyyy-MM-dd')))
+const currentDate = computed(() => props.day || scheduleStore().currentDate)
 </script>
 <style lang="scss" scoped>
 .schedule {
