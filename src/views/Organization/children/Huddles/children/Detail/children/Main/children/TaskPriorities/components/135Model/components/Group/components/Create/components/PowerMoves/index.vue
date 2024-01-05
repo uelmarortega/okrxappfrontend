@@ -6,15 +6,13 @@
         <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
       </div>
 
-      <div class="mt-5">
-        <center>
+      <div class="mt-5 text-center px-6">
           <ButtonGroup v-model="goalCategory" :options="goalCategoryOptions" size="sm" class="w-[200px]" />
-        </center>
       </div>
 
       <div class="p-3">
-        <IndividualGoalForm v-if="goalCategory == 'individual'" :form="form" />
-        <TeamGoalForm v-else-if="goalCategory == 'team'" :form="form" />
+        <IndividualGoalForm v-if="goalCategory == 'individual'" :form="form" :user="user" />
+        <TeamGoalForm v-else-if="goalCategory == 'team'" :form="form" :huddle="huddle" />
       </div>
 
       <div class="flex items-center justify-between pb-3 px-4">
@@ -33,7 +31,11 @@
 
 <script setup lang="ts">
 //npm dependencies
-import { ref } from 'vue'
+import { ref, type PropType, computed } from 'vue'
+import { Spinner } from 'flowbite-vue'
+
+// types
+import type { HuddleUser } from '@/types/Huddle/HuddleUser'
 
 // common components
 import Modal from '@/components/atomic-design/molecules/Modal.vue'
@@ -42,7 +44,13 @@ import ButtonGroup from '@/components/atomic-design/atoms/ButtonGroups.vue'
 // relative components
 import IndividualGoalForm from './components/IndividualGoalForm/index.vue'
 import TeamGoalForm from './components/TeamGoalForm/index.vue'
+import { huddleStore } from '@/stores/huddle/huddle'
+import { userStore } from '@/stores/user'
 const props = defineProps({
+  huddleUser: {
+    type: Object as PropType<HuddleUser>,
+    required: true
+  },
   form: {
     type: Object,
     required: true
@@ -58,7 +66,11 @@ const modal: any = ref(null)
 const goalCategory = ref('individual')
 const emits = defineEmits(['submitOkrxIds'])
 
+// computed
+const huddle = computed(() => huddleStore().entries.find(i => i.huddle_id === props.huddleUser.huddle_id))
+const user = computed(() => userStore().entries.find(i => i.user_id === props.huddleUser.user_id))
 
+// functions
 function submit() {
   if (props.form.okrx_ids.length == 0) {
     console.log("no okrx ids selected")

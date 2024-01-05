@@ -8,6 +8,7 @@ import useReportOutReporterSelector from '@/composables/utils/ReportOut/useRepor
 import { reportOutStore } from './report_out'
 import { reportOutWinStore } from './report_out_win'
 import type { Channel } from 'laravel-echo'
+import type { Ref } from 'vue'
 
 export const reportOutReporterStore = defineStore('report_out_reporter', () => {
   const crud = useCrud({
@@ -53,7 +54,7 @@ export const reportOutReporterStore = defineStore('report_out_reporter', () => {
 
   return {
     ...crud,
-    entries: crud.entries.value as ReportOutReporter[],
+    entries: crud.entries as Ref<ReportOutReporter[]>,
     ...useReportOutReporterSelector(),
     listen
   }

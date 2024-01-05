@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div v-if="time">
     <div>{{ timeSlot }}</div>
   </div>
 </template>

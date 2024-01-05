@@ -26,10 +26,16 @@ export default function useUserSelector(user_id: number) {
   const inControlView = computed(() => sessionAttendance.value?.meta?.is_in_control_view || false)
 
   // methods
-  function selectUser() {
-    sessionStore().setMeta({
-      current_user_id: user_id
-    })
+  function selectUser(set = false) {
+    if (sessionStore().meta?.current_user_id !== user_id) {
+      sessionStore().setMeta({
+        current_user_id: user_id
+      })
+    } else if (!set) {
+      sessionStore().setMeta({
+        current_user_id: null
+      })
+    }
   }
 
   return {

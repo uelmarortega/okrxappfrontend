@@ -15,7 +15,7 @@
             />
 
             <button
-              v-if="selected"
+              v-if="selected && !notClearable"
               type="button"
               class="absolute inset-y-0 right-2 flex items-center hover:text-red-500"
               @click="clear"
@@ -80,11 +80,12 @@ const props = defineProps({
     default: () => ({})
   },
   useSlot: Boolean,
-  hasAppended: Boolean
+  hasAppended: Boolean,
+  notClearable: Boolean
 })
 
 const isLoaded = ref(false)
-const huddleSearchInput = ref<typeof Input | null>(null)
+const huddleSearchInput = ref<HTMLInputElement  | null>(null)
 const computedQuery = computed(() => {
   return {
     search: searchInput.value,
@@ -104,8 +105,7 @@ function clear() {
   emits('clearItem')
   selected.value = ''
   searchInput.value = ''
-  // @ts-ignore: Object is possibly 'null'.
-  huddleSearchInput.value.focus()
+  huddleSearchInput.value?.focus()
 }
 
 const handleChange = useDebounceFn((event) => {

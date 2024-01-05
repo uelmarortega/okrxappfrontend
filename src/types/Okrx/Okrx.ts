@@ -52,6 +52,7 @@ type Okrx = {
   active_xfactors_count: number
   retired_xfactors_count: number
   xfactors_count: number
+  unread_chats_count: number
 
   okrx_waypoints?: OkrxWaypoint[]
   okrx_entries?: OkrxEntry[]

@@ -5,7 +5,7 @@
       :retrospective="retrospective"
       :authRetrospectiveUser="authRetrospectiveUser"
     />
-    <Button @click="change" variant="primary" class="!py-1 !px-2" :outlined="!isAllDoneActivity">
+    <Button v-if="useRetrospective().checkIfAuthCanEdit(retrospective)" @click="change" variant="primary" class="!py-1 !px-2" :outlined="!isAllDoneActivity">
       <Fa class="mr-2" :icon="['fal', retrospective.is_entries_hidden ? 'eye' : 'eye-slash']" />
       <span>
         {{ retrospective.is_entries_hidden ? 'Reveal Entries' : 'Hide Entries' }}
@@ -29,6 +29,7 @@ import Button from '@/components/atomic-design/atoms/Button.vue'
 
 // relative components
 import DoneBtn from './components/DoneBtn.vue'
+import useRetrospective from '@/composables/utils/Retrospective/useRetrospective'
 
 const props = defineProps({
   retrospective: {

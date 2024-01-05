@@ -25,6 +25,9 @@ const props = defineProps({
     type: Date,
     required: true
   },
+  isFrequencyDay: {
+    type: Boolean,
+  },
 })
 
 // computed
@@ -37,10 +40,19 @@ const top = computed(() => {
 })
 const topMargin = computed(() => props.rowHeight * 3)
 const width = computed(() => {
+  if (props.isFrequencyDay) {
+    return props.rowWidth
+  }
+
   var days_diff = differenceInDays(timerStore().date, props.startOfWeek) + 1
   return (props.rowWidth / 7) * days_diff
 })
-const dayWidth = computed(() => props.rowWidth / 7)
+const dayWidth = computed(() => {
+  if (props.isFrequencyDay) {
+    return props.rowWidth
+  }
+  return props.rowWidth / 7
+})
 const currentDayLeft = computed(() => width.value - dayWidth.value)
 const isCurrentWeek = computed(() => vStartOfWeek(timerStore().date).getTime() === vStartOfWeek(props.startOfWeek).getTime())
 

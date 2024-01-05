@@ -94,7 +94,7 @@ const error = computed(() => {
 })
 
 function handleUpdate(event) {
-  emits('change')
+  emits('change', event.target.value)
   if (props.form && props.field) {
     props.form[props.field] = event.target.value
     if (props.form.errors.has(props.field)) {

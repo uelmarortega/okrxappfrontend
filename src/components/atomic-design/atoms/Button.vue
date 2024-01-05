@@ -1,5 +1,8 @@
 <template>
-  <button type="button" :class="variantClass + ' ' + sizeClass">
+  <router-link v-if="to" :to="to" :class="variantClass + ' ' + sizeClass">
+    <slot></slot>
+  </router-link>
+  <button v-else type="button" :class="variantClass + ' ' + sizeClass">
     <slot></slot>
   </button>
 </template>
@@ -17,6 +20,9 @@ const props = defineProps({
   },
   outlined: {
     type: Boolean
+  },
+  to: {
+    type: Object,String,
   }
 })
 

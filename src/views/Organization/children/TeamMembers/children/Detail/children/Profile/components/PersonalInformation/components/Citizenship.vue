@@ -33,6 +33,8 @@
 import { type PropType, ref, onMounted } from 'vue'
 import { countries } from 'country-flags-svg'
 import { Spinner } from 'flowbite-vue'
+import {useToast} from 'vue-toast-notification';
+import 'vue-toast-notification/dist/theme-sugar.css';
 
 //utility
 import useMemberUtility from '@/composables/utils/useMemberUtility'
@@ -58,7 +60,9 @@ const props = defineProps({
 function updateProfile(value: any) {
   if (value.for === 'citizenship') {
     form.value.citizenship = value.value
-    profileStore().patch(props.profile.profile_id, form.value)
+    profileStore().patch(props.profile.profile_id, form.value).then(() => {
+      useToast().success('Citizenship has been updated successfully.',{position: 'top-right'})
+    })
   }
 }
 

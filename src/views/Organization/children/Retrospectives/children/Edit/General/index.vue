@@ -15,25 +15,7 @@
         <Textarea v-model="description" :debounce="700" />
       </div>
       <div class="space-y-2">
-        <div class="flex items-start space-x-2">
-          <div class="w-2/5 space-y-2">
-            <label for="start_date" class="text-[.875rem] leading-normal text-gray-600 font-normal">
-              Schedule
-            </label>
-            <div class="flex-grow">
-              <DatePicker id="start_date" :form="form" field="start_date" :min-date="new Date()"
-                @day-click="handleDayClick" />
-            </div>
-          </div>
-          <div class="space-y-2">
-            <label for="time_slot" class="text-[.875rem] leading-normal text-gray-600 font-normal">
-              Time Slot
-            </label>
-            <div>
-              <TimeSelect v-model:start-time="start_time" v-model:end-time="end_time" />
-            </div>
-          </div>
-        </div>
+        <VSchedule v-if="retrospective" :retrospective="retrospective" :form="form"/>
       </div>
       <div class="space-y-2">
         <label for="facilitator" class="text-[.875rem] leading-normal text-gray-600 font-normal">Facilitator</label>
@@ -69,15 +51,14 @@
 //components
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import Textarea from '@/components/atomic-design/atoms/Textarea.vue'
-import TimeSelect from '@/components/atomic-design/molecules/TimeSelect.vue'
-import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
 import SearchSelect from '@/components/atomic-design/molecules/User/SearchSelect.vue'
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 
 //dependencies
-import { computed, ref, watchEffect } from 'vue'
+import { computed, ref, watchEffect, type PropType } from 'vue'
 import { useRoute } from 'vue-router'
 import { useDebounceFn } from '@vueuse/core'
+import { useToast } from 'vue-toast-notification'
 
 //types
 import type { User } from '@/types/User/User'
@@ -85,23 +66,29 @@ import type { RetrospectiveUser } from '@/types/Retrospective/RetrospectiveUser'
 
 //store
 import { retrospectiveStore } from '@/stores/retrospective/retrospective'
-import { scheduleStore } from '@/stores/schedule/schedule'
 import { retrospectiveUserStore } from '@/stores/retrospective/retrospective_user'
+
+// relative components
+import VSchedule from './components/Schedule/index.vue'
 
 const props = defineProps({
   form: {
-    type: Object,
+    type: Object as PropType<Form>,
     required: true
   }
 })
 
+const toast = useToast()
 const route = useRoute()
 const facilitatorSelect = ref<typeof SearchSelect | null>(null)
 const facilitators = ref<RetrospectiveUser[]>([])
 
+// computed
+const retrospective = computed(() => retrospectiveStore().entries.find(i => i.retrospective_id === Number(route.params.retrospective_id)))
+
 //function
 const handleEditedName = useDebounceFn((name: string) => {
-  updateRetroDetails({ name })
+  updateRetroDetails({ name }, 'Name Updated')
 }, 700)
 
 const description = computed({
@@ -109,31 +96,9 @@ const description = computed({
     return props.form.description
   },
   set(description) {
-    updateRetroDetails({ description })
+    updateRetroDetails({ description }, 'Description Updated')
   }
 })
-
-const start_time = computed({
-  get() {
-    return props.form.start_time
-  },
-  set(start_time: string) {
-    updateSchedule({ start_time })
-  }
-})
-
-const end_time = computed({
-  get() {
-    return props.form.end_time
-  },
-  set(end_time: string) {
-    updateSchedule({ end_time })
-  }
-})
-
-function handleDayClick(start_date: string) {
-  updateSchedule({ start_date })
-}
 
 function handleFacilitatorSelected(user: User) {
   retrospectiveUserStore()
@@ -145,10 +110,16 @@ function handleFacilitatorSelected(user: User) {
       'eager_loads': ['user.profile']
     }))
     .then((result: any) => {
-      console.log(result)
       facilitators.value.push({ ...result })
+      toast.success('Facilitator Added', {
+        position: 'top-right',
+      })
     })
-    .catch(error => console.error(error))
+    .catch(() => {
+      toast.error('Something went wrong.', {
+        position: 'top-right',
+      })
+    })
     .finally(() => facilitatorSelect.value?.clear())
 }
 
@@ -157,32 +128,33 @@ function removeFacilitator(facilitator: RetrospectiveUser) {
     .delete(facilitator.retrospective_user_id)
     .then(() => {
       facilitators.value = facilitators.value.filter((f) => f.user_id !== facilitator.user_id)
+      toast.success('Facilitator Removed', {
+        position: 'top-right',
+      })
     })
-    .catch(error => console.error(error))
+    .catch(() => {
+      toast.error('Something went wrong.', {
+        position: 'top-right',
+      })
+    })
 }
 
-function updateRetroDetails(details: {}) {
+function updateRetroDetails(details: {}, message: string) {
   retrospectiveStore()
     .patch(
       Number(route.params.retrospective_id),
       new Form({ ...details })
     )
-    .then((result) => {
-      console.log(result)
+    .then(() => {
+      toast.success(message, {
+        position: 'top-right',
+      })
     })
-    .catch(error => console.error(error))
-}
-
-function updateSchedule(details: {}) {
-  scheduleStore()
-    .patch(
-      Number(props.form.schedule_id),
-      new Form({ ...details })
-    )
-    .then((result) => {
-      console.log(result)
+    .catch(() => {
+      toast.error('Something went wrong.', {
+        position: 'top-right',
+      })
     })
-    .catch(error => console.error(error))
 }
 
 watchEffect(() => {

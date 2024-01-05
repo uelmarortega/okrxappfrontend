@@ -3,7 +3,7 @@
     v-permission="useOneOnOne().checkIfAuthCanEdit(oneOnOne)"
     possiblyRenderUnableToAccessPage>
     <Update :menus="menuItems" :module-name="moduleName" :module-list="moduleList" :form="form" :title="title"
-      @submit="handleSubmit" @delete="handleDelete" />
+      @delete="handleDelete" :show-save-button="false" />
   </div>
 </template>
 
@@ -31,9 +31,22 @@ import useOneOnOne from '@/composables/utils/OneOnOne/useOneOnOne'
 const menuItems = ref<{ name: String; link: String; fields: Array<string> }[]>([])
 menuItems.value = [
   {
-    name: 'Details',
-    link: 'one_on_ones.edit.detail',
-    fields: ['name', 'description', 'client_id', 'leader_user_id', 'member_user_id', 'start_time', 'end_time']
+    name: 'General',
+    link: 'one_on_ones.edit.general',
+    fields: ['name', 'description', 'client_id', 'leader_user_id', 'member_user_id']
+  },
+  {
+    name: 'Schedule',
+    link: 'one_on_ones.edit.schedule',
+    fields: [
+      'start_date',
+      'start_time',
+      'end_time',
+      'frequency',
+      'frequency_on',
+      'frequency_number',
+      'frequency_days'
+    ]
   },
   {
     name: 'Macro',
@@ -58,25 +71,30 @@ menuItems.value = [
 const route = useRoute()
 const router = useRouter()
 const moduleName = ref('OneOnOne')
-const title = ref('')
+const title = ref('1-on-1')
 const moduleList = ref('one_on_ones.list')
 
 // state
 const isLoaded = ref(false)
 const form: any = ref(
   new Form({
+    name: null,
     description: null,
     client: null,
     client_id: null,
 
     one_on_one_users: null,
+
+    leader: null,
     leader_user_id: null,
+
+    member: null,
     member_user_id: null,
     observers: [],
 
+    schedule_id: null,
     start_time: '',
     end_time: '',
-
     is_recurring: true,
     frequency: 'week',
     frequency_number: 1,
@@ -115,7 +133,6 @@ function fetchOneOnOne() {
     })
     .then((one_on_one: any) => {
       isLoaded.value = true
-      title.value = `: ${one_on_one.name}`
       form.value.name = one_on_one.name
       form.value.description = one_on_one.description
 
@@ -131,8 +148,10 @@ function fetchOneOnOne() {
         form.value.update({
           one_on_one_users: participants,
         })
-
+        
+        form.value.leader = one_on_one.one_on_one_users.find((user: { role: string }) => user.role === 'leader')
         form.value.leader_user_id = one_on_one.one_on_one_users.find((user: { role: string }) => user.role === 'leader')['one_on_one_user_id']
+        form.value.member = one_on_one.one_on_one_users.find((user: { role: string }) => user.role === 'member')
         form.value.member_user_id = one_on_one.one_on_one_users.find((user: { role: string }) => user.role === 'member')['one_on_one_user_id']
       }
 
@@ -141,41 +160,21 @@ function fetchOneOnOne() {
         form.value.client_id = one_on_one.one_on_one_client.organization_id
       }
 
-      form.value.start_time = one_on_one.schedule.start_time
-      form.value.end_time = one_on_one.schedule.end_time
-      form.value.is_recurring = one_on_one.schedule.is_recurring
-      form.value.frequency = one_on_one.schedule.frequency
-      form.value.frequency_number = one_on_one.schedule.frequency_number
-      form.value.frequency_on = one_on_one.schedule.frequency_on
-      form.value.frequency_days = one_on_one.schedule.frequency_days
-
       if (one_on_one.macros) {
-        form.value.macros.agenda = one_on_one.macros.find((macro: { name: string }) => macro.name === MacroName.agenda)['is_enabled']
-        form.value.macros.checkin = one_on_one.macros.find((macro: { name: string }) => macro.name === MacroName.checkin)['is_enabled']
-        form.value.macros.scoreboards = one_on_one.macros.find((macro: { name: string }) => macro.name === MacroName.scoreboards)['is_enabled']
-        form.value.macros.clear_a_path = one_on_one.macros.find((macro: { name: string }) => macro.name === MacroName.clear_a_path)['is_enabled']
-        form.value.macros.frameworks = one_on_one.macros.find((macro: { name: string }) => macro.name === MacroName.frameworks)['is_enabled']
-        form.value.macros.top_priorities = one_on_one.macros.find((macro: { name: string }) => macro.name === MacroName.top_priorities)['is_enabled']
-        form.value.macros.coaching = one_on_one.macros.find((macro: { name: string }) => macro.name === MacroName.coaching)['is_enabled']
-        form.value.macros.room_history = one_on_one.macros.find((macro: { name: string }) => macro.name === MacroName.room_history)['is_enabled']
-        form.value.macros.notes = one_on_one.macros.find((macro: { name: string }) => macro.name === MacroName.notes)['is_enabled']
+        form.value.macros.agenda = one_on_one.macros.find((macro: { name: string }) => macro.name === MacroName.agenda)?.['is_enabled']
+        form.value.macros.checkin = one_on_one.macros.find((macro: { name: string }) => macro.name === MacroName.checkin)?.['is_enabled']
+        form.value.macros.scoreboards = one_on_one.macros.find((macro: { name: string }) => macro.name === MacroName.scoreboards)?.['is_enabled']
+        form.value.macros.clear_a_path = one_on_one.macros.find((macro: { name: string }) => macro.name === MacroName.clear_a_path)?.['is_enabled']
+        form.value.macros.frameworks = one_on_one.macros.find((macro: { name: string }) => macro.name === MacroName.frameworks)?.['is_enabled']
+        form.value.macros.top_priorities = one_on_one.macros.find((macro: { name: string }) => macro.name === MacroName.top_priorities)?.['is_enabled']
+        form.value.macros.coaching = one_on_one.macros.find((macro: { name: string }) => macro.name === MacroName.coaching)?.['is_enabled']
+        form.value.macros.room_history = one_on_one.macros.find((macro: { name: string }) => macro.name === MacroName.room_history)?.['is_enabled']
+        form.value.macros.notes = one_on_one.macros.find((macro: { name: string }) => macro.name === MacroName.notes)?.['is_enabled']
       }
     })
     .catch((error: any) => {
       console.error('error fetching 1:1', error)
     })
-}
-
-function handleSubmit() {
-  oneOnOneStore()
-    .patch(
-      Number(route.params.one_on_one_id),
-      form.value
-    )
-    .then(result => {
-      console.log(result)
-    })
-    .catch(error => console.error('error in updating one on one', error))
 }
 
 function handleDelete() {

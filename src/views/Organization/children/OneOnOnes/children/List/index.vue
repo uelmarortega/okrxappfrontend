@@ -132,7 +132,8 @@ const query = ref({
     'oneOnOneUsers.user.organizations',
     'oneOnOneClient',
     'schedule',
-    'oneOnOneClient.organization'
+    'oneOnOneClient.organization',
+    'latestSession',
   ]
 })
 const currentRoute: any = computed(() => {

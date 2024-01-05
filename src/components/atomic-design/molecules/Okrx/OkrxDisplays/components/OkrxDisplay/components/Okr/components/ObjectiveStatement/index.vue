@@ -24,6 +24,7 @@
         >
           <KeyResultIcon />
         </button>
+        <Comments :okrx="okrx" />
         <Converter :okrx="okrx" v-if="showConvertButton" />
         <Options :okrx="okrx" :okrxDisplay="okrxDisplay" />
       </div>
@@ -42,10 +43,12 @@ import { okrxStore } from '@/stores/okrx/okrx'
 
 // types
 import type { OkrxDisplay } from '@/types/Okrx/OkrxDisplay'
+import type { Okrx } from '@/types/Okrx/Okrx'
 
 // common components
 import ObjectiveIcon from '@/components/atomic-design/atoms/icons/okrx/Objective.vue'
 import KeyResultIcon from '@/components/atomic-design/atoms/icons/okrx/KeyResult.vue'
+import Comments from '@/components/atomic-design/molecules/Okrx/Brainstorm/components/Okrx/components/ObjectiveStatement/components/Comments/index.vue'
 
 // relative components
 import Options from './components/Options.vue'
@@ -53,7 +56,7 @@ import Converter from './components/Converter/index.vue'
 
 const props = defineProps({
   okrx: {
-    type: Object,
+    type: Object as PropType<Okrx>,
     required: true
   },
   okrxDisplay: {

@@ -16,16 +16,12 @@
         <Select :form="form" field="review_type" :options="review_options" />
       </div>
 
-      <div class="space-y-1">
+      <div class="space-y-1" v-if="authStore().isCurrentOrganizationGoTeam">
         <label for="client" class="text-[.875rem] text-gray-600 font-normal leading-normal">
           Client
         </label>
-        <ClientSearchSelect
-          id="client"
-          @selected-item="handleSelectClient"
-          @clearItem="handleRemoveClient"
-          useSlot
-        >
+        <ClientSearchSelect ref="clientSelect" id="client" @selected-item="handleSelectClient"
+          @clearItem="handleRemoveClient" useSlot>
           <template v-slot:default="item">
             {{ item.name }}
           </template>
@@ -35,56 +31,21 @@
       <h1 class="text-gray-900 text-[.875rem] leading-normal">Report Overview</h1>
       <div class="flex items-start space-x-2">
         <div class="space-y-1 w-full">
-          <label
-            for="employee_name"
-            class="text-[.875rem] text-gray-600 font-normal leading-normal"
-          >
+          <label for="employee_name" class="text-[.875rem] text-gray-600 font-normal leading-normal">
             Employee Name
           </label>
-          <UserSearchSelect
-            id="employee_name"
-            @selected-item="handleSelectEmployee"
-            @clearItem="handleRemoveEmployee"
-            :selected-user-ids="selectedUserIds"
-            :form="form"
-            field="user_id"
-            label="Team Member"
-            useSlot
-          >
-            <template v-slot:default="item">
-              <div class="mr-1">
-                <UserAvatar class="rounded-full" :size="32" :user="item" />
-              </div>
-              <div class="cursor-pointer pl-0">
-                {{ item.profile.full_name }}
-              </div>
-            </template>
-          </UserSearchSelect>
+          <SearchSelect ref="employeeSelect" id="employee_name" label="Team Member" @selectedItem="handleSelectEmployee"
+            @clearItem="handleRemoveEmployee" :excludeUserIds="[form.facilitator_id]"
+            :addition-query="filterMemberByClient" :form="form" field="user_id" />
         </div>
 
         <div class="space-y-1 w-full">
           <label for="reviewer" class="text-[.875rem] text-gray-600 font-normal leading-normal">
             Reviewer/Facilitator
           </label>
-          <UserSearchSelect
-            id="reviewer"
-            @selected-item="handleSelectReviewer"
-            @clearItem="handleRemoveReviewer"
-            :selected-user-ids="selectedUserIds"
-            :form="form"
-            field="facilitator_id"
-            label="Reviewer/Facilitator"
-            useSlot
-          >
-            <template v-slot:default="item">
-              <div class="mr-1">
-                <UserAvatar class="rounded-full" :size="32" :user="item" />
-              </div>
-              <div class="cursor-pointer pl-0">
-                {{ item.profile.full_name }}
-              </div>
-            </template>
-          </UserSearchSelect>
+          <SearchSelect ref="facilitatorSelect" id="reviewer" label="Reviewer/Facilitator"
+            @selectedItem="handleSelectFacilitator" @clearItem="handleRemoveFacilitator" :excludeUserIds="[form.user_id]"
+            :addition-query="filterLeaderByClient" :form="form" field="facilitator_id" />
         </div>
       </div>
 
@@ -103,10 +64,7 @@
           <DatePicker id="employment_date" :form="form" field="employment_date" :expanded="false" />
         </div>
         <div class="space-y-1">
-          <label
-            for="period_covered"
-            class="text-[.875rem] text-gray-600 font-normal leading-normal"
-          >
+          <label for="period_covered" class="text-[.875rem] text-gray-600 font-normal leading-normal">
             Period Covered <span class="text-sm text-gray-500">(for this report)</span>
           </label>
           <div class="flex gap-x-2">
@@ -133,12 +91,8 @@
           @add-user="multipleUserSelectorModal?.show" />
       </div>
     </div>
-    <MultipleSelectorModal
-      ref="multipleUserSelectorModal"
-      label="Select Observers"
-      :exclude-user-ids="selectedUserIds"
-      @submit="handleSelectedObserver"
-    />
+    <MultipleSelectorModal ref="multipleUserSelectorModal" label="Select Observers" :exclude-user-ids="selectedUserIds"
+      @submit="handleSelectedObserver" />
   </div>
 </template>
 
@@ -146,15 +100,18 @@
 //components
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import UserSearchSelect from '@/components/atomic-design/molecules/UserSearchSelect/index.vue'
-import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 import ClientSearchSelect from '@/components/atomic-design/molecules/ClientSearchSelect.vue'
 import Select from '@/components/atomic-design/atoms/Select.vue'
 import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
 import UserList from './components/UserList.vue'
 import MultipleSelectorModal from '@/components/atomic-design/molecules/User/MultipleSelectorModal/index.vue'
+import SearchSelect from '@/components/atomic-design/molecules/User/SearchSelect.vue'
 
 //vue
-import { computed, nextTick, ref, watch } from 'vue'
+import { computed, nextTick, watchEffect, ref, watch } from 'vue'
+
+//store
+import { authStore } from '@/stores/auth'
 
 //types
 import type { User } from '@/types/User/User'
@@ -170,6 +127,9 @@ const clientName = ref('')
 const employeeFullName = ref('')
 const selectedUserIds = ref<Array<Number>>([])
 
+const clientSelect = ref<typeof ClientSearchSelect | null>(null)
+const employeeSelect = ref<typeof SearchSelect | null>(null)
+const facilitatorSelect = ref<typeof SearchSelect | null>(null)
 const selectObserver = ref<InstanceType<typeof UserSearchSelect> | null>(null)
 const multipleUserSelectorModal = ref<typeof MultipleSelectorModal | null>(null)
 const selectedObservers = ref<{ user: User }[]>([])
@@ -197,18 +157,34 @@ const customTitle = computed(() => {
   return ''
 })
 
+const filterLeaderByClient = computed(() => {
+  return {
+    include_with_client_id: props.form.client_id
+  }
+})
+
+const filterMemberByClient = computed(() => {
+  return {
+    client_id: props.form.client_id
+  }
+})
+
 function handleSelectClient(client: any) {
+  props.form.client = client
   props.form.client_id = client.organization_id
   clientName.value = client.name
 }
 
 function handleRemoveClient() {
+  props.form.client = null
   props.form.client_id = null
   clientName.value = ''
 }
 
 function handleSelectEmployee(user: User) {
+  props.form.user = user
   props.form.user_id = user.user_id
+  props.form.role = user.profile?.role
   employeeFullName.value = user.profile?.full_name!
   selectedUserIds.value.push(user.user_id)
 
@@ -222,6 +198,7 @@ function handleSelectEmployee(user: User) {
 }
 
 function handleRemoveEmployee() {
+  props.form.user = null
   props.form.user_id = null
   employeeFullName.value = ''
 
@@ -230,7 +207,8 @@ function handleRemoveEmployee() {
   )
 }
 
-function handleSelectReviewer(user: User) {
+function handleSelectFacilitator(user: User) {
+  props.form.facilitator = user
   props.form.facilitator_id = user.user_id
   selectedUserIds.value.push(user.user_id)
 
@@ -243,7 +221,8 @@ function handleSelectReviewer(user: User) {
   })
 }
 
-function handleRemoveReviewer(user: any) {
+function handleRemoveFacilitator(user: User) {
+  props.form.facilitator = null
   props.form.facilitator_id = null
 
   props.form.win_win_feedback_forms = props.form.win_win_feedback_forms.filter(
@@ -252,8 +231,8 @@ function handleRemoveReviewer(user: any) {
 }
 
 async function handleSelectedObserver(users: User[]) {
-  props.form.observers = users.map((user) => user.user_id)
-  selectedObservers.value = users.map((user) => ({ user: user }))
+  props.form.observers.push(...users.map((user) => user.user_id))
+  selectedObservers.value.push(...users.map((user) => ({ user: user })))
   users.forEach((user) => selectedUserIds.value.push(user.user_id))
 
   await nextTick
@@ -270,4 +249,18 @@ function handleRemoveObserver(observer: any) {
 }
 
 watch(customTitle, () => (props.form.name = customTitle))
+
+watchEffect(() => {
+  if (props.form.facilitator) {
+    facilitatorSelect.value?.defaultSelected(props.form.facilitator)
+  }
+
+  if (props.form.user) {
+    employeeSelect.value?.defaultSelected(props.form.user)
+  }
+
+  if (props.form.client) {
+    clientSelect.value?.select(props.form.client)
+  }
+})
 </script>

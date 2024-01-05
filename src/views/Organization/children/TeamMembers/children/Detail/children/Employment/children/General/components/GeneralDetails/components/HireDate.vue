@@ -34,6 +34,9 @@ import Datepicker from 'vuejs3-datepicker'
 import { computed, ref, onMounted, type PropType } from 'vue'
 import { format } from 'date-fns'
 import { Spinner } from 'flowbite-vue'
+import {useToast} from 'vue-toast-notification';
+import 'vue-toast-notification/dist/theme-sugar.css';
+
 
 //related components
 import FormInput from '../../../../../../../components/FormInput.vue'
@@ -77,7 +80,11 @@ function enableShowDatePicker() {
 function updateEmploymentProfile() {
   showDatePicker.value = false
   form.value.hire_date = format(new Date(form.value.hire_date), 'yyyy-MM-dd')
-  employmentProfileStore().patch(props.employmentProfile?.employment_profile_id, form.value)
+  employmentProfileStore().patch(props.employmentProfile?.employment_profile_id, form.value).then(() => {
+      useToast().success('Hire date has been updated successfully.',{position: 'top-right'})
+    }).catch(() => {
+      useToast().error('Error in updating the field.',{position: 'top-right'})
+    })
 }
 
 onMounted(async () => {

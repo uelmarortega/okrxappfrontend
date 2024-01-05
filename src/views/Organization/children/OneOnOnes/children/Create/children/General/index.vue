@@ -8,7 +8,7 @@
         </label>
         <FormInput id="custom_room_name" :form="form" field="name" />
         <div>
-          <CheckBox v-model="enableAutogenerate">
+          <CheckBox v-model="form.enableAutogenerate">
             Auto-generate room name format after selecting the participants
           </CheckBox>
         </div>
@@ -23,8 +23,7 @@
 
       <div class="space-y-2">
         <label for="client" class="text-[.875rem] leading-normal text-gray-600 font-normal">Client</label>
-        <ClientSearchSelect ref="clientRef" id="client" @selected-item="addClient"
-          @clearItem="removeClient" useSlot>
+        <ClientSearchSelect ref="clientRef" id="client" @selected-item="addClient" @clearItem="removeClient" useSlot>
           <template v-slot:default="item">
             {{ item.name }}
           </template>
@@ -43,24 +42,24 @@
             <label for="leader" class="text-[.875rem] leading-normal text-gray-600 font-normal">
               Leader
             </label>
-            <SearchSelect ref="leaderRef" id="leader" label="Leader" @selectedItem="addLeader" @clearItem="removeLeader" :excludeUserIds="[form.member_user_id]"
-              :form="form" field="leader_user_id" />
+            <SearchSelect ref="leaderRef" id="leader" label="Leader" @selectedItem="addLeader" @clearItem="removeLeader"
+              :excludeUserIds="[form.member_user_id]" :form="form" field="leader_user_id" />
           </div>
           <div class="space-y-2 w-full">
             <label for="member" class="text-[.875rem] leading-normal text-gray-600 font-normal">
               Team Member
             </label>
-            <SearchSelect ref="memberRef" id="member" label="Team Member" @selectedItem="addMember" @clearItem="removeMember"
-              :excludeUserIds="[form.leader_user_id]" :form="form" field="member_user_id" />
+            <SearchSelect ref="memberRef" id="member" label="Team Member" @selectedItem="addMember"
+              @clearItem="removeMember" :excludeUserIds="[form.leader_user_id]" :form="form" field="member_user_id" />
           </div>
         </div>
       </div>
 
       <div class="space-y-2">
         <label for="observers" class="text-sm text-gray-900 font-normal"> Observers </label>
-        <div v-if="observers.length">
+        <div v-if="form.observer_users.length">
           <div class="flex items-center justify-between border border-gray-300 px-3 py-2 rounded-md mb-2"
-            v-for="observer in observers" :key="observer.user_id">
+            v-for="observer in form.observer_users" :key="observer.user_id">
             <div class="flex items-center gap-x-2">
               <UserAvatar id="retro_user_participant" class="text-base font-semibold !text-gray-500" :size="35"
                 :user="observer" />
@@ -77,14 +76,14 @@
           </div>
         </div>
 
-        <div v-if="observers.length == 0" class="p-4 bg-gray-200 flex items-center gap-x-2 rounded-md cursor-pointer"
+        <div v-if="!showAddObserver" class="p-4 bg-gray-200 flex items-center gap-x-2 rounded-md cursor-pointer"
           @click="showAddObserver = !showAddObserver">
           <Fa :icon="['fal', 'user-plus']" class="text-gray-700" />
           <h6 class="text-gray-700">Add Observer</h6>
         </div>
 
         <SearchSelect v-if="showAddObserver" ref="selectObserver" label="Observer" @selectedItem="addObserver"
-          :exclude-user-ids="excludedUsers" />
+          :exclude-user-ids="form.observers" />
       </div>
     </div>
   </div>
@@ -116,16 +115,12 @@ const showAddObserver: any = ref(false)
 const clientRef = ref<typeof ClientSearchSelect | null>(null)
 const leaderRef = ref<typeof SearchSelect | null>(null)
 const memberRef = ref<typeof SearchSelect | null>(null)
-const observers = ref<User[]>([])
 const selectObserver: any = ref(null)
-const excludedUsers = ref<Array<Number>>([])
-const enableAutogenerate = ref(true)
 const memberFirstName = ref('')
 
 function addLeader(user: User) {
   props.form.leader = user
   props.form.leader_user_id = user.user_id
-  excludedUsers.value.push(user.user_id)
 }
 
 function removeLeader() {
@@ -136,7 +131,6 @@ function removeLeader() {
 function addMember(user: User) {
   props.form.member = user
   props.form.member_user_id = user.user_id
-  excludedUsers.value.push(user.user_id)
   memberFirstName.value = user.profile?.first_name!
 }
 
@@ -147,9 +141,8 @@ function removeMember() {
 }
 
 async function addObserver(user: User) {
-  observers.value.push(user)
+  props.form.observer_users.push(user)
   props.form.observers.push(user.user_id)
-  excludedUsers.value.push(user.user_id)
 
   await nextTick()
 
@@ -157,14 +150,12 @@ async function addObserver(user: User) {
 }
 
 function removeObserver(user_id: Number) {
-  observers.value = observers.value.filter(
+  props.form.observer_users = props.form.observer_users.filter(
     (observer: { user_id: Number }) => observer.user_id != user_id
   )
   props.form.observers = props.form.observers.filter(
     (observer_id: Number) => observer_id != user_id
   )
-
-  excludedUsers.value = excludedUsers.value.filter((excluded_id: Number) => excluded_id != user_id)
 }
 
 function addClient(client: any) {
@@ -178,27 +169,32 @@ function removeClient() {
 }
 
 watchEffect(() => {
-  if(props.form.leader) {
+  if (props.form.leader) {
     leaderRef.value?.select(props.form.leader)
   }
 
-  if(props.form.member) {
+  if (props.form.member) {
     memberRef.value?.select(props.form.member)
   }
 
-  if(props.form.client) {
+  if (props.form.client) {
     clientRef.value?.select(props.form.client)
   }
 })
 
 watchEffect(() => {
-  if (enableAutogenerate.value && memberFirstName.value) {
-    props.form.name = `1 on 1 session with ${memberFirstName.value}`
-    if (props.form.errors.has('name')) {
-      props.form.errors.clear('name')
+  if (props.form.enableAutogenerate) {
+    if (memberFirstName.value) {
+      if (!props.form.name) {
+        props.form.name = `1 on 1 session with ${memberFirstName.value}`
+      }
+
+      if (props.form.errors.has('name')) {
+        props.form.errors.clear('name')
+      }
+    } else {
+      props.form.name = null
     }
-  } else {
-    props.form.name = null
   }
 })
 </script>

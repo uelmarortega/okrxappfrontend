@@ -50,5 +50,10 @@ onMounted(() => {
       role: 'facilitator'
     }
   ]
+
+  props.form.is_recurring = false
+  props.form.frequency = null
+  props.form.frequency_number = 1
+  props.form.frequency_days = null
 })
 </script>

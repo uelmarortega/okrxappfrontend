@@ -129,7 +129,6 @@ const query = ref({
     'schedule',
     'huddleClient',
     'huddleClient.organization',
-    'todaysSession',
     'latestSession',
     'authHuddleUser',
   ],

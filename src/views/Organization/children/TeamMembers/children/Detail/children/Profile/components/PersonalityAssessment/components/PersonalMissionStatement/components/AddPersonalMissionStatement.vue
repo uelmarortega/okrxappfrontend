@@ -9,6 +9,8 @@
 <script setup lang="ts">
 //npm
 import { ref } from 'vue';
+import {useToast} from 'vue-toast-notification';
+import 'vue-toast-notification/dist/theme-sugar.css';
 //atom-component
 import Textarea from '@/components/atomic-design/atoms/Textarea.vue'
 
@@ -35,7 +37,7 @@ function submit() {
     emits('showSpinner')
     form.value.user_id = props.userId
     missionStatementStore().post(form.value).then(() => {
-      console.log('Personal mission statement has been added')
+      useToast().success('Personal mission has been added successfully.',{position: 'top-right'})
     })
     emits('hideSpinner')
 }

@@ -5,6 +5,7 @@ enum Model {
   Retrospective = 'retrospective',
   ReportOut = 'report_out',
   User = 'user',
+  Okrx = 'okrx',
 }
 
 export default Model

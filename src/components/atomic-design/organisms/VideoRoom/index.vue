@@ -37,7 +37,7 @@
       />
     </div>
     <div v-else>
-      <Controls :video-room="videoRoom" :leaveUrl="leaveUrl" />
+      <Controls :video-room="videoRoom" :leaveUrl="leaveUrl" :isDefaultEmojiHidden="isDefaultEmojiHidden" :isChatDisabled="isChatDisabled" />
       <FloatingVideoFeed
         :video-room="videoRoom"
         :disableFloatingVideoFeedForUserIds="disableFloatingVideoFeedForUserIds"
@@ -89,7 +89,13 @@ const props = defineProps({
   },
   isFloatingVideoFeedMinimizedIfNoVideo: {
     type: Boolean,
-  }
+  },
+  isDefaultEmojiHidden: {
+    type: Boolean
+  },
+  isChatDisabled: {
+    type: Boolean
+  },
 })
 
 const emits = defineEmits(['joined'])

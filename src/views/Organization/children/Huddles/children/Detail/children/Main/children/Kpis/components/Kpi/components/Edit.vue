@@ -2,7 +2,7 @@
   <Modal ref="modal" title="">
     <div class="bg-white rounded w-[800px]">
       <div class="flex items-center border-b px-4 py-4">
-        <p class="text-gray-900">Add Key Performance Indicator</p>
+        <p class="text-gray-900">Edit Key Performance Indicator</p>
         <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
       </div>
 
@@ -37,35 +37,6 @@
             </label>
             <Select @update:model-value="handleValueType" :options="valueTypes" size="sm" class="w-[80px]" />
           </div>
-
-          <div class="py-2">
-            <label for="way_points" class="text-[.875rem] leading-normal text-gray-600 font-normal">
-              Way Points
-            </label>
-            <div class="flex mb-2">
-              <div class="text-sm text-muted">
-                Data metrics that can be measured and reported in a table or graphical format.
-              </div>
-              <div class="ml-auto">
-                <button class="p-0 px-1" @click="currentView = 'table'"
-                  :class="{ 'text-primary': currentView == 'table' }">
-                  <Fa :icon="['fal', 'table']"></Fa>
-                </button>
-                <button class="p-0 px-1" @click="currentView = 'graph'"
-                  :class="{ 'text-primary': currentView == 'graph' }">
-                  <Fa :icon="['fal', 'chart-line']"></Fa>
-                </button>
-              </div>
-            </div>
-
-            <div v-if="!form.start_date || !form.end_date" class="text-gray-600 p-3 text-center bg-light rounded">
-              Waypoints need a start date and an end date.
-            </div>
-            <div v-else>
-              <WaypointsTable v-if="currentView == 'table'" :form="form" />
-              <GraphicalPresentation v-else :form="form" />
-            </div>
-          </div>
         </div>
       </form>
 
@@ -84,54 +55,34 @@
 </template>
 <script setup lang="ts">
 //npm dependencies
-import { ref, computed } from 'vue'
+import { ref, computed, type PropType } from 'vue'
 import { Spinner } from 'flowbite-vue'
 // lib
 import Form from '@/lib/Form'
 
 // store
-import { huddleUserStore } from '@/stores/huddle/huddle_user'
 import { kpiStore } from '@/stores/kpi/kpi'
 
 // common components
 import Select from '@/components/atomic-design/atoms/Select.vue'
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import Modal from '@/components/atomic-design/molecules/Modal.vue'
-
-
-// relative components
-import WaypointsTable from './components/WaypointsTable/index.vue'
-import GraphicalPresentation from './components/GraphicalPresentation.vue'
+import type { Kpi } from '@/types/Kpi/Kpi'
 
 const props = defineProps({
-  huddle: {
-    type: Object,
+  kpi: {
+    type: Object as PropType<Kpi>,
     required: true
-  },
-  kpiLength: {
-    type: Number,
-    default: 0
   }
 })
 
 const modal: any = ref(null)
-const currentView = ref('table')
-const form: any = ref(
-  new Form({
-    huddle_id: null,
-    user_id: null,
-
-    name: null,
-    value_type: 'number',
-    start_date: null,
-    end_date: null,
-    current_view: "graph",
-    waypoints: [],
-    kpiable_id: null,
-    kpiable_type: "huddle",
-    sort: null
-  })
-)
+const form = ref<Form>(new Form({
+  name: null,
+  start_date: null,
+  end_date: null,
+  value_type: null
+}))
 
 const valueTypes = computed(() => {
   const options = [
@@ -143,10 +94,6 @@ const valueTypes = computed(() => {
   return options
 })
 
-const huddleUsers = computed(() =>
-  huddleUserStore().entries.filter((i: any) => i.huddle_id == props.huddle.huddle_id)
-)
-
 
 function handleValueType(type: any) {
   form.value.value_type = type
@@ -154,18 +101,7 @@ function handleValueType(type: any) {
 
 function show() {
   modal.value.show()
-
-  form.value.huddle_id = props.huddle.huddle_id
-  form.value.user_id = huddleUsers.value[0].user_id
-  form.value.kpiable_id = props.huddle.huddle_id
-
-  if (props.kpiLength == 0) {
-    form.value.sort = 0
-  } else if (props.kpiLength == 1) {
-    form.value.sort = 1
-  } else {
-    form.value.sort = props.kpiLength + 1
-  }
+  form.value.fill(props.kpi)
 }
 
 function hide() {
@@ -175,12 +111,13 @@ function hide() {
 }
 
 function submit() {
-  kpiStore().post(form.value).then((data: any) => {
-    console.log("kpi added", data)
-    hide()
-  }).catch((error: any) => {
-    console.log("failed", error)
-  })
+  kpiStore().patch(props.kpi.kpi_id, form.value)
+    .then(() => {
+      hide()
+    })
+    .catch(() => {
+      //
+    })
 }
 
 defineExpose({

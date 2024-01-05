@@ -30,11 +30,11 @@
           </PerfectScrollbar>
         </div>
         <div v-if="!isVideoFeedExpanded" class="flex-1 relative border-l bg-gray-50">
-          <div v-if="sessionFetcher?.isFetchingSession.value" class="p-6 absolute-center w-[80%]">
+          <div v-if="isFetchingSession" class="p-6 absolute-center w-[80%]">
             <LoaderPlaceholder />
           </div>
           <PerfectScrollbar v-else class="!absolute w-full h-full">
-            <router-view :oneOnOne="oneOnOne" />
+            <router-view :oneOnOne="oneOnOne" :currentDate="currentDate" />
           </PerfectScrollbar>
         </div>
       </div>
@@ -51,11 +51,19 @@
 <script setup lang="ts">
 // npm dependencies
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
+import { format } from 'date-fns'
+
+// composables
+import useOneOnOne from '@/composables/utils/OneOnOne/useOneOnOne'
+
+// enums
+import Model from '@/enum/modules/Model'
 
 // stores
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
+import { sessionStore } from '@/stores/session/session'
 
 // common components
 import SessionTimer from '@/components/atomic-design/organisms/Timer/SessionTimer/index.vue'
@@ -70,24 +78,19 @@ import Observers from './components/Observers/index.vue'
 import Notes from './components/Notes/index.vue'
 import DateNavigation from './components/DateNavigation/index.vue'
 import SessionControls from './components/SessionControls.vue'
-import useSessionFetcher from '@/composables/utils/OneOnOne/useSessionFetcher'
-import useOneOnOne from '@/composables/utils/OneOnOne/useOneOnOne'
 
 // states
 const isLoaded = ref(false)
 const route = useRoute()
+const currentDate = format(new Date, 'y-LL-dd')
+const isFetchingSession = ref(true)
+let abortController: AbortController
 
 // computed
 const isVideoFeedExpanded = computed(() => route.name == 'one_on_one.main')
 const oneOnOne = computed(() =>
   oneOnOneStore().entries.find((i: any) => i.one_on_one_id == route.params.one_on_one_id)
 )
-const sessionFetcher = computed(() => {
-  if (oneOnOne.value) {
-    return useSessionFetcher(oneOnOne.value.one_on_one_id, 'one_on_one')
-  }
-  return
-})
 const isViewable = computed(() => {
   if (isLoaded.value && oneOnOne.value) {
     return useOneOnOne().checkIfAuthCanView(oneOnOne.value)
@@ -105,9 +108,37 @@ function fetch() {
       isLoaded.value = true
     })
 }
+function fetchSession() {
+  isFetchingSession.value = true
+  if (abortController) {
+    abortController.abort()
+  }
+
+  abortController = new AbortController()
+  sessionStore()
+    .get({
+      params: {
+        sessionable_id: oneOnOne.value?.one_on_one_id,
+        sessionable_type: Model.OneOnOne,
+        session_date: format(oneOnOneStore().currentDate, 'yyyy-MM-dd')
+      },
+      abort_controller: abortController,
+      use_fetch_history: true
+    })
+    .finally(() => {
+      isFetchingSession.value = false
+    })
+}
 
 onMounted(async () => {
   oneOnOneStore().listen(route.params.one_on_one_id.toString())
   fetch()
 })
+
+watch(
+  () => oneOnOneStore().currentDate,
+  () => {
+    fetchSession()
+  }
+)
 </script>

@@ -5,7 +5,9 @@
   }">
     <div v-if="task" class="flex mb-3 items-start">
       <div class="grow">
-        {{ task.title }}
+        <div class="cursor-pointer" @click="editTask">
+          {{ task.title }}
+        </div>
         <!-- if task type is power-move display brainstorms -->
         <div v-if="task.type == 'power-move'">
           <PowerMoves :taskPriority="taskPriority" />
@@ -18,11 +20,15 @@
       <Priority :taskPriority="taskPriority" />
       <Status :taskPriority="taskPriority" />
     </div>
+    <EditModal ref="editModal" :task-priority="taskPriority" />
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed } from 'vue'
+import { computed, ref, type PropType } from 'vue'
+
+// types
+import type { TaskPriority } from '@/types/Task/TaskPriority'
 
 // store
 import { taskStore } from '@/stores/task/task'
@@ -33,19 +39,25 @@ import DueDate from './components/DueDate.vue'
 import Status from './components/Status.vue'
 import Priority from './components/Priority.vue'
 import PowerMoves from './components/PowerMoves/index.vue'
+import EditModal from './components/EditModal.vue'
 
 const props = defineProps({
   taskPriority: {
-    type: Object,
+    type: Object as PropType<TaskPriority>,
     required: true
   }
 })
+
+// state
+const editModal = ref<InstanceType<typeof EditModal>>()
 
 // computed
 const task = computed(() =>
   taskStore().entries.find((i: any) => i.task_id === props.taskPriority.task_id)
 )
 
-
-
+// functions
+function editTask() {
+  editModal.value?.show()
+}
 </script>

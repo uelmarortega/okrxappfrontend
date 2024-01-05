@@ -138,6 +138,12 @@ export default function useMemberUtility() {
     { value: 0, name: 'No' }
   ]
 
+  const getUnitsOptions: Array<any> = [
+    { value: null, name: "--" },
+    { value: "credits", name: "Credits" },
+    { value: "days", name: "Days" },
+  ]
+
   const getSelectedNationalityFlag = (citizenship: any) => {
     try {
       return findFlagUrlByNationality(citizenship == null ? defaultCitizenship : citizenship)
@@ -177,6 +183,10 @@ export default function useMemberUtility() {
     return user.profile.role || position?.title || 'Unassigned'
   }
 
+  
+
+  
+
   return {
     civilStatus,
     gender,
@@ -193,6 +203,7 @@ export default function useMemberUtility() {
     tshirtSizes,
     resignationType,
     leavingOptions,
+    getUnitsOptions,
 
     getSelectedNationalityFlag,
     getSelectedCountryFlag,

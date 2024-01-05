@@ -1,3 +1,4 @@
+import type { Schedule } from '../Schedule/Schedule'
 import type { Session } from '../Session/Session'
 import type { VideoRoom } from '../VideoRoom/VideoRoom'
 
@@ -20,12 +21,24 @@ type WinWinReport = {
   is_during_1on1: string
   feedback_reminders_sent_at: string
 
+  huddle_setting: {
+    scope: 'within-quarter'|'specific-range',
+    start_date: string,
+    end_date: string,
+    huddle_id: number,
+    is_all_huddles_selected: any
+  }
+  scoreboard_setting: object
+  child_count: number
+
   created_at: string
   updated_at: string
 
   video_room: VideoRoom
   todays_session: Session
   latest_session: Session
+  win_win_report_client: any
+  schedule: Schedule
 }
 
 export type { WinWinReport }

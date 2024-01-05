@@ -1,7 +1,7 @@
 <template>
   <div v-if="user" @click="() => {
     if (!selectable) return
-    userSelector.selectUser()
+    userSelector.selectUser(true)
   }
     " :class="(userSelector.isSelectedInControlView.value
     ? 'border-warning border-l-4 shadow-md'

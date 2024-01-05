@@ -1,22 +1,31 @@
 <template>
-  <div>
+  <div v-if="isLoaded && retrospective"
+    v-permission="useRetrospective().checkIfAuthCanEdit(retrospective)"
+    possiblyRenderUnableToAccessPage>
     <Update :menus="menuItems" :module-name="moduleName" :module-list="moduleList" :title="title" :form="form"
       :show-save-button="false" @delete="handleDelete" />
+  </div>
+  <div class="absolute-center" v-else>
+    <LoadingIndicator />
   </div>
 </template>
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, onBeforeMount } from 'vue'
+import { ref, onMounted, computed } from 'vue'
+import axios from 'axios'
+
+// composables
+import { start_time, end_time } from '@/composables/utils/useDefaultScheduleTime'
 
 // common components
 import Update from '@/components/atomic-design/molecules/Update/index.vue'
-import Form from '@/lib/Form'
-import { start_time, end_time } from '@/composables/utils/useDefaultScheduleTime'
+import LoadingIndicator from '@/components/atomic-design/molecules/LoadingIndicator.vue'
 
 //store
 import { retrospectiveStore } from '@/stores/retrospective/retrospective'
 import { useRouter, useRoute } from 'vue-router'
+import useRetrospective from '@/composables/utils/Retrospective/useRetrospective'
 
 const menuItems = ref<{ name: String; link: String; fields: Array<string> }[]>([])
 menuItems.value = [
@@ -44,11 +53,12 @@ menuItems.value = [
 
 const route = useRoute()
 const router = useRouter()
+
+// state
 const moduleName = ref('Retro Board')
 const moduleList = ref('retrospectives.list')
 const title = ref('Retro Board')
-
-const form: any = ref(
+const form = ref<Form>(
   new Form({
     name: null,
     description: null,
@@ -60,6 +70,8 @@ const form: any = ref(
 
     huddles: [],
 
+    templates: [],
+
     retrospective_format: null,
     retrospective_format_name: '',
     is_using_custom_format: false,
@@ -70,8 +82,13 @@ const form: any = ref(
     is_with_random_question: true
   })
 )
+const isLoaded = ref(false)
+
+// computed
+const retrospective = computed(() => retrospectiveStore().entries.find(i => i.retrospective_id === Number(route.params.retrospective_id)))
 
 function fetchRetrospective() {
+  isLoaded.value = false
   retrospectiveStore()
     .find(route.params.retrospective_id.toString(), {
       eager_loads: [
@@ -83,6 +100,7 @@ function fetchRetrospective() {
       ]
     })
     .then((retrospective: any) => {
+      isLoaded.value = true
       form.value.name = retrospective.name
       form.value.description = retrospective.description
       form.value.is_using_custom_format = retrospective.is_using_custom_format
@@ -140,5 +158,19 @@ function handleDelete() {
   })
 }
 
-onBeforeMount(() => fetchRetrospective())
+async function fetchRetroFormatTemplates() {
+  await axios
+    .get(`${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/retrospective_formats/templates`)
+    .then((templates) => {
+      form.value.templates = templates.data
+    })
+    .catch((error) => {
+      console.log('error fetching retro formats', error)
+    })
+}
+
+onMounted(() => {
+  fetchRetrospective()
+  fetchRetroFormatTemplates()
+})
 </script>

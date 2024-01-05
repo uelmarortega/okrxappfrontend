@@ -11,19 +11,20 @@
           </div>
         </div>
         <div class="px-3">
-          <Draggable class="relative min-h-[20px]" :list="kpis" :group="'okrx'" handleButtonTop="5px"
-            identifier-field="kpi_id">
+          <Draggable class="relative min-h-[20px]" @sorted="handleSorted" :list="kpis" :group="'kpis'"
+            handleButtonTop="5px" identifier-field="kpi_id">
             <template v-slot:body="{ item }">
               <KpiDisplay class="mb-2" :kpi="item" />
             </template>
           </Draggable>
         </div>
       </div>
-
-
+      <div class="p-5" v-else-if="!isLoaded">
+        <LoaderPlaceholder />
+      </div>
       <div v-else class="h-full flex flex-col">
         <div class="my-auto text-center">
-          <Kpi :is-active="true" class="!relative mb-20" width="100" />
+          <VKpi :is-active="true" class="!relative mb-20" width="100" />
           <div>
             Key Performance Indicators
           </div>
@@ -35,65 +36,93 @@
           </div>
         </div>
       </div>
-      <Create ref="create" :huddle="huddle" :kpiLength="kpiCurrentSort" />
+      <!-- <Create ref="create" :huddle="huddle" :kpiLength="kpiCurrentSort" /> -->
     </PerfectScrollbar>
   </div>
 </template>
 <script setup lang="ts">
 
 //npm dependencies
-import { ref, computed, onMounted } from 'vue'
-import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
+import { ref, computed, onMounted, watch } from 'vue'
+
+// types
+import type { Kpi } from '@/types/Kpi/Kpi'
+import Model from '@/enum/modules/Model'
 
 //common components
 import Button from '@/components/atomic-design/atoms/Button.vue'
-import Kpi from '@/components/atomic-design/atoms/icons/huddle/Kpi.vue'
-import Create from './components/Create/index.vue'
+import VKpi from '@/components/atomic-design/atoms/icons/huddle/Kpi.vue'
+// import Create from './components/Create/index.vue'
 import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
+import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
 
 //relative components
 import KpiDisplay from './components/Kpi/index.vue'
 
 //store
 import { kpiStore } from '@/stores/kpi/kpi'
-import { huddleUserStore } from '@/stores/huddle/huddle_user'
 
 const props = defineProps({
   huddle: {
     type: Object,
     required: true
-  }
+  },
+  userId: {
+    type: Number,
+    required: true
+  },
 })
 
+// state
+const isLoaded = ref(false)
 const create: any = ref(null)
-const kpiCurrentSort = ref(0)
-const huddleUsers = computed(() =>
-  huddleUserStore().entries.filter((i: any) => i.huddle_id == props.huddle.huddle_id)
-)
 
-const kpis = computed(() => kpiStore().entries)
+// computed
+const kpis = computed(() => kpiStore().entries.filter(i => i.kpiable_type == Model.Huddle && i.kpiable_id == props.huddle.huddle_id && i.user_id == props.userId).sort((a, b) => a.sort - b.sort))
+const kpiCurrentSort = computed(() => kpis.value.length)
 
+let abortController: AbortController
+
+// functions
 function createKPI() {
   create.value.show()
 }
-
 function fetch() {
+  isLoaded.value = false
+
+  if (abortController) {
+    abortController.abort()
+  }
+
+  abortController = new AbortController()
+
   kpiStore().get({
     params: {
       huddle_id: props.huddle.huddle_id,
-      user_id: huddleUsers.value[0].user_id,
+      user_id: props.userId,
       eager_loads: ['kpiWaypoints']
-    }
+    },
+    use_fetch_history: true,
+    abort_controller: abortController
   })
-    .then((data) => {
-      //set current huddle kpi length
-      kpiCurrentSort.value = data.data.length
+    .then(() => {
+      isLoaded.value = true
     })
+}
+function handleSorted(data: Kpi[]) {
+  kpiStore().sort({
+    sort_data: data.map((i, index: number) => ({
+      kpi_id: i.kpi_id,
+      sort: index + 1,
+    }))
+  })
 }
 
 onMounted(() => {
   fetch()
 })
 
-
+watch(() => [props.huddle.huddle_id, props.userId], () => {
+  fetch()
+})
 </script>

@@ -35,7 +35,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch, type PropType } from 'vue'
 import { parseISO, startOfDay } from 'date-fns'
 
 // relative components
@@ -44,10 +44,11 @@ import { taskPriorityStore } from '@/stores/task/task_priority'
 import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 import { taskStore } from '@/stores/task/task'
 import { sessionStore } from '@/stores/session/session'
+import type { HuddleUser } from '@/types/Huddle/HuddleUser'
 
 const props = defineProps({
   huddleUser: {
-    type: Object,
+    type: Object as PropType<HuddleUser>,
     required: true
   },
   date: {

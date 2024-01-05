@@ -28,6 +28,8 @@
 //npm
 import { type PropType, ref, onMounted } from 'vue'
 import { Radio, Spinner } from 'flowbite-vue'
+import {useToast} from 'vue-toast-notification';
+import 'vue-toast-notification/dist/theme-sugar.css';
 
 //type
 import type { Profile } from '@/types/Profile/Profile'
@@ -50,7 +52,9 @@ const form = ref<Form>(
 
 // methods
 function handleChange() {
-  profileStore().patch(props.profile.profile_id, form.value)
+  profileStore().patch(props.profile.profile_id, form.value).then(() => {
+    useToast().success('Gender has been updated successfully.',{position: 'top-right'})
+  })
 }
 
 onMounted(async () => {

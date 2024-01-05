@@ -17,7 +17,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, type PropType } from 'vue';
+import { computed, onMounted, type PropType } from 'vue';
 
 // types
 import type { Schedule } from '@/types/Schedule/Schedule';
@@ -25,6 +25,8 @@ import useSchedule from '@/composables/utils/Schedule/useSchedule';
 
 // relative components
 import Popover from './components/Popover/index.vue';
+import { format } from 'date-fns';
+import { sessionStore } from '@/stores/session/session';
 
 const props = defineProps({
   schedule: {
@@ -42,12 +44,16 @@ const top = computed(() => (props.schedule as any).top)
 const height = computed(() => (props.schedule as any).height)
 const left = computed(() => (props.schedule as any).left)
 const width = computed(() => (props.schedule as any).width)
-const colors = computed(() => useSchedule().getColors(props.schedule))
+const colors = computed(() => useSchedule().getColors(props.schedule, format(props.date, 'yyyy-MM-dd')))
 
 // methods
 function show() {
   // 
 }
+
+onMounted(() => {
+  sessionStore().listen(props.schedule.scheduleable_id, props.schedule.scheduleable_type)
+})
 </script>
 <style lang="scss" scoped>
 .calendar-item {

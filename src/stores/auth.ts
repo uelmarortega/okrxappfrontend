@@ -2,6 +2,7 @@ import { defineStore } from 'pinia'
 import axios from 'axios'
 import { userStore } from './user'
 import Cookies from 'js-cookie'
+import useGoTeamAppPKCEGenerator from '@/composables/auth/useGoTeamAppPKCEGenerator'
 
 export const authStore = defineStore({
   id: 'auth',
@@ -27,6 +28,10 @@ export const authStore = defineStore({
       // @ts-ignore
       return this.user?.organizations.find((i: any) => i.uuid == this.current_organization_uuid)
     },
+    isCurrentOrganizationGoTeam() {
+      // @ts-ignore
+      return this.currentOrganization.organization_id === 1
+    },
     authenticatedAccounts(): any[] {
       return userStore().entries.filter((i: { [x: string]: any }) =>
         this.authentications.find((account: { user_id: number }) => account.user_id == i.user_id)
@@ -34,42 +39,39 @@ export const authStore = defineStore({
     }
   },
   actions: {
-    getRedirectUrl() {
-      return axios.get(import.meta.env.VITE_BACKEND_URL + '/auth/redirect', {
-        params: {
-          client_id: import.meta.env.VITE_PASSPORT_CLIENT_ID,
-          redirect_uri: import.meta.env.VITE_APP_URL+'/auth/callback'
-        }
-      })
-    },
-    convertAuthCodeToToken(code: string, code_verifier: string) {
-      return new Promise((resolve, reject) => {
-        axios
-          .post(import.meta.env.VITE_BACKEND_URL + '/oauth/token', {
-            code,
-            code_verifier,
-            grant_type: 'authorization_code',
+    async getRedirectUrl(use_fallback: boolean = true) {
+      if (use_fallback) {
+        Cookies.set('authorization_in_use', 'fallback')
+        const { data } = await axios.get(import.meta.env.VITE_BACKEND_URL + '/auth/redirect', {
+          params: {
             client_id: import.meta.env.VITE_PASSPORT_CLIENT_ID,
-            redirect_uri: `${import.meta.env.VITE_APP_URL}/auth/callback`
-          })
-          .then(async (response) => {
-            const result: any = await this.fetchUser(response.data.access_token)
+            redirect_uri: import.meta.env.VITE_APP_URL + '/auth/callback'
+          }
+        })
 
-            if (
-              this.authentications.find(
-                (account: { user_id: number }) => account.user_id == result.data.user_id
-              )
-            ) {
-              axios.post(
-                `${import.meta.env.VITE_BACKEND_URL}/api/logout`,
-                {},
-                {
-                  headers: {
-                    Authorization: `Bearer ${response.data.access_token}`
-                  }
-                }
-              )
-            } else {
+        Cookies.set('code_verifier', data.code_verifier)
+        return data.url
+      } else {
+        Cookies.set('authorization_in_use', 'default')
+        const pkce = useGoTeamAppPKCEGenerator().generateRedirectURL()
+
+        return pkce.url
+      }
+    },
+    convertAuthCodeToToken(code: string, state: string) {
+      return new Promise((resolve, reject) => {
+        if (Cookies.get('authorization_in_use') == 'fallback') {
+          axios
+            .post(import.meta.env.VITE_BACKEND_URL + '/oauth/token', {
+              code,
+              code_verifier: Cookies.get('code_verifier'),
+              grant_type: 'authorization_code',
+              client_id: import.meta.env.VITE_PASSPORT_CLIENT_ID,
+              redirect_uri: `${import.meta.env.VITE_APP_URL}/auth/callback`
+            })
+            .then(async (response) => {
+              const result: any = await this.fetchUser(response.data.access_token)
+
               this.setToken({
                 ...response.data,
                 user_id: result.data.user_id,
@@ -80,12 +82,28 @@ export const authStore = defineStore({
                 user_id: result.data.user_id,
                 token_id: result.token_id
               })
-            }
-            resolve(response.data)
+              resolve(response.data)
+            })
+            .catch((error) => {
+              reject(error)
+            })
+        } else {
+          useGoTeamAppPKCEGenerator().convertAuthorizationCode(code, state)
+          .then((data: any) => {
+            this.setAuth(data.user)
+            userStore().insert(data.user)
+            this.setToken({
+              access_token: data.token
+            })
+            this.addAuthentication({
+              access_token: data.token,
+              ...data.user,
+              token_id: data.token_id
+            })
+
+            resolve(data)
           })
-          .catch((error) => {
-            reject(error)
-          })
+        }
       })
     },
     /**
@@ -110,6 +128,7 @@ export const authStore = defineStore({
      * @param data
      */
     addAuthentication(data: any) {
+      this.authentications = this.authentications.filter((i: any) => i.user_id != data.user_id)
       this.authentications.push(data)
 
       // update logged in accounts in local storage
@@ -128,13 +147,20 @@ export const authStore = defineStore({
           }
         }
 
-        axios.get(`${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/user`, options).then(({ data }) => {
-          if (set_auth) {
-            this.setAuth(data.data)
-          }
-          userStore().insert(data.data)
-          resolve(data)
-        })
+        axios
+          .get(
+            `${
+              import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''
+            }/api/user`,
+            options
+          )
+          .then(({ data }) => {
+            if (set_auth) {
+              this.setAuth(data.data)
+            }
+            userStore().insert(data.data)
+            resolve(data)
+          })
       })
     },
     /**
@@ -179,6 +205,8 @@ export const authStore = defineStore({
       window.localStorage.removeItem('user_id')
       window.localStorage.removeItem('auth')
       window.localStorage.removeItem('authentications')
+      Cookies.remove('current_organization_uuid')
+      window.localStorage.removeItem('token')
     },
     setCurrentOrganizationUuid(uuid: string) {
       this.current_organization_uuid = uuid
@@ -202,10 +230,16 @@ export const authStore = defineStore({
      */
     getUserRoles() {
       return new Promise((resolve) => {
-        axios.get(`${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/user/roles`).then(({ data }) => {
-          this.roles = data.data
-          resolve(data)
-        })
+        axios
+          .get(
+            `${
+              import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''
+            }/api/user/roles`
+          )
+          .then(({ data }) => {
+            this.roles = data.data
+            resolve(data)
+          })
       })
     }
   }

@@ -27,7 +27,7 @@
             <h6 class="font-normal text-gray-700">Date Range</h6>
             <div class="flex justify-between">
               <div class="flex flex-wrap gap-x-4 gap-y-2 w-2/5 whitespace-nowrap">
-                <RadioGroup v-model="form.huddle_setting.scope" :options="dateRangeOptions"
+                <RadioGroup v-model="form.huddle_setting.scope" :options="dateRangeOptions" :class="'flex-wrap'"
                   name="huddle-setting-date-range" />
               </div>
               <div class="flex items-center self-end gap-x-2" v-if="form.huddle_setting.scope === 'specific-range'">
@@ -62,7 +62,7 @@
             <h6 class="font-normal text-gray-700">Date Range</h6>
             <div class="flex justify-between">
               <div class="flex flex-wrap gap-2 w-2/5">
-                <RadioGroup v-model="form.scoreboard_setting.scope" :options="dateRangeOptions"
+                <RadioGroup v-model="form.scoreboard_setting.scope" :options="dateRangeOptions" :class="'flex-wrap'"
                   name="scoreboard-date-range" />
               </div>
               <div class="flex items-center self-end gap-x-2" v-if="form.scoreboard_setting.scope === 'specific-range'">
