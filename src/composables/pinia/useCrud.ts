@@ -127,8 +127,7 @@ export default function useCrud(options: {
 
       axios
         .get(
-          `${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/${
-            options.resource.path
+          `${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/${options.resource.path
           }/` + id,
           {
             params,
@@ -138,6 +137,8 @@ export default function useCrud(options: {
         .then(({ data: { data } }) => {
           resolve(data)
           insert(data)
+          console.log("helloooooo insert1")
+
 
           if (use_fetch_history) {
             fetch_histories.value.push({
@@ -184,8 +185,7 @@ export default function useCrud(options: {
 
       axios
         .get(
-          `${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/${
-            options.resource.path
+          `${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/${options.resource.path
           }/`,
           {
             params,
@@ -215,7 +215,6 @@ export default function useCrud(options: {
         })
         .then(({ data: { data } }: any) => {
           insert(data)
-
           resolve(data)
         })
         .catch((error: any) => {
@@ -235,6 +234,8 @@ export default function useCrud(options: {
         const object = { ...form.data() }
         object[options.resource.identifier] = id
         insert(object)
+        console.log("helloooooo insert3")
+
       }
 
       form
@@ -246,6 +247,8 @@ export default function useCrud(options: {
 
           if (!immediate) {
             insert(data)
+            console.log("helloooooo insert4")
+
           }
         })
         .catch((error: any) => {
@@ -287,6 +290,7 @@ export default function useCrud(options: {
   const listen = (
     id: Number | String
   ): Promise<{ private_channel: Channel; existing?: Boolean }> => {
+
     return new Promise((resolve: any, reject: any) => {
       try {
         let channel: any = subscription_channels.value.find((i: any) => {
@@ -296,19 +300,24 @@ export default function useCrud(options: {
           // @ts-ignore
           const _channel_name: any =
             typeof id != 'string'
-              ? `organizations.${authStore().currentOrganization?.organization_id}.${
-                  options.resource.path
-                }.${id}`
+              ? `organizations.${authStore().currentOrganization?.organization_id}.${options.resource.path
+              }.${id}`
               : id
 
           const private_channel = window.Echo.private(_channel_name)
             .listen('.created', (e: { model: any }) => {
               insert(e.model)
+              console.log("helloooooo insert5")
+
             })
             .listen('.updated', (e: { model: any }) => {
+              console.log("helloooooo insert6")
+
               insert(e.model)
             })
             .listen('.deleted', (e: { model: any }) => {
+              console.log("helloooooo insert7")
+
               remove(e.model)
             })
 
@@ -323,10 +332,16 @@ export default function useCrud(options: {
           }
 
           subscription_channels.value.push(channel)
-
+          console.log(private_channel, "--")
           private_channel.subscribed(function () {
+            console.log("subscribed ------")
+
             resolve(channel)
           })
+          private_channel.error(function (error: any) {
+            console.log(error)
+          })
+
         } else {
           resolve({
             ...channel,
