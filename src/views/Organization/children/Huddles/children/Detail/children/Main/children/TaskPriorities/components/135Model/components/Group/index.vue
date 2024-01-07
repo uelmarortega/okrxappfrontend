@@ -58,11 +58,14 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref } from 'vue'
+import { computed, ref, type PropType } from 'vue'
 import { isBefore, parseISO, startOfDay } from 'date-fns'
 
 // store
 import { taskPriorityStore } from '@/stores/task/task_priority'
+
+// types
+import type { HuddleUser } from '@/types/Huddle/HuddleUser'
 
 // common components
 import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
@@ -77,7 +80,7 @@ import CatchUpTasks from './components/CatchUpTasks.vue'
 
 const props = defineProps({
   huddleUser: {
-    type: Object,
+    type: Object as PropType<HuddleUser>,
     required: true
   },
   priority: {

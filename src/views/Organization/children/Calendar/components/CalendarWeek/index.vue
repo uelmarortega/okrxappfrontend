@@ -128,7 +128,7 @@ function fetch() {
   isLoading.value = true
   scheduleStore().get({
     params: {
-      eager_loads: ['authScheduleUser'],
+      eager_loads: ['authScheduleUser', 'scheduleable.latestSession'],
       date_range: {
         from: format(scheduleStore().startOfWeek, 'yyyy-MM-dd'),
         to: format(scheduleStore().endOfWeek, 'yyyy-MM-dd'),

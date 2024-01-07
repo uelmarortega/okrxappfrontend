@@ -1,0 +1,245 @@
+<template>
+  <div>
+    <div class="content">
+      <div class="flex flex-wrap">
+        <div class="mb-2 w-full md:w-1/2 pr-2">
+          <div class="text-gray-500 text-sm">
+            Coaching Log No.
+          </div>
+          <div class="text-base font-medium">
+            Coaching - {{ coachingLogNo }}
+          </div>
+        </div>
+
+        <div class="mb-2 w-full md:w-1/2 pr-2">
+          <div class="text-gray-500 text-sm">
+            Period of Coaching
+          </div>
+          <div class="text-base font-medium">
+            {{ formattedCoachingPeriod }}
+          </div>
+        </div>
+
+        <div class="mb-2 w-full md:w-1/2 pr-2">
+          <div class="text-gray-500 text-sm">
+            Purpose
+          </div>
+          <div class="text-base font-medium">
+            {{ purpose }}
+          </div>
+        </div>
+
+        <div class="mb-2 w-full md:w-1/2 pr-2">
+          <div class="text-gray-500 text-sm">
+            Action Item
+          </div>
+          <div class="text-base font-medium">
+            {{ actionItem }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t my-4"></div>
+    <div class="mb-2">
+      <div class="text-gray-500 text-sm pb-2">
+        Topics Discussed
+      </div>
+      <div class="text-base font-medium custom-border-left bg-light p-2 text-break" v-html="topicsDiscussed || '-'">
+      </div>
+    </div>
+
+    <div class="mb-2">
+      <div class="text-gray-500 text-sm pb-2">
+        Desired Results
+      </div>
+      <div class="text-base font-medium custom-border-left bg-light p-2 text-break" v-html="desiredResults || '-'">
+      </div>
+    </div>
+
+    <div class="mb-2">
+      <div class="text-gray-500 text-sm pb-2">
+        Team Member's Response
+      </div>
+      <div class="text-base font-medium custom-border-left bg-light p-2 text-break" v-html="memberResponse || '-'">
+      </div>
+    </div>
+
+    <div class="mb-2">
+      <div class="text-gray-500 text-sm pb-2">
+        Coach Feedback
+      </div>
+      <div class="text-base font-medium custom-border-left bg-light p-2 text-break" v-html="coachFeedback || '-'">
+      </div>
+    </div>
+
+    <div class="flex mb-2 mt-5">
+      <div class="text-lg font-semibold">Participants</div>
+    </div>
+
+
+    <div class="content pb-5">
+      <div class="flex flex-wrap">
+        <div class="mb-2 w-full md:w-1/2 pr-2">
+          <div class="text-gray-500 text-sm">
+            Team Leader
+          </div>
+          <div v-if="isAcknowledgedLeader">
+            <img :src="leaderSignature?.signature" class="signature-format-image" />
+          </div>
+          <div class="text-base font-medium" v-if="isAcknowledgedLeader && isAcknowledgedLeaderAt">
+            Signed, {{ isAcknowledgedLeaderAt }}
+          </div>
+
+          <div class="flex mt-2" v-if="userLeader">
+            <div class="Leader">
+              <UserAvatar :id="userLeader.user_id" class="rounded-full hover:ring-2 hover:ring-green-300" :size="32"
+                :user="userLeader" v-tippy="{
+                  content: `<span class='capitalize text-sm'>${userLeader.profile?.full_name} </br>(Leader) </span>`,
+                  placement: 'top'
+                }" />
+            </div>
+
+            <div class="ml-3">
+              <div class="font-medium text-left">
+                {{ userLeader.profile?.full_name }}
+              </div>
+              <div class="text-slate-400 text-sm text-ellipsis overflow-hidden text-left">
+                {{ userLeader.profile?.role || 'Unassigned' }}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-2 w-full md:w-1/2 pr-2">
+          <div class="text-gray-500 text-sm">
+            Team Member
+          </div>
+          <div v-if="isAcknowledgedMember">
+            <img :src="memberSignature?.signature" class="signature-format-image" />
+          </div>
+          <div class="text-base font-medium" v-if="isAcknowledgedMember && isAcknowledgedMemberAt">
+            Signed, {{ isAcknowledgedMemberAt }}
+          </div>
+
+          <div class="flex mt-2" v-if="userMember">
+            <div class="Leader">
+              <UserAvatar :id="userMember.user_id" class="rounded-full hover:ring-2 hover:ring-green-300" :size="32"
+                :user="userMember" v-tippy="{
+                  content: `<span class='capitalize text-sm'>${userMember.profile?.full_name} </br>(Leader) </span>`,
+                  placement: 'top'
+                }" />
+            </div>
+
+            <div class="ml-3">
+              <div class="font-medium text-left">
+                {{ userMember.profile?.full_name }}
+              </div>
+              <div class="text-slate-400 text-sm text-ellipsis overflow-hidden text-left pb-2">
+                {{ userMember.profile?.role || 'Unassigned' }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</template>
+
+<script setup lang="ts">
+// npm dependencies
+import { computed } from 'vue'
+import { format, parseISO } from "date-fns"
+
+// stores
+import { userStore } from '@/stores/user'
+import { userSignatureStore } from '@/stores/user_signature/user_signature'
+
+// common components
+import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
+
+
+const props = defineProps({
+  coachingLog: {
+    type: Object,
+    required: true
+  },
+})
+
+const coachingLogNo = computed(() => props.coachingLog?.coaching_log_id)
+const formattedCoachingPeriod = computed(() => {
+  try {
+    return format(parseISO(props.coachingLog?.coaching_period_start_date), 'd MMM y') + ' - ' + format(parseISO(props.coachingLog?.coaching_period_end_date), 'd MMM y')
+  } catch (error) {
+    return '-'
+  }
+})
+const purpose = computed(() => {
+  var purposes = [
+    { value: 'performance', text: 'Performance' },
+    { value: 'policy', text: 'Policy' },
+    { value: 'values_and_culture', text: 'Values & Culture' },
+    { value: 'performance_improvement_plan', text: 'Performance Improvement Plan' },
+  ]
+
+  return purposes.find(i => i.value == props.coachingLog?.purpose)?.text || '-'
+})
+const actionItem = computed(() => {
+  var action_items = [
+    { value: 'goal_setting', text: 'Goal Setting' },
+    { value: 'follow_up_on_previous_discussion', text: 'Follow-up on the Previous Discussion' },
+    { value: 'change_previous_agreements', text: 'Change Previous Agreements' },
+  ]
+
+  return action_items.find(i => i.value == props.coachingLog?.action_item)?.text || '-'
+})
+const topicsDiscussed = computed(() => {
+  const raw = props.coachingLog?.topics_discussed || ''
+  return raw.replace(/[\n\r]/g, '<br/>');
+})
+const desiredResults = computed(() => {
+  const raw = props.coachingLog?.desired_results || ''
+  return raw.replace(/[\n\r]/g, '<br/>');
+})
+const memberResponse = computed(() => {
+  const raw = props.coachingLog?.team_member_response || ''
+  return raw.replace(/[\n\r]/g, '<br/>');
+})
+const coachFeedback = computed(() => {
+  const raw = props.coachingLog?.coach_feedback || ''
+  return raw.replace(/[\n\r]/g, '<br/>');
+})
+
+const isAcknowledgedLeader = computed(() => props.coachingLog?.leader_acknowledged || false)
+const isAcknowledgedMember = computed(() => props.coachingLog?.member_acknowledged || false)
+const isAcknowledgedLeaderAt = computed(() => format(parseISO(props.coachingLog?.leader_acknowledged_at), 'd MMM y, h:mm a'))
+const isAcknowledgedMemberAt = computed(() => format(parseISO(props.coachingLog?.member_acknowledged_at), 'd MMM y, h:mm a'))
+
+
+const userLeader = computed(() =>
+  userStore().entries.find((i: any) => i.user_id == props.coachingLog?.leader_id)
+)
+const userMember = computed(() =>
+  userStore().entries.find((i: any) => i.user_id == props.coachingLog?.member_id)
+)
+
+const memberSignature = computed(() => userSignatureStore().entries.find((i) => i.user_id == userMember.value?.user_id))
+const leaderSignature = computed(() => userSignatureStore().entries.find((i) => i.user_id == userLeader.value?.user_id))
+</script>
+
+<style lang="scss" scoped>
+.custom-border-left {
+  border-left: 2px solid #3085d6;
+}
+
+.signature-format-image {
+  width: 100%;
+  height: 70px;
+}
+
+.text-break {
+  word-break: break-word !important;
+  word-wrap: break-word !important;
+}
+</style>

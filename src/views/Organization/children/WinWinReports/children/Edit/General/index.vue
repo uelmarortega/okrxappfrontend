@@ -16,7 +16,7 @@
         <Select v-model="form.review_type" :options="review_options" />
       </div>
 
-      <div class="space-y-1">
+      <div class="space-y-1" v-if="authStore().isCurrentOrganizationGoTeam">
         <label for="client" class="text-[.875rem] text-gray-600 font-normal leading-normal">
           Client
         </label>
@@ -130,6 +130,9 @@ import MultipleSelectorModal from '@/components/atomic-design/molecules/User/Mul
 //vue
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 
+// constants
+import reviewTypes from '@/configs/WinWinReport/ReviewTypes'
+
 //types
 import type { User } from '@/types/User/User'
 
@@ -155,15 +158,7 @@ const multipleUserSelectorModal = ref<typeof MultipleSelectorModal | null>(null)
 const selectedObservers = ref<{ user: User }[]>([])
 
 const template_options = ref<{ label: string, value: string }[]>([])
-const review_options = [
-  { label: 'Select Review Type', value: null },
-  { label: 'No Cadence/Out-of-Period Review', value: 'No Cadence/Out-of-Period Review' },
-  { label: '30 Days Performance Review', value: '30 Days Performance Review' },
-  { label: '90 Days Performance Review', value: '90 Days Performance Review' },
-  { label: '5th Month Performance Review', value: '5th Month Performance Review' },
-  { label: 'Quarterly Review', value: 'Quarterly Review' },
-  { label: 'Annual Performance Review', value: 'Annual Performance Review' }
-]
+const review_options = reviewTypes
 
 const customTitle = computed(() => {
   if (
@@ -227,8 +222,8 @@ function handleRemoveFacilitator() {
 }
 
 async function handleSelectedObserver(users: User[]) {
-  props.form.observers_id = users.map((user) => user.user_id)
-  selectedObservers.value = users.map((user) => ({ user: user }))
+  props.form.observers_id.push(...users.map((user) => user.user_id))
+  selectedObservers.value.push(...users.map((user) => ({ user: user })))
   users.forEach((user) => selectedUserIds.value.push(user.user_id))
 
   await nextTick

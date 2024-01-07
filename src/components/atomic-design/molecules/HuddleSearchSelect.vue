@@ -85,7 +85,7 @@ const props = defineProps({
 })
 
 const isLoaded = ref(false)
-const huddleSearchInput = ref<typeof Input | null>(null)
+const huddleSearchInput = ref<HTMLInputElement  | null>(null)
 const computedQuery = computed(() => {
   return {
     search: searchInput.value,
@@ -105,8 +105,7 @@ function clear() {
   emits('clearItem')
   selected.value = ''
   searchInput.value = ''
-  // @ts-ignore: Object is possibly 'null'.
-  huddleSearchInput.value.focus()
+  huddleSearchInput.value?.focus()
 }
 
 const handleChange = useDebounceFn((event) => {

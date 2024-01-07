@@ -1,8 +1,18 @@
-// composables
-import { scheduleUserStore } from '@/stores/schedule/schedule_user'
-import type { Schedule } from '@/types/Schedule/Schedule'
+// npm dependencies
 import { differenceInDays, differenceInMonths, differenceInWeeks, differenceInYears, endOfDay, format, getWeekOfMonth, parseISO, startOfDay, startOfMonth, startOfWeek, startOfYear } from 'date-fns'
 import { utcToZonedTime, zonedTimeToUtc } from 'date-fns-tz'
+
+// enums
+import SessionStatus from '@/enum/modules/session/SessionStatus'
+
+// stores
+import { scheduleUserStore } from '@/stores/schedule/schedule_user'
+
+// types
+import type { Schedule } from '@/types/Schedule/Schedule'
+
+// composables
+import useSession from '../Session/useSession'
 
 export default function useSchedule() {
   function formatTime(schedule: Schedule, time: string) {
@@ -178,8 +188,8 @@ export default function useSchedule() {
     return scheduleUserStore().entries.find(i => i.schedule_id === schedule.schedule_id && i.user_id === user_id) != null
   }
 
-  function getColors(schedule: Schedule) {
-    const is_schedule_in_progress = false
+  function getColors(schedule: Schedule, date: string) {
+    const is_schedule_in_progress = useSession().getSessionByDate(schedule.scheduleable_id, schedule.scheduleable_type, date)?.status === SessionStatus.InProgress
 
     switch (schedule.scheduleable_type) {
       case 'huddle':

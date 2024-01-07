@@ -63,19 +63,19 @@
         :triggerElId="`${priority}-${huddleUser.user_id}`" />
     </div>
 
-    <PowerMoves ref="powerMoves" :form="formTaskPowerMove" @submit-okrx-ids="submit" />
+    <PowerMoves ref="powerMoves" :form="formTaskPowerMove" :huddleUser="huddleUser" @submit-okrx-ids="submit" />
 
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, onMounted, ref, nextTick, watchEffect } from 'vue'
+import { computed, onMounted, ref, nextTick, watchEffect, type PropType } from 'vue'
 import { Button } from 'flowbite-vue'
 import { onClickOutside } from '@vueuse/core'
 import { Spinner } from 'flowbite-vue'
 
-// lib
-import Form from '@/lib/Form'
+// types
+import type { HuddleUser } from '@/types/Huddle/HuddleUser'
 
 // store
 import { taskStore } from '@/stores/task/task'
@@ -103,7 +103,7 @@ const props = defineProps({
     required: true
   },
   huddleUser: {
-    type: Object,
+    type: Object as PropType<HuddleUser>,
     required: true
   },
   order: {
@@ -248,6 +248,10 @@ function submit() {
 
 function reset() {
   form.value.reset()
+  form.value.priority_date = props.priorityDate
+  form.value.priority = props.priority
+  form.value.user_id = props.huddleUser.user_id
+  form.value.huddle_id = props.huddleUser.huddle_id
   isSelectingTask.value = false
 }
 

@@ -408,7 +408,6 @@ export default function useCrud(options: {
    * Clear entries
    */
   function clear() {
-    console.log('clearing', entries.value)
     entries.value = []
     subscription_channels.value = []
     fetch_histories.value = []

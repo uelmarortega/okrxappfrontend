@@ -4,6 +4,7 @@ import { defineStore } from 'pinia'
 // types
 import type { TsdFeedback } from '@/types/TsdFeedback/TsdFeedback'
 import { tsdFeedbackFormStore } from './tsd_feedback_form'
+import type { Ref } from 'vue'
 
 export const tsdFeedbackStore = defineStore('tsd_feedback', () => {
   const crud = useCrud({
@@ -20,6 +21,6 @@ export const tsdFeedbackStore = defineStore('tsd_feedback', () => {
 
   return {
     ...crud,
-    entries: crud.entries.value as TsdFeedback[]
+    entries: crud.entries as Ref<TsdFeedback[]>
   }
 })
