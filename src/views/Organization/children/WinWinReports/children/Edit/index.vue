@@ -191,6 +191,7 @@ function fetchWinWin() {
         'oneOnOne.schedule',
         'user.profile',
         'user.positions',
+        'user.goTeamOrganizationUser',
         'facilitator.profile',
         'facilitator.positions',
         'schedule.scheduleUsers'
