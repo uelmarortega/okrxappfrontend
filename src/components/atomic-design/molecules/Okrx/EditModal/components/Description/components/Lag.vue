@@ -49,7 +49,7 @@
         </td>
         <td>
           <div class="flex justify-content-between">
-            <line-input :form="form" field="starting_value" type="number" placeholder="X Value" />
+            <line-input :form="form" field="start_value" type="number" placeholder="X Value" />
             <div class="p-3">to</div>
             <line-input :form="form" field="target_value" type="number" placeholder="Y Value" />
           </div>
