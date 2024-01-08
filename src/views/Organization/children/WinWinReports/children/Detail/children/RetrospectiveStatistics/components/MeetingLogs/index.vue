@@ -52,7 +52,7 @@ const statusFilter = [
   { label: 'Completed', value: 'ended' },
   { label: 'Missed', value: 'missed' }
 ]
-const selectedStatusFilter = ref()
+const selectedStatusFilter = ref('all')
 
 watch(() => selectedStatusFilter.value, () => {
   // for overview stats
