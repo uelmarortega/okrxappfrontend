@@ -1,5 +1,5 @@
 <template>
-  <img ref="img" class="rounded-full border" :src="value" :style="{
+  <img ref="img" class="rounded-full border max-w-none" :src="value" :style="{
     width: `${props.size}px`,
     height: `${props.size}px`,
     fontSize: `${props.size / 2.5}px`

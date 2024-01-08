@@ -1,8 +1,11 @@
 <template>
   <div class="absolute h-full w-full flex flex-col">
     <div class="border-b bg-white p-3 flex items-center">
-      <div class="w-[350px] truncate text-lg font-semibold">
-        {{ huddle.name }}
+      <div class="w-[330px] flex items-center">
+        <div class="grow truncate text-lg font-semibold">
+          {{ huddle.name }}
+        </div>
+        <Options :huddle="huddle" />
       </div>
       <div class="mx-auto flex">
         <MemberTimer class="mr-3" />
@@ -69,6 +72,7 @@ import OkrxDisplay from './components/OkrxDisplay/index.vue'
 import Macros from './components/Macros/index.vue'
 import MemberTimer from './components/MemberTimer/index.vue'
 import TeamPurpose from './components/TeamPurpose.vue'
+import Options from './components/Options.vue'
 
 const props = defineProps({
   huddle: {

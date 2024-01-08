@@ -56,6 +56,16 @@
             :width="25" v-else />
         </a>
       </router-link>
+      <router-link :to="{ name: 'win_win_report.history' }" custom v-slot="{ route, isActive, href, navigate }">
+        <a class="block relative w-full h-[40px] rounded mb-2" :href="href" @click="(evt) => {
+          navigate(evt)
+          macroControl.updateCurrentPage(route.name)
+        }
+          " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary' : '')">
+          <WinWinAgreementIcon :is-active="macroControl.getClass(route.name) != null"
+            class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :width="25" />
+        </a>
+      </router-link>
     </PerfectScrollbar>
   </div>
 </template>
@@ -73,6 +83,8 @@ import OneOnOneStatisticActive from '@/components/atomic-design/atoms/icons/oneO
 import OneOnOneStatisticInActive from '@/components/atomic-design/atoms/icons/oneOnOne/statistic-inactive.vue'
 import RetroStatisticActive from '@/components/atomic-design/atoms/icons/retrospective/statistic-active.vue'
 import RetroStatisticInActive from '@/components/atomic-design/atoms/icons/retrospective/statistic-inactive.vue'
+import WinWinAgreementIcon from '@/components/atomic-design/atoms/icons/winWinReport/WinWinAgreementIcon.vue'
+
 
 // state
 const macroControl = useMacroControl()

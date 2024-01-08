@@ -78,8 +78,16 @@
             </div>
 
             <div class="grow px-3 pb-3 flex">
-              <div class="relative grow">
-                <router-view :winWinReport="winWinReport" />
+              <div class="relative grow flex flex-col">
+                <div class="flex pb-3">
+                  <Status :status="winWinReport.status" />
+                  <div class="px-3 font-semibold">
+                    {{ winWinReport.name }}
+                  </div>
+                </div>
+                <div class="grow relative">
+                  <router-view :winWinReport="winWinReport" />
+                </div>
               </div>
             </div>
           </PerfectScrollbar>
@@ -117,6 +125,7 @@ import SessionTimer from '@/components/atomic-design/organisms/Timer/SessionTime
 import LoadingIndicator from '@/components/atomic-design/molecules/LoadingIndicator.vue'
 import UnableToAccessPage from '@/components/atomic-design/atoms/UnableToAccessPage.vue'
 import Button from '@/components/atomic-design/atoms/Button.vue'
+import Status from '@/components/atomic-design/atoms/Status.vue'
 
 // relative components
 import Macros from './components/Macros/index.vue'

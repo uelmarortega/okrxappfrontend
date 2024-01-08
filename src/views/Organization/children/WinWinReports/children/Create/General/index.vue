@@ -107,6 +107,9 @@ import UserList from './components/UserList.vue'
 import MultipleSelectorModal from '@/components/atomic-design/molecules/User/MultipleSelectorModal/index.vue'
 import SearchSelect from '@/components/atomic-design/molecules/User/SearchSelect.vue'
 
+// constants
+import reviewTypes from '@/configs/WinWinReport/ReviewTypes'
+
 //vue
 import { computed, nextTick, watchEffect, ref, watch } from 'vue'
 
@@ -134,15 +137,7 @@ const selectObserver = ref<InstanceType<typeof UserSearchSelect> | null>(null)
 const multipleUserSelectorModal = ref<typeof MultipleSelectorModal | null>(null)
 const selectedObservers = ref<{ user: User }[]>([])
 
-const review_options = [
-  { label: 'Select Review Type', value: null },
-  { label: 'No Cadence/Out-of-Period Review', value: 'No Cadence/Out-of-Period Review' },
-  { label: '30 Days Performance Review', value: '30 Days Performance Review' },
-  { label: '90 Days Performance Review', value: '90 Days Performance Review' },
-  { label: '5th Month Performance Review', value: '5th Month Performance Review' },
-  { label: 'Quarterly Review', value: 'Quarterly Review' },
-  { label: 'Annual Performance Review', value: 'Annual Performance Review' }
-]
+const review_options = reviewTypes
 
 const customTitle = computed(() => {
   if (

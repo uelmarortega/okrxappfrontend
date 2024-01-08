@@ -580,7 +580,15 @@ export default <RouteRecordRaw[]>[
                       )
                   }
                 ]
-              }
+              },
+              {
+                path: 'history',
+                name: 'win_win_report.history',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/WinWinReports/children/Detail/children/History/index.vue'
+                  ),
+              },
             ]
           }
         ]
