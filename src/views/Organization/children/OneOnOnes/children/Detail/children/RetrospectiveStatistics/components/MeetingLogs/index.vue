@@ -10,7 +10,7 @@
     </div>
 
     <PerfectScrollbar class="panel">
-      <div class="px-3">
+      <div>
         <ListView :query="query" :oneOnOne="oneOnOne" :status="selectedStatusFilter" ref="list-view" />
       </div>
     </PerfectScrollbar>
