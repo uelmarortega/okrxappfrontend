@@ -91,12 +91,16 @@ const props = defineProps({
     type: Object,
     default: () => ({})
   },
+  status: {
+    type: String,
+  }
 })
 
 const noData = ref(false)
 const urlQuery = computed(() => {
   return {
     ...props.query,
+    status: props.status == 'all' ? [] : props.status,
     search: null,
     role: null,
     order_by: null,

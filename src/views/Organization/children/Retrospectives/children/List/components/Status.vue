@@ -21,7 +21,7 @@ const props = defineProps({
 })
 
 // computed
-const status = computed(() => useSession().getLatestSession(props.retrospective.retrospective_id, Model.Retrospective).status)
+const status = computed(() => useSession().getLatestSession(props.retrospective.retrospective_id, Model.Retrospective)?.status)
 
 function parseStatus(status: any) {
   switch (status) {

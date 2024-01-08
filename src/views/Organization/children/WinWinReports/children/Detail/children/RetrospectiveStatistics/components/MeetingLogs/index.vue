@@ -11,7 +11,7 @@
 
     <PerfectScrollbar class="panel">
       <div class="px-3">
-        <ListView :query="query" :winWinReport="winWinReport" ref="list-view" />
+        <ListView :query="query" :winWinReport="winWinReport" :status="selectedStatusFilter" ref="list-view" />
       </div>
     </PerfectScrollbar>
   </div>
@@ -44,15 +44,20 @@ defineProps({
   },
 })
 
+const emits = defineEmits(['status'])
 const statusFilter = [
   { label: 'All', value: 'all' },
-  { label: 'On-Schedule', value: 'on-schedule' },
+  { label: 'Pending', value: 'pending' },
   { label: 'In-Progress', value: 'in-progress' },
   { label: 'Completed', value: 'ended' },
   { label: 'Missed', value: 'missed' }
 ]
-const selectedStatusFilter = ref('all')
+const selectedStatusFilter = ref()
 
+watch(() => selectedStatusFilter.value, () => {
+  // for overview stats
+  emits('status', selectedStatusFilter.value)
+}, { immediate: true })
 </script>
 
 <style lang="scss" scoped>

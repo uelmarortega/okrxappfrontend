@@ -344,6 +344,14 @@ export default <RouteRecordRaw[]>[
                   )
               },
               {
+                path: 'retrospective_stats',
+                name: 'one_on_one.retrospective_stats',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/OneOnOnes/children/Detail/children/RetrospectiveStatistics/index.vue'
+                  )
+              },
+              {
                 path: 'one_on_one_histories',
                 name: 'one_on_one.histories',
                 component: () =>
@@ -510,16 +518,6 @@ export default <RouteRecordRaw[]>[
                   import(
                     '@/views/Organization/children/WinWinReports/children/Detail/children/RetrospectiveStatistics/index.vue'
                   ),
-                children: [
-                  {
-                    path: ':one_on_one_id/logs',
-                    name: 'win_win_reports.one_on_one_stats.logs',
-                    component: () =>
-                      import(
-                        '@/views/Organization/children/WinWinReports/children/Detail/children/OneOnOneStatistics/components/Logs/index.vue'
-                      )
-                  }
-                ]
               },
               {
                 path: 'one_on_one_stats',

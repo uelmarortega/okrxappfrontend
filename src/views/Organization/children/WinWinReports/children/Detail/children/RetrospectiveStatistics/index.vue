@@ -23,7 +23,7 @@
           </div>
 
           <Overview class="mb-3" :query="query" :winWinReport="winWinReport" style="height: 120px" />
-          <MeetingLogs :query="query" :winWinReport="winWinReport" />
+          <MeetingLogs :query="query" :winWinReport="winWinReport" @status="handleStatusFilter" />
         </div>
       </PerfectScrollbar>
     </div>
@@ -64,6 +64,7 @@ const dateFilter = [
 ]
 
 const selectedDateFilter = ref('all-time')
+const selectedStatusFilter = ref();
 const currentOrganization = computed(() => authStore().currentOrganization)
 const getDateRange = (startFn: any, endFn: any) => ({
   session_date_range: JSON.stringify({
@@ -74,8 +75,9 @@ const getDateRange = (startFn: any, endFn: any) => ({
 
 const query = computed(() => {
   const baseQuery = {
-    user_ids: [props.winWinReport.user_id],
+    user_id: props.winWinReport.user_id,
     client_ids: currentOrganization.value.organization_id == 1 ? [] : [currentOrganization.value.organization_id],
+    status: selectedStatusFilter.value == 'all' ? [] : selectedStatusFilter.value
   };
 
   switch (selectedDateFilter.value) {
@@ -96,4 +98,7 @@ const query = computed(() => {
   return baseQuery;
 });
 
+function handleStatusFilter(status: any) {
+  selectedStatusFilter.value = status
+}
 </script>
