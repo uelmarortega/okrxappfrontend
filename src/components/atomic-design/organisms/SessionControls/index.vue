@@ -5,8 +5,8 @@
     <div v-else-if="currentSession">
       <InProgressBtn :readonly="!isAbleToStartSession" v-if="status === 'in-progress'" :session="currentSession" />
       <StoppedBtn :readonly="!isAbleToStartSession" v-if="status === 'stopped'" :session="currentSession" />
-      <CompletedBtn :readonly="!isAbleToStartSession" v-else-if="status === 'completed'" :sessionableId="sessionableId"
-        :sessionableType="sessionableType" />
+      <CompletedBtn :readonly="!isAbleToStartSession" v-else-if="status === 'completed'" :session="currentSession" :sessionableId="sessionableId"
+        :sessionableType="sessionableType" :isOneSessionPerDay="isOneSessionPerDay" />
     </div>
 
     <SessionVue ref="videoRoom" v-if="status === SessionStatus.InProgress && currentSession" :key="currentSession.session_id" :role="role"
@@ -63,6 +63,9 @@ const props = defineProps({
   isChatDisabled: {
     type: Boolean
   },
+  isOneSessionPerDay: {
+    type: Boolean
+  }
 })
 
 // state
@@ -88,7 +91,7 @@ const isAbleToStartSession = computed(() => {
 
 onMounted(() => {
   sessionStore().setMeta(null)
-  sessionStore().setSessionable(props.sessionableId, props.sessionableType, props.isNotRecurring)
+  sessionStore().setSessionable(props.sessionableId, props.sessionableType, props.isNotRecurring, props.isOneSessionPerDay)
   sessionStore().listen(props.sessionableId, props.sessionableType)
 
   // listen to Video Room Creation
