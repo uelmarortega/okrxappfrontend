@@ -1,28 +1,15 @@
 <template>
   <div>
     <div class="bg-white rounded border border-gray-300">
-      <ObjectiveStatement
-        @restored="$emit('restored')"
-        @showKeyResult="focusOnKeyResult"
-        @showXFactor="showXFactors"
-        :okrx="okrx"
-        :inputClass="isKeyResultVisible ? 'border-b rounded-b-none' : ''"
-        :isKeyResultVisible="isKeyResultVisible"
-        :isXFactorsVisible="isXFactorsVisible"
-      />
-      <KeyResult ref="keyResult" v-if="isKeyResultVisible" :okrx="okrx" />
+      <ObjectiveStatement @restored="$emit('restored')" @showKeyResult="focusOnKeyResult" @showXFactor="showXFactors"
+        :okrx="okrx" :inputClass="isKeyResultVisible ? 'border-b rounded-b-none' : ''"
+        :isKeyResultVisible="isKeyResultVisible" :isXFactorsVisible="isXFactorsVisible" />
+      <KeyResult ref="keyResult" v-if="isKeyResultVisible" :okrx="okrx" @enter="handleEnter" />
     </div>
 
-    <XFactorsVue
-      ref="xFactorsVue"
-      v-if="isXFactorsVisible && !hideXfactors"
-      :xFactors="xFactors"
-      :okrxableId="okrx.okrxable_id"
-      :okrxableType="okrx.okrxable_type"
-      :parentId="okrx.okrx_id"
-      :readOnly="readOnly"
-      :mode="mode"
-    />
+    <XFactorsVue ref="xFactorsVue" v-if="isXFactorsVisible && !hideXfactors" :xFactors="xFactors"
+      :okrxableId="okrx.okrxable_id" :okrxableType="okrx.okrxable_type" :parentId="okrx.okrx_id" :readOnly="readOnly"
+      :mode="mode" />
   </div>
 </template>
 <script setup lang="ts">
@@ -90,7 +77,7 @@ const xFactors = computed(() => {
         }
         return match
       }
-        
+
     )
     .sort((a: any, b: any) => a.order - b.order)
 })
@@ -110,6 +97,9 @@ function showXFactors() {
   nextTick(() => {
     xFactorsVue.value.create()
   })
+}
+function handleEnter() {
+  showXFactors()
 }
 
 watch(
