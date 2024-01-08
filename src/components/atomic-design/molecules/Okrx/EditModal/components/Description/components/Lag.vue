@@ -7,12 +7,16 @@
       Describe your Xfactor
     </div>
 
-    <div class="mb-3">
+    <div class="mb-3" v-if="okrx.type === OkrxType.Okr">
       <div class="text text-gray-700 mb-2">Objective</div>
       <FormInput size="sm" :form="form" field="objective_statement" />
     </div>
+    <div class="mb-3" v-else-if="okrx.type === OkrxType.Xfactor">
+      <div class="text text-gray-700 mb-2">Short Name</div>
+      <FormInput size="sm" :form="form" field="xfactor_statement" />
+    </div>
     <div class="mb-3">
-      <div class="text text-gray-700 mb-2">
+      <div v-if="okrx.type === OkrxType.Okr" class="text text-gray-700 mb-2">
         Key Result defines how your objective will be measured.
         <Fa class="text-primary" :icon="['fal', 'info-circle']" />
       </div>
@@ -155,6 +159,7 @@ import type { Okrx } from '@/types/Okrx/Okrx'
 // stores
 import { okrxStore } from '@/stores/okrx/okrx'
 import OkrxType from '@/enum/modules/okrx/OkrxType'
+import ScoreboardType from '@/enum/modules/okrx/ScoreboardType'
 
 const props = defineProps({
   okrx: {
@@ -167,6 +172,7 @@ const props = defineProps({
 const form = ref<Form>(
   new Form({
     objective_statement: null,
+    xfactor_statement: null,
     action: null,
     measure: null,
     measurement_type: null,

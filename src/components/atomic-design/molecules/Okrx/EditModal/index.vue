@@ -87,6 +87,7 @@ import Description from './components/Description/index.vue'
 import Settings from './components/Settings/index.vue'
 import Connections from './components/Connections/index.vue'
 import Footer from './components/Footer.vue'
+import OkrxType from '@/enum/modules/okrx/OkrxType'
 
 const props = defineProps({
   okrx: {
@@ -100,7 +101,7 @@ const modal = ref<typeof Modal>()
 const view = ref<'status' | 'waypoints' | 'description' | 'settings' | 'connections'>('status')
 
 // computed
-const objectiveState = computed(() => props.okrx.objective_statement)
+const objectiveState = computed(() => props.okrx.type === OkrxType.Okr ? props.okrx.objective_statement : props.okrx.xfactor_statement)
 const fullNamePreview = computed(() => useFullNamePreview().getFullNamePreview(props.okrx))
 
 // methods
