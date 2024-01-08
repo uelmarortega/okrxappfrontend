@@ -25,7 +25,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { onMounted, type PropType, computed, ref, onBeforeMount, watch } from 'vue'
+import { type PropType, computed, ref, onBeforeMount, watch } from 'vue'
 import { isSameDay, startOfDay } from 'date-fns'
 
 // composables

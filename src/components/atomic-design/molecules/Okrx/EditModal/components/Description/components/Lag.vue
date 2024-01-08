@@ -159,7 +159,6 @@ import type { Okrx } from '@/types/Okrx/Okrx'
 // stores
 import { okrxStore } from '@/stores/okrx/okrx'
 import OkrxType from '@/enum/modules/okrx/OkrxType'
-import ScoreboardType from '@/enum/modules/okrx/ScoreboardType'
 
 const props = defineProps({
   okrx: {
