@@ -21,20 +21,20 @@ const props = defineProps({
 })
 
 // computed
-const status = computed(() => useSession().getLatestSession(props.retrospective.retrospective_id, Model.Retrospective).status)
+const status = computed(() => useSession().getLatestSession(props.retrospective.retrospective_id, Model.Retrospective)?.status)
 
 function parseStatus(status: any) {
   switch (status) {
-    case 'completed':
-      return '__completed'
-    case 'on-schedule':
-      return '__on-schedule'
-    case 'draft':
-      return '__draft'
-    case 'active':
-      return '__active'
-    case 'deactivated':
-      return '__deactivated'
+    case 'ended':
+      return '__ended'
+    case 'in-progress':
+      return '__in-progress'
+    case 'pending':
+      return '__pending'
+    // case 'active':
+    //   return '__active'
+    // case 'deactivated':
+    //   return '__deactivated'
   }
 }
 </script>
@@ -49,18 +49,19 @@ function parseStatus(status: any) {
   font-weight: 500;
   white-space: nowrap;
 
-  &.__completed {
+  &.__ended {
     color: #1560f6;
     border: 1px solid #1560f6;
     background-color: #1560f633;
   }
 
-  &.__on-schedule {
+  &.__pending {
     color: #34d188;
     border: 1px solid #34d188;
     background-color: #34d18833;
   }
-  &.__draft {
+
+  &.__in-progress {
     color: #ffa953;
     border: 1px solid #ffa953;
     background-color: #ffa95333;

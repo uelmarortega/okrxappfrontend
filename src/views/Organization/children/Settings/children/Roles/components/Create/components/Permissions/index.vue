@@ -8,7 +8,7 @@
 import { computed } from 'vue';
 
 // constants
-import { Permissions } from '@/constants/role/Permission';
+import Permissions from '@/configs/Role/Permissions';
 
 // relative components
 import Permission from './components/Permission/index.vue'
