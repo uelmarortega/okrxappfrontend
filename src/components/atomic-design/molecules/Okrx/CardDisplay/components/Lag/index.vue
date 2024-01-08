@@ -51,7 +51,7 @@
           }}
         </div>
         <!-- Full Name Preview  -->
-        <div @click="update"
+        <div
           class="grow px-3 text-center line-clamp-2 cursor-pointer"
           v-html="useFullNamePreview().getFullNamePreview(okrx)"
         />
@@ -122,7 +122,6 @@
         </div>
       </div>
     </div>
-    <UpdateScoreBoard ref="updateModal" :okrx="okrx" v-if="okrx"/>
   </div>
 </template>
 <script setup lang="ts">
@@ -137,9 +136,6 @@ import useOkrxProgress from '@/composables/utils/Okrx/Lag/useOkrxProgress'
 import useOkrxMeasurementType from '@/composables/utils/Okrx/useOkrxMeasurementType'
 import useFullNamePreview from '@/composables/utils/Okrx/Lag/useFullNamePreview'
 
-
-//atomic component
-import UpdateScoreBoard from '@/components/atomic-design/molecules/Scoreboard/Edit/index.vue'
 
 // types
 import type { Okrx } from '@/types/Okrx/Okrx'
@@ -156,7 +152,6 @@ const props = defineProps({
 // state
 const isEditing = ref(false)
 const progressInput = ref<typeof ProgressInput>()
-const updateModal = ref()
 
 // computed
 const okrxWaypoints = computed(() => useOkrxWaypoint().getWaypoints(props.okrx))
@@ -207,11 +202,6 @@ function editCurrentValue() {
     progressInput.value?.focus()
   })
 }
-
-function update(){
-    updateModal.value.show()
-}
-
 
 defineExpose({
   editCurrentValue
