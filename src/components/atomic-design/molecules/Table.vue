@@ -20,11 +20,11 @@
       <p class="text-sm text-gray-600">
         <span class="text-primary">{{ meta?.total ?? 0 }}</span> found
       </p>
-      <Pagination v-if="meta" v-model="currentPage" :meta="meta" :showCount="perPage" />
+      <Pagination v-if="meta" v-model="currentPage" :meta="meta" :showCount="perPage" @select="$evt => fetch($evt)" />
       <!-- <Pagination v-model="currentPage" :total-pages="meta?.last_page" show-icons></Pagination> -->
       <div>
         <span class="text-sm text-gray-700 mr-3">Show</span>
-        <select v-model="perPage"
+        <select @change="fetch(1)" v-model="perPage"
           class="border-gray-300 bg-white rounded py-0 text-base mt-1 h-[32px] focus:ring-0 focus:outline-none">
           <option :value="5">5</option>
           <option :value="10">10</option>
@@ -100,6 +100,8 @@ const fetch = async (page = 1) => {
     abortController.value.abort()
   }
 
+  currentPage.value = page
+
   abortController.value = new AbortController()
 
   isLoading.value = true
@@ -142,14 +144,6 @@ onUnmounted(() => {
     abortController.value.abort()
   }
 })
-
-watch(
-  [currentPage, perPage],
-  () => {
-    fetch(currentPage.value)
-  },
-  { deep: true }
-)
 
 watch(() => props.query,
   () => {
