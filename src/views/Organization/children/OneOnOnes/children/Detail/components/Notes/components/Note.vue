@@ -2,14 +2,7 @@
   <div class="p-4" v-if="!isLoadedOnce">
     <LoaderPlaceholder />
   </div>
-  <RickTextEditor
-    v-else
-    :debounce="1000"
-    @change="handleUpdated"
-    v-model="form.text"
-    label="Keep Notes"
-    class="h-full"
-  >
+  <RickTextEditor v-else :debounce="1000" @change="handleUpdated" v-model="form.text" label="Keep Notes" class="h-full">
     <template #prependToolbar>
       <div v-if="form.busy" class="flex mr-5 items-center">
         <Spinner class="mr-2" />
@@ -55,7 +48,7 @@ const props = defineProps({
 let abortController: AbortController
 
 // states
-const form = ref<Form>(
+const form = ref(
   new Form({
     noteable_id: null,
     noteable_type: null,
@@ -89,7 +82,10 @@ function handleUpdated() {
   form.value.noteable_type = 'session'
 
   nextTick(() => {
-    noteStore().post(form.value, abortController)
+    if (note.value) {
+      noteStore().patch(note.value.note_id, form.value, abortController, true)
+    } else
+      noteStore().post(form.value, abortController)
   })
 }
 function fetch() {
@@ -106,7 +102,8 @@ function fetch() {
 
     noteStore()
       .get({
-        params
+        params,
+        use_fetch_history: true
       })
       .then(() => {
         isLoadedOnce.value = true
@@ -127,6 +124,7 @@ watch(
   () => note.value?.text,
   () => {
     form.value.text = note.value?.text
-  }
+  },
+  { immediate: true }
 )
 </script>
