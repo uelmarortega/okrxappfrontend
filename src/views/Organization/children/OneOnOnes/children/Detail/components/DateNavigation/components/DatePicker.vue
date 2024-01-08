@@ -9,7 +9,7 @@
 
       <template #content>
         <div class="flex">
-          <VDatePicker v-model="currentDate" class="mx-auto" borderless mode="date" />
+          <VDatePicker @update:modelValue="handleUpdate" v-model="currentDate" class="mx-auto" borderless mode="date" />
         </div>
       </template>
     </Dropdown>
@@ -25,7 +25,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { onMounted, type PropType, computed, ref } from 'vue'
+import { onMounted, type PropType, computed, ref, onBeforeMount, watch } from 'vue'
 import { isSameDay, startOfDay } from 'date-fns'
 
 // composables
@@ -58,9 +58,21 @@ const isToday = computed(() => isSameDay(timerStore().date, oneOnOneStore().curr
 function setToToday() {
   oneOnOneStore().setCurrentDate(startOfDay(new Date()))
 }
+function handleUpdate(date: Date) {
+  if (date.getTime() != oneOnOneStore().currentDate.getTime()) {
+    oneOnOneStore().setCurrentDate(date)
+  }
+}
 
-onMounted(() => {
+onBeforeMount(() => {
   oneOnOneStore().setCurrentDate(new Date())
   currentDate.value = oneOnOneStore().currentDate
 })
+
+watch(
+  () => oneOnOneStore().currentDate,
+  () => {
+    currentDate.value = oneOnOneStore().currentDate
+  }
+)
 </script>
