@@ -1,6 +1,6 @@
 <template>
   <button @click="submit" v-if="link"
-    class="mr-2 whitespace-nowrap py-1 px-[0.6rem] text-12 border border-warning focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center text-white bg-warning">
+    class="mr-2 whitespace-nowrap py-[0.30rem] px-[0.6rem] text-[12px] w-full border border-warning text-white focus:ring-warning-300 focus:outline-none focus:ring-2 rounded text-center bg-warning">
     <Fa class="mr-2" :icon="['fal', 'right-to-bracket']" />
     Join
   </button>

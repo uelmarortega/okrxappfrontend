@@ -1,8 +1,8 @@
 <template>
-  <div class="flex items-center justify-end">
+  <div class="flex items-center justify-center">
     <JoinBtn :sessionableId="huddle.huddle_id" :sessionableType="Model.Huddle" sessionName="Huddle" />
     <router-link :to="{ name: 'huddle.main', params: { huddle_id: huddle.huddle_id } }"
-      class="whitespace-nowrap border px-3 py-1 rounded text-primary bg-white">
+      class="whitespace-nowrap border px-3 py-1 rounded text-primary bg-white ml-2">
       View
       <Fa class="ml-2" :icon="['fal', 'arrow-right']" />
     </router-link>
