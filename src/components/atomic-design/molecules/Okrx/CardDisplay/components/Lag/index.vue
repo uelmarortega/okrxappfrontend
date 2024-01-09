@@ -2,7 +2,7 @@
   <div>
     <div class="relative pb-6">
       <div
-        class="absolute progress h-full flex w-[0px] items-end transition-all duration-500"
+        class="absolute progress h-full flex w-[0px] items-end transition-all duration-500 cursor-pointer"
         :class="toleranceClasses.bg_class"
         :style="{ width: progressPercentage + '%' }"
       >
@@ -37,6 +37,7 @@
         v-show="isEditing"
         class="w-full absolute bottom-[1px] z-20"
         :okrx="okrx"
+       
       />
 
       <div class="flex relative p-2 cursor-default">
@@ -51,7 +52,7 @@
         </div>
         <!-- Full Name Preview  -->
         <div
-          class="grow px-3 text-center line-clamp-2"
+          class="grow px-3 text-center line-clamp-2 cursor-pointer"
           v-html="useFullNamePreview().getFullNamePreview(okrx)"
         />
         <div class="font-semibold" v-tippy="'Finish'">
@@ -135,6 +136,7 @@ import useOkrxProgress from '@/composables/utils/Okrx/Lag/useOkrxProgress'
 import useOkrxMeasurementType from '@/composables/utils/Okrx/useOkrxMeasurementType'
 import useFullNamePreview from '@/composables/utils/Okrx/Lag/useFullNamePreview'
 
+
 // types
 import type { Okrx } from '@/types/Okrx/Okrx'
 
@@ -147,7 +149,6 @@ const props = defineProps({
     required: true
   }
 })
-
 // state
 const isEditing = ref(false)
 const progressInput = ref<typeof ProgressInput>()

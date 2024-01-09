@@ -7,7 +7,7 @@
         </span>
       </template>
       <list-group>
-        <list-group-item @click="editOkrx('description')">
+        <list-group-item v-if="isActive" @click="editOkrx('description')">
           <template #prefix>
             <Fa :icon="['fal', 'pen']"></Fa>
           </template>
@@ -28,7 +28,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { Dropdown, ListGroup, ListGroupItem } from 'flowbite-vue'
-import { ref, type PropType } from 'vue';
+import { ref, type PropType, computed } from 'vue';
 import Swal from 'sweetalert2'
 
 // store
@@ -39,6 +39,7 @@ import type { Okrx } from '@/types/Okrx/Okrx';
 
 // common components
 import OkrxEditModal from '@/components/atomic-design/molecules/Okrx/EditModal/index.vue'
+import Status from '@/enum/modules/okrx/Status';
 
 const props = defineProps({
   okrx: {
@@ -49,6 +50,9 @@ const props = defineProps({
 
 // state
 const okrxEditModal = ref<InstanceType<typeof OkrxEditModal>>()
+
+// computed
+const isActive = computed(() => props.okrx.status === Status.Active)
 
 // functions
 function editOkrx(view: any) {

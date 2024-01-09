@@ -3,7 +3,7 @@
     <div class="container" v-if="currentSession">
       <div class="text-lg font-semibold mb-5">Action Items</div>
 
-      <div>
+      <div v-if="!isLoading">
         <Draggable
           class="relative"
           :list="actionItems"
@@ -23,6 +23,9 @@
           :order="actionItems.length + 1"
         />
       </div>
+      <div v-else>
+        <LoaderPlaceholder />
+      </div>
     </div>
     <div v-else class="absolute-center text-center">
       <div class="text-primary mb-3">
@@ -40,7 +43,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, watch, type PropType } from 'vue'
+import { computed, watch, type PropType, ref } from 'vue'
 import { format } from 'date-fns'
 
 // stores
@@ -59,6 +62,7 @@ import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
 import CreateSession from '../../components/CreateSession.vue'
 import CreateActionItem from './components/Create.vue'
 import VActionItem from './components/ActionItem/index.vue'
+import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
 
 defineProps({
   oneOnOne: {
@@ -66,6 +70,9 @@ defineProps({
     required: true
   }
 })
+
+// state
+const isLoading = ref(false)
 
 // computed
 const currentSession = computed(() =>
@@ -99,12 +106,17 @@ watch(
     if (currentSession.value) {
       actionItemStore().listen(currentSession.value?.session_id, 'session')
 
+      isLoading.value = true
+
       actionItemStore().get({
         params: {
           actionable_id: currentSession.value?.session_id,
           actionable_type: 'session'
         },
         use_fetch_history: true
+      })
+      .then(() => {
+        isLoading.value = false
       })
     }
   },

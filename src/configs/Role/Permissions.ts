@@ -1,4 +1,4 @@
-export const Permissions = [
+export default [
   {
     name: 'Huddles',
     description: 'Allow to access huddles (This will only include huddles they are a member of).',

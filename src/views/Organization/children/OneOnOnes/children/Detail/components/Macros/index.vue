@@ -2,7 +2,7 @@
   <div>
     <PerfectScrollbar class="!absolute w-full h-full p-2 text-lg">
       <router-link :to="{ name: 'one_on_one.main' }" custom v-slot="{ route, href, navigate }">
-        <a class="block relative w-full h-[40px] rounded mb-2" :href="href" @click="(evt) => {
+        <a v-tippy="{ content: '1on1 Room', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2" :href="href" @click="(evt) => {
           navigate(evt)
           macroControl.updateCurrentPage(route.name)
         }
@@ -11,7 +11,7 @@
         </a>
       </router-link>
       <router-link :to="{ name: 'one_on_one.check_in' }" custom v-slot="{ route, href, navigate }">
-        <a class="block relative w-full h-[40px] rounded mb-2" :href="href" @click="(evt) => {
+        <a v-tippy="{ content: 'Check-in', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2" :href="href" @click="(evt) => {
           navigate(evt)
           macroControl.updateCurrentPage(route.name)
         }
@@ -20,7 +20,7 @@
         </a>
       </router-link>
       <router-link :to="{ name: 'one_on_one.agendas' }" custom v-slot="{ route, isActive, href, navigate }">
-        <a class="block relative w-full h-[40px] rounded mb-2" :href="href" @click="(evt) => {
+        <a  v-tippy="{ content: 'Agenda', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2" :href="href" @click="(evt) => {
           navigate(evt)
           macroControl.updateCurrentPage(route.name)
         }
@@ -29,7 +29,7 @@
         </a>
       </router-link>
       <router-link :to="{ name: 'one_on_one.okrxs' }" custom v-slot="{ route, isActive, href, navigate }">
-        <a class="block relative w-full h-[40px] rounded mb-2 text-lg" :href="href" @click="(evt) => {
+        <a v-tippy="{ content: 'OKRx Scoreboards', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2 text-lg" :href="href" @click="(evt) => {
           navigate(evt)
           macroControl.updateCurrentPage(route.name)
         }
@@ -39,7 +39,7 @@
         </a>
       </router-link>
       <router-link :to="{ name: 'one_on_one.task_priorities' }" custom v-slot="{ route, isActive, href, navigate }">
-        <a class="block relative w-full h-[40px] rounded mb-2" :href="href" @click="(evt) => {
+        <a v-tippy="{ content: 'Task Priorities', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2" :href="href" @click="(evt) => {
           navigate(evt)
           macroControl.updateCurrentPage(route.name)
         }
@@ -48,7 +48,7 @@
         </a>
       </router-link>
       <router-link :to="{ name: 'one_on_one.action_items' }" custom v-slot="{ route, isActive, href, navigate }">
-        <a class="block relative w-full h-[40px] rounded mb-2" :href="href" @click="(evt) => {
+        <a v-tippy="{ content: 'Action Items', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2" :href="href" @click="(evt) => {
           navigate(evt)
           macroControl.updateCurrentPage(route.name)
         }
@@ -57,20 +57,8 @@
             class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" />
         </a>
       </router-link>
-      <router-link :to="{ name: 'one_on_one.histories' }" custom v-slot="{ route, isActive, href, navigate }">
-        <a class="block relative w-full h-[40px] rounded mb-2" :href="href" @click="(evt) => {
-          navigate(evt)
-          macroControl.updateCurrentPage(route.name)
-        }
-          " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary' : '')">
-          <HistoryActive class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :width="25"
-            v-if="macroControl.getClass(route.name)" />
-          <HistoryInActive class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :width="25"
-            v-else />
-        </a>
-      </router-link>
       <router-link :to="{ name: 'one_on_one.coaching' }" custom v-slot="{ route, isActive, href, navigate }">
-        <a class="block relative w-full h-[40px] rounded mb-2" :href="href" @click="(evt) => {
+        <a v-tippy="{ content: 'Coaching Log', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2" :href="href" @click="(evt) => {
           navigate(evt)
           macroControl.updateCurrentPage(route.name)
         }
@@ -78,6 +66,18 @@
           <CoachingActive class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :width="25"
             v-if="macroControl.getClass(route.name)" />
           <CoachingInactive class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :width="25"
+            v-else />
+        </a>
+      </router-link>
+      <router-link :to="{ name: 'one_on_one.histories' }" custom v-slot="{ route, isActive, href, navigate }">
+        <a v-tippy="{ content: '1on1 History', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2" :href="href" @click="(evt) => {
+          navigate(evt)
+          macroControl.updateCurrentPage(route.name)
+        }
+          " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary' : '')">
+          <HistoryActive class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :width="25"
+            v-if="macroControl.getClass(route.name)" />
+          <HistoryInActive class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :width="25"
             v-else />
         </a>
       </router-link>

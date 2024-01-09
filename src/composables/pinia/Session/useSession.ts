@@ -17,6 +17,7 @@ export default function useSession(crud: any) {
   const sessionableId = ref<number | null>(null)
   const sessionableType = ref<string | null>(null)
   const isNotRecurring = ref<boolean>(false)
+  const isOneSessionPerDay = ref<boolean>(false)
 
   const sessions = computed<Session[]>(() =>
     crud.entries.value
@@ -44,16 +45,18 @@ export default function useSession(crud: any) {
   })
 
   // methods
-  function setSessionable(id: number, type: string, is_not_recurring: boolean = false) {
+  function setSessionable(id: number, type: string, is_not_recurring: boolean = false, is_one_session_per_day: boolean = false) {
     sessionableId.value = id
     sessionableType.value = type
     isNotRecurring.value = is_not_recurring
+    isOneSessionPerDay.value = is_one_session_per_day
   }
 
   function clearSessionable() {
     sessionableId.value = null
     sessionableType.value = null
     isNotRecurring.value = false
+    isOneSessionPerDay.value = false
   }
 
   return {

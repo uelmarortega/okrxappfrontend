@@ -7,8 +7,9 @@
     <div class="bg-white flex h-screen" v-permission="'Team Members.view-all|Team Members.view-own'">
       <div class="left-panel h-full w-[270px] left-0 top-0 border-r border-gray-200 p-3">
         <div class="user-summary text-center p-3 mb-4" v-if="user">
-          <UserAvatar :user="user" :size="90"
-            class="w-20 h-20 bg-gray-100 text-center border border-gray-300 rounded-full relative overflow-hidden mx-auto" />
+          <div class="flex">
+            <UserAvatar class="mx-auto" :user="user" :size="90"/>
+          </div>
 
           <h6 class="text-gray-900 capitalize mb-1 mt-2 font-medium" v-if="profile">
             {{ profile.full_name }}
