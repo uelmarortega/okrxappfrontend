@@ -20,7 +20,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { type PropType, ref, computed, watch } from 'vue'
+import { type PropType, ref, computed, onMounted } from 'vue'
 import { Dropdown } from 'flowbite-vue'
 
 // types
@@ -56,13 +56,10 @@ const form = ref<Form>(
   })
 )
 
-watch(
-  () => props.chat.emoji_chat_reactions,
-  () => {
-    form.value.chat_id = props.chat.chat_id
-    form.value.user_id = authStore().user_id
-  }
-)
+onMounted(() => {
+  form.value.chat_id = props.chat.chat_id
+  form.value.user_id = authStore().user_id
+})
 
 // functions
 function emojiReact(name: string) {
