@@ -20,7 +20,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { type PropType, ref, watch, computed, nextTick } from 'vue'
+import { type PropType, ref, computed, watch } from 'vue'
 import { Dropdown } from 'flowbite-vue'
 
 // types
@@ -33,7 +33,6 @@ import { authStore } from '@/stores/auth'
 
 // composables
 import useCustomEmojis from '@/composables/utils/CustomEmoji/useCustomEmojis'
-
 
 const props = defineProps({
   chat: {
@@ -51,10 +50,18 @@ const sanitizedMessage = computed(() => {
 // state
 const form = ref<Form>(
   new Form({
-    chat_id: props.chat.chat_id,
-    user_id: authStore().user_id,
+    chat_id: null,
+    user_id: null,
     name: null
   })
+)
+
+watch(
+  () => props.chat.emoji_chat_reactions,
+  () => {
+    form.value.chat_id = props.chat.chat_id
+    form.value.user_id = authStore().user_id
+  }
 )
 
 // functions

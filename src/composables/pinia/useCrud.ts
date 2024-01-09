@@ -318,7 +318,7 @@ export default function useCrud(options: {
           } else {
             channel.id = id
           }
-          const subscribed: any = private_channel.subscribed(function (e: any) {
+          private_channel.subscribed(function () {
             resolve(channel)
           })
         } else {

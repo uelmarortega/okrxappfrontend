@@ -5,11 +5,12 @@
       <component v-if="index < 3" markRaw :is="useCustomEmojis().getComponent(custom_emoji.name)"
         class="w-4 h-4  p-0.5" />
     </span>
-    <span class="text-xs mx-1" v-if="reactorsCount >= 3 || uniqueEmojisCount >= 3">{{ reactorsCount }}</span>
+    <span class="text-xs mx-1" v-if="emojiReactorsCount.reactors >= 3 || emojiReactorsCount.uniqueEmojis >= 3">{{
+      emojiReactorsCount.reactors }}</span>
     <div
       class="bg-white text-black absolute m-2 p-2 shadow-sm w-48 max-h-20 overflow-y-auto z-30 rounded-md bg-opacity-90 text-sm bottom-3 hidden group-hover:block">
-      <p v-for="(custom_emoji, index) in emojiChatReactions" :key="custom_emoji.name">
-        <span v-for="(name, index) in custom_emoji.users" :key="name" class="flex">
+      <p v-for="(custom_emoji) in emojiChatReactions" :key="custom_emoji.name">
+        <span v-for="name in custom_emoji.users" :key="name" class="flex">
           <component markRaw :is="useCustomEmojis().getComponent(custom_emoji.name)" class="w-4 h-4  p-0.5 mr-2" />
           {{ name }}
         </span>
@@ -20,15 +21,18 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { type PropType, computed, watch, ref, onMounted } from 'vue'
+import { type PropType, computed } from 'vue'
 
 // types
 import type { Chat } from '@/types/Chat/Chat'
-import type { EmojiChatReaction } from '@/types/Emoji/EmojiChatReaction'
 interface EmojiChatReactionCount {
   name: string
   count: number
   users: string[]
+}
+interface EmojiReactorsCount {
+  uniqueEmojis: number,
+  reactors: number
 }
 
 // composables
@@ -41,11 +45,18 @@ const props = defineProps({
   }
 })
 
+// Computed
+const emojiReactorsCount = computed((): EmojiReactorsCount => {
+  const uniqueEmojis = new Set<string>();
+  let reactors = 0
+  for (const { name, user } of props.chat.emoji_chat_reactions) {
+    user.profile?.full_name ?? reactors++
+    uniqueEmojis.add(name)
+  }
+  return { uniqueEmojis: uniqueEmojis.size, reactors }
+});
 
-const reactorsCount = ref<number>(0);
-const uniqueEmojisCount = ref<number>(0);
 
-// methods
 const emojiChatReactions = computed((): EmojiChatReactionCount[] | null => {
 
   if (!props.chat.emoji_chat_reactions) return null
@@ -61,11 +72,8 @@ const emojiChatReactions = computed((): EmojiChatReactionCount[] | null => {
     const username = user.profile?.full_name;
     if (username) {
       userEmojiCount[name] = [...(userEmojiCount[name] || []), username];
-      reactorsCount.value++;
     }
   }
-
-  uniqueEmojisCount.value = uniqueEmojis.size;
   for (const emoji of uniqueEmojis) {
     emojiReactions.push({ name: emoji, count: emojiCount[emoji] || 0, users: userEmojiCount[emoji] || [] });
   }
