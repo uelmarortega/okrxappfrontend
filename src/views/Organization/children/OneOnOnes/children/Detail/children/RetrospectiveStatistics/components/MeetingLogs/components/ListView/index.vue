@@ -59,6 +59,9 @@
         </td>
       </template>
     </Table>
+    <div v-else class="grow mt-10 flex flex-col justify-center items-center">
+      <p class="text-center text-md font-semibold">No Retropective's Available.</p>
+    </div>
   </div>
 </template>
 
