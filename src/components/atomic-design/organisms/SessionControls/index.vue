@@ -1,12 +1,12 @@
 <template>
   <div>
     <StartBtn :readonly="!isAbleToStartSession" v-if="status == null || status === SessionStatus.Pending"
-      :sessionableId="sessionableId" :sessionableType="sessionableType" />
+      :sessionableId="sessionableId" :sessionableType="sessionableType" :sessionName="sessionName" />
     <div v-else-if="currentSession">
-      <InProgressBtn :readonly="!isAbleToStartSession" v-if="status === 'in-progress'" :session="currentSession" />
-      <StoppedBtn :readonly="!isAbleToStartSession" v-if="status === 'stopped'" :session="currentSession" />
+      <InProgressBtn :readonly="!isAbleToStartSession" v-if="status === 'in-progress'" :session="currentSession" :sessionName="sessionName" />
+      <StoppedBtn :readonly="!isAbleToStartSession" v-if="status === 'stopped'" :session="currentSession" :sessionName="sessionName" />
       <CompletedBtn :readonly="!isAbleToStartSession" v-else-if="status === 'completed'" :session="currentSession" :sessionableId="sessionableId"
-        :sessionableType="sessionableType" :isOneSessionPerDay="isOneSessionPerDay" />
+        :sessionableType="sessionableType" :isOneSessionPerDay="isOneSessionPerDay" :sessionName="sessionName" />
     </div>
 
     <SessionVue ref="videoRoom" v-if="status === SessionStatus.InProgress && currentSession" :key="currentSession.session_id" :role="role"
@@ -65,6 +65,10 @@ const props = defineProps({
   },
   isOneSessionPerDay: {
     type: Boolean
+  },
+  sessionName: {
+    type: String,
+    default: ''
   }
 })
 
