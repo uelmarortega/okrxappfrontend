@@ -1,21 +1,9 @@
 <template>
   <div>
     <Huddle v-if="form.scheduleable_type == 'huddle'" :form="form" :participants="participants" />
-    <Retrospective
-      v-if="form.scheduleable_type == 'retrospective'"
-      :form="form"
-      :participants="participants"
-    />
-    <OneOnOne
-      v-if="form.scheduleable_type == 'one_on_one'"
-      :form="form"
-      :participants="participants"
-    />
-    <WinWinReport
-      v-if="form.scheduleable_type == 'win_win_report'"
-      :form="form"
-      :participants="participants"
-    />
+    <Retrospective v-if="form.scheduleable_type == 'retrospective'" :form="form" :participants="participants" />
+    <OneOnOne v-if="form.scheduleable_type == 'one_on_one'" :form="form" :participants="participants" />
+    <WinWinReport v-if="form.scheduleable_type == 'win_win_report'" :form="form" :participants="participants" />
   </div>
 </template>
 
