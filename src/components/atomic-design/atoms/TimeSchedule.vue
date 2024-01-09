@@ -28,10 +28,11 @@ const timeSlot = computed(() => {
 
 const formattedTime = computed(() => {
   if (props.time?.formatted_time) {
-    const date = new Date(props.time.formatted_time)
+    const date = new Date(props.time?.formatted_time)
     const format = 'h:mm A, [GMT]Z (z)'
-    return formatToTimeZone(date, format, { timeZone: props.time.timezone })
+    return formatToTimeZone(date, format, { timeZone: props.time?.timezone })
   }
+  return
 })
 
 </script>
