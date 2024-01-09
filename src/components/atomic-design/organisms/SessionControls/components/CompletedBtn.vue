@@ -43,6 +43,10 @@ const props = defineProps({
   },
   isOneSessionPerDay: {
     type: Boolean
+  },
+  sessionName: {
+    type: String,
+    default: ''
   }
 })
 
@@ -65,7 +69,7 @@ function submit() {
 
   Swal.fire({
     title: 'Are you sure?',
-    text: 'Reconduct Huddle Session',
+    text: `Reconduct ${props.sessionName} Session`,
     icon: 'warning',
     showCancelButton: true,
     confirmButtonColor: '#3085d6',
