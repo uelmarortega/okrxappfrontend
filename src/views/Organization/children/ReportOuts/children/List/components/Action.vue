@@ -1,6 +1,7 @@
 <template>
   <div>
-    <JoinBtn :sessionableId="reportOut.report_out_id" :sessionableType="Model.ReportOut" isNotRecurring sessionName="Report Out" />
+    <JoinBtn :sessionableId="reportOut.report_out_id" :sessionableType="Model.ReportOut" isNotRecurring
+      sessionName="Report Out" />
   </div>
 </template>
 <script setup lang="ts">

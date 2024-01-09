@@ -1,7 +1,9 @@
 <template>
   <div class="flex items-center justify-end">
-    <JoinBtn v-if="winWinReport.status != 'completed'" dontShowCompleted :sessionableId="winWinReport.win_win_report_id" :sessionableType="Model.WinWinReport" isNotRecurring sessionName="WIn:WIN Report" />
-    <router-link :to="{ name: 'win_win_report.huddle_statistics', params: { win_win_report_id: winWinReport.win_win_report_id } }"
+    <JoinBtn v-if="winWinReport.status != 'completed'" dontShowCompleted :sessionableId="winWinReport.win_win_report_id"
+      :sessionableType="Model.WinWinReport" isNotRecurring sessionName="WIn:WIN Report" />
+    <router-link
+      :to="{ name: 'win_win_report.huddle_statistics', params: { win_win_report_id: winWinReport.win_win_report_id } }"
       class="whitespace-nowrap border px-3 py-1 rounded text-primary bg-white">
       View
       <Fa class="ml-2" :icon="['fal', 'arrow-right']" />
