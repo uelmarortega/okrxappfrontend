@@ -1,6 +1,6 @@
 <template>
   <button v-if="!readonly" @click="submit"
-    class="mr-2 whitespace-nowrap py-1 px-2 text-md focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center text-white bg-success">
+    class="mr-2 whitespace-nowrap py-1 px-2 text-12 border border-success focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center text-white bg-success">
     <Fa class="mr-2" :icon="['fal', 'circle-play']" />
     Start
   </button>

@@ -1,11 +1,8 @@
 <template>
-  <span
-    :title="day.name"
-    class="day mr-1 inline-block rounded text-xs btn"
-    :class="active ? activeClass : inActiveClass"
-  >
+  <div v-tippy="{ content: `${day.name}`, placement: 'top' }" class="day mr-1 inline-block rounded text-xs btn"
+    :class="active ? activeClass : inActiveClass">
     {{ day.alias }}
-  </span>
+  </div>
 </template>
 
 <script setup lang="ts">

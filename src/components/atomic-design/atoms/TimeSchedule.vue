@@ -1,6 +1,6 @@
 <template>
   <div v-if="time">
-    <div>{{ timeSlot }}</div>
+    <div v-tippy="{ content: `${formattedTime}`, placement: 'top' }">{{ timeSlot }}</div>
   </div>
 </template>
 
@@ -8,6 +8,7 @@
 // npm dependencies
 import { computed } from 'vue'
 import { format } from 'date-fns'
+import { formatToTimeZone } from 'date-fns-timezone'
 
 // common libs
 import GetZonedTimeToUtc from '@/lib/Schedule/GetZonedTimeToUtc'
@@ -24,4 +25,13 @@ const timeSlot = computed(() => {
   var date = GetZonedTimeToUtc(props.time, props.time?.start_time)
   return format(date, 'h:mm	a')
 })
+
+const formattedTime = computed(() => {
+  if (props.time?.formatted_time) {
+    const date = new Date(props.time.formatted_time)
+    const format = 'h:mm A, [GMT]Z (z)'
+    return formatToTimeZone(date, format, { timeZone: props.time.timezone })
+  }
+})
+
 </script>
