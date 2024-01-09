@@ -48,24 +48,25 @@ menuItems.value = [
       'frequency_days'
     ]
   },
-  {
-    name: 'Macro',
-    link: 'one_on_ones.edit.macro',
-    fields: [
-      'macros.agenda',
-      'macros.checkin',
-      'macros.scoreboards',
-      'macros.top_priorities',
-      'macros.clear_a_path',
-      'macros.notes',
-      'macros.coaching',
-      'macros.room_history',
-      'macros.frameworks',
-      'macros.kpi',
-      'macros.power_moves',
-      'macros.calendar'
-    ]
-  }
+  // Disabling Macros Settings for now.
+  // {
+  //   name: 'Macro',
+  //   link: 'one_on_ones.edit.macro',
+  //   fields: [
+  //     'macros.agenda',
+  //     'macros.checkin',
+  //     'macros.scoreboards',
+  //     'macros.top_priorities',
+  //     'macros.clear_a_path',
+  //     'macros.notes',
+  //     'macros.coaching',
+  //     'macros.room_history',
+  //     'macros.frameworks',
+  //     'macros.kpi',
+  //     'macros.power_moves',
+  //     'macros.calendar'
+  //   ]
+  // }
 ]
 
 const route = useRoute()

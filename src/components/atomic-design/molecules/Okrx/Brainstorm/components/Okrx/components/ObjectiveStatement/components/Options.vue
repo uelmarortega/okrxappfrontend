@@ -7,19 +7,19 @@
         </span>
       </template>
       <list-group>
-        <list-group-item @click="editOkrx('waypoints')">
+        <list-group-item v-if="isActive" @click="editOkrx('waypoints')">
           <template #prefix>
             <Fa :icon="['fal', 'chart-line']"></Fa>
           </template>
           Graphical View
         </list-group-item>
-        <list-group-item @click="editOkrx('description')">
+        <list-group-item v-if="isActive" @click="editOkrx('description')">
           <template #prefix>
             <Fa :icon="['fal', 'pen']"></Fa>
           </template>
           Edit
         </list-group-item>
-        <list-group-item v-if="okrx.status == Status.Active" @click="retire">
+        <list-group-item v-if="isActive" @click="retire">
           <template #prefix>
             <Fa :icon="['fad', 'box-archive']"></Fa>
           </template>
@@ -52,7 +52,7 @@
 // npm dependencies
 import { Dropdown, ListGroup, ListGroupItem } from 'flowbite-vue'
 import Swal from 'sweetalert2'
-import { ref, type PropType } from 'vue'
+import { ref, type PropType, computed } from 'vue'
 
 // store
 import { okrxStore } from '@/stores/okrx/okrx'
@@ -79,6 +79,9 @@ const props = defineProps({
 const retireOkrxModal = ref<typeof RetireOkrxModal>()
 const okrxEditModal = ref<typeof OkrxEditModal>()
 const restoreOkrxModal = ref<typeof RestoreOkrxModal>()
+
+// computed
+const isActive = computed(() => props.okrx.status === Status.Active)
 
 // methods
 function editOkrx(view: string) {

@@ -2,7 +2,7 @@
   <div>
     <div class="relative bg-white">
       <div class="flex p-2 cursor-pointer">
-        <div  @click="update" class="w-full"></div>
+        <div class="w-full"></div>
         <div class="ml-auto" v-tippy="'Finish'"  >
           <!-- Cumulative Value -->
           {{
@@ -52,7 +52,6 @@
         />
       </div>
     </div>
-    <UpdateScoreBoard ref="updateModal" :okrx="okrx" v-if="okrx"/>
   </div>
 </template>
 <script setup lang="ts">
@@ -78,9 +77,6 @@ import ProgressInput from './components/ProgressInput/index.vue'
 import CumulativeProgressBar from './components/CumulativeProgressBar.vue'
 import Trends from './components/Trends/index.vue'
 
-//atomic component
-import UpdateScoreBoard from '@/components/atomic-design/molecules/Scoreboard/Edit/index.vue'
-
 const props = defineProps({
   okrx: {
     type: Object as PropType<Okrx>,
@@ -93,7 +89,6 @@ const props = defineProps({
 // state
 const selectedWaypoint = ref<OkrxWaypoint>()
 const displayMode = ref('default')
-const updateModal = ref()
 
 // computed
 const okrxWaypoints = computed(() => useOkrxWaypoint().getWaypoints(props.okrx))
@@ -115,9 +110,4 @@ watch(
   },
   { immediate: true }
 )
-
-
-function update(){
-    updateModal.value.show()
-}
 </script>

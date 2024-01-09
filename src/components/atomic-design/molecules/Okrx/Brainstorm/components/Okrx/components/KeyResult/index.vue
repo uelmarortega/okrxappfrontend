@@ -11,6 +11,7 @@
     </div>
     <input
       @change="submit"
+      @keydown.enter="$emit('enter')"
       ref="input"
       v-model="form.key_result_statement"
       type="text"

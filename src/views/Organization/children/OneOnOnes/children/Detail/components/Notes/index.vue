@@ -2,14 +2,14 @@
   <div class="p-3">
     <div class="bg-yellow-50 min-h-[200px] h-full border rounded relative">
       <div v-if="currentSession" class="h-full">
-        <Note :isVisible="privacy === NotePrivacy.Private" v-show="privacy === NotePrivacy.Private"
-          :session="currentSession" :privacy="NotePrivacy.Private">
+        <Note :key="currentSession.session_id + 'private'" :isVisible="privacy === NotePrivacy.Private"
+          v-show="privacy === NotePrivacy.Private" :session="currentSession" :privacy="NotePrivacy.Private">
           <template #appendToolbar>
             <Select @change="handlePrivacyChange" v-model="privacy" :options="privacyOptions" size="sm" />
           </template>
         </Note>
-        <Note :isVisible="privacy === NotePrivacy.Shared" v-show="privacy === NotePrivacy.Shared"
-          :session="currentSession" :privacy="NotePrivacy.Shared">
+        <Note :key="currentSession.session_id + 'shared'" :isVisible="privacy === NotePrivacy.Shared"
+          v-show="privacy === NotePrivacy.Shared" :session="currentSession" :privacy="NotePrivacy.Shared">
           <template #appendToolbar>
             <Select @change="handlePrivacyChange" v-model="privacy" :options="privacyOptions" size="sm" />
           </template>

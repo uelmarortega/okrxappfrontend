@@ -1,7 +1,7 @@
 <template>
   <div v-if="!isLoading">
     <div v-if="isDateToday">
-      <StartBtn :readonly="!isAbleToStartSession" v-if="status === 'pending'" :sessionableId="sessionableId" :sessionableType="sessionableType" />
+      <StartBtn :readonly="!isAbleToStartSession" v-if="status === 'pending'" :sessionableId="sessionableId" :sessionableType="sessionableType" :sessionName="sessionName" />
       <div v-else-if="currentSession" class="mr-2">
         <InProgressBtn v-if="status === 'in-progress'" :session="currentSession" />
         <StoppedBtn v-if="status === 'stopped'" :session="currentSession" />
@@ -77,6 +77,10 @@ const props = defineProps({
   },
   dontShowCompleted: {
     type: Boolean
+  },
+  sessionName: {
+    type: String,
+    default: ''
   }
 })
 

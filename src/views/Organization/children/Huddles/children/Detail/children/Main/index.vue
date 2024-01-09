@@ -19,6 +19,7 @@
           :sessionableId="huddle.huddle_id"
           isFloatingVideoFeedMinimizedIfNoVideo
           sessionableType="huddle"
+          session-name="Huddle"
         />
       </div>
     </div>
