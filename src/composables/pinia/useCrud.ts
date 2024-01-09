@@ -137,8 +137,6 @@ export default function useCrud(options: {
         .then(({ data: { data } }) => {
           resolve(data)
           insert(data)
-          console.log("helloooooo insert1")
-
 
           if (use_fetch_history) {
             fetch_histories.value.push({
@@ -234,8 +232,6 @@ export default function useCrud(options: {
         const object = { ...form.data() }
         object[options.resource.identifier] = id
         insert(object)
-        console.log("helloooooo insert3")
-
       }
 
       form
@@ -247,8 +243,6 @@ export default function useCrud(options: {
 
           if (!immediate) {
             insert(data)
-            console.log("helloooooo insert4")
-
           }
         })
         .catch((error: any) => {
@@ -305,19 +299,13 @@ export default function useCrud(options: {
               : id
 
           const private_channel = window.Echo.private(_channel_name)
-            .listen('.created', (e: { model: any }) => {
-              insert(e.model)
-              console.log("helloooooo insert5")
-
-            })
-            .listen('.updated', (e: { model: any }) => {
-              console.log("helloooooo insert6")
-
+            .listen('created', (e: { model: any }) => {
               insert(e.model)
             })
-            .listen('.deleted', (e: { model: any }) => {
-              console.log("helloooooo insert7")
-
+            .listen('updated', (e: { model: any }) => {
+              insert(e.model)
+            })
+            .listen('deleted', (e: { model: any }) => {
               remove(e.model)
             })
 
@@ -330,18 +318,9 @@ export default function useCrud(options: {
           } else {
             channel.id = id
           }
-
-          subscription_channels.value.push(channel)
-          console.log(private_channel, "--")
-          private_channel.subscribed(function () {
-            console.log("subscribed ------")
-
+          const subscribed: any = private_channel.subscribed(function (e: any) {
             resolve(channel)
           })
-          private_channel.error(function (error: any) {
-            console.log(error)
-          })
-
         } else {
           resolve({
             ...channel,
@@ -395,7 +374,6 @@ export default function useCrud(options: {
         .post(`${import.meta.env.VITE_BACKEND_URL}/api/${options.resource.path}/bulk_store`)
         .then(({ data }: any) => {
           merge(data.data)
-
           resolve(data)
         })
         .catch((error: any) => {

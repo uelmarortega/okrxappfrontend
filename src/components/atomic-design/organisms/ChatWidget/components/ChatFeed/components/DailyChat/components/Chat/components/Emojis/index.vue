@@ -33,7 +33,6 @@ import { authStore } from '@/stores/auth'
 
 // composables
 import useCustomEmojis from '@/composables/utils/CustomEmoji/useCustomEmojis'
-import { chatStore } from '@/stores/chat/chat'
 
 
 const props = defineProps({
@@ -60,9 +59,22 @@ const form = ref<Form>(
 
 // functions
 function emojiReact(name: string) {
-  form.value.name = name
-  form.value.eager_loads = ['chat'],
-    emojiChatReactionStore().post(form.value)
+  form.value.name = name;
+  form.value.eager_loads = ['chat'];
+  const reaction = props.chat.emoji_chat_reactions.find(reaction =>
+    form.value.chat_id === reaction.chat_id && form.value.user_id === reaction.user_id
+  );
+  const reactionStore = emojiChatReactionStore();
+  if (!reaction) {
+    reactionStore.post(form.value);
+  } else {
+    const { emoji_chat_reaction_id } = reaction;
+    if (reaction.name === name) {
+      reactionStore.delete(emoji_chat_reaction_id);
+    } else {
+      reactionStore.patch(emoji_chat_reaction_id, form.value);
+    }
+  }
 }
 
 function removeHtmlTags(inputString: string): string {
