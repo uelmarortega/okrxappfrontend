@@ -1,12 +1,14 @@
 <template>
-  <div class="flex mt-5">
+  <div class="flex">
     <Select v-model="selectedGroup" :options="groupOption" size="sm" has-appended />
     <div class="grow">
       <input type="text" v-if="selectedGroup === 'custom'" @keydown.enter.prevent="handleCustomSelect"
         class="block w-full h-[33.2px] px-2 py-1 text-sm text-gray-900 border rounded-r-md focus:border-none focus-visible:outline-none focus:ring-2 focus:ring-blue-300" />
+
       <SearchSelect v-if="selectedGroup === 'individual'" ref="individualSelect" label="Team Member" size="sm"
         @selectedItem="handleSelectTeamMember" @keydown.enter.prevent="handleSelectTeamMember"
         :exclude-user-ids="selectedUserIds" has-appended />
+
       <HuddleSearchSelect v-if="selectedGroup === 'huddle'" ref="huddleSelect" id="client"
         @selected-item="handleSelectHuddle" @keydown.enter.prevent="handleSelectHuddle"
         :exclude-huddle-ids="selectedUserIds" useSlot has-appended>
@@ -17,6 +19,7 @@
           </div>
         </template>
       </HuddleSearchSelect>
+
       <DepartmentSearchSelect v-if="selectedGroup === 'department'" ref="departmentSelect" id="department"
         @selected-item="handleSelectDepartment" @keydown.enter.prevent="handleSelectDepartment"
         :exclude-department-ids="selectedDepartmentIds" useSlot has-appended size="lg"
@@ -37,7 +40,7 @@ import DepartmentSearchSelect from '@/components/atomic-design/molecules/Departm
 import Select from '@/components/atomic-design/atoms/Select.vue'
 
 //vue
-import { computed, nextTick, ref } from 'vue'
+import { computed, nextTick, ref, onMounted } from 'vue'
 
 //types
 import type { User } from '@/types/User/User'
@@ -45,7 +48,8 @@ import type { Huddle } from '@/types/Huddle/Huddle'
 import type { Department } from '@/types/Department/Department'
 
 const props = defineProps({
-  except: String
+  except: String,
+  excludeUserIds: Array<number>
 })
 
 const selectedUserIds = ref<number[]>([])
@@ -159,4 +163,10 @@ async function handleSelectDepartment(department: Department) {
   await nextTick
   departmentSelect.value?.clear()
 }
+
+onMounted(() => {
+  if( props.excludeUserIds) {
+    selectedUserIds.value.push(...props.excludeUserIds)
+  }
+})
 </script>
