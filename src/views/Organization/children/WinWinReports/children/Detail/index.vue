@@ -8,7 +8,7 @@
               <BreadCrumb />
             </div>
 
-            <div class="p-3">
+            <div class="px-3 pb-3">
               <div class="bg-white rounded border flex">
                 <div class="p-3">
                   <TeamMemberAvatar :winWinReport="winWinReport" />
