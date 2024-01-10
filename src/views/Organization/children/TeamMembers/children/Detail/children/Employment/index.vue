@@ -46,6 +46,10 @@ const employmentTabs = ref([
     value: 'dependents'
   },
   {
+    label: 'Compensation and Benefits',
+    value: 'compensation_and_benefits'
+  },
+  {
     label: 'Requirements',
     value: 'requirements'
   },

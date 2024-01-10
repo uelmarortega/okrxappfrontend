@@ -1,16 +1,16 @@
 <template>
   <div>
     <StartBtn :readonly="!isAbleToStartSession" v-if="status == null || status === SessionStatus.Pending"
-      :sessionableId="sessionableId" :sessionableType="sessionableType" />
+      :sessionableId="sessionableId" :sessionableType="sessionableType" :sessionName="sessionName" />
     <div v-else-if="currentSession">
-      <InProgressBtn :readonly="!isAbleToStartSession" v-if="status === 'in-progress'" :session="currentSession" />
-      <StoppedBtn :readonly="!isAbleToStartSession" v-if="status === 'stopped'" :session="currentSession" />
-      <CompletedBtn :readonly="!isAbleToStartSession" v-else-if="status === 'completed'" :sessionableId="sessionableId"
-        :sessionableType="sessionableType" />
+      <InProgressBtn :readonly="!isAbleToStartSession" v-if="status === 'in-progress'" :session="currentSession" :sessionName="sessionName" />
+      <StoppedBtn :readonly="!isAbleToStartSession" v-if="status === 'stopped'" :session="currentSession" :sessionName="sessionName" />
+      <CompletedBtn :readonly="!isAbleToStartSession" v-else-if="status === 'completed'" :session="currentSession" :sessionableId="sessionableId"
+        :sessionableType="sessionableType" :isOneSessionPerDay="isOneSessionPerDay" :sessionName="sessionName" />
     </div>
 
     <SessionVue ref="videoRoom" v-if="status === SessionStatus.InProgress && currentSession" :key="currentSession.session_id" :role="role"
-      :session="currentSession" :disableFloatingVideoFeedForUserIds="disableFloatingVideoFeedForUserIds" :isFloatingVideoFeedMinimizedIfNoVideo="isFloatingVideoFeedMinimizedIfNoVideo" />
+      :session="currentSession" :isDefaultEmojiHidden="isDefaultEmojiHidden" :isChatDisabled="isChatDisabled" :disableFloatingVideoFeedForUserIds="disableFloatingVideoFeedForUserIds" :isFloatingVideoFeedMinimizedIfNoVideo="isFloatingVideoFeedMinimizedIfNoVideo" />
   </div>
 </template>
 <script setup lang="ts">
@@ -56,6 +56,19 @@ const props = defineProps({
   },
   isFloatingVideoFeedMinimizedIfNoVideo: {
     type: Boolean
+  },
+  isDefaultEmojiHidden: {
+    type: Boolean
+  },
+  isChatDisabled: {
+    type: Boolean
+  },
+  isOneSessionPerDay: {
+    type: Boolean
+  },
+  sessionName: {
+    type: String,
+    default: ''
   }
 })
 
@@ -82,7 +95,7 @@ const isAbleToStartSession = computed(() => {
 
 onMounted(() => {
   sessionStore().setMeta(null)
-  sessionStore().setSessionable(props.sessionableId, props.sessionableType, props.isNotRecurring)
+  sessionStore().setSessionable(props.sessionableId, props.sessionableType, props.isNotRecurring, props.isOneSessionPerDay)
   sessionStore().listen(props.sessionableId, props.sessionableType)
 
   // listen to Video Room Creation

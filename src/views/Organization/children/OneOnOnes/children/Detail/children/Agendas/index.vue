@@ -1,9 +1,9 @@
 <template>
   <div class="p-4">
-    <div class="container" v-if="currentSession">
+    <div class="container" v-if="session">
       <div class="text-lg font-semibold mb-5">Meeting Agenda</div>
 
-      <div>
+      <div v-if="!isLoading">
         <Draggable
           class="relative"
           :list="agendaItems"
@@ -18,10 +18,13 @@
         </Draggable>
         <CreateAgendaItem
           ref="vCreate"
-          :agendable-id="currentSession.session_id"
+          :agendable-id="session.session_id"
           agendable-type="session"
           :order="agendaItems.length + 1"
         />
+      </div>
+      <div v-else>
+        <LoaderPlaceholder />
       </div>
     </div>
     <div v-else class="absolute-center text-center">
@@ -40,17 +43,15 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, watch, type PropType, onMounted } from 'vue'
-import { format } from 'date-fns'
+import { computed, watch, type PropType, onMounted, ref } from 'vue'
 
 // stores
-import { sessionStore } from '@/stores/session/session'
 import { agendaItemStore } from '@/stores/macro/agenda_item'
-import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 
 // types
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 import type { AgendaItem } from '@/types/Macro/AgendaItem'
+import type { Session } from '@/types/Session/Session'
 
 // common components
 import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
@@ -59,25 +60,27 @@ import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
 import CreateSession from '../../components/CreateSession.vue'
 import CreateAgendaItem from './components/Create.vue'
 import VAgendaItem from './components/AgendaItem/index.vue'
+import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
 
-defineProps({
+const props = defineProps({
   oneOnOne: {
     type: Object as PropType<OneOnOne>,
     required: true
-  }
+  },
+  session: {
+    type: Object as PropType<Session>,
+  },
 })
 
+// state
+const isLoading = ref(false)
+
 // computed
-const currentSession = computed(() =>
-  sessionStore().entries.find(
-    (i) => i.session_date === format(oneOnOneStore().currentDate, 'yyyy-MM-dd')
-  )
-)
 const agendaItems = computed(() =>
   agendaItemStore()
     .entries.filter(
       (item) =>
-        item.agenda_itemable_id === currentSession.value?.session_id &&
+        item.agenda_itemable_id === props.session?.session_id &&
         item.agenda_itemable_type === 'session'
     )
     .sort((a, b) => a.order - b.order)
@@ -96,17 +99,21 @@ function handleSorted(data: AgendaItem[]) {
 onMounted(() => {})
 
 watch(
-  () => currentSession.value?.session_id,
+  () => props.session?.session_id,
   () => {
-    if (currentSession.value) {
-      agendaItemStore().listen(currentSession.value?.session_id || 0, 'session')
+    if (props.session) {
+      agendaItemStore().listen(props.session?.session_id || 0, 'session')
+      isLoading.value = true
 
       agendaItemStore().get({
         params: {
-          agenda_itemable_id: currentSession.value?.session_id,
+          agenda_itemable_id: props.session?.session_id,
           agenda_itemable_type: 'session'
         },
         use_fetch_history: true
+      })
+      .then(() => {
+        isLoading.value = false
       })
     }
   },

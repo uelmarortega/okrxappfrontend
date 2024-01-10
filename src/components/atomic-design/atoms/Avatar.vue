@@ -1,7 +1,7 @@
 <template>
-  <img class="rounded-full border" :src="value" :style="{
-    minWidth: `${props.size}px`,
-    minHeight: `${props.size}px`,
+  <img ref="img" class="rounded-full border max-w-none" :src="value" :style="{
+    width: `${props.size}px`,
+    height: `${props.size}px`,
     fontSize: `${props.size / 2.5}px`
   }" alt="Default avatar" />
 </template>
@@ -17,13 +17,18 @@ const props = defineProps({
   size: {
     type: [Number],
     default: 32
-  }
+  },
+  placeholder: {
+    type: String,
+    default: '/images/avatar/avatar.svg'
+  },
 })
 
 const emits = defineEmits(['imageLoaded'])
 
 // state
 const isImageLoaded = ref(false)
+const img = ref<HTMLImageElement | null>()
 
 // methods
 function loadImage() {
@@ -32,6 +37,12 @@ function loadImage() {
   image.onload = () => {
     emits('imageLoaded')
     isImageLoaded.value = true
+  }
+
+  image.onerror = () => {
+    if (img.value) {
+      img.value.src = props.placeholder
+    }
   }
 
   image.src = props.value

@@ -1,6 +1,7 @@
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import { library } from '@fortawesome/fontawesome-svg-core'
 import {
+  faArrowDown,
   faArrowLeft,
   faArrowRight,
   faArrowUpRightFromSquare,
@@ -99,7 +100,6 @@ import {
   faVolumeXmark,
   faVolumeHigh,
   faFileArrowUp,
-  faTable,
   faRightToBracket,
   faFlag,
   faUserSlash,
@@ -110,7 +110,10 @@ import {
   faPlay,
   faArrowsUpDownLeftRight,
   faFilter,
-  faPenToSquare
+  faPenToSquare,
+  faFilePdf,
+  faCamera,
+  faUpload,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -191,6 +194,7 @@ import {
 } from '@fortawesome/pro-duotone-svg-icons'
 
 library.add(
+  faArrowDown,
   faForwardStepDuotone,
   faBackwardStepDuotone,
   faBoxArchiveDuotone,
@@ -357,7 +361,6 @@ library.add(
   faVolumeHigh,
   faQuestionCircleSolid,
   faFileArrowUp,
-  faTable,
   faRightToBracket,
   faFlag,
   faUserSlash,
@@ -371,7 +374,10 @@ library.add(
   faFilter,
   faPenToSquare,
   fasUserGroup,
-  fasArrowsUpDownLeftRight
+  fasArrowsUpDownLeftRight,
+  faFilePdf,
+  faCamera,
+  faUpload,
 )
 
 export default {

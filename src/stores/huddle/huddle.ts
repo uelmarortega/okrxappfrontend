@@ -7,6 +7,8 @@ import { sessionStore } from '../session/session'
 import { authStore } from '../auth'
 import { scheduleStore } from '../schedule/schedule'
 import { departmentStore } from '../department/department'
+import type { Ref } from 'vue'
+import { wordBarometerStore } from './word_barometer'
 
 export const huddleStore = defineStore('huddle', () => {
   const crud = useCrud({
@@ -18,6 +20,9 @@ export const huddleStore = defineStore('huddle', () => {
     seedRelatedModels: (huddle: any) => {
       if (huddle.huddle_users) {
         huddleUserStore().merge(huddle.huddle_users)
+      }
+      if (huddle.current_huddle_user) {
+        huddleUserStore().insert(huddle.current_huddle_user)
       }
       if(huddle.auth_huddle_user) {
         huddleUserStore().insert(huddle.auth_huddle_user)
@@ -53,13 +58,14 @@ export const huddleStore = defineStore('huddle', () => {
     crud.listen(channel_name).then((channel) => {
       if (!channel.existing) {
         huddleUserStore().listen(channel.private_channel)
+        wordBarometerStore().listen(channel.private_channel)
       }
     })
   }
 
   return {
     ...crud,
-    entries: crud.entries.value as Huddle[],
+    entries: crud.entries as Ref<Huddle[]>,
     listen
   }
 })

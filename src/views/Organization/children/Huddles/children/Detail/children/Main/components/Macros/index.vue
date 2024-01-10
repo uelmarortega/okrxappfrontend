@@ -1,112 +1,65 @@
 <template>
   <div>
-    <WidgetContainer
-      @close="isWidgetExpanded = false"
-      ref="widgetContainer"
-      :macroableId="macroableId"
-      :macroableType="macroableType"
-    />
+    <WidgetContainer @close="chatStore().isWidgetExpanded = false" ref="widgetContainer" :macroableId="macroableId"
+      :macroableType="macroableType" />
     <PerfectScrollbar class="!absolute w-full h-full p-2">
-      <router-link
-        :to="{ name: 'huddle.main.task_priorities' }"
-        custom
-        v-slot="{ isActive, href, navigate, route }"
-      >
-        <a
-          class="block relative w-full h-[40px] rounded mb-2"
-          :href="href"
-          @click="
-            (evt) => {
-              navigate(evt)
-              macroControl.updateCurrentPage(route.name)
-            }
-          "
-          :class="macroControl.getClass(route.name) + (isActive ? ' primary' : '')"
-        >
-          <TaskPriority
-            class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] dark"
-            width="50"
-          />
+      <router-link :to="{ name: 'huddle.main.task_priorities' }" custom v-slot="{ isActive, href, navigate, route }">
+        <a v-tippy="{ content: 'Task Priorities', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2"
+          :href="href" @click="(evt) => {
+            navigate(evt)
+            macroControl.updateCurrentPage(route.name)
+          }
+            " :class="macroControl.getClass(route.name) + (isActive ? ' primary' : '')">
+          <TaskPriority class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] dark" width="50" />
         </a>
       </router-link>
-      <router-link
-        :to="{ name: 'huddle.main.power_moves' }"
-        custom
-        v-slot="{ isActive, href, navigate, route }"
-      >
-        <a
-          class="block relative w-full h-[40px] rounded mb-2"
-          :href="href"
-          @click="
-            (evt) => {
-              navigate(evt)
-              macroControl.updateCurrentPage(route.name)
-            }
-          "
-          :class="macroControl.getClass(route.name) + (isActive ? ' warning' : '')"
-        >
-          <PowerMove
-            class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] dark"
-            width="50"
-          />
+      <router-link :to="{ name: 'huddle.main.power_moves' }" custom v-slot="{ isActive, href, navigate, route }">
+        <a v-tippy="{ content: 'Power Moves', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2"
+          :href="href" @click="(evt) => {
+            navigate(evt)
+            macroControl.updateCurrentPage(route.name)
+          }
+            " :class="macroControl.getClass(route.name) + (isActive ? ' warning' : '')">
+          <PowerMove class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] dark" width="50" />
         </a>
       </router-link>
-      <router-link
-        :to="{ name: 'huddle.main.kpis' }"
-        custom
-        v-slot="{ isActive, href, navigate, route }"
-      >
-        <a
-          class="block relative w-full h-[40px] rounded mb-2"
-          :href="href"
-          @click="
-            (evt) => {
-              navigate(evt)
-              macroControl.updateCurrentPage(route.name)
-            }
-          "
-          :class="macroControl.getClass(route.name)"
-        >
-          <Kpi
-            :is-active="isActive"
-            class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] dark"
-            width="20"
-          />
+      <router-link :to="{ name: 'huddle.main.kpis' }" custom v-slot="{ isActive, href, navigate, route }">
+        <a v-tippy="{ content: 'KPIs', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2"
+          :href="href" @click="(evt) => {
+            navigate(evt)
+            macroControl.updateCurrentPage(route.name)
+          }
+            " :class="macroControl.getClass(route.name)">
+          <Kpi :is-active="isActive" class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] dark"
+            width="20" />
         </a>
       </router-link>
-      <button
-        :class="{ 'text-primary': isWidgetExpanded }"
-        @click="expandWidget(!isWidgetExpanded)"
-        class="block relative w-full h-[40px] rounded mb-2 text-lg"
-      >
+      <button v-tippy="{ content: 'Team Chat', placement: 'left' }"
+        :class="[{ 'text-primary': chatStore().isWidgetExpanded }, `${macroableType}-${macroableId}-chat-indicator`]"
+        @click="expandWidget()" class="block relative w-full h-[40px] rounded mb-2 text-lg">
         <Fa :icon="['fas', 'message-lines']" class="absolute-center" />
+        <div v-if="unreadChatsCount > 0"
+          class="absolute top-[0px] right-[-0px] rounded text-sm text-white bg-danger px-1">
+          {{ unreadChatsCount > 9 ? '9+' : unreadChatsCount }}
+        </div>
       </button>
       <router-link :to="{ name: 'huddle.main.history' }" custom v-slot="{ href, navigate, route }">
-        <a
-          class="block relative w-full h-[40px] rounded mb-2 text-lg"
-          :href="href"
-          @click="
-            (evt) => {
-              navigate(evt)
-              macroControl.updateCurrentPage(route.name)
-            }
-          "
-          :class="macroControl.getClass(route.name)"
-        >
-          <Fa
-            :icon="['fal', 'clock']"
-            class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]"
-          />
+        <a v-tippy="{ content: 'Huddle History', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2 text-lg" :href="href" @click="(evt) => {
+          navigate(evt)
+          macroControl.updateCurrentPage(route.name)
+        }
+          " :class="macroControl.getClass(route.name)">
+          <Fa :icon="['fal', 'clock']" class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" />
         </a>
       </router-link>
       <div class="border-t"></div>
-      <Okrx :macroControl="macroControl"/>
+      <Okrx :macroControl="macroControl" />
     </PerfectScrollbar>
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 
 // composables
@@ -120,8 +73,10 @@ import Kpi from '@/components/atomic-design/atoms/icons/huddle/Kpi.vue'
 // relative components
 import WidgetContainer from './components/WidgetContainer/index.vue'
 import Okrx from './components/Okrx.vue'
+import { huddleStore } from '@/stores/huddle/huddle'
+import { chatStore } from '@/stores/chat/chat'
 
-defineProps({
+const props = defineProps({
   macroableId: {
     type: Number,
     required: true
@@ -135,11 +90,19 @@ defineProps({
 // state
 const macroControl = useMacroControl()
 const widgetContainer = ref<InstanceType<typeof WidgetContainer>>()
-const isWidgetExpanded = ref(false)
+
+// computed
+const unreadChatsCount = computed(() => {
+  const count = huddleStore().entries.find(i => i.huddle_id === props.macroableId)?.unread_chats_count ?? 0
+  return count
+})
 
 // methods
-function expandWidget(yes: boolean) {
-  isWidgetExpanded.value = yes
-  widgetContainer.value?.expand(yes)
+function expandWidget() {
+  chatStore().toggleChatWidget()
 }
+
+watch(() => chatStore().isWidgetExpanded, (isWidgetExpanded) => {
+  widgetContainer.value?.expand(isWidgetExpanded)
+})
 </script>

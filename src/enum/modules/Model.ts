@@ -4,6 +4,8 @@ enum Model {
   WinWinReport = 'win_win_report',
   Retrospective = 'retrospective',
   ReportOut = 'report_out',
+  User = 'user',
+  Okrx = 'okrx',
 }
 
 export default Model

@@ -14,10 +14,9 @@
           </div>
         </div>
         <div>
-          {{ retrospectiveEntries.length }}
+          {{ filterRetrospectiveEntries.length }}
         </div>
       </div>
-
       <div class="grow relative">
         <CustomScrollbar
           ref="customScrollbar"
@@ -25,21 +24,15 @@
           autoBorderBottom
           class="!absolute h-full w-full px-4 pb-4 border-gray-300"
         >
-          <RetrospectiveEntry
+          <VRetrospectiveEntry
             :retrospective-entry="retrospective_entry"
-            v-for="retrospective_entry in retrospectiveEntries"
+            :isVoteAllocationReached="isVoteAllocationReached"
+            v-for="retrospective_entry in filterRetrospectiveEntries"
             :key="retrospective_entry.retrospective_entry_id"
           />
         </CustomScrollbar>
       </div>
     </div>
-
-    <Create
-      @created="handleCreated"
-      class="mt-4"
-      :retrospectiveTab="retrospectiveTab"
-      :retrospectiveEntries="retrospectiveEntries"
-    />
   </div>
 </template>
 <script setup lang="ts">
@@ -48,35 +41,39 @@ import { computed, ref, type PropType } from 'vue'
 
 // Types
 import type { RetrospectiveTab } from '@/types/Retrospective/RetrospectiveFormat/RetrospectiveTab'
-
-// stores
-import { retrospectiveEntryStore } from '@/stores/retrospective/retrospective_entry'
+import type { RetrospectiveEntry } from '@/types/Retrospective/RetrospectiveFormat/RetrospectiveEntry'
+import type { Retrospective } from '@/types/Retrospective/Retrospective'
 
 // common components
 import CustomScrollbar from '@/components/atomic-design/atoms/CustomScrollbar.vue'
 
 // relative components
-import RetrospectiveEntry from './components/RetrospectiveEntry/index.vue'
-import Create from './components/Create.vue'
+import VRetrospectiveEntry from './components/RetrospectiveEntry/index.vue'
 
 const props = defineProps({
   retrospectiveTab: {
     type: Object as PropType<RetrospectiveTab>,
     required: true
-  }
+  },
+  retrospective: {
+    type: Object as PropType<Retrospective>,
+    required: true
+  },
+  retrospectiveEntries: {
+    type: Array as PropType<RetrospectiveEntry[]>,
+    required: true
+  },
+  isVoteAllocationReached: {
+    type: Boolean,
+  },
 })
 
 const customScrollbar = ref<InstanceType<typeof CustomScrollbar>>()
 
 // computed
-const retrospectiveEntries = computed(() =>
-  retrospectiveEntryStore().entries.filter(
+const filterRetrospectiveEntries = computed(() =>
+  props.retrospectiveEntries.filter(
     (i) => i.retrospective_tab_id === props.retrospectiveTab.retrospective_tab_id
   )
 )
-
-// methods
-function handleCreated() {
-  customScrollbar.value?.scrollToBottomMost()
-}
 </script>

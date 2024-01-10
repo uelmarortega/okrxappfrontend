@@ -53,7 +53,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed, onMounted, watch } from 'vue'
+import { ref, computed, onMounted, watch, type PropType } from 'vue'
 import { Spinner } from 'flowbite-vue'
 
 // store
@@ -67,6 +67,7 @@ import Create from '../../TaskPriorities/components/135Model/components/Group/co
 
 // relative components
 import Task from './components/Task/index.vue'
+import type { HuddleUser } from '@/types/Huddle/HuddleUser'
 
 const props = defineProps({
   userId: {
@@ -85,7 +86,7 @@ const props = defineProps({
     type: Boolean
   },
   huddleUser: {
-    type: Object,
+    type: Object as PropType<HuddleUser>,
     required: true
   },
 })

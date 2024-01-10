@@ -52,11 +52,17 @@ type Okrx = {
   active_xfactors_count: number
   retired_xfactors_count: number
   xfactors_count: number
+  unread_chats_count: number
 
   okrx_waypoints?: OkrxWaypoint[]
   okrx_entries?: OkrxEntry[]
   objective?: Okrx
   xfactors?: Okrx[]
+
+  recipient_id: number
+  recipient_count:number
+  
+  contributors_count: number
 }
 
 export type { Okrx }

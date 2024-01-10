@@ -24,6 +24,10 @@ const props = defineProps({
   readonly: {
     type: Boolean
   },
+  sessionName: {
+    type: String,
+    default: ''
+  }
 })
 
 // state
@@ -39,7 +43,7 @@ function submit(status: SessionStatus) {
 
   Swal.fire({
     title: 'Are you sure?',
-    text: 'Stop Huddle Session',
+    text: `Stop ${props.sessionName} Session`,
     icon: 'warning',
     showCancelButton: true,
     confirmButtonColor: '#3085d6',

@@ -6,6 +6,7 @@ import type { TsdFeedbackFormUser } from '@/types/TsdFeedback/TsdFeedbackFormUse
 
 // stores
 import { userStore } from '../user'
+import type { Ref } from 'vue'
 
 export const tsdFeedbackFormUserStore = defineStore('tsd_feedback_form_user', () => {
   const crud = useCrud({
@@ -22,6 +23,6 @@ export const tsdFeedbackFormUserStore = defineStore('tsd_feedback_form_user', ()
 
   return {
     ...crud,
-    entries: crud.entries.value as TsdFeedbackFormUser[]
+    entries: crud.entries as Ref<TsdFeedbackFormUser[]>
   }
 })

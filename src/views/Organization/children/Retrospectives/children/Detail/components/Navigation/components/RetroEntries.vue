@@ -32,6 +32,9 @@ import type { Retrospective } from '@/types/Retrospective/Retrospective'
 import type { Session } from '@/types/Session/Session'
 import { sessionStore } from '@/stores/session/session'
 import { retrospectiveUserStore } from '@/stores/retrospective/retrospective_user'
+import useRetrospective from '@/composables/utils/Retrospective/useRetrospective'
+import SessionStatus from '@/enum/modules/session/SessionStatus'
+import { sessionAttendanceStore } from '@/stores/session/session_attendance'
 
 const props = defineProps({
   index: {
@@ -67,8 +70,16 @@ const doneRetrospectiveUsersCount = computed(
 
 // methods
 function navigate() {
-  sessionStore().setMeta({
-    current_page: 'retrospective.entries'
-  })
+  if (props.session.status === SessionStatus.InProgress && !sessionAttendanceStore().authSessionAttendance?.meta?.is_in_control_view) {
+    if (useRetrospective().checkIfAuthCanEdit(props.retrospective)) {
+      sessionStore().setMeta({
+        current_page: 'retrospective.entries'
+      })
+    }
+  } else {
+    sessionStore().setMeta({
+      current_page: 'retrospective.entries'
+    })
+  }
 }
 </script>

@@ -1,7 +1,7 @@
 // npm dependencies
-import { format, parseISO } from 'date-fns'
+import { format, parseISO, subDays } from 'date-fns'
 import { defineStore } from 'pinia'
-import { ref } from 'vue'
+import { ref, type Ref } from 'vue'
 import axios from 'axios'
 
 // composables
@@ -15,6 +15,7 @@ import type { TaskPriority } from '@/types/Task/TaskPriority'
 
 export const taskPriorityStore = defineStore('task_priority', () => {
   const current_date = ref(format(new Date(), 'yyyy-MM-dd'))
+  const previous_date = ref(format(subDays(new Date, 1), 'yyyy-MM-dd'))
 
   const crud = useCrud({
     resource: {
@@ -142,11 +143,12 @@ export const taskPriorityStore = defineStore('task_priority', () => {
 
   return {
     ...crud,
-    entries: crud.entries.value as TaskPriority[],
+    entries: crud.entries as Ref<TaskPriority[]>,
     current_date,
+    previous_date,
     listen,
     delete: destroy,
     sort,
-    moveToSpecificDate
+    moveToSpecificDate,
   }
 })

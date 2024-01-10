@@ -138,9 +138,15 @@ export default {
             prompt += '\n[{'
             prompt += '\n"goal": "Slam dunk seats",'
             prompt += '\n"outcome": "Hire new team members from 100 to 600 by July 2023",'
+            prompt += '\n"action": "Hire",'
+            prompt += '\n"measure": "new team members",'
+            prompt += '\n"measurement_type": "number", // this can be number, percentage, or money'
+            prompt += '\n"start_value": "100", // this needs to be a number'
+            prompt += '\n"target_value": "600", // this needs to be a number'
             prompt += '\n}]'
             prompt += '\n\nGOAL - Big hairy audacious goal. Should be concise.'
             prompt += '\n\nOUTCOME - Should be measureable and composed of a verb, action, starting value and target value, and an end date.'
+            prompt += '\n\nExtract the following from the outcome: action, measure, start_value, target_value'
             prompt += '\n\n'
             prompt += 'Give suggestions in a JSON format:'
             return prompt
@@ -231,21 +237,22 @@ export default {
         },
         submit() {
             this.canceCurrentRequest()
-            this.abortController = new AbortController()
 
             this.result = ''
             this.loading = true
             this.compositePrompt = this.prompt + this.formatterPrompt
             this.currentBatchResult = ''
             openAi(this.compositePrompt, {
+                abort_controller: (controller) => {
+                    this.abortController = controller
+                },
                 stream_event: (data) => {
-                    this.result += data.choices[0].text
-                    this.currentBatchResult += data.choices[0].text
+                    this.result += data
+                    this.currentBatchResult += data
                 },
                 done: () => {
                     this.loading = false
                 },
-                signal: this.abortController.signal,
                 error: () => {
                     this.somethingWentWrong = true
                 }
@@ -253,7 +260,6 @@ export default {
         },
         moreSuggestions() {
             this.canceCurrentRequest()
-            this.abortController = new AbortController()
 
             this.loading = true
             this.compositePrompt += this.currentBatchResult
@@ -261,14 +267,16 @@ export default {
             this.compositePrompt += 'Give more suggestions in a JSON format:'
             this.currentBatchResult = ''
             openAi(this.compositePrompt, {
+                abort_controller: (controller) => {
+                    this.abortController = controller
+                },
                 stream_event: (data) => {
-                    this.result += data.choices[0].text
-                    this.currentBatchResult += data.choices[0].text
+                    this.result += data
+                    this.currentBatchResult += data
                 },
                 done: () => {
                     this.loading = false
                 },
-                signal: this.abortController.signal,
                 error: () => {
                     this.somethingWentWrong = true
                 }

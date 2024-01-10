@@ -3,7 +3,7 @@
     <div class="px-2 pb-2">
 
       <JoinBtn class="mb-3" :sessionableId="schedule.scheduleable_id" :sessionableType="schedule.scheduleable_type"
-        :date="date" />
+        :date="date" :sessionName="sessionName" />
 
       <div v-if="schedule.is_recurring">
         <div class="text-sm text-gray-500">Frequency</div>
@@ -34,7 +34,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref, type PropType, onBeforeMount, nextTick } from 'vue';
+import { ref, type PropType, onBeforeMount, nextTick, computed } from 'vue';
 import { format } from 'date-fns';
 
 // composables
@@ -82,6 +82,23 @@ const emits = defineEmits(['loaded', 'hidePopover'])
 // state
 const isLoading = ref(true)
 const removeScheduleDialog = ref<InstanceType<typeof RemoveScheduleDialog>>()
+
+// computed
+const sessionName = computed(() => {
+  switch (props.schedule.scheduleable_type) {
+    case Model.Huddle:
+      return 'Huddle'
+    case Model.OneOnOne:
+      return '1on1'
+    case Model.WinWinReport:
+      return 'WIN:WIN Report'
+    case Model.Retrospective:
+      return 'Retrospective'
+    case Model.ReportOut:
+      return 'Report Out'
+  }
+  return
+})
 
 // methods
 async function fetch() {

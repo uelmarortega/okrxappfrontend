@@ -11,7 +11,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
 
 // stores
 import { agendaItemStore } from '@/stores/macro/agenda_item'
@@ -60,4 +60,8 @@ function reset() {
   form.value.agenda_itemable_type = props.agendableType
   form.value.order = props.order
 }
+
+onMounted(() => {
+  reset()
+})
 </script>

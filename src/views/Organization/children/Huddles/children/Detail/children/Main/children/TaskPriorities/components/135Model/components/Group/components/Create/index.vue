@@ -24,7 +24,7 @@
             <Fa icon="fas fa-search" :class="{ 'text-primary': isSelectingTask }" />
           </div>
           <InfiniteScroll v-if="isShowSearchResults && isSelectingTask" :query="taskQuery" :store="taskStore()"
-            identifier-field="task_id" class="!absolute w-full max-h-[300px] top-full translate-y-[1px]">
+            identifier-field="task_id" class="!absolute w-full max-h-[300px] top-full translate-y-[1px] bg-white z-20 shadow-sm">
             <template v-slot:body="item">
               <TaskItem class="cursor-pointer hover:bg-gray-100" @click="selectTask(item)" :task="item" />
             </template>
@@ -63,19 +63,19 @@
         :triggerElId="`${priority}-${huddleUser.user_id}`" />
     </div>
 
-    <PowerMoves ref="powerMoves" :form="formTaskPowerMove" @submit-okrx-ids="submit" />
+    <PowerMoves ref="powerMoves" :form="formTaskPowerMove" :huddleUser="huddleUser" @submit-okrx-ids="submit" />
 
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, onMounted, ref, nextTick, watchEffect } from 'vue'
+import { computed, onMounted, ref, nextTick, watchEffect, type PropType } from 'vue'
 import { Button } from 'flowbite-vue'
 import { onClickOutside } from '@vueuse/core'
 import { Spinner } from 'flowbite-vue'
 
-// lib
-import Form from '@/lib/Form'
+// types
+import type { HuddleUser } from '@/types/Huddle/HuddleUser'
 
 // store
 import { taskStore } from '@/stores/task/task'
@@ -103,7 +103,7 @@ const props = defineProps({
     required: true
   },
   huddleUser: {
-    type: Object,
+    type: Object as PropType<HuddleUser>,
     required: true
   },
   order: {
@@ -248,6 +248,10 @@ function submit() {
 
 function reset() {
   form.value.reset()
+  form.value.priority_date = props.priorityDate
+  form.value.priority = props.priority
+  form.value.user_id = props.huddleUser.user_id
+  form.value.huddle_id = props.huddleUser.huddle_id
   isSelectingTask.value = false
 }
 

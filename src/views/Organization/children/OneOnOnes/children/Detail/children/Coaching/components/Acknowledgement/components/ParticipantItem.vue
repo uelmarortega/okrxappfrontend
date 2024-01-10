@@ -1,0 +1,187 @@
+<template>
+  <div>
+    <div class="flex">
+      <div class="mr-2">
+        <Button class="py-[0.5rem]" :disabled="props.form.busy || !isCurrentUser" @click="handleAcknowledgement"
+          :class="isAcknowledged && acknowledgedAt ? 'text-white bg-success hover:bg-green-600 focus-ring-4' : 'border !text-gray-700 border-gray-500 bg-light hover:bg-gray-300 hover:bg-gray-300'">
+          <Fa class="mr-1" :icon="['fal', 'check']" v-if="!props.form.busy" />
+          <Spinner v-else class="mr-1" /> Acknowledge
+        </Button>
+      </div>
+
+      <div class="flex">
+        <div class="member" v-if="user">
+          <UserAvatar :id="oneOnOneUser.one_on_one_user_id" class="rounded-full hover:ring-2 hover:ring-green-300"
+            :size="32" :user="user" v-tippy="{
+              content: `<span class='capitalize text-sm'>${user.profile?.full_name} </br>(${role}) </span>`,
+              placement: 'top'
+            }" />
+        </div>
+
+        <div class="ml-3" v-if="user">
+          <div class="font-medium text-left">
+            {{ user.profile?.full_name }}
+          </div>
+          <div class="text-slate-400 text-sm text-ellipsis overflow-hidden text-left">
+            {{ user.profile?.role || 'Unassigned' }}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div v-if="isAcknowledged && acknowledgedAt" class="text-sm"> on {{ acknowledgedAt }}</div>
+
+    <SignatureModal ref="signature" @truly-signed="approve" />
+
+  </div>
+</template>
+<script setup lang="ts">
+// npm dependencies
+import { ref, type PropType, computed } from 'vue'
+import Swal from 'sweetalert2'
+import { format, parseISO } from 'date-fns'
+import { Button, Spinner } from 'flowbite-vue'
+
+// types
+import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
+
+// store
+import { userStore } from '@/stores/user'
+import { authStore } from '@/stores/auth'
+
+// atomic components
+import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
+
+// relative components
+import SignatureModal from './Signature/index.vue'
+
+const props = defineProps({
+  oneOnOneUser: {
+    type: Object as PropType<OneOnOneUser>,
+    required: true
+  },
+  role: {
+    type: String,
+    required: true
+  },
+  form: {
+    type: Object,
+    required: true
+  },
+  coachingLog: {
+    type: Object
+  },
+  session: {
+    type: Object
+  },
+})
+
+const emits = defineEmits(['storeSession', 'updateSession'])
+const signature: any = ref(null)
+
+//computed
+const user = computed(() =>
+  userStore().entries.find((i: any) => i.user_id == props.oneOnOneUser.user_id)
+)
+const isCurrentUser = computed(() => authStore().user_id == user.value?.user_id)
+const isAcknowledged = computed(() => {
+  if (props.role == 'Leader') {
+    return props.coachingLog?.leader_acknowledged || false
+  } else {
+    return props.coachingLog?.member_acknowledged || false
+  }
+})
+const acknowledgedAt = computed(() => {
+  if (props.role == 'Leader') {
+    return format(parseISO(props.coachingLog?.leader_acknowledged_at), 'd MMM y, h:mm a')
+  } else {
+    return format(parseISO(props.coachingLog?.member_acknowledged_at), 'd MMM y, h:mm a')
+  }
+})
+
+function handleAcknowledgement() {
+  if (isAcknowledged.value) {
+    unacknowledge()
+  } else {
+    acknowledge()
+  }
+}
+
+function acknowledge() {
+  Swal.fire({
+    title: `Acknowledge`,
+    text: 'Are you sure to acknowledge this coaching?',
+    icon: 'info',
+    showCancelButton: true,
+    confirmButtonColor: '#3085d6',
+    cancelButtonColor: '#d33',
+    confirmButtonText: 'Confirm',
+    showLoaderOnConfirm: true,
+    allowOutsideClick: () => !Swal.isLoading()
+  }).then((result) => {
+    if (result.isConfirmed) {
+
+      //show signature modal
+      signature.value.show()
+      Swal.close()
+    }
+  })
+}
+
+function unacknowledge() {
+  Swal.fire({
+    title: `Unacknowledge`,
+    text: 'Are you sure to unacknowledge this coaching?',
+    icon: 'info',
+    showCancelButton: true,
+    confirmButtonColor: '#3085d6',
+    cancelButtonColor: '#d33',
+    confirmButtonText: 'Confirm',
+    showLoaderOnConfirm: true,
+    allowOutsideClick: () => !Swal.isLoading()
+  }).then((result) => {
+    if (result.isConfirmed) {
+
+      approve()
+      Swal.close()
+    }
+  })
+}
+
+function approve() {
+  if (!props.session) {
+    emits('storeSession')
+  } else {
+    setTimeout(() => {
+      switch (props.role) {
+        case 'Leader':
+          setLeaderAcknowledged()
+          break
+        case 'Member':
+          setMemberAcknowledged()
+          break
+      }
+      emits('updateSession')
+    }, 100)
+  }
+}
+
+function setLeaderAcknowledged() {
+  props.form.leader_acknowledged = !isAcknowledged.value
+}
+
+function setMemberAcknowledged() {
+  props.form.member_acknowledged = !isAcknowledged.value
+}
+
+
+</script>
+
+<style lang="scss" scoped>
+.member {
+  position: relative;
+
+  &:hover {
+    z-index: 1;
+  }
+}
+</style>

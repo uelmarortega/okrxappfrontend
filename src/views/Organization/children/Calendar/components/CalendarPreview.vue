@@ -10,7 +10,7 @@
 import { scheduleStore } from '@/stores/schedule/schedule';
 import { timerStore } from '@/stores/timer';
 import { endOfWeek, isSameMonth, startOfWeek } from 'date-fns';
-import { computed, ref, watch } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 
 const props = defineProps({
   view: {
@@ -85,15 +85,22 @@ function handleMove(evt: any) {
     scheduleStore().setCurrentDate(evt[0].monthComps.firstDayOfMonth)
   }
 }
-
-// watch
-watch(() => scheduleStore().currentDate, () => {
-  if (!isSameMonth(scheduleStore().currentDate, calendar.value.pages[0].monthComps.firstDayOfMonth)) {
-    calendar.value.move({
+function setCalendar() {
+  if (!isSameMonth(scheduleStore().currentDate, calendar.value?.pages[0].monthComps.firstDayOfMonth)) {
+    calendar.value?.move({
       month: scheduleStore().currentDate.getMonth() + 1,
       year: scheduleStore().currentDate.getFullYear()
     })
   }
+}
+
+onMounted(() => {
+  setCalendar()
+})
+
+// watch
+watch(() => scheduleStore().currentDate, () => {
+  setCalendar()
 })
 </script>
 

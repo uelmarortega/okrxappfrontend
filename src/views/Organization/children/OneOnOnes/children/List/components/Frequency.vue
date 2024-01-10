@@ -1,9 +1,14 @@
 <template>
-  <div v-if="!isRecurring">
-    <span>Once on {{ useDateFormatter().formatDate(dateStringNotRecurring) }}</span>
+  <div v-if="schedule">
+    <div v-if="!isRecurring">
+      <span>Once on {{ useDateFormatter().formatDate(dateStringNotRecurring) }}</span>
+    </div>
+    <div v-else>
+      {{ frequencyString }}
+    </div>
   </div>
-  <div v-else>
-    {{ frequencyString }}
+  <div v-else class="text-gray-400">
+    No schedule
   </div>
 </template>
 <script setup lang="ts">
@@ -15,6 +20,8 @@ import GetFrequencyString from '@/lib/Schedule/GetFrequencyString'
 
 // composables
 import { useDateFormatter } from '@/composables/utils/useDateFormatter'
+import { scheduleStore } from '@/stores/schedule/schedule';
+import Model from '@/enum/modules/Model';
 
 // props
 const props = defineProps({
@@ -25,7 +32,8 @@ const props = defineProps({
 })
 
 // computed
-const frequencyString = computed(() => GetFrequencyString(props.oneOnOne.schedule))
-const dateStringNotRecurring = computed(() => props.oneOnOne.schedule?.start_date)
-const isRecurring = computed(() => props.oneOnOne.schedule?.is_recurring)
+const schedule = computed(() => scheduleStore().entries.find(i => i.scheduleable_type === Model.OneOnOne && i.scheduleable_id === props.oneOnOne.one_on_one_id))
+const frequencyString = computed(() => GetFrequencyString(schedule.value))
+const dateStringNotRecurring = computed(() => schedule.value?.start_date || '')
+const isRecurring = computed(() => schedule.value?.is_recurring)
 </script>

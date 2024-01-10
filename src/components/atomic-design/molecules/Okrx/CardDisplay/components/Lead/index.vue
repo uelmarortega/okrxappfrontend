@@ -1,8 +1,9 @@
 <template>
   <div>
     <div class="relative bg-white">
-      <div class="flex p-2">
-        <div class="ml-auto" v-tippy="'Finish'">
+      <div class="flex p-2 cursor-pointer">
+        <div class="w-full"></div>
+        <div class="ml-auto" v-tippy="'Finish'"  >
           <!-- Cumulative Value -->
           {{
             useOkrxMeasurementType().getValueWithMeasurementTypeStr(
@@ -82,6 +83,8 @@ const props = defineProps({
     required: true
   }
 })
+
+
 
 // state
 const selectedWaypoint = ref<OkrxWaypoint>()

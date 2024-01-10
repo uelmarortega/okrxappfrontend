@@ -23,6 +23,9 @@ import { computed, type PropType } from 'vue'
 import type { Retrospective } from '@/types/Retrospective/Retrospective'
 import type { Session } from '@/types/Session/Session'
 import { sessionStore } from '@/stores/session/session'
+import useRetrospective from '@/composables/utils/Retrospective/useRetrospective';
+import SessionStatus from '@/enum/modules/session/SessionStatus';
+import { sessionAttendanceStore } from '@/stores/session/session_attendance';
 
 const props = defineProps({
   index: {
@@ -49,8 +52,16 @@ const isDone = computed(() => props.index < props.currentStepIndex)
 
 // methods
 function navigate() {
-  sessionStore().setMeta({
-    current_page: 'retrospective.action_items'
-  })
+  if (props.session.status === SessionStatus.InProgress && !sessionAttendanceStore().authSessionAttendance?.meta?.is_in_control_view) {
+    if (useRetrospective().checkIfAuthCanEdit(props.retrospective)) {
+      sessionStore().setMeta({
+        current_page: 'retrospective.action_items'
+      })
+    }
+  } else {
+    sessionStore().setMeta({
+      current_page: 'retrospective.action_items'
+    })
+  }
 }
 </script>

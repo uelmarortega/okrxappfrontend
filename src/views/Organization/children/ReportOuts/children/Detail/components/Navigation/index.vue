@@ -53,7 +53,7 @@
           <div v-if="isActive" class="w-full h-[2px] bg-primary absolute left-0 bottom-0"></div>
         </a>
       </router-link>
-      <router-link :to="{ name: 'report_outs.kpis' }" custom v-slot="{ route, isActive, href, navigate }">
+      <router-link v-if="user" :to="{ name: 'report_outs.kpis' }" custom v-slot="{ route, isActive, href, navigate }">
         <a class="block relative p-3" :href="href" @click="(evt) => {
             navigate(evt)
             macroControl.updateCurrentPage(route.name)

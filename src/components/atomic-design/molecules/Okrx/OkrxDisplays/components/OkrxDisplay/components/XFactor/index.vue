@@ -19,6 +19,7 @@
       <div class="options absolute right-[10px] top-[50%] translate-y-[-50%] z-10">
         <div class="flex space-x-3">
           <Converter :okrx="okrx" v-if="showConvertButton" />
+          <Comments :okrx="okrx" />
           <Options :okrx="okrx" />
         </div>
       </div>
@@ -42,6 +43,7 @@ import type { Okrx } from '@/types/Okrx/Okrx'
 // common components
 import XFactorIcon from '@/components/atomic-design/atoms/icons/okrx/XFactor.vue'
 import CardDisplay from '@/components/atomic-design/molecules/Okrx/CardDisplay/index.vue'
+import Comments from '@/components/atomic-design/molecules/Okrx/Brainstorm/components/Okrx/components/ObjectiveStatement/components/Comments/index.vue'
 
 // relative components
 import Options from './components/Options.vue'

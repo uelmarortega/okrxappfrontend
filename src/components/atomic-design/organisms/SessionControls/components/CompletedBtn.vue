@@ -21,8 +21,9 @@
 <script setup lang="ts">
 // npm dependencies
 import { sessionStore } from '@/stores/session/session'
-import { ref } from 'vue'
+import { ref, type PropType } from 'vue'
 import { Dropdown, ListGroup, ListGroupItem } from 'flowbite-vue'
+import type { Session } from '@/types/Session/Session';
 
 const props = defineProps({
   sessionableId: {
@@ -36,6 +37,17 @@ const props = defineProps({
   readonly: {
     type: Boolean,
   },
+  session: {
+    type: Object as PropType<Session>,
+    required: true
+  },
+  isOneSessionPerDay: {
+    type: Boolean
+  },
+  sessionName: {
+    type: String,
+    default: ''
+  }
 })
 
 const emits = defineEmits(['started'])
@@ -57,7 +69,7 @@ function submit() {
 
   Swal.fire({
     title: 'Are you sure?',
-    text: 'Reconduct Huddle Session',
+    text: `Reconduct ${props.sessionName} Session`,
     icon: 'warning',
     showCancelButton: true,
     confirmButtonColor: '#3085d6',
@@ -66,6 +78,9 @@ function submit() {
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading(),
     preConfirm: () => {
+      if (props.isOneSessionPerDay && props.session) {
+        return sessionStore().patch(props.session.session_id, forms.value)
+      }
       return sessionStore().post(forms.value)
     }
   }).then((result) => {
