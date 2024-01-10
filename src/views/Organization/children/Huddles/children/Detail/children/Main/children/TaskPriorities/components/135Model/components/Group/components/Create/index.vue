@@ -24,7 +24,8 @@
             <Fa icon="fas fa-search" :class="{ 'text-primary': isSelectingTask }" />
           </div>
           <InfiniteScroll v-if="isShowSearchResults && isSelectingTask" :query="taskQuery" :store="taskStore()"
-            identifier-field="task_id" class="!absolute w-full max-h-[300px] top-full translate-y-[1px]">
+            identifier-field="task_id"
+            class="!absolute w-full max-h-[300px] top-full translate-y-[1px] bg-white border border-gray !z-50">
             <template v-slot:body="item">
               <TaskItem class="cursor-pointer hover:bg-gray-100" @click="selectTask(item)" :task="item" />
             </template>
@@ -36,8 +37,8 @@
               <DueDateSettings class="mr-2" :form="formTaskPowerMove" />
               <PrioritySettings class="mr-2" :formTaskPowerMove="formTaskPowerMove" :form="form" />
               <div class="point-this">
-                <img :src="`/src/assets/images/icons/chart-${formTaskPowerMove.okrx_ids > 0 ? 'colored' : 'gray'}.svg`"
-                  width="15" @click="showBrainstormSelector" />
+                <OKRxIcon :is-active="formTaskPowerMove.okrx_ids > 0 ? true : false" width="15"
+                  @click="showBrainstormSelector" />
               </div>
             </div>
           </div>
@@ -92,6 +93,7 @@ import ErrorIndicator from './components/ErrorIndicator.vue'
 import PowerMoves from './components/PowerMoves/index.vue'
 import PrioritySettings from './components/PowerMoves/components/Settings/Priority.vue'
 import DueDateSettings from './components/PowerMoves/components/Settings/DueDate/index.vue'
+import OKRxIcon from '@/components/atomic-design/atoms/icons/huddle/OKRx.vue'
 
 const props = defineProps({
   priority: {
