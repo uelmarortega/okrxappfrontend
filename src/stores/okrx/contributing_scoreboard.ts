@@ -4,14 +4,17 @@ import { ref } from 'vue'
 import axios from 'axios'
 import { okrxWaypointStore } from '@/stores/okrx/okrx_waypoint'
 import { okrxEntryStore } from './okrx_entry'
+import { huddleStore } from '../huddle/huddle'
 
-export const contributingScoreboardStore = defineStore('contributingScoreboard', () => {
+export const contributingScoreboardStore = defineStore('contributing_scoreboard', () => {
 
     const unick_zoom = ref<any>(null)
     const adding_contributor = ref<any>(null)
     const adding_recipient = ref<any>(null)
     const canvas_starting_point = ref<any>(null)
     const selected_scoreboard = ref<any>(null)
+    const selected_year = ref<any>(null)
+    const selected_quarter = ref<any>(null)
     const busy = ref<any>(null)
 
     canvas_starting_point.value = canvas_starting_point.value  ? okrxStore().entries.find((i) => i.okrx_id === canvas_starting_point.value?.okrx_id) : null
@@ -30,6 +33,10 @@ export const contributingScoreboardStore = defineStore('contributingScoreboard',
             if(i.okrx_entries) {
               okrxEntryStore().merge(i.okrx_entries)
             }
+
+            if(i.huddle) {
+              huddleStore().merge(i.huddle)
+            }
           })
           resolve(data)
         })
@@ -46,6 +53,8 @@ export const contributingScoreboardStore = defineStore('contributingScoreboard',
         adding_recipient,
         canvas_starting_point,
         selected_scoreboard,
+        selected_year,
+        selected_quarter,
         busy,
         
         fetchHierarchy

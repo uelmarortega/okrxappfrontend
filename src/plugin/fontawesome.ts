@@ -109,6 +109,8 @@ import {
   faTowerBroadcast,
   faPlay,
   faArrowsUpDownLeftRight,
+  faFilter,
+  faPenToSquare,
   faFilePdf,
   faCamera,
   faUpload,
@@ -178,6 +180,8 @@ import {
   faThumbsUp as faThumbsUpSolid,
   faQuestionCircle as faQuestionCircleSolid,
   faUserPlus as faUserPlusSolid,
+  faUserGroup as fasUserGroup,
+  faArrowsUpDownLeftRight as fasArrowsUpDownLeftRight
 } from '@fortawesome/pro-solid-svg-icons'
 
 import {
@@ -186,7 +190,7 @@ import {
   faMessages as faMessagesDuotone,
   faNotes as faNotesDuotone,
   faForwardStep as faForwardStepDuotone,
-  faBackwardStep as faBackwardStepDuotone
+  faBackwardStep as faBackwardStepDuotone,
 } from '@fortawesome/pro-duotone-svg-icons'
 
 library.add(
@@ -367,6 +371,10 @@ library.add(
   faTowerBroadcast,
   faPlay,
   faArrowsUpDownLeftRight,
+  faFilter,
+  faPenToSquare,
+  fasUserGroup,
+  fasArrowsUpDownLeftRight,
   faFilePdf,
   faCamera,
   faUpload,
