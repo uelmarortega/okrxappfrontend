@@ -84,7 +84,9 @@ onMounted(() => {
 watch(
   () => props.session,
   () => {
-    noteStore().listen(props.session?.session_id || 0, 'session')
-  }
+    if (props.session)
+      noteStore().listen(props.session?.session_id || 0, 'session')
+  },
+  { immediate: true }
 )
 </script>
