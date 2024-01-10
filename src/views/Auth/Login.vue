@@ -19,9 +19,12 @@ import { onMounted } from 'vue'
 
 // store
 import { authStore } from '@/stores/auth'
+import { useRoute } from 'vue-router';
+
+const route = useRoute()
 
 onMounted(async () => {
-  const url = await authStore().getRedirectUrl(import.meta.env.VITE_USE_GOTEAM_APP_LOGIN !== 'true')
+  const url = await authStore().getRedirectUrl(import.meta.env.VITE_USE_GOTEAM_APP_LOGIN !== 'true' || route.query.use_fall_back === 'true')
   window.location.href = url
 })
 </script>
