@@ -1,6 +1,6 @@
 <template>
   <div class="flex items-center justify-end">
-    <JoinBtn :sessionableId="huddle.huddle_id" :sessionableType="Model.Huddle" />
+    <JoinBtn :sessionableId="huddle.huddle_id" :sessionableType="Model.Huddle" sessionName="Huddle" />
     <router-link :to="{ name: 'huddle.main', params: { huddle_id: huddle.huddle_id } }"
       class="whitespace-nowrap border px-3 py-1 rounded text-primary bg-white">
       View

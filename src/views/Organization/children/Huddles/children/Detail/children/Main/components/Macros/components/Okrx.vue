@@ -1,7 +1,7 @@
 <template>
   <div>
     <router-link :to="{ name: 'huddle.main.okrxs' }" custom v-slot="{ isActive, href, navigate, route }">
-      <a class="block relative w-full h-[40px] rounded mb-2 text-lg" :href="href" @click="(evt) => {
+      <a v-tippy="{ content: 'OKRx Scoreboards', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2 text-lg" :href="href" @click="(evt) => {
           navigate(evt)
           macroControl.updateCurrentPage(route.name)
         }
@@ -12,7 +12,7 @@
     </router-link>
 
     <router-link :to="{ name: 'huddle.main.okrxs', query: { sub: 'chatgpt' } }" custom v-slot="{ isActive, href, navigate, route }">
-      <a class="block relative w-[35px] h-[35px] rounded mb-2 text-lg mx-auto" :href="href" @click="(evt) => {
+      <a v-tippy="{ content: 'OKRx Generator', placement: 'left' }" class="block relative w-[35px] h-[35px] rounded mb-2 text-lg mx-auto" :href="href" @click="(evt) => {
           navigate(evt)
           macroControl.updateCurrentPage(route.name)
         }

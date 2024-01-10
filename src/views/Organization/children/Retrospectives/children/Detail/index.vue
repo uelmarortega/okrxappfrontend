@@ -22,6 +22,7 @@
           :role="authRetrospectiveUser?.role || 'guest'"
           :sessionableId="retrospective.retrospective_id"
           sessionableType="retrospective"
+          session-name="Retrospective"
         />
       </div>
     </div>

@@ -3,7 +3,7 @@
     <div class="container" v-if="currentSession">
       <div class="text-lg font-semibold mb-5">Meeting Agenda</div>
 
-      <div>
+      <div v-if="!isLoading">
         <Draggable
           class="relative"
           :list="agendaItems"
@@ -23,6 +23,9 @@
           :order="agendaItems.length + 1"
         />
       </div>
+      <div v-else>
+        <LoaderPlaceholder />
+      </div>
     </div>
     <div v-else class="absolute-center text-center">
       <div class="text-primary mb-3">
@@ -40,7 +43,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, watch, type PropType, onMounted } from 'vue'
+import { computed, watch, type PropType, onMounted, ref } from 'vue'
 import { format } from 'date-fns'
 
 // stores
@@ -59,6 +62,7 @@ import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
 import CreateSession from '../../components/CreateSession.vue'
 import CreateAgendaItem from './components/Create.vue'
 import VAgendaItem from './components/AgendaItem/index.vue'
+import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
 
 defineProps({
   oneOnOne: {
@@ -66,6 +70,9 @@ defineProps({
     required: true
   }
 })
+
+// state
+const isLoading = ref(false)
 
 // computed
 const currentSession = computed(() =>
@@ -100,6 +107,7 @@ watch(
   () => {
     if (currentSession.value) {
       agendaItemStore().listen(currentSession.value?.session_id || 0, 'session')
+      isLoading.value = true
 
       agendaItemStore().get({
         params: {
@@ -107,6 +115,9 @@ watch(
           agenda_itemable_type: 'session'
         },
         use_fetch_history: true
+      })
+      .then(() => {
+        isLoading.value = false
       })
     }
   },

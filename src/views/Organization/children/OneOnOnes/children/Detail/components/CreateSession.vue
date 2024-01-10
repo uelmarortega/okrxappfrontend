@@ -21,6 +21,8 @@ import SessionStatus from '@/enum/modules/session/SessionStatus'
 
 // stores
 import { sessionStore } from '@/stores/session/session'
+import { format } from 'date-fns'
+import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 
 const props = defineProps({
   oneOnOne: {
@@ -34,16 +36,18 @@ const props = defineProps({
 })
 
 // states
-const form = ref<Form>(
+const form = ref(
   new Form({
     sessionable_id: null,
     sessionable_type: 'one_on_one',
-    status: SessionStatus.Pending
+    status: SessionStatus.Pending,
+    session_date: null
   })
 )
 
 // methods
 function createSession() {
+  form.value.session_date = format(oneOnOneStore().currentDate, 'yyyy-MM-dd')
   sessionStore().post(form.value)
 }
 

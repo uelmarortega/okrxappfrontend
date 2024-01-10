@@ -150,11 +150,12 @@ watch(
   }
 )
 
+let debounceTimeout: any
+
 // initialize components based on data attribute selectors
 onMounted(() => {
   initFlowbite()
 
-  let debounceTimeout: any
 
   editor.value = new Editor({
     content: props.modelValue,
@@ -189,6 +190,7 @@ onMounted(() => {
         debounceTimeout = setTimeout(() => {
           emits('update:modelValue', content)
           emits('change', content)
+          debounceTimeout = null
         }, props.debounce)
       } else {
         emits('update:modelValue', content)
@@ -208,6 +210,12 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   editor.value?.destroy()
+
+  if (debounceTimeout) {
+    clearTimeout(debounceTimeout)
+    emits('update:modelValue', editor.value?.getHTML())
+    emits('change', editor.value?.getHTML())
+  }
 })
 
 // methods
