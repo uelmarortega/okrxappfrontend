@@ -1,8 +1,9 @@
 <template>
   <div class="flex items-center justify-end">
-    <JoinBtn dontShowCompleted :sessionableId="retrospective.retrospective_id" :sessionableType="Model.Retrospective" isNotRecurring sessionName="Retrospective" />
+    <JoinBtn dontShowCompleted :sessionableId="retrospective.retrospective_id" :sessionableType="Model.Retrospective"
+      isNotRecurring sessionName="Retrospective" />
     <router-link :to="{ name: 'retrospective', params: { retrospective_id: retrospective.retrospective_id } }"
-      class="whitespace-nowrap border px-3 py-1 rounded text-primary bg-white">
+      class="whitespace-nowrap border px-3 py-1 rounded text-primary bg-white ml-2">
       View
       <Fa class="ml-2" :icon="['fal', 'arrow-right']" />
     </router-link>

@@ -2,7 +2,7 @@
   <div class="flex items-center justify-end">
     <JoinBtn :sessionableId="oneOnOne.one_on_one_id" :sessionableType="Model.OneOnOne" sessionName="1on1" />
     <router-link :to="{ name: 'one_on_one.main', params: { one_on_one_id: oneOnOne.one_on_one_id } }"
-      class="whitespace-nowrap border px-3 py-1 rounded text-primary bg-white">
+      class="whitespace-nowrap border px-3 py-1 rounded text-primary bg-white ml-2">
       View
       <Fa class="ml-2" :icon="['fal', 'arrow-right']" />
     </router-link>
