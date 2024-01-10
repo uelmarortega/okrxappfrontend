@@ -36,61 +36,34 @@
                   </div>
                 </div>
                 <div>
-                  <Fa
-                    :icon="['fal', 'lock']"
-                    v-if="row.user_id === authStore().user?.user_id"
-                  />
-                  <Fa
-                    :icon="['fal', 'trash-alt']"
-                    @click="removeCollaborator(row.user_id)"
-                    class="text-red-500 cursor-pointer"
-                    v-else
-                  />
+                  <Fa :icon="['fal', 'lock']" v-if="row.user_id === authStore().user?.user_id" />
+                  <Fa :icon="['fal', 'trash-alt']" @click="removeCollaborator(row.user_id)"
+                    class="text-red-500 cursor-pointer" v-else />
                 </div>
               </div>
             </td>
             <td class="border text-center align-middle py-2 px-4">
-              <Radio
-                class="justify-center"
-                :name="`permission_for_user_${row.user_id}`"
-                v-model="row.permission"
-                :value="row.permission"
-                :checked="row.permission === 'read'"
-                :disabled="row.user_id === authStore().user?.user_id"
-              />
+              <Radio class="justify-center" :name="`permission_for_user_${row.user_id}`" v-model="row.permission"
+                :value="row.permission" :checked="row.permission === 'read'"
+                :disabled="row.user_id === authStore().user?.user_id" />
             </td>
             <td class="border text-center py-2 px-4">
-              <Radio
-                class="justify-center"
-                :name="`permission_for_user_${row.user_id}`"
-                v-model="row.permission"
-                :value="row.permission"
-                :checked="row.permission === 'write'"
-                :disabled="row.user_id === authStore().user?.user_id"
-              />
+              <Radio class="justify-center" :name="`permission_for_user_${row.user_id}`" v-model="row.permission"
+                :value="row.permission" :checked="row.permission === 'write'"
+                :disabled="row.user_id === authStore().user?.user_id" />
             </td>
           </template>
         </Table>
       </div>
       <div>
-        <button
-          v-if="isClicked === false"
-          type="button"
-          @click="isClicked = true"
-          class="border border-blue-600 px-2.5 py-1.5 text-blue-600 rounded-md hover:bg-blue-600 hover:text-white transition ease-in"
-        >
+        <button v-if="isClicked === false" type="button" @click="isClicked = true"
+          class="border border-blue-600 px-2.5 py-1.5 text-blue-600 rounded-md hover:bg-blue-600 hover:text-white transition ease-in">
           <Fa :icon="['fal', 'plus']" />
           Add
         </button>
-        <SearchSelect
-          v-if="isClicked"
-          ref="collaboratorSelect"
-          label="Team Member"
-          @selectedItem="handleCollaboratorSelected"
-          :exclude-user-ids="
-            form.collaborators.map((collaborator: any) => collaborator.user_id)
-          "
-        />
+        <SearchSelect v-if="isClicked" ref="collaboratorSelect" label="Team Member"
+          @selectedItem="handleCollaboratorSelected" :exclude-user-ids="form.collaborators.map((collaborator: any) => collaborator.user_id)
+            " />
       </div>
     </div>
   </div>
@@ -121,14 +94,14 @@ const isClicked = ref(false)
 const collaboratorSelect = ref<typeof SearchSelect | null>(null)
 
 function handleCollaboratorSelected(user: User) {
-  if(props.form.errors.has('collaborators')) {
+  if (props.form.errors.has('collaborators')) {
     props.form.errors.clear('collaborators')
   }
 
   props.form.collaborators.push({
     user_id: user.user_id,
     permission: 'write',
-    role: null,
+    role: 'collaborator',
     user: user
   })
 

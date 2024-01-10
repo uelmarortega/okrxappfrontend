@@ -2,32 +2,14 @@
   <div class="flex mt-5">
     <Select v-model="selectedGroup" :options="groupOption" size="sm" has-appended />
     <div class="grow">
-      <input
-        type="text"
-        v-if="selectedGroup === 'custom'"
-        @keydown.enter.prevent="handleCustomSelect"
-        class="block w-full h-[33.2px] px-2 py-1 text-sm text-gray-900 border rounded-r-md focus:border-none focus-visible:outline-none focus:ring-2 focus:ring-blue-300"
-      />
-      <SearchSelect
-        v-if="selectedGroup === 'individual'"
-        ref="individualSelect"
-        label="Team Member"
-        size="sm"
-        @selectedItem="handleSelectTeamMember"
-        @keydown.enter.prevent="handleSelectTeamMember"
-        :exclude-user-ids="selectedUserIds"
-        has-appended
-      />
-      <HuddleSearchSelect
-        v-if="selectedGroup === 'huddle'"
-        ref="huddleSelect"
-        id="client"
-        @selected-item="handleSelectHuddle"
-        @keydown.enter.prevent="handleSelectHuddle"
-        :exclude-huddle-ids="selectedUserIds"
-        useSlot
-        has-appended
-      >
+      <input type="text" v-if="selectedGroup === 'custom'" @keydown.enter.prevent="handleCustomSelect"
+        class="block w-full h-[33.2px] px-2 py-1 text-sm text-gray-900 border rounded-r-md focus:border-none focus-visible:outline-none focus:ring-2 focus:ring-blue-300" />
+      <SearchSelect v-if="selectedGroup === 'individual'" ref="individualSelect" label="Team Member" size="sm"
+        @selectedItem="handleSelectTeamMember" @keydown.enter.prevent="handleSelectTeamMember"
+        :exclude-user-ids="selectedUserIds" has-appended />
+      <HuddleSearchSelect v-if="selectedGroup === 'huddle'" ref="huddleSelect" id="client"
+        @selected-item="handleSelectHuddle" @keydown.enter.prevent="handleSelectHuddle"
+        :exclude-huddle-ids="selectedUserIds" useSlot has-appended>
         <template v-slot:default="item">
           <div class="block space-y-1">
             <p class="text-sm">{{ item.name }}</p>
@@ -35,18 +17,10 @@
           </div>
         </template>
       </HuddleSearchSelect>
-      <DepartmentSearchSelect
-        v-if="selectedGroup === 'department'"
-        ref="departmentSelect"
-        id="department"
-        @selected-item="handleSelectDepartment"
-        @keydown.enter.prevent="handleSelectDepartment"
-        :exclude-department-ids="selectedDepartmentIds"
-        useSlot
-        has-appended
-        size="lg"
-        :eager-load="['huddles.huddleUsers.user.profile']"
-      >
+      <DepartmentSearchSelect v-if="selectedGroup === 'department'" ref="departmentSelect" id="department"
+        @selected-item="handleSelectDepartment" @keydown.enter.prevent="handleSelectDepartment"
+        :exclude-department-ids="selectedDepartmentIds" useSlot has-appended size="lg"
+        :eager-load="['huddles.huddleUsers.user.profile']">
         <template v-slot:default="item">
           {{ item.name }}
         </template>
@@ -126,6 +100,7 @@ function handleSelectHuddle(huddle: Huddle) {
   const huddle_users = huddle.huddle_users.map((huddle_user, index) => {
     selectedUserIds.value.push(huddle_user.user.user_id)
     return {
+      name: null,
       reporter_id: huddle_user.user.user_id,
       reporter_type: 'user',
       reporter: huddle_user.user,
@@ -137,6 +112,7 @@ function handleSelectHuddle(huddle: Huddle) {
 
   emit('selected', {
     children: huddle_users,
+    name: null,
     reporter: huddle,
     reporter_type: 'huddle',
     reporter_id: huddle.huddle_id
@@ -146,22 +122,25 @@ function handleSelectHuddle(huddle: Huddle) {
 }
 
 async function handleSelectDepartment(department: Department) {
-  const department_huddles = department.huddles?.map((huddle) => {
+  const department_huddles = department.huddles?.map((huddle, huddleIndex) => {
     selectedHuddleIds.value.push(huddle.huddle_id)
     return {
+      name: null,
       reporter_id: huddle.huddle_id,
       reporter_type: 'huddle',
       reporter: huddle,
+      sort: huddleIndex + 1,
       children: huddle.huddle_users
         .filter((user) => user.role !== 'observer')
-        .map((huddle_user, index) => {
+        .map((huddle_user, userIndex) => {
           selectedUserIds.value.push(huddle_user.user.user_id)
 
           return {
+            name: null,
             reporter_id: huddle_user.user.user_id,
             reporter_type: 'user',
             reporter: huddle_user.user,
-            sort: index + 1
+            sort: userIndex + 1
           }
         })
     }
@@ -170,6 +149,7 @@ async function handleSelectDepartment(department: Department) {
   selectedDepartmentIds.value.push(department.department_id)
 
   emit('selected', {
+    name: null,
     reporter_id: department.department_id,
     reporter_type: 'department',
     reporter: department,
