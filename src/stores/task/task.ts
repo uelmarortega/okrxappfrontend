@@ -2,6 +2,9 @@ import useCrud from '@/composables/pinia/useCrud'
 import type { Task } from '@/types/Task/Task'
 import { defineStore } from 'pinia'
 import { powerMoveStore } from '../power_moves/power_move'
+import type { Ref } from 'vue'
+import { userStore } from '../user'
+import { taskLinkStore } from './task_link'
 
 export const taskStore = defineStore('task', () => {
   const crud = useCrud({
@@ -15,6 +18,12 @@ export const taskStore = defineStore('task', () => {
         task.power_moves.forEach((powerMove: any) => {
           powerMoveStore().insert(powerMove)
         })
+      }
+      if (task.assignee) {
+        userStore().insert(task.assignee)
+      }
+      if (task.task_links) {
+        taskLinkStore().merge(task.task_links)
       }
     }
   })
@@ -35,13 +44,15 @@ export const taskStore = defineStore('task', () => {
           .listen('.task.deleted', (e: { model: any }) => {
             crud.remove(e.model)
           })
+
+        taskLinkStore().listen(channel.private_channel)
       }
     })
   }
 
   return {
     ...crud,
-    entries: crud.entries.value as Task[],
+    entries: crud.entries as Ref<Task[]>,
     listen
   }
 })

@@ -17,6 +17,7 @@
     </div>
     <div class="flex items-center">
       <DueDate :taskPriority="taskPriority" />
+      <RoadblocksCount class="ml-3" v-if="task" :task="task" />
       <Priority :taskPriority="taskPriority" />
       <Status :taskPriority="taskPriority" />
     </div>
@@ -40,6 +41,7 @@ import Status from './components/Status.vue'
 import Priority from './components/Priority.vue'
 import PowerMoves from './components/PowerMoves/index.vue'
 import EditModal from './components/EditModal.vue'
+import RoadblocksCount from './components/RoadblocksCount.vue'
 
 const props = defineProps({
   taskPriority: {
