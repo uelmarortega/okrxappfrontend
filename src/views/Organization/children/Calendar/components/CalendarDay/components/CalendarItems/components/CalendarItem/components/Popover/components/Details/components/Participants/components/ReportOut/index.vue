@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="text-sm text-gray-500 mb-2 ">
-      Participants
+      <span class="text-primary font-semibold">{{ reporters.length }}</span> Participants
     </div>
     <MemberListView :reporters="reporters" moduleType="retrospective" />
   </div>

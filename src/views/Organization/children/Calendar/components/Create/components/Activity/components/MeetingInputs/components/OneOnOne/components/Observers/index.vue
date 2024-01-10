@@ -10,8 +10,7 @@
     </Button>
 
     <SearchSelect v-if="isAdding" ref="searchSelect" label="Observer" @selectedItem="handleSelected"
-      :exclude-user-ids="form.observers.map((observer: any) => observer.user.user_id)" />
-
+      :exclude-user-ids="form.observers.map((observer: any) => observer.user.user_id) && participants.users.map((participant: any) => participant.user.user_id)" />
   </div>
 </template>
 
@@ -33,6 +32,10 @@ const props = defineProps({
   form: {
     type: Object,
     required: true
+  },
+  participants: {
+    type: Object,
+    required: true
   }
 })
 
@@ -48,11 +51,22 @@ function add() {
 }
 
 function remove(observer: any) {
+  // clear in participants
+  props.participants.users = props.participants.users.filter(
+    (i: any) => i.user.user_id !== observer
+  )
+
+  // clear in observers
   props.form.observers = props.form.observers.filter((item: any) => item.user.user_id !== observer)
 }
 
 function handleSelected(item: any) {
   props.form.observers.push({ user: item })
+
+  props.participants.users.push({
+    user: item,
+    role: 'observer'
+  })
 
   nextTick(() => {
     //clear search result

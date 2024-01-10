@@ -10,8 +10,8 @@
             {{ dateFormatSelected }}
           </a>
         </template>
-        <template #default="{ close }">
-          <CalendarPreview @click="close" :view="view" />
+        <template #default="{ }">
+          <CalendarPreview :view="view" />
         </template>
       </Popper>
     </div>

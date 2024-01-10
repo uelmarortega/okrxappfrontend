@@ -1,9 +1,16 @@
 <template>
   <div>
+    <!-- huddle users -->
     <div class="text-sm text-gray-500 mb-2 ">
-      Participants
+      <span class="text-primary font-semibold">{{ huddleUsers.length }}</span> Participants
     </div>
     <MemberListView :members="huddleUsers" moduleType="huddle" />
+
+    <!-- huddle observers -->
+    <div class="text-sm text-gray-500 mb-2 ">
+      <span class="text-primary font-semibold">{{ huddleObservers.length }}</span> Observers
+    </div>
+    <MemberListView :members="huddleObservers" moduleType="huddle" />
   </div>
 </template>
 <script setup lang="ts">
@@ -28,4 +35,5 @@ const props = defineProps({
 
 // computed
 const huddleUsers = computed(() => huddleUserStore().entries.filter(i => i.huddle_id === props.schedule.scheduleable_id))
+const huddleObservers = computed(() => huddleUserStore().entries.filter(i => i.huddle_id === props.schedule.scheduleable_id && i.role === 'observer'))
 </script>
