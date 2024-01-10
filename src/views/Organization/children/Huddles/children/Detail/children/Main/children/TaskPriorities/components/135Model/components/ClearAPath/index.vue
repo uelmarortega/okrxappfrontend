@@ -10,7 +10,7 @@
     </div>
     <VTaskLink class="mb-3" v-for="task_link in taskLinks" :key="task_link.task_link_id" :task-link="task_link" />
 
-    <Create v-if="!readOnly" class="mt-3" :tasks="tasks" />
+    <Create v-if="!readOnly && taskPriorities.length > 0" class="mt-3" :tasks="tasks" />
   </div>
 </template>
 <script setup lang="ts">
