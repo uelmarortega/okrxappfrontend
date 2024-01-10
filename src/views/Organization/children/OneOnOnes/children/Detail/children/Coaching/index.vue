@@ -147,7 +147,6 @@
 <script setup lang="ts">
 // npm dependencies
 import { ref, computed, type PropType, onMounted, onBeforeMount, nextTick } from 'vue'
-import { format, parseISO } from 'date-fns'
 import { useToast } from 'vue-toast-notification';
 import { Button, Spinner } from 'flowbite-vue'
 import jsPDF from "jspdf"
@@ -181,8 +180,7 @@ import Agenda from './components/Agenda/index.vue'
 import SendToEmail from './components/SendMailButton.vue'
 import ViewSummary from './components/ViewSummary/index.vue'
 import SummaryCoaching from './components/ViewSummary/components/summary.vue'
-
-
+import type { Session } from '@/types/Session/Session';
 
 const props = defineProps({
   oneOnOne: {
@@ -193,6 +191,9 @@ const props = defineProps({
     type: String,
     required: true
   },
+  session: {
+    type: Object as PropType<Session>,
+  },
 })
 
 const busy = ref(false)
@@ -201,15 +202,9 @@ const summaries: any = ref(null)
 const $toast = useToast()
 
 // computed
-const session = computed(() =>
-  sessionStore().entries.find((i: any) =>
-    i.sessionable_id == props.oneOnOne.one_on_one_id && format(parseISO(i.session_date), 'y-LL-dd') == props.currentDate
-  )
-)
-
 const isAcknowledged = computed(() => coachingLog?.value?.leader_acknowledged && coachingLog?.value?.member_acknowledged)
 const coachingLog = computed(() =>
-  coachingLogStore().entries.find((i: any) => i.session_id == session.value?.session_id) || session.value?.coaching_log
+  coachingLogStore().entries.find((i: any) => i.session_id == props.session?.session_id) || props.session?.coaching_log
 )
 const oneOnOneUsers = computed<OneOnOneUser[]>(() =>
   oneOnOneUserStore().entries.filter(
@@ -285,8 +280,8 @@ function handleDownload() {
 
 function fetchSession() {
   // @ts-ignore
-  if (session.value) {
-    sessionStore().find(session.value?.session_id, { eager_loads: ["coachingLog"] })
+  if (props.session) {
+    sessionStore().find(props.session.session_id, { eager_loads: ["coachingLog"] })
   }
 }
 
@@ -300,7 +295,7 @@ function handleStoreSession() {
 
 
 function handleUpdateSession() {
-  form.value.session_id = session.value?.session_id
+  form.value.session_id = props.session?.session_id
   form.value.busy = true
   coachingLogStore().patch(Number(coachingLog.value?.coaching_log_id), new Form({ ...form.value }))
     .then(() => {
@@ -312,7 +307,7 @@ function handleUpdateSession() {
 }
 
 function submit() {
-  if (!session.value) {
+  if (!props.session) {
     handleStoreSession()
   } else {
     handleUpdateSession()
@@ -329,7 +324,7 @@ onBeforeMount(() => {
   fetchUserSignature()
 
   // Autopopulate form with existing data, if available
-  if (session.value) {
+  if (props.session) {
     form.value.fill(coachingLog?.value)
   } else {
     console.log("must generate a session")

@@ -8,6 +8,7 @@ import { authStore } from '../auth'
 import { scheduleStore } from '../schedule/schedule'
 import { departmentStore } from '../department/department'
 import type { Ref } from 'vue'
+import { wordBarometerStore } from './word_barometer'
 
 export const huddleStore = defineStore('huddle', () => {
   const crud = useCrud({
@@ -57,6 +58,7 @@ export const huddleStore = defineStore('huddle', () => {
     crud.listen(channel_name).then((channel) => {
       if (!channel.existing) {
         huddleUserStore().listen(channel.private_channel)
+        wordBarometerStore().listen(channel.private_channel)
       }
     })
   }

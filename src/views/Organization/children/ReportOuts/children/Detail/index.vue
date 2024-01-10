@@ -18,6 +18,7 @@
           sessionableType="report_out"
           isNotRecurring
           isChatDisabled
+          session-name="Report Out"
         />
       </div>
     </div>

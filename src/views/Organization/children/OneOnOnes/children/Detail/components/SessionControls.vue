@@ -5,6 +5,8 @@
     :role="authOneOnOneUser.role"
     :sessionableId="oneOnOne.one_on_one_id"
     sessionableType="one_on_one"
+    isOneSessionPerDay
+    sessionName="1on1"
   />
 </template>
 <script setup lang="ts">

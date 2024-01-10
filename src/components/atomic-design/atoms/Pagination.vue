@@ -165,7 +165,7 @@ const props = defineProps({
   }
 })
 
-const emit = defineEmits(['update:modelValue'])
+const emit = defineEmits(['update:modelValue', 'select'])
 
 const currentPage = ref()
 
@@ -196,10 +196,19 @@ watch(
   }
 )
 
+watch(
+  () => props.modelValue,
+  () => {
+    currentPage.value = props.modelValue
+  }
+)
+
 // Go to previous page
 function previousPage() {
   if (currentPage.value > 1) {
     currentPage.value--
+
+    emit('select', currentPage.value)
   }
 }
 
@@ -207,6 +216,7 @@ function previousPage() {
 function nextPage() {
   if (currentPage.value < totalPages.value) {
     currentPage.value++
+    emit('select', currentPage.value)
   }
 }
 
@@ -215,6 +225,7 @@ function goToPage(page) {
   if (page !== '...' && page !== currentPage.value) {
     currentPage.value = page
     emit('update:modelValue', page)
+    emit('select', page)
   }
 }
 
