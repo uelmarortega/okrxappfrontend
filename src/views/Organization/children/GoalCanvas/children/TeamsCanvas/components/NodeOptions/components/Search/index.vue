@@ -1,6 +1,6 @@
 <template>
   <div>
-    <label class="absolute text-sm px-3 mt-1 text-gray-500" v-if="showPlaceHolder">Selected Team</label>
+    <label class="absolute text-sm px-3 mt-1 text-gray-500" v-if="selectedHuddle">Selected Team</label>
     <FormInput
         class="w-[300px]"
         :form="form"
@@ -31,12 +31,8 @@ const form = ref<Form>(
   })
 )
 
-const showPlaceHolder = computed(() => {
-  return selectedHuddle.value !== undefined
-})
-
 const classFormat = computed(() => {
-  return showPlaceHolder.value ? 'h-[50px] pt-5' : 'h-[50px]' 
+  return selectedHuddle.value ? 'h-[50px] pt-5' : 'h-[50px]' 
 })
 
 function revertForm(){
