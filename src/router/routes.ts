@@ -736,7 +736,18 @@ export default <RouteRecordRaw[]>[
       {
         path: 'goal-canvas',
         name: 'goal-canvas',
-        component: () => import('@/views/Organization/children/GoalCanvas/index.vue')
+        component: () => import('@/views/Organization/children/GoalCanvas/index.vue'),
+        redirect: { name: 'goal.teams' },
+        children: [
+          {
+            path: 'teams',
+            name: 'goal.teams',
+            component: () =>
+              import(
+                '@/views/Organization/children/GoalCanvas/children/TeamsCanvas/index.vue'
+              )
+          },
+        ]
       },
       {
         path: 'members',

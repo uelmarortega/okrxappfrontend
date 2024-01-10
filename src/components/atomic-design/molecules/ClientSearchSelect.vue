@@ -91,6 +91,11 @@ function select(item: any) {
   searchInput.value = ''
 }
 
+function defaultSelected(item: any) {
+  selected.value = item.name
+  searchInput.value = ''
+}
+
 function clear() {
   emits('clearItem')
   selected.value = ''
@@ -105,6 +110,7 @@ const handleChange = useDebounceFn((event) => {
 
 defineExpose({
   clear,
-  select
+  select,
+  defaultSelected
 })
 </script>

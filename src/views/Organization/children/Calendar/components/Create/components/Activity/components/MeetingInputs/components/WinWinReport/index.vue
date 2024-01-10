@@ -12,14 +12,20 @@
         <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
           Employee Name
         </label>
-        <SearchSelect ref="leaderSearchSelect" label="Team Member" :form="form" field="user_id" @clearItem="form.user_id = null" @selectedItem="handleSelectedMember" />
+        <SearchSelect ref="leaderSearchSelect" label="Team Member" :form="form" field="user_id"
+          @selectedItem="handleSelectedMember"
+          :exclude-user-ids="participants.users.map((participant: any) => participant.user.user_id)"
+          @clearItem="clearMember" />
       </div>
 
       <div class="py-2 w-[50%]">
         <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
           Reviewer/Facilitator
         </label>
-        <SearchSelect ref="searchSelect" label="Team Member" :form="form" field="facilitator_id" @clearItem="form.facilitator_id = null" @selectedItem="handleSelectedLeader" />
+        <SearchSelect ref="searchSelect" label="Team Member" :form="form" field="facilitator_id"
+          @selectedItem="handleSelectedLeader"
+          :exclude-user-ids="participants.users.map((participant: any) => participant.user.user_id)"
+          @clearItem="clearLeader" />
       </div>
     </div>
 
@@ -82,7 +88,7 @@ const props = defineProps({
 })
 
 // state
-const leaderSearchSelect = ref<InstanceType <typeof SearchSelect>>()
+const leaderSearchSelect = ref<InstanceType<typeof SearchSelect>>()
 
 function handleSelectedMember(item: any) {
   props.participants.users.push({
@@ -107,13 +113,28 @@ function handleSelectedLeader(item: any) {
   props.form.facilitator_id = item.user_id
 }
 
-//function clearItem() {
-// props.form.role = null
-//}
+function clearLeader() {
+  // clear in participants
+  props.participants.users = props.participants.users.filter(
+    (i: any) => i.user.user_id !== props.form.leader_user_id
+  )
+  // clear in form
+  props.form.leader_user_id = null
+}
+
+function clearMember() {
+  // clear in participants
+  props.participants.users = props.participants.users.filter(
+    (i: any) => i.user.user_id !== props.form.member_user_id
+  )
+  // clear in form
+  props.form.member_user_id = null
+  props.form.role = null
+}
 
 onMounted(() => {
   leaderSearchSelect.value?.select(authStore().user)
-  
+
   props.form.is_recurring = false
   props.form.frequency = null
   props.form.frequency_number = 1
