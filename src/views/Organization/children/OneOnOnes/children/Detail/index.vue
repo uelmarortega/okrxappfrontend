@@ -24,7 +24,7 @@
           <PerfectScrollbar class="!absolute w-full h-full">
             <div class="flex flex-col h-full min-h-[400px]">
               <ParticipantsVideoFeed :one-on-one="oneOnOne" />
-              <Notes :one-on-one="oneOnOne" class="flex-1" />
+              <Notes :one-on-one="oneOnOne" class="flex-1" :session="currentSession" />
               <Observers :oneOnOne="oneOnOne" />
             </div>
           </PerfectScrollbar>
@@ -34,7 +34,7 @@
             <LoaderPlaceholder />
           </div>
           <PerfectScrollbar v-else class="!absolute w-full h-full">
-            <router-view :oneOnOne="oneOnOne" :currentDate="currentDate" />
+            <router-view :oneOnOne="oneOnOne" :currentDate="currentDate" :session="currentSession" />
           </PerfectScrollbar>
         </div>
       </div>
@@ -97,6 +97,11 @@ const isViewable = computed(() => {
   }
   return
 })
+const currentSession = computed(() =>
+  sessionStore().entries.find(
+    (i) => i.sessionable_id === oneOnOne.value?.one_on_one_id && i.sessionable_type === Model.OneOnOne && i.session_date === format(oneOnOneStore().currentDate, 'yyyy-MM-dd')
+  )
+)
 
 // methods
 function fetch() {

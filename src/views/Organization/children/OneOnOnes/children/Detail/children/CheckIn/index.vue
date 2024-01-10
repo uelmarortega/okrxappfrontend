@@ -1,23 +1,23 @@
 <template>
   <div class="p-4">
-    <div class="container" v-if="currentSession">
+    <div class="container" v-if="session">
       <div class="text-lg font-semibold mb-5">Team Member Check-in</div>
 
       <div class="mb-5">
         <div class="mb-2">Two-word Barometer</div>
         <div class="flex gap-5">
           <div class="flex-1">
-            <ReleaseWord :session="currentSession" />
+            <ReleaseWord :session="session" />
           </div>
           <div class="flex-1">
-            <PowerWord :session="currentSession" />
+            <PowerWord :session="session" />
           </div>
         </div>
       </div>
-      <MemberFeeling class="mb-5" :session="currentSession" />
-      <MemberMood class="mb-5" :session="currentSession" />
-      <MemberCanDo class="mb-5" :session="currentSession" />
-      <LeaderHelp class="mb-5" :session="currentSession" />
+      <MemberFeeling class="mb-5" :session="session" />
+      <MemberMood class="mb-5" :session="session" />
+      <MemberCanDo class="mb-5" :session="session" />
+      <LeaderHelp class="mb-5" :session="session" />
     </div>
     <div v-else class="absolute-center text-center">
       <div class="text-primary mb-3">
@@ -37,15 +37,10 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { type PropType, computed } from 'vue'
-import { format } from 'date-fns'
+import { type PropType } from 'vue'
 
 // types
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
-
-// stores
-import { sessionStore } from '@/stores/session/session'
-import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 
 // relative components
 import CreateSession from '../../components/CreateSession.vue'
@@ -55,18 +50,15 @@ import MemberFeeling from './components/MemberFeeling.vue'
 import MemberMood from './components/MemberMood.vue'
 import MemberCanDo from './components/MemberCanDo.vue'
 import LeaderHelp from './components/LeaderHelp.vue'
+import type { Session } from '@/types/Session/Session'
 
 defineProps({
   oneOnOne: {
     type: Object as PropType<OneOnOne>,
     required: true
-  }
+  },
+  session: {
+    type: Object as PropType<Session>,
+  },
 })
-
-// computed
-const currentSession = computed(() =>
-  sessionStore().entries.find(
-    (i) => i.session_date === format(oneOnOneStore().currentDate, 'yyyy-MM-dd')
-  )
-)
 </script>

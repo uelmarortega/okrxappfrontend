@@ -1,6 +1,6 @@
 <template>
   <div class="p-4">
-    <div class="container" v-if="currentSession">
+    <div class="container" v-if="session">
       <div class="text-lg font-semibold mb-5">Action Items</div>
 
       <div v-if="!isLoading">
@@ -18,7 +18,7 @@
         </Draggable>
         <CreateActionItem
           ref="vCreate"
-          :actionable-id="currentSession.session_id"
+          :actionable-id="session.session_id"
           actionable-type="session"
           :order="actionItems.length + 1"
         />
@@ -44,16 +44,14 @@
 <script setup lang="ts">
 // npm dependencies
 import { computed, watch, type PropType, ref } from 'vue'
-import { format } from 'date-fns'
 
 // stores
-import { sessionStore } from '@/stores/session/session'
-import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 import { actionItemStore } from '@/stores/macro/action_item'
 
 // types
 import type { ActionItem } from '@/types/Macro/ActionItem'
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
+import type { Session } from '@/types/Session/Session'
 
 // common components
 import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
@@ -64,27 +62,25 @@ import CreateActionItem from './components/Create.vue'
 import VActionItem from './components/ActionItem/index.vue'
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
 
-defineProps({
+const props = defineProps({
   oneOnOne: {
     type: Object as PropType<OneOnOne>,
     required: true
-  }
+  },
+  session: {
+    type: Object as PropType<Session>,
+  },
 })
 
 // state
 const isLoading = ref(false)
 
 // computed
-const currentSession = computed(() =>
-  sessionStore().entries.find(
-    (i) => i.session_date === format(oneOnOneStore().currentDate, 'yyyy-MM-dd')
-  )
-)
 const actionItems = computed(() =>
   actionItemStore()
     .entries.filter(
       (item) =>
-        item.actionable_id === currentSession.value?.session_id &&
+        item.actionable_id === props.session?.session_id &&
         item.actionable_type === 'session'
     )
     .sort((a, b) => a.order - b.order)
@@ -101,16 +97,16 @@ function handleSorted(data: ActionItem[]) {
 }
 
 watch(
-  () => currentSession.value?.session_id,
+  () => props.session?.session_id,
   () => {
-    if (currentSession.value) {
-      actionItemStore().listen(currentSession.value?.session_id, 'session')
+    if (props.session) {
+      actionItemStore().listen(props.session?.session_id, 'session')
 
       isLoading.value = true
 
       actionItemStore().get({
         params: {
-          actionable_id: currentSession.value?.session_id,
+          actionable_id: props.session?.session_id,
           actionable_type: 'session'
         },
         use_fetch_history: true
