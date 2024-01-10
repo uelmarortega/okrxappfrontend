@@ -23,7 +23,7 @@
 </template>
 <script setup lang="ts">
 //npm
-import { computed, type PropType} from 'vue';
+import { computed} from 'vue';
 
 //local components
 import FilterOptions from './components/FilterOptions.vue'

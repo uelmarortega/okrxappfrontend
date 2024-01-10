@@ -16,7 +16,7 @@ import jQuery from 'jquery';
 //store
 import { goalCanvasStore } from '@/stores/huddle/goal_canvas'
 //lib
-import UnickZoom from '@/lib/unickZoom.js' 
+import UnickZoom from '@/lib/UnickZoom.js' 
 //related components
 import Node from './components/Node/index.vue'
 
