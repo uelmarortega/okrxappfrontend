@@ -66,7 +66,7 @@
         <Reporter :reporters="children" @remove="handleRemove" />
       </div>
     </div>
-    <Groups v-if="isAddingAChild" :except="reporters.reporter_type" @selected="handleSelected" />
+    <Groups class="mt-1" v-if="isAddingAChild" :except="reporters.reporter_type" :exclude-user-ids="reporters.children.map(r => r.reporter_id)" @selected="handleSelected" />
   </div>
 </template>
 

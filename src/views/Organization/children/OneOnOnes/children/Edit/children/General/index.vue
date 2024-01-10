@@ -88,8 +88,10 @@
 
       <Observers v-if="oneOnOne" :one-on-one="oneOnOne" />
     </div>
-    <ChangeUserModal ref="changeLeaderModal" label="Change Leader" placeholder="Leader" @change-user="handleChangeLeader" />
-    <ChangeUserModal ref="changeMemberModal" label="Change Member" placeholder="Member" @change-user="handleChangeMember" />
+    <ChangeUserModal ref="changeLeaderModal" label="Change Leader" placeholder="Leader"
+      @change-user="handleChangeLeader" />
+    <ChangeUserModal ref="changeMemberModal" label="Change Member" placeholder="Member"
+      @change-user="handleChangeMember" />
   </div>
 </template>
 
@@ -115,6 +117,7 @@ import type { User } from '@/types/User/User'
 //store
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
+import { clientableStore } from '@/stores/clientable/clientable'
 
 // relative components
 import Observers from './components/Observers/index.vue'
@@ -151,7 +154,7 @@ function handleChangeLeader(leader: User) {
     })
   )
     .then(() => {
-      props.form.leader = {...props.form.leader, user: leader}
+      props.form.leader = { ...props.form.leader, user: leader }
       toast.success('Leader changed', {
         position: 'top-right',
       })
@@ -170,7 +173,7 @@ function handleChangeMember(member: User) {
     })
   )
     .then(() => {
-      props.form.member = {...props.form.member, user: member}
+      props.form.member = { ...props.form.member, user: member }
       toast.success('Member changed', {
         position: 'top-right',
       })
@@ -182,13 +185,42 @@ function handleChangeMember(member: User) {
 }
 
 function addClient(client: any) {
-  props.form.client = client
-  props.form.client_id = client.organization_id
+    clientableStore().post(
+      new Form({
+        'organization_id': Number(client.organization_id),
+        'resource_type': 'one_on_one',
+        'resource_id': Number(route.params.one_on_one_id)
+      })
+    )
+    .then((result: any) => {
+      props.form.client = result
+      props.form.client_id = client.organization_id
+      toast.success('Client changed', {
+        position: 'top-right',
+      })
+    })
+    .catch(() => {
+      toast.error('Something went wrong.', {
+        position: 'top-right',
+      })
+    })
 }
 
 function removeClient() {
-  props.form.client = null
-  props.form.client_id = null
+  clientableStore()
+    .delete(props.form.client.clientable_id)
+    .then(() => {
+      props.form.client_id = null
+      props.form.client = null
+      toast.success('Client removed', {
+        position: 'top-right',
+      })
+    })
+    .catch(() => {
+      toast.error('Something went wrong.', {
+        position: 'top-right',
+      })
+    })
 }
 
 function openChangeLeaderModal(user: User) {
@@ -225,7 +257,7 @@ function updateOneOnOneDetails(details: {}, message: string) {
 
 onMounted(() => {
   if (props.form.client) {
-    clientRef.value?.select(props.form.client)
+    clientRef.value?.defaultSelected(props.form.client.client)
   }
 })
 </script>
