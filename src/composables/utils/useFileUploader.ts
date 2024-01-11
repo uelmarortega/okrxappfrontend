@@ -1,4 +1,5 @@
 import { authStore } from "@/stores/auth";
+// @ts-ignore
 import * as Vapor from 'laravel-vapor';
 import { usePictureFormatter } from '@/composables/utils/usePictureFormatter'
 
