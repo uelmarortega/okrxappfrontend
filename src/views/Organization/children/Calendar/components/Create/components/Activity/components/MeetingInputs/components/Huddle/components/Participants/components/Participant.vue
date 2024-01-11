@@ -60,14 +60,10 @@ const form: any = ref(
 
 //setRole
 function handleRole(role: any) {
-  console.log('selected role', role)
   form.value.role.value = role
 }
 
 function remove() {
-
-  console.log("participants::", props.participants)
-
   props.participants.users = props.participants.users.filter(
     (i: any) => i.user.user_id != props.participant.user.user_id
   )

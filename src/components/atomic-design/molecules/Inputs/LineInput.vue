@@ -98,7 +98,7 @@ export default {
     padding: 0;
     padding-top: 15px;
     padding-bottom: 2px;
-    border-b: 1px solid #d1d3e2;
+    border-bottom: 1px solid #d1d3e2;
     background: transparent;
 
     &:focus {

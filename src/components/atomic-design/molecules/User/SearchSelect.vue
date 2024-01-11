@@ -13,7 +13,7 @@
               class="text-sm border pl-[50px] pr-[25px] px-3"
               :class="[hasAppended ? 'rounded-l-none rounded-r-md' : 'rounded-md', height, form?.errors.has(field) ? 'border-red-500' : 'border-gray-300']"
               :placeholder="`Select ${label}`"
-              :debounce="500"
+              :debounce="700"
               @keydown.enter="show"
             />
 

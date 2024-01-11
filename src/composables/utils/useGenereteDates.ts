@@ -16,12 +16,29 @@ export default function useGenerateDates() {
   }
 
   const generateYearsFromCurrent = (to: string) => {
+    
     const years: any[] = []
     const currentYear = new Date().getFullYear() // Get the current year
 
     let startDate = new Date(`1/1/${to}`)
-
+    
     while (startDate.getFullYear() <= currentYear) {
+      years.push(format(startDate, 'yyyy'))
+      startDate = addYears(startDate, 1)
+    }
+
+    return years
+  }
+
+  
+  const generateYearsInBetween = (from:string,to: string) => {
+    
+    const years: any[] = []
+
+    let startDate = new Date(`1/1/${from}`)
+    const endDate = new Date(`1/1/${to}`)
+    
+    while (startDate.getFullYear() <= endDate.getFullYear()) {
       years.push(format(startDate, 'yyyy'))
       startDate = addYears(startDate, 1)
     }
@@ -47,6 +64,7 @@ export default function useGenerateDates() {
   return {
     generateDaysofMonth,
     generateYearsFromCurrent,
-    monthShort
+    monthShort,
+    generateYearsInBetween
   }
 }

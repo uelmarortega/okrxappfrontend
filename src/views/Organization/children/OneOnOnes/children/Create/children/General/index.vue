@@ -21,7 +21,7 @@
         <FormTextarea id="description" :form="form" field="description" />
       </div>
 
-      <div class="space-y-2">
+      <div class="space-y-2"  v-if="authStore().isCurrentOrganizationGoTeam">
         <label for="client" class="text-[.875rem] leading-normal text-gray-600 font-normal">Client</label>
         <ClientSearchSelect ref="clientRef" id="client" @selected-item="addClient" @clearItem="removeClient" useSlot>
           <template v-slot:default="item">
@@ -50,7 +50,7 @@
               Team Member
             </label>
             <SearchSelect ref="memberRef" id="member" label="Team Member" @selectedItem="addMember"
-              @clearItem="removeMember" :excludeUserIds="[form.leader_user_id]" :form="form" field="member_user_id" />
+              @clearItem="removeMember" :addition-query="filterMemberByClient" :excludeUserIds="[form.leader_user_id]" :form="form" field="member_user_id" />
           </div>
         </div>
       </div>
@@ -99,10 +99,13 @@ import FormTextarea from '@/components/atomic-design/molecules/FormTextarea.vue'
 import SearchSelect from '@/components/atomic-design/molecules/User/SearchSelect.vue'
 
 //dependencies
-import { nextTick, ref, watchEffect } from 'vue'
+import { computed, nextTick, ref, watchEffect } from 'vue'
 
 //types
 import type { User } from '@/types/User/User'
+
+//store
+import { authStore } from '@/stores/auth'
 
 const props = defineProps({
   form: {
@@ -117,6 +120,11 @@ const leaderRef = ref<typeof SearchSelect | null>(null)
 const memberRef = ref<typeof SearchSelect | null>(null)
 const selectObserver: any = ref(null)
 const memberFirstName = ref('')
+const filterMemberByClient = computed(() => {
+  return {
+    client_id: props.form.client_id
+  }
+})
 
 function addLeader(user: User) {
   props.form.leader = user

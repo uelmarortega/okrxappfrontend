@@ -9,11 +9,13 @@
     <WordBarometer :date="currentDate" :huddleUser="huddleUser" />
     <div v-if="!isLoading">
       <Group class="mb-3 border-b" :readOnly="isDatePassed" :limit="1" :huddleUser="huddleUser" :currentDate="currentDate"
-        priority="1-big" label="1 Big Thing" />
+        priority="1-big" label="1 Big Thing" :taskPriorities="taskPriorities" />
       <Group class="mb-3 border-b" :readOnly="isDatePassed" :limit="3" :huddleUser="huddleUser" :currentDate="currentDate"
-        priority="3-medium" label="3 Medium Things" />
+        priority="3-medium" label="3 Medium Things" :taskPriorities="taskPriorities" />
       <Group :readOnly="isDatePassed" :limit="5" :huddleUser="huddleUser" :currentDate="currentDate" priority="5-small"
-        label="5 Small Things" />
+        label="5 Small Things" :taskPriorities="taskPriorities" />
+
+      <ClearAPath :taskPriorities="taskPriorities" :readOnly="isDatePassed" />
     </div>
     <div v-else class="animate-pulse space-y-6">
       <div class="mb-3 border-b p-3">
@@ -53,6 +55,7 @@ import { sessionStore } from '@/stores/session/session'
 // relative components
 import Group from './components/Group/index.vue'
 import WordBarometer from './components/WordBarometer/index.vue'
+import ClearAPath from './components/ClearAPath/index.vue'
 
 const props = defineProps({
   huddleUser: {
@@ -80,13 +83,22 @@ const isDatePassed = computed(() => {
 
   return date.getTime() < startOfDay(new Date()).getTime()
 })
+const taskPriorities = computed(() =>
+  taskPriorityStore()
+    .entries.filter(
+      (i) =>
+        i.priority_date == currentDate.value &&
+        i.user_id == props.huddleUser.user_id &&
+        i.huddle_id == props.huddleUser.huddle_id
+    )
+)
 
 // methods
 function getCurrentOrEarlierPriorityDate() {
   if (!isDatePassed.value) return props.date
 
   const task_priorities = taskPriorityStore()
-    .entries.filter((i: any) => i.user_id === sessionStore().meta?.current_user_id)
+    .entries.filter((i: any) => i.user_id === sessionStore().meta?.current_user_id && i.huddle_id === props.huddleUser.huddle_id)
     .sort((a: any, b: any) => b.priority_date.localeCompare(a.priority_date))
   return task_priorities.find((i: any) => i.priority_date <= currentDate.value)?.priority_date
 }
@@ -101,7 +113,7 @@ function fetch() {
   const params: any = {
     user_id: sessionStore().meta?.current_user_id,
     not_paginated: true,
-    eager_loads: ['task.powerMoves.okrx'],
+    eager_loads: ['task.powerMoves.okrx', 'task.taskLinks.linkedTask.assignee.profile'],
     huddle_id: props.huddleUser.huddle_id
   }
 

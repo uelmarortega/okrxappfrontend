@@ -73,6 +73,7 @@ const form = ref<Form>(
     // one on one fields
     leader_user_id: null,
     member_user_id: null,
+    observer_users: [],
     observers: [],
 
     //winwin
