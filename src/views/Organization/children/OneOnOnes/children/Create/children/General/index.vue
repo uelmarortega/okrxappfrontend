@@ -21,7 +21,7 @@
         <FormTextarea id="description" :form="form" field="description" />
       </div>
 
-      <div class="space-y-2">
+      <div class="space-y-2"  v-if="authStore().isCurrentOrganizationGoTeam">
         <label for="client" class="text-[.875rem] leading-normal text-gray-600 font-normal">Client</label>
         <ClientSearchSelect ref="clientRef" id="client" @selected-item="addClient" @clearItem="removeClient" useSlot>
           <template v-slot:default="item">
@@ -103,6 +103,9 @@ import { computed, nextTick, ref, watchEffect } from 'vue'
 
 //types
 import type { User } from '@/types/User/User'
+
+//store
+import { authStore } from '@/stores/auth'
 
 const props = defineProps({
   form: {

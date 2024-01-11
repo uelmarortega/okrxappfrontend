@@ -136,7 +136,8 @@ const form = ref<Form>(
     frequency: null,
     enable_lower_upper_limits: null,
     lower_limit: null,
-    upper_limit: null
+    upper_limit: null,
+    eager_loads: ['okrxWaypoints']
   })
 )
 
@@ -153,6 +154,6 @@ function submit() {
 }
 
 onMounted(() => {
-  form.value.fill(props.okrx)
+  form.value.update(props.okrx)
 })
 </script>

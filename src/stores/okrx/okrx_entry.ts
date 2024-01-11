@@ -22,6 +22,7 @@ export const okrxEntryStore = defineStore('okrx_entry', () => {
         crud.insert(e.model)
       })
       .listen('.okrxEntry.updated', (e: { model: any }) => {
+        console.log('okrxEntry.updated', e.model)
         crud.insert(e.model)
       })
       .listen('.okrxEntry.deleted', (e: { model: any }) => {

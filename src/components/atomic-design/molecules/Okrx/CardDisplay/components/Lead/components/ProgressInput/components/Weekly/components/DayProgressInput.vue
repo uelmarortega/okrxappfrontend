@@ -14,7 +14,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref, type PropType, watch, onMounted } from 'vue'
+import { computed, ref, type PropType, watch } from 'vue'
 import { isSameDay, parseISO } from 'date-fns'
 
 // types
@@ -71,12 +71,6 @@ function submit() {
   }
 }
 
-onMounted(() => {
-  form.value.okrx_id = props.okrx.okrx_id
-  form.value.date = props.dailyTarget.date
-  form.value.value = props.dailyTarget.value
-})
-
 // watch
 watch(
   okrxEntry,
@@ -91,6 +85,6 @@ watch(
       form.value.value = null
     }
   },
-  { immediate: true }
+  { immediate: true, deep: true }
 )
 </script>

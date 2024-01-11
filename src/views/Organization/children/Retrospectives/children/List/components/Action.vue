@@ -40,15 +40,17 @@ import { useRouter } from 'vue-router';
 
 // types
 import type { Retrospective } from '@/types/Retrospective/Retrospective';
+import useRetrospective from '@/composables/utils/Retrospective/useRetrospective';
 
 // enums
 import Model from '@/enum/modules/Model';
 
+// stores
+import { retrospectiveStore } from '@/stores/retrospective/retrospective';
+
 // common components
 import JoinBtn from '@/components/atomic-design/molecules/Session/JoinBtn/index.vue';
 import Popper from '@/components/atomic-design/atoms/Popper.vue';
-import { winWinReportStore } from '@/stores/win_win/win_win_report';
-import useRetrospective from '@/composables/utils/Retrospective/useRetrospective';
 
 const props = defineProps({
   retrospective: {
@@ -81,7 +83,7 @@ function remove() {
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading(),
     preConfirm: () => {
-      return winWinReportStore().delete(props.retrospective.retrospective_id)
+      return retrospectiveStore().delete(props.retrospective.retrospective_id)
     }
   }).then((result) => {
     if (result.isConfirmed) {
