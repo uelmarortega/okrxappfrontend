@@ -1,14 +1,8 @@
 <template>
   <div class="relative">
-    <input
-      @focus="$emit('showTooltip', tooltipContent)"
-      @blur="$emit('hideTooltip')"
-      @change="submit"
-      v-model="form.value"
-      type="text"
-      :class="(isToday ? 'border-primary ' : '') + classes"
-      class="p-0 text-sm w-full text-center border border-gray-300 border-b-0 leading-none"
-    />
+    <input @focus="$emit('showTooltip', tooltipContent)" @blur="$emit('hideTooltip')" @change="submit"
+      v-model="form.value" type="text" :class="(isToday ? 'border-primary ' : '') + classes"
+      class="p-0 text-sm w-full text-center border border-gray-300 border-b-0 leading-none" />
     <div class="absolute text-center top-full w-full text-[10px] text-gray-600 whitespace-nowrap">
       {{ dayAcronym }} / {{ targetStr }}
     </div>
@@ -65,13 +59,11 @@ const tooltipContent = computed(() => {
     'iiii, MMMM d'
   )}</div>
     <div class='text-sm'>Target: ${useOkrxMeasurementType().getValueWithMeasurementTypeStr(
-      props.okrx.measurement_type,
-      props.dailyTarget.value
-    )}</div>
-    <div class='text-sm'>Progress: <b class='${
-      isUpcomingTarget.value ? 'text-gray-400' : ''
-    }' style='color: ${
-      !isUpcomingTarget.value ? toleranceClasses.value.color + '!important' : ''
+    props.okrx.measurement_type,
+    props.dailyTarget.value
+  )}</div>
+    <div class='text-sm'>Progress: <b class='${isUpcomingTarget.value ? 'text-gray-400' : ''
+    }' style='color: ${!isUpcomingTarget.value ? toleranceClasses.value.color + '!important' : ''
     }'>${useOkrxMeasurementType().getValueWithMeasurementTypeStr(
       props.okrx.measurement_type,
       okrxEntry.value?.value || 0
@@ -80,16 +72,14 @@ const tooltipContent = computed(() => {
   if (!isUpcomingTarget.value) {
     html += `<div>`
     if (upperLimitExcess.value) {
-      html += `<div class='text-xs'>Excess: <b style='color: ${
-        toleranceClasses.value.color
-      }!important'>${useOkrxMeasurementType().getValueWithMeasurementTypeStr(
-        props.okrx.measurement_type,
-        upperLimitExcess.value
-      )}</b></div>`
+      html += `<div class='text-xs'>Excess: <b style='color: ${toleranceClasses.value.color
+        }!important'>${useOkrxMeasurementType().getValueWithMeasurementTypeStr(
+          props.okrx.measurement_type,
+          upperLimitExcess.value
+        )}</b></div>`
     } else if (tolerance.value > 0) {
-      html += `<div class='text-xs'>Tolerance: <b style='color: ${
-        toleranceClasses.value.color
-      }!important'>-${Math.round(tolerance.value)}%</b></div>`
+      html += `<div class='text-xs'>Tolerance: <b style='color: ${toleranceClasses.value.color
+        }!important'>-${Math.round(tolerance.value)}%</b></div>`
     }
 
     if (props.okrx.enable_lower_upper_limits) {
@@ -161,25 +151,27 @@ function submit() {
 }
 
 onMounted(() => {
-  form.value.okrx_id = props.okrx.okrx_id
-  form.value.date = props.dailyTarget.date
-  form.value.value = props.dailyTarget.value
+  if (okrxEntry.value) {
+    form.value.okrx_id = okrxEntry.value.okrx_id
+    form.value.date = okrxEntry.value.date
+    form.value.value = okrxEntry.value.value
+  } else {
+    form.value.okrx_id = props.okrx.okrx_id
+    form.value.date = props.dailyTarget.date
+    form.value.value = null
+  }
 })
 
 // watch
-watch(
-  okrxEntry,
-  (entry: OkrxEntry | undefined) => {
-    if (entry) {
-      form.value.okrx_id = entry.okrx_id
-      form.value.date = entry.date
-      form.value.value = entry.value
-    } else {
-      form.value.okrx_id = props.okrx.okrx_id
-      form.value.date = props.dailyTarget.date
-      form.value.value = null
-    }
-  },
-  { immediate: true }
-)
+watch(() => okrxEntry.value, () => {
+  if (okrxEntry.value) {
+    form.value.okrx_id = okrxEntry.value.okrx_id
+    form.value.date = okrxEntry.value.date
+    form.value.value = okrxEntry.value.value
+  } else {
+    form.value.okrx_id = props.okrx.okrx_id
+    form.value.date = props.dailyTarget.date
+    form.value.value = null
+  }
+}, { immediate: true, deep: true })
 </script>

@@ -20,16 +20,7 @@ export const okrxDisplayStore = defineStore('okrx_display', () => {
    * Listen to Broadcast Channel
    */
   const listen = (okrx_displayable_id: Number, okrx_displayable_type: string) => {
-    let channel_name = `organizations.${authStore().currentOrganization?.organization_id}.`
-
-    switch (okrx_displayable_type) {
-      case 'huddle':
-        channel_name += `huddles.${okrx_displayable_id}.okrx_displays`
-        break
-      case 'user':
-        channel_name += `users.${okrx_displayable_id}.okrx_displays`
-        break
-    }
+    let channel_name = `organizations.${authStore().currentOrganization?.organization_id}.okrx_displays.${okrx_displayable_id}.${okrx_displayable_type}`
 
     crud.listen(channel_name).then((channel) => {
       if (!channel.existing) {

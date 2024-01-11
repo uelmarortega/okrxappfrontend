@@ -50,9 +50,6 @@
           <div class="bg-white p-3 rounded message ml-3 mb-1">
             <div v-html="chat.message"></div>
           </div>
-          <div class="p-3 options">
-            <Options :chat="chat" />
-          </div>
         </div>
       </div>
     </div>

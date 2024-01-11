@@ -27,9 +27,9 @@
       <div class="grow relative px-3">
         <CustomScrollbar autoBorderTop v-show="view == 'active'"
           class="!absolute w-full h-full pb-[500px] px-2 border-gray-300">
-          <Brainstorm v-show="filter.okrxable_type === 'team'" ref="huddleBrainstorm" :okrxable-id="huddle.huddle_id"
+          <Brainstorm v-if="huddle.huddle_id" v-show="filter.okrxable_type === 'team'" ref="huddleBrainstorm" :okrxable-id="huddle.huddle_id"
             okrxable-type="huddle" :mode="brainstormMode" />
-          <Brainstorm v-show="filter.okrxable_type === 'user'" ref="userBrainstorm"
+          <Brainstorm v-if="sessionStore().meta?.current_user_id" v-show="filter.okrxable_type === 'user'" ref="userBrainstorm"
             :okrxable-id="sessionStore().meta?.current_user_id" okrxable-type="user" :mode="brainstormMode" />
         </CustomScrollbar>
         <RetiredOkrxs v-if="view == 'retired'" />

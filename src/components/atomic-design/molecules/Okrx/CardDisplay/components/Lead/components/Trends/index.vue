@@ -29,7 +29,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { computed, type PropType, ref, onMounted } from 'vue'
-import { isWithinInterval, parseISO } from 'date-fns'
+import { isWithinInterval, parseISO, startOfDay } from 'date-fns'
 
 // types
 import type { Okrx } from '@/types/Okrx/Okrx'
@@ -88,13 +88,15 @@ function navigateRight() {
 
 onMounted(() => {
   let current_trend_index = 0
-  const current_date = new Date()
+  const current_date = startOfDay(new Date())
   props.okrxWaypoints.find((okrxWaypoint, index) => {
     if (
       isWithinInterval(current_date, {
         start: new Date(okrxWaypoint.date),
         end: parseISO(okrxWaypoint.date_to || '')
-      })
+      }) ||
+      index === 0 && current_date.getTime() < parseISO(okrxWaypoint.date).getTime() ||
+      index === props.okrxWaypoints.length - 1 && current_date.getTime() > parseISO(okrxWaypoint.date).getTime()
     ) {
       current_trend_index = index
 
