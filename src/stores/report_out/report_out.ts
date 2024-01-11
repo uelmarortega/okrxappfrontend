@@ -20,6 +20,9 @@ export const reportOutStore = defineStore('report_out', () => {
       if (report_out.report_out_collaborators) {
         reportOutCollaboratorStore().merge(report_out.report_out_collaborators)
       }
+      if (report_out.auth_report_out_collaborator) {
+        reportOutCollaboratorStore().insert(report_out.auth_report_out_collaborator)
+      }
       if (report_out.report_out_reporters) {
         reportOutReporterStore().merge(report_out.report_out_reporters)
       }

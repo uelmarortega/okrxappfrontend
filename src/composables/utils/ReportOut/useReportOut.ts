@@ -27,9 +27,23 @@ export default function useReportOut() {
     usePermission().hasPermission('Report Outs.view-all')
   }
 
+  function checkIfAuthCanEdit(report_out: ReportOut) {
+    const auth_report_out_collaborator = getAuthReportOutCollaborator(report_out.report_out_id)
+
+    return auth_report_out_collaborator?.permission === 'write'
+  }
+
+  function checkIfAuthCanDelete(report_out: ReportOut) {
+    const auth_report_out_collaborator = getAuthReportOutCollaborator(report_out.report_out_id)
+
+    return auth_report_out_collaborator?.permission === 'write'
+  }
+
   return {
     checkIfAuthCanStartSession,
     checkIfAuthCanView,
     getAuthReportOutReporter,
+    checkIfAuthCanEdit,
+    checkIfAuthCanDelete
   }
 }

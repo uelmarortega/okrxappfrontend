@@ -18,7 +18,7 @@
       </div>
     </div>
     <div class="p-3 pt-0">
-      <Table v-if="!noData" ref="" :query="query" :ajaxUrl="'retrospectives'" identifierField="retrospective_id"
+      <Table v-if="!noData" ref="table" :query="query" :ajaxUrl="'retrospectives'" identifierField="retrospective_id"
         @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded">
         <template v-slot:header>
           <tr class="bg-gray-50 text-center th:border-r">
@@ -79,7 +79,7 @@
             </p>
           </td>
           <td class="border-r border-b text-base py-2 px-4 text-center">
-            <Action :retrospective="row" />
+            <Action :retrospective="row" @removed="reload" />
           </td>
         </template>
       </Table>
@@ -111,6 +111,7 @@ import Action from './components/Action.vue'
 import Status from './components/Status.vue'
 
 // states
+const table = ref<InstanceType < typeof Table>>()
 const route = useRoute()
 const router = useRouter()
 const noData = ref(false)
@@ -135,6 +136,10 @@ const currentRoute: any = computed(() => {
   return route.name
 })
 
+// functions
+function reload() {
+  table.value?.fetch()
+}
 function handleWhenLoaded(data: any) {
   if (!data.data.length) {
     noData.value = true
