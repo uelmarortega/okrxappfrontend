@@ -10,6 +10,10 @@ export default function (app: any) {
     const auth_store = authStore()
     const token = auth_store.token
 
+    console.log(request.url)
+    console.log(import.meta.env.VITE_APP_URL, import.meta.env.VITE_BACKEND_URL)
+    console.log(request.url?.match(import.meta.env.VITE_APP_URL), request.url?.match(import.meta.env.VITE_BACKEND_URL))
+
     if (request.url?.match(import.meta.env.VITE_APP_URL) || request.url?.match(import.meta.env.VITE_BACKEND_URL)) {
       if (token && !request.headers.Authorization) {
         // @ts-ignore
