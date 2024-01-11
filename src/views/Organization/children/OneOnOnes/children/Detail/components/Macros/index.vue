@@ -57,6 +57,20 @@
             class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" />
         </a>
       </router-link>
+
+      <router-link :to="{ name: 'one_on_one.retrospective_stats' }" custom v-slot="{ route, isActive, href, navigate }">
+        <a v-tippy="{ content: 'Retro Stats', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2" :href="href" @click="(evt) => {
+          navigate(evt)
+          macroControl.updateCurrentPage(route.name)
+        }
+          " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary' : '')">
+          <RetroStatisticActive class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :width="25"
+            v-if="macroControl.getClass(route.name)" />
+          <RetroStatisticInActive class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :width="25"
+            v-else />
+        </a>
+      </router-link>
+
       <router-link :to="{ name: 'one_on_one.coaching' }" custom v-slot="{ route, isActive, href, navigate }">
         <a v-tippy="{ content: 'Coaching Log', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2" :href="href" @click="(evt) => {
           navigate(evt)
@@ -98,6 +112,8 @@ import HistoryActive from '@/components/atomic-design/atoms/icons/oneOnOne/histo
 import HistoryInActive from '@/components/atomic-design/atoms/icons/oneOnOne/history-inactive.vue'
 import CoachingActive from '@/components/atomic-design/atoms/icons/oneOnOne/coaching-active.vue'
 import CoachingInactive from '@/components/atomic-design/atoms/icons/oneOnOne/coaching-inactive.vue'
+import RetroStatisticActive from '@/components/atomic-design/atoms/icons/retrospective/statistic-active.vue'
+import RetroStatisticInActive from '@/components/atomic-design/atoms/icons/retrospective/statistic-inactive.vue'
 
 // state
 const macroControl = useMacroControl()

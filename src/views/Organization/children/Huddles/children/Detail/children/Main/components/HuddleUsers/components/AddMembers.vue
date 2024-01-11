@@ -1,14 +1,12 @@
 <template>
   <div class="ml-3 text-center">
     <Spinner class="mx-auto" v-if="form.busy" v-tippy="`Adding...`" />
-    <button v-else @click="addObservers" class="px-3 text-primary" v-tippy="`Add ${role}`">
+    <button v-else @click="addObservers" class="px-3 text-primary"
+      v-tippy="`<span class='capitalize'>Add ${role} </span>`">
       <Fa :icon="['fal', 'plus']" />
     </button>
-    <MultipleUserSelectorModal
-      :exclude-user-ids="huddleUsers.map((i) => i.user_id)"
-      @submit="handleSubmit"
-      ref="multipleUserSelectorModal"
-    />
+    <MultipleUserSelectorModal :exclude-user-ids="huddleUsers.map((i) => i.user_id)" @submit="handleSubmit"
+      ref="multipleUserSelectorModal" />
   </div>
 </template>
 <script setup lang="ts">

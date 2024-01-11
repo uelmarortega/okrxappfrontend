@@ -17,7 +17,7 @@ import jQuery from 'jquery';
 import Node from './components/Node/index.vue'
 import AddRecepient from './components/AddRecepient/index.vue'
 // lib
-import UnickZoom from '@/lib/UnickZoom'
+import UnickZoom from '@/lib/UnickZoom.js'
 //store
 import { contributingScoreboardStore } from '@/stores/okrx/contributing_scoreboard';
 import { userStore } from '@/stores/user'

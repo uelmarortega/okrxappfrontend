@@ -25,7 +25,7 @@
           </div>
           <InfiniteScroll v-if="isShowSearchResults && isSelectingTask" :query="taskQuery" :store="taskStore()"
             identifier-field="task_id"
-            class="!absolute w-full max-h-[300px] top-full translate-y-[1px] bg-white border border-gray !z-50">
+            class="!absolute w-full max-h-[300px] top-full translate-y-[1px] bg-white z-20 shadow-sm">
             <template v-slot:body="item">
               <TaskItem class="cursor-pointer hover:bg-gray-100" @click="selectTask(item)" :task="item" />
             </template>

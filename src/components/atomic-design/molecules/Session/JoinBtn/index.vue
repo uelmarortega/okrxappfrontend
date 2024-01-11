@@ -1,8 +1,9 @@
 <template>
   <div v-if="!isLoading">
     <div v-if="isDateToday">
-      <StartBtn :readonly="!isAbleToStartSession" v-if="status === 'pending'" :sessionableId="sessionableId" :sessionableType="sessionableType" :sessionName="sessionName" />
-      <div v-else-if="currentSession" class="mr-2">
+      <StartBtn :readonly="!isAbleToStartSession" v-if="status === 'pending'" :sessionableId="sessionableId"
+        :sessionableType="sessionableType" :sessionName="sessionName" />
+      <div v-else-if="currentSession">
         <InProgressBtn v-if="status === 'in-progress'" :session="currentSession" />
         <StoppedBtn v-if="status === 'stopped'" :session="currentSession" />
         <CompletedBtn v-else-if="status === 'completed' && !dontShowCompleted" :sessionableId="sessionableId"
@@ -17,7 +18,7 @@
         Missed
       </div>
       <CompletedBtn v-else-if="status === 'completed'" :sessionableId="sessionableId"
-          :sessionableType="sessionableType" />
+        :sessionableType="sessionableType" />
     </div>
   </div>
   <div v-else>
@@ -100,18 +101,18 @@ const status = computed(() => {
 })
 const currentSession = computed(() => sessionStore().entries.filter((session) => {
   let match = session.sessionable_id === props.sessionableId
-  && session.sessionable_type === props.sessionableType
+    && session.sessionable_type === props.sessionableType
 
   if (!props.isNotRecurring) {
     match = match && session.session_date === format(props.date, 'yyyy-MM-dd')
   }
-  
+
   return match
 })
   .sort((a, b) => b.session_id - a.session_id)[0] || null
 )
 const isAbleToStartSession = computed(() => {
-  switch(props.sessionableType) {
+  switch (props.sessionableType) {
     case Model.Huddle:
       return useHuddle().checkIfAuthCanStartSession(props.sessionableId)
     case Model.OneOnOne:
@@ -122,7 +123,7 @@ const isAbleToStartSession = computed(() => {
       return useRetrospective().checkIfAuthCanStartSession(props.sessionableId)
     case Model.ReportOut:
       return useReportOut().checkIfAuthCanStartSession(props.sessionableId)
-      // add for each module
+    // add for each module
   }
   return true
 })

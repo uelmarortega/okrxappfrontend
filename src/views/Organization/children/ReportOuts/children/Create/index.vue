@@ -1,9 +1,13 @@
 <template>
   <div>
-    <Create :menus="menuItems" :module-name="moduleName" :module-list="moduleList" :form="form" :store="reportOutStore()"
-      @successful="(data) =>
-          router.push({ name: 'report_outs', params: { report_out_id: data.report_out_id } })
-        " />
+    <Create 
+      :menus="menuItems" 
+      :module-name="moduleName" 
+      :module-list="moduleList" 
+      :form="form" 
+      :store="reportOutStore()"
+      @successful="handleSuccess" 
+    />
   </div>
 </template>
 
@@ -14,6 +18,8 @@ import Form from '@/lib/Form'
 import { authStore } from '@/stores/auth'
 import { start_time, end_time } from '@/composables/utils/useDefaultScheduleTime'
 import { format, getQuarter, getYear } from 'date-fns'
+import { useToast } from 'vue-toast-notification'
+import 'vue-toast-notification/dist/theme-bootstrap.css'
 
 //store
 import { reportOutStore } from '@/stores/report_out/report_out'
@@ -21,6 +27,7 @@ import { useRouter } from 'vue-router'
 
 // common components
 import Create from '@/components/atomic-design/molecules/Create/index.vue'
+import type { ReportOut } from '@/types/ReportOut/ReportOut'
 
 const menuItems = ref<{ name: String; link: String; fields: Array<string> }[]>([
   {
@@ -40,6 +47,7 @@ const menuItems = ref<{ name: String; link: String; fields: Array<string> }[]>([
   }
 ])
 
+const toast = useToast()
 const router = useRouter()
 const moduleName = ref('Report Out')
 const moduleList = ref('report_outs.list')
@@ -71,4 +79,11 @@ const form: any = ref(
     ]
   })
 )
+
+function handleSuccess(report_out: ReportOut) {
+  toast.success('Report Out successfully created.', {
+    position: 'top-right',
+  })
+  router.push({ name: 'report_outs', params: { report_out_id: report_out.report_out_id } })
+}
 </script>

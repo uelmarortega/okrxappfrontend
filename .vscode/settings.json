@@ -75,7 +75,9 @@
     "webrtc",
     "xfactor",
     "xfactors",
-    "Xmark"
+    "Xmark",
+    "clientable",
+    "clientables"
   ],
-  "editor.inlineSuggest.showToolbar": "onHover"
+  "editor.inlineSuggest.showToolbar": "always"
 }

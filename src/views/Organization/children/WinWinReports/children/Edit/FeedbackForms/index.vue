@@ -53,18 +53,8 @@
         <div class="flex space-x-4">
           <RadioGroup v-model="form.client_poc_is_existing_user" :options="clientPocOptions" name="client_poc_options" />
         </div>
-        <UserSearchSelect v-if="form.client_poc_is_existing_user" id="client_poc_user"
-          @selected-item="form.client_poc_user_id = $event.user_id" @clearItem="form.client_poc_user_id = null"
-          label="Team Member" useSlot>
-          <template v-slot:default="item">
-            <div class="mr-1">
-              <UserAvatar class="rounded-full" :size="32" :user="item" />
-            </div>
-            <div class="cursor-pointer pl-0">
-              {{ item.profile.full_name }}
-            </div>
-          </template>
-        </UserSearchSelect>
+        <SearchSelect ref="clientPocUser" id="client_poc_user" label="Team Member" @selectedItem="form.client_poc_user_id = $event.user_id"
+            @clearItem="form.client_poc_user_id = null" :form="form" field="client_poc_user_id" />
         <div class="flex flex-col gap-y-4" v-if="!form.client_poc_is_existing_user">
           <div class="flex gap-x-6">
             <div class="w-full">
@@ -106,7 +96,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 
 //types
@@ -120,8 +110,7 @@ import { winWinReportStore } from '@/stores/win_win/win_win_report'
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import YesNoToggle from '@/components/atomic-design/atoms/YesNoToggle.vue'
 import RadioGroup from '@/components/atomic-design/molecules/RadioGroup.vue'
-import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
-import UserSearchSelect from '@/components/atomic-design/molecules/UserSearchSelect/index.vue'
+import SearchSelect from '@/components/atomic-design/molecules/User/SearchSelect.vue'
 
 // relative components
 import SelectParticipants from './components/SelectParticipants.vue'
@@ -134,6 +123,7 @@ const props = defineProps({
   }
 })
 
+const clientPocUser = ref<typeof SearchSelect | null>(null)
 const selectTeamFeedbackUsers = ref<typeof SelectParticipants | null>(null)
 const clientPocOptions = [
   { text: 'HBA User', value: true },
@@ -157,4 +147,10 @@ function handleAddTeamMembers(users: User[]) {
     })
   })
 }
+
+onMounted(() => {
+  if (props.form.client_poc_user) {
+    clientPocUser.value?.defaultSelected(props.form.client_poc_user)
+  }
+})
 </script>

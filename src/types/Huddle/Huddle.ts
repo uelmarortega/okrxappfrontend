@@ -21,6 +21,10 @@ type Huddle = {
   rotation_frequency: string
   default_report_minutes_per_member: number
 
+  sort:number,
+  is_in_chart:boolean,
+  parent_id:number,
+
   scoreboards_display: string
 
   present_attendances_count?: number
@@ -35,6 +39,10 @@ type Huddle = {
   todays_session: Session
   latest_session: Session
   schedule?: Schedule
+
+  child_teams: Huddle[]
+  hide:boolean
+  expand:boolean
 }
 
 export type { Huddle }

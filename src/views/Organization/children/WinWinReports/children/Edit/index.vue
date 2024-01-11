@@ -146,6 +146,7 @@ const form: any = ref(
 
     add_client_poc: false,
     client_poc_is_existing_user: true,
+    client_poc_user: null,
     client_poc_user_id: null,
     client_poc_first_name: null,
     client_poc_last_name: null,
@@ -185,12 +186,13 @@ function fetchWinWin() {
     .find(route.params.win_win_report_id.toString(), {
       eager_loads: [
         'winWinReportClient.organization',
-        'winWinReportPoc',
+        'winWinReportClientPoc.user.profile',
         'tsdFeedback.tsdFeedbackForms.tsdFeedbackFormUsers.user.profile',
         'tsdFeedback.tsdFeedbackForms.form',
         'oneOnOne.schedule',
         'user.profile',
         'user.positions',
+        'user.goTeamOrganizationUser',
         'facilitator.profile',
         'facilitator.positions',
         'schedule.scheduleUsers'
@@ -214,9 +216,23 @@ function fetchWinWin() {
         employment_date: win_win_report.employment_date,
         period_start_date: win_win_report.period_start_date,
         period_end_date: win_win_report.period_end_date,
-        is_during_1on1: win_win_report.is_during_1on1,
-        days_reminder: win_win_report.days_reminder ?? 14
+        is_during_1on1: win_win_report.is_during_1on1
       })
+
+      if (win_win_report.win_win_report_client_poc) {
+        form.value.add_client_poc = true
+        if (win_win_report.win_win_report_client_poc.user_id) {
+          form.value.client_poc_is_existing_user = true
+          form.value.client_poc_user_id = win_win_report.win_win_report_client_poc.user_id
+          form.value.client_poc_user = win_win_report.win_win_report_client_poc.user
+        } else {
+          form.value.client_poc_is_existing_user = false
+          form.value.first_name = win_win_report.win_win_report_client_poc.first_name
+          form.value.last_name = win_win_report.win_win_report_client_poc.last_name
+          form.value.role = win_win_report.win_win_report_client_poc.role
+          form.value.email = win_win_report.win_win_report_client_poc.email
+        }
+      }
 
       if (win_win_report.tsd_feedback) {
         form.value.tsd_feedback = win_win_report.tsd_feedback

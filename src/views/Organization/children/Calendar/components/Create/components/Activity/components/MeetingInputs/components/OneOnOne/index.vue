@@ -12,14 +12,20 @@
         <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
           Leader
         </label>
-        <SearchSelect ref="leaderSearchSelect" label="Leader" :form="form" field="leader_user_id" @selectedItem="handleSelectedLeader" />
+        <SearchSelect ref="leaderSearchSelect" label="Leader" :form="form" field="leader_user_id"
+          @selectedItem="handleSelectedLeader"
+          :exclude-user-ids="participants.users.map((participant: any) => participant.user.user_id)"
+          @clearItem="clearLeader" />
       </div>
 
       <div class="py-2 w-[50%]">
         <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
           Team Member
         </label>
-        <SearchSelect ref="searchSelect" label="Member" :form="form" field="member_user_id" @selectedItem="handleSelectedMember" />
+        <SearchSelect ref="searchSelect" label="Member" :form="form" field="member_user_id"
+          @selectedItem="handleSelectedMember"
+          :exclude-user-ids="participants.users.map((participant: any) => participant.user.user_id)"
+          @clearItem="clearMember" />
       </div>
     </div>
 
@@ -27,7 +33,7 @@
       <label for="observers" class="text-[.875rem] leading-normal text-gray-600 font-normal">
         Observers
       </label>
-      <Observers :form="form" />
+      <Observers :form="form" :participants="participants" />
     </div>
 
     <DateTime :form="form" />
@@ -58,33 +64,58 @@ const props = defineProps({
   form: {
     type: Object,
     required: true
+  },
+  participants: {
+    type: Object,
+    required: true
   }
 })
 
 // state
-const leaderSearchSelect = ref<InstanceType <typeof SearchSelect>>()
+const leaderSearchSelect = ref<InstanceType<typeof SearchSelect>>()
 
 function handleSelectedMember(item: any) {
   //set user_id
   props.form.member_user_id = item.user_id
+
+  props.participants.users.push({
+    user: item,
+    role: 'member'
+  })
 }
 
 function handleSelectedLeader(item: any) {
   //set leader_id
   props.form.leader_user_id = item.user_id
+
+  props.participants.users.push({
+    user: item,
+    role: 'leader'
+  })
+
 }
 
-//function clearLeader() {
-/// props.form.leader_user_id = null
-//}
+function clearLeader() {
+  // clear in participants
+  props.participants.users = props.participants.users.filter(
+    (i: any) => i.user.user_id !== props.form.leader_user_id
+  )
+  // clear in form
+  props.form.leader_user_id = null
+}
 
-//function clearMember() {
-// props.form.member_user_id = null
-//}
+function clearMember() {
+  // clear in participants
+  props.participants.users = props.participants.users.filter(
+    (i: any) => i.user.user_id !== props.form.member_user_id
+  )
+  // clear in form
+  props.form.member_user_id = null
+}
 
 onMounted(() => {
   leaderSearchSelect.value?.select(authStore().user)
-  
+
   props.form.is_recurring = true
   props.form.frequency = ScheduleFrequency.Week
   props.form.frequency_number = 2

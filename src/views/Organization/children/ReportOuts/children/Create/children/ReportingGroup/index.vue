@@ -5,28 +5,18 @@
       Select departments, teams or individuals to be included in the reporting.
     </h6>
     <div>
-      <button
-        v-if="isClicked === false"
-        type="button"
-        @click="isClicked = true"
-        class="text-sm border border-blue-600 px-2 py-1 text-blue-600 rounded hover:bg-blue-600 hover:text-white transition ease-in duration-75"
-      >
+      <button v-if="isClicked === false" type="button" @click="isClicked = true"
+        class="text-sm border border-blue-600 px-2 py-1 text-blue-600 rounded hover:bg-blue-600 hover:text-white transition ease-in duration-75">
         <Fa :icon="['fal', 'plus']" size="sm" />
         Add
       </button>
       <div v-if="props.form.reporters.length">
-        <VReporter
-          v-for="reporters in props.form.reporters.sort(
-            (a: Reporter, b: Reporter) => a.sort - b.sort
-          )"
-          :reporters="reporters"
-          :key="reporters.sort"
-          @remove="handleRemove"
-          @moveup="sortUp"
-          @movedown="sortDown"
-        />
+        <VReporter v-for="reporters in props.form.reporters.sort(
+          (a: Reporter, b: Reporter) => a.sort - b.sort
+        )" :reporters="reporters" :key="reporters.sort" @remove="handleRemove" @moveup="sortUp"
+          @movedown="sortDown" />
       </div>
-      <Groups v-if="isClicked" :form="form" @selected="handleSelected" />
+      <Groups class="mt-5" v-if="isClicked || form.reporters.length" :form="form" @selected="handleSelected" />
     </div>
   </div>
 </template>
@@ -37,7 +27,7 @@ import Groups from './components/Groups.vue'
 import VReporter from './components/Reporter.vue'
 
 //vue
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 
 interface Reporter {
   children?: Array<Reporter>
@@ -59,7 +49,7 @@ const isClicked = ref(false)
 const sort = ref(1)
 
 function handleSelected(reporter: Reporter) {
-  if(props.form.errors.has('reporters')) {
+  if (props.form.errors.has('reporters')) {
     props.form.errors.clear('reporters')
   }
 
@@ -104,4 +94,10 @@ function sortDown(reporter: Reporter) {
     })
   }
 }
+
+onMounted(() => {
+  if (props.form.reporters.length) {
+    isClicked.value = true
+  }
+})
 </script>

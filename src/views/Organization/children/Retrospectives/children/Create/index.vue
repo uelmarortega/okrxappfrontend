@@ -48,7 +48,10 @@ menuItems.value = [
   {
     name: 'Retro Format',
     link: 'retrospectives.create.retro_format',
-    fields: ['custom_retrospective_format.name']
+    fields: [
+      'custom_retrospective_format_name',
+      'custom_retrospective_format_retrospective_tabs',
+    ]
   },
   {
     name: 'Misc',

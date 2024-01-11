@@ -157,7 +157,7 @@ function fetchOneOnOne() {
       }
 
       if (one_on_one.one_on_one_client) {
-        form.value.client = one_on_one.one_on_one_client.client
+        form.value.client = one_on_one.one_on_one_client
         form.value.client_id = one_on_one.one_on_one_client.organization_id
       }
 
