@@ -40,7 +40,7 @@ const props = defineProps({
 })
 
 const observerUsers = computed(() => {
-  return props.form.observers
+  return props.form.observer_users
 })
 
 function add() {
@@ -57,11 +57,13 @@ function remove(observer: any) {
   )
 
   // clear in observers
-  props.form.observers = props.form.observers.filter((item: any) => item.user.user_id !== observer)
+  props.form.observer_users = props.form.observer_users.filter((item: any) => item.user.user_id !== observer)
+  props.form.observers = props.form.observers.filter((item: any) => item !== observer)
 }
 
 function handleSelected(item: any) {
-  props.form.observers.push({ user: item })
+  props.form.observer_users.push({ user: item })
+  props.form.observers.push(item.user_id)
 
   props.participants.users.push({
     user: item,
