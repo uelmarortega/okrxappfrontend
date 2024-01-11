@@ -87,7 +87,7 @@ const showKeyResultButton = computed(
 )
 const showOptions = computed(() => true)
 const paddingRight = computed(() => {
-  let padding = 0
+  let padding = 30
 
   if (showKeyResultButton.value) {
     padding += 30
