@@ -1,3 +1,4 @@
+// @ts-ignore
 import Vapor from 'laravel-vapor'
 
 
