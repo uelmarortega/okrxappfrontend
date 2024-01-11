@@ -4,6 +4,7 @@ import { authStore } from '../auth'
 import { okrxWaypointStore } from './okrx_waypoint'
 import { okrxEntryStore } from './okrx_entry'
 import type { Okrx } from '@/types/Okrx/Okrx'
+import type { Ref } from 'vue'
 
 export const okrxStore = defineStore('okrx', () => {
   const crud = useCrud({
@@ -67,7 +68,7 @@ export const okrxStore = defineStore('okrx', () => {
 
   return {
     ...crud,
-    entries: crud.entries.value as Okrx[],
+    entries: crud.entries as Ref<Okrx[]>,
     listen
   }
 })

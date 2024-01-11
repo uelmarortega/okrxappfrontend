@@ -13,8 +13,8 @@
       </div>
     </div>
     <div class="text-sm text-slate-400 absolute" v-else-if="okrxDisplays.length === 0">Nothing to display.</div>
-    <Draggable ref="draggable" class="relative grow pb-3" :list="okrxDisplays"
-      @sorted="handleSorted" :group="`okrx-display-${okrxDisplayType}`" handleButtonTop="5px" identifier-field="okrx_id">
+    <Draggable ref="draggable" class="relative grow pb-3" :list="okrxDisplays" @sorted="handleSorted"
+      :group="`okrx-display-${okrxDisplayType}`" handleButtonTop="5px" identifier-field="okrx_id">
       <template v-slot:body="{ item }">
         <OkrxDisplayVue class="mb-3" :okrx-display="item" />
       </template>
@@ -23,7 +23,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, onMounted, watch, type PropType, ref, nextTick } from 'vue'
+import { computed, watch, type PropType, ref, nextTick } from 'vue'
 
 // types
 import type { OkrxDisplay } from '@/types/Okrx/OkrxDisplay'
@@ -141,14 +141,13 @@ function fetch() {
     })
 }
 
-onMounted(() => {
-  fetch()
-})
-
 watch(
   () => [props.okrxDisplayableId, props.okrxDisplayType, props.okrxDisplayableType, props.ownerId],
-  () => {
+  async () => {
+    await okrxStore().listen(props.okrxDisplayType === 'user' ? (props.ownerId || 0) : props.okrxDisplayableId, props.okrxDisplayType === 'user' ? 'user' : 'huddle')
+    await okrxDisplayStore().listen(props.okrxDisplayableId, props.okrxDisplayableType)
     fetch()
-  }
+  },
+  { immediate: true }
 )
 </script>
