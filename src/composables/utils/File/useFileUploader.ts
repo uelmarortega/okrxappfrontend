@@ -1,6 +1,5 @@
 import { authStore } from '@/stores/auth'
-// @ts-ignore
-import * as Vapor from 'laravel-vapor'
+import Vapor from '@/lib/Vapor'
 
 /**
  * A composable for formatting dates.
