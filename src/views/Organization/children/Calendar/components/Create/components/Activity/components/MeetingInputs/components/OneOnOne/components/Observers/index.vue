@@ -10,7 +10,7 @@
     </Button>
 
     <SearchSelect v-if="isAdding" ref="searchSelect" label="Observer" @selectedItem="handleSelected"
-      :exclude-user-ids="form.observers.map((observer: any) => observer.user.user_id) && participants.users.map((participant: any) => participant.user.user_id)" />
+      :exclude-user-ids="form.observer_users.map((observer: any) => observer.user.user_id) && participants.users.map((participant: any) => participant.user.user_id)" />
   </div>
 </template>
 
