@@ -58,7 +58,7 @@ function changeStatus(status: string) {
       showCancelButton: true,
       confirmButtonColor: '#3085d6',
       cancelButtonColor: '#d33',
-      confirmButtonText: 'Yes, remove it!',
+      confirmButtonText: `Yes, ${form.value.status == 'published' ? 'Publish' : 'Unpublish'} it!`,
       showLoaderOnConfirm: true,
       allowOutsideClick: () => !Swal.isLoading(),
       preConfirm: () => {
