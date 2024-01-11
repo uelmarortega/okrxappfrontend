@@ -58,7 +58,7 @@ function updateEmploymentOffboarding() {
     form.value
   ).then(() => {
     if(form.value.reason){
-      useToast().success('Reason been updated successfully.',{position: 'top-right'})
+      useToast().success('Reason has been updated successfully.',{position: 'top-right'})
     }
   }).catch(() => {
       useToast().error('Error in updating the field.',{position: 'top-right'})

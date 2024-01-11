@@ -1,22 +1,25 @@
 <template>
-  <div class="flex">
-    <div class="member" v-if="user">
-      <UserAvatar
-        :id="profile.user_id"
-        class="rounded-full"
-        :size="parseInt(size)"
-        :user="user"
-        isShowOnlineIndicator
-      />
-    </div>
-
+  <div class="flex" v-if="user">
+    <router-link :to="{ name: 'member', params: { member_id: user.user_id } }">
+      <div class="member" >
+          <UserAvatar
+            :id="profile.user_id"
+            class="rounded-full"
+            :size="parseInt(size)"
+            :user="user"
+            isShowOnlineIndicator
+          />
+      </div>
+    </router-link>
     <div class="ml-3" v-if="user">
-      <div class="font-medium text-left">
-        {{ user.profile?.full_name }}
-      </div>
-      <div class="text-slate-400 text-sm text-ellipsis overflow-hidden text-left">
+      <router-link :to="{ name: 'member', params: { member_id: user.user_id } }">
+        <div class="font-medium text-left">
+          {{ user.profile?.full_name }}
+        </div>
+      </router-link>
+      <a class="text-slate-400 text-sm text-ellipsis overflow-hidden text-left cursor-pointer hover:text-blue-500" :href="`mailto:${user.email}`">
         {{ user.email || 'n/a' }}
-      </div>
+      </a>
     </div>
   </div>
 </template>
