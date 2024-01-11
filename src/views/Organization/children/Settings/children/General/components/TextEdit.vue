@@ -34,7 +34,7 @@
       </div>
       <div class="bg-white rounded-b-md">
         <div class="min-h-[300px]">
-          <TipTapEditor v-model="computedText" placeholder="Description..." height="h-48" class="mb-5" hideFooter />
+          <TipTapEditor v-model="computedText" placeholder="Description..." height="h-48" class="mb-5 !rounded-none" hideFooter />
           <div class="flex px-6 pb-4 pt-0">
             <div class="ml-auto space-x-3">
               <button type="button" @click="save" :disabled="form.busy"
@@ -107,6 +107,9 @@ function save() {
     .post(form.value)
     .then(() => {
       emit('updatedValue', form.value[props.placeholder])
+      toast.success(`Organization ${props.placeholder} updated.`, {
+        position: 'top-right',
+      })
       hide()
     })
     .catch(() => {
