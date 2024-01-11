@@ -44,7 +44,7 @@ class Vapor
             ...options.options
         });
 
-        let headers = response.data.headers;
+        const headers = response.data.headers;
 
         if ('Host' in headers) {
             delete headers.Host;
