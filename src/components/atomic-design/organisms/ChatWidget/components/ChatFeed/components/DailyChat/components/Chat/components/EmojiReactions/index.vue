@@ -1,20 +1,19 @@
 <template>
-  <div v-if="emojiChatReactions"
+  <div v-if="emojiReactionCount"
     class="flex rounded-full bg-gray-200 p-0.5 items-center align-middle justify-center group flex-row-reverse">
-    <span v-for="(custom_emoji, index) in emojiChatReactions" :key="custom_emoji.name">
+    <span v-for="(custom_emoji, index) in emojiReactionCount" :key="custom_emoji.name">
       <template v-if="index < 3">
         <!-- @vue-ignore -->
         <component markRaw :is="useCustomEmojis().getComponent(custom_emoji.name)" class="w-4 h-4  p-0.5" />
       </template>
     </span>
-    <span class="text-xs mx-1" v-if="reactorsCount >= 3 || uniqueEmojisCount >= 3">{{
-      reactorsCount }}</span>
+    <span class="text-xs mx-1" v-if="reactorsCount >= 3 || uniqueEmojisCount >= 3">{{ reactorsCount }}</span>
     <div
       class="bg-white text-black absolute m-2 p-2 shadow-sm w-48 max-h-20 overflow-y-auto z-30 rounded-md bg-opacity-90 text-sm bottom-3 hidden group-hover:block">
-      <p v-for="(custom_emoji) in emojiChatReactions" :key="custom_emoji.name">
-        <span v-for="name in custom_emoji.users" :key="name" class="flex">
+      <p v-for="emoji in emojiReactionCount" :key="emoji.name">
+        <span v-for="name in emoji.users" :key="name" class="flex">
           <!-- @vue-ignore -->
-          <component markRaw :is="useCustomEmojis().getComponent(custom_emoji.name)" class="w-4 h-4  p-0.5 mr-2" />
+          <component markRaw :is="useCustomEmojis().getComponent(emoji.name)" class="w-4 h-4  p-0.5 mr-2" />
           {{ name }}
         </span>
       </p>
@@ -28,7 +27,7 @@ import { type PropType, ref, onMounted } from 'vue'
 
 // types
 import type { Chat } from '@/types/Chat/Chat'
-interface EmojiChatReactionCount {
+interface EmojiReactionCount {
   name: string
   count: number
   users: string[]
@@ -46,35 +45,41 @@ const props = defineProps({
 
 const uniqueEmojisCount = ref<number>(0)
 const reactorsCount = ref<number>(0)
-const emojiChatReactions = ref<EmojiChatReactionCount[]>([])
+const emojiReactionCount = ref<EmojiReactionCount[]>([])
 
 onMounted(() => {
   setEmojiChatReactions()
 })
 
 function setEmojiChatReactions() {
-  const emojiReactions: EmojiChatReactionCount[] = [];
+  const emojiReactions: EmojiReactionCount[] = [];
   const uniqueEmojis = new Set<string>();
   const emojiCount: Record<string, number> = {};
   const userEmojiCount: Record<string, string[]> = {};
 
-  for (const { name, user } of props.chat.emoji_chat_reactions) {
+  for (const emojiReaction of props.chat.emoji_reaction) {
+    const name = emojiReaction.custom_emoji.name
+    const username = emojiReaction.user.profile?.full_name
+
     uniqueEmojis.add(name);
     emojiCount[name] = (emojiCount[name] || 0) + 1;
 
-    const username = user.profile?.full_name;
     if (username) {
       userEmojiCount[name] = [...(userEmojiCount[name] || []), username];
       reactorsCount.value += 1
     }
   }
+
   for (const emoji of uniqueEmojis) {
-    emojiReactions.push({ name: emoji, count: emojiCount[emoji] || 0, users: userEmojiCount[emoji] || [] });
+    emojiReactions.push({
+      name: emoji,
+      count: emojiCount[emoji] || 0,
+      users: userEmojiCount[emoji] || []
+    });
   }
+
   emojiReactions.sort((a, b) => b.count - a.count);
-  emojiChatReactions.value = emojiReactions
+  emojiReactionCount.value = emojiReactions
   uniqueEmojisCount.value = uniqueEmojis.size
 }
-
-
 </script>

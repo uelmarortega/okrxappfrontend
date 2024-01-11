@@ -1,4 +1,4 @@
-import type { EmojiChatReaction } from '@/types/Emoji/EmojiChatReaction'
+import type { EmojiReaction } from "../Emoji/EmojiReaction"
 
 type Chat = {
   chat_id: number
@@ -12,7 +12,7 @@ type Chat = {
   created_at: string
   updated_at: string
 
-  emoji_chat_reactions: EmojiChatReaction[]
+  emoji_reaction: EmojiReaction[]
 }
 
 export type { Chat }

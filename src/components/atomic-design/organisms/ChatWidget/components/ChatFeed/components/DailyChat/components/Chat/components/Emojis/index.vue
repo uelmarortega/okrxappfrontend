@@ -6,14 +6,18 @@
           <Fa :icon="['fass', 'face-smile']" class="text-grey-600 cursor-pointer float-right hover:text-gray-400" />
         </span>
       </template>
+
       <div
         :class="{ '-translate-x-full': sanitizedMessage.length > 25, '-translate-x-1/2': sanitizedMessage.length <= 25 }"
         class="flex flex-wrap rounded-lg w-56 justify-center items-center absolute bg-white m-1 mt-4 shadow outline-1 bottom-0">
-        <div v-for="(emoji, index) in useCustomEmojis().getCustomEmojiComponents()" :key="index"
-          class="m-2 cursor-pointer" @click="emojiReact(emoji.name)">
-          <component markRaw :is="emoji.component" class="w-5" />
+        <div v-for="emoji in customEmojis" :key="emoji.name" class="m-2 cursor-pointer" @click="sendReaction(emoji)">
+
+          <!-- @vue-ignore -->
+          <component markRaw :is="useCustomEmojis().getComponent(emoji.name)" />
+
         </div>
       </div>
+
     </Dropdown>
   </div>
 </template>
@@ -25,11 +29,12 @@ import { Dropdown } from 'flowbite-vue'
 
 // types
 import type { Chat } from '@/types/Chat/Chat'
+import type { CustomEmoji } from '@/types/Emoji/CustomEmoji'
 
 // store
-import { emojiChatReactionStore } from '@/stores/emoji/emoji_chat_reaction'
-
 import { authStore } from '@/stores/auth'
+import { customEmojiStore } from '@/stores/emoji/custom_emoji'
+import { emojiReactionStore } from '@/stores/emoji/emoji_reaction'
 
 // composables
 import useCustomEmojis from '@/composables/utils/CustomEmoji/useCustomEmojis'
@@ -41,6 +46,10 @@ const props = defineProps({
   }
 })
 
+const customEmojis = computed(() =>
+  [...customEmojiStore().entries].sort((a, b) => a.order - b.order)
+)
+
 // computed
 const sanitizedMessage = computed(() => {
   return removeHtmlTags(props.chat.message);
@@ -50,36 +59,33 @@ const sanitizedMessage = computed(() => {
 // state
 const form = ref<Form>(
   new Form({
-    chat_id: null,
-    user_id: null,
-    name: null
+
   })
 )
 
 onMounted(() => {
-  form.value.chat_id = props.chat.chat_id
+  form.value.reactionable_id = props.chat.chat_id
+  form.value.reactionable_type = "chats"
   form.value.user_id = authStore().user_id
 })
 
 // functions
-function emojiReact(name: string) {
-  form.value.name = name;
-  form.value.eager_loads = ['chat'];
-  const reaction = props.chat.emoji_chat_reactions.find(reaction =>
-    form.value.chat_id === reaction.chat_id && form.value.user_id === reaction.user_id
-  );
-  const reactionStore = emojiChatReactionStore();
+function sendReaction(customEmoji: CustomEmoji) {
+  form.value.custom_emoji_id = customEmoji.custom_emoji_id
+  const reaction = props.chat.emoji_reaction.find(reaction =>
+    form.value.chat_id === reaction.reactionable_id
+    && form.value.user_id === reaction.user_id
+    && form.value.reactionable_type === "chats"
+  )
   if (!reaction) {
-    reactionStore.post(form.value);
+    emojiReactionStore().post(form.value)
+  } else if (reaction.custom_emoji_id === customEmoji.custom_emoji_id) {
+    emojiReactionStore().delete(form.value.emoji_reaction_id)
   } else {
-    const { emoji_chat_reaction_id } = reaction;
-    if (reaction.name === name) {
-      reactionStore.delete(emoji_chat_reaction_id);
-    } else {
-      reactionStore.patch(emoji_chat_reaction_id, form.value);
-    }
+    emojiReactionStore().patch(form.value.emoji_reaction_id, form.value)
   }
 }
+
 
 function removeHtmlTags(inputString: string): string {
   var doc = new DOMParser().parseFromString(inputString, 'text/html');
