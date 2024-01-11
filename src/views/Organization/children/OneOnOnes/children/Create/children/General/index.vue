@@ -21,7 +21,7 @@
         <FormTextarea id="description" :form="form" field="description" />
       </div>
 
-      <div class="space-y-2"  v-if="authStore().isCurrentOrganizationGoTeam">
+      <div class="space-y-2" v-if="authStore().isCurrentOrganizationGoTeam">
         <label for="client" class="text-[.875rem] leading-normal text-gray-600 font-normal">Client</label>
         <ClientSearchSelect ref="clientRef" id="client" @selected-item="addClient" @clearItem="removeClient" useSlot>
           <template v-slot:default="item">
@@ -50,7 +50,8 @@
               Team Member
             </label>
             <SearchSelect ref="memberRef" id="member" label="Team Member" @selectedItem="addMember"
-              @clearItem="removeMember" :addition-query="filterMemberByClient" :excludeUserIds="[form.leader_user_id]" :form="form" field="member_user_id" />
+              @clearItem="removeMember" :addition-query="filterMemberByClient" :excludeUserIds="[form.leader_user_id]"
+              :form="form" field="member_user_id" />
           </div>
         </div>
       </div>
@@ -99,7 +100,7 @@ import FormTextarea from '@/components/atomic-design/molecules/FormTextarea.vue'
 import SearchSelect from '@/components/atomic-design/molecules/User/SearchSelect.vue'
 
 //dependencies
-import { computed, nextTick, ref, watchEffect } from 'vue'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 
 //types
 import type { User } from '@/types/User/User'
@@ -176,7 +177,7 @@ function removeClient() {
   props.form.client_id = null
 }
 
-watchEffect(() => {
+onMounted(() => {
   if (props.form.leader) {
     leaderRef.value?.select(props.form.leader)
   }
@@ -190,11 +191,16 @@ watchEffect(() => {
   }
 })
 
-watchEffect(() => {
-  if (props.form.enableAutogenerate) {
-    if (memberFirstName.value) {
+watch(
+  memberFirstName,
+  (member_name: string) => {
+    if (! props.form.enableAutogenerate) {
+      return
+    }
+
+    if (member_name) {
       if (!props.form.name) {
-        props.form.name = `1 on 1 session with ${memberFirstName.value}`
+        props.form.name = `1 on 1 session with ${member_name}`
       }
 
       if (props.form.errors.has('name')) {
@@ -204,5 +210,5 @@ watchEffect(() => {
       props.form.name = null
     }
   }
-})
+)
 </script>

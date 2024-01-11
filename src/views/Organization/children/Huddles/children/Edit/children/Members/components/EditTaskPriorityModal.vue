@@ -26,6 +26,8 @@
 //components
 import Modal from '@/components/atomic-design/molecules/Modal.vue'
 import Select from '@/components/atomic-design/atoms/Select.vue'
+import { useToast } from 'vue-toast-notification'
+import 'vue-toast-notification/dist/theme-bootstrap.css'
 
 //vue
 import { ref, type PropType } from 'vue'
@@ -46,6 +48,7 @@ const props = defineProps({
 })
 
 //data
+const toast = useToast()
 const modal = ref<typeof Modal | null>(null)
 const participant = ref<Participant | null>(null)
 const taskPriority = ref<string>('')
@@ -89,6 +92,9 @@ function saveTaskPriority() {
       if (editedParticipant) {
         editedParticipant.task_priority_format = taskPriority.value
       }
+      toast.success('Task priority format updated.', {
+        position: 'top-right',
+      })
     })
   hide()
 }
