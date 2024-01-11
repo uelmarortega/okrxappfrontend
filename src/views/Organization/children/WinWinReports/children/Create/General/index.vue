@@ -245,6 +245,15 @@ function handleRemoveObserver(observer: any) {
 
 watch(customTitle, () => (props.form.name = customTitle))
 
+watch(
+  () => props.form.role,
+  (role: string) => {
+    if (role && props.form.errors.has('role')) {
+      props.form.errors.clear('role')
+    }
+  }
+)
+
 watchEffect(() => {
   if (props.form.facilitator) {
     facilitatorSelect.value?.defaultSelected(props.form.facilitator)
