@@ -16,7 +16,7 @@
         <FormTextarea id="description" :form="form" field="description" @input="handleEditedDescription" />
       </div>
 
-      <div class="space-y-2">
+      <div class="space-y-2" v-if="authStore().isCurrentOrganizationGoTeam">
         <label for="client" class="text-[.875rem] leading-normal text-gray-600 font-normal">Client</label>
         <ClientSearchSelect ref="clientRef" id="client" @selected-item="addClient" @clearItem="removeClient" useSlot>
           <template v-slot:default="item">
@@ -118,6 +118,7 @@ import type { User } from '@/types/User/User'
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
 import { clientableStore } from '@/stores/clientable/clientable'
+import { authStore } from '@/stores/auth'
 
 // relative components
 import Observers from './components/Observers/index.vue'
@@ -185,13 +186,13 @@ function handleChangeMember(member: User) {
 }
 
 function addClient(client: any) {
-    clientableStore().post(
-      new Form({
-        'organization_id': Number(client.organization_id),
-        'resource_type': 'one_on_one',
-        'resource_id': Number(route.params.one_on_one_id)
-      })
-    )
+  clientableStore().post(
+    new Form({
+      'organization_id': Number(client.organization_id),
+      'resource_type': 'one_on_one',
+      'resource_id': Number(route.params.one_on_one_id)
+    })
+  )
     .then((result: any) => {
       props.form.client = result
       props.form.client_id = client.organization_id
