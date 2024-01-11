@@ -3,7 +3,7 @@
     <div v-for="win_win_user in winwinUsers" :key="win_win_user.user_id">
       <participant-item class="item" :winWinUser="win_win_user" />
     </div>
-    <div class="text-gray-400" v-if="winwinUsers.length == 0">No Assigned Participamts</div>
+    <div class="text-gray-400" v-if="winwinUsers.length == 0">No Assigned Participants</div>
   </div>
 </template>
 <script setup lang="ts">
@@ -50,6 +50,7 @@ const winwinUsers = computed((): any => {
 .member-list {
   .item {
     margin: 0 -10px;
+
     &:first-child {
       margin-left: 0;
     }
