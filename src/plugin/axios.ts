@@ -10,7 +10,7 @@ export default function (app: any) {
     const auth_store = authStore()
     const token = auth_store.token
 
-    if (request.url?.match(import.meta.env.VITE_APP_URL) || request.url?.match(import.meta.env.VITE_BACKEND_URL)) {
+    if (request.url?.charAt(0) == '/' || request.url?.match(import.meta.env.VITE_APP_URL) || request.url?.match(import.meta.env.VITE_BACKEND_URL)) {
       if (token && !request.headers.Authorization) {
         // @ts-ignore
         request.headers.Authorization = `Bearer ${token}`
