@@ -1,10 +1,13 @@
 // composables
 import { useFileUploader } from '@/composables/utils/File/useFileUploader'
 import { fileStore } from '@/stores/file/file'
+import { addEventHandler, removeEventHandler, fileId } from './extensions/CustomKeyDownHandler'
 
 export default function handlePaste(view: any, event: any, slice: any) {
   console.log(slice)
+
   if (event.clipboardData?.items[0]) {
+
     // if dropping external files
     let file = event.clipboardData?.items[0] // the dropped file
     // read the clipboard item or file
@@ -15,6 +18,9 @@ export default function handlePaste(view: any, event: any, slice: any) {
       const size = parseFloat((file.size / 1024 / 1024).toFixed(4)) // get the file size in MB
 
       if ((file.type === 'image/jpeg' || file.type === 'image/png') && size < 10) {
+        const id = fileId()
+        addEventHandler(view, id)
+
         // check valid image type under 10MB
         // check the dimensions
         const _URL = window.URL || window.webkitURL
@@ -26,10 +32,12 @@ export default function handlePaste(view: any, event: any, slice: any) {
           } else {
             // valid image so upload to server
             // uploadImage will be your function to upload the image to the server or s3 bucket somewhere
+
+
             useFileUploader()
               .uploadFile(file, {
                 progress: () => {
-                  //
+
                 }
               })
               .then((response: any) => {
@@ -45,7 +53,7 @@ export default function handlePaste(view: any, event: any, slice: any) {
                   .then((response: any) => {
                     // place the now uploaded image in the editor where it was pasted
                     const { schema } = view.state
-                    const node = schema.nodes.image.create({ src: import.meta.env.VITE_BACKEND_URL+response.route }) // creates the image element
+                    const node = schema.nodes.image.create({ src: import.meta.env.VITE_BACKEND_URL + response.route }) // creates the image element
                     const transaction = view.state.tr.replaceSelectionWith(node) // places it in the correct position
                     view.dispatch(transaction)
                   })
@@ -54,6 +62,8 @@ export default function handlePaste(view: any, event: any, slice: any) {
                 if (error) {
                   window.alert('There was a problem uploading your image, please try again.')
                 }
+              }).finally(() => {
+                removeEventHandler(view, id)
               })
           }
         }
