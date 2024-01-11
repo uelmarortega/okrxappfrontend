@@ -18,7 +18,7 @@
       </div>
     </div>
     <div class="p-3 pt-0">
-      <Table v-if="!noData" ref="" :query="query" :ajaxUrl="'report_outs'" identifierField="report_out_id"
+      <Table v-if="!noData" ref="table" :query="query" :ajaxUrl="'report_outs'" identifierField="report_out_id"
         @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded">
         <template v-slot:header>
           <tr class="bg-gray-50 text-center th:border-r">
@@ -47,13 +47,14 @@
             <Coverage :reportOut="row" />
           </td>
           <td class="border-r border-b text-base py-2 px-4">
-            <Author :author="row.author" />
+            <Author v-if="row.author" :author="row.author" />
+            <div v-else class="text-gray-500">Unknown</div>
           </td>
           <td class="border-r border-b text-base text-left py-2 px-4">
             <ReportOutDate :reportOut="row" />
           </td>
           <td class="border-r border-b text-base py-2 px-4 text-center">
-            <Action :reportOut="row" />
+            <Action :reportOut="row" @removed="reload" />
           </td>
         </template>
       </Table>
@@ -83,6 +84,7 @@ import ReportOutDate from './components/ReportOutDate.vue'
 import Action from './components/Action.vue'
 
 // state
+const table = ref<InstanceType < typeof Table>>()
 const route = useRoute()
 const router = useRouter()
 const noData = ref(false)
@@ -98,14 +100,17 @@ const currentRoute: any = computed(() => {
   return route.name
 })
 
+// functions
 function handleWhenLoaded(data: any) {
   if (!data.data.length) {
     noData.value = true
   }
 }
-
 function mergeLoaded(data: any) {
   reportOutStore().merge(data.data)
+}
+function reload() {
+  table.value?.fetch()
 }
 
 watch(
