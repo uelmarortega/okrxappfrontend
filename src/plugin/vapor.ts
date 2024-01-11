@@ -1,5 +1,4 @@
-// @ts-ignore
-import Vapor from 'laravel-vapor'
+import Vapor from '@/lib/Vapor'
 
 
 export default {
