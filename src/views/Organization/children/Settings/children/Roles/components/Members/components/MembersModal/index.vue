@@ -47,7 +47,7 @@
                 </div>
               </td>
               <td class="border-r border-b text-base py-2 px-4">
-                {{ row.user.profile.role }}
+                {{ row.user.profile.role ? row.user.profile.role : 'Unassigned' }}
               </td>
               <td class="border-r border-b text-base py-2 px-4 text-center">
                 <button @click="remove(row)" class="btn btn-sm btn-light hover:text-danger" v-tippy="'Unassign'">
