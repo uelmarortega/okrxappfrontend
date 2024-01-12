@@ -213,6 +213,7 @@ export default function useCrud(options: {
         })
         .then(({ data: { data } }: any) => {
           insert(data)
+
           resolve(data)
         })
         .catch((error: any) => {
@@ -284,7 +285,6 @@ export default function useCrud(options: {
   const listen = (
     id: Number | String
   ): Promise<{ private_channel: Channel; existing?: Boolean }> => {
-
     return new Promise((resolve: any, reject: any) => {
       try {
         let channel: any = subscription_channels.value.find((i: any) => {
@@ -299,13 +299,13 @@ export default function useCrud(options: {
               : id
 
           const private_channel = window.Echo.private(_channel_name)
-            .listen('created', (e: { model: any }) => {
+            .listen('.created', (e: { model: any }) => {
               insert(e.model)
             })
-            .listen('updated', (e: { model: any }) => {
+            .listen('.updated', (e: { model: any }) => {
               insert(e.model)
             })
-            .listen('deleted', (e: { model: any }) => {
+            .listen('.deleted', (e: { model: any }) => {
               remove(e.model)
             })
 
@@ -318,6 +318,9 @@ export default function useCrud(options: {
           } else {
             channel.id = id
           }
+
+          subscription_channels.value.push(channel)
+
           private_channel.subscribed(function () {
             resolve(channel)
           })
@@ -374,6 +377,7 @@ export default function useCrud(options: {
         .post(`${import.meta.env.VITE_BACKEND_URL}/api/${options.resource.path}/bulk_store`)
         .then(({ data }: any) => {
           merge(data.data)
+
           resolve(data)
         })
         .catch((error: any) => {

@@ -24,7 +24,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { type PropType, ref, computed, onMounted } from 'vue'
+import { type PropType, ref, computed } from 'vue'
 import { Dropdown } from 'flowbite-vue'
 
 // types
@@ -59,19 +59,19 @@ const sanitizedMessage = computed(() => {
 // state
 const form = ref<Form>(
   new Form({
-
+    user_id: null,
+    custom_emoji_id: null,
+    reactionable_id: null,
+    reactionable_type: "chats",
   })
 )
-
-onMounted(() => {
-  form.value.reactionable_id = props.chat.chat_id
-  form.value.reactionable_type = "chats"
-  form.value.user_id = authStore().user_id
-})
 
 // functions
 function sendReaction(customEmoji: CustomEmoji) {
   form.value.custom_emoji_id = customEmoji.custom_emoji_id
+  form.value.reactionable_id = props.chat?.chat_id
+  form.value.user_id = authStore().user_id
+
   const reaction = props.chat.emoji_reactions.find(reaction =>
     form.value.chat_id === reaction.reactionable_id
     && form.value.user_id === reaction.user_id

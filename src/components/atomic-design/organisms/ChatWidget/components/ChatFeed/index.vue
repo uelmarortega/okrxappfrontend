@@ -107,7 +107,6 @@ async function fetch() {
         'emojiReaction',
         'emojiReaction.user',
         'emojiReaction.user.profile',
-        'emojiReaction.customEmoji',
       ]
     }
     if (currentEarliestChat.value) {
