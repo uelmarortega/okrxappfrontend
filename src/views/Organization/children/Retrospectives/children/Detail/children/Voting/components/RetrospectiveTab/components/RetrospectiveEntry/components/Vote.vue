@@ -3,7 +3,7 @@
     @click="submit"
     :disabled="form.busy"
     class="py-2 px-3 border rounded"
-    :class="(emojiReaction ? 'text-primary' : (isVoteAllocationReached ? 'text-gray-300' : 'text-gray-500 hover:text-primary'))"
+    :class="(emojiReaction ? 'text-primary' : (isVoteAllocationReached ? 'text-gray-300' : 'text-gray-500'))"
   >
     <Fa :icon="['fas', 'thumbs-up']" />
   </button>
