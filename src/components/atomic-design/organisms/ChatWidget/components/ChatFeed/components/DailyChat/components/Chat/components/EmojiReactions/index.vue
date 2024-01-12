@@ -57,7 +57,7 @@ function setEmojiChatReactions() {
   const emojiCount: Record<string, number> = {};
   const userEmojiCount: Record<string, string[]> = {};
 
-  for (const emojiReaction of props.chat.emoji_reaction) {
+  for (const emojiReaction of props.chat.emoji_reactions) {
     const name = emojiReaction.custom_emoji.name
     const username = emojiReaction.user.profile?.full_name
 

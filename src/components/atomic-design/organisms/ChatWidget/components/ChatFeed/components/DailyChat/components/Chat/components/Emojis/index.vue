@@ -72,7 +72,7 @@ onMounted(() => {
 // functions
 function sendReaction(customEmoji: CustomEmoji) {
   form.value.custom_emoji_id = customEmoji.custom_emoji_id
-  const reaction = props.chat.emoji_reaction.find(reaction =>
+  const reaction = props.chat.emoji_reactions.find(reaction =>
     form.value.chat_id === reaction.reactionable_id
     && form.value.user_id === reaction.user_id
     && form.value.reactionable_type === "chats"

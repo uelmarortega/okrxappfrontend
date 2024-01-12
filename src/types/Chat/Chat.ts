@@ -12,7 +12,7 @@ type Chat = {
   created_at: string
   updated_at: string
 
-  emoji_reaction: EmojiReaction[]
+  emoji_reactions: EmojiReaction[]
 }
 
 export type { Chat }
