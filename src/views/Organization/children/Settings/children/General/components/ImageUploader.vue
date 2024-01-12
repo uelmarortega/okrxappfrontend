@@ -9,21 +9,17 @@
           </button>
         </template>
         <ListGroup class="!w-36 absolute -left-[110px] top-[35px] flex flex-col">
-          <ListGroupItem>
+          <ListGroupItem @click="triggerUpload = true">
             <template #prefix>
               <Fa :icon="['fal', 'upload']"></Fa>
             </template>
-            <button type="button" @click="triggerUpload = true">
               Upload Photo
-            </button>
           </ListGroupItem>
-          <ListGroupItem class="!text-danger" v-if="isBrandUrlLoaded">
+          <ListGroupItem @click="handleRemoveOrganizationLogo" class="!text-danger" v-if="isBrandUrlLoaded">
             <template #prefix>
               <Fa :icon="['fal', 'trash-alt']"></Fa>
             </template>
-            <button type="button" @click="handleRemoveOrganizationLogo">
               Remove
-            </button>
           </ListGroupItem>
         </ListGroup>
       </Dropdown>
