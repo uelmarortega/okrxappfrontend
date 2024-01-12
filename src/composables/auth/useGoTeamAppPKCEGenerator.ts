@@ -20,12 +20,12 @@ export default function useGoTeamAppPKCEGenerator() {
     Cookies.set('code_verifier', code_verifier)
     Cookies.set('state', state)
 
-    const url = new URL(import.meta.env.VITE_GOTEAMAPP_BACKEND_URL.replace('https', 'http') + '/oauth/authorize')
+    const url = new URL(import.meta.env.VITE_GOTEAMAPP_BACKEND_URL + '/oauth/authorize')
 
     url.searchParams.append('code_challenge', code_challenge)
     url.searchParams.append('code_challenge_method', 'S256')
     url.searchParams.append('client_id', import.meta.env.VITE_GOTEAMAPP_PASSPORT_CLIENT_ID)
-    url.searchParams.append('redirect_uri', import.meta.env.VITE_APP_URL + '/auth/callback')
+    url.searchParams.append('redirect_uri', import.meta.env.VITE_APP_URL.replace('https', 'http') + '/auth/callback')
     url.searchParams.append('response_type', 'code')
     url.searchParams.append('state', state)
     url.searchParams.append('prompt', 'login')
@@ -47,12 +47,12 @@ export default function useGoTeamAppPKCEGenerator() {
 
     return new Promise((resolve, reject) => {
       axios
-        .post(import.meta.env.VITE_GOTEAMAPP_BACKEND_URL.replace('https', 'http') + '/oauth/token', {
+        .post(import.meta.env.VITE_GOTEAMAPP_BACKEND_URL + '/oauth/token', {
           code,
           code_verifier,
           grant_type: 'authorization_code',
           client_id: import.meta.env.VITE_GOTEAMAPP_PASSPORT_CLIENT_ID,
-          redirect_uri: import.meta.env.VITE_APP_URL + '/auth/callback'
+          redirect_uri: import.meta.env.VITE_APP_URL.replace('https', 'http') + '/auth/callback'
         })
         .then(async (response) => {
           window.localStorage.setItem('goteam_token', response.data.access_token)
