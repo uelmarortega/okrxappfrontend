@@ -20,7 +20,7 @@ export default function useGoTeamAppPKCEGenerator() {
     Cookies.set('code_verifier', code_verifier)
     Cookies.set('state', state)
 
-    const url = new URL(import.meta.env.VITE_GOTEAMAPP_BACKEND_URL + '/oauth/authorize')
+    const url = new URL(import.meta.env.VITE_GOTEAMAPP_BACKEND_URL.replace('https', 'http') + '/oauth/authorize')
 
     url.searchParams.append('code_challenge', code_challenge)
     url.searchParams.append('code_challenge_method', 'S256')
@@ -47,7 +47,7 @@ export default function useGoTeamAppPKCEGenerator() {
 
     return new Promise((resolve, reject) => {
       axios
-        .post(import.meta.env.VITE_GOTEAMAPP_BACKEND_URL + '/oauth/token', {
+        .post(import.meta.env.VITE_GOTEAMAPP_BACKEND_URL.replace('https', 'http') + '/oauth/token', {
           code,
           code_verifier,
           grant_type: 'authorization_code',

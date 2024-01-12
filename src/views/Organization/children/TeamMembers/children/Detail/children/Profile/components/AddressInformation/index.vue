@@ -6,7 +6,6 @@
         :profile_id="profile.profile_id"
         :user_id="profile.user_id"
         ref="currentAddress"
-        v-if="profile?.current_address"
       />
       <div class="flex">
         <Checkbox
@@ -22,7 +21,7 @@
       :permanentAddress="profile?.permanent_address"
       :profile_id="profile.profile_id"
       :user_id="profile.user_id"
-      v-if="!form.use_both_address && profile?.permanent_address"
+      v-if="!form.use_both_address"
     />
   </div>
 </template>

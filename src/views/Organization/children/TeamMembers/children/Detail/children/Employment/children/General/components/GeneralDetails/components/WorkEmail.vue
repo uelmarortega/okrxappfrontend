@@ -19,7 +19,7 @@
 import { ref, type PropType, onMounted } from 'vue'
 
 //related components
-import FormInput from '../../../../../../../components/FormInput.vue'
+import FormInput from '../../../../../../../components/FormInputVersionTwo.vue'
 
 //type
 import type { EmploymentProfile } from '@/types/Employment/EmploymentProfile'
