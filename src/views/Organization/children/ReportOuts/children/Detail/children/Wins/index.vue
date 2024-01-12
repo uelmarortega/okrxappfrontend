@@ -39,7 +39,7 @@ defineProps({
 })
 
 // state
-const form = ref<Form>(new Form({
+const form = ref(new Form({
   is_referencing_previous_report_out_wins: null
 }))
 
@@ -53,7 +53,7 @@ function handleChange() {
   }
 }
 
-watch(() => reportOutReporter.value, () => {
+watch(() => reportOutReporter.value?.is_referencing_previous_report_out_wins, () => {
   if (reportOutReporter.value) {
     form.value.is_referencing_previous_report_out_wins = reportOutReporter.value.is_referencing_previous_report_out_wins
   }
