@@ -75,7 +75,7 @@ function updateEmploymentOffboarding() {
     props.employmentOffboarding?.employment_offboarding_id,
     form.value
   ).then(() => {
-    useToast().success('Date tendered been updated successfully.',{position: 'top-right'})
+    useToast().success('Date tendered has been updated successfully.',{position: 'top-right'})
   }).catch(() => {
       useToast().error('Error in updating the field.',{position: 'top-right'})
     })

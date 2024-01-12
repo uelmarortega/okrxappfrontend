@@ -14,7 +14,7 @@
           <button
             class="text-center text-green-500 shadow-none text-md px-4 py-1"
             v-permission="'Team Members.view-own'"
-            v-if="currentOrganizationUser && currentOrganizationUser.status === 'active'"
+            v-if="currentOrganizationUser && currentOrganizationUser.pivot.status === 'active'"
           >
             Active
           </button>
@@ -31,7 +31,7 @@
             class="text-center text-red-600 shadow-none text-sm px-4 py-1 border border-red-500 text-red-500 hover:bg-red-500 hover:text-white rounded cursor-pointer"
             @click="deactivate"
             v-permission="'Team Members.update-all '"
-            v-if="currentOrganizationUser && currentOrganizationUser.status === 'active'"
+            v-if="currentOrganizationUser && currentOrganizationUser.pivot.status === 'active'"
           >
             Deactivate
           </button>

@@ -51,7 +51,7 @@ function updateRequirement() {
     props.employment_requirement?.employment_requirement_id,
     form.value
   ).then(() => {
-    useToast().success('PHIC been updated successfully.',{position: 'top-right'})
+    useToast().success('PHIC has been updated successfully.',{position: 'top-right'})
   }).catch(() => {
       useToast().error('Error in updating the field.',{position: 'top-right'})
     })
