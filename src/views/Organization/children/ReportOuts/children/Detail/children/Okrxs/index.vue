@@ -56,7 +56,7 @@ function handleChange() {
   }
 }
 
-watch(() => reportOutReporter.value, () => {
+watch(() => reportOutReporter.value?.is_referencing_previous_scoreboards, () => {
   if (reportOutReporter.value) {
     form.value.is_referencing_previous_scoreboards = reportOutReporter.value.is_referencing_previous_scoreboards
   }
