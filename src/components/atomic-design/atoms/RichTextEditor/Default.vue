@@ -97,6 +97,8 @@
 <script setup lang="ts">
 import { onBeforeUnmount, watch, onMounted, ref, computed } from 'vue'
 import { Editor, EditorContent } from '@tiptap/vue-3'
+import ImageResize from 'tiptap-extension-resize-image';
+import Image from '@tiptap/extension-image';
 import TextStyle from '@tiptap/extension-text-style'
 import { StarterKit } from '@tiptap/starter-kit'
 import { Underline } from '@tiptap/extension-underline'
@@ -105,6 +107,8 @@ import { Placeholder } from '@tiptap/extension-placeholder'
 import { TextAlign } from '@tiptap/extension-text-align'
 import { Link } from '@tiptap/extension-link'
 import { initFlowbite } from 'flowbite'
+import handleDrop from '@/lib/Tiptap/HandleDrop';
+import handlePaste from '@/lib/Tiptap/HandlePaste';
 
 const emits = defineEmits(['update:modelValue', 'focus', 'blur', 'change'])
 const props = defineProps({
@@ -162,6 +166,8 @@ onMounted(() => {
     extensions: [
       StarterKit,
       Underline,
+      ImageResize,
+      Image.configure({ inline: true }),
       Color,
       TextStyle,
       TextAlign.configure({
@@ -204,7 +210,11 @@ onMounted(() => {
     onBlur: () => {
       isFocused.value = false
       emits('blur')
-    }
+    },
+    editorProps: {
+      handleDrop: handleDrop,
+      handlePaste: handlePaste,
+    },
   })
 })
 
@@ -241,6 +251,10 @@ defineExpose({
 :deep(.ProseMirror) {
   height: 100%;
   padding: 1rem;
+
+  &:focus {
+    outline: none;
+  }
 
   p.is-editor-empty:first-child::before {
     content: attr(data-placeholder);

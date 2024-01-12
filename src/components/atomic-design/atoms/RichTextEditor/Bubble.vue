@@ -46,6 +46,7 @@
 import { onBeforeUnmount, watch, onMounted, ref } from 'vue'
 import { BubbleMenu, Editor, EditorContent } from '@tiptap/vue-3'
 import Image from '@tiptap/extension-image';
+import TextStyle from '@tiptap/extension-text-style'
 import { StarterKit } from '@tiptap/starter-kit'
 import { Underline } from '@tiptap/extension-underline'
 import { Placeholder } from '@tiptap/extension-placeholder'
@@ -55,6 +56,7 @@ import { initFlowbite } from 'flowbite'
 import CustomKeyDownHandler from '@/lib/Tiptap/extensions/CustomKeyDownHandler'
 import handleDrop from '@/lib/Tiptap/HandleDrop';
 import handlePaste from '@/lib/Tiptap/HandlePaste';
+import ImageResize from 'tiptap-extension-resize-image';
 
 const emits = defineEmits(['update:modelValue', 'focus', 'blur'])
 const props = defineProps({
@@ -110,7 +112,9 @@ onMounted(() => {
       CustomKeyDownHandler,
       StarterKit,
       Underline,
-      Image,
+      ImageResize,
+      Image.configure({ inline: true }),
+      TextStyle,
       TextAlign.configure({
         types: ['heading', 'paragraph']
       }),
