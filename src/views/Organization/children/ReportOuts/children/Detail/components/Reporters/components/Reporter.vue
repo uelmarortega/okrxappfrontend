@@ -24,8 +24,9 @@
             <div class="line-clamp-1">
               {{ user?.profile?.full_name }}
             </div>
-            <div :class="{ 'text-white grow rounded': isSelectedInControlView || isSelected }" class="text-sm text-gray-600 line-clamp-1">
-              {{ user?.profile?.role }}
+            <div :class="{ 'text-white grow rounded': isSelectedInControlView || isSelected }"
+              class="text-sm text-gray-600 line-clamp-1">
+              {{ user?.profile?.role ? user.profile.role : 'Unassigned' }}
             </div>
           </div>
         </div>
