@@ -10,7 +10,7 @@
               <img
                 :id="1"
                 class="rounded-full border mr-2"
-                :src="`/src/assets/images/love_languages/${form.primary}.svg`"
+                :src="primaryImage"
                 v-tippy="'Primary'"
               />
             </div>
@@ -19,7 +19,7 @@
               <img
                 :id="2"
                 class="rounded-full border"
-                :src="`/src/assets/images/love_languages/${form.secondary}.svg`"
+                :src="secondaryImage"
                 v-tippy="'Secondary'"
               />
             </div>
@@ -142,11 +142,29 @@ const scores = ref([
   }
 ])
 
+
+const primaryImage = computed(() => {
+  if (form.value.primary) {
+   return  `/images/love_languages/${form.value.primary}.svg`
+  } else {
+    return ''
+  }
+})
+
+const secondaryImage = computed(() => {
+  if (form.value.secondary) {
+   return  `/images/love_languages/${form.value.secondary}.svg`
+  } else {
+    return ''
+  }
+})
+
 function fillScore() {
   scores.value.find((i) => {
     // @ts-ignore
-    i.value == props.loveLanguage[i.condition]
+    i.value = props.loveLanguage[i.condition]
   })
+  scores.value.sort((a:any, b:any) => b.value - a.value)
 }
 
 function updatePrimarySecondary(value: any) {
@@ -170,8 +188,13 @@ function updatePrimarySecondary(value: any) {
 onMounted(async () => {
   if (props.loveLanguage) {
     loveLanguageStore().insert(props.loveLanguage)
-    form.value.fill(props.loveLanguage)
     fillScore()
+    form.value.fill(props.loveLanguage)
+    if(!props.loveLanguage.primary){
+       form.value.primary = scores.value[0].name
+       form.value.secondary = scores.value[1].name
+       loveLanguageStore().patch(props.loveLanguage.language_id,form.value)
+    }
   } else {
     form.value['user_id'] = props.userId
     loveLanguageStore().post(form.value)

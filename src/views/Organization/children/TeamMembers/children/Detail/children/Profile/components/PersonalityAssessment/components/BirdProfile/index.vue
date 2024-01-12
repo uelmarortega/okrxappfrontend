@@ -10,7 +10,7 @@
               <img
                 :id="1"
                 class="rounded-full border mr-2"
-                :src="`/src/assets/images/bird_profile/${form.primary}.svg`"
+                :src="primaryImage"
                 v-tippy="'Primary'"
               />
             </div>
@@ -19,7 +19,7 @@
               <img
                 :id="2"
                 class="rounded-full border"
-                :src="`/src/assets/images/bird_profile/${form.secondary}.svg`"
+                :src="secondaryImage"
                 v-tippy="'Secondary'"
               />
             </div>
@@ -126,6 +126,22 @@ const scores = ref([
     value: null
   }
 ])
+
+const primaryImage = computed(() => {
+  if (form.value.primary) {
+   return  `/images/bird_profile/${form.value.primary}.svg`
+  } else {
+    return ''
+  }
+})
+
+const secondaryImage = computed(() => {
+  if (form.value.secondary) {
+   return  `/images/bird_profile/${form.value.secondary}.svg`
+  } else {
+    return ''
+  }
+})
 
 function fillScore() {
   scores.value.find((i) => {
