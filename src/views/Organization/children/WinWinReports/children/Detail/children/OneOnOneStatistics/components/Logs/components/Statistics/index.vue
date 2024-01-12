@@ -21,13 +21,13 @@
           </div>
         </div>
         <div class="col">
-          <div class="text-lg"> {{ completed }}</div>
+          <div class="text-lg text-success"> {{ completed }}</div>
           <div class="text-gray-500">
             Total Conducted
           </div>
         </div>
         <div class="col">
-          <div class="text-lg"> {{ missed }}</div>
+          <div class="text-lg text-danger"> {{ missed }}</div>
           <div class="text-gray-500">
             Missed Sessions
           </div>

@@ -30,7 +30,7 @@
           <div v-if="isLoading">
             <spinner class="inline-block mr-2" />
           </div>
-          <div class="text-lg text-dangzer" v-else>
+          <div class="text-lg text-danger" v-else>
             {{ data.missed_sessions_count }}
           </div>
           <div class="text-gray-500">
