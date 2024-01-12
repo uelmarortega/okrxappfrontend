@@ -4,7 +4,8 @@
       <UserAvatar :user="user" />
       <div class="ml-2">
         <div>{{ user.profile?.full_name }}</div>
-        <div v-if="user.profile?.role" class="text-gray-500">{{ user.profile.role }}</div>
+        <div v-if="user.profile?.role" class="text-gray-500">{{ user?.profile?.role ? user.profile.role : 'Unassigned' }}
+        </div>
       </div>
     </div>
     <div v-else-if="okrx.okrxable_type == 'huddle' && huddle">

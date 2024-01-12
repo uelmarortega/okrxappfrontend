@@ -27,6 +27,8 @@ function parseStatus(status: any) {
   switch (status) {
     case 'ended':
       return '__ended'
+    case 'completed':
+      return '__completed'
     case 'in-progress':
       return '__in-progress'
     case 'pending':
@@ -50,6 +52,12 @@ function parseStatus(status: any) {
   white-space: nowrap;
 
   &.__ended {
+    color: #1560f6;
+    border: 1px solid #1560f6;
+    background-color: #1560f633;
+  }
+
+  &.__completed {
     color: #1560f6;
     border: 1px solid #1560f6;
     background-color: #1560f633;
