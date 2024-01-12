@@ -60,6 +60,8 @@
 //npm
 import { ref, type PropType } from 'vue'
 import { Spinner } from 'flowbite-vue'
+import {useToast} from 'vue-toast-notification';
+import 'vue-toast-notification/dist/theme-sugar.css';
 
 //type
 import type { Profile } from '@/types/Profile/Profile'
@@ -99,7 +101,7 @@ const submitPasswordForm = () => {
         }, 4000)
       })
   } else {
-    console.log('Only the user has the ability to edit their own password.')
+    useToast().error('Only the user has the ability to edit their own password.',{position: 'top-right'})
   }
 }
 

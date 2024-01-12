@@ -39,7 +39,7 @@ import 'vue-toast-notification/dist/theme-sugar.css';
 
 
 //related components
-import FormInput from '../../../../../../../components/FormInput.vue'
+import FormInput from '../../../../../../../components/FormInputVersionTwo.vue'
 
 //type
 import type { EmploymentProfile } from '@/types/Employment/EmploymentProfile'

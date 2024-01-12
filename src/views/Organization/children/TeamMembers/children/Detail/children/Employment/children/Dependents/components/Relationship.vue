@@ -54,7 +54,7 @@ function updateEmploymentDependent(value: any) {
       .patch(props.employmentDependent?.employment_dependent_id, form.value)
       .then(() => {
         emits('showSpiner', false)
-        useToast().success('Dependent been updated successfully.',{position: 'top-right'})
+        useToast().success('Dependent has been updated successfully.',{position: 'top-right'})
       })
   }
 }
