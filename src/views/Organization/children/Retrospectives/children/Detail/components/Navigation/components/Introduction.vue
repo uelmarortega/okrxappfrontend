@@ -68,7 +68,7 @@ const formResponses = computed(() => formResponseStore().entries.filter(entry =>
 // methods
 function navigate() {
   if (props.session.status === SessionStatus.InProgress && !sessionAttendanceStore().authSessionAttendance?.meta?.is_in_control_view) {
-    if (useRetrospective().checkIfAuthCanEdit(props.retrospective)) {
+    if (useRetrospective().checkIfAuthCanStartSession(props.retrospective.retrospective_id)) {
       sessionStore().setMeta({
         current_page: 'retrospective.introduction'
       })
