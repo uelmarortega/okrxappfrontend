@@ -5,7 +5,7 @@
       :retrospective="retrospective"
       :authRetrospectiveUser="authRetrospectiveUser"
     />
-    <Button v-if="useRetrospective().checkIfAuthCanEdit(retrospective)" @click="change" variant="primary" class="!py-1 !px-2" :outlined="!isAllDoneActivity">
+    <Button v-if="useRetrospective().checkIfAuthCanStartSession(retrospective.retrospective_id)" @click="change" variant="primary" class="!py-1 !px-2" :outlined="!isAllDoneActivity">
       <Fa class="mr-2" :icon="['fal', retrospective.is_entries_hidden ? 'eye' : 'eye-slash']" />
       <span>
         {{ retrospective.is_entries_hidden ? 'Reveal Entries' : 'Hide Entries' }}

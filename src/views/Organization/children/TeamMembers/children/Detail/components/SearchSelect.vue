@@ -1,5 +1,5 @@
 <template>
-  <div class="relative flex" @click="showOptionsClick">
+  <div class="relative w-full flex"   >
     <div class="absolute left-[8px] pt-1" v-if="showAvatar">
       <UserAvatar v-if="selectedItem" :size="32" :user="selectedItem" class="w-[32px] h-[32px]"/>
       <Avatar v-else :value="AvatarUrl" />
@@ -10,13 +10,13 @@
       :field="'name'"
       :class="inputWidth"
       :add-class="inputClass"
-      @click="showQuery"
+      @click="showOptionsClick"
       ref="inputField"
       :disabled="disabled"
       :readonly="readOnlyEnable"
     />
     <div
-      class="flex absolute w-[222px] right-3 h-10 items-center p-1"
+      class="flex relative right-8 h-10 items-center p-1"
       v-if="!disabled && !readOnlyEnable"
     >
       <Fa
@@ -60,7 +60,8 @@
 </template>
 <script setup lang="ts">
 //npm
-import { ref, type PropType, onMounted, computed } from 'vue'
+import { ref, type PropType, onMounted, computed, nextTick } from 'vue'
+import { onClickOutside } from '@vueuse/core'
 
 //type
 import type { Store } from '@/types/Store'
@@ -68,7 +69,7 @@ import type { Store } from '@/types/Store'
 // common components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 import Avatar from '@/components/atomic-design/atoms/Avatar.vue'
-import FormInput from '@/views/Organization/children/TeamMembers/children/Detail/components/FormInput.vue'
+import FormInput from '@/views/Organization/children/TeamMembers/children/Detail/components/FormInputVersionTwo.vue'
 import InfiniteScroll from '@/components/atomic-design/molecules/InfiniteScroll.vue'
 
 //utility
@@ -77,6 +78,7 @@ import useMemberUtility from '@/composables/utils/useMemberUtility'
 
 //avatar png
 import AvatarUrl from '@/assets/images/avatar.svg'
+
 
 const props = defineProps({
   placeholder: {
@@ -218,4 +220,22 @@ onMounted(async () => {
     )
   }
 })
+
+
+onClickOutside(inputField, handleClickOutside)
+
+async function handleClickOutside(event: any) {
+  await nextTick()
+  if (event.target.tagName === 'INPUT') {
+    return
+  }
+
+  if (!props.disabled) {
+    showOptions.value = false
+  }
+  if (props.readOnlyEnable) {
+    showOptions.value = false
+  }
+
+}
 </script>
