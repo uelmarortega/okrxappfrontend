@@ -5,9 +5,9 @@
 
       <!-- @vue-ignore -->
       <Radio @change="handleChange" class="w-[220px]" v-model="form.is_referencing_previous_scoreboards"
-        :value="false" label="Compare to previous" />
+        :value="true" label="Compare to previous" />
       <!-- @vue-ignore -->
-      <Radio @change="handleChange" class="block" v-model="form.is_referencing_previous_scoreboards" :value="true"
+      <Radio @change="handleChange" class="block" v-model="form.is_referencing_previous_scoreboards" :value="false"
         label="Current only" />
     </div>
 
