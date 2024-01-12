@@ -19,7 +19,7 @@
       </div>
       <div class="space-y-2">
         <label for="facilitator" class="text-[.875rem] leading-normal text-gray-600 font-normal">Facilitator</label>
-        <div class="grid grid-cols-3 items-center gap-1 border border-gray-300 rounded p-1" v-if="facilitators.length">
+        <div class="grid grid-cols-2 items-center gap-1 border border-gray-300 rounded p-1" v-if="facilitators.length">
           <div class="flex items-center justify-between gap-x-2 bg-gray-200 px-2 py-1.5 rounded cursor-auto"
             v-for="facilitator in facilitators" :key="facilitator.user?.user_id">
             <div class="flex items-center gap-x-1">
@@ -111,6 +111,7 @@ function handleFacilitatorSelected(user: User) {
     }))
     .then((result: any) => {
       facilitators.value.push({ ...result })
+      props.form.participants.push({ ...result })
       toast.success('Facilitator Added', {
         position: 'top-right',
       })
@@ -128,6 +129,7 @@ function removeFacilitator(facilitator: RetrospectiveUser) {
     .delete(facilitator.retrospective_user_id)
     .then(() => {
       facilitators.value = facilitators.value.filter((f) => f.user_id !== facilitator.user_id)
+      props.form.participants = props.form.participants.filter((f: { user_id: number }) => f.user_id !== facilitator.user_id)
       toast.success('Facilitator Removed', {
         position: 'top-right',
       })

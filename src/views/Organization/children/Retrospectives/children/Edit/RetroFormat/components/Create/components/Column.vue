@@ -60,7 +60,7 @@
       </div>
     </transition-group>
   </VueDraggableNext>
-  <ColumnModal ref="editColumnModal" :form="selectedColumn" title="Edit Column" @submit="edit" />
+  <ColumnModal ref="editColumnModal" :form="selectedColumn" :templates="form.templates" title="Edit Column" @submit="edit" />
 </template>
 
 <script setup>
@@ -76,10 +76,14 @@ defineProps({
   columns: {
     type: Array,
     required: true
+  },
+  form: {
+    type: Object,
+    required: true
   }
 })
 
-const emit = defineEmits(['removed', 'edited'])
+const emit = defineEmits(['removed', 'edited', 'sorted'])
 
 const selectedColumn = ref(new Form())
 const editColumnModal = ref(null)

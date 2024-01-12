@@ -18,22 +18,12 @@
         <div class="grid grid-cols-6 gap-4">
           <div
             class="flex flex-wrap items-start justify-center gap-x-1 pl-1 pr-4 py-2 rounded-md border border-gray-300 cursor-pointer transition duration-150"
-            :class="[image === selectedImage ? 'bg-primary' : '']"
-            v-for="(image, index) in images"
-            :key="index"
-            @click="selectedImage = image"
-          >
+            :class="[image === selectedImage ? 'bg-primary' : '']" v-for="(image, index) in images" :key="index"
+            @click="selectedImage = image">
             <div>
-              <input
-                class="rounded-full focus:ring-offset-0 hover:border"
-                :class="[
-                  image === selectedImage ? 'border border-white ring-2 bg-white text-blue-800' : ''
-                ]"
-                type="checkbox"
-                :checked="image === selectedImage"
-                :value="image"
-                @change="selectedImage = image"
-              />
+              <input class="rounded-full focus:ring-offset-0 hover:border" :class="[
+                image === selectedImage ? 'border border-white ring-2 bg-white text-blue-800' : ''
+              ]" type="checkbox" :checked="image === selectedImage" :value="image" @change="selectedImage = image" />
             </div>
             <div>
               <img :src="`${image}`" class="w-[50px] h-[50px]" />
@@ -42,11 +32,8 @@
         </div>
 
         <div class="text-center mt-5 mb-3">
-          <button
-            @click.prevent="handleClick"
-            type="button"
-            class="text-md rounded-2xl text-white bg-primary px-3 py-1 hover:bg-blue-700"
-          >
+          <button @click.prevent="handleClick" type="button"
+            class="text-md rounded-2xl text-white bg-primary px-3 py-1 hover:bg-blue-700">
             Okay
           </button>
         </div>
@@ -55,21 +42,36 @@
   </Modal>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import Modal from '@/components/atomic-design/molecules/Modal.vue'
 
-import { computed, ref, inject } from 'vue'
+//vue
+import { computed, ref, type PropType } from 'vue'
 
-const modal = ref(null)
-const selectedImage = ref(null)
-const retroFormats = inject('retroFormats')
+//type
+type RetroFormatTemplate = {
+  name: string,
+  description: string,
+  img: string
+  tabs: Array<{name: string, description: string, img: string, placeholder: string}>
+}
+
+const props = defineProps({
+  retroFormats: {
+    type: Array as PropType<Array<RetroFormatTemplate>>,
+    required: true
+  }
+})
+
+const modal = ref<typeof Modal | null>(null)
+const selectedImage = ref('')
 
 const emit = defineEmits(['selected'])
 
 const images = computed(() => {
-  let images = retroFormats.value.filter((i) => i.img).map((i) => i.img)
+  let images = props.retroFormats.filter((i) => i.img).map((i) => i.img)
 
-  retroFormats.value.map((format) => {
+  props.retroFormats.map((format) => {
     format.tabs.map((tab) => {
       if (tab.img) {
         images.push(tab.img)
@@ -87,7 +89,7 @@ function show() {
 }
 
 function hide() {
-  modal.value.hide()
+  modal.value?.hide()
 }
 
 function handleClick() {
