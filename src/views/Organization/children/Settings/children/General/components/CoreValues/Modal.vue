@@ -49,6 +49,8 @@ import Input from '@/components/atomic-design/atoms/Input.vue'
 import Modal from '@/components/atomic-design/molecules/Modal.vue'
 import TipTapEditor from '@/components/TipTap/index.vue'
 import { Spinner } from 'flowbite-vue'
+import { useToast } from 'vue-toast-notification'
+import 'vue-toast-notification/dist/theme-bootstrap.css'
 
 //utils
 import { nextTick, ref } from 'vue';
@@ -63,6 +65,7 @@ type CoreValueWithCount = CoreValue & Count
 
 const emit = defineEmits(['updatedCoreValue'])
 
+const toast = useToast()
 const titleRef = ref<typeof Input>()
 const modal = ref<typeof Modal>()
 const selectCoreValueForm = ref(new Form({
@@ -91,6 +94,9 @@ function save() {
     store.patch(selectCoreValueForm.value.core_value_id, selectCoreValueForm.value)
       .then(() => {
         emit('updatedCoreValue', { ...selectCoreValueForm.value, is_updated: true });
+        toast.success('Organization core value updated.', {
+          position: 'top-right',
+        })
         hide()
       })
       .catch((error) => {
@@ -100,6 +106,9 @@ function save() {
     store.post(selectCoreValueForm.value)
       .then((responseData: any) => {
         emit('updatedCoreValue', { ...responseData, is_updated: false });
+        toast.success('Organization core value created.', {
+          position: 'top-right',
+        })
         hide()
       })
       .catch((error) => {
