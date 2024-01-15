@@ -1,11 +1,8 @@
 <template>
   <div>
-    <DoneBtn
-      class="mr-3"
-      :retrospective="retrospective"
-      :authRetrospectiveUser="authRetrospectiveUser"
-    />
-    <Button v-if="useRetrospective().checkIfAuthCanStartSession(retrospective.retrospective_id)" @click="change" variant="primary" class="!py-1 !px-2" :outlined="!isAllDoneActivity">
+    <DoneBtn :retrospective="retrospective" :authRetrospectiveUser="authRetrospectiveUser" />
+    <Button v-if="useRetrospective().checkIfAuthCanStartSession(retrospective.retrospective_id)" @click="change"
+      variant="primary" class="!py-1 !px-2 ml-3" :outlined="!isAllDoneActivity">
       <Fa class="mr-2" :icon="['fal', retrospective.is_entries_hidden ? 'eye' : 'eye-slash']" />
       <span>
         {{ retrospective.is_entries_hidden ? 'Reveal Entries' : 'Hide Entries' }}
@@ -30,6 +27,7 @@ import Button from '@/components/atomic-design/atoms/Button.vue'
 // relative components
 import DoneBtn from './components/DoneBtn.vue'
 import useRetrospective from '@/composables/utils/Retrospective/useRetrospective'
+import { sessionStore } from '@/stores/session/session'
 
 const props = defineProps({
   retrospective: {
@@ -63,5 +61,8 @@ function change() {
   form.value.is_entries_hidden = !props.retrospective.is_entries_hidden
 
   retrospectiveStore().patch(props.retrospective.retrospective_id, form.value, null, true)
+  sessionStore().setMeta({
+    current_user_id: null
+  })
 }
 </script>
