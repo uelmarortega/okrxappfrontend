@@ -58,7 +58,6 @@ import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 import { computed, ref, watchEffect, type PropType } from 'vue'
 import { useRoute } from 'vue-router'
 import { useDebounceFn } from '@vueuse/core'
-import { useToast } from 'vue-toast-notification'
 
 //types
 import type { User } from '@/types/User/User'
@@ -78,7 +77,6 @@ const props = defineProps({
   }
 })
 
-const toast = useToast()
 const route = useRoute()
 const facilitatorSelect = ref<typeof SearchSelect | null>(null)
 const facilitators = ref<RetrospectiveUser[]>([])

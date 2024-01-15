@@ -12,7 +12,7 @@
         <label for="description" class="text-[.875rem] leading-normal text-gray-600 font-normal">
           Description (optional)
         </label>
-        <Textarea :form="form" field="description" />
+        <FormTextarea :form="form" field="description" />
       </div>
       <div class="space-y-2">
         <div class="flex items-start space-x-2">
@@ -67,7 +67,7 @@
 <script setup lang="ts">
 //components
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
-import Textarea from '@/components/atomic-design/atoms/Textarea.vue'
+import FormTextarea from '@/components/atomic-design/molecules/FormTextarea.vue'
 import TimeSelect from '@/components/atomic-design/molecules/TimeSelect.vue'
 import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
 import SearchSelect from '@/components/atomic-design/molecules/User/SearchSelect.vue'

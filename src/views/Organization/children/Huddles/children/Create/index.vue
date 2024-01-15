@@ -18,8 +18,6 @@ import Form from '@/lib/Form'
 import { authStore } from '@/stores/auth'
 import { start_time, end_time } from '@/composables/utils/useDefaultScheduleTime'
 import { format } from 'date-fns'
-import { useToast } from 'vue-toast-notification'
-import 'vue-toast-notification/dist/theme-bootstrap.css'
 
 //store
 import { huddleStore } from '@/stores/huddle/huddle'
@@ -78,7 +76,6 @@ const menuItems = ref<{ name: String; link: String; fields: Array<string> }[]>([
   }
 ])
 
-const toast = useToast()
 const router = useRouter()
 const moduleName = ref('Huddle')
 const moduleList = ref('huddles.list')

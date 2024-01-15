@@ -74,8 +74,6 @@ import SearchSelect from '@/components/atomic-design/molecules/User/SearchSelect
 //dependencies
 import { nextTick, ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
-import { useToast } from 'vue-toast-notification'
-import 'vue-toast-notification/dist/theme-bootstrap.css'
 
 //store
 import { retrospectiveUserStore } from '@/stores/retrospective/retrospective_user'
@@ -93,7 +91,6 @@ const props = defineProps({
   }
 })
 
-const toast = useToast()
 const route = useRoute()
 const showAddMember = ref(false)
 const members = ref<RetrospectiveUser[]>([])

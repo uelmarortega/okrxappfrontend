@@ -118,8 +118,6 @@ import Form from '@/lib/Form'
 import { ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { useDebounceFn } from '@vueuse/core'
-import { useToast } from 'vue-toast-notification'
-import 'vue-toast-notification/dist/theme-bootstrap.css'
 
 //store
 import { retrospectiveTabStore } from '@/stores/retrospective/retrospective_tab'
@@ -142,7 +140,6 @@ const props = defineProps({
   }
 })
 
-const toast = useToast()
 const route = useRoute()
 const chooseRetroFormatImage = ref<typeof ChooseImage | null>(null)
 const addColumnModal = ref<typeof ColumnModal | null>(null)
