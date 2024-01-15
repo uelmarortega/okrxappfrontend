@@ -6,6 +6,7 @@
       v-if="title"
       >{{ title }}</label
     >
+    {{ value }}
     <select
       id="selects"
       class="disabled:text-gray-700 disabled:bg-gray-200 select-icon border text-gray-900 text-base block w-full no-focus-visible focus:ring-2 focus:ring-blue-300 "
