@@ -16,7 +16,9 @@
 // npm dependencies
 import { sessionStore } from '@/stores/session/session'
 import { videoRoomStore } from '@/stores/video_room/video_room'
-import { computed, ref } from 'vue'
+import type { Session } from '@/types/Session/Session';
+import { format } from 'date-fns';
+import { computed, ref, type PropType } from 'vue'
 
 const props = defineProps({
   sessionableId: {
@@ -33,7 +35,13 @@ const props = defineProps({
   sessionName: {
     type: String,
     default: ''
-  }
+  },
+  session: {
+    type: Object as PropType<Session>,
+  },
+  isOneSessionPerDay: {
+    type: Boolean
+  },
 })
 
 const emits = defineEmits(['started'])
@@ -51,7 +59,9 @@ const form = ref<Form>(
   new Form({
     sessionable_id: null,
     sessionable_type: null,
-    status: 'in-progress'
+    status: 'in-progress',
+    is_one_session_per_day: null,
+    session_date: null
   })
 )
 
@@ -61,6 +71,8 @@ function submit() {
   form.value.sessionable_type = props.sessionableType
   form.value.status = 'in-progress'
   form.value.meta = sessionStore().meta
+  form.value.is_one_session_per_day = props.isOneSessionPerDay
+  form.value.session_date = format(new Date(), 'yyyy-MM-dd')
 
   Swal.fire({
     title: 'Are you sure?',
