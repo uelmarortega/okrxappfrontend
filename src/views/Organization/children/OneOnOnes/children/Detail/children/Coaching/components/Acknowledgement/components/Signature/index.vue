@@ -62,7 +62,6 @@
 // npm dependencies
 import { ref, computed, nextTick } from 'vue'
 import { Tabs, Tab } from 'flowbite-vue'
-import { useToast } from 'vue-toast-notification';
 
 // store
 import { authStore } from '@/stores/auth'
@@ -92,7 +91,6 @@ const form = ref(new Form({
   type: null,
 }))
 
-const $toast = useToast();
 const modal: any = ref(null)
 const activeTab = ref('draw')
 const signatureBase64 = ref(null)
@@ -179,7 +177,7 @@ function remove() {
 
       // remove signature
       userSignatureStore().delete(authSignature.value.signature_id).then(() => {
-        $toast.success('Signature has been deleted successfully', {
+        toast.success('Signature has been deleted successfully', {
           position: 'top-right',
         })
         setTimeout(() => {
@@ -204,13 +202,13 @@ function submit() {
 
     if (authSignature.value) {
       userSignatureStore().patch(authSignature.value.signature_id, form.value).then(() => {
-        $toast.success('Signature has been updated successfully', {
+        toast.success('Signature has been updated successfully', {
           position: 'top-right',
         })
       })
     } else {
       userSignatureStore().post(form.value).then(() => {
-        $toast.success('Signature has been added successfully', {
+        toast.success('Signature has been added successfully', {
           position: 'top-right',
         })
       })

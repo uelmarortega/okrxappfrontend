@@ -5,9 +5,17 @@
       <transition-group type="transition" name="flip-list">
         <div class="flex justify-between p-2 border border-gray-200 rounded-md" v-for="participant in participants"
           :key="participant.user_id" @mouseover="hoveredDiv = participant.user_id" @mouseleave="hoveredDiv = null">
-          <div class="flex items-start gap-x-2">
-            <UserAvatar id="huddle-members" class="text-base font-semibold !text-gray-500" :size="42"
-              :user="participant" />
+          <div class="flex items-start gap-x-2 relative">
+            <div class="relative">
+              <UserAvatar id="huddle-members" class="text-base font-semibold !text-gray-500" :size="42"
+                :user="participant" />
+              <div v-tippy="participant.role === HuddleUserRole.Leader ? 'Leader' : 'Secondary Leader'"
+                v-if="participant.role === HuddleUserRole.Leader || participant.role === HuddleUserRole.SecondaryLeader"
+                class="absolute w-[12px] h-[12px] bg-white rounded-full top-0 right-0">
+                <Fa :icon="['fal', 'flag']" :class="participant.role === HuddleUserRole.Leader ? 'text-success' : ''"
+                  class="text-[10px] absolute-center"></Fa>
+              </div>
+            </div>
             <div>
               <p class="text-gray-900 font-semibold leading-normal">
                 {{ participant.profile?.full_name }}
@@ -28,7 +36,7 @@
                     <Fa :icon="['fas', 'ellipsis']" class="text-gray-600" />
                   </span>
                 </template>
-                <ListGroup class="w-60 absolute -left-52 top-[20px] flex flex-col">
+                <ListGroup class="w-[17rem] absolute -left-60 top-[20px] flex flex-col">
                   <ListGroupItem @click="openEditReportMinuteModal(participant)"
                     class="!text-gray-700 text-base flex items-center" v-if="participant.role !== 'observer'">
                     <template #prefix>
@@ -51,13 +59,14 @@
                     Grant Edit Permission
                   </ListGroupItem>
                   <ListGroupItem @click="changeRoleTo(participant, 'leader')"
-                    class="!text-gray-700 text-base flex items-center" v-if="participant.role === 'member'">
+                    class="!text-gray-700 text-base flex items-center"
+                    v-if="participant.role === 'member' || participant.role === 'secondary_leader'">
                     <template #prefix>
                       <Fa :icon="['fal', 'flag']" class="text-green-500 mr-2" />
                     </template>
                     Make Leader
                   </ListGroupItem>
-                  <ListGroupItem @click="changeRoleTo(participant, 'secondary-leader')"
+                  <ListGroupItem @click="changeRoleTo(participant, 'secondary_leader')"
                     class="!text-gray-700 text-base flex items-center" v-if="participant.role === 'member'">
                     <template #prefix>
                       <Fa :icon="['fal', 'flag']" class="mr-2" />
@@ -65,13 +74,20 @@
                     Make Secondary Leader
                   </ListGroupItem>
                   <ListGroupItem @click="resendInvitationAlert(participant)"
-                    class="!text-gray-700 text-base flex items-center"
-                    v-if="participant.role === 'member' || participant.role === 'observer'">
-                    <template #prefix>
-                      <Fa :icon="['fas', 'paper-plane']" class="mr-2" />
-                    </template>
-                    Resend Invitation
-                  </ListGroupItem>
+                  class="!text-gray-700 text-base flex items-center"
+                  v-if="participant.role === 'member' || participant.role === 'observer'">
+                  <template #prefix>
+                    <Fa :icon="['fas', 'paper-plane']" class="mr-2" />
+                  </template>
+                  Resend Invitation
+                </ListGroupItem>
+                <ListGroupItem @click="changeRoleTo(participant, 'member')"
+                  class="!text-red-500 text-base flex items-center" v-if="participant.role === 'secondary_leader'">
+                  <template #prefix>
+                    <Fa :icon="['fal', 'user-slash']" class="mr-2" />
+                  </template>
+                  Remove Secondary Leader Role
+                </ListGroupItem>
                   <ListGroupItem @click="changeRoleTo(participant, 'member')"
                     class="!text-red-500 text-base flex items-center" v-if="participant.role === 'leader'">
                     <template #prefix>
@@ -116,6 +132,9 @@ import { computed, ref, type PropType } from 'vue'
 
 //store
 import { authStore } from '@/stores/auth'
+
+//enum
+import HuddleUserRole from '@/enum/modules/huddle/HuddleUserRole'
 
 //types
 import type { User } from '@/types/User/User'
@@ -221,11 +240,12 @@ function changeRoleAction(participant: Participant, role: string) {
     //check the number of leader in the huddle, if only 1 leader prevent change role
     const leaderCount = props.participants.filter(participant => participant.role === 'leader').length
 
-    if (leaderCount === 1) {
+    if (participant.role === HuddleUserRole.Leader && leaderCount === 1) {
       message = 'A huddle should at least have one Huddle Leader. Please assign a new Huddle Leader first and then try again.'
       showConfirmButton = false
     } else {
-      message = `You are about to remove ${participant.profile?.full_name}'s LEADER role`
+      let participant_role = participant.role === HuddleUserRole.Leader ? 'LEADER' : 'SECONDARY LEADER'
+      message = `You are about to remove ${participant.profile?.full_name}'s ${participant_role} role`
     }
   } else {
     message = `You are about to change ${participant.profile?.full_name}'s role to ${role.replace('-', ' ').toUpperCase()}.`

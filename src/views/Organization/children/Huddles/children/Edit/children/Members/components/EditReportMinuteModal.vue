@@ -80,6 +80,9 @@ function saveReportMinute() {
       if (editedParticipant) {
         editedParticipant.report_minutes = Number(reportMinutes.value)
       }
+      toast.success('Successfully updated reporting time.', {
+        position: 'top-right',
+      })
     })
 
   hide()

@@ -83,7 +83,7 @@
       </div>
     </transition-group>
   </VueDraggableNext>
-  <ColumnModal ref="editColumnModal" :form="selectedColumn" title="Edit Column" @submit="edit" />
+  <ColumnModal ref="editColumnModal" :form="selectedColumn" :templates="form.templates" title="Edit Column" @submit="edit" />
 </template>
 
 <script setup>
@@ -92,12 +92,15 @@ import { Dropdown, ListGroup, ListGroupItem } from 'flowbite-vue'
 import ColumnModal from './ColumnModal.vue'
 import Swal from 'sweetalert2'
 
-import Form from '@/lib/Form'
 import { computed, ref } from 'vue'
 
 defineProps({
   columns: {
     type: Array,
+    required: true
+  },
+  form: {
+    type: Object,
     required: true
   }
 })

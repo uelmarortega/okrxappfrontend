@@ -19,8 +19,6 @@
 <script setup lang="ts">
 // npm dependencies
 import { ref, onMounted } from 'vue'
-import { useToast } from 'vue-toast-notification'
-import 'vue-toast-notification/dist/theme-bootstrap.css'
 import { Spinner } from 'flowbite-vue'
 import { useRouter } from 'vue-router'
 
@@ -79,7 +77,6 @@ menuItems.value = [
   }
 ]
 
-const toast = useToast()
 const router = useRouter()
 const moduleName = ref('WIN:WIN Agreement')
 const moduleList = ref('win_win_reports.list')

@@ -49,7 +49,7 @@
           </button>
         </div>
       </div>
-      <ChooseImage ref="chooseRetroFormatImage" @selected="handleSelectedImage" />
+      <ChooseImage ref="chooseRetroFormatImage" :retroFormats="form.templates" @selected="handleSelectedImage" />
       <div class="grow">
         <div class="flex flex-col gap-y-4">
           <div class="space-y-2">
@@ -72,7 +72,7 @@
       <div class="w-full h-full absolute">
         <div class="w-full h-full absolute overflow-x-auto">
           <div class="px-4 py-12 absolute whitespace-nowrap">
-            <Column :columns="form.retrospective_format.retrospective_tabs" @removed="handleRemoveColumn"
+            <Column :columns="form.retrospective_format.retrospective_tabs" :form="form" @removed="handleRemoveColumn"
               @edited="handleEditColumn" @sorted="handleSortedColumn" />
 
             <div class="align-middle cursor-pointer" @click="addColumnModal?.show()"
@@ -89,7 +89,7 @@
             </div>
           </div>
         </div>
-        <div class="absolute right-4 bottom-4" v-if="form.retrospective_format.retrospective_tabs.length">
+        <div class="absolute right-4 bottom-[1.2rem]" v-if="form.retrospective_format.retrospective_tabs.length">
           <button type="button"
             class="px-3 py-2 text-white bg-primary leading-normal font-normal rounded-md hover:bg-blue-700 focus:outline-none"
             @click.prevent="addColumnModal?.show()">
@@ -100,7 +100,7 @@
           </button>
         </div>
       </div>
-      <ColumnModal ref="addColumnModal" :form="newForm" title="Add Column" @submit="handleCreatedColumn" />
+      <ColumnModal ref="addColumnModal" :form="newForm" :templates="form.templates" title="Add Column" @submit="handleCreatedColumn" />
     </div>
   </div>
 </template>
@@ -118,8 +118,6 @@ import Form from '@/lib/Form'
 import { ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { useDebounceFn } from '@vueuse/core'
-import { useToast } from 'vue-toast-notification'
-import 'vue-toast-notification/dist/theme-bootstrap.css'
 
 //store
 import { retrospectiveTabStore } from '@/stores/retrospective/retrospective_tab'
@@ -142,7 +140,6 @@ const props = defineProps({
   }
 })
 
-const toast = useToast()
 const route = useRoute()
 const chooseRetroFormatImage = ref<typeof ChooseImage | null>(null)
 const addColumnModal = ref<typeof ColumnModal | null>(null)

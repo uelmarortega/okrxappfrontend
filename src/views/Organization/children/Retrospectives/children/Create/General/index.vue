@@ -12,7 +12,7 @@
         <label for="description" class="text-[.875rem] leading-normal text-gray-600 font-normal">
           Description (optional)
         </label>
-        <Textarea :form="form" field="description" />
+        <FormTextarea :form="form" field="description" />
       </div>
       <div class="space-y-2">
         <div class="flex items-start space-x-2">
@@ -36,7 +36,7 @@
       </div>
       <div class="space-y-2">
         <label for="facilitator" class="text-[.875rem] leading-normal text-gray-600 font-normal">Facilitator</label>
-        <div class="grid grid-cols-3 items-center gap-1 border border-gray-300 rounded p-1" v-if="form.facilitators.length">
+        <div class="grid grid-cols-2 items-center gap-1 border border-gray-300 rounded p-1" v-if="form.facilitators.length">
           <div class="flex items-center justify-between gap-x-2 bg-gray-200 px-2 py-1.5 rounded cursor-auto"
             v-for="facilitator in form.facilitators" :key="facilitator.user_id">
             <div class="flex items-center gap-x-1">
@@ -45,7 +45,7 @@
                 <p class="text-base font-normal leading-normal text-gray-600">
                   {{ facilitator.profile?.full_name }}
                 </p>
-                <p class="text-sm font-normal leading-normal text-gray-600">
+                <p class="text-sm font-normal leading-normal text-gray-600 break-words">
                   {{ facilitator.profile?.role }}
                 </p>
               </div>
@@ -67,7 +67,7 @@
 <script setup lang="ts">
 //components
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
-import Textarea from '@/components/atomic-design/atoms/Textarea.vue'
+import FormTextarea from '@/components/atomic-design/molecules/FormTextarea.vue'
 import TimeSelect from '@/components/atomic-design/molecules/TimeSelect.vue'
 import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
 import SearchSelect from '@/components/atomic-design/molecules/User/SearchSelect.vue'
