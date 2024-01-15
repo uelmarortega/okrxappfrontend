@@ -24,7 +24,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { type PropType, ref, onMounted, computed } from 'vue'
+import { type PropType, computed } from 'vue'
 
 // types
 import type { Chat } from '@/types/Chat/Chat'
