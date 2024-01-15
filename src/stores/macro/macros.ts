@@ -16,7 +16,7 @@ export const macrosStore = defineStore('macro', () => {
    * Listen to Broadcast Channel
    */
   const listen = (macroable_id: Number, macroable_type: string) => {
-    let channel_name = `organizations.${authStore().currentOrganization?.organization_id}.macros.${macroable_id}.${macroable_type}`
+    const channel_name = `organizations.${authStore().currentOrganization?.organization_id}.macros.${macroable_id}.${macroable_type}`
 
     crud.listen(channel_name).then((channel) => {
       if (!channel.existing) {
