@@ -19,13 +19,12 @@
 <script setup lang="ts">
 // npm dependencies
 import { ref, type PropType, computed, onMounted, nextTick } from 'vue';
-import { Spinner } from 'flowbite-vue';
+import { Spinner, Select } from 'flowbite-vue';
 
 // custom types
 import type { Task } from '@/types/Task/Task';
 
 // common components
-import Select from '@/components/atomic-design/atoms/Select.vue'
 import TaskSelector from '@/components/atomic-design/organisms/Task/TaskSelector/index.vue'
 import { taskLinkStore } from '@/stores/task/task_link';
 
@@ -47,7 +46,7 @@ const form = ref(new Form({
 }))
 
 // computed
-const taskOptions = computed(() => props.tasks.map( i => ({ label: i.title, value: i.task_id })))
+const taskOptions = computed(() => props.tasks.map( i => ({ value: i.task_id.toString(), name: i.title })))
 const taskSelectorQuery = computed(() => ({ exceptions: props.tasks.map(i => i.task_id) }))
 
 // functions
