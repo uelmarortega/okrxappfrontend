@@ -104,9 +104,7 @@ async function fetch() {
       eager_loads: [
         'user.profile',
         'replyChat.user.profile',
-        'emojiReaction',
-        'emojiReaction.user',
-        'emojiReaction.user.profile',
+        'emojiReactions.user.profile',
       ]
     }
     if (currentEarliestChat.value) {
