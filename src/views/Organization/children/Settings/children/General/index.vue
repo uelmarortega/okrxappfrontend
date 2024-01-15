@@ -125,7 +125,7 @@ const updateOrganizationName = useDebounceFn((event) => {
   let name = event.target.value
 
   updateOrganization({ name })
-}, 500)
+}, 800)
 
 function handleAddIndustry(industry_id: number) {
   updateOrganization({
@@ -134,7 +134,7 @@ function handleAddIndustry(industry_id: number) {
       ...currentOrganization.value.industries.map((ind: { industry_id: number }) => ind.industry_id),
       industry_id
     ]
-  })
+  }, 'Industry Added')
 }
 
 function handleRemoveIndustry(industry: Industry) {
@@ -145,17 +145,17 @@ function handleRemoveIndustry(industry: Industry) {
     industry_ids: [
       ...currentOrganization.value.industries.map((ind: { industry_id: number }) => ind.industry_id)
     ]
-  })
+  }, 'Industry Removed')
 }
 
-function updateOrganization(details: object) {
+function updateOrganization(details: object, message = 'Organization Updated') {
   organizationStore()
     .patch(
       currentOrganization.value.organization_id,
-      new Form({ ...details })
+      new Form({ ...details, eager_loads: ['industries'] })
     )
     .then(() => {
-      toast.success('Organization Updated.', {
+      toast.success(message, {
         position: 'top-right',
       })
     })
@@ -200,6 +200,11 @@ function handleDeleteCoreValue(coreValue: CoreValue) {
     if (result.isConfirmed) {
       coreValueStore()
         .delete(coreValue.core_value_id)
+        .then(() => {
+          toast.success('Organization core value removed.', {
+            position: 'top-right',
+          })
+        })
 
       currentOrganization.value.core_values = currentOrganization.value.core_values.filter((cv: { core_value_id: number }) => cv.core_value_id !== coreValue.core_value_id)
       Swal.close()
@@ -227,8 +232,8 @@ function fetchIndustries() {
   axios
     .get(`${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/industries`)
     .then((industries) => {
-      industriesOption.value = industries.data.data.map((i: { primary_name: string; industry_id: number }) => {
-        return { label: i.primary_name, value: i.industry_id }
+      industriesOption.value = industries.data.data.map((industry: Industry) => {
+        return { label: industry.primary_name, value: industry.industry_id }
       })
     })
     .catch((error) => {

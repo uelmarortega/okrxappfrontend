@@ -55,6 +55,7 @@
     "pinia": "^2.1.4",
     "signature_pad": "^4.1.7",
     "sweetalert2": "^11.6.13",
+    "tiptap-extension-resize-image": "^1.0.3",
     "v-calendar": "^3.1.0",
     "vform": "^2.1.2",
     "video-stream-merger": "^4.0.1",

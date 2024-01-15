@@ -1,7 +1,7 @@
 <template>
   <div>
     <UserAvatar :id="user.user_id" class="rounded-full hover:ring-2 hover:ring-green-300" :size="32" :user="user" v-tippy="{
-      content: `<span class='capitalize text-sm'>${user.profile?.full_name} </br>(${user.profile.role}) </span>`,
+      content: `<span class='capitalize text-sm'>${user.profile?.full_name} </br>(${user.profile?.role ? user.profile.role : 'Unassigned'}) </span>`,
       placement: 'top'
     }" />
   </div>

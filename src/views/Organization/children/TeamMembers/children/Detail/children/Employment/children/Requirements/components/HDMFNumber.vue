@@ -51,7 +51,7 @@ function updateRequirement() {
     props.employment_requirement?.employment_requirement_id,
     form.value
   ).then(() => {
-    useToast().success('HDMF been updated successfully.',{position: 'top-right'})
+    useToast().success('HDMF has been updated successfully.',{position: 'top-right'})
   }).catch(() => {
       useToast().error('Error in updating the field.',{position: 'top-right'})
     })

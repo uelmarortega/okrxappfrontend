@@ -53,7 +53,7 @@ export default {
     forceMinimized() {
       return this.isInitialized && this.$route.matched.some(
         ({ name }) =>
-          name == 'huddle' || name == 'huddles.weekly_planner' || name == 'one_on_ones.detail'
+          name == 'huddle' || name == 'huddles.weekly_planner' || name == 'one_on_ones.detail' || name == 'report_out'
       )
     }
   },

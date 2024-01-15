@@ -15,7 +15,7 @@
         <Textarea v-model="description" :debounce="700" />
       </div>
       <div class="space-y-2">
-        <VSchedule v-if="retrospective" :retrospective="retrospective" :form="form"/>
+        <VSchedule v-if="retrospective" :retrospective="retrospective" :form="form" />
       </div>
       <div class="space-y-2">
         <label for="facilitator" class="text-[.875rem] leading-normal text-gray-600 font-normal">Facilitator</label>
@@ -29,7 +29,7 @@
                   {{ facilitator.user?.profile?.full_name }}
                 </p>
                 <p class="text-sm font-normal leading-normal text-gray-600">
-                  {{ facilitator.user?.profile?.role }}
+                  {{ facilitator.user?.profile?.role ? facilitator.user.profile.role : 'Unassigned' }}
                 </p>
               </div>
             </div>

@@ -66,9 +66,7 @@
         </template>
         <template v-slot:body="row">
           <td class="flex border-r border-b text-base py-2 px-4">
-            <router-link :to="{ name: 'member', params: { member_id: row.user_id } }">
-              <UserProfile :user="row" />
-            </router-link>
+            <UserProfile :user="row" />
             <ResendInviteBtn :user="row" />
           </td>
           <td class="border-r border-b text-base py-2 px-4">
