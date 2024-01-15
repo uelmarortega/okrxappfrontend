@@ -59,8 +59,6 @@
 //components
 import Modal from '@/components/atomic-design/molecules/Modal.vue'
 import TipTapEditor from '@/components/TipTap/index.vue'
-import { useToast } from 'vue-toast-notification'
-import 'vue-toast-notification/dist/theme-bootstrap.css'
 import { Spinner } from 'flowbite-vue'
 
 //utils
@@ -113,7 +111,7 @@ function save() {
       hide()
     })
     .catch(() => {
-      useToast().error(`Failed to update ${props.placeholder}.`, {
+      toast.error(`Failed to update ${props.placeholder}.`, {
         position: 'top-right',
       })
     })

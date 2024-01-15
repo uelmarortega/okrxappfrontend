@@ -227,10 +227,10 @@ function fetchWinWin() {
           form.value.client_poc_user = win_win_report.win_win_report_client_poc.user
         } else {
           form.value.client_poc_is_existing_user = false
-          form.value.first_name = win_win_report.win_win_report_client_poc.first_name
-          form.value.last_name = win_win_report.win_win_report_client_poc.last_name
-          form.value.role = win_win_report.win_win_report_client_poc.role
-          form.value.email = win_win_report.win_win_report_client_poc.email
+          form.value.client_poc_first_name = win_win_report.win_win_report_client_poc.first_name
+          form.value.client_poc_last_name = win_win_report.win_win_report_client_poc.last_name
+          form.value.client_poc_role = win_win_report.win_win_report_client_poc.role
+          form.value.client_poc_email = win_win_report.win_win_report_client_poc.email
         }
       }
 

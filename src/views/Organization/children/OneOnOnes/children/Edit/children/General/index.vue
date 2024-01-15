@@ -109,7 +109,6 @@ import ChangeUserModal from './components/ChangeUserModal.vue'
 //utils
 import { computed, onMounted, ref } from 'vue'
 import { useDebounceFn } from '@vueuse/core'
-import { useToast } from 'vue-toast-notification'
 
 //types
 import type { User } from '@/types/User/User'
@@ -130,7 +129,6 @@ const props = defineProps({
   }
 })
 
-const toast = useToast()
 const route = useRoute()
 const clientRef = ref<typeof ClientSearchSelect | null>(null)
 const changeLeaderModal = ref<typeof ChangeUserModal | null>(null)

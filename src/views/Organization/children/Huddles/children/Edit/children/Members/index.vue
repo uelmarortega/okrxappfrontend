@@ -56,7 +56,7 @@ const props = defineProps({
 const route = useRoute()
 const members = computed(() => {
   return props.form.participants
-    .filter((participant: { role: string }) => ['member', 'leader'].includes(participant.role))
+    .filter((participant: { role: string }) => ['member', 'leader', 'secondary_leader'].includes(participant.role))
     .sort((a: { order: number }, b: { order: number }) => a.order - b.order)
 })
 const observers = computed(() => {

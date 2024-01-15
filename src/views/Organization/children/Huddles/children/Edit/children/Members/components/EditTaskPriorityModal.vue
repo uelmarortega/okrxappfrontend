@@ -89,6 +89,9 @@ function saveTaskPriority() {
       if (editedParticipant) {
         editedParticipant.task_priority_format = taskPriority.value
       }
+      toast.success('Task priority format updated.', {
+        position: 'top-right',
+      })
     })
   hide()
 }

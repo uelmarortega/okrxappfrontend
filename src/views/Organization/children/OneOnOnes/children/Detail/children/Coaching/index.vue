@@ -147,7 +147,6 @@
 <script setup lang="ts">
 // npm dependencies
 import { ref, computed, type PropType, onMounted, onBeforeMount, nextTick } from 'vue'
-import { useToast } from 'vue-toast-notification';
 import { Button, Spinner } from 'flowbite-vue'
 import jsPDF from "jspdf"
 
@@ -199,7 +198,6 @@ const props = defineProps({
 const busy = ref(false)
 const viewSummary: any = ref(null)
 const summaries: any = ref(null)
-const $toast = useToast()
 
 // computed
 const isAcknowledged = computed(() => coachingLog?.value?.leader_acknowledged && coachingLog?.value?.member_acknowledged)
@@ -236,7 +234,7 @@ const form = ref(new Form({
 
 function handleViewSummary() {
   if (isPerformanceImprovementPlan.value && coachingLog?.value.employee_movement_form_number == null) {
-    $toast.error('Employee Movement Form field is empty', {
+    toast.error('Employee Movement Form field is empty', {
       position: 'top-right',
     })
   } else {
@@ -245,7 +243,7 @@ function handleViewSummary() {
 }
 function handleSendForm() {
   nextTick(() => {
-    $toast.error('Employee Movement Form field is empty', {
+    toast.error('Employee Movement Form field is empty', {
       position: 'top-right',
     })
   })
@@ -254,7 +252,7 @@ function handleDownload() {
   busy.value = true
   if (isPerformanceImprovementPlan.value && coachingLog?.value.employee_movement_form_number == null) {
     nextTick(() => {
-      $toast.error('Employee Movement Form field is empty', {
+      toast.error('Employee Movement Form field is empty', {
         position: 'top-right',
       })
     })
@@ -299,7 +297,7 @@ function handleUpdateSession() {
   form.value.busy = true
   coachingLogStore().patch(Number(coachingLog.value?.coaching_log_id), new Form({ ...form.value }))
     .then(() => {
-      $toast.success('Coaching Log Updated', {
+      toast.success('Coaching Log Updated', {
         position: 'top-right',
       })
       form.value.busy = false

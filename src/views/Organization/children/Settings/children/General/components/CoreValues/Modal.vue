@@ -49,8 +49,6 @@ import Input from '@/components/atomic-design/atoms/Input.vue'
 import Modal from '@/components/atomic-design/molecules/Modal.vue'
 import TipTapEditor from '@/components/TipTap/index.vue'
 import { Spinner } from 'flowbite-vue'
-import { useToast } from 'vue-toast-notification'
-import 'vue-toast-notification/dist/theme-bootstrap.css'
 
 //utils
 import { nextTick, ref } from 'vue';
@@ -65,7 +63,6 @@ type CoreValueWithCount = CoreValue & Count
 
 const emit = defineEmits(['updatedCoreValue'])
 
-const toast = useToast()
 const titleRef = ref<typeof Input>()
 const modal = ref<typeof Modal>()
 const selectCoreValueForm = ref(new Form({

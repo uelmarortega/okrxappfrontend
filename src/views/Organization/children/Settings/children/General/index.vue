@@ -77,8 +77,6 @@ import Select from '@/components/atomic-design/atoms/Select.vue'
 import TextEdit from './components/TextEdit.vue'
 import CoreValuesList from './components/CoreValues/List.vue'
 import CoreValuesModal from './components/CoreValues/Modal.vue'
-import { useToast } from 'vue-toast-notification'
-import 'vue-toast-notification/dist/theme-bootstrap.css'
 
 //utils
 import { computed, ref, onBeforeMount, reactive } from 'vue'
@@ -97,7 +95,6 @@ interface IsUpdated { is_updated: boolean }
 type CoreValueWithIsUpdated = CoreValue & IsUpdated
 
 const industriesOption = ref([])
-const toast = useToast()
 const coreValuesModal = ref<typeof CoreValuesModal | null>(null)
 const currentOrganization = computed(() => {
   return organizationStore().entries.find(org => org.organization_id === authStore().currentOrganization.organization_id)

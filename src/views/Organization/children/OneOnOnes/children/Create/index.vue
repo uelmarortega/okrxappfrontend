@@ -14,7 +14,6 @@
 <script setup lang="ts">
 // npm dependencies
 import { ref } from 'vue'
-import { useToast } from 'vue-toast-notification'
 
 // common components
 import Create from '@/components/atomic-design/molecules/Create/index.vue'
@@ -68,7 +67,6 @@ menuItems.value = [
   // }
 ]
 
-const toast = useToast()
 const router = useRouter()
 const moduleName = ref('1:1 Meeting Room')
 const moduleList = ref('one_on_ones.list')

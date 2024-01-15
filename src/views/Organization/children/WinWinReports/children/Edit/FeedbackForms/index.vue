@@ -53,7 +53,7 @@
         <div class="flex space-x-4">
           <RadioGroup v-model="form.client_poc_is_existing_user" :options="clientPocOptions" name="client_poc_options" />
         </div>
-        <SearchSelect ref="clientPocUser" id="client_poc_user" label="Team Member" @selectedItem="form.client_poc_user_id = $event.user_id"
+        <SearchSelect v-if="form.client_poc_is_existing_user" ref="clientPocUser" id="client_poc_user" label="Team Member" @selectedItem="form.client_poc_user_id = $event.user_id"
             @clearItem="form.client_poc_user_id = null" :form="form" field="client_poc_user_id" />
         <div class="flex flex-col gap-y-4" v-if="!form.client_poc_is_existing_user">
           <div class="flex gap-x-6">
