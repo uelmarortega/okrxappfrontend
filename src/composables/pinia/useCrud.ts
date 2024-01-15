@@ -127,8 +127,7 @@ export default function useCrud(options: {
 
       axios
         .get(
-          `${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/${
-            options.resource.path
+          `${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/${options.resource.path
           }/` + id,
           {
             params,
@@ -184,8 +183,7 @@ export default function useCrud(options: {
 
       axios
         .get(
-          `${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/${
-            options.resource.path
+          `${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/${options.resource.path
           }/`,
           {
             params,
@@ -296,9 +294,8 @@ export default function useCrud(options: {
           // @ts-ignore
           const _channel_name: any =
             typeof id != 'string'
-              ? `organizations.${authStore().currentOrganization?.organization_id}.${
-                  options.resource.path
-                }.${id}`
+              ? `organizations.${authStore().currentOrganization?.organization_id}.${options.resource.path
+              }.${id}`
               : id
 
           const private_channel = window.Echo.private(_channel_name)

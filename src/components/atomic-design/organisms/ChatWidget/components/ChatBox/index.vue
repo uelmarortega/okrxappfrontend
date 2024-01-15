@@ -1,13 +1,8 @@
 <template>
   <div class="border-t p-3 bg-slate-200 flex">
     <div class="grow">
-      <BubbleRichTextEditor
-        ref="bubbleRichTextEditor"
-        v-model="form.message"
-        :disabled="form.busy"
-        @keydown.enter="handleEnter"
-        class="bg-white rounded"
-      />
+      <BubbleRichTextEditor ref="bubbleRichTextEditor" v-model="form.message" :disabled="form.busy"
+        @keydown.enter="handleEnter" class="bg-white rounded" />
     </div>
     <button class="px-4 active:ring-2 active:ring-blue-300">
       <Spinner v-if="form.busy" />
@@ -53,6 +48,11 @@ const emits = defineEmits(['created'])
 function handleEnter(evt: KeyboardEvent) {
   form.value.chatable_id = props.chatableId
   form.value.chatable_type = props.chatableType
+  form.value.eager_loads = [
+    'emojiReaction',
+    'emojiReaction.user',
+    'emojiReaction.user.profile'
+  ]
 
   if (evt.key == 'Enter' && !(evt.ctrlKey || evt.shiftKey) && form.value.message) {
     chatStore()
