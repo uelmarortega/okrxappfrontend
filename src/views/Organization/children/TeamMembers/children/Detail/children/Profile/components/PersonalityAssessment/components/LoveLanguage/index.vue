@@ -160,11 +160,11 @@ const secondaryImage = computed(() => {
 })
 
 function fillScore() {
-  scores.value.find((i) => {
+  scores.value = scores.value.map((score:any) => {
     // @ts-ignore
-    i.value = props.loveLanguage[i.condition]
-  })
-  scores.value.sort((a:any, b:any) => b.value - a.value)
+    score.value = props.loveLanguage[score.condition];
+    return score;
+  }).sort((a, b) => b.value - a.value);
 }
 
 function updatePrimarySecondary(value: any) {

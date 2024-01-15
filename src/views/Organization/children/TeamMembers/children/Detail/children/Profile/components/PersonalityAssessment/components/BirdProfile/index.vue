@@ -151,11 +151,8 @@ function fillScore() {
 }
 
 function updatePrimarySecondary(value: any) {
-  scores.value.find((i) => {
-    if (i.name === value.name) {
-      i.value = value.value
-    }
-  })
+  let scoreToUpdate:any = scores.value.find((i) => i.name === value.name)
+  scoreToUpdate.value = value.value
   let sortedScores = scores.value.sort((a: any, b: any) => b.value - a.value)
   if (
     form.value.primary !== sortedScores[0].name ||
