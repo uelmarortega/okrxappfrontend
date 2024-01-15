@@ -11,6 +11,7 @@ import { userStore } from '../user'
 
 import useChatReader from '@/composables/utils/Chat/useChatReader'
 import useChatWidget from '@/composables/utils/Chat/useChatWidget'
+import { emojiReactionStore } from '../emoji/emoji_reaction'
 
 export const chatStore = defineStore('chat', () => {
   const crud = useCrud({
@@ -27,7 +28,7 @@ export const chatStore = defineStore('chat', () => {
         crud.insert(chat.reply_chat)
       }
       if (chat.emoji_reactions) {
-        crud.merge(chat.emoji_reactions)
+        emojiReactionStore().merge(chat.emoji_reactions)
       }
     }
   })

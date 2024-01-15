@@ -54,6 +54,7 @@ const customEmojis = computed(() =>
 const sanitizedMessage = computed(() => {
   return removeHtmlTags(props.chat.message);
 });
+const emojiReactions = computed(() => emojiReactionStore().entries.filter(i => i.reactionable_id === props.chat.chat_id && i.reactionable_type === 'chat'))
 
 
 // state
@@ -62,7 +63,7 @@ const form = ref<Form>(
     user_id: null,
     custom_emoji_id: null,
     reactionable_id: null,
-    reactionable_type: "chats",
+    reactionable_type: "chat",
   })
 )
 
@@ -72,17 +73,11 @@ function sendReaction(customEmoji: CustomEmoji) {
   form.value.reactionable_id = props.chat?.chat_id
   form.value.user_id = authStore().user_id
 
-  const reaction = props.chat.emoji_reactions.find(reaction =>
-    form.value.chat_id === reaction.reactionable_id
-    && form.value.user_id === reaction.user_id
-    && form.value.reactionable_type === "chats"
-  )
+  const reaction = emojiReactions.value.find(reaction => reaction.user_id === authStore().user_id && reaction.custom_emoji_id === customEmoji.custom_emoji_id )
   if (!reaction) {
     emojiReactionStore().post(form.value)
-  } else if (reaction.custom_emoji_id === customEmoji.custom_emoji_id) {
-    emojiReactionStore().delete(form.value.emoji_reaction_id)
   } else {
-    emojiReactionStore().patch(form.value.emoji_reaction_id, form.value)
+    emojiReactionStore().delete(reaction.emoji_reaction_id)
   }
 }
 
