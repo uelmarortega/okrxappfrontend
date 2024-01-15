@@ -1,7 +1,7 @@
 <template>
   <div
     class="bg-white mb-2 p-3 rounded hover:shadow"
-    :class="{ 'opacity-50 !bg-gray-300': retrospectiveActionItem }"
+    :class="[{ 'opacity-50 !bg-gray-300': retrospectiveActionItem }, { 'handle cursor-grab active:cursor-grabbing': !retrospectiveActionItem } ]"
   >
     <div class="flex">
       <div>
