@@ -62,8 +62,6 @@ import { addYears, eachYearOfInterval, format, subYears } from 'date-fns'
 import { useRoute } from 'vue-router'
 import { useDebounceFn } from '@vueuse/core'
 import { computed } from 'vue'
-import { useToast } from 'vue-toast-notification'
-import 'vue-toast-notification/dist/theme-bootstrap.css'
 
 //store
 import { reportOutStore } from '@/stores/report_out/report_out';
@@ -76,7 +74,6 @@ const props = defineProps({
   }
 })
 
-const toast = useToast()
 const route = useRoute()
 const quarterOptions = [
   { label: 'Q1', value: 1 },

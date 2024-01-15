@@ -45,7 +45,7 @@ currentDate:{
 })
 
 const notificationRedirectRoute = computed(() => {
-return '/'
+  return props.notification.data.win_win_report_id ? { name: 'tsd_feedback_form', params: {win_win_report_id: props.notification.data.win_win_report_id,tsd_feedback_form_id:props.notification.data.tsd_feedback_form_id}} : '/'
 })
 const employee = computed(() => {
     return props.notification.data.employee

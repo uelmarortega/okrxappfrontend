@@ -45,8 +45,6 @@ import KeepNotesIcon from '@/components/atomic-design/atoms/icons/macro/KeepNote
 //utils
 import { markRaw, onBeforeMount, ref } from 'vue'
 import { useRoute } from 'vue-router'
-import { useToast } from 'vue-toast-notification'
-import 'vue-toast-notification/dist/theme-bootstrap.css'
 
 //type
 import { macrosStore } from '@/stores/macro/macros'
@@ -58,7 +56,6 @@ const props = defineProps({
   }
 })
 
-const toast = useToast()
 const route = useRoute()
 const macros = ref()
 

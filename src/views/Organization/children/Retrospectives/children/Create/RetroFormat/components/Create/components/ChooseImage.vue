@@ -55,21 +55,35 @@
   </Modal>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import Modal from '@/components/atomic-design/molecules/Modal.vue'
 
-import { computed, ref, inject } from 'vue'
+import { computed, ref, type PropType } from 'vue'
 
-const modal = ref(null)
-const selectedImage = ref(null)
-const retroFormats = inject('retroFormats')
+const modal = ref<typeof Modal | null>(null)
+const selectedImage = ref('')
+
+//type
+type RetroFormatTemplate = {
+  name: string,
+  description: string,
+  img: string
+  tabs: Array<{name: string, description: string, img: string, placeholder: string}>
+}
+
+const props = defineProps({
+  retroFormats: {
+    type: Array as PropType<Array<RetroFormatTemplate>>,
+    required: true
+  }
+})
 
 const emit = defineEmits(['selected'])
 
 const images = computed(() => {
-  let images = retroFormats.value.filter((i) => i.img).map((i) => i.img)
+  let images = props.retroFormats.filter((i) => i.img).map((i) => i.img)
 
-  retroFormats.value.map((format) => {
+  props.retroFormats.map((format) => {
     format.tabs.map((tab) => {
       if (tab.img) {
         images.push(tab.img)
@@ -87,7 +101,7 @@ function show() {
 }
 
 function hide() {
-  modal.value.hide()
+  modal.value?.hide()
 }
 
 function handleClick() {

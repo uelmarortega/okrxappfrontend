@@ -35,8 +35,6 @@
 <script setup lang="ts">
 //utils
 import { computed, watch, type PropType } from 'vue'
-import { useToast } from 'vue-toast-notification'
-import 'vue-toast-notification/dist/theme-bootstrap.css'
 import { useRoute } from 'vue-router'
 
 //store
@@ -59,7 +57,6 @@ const props = defineProps({
   }
 })
 
-const toast = useToast()
 const route = useRoute()
 
 const oneOnOne = computed(() => oneOnOneStore().entries.find(i => i.one_on_one_id == Number(route.params.one_on_one_id)))
