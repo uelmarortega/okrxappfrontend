@@ -1,3 +1,4 @@
+// components
 import BrainVue from '@/components/atomic-design/atoms/icons/customEmojis/Brain.vue'
 import ClapVue from '@/components/atomic-design/atoms/icons/customEmojis/Clap.vue'
 import ConfettiVue from '@/components/atomic-design/atoms/icons/customEmojis/Confetti.vue'
@@ -11,7 +12,11 @@ import RaiseHandVue from '@/components/atomic-design/atoms/icons/customEmojis/Ra
 import SmileVue from '@/components/atomic-design/atoms/icons/customEmojis/Smile.vue'
 import ThumbsUpVue from '@/components/atomic-design/atoms/icons/customEmojis/ThumbsUp.vue'
 
+// stores
+import { customEmojiStore } from '@/stores/emoji/custom_emoji'
+
 export default function useCustomEmojis() {
+
   function getCustomEmojiComponents() {
     return [
       { name: 'Brain', component: BrainVue },
@@ -33,7 +38,14 @@ export default function useCustomEmojis() {
     return getCustomEmojiComponents().find((i) => i.name == name)?.component
   }
 
+  function getComponentById(id: number) {
+    const entry = customEmojiStore().entries.find((entry) => entry.custom_emoji_id === id);
+    const componentEntry = getCustomEmojiComponents().find((component) => component.name === entry?.name);
+    return componentEntry ? componentEntry.component : null;
+  }
+
   return {
+    getComponentById,
     getCustomEmojiComponents,
     getComponent
   }

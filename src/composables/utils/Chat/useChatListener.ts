@@ -28,7 +28,6 @@ export default function useChatListener(crud: any) {
           .listen('.chat.created', (e: { model: any }) => {
             crud.insert(e.model)
             newChat.value = e.model
-
             soundNotification(chatable_id, chatable_type)
             incrementUnreadChatsCount(chatable_id, chatable_type)
           })
