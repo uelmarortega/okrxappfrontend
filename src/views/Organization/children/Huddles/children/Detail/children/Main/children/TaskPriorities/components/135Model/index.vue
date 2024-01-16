@@ -1,11 +1,13 @@
 <template>
   <div v-if="currentDate">
     <div class="flex p-3">
-      <div class="font-medium" v-if="isPrevious">Previous Day <span v-if="isToday" class="text-success">(Today)</span> </div>
+      <div class="font-medium" v-if="isPrevious">Previous Day <span v-if="isToday" class="text-success">(Today)</span>
+      </div>
       <div class="font-medium" v-else>Selected Date <span v-if="isToday" class="text-success">(Today)</span> </div>
-      <div class="ml-auto font-medium">
+      <div class="ml-auto font-medium" v-if="!isPrevious">
         {{ useDateFormatter().formatDate(currentDate) }}
       </div>
+      <DatePicker class="ml-auto font-medium" v-else v-model="currentDate" @update:modelValue="fetch" />
     </div>
     <WordBarometer :date="currentDate" :huddleUser="huddleUser" />
     <div v-if="!isLoading">
@@ -57,6 +59,7 @@ import { sessionStore } from '@/stores/session/session'
 import Group from './components/Group/index.vue'
 import WordBarometer from './components/WordBarometer/index.vue'
 import ClearAPath from './components/ClearAPath/index.vue'
+import DatePicker from './components/DatePicker.vue'
 
 const props = defineProps({
   huddleUser: {
@@ -76,9 +79,9 @@ const props = defineProps({
 // state
 const isLoading = ref(false)
 const abortController: any = ref(null)
+const currentDate = ref()
 
 // computed
-const currentDate = computed(() => props.isPrevious ? taskPriorityStore().previous_date : props.date)
 const isDatePassed = computed(() => {
   const date = parseISO(currentDate.value)
 
@@ -135,7 +138,7 @@ function fetch() {
       if (props.isPrevious) {
         const date = getCurrentOrEarlierPriorityDate()
         if (date) {
-          taskPriorityStore().previous_date = date
+          currentDate.value = date
         }
       }
       isLoading.value = false
@@ -150,12 +153,15 @@ function fetch() {
 onMounted(async () => {
   await taskPriorityStore().listen(props.huddleUser.huddle_id)
   await taskStore().listen(props.huddleUser.organization_id)
+  currentDate.value = props.date
+
   fetch()
 })
 
 watch(
   () => [props.date, props.huddleUser],
   () => {
+    currentDate.value = props.date
     fetch()
   }
 )
