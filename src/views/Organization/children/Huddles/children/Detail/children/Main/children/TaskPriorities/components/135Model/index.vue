@@ -1,7 +1,8 @@
 <template>
   <div v-if="currentDate">
     <div class="flex p-3">
-      <div class="font-medium">Previous Day</div>
+      <div class="font-medium" v-if="isPrevious">Previous Day <span v-if="isToday" class="text-success">(Today)</span> </div>
+      <div class="font-medium" v-else>Selected Date <span v-if="isToday" class="text-success">(Today)</span> </div>
       <div class="ml-auto font-medium">
         {{ useDateFormatter().formatDate(currentDate) }}
       </div>
@@ -39,7 +40,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { computed, onMounted, ref, watch, type PropType } from 'vue'
-import { parseISO, startOfDay } from 'date-fns'
+import { isSameDay, parseISO, startOfDay } from 'date-fns'
 
 // composables
 import { useDateFormatter } from '@/composables/utils/useDateFormatter'
@@ -83,6 +84,7 @@ const isDatePassed = computed(() => {
 
   return date.getTime() < startOfDay(new Date()).getTime()
 })
+const isToday = computed(() => isSameDay(parseISO(currentDate.value), new Date()))
 const taskPriorities = computed(() =>
   taskPriorityStore()
     .entries.filter(
