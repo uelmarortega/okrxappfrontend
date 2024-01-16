@@ -1,7 +1,7 @@
 <template>
   <div>
-    <Lag ref="lag" v-if="okrx.scoreboard_type == 'lag'" :okrx="okrx" />
-    <Lead ref="lead" v-else-if="okrx.scoreboard_type == 'lead'" :okrx="okrx" />
+    <Lag ref="lag" v-if="okrx.scoreboard_type == 'lag'" :okrx="okrx" @fullNameClicked="$emit('fullNameClicked')" />
+    <Lead ref="lead" v-else-if="okrx.scoreboard_type == 'lead'" :okrx="okrx" @fullNameClicked="$emit('fullNameClicked')"/>
   </div>
 </template>
 <script setup lang="ts">

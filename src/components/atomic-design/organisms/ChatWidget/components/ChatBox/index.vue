@@ -48,11 +48,6 @@ const emits = defineEmits(['created'])
 function handleEnter(evt: KeyboardEvent) {
   form.value.chatable_id = props.chatableId
   form.value.chatable_type = props.chatableType
-  form.value.eager_loads = [
-    'emojiReaction',
-    'emojiReaction.user',
-    'emojiReaction.user.profile'
-  ]
 
   if (evt.key == 'Enter' && !(evt.ctrlKey || evt.shiftKey) && form.value.message) {
     chatStore()

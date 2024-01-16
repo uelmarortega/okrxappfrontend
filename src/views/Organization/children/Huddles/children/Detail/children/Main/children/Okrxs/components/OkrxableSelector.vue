@@ -2,19 +2,13 @@
   <Popper ref="popper" trigger="click-to-toggle" :referenceProps="{ class: 'inline-block' }">
     <template #trigger>
       <div class="py-2 cursor-pointer">
-        <div class="flex bg-white rounded px-1 items-center gap-3">
-          <div v-if="filter.okrxable_type === 'team'" class="p-1">
+        <div class="flex bg-white rounded p-1 px-2 items-center gap-3">
+          <div v-if="filter.okrxable_type === 'team'">
             <Fa :icon="['fal', 'users']" class="mr-2" />Team Scoreboards
           </div>
           <div v-else-if="user" class="flex items-center">
-            <div class="mr-2">
-              <UserAvatar :user="user" />
-            </div>
             <div>
               {{ user.profile?.first_name }}'s Scoreboards
-              <div class="text-sm text-gray-500">
-                {{ user.profile?.role }}
-              </div>
             </div>
           </div>
 

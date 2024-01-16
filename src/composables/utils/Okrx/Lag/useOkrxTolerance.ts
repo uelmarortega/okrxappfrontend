@@ -115,8 +115,8 @@ export default function useOkrxTolerance() {
       bg_class = 'bg-success'
       color = '#34d188'
     } else if (tolerance >= okrx.warning_tolerance_from && tolerance <= okrx.warning_tolerance_to) {
-      bg_class = 'bg-warning'
-      color = '#ffa953'
+      bg_class = 'bg-[#f6c23e]'
+      color = '#f6c23e'
     } else {
       bg_class = 'bg-danger'
       color = '#ff4e66'

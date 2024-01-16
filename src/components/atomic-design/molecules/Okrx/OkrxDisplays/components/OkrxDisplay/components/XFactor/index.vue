@@ -20,11 +20,11 @@
         <div class="flex space-x-3">
           <Converter :okrx="okrx" v-if="showConvertButton" />
           <Comments :okrx="okrx" />
-          <Options :okrx="okrx" />
+          <Options ref="options" :okrx="okrx" />
         </div>
       </div>
     </div>
-    <CardDisplay v-if="okrx.status == 'active'" :okrx="okrx" />
+    <CardDisplay v-if="okrx.status == 'active'" :okrx="okrx" @fullNameClicked="options?.editOkrx('status')" />
   </div>
 </template>
 <script setup lang="ts">
@@ -64,6 +64,7 @@ const form: any = ref(
     type: 'xfactor'
   })
 )
+const options = ref<InstanceType <typeof Options>>()
 
 // computed
 const showConvertButton = computed(() => props.okrx.status === 'draft')

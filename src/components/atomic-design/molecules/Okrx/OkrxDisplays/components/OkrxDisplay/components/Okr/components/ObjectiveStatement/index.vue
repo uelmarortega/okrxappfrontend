@@ -26,7 +26,7 @@
         </button>
         <Comments :okrx="okrx" />
         <Converter :okrx="okrx" v-if="showConvertButton" />
-        <Options :okrx="okrx" :okrxDisplay="okrxDisplay" />
+        <Options ref="options" :okrx="okrx" :okrxDisplay="okrxDisplay" />
       </div>
     </div>
   </div>
@@ -78,12 +78,13 @@ const props = defineProps({
 defineEmits(['showKeyResult', 'showXFactor'])
 
 // state
-const form: any = ref(
+const form = ref(
   new Form({
     objective_statement: null,
     type: 'okr'
   })
 )
+const options = ref<InstanceType<typeof Options>>()
 
 // computed
 const showConvertButton = computed(() => props.okrx.status === 'draft')
@@ -117,6 +118,9 @@ const paddingRight = computed(() => {
 function submit() {
   okrxStore().patch(props.okrx.okrx_id, form.value)
 }
+function edit(view: string) {
+  options.value?.editOkrx(view)
+}
 
 onMounted(() => {
   form.value.fill(props.okrx)
@@ -128,4 +132,8 @@ watch(
     form.value.fill(props.okrx)
   }
 )
+
+defineExpose({
+  edit
+})
 </script>
