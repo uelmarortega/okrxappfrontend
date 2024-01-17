@@ -16,13 +16,13 @@
       </div>
       <div class="border-b border-gray-300 flex items-center">
         <OkrxableSelector :filter="filter" />
-        <div class="ml-3 items-center bg-white border-2 border-gray-300 rounded">
-          <button @click="view = 'active'" :class="{ 'bg-primary text-white': view === 'active' }"
+        <div class="ml-3 items-center bg-gray-300 border-2 border-gray-300 rounded">
+          <button @click="view = 'active'" :class="{ 'bg-white text-primary': view === 'active' }"
             class="px-2 py-1 h-full text-sm rounded-l whitespace-nowrap transition-colors">
             <Fa :icon="['fal', 'chart-line']" />
             Active
           </button>
-          <button @click="view = 'retired'" :class="{ 'bg-primary text-white': view === 'retired' }"
+          <button @click="view = 'retired'" :class="{ 'bg-white text-primary': view === 'retired' }"
             class="px-2 py-1 h-full text-sm text-gray-700 rounded-r whitespace-nowrap transition-colors">
             <Fa :icon="['fad', 'box-archive']" />
             Retired
@@ -33,6 +33,7 @@
           <Redo :timerable-id="huddle.huddle_id" :timerable-type="Model.Huddle"/>
         </div>
       </div>
+      <TopLevelOkrs :huddle="huddle" />
       <div class="grow relative">
         <CustomScrollbar v-show="view == 'active'"
           class="!absolute w-full h-full pb-[500px] p-3 border-gray-300">
@@ -81,6 +82,7 @@ import BrainstormTimer from './components/BrainstormTimer/index.vue'
 import TImerProgress from './components/BrainstormTimer/components/TImerProgress.vue'
 import TimeLeft from './components/BrainstormTimer/components/TimeLeft.vue'
 import Redo from './components/BrainstormTimer/components/Redo.vue'
+import TopLevelOkrs from './components/TopLevelOkrs/index.vue'
 
 defineProps({
   huddle: {

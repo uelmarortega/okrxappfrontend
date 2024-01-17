@@ -2,6 +2,8 @@ import useCrud from '@/composables/pinia/useCrud'
 import { defineStore } from 'pinia'
 import { authStore } from '../auth'
 import { okrxStore } from './okrx'
+import type { Ref } from 'vue'
+import type { OkrxDisplay } from '@/types/Okrx/OkrxDisplay'
 
 export const okrxDisplayStore = defineStore('okrx_display', () => {
   const crud = useCrud({
@@ -26,7 +28,9 @@ export const okrxDisplayStore = defineStore('okrx_display', () => {
       if (!channel.existing) {
         channel.private_channel
           .listen('.okrxDisplay.created', (e: { model: any }) => {
-            crud.insert(e.model)
+            crud.find(e.model.okrx_display_id, {
+              eager_loads: ['okrx.okrxEntries', 'okrx.okrxWaypoints']
+            })
           })
           .listen('.okrxDisplay.updated', (e: { model: any }) => {
             crud.insert(e.model)
@@ -40,6 +44,7 @@ export const okrxDisplayStore = defineStore('okrx_display', () => {
 
   return {
     ...crud,
+    entries: crud.entries as Ref<OkrxDisplay[]>,
     listen
   }
 })
