@@ -10,7 +10,7 @@
     >
       <span class="text-gray-500 text-sm"> Drag task from previous day </span>
     </div>
-    <div class="relative z-10">
+    <div class="relative">
       <Draggable
         hideHandle
         class="relative min-h-[50px]"
