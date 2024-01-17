@@ -52,6 +52,7 @@
         </div>
         <!-- Full Name Preview  -->
         <div
+          @click="$emit('fullNameClicked')"
           class="grow px-3 text-center line-clamp-2 cursor-pointer"
           v-html="useFullNamePreview().getFullNamePreview(okrx)"
         />

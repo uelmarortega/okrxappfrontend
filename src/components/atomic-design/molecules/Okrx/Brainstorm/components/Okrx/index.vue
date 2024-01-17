@@ -1,10 +1,10 @@
 <template>
   <div>
     <div class="bg-white rounded border border-gray-300">
-      <ObjectiveStatement @restored="$emit('restored')" @showKeyResult="focusOnKeyResult" @showXFactor="showXFactors"
+      <ObjectiveStatement ref="objectiveStatement" @restored="$emit('restored')" @showKeyResult="focusOnKeyResult" @showXFactor="showXFactors"
         :okrx="okrx" :inputClass="isKeyResultVisible ? 'border-b rounded-b-none' : ''"
         :isKeyResultVisible="isKeyResultVisible" :isXFactorsVisible="isXFactorsVisible" />
-      <KeyResult ref="keyResult" v-if="isKeyResultVisible" :okrx="okrx" @enter="handleEnter" />
+      <KeyResult ref="keyResult" v-if="isKeyResultVisible" :okrx="okrx" @enter="handleEnter" @editScoreboard="objectiveStatement?.edit('status')" />
     </div>
 
     <XFactorsVue ref="xFactorsVue" v-if="isXFactorsVisible && !hideXfactors" :xFactors="xFactors"
@@ -59,6 +59,7 @@ const isKeyResultVisible = ref(false)
 const isXFactorsVisible = ref(false)
 const keyResult: any = ref(null)
 const xFactorsVue: any = ref(null)
+const objectiveStatement = ref<InstanceType <typeof ObjectiveStatement>>()
 
 // computed
 const okrxId = computed(() => props.okrx.okrx_id)
@@ -103,9 +104,9 @@ function handleEnter() {
 }
 
 watch(
-  () => props.okrx.key_result_statement,
+  () => [props.okrx.key_result_statement, props.okrx.status],
   () => {
-    if (props.okrx.key_result_statement) {
+    if (props.okrx.key_result_statement || props.okrx.status === Status.Active) {
       isKeyResultVisible.value = true
     }
   },

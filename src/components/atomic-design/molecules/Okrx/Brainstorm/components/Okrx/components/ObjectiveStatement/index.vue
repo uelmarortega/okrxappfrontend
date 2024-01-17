@@ -29,7 +29,7 @@
         </button>
         <Converter :okrx="okrx" v-if="showConvertButton" />
         <Comments :okrx="okrx" />
-        <Options @restored="$emit('restored')" :okrx="okrx" />
+        <Options ref="options" @restored="$emit('restored')" :okrx="okrx" />
       </div>
     </div>
   </div>
@@ -79,6 +79,7 @@ const form: any = ref(
     objective_statement: null
   })
 )
+const options = ref<InstanceType<typeof Options>>()
 
 // computed
 const showConvertButton = computed(() => props.okrx.status === 'draft')
@@ -112,6 +113,9 @@ const paddingRight = computed(() => {
 function submit() {
   okrxStore().patch(props.okrx.okrx_id, form.value)
 }
+function edit(view: string) {
+  options.value?.editOkrx(view)
+}
 
 onMounted(() => {
   form.value.fill(props.okrx)
@@ -123,4 +127,8 @@ watch(
     form.value.fill(props.okrx)
   }
 )
+
+defineExpose({
+  edit
+})
 </script>

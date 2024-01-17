@@ -27,7 +27,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, watch, type PropType } from 'vue'
+import { computed, type PropType } from 'vue'
 import { format, parseISO, subDays } from 'date-fns'
 
 // types
@@ -57,9 +57,5 @@ const taskPriorityFormat = computed(
   () => currentHuddleUser?.value?.task_priority_format || props.huddle.task_priority_format
 )
 const currentDate = computed(() => taskPriorityStore().current_date)
-const previousDate = computed(() => taskPriorityStore().previous_date)
-
-watch(() => currentDate.value, () => {
-  taskPriorityStore().previous_date = format(subDays(parseISO(taskPriorityStore().current_date), 1), 'yyyy-MM-dd')
-})
+const previousDate = computed(() => format(subDays(parseISO(taskPriorityStore().current_date), 1), 'yyyy-MM-dd'))
 </script>

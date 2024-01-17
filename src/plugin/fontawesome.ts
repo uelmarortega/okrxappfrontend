@@ -181,7 +181,9 @@ import {
   faQuestionCircle as faQuestionCircleSolid,
   faUserPlus as faUserPlusSolid,
   faUserGroup as fasUserGroup,
-  faArrowsUpDownLeftRight as fasArrowsUpDownLeftRight
+  faArrowsUpDownLeftRight as fasArrowsUpDownLeftRight,
+  faCircleStop as faCircleStopSolid,
+  faAlarmPlus as faAlarmPlusSolid,
 } from '@fortawesome/pro-solid-svg-icons'
 
 import {
@@ -378,6 +380,8 @@ library.add(
   faFilePdf,
   faCamera,
   faUpload,
+  faCircleStopSolid,
+  faAlarmPlusSolid,
 )
 
 export default {

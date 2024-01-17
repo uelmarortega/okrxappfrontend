@@ -52,14 +52,17 @@ export default function useTimer() {
 
     if (_milliseconds < 0) {
       return {
+        bg_color: 'bg-danger',
         color: 'text-danger'
       }
     } else if (progress <= 20) {
       return {
+        bg_color: 'bg-warning',
         color: 'text-warning'
       }
     } else {
       return {
+        bg_color: 'bg-success',
         color: 'text-success'
       }
     }
@@ -73,11 +76,18 @@ export default function useTimer() {
     return timerStore().entries.filter(i => i.status === TimerStatus.InProgress)
   }
 
+  function getTimerProgressPercentage(timer: Timer) {
+    const _milliseconds = getTotalTimeRun(timer)
+
+    return (_milliseconds / timer.allocated_time) * 100
+  }
+
   return {
     getTotalTimeRun,
     getTimeRunString,
     getTimerClasses,
     getTimeLeft,
-    getRunningTimers
+    getRunningTimers,
+    getTimerProgressPercentage,
   }
 }

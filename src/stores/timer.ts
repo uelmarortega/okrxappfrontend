@@ -12,6 +12,7 @@ import type { Timer } from '@/types/Timer/Timer'
 
 // stores
 import { authStore } from './auth'
+import { userStore } from './user'
 
 export const timerStore = defineStore('timer', () => {
   // states
@@ -22,6 +23,11 @@ export const timerStore = defineStore('timer', () => {
     resource: {
       identifier: 'timer_id',
       path: 'timers'
+    },
+    seedRelatedModels: (timer) => {
+      if (timer.facilitator) {
+        userStore().insert(timer.facilitator)
+      }
     }
   })
 
