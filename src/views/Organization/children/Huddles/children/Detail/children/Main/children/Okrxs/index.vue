@@ -28,8 +28,9 @@
             Retired
           </button>
         </div>
-        <div class="ml-auto">
-          <TimeLeft :timerable-id="huddle.huddle_id" :timerable-type="Model.Huddle" />
+        <div class="ml-auto flex">
+          <TimeLeft class="mr-2" :timerable-id="huddle.huddle_id" :timerable-type="Model.Huddle" />
+          <Redo :timerable-id="huddle.huddle_id" :timerable-type="Model.Huddle"/>
         </div>
       </div>
       <div class="grow relative">
@@ -79,6 +80,7 @@ import OkrxDisplays from './components/OkrxDisplays/index.vue'
 import BrainstormTimer from './components/BrainstormTimer/index.vue'
 import TImerProgress from './components/BrainstormTimer/components/TImerProgress.vue'
 import TimeLeft from './components/BrainstormTimer/components/TimeLeft.vue'
+import Redo from './components/BrainstormTimer/components/Redo.vue'
 
 defineProps({
   huddle: {
