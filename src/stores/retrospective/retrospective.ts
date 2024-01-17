@@ -12,6 +12,7 @@ import { retrospectiveActionItemStore } from './retrospective_action_item'
 import { retrospectiveFormatStore } from './retrospective_format'
 import useEmojiReactionListener from '@/composables/utils/Emoji/useEmojiReactionListener'
 import type { Ref } from 'vue'
+import { retrospectiveTabStore } from './retrospective_tab'
 
 export const retrospectiveStore = defineStore('retrospective', () => {
   const crud = useCrud({
@@ -63,6 +64,7 @@ export const retrospectiveStore = defineStore('retrospective', () => {
         retrospectiveUserStore().listen(channel.private_channel)
         retrospectiveEntryStore().listen(channel.private_channel)
         retrospectiveActionItemStore().listen(channel.private_channel)
+        retrospectiveTabStore().listen(channel.private_channel)
         useEmojiReactionListener().listen(channel.private_channel)
       }
     })
