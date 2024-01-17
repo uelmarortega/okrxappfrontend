@@ -15,7 +15,7 @@
         <TImerProgress :timerable-id="huddle.huddle_id" :timerable-type="Model.Huddle" />
       </div>
       <div class="border-b border-gray-300 flex items-center">
-        <OkrxableSelector :filter="filter" />
+        <OkrxableSelector :filter="filter" @option-selected="create" />
         <div class="ml-3 items-center bg-gray-300 border-2 border-gray-300 rounded">
           <button @click="view = 'active'" :class="{ 'bg-white text-primary': view === 'active' }"
             class="px-2 py-1 h-full text-sm rounded-l whitespace-nowrap transition-colors">
