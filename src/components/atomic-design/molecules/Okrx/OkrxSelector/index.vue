@@ -19,6 +19,9 @@
           :form="form" :isOkrOnly="isOkrOnly" />
       </template>
     </Draggable>
+    <div v-if="okrxs.length == 0" class="text-gray-500 pb-6 min-h-[200px]">
+      No OKRx found.
+    </div>
   </div>
 </template>
 <script setup lang="ts">
