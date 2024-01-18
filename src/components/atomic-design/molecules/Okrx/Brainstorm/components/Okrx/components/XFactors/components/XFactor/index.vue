@@ -71,7 +71,7 @@ const options = ref<InstanceType <typeof Options>>()
 const showConvertButton = computed(() => props.okrx.status === 'draft')
 const showOptions = computed(() => true)
 const paddingRight = computed(() => {
-  let padding = 0
+  let padding = 30
 
   if (showConvertButton.value) {
     padding += 30
