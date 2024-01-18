@@ -113,7 +113,7 @@ onMounted(() => {
       StarterKit,
       Underline,
       ImageResize,
-      Image.configure({ inline: true }),
+      Image.configure({ inline: true, allowBase64: true, }),
       TextStyle,
       TextAlign.configure({
         types: ['heading', 'paragraph']

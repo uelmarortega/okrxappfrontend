@@ -167,7 +167,7 @@ onMounted(() => {
       StarterKit,
       Underline,
       ImageResize,
-      Image.configure({ inline: true }),
+      Image.configure({ inline: true, allowBase64: true, }),
       Color,
       TextStyle,
       TextAlign.configure({
