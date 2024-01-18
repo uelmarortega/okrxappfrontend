@@ -129,7 +129,7 @@ const scores = ref([
 
 const primaryImage = computed(() => {
   if (form.value.primary) {
-   return  `/images/bird_profile/${form.value.primary}.svg`
+   return  `/src/assets/images/bird_profile/${form.value.primary}.svg`
   } else {
     return ''
   }
@@ -137,7 +137,7 @@ const primaryImage = computed(() => {
 
 const secondaryImage = computed(() => {
   if (form.value.secondary) {
-   return  `/images/bird_profile/${form.value.secondary}.svg`
+   return  `/src/assets/images/bird_profile/${form.value.secondary}.svg`
   } else {
     return ''
   }
