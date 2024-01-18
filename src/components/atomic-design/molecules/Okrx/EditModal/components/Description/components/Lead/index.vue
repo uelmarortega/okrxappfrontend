@@ -4,7 +4,7 @@
 
     <div class="mb-3">
       <div class="text text-gray-700 mb-2">Short Name</div>
-      <FormInput size="sm" :form="form" field="objective_statement" />
+      <FormInput size="sm" :form="form" field="xfactor_statement" />
     </div>
     <div class="mb-3">
       <div class="text text-gray-700 mb-2">
@@ -122,7 +122,7 @@ const props = defineProps({
 // state
 const form = ref<Form>(
   new Form({
-    objective_statement: null,
+    xfactor_statement: null,
     action: null,
     measure: null,
     measurement_type: null,
