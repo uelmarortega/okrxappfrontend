@@ -19,7 +19,7 @@
           <div class="space-y-4">
             <div class="space-y-1">
               <label for="company_name" class="text-gray-800 text-base font-bold">Company Name</label>
-              <input type="text" :value="currentOrganization.name" @input="updateOrganizationName"
+              <input type="text" :value="currentOrganization.name" @keydown.enter.prevent="updateOrganizationName"
                 class="block w-full h-[33.2px] sm:text-[13px] text-gray-900 border border-gray-300 rounded-md no-focus-visible focus:ring-2 focus:ring-blue-300">
             </div>
             <div class="space-y-1">
@@ -81,7 +81,6 @@ import CoreValuesModal from './components/CoreValues/Modal.vue'
 //utils
 import { computed, ref, onBeforeMount, reactive } from 'vue'
 import axios from 'axios'
-import { useDebounceFn } from '@vueuse/core'
 
 //store
 import { organizationStore } from '@/stores/organization/organization'
@@ -118,11 +117,11 @@ function handleUpdatedVision(updatedVision: string) {
   visionMission.vision = updatedVision
 }
 
-const updateOrganizationName = useDebounceFn((event) => {
-  let name = event.target.value
+const updateOrganizationName = (event: Event) => {
+  let name = (event.target as HTMLInputElement).value
 
   updateOrganization({ name })
-}, 800)
+}
 
 function handleAddIndustry(industry_id: number) {
   updateOrganization({

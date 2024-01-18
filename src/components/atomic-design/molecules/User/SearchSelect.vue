@@ -54,7 +54,7 @@
                     {{ item.profile.full_name }}
                   </div>
                   <div class="text-sm text-gray-500">
-                    {{ item.email }}
+                    {{ item.profile.role ?? 'Unassigned' }}
                   </div>
                 </div>
               </div>
