@@ -19,7 +19,7 @@
           </div>
           <LoaderPlaceholder v-if="!isLoaded" class="p-5" />
         </div>
-
+        <LoaderPlaceholder v-if="!isLoaded" class="p-5" />
         <div class="p-4" v-else>
           <span class="text-gray-600 text-[14px]">No Notifications</span>
         </div>
@@ -50,7 +50,6 @@ const onClick = ref(false)
 const dataCount = ref(0)
 const mounted = ref(false)
 
-
 function fetch() {
   if (dataCount.value == 15 || dataCount.value == 0) {
     isLoaded.value = false
@@ -58,16 +57,19 @@ function fetch() {
       dataCount.value = data.data.data.length
       setTimeout(() => {
         isLoaded.value = true
-      }, 3000);
+      }, 1000);
     })
   }
-
 }
 
-useInfiniteScroll(scrollbar,
+useInfiniteScroll(
+  scrollbar,
   () => {
-    fetch()
-  })
+    if(isLoaded.value) {
+      fetch()
+    }
+  }
+)
 
 const hasNotification = computed(() => {
   return notificationStore().entries.length > 0
@@ -90,11 +92,9 @@ function isMatch(component: string, type: any) {
 function notificationShow() {
   if (!hasNotification.value) {
     fetch()
-  } else {
-    isLoaded.value = true
   }
+
   onClick.value = !onClick.value
-  isLoaded.value = true
 }
 
 defineExpose({
@@ -110,12 +110,7 @@ watch(() => onClick.value, () => {
 })
 
 onMounted(async () => {
-  if (notificationStore().entries.length === 0) {
-    fetch()
-  } else {
-    isLoaded.value = true
-  }
-
+  console.log(isLoaded.value)
   setTimeout(() => {
     mounted.value = true
   }, 1000);
@@ -218,4 +213,5 @@ onMounted(async () => {
   100% {
     -webkit-transform: translateX(100%);
   }
-}</style>
+}
+</style>

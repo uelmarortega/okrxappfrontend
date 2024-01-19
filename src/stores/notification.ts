@@ -19,7 +19,7 @@ export const notificationStore = defineStore('notification', () => {
 
 
   const fetch = (): Promise<unknown> | undefined => {
-    if (Object.keys(meta.value).length === 0|| (meta.value.last_page > meta.value.current_page && meta.value.total != 0)) {
+    if (Object.keys(meta.value).length === 1 || (meta.value.last_page > meta.value.current_page && meta.value.total != 0)) {
       return new Promise((resolve, reject) => {
         const latest_notification = entries.value[entries.value.length-1]
         const params: any = {}
