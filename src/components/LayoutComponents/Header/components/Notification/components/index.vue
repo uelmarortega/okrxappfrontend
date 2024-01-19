@@ -110,7 +110,6 @@ watch(() => onClick.value, () => {
 })
 
 onMounted(async () => {
-  console.log(isLoaded.value)
   setTimeout(() => {
     mounted.value = true
   }, 1000);

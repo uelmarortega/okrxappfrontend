@@ -16,8 +16,6 @@ export const notificationStore = defineStore('notification', () => {
     entries.value = useMerge().mergeEntries(entries.value, _entries, 'notification_id')
   }
 
-
-
   const fetch = (): Promise<unknown> | undefined => {
     if (Object.keys(meta.value).length === 1 || (meta.value.last_page > meta.value.current_page && meta.value.total != 0)) {
       return new Promise((resolve, reject) => {
@@ -42,8 +40,6 @@ export const notificationStore = defineStore('notification', () => {
       })
     }
   }
-
-  
 
   const listen = () => {
       if (window.Echo) {
