@@ -189,7 +189,7 @@ const show = () => {
   form.value.fill(props.okrx)
   form.value.scoreboard_type = props.okrx.scoreboard_type || 'lag'
   form.value.measurement_type = props.okrx.measurement_type || OkrxMeasurementType.Number
-  form.value.start_value = 0
+  form.value.start_value = props.okrx.start_value || 0
   if (modal.value) {
     modal.value.show()
   }
