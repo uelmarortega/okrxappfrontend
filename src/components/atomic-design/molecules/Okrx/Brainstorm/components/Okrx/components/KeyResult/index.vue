@@ -3,7 +3,7 @@
     <div class="p-2 border-r">
       <KeyResultIcon v-tippy="'Key Result'" />
     </div>
-    <CardDisplay class="grow" :okrx="okrx" />
+    <CardDisplay class="grow" :okrx="okrx" @fullNameClicked="$emit('editScoreboard')" />
   </div>
   <div v-else class="relative">
     <div class="absolute top-[50%] translate-y-[-50%] left-2">

@@ -6,11 +6,7 @@
           <h1 class="text-gray-700 text-md font-medium leading-normal">{{ title }}</h1>
         </div>
         <div>
-          <button
-            type="button"
-            class="outline-none ring-0 focus:outline-none"
-            @click.prevent="hide"
-          >
+          <button type="button" class="outline-none ring-0 focus:outline-none" @click.prevent="hide">
             <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" />
           </button>
         </div>
@@ -24,11 +20,9 @@
             </p>
 
             <div class="mt-5">
-              <button
-                type="button"
+              <button type="button"
                 class="px-3 py-2 text-white bg-primary leading-normal font-normal rounded-md hover:bg-blue-700 focus:outline-none"
-                @click.prevent="chooseRetroFormatImage.show()"
-              >
+                @click.prevent="chooseRetroFormatImage?.show()">
                 Select Image
               </button>
             </div>
@@ -39,28 +33,22 @@
               <img :src="`${form.img}`" class="w-full border border-gray-100" />
             </div>
             <div class="flex gap-x-6 justify-center mt-2">
-              <button
-                type="button"
+              <button type="button"
                 class="text-sm font-medium leading-normal text-primary border-0 bg-transparent hover:underline"
-                @click.prevent="chooseRetroFormatImage.show()"
-              >
+                @click.prevent="chooseRetroFormatImage?.show()">
                 Change
               </button>
-              <button
-                type="button"
+              <button type="button"
                 class="text-sm font-medium leading-normal text-danger border-0 bg-transparent hover:underline"
-                @click.prevent="form.img = null"
-              >
+                @click.prevent="form.img = null">
                 Remove
               </button>
             </div>
           </div>
-          <ChooseImage ref="chooseRetroFormatImage" @selected="form.img = $event" />
+          <ChooseImage ref="chooseRetroFormatImage" :retroFormats="templates" @selected="form.img = $event" />
           <div class="flex flex-col gap-y-4 w-full">
             <div class="space-y-2">
-              <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal"
-                >Name</label
-              >
+              <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal">Name</label>
               <FormInput :form="form" field="name" />
             </div>
             <div class="space-y-2">
@@ -70,11 +58,8 @@
               <FormTextarea :form="form" field="description" />
             </div>
             <div class="text-center mt-5 mb-3">
-              <button
-                @click.prevent="handleClick"
-                type="button"
-                class="text-normal rounded-2xl text-white bg-primary px-3 py-1.5 hover:bg-blue-700"
-              >
+              <button @click.prevent="handleClick" type="button"
+                class="text-normal rounded-2xl text-white bg-primary px-3 py-1.5 hover:bg-blue-700">
                 Okay
               </button>
             </div>
@@ -85,13 +70,23 @@
   </Modal>
 </template>
 
-<script setup>
+<script setup lang="ts">
+//components
 import Modal from '@/components/atomic-design/molecules/Modal.vue'
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import FormTextarea from '@/components/atomic-design/molecules/FormTextarea.vue'
 import ChooseImage from './ChooseImage.vue'
 
-import { ref } from 'vue'
+//vue
+import { ref, type PropType } from 'vue'
+
+//type
+type RetroFormatTemplate = {
+  name: string,
+  description: string,
+  img: string
+  tabs: Array<{ name: string, description: string, img: string, placeholder: string }>
+}
 
 const props = defineProps({
   title: {
@@ -101,13 +96,17 @@ const props = defineProps({
   form: {
     type: Object,
     required: true
-  }
+  },
+  templates: {
+    type: Array as PropType<Array<RetroFormatTemplate>>,
+    required: true
+  },
 })
 
-const emit = defineEmits(['created'])
+const emit = defineEmits(['created', 'submit'])
 
-const modal = ref(null)
-const chooseRetroFormatImage = ref(null)
+const modal = ref<typeof Modal | null>(null)
+const chooseRetroFormatImage = ref<typeof ChooseImage | null>(null)
 
 function show() {
   if (modal.value) {
@@ -116,12 +115,12 @@ function show() {
 }
 
 function hide() {
-  modal.value.hide()
+  modal.value?.hide()
 }
 
 function validateFields() {
   let valid = true
-  let errors = {}
+  let errors: { name: string } = { name: '' }
 
   if (!props.form.name) {
     valid = false

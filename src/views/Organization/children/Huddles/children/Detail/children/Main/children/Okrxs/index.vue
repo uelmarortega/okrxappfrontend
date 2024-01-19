@@ -1,36 +1,47 @@
 <template>
   <div class="flex h-full">
     <div class="grow flex flex-col h-full max-w-[1000px] mx-auto">
-      <div class="p-4">
-        <div class="pb-2 flex max-w-[1000px] mx-auto items-center border-b border-gray-300">
+      <div class="pt-4 border-b border-gray-300 flex relative">
+        <div class="pb-2 flex items-center">
           <div class="text-xl">OKRx and Scoreboards</div>
           <div class="ml-3">
             <Button size="sm" variant="primary" @click="create"> + Add New </Button>
           </div>
-          <div class="ml-auto flex items-center bg-white border-2 border-gray-300 rounded">
-            <button @click="view = 'active'" :class="{ 'bg-primary text-white': view === 'active' }"
-              class="px-2 py-1 h-full text-sm rounded-l w-full whitespace-nowrap transition-colors">
-              <Fa :icon="['fal', 'chart-line']" />
-              Active
-            </button>
-            <button @click="view = 'retired'" :class="{ 'bg-primary text-white': view === 'retired' }"
-              class="px-2 py-1 h-full text-sm text-gray-700 rounded-r w-full whitespace-nowrap transition-colors">
-              <Fa :icon="['fad', 'box-archive']" />
-              Retired
-            </button>
-          </div>
+        </div>
+
+        <div class="ml-auto mb-2">
+          <BrainstormTimer :timerable-id="huddle.huddle_id" :timerable-type="Model.Huddle" />
+        </div>
+        <TImerProgress :timerable-id="huddle.huddle_id" :timerable-type="Model.Huddle" />
+      </div>
+      <div class="border-b border-gray-300 flex items-center">
+        <OkrxableSelector :filter="filter" @option-selected="create" />
+        <div class="ml-3 items-center bg-gray-300 border-2 border-gray-300 rounded">
+          <button @click="view = 'active'" :class="{ 'bg-white text-primary': view === 'active' }"
+            class="px-2 py-1 h-full text-sm rounded-l whitespace-nowrap transition-colors">
+            <Fa :icon="['fal', 'chart-line']" />
+            Active
+          </button>
+          <button @click="view = 'retired'" :class="{ 'bg-white text-primary': view === 'retired' }"
+            class="px-2 py-1 h-full text-sm text-gray-700 rounded-r whitespace-nowrap transition-colors">
+            <Fa :icon="['fad', 'box-archive']" />
+            Retired
+          </button>
+        </div>
+        <div class="ml-auto flex">
+          <TimeLeft class="mr-2" :timerable-id="huddle.huddle_id" :timerable-type="Model.Huddle" />
+          <Redo :timerable-id="huddle.huddle_id" :timerable-type="Model.Huddle"/>
         </div>
       </div>
-      <div class="px-4">
-        <OkrxableSelector :filter="filter" />
-      </div>
-      <div class="grow relative px-3">
-        <CustomScrollbar autoBorderTop v-show="view == 'active'"
-          class="!absolute w-full h-full pb-[500px] px-2 border-gray-300">
-          <Brainstorm v-if="huddle.huddle_id" v-show="filter.okrxable_type === 'team'" ref="huddleBrainstorm" :okrxable-id="huddle.huddle_id"
-            okrxable-type="huddle" :mode="brainstormMode" />
-          <Brainstorm v-if="sessionStore().meta?.current_user_id" v-show="filter.okrxable_type === 'user'" ref="userBrainstorm"
-            :okrxable-id="sessionStore().meta?.current_user_id" okrxable-type="user" :mode="brainstormMode" />
+      <TopLevelOkrs :huddle="huddle" />
+      <div class="grow relative">
+        <CustomScrollbar v-show="view == 'active'"
+          class="!absolute w-full h-full pb-[500px] p-3 border-gray-300">
+          <Brainstorm v-if="huddle.huddle_id" v-show="filter.okrxable_type === 'team'" ref="huddleBrainstorm"
+            :okrxable-id="huddle.huddle_id" okrxable-type="huddle" :mode="brainstormMode" />
+          <Brainstorm v-if="sessionStore().meta?.current_user_id" v-show="filter.okrxable_type === 'user'"
+            ref="userBrainstorm" :okrxable-id="sessionStore().meta?.current_user_id" okrxable-type="user"
+            :mode="brainstormMode" />
         </CustomScrollbar>
         <RetiredOkrxs v-if="view == 'retired'" />
       </div>
@@ -50,6 +61,10 @@ import { useRoute } from 'vue-router'
 // types
 import type { Huddle } from '@/types/Huddle/Huddle'
 
+// enums
+import OkrxDisplayType from '@/enum/modules/okrx/OkrxDisplayType'
+import Model from '@/enum/modules/Model'
+
 // stores
 import { sessionStore } from '@/stores/session/session'
 
@@ -63,7 +78,11 @@ import ChatGptGenerationPanel from '@/components/atomic-design/organisms/Okrx/Ch
 import RetiredOkrxs from './components/RetiredOkrxs.vue'
 import OkrxableSelector from './components/OkrxableSelector.vue'
 import OkrxDisplays from './components/OkrxDisplays/index.vue'
-import OkrxDisplayType from '@/enum/modules/okrx/OkrxDisplayType'
+import BrainstormTimer from './components/BrainstormTimer/index.vue'
+import TImerProgress from './components/BrainstormTimer/components/TImerProgress.vue'
+import TimeLeft from './components/BrainstormTimer/components/TimeLeft.vue'
+import Redo from './components/BrainstormTimer/components/Redo.vue'
+import TopLevelOkrs from './components/TopLevelOkrs/index.vue'
 
 defineProps({
   huddle: {

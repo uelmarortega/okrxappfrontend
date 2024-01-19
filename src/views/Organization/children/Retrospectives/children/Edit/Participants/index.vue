@@ -74,8 +74,6 @@ import SearchSelect from '@/components/atomic-design/molecules/User/SearchSelect
 //dependencies
 import { nextTick, ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
-import { useToast } from 'vue-toast-notification'
-import 'vue-toast-notification/dist/theme-bootstrap.css'
 
 //store
 import { retrospectiveUserStore } from '@/stores/retrospective/retrospective_user'
@@ -93,7 +91,6 @@ const props = defineProps({
   }
 })
 
-const toast = useToast()
 const route = useRoute()
 const showAddMember = ref(false)
 const members = ref<RetrospectiveUser[]>([])
@@ -153,6 +150,7 @@ function handleMemberSelected(user: RetrospectiveUser) {
     }))
     .then((result: any) => {
       members.value.push({ ...result })
+      props.form.participants.push({ ...result })
       toast.success('A participant has been added', {
         position: 'top-right',
       })
@@ -170,6 +168,7 @@ function removeMember(member: RetrospectiveUser) {
     .delete(member.retrospective_user_id)
     .then(() => {
       members.value = members.value.filter((f) => f.user_id !== member.user_id)
+      props.form.participants = props.form.participants.filter((participant: { user_id: number }) => participant.user_id !== member.user_id)
       toast.success('A participant has been removed', {
         position: 'top-right',
       })

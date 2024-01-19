@@ -52,6 +52,8 @@
 //npm
 import { computed } from 'vue'
 import Swal from 'sweetalert2'
+import {useToast} from 'vue-toast-notification';
+import 'vue-toast-notification/dist/theme-sugar.css';
 
 //store
 import { authStore } from '@/stores/auth'
@@ -94,7 +96,7 @@ function deactivate() {
       userStore()
         .deactivateUser(props.current_member?.user_id)
         .then(() => {
-          console.log('Account Deactivated successfully.')
+          useToast().success('Account deactivated successfully.',{position: 'top-right'})
         })
     }
   })
@@ -120,7 +122,7 @@ function reactivate() {
       userStore()
         .reactivateUser(props.current_member?.user_id)
         .then(() => {
-          console.log('Account Reactivated successfully.')
+          useToast().success('Account reactivated successfully.',{position: 'top-right'})
         })
     }
   })

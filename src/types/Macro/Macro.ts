@@ -1,4 +1,4 @@
-type Macros = {
+type Macro = {
   macro_id: number
   organization_id: number
   macroable_id: number
@@ -14,4 +14,4 @@ type Macros = {
   updated_at: string
 }
 
-export type { Macros }
+export type { Macro }

@@ -25,7 +25,7 @@
           <div class="mt-5">
             <button type="button"
               class="px-3 py-2 text-white bg-primary leading-normal font-normal rounded-md hover:bg-blue-700 focus:outline-none"
-              @click.prevent="chooseRetroFormatImage.show()">
+              @click.prevent="chooseRetroFormatImage?.show()">
               Select Image
             </button>
           </div>
@@ -39,7 +39,7 @@
         <div class="flex gap-x-6 justify-center mt-2">
           <button type="button"
             class="text-sm font-medium leading-normal text-primary border-0 bg-transparent hover:underline"
-            @click.prevent="chooseRetroFormatImage.show()">
+            @click.prevent="chooseRetroFormatImage?.show()">
             Change
           </button>
           <button type="button"
@@ -49,7 +49,7 @@
           </button>
         </div>
       </div>
-      <ChooseImage ref="chooseRetroFormatImage" @selected="form.custom_retrospective_format_img = $event" />
+      <ChooseImage ref="chooseRetroFormatImage" :retro-formats="form.templates" @selected="form.custom_retrospective_format_img = $event" />
       <div class="grow">
         <div class="flex flex-col gap-y-4">
           <div class="space-y-2">
@@ -73,10 +73,10 @@
       <div class="w-full h-full absolute">
         <div class="w-full h-full absolute overflow-x-auto">
           <div class="px-4 py-12 absolute whitespace-nowrap">
-            <Column :columns="form.custom_retrospective_format_retrospective_tabs" @removed="handleRemoveColumn"
+            <Column :columns="form.custom_retrospective_format_retrospective_tabs" :form="form" @removed="handleRemoveColumn"
               @edited="handleEditColumn" />
 
-            <div class="align-middle cursor-pointer" @click="addColumnModal.show()"
+            <div class="align-middle cursor-pointer" @click="addColumnModal?.show()"
               v-if="form.custom_retrospective_format_retrospective_tabs.length == 0">
               <div
                 class="flex items-center justify-center px-3 py-2 bg-[#2d96ff12] w-[300px] h-[100px] rounded-md border border-primary border-dashed text-primary hover:bg-primary hover:text-white">
@@ -90,10 +90,10 @@
             </div>
           </div>
         </div>
-        <div class="absolute right-4 bottom-4" v-if="form.custom_retrospective_format_retrospective_tabs.length">
+        <div class="absolute right-4 bottom-5" v-if="form.custom_retrospective_format_retrospective_tabs.length">
           <button type="button"
             class="px-3 py-2 text-white bg-primary leading-normal font-normal rounded-md hover:bg-blue-700 focus:outline-none"
-            @click.prevent="addColumnModal.show()">
+            @click.prevent="addColumnModal?.show()">
             <span class="mr-1">
               <Fa :icon="['fal', 'plus']" />
             </span>
@@ -101,22 +101,31 @@
           </button>
         </div>
       </div>
-      <ColumnModal ref="addColumnModal" :form="newForm" title="Add Column" @submit="handleCreatedColumn" />
+      <ColumnModal ref="addColumnModal" :form="newForm" :templates="form.templates" title="Add Column" @submit="handleCreatedColumn" />
     </div>
     <HasError :form="form" field="custom_retrospective_format_retrospective_tabs" />
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import FormTextarea from '@/components/atomic-design/molecules/FormTextarea.vue'
 import Column from './components/Column.vue'
 import ColumnModal from './components/ColumnModal.vue'
 import ChooseImage from './components/ChooseImage.vue'
+// @ts-ignore
 import { HasError } from 'vform/src/components/tailwind'
 
-import Form from '@/lib/Form'
+//vue
 import { ref } from 'vue'
+
+//types
+interface ColumnType {
+  temp_id: string
+  name: string,
+  description: string,
+  img: string
+}
 
 const props = defineProps({
   form: {
@@ -125,11 +134,11 @@ const props = defineProps({
   }
 })
 
-const chooseRetroFormatImage = ref(null)
-const addColumnModal = ref(null)
-const newForm = ref(new Form({ img: null, name: null, description: null }))
+const chooseRetroFormatImage = ref<typeof ChooseImage | null>(null)
+const addColumnModal = ref<typeof ColumnModal | null>(null)
+const newForm = ref(new Form({ img: '', name: '', description: '' }))
 
-function handleCreatedColumn(column) {
+function handleCreatedColumn(column: ColumnType) {
   props.form.custom_retrospective_format_retrospective_tabs.push({
     temp_id: new Date().getTime(),
     name: column.name,
@@ -141,14 +150,14 @@ function handleCreatedColumn(column) {
   props.form.errors.clear('custom_retrospective_format_retrospective_tabs')
 }
 
-function handleRemoveColumn(temp_id) {
+function handleRemoveColumn(temp_id: number) {
   props.form.custom_retrospective_format_retrospective_tabs =
-    props.form.custom_retrospective_format_retrospective_tabs.filter((i) => i.temp_id != temp_id)
+    props.form.custom_retrospective_format_retrospective_tabs.filter((i: { temp_id: number }) => i.temp_id != temp_id)
 }
 
-function handleEditColumn(column) {
+function handleEditColumn(column: ColumnType) {
   props.form.custom_retrospective_format_retrospective_tabs =
-    props.form.custom_retrospective_format_retrospective_tabs.map((tab) => {
+    props.form.custom_retrospective_format_retrospective_tabs.map((tab: { temp_id: string }) => {
       return tab.temp_id == column.temp_id ? { ...tab, ...column } : tab
     })
 }

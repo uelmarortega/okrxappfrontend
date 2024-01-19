@@ -73,20 +73,11 @@
 //components
 import Create from './components/Create/index.vue'
 
-//vue
-import { provide, ref, onMounted } from 'vue'
-
 const props = defineProps({
   form: {
     type: Object,
     required: true
   }
-})
-
-const retroFormats: any = ref()
-
-onMounted(() => {
-  retroFormats.value = props.form.templates
 })
 
 function selectRetroFormat(name: string) {
@@ -96,6 +87,4 @@ function selectRetroFormat(name: string) {
 function isRetroFormatSelected(name: string) {
   return props.form.retrospective_format == name
 }
-
-provide('retroFormats', retroFormats)
 </script>

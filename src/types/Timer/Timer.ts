@@ -11,8 +11,8 @@ type Timer = {
   type: TimerType
   purpose: TimerPurpose
   status: TimerStatus
-  time_run_in_milliseconds: number
-  allocated_time: number
+  time_run_in_milliseconds: number // milliseconds value
+  allocated_time: number // milliseconds value
   start_timestamp: number
 
   created_at: string

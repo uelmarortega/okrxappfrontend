@@ -110,4 +110,8 @@ function remove() {
     }
   })
 }
+
+defineExpose({
+  editOkrx
+})
 </script>

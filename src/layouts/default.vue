@@ -10,7 +10,9 @@
         </span>
       </div>
       <div class="px-3 text-sm">
-        This version of OKRx.app is for testing purposes only. Please do not use this version for actual work. The <b>stable version</b> is projected to be released at the end of December 2023..
+        This version of OKRx.app is for testing purposes only. Please do not use this version for actual work.
+        Data that you input right now may be lost in the future.
+        The <b>full transition</b> to the new OKRx.app build will be on Jan. 24, 2024.
       </div>
       <div class="ml-auto cursor-pointer">
         <Fa :icon="['fal', 'times']" class="text-[20px]" @click="isVersionIndicatorVisible = false" />

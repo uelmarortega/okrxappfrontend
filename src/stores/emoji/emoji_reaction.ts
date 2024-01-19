@@ -2,6 +2,7 @@ import useCrud from '@/composables/pinia/useCrud'
 import type { EmojiReaction } from '@/types/Emoji/EmojiReaction'
 import { defineStore } from 'pinia'
 import type { Ref } from 'vue'
+import { userStore } from '../user'
 
 export const emojiReactionStore = defineStore('emoji_reaction', () => {
   const crud = useCrud({
@@ -9,7 +10,11 @@ export const emojiReactionStore = defineStore('emoji_reaction', () => {
       identifier: 'emoji_reaction_id',
       path: 'emoji_reactions'
     },
-    seedRelatedModels: null
+    seedRelatedModels: (emoji_reaction) => {
+      if (emoji_reaction.user) {
+        userStore().insert(emoji_reaction.user)
+      }
+    }
   })
 
   return {

@@ -13,7 +13,7 @@
           ref="customScrollbar"
           autoBorderTop
           autoBorderBottom
-          class="!absolute h-full w-full pb-4 px-4 border-gray-300"
+          class="!absolute h-full w-full px-4 border-gray-300"
         >
           <Draggable
             class="relative h-full"
@@ -29,7 +29,7 @@
           </Draggable>
         </CustomScrollbar>
       </div>
-      <div class="p-4">
+      <div class="px-4 pb-4">
         <Create
           @created="handleCreated"
           class="mt-4"

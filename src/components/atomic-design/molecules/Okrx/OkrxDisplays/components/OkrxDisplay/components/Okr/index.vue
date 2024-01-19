@@ -1,16 +1,12 @@
 <template>
   <div>
     <div class="rounded">
-      <ObjectiveStatement
-        @showKeyResult="focusOnKeyResult"
-        @showXFactor="showXFactors"
-        :okrx="okrx"
-        :okrxDisplay="okrxDisplay"
+      <ObjectiveStatement ref="objectiveStatement" @showKeyResult="focusOnKeyResult" @showXFactor="showXFactors"
+        :okrx="okrx" :okrxDisplay="okrxDisplay"
         :inputClass="isKeyResultVisible || okrx.status === Status.Active ? 'border-b rounded-b-none' : ''"
         :isKeyResultVisible="isKeyResultVisible || okrx.status === Status.Active"
-        :isXFactorsVisible="isXFactorsVisible"
-      />
-      <KeyResult ref="keyResult" v-if="isKeyResultVisible || okrx.status === Status.Active" :okrx="okrx" />
+        :isXFactorsVisible="isXFactorsVisible" />
+      <KeyResult ref="keyResult" v-if="isKeyResultVisible || okrx.status === Status.Active" :okrx="okrx" @editScoreboard="objectiveStatement?.edit('status')" />
     </div>
   </div>
 </template>
@@ -46,6 +42,7 @@ const isKeyResultVisible = ref(false)
 const isXFactorsVisible = ref(false)
 const keyResult: any = ref(null)
 const xFactorsVue: any = ref(null)
+const objectiveStatement = ref<InstanceType <typeof ObjectiveStatement>>()
 
 // computed
 const okrxId = computed(() => props.okrx.okrx_id)

@@ -1,3 +1,6 @@
+import type { CustomEmoji } from "./CustomEmoji"
+import type { User } from "../User/User"
+
 type EmojiReaction = {
   emoji_reaction_id: number
   user_id: number
@@ -9,6 +12,10 @@ type EmojiReaction = {
 
   created_at: string
   updated_at: string
+
+  custom_emoji: CustomEmoji,
+  user: User
+
 }
 
 export type { EmojiReaction }

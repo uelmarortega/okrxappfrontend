@@ -91,6 +91,9 @@ function save() {
     store.patch(selectCoreValueForm.value.core_value_id, selectCoreValueForm.value)
       .then(() => {
         emit('updatedCoreValue', { ...selectCoreValueForm.value, is_updated: true });
+        toast.success('Organization core value updated.', {
+          position: 'top-right',
+        })
         hide()
       })
       .catch((error) => {
@@ -100,6 +103,9 @@ function save() {
     store.post(selectCoreValueForm.value)
       .then((responseData: any) => {
         emit('updatedCoreValue', { ...responseData, is_updated: false });
+        toast.success('Organization core value created.', {
+          position: 'top-right',
+        })
         hide()
       })
       .catch((error) => {

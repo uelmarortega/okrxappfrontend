@@ -31,7 +31,7 @@
   <div class="relative w-[220px]">
     <InfiniteScroll
       v-if="specialShowOptions"
-      :query="query"
+      :query="queryParams"
       :store="store"
       :identifier-field="expectedValue"
       class="!absolute w-full max-h-[350px] top-full translate-y-[1px] z-50 bg-white border drop-shadow-md"
@@ -159,6 +159,17 @@ const specialShowOptions = computed(() => {
     return false
   } else {
     return showOptions.value
+  }
+})
+
+const queryParams = computed(() => {
+  if(form.value.name !== ''){
+    return {
+      search: form.value.name,
+      ... props.query,
+    }
+  }else{
+    return props.query
   }
 })
 

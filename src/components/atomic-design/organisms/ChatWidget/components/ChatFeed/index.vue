@@ -60,6 +60,7 @@ const dailyChatGroups = computed(() => {
       }
       return false
     })
+
     var is_new_group = false
 
     if (group) {
@@ -100,9 +101,12 @@ async function fetch() {
     const params: any = {
       chatable_id: props.chatableId,
       chatable_type: props.chatableType,
-      eager_loads: ['user.profile', 'replyChat.user.profile']
+      eager_loads: [
+        'user.profile',
+        'replyChat.user.profile',
+        'emojiReactions.user.profile',
+      ]
     }
-
     if (currentEarliestChat.value) {
       params.earlier_than = currentEarliestChat.value.chat_id
     }

@@ -1,7 +1,7 @@
 <template>
-  <div class="flex cursor-pointer relative" @click="userSelector.selectUser">
+  <div class="flex cursor-pointer relative" @click="userSelector.selectUser()">
     <div class="mx-auto relative">
-      <div class="rounded-full" :class="userSelector.isSelectedInControlView.value
+      <div class="rounded-full transition-all" :class="userSelector.isSelectedInControlView.value
           ? 'ring-warning ring-4 shadow-md'
           : userSelector.isSelected.value
             ? 'ring-primary ring-4 shadow-md'

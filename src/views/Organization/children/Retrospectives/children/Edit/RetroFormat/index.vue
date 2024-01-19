@@ -73,18 +73,15 @@
 //components
 import Create from './components/Create/index.vue'
 
-//vue
-import { provide, ref, onMounted } from 'vue'
-
 //utils
 import { useRoute } from 'vue-router';
 
 //store
 import { retrospectiveStore } from '@/stores/retrospective/retrospective';
+import { retrospectiveFormatStore } from '@/stores/retrospective/retrospective_format'
 
 //type
-import type { RetrospectiveTemplate } from '@/types/Retrospective/RetrospectiveFormat/RetrospectiveTemplate'
-import { retrospectiveFormatStore } from '@/stores/retrospective/retrospective_format';
+import type { RetrospectiveFormat } from '@/types/Retrospective/RetrospectiveFormat/RetrospectiveFormat'
 
 const props = defineProps({
   form: {
@@ -94,13 +91,8 @@ const props = defineProps({
 })
 
 const route = useRoute()
-const retroFormats: any = ref([])
 
-onMounted(() => {
-  retroFormats.value = props.form.templates
-})
-
-function updateRetroFormatConfirmation(template: RetrospectiveTemplate) {
+function updateRetroFormatConfirmation(template: RetrospectiveFormat) {
   Swal.fire({
     title: 'Are you sure?',
     text: 'This will reset/remove all the retrospective entries.',
@@ -116,7 +108,7 @@ function updateRetroFormatConfirmation(template: RetrospectiveTemplate) {
       updateOrCreateRetroFormat({
         name: template.name,
         description: template.description,
-        img: template.image
+        img: template.img
       })
       props.form.retrospective_format_name = template.name
       Swal.close()
@@ -181,6 +173,4 @@ function updateOrCreateRetroFormat(details: {}) {
   }
 
 }
-
-provide('retroFormats', retroFormats)
 </script>
