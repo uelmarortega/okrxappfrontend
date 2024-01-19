@@ -19,8 +19,8 @@
           <div class="space-y-4">
             <div class="space-y-1">
               <label for="company_name" class="text-gray-800 text-base font-bold">Company Name</label>
-              <input type="text" :value="currentOrganization.name" @keydown.enter.prevent="updateOrganizationName"
-                class="block w-full h-[33.2px] sm:text-[13px] text-gray-900 border border-gray-300 rounded-md no-focus-visible focus:ring-2 focus:ring-blue-300">
+              <input type="text" :value="currentOrganization.name" :disabled="isUpdatingOrganization" @keydown.enter.prevent="updateOrganizationName"
+                class="block w-full h-[33.2px] sm:text-[13px] text-gray-900 border border-gray-300 rounded-md no-focus-visible focus:ring-2 focus:ring-blue-300 disabled:bg-gray-300">
             </div>
             <div class="space-y-1">
               <label for="industry" class="text-gray-800 text-base font-bold">Industry</label>
@@ -94,6 +94,7 @@ interface IsUpdated { is_updated: boolean }
 type CoreValueWithIsUpdated = CoreValue & IsUpdated
 
 const industriesOption = ref([])
+const isUpdatingOrganization = ref(false)
 const coreValuesModal = ref<typeof CoreValuesModal | null>(null)
 const currentOrganization = computed(() => {
   return organizationStore().entries.find(org => org.organization_id === authStore().currentOrganization.organization_id)
@@ -118,6 +119,8 @@ function handleUpdatedVision(updatedVision: string) {
 }
 
 const updateOrganizationName = (event: Event) => {
+  isUpdatingOrganization.value = true
+
   let name = (event.target as HTMLInputElement).value
 
   updateOrganization({ name })
@@ -159,6 +162,9 @@ function updateOrganization(details: object, message = 'Organization Updated') {
       toast.error('Failed to update organization.', {
         position: 'top-right',
       })
+    })
+    .finally(() => {
+      isUpdatingOrganization.value = false
     })
 }
 
