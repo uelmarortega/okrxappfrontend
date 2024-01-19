@@ -1,6 +1,11 @@
 <template>
   <div>
-    <div class="p-4">OKRx Scoreboards</div>
+    <div class="flex items-center">
+      <div class="py-3 px-4">OKRx Scoreboards</div>
+      <div class="ml-auto px-4 z-20 relative">
+        <Create :huddle="huddle" />
+      </div>
+    </div>
 
     <div class="p-4">
       <div>
@@ -41,8 +46,14 @@
   </div>
 </template>
 <script setup lang="ts">
+// npm dependencies
+import type { PropType } from 'vue';
+
 // enum
 import OkrxDisplayType from '@/enum/modules/okrx/OkrxDisplayType'
+
+// types
+import type { Huddle } from '@/types/Huddle/Huddle';
 
 // stores
 import { sessionStore } from '@/stores/session/session'
@@ -50,9 +61,12 @@ import { sessionStore } from '@/stores/session/session'
 // common components
 import OkrxDisplays from '@/components/atomic-design/molecules/Okrx/OkrxDisplays/index.vue'
 
+// relative components
+import Create from './components/Create/index.vue'
+
 defineProps({
   huddle: {
-    type: Object,
+    type: Object as PropType<Huddle>,
     required: true
   }
 })

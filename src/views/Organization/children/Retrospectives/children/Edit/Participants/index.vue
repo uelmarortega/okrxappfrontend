@@ -150,6 +150,7 @@ function handleMemberSelected(user: RetrospectiveUser) {
     }))
     .then((result: any) => {
       members.value.push({ ...result })
+      props.form.participants.push({ ...result })
       toast.success('A participant has been added', {
         position: 'top-right',
       })
@@ -167,6 +168,7 @@ function removeMember(member: RetrospectiveUser) {
     .delete(member.retrospective_user_id)
     .then(() => {
       members.value = members.value.filter((f) => f.user_id !== member.user_id)
+      props.form.participants = props.form.participants.filter((participant: { user_id: number }) => participant.user_id !== member.user_id)
       toast.success('A participant has been removed', {
         position: 'top-right',
       })

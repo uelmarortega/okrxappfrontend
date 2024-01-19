@@ -1,5 +1,5 @@
 <template>
-  <div class="h-[200px]">
+  <div :style="{ height: `${height}px` }">
     <Line :data="chartData" :options="chartOptions" />
   </div>
 </template>
@@ -48,7 +48,11 @@ const props = defineProps({
   okrx: {
     type: Object as PropType<Okrx>,
     required: true
-  }
+  },
+  height: {
+    type: Number,
+    default: 200
+  },
 })
 
 // computed

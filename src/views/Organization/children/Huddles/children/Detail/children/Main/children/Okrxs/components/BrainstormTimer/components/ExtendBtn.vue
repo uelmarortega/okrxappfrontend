@@ -1,34 +1,42 @@
 <template>
-  <Dropdown ref="dropdown" dontCloseOnContentClick align="center" width="[350px]">
+  <Dropdown ref="dropdown" dontCloseOnContentClick align="center" width="[200px]">
     <template #trigger>
-      <button class="focus:ring-4 focus:ring-blue-200 p-2 border-l">
+      <button v-tippy="'Extend Time'" class="focus:ring-4 focus:ring-blue-200 p-2 border-l text-success">
         <Fa :icon="['fas', 'alarm-plus']" />
       </button>
     </template>
 
     <template #content>
-      <div class="w-[350px] p-4">
-        Test
+      <div class="w-[200px] p-4">
+        <div class="mb-1 text-gray-600">Extend Time</div>
+
+        <button @click="submit(30000)" class="w-full border rounded p-3 mb-1">
+          30 seconds
+        </button>
+        <button @click="submit(60000)" class="w-full border rounded p-3 mb-1">
+          1 minute
+        </button>
+        <button @click="submit(120000)" class="w-full border rounded p-3">
+          2 minute
+        </button>
       </div>
     </template>
   </Dropdown>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref, type PropType } from 'vue';
+import { computed, ref, type PropType } from 'vue';
 
-// enums
-import TimerType from '@/enum/modules/timer/TimerType';
-import TimerPurpose from '@/enum/modules/timer/TimerPurpose';
+// custom types
+import type { Timer } from '@/types/Timer/Timer';
 
 // stores
 import { timerStore } from '@/stores/timer';
 
 // common components
 import Dropdown from '@/components/atomic-design/atoms/Dropdown.vue'
-import SearchSelect from '@/components/atomic-design/molecules/User/SearchSelect.vue'
-import type { Timer } from '@/types/Timer/Timer';
 import TimerStatus from '@/enum/modules/timer/TimerStatus';
+import useTimer from '@/composables/utils/Timer/useTimer';
 
 const props = defineProps({
   timer: {
@@ -46,16 +54,17 @@ const form = ref(new Form({
   start_timestamp: null,
 }))
 
-// functions
-async function submit() {
-  // form.value.timerable_id = props.timerableId
-  // form.value.timerable_type = props.timerableType
+// computed
+const timeRunInMilliseconds = computed(() => useTimer().getTotalTimeRun(props.timer))
 
-  // if (!timer.value)
-  //   await timerStore().post(form.value)
-  // else 
-  //   await timerStore().patch(timer.value.timer_id, form.value)
-  
-  // dropdown.value?.close()
+// functions
+async function submit(time: number) {
+  form.value.time_run_in_milliseconds = timeRunInMilliseconds.value > props.timer.allocated_time ? props.timer.allocated_time : timeRunInMilliseconds.value
+  form.value.allocated_time = time + props.timer.allocated_time
+  form.value.start_timestamp = new Date().getTime()
+
+  await timerStore().patch(props.timer.timer_id, form.value, null, true)
+
+  dropdown.value?.close()
 }
 </script>

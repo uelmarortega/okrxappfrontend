@@ -1,5 +1,5 @@
 <template>
-  <button @click="submit" class="focus:ring-4 focus:ring-blue-200 p-2 border-l text-danger">
+  <button v-tippy="'Stop Timer'" @click="submit" class="focus:ring-4 focus:ring-blue-200 p-2 border-l text-danger">
     <Fa :icon="['fas', 'circle-stop']" />
   </button>
 </template>
@@ -7,11 +7,13 @@
 // npm dependencies
 import { ref, type PropType } from 'vue';
 
+// custom types
+import type { Timer } from '@/types/Timer/Timer';
+
 // stores
 import { timerStore } from '@/stores/timer';
 import TimerStatus from '@/enum/modules/timer/TimerStatus';
-import type { Timer } from '@/types/Timer/Timer';
-import useTimer from '@/composables/utils/Timer/useTimer';
+import BrainstormTimer from '@/configs/Timer/BrainstormTimer';
 
 const props = defineProps({
   timer: {
@@ -29,6 +31,9 @@ const form = ref(new Form({
 
 // functions
 async function submit() {
+  // reset to detail time allocation options
+  form.value.allocated_time = BrainstormTimer.time_allocation_options.find(i => i.value == props.timer.allocated_time)?.value || BrainstormTimer.time_allocation_options[0].value
+
   timerStore().patch(props.timer.timer_id, form.value, null, true)
 }
 </script>

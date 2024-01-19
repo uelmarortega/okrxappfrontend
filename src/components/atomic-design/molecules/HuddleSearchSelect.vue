@@ -1,6 +1,6 @@
 <template>
   <div class="w-100">
-    <Dropdown align="right" fullWidth>
+    <Dropdown ref="dropdown" align="right" fullWidth>
       <template #trigger>
         <div class="relative" @click="isLoaded = true">
           <div class="relative">
@@ -84,6 +84,7 @@ const props = defineProps({
   notClearable: Boolean
 })
 
+const dropdown = ref<InstanceType<typeof Dropdown>>()
 const isLoaded = ref(false)
 const huddleSearchInput = ref<HTMLInputElement  | null>(null)
 const computedQuery = computed(() => {
@@ -114,6 +115,11 @@ const handleChange = useDebounceFn((event) => {
 
 defineExpose({
   clear,
-  select
+  select,
+  focus() {
+    huddleSearchInput.value?.focus()
+    isLoaded.value = true
+    dropdown.value?.show()
+  }
 })
 </script>

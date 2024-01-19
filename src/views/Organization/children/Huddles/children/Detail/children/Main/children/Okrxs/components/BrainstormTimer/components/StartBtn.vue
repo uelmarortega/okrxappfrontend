@@ -1,6 +1,7 @@
 <template>
-  <button @click="submit" class="focus:ring-4 focus:ring-blue-200 p-2 border-l text-success">
-    <Fa :icon="['fas', 'play']" />
+  <button v-tippy="'Start Timer'" :disabled="form.busy" @click="submit" class="focus:ring-4 focus:ring-blue-200 p-2 border-l text-success">
+    <Spinner v-if="form.busy" />
+    <Fa v-else :icon="['fas', 'play']" />
   </button>
 </template>
 <script setup lang="ts">
@@ -18,6 +19,7 @@ import TimerPurpose from '@/enum/modules/timer/TimerPurpose';
 import { timerStore } from '@/stores/timer';
 import TimerStatus from '@/enum/modules/timer/TimerStatus';
 import { authStore } from '@/stores/auth';
+import { Spinner } from 'flowbite-vue';
 
 const props = defineProps({
   timerableId: {

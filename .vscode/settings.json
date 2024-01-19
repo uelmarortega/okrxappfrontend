@@ -6,6 +6,8 @@
     "Bitrates",
     "chartjs",
     "chatable",
+    "clientable",
+    "clientables",
     "composables",
     "datachannels",
     "datepicker",
@@ -34,6 +36,7 @@
     "noteable",
     "nprogress",
     "offboarding",
+    "Okrs",
     "okrx",
     "okrxable",
     "okrxs",
@@ -75,9 +78,7 @@
     "webrtc",
     "xfactor",
     "xfactors",
-    "Xmark",
-    "clientable",
-    "clientables"
+    "Xmark"
   ],
   "editor.inlineSuggest.showToolbar": "always"
 }
