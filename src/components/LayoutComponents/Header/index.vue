@@ -1,5 +1,5 @@
 <template>
-  <div class="border-b border-solid h-13 position-relatize z-10 p-2 pl-4 flex">
+  <div class="border-b border-solid h-13 position-relatize z-1000 p-2 pl-4 flex">
     <AppLauncher class="mr-2" />
     <img src="@/assets/logo/okrx-logo.svg" class="mr-8 w-[130px]" />
 
