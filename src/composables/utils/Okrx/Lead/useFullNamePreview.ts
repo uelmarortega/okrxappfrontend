@@ -1,4 +1,5 @@
 // composables
+import { format, parseISO } from 'date-fns'
 import useOkrxMeasurementType from '../useOkrxMeasurementType'
 
 export default function useFullNamePreview() {
@@ -17,7 +18,7 @@ export default function useFullNamePreview() {
         okrx.action
       }</span> ${quantity} <span style="text-transform: capitalize">${okrx.measure}</span>, using ${
         okrx.quality
-      }, ${getFrequencyLabel(okrx.frequency)}.`
+      }, ${getFrequencyLabel(okrx.frequency) || 'by '+format(parseISO(okrx.end_date), 'MMMM d, yyyy')}.`
     }
   }
 
