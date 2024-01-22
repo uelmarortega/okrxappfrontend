@@ -81,6 +81,6 @@ function handleSuccess(report_out: ReportOut) {
   toast.success('Report Out successfully created.', {
     position: 'top-right',
   })
-  router.push({ name: 'report_outs', params: { report_out_id: report_out.report_out_id } })
+  router.push({ name: 'report_outs.wins', params: { report_out_id: report_out.report_out_id } })
 }
 </script>
