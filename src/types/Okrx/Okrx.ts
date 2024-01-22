@@ -18,6 +18,7 @@ type Okrx = {
   xfactor_statement: string
   type: OkrxType
   scoreboard_type: ScoreboardType
+  progress_type: 'manual' | 'cumulative'
 
   measure: string
   measurement_type: OkrxMeasurementType
