@@ -11,7 +11,7 @@
           <div class="text-muted text-sm mb-3 ml-6 mt-1">
             Allow owners to manually enter progress values at any point of the duration
           </div>
-          <Radio name="progress_type" v-model="form.progress_type" :checked="okrx.progress_type === 'cumulative'" value="cumulative">
+          <Radio name="progress_type" v-model="form.progress_type" :checked="okrx.progress_type === 'cumulative'" value="cumulative" :disabled="!okrx.is_allowed_for_cumulative_average">
             <p class="text-base font-bold text-gray-800">Cumulative Average Value</p>
           </Radio>
           <div class="text-muted text-sm mb-3 ml-6 mt-1">
