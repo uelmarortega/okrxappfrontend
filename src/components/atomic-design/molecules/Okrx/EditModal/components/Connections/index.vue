@@ -2,7 +2,7 @@
   <div ref="el" class="connections-canvas absolute w-full h-full overflow-hidden bg-light rounded-b bg-[url('@/assets/images/angle.png')]" v-if="okrx">
     <div class="node-container draggable zoomable ">
       <AddRecepient v-if="addingRecipient" ref="add-recipient" :okrx="addingRecipient" />
-      <Node isStartingPoint v-else :okrx="startPoint" />
+      <Node isStartingPoint v-else :okrx="startPoint"/>
     </div>
     <div v-if="contributingScoreboardStore().busy" class="absolute"
       style="position:absolute; left: 0px; top: 0px; width: 100%; height: 100%; cursor: progress;"></div>
@@ -57,7 +57,7 @@ function fetchscoreboardContributors() {
   contributingScoreboardStore().busy = true
 
   contributingScoreboardStore().fetchHierarchy({
-    eager_load: ['user.profile', 'okrxWaypoints', 'okrxEntries'],
+    eager_load: ['okrxWaypoints', 'okrxEntries'],
     with_counts: ['contributors', 'recipient'],
     okrx_ids,
     include_parents: true
@@ -65,6 +65,7 @@ function fetchscoreboardContributors() {
     recipient.value = data.find((i) => i.okrx_id === props.okrx.recipient_id)
     contributingScoreboardStore().canvas_starting_point = startPoint.value
     contributingScoreboardStore().canvas_starting_point['expanded'] = true
+    contributingScoreboardStore().selected_scoreboard = data.find((i) => i.okrx_id === props.okrx.okrx_id)
     switch (startPoint.value.okrxable_type) {
       case Model.Huddle:
         huddleStore().find(startPoint.value.okrxable_id, {

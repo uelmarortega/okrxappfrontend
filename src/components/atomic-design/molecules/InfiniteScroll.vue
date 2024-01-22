@@ -95,7 +95,6 @@ function onReachEnd() {
 function reset() {
   items.value = []
   meta.value = {}
-  isBusy.value = false
 }
 
 onUnmounted(() => {

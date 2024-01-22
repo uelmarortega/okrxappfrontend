@@ -6,12 +6,12 @@
         class="block w-full h-[33.2px] px-2 py-1 text-sm text-gray-900 border rounded-r-md focus:border-none focus-visible:outline-none focus:ring-2 focus:ring-blue-300" />
 
       <SearchSelect v-if="selectedGroup === 'individual'" ref="individualSelect" label="Team Member" size="sm"
-        @selectedItem="handleSelectTeamMember" @keydown.enter.prevent="handleSelectTeamMember"
-        :exclude-user-ids="selectedUserIds" has-appended />
+        @selectedItem="handleSelectTeamMember" @keydown.enter.prevent=""
+        has-appended />
 
-      <HuddleSearchSelect v-if="selectedGroup === 'huddle'" ref="huddleSelect" id="client"
-        @selected-item="handleSelectHuddle" @keydown.enter.prevent="handleSelectHuddle"
-        :exclude-huddle-ids="selectedUserIds" useSlot has-appended>
+      <HuddleSearchSelect v-if="selectedGroup === 'huddle'" ref="huddleSelect" id="huddle"
+        @selected-item="handleSelectHuddle" @keydown.enter.prevent="" useSlot
+        has-appended>
         <template v-slot:default="item">
           <div class="block space-y-1">
             <p class="text-sm">{{ item.name }}</p>
@@ -21,9 +21,8 @@
       </HuddleSearchSelect>
 
       <DepartmentSearchSelect v-if="selectedGroup === 'department'" ref="departmentSelect" id="department"
-        @selected-item="handleSelectDepartment" @keydown.enter.prevent="handleSelectDepartment"
-        :exclude-department-ids="selectedDepartmentIds" useSlot has-appended size="lg"
-        :eager-load="['huddles.huddleUsers.user.profile']">
+        @selected-item="handleSelectDepartment" @keydown.enter.prevent=""
+        useSlot has-appended size="lg" :eager-load="['huddles.huddleUsers.user.profile']">
         <template v-slot:default="item">
           {{ item.name }}
         </template>
@@ -40,7 +39,7 @@ import DepartmentSearchSelect from '@/components/atomic-design/molecules/Departm
 import Select from '@/components/atomic-design/atoms/Select.vue'
 
 //vue
-import { computed, nextTick, ref, onMounted } from 'vue'
+import { computed, nextTick, ref } from 'vue'
 
 //types
 import type { User } from '@/types/User/User'
@@ -52,12 +51,9 @@ const props = defineProps({
   excludeUserIds: Array<number>
 })
 
-const selectedUserIds = ref<number[]>([])
-const selectedHuddleIds = ref<number[]>([])
-const selectedDepartmentIds = ref<number[]>([])
 const selectedGroup = ref('individual')
 const individualSelect = ref<typeof SearchSelect>()
-const huddleSelect = ref<typeof HuddleSearchSelect>()
+const huddleSelect = ref<typeof HuddleSearchSelect | null>(null)
 const departmentSelect = ref<typeof DepartmentSearchSelect>()
 const groupOption = computed(() => {
   let options = [
@@ -79,30 +75,41 @@ const groupOption = computed(() => {
 const emit = defineEmits(['selected'])
 
 function handleSelectTeamMember(user: User) {
+  if (!user) {
+    return
+  }
+
   emit('selected', {
     name: null,
     reporter: user,
     reporter_id: user.user_id,
     reporter_type: 'user'
   })
-  selectedUserIds.value.push(user.user_id)
+
   individualSelect.value?.clear()
 }
 
-function handleCustomSelect(event: any) {
+function handleCustomSelect(event: Event) {
+  let name = (event.target as HTMLInputElement).value
+
+  if (!name) {
+    return
+  }
+
   emit('selected', {
-    name: event.target.value,
+    name: name,
     reporter: null,
     reporter_id: null,
     reporter_type: 'custom_team'
   })
 
-  event.target.value = ''
+  name = ''
 }
 
-function handleSelectHuddle(huddle: Huddle) {
+async function handleSelectHuddle(huddle: Huddle) {
+  if (!huddle) { return }
+
   const huddle_users = huddle.huddle_users.map((huddle_user, index) => {
-    selectedUserIds.value.push(huddle_user.user.user_id)
     return {
       name: null,
       reporter_id: huddle_user.user.user_id,
@@ -112,8 +119,6 @@ function handleSelectHuddle(huddle: Huddle) {
     }
   })
 
-  selectedHuddleIds.value.push(huddle.huddle_id)
-
   emit('selected', {
     children: huddle_users,
     name: null,
@@ -122,12 +127,12 @@ function handleSelectHuddle(huddle: Huddle) {
     reporter_id: huddle.huddle_id
   })
 
+  await nextTick
   huddleSelect.value?.clear()
 }
 
 async function handleSelectDepartment(department: Department) {
   const department_huddles = department.huddles?.map((huddle, huddleIndex) => {
-    selectedHuddleIds.value.push(huddle.huddle_id)
     return {
       name: null,
       reporter_id: huddle.huddle_id,
@@ -137,7 +142,6 @@ async function handleSelectDepartment(department: Department) {
       children: huddle.huddle_users
         .filter((user) => user.role !== 'observer')
         .map((huddle_user, userIndex) => {
-          selectedUserIds.value.push(huddle_user.user.user_id)
 
           return {
             name: null,
@@ -150,7 +154,6 @@ async function handleSelectDepartment(department: Department) {
     }
   })
 
-  selectedDepartmentIds.value.push(department.department_id)
 
   emit('selected', {
     name: null,
@@ -163,10 +166,4 @@ async function handleSelectDepartment(department: Department) {
   await nextTick
   departmentSelect.value?.clear()
 }
-
-onMounted(() => {
-  if( props.excludeUserIds) {
-    selectedUserIds.value.push(...props.excludeUserIds)
-  }
-})
 </script>

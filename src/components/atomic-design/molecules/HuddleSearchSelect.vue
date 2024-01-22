@@ -103,7 +103,7 @@ function select(item: any) {
 }
 
 function clear() {
-  emits('clearItem')
+  emits('clearItem', selected.value)
   selected.value = ''
   searchInput.value = ''
   huddleSearchInput.value?.focus()
@@ -111,7 +111,7 @@ function clear() {
 
 const handleChange = useDebounceFn((event) => {
   searchInput.value = event.target.value
-}, 500)
+}, 800)
 
 defineExpose({
   clear,

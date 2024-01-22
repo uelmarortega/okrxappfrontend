@@ -31,7 +31,9 @@
           <YesNoToggle v-model="form.enable_reminder" label="Send Reminder" />
         </div>
         <p class="text-gray-500 text-sm">Members will be notified before the 1-on-1 starts.</p>
-        <InputMinute v-model="form.reminder_minutes" />
+        <div class="w-[10.5rem]">
+          <InputMinute v-model="form.reminder_minutes" />
+        </div>
       </div>
     </div>
   </div>
