@@ -9,19 +9,26 @@
             @click="onClick = false" />
         </div>
 
-        <div ref="scrollbar" class=" overflow-y-auto max-h-[94.5%]" v-if="hasNotification" @click="onClick = false">
-          <div v-for="(notification, index) in notificationStore().entries"
-            :key="'notification_id' ? notification['notification_id'] : index" @click="$emit('closeNotification')">
-            <HuddleNotification :notification="notification" v-if="isMatch('huddle', notification.type)" />
-            <OneOnOne :notification="notification" v-if="isMatch('one_on_one', notification.type)" />
-            <WinWinNotification :notification="notification" v-if="isMatch('win_win', notification.type)" />
-            <RetrospectiveNotification :notification="notification" v-if="isMatch('retrospective', notification.type)" />
+        <div ref="scrollbar" class=" overflow-y-auto max-h-[94.5%]" @click="onClick = false">
+          <div v-if="isChecked">
+            <div v-if="hasNotification">
+              <div v-for="(notification, index) in notificationStore().entries"
+                :key="'notification_id' ? notification['notification_id'] : index" @click="$emit('closeNotification')">
+                <HuddleNotification :notification="notification" v-if="isMatch('huddle', notification.type)" />
+                <OneOnOne :notification="notification" v-if="isMatch('one_on_one', notification.type)" />
+                <WinWinNotification :notification="notification" v-if="isMatch('win_win', notification.type)" />
+                <RetrospectiveNotification :notification="notification"
+                  v-if="isMatch('retrospective', notification.type)" />
+              </div>
+              <LoaderPlaceholder v-if="!isLoaded" class="p-5" />
+            </div>
+            <div class="p-4" v-else>
+              <span class="text-gray-600 text-[14px]">No Notifications</span>
+            </div>
           </div>
-          <LoaderPlaceholder v-if="!isLoaded" class="p-5" />
-        </div>
-        <LoaderPlaceholder v-if="!isLoaded" class="p-5" />
-        <div class="p-4" v-else>
-          <span class="text-gray-600 text-[14px]">No Notifications</span>
+          <div v-else>
+            <LoaderPlaceholder class="p-5" />
+          </div>
         </div>
       </div>
     </div>
@@ -44,6 +51,7 @@ import RetrospectiveNotification from './Retrospective/index.vue'
 const scrollbar = ref<HTMLElement | null>(null)
 const notificationPanel = ref(null)
 const isLoaded = ref(false)
+const isChecked = ref(false)
 const onClick = ref(false)
 const dataCount = ref(0)
 const mounted = ref(false)
@@ -56,17 +64,18 @@ function fetch() {
       setTimeout(() => {
         isLoaded.value = true
       }, 1000);
-    })
+    }).finally(() => isChecked.value = true)
   }
 }
 
 useInfiniteScroll(
   scrollbar,
   () => {
-    if(isLoaded.value) {
+    if (isLoaded.value) {
       fetch()
     }
-  }
+  },
+  { distance: 10 }
 )
 
 const hasNotification = computed(() => {
@@ -90,6 +99,8 @@ function isMatch(component: string, type: any) {
 function notificationShow() {
   if (!hasNotification.value) {
     fetch()
+  } else {
+    isChecked.value = true
   }
 
   onClick.value = !onClick.value
