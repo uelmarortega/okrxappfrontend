@@ -37,7 +37,7 @@ currentDate:{
 })
 
 const notificationRedirectRoute = computed(() => {
-  return { name: 'win_win_report.huddle_statistics', params: {win_win_report_id: props.notification.data.win_win_report_id}}
+  return { name: 'win_win_report.huddle_statistics', params: {win_win_report_id: props.notification.data.win_win_report.win_win_report_id}}
 })
 
 
