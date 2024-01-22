@@ -13,8 +13,7 @@
       <div v-if="props.form.reporters.length">
         <VReporter v-for="reporters in props.form.reporters.sort(
           (a: Reporter, b: Reporter) => a.sort - b.sort
-        )" :reporters="reporters" :key="reporters.sort" @remove="handleRemove" @moveup="sortUp"
-          @movedown="sortDown" />
+        )" :reporters="reporters" :key="reporters.sort" @remove="handleRemove" @moveup="sortUp" @movedown="sortDown" />
       </div>
       <Groups class="mt-5" v-if="isClicked || form.reporters.length" :form="form" @selected="handleSelected" />
     </div>
@@ -53,7 +52,9 @@ function handleSelected(reporter: Reporter) {
     props.form.errors.clear('reporters')
   }
 
-  props.form.reporters.push({ ...reporter, sort: sort.value++ })
+  if (!props.form.reporters.find((current_reporter: Reporter) => current_reporter.reporter_id === reporter.reporter_id && current_reporter.reporter_type === reporter.reporter_type)) {
+    props.form.reporters.push({ ...reporter, sort: sort.value++ })
+  }
 }
 
 function handleRemove(reporter: Reporter) {

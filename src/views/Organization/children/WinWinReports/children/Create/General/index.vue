@@ -111,7 +111,7 @@ import SearchSelect from '@/components/atomic-design/molecules/User/SearchSelect
 import reviewTypes from '@/configs/WinWinReport/ReviewTypes'
 
 //vue
-import { computed, nextTick, watchEffect, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 
 //store
 import { authStore } from '@/stores/auth'
@@ -243,7 +243,13 @@ function handleRemoveObserver(observer: any) {
   )
 }
 
-watch(customTitle, () => (props.form.name = customTitle))
+watch(customTitle, () => {
+  props.form.name = customTitle
+
+  if (props.form.errors.has('name')) {
+    props.form.errors.clear('name')
+  }
+})
 
 watch(
   () => props.form.role,
@@ -254,7 +260,7 @@ watch(
   }
 )
 
-watchEffect(() => {
+onMounted(() => {
   if (props.form.facilitator) {
     facilitatorSelect.value?.defaultSelected(props.form.facilitator)
   }

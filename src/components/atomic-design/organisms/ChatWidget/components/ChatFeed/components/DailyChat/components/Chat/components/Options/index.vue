@@ -1,36 +1,43 @@
 <template>
   <div>
-    <Dropdown text="Bottom" placement="left">
+    <Popper ref="popper" trigger="click-to-toggle">
       <template #trigger>
-        <span class="cursor-pointer px-1">
-          <Fa :icon="['fas', 'ellipsis-v']"></Fa>
-        </span>
+        <button size="xs" class="py-1 px-2 task-placeholder">
+          <span class="cursor-pointer px-1">
+            <Fa :icon="['fas', 'ellipsis-v']"></Fa>
+          </span>
+        </button>
       </template>
-      <list-group>
-        <list-group-item @click="edit">
-          <template #prefix>
-            <Fa :icon="['fal', 'pen']"></Fa>
-          </template>
-          Edit
-        </list-group-item>
-        <list-group-item @click="remove" class="!text-danger">
-          <template #prefix>
-            <Fa :icon="['fal', 'trash-alt']"></Fa>
-          </template>
-          Delete
-        </list-group-item>
-      </list-group>
-    </Dropdown>
+      <template #default="{ close }">
+        <div class="w-[200px]">
+          <list-group-item @click="edit(); close();">
+            <template #prefix>
+              <Fa :icon="['fal', 'pen']"></Fa>
+            </template>
+            Edit
+          </list-group-item>
+          <list-group-item @click="remove(); close()" class="!text-danger">
+            <template #prefix>
+              <Fa :icon="['fal', 'trash-alt']"></Fa>
+            </template>
+            Delete
+          </list-group-item>
+        </div>
+      </template>
+    </Popper>
     <EditModal ref="editModal" :chat="chat" />
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
 import { type PropType, ref } from 'vue'
-import { Dropdown, ListGroup, ListGroupItem } from 'flowbite-vue'
+import { ListGroupItem } from 'flowbite-vue'
 
 // types
 import type { Chat } from '@/types/Chat/Chat'
+
+// common components
+import Popper from '@/components/atomic-design/atoms/Popper.vue';
 
 // relative components
 import EditModal from './components/EditModal.vue'

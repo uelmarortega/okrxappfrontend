@@ -59,8 +59,8 @@ const menuItems = ref<{ name: String; link: String; fields: Array<string> }[]>([
       'start_time',
       'end_time',
       'enable_reminder',
-      'remind_minutes',
-      'default_duration_per_member',
+      'reminder_minutes',
+      'default_report_minutes_per_member',
       'notify_users'
     ]
   },

@@ -102,23 +102,16 @@ function sumbit(){
    okrxStore().patch(Number(scoreboard?.okrx_id), form.value).then((data:any) => {
       
       contributingScoreboardStore().adding_contributor = null
-
+      setTimeout(() => {
+        refreshContributingScoreboardValues(data)
+      }, 1000);
+      
       if(props.isRecipient){
-        contributingScoreboardStore().fetchHierarchy({
-          eager_load: ['user.profile','okrxWaypoints', 'okrxEntries'],
-          with_counts: ['contributors','recipient'],
-          okrx_ids:[Number(form.value.recipient_id)],
-          include_parents:true
-        }).then(() => {
-   
-            contributingScoreboardStore().canvas_starting_point = okrxStore().entries.find((i:any) => i.okrx_id === Number(data.recipient_id))
-            contributingScoreboardStore().canvas_starting_point['expanded'] = true
-            nextTick(() => {
+        nextTick(() => {
               contributingScoreboardStore().selected_scoreboard = localSelectedscoreboard.value
               unickZoom.value.toCenter(`#scoreboard-node-${data.recipient_id}`, false, 100)
               unickZoom.value.highlight()
             })
-        })
       }else{
         contributingScoreboardStore().canvas_starting_point.contributors_count++
         nextTick(() => {
@@ -137,6 +130,25 @@ function sumbit(){
 
 function setLocalSelectScoreboard(okrx: any){
   localSelectedscoreboard.value = okrx
+}
+
+function refreshContributingScoreboardValues(value:any){
+  contributingScoreboardStore().fetchHierarchy({
+          eager_load: ['user.profile','okrxWaypoints', 'okrxEntries'],
+          with_counts: ['contributors','recipient'],
+          okrx_ids:[Number(form.value.recipient_id)],
+          include_parents:true
+        }).then(() => {
+   
+            contributingScoreboardStore().canvas_starting_point = okrxStore().entries.find((i:any) => i.okrx_id === Number(value.recipient_id))
+            contributingScoreboardStore().canvas_starting_point['expanded'] = true
+            nextTick(() => {
+              contributingScoreboardStore().selected_scoreboard = localSelectedscoreboard.value
+              unickZoom.value.toCenter(`#scoreboard-node-${value.recipient_id}`, false, 100)
+              unickZoom.value.highlight()
+            })
+        })
+
 }
 </script>
 <style scoped>
