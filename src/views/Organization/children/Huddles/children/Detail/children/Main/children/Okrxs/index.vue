@@ -46,7 +46,7 @@
         <RetiredOkrxs v-if="view == 'retired'" />
       </div>
     </div>
-    <div class="ml-auto bg-white border-l w-[400px] sidebar-content">
+    <div class="ml-auto bg-white border-l w-[350px] xxl:w-[400px] sidebar-content">
       <ChatGptGenerationPanel class="h-full" :okrxableType="filter.okrxable_type === 'team' ? 'huddle' : 'user'"
         :huddle="huddle" v-if="currentSidebarContent === 'chatgpt'" />
       <OkrxDisplays v-else class="h-full" :huddle="huddle" :okrxable-type="filter.okrxable_type" />
