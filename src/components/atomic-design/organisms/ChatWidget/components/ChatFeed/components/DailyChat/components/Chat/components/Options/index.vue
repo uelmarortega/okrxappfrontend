@@ -10,13 +10,13 @@
       </template>
       <template #default="{ close }">
         <div class="w-[200px]">
-          <list-group-item @click="edit">
+          <list-group-item @click="edit(); close();">
             <template #prefix>
               <Fa :icon="['fal', 'pen']"></Fa>
             </template>
             Edit
           </list-group-item>
-          <list-group-item @click="remove" class="!text-danger">
+          <list-group-item @click="remove(); close()" class="!text-danger">
             <template #prefix>
               <Fa :icon="['fal', 'trash-alt']"></Fa>
             </template>
@@ -31,7 +31,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { type PropType, ref } from 'vue'
-import { Dropdown, ListGroup, ListGroupItem } from 'flowbite-vue'
+import { ListGroupItem } from 'flowbite-vue'
 
 // types
 import type { Chat } from '@/types/Chat/Chat'
