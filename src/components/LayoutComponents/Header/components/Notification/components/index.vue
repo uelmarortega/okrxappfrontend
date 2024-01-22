@@ -23,10 +23,8 @@
         <div class="p-4" v-else>
           <span class="text-gray-600 text-[14px]">No Notifications</span>
         </div>
-
       </div>
     </div>
-
   </Teleport>
 </template>
 <script setup lang="ts">
