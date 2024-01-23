@@ -43,7 +43,7 @@
             ref="userBrainstorm" :okrxable-id="sessionStore().meta?.current_user_id" okrxable-type="user"
             :mode="brainstormMode" />
         </CustomScrollbar>
-        <RetiredOkrxs v-if="view == 'retired'" />
+        <RetiredOkrxs v-if="view == 'retired'" :okrxable-id="filter.okrxable_type === 'team' ? huddle.huddle_id : sessionStore().meta?.current_user_id" :okrxable-type="filter.okrxable_type === 'team' ? 'huddle' : 'user'"  />
       </div>
     </div>
     <div class="ml-auto bg-white border-l w-[400px] sidebar-content">
