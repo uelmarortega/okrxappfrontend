@@ -2,7 +2,7 @@
   <div v-if="okrx.status == 'active'" class="flex">
     <div class="p-2 border-r space-y-3">
       <KeyResultIcon v-tippy="'Key Result'" />
-      <CumulativeAverageIcon v-if="okrx.progress_type === 'cumulative'" v-tippy="'This goal is a Cumulative Average'" />
+      <CumulativeAverageIcon class="ml-0.5" v-if="okrx.progress_type === 'cumulative'" v-tippy="'This goal is a Cumulative Average'" />
     </div>
     <CardDisplay class="grow" :okrx="okrx" @fullNameClicked="$emit('editScoreboard')" />
   </div>

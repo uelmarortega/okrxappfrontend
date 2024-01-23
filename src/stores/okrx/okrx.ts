@@ -27,7 +27,6 @@ export const okrxStore = defineStore('okrx', () => {
       }
 
       if (okrx.xfactors) {
-        console.log(okrx.xfactors)
         okrxStore().merge(okrx.xfactors)
       }
     }
