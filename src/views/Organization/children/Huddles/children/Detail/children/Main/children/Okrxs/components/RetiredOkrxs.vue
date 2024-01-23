@@ -22,7 +22,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref, type PropType } from 'vue'
+import { computed, ref } from 'vue'
 
 // enums
 import OkrxType from '@/enum/modules/okrx/OkrxType'
