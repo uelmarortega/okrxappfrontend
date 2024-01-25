@@ -1,7 +1,8 @@
 <template>
   <div v-if="okrx.status == 'active'" class="flex">
-    <div class="p-2 border-r">
+    <div class="p-2 border-r space-y-3">
       <KeyResultIcon v-tippy="'Key Result'" />
+      <CumulativeAverageIcon class="ml-0.5" v-if="okrx.progress_type === 'cumulative'" v-tippy="'This goal is a Cumulative Average'" />
     </div>
     <CardDisplay class="grow" :okrx="okrx" @fullNameClicked="$emit('editScoreboard')" />
   </div>
@@ -32,6 +33,7 @@ import { okrxStore } from '@/stores/okrx/okrx'
 
 // common components
 import KeyResultIcon from '@/components/atomic-design/atoms/icons/okrx/KeyResult.vue'
+import CumulativeAverageIcon from '@/components/atomic-design/atoms/icons/okrx/CumulativeAverage.vue'
 import CardDisplay from '@/components/atomic-design/molecules/Okrx/CardDisplay/index.vue'
 import type { Okrx } from '@/types/Okrx/Okrx'
 
