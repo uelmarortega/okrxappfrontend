@@ -214,6 +214,9 @@ export const authStore = defineStore({
     },
     logout() {
       return new Promise((resolve) => {
+        // remove auth from local storage
+        Cookies.remove('current_organization_uuid')
+
         axios
           .post(`${import.meta.env.VITE_BACKEND_URL}/api/logout`, {
             token_ids: this.authentications.map((account: { token_id: any }) => account.token_id)
