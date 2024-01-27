@@ -57,6 +57,8 @@ const otherAuthenticatedAccounts = computed(() => {
 })
 
 onMounted(() => {
+  console.log(Cookies.get('current_organization_uuid'))
+  console.log(Cookies.get('intended_url'))
   if (Cookies.get('intended_url')) {
     var url = Cookies.get('intended_url')
     Cookies.remove('intended_url')
