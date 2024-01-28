@@ -210,7 +210,7 @@ export const authStore = defineStore({
     },
     setCurrentOrganizationUuid(uuid: string) {
       this.current_organization_uuid = uuid
-      Cookies.set('current_organization_uuid', uuid)
+      Cookies.set('current_organization_uuid', uuid, { expires: 365 })
     },
     logout() {
       return new Promise((resolve) => {
