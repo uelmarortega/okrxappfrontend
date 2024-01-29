@@ -18,6 +18,7 @@ type Okrx = {
   xfactor_statement: string
   type: OkrxType
   scoreboard_type: ScoreboardType
+  progress_type: 'manual' | 'cumulative'
 
   measure: string
   measurement_type: OkrxMeasurementType
@@ -33,6 +34,7 @@ type Okrx = {
   end_date: string
   is_target_value_range: boolean
   is_target_date_range: boolean
+  is_allowed_for_cumulative_average?: boolean
 
   warning_tolerance_from: number
   warning_tolerance_to: number

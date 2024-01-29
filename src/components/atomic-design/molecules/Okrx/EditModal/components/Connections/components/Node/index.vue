@@ -1,8 +1,8 @@
 <template>
     <div class="flex">
         <div class="mb-3">
-            <div :id="`scoreboard-node-${okrx.okrx_id}`" class="relative border-b shadow-xs rounded flex flex-col w-[300px] min-h-[80px] bg-white pb-[15px] p"  @mouseleave="closeOption">
-                <div class="my-auto p-4" @mouseover="openOptions">
+            <div :id="`scoreboard-node-${okrx.okrx_id}`" class="relative border-b shadow-xs rounded flex flex-col w-[300px] min-h-[80px] bg-white pb-[15px] p" @mouseover="openOptions"  @mouseleave="closeOption">
+                <div class="my-auto p-4">
                     <div class="text-[14px] text-gray-700 font-bold mb-2">
                         {{ okrx.xfactor_statement }}
                     </div>

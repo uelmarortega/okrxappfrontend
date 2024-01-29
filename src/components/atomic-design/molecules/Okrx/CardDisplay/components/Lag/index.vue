@@ -197,6 +197,10 @@ const toleranceClasses = computed(() =>
 
 // methods
 function editCurrentValue() {
+  if(props.okrx.progress_type === 'cumulative') {
+    return;
+  }
+
   isEditing.value = true
 
   nextTick(() => {

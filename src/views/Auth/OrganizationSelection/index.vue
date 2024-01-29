@@ -24,6 +24,7 @@
 // npm dependencies
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 import Cookies from 'js-cookie'
+import { useRouter } from 'vue-router'
 
 export default {
   layout: 'basic',
@@ -43,6 +44,8 @@ import { authStore } from '@/stores/auth'
 // relative components
 import Account from './components/Account'
 
+const router = useRouter()
+
 const auth = computed(() => {
   return authStore().user
 })
@@ -58,6 +61,11 @@ onMounted(() => {
     var url = Cookies.get('intended_url')
     Cookies.remove('intended_url')
     window.location.href = url
+  } else if (Cookies.get('current_organization_uuid')) {
+    router.push({
+      name: 'dashboard',
+      params: { uuid: Cookies.get('current_organization_uuid') }
+    })
   }
 })
 </script>
