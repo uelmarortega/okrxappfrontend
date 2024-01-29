@@ -4,23 +4,13 @@
       <div class="absolute top-[50%] translate-y-[-50%] left-2">
         <XFactorIcon v-tippy="'XFactor'" />
       </div>
-      <input
-        @change="submit"
-        ref="input"
-        v-model="form.xfactor_statement"
-        type="text"
-        :style="{ paddingRight: `${paddingRight}px` }"
-        :class="okrx.status == 'active' ? 'rounded-t border-b border-gray-300' : 'rounded'"
-        class="pl-8 border-0 text-gray-900 text-sm focus:ring-blue-300 focus:border-blue-500 block w-full p-1 px-3"
-        placeholder="Type your XFactor here"
-        required
-      />
+      <XFactorStatement :okrx="okrx" :paddingRight="paddingRight" />
 
       <div class="options absolute right-[10px] top-[50%] translate-y-[-50%] z-10">
         <div class="flex space-x-3">
           <Converter :okrx="okrx" v-if="showConvertButton" />
           <Comments :okrx="okrx" />
-          <Options ref="options" :okrx="okrx" />
+          <Options ref="options" :okrx="okrx" :okrxDisplay="okrxDisplay" />
         </div>
       </div>
     </div>
@@ -39,11 +29,13 @@ import { okrxStore } from '@/stores/okrx/okrx'
 
 // types
 import type { Okrx } from '@/types/Okrx/Okrx'
+import type { OkrxDisplay } from '@/types/Okrx/OkrxDisplay'
 
 // common components
 import XFactorIcon from '@/components/atomic-design/atoms/icons/okrx/XFactor.vue'
 import CardDisplay from '@/components/atomic-design/molecules/Okrx/CardDisplay/index.vue'
 import Comments from '@/components/atomic-design/molecules/Okrx/Brainstorm/components/Okrx/components/ObjectiveStatement/components/Comments/index.vue'
+import XFactorStatement from '@/components/atomic-design/molecules/Okrx/Brainstorm/components/Okrx/components/XFactors/components/XFactor/components/XFactorStatement.vue'
 
 // relative components
 import Options from './components/Options.vue'
@@ -53,17 +45,14 @@ const props = defineProps({
   okrx: {
     type: Object as PropType<Okrx>,
     required: true
+  },
+  okrxDisplay: {
+    type: Object as PropType<OkrxDisplay>,
+    required: true
   }
 })
 
 // state
-const input: any = ref(null)
-const form: any = ref(
-  new Form({
-    xfactor_statement: null,
-    type: 'xfactor'
-  })
-)
 const options = ref<InstanceType <typeof Options>>()
 
 // computed
@@ -81,20 +70,4 @@ const paddingRight = computed(() => {
 
   return padding
 })
-
-// methods
-function submit() {
-  okrxStore().patch(props.okrx.okrx_id, form.value)
-}
-
-onMounted(() => {
-  form.value.fill(props.okrx)
-})
-
-watch(
-  () => props.okrx.xfactor_statement,
-  () => {
-    form.value.fill(props.okrx)
-  }
-)
 </script>

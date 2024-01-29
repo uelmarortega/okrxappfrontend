@@ -32,10 +32,11 @@ import { ref, type PropType, computed } from 'vue';
 import Swal from 'sweetalert2'
 
 // store
-import { okrxStore } from '@/stores/okrx/okrx'
+import { okrxDisplayStore } from '@/stores/okrx/okrx_display';
 
 // custom types
 import type { Okrx } from '@/types/Okrx/Okrx';
+import type { OkrxDisplay } from '@/types/Okrx/OkrxDisplay';
 
 // common components
 import OkrxEditModal from '@/components/atomic-design/molecules/Okrx/EditModal/index.vue'
@@ -44,6 +45,10 @@ import Status from '@/enum/modules/okrx/Status';
 const props = defineProps({
   okrx: {
     type: Object as PropType<Okrx>,
+    required: true
+  },
+  okrxDisplay: {
+    type: Object as PropType<OkrxDisplay>,
     required: true
   }
 })
@@ -70,11 +75,11 @@ function remove() {
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading(),
     preConfirm: () => {
-      return okrxStore().delete(props.okrx.okrx_id)
+      return okrxDisplayStore().delete(props.okrxDisplay.okrx_display_id)
     }
   }).then((result) => {
     if (result.isConfirmed) {
-      Swal.fire('Removed!', 'OKRx Removed.', 'success')
+      Swal.fire('Removed!', 'OKRx Scoreboard Display Removed.', 'success')
     }
   })
 }
