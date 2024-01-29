@@ -1,6 +1,6 @@
 <template>
   <div :class="parseStatus(status)" class="__report-status">
-    {{ status == SessionStatus.Ended ? 'completed' : status }}
+    {{ status == SessionStatus.Ended ? 'completed' : (status == SessionStatus.Pending ? 'on-schedule' : status) }}
   </div>
 </template>
 

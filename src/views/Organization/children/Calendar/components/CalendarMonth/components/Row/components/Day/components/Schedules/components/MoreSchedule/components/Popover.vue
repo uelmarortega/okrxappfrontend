@@ -28,7 +28,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, type PropType, computed } from 'vue';
+import { type PropType, computed } from 'vue';
 import { format } from 'date-fns'
 // types
 import type { Schedule } from '@/types/Schedule/Schedule';

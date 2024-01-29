@@ -6,7 +6,7 @@
           {{ formattedDate }}
         </div>
         <div class="text-gray-500 text-sm">
-          <div v-for="duration in milliDuration" v-tippy="'Duration'">{{
+          <div v-for="(duration, index)  in milliDuration" :key="index" v-tippy="'Duration'">{{
             useDateFormatter().humanReadableTimeStringV2(duration.time_run_in_milliseconds, "--") }}</div>
         </div>
       </div>
@@ -31,7 +31,6 @@ import { useDateFormatter } from '@/composables/utils/useDateFormatter';
 
 // stores
 import { sessionAttendanceStore } from '@/stores/session/session_attendance'
-import { timerStore } from '@/stores/timer';
 
 // relative components
 import Attendance from './components/Attendance.vue'
