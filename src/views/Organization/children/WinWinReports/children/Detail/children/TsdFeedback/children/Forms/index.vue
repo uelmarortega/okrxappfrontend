@@ -5,6 +5,7 @@
       <TsdFeedbackForm
         class="mb-3"
         :tsd-feedback-form="tsd_feedback_form"
+        :winWinReport="winWinReport"
         v-for="tsd_feedback_form in tsdFeedbackForms"
         :key="tsd_feedback_form.tsd_feedback_form_id"
       />
