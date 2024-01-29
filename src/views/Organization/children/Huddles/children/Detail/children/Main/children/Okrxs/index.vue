@@ -12,7 +12,7 @@
         <div class="ml-auto mb-2">
           <BrainstormTimer :timerable-id="huddle.huddle_id" :timerable-type="Model.Huddle" />
         </div>
-        <TimerProgress :timerable-id="huddle.huddle_id" :timerable-type="Model.Huddle" />
+        <TimerProgressLine :timerable-id="huddle.huddle_id" :timerable-type="Model.Huddle" />
       </div>
       <div class="border-b border-gray-300 flex items-center">
         <OkrxableSelector :filter="filter" @option-selected="create" />
@@ -85,7 +85,7 @@ import BrainstormTimer from './components/BrainstormTimer/index.vue'
 import TimeLeft from './components/BrainstormTimer/components/TimeLeft.vue'
 import Redo from './components/BrainstormTimer/components/Redo.vue'
 import TopLevelOkrs from './components/TopLevelOkrs/index.vue'
-import TimerProgress from './components/BrainstormTimer/components/TimerProgress.vue'
+import TimerProgressLine from './components/BrainstormTimer/components/TimerProgressLine.vue'
 
 defineProps({
   huddle: {
