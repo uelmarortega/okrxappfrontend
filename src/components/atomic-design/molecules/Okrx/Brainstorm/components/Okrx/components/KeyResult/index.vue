@@ -31,7 +31,7 @@ import CardDisplay from '@/components/atomic-design/molecules/Okrx/CardDisplay/i
 // relative components
 import KeyResultStatement from './components/KeyResultStatement.vue'
 
-const props = defineProps({
+defineProps({
   okrx: {
     type: Object as PropType<Okrx>,
     required: true

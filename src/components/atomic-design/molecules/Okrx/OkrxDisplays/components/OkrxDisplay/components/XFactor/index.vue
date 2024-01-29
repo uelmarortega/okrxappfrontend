@@ -19,13 +19,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, onMounted, ref, watch, type PropType } from 'vue'
-
-// lib
-import Form from '@/lib/Form'
-
-// store
-import { okrxStore } from '@/stores/okrx/okrx'
+import { computed, ref, type PropType } from 'vue'
 
 // types
 import type { Okrx } from '@/types/Okrx/Okrx'

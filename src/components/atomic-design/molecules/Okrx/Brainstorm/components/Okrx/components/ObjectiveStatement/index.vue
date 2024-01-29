@@ -25,7 +25,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, onMounted, ref, watch, type PropType } from 'vue'
+import { computed, ref, type PropType } from 'vue'
 
 // types
 import type { Okrx } from '@/types/Okrx/Okrx'
