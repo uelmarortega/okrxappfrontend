@@ -82,10 +82,10 @@ import RetiredOkrxs from './components/RetiredOkrxs.vue'
 import OkrxableSelector from './components/OkrxableSelector.vue'
 import OkrxDisplays from './components/OkrxDisplays/index.vue'
 import BrainstormTimer from './components/BrainstormTimer/index.vue'
-import TimerProgress from './components/BrainstormTimer/components/TimerProgress.vue'
 import TimeLeft from './components/BrainstormTimer/components/TimeLeft.vue'
 import Redo from './components/BrainstormTimer/components/Redo.vue'
 import TopLevelOkrs from './components/TopLevelOkrs/index.vue'
+import TimerProgress from './components/BrainstormTimer/components/TimerProgress.vue'
 
 defineProps({
   huddle: {
