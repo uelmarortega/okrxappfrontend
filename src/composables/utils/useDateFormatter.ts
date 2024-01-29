@@ -60,10 +60,35 @@ export const useDateFormatter = () => {
     }
   }
 
+  //purposely used in 1:1 meeting room history based from milli (apply to others if possible)
+  const humanReadableTimeStringV2 = (milliseconds: number, errorMessage: string = "Invalid input"): string => {
+    try {
+      if (isNaN(milliseconds) || milliseconds < 0) {
+        throw new Error(errorMessage);
+      }
+
+      const seconds = Math.floor(milliseconds / 1000);
+      const minutes = Math.floor(seconds / 60);
+      const hours = Math.floor(minutes / 60);
+
+      const remainingSeconds = seconds % 60;
+      const remainingMinutes = minutes % 60;
+
+      const hoursString = hours > 0 ? hours + " hour" + (hours !== 1 ? "s" : "") + ", " : "";
+      const minutesString = remainingMinutes > 0 ? remainingMinutes + " minute" + (remainingMinutes !== 1 ? "s" : "") : "";
+      const secondsString = remainingSeconds + " second" + (remainingSeconds !== 1 ? "s" : "");
+
+      return hoursString + minutesString ? hoursString + minutesString : secondsString;
+    } catch (error) {
+      return errorMessage;
+    }
+  }
+
   return {
     formatDate,
     formatDateTime,
     humanReadable,
-    humanReadableTimeString
+    humanReadableTimeString,
+    humanReadableTimeStringV2
   }
 }

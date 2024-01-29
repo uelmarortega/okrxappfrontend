@@ -6,12 +6,18 @@
       </div>
       <OneOnOneUser :oneOnOneUser="leader" />
     </div>
-    <div v-if="member">
+    <div v-if="member" class="mb-3">
       <div class="text-sm text-gray-500 mb-2 ">
         Member
       </div>
       <OneOnOneUser :oneOnOneUser="member" />
     </div>
+
+    <!-- oneOnOne observers -->
+    <div class="text-sm text-gray-500 mb-2 ">
+      <span class="text-primary font-semibold">{{ oneOnOneObservers.length }}</span> Observers
+    </div>
+    <MemberListView :members="oneOnOneObservers" moduleType="huddle" />
   </div>
 </template>
 <script setup lang="ts">
@@ -29,6 +35,7 @@ import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole';
 
 // relative components
 import OneOnOneUser from './components/OneOnOneUser.vue'
+import MemberListView from '@/components/atomic-design/molecules/MemberListView/index.vue'
 
 const props = defineProps({
   schedule: {
@@ -41,4 +48,5 @@ const props = defineProps({
 const oneOnOneUsers = computed(() => oneOnOneUserStore().entries.filter(i => i.one_on_one_id === props.schedule.scheduleable_id))
 const leader = computed(() => oneOnOneUsers.value.find(i => i.role === OneOnOneUserRole.Leader))
 const member = computed(() => oneOnOneUsers.value.find(i => i.role === OneOnOneUserRole.Member))
+const oneOnOneObservers = computed(() => oneOnOneUserStore().entries.filter(i => i.one_on_one_id === props.schedule.scheduleable_id && i.role === 'observer'))
 </script>

@@ -11,10 +11,10 @@
       </div>
     </div>
     <div v-else>
-      <div v-if="status === 'pending'" class="text-success">
+      <div v-if="status === 'pending'" class="__on-schedule __report-status">
         On-schedule
       </div>
-      <div v-else-if="status === SessionStatus.Missed" class="text-gray-400">
+      <div v-else-if="status === SessionStatus.Missed" class="__missed __report-status">
         Missed
       </div>
       <CompletedBtn v-else-if="status === 'completed'" :sessionableId="sessionableId"
@@ -150,3 +150,27 @@ onMounted(() => {
   }
 })
 </script>
+
+<style lang="scss" scoped>
+.__report-status {
+  padding: 0.15rem 0.5rem;
+  border-radius: 3px;
+  text-align: center;
+  text-transform: capitalize;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+
+  &.__on-schedule {
+    color: #34d188;
+    border: 1px solid #34d188;
+    background-color: #34d18833;
+  }
+
+  &.__missed {
+    color: #ff4e66;
+    border: 1px solid #ff4e66;
+    background-color: #ffa95333;
+  }
+}
+</style>
