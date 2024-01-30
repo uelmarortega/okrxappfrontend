@@ -47,6 +47,10 @@ function handleSelected(reporter: Reporter) {
     props.form.errors.clear('reporters')
   }
 
+  if (reporter.reporter_id !== null && isAlreadyAdded(reporter)) {
+    return
+  }
+
   let new_reporter = {
     ...reporter,
     report_out_id: props.form.reporters[0].report_out_id,
@@ -59,8 +63,10 @@ function handleSelected(reporter: Reporter) {
       new Form(new_reporter)
     )
     .then((result: any) => {
-      console.log(result)
       props.form.reporters.push({ ...result })
+      toast.success('Reporter Added.', {
+        position: 'top-right',
+      })
     })
     .catch(error => console.error(error))
 }
@@ -88,6 +94,10 @@ function handleRemove(reporter: ReportOutReporter) {
             .map((reporter: ReportOutReporter, index: number) => {
               return { ...reporter, sort: index + 1 }
             })
+
+          toast.success('Reporter successfully removed.', {
+            position: 'top-right',
+          })
         })
         .catch(error => console.error(error))
       Swal.close()
@@ -139,15 +149,23 @@ function message(reporter: ReportOutReporter) {
   if (reporter.reporter_type === 'user') {
     return reporter.user.profile?.full_name
   }
-  
+
   if (reporter.reporter_type === 'huddle') {
     return reporter.huddle.name
   }
-  
+
   if (reporter.reporter_type === 'department') {
     return reporter.department.name
   }
 
   return reporter.name
+}
+
+function isAlreadyAdded(reporter: Reporter) {
+  if (props.form.reporters.find((current_reporter: Reporter) => current_reporter.reporter_id === reporter.reporter_id && current_reporter.reporter_type === reporter.reporter_type)) {
+    return true
+  }
+
+  return false
 }
 </script>

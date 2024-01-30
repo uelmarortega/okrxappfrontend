@@ -1,10 +1,11 @@
 <template>
     <Modal ref="modal">
         <div class="w-[520px] bg-white rounded">
-            <div class="p-4 border-b-2 flex w-full h-[55px]">
-                <div class="w-1/2 text-md font-semibold">Create New Team</div>
-                <div class="w-1/2 flex justify-end">
-                    <Fa :icon="['fal', 'times']" />
+            <div class="p-4 border-b-2 flex w-full ">
+                <div class="w-full text-md font-semibold" v-if="!parentHuddle">Create New Team</div>
+                <div class="w-full text-md font-semibold" v-else>Add New Child Team for <b>{{ parentHuddle.team_name }}</b></div>
+                <div class="w-[20px] flex justify-end">
+                    <Fa :icon="['fal', 'times']" @click="hide"/>
                 </div>
             </div>
             <div class="w-full relative" >
@@ -44,25 +45,22 @@
                             Create New Team
                         </Button>
                     </div>
-                </div>
-              
+                </div>           
             </div>
-
             <div class="flex w-full justify-end p-2" @click="submit">
                 <button class="bg-green-500 py-1 px-5 rounded-full text-white flex" >
                     <CheckMark/>
                     <span class="mt-[3px]">
-                        {{form.busy || formExisting.busy ? 'Saving' : 'Save'}}
+                        {{form.busy || formExisting.busy ? 'Saving...' : 'Save'}}
                     </span>
                 </button>
           </div>
         </div>
-
     </Modal>
 </template>
 <script setup lang="ts">
 //npm
-import { computed, nextTick, ref} from 'vue';
+import { computed, nextTick, ref, type PropType} from 'vue';
 import { start_time, end_time } from '@/composables/utils/useDefaultScheduleTime'
 import { format } from 'date-fns';
 //atomic component
@@ -72,11 +70,19 @@ import CheckMark from '../EditModal/components/HuddleInfo/components/CheckMark.v
 import CreateTeam from './components/CreateNewTeam/index.vue'
 //common components
 import HuddleSearchSelect from '@/components/atomic-design/molecules/HuddleSearchSelect.vue'
-
-
-import { huddleStore } from '@/stores/huddle/huddle';
 //store
 import { goalCanvasStore } from '@/stores/huddle/goal_canvas';
+import { huddleStore } from '@/stores/huddle/huddle';
+//type
+import type { Huddle } from '@/types/Huddle/Huddle';
+
+
+const props = defineProps({
+    parentHuddle: {
+        type: Object as PropType<Huddle>,
+        default:null
+    },
+})
 
 
 const modal = ref<typeof Modal>()
@@ -97,8 +103,6 @@ function hide() {
   }
 }
 
-
-    
 const form = ref<Form>(
    new Form({
       name:null,
@@ -143,40 +147,58 @@ const form = ref<Form>(
     })
   )
 
-  const formExisting = ref<Form>(
+const formExisting = ref<Form>(
    new Form({
       parent_id:null,
       is_in_chart: true,
       sort:0,
       eager_loads: ['childTeams.huddleUsers.user.profile', 'childTeams.huddleUsers.user.positions', 'childTeams.department','childTeams.schedule','huddleUsers.user.positions','huddleUsers.user.profile']
     })
-  )
-
+)
 
 function submit(){
+    props.parentHuddle.expand = true
     if(!create.value){
+        if(props.parentHuddle){
+            form.value.parent_id = props.parentHuddle.huddle_id
+            form.value.sort = props.parentHuddle.child_teams.length > 0 ? props.parentHuddle.child_teams[props.parentHuddle.child_teams.length-1].sort+1: 0
+        }else{
+            form.value.sort =  goalCanvasStore().topLevelTeams.length > 0 ? goalCanvasStore().topLevelTeams[goalCanvasStore().topLevelTeams.length-1].sort+1: 0
+        }
         form.value.name = form.value.team_name + 'Huddle'
-        form.value.sort = goalCanvasStore().topLevelTeams[goalCanvasStore().topLevelTeams.length-1].sort+1
-        huddleStore().post(form.value).then((data) => {
+        huddleStore().post(form.value).then((data:any) => {
             goalCanvasStore().current_item = data
-            goalCanvasStore().topLevelTeams.push(data)
-            goalCanvasStore().topLevelTeams.sort((a:any,b:any) => a.sort - b.sort)
+            if(!data.parent_id){
+                goalCanvasStore().topLevelTeams.push(data)
+                goalCanvasStore().topLevelTeams.sort((a:any,b:any) => a.sort - b.sort)
+            }else{
+                props.parentHuddle.child_teams.push(data)
+                props.parentHuddle.child_teams.sort((a:any,b:any) => a.sort - b.sort)
+            }
             hide()
             zoomTeam(data)
         })
     }else{
-        formExisting.value.sort = goalCanvasStore().topLevelTeams[goalCanvasStore().topLevelTeams.length-1].sort+1
-        huddleStore().patch(huddle.value?.huddle_id,formExisting.value).then((data) => {
+        if(props.parentHuddle){
+            formExisting.value.parent_id = props.parentHuddle.huddle_id
+            formExisting.value.sort = props.parentHuddle.child_teams.length > 0 ? props.parentHuddle.child_teams[props.parentHuddle.child_teams.length-1].sort+1: 0
+        }else{
+            formExisting.value.sort =  goalCanvasStore().topLevelTeams.length > 0 ? goalCanvasStore().topLevelTeams[goalCanvasStore().topLevelTeams.length-1].sort+1: 0
+        }
+        huddleStore().patch(huddle.value?.huddle_id,formExisting.value).then((data:any) => {
             goalCanvasStore().fetchHierarchy({})
             goalCanvasStore().current_item = data
-            goalCanvasStore().topLevelTeams.push(data)
-            goalCanvasStore().topLevelTeams.sort((a:any,b:any) => a.sort - b.sort)
+            if(!data.parent_id){
+                goalCanvasStore().topLevelTeams.push(data)
+                goalCanvasStore().topLevelTeams.sort((a:any,b:any) => a.sort - b.sort)
+            }else{
+                props.parentHuddle.child_teams.push(data)
+                props.parentHuddle.child_teams.sort((a:any,b:any) => a.sort - b.sort)
+            }
             hide()
             zoomTeam(data)
         })
-    }
- 
-    
+    } 
 }
 
 function zoomTeam(data:any) {
@@ -197,10 +219,8 @@ function removeSelectedItem(){
     huddle.value = null
 }
 
-
 defineExpose({
     show
 })
-
 
 </script>

@@ -114,7 +114,9 @@ function handleCollaboratorSelected(user: User) {
   reportOutCollaboratorStore()
     .post(new Form(new_collaborator))
     .then((result: any) => {
-      console.log(result)
+      toast.success('Collaborator Added.', {
+        position: 'top-right',
+      })
       props.form.collaborators.push({ ...result })
     })
     .catch(error => console.error(error))
@@ -130,7 +132,11 @@ function handlePermissionChange(collaborator: ReportOutCollaborator) {
         permission: collaborator.permission
       })
     )
-    .then(() => {})
+    .then(() => {
+      toast.success('Permission Changed.', {
+        position: 'top-right',
+      })
+    })
     .catch(error => console.error(error))
 }
 
@@ -151,8 +157,12 @@ function removeCollaborator(collaborator: ReportOutCollaborator) {
         .delete(collaborator.report_out_collaborator_id)
         .then(() => {
           props.form.collaborators = props.form.collaborators.filter(
-            (collaborator: { report_out_collaborator_id: Number }) => collaborator.report_out_collaborator_id !== collaborator.report_out_collaborator_id
+            (collaborator_: { report_out_collaborator_id: Number }) => collaborator_.report_out_collaborator_id !== collaborator.report_out_collaborator_id
           )
+
+          toast.success('Collaborator successfully removed.', {
+            position: 'top-right',
+          })
         })
         .catch(error => console.error(error))
       Swal.close()
