@@ -4,7 +4,7 @@
             :sort="!readonly"
             group="huddle_users" identifier-field="huddle_user_id">
             <template v-slot:body="{ item }">
-                <ParticipantItem :participant="item" />
+                <ParticipantItem :participant="item" @remove-participant="huddleRemoveParticipant"/>
             </template>
         </Draggable>
   </div>
@@ -24,6 +24,7 @@ import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
   
 // relative components
 import ParticipantItem from './ParticipantItem.vue'
+
   
   const props = defineProps({
     huddleUsers: {
@@ -57,6 +58,11 @@ import ParticipantItem from './ParticipantItem.vue'
         role: i.role == 'observer' ? 'member' : i.role
       }))
     })
+  }
+
+  function huddleRemoveParticipant(data:Number){
+    let index = props.huddle.huddle_users.findIndex((i:any) => i.huddle_user_id === data)
+    props.huddle.huddle_users.splice(index, 1)
   }
   
   </script>

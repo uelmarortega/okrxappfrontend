@@ -65,9 +65,8 @@ const target = ref(null)
 const view = ref('Team Members')
 
 
-onClickOutside(target, event => {
+onClickOutside(target, ()=> {
     editingTeamName.value = false
-    console.log(event)
 })
 
 function show(){
