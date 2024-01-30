@@ -35,11 +35,24 @@ import InfiniteScroll from '@/components/atomic-design/molecules/InfiniteScroll.
 import OkrxVue from '@/components/atomic-design/molecules/Okrx/Brainstorm/components/Okrx/index.vue'
 import XfactorVue from '@/components/atomic-design/molecules/Okrx/Brainstorm/components/Okrx/components/XFactors/components/XFactor/index.vue'
 
+const props = defineProps({
+  okrxableId: {
+    type: Number,
+    required: true
+  },
+  okrxableType: {
+    type: String,
+    required: true
+  }
+})
+
 // state
 const infiniteScroll = ref<typeof InfiniteScroll>()
 
 // computed
 const query = computed(() => ({
+  okrxable_id: props.okrxableId,
+  okrxable_type: props.okrxableType,
   status: 'retired',
   order_by: 'retired_at',
   order_direction: 'desc',

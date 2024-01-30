@@ -43,8 +43,9 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed } from 'vue';
+import { computed, nextTick, onMounted } from 'vue';
 import { ListGroupItem } from 'flowbite-vue'
+import { useRoute } from 'vue-router';
 
 // stores
 import { sessionStore } from '@/stores/session/session';
@@ -62,6 +63,10 @@ const props = defineProps({
   }
 })
 
+const emits = defineEmits(['option-selected'])
+
+const route = useRoute()
+
 // computed
 const user = computed(() => userStore().entries.find(i => i.user_id === sessionStore().meta?.current_user_id))
 
@@ -69,4 +74,13 @@ const user = computed(() => userStore().entries.find(i => i.user_id === sessionS
 function setOkrxableType(type: string) {
   props.filter.okrxable_type = type
 }
+
+onMounted(() => {
+  if (route.query.okrxable_type) {
+    setOkrxableType(route.query.okrxable_type.toString() || 'user')
+    nextTick(() => {
+      emits('option-selected')
+    })
+  }
+})
 </script>

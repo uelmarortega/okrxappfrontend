@@ -1,12 +1,14 @@
 <template>
-  <div ref="listVideoFeed" class="p-4 flex-col flex items-center justify-center">
-    <VideoFeeds
-      :video-room="videoRoom"
-      :videoRoomUsers="videoRoomUsers"
-      :displayableCount="exactDisplayableCount"
-      :item-width="itemWidth"
-      :item-height="itemHeight"
-    />
+  <div ref="listVideoFeed">
+    <PerfectScrollbar class="h-full w-full !absolute p-4 flex-col flex items-center justify-center">
+      <VideoFeeds
+        :video-room="videoRoom"
+        :videoRoomUsers="videoRoomUsers"
+        :displayableCount="exactDisplayableCount"
+        :item-width="itemWidth"
+        :item-height="itemHeight"
+      />
+    </PerfectScrollbar>
   </div>
 </template>
 <script setup lang="ts">

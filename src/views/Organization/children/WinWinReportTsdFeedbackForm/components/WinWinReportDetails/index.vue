@@ -2,6 +2,10 @@
   <div class="bg-white rounded border shadow-sm flex" v-if="user">
     <div class="border-r p-4">
       <UserAvatar :user="user" :size="120" />
+      <div class="mt-3 flex justify-center">
+        <BirdProfileIcon class="opacity-40 hover:opacity-100" height="h-4" :user="user" />
+        <LoveLanguageIcon height="h-4" :user="user" />
+      </div>
     </div>
     <div class="grow">
       <div class="grow p-3 border-b flex">
@@ -62,6 +66,8 @@ import { userStore } from '@/stores/user'
 // common components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 import { useDateFormatter } from '@/composables/utils/useDateFormatter'
+import BirdProfileIcon from '@/components/atomic-design/molecules/User/BirdProfileIcon.vue'
+import LoveLanguageIcon from '@/components/atomic-design/molecules/User/LoveLanguageIcon.vue'
 
 // relative components
 import Facilitator from './components/Facilitator.vue'

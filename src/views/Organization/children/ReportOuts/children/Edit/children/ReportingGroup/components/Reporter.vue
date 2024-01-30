@@ -113,6 +113,7 @@ const reporterTypeName = computed(() => {
 function handleSelected(new_reporter: Reporter) {
   let new_child_reporter = {
     ...new_reporter,
+    parent_id: props.reporters.report_out_reporter_id,
     report_out_id: props.reporters.report_out_id,
     order: props.reporters.children ? props.reporters.children.length + 1 : 0,
     eager_loads: ['reporter', 'reporterChildren.reporter']

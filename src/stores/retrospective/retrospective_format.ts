@@ -17,8 +17,20 @@ export const retrospectiveFormatStore = defineStore('retrospective_format', () =
     }
   })
 
+  /**
+   * Listen to Broadcast Channel
+   */
+  const listen = (retrospective_format_id: number) => {
+    crud.listen(retrospective_format_id).then((channel) => {
+      if (!channel.existing) {
+        retrospectiveTabStore().listen(channel.private_channel)
+      }
+    })
+  }
+
   return {
     ...crud,
-    entries: crud.entries.value as RetrospectiveFormat[]
+    entries: crud.entries.value as RetrospectiveFormat[],
+    listen
   }
 })

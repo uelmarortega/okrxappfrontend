@@ -4,17 +4,7 @@
       <div class="absolute top-[50%] translate-y-[-50%] left-2">
         <XFactorIcon v-tippy="'XFactor'" />
       </div>
-      <input
-        @change="submit"
-        ref="input"
-        v-model="form.xfactor_statement"
-        type="text"
-        :style="{ paddingRight: `${paddingRight}px` }"
-        :class="okrx.status != Status.Draft ? 'rounded-t border-b border-gray-300' : 'rounded'"
-        class="pl-8 border-0 text-gray-900 text-sm focus:ring-blue-500 focus:border-blue-500 block w-full p-1 px-3"
-        placeholder="Type your XFactor here"
-        required
-      />
+      <XFactorStatement :okrx="okrx" :paddingRight="paddingRight" />
 
       <div class="options absolute right-[10px] top-[50%] translate-y-[-50%] z-10">
         <div class="flex space-x-3">
@@ -29,13 +19,10 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, onMounted, ref, watch, type PropType } from 'vue'
+import { computed, ref, type PropType } from 'vue'
 
-// lib
-import Form from '@/lib/Form'
-
-// store
-import { okrxStore } from '@/stores/okrx/okrx'
+// enums
+import Status from '@/enum/modules/okrx/Status'
 
 // types
 import type { Okrx } from '@/types/Okrx/Okrx'
@@ -47,8 +34,8 @@ import CardDisplay from '@/components/atomic-design/molecules/Okrx/CardDisplay/i
 // relative components
 import Options from './components/Options.vue'
 import Converter from './components/Converter/index.vue'
-import Status from '@/enum/modules/okrx/Status'
 import Comments from '../../../ObjectiveStatement/components/Comments/index.vue'
+import XFactorStatement from './components/XFactorStatement.vue'
 
 const props = defineProps({
   okrx: {
@@ -58,20 +45,13 @@ const props = defineProps({
 })
 
 // state
-const input: any = ref(null)
-const form: any = ref(
-  new Form({
-    xfactor_statement: null,
-    type: 'xfactor'
-  })
-)
 const options = ref<InstanceType <typeof Options>>()
 
 // computed
 const showConvertButton = computed(() => props.okrx.status === 'draft')
 const showOptions = computed(() => true)
 const paddingRight = computed(() => {
-  let padding = 0
+  let padding = 30
 
   if (showConvertButton.value) {
     padding += 30
@@ -82,22 +62,6 @@ const paddingRight = computed(() => {
 
   return padding
 })
-
-// methods
-function submit() {
-  okrxStore().patch(props.okrx.okrx_id, form.value)
-}
-
-onMounted(() => {
-  form.value.fill(props.okrx)
-})
-
-watch(
-  () => props.okrx.xfactor_statement,
-  () => {
-    form.value.fill(props.okrx)
-  }
-)
 </script>
 <style scoped lang="scss">
 .xfactor {

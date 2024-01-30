@@ -28,7 +28,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref, watch, type PropType } from 'vue'
+import { computed, nextTick, ref, watch, type PropType } from 'vue'
 
 // store
 import { okrxStore } from '@/stores/okrx/okrx'
@@ -73,9 +73,10 @@ const props = defineProps({
 
 // state
 const abortController: any = ref(null)
-const isLoading = ref(false)
+const isLoading = ref(true)
 const create = ref<typeof Create>()
 const isSorting = ref(false)
+const isFocusAfterLoaded = ref(false)
 
 // computed
 const sortGroup = computed(() => {
@@ -127,6 +128,13 @@ function fetch() {
     })
     .then(() => {
       isLoading.value = false
+
+      nextTick(() => {
+        if (isFocusAfterLoaded.value) {
+          focusCreate()
+          isFocusAfterLoaded.value = false
+        }
+      })
     })
 }
 
@@ -139,7 +147,11 @@ async function handleSorted(data: Array<any>) {
 
 // create
 function focusCreate() {
-  create.value?.focus()
+  if (create.value) {
+    create.value.focus()
+  } else {
+    isFocusAfterLoaded.value = true
+  }
 }
 
 defineExpose({

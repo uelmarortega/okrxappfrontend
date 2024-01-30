@@ -10,7 +10,7 @@
             </div>
             <div class="grow relative">
                 <PerfectScrollbar class="!absolute w-full h-full px-3 pt-2 pb-3">
-                    <div class="text-xs text-muted font-weight-bold mb-1" v-if="xFactors.length > 0">
+                    <div class="text-xs text-muted font-weight-bold mb-2" v-if="xFactors.length > 0">
                         XFactor Suggestions
                     </div>
                     <Draggable class="draggable-list" handle=".drag-objective_key_result" :sort="false" :list="xFactors"
@@ -31,7 +31,7 @@
                     <div v-else-if="loading">
                         <LoaderPlaceholder class="mb-3" />
                         <div class="text-center">
-                            <button @click="canceCurrentRequest" type="button"
+                            <button @click="cancelCurrentRequest" type="button"
                                 class="border border-primary text-primary px-3 py-2 rounded">
                                 <Fa :icon="['fas', 'stop']" class="mr-2" />
                                 Stop Response
@@ -192,10 +192,11 @@ export default {
     }),
     methods: {
         submit() {
-            this.canceCurrentRequest()
+            this.cancelCurrentRequest()
 
             this.result = ''
             this.loading = true
+            this.somethingWentWrong = false
             this.compositePrompt = this.prompt + this.formatterPrompt
             this.currentBatchResult = ''
             openAi(this.compositePrompt, {
@@ -215,7 +216,7 @@ export default {
             })
         },
         moreSuggestions() {
-            this.canceCurrentRequest()
+            this.cancelCurrentRequest()
 
             this.loading = true
             this.compositePrompt += this.currentBatchResult
@@ -246,7 +247,7 @@ export default {
                 this.submit()
             }
         },
-        canceCurrentRequest() {
+        cancelCurrentRequest() {
             // cancel previous request if there is any
             if (this.abortController) {
                 this.abortController.abort()

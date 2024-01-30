@@ -23,6 +23,7 @@
             ref="user_input"
             type="text"
             v-model="search"
+            @input="userSearch(($event.target as HTMLInputElement).value)"
             @focus="getUsers"
             @keydown.enter="enter"
             class="w-full text-base p-1 border-x-0 border-t-0 border-b border-gray-300 focus:border-x-0 focus:border-t-0 focus:border-b focus:border-gray-300 focus:ring-0"
@@ -78,13 +79,17 @@
 </template>
 
 <script setup lang="ts">
+//components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 import { Spinner } from 'flowbite-vue'
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 
+//utils
 import { computed, nextTick, onMounted, ref } from 'vue'
 import { userStore } from '@/stores/user'
-import { onClickOutside } from '@vueuse/core'
+import { onClickOutside, useDebounceFn } from '@vueuse/core'
+
+//type
 import type { User } from '@/types/User/User'
 
 const props = defineProps({
@@ -129,6 +134,12 @@ const filteredUsers = computed(() => {
 
   return users.value
 })
+
+const userSearch = useDebounceFn((search_string) => {
+  search.value = search_string
+
+  fetchUsers()
+}, 800)
 
 async function handleClick() {
   isClicked.value = true

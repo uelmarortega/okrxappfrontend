@@ -14,7 +14,7 @@
     <label
       v-if="$slots.default"
       :for="idProp"
-      class="ml-2 text-[.875rem] font-normal leading-normal text-gray-700"
+      class="ml-2 text-[.875rem] font-normal leading-normal text-gray-700 grow"
     >
       <slot />
     </label>

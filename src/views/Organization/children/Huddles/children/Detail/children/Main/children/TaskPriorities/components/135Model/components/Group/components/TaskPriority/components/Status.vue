@@ -4,27 +4,29 @@
       {{ taskPriority.status }}
     </span>
   </Button>
-  <dropdown v-else text="Bottom" disabled placement="left" class="z-100">
+  <Popper v-else ref="popper" trigger="click-to-toggle">
     <template #trigger>
-      <Button size="xs" class="!py-1 task-placeholder" :class="taskPriority.status">
+      <button size="xs" class="py-1 px-2 task-placeholder" :class="taskPriority.status">
         <span class="mr-2">
           {{ taskPriority.status }}
         </span>
         <Fa :icon="['fal', 'chevron-down']" />
-      </Button>
+      </button>
     </template>
-    <list-group>
-      <list-group-item :disabled="status == taskPriority.status" @click="updateStatus(status)"
-        v-for="status in taskStatuses" :key="status">
-        {{ status }}
-      </list-group-item>
-    </list-group>
-  </dropdown>
+    <template #default="{ close }">
+      <div class="w-[200px]">
+        <list-group-item :disabled="status == taskPriority.status" @click="updateStatus(status); close()"
+          v-for="status in taskStatuses" :key="status">
+          {{ status }}
+        </list-group-item>
+      </div>
+    </template>
+  </Popper>
 </template>
 <script setup lang="ts">
 // npm dependencies
 import { Button } from 'flowbite-vue'
-import { Dropdown, ListGroup, ListGroupItem } from 'flowbite-vue'
+import { ListGroupItem } from 'flowbite-vue'
 
 // store
 import { taskPriorityStore } from '@/stores/task/task_priority'
@@ -34,6 +36,9 @@ import Enum from '@/enum'
 
 // composables
 import { onMounted, ref } from 'vue'
+
+// common components
+import Popper from '@/components/atomic-design/atoms/Popper.vue';
 
 const props = defineProps({
   taskPriority: {

@@ -2,13 +2,13 @@
   <Teleport to="body">
     <div
       @mousemove="autoHideName"
-      class="fixed top-0 left-0 w-full h-full z-50 bg-gray-800 flex flex-col"
+      class="fixed top-0 left-0 w-full h-full z-[1011] bg-gray-800 flex flex-col"
     >
-      <div class="grid grid-cols-10 gap-4 grow">
+      <div class="grid grid-cols-10 grow">
         <div class="col-span-8 relative">
           <VideoPlayer
             :video-feed="remoteFeed"
-            class="object-contain h-full w-full"
+            class="object-contain h-full w-full absolute"
             :type="RemoteFeedType.ScreenShare"
           />
         </div>
@@ -24,7 +24,7 @@
           </div>
         </div>
       </div>
-      <div class="flex p-3 border-t border-t-slate-600">
+      <div class="flex p-3 border-t border-t-slate-600 items-center">
         <div class="flex">
           <div class="mr-3">
             <button

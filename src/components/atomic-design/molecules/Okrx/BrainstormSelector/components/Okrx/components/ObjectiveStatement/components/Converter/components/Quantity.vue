@@ -78,7 +78,7 @@ const measurementTypes = computed(() => {
   const options = [
     { value: Enum.Okrx.OkrxMeasurementType.Number, name: '#' },
     { value: Enum.Okrx.OkrxMeasurementType.Percentage, name: '%' },
-    { value: Enum.Okrx.OkrxMeasurementType.Money, name: '$' }
+    { value: Enum.Okrx.OkrxMeasurementType.Amount, name: '$' }
   ]
 
   return options

@@ -162,6 +162,8 @@ function fetch() {
       eager_loads: [
         'user.profile',
         'user.employmentProfile',
+        'user.loveLanguage',
+        'user.birdProfile',
         'facilitator.profile',
         'winWinReportClient',
         'videoRoom',

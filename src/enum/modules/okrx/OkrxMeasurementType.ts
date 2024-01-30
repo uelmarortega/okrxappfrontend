@@ -1,7 +1,6 @@
 enum OkrxMeasurementType {
   Number = 'number',
-  Percentage = 'percentage',
-  Money = 'money',
+  Percentage = 'percent',
   Amount = 'amount',
 }
 

@@ -39,7 +39,7 @@
     <div class="space-y-4 bg-gray-100 p-4 rounded" v-else>
       <div>
         <p class="text-base text-gray-500 font-normal">
-          This huddle is does not have a schedule.
+          This 1:1 Meeting does not have a schedule.
         </p>
         <Button @click="isAddingSchedule = true" class="mt-4" type="button" variant="primary">
           <Fa :icon="['fal', 'calendar']" class="mr-3"/>

@@ -38,7 +38,7 @@
         <div class="space-y-1">
           <label for="default_duration_per_member" class="text-base text-gray-500 font-normal">Time allocated for each
             member to report</label>
-          <div>
+          <div class="w-32">
             <InputMinute id="default_duration_per_member" v-model="form.default_report_minutes_per_member"
               text="minute(s)" :icon="{ type: 'fal', name: 'hourglass-half' }" />
             <HasError :form="form" field="default_duration_per_member" />
@@ -54,7 +54,7 @@
       <div class="space-y-1">
         <label for="remind_minutes" class="text-base text-gray-500 font-normal">Members will be notified before the huddle
           starts.</label>
-        <div>
+        <div class="w-[10.5rem]">
           <InputMinute id="remind_minutes" v-model="form.reminder_minutes" />
           <HasError :form="form" field="remind_minutes" />
         </div>
@@ -70,7 +70,7 @@
     <div class="space-y-4 bg-gray-100 p-4 rounded" v-else>
       <div>
         <p class="text-base text-gray-500 font-normal">
-          This huddle is does not have a schedule.
+          This huddle does not have a schedule.
         </p>
         <Button @click="form.reschedule = true" class="mt-4" type="button" variant="primary">
           <Fa :icon="['fal', 'calendar']" class="mr-3"/>
