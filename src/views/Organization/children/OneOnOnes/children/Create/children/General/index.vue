@@ -84,7 +84,7 @@
         </div>
 
         <SearchSelect v-if="showAddObserver" ref="selectObserver" label="Observer" @selectedItem="addObserver"
-          :exclude-user-ids="form.observers" />
+          :exclude-user-ids="[...form.observers, form.leader_user_id, form.member_user_id]" />
       </div>
     </div>
   </div>
@@ -100,7 +100,7 @@ import FormTextarea from '@/components/atomic-design/molecules/FormTextarea.vue'
 import SearchSelect from '@/components/atomic-design/molecules/User/SearchSelect.vue'
 
 //dependencies
-import { computed, nextTick, onMounted, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 
 //types
 import type { User } from '@/types/User/User'
@@ -152,8 +152,6 @@ function removeMember() {
 async function addObserver(user: User) {
   props.form.observer_users.push(user)
   props.form.observers.push(user.user_id)
-
-  await nextTick()
 
   selectObserver.value.clear()
 }
