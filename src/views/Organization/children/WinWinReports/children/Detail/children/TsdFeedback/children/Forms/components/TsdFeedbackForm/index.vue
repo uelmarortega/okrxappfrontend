@@ -7,6 +7,11 @@
       <div>
         {{ form.title }}
       </div>
+      <div class="ml-5">
+        <Button @click="copyLink" color="light" class="!rounded-full" size="sm" v-tippy="'<div class=\'text-center\'><div>Copy Link</div><div class=\'text-sm\'>(Only those assigned can access this link.)</div></div>'">
+          <Fa :icon="['fal', 'link']" />
+        </Button>
+      </div>
       <div class="ml-5" v-if="!tsdFeedbackForm.is_auto_assign_member">
         <button
           :class="isShowAssignees ? 'bg-gray-300' : ''"
@@ -32,9 +37,13 @@
 <script setup lang="ts">
 // npm dependencies
 import { computed, type PropType, ref } from 'vue'
+import useClipboard from 'vue-clipboard3';
+import { Button } from 'flowbite-vue'
+import { useRouter } from 'vue-router';
 
 // types
 import type { TsdFeedbackForm } from '@/types/TsdFeedback/TsdFeedbackForm'
+import type { WinWinReport } from '@/types/WinWinReport/WinWinReport';
 
 // stores
 import { formStore } from '@/stores/form/form'
@@ -45,11 +54,17 @@ import TsdFeedbackFormUser from './components/TsdFeedbackFormUser/index.vue'
 import Assignees from './components/Assignees/index.vue'
 
 const props = defineProps({
+  winWinReport: {
+    type: Object as PropType<WinWinReport>,
+    required: true
+  },
   tsdFeedbackForm: {
     type: Object as PropType<TsdFeedbackForm>,
     required: true
   }
 })
+
+const router = useRouter()
 
 // states
 const isShowAssignees = ref(false)
@@ -63,4 +78,13 @@ const tsdFeedbackFormUsers = computed(() =>
     (i) => i.tsd_feedback_form_id === props.tsdFeedbackForm.tsd_feedback_form_id
   )
 )
+
+// methods
+function copyLink() {
+  useClipboard().toClipboard(import.meta.env.VITE_APP_URL+router.resolve({ name: 'tsd_feedback_form', params: { win_win_report_id: props.winWinReport.win_win_report_id, tsd_feedback_form_id: props.tsdFeedbackForm.tsd_feedback_form_id } }).href)
+
+  toast.success('Link copied', {
+    position: 'top-right',
+  })
+}
 </script>

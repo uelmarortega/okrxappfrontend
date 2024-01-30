@@ -1,6 +1,6 @@
 <template>
   <div :class="parseStatus(status)" class="__report-status">
-    {{ status }}
+    {{ status == SessionStatus.Ended ? 'completed' : (status == SessionStatus.Pending ? 'on-schedule' : status) }}
   </div>
 </template>
 
@@ -8,10 +8,14 @@
 // npm dependencies
 import { computed, type PropType } from 'vue';
 
+// enums
+import SessionStatus from '@/enum/modules/session/SessionStatus'
+
 // types
 import type { Retrospective } from '@/types/Retrospective/Retrospective';
 import useSession from '@/composables/utils/Session/useSession';
 import Model from '@/enum/modules/Model';
+
 
 const props = defineProps({
   retrospective: {

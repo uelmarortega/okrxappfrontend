@@ -12,7 +12,7 @@
         <div class="ml-auto mb-2">
           <BrainstormTimer :timerable-id="huddle.huddle_id" :timerable-type="Model.Huddle" />
         </div>
-        <TImerProgress :timerable-id="huddle.huddle_id" :timerable-type="Model.Huddle" />
+        <TimerProgressLine :timerable-id="huddle.huddle_id" :timerable-type="Model.Huddle" />
       </div>
       <div class="border-b border-gray-300 flex items-center">
         <OkrxableSelector :filter="filter" @option-selected="create" />
@@ -30,23 +30,26 @@
         </div>
         <div class="ml-auto flex">
           <TimeLeft class="mr-2" :timerable-id="huddle.huddle_id" :timerable-type="Model.Huddle" />
-          <Redo :timerable-id="huddle.huddle_id" :timerable-type="Model.Huddle"/>
+          <Redo :timerable-id="huddle.huddle_id" :timerable-type="Model.Huddle" />
         </div>
       </div>
       <TopLevelOkrs :huddle="huddle" />
       <div class="grow relative">
-        <CustomScrollbar v-show="view == 'active'"
-          class="!absolute w-full h-full pb-[500px] p-3 border-gray-300">
-          <Brainstorm v-if="huddle.huddle_id" v-show="filter.okrxable_type === 'team'" ref="huddleBrainstorm"
-            :okrxable-id="huddle.huddle_id" okrxable-type="huddle" :mode="brainstormMode" />
-          <Brainstorm v-if="sessionStore().meta?.current_user_id" v-show="filter.okrxable_type === 'user'"
-            ref="userBrainstorm" :okrxable-id="sessionStore().meta?.current_user_id" okrxable-type="user"
-            :mode="brainstormMode" />
+        <CustomScrollbar v-show="view == 'active'" class="!absolute w-full h-full border-gray-300">
+          <div class="pb-[500px] p-3">
+            <Brainstorm v-if="huddle.huddle_id" v-show="filter.okrxable_type === 'team'" ref="huddleBrainstorm"
+              :okrxable-id="huddle.huddle_id" okrxable-type="huddle" :mode="brainstormMode" />
+            <Brainstorm v-if="sessionStore().meta?.current_user_id" v-show="filter.okrxable_type === 'user'"
+              ref="userBrainstorm" :okrxable-id="sessionStore().meta?.current_user_id" okrxable-type="user"
+              :mode="brainstormMode" />
+          </div>
         </CustomScrollbar>
-        <RetiredOkrxs v-if="view == 'retired'" />
+        <RetiredOkrxs v-if="view == 'retired'"
+          :okrxable-id="filter.okrxable_type === 'team' ? huddle.huddle_id : sessionStore().meta?.current_user_id"
+          :okrxable-type="filter.okrxable_type === 'team' ? 'huddle' : 'user'" />
       </div>
     </div>
-    <div class="ml-auto bg-white border-l w-[400px] sidebar-content">
+    <div class="ml-auto bg-white border-l w-[350px] xxl:w-[400px] sidebar-content">
       <ChatGptGenerationPanel class="h-full" :okrxableType="filter.okrxable_type === 'team' ? 'huddle' : 'user'"
         :huddle="huddle" v-if="currentSidebarContent === 'chatgpt'" />
       <OkrxDisplays v-else class="h-full" :huddle="huddle" :okrxable-type="filter.okrxable_type" />
@@ -79,10 +82,10 @@ import RetiredOkrxs from './components/RetiredOkrxs.vue'
 import OkrxableSelector from './components/OkrxableSelector.vue'
 import OkrxDisplays from './components/OkrxDisplays/index.vue'
 import BrainstormTimer from './components/BrainstormTimer/index.vue'
-import TImerProgress from './components/BrainstormTimer/components/TImerProgress.vue'
 import TimeLeft from './components/BrainstormTimer/components/TimeLeft.vue'
 import Redo from './components/BrainstormTimer/components/Redo.vue'
 import TopLevelOkrs from './components/TopLevelOkrs/index.vue'
+import TimerProgressLine from './components/BrainstormTimer/components/TimerProgressLine.vue'
 
 defineProps({
   huddle: {

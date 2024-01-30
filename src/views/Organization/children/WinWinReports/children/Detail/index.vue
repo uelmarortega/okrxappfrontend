@@ -20,20 +20,17 @@
                     </div>
                     <div class="ml-auto flex items-center">
                       <SessionTimer class="mr-3" />
-                      <CompleteWinWinVue class="mr-2" :win-win-report="winWinReport"/>
+                      <CompleteWinWinVue class="mr-2" :win-win-report="winWinReport" />
                       <div>
-                        <Button v-if="useWinWinReport().checkIfAuthCanEdit(winWinReport)" :to="{ name: 'win_win_reports.edit', params: { win_win_report_id: winWinReport.win_win_report_id } }" variant="light" class="mr-2">
+                        <Button v-if="useWinWinReport().checkIfAuthCanEdit(winWinReport)"
+                          :to="{ name: 'win_win_reports.edit', params: { win_win_report_id: winWinReport.win_win_report_id } }"
+                          variant="light" class="mr-2">
                           <Fa :icon="['fal', 'pen']" class="mr-2" />
                           Edit
                         </Button>
                       </div>
-                      <SessionControls
-                        v-if="role"
-                        :role="role"
-                        :sessionableId="winWinReport.win_win_report_id"
-                        sessionableType="win_win_report"
-                        isNotRecurring
-                      />
+                      <SessionControls v-if="role" :role="role" :sessionableId="winWinReport.win_win_report_id"
+                        sessionableType="win_win_report" isNotRecurring />
                     </div>
                   </div>
                   <div class="flex border-b">
@@ -165,6 +162,8 @@ function fetch() {
       eager_loads: [
         'user.profile',
         'user.employmentProfile',
+        'user.loveLanguage',
+        'user.birdProfile',
         'facilitator.profile',
         'winWinReportClient',
         'videoRoom',

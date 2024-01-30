@@ -42,6 +42,8 @@ import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
 // relative components
 import OkrxDisplayVue from './components/OkrxDisplay/index.vue'
 import useOkrxDisplaySort from '@/composables/utils/Okrx/OkrxDisplay/useOkrxDisplaySort'
+import { huddleStore } from '@/stores/huddle/huddle'
+import Model from '@/enum/modules/Model'
 
 const props = defineProps({
   okrxDisplayableId: {
@@ -128,7 +130,8 @@ function fetch() {
         okrx_displayable_type: props.okrxDisplayableType,
         type: props.okrxDisplayType,
         eager_loads: ['okrx.okrxEntries', 'okrx.okrxWaypoints'],
-        owner_id: props.ownerId
+        owner_id: props.ownerId,
+        not_paginated: true
       },
       use_fetch_history: true
     })
@@ -139,6 +142,13 @@ function fetch() {
         display.value.closest('.ps').scrollTop = 0
       })
     })
+
+  if (props.okrxDisplayableType === Model.Huddle) {
+    huddleStore().find(props.okrxDisplayableId, {
+      huddle_id: props.okrxDisplayableId,
+      eager_loads: ['authHuddleUser']
+    }, null, true)
+  }
 }
 
 watch(

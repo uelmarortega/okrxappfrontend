@@ -11,7 +11,7 @@
           </p>
         </div>
         <div v-if="isClicked" class="relative grow">
-          <input ref="user_input" type="text" v-model="search" @focus="getUsers" @keydown.enter="enter"
+          <input ref="user_input" type="text" v-model="search" @input="userSearch(($event.target as HTMLInputElement).value)" @focus="fetchUsers" @keydown.enter="enter"
             class="w-full text-base p-1 border-x-0 border-t-0 border-b border-gray-300 focus:border-x-0 focus:border-t-0 focus:border-b focus:border-gray-300 focus:ring-0" />
           <Spinner class="absolute right-0 top-2" v-if="isLoading" />
         </div>
@@ -36,8 +36,8 @@
             <div class="p-2 flex gap-x-2">
               <UserAvatar id="add-members" class="text-base font-semibold !text-gray-500" :size="42" :user="user" />
               <div>
-                <p class="text-gray-700 font-semibold leading-normal">{{ user.profile.full_name }}</p>
-                <p class="text-sm text-gray-500">{{ user.profile.role ? user.profile.role : 'Unassigned' }}</p>
+                <p class="text-gray-700 font-semibold leading-normal">{{ user.profile?.full_name }}</p>
+                <p class="text-sm text-gray-500">{{ user.profile?.role ? user.profile?.role : 'Unassigned' }}</p>
               </div>
             </div>
           </div>
@@ -47,14 +47,19 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
+//components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 import { Spinner } from 'flowbite-vue'
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 
+//utils
 import { computed, nextTick, onMounted, ref } from 'vue'
 import { userStore } from '@/stores/user'
-import { onClickOutside } from '@vueuse/core'
+import { onClickOutside, useDebounceFn } from '@vueuse/core'
+
+//types
+import type { User } from '@/types/User/User'
 
 const props = defineProps({
   label: {
@@ -75,10 +80,10 @@ const emit = defineEmits(['userSelect'])
 const isClicked = ref(false)
 const showResults = ref(false)
 const duration = ref(2)
-const search = ref(null)
-const users = ref(null)
+const search = ref('')
+const users = ref<User[] | null>(null)
 const results = ref(null)
-const user_input = ref(null)
+const user_input = ref<HTMLInputElement | null>(null)
 const isLoading = ref(false)
 
 onMounted(() => {
@@ -92,20 +97,26 @@ onMounted(() => {
 onClickOutside(results, handleClickOutside)
 
 const filteredUsers = computed(() => {
-  if (props.selectedUsers.length && users.value) {
-    return users.value.filter((i) => !props.selectedUsers.includes(i.user_id))
+  if (props.selectedUsers?.length && users.value) {
+    return users.value.filter((i) => !props.selectedUsers?.includes(i.user_id))
   }
 
   return users.value
 })
 
+const userSearch = useDebounceFn((search_string) => {
+  search.value = search_string
+
+  fetchUsers()
+}, 500)
+
 async function handleClick() {
   isClicked.value = true
   await nextTick()
-  user_input.value.focus()
+  user_input.value?.focus()
 }
 
-async function handleClickOutside(event) {
+async function handleClickOutside(event: any) {
   await nextTick()
   if (event.target.tagName === 'INPUT' || document.activeElement === user_input.value) {
     return
@@ -114,8 +125,30 @@ async function handleClickOutside(event) {
   reset()
 }
 
+function enter(event: { preventDefault: () => void; stopPropagation: () => void }) {
+  event.preventDefault()
+  event.stopPropagation()
+
+  fetchUsers()
+}
+
+function selectUser(user: User) {
+  emit('userSelect', {
+    ...user,
+    report_minutes: props.hasDuration ? duration.value : null
+  })
+  reset()
+}
+
+function reset() {
+  isClicked.value = false
+  showResults.value = false
+  search.value = ''
+}
+
 function fetchUsers() {
   isLoading.value = true
+  showResults.value = true
 
   userStore()
     .get({
@@ -130,34 +163,5 @@ function fetchUsers() {
     .finally(() => {
       isLoading.value = false
     })
-}
-
-function getUsers() {
-  showResults.value = true
-
-  if (!users.value) {
-    fetchUsers()
-  }
-}
-
-function enter(event) {
-  event.preventDefault()
-  event.stopPropagation()
-
-  fetchUsers()
-  search.value = ''
-}
-
-function selectUser(user) {
-  emit('userSelect', {
-    ...user,
-    report_minutes: props.hasDuration ? duration.value : null
-  })
-  reset()
-}
-
-function reset() {
-  isClicked.value = false
-  showResults.value = false
 }
 </script>

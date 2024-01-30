@@ -31,16 +31,8 @@
           <div class="py-2 whitespace-nowrap pr-4">Measurement Type</div>
         </td>
         <td class="flex">
-          <div
-            v-for="measurement_type in measurementTypes"
-            :key="measurement_type.value"
-            class="mr-4"
-          >
-            <Radio
-              v-model="form.measurement_type"
-              :label="measurement_type.text"
-              :value="measurement_type.value"
-            />
+          <div v-for="measurement_type in measurementTypes" :key="measurement_type.value" class="mr-4">
+            <Radio v-model="form.measurement_type" :label="measurement_type.text" :value="measurement_type.value" />
           </div>
         </td>
       </tr>
@@ -59,43 +51,24 @@
           </div>
           <div class="mt-3">
             <label class="relative inline-flex items-center cursor-pointer">
-              <input
-                v-model="form.enable_stretch_target"
-                type="checkbox"
-                value=""
-                class="sr-only peer"
-              />
+              <input v-model="form.enable_stretch_target" type="checkbox" value="" class="sr-only peer" />
               <div
-                class="w-9 h-5 bg-gray-400 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600"
-              ></div>
-              <span class="ml-3 text-sm font-medium text-gray-900 dark:text-gray-300"
-                >Enable stretch target</span
-              >
+                class="w-9 h-5 bg-gray-400 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600">
+              </div>
+              <span class="ml-3 text-sm font-medium text-gray-900 dark:text-gray-300">Enable stretch target</span>
             </label>
             <!-- <b-form-checkbox v-model="form.enable_stretch_target" name="check-button" switch>
                 Enable stretch target
               </b-form-checkbox> -->
             <div class="flex mt-1" v-if="form.enable_stretch_target">
               <div>
-                <FormInput
-                  size="sm"
-                  :form="form"
-                  field="stretch_target_from"
-                  type="number"
-                  style="width: 200px"
-                  placeholder="X"
-                />
+                <FormInput size="sm" :form="form" field="stretch_target_from" type="number" style="width: 200px"
+                  placeholder="X" />
               </div>
               <div class="px-3 py-2">to</div>
               <div>
-                <FormInput
-                  size="sm"
-                  :form="form"
-                  field="stretch_target_to"
-                  type="number"
-                  style="width: 200px"
-                  placeholder="Y"
-                />
+                <FormInput size="sm" :form="form" field="stretch_target_to" type="number" style="width: 200px"
+                  placeholder="Y" />
               </div>
             </div>
           </div>
@@ -107,13 +80,7 @@
         </td>
         <td class="align-top">
           <div class="py-2">
-            <FormInput
-              size="sm"
-              type="date"
-              class="mb-0 text-right"
-              :form="form"
-              field="start_date"
-            />
+            <FormInput size="sm" type="date" class="mb-0 text-right" :form="form" field="start_date" />
           </div>
         </td>
       </tr>
@@ -123,13 +90,7 @@
         </td>
         <td class="align-top">
           <div class="py-2">
-            <FormInput
-              size="sm"
-              type="date"
-              class="mb-0 text-right"
-              :form="form"
-              field="end_date"
-            />
+            <FormInput size="sm" type="date" class="mb-0 text-right" :form="form" field="end_date" />
           </div>
         </td>
       </tr>
@@ -195,6 +156,11 @@ const measurementTypes = computed(() => [
 // methods
 function submit() {
   okrxStore().patch(props.okrx.okrx_id, form.value)
+    .then(() => {
+      toast.success('Scoreboard updated successfully.', {
+        position: 'top-right',
+      })
+    })
 }
 
 onMounted(() => {

@@ -1,8 +1,15 @@
 <template>
   <div class="flex flex-col">
-    <div class="border-b px-3 py-2 font-semibold">
-      <ChatGptIcon class="success inline-block dark mr-2" isActive width="20" />
-      Chat GPT Suggestions
+    <div class="border-b p-3 font-semibold flex items-center">
+      <ChatGptIcon class="success dark mr-2" isActive width="20" />
+      <div>
+        Chat GPT Suggestions
+      </div>
+      <div class="ml-auto" v-if="view === 'x-factor'" @click="cancelXFactorGeneration">
+        <Button size="sm" v-tippy="'Back to Goals suggestions.'">
+          <Fa :icon="['fal', 'arrow-left']"  />
+        </Button>
+      </div>
     </div>
     <div class="grow">
       <ObjectiveKeyResultGenerator v-show="view == 'okr'" class="grow" :user="user"
@@ -16,6 +23,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { ref, type PropType, computed } from 'vue';
+import { Button } from 'flowbite-vue'
 
 // custom types
 import type { Huddle } from '@/types/Huddle/Huddle';
@@ -55,5 +63,9 @@ const user = computed(() => {
 function generateXFactors(data: any) {
   view.value = 'x-factor'
   xFactorGenerator.value?.generateXFactors(data)
+}
+function cancelXFactorGeneration() {
+  view.value = 'okr'
+  xFactorGenerator.value?.cancelCurrentRequest()
 }
 </script>

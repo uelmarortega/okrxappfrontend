@@ -3,6 +3,24 @@
     <div class="mx-auto max-w-[800px] p-4 py-6">
       <div class="mb-3 bg-white p-3 border rounded">
         <div class="font-semibold mb-4">Scoreboard Settings</div>
+        <div v-if="okrx.type === OkrxType.Okr" class="mb-6">
+          <h5 class="text-gray-800 font-bold text-[15px] mb-3">Key Result Progress Value</h5>
+          <Radio name="progress_type" v-model="form.progress_type" :checked="okrx.progress_type === 'manual'"
+            value="manual">
+            <p class="text-base font-bold text-gray-800">Manual Entry</p>
+          </Radio>
+          <div class="text-muted text-sm mb-3 ml-6 mt-1">
+            Allow owners to manually enter progress values at any point of the duration
+          </div>
+          <Radio name="progress_type" v-model="form.progress_type" :checked="okrx.progress_type === 'cumulative'"
+            value="cumulative" :disabled="!okrx.is_allowed_for_cumulative_average">
+            <p class="text-base font-bold text-gray-800">Cumulative Average Value</p>
+          </Radio>
+          <div class="text-muted text-sm mb-3 ml-6 mt-1">
+            The progress value of the Key Result is automatically calculated from the average
+            of its xFactors. This option is not applicable to Key Results within the number/integer value.
+          </div>
+        </div>
         <div class="text text-gray-700 mb-2">Tolerance Display</div>
         <div class="flex items-center gap-3">
           <FormInput size="sm" :form="form" field="warning_tolerance_from" />
@@ -36,9 +54,11 @@ import { okrxStore } from '@/stores/okrx/okrx'
 // common components
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import Button from '@/components/atomic-design/atoms/Button.vue'
+import Radio from '@/components/atomic-design/atoms/Radio.vue'
 
 // relative components
 import Retire from './components/Retire.vue'
+import OkrxType from '@/enum/modules/okrx/OkrxType'
 
 const props = defineProps({
   okrx: {
@@ -51,13 +71,19 @@ const props = defineProps({
 const form = ref<Form>(
   new Form({
     warning_tolerance_from: null,
-    warning_tolerance_to: null
+    warning_tolerance_to: null,
+    progress_type: null
   })
 )
 
 // methods
 function submit() {
   okrxStore().patch(props.okrx.okrx_id, form.value)
+    .then(() => {
+      toast.success('Scoreboard updated successfully.', {
+        position: 'top-right',
+      })
+    })
 }
 
 onMounted(() => {

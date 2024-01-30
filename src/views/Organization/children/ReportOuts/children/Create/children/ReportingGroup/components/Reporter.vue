@@ -78,8 +78,8 @@ import Groups from './Groups.vue'
 //vue
 import { computed, ref, type PropType } from 'vue'
 
-interface Reporters {
-  children?: Array<Reporters>
+interface Reporter {
+  children?: Array<Reporter>
   name?: string
   reporter?: any
   reporter_id: number
@@ -89,10 +89,12 @@ interface Reporters {
 
 const props = defineProps({
   reporters: {
-    type: Object as PropType<Reporters>,
+    type: Object as PropType<Reporter>,
     required: true
   }
 })
+
+defineEmits(['moveup', 'movedown', 'remove'])
 
 const isAddingAChild = ref(false)
 const reporterTypeName = computed(() => {
@@ -107,8 +109,10 @@ const reporterTypeName = computed(() => {
 })
 
 function handleSelected(reporter: any) {
-  props.reporters.children?.push(reporter)
-  isAddingAChild.value = false
+  if (!props.reporters.children?.find((current_reporter: Reporter) => current_reporter.reporter_id === reporter.reporter_id && current_reporter.reporter_type === reporter.reporter_type)) {
+    props.reporters.children?.push(reporter)
+    isAddingAChild.value = false
+  }
 }
 
 function handleRemove(child_reporter: any) {
