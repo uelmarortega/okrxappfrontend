@@ -3,18 +3,7 @@
     <div class="absolute top-[50%] translate-y-[-50%] left-2">
       <ObjectiveIcon v-tippy="'Objective'" />
     </div>
-    <input
-      :class="inputClass"
-      v-model="form.objective_statement"
-      type="text"
-      @change="submit"
-      name="objective_statement"
-      @keydown.enter="$emit('showKeyResult')"
-      :style="{ paddingRight: `${paddingRight}px` }"
-      class="pl-8 p-1 bg-transparent border-0 border-gray-300 text-gray-900 text-sm rounded focus:ring-blue-300 focus:border-blue-500 block w-full dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-300 dark:focus:border-blue-500"
-      placeholder="Type your Objective here"
-      required
-    />
+    <ObjectiveStatementInput :input-class="inputClass" :paddingRight="paddingRight" :okrx="okrx" @showKeyResult="$emit('showKeyResult')" />
     <div class="options absolute right-[10px] top-[50%] translate-y-[-50%]">
       <div class="flex space-x-3">
         <button
@@ -33,13 +22,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, onMounted, ref, watch, type PropType } from 'vue'
-
-// lib
-import Form from '@/lib/Form'
-
-// store
-import { okrxStore } from '@/stores/okrx/okrx'
+import { computed, ref, type PropType } from 'vue'
 
 // types
 import type { OkrxDisplay } from '@/types/Okrx/OkrxDisplay'
@@ -49,6 +32,7 @@ import type { Okrx } from '@/types/Okrx/Okrx'
 import ObjectiveIcon from '@/components/atomic-design/atoms/icons/okrx/Objective.vue'
 import KeyResultIcon from '@/components/atomic-design/atoms/icons/okrx/KeyResult.vue'
 import Comments from '@/components/atomic-design/molecules/Okrx/Brainstorm/components/Okrx/components/ObjectiveStatement/components/Comments/index.vue'
+import ObjectiveStatementInput from '@/components/atomic-design/molecules/Okrx/Brainstorm/components/Okrx/components/ObjectiveStatement/components/ObjectiveStatementInput.vue'
 
 // relative components
 import Options from './components/Options.vue'
@@ -78,12 +62,6 @@ const props = defineProps({
 defineEmits(['showKeyResult', 'showXFactor'])
 
 // state
-const form = ref(
-  new Form({
-    objective_statement: null,
-    type: 'okr'
-  })
-)
 const options = ref<InstanceType<typeof Options>>()
 
 // computed
@@ -115,23 +93,9 @@ const paddingRight = computed(() => {
 })
 
 // methods
-function submit() {
-  okrxStore().patch(props.okrx.okrx_id, form.value)
-}
 function edit(view: string) {
   options.value?.editOkrx(view)
 }
-
-onMounted(() => {
-  form.value.fill(props.okrx)
-})
-
-watch(
-  () => props.okrx.objective_statement,
-  () => {
-    form.value.fill(props.okrx)
-  }
-)
 
 defineExpose({
   edit

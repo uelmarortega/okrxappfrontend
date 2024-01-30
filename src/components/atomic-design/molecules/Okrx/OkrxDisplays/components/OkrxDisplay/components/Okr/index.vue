@@ -40,7 +40,7 @@ const props = defineProps({
 // state
 const isKeyResultVisible = ref(false)
 const isXFactorsVisible = ref(false)
-const keyResult: any = ref(null)
+const keyResult = ref<InstanceType <typeof KeyResult>>()
 const xFactorsVue: any = ref(null)
 const objectiveStatement = ref<InstanceType <typeof ObjectiveStatement>>()
 
@@ -57,7 +57,7 @@ function focusOnKeyResult() {
   isKeyResultVisible.value = true
 
   nextTick(() => {
-    keyResult.value.focus()
+    keyResult.value?.focus()
   })
 }
 

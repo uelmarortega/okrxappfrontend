@@ -10,34 +10,23 @@
     <div class="absolute top-[50%] translate-y-[-50%] left-2">
       <KeyResultIcon v-tippy="'Key Result'" />
     </div>
-    <input
-      @change="submit"
-      ref="input"
-      v-model="form.key_result_statement"
-      type="text"
-      class="pl-8 bg-transparent border-0 border-gray-300 text-gray-900 text-sm rounded rounded-t-none focus:ring-blue-300 focus:border-blue-500 block w-full p-1 px-3 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-300 dark:focus:border-blue-500"
-      placeholder="Type your Key Result here"
-      required
-    />
+    <KeyResultStatement ref="keyResultStatement" :okrx="okrx" @enter="$emit('enter')" />
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { onMounted, ref, watch, type PropType } from 'vue'
+import { ref, type PropType } from 'vue'
 
-// lib
-import Form from '@/lib/Form'
-
-// store
-import { okrxStore } from '@/stores/okrx/okrx'
+// custom types
+import type { Okrx } from '@/types/Okrx/Okrx'
 
 // common components
 import KeyResultIcon from '@/components/atomic-design/atoms/icons/okrx/KeyResult.vue'
 import CumulativeAverageIcon from '@/components/atomic-design/atoms/icons/okrx/CumulativeAverage.vue'
 import CardDisplay from '@/components/atomic-design/molecules/Okrx/CardDisplay/index.vue'
-import type { Okrx } from '@/types/Okrx/Okrx'
+import KeyResultStatement from '@/components/atomic-design/molecules/Okrx/Brainstorm/components/Okrx/components/KeyResult/components/KeyResultStatement.vue'
 
-const props = defineProps({
+defineProps({
   okrx: {
     type: Object as PropType<Okrx>,
     required: true
@@ -45,34 +34,12 @@ const props = defineProps({
 })
 
 // state
-const input: any = ref(null)
-const form: any = ref(
-  new Form({
-    key_result_statement: null,
-    type: 'okr'
-  })
-)
+const keyResultStatement = ref<InstanceType <typeof KeyResultStatement>>()
 
-// methods
-function submit() {
-  okrxStore().patch(props.okrx.okrx_id, form.value)
-}
-
+// functions
 function focus() {
-  var _input = input.value as HTMLElement
-  _input.focus()
+  keyResultStatement.value?.focus()
 }
-
-onMounted(() => {
-  form.value.fill(props.okrx)
-})
-
-watch(
-  () => props.okrx.objective_statement,
-  () => {
-    form.value.fill(props.okrx)
-  }
-)
 
 defineExpose({
   focus

@@ -5,6 +5,9 @@ import { okrxWaypointStore } from './okrx_waypoint'
 import { okrxEntryStore } from './okrx_entry'
 import type { Okrx } from '@/types/Okrx/Okrx'
 import type { Ref } from 'vue'
+import Model from '@/enum/modules/Model'
+import { huddleStore } from '../huddle/huddle'
+import { userStore } from '../user'
 
 export const okrxStore = defineStore('okrx', () => {
   const crud = useCrud({
@@ -13,7 +16,7 @@ export const okrxStore = defineStore('okrx', () => {
       path: 'okrxs'
     },
     allowComplexProps: ['frequency_days'],
-    seedRelatedModels: (okrx: Okrx) => {
+    seedRelatedModels: (okrx) => {
       if (okrx.okrx_waypoints) {
         okrxWaypointStore().merge(okrx.okrx_waypoints)
       }
@@ -28,6 +31,17 @@ export const okrxStore = defineStore('okrx', () => {
 
       if (okrx.xfactors) {
         okrxStore().merge(okrx.xfactors)
+      }
+
+      if (okrx.okrxable) {
+        switch (okrx.okrxable_type) {
+          case Model.Huddle:
+            huddleStore().insert(okrx.okrxable)
+            break
+          case Model.User:
+            userStore().insert(okrx.okrxable)
+            break
+        }
       }
     }
   })
