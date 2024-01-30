@@ -1,7 +1,7 @@
 <template>
   <div class="mt-3">
     <!-- @vue-ignore -->
-    <Session :session="session" v-for="session in sessions" :key="session.session_id" />
+    <Session :session="session" v-for="session in computedOneOnOneSessions" :key="session" />
     <div v-if="currentPage < lastPage" class="text-center">
       <button v-if="!busy" class="text-muted text-gray-500 underline" @click="loadMore()">{{ leftToLoad }}
         more</button>
@@ -37,13 +37,24 @@ const props = defineProps({
 const busy = ref(false)
 const currentDate = ref(new Date())
 const meta = ref({})
+const oneOnOneSessions = ref([])
 
 // computed
-const sessions = computed(() => sessionStore().entries.filter(i =>
-  i.status != 'pending' && i.status != 'missed'
-  && i.sessionable_id == props.oneOnOne.one_on_one_id
-  && i.sessionable_type == 'one_on_one'
-).sort((a, b) => parseISO(b.session_date).getTime() - parseISO(a.session_date).getTime()))
+
+
+// const computedOneOnOneSessions = computed(() => sessionStore().entries.filter(i =>
+//   i.status != 'pending' && i.status != 'missed'
+//   && i.sessionable_id == props.oneOnOne.one_on_one_id
+//   && i.sessionable_type == 'one_on_one'
+// ).sort((a, b) => parseISO(b.session_date).getTime() - parseISO(a.session_date).getTime()))
+
+
+const computedOneOnOneSessions = computed(() => {
+  // @ts-ignore
+  return oneOnOneSessions.value.filter(i => i.status != 'pending' && i.status != 'missed').sort((a: any, b: any) => {
+    return parseISO(b.session_date).getTime() - parseISO(a.session_date).getTime()
+  })
+})
 
 // methods
 function fetch(page = 1) {
@@ -53,11 +64,16 @@ function fetch(page = 1) {
       page: page,
       sessionable_id: props.oneOnOne.one_on_one_id,
       sessionable_type: 'one_on_one',
-      eager_loads: ['attendances.user.profile'],
+      eager_loads: ['attendances.user.profile', 'timers'],
     }
   }).then((data => {
     busy.value = false
     meta.value = data.meta
+    // @ts-ignore
+    oneOnOneSessions.value = [
+      ...oneOnOneSessions.value,
+      ...data.data
+    ]
   }))
 }
 

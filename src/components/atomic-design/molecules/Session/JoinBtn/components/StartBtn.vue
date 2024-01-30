@@ -1,9 +1,10 @@
 <template>
-  <button v-if="!readonly" @click="submit"
-    class="mr-2 whitespace-nowrap py-[0.30rem] px-[0.6rem] text-[12px] w-full border border-success text-white focus:ring-green-300 focus:outline-none focus:ring-2 rounded text-center bg-success">
-    <Fa class="mr-2" :icon="['fal', 'circle-play']" />
-    Start
-  </button>
+  <div>
+    <div class="__start __report-status" @click="submit" v-if="!readonly">
+      <Fa class="mr-2" :icon="['fal', 'circle-play']" />
+      Start
+    </div>
+  </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
@@ -103,3 +104,21 @@ function goToRoom() {
   return router.push(link.value)
 }
 </script>
+
+<style lang="scss" scoped>
+.__report-status {
+  padding: 0.15rem 0.5rem;
+  border-radius: 3px;
+  text-align: center;
+  text-transform: capitalize;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+
+  &.__start {
+    color: #ffffff;
+    border: 1px solid #34d188;
+    background-color: #34d188;
+  }
+}
+</style>

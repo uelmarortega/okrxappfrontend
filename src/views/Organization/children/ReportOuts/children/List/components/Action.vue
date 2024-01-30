@@ -3,7 +3,7 @@
     <JoinBtn :sessionableId="reportOut.report_out_id" :sessionableType="Model.ReportOut" isNotRecurring
       sessionName="Report Out" />
     <router-link :to="{ name: 'report_out', params: { report_out_id: reportOut.report_out_id } }"
-      class="whitespace-nowrap border px-3 py-1 rounded text-primary bg-white ml-2">
+      class="whitespace-nowrap border px-[0.5rem] py-[0.15rem] rounded text-primary bg-white ml-2 font-medium !text-[12px]">
       View
       <Fa class="ml-2" :icon="['fal', 'arrow-right']" />
     </router-link>
