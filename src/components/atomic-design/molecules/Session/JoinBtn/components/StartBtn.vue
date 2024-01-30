@@ -1,9 +1,9 @@
 <template>
   <div>
-    <div class="__start __report-status" @click="submit" v-if="!readonly">
+    <button class="__start __report-status" @click="submit" v-if="!readonly">
       <Fa class="mr-2" :icon="['fal', 'circle-play']" />
       Start
-    </div>
+    </button>
   </div>
 </template>
 <script setup lang="ts">
