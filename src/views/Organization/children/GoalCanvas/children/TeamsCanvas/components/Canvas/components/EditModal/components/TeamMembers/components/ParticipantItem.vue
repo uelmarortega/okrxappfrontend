@@ -97,7 +97,8 @@ function removeParticipantAlert() {
     allowOutsideClick: () => !Swal.isLoading()
   }).then((action) => {
     if (action.isConfirmed) {
-      emit('removeParticipant', props.participant)
+      huddleUserStore().delete(props.participant.huddle_user_id)
+      emit('removeParticipant',props.participant.huddle_user_id)
       Swal.close()
     }
   })
