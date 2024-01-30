@@ -6,7 +6,7 @@
         <label for="review_type" class="text-[.875rem] text-gray-600 font-normal leading-normal">
           Select from template
         </label>
-        <Select v-model="form.tsd_feedback_id" :options="template_options" disabled />
+        <Select v-model="form.tsd_feedback.tsd_feedback_id" :options="template_options" disabled />
       </div>
 
       <div class="space-y-1">
