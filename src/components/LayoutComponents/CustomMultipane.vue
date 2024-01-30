@@ -53,7 +53,7 @@ export default {
     forceMinimized() {
       return this.isInitialized && this.$route.matched.some(
         ({ name }) =>
-          name == 'huddle' || name == 'huddles.weekly_planner' || name == 'one_on_ones.detail' || name == 'report_out'
+          name == 'huddle' || name == 'huddles.weekly_planner' || name == 'one_on_one' || name == 'report_out'
       )
     }
   },
@@ -207,7 +207,7 @@ export default {
     }, 500)
 
     this.fetchCookies()
-    
+
     setTimeout(() => {
       this.isInitialized = true
     }, 100)

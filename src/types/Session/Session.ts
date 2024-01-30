@@ -16,7 +16,7 @@ type Session = {
   is_latest_of_the_day: string
   meta: any
   session_date: string,
-  coaching_log: any
+  coaching_log: any,
 }
 
 export type { Session }

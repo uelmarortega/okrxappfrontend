@@ -1,7 +1,7 @@
 <template>
   <div>
     <UserAvatar v-if="user" :user="user" :size="120" />
-    <div class="mt-3 flex justify-center">
+    <div class="flex justify-center mt-2">
       <BirdProfileIcon class="opacity-40 hover:opacity-100" height="h-4" :user="user" />
       <LoveLanguageIcon height="h-4" :user="user" />
     </div>
