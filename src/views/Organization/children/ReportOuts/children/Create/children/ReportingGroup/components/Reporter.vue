@@ -2,7 +2,7 @@
   <div class="flex items-center px-1 py-2 rounded group hover:bg-gray-100">
     <div class="mr-3">
       <div class="rounded bg-gray-200 text-gray-500 px-2 py-1 whitespace-nowrap">
-        {{ reporterTypeName }}
+        {{ reporterTypeName ?? 'Custom Team' }}
       </div>
     </div>
 
@@ -24,7 +24,7 @@
       {{ reporters.reporter.name }}
     </div>
 
-    <div v-if="reporters.reporter_type === 'custom_team'">
+    <div v-if="reporters.reporter_type === null">
       {{ reporters.name }}
     </div>
 
@@ -38,10 +38,10 @@
         <Fa :icon="['fal', 'trash-alt']" size="xs" />
       </button>
       <div class="px-1">
-        <button type="button" @click="$emit('moveup', reporters)" class="block p-0 leading-none">
+        <button type="button" @click="$emit('moveUp', reporters)" class="block p-0 leading-none">
           <Fa :icon="['fal', 'angle-up']" />
         </button>
-        <button type="button" @click="$emit('movedown', reporters)" class="block p-0 leading-none">
+        <button type="button" @click="$emit('moveDown', reporters)" class="block p-0 leading-none">
           <Fa :icon="['fal', 'angle-down']" />
         </button>
       </div>
@@ -85,7 +85,7 @@ const props = defineProps({
   }
 })
 
-defineEmits(['moveup', 'movedown', 'remove'])
+defineEmits(['moveUp', 'moveDown', 'remove'])
 
 const isAddingAChild = ref(false)
 const reporterTypeName = computed(() => {
@@ -100,10 +100,8 @@ const reporterTypeName = computed(() => {
 })
 
 function handleSelected(reporter: any) {
-  console.log(reporter)
   if (!props.reporters.children?.find((current_reporter: Reporter) => current_reporter.reporter_id === reporter.reporter_id && current_reporter.reporter_type === reporter.reporter_type)) {
-    console.log('has reporter')
-    props.reporters.children?.push(reporter)
+    props.reporters.children?.push({...reporter, sort: props.reporters.children.length + 1})
     isAddingAChild.value = false
   }
 }

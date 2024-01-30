@@ -30,6 +30,9 @@
             </div>
           </div>
         </div>
+        <div v-else>
+          {{ reportOutReporter.name }}
+        </div>
       </div>
     </div>
 

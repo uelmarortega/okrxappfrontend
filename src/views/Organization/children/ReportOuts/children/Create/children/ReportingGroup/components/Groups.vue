@@ -101,7 +101,8 @@ function handleCustomSelect(event: Event) {
     name: name,
     reporter: null,
     reporter_id: null,
-    reporter_type: 'custom_team'
+    children: [],
+    reporter_type: null
   })
 
   customSelect.value.value = ''
