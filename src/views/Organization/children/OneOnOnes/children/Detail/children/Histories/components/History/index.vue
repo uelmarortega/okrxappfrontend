@@ -1,7 +1,7 @@
 <template>
   <div class="mt-3">
     <!-- @vue-ignore -->
-    <Session :session="session" v-for="session in computedOneOnOneSessions" :key="session.session_id" />
+    <Session :session="session" v-for="session in computedOneOnOneSessions" :key="session" />
     <div v-if="currentPage < lastPage" class="text-center">
       <button v-if="!busy" class="text-muted text-gray-500 underline" @click="loadMore()">{{ leftToLoad }}
         more</button>
@@ -50,6 +50,7 @@ const oneOnOneSessions = ref([])
 
 
 const computedOneOnOneSessions = computed(() => {
+  // @ts-ignore
   return oneOnOneSessions.value.filter(i => i.status != 'pending' && i.status != 'missed').sort((a: any, b: any) => {
     return parseISO(b.session_date).getTime() - parseISO(a.session_date).getTime()
   })
@@ -68,6 +69,7 @@ function fetch(page = 1) {
   }).then((data => {
     busy.value = false
     meta.value = data.meta
+    // @ts-ignore
     oneOnOneSessions.value = [
       ...oneOnOneSessions.value,
       ...data.data
