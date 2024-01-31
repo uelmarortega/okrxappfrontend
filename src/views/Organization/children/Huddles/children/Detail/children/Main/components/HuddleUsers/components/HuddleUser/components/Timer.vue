@@ -21,7 +21,7 @@
       </div>
     </div>
     <div v-else v-tippy="{ content: `Allocated Presentation time`, placement: 'top' }">
-      {{ allocatedTime }} {{ allocatedTime > 1 ? 'mins' : 'min' }}
+      {{ allocatedMinutes }} {{ allocatedMinutes > 1 ? 'mins' : 'min' }}
     </div>
   </div>
 </template>
@@ -86,8 +86,6 @@ const progress = computed(() => {
   }
   return _progress
 })
-const allocatedTime = computed(() => props.huddleUser.report_minutes || props.huddle.default_report_minutes_per_member)
-
 
 // states
 const form = ref<Form>(
