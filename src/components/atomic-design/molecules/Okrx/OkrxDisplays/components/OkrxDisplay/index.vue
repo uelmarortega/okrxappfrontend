@@ -93,7 +93,7 @@ function handleSorted(data: OkrxDisplay[]) {
       content: '';
       position: absolute;
       height: 1px;
-      width: 16px;
+      width: 15px;
       --tw-border-opacity: 1;
       background: rgb(216 219 226 / var(--tw-border-opacity));
       left: -15px;

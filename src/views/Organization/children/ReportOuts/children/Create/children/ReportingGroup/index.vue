@@ -62,6 +62,10 @@ function handleSelected(reporter: Reporter) {
 function handleRemove(reporter: Reporter) {
   props.form.reporters = props.form.reporters
     .filter((r: Reporter) => {
+      if (r.reporter_id === null) {
+        return r.name !== reporter.name
+      }
+
       return r.reporter_id !== reporter.reporter_id
     })
     .map((reporter: Reporter, index: number) => {

@@ -68,7 +68,7 @@ const paddingRight = computed(() => {
   &::before {
     content: '';
     position: absolute;
-    left: -12px;
+    left: -14px;
     top: 50%;
     transform: translateY(-50%);
     --tw-border-opacity: 1;
