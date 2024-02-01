@@ -19,7 +19,8 @@
           <div class="space-y-4">
             <div class="space-y-1">
               <label for="company_name" class="text-gray-800 text-base font-bold">Company Name</label>
-              <input type="text" :value="currentOrganization.name" :disabled="isUpdatingOrganization" @keydown.enter.prevent="updateOrganizationName"
+              <input type="text" :value="currentOrganization.name" :disabled="isUpdatingOrganization"
+                @keydown.enter.prevent="updateOrganizationName"
                 class="block w-full h-[33.2px] sm:text-[13px] text-gray-900 border border-gray-300 rounded-md no-focus-visible focus:ring-2 focus:ring-blue-300 disabled:bg-gray-300">
             </div>
             <div class="space-y-1">
@@ -93,7 +94,7 @@ import type { Industry } from '@/types/Industry/Industry'
 interface IsUpdated { is_updated: boolean }
 type CoreValueWithIsUpdated = CoreValue & IsUpdated
 
-const industriesOption = ref([])
+const industriesOption = ref<{ label: string, value: number }[]>([])
 const isUpdatingOrganization = ref(false)
 const coreValuesModal = ref<typeof CoreValuesModal | null>(null)
 const currentOrganization = computed(() => {
@@ -127,6 +128,9 @@ const updateOrganizationName = (event: Event) => {
 }
 
 function handleAddIndustry(industry_id: number) {
+  console.log(industry_id)
+  if (industry_id == 0) { return }
+
   updateOrganization({
     name: currentOrganization.value.name,
     industry_ids: [
@@ -237,6 +241,8 @@ function fetchIndustries() {
       industriesOption.value = industries.data.data.map((industry: Industry) => {
         return { label: industry.primary_name, value: industry.industry_id }
       })
+      industriesOption.value.push({ label: 'Select Industry...', value: 0 })
+      industriesOption.value.sort((a, b) => a.value - b.value)
     })
     .catch((error) => {
       console.log('error fetching industries', error)
