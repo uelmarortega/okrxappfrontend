@@ -1,20 +1,27 @@
 <template>
-  <div v-if="sessionAttendance" class="flex items-center">
-    <div class="text-gray-400 text-sm">{{ allocatedMinutes }} minutes</div>
-    <div v-if="session?.status == SessionStatus.InProgress">
-      <button @click="toggleTimer"
-        class="block relative ml-2 h-[14px] w-[14px] rounded-full text-inherit focus:ring-4 focus:ring-blue-200">
-        <Fa v-if="timer?.status == TimerStatus.InProgress" class="absolute-center text-danger"
-          :icon="['fal', 'circle-stop']" />
-        <div v-else>
-          <Spinner v-if="!timer && form.busy" />
-          <Fa v-else class="absolute-center" :icon="['fal', 'circle-play']" />
-        </div>
-      </button>
+  <div>
+    <div v-if="sessionAttendance" class="flex items-center ">
+      <div v-tippy="{ content: `Allocated Presentation time`, placement: 'top' }" class="text-gray-400">{{
+        allocatedMinutes }} mins</div>
+      <div v-if="session?.status == SessionStatus.InProgress">
+        <button @click="toggleTimer"
+          class="block relative ml-2 h-[14px] w-[14px] rounded-full text-inherit focus:ring-4 focus:ring-blue-200">
+          <Fa v-if="timer?.status == TimerStatus.InProgress" class="absolute-center text-danger"
+            :icon="['fal', 'circle-stop']" />
+          <div v-else>
+            <Spinner v-if="!timer && form.busy" />
+            <Fa v-else class="absolute-center" :icon="['fal', 'circle-play']" />
+          </div>
+        </button>
+      </div>
+      <div v-if="timer" class="progress-line absolute w-full h-[1px] bg-gray-300 left-0 bottom-[-5px]">
+        <div :style="`width: ${progress}%`"
+          :class="timer?.status == TimerStatus.InProgress ? 'bg-success' : 'bg-gray-400'"
+          class="thumb absolute translate-y-[-50%] left-0 h-[2px]"></div>
+      </div>
     </div>
-    <div v-if="timer" class="progress-line absolute w-full h-[1px] bg-gray-300 left-0 bottom-[-5px]">
-      <div :style="`width: ${progress}%`" :class="timer?.status == TimerStatus.InProgress ? 'bg-success' : 'bg-gray-400'"
-        class="thumb absolute translate-y-[-50%] left-0 h-[2px]"></div>
+    <div v-else v-tippy="{ content: `Allocated Presentation time`, placement: 'top' }">
+      {{ allocatedMinutes }} {{ allocatedMinutes > 1 ? 'mins' : 'min' }}
     </div>
   </div>
 </template>

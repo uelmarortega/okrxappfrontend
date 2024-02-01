@@ -2,8 +2,8 @@
   <div class="flex">
     <Select v-model="selectedGroup" :options="groupOption" size="sm" has-appended />
     <div class="grow">
-      <input type="text" v-if="selectedGroup === 'custom'" @keydown.enter.prevent="handleCustomSelect"
-        class="block w-full h-[33.2px] px-2 py-1 text-sm text-gray-900 border rounded-r-md focus:border-none focus-visible:outline-none focus:ring-2 focus:ring-blue-300" />
+      <input type="text" ref="customSelect" v-if="selectedGroup === 'custom'" @keydown.enter.prevent="handleCustomSelect"
+        class="block w-full h-[33.2px] px-2 py-1 text-sm text-gray-900 border border-gray-300 rounded-r-md focus:border-none focus-visible:outline-none focus:ring-2 focus:ring-blue-300" />
 
       <SearchSelect v-if="selectedGroup === 'individual'" ref="individualSelect" label="Team Member" size="sm"
         @selectedItem="handleSelectTeamMember" @keydown.enter.prevent=""
@@ -55,6 +55,7 @@ const selectedGroup = ref('individual')
 const individualSelect = ref<typeof SearchSelect>()
 const huddleSelect = ref<typeof HuddleSearchSelect | null>(null)
 const departmentSelect = ref<typeof DepartmentSearchSelect>()
+const customSelect = ref()
 const groupOption = computed(() => {
   let options = [
     { label: 'Individual', value: 'individual' },
@@ -100,10 +101,11 @@ function handleCustomSelect(event: Event) {
     name: name,
     reporter: null,
     reporter_id: null,
-    reporter_type: 'custom_team'
+    children: [],
+    reporter_type: null
   })
 
-  name = ''
+  customSelect.value.value = ''
 }
 
 async function handleSelectHuddle(huddle: Huddle) {

@@ -11,6 +11,8 @@ export default function useOkrxProgress() {
     const progress_percent =
       ((current_target_value - okrx.start_value) / (okrx.target_value - okrx.start_value)) * 100
 
+    if (progress_percent < 0) return 0
+
     return progress_percent >= 100 ? 100 : progress_percent
   }
 

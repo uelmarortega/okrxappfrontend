@@ -18,25 +18,13 @@
           <LineInput :form="form" field="target_value" placeholder="Quantity (e.g. 5)" />
         </div>
         <div class="px-3 flex border-b grow py-1 border-b-gray-300">
-          <div
-            v-for="measurement_type in measurementTypes"
-            :key="measurement_type.value"
-            class="mr-4"
-          >
-            <Radio
-              v-model="form.measurement_type"
-              :label="measurement_type.text"
-              :value="measurement_type.value"
-            />
+          <div v-for="measurement_type in measurementTypes" :key="measurement_type.value" class="mr-4">
+            <Radio v-model="form.measurement_type" :label="measurement_type.text" :value="measurement_type.value" />
           </div>
         </div>
       </div>
       <LineInput :form="form" field="measure" placeholder="Action (e.g Outbound Calls)" />
-      <LineInput
-        :form="form"
-        field="action"
-        placeholder="Quality (e.g quality standard checklist)"
-      />
+      <LineInput :form="form" field="action" placeholder="Quality (e.g quality standard checklist)" />
     </div>
 
     <table class="w-full">
@@ -57,13 +45,7 @@
         </td>
         <td class="align-top">
           <div class="py-2">
-            <FormInput
-              size="sm"
-              type="date"
-              class="mb-0 text-right"
-              :form="form"
-              field="start_date"
-            />
+            <FormInput size="sm" type="date" class="mb-0 text-right" :form="form" field="start_date" />
           </div>
         </td>
       </tr>
@@ -73,13 +55,7 @@
         </td>
         <td class="align-top">
           <div class="py-2">
-            <FormInput
-              size="sm"
-              type="date"
-              class="mb-0 text-right"
-              :form="form"
-              field="end_date"
-            />
+            <FormInput size="sm" type="date" class="mb-0 text-right" :form="form" field="end_date" />
           </div>
         </td>
       </tr>
@@ -151,6 +127,11 @@ const measurementTypes = computed(() => [
 // methods
 function submit() {
   okrxStore().patch(props.okrx.okrx_id, form.value)
+    .then(() => {
+      toast.success('Scoreboard updated successfully.', {
+        position: 'top-right',
+      })
+    })
 }
 
 onMounted(() => {

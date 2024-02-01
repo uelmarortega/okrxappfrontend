@@ -6,7 +6,7 @@
         type="text"
         v-if="selectedGroup === 'custom'"
         @keydown.enter.prevent="handleCustomSelect"
-        class="block w-full h-[33.2px] px-2 py-1 text-sm text-gray-900 border rounded-r-md focus:border-none focus-visible:outline-none focus:ring-2 focus:ring-blue-300"
+        class="block w-full h-[33.2px] px-2 py-1 text-sm text-gray-900 border border-gray-300 rounded-r-md focus:border-none focus-visible:outline-none focus:ring-2 focus:ring-blue-300"
       />
       <SearchSelect
         v-if="selectedGroup === 'individual'"
@@ -15,7 +15,6 @@
         size="sm"
         @selectedItem="handleSelectTeamMember"
         @keydown.enter.prevent=""
-        :exclude-user-ids="selectedUserIds"
         has-appended
       />
       <HuddleSearchSelect
@@ -24,7 +23,6 @@
         id="client"
         @selected-item="handleSelectHuddle"
         @keydown.enter.prevent=""
-        :exclude-huddle-ids="selectedUserIds"
         useSlot
         has-appended
       >
@@ -74,7 +72,6 @@ const props = defineProps({
   except: String
 })
 
-const selectedUserIds = ref<number[]>([])
 const selectedHuddleIds = ref<number[]>([])
 const selectedDepartmentIds = ref<number[]>([])
 const selectedGroup = ref('individual')
@@ -107,13 +104,14 @@ function handleSelectTeamMember(user: User) {
     reporter_id: user.user_id,
     reporter_type: 'user'
   })
-  selectedUserIds.value.push(user.user_id)
+
   individualSelect.value?.clear()
 }
 
 function handleCustomSelect(event: any) {
   emit('selected', {
     name: event.target.value,
+    children: [],
     reporter: null,
     reporter_id: null,
     reporter_type: null
@@ -124,7 +122,6 @@ function handleCustomSelect(event: any) {
 
 function handleSelectHuddle(huddle: Huddle) {
   const huddle_users = huddle.huddle_users.map((huddle_user, index) => {
-    selectedUserIds.value.push(huddle_user.user.user_id)
     return {
       reporter_id: huddle_user.user.user_id,
       reporter_type: 'user',
@@ -156,7 +153,6 @@ async function handleSelectDepartment(department: Department) {
       children: huddle.huddle_users
         .filter((user) => user.role !== 'observer')
         .map((huddle_user, index) => {
-          selectedUserIds.value.push(huddle_user.user.user_id)
 
           return {
             reporter_id: huddle_user.user.user_id,

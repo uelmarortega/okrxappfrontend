@@ -1,9 +1,9 @@
 <template>
     <div class="flex">
-        <AddOptions/>
-        <button class="px-7 text-sm text-gray-500 flex items-center hover:text-black" @click="editModal.show()">
+        <AddOptions :huddle="selectedHuddle"/>
+        <Button class="px-7 text-sm text-gray-500 flex items-center hover:text-black" @click="editModal.show()">
             <Fa :icon="['fal', 'pen-to-square']" class="text-[11px] mr-3"/> Edit
-        </button>
+        </Button>
         <button class="px-5 text-sm text-gray-500 flex items-center hover:text-black">
             <Fa :icon="['fas', 'arrows-up-down-left-right']" class="text-[11px] mr-3"/>  Move
         </button>
@@ -18,7 +18,7 @@
 import { computed, ref } from 'vue';
 //related component
 import EditModal from '../../../Canvas/components/EditModal/index.vue'
-import AddOptions from './components/AddOptions.vue'
+import AddOptions from './components/AddOptions/index.vue'
 //store
 import { goalCanvasStore } from '@/stores/huddle/goal_canvas'
 

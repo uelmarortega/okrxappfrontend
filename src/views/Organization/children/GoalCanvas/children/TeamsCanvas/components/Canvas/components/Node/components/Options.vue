@@ -11,7 +11,7 @@
             </div>
             <div class="item mb-1">
                 <transition name="expand">
-                    <button v-if="showBtn2" type="button" class="border shadow-sm flex items-center justify-center text-green-400 w-6 h-6 bg-white rounded-full">
+                    <button v-if="showBtn2" @click="addModalComp.show()" type="button" class="border shadow-sm flex items-center justify-center text-green-400 w-6 h-6 bg-white rounded-full">
                         <Fa :icon="['fal', 'plus']" class="text-[10px]"/>
                     </button>
                 </transition>
@@ -32,6 +32,7 @@
             </div>
         </div>
         <EditModal ref="editModal" :huddle="huddle"/>
+        <AddModal ref="addModalComp" :parent-huddle="huddle"/>
     </div>
 
 </template>
@@ -44,6 +45,7 @@ import type { Huddle } from '@/types/Huddle/Huddle';
 
 //related component
 import EditModal from '../../EditModal/index.vue'
+import AddModal from '@/views/Organization/children/GoalCanvas/children/TeamsCanvas/components/Canvas/components/AddModal/index.vue'
 
 defineProps({
     huddle: {
@@ -63,6 +65,7 @@ const showBtn3Timeout=ref<any>(null)
 const showBtn4 = ref(false)
 const showBtn4Timeout= ref<any>(null)
 const editModal = ref()
+const addModalComp = ref()
 
 
 function show(){
@@ -112,7 +115,7 @@ watch(() => visible.value, () => {
 <style scoped>
 .option-container{
     transform: all .2s ease;
-    z-index: 1;
+    z-index: 100;
 }
 .icon-ellipsis-h{
     transform: translateY(-3px);

@@ -1,9 +1,9 @@
 <template>
   <div>
-    <div class="__join __report-status" @click="submit" v-if="link">
+    <button class="__join __report-status" @click="submit" v-if="link">
       <Fa class="mr-2" :icon="['fal', 'right-to-bracket']" />
       Join
-    </div>
+    </button>
   </div>
 </template>
 <script setup lang="ts">

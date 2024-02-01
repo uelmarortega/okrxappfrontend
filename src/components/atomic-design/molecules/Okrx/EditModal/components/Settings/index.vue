@@ -5,13 +5,15 @@
         <div class="font-semibold mb-4">Scoreboard Settings</div>
         <div v-if="okrx.type === OkrxType.Okr" class="mb-6">
           <h5 class="text-gray-800 font-bold text-[15px] mb-3">Key Result Progress Value</h5>
-          <Radio name="progress_type" v-model="form.progress_type" :checked="okrx.progress_type === 'manual'" value="manual">
+          <Radio name="progress_type" v-model="form.progress_type" :checked="okrx.progress_type === 'manual'"
+            value="manual">
             <p class="text-base font-bold text-gray-800">Manual Entry</p>
           </Radio>
           <div class="text-muted text-sm mb-3 ml-6 mt-1">
             Allow owners to manually enter progress values at any point of the duration
           </div>
-          <Radio name="progress_type" v-model="form.progress_type" :checked="okrx.progress_type === 'cumulative'" value="cumulative" :disabled="!okrx.is_allowed_for_cumulative_average">
+          <Radio name="progress_type" v-model="form.progress_type" :checked="okrx.progress_type === 'cumulative'"
+            value="cumulative" :disabled="!okrx.is_allowed_for_cumulative_average">
             <p class="text-base font-bold text-gray-800">Cumulative Average Value</p>
           </Radio>
           <div class="text-muted text-sm mb-3 ml-6 mt-1">
@@ -77,6 +79,11 @@ const form = ref<Form>(
 // methods
 function submit() {
   okrxStore().patch(props.okrx.okrx_id, form.value)
+    .then(() => {
+      toast.success('Scoreboard updated successfully.', {
+        position: 'top-right',
+      })
+    })
 }
 
 onMounted(() => {

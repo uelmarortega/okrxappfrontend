@@ -5,8 +5,13 @@
   }">
     <div v-if="task" class="flex mb-3 items-start">
       <div class="grow">
-        <div class="cursor-pointer" @click="editTask">
-          {{ task.title }}
+        <div class="flex">
+          <div v-if="task.type == 'power-move'" class="mr-2" v-tippy="'Power Move'">
+            <PowerMove class="warning relative" height="20" />
+          </div>
+          <div class="cursor-pointer" @click="editTask">
+            {{ task.title }}
+          </div>
         </div>
         <!-- if task type is power-move display brainstorms -->
         <div v-if="task.type == 'power-move'">
@@ -33,6 +38,9 @@ import type { TaskPriority } from '@/types/Task/TaskPriority'
 
 // store
 import { taskStore } from '@/stores/task/task'
+
+// common components
+import PowerMove from '@/components/atomic-design/atoms/icons/huddle/PowerMove.vue'
 
 // relative components
 import Options from './components/Options/index.vue'

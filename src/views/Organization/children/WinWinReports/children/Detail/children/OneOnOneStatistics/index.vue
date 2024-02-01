@@ -74,7 +74,7 @@ const getDateRange = (startFn: any, endFn: any) => ({
 
 const query = computed(() => {
   const baseQuery = {
-    user_ids: [props.winWinReport.user_id],
+    user_id: [props.winWinReport.user_id],
     client_ids: currentOrganization.value.organization_id == 1 ? [] : [currentOrganization.value.organization_id],
   };
 

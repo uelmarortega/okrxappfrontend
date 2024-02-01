@@ -24,7 +24,7 @@
                         </div>
                   
                     </div> 
-                    <div class="absolute top-[29px] right-[-20px] py-1 px-2 bg-white border z-10" v-if="visibleChildTeams.length > 0 " @click="showExpand">
+                    <div class="absolute top-[29px] right-[-20px] py-1 px-2 bg-white border z-50" v-if="visibleChildTeams.length > 0 " @click="showExpand">
                         <Fa :icon="['fal', 'chevron-right']" class="text-sm" v-if="!huddle.expand"/>
                         <Fa :icon="['fal', 'chevron-left']" class="text-sm" v-else/>
                     </div>

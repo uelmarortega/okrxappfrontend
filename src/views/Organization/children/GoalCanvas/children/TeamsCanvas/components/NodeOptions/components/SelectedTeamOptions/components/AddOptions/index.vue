@@ -1,0 +1,68 @@
+<template>
+    <Dropdown dontCloseOnContentClick align="bottom" width="[180px]">
+      <template #trigger>
+        <button class="py-1 px-3 text-green-500  text-[12px] font-bold flex when-hover border border-green-500 p-1 rounded-md hover:bg-green-500">
+          + Add   <Fa :icon="['fal', 'chevron-down']" class="text-[10px] mt-[3px] ml-1"/>
+        </button>
+      </template>
+  
+      <template #content="{ }">
+        <div class="w-[180px]">
+          <div class="py-1 border-b "  @click="addModalComp.show()">
+              <div class="hover:bg-slate-100 p-3">
+                  <span class=" ml-3">Child Team</span>
+              </div>
+          </div>
+          <div class="py-1 border-b " >
+              <div class="hover:bg-slate-100 p-3 cursor-pointer " @click="showAddFunction('member')" >
+                  <span class=" ml-3">  Team Member   </span>
+              </div>
+              <div class="hover:bg-slate-100 p-3 cursor-pointer " @click="showAddFunction('observer')">
+                    <span class=" ml-3"  >  Observer   </span>
+              </div>
+          </div>
+          <div class="py-1 " >
+              <div class="hover:bg-slate-100 p-3">
+                   <span class=" ml-3"> Add OKRX  </span>
+              </div>
+          </div>
+        </div>
+      </template>
+    </Dropdown>
+    <AddHuddleUsers ref="addHuddleUsers" :addDetails="details"/>
+    <AddModal ref="addModalComp" :parent-huddle="huddle"/>
+</template>
+<script setup lang="ts">
+//npm
+import { ref, type PropType} from 'vue';
+
+//common components
+import Dropdown from '@/components/atomic-design/atoms/Dropdown.vue'
+import AddHuddleUsers from './components/AddHuddleUsers/index.vue';
+import AddModal from '@/views/Organization/children/GoalCanvas/children/TeamsCanvas/components/Canvas/components/AddModal/index.vue'
+//type
+import type { Huddle } from '@/types/Huddle/Huddle';
+
+type role = "member" | "observer"
+
+defineProps({
+    huddle: {
+        type: Object as PropType<Huddle>,
+        default:null
+    },
+})
+
+const addHuddleUsers = ref()
+const details = ref<role>('member')
+const addModalComp = ref()
+
+function showAddFunction(value:role){
+    details.value = value
+    addHuddleUsers.value.show()
+}
+</script>
+<style scoped>
+.when-hover:hover{
+      color:black
+}
+</style>
