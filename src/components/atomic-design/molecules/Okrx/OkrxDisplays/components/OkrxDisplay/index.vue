@@ -4,7 +4,7 @@
     <XFactor v-else-if="okrx.type == 'xfactor'" :okrxDisplay="okrxDisplay" :okrx="okrx" />
 
     <div v-if="children.length > 0" class="relative">
-      <div class="absolute left-[5px] top-[-5px] z-10">
+      <div class="absolute left-[5px] top-[-10px] z-10">
         <ExpandBtn :okrx-display="okrxDisplay" />
       </div>
       <div class="border-t pl-7 pr-3 pt-3 children" v-show="okrxDisplay.is_children_visible">
@@ -93,7 +93,7 @@ function handleSorted(data: OkrxDisplay[]) {
       content: '';
       position: absolute;
       height: 1px;
-      width: 16px;
+      width: 15px;
       --tw-border-opacity: 1;
       background: rgb(216 219 226 / var(--tw-border-opacity));
       left: -15px;
