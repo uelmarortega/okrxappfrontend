@@ -42,16 +42,14 @@
       <div class="flex h-[18px] relative">
         <div class="grow text-slate-400 text-[.7rem] relative">
           <div class="flex items-center">
-            <div class="absolute text-ellipsis whitespace-nowrap overflow-hidden">
+            <div class="absolute text-ellipsis whitespace-nowrap overflow-hidden w-[160px]"
+              v-tippy="{ content: `${user.profile?.role || 'Unassigned'}`, placement: 'top' }">
               {{ user.profile?.role || 'Unassigned' }}
             </div>
-            <div class="ml-auto" v-tippy="{ content: `Allocated Presentation time`, placement: 'top' }">
-              {{ allocatedTime }} {{ allocatedTime > 1 ? 'mins' : 'min' }}
+            <div class="ml-auto">
+              <Timer :huddleUser="props.huddleUser" :huddle="huddle" />
             </div>
           </div>
-        </div>
-        <div class="pl-4">
-          <Timer :huddleUser="props.huddleUser" :huddle="huddle" />
         </div>
       </div>
     </div>
@@ -106,5 +104,4 @@ const user = computed(() =>
   userStore().entries.find((i: any) => i.user_id == props.huddleUser.user_id)
 )
 const userSelector = computed(() => useUserSelector(props.huddleUser.user_id))
-const allocatedTime = computed(() => props.huddleUser.report_minutes || props.huddle.default_report_minutes_per_member)
 </script>
