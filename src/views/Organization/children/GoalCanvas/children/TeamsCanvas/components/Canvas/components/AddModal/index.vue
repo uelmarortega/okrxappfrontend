@@ -41,14 +41,14 @@
                         <span>Or</span>
                     </div>
                     <div class="px-5 pt-[50px] flex justify-center" >
-                        <Button type="button" class="py-1 px-2 bg-blue-600 text-white rounded-full text-sm" @click="create = false">
+                        <button type="button" class="py-1 px-2 bg-blue-600 text-white rounded-full text-sm" @click="create = false">
                             Create New Team
-                        </Button>
+                        </button>
                     </div>
                 </div>           
             </div>
             <div class="flex w-full justify-end p-2" @click="submit">
-                <button class="bg-green-500 py-1 px-5 rounded-full text-white flex" >
+                <button type="button" class="bg-green-500 py-1 px-5 rounded-full text-white flex" >
                     <CheckMark/>
                     <span class="mt-[3px]">
                         {{form.busy || formExisting.busy ? 'Saving...' : 'Save'}}

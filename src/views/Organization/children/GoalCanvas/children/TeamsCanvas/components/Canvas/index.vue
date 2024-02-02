@@ -8,6 +8,7 @@
         </div>
         <div v-if="busy" class="page-loading-overlay"></div>
     </div>
+    <ReorderingInterface @perform-sort="initialize"/>
 </template>
 <script setup lang="ts">
 //npm
@@ -19,6 +20,7 @@ import { goalCanvasStore } from '@/stores/huddle/goal_canvas'
 import UnickZoom from '@/lib/UnickZoom.js' 
 //related components
 import Node from './components/Node/index.vue'
+import ReorderingInterface from './components/ReorderingInterface/index.vue'
 
 
 const unickZoom = ref<any>(null)
@@ -35,6 +37,12 @@ const canvasStartingPont = computed(() => {
 const topLevelTeams = computed(() => {
     return goalCanvasStore().topLevelTeams
 })
+
+function initialize(){
+    goalCanvasStore().fetchHierarchy({}).then(() => {
+        goalCanvasStore().busy = false
+    })
+}
 
 
 onBeforeMount(() => {
@@ -53,9 +61,8 @@ onMounted(async() => {
             'background-image': "url(''../../src/assets/images/angle.png')",
         })
 
-    goalCanvasStore().fetchHierarchy({}).then(() => {
-        goalCanvasStore().busy = false
-    })
+  initialize()
+  
 
 })
 

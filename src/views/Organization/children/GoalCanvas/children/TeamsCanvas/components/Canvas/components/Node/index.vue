@@ -58,6 +58,7 @@ import Node from '../Node/index.vue'
 
 //store
 import { goalCanvasStore } from '@/stores/huddle/goal_canvas';
+import { huddleStore } from '@/stores/huddle/huddle';
 
 const props = defineProps({
     huddle: {
@@ -163,11 +164,20 @@ function showExpand(){
 }
 
 watch(() => props.huddle.child_teams.length, () => {
+
     visibleChildTeams.value = props.huddle.child_teams.sort((a:any,b:any) => a.sort -b.sort)
 })
+watch(() => props.huddle.child_teams, () => {
+    if(goalCanvasStore().clip_for_reordering && props.huddle.huddle_id === goalCanvasStore().clip_for_reordering?.parent_id){
+        visibleChildTeams.value = props.huddle.child_teams.sort((a:any,b:any) => a.sort -b.sort)
+       goalCanvasStore().clip_for_reordering = null
+    }
+
+},{deep:true})
 onMounted(() => {
         props.huddle.child_teams.sort((a:any,b:any) => a.sort -b.sort).forEach((item:any, index:any) => {
             item.hide = false
+            huddleStore().insert(item)
             setTimeout(() => {
                 visibleChildTeams.value.push(item)
             }, 100*(index+1))

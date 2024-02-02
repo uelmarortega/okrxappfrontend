@@ -16,6 +16,7 @@ export const goalCanvasStore = defineStore('goal_canvas', () => {
     const selected_year = ref<any>(null)
     const selected_quarter = ref<any>(null)
     const active_okrx = ref<any>([])
+    const clip_for_reordering = ref<any>(null)
  
 
     canvas_starting_point.value = canvas_starting_point.value  ? huddleStore().entries.find((i) => i.huddle_id === canvas_starting_point.value?.huddle_id) : null
@@ -28,6 +29,7 @@ export const goalCanvasStore = defineStore('goal_canvas', () => {
         axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/huddles/fetch_hierarchy`, {params})
         .then(({ data: { data } }: any) => {
           data.forEach((element:any) => {
+            huddleStore().insert(element)
             if(element.huddle_users){
              huddleUserStore().merge(element.huddle_users)
             }
@@ -56,6 +58,7 @@ export const goalCanvasStore = defineStore('goal_canvas', () => {
         selected_quarter,
         selected_year,
         active_okrx,
+        clip_for_reordering,
 
 
         fetchHierarchy,
