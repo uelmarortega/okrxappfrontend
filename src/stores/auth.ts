@@ -208,9 +208,11 @@ export const authStore = defineStore({
       Cookies.remove('current_organization_uuid')
       window.localStorage.removeItem('token')
     },
-    setCurrentOrganizationUuid(uuid: string) {
+    async setCurrentOrganizationUuid(uuid: string) {
       this.current_organization_uuid = uuid
       Cookies.set('current_organization_uuid', uuid, { expires: 365 })
+
+      await this.getUserRoles()
     },
     logout() {
       return new Promise((resolve) => {

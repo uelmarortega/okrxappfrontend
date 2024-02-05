@@ -13,8 +13,7 @@ export default async (to: any, from: any, next: any) => {
 
     if (organization) {
       if (auth_store.current_organization_uuid != to.params.uuid) {
-        auth_store.setCurrentOrganizationUuid(to.params.uuid)
-        await auth_store.getUserRoles()
+        await auth_store.setCurrentOrganizationUuid(to.params.uuid)
       }
 
       // subscribe to organization user presence
