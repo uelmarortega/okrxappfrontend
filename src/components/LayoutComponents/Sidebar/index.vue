@@ -119,6 +119,17 @@
         </a>
       </RouterLink>
 
+      <RouterLink v-slot="{ href, isActive, navigate }" :to="{ name: 'reporting' }"
+        class="mb-1 flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
+        <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"
+          class="sidebar-link flex items-center rounded">
+          <div class="p-[10px] w-43 image rounded">
+            <ReportOutIcon :class="isActive ? (isMinimized ? 'white' : 'primary') : 'gray-dark'" />
+          </div>
+          <div class="p-[10px] pl-[15px] link-label">Reports</div>
+        </a>
+      </RouterLink>
+
       <!-- <RouterLink v-permission="'Reports.view-huddle-reports|Reports.view-1on1-reports|Reports.view-win:win-reports|Reports.view-login-reports'" v-slot="{ href, isActive, navigate }" :to="{ name: 'reporting' }"
         class="mb-1 flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
         <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"

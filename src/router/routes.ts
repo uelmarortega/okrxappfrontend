@@ -979,18 +979,8 @@ export default <RouteRecordRaw[]>[
             meta: { label: 'Huddle' },
             component: () =>
               import(
-                '@/views/Organization/children/Reports/children/ReportOuts/children/List/index.vue'
+                '@/views/Organization/children/Reports/children/Huddles/children/index.vue'
               ),
-            children: [
-              {
-                path: '/',
-                name: 'huddle.list',
-                component: () =>
-                  import(
-                    '@/views/Organization/children/Reports/children/ReportOuts/children/List/index.vue'
-                  )
-              }
-            ]
           }
         ]
       },

@@ -7,30 +7,34 @@
             Huddles
           </RouterLink>
         </div>
-        <!-- <div>
-          <RouterLink :to="{ name: 'reporting.huddles' }" class="nav-item block px-3">
-            Huddles
-          </RouterLink>
-        </div>
         <div>
-          <RouterLink :to="{ name: 'reporting.one_on_ones' }" class="nav-item block px-3">
+          <RouterLink :to="{ name: 'reporting' }" class="nav-item block px-3">
             1:1 Meetings
           </RouterLink>
         </div>
         <div>
-          <RouterLink :to="{ name: 'reporting.win_win_agreements' }" class="nav-item block px-3">
+          <RouterLink :to="{ name: 'reporting' }" class="nav-item block px-3">
             WIN:WIN Agreements
           </RouterLink>
         </div>
-        <div>
-          <RouterLink :to="{ name: 'reporting.login_reports' }" class="nav-item block px-3">
-            Logins
-          </RouterLink>
-        </div> -->
       </div>
+    </div>
+
+    <div class="grow relative">
+      <CustomScrollbar class="!absolute h-full w-full pb-4 px-4 border-gray-300">
+        <router-view />
+      </CustomScrollbar>
     </div>
   </div>
 </template>
+
+
+<script setup lang="ts">
+
+// common components
+import CustomScrollbar from '@/components/atomic-design/atoms/CustomScrollbar.vue'
+
+</script>
 
 <style lang="scss" scoped>
 .panel-nav {
