@@ -32,6 +32,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { computed, onMounted, ref, type PropType, watch, nextTick } from 'vue';
+import { format } from 'date-fns';
 
 // custom types
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne';
@@ -55,7 +56,6 @@ import HuddleSearchSelect from '@/components/atomic-design/molecules/HuddleSearc
 // module components
 import V135Model from '@/views/Organization/children/Huddles/children/Detail/children/Main/children/TaskPriorities/components/135Model/index.vue'
 import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole';
-import { format } from 'date-fns';
 
 const props = defineProps({
   oneOnOne: {
