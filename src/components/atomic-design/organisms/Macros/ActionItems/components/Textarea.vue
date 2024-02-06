@@ -1,6 +1,13 @@
 <template>
   <div>
-    <Default class="border" ref="editor" :debounce="1000" @change="handleUpdated" v-model="form.text" />
+    <Default class="border" ref="editor" label=" " :debounce="1000" @change="handleUpdated" v-model="form.text">
+      <template #prependToolbar>
+        <div v-if="form.busy" class="flex mr-5 items-center">
+          <Spinner class="mr-2" />
+          Saving...
+        </div>
+      </template>
+    </Default>
   </div>
 </template>
 <script setup lang="ts">
@@ -9,6 +16,7 @@
 import Default from '@/components/atomic-design/atoms/RichTextEditor/Default.vue';
 import ActionItemType from '@/enum/modules/macro/ActionItemType';
 import { actionItemStore } from '@/stores/macro/action_item';
+import { Spinner } from 'flowbite-vue';
 import { computed, nextTick, ref, watch } from 'vue';
 
 const props = defineProps({

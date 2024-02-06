@@ -1,7 +1,7 @@
 <template>
   <div class="flex flex-col">
     <div v-if="editor" class="flex items-center border-b py-2 px-5">
-      <div v-if="label" class="font-semibold mr-auto">Keep Notes</div>
+      <div v-if="label" class="font-semibold mr-auto">{{ label }}</div>
       <div v-if="$slots.prependToolbar">
         <slot name="prependToolbar" />
       </div>
