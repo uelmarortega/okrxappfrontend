@@ -59,11 +59,11 @@ export default <RouteRecordRaw[]>[
                   import(
                     '@/views/Organization/children/Huddles/children/Detail/children/Main/index.vue'
                   ),
-                redirect: { name: 'huddle.main.task_priorities' },
+                redirect: { name: 'huddle.main.top_priorities' },
                 children: [
                   {
                     path: 'task_priorities',
-                    name: 'huddle.main.task_priorities',
+                    name: 'huddle.main.top_priorities',
                     component: () =>
                       import(
                         '@/views/Organization/children/Huddles/children/Detail/children/Main/children/TaskPriorities/index.vue'
@@ -1048,6 +1048,11 @@ export default <RouteRecordRaw[]>[
           import('@/views/Organization/children/WinWinReportTsdFeedbackForm/index.vue')
       }
     ]
+  },
+  {
+    path: '/clients/:identifier/:pathMatch(.*)*',
+    name: 'legacy-client-redirect',
+    component: () => import('@/views/LegacyClientRedirect.vue')
   },
   {
     path: '/invitation/:user/:organization',
