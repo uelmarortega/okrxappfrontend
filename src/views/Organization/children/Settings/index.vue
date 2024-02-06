@@ -37,5 +37,6 @@ const menus = [
   { route: 'settings.roles', label: 'Roles and Permissions' },
   { route: 'settings.macro_instructions', label: 'Macro Instructions' },
   { route: 'settings.reels', label: 'Video Reels' },
+  { route: 'settings.integration', label: 'Integration' },
 ]
 </script>
