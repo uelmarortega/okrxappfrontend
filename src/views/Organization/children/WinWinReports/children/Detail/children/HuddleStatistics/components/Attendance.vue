@@ -13,7 +13,7 @@
       </b>
     </span>
     <span v-else class="text-xs text-muted absolute-center">
-      Not available
+      No Data
     </span>
   </div>
 </template>
@@ -33,7 +33,7 @@ const props = defineProps({
 
 // computed
 const attendanceRate = computed(() => {
-  if (props.huddle.present_attendances_count && props.huddle.absent_attendances_count) {
+  if (props.huddle.present_attendances_count != null && props.huddle.absent_attendances_count != null) {
     var attendance_rate = (props.huddle.present_attendances_count / (props.huddle.present_attendances_count + props.huddle.absent_attendances_count)) * 100
     return Math.round((attendance_rate + Number.EPSILON) * 100) / 100
   }
