@@ -979,7 +979,7 @@ export default <RouteRecordRaw[]>[
             meta: { label: 'Huddle' },
             component: () =>
               import(
-                '@/views/Organization/children/Reports/children/Huddles/children/index.vue'
+                '@/views/Organization/children/Reports/children/Huddles/children/List/index.vue'
               ),
           }
         ]

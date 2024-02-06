@@ -1,65 +1,18 @@
 <template>
-  <div class="p-3">
-    <Table
-      v-if="!noData"
-      ref=""
-      :query="query"
-      :ajaxUrl="'one_on_ones'"
-      identifierField="one_on_one_id"
-      @initialLoaded="handleWhenLoaded"
-      @loaded="mergeLoaded"
-    >
-      <template v-slot:header>
-        <tr class="bg-gray-50 text-center th:border-r">
-          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
-            Client Name
-          </th>
-          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
-            Room Name
-          </th>
-          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Leader</th>
-          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Member</th>
-          <th
-            style="width: 170px"
-            class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base"
-          >
-            Frequency
-          </th>
-          <th
-            style="width: 170px"
-            class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base"
-          >
-            Time
-          </th>
-          <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center font-bold text-base">
-            Action Today
-          </th>
-        </tr>
-      </template>
-      <template v-slot:body="row">
-        <td class="border-r border-b text-base py-2 px-4">
-          <!-- <ClientName :oneOnOne="row" /> -->
-        </td>
-        <td class="border-r border-b text-base py-2 px-4">{{ row.name }}</td>
-        <td class="border-r border-b text-base py-2 px-4">
-          <!-- <OneOnOneParticipants :oneOnOne="row" :role="'leader'" /> -->
-        </td>
-        <td class="border-r border-b text-base py-2 px-4">
-          <!-- <OneOnOneParticipants :oneOnOne="row" :role="'member'" /> -->
-        </td>
-        <td class="border-r border-b text-base py-2 px-4">
-          <!-- <Frequency isDefaultWeekly :oneOnOne="row" /> -->
-        </td>
-        <td class="border-r border-b text-base text-center py-2 px-4">
-          <p class="whitespace-nowrap" v-if="row.schedule">
-            <!-- <TimeSchedule :time="row.schedule" class="ml-1" /> -->
-          </p>
-        </td>
-        <td class="border-r border-b text-base py-2 px-4 text-center">Action</td>
-      </template>
-    </Table>
-    <div v-else class="grow mb-20 flex flex-col justify-center items-center">
-      <p class="text-center text-lg font-semibold">No 1:1s Available.</p>
+  <div class="h-full">
+    <div class="p-3 page-report">
+      <div class="flex items-center mb-4 relative z-2">
+        <h5 class="page-title mr-3 flex mt-1">
+          Huddles Overview
+        </h5>
+      </div>
+      <div class="relative z-2">
+        <Filters :query="query" />
+      </div>
+
+      <div>
+        table here
+      </div>
     </div>
   </div>
 </template>
@@ -70,32 +23,13 @@ import { computed, ref } from 'vue'
 // common components
 import Table from '@/components/atomic-design/molecules/Table.vue'
 
+// relative components
+import Filters from './components/Filters/index.vue'
+
 // store
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 
-const noData = ref(false)
-const query = computed(() => {
-  return {
-    eager_loads: [
-      'organization',
-      'oneOnOneUsers',
-      'oneOnOneUsers.user',
-      'oneOnOneUsers.user.profile',
-      'oneOnOneUsers.user.organizations',
-      'oneOnOneClient',
-      'schedule',
-      'oneOnOneClient.organization'
-    ]
-  }
+const query = ref({
+  search: null
 })
-
-function handleWhenLoaded(data: any) {
-  if (!data.data.length) {
-    noData.value = true
-  }
-}
-
-function mergeLoaded(data: any) {
-  oneOnOneStore().merge(data.data)
-}
 </script>
