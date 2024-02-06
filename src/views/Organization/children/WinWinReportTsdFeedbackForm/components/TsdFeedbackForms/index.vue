@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div v-if="isAuthReviewer || true">
+    <div v-if="isAuthReviewer">
       <!-- iterate through the tsdFeedbackFormUsers -->
       <VTsdFeedbackForm
         readonly
