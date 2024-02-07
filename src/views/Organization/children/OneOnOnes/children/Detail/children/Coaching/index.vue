@@ -6,7 +6,7 @@
         <div class="content">
           <div class="flex flex-wrap">
             <div class="mb-3 w-full md:w-1/2 pr-2">
-              <LogNo :oneOnOne="oneOnOne" :session="session" :form="form" :currentDate="currentDate" />
+              <LogNo :oneOnOne="oneOnOne" :session="session" :currentDate="currentDate" />
             </div>
             <div class="mb-3 w-full md:w-1/2 pl-2">
               <Period :oneOnOne="oneOnOne" :form="form" :session="session" @store-session="handleStoreSession"
@@ -53,7 +53,6 @@
 
       <div class="mb-3">
         <div class="space-y-2">
-
           <label for="topics_discussed" class="text-[.875rem] leading-normal text-gray-600 font-normal">
             Topics Discussed
           </label>
@@ -146,19 +145,23 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed, type PropType, onMounted, onBeforeMount, nextTick } from 'vue'
+import { ref, computed, type PropType, onMounted, onBeforeMount, nextTick, watch } from 'vue'
 import { Button, Spinner } from 'flowbite-vue'
 import jsPDF from "jspdf"
+import { format } from 'date-fns'
 
 // types
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
+import type { Session } from '@/types/Session/Session';
 
 // stores
 import { sessionStore } from '@/stores/session/session'
 import { coachingLogStore } from '@/stores/macro/coaching_log'
 import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
 import { userSignatureStore } from '@/stores/user_signature/user_signature'
+import { authStore } from '@/stores/auth'
+import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 
 // lib
 import Form from '@/lib/Form'
@@ -179,7 +182,6 @@ import Agenda from './components/Agenda/index.vue'
 import SendToEmail from './components/SendMailButton.vue'
 import ViewSummary from './components/ViewSummary/index.vue'
 import SummaryCoaching from './components/ViewSummary/components/summary.vue'
-import type { Session } from '@/types/Session/Session';
 
 const props = defineProps({
   oneOnOne: {
@@ -201,9 +203,11 @@ const summaries: any = ref(null)
 
 // computed
 const isAcknowledged = computed(() => coachingLog?.value?.leader_acknowledged && coachingLog?.value?.member_acknowledged)
+
 const coachingLog = computed(() =>
   coachingLogStore().entries.find((i: any) => i.session_id == props.session?.session_id) || props.session?.coaching_log
 )
+
 const oneOnOneUsers = computed<OneOnOneUser[]>(() =>
   oneOnOneUserStore().entries.filter(
     (entry: OneOnOneUser) => entry.one_on_one_id === props.oneOnOne.one_on_one_id
@@ -213,6 +217,7 @@ const isPerformanceImprovementPlan = computed(() => coachingLog?.value.purpose =
 
 const form = ref(new Form({
   session_id: null,
+  organization_id: null,
   topics_discussed: null,
   desired_results: null,
   team_member_response: null,
@@ -231,6 +236,14 @@ const form = ref(new Form({
   leader_acknowledged: null,
   member_acknowledged: null,
 }))
+
+const sessionForm: any = ref(
+  new Form({
+    sessionable_id: null,
+    session_date: null,
+    sessionable_type: 'one_on_one'
+  })
+)
 
 function handleViewSummary() {
   if (isPerformanceImprovementPlan.value && coachingLog?.value.employee_movement_form_number == null) {
@@ -276,21 +289,28 @@ function handleDownload() {
   }
 }
 
-function fetchSession() {
-  // @ts-ignore
-  if (props.session) {
-    sessionStore().find(props.session.session_id, { eager_loads: ["coachingLog"] })
-  }
-}
-
 function fetchUserSignature() {
   userSignatureStore().get()
 }
 
-function handleStoreSession() {
-  console.log("store")
-}
+async function handleStoreSession() {
+  if (!props.session) {
 
+    sessionForm.value.session_date = format(oneOnOneStore().currentDate, 'yyyy-MM-dd')
+    sessionForm.value.sessionable_id = props.oneOnOne.one_on_one_id
+
+    await sessionStore().post(sessionForm.value).then((res: any) => {
+      //assigning new session_id from generatedId
+      form.value.session_id = res.session_id
+    })
+    form.value.organization_id = authStore().currentOrganization?.organization_id
+    form.value.leader_id = oneOnOneUsers.value.find((i: any) => i.role == 'leader')?.user_id
+    form.value.member_id = oneOnOneUsers.value.find((i: any) => i.role == 'member')?.user_id
+
+    // @ts-ignore
+    coachingLogStore().post(form.value)
+  }
+}
 
 function handleUpdateSession() {
   form.value.session_id = props.session?.session_id
@@ -313,20 +333,32 @@ function submit() {
 }
 
 onMounted(() => {
-  form.value.leader_id = oneOnOneUsers.value.find((i: any) => i.role == 'leader')?.user_id
-  form.value.member_id = oneOnOneUsers.value.find((i: any) => i.role == 'member')?.user_id
+
+  // Autopopulate form with existing data, if available
+  if (props.session && coachingLog.value) {
+    form.value.fill(coachingLog.value)
+    console.log("passed here")
+  } else {
+    form.value.leader_id = oneOnOneUsers.value.find((i: any) => i.role == 'leader')?.user_id
+    form.value.member_id = oneOnOneUsers.value.find((i: any) => i.role == 'member')?.user_id
+  }
 })
 
 onBeforeMount(() => {
-  fetchSession()
+  // fetchSession()
   fetchUserSignature()
-
-  // Autopopulate form with existing data, if available
-  if (props.session) {
-    form.value.fill(coachingLog?.value)
-  } else {
-    console.log("must generate a session")
-  }
 })
+
+watch(
+  () => coachingLog.value,
+  () => {
+    if (props.session && coachingLog.value) {
+      form.value.fill(coachingLog.value)
+    } else {
+      form.value.leader_id = oneOnOneUsers.value.find((i: any) => i.role == 'leader')?.user_id
+      form.value.member_id = oneOnOneUsers.value.find((i: any) => i.role == 'member')?.user_id
+    }
+  }
+)
 
 </script>
