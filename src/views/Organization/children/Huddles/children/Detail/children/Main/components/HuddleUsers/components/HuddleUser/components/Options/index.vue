@@ -13,7 +13,8 @@
         </template>
         Make Leader
       </list-group-item>
-      <list-group-item @click="changeRole(HuddleUserRole.SecondaryLeader)" v-if="huddleUser.role === HuddleUserRole.Member">
+      <list-group-item @click="changeRole(HuddleUserRole.SecondaryLeader)"
+        v-if="huddleUser.role === HuddleUserRole.Member">
         <template #prefix>
           <Fa :icon="['fal', 'flag']"></Fa>
         </template>
@@ -25,6 +26,18 @@
         </template>
         Remove Leader Role
       </list-group-item>
+      <list-group-item v-if="!user?.latest_leave" @click="openSetLeaveModal(huddleUser.user_id, user?.profile?.full_name)">
+        <template #prefix>
+          <Fa :icon="['fal', 'calendar-circle-user']"></Fa>
+        </template>
+        Set Leave
+      </list-group-item>
+      <list-group-item v-if="user?.latest_leave" @click="openSetLeaveModal(huddleUser.user_id, user?.profile?.full_name)">
+        <template #prefix>
+          <Fa :icon="['fal', 'calendar-pen']"></Fa>
+        </template>
+        Manage Leave
+      </list-group-item>
       <list-group-item @click="remove" class="!text-danger">
         <template #prefix>
           <Fa :icon="['fal', 'trash-alt']"></Fa>
@@ -33,10 +46,11 @@
       </list-group-item>
     </div>
   </Popper>
+  <SetLeaveModal ref="leaveModal" />
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, type PropType } from 'vue';
+import { computed, ref, type PropType } from 'vue';
 import { ListGroupItem } from 'flowbite-vue'
 
 // types
@@ -51,6 +65,7 @@ import HuddleUserRole from '@/enum/modules/huddle/HuddleUserRole';
 
 // common components
 import Popper from '@/components/atomic-design/atoms/Popper.vue';
+import SetLeaveModal from './components/SetLeaveModal.vue';
 
 const props = defineProps({
   huddleUser: {
@@ -58,6 +73,8 @@ const props = defineProps({
     required: true
   },
 })
+
+const leaveModal = ref<typeof SetLeaveModal | null>(null)
 
 // computed
 const user = computed(() => userStore().entries.find(i => i.user_id === props.huddleUser.user_id))
@@ -88,5 +105,12 @@ function changeRole(role: HuddleUserRole) {
     role
   })
   huddleUserStore().patch(props.huddleUser.huddle_user_id, form, null, true)
+}
+
+function openSetLeaveModal(user_id: number, name: string | undefined) {
+  if (user_id && name) {
+    leaveModal.value?.setUser(user_id, name)
+    leaveModal.value?.show()
+  }
 }
 </script>
