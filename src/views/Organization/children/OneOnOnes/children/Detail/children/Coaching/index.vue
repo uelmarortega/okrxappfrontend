@@ -154,6 +154,7 @@
 import { ref, computed, type PropType, onMounted, onBeforeMount, nextTick, watch } from 'vue'
 import { Button, Spinner } from 'flowbite-vue'
 import jsPDF from "jspdf"
+import html2canvas from 'html2canvas';
 import { format } from 'date-fns'
 
 // types
@@ -294,21 +295,25 @@ function handleDownload() {
     })
   } else {
     const doc = new jsPDF({
-      orientation: 'p',
+      orientation: 'portrait',
       unit: 'pt',
       format: 'letter',
     });
 
-    doc.html(summaries.value.$el, {
-      callback: (pdf) => {
-        pdf.save();
-      },
-      x: 10,
-      y: 10,
-    });
-    setTimeout(() => {
-      busy.value = false
-    }, 500)
+    const htmlContent = summaries.value.$el;
+
+    html2canvas(htmlContent, {
+      scale: 8,
+      useCORS: true
+    }).then((canvas) => {
+      const imageData = canvas.toDataURL('image/jpeg');
+
+      doc.addImage(imageData, 'JPEG', 10, 10, doc.internal.pageSize.width - 20, doc.internal.pageSize.height - 20);
+      doc.save()
+      setTimeout(() => {
+        busy.value = false
+      }, 500)
+    })
   }
 }
 

@@ -1,41 +1,25 @@
 <template>
-  <div>
+  <div class="max-w-[670px] mx-auto">
     <div class="content">
       <div class="flex flex-wrap">
         <div class="mb-2 w-full md:w-1/2 pr-2">
-          <div class="text-gray-500 text-sm">
-            Coaching Log No.
-          </div>
-          <div class="text-base font-medium">
-            Coaching - {{ coachingLogNo }}
-          </div>
+          <div class="text-gray-500 text-sm">Coaching Log No.</div>
+          <div class="text-base font-medium">Coaching - {{ coachingLogNo }}</div>
         </div>
 
         <div class="mb-2 w-full md:w-1/2 pr-2">
-          <div class="text-gray-500 text-sm">
-            Period of Coaching
-          </div>
-          <div class="text-base font-medium">
-            {{ formattedCoachingPeriod }}
-          </div>
+          <div class="text-gray-500 text-sm">Period of Coaching</div>
+          <div class="text-base font-medium">{{ formattedCoachingPeriod }}</div>
         </div>
 
         <div class="mb-2 w-full md:w-1/2 pr-2">
-          <div class="text-gray-500 text-sm">
-            Purpose
-          </div>
-          <div class="text-base font-medium">
-            {{ purpose }}
-          </div>
+          <div class="text-gray-500 text-sm">Purpose</div>
+          <div class="text-base font-medium">{{ purpose }}</div>
         </div>
 
         <div class="mb-2 w-full md:w-1/2 pr-2">
-          <div class="text-gray-500 text-sm">
-            Action Item
-          </div>
-          <div class="text-base font-medium">
-            {{ actionItem }}
-          </div>
+          <div class="text-gray-500 text-sm">Action Item</div>
+          <div class="text-base font-medium">{{ actionItem }}</div>
         </div>
       </div>
     </div>
@@ -88,7 +72,7 @@
         <div class="text-gray-500 text-sm">
           Next Session Agenda
         </div>
-        <ul class="list-disc ml-7">
+        <ul class="list-disc ml-7 text-base">
           <li v-for="agenda in nextAgenda" :key="agenda.arbitrary_id">
             {{ agenda.text }}
           </li>
@@ -101,7 +85,7 @@
     </div>
 
 
-    <div class="content pb-5">
+    <div class="content">
       <div class="flex flex-wrap">
         <div class="mb-2 w-full md:w-1/2 pr-2">
           <div class="text-gray-500 text-sm">
@@ -127,7 +111,7 @@
               <div class="font-medium text-left">
                 {{ userLeader.profile?.full_name }}
               </div>
-              <div class="text-slate-400 text-sm text-ellipsis overflow-hidden text-left">
+              <div class="text-slate-400 text-sm text-ellipsis overflow-hidden text-left pb-4">
                 {{ userLeader.profile?.role || 'Unassigned' }}
               </div>
             </div>
@@ -275,7 +259,7 @@ const leaderSignature = computed(() => userSignatureStore().entries.find((i) => 
 
 .signature-format-image {
   width: 100%;
-  height: 70px;
+  height: 60px;
 }
 
 .text-break {
