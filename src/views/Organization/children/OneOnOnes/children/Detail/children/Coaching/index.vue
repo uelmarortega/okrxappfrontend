@@ -42,8 +42,14 @@
                   Employee Movement Form Number
                 </label>
 
+
                 <FormInput class="grow" inputClass="text-sm" :form="form" field="employee_movement_form_number"
-                  ref="employee_movement_form_number" @change="submit" />
+                  ref="employee_movement_form_number" @change="submitForm" />
+
+                <div class="text-sm text-danger !mt-1">
+                  {{ employeeMovementErrorMessage }}
+                </div>
+
               </div>
             </div>
           </div>
@@ -148,6 +154,7 @@
 import { ref, computed, type PropType, onMounted, onBeforeMount, nextTick, watch } from 'vue'
 import { Button, Spinner } from 'flowbite-vue'
 import jsPDF from "jspdf"
+import html2canvas from 'html2canvas';
 import { format } from 'date-fns'
 
 // types
@@ -228,6 +235,8 @@ const form = ref(new Form({
   action_item: null,
   employee_movement_form_number: null,
   set_next_schedule: null,
+  next_schedule_date: null,
+  next_schedule_time: null,
   next_agenda_json: [],
   purpose: null,
 
@@ -244,7 +253,22 @@ const sessionForm: any = ref(
     sessionable_type: 'one_on_one'
   })
 )
+const employeeMovementErrorMessage = ref()
 
+function validateMovementNumber() {
+  // Regular expression to match only numbers
+  try {
+    const numberRegex = /^[0-9]+$/;
+    if (!numberRegex.test(form.value.employee_movement_form_number)) {
+      employeeMovementErrorMessage.value = 'Please enter numbers only.';
+    } else {
+      employeeMovementErrorMessage.value = null;
+      return true
+    }
+  } catch (err) {
+    employeeMovementErrorMessage.value = null
+  }
+}
 function handleViewSummary() {
   if (isPerformanceImprovementPlan.value && coachingLog?.value.employee_movement_form_number == null) {
     toast.error('Employee Movement Form field is empty', {
@@ -271,21 +295,25 @@ function handleDownload() {
     })
   } else {
     const doc = new jsPDF({
-      orientation: 'p',
+      orientation: 'portrait',
       unit: 'pt',
       format: 'letter',
     });
 
-    doc.html(summaries.value.$el, {
-      callback: (pdf) => {
-        pdf.save();
-      },
-      x: 10,
-      y: 10,
-    });
-    setTimeout(() => {
-      busy.value = false
-    }, 500)
+    const htmlContent = summaries.value.$el;
+
+    html2canvas(htmlContent, {
+      scale: 8,
+      useCORS: true
+    }).then((canvas) => {
+      const imageData = canvas.toDataURL('image/jpeg');
+
+      doc.addImage(imageData, 'JPEG', 10, 10, doc.internal.pageSize.width - 20, doc.internal.pageSize.height - 20);
+      doc.save()
+      setTimeout(() => {
+        busy.value = false
+      }, 500)
+    })
   }
 }
 
@@ -315,14 +343,29 @@ async function handleStoreSession() {
 function handleUpdateSession() {
   form.value.session_id = props.session?.session_id
   form.value.busy = true
-  coachingLogStore().patch(Number(coachingLog.value?.coaching_log_id), new Form({ ...form.value }))
+
+  coachingLogStore().patch(Number(coachingLog.value?.coaching_log_id), new Form({ ...form.value }), null, true)
     .then(() => {
       toast.success('Coaching Log Updated', {
         position: 'top-right',
       })
       form.value.busy = false
     })
+
 }
+
+function submitForm() {
+  if (form.value.purpose === 'performance_improvement_plan') {
+    if (validateMovementNumber()) {
+      submit();
+    } else {
+      return;
+    }
+  } else {
+    submit();
+  }
+}
+
 
 function submit() {
   if (!props.session) {

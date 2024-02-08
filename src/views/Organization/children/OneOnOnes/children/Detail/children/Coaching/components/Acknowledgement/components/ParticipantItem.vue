@@ -2,7 +2,8 @@
   <div>
     <div class="flex">
       <div class="mr-2">
-        <Button class="py-[0.5rem]" :disabled="props.form.busy || !isCurrentUser" @click="handleAcknowledgement"
+        <Button class="py-[0.5rem]" :disabled="props.form.busy || !isCurrentUser || !session"
+          @click="handleAcknowledgement"
           :class="isAcknowledged && acknowledgedAt ? 'text-white bg-success hover:bg-green-600 focus-ring-4' : 'border !text-gray-700 border-gray-500 bg-light hover:bg-gray-300 hover:bg-gray-300'">
           <Fa class="mr-1" :icon="['fal', 'check']" v-if="!props.form.busy" />
           <Spinner v-else class="mr-1" /> Acknowledge
