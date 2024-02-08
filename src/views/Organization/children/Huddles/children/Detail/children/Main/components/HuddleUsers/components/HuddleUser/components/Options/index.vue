@@ -26,13 +26,13 @@
         </template>
         Remove Leader Role
       </list-group-item>
-      <list-group-item v-if="!user?.latest_leave" @click="openSetLeaveModal(huddleUser.user_id, user?.profile?.full_name)">
+      <list-group-item v-if="!latest_leave" @click="openSetLeaveModal(huddleUser.user_id, user?.profile?.full_name)">
         <template #prefix>
           <Fa :icon="['fal', 'calendar-circle-user']"></Fa>
         </template>
         Set Leave
       </list-group-item>
-      <list-group-item v-if="user?.latest_leave" @click="openSetLeaveModal(huddleUser.user_id, user?.profile?.full_name)">
+      <list-group-item v-if="latest_leave" @click="openSetLeaveModal(huddleUser.user_id, user?.profile?.full_name)">
         <template #prefix>
           <Fa :icon="['fal', 'calendar-pen']"></Fa>
         </template>
@@ -52,6 +52,7 @@
 // npm dependencies
 import { computed, ref, type PropType } from 'vue';
 import { ListGroupItem } from 'flowbite-vue'
+import { endOfDay, isWithinInterval, startOfDay } from 'date-fns'
 
 // types
 import type { HuddleUser } from '@/types/Huddle/HuddleUser';
@@ -59,6 +60,7 @@ import type { HuddleUser } from '@/types/Huddle/HuddleUser';
 // stores
 import { huddleUserStore } from '@/stores/huddle/huddle_user';
 import { userStore } from '@/stores/user';
+import { userLeaveStore } from '@/stores/user_leave';
 
 // enums
 import HuddleUserRole from '@/enum/modules/huddle/HuddleUserRole';
@@ -78,6 +80,18 @@ const leaveModal = ref<typeof SetLeaveModal | null>(null)
 
 // computed
 const user = computed(() => userStore().entries.find(i => i.user_id === props.huddleUser.user_id))
+const latest_leave = computed(() => {
+  const leave_entry = userLeaveStore().entries.find((i: any) => i.user_id == props.huddleUser.user_id)
+  if (leave_entry) {
+    const start = startOfDay(new Date(leave_entry.start_date))
+    const end = endOfDay(new Date(leave_entry.end_date))
+    if (isWithinInterval(new Date(), { start: start, end: end })) {
+      return leave_entry
+    }
+  }
+
+  return null
+})
 
 // methods
 function remove() {

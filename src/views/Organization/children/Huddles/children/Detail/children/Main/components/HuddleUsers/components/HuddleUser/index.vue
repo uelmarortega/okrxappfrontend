@@ -84,6 +84,9 @@ import Options from './components/Options/index.vue'
 import HuddleUserRole from '@/enum/modules/huddle/HuddleUserRole'
 import Webrtc from './components/Webrtc.vue'
 
+//utils
+import { endOfDay, isWithinInterval, startOfDay } from 'date-fns'
+
 const props = defineProps({
   huddleUser: {
     type: Object as PropType<HuddleUser>,
@@ -107,9 +110,18 @@ const user = computed(() =>
   userStore().entries.find((i: any) => i.user_id == props.huddleUser.user_id)
 )
 
-const latest_leave = computed(() =>
-  userLeaveStore().entries.find((i: any) => i.user_id == props.huddleUser.user_id)
-)
+const latest_leave = computed(() => {
+  const leave_entry = userLeaveStore().entries.find((i: any) => i.user_id == props.huddleUser.user_id)
+  if (leave_entry) {
+    const start = startOfDay(new Date(leave_entry.start_date))
+    const end = endOfDay(new Date(leave_entry.end_date))
+    if (isWithinInterval(new Date(), { start: start, end: end })) {
+      return leave_entry
+    }
+  }
+
+  return null
+})
 
 const userSelector = computed(() => useUserSelector(props.huddleUser.user_id))
 </script>
