@@ -26,7 +26,8 @@
 <script setup lang="ts">
 // npm dependencies
 import { type PropType, computed, ref, onBeforeMount, watch } from 'vue'
-import { isSameDay, startOfDay } from 'date-fns'
+import { isSameDay, parseISO, startOfDay } from 'date-fns'
+import { useRoute } from 'vue-router'
 
 // composables
 import { useDateFormatter } from '@/composables/utils/useDateFormatter'
@@ -48,6 +49,8 @@ defineProps({
   }
 })
 
+const route = useRoute()
+
 // states
 const currentDate = ref<Date>()
 
@@ -65,7 +68,13 @@ function handleUpdate(date: Date) {
 }
 
 onBeforeMount(() => {
-  oneOnOneStore().setCurrentDate(new Date())
+  let date: Date = new Date
+
+  if (route.query.session_date) {
+    date = parseISO(route.query.session_date as string)
+  }
+
+  oneOnOneStore().setCurrentDate(date)
   currentDate.value = oneOnOneStore().currentDate
 })
 
