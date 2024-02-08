@@ -73,6 +73,29 @@
       </div>
     </div>
 
+
+    <div v-if="coachingLog.set_next_schedule" class="my-5">
+      <div class="text-md">
+        Next Coaching Session
+      </div>
+      <div class="mb-3">
+        <div class="text-gray-500 text-sm">
+          Date
+        </div>
+        <div>{{ nextCoachingSessionDateTime }}</div>
+      </div>
+      <div class="mb-3" v-if="nextAgenda.length > 0">
+        <div class="text-gray-500 text-sm">
+          Next Session Agenda
+        </div>
+        <ul class="list-disc ml-7">
+          <li v-for="agenda in nextAgenda" :key="agenda.arbitrary_id">
+            {{ agenda.text }}
+          </li>
+        </ul>
+      </div>
+    </div>
+
     <div class="flex mb-2 mt-5">
       <div class="text-lg font-semibold">Participants</div>
     </div>
@@ -209,6 +232,23 @@ const memberResponse = computed(() => {
 const coachFeedback = computed(() => {
   const raw = props.coachingLog?.coach_feedback || ''
   return raw.replace(/[\n\r]/g, '<br/>');
+})
+
+const nextCoachingSessionDateTime = computed(() => {
+  try {
+    var date_time = parseISO(props.coachingLog.next_schedule_date + ' ' + props.coachingLog.next_schedule_time)
+
+    return format(date_time, 'd MMM y, hh:mm a')
+  } catch (err) {
+    return '-'
+  }
+})
+
+const nextAgenda = computed(() => {
+  if (props.coachingLog) {
+    return props.coachingLog.next_agenda_json || []
+  }
+  return []
 })
 
 const isAcknowledgedLeader = computed(() => props.coachingLog?.leader_acknowledged || false)
