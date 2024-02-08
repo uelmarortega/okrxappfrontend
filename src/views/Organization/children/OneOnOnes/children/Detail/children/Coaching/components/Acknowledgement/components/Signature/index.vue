@@ -218,7 +218,7 @@ function submit() {
         })
       })
     }
-    // form.value.reset()
+    form.value.reset()
     emits('trulySigned')
   }, 100)
 
