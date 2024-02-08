@@ -230,7 +230,7 @@ export default function useCrud(options: {
   ) => {
     return new Promise((resolve, reject) => {
       if (immediate) {
-        const object = { ...form.data() }
+        const object = JSON.parse(JSON.stringify(form.data()))
         object[options.resource.identifier] = id
         insert(object)
       }

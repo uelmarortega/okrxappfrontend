@@ -13,7 +13,7 @@
             Allow owners to manually enter progress values at any point of the duration
           </div>
           <Radio name="progress_type" v-model="form.progress_type" :checked="okrx.progress_type === 'cumulative'"
-            value="cumulative" :disabled="!okrx.is_allowed_for_cumulative_average">
+            value="cumulative" :disabled="isNotAllowedForCumulativeAverage">
             <p class="text-base font-bold text-gray-800">Cumulative Average Value</p>
           </Radio>
           <div class="text-muted text-sm mb-3 ml-6 mt-1">
@@ -42,7 +42,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { type PropType, ref, onMounted } from 'vue'
+import { type PropType, ref, onMounted, computed } from 'vue'
 import { Spinner } from 'flowbite-vue'
 
 // types
@@ -59,6 +59,7 @@ import Radio from '@/components/atomic-design/atoms/Radio.vue'
 // relative components
 import Retire from './components/Retire.vue'
 import OkrxType from '@/enum/modules/okrx/OkrxType'
+import OkrxMeasurementType from '@/enum/modules/okrx/OkrxMeasurementType'
 
 const props = defineProps({
   okrx: {
@@ -76,6 +77,29 @@ const form = ref<Form>(
   })
 )
 
+const isNotAllowedForCumulativeAverage = computed(() => {
+  if (props.okrx.type === OkrxType.Xfactor) {
+    return true
+  }
+
+  const xfactors = okrxStore().entries.filter(okrx => okrx.parent_id === props.okrx.okrx_id)
+  if (! xfactors.length) {
+    return true
+  }
+
+  if (props.okrx.measurement_type === OkrxMeasurementType.Percentage) {
+    return false
+  }
+
+  for (const type of [OkrxMeasurementType.Number, OkrxMeasurementType.Amount]) {
+    if (props.okrx.measurement_type === type && xfactors.every(xfactor => xfactor.measurement_type === type)) {
+      return false
+    }
+  }
+
+  return true
+})
+
 // methods
 function submit() {
   okrxStore().patch(props.okrx.okrx_id, form.value)
@@ -85,6 +109,7 @@ function submit() {
       })
     })
 }
+
 
 onMounted(() => {
   form.value.fill(props.okrx)
