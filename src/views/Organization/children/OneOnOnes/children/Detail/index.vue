@@ -125,7 +125,8 @@ function fetchSession() {
       params: {
         sessionable_id: oneOnOne.value?.one_on_one_id,
         sessionable_type: Model.OneOnOne,
-        session_date: format(oneOnOneStore().currentDate, 'yyyy-MM-dd')
+        session_date: format(oneOnOneStore().currentDate, 'yyyy-MM-dd'),
+        eager_loads: ["coachingLog"]
       },
       abort_controller: abortController,
       use_fetch_history: true
