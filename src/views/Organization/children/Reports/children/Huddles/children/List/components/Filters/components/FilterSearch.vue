@@ -5,7 +5,7 @@
     <div class="relative flex">
       <Input v-model="query.search"
         class="text-sm border border-gray-300 rounded-md py-2 px-3 focus:ring focus:ring-blue-300 focus:border-blue-300 pr-7"
-        placeholder="Search Huddle" :debounce="500" style="width: 280px" />
+        placeholder="Search Huddle" :debounce="500" style="width: 240px" />
       <div class="absolute inset-y-0 right-2 flex items-center">
         <Fa :icon="['fal', 'search']" class="text-gray-600" />
       </div>

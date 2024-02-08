@@ -1,10 +1,11 @@
 <template>
   <div>
     <p class="mb-1">By {{ filterHeader }}</p>
-    <Dropdown dontCloseOnContentClick align="right" width="[230px]">
+    <Dropdown dontCloseOnContentClick align="right" :width="staticWidth ? '[180px]' : '[240px]'">
       <template #trigger>
         <button type="button"
-          class="w-[230px] px-2 py-[0.5rem] text-[.7rem] text-gray-800 border border-gray-200 bg-white rounded-md">
+          class="px-2 py-[0.5rem] text-[.7rem] text-gray-800 border border-gray-200 bg-white rounded-md"
+          :class="staticWidth ? 'w-[180px]' : 'w-[240px]'">
           <div class="flex justify-between">
             <div>{{ filterDefault }}</div>
             <div class="ml-[10px]">
@@ -13,17 +14,71 @@
           </div>
         </button>
       </template>
+
+      <template #content>
+        <div class="pt-2" :class="staticWidth ? 'w-[180px]' : 'w-[240px]'">
+          <div class="relative mr-3 pl-3" v-if="!staticData">
+            <div class="relative flex">
+              <Input v-model="searchInput" class="text-sm border border-gray-300 rounded-md py-2 px-3"
+                :placeholder="`Search ${filterHeader}`" :debounce="500" style="width: 350px" />
+              <div class="absolute inset-y-0 right-2 flex items-center">
+                <Fa :icon="['fal', 'search']" class="text-gray-600" />
+              </div>
+            </div>
+          </div>
+
+          <!-- status and frequencies only -->
+          <div v-if="staticData" class="mb-2">
+            <div v-for="(item, index) in baseStaticFilter" :key="index">
+              <div class="px-3 mt-1" v-tippy="{ content: item.name, placement: 'left' }">
+                <CheckBox v-model="selectedOptions">
+                  <div
+                    class="cursor-pointer px-1 py-1 hover:text-blue-500 text-ellipsis whitespace-nowrap overflow-hidden"
+                    @click="selectClient(item)">
+                    {{ item.name }}
+                  </div>
+                </CheckBox>
+              </div>
+            </div>
+          </div>
+          <!-- other filters -->
+          <InfiniteScroll :store="baseFilter" :query="query" :identifier-field="baseId"
+            class="max-h-[240px] bg-white border-t mt-2" v-else>
+            <template v-slot:body="item">
+              <div class="px-3 mt-1"
+                v-tippy="{ content: filterCode === 'coaches' ? item.profile.full_name : item.name, placement: 'left' }">
+                <CheckBox v-model="selectedOptions">
+                  <div
+                    class="cursor-pointer px-1 py-1 hover:text-blue-500 text-ellipsis whitespace-nowrap overflow-hidden"
+                    @click="selectClient(item)">
+                    {{ filterCode == 'coaches' ? item.profile.full_name : item.name }}
+                  </div>
+                </CheckBox>
+              </div>
+            </template>
+          </InfiniteScroll>
+        </div>
+      </template>
     </Dropdown>
   </div>
 </template>
 
 <script setup lang="ts">
 // npm dependencies
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import { Button } from 'flowbite-vue'
+// import { Spinner, Checkbox } from 'flowbite-vue'
 
 // common components
 import Dropdown from '@/components/atomic-design/atoms/Dropdown.vue'
+import InfiniteScroll from '@/components/atomic-design/molecules/InfiniteScroll.vue'
+import Input from '@/components/atomic-design/atoms/Input.vue'
+import CheckBox from '@/components/atomic-design/atoms/Checkbox.vue'
+
+// stores
+import { organizationStore } from '@/stores/organization/organization'
+import { departmentStore } from '@/stores/department/department'
+import { userStore } from '@/stores/user';
 
 const props = defineProps({
   filterHeader: {
@@ -37,6 +92,95 @@ const props = defineProps({
   filterCode: {
     type: String,
     default: null,
+  },
+  staticWidth: Boolean,
+  staticData: Boolean,
+})
+
+const frequencies = ref([
+  {
+    value: "day",
+    name: "Daily",
+  },
+  {
+    value: "week",
+    name: "Weekly",
+  },
+  {
+    value: "month",
+    name: "Monthly",
+  },
+  {
+    value: "year",
+    name: "Yearly",
+  },
+])
+
+const statuses = ref([
+  {
+    value: "in-progress",
+    name: "In-progress",
+  },
+  {
+    value: "stopped",
+    name: "Stopped",
+  },
+  {
+    value: "completed",
+    name: "Completed",
+  },
+  {
+    value: "cancelled",
+    name: "Cancelled",
+  },
+])
+
+const searchInput = ref('')
+const selectedOptions = ref([])
+const query = computed(() => {
+  if (props.filterCode == 'coaches') {
+    return {
+      search: searchInput.value,
+      eager_loads: ['profile']
+    }
+  } else {
+    return {
+      search: searchInput.value
+    }
   }
 })
+const baseFilter = computed(() => {
+  if (props.filterCode == 'departments') {
+    return departmentStore()
+  } else if (props.filterCode == 'clients') {
+    return organizationStore()
+  } else if (props.filterCode == 'coaches') {
+    return userStore()
+  }
+  return;
+})
+const baseStaticFilter = computed(() => {
+  if (props.filterCode == 'statuses') {
+    return statuses.value
+  } else if (props.filterCode == 'frequencies') {
+    return frequencies.value
+  }
+  return;
+})
+
+const baseId = computed(() => {
+  if (props.filterCode == 'departments') {
+    return 'department_id'
+  } else if (props.filterCode == 'clients') {
+    return 'organization_id'
+  } else if (props.filterCode == 'coaches') {
+    return 'user_id'
+  }
+  return;
+})
+
+
+function selectClient() {
+  console.log("test select")
+}
 </script>
