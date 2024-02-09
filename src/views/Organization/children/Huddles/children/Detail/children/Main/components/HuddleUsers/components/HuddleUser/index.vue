@@ -47,7 +47,7 @@
               {{ user.profile?.role || 'Unassigned' }}
             </div>
             <div class="flex ml-auto space-x-1">
-              <LeaveStatus v-if="latest_leave" :leave="latest_leave" />
+              <LeaveStatusIcon v-if="latest_leave" :leave="latest_leave" />
               <Timer :huddleUser="props.huddleUser" :huddle="huddle" />
             </div>
           </div>
@@ -76,7 +76,7 @@ import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 import ControlIcon from '@/components/atomic-design/atoms/icons/videoRoom/Control.vue'
 import BirdProfileIcon from '@/components/atomic-design/molecules/User/BirdProfileIcon.vue'
 import LoveLanguageIcon from '@/components/atomic-design/molecules/User/LoveLanguageIcon.vue'
-import LeaveStatus from '@/components/atomic-design/molecules/User/LeaveStatus.vue'
+import LeaveStatusIcon from '@/components/atomic-design/molecules/User/LeaveStatusIcon.vue'
 
 // relative components
 import Timer from './components/Timer.vue'

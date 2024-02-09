@@ -32,7 +32,7 @@
         </template>
         Set Leave
       </list-group-item>
-      <list-group-item @click="openManageLeaveModal(user?.profile?.full_name, latest_leave)" v-if="latest_leave && huddleUser.user_id === authStore().user_id">
+      <list-group-item @click="openManageLeaveModal(user?.profile?.full_name, latest_leave)" v-if="latest_leave">
         <template #prefix>
           <Fa :icon="['fal', 'calendar-pen']"></Fa>
         </template>
@@ -62,7 +62,6 @@ import type { HuddleUser } from '@/types/Huddle/HuddleUser';
 import { huddleUserStore } from '@/stores/huddle/huddle_user';
 import { userStore } from '@/stores/user';
 import { userLeaveStore } from '@/stores/user_leave';
-import { authStore } from '@/stores/auth';
 
 // enums
 import HuddleUserRole from '@/enum/modules/huddle/HuddleUserRole';
