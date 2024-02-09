@@ -18,7 +18,7 @@
       :parent-id="parentId"
       :okrxable-id="okrxableId"
       :okrxable-type="okrxableType"
-      :order="xFactors.length + 1"
+      :order="(xFactors[xFactors.length - 1]?.order || 0) + 1"
     />
 
     <!-- overlay when sorting is in-progress -->
@@ -36,6 +36,7 @@ import useOkrxSort from '@/composables/utils/Okrx/useOkrxSort'
 import Create from './components/Create.vue'
 import xFactorVue from './components/XFactor/index.vue'
 import { ref, type PropType, computed } from 'vue'
+import type { Okrx } from '@/types/Okrx/Okrx'
 
 const props = defineProps({
   parentId: {
@@ -51,7 +52,7 @@ const props = defineProps({
     required: true
   },
   xFactors: {
-    type: Array<object>,
+    type: Array as PropType<Okrx[]>,
     required: true
   },
   readOnly: {
