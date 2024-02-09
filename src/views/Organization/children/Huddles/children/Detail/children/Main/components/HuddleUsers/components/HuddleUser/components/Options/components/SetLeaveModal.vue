@@ -4,7 +4,7 @@
       <div class="bg-gray-50 p-4 flex justify-between items-center rounded-t">
         <div>
           <h1 class="text-gray-700 text-md font-medium leading-normal capitalize">
-            Set Leave for {{ full_name }}
+            Set Leave for {{ form.user_id === authStore().user_id ? 'Me' : full_name }}
           </h1>
         </div>
         <div>
@@ -34,10 +34,10 @@
           </label>
           <div class="flex items-center space-x-2">
             <FormInput :form="form" field="start_date" type="date"
-              class="bg-white border-gray-300 text-gray-900 text-base rounded-[0.35rem]" />
+              class="w-full bg-white border-gray-300 text-gray-900 text-base rounded-[0.35rem]" />
             <Fa :icon="['fal', 'arrow-right']" />
             <FormInput :form="form" field="end_date" type="date"
-              class="bg-white border-gray-300 text-gray-900 text-base rounded-[0.35rem]" />
+              class="w-full bg-white border-gray-300 text-gray-900 text-base rounded-[0.35rem]" />
           </div>
         </div>
 
@@ -59,6 +59,7 @@ import FormInput from '@/components/atomic-design/molecules/FormInput.vue';
 
 //store
 import { userLeaveStore } from '@/stores/user_leave';
+import { authStore } from '@/stores/auth';
 
 //utils
 import { ref } from 'vue';
@@ -83,6 +84,7 @@ const form = ref(
 
 //functions
 function show() {
+  form.value.errors.clear()
   modal.value?.show()
 }
 

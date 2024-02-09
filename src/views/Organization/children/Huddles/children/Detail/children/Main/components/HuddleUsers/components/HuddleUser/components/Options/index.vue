@@ -26,13 +26,13 @@
         </template>
         Remove Leader Role
       </list-group-item>
-      <list-group-item v-if="!latest_leave" @click="openSetLeaveModal(huddleUser.user_id, user?.profile?.full_name)">
+      <list-group-item @click="openSetLeaveModal(huddleUser.user_id, user?.profile?.full_name)" v-if="!latest_leave">
         <template #prefix>
           <Fa :icon="['fal', 'calendar-circle-user']"></Fa>
         </template>
         Set Leave
       </list-group-item>
-      <list-group-item v-if="latest_leave" @click="openSetLeaveModal(huddleUser.user_id, user?.profile?.full_name)">
+      <list-group-item @click="openManageLeaveModal(user?.profile?.full_name, latest_leave)" v-if="latest_leave && huddleUser.user_id === authStore().user_id">
         <template #prefix>
           <Fa :icon="['fal', 'calendar-pen']"></Fa>
         </template>
@@ -46,7 +46,8 @@
       </list-group-item>
     </div>
   </Popper>
-  <SetLeaveModal ref="leaveModal" />
+  <SetLeaveModal ref="setLeaveModal" />
+  <ManageLeaveModal ref="manageLeaveModal" />
 </template>
 <script setup lang="ts">
 // npm dependencies
@@ -61,6 +62,7 @@ import type { HuddleUser } from '@/types/Huddle/HuddleUser';
 import { huddleUserStore } from '@/stores/huddle/huddle_user';
 import { userStore } from '@/stores/user';
 import { userLeaveStore } from '@/stores/user_leave';
+import { authStore } from '@/stores/auth';
 
 // enums
 import HuddleUserRole from '@/enum/modules/huddle/HuddleUserRole';
@@ -68,6 +70,8 @@ import HuddleUserRole from '@/enum/modules/huddle/HuddleUserRole';
 // common components
 import Popper from '@/components/atomic-design/atoms/Popper.vue';
 import SetLeaveModal from './components/SetLeaveModal.vue';
+import ManageLeaveModal from './components/ManageLeaveModal.vue';
+import type { UserLeave } from '@/types/User/UserLeave';
 
 const props = defineProps({
   huddleUser: {
@@ -76,7 +80,8 @@ const props = defineProps({
   },
 })
 
-const leaveModal = ref<typeof SetLeaveModal | null>(null)
+const setLeaveModal = ref<typeof SetLeaveModal | null>(null)
+const manageLeaveModal = ref<typeof ManageLeaveModal | null>(null)
 
 // computed
 const user = computed(() => userStore().entries.find(i => i.user_id === props.huddleUser.user_id))
@@ -123,8 +128,15 @@ function changeRole(role: HuddleUserRole) {
 
 function openSetLeaveModal(user_id: number, name: string | undefined) {
   if (user_id && name) {
-    leaveModal.value?.setUser(user_id, name)
-    leaveModal.value?.show()
+    setLeaveModal.value?.setUser(user_id, name)
+    setLeaveModal.value?.show()
+  }
+}
+
+function openManageLeaveModal(name: string | undefined, leave_entry: UserLeave) {
+  if (leave_entry && name) {
+    manageLeaveModal.value?.setLeaveEntry(name, leave_entry)
+    manageLeaveModal.value?.show()
   }
 }
 </script>
