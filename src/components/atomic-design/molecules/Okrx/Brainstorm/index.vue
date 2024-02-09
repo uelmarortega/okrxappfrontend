@@ -20,7 +20,7 @@
       </template>
     </Draggable>
     <Create v-if="!readOnly" ref="create" :okrxableId="okrxableId" :okrxableType="okrxableType"
-      :order="okrxs.length + 1" />
+      :order="(okrxs[okrxs.length - 1]?.order || 0) + 1" />
 
     <!-- overlay when sorting is in-progress -->
     <div v-if="isSorting" class="absolute w-full h-full top-0 left-0 z-10 cursor-wait"></div>
