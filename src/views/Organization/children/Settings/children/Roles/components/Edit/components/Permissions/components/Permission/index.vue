@@ -14,7 +14,7 @@
       </div>
     </div>
 
-    <div class="border-t p-2 bg-gray-50" v-if="permission.sub_permissions && isChecked">
+    <div class="border-t p-2 bg-gray-50" v-if="permission.sub_permissions && isChecked || permission.expanded">
       <SubPermission class="mr-2 mb-2" v-for="(sub_permission, index) in permission.sub_permissions" :key="index" :permission="sub_permission" :form="form" />
     </div>
   </div>
@@ -35,6 +35,7 @@ const props = defineProps({
       name: string,
       description: string,
       permission: string,
+      expanded: boolean,
       sub_permissions?: any[],
     }>,
     required: true

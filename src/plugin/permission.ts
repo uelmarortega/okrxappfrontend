@@ -14,7 +14,7 @@ export default {
         unable_to_access_page_el.remove()
       }
 
-      if (permission) {
+      if (permission || vnode.props?.isOwn) {
         if (vnode.el) {
           vnode.el.hidden = false
         }
