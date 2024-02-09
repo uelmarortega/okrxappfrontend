@@ -16,9 +16,7 @@
                         <div class="mr-2 pt-2">
                             <KeyResultIcon v-tippy="'Key Result'" />
                         </div>
-                        <div class="grow">
-                            {{ item.outcome }}
-                        </div>
+                        <div class="grow" v-html="item.outcome"></div>
                     </div>
                 </div>
             </div>

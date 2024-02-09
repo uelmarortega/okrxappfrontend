@@ -74,8 +74,8 @@ import OkrxEditModal from '@/components/atomic-design/molecules/Okrx/EditModal/i
 import RetireOkrxModal from '@/components/atomic-design/molecules/Okrx/RetireOkrxModal.vue'
 import RestoreOkrxModal from '@/components/atomic-design/molecules/Okrx/RestoreOkrxModal.vue'
 import ChatGptIcon from '@/components/atomic-design/atoms/icons/macro/ChatGpt.vue'
-import useFullNamePreview from '@/composables/utils/Okrx/Lead/useFullNamePreview'
 import { useRouter } from 'vue-router'
+import useFullNamePreview from '@/composables/utils/Okrx/Lag/useFullNamePreview'
 
 const props = defineProps({
   okrx: {
@@ -130,6 +130,7 @@ function remove() {
 function generateXFactors() {
   router.push({ name: 'huddle.main.okrxs', query: { sub: 'chatgpt' } })
     .then(() => {
+      console.log(useFullNamePreview().getFullNamePreview(props.okrx))
       nextTick(() => {
         okrxStore().xFactorGeneratorCallback({
           goal: props.okrx.objective_statement,
