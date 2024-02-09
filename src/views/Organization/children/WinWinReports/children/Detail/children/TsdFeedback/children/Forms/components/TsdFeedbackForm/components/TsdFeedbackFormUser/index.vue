@@ -12,7 +12,7 @@
           {{ user.profile?.role }}
         </div>
       </div>
-      <div v-if="responseDate" class="ml-auto text-sm text-gray-500">
+      <div v-if="responseDate" class="ml-auto text-sm text-gray-500" v-tippy="'Responded Date'">
         {{ useDateFormatter().formatDateTime(responseDate) }}
       </div>
     </div>
