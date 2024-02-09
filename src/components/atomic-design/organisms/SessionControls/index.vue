@@ -1,6 +1,6 @@
 <template>
   <div>
-    <StartBtn :readonly="!isAbleToStartSession" v-if="status == null || status === SessionStatus.Pending"
+    <StartBtn :readonly="!isAbleToStartSession" v-if="status == null || status === SessionStatus.Pending || status === SessionStatus.Missed"
       :sessionableId="sessionableId" :sessionableType="sessionableType" :sessionName="sessionName" :isOneSessionPerDay="isOneSessionPerDay" />
     <div v-else-if="currentSession">
       <InProgressBtn :readonly="!isAbleToStartSession" v-if="status === 'in-progress'" :session="currentSession" :sessionName="sessionName" />

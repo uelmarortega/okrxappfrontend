@@ -34,6 +34,16 @@
             class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] dark" width="20" />
         </a>
       </router-link>
+      <router-link :to="{ name: 'win_win_report.action_items' }" custom v-slot="{ route, isActive, href, navigate }">
+        <a v-tippy="{ content: 'Call to Action', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2" :href="href" @click="(evt) => {
+          navigate(evt)
+          macroControl.updateCurrentPage(route.name)
+        }
+          " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary' : '')">
+          <Fa :icon="['fal', 'hand-point-up']"
+            class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" />
+        </a>
+      </router-link>
       <router-link :to="{ name: 'win_win_report.retrospective_stats' }" custom
         v-slot="{ route, isActive, href, navigate }">
         <a v-tippy="{ content: 'Retrospective Statistics', placement: 'left' }"

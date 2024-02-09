@@ -512,12 +512,20 @@ export default <RouteRecordRaw[]>[
                 ]
               },
               {
+                path: 'action_items',
+                name: 'win_win_report.action_items',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/WinWinReports/children/Detail/children/ActionItems/index.vue'
+                  )
+              },
+              {
                 path: 'retrospective_stats',
                 name: 'win_win_report.retrospective_stats',
                 component: () =>
                   import(
                     '@/views/Organization/children/WinWinReports/children/Detail/children/RetrospectiveStatistics/index.vue'
-                  ),
+                  )
               },
               {
                 path: 'one_on_one_stats',
@@ -587,8 +595,8 @@ export default <RouteRecordRaw[]>[
                 component: () =>
                   import(
                     '@/views/Organization/children/WinWinReports/children/Detail/children/History/index.vue'
-                  ),
-              },
+                  )
+              }
             ]
           }
         ]
@@ -743,10 +751,8 @@ export default <RouteRecordRaw[]>[
             path: 'teams',
             name: 'goal.teams',
             component: () =>
-              import(
-                '@/views/Organization/children/GoalCanvas/children/TeamsCanvas/index.vue'
-              )
-          },
+              import('@/views/Organization/children/GoalCanvas/children/TeamsCanvas/index.vue')
+          }
         ]
       },
       {

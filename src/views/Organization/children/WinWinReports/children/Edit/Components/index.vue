@@ -90,7 +90,7 @@
           <div class="space-y-4">
             <h6 class="font-normal text-gray-700">Select Format</h6>
             <div class="flex space-x-4">
-              <RadioGroup v-model="form.call_to_action_format" :options="agendaOptions" name="agenda-options" />
+              <RadioGroup disabled v-model="form.call_to_action_format" :options="agendaOptions" name="agenda-options" />
             </div>
           </div>
         </Accordion>

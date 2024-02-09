@@ -1,61 +1,61 @@
 <template>
   <div class="flex flex-col">
     <div v-if="editor" class="flex items-center border-b py-2 px-5">
-      <div v-if="label" class="font-semibold mr-auto">Keep Notes</div>
+      <div v-if="label" class="font-semibold mr-auto">{{ label }}</div>
       <div v-if="$slots.prependToolbar">
         <slot name="prependToolbar" />
       </div>
-      <button type="button" data-dropdown-toggle="tiptapDropdown" data-dropdown-offset-distance="8"
-        data-dropdown-offset-skidding="-5"
-        class="flex items-center justify-between text-base px-3 py-1.5 rounded w-[94px] text-gray-700 transition-colors hover:bg-gray-100">
-        <p class="my-0 font-medium">{{ selectedHeading }}</p>
-        <Fa :icon="['fal', 'chevron-down']" class="ml-2" />
-      </button>
-      <!-- Dropdown menu -->
-      <div id="tiptapDropdown" class="z-10 hidden bg-white rounded-lg shadow-md">
-        <div class="flex flex-col">
-          <button :class="{
+      <Dropdown text="Bottom">
+        <template #trigger>
+          <button
+            class="flex items-center justify-between text-base px-3 py-1.5 rounded w-[94px] text-gray-700 transition-colors hover:bg-gray-100">
+            <p class="my-0 font-medium">{{ selectedHeading }}</p>
+            <Fa :icon="['fal', 'chevron-down']" class="ml-2" />
+          </button>
+        </template>
+        <list-group>
+          <ListGroupItem :class="{
             'bg-gray-100 text-primary': editor.isActive('heading', {
               level: 5
             })
           }" class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
             @click.prevent="editor.chain().focus().toggleHeading({ level: 1 }).run()">
             Normal
-          </button>
-          <button :class="{
+          </ListGroupItem>
+          <ListGroupItem :class="{
             'bg-gray-100 text-primary': editor.isActive('heading', {
               level: 1
             })
           }" class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
             @click.prevent="editor.chain().focus().toggleHeading({ level: 1 }).run()">
             <Fa :icon="['fal', 'h1']" />
-          </button>
-          <button :class="{
+          </ListGroupItem>
+          <ListGroupItem :class="{
             'bg-gray-100 text-primary': editor.isActive('heading', {
               level: 2
             })
           }" class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
             @click.prevent="editor.chain().focus().toggleHeading({ level: 2 }).run()">
             <Fa :icon="['fal', 'h2']" />
-          </button>
-          <button :class="{
+          </ListGroupItem>
+          <ListGroupItem :class="{
             'bg-gray-100 text-primary': editor.isActive('heading', {
               level: 3
             })
           }" class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
             @click.prevent="editor.chain().focus().toggleHeading({ level: 3 }).run()">
             <Fa :icon="['fal', 'h3']" />
-          </button>
-          <button :class="{
+          </ListGroupItem>
+          <ListGroupItem :class="{
             'bg-gray-100 text-primary': editor.isActive('heading', {
               level: 4
             })
           }" class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
             @click.prevent="editor.chain().focus().toggleHeading({ level: 4 }).run()">
             <Fa :icon="['fal', 'h4']" />
-          </button>
-        </div>
-      </div>
+          </ListGroupItem>
+        </list-group>
+      </Dropdown>
 
       <div class="flex gap-x-5 border-l border-gray-400 pl-5 ml-2">
         <button :class="{ '!text-primary': editor.isActive('bold') }" class="text-gray-600 hover:text-gray-800"
@@ -69,6 +69,14 @@
         <button :class="{ '!text-primary': editor.isActive('underline') }" class="text-gray-600 hover:text-gray-800"
           @click.prevent="editor.chain().focus().toggleUnderline().run()">
           <Fa :icon="['fas', 'underline']" />
+        </button>
+        <button :class="{ '!text-primary': editor.isActive('bulletList') }" class="text-gray-600 hover:text-gray-800"
+          @click.prevent="editor.chain().focus().toggleBulletList().run()">
+          <Fa :icon="['fas', 'list-ul']" />
+        </button>
+        <button :class="{ '!text-primary': editor.isActive('orderedList') }" class="text-gray-600 hover:text-gray-800"
+          @click.prevent="editor.chain().focus().toggleOrderedList().run()">
+          <Fa :icon="['fas', 'list-ol']" />
         </button>
         <button :class="{ '!text-primary': editor.isActive('strike') }" class="text-gray-600 hover:text-gray-800"
           @click.prevent="editor.chain().focus().toggleStrike().run()">
@@ -95,6 +103,7 @@
   </div>
 </template>
 <script setup lang="ts">
+import { Dropdown, ListGroup, ListGroupItem } from 'flowbite-vue'
 import { onBeforeUnmount, watch, onMounted, ref, computed } from 'vue'
 import { Editor, EditorContent } from '@tiptap/vue-3'
 import ImageResize from 'tiptap-extension-resize-image';
@@ -140,6 +149,12 @@ const editor = ref<Editor>()
 const selectedHeading = computed(() => {
   if (editor.value?.isActive('heading', { level: 1 })) {
     return 'H1'
+  } else if (editor.value?.isActive('heading', { level: 2 })) {
+    return 'H2'
+  } else if (editor.value?.isActive('heading', { level: 3 })) {
+    return 'H3'
+  } else if (editor.value?.isActive('heading', { level: 4 })) {
+    return 'H4'
   } else {
     return 'Normal'
   }
@@ -251,6 +266,7 @@ defineExpose({
 :deep(.ProseMirror) {
   height: 100%;
   padding: 1rem;
+  min-height: 100px;
 
   &:focus {
     outline: none;
@@ -284,6 +300,26 @@ defineExpose({
     &:hover {
       text-decoration: underline !important;
     }
+  }
+
+  h1 {
+    font-size: 1.875rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+  }
+
+  h4 {
+    font-size: 1.125rem;
+  }
+
+  h5 {
+    font-size: 1rem;
   }
 }
 </style>
