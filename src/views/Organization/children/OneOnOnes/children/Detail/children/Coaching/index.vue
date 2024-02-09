@@ -244,6 +244,8 @@ const form = ref(new Form({
   member_id: null,
   leader_acknowledged: null,
   member_acknowledged: null,
+  member_acknowledged_at: null,
+  leader_acknowledged_at: null
 }))
 
 const sessionForm: any = ref(
