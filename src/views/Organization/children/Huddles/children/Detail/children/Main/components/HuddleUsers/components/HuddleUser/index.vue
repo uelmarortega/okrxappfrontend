@@ -47,7 +47,7 @@
               {{ user.profile?.role || 'Unassigned' }}
             </div>
             <div class="flex ml-auto space-x-1">
-              <LeaveStatusIcon v-if="latest_leave" :leave="latest_leave" />
+              <LeaveStatusIcon v-if="latest_leave" :leave_type="latest_leave.type" />
               <Timer :huddleUser="props.huddleUser" :huddle="huddle" />
             </div>
           </div>
