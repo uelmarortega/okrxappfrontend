@@ -32,11 +32,11 @@ const tooltip = () => {
 
 const leaveIcon = computed(() => {
   if (props.leave.type === 'sick') {
-    return '/src/assets/images/leaves/sick.png'
+    return '/images/leaves/sick.png'
   }
 
   if (props.leave.type === 'vacation') {
-    return '/src/assets/images/leaves/vacation.png'
+    return '/images/leaves/vacation.png'
   }
 
   return ''
