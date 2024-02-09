@@ -46,7 +46,8 @@
               v-tippy="{ content: `${user.profile?.role || 'Unassigned'}`, placement: 'top' }">
               {{ user.profile?.role || 'Unassigned' }}
             </div>
-            <div class="ml-auto">
+            <div class="flex ml-auto space-x-1">
+              <LeaveStatus v-if="latest_leave" :leave="latest_leave" />
               <Timer :huddleUser="props.huddleUser" :huddle="huddle" />
             </div>
           </div>
@@ -64,6 +65,7 @@ import useUserSelector from '@/composables/utils/Session/useUserSelector'
 
 // store
 import { userStore } from '@/stores/user'
+import { userLeaveStore } from '@/stores/user_leave'
 
 // types
 import type { HuddleUser } from '@/types/Huddle/HuddleUser'
@@ -74,12 +76,16 @@ import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 import ControlIcon from '@/components/atomic-design/atoms/icons/videoRoom/Control.vue'
 import BirdProfileIcon from '@/components/atomic-design/molecules/User/BirdProfileIcon.vue'
 import LoveLanguageIcon from '@/components/atomic-design/molecules/User/LoveLanguageIcon.vue'
+import LeaveStatus from '@/components/atomic-design/molecules/User/LeaveStatus.vue'
 
 // relative components
 import Timer from './components/Timer.vue'
 import Options from './components/Options/index.vue'
 import HuddleUserRole from '@/enum/modules/huddle/HuddleUserRole'
 import Webrtc from './components/Webrtc.vue'
+
+//utils
+import { endOfDay, isWithinInterval, startOfDay } from 'date-fns'
 
 const props = defineProps({
   huddleUser: {
@@ -103,5 +109,19 @@ const props = defineProps({
 const user = computed(() =>
   userStore().entries.find((i: any) => i.user_id == props.huddleUser.user_id)
 )
+
+const latest_leave = computed(() => {
+  const leave_entry = userLeaveStore().entries.find((i: any) => i.user_id == props.huddleUser.user_id)
+  if (leave_entry) {
+    const start = startOfDay(new Date(leave_entry.start_date))
+    const end = endOfDay(new Date(leave_entry.end_date))
+    if (isWithinInterval(new Date(), { start: start, end: end })) {
+      return leave_entry
+    }
+  }
+
+  return null
+})
+
 const userSelector = computed(() => useUserSelector(props.huddleUser.user_id))
 </script>
