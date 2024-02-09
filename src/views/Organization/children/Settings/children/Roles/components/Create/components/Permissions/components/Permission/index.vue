@@ -35,7 +35,7 @@ const props = defineProps({
       name: string,
       description: string,
       permission: string,
-      expanded: boolean,
+      expanded?: boolean,
       sub_permissions?: any[],
     }>,
     required: true
