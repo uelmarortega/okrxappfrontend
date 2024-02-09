@@ -111,7 +111,7 @@ function setLeaveEntry(name: string, selected_leave_entry: UserLeave) {
 function save() {
   userLeaveStore().patch(form.value.user_leave_id, form.value)
     .then(() => {
-      toast.success('Leave request updated')
+      toast.success('Leave entry updated')
       form.value.reason = ''
       hide()
     })
@@ -133,7 +133,7 @@ function remove() {
     if (answer.isConfirmed) {
       userLeaveStore().delete(form.value.user_leave_id)
         .then(() => {
-          toast.success('Leave request removed')
+          toast.success('Leave entry removed')
           hide()
         })
         .catch((error: any) => {
