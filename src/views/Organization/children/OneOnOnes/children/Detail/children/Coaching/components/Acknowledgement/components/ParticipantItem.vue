@@ -92,10 +92,14 @@ const isAcknowledged = computed(() => {
   }
 })
 const acknowledgedAt = computed(() => {
-  if (props.role == 'Leader') {
-    return format(parseISO(props.coachingLog?.leader_acknowledged_at), 'd MMM y, h:mm a')
-  } else {
-    return format(parseISO(props.coachingLog?.member_acknowledged_at), 'd MMM y, h:mm a')
+  try {
+    if (props.role == 'Leader') {
+      return format(parseISO(props.coachingLog?.leader_acknowledged_at), 'd MMM y, h:mm a')
+    } else {
+      return format(parseISO(props.coachingLog?.member_acknowledged_at), 'd MMM y, h:mm a')
+    }
+  } catch (err) {
+    console.error(err)
   }
 })
 

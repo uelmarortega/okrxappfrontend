@@ -244,8 +244,6 @@ const form = ref(new Form({
   member_id: null,
   leader_acknowledged: null,
   member_acknowledged: null,
-  member_acknowledged_at: null,
-  leader_acknowledged_at: null
 }))
 
 const sessionForm: any = ref(
@@ -346,8 +344,8 @@ function handleUpdateSession() {
   form.value.session_id = props.session?.session_id
   form.value.busy = true
 
-  coachingLogStore().patch(Number(coachingLog.value?.coaching_log_id), new Form({ ...form.value }), null, true)
-    .then(() => {
+  coachingLogStore().patch(Number(coachingLog.value?.coaching_log_id), new Form({ ...form.value }))
+    .then((res) => {
       toast.success('Coaching Log Updated', {
         position: 'top-right',
       })
