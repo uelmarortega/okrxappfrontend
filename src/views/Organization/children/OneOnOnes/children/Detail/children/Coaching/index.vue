@@ -345,7 +345,7 @@ function handleUpdateSession() {
   form.value.busy = true
 
   coachingLogStore().patch(Number(coachingLog.value?.coaching_log_id), new Form({ ...form.value }))
-    .then((res) => {
+    .then(() => {
       toast.success('Coaching Log Updated', {
         position: 'top-right',
       })
