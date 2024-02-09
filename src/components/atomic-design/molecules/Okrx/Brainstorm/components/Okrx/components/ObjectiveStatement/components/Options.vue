@@ -6,12 +6,14 @@
           <Fa :icon="['fas', 'ellipsis-v']"></Fa>
         </span>
       </template>
-      <list-group>
+      <list-group class="!w-auto relative z-20">
         <list-group-item v-if="isActive" @click="editOkrx('waypoints')">
           <template #prefix>
             <Fa :icon="['fal', 'chart-line']"></Fa>
           </template>
-          Graphical View
+          <span class="whitespace-nowrap">
+            Graphical View
+          </span>
         </list-group-item>
         <list-group-item v-if="isActive" @click="editOkrx('description')">
           <template #prefix>
@@ -19,17 +21,21 @@
           </template>
           Edit
         </list-group-item>
+        <list-group-item v-if="canGenerateXFactors" @click="generateXFactors">
+          <template #prefix>
+            <ChatGptIcon class="success success" isActive width="15" />
+          </template>
+          <span class="whitespace-nowrap">
+            Generate XFactor Suggestions
+          </span>
+        </list-group-item>
         <list-group-item v-if="isActive" @click="retire">
           <template #prefix>
             <Fa :icon="['fad', 'box-archive']"></Fa>
           </template>
           Retire
         </list-group-item>
-        <list-group-item
-          v-else-if="okrx.status == Status.Draft"
-          @click="remove"
-          class="!text-danger"
-        >
+        <list-group-item v-else-if="okrx.status == Status.Draft" @click="remove" class="!text-danger">
           <template #prefix>
             <Fa :icon="['fal', 'trash-alt']"></Fa>
           </template>
@@ -52,7 +58,7 @@
 // npm dependencies
 import { Dropdown, ListGroup, ListGroupItem } from 'flowbite-vue'
 import Swal from 'sweetalert2'
-import { ref, type PropType, computed } from 'vue'
+import { ref, type PropType, computed, nextTick } from 'vue'
 
 // store
 import { okrxStore } from '@/stores/okrx/okrx'
@@ -67,6 +73,9 @@ import Status from '@/enum/modules/okrx/Status'
 import OkrxEditModal from '@/components/atomic-design/molecules/Okrx/EditModal/index.vue'
 import RetireOkrxModal from '@/components/atomic-design/molecules/Okrx/RetireOkrxModal.vue'
 import RestoreOkrxModal from '@/components/atomic-design/molecules/Okrx/RestoreOkrxModal.vue'
+import ChatGptIcon from '@/components/atomic-design/atoms/icons/macro/ChatGpt.vue'
+import useFullNamePreview from '@/composables/utils/Okrx/Lead/useFullNamePreview'
+import { useRouter } from 'vue-router'
 
 const props = defineProps({
   okrx: {
@@ -75,6 +84,8 @@ const props = defineProps({
   }
 })
 
+const router = useRouter()
+
 // state
 const retireOkrxModal = ref<typeof RetireOkrxModal>()
 const okrxEditModal = ref<typeof OkrxEditModal>()
@@ -82,6 +93,9 @@ const restoreOkrxModal = ref<typeof RestoreOkrxModal>()
 
 // computed
 const isActive = computed(() => props.okrx.status === Status.Active)
+const canGenerateXFactors = computed(() => {
+  return document.getElementById('okrx-generator-icon') !== null
+})
 
 // methods
 function editOkrx(view: string) {
@@ -112,6 +126,18 @@ function remove() {
       Swal.fire('Removed!', 'OKRx Removed.', 'success')
     }
   })
+}
+function generateXFactors() {
+  router.push({ name: 'huddle.main.okrxs', query: { sub: 'chatgpt' } })
+    .then(() => {
+      nextTick(() => {
+        okrxStore().xFactorGeneratorCallback({
+          goal: props.okrx.objective_statement,
+          outcome: useFullNamePreview().getFullNamePreview(props.okrx) || props.okrx.key_result_statement
+        })
+      })
+    })
+
 }
 
 defineExpose({
