@@ -3,12 +3,7 @@
     if (!selectable) return
     userSelector.selectUser(true)
   }
-    " :class="(userSelector.isSelectedInControlView.value
-    ? 'border-warning border-l-4 shadow-md'
-    : userSelector.isSelected.value
-      ? 'border-primary border-l-4 shadow-md'
-      : '') + (selectable ? ' cursor-pointer' : '')
-    " class="p-2 rounded border bg-white flex items-center ease-in-out duration-100 hover:shadow-md relative">
+    " :class="computedClass" class="border bg-white items-center ease-in-out duration-100 relative hover:shadow-md">
     <div v-if="userSelector.inControlView.value" class="absolute top-[1px] left-[1px]"
       v-tippy="{ content: 'In Control View' }">
       <ControlIcon class="warning h-[15px]" />
@@ -17,7 +12,7 @@
     <div>
       <div class="relative">
         <Webrtc :huddle-user="huddleUser" />
-        <UserAvatar :user="user" :size="32" />
+        <UserAvatar :user="user" :size="avatarSize" />
         <div v-tippy="huddleUser.role === HuddleUserRole.Leader ? 'Leader' : 'Secondary Leader'"
           v-if="huddleUser.role === HuddleUserRole.Leader || huddleUser.role === HuddleUserRole.SecondaryLeader"
           class="absolute w-[12px] h-[12px] bg-white rounded-full top-0 right-[-4px]">
@@ -26,7 +21,7 @@
         </div>
       </div>
     </div>
-    <div class="ml-3 grow relative h-[42px]">
+    <div v-if="!isMinimized" class="ml-3 grow relative h-[42px]">
       <div class="relative h-[21px] mb-1">
         <div class="absolute w-full flex items-center">
           <div class="font-medium grow text-ellipsis whitespace-nowrap overflow-hidden">
@@ -96,7 +91,10 @@ const props = defineProps({
   },
   readonly: {
     type: Boolean
-  }
+  },
+  isMinimized: {
+    type: Boolean
+  },
 })
 
 // computed
@@ -104,4 +102,30 @@ const user = computed(() =>
   userStore().entries.find((i: any) => i.user_id == props.huddleUser.user_id)
 )
 const userSelector = computed(() => useUserSelector(props.huddleUser.user_id))
+const avatarSize = computed(() => (props.isMinimized ? 40 : 32))
+const computedClass = computed(() => {
+  let class_string = ( !props.isMinimized ? 'p-2 rounded flex ' : 'inline-block rounded-full' )
+
+  if (userSelector.value.isSelectedInControlView.value) {
+    class_string += ' shadow-md'
+    if (props.isMinimized) {
+      class_string += ' ring-2 ring-warning'
+    } else {
+      class_string += ' border-warning border-l-4'
+    }
+  } else if (userSelector.value.isSelected.value) {
+    class_string += ' shadow-md'
+    if (props.isMinimized) {
+      class_string += ' ring-2 ring-primary'
+    } else {
+      class_string += ' border-primary border-l-4'
+    }
+  }
+
+  if (props.selectable) {
+    class_string += ' cursor-pointer'
+  }
+
+  return class_string
+})
 </script>
