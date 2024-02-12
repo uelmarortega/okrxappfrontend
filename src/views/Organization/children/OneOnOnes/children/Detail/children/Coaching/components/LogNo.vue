@@ -102,6 +102,8 @@ async function generateId() {
       //assigning new session_id from generatedId
       coachingLogForm.value.session_id = res.session_id
     })
+  } else {
+    coachingLogForm.value.session_id = props.session.session_id
   }
 
   coachingLogForm.value.organization_id = authStore().currentOrganization?.organization_id
