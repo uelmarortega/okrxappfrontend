@@ -6,7 +6,7 @@
             <div>
               <ObjectiveIcon  v-tippy="'Objective'" />
             </div>   
-            <div class="ml-2 text-sm">{{ okrx.xfactor_statement }}</div>
+            <div class="ml-2 text-sm">{{ okrx.xfactor_statement ?? okrx.objective_statement }}</div>
         </div>
       </div>
     </Radio>
