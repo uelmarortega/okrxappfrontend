@@ -58,8 +58,11 @@ import Radio from '@/components/atomic-design/atoms/Radio.vue'
 
 // relative components
 import Retire from './components/Retire.vue'
+
+//enums
 import OkrxType from '@/enum/modules/okrx/OkrxType'
 import OkrxMeasurementType from '@/enum/modules/okrx/OkrxMeasurementType'
+import Status from '@/enum/modules/okrx/Status'
 
 const props = defineProps({
   okrx: {
@@ -82,7 +85,8 @@ const isNotAllowedForCumulativeAverage = computed(() => {
     return true
   }
 
-  const xfactors = okrxStore().entries.filter(okrx => okrx.parent_id === props.okrx.okrx_id)
+  const xfactors = okrxStore().entries.filter(okrx => okrx.parent_id === props.okrx.okrx_id && okrx.status === Status.Active)
+  
   if (! xfactors.length) {
     return true
   }
