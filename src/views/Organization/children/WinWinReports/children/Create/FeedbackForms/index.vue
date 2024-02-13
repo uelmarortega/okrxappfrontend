@@ -94,7 +94,7 @@ import FeedbackForms from './components/FeedbackForms.vue'
 import type { User } from '@/types/User/User'
 
 //utils
-import { ref, watchEffect } from 'vue'
+import { ref, onMounted } from 'vue'
 
 const props = defineProps({
   form: {
@@ -127,7 +127,7 @@ function handleAddTeamFeedbackUser(users: User[]) {
   })
 }
 
-watchEffect(() => {
-  tsdFeedbackForms.value = props.form.templates.find((template: { tsd_feedback_id: number }) => template.tsd_feedback_id === props.form.tsd_feedback_id)?.tsd_feedback_forms
+onMounted(() => {
+  tsdFeedbackForms.value = props.form.templates.find((template: { tsd_feedback_id: number }) => template.tsd_feedback_id.toString() === props.form.tsd_feedback_id)?.tsd_feedback_forms
 })
 </script>

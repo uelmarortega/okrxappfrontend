@@ -159,7 +159,7 @@ async function fetchTemplates() {
     .then((templates) => {
       form.value.templates = templates.data.data
 
-      form.value.tsd_feedback_id = templates.data.data[0]['tsd_feedback_id']
+      form.value.tsd_feedback_id = templates.data.data[0]['tsd_feedback_id'].toString()
     })
     .catch((error) => {
       console.error('error fetching tsd templates', error)
