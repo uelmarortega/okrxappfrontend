@@ -371,6 +371,7 @@ function submit() {
 }
 
 onMounted(() => {
+  coachingLogStore().listen(oneOnOneUsers.value.find((i: any) => i.role == 'member')?.user_id || 0)
 
   // Autopopulate form with existing data, if available
   if (props.session && coachingLog.value) {
@@ -392,7 +393,8 @@ watch(
       form.value.leader_id = oneOnOneUsers.value.find((i: any) => i.role == 'leader')?.user_id
       form.value.member_id = oneOnOneUsers.value.find((i: any) => i.role == 'member')?.user_id
     }
-  }
+  },
+  { deep: true }
 )
 
 </script>
