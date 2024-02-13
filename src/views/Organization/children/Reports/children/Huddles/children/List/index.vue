@@ -12,7 +12,7 @@
 
       <div class=" pt-0">
         <Table v-if="!noData" ref="table" :query="query" :ajaxUrl="'huddles/reports'" identifierField="huddle_id"
-          @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded">
+          @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded" :tableClass="'reports-huddle-table'">
           <template v-slot:header>
             <tr class="bg-gray-50 text-center th:border-r">
               <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
@@ -53,33 +53,34 @@
               </router-link>
             </td>
             <td class="border-r border-b text-base py-2 px-4">
-              <GoalsProgressLine label="'Objective/KR1'" :huddle="row" :teamOkrxBrainstorms="teamKeyResults"
-                :individualOkrxBrainstorms="individualKeyResults" />
+              <GoalsProgressLine :label="'Objective/KR1'" :huddle="row"
+                :teamOkrxBrainstorms="row.converted_team_okrxs.filter(i => i.type === 'okr')"
+                :individualOkrxBrainstorms="row.converted_users_okrxs.filter(i => i.type == 'okr')" />
             </td>
 
-            <!-- <td class="border-r border-b text-base py-2 px-4">
-              {{ row.team_name }}
+            <td class="border-r border-b text-base py-2 px-4">
+              <GoalsProgressLine :label="'XFactors'" :huddle="row"
+                :teamOkrxBrainstorms="row.converted_team_okrxs.filter(i => i.type === 'xfactor')"
+                :individualOkrxBrainstorms="row.converted_users_okrxs.filter(i => i.type == 'xfactor')" />
             </td>
             <td class="border-r border-b text-base py-2 px-4">
-              <ClientName :huddle="row" />
+
             </td>
             <td class="border-r border-b text-base py-2 px-4">
-              <Members :huddle="row" />
+
             </td>
             <td class="border-r border-b text-base py-2 px-4 text-center">
-              <DaysInput :value="getFrequencyDays(row)" readOnly />
+
             </td>
             <td class="border-r border-b text-base text-center py-2 px-4">
-              <p class="whitespace-nowrap" v-if="row.schedule">
-                <TimeSchedule :time="row.schedule" class="ml-1" />
-              </p>
+
             </td>
             <td class="border-r border-b text-base py-2 px-4 text-center">
-              <Attendance :huddle="row" />
+
             </td>
             <td class="border-r border-b text-base py-2 px-4">
-              <Action :huddle="row" @removed="reload" />
-            </td> -->
+
+            </td>
 
           </template>
         </Table>
@@ -140,19 +141,19 @@ const route = useRoute()
 const router = useRouter()
 
 
-const taskPrioritiesCount = computed(() => props.huddle.task_priorities_count);
+// const taskPrioritiesCount = computed(() => props.huddle.task_priorities_count);
 
-const teamKeyResults = computed(() => props.huddle.converted_team_okrxs.filter(i => i.type === 'okr'));
+// const teamKeyResults = computed(() => props.huddle.converted_team_okrxs.filter(i => i.type === 'okr'));
 
-const individualKeyResults = computed(() => props.huddle.converted_users_okrxs
-  .filter(i => i.type === 'okr')
-  .map(i => i));
+// const individualKeyResults = computed(() => props.huddle.converted_users_okrxs
+//   .filter(i => i.type === 'okr')
+//   .map(i => i));
 
-const teamXFactors = computed(() => props.huddle.converted_team_okrxs.filter(i => i.type === 'xfactor'));
+// const teamXFactors = computed(() => props.huddle.converted_team_okrxs.filter(i => i.type === 'xfactor'));
 
-const individualXFactors = computed(() => props.huddle.converted_users_okrxs
-  .filter(i => i.type === 'xfactor')
-  .map(i => i));
+// const individualXFactors = computed(() => props.huddle.converted_users_okrxs
+//   .filter(i => i.type === 'xfactor')
+//   .map(i => i));
 
 
 
@@ -188,3 +189,30 @@ watch(
   { immediate: false }
 )
 </script>
+
+<style lang="scss" scoped>
+.reports-huddle-table {
+  .expand-btn {
+    position: absolute;
+    right: 0px;
+    top: 50%;
+    transform: translateY(-50%) translateX(50%);
+    width: 20px;
+    height: 20px;
+    display: none;
+  }
+
+  &:hover {
+    background: #ebebeb;
+
+    .expand-btn {
+      display: block;
+    }
+  }
+}
+
+.members-list {
+  min-height: 50px;
+  max-height: 250px;
+}
+</style>

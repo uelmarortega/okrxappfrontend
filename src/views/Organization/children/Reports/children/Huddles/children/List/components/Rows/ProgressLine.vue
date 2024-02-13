@@ -1,7 +1,7 @@
 <template>
   <div>
-    <div v-if="!disabled && !popover_item" class="h-100 progress-row">
-      <div class="h-100" :style="`width: ${percent > 0 ? percent : '0'}%`" :class="`${cssClass}`">
+    <div v-if="!disabled && !popover_item" class="h-full progress-row">
+      <div class="h-full" :style="`width: ${percent > 0 ? percent : '0'}%`" :class="`${cssClass}`">
         <p class="percent mb-0">{{ percent }}%</p>
       </div>
     </div>
@@ -67,32 +67,32 @@ const cssClass = computed(() => {
   }
 
   .success {
-    color: var(--success) !important;
+    color: #34D188 !important;
     background-color: #d9fbea;
   }
 
   .yellow {
-    color: var(--warning) !important;
+    color: #FFA953 !important;
     background-color: #ffeee2;
   }
 
   .danger {
-    color: var(--danger) !important;
+    color: #FF4E66 !important;
     background-color: #ffe7e6;
   }
 }
 
 .popover-progress {
   .success {
-    color: var(--success) !important;
+    color: #34D188 !important;
   }
 
   .yellow {
-    color: var(--warning) !important;
+    color: #FFA953 !important;
   }
 
   .danger {
-    color: var(--danger) !important;
+    color: #FF4E66 !important;
   }
 }
 </style>

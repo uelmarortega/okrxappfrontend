@@ -1,6 +1,15 @@
 <template>
   <div class="h-full my-auto">
-    <div :id="`popover-${_uid}`" class="h-100 rounded progress-container" :class="!disableProgress ? 'active' : ''">
+    <div class="h-full rounded progress-container" :class="!disableProgress ? 'active' : ''" v-tippy="{
+      content: `
+        <div class='mb-2' v-if='${teamGoals.length > 0}'>
+                  <div class='text-muted text-sm'>Team ${label} </div>
+                    test
+
+
+  </div>
+  `, placement: 'right'
+    }">
       <ProgressLine :disabled="disableProgress" :color="goalsProgress.color" :percent="goalsProgress.progress" />
     </div>
   </div>
@@ -13,37 +22,44 @@ import { computed, ref } from 'vue';
 // lib
 import extractProgressPercentage from '@/lib/ExtractProgressPercentage';
 
-// composables
-import useFloat from '@/composables/utils/useFloat'
-
 // relative components
 import ProgressLine from '../ProgressLine.vue';
-import ProgressItem from './components/ProgressItem.vue';
+import ProgressItem from './components/ProgressItem.vue'
+
+interface Goal {
+  latest_okrx_report?: {
+    target: number;
+    over_all_target: number;
+    progress: number;
+  };
+  start_value: number;
+  target_value: number;
+  type: string;
+}
 
 const props = defineProps({
-  huddle: {
-    type: Object,
-    required: true
-  },
   teamOkrxBrainstorms: {
     type: Array,
-    default: () => ([])
+    default: () => []
   },
   individualOkrxBrainstorms: {
     type: Array,
+    required: true
+  },
+  huddle: {
+    type: Object,
     required: true
   },
   label: {
     type: String,
     default: 'Goal'
   }
-})
+});
 
-const teamGoals = computed(() => props.teamOkrxBrainstorms.map(i => i.scoreboard));
-const individualGoals = computed(() => props.individualOkrxBrainstorms.map(i => i.scoreboard));
-const disableProgress = computed(() => !(goals.value.length > 0 && goals.value[0].latest_scoreboard_report));
+const teamGoals = computed(() => props.teamOkrxBrainstorms);
+const individualGoals = computed(() => props.individualOkrxBrainstorms);
 const goals = computed(() => [...teamGoals.value, ...individualGoals.value]);
-
+const disableProgress = computed(() => goals.value.length === 0 || !goals.value[0]?.latest_okrx_report);
 
 const goalsProgress = computed(() => {
   let overAllProgress = 0;
@@ -51,31 +67,31 @@ const goalsProgress = computed(() => {
   let foundBelowTarget = false;
   let tolerance = 0;
 
-  goals.value.forEach(i => {
+  goals.value.forEach((goal: Goal) => {
     let progress = 0;
 
-    if (i.latest_scoreboard_report) {
-      overAllTarget += (useFloat().parseFloat(i.latest_scoreboard_report.target) / useFloat().parseFloat(i.latest_scoreboard_report.over_all_target)) * 100;
+    if (goal.latest_okrx_report) {
+      overAllTarget += (parseFloat(goal.latest_okrx_report.target) / parseFloat(goal.latest_okrx_report.over_all_target)) * 100;
 
       let _tolerance = 0;
 
-      if (i.starting_value > i.target_value) {
-        const targetDiff = i.latest_scoreboard_report.progress - i.latest_scoreboard_report.target;
-        _tolerance = (targetDiff / i.latest_scoreboard_report.target) * 100;
+      if (goal.start_value > goal.target_value) {
+        const targetDiff = goal.latest_okrx_report.progress - goal.latest_okrx_report.target;
+        _tolerance = (targetDiff / goal.latest_okrx_report.target) * 100;
 
-        progress = extractProgressPercentage(i.starting_value, i.target_value, i.latest_scoreboard_report.progress);
+        progress = extractProgressPercentage(goal.start_value, goal.target_value, goal.latest_okrx_report.progress);
         progress = progress > 100 ? 100 : progress;
       } else {
-        if (i.latest_scoreboard_report.target > 0) {
-          const targetDiff = i.latest_scoreboard_report.target - i.latest_scoreboard_report.progress;
-          _tolerance = (targetDiff / i.latest_scoreboard_report.target) * 100;
+        if (goal.latest_okrx_report.target > 0) {
+          const targetDiff = goal.latest_okrx_report.target - goal.latest_okrx_report.progress;
+          _tolerance = (targetDiff / goal.latest_okrx_report.target) * 100;
         }
 
-        if (i.latest_scoreboard_report.progress != 0) {
-          if (i.type === 'lead') {
-            progress = (parseFloat(i.latest_scoreboard_report.progress) / useFloat().parseFloat(i.latest_scoreboard_report.over_all_target)) * 100;
-          } else if (i.type === 'lag') {
-            progress = extractProgressPercentage(i.starting_value, i.target_value, i.latest_scoreboard_report.progress);
+        if (goal.latest_okrx_report.progress != 0) {
+          if (goal.type === 'lead') {
+            progress = (parseFloat(goal.latest_okrx_report.progress) / parseFloat(goal.latest_okrx_report.over_all_target)) * 100;
+          } else if (goal.type === 'lag') {
+            progress = extractProgressPercentage(goal.start_value, goal.target_value, goal.latest_okrx_report.progress);
           }
         }
 
@@ -122,8 +138,7 @@ const goalsProgress = computed(() => {
     }
   }
 }
-</style>
-<style lang="scss">
+
 .goal-progress-popover {
   max-width: initial !important;
 }
