@@ -166,7 +166,7 @@ const filterMemberByClient = computed(() => {
 
 const templateOptions = computed(() => {
   return props.form.templates.map((template: { name: string; tsd_feedback_id: string }) => {
-    return { label: template.name, value: template.tsd_feedback_id }
+    return { label: template.name, value: template.tsd_feedback_id.toString() }
   })
 })
 
