@@ -7,7 +7,10 @@
           class="px-2 py-[0.5rem] text-[.7rem] text-gray-800 border border-gray-200 bg-white rounded-md"
           :class="staticWidth ? 'w-[180px]' : 'w-[240px]'">
           <div class="flex justify-between">
-            <div>{{ filterDefault }}</div>
+            <div v-if="selectedData" class="filter-long-results">
+              {{ selectedData }}
+            </div>
+            <div v-else>{{ filterDefault }}</div>
             <div class="ml-[10px]">
               <Fa :icon="['fal', 'chevron-down']" />
             </div>
@@ -47,7 +50,7 @@
             <template v-slot:body="item">
               <div class="px-3 mt-1"
                 v-tippy="{ content: filterCode === 'coaches' ? item.profile.full_name : item.name, placement: 'left' }">
-                <CheckBox v-model="selectedOptions">
+                <CheckBox v-model="selectedOptions" :value="item">
                   <div
                     class="cursor-pointer px-1 py-1 hover:text-blue-500 text-ellipsis whitespace-nowrap overflow-hidden"
                     @click="selectClient(item)">
@@ -137,6 +140,25 @@ const statuses = ref([
 
 const searchInput = ref('')
 const selectedOptions = ref([])
+
+
+const selectedData = computed(() => {
+  const { length } = selectedOptions.value;
+  if (length > 1) {
+    return `${length} ${props.filterCode} selected`;
+  } else if (length === 1) {
+    const firstOption = selectedOptions.value[0];
+    if (props.filterCode === 'coaches') {
+      return firstOption?.profile?.full_name;
+    } else {
+      return firstOption?.name;
+    }
+  } else {
+    return '';
+  }
+});
+
+
 const query = computed(() => {
   if (props.filterCode == 'coaches') {
     return {

@@ -16,11 +16,10 @@
     </div>
     <div class="filter mr-3">
       <FilterHolder :filterHeader="'Frequencies'" :filterDefault="'All Frequencies'" :filterCode="'frequencies'"
-        staticWidth staticData />
+        staticData />
     </div>
     <div class="filter mr-3">
-      <FilterHolder :filterHeader="'Status'" :filterDefault="'All Statuses'" :filterCode="'statuses'" staticWidth
-        staticData />
+      <FilterHolder :filterHeader="'Status'" :filterDefault="'All Statuses'" :filterCode="'statuses'" staticData />
     </div>
   </div>
 </template>
@@ -29,8 +28,8 @@
 // npm dependencies
 
 // relative components
-import FilterSearch from './components/FilterSearch.vue'
-import FilterHolder from './components/FilterHolder.vue'
+import FilterHolder from '@/components/atomic-design/molecules/Reporting/FilterHolder.vue'
+import FilterSearch from '@/components/atomic-design/molecules/Reporting/FilterSearch.vue'
 
 const props = defineProps({
   query: {

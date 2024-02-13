@@ -8,12 +8,12 @@
           </RouterLink>
         </div>
         <div>
-          <RouterLink :to="{ name: 'reporting' }" class="nav-item block px-3">
+          <RouterLink :to="{ name: 'one_on_one.index' }" class="nav-item block px-3">
             1:1 Meetings
           </RouterLink>
         </div>
         <div>
-          <RouterLink :to="{ name: 'reporting' }" class="nav-item block px-3">
+          <RouterLink :to="{ name: '' }" class="nav-item block px-3">
             WIN:WIN Agreements
           </RouterLink>
         </div>

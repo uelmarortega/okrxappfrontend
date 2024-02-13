@@ -981,8 +981,18 @@ export default <RouteRecordRaw[]>[
               import(
                 '@/views/Organization/children/Reports/children/Huddles/children/List/index.vue'
               ),
+          },
+          {
+            path: 'one_on_one',
+            name: 'one_on_one.index',
+            meta: { label: '1:1s' },
+            component: () =>
+              import(
+                '@/views/Organization/children/Reports/children/OneOnOnes/List/index.vue'
+              ),
           }
-        ]
+        ],
+
       },
       {
         path: 'settings',
