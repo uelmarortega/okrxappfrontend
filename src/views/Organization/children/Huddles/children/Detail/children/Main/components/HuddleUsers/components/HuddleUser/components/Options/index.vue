@@ -7,25 +7,25 @@
     </template>
 
     <div class="w-[250px] border rounded py-2">
-      <list-group-item @click="changeRole(HuddleUserRole.Leader)" v-if="huddleUser.role === HuddleUserRole.Member">
+      <list-group-item @click="changeRole(HuddleUserRole.Leader)" v-if="huddleUser.role === HuddleUserRole.Member && hasPermission">
         <template #prefix>
           <Fa :icon="['fal', 'flag']" class="text-success"></Fa>
         </template>
         Make Leader
       </list-group-item>
-      <list-group-item @click="changeRole(HuddleUserRole.SecondaryLeader)" v-if="huddleUser.role === HuddleUserRole.Member">
+      <list-group-item @click="changeRole(HuddleUserRole.SecondaryLeader)" v-if="huddleUser.role === HuddleUserRole.Member && hasPermission">
         <template #prefix>
           <Fa :icon="['fal', 'flag']"></Fa>
         </template>
         Make Secondary Leader
       </list-group-item>
-      <list-group-item @click="changeRole(HuddleUserRole.Member)" v-if="huddleUser.role !== HuddleUserRole.Member">
+      <list-group-item @click="changeRole(HuddleUserRole.Member)" v-if="huddleUser.role !== HuddleUserRole.Member && hasPermission">
         <template #prefix>
           <Fa :icon="['fal', 'user-slash']"></Fa>
         </template>
         Remove Leader Role
       </list-group-item>
-      <list-group-item @click="remove" class="!text-danger">
+      <list-group-item @click="remove" class="!text-danger" v-if="hasPermission">
         <template #prefix>
           <Fa :icon="['fal', 'trash-alt']"></Fa>
         </template>
@@ -57,6 +57,10 @@ const props = defineProps({
     type: Object as PropType<HuddleUser>,
     required: true
   },
+  hasPermission: {
+    type: Boolean,
+    required: true
+  }
 })
 
 // computed
