@@ -31,12 +31,13 @@ export default [
             permission: 'Huddles.delete-all'
           }
         ]
-      },
+      }
     ]
   },
   {
     name: '1:1 Meetings',
-    description: 'Allow to access 1:1 Meetings (This will only include huddles they are a member of).',
+    description:
+      'Allow to access 1:1 Meetings (This will only include huddles they are a member of).',
     permission: '1:1 Meetings.view-own',
     sub_permissions: [
       {
@@ -66,12 +67,13 @@ export default [
             permission: '1:1 Meetings.delete-all'
           }
         ]
-      },
+      }
     ]
   },
   {
     name: 'WIN:WIN Reports',
-    description: 'Allow to access WIN:WIN Reports (This will only include huddles they are a member of).',
+    description:
+      'Allow to access WIN:WIN Reports (This will only include huddles they are a member of).',
     permission: 'WIN:WIN Reports.view-own',
     sub_permissions: [
       {
@@ -101,12 +103,13 @@ export default [
             permission: 'WIN:WIN Reports.delete-all'
           }
         ]
-      },
+      }
     ]
   },
   {
     name: 'Retrospectives',
-    description: 'Allow to access Retrospectives (This will only include huddles they are a member of).',
+    description:
+      'Allow to access Retrospectives (This will only include huddles they are a member of).',
     permission: 'Retrospectives.view-own',
     sub_permissions: [
       {
@@ -136,7 +139,7 @@ export default [
             permission: 'Retrospectives.delete-all'
           }
         ]
-      },
+      }
     ]
   },
   {
@@ -147,33 +150,41 @@ export default [
       {
         name: 'Allow to manage Goal Canvas',
         permission: 'Goal Canvas.manage'
-      },
+      }
     ]
   },
   {
     name: 'Team Members',
     description: 'Allow to view all team members',
     permission: 'Team Members.view-all',
+    expanded: true,
     sub_permissions: [
       {
         name: 'Allow to add team members',
         permission: 'Team Members.create'
       },
       {
-        name: 'Allow to manage own user information',
-        permission: 'Team Members.update-own',
+        name: 'Allow to view own user information',
+        permission: 'Team Members.view-own',
         sub_permissions: [
           {
-            name: 'Allow to manage all team members',
-            permission: 'Team Members.update-all'
-          },
+            name: 'Allow to update own user information',
+            permission: 'Team Members.update-own',
+            sub_permissions: [
+              {
+                name: 'Allow to update all team members',
+                permission: 'Team Members.update-all'
+              }
+            ]
+          }
         ]
-      },
+      }
     ]
   },
   {
     name: 'Report Outs',
-    description: 'Allow to access Report Outs (This will only include huddles they are a member of).',
+    description:
+      'Allow to access Report Outs (This will only include huddles they are a member of).',
     permission: 'Report Outs.view-own',
     sub_permissions: [
       {
@@ -203,27 +214,27 @@ export default [
             permission: 'Report Outs.delete-all'
           }
         ]
-      },
+      }
     ]
   },
   {
     name: 'Huddle Reports',
     description: 'Allow to access Huddle Reports.',
-    permission: 'Reports.view-huddle-reports',
+    permission: 'Reports.view-huddle-reports'
   },
   {
     name: '1:1 Meeting Reports',
     description: 'Allow to access 1:1 Meeting Reports',
-    permission: 'Reports.view-1on1-reports',
+    permission: 'Reports.view-1on1-reports'
   },
   {
     name: 'Win:Win Reports',
     description: 'Allow to access 1:1 Meeting Reports',
-    permission: 'Reports.view-win:win-reports',
+    permission: 'Reports.view-win:win-reports'
   },
   {
     name: 'Login Reports',
     description: 'Allow to access 1:1 Meeting Reports',
-    permission: 'Reports.view-login-reports',
-  },
+    permission: 'Reports.view-login-reports'
+  }
 ]

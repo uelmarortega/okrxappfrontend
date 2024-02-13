@@ -14,15 +14,10 @@
 </template>
 
 <script setup lang="ts">
-// npm dependencies
-import { ref } from 'vue';
-
 // components
 import Header from '@/components/LayoutComponents/Header/index.vue'
 import Sidebar from '@/components/LayoutComponents/Sidebar/index.vue'
 import CustomMultipane from '@/components/LayoutComponents/CustomMultipane.vue'
-
-const isVersionIndicatorVisible = ref(true)
 </script>
 <style scoped lang="scss">
 .main-content {

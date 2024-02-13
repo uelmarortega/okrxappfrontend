@@ -22,7 +22,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref, type PropType, computed } from 'vue';
+import { ref, type PropType, computed, onMounted } from 'vue';
 import { Button } from 'flowbite-vue'
 
 // custom types
@@ -38,6 +38,7 @@ import ChatGptIcon from '@/components/atomic-design/atoms/icons/macro/ChatGpt.vu
 // relative components
 import ObjectiveKeyResultGenerator from './components/ObjectiveKeyResultGenerator/index.vue'
 import XFactorGenerator from './components/XFactorGenerator/index.vue'
+import { okrxStore } from '@/stores/okrx/okrx';
 
 defineProps({
   huddle: {
@@ -68,4 +69,8 @@ function cancelXFactorGeneration() {
   view.value = 'okr'
   xFactorGenerator.value?.cancelCurrentRequest()
 }
+
+onMounted(() => {
+  okrxStore().setXFactorGeneratorCallback(generateXFactors)
+})
 </script>

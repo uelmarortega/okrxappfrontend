@@ -143,11 +143,6 @@ function fetch() {
       }
       isLoading.value = false
     })
-    .catch(() => {
-      isLoading.value = false
-    })
-
-
 }
 
 onMounted(async () => {

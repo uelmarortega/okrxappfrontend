@@ -40,7 +40,7 @@ const notificationRedirectRoute = computed(() => {
 
 
 const winWinReportPeriod = computed(() => {
-    return props.notification.data.win_win_report_period
+    return props.notification.data.win_win_report_period ?? props.notification.data.win_win_report
 })
 
 
