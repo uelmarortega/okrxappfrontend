@@ -2,7 +2,7 @@
   <div class="flex mt-6 p-4 bg-gray-100/90 rounded border border-gray-300 items-center">
     <div class="grow">
       <div class="text-lg">Retired Scoreboard</div>
-      <p class="text-gray-500 text-base">Retired Date: {{ okrx.retired_at }}</p>
+      <p class="text-gray-500 text-base">Retired Date: {{ format(parseISO(okrx.retired_at), 'PPpp') }}</p>
     </div>
     <div>
       <Button outlined @click="restore" size="sm" variant="warning">Restore Scoreboard</Button>
@@ -14,6 +14,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { type PropType, ref } from 'vue'
+import { format, parseISO } from 'date-fns';
 
 // types
 import type { Okrx } from '@/types/Okrx/Okrx'
