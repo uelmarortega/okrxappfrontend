@@ -37,7 +37,7 @@ const props = defineProps({
     default: ''
   },
   session: {
-    type: Object as PropType<Session>,
+    type: Object as PropType<Session|null>,
   },
   isOneSessionPerDay: {
     type: Boolean
@@ -73,6 +73,10 @@ function submit() {
   form.value.meta = sessionStore().meta
   form.value.is_one_session_per_day = props.isOneSessionPerDay
   form.value.session_date = format(new Date(), 'yyyy-MM-dd')
+
+  if (props.session?.meta) {
+    form.value.meta = { ...props.session.meta, ...form.value.meta }
+  }
 
   Swal.fire({
     title: 'Are you sure?',
