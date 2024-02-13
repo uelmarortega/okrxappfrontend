@@ -1,5 +1,5 @@
 <template>
-  <div v-if="timer?.status !== TimerStatus.Pending" class="text-lg flex items-center">
+  <div v-if="timer && timer?.status !== TimerStatus.Pending" class="text-lg flex items-center">
     <div class="text-gray-500 mr-2">
       Timer:
     </div>

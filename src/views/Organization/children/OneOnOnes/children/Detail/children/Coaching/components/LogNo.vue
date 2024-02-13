@@ -6,7 +6,7 @@
           No.</label>
       </div>
       <div v-if="!coachingLog" class="ml-auto text-sm">
-        <a v-if="!form.busy" @click="generateId" href="javascript:void(0)" class="text-primary">
+        <a v-if="!coachingLogForm.busy" @click="generateId" href="javascript:void(0)" class="text-primary">
           Generate ID
         </a>
         <span v-else class="text-muted">...</span>
@@ -26,9 +26,11 @@
 <script setup lang="ts">
 // npm dependencies
 import { type PropType, computed, watch, ref } from 'vue'
+import { format } from 'date-fns'
 
 // types
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
+import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
 
 // lib
 import Form from '@/lib/Form'
@@ -37,6 +39,8 @@ import Form from '@/lib/Form'
 import { sessionStore } from '@/stores/session/session';
 import { coachingLogStore } from '@/stores/macro/coaching_log';
 import { authStore } from '@/stores/auth'
+import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
+import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 
 const props = defineProps({
   oneOnOne: {
@@ -45,14 +49,6 @@ const props = defineProps({
   },
   session: {
     type: Object
-  },
-  form: {
-    type: Object,
-    required: true
-  },
-  currentDate: {
-    type: String,
-    required: true
   },
 })
 
@@ -63,14 +59,30 @@ const sessionForm: any = ref(
     sessionable_type: 'one_on_one'
   })
 )
+const coachingLogForm: any = ref(
+  new Form({
+    session_id: null,
+    organization_id: null,
+
+    // field requireds
+    leader_id: null,
+    member_id: null,
+  })
+)
 
 const coachingLog = computed(() => {
   // @ts-ignore
   if (props.session) {
     return coachingLogStore().entries.find(i => i.session_id == props.session?.session_id || props.session?.coaching_log)
   }
-  return;
+  return
 })
+
+const oneOnOneUsers = computed<OneOnOneUser[]>(() =>
+  oneOnOneUserStore().entries.filter(
+    (entry: OneOnOneUser) => entry.one_on_one_id === props.oneOnOne.one_on_one_id
+  )
+)
 
 const coachingLogNo = computed(() => {
   // @ts-ignore
@@ -86,23 +98,33 @@ const coachingLogNo = computed(() => {
 
 async function generateId() {
   if (!props.session) {
-    await sessionStore().post(sessionForm.value)
+    await sessionStore().post(sessionForm.value).then((res: any) => {
+      //assigning new session_id from generatedId
+      coachingLogForm.value.session_id = res.session_id
+    })
+  } else {
+    coachingLogForm.value.session_id = props.session.session_id
   }
 
-  props.form.session_id = props.session?.session_id
-  props.form.organization_id = authStore().currentOrganization?.organization_id
+  coachingLogForm.value.organization_id = authStore().currentOrganization?.organization_id
+  coachingLogForm.value.leader_id = oneOnOneUsers.value.find((i: any) => i.role == 'leader')?.user_id
+  coachingLogForm.value.member_id = oneOnOneUsers.value.find((i: any) => i.role == 'member')?.user_id
 
   // @ts-ignore
-  coachingLogStore().post(props.form)
+  coachingLogStore().post(coachingLogForm.value)
 }
 
 watch(
   () => props.session,
   () => {
-    sessionForm.value.session_date = props.currentDate
+    sessionForm.value.session_date = format(oneOnOneStore().currentDate, 'yyyy-MM-dd')
     sessionForm.value.sessionable_id = props.oneOnOne.one_on_one_id
+
+    coachingLogForm.value.reset()
   },
   { immediate: true }
 )
+
+
 
 </script>

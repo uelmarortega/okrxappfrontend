@@ -1,7 +1,8 @@
 <template>
   <div class="absolute w-full h-full bg-white rounded border flex flex-col">
-    <div class="border-b p-3">
+    <div class="border-b p-3 flex">
       <div class="font-semibold text-lg">Huddle Statistics</div>
+      <Filter class="ml-auto" :winWinReport="winWinReport" />
     </div>
     <div class="relative grow">
       <PerfectScrollbar class="!absolute w-full h-full p-3">
@@ -71,6 +72,7 @@ import TimeSchedule from '@/components/atomic-design/atoms/TimeSchedule.vue'
 // relative components
 import FrequencyDays from './components/FrequencyDays.vue';
 import Attendance from './components/Attendance.vue';
+import Filter from './components/Filter/index.vue';
 
 const props = defineProps({
   winWinReport: {
@@ -81,7 +83,7 @@ const props = defineProps({
 
 // computed
 const startDate = computed(() => {
-  switch(props.winWinReport.huddle_setting?.scope) {
+  switch (props.winWinReport.huddle_setting?.scope) {
     case 'within-quarter':
       var date = parseISO(props.winWinReport.period_start_date)
       return format(startOfQuarter(date), 'yyyy-MM-dd')
@@ -91,7 +93,7 @@ const startDate = computed(() => {
   return
 })
 const endDate = computed(() => {
-  switch(props.winWinReport.huddle_setting?.scope) {
+  switch (props.winWinReport.huddle_setting?.scope) {
     case 'within-quarter':
       var date = parseISO(props.winWinReport.period_end_date)
       return format(endOfQuarter(date), 'yyyy-MM-dd')
@@ -100,16 +102,24 @@ const endDate = computed(() => {
   }
   return
 })
-const query = computed(() => ({
-  eager_loads: ['schedule', 'department', 'userAttendance'],
-  eager_load_counts: ['presentAttendances', 'absentAttendances', 'vacationLeaveAttendances', 'sickLeaveAttendances'],
-  attendance_scope: {
+const query = computed(() => {
+  let _query: any = {
+    eager_loads: ['schedule', 'department', 'userAttendance'],
+    eager_load_counts: ['presentAttendances', 'absentAttendances', 'vacationLeaveAttendances', 'sickLeaveAttendances'],
+    attendance_scope: {
+      user_id: props.winWinReport.user_id,
+      start_date: startDate.value,
+      end_date: endDate.value,
+    },
     user_id: props.winWinReport.user_id,
-    start_date: startDate.value,
-    end_date: endDate.value,
-  },
-  user_id: props.winWinReport.user_id,
-}))
+  }
+
+  if (props.winWinReport.huddle_setting?.is_all_huddles_selected == 0 && props.winWinReport.huddle_setting?.huddle_id) {
+    _query.huddle_ids = [props.winWinReport.huddle_setting.huddle_id]
+  }
+
+  return _query
+})
 
 // functions
 function mergeLoaded(data: any) {

@@ -20,6 +20,7 @@
         </div>
       </div>
       <div class="flex items-center justify-between pb-3 px-4">
+
         <button type="button" @click="hide" class="text-danger px-3 py-1.5 text-base rounded hover:bg-danger/[.15]">
           Discard
         </button>
@@ -195,18 +196,22 @@ function submit() {
 
   // re-init type
   form.value.type = activeTab.value == 'draw' ? 'draw' : 'upload'
+  form.value.user_id = authStore().user_id
 
   setTimeout(() => {
-    form.value.user_id = authStore().user_id
-    form.value.signature = activeTab.value == 'draw' ? signatureBase64.value : uploadBase64.value
-
     if (authSignature.value) {
+      if (authSignature.value.type == activeTab.value) {
+        form.value.signature = authSignature.value.signature
+      } else {
+        form.value.signature = activeTab.value == 'draw' ? signatureBase64.value : uploadBase64.value
+      }
       userSignatureStore().patch(authSignature.value.signature_id, form.value).then(() => {
         toast.success('Signature has been updated successfully', {
           position: 'top-right',
         })
       })
     } else {
+      form.value.signature = activeTab.value == 'draw' ? signatureBase64.value : uploadBase64.value
       userSignatureStore().post(form.value).then(() => {
         toast.success('Signature has been added successfully', {
           position: 'top-right',

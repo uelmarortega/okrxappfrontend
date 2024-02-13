@@ -3,7 +3,7 @@
     <WidgetContainer @close="chatStore().isWidgetExpanded = false" ref="widgetContainer" :macroableId="macroableId"
       :macroableType="macroableType" />
     <PerfectScrollbar class="!absolute w-full h-full p-2">
-      <router-link :to="{ name: 'huddle.main.task_priorities' }" custom v-slot="{ isActive, href, navigate, route }">
+      <router-link :to="{ name: 'huddle.main.top_priorities' }" custom v-slot="{ isActive, href, navigate, route }">
         <a v-tippy="{ content: 'Task Priorities', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2"
           :href="href" @click="(evt) => {
             navigate(evt)

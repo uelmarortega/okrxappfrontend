@@ -12,9 +12,7 @@
             <div class="mr-2 pt-2">
                 <KeyResultIcon v-tippy="'Key Result'" />
             </div>
-            <div class="grow">
-                {{objectiveKeyResult.outcome}}
-            </div>
+            <div class="grow" v-html="objectiveKeyResult.outcome"></div>
         </div>
         <div class="generate-xfactor-btn-container p-2">
             <button @click="generateXFactors" class="bg-primary text-white rounded px-3 py-2" v-tippy="'Generate XFactors'">

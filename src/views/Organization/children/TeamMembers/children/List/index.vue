@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div v-permission="'Team Members.view-all'" possiblyRenderUnableToAccessPage>
     <div
       class="px-3 mt-[0.6em] mb-[0.6rem] flex items-center whitespace-nowrap"
       v-if="currentRoute == 'members.list'"
