@@ -36,7 +36,8 @@
         </div>
       </div>
 
-      <Retire :okrx="okrx" />
+      <Retire v-if="okrx.status === Status.Active" :okrx="okrx" />
+      <Restore v-if="okrx.status === Status.Retired" :okrx="okrx" />
     </div>
   </div>
 </template>
@@ -58,6 +59,7 @@ import Radio from '@/components/atomic-design/atoms/Radio.vue'
 
 // relative components
 import Retire from './components/Retire.vue'
+import Restore from './components/Restore.vue'
 
 //enums
 import OkrxType from '@/enum/modules/okrx/OkrxType'
@@ -86,7 +88,7 @@ const isNotAllowedForCumulativeAverage = computed(() => {
   }
 
   const xfactors = okrxStore().entries.filter(okrx => okrx.parent_id === props.okrx.okrx_id && okrx.status === Status.Active)
-  
+
   if (! xfactors.length) {
     return true
   }

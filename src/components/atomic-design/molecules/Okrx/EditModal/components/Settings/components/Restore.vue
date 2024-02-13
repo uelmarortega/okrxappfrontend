@@ -1,0 +1,37 @@
+<template>
+  <div class="flex mt-6 p-4 bg-gray-100/90 rounded border border-gray-300 items-center">
+    <div class="grow">
+      <div class="text-lg">Retired Scoreboard</div>
+      <p class="text-gray-500 text-base">Retired Date: {{ okrx.retired_at }}</p>
+    </div>
+    <div>
+      <Button outlined @click="restore" size="sm" variant="warning">Restore Scoreboard</Button>
+    </div>
+    <RestoreOkrxModal :okrx="okrx" ref="restoreOkrxModal" />
+  </div>
+</template>
+
+<script setup lang="ts">
+// npm dependencies
+import { type PropType, ref } from 'vue'
+
+// types
+import type { Okrx } from '@/types/Okrx/Okrx'
+
+// common components
+import RestoreOkrxModal from '@/components/atomic-design/molecules/Okrx/RestoreOkrxModal.vue'
+import Button from '@/components/atomic-design/atoms/Button.vue'
+
+defineProps({
+  okrx: {
+    type: Object as PropType<Okrx>,
+    required: true
+  }
+})
+
+const restoreOkrxModal = ref<typeof RestoreOkrxModal>()
+
+function restore() {
+  restoreOkrxModal.value?.show()
+}
+</script>
