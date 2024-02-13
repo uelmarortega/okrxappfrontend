@@ -2,7 +2,7 @@
   <div>
     <div class="__stopped __report-status">
       <Fa class="mr-2" :icon="['fal', 'circle-stop']" />
-      Completed
+      Stopped
     </div>
   </div>
 </template>
