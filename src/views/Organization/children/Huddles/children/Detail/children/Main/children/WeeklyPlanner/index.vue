@@ -4,21 +4,31 @@
       <PreviousWeekBtn @navigate="navigateToPreviousWeek" />
       <Day class="flex-1" @navigate="navigateToNexWeek" v-for="day in weekDays" :date="day" :key="day.getTime()" />
     </div>
+    <div class="task-container flex flex-col flex-1">
+      {{ isPast(subMinutes(new Date, 10)) }}
+      <!-- <Model135Tasks :weekDays="weekDays" :huddle="huddle" /> -->
+    </div>
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed } from 'vue';
+import { computed, type PropType } from 'vue';
+import { addDays, isPast, startOfDay, subMinutes } from 'date-fns';
+
+// custom types
+import type { Huddle } from '@/types/Huddle/Huddle';
+
+// stores
+import { taskPriorityStore } from '@/stores/task/task_priority';
 
 // relative components
 import Day from './components/Day.vue';
 import PreviousWeekBtn from './components/PreviousWeekBtn.vue';
-import { addDays } from 'date-fns';
-import { taskPriorityStore } from '@/stores/task/task_priority';
+import Model135Tasks from './components/Model135Tasks/index.vue';
 
 const props = defineProps({
   huddle: {
-    type: Object,
+    type: Object as PropType<Huddle>,
     required: true
   },
   userId: {

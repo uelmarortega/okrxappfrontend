@@ -13,6 +13,7 @@ import { authStore } from '../auth'
 
 import type { TaskPriority } from '@/types/Task/TaskPriority'
 import useWeeklyPlanner from '@/composables/pinia/TaskPriority/useWeeklyPlanner'
+import useDraggable from '@/composables/pinia/TaskPriority/useDraggable'
 
 export const taskPriorityStore = defineStore('task_priority', () => {
   const current_date = ref(format(new Date(), 'yyyy-MM-dd'))
@@ -151,6 +152,7 @@ export const taskPriorityStore = defineStore('task_priority', () => {
     delete: destroy,
     sort,
     moveToSpecificDate,
-    ...useWeeklyPlanner()
+    ...useWeeklyPlanner(),
+    ...useDraggable(),
   }
 })

@@ -10,6 +10,6 @@ export default function useWeeklyPlanner() {
 
   return {
     currentWeek,
-    setCurrentWeek
+    setCurrentWeek,
   }
 }
