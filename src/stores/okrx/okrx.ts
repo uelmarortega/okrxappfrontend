@@ -8,6 +8,7 @@ import type { Ref } from 'vue'
 import Model from '@/enum/modules/Model'
 import { huddleStore } from '../huddle/huddle'
 import { userStore } from '../user'
+import useOkrxGenerator from '@/composables/pinia/Okrx/useOkrxGenerator'
 
 export const okrxStore = defineStore('okrx', () => {
   const crud = useCrud({
@@ -82,6 +83,7 @@ export const okrxStore = defineStore('okrx', () => {
   return {
     ...crud,
     entries: crud.entries as Ref<Okrx[]>,
-    listen
+    listen,
+    ...useOkrxGenerator()
   }
 })

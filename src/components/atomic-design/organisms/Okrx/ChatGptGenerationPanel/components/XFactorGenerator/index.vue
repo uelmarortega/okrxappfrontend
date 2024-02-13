@@ -138,7 +138,7 @@ export default {
             prompt += 'example:'
             prompt += '\n[{'
             prompt += '\n"verb": "deliver",'
-            prompt += '\n"quantity": "3",'
+            prompt += '\n"quantity": "3", // this needs to be a integer and remove any commas or special characters'
             prompt += '\n"action": "feature requests",'
             prompt += '\n"quality": "using approved designs",'
             prompt += '\n"consistency": "daily"'

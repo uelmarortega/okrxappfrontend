@@ -4,7 +4,7 @@
       :breadCrumbs="getEmploymentTabState === 'employment' ? breadCrumbsList : filteredBreadCrumbs"
       class="mt-2 p-3 capitalize" />
     <!-- add admin and user permission here -->
-    <div class="bg-white flex h-screen" v-permission="'Team Members.view-all|Team Members.view-own'">
+    <div class="bg-white flex h-screen" v-permission="'Team Members.view-all'" possiblyRenderUnableToAccessPage :isOwn="usePermission().hasPermission('Team Members.view-own') && user.user_id === authStore().user?.user_id">
       <div class="left-panel h-full w-[270px] left-0 top-0 border-r border-gray-200 p-3">
         <div class="user-summary text-center p-3 mb-4" v-if="user">
           <div class="flex">
@@ -64,6 +64,7 @@ import { profileStore } from '@/stores/profile'
 // common components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 import BreadCrumb from '@/components/atomic-design/atoms/BreadCrumb.vue'
+import usePermission from '@/composables/usePermission'
 
 //route
 const route = useRoute()

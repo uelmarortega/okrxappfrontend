@@ -44,6 +44,7 @@ async function beforeEach(to: { matched: any[] }, from: any) {
     components = components.map((i) => i.default || i)
   } catch (error: any) {
     console.error(error)
+    console.error('failed to load page. might be outdated cache')
     if (/^Loading( CSS)? chunk (\d)+ failed\./.test(error.message)) {
       window.location.reload()
       return
