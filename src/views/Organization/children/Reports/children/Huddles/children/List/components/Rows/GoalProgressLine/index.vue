@@ -3,10 +3,8 @@
     <div class="h-full rounded progress-container" :class="!disableProgress ? 'active' : ''" v-tippy="{
       content: `
         <div class='mb-2' v-if='${teamGoals.length > 0}'>
-                  <div class='text-muted text-sm'>Team ${label} </div>
-                    test
-
-
+                      <div class='text-muted text-sm'>Team ${label} </div>
+                            <ProgressItem :huddle='${huddle}' v-for='goal in teamGoals' :scoreboard='goal' />
   </div>
   `, placement: 'right'
     }">
