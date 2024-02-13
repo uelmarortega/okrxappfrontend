@@ -12,7 +12,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { computed, nextTick, type PropType } from 'vue';
-import { isPast, isSameDay, parseISO } from 'date-fns';
+import { isPast, isSameDay, parseISO, startOfDay } from 'date-fns';
 
 // custom types
 import type { Huddle } from '@/types/Huddle/Huddle';
@@ -48,7 +48,7 @@ const taskPriorities = computed(() => taskPriorityStore().entries.filter(i => i.
     && i.priority === props.priority
     && isSameDay(parseISO(i.priority_date), props.date))
     .sort((a, b) => a.order - b.order))
-const isReadonly = computed(() => isPast(props.date))
+const isReadonly = computed(() => startOfDay(props.date) < startOfDay(new Date()))
 
 // functions 
 function handleCreated() {

@@ -5,8 +5,7 @@
       <Day class="flex-1" @navigate="navigateToNexWeek" v-for="day in weekDays" :date="day" :key="day.getTime()" />
     </div>
     <div class="task-container flex flex-col flex-1">
-      {{ isPast(subMinutes(new Date, 10)) }}
-      <!-- <Model135Tasks :weekDays="weekDays" :huddle="huddle" /> -->
+      <Model135Tasks :weekDays="weekDays" :huddle="huddle" />
     </div>
   </div>
 </template>
