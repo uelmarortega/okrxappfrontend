@@ -103,10 +103,9 @@ const cumulativeTarget = computed(() => {
 })
 
 // watch
-watch(
-  currentWaypoint,
-  (currentWaypoint) => {
-    selectedWaypoint.value = currentWaypoint
+watch( () => currentWaypoint?.value,
+  (waypoint) => {
+    selectedWaypoint.value = waypoint
   },
   { immediate: true }
 )

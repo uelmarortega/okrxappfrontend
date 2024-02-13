@@ -22,7 +22,7 @@ export default function useOkrxWaypoint() {
   function getCurrentWaypoint(okrx: Okrx, okrx_waypoints: Array<OkrxWaypoint>) {
     const currentDate = new Date()
 
-    return okrx_waypoints
+    let waypoint = okrx_waypoints
       .slice(0)
       .reverse()
       .find((waypoint: any) => {
@@ -34,6 +34,12 @@ export default function useOkrxWaypoint() {
           return true
         }
       })
+
+    if (!waypoint && okrx_waypoints.length > 0) {
+      waypoint = okrx_waypoints[0]
+    }
+    
+    return waypoint
   }
 
   return {
