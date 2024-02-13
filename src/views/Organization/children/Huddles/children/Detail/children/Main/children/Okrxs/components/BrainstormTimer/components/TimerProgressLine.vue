@@ -1,5 +1,5 @@
 <template>
-  <div v-if="timer?.status !== TimerStatus.Pending" class="absolute left-0 bottom-0 w-full">
+  <div v-if="timer && timer?.status !== TimerStatus.Pending" class="absolute left-0 bottom-0 w-full">
     <div :style="{ width: `${progress}%` }" class="h-[3px] absolute right-0 translate-y-[-50%]" :class="bgColor"></div>
   </div>
 </template>

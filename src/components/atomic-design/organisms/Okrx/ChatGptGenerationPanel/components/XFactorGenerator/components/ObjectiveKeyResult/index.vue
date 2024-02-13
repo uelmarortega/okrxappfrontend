@@ -2,7 +2,7 @@
     <Draggable class="draggable-list" handle=".drag-objective_key_result" :sort="false" :list="objectiveKeyResults"
         itemsNoMarginBottom hideHandle :group="sortGroup" dragButtonTop="20px">
         <template v-slot:body="{ item }">
-            <div class="flex drag-objective_key_result cursor-grab">
+            <div class="drag-objective_key_result cursor-grab">
                 <div class="__item border rounded bg-white hover-shadow position-relative">
                     <div class="flex items-center px-2 py-1 border-b">
                         <div class="mr-2">
@@ -16,9 +16,7 @@
                         <div class="mr-2 pt-2">
                             <KeyResultIcon v-tippy="'Key Result'" />
                         </div>
-                        <div class="grow">
-                            {{ item.outcome }}
-                        </div>
+                        <div class="grow" v-html="item.outcome"></div>
                     </div>
                 </div>
             </div>

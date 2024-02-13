@@ -12,7 +12,7 @@
     </router-link>
 
     <router-link :to="{ name: 'huddle.main.okrxs', query: { sub: 'chatgpt' } }" custom v-slot="{ isActive, href, navigate, route }">
-      <a v-tippy="{ content: 'OKRx Generator', placement: 'left' }" class="block relative w-[35px] h-[35px] rounded mb-2 text-lg mx-auto" :href="href" @click="(evt) => {
+      <a id="okrx-generator-icon" v-tippy="{ content: 'OKRx Generator', placement: 'left' }" class="block relative w-[35px] h-[35px] rounded mb-2 text-lg mx-auto" :href="href" @click="(evt) => {
           navigate(evt)
           macroControl.updateCurrentPage(route.name)
         }

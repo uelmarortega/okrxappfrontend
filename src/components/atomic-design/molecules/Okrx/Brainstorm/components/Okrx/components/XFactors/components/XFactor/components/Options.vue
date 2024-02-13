@@ -1,6 +1,6 @@
 <template>
   <div>
-    <dropdown text="Bottom" placement="left">
+    <dropdown text="Bottom" placement="left" class="z-20">
       <template #trigger>
         <span class="cursor-pointer px-1">
           <Fa :icon="['fas', 'ellipsis-v']"></Fa>
