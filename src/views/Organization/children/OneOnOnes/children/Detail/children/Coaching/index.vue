@@ -166,7 +166,6 @@ import type { Session } from '@/types/Session/Session';
 import { sessionStore } from '@/stores/session/session'
 import { coachingLogStore } from '@/stores/macro/coaching_log'
 import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
-import { userSignatureStore } from '@/stores/user_signature/user_signature'
 import { authStore } from '@/stores/auth'
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 
@@ -317,10 +316,6 @@ function handleDownload() {
   }
 }
 
-function fetchUserSignature() {
-  userSignatureStore().get()
-}
-
 async function handleStoreSession() {
   if (!props.session) {
 
@@ -385,11 +380,7 @@ onMounted(() => {
     form.value.leader_id = oneOnOneUsers.value.find((i: any) => i.role == 'leader')?.user_id
     form.value.member_id = oneOnOneUsers.value.find((i: any) => i.role == 'member')?.user_id
   }
-})
 
-onBeforeMount(() => {
-  // fetchSession()
-  fetchUserSignature()
 })
 
 watch(

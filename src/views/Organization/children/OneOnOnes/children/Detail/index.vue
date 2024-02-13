@@ -64,6 +64,7 @@ import Model from '@/enum/modules/Model'
 // stores
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 import { sessionStore } from '@/stores/session/session'
+import { userSignatureStore } from '@/stores/user_signature/user_signature'
 
 // common components
 import SessionTimer from '@/components/atomic-design/organisms/Timer/SessionTimer/index.vue'
@@ -136,9 +137,15 @@ function fetchSession() {
     })
 }
 
+// re-initialized signature here - ensuring it is loaded inside 
+function fetchUserSignature() {
+  userSignatureStore().get()
+}
+
 onMounted(async () => {
   oneOnOneStore().listen(route.params.one_on_one_id.toString())
   fetch()
+  fetchUserSignature()
 })
 
 watch(
