@@ -157,9 +157,10 @@ const formExisting = ref<Form>(
 )
 
 function submit(){
-    props.parentHuddle.expand = true
+  
     if(!create.value){
         if(props.parentHuddle){
+            props.parentHuddle.expand = true
             form.value.parent_id = props.parentHuddle.huddle_id
             form.value.sort = props.parentHuddle.child_teams.length > 0 ? props.parentHuddle.child_teams[props.parentHuddle.child_teams.length-1].sort+1: 0
         }else{
@@ -180,6 +181,7 @@ function submit(){
         })
     }else{
         if(props.parentHuddle){
+            props.parentHuddle.expand = true
             formExisting.value.parent_id = props.parentHuddle.huddle_id
             formExisting.value.sort = props.parentHuddle.child_teams.length > 0 ? props.parentHuddle.child_teams[props.parentHuddle.child_teams.length-1].sort+1: 0
         }else{
@@ -198,7 +200,9 @@ function submit(){
             hide()
             zoomTeam(data)
         })
-    } 
+    }
+    formExisting.value.reset()
+    form.value.reset() 
 }
 
 function zoomTeam(data:any) {

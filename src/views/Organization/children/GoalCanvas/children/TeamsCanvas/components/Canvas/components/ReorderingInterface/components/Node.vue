@@ -1,5 +1,5 @@
 <template>
-    <div :class="highlight ? 'highlight' : ''" class="node relative border shadow-xs rounded-md mb-3">
+    <div :class="highlight ? 'highlight' : ''" class="node relative border shadow-xs rounded-md mb-3 mr-[30px]">
         <div class="p-2">
             <div class="h6 text-black font-bold">
                 {{ huddle.team_name || huddle.name }}

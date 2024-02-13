@@ -7,6 +7,13 @@
             </div>
          
         </div>
+        <div  class="flex-col border-b border-t absolute left-0 right-0 bg-white shadow-s"  v-else-if="clipForReconnect">
+            <div class="pt-2 px-6">
+                <div class="text-gray-600 text-[11px] font-bold">Reconnect Team</div>
+                 <div class="text-gray-700 text-[14px] font-bold">{{clipForReconnect.team_name}}</div>
+            </div>
+         
+        </div>
         <div class="border-b border-t absolute left-0 right-0 bg-white shadow-s flex items-center"
         :class="{'left-[300px]': clickedTeamFilter}" v-else>
             <div class="flex items-center">
@@ -53,6 +60,10 @@ const clickedTeamFilter = computed(() => {
 
 const clipForReordering = computed(() => {
     return goalCanvasStore().clip_for_reordering
+})
+
+const clipForReconnect = computed(() => {
+    return goalCanvasStore().clip_for_reconnect
 })
 
 function clickTeamFilter(){

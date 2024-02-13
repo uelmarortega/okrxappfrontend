@@ -24,9 +24,10 @@
 </template>
 <script setup lang="ts">
 //npm
-import { computed, ref } from 'vue';
-import { Spinner } from 'flowbite-vue'
-import { Button } from 'flowbite-vue'
+import { computed, ref} from 'vue';
+import { Spinner,Button} from 'flowbite-vue'
+import {useToast} from 'vue-toast-notification';
+import 'vue-toast-notification/dist/theme-sugar.css';
 
 //store
 import { goalCanvasStore } from '@/stores/huddle/goal_canvas';
@@ -41,7 +42,6 @@ const props = defineProps({
 })
 
 const saving = ref(false)
-const emits = defineEmits(['handleUnickZoomInitialize','handleSorted'])
 
 const clipForReordering = computed(() => {
     return goalCanvasStore().clip_for_reordering
@@ -57,11 +57,10 @@ function submit(){
         }else{
             findNestedandSort(goalCanvasStore().topLevelTeams, goalCanvasStore().clip_for_reordering.parent_id)
         }
-        
+        useToast().success('Successfully reordered Teams.',{position: 'top-right'})
         saving.value = false
         
     })
-    emits('handleUnickZoomInitialize')
 }
 
 function findNestedandSort(data:any, huddleId:number){
@@ -80,7 +79,6 @@ function findNestedandSort(data:any, huddleId:number){
 
 function cancel(){
     goalCanvasStore().clip_for_reordering = null
-    emits('handleUnickZoomInitialize')
 }
 </script>
 <style lang="scss" scoped>

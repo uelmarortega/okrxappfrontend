@@ -1,6 +1,6 @@
 <template>
-    <div ref="el1" v-if="clipForReordering"  id="reorder-interface">
-        <OptionPanel @handle-unick-zoom-initialize="initializeUnickZoom" :form="form" @handle-sorted="emits('performSort')"/>
+    <div ref="el1" v-if="clipForReordering"  :id="'reorder-interface'">
+        <OptionPanel :form="form" @handle-sorted="emits('performSort')"/>
         <div v-if="clipForReordering" class="reorder-interface">
             <div class="node-container draggable zoomable">
                 <div class="flex">
@@ -8,10 +8,16 @@
                         <Node v-if="parentNode" :huddle="parentNode"/>
                     </div>
                     <div :class="parentNode ? 'display-line' : ''">
-                        <Draggable class="child-nodes pl-5"  handle=".grab-this" :list="nodesToReorder" @choose="handleSort" @end="dragging=false" @sorted="handleSorted" v-if="nodesToReorder.length > 0"
+                        <Draggable class="child-nodes pl-5"  
+                            handle=".grab-this" :list="nodesToReorder"
+                            @choose="handleSort"
+                            @end="dragging=false" 
+                            @sorted="handleSorted" 
+                            v-if="nodesToReorder.length > 0"
                             :class="(nodesToReorder.length > 1 ? 'many-children' : '')+' '+(dragging ? 'dragging' : '')" 
                             :sort="true"
-                            group="huddles" identifier-field="huddle_id">
+                            noPleaseHolder 
+                            group="huddle-reorder" identifier-field="huddle_id">
                             <template v-slot:body="{ item,index }">
                                 <div :class="getChildItemClass(index)" class="child-item grab-this" :id="'node-reorder-interface-'+item.huddle_id">
                                     <Node class="dont-drag" :huddle="item!"/>
@@ -26,7 +32,7 @@
 </template>
 <script setup lang="ts">
 //npm
-import { computed, nextTick, ref, watch, onUpdated} from 'vue';
+import { computed, nextTick, ref, watch, onMounted} from 'vue';
 import jQuery from 'jquery';
 //store
 import { goalCanvasStore } from '@/stores/huddle/goal_canvas';
@@ -66,7 +72,7 @@ const parentNode  = computed(() => {
 const nodesToReorder = computed(() =>{
     if(clipForReordering.value){
         return huddleStore().entries.filter((huddle:any) => {
-            return huddle.parent_id === clipForReordering.value.parent_id
+            return huddle.parent_id === clipForReordering.value.parent_id && huddle.is_in_chart
         }).sort((a:any,b:any) => a.sort - b.sort)
     }
     return []
@@ -93,13 +99,10 @@ function getChildItemClass(index:number){
 function initializeUnickZoom(){
     sorting.value = false
          // @ts-ignore
-        unickZoom.value = new UnickZoom(jQuery(el1.value))
-  
+        unickZoom.value = new UnickZoom(jQuery('#reorder-interface'))
         unickZoom.value.disableDragoverlay = true
-        unickZoom.value.highlightClass = ''
-
-        unickZoom.value.initialize()
-
+        unickZoom.value.highlightClass = ''  
+        unickZoom.value.initialize()  
 }
 
 function handleSort(){
@@ -108,19 +111,24 @@ function handleSort(){
 }
 
 
-onUpdated(() => {
-    if(!sorting.value){
-        initializeUnickZoom()
-    }
+
+
+onMounted(() => {
+    initializeUnickZoom()
+   
 })
 
-
 watch(() => clipForReordering.value, () => {
-  if(clipForReordering.value && !sorting.value){
-    nextTick(() => {
-        unickZoom.value.toCenter(`#node-reorder-interface-${clipForReordering.value.huddle_id}`, false, 200)
-    })
-  }
+   
+    if(clipForReordering.value){
+        nextTick(() => {
+            
+            unickZoom.value.toCenterForReorder(`#node-reorder-interface-${clipForReordering.value.huddle_id}`, false, 400)
+        })
+            
+      }
+
+
 }, { immediate: true })
 
 </script>
@@ -137,7 +145,7 @@ watch(() => clipForReordering.value, () => {
     background: #ededed;
     height: 100%;
     width: 100%;
-    left: 0px;
+    left: 2px;
     top: 0px;
     z-index: 2;
     white-space: nowrap;
