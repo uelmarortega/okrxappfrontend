@@ -317,6 +317,11 @@ function handleDownload() {
 }
 
 async function handleStoreSession() {
+
+  form.value.organization_id = authStore().currentOrganization?.organization_id
+  form.value.leader_id = oneOnOneUsers.value.find((i: any) => i.role == 'leader')?.user_id
+  form.value.member_id = oneOnOneUsers.value.find((i: any) => i.role == 'member')?.user_id
+
   if (!props.session) {
 
     sessionForm.value.session_date = format(oneOnOneStore().currentDate, 'yyyy-MM-dd')
@@ -326,27 +331,30 @@ async function handleStoreSession() {
       //assigning new session_id from generatedId
       form.value.session_id = res.session_id
     })
-    form.value.organization_id = authStore().currentOrganization?.organization_id
-    form.value.leader_id = oneOnOneUsers.value.find((i: any) => i.role == 'leader')?.user_id
-    form.value.member_id = oneOnOneUsers.value.find((i: any) => i.role == 'member')?.user_id
-
+    // @ts-ignore
+    coachingLogStore().post(form.value)
+  } else {
+    form.value.session_id = props.session?.session_id
     // @ts-ignore
     coachingLogStore().post(form.value)
   }
 }
 
 function handleUpdateSession() {
-  form.value.session_id = props.session?.session_id
-  form.value.busy = true
+  if (coachingLog.value) {
+    form.value.session_id = props.session?.session_id
+    form.value.busy = true
 
-  coachingLogStore().patch(Number(coachingLog.value?.coaching_log_id), new Form({ ...form.value }))
-    .then(() => {
-      toast.success('Coaching Log Updated', {
-        position: 'top-right',
+    coachingLogStore().patch(Number(coachingLog.value?.coaching_log_id), new Form({ ...form.value }))
+      .then(() => {
+        toast.success('Coaching Log Updated', {
+          position: 'top-right',
+        })
+        form.value.busy = false
       })
-      form.value.busy = false
-    })
-
+  } else {
+    handleStoreSession()
+  }
 }
 
 function submitForm() {
@@ -365,8 +373,10 @@ function submitForm() {
 function submit() {
   if (!props.session) {
     handleStoreSession()
+    console.log("handle_store")
   } else {
     handleUpdateSession()
+    console.log("handle_update")
   }
 }
 
@@ -376,7 +386,6 @@ onMounted(() => {
   // Autopopulate form with existing data, if available
   if (props.session && coachingLog.value) {
     form.value.fill(coachingLog.value)
-    console.log("passed here")
   } else {
     form.value.leader_id = oneOnOneUsers.value.find((i: any) => i.role == 'leader')?.user_id
     form.value.member_id = oneOnOneUsers.value.find((i: any) => i.role == 'member')?.user_id
