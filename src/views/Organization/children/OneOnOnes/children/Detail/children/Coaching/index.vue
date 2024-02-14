@@ -1,7 +1,5 @@
 <template>
   <div class="p-4">
-    <pre>{{ coachingLog }}</pre>
-    <pre>{{ session }}</pre>
     <div class="container pb-[100px]" v-if="oneOnOne">
       <div class="text-lg font-semibold mb-5">Coaching</div>
       <div class="mb-3">
