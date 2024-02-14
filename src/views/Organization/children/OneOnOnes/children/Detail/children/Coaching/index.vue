@@ -151,7 +151,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed, type PropType, onMounted, onBeforeMount, nextTick, watch } from 'vue'
+import { ref, computed, type PropType, onMounted, nextTick, watch } from 'vue'
 import { Button, Spinner } from 'flowbite-vue'
 import jsPDF from "jspdf"
 import html2canvas from 'html2canvas';
