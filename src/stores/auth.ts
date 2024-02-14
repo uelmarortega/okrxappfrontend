@@ -246,6 +246,24 @@ export const authStore = defineStore({
             resolve(data)
           })
       })
+    },
+
+    /**
+     * Get User Integrations
+     */
+    getIntegrations() {
+      return new Promise((resolve) => {
+        axios
+          .get(
+            `${
+              import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''
+            }/api/users/integrations`
+          )
+          .then(({ data }) => {
+            this.roles = data.data
+            resolve(data)
+          })
+      })
     }
   }
 })
