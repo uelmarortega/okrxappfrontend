@@ -3,7 +3,7 @@
     <div class="px-2 pb-2">
 
       <JoinBtn class="mb-3" :sessionableId="schedule.scheduleable_id" :sessionableType="schedule.scheduleable_type"
-        :date="date" :sessionName="sessionName" />
+        :date="date" :sessionName="sessionName" :isNotRecurring="!schedule.is_recurring" />
 
       <div v-if="schedule.is_recurring">
         <div class="text-sm text-gray-500">Frequency</div>
