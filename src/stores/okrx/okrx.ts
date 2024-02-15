@@ -8,6 +8,7 @@ import type { Ref } from 'vue'
 import Model from '@/enum/modules/Model'
 import { huddleStore } from '../huddle/huddle'
 import { userStore } from '../user'
+import axios from 'axios'
 import useOkrxGenerator from '@/composables/pinia/Okrx/useOkrxGenerator'
 
 export const okrxStore = defineStore('okrx', () => {
@@ -47,6 +48,22 @@ export const okrxStore = defineStore('okrx', () => {
     }
   })
 
+  const duplicate = (id: number, abort_controller: AbortController | null = null) => {
+    return new Promise((resolve, reject) => {
+      axios
+        .post(`${import.meta.env.VITE_BACKEND_URL}/api/okrxs/` + id + `/duplicate`, {
+          signal: abort_controller ? abort_controller.signal : null
+        })
+        .then(({ data: { data } }) => {
+          crud.insert(data)
+          resolve(data)
+        })
+        .catch((error) => {
+          reject(error)
+        })
+    })
+  }
+
   /**
    * Listen to Broadcast Channel
    */
@@ -84,6 +101,7 @@ export const okrxStore = defineStore('okrx', () => {
     ...crud,
     entries: crud.entries as Ref<Okrx[]>,
     listen,
-    ...useOkrxGenerator()
+    ...useOkrxGenerator(),
+    duplicate
   }
 })

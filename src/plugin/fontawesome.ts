@@ -4,6 +4,7 @@ import {
   faArrowDown,
   faArrowLeft,
   faArrowRight,
+  faArrowRightArrowLeft,
   faArrowUpRightFromSquare,
   faBriefcase,
   faChevronDown,
@@ -382,6 +383,7 @@ library.add(
   faUpload,
   faCircleStopSolid,
   faAlarmPlusSolid,
+  faArrowRightArrowLeft,
 )
 
 export default {

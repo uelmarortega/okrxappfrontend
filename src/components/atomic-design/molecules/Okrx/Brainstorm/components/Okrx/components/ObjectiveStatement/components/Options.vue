@@ -1,12 +1,12 @@
 <template>
   <div>
-    <dropdown text="Bottom" placement="left">
+    <dropdown text="Bottom" placement="left" class="!z-50">
       <template #trigger>
         <span class="cursor-pointer px-1">
           <Fa :icon="['fas', 'ellipsis-v']"></Fa>
         </span>
       </template>
-      <list-group class="!w-auto relative z-20">
+      <list-group class="!w-auto relative !z-50">
         <list-group-item v-if="isActive" @click="editOkrx('waypoints')">
           <template #prefix>
             <Fa :icon="['fal', 'chart-line']"></Fa>
@@ -20,6 +20,12 @@
             <Fa :icon="['fal', 'pen']"></Fa>
           </template>
           Edit
+        </list-group-item>
+        <list-group-item v-if="isActive" @click="duplicateOkrx">
+          <template #prefix>
+            <Fa :icon="['fal', 'copy']"></Fa>
+          </template>
+          Duplicate
         </list-group-item>
         <list-group-item v-if="canGenerateXFactors" @click="generateXFactors">
           <template #prefix>
@@ -139,6 +145,24 @@ function generateXFactors() {
       })
     })
 
+}
+
+function duplicateOkrx() {
+  Swal.fire({
+    title: 'Duplicate OKRx',
+    text: 'Do you want to duplicate this OKRx?',
+    icon: 'question',
+    showCancelButton: true,
+    confirmButtonColor: '#3085d6',
+    cancelButtonColor: '#d33',
+    confirmButtonText: 'Confirm',
+    showLoaderOnConfirm: true,
+    allowOutsideClick: () => !Swal.isLoading(),
+  }).then((result) => {
+    if (result.isConfirmed) {
+      okrxStore().duplicate(props.okrx.okrx_id)
+    }
+  })
 }
 
 defineExpose({
