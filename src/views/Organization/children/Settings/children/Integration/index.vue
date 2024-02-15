@@ -21,16 +21,12 @@
                 </div>
               </div>
               <div class="flex self-end">
-                <a v-if="!app.is_connected" :href="appUrl(app.login_url)"
+                <button v-if="!app.is_connected" type="button" @click="login(app)"
                   class="text-base border border-blue-500 px-2.5 tracking-wide py-1.5 rounded-[3px] text-blue-500 hover:bg-blue-500 hover:text-white transition duration-75">
                   Connect
-                </a>
-                <button 
-                  v-else 
-                  @click="logOut(app)"
-                  :disabled="isLoading"
-                  class="text-base border border-yellow-500 px-2.5 tracking-wide py-1.5 rounded-[3px] text-yellow-500 hover:bg-yellow-500 hover:text-white transition duration-75"
-                >
+                </button>
+                <button v-else @click="logOut(app)" :disabled="isLoading"
+                  class="text-base border border-yellow-500 px-2.5 tracking-wide py-1.5 rounded-[3px] text-yellow-500 hover:bg-yellow-500 hover:text-white transition duration-75">
                   Logout
                 </button>
               </div>
@@ -44,14 +40,27 @@
 
 <script setup lang="ts">
 //utils
-import { onMounted, reactive, ref } from 'vue'
+import { onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import axios from 'axios'
 
 //store
 import { authStore } from '@/stores/auth'
 
+//type
+type Apps = {
+  img_src: string
+  categories: Array<string>
+  name: string
+  key: string
+  description: string
+  is_disabled: boolean
+  is_connected: boolean
+  login_url: string
+  logout_url: string
+}
+
 const isLoading = ref(false)
-const apps = reactive([
+const apps = reactive<[Apps]>([
   {
     img_src: "https://upload.wikimedia.org/wikipedia/commons/c/c9/Microsoft_Office_Teams_%282018%E2%80%93present%29.svg",
     categories: ["communication"],
@@ -70,7 +79,15 @@ function appUrl(url: string) {
   return `${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/${url}`
 }
 
-function logOut(app: any) {
+function login(app: Apps) {
+  const new_window = openWindow(appUrl(app.login_url), `SIGN-IN WITH ${app.name}`)
+
+  if (new_window) {
+    new_window.location.href = appUrl(app.login_url)
+  }
+}
+
+function logOut(app: Apps) {
   Swal.fire({
     title: `Do you want to logout to ${app.name}?`,
     icon: 'warning',
@@ -111,7 +128,57 @@ function getIntegrations() {
     })
 }
 
+function openWindow(url: string, title: string, options: any = {}) {
+  if (typeof url === 'object') {
+    options = url;
+    url = '';
+  }
+
+  options = { url, title, width: 600, height: 720, ...options };
+  const dualScreenLeft = window.screenLeft !== undefined ? window.screenLeft : window.screenLeft;
+  const dualScreenTop = window.screenTop !== undefined ? window.screenTop : window.screenTop;
+  const width = window.innerWidth || document.documentElement.clientWidth || window.screen.width;
+  const height = window.innerHeight || document.documentElement.clientHeight || window.screen.height;
+  options.left = ((width / 2) - (options.width / 2)) + dualScreenLeft;
+  options.top = ((height / 2) - (options.height / 2)) + dualScreenTop;
+  const optionsStr = Object.keys(options).reduce((acc: string[], key: string) => {
+    acc.push(`${key}=${options[key]}`);
+    return acc;
+  }, []).join(',');
+  const newWindow = window.open(url, title, optionsStr);
+  if (newWindow) {
+    newWindow.focus();
+  }
+  return newWindow;
+}
+
+function onMessage(e: { origin: string; data: { status: string; provider: string }; }) {
+  let backend_url = import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''
+  if (e.origin !== backend_url || !e.data.status) {
+    return
+  }
+
+  const app = apps.find(app => app.key === e.data.provider)
+
+  if (e.data.status === 'success') {
+    if (app) {
+      app.is_connected = true
+    }
+
+    toast.success('Successfully Logged-in')
+  }else {
+    const name = app ? app.name : ''
+    toast.error(`Unable to connect to ${name}`)
+  }
+}
+
 onMounted(() => {
+  window.addEventListener('message', onMessage, false)
+
   getIntegrations()
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('message', onMessage)
 })
 </script>
