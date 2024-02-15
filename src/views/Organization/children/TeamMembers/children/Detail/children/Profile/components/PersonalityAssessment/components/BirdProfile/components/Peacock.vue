@@ -1,6 +1,6 @@
 <template>
   <div class="flex w-[50%] items-center">
-    <img class="rounded-full border mr-2" src="@/assets/images/bird_profile/peacock.svg" />
+    <img class="rounded-full border mr-2" src="/images/bird_profile/peacock.svg" />
     <div>
       <p>Peacock</p>
       <p class="text-[11px] text-red-400" v-if="birdProfile && birdProfile.primary === 'peacock'">
