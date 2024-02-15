@@ -129,6 +129,7 @@ const scores = ref([
 
 const primaryImage = computed(() => {
   if (form.value.primary) {
+    console.log(typeof form.value.primary)
    return  `/images/bird_profile/${form.value.primary}.svg`
   } else {
     return ''
@@ -174,5 +175,6 @@ onMounted(async () => {
     form.value['user_id'] = props.userId
     birdProfileStore().post(form.value)
   }
+  console.log(primaryImage.value)
 })
 </script>
