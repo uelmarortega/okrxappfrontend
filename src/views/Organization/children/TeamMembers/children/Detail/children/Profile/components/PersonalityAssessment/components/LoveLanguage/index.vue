@@ -145,7 +145,7 @@ const scores = ref([
 
 const primaryImage = computed(() => {
   if (form.value.primary) {
-   return  `/src/assets/images/love_languages/${form.value.primary}.svg`
+   return  `/assets/images/love_languages/${form.value.primary}.svg`
   } else {
     return ''
   }
@@ -153,7 +153,7 @@ const primaryImage = computed(() => {
 
 const secondaryImage = computed(() => {
   if (form.value.secondary) {
-   return  `/src/assets/images/love_languages/${form.value.secondary}.svg`
+   return  `/assets/images/love_languages/${form.value.secondary}.svg`
   } else {
     return ''
   }
