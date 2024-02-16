@@ -90,6 +90,11 @@ const form = ref(
 //functions
 function show() {
   if (modal.value) {
+    form.value.update({
+      'okrxable_type': null,
+      'okrxable_id': null,
+    })
+    disabled.value = true
     modal.value.show()
   }
 }
