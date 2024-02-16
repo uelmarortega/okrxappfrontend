@@ -64,6 +64,23 @@ export const okrxStore = defineStore('okrx', () => {
     })
   }
 
+  const transfer = (id: number, form: Form, abort_controller: AbortController | undefined = undefined) => {
+    return new Promise((resolve, reject) => {
+      form
+        .post(`${import.meta.env.VITE_BACKEND_URL}/api/okrxs/` + id + `/transfer`, {
+          signal: abort_controller ? abort_controller.signal : null
+        })
+        .then(({ data: { data } }: any) => {
+          crud.insert(data)
+
+          resolve(data)
+        })
+        .catch((error: any) => {
+          reject(error)
+        })
+    })
+  }
+
   /**
    * Listen to Broadcast Channel
    */
@@ -102,6 +119,7 @@ export const okrxStore = defineStore('okrx', () => {
     entries: crud.entries as Ref<Okrx[]>,
     listen,
     ...useOkrxGenerator(),
-    duplicate
+    duplicate,
+    transfer
   }
 })

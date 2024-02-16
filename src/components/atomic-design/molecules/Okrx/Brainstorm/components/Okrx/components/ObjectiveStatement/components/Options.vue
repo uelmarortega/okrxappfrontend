@@ -27,6 +27,12 @@
           </template>
           Duplicate
         </list-group-item>
+        <list-group-item v-if="isActive" @click="transferOkrx">
+          <template #prefix>
+            <Fa :icon="['fal', 'arrow-right-arrow-left']"></Fa>
+          </template>
+          Transfer
+        </list-group-item>
         <list-group-item v-if="canGenerateXFactors" @click="generateXFactors">
           <template #prefix>
             <ChatGptIcon class="success success" isActive width="15" />
@@ -58,6 +64,7 @@
     <OkrxEditModal :okrx="okrx" ref="okrxEditModal" />
     <RetireOkrxModal :okrx="okrx" ref="retireOkrxModal" />
     <RestoreOkrxModal @restored="$emit('restored')" :okrx="okrx" ref="restoreOkrxModal" />
+    <TransferModal ref="transferModal" :okrx="props.okrx" />
   </div>
 </template>
 <script setup lang="ts">
@@ -82,6 +89,7 @@ import RestoreOkrxModal from '@/components/atomic-design/molecules/Okrx/RestoreO
 import ChatGptIcon from '@/components/atomic-design/atoms/icons/macro/ChatGpt.vue'
 import { useRouter } from 'vue-router'
 import useFullNamePreview from '@/composables/utils/Okrx/Lag/useFullNamePreview'
+import TransferModal from './TransferModal.vue'
 
 const props = defineProps({
   okrx: {
@@ -96,6 +104,7 @@ const router = useRouter()
 const retireOkrxModal = ref<typeof RetireOkrxModal>()
 const okrxEditModal = ref<typeof OkrxEditModal>()
 const restoreOkrxModal = ref<typeof RestoreOkrxModal>()
+const transferModal = ref<typeof TransferModal>()
 
 // computed
 const isActive = computed(() => props.okrx.status === Status.Active)
@@ -163,6 +172,10 @@ function duplicateOkrx() {
       okrxStore().duplicate(props.okrx.okrx_id)
     }
   })
+}
+
+function transferOkrx() {
+  transferModal.value?.show()
 }
 
 defineExpose({
