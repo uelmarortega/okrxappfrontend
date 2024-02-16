@@ -125,7 +125,7 @@ function transfer() {
   okrxStore()
     .transfer(props.okrx.okrx_id, form.value)
     .then(() => {
-      toast.success('Transfer of OKRx ownership successful')
+      toast.success('Successfully transferred OKRx')
       hide()
     })
     .catch(() => {
