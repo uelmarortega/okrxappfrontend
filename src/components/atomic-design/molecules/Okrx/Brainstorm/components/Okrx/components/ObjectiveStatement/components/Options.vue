@@ -61,7 +61,7 @@
         </list-group-item>
       </list-group>
     </dropdown>
-    <OkrxEditModal :okrx="okrx" ref="okrxEditModal" />
+    <OkrxEditModal @restored="$emit('restored')" :okrx="okrx" ref="okrxEditModal" />
     <RetireOkrxModal :okrx="okrx" ref="retireOkrxModal" />
     <RestoreOkrxModal @restored="$emit('restored')" :okrx="okrx" ref="restoreOkrxModal" />
     <TransferModal ref="transferModal" :okrx="props.okrx" />

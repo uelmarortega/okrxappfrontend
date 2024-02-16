@@ -37,7 +37,7 @@
       </div>
 
       <Retire v-if="okrx.status === Status.Active" :okrx="okrx" />
-      <Restore v-if="okrx.status === Status.Retired" :okrx="okrx" />
+      <Restore @restored="$emit('restored')" v-if="okrx.status === Status.Retired" :okrx="okrx" />
     </div>
   </div>
 </template>
