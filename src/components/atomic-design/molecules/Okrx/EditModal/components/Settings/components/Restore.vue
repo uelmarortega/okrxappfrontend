@@ -7,7 +7,7 @@
     <div>
       <Button outlined @click="restore" size="sm" variant="warning">Restore Scoreboard</Button>
     </div>
-    <RestoreOkrxModal :okrx="okrx" ref="restoreOkrxModal" />
+    <RestoreOkrxModal @restored="$emit('restored')" :okrx="okrx" ref="restoreOkrxModal" />
   </div>
 </template>
 
@@ -29,6 +29,8 @@ defineProps({
     required: true
   }
 })
+
+defineEmits(['restored'])
 
 const restoreOkrxModal = ref<typeof RestoreOkrxModal>()
 
