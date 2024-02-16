@@ -19,9 +19,9 @@
             <div class="p-3 options">
               <Options :chat="chat" />
             </div>
-            <div class="bg-primary text-white p-3 rounded message mr-3 mb-1 whitespace-nowrap">
-              <div v-html="chat.message" class="whitespace-nowrap"></div>
-              <div class="absolute -left-3">
+            <div class="relative">
+              <div v-html="chat.message" class="bg-primary text-white p-3 rounded message mr-3 mb-1"></div>
+              <div class="absolute -left-3 -bottom-2">
                 <EmojiReactions :chat="chat" />
               </div>
             </div>
