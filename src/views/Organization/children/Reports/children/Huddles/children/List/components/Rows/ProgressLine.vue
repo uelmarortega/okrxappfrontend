@@ -1,12 +1,12 @@
 <template>
   <div>
     <div v-if="!disabled && !popover_item" class="h-full progress-row">
-      <div class="h-full" :style="`width: ${percent > 0 ? percent : '0'}%`" :class="`${cssClass}`">
+      <div class="h-[20px]" :style="`width: ${percent > 0 ? percent : '0'}%`" :class="`${cssClass}`">
         <p class="percent mb-0">{{ percent }}%</p>
       </div>
     </div>
     <div v-else-if="!disabled && popover_item" class="popover-progress">
-      <div :class="`${cssClass}`">
+      <div :class="`${cssClass}`" class="h-[20px]">
         <p class="mb-0 text-center">{{ percent }}%</p>
       </div>
     </div>

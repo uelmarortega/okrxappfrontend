@@ -25,6 +25,7 @@
                 XFactors
               </th>
               <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Attendance</th>
+
               <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
                 Task Priority Completion
               </th>
@@ -47,38 +48,41 @@
           </template>
           <template v-slot:body="row">
 
-            <td class="border-r border-b text-base py-2 px-4">
+            <td class="border-r border-b text-base px-4 py-2">
               <router-link :to="{ name: 'huddle', params: { huddle_id: row.huddle_id } }">
                 {{ row.team_name }}
               </router-link>
             </td>
-            <td class="border-r border-b text-base py-2 px-4">
+            <td class="border-r border-b text-base">
               <GoalsProgressLine :label="'Objective/KR1'" :huddle="row"
                 :teamOkrxBrainstorms="row.converted_team_okrxs.filter(i => i.type === 'okr')"
                 :individualOkrxBrainstorms="row.converted_users_okrxs.filter(i => i.type == 'okr')" />
             </td>
 
-            <td class="border-r border-b text-base py-2 px-4">
+            <td class="border-r border-b text-base ">
               <GoalsProgressLine :label="'XFactors'" :huddle="row"
                 :teamOkrxBrainstorms="row.converted_team_okrxs.filter(i => i.type === 'xfactor')"
                 :individualOkrxBrainstorms="row.converted_users_okrxs.filter(i => i.type == 'xfactor')" />
             </td>
-            <td class="border-r border-b text-base py-2 px-4">
+            <td class="border-r border-b text-base">
+              <AttendanceProgressLine :huddle="row" />
+            </td>
+            <td class="border-r border-b text-base ">
+              <TaskPriorityCompletionProgressLine class="my-auto" :huddle="row" />
+            </td>
+            <td class="border-r border-b text-base  text-center">
+              <div class="my-auto">
+                {{ useReadable().makeHumanReadable(row.task_priorities_count) }} <span
+                  class="text-gray-500">Task(s)</span>
+              </div>
+            </td>
+            <td class="border-r border-b text-base text-center ">
+              <HuddleCompletionProgressLine class="my-auto" :huddle="row" />
+            </td>
+            <td class="border-r border-b text-base text-center">
 
             </td>
-            <td class="border-r border-b text-base py-2 px-4">
-
-            </td>
-            <td class="border-r border-b text-base py-2 px-4 text-center">
-
-            </td>
-            <td class="border-r border-b text-base text-center py-2 px-4">
-
-            </td>
-            <td class="border-r border-b text-base py-2 px-4 text-center">
-
-            </td>
-            <td class="border-r border-b text-base py-2 px-4">
+            <td class="border-r border-b text-base ">
 
             </td>
 
@@ -101,22 +105,37 @@ import Table from '@/components/atomic-design/molecules/Table.vue'
 
 // relative components
 import Filters from './components/Filters/index.vue'
-
 import ProgressLine from './components/Rows/ProgressLine.vue'
 import GoalsProgressLine from './components/Rows/GoalProgressLine/index.vue'
+import AttendanceProgressLine from './components/Rows/AttendanceProgressLine.vue'
+import TaskPriorityCompletionProgressLine from './components/Rows/TaskPriorityCompletionProgressLine.vue'
+import HuddleCompletionProgressLine from './components/Rows/HuddleCompletionProgressLine.vue'
 
 // store
 import { huddleStore } from '@/stores/huddle/huddle'
+
+//composables
+import useReadable from '@/composables/utils/useReadable'
 
 const table = ref<InstanceType<typeof Table>>()
 const noData = ref(false)
 
 const query = ref({
   search: null,
+
+  leadership_coach_ids: null,
+  client_ids: null,
+  department_ids: null,
+  frequencies: null,
+  statuses: null,
+
+  session_date_range: {
+    from: null,
+    to: null,
+  },
+
   role: null,
   order_by: null,
-  client_id: null,
-  department_id: null,
   order_direction: 'ASC',
   eager_loads: [
     'limitedHuddleUsers.user.profile',
@@ -136,26 +155,8 @@ const query = ref({
   ],
 })
 
-
 const route = useRoute()
 const router = useRouter()
-
-
-// const taskPrioritiesCount = computed(() => props.huddle.task_priorities_count);
-
-// const teamKeyResults = computed(() => props.huddle.converted_team_okrxs.filter(i => i.type === 'okr'));
-
-// const individualKeyResults = computed(() => props.huddle.converted_users_okrxs
-//   .filter(i => i.type === 'okr')
-//   .map(i => i));
-
-// const teamXFactors = computed(() => props.huddle.converted_team_okrxs.filter(i => i.type === 'xfactor'));
-
-// const individualXFactors = computed(() => props.huddle.converted_users_okrxs
-//   .filter(i => i.type === 'xfactor')
-//   .map(i => i));
-
-
 
 function handleWhenLoaded(data: any) {
   if (!data.data.length) {

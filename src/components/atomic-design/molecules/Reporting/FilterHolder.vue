@@ -11,7 +11,11 @@
               {{ selectedData }}
             </div>
             <div v-else>{{ filterDefault }}</div>
-            <div class="ml-[10px]">
+
+            <div v-if="selectedData" @click.stop="clearData">
+              <Fa :icon="['fal', 'close']" />
+            </div>
+            <div class="ml-[10px]" v-else>
               <Fa :icon="['fal', 'chevron-down']" />
             </div>
           </div>
@@ -34,10 +38,9 @@
           <div v-if="staticData" class="mb-2">
             <div v-for="(item, index) in baseStaticFilter" :key="index">
               <div class="px-3 mt-1" v-tippy="{ content: item.name, placement: 'left' }">
-                <CheckBox v-model="selectedOptions">
+                <CheckBox v-model="selectedOptions" :value="item">
                   <div
-                    class="cursor-pointer px-1 py-1 hover:text-blue-500 text-ellipsis whitespace-nowrap overflow-hidden"
-                    @click="selectClient(item)">
+                    class="cursor-pointer px-1 py-1 hover:text-blue-500 text-ellipsis whitespace-nowrap overflow-hidden">
                     {{ item.name }}
                   </div>
                 </CheckBox>
@@ -52,8 +55,7 @@
                 v-tippy="{ content: filterCode === 'coaches' ? item.profile.full_name : item.name, placement: 'left' }">
                 <CheckBox v-model="selectedOptions" :value="item">
                   <div
-                    class="cursor-pointer px-1 py-1 hover:text-blue-500 text-ellipsis whitespace-nowrap overflow-hidden"
-                    @click="selectClient(item)">
+                    class="cursor-pointer px-1 py-1 hover:text-blue-500 text-ellipsis whitespace-nowrap overflow-hidden">
                     {{ filterCode == 'coaches' ? item.profile.full_name : item.name }}
                   </div>
                 </CheckBox>
@@ -68,7 +70,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { Button } from 'flowbite-vue'
 // import { Spinner, Checkbox } from 'flowbite-vue'
 
@@ -140,7 +142,7 @@ const statuses = ref([
 
 const searchInput = ref('')
 const selectedOptions = ref([])
-
+const emits = defineEmits(['checked'])
 
 const selectedData = computed(() => {
   const { length } = selectedOptions.value;
@@ -171,6 +173,7 @@ const query = computed(() => {
     }
   }
 })
+
 const baseFilter = computed(() => {
   if (props.filterCode == 'departments') {
     return departmentStore()
@@ -201,8 +204,13 @@ const baseId = computed(() => {
   return;
 })
 
-
-function selectClient() {
-  console.log("test select")
+function clearData() {
+  searchInput.value = ""
+  selectedOptions.value = []
 }
+
+watch(() => selectedOptions.value, (v) => {
+  emits('checked', v, props.filterCode)
+})
+
 </script>

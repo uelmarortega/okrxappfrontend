@@ -1,24 +1,36 @@
 <template>
-  <div class="h-full my-auto">
-    <div class="h-full rounded progress-container" :class="!disableProgress ? 'active' : ''" v-tippy="{
-      content: `
-        <div class='mb-2' v-if='${teamGoals.length > 0}'>
-                      <div class='text-muted text-sm'>Team ${label} </div>
-                            <ProgressItem :huddle='${huddle}' v-for='goal in teamGoals' :scoreboard='goal' />
-  </div>
-  `, placement: 'right'
-    }">
-      <ProgressLine :disabled="disableProgress" :color="goalsProgress.color" :percent="goalsProgress.progress" />
+  <div class="flex flex-col">
+    <div class="h-full my-auto">
+      <div :id="uniqueId" class="h-full rounded progress-container" :class="!disableProgress ? 'active' : ''">
+        <ProgressLine :disabled="disableProgress" :color="goalsProgress.color" :percent="goalsProgress.progress" />
+      </div>
+
+      <Tooltip ref="tooltip" placement="right" :triggerElId="uniqueId" size="xl">
+        <div class="mb-2" v-if="teamGoals.length > 0">
+          <div class="text-muted text-sm">Team {{ label }}</div>
+          <ProgressItem :huddle="huddle" v-for="(item, index) in teamGoals" :key="item.okrx_id" :scoreboard="item" />
+        </div>
+        <div v-if="individualGoals.length > 0">
+          <div class="d-flex align-items-center justify-content-between">
+            <div class="text-muted text-sm mb-1">Individual {{ label }}</div>
+          </div>
+          <ProgressItem :huddle="huddle" v-for="(item, index) in individualGoals" :key="item.okrx_id"
+            :scoreboard="item" />
+        </div>
+      </Tooltip>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref } from 'vue';
+import { computed, ref, getCurrentInstance } from 'vue';
 
 // lib
 import extractProgressPercentage from '@/lib/ExtractProgressPercentage';
+
+// common components
+import Tooltip from '@/components/atomic-design/atoms/Tooltip.vue'
 
 // relative components
 import ProgressLine from '../ProgressLine.vue';
@@ -34,6 +46,10 @@ interface Goal {
   target_value: number;
   type: string;
 }
+
+const uniqueId = ref<string>('');
+const { uid } = getCurrentInstance()!;
+uniqueId.value = `_uid_${uid}`;
 
 const props = defineProps({
   teamOkrxBrainstorms: {
