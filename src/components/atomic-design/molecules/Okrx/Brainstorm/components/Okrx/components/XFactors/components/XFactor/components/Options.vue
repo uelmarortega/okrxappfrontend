@@ -19,7 +19,7 @@
           </template>
           Edit
         </list-group-item>
-        <list-group-item v-if="isActive" @click="duplicateOkrx">
+        <list-group-item @click="duplicateOkrx">
           <template #prefix>
             <Fa :icon="['fal', 'copy']"></Fa>
           </template>
@@ -56,7 +56,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref, type PropType, computed } from 'vue'
+import { ref, type PropType } from 'vue'
 import { Dropdown, ListGroup, ListGroupItem } from 'flowbite-vue'
 import Swal from 'sweetalert2'
 
@@ -85,7 +85,6 @@ const props = defineProps({
 const retireOkrxModal = ref<typeof RetireOkrxModal>()
 const okrxEditModal = ref<typeof OkrxEditModal>()
 const restoreOkrxModal = ref<typeof RestoreOkrxModal>()
-const isActive = computed(() => props.okrx.status === Status.Active)
 
 // methods
 function editOkrx(view: string) {

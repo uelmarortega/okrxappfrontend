@@ -25,10 +25,11 @@
           </button>
         </div>
         <div v-if="selectedType === 'user'">
-          <SearchSelect ref="searchSelect" @selectedItem="handleUserSelected" @clearItem="disabled = true"/>
+          <SearchSelect ref="searchSelect" @selectedItem="handleUserSelected" @clearItem="disabled = true" />
         </div>
         <div v-if="selectedType === 'huddle'">
-          <HuddleSearchSelect ref="huddleSelect" id="huddle-select" @selectedItem="handleHuddleSelected" useSlot @clearItem="disabled = true">
+          <HuddleSearchSelect ref="huddleSelect" id="huddle-select" @selectedItem="handleHuddleSelected" useSlot
+            @clearItem="disabled = true">
             <template v-slot:default="item">
               <div class="block space-y-1">
                 <p class="text-sm">{{ item.name }}</p>
@@ -37,12 +38,9 @@
             </template>
           </HuddleSearchSelect>
         </div>
-        <button 
-          type="button" 
-          @click="transfer"
+        <button type="button" @click="transfer"
           class="text-white text-center flex justify-center rounded-md bg-blue-500 shadow-sm px-3 py-2 disabled:bg-blue-400"
-          :disabled="disabled ||form.busy"
-        >
+          :disabled="disabled || form.busy">
           Transfer
         </button>
       </div>
@@ -79,6 +77,7 @@ const props = defineProps({
 const modal = ref<typeof Modal | null>(null)
 const searchSelect = ref<typeof SearchSelect>()
 const huddleSelect = ref<typeof HuddleSearchSelect>()
+const selectedName = ref('')
 const disabled = ref(true)
 const selectedType = ref('huddle')
 const form = ref(
@@ -105,6 +104,7 @@ function handleUserSelected(user: User) {
     'okrxable_id': user.user_id,
   })
 
+  selectedName.value = user.profile ? user.profile.full_name : ''
   disabled.value = false
 }
 
@@ -113,7 +113,8 @@ function handleHuddleSelected(huddle: Huddle) {
     'okrxable_type': 'huddle',
     'okrxable_id': huddle.huddle_id,
   })
-
+  
+  selectedName.value = huddle.name
   disabled.value = false
 }
 
@@ -122,15 +123,31 @@ function transfer() {
     return
   }
 
-  okrxStore()
-    .transfer(props.okrx.okrx_id, form.value)
-    .then(() => {
-      toast.success('Successfully transferred OKRx')
-      hide()
-    })
-    .catch(() => {
-      toast.error('Failed to transfer OKRx')
-    })
+  const okrx_type = props.okrx.okrxable_type === 'huddle' ? 'Team' : 'individual'
+
+  Swal.fire({
+    title: 'Transfer OKRx',
+    text: `Do you want to transfer this ${okrx_type} OKRx to ${selectedName.value}?`,
+    icon: 'question',
+    showCancelButton: true,
+    confirmButtonColor: '#3085d6',
+    cancelButtonColor: '#d33',
+    confirmButtonText: 'Confirm',
+    showLoaderOnConfirm: true,
+    allowOutsideClick: () => !Swal.isLoading(),
+  }).then((result) => {
+    if (result.isConfirmed) {
+      okrxStore()
+        .transfer(props.okrx.okrx_id, form.value)
+        .then(() => {
+          toast.success('Successfully transferred OKRx')
+          hide()
+        })
+        .catch(() => {
+          toast.error('Failed to transfer OKRx')
+        })
+    }
+  })
 }
 
 defineExpose({
