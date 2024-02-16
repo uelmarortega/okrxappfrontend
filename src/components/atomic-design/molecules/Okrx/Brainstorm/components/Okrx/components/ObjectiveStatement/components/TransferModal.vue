@@ -55,7 +55,7 @@ import SearchSelect from '@/components/atomic-design/molecules/User/SearchSelect
 import HuddleSearchSelect from '@/components/atomic-design/molecules/HuddleSearchSelect.vue'
 
 //utils
-import { ref, type PropType } from 'vue'
+import { ref, type PropType, watch } from 'vue'
 
 //types
 import type { Okrx } from '@/types/Okrx/Okrx'
@@ -90,11 +90,7 @@ const form = ref(
 //functions
 function show() {
   if (modal.value) {
-    form.value.update({
-      'okrxable_type': null,
-      'okrxable_id': null,
-    })
-    disabled.value = true
+    clearForm()
     modal.value.show()
   }
 }
@@ -121,6 +117,13 @@ function handleHuddleSelected(huddle: Huddle) {
   
   selectedName.value = huddle.name
   disabled.value = false
+}
+
+function clearForm() {
+  form.value.update({
+    'okrxable_type': null,
+    'okrxable_id': null,
+  })
 }
 
 function transfer() {
@@ -154,6 +157,22 @@ function transfer() {
     }
   })
 }
+
+watch(
+  selectedType,
+  () => {
+    clearForm()
+  }
+)
+
+watch(
+  () => form.value.okrxable_id,
+  (okrxable_id) => {
+    if (okrxable_id === null) {
+      disabled.value = true
+    }
+  }
+)
 
 defineExpose({
   show,
