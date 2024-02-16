@@ -170,6 +170,12 @@ function duplicateOkrx() {
   }).then((result) => {
     if (result.isConfirmed) {
       okrxStore().duplicate(props.okrx.okrx_id)
+        .then(() => {
+          toast.success('Duplicate OKRx successfully')
+        })
+        .catch(() => {
+          toast.error('Failed to duplicate OKRx')
+        })
     }
   })
 }
