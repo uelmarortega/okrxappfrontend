@@ -106,7 +106,6 @@ function handleUserSelected(user: User) {
   })
 
   selectedName.value = user.profile ? user.profile.full_name : ''
-  disabled.value = false
 }
 
 function handleHuddleSelected(huddle: Huddle) {
@@ -116,7 +115,6 @@ function handleHuddleSelected(huddle: Huddle) {
   })
   
   selectedName.value = huddle.name
-  disabled.value = false
 }
 
 function clearForm() {
@@ -168,9 +166,7 @@ watch(
 watch(
   () => form.value.okrxable_id,
   (okrxable_id) => {
-    if (okrxable_id === null) {
-      disabled.value = true
-    }
+    disabled.value = okrxable_id === null
   }
 )
 
