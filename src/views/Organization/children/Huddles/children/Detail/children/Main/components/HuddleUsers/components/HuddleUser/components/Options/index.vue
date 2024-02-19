@@ -26,13 +26,13 @@
         </template>
         Remove Leader Role
       </list-group-item>
-      <list-group-item @click="openSetLeaveModal(huddleUser.user_id, user?.profile?.full_name)" v-if="!latest_leave">
+      <list-group-item @click="openSetLeaveModal(huddleUser.user_id, user?.profile?.full_name)" v-if="!latest_user_leave">
         <template #prefix>
           <Fa :icon="['fal', 'calendar-circle-user']"></Fa>
         </template>
         Set Leave
       </list-group-item>
-      <list-group-item @click="openManageLeaveModal(user?.profile?.full_name, latest_leave)" v-if="latest_leave">
+      <list-group-item @click="openManageLeaveModal(user?.profile?.full_name, latest_user_leave)" v-if="latest_user_leave">
         <template #prefix>
           <Fa :icon="['fal', 'calendar-pen']"></Fa>
         </template>
@@ -84,7 +84,7 @@ const manageLeaveModal = ref<typeof ManageLeaveModal | null>(null)
 
 // computed
 const user = computed(() => userStore().entries.find(i => i.user_id === props.huddleUser.user_id))
-const latest_leave = computed(() => {
+const latest_user_leave = computed(() => {
   const leave_entry = userLeaveStore().entries.find((i: any) => i.user_id == props.huddleUser.user_id)
   if (leave_entry) {
     const start = startOfDay(new Date(leave_entry.start_date))

@@ -14,8 +14,8 @@ type User = {
   organizations: Array<any>
   personal_mission_statement: MissionStatement
   user_personal_goals: Array<any>
-  leaves?: UserLeave[]
-  latest_leave?: UserLeave
+  user_leaves?: UserLeave[]
+  latest_user_leave?: UserLeave
 }
 
 export type { User }
