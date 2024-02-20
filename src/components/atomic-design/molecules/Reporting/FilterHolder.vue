@@ -12,7 +12,8 @@
             </div>
             <div v-else>{{ filterDefault }}</div>
 
-            <div v-if="selectedData" @click.stop="clearData">
+            <div v-if="selectedData" @click.stop="clearData"
+              v-tippy="{ content: `<span>Clear ${filterCode} filter</span>`, placement: 'top' }">
               <Fa :icon="['fal', 'close']" />
             </div>
             <div class="ml-[10px]" v-else>
@@ -36,8 +37,9 @@
 
           <!-- status and frequencies only -->
           <div v-if="staticData" class="mb-2">
-            <div v-for="(item, index) in baseStaticFilter" :key="index">
+            <div v-for="(  item, index  ) in   baseStaticFilter  " :key="index">
               <div class="px-3 mt-1" v-tippy="{ content: item.name, placement: 'left' }">
+                <!-- @vue-ignore -->
                 <CheckBox v-model="selectedOptions" :value="item">
                   <div
                     class="cursor-pointer px-1 py-1 hover:text-blue-500 text-ellipsis whitespace-nowrap overflow-hidden">
@@ -48,11 +50,13 @@
             </div>
           </div>
           <!-- other filters -->
+          <!-- @vue-ignore -->
           <InfiniteScroll :store="baseFilter" :query="query" :identifier-field="baseId"
             class="max-h-[240px] bg-white border-t mt-2" v-else>
             <template v-slot:body="item">
               <div class="px-3 mt-1"
                 v-tippy="{ content: filterCode === 'coaches' ? item.profile.full_name : item.name, placement: 'left' }">
+                <!-- @vue-ignore -->
                 <CheckBox v-model="selectedOptions" :value="item">
                   <div
                     class="cursor-pointer px-1 py-1 hover:text-blue-500 text-ellipsis whitespace-nowrap overflow-hidden">
@@ -71,8 +75,6 @@
 <script setup lang="ts">
 // npm dependencies
 import { ref, computed, watch } from 'vue'
-import { Button } from 'flowbite-vue'
-// import { Spinner, Checkbox } from 'flowbite-vue'
 
 // common components
 import Dropdown from '@/components/atomic-design/atoms/Dropdown.vue'
@@ -151,8 +153,10 @@ const selectedData = computed(() => {
   } else if (length === 1) {
     const firstOption = selectedOptions.value[0];
     if (props.filterCode === 'coaches') {
+      // @ts-ignore
       return firstOption?.profile?.full_name;
     } else {
+      // @ts-ignore
       return firstOption?.name;
     }
   } else {

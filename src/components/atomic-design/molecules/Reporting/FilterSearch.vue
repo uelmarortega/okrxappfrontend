@@ -19,7 +19,7 @@
 // common components
 import Input from '@/components/atomic-design/atoms/Input.vue'
 
-const props = defineProps({
+defineProps({
   query: {
     type: Object,
     required: true

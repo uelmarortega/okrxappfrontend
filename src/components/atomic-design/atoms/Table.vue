@@ -20,6 +20,6 @@ defineProps({
   identifierField: {
     type: String,
     default: 'id'
-  }
+  },
 })
 </script>

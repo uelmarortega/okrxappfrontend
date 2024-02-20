@@ -971,11 +971,11 @@ export default <RouteRecordRaw[]>[
         name: 'reporting',
         meta: { label: 'Reports' },
         component: () => import('@/views/Organization/children/Reports/index.vue'),
-        redirect: { name: 'huddle.index' },
+        redirect: { name: 'reporting.huddle' },
         children: [
           {
             path: 'huddle',
-            name: 'huddle.index',
+            name: 'reporting.huddle',
             meta: { label: 'Huddle' },
             component: () =>
               import(
@@ -984,7 +984,7 @@ export default <RouteRecordRaw[]>[
           },
           {
             path: 'one_on_one',
-            name: 'one_on_one.index',
+            name: 'reporting.one_on_one',
             meta: { label: '1:1s' },
             component: () =>
               import(

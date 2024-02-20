@@ -107,7 +107,7 @@ function next() {
   }
 }
 
-watch(customDateForm, (newValue, oldValue) => {
+watch(customDateForm, (newValue) => {
   emits('customDate', newValue)
 }, { deep: true });
 </script>

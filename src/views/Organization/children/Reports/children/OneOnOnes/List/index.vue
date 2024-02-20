@@ -18,13 +18,13 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref } from 'vue'
+// import { ref } from 'vue'
 
 // relative components
-import Filters from './components/Filters/index.vue'
+// import Filters from './components/Filters/index.vue'
 
-const query = ref({
-  search: null,
-})
+// const query = ref({
+//   search: null,
+// })
 
 </script>

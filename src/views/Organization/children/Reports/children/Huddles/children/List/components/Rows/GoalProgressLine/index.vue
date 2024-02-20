@@ -5,17 +5,18 @@
         <ProgressLine :disabled="disableProgress" :color="goalsProgress.color" :percent="goalsProgress.progress" />
       </div>
 
-      <Tooltip ref="tooltip" placement="right" :triggerElId="uniqueId" size="xl">
-        <div class="mb-2" v-if="teamGoals.length > 0">
+      <Tooltip ref="tooltip" :placement="'right'" :triggerElId="uniqueId" size="xl">
+        <div class="mb-3" v-if="teamGoals.length > 0">
           <div class="text-muted text-sm">Team {{ label }}</div>
-          <ProgressItem :huddle="huddle" v-for="(item, index) in teamGoals" :key="item.okrx_id" :scoreboard="item" />
+          <!-- @vue-ignore -->
+          <ProgressItem :huddle="huddle" v-for="(item, index) in teamGoals" :key="index" :scoreboard="item" />
         </div>
         <div v-if="individualGoals.length > 0">
           <div class="d-flex align-items-center justify-content-between">
             <div class="text-muted text-sm mb-1">Individual {{ label }}</div>
           </div>
-          <ProgressItem :huddle="huddle" v-for="(item, index) in individualGoals" :key="item.okrx_id"
-            :scoreboard="item" />
+          <!-- @vue-ignore -->
+          <ProgressItem :huddle="huddle" v-for="(item, index) in individualGoals" :key="index" :scoreboard="item" />
         </div>
       </Tooltip>
     </div>
@@ -77,15 +78,17 @@ const disableProgress = computed(() => goals.value.length === 0 || !goals.value[
 
 const goalsProgress = computed(() => {
   let overAllProgress = 0;
-  let overAllTarget = 0;
+  // var overAllTarget = 0;
   let foundBelowTarget = false;
   let tolerance = 0;
 
+  // @ts-ignore
   goals.value.forEach((goal: Goal) => {
     let progress = 0;
 
     if (goal.latest_okrx_report) {
-      overAllTarget += (parseFloat(goal.latest_okrx_report.target) / parseFloat(goal.latest_okrx_report.over_all_target)) * 100;
+      // @ts-ignore
+      // overAllTarget += (parseFloat(goal.latest_okrx_report.target) / parseFloat(goal.latest_okrx_report.over_all_target)) * 100;
 
       let _tolerance = 0;
 
@@ -103,6 +106,7 @@ const goalsProgress = computed(() => {
 
         if (goal.latest_okrx_report.progress != 0) {
           if (goal.type === 'lead') {
+            // @ts-ignore
             progress = (parseFloat(goal.latest_okrx_report.progress) / parseFloat(goal.latest_okrx_report.over_all_target)) * 100;
           } else if (goal.type === 'lag') {
             progress = extractProgressPercentage(goal.start_value, goal.target_value, goal.latest_okrx_report.progress);

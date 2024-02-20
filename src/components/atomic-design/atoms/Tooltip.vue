@@ -54,8 +54,12 @@ const theming = computed(() => {
   return
 })
 
+
 // options with default values
-let options: any
+const options = computed(() => ({
+  placement: props.placement,
+  triggerType: 'hover'
+}))
 
 /*
  * targetEl: required
@@ -72,27 +76,15 @@ function hide() {
   tooltip.value.hide()
 }
 
+
+
 onMounted(() => {
   // initTooltips()
   tooltip.value = new Tooltip(
     targetEl.value,
     document.getElementById(props.triggerElId + ''),
-    options
+    options.value
   )
-
-  options = {
-    placement: props.placement,
-    triggerType: 'hover',
-    onHide: () => {
-      // console.log('tooltip is shown');
-    },
-    onShow: () => {
-      // console.log('tooltip is hidden');
-    },
-    onToggle: () => {
-      // console.log('tooltip is toggled');
-    }
-  }
 })
 
 defineExpose({

@@ -1,7 +1,7 @@
 <template>
   <div>
-    <div class="flex justify-content-between mb-1">
-      <div class="text-nowrap">
+    <div class="flex justify-content-between">
+      <div class="text-nowrap font-extralight">
         {{ scoreboard.objective_statement }}
       </div>
       <div class="ml-auto pl-3">
@@ -15,7 +15,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref } from 'vue';
+import { computed } from 'vue';
 
 // lib
 import extractProgressPercentage from '@/lib/ExtractProgressPercentage';

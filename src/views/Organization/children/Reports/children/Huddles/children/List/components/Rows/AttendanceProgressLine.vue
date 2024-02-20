@@ -1,24 +1,25 @@
 <template>
-  <div class="h-full my-auto">
-    <div :id="uniqueId" class="h-full rounded progress-container" :class="!disableProgress ? 'active' : ''">
-      <ProgressLine :percent="attendanceRate" />
+  <div class="flex flex-col">
+    <div class="h-full my-auto">
+      <div :id="uniqueId" class="h-full rounded progress-container" :class="!disableProgress ? 'active' : ''">
+        <ProgressLine :percent="attendanceRate" />
+      </div>
+
+      <Tooltip ref="tooltip" placement="top" :triggerElId="uniqueId" size="xl" class="goal-progress-popover">
+        <div class="mb-2">
+          <div class="text-muted text-sm">Present</div>
+          <span class="success">{{ useReadable().makeHumanReadable(present) }}</span>
+        </div>
+        <div class="mb-2">
+          <div class="text-muted text-sm">Absent</div>
+          <span class="danger">{{ useReadable().makeHumanReadable(absent) }}</span>
+        </div>
+        <div>
+          <div class="text-muted text-sm">Leave</div>
+          <span class="yellow">{{ useReadable().makeHumanReadable(leave) }}</span>
+        </div>
+      </Tooltip>
     </div>
-
-    <Tooltip ref="tooltip" placement="right" :triggerElId="uniqueId" size="xl" class="goal-progress-popover">
-      <div class="mb-2">
-        <div class="text-muted text-sm">Present</div>
-        {{ useReadable().makeHumanReadable(present) }}
-      </div>
-      <div class="mb-2">
-        <div class="text-muted text-sm">Absent</div>
-        {{ useReadable().makeHumanReadable(absent) }}
-      </div>
-      <div>
-        <div class="text-muted text-sm">Leave</div>
-        {{ useReadable().makeHumanReadable(leave) }}
-      </div>
-    </Tooltip>
-
   </div>
 </template>
 
@@ -46,17 +47,6 @@ const uniqueId = ref<string>('');
 const { uid } = getCurrentInstance()!;
 uniqueId.value = `_uid_${uid}`;
 
-const total_number_of_huddles = ref(null)
-
-const attendanceRate = computed(() => {
-  if (props.huddle?.huddle_attendances_count) {
-    total_number_of_huddles.value = present.value + absent.value + leave.value
-    var attendance_rate = (present.value / total_number_of_huddles.value) * 100
-    return Math.round((attendance_rate + Number.EPSILON) * 100) / 100
-  }
-  return 0
-})
-
 const present = computed(() => {
   if (props.huddle) {
     return props.huddle.present_attendances_count
@@ -79,6 +69,16 @@ const absent = computed(() => {
 })
 
 const disableProgress = computed(() => present.value == 0)
+
+
+const attendanceRate = computed(() => {
+  if (props.huddle?.huddle_attendances_count) {
+    const totalHuddles = present.value + absent.value + leave.value;
+    const attendanceRate = (present.value / totalHuddles) * 100;
+    return Math.round((attendanceRate + Number.EPSILON) * 100) / 100;
+  }
+  return 0;
+});
 </script>
 
 <style lang="scss" scoped>
@@ -91,6 +91,21 @@ const disableProgress = computed(() => present.value == 0)
       border-radius: 0 !important;
       box-shadow: 0 .3rem .6rem rgba(0, 0, 0, .08) !important;
     }
+  }
+}
+
+.goal-progress-popover {
+  .success {
+    color: #34D188 !important;
+  }
+
+  .yellow {
+    color: #FFA953 !important;
+
+  }
+
+  .danger {
+    color: #FF4E66 !important;
   }
 }
 </style>

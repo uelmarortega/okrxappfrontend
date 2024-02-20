@@ -31,7 +31,7 @@
 import FilterSearch from './components/FilterSearch.vue'
 import FilterHolder from './components/FilterHolder.vue'
 
-const props = defineProps({
+defineProps({
   query: {
     type: Object,
     required: true

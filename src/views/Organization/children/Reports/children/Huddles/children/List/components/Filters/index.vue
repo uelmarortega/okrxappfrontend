@@ -34,14 +34,11 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed, watch } from 'vue'
+import { ref, watch } from 'vue'
 import {
   format,
   startOfWeek,
   endOfWeek,
-  addWeeks,
-  isSameMonth,
-  addDays,
 } from 'date-fns'
 
 // common components
@@ -70,25 +67,6 @@ const dateOptions = [
   { label: 'Custom Date', value: 'custom' },
 ]
 
-// function filterSelection(val: [], code: string) {
-//   if (code == 'coaches') {
-//     let ids = val.map((i: any) => i.user_id);
-//     props.query.leadership_coach_ids = ids
-//   } else if (code == 'clients') {
-//     let ids = val.map((i: any) => i.organization_id);
-//     props.query.client_ids = ids
-//   } else if (code == 'departments') {
-//     let ids = val.map((i: any) => i.department_id);
-//     props.query.department_ids = ids
-//   } else if (code == 'frequencies') {
-//     let values = val.map((i: any) => i.value);
-//     props.query.frequencies = values
-//   } else if (code == 'statuses') {
-//     let values = val.map((i: any) => i.value)
-//     props.query.statuses = values
-//   }
-// }
-
 function filterSelection(val: any[], code: string) {
   const queryKeysMap: Record<string, string> = {
     'coaches': 'leadership_coach_ids',
@@ -101,7 +79,7 @@ function filterSelection(val: any[], code: string) {
   const queryKey = queryKeysMap[code];
 
   if (queryKey) {
-    const idsOrValues = val.map(item => item.hasOwnProperty('user_id') ? item.user_id : item.department_id ?? item.organization_id ?? item.value);
+    const idsOrValues = val.map(item => Object.prototype.hasOwnProperty.call(item, 'user_id') ? item.user_id : (item.department_id ?? item.organization_id ?? item.value));
     props.query[queryKey] = idsOrValues;
   }
 }

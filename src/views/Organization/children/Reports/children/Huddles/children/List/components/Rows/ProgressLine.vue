@@ -10,6 +10,9 @@
         <p class="mb-0 text-center">{{ percent }}%</p>
       </div>
     </div>
+    <div v-else class="text-base text-center">
+      -
+    </div>
   </div>
 </template>
 
@@ -50,7 +53,6 @@ const cssClass = computed(() => {
   } else {
     return 'danger'
   }
-  return
 })
 </script>
 

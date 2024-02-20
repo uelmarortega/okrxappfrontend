@@ -1,20 +1,21 @@
 <template>
-  <div class="h-full my-auto">
-    <div :id="uniqueId" class="h-full rounded progress-container active">
-      <ProgressLine :percent="huddleCompletionRate" />
+  <div class="flex flex-col">
+    <div class="h-full my-auto">
+      <div :id="uniqueId" class="h-full rounded progress-container active">
+        <ProgressLine :percent="huddleCompletionRate" />
+      </div>
+
+      <Tooltip ref="tooltip" placement="top" :triggerElId="uniqueId" size="xl" class="goal-progress-popover">
+        <div class="mb-2">
+          <div class="text-muted text-sm">Completed Huddles</div>
+          <span class="success">{{ useReadable().makeHumanReadable(completedHuddlesCount) }}</span>
+        </div>
+        <div>
+          <div class="text-muted text-sm">Missed Huddles</div>
+          <span class="danger">{{ useReadable().makeHumanReadable(unCompletedHuddlesCount) }}</span>
+        </div>
+      </Tooltip>
     </div>
-
-    <Tooltip ref="tooltip" placement="right" :triggerElId="uniqueId" size="xl" class="goal-progress-popover">
-      <div class="mb-2">
-        <div class="text-muted text-sm">Completed Huddles</div>
-        {{ useReadable().makeHumanReadable(completedHuddlesCount) }}
-      </div>
-      <div>
-        <div class="text-muted text-sm">Missed Huddles</div>
-        {{ useReadable().makeHumanReadable(unCompletedHuddlesCount) }}
-      </div>
-    </Tooltip>
-
   </div>
 </template>
 
@@ -77,6 +78,21 @@ const unCompletedHuddlesCount = computed(() => {
       border-radius: 0 !important;
       box-shadow: 0 .3rem .6rem rgba(0, 0, 0, .08) !important;
     }
+  }
+}
+
+.goal-progress-popover {
+  .success {
+    color: #34D188 !important;
+  }
+
+  .yellow {
+    color: #FFA953 !important;
+
+  }
+
+  .danger {
+    color: #FF4E66 !important;
   }
 }
 </style>
