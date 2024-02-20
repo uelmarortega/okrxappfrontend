@@ -65,13 +65,13 @@ const apps = reactive<[Apps]>([
     img_src: "https://upload.wikimedia.org/wikipedia/commons/c/c9/Microsoft_Office_Teams_%282018%E2%80%93present%29.svg",
     categories: ["communication"],
     name: "Microsoft Teams",
-    key: "azure",
+    key: "microsoft",
     description:
       "Microsoft Teams is a workplace communication tool offering chat, video meetings, and Office 365 integration.",
     is_disabled: false,
     is_connected: false,
-    login_url: 'oauth/provider/azure',
-    logout_url: 'oauth/provider/azure/logout'
+    login_url: `oauth/provider/microsoft/users/${authStore().user_id}`,
+    logout_url: 'oauth/provider/microsoft/logout'
   },
 ])
 
