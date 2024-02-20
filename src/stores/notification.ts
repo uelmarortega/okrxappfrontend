@@ -11,7 +11,6 @@ export const notificationStore = defineStore('notification', () => {
   const entries: any = ref([])
   const unread_notifications_count: any = ref(0)
   const meta: { value: any } = ref({})
-  const entriesFromWebsocket: { value: any } = ref([])
 
   const merge = (_entries: any[]) => {
     entries.value = useMerge().mergeEntries(entries.value, _entries, 'notification_id')
@@ -32,7 +31,6 @@ export const notificationStore = defineStore('notification', () => {
           .then((response: any) => {
             merge(response.data.data)
             meta.value = response.data.meta
-            entriesFromWebsocket.value = []
             unread_notifications_count.value = response.data.meta.unread_notifications_count
             resolve(response)
           })
@@ -47,20 +45,16 @@ export const notificationStore = defineStore('notification', () => {
       if (window.Echo) {
         window.Echo.private(`App.Models.User.${authStore().user_id}`).notification(
           (notification: any) => {  
-           
-            if(!entriesFromWebsocket.value.find((i:any) => i.id == notification.id)){
+            if(!entries.value.find((i:any) => i.notification_id == notification.id)){
               unread_notifications_count.value++
-              entriesFromWebsocket.value.push(notification)
             }
-          
-            if(entries.value.length !== 0){
-              useMerge().mergeEntriesFromWebsocket(entries.value,[{
-                data : notification,
-                notification_id: notification.id,
-                type: notification.type,
-                created_at:notification.created_at
-              }],'notification_id')
-            }
+            useMerge().mergeEntriesFromWebsocket(entries.value,[{
+              data : notification,
+              notification_id: notification.id,
+              type: notification.type,
+              created_at:notification.created_at
+            }],'notification_id')
+           
           }
         )
       }
