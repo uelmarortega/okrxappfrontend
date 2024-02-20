@@ -1,41 +1,30 @@
 <template>
-  <div>
+  <div class=" mx-auto">
     <div class="content">
       <div class="flex flex-wrap">
         <div class="mb-2 w-full md:w-1/2 pr-2">
-          <div class="text-gray-500 text-sm">
-            Coaching Log No.
-          </div>
-          <div class="text-base font-medium">
-            Coaching - {{ coachingLogNo }}
+          <div class="text-gray-500 text-sm">Coaching Log No.</div>
+          <div class="text-base font-medium">Coaching - {{ coachingLogNo }}</div>
+        </div>
+
+        <div class="mb-2 w-full md:w-1/2 pr-2">
+          <div class="text-gray-500 text-sm">Period of Coaching</div>
+          <div class="text-base font-medium">{{ formattedCoachingPeriod }}</div>
+        </div>
+
+        <div class="mb-2 w-full md:w-1/2 pr-2">
+          <div class="text-gray-500 text-sm">Purpose</div>
+          <div class="text-base font-medium">{{ purpose }}</div>
+
+          <div v-if="purpose == 'Performance Improvement Plan'" class="mt-2">
+            <div class="text-gray-500 text-sm">Employee Movement Form Number</div>
+            <div class="text-base font-medium">{{ coachingLog.employee_movement_form_number }}</div>
           </div>
         </div>
 
         <div class="mb-2 w-full md:w-1/2 pr-2">
-          <div class="text-gray-500 text-sm">
-            Period of Coaching
-          </div>
-          <div class="text-base font-medium">
-            {{ formattedCoachingPeriod }}
-          </div>
-        </div>
-
-        <div class="mb-2 w-full md:w-1/2 pr-2">
-          <div class="text-gray-500 text-sm">
-            Purpose
-          </div>
-          <div class="text-base font-medium">
-            {{ purpose }}
-          </div>
-        </div>
-
-        <div class="mb-2 w-full md:w-1/2 pr-2">
-          <div class="text-gray-500 text-sm">
-            Action Item
-          </div>
-          <div class="text-base font-medium">
-            {{ actionItem }}
-          </div>
+          <div class="text-gray-500 text-sm">Action Item</div>
+          <div class="text-base font-medium">{{ actionItem }}</div>
         </div>
       </div>
     </div>
@@ -73,12 +62,35 @@
       </div>
     </div>
 
+
+    <div v-if="coachingLog.set_next_schedule" class="my-5">
+      <div class="text-md">
+        Next Coaching Session
+      </div>
+      <div class="mb-3">
+        <div class="text-gray-500 text-sm">
+          Date
+        </div>
+        <div>{{ nextCoachingSessionDateTime }}</div>
+      </div>
+      <div class="mb-3" v-if="nextAgenda.length > 0">
+        <div class="text-gray-500 text-sm">
+          Next Session Agenda
+        </div>
+        <ul class="list-disc ml-7 text-base">
+          <li v-for="agenda in nextAgenda" :key="agenda.arbitrary_id">
+            {{ agenda.text }}
+          </li>
+        </ul>
+      </div>
+    </div>
+
     <div class="flex mb-2 mt-5">
       <div class="text-lg font-semibold">Participants</div>
     </div>
 
 
-    <div class="content pb-5">
+    <div class="content">
       <div class="flex flex-wrap">
         <div class="mb-2 w-full md:w-1/2 pr-2">
           <div class="text-gray-500 text-sm">
@@ -104,7 +116,7 @@
               <div class="font-medium text-left">
                 {{ userLeader.profile?.full_name }}
               </div>
-              <div class="text-slate-400 text-sm text-ellipsis overflow-hidden text-left">
+              <div class="text-slate-400 text-sm text-ellipsis overflow-hidden text-left pb-4">
                 {{ userLeader.profile?.role || 'Unassigned' }}
               </div>
             </div>
@@ -126,7 +138,7 @@
             <div class="Leader">
               <UserAvatar :id="userMember.user_id" class="rounded-full hover:ring-2 hover:ring-green-300" :size="32"
                 :user="userMember" v-tippy="{
-                  content: `<span class='capitalize text-sm'>${userMember.profile?.full_name} </br>(Leader) </span>`,
+                  content: `<span class='capitalize text-sm'>${userMember.profile?.full_name} </br>(Member) </span>`,
                   placement: 'top'
                 }" />
             </div>
@@ -211,6 +223,23 @@ const coachFeedback = computed(() => {
   return raw.replace(/[\n\r]/g, '<br/>');
 })
 
+const nextCoachingSessionDateTime = computed(() => {
+  try {
+    var date_time = parseISO(props.coachingLog.next_schedule_date + ' ' + props.coachingLog.next_schedule_time)
+
+    return format(date_time, 'd MMM y, hh:mm a')
+  } catch (err) {
+    return '-'
+  }
+})
+
+const nextAgenda = computed(() => {
+  if (props.coachingLog) {
+    return props.coachingLog.next_agenda_json || []
+  }
+  return []
+})
+
 const isAcknowledgedLeader = computed(() => props.coachingLog?.leader_acknowledged || false)
 const isAcknowledgedMember = computed(() => props.coachingLog?.member_acknowledged || false)
 const isAcknowledgedLeaderAt = computed(() => format(parseISO(props.coachingLog?.leader_acknowledged_at), 'd MMM y, h:mm a'))
@@ -235,7 +264,7 @@ const leaderSignature = computed(() => userSignatureStore().entries.find((i) => 
 
 .signature-format-image {
   width: 100%;
-  height: 70px;
+  height: 60px;
 }
 
 .text-break {

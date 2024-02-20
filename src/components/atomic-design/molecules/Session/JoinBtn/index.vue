@@ -1,7 +1,7 @@
 <template>
   <div v-if="!isLoading">
     <div v-if="isDateToday">
-      <StartBtn :readonly="!isAbleToStartSession" v-if="status === 'pending'" :sessionableId="sessionableId"
+      <StartBtn :readonly="!isAbleToStartSession" v-if="status === SessionStatus.Pending || status === SessionStatus.Missed" :sessionableId="sessionableId"
         :sessionableType="sessionableType" :sessionName="sessionName" />
       <div v-else-if="currentSession">
         <InProgressBtn v-if="status === 'in-progress'" :session="currentSession" />
@@ -64,10 +64,6 @@ const props = defineProps({
   },
   isNotRecurring: {
     type: Boolean
-  },
-  disableFloatingVideoFeedForUserIds: {
-    type: Array as PropType<number[]>,
-    default: () => []
   },
   date: {
     type: Date,

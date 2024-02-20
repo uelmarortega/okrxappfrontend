@@ -1,5 +1,5 @@
 <template>
-  <div v-permission="'Team Members.view-all'" possiblyRenderUnableToAccessPage>
+  <div>
     <router-view />
   </div>
 </template>

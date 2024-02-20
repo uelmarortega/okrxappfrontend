@@ -2,7 +2,8 @@
   <div>
     <div class="flex">
       <div class="mr-2">
-        <Button class="py-[0.5rem]" :disabled="props.form.busy || !isCurrentUser" @click="handleAcknowledgement"
+        <Button class="py-[0.5rem]" :disabled="props.form.busy || !isCurrentUser || !session"
+          @click="handleAcknowledgement"
           :class="isAcknowledged && acknowledgedAt ? 'text-white bg-success hover:bg-green-600 focus-ring-4' : 'border !text-gray-700 border-gray-500 bg-light hover:bg-gray-300 hover:bg-gray-300'">
           <Fa class="mr-1" :icon="['fal', 'check']" v-if="!props.form.busy" />
           <Spinner v-else class="mr-1" /> Acknowledge
@@ -36,7 +37,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref, type PropType, computed } from 'vue'
+import { ref, type PropType, computed, watch } from 'vue'
 import Swal from 'sweetalert2'
 import { format, parseISO } from 'date-fns'
 import { Button, Spinner } from 'flowbite-vue'
@@ -53,6 +54,7 @@ import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 
 // relative components
 import SignatureModal from './Signature/index.vue'
+import { userSignatureStore } from '@/stores/user_signature/user_signature'
 
 const props = defineProps({
   oneOnOneUser: {
@@ -173,7 +175,19 @@ function setMemberAcknowledged() {
   props.form.member_acknowledged = !isAcknowledged.value
 }
 
-
+watch(() => isAcknowledged.value, () => {
+  if (isAcknowledged.value) {
+    // check if signature is loaded
+    // fetch if not
+    if (!userSignatureStore().entries.find(i => i.user_id === user.value?.user_id)) {
+      userSignatureStore().get({
+        params: {
+          user_ids: [user.value?.user_id]
+        }
+      })
+    }
+  }
+})
 </script>
 
 <style lang="scss" scoped>

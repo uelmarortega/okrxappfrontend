@@ -1,7 +1,7 @@
 <template>
   <div>
-    <StartBtn :readonly="!isAbleToStartSession" v-if="status == null || status === SessionStatus.Pending"
-      :sessionableId="sessionableId" :sessionableType="sessionableType" :sessionName="sessionName" :isOneSessionPerDay="isOneSessionPerDay" />
+    <StartBtn :readonly="!isAbleToStartSession" v-if="status == null || status === SessionStatus.Pending || status === SessionStatus.Missed"
+      :sessionableId="sessionableId" :sessionableType="sessionableType" :sessionName="sessionName" :isOneSessionPerDay="isOneSessionPerDay" :session="currentSession" />
     <div v-else-if="currentSession">
       <InProgressBtn :readonly="!isAbleToStartSession" v-if="status === 'in-progress'" :session="currentSession" :sessionName="sessionName" />
       <StoppedBtn :readonly="!isAbleToStartSession" v-if="status === 'stopped'" :session="currentSession" :sessionName="sessionName" />

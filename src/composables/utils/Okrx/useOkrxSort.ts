@@ -62,8 +62,8 @@ export default function useOkrxSort() {
         data.action = okrx.action
         data.measure = okrx.measure
         data.measurement_type = okrx.measurement_type
-        data.start_value = okrx.start_value
-        data.target_value = okrx.target_value
+        data.start_value = parseInt(okrx.start_value)
+        data.target_value = parseInt(okrx.target_value)
         data.type = OkrxType.Okr
         data.status = Status.Draft
       } else {
@@ -71,7 +71,7 @@ export default function useOkrxSort() {
         data.action = okrx.verb
         data.measure = okrx.action
         data.quality = okrx.quality
-        data.target_value = okrx.quantity
+        data.target_value = parseInt(okrx.quantity)
         data.frequency = okrx.consistency
         data.type = OkrxType.Xfactor
         data.status = Status.Draft

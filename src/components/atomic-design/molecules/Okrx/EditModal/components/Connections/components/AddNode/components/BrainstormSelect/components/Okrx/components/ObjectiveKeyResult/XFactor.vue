@@ -8,7 +8,7 @@
                     <XFactorIcon v-tippy="'XFactor'" class="w-[20px]" />
                   </div>
                         
-                  <div class="ml-2 text-sm">{{ okrx.xfactor_statement }}</div>
+                  <div class="ml-2 text-sm">{{ okrx.xfactor_statement ?? okrx.objective_statement }}</div>
                 </div>
             </div>
         </Radio>
@@ -20,7 +20,7 @@
               <div>
                 <XFactorIcon v-tippy="'XFactor'" class="w-[20px]" />
               </div>
-              <div class="ml-2 text-sm">{{ okrx.xfactor_statement }}</div>
+              <div class="ml-2 text-sm">{{ okrx.xfactor_statement ?? okrx.objective_statement }}</div>
             </div>
         </div>
     </div>

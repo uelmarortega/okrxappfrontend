@@ -12,7 +12,7 @@
       <FormInput inputClass="text-md !h-[37.9px]" :form="form" field="coaching_period_end_date" type="date"
         @change="handleChange" />
     </div>
-    <div class="text-sm text-danger">
+    <div class="text-sm text-danger mt-1">
       {{ errorMessage }}
     </div>
   </div>

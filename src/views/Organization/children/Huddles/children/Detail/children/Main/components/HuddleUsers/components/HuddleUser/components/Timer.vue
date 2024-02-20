@@ -5,7 +5,7 @@
         allocatedMinutes }} mins</div>
       <div v-if="session?.status == SessionStatus.InProgress">
         <button @click="toggleTimer"
-          class="block relative ml-2 h-[14px] w-[14px] rounded-full text-inherit focus:ring-4 focus:ring-blue-200">
+          class="block relative ml-2 h-[14px] w-[14px] rounded-full text-inherit focus:ring-4 focus:ring-blue-200 !text-[15px]">
           <Fa v-if="timer?.status == TimerStatus.InProgress" class="absolute-center text-danger"
             :icon="['fal', 'circle-stop']" />
           <div v-else>
