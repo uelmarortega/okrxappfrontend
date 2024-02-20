@@ -114,6 +114,10 @@ import {
   faFilePdf,
   faCamera,
   faUpload,
+  faCircle,
+  faClone,
+  faArrowTurnDownRight,
+faList,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -382,6 +386,10 @@ library.add(
   faUpload,
   faCircleStopSolid,
   faAlarmPlusSolid,
+  faCircle,
+  faClone,
+  faArrowTurnDownRight,
+  faList,
 )
 
 export default {

@@ -1,5 +1,5 @@
 <template>
-    <div class="__item border rounded bg-white hover-shadow position-relative">
+    <div class="__item border rounded bg-white hover-shadow relative">
         <div class="flex px-2 py-1">
             <div class="mr-2 pt-1">
                 <XFactorIcon v-tippy="'XFactor'" />

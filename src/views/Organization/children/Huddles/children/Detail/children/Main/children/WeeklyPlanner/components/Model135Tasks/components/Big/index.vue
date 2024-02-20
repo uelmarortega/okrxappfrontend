@@ -1,7 +1,7 @@
 <template>
-    <div class="d-flex">
+    <div class="flex">
         <TaskLabel/>
-        <div class="flex-grow-1 d-flex">
+        <div class="flex-1 flex">
             <Day @focus-to-another-input="($evt: any) => $emit('focus-to-another-input', $evt)" :date="day" priority="1-big" :huddle="huddle" v-for="day in weekDays" :key="day.getTime()"/>
         </div>
     </div>

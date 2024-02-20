@@ -1,10 +1,14 @@
 <template>
     <div class="task-label border-right bg-white text-center">
-        <img :src="asset('/images/huddleboard/tasks/3-medium.png')">
+        <Icon3Medium class="inline-block" />
 
-        <span class="label text-sm text-nowrap">3 MEDIUM</span>
+        <span class="label text-sm whitespace-nowrap">3 MEDIUM</span>
     </div>
 </template>
+<script setup lang="ts">
+// common components
+import Icon3Medium from '@/components/atomic-design/atoms/icons/task/3medium.vue'
+</script>
 <style lang="scss" scoped>
 .task-label {
     position: absolute;

@@ -1,6 +1,6 @@
 <template>
     <div class="task-label border-right bg-white text-center">
-        <Icon1Big />
+        <Icon1Big class="inline-block"/>
 
         <span class="label text-sm text-nowrap">1 BIG</span>
     </div>

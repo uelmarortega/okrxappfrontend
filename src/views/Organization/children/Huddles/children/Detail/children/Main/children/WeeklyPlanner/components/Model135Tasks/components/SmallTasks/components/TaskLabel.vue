@@ -1,10 +1,15 @@
 <template>
     <div class="task-label border-right bg-white text-center">
-        <img :src="asset('/images/huddleboard/tasks/5-small.png')">
+        <Icon5Small class="inline-block" />
 
-        <span class="label text-sm text-nowrap">5 SMALL</span>
+        <span class="label text-sm whitespace-nowrap">5 SMALL</span>
     </div>
 </template>
+<script setup lang="ts">
+// common components
+import Icon5Small from '@/components/atomic-design/atoms/icons/task/5small.vue'
+
+</script>
 <style lang="scss" scoped>
 .task-label {
     position: absolute;

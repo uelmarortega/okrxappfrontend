@@ -1,6 +1,6 @@
 <template>
   <Popper ref="popper" @hide="handleHide" @show="isTeleportDisabled = false"
-    :popper-props="{ class: 'bg-white shadow-lg rounded z-20 border' }" :trigger="trigger" :placement="placement"
+    :popper-props="popperProps || { class: 'bg-white shadow-lg rounded z-20 border' }" :trigger="trigger" :placement="placement"
     :teleport-props="{ to: 'body', disabled: isTeleportDisabled }" :transition-props="{ name: 'fade' }"
     :referenceProps="referenceProps">
     <template #reference>
@@ -31,6 +31,8 @@ defineProps({
     type: String as PropType<Placement>,
     default: 'bottom'
   },
+  popperProps: {
+    type: Object},
 })
 
 // state

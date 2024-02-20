@@ -1,108 +1,105 @@
 <template>
-    <div class="day position-relative">
-        <TaskPriorities minHeight="251" :huddle="huddle" :date="date" :priority="priority" :taskPriorities="taskPriorities" :taskPriorityHistoryId="taskPriorityHistoryId" :isFinalized="isFinalized" :sort="sort"/>
+  <div class="day relative">
+    <TaskPriorities minHeight="251" :huddle="huddle" :date="date" :priority="priority" :taskPriorities="taskPriorities"
+      :isFinalized="isReadonly" />
 
-        <div class="create-task-priority  px-3">
-            <Create @created="handleCreated(index + 1)" ref="create-input" class="mb-3" v-for="(input, index) in missingEntries" v-show="index > taskPriorities.length - 1" :key="index" :date="date" :huddle="huddle" :priority="priority" :taskPriorityHistoryId="taskPriorityHistoryId" :sort="sort"/>
-        </div>
+    <div class="create-task-priority px-3">
+      <Create @created="handleCreated(index + 1)" ref="createInputs" class="mb-4" v-for="(input, index) in missingEntries"
+        v-show="index > taskPriorities.length - 1" :key="index" :date="date" :huddle="huddle" :priority="priority" />
     </div>
+  </div>
 </template>
-<script>
+<script setup lang="ts">
 // npm dependencies
-import { format } from 'date-fns';
-import { mapGetters } from 'vuex';
+import { computed, nextTick, ref, type PropType } from 'vue';
+import { isSameDay, parseISO, startOfDay } from 'date-fns';
+
+// custom types
+import type { Huddle } from '@/types/Huddle/Huddle';
+
+// stores
+import { taskPriorityStore } from '@/stores/task/task_priority';
+import { sessionStore } from '@/stores/session/session';
 
 // relative components
-import Create from '../../../big/components/Day/components/Create'
-import TaskPriorities from '../../../big/components/Day/components/TaskPriorities'
+import Create from '../../../Big/components/Day/components/Create.vue'
+import TaskPriorities from '../../../Big/components/Day/components/TaskPriorities/index.vue'
 
-export default {
-    props: {
-        huddle: {
-            type: Object,
-            required: true,
-        },
-        date: {
-            type: Date,
-            required: true
-        },
-        priority: {
-            type: String,
-        },
-    },
-    computed: {
-        ...mapGetters({
-            currentHuddleUser: 'huddle_users/current_huddle_user',
-            isDragging: 'task_priorities/dragging_priority'
-        }),
-        taskPriorityHistories() {
-            return this.$store.getters['task_priority_histories/task_priority_histories'].filter(i => i.huddle_id == this.huddle.huddle_id && i.priority_date == format(this.date, 'yyyy-MM-dd'))
-        },
-        taskPriorityHistoryId() {
-            return this.taskPriorityHistories[0]?.task_priority_history_id
-        },
-        taskPriorities() {
-            return this.$store.getters['task_priorities/task_priorities']
-            .filter(i => i.user_id == this.currentHuddleUser.user_id 
-            && this.taskPriorityHistories.find(x => x.task_priority_history_id == i.task_priority_history_id)
-            && i.priority == this.priority
-            )
-            .sort((a,b) => a.sort - b.sort)
-        },
-        sort() {
-            return this.taskPriorities[this.taskPriorities.length - 1]?.sort + 1 || 1
-        },
-        isFinalized() {
-            return this.taskPriorityHistories[0]?.finalized == 1
-        },
-        missingEntries() {
-            var input = []
+const props = defineProps({
+  huddle: {
+    type: Object as PropType<Huddle>,
+    required: true,
+  },
+  date: {
+    type: Date,
+    required: true
+  },
+  priority: {
+    type: String,
+    required: true
+  },
 
-            for(var i = 0; i < 5; i++) {
-                input.push(i)
-            }
+})
 
-            return input
-        },
-    },
-    components: {
-        Create,
-        TaskPriorities
-    },
-    methods: {
-        focusInput(index) {
-            if((index || this.taskPriorities.length) < 5) {
-                this.$refs[`create-input`][index || this.taskPriorities.length].focus()
-            } else {
-                this.$emit('focus-to-another-input', this.date)
-            }
-        },
-        handleCreated(index) {
-            this.$nextTick(() => {
-                this.focusInput(index)
-            })
-        },
-    },
+const emits = defineEmits(['focus-to-another-input'])
+
+// refs
+const createInputs = ref<InstanceType<typeof Create>[]>([])
+
+// computed
+const taskPriorities = computed(() => taskPriorityStore().entries.filter(i => i.huddle_id == props.huddle.huddle_id
+  && i.user_id === sessionStore().meta?.current_user_id
+  && i.priority === props.priority
+  && isSameDay(parseISO(i.priority_date), props.date))
+  .sort((a, b) => a.order - b.order))
+const isReadonly = computed(() => startOfDay(props.date) < startOfDay(new Date()))
+const missingEntries = computed(() => {
+  var input = []
+
+  for (var i = 0; i < 5; i++) {
+    input.push(i)
+  }
+
+  return input
+})
+
+// functions 
+function focusInput(index: number) {
+  if ((index || taskPriorities.value.length) < 5) {
+    const component: any = createInputs.value[index || taskPriorities.value.length]
+    component?.focus()
+  } else {
+    emits('focus-to-another-input', props.date)
+  }
 }
+function handleCreated(index: number) {
+  nextTick(() => {
+    focusInput(index)
+  })
+}
+
+defineExpose({
+  focusInput
+})
 </script>
 <style lang="scss" scoped>
 .create-task-priority {
-    position: absolute;
-    width: 100%;
-    z-index: 1;
-    bottom: 0;
+  position: absolute;
+  width: 100%;
+  z-index: 1;
+  bottom: 0;
 }
 
 .draggable-list {
-    position: relative;
-    min-height: 251px;
+  position: relative;
+  min-height: 251px;
 
-    &.is-dragging {
-        z-index: 2;
-    }
+  &.is-dragging {
+    z-index: 2;
+  }
 }
 
 .day {
-    flex: 1;
+  flex: 1;
 }
 </style>

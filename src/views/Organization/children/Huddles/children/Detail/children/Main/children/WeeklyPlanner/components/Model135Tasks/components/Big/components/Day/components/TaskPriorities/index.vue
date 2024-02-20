@@ -1,26 +1,42 @@
 <template>
   <div>
-    <draggable-list :style="{ minHeight: minHeight + 'px' }" class="draggable-list px-3 pt-3 pb-1 h-100" hideHandle
+    <Draggable :style="{ minHeight: minHeight + 'px' }" class="draggable-list px-3 pt-3 pb-1 h-100" hideHandle
       :class="isDragging ? 'is-dragging' : ''" handle=".grab-this" @start="setDraggingPriority(true)"
       @end="setDraggingPriority(false)" :list="taskPriorities" @sorted="handleSorted" item-identifier="task_priority_id"
-      :sort="!dateHasPassed" :group="priorityGroup">
+      :sort="!isFinalized" :group="sortGroup">
       <template v-slot:body="item">
-        <TaskPriority @edit="handleEdit" :class="item.has_catch_up ? '' : 'grab-this'" :taskPriority="item" />
+        <VTaskPriority @edit="handleEdit" :class="item.item.has_catch_up ? '' : 'grab-this'" :taskPriority="item.item" />
       </template>
 
-    </draggable-list>
-    <EditModal ref="EditModal" />
+    </Draggable>
+    <EditModal ref="editModal" />
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
 import { computed, ref, type PropType } from 'vue';
+import { utcToZonedTime } from 'date-fns-tz';
+import { format, parseISO, startOfDay } from 'date-fns';
+
+// composables
+import useTimezone from '@/composables/utils/useTimezone';
 
 // custom types
 import type { Huddle } from '@/types/Huddle/Huddle';
 import type { TaskPriority } from '@/types/Task/TaskPriority';
+
+// stores
 import { taskPriorityStore } from '@/stores/task/task_priority';
-import { format } from 'date-fns';
+import { sessionStore } from '@/stores/session/session';
+import { taskStore } from '@/stores/task/task';
+
+// common components
+import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
+
+// relative components
+import VTaskPriority from './components/TaskPriority/index.vue'
+import EditModal from '../../../../../../../Backlog/components/Day/components/EditModal/index.vue'
+import type { Task } from '@/types/Task/Task';
 
 const props = defineProps({
   huddle: {
@@ -54,15 +70,11 @@ const props = defineProps({
   },
 })
 
-// state
-const form = ref(new Form({
-  task_priorities: [],
-  huddle_id: null,
-  priority: null
-}))
+// refs
+const editModal = ref<InstanceType<typeof EditModal>>()
 
 // computed
-const isDragging = computed(() => false)
+const isDragging = computed(() => taskPriorityStore().isDragging)
 const sortGroup = computed(() => {
   if (props.isFinalized) {
     return { name: 'task-priorities', pull: 'clone', put: false }
@@ -78,87 +90,75 @@ function setDraggingPriority(bool: boolean) {
   }
 }
 function handleSorted(data: TaskPriority[]) {
-  var sort_data = data.map((i, index) => {
+  const sort_data = data.map((i, index) => {
+    let item: any
 
-    /** check if from back log */
+    /** check if not from back log */
     if (i.task_priority_id) {
-      var item = {
+      item = {
         task_priority_id: i.task_priority_id,
         priority_date: format(props.date, 'yyyy-MM-dd'),
         order: index,
         priority: props.priority,
+        huddle_id: props.huddle.huddle_id
       }
 
       /**
        * Check if the task priority is from a past date
        */
-      if (this.checkIfTaskPriorityIsFromPastDate(i)) {
+      if (checkIfTaskPriorityIsFromPastDate(i)) {
         item.task_priority_id = new Date().getTime() + '-temporary'
         item.original_task_priority_id = i.task_priority_id
         item.create_new = true
 
         /**Update task priority to have a catch up */
-        this.$store.commit('task_priorities/INSERT_ITEM', {
-          task_priority: {
-            task_priority_id: i.task_priority_id,
-            has_catch_up: true
-          }
+        taskPriorityStore().insert({
+          task_priority_id: item.task_priority_id,
+          has_catch_up: true
         })
       }
-
-      if (this.date.getTime() != parseISO(i.priority_date).getTime()) {
-        item.is_from_another_date = true
-      }
     } else {
-      var item = {
+      item = {
         task_id: i.task_id,
-        user_id: this.currentHuddleUser.user_id,
+        user_id: sessionStore().meta?.current_user_id,
         task_priority_id: new Date().getTime() + '-temporary',
-        priority_date: format(this.date, 'yyyy-MM-dd'),
-        task_priority_history_id: temporary_history_id || this.taskPriorityHistoryId,
-        sort: index + this.sort,
-        priority: this.priority,
-        is_from_backlog: true,
-        create_new: true
+        priority_date: format(props.date, 'yyyy-MM-dd'),
+        priority: props.priority,
+        create_new: true,
+        order: index,
+        huddle_id: props.huddle.huddle_id,
       }
 
-      this.$store.commit('tasks/INSERT_ITEM', {
-        task: {
-          task_id: i.task_id,
-          priority: this.priority
-        }
+      /** Update task priority  */
+      taskStore().insert({
+        task_id: i.task_id,
+        priority: props.priority
       })
     }
 
     return item
   })
 
-  this.form.task_priorities = sort_data
-  this.form.huddle_id = this.huddle.huddle_id
-  this.form.priority_date = format(this.date, 'yyyy-MM-dd')
-  this.form.priority = this.priority
-
-  this.$store.commit('task_priorities/SET_BUSY', {
-    is_busy: true
-  })
-
-  this.$store.dispatch('task_priorities/sort', {
-    form: this.form,
-    temporary_history_id,
-  })
+  taskPriorityStore().setIsWeeklyPlannerBusy(true)
+  taskPriorityStore().sort({ sort_data })
     .then(() => {
-      this.$store.commit('task_priorities/SET_BUSY', {
-        is_busy: false
+      taskPriorityStore().setIsWeeklyPlannerBusy(false)
+
+      // remove temporary entries
+      sort_data.forEach(i => {
+        if (i.create_new) {
+          taskPriorityStore().remove(i)
+        }
       })
     })
-},
-handleEdit(data) {
-  this.$refs.EditModal.open(data)
-},
-checkIfTaskPriorityIsFromPastDate(data) {
+}
+function handleEdit(data: Task) {
+  editModal.value?.show(data)
+}
+function checkIfTaskPriorityIsFromPastDate(data: TaskPriority) {
   var date = parseISO(data.priority_date)
 
-  return date.getTime() < startOfDay(utcToZonedTime(new Date, this.huddle.timezone)).getTime()
+  return date.getTime() < startOfDay(utcToZonedTime(new Date, useTimezone().getCurrentOrganizationTimezone())).getTime()
 }
 </script>
 <style lang="scss" scoped>

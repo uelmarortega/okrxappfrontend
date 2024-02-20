@@ -6,13 +6,14 @@
     </div>
     <div class="task-container flex flex-col flex-1">
       <Model135Tasks :weekDays="weekDays" :huddle="huddle" />
+      <Backlog ref="backlog" :weekDays="weekDays" :huddle="huddle" />
     </div>
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, type PropType } from 'vue';
-import { addDays, isPast, startOfDay, subMinutes } from 'date-fns';
+import { computed, watch, type PropType } from 'vue';
+import { addDays, endOfWeek, format } from 'date-fns';
 
 // custom types
 import type { Huddle } from '@/types/Huddle/Huddle';
@@ -24,6 +25,7 @@ import { taskPriorityStore } from '@/stores/task/task_priority';
 import Day from './components/Day.vue';
 import PreviousWeekBtn from './components/PreviousWeekBtn.vue';
 import Model135Tasks from './components/Model135Tasks/index.vue';
+import Backlog from './components/Backlog/index.vue';
 
 const props = defineProps({
   huddle: {
@@ -46,39 +48,69 @@ const weekDays = computed(() => {
   return days
 })
 
+let abortController: AbortController | null = null
+
 // functions
+function fetch() {
+  if (abortController) {
+    abortController.abort()
+  }
+
+  abortController = new AbortController()
+
+  taskPriorityStore().setIsWeeklyPlannerBusy(true)
+
+  taskPriorityStore().get({
+    params: {
+      huddle_id: props.huddle.huddle_id,
+      user_id: props.userId,
+      date_range: [
+        format(taskPriorityStore().currentWeek, 'yyyy-MM-dd'),
+        format(endOfWeek(taskPriorityStore().currentWeek), 'yyyy-MM-dd'),
+      ],
+      eager_loads: ['task.assignee.profile'],
+      not_paginated: true
+    },
+    abort_controller: abortController,
+    use_fetch_history: true,
+  })
+}
 function navigateToPreviousWeek() {
   // 
 }
 function navigateToNexWeek() {
   // 
 }
+
+watch(() => [props.userId, taskPriorityStore().currentWeek], () => {
+  fetch()
+}, { immediate: true })
 </script>
 <style lang="scss" scoped>
 .calendar {
-    min-height: 100%;
+  min-height: 100%;
 }
 
 .task-container {
-    min-height: 100%;
-    position: relative;
+  min-height: 100%;
+  position: relative;
 }
 
 .overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 1;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
 }
 
 .week-days {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    padding-left: 30px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  padding-left: 30px;
 }
 </style>

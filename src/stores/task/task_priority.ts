@@ -32,14 +32,14 @@ export const taskPriorityStore = defineStore('task_priority', () => {
     }
   })
 
-  const destroy = (id: number, params?: any, abort_controller: any = null) => {
+  const destroy = (id: number, params?: any, abort_controller: AbortController | null = null, immediate: boolean = false) => {
     const task_id = crud.entries.value.find(
       (task_priority: any) => task_priority.task_priority_id == id
     )?.task_id
 
     return new Promise((resolve, reject) => {
       crud
-        .delete(id, params, abort_controller)
+        .delete(id, params, abort_controller, immediate)
         .then(() => {
           /**
            * Get All related task priorities and mark the first earlier task priority as has_catch_up=false
@@ -76,6 +76,7 @@ export const taskPriorityStore = defineStore('task_priority', () => {
     abort_controller?: AbortController
   }) => {
     return new Promise<void>((resolve, reject) => {
+      crud.merge(sort_data)
       axios
         .post(
           `${import.meta.env.VITE_BACKEND_URL}/api/task_priorities/sort`,

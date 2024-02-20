@@ -1,5 +1,5 @@
 <template>
-    <div class="prompt-container px-3 pb-3 pt-2 bg-white border-b position-relative">
+    <div class="prompt-container px-3 pb-3 pt-2 bg-white border-b relative">
         <div class="__label text-xs text-muted font-weight-bold mb-2">
             Prompt
         </div>
@@ -45,7 +45,7 @@
             </div>
         </Modal>
 
-        <!-- <b-modal ref="modal" hide-footer title="Customize Prompt" size="lg" header-class="d-flex align-items-center px-4" centered>
+        <!-- <b-modal ref="modal" hide-footer title="Customize Prompt" size="lg" header-class="flex align-items-center px-4" centered>
             <template v-slot:modal-header="{ close }">
                 <div>
                     <h5 class="modal-title text-dark">Customize Prompt</h5>
@@ -65,7 +65,7 @@
                     Customize and add more specificity with the prompt.
                 </div>
             </div>
-            <div class="d-flex">
+            <div class="flex">
                 <div class="ml-auto">
                     <button @click="hide" class="btn btn-white">
                         Cancel

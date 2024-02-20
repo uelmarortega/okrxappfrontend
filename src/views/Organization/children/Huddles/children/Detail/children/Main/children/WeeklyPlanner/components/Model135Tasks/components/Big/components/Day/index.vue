@@ -1,6 +1,6 @@
 <template>
     <div class="day">
-        <div class="position-relative">
+        <div class="relative">
             <Create @created="handleCreated" class="create-task-priority p-3" v-show="taskPriorities.length == 0"
                 :isReadonly="isReadonly"
                 :date="date" :huddle="huddle" priority="1-big"
@@ -12,7 +12,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { computed, nextTick, type PropType } from 'vue';
-import { isPast, isSameDay, parseISO, startOfDay } from 'date-fns';
+import { isSameDay, parseISO, startOfDay } from 'date-fns';
 
 // custom types
 import type { Huddle } from '@/types/Huddle/Huddle';
