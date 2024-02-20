@@ -2,7 +2,7 @@
   <div class="flex w-[50%] items-center">
     <img
       class="rounded-full border mr-2"
-      src="@/assets/images/love_languages/acts_of_service.svg"
+      src="/images/love_languages/acts_of_service.svg"
     />
     <div>
       <p>Acts of Service</p>

@@ -4,6 +4,7 @@ import {
   faArrowDown,
   faArrowLeft,
   faArrowRight,
+  faArrowRightArrowLeft,
   faArrowUpRightFromSquare,
   faBriefcase,
   faChevronDown,
@@ -386,6 +387,7 @@ library.add(
   faAlarmPlusSolid,
   faCalendarCircleUser,
   faCalendarPen,
+  faArrowRightArrowLeft,
 )
 
 export default {
