@@ -7,10 +7,10 @@
     </h6>
     <div class="space-y-4">
       <div v-if="form.templates.length" class="space-y-4">
-        <FeedbackForms 
+        <FeedbackForm 
           v-for="tsdFeedbackForm in tsdFeedbackForms" 
           :key="tsdFeedbackForm.tsd_feedback_form_id"
-          :tsdFeedBackForms="tsdFeedbackForm" 
+          :tsdFeedBackForm="tsdFeedbackForm" 
           :winWinFeedbackUsers="form.win_win_feedback_forms"
           @addFeedbackUsers="handleAddTeamFeedbackUser" 
           @removeFeedbackUser="handleRemoveTeamFeedbackUser" 
@@ -88,7 +88,7 @@ import YesNoToggle from '@/components/atomic-design/atoms/YesNoToggle.vue'
 import RadioGroup from '@/components/atomic-design/molecules/RadioGroup.vue'
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 import UserSearchSelect from '@/components/atomic-design/molecules/UserSearchSelect/index.vue'
-import FeedbackForms from './components/FeedbackForms.vue'
+import FeedbackForm from './components/FeedbackForm.vue'
 
 //types
 import type { User } from '@/types/User/User'
