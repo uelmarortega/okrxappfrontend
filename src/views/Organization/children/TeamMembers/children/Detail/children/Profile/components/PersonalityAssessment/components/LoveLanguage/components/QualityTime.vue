@@ -1,6 +1,6 @@
 <template>
   <div class="flex w-[50%] items-center">
-    <img class="rounded-full border mr-2" src="@/assets/images/love_languages/quality_time.svg" />
+    <img class="rounded-full border mr-2" src="/images/love_languages/quality_time.svg" />
     <div>
       <p>Quality Time</p>
       <p
