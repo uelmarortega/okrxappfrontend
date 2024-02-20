@@ -83,6 +83,7 @@ onMounted(() => {
   tooltip.value = new Tooltip(
     targetEl.value,
     document.getElementById(props.triggerElId + ''),
+    // @ts-ignore
     options.value
   )
 })

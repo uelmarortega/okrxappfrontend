@@ -74,6 +74,7 @@ const props = defineProps({
 const teamGoals = computed(() => props.teamOkrxBrainstorms);
 const individualGoals = computed(() => props.individualOkrxBrainstorms);
 const goals = computed(() => [...teamGoals.value, ...individualGoals.value]);
+// @ts-ignore
 const disableProgress = computed(() => goals.value.length === 0 || !goals.value[0]?.latest_okrx_report);
 
 const goalsProgress = computed(() => {

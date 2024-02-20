@@ -43,46 +43,46 @@ const progress = computed(() => {
   let progressValue = 0;
   let upwardProgress = true;
 
-  if (props.scoreboard.start_value > props.scoreboard.target_value) {
+  if (props.scoreboard?.start_value > props.scoreboard?.target_value) {
     upwardProgress = false;
     const targetDiff =
-      props.scoreboard.latest_okrx_report.progress -
-      props.scoreboard.latest_okrx_report.target;
+      props.scoreboard?.latest_okrx_report.progress -
+      props.scoreboard?.latest_okrx_report.target;
 
     tolerance =
-      (targetDiff / props.scoreboard.latest_okrx_report.target) * 100;
+      (targetDiff / props.scoreboard?.latest_okrx_report.target) * 100;
 
     progressValue = extractProgressPercentage(
-      props.scoreboard.start_value,
-      props.scoreboard.target_value,
-      props.scoreboard.latest_okrx_report.progress
+      props.scoreboard?.start_value,
+      props.scoreboard?.target_value,
+      props.scoreboard?.latest_okrx_report.progress
     );
     progressValue = progressValue > 100 ? 100 : progressValue;
   } else {
-    if (props.scoreboard.latest_okrx_report?.target > 0) {
+    if (props.scoreboard?.latest_okrx_report?.target > 0) {
       const targetDiff =
-        props.scoreboard.latest_okrx_report.target -
-        props.scoreboard.latest_okrx_report.progress;
+        props.scoreboard?.latest_okrx_report.target -
+        props.scoreboard?.latest_okrx_report.progress;
       tolerance =
-        (targetDiff / props.scoreboard.latest_okrx_report.target) * 100;
+        (targetDiff / props.scoreboard?.latest_okrx_report.target) * 100;
     }
 
-    if (props.scoreboard.type === 'lead') {
-      if (props.scoreboard.latest_okrx_report.target > 0) {
+    if (props.scoreboard?.type === 'lead') {
+      if (props.scoreboard?.latest_okrx_report.target > 0) {
         progressValue =
           (useFloat().customParseFloat(
-            props.scoreboard.latest_okrx_report.progress
+            props.scoreboard?.latest_okrx_report.progress
           ) /
             useFloat().customParseFloat(
-              props.scoreboard.latest_okrx_report.over_all_target
+              props.scoreboard?.latest_okrx_report.over_all_target
             )) *
           100;
       }
-    } else if (props.scoreboard.type === 'lag') {
+    } else if (props.scoreboard?.type === 'lag') {
       progressValue = extractProgressPercentage(
-        props.scoreboard.start_value,
-        props.scoreboard.target_value,
-        props.scoreboard.latest_okrx_report.progress
+        props.scoreboard?.start_value,
+        props.scoreboard?.target_value,
+        props.scoreboard?.latest_okrx_report.progress
       );
     }
 
@@ -93,7 +93,7 @@ const progress = computed(() => {
 
   if (
     tolerance > 20 ||
-    (upwardProgress && progressValue < props.scoreboard.start_value)
+    (upwardProgress && progressValue < props.scoreboard?.start_value)
   ) {
     color = 'danger';
   } else if (tolerance <= 0) {

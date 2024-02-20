@@ -1,4 +1,5 @@
 //npm dependencies
+// @ts-ignore
 import HRNumbers from "human-readable-numbers"
 
 export default function useReadable() {
