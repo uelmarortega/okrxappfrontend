@@ -47,7 +47,7 @@
               {{ user.profile?.role || 'Unassigned' }}
             </div>
             <div class="flex ml-auto space-x-1">
-              <LeaveStatusIcon v-if="latest_leave" :leave_type="latest_leave.type" />
+              <LeaveStatusIcon v-if="latest_user_leave" :leave_type="latest_user_leave.type" />
               <Timer :huddleUser="props.huddleUser" :huddle="huddle" />
             </div>
           </div>
@@ -111,7 +111,7 @@ const user = computed(() =>
   userStore().entries.find((i: any) => i.user_id == props.huddleUser.user_id)
 )
 
-const latest_leave = computed(() => {
+const latest_user_leave = computed(() => {
   const leave_entry = userLeaveStore().entries.find((i: any) => i.user_id == props.huddleUser.user_id)
   if (leave_entry) {
     const start = startOfDay(new Date(leave_entry.start_date))

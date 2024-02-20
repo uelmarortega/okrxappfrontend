@@ -47,11 +47,11 @@ export const userStore = defineStore('user', () => {
       if(user.love_language) {
         loveLanguageStore().insert(user.love_language)
       }
-      if(user.leaves) {
-        userLeaveStore().insert(user.leaves)
+      if(user.user_leaves) {
+        userLeaveStore().insert(user.user_leaves)
       }
-      if(user.latest_leave) {
-        userLeaveStore().insert(user.latest_leave)
+      if(user.latest_user_leave) {
+        userLeaveStore().insert(user.latest_user_leave)
       }
       if(user.employment_leaves){
         user.employment_leaves.forEach((i:any) => {
