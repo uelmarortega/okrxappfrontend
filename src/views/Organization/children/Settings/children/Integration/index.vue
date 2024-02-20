@@ -100,7 +100,7 @@ function logOut(app: Apps) {
   }).then((result) => {
     if (result.isConfirmed) {
       isLoading.value = true
-      axios.post(appUrl(app.logout_url))
+      axios.get(appUrl(app.logout_url))
         .then(() => {
           app.is_connected = false
           toast.success(`Successfully logout to ${app.name}`)
@@ -160,14 +160,14 @@ function onMessage(e: { origin: string; data: { status: string; provider: string
 
   const app = apps.find(app => app.key === e.data.provider)
 
+  const name = app ? app.name : ''
   if (e.data.status === 'success') {
     if (app) {
       app.is_connected = true
     }
 
-    toast.success('Successfully Logged-in')
+    toast.success(`Successfully connected to ${name}`)
   }else {
-    const name = app ? app.name : ''
     toast.error(`Unable to connect to ${name}`)
   }
 }
