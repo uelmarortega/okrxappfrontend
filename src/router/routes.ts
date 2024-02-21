@@ -977,28 +977,28 @@ export default <RouteRecordRaw[]>[
         name: 'reporting',
         meta: { label: 'Reports' },
         component: () => import('@/views/Organization/children/Reports/index.vue'),
-        redirect: { name: 'huddle.index' },
+        redirect: { name: 'reporting.huddle' },
         children: [
           {
             path: 'huddle',
-            name: 'huddle.index',
+            name: 'reporting.huddle',
             meta: { label: 'Huddle' },
             component: () =>
               import(
-                '@/views/Organization/children/Reports/children/ReportOuts/children/List/index.vue'
+                '@/views/Organization/children/Reports/children/Huddles/children/List/index.vue'
               ),
-            children: [
-              {
-                path: '/',
-                name: 'huddle.list',
-                component: () =>
-                  import(
-                    '@/views/Organization/children/Reports/children/ReportOuts/children/List/index.vue'
-                  )
-              }
-            ]
+          },
+          {
+            path: 'one_on_one',
+            name: 'reporting.one_on_one',
+            meta: { label: '1:1s' },
+            component: () =>
+              import(
+                '@/views/Organization/children/Reports/children/OneOnOnes/List/index.vue'
+              ),
           }
-        ]
+        ],
+
       },
       {
         path: 'settings',
