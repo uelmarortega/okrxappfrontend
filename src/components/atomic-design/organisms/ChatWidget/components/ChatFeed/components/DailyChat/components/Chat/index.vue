@@ -174,4 +174,7 @@ watch(() => props.chat, () => {
 .on-top{
   z-index: 999;
 }
+.message-break {
+  word-break: break-all;
+}
 </style>
