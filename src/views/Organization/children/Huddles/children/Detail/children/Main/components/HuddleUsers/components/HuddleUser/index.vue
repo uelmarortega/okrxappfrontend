@@ -34,8 +34,8 @@
           </div>
           <BirdProfileIcon class="opacity-40 hover:opacity-100" height="h-4" :user="user" />
           <LoveLanguageIcon height="h-4" :user="user" />
-          <div v-if="!readonly" class="ml-1">
-            <Options :huddleUser="huddleUser" />
+          <div v-if="hasPermission(huddleUser)" class="ml-1">
+            <Options :huddleUser="huddleUser" :hasPermission="!readonly" />
           </div>
         </div>
       </div>
@@ -65,6 +65,7 @@ import useUserSelector from '@/composables/utils/Session/useUserSelector'
 
 // store
 import { userStore } from '@/stores/user'
+import { authStore } from '@/stores/auth'
 import { userLeaveStore } from '@/stores/user_leave'
 
 // types
@@ -124,4 +125,8 @@ const latest_user_leave = computed(() => {
 })
 
 const userSelector = computed(() => useUserSelector(props.huddleUser.user_id))
+
+function hasPermission(huddle_user: HuddleUser)  {
+  return (authStore().user?.user_id === huddle_user.user_id) || !props.readonly
+}
 </script>
