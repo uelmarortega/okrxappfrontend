@@ -115,17 +115,16 @@ function logOut(app: Apps) {
   })
 }
 
-function getIntegrations() {
-  authStore().getIntegrations()
-    .then((response: any) => {
-      if (response.length) {
-        apps.forEach(function (element, index) {
-          if (response.includes(element['key'])) {
-            apps[index]['is_connected'] = true
-          }
-        })
+function checkConnectedProviders() {
+  const providers = authStore().user?.oauth_providers
+
+  if (providers?.length) {
+    apps.forEach(function (element, index) {
+      if (providers.find(oauth_provider => oauth_provider.provider === element['key']) !== null) {
+        apps[index]['is_connected'] = true
       }
     })
+  }
 }
 
 function openWindow(url: string, title: string, options: any = {}) {
@@ -175,7 +174,7 @@ function onMessage(e: { origin: string; data: { status: string; provider: string
 onMounted(() => {
   window.addEventListener('message', onMessage, false)
 
-  getIntegrations()
+  checkConnectedProviders()
 })
 
 onBeforeUnmount(() => {
