@@ -2,7 +2,7 @@
   <div class="flex flex-col">
     <div class="h-full my-auto">
       <div :id="uniqueId" class="h-full rounded progress-container" :class="!disableProgress ? 'active' : ''">
-        <ProgressLine :disabled="disableProgress" :color="goalsProgress.color" :percent="goalsProgress.progress" />
+        <ProgressLine :disabled="disableProgress" :color="goalsProgress?.color" :percent="goalsProgress?.progress" />
       </div>
 
       <Tooltip ref="tooltip" :placement="placement" :triggerElId="uniqueId" size="xl">
@@ -36,7 +36,7 @@ import ProgressLine from '../ProgressLine.vue';
 import ProgressItem from './components/ProgressItem.vue'
 
 interface Goal {
-  latest_okrx_report: {
+  latest_okrx_report?: {
     target: number;
     over_all_target: number;
     progress: number;
