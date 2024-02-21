@@ -45,6 +45,7 @@ const fetch = () => {
         'huddleUsers.user.profile',
         'huddleUsers.user.birdProfile',
         'huddleUsers.user.loveLanguage',
+        'huddleUsers.user.latestUserLeave',
         'videoRoom',
         'todaysSession.stopwatch',
         'latestSession.stopwatch',
