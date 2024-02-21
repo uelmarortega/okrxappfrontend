@@ -32,6 +32,7 @@ type Okrx = {
   frequency_days: Array<object>
   start_date: string
   end_date: string
+  retired_at: string
   is_target_value_range: boolean
   is_target_date_range: boolean
 
