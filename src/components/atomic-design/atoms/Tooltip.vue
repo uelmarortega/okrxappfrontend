@@ -1,6 +1,6 @@
 <template>
   <div ref="targetEl" role="tooltip"
-    class="absolute z-20 px-3 invisible inline-block p text-sm font-medium transition-opacity duration-300 rounded-lg shadow-sm opacity-0 tooltip"
+    class="!absolute !z-20 px-3 invisible inline-block p text-sm font-medium transition-opacity duration-300 rounded-lg shadow-sm opacity-0 tooltip"
     :class="padding + theming">
     <slot></slot>
     <div class="tooltip-arrow" data-popper-arrow></div>

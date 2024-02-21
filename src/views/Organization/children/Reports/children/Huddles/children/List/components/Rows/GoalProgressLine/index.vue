@@ -5,17 +5,15 @@
         <ProgressLine :disabled="disableProgress" :color="goalsProgress.color" :percent="goalsProgress.progress" />
       </div>
 
-      <Tooltip ref="tooltip" :placement="'right'" :triggerElId="uniqueId" size="xl">
+      <Tooltip ref="tooltip" :placement="placement" :triggerElId="uniqueId" size="xl">
         <div class="mb-3" v-if="teamGoals.length > 0">
           <div class="text-muted text-sm">Team {{ label }}</div>
-          <!-- @vue-ignore -->
           <ProgressItem :huddle="huddle" v-for="(item, index) in teamGoals" :key="index" :scoreboard="item" />
         </div>
         <div v-if="individualGoals.length > 0">
-          <div class="d-flex align-items-center justify-content-between">
+          <div class="flex items-center justify-content-between">
             <div class="text-muted text-sm mb-1">Individual {{ label }}</div>
           </div>
-          <!-- @vue-ignore -->
           <ProgressItem :huddle="huddle" v-for="(item, index) in individualGoals" :key="index" :scoreboard="item" />
         </div>
       </Tooltip>
@@ -38,7 +36,7 @@ import ProgressLine from '../ProgressLine.vue';
 import ProgressItem from './components/ProgressItem.vue'
 
 interface Goal {
-  latest_okrx_report?: {
+  latest_okrx_report: {
     target: number;
     over_all_target: number;
     progress: number;
@@ -68,11 +66,15 @@ const props = defineProps({
   label: {
     type: String,
     default: 'Goal'
+  },
+  placement: {
+    type: String,
+    default: 'right'
   }
 });
 
-const teamGoals = computed(() => props.teamOkrxBrainstorms);
-const individualGoals = computed(() => props.individualOkrxBrainstorms);
+const teamGoals = computed<any[]>(() => props.teamOkrxBrainstorms);
+const individualGoals = computed<any[]>(() => props.individualOkrxBrainstorms);
 const goals = computed(() => [...teamGoals.value, ...individualGoals.value]);
 // @ts-ignore
 const disableProgress = computed(() => goals.value.length === 0 || !goals.value[0]?.latest_okrx_report);
