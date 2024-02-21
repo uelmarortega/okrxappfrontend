@@ -13,7 +13,8 @@
         </template>
         Make Leader
       </list-group-item>
-      <list-group-item @click="changeRole(HuddleUserRole.SecondaryLeader)" v-if="huddleUser.role === HuddleUserRole.Member && hasPermission">
+      <list-group-item @click="changeRole(HuddleUserRole.SecondaryLeader)"
+        v-if="huddleUser.role === HuddleUserRole.Member && hasPermission">
         <template #prefix>
           <Fa :icon="['fal', 'flag']"></Fa>
         </template>
