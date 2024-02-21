@@ -1,11 +1,12 @@
 <template>
-  <button class="btn w-full task-priority border-bottom flex items-center"
+  <button class="btn w-full task-priority border-bottom flex items-center rounded"
     :style="{ background: task.color || 'white', color: color }">
     <div class="mr-2">
-      <DoneBtn :task="task" :isDone="isDone" />
+      <DoneBtn :task="task" :isDone="isDone" :color="color" />
     </div>
     <div @click="$emit('edit', task)" class="relative flex-1">
-      <div class="task-title line-clamp-1" :class="isDone ? 'done' : ''">
+      <div class="task-title text-ellipsis overflow-hidden whitespace-nowrap absolute translate-y-[-50%] w-full"
+        :class="isDone ? 'done' : ''">
         {{ task.title }}
       </div>
     </div>
@@ -57,7 +58,6 @@ const color = computed(() => fontColorContrast(props.task.color || 'white'))
   }
 
   .task-title {
-    width: 100%;
     text-align: left;
 
     &.done {
@@ -66,16 +66,12 @@ const color = computed(() => fontColorContrast(props.task.color || 'white'))
   }
 
   .options {
-    position: absolute;
-    right: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    opacity: 0;
+    display: none;
   }
 
   &:hover {
     .options {
-      opacity: 1;
+      display: block;
     }
   }
 }

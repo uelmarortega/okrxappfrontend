@@ -1,9 +1,9 @@
 <template>
-  <div class="options" :class="true ? 'shown' : ''">
-    <Popper ref="popper" trigger="click-to-toggle" placement="right-start"
+  <div class="options" :class="isShown ? 'shown' : ''">
+    <Popper @show="isShown = true" @hide="handleHide" ref="popper" trigger="click-to-toggle" placement="right-start"
       :popperProps="{ class: 'shadow-lg rounded z-20 no-arrow' }">
       <template #trigger>
-        <button ref="btn" class="btn btn-sm bg-white text-gray-500 hover:text-gray-800 px-2">
+        <button ref="btn" class="btn btn-sm bg-white text-gray-800 px-1 rounded border">
           <Fa :icon="['fas', 'ellipsis-h']" />
         </button>
       </template>
@@ -23,6 +23,8 @@
               Edit
             </list-group-item>
             <MovePriority :taskPriority="taskPriority" />
+            <TransferToDate :task-priority="taskPriority" @close="close" />
+            <ColorOption v-if="task" :task="task" @close="close" />
             <DuplicateOption :taskPriority="taskPriority" @duplicate="close()" />
             <list-group-item @click="remove" class="!text-danger">
               <template #prefix>
@@ -39,7 +41,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { ListGroup, ListGroupItem } from 'flowbite-vue'
-import { computed, type PropType } from 'vue';
+import { computed, ref, type PropType } from 'vue';
 import { utcToZonedTime } from 'date-fns-tz';
 import { parseISO, startOfDay } from 'date-fns';
 
@@ -51,6 +53,7 @@ import useTimezone from '@/composables/utils/useTimezone';
 
 // stores
 import { taskPriorityStore } from '@/stores/task/task_priority';
+import { taskStore } from '@/stores/task/task';
 
 // common components
 import Popper from '@/components/atomic-design/atoms/Popper.vue';
@@ -58,6 +61,8 @@ import Popper from '@/components/atomic-design/atoms/Popper.vue';
 // relative components
 import DuplicateOption from './components/DuplicateOption.vue';
 import MovePriority from './components/MovePriority.vue';
+import ColorOption from '../../../../../../../../../../../Backlog/components/Day/components/Task/components/Options/components/ColorOption/index.vue'
+import TransferToDate from './components/TransferToDate.vue';
 
 const props = defineProps({
   taskPriority: {
@@ -72,12 +77,21 @@ const props = defineProps({
   },
 })
 
+// refs
+const isShown = ref(false)
+
 // computed
+const task = computed(() => taskStore().entries.find(i => i.task_id === props.taskPriority.task_id))
 const dateHasPassed = computed(() => {
   return parseISO(props.taskPriority.priority_date).getTime() < startOfDay(utcToZonedTime(new Date, useTimezone().getCurrentOrganizationTimezone())).getTime()
 })
 
 // functions
+function handleHide() {
+  setTimeout(() => {
+    isShown.value = false
+  }, 100)
+}
 function remove() {
   Swal.fire({
     title: 'Are you sure?',

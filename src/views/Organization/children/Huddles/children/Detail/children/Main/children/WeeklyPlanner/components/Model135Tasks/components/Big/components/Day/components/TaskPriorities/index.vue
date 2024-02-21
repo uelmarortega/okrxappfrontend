@@ -24,6 +24,7 @@ import useTimezone from '@/composables/utils/useTimezone';
 // custom types
 import type { Huddle } from '@/types/Huddle/Huddle';
 import type { TaskPriority } from '@/types/Task/TaskPriority';
+import type { Task } from '@/types/Task/Task';
 
 // stores
 import { taskPriorityStore } from '@/stores/task/task_priority';
@@ -36,7 +37,6 @@ import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
 // relative components
 import VTaskPriority from './components/TaskPriority/index.vue'
 import EditModal from '../../../../../../../Backlog/components/Day/components/EditModal/index.vue'
-import type { Task } from '@/types/Task/Task';
 
 const props = defineProps({
   huddle: {
@@ -107,15 +107,16 @@ function handleSorted(data: TaskPriority[]) {
        * Check if the task priority is from a past date
        */
       if (checkIfTaskPriorityIsFromPastDate(i)) {
-        item.task_priority_id = new Date().getTime() + '-temporary'
-        item.original_task_priority_id = i.task_priority_id
-        item.create_new = true
+        item.task_priority_id = i.task_priority_id
 
         /**Update task priority to have a catch up */
         taskPriorityStore().insert({
           task_priority_id: item.task_priority_id,
           has_catch_up: true
         })
+      } else {
+        /** Update task priority  */
+        taskPriorityStore().insert(item)
       }
     } else {
       item = {
@@ -134,6 +135,8 @@ function handleSorted(data: TaskPriority[]) {
         task_id: i.task_id,
         priority: props.priority
       })
+      /** Insert Temporary Task Priority */
+      taskPriorityStore().insert(item)
     }
 
     return item

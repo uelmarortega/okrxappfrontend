@@ -1,9 +1,9 @@
 <template>
-  <div class="options" :class="true ? 'shown' : ''">
-    <Popper ref="popper" trigger="click-to-toggle" placement="right-start"
+  <div class="options" :class="isShown ? 'shown' : ''">
+    <Popper ref="popper" @show="isShown = true" @hide="handleHide" trigger="click-to-toggle" placement="right-start"
       :popperProps="{ class: 'shadow-lg rounded z-20 no-arrow' }">
       <template #trigger>
-        <button ref="btn" class="btn btn-sm bg-white text-gray-500 hover:text-gray-800 px-2">
+        <button ref="btn" class="btn btn-sm bg-white text-gray-800 px-1 rounded border">
           <Fa :icon="['fas', 'ellipsis-h']" />
         </button>
       </template>
@@ -23,6 +23,8 @@
               Edit
             </list-group-item>
             <MovePriority :task="task" :huddle="huddle" />
+            <TransferToDate :task="task" @close="close" />
+            <ColorOption :task="task" @close="close" /> 
             <DuplicateOption :task="task" @duplicate="close()"/>
             <list-group-item @click="remove" class="!text-danger">
               <template #prefix>
@@ -38,7 +40,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, type PropType } from 'vue';
+import { computed, ref, type PropType } from 'vue';
 import { parseISO, startOfDay } from 'date-fns';
 import { utcToZonedTime } from 'date-fns-tz';
 import { ListGroup, ListGroupItem } from 'flowbite-vue'
@@ -57,6 +59,8 @@ import type { Huddle } from '@/types/Huddle/Huddle';
 import Popper from '@/components/atomic-design/atoms/Popper.vue';
 import MovePriority from './components/MovePriority.vue'
 import DuplicateOption from './components/DuplicateOption.vue';
+import ColorOption from './components/ColorOption/index.vue'
+import TransferToDate from './components/TransferToDate.vue';
 
 const props = defineProps({
   task: {
@@ -72,11 +76,20 @@ const props = defineProps({
   },
 })
 
+// refs
+const isShown = ref(false)
+
 // computed
 const dateHasPassed = computed(() => {
   return parseISO(props.task.start_date).getTime() < startOfDay(utcToZonedTime(new Date, useTimezone().getCurrentOrganizationTimezone())).getTime()
 })
 
+// functions
+function handleHide() {
+  setTimeout(() => {
+    isShown.value = false
+  }, 100)
+}
 function remove() {
   Swal.fire({
     title: 'Are you sure?',
@@ -102,7 +115,7 @@ function remove() {
 </script>
 <style lang="scss">
 .shown {
-  opacity: 1 !important;
+  display: block!important;
 }
 
 .task-option {

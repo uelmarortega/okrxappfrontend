@@ -16,6 +16,7 @@
     "format": "prettier --write src/"
   },
   "dependencies": {
+    "@ckpack/vue-color": "^1.5.0",
     "@fortawesome/fontawesome-svg-core": "^6.4.2",
     "@fortawesome/pro-duotone-svg-icons": "^6.4.2",
     "@fortawesome/pro-light-svg-icons": "^6.4.2",

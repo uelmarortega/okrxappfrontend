@@ -11,6 +11,7 @@
         <MemberTimer class="mr-3" />
         <SessionTimer />
       </div>
+      <WeeklyPlannerBtn />
       <TeamPurpose class="mr-3" :huddle="huddle" />
       <div>
         <SessionControls v-if="authHuddleUser" :role="authHuddleUser?.role" :sessionableId="huddle.huddle_id"
@@ -60,6 +61,7 @@ import Macros from './components/Macros/index.vue'
 import MemberTimer from './components/MemberTimer/index.vue'
 import TeamPurpose from './components/TeamPurpose.vue'
 import Options from './components/Options.vue'
+import WeeklyPlannerBtn from './components/WeeklyPlannerBtn.vue'
 
 const props = defineProps({
   huddle: {

@@ -1,6 +1,6 @@
 <template>
   <div class="done-btn">
-    <button @click="done" class="btn border" :class="(isDone ? 'border-success text-success' : '')">
+    <button @click="done" class="btn border block" :style="{ borderColor: color, color }">
       <Fa v-if="isDone" :icon="['fal', 'check']" />
     </button>
   </div>
@@ -25,6 +25,10 @@ const props = defineProps({
   },
   isDone: {
     type: Boolean,
+  },
+  color: {
+    type: String,
+    required: true,
   },
 })
 

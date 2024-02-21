@@ -1,5 +1,5 @@
 <template>
-  <div class="h-full flex flex-col">
+  <div class="h-full flex flex-col relative">
     <div class="flex week-days">
       <PreviousWeekBtn @navigate="navigateToPreviousWeek" />
       <Day class="flex-1" @navigate="navigateToNexWeek" v-for="day in weekDays" :date="day" :key="day.getTime()" />
@@ -8,12 +8,19 @@
       <Model135Tasks :weekDays="weekDays" :huddle="huddle" />
       <Backlog ref="backlog" :weekDays="weekDays" :huddle="huddle" />
     </div>
+
+    <div v-if="taskPriorityStore().isWeeklyPlannerBusy" class="absolute h-full w-full z-10 cursor-progress">
+      <div class="absolute-center">
+        <Spinner size="10" />
+      </div>
+    </div>
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
 import { computed, watch, type PropType } from 'vue';
-import { addDays, endOfWeek, format } from 'date-fns';
+import { addDays, addWeeks, endOfWeek, format, subWeeks } from 'date-fns';
+import { Spinner } from 'flowbite-vue';
 
 // custom types
 import type { Huddle } from '@/types/Huddle/Huddle';
@@ -74,12 +81,15 @@ function fetch() {
     abort_controller: abortController,
     use_fetch_history: true,
   })
+  .then(() => {
+    taskPriorityStore().setIsWeeklyPlannerBusy(false)
+  })
 }
 function navigateToPreviousWeek() {
-  // 
+  taskPriorityStore().setCurrentWeek(subWeeks(taskPriorityStore().currentWeek, 1))
 }
 function navigateToNexWeek() {
-  // 
+  taskPriorityStore().setCurrentWeek(addWeeks(taskPriorityStore().currentWeek, 1))
 }
 
 watch(() => [props.userId, taskPriorityStore().currentWeek], () => {

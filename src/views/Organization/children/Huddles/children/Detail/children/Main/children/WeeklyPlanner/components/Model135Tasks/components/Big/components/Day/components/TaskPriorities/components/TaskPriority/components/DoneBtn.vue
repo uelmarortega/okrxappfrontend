@@ -1,6 +1,6 @@
 <template>
   <div class="done-btn" v-tippy="`Mark as ${isDone ? 'todo' : 'done'}`">
-    <button @click="done" class="btn border" :class="(isDone ? 'border-success text-success' : '')">
+    <button @click="done" class="btn border block" :style="{ borderColor: color, color }">
       <Fa v-if="isDone" :icon="['fal', 'check']" />
     </button>
   </div>
@@ -25,6 +25,10 @@ const props = defineProps({
   },
   isDone: {
     type: Boolean
+  },
+  color: {
+    type: String,
+    required: true
   },
 })
 
@@ -69,6 +73,5 @@ defineExpose({
   border-radius: 50%;
   width: 20px;
   height: 20px;
-  background: white;
 }
 </style>

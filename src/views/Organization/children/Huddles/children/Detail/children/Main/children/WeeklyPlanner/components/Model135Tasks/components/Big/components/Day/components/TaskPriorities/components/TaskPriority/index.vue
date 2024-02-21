@@ -1,20 +1,18 @@
 <template>
-  <div>
-    <button ref="btn" :class="taskPriority.has_catch_up ? 'has-catch-up' : ''"
-      class="rounded task-priority border-b flex w-full items-center"
-      :style="{ background: task?.color || 'white', color: color }">
-      <div v-if="!taskPriority.has_catch_up" class="mr-2">
-        <DoneBtn ref="doneBtn" :taskPriority="taskPriority" :isDone="isDone" :hasCatchUp="taskPriority.has_catch_up" />
+  <button ref="btn" :class="taskPriority.has_catch_up ? 'has-catch-up' : ''"
+    class="rounded task-priority border-b flex w-full items-center"
+    :style="{ background: task?.color || 'white', color: color }">
+    <div v-if="!taskPriority.has_catch_up" class="mr-2">
+      <DoneBtn ref="doneBtn" :taskPriority="taskPriority" :isDone="isDone" :hasCatchUp="taskPriority.has_catch_up" :color="color" />
+    </div>
+    <div @click="$emit('edit', task)" class="relative flex-1">
+      <div class="task-title text-ellipsis overflow-hidden whitespace-nowrap absolute translate-y-[-50%] w-full" :class="isDone ? 'done' : ''">
+        {{ task?.title }}
       </div>
-      <div @click="$emit('edit', task)" class="relative flex-1">
-        <div class="task-title line-clamp-1" :class="isDone ? 'done' : ''">
-          {{ task?.title }}
-        </div>
-      </div>
-      <Options @edit="$emit('edit', task)" @done="done" class="options" :taskPriority="taskPriority" :isDone="isDone"
-        :hasCatchUp="taskPriority.has_catch_up" />
-    </button>
-  </div>
+    </div>
+    <Options @edit="$emit('edit', task)" @done="done" class="options" :taskPriority="taskPriority" :isDone="isDone"
+      :hasCatchUp="taskPriority.has_catch_up" />
+  </button>
 </template>
 <script setup lang="ts">
 // npm dependencies
@@ -73,11 +71,7 @@ function done() {
   }
 
   .options {
-    position: absolute;
-    right: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    opacity: 0;
+    display: none;
   }
 
   &.has-catch-up {
@@ -86,7 +80,7 @@ function done() {
 
   &:hover {
     .options {
-      opacity: 1;
+      display: block;
     }
   }
 }

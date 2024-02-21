@@ -7,6 +7,9 @@
           <Fa :icon="['fal', 'arrow-turn-down-right']"></Fa>
         </template>
         Move Priority
+        <div class="ml-auto">
+          <Fa :icon="['fal', 'chevron-right']"/>
+        </div>
       </list-group-item>
     </template>
     <template #default="{ close }">

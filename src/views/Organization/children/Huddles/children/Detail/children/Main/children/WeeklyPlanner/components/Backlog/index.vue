@@ -5,8 +5,7 @@
       <Day :ref="`backlog-${day.getTime()}`" :date="day" priority="1-big" :huddle="huddle" v-for="day in weekDays"
         :key="day.getTime()" />
     </div>
-    <div v-else class="p-3 pl-10 flex-1 bg-gray-100">
-      <LoaderPlaceholder />
+    <div v-else class="p-3 pl-10 flex-1 cursor-progress">
     </div>
   </div>
 </template>
@@ -68,7 +67,8 @@ export default {
           is_not_priority: true,
           not_paginated: true
         },
-        abort_controller: this.abortController
+        abort_controller: this.abortController,
+        use_fetch_history: true
       })
         .then(() => {
           this.isLoading = false

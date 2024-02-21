@@ -1,7 +1,7 @@
 <template>
   <Popper ref="popper" @hide="handleHide" @show="isTeleportDisabled = false"
     :popper-props="popperProps || { class: 'bg-white shadow-lg rounded z-20 border' }" :trigger="trigger" :placement="placement"
-    :teleport-props="{ to: 'body', disabled: isTeleportDisabled }" :transition-props="{ name: 'fade' }"
+    :teleport-props="{ to: 'body', disabled: isTeleportDisabled || disableTeleport }" :transition-props="{ name: 'fade' }"
     :referenceProps="referenceProps">
     <template #reference>
       <slot name="trigger"/>
@@ -32,7 +32,11 @@ defineProps({
     default: 'bottom'
   },
   popperProps: {
-    type: Object},
+    type: Object
+  },
+  disableTeleport: {
+    type: Boolean,
+  }
 })
 
 // state

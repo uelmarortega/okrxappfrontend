@@ -76,7 +76,6 @@ export const taskPriorityStore = defineStore('task_priority', () => {
     abort_controller?: AbortController
   }) => {
     return new Promise<void>((resolve, reject) => {
-      crud.merge(sort_data)
       axios
         .post(
           `${import.meta.env.VITE_BACKEND_URL}/api/task_priorities/sort`,
@@ -125,7 +124,7 @@ export const taskPriorityStore = defineStore('task_priority', () => {
   /**
    * Move task priority to specific date
    */
-  function moveToSpecificDate(id: string, form: any, abort_controller: any = null) {
+  function moveToSpecificDate(id: number, form: any, abort_controller: any = null) {
     return new Promise((resolve, reject) => {
       form
         .patch(
