@@ -12,7 +12,7 @@
         </div>
       </list-group-item>
     </template>
-    <template #default="{ close }">
+    <template #default>
       <div class="bg-white border rounded p-3">
         <div>
           Colors

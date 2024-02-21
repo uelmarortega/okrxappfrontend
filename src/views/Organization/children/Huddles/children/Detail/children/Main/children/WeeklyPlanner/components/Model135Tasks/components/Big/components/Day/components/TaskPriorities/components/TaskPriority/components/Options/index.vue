@@ -10,7 +10,7 @@
       <template #default="{ close }">
         <div>
           <list-group>
-            <list-group-item @click="$emit('done'); close();">
+            <list-group-item v-if="!hasCatchUp" @click="$emit('done'); close();">
               <template #prefix>
                 <Fa :icon="['fal', (isDone ? 'circle-check' : 'circle')]" />
               </template>
@@ -25,7 +25,7 @@
             <MovePriority :taskPriority="taskPriority" />
             <TransferToDate :task-priority="taskPriority" @close="close" />
             <ColorOption v-if="task" :task="task" @close="close" />
-            <DuplicateOption :taskPriority="taskPriority" @duplicate="close()" />
+            <DuplicateOption v-if="!dateHasPassed" :taskPriority="taskPriority" @duplicate="close()" />
             <list-group-item @click="remove" class="!text-danger">
               <template #prefix>
                 <Fa :icon="['fal', 'trash-alt']"></Fa>

@@ -56,7 +56,7 @@ const createInput = ref<InstanceType <typeof Create>>()
 
 // functions
 function setDraggingPriority(bool: boolean) {
-  taskPriorityStore().setIsDragging(true)
+  taskPriorityStore().setIsDragging(bool)
 }
 function handleSort(data: any[]) {
   var sort_data = data.map((task, index) => {

@@ -39,12 +39,8 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { format, parseISO, startOfDay } from 'date-fns';
-import { utcToZonedTime } from 'date-fns-tz';
+import { format, parseISO } from 'date-fns';
 import { computed, ref } from 'vue';
-
-// composables
-import useTimezone from '@/composables/utils/useTimezone';
 
 // custom types
 import type { Task } from '@/types/Task/Task';
@@ -67,11 +63,7 @@ const formattedDate = computed(() => {
   if (task.value) {
     return format(parseISO(taskPriority.value?.priority_date || task.value.start_date), 'eeee, dd MMM yyyy')
   }
-})
-const dateHasPassed = computed(() => {
-  if (taskPriority.value) {
-    return parseISO(taskPriority.value.priority_date).getTime() < startOfDay(utcToZonedTime(new Date, useTimezone().getCurrentOrganizationTimezone())).getTime()
-  }
+  return
 })
 
 // refs
@@ -85,12 +77,6 @@ function show(data: Task) {
 }
 function hide() {
   modal.value?.hide()
-}
-function handleShown() {
-  // this.$refs.Title.focus()
-}
-function handleRemoved() {
-  // this.$refs.modal.hide()
 }
 
 defineExpose({

@@ -17,7 +17,7 @@ import type { Huddle } from '@/types/Huddle/Huddle';
 import TaskLabel from './components/TaskLabel.vue';
 import Day from './components/Day/index.vue';
 
-const props = defineProps({
+defineProps({
     huddle: {
         type: Object as PropType<Huddle>,
         required: true

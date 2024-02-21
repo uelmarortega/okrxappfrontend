@@ -12,7 +12,7 @@
         </div>
       </list-group-item>
     </template>
-    <template #default="{ close }">
+    <template #default>
       <div class="border rounded bg-white">
         <div class="border-b p-2 flex min-h-[45px]">
           <div>

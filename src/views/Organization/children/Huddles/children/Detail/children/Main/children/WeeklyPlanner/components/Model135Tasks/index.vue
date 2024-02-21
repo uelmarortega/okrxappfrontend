@@ -19,7 +19,7 @@ import Big from './components/Big/index.vue'
 import Medium from './components/Medium/index.vue'
 import SmallTasks from './components/SmallTasks/index.vue'
 
-const props = defineProps({
+defineProps({
   huddle: {
     type: Object as PropType<Huddle>,
     required: true

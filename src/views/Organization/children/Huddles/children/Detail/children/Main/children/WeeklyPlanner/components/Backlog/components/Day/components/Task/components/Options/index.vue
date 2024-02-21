@@ -25,7 +25,7 @@
             <MovePriority :task="task" :huddle="huddle" />
             <TransferToDate :task="task" @close="close" />
             <ColorOption :task="task" @close="close" /> 
-            <DuplicateOption :task="task" @duplicate="close()"/>
+            <DuplicateOption v-if="!dateHasPassed" :task="task" @duplicate="close()"/>
             <list-group-item @click="remove" class="!text-danger">
               <template #prefix>
                 <Fa :icon="['fal', 'trash-alt']"></Fa>

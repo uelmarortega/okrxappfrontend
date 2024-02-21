@@ -17,9 +17,6 @@ import { format } from 'date-fns';
 import { taskStore } from '@/stores/task/task';
 import { sessionStore } from '@/stores/session/session';
 
-// common components
-import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
-
 // relative components
 import Day from './components/Day'
 import TaskLabel from './components/TaskLabel'
@@ -43,7 +40,6 @@ export default {
   components: {
     Day,
     TaskLabel,
-    LoaderPlaceholder
   },
   data: () => ({
     abortController: null,

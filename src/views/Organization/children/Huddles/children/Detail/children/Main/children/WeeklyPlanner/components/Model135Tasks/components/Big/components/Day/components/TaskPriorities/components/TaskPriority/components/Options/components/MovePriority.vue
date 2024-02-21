@@ -12,7 +12,7 @@
         </div>
       </list-group-item>
     </template>
-    <template #default="{ close }">
+    <template>
       <div>
         <list-group>
           <list-group-item @click="movePriority(EnumTaskPriority.OneBig)" :disabled="taskPriority.priority === EnumTaskPriority.OneBig">
