@@ -19,6 +19,12 @@
           </template>
           Edit
         </list-group-item>
+        <list-group-item @click="duplicateOkrx">
+          <template #prefix>
+            <Fa :icon="['fal', 'copy']"></Fa>
+          </template>
+          Duplicate
+        </list-group-item>
         <list-group-item v-if="okrx.status == Status.Active" @click="retire">
           <template #prefix>
             <Fa :icon="['fad', 'box-archive']"></Fa>
@@ -107,6 +113,30 @@ function remove() {
   }).then((result) => {
     if (result.isConfirmed) {
       Swal.fire('Removed!', 'OKRx Removed.', 'success')
+    }
+  })
+}
+
+function duplicateOkrx() {
+  Swal.fire({
+    title: 'Duplicate OKRx',
+    text: 'Do you want to duplicate this OKRx?',
+    icon: 'question',
+    showCancelButton: true,
+    confirmButtonColor: '#3085d6',
+    cancelButtonColor: '#d33',
+    confirmButtonText: 'Confirm',
+    showLoaderOnConfirm: true,
+    allowOutsideClick: () => !Swal.isLoading(),
+  }).then((result) => {
+    if (result.isConfirmed) {
+      okrxStore().duplicate(props.okrx.okrx_id)
+        .then(() => {
+          toast.success('Duplicate OKRx successfully')
+        })
+        .catch(() => {
+          toast.error('Failed to duplicate OKRx')
+        })
     }
   })
 }

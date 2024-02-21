@@ -138,7 +138,7 @@
             <div class="Leader">
               <UserAvatar :id="userMember.user_id" class="rounded-full hover:ring-2 hover:ring-green-300" :size="32"
                 :user="userMember" v-tippy="{
-                  content: `<span class='capitalize text-sm'>${userMember.profile?.full_name} </br>(Leader) </span>`,
+                  content: `<span class='capitalize text-sm'>${userMember.profile?.full_name} </br>(Member) </span>`,
                   placement: 'top'
                 }" />
             </div>

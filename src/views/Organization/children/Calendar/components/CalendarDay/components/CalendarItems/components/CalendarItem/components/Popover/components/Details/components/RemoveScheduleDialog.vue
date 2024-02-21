@@ -13,7 +13,7 @@
         <div class="mt-3">
           <Radio v-model="deleteOption" :value="'schedule-only'" label="Delete Schedule Only" />
           <Radio v-model="deleteOption" :value="'scheduleable-also'"
-            :label="'Delete ' + capitalize(schedule.scheduleable_type)" />
+            :label="'Delete ' + scheduleName(schedule.scheduleable_type)" />
         </div>
       </div>
       <div class="flex items-center justify-between pb-3 px-4">
@@ -63,6 +63,18 @@ function submit() {
   scheduleStore().delete(props.schedule.schedule_id, {
     delete_option: deleteOption.value
   }, null, true)
+}
+
+function scheduleName(schedule_type: string) {
+   if (schedule_type === 'one_on_one') {
+    return '1:1'
+   }
+
+   if (schedule_type === 'win_win_report') {
+    return 'Win:Win Report'
+   }
+
+   return capitalize(schedule_type)
 }
 
 defineExpose({
