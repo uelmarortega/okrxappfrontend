@@ -2,7 +2,7 @@ import type { Profile } from '../Profile/Profile'
 import type { EmploymentProfile } from '../Employment/EmploymentProfile'
 import type { MissionStatement } from '../Profile/MissionStatement'
 import type { OAuthProvider } from '../OAuthProvider/OAuthProvider'
-
+import type { UserLeave } from './UserLeave'
 
 type User = {
   user_id: number
@@ -16,6 +16,8 @@ type User = {
   personal_mission_statement: MissionStatement
   user_personal_goals: Array<any>
   oauth_providers: Array<OAuthProvider>
+  user_leaves?: UserLeave[]
+  latest_user_leave?: UserLeave
 }
 
 export type { User }
