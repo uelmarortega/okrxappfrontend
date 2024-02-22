@@ -55,12 +55,12 @@
             class="max-h-[240px] bg-white border-t mt-2" v-else>
             <template v-slot:body="item">
               <div class="px-3 mt-1"
-                v-tippy="{ content: filterCode === 'coaches' ? item.profile.full_name : item.name, placement: 'left' }">
+                v-tippy="{ content: filterCode === 'coaches' || filterCode === 'members' ? item.profile.full_name : item.name, placement: 'left' }">
                 <!-- @vue-ignore -->
                 <CheckBox v-model="selectedOptions" :value="item">
                   <div
                     class="cursor-pointer px-1 py-1 hover:text-blue-500 text-ellipsis whitespace-nowrap overflow-hidden">
-                    {{ filterCode == 'coaches' ? item.profile.full_name : item.name }}
+                    {{ filterCode == 'coaches' || filterCode === 'members' ? item.profile.full_name : item.name }}
                   </div>
                 </CheckBox>
               </div>
@@ -152,7 +152,7 @@ const selectedData = computed(() => {
     return `${length} ${props.filterCode} selected`;
   } else if (length === 1) {
     const firstOption = selectedOptions.value[0];
-    if (props.filterCode === 'coaches') {
+    if (props.filterCode === 'coaches' || props.filterCode === 'members') {
       // @ts-ignore
       return firstOption?.profile?.full_name;
     } else {
@@ -166,7 +166,7 @@ const selectedData = computed(() => {
 
 
 const query = computed(() => {
-  if (props.filterCode == 'coaches') {
+  if (props.filterCode == 'coaches' || props.filterCode == 'members') {
     return {
       search: searchInput.value,
       eager_loads: ['profile']
@@ -184,6 +184,8 @@ const baseFilter = computed(() => {
   } else if (props.filterCode == 'clients') {
     return organizationStore()
   } else if (props.filterCode == 'coaches') {
+    return userStore()
+  } else if (props.filterCode == 'members') {
     return userStore()
   }
   return;
@@ -203,6 +205,8 @@ const baseId = computed(() => {
   } else if (props.filterCode == 'clients') {
     return 'organization_id'
   } else if (props.filterCode == 'coaches') {
+    return 'user_id'
+  } else if (props.filterCode == 'members') {
     return 'user_id'
   }
   return;

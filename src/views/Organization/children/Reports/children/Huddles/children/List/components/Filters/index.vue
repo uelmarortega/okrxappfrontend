@@ -43,10 +43,10 @@ import {
 
 // common components
 import ButtonGroup from '@/components/atomic-design/atoms/ButtonGroups.vue'
-
-// relative components
 import FilterHolder from '@/components/atomic-design/molecules/Reporting/FilterHolder.vue'
 import FilterSearch from '@/components/atomic-design/molecules/Reporting/FilterSearch.vue'
+
+// relative components
 import DateNavigation from './components/DateNavigation.vue'
 
 // stores
