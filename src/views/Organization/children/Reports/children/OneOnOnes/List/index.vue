@@ -141,4 +141,35 @@ function setActiveView(value: any) {
   console.log("viewx", value)
 }
 
+function fetchOneOnOneStatisticNumbers() {
+  isLoading.value = true
+
+  let computedNumbers = {
+    user_ids: query.value.user_ids,
+    client_ids: query.value.client_ids,
+    leadership_coach_ids: query.value.leadership_coach_ids,
+    department_ids: query.value.department_ids,
+    frequencies: query.value.frequencies,
+    statuses: query.value.statuses,
+
+    session_date_range: {
+      from: query.value.session_date_range?.from,
+      to: query.value.session_date_range?.to,
+    },
+  }
+
+  oneOnOneStore().fetchOneOnOneStatisticNumbers(computedNumbers).then(() => {
+    isLoading.value = false
+  })
+}
+
+watch(
+  query,
+  () => {
+    // listens query changes
+    fetchOneOnOneStatisticNumbers()
+  },
+  { deep: true }
+)
+
 </script>

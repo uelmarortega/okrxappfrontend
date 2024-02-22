@@ -6,6 +6,7 @@ import { videoRoomStore } from '../video_room/video_room'
 import { sessionStore } from '../session/session'
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 import { ref } from 'vue'
+import axios from 'axios'
 
 // composables
 import useDateNavigation from '@/composables/utils/OneOnOne/useDateNavigation'
@@ -13,7 +14,8 @@ import useScheduleCalendarNavigator from '@/composables/utils/Schedule/useSchedu
 import { scheduleStore } from '../schedule/schedule'
 
 export const oneOnOneStore = defineStore('one_on_one', () => {
-  const statisticNumbers = ref([])
+  const statisticNumbers = ref(null)
+  const statisticCharts = ref(null)
   const crud = useCrud({
     resource: {
       identifier: 'one_on_one_id',
@@ -58,12 +60,32 @@ export const oneOnOneStore = defineStore('one_on_one', () => {
     })
   }
 
+  /**
+* Huddle User Reports
+*/
+  function fetchOneOnOneStatisticNumbers(params: any) {
+    return new Promise((resolve, reject) => {
+      axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/one_on_ones/statistics/numbers`, { params })
+        .then((data: any) => {
+
+          //assign numbers
+          statisticNumbers.value = data.data
+          resolve(data.data)
+        })
+        .catch((err) => {
+          reject(err)
+        })
+    })
+  }
+
   return {
     ...crud,
     entries: crud.entries.value as OneOnOne[],
     listen,
     ...useDateNavigation(),
     ...useScheduleCalendarNavigator(),
-    statisticNumbers
+    statisticNumbers,
+    statisticCharts,
+    fetchOneOnOneStatisticNumbers,
   }
 })

@@ -1,6 +1,6 @@
 <template>
   <div class="flex flex-row justify-content-between displays p-3 mb-4">'
-    <NumberHolder :value="statistics.one_on_ones_count" :loading="isLoading" value-class="midnight"
+    <NumberHolder :value="statistics?.one_on_ones_count" :loading="isLoading" value-class="midnight"
       label="Total 1:1 meeting rooms" :style="{ cursor: 'pointer' }" :activeView="activeView">
       <div slot="label" class="flex items-center justify-content-end" :style="{ columnGap: '5px' }">
         <i class="fal fa-info-circle text-primary" v-b-tooltip.hover
@@ -13,7 +13,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-
+import { computed } from 'vue';
 // common components
 
 // relative components
