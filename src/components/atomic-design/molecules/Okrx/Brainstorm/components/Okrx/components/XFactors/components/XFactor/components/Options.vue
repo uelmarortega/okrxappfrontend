@@ -19,7 +19,7 @@
           </template>
           Edit
         </list-group-item>
-        <list-group-item v-if="okrx.status == Status.Active" @click="duplicateOkrx">
+        <list-group-item v-if="okrx.status !== Status.Retired" @click="duplicateOkrx">
           <template #prefix>
             <Fa :icon="['fal', 'copy']"></Fa>
           </template>

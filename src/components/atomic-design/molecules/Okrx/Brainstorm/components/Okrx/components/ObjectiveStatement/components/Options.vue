@@ -21,13 +21,13 @@
           </template>
           Edit
         </list-group-item>
-        <list-group-item v-if="isActive" @click="duplicateOkrx">
+        <list-group-item v-if="okrx.status !== Status.Retired" @click="duplicateOkrx">
           <template #prefix>
             <Fa :icon="['fal', 'copy']"></Fa>
           </template>
           Duplicate
         </list-group-item>
-        <list-group-item v-if="isActive" @click="transferOkrx">
+        <list-group-item v-if="okrx.status !== Status.Retired" @click="transferOkrx">
           <template #prefix>
             <Fa :icon="['fal', 'arrow-right-arrow-left']"></Fa>
           </template>
