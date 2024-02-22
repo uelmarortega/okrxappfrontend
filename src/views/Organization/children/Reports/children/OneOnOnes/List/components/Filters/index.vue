@@ -28,8 +28,8 @@
 // npm dependencies
 
 // relative components
-import FilterSearch from './components/FilterSearch.vue'
-import FilterHolder from './components/FilterHolder.vue'
+import FilterHolder from '@/components/atomic-design/molecules/Reporting/FilterHolder.vue'
+import FilterSearch from '@/components/atomic-design/molecules/Reporting/FilterSearch.vue'
 
 defineProps({
   query: {
