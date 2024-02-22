@@ -4,7 +4,7 @@
       <BubbleRichTextEditor ref="bubbleRichTextEditor" v-model="form.message" :disabled="form.busy"
         @keydown.enter="handleEnter" class="bg-white rounded" />
     </div>
-    <button class="px-4 active:ring-2 active:ring-blue-300">
+    <button @click="submit" class="px-4 active:ring-2 active:ring-blue-300">
       <Spinner v-if="form.busy" />
       <Fa v-else :icon="['fas', 'paper-plane']" />
     </button>
@@ -46,10 +46,15 @@ const emits = defineEmits(['created'])
 
 // methods
 function handleEnter(evt: KeyboardEvent) {
+  if (evt.key == 'Enter' && !(evt.ctrlKey || evt.shiftKey)) {
+    submit()
+  }
+}
+function submit() {
   form.value.chatable_id = props.chatableId
   form.value.chatable_type = props.chatableType
 
-  if (evt.key == 'Enter' && !(evt.ctrlKey || evt.shiftKey) && form.value.message) {
+  if (form.value.message) {
     chatStore()
       .post(form.value)
       .then((data) => {
