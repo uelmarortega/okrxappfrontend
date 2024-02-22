@@ -1,13 +1,36 @@
 <template>
-  <div class="flex flex-row justify-content-between displays p-3 mb-4">'
+  <div class="flex flex-row justify-content-between displays p-3 mb-4 bg-white border border-b bg-[#F9FAFC] rounded-md">
     <NumberHolder :value="statistics?.one_on_ones_count" :loading="isLoading" value-class="midnight"
-      label="Total 1:1 meeting rooms" :style="{ cursor: 'pointer' }" :activeView="activeView">
-      <div slot="label" class="flex items-center justify-content-end" :style="{ columnGap: '5px' }">
-        <i class="fal fa-info-circle text-primary" v-b-tooltip.hover
-          title="Total number of meeting rooms created and active"></i>
+      :style="{ cursor: 'pointer' }" :activeView="activeView">
+      <div slot="label" class="flex items-center justify-end" :style="{ columnGap: '5px' }">
+        <Fa :icon="['fal', 'info-circle']" class="text-primary" v-tippy="{
+          content: `<div class='text-center text-sm'>Total number of meeting rooms created and active</div>`,
+          placement: 'bottom'
+        }" />
         <span class="card-desc-xs"> Total 1:1 meeting rooms </span>
       </div>
     </NumberHolder>
+    <NumberHolder :value="statistics?.conducted_sessions_count" :loading="isLoading" value-class="midnight"
+      :style="{ cursor: 'pointer' }" :activeView="activeView">
+      <div slot="label" class="flex items-center justify-end" :style="{ columnGap: '5px' }">
+        <Fa :icon="['fal', 'info-circle']" class="text-primary" v-tippy="{
+          content: `<div class='text-center text-sm'>Total number of 1:1s being conducted on </br> their scheduled date</div>`,
+          placement: 'bottom'
+        }" />
+        <span class="card-desc-xs"> 1:1 conducted as scheduled </span>
+      </div>
+    </NumberHolder>
+    <NumberHolder :value="statistics?.missed_sessions_count" :loading="isLoading" value-class="midnight"
+      :style="{ cursor: 'pointer' }" :activeView="activeView">
+      <div slot="label" class="flex items-center justify-end" :style="{ columnGap: '5px' }">
+        <Fa :icon="['fal', 'info-circle']" class="text-primary" v-tippy="{
+          content: `<div class='text-center text-sm'>Total number of 1:1s missed based on </br> their scheduled date</div>`,
+          placement: 'bottom'
+        }" />
+        <span class="card-desc-xs"> Missed 1:1 meetings </span>
+      </div>
+    </NumberHolder>
+
   </div>
 </template>
 
@@ -45,6 +68,7 @@ const props = defineProps({
   },
 })
 
+
 const getStatsAverageSession = computed(() => {
   const hours = Math.floor(
     props.statistics?.average_session_duration / 3600
@@ -57,4 +81,12 @@ const getStatsAverageSession = computed(() => {
 
   return `${formattedHrs}h ${formattedMins}m`;
 })
+
+// const getPrevConducted = computed(() => {
+//   const conducted =         ((props.statistics.conducted_sessions_count -
+//           this.previousData.conducted_sessions_count) /
+//           this.previousData.conducted_sessions_count) *
+//         100;
+// })
+
 </script>

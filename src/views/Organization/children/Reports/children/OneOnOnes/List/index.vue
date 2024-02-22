@@ -9,9 +9,8 @@
       <div class="relative z-2">
         <Filters :query="query" @view="setActiveView" />
       </div>
-
       <div>
-        <Overview :activeView="activeView" />
+        <Overview :activeView="activeView" :statistics="oneOnOneStatistic" :isLoading="isLoading" />
       </div>
 
       <div class="pt-0">
@@ -77,7 +76,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref, watch } from 'vue'
+import { computed, ref, watch, onMounted } from 'vue'
 
 // store
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
@@ -126,6 +125,12 @@ const query = ref({
   eager_load_counts: ["completedOneOnOneSessions"],
 })
 
+const oneOnOneStatistic = computed(() => oneOnOneStore().statisticNumbers)
+const prevRange = computed(() => {
+
+})
+
+
 function handleWhenLoaded(data: any) {
   if (!data.data.length) {
     noData.value = true
@@ -141,6 +146,7 @@ function setActiveView(value: any) {
   console.log("viewx", value)
 }
 
+// fetch numbers
 function fetchOneOnOneStatisticNumbers() {
   isLoading.value = true
 
@@ -163,6 +169,11 @@ function fetchOneOnOneStatisticNumbers() {
   })
 }
 
+// fetch previous numbers
+
+
+
+
 watch(
   query,
   () => {
@@ -171,5 +182,9 @@ watch(
   },
   { deep: true }
 )
+
+onMounted(() => {
+  fetchOneOnOneStatisticNumbers()
+})
 
 </script>
