@@ -2,7 +2,7 @@
   <div class="flex w-[70%] items-center">
     <img
       class="rounded-full border mr-2"
-      src="@/assets/images/love_languages/words_of_affirmation.svg"
+      src="/images/love_languages/words_of_affirmation.svg"
     />
     <div>
       <p>Words Of Affirmation</p>

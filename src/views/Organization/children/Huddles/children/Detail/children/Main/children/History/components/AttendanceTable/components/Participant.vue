@@ -8,8 +8,16 @@
       </div>
     </div>
     <div v-if="user">
-      <div>
-        {{ user.profile?.full_name }}
+      <div class="flex space-x-1">
+        <div>
+          {{ user.profile?.full_name }}
+        </div>
+        <div>
+          <LeaveStatusIcon 
+            v-if="sessionAttendance.is_present === false && sessionAttendance.reason_for_absence" 
+            :leave_type="sessionAttendance.reason_for_absence === 'is_sick_leave' ? 'sick' : 'vacation'" 
+          />
+        </div>
       </div>
       <div class="text-sm text-gray-500">
         {{ user.profile?.role }}
@@ -24,7 +32,10 @@ import { computed, type PropType } from 'vue';
 // types
 import type { SessionAttendance } from '@/types/Session/SessionAttendance';
 import { userStore } from '@/stores/user';
+
+// components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue';
+import LeaveStatusIcon from '@/components/atomic-design/molecules/User/LeaveStatusIcon.vue';
 
 const props = defineProps({
   sessionAttendance: {

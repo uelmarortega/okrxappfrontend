@@ -4,6 +4,7 @@ import {
   faArrowDown,
   faArrowLeft,
   faArrowRight,
+  faArrowRightArrowLeft,
   faArrowUpRightFromSquare,
   faBriefcase,
   faChevronDown,
@@ -114,6 +115,8 @@ import {
   faFilePdf,
   faCamera,
   faUpload,
+  faCalendarCircleUser,
+  faCalendarPen,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -382,6 +385,9 @@ library.add(
   faUpload,
   faCircleStopSolid,
   faAlarmPlusSolid,
+  faCalendarCircleUser,
+  faCalendarPen,
+  faArrowRightArrowLeft,
 )
 
 export default {

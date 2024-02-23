@@ -1,12 +1,12 @@
 <template>
   <div>
-    <dropdown text="Bottom" placement="left">
+    <dropdown text="Bottom" placement="left" class="!z-50">
       <template #trigger>
         <span class="cursor-pointer px-1">
           <Fa :icon="['fas', 'ellipsis-v']"></Fa>
         </span>
       </template>
-      <list-group class="!w-auto relative z-20">
+      <list-group class="!w-auto relative !z-50">
         <list-group-item v-if="isActive" @click="editOkrx('waypoints')">
           <template #prefix>
             <Fa :icon="['fal', 'chart-line']"></Fa>
@@ -20,6 +20,18 @@
             <Fa :icon="['fal', 'pen']"></Fa>
           </template>
           Edit
+        </list-group-item>
+        <list-group-item @click="duplicateOkrx">
+          <template #prefix>
+            <Fa :icon="['fal', 'copy']"></Fa>
+          </template>
+          Duplicate
+        </list-group-item>
+        <list-group-item @click="transferOkrx">
+          <template #prefix>
+            <Fa :icon="['fal', 'arrow-right-arrow-left']"></Fa>
+          </template>
+          Transfer
         </list-group-item>
         <list-group-item v-if="canGenerateXFactors" @click="generateXFactors">
           <template #prefix>
@@ -49,9 +61,10 @@
         </list-group-item>
       </list-group>
     </dropdown>
-    <OkrxEditModal :okrx="okrx" ref="okrxEditModal" />
+    <OkrxEditModal @restored="$emit('restored')" :okrx="okrx" ref="okrxEditModal" />
     <RetireOkrxModal :okrx="okrx" ref="retireOkrxModal" />
     <RestoreOkrxModal @restored="$emit('restored')" :okrx="okrx" ref="restoreOkrxModal" />
+    <TransferModal ref="transferModal" :okrx="props.okrx" />
   </div>
 </template>
 <script setup lang="ts">
@@ -76,6 +89,7 @@ import RestoreOkrxModal from '@/components/atomic-design/molecules/Okrx/RestoreO
 import ChatGptIcon from '@/components/atomic-design/atoms/icons/macro/ChatGpt.vue'
 import { useRouter } from 'vue-router'
 import useFullNamePreview from '@/composables/utils/Okrx/Lag/useFullNamePreview'
+import TransferModal from './TransferModal.vue'
 
 const props = defineProps({
   okrx: {
@@ -90,6 +104,7 @@ const router = useRouter()
 const retireOkrxModal = ref<typeof RetireOkrxModal>()
 const okrxEditModal = ref<typeof OkrxEditModal>()
 const restoreOkrxModal = ref<typeof RestoreOkrxModal>()
+const transferModal = ref<typeof TransferModal>()
 
 // computed
 const isActive = computed(() => props.okrx.status === Status.Active)
@@ -139,6 +154,34 @@ function generateXFactors() {
       })
     })
 
+}
+
+function duplicateOkrx() {
+  Swal.fire({
+    title: 'Duplicate OKRx',
+    text: 'Do you want to duplicate this OKRx?',
+    icon: 'question',
+    showCancelButton: true,
+    confirmButtonColor: '#3085d6',
+    cancelButtonColor: '#d33',
+    confirmButtonText: 'Confirm',
+    showLoaderOnConfirm: true,
+    allowOutsideClick: () => !Swal.isLoading(),
+  }).then((result) => {
+    if (result.isConfirmed) {
+      okrxStore().duplicate(props.okrx.okrx_id)
+        .then(() => {
+          toast.success('Duplicate OKRx successfully')
+        })
+        .catch(() => {
+          toast.error('Failed to duplicate OKRx')
+        })
+    }
+  })
+}
+
+function transferOkrx() {
+  transferModal.value?.show()
 }
 
 defineExpose({

@@ -1,6 +1,6 @@
 <template>
   <div class="flex h-full">
-    <div class="grow flex flex-col h-full max-w-[1000px] mx-auto">
+    <div class="grow flex flex-col h-full max-w-[1065px] mx-auto">
       <div class="pt-4 border-b border-gray-300 flex relative">
         <div class="pb-2 flex items-center">
           <div class="text-xl">OKRx and Scoreboards</div>
@@ -35,7 +35,7 @@
       </div>
       <TopLevelOkrs :huddle="huddle" />
       <div class="grow relative">
-        <CustomScrollbar v-show="view == 'active'" class="!absolute w-full h-full border-gray-300">
+        <CustomScrollbar v-show="view == 'active'" class="!absolute w-full h-full pr-[5px] border-gray-300">
           <div class="pb-[500px] p-3">
             <Brainstorm v-if="huddle.huddle_id" v-show="filter.okrxable_type === 'team'" ref="huddleBrainstorm"
               :okrxable-id="huddle.huddle_id" okrxable-type="huddle" :mode="brainstormMode" />
