@@ -5,7 +5,8 @@
 
     <div class="create-task-priority px-3">
       <Create @created="handleCreated(index + 1)" ref="createInputs" class="mb-4" v-for="(input, index) in missingEntries"
-        v-show="index > taskPriorities.length - 1" :key="index" :date="date" :huddle="huddle" :priority="priority" />
+        v-show="index > taskPriorities.length - 1" :key="index" :date="date" :huddle="huddle" :priority="priority"
+        :isReadonly="isReadonly" />
     </div>
   </div>
 </template>
