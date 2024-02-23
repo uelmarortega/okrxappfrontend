@@ -14,7 +14,7 @@ type Task = {
   priority: string
   color: string
   type: string
-  order: string
+  order: number
 
   created_at: string
   updated_at: string

@@ -20,7 +20,7 @@
                                 <div class="mr-2">
                                     {{ index + 1 }}.
                                 </div>
-                                <Item class="flex-grow-1" :xFactor="item" />
+                                <Item class="flex-1" :xFactor="item" />
                             </div>
                         </template>
                     </Draggable>

@@ -17,7 +17,7 @@ import { userStore } from './user'
 export const timerStore = defineStore('timer', () => {
   // states
   const dateTime = ref<Date>(new Date())
-  const date = ref<Date>(new Date())
+  const date = ref<Date>(startOfDay(new Date()))
 
   const crud = useCrud({
     resource: {
