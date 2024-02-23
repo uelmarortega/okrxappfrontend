@@ -2,8 +2,8 @@
     <div class="flex z-0">
         <div>
             <div @click="handleClickEvent" class="node-container rounded mb-3" v-if="!huddle.hide">
-                <div :id="`node-${huddle.huddle_id}`" class="node relative shadow-sm rounded " :class="highlight ? 'highlight-connection' : ''" >
-                    <div>
+                <div :id="`node-${huddle.huddle_id}`" class="node relative shadow-sm  " :class="highlight ? 'highlight-connection' : ''" >
+                    <div class="bg-white min-h-[130px] rounded">
                         <div class="p-2">
                             <div class="flex">
                                 <div class="text-[10px] font-bold text-black" >
@@ -20,7 +20,7 @@
                                 <div class="text-xs text-gray-400">Observers</div>
                                 <Members :teamMembers="teamObservers" :huddleUsersCount="teamObserversCount"/>
                             </div>
-                          
+                      
                         </div>
                   
                     </div> 
@@ -28,8 +28,12 @@
                         <Fa :icon="['fal', 'chevron-right']" class="text-sm" v-if="!huddle.expand"/>
                         <Fa :icon="['fal', 'chevron-left']" class="text-sm" v-else/>
                     </div>
+                    <div>
+                        <HuddleScoreboardDisplays :huddle="huddle"/>
+                    </div>
                 </div>
-                <div><!-- Scoreboard Display --></div>
+
+              
             </div>
            
         </div>
@@ -55,19 +59,20 @@ import type { Huddle } from '@/types/Huddle/Huddle';
 import Options from './components/Options.vue'
 import Members from './components/Members/index.vue'
 import Node from '../Node/index.vue'
+import HuddleScoreboardDisplays from './components/HuddleScoreboardDisplays/index.vue'
 
 //store
 import { goalCanvasStore } from '@/stores/huddle/goal_canvas';
 
 const props = defineProps({
     huddle: {
-    type: Object as PropType<Huddle>,
-    required: true
+        type: Object as PropType<Huddle>,
+        required: true
     },
     dontShowReconnectButton: {
-            type: Boolean,
-            default: false
-        }
+        type: Boolean,
+        default: false
+    }
 })
 
 
@@ -178,11 +183,12 @@ onMounted(() => {
 .highlight-connection{
     border: 1px solid #2d8fff !important;
     box-shadow: 0 5px 10px rgba(0,0,0,0.15)!important;
+    border-radius: 5px 5px;
+    
 }
 .node{
     width: 300px;
     min-height: 90px;
-    background: white;
 }
 .child-nodes {
     .main-line {
