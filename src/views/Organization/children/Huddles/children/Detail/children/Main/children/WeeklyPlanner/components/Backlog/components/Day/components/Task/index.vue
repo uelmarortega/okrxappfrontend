@@ -2,7 +2,7 @@
   <button class="btn w-full task-priority border-bottom flex items-center rounded"
     :style="{ background: task.color || 'white', color: color }">
     <div class="mr-2">
-      <DoneBtn :task="task" :isDone="isDone" :color="color" />
+      <DoneBtn ref="doneBtn" :task="task" :isDone="isDone" :color="color" />
     </div>
     <div @click="$emit('edit', task)" class="relative flex-1">
       <div class="task-title text-ellipsis overflow-hidden whitespace-nowrap absolute translate-y-[-50%] w-full"
@@ -11,12 +11,12 @@
       </div>
     </div>
 
-    <Options @edit="$emit('edit', task)" class="options" :task="task" :isDone="isDone" :huddle="huddle" />
+    <Options @edit="$emit('edit', task)" @done="done" class="options" :task="task" :isDone="isDone" :huddle="huddle" />
   </button>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, type PropType } from 'vue';
+import { computed, ref, type PropType } from 'vue';
 import fontColorContrast from 'font-color-contrast'
 
 // enums
@@ -41,11 +41,19 @@ const props = defineProps({
   },
 })
 
+// state
+const doneBtn = ref<InstanceType<typeof DoneBtn>>()
+
 // computed
 const isDone = computed(() => {
   return props.task.status == TaskStatus.Done || props.task.status == TaskStatus.Completed
 })
 const color = computed(() => fontColorContrast(props.task.color || 'white'))
+
+// functions
+function done() {
+  doneBtn.value?.done()
+}
 </script>
 <style lang="scss" scoped>
 .task-priority {

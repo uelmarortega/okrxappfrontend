@@ -55,7 +55,7 @@ function done() {
 
   taskPriorityStore().patch(props.taskPriority.task_priority_id, form.value, abortController, true)
   .then(() => {
-    if (!props.isDone) {
+    if (props.isDone) {
       toast.success('Task marked as Done')
     } else {
       toast.success('Task marked as Todo')
