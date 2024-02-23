@@ -21,13 +21,43 @@
       </div>
     </NumberHolder>
     <NumberHolder :value="statistics?.missed_sessions_count" :loading="isLoading" value-class="midnight"
-      :style="{ cursor: 'pointer' }" :activeView="activeView">
+      :stats-type="'missed'" :style="{ cursor: 'pointer' }" :activeView="activeView">
       <div slot="label" class="flex items-center justify-end" :style="{ columnGap: '5px' }">
         <Fa :icon="['fal', 'info-circle']" class="text-primary" v-tippy="{
           content: `<div class='text-center text-sm'>Total number of 1:1s missed based on </br> their scheduled date</div>`,
           placement: 'bottom'
         }" />
         <span class="card-desc-xs"> Missed 1:1 meetings </span>
+      </div>
+    </NumberHolder>
+    <NumberHolder :value="0" :loading="isLoading" value-class="midnight" :style="{ cursor: 'pointer' }"
+      :activeView="activeView">
+      <div slot="label" class="flex items-center justify-end" :style="{ columnGap: '5px' }">
+        <Fa :icon="['fal', 'info-circle']" class="text-primary" v-tippy="{
+          content: `<div class='text-center text-sm'></div>`,
+          placement: 'bottom'
+        }" />
+        <span class="card-desc-xs"> Re-scheduled 1:1 </span>
+      </div>
+    </NumberHolder>
+    <NumberHolder :value="0" :loading="isLoading" value-class="midnight" :style="{ cursor: 'pointer' }"
+      :activeView="activeView">
+      <div slot="label" class="flex items-center justify-end" :style="{ columnGap: '5px' }">
+        <Fa :icon="['fal', 'info-circle']" class="text-primary" v-tippy="{
+          content: `<div class='text-center text-sm'></div>`,
+          placement: 'bottom'
+        }" />
+        <span class="card-desc-xs"> Meetings with action items </span>
+      </div>
+    </NumberHolder>
+    <NumberHolder :value="getStatsAverageSession" :loading="isLoading" value-class="midnight"
+      :style="{ cursor: 'pointer' }" :activeView="activeView" :border-class="'!border-none'">
+      <div slot="label" class="flex items-center justify-end" :style="{ columnGap: '5px' }">
+        <Fa :icon="['fal', 'info-circle']" class="text-primary" v-tippy="{
+          content: `<div class='text-center text-sm'>Average running time of the conducted 1:1s</div>`,
+          placement: 'bottom'
+        }" />
+        <span class="card-desc-xs"> Average session duration </span>
       </div>
     </NumberHolder>
 
@@ -49,7 +79,6 @@ const props = defineProps({
   },
   statistics: {
     type: Object,
-    required: true,
   },
   isLoading: {
     type: Boolean,

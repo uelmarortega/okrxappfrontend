@@ -1,5 +1,6 @@
 <template>
   <div :class="`${borderClass}`" class="w-[320px]" style="padding: 16px 18px">
+    <pre>{{ activeView }}</pre>
     <div class="!text-right">
       <div v-if="loading" class="flex justify-end mb-[0.4rem]">
         <Spinner size="10" />
@@ -9,28 +10,28 @@
           <div v-if="statsType != 'missed'">
             <i class="fa-solid fa-caret-down mr-2" style="font-size: 15px; color: #ff4e66" v-if="percentage < 0 &&
               percentage &&
-              activeView != 'all-time' &&
+              activeView != 'all' &&
               activeView != 'custom'
               "></i>
             <i class="fa-solid fa-caret-up mr-2" style="font-size: 15px; color: #34d188" v-if="percentage > 0 &&
               percentage &&
-              activeView != 'all-time' &&
+              activeView != 'all' &&
               activeView != 'custom'
               "></i>
           </div>
           <div v-else>
             <i class="fa-solid fa-caret-up mr-2" style="font-size: 15px; color: #ff4e66" v-if="percentage > 0 &&
               percentage &&
-              activeView != 'all-time' &&
+              activeView != 'all' &&
               activeView != 'custom'
               "></i>
             <i class="fa-solid fa-caret-down mr-2" style="font-size: 15px; color: #34d188" v-if="percentage < 0 &&
               percentage &&
-              activeView != 'all-time' &&
+              activeView != 'all' &&
               activeView != 'custom'
               "></i>
           </div>
-          <span style="font-size: 13px" class="mr-2" v-if="percentage && activeView != 'all-time' && activeView != 'custom'
+          <span style="font-size: 13px" class="mr-2" v-if="percentage && activeView != 'all' && activeView != 'custom'
             ">
             {{ statsType == "missed" && percentage < 0 ? "-" : "" }} {{ formatPercentage }}</span>
               <span :class="`text-${valueClass}`" class="font-medium text-[32px]">{{
@@ -82,7 +83,6 @@ const props = defineProps({
   },
   statsType: {
     type: String,
-    default: false,
   },
   activeView: {
     type: String,

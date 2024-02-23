@@ -1,5 +1,14 @@
 <template>
   <div class="h-full">
+    <pre>prev month from:: {{ getPrevMonthFrom }}</pre>
+    <pre>prev month to:: {{ getPrevMonthTo }}</pre>
+    <br>
+    <pre>prev week from:: {{ getPrevWeekFrom }}</pre>
+    <pre>prev week to:: {{ getPrevWeekTo }}</pre>
+
+
+    <pre>prev range::: {{ prevRange }}</pre>
+
     <div class="p-3 page-report">
       <div class="flex items-center mb-4 relative z-2">
         <h5 class="page-title mr-3 flex mt-1">
@@ -10,6 +19,7 @@
         <Filters :query="query" @view="setActiveView" />
       </div>
       <div>
+        <!-- @vue-ignore -->
         <Overview :activeView="activeView" :statistics="oneOnOneStatistic" :isLoading="isLoading" />
       </div>
 
@@ -77,6 +87,14 @@
 <script setup lang="ts">
 // npm dependencies
 import { computed, ref, watch, onMounted } from 'vue'
+import {
+  format,
+  endOfWeek,
+  startOfWeek,
+  subMonths,
+  subWeeks,
+} from "date-fns";
+
 
 // store
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
@@ -95,6 +113,7 @@ const table = ref<InstanceType<typeof Table>>()
 const noData = ref(false)
 const activeView = ref('all-time')
 const isLoading = ref(false)
+const previousData = ref(null)
 
 const query = ref({
   search: null,
@@ -126,9 +145,40 @@ const query = ref({
 })
 
 const oneOnOneStatistic = computed(() => oneOnOneStore().statisticNumbers)
-const prevRange = computed(() => {
 
+// prev range for query
+const prevRange = computed(() => {
+  let fromDate, toDate;
+  switch (activeView.value) {
+    case 'week':
+      fromDate = getPrevWeekFrom.value;
+      toDate = getPrevWeekTo.value;
+      break;
+    case 'month':
+      fromDate = getPrevMonthFrom.value;
+      toDate = getPrevMonthTo.value;
+      break;
+    default:
+      return;
+  }
+
+  let session_date_range = JSON.stringify({
+    "from": fromDate,
+    "to": toDate
+  });
+  return session_date_range
 })
+
+// prev ranges
+const getPrevWeekFrom = computed(() => format(subWeeks(startOfWeek(oneOnOneStore().currentDate, { weekStartsOn: 0 }), 1), 'yyyy-MM-dd'));
+const getPrevWeekTo = computed(() => format(subWeeks(endOfWeek(oneOnOneStore().currentDate, { weekStartsOn: 0 }), 1), 'yyyy-MM-dd'));
+const getPrevMonthFrom = computed(() => format(subMonths(oneOnOneStore().currentMonth, 1), "yyyy-MM-01"))
+const getPrevMonthTo = computed(() => {
+  const endOfMonth = oneOnOneStore().endOfMonth;
+  const lastDayOfPrevMonth = new Date(endOfMonth.getFullYear(), endOfMonth.getMonth(), 0);
+  const formattedDate = format(lastDayOfPrevMonth, "yyyy-MMM-dd");
+  return formattedDate;
+});
 
 
 function handleWhenLoaded(data: any) {
@@ -143,7 +193,6 @@ function mergeLoaded(data: any) {
 
 function setActiveView(value: any) {
   activeView.value = value
-  console.log("viewx", value)
 }
 
 // fetch numbers
@@ -164,13 +213,35 @@ function fetchOneOnOneStatisticNumbers() {
     },
   }
 
+  console.log("payload", computedNumbers)
+
   oneOnOneStore().fetchOneOnOneStatisticNumbers(computedNumbers).then(() => {
     isLoading.value = false
   })
 }
 
 // fetch previous numbers
+function fetchPrevStatisticNumbers() {
+  isLoading.value = true
 
+  let computedNumbers = {
+    user_ids: query.value.user_ids,
+    client_ids: query.value.client_ids,
+    leadership_coach_ids: query.value.leadership_coach_ids,
+    department_ids: query.value.department_ids,
+    frequencies: query.value.frequencies,
+    statuses: query.value.statuses,
+
+    session_date_range: JSON.stringify(prevRange.value)
+  }
+
+  console.log("prev payload", computedNumbers)
+
+  oneOnOneStore().fetchPreviousOneOnOneStatisticNumbers(computedNumbers).then(() => {
+    isLoading.value = false
+
+  })
+}
 
 
 
@@ -179,12 +250,14 @@ watch(
   () => {
     // listens query changes
     fetchOneOnOneStatisticNumbers()
+    fetchPrevStatisticNumbers()
   },
   { deep: true }
 )
 
 onMounted(() => {
   fetchOneOnOneStatisticNumbers()
+  fetchPrevStatisticNumbers()
 })
 
 </script>

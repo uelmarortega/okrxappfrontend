@@ -16,6 +16,7 @@ import { scheduleStore } from '../schedule/schedule'
 export const oneOnOneStore = defineStore('one_on_one', () => {
   const statisticNumbers = ref(null)
   const statisticCharts = ref(null)
+  const previousStatisticNumbers = ref(null)
   const crud = useCrud({
     resource: {
       identifier: 'one_on_one_id',
@@ -61,8 +62,8 @@ export const oneOnOneStore = defineStore('one_on_one', () => {
   }
 
   /**
-* Huddle User Reports
-*/
+  * 1:1 Statistic Numberse
+  */
   function fetchOneOnOneStatisticNumbers(params: any) {
     return new Promise((resolve, reject) => {
       axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/one_on_ones/statistics/numbers`, { params })
@@ -78,6 +79,25 @@ export const oneOnOneStore = defineStore('one_on_one', () => {
     })
   }
 
+  /**
+  * Previous 1:1 Statistic Numberse
+  */
+  function fetchPreviousOneOnOneStatisticNumbers(params: any) {
+    return new Promise((resolve, reject) => {
+      axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/one_on_ones/statistics/numbers`, { params })
+        .then((data: any) => {
+
+          //assign numbers
+          previousStatisticNumbers.value = data.data
+          resolve(data.data)
+        })
+        .catch((err) => {
+          reject(err)
+        })
+    })
+  }
+
+
   return {
     ...crud,
     entries: crud.entries.value as OneOnOne[],
@@ -86,6 +106,8 @@ export const oneOnOneStore = defineStore('one_on_one', () => {
     ...useScheduleCalendarNavigator(),
     statisticNumbers,
     statisticCharts,
+    previousStatisticNumbers,
     fetchOneOnOneStatisticNumbers,
+    fetchPreviousOneOnOneStatisticNumbers
   }
 })

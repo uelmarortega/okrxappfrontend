@@ -131,6 +131,7 @@ watch([() => view.value, () => oneOnOneStore().startOfWeek, () => oneOnOneStore(
   });
 
   //emit active filter
+  console.log("view update", viewValue)
   emits('view', viewValue)
 }, { deep: true });
 

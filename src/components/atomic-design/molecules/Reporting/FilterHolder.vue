@@ -39,13 +39,11 @@
           <div v-if="staticData" class="mb-2">
             <div v-for="(  item, index  ) in   baseStaticFilter  " :key="index">
               <div class="px-3 mt-1" v-tippy="{ content: item.name, placement: 'left' }">
-                <!-- @vue-ignore -->
-                <CheckBox v-model="selectedOptions" :value="item">
-                  <div
-                    class="cursor-pointer px-1 py-1 hover:text-blue-500 text-ellipsis whitespace-nowrap overflow-hidden">
-                    {{ item.name }}
-                  </div>
-                </CheckBox>
+                <div class="flex">
+                  <input class="border border-gray-400 rounded-sm mr-3" type="checkbox" :checked="isSelected(item)"
+                    @change="toggleSelection(item)" />
+                  {{ item.name }}
+                </div>
               </div>
             </div>
           </div>
@@ -54,15 +52,13 @@
           <InfiniteScroll :store="baseFilter" :query="query" :identifier-field="baseId"
             class="max-h-[240px] bg-white border-t mt-2" v-else>
             <template v-slot:body="item">
-              <div class="px-3 mt-1"
+              <div class="px-3 mt-2"
                 v-tippy="{ content: filterCode === 'coaches' || filterCode === 'members' ? item.profile.full_name : item.name, placement: 'left' }">
-                <!-- @vue-ignore -->
-                <CheckBox v-model="selectedOptions" :value="item">
-                  <div
-                    class="cursor-pointer px-1 py-1 hover:text-blue-500 text-ellipsis whitespace-nowrap overflow-hidden">
-                    {{ filterCode == 'coaches' || filterCode === 'members' ? item.profile.full_name : item.name }}
-                  </div>
-                </CheckBox>
+                <div class="flex items-center">
+                  <input class="border border-gray-400 rounded-sm mr-3" type="checkbox" :checked="isSelected(item)"
+                    @change="toggleSelection(item)" />
+                  {{ filterCode == 'coaches' || filterCode === 'members' ? item.profile.full_name : item.name }}
+                </div>
               </div>
             </template>
           </InfiniteScroll>
@@ -80,7 +76,8 @@ import { ref, computed, watch } from 'vue'
 import Dropdown from '@/components/atomic-design/atoms/Dropdown.vue'
 import InfiniteScroll from '@/components/atomic-design/molecules/InfiniteScroll.vue'
 import Input from '@/components/atomic-design/atoms/Input.vue'
-import CheckBox from '@/components/atomic-design/atoms/Checkbox.vue'
+// import CheckBox from '@/components/atomic-design/atoms/Checkbox.vue'
+import { Spinner, Checkbox } from 'flowbite-vue'
 
 // stores
 import { organizationStore } from '@/stores/organization/organization'
@@ -164,6 +161,36 @@ const selectedData = computed(() => {
   }
 });
 
+const isSelected = (item: any) => {
+  const key = getKeyForComparison(props.filterCode);
+  return selectedOptions.value.some(selectedItem => selectedItem[key] === item[key]);
+};
+
+const toggleSelection = (item: any) => {
+  const key = getKeyForComparison(props.filterCode);
+  const index = selectedOptions.value.findIndex(selectedItem => selectedItem[key] === item[key]);
+
+  if (index !== -1) {
+    selectedOptions.value.splice(index, 1);
+  } else {
+    // @ts-ignore
+    selectedOptions.value.push(item);
+  }
+};
+
+const getKeyForComparison = (filterCode: string | null) => {
+  switch (filterCode) {
+    case 'coaches':
+    case 'members':
+    case 'clients':
+      return 'uuid';
+    case 'departments':
+      return 'department_id';
+    default:
+      return 'value';
+  }
+};
+
 
 const query = computed(() => {
   if (props.filterCode == 'coaches' || props.filterCode == 'members') {
@@ -219,6 +246,6 @@ function clearData() {
 
 watch(() => selectedOptions.value, (v) => {
   emits('checked', v, props.filterCode)
-})
+}, { deep: true })
 
 </script>
