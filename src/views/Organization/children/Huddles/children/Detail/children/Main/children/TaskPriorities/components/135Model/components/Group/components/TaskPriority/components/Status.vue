@@ -6,7 +6,7 @@
   </Button>
   <Popper v-else ref="popper" trigger="click-to-toggle">
     <template #trigger>
-      <button size="xs" class="py-1 px-2 task-placeholder" :class="taskPriority.status">
+      <button size="xs" class="py-1 px-2 task-placeholder capitalize" :class="taskPriority.status">
         <span class="mr-2">
           {{ taskPriority.status }}
         </span>
@@ -14,7 +14,7 @@
       </button>
     </template>
     <template #default="{ close }">
-      <div class="w-[200px]">
+      <div class="w-[200px] capitalize text-base">
         <list-group-item :disabled="status == taskPriority.status" @click="updateStatus(status); close()"
           v-for="status in taskStatuses" :key="status">
           {{ status }}

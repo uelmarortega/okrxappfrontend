@@ -40,22 +40,11 @@ const meta = ref({})
 const oneOnOneSessions = ref([])
 
 // computed
-
-
-// const computedOneOnOneSessions = computed(() => sessionStore().entries.filter(i =>
-//   i.status != 'pending' && i.status != 'missed'
-//   && i.sessionable_id == props.oneOnOne.one_on_one_id
-//   && i.sessionable_type == 'one_on_one'
-// ).sort((a, b) => parseISO(b.session_date).getTime() - parseISO(a.session_date).getTime()))
-
-
 const computedOneOnOneSessions = computed(() => {
+  const sessions = [...oneOnOneSessions.value];
   // @ts-ignore
-  return oneOnOneSessions.value.filter(i => i.status != 'pending' && i.status != 'missed').sort((a: any, b: any) => {
-    return parseISO(b.session_date).getTime() - parseISO(a.session_date).getTime()
-  })
-})
-
+  return sessions.sort((a, b) => parseISO(b.session_date).getTime() - parseISO(a.session_date).getTime());
+});
 // methods
 function fetch(page = 1) {
   busy.value = true
