@@ -33,7 +33,7 @@
           </template>
           Transfer
         </list-group-item>
-        <list-group-item v-if="canGenerateXFactors" @click="generateXFactors">
+        <list-group-item v-if="okrx.status !== Status.Retired && canGenerateXFactors" @click="generateXFactors">
           <template #prefix>
             <ChatGptIcon class="success success" isActive width="15" />
           </template>
