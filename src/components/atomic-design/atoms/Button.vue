@@ -1,4 +1,4 @@
- disabled:bg-blue-300<template>
+ <template>
   <router-link v-if="to" :to="to" :class="variantClass + ' ' + sizeClass">
     <slot></slot>
   </router-link>
