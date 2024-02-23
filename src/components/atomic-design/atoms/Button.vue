@@ -1,4 +1,4 @@
- <template>
+<template>
   <router-link v-if="to" :to="to" :class="variantClass + ' ' + sizeClass">
     <slot></slot>
   </router-link>
