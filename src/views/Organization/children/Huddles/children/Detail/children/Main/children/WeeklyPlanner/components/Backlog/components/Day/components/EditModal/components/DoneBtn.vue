@@ -60,7 +60,7 @@ async function done() {
     await taskStore().patch(props.task.task_id, form.value, abortController, true)
   }
 
-  if (!isDone.value) {
+  if (isDone.value) {
     toast.success('Task marked as Done')
   } else {
     toast.success('Task marked as Todo')

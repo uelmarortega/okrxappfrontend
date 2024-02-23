@@ -27,7 +27,7 @@
         </div>
         <div>
           <v-calendar @dayclick="handleClick" :attributes="attributes" ref="calendar" class="custom-calendar border-none"
-            style="width: 100%" is-expanded :minDate="minDate"></v-calendar>
+            style="width: 100%" is-expanded></v-calendar>
         </div>
       </div>
     </template>
@@ -67,7 +67,6 @@ const form = ref(new Form({
 const currentDate = ref()
 
 // computed
-const minDate = computed(() => format(timerStore().date, 'yyyy-MM-dd'))
 const attributes = computed(() => {
   let dates: any = [
     {
@@ -91,11 +90,9 @@ const attributes = computed(() => {
 
 // function
 function handleClick(evt: any) {
-  if (evt.date.getTime() >= timerStore().date.getTime()) {
-    currentDate.value = evt.date
-    form.value.start_date = format(evt.date, 'yyyy-MM-dd')
-    form.value.due_date = form.value.start_date
-  }
+  currentDate.value = evt.date
+  form.value.start_date = format(evt.date, 'yyyy-MM-dd')
+  form.value.due_date = form.value.start_date
 }
 function submit() {
   taskStore().patch(props.task.task_id, form.value)

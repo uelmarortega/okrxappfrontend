@@ -1,10 +1,10 @@
 <template>
-  <div class="h-full flex flex-col relative">
+  <div class="min-h-full relative">
     <div class="flex week-days">
       <PreviousWeekBtn @navigate="navigateToPreviousWeek" />
       <Day class="flex-1" @navigate="navigateToNexWeek" v-for="day in weekDays" :date="day" :key="day.getTime()" />
     </div>
-    <div class="task-container flex flex-col flex-1">
+    <div class="task-container flex flex-col">
       <Model135Tasks :weekDays="weekDays" :huddle="huddle" />
       <Backlog ref="backlog" :weekDays="weekDays" :huddle="huddle" />
     </div>
