@@ -55,7 +55,7 @@ function done() {
 
   taskStore().patch(props.task.task_id, form.value, abortController, true)
     .then(() => {
-      if (!props.isDone) {
+      if (props.isDone) {
         toast.success('Task marked as Done')
       } else {
         toast.success('Task marked as Todo')
@@ -63,6 +63,10 @@ function done() {
     })
 
 }
+
+defineExpose({
+  done
+})
 </script>
 <style lang="scss" scoped>
 .btn {
