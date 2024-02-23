@@ -62,7 +62,7 @@
     </table>
 
     <div class="mt-3 text-right">
-      <Button :disabled="form.busy" @click="submit" size="md" variant="primary">
+      <Button :disabled="form.busy || okrx.status === Status.Retired" @click="submit" size="md" variant="primary">
         <Spinner v-if="form.busy" class="inline-block mr-2" />
         Save
       </Button>
@@ -79,6 +79,9 @@ import type { Okrx } from '@/types/Okrx/Okrx'
 
 // stores
 import { okrxStore } from '@/stores/okrx/okrx'
+
+// enum
+import Status from '@/enum/modules/okrx/Status'
 
 // common components
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'

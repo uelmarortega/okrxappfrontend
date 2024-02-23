@@ -13,7 +13,7 @@
           </template>
           Graphical View
         </list-group-item>
-        <list-group-item @click="editOkrx('description')">
+        <list-group-item v-if="okrx.status !== Status.Retired" @click="editOkrx('description')">
           <template #prefix>
             <Fa :icon="['fal', 'pen']"></Fa>
           </template>
