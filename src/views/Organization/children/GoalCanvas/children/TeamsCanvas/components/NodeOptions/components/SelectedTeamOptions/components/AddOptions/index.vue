@@ -21,7 +21,7 @@
                     <span class=" ml-3"  >  Observer   </span>
               </div>
           </div>
-          <div class="py-1 " >
+          <div class="py-1  cursor-pointer " @click="createOKRX!.show()" >
               <div class="hover:bg-slate-100 p-3">
                    <span class=" ml-3"> Add OKRX  </span>
               </div>
@@ -31,6 +31,7 @@
     </Dropdown>
     <AddHuddleUsers ref="addHuddleUsers" :addDetails="details"/>
     <AddModal ref="addModalComp" :parent-huddle="huddle"/>
+    <CreateOKRX ref="createOKRX"/>
 </template>
 <script setup lang="ts">
 //npm
@@ -40,6 +41,7 @@ import { ref, type PropType} from 'vue';
 import Dropdown from '@/components/atomic-design/atoms/Dropdown.vue'
 import AddHuddleUsers from './components/AddHuddleUsers/index.vue';
 import AddModal from '@/views/Organization/children/GoalCanvas/children/TeamsCanvas/components/Canvas/components/AddModal/index.vue'
+import CreateOKRX from '@/views/Organization/children/GoalCanvas/children/TeamsCanvas/components/NodeOptions/components/SelectedTeamOptions/components/AddOptions/components/CreateOKRX/index.vue'
 //type
 import type { Huddle } from '@/types/Huddle/Huddle';
 
@@ -55,6 +57,7 @@ defineProps({
 const addHuddleUsers = ref()
 const details = ref<role>('member')
 const addModalComp = ref()
+const createOKRX = ref<typeof CreateOKRX>()
 
 function showAddFunction(value:role){
     details.value = value
