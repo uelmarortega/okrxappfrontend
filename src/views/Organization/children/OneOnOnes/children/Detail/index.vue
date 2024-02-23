@@ -64,6 +64,8 @@ import Model from '@/enum/modules/Model'
 // stores
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 import { sessionStore } from '@/stores/session/session'
+import { userSignatureStore } from '@/stores/user_signature/user_signature'
+import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
 
 // common components
 import SessionTimer from '@/components/atomic-design/organisms/Timer/SessionTimer/index.vue'
@@ -91,6 +93,7 @@ const isVideoFeedExpanded = computed(() => route.name == 'one_on_one.main')
 const oneOnOne = computed(() =>
   oneOnOneStore().entries.find((i: any) => i.one_on_one_id == route.params.one_on_one_id)
 )
+const oneOnOneUsers = computed(() => oneOnOneUserStore().entries.filter(i => i.one_on_one_id === oneOnOne.value?.one_on_one_id))
 const isViewable = computed(() => {
   if (isLoaded.value && oneOnOne.value) {
     return useOneOnOne().checkIfAuthCanView(oneOnOne.value)
@@ -104,8 +107,8 @@ const currentSession = computed(() =>
 )
 
 // methods
-function fetch() {
-  oneOnOneStore()
+async function fetch() {
+  await oneOnOneStore()
     .find(route.params.one_on_one_id.toString(), {
       eager_loads: ['oneOnOneUsers.user.profile', 'videoRoom', 'latestSession']
     })
@@ -136,9 +139,21 @@ function fetchSession() {
     })
 }
 
+// re-initialized signature here - ensuring it is loaded inside 
+function fetchUserSignature() {
+  userSignatureStore().get({
+    params: {
+      user_ids: [
+        ...oneOnOneUsers.value.map(i => i.user_id)
+      ],
+    },
+  })
+}
+
 onMounted(async () => {
   oneOnOneStore().listen(route.params.one_on_one_id.toString())
-  fetch()
+  await fetch()
+  fetchUserSignature()
 })
 
 watch(

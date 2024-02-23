@@ -12,7 +12,7 @@
     <Draggable v-show="expanded" class="relative min-h-[50px]" :list="memberHuddleUsers" @sorted="handleSorted"
       :sort="!readonly" group="huddle_users" identifier-field="huddle_user_id">
       <template v-slot:body="{ item }">
-        <HuddleUser :huddle-user="item" :huddle="huddle" :selectable="false" />
+        <HuddleUser :readonly="readonly" :huddle-user="item" :huddle="huddle" :selectable="false" />
       </template>
     </Draggable>
 
