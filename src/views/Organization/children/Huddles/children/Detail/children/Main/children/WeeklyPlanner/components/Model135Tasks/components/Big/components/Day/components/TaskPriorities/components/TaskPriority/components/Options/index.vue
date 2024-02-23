@@ -22,10 +22,10 @@
               </template>
               Edit
             </list-group-item>
-            <MovePriority :taskPriority="taskPriority" />
-            <TransferToDate :task-priority="taskPriority" @close="close" />
+            <MovePriority v-if="!taskPriority.has_catch_up" :taskPriority="taskPriority" />
+            <TransferToDate v-if="!taskPriority.has_catch_up" :task-priority="taskPriority" @close="close" />
             <ColorOption v-if="task" :task="task" @close="close" />
-            <DuplicateOption v-if="!dateHasPassed" :taskPriority="taskPriority" @duplicate="close()" />
+            <DuplicateOption v-if="!dateHasPassed && !taskPriority.has_catch_up" :taskPriority="taskPriority" @duplicate="close()" />
             <list-group-item @click="remove" class="!text-danger">
               <template #prefix>
                 <Fa :icon="['fal', 'trash-alt']"></Fa>

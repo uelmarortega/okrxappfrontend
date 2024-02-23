@@ -100,7 +100,7 @@ function movePriority(priority: any) {
       priority: priority,
       priority_date: props.task.start_date,
       order: 0,
-      placeholder: 'todo',
+      status: props.task.status,
       eager_loads: ['task']
     })
 

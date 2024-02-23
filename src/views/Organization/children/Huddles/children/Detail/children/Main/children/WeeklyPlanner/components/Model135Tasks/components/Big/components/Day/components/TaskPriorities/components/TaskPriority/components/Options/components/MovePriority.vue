@@ -96,7 +96,8 @@ function movePriority(priority: any) {
     // change start_date of the task
     var form = new Form({
       start_date: props.taskPriority.priority_date,
-      priority: null
+      priority: null,
+      status: props.taskPriority.status,
     })
 
     taskStore().patch(props.taskPriority.task_id, form, null, true)
