@@ -1,12 +1,18 @@
 <template>
   <div>
-    <Members :readonly="!hasWriteAccess" class="mb-7" :huddle-users="huddleUsers" :huddle="huddle" />
-    <Observers :readonly="!hasWriteAccess" :huddle-users="huddleUsers" :huddle="huddle" />
+    <Members :isMinimized="isMinimized" :readonly="!hasWriteAccess" class="mb-7" :huddle-users="huddleUsers" :huddle="huddle" />
+    <Observers class="border-t pt-2" :isMinimized="isMinimized" :readonly="!hasWriteAccess" :huddle-users="huddleUsers" :huddle="huddle" />
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
 import { computed, type PropType } from 'vue'
+
+// composables
+import useHuddle from '@/composables/utils/Huddle/useHuddle'
+
+// custom types
+import type { Huddle } from '@/types/Huddle/Huddle'
 
 // store
 import { huddleUserStore } from '@/stores/huddle/huddle_user'
@@ -14,14 +20,15 @@ import { huddleUserStore } from '@/stores/huddle/huddle_user'
 // relative components
 import Members from './components/Members.vue'
 import Observers from './components/Observers.vue'
-import type { Huddle } from '@/types/Huddle/Huddle'
-import useHuddle from '@/composables/utils/Huddle/useHuddle'
 
 const props = defineProps({
   huddle: {
     type: Object as PropType<Huddle>,
     required: true
-  }
+  },
+  isMinimized: {
+    type: Boolean
+  },
 })
 
 // computed

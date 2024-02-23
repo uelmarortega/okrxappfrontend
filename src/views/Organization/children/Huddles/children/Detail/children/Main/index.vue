@@ -11,29 +11,20 @@
         <MemberTimer class="mr-3" />
         <SessionTimer />
       </div>
+      <WeeklyPlannerBtn />
       <TeamPurpose class="mr-3" :huddle="huddle" />
       <div>
-        <SessionControls
-          v-if="authHuddleUser"
-          :role="authHuddleUser?.role"
-          :sessionableId="huddle.huddle_id"
-          isFloatingVideoFeedMinimizedIfNoVideo
-          sessionableType="huddle"
-          session-name="Huddle"
-        />
+        <SessionControls v-if="authHuddleUser" :role="authHuddleUser?.role" :sessionableId="huddle.huddle_id"
+          isFloatingVideoFeedMinimizedIfNoVideo sessionableType="huddle" session-name="Huddle" />
       </div>
     </div>
-    <div class="grow relative" :class="displayClass">
-      <PerfectScrollbar
-        v-if="isShowingHuddleUsers"
-        class="!absolute member-list bg-slate-50 border-r p-4"
-      >
-        <HuddleUsers :huddle="huddle" />
+    <div class="grow relative" :class="displayClass + (isInWeeklyPlanner ? ' is-in-weekly-planner' : '')">
+      <PerfectScrollbar v-if="isShowingHuddleUsers" class="!absolute member-list bg-slate-50 border-r"
+        :class="isInWeeklyPlanner ? 'p-2' : 'p-4'">
+        <HuddleUsers :isMinimized="isInWeeklyPlanner" :huddle="huddle" />
       </PerfectScrollbar>
-      <PerfectScrollbar
-        v-if="sessionStore().meta?.current_user_id && isShowingOkrxDisplay"
-        class="!absolute okrx-display border-r"
-      >
+      <PerfectScrollbar v-if="sessionStore().meta?.current_user_id && isShowingOkrxDisplay"
+        class="!absolute okrx-display border-r">
         <OkrxDisplay class="mt-3" :huddle="huddle" />
       </PerfectScrollbar>
       <div class="absolute main-content bg-gray-200">
@@ -41,11 +32,7 @@
           <RouterView :huddle="huddle" :userId="sessionStore().meta?.current_user_id" />
         </PerfectScrollbar>
       </div>
-      <Macros
-        :macroableId="huddle.huddle_id"
-        macroableType="huddle"
-        class="absolute macros border-l"
-      />
+      <Macros :macroableId="huddle.huddle_id" macroableType="huddle" class="absolute macros border-l" />
     </div>
   </div>
 </template>
@@ -74,6 +61,7 @@ import Macros from './components/Macros/index.vue'
 import MemberTimer from './components/MemberTimer/index.vue'
 import TeamPurpose from './components/TeamPurpose.vue'
 import Options from './components/Options.vue'
+import WeeklyPlannerBtn from './components/WeeklyPlannerBtn.vue'
 
 const props = defineProps({
   huddle: {
@@ -116,6 +104,9 @@ const isShowingHuddleUsers = computed(() => {
   }
   return true
 })
+const isInWeeklyPlanner = computed(() => route.matched.some(
+  ({ name }) => name == 'huddle.main.weekly_planner'
+))
 </script>
 <style lang="scss" scoped>
 .member-list {
@@ -153,6 +144,21 @@ const isShowingHuddleUsers = computed(() => {
 .hidden-okrx-display {
   .main-content {
     left: 350px;
+  }
+}
+
+.is-in-weekly-planner {
+  .member-list {
+    width: 60px;
+  }
+
+  .okrx-display {
+    left: 60px;
+    width: 350px;
+  }
+
+  .main-content {
+    left: 410px;
   }
 }
 </style>

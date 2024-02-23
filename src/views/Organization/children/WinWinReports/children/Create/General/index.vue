@@ -6,7 +6,7 @@
         <label for="review_type" class="text-[.875rem] text-gray-600 font-normal leading-normal">
           Select from template
         </label>
-        <Select v-model="form.tsd_feedback_id" :options="form.templates" />
+        <Select v-model="form.tsd_feedback_id" :options="templateOptions" />
       </div>
 
       <div class="space-y-1">
@@ -162,6 +162,12 @@ const filterMemberByClient = computed(() => {
   return {
     client_id: props.form.client_id
   }
+})
+
+const templateOptions = computed(() => {
+  return props.form.templates.map((template: { name: string; tsd_feedback_id: string }) => {
+    return { label: template.name, value: template.tsd_feedback_id.toString() }
+  })
 })
 
 function handleSelectClient(client: any) {

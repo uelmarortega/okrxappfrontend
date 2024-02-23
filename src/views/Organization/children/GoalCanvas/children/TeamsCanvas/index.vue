@@ -7,10 +7,10 @@
         <div class="absolute top-[50px] bottom-0 w-full bg-[#edeff3] page-content">
             <NodeOptions @show-team-filter="enableTeamFilter = !enableTeamFilter"/>
             <div class="absolute top-[50px] left-0 bottom-0 right-0 canvas-container"
-            :class="{'left-[300px]' : enableTeamFilter}">
+            :class="{'left-[300px]' : showFilter}">
               <TeamCanvas />
             </div>
-            <CanvasFilter :open="enableTeamFilter"/>
+            <CanvasFilter :open="showFilter"/>
         </div>
       </div>
     </div>
@@ -24,6 +24,7 @@
   import NodeOptions from './components/NodeOptions/index.vue'
   import CanvasFilter from './components/CanvasFilter/index.vue'
   import TeamCanvas from './components/Canvas/index.vue'
+import { goalCanvasStore } from '@/stores/huddle/goal_canvas'
   
   
   
@@ -37,6 +38,10 @@
 
 
   const enableTeamFilter = ref(false)
+
+  const showFilter = computed(() => {
+    return enableTeamFilter.value && goalCanvasStore().clip_for_reordering === null
+  })
   
   
   </script>

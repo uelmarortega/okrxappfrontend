@@ -6,44 +6,15 @@
       <span class="underline">Review Date</span>
     </h6>
     <div class="space-y-4">
-      <div class="py-2 flex items-center justify-between border border-gray-300 rounded-md">
-        <div
-          class="text-gray-700 px-3 py-1 w-full text-[.875rem] leading-normal border-r border-gray-300"
-        >
-          <div class="flex items-center justify-between">
-            Self Evaluation
-            <div
-              id="self_evaluation_member"
-              v-if="selfEvaluationUser"
-              v-tippy="{ content: selfEvaluationUser?.profile?.full_name, placement: 'top' }"
-            >
-              <UserAvatar :size="32" :user="selfEvaluationUser" />
-            </div>
-          </div>
-        </div>
-        <div class="px-4">
-          <Fa :icon="['fal', 'eye']" size="lg" />
-        </div>
-      </div>
-
-      <div class="py-2 flex items-center justify-between border border-gray-300 rounded-md">
-        <div
-          class="text-gray-700 px-3 py-1 w-full text-[.875rem] leading-normal border-r border-gray-300"
-        >
-          <div class="flex items-center justify-between">
-            <div>Team Feedback</div>
-            <div>
-              <UserList
-                :user-list="teamFeedbackUsers"
-                @remove="handleRemoveTeamMembers"
-                @add-user="selectTeamFeedbackUsers?.show()"
-              />
-            </div>
-          </div>
-        </div>
-        <div class="px-4">
-          <Fa :icon="['fal', 'eye']" size="lg" />
-        </div>
+      <div v-if="form.templates.length" class="space-y-4">
+        <FeedbackForms 
+          v-for="tsdFeedbackForm in tsdFeedbackForms" 
+          :key="tsdFeedbackForm.tsd_feedback_form_id"
+          :tsdFeedBackForms="tsdFeedbackForm" 
+          :winWinFeedbackUsers="form.win_win_feedback_forms"
+          @addFeedbackUsers="handleAddTeamFeedbackUser" 
+          @removeFeedbackUser="handleRemoveTeamFeedbackUser" 
+        />
       </div>
 
       <div>
@@ -59,20 +30,11 @@
 
       <div class="space-y-5" v-if="form.add_client_poc">
         <div class="flex space-x-4">
-          <RadioGroup
-            v-model="form.client_poc_is_existing_user"
-            :options="clientPocOptions"
-            name="client_poc_options"
-          />
+          <RadioGroup v-model="form.client_poc_is_existing_user" :options="clientPocOptions" name="client_poc_options" />
         </div>
-        <UserSearchSelect
-          v-if="form.client_poc_is_existing_user"
-          id="client_poc_user"
-          @selected-item="form.client_poc_user_id = $event.user_id"
-          @clearItem="form.client_poc_user_id = null"
-          label="Team Member"
-          useSlot
-        >
+        <UserSearchSelect v-if="form.client_poc_is_existing_user" id="client_poc_user"
+          @selected-item="form.client_poc_user_id = $event.user_id" @clearItem="form.client_poc_user_id = null"
+          label="Team Member" useSlot>
           <template v-slot:default="item">
             <div class="mr-1">
               <UserAvatar class="rounded-full" :size="32" :user="item" />
@@ -85,71 +47,36 @@
         <div class="flex flex-col gap-y-4" v-if="!form.client_poc_is_existing_user">
           <div class="flex gap-x-6">
             <div class="w-full">
-              <label
-                for="client_poc_first_name"
-                class="text-[.875rem] text-gray-600 font-normal leading-normal"
-              >
+              <label for="client_poc_first_name" class="text-[.875rem] text-gray-600 font-normal leading-normal">
                 First Name
               </label>
-              <FormInput
-                id="client_poc_first_name"
-                name="add_client_poc_first_name"
-                :form="form"
-                field="client_poc_first_name"
-              />
+              <FormInput id="client_poc_first_name" name="add_client_poc_first_name" :form="form"
+                field="client_poc_first_name" />
             </div>
             <div class="w-full">
-              <label
-                for="client_poc_last_name"
-                class="text-[.875rem] text-gray-600 font-normal leading-normal"
-              >
+              <label for="client_poc_last_name" class="text-[.875rem] text-gray-600 font-normal leading-normal">
                 Last Name
               </label>
-              <FormInput
-                id="client_poc_last_name"
-                name="add_client_poc_end_name"
-                :form="form"
-                field="client_poc_last_name"
-              />
+              <FormInput id="client_poc_last_name" name="add_client_poc_end_name" :form="form"
+                field="client_poc_last_name" />
             </div>
           </div>
           <div class="flex gap-x-6">
             <div class="w-full">
-              <label
-                for="client_poc_role"
-                class="text-[.875rem] text-gray-600 font-normal leading-normal"
-              >
+              <label for="client_poc_role" class="text-[.875rem] text-gray-600 font-normal leading-normal">
                 Role/Position Title
               </label>
-              <FormInput
-                id="client_poc_role"
-                name="add_client_poc_role"
-                :form="form"
-                field="client_poc_role"
-              />
+              <FormInput id="client_poc_role" name="add_client_poc_role" :form="form" field="client_poc_role" />
             </div>
             <div class="w-full">
-              <label
-                for="client_poc_email"
-                class="text-[.875rem] text-gray-600 font-normal leading-normal"
-              >
+              <label for="client_poc_email" class="text-[.875rem] text-gray-600 font-normal leading-normal">
                 Email
               </label>
-              <FormInput
-                id="client_poc_email"
-                name="add_client_poc_end_name"
-                :form="form"
-                field="client_poc_email"
-              />
+              <FormInput id="client_poc_email" name="add_client_poc_end_name" :form="form" field="client_poc_email" />
             </div>
           </div>
         </div>
       </div>
-      <SelectParticipants
-        ref="selectTeamFeedbackUsers"
-        @exclude-user-ids="form.win_win_feedback_forms.map((ff: any) => ff.assignee)"
-        @submit="handleAddTeamMembers"
-      />
     </div>
   </div>
 </template>
@@ -161,14 +88,13 @@ import YesNoToggle from '@/components/atomic-design/atoms/YesNoToggle.vue'
 import RadioGroup from '@/components/atomic-design/molecules/RadioGroup.vue'
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 import UserSearchSelect from '@/components/atomic-design/molecules/UserSearchSelect/index.vue'
-import UserList from '../General/components/UserList.vue'
-import SelectParticipants from './components/SelectParticipants.vue'
-
-//vue
-import { computed, ref } from 'vue'
+import FeedbackForms from './components/FeedbackForms.vue'
 
 //types
 import type { User } from '@/types/User/User'
+
+//utils
+import { ref, onMounted } from 'vue'
 
 const props = defineProps({
   form: {
@@ -177,35 +103,19 @@ const props = defineProps({
   }
 })
 
-const selectTeamFeedbackUsers = ref<typeof SelectParticipants | null>(null)
+const tsdFeedbackForms = ref()
 const clientPocOptions = [
   { text: 'HBA User', value: true },
   { text: 'Guest User', value: false }
 ]
 
-const selfEvaluationUser = computed(() => {
-  let member = props.form.win_win_feedback_forms.find(
-    (ff: { is_auto_assign_member: boolean }) => ff.is_auto_assign_member === true
-  )
-
-  return member ? member.user : null
-})
-
-const teamFeedbackUsers = computed(() => {
-  let feedback_users = props.form.win_win_feedback_forms.filter(
-    (ff: { is_auto_assign_member: boolean }) => ff.is_auto_assign_member === false
-  )
-
-  return feedback_users ?? null
-})
-
-function handleRemoveTeamMembers(user: User) {
+function handleRemoveTeamFeedbackUser(user: User) {
   props.form.win_win_feedback_forms = props.form.win_win_feedback_forms.filter(
     (ff: { user: any }) => ff.user.user_id !== user.user_id
   )
 }
 
-function handleAddTeamMembers(users: User[]) {
+function handleAddTeamFeedbackUser(users: User[]) {
   users.map((user) => {
     props.form.win_win_feedback_forms.push({
       assignee: user.user_id,
@@ -216,4 +126,8 @@ function handleAddTeamMembers(users: User[]) {
     })
   })
 }
+
+onMounted(() => {
+  tsdFeedbackForms.value = props.form.templates.find((template: { tsd_feedback_id: number }) => template.tsd_feedback_id.toString() === props.form.tsd_feedback_id)?.tsd_feedback_forms
+})
 </script>

@@ -21,6 +21,7 @@ import CustomMultipane from '@/components/LayoutComponents/CustomMultipane.vue'
 </script>
 <style scoped lang="scss">
 .main-content {
+
   .sidebar,
   .main-view {
     position: absolute;

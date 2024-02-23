@@ -22,7 +22,8 @@
                             </div>
                       
                         </div>
-                  
+                        <div><!-- Scoreboard Display --></div>
+                        <ReconnectButton v-if="!localDontShowReconnectButton && clipForReconnect" :huddle="huddle"/>
                     </div> 
                     <div class="absolute top-[29px] right-[-20px] py-1 px-2 bg-white border z-50" v-if="visibleChildTeams.length > 0 " @click="showExpand">
                         <Fa :icon="['fal', 'chevron-right']" class="text-sm" v-if="!huddle.expand"/>
@@ -41,7 +42,7 @@
             <div class="main-line"></div>
             <div class="flex" :class="getChildItemClass(index, childHuddle)" v-for="(childHuddle, index) in visibleChildTeams" :key="childHuddle.huddle_id">
                 <div class="child-item-line"></div>
-                <Node :huddle="childHuddle"/>
+                <Node :dontShowReconnectButton="localDontShowReconnectButton"  :huddle="childHuddle"/>
             </div>
         </div>
  
@@ -60,6 +61,7 @@ import Options from './components/Options.vue'
 import Members from './components/Members/index.vue'
 import Node from '../Node/index.vue'
 import HuddleScoreboardDisplays from './components/HuddleScoreboardDisplays/index.vue'
+import ReconnectButton from './components/ReconnectButton.vue'
 
 //store
 import { goalCanvasStore } from '@/stores/huddle/goal_canvas';
@@ -132,6 +134,14 @@ const highlight = computed(() => {
     return goalCanvasStore().current_item && goalCanvasStore().current_item.huddle_id === props.huddle.huddle_id
 })
 
+const clipForReconnect = computed(() => {
+    return goalCanvasStore().clip_for_reconnect
+})
+
+const localDontShowReconnectButton = computed(() => {
+    return clipForReconnect.value && clipForReconnect.value.huddle_id === props.huddle.huddle_id || props.dontShowReconnectButton
+})
+
 function handleClickEvent() {
     counter.value++
     setHighlight()
@@ -170,9 +180,16 @@ function showExpand(){
 watch(() => props.huddle.child_teams.length, () => {
     visibleChildTeams.value = props.huddle.child_teams.sort((a:any,b:any) => a.sort -b.sort)
 })
+watch(() => props.huddle.child_teams, () => {
+    if(goalCanvasStore().clip_for_reordering && props.huddle.huddle_id === goalCanvasStore().clip_for_reordering?.parent_id){
+        visibleChildTeams.value = props.huddle.child_teams.sort((a:any,b:any) => a.sort -b.sort)
+       goalCanvasStore().clip_for_reordering = null
+    }
+
+})
 onMounted(() => {
         props.huddle.child_teams.sort((a:any,b:any) => a.sort -b.sort).forEach((item:any, index:any) => {
-            item.hide = false
+           // item.hide = false
             setTimeout(() => {
                 visibleChildTeams.value.push(item)
             }, 100*(index+1))

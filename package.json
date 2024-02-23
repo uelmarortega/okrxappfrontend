@@ -16,6 +16,7 @@
     "format": "prettier --write src/"
   },
   "dependencies": {
+    "@ckpack/vue-color": "^1.5.0",
     "@fortawesome/fontawesome-svg-core": "^6.4.2",
     "@fortawesome/pro-duotone-svg-icons": "^6.4.2",
     "@fortawesome/pro-light-svg-icons": "^6.4.2",
@@ -47,6 +48,7 @@
     "date-fns-tz": "^2.0.0",
     "flowbite": "^1.8.1",
     "flowbite-vue": "^0.0.17-next.2",
+    "font-color-contrast": "^11.1.0",
     "jquery": "^3.7.1",
     "js-cookie": "^3.0.5",
     "jspdf": "^2.5.1",
@@ -89,6 +91,7 @@
     "eslint": "^8.45.0",
     "eslint-plugin-cypress": "^2.13.3",
     "eslint-plugin-vue": "^9.15.1",
+    "human-readable-numbers": "^0.9.5",
     "jsdom": "^22.1.0",
     "laravel-echo": "^1.15.3",
     "npm-run-all": "^4.1.5",

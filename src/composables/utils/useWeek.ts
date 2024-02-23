@@ -1,4 +1,4 @@
-export default function useTimezone() {
+export default function useWeek() {
   const weekDays = [
     { value: 'Mo', label: 'M', full_label: 'Monday' },
     { value: 'Tu', label: 'T', full_label: 'Tuesday' },
