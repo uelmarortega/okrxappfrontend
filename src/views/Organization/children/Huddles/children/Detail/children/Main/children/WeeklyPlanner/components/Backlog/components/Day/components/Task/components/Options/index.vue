@@ -14,7 +14,7 @@
               <template #prefix>
                 <Fa :icon="['fal', (isDone ? 'circle-check' : 'circle')]" />
               </template>
-              Mark as Done
+              Mark as {{!isDone ? 'Done' : 'Todo'}}
             </list-group-item>
             <list-group-item @click="$emit('edit'); close()">
               <template #prefix>

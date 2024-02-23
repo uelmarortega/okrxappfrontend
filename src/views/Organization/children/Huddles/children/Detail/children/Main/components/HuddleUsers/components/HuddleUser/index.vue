@@ -1,5 +1,5 @@
 <template>
-  <div v-if="user" @click="() => {
+  <div v-if="user && !isMinimized" @click="() => {
     if (!selectable) return
     userSelector.selectUser(true)
   }
@@ -21,7 +21,7 @@
         </div>
       </div>
     </div>
-    <div v-if="!isMinimized" class="ml-3 grow relative h-[42px]">
+    <div class="ml-3 grow relative h-[42px]">
       <div class="relative h-[21px] mb-1">
         <div class="absolute w-full flex items-center">
           <div class="font-medium grow text-ellipsis whitespace-nowrap overflow-hidden">
@@ -50,10 +50,12 @@
       </div>
     </div>
   </div>
+  <MinimizedViewVue :huddleUser="huddleUser" :user="user" :selectable="selectable" :huddle="huddle" :readonly="readonly" v-else-if="user" />
 </template>
 <script setup lang="ts">
 // npm dependencies
 import { computed, type PropType } from 'vue'
+import { endOfDay, isWithinInterval, startOfDay } from 'date-fns'
 
 // composables
 import useUserSelector from '@/composables/utils/Session/useUserSelector'
@@ -79,9 +81,7 @@ import Timer from './components/Timer.vue'
 import Options from './components/Options/index.vue'
 import HuddleUserRole from '@/enum/modules/huddle/HuddleUserRole'
 import Webrtc from './components/Webrtc.vue'
-
-//utils
-import { endOfDay, isWithinInterval, startOfDay } from 'date-fns'
+import MinimizedViewVue from './components/MinimizedView.vue'
 
 const props = defineProps({
   huddleUser: {
@@ -123,24 +123,16 @@ const latest_user_leave = computed(() => {
 })
 
 const userSelector = computed(() => useUserSelector(props.huddleUser.user_id))
-const avatarSize = computed(() => (props.isMinimized ? 40 : 32))
+const avatarSize = 32
 const computedClass = computed(() => {
-  let class_string = ( !props.isMinimized ? 'p-2 rounded flex ' : 'inline-block rounded-full' )
+  let class_string = 'p-2 rounded flex '
 
   if (userSelector.value.isSelectedInControlView.value) {
     class_string += ' shadow-md'
-    if (props.isMinimized) {
-      class_string += ' ring-2 ring-warning'
-    } else {
-      class_string += ' border-warning border-l-4'
-    }
+    class_string += ' border-warning border-l-4'
   } else if (userSelector.value.isSelected.value) {
     class_string += ' shadow-md'
-    if (props.isMinimized) {
-      class_string += ' ring-2 ring-primary'
-    } else {
-      class_string += ' border-primary border-l-4'
-    }
+    class_string += ' border-primary border-l-4'
   }
 
   if (props.selectable) {
@@ -150,7 +142,7 @@ const computedClass = computed(() => {
   return class_string
 })
 
-function hasPermission(huddle_user: HuddleUser)  {
+function hasPermission(huddle_user: HuddleUser) {
   return (authStore().user?.user_id === huddle_user.user_id) || !props.readonly
 }
 </script>
