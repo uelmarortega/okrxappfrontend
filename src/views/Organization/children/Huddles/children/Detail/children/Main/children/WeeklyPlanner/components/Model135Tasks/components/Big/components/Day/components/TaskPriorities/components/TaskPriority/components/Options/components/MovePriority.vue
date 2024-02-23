@@ -1,5 +1,5 @@
 <template>
-  <Popper ref="popper" trigger="click-to-toggle" placement="right-start"
+  <Popper disableTeleport ref="popper" trigger="click-to-toggle" placement="right-start"
     :popperProps="{ class: 'shadow-lg rounded z-20 no-arrow' }">
     <template #trigger>
       <list-group-item>
@@ -12,7 +12,7 @@
         </div>
       </list-group-item>
     </template>
-    <template>
+    <template #default>
       <div>
         <list-group>
           <list-group-item @click="movePriority(EnumTaskPriority.OneBig)" :disabled="taskPriority.priority === EnumTaskPriority.OneBig">
