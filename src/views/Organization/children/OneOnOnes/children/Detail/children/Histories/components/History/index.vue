@@ -45,7 +45,6 @@ const computedOneOnOneSessions = computed(() => {
   // @ts-ignore
   return sessions.sort((a, b) => parseISO(b.session_date).getTime() - parseISO(a.session_date).getTime());
 });
-
 // methods
 function fetch(page = 1) {
   busy.value = true
