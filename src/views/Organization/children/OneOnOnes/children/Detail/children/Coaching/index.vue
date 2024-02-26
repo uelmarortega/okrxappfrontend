@@ -64,7 +64,7 @@
           </label>
 
           <FormTextarea :form="form" id="topics_discussed" field="topics_discussed"
-            placeholder="What is our agenda/concern/issue/challenges" @change="submit" />
+            placeholder="What is our agenda/concern/issue/challenges" @change="submit" resize />
         </div>
       </div>
 
@@ -76,7 +76,7 @@
           </label>
 
           <FormTextarea :form="form" id="desired_results" field="desired_results"
-            placeholder="What do we expect from this session?" @change="submit" />
+            placeholder="What do we expect from this session?" @change="submit" resize />
         </div>
       </div>
 
@@ -88,8 +88,8 @@
           </label>
 
           <FormTextarea :form="form" id="team_member_response" field="team_member_response"
-            placeholder="What are the expectations set by the team member? What is his/her perspective?"
-            @change="submit" />
+            placeholder="What are the expectations set by the team member? What is his/her perspective?" @change="submit"
+            resize />
         </div>
       </div>
 
@@ -101,7 +101,7 @@
           </label>
 
           <FormTextarea :form="form" id="coach_feedback" field="coach_feedback"
-            placeholder="Comments or feedback from the coach" @change="submit" />
+            placeholder="Comments or feedback from the coach" @change="submit" resize />
         </div>
       </div>
 
