@@ -286,7 +286,7 @@ const memberSignature = computed(() => {
 const leaderSignature = computed(() => {
   // @ts-ignore
   const leader_id = props.oneOnOneUsers.find((i: any) => i.role == 'leader')?.user_id
-  return userSignatureStore().entries.find((i) => i.user_id == userMember.value?.user_id || i.user_id == leader_id)
+  return userSignatureStore().entries.find((i) => i.user_id == userLeader.value?.user_id || i.user_id == leader_id)
 });
 
 
