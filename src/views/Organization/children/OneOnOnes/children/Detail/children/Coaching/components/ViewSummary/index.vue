@@ -6,17 +6,17 @@
         <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
       </div>
 
-      <div class="mb-3 min-h-[200px] px-4 max-w-[600px] mx-auto">
-        <div class="pt-4">
-          <div class="flex mb-2">
-            <div class="text-lg font-semibold">Coaching</div>
-
+      <PerfectScrollbar ref="scrollbar" class="h-[720px]" :options="{ wheelPropagation: false }">
+        <div class="mb-3 px-4 max-w-[600px] mx-auto">
+          <div class="pt-4">
+            <div class="flex mb-2">
+              <div class="text-lg font-semibold">Coaching</div>
+            </div>
+            <!-- SUMMARIES -->
+            <SummaryCoaching :coachingLog="coachingLog" :oneOnOneUsers="oneOnOneUsers" />
           </div>
-
-          <!-- SUMMARIES -->
-          <SummaryCoaching :coachingLog="coachingLog" :oneOnOneUsers="oneOnOneUsers" />
         </div>
-      </div>
+      </PerfectScrollbar>
 
       <div class="text-center border-t border-gray-300 py-4" v-if="coachingLog">
         <Button color="light" size="sm" class="mr-2" @click="hide">
@@ -46,6 +46,7 @@
 // npm dependencies
 import { ref, computed } from 'vue'
 import { Button, Spinner } from 'flowbite-vue'
+import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 
 // common components
 import Modal from '@/components/atomic-design/molecules/Modal.vue'
