@@ -46,6 +46,11 @@ export default <RouteRecordRaw[]>[
             component: () => import('@/views/Organization/children/Huddles/children/List/index.vue')
           },
           {
+            path: 'trash',
+            name: 'huddles.trash',
+            component: () => import('@/views/Organization/children/Huddles/children/Trash/index.vue')
+          },
+          {
             path: ':huddle_id',
             name: 'huddle',
             component: () =>
