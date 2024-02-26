@@ -270,12 +270,18 @@ const isAcknowledgedMemberAt = computed(() => {
   }
   return
 })
-const userLeader = computed(() =>
-  userStore().entries.find((i: any) => i.user_id == props.coachingLog?.leader_id)
-)
-const userMember = computed(() =>
-  userStore().entries.find((i: any) => i.user_id == props.coachingLog?.member_id)
-)
+
+const userMember = computed(() => {
+  // @ts-ignore
+  const member_id = props.oneOnOneUsers.find((i: any) => i.role == 'member')?.user_id
+  return userStore().entries.find((i: any) => i.user_id == props.coachingLog?.member_id || i.user_id == member_id)
+});
+
+const userLeader = computed(() => {
+  // @ts-ignore
+  const leader_id = props.oneOnOneUsers.find((i: any) => i.role == 'leader')?.user_id
+  return userStore().entries.find((i: any) => i.user_id == props.coachingLog?.leader_id || i.user_id == leader_id)
+});
 
 const memberSignature = computed(() => {
   // @ts-ignore
