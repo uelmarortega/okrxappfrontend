@@ -41,11 +41,10 @@ const oneOnOneSessions = ref([])
 
 // computed
 const computedOneOnOneSessions = computed(() => {
+  const sessions = [...oneOnOneSessions.value];
   // @ts-ignore
-  return oneOnOneSessions.value.sort((a: any, b: any) => {
-    return parseISO(b.session_date).getTime() - parseISO(a.session_date).getTime()
-  })
-})
+  return sessions.sort((a, b) => parseISO(b.session_date).getTime() - parseISO(a.session_date).getTime());
+});
 
 // methods
 function fetch(page = 1) {
