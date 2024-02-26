@@ -120,7 +120,7 @@
       <!-- SUMMARIES AND ACTIONS -->
       <div class="text-center border-t pt-3" v-if="coachingLog">
         <ViewSummary ref="viewSummary" :coachingLog="coachingLog" :oneOnOne="oneOnOne" @download="handleDownload"
-          :busy="busy" />
+          :busy="busy" :oneOnOneUsers="oneOnOneUsers" />
         <Button color="light" size="sm" class="mr-2" @click="handleViewSummary">
           <Fa :icon="['fal', 'file-alt']" class="mr-1" /> View Summary
         </Button>
@@ -145,7 +145,8 @@
     </div>
 
     <div class="fixed" style="opacity: 0;">
-      <SummaryCoaching ref="summaries" v-if="coachingLog" :coachingLog="coachingLog" :oneOnOne="oneOnOne" />
+      <SummaryCoaching ref="summaries" v-if="coachingLog" :coachingLog="coachingLog" :oneOnOne="oneOnOne"
+        :oneOnOneUsers="oneOnOneUsers" />
     </div>
   </div>
 </template>

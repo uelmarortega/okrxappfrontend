@@ -1,5 +1,5 @@
 <template>
-  <div class=" mx-auto">
+  <div class="mx-auto">
     <div class="content">
       <div class="flex flex-wrap">
         <div class="mb-2 w-full md:w-1/2 pr-2">
@@ -177,6 +177,10 @@ const props = defineProps({
     type: Object,
     required: true
   },
+  oneOnOneUsers: {
+    type: Array,
+    required: true
+  },
 })
 
 const coachingLogNo = computed(() => props.coachingLog?.coaching_log_id)
@@ -240,8 +244,19 @@ const nextAgenda = computed(() => {
   return []
 })
 
-const isAcknowledgedLeader = computed(() => props.coachingLog?.leader_acknowledged || false)
-const isAcknowledgedMember = computed(() => props.coachingLog?.member_acknowledged || false)
+const isAcknowledgedLeader = computed(() => {
+  if (props.coachingLog?.leader_acknowledged) {
+    return props.coachingLog?.leader_acknowledged || false
+  }
+  return
+})
+
+const isAcknowledgedMember = computed(() => {
+  if (props.coachingLog?.member_acknowledged) {
+    return props.coachingLog?.member_acknowledged || false
+  }
+  return
+})
 
 const isAcknowledgedLeaderAt = computed(() => {
   if (props.coachingLog?.leader_acknowledged_at) {
@@ -262,8 +277,19 @@ const userMember = computed(() =>
   userStore().entries.find((i: any) => i.user_id == props.coachingLog?.member_id)
 )
 
-const memberSignature = computed(() => userSignatureStore().entries.find((i) => i.user_id == userMember.value?.user_id))
-const leaderSignature = computed(() => userSignatureStore().entries.find((i) => i.user_id == userLeader.value?.user_id))
+const memberSignature = computed(() => {
+  // @ts-ignore
+  const member_id = props.oneOnOneUsers.find((i: any) => i.role == 'member')?.user_id
+  return userSignatureStore().entries.find((i) => i.user_id == userMember.value?.user_id || i.user_id == member_id)
+});
+
+const leaderSignature = computed(() => {
+  // @ts-ignore
+  const leader_id = props.oneOnOneUsers.find((i: any) => i.role == 'leader')?.user_id
+  return userSignatureStore().entries.find((i) => i.user_id == userMember.value?.user_id || i.user_id == leader_id)
+});
+
+
 </script>
 
 <style lang="scss" scoped>

@@ -14,7 +14,7 @@
           </div>
 
           <!-- SUMMARIES -->
-          <SummaryCoaching :coachingLog="coachingLog" />
+          <SummaryCoaching :coachingLog="coachingLog" :oneOnOneUsers="oneOnOneUsers" />
         </div>
       </div>
 
@@ -57,6 +57,10 @@ import SendToEmail from '../SendMailButton.vue'
 const props = defineProps({
   coachingLog: {
     type: Object,
+    required: true
+  },
+  oneOnOneUsers: {
+    type: Array,
     required: true
   },
   busy: {
