@@ -19,7 +19,7 @@
   </div>
 
   <SelectParticipants ref="selectTeamFeedbackUsers" 
-    @exclude-user-ids="winWinFeedbackUsers.map((ff: any) => ff.assignee)"
+    @exclude-user-ids="tsdFeedbackUsers.map((ff: any) => ff.assignee)"
     @submit="handAddFeedbackUsers"
   />
 </template>
@@ -42,7 +42,7 @@ const props = defineProps({
     type: Object as PropType<TsdFeedbackForm>,
     required: true
   },
-  winWinFeedbackUsers: {
+  tsdFeedbackUsers: {
     type: Object,
     required: true
   }
@@ -57,7 +57,7 @@ const canAddAssignees = computed(() => {
 })
 
 const selfAssignUser = computed(() => {
-  let member = props.winWinFeedbackUsers.find(
+  let member = props.tsdFeedbackUsers.find(
     (ff: { is_auto_assign_member: boolean }) => ff.is_auto_assign_member === true
   )
 
@@ -65,18 +65,18 @@ const selfAssignUser = computed(() => {
 })
 
 const teamFeedbackUsers = computed(() => {
-  let feedback_users = props.winWinFeedbackUsers.filter(
-    (ff: { is_auto_assign_member: boolean }) => ff.is_auto_assign_member === false
+  let feedback_users = props.tsdFeedbackUsers.find(
+    (ff: { tsd_feedback_form_id: number }) => ff.tsd_feedback_form_id == props.tsdFeedBackForm.tsd_feedback_form_id
   )
 
-  return feedback_users ?? null
+  return feedback_users ? feedback_users.users : []
 })
 
 function handAddFeedbackUsers(users: User[]) {
-  emit('addFeedbackUsers', users)
+  emit('addFeedbackUsers', {tsd_feedback_form_id: props.tsdFeedBackForm.tsd_feedback_form_id, users: users})
 }
 
-function handRemoveFeedbackUsers(users: User) {
-  emit('removeFeedbackUser', users)
+function handRemoveFeedbackUsers(user: User) {
+  emit('removeFeedbackUser', {tsd_feedback_form_id: props.tsdFeedBackForm.tsd_feedback_form_id, user: user})
 }
 </script>

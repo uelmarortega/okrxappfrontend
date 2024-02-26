@@ -7,14 +7,9 @@
     </h6>
     <div class="space-y-4">
       <div v-if="form.templates.length" class="space-y-4">
-        <FeedbackForm 
-          v-for="tsdFeedbackForm in tsdFeedbackForms" 
-          :key="tsdFeedbackForm.tsd_feedback_form_id"
-          :tsdFeedBackForm="tsdFeedbackForm" 
-          :winWinFeedbackUsers="form.win_win_feedback_forms"
-          @addFeedbackUsers="handleAddTeamFeedbackUser" 
-          @removeFeedbackUser="handleRemoveTeamFeedbackUser" 
-        />
+        <FeedbackForm v-for="tsdFeedbackForm in tsdFeedbackForms" :key="tsdFeedbackForm.tsd_feedback_form_id"
+          :tsdFeedBackForm="tsdFeedbackForm" :tsdFeedbackUsers="form.tsd_feedback_forms"
+          @addFeedbackUsers="handleAddTeamFeedbackUser" @removeFeedbackUser="handleRemoveTeamFeedbackUser" />
       </div>
 
       <div>
@@ -94,7 +89,7 @@ import FeedbackForm from './components/FeedbackForm.vue'
 import type { User } from '@/types/User/User'
 
 //utils
-import { ref, onMounted } from 'vue'
+import { computed } from 'vue'
 
 const props = defineProps({
   form: {
@@ -103,31 +98,47 @@ const props = defineProps({
   }
 })
 
-const tsdFeedbackForms = ref()
 const clientPocOptions = [
   { text: 'HBA User', value: true },
   { text: 'Guest User', value: false }
 ]
 
-function handleRemoveTeamFeedbackUser(user: User) {
-  props.form.win_win_feedback_forms = props.form.win_win_feedback_forms.filter(
-    (ff: { user: any }) => ff.user.user_id !== user.user_id
-  )
+const tsdFeedbackForms = computed(() => {
+  return props.form.templates.find((template: { tsd_feedback_id: number }) => template.tsd_feedback_id.toString() === props.form.tsd_feedback_id)?.tsd_feedback_forms
+})
+
+function handleRemoveTeamFeedbackUser(feedback_user: { tsd_feedback_form_id: number, user: User }) {
+  const feedback_form = props.form.tsd_feedback_forms.find((ff: { tsd_feedback_form_id: number }) => ff.tsd_feedback_form_id === feedback_user.tsd_feedback_form_id)
+  if (feedback_form) {
+    feedback_form.users = feedback_form.users.filter((ff: { user: { user_id: number } }) => ff.user.user_id !== feedback_user.user.user_id)
+  }
 }
 
-function handleAddTeamFeedbackUser(users: User[]) {
-  users.map((user) => {
-    props.form.win_win_feedback_forms.push({
-      assignee: user.user_id,
+function handleAddTeamFeedbackUser(feedback_users: { tsd_feedback_form_id: number, users: User[] }) {
+  const feedback_form = props.form.tsd_feedback_forms.find((ff: { tsd_feedback_form_id: number }) => ff.tsd_feedback_form_id === feedback_users.tsd_feedback_form_id)
+
+  if (feedback_form) {
+    for (const user of feedback_users.users) {
+      const alreadyAdded = feedback_form.assignee.find((assignee: number) => assignee === user.user_id)
+
+      if (alreadyAdded) {
+        continue
+      }
+
+      feedback_form.assignee.push(user.user_id)
+      feedback_form.users.push({ user: user })
+    }
+  } else {
+    props.form.tsd_feedback_forms.push({
+      tsd_feedback_form_id: feedback_users.tsd_feedback_form_id,
+      assignee: feedback_users.users.map((user) => user.user_id),
       is_auto_assign_facilitator: true,
       is_auto_assign_member: false,
       is_enabled: true,
-      user: user
+      users: feedback_users.users.map(user => {
+        return { user: user }
+      })
     })
-  })
+  }
 }
-
-onMounted(() => {
-  tsdFeedbackForms.value = props.form.templates.find((template: { tsd_feedback_id: number }) => template.tsd_feedback_id.toString() === props.form.tsd_feedback_id)?.tsd_feedback_forms
-})
 </script>
