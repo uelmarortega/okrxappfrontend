@@ -12,6 +12,8 @@ import { taskStore } from './task'
 import { authStore } from '../auth'
 
 import type { TaskPriority } from '@/types/Task/TaskPriority'
+import useWeeklyPlanner from '@/composables/pinia/TaskPriority/useWeeklyPlanner'
+import useDraggable from '@/composables/pinia/TaskPriority/useDraggable'
 
 export const taskPriorityStore = defineStore('task_priority', () => {
   const current_date = ref(format(new Date(), 'yyyy-MM-dd'))
@@ -30,14 +32,14 @@ export const taskPriorityStore = defineStore('task_priority', () => {
     }
   })
 
-  const destroy = (id: number, params?: any, abort_controller: any = null) => {
+  const destroy = (id: number, params?: any, abort_controller: AbortController | null = null, immediate: boolean = false) => {
     const task_id = crud.entries.value.find(
       (task_priority: any) => task_priority.task_priority_id == id
     )?.task_id
 
     return new Promise((resolve, reject) => {
       crud
-        .delete(id, params, abort_controller)
+        .delete(id, params, abort_controller, immediate)
         .then(() => {
           /**
            * Get All related task priorities and mark the first earlier task priority as has_catch_up=false
@@ -122,7 +124,7 @@ export const taskPriorityStore = defineStore('task_priority', () => {
   /**
    * Move task priority to specific date
    */
-  function moveToSpecificDate(id: string, form: any, abort_controller: any = null) {
+  function moveToSpecificDate(id: number, form: any, abort_controller: any = null) {
     return new Promise((resolve, reject) => {
       form
         .patch(
@@ -150,5 +152,7 @@ export const taskPriorityStore = defineStore('task_priority', () => {
     delete: destroy,
     sort,
     moveToSpecificDate,
+    ...useWeeklyPlanner(),
+    ...useDraggable(),
   }
 })
