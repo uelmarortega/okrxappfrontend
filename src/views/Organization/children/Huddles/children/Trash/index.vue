@@ -11,7 +11,7 @@
           <h6 class="text-gray-700 font-semibold">
             Huddles
           </h6>
-          
+
           <span class="text-danger ml-2">
             (Deleted)
           </span>
@@ -39,9 +39,6 @@
             <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
               Team Members
             </th>
-            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
-              Frequency
-            </th>
             <th style="width: 110px" class="px-4 py-2 text-gray-700 text-center font-bold text-base">
               Deleted Date
             </th>
@@ -52,9 +49,7 @@
         </template>
         <template v-slot:body="row">
           <td class="border-r border-b text-base py-2 px-4">
-            <router-link :to="{ name: 'huddle', params: { huddle_id: row.huddle_id } }">
-              {{ row.name }}
-            </router-link>
+            {{ row.name }}
           </td>
           <td class="border-r border-b text-base py-2 px-4">
             <p class="whitespace-nowrap" v-if="row.department">
@@ -69,9 +64,6 @@
           </td>
           <td class="border-r border-b text-base py-2 px-4">
             <Members :huddle="row" />
-          </td>
-          <td class="border-r border-b text-base py-2 px-4 text-center">
-            <DaysInput :value="getFrequencyDays(row)" readOnly />
           </td>
           <td class="border-r border-b text-base text-center py-2 px-4 whitespace-nowrap">
             {{ useDateFormatter().formatDateTime(row.deleted_at) }}
@@ -103,7 +95,6 @@ import Button from '@/components/atomic-design/atoms/Button.vue'
 
 // relative components
 import ClientName from './components/ClientName.vue'
-import DaysInput from './components/DaysInput/index.vue'
 import Filters from './components/Filters/index.vue'
 import Members from './components/Members/index.vue'
 import Action from './components/Action.vue'
@@ -145,11 +136,5 @@ function handleWhenLoaded(data: any) {
 
 function mergeLoaded(data: any) {
   huddleStore().merge(data.data)
-}
-
-function getFrequencyDays(huddle: any) {
-  var schedule = huddle.schedule
-
-  return schedule?.frequency_days
 }
 </script>
