@@ -25,8 +25,8 @@ import { ListGroupItem } from 'flowbite-vue'
 import { useRouter } from 'vue-router';
 
 // common components
-import Popper from '@/components/atomic-design/atoms/Popper.vue';
 import Button from '@/components/atomic-design/atoms/Button.vue';
+import Popper from '@/components/atomic-design/atoms/Popper.vue';
 
 const router = useRouter()
 
