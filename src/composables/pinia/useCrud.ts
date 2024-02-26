@@ -282,6 +282,26 @@ export default function useCrud(options: {
     })
   }
 
+  const restore = (
+    id: number,
+  ) => {
+    return new Promise((resolve, reject) => {
+      const object: any = {}
+      object[options.resource.identifier] = id
+
+      axios
+        .post(`${import.meta.env.VITE_BACKEND_URL}/api/${options.resource.path}/${id}/restore`)
+        .then(({ data: { data } }) => {
+          insert(data)
+
+          resolve(data)
+        })
+        .catch((error) => {
+          reject(error)
+        })
+    })
+  }
+
   const listen = (
     id: Number | String
   ): Promise<{ private_channel: Channel; existing?: Boolean }> => {
@@ -404,6 +424,7 @@ export default function useCrud(options: {
     insert,
     merge,
     remove,
+    restore,
     clear,
 
     // Http methods
