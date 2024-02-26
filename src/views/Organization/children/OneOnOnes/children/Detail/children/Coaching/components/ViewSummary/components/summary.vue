@@ -242,10 +242,17 @@ const nextAgenda = computed(() => {
 
 const isAcknowledgedLeader = computed(() => props.coachingLog?.leader_acknowledged || false)
 const isAcknowledgedMember = computed(() => props.coachingLog?.member_acknowledged || false)
-const isAcknowledgedLeaderAt = computed(() => format(parseISO(props.coachingLog?.leader_acknowledged_at), 'd MMM y, h:mm a'))
-const isAcknowledgedMemberAt = computed(() => format(parseISO(props.coachingLog?.member_acknowledged_at), 'd MMM y, h:mm a'))
 
-
+const isAcknowledgedLeaderAt = computed(() => {
+  if (props.coachingLog?.leader_acknowledged_at) {
+    return format(parseISO(props.coachingLog?.leader_acknowledged_at), 'd MMM y, h:mm a')
+  }
+})
+const isAcknowledgedMemberAt = computed(() => {
+  if (props.coachingLog?.member_acknowledged_at) {
+    return format(parseISO(props.coachingLog?.member_acknowledged_at), 'd MMM y, h:mm a')
+  }
+})
 const userLeader = computed(() =>
   userStore().entries.find((i: any) => i.user_id == props.coachingLog?.leader_id)
 )
