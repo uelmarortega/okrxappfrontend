@@ -247,11 +247,13 @@ const isAcknowledgedLeaderAt = computed(() => {
   if (props.coachingLog?.leader_acknowledged_at) {
     return format(parseISO(props.coachingLog?.leader_acknowledged_at), 'd MMM y, h:mm a')
   }
+  return
 })
 const isAcknowledgedMemberAt = computed(() => {
   if (props.coachingLog?.member_acknowledged_at) {
     return format(parseISO(props.coachingLog?.member_acknowledged_at), 'd MMM y, h:mm a')
   }
+  return
 })
 const userLeader = computed(() =>
   userStore().entries.find((i: any) => i.user_id == props.coachingLog?.leader_id)
