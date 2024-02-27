@@ -234,6 +234,11 @@ export default <RouteRecordRaw[]>[
               import('@/views/Organization/children/OneOnOnes/children/List/index.vue')
           },
           {
+            path: 'trash',
+            name: 'one_on_ones.trash',
+            component: () => import('@/views/Organization/children/OneOnOnes/children/Trash/index.vue')
+          },
+          {
             path: 'create',
             name: 'one_on_ones.create',
             component: () =>
