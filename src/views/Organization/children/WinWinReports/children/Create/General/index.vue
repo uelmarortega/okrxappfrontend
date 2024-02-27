@@ -6,7 +6,7 @@
         <label for="review_type" class="text-[.875rem] text-gray-600 font-normal leading-normal">
           Select from template
         </label>
-        <Select v-model="form.tsd_feedback_id" :options="form.templates" />
+        <Select v-model="form.tsd_feedback_id" :options="templateOptions" />
       </div>
 
       <div class="space-y-1">
@@ -164,6 +164,16 @@ const filterMemberByClient = computed(() => {
   }
 })
 
+const templateOptions = computed(() => {
+  return props.form.templates.map((template: { name: string; tsd_feedback_id: string }) => {
+    return { label: template.name, value: template.tsd_feedback_id.toString() }
+  })
+})
+
+const template = computed(() => {
+  return props.form.templates.find((template: any) => template.tsd_feedback_id.toString() === props.form.tsd_feedback_id)
+})
+
 function handleSelectClient(client: any) {
   props.form.client = client
   props.form.client_id = client.organization_id
@@ -183,7 +193,8 @@ function handleSelectEmployee(user: User) {
   employeeFullName.value = user.profile?.full_name!
   selectedUserIds.value.push(user.user_id)
 
-  props.form.win_win_feedback_forms.push({
+  props.form.tsd_feedback_forms.push({
+    tsd_feedback_form_id: template.value.tsd_feedback_forms.find((tsd_feedback_form: { is_auto_assign_member: boolean }) => tsd_feedback_form.is_auto_assign_member === true).tsd_feedback_form_id,
     assignee: user.user_id,
     is_auto_assign_facilitator: false,
     is_auto_assign_member: true,
@@ -197,7 +208,7 @@ function handleRemoveEmployee() {
   props.form.user_id = null
   employeeFullName.value = ''
 
-  props.form.win_win_feedback_forms = props.form.win_win_feedback_forms.filter(
+  props.form.tsd_feedback_forms = props.form.tsd_feedback_forms.filter(
     (ff: { is_auto_assign_member: boolean }) => ff.is_auto_assign_member !== true
   )
 }
@@ -207,20 +218,25 @@ function handleSelectFacilitator(user: User) {
   props.form.facilitator_id = user.user_id
   selectedUserIds.value.push(user.user_id)
 
-  props.form.win_win_feedback_forms.push({
-    assignee: user.user_id,
-    is_auto_assign_facilitator: true,
-    is_auto_assign_member: false,
-    is_enabled: true,
-    user: user
-  })
+  const feedback_form = template.value.tsd_feedback_forms.find((tsd_feedback_form: { is_auto_assign_facilitator: boolean }) => tsd_feedback_form.is_auto_assign_facilitator === true)
+
+  if (feedback_form) {
+    props.form.tsd_feedback_forms.push({
+      tsd_feedback_form_id: feedback_form.tsd_feedback_form_id,
+      assignee: [user.user_id],
+      is_auto_assign_facilitator: true,
+      is_auto_assign_member: false,
+      is_enabled: true,
+      users: [{ user: user }]
+    })
+  }
 }
 
 function handleRemoveFacilitator(user: User) {
   props.form.facilitator = null
   props.form.facilitator_id = null
 
-  props.form.win_win_feedback_forms = props.form.win_win_feedback_forms.filter(
+  props.form.tsd_feedback_forms = props.form.tsd_feedback_forms.filter(
     (ff: { assignee: number }) => ff.assignee !== user.user_id
   )
 }

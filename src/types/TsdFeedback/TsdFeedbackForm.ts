@@ -1,4 +1,5 @@
 import type { TsdFeedbackFormUser } from './TsdFeedbackFormUser'
+import type { Form } from '../Form/Form'
 
 type TsdFeedbackForm = {
   tsd_feedback_form_id: number
@@ -10,6 +11,7 @@ type TsdFeedbackForm = {
   is_auto_assign_facilitator: boolean
   order: number
 
+  form?: Form
   tsd_feedback_form_users?: Array<TsdFeedbackFormUser>
 }
 
