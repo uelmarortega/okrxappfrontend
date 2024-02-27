@@ -7,12 +7,15 @@
 
       <Filters :query="query" />
 
-      <div v-permission="'Huddles.create'" class="ml-3">
-        <RouterLink v-slot="{ href, navigate }" :to="{ name: 'huddles.create' }">
+      <div class="ml-3 flex items-center">
+        <RouterLink v-permission="'Huddles.create'" v-slot="{ href, navigate }" :to="{ name: 'huddles.create' }">
           <Button :href="href" @click="navigate" class="rounded-md py-[0.5rem]" size="xs">
             + Add
           </Button>
         </RouterLink>
+        <div class="ml-2" v-permission="'Huddles.delete-own'">
+          <MoreOptions />
+        </div>
       </div>
     </div>
 
@@ -110,6 +113,7 @@ import Filters from './components/Filters/index.vue'
 import Action from './components/Action.vue'
 import Attendance from './components/Attendance.vue'
 import Members from './components/Members/index.vue'
+import MoreOptions from './components/MoreOptions.vue'
 
 // state
 const table = ref<InstanceType<typeof Table>>()
