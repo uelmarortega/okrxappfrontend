@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-full relative">
+  <div class="min-h-full">
     <div class="flex week-days">
       <PreviousWeekBtn @navigate="navigateToPreviousWeek" />
       <Day class="flex-1" @navigate="navigateToNexWeek" v-for="day in weekDays" :date="day" :key="day.getTime()" />
@@ -9,7 +9,7 @@
       <Backlog ref="backlog" :weekDays="weekDays" :huddle="huddle" />
     </div>
 
-    <div v-if="taskPriorityStore().isWeeklyPlannerBusy" class="absolute h-full w-full z-10 cursor-progress">
+    <div v-if="taskPriorityStore().isWeeklyPlannerBusy" class="absolute h-full w-full z-10 cursor-progress top-0 left-0">
       <div class="absolute-center">
         <Spinner size="10" />
       </div>
