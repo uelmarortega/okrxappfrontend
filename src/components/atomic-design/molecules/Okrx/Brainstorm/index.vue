@@ -13,7 +13,7 @@
   </div>
   <div class="relative" :style="{ opacity: isSorting ? '0.6' : '1' }" v-else>
     <Draggable class="relative min-h-[20px]" :list="okrxs" @sorted="handleSorted" :group="sortGroup" handleButtonTop="5px" 
-      :handleButtonLeft="displayable ? '24px' : ''" identifier-field="okrx_id">
+      :handleButtonLeft="displayable ? '21px' : ''" identifier-field="okrx_id">
       <template v-slot:body="{ item }">
         <div class="flex items-start">
           <ObjectiveDisplayCheckbox v-if="displayable && !readOnly" :okrx="item"
