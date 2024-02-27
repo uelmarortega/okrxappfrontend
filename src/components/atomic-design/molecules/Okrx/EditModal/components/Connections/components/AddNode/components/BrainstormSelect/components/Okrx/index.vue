@@ -2,12 +2,12 @@
   <div class="mb-2 pl-0 pr-3">
     <div class="p-2 border rounded">
       <Radio v-if="isSelectable" v-model="form.recipient_id" :value="String(okrx.okrx_id)">
-        <div class="bg-white border rounded px-1 py-0.5 border-gray-300  w-full">
+        <div class="bg-white border rounded px-1 py-0.5 border-gray-300  w-[92%]">
           <div class="p-1 flex">
             <div>
               <ObjectiveIcon v-tippy="'Objective'" />
             </div>
-            <div class="ml-2 text-sm">{{ okrx.objective_statement }}</div>
+            <div class="ml-2 text-sm whitespace-nowrap overflow-hidden text-ellipsis table-cell">{{ okrx.objective_statement }}</div>
           </div>
         </div>
       </Radio>
