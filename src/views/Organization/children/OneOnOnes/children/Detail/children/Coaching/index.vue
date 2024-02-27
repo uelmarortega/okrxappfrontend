@@ -350,9 +350,6 @@ function handleUpdateSession() {
   if (coachingLog.value) {
     form.value.session_id = props.session?.session_id
     form.value.busy = true
-    if (form.value.set_next_schedule) {
-      form.value.next_schedule_time = '00:00'
-    }
 
     coachingLogStore().patch(Number(coachingLog.value?.coaching_log_id), new Form({ ...form.value }))
       .then(() => {
