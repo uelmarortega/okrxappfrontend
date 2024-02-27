@@ -12,11 +12,16 @@
     </div>
   </div>
   <div class="relative" :style="{ opacity: isSorting ? '0.6' : '1' }" v-else>
-    <Draggable class="relative min-h-[20px]" :list="okrxs" @sorted="handleSorted" :group="sortGroup" handleButtonTop="5px"
-      identifier-field="okrx_id">
+    <Draggable class="relative min-h-[20px]" :list="okrxs" @sorted="handleSorted" :group="sortGroup" handleButtonTop="5px" 
+      :handleButtonLeft="displayable ? '24px' : ''" identifier-field="okrx_id">
       <template v-slot:body="{ item }">
-        <Okrx :okrx="item" :stateFilter="stateFilter" :isIncludeRetired="isIncludeRetired" :readOnly="readOnly"
-          :mode="mode" />
+        <div class="flex items-start">
+          <ObjectiveDisplayCheckbox v-if="displayable && !readOnly" :okrx="item"
+            :okrxDisplayableType="okrxDisplayableType" :okrxDisplayableId="okrxDisplayableId"  
+          />
+          <Okrx :okrx="item" :stateFilter="stateFilter" :isIncludeRetired="isIncludeRetired" :readOnly="readOnly"
+          :mode="mode" :displayable="displayable" />
+        </div>
       </template>
     </Draggable>
     <Create v-if="!readOnly" ref="create" :okrxableId="okrxableId" :okrxableType="okrxableType"
@@ -41,6 +46,7 @@ import Okrx from './components/Okrx/index.vue'
 import Create from './components/Create.vue'
 import Status from '@/enum/modules/okrx/Status'
 import useOkrxSort from '@/composables/utils/Okrx/useOkrxSort'
+import ObjectiveDisplayCheckbox from './components/Okrx/components/ObjectiveStatement/components/ObjectiveDisplayCheckbox.vue'
 
 const props = defineProps({
   okrxableId: {
@@ -64,6 +70,17 @@ const props = defineProps({
   },
   readOnly: {
     type: Boolean
+  },
+  displayable: {
+    type: Boolean
+  },
+  okrxDisplayableId: {
+    type: Number,
+    required: true
+  },
+  okrxDisplayableType: {
+    type: String,
+    required: true
   },
   mode: {
     type: String as PropType<'okrx' | 'okrx-display-team' | 'okrx-display-user'>,

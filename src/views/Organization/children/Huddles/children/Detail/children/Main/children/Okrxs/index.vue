@@ -38,10 +38,12 @@
         <CustomScrollbar v-show="view == 'active'" class="!absolute w-full h-full pr-[5px] border-gray-300">
           <div class="pb-[500px] p-3">
             <Brainstorm v-if="huddle.huddle_id" v-show="filter.okrxable_type === 'team'" ref="huddleBrainstorm"
-              :okrxable-id="huddle.huddle_id" okrxable-type="huddle" :mode="brainstormMode" />
+              :okrxable-id="huddle.huddle_id" okrxable-type="huddle" :mode="brainstormMode" 
+              displayable :okrxDisplayableId="huddle.huddle_id" okrxDisplayableType="huddle" 
+            />
             <Brainstorm v-if="sessionStore().meta?.current_user_id" v-show="filter.okrxable_type === 'user'"
               ref="userBrainstorm" :okrxable-id="sessionStore().meta?.current_user_id" okrxable-type="user"
-              :mode="brainstormMode" />
+              :mode="brainstormMode" displayable :okrxDisplayableId="huddle.huddle_id" okrxDisplayableType="huddle" />
           </div>
         </CustomScrollbar>
         <RetiredOkrxs v-if="view == 'retired'"
