@@ -1,5 +1,5 @@
 <template>
-  <div class="position-relative px-3 text-center">
+  <div class="relative px-3 text-center">
     <span v-if="attendanceRate">
       <b :class="textColor">
         {{ attendanceRate + '%' }}

@@ -16,7 +16,8 @@
             </div>
           </div>
           <div class="flex items-center">
-            <div class="p-3 options on-top relative">
+            <div class="p-3 options relative flex items-center">
+              <Emojis :chat="chat" />
               <OptionsAlternate :chat="chat" />
             </div>
             <div class="relative">
@@ -56,7 +57,7 @@
               <EmojiReactions :chat="chat" />
             </div>
           </div>
-          <div class="p-3">
+          <div class="p-3 options">
             <Emojis :chat="chat" />
           </div>
         </div>
@@ -82,7 +83,7 @@ import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 // relative components
 import Emojis from './components/Emojis/index.vue'
 import EmojiReactions from './components/EmojiReactions/index.vue'
-import OptionsAlternate from './components/Options/IndexAlternate.vue'
+import OptionsAlternate from './components/Options/index.vue'
 
 const props = defineProps({
   chat: {
@@ -171,9 +172,6 @@ watch(() => props.chat, () => {
 
 }
 
-.on-top{
-  z-index: 999;
-}
 .message-break {
   word-break: break-all;
 }

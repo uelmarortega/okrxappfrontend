@@ -2,8 +2,8 @@
   <div class="select-none">
     <Dropdown text="Top" placement="top" class="w-4/5 z-auto">
       <template #trigger>
-        <span class="cursor-pointer options">
-          <Fa :icon="['fass', 'face-smile']" class="text-grey-600 cursor-pointer float-right hover:text-gray-400" />
+        <span class="cursor-pointer">
+          <Fa :icon="['fas', 'face-smile']" class="text-grey-600 cursor-pointer float-right text-gray-400 hover:text-gray-500" />
         </span>
       </template>
 

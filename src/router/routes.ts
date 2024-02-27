@@ -100,6 +100,14 @@ export default <RouteRecordRaw[]>[
                       import(
                         '@/views/Organization/children/Huddles/children/Detail/children/Main/children/Okrxs/index.vue'
                       )
+                  },
+                  {
+                    path: 'weekly_planner',
+                    name: 'huddle.main.weekly_planner',
+                    component: () =>
+                      import(
+                        '@/views/Organization/children/Huddles/children/Detail/children/Main/children/WeeklyPlanner/index.vue'
+                      )
                   }
                 ]
               }

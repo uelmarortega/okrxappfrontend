@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="flex mb-3">
+    <div v-if="!isMinimized" class="flex mb-3">
       <div class="text-slate-400">Observers ({{ memberHuddleUsers.length }})</div>
       <div class="ml-auto">
         <button @click="expanded = !expanded" class="rounded-full h-[25px] w-[25px] bg-white border">
@@ -12,7 +12,7 @@
     <Draggable v-show="expanded" class="relative min-h-[50px]" :list="memberHuddleUsers" @sorted="handleSorted"
       :sort="!readonly" group="huddle_users" identifier-field="huddle_user_id">
       <template v-slot:body="{ item }">
-        <HuddleUser :readonly="readonly" :huddle-user="item" :huddle="huddle" :selectable="false" />
+        <HuddleUser :isMinimized="isMinimized" :readonly="readonly" :huddle-user="item" :huddle="huddle" :selectable="false" />
       </template>
     </Draggable>
 
@@ -48,7 +48,10 @@ const props = defineProps({
   },
   readonly: {
     type: Boolean
-  }
+  },
+  isMinimized: {
+    type: Boolean
+  },
 })
 
 // state
