@@ -1,5 +1,9 @@
 <template>
-  <label class="mb-1 text-gray-600">Client List Linked</label>
+  <label class="flex mb-1 text-gray-600">Client List Linked
+    <div class="items-center relative ml-2" v-if="form.busy">
+        <spinner />
+      </div>
+  </label>
   <SearchSelect
     ref="selectSearch"
     :placeholder="'Select to add to the Client'"
@@ -32,6 +36,7 @@ import { computed, ref, type PropType, onMounted } from 'vue'
 import Swal from 'sweetalert2'
 import {useToast} from 'vue-toast-notification';
 import 'vue-toast-notification/dist/theme-sugar.css';
+import { Spinner } from 'flowbite-vue'
 
 import { organizationStore } from '@/stores/organization/organization'
 
@@ -90,7 +95,8 @@ const enableDisabled = computed(() => {
 const form = ref<Form>(
   new Form({
     organization_id: '',
-    email: ''
+    email: '',
+    eager_loads:null
   })
 )
 
@@ -151,6 +157,7 @@ function updateSelected(value: any) {
 
 onMounted(async () => {
   form.value.fill(props.current_member)
+  form.value.eager_loads = ['organizations']
 })
 </script>
 <style lang="scss">
