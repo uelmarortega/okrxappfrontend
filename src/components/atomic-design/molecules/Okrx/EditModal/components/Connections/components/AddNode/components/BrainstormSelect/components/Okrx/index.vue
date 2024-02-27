@@ -1,29 +1,32 @@
 <template>
-  <div class="mb-2 p-1">
-    <Radio v-if="isSelectable" v-model="form.recipient_id" :value="String(okrx.okrx_id)">
-      <div class="bg-white rounded border border-gray-300  w-full">
-        <div class="p-1 flex">
+  <div class="mb-2 pl-0 pr-3">
+    <div class="p-2 border rounded">
+      <Radio v-if="isSelectable" v-model="form.recipient_id" :value="String(okrx.okrx_id)">
+        <div class="bg-white border rounded px-1 py-0.5 border-gray-300  w-full">
+          <div class="p-1 flex">
             <div>
-              <ObjectiveIcon  v-tippy="'Objective'" />
-            </div>   
+              <ObjectiveIcon v-tippy="'Objective'" />
+            </div>
             <div class="ml-2 text-sm">{{ okrx.objective_statement }}</div>
+          </div>
         </div>
-      </div>
-    </Radio>
-    <div class="flex" v-else>
-      <div v-if="okrx.recipient_id">
-        <Fa :icon="['fal', 'link']" v-tippy="'Contributing to another scoreboard.'"/>
-      </div>
-      <div  class="p-1 flex">
-        <div>
-          <ObjectiveIcon  v-tippy="'Objective'" />
+      </Radio>
+      <div class="flex items-center space-x-2" v-else>
+        <div v-if="okrx.recipient_id">
+          <Fa :icon="['fal', 'link']" v-tippy="'Contributing to another scoreboard.'" />
         </div>
-        <div class="ml-2 text-sm">{{ okrx.objective_statement }}</div>
+        <div class="p-1 flex">
+          <div>
+            <ObjectiveIcon v-tippy="'Objective'" />
+          </div>
+          <div class="ml-2 text-sm">{{ okrx.objective_statement }}</div>
+        </div>
       </div>
     </div>
-    <div class="pt-[0.5rem] pl-[15px] relative before:x-factors-before" v-if="xFactors.length > 0">
-      <XFactor v-for="(x_factor, index) in xFactors" :key="x_factor.okrx_id" :form="form" :class="index === xFactors.length-1 ? 'last-child' : ''" 
-        :isRecipient="isRecipient" :okrx="x_factor" :recipient-scoreboard="okrx" @selected-xfactor="selectedOkrxFinal"/>
+    <div class="pl-[15px] relative x-factors-before" v-if="xFactors.length > 0">
+      <XFactor v-for="(x_factor, index) in xFactors" :key="x_factor.okrx_id" :form="form"
+        :class="index === xFactors.length - 1 ? 'last-child' : ''" :isRecipient="isRecipient" :okrx="x_factor"
+        :recipient-scoreboard="okrx" @selected-xfactor="selectedOkrxFinal" />
     </div>
   </div>
 </template>
@@ -31,16 +34,16 @@
 // npm dependencies
 import { computed, ref, watch, type PropType } from 'vue'
 import { Radio } from 'flowbite-vue'
-  
+
 // store
 import { okrxStore } from '@/stores/okrx/okrx'
-  
+
 // types
 import type { Okrx } from '@/types/Okrx/Okrx'
-  
+
 // enum
 import Status from '@/enum/modules/okrx/Status'
-  
+
 // common components
 import ObjectiveIcon from '@/components/atomic-design/atoms/icons/okrx/Objective.vue'
 
@@ -73,18 +76,18 @@ const props = defineProps({
     type: Object,
     required: true
   },
-  isRecipient:{
+  isRecipient: {
     type: Boolean,
     default: false
   }
 })
 
 const emits = defineEmits(['selected'])
-  
+
 // state
 const isKeyResultVisible = ref(false)
 const isXFactorsVisible = ref(false)
-  
+
 
 // computed
 const okrxId = computed(() => props.okrx.okrx_id)
@@ -93,17 +96,17 @@ const xFactors = computed(() => {
     .entries.filter(
       (entry: any) => {
         let match = entry.type == 'xfactor' && entry.parent_id == okrxId.value
-  
+
         if (props.stateFilter) {
           match = match && props.stateFilter(entry)
         }
-  
+
         if (!props.isIncludeRetired) {
           match = match && entry.status !== Status.Retired
-          }
-          return match
         }
-      ).sort((a: any, b: any) => a.order - b.order)
+        return match
+      }
+    ).sort((a: any, b: any) => a.order - b.order)
 })
 
 const selectedScoreboard = computed(() => {
@@ -112,13 +115,13 @@ const selectedScoreboard = computed(() => {
 
 const isSelectable = computed(() => {
   var is_selectable = props.okrx.okrx_id != selectedScoreboard.value.okrx_id
-    if(!props.isRecipient){
-      is_selectable = is_selectable && !props.okrx.recipient_id
-    }
-    if(selectedScoreboard.value.scoreboard_type === 'lead'){
-      is_selectable = is_selectable && props.okrx.scoreboard_type !== 'lag'
-    }
-    return is_selectable
+  if (!props.isRecipient) {
+    is_selectable = is_selectable && !props.okrx.recipient_id
+  }
+  if (selectedScoreboard.value.scoreboard_type === 'lead') {
+    is_selectable = is_selectable && props.okrx.scoreboard_type !== 'lag'
+  }
+  return is_selectable
 })
 
 watch(
@@ -127,42 +130,42 @@ watch(
     if (props.okrx.key_result_statement) {
       isKeyResultVisible.value = true
     }
-  },{ immediate: true }
+  }, { immediate: true }
 )
-  
+
 watch(
   () => xFactors.value,
   () => {
     if (xFactors.value.length > 0) {
-        isXFactorsVisible.value = true
-      }
-    },{immediate: true}
+      isXFactorsVisible.value = true
+    }
+  }, { immediate: true }
 )
 
-function selectedOkrxFinal(value:any){
-  emits('selected',value)
+function selectedOkrxFinal(value: any) {
+  emits('selected', value)
 }
-  
+
 watch(
   () => props.form.recipient_id,
   () => {
     if (!props.isRecipient) {
-      var scoreboard = okrxStore().entries.find((i:any) => {
-         return i.okrx_id === Number(props.form.recipient_id)
+      var scoreboard = okrxStore().entries.find((i: any) => {
+        return i.okrx_id === Number(props.form.recipient_id)
       })
       emits('selected', scoreboard)
     }
   }
 )
-  </script>
+</script>
 <style scoped>
-.x-factors-before{
+.x-factors-before::before {
   content: '';
   position: absolute;
   top: 0px;
-  width: 1px;
+  width: 0.5px;
   left: 15px;
-  height: 0.5rem;
+  height: calc(100% - 22px);
   background: #d1d3e2;
 }
 </style>

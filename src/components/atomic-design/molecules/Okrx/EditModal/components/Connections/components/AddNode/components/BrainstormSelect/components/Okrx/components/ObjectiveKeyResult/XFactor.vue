@@ -1,5 +1,5 @@
 <template>
-  <div class="relative pl-[15px] pb-2 x-factor-before">
+  <div class="relative pl-[15px] pt-2">
     <div class="p-2 border rounded relative x-factor-card-before">
         <Radio v-if="isSelectable" v-model="form.recipient_id" :value="String(okrx.okrx_id)">
             <div class="bg-white rounded border border-gray-300  w-full">
