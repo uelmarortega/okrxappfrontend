@@ -125,6 +125,8 @@
           <Fa :icon="['fal', 'file-alt']" class="mr-1" /> View Summary
         </Button>
 
+
+
         <div class="inline-block mr-2" v-tooltip.hover
           :title="!isAcknowledged ? 'Coaching log needs to be acknowledged by the leader and member before you can send an email.' : ''">
           <SendToEmail :coachingLog="coachingLog" @send-form="handleSendForm" />
@@ -322,6 +324,9 @@ async function handleStoreSession() {
   form.value.organization_id = authStore().currentOrganization?.organization_id
   form.value.leader_id = oneOnOneUsers.value.find((i: any) => i.role == 'leader')?.user_id
   form.value.member_id = oneOnOneUsers.value.find((i: any) => i.role == 'member')?.user_id
+  if (form.value.set_next_schedule) {
+    form.value.next_schedule_time = '00:00'
+  }
 
   if (!props.session) {
 
@@ -345,6 +350,9 @@ function handleUpdateSession() {
   if (coachingLog.value) {
     form.value.session_id = props.session?.session_id
     form.value.busy = true
+    if (form.value.set_next_schedule) {
+      form.value.next_schedule_time = '00:00'
+    }
 
     coachingLogStore().patch(Number(coachingLog.value?.coaching_log_id), new Form({ ...form.value }))
       .then(() => {
