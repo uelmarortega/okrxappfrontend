@@ -5,12 +5,15 @@
     </div>
     <Switch @change="handleChange" v-model="form.set_next_schedule">Set Schedule</Switch>
 
-    <div class="flex mt-2" v-if="form.set_next_schedule">
+    <div class="flex mt-2 align-items-center" v-if="form.set_next_schedule">
       <FormInput inputClass="text-md !h-[37.9px]" :form="form" field="next_schedule_date" type="date"
         @change="handleChange" class="mr-2" />
       <div>
         <Select @update:model-value="handleChange" :disabled="form.busy" v-model="form.next_schedule_time"
           :options="meetingTimes" size="md" class="text-black" />
+      </div>
+      <div class="text-sm text-danger ml-2 mt-[0.6rem]">
+        {{ nextSessionDateErrorMessage }}
       </div>
     </div>
 
@@ -19,7 +22,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { computed, type PropType } from 'vue'
+import { ref, computed, type PropType, watch } from 'vue'
 import { startOfDay, endOfDay, format, addMinutes } from 'date-fns'
 
 // types
@@ -44,6 +47,7 @@ const props = defineProps({
     type: Object
   }
 })
+const nextSessionDateErrorMessage = ref()
 const emits = defineEmits(['storeSession', 'updateSession'])
 
 const meetingTimes = computed(() => {
@@ -77,5 +81,18 @@ function handleChange() {
     }, 100)
   }
 }
+
+watch(
+  () => [props.form.next_schedule_date, props.form.set_next_schedule],
+  () => {
+    if (props.form.set_next_schedule && !props.form.next_schedule_date) {
+      nextSessionDateErrorMessage.value = 'Please select date and time'
+    } else {
+      nextSessionDateErrorMessage.value = null
+    }
+  },
+  { deep: true }
+)
+
 
 </script>
