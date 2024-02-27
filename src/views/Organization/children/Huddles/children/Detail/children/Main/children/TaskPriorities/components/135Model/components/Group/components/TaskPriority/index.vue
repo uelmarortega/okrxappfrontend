@@ -10,7 +10,7 @@
             <PowerMove class="warning relative" height="20" />
           </div>
           <div v-if="task.type == 'road-block'" class="mr-2" v-tippy="'Road Block'">
-            <RoadBlock class="warning relative" height="20" />
+            <RoadBlockIcon class="warning relative" height="20" />
           </div>
           <div class="cursor-pointer" @click="editTask">
             {{ task.title }}
@@ -44,7 +44,7 @@ import { taskStore } from '@/stores/task/task'
 
 // common components
 import PowerMove from '@/components/atomic-design/atoms/icons/huddle/PowerMove.vue'
-import RoadBlock from '@/components/atomic-design/atoms/icons/huddle/RoadBlock.vue'
+import RoadBlockIcon from '@/components/atomic-design/atoms/icons/task/RoadBlock.vue'
 
 // relative components
 import Options from './components/Options/index.vue'
