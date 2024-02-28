@@ -1,5 +1,5 @@
 <template>
-  <div class="border border-gray-300 bg-white rounded">
+  <div class="border border-gray-300 bg-white rounded w-full">
     <div class="relative xfactor">
       <div class="absolute top-[50%] translate-y-[-50%] left-2">
         <XFactorIcon v-tippy="'XFactor'" />
