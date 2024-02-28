@@ -1,6 +1,8 @@
 <template>
   <div class="flex items-center mr-1">
+    <spinner class="inline-block" v-if="is_busy" />
     <input
+      v-else
       id="default-checkbox"
       type="checkbox"
       value=""
@@ -12,16 +14,18 @@
 </template>
 
 <script setup lang="ts">
+//components
+import { Spinner } from 'flowbite-vue'
+
 //utils
-import { computed, type PropType } from 'vue'
-import useOkrxDisplaySort from '@/composables/utils/Okrx/OkrxDisplay/useOkrxDisplaySort'
+import { computed, ref, type PropType } from 'vue'
 
 // store
 import { okrxDisplayStore } from '@/stores/okrx/okrx_display'
 
 //types
 import type { Okrx } from '@/types/Okrx/Okrx'
-import OkrxDisplayType from '@/enum/modules/okrx/OkrxDisplayType';
+import OkrxDisplayType from '@/enum/modules/okrx/OkrxDisplayType'
 
 const props = defineProps({
   okrx: {
@@ -38,17 +42,24 @@ const props = defineProps({
   }
 })
 
+const is_busy = ref(false)
 const okrx_display = computed(() => {
   return okrxDisplayStore().entries.find(displayed_okrx => displayed_okrx.okrx_id === props.okrx.okrx_id)
 })
 
 function handleOkrxDisplay(event: Event) {
+  is_busy.value = true
   const is_checked = (event.target as HTMLInputElement).checked
   if (is_checked) {
     addToDisplay()
   } else {
     if (okrx_display.value) {
-      okrxDisplayStore().delete(okrx_display.value.okrx_display_id)
+      okrxDisplayStore()
+        .delete(okrx_display.value.okrx_display_id)
+        .catch((e) => {
+          console.error('failed to remove okrx display', e)
+        })
+        .finally(() => is_busy.value = false)
     }
   }
 }
@@ -56,6 +67,35 @@ function handleOkrxDisplay(event: Event) {
 function addToDisplay() {
   const type = props.okrx.okrxable_type === 'huddle' ? OkrxDisplayType.Team : OkrxDisplayType.User
   const owner_id = props.okrx.okrxable_type === 'user' ? props.okrx.okrxable_id : null
-  useOkrxDisplaySort().sort([props.okrx], props.okrxDisplayableId, props.okrxDisplayableType, type, owner_id)
+
+  const sort_data = [{
+    create_new: true,
+    okrx_display_id: props.okrx.okrx_id + '-temporary',
+    okrx_id: props.okrx.okrx_id,
+    okrx_displayable_id: props.okrxDisplayableId,
+    okrx_displayable_type: props.okrxDisplayableType,
+    owner_id: owner_id,
+    type: type,
+    is_children_visible: true,
+    children: [],
+    order: 1,
+  }]
+
+  okrxDisplayStore().sort({
+    sort_data,
+  })
+  .then(({ new_items }: any) => {
+    okrxDisplayStore().merge(new_items)
+    // remove temporary items
+    sort_data.map(i => {
+      if(i.create_new) {
+        okrxDisplayStore().remove(i)
+      }
+    })
+  })
+  .catch((e) => {
+    console.error('failed to add okrx display', e)
+  })
+  .finally(() => is_busy.value = false)
 }
 </script>

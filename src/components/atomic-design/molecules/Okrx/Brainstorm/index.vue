@@ -20,7 +20,7 @@
             :okrxDisplayableType="okrxDisplayableType" :okrxDisplayableId="okrxDisplayableId"  
           />
           <Okrx :okrx="item" :stateFilter="stateFilter" :isIncludeRetired="isIncludeRetired" :readOnly="readOnly"
-          :mode="mode" :displayable="displayable" />
+          :mode="mode" :displayable="displayable" :okrxDisplayableType="okrxDisplayableType" :okrxDisplayableId="okrxDisplayableId" />
         </div>
       </template>
     </Draggable>
@@ -76,11 +76,11 @@ const props = defineProps({
   },
   okrxDisplayableId: {
     type: Number,
-    required: true
+    default: null
   },
   okrxDisplayableType: {
     type: String,
-    required: true
+    default: 'huddle'
   },
   mode: {
     type: String as PropType<'okrx' | 'okrx-display-team' | 'okrx-display-user'>,

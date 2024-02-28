@@ -4,7 +4,7 @@
       id="default-checkbox"
       type="checkbox"
       value=""
-      class="w-4 h-4 text-blue-600 bg-white border-gray-300 rounded focus:ring-blue-300"
+      class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-300"
       v-model="check"
       :disabled="disabled"
     />
