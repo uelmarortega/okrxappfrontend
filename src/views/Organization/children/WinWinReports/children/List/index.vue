@@ -9,12 +9,15 @@
       <!-- Filters -->
       <Filters :query="query" />
 
-      <div v-permission="'WIN:WIN Reports.create'" class="ml-3">
-        <RouterLink v-slot="{ href, navigate }" :to="{ name: 'win_win_reports.create' }">
+      <div class="ml-3 flex items-center">
+        <RouterLink v-permission="'WIN:WIN Reports.create'" v-slot="{ href, navigate }" :to="{ name: 'win_win_reports.create' }">
           <Button :href="href" @click="navigate" class="rounded-md py-[0.5rem]" size="xs">
             + Add
           </Button>
         </RouterLink>
+        <div class="ml-2" v-permission="'WIN:WIN Reports.delete-own'">
+          <MoreOptions />
+        </div>
       </div>
     </div>
     <div class="p-3 pt-0">
@@ -98,6 +101,7 @@ import Filters from './components/Filters/index.vue'
 import WinWinParticipants from './components/WinWinParticipants/index.vue'
 import ClientName from './components/ClientName.vue'
 import Action from './components/Action.vue'
+import MoreOptions from './components/MoreOptions.vue'
 
 // state
 const table = ref<InstanceType<typeof Table>>()

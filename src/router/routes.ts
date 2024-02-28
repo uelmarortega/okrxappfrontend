@@ -398,6 +398,11 @@ export default <RouteRecordRaw[]>[
               import('@/views/Organization/children/WinWinReports/children/List/index.vue')
           },
           {
+            path: 'trash',
+            name: 'win_win_reports.trash',
+            component: () => import('@/views/Organization/children/WinWinReports/children/Trash/index.vue')
+          },
+          {
             path: 'create',
             name: 'win_win_reports.create',
             component: () =>

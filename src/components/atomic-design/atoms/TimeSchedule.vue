@@ -22,8 +22,13 @@ const props = defineProps({
 })
 
 const timeSlot = computed(() => {
-  var date = GetZonedTimeToUtc(props.time, props.time?.start_time)
-  return format(date, 'h:mm	a')
+  try {
+    var date = GetZonedTimeToUtc(props.time, props.time?.start_time)
+    return format(date, 'h:mm	a')
+  } catch (error) {
+    console.error(error)
+    return
+  }
 })
 
 const formattedTime = computed(() => {
