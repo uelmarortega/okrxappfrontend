@@ -1,18 +1,18 @@
 <template>
   <div>
-    <RouterLink target="_blank" :to="sessionRedirect" class="border-b mb-3 flex items-center p-2">
+    <RouterLink target="_blank" :to="sessionRedirect" class="border-b mb-3 flex items-center p-2"
+      :class="{ 'pb-4': session.status == 'pending' || session.status == 'missed' }">
       <div>
         <div class="text-primary">
           {{ formattedDate }}
         </div>
-        <div class="text-gray-500 text-sm">
+        <div class="text-gray-500 text-sm" v-if="session.status != 'missed' && session.status != 'pending'">
           <div v-for="(duration, index)  in milliDuration" :key="index" v-tippy="'Duration'">{{
             useDateFormatter().humanReadableTimeStringV2(duration.time_run_in_milliseconds, "--") }}</div>
         </div>
       </div>
       <div class="ml-auto">
         <div class="flex">
-
 
           <div>
             <div v-if="session.status === 'pending'" class="__pending __report-status">
