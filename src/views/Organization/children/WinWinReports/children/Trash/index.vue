@@ -103,7 +103,7 @@ import Status from '@/components/atomic-design/atoms/Status.vue'
 import TimeSchedule from '@/components/atomic-design/atoms/TimeSchedule.vue'
 
 // relative components
-import Filters from '../List/components/Filters/index.vue'
+import Filters from './components/Filters/index.vue'
 import WinWinParticipants from '../List/components/WinWinParticipants/index.vue'
 import ClientName from '../List/components/ClientName.vue'
 import Action from './components/Action.vue'
