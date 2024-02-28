@@ -85,7 +85,7 @@ import Button from '@/components/atomic-design/atoms/Button.vue'
 
 // relative components
 import ClientName from '../List/components/ClientName.vue'
-import Filters from '../List//components/Filters/index.vue'
+import Filters from './components/Filters/index.vue'
 import Action from './components/Action.vue'
 import OneOnOneParticipants from '../List/components/OneOnOneParticipants/index.vue'
 
