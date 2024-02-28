@@ -6,7 +6,7 @@
     <div class="mt-3">
       <!-- @vue-ignore -->
       <Session :session="session" v-for="session in computedOneOnOneSessions" :key="session" />
-      <div v-if="currentPage < lastPage" class="text-center" v-tippy="'Note: Loading more includes all statuses'">
+      <div v-if="currentPage < lastPage" class="text-center" v-tippy="'Note: Show more includes all statuses'">
         <button v-if="!busy" class="text-muted text-gray-500 underline" @click="loadMore()">{{ leftToLoad }}
           more</button>
       </div>
@@ -49,7 +49,7 @@ const initialSelection = ref('all')
 const selections = [
   { label: 'All', value: 'all' },
   { label: 'Conducted', value: 'conducted' },
-  { label: 'Not Conducted', value: 'not-conducted' },
+  { label: 'Missed', value: 'missed' },
 ]
 
 // computed
@@ -59,14 +59,18 @@ const computedOneOnOneSessions = computed(() => {
   // Filter sessions based on the active selection
   if (initialSelection.value === 'conducted') {
     // @ts-ignore
-    filteredSessions = filteredSessions.filter(session => session.status !== 'pending' && session.status !== 'missed');
-  } else if (initialSelection.value === 'not-conducted') {
+    filteredSessions = filteredSessions.filter(session => session.status === 'completed');
+  } else if (initialSelection.value === 'missed') {
     // @ts-ignore
-    filteredSessions = filteredSessions.filter(session => session.status === 'pending' || session.status === 'missed');
+    filteredSessions = filteredSessions.filter(session => session.status === 'missed');
+  } else {
+    // @ts-ignore
+    filteredSessions = filteredSessions.filter(session => session.status === 'missed' || session.status === 'completed');
   }
   // @ts-ignore
   return filteredSessions.sort((a, b) => parseISO(b.session_date).getTime() - parseISO(a.session_date).getTime());
 });
+
 // methods
 function fetch(page = 1) {
   busy.value = true
