@@ -19,7 +19,7 @@
     :expected-value="'organization_id'"
     :initial-value="''"
     :hidden-entries="current_member?.organizations"
-    :disabled="enableDisabled"
+    :disabled="!enableDisabled"
   />
   <div class="w-[220px] mt-5 h-[150px]">
     <Textarea
