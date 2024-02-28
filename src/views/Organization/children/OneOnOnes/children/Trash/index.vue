@@ -96,9 +96,9 @@ const query = ref({
   trashed: true,
   search: null,
   role: null,
-  order_by: null,
   client_id: null,
-  order_direction: 'ASC',
+  order_by: 'deleted_at',
+  order_direction: 'DESC',
   eager_loads: [
     'oneOnOneUsers',
     'oneOnOneUsers.user',
