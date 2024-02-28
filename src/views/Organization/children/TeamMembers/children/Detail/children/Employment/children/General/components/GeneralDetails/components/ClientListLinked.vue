@@ -92,8 +92,6 @@ const enableDisabled = computed(() => {
     : true
 })
 
-console.log(enableDisabled.value)
-
 const form = ref<Form>(
   new Form({
     organization_id: '',
