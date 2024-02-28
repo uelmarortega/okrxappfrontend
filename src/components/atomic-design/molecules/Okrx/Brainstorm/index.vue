@@ -16,11 +16,9 @@
       :handleButtonLeft="displayable ? '21px' : ''" identifier-field="okrx_id">
       <template v-slot:body="{ item }">
         <div class="flex items-start">
-          <ObjectiveDisplayCheckbox v-if="displayable && !readOnly" :okrx="item"
-            :okrxDisplayableType="okrxDisplayableType" :okrxDisplayableId="okrxDisplayableId"  
-          />
+          <ObjectiveDisplayCheckbox v-if="displayable && !readOnly" :okrx="item"/>
           <Okrx :okrx="item" :stateFilter="stateFilter" :isIncludeRetired="isIncludeRetired" :readOnly="readOnly"
-          :mode="mode" :displayable="displayable" :okrxDisplayableType="okrxDisplayableType" :okrxDisplayableId="okrxDisplayableId" />
+          :mode="mode" :displayable="displayable"/>
         </div>
       </template>
     </Draggable>
@@ -73,14 +71,6 @@ const props = defineProps({
   },
   displayable: {
     type: Boolean
-  },
-  okrxDisplayableId: {
-    type: Number,
-    default: null
-  },
-  okrxDisplayableType: {
-    type: String,
-    default: 'huddle'
   },
   mode: {
     type: String as PropType<'okrx' | 'okrx-display-team' | 'okrx-display-user'>,

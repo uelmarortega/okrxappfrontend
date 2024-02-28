@@ -18,7 +18,7 @@
 import { Spinner } from 'flowbite-vue'
 
 //utils
-import { computed, ref, type PropType } from 'vue'
+import { computed, ref, inject, type PropType } from 'vue'
 
 // store
 import { okrxDisplayStore } from '@/stores/okrx/okrx_display'
@@ -31,17 +31,10 @@ const props = defineProps({
   okrx: {
     type: Object as PropType<Okrx>,
     required: true
-  },
-  okrxDisplayableId: {
-    type: Number,
-    required: true
-  },
-  okrxDisplayableType: {
-    type: String,
-    required: true
   }
 })
 
+const displayable = inject<{okrxDisplayableId: number, okrxDisplayableType: string}>('displayable')
 const is_busy = ref(false)
 const okrx_display = computed(() => {
   return okrxDisplayStore().entries.find(displayed_okrx => displayed_okrx.okrx_id === props.okrx.okrx_id)
@@ -67,35 +60,40 @@ function handleOkrxDisplay(event: Event) {
 function addToDisplay() {
   const type = props.okrx.okrxable_type === 'huddle' ? OkrxDisplayType.Team : OkrxDisplayType.User
   const owner_id = props.okrx.okrxable_type === 'user' ? props.okrx.okrxable_id : null
-
-  const sort_data = [{
-    create_new: true,
-    okrx_display_id: props.okrx.okrx_id + '-temporary',
-    okrx_id: props.okrx.okrx_id,
-    okrx_displayable_id: props.okrxDisplayableId,
-    okrx_displayable_type: props.okrxDisplayableType,
-    owner_id: owner_id,
-    type: type,
-    is_children_visible: true,
-    children: [],
-    order: 1,
-  }]
-
-  okrxDisplayStore().sort({
-    sort_data,
-  })
-  .then(({ new_items }: any) => {
-    okrxDisplayStore().merge(new_items)
-    // remove temporary items
-    sort_data.map(i => {
-      if(i.create_new) {
-        okrxDisplayStore().remove(i)
-      }
+1
+  if (displayable) {
+    console.log('okrxDisplayableId', displayable.okrxDisplayableId)
+    const sort_data = [{
+      create_new: true,
+      okrx_display_id: props.okrx.okrx_id + '-temporary',
+      okrx_id: props.okrx.okrx_id,
+      okrx_displayable_id: displayable.okrxDisplayableId,
+      okrx_displayable_type: displayable.okrxDisplayableType,
+      owner_id: owner_id,
+      type: type,
+      is_children_visible: true,
+      children: [],
+      order: 1,
+    }]
+  
+    okrxDisplayStore().sort({
+      sort_data,
     })
-  })
-  .catch((e) => {
-    console.error('failed to add okrx display', e)
-  })
-  .finally(() => is_busy.value = false)
+    .then(({ new_items }: any) => {
+      okrxDisplayStore().merge(new_items)
+      // remove temporary items
+      sort_data.map(i => {
+        if(i.create_new) {
+          okrxDisplayStore().remove(i)
+        }
+      })
+    })
+    .catch((e) => {
+      console.error('failed to add okrx display', e)
+    })
+    .finally(() => is_busy.value = false)
+  } else {
+    is_busy.value = false
+  }
 }
 </script>

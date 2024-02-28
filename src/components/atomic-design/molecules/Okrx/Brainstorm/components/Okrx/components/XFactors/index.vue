@@ -10,9 +10,7 @@
     >
       <template v-slot:body="{ item }">
         <div class="absolute -left-5 top-2 z-10" v-if="displayable && !readOnly">
-          <ObjectiveDisplayCheckbox :okrx="item"
-          :okrxDisplayableType="okrxDisplayableType" :okrxDisplayableId="okrxDisplayableId"  
-        />
+          <ObjectiveDisplayCheckbox :okrx="item"/>
         </div>
         <xFactorVue :okrx="item" />
       </template>
@@ -66,14 +64,6 @@ const props = defineProps({
   },
   displayable: {
     type: Boolean
-  },
-  okrxDisplayableId: {
-    type: Number,
-    required: true
-  },
-  okrxDisplayableType: {
-    type: String,
-    required: true
   },
   mode: {
     type: String as PropType<'okrx' | 'okrx-display-team' | 'okrx-display-user'>,

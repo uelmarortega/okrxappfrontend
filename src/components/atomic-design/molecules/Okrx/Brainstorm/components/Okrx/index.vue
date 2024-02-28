@@ -10,7 +10,7 @@
 
     <XFactorsVue ref="xFactorsVue" v-if="isXFactorsVisible && !hideXfactors" :xFactors="xFactors"
       :okrxableId="okrx.okrxable_id" :okrxableType="okrx.okrxable_type" :parentId="okrx.okrx_id" :readOnly="readOnly"
-      :mode="mode" :displayable="displayable" :okrxDisplayableType="okrxDisplayableType" :okrxDisplayableId="okrxDisplayableId" />
+      :mode="mode" :displayable="displayable" />
   </div>
 </template>
 <script setup lang="ts">
@@ -51,14 +51,6 @@ const props = defineProps({
   },
   displayable: {
     type: Boolean
-  },
-  okrxDisplayableId: {
-    type: Number,
-    required: true
-  },
-  okrxDisplayableType: {
-    type: String,
-    required: true
   },
   mode: {
     type: String as PropType<'okrx' | 'okrx-display-team' | 'okrx-display-user'>,
