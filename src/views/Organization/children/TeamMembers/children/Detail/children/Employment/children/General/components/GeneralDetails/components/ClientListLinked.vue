@@ -19,7 +19,7 @@
     :expected-value="'organization_id'"
     :initial-value="''"
     :hidden-entries="current_member?.organizations"
-    :disabled="!enableDisabled"
+    :disabled="enableDisabled"
   />
   <div class="w-[220px] mt-5 h-[150px]">
     <Textarea
@@ -83,14 +83,16 @@ const listOfClients = computed(() => {
 })
 
 const enableDisabled = computed(() => {
-  return props.current_member?.current_organization_user?.status == 'deactivated'
+  return props.current_member?.current_organization_user?.status === 'deactivated'
     ? true
-    : listOfClients.value.length > 1
+    : props.current_member.organizations.length > 1
     ? true
     : usePermission().hasPermission('Team Members.update-all')
     ? false
     : true
 })
+
+console.log(enableDisabled.value)
 
 const form = ref<Form>(
   new Form({

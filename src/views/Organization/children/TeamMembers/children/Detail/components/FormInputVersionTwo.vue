@@ -15,6 +15,7 @@
       :autocomplete="autocomplete"
       :readonly="readonly"
       :name="field"
+      :disabled="disabled"
     />
     <div
       class="text-danger text-base w-full py-2 mt-[-10px] rounded"
