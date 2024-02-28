@@ -16,7 +16,7 @@
 
           <div>
             <div v-if="session.status === 'pending'" class="__pending __report-status">
-              Pending
+              On-Schedule
             </div>
             <div v-else-if="session.status === 'missed'" class="__missed __report-status">
               Missed
@@ -56,9 +56,10 @@ const props = defineProps({
 })
 
 const formattedDate = computed(() => {
-  if (!props.session.started_at) {
+  if (props.session.status == 'missed') {
     return format(parseISO(props.session.started_at || props.session.session_date), 'cccc, LLL do, yyyy')
-  } else {
+  }
+  else {
     return format(parseISO(props.session.started_at || props.session.session_date), 'hh:mm a, cccc, LLL do, yyyy')
   }
 })
@@ -84,9 +85,9 @@ const sessionRedirect = computed(() => {
   white-space: nowrap;
 
   &.__pending {
-    color: #ffa953;
-    border: 1px solid #ffa953;
-    background-color: #ffa95329;
+    color: #34d188;
+    border: 1px solid #34d188;
+    background-color: #34d18833;
   }
 
   &.__missed {
