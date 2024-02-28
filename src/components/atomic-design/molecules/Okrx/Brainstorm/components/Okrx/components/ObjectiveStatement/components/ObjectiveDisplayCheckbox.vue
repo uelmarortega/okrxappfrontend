@@ -62,7 +62,6 @@ function addToDisplay() {
   const owner_id = props.okrx.okrxable_type === 'user' ? props.okrx.okrxable_id : null
 1
   if (displayable) {
-    console.log('okrxDisplayableId', displayable.okrxDisplayableId)
     const sort_data = [{
       create_new: true,
       okrx_display_id: props.okrx.okrx_id + '-temporary',

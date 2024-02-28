@@ -93,7 +93,6 @@ const canAddBelow = computed(() => {
 
 // methods
 function addWaypoint(waypoint: any) {
-  console.log('waypoint', waypoint)
   var form = new Form({
     name: 'Way Point',
     value: waypoint.value,
