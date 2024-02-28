@@ -55,9 +55,13 @@ const props = defineProps({
   }
 })
 
-const formattedDate = computed(() =>
-  format(parseISO(props.session.started_at || props.session.session_date), 'hh:mm a, cccc, LLL do, yyyy')
-)
+const formattedDate = computed(() => {
+  if (!props.session.started_at) {
+    return format(parseISO(props.session.started_at || props.session.session_date), 'cccc, LLL do, yyyy')
+  } else {
+    return format(parseISO(props.session.started_at || props.session.session_date), 'hh:mm a, cccc, LLL do, yyyy')
+  }
+})
 
 // @ts-ignore
 const milliDuration = computed(() => props.session?.timers.filter(i => i.timerable_id === props.session.session_id))
