@@ -808,6 +808,14 @@ export default <RouteRecordRaw[]>[
                   )
               },
               {
+                path: 'scoreboard',
+                name: 'member.scoreboard',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/TeamMembers/children/Detail/children/Okrx/index.vue'
+                  )
+              },
+              {
                 path: 'employment',
                 name: 'member.employment',
                 component: () =>
