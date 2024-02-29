@@ -33,10 +33,16 @@
               Facilitator
             </th>
             <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+              Schedule
+            </th>
+            <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
               Members
             </th>
             <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
               Action Items
+            </th>
+            <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+              Status
             </th>
             <th style="width: 110px" class="px-4 py-2 text-gray-700 text-center font-bold text-base">
               Deleted Date
@@ -61,11 +67,20 @@
           <td class="border-r border-b text-base py-2 px-4">
             <MemberListView :members="row.retrospective_facilitators" :moduleType="'retrospective'" />
           </td>
+          <td class="border-r border-b text-center py-2 px-4">
+            <p class="whitespace-nowrap text-center" v-if="row.schedule">
+              {{ useDateFormatter().formatDate(row.schedule.start_date) }}
+            </p>
+            <div v-else class="text-muted">No Schedule</div>
+          </td>
           <td class="border-r border-b text-base text-center py-2 px-4">
             {{ row.retrospective_users_count }}
           </td>
           <td class="border-r border-b text-base text-center py-2 px-4">
             {{ row.retrospective_action_items_count }}
+          </td>
+          <td class="border-r border-b text-base py-2 px-4 text-center">
+            <Status :retrospective="row" />
           </td>
           <td class="border-r border-b text-base text-center py-2 px-4 whitespace-nowrap">
             {{ useDateFormatter().formatDateTime(row.deleted_at) }}
@@ -99,6 +114,7 @@ import MemberListView from '@/components/atomic-design/molecules/MemberListView/
 // relative components
 import Filters from './components/Filters/index.vue'
 import Action from './components/Action.vue'
+import Status from '../List/components/Status.vue'
 
 // state
 const table = ref<InstanceType<typeof Table>>()
