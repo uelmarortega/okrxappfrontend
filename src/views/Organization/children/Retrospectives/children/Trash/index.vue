@@ -69,7 +69,7 @@
           </td>
           <td class="border-r border-b text-center py-2 px-4">
             <p class="whitespace-nowrap text-center" v-if="row.schedule">
-              {{ useDateFormatter().formatDate(row.schedule.start_date) }}
+              {{ useDateFormatter().formatDateTime(row.schedule.start_date + ' ' + (row.schedule.start_time || '')) }}
             </p>
             <div v-else class="text-muted">No Schedule</div>
           </td>
