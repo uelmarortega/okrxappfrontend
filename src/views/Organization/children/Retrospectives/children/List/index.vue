@@ -10,7 +10,8 @@
       <Filters :query="query" />
 
       <div class="ml-3 flex items-center">
-        <RouterLink v-permission="'Retrospectives.create'" v-slot="{ href, navigate }" :to="{ name: 'retrospectives.create' }">
+        <RouterLink v-permission="'Retrospectives.create'" v-slot="{ href, navigate }"
+          :to="{ name: 'retrospectives.create' }">
           <Button :href="href" @click="navigate" class="rounded-md py-[0.5rem]" size="xs">
             + Add
           </Button>
@@ -67,8 +68,9 @@
           </td>
           <td class="border-r border-b text-base py-2 px-4">
             <p class="whitespace-nowrap text-center" v-if="row.schedule">
-              {{ useDateFormatter().formatDate(row.schedule.start_date) }}
+              {{ useDateFormatter().formatDateTime(row.schedule.start_date + ' ' + (row.schedule.start_time || '')) }}
             </p>
+            <div v-else class="text-muted">No Schedule</div>
           </td>
           <td class="border-r border-b text-base text-center py-2 px-4">
             {{ row.retrospective_users_count }}
@@ -77,9 +79,7 @@
             {{ row.retrospective_action_items_count }}
           </td>
           <td class="border-r border-b text-base py-2 px-4 text-center">
-            <p class="whitespace-nowrap text-center" v-if="row.schedule">
-              <Status :retrospective="row" />
-            </p>
+            <Status :retrospective="row" :schedule="row.schedule" />
           </td>
           <td class="border-r border-b text-base py-2 px-4 text-center">
             <Action :retrospective="row" @removed="reload" />
@@ -115,7 +115,7 @@ import Status from './components/Status.vue'
 import MoreOptions from './components/MoreOptions.vue'
 
 // states
-const table = ref<InstanceType < typeof Table>>()
+const table = ref<InstanceType<typeof Table>>()
 const route = useRoute()
 const router = useRouter()
 const noData = ref(false)

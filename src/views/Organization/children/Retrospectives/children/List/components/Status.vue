@@ -1,6 +1,6 @@
 <template>
   <div :class="parseStatus(status)" class="__report-status">
-    {{ status == SessionStatus.Ended ? 'completed' : (status == SessionStatus.Pending ? 'on-schedule' : status) }}
+    {{ status == SessionStatus.Ended ? 'completed' : (status == SessionStatus.Pending ? (schedule ? 'on-schedule' : 'on-hold') : status) }}
   </div>
 </template>
 
@@ -15,13 +15,17 @@ import SessionStatus from '@/enum/modules/session/SessionStatus'
 import type { Retrospective } from '@/types/Retrospective/Retrospective';
 import useSession from '@/composables/utils/Session/useSession';
 import Model from '@/enum/modules/Model';
+import type { Schedule } from '@/types/Schedule/Schedule';
 
 
 const props = defineProps({
   retrospective: {
     type: Object as PropType<Retrospective>,
     required: true
-  }
+  },
+  schedule: {
+    type: Object as PropType<Schedule>,
+  },
 })
 
 // computed
