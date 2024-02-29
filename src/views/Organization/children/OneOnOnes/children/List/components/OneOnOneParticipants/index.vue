@@ -35,14 +35,14 @@ const oneOnOneUsers = computed((): any => {
       (i: any) => i.one_on_one_id === props.oneOnOne.one_on_one_id && i.role == 'leader'
     )
 
-    items.push(leader)
+    if (leader) items.push(leader)
   }
 
   if (props.role == 'member') {
     var member = oneOnOneUserStore().entries.find(
       (i: any) => i.one_on_one_id === props.oneOnOne.one_on_one_id && i.role == 'member'
     )
-    items.push(member)
+    if (member) items.push(member)
   }
 
   if (props.role == 'observer') {
