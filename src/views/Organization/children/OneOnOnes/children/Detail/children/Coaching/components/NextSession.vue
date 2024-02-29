@@ -22,7 +22,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed, type PropType, watch, onMounted } from 'vue'
+import { ref, computed, type PropType, watch} from 'vue'
 import { startOfDay, endOfDay, format, addMinutes } from 'date-fns'
 
 // types
