@@ -633,6 +633,11 @@ export default <RouteRecordRaw[]>[
               import('@/views/Organization/children/Retrospectives/children/List/index.vue')
           },
           {
+            path: 'trash',
+            name: 'retrospectives.trash',
+            component: () => import('@/views/Organization/children/Retrospectives/children/Trash/index.vue')
+          },
+          {
             path: 'create',
             name: 'retrospectives.create',
             component: () =>
