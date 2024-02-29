@@ -4,77 +4,77 @@
           {{ coreValue.title }}
       </td>
       <td v-for="option in options" :key="option.value" class="text-center border-r border-b text-base py-2 px-4">
-          <div :id="'core-value-'+coreValue.core_value_id+'-'+option.value+'-'+user.user_id">
+          <div v-tippy="option.value">
               <b-form-radio :name="'core-value-'+coreValue.core_value_id+'-'+'-'+user.user_id" :disabled="disabled" class="ml-2" v-model="selected" :value="option.value"></b-form-radio>
           </div>
-
-          <b-tooltip :target="'core-value-'+coreValue.core_value_id+'-'+option.value+'-'+user.user_id" triggers="hover" noninteractive>
-              {{ option.value }}
-          </b-tooltip>
       </td>
   </tr>
 </template>
-<script>
-export default {
-  props: {
-      coreValue: {
-          type: Object,
-          required: true
-      },
-      validate: {
-          type: Boolean,
-      },
-      userResponses: {
-          type: Array,
-          required: true
-      },
-      disabled: {
-          type: Boolean,
-      },
-      user: {
-          type: Object,
-          required: true
-      },
-  },
-  computed: {
-      options() {
-          var options = []
-          for(var i = 1; i <= 10; i++) {
-              options.push({
-                  text: i,
-                  value: i
-              })
-          }
+<script setup lang="ts">
+// npm dependencies
+import { computed, onMounted, ref, watch, type PropType } from 'vue';
 
-          return options
-      },
-      currentValue() {
-          return this.userResponses.find(i => i.core_value_id == this.coreValue.core_value_id)
-      },
-  },
-  data: () => ({
-      selected: null
-  }),
-  methods: {
-      getValue() {
-          return {
-              core_value_id: this.coreValue.core_value_id,
-              value: this.selected,
-          }
-      },
-  },
-  mounted() {
-      this.$emit('updated', this.getValue())
-      this.selected = this.currentValue?.value
-  },
-  watch: {
-      selected: {
-          handler: function() {
-              this.$emit('updated', this.getValue())
-          }
-      },
-  },
+// custom types
+import type { CoreValue } from '@/types/CoreValue/CoreValue';
+
+const props = defineProps({
+    coreValue: {
+        type: Object as PropType<CoreValue>,
+        required: true
+    },
+    validate: {
+        type: Boolean,
+    },
+    userResponses: {
+        type: Array as PropType<any[]>,
+        required: true
+    },
+    disabled: {
+        type: Boolean,
+    },
+    user: {
+        type: Object,
+        required: true
+    },
+})
+
+const emits = defineEmits(['updated'])
+
+// refs
+const selected = ref(null)
+
+// computed
+const options = computed(() => {
+    var options = []
+    for(var i = 1; i <= 10; i++) {
+        options.push({
+            text: i,
+            value: i
+        })
+    }
+
+    return options
+})
+const currentValue = computed(() => {
+    return props.userResponses.find(i => i.core_value_id == props.coreValue.core_value_id)
+})
+
+// functions
+function getValue() {
+    return {
+        core_value_id: props.coreValue.core_value_id,
+        value: selected.value,
+    }
 }
+
+onMounted(() => {
+    emits('updated', getValue())
+    selected.value = currentValue.value?.value
+})
+
+watch(() => selected.value, () => {
+    emits('updated', getValue())
+})
 </script>
 <style lang="scss" scoped>
 .has-error {
