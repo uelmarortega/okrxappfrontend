@@ -1,13 +1,13 @@
 <template>
   <div class="h-full">
-    <pre>prev month from:: {{ getPrevMonthFrom }}</pre>
+    <!-- <pre>prev month from:: {{ getPrevMonthFrom }}</pre>
     <pre>prev month to:: {{ getPrevMonthTo }}</pre>
     <br>
     <pre>prev week from:: {{ getPrevWeekFrom }}</pre>
     <pre>prev week to:: {{ getPrevWeekTo }}</pre>
 
 
-    <pre>prev range::: {{ prevRange }}</pre>
+    <pre>prev range::: {{ prevRange }}</pre> -->
 
     <div class="p-3 page-report">
       <div class="flex items-center mb-4 relative z-2">
@@ -24,6 +24,35 @@
       </div>
 
       <div class="pt-0">
+
+        <div class="flex mb-2 items-center mb-3">
+          <h6 class="font-regular">Meeting Rooms</h6>
+          <div class="relative flex ml-2">
+            <Input v-model="query.search"
+              class="text-sm border border-gray-300 rounded-md py-2 px-3 focus:ring focus:ring-blue-300 focus:border-blue-300 pr-7"
+              placeholder="Search 1:1 or Name" :debounce="500" style="width: 240px" />
+            <div class="absolute inset-y-0 right-2 flex items-center">
+              <Fa :icon="['fal', 'search']" class="text-gray-600" />
+            </div>
+          </div>
+
+          <div class="ml-auto flex items-center">
+            <ButtonGroup v-model="query.role" :options="roleFilter" size="sm" class="mr-3" />
+            <Select @update:model-value="handleSort" :options="sortFilter" size="sm" hasAppended />
+            <div class="input-group-append">
+              <Button color="light" class="rounded-none rounded-r-md py-[0.45rem]" @click="switchOrder">
+                {{ query.order_direction }}
+              </Button>
+            </div>
+          </div>
+
+        </div>
+
+
+
+
+
+
         <Table v-if="!noData" ref="table" :query="query" :ajaxUrl="'one_on_ones'" identifierField="one_on_one_id"
           @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded" :tableClass="'reports-huddle-table'">
           <template v-slot:header>
@@ -87,6 +116,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { computed, ref, watch, onMounted } from 'vue'
+import { Button } from 'flowbite-vue'
 import {
   format,
   endOfWeek,
@@ -102,6 +132,9 @@ import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 // common components
 import Table from '@/components/atomic-design/molecules/Table.vue'
 import TimeSchedule from '@/components/atomic-design/atoms/TimeSchedule.vue'
+import Input from '@/components/atomic-design/atoms/Input.vue'
+import ButtonGroup from '@/components/atomic-design/atoms/ButtonGroups.vue'
+import Select from '@/components/atomic-design/atoms/Select.vue'
 
 // relative components
 import Filters from './components/Filters/index.vue'
@@ -113,7 +146,6 @@ const table = ref<InstanceType<typeof Table>>()
 const noData = ref(false)
 const activeView = ref('all-time')
 const isLoading = ref(false)
-const previousData = ref(null)
 
 const query = ref({
   search: null,
@@ -124,6 +156,7 @@ const query = ref({
   department_ids: null,
   frequencies: null,
   statuses: null,
+  role: null,
 
   session_date_range: {
     from: null,
@@ -143,6 +176,18 @@ const query = ref({
   ],
   eager_load_counts: ["completedOneOnOneSessions"],
 })
+
+const roleFilter = computed(() => [
+  { label: 'All', value: null },
+  { label: 'Leader', value: 'leader' },
+  { label: 'Member', value: 'member' },
+  { label: 'Observer', value: 'observer' }
+])
+const sortFilter = computed(() => [
+  { label: 'Sort By Field', value: null },
+  { label: 'Name', value: 'name' },
+  { label: 'Client', value: 'client' }
+])
 
 const oneOnOneStatistic = computed(() => oneOnOneStore().statisticNumbers)
 
@@ -240,7 +285,13 @@ function fetchPrevStatisticNumbers() {
   })
 }
 
+function handleSort(sort: any) {
+  query.value.order_by = sort
+}
 
+function switchOrder() {
+  query.value.order_direction = query.value.order_direction == 'ASC' ? 'DESC' : 'ASC'
+}
 
 watch(
   query,

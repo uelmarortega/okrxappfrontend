@@ -187,6 +187,8 @@ import {
   faArrowsUpDownLeftRight as fasArrowsUpDownLeftRight,
   faCircleStop as faCircleStopSolid,
   faAlarmPlus as faAlarmPlusSolid,
+  faCaretUp as faCaretUpSolid,
+  faCaretDown as faCaretDownSolid
 } from '@fortawesome/pro-solid-svg-icons'
 
 import {
@@ -388,6 +390,8 @@ library.add(
   faCalendarCircleUser,
   faCalendarPen,
   faArrowRightArrowLeft,
+  faCaretUpSolid,
+  faCaretDownSolid,
 )
 
 export default {

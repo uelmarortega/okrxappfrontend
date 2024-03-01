@@ -1,5 +1,4 @@
 <template>
-  <pre>conducted prev data:: {{ getPrevConducted }}</pre>
   <div class="flex flex-row justify-content-between displays p-3 mb-4 bg-white border border-b bg-[#F9FAFC] rounded-md">
     <NumberHolder :value="statistics?.one_on_ones_count" :loading="isLoading" value-class="midnight"
       :style="{ cursor: 'pointer' }" :activeView="activeView">
@@ -22,7 +21,7 @@
       </div>
     </NumberHolder>
     <NumberHolder :value="statistics?.missed_sessions_count" :loading="isLoading" value-class="midnight"
-      :stats-type="'missed'" :style="{ cursor: 'pointer' }" :activeView="activeView">
+      :percentage="getPrevMissed" :stats-type="'missed'" :style="{ cursor: 'pointer' }" :activeView="activeView">
       <div slot="label" class="flex items-center justify-end" :style="{ columnGap: '5px' }">
         <Fa :icon="['fal', 'info-circle']" class="text-primary" v-tippy="{
           content: `<div class='text-center text-sm'>Total number of 1:1s missed based on </br> their scheduled date</div>`,
@@ -114,5 +113,23 @@ const getPrevConducted = computed(() => {
 
   return conducted
 })
+
+const getPrevMissed = computed(() => {
+  const missed = ((props.statistics?.missed_sessions_count -
+    previousData.value?.missed_sessions_count) /
+    previousData.value?.missed_sessions_count) *
+    100;
+
+  return missed
+})
+
+// const getPrevAverageSession = computed(() => {
+//   const average = ((props.statistics?.conducted_sessions_count -
+//     previousData.value?.conducted_sessions_count) /
+//     previousData.value?.conducted_sessions_count) *
+//     100;
+
+//   return conducted
+// })
 
 </script>

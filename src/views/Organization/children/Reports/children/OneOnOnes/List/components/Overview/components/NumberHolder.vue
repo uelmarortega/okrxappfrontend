@@ -1,6 +1,5 @@
 <template>
   <div :class="`${borderClass}`" class="w-[320px]" style="padding: 16px 18px">
-    <pre>{{ activeView }}</pre>
     <div class="!text-right">
       <div v-if="loading" class="flex justify-end mb-[0.4rem]">
         <Spinner size="10" />
@@ -8,30 +7,30 @@
       <h2 v-else class="mb-0">
         <div class="flex items-center justify-end">
           <div v-if="statsType != 'missed'">
-            <Fa :icon="['fal', 'chevron-down']" class="mr-2 text-[15px] text-danger" v-if="percentage < 0 &&
+            <Fa :icon="['fas', 'caret-down']" class="mr-2 text-[15px] text-danger" v-if="percentage < 0 &&
               percentage &&
-              activeView != 'all' &&
+              activeView != 'all-time' &&
               activeView != 'custom'
               " />
-            <Fa :icon="['fal', 'chevron-up']" class="mr-2 text-[15px] text-success" v-if="percentage > 0 &&
+            <Fa :icon="['fas', 'caret-up']" class="mr-2 text-[15px] text-success" v-if="percentage > 0 &&
               percentage &&
-              activeView != 'all' &&
+              activeView != 'all-time' &&
               activeView != 'custom'
               " />
           </div>
           <div v-else>
-            <Fa :icon="['fal', 'chevron-up']" class="mr-2 text-[15px] text-danger" v-if="percentage > 0 &&
+            <Fa :icon="['fas', 'caret-up']" class="mr-2 text-[15px] text-danger" v-if="percentage > 0 &&
               percentage &&
-              activeView != 'all' &&
+              activeView != 'all-time' &&
               activeView != 'custom'
               " />
-            <Fa :icon="['fal', 'chevron-down']" class="mr-2 text-[15px] text-success" v-if="percentage < 0 &&
+            <Fa :icon="['fas', 'caret-down']" class="mr-2 text-[15px] text-success" v-if="percentage < 0 &&
               percentage &&
-              activeView != 'all' &&
+              activeView != 'all-time' &&
               activeView != 'custom'
               " />
           </div>
-          <span style="font-size: 13px" class="mr-2" v-if="percentage && activeView != 'all' && activeView != 'custom'
+          <span style="font-size: 13px" class="mr-2" v-if="percentage && activeView != 'all-time' && activeView != 'custom'
             ">
             {{ statsType == "missed" && percentage < 0 ? "-" : "" }} {{ formatPercentage }}</span>
               <span :class="`text-${valueClass}`" class="font-medium text-[32px]">{{
