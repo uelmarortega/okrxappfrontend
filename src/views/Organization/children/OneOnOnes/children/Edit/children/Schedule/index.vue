@@ -7,10 +7,15 @@
       </div>
       <div class="space-y-2">
         <label for="date_time" class="text-[.875rem] leading-normal text-gray-600 font-normal">
-          Time
+          Date and Time
         </label>
         <div class="flex items-start space-x-2" id="date_time">
-          <TimeSelect @change="updateSchedule" v-model:start-time="form.start_time" v-model:end-time="form.end_time" />
+          <div class="">
+            <DatePicker @dayClick="updateSchedule" :form="form" field="start_date" :expanded="false" :min-date="new Date(form.start_date)" />
+          </div>
+          <div class="">
+            <TimeSelect @change="updateSchedule" v-model:start-time="form.start_time" v-model:end-time="form.end_time" />
+          </div>
         </div>
       </div>
       <div class="space-y-2">
