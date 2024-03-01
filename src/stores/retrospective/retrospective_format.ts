@@ -12,7 +12,7 @@ export const retrospectiveFormatStore = defineStore('retrospective_format', () =
     allowComplexProps: false,
     seedRelatedModels: (retrospective_format) => {
       if (retrospective_format.retrospective_tabs) {
-        retrospectiveTabStore().merge(retrospective_format.retrospective_tabs)
+        retrospectiveTabStore().insert(retrospective_format.retrospective_tabs)
       }
     }
   })
