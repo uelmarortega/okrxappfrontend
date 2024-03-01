@@ -1,4 +1,5 @@
 <template>
+  <pre>conducted prev data:: {{ getPrevConducted }}</pre>
   <div class="flex flex-row justify-content-between displays p-3 mb-4 bg-white border border-b bg-[#F9FAFC] rounded-md">
     <NumberHolder :value="statistics?.one_on_ones_count" :loading="isLoading" value-class="midnight"
       :style="{ cursor: 'pointer' }" :activeView="activeView">
@@ -11,7 +12,7 @@
       </div>
     </NumberHolder>
     <NumberHolder :value="statistics?.conducted_sessions_count" :loading="isLoading" value-class="midnight"
-      :style="{ cursor: 'pointer' }" :activeView="activeView">
+      :percentage="getPrevConducted" :style="{ cursor: 'pointer' }" :activeView="activeView">
       <div slot="label" class="flex items-center justify-end" :style="{ columnGap: '5px' }">
         <Fa :icon="['fal', 'info-circle']" class="text-primary" v-tippy="{
           content: `<div class='text-center text-sm'>Total number of 1:1s being conducted on </br> their scheduled date</div>`,
@@ -71,6 +72,10 @@ import { computed } from 'vue';
 
 // relative components
 import NumberHolder from './components/NumberHolder.vue'
+import type { previousDay } from 'date-fns';
+
+// store
+import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 
 const props = defineProps({
   activeView: {
@@ -83,20 +88,10 @@ const props = defineProps({
   isLoading: {
     type: Boolean,
   },
-  conductedPercentage: {
-    type: Number,
-    required: false,
-  },
-  missedPercentage: {
-    type: Number,
-    required: false,
-  },
-  averageSessionPercentage: {
-    type: Number,
-    required: false,
-  },
 })
 
+
+const previousData = computed(() => oneOnOneStore().previousStatisticNumbers)
 
 const getStatsAverageSession = computed(() => {
   const hours = Math.floor(
@@ -111,11 +106,13 @@ const getStatsAverageSession = computed(() => {
   return `${formattedHrs}h ${formattedMins}m`;
 })
 
-// const getPrevConducted = computed(() => {
-//   const conducted =         ((props.statistics.conducted_sessions_count -
-//           this.previousData.conducted_sessions_count) /
-//           this.previousData.conducted_sessions_count) *
-//         100;
-// })
+const getPrevConducted = computed(() => {
+  const conducted = ((props.statistics?.conducted_sessions_count -
+    previousData.value?.conducted_sessions_count) /
+    previousData.value?.conducted_sessions_count) *
+    100;
+
+  return conducted
+})
 
 </script>

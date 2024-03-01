@@ -104,7 +104,7 @@ function customDateFilter(value: any) {
   })
 }
 
-watch([() => view.value, () => oneOnOneStore().startOfWeek, () => oneOnOneStore().currentMonth, () => oneOnOneStore().currentDate], ([viewValue]) => {
+watch([() => view.value, () => oneOnOneStore().startOfWeek, () => oneOnOneStore().currentMonth, () => oneOnOneStore().currentDate, () => props.query], ([viewValue]) => {
 
   let fromDate, toDate;
   switch (viewValue) {
@@ -132,7 +132,9 @@ watch([() => view.value, () => oneOnOneStore().startOfWeek, () => oneOnOneStore(
 
   //emit active filter
   console.log("view update", viewValue)
+  console.log("view range", props.query)
   emits('view', viewValue)
+
 }, { deep: true });
 
 </script>

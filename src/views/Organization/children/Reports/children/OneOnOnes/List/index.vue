@@ -162,10 +162,11 @@ const prevRange = computed(() => {
       return;
   }
 
-  let session_date_range = JSON.stringify({
+  let session_date_range = {
     "from": fromDate,
     "to": toDate
-  });
+  };
+
   return session_date_range
 })
 
@@ -207,13 +208,10 @@ function fetchOneOnOneStatisticNumbers() {
     frequencies: query.value.frequencies,
     statuses: query.value.statuses,
 
-    session_date_range: {
-      from: query.value.session_date_range?.from,
-      to: query.value.session_date_range?.to,
-    },
+    session_date_range: query.value.session_date_range
   }
 
-  console.log("payload", computedNumbers)
+  console.log("payload", query)
 
   oneOnOneStore().fetchOneOnOneStatisticNumbers(computedNumbers).then(() => {
     isLoading.value = false
@@ -239,7 +237,6 @@ function fetchPrevStatisticNumbers() {
 
   oneOnOneStore().fetchPreviousOneOnOneStatisticNumbers(computedNumbers).then(() => {
     isLoading.value = false
-
   })
 }
 

@@ -8,28 +8,28 @@
       <h2 v-else class="mb-0">
         <div class="flex items-center justify-end">
           <div v-if="statsType != 'missed'">
-            <i class="fa-solid fa-caret-down mr-2" style="font-size: 15px; color: #ff4e66" v-if="percentage < 0 &&
+            <Fa :icon="['fal', 'chevron-down']" class="mr-2 text-[15px] text-danger" v-if="percentage < 0 &&
               percentage &&
               activeView != 'all' &&
               activeView != 'custom'
-              "></i>
-            <i class="fa-solid fa-caret-up mr-2" style="font-size: 15px; color: #34d188" v-if="percentage > 0 &&
+              " />
+            <Fa :icon="['fal', 'chevron-up']" class="mr-2 text-[15px] text-success" v-if="percentage > 0 &&
               percentage &&
               activeView != 'all' &&
               activeView != 'custom'
-              "></i>
+              " />
           </div>
           <div v-else>
-            <i class="fa-solid fa-caret-up mr-2" style="font-size: 15px; color: #ff4e66" v-if="percentage > 0 &&
+            <Fa :icon="['fal', 'chevron-up']" class="mr-2 text-[15px] text-danger" v-if="percentage > 0 &&
               percentage &&
               activeView != 'all' &&
               activeView != 'custom'
-              "></i>
-            <i class="fa-solid fa-caret-down mr-2" style="font-size: 15px; color: #34d188" v-if="percentage < 0 &&
+              " />
+            <Fa :icon="['fal', 'chevron-down']" class="mr-2 text-[15px] text-success" v-if="percentage < 0 &&
               percentage &&
               activeView != 'all' &&
               activeView != 'custom'
-              "></i>
+              " />
           </div>
           <span style="font-size: 13px" class="mr-2" v-if="percentage && activeView != 'all' && activeView != 'custom'
             ">
