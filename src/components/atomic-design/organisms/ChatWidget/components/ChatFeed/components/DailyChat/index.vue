@@ -12,7 +12,7 @@
         {{ timestamp }}
       </div>
     </div>
-    <Chat :chat="chat" v-for="chat in chats" :key="chat.chat_id" @imgLoaded="$evt => $emit('imgLoaded')" />
+    <Chat :chat="chat" v-for="chat in chats" :key="chat.chat_id" @imgLoaded="$evt => $emit('imgLoaded')" :firstChatId="firstChatId" />
   </div>
 </template>
 <script setup lang="ts">
@@ -33,6 +33,10 @@ import Chat from './components/Chat/index.vue'
 const props = defineProps({
   group: {
     type: Object,
+    required: true
+  },
+  firstChatId: {
+    type: Number,
     required: true
   }
 })
