@@ -531,6 +531,14 @@ export default <RouteRecordRaw[]>[
                       import(
                         '@/views/Organization/children/WinWinReports/children/Detail/children/TsdFeedback/children/Forms/index.vue'
                       )
+                  },
+                  {
+                    path: 'core_value_ratings',
+                    name: 'win_win_report.tsd_feedback.core_value_ratings',
+                    component: () =>
+                      import(
+                        '@/views/Organization/children/WinWinReports/children/Detail/children/TsdFeedback/children/CoreValueRating/index.vue'
+                      )
                   }
                 ]
               },
@@ -1102,7 +1110,22 @@ export default <RouteRecordRaw[]>[
         path: 'win_win_report_tsd_feedback_form/:win_win_report_id/:tsd_feedback_form_id',
         name: 'tsd_feedback_form',
         component: () =>
-          import('@/views/Organization/children/WinWinReportTsdFeedbackForm/index.vue')
+          import('@/views/Organization/children/WinWinReportTsdFeedbackForm/index.vue'),
+        redirect: { name: 'tsd_feedback_form.forms' },
+        children: [
+          {
+            path: 'forms',
+            name: 'tsd_feedback_form.forms',
+            component: () =>
+              import('@/views/Organization/children/WinWinReportTsdFeedbackForm/children/FeedbackForms/index.vue')
+          },
+          {
+            path: 'value_ratings',
+            name: 'tsd_feedback_form.value_ratings',
+            component: () =>
+              import('@/views/Organization/children/WinWinReportTsdFeedbackForm/children/ValueRatings/index.vue')
+          }
+        ],
       }
     ]
   },

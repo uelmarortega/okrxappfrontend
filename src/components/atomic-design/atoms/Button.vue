@@ -1,13 +1,17 @@
 <template>
-  <router-link v-if="to" :to="to" :class="variantClass + ' ' + sizeClass">
-    <slot></slot>
+  <router-link v-if="to" :to="to" 
+    v-slot="{ isActive, href, navigate, route }">
+    <a v-bind="$attrs" :class="variantClass + ' ' + sizeClass + ' ' + (isActive ? activeClass : '')">
+      <slot :isActive="isActive" :href="href" :navigate="navigate" :route="route"></slot>
+    </a>
   </router-link>
-  <button v-else type="button" :class="variantClass + ' ' + sizeClass">
+  <button v-bind="$attrs" v-else type="button" :class="variantClass + ' ' + sizeClass">
     <slot></slot>
   </button>
 </template>
 <script setup lang="ts">
 import { computed, type PropType } from 'vue'
+import type { RouteLocationRaw } from 'vue-router';
 
 const props = defineProps({
   variant: {
@@ -22,8 +26,16 @@ const props = defineProps({
     type: Boolean
   },
   to: {
-    type: Object,String,
-  }
+    type: Object as PropType<RouteLocationRaw>,
+  },
+  activeClass: {
+    type: String,
+    default: ''
+  },
+})
+
+defineOptions({
+  inheritAttrs: false
 })
 
 // computed
@@ -64,7 +76,7 @@ const sizeClass = computed(() => {
     case 'sm':
       return 'px-2 py-1 text-sm'
     case 'md':
-      return 'py-1 px-2 text-md'
+      return 'py-2 px-3'
     case 'lg':
       return 'px-6 py-3 text-lg'
   }
