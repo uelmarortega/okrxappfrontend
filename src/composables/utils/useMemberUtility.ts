@@ -183,6 +183,22 @@ export default function useMemberUtility() {
     return user.profile.role || position?.title || 'Unassigned'
   }
 
+
+  const huddleOverallAttendance = (huddleReports: any) => {
+     if(huddleReports.length > 0){
+      let attendanceRate = 0
+       huddleReports.map((report: any) => {
+        
+          attendanceRate += (report.present_huddle_attendance_count / report.completed_huddle_session_count) * 100 || 0
+          
+       })
+      
+       attendanceRate = attendanceRate / huddleReports.length
+      
+       return Math.round((attendanceRate + Number.EPSILON) * 100) / 100
+     }
+  }
+
   
 
   
@@ -208,6 +224,7 @@ export default function useMemberUtility() {
     getSelectedNationalityFlag,
     getSelectedCountryFlag,
     getStatesByCountry,
-    extractPositionInUser
+    extractPositionInUser,
+    huddleOverallAttendance
   }
 }

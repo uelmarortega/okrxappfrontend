@@ -17,7 +17,7 @@
   <!-- department filter -->
   <FilterByDepartment class="mr-3" @department-selected="handleDepartment" />
 
-  <Select @update:model-value="handleSort" :options="sortFilter" size="sm" hasAppended />
+  <Select @update:model-value="handleSort" v-model="orderBy" :options="sortFilter" size="sm" hasAppended />
   <div class="input-group-append">
     <Button color="light" class="rounded-none rounded-r-md py-[0.45rem]" @click="switchOrder">
       {{ query.order_direction }}
@@ -27,7 +27,7 @@
 
 <script setup lang="ts">
 //npm dependencies
-import { computed } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { Button } from 'flowbite-vue'
 
 // common components
@@ -55,8 +55,11 @@ const sortFilter = computed(() => [
   { label: 'Sort By Field', value: null },
   { label: 'Name', value: 'name' },
   { label: 'Department', value: 'department' },
-  { label: 'Client', value: 'client' }
+  { label: 'Client', value: 'client' },
+  { label: 'Deleted Date', value: 'deleted_at' },
 ])
+
+const orderBy = ref()
 
 // methods
 function handleSort(sort: any) {
@@ -71,6 +74,10 @@ function handleClient(client: any) {
 function handleDepartment(department: any) {
   props.query.department_id = department ? department.department_id : null
 }
+
+watch(() => props.query, (newVal) => {
+  orderBy.value = newVal.order_by
+}, { immediate: true })
 </script>
 
 <style scoped>

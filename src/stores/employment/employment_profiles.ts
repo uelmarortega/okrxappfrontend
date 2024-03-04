@@ -1,5 +1,6 @@
 import useCrud from '@/composables/pinia/useCrud'
 import { defineStore } from 'pinia'
+import { userStore } from '../user'
 
 export const employmentProfileStore = defineStore('employment_profiles', () => {
   const crud = useCrud({
@@ -22,6 +23,7 @@ export const employmentProfileStore = defineStore('employment_profiles', () => {
           signal: abort_controller ? abort_controller.signal : null
         })
         .then(({ data: { data } }) => {
+          userStore().insert(data)
           resolve(data)
         })
         .catch((error) => {
