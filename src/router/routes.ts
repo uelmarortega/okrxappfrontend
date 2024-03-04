@@ -521,6 +521,14 @@ export default <RouteRecordRaw[]>[
                       import(
                         '@/views/Organization/children/WinWinReports/children/Detail/children/TsdFeedback/children/Forms/index.vue'
                       )
+                  },
+                  {
+                    path: 'core_value_ratings',
+                    name: 'win_win_report.tsd_feedback.core_value_ratings',
+                    component: () =>
+                      import(
+                        '@/views/Organization/children/WinWinReports/children/Detail/children/TsdFeedback/children/CoreValueRating/index.vue'
+                      )
                   }
                 ]
               },

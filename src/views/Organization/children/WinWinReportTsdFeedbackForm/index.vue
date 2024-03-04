@@ -75,7 +75,8 @@ function fetchWinWinReport() {
       'user.birdProfile',
       'facilitator.profile',
       'schedule',
-      'tsdFeedback.tsdFeedbackForms.tsdFeedbackFormUsers.user.profile'
+      'tsdFeedback.tsdFeedbackForms.tsdFeedbackFormUsers.user.profile',
+      "coreValueRatings.rater.profile",
     ]
   })
 }
