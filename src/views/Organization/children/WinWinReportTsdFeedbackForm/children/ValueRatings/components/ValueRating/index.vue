@@ -149,6 +149,7 @@ const formattedRespondedAt = computed(() => {
   if (responded_at) {
     return useDateFormatter().formatDateTime(responded_at)
   }
+  return
 })
 const isHidden = computed(() => {
   if (props.notDisplayedWithoutResponse) {
