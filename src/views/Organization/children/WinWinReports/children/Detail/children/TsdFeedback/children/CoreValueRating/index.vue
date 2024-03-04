@@ -1,7 +1,10 @@
 <template>
-  <div>
+  <div v-if="relevantUsers.length > 0">
     <ValueRating readOnly notExpanded notDisplayedWithoutResponse class="mb-3" v-for="user in relevantUsers"
       :key="user.user_id" :user="user" :winWinReport="winWinReport" />
+  </div>
+  <div v-else>
+    <div class="text-gray-700">No ratings yet</div>
   </div>
 </template>
 
@@ -33,6 +36,7 @@ const relevantUsers = computed(() => userStore().entries
       return rating.rater_id == user.user_id && rating.rater_type == 'user' && rating.core_value_ratingable_id == props.winWinReport.win_win_report_id && rating.core_value_ratingable_type == 'win_win_report'
     })
   }))
+  .filter(user => user.first_core_value_rating)
   .sort((a: any, b: any) => {
     return a.first_core_value_rating?.created_at.localeCompare(b.first_core_value_rating?.created_at)
   })
