@@ -72,7 +72,7 @@ function updateSchedule(details: {}, message: string) {
   if (schedule.value) {
     scheduleStore()
       .patch(
-        Number(props.form.schedule_id),
+        schedule.value.schedule_id,
         new Form({ ...details })
       )
       .then(() => {
