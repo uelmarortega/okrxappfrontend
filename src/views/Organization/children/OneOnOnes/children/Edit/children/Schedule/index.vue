@@ -6,9 +6,6 @@
         Date, time and frequency that the 1on1 is happening
       </div>
       <div class="space-y-2">
-        <label for="date_time" class="text-[.875rem] leading-normal text-gray-600 font-normal">
-          Date and Time
-        </label>
         <div class="flex items-start space-x-2" id="date_time">
           <div class="">
             <DatePicker @dayClick="updateSchedule" :form="form" field="start_date" :expanded="false" :min-date="new Date(form.start_date)" />
