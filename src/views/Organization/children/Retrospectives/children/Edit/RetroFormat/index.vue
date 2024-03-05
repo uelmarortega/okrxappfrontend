@@ -156,12 +156,15 @@ function updateOrCreateRetroFormat(details: {}) {
   const store = retrospectiveFormatStore()
 
   if(props.form.retrospective_format) {
+    const retro_tabs = retrospectiveTabStore().entries.filter(entry => entry.retrospective_format_id === props.form.retrospective_format.retrospective_format_id)
     store.patch(
       Number(props.form.retrospective_format.retrospective_format_id),
       new Form({ ...details })
     )
     .then(() => {
-      retrospectiveTabStore().clear()
+      retro_tabs?.forEach((tab) => {
+        retrospectiveTabStore().remove(tab)
+      })
     })
     .catch(error => console.error(error))
   }else {
