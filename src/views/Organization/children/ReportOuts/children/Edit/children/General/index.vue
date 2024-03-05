@@ -58,7 +58,7 @@ import TimeSelect from '@/components/atomic-design/molecules/TimeSelect.vue'
 import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
 
 //utils
-import { addYears, eachYearOfInterval, format, subYears } from 'date-fns'
+import { addHours, addYears, eachYearOfInterval, format, subYears } from 'date-fns'
 import { useRoute } from 'vue-router'
 import { useDebounceFn } from '@vueuse/core'
 import { computed } from 'vue'
@@ -66,6 +66,7 @@ import { computed } from 'vue'
 //store
 import { reportOutStore } from '@/stores/report_out/report_out';
 import { scheduleStore } from '@/stores/schedule/schedule'
+import Model from '@/enum/modules/Model'
 
 const props = defineProps({
   form: {
@@ -140,7 +141,10 @@ const end_time = computed({
     }, 'Report Out end time updated')
   }
 })
+const reportOut = computed(() => reportOutStore().entries.find((i) => i.report_out_id == Number(route.params.report_out_id)))
+const schedule = computed(() => scheduleStore().entries.find(i => i.scheduleable_id == reportOut.value?.report_out_id && i.scheduleable_type == Model.ReportOut))
 
+// functions
 function updateReportOutDetails(details: {}, message: string) {
   reportOutStore()
     .patch(
@@ -160,11 +164,44 @@ function updateReportOutDetails(details: {}, message: string) {
 }
 
 function updateSchedule(details: {}, message: string) {
+  if (schedule.value) {
+    scheduleStore()
+      .patch(
+        schedule.value.schedule_id,
+        new Form({ ...details })
+      )
+      .then(() => {
+        toast.success(message, {
+          position: 'top-right',
+        })
+      })
+      .catch(() => {
+        toast.error('Something went wrong.', {
+          position: 'top-right',
+        })
+      })
+  } else {
+    createSchedule(details, message)
+  }
+}
+
+function createSchedule(details: {}, message: string) {
+  const form = new Form({
+    scheduleable_id: reportOut.value?.report_out_id,
+    scheduleable_type: Model.ReportOut,
+    title: reportOut.value?.name,
+    start_date: format(new Date(), 'yyyy-MM-dd'),
+    end_date: format(new Date(), 'yyyy-MM-dd'),
+    start_time: format(new Date(), 'HH:mm:ss'),
+    end_time: format(addHours(new Date(), 1), 'HH:mm:ss'),
+    is_recurring: false,
+    status: 'on-schedule',
+  })
+
+  form.update(details)
+
   scheduleStore()
-    .patch(
-      Number(props.form.schedule_id),
-      new Form({ ...details })
-    )
+    .post(form)
     .then(() => {
       toast.success(message, {
         position: 'top-right',
