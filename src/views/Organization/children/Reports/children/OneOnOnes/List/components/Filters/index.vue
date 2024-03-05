@@ -6,8 +6,8 @@
         @checked="filterSelection" />
     </div>
     <div class="filter mr-3">
-      <FilterHolder :filterHeader="'Leadership Coaches'" :filterDefault="'All Leadership Coaches'" :filterCode="'coaches'"
-        @checked="filterSelection" />
+      <FilterHolder :filterHeader="'Leadership Coaches'" :filterDefault="'All Leadership Coaches'"
+        :filterCode="'coaches'" @checked="filterSelection" />
     </div>
     <div class="filter mr-3">
       <FilterHolder :filterHeader="'Clients'" :filterDefault="'All Clients'" :filterCode="'clients'"
@@ -60,7 +60,6 @@ const props = defineProps({
 })
 
 const view = ref('all-time')
-const emits = defineEmits(['view'])
 
 const dateOptions = [
   { label: 'All Time', value: 'all-time' },
@@ -130,11 +129,12 @@ watch([() => view.value, () => oneOnOneStore().startOfWeek, () => oneOnOneStore(
     "to": format(toDate, 'yyyy-MM-dd')
   });
 
-  //emit active filter
-  console.log("view update", viewValue)
-  console.log("view range", props.query)
-  emits('view', viewValue)
-
 }, { deep: true });
+
+watch(
+  () => view.value,
+  () => {
+    oneOnOneStore().filterView = view.value
+  }, { deep: true })
 
 </script>

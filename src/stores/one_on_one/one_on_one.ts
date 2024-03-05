@@ -17,6 +17,7 @@ export const oneOnOneStore = defineStore('one_on_one', () => {
   const statisticNumbers = ref(null)
   const statisticCharts = ref(null)
   const previousStatisticNumbers = ref(null)
+  const filterView = ref('all-time')
   const crud = useCrud({
     resource: {
       identifier: 'one_on_one_id',
@@ -62,7 +63,7 @@ export const oneOnOneStore = defineStore('one_on_one', () => {
   }
 
   /**
-  * 1:1 Statistic Numberse
+  * 1:1 Statistic Numbers
   */
   function fetchOneOnOneStatisticNumbers(params: any) {
     return new Promise((resolve, reject) => {
@@ -71,6 +72,18 @@ export const oneOnOneStore = defineStore('one_on_one', () => {
 
           //assign numbers
           statisticNumbers.value = data.data
+
+          //set chart data from stat data if set to all-time
+          if (filterView.value === 'all-time') {
+            // @ts-ignore
+            statisticCharts.value = [{
+              completed: data.data?.conducted_sessions_count,
+              in_progress: data.data?.in_progress_sessions_count,
+              missed: data.data?.missed_sessions_count,
+              session_date: "All Time",
+            }];
+          }
+
           resolve(data.data)
         })
         .catch((err) => {
@@ -80,7 +93,7 @@ export const oneOnOneStore = defineStore('one_on_one', () => {
   }
 
   /**
-  * Previous 1:1 Statistic Numberse
+  * Previous 1:1 Statistic Numbers
   */
   function fetchPreviousOneOnOneStatisticNumbers(params: any) {
     return new Promise((resolve, reject) => {
@@ -97,6 +110,25 @@ export const oneOnOneStore = defineStore('one_on_one', () => {
     })
   }
 
+  /**
+  * 1:1 Statistic Charts
+  */
+  function fetchOneOnOneStatisticCharts(params: any) {
+    return new Promise((resolve, reject) => {
+      axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/one_on_ones/statistics/chart`, { params })
+        .then((data: any) => {
+
+          //assign numbers
+          statisticCharts.value = data.data
+          resolve(data.data)
+        })
+        .catch((err) => {
+          reject(err)
+        })
+    })
+  }
+
+
 
   return {
     ...crud,
@@ -107,7 +139,9 @@ export const oneOnOneStore = defineStore('one_on_one', () => {
     statisticNumbers,
     statisticCharts,
     previousStatisticNumbers,
+    filterView,
     fetchOneOnOneStatisticNumbers,
-    fetchPreviousOneOnOneStatisticNumbers
+    fetchPreviousOneOnOneStatisticNumbers,
+    fetchOneOnOneStatisticCharts,
   }
 })

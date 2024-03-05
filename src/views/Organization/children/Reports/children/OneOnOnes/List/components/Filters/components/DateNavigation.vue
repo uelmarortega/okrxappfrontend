@@ -12,6 +12,7 @@
               {{ dateFormatSelected }}
             </a>
           </template>
+
           <template #default="{ }">
             <CalendarPreview :view="view" />
           </template>
@@ -70,6 +71,7 @@ const customDateForm = ref<Form>(
 )
 
 const dateFormatSelected = computed(() => {
+
   if (props.view == 'day') {
     return format(oneOnOneStore().currentDate, 'dd MMMM yyyy')
   } else if (props.view == 'week') {

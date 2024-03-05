@@ -188,7 +188,9 @@ import {
   faCircleStop as faCircleStopSolid,
   faAlarmPlus as faAlarmPlusSolid,
   faCaretUp as faCaretUpSolid,
-  faCaretDown as faCaretDownSolid
+  faCaretDown as faCaretDownSolid,
+  faArrowTrendUp as faArrowTrendUpSolid,
+  faChartSimple as faChartSimpleSolid
 } from '@fortawesome/pro-solid-svg-icons'
 
 import {
@@ -392,6 +394,8 @@ library.add(
   faArrowRightArrowLeft,
   faCaretUpSolid,
   faCaretDownSolid,
+  faArrowTrendUpSolid,
+  faChartSimpleSolid,
 )
 
 export default {

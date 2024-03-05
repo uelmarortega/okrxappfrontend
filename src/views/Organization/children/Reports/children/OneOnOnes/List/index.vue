@@ -1,14 +1,5 @@
 <template>
   <div class="h-full">
-    <!-- <pre>prev month from:: {{ getPrevMonthFrom }}</pre>
-    <pre>prev month to:: {{ getPrevMonthTo }}</pre>
-    <br>
-    <pre>prev week from:: {{ getPrevWeekFrom }}</pre>
-    <pre>prev week to:: {{ getPrevWeekTo }}</pre>
-
-
-    <pre>prev range::: {{ prevRange }}</pre> -->
-
     <div class="p-3 page-report">
       <div class="flex items-center mb-4 relative z-2">
         <h5 class="page-title mr-3 flex mt-1">
@@ -16,15 +7,19 @@
         </h5>
       </div>
       <div class="relative z-2">
-        <Filters :query="query" @view="setActiveView" />
+        <Filters :query="query" :activeView="activeView" />
       </div>
       <div>
         <!-- @vue-ignore -->
         <Overview :activeView="activeView" :statistics="oneOnOneStatistic" :isLoading="isLoading" />
       </div>
 
-      <div class="pt-0">
+      <div class="chart">
+        <!-- @vue-ignore -->
+        <Charts :height="400" :chartData="oneOnOneChart" :activeView="activeView" :query="query" />
+      </div>
 
+      <div class="pt-0">
         <div class="flex mb-2 items-center mb-3">
           <h6 class="font-regular">Meeting Rooms</h6>
           <div class="relative flex ml-2">
@@ -37,6 +32,7 @@
           </div>
 
           <div class="ml-auto flex items-center">
+            <!-- @vue-ignore -->
             <ButtonGroup v-model="query.role" :options="roleFilter" size="sm" class="mr-3" />
             <Select @update:model-value="handleSort" :options="sortFilter" size="sm" hasAppended />
             <div class="input-group-append">
@@ -45,78 +41,109 @@
               </Button>
             </div>
           </div>
-
         </div>
 
+        <PerfectScrollbar class="left-panel px-7" id="#left-panel"
+          :style="`width: ${isShowRightPanel ? mainContentWidth + 'px' : '100%'}`"
+          :class="{ 'pr-3': isShowRightPanel }">
+
+          <Table v-if="!noData" ref="table" :query="query" :ajaxUrl="'one_on_ones'" identifierField="one_on_one_id"
+            @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded" :tableClass="'reports-huddle-table'">
+            <template v-slot:header>
+              <tr class="bg-gray-50 text-center th:border-r">
+                <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+                  Room Name
+                </th>
+                <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+                  Member
+                </th>
+                <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base whitespace-nowrap">
+                  Leader
+                </th>
+                <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Frequency</th>
+
+                <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+                  Time
+                </th>
+                <th class="px-4 py-2 text-gray-700 text-center font-bold text-base">
+                  Times Conducted
+                </th>
+              </tr>
+            </template>
+
+            <template v-slot:body="row">
+              <td class="border-r border-b text-base py-2 px-4" @click="toggleView(row)"
+                :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50' : ''">
+                <router-link class="text-primary"
+                  :to="{ name: 'one_on_one.main', params: { one_on_one_id: row.one_on_one_id } }">
+                  {{ row.name }}
+                </router-link>
+              </td>
+              <td class="border-r border-b text-base py-2 px-4" @click="toggleView(row)"
+                :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50' : ''">
+                <OneOnOneParticipants :oneOnOne="row" :role="'leader'" />
+              </td>
+              <td class="border-r border-b text-base py-2 px-4" @click="toggleView(row)"
+                :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50' : ''">
+                <OneOnOneParticipants :oneOnOne="row" :role="'member'" />
+              </td>
+              <td class="border-r border-b text-base py-2 px-4" @click="toggleView(row)"
+                :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50' : ''">
+                <Frequency isDefaultWeekly :oneOnOne="row" />
+              </td>
+              <td class="border-r border-b text-base text-center py-2 px-4" @click="toggleView(row)"
+                :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50' : ''">
+                <p class="whitespace-nowrap" v-if="row.schedule">
+                  <TimeSchedule :time="row.schedule" class="ml-1" />
+                </p>
+              </td>
+              <td class="border-r border-b text-base text-center py-2 px-4" @click="toggleView(row)"
+                :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50' : ''">
+                <p v-if="row.completed_one_on_one_sessions_count">
+                  {{ row.completed_one_on_one_sessions_count }} time{{
+          row.completed_one_on_one_sessions_count > 1 ? "s" : ""
+        }}
+                </p>
+              </td>
+            </template>
+          </Table>
+          <div v-else class="grow mb-20 flex flex-col justify-center items-center">
+            <p class="text-center text-lg font-semibold">No 1:1s available.</p>
+          </div>
+        </PerfectScrollbar>
 
 
+        <PerfectScrollbar class="right-panel bg-white" :class="{ 'border border-t mr-7': isShowRightPanel }"
+          :style="`left: ${isShowRightPanel ? mainContentWidth + 'px' : '100%'};`">
+          <div class="px-4 py-3">
+            <div class="flex header">
+              <div class="ml-auto mb-2">
 
+                <router-link class="text-primary mr-4" v-if="currentOneOnOne"
+                  :to="{ name: 'one_on_one.main', params: { one_on_one_id: currentOneOnOne.one_on_one_id } }"
+                  v-tippy="'Go To Room'">
+                  <Fa class="text-primary" :icon="['fal', 'arrow-up-right-from-square']" />
+                </router-link>
 
-
-        <Table v-if="!noData" ref="table" :query="query" :ajaxUrl="'one_on_ones'" identifierField="one_on_one_id"
-          @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded" :tableClass="'reports-huddle-table'">
-          <template v-slot:header>
-            <tr class="bg-gray-50 text-center th:border-r">
-              <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
-                Room Name
-              </th>
-              <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
-                Member
-              </th>
-              <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base whitespace-nowrap">
-                Leader
-              </th>
-              <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Frequency</th>
-
-              <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
-                Time
-              </th>
-              <th class="px-4 py-2 text-gray-700 text-center font-bold text-base">
-                Times Conducted
-              </th>
-            </tr>
-          </template>
-          <template v-slot:body="row">
-            <td class="border-r border-b text-base py-2 px-4">
-              <router-link class="text-primary"
-                :to="{ name: 'one_on_one.main', params: { one_on_one_id: row.one_on_one_id } }">
-                {{ row.name }}
-              </router-link>
-            </td>
-            <td class="border-r border-b text-base py-2 px-4">
-              <OneOnOneParticipants :oneOnOne="row" :role="'leader'" />
-            </td>
-            <td class="border-r border-b text-base py-2 px-4">
-              <OneOnOneParticipants :oneOnOne="row" :role="'member'" />
-            </td>
-            <td class="border-r border-b text-base py-2 px-4">
-              <Frequency isDefaultWeekly :oneOnOne="row" />
-            </td>
-            <td class="border-r border-b text-base text-center py-2 px-4">
-              <p class="whitespace-nowrap" v-if="row.schedule">
-                <TimeSchedule :time="row.schedule" class="ml-1" />
-              </p>
-            </td>
-            <td class="border-r border-b text-base text-center py-2 px-4">
-              <p v-if="row.completed_one_on_one_sessions_count">
-                {{ row.completed_one_on_one_sessions_count }} time{{
-                  row.completed_one_on_one_sessions_count > 1 ? "s" : ""
-                }}
-              </p>
-            </td>
-          </template>
-        </Table>
-        <div v-else class="grow mb-20 flex flex-col justify-center items-center">
-          <p class="text-center text-lg font-semibold">No 1:1s available.</p>
-        </div>
+                <button @click="closeRightPanel" class="btn" v-tippy="'Close'">
+                  <Fa :icon="['fal', 'times']" class=" cursor-pointer" />
+                </button>
+              </div>
+            </div>
+            <router-view :oneOnOne="currentOneOnOne" />
+          </div>
+        </PerfectScrollbar>
       </div>
     </div>
   </div>
 </template>
+
 <script setup lang="ts">
 // npm dependencies
 import { computed, ref, watch, onMounted } from 'vue'
 import { Button } from 'flowbite-vue'
+import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
+import { useRoute, useRouter } from 'vue-router';
 import {
   format,
   endOfWeek,
@@ -141,11 +168,19 @@ import Filters from './components/Filters/index.vue'
 import Overview from './components/Overview/index.vue'
 import OneOnOneParticipants from '@/views/Organization/children/OneOnOnes/children/List/components/OneOnOneParticipants/index.vue'
 import Frequency from '@/views/Organization/children/OneOnOnes/children/List/components/Frequency.vue'
+import Charts from './components/Charts/index.vue'
 
 const table = ref<InstanceType<typeof Table>>()
 const noData = ref(false)
-const activeView = ref('all-time')
 const isLoading = ref(false)
+
+const isOrigSizeSet = ref(false);
+const isShowRightPanel = ref(false)
+const mainContentWidth = ref(0)
+const currentOneOnOne = ref()
+
+const route = useRoute();
+const router = useRouter();
 
 const query = ref({
   search: null,
@@ -190,6 +225,7 @@ const sortFilter = computed(() => [
 ])
 
 const oneOnOneStatistic = computed(() => oneOnOneStore().statisticNumbers)
+const oneOnOneChart = computed(() => oneOnOneStore().statisticCharts)
 
 // prev range for query
 const prevRange = computed(() => {
@@ -225,7 +261,15 @@ const getPrevMonthTo = computed(() => {
   const formattedDate = format(lastDayOfPrevMonth, "yyyy-MMM-dd");
   return formattedDate;
 });
-
+const activeView = computed(() => oneOnOneStore().filterView)
+const defaultTime = computed(() => {
+  if (activeView.value != 'all-time') {
+    return {
+      session_date_range: query.value.session_date_range
+    }
+  }
+  return
+})
 
 function handleWhenLoaded(data: any) {
   if (!data.data.length) {
@@ -235,10 +279,6 @@ function handleWhenLoaded(data: any) {
 
 function mergeLoaded(data: any) {
   oneOnOneStore().merge(data.data)
-}
-
-function setActiveView(value: any) {
-  activeView.value = value
 }
 
 // fetch numbers
@@ -255,8 +295,6 @@ function fetchOneOnOneStatisticNumbers() {
 
     session_date_range: query.value.session_date_range
   }
-
-  console.log("payload", query)
 
   oneOnOneStore().fetchOneOnOneStatisticNumbers(computedNumbers).then(() => {
     isLoading.value = false
@@ -278,9 +316,27 @@ function fetchPrevStatisticNumbers() {
     session_date_range: JSON.stringify(prevRange.value)
   }
 
-  console.log("prev payload", computedNumbers)
-
   oneOnOneStore().fetchPreviousOneOnOneStatisticNumbers(computedNumbers).then(() => {
+    isLoading.value = false
+  })
+}
+
+
+function fetchStatisticCharts() {
+  isLoading.value = true
+
+  let computedNumbers = {
+    user_ids: query.value.user_ids,
+    client_ids: query.value.client_ids,
+    leadership_coach_ids: query.value.leadership_coach_ids,
+    department_ids: query.value.department_ids,
+    frequencies: query.value.frequencies,
+    statuses: query.value.statuses,
+
+    ...defaultTime.value
+  }
+
+  oneOnOneStore().fetchOneOnOneStatisticCharts(computedNumbers).then(() => {
     isLoading.value = false
   })
 }
@@ -293,19 +349,83 @@ function switchOrder() {
   query.value.order_direction = query.value.order_direction == 'ASC' ? 'DESC' : 'ASC'
 }
 
+function fetchData() {
+
+  fetchOneOnOneStatisticNumbers()
+  if (activeView.value != 'all-time') {
+    fetchPrevStatisticNumbers()
+    fetchStatisticCharts()
+  }
+}
+
+
+function setInitialRightPanelWidth() {
+  const element = document.querySelector<HTMLElement>('.left-panel');
+  if (element) {
+    mainContentWidth.value = element.offsetWidth / 2;
+    isOrigSizeSet.value = true
+  }
+};
+
+
+function toggleView(data: any) {
+  currentOneOnOne.value = data
+  isShowRightPanel.value = true
+  if (!isOrigSizeSet.value) {
+    setInitialRightPanelWidth()
+  }
+
+  setTimeout(() => {
+    router.push({ name: 'reporting.one_on_one.logs', params: { one_on_one_id: data.one_on_one_id }, query: route.query });
+  }, 200);
+
+}
+
+function closeRightPanel() {
+  isShowRightPanel.value = false;
+  currentOneOnOne.value = null;
+  setTimeout(() => {
+    router.push({ name: 'reporting.one_on_one', query: route.query });
+  }, 200);
+}
+
+
+watch(
+  [query, activeView, defaultTime],
+  () => {
+    // listens query changes
+    fetchData()
+  },
+  { deep: true }
+)
+
 watch(
   query,
   () => {
-    // listens query changes
-    fetchOneOnOneStatisticNumbers()
-    fetchPrevStatisticNumbers()
+    // listens and close drawer expansion
+    closeRightPanel()
   },
   { deep: true }
 )
 
 onMounted(() => {
-  fetchOneOnOneStatisticNumbers()
-  fetchPrevStatisticNumbers()
+  fetchData()
 })
 
 </script>
+
+<style lang="scss" scoped>
+.left-panel {
+  position: absolute;
+  height: 100%;
+  left: 0px;
+  transition: 200ms ease all;
+}
+
+.right-panel {
+  position: absolute;
+  height: 100%;
+  right: 0px;
+  transition: 200ms ease all;
+}
+</style>
