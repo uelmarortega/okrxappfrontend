@@ -25,6 +25,7 @@
 
     <div v-if="isExpanded && form" class="p-3 border-t">
       <Form
+        ref="vForm"
         @submitted="isEditingResponse = false"
         v-if="isEditingResponse"
         :readonly="readonly"
@@ -76,6 +77,7 @@ const props = defineProps({
 // states
 const isExpanded = ref(true)
 const isEditingResponse = ref(true)
+const vForm = ref<InstanceType<typeof Form>>()
 
 // computed
 const form = computed(() =>
@@ -108,6 +110,12 @@ onBeforeMount(() => {
 
   if (props.readonly) {
     isExpanded.value = false
+  }
+})
+
+defineExpose({
+  checkIfUnsaved() {
+    return vForm.value?.isModified
   }
 })
 </script>
