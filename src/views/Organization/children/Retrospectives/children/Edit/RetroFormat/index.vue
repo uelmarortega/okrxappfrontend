@@ -79,6 +79,7 @@ import { useRoute } from 'vue-router';
 //store
 import { retrospectiveStore } from '@/stores/retrospective/retrospective';
 import { retrospectiveFormatStore } from '@/stores/retrospective/retrospective_format'
+import { retrospectiveTabStore } from '@/stores/retrospective/retrospective_tab';
 
 //type
 import type { RetrospectiveFormat } from '@/types/Retrospective/RetrospectiveFormat/RetrospectiveFormat'
@@ -160,6 +161,7 @@ function updateOrCreateRetroFormat(details: {}) {
       new Form({ ...details })
     )
     .then(() => {
+      retrospectiveTabStore().clear()
     })
     .catch(error => console.error(error))
   }else {
