@@ -1,6 +1,6 @@
 <template>
   <div>
-    <ValueRating class="mb-3" v-if="auth" :user="auth" :winWinReport="winWinReport" />
+    <ValueRating ref="authValueRating" class="mb-3" v-if="auth" :user="auth" :winWinReport="winWinReport" />
 
     <div v-if="isAuthReviewer">
       <ValueRating readOnly notExpanded notDisplayedWithoutResponse class="mb-3" v-for="user in relevantUsers"
@@ -11,7 +11,8 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { computed, type PropType } from 'vue';
+import { computed, onMounted, ref, type PropType } from 'vue';
+import { onBeforeRouteLeave } from 'vue-router';
 
 // custom types
 import type { WinWinReport } from '@/types/WinWinReport/WinWinReport';
@@ -31,6 +32,9 @@ const props = defineProps({
   },
 })
 
+// refs
+const authValueRating = ref<InstanceType<typeof ValueRating>>()
+
 // computed
 const auth = computed(() => authStore().user)
 const isAuthReviewer = computed(
@@ -47,4 +51,25 @@ const relevantUsers = computed(() => userStore().entries
     return a.first_core_value_rating?.created_at.localeCompare(b.first_core_value_rating?.created_at)
   })
 )
+
+onBeforeRouteLeave(async (to, from, next) => {
+  if (authValueRating.value?.isUnsaved) {
+    var result = await confirm("There are unsaved changes, do you wish to discard them?")
+
+    if (result) {
+      next()
+    } else {
+      return false
+    }
+  }
+  next()
+})
+onMounted(() => {
+  window.addEventListener('beforeunload', (event) => {
+    if (authValueRating.value?.isUnsaved) {
+      event.preventDefault();
+      event.returnValue = '';
+    }
+  });
+})
 </script>

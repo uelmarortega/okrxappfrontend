@@ -157,6 +157,9 @@ const isHidden = computed(() => {
   }
   return
 })
+const isUnsaved = computed(() => {
+  return JSON.stringify(form.value.core_values.filter((i: any) => i.value != null)) != JSON.stringify(userResponses.value.map(i => ({ core_value_id: i.core_value_id, value: i.value }))) && !(userResponses.value.length > 0 && !editResponse.value && !props.readOnly)
+})
 
 // functions
 function submit() {
@@ -191,5 +194,9 @@ onMounted(() => {
   coreValueStore().get({
     use_fetch_history: true
   })
+})
+
+defineExpose({
+  isUnsaved
 })
 </script>
