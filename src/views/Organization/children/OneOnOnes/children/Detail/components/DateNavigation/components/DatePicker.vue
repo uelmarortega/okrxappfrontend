@@ -58,20 +58,33 @@ const isToday = computed(() => isSameDay(timerStore().date, oneOnOneStore().curr
 // methods
 function setToToday() {
   oneOnOneStore().setCurrentDate(startOfDay(new Date()))
+
+  setSessionDateUrl('today')
 }
+
 function handleUpdate(date: Date) {
   if (date.getTime() != oneOnOneStore().currentDate.getTime()) {
     oneOnOneStore().setCurrentDate(date)
 
-    setTimeout(() => {
-      //making sure we redirect to previous records using session dates like 1:1 history redirection
-      const currentDate = oneOnOneStore().currentDate;
-      const newParams = { one_on_one_id: props.oneOnOne.one_on_one_id };
-      const newQuery = { session_date: format(currentDate, "yyyy-MM-dd") };
 
-      router.push({ params: { ...router.currentRoute.value.params, ...newParams }, query: { ...router.currentRoute.value.query, ...newQuery } });
-    }, 1000);
+    setSessionDateUrl('anyDay')
   }
+}
+
+// @ts-ignore
+function setSessionDateUrl(selectedDate: string) {
+  setTimeout(() => {
+    //making sure we redirect to previous records using session dates like 1:1 history redirection
+    const currentDate = oneOnOneStore().currentDate;
+    const newParams = { one_on_one_id: props.oneOnOne.one_on_one_id };
+    const newQuery = { session_date: format(currentDate, "yyyy-MM-dd") };
+
+    if (selectedDate === 'today') {
+      router.push({ params: { ...router.currentRoute.value.params, ...newParams } });
+    } else {
+      router.push({ params: { ...router.currentRoute.value.params, ...newParams }, query: { ...router.currentRoute.value.query, ...newQuery } });
+    }
+  }, 500);
 }
 
 onBeforeMount(() => {
