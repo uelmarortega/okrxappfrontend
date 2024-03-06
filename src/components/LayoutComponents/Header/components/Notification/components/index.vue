@@ -102,11 +102,12 @@ function isMatch(component: string, type: any) {
 
 function notificationShow() {
   if (!hasNotification.value || isFromWebsocket.value) {
-    fetch()
     if(isFromWebsocket.value){
-      var meta:any = {}
-      notificationStore().meta = meta
+      var entry:any = []
+      notificationStore().entries = entry
     }
+    fetch()
+
   } else {
     isChecked.value = true
   }
