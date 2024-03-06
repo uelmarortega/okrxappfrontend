@@ -70,7 +70,7 @@ const apps = reactive<[Apps]>([
       "Microsoft Teams is a workplace communication tool offering chat, video meetings, and Office 365 integration.",
     is_disabled: false,
     is_connected: false,
-    login_url: `oauth/provider/microsoft/users/${authStore().user_id}`,
+    login_url: `oauth/provider/microsoft`,
     logout_url: 'oauth/provider/microsoft/logout'
   },
 ])
@@ -80,11 +80,17 @@ function appUrl(url: string) {
 }
 
 function login(app: Apps) {
-  const new_window = openWindow(appUrl(app.login_url), `SIGN-IN WITH ${app.name}`)
+  const login_url = appUrl(`api/${app.login_url}`)
 
-  if (new_window) {
-    new_window.location.href = appUrl(app.login_url)
-  }
+  axios.get(login_url)
+    .then((auth_url: any) => {
+      const new_window = openWindow(auth_url.data, `SIGN-IN WITH ${app.name}`)
+
+      if (new_window) {
+        new_window.location.href = auth_url.data
+      }
+    })
+    .catch((e) => console.error('failed to authenticate', e))
 }
 
 function logOut(app: Apps) {
