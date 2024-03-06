@@ -1,5 +1,5 @@
 <template>
-  <dropdown text="Bottom" disabled placement="left" class="z-100">
+  <dropdown text="Bottom" disabled placement="top" class="z-100">
     <template #trigger>
       <Button size="xs" class="!py-1 task-placeholder" :class="task.status">
         <span class="mr-2">
@@ -9,13 +9,14 @@
       </Button>
     </template>
     <list-group>
-      <list-group-item :disabled="status == task.status" @click="updateStatus(status)"
-        v-for="status in taskStatuses" :key="status">
+      <list-group-item :disabled="status == task.status" @click="updateStatus(status)" v-for="status in taskStatuses"
+        :key="status">
         {{ status }}
       </list-group-item>
     </list-group>
   </dropdown>
 </template>
+
 <script setup lang="ts">
 // npm dependencies
 import { Button } from 'flowbite-vue'
