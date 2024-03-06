@@ -1,9 +1,7 @@
 <template>
   <div>
-    <div
-      class="px-3 mt-[0.6em] mb-[0.6rem] flex items-center whitespace-nowrap"
-      v-if="currentRoute == 'one_on_ones.list'"
-    >
+    <div class="px-3 mt-[0.6em] mb-[0.6rem] flex items-center whitespace-nowrap"
+      v-if="currentRoute == 'one_on_ones.list'">
       <div class="mr-auto flex items-center">
         <h6 class="text-gray-700 font-semibold mb-0 mr-2">1-on-1 Meetings</h6>
       </div>
@@ -11,25 +9,21 @@
       <!-- Filters -->
       <Filters :query="query" />
 
-      <div v-permission="'1:1 Meetings.create'" class="ml-3">
-        <RouterLink v-slot="{ href, navigate }" :to="{ name: 'one_on_ones.create' }">
+      <div class="ml-3 flex items-center">
+        <RouterLink v-permission="'1:1 Meetings.create'" v-slot="{ href, navigate }" :to="{ name: 'one_on_ones.create' }">
           <Button :href="href" @click="navigate" class="rounded-md py-[0.5rem]" size="xs">
             + Add
           </Button>
         </RouterLink>
+        <div class="ml-2" v-permission="'1:1 Meetings.delete-all|1:1 Meetings.delete-own'">
+          <MoreOptions />
+        </div>
       </div>
     </div>
 
     <div class="p-3 pt-0">
-      <Table
-        v-if="!noData"
-        ref="table"
-        :query="query"
-        :ajaxUrl="'one_on_ones'"
-        identifierField="one_on_one_id"
-        @initialLoaded="handleWhenLoaded"
-        @loaded="mergeLoaded"
-      >
+      <Table v-if="!noData" ref="table" :query="query" :ajaxUrl="'one_on_ones'" identifierField="one_on_one_id"
+        @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded">
         <template v-slot:header>
           <tr class="bg-gray-50 text-center th:border-r">
             <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
@@ -40,22 +34,13 @@
             </th>
             <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Leader</th>
             <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Member</th>
-            <th
-              style="width: 170px"
-              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base"
-            >
+            <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
               Frequency
             </th>
-            <th
-              style="width: 170px"
-              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base"
-            >
+            <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
               Time
             </th>
-            <th
-              style="width: 170px"
-              class="px-4 py-2 text-gray-700 text-center font-bold text-base"
-            >
+            <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center font-bold text-base">
               Action Today
             </th>
           </tr>
@@ -65,7 +50,8 @@
             <ClientName :oneOnOne="row" />
           </td>
           <td class="border-r border-b text-base py-2 px-4">
-            <router-link class="text-primary" :to="{ name: 'one_on_one.main', params: { one_on_one_id: row.one_on_one_id } }">
+            <router-link class="text-primary"
+              :to="{ name: 'one_on_one.main', params: { one_on_one_id: row.one_on_one_id } }">
               {{ row.name }}
             </router-link>
           </td>
@@ -113,9 +99,10 @@ import OneOnOneParticipants from './components/OneOnOneParticipants/index.vue'
 import ClientName from './components/ClientName.vue'
 import Frequency from './components/Frequency.vue'
 import Action from './components/Action.vue'
+import MoreOptions from './components/MoreOptions.vue'
 
 // states
-const table = ref<InstanceType < typeof Table>>()
+const table = ref<InstanceType<typeof Table>>()
 const route = useRoute()
 const router = useRouter()
 const noData = ref(false)

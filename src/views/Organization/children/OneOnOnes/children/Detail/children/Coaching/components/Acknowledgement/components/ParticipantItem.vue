@@ -29,7 +29,7 @@
         </div>
       </div>
     </div>
-    <div v-if="isAcknowledged && acknowledgedAt" class="text-sm"> on {{ acknowledgedAt }}</div>
+    <div v-if="isAcknowledged && acknowledgedAt" class="text-sm"> {{ acknowledgedAt }}</div>
 
     <SignatureModal ref="signature" @truly-signed="approve" />
 
@@ -94,10 +94,15 @@ const isAcknowledged = computed(() => {
 })
 const acknowledgedAt = computed(() => {
   if (props.role == 'Leader') {
-    return format(parseISO(props.coachingLog?.leader_acknowledged_at), 'd MMM y, h:mm a')
+    if (props.coachingLog?.leader_acknowledged_at) {
+      return `on ` + format(parseISO(props.coachingLog?.leader_acknowledged_at), 'd MMM y, h:mm a')
+    }
   } else {
-    return format(parseISO(props.coachingLog?.member_acknowledged_at), 'd MMM y, h:mm a')
+    if (props.coachingLog?.member_acknowledged_at) {
+      return `on ` + format(parseISO(props.coachingLog?.member_acknowledged_at), 'd MMM y, h:mm a')
+    }
   }
+  return "Acknowledged, but date and time were not recorded."
 })
 
 function handleAcknowledgement() {

@@ -74,6 +74,17 @@
           </div>
         </td>
       </tr>
+      <tr v-if="okrx.type === OkrxType.Xfactor">
+        <td class="align-top" width="200px">
+          <div class="py-2">
+            <div>Consistency</div>
+            <div class="text-xs text-muted pr-3">(When to reset goal)</div>
+          </div>
+        </td>
+        <td>
+          <Consistency :form="form" />
+        </td>
+      </tr>
       <tr>
         <td class="align-top pt-3">
           <span class="text-nowrap mr-4"> Start Date </span>
@@ -97,7 +108,7 @@
     </table>
 
     <div class="mt-3 text-right">
-      <Button :disabled="form.busy" @click="submit" size="md" variant="primary">
+      <Button :disabled="form.busy || okrx.status === Status.Retired" @click="submit" size="md" variant="primary">
         <Spinner v-if="form.busy" class="inline-block mr-2" />
         Save
       </Button>
@@ -106,7 +117,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { type PropType, ref, onMounted, computed } from 'vue'
+import { type PropType, ref, onMounted, computed, watch } from 'vue'
 import { Radio, Spinner } from 'flowbite-vue'
 
 // common components
@@ -117,9 +128,16 @@ import Button from '@/components/atomic-design/atoms/Button.vue'
 // types
 import type { Okrx } from '@/types/Okrx/Okrx'
 
+// enum
+import Status from '@/enum/modules/okrx/Status'
+
 // stores
 import { okrxStore } from '@/stores/okrx/okrx'
 import OkrxType from '@/enum/modules/okrx/OkrxType'
+
+// relative components
+import Consistency from './Lead/components/Consistency.vue'
+import ScoreboardType from '@/enum/modules/okrx/ScoreboardType'
 
 const props = defineProps({
   okrx: {
@@ -142,7 +160,10 @@ const form = ref<Form>(
     stretch_target_from: null,
     stretch_target_to: null,
     start_date: null,
-    end_date: null
+    end_date: null,
+    frequency: null,
+    scoreboard_type: null,
+    eager_loads: ['okrxWaypoints']
   })
 )
 
@@ -157,13 +178,22 @@ const measurementTypes = computed(() => [
 function submit() {
   okrxStore().patch(props.okrx.okrx_id, form.value)
     .then(() => {
-      toast.success('Scoreboard updated successfully.', {
+      toast.success('oreboard updated successfully.', {
         position: 'top-right',
       })
     })
 }
 
 onMounted(() => {
-  form.value.fill(props.okrx)
+  form.value.update(props.okrx)
+  if (props.okrx.scoreboard_type === ScoreboardType.Lag) {
+    form.value.frequency = null
+  }
+})
+
+watch(() => form.value.frequency, () => {
+  if (form.value.frequency != null) {
+    form.value.scoreboard_type = ScoreboardType.Lead
+  }
 })
 </script>

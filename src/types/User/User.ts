@@ -18,6 +18,7 @@ type User = {
   oauth_providers: Array<OAuthProvider>
   user_leaves?: UserLeave[]
   latest_user_leave?: UserLeave
+  huddle_reports?: number
 }
 
 export type { User }

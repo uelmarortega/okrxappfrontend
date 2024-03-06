@@ -114,6 +114,7 @@ watch(() => onClick.value, () => {
   if (onClick.value) {
     if (notificationStore().unread_notifications_count > 0) {
       notificationStore().markAllAsRead()
+      dataCount.value = 0
     }
   }
 })

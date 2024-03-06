@@ -64,7 +64,7 @@
           </label>
 
           <FormTextarea :form="form" id="topics_discussed" field="topics_discussed"
-            placeholder="What is our agenda/concern/issue/challenges" @change="submit" />
+            placeholder="What is our agenda/concern/issue/challenges" @change="submit" resize />
         </div>
       </div>
 
@@ -76,7 +76,7 @@
           </label>
 
           <FormTextarea :form="form" id="desired_results" field="desired_results"
-            placeholder="What do we expect from this session?" @change="submit" />
+            placeholder="What do we expect from this session?" @change="submit" resize />
         </div>
       </div>
 
@@ -88,8 +88,8 @@
           </label>
 
           <FormTextarea :form="form" id="team_member_response" field="team_member_response"
-            placeholder="What are the expectations set by the team member? What is his/her perspective?"
-            @change="submit" />
+            placeholder="What are the expectations set by the team member? What is his/her perspective?" @change="submit"
+            resize />
         </div>
       </div>
 
@@ -101,7 +101,7 @@
           </label>
 
           <FormTextarea :form="form" id="coach_feedback" field="coach_feedback"
-            placeholder="Comments or feedback from the coach" @change="submit" />
+            placeholder="Comments or feedback from the coach" @change="submit" resize />
         </div>
       </div>
 
@@ -120,10 +120,12 @@
       <!-- SUMMARIES AND ACTIONS -->
       <div class="text-center border-t pt-3" v-if="coachingLog">
         <ViewSummary ref="viewSummary" :coachingLog="coachingLog" :oneOnOne="oneOnOne" @download="handleDownload"
-          :busy="busy" />
+          :busy="busy" :oneOnOneUsers="oneOnOneUsers" />
         <Button color="light" size="sm" class="mr-2" @click="handleViewSummary">
           <Fa :icon="['fal', 'file-alt']" class="mr-1" /> View Summary
         </Button>
+
+
 
         <div class="inline-block mr-2" v-tooltip.hover
           :title="!isAcknowledged ? 'Coaching log needs to be acknowledged by the leader and member before you can send an email.' : ''">
@@ -145,7 +147,8 @@
     </div>
 
     <div class="fixed" style="opacity: 0;">
-      <SummaryCoaching ref="summaries" v-if="coachingLog" :coachingLog="coachingLog" :oneOnOne="oneOnOne" />
+      <SummaryCoaching ref="summaries" v-if="coachingLog" :coachingLog="coachingLog" :oneOnOne="oneOnOne"
+        :oneOnOneUsers="oneOnOneUsers" />
     </div>
   </div>
 </template>
@@ -321,6 +324,9 @@ async function handleStoreSession() {
   form.value.organization_id = authStore().currentOrganization?.organization_id
   form.value.leader_id = oneOnOneUsers.value.find((i: any) => i.role == 'leader')?.user_id
   form.value.member_id = oneOnOneUsers.value.find((i: any) => i.role == 'member')?.user_id
+  if (form.value.set_next_schedule) {
+    form.value.next_schedule_time = '00:00'
+  }
 
   if (!props.session) {
 

@@ -29,14 +29,15 @@
           <div>% Below Target</div>
         </div>
         <div class="mt-3 text-right border-t pt-3">
-          <Button :disabled="form.busy" @click="submit" size="md" variant="primary">
+          <Button :disabled="form.busy || okrx.status === Status.Retired" @click="submit" size="md" variant="primary">
             <Spinner v-if="form.busy" class="inline-block mr-2" />
             Save
           </Button>
         </div>
       </div>
 
-      <Retire :okrx="okrx" />
+      <Retire v-if="okrx.status === Status.Active" :okrx="okrx" />
+      <Restore @restored="$emit('restored')" v-if="okrx.status === Status.Retired" :okrx="okrx" />
     </div>
   </div>
 </template>
@@ -58,8 +59,12 @@ import Radio from '@/components/atomic-design/atoms/Radio.vue'
 
 // relative components
 import Retire from './components/Retire.vue'
+import Restore from './components/Restore.vue'
+
+//enums
 import OkrxType from '@/enum/modules/okrx/OkrxType'
 import OkrxMeasurementType from '@/enum/modules/okrx/OkrxMeasurementType'
+import Status from '@/enum/modules/okrx/Status'
 
 const props = defineProps({
   okrx: {
@@ -82,7 +87,8 @@ const isNotAllowedForCumulativeAverage = computed(() => {
     return true
   }
 
-  const xfactors = okrxStore().entries.filter(okrx => okrx.parent_id === props.okrx.okrx_id)
+  const xfactors = okrxStore().entries.filter(okrx => okrx.parent_id === props.okrx.okrx_id && okrx.status === Status.Active)
+
   if (! xfactors.length) {
     return true
   }
