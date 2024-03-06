@@ -6,24 +6,52 @@
         <div class="text-primary">
           {{ formattedDate }}
         </div>
-        <div class="text-gray-500 text-sm" v-if="session.status != 'missed' && session.status != 'pending'">
-          <div v-for="(duration, index)  in milliDuration" :key="index" v-tippy="'Duration'">{{
-            useDateFormatter().humanReadableTimeStringV2(duration.time_run_in_milliseconds, "--") }}</div>
+
+        <div class="flex items-center mt-1 w-[300px]">
+          <div class="flex w-[120px]">
+            <Fa :icon="['fas', 'clock']" class="fa-md text-primary mr-2" v-if="session.status != 'pending'" />
+            <Fa :icon="['fas', 'calendar-pen']" class="fa-md text-primary mr-2" v-if="session.status == 'pending'" />
+            <div class="text-gray-600 text-sm"
+              :class="{ '!text-danger': session.status == 'missed', '!text-warning': session.status == 'stopped' }"
+              v-if="session.status != 'pending'">
+              <div v-for="(duration, index)  in milliDuration" :key="index" v-tippy="'Duration'">{{
+      useDateFormatter().humanReadableTimeStringV2(duration.time_run_in_milliseconds, "--") }}</div>
+            </div>
+
+            <div class="text-gray-600 text-sm" v-if="session.status == 'pending'">Upcoming</div>
+          </div>
+
+          <div class="flex items-center ml-5" v-if="session.status != 'pending'">
+            <Fa :icon="['fas', 'user']" class="fa-md text-primary mr-2"
+              v-if="sessionAttendances.length <= 1 && session.status != 'missed'" />
+            <Fa :icon="['fas', 'user-slash']" class="fa-md text-primary" v-if="session.status == 'missed'" />
+            <Fa :icon="['fas', 'users']" class="fa-md text-primary mr-2"
+              v-if="sessionAttendances.length > 1 && session.status != 'missed'" />
+            <Attendance class="mr-2 inline-block" :oneOnOneAttendance="attendance"
+              v-for="attendance in sessionAttendances" :key="attendance.session_attendance_id" />
+          </div>
+
+
         </div>
+
       </div>
       <div class="ml-auto">
         <div class="flex">
 
           <div>
-            <div v-if="session.status === 'pending'" class="__pending __report-status">
+            <div v-if="session.status === 'completed'" class="__completed __report-status">
+              Conducted
+            </div>
+            <div v-else-if="session.status === 'stopped'" class="__draft __report-status">
+              Stopped
+            </div>
+            <div v-else-if="session.status === 'pending'" class="__pending __report-status">
               On-Schedule
             </div>
             <div v-else-if="session.status === 'missed'" class="__missed __report-status">
               Missed
             </div>
           </div>
-          <Attendance class="mr-2 inline-block" :oneOnOneAttendance="attendance" v-for="attendance in sessionAttendances"
-            :key="attendance.session_attendance_id" />
         </div>
 
       </div>
@@ -83,6 +111,7 @@ const sessionRedirect = computed(() => {
   font-size: 12px;
   font-weight: 500;
   white-space: nowrap;
+  width: 100px;
 
   &.__pending {
     color: #34d188;
@@ -90,10 +119,22 @@ const sessionRedirect = computed(() => {
     background-color: #34d18833;
   }
 
+  &.__draft {
+    color: #ffa953;
+    border: 1px solid #ffa953;
+    background-color: #ffa95333;
+  }
+
   &.__missed {
     color: #ff4e66;
     border: 1px solid #ff4e66;
     background-color: #ffa95333;
+  }
+
+  &.__completed {
+    color: #1560f6;
+    border: 1px solid #1560f6;
+    background-color: #1560f633;
   }
 }
 </style>
