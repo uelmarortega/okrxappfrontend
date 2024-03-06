@@ -83,7 +83,7 @@ const hasNotification = computed(() => {
 })
 
 const isFromWebsocket = computed(() => {
-  return notificationStore().entries[0] && isNaN(Number(notificationStore().entries[0].notification_id))
+  return notificationStore().entries[0] && isNaN(Number(notificationStore().entries[0].notification_id)) ? true : false
 })
 
 onClickOutside(notificationPanel, () => {
@@ -104,7 +104,8 @@ function notificationShow() {
   if (!hasNotification.value || isFromWebsocket.value) {
     fetch()
     if(isFromWebsocket.value){
-      notificationStore().meta = <any>{}
+      var meta:any = {}
+      notificationStore().meta = meta
     }
   } else {
     isChecked.value = true
