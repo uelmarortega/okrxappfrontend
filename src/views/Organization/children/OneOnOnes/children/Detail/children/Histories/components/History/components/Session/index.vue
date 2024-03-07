@@ -3,22 +3,22 @@
     <RouterLink target="_blank" :to="sessionRedirect" class="border-b mb-3 flex items-center p-2"
       :class="{ 'pb-4': session.status == 'pending' || session.status == 'missed' }">
       <div>
-        <div class="text-primary">
+        <div class="text-primary" :class="{ '!text-gray-500': session.status == 'pending' }">
           {{ formattedDate }}
         </div>
 
         <div class="flex items-center mt-1 w-[300px]">
-          <div class="flex w-[120px]">
+          <div class="flex w-[140px]">
             <Fa :icon="['fas', 'clock']" class="fa-md text-primary mr-2" v-if="session.status != 'pending'" />
-            <Fa :icon="['fas', 'calendar-pen']" class="fa-md text-primary mr-2" v-if="session.status == 'pending'" />
+            <Fa :icon="['fas', 'calendar-pen']" class="fa-md text-gray-500 mr-2" v-if="session.status == 'pending'" />
             <div class="text-gray-600 text-sm"
-              :class="{ '!text-danger': session.status == 'missed', '!text-warning': session.status == 'stopped' }"
+              :class="{ '!text-danger': session.status == 'missed', '!text-warning': session.status == 'stopped' || session.status == 'in-progress' }"
               v-if="session.status != 'pending'">
               <div v-for="(duration, index)  in milliDuration" :key="index" v-tippy="'Duration'">{{
       useDateFormatter().humanReadableTimeStringV2(duration.time_run_in_milliseconds, "--") }}</div>
             </div>
 
-            <div class="text-gray-600 text-sm" v-if="session.status == 'pending'">Upcoming</div>
+            <div class="text-gray-500 text-sm" v-if="session.status == 'pending'">Upcoming</div>
           </div>
 
           <div class="flex items-center ml-5" v-if="session.status != 'pending'">
@@ -39,14 +39,18 @@
         <div class="flex">
 
           <div>
+            <div v-if="session.status === 'in-progress'" class="__in-progress __report-status">
+              In-progress
+            </div>
             <div v-if="session.status === 'completed'" class="__completed __report-status">
               Conducted
             </div>
             <div v-else-if="session.status === 'stopped'" class="__draft __report-status">
               Stopped
             </div>
-            <div v-else-if="session.status === 'pending'" class="__pending __report-status">
-              On-Schedule
+            <div v-else-if="session.status === 'pending'"
+              class="__report-status border border-gray-500 bg-gray-300 text-gray-500">
+              Pending
             </div>
             <div v-else-if="session.status === 'missed'" class="__missed __report-status">
               Missed
@@ -107,7 +111,6 @@ const sessionRedirect = computed(() => {
   padding: 0.15rem 0.5rem;
   border-radius: 3px;
   text-align: center;
-  text-transform: capitalize;
   font-size: 12px;
   font-weight: 500;
   white-space: nowrap;
@@ -124,6 +127,13 @@ const sessionRedirect = computed(() => {
     border: 1px solid #ffa953;
     background-color: #ffa95333;
   }
+
+  &.__in-progress {
+    color: #ffa953;
+    border: 1px solid #ffa953;
+    background-color: #ffa95333;
+  }
+
 
   &.__missed {
     color: #ff4e66;

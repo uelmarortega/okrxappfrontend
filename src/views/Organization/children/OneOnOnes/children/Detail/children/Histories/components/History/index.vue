@@ -50,7 +50,6 @@ const selections = [
   { label: 'All', value: 'all' },
   { label: 'Conducted', value: 'conducted' },
   { label: 'Missed', value: 'missed' },
-  { label: 'In progress', value: 'in-progress' },
 ]
 
 // computed
@@ -64,10 +63,6 @@ const computedOneOnOneSessions = computed(() => {
   } else if (initialSelection.value === 'missed') {
     // @ts-ignore
     filteredSessions = filteredSessions.filter(session => session.status === 'missed');
-
-  } else if (initialSelection.value === 'in-progress') {
-    filteredSessions = filteredSessions.filter(session => session.status === 'pending' || session.status === 'stopped');
-
   } else {
     // @ts-ignore
     filteredSessions;
