@@ -65,7 +65,7 @@ const computedOneOnOneSessions = computed(() => {
     filteredSessions = filteredSessions.filter(session => session.status === 'missed');
   } else {
     // @ts-ignore
-    filteredSessions = filteredSessions.filter(session => session.status === 'missed' || session.status === 'completed');
+    filteredSessions;
   }
   // @ts-ignore
   return filteredSessions.sort((a, b) => parseISO(b.session_date).getTime() - parseISO(a.session_date).getTime());

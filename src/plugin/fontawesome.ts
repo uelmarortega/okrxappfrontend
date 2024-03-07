@@ -195,6 +195,9 @@ import {
   faArrowsUpDownLeftRight as fasArrowsUpDownLeftRight,
   faCircleStop as faCircleStopSolid,
   faAlarmPlus as faAlarmPlusSolid,
+  faClock as faClockSolid,
+  faCalendarPen as faCalendarPenSolid,
+  faUser as faUserSolid,
   faStar as faStarSolid,
 } from '@fortawesome/pro-solid-svg-icons'
 
@@ -406,6 +409,9 @@ library.add(
   faArrowRightArrowLeft,
   faTrashCanArrowUp,
   faTrashList,
+  faClockSolid,
+  faCalendarPenSolid,
+  faUserSolid,
   faStar,
   faStarSolid
 )
