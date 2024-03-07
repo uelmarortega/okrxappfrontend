@@ -1,6 +1,11 @@
 <template>
-  <div :class="parseStatus(status)" class="__report-status">
-    {{ status == SessionStatus.Ended ? 'completed' : (status == SessionStatus.Pending ? (schedule ? 'on-schedule' : 'on-hold') : status) }}
+  <div :class="parseStatus(status)" class="__report-status" v-if="status">
+    {{ status == SessionStatus.Ended ? 'completed' : (status == SessionStatus.Pending ? (schedule ? 'on-schedule' :
+    'on-hold') : status) }}
+  </div>
+  <!-- purposely cater the newly created retro -->
+  <div class="__on-schedule __report-status" v-else>
+    on schedule
   </div>
 </template>
 
@@ -71,7 +76,8 @@ function parseStatus(status: any) {
     background-color: #1560f633;
   }
 
-  &.__pending {
+  &.__pending,
+  &.__on-schedule {
     color: #34d188;
     border: 1px solid #34d188;
     background-color: #34d18833;
