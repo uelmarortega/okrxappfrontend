@@ -7,7 +7,7 @@
         </h5>
       </div>
       <div class="relative z-2">
-        <Filters :query="query" :activeView="activeView" />
+        <Filters :query="query" :activeView="activeView" @viewForChart="viewForChart" />
       </div>
       <div>
         <!-- @vue-ignore -->
@@ -16,7 +16,7 @@
 
       <div class="chart">
         <!-- @vue-ignore -->
-        <Charts :height="400" :chartData="oneOnOneChart" :activeView="activeView" :query="query" />
+        <Charts :height="400" :chartData="oneOnOneChart" :query="query" :dateView="view" />
       </div>
 
       <div class="pt-0">
@@ -262,6 +262,7 @@ const getPrevMonthTo = computed(() => {
   return formattedDate;
 });
 const activeView = computed(() => oneOnOneStore().filterView)
+const view = ref('all-time')
 const defaultTime = computed(() => {
   if (activeView.value != 'all-time') {
     return {
@@ -389,6 +390,10 @@ function closeRightPanel() {
   }, 200);
 }
 
+function viewForChart(data) {
+  console.log("emitted view", data)
+  view.value = data
+}
 
 watch(
   [query, activeView, defaultTime],

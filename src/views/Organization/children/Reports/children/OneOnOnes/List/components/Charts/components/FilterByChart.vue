@@ -4,8 +4,10 @@
       <h6 class="mb-0 text-gray-800 mr-4 font-medium">Session Insights</h6>
       <div v-for="(dataset, index) in datasets" :key="index" class="mr-6">
         <div class="flex items-center">
+          <!-- @vue-ignore -->
           <input class="border border-gray-400 rounded-sm mr-1" type="checkbox" v-model="dataset.checked"
             :id="'checkbox-' + index" :name="'checkbox-' + index" @change="toggleDatasetVisibility(index)" />
+          <!-- @vue-ignore -->
           <span class="text-[12px] font-medium">{{ dataset.label }}</span>
           <Fa :icon="['fas', 'square']" :class="`ml-1 text-[10px] color-${dataset.label}`" />
         </div>

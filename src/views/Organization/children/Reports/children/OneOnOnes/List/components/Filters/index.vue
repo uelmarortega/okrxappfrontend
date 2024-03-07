@@ -60,6 +60,7 @@ const props = defineProps({
 })
 
 const view = ref('all-time')
+const emits = defineEmits(['viewForChart'])
 
 const dateOptions = [
   { label: 'All Time', value: 'all-time' },
@@ -134,6 +135,7 @@ watch([() => view.value, () => oneOnOneStore().startOfWeek, () => oneOnOneStore(
 watch(
   () => view.value,
   () => {
+    emits("viewForChart", view.value)
     oneOnOneStore().filterView = view.value
   }, { deep: true })
 

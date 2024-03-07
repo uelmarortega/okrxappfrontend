@@ -75,14 +75,11 @@ const props = defineProps({
     type: Number,
     default: 200
   },
-  activeView: {
-    type: String,
-    required: true,
-  },
   query: {
     type: Object,
     required: true
-  }
+  },
+  dateView: String,
 })
 
 const chartView = ref('bar');
@@ -91,16 +88,8 @@ const inProgress = computed(() => props.chartData?.map((i: any) => i?.in_progres
 const missed = computed(() => props.chartData?.map((i: any) => i?.missed))
 const completed = computed(() => props.chartData?.map((i: any) => i?.completed))
 
-const labels = computed(() => {
-  if (props.activeView == 'all-time') {
-    return ["All-Time"]
-  } else {
-    return props.chartData.map((i: any) => format(new Date(i.session_date), "EEE, dd MMM yyyy"));
-  }
-})
-
 const chartDataRef = ref({
-  labels: labels.value,
+  labels: ['All Time'],
   datasets: [
     {
       label: "Inprogress",
@@ -225,10 +214,14 @@ onBeforeMount(() => {
 });
 
 
-watch([labels, inProgress, missed, completed, props.query], ([labelsValue, inProgressValue, missedValue, completedValue]) => {
+watch([inProgress, missed, completed, props.query], ([inProgressValue, missedValue, completedValue]) => {
   chartLoader.value = true
 
-  chartDataRef.value.labels = labelsValue;
+  if (props.dateView != 'all-time') {
+    chartDataRef.value.labels = props.chartData?.map((i: any) => format(new Date(i.session_date), "EEE, dd MMM yyyy"))
+  } else {
+    chartDataRef.value.labels = ["All-Time"]
+  }
 
   // @ts-ignore
   chartDataRef.value.datasets[0].data = inProgressValue;
