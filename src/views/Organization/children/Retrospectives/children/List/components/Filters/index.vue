@@ -44,7 +44,7 @@ const props = defineProps({
 // computed
 const statusFilter = computed(() => [
   { label: 'All', value: null },
-  { label: 'On-schedule', value: 'pending' },
+  { label: 'On-schedule', value: 'on-schedule' },
   { label: 'In-progress', value: 'in-progress' },
   { label: 'Completed', value: 'completed' }
 ])
