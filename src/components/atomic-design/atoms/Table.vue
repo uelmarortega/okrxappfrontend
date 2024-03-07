@@ -4,7 +4,7 @@
       <slot name="header" />
     </thead>
     <tbody>
-      <tr v-for="row in items" :key="row[identifierField]" class="border-b hover:bg-gray-100">
+      <tr v-for="row in items" :key="row[identifierField]" class="border-b hover:bg-gray-100 relative">
         <slot name="body" v-bind="row" />
       </tr>
     </tbody>
@@ -20,6 +20,6 @@ defineProps({
   identifierField: {
     type: String,
     default: 'id'
-  }
+  },
 })
 </script>

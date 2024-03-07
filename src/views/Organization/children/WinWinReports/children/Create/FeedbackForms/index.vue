@@ -104,7 +104,7 @@ const clientPocOptions = [
 ]
 
 const tsdFeedbackForms = computed(() => {
-  return props.form.templates.find((template: { tsd_feedback_id: number }) => template.tsd_feedback_id.toString() === props.form.tsd_feedback_id)?.tsd_feedback_forms
+  return props.form.templates.find((template: { tsd_feedback_id: number }) => template.tsd_feedback_id.toString() == props.form.tsd_feedback_id)?.tsd_feedback_forms
 })
 
 function handleRemoveTeamFeedbackUser(feedback_user: { tsd_feedback_form_id: number, user: User }) {

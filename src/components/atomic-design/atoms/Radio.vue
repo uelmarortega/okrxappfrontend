@@ -6,9 +6,9 @@
       :id="idProp"
       :name="name"
       :required="required"
-      class="w-4 h-4 text-blue-600 bg-white border-gray-500 focus:ring-blue-300 focus:ring-[3px] focus:ring-offset-0 disabled:bg-gray-200 disabled:checked:bg-blue-300"
+      class="w-4 h-4 text-blue-600 bg-white border-gray-500 focus:ring-blue-300 focus:ring-[3px] focus:ring-offset-0 disabled:bg-gray-200 disabled:checked:bg-blue-400"
       :disabled="disabled || readonly"
-      :checked="checked"
+      :checked="modelValue == value || checked"
       @change="$emit('update:modelValue', $event.target.value)"
     />
     <label
@@ -23,7 +23,7 @@
 
 <script setup>
 defineProps({
-  modelValue: [String, Number, Boolean],
+  modelValue:{},
   checked: Boolean,
   disabled: Boolean,
   name: {

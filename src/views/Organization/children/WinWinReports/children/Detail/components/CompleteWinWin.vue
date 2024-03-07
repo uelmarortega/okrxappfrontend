@@ -10,7 +10,7 @@
     <Button
       v-else-if="winWinReport.child_count == 0"
       v-tippy="{ content: 'Schedule Next WIN:WIN Review' }"
-      :to="{ name: 'win_win_report.complete', params: { win_win_report_id: winWinReport.win_win_report_id }, query: { schedule_next: true } }"
+      :to="{ name: 'win_win_report.complete', params: { win_win_report_id: winWinReport.win_win_report_id }, query: { schedule_next: 'true' } }"
       variant="light">
       <Fa :icon="['fal', 'calendar']" />
     </Button>
