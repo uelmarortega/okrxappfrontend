@@ -2,33 +2,38 @@
   <div>
     <RouterLink target="_blank" :to="sessionRedirect" class="border-b mb-3 flex items-center p-2"
       :class="{ 'pb-4': session.status == 'pending' || session.status == 'missed' }">
+
       <div>
         <div class="text-primary" :class="{ '!text-gray-500': session.status == 'pending' }">
           {{ formattedDate }}
         </div>
 
         <div class="flex items-center mt-1 w-[300px]">
-          <div class="flex w-[140px]">
+          <div class="flex w-[140px]" :class="{ '!w-[200px]': session.status == 'pending' }">
             <Fa :icon="['fas', 'clock']" class="fa-md text-primary mr-2" v-if="session.status != 'pending'" />
             <Fa :icon="['fas', 'calendar-pen']" class="fa-md text-gray-500 mr-2" v-if="session.status == 'pending'" />
             <div class="text-gray-600 text-sm"
               :class="{ '!text-danger': session.status == 'missed', '!text-warning': session.status == 'stopped' || session.status == 'in-progress' }"
               v-if="session.status != 'pending'">
-              <div v-for="(duration, index)  in milliDuration" :key="index" v-tippy="'Duration'">{{
+              <div v-if="session.status != 'missed'">
+                <div v-for="(duration, index)  in milliDuration" :key="index" v-tippy="'Duration'">{{
       useDateFormatter().humanReadableTimeStringV2(duration.time_run_in_milliseconds, "--") }}</div>
+              </div>
+              <div v-if="session.status == 'missed'">no duration</div>
             </div>
 
-            <div class="text-gray-500 text-sm" v-if="session.status == 'pending'">Upcoming</div>
+            <div class="text-gray-500 text-sm" v-if="session.status == 'pending'">Filled-in but not conducted</div>
           </div>
 
           <div class="flex items-center ml-5" v-if="session.status != 'pending'">
             <Fa :icon="['fas', 'user']" class="fa-md text-primary mr-2"
               v-if="sessionAttendances.length <= 1 && session.status != 'missed'" />
-            <Fa :icon="['fas', 'user-slash']" class="fa-md text-primary" v-if="session.status == 'missed'" />
+            <Fa :icon="['fas', 'user-slash']" class="fa-md text-primary mr-2" v-if="session.status == 'missed'" />
             <Fa :icon="['fas', 'users']" class="fa-md text-primary mr-2"
               v-if="sessionAttendances.length > 1 && session.status != 'missed'" />
             <Attendance class="mr-2 inline-block" :oneOnOneAttendance="attendance"
               v-for="attendance in sessionAttendances" :key="attendance.session_attendance_id" />
+            <div class="text-danger text-sm" v-if="session.status == 'missed'">no attendees</div>
           </div>
 
 
@@ -88,7 +93,7 @@ const props = defineProps({
 })
 
 const formattedDate = computed(() => {
-  if (props.session.status == 'missed') {
+  if (props.session.status == 'missed' || props.session.status == 'pending') {
     return format(parseISO(props.session.started_at || props.session.session_date), 'cccc, LLL do, yyyy')
   }
   else {
