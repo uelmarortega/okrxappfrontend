@@ -89,7 +89,8 @@ function fetch(page = 1) {
 
     const now = new Date();
     // Filter out 'pending' sessions where the date is greater than the current date
-    const filteredSessions = data.data.filter(session => !(session.status === 'pending' && parseISO(session.session_date) > now));
+    // ts-ignore
+    const filteredSessions = data.data.filter((session: any) => !(session.status === 'pending' && parseISO(session.session_date) > now));
 
     // @ts-ignore
     oneOnOneSessions.value = [
