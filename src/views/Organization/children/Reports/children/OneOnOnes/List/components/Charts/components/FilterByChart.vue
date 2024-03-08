@@ -14,6 +14,12 @@
       </div>
     </div>
 
+    <div class="flex items-center text-sm">
+      <DateNavigation :view="filterGraphView" :priority="filterPriority" class="mr-3"
+        v-if="activeFilterPrioriy == filterPriority" />
+      <ButtonGroup v-model="filterGraphView" :options="dateOptions" size="sm" class="mr-4" />
+    </div>
+
     <div class="flex items-center">
       <button class="text-gray-600 ml-2 mr-4" :class="chartType == 'bar' ? 'text-primary' : 'text-gray-600'"
         @click.prevent="toggleChartType('bar')">
@@ -29,9 +35,18 @@
 
 <script setup lang="ts">
 // npm depedencies
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 
-const props = defineProps({
+// store
+import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
+
+// common components
+import ButtonGroup from '@/components/atomic-design/atoms/ButtonGroups.vue'
+
+// relative components
+import DateNavigation from '../../Filters/components/DateNavigation.vue'
+
+defineProps({
   datasets: {
     type: Array,
     required: true
@@ -39,9 +54,17 @@ const props = defineProps({
 })
 
 const emits = defineEmits(['toggleChartView', 'toggleDatasetVisibility'])
-
 const chartType = ref('bar')
+const activeFilterPrioriy = computed(() => oneOnOneStore().filterPriority)
 
+const filterGraphView = ref('')
+const filterPriority = ref('sub')
+const dateOptions = [
+  { label: 'Weekly', value: 'week' },
+  { label: 'Monthly', value: 'month' },
+  { label: 'Quarterly', value: 'quarter' },
+  { label: 'Yearly', value: 'year' },
+]
 
 function toggleChartType(index: any) {
   chartType.value = index

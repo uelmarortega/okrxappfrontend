@@ -1,6 +1,7 @@
 <template>
   <div>
-    <div class="date-navigation flex justify-center items-center pb-1"
+    <div class="date-navigation flex justify-center items-center"
+      :class="{ 'pb-1': oneOnOneStore().filterPriority == 'parent' }"
       :style="view == 'all-time' || view == 'custom' ? 'visibility: hidden' : ''" v-if="view != 'custom'">
       <button @click="prev">
         <Fa :icon="['fal', 'arrow-left']" />
@@ -56,6 +57,10 @@ const props = defineProps({
     type: String,
     required: true
   },
+  priority: {
+    type: String,
+    required: true
+  }
 })
 
 const emits = defineEmits(['customDate'])
@@ -110,5 +115,10 @@ function next() {
 
 watch(customDateForm, (newValue) => {
   emits('customDate', newValue)
-}, { deep: true });
+}, { deep: true })
+
+
+watch(() => props.view, () => {
+  oneOnOneStore().filterPriority = props.priority
+}, { deep: true })
 </script>

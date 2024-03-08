@@ -27,7 +27,7 @@
     </div>
 
     <div class="ml-auto">
-      <DateNavigation :view="view" @customDate="customDateFilter" />
+      <DateNavigation :view="view" @customDate="customDateFilter" :priority="filterPriority" />
       <ButtonGroup v-model="view" :options="dateOptions" size="sm" />
     </div>
   </div>
@@ -60,6 +60,7 @@ const props = defineProps({
 })
 
 const view = ref('all-time')
+const filterPriority = ref('parent')
 const emits = defineEmits(['viewForChart'])
 
 const dateOptions = [
@@ -137,6 +138,6 @@ watch(
   () => {
     emits("viewForChart", view.value)
     oneOnOneStore().filterView = view.value
-  }, { deep: true })
+  }, { immediate: true })
 
 </script>

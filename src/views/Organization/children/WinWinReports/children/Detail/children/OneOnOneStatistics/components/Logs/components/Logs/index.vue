@@ -20,13 +20,13 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed } from 'vue'
+import { ref } from 'vue'
 
 // relative components
 import History from './components/History/index.vue'
 
 
-const props = defineProps({
+defineProps({
   oneOnOne: {
     type: Object,
     required: true

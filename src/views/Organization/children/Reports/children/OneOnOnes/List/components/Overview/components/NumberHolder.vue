@@ -8,39 +8,39 @@
         <div class="flex items-center justify-end">
           <div v-if="statsType != 'missed'">
             <Fa :icon="['fas', 'caret-down']" class="mr-2 text-[15px] text-danger" v-if="percentage < 0 &&
-              percentage &&
-              activeView != 'all-time' &&
-              activeView != 'custom'
-              " />
+    percentage &&
+    activeView != 'all-time' &&
+    activeView != 'custom'
+    " />
             <Fa :icon="['fas', 'caret-up']" class="mr-2 text-[15px] text-success" v-if="percentage > 0 &&
-              percentage &&
-              activeView != 'all-time' &&
-              activeView != 'custom'
-              " />
+    percentage &&
+    activeView != 'all-time' &&
+    activeView != 'custom'
+    " />
           </div>
           <div v-else>
             <Fa :icon="['fas', 'caret-up']" class="mr-2 text-[15px] text-danger" v-if="percentage > 0 &&
-              percentage &&
-              activeView != 'all-time' &&
-              activeView != 'custom'
-              " />
+    percentage &&
+    activeView != 'all-time' &&
+    activeView != 'custom'
+    " />
             <Fa :icon="['fas', 'caret-down']" class="mr-2 text-[15px] text-success" v-if="percentage < 0 &&
-              percentage &&
-              activeView != 'all-time' &&
-              activeView != 'custom'
-              " />
+    percentage &&
+    activeView != 'all-time' &&
+    activeView != 'custom'
+    " />
           </div>
           <span style="font-size: 13px" class="mr-2" v-if="percentage && activeView != 'all-time' && activeView != 'custom'
-            ">
+    ">
             {{ statsType == "missed" && percentage < 0 ? "-" : "" }} {{ formatPercentage }}</span>
               <span :class="`text-${valueClass}`" class="font-medium text-[32px]">{{
-                value
-              }}</span>
+    value
+  }}</span>
         </div>
       </h2>
       <p class="mb-0" :style="{
-            fontSize: '13px',
-          }">
+      fontSize: '13px',
+    }">
         <slot></slot>
       </p>
     </div>
@@ -66,10 +66,6 @@ const props = defineProps({
     type: String,
     default: "primary",
   },
-  label: {
-    type: [String],
-    default: "Label Goes Here",
-  },
   borderClass: {
     type: String,
     default: "border-card",
@@ -91,7 +87,7 @@ const props = defineProps({
 
 const formatPercentage = computed(() => {
   // @ts-ignore
-  let sign = props.percentage < 0 ? "-" : ""; // determine sign
+  // let sign = props.percentage < 0 ? "-" : ""; // determine sign
   // @ts-ignore
   let absNum = Math.abs(props.percentage); // get absolute value
   let fixedNum = absNum.toFixed(0); // set to two decimal places

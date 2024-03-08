@@ -198,23 +198,18 @@ function toggleChartType(index: any) {
 }
 
 
-function toggleDataset(index: number) {
+function toggleDataset() {
   const datasets = [...chartDataRef.value.datasets];
-
-  datasets[index].checked = datasets[index].checked; // Toggle the checked property
-
   chartDataRef.value = { ...chartDataRef.value, datasets: datasets };
 }
 
 onBeforeMount(() => {
   chartLoader.value = true
-  toggleDataset(0);
-  toggleDataset(1);
-  toggleDataset(2);
+  toggleDataset();
 });
 
 
-watch([inProgress, missed, completed, props.query], ([inProgressValue, missedValue, completedValue]) => {
+watch([inProgress, missed, completed], ([inProgressValue, missedValue, completedValue]) => {
   chartLoader.value = true
 
   if (props.dateView != 'all-time') {

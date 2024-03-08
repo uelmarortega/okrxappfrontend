@@ -76,8 +76,6 @@ import { ref, computed, watch } from 'vue'
 import Dropdown from '@/components/atomic-design/atoms/Dropdown.vue'
 import InfiniteScroll from '@/components/atomic-design/molecules/InfiniteScroll.vue'
 import Input from '@/components/atomic-design/atoms/Input.vue'
-// import CheckBox from '@/components/atomic-design/atoms/Checkbox.vue'
-import { Spinner, Checkbox } from 'flowbite-vue'
 
 // stores
 import { organizationStore } from '@/stores/organization/organization'

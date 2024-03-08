@@ -18,6 +18,7 @@ export const oneOnOneStore = defineStore('one_on_one', () => {
   const statisticCharts = ref(null)
   const previousStatisticNumbers = ref(null)
   const filterView = ref('all-time')
+  const filterPriority = ref('parent')
   const crud = useCrud({
     resource: {
       identifier: 'one_on_one_id',
@@ -118,7 +119,7 @@ export const oneOnOneStore = defineStore('one_on_one', () => {
       axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/one_on_ones/statistics/chart`, { params })
         .then((data: any) => {
 
-          //assign numbers
+          //assign chart numbers for all-time
           statisticCharts.value = data.data
           resolve(data.data)
         })
@@ -140,6 +141,7 @@ export const oneOnOneStore = defineStore('one_on_one', () => {
     statisticCharts,
     previousStatisticNumbers,
     filterView,
+    filterPriority,
     fetchOneOnOneStatisticNumbers,
     fetchPreviousOneOnOneStatisticNumbers,
     fetchOneOnOneStatisticCharts,
