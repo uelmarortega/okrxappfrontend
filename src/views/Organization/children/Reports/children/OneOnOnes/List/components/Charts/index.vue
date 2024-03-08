@@ -119,7 +119,7 @@ const chartDataRef = ref({
 });
 
 
-const chartOptions = computed(() => ({
+const chartOptions = computed<any>(() => ({
   maintainAspectRatio: false,
   responsive: true,
   categoryPercentage: 0.5,
@@ -182,7 +182,6 @@ const chartOptions = computed(() => ({
       }
     }
   },
-
 }))
 
 // Create a computed property to filter datasets with checked true
@@ -197,7 +196,6 @@ function toggleChartType(index: any) {
   chartView.value = index
 }
 
-
 function toggleDataset() {
   const datasets = [...chartDataRef.value.datasets];
   chartDataRef.value = { ...chartDataRef.value, datasets: datasets };
@@ -205,6 +203,7 @@ function toggleDataset() {
 
 onBeforeMount(() => {
   chartLoader.value = true
+  // @vue-ignore
   toggleDataset();
 });
 
