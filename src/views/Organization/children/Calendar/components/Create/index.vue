@@ -7,7 +7,25 @@
       </div>
 
       <div class="mb-3 min-h-[500px] px-4">
-        <Activity class="my-4" :form="form" :participants="participants" />
+        <Activity class="mt-4 mb-2" :form="form" :participants="participants" />
+        <div class="w-48" v-if="third_parties?.length">
+          <label for="team_name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+            Send To
+          </label>
+          <div v-for="third_party in third_parties" :key="third_party.oauth_provider_id">
+            <div class="flex items-center space-x-2">
+              <input
+                id="default-checkbox"
+                type="checkbox"
+                class="w-4 h-4 text-blue-600 bg-white border-gray-300 rounded focus:ring-blue-300"
+                @change="handleSelectProvider($event)"
+              />
+              <label for="team_name" class="text-[.875rem] leading-normal text-gray-700 font-normal">
+                {{ capitalize(third_party.provider) }}
+              </label>
+            </div>
+          </div>
+        </div>
       </div>
       <div class="flex items-center justify-between pb-3 px-4">
         <button type="button" @click="hide" :disabled="form.busy"
@@ -25,7 +43,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref } from 'vue'
+import { ref, computed, capitalize } from 'vue'
 import { Spinner } from 'flowbite-vue'
 import { format } from 'date-fns'
 import { useToast } from 'vue-toast-notification';
@@ -45,6 +63,7 @@ import Activity from './components/Activity/index.vue'
 // store
 import { scheduleStore } from '@/stores/schedule/schedule'
 import type { TimeSlot } from '@/types/Schedule/TimeSlot';
+import { authStore } from '@/stores/auth'
 
 const $toast = useToast();
 const modal: any = ref(null)
@@ -86,10 +105,15 @@ const form = ref<Form>(
     review_date: null,
     review_time: null,
     eager_loads: ['authScheduleUser'],
+
+    send_to_microsoft_teams: false
   })
 )
 
 const participants: any = ref({ users: [] })
+const third_parties = computed(() => {
+  return authStore().user?.oauth_providers
+})
 
 function submit() {
   //TODO
@@ -149,6 +173,11 @@ function validateParticipants() {
   return true
 }
 
+function handleSelectProvider(event: Event) {
+  const checkbox = (event.target as HTMLInputElement)
+
+  form.value.send_to_microsoft_teams = checkbox.checked
+}
 
 function show(time_slot?: TimeSlot) {
   modal.value.show()
@@ -161,6 +190,7 @@ function hide() {
     modal.value.hide()
   }
 }
+
 
 defineExpose({
   show,
