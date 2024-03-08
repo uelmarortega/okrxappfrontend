@@ -1,8 +1,7 @@
 <template>
-    <div class="bg-white absolute bottom-0 w-0 left-0 top-0 canvas-filter-panel border-t"
+    <div class="bg-white canvas-filter-panel"
     :class="{'open border-r': open}">
-        <div class="absolute top-0 right-0 h-full w-full overflow-hidden"
-         :class="{'open-panel-container': open}">
+        <div class="panel-container">
             <div class="text-[12px] text-gray-600 flex z-0 ">
                 <div class="p-2 text-nowrap z-0">
                     Filter Teams
@@ -11,7 +10,7 @@
                     <FilterOptions/>
                 </div>
             </div>
-            <PerfectScrollbar class="absolute w-[300px] h-full bottom-0 right-0 panel-inside p-1">
+            <PerfectScrollbar class="panel-inside">
                 <div class="p-3">
                     <TeamItem v-for="team in topLevelTeams" :huddle="team" :key="team.huddle_id"/>
                 </div>
@@ -41,18 +40,43 @@ const topLevelTeams = computed(() => {
     return goalCanvasStore().topLevelTeams
 })
 </script>
-<style scoped>
-.canvas-filter-panel{
+<style lang="scss" scoped>
+.canvas-filter-panel {
+    position: absolute;
+    bottom: 0px;
+    width: 0px;
+    left: 0px;
+    top: 0px;
     transition: 200ms ease all;
-}
-.panel-inside{
-    user-select:none;
-    z-index: 2;
-}
-.open{
-    width:300px !important;
-}
-.open-panel-container{
-    overflow: default!important;
+
+    .panel-container {
+        position: absolute;
+        top: 0px;
+        right: 0px;
+        height: 100%;
+        width: 100%;
+        overflow: hidden;
+        .panel-inside {
+            position: absolute;
+            width: 300px;
+            top: 30px;
+            bottom: 0px;
+            right: 0px;
+            user-select: none;
+        }
+    }
+
+    &.open {
+        width: 300px!important;
+        .panel-container {
+            overflow: default!important;
+        }
+    }
+    
+
+    .toggle-btn-container {
+        position: absolute;
+        left: 100%;
+    }
 }
 </style>

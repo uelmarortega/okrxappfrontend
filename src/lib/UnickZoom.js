@@ -57,7 +57,7 @@ function UnickZoom(target) {
 
             this.highlight()
     
-            var coordinates =   this.getToCenterCoordinatesForReorder(this.currentNode, top)
+            var coordinates =   this.getToCenterCoordinates(this.currentNode, top)
             this.zoomable.css({
                 position: 'absolute',
                 // transition: noTransition ? 'none' : this.transition+'ms ease all',
