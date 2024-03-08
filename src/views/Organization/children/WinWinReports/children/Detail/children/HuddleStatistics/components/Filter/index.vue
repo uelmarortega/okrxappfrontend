@@ -9,7 +9,6 @@
       <template #default="{ close }">
         <div class="w-[450px]">
           <div class="p-3 border-b">
-            {{ winWinReport.huddle_setting.scope }}
             Filter Huddle
           </div>
           <div class="p-3">

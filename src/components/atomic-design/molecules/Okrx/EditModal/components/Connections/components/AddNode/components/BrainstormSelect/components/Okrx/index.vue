@@ -6,7 +6,7 @@
             <div>
               <ObjectiveIcon  v-tippy="'Objective'" />
             </div>   
-            <div class="ml-2 text-sm">{{ okrx.xfactor_statement }}</div>
+            <div class="ml-2 text-sm">{{ okrx.objective_statement }}</div>
         </div>
       </div>
     </Radio>
@@ -18,7 +18,7 @@
         <div>
           <ObjectiveIcon  v-tippy="'Objective'" />
         </div>
-        <div class="ml-2 text-sm">{{ okrx.xfactor_statement }}</div>
+        <div class="ml-2 text-sm">{{ okrx.objective_statement }}</div>
       </div>
     </div>
     <div class="pt-[0.5rem] pl-[15px] relative before:x-factors-before" v-if="xFactors.length > 0">

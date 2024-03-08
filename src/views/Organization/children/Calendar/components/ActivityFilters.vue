@@ -2,35 +2,35 @@
   <div class="activities-filter p-3">
     <div>Activities</div>
     <div class="py-3">
-      <div class="flex w-100 items-center mb-3">
+      <div class="flex w-full items-center mb-3">
         <Switch v-model="filter.showHuddles">Daily Huddles</Switch>
         <div class="ml-auto">
           <div class="color-palette huddle"></div>
         </div>
       </div>
 
-      <div class="flex w-100 items-center mb-3">
+      <div class="flex w-full items-center mb-3">
         <Switch v-model="filter.showOneOnOnes">1:1 Meetings</Switch>
         <div class="ml-auto">
           <div class="color-palette one_on_one"></div>
         </div>
       </div>
 
-      <div class="flex w-100 items-center mb-3">
+      <div class="flex w-full items-center mb-3">
         <Switch v-model="filter.showRetrospectives">Sprint Retrospectives</Switch>
         <div class="ml-auto">
           <div class="color-palette retrospective"></div>
         </div>
       </div>
 
-      <div class="flex w-100 items-center mb-3">
+      <div class="flex w-full items-center mb-3">
         <Switch v-model="filter.showWinWinReports">WIN:WIN Agreements</Switch>
         <div class="ml-auto">
           <div class="color-palette win_win_report"></div>
         </div>
       </div>
 
-      <div class="flex w-100 items-center mb-3">
+      <div class="flex w-full items-center mb-3">
         <Switch v-model="filter.showReportOuts">Report Outs</Switch>
         <div class="ml-auto">
           <div class="color-palette report_out"></div>

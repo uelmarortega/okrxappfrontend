@@ -33,13 +33,17 @@ const winwinUsers = computed((): any => {
   if (props.winWin?.facilitator?.user_id == props.participantId) {
     var leader = userStore().entries.find((i: any) => i.user_id === props.participantId)
 
-    items.push(leader)
+    if (leader) {
+      items.push(leader)
+    }
   }
 
   if (props.winWin?.user?.user_id == props.participantId) {
     var member = userStore().entries.find((i: any) => i.user_id === props.participantId)
 
-    items.push(member)
+    if (member) {
+      items.push(member)
+    }
   }
 
   return items
@@ -57,4 +61,3 @@ const winwinUsers = computed((): any => {
   }
 }
 </style>
-@/stores/one_on_one/one_on_one_user

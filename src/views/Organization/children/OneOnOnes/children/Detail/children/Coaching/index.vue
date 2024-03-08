@@ -64,7 +64,7 @@
           </label>
 
           <FormTextarea :form="form" id="topics_discussed" field="topics_discussed"
-            placeholder="What is our agenda/concern/issue/challenges" @change="submit" />
+            placeholder="What is our agenda/concern/issue/challenges" @change="submit" resize />
         </div>
       </div>
 
@@ -76,7 +76,7 @@
           </label>
 
           <FormTextarea :form="form" id="desired_results" field="desired_results"
-            placeholder="What do we expect from this session?" @change="submit" />
+            placeholder="What do we expect from this session?" @change="submit" resize />
         </div>
       </div>
 
@@ -88,8 +88,8 @@
           </label>
 
           <FormTextarea :form="form" id="team_member_response" field="team_member_response"
-            placeholder="What are the expectations set by the team member? What is his/her perspective?"
-            @change="submit" />
+            placeholder="What are the expectations set by the team member? What is his/her perspective?" @change="submit"
+            resize />
         </div>
       </div>
 
@@ -101,7 +101,7 @@
           </label>
 
           <FormTextarea :form="form" id="coach_feedback" field="coach_feedback"
-            placeholder="Comments or feedback from the coach" @change="submit" />
+            placeholder="Comments or feedback from the coach" @change="submit" resize />
         </div>
       </div>
 
@@ -120,10 +120,12 @@
       <!-- SUMMARIES AND ACTIONS -->
       <div class="text-center border-t pt-3" v-if="coachingLog">
         <ViewSummary ref="viewSummary" :coachingLog="coachingLog" :oneOnOne="oneOnOne" @download="handleDownload"
-          :busy="busy" />
+          :busy="busy" :oneOnOneUsers="oneOnOneUsers" />
         <Button color="light" size="sm" class="mr-2" @click="handleViewSummary">
           <Fa :icon="['fal', 'file-alt']" class="mr-1" /> View Summary
         </Button>
+
+
 
         <div class="inline-block mr-2" v-tooltip.hover
           :title="!isAcknowledged ? 'Coaching log needs to be acknowledged by the leader and member before you can send an email.' : ''">
@@ -145,13 +147,14 @@
     </div>
 
     <div class="fixed" style="opacity: 0;">
-      <SummaryCoaching ref="summaries" v-if="coachingLog" :coachingLog="coachingLog" :oneOnOne="oneOnOne" />
+      <SummaryCoaching ref="summaries" v-if="coachingLog" :coachingLog="coachingLog" :oneOnOne="oneOnOne"
+        :oneOnOneUsers="oneOnOneUsers" />
     </div>
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed, type PropType, onMounted, onBeforeMount, nextTick, watch } from 'vue'
+import { ref, computed, type PropType, onMounted, nextTick, watch } from 'vue'
 import { Button, Spinner } from 'flowbite-vue'
 import jsPDF from "jspdf"
 import html2canvas from 'html2canvas';
@@ -166,7 +169,6 @@ import type { Session } from '@/types/Session/Session';
 import { sessionStore } from '@/stores/session/session'
 import { coachingLogStore } from '@/stores/macro/coaching_log'
 import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
-import { userSignatureStore } from '@/stores/user_signature/user_signature'
 import { authStore } from '@/stores/auth'
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 
@@ -317,11 +319,15 @@ function handleDownload() {
   }
 }
 
-function fetchUserSignature() {
-  userSignatureStore().get()
-}
-
 async function handleStoreSession() {
+
+  form.value.organization_id = authStore().currentOrganization?.organization_id
+  form.value.leader_id = oneOnOneUsers.value.find((i: any) => i.role == 'leader')?.user_id
+  form.value.member_id = oneOnOneUsers.value.find((i: any) => i.role == 'member')?.user_id
+  if (form.value.set_next_schedule) {
+    form.value.next_schedule_time = '00:00'
+  }
+
   if (!props.session) {
 
     sessionForm.value.session_date = format(oneOnOneStore().currentDate, 'yyyy-MM-dd')
@@ -331,27 +337,30 @@ async function handleStoreSession() {
       //assigning new session_id from generatedId
       form.value.session_id = res.session_id
     })
-    form.value.organization_id = authStore().currentOrganization?.organization_id
-    form.value.leader_id = oneOnOneUsers.value.find((i: any) => i.role == 'leader')?.user_id
-    form.value.member_id = oneOnOneUsers.value.find((i: any) => i.role == 'member')?.user_id
-
+    // @ts-ignore
+    coachingLogStore().post(form.value)
+  } else {
+    form.value.session_id = props.session?.session_id
     // @ts-ignore
     coachingLogStore().post(form.value)
   }
 }
 
 function handleUpdateSession() {
-  form.value.session_id = props.session?.session_id
-  form.value.busy = true
+  if (coachingLog.value) {
+    form.value.session_id = props.session?.session_id
+    form.value.busy = true
 
-  coachingLogStore().patch(Number(coachingLog.value?.coaching_log_id), new Form({ ...form.value }))
-    .then(() => {
-      toast.success('Coaching Log Updated', {
-        position: 'top-right',
+    coachingLogStore().patch(Number(coachingLog.value?.coaching_log_id), new Form({ ...form.value }))
+      .then(() => {
+        toast.success('Coaching Log Updated', {
+          position: 'top-right',
+        })
+        form.value.busy = false
       })
-      form.value.busy = false
-    })
-
+  } else {
+    handleStoreSession()
+  }
 }
 
 function submitForm() {
@@ -370,26 +379,24 @@ function submitForm() {
 function submit() {
   if (!props.session) {
     handleStoreSession()
+    console.log("handle_store")
   } else {
     handleUpdateSession()
+    console.log("handle_update")
   }
 }
 
 onMounted(() => {
+  coachingLogStore().listen(oneOnOneUsers.value.find((i: any) => i.role == 'member')?.user_id || 0)
 
   // Autopopulate form with existing data, if available
   if (props.session && coachingLog.value) {
     form.value.fill(coachingLog.value)
-    console.log("passed here")
   } else {
     form.value.leader_id = oneOnOneUsers.value.find((i: any) => i.role == 'leader')?.user_id
     form.value.member_id = oneOnOneUsers.value.find((i: any) => i.role == 'member')?.user_id
   }
-})
 
-onBeforeMount(() => {
-  // fetchSession()
-  fetchUserSignature()
 })
 
 watch(
@@ -401,7 +408,8 @@ watch(
       form.value.leader_id = oneOnOneUsers.value.find((i: any) => i.role == 'leader')?.user_id
       form.value.member_id = oneOnOneUsers.value.find((i: any) => i.role == 'member')?.user_id
     }
-  }
+  },
+  { deep: true }
 )
 
 </script>

@@ -1,7 +1,7 @@
 <template>
   <div>
-    <Lag ref="lag" v-if="okrx.scoreboard_type == 'lag'" :okrx="okrx" @fullNameClicked="$emit('fullNameClicked')" />
-    <Lead ref="lead" v-else-if="okrx.scoreboard_type == 'lead'" :okrx="okrx" @fullNameClicked="$emit('fullNameClicked')"/>
+    <Lag ref="lag" v-if="okrx.scoreboard_type == ScoreboardType.Lag" :okrx="okrx" @fullNameClicked="$emit('fullNameClicked')" />
+    <Lead ref="lead" v-else-if="okrx.scoreboard_type == ScoreboardType.Lead" :okrx="okrx" @fullNameClicked="$emit('fullNameClicked')"/>
   </div>
 </template>
 <script setup lang="ts">
@@ -14,6 +14,7 @@ import type { Okrx } from '@/types/Okrx/Okrx'
 // relative components
 import Lag from './components/Lag/index.vue'
 import Lead from './components/Lead/index.vue'
+import ScoreboardType from '@/enum/modules/okrx/ScoreboardType';
 
 const props = defineProps({
   okrx: {

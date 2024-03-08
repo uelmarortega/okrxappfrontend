@@ -1,7 +1,7 @@
 import type { Profile } from '../Profile/Profile'
 import type { EmploymentProfile } from '../Employment/EmploymentProfile'
 import type { MissionStatement } from '../Profile/MissionStatement'
-
+import type { UserLeave } from './UserLeave'
 
 type User = {
   user_id: number
@@ -14,6 +14,9 @@ type User = {
   organizations: Array<any>
   personal_mission_statement: MissionStatement
   user_personal_goals: Array<any>
+  user_leaves?: UserLeave[]
+  latest_user_leave?: UserLeave
+  huddle_reports?: number
 }
 
 export type { User }

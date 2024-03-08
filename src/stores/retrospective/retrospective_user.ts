@@ -3,6 +3,7 @@ import { defineStore } from 'pinia'
 import { userStore } from '../user'
 import type { RetrospectiveUser } from '@/types/Retrospective/RetrospectiveUser'
 import type { Channel } from 'laravel-echo'
+import type { Ref } from 'vue'
 
 export const retrospectiveUserStore = defineStore('retrospective_user', () => {
   const crud = useCrud({
@@ -36,7 +37,7 @@ export const retrospectiveUserStore = defineStore('retrospective_user', () => {
 
   return {
     ...crud,
-    entries: crud.entries.value as RetrospectiveUser[],
+    entries: crud.entries as Ref<RetrospectiveUser[]>,
     listen
   }
 })

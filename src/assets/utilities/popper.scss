@@ -31,3 +31,9 @@
 [data-popper-placement^="right"] #arrow {
   left: -4px;
 }
+
+.no-arrow {
+  #arrow {
+    display: none;
+  }
+}

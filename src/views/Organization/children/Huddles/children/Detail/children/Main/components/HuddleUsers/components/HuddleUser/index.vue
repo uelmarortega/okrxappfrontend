@@ -1,14 +1,9 @@
 <template>
-  <div v-if="user" @click="() => {
+  <div v-if="user && !isMinimized" @click="() => {
     if (!selectable) return
     userSelector.selectUser(true)
   }
-    " :class="(userSelector.isSelectedInControlView.value
-    ? 'border-warning border-l-4 shadow-md'
-    : userSelector.isSelected.value
-      ? 'border-primary border-l-4 shadow-md'
-      : '') + (selectable ? ' cursor-pointer' : '')
-    " class="p-2 rounded border bg-white flex items-center ease-in-out duration-100 hover:shadow-md relative">
+    " :class="computedClass" class="border bg-white items-center ease-in-out duration-100 relative hover:shadow-md">
     <div v-if="userSelector.inControlView.value" class="absolute top-[1px] left-[1px]"
       v-tippy="{ content: 'In Control View' }">
       <ControlIcon class="warning h-[15px]" />
@@ -17,7 +12,7 @@
     <div>
       <div class="relative">
         <Webrtc :huddle-user="huddleUser" />
-        <UserAvatar :user="user" :size="32" />
+        <UserAvatar :user="user" :size="avatarSize" />
         <div v-tippy="huddleUser.role === HuddleUserRole.Leader ? 'Leader' : 'Secondary Leader'"
           v-if="huddleUser.role === HuddleUserRole.Leader || huddleUser.role === HuddleUserRole.SecondaryLeader"
           class="absolute w-[12px] h-[12px] bg-white rounded-full top-0 right-[-4px]">
@@ -34,8 +29,8 @@
           </div>
           <BirdProfileIcon class="opacity-40 hover:opacity-100" height="h-4" :user="user" />
           <LoveLanguageIcon height="h-4" :user="user" />
-          <div v-if="!readonly" class="ml-1">
-            <Options :huddleUser="huddleUser" />
+          <div v-if="hasPermission(huddleUser)" class="ml-1">
+            <Options :huddleUser="huddleUser" :hasPermission="!readonly" />
           </div>
         </div>
       </div>
@@ -46,7 +41,8 @@
               v-tippy="{ content: `${user.profile?.role || 'Unassigned'}`, placement: 'top' }">
               {{ user.profile?.role || 'Unassigned' }}
             </div>
-            <div class="ml-auto">
+            <div class="flex ml-auto space-x-1">
+              <LeaveStatusIcon v-if="latest_user_leave" :leave_type="latest_user_leave.type" />
               <Timer :huddleUser="props.huddleUser" :huddle="huddle" />
             </div>
           </div>
@@ -54,16 +50,20 @@
       </div>
     </div>
   </div>
+  <MinimizedViewVue :huddleUser="huddleUser" :user="user" :selectable="selectable" :huddle="huddle" :readonly="readonly" v-else-if="user" />
 </template>
 <script setup lang="ts">
 // npm dependencies
 import { computed, type PropType } from 'vue'
+import { endOfDay, isWithinInterval, startOfDay } from 'date-fns'
 
 // composables
 import useUserSelector from '@/composables/utils/Session/useUserSelector'
 
 // store
 import { userStore } from '@/stores/user'
+import { authStore } from '@/stores/auth'
+import { userLeaveStore } from '@/stores/user_leave'
 
 // types
 import type { HuddleUser } from '@/types/Huddle/HuddleUser'
@@ -74,12 +74,14 @@ import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 import ControlIcon from '@/components/atomic-design/atoms/icons/videoRoom/Control.vue'
 import BirdProfileIcon from '@/components/atomic-design/molecules/User/BirdProfileIcon.vue'
 import LoveLanguageIcon from '@/components/atomic-design/molecules/User/LoveLanguageIcon.vue'
+import LeaveStatusIcon from '@/components/atomic-design/molecules/User/LeaveStatusIcon.vue'
 
 // relative components
 import Timer from './components/Timer.vue'
 import Options from './components/Options/index.vue'
 import HuddleUserRole from '@/enum/modules/huddle/HuddleUserRole'
 import Webrtc from './components/Webrtc.vue'
+import MinimizedViewVue from './components/MinimizedView.vue'
 
 const props = defineProps({
   huddleUser: {
@@ -96,12 +98,51 @@ const props = defineProps({
   },
   readonly: {
     type: Boolean
-  }
+  },
+  isMinimized: {
+    type: Boolean
+  },
 })
 
 // computed
 const user = computed(() =>
   userStore().entries.find((i: any) => i.user_id == props.huddleUser.user_id)
 )
+
+const latest_user_leave = computed(() => {
+  const leave_entry = userLeaveStore().entries.find((i: any) => i.user_id == props.huddleUser.user_id)
+  if (leave_entry) {
+    const start = startOfDay(new Date(leave_entry.start_date))
+    const end = endOfDay(new Date(leave_entry.end_date))
+    if (isWithinInterval(new Date(), { start: start, end: end })) {
+      return leave_entry
+    }
+  }
+
+  return null
+})
+
 const userSelector = computed(() => useUserSelector(props.huddleUser.user_id))
+const avatarSize = 32
+const computedClass = computed(() => {
+  let class_string = 'p-2 rounded flex '
+
+  if (userSelector.value.isSelectedInControlView.value) {
+    class_string += ' shadow-md'
+    class_string += ' border-warning border-l-4'
+  } else if (userSelector.value.isSelected.value) {
+    class_string += ' shadow-md'
+    class_string += ' border-primary border-l-4'
+  }
+
+  if (props.selectable) {
+    class_string += ' cursor-pointer'
+  }
+
+  return class_string
+})
+
+function hasPermission(huddle_user: HuddleUser) {
+  return (authStore().user?.user_id === huddle_user.user_id) || !props.readonly
+}
 </script>

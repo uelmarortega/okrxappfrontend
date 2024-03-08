@@ -65,10 +65,6 @@ const props = defineProps({
   isNotRecurring: {
     type: Boolean
   },
-  disableFloatingVideoFeedForUserIds: {
-    type: Array as PropType<number[]>,
-    default: () => []
-  },
   date: {
     type: Date,
     default: () => timerStore().date

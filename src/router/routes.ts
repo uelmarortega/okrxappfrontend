@@ -46,6 +46,11 @@ export default <RouteRecordRaw[]>[
             component: () => import('@/views/Organization/children/Huddles/children/List/index.vue')
           },
           {
+            path: 'trash',
+            name: 'huddles.trash',
+            component: () => import('@/views/Organization/children/Huddles/children/Trash/index.vue')
+          },
+          {
             path: ':huddle_id',
             name: 'huddle',
             component: () =>
@@ -99,6 +104,14 @@ export default <RouteRecordRaw[]>[
                     component: () =>
                       import(
                         '@/views/Organization/children/Huddles/children/Detail/children/Main/children/Okrxs/index.vue'
+                      )
+                  },
+                  {
+                    path: 'weekly_planner',
+                    name: 'huddle.main.weekly_planner',
+                    component: () =>
+                      import(
+                        '@/views/Organization/children/Huddles/children/Detail/children/Main/children/WeeklyPlanner/index.vue'
                       )
                   }
                 ]
@@ -219,6 +232,11 @@ export default <RouteRecordRaw[]>[
             name: 'one_on_ones.list',
             component: () =>
               import('@/views/Organization/children/OneOnOnes/children/List/index.vue')
+          },
+          {
+            path: 'trash',
+            name: 'one_on_ones.trash',
+            component: () => import('@/views/Organization/children/OneOnOnes/children/Trash/index.vue')
           },
           {
             path: 'create',
@@ -383,6 +401,11 @@ export default <RouteRecordRaw[]>[
             name: 'win_win_reports.list',
             component: () =>
               import('@/views/Organization/children/WinWinReports/children/List/index.vue')
+          },
+          {
+            path: 'trash',
+            name: 'win_win_reports.trash',
+            component: () => import('@/views/Organization/children/WinWinReports/children/Trash/index.vue')
           },
           {
             path: 'create',
@@ -613,6 +636,11 @@ export default <RouteRecordRaw[]>[
             name: 'retrospectives.list',
             component: () =>
               import('@/views/Organization/children/Retrospectives/children/List/index.vue')
+          },
+          {
+            path: 'trash',
+            name: 'retrospectives.trash',
+            component: () => import('@/views/Organization/children/Retrospectives/children/Trash/index.vue')
           },
           {
             path: 'create',

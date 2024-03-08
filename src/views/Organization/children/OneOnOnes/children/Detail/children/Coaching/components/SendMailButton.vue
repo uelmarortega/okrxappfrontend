@@ -29,15 +29,16 @@ const sent = ref(false)
 const isAcknowledged = computed(() => props.coachingLog?.leader_acknowledged && props.coachingLog?.member_acknowledged)
 
 function sendMail() {
+  sent.value = false
   if (props.coachingLog?.purpose == 'performance_improvement_plan' && props.coachingLog?.employee_movement_form_number == null) {
     emits('sendForm')
   } else {
-    busy.value = true
     handleSendMail()
   }
 }
 
 function handleSendMail() {
+  busy.value = true
   // @ts-ignore
   coachingLogStore().sendMail(props.coachingLog).then(() => {
     busy.value = false

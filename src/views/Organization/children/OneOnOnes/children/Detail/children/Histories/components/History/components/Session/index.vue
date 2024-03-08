@@ -1,18 +1,31 @@
 <template>
   <div>
-    <RouterLink target="_blank" :to="sessionRedirect" class="border-b mb-3 flex items-center p-2">
+    <RouterLink target="_blank" :to="sessionRedirect" class="border-b mb-3 flex items-center p-2"
+      :class="{ 'pb-4': session.status == 'pending' || session.status == 'missed' }">
       <div>
         <div class="text-primary">
           {{ formattedDate }}
         </div>
-        <div class="text-gray-500 text-sm">
+        <div class="text-gray-500 text-sm" v-if="session.status != 'missed' && session.status != 'pending'">
           <div v-for="(duration, index)  in milliDuration" :key="index" v-tippy="'Duration'">{{
             useDateFormatter().humanReadableTimeStringV2(duration.time_run_in_milliseconds, "--") }}</div>
         </div>
       </div>
       <div class="ml-auto">
-        <Attendance class="mr-2 inline-block" :oneOnOneAttendance="attendance" v-for="attendance in sessionAttendances"
-          :key="attendance.session_attendance_id" />
+        <div class="flex">
+
+          <div>
+            <div v-if="session.status === 'pending'" class="__pending __report-status">
+              On-Schedule
+            </div>
+            <div v-else-if="session.status === 'missed'" class="__missed __report-status">
+              Missed
+            </div>
+          </div>
+          <Attendance class="mr-2 inline-block" :oneOnOneAttendance="attendance" v-for="attendance in sessionAttendances"
+            :key="attendance.session_attendance_id" />
+        </div>
+
       </div>
     </RouterLink>
   </div>
@@ -42,9 +55,14 @@ const props = defineProps({
   }
 })
 
-const formattedDate = computed(() =>
-  format(parseISO(props.session.started_at || props.session.session_date), 'hh:mm a, cccc, LLL do, yyyy')
-)
+const formattedDate = computed(() => {
+  if (props.session.status == 'missed') {
+    return format(parseISO(props.session.started_at || props.session.session_date), 'cccc, LLL do, yyyy')
+  }
+  else {
+    return format(parseISO(props.session.started_at || props.session.session_date), 'hh:mm a, cccc, LLL do, yyyy')
+  }
+})
 
 // @ts-ignore
 const milliDuration = computed(() => props.session?.timers.filter(i => i.timerable_id === props.session.session_id))
@@ -55,3 +73,27 @@ const sessionRedirect = computed(() => {
 })
 
 </script>
+
+<style lang="scss" scoped>
+.__report-status {
+  padding: 0.15rem 0.5rem;
+  border-radius: 3px;
+  text-align: center;
+  text-transform: capitalize;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+
+  &.__pending {
+    color: #34d188;
+    border: 1px solid #34d188;
+    background-color: #34d18833;
+  }
+
+  &.__missed {
+    color: #ff4e66;
+    border: 1px solid #ff4e66;
+    background-color: #ffa95333;
+  }
+}
+</style>

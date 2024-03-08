@@ -10,18 +10,19 @@
             </div>
             <div class="flex justify-end">
               <div class="relative">
-                <div v-html="replyChat?.message" class="bg-gray-200 rounded-t p-2 relative"></div>
+                <div v-html="replyChat?.message" class="bg-gray-200 rounded message p-2 break-words"></div>
                 <div class="absolute rounded-b w-full h-5 left-0 top-full bg-gray-200"></div>
               </div>
             </div>
           </div>
           <div class="flex items-center">
-            <div class="p-3 options">
-              <Options :chat="chat" />
+            <div class="p-3 options relative flex items-center">
+              <Emojis :chat="chat" />
+              <OptionsAlternate :chat="chat" />
             </div>
-            <div class="bg-primary text-white p-3 rounded message mr-3 mb-1 whitespace-nowrap">
-              <div v-html="chat.message" class="whitespace-nowrap"></div>
-              <div class="absolute -left-3">
+            <div class="relative">
+              <div v-html="chat.message" class="bg-primary text-white p-3 rounded message mr-3 mb-1 break-words"></div>
+              <div class="absolute -left-3 -bottom-2">
                 <EmojiReactions :chat="chat" />
               </div>
             </div>
@@ -44,19 +45,19 @@
           </div>
           <div class="flex">
             <div class="relative">
-              <div v-html="replyChat?.message" class="bg-gray-200 rounded-t p-2 relative"></div>
+              <div v-html="replyChat?.message" class="bg-gray-200 rounded-t p-2 relative break-words"></div>
               <div class="absolute rounded-b w-full h-5 left-0 top-full bg-gray-200"></div>
             </div>
           </div>
         </div>
         <div class="flex items-center">
           <div class="bg-white p-3 rounded message ml-3 mb-1">
-            <div v-html="chat.message"></div>
+            <div v-html="chat.message" class="break-words"></div>
             <div class="absolute -right-3">
               <EmojiReactions :chat="chat" />
             </div>
           </div>
-          <div class="p-3">
+          <div class="p-3 options">
             <Emojis :chat="chat" />
           </div>
         </div>
@@ -80,9 +81,9 @@ import { chatStore } from '@/stores/chat/chat'
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 
 // relative components
-import Options from './components/Options/index.vue'
 import Emojis from './components/Emojis/index.vue'
 import EmojiReactions from './components/EmojiReactions/index.vue'
+import OptionsAlternate from './components/Options/index.vue'
 
 const props = defineProps({
   chat: {
@@ -126,7 +127,7 @@ watch(() => props.chat, () => {
   listenToImageLoaded()
 })
 </script>
-<style lang="scss">
+<style lang="scss" scoped>
 .chat-item {
   .message {
     position: relative;
@@ -169,5 +170,9 @@ watch(() => props.chat, () => {
     }
   }
 
+}
+
+.message-break {
+  word-break: break-all;
 }
 </style>

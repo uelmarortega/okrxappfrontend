@@ -1,5 +1,5 @@
 <template>
-  <div class="w-100">
+  <div class="w-full">
     <Dropdown align="right" fullWidth>
       <template #trigger>
         <div class="relative" @click="isLoaded = true">

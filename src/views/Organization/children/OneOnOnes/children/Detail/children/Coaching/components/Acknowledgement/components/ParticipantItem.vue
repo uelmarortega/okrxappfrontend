@@ -29,7 +29,7 @@
         </div>
       </div>
     </div>
-    <div v-if="isAcknowledged && acknowledgedAt" class="text-sm"> on {{ acknowledgedAt }}</div>
+    <div v-if="isAcknowledged && acknowledgedAt" class="text-sm"> {{ acknowledgedAt }}</div>
 
     <SignatureModal ref="signature" @truly-signed="approve" />
 
@@ -37,7 +37,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref, type PropType, computed } from 'vue'
+import { ref, type PropType, computed, watch } from 'vue'
 import Swal from 'sweetalert2'
 import { format, parseISO } from 'date-fns'
 import { Button, Spinner } from 'flowbite-vue'
@@ -54,6 +54,7 @@ import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 
 // relative components
 import SignatureModal from './Signature/index.vue'
+import { userSignatureStore } from '@/stores/user_signature/user_signature'
 
 const props = defineProps({
   oneOnOneUser: {
@@ -93,10 +94,15 @@ const isAcknowledged = computed(() => {
 })
 const acknowledgedAt = computed(() => {
   if (props.role == 'Leader') {
-    return format(parseISO(props.coachingLog?.leader_acknowledged_at), 'd MMM y, h:mm a')
+    if (props.coachingLog?.leader_acknowledged_at) {
+      return `on ` + format(parseISO(props.coachingLog?.leader_acknowledged_at), 'd MMM y, h:mm a')
+    }
   } else {
-    return format(parseISO(props.coachingLog?.member_acknowledged_at), 'd MMM y, h:mm a')
+    if (props.coachingLog?.member_acknowledged_at) {
+      return `on ` + format(parseISO(props.coachingLog?.member_acknowledged_at), 'd MMM y, h:mm a')
+    }
   }
+  return "Acknowledged, but date and time were not recorded."
 })
 
 function handleAcknowledgement() {
@@ -174,7 +180,19 @@ function setMemberAcknowledged() {
   props.form.member_acknowledged = !isAcknowledged.value
 }
 
-
+watch(() => isAcknowledged.value, () => {
+  if (isAcknowledged.value) {
+    // check if signature is loaded
+    // fetch if not
+    if (!userSignatureStore().entries.find(i => i.user_id === user.value?.user_id)) {
+      userSignatureStore().get({
+        params: {
+          user_ids: [user.value?.user_id]
+        }
+      })
+    }
+  }
+})
 </script>
 
 <style lang="scss" scoped>
