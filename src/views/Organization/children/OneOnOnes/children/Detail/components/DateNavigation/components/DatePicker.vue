@@ -23,8 +23,8 @@
 <script setup lang="ts">
 // npm dependencies
 import { type PropType, computed, ref, onBeforeMount, watch } from 'vue'
-import { isSameDay, parseISO, startOfDay } from 'date-fns'
-import { useRoute } from 'vue-router'
+import { isSameDay, parseISO, startOfDay, format } from 'date-fns'
+import { useRoute, useRouter } from 'vue-router'
 
 // composables
 import { useDateFormatter } from '@/composables/utils/useDateFormatter'
@@ -39,7 +39,7 @@ import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 // common components
 import Dropdown from '@/components/atomic-design/atoms/Dropdown.vue'
 
-defineProps({
+const props = defineProps({
   oneOnOne: {
     type: Object as PropType<OneOnOne>,
     required: true
@@ -47,6 +47,7 @@ defineProps({
 })
 
 const route = useRoute()
+const router = useRouter()
 
 // states
 const currentDate = ref<Date>()
@@ -57,11 +58,33 @@ const isToday = computed(() => isSameDay(timerStore().date, oneOnOneStore().curr
 // methods
 function setToToday() {
   oneOnOneStore().setCurrentDate(startOfDay(new Date()))
+
+  setSessionDateUrl('today')
 }
+
 function handleUpdate(date: Date) {
   if (date.getTime() != oneOnOneStore().currentDate.getTime()) {
     oneOnOneStore().setCurrentDate(date)
+
+
+    setSessionDateUrl('anyDay')
   }
+}
+
+// @ts-ignore
+function setSessionDateUrl(selectedDate: string) {
+  setTimeout(() => {
+    //making sure we redirect to previous records using session dates like 1:1 history redirection
+    const currentDate = oneOnOneStore().currentDate;
+    const newParams = { one_on_one_id: props.oneOnOne.one_on_one_id };
+    const newQuery = { session_date: format(currentDate, "yyyy-MM-dd") };
+
+    if (selectedDate === 'today') {
+      router.push({ params: { ...router.currentRoute.value.params, ...newParams } });
+    } else {
+      router.push({ params: { ...router.currentRoute.value.params, ...newParams }, query: { ...router.currentRoute.value.query, ...newQuery } });
+    }
+  }, 500);
 }
 
 onBeforeMount(() => {
