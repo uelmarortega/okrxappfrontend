@@ -897,6 +897,11 @@ export default <RouteRecordRaw[]>[
               import('@/views/Organization/children/ReportOuts/children/List/index.vue')
           },
           {
+            path: 'trash',
+            name: 'report_outs.trash',
+            component: () => import('@/views/Organization/children/ReportOuts/children/Trash/index.vue')
+          },
+          {
             path: ':report_out_id',
             name: 'report_out',
             component: () =>

@@ -1,0 +1,116 @@
+<template>
+  <div>
+    <div class="p-3 flex items-center whitespace-nowrap">
+      <div class="mr-auto flex items-center">
+        <div class="mb-0 mr-2 flex items-center">
+          <Button :to="{ name: 'report_outs.list' }" variant="light" class="bg-white text-sm mr-3">
+            <Fa :icon="['fal', 'chevron-left']" class="mr-1"></Fa>
+            Back
+          </Button>
+
+          <h6 class="text-gray-700 font-semibold">
+            Report Outs
+          </h6>
+
+          <span class="text-danger ml-2">
+            (Deleted)
+          </span>
+        </div>
+      </div>
+
+      <Filters :query="query" />
+    </div>
+
+    <div class="p-3 pt-0">
+      <Table v-if="!noData" ref="table" :query="query" :ajaxUrl="'report_outs'" identifierField="report_out_id"
+        @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded">
+        <template v-slot:header>
+          <tr class="bg-gray-50 text-center th:border-r">
+            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+              Report Name
+            </th>
+            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+              Coverage
+            </th>
+            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Author</th>
+            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Schedule</th>
+            <th style="width: 110px" class="px-4 py-2 text-gray-700 text-center font-bold text-base">
+              Deleted Date
+            </th>
+            <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+              Actions
+            </th>
+          </tr>
+        </template>
+        <template v-slot:body="row">
+          <td class="border-r border-b text-base py-2 px-4 text-primary">
+            {{ row.name }}
+          </td>
+          <td class="border-r border-b text-base py-2 px-4">
+            <Coverage :reportOut="row" />
+          </td>
+          <td class="border-r border-b text-base py-2 px-4">
+            <Author v-if="row.author" :author="row.author" />
+            <div v-else class="text-gray-500">Unknown</div>
+          </td>
+          <td class="border-r border-b text-base text-left py-2 px-4">
+            <ReportOutDate :reportOut="row" />
+          </td>
+          <td class="border-r border-b text-base text-center py-2 px-4 whitespace-nowrap">
+            {{ useDateFormatter().formatDateTime(row.deleted_at) }}
+          </td>
+          <td class="border-r border-b text-base py-2 px-4 text-center">
+            <Action :reportOut="row" />
+          </td>
+        </template>
+      </Table>
+      <div v-else class="grow mb-20 flex flex-col justify-center items-center">
+        <p class="text-center text-lg font-semibold">No Report Outs Available.</p>
+      </div>
+    </div>
+  </div>
+</template>
+<script setup lang="ts">
+// npm dependencies
+import { ref } from 'vue'
+
+// composables
+import { useDateFormatter } from '@/composables/utils/useDateFormatter'
+
+// store
+import { reportOutStore } from '@/stores/report_out/report_out'
+
+// common components
+import Table from '@/components/atomic-design/molecules/Table.vue'
+import Button from '@/components/atomic-design/atoms/Button.vue'
+
+// relative components
+import Filters from './components/Filters/index.vue'
+import Action from './components/Action.vue'
+import Coverage from '../List/components/Coverage.vue'
+import Author from '../List/components/Author.vue'
+import ReportOutDate from '../List/components/ReportOutDate.vue'
+
+// state
+const table = ref<InstanceType<typeof Table>>()
+const noData = ref(false)
+const query = ref({
+  trashed: true,
+  eager_loads: ['author.profile', 'authReportOutCollaborator', 'schedule', 'latestSession'],
+  search: null,
+  status: null,
+  role: null,
+  order_by: 'deleted_at',
+  order_direction: 'DESC'
+})
+
+function handleWhenLoaded(data: any) {
+  if (!data.data.length) {
+    noData.value = true
+  }
+}
+
+function mergeLoaded(data: any) {
+  reportOutStore().merge(data.data)
+}
+</script>
