@@ -13,16 +13,13 @@
         </div>
       </template>
     </Dropdown>
-    <div
-      v-if="!isToday"
-      class="text-gray-500 text-sm text-center cursor-pointer"
-      @click="setToToday"
-    >
+    <div v-if="!isToday" class="text-gray-500 text-sm text-center cursor-pointer" @click="setToToday">
       <Fa :icon="['fal', 'undo']" />
       return to current date
     </div>
   </div>
 </template>
+
 <script setup lang="ts">
 // npm dependencies
 import { type PropType, computed, ref, onBeforeMount, watch } from 'vue'
