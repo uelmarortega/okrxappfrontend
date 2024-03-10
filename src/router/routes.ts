@@ -821,6 +821,14 @@ export default <RouteRecordRaw[]>[
                   )
               },
               {
+                path: 'scoreboard',
+                name: 'member.scoreboard',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/TeamMembers/children/Detail/children/Okrx/index.vue'
+                  )
+              },
+              {
                 path: 'employment',
                 name: 'member.employment',
                 component: () =>
@@ -903,6 +911,11 @@ export default <RouteRecordRaw[]>[
             name: 'report_outs.list',
             component: () =>
               import('@/views/Organization/children/ReportOuts/children/List/index.vue')
+          },
+          {
+            path: 'trash',
+            name: 'report_outs.trash',
+            component: () => import('@/views/Organization/children/ReportOuts/children/Trash/index.vue')
           },
           {
             path: ':report_out_id',

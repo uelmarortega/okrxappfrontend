@@ -72,8 +72,10 @@ const route = useRoute()
 //data
 const links = ref([
   { tab_name: 'Profile', router_name: 'member.profile', when_active: 'profile' },
+  { tab_name: 'OKRx Scoreboards', router_name: 'member.scoreboard', when_active: 'scoreboard'},
   { tab_name: 'Employment', router_name: 'member.employment', when_active: 'employment' },
   { tab_name: 'Preferences', router_name: 'member.preferences', when_active: 'preferences' }
+
 ])
 
 const loaded = ref(false)
