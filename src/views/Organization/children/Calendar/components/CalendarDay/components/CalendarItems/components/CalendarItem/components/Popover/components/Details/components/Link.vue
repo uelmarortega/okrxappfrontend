@@ -6,13 +6,13 @@
     </router-link>
     <button @click="copyLink" class="block btn btn-sm text-left w-full p-1">
       <Fa :icon="['fal', 'link']" class="mr-2" />
-      Copy Report Out Link
+      {{ `Copy ${scheduleName()} Link` }}
     </button>
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref, type PropType } from 'vue';
+import { computed, ref, capitalize, type PropType } from 'vue';
 import { useToast } from 'vue-toast-notification';
 import useClipboard from 'vue-clipboard3';
 import type { RouterLink } from 'vue-router';
@@ -35,6 +35,18 @@ const moreInfoLink = ref<InstanceType<typeof RouterLink>>()
 const link = computed(() => useModule().getModuleLink(props.schedule.scheduleable_id, props.schedule.scheduleable_type))
 const $toast = useToast();
 const { toClipboard } = useClipboard()
+
+function scheduleName() {
+   if (props.schedule.scheduleable_type === 'one_on_one') {
+    return '1on1'
+   }
+
+   if (props.schedule.scheduleable_type === 'win_win_report') {
+    return 'Win:Win Agreement'
+   }
+
+   return capitalize(props.schedule.scheduleable_type)
+}
 
 // methods
 function copyLink() {

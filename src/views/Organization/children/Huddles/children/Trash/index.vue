@@ -94,9 +94,9 @@ import Table from '@/components/atomic-design/molecules/Table.vue'
 import Button from '@/components/atomic-design/atoms/Button.vue'
 
 // relative components
-import ClientName from './components/ClientName.vue'
+import ClientName from '../List/components/ClientName.vue'
 import Filters from './components/Filters/index.vue'
-import Members from './components/Members/index.vue'
+import Members from '../List/components/Members/index.vue'
 import Action from './components/Action.vue'
 
 // state

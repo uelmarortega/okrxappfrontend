@@ -234,6 +234,11 @@ export default <RouteRecordRaw[]>[
               import('@/views/Organization/children/OneOnOnes/children/List/index.vue')
           },
           {
+            path: 'trash',
+            name: 'one_on_ones.trash',
+            component: () => import('@/views/Organization/children/OneOnOnes/children/Trash/index.vue')
+          },
+          {
             path: 'create',
             name: 'one_on_ones.create',
             component: () =>
@@ -396,6 +401,11 @@ export default <RouteRecordRaw[]>[
             name: 'win_win_reports.list',
             component: () =>
               import('@/views/Organization/children/WinWinReports/children/List/index.vue')
+          },
+          {
+            path: 'trash',
+            name: 'win_win_reports.trash',
+            component: () => import('@/views/Organization/children/WinWinReports/children/Trash/index.vue')
           },
           {
             path: 'create',
@@ -634,6 +644,11 @@ export default <RouteRecordRaw[]>[
             name: 'retrospectives.list',
             component: () =>
               import('@/views/Organization/children/Retrospectives/children/List/index.vue')
+          },
+          {
+            path: 'trash',
+            name: 'retrospectives.trash',
+            component: () => import('@/views/Organization/children/Retrospectives/children/Trash/index.vue')
           },
           {
             path: 'create',

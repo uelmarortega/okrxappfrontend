@@ -174,12 +174,10 @@ const queryParams = computed(() => {
 })
 
 function showOptionsClick() {
-  if (!props.disabled) {
+  if (!(props.disabled || props.readOnlyEnable)) {
     showOptions.value = !showOptions.value
   }
-  if (props.readOnlyEnable) {
-    showOptions.value = !showOptions.value
-  }
+
 }
 
 function showQuery() {
