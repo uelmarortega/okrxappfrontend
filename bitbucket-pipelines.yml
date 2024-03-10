@@ -14,6 +14,7 @@ definitions:
         name: Build
         script:
           - cp .env.pipeline .env
+          - export NODE_OPTIONS=--max-old-space-size=6144
           - npm run build
 
 
