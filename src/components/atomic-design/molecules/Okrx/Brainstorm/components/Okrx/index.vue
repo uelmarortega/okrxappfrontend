@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="w-full">
     <div class="bg-white rounded border border-gray-300">
       <ObjectiveStatement ref="objectiveStatement" @restored="$emit('restored')" @showKeyResult="focusOnKeyResult"
         @showXFactor="showXFactors" :okrx="okrx" :inputClass="isKeyResultVisible ? 'border-b rounded-b-none' : ''"
@@ -10,7 +10,7 @@
 
     <XFactorsVue ref="xFactorsVue" v-if="isXFactorsVisible && !hideXfactors" :xFactors="xFactors"
       :okrxableId="okrx.okrxable_id" :okrxableType="okrx.okrxable_type" :parentId="okrx.okrx_id" :readOnly="readOnly"
-      :mode="mode" />
+      :mode="mode" :displayable="displayable" />
   </div>
 </template>
 <script setup lang="ts">
@@ -47,6 +47,9 @@ const props = defineProps({
     default: false
   },
   readOnly: {
+    type: Boolean
+  },
+  displayable: {
     type: Boolean
   },
   mode: {
