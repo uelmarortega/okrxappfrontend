@@ -12,6 +12,7 @@ import { retrospectiveActionItemStore } from './retrospective_action_item'
 import { retrospectiveFormatStore } from './retrospective_format'
 import useEmojiReactionListener from '@/composables/utils/Emoji/useEmojiReactionListener'
 import type { Ref } from 'vue'
+import { scheduleStore } from '../schedule/schedule'
 
 export const retrospectiveStore = defineStore('retrospective', () => {
   const crud = useCrud({
@@ -50,6 +51,9 @@ export const retrospectiveStore = defineStore('retrospective', () => {
       }
       if (retrospective.retrospective_action_items) {
         retrospectiveActionItemStore().merge(retrospective.retrospective_action_items)
+      }
+      if (retrospective.schedule) {
+        scheduleStore().insert(retrospective.schedule)
       }
     }
   })

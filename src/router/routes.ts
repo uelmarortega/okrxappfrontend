@@ -403,6 +403,11 @@ export default <RouteRecordRaw[]>[
               import('@/views/Organization/children/WinWinReports/children/List/index.vue')
           },
           {
+            path: 'trash',
+            name: 'win_win_reports.trash',
+            component: () => import('@/views/Organization/children/WinWinReports/children/Trash/index.vue')
+          },
+          {
             path: 'create',
             name: 'win_win_reports.create',
             component: () =>
@@ -633,6 +638,11 @@ export default <RouteRecordRaw[]>[
               import('@/views/Organization/children/Retrospectives/children/List/index.vue')
           },
           {
+            path: 'trash',
+            name: 'retrospectives.trash',
+            component: () => import('@/views/Organization/children/Retrospectives/children/Trash/index.vue')
+          },
+          {
             path: 'create',
             name: 'retrospectives.create',
             component: () =>
@@ -803,6 +813,14 @@ export default <RouteRecordRaw[]>[
                   )
               },
               {
+                path: 'scoreboard',
+                name: 'member.scoreboard',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/TeamMembers/children/Detail/children/Okrx/index.vue'
+                  )
+              },
+              {
                 path: 'employment',
                 name: 'member.employment',
                 component: () =>
@@ -885,6 +903,11 @@ export default <RouteRecordRaw[]>[
             name: 'report_outs.list',
             component: () =>
               import('@/views/Organization/children/ReportOuts/children/List/index.vue')
+          },
+          {
+            path: 'trash',
+            name: 'report_outs.trash',
+            component: () => import('@/views/Organization/children/ReportOuts/children/Trash/index.vue')
           },
           {
             path: ':report_out_id',

@@ -166,7 +166,7 @@ onMounted(() => {
   tbody {
     tr:last-child {
       td {
-        border-b: none !important;
+        border-bottom: none !important;
       }
     }
   }

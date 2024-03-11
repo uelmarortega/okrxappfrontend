@@ -93,6 +93,7 @@
     </div>
   </div>
 </template>
+
 <script setup lang="ts">
 // npm dependencies
 import { ref, type PropType, onMounted, computed } from 'vue';
@@ -162,7 +163,7 @@ const form = ref(new Form({
   client_poc_role: null,
   client_poc_email: null,
 
-  win_win_feedback_forms: [],
+  tsd_feedback_forms: [],
 
   huddle_setting: {
     huddle_id: null,
@@ -341,22 +342,51 @@ function fetchTemplates() {
       params: {
         status: 'published',
         is_template: 1,
+        eager_loads: ['tsdFeedbackForms.form']
       }
-    }).then((template) => {
-      form.value.templates = template.data.map((template: { name: string; tsd_feedback_id: string }) => {
-        return { label: template.name, value: template.tsd_feedback_id }
-      })
+    })
+    .then((templates) => {
+      form.value.templates = templates.data
 
-      form.value.tsd_feedback_id = template.data[0]['tsd_feedback_id']
-    }).catch(error => {
-      console.log('error fetching tsd templates', error)
+      if (templates.data[0]) {
+        form.value.tsd_feedback_id = templates.data[0]['tsd_feedback_id'].toString()
+
+        templates.data[0].tsd_feedback_forms.map((feedback_form: any) => {
+          if (feedback_form.is_auto_assign_facilitator || feedback_form.is_auto_assign_member) {
+            let user
+            
+            if (feedback_form.is_auto_assign_facilitator) {
+              user = userStore().entries.find((user: any) => user.user_id === props.winWinReport.facilitator_id)
+            } else if (feedback_form.is_auto_assign_member) {
+              user = userStore().entries.find((user: any) => user.user_id === props.winWinReport.user_id)
+            }
+
+            if (!user) {
+              return
+            }
+
+            form.value.tsd_feedback_forms.push({
+              tsd_feedback_form_id: feedback_form.tsd_feedback_form_id,
+              assignee: [user.user_id],
+              is_auto_assign_facilitator: feedback_form.is_auto_assign_facilitator,
+              is_auto_assign_member: feedback_form.is_auto_assign_member,
+              is_enabled: true,
+              users: [{ user }],
+              user
+            })
+          }
+        })
+      }
+    })
+    .catch((error) => {
+      console.error('error fetching tsd templates', error)
     })
 }
 
 onMounted(async () => {
-  await fetchTemplates()
   await fetch()
   fillForm()
+  await fetchTemplates()
 
   if (route.query.schedule_next) {
     shouldScheduleNextWinWin.value = true

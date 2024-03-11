@@ -38,6 +38,7 @@ import type { Chat } from '@/types/Chat/Chat'
 
 // common components
 import Popper from '@/components/atomic-design/atoms/Popper.vue';
+import { onClickOutside } from '@vueuse/core'
 
 // relative components
 import EditModal from './components/EditModal.vue'
@@ -52,6 +53,7 @@ const props = defineProps({
 
 // states
 const editModal = ref<InstanceType<typeof EditModal>>()
+const popper = ref<InstanceType<typeof Popper>>()
 
 // methods
 function edit() {
@@ -77,4 +79,9 @@ function remove() {
     }
   })
 }
+
+onClickOutside(popper, () => {
+  popper.value?.close()
+})
+
 </script>

@@ -8,6 +8,7 @@ import { reportOutReporterStore } from './report_out_reporter'
 import { timerStore } from '../timer'
 import { reportOutWinStore } from './report_out_win'
 import { huddleStore } from '../huddle/huddle'
+import { scheduleStore } from '../schedule/schedule'
 
 export const reportOutStore = defineStore('report_out', () => {
   const crud = useCrud({
@@ -43,6 +44,9 @@ export const reportOutStore = defineStore('report_out', () => {
       }
       if (report_out.huddle) {
         huddleStore().insert(report_out.huddle)
+      }
+      if (report_out.schedule) {
+        scheduleStore().insert(report_out.schedule)
       }
     }
   })
