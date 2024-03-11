@@ -54,7 +54,7 @@ import { Spinner } from 'flowbite-vue'
 import { nextTick, ref } from 'vue';
 
 //store
-import { coreValueStore } from '@/stores/organization/core_values'
+import { coreValueStore } from '@/stores/core_value/core_value'
 
 //types
 import type { CoreValue } from '@/types/CoreValue/CoreValue'

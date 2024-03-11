@@ -6,7 +6,7 @@
       </div>
       <XFactorStatement :okrx="okrx" :paddingRight="paddingRight" />
 
-      <div class="options absolute right-[10px] top-[50%] translate-y-[-50%] z-10">
+      <div class="options bg-white pl-2.5 absolute right-[10px] top-[50%] translate-y-[-50%] z-10">
         <div class="flex space-x-3">
           <Converter :okrx="okrx" v-if="showConvertButton" />
           <Comments :okrx="okrx" />

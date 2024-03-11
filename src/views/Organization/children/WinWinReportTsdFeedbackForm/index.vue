@@ -7,11 +7,20 @@
         </div>
         <WinWinReportDetails class="mb-3" :win-win-report="winWinReport" />
 
-        <div class="py-4 text-gray-600 font-semibold">Feedback Form</div>
+        <div class="flex justify-center gap-3 mb-5 mt-5">
+          <Button activeClass="!bg-gray-200" :to="{ name: 'tsd_feedback_form.forms' }"
+            variant="light" class="rounded-full">
+            Feedback Form
+          </Button>
+          <Button activeClass="!bg-gray-200" :to="{ name: 'tsd_feedback_form.value_ratings' }" variant="light"
+            class="rounded-full">
+            Company Values Rating
+          </Button>
+        </div>
 
-        <TsdFeedbackForms v-if="tsdFeedbackForm" :winWinReport="winWinReport" :tsdFeedbackForm="tsdFeedbackForm" />
+        <router-view v-if="tsdFeedbackForm" :winWinReport="winWinReport" :tsdFeedbackForm="tsdFeedbackForm" />
       </div>
-      <UnableToAccessPage v-else-if="isLoaded && !isAllowed"/>
+      <UnableToAccessPage v-else-if="isLoaded && !isAllowed" />
     </PerfectScrollbar>
   </div>
 </template>
@@ -28,10 +37,10 @@ import { authStore } from '@/stores/auth'
 
 // common components
 import UnableToAccessPage from '@/components/atomic-design/atoms/UnableToAccessPage.vue'
+import Button from '@/components/atomic-design/atoms/Button.vue'
 
 // relative components
 import WinWinReportDetails from './components/WinWinReportDetails/index.vue'
-import TsdFeedbackForms from './components/TsdFeedbackForms/index.vue'
 
 const route = useRoute()
 
@@ -66,7 +75,8 @@ function fetchWinWinReport() {
       'user.birdProfile',
       'facilitator.profile',
       'schedule',
-      'tsdFeedback.tsdFeedbackForms.tsdFeedbackFormUsers.user.profile'
+      'tsdFeedback.tsdFeedbackForms.tsdFeedbackFormUsers.user.profile',
+      "coreValueRatings.rater.profile",
     ]
   })
 }
