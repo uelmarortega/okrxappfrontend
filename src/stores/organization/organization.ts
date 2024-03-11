@@ -1,6 +1,6 @@
 import useCrud from '@/composables/pinia/useCrud'
 import { defineStore } from 'pinia'
-import { coreValueStore } from './core_values'
+import { coreValueStore } from '../core_value/core_value'
 import axios from 'axios'
 
 export const organizationStore = defineStore('organization', () => {

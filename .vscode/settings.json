@@ -50,6 +50,7 @@
     "popperjs",
     "prosemirror",
     "ptype",
+    "ratingable",
     "reactionable",
     "responseable",
     "Roomable",
