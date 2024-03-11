@@ -18,10 +18,10 @@ export const goalCanvasStore = defineStore('goal_canvas', () => {
     const activeOkrx = ref<any>([])
  
 
-    canvas_starting_point.value = canvas_starting_point.value  ? huddleStore().entries.find((i) => i.huddle_id === canvas_starting_point.value?.huddle_id) : null
-    selected_huddle.value = selected_huddle.value  ? huddleStore().entries.find((i) => i.huddle_id === selected_huddle.value?.huddle_id) : null
-    selected_year.value = selected_year.value ? new Date().getFullYear() : selected_year.value
-    active_okrx.value = active_okrx.value ? okrxStore().entries.find((i:any) => i.status === 'active') : null
+    canvasStartingPoint.value = canvasStartingPoint.value  ? huddleStore().entries.find((i) => i.huddle_id === canvasStartingPoint.value?.huddle_id) : null
+    selectedHuddle.value = selectedHuddle.value  ? huddleStore().entries.find((i) => i.huddle_id === selectedHuddle.value?.huddle_id) : null
+    selectedYear.value = selectedYear.value ? new Date().getFullYear() : selectedYear.value
+    activeOkrx.value = activeOkrx.value ? okrxStore().entries.find((i:any) => i.status === 'active') : null
 
     function fetchHierarchy(params: any) {
       return new Promise((resolve, reject) => {
