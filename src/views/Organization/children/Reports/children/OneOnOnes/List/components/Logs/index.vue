@@ -15,6 +15,7 @@
 
     <div v-else>
       <div class="content">
+        <!-- @vue-ignore -->
         <MeetingLogs class="mb-3" :oneOnOne="storedOneOnOne" />
       </div>
     </div>

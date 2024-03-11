@@ -84,11 +84,22 @@ const props = defineProps({
 
 const chartView = ref('bar');
 const chartLoader = ref(false);
-const inProgress = computed(() => props.chartData?.map((i: any) => i?.in_progress))
-const missed = computed(() => props.chartData?.map((i: any) => i?.missed))
-const completed = computed(() => props.chartData?.map((i: any) => i?.completed))
 
-const chartDataRef = ref({
+interface Dataset {
+  label: string;
+  borderColor: string;
+  backgroundColor: string;
+  data: any[];
+  borderWidth: number;
+  checked: boolean;
+}
+
+interface ChartData {
+  labels: any[];
+  datasets: Dataset[];
+}
+
+const chartDataRef = ref<ChartData>({
   labels: ['All Time'],
   datasets: [
     {
@@ -183,6 +194,10 @@ const chartOptions = computed<any>(() => ({
     }
   },
 }))
+
+const inProgress = computed(() => props.chartData?.map((i: any) => i?.in_progress))
+const missed = computed(() => props.chartData?.map((i: any) => i?.missed))
+const completed = computed(() => props.chartData?.map((i: any) => i?.completed))
 
 // Create a computed property to filter datasets with checked true
 const filteredChartData = computed(() => {

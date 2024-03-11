@@ -390,8 +390,7 @@ function closeRightPanel() {
   }, 200);
 }
 
-function viewForChart(data) {
-  console.log("emitted view", data)
+function viewForChart(data: any) {
   view.value = data
 }
 

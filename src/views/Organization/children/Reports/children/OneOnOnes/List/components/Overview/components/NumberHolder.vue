@@ -7,11 +7,13 @@
       <h2 v-else class="mb-0">
         <div class="flex items-center justify-end">
           <div v-if="statsType != 'missed'">
+            <!-- @vue-ignore -->
             <Fa :icon="['fas', 'caret-down']" class="mr-2 text-[15px] text-danger" v-if="percentage < 0 &&
     percentage &&
     activeView != 'all-time' &&
     activeView != 'custom'
     " />
+            <!-- @vue-ignore -->
             <Fa :icon="['fas', 'caret-up']" class="mr-2 text-[15px] text-success" v-if="percentage > 0 &&
     percentage &&
     activeView != 'all-time' &&
@@ -19,17 +21,20 @@
     " />
           </div>
           <div v-else>
+            <!-- @vue-ignore -->
             <Fa :icon="['fas', 'caret-up']" class="mr-2 text-[15px] text-danger" v-if="percentage > 0 &&
     percentage &&
     activeView != 'all-time' &&
     activeView != 'custom'
     " />
+            <!-- @vue-ignore -->
             <Fa :icon="['fas', 'caret-down']" class="mr-2 text-[15px] text-success" v-if="percentage < 0 &&
     percentage &&
     activeView != 'all-time' &&
     activeView != 'custom'
     " />
           </div>
+          <!-- @vue-ignore -->
           <span style="font-size: 13px" class="mr-2" v-if="percentage && activeView != 'all-time' && activeView != 'custom'
     ">
             {{ statsType == "missed" && percentage < 0 ? "-" : "" }} {{ formatPercentage }}</span>

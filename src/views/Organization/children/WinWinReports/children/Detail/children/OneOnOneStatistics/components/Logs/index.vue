@@ -53,7 +53,7 @@ const menuToggle = computed(() => [
 ])
 
 
-const storedOneOnOne = computed(() =>
+const storedOneOnOne = computed<any>(() =>
   oneOnOneStore().entries.find((i: any) => i.one_on_one_id == route.params.one_on_one_id.toString())
 )
 

@@ -88,8 +88,7 @@ const props = defineProps({
   },
 })
 
-
-const previousData = computed(() => oneOnOneStore().previousStatisticNumbers)
+const previousData = computed<any>(() => oneOnOneStore().previousStatisticNumbers)
 
 const getStatsAverageSession = computed(() => {
   const hours = Math.floor(
@@ -105,6 +104,7 @@ const getStatsAverageSession = computed(() => {
 })
 
 const getPrevConducted = computed(() => {
+  // @ts-ignore
   const conducted = ((props.statistics?.conducted_sessions_count -
     previousData.value?.conducted_sessions_count) /
     previousData.value?.conducted_sessions_count) *
@@ -114,6 +114,7 @@ const getPrevConducted = computed(() => {
 })
 
 const getPrevMissed = computed(() => {
+  // @ts-ignore
   const missed = ((props.statistics?.missed_sessions_count -
     previousData.value?.missed_sessions_count) /
     previousData.value?.missed_sessions_count) *
