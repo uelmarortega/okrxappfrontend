@@ -16,8 +16,7 @@
           <div class="overflow-hidden truncate" :class="[{'text-white': progressPercentage > 80},{'w-[270px]':!showAll},,{'w-[470px]':showAll}]">{{ okrx.objective_statement ?? okrx.xfactor_statement}}</div>
         </div>
         <ConverterObjectResult v-if="okrx.type === 'okr' && okrx.status === Status.Draft"  :okrx="okrx" />
-        <ConverterXFactor v-if="okrx.type === 'xfactor' && okrx.status === Status.Draft" :okrx="okrx" />   hello
-      </div>
+        <ConverterXFactor v-if="okrx.type === 'xfactor' && okrx.status === Status.Draft" :okrx="okrx" />
     </div>
     <OkrxEditModal ref="okrxEditModal" :okrx="okrx" v-if="okrx.status !== Status.Draft "/>
   </div>
