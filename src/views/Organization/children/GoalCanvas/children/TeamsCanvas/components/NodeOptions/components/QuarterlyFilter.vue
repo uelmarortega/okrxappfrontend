@@ -78,8 +78,8 @@ function setSelectedQuarter(quarter:any){
 }
 
 onMounted(() => {
-  if(!goalCanvasStore().selected_year){
-    goalCanvasStore().selected_year = new Date().getFullYear()
+  if(!goalCanvasStore().selectedYear){
+    goalCanvasStore().selectedYear = new Date().getFullYear()
   }
 })
 

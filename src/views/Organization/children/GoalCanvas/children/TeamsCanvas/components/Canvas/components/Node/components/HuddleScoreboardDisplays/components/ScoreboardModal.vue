@@ -35,7 +35,7 @@ import OkrxDisplayType from '@/enum/modules/okrx/OkrxDisplayType'
 
 
 const selectedHuddle = computed(() => {
-    return goalCanvasStore().current_item ?? goalCanvasStore().selected_huddle
+    return goalCanvasStore().currentItem ?? goalCanvasStore().selectedHuddle
 })
 
 
