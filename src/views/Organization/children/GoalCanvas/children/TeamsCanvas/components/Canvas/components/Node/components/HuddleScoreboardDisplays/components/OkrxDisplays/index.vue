@@ -43,7 +43,6 @@ import ScoreboardDisplay from '@/views/Organization/children/GoalCanvas/children
 
 
 
-
 const props = defineProps({
   okrxDisplayableId: {
     type: Number,
