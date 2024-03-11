@@ -14,9 +14,10 @@
           <span class="text-xs text-gray-500 " :class="{'text-white': progressPercentage > 0}">{{ type === 'xfactor' ? 'XFactor' : 'Key Result' }}</span>
           <!-- Full Name Preview  -->
           <div class="overflow-hidden truncate" :class="[{'text-white': progressPercentage > 80},{'w-[270px]':!showAll},,{'w-[470px]':showAll}]">{{ okrx.objective_statement ?? okrx.xfactor_statement}}</div>
+          {{ okrx.type }}
         </div>
-        <ConverterObjectResult v-if="okrx.type === 'okr'" :okrx="okrx" />
-        <ConverterXFactor v-if="okrx.type === 'xfactor' && okrx.status === Status.Draft" :okrx="okrx" />
+        <ConverterObjectResult v-if="okrx.type === 'okr' && okrx.status === Status.Draft"  :okrx="okrx" />
+        <ConverterXFactor v-if="okrx.type === 'xfactor' && okrx.status === Status.Draft" :okrx="okrx" />   hello
       </div>
     </div>
     <OkrxEditModal ref="okrxEditModal" :okrx="okrx" v-if="okrx.status !== Status.Draft "/>
