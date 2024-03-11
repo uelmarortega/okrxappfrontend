@@ -129,14 +129,14 @@ const teamObserversCount = computed(() => {
 
 
 const highlight = computed(() => {
-    return goalCanvasStore().current_item && goalCanvasStore().current_item.huddle_id === props.huddle.huddle_id
+    return goalCanvasStore().currentItem && goalCanvasStore().currentItem.huddle_id === props.huddle.huddle_id
 })
 
 function handleClickEvent() {
     counter.value++
     setHighlight()
 
-    goalCanvasStore().current_item = props.huddle
+    goalCanvasStore().currentItem = props.huddle
     
     if(counter.value == 1) {
         timer.value = setTimeout(() => {
@@ -149,7 +149,7 @@ function handleClickEvent() {
 }
 
 function setHighlight(){
-    goalCanvasStore().current_item = props.huddle
+    goalCanvasStore().currentItem = props.huddle
 }
 
 function getChildItemClass(index:any, huddle:any){

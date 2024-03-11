@@ -29,7 +29,7 @@ const busy = computed(() => {
 })
 
 const canvasStartingPont = computed(() => {
-    return goalCanvasStore().canvas_starting_point
+    return goalCanvasStore().canvasStartingPoint
 })
 
 const topLevelTeams = computed(() => {
@@ -44,7 +44,7 @@ onBeforeMount(() => {
 onMounted(async() => {
     // @ts-ignore
     unickZoom.value = new UnickZoom(jQuery(el.value))
-    goalCanvasStore().unick_zoom = unickZoom.value
+    goalCanvasStore().unickZoom = unickZoom.value
     unickZoom.value.initialize()
 
       

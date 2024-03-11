@@ -36,7 +36,7 @@ import OkrxTemplatePanel from './components/OKRxTemplatePanel/index.vue'
 
 
 const selectedHuddle = computed(() => {
-    return goalCanvasStore().current_item ?? goalCanvasStore().selected_huddle
+    return goalCanvasStore().currentItem ?? goalCanvasStore().selectedHuddle
 })
 
 

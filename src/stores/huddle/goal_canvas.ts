@@ -7,15 +7,15 @@ import { okrxStore } from '../okrx/okrx'
 
 export const goalCanvasStore = defineStore('goal_canvas', () => {
 
-    const unick_zoom = ref<any>(null)
-    const canvas_starting_point = ref<any>(null)
+    const unickZoom = ref<any>(null)
+    const canvasStartingPoint = ref<any>(null)
     const busy = ref<any>(null)
     const topLevelTeams = ref<any>([])
-    const current_item = ref<any>(null)
-    const selected_huddle = ref<any>([])
-    const selected_year = ref<any>(null)
-    const selected_quarter = ref<any>(null)
-    const active_okrx = ref<any>([])
+    const currentItem = ref<any>(null)
+    const selectedHuddle = ref<any>([])
+    const selectedYear = ref<any>(null)
+    const selectedQuarter = ref<any>(null)
+    const activeOkrx = ref<any>([])
  
 
     canvas_starting_point.value = canvas_starting_point.value  ? huddleStore().entries.find((i) => i.huddle_id === canvas_starting_point.value?.huddle_id) : null
@@ -47,15 +47,15 @@ export const goalCanvasStore = defineStore('goal_canvas', () => {
     }
 
     return {
-        unick_zoom,
-        canvas_starting_point,
+        unickZoom,
+        canvasStartingPoint,
         topLevelTeams,
         busy,
-        current_item,
-        selected_huddle,
-        selected_quarter,
-        selected_year,
-        active_okrx,
+        currentItem,
+        selectedHuddle,
+        selectedQuarter,
+        selectedYear,
+        activeOkrx,
 
 
         fetchHierarchy,

@@ -25,6 +25,6 @@ import { goalCanvasStore } from '@/stores/huddle/goal_canvas'
 const editModal=ref()
 
 const selectedHuddle = computed(() => {
-    return goalCanvasStore().current_item
+    return goalCanvasStore().currentItem
 })
 </script>

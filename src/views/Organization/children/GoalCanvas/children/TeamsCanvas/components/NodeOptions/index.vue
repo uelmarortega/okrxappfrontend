@@ -12,7 +12,7 @@
         
        </div>
        <Search class="border-r"/>
-       <div class="px-2" v-if="goalCanvasStore().current_item">
+       <div class="px-2" v-if="goalCanvasStore().currentItem">
         <SelectedTeamOptions/>
        </div>
        <div class="ml-auto p-2 pr-3">

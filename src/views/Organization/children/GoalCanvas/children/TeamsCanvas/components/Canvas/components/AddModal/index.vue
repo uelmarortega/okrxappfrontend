@@ -90,7 +90,7 @@ const create = ref(false)
 const huddle = ref<any>(null)
 
 const unickZoom = computed(() => {
-    return goalCanvasStore().unick_zoom
+    return goalCanvasStore().unickZoom
 })
 
 function show(){
@@ -167,7 +167,7 @@ function submit(){
         }
         form.value.name = form.value.team_name + 'Huddle'
         huddleStore().post(form.value).then((data:any) => {
-            goalCanvasStore().current_item = data
+            goalCanvasStore().currentItem = data
             if(!data.parent_id){
                 goalCanvasStore().topLevelTeams.push(data)
                 goalCanvasStore().topLevelTeams.sort((a:any,b:any) => a.sort - b.sort)
@@ -187,7 +187,7 @@ function submit(){
         }
         huddleStore().patch(huddle.value?.huddle_id,formExisting.value).then((data:any) => {
             goalCanvasStore().fetchHierarchy({})
-            goalCanvasStore().current_item = data
+            goalCanvasStore().currentItem = data
             if(!data.parent_id){
                 goalCanvasStore().topLevelTeams.push(data)
                 goalCanvasStore().topLevelTeams.sort((a:any,b:any) => a.sort - b.sort)
