@@ -60,7 +60,7 @@ function handleOkrxDisplay(event: Event) {
 function addToDisplay() {
   const type = props.okrx.okrxable_type === 'huddle' ? OkrxDisplayType.Team : OkrxDisplayType.User
   const owner_id = props.okrx.okrxable_type === 'user' ? props.okrx.okrxable_id : null
-1
+
   if (displayable) {
     const sort_data = [{
       create_new: true,
