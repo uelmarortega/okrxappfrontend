@@ -180,7 +180,7 @@ watch(() => props.huddle.child_teams, () => {
        goalCanvasStore().clipForReordering = null
     }
 
-})
+},{deep: true})
 onMounted(() => {
         props.huddle.child_teams.sort((a:any,b:any) => a.sort -b.sort).forEach((item:any, index:any) => {
            // item.hide = false
