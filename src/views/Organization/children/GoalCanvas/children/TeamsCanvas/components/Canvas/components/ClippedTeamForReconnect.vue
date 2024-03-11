@@ -28,11 +28,11 @@ import { goalCanvasStore } from '@/stores/huddle/goal_canvas';
 
  
  const clipForReconnect = computed(() => {
-     return goalCanvasStore().clip_for_reconnect
+     return goalCanvasStore().clipForReconnect
  })
 
  function cancel (){
-     goalCanvasStore().clip_for_reconnect = null
+     goalCanvasStore().clipForReconnect = null
  }
 </script>
 <style lang="scss" scoped>

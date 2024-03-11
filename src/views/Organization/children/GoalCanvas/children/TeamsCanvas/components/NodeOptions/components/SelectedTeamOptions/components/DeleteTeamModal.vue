@@ -65,7 +65,7 @@ const modal = ref<typeof Modal>()
 const selectedOption = ref<string>('orphan_child_teams')
 
 const selectedHuddle = computed(() => {
-    return goalCanvasStore().current_item
+    return goalCanvasStore().currentItem
 })
 
 

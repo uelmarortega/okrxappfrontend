@@ -131,11 +131,11 @@ const teamObserversCount = computed(() => {
 
 
 const highlight = computed(() => {
-    return goalCanvasStore().current_item && goalCanvasStore().current_item.huddle_id === props.huddle.huddle_id
+    return goalCanvasStore().currentItem && goalCanvasStore().currentItem.huddle_id === props.huddle.huddle_id
 })
 
 const clipForReconnect = computed(() => {
-    return goalCanvasStore().clip_for_reconnect
+    return goalCanvasStore().clipForReconnect
 })
 
 const localDontShowReconnectButton = computed(() => {
@@ -146,7 +146,7 @@ function handleClickEvent() {
     counter.value++
     setHighlight()
 
-    goalCanvasStore().current_item = props.huddle
+    goalCanvasStore().currentItem = props.huddle
     
     if(counter.value == 1) {
         timer.value = setTimeout(() => {
@@ -159,7 +159,7 @@ function handleClickEvent() {
 }
 
 function setHighlight(){
-    goalCanvasStore().current_item = props.huddle
+    goalCanvasStore().currentItem = props.huddle
 }
 
 function getChildItemClass(index:any, huddle:any){
@@ -181,9 +181,9 @@ watch(() => props.huddle.child_teams.length, () => {
     visibleChildTeams.value = props.huddle.child_teams.sort((a:any,b:any) => a.sort -b.sort)
 })
 watch(() => props.huddle.child_teams, () => {
-    if(goalCanvasStore().clip_for_reordering && props.huddle.huddle_id === goalCanvasStore().clip_for_reordering?.parent_id){
+    if(goalCanvasStore().clipForReordering && props.huddle.huddle_id === goalCanvasStore().clipForReordering?.parent_id){
         visibleChildTeams.value = props.huddle.child_teams.sort((a:any,b:any) => a.sort -b.sort)
-       goalCanvasStore().clip_for_reordering = null
+       goalCanvasStore().clipForReordering = null
     }
 
 })

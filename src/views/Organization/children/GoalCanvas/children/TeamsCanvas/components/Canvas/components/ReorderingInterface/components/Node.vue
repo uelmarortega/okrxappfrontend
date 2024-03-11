@@ -30,7 +30,7 @@ const props = defineProps({
 
 const teamMembers = ref<any>([])
 const highlight = computed(() => {
-   return props.huddle.huddle_id === goalCanvasStore().clip_for_reordering.huddle_id
+   return props.huddle.huddle_id === goalCanvasStore().clipForReordering.huddle_id
 })
 
 
