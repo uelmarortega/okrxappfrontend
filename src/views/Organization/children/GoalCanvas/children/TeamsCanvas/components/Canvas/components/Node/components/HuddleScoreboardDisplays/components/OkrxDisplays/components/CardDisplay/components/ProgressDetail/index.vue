@@ -17,6 +17,7 @@
         </div>
         <ConverterObjectResult v-if="okrx.type === 'okr' && okrx.status === Status.Draft"  :okrx="okrx" />
         <ConverterXFactor v-if="okrx.type === 'xfactor' && okrx.status === Status.Draft" :okrx="okrx" />
+        </div>
     </div>
     <OkrxEditModal ref="okrxEditModal" :okrx="okrx" v-if="okrx.status !== Status.Draft "/>
   </div>
