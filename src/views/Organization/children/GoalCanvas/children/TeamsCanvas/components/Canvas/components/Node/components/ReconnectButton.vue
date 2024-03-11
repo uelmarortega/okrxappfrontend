@@ -1,5 +1,5 @@
 <template>
-   <div class="reconnect-button flex flex-col" v-if="props.huddle.huddle_id !== goalCanvasStore().clip_for_reconnect.parent_id">
+   <div class="reconnect-button flex flex-col" v-if="props.huddle.huddle_id !== goalCanvasStore().clipForReconnect.parent_id">
         <div class="my-auto text-center">
             <Button color="green" :disabled="form.busy"  @click="connect" >
                 <div class="flex">
@@ -38,13 +38,13 @@ async function  connect(){
     form.value.parent_id = props.huddle.huddle_id
     goalCanvasStore().busy = true
   
-    await huddleStore().patch(goalCanvasStore().clip_for_reconnect.huddle_id, form.value).then(() => {
-        findNestedAndRemove(goalCanvasStore().topLevelTeams,goalCanvasStore().clip_for_reconnect.parent_id)
+    await huddleStore().patch(goalCanvasStore().clipForReconnect.huddle_id, form.value).then(() => {
+        findNestedAndRemove(goalCanvasStore().topLevelTeams,goalCanvasStore().clipForReconnect.parent_id)
         findNestedAndPush(goalCanvasStore().topLevelTeams, props.huddle.huddle_id)
         goalCanvasStore().busy = false
-        goalCanvasStore().current_item =  goalCanvasStore().clip_for_reconnect
+        goalCanvasStore().currentItem =  goalCanvasStore().clipForReconnect
             
-        goalCanvasStore().clip_for_reconnect = null
+        goalCanvasStore().clipForReconnect = null
     })
   
 }

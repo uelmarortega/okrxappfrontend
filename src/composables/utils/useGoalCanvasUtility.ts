@@ -23,7 +23,7 @@ export default function useGoalCanvasUtility() {
         list.filter((item:any) => {
             if(item.huddle_id === huddleId){
                 item.expand = true
-                item.child_teams.push(goalCanvasStore().clip_for_reconnect)
+                item.child_teams.push(goalCanvasStore().clipForReconnect)
             }else if(item.child_teams.length > 0){
                 findNestedAndPush(item.child_teams, huddleId)
             }
@@ -91,7 +91,7 @@ export default function useGoalCanvasUtility() {
                         i.huddle_id === huddle.huddle_id
                     })
                     item.child_teams.splice(index, 1)
-                    goalCanvasStore().current_item.child_teams.map((i:any) => {
+                    goalCanvasStore().currentItem.child_teams.map((i:any) => {
                         i.parent_id = null
                     }) 
                     goalCanvasStore().topLevelTeams.push(...huddle.child_teams)

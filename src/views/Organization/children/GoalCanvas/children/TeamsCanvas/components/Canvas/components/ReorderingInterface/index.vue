@@ -57,7 +57,7 @@ const form = ref<Form>(
 )
 const emits = defineEmits(['performSort'])
 const clipForReordering = computed(() => {
-    return goalCanvasStore().clip_for_reordering
+    return goalCanvasStore().clipForReordering
 })
 
 const parentNode  = computed(() => {

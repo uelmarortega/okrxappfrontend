@@ -40,7 +40,7 @@ import { goalCanvasStore } from '@/stores/huddle/goal_canvas'
   const enableTeamFilter = ref(false)
 
   const showFilter = computed(() => {
-    return enableTeamFilter.value && goalCanvasStore().clip_for_reordering === null
+    return enableTeamFilter.value && goalCanvasStore().clipForReordering === null
   })
   
   

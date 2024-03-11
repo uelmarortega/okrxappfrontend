@@ -44,18 +44,18 @@ const props = defineProps({
 const saving = ref(false)
 
 const clipForReordering = computed(() => {
-    return goalCanvasStore().clip_for_reordering
+    return goalCanvasStore().clipForReordering
 })
 
 function submit(){
     saving.value = true
     
     huddleStore().sort({sort_data:props.form.sort_data}).then(() => {
-        if(!goalCanvasStore().clip_for_reordering.parent_id){
+        if(!goalCanvasStore().clipForReordering.parent_id){
             goalCanvasStore().fetchHierarchy({})
             cancel()
         }else{
-            findNestedandSort(goalCanvasStore().topLevelTeams, goalCanvasStore().clip_for_reordering.parent_id)
+            findNestedandSort(goalCanvasStore().topLevelTeams, goalCanvasStore().clipForReordering.parent_id)
         }
         useToast().success('Successfully reordered Teams.',{position: 'top-right'})
         saving.value = false
@@ -78,7 +78,7 @@ function findNestedandSort(data:any, huddleId:number){
 }
 
 function cancel(){
-    goalCanvasStore().clip_for_reordering = null
+    goalCanvasStore().clipForReordering = null
 }
 </script>
 <style lang="scss" scoped>

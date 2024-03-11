@@ -31,6 +31,6 @@ const moveModal=ref()
 const deleteModal=ref()
 
 const selectedHuddle = computed(() => {
-    return goalCanvasStore().current_item
+    return goalCanvasStore().currentItem
 })
 </script>

@@ -52,7 +52,7 @@ import type { Huddle } from '@/types/Huddle/Huddle';
 const modal = ref<typeof Modal>()
 
 const selectedHuddle = computed(() => {
-    return goalCanvasStore().current_item
+    return goalCanvasStore().currentItem
 })
 
 const siblings = computed(() => {
@@ -61,7 +61,7 @@ const siblings = computed(() => {
     })
 })
 const unickZoom = computed(() => {
-    return goalCanvasStore().unick_zoom
+    return goalCanvasStore().unickZoom
 })
 
 function show(){
@@ -76,12 +76,12 @@ function hide() {
 }
 
 function clipForReordering(){
-    goalCanvasStore().clip_for_reordering = selectedHuddle.value
+    goalCanvasStore().clipForReordering = selectedHuddle.value
     hide()
 }
 
 function clipForReconnect(){
-    goalCanvasStore().clip_for_reconnect = selectedHuddle.value
+    goalCanvasStore().clipForReconnect = selectedHuddle.value
     hide()
 }
 
@@ -118,9 +118,9 @@ function orphan(){
             selectedHuddle.value.parent_id = null
             goalCanvasStore().busy = false
             nextTick(() =>{
-                goalCanvasStore().current_item = selectedHuddle.value
+                goalCanvasStore().currentItem = selectedHuddle.value
                 unickZoom.value.toCenter(`#node-${selectedHuddle.value.huddle_id}`,false, 200)
-                goalCanvasStore().clip_for_reconnect = null
+                goalCanvasStore().clipForReconnect = null
             })
 
             
