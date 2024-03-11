@@ -86,7 +86,7 @@ import axios from 'axios'
 //store
 import { organizationStore } from '@/stores/organization/organization'
 import { authStore } from '@/stores/auth'
-import { coreValueStore } from '@/stores/organization/core_values'
+import { coreValueStore } from '@/stores/core_value/core_value'
 
 //types
 import type { CoreValue } from '@/types/CoreValue/CoreValue'

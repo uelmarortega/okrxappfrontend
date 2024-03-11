@@ -1,41 +1,31 @@
 <template>
   <div class="relative" v-if="user">
-    <div
-      :class="{ 'is-video-enabled absolute w-full h-full overflow-hidden z-10': isVideoEnabled }"
-      @click="expandView"
-    >
+    <div :class="{ 'is-video-enabled absolute w-full h-full overflow-hidden z-10': isVideoEnabled }"
+      @click="expandView">
       <div class="role absolute top-[5px] left-[5px] text-sm bg-black/50 text-white px-1 rounded">
         {{ role }}
       </div>
-      <div
-        class="name absolute bottom-[5px] left-[5px] text-sm bg-black/50 text-white px-1 rounded hidden"
-      >
+      <div class="name absolute bottom-[5px] left-[5px] text-sm bg-black/50 text-white px-1 rounded hidden">
         <div>{{ user.profile?.full_name }}</div>
         <div class="text-gray-400">{{ user.profile?.role }}</div>
       </div>
     </div>
 
     <div class="absolute-center text-center" v-if="!isVideoEnabled">
-      <div
-        class="inline-block rounded-full relative"
-        :class="{
-          'ring-2 bg-blue-500 shadow-[0_0px_70px_-15px_rgba(0,0,0,0.3)] shadow-blue-500/80':
-            isSpeaking
-        }"
-      >
+      <div class="inline-block rounded-full relative">
+        <div :class="{
+    'absolute inset-0 bg-blue-400 rounded-full blur-lg':
+      isSpeaking
+  }"></div>
         <UserAvatar :user="user" class="inline-block" :size="100" />
 
         <!-- online indicator -->
         <div v-if="webrtc">
-          <div
-            :class="isConnected ? 'bg-success' : 'bg-danger'"
-            v-tippy="{
-              content: isConnected
-                ? `<span class='text-success'>Online</span>`
-                : `<span class='text-danger'>Offline</span>`
-            }"
-            class="absolute h-[15px] w-[15px] rounded-full bottom-0 right-0"
-          ></div>
+          <div :class="isConnected ? 'bg-success' : 'bg-danger'" v-tippy="{
+    content: isConnected
+      ? `<span class='text-success'>Online</span>`
+      : `<span class='text-danger'>Offline</span>`
+  }" class="absolute h-[15px] w-[15px] rounded-full bottom-0 right-0"></div>
         </div>
       </div>
       <div class="pt-3">
@@ -44,31 +34,23 @@
       </div>
     </div>
 
+
     <div v-else>
-      <VideoPlayer
-        :is-self="isSelf"
-        :video-feed="videoRemoteFeed"
-        v-if="isVideoEnabled"
-        class="cursor-pointer rounded absolute object-cover w-[100%] h-[100%]"
-        ref="videoElement"
-      />
+      <VideoPlayer :is-self="isSelf" :video-feed="videoRemoteFeed" v-if="isVideoEnabled"
+        class="cursor-pointer rounded absolute object-cover w-[100%] h-[100%]" ref="videoElement" />
       <div v-if="!isConnected" class="absolute h-full top-0 w-full left-0 bg-gray-800/50">
         <div class="absolute-center">
           <Spinner />
         </div>
       </div>
 
-      <ExpandedView
-        ref="expandedView"
-        v-if="isVideoEnabled"
-        :video-feed="videoRemoteFeed"
-        :is-self="isSelf"
-        :currentSubstream="2"
-      />
+      <ExpandedView ref="expandedView" v-if="isVideoEnabled" :video-feed="videoRemoteFeed" :is-self="isSelf"
+        :currentSubstream="2" />
     </div>
     <Spatial class="w-full" />
   </div>
 </template>
+
 <script setup lang="ts">
 // npm dependencies
 import { type PropType, computed, ref, watch } from 'vue'
@@ -187,6 +169,7 @@ watch(
   { immediate: true }
 )
 </script>
+
 <style scoped lang="scss">
 .is-video-enabled {
   .role {

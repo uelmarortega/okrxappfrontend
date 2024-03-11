@@ -4,7 +4,7 @@
       <div class="p-3" v-if="isLoading">
         <LoaderPlaceholder />
       </div>
-      <DailyChat :group="group" v-for="group in dailyChatGroups" :key="group.date" @imgLoaded="handleImageLoaded" />
+      <DailyChat :group="group" v-for="group in dailyChatGroups" :key="group.date" @imgLoaded="handleImageLoaded" :firstChatId="firstChatId"/>
       <div v-if="dailyChatGroups.length === 0" class="absolute-center text-gray-400">No messages yet.</div>
     </div>
   </PerfectScrollbar>
@@ -89,6 +89,10 @@ const currentEarliestChat = computed(() => {
 const isMoreFetchable = computed(() => {
   if (!meta.value) return true
   return meta.value.current_page < meta.value.last_page
+})
+
+const firstChatId = computed(() =>{
+  return chats.value[0]?.chat_id
 })
 const scrollableElement = computed<HTMLElement>(() => scrollable.value?.ps.element)
 const isLoading = ref(false)

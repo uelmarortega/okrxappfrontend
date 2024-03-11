@@ -12,8 +12,8 @@
     </div>
   </div>
   <div v-else>
-    <Draggable class="relative min-h-[20px]" :list="okrxs" @sorted="handleSorted" :group="'okrx'" handleButtonTop="5px"
-      identifier-field="okrx_id" hideHandle>
+    <Draggable class="relative min-h-[20px] max-h-[500px] overflow-x-hidden overflow-y-scroll scroll-section pl-1"
+      :list="okrxs" @sorted="handleSorted" :group="'okrx'" handleButtonTop="5px" identifier-field="okrx_id" hideHandle>
       <template v-slot:body="{ item }">
         <Okrx :okrx="item" :stateFilter="stateFilter" :isIncludeRetired="isIncludeRetired" :readOnly="readOnly"
           :form="form" />
@@ -129,3 +129,25 @@ watch(
   { immediate: true }
 )
 </script>
+
+<style lang="scss" scoped>
+/* Styling for WebKit browsers (Chrome, Safari) */
+.scroll-section::-webkit-scrollbar {
+  width: 6px;
+  /* Adjust the width as needed */
+}
+
+.scroll-section::-webkit-scrollbar-thumb {
+
+  /* Scrollbar thumb color */
+  border-radius: 5px;
+  /* Round the corners of the thumb */
+}
+
+/* Styling for Firefox */
+.scroll-section {
+  scrollbar-width: thin;
+
+  /* Scrollbar thumb and track color */
+}
+</style>

@@ -9,12 +9,15 @@
       <!-- Filters -->
       <Filters :query="query" />
 
-      <div v-permission="'Report Outs.create'" class="ml-3">
-        <RouterLink v-slot="{ href, navigate }" :to="{ name: 'report_outs.create' }">
+      <div class="ml-3 flex items-center">
+        <RouterLink v-permission="'Report Outs.create'" v-slot="{ href, navigate }" :to="{ name: 'report_outs.create' }">
           <Button :href="href" @click="navigate" class="rounded-md py-[0.5rem]" size="xs">
             + Add
           </Button>
         </RouterLink>
+        <div class="ml-2" v-permission="'Report Outs.delete-all|Report Outs.delete-own'">
+          <MoreOptions />
+        </div>
       </div>
     </div>
     <div class="p-3 pt-0">
@@ -82,6 +85,7 @@ import Coverage from './components/Coverage.vue'
 import Author from './components/Author.vue'
 import ReportOutDate from './components/ReportOutDate.vue'
 import Action from './components/Action.vue'
+import MoreOptions from './components/MoreOptions.vue'
 
 // state
 const table = ref<InstanceType < typeof Table>>()

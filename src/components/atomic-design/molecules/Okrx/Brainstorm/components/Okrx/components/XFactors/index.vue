@@ -9,6 +9,9 @@
       identifier-field="okrx_id"
     >
       <template v-slot:body="{ item }">
+        <div class="absolute -left-5 top-2 z-10" v-if="displayable && !readOnly">
+          <ObjectiveDisplayCheckbox :okrx="item"/>
+        </div>
         <xFactorVue :okrx="item" />
       </template>
     </Draggable>
@@ -37,6 +40,7 @@ import Create from './components/Create.vue'
 import xFactorVue from './components/XFactor/index.vue'
 import { ref, type PropType, computed } from 'vue'
 import type { Okrx } from '@/types/Okrx/Okrx'
+import ObjectiveDisplayCheckbox from '../ObjectiveStatement/components/ObjectiveDisplayCheckbox.vue'
 
 const props = defineProps({
   parentId: {
@@ -56,6 +60,9 @@ const props = defineProps({
     required: true
   },
   readOnly: {
+    type: Boolean
+  },
+  displayable: {
     type: Boolean
   },
   mode: {

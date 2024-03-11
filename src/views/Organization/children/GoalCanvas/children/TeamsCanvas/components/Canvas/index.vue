@@ -1,13 +1,18 @@
 <template>
-    <div ref="el" class="team-canvas absolute overflow-hidden h-full w-full mt-[3px] left-0 right-0 bg-[url('@/assets/images/angle.png')]" >
-        <div class="node-container draggable zoomable">
-            <div v-if="!canvasStartingPont">
-                <Node v-for="huddle in topLevelTeams" :key="huddle.huddle_id" :huddle="huddle" />
+    <div>
+        <div ref="el" class="team-canvas absolute overflow-hidden h-full w-full mt-[3px] left-0 right-0 bg-[url('@/assets/images/angle.png')]" >
+            <div class="node-container draggable zoomable">
+                <div v-if="!canvasStartingPont">
+                    <Node v-for="huddle in topLevelTeams" :key="huddle.huddle_id" :huddle="huddle" />
+                </div>
+            
             </div>
-         
+            <div v-if="busy" class="page-loading-overlay"></div>
         </div>
-        <div v-if="busy" class="page-loading-overlay"></div>
+        <ReorderingInterface v-if="clipForReordering"/>
+        <ClippedTeamForReconnect v-if="clipForReconnecting"/>
     </div>
+
 </template>
 <script setup lang="ts">
 //npm
@@ -19,6 +24,8 @@ import { goalCanvasStore } from '@/stores/huddle/goal_canvas'
 import UnickZoom from '@/lib/UnickZoom.js' 
 //related components
 import Node from './components/Node/index.vue'
+import ReorderingInterface from './components/ReorderingInterface/index.vue'
+import ClippedTeamForReconnect from './components/ClippedTeamForReconnect.vue';
 
 
 const unickZoom = ref<any>(null)
@@ -28,6 +35,14 @@ const busy = computed(() => {
     return goalCanvasStore().busy
 })
 
+const clipForReordering = computed(() => {
+    return goalCanvasStore().clipForReordering
+})
+
+const clipForReconnecting = computed(() => {
+    return goalCanvasStore().clipForReconnect
+})
+
 const canvasStartingPont = computed(() => {
     return goalCanvasStore().canvasStartingPoint
 })
@@ -35,6 +50,8 @@ const canvasStartingPont = computed(() => {
 const topLevelTeams = computed(() => {
     return goalCanvasStore().topLevelTeams
 })
+
+
 
 
 onBeforeMount(() => {
