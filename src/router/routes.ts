@@ -403,6 +403,11 @@ export default <RouteRecordRaw[]>[
               import('@/views/Organization/children/WinWinReports/children/List/index.vue')
           },
           {
+            path: 'trash',
+            name: 'win_win_reports.trash',
+            component: () => import('@/views/Organization/children/WinWinReports/children/Trash/index.vue')
+          },
+          {
             path: 'create',
             name: 'win_win_reports.create',
             component: () =>
@@ -526,6 +531,14 @@ export default <RouteRecordRaw[]>[
                       import(
                         '@/views/Organization/children/WinWinReports/children/Detail/children/TsdFeedback/children/Forms/index.vue'
                       )
+                  },
+                  {
+                    path: 'core_value_ratings',
+                    name: 'win_win_report.tsd_feedback.core_value_ratings',
+                    component: () =>
+                      import(
+                        '@/views/Organization/children/WinWinReports/children/Detail/children/TsdFeedback/children/CoreValueRating/index.vue'
+                      )
                   }
                 ]
               },
@@ -631,6 +644,11 @@ export default <RouteRecordRaw[]>[
             name: 'retrospectives.list',
             component: () =>
               import('@/views/Organization/children/Retrospectives/children/List/index.vue')
+          },
+          {
+            path: 'trash',
+            name: 'retrospectives.trash',
+            component: () => import('@/views/Organization/children/Retrospectives/children/Trash/index.vue')
           },
           {
             path: 'create',
@@ -803,6 +821,14 @@ export default <RouteRecordRaw[]>[
                   )
               },
               {
+                path: 'scoreboard',
+                name: 'member.scoreboard',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/TeamMembers/children/Detail/children/Okrx/index.vue'
+                  )
+              },
+              {
                 path: 'employment',
                 name: 'member.employment',
                 component: () =>
@@ -885,6 +911,11 @@ export default <RouteRecordRaw[]>[
             name: 'report_outs.list',
             component: () =>
               import('@/views/Organization/children/ReportOuts/children/List/index.vue')
+          },
+          {
+            path: 'trash',
+            name: 'report_outs.trash',
+            component: () => import('@/views/Organization/children/ReportOuts/children/Trash/index.vue')
           },
           {
             path: ':report_out_id',
@@ -1079,7 +1110,22 @@ export default <RouteRecordRaw[]>[
         path: 'win_win_report_tsd_feedback_form/:win_win_report_id/:tsd_feedback_form_id',
         name: 'tsd_feedback_form',
         component: () =>
-          import('@/views/Organization/children/WinWinReportTsdFeedbackForm/index.vue')
+          import('@/views/Organization/children/WinWinReportTsdFeedbackForm/index.vue'),
+        redirect: { name: 'tsd_feedback_form.forms' },
+        children: [
+          {
+            path: 'forms',
+            name: 'tsd_feedback_form.forms',
+            component: () =>
+              import('@/views/Organization/children/WinWinReportTsdFeedbackForm/children/FeedbackForms/index.vue')
+          },
+          {
+            path: 'value_ratings',
+            name: 'tsd_feedback_form.value_ratings',
+            component: () =>
+              import('@/views/Organization/children/WinWinReportTsdFeedbackForm/children/ValueRatings/index.vue')
+          }
+        ],
       }
     ]
   },

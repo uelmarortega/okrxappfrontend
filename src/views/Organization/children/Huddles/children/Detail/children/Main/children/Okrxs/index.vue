@@ -38,10 +38,12 @@
         <CustomScrollbar v-show="view == 'active'" class="!absolute w-full h-full pr-[5px] border-gray-300">
           <div class="pb-[500px] p-3">
             <Brainstorm v-if="huddle.huddle_id" v-show="filter.okrxable_type === 'team'" ref="huddleBrainstorm"
-              :okrxable-id="huddle.huddle_id" okrxable-type="huddle" :mode="brainstormMode" />
+              :okrxable-id="huddle.huddle_id" okrxable-type="huddle" :mode="brainstormMode" 
+              displayable 
+            />
             <Brainstorm v-if="sessionStore().meta?.current_user_id" v-show="filter.okrxable_type === 'user'"
               ref="userBrainstorm" :okrxable-id="sessionStore().meta?.current_user_id" okrxable-type="user"
-              :mode="brainstormMode" />
+              :mode="brainstormMode" displayable />
           </div>
         </CustomScrollbar>
         <RetiredOkrxs v-if="view == 'retired'"
@@ -62,7 +64,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { type PropType, ref, computed } from 'vue'
+import { type PropType, ref, computed, provide, toRef } from 'vue'
 import { useRoute } from 'vue-router'
 
 // types
@@ -94,12 +96,14 @@ import OkrxTemplate from '@/components/atomic-design/molecules/Okrx/OkrxTemplate
 import OkrxComment from '@/components/atomic-design/molecules/Okrx/OkrxComments/index.vue'
 import OkrxParkingLot from '@/components/atomic-design/molecules/Okrx/OkrxParkingLot/index.vue'
 
-defineProps({
+const props = defineProps({
   huddle: {
     type: Object as PropType<Huddle>,
     required: true
   }
 })
+
+provide('displayable', {okrxDisplayableType: 'huddle', okrxDisplayableId: toRef(props, 'huddle').value.huddle_id})
 
 const route = useRoute()
 

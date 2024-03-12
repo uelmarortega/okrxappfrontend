@@ -75,6 +75,9 @@ const formResponses = computed(() =>
       formFields.value.map((j) => j.form_field_id).includes(i.form_field_id)
   )
 )
+const isModified = computed(() => {
+  return JSON.stringify(vform.value.form_responses) !== JSON.stringify(formResponses.value)
+})
 
 // methods
 async function submit() {
@@ -84,5 +87,9 @@ async function submit() {
 
 onBeforeMount(() => {
   vform.value.form_responses = formResponses.value
+})
+
+defineExpose({
+  isModified
 })
 </script>

@@ -1,6 +1,6 @@
 <template>
   <div class="select-none">
-    <Dropdown text="Top" placement="top" class="w-4/5 z-auto">
+    <Dropdown text="Top" :placement="isFirstChat ? 'bottom' : 'top'" class="w-4/5 z-auto">
       <template #trigger>
         <span class="cursor-pointer">
           <Fa :icon="['fas', 'face-smile']" class="text-grey-600 cursor-pointer float-right text-gray-400 hover:text-gray-500" />
@@ -8,8 +8,8 @@
       </template>
 
       <div
-        :class="{ '-translate-x-full': sanitizedMessage.length > 25, '-translate-x-1/2': sanitizedMessage.length <= 25 }"
-        class="flex flex-wrap rounded-lg w-56 justify-center items-center absolute bg-white m-1 mt-4 shadow outline-1 bottom-0">
+        :class="{ '-translate-x-full': sanitizedMessage.length > 25 && !isLeftAlign, '-translate-x-1/2': sanitizedMessage.length <= 25, 'bottom-0': !isFirstChat  }"
+        class="flex flex-wrap rounded-lg w-56 justify-center items-center absolute bg-white m-1 mt-4 shadow outline-1">
         <div v-for="emoji in customEmojis" :key="emoji.name" class="m-2 cursor-pointer" @click="sendReaction(emoji)">
 
           <!-- @vue-ignore -->
@@ -43,6 +43,14 @@ const props = defineProps({
   chat: {
     type: Object as PropType<Chat>,
     required: true
+  },
+  isLeftAlign: {
+    type: Boolean,
+    default: false
+  },
+  isFirstChat: {
+    type: Boolean,
+    default: false
   }
 })
 

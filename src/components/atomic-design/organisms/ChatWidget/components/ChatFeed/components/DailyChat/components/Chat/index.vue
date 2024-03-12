@@ -15,9 +15,9 @@
               </div>
             </div>
           </div>
-          <div class="flex items-center">
-            <div class="p-3 options relative flex items-center">
-              <Emojis :chat="chat" />
+          <div class="flex items-center ">
+            <div class="p-3 options relative flex items-center on-top-options">
+              <Emojis :chat="chat" :isLeftAlign="true" :isFirstChat="isFirstChat"/>
               <OptionsAlternate :chat="chat" />
             </div>
             <div class="relative">
@@ -57,8 +57,8 @@
               <EmojiReactions :chat="chat" />
             </div>
           </div>
-          <div class="p-3 options">
-            <Emojis :chat="chat" />
+          <div class="p-3 options relative ">
+            <Emojis :chat="chat" class="on-top-options" :isLeftAlign="false" :isFirstChat="isFirstChat"/>
           </div>
         </div>
       </div>
@@ -89,7 +89,11 @@ const props = defineProps({
   chat: {
     type: Object as PropType<Chat>,
     required: true
-  }
+  },
+  firstChatId: {
+    type: Number,
+    required: true
+  },
 })
 
 const emits = defineEmits(['imgLoaded'])
@@ -107,6 +111,8 @@ const replyChat = computed(() =>
 const replyingToUser = computed(() =>
   userStore().entries.find((i) => i.user_id === replyChat.value?.user_id)
 )
+
+const isFirstChat = computed(() => props.chat.chat_id === props.firstChatId)
 
 // functions
 function listenToImageLoaded() {
@@ -174,5 +180,9 @@ watch(() => props.chat, () => {
 
 .message-break {
   word-break: break-all;
+}
+
+.on-top-options{
+  z-index: 999;
 }
 </style>
