@@ -37,7 +37,6 @@
   
   // relative components
   import Okrxs from './components/Okrx/index.vue'
-  import xfactor from '@/types/Okrx/xfactor'
   //store
   import { okrxStore } from '@/stores/okrx/okrx'
   //enums
