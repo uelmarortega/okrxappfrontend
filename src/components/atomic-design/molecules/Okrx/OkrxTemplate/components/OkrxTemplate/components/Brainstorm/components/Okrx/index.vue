@@ -1,0 +1,119 @@
+<template>
+    <div class="okrx-brainstorm " >
+      <div  :class=" okrx.xfactors && okrx.xfactors.length > 0 ? 'has-children' : ''">
+        <ObjectiveStatement ref="objectiveStatement"
+          @showXFactor="showXFactors" :okrx="okrx" 
+          :isKeyResultVisible="isKeyResultVisible" :isXFactorsVisible="isXFactorsVisible" />
+        <KeyResult ref="keyResult" v-if="isKeyResultVisible" :okrx="okrx" />
+      </div>
+  
+      <XFactorsVue ref="xFactorsVue" v-if="isXFactorsVisible && !hideXfactors" :xFactors="okrx.xfactors"
+        :okrxableId="okrx.okrxable_id" :okrxableType="okrx.okrxable_type" :parentId="okrx.okrx_id" :readOnly="readOnly"
+        :mode="mode" />
+    </div>
+  </template>
+  <script setup lang="ts">
+  // npm dependencies
+  import { nextTick, ref, watch, type PropType } from 'vue'
+  
+  
+  // types
+  import type { Okrx } from '@/types/Okrx/Okrx'
+  
+  // enum
+  import Status from '@/enum/modules/okrx/Status'
+  
+  // relative components
+  import ObjectiveStatement from './components/ObjectiveStatement.vue'
+  import KeyResult from './components/KeyResult.vue'
+  import XFactorsVue from './components/XFactors/index.vue'
+  
+  const props = defineProps({
+    okrx: {
+      type: Object as PropType<Okrx>,
+      required: true
+    },
+    hideXfactors: {
+      type: Boolean
+    },
+    stateFilter: {
+      type: Function,
+    },
+    isIncludeRetired: {
+      type: Boolean,
+      default: false
+    },
+    readOnly: {
+      type: Boolean
+    },
+    mode: {
+      type: String as PropType<'okrx' | 'okrx-display-team' | 'okrx-display-user'>,
+      default: 'okrx'
+    },
+  })
+  
+  // state
+  const isKeyResultVisible = ref(false)
+  const isXFactorsVisible = ref(false)
+  const keyResult = ref<InstanceType<typeof KeyResult>>()
+  const xFactorsVue: any = ref(null)
+  const objectiveStatement = ref<InstanceType<typeof ObjectiveStatement>>()
+  
+  function showXFactors() {
+    isXFactorsVisible.value = true
+  
+    nextTick(() => {
+      xFactorsVue.value.create()
+    })
+  }
+  watch(
+    () => [props.okrx.key_result_statement, props.okrx.status],
+    () => {
+      if (props.okrx.key_result_statement || props.okrx.status === Status.Active) {
+        isKeyResultVisible.value = true
+      }
+    },
+    { immediate: true }
+  )
+  
+  watch(
+    () => props.okrx.xfactors,
+    () => {
+      if (props.okrx.xfactors && props.okrx.xfactors.length > 0) {
+        isXFactorsVisible.value = true
+      }
+    },
+    {
+      immediate: true
+    }
+  )
+  </script>
+  <style lang="scss" scoped>
+  .okrx-brainstorm {
+      position: relative;
+  
+      .has-children {
+          position: relative;
+          &::before {
+              position: absolute;
+              content: '';
+              margin-top: 15px;
+              height: 100%;
+              width: 1px;
+              background: #d1d3e2;
+              left: 15px;
+          }
+      }
+  
+      img {
+          position: relative;
+          z-index: 1;
+          background: white;
+      }
+  
+      &:hover {
+          background: var(--light);
+      }
+  }
+  
+  </style>
