@@ -88,7 +88,7 @@ const ownOkrxs = computed(() =>
     .sort((a: any, b: any) => a.order - b.order)
 )
 
-function isSelectedOkrxId(item: string){
+function isSelectedOkrxId(item: string | number){
   return selectedOkrx.value.includes(item)
 }
 
@@ -102,11 +102,10 @@ function selectOKRx(item:Okrx){
     form.value.order = ownOkrxs.value[ownOkrxs.value.length - 1].order + 1 ||  1
     okrxStore()
     .post(form.value)
-    .then((data) => {
-      console.log(data)
+    .then((data:any) => {
       form.value.reset()
-      if(item.xfactors.length > 0){
-        item.xfactors.forEach((xfactor: xfactor) => {
+      if(item.xfactors && item.xfactors.length > 0){
+        item.xfactors.forEach((xfactor: Okrx) => {
           formxFactor.value.fill(xfactor)
           formxFactor.value.parent_id = data.okrx_id
           formxFactor.value.okrxable_id = props.okrxableId

@@ -36,7 +36,7 @@
 </template>
 <script setup lang="ts">
 //npm 
-import { ref, computed, watch,onMounted } from 'vue';
+import { ref, computed, watch,onMounted, type PropType } from 'vue';
 import { Spinner } from 'flowbite-vue'
 // common components
 import Draggable from './components/Draggable.vue'
@@ -52,7 +52,7 @@ import useOkrxSort from '@/composables/utils/Okrx/useOkrxSort'
 
 const props = defineProps({
     okrxableId: {
-    type: [String, Number],
+    type: any as PropType<number | string>,
     required: true
     },
     okrxableType: {

@@ -39,11 +39,6 @@ const props = defineProps({
   }
 })
 
-// methods
-function editOkrx(view: string) {
-  okrxEditModal.value?.show(view)
-}
-
 function remove() {
   Swal.fire({
     title: 'Are you sure?',
@@ -64,8 +59,4 @@ function remove() {
     }
   })
 }
-
-defineExpose({
-  editOkrx,
-})
 </script>

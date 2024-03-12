@@ -90,7 +90,10 @@ const paddingRight = computed(() => {
 
 // methods
 function edit(view: string) {
-  options.value?.editOkrx(view)
+  if(options.value){
+    options.value?.editOkrx(view)
+  }
+
 }
 
 defineExpose({

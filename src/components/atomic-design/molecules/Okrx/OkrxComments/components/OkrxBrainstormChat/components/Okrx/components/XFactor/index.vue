@@ -13,7 +13,7 @@
         </div>
       </div>
     </div>
-    <CardDisplay v-if="okrx.status != Status.Draft" :okrx="okrx" @fullNameClicked="options?.editOkrx('status')" />
+    <CardDisplay v-if="okrx.status != Status.Draft" :okrx="okrx" @fullNameClicked="openOptions" />
   </div>
 </template>
 <script setup lang="ts">
@@ -59,4 +59,8 @@ const paddingRight = computed(() => {
 
   return padding
 })
+
+function openOptions() {
+  options.value?.editOkrx('status')
+}
 </script>

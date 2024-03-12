@@ -29,11 +29,11 @@
     import type { Okrx } from '@/types/Okrx/Okrx'
   
   // relative components
-  import Okrxs from './components/Okrx/index.vue'
+  import Okrxs from './Okrx/index.vue'
   
 defineProps({
     okrxs: {
-      type: Object as PropType<Okrx[]>,
+      type: Object as PropType<Okrx[Okrx]>,
       required: true
     },
   })

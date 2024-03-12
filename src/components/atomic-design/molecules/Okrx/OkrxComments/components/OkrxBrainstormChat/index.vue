@@ -29,27 +29,5 @@
   })
   
   // state
-  const modal = ref<InstanceType <typeof Modal>>()
   const chatWidget = ref<InstanceType <typeof ChatWidget>>()
-  
-  // functions
-  function show() {
-    if (modal.value) {
-      modal.value.show()
-      setTimeout(() => {
-        chatWidget.value?.focus()
-      }, 500)
-    }
-  }
-  function hide() {
-    if (modal.value) {
-      modal.value.hide()
-    }
-  }
-  
-  defineExpose({
-    show,
-    hide
-  })
-  
   </script>
