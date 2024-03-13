@@ -12,6 +12,7 @@ import { winWinReportStore } from '../win_win/win_win_report'
 import { retrospectiveStore } from '../retrospective/retrospective'
 import { reportOutStore } from '../report_out/report_out'
 import { authStore } from '../auth'
+import axios from 'axios'
 
 export const scheduleStore = defineStore('schedule', () => {
   const crud = useCrud({
@@ -63,6 +64,25 @@ export const scheduleStore = defineStore('schedule', () => {
   }
 
   /**
+   * Send schedule to Microsoft Teams
+   */
+  function sendToMicrosoftTeams(id: number, abort_controller: AbortController | null = null) {
+    return new Promise((resolve, reject) => {
+      axios
+        .post(`${import.meta.env.VITE_BACKEND_URL}/api/schedule/` + id + `/sent_to_microsoft_teams`, {
+          signal: abort_controller ? abort_controller.signal : null
+        })
+        .then(({ data: { data } }) => {
+          crud.insert(data)
+          resolve(data)
+        })
+        .catch((error) => {
+          reject(error)
+        })
+    })
+  }
+
+  /**
    * Listen to Broadcast Channel
    */
   async function listen() {
@@ -75,5 +95,6 @@ export const scheduleStore = defineStore('schedule', () => {
     ...useScheduleCalendarNavigator(),
     delete: destroy,
     listen,
+    sendToMicrosoftTeams,
   }
 })

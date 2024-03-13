@@ -78,6 +78,7 @@
         </Button>
       </div>
     </div>
+    <IntegrationModal :scheduleId="form.schedule_id" class="mt-3" />
   </div>
 </template>
 <script setup lang="ts">
@@ -101,6 +102,7 @@ import InputMinute from '@/components/atomic-design/molecules/InputMinute.vue'
 import TimeSelect from '@/components/atomic-design/molecules/TimeSelect.vue'
 import Frequency from '@/components/atomic-design/molecules/Frequency.vue'
 import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
+import IntegrationModal from '@/components/atomic-design/molecules/Schedule/IntegrationModal.vue'
 
 defineProps({
   form: {
