@@ -87,7 +87,7 @@ const ownOkrxs = computed(() =>
     .sort((a: any, b: any) => a.order - b.order)
 )
 
-function isSelectedOkrxId(item: any){
+function isSelectedOkrxId(item: Number){
   return selectedOkrx.value.includes(item)
 }
 
