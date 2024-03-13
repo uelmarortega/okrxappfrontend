@@ -67,7 +67,7 @@ import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 import { Spinner } from 'flowbite-vue'
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 
-import { computed, nextTick, onMounted, ref } from 'vue'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { userStore } from '@/stores/user'
 import { onClickOutside } from '@vueuse/core'
 import type { User } from '@/types/User/User'
@@ -161,7 +161,7 @@ function enter(event: { preventDefault: () => void; stopPropagation: () => void 
   event.stopPropagation()
 
   fetchUsers()
-  search.value = null
+ // search.value = null
 }
 
 function selectUser(user: any) {
@@ -179,5 +179,10 @@ function reset() {
 
 defineExpose({
   handleClick
+})
+
+
+watch(() => search.value, () => {
+  fetchUsers()
 })
 </script>
