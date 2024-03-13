@@ -32,6 +32,8 @@ import type { Okrx } from '@/types/Okrx/Okrx'
 
 // store
 import { okrxStore } from '@/stores/okrx/okrx'
+//enum
+import Status from '@/enum/modules/okrx/Status'
 
 const props = defineProps({
   okrx: {

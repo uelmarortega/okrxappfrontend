@@ -34,7 +34,6 @@
   import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
   //types   
     import type { Okrx } from '@/types/Okrx/Okrx'
-  
   // relative components
   import Okrxs from './components/Okrx/index.vue'
   //store
@@ -81,7 +80,7 @@ const formxFactor: any = ref(
 
 const busy = ref(false)
 const selected = ref(false)
-const selectedOkrx = ref<Okrx[]>([])
+const selectedOkrx:Okrx[] = ref([])
 
 const ownOkrxs = computed(() =>
   okrxStore().entries.filter((okrx: any) => okrx.okrxable_id === props.okrxableId && okrx.okrxable_type === props.okrxableType && okrx.status !== Status.Retired && okrx.type === 'okr')
