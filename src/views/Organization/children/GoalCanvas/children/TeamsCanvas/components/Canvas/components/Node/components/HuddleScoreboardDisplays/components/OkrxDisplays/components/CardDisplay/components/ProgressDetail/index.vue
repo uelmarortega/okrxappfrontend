@@ -38,7 +38,7 @@ import type { Okrx } from '@/types/Okrx/Okrx'
 //common component
 import OkrxEditModal from '@/components/atomic-design/molecules/Okrx/EditModal/index.vue'
 import ConverterXFactor from '@/components/atomic-design/molecules/Okrx/Brainstorm/components/Okrx/components/XFactors/components/XFactor/components/Converter/index.vue'
-import ConverterObjectResult from '@/components/atomic-design/molecules/Okrx/OkrxDisplays/components/OkrxDisplay/components/Okr/components/ObjectiveStatement/components/Converter/index.vue'
+import ConverterObjectResult from '@/components/atomic-design/molecules/Okrx/Brainstorm/components/Okrx/components/ObjectiveStatement/components/Converter/index.vue'
 //enum
 import Status from '@/enum/modules/okrx/Status'
 
