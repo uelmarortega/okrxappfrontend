@@ -80,14 +80,14 @@ const formxFactor: any = ref(
 
 const busy = ref(false)
 const selected = ref(false)
-const selectedOkrx = ref([])
+const selectedOkrx = ref<any>([])
 
 const ownOkrxs = computed(() =>
   okrxStore().entries.filter((okrx: any) => okrx.okrxable_id === props.okrxableId && okrx.okrxable_type === props.okrxableType && okrx.status !== Status.Retired && okrx.type === 'okr')
     .sort((a: any, b: any) => a.order - b.order)
 )
 
-function isSelectedOkrxId(item: Number){
+function isSelectedOkrxId(item){
   return selectedOkrx.value.includes(item)
 }
 
