@@ -80,7 +80,7 @@ const formxFactor: any = ref(
 
 const busy = ref(false)
 const selected = ref(false)
-const selectedOkrx:Okrx[] = ref([])
+const selectedOkrx = ref([])
 
 const ownOkrxs = computed(() =>
   okrxStore().entries.filter((okrx: any) => okrx.okrxable_id === props.okrxableId && okrx.okrxable_type === props.okrxableType && okrx.status !== Status.Retired && okrx.type === 'okr')
