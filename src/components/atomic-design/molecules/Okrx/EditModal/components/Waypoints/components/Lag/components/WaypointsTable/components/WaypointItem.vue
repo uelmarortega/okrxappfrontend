@@ -3,7 +3,7 @@
     <td class="border-r border-b relative">
       <div class="delete-btn">
         <button @click="remove" class="btn btn-sm p-0 text-danger">
-          <i class="fal fa-trash-alt"></i>
+          <Fa :icon="['fal', 'trash-alt']" />
         </button>
       </div>
       <input @change="validateName" v-model="localName" type="text" class="text-center" />
@@ -11,7 +11,7 @@
         v-if="canAddBelow"
         :style="`width: ${tableWidth}px`"
         class="add-btn"
-        @click="$emit('create')"
+        @click="addWaypointBelow"
       >
         <div class="line"></div>
         <button class="btn bg-primary text-white rounded-full h-[20px] w-[20px]">+</button>
@@ -79,6 +79,8 @@ const props = defineProps({
     required: true
   }
 })
+
+const emits = defineEmits(['create'])
 
 // state
 const localName = ref('')
@@ -150,7 +152,7 @@ function blurDate() {
 function remove() {
   Swal.fire({
     title: 'Are you sure?',
-    text: 'This cannot be undone.',
+    text: 'You are about to remove a waypoint.',
     icon: 'warning',
     showCancelButton: true,
     confirmButtonColor: '#3085d6',
@@ -167,45 +169,46 @@ function remove() {
     }
   })
 }
-// function addWaypointBelow() {
-//   var date_a, date_b, value_a, value_b
 
-//   if (props.okrxWaypoints.length > 1 && props.index != props.okrxWaypoints.length - 1) {
-//     var _waypoint = props.okrxWaypoints[props.index + 1]
-//     value_a = form.value.value
-//     value_b = _waypoint.value
-//     date_a = parseISO(form.value.date)
-//     date_b = parseISO(_waypoint.date)
-//   } else {
-//     value_a = form.value.value
-//     value_b = props.okrx.target_value
-//     date_a = parseISO(form.value.date)
-//     date_b = parseISO(props.okrx.end_date)
-//   }
+function addWaypointBelow() {
+  var date_a, date_b, value_a, value_b
 
-//   var date_diff = differenceInDays(date_b, date_a)
-//   var value_diff = useFloat().customParseFloat(value_a) - useFloat().customParseFloat(value_b)
+  if (props.okrxWaypoints.length > 1 && props.index != props.okrxWaypoints.length - 1) {
+    var _waypoint = props.okrxWaypoints[props.index + 1]
+    value_a = form.value.value
+    value_b = _waypoint.value
+    date_a = parseISO(form.value.date)
+    date_b = parseISO(_waypoint.date)
+  } else {
+    value_a = form.value.value
+    value_b = props.okrx.target_value
+    date_a = parseISO(form.value.date)
+    date_b = parseISO(props.okrx.end_date)
+  }
 
-//   var waypoint = {
-//     index: props.index + 1,
-//     date: null as any,
-//     value: null as any,
-//     stretch_target: null as any
-//   }
-//   if (date_diff <= 1) {
-//     return false
-//   }
+  var date_diff = differenceInDays(date_b, date_a)
+  var value_diff = useFloat().customParseFloat(value_a) - useFloat().customParseFloat(value_b)
 
-//   waypoint.date = format(addDays(date_a, Math.round(date_diff / 2)), 'yyyy-MM-dd')
-//   waypoint.value = useFloat().customParseFloat(value_b) + Math.round(value_diff / 2)
+  var waypoint = {
+    index: props.index + 1,
+    date: null as any,
+    value: null as any,
+    stretch_target: null as any
+  }
+  if (date_diff <= 1) {
+    return false
+  }
 
-//   if (props.okrx.enable_stretch_target) {
-//     waypoint.stretch_target =
-//       props.okrx.stretch_target_from - props.okrx.start_value + waypoint.value
-//   }
+  waypoint.date = format(addDays(date_a, Math.round(date_diff / 2)), 'yyyy-MM-dd')
+  waypoint.value = useFloat().customParseFloat(value_b) + Math.round(value_diff / 2)
 
-//   emits('create', waypoint)
-// }
+  if (props.okrx.enable_stretch_target) {
+    waypoint.stretch_target =
+      props.okrx.stretch_target_from - props.okrx.start_value + waypoint.value
+  }
+
+  emits('create', waypoint)
+}
 
 watch(
   () => props.okrxWaypoint,
