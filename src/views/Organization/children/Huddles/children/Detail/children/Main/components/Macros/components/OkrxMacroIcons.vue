@@ -1,0 +1,58 @@
+<template>
+    <div ref="okrxMacroIcons" class="flex w-full items-center justify-center py-3">
+        <div>
+            <div class="p-2 cursor-pointer" @click="handleChange('template')">
+                <Templates :is-active="selectedPanel === 'template' && isSubquery " class="dark" width="20" />
+            </div>
+            <div class="p-2 cursor-pointer" @click="handleChange('comment')">
+                <Fa :icon="['fas', 'comment']" class="text-lg"
+                 :class="[{'text-blue-500':selectedPanel === 'comment' && isSubquery},{'text-gray-800':selectedPanel !== 'comment'}]"/>
+            </div>
+            <div class="p-2 cursor-pointer"  @click="handleChange('parking_lot')">
+                <ParkingLot :is-active="selectedPanel === 'parking_lot' && isSubquery"/>
+            </div>
+           
+        </div>
+    </div>
+</template>
+<script setup lang="ts">
+//npm dependencies
+import { computed, ref } from 'vue'
+import { useRoute } from 'vue-router';
+import { onClickOutside } from '@vueuse/core';
+
+//related icons default
+import Templates from '@/components/atomic-design/atoms/icons/macro/Templates.vue'
+import ParkingLot from '@/components/atomic-design/atoms/icons/macro/ParkingLot.vue'
+
+defineProps({
+    okrxSubquery: {
+        type: String,
+        required: true
+    },
+})
+
+const emits = defineEmits(['update:okrxSubquery'])
+
+const route = useRoute()
+
+const selectedPanel = ref<any>('')
+
+const okrxMacroIcons = ref<HTMLElement | null>(null)
+
+function handleChange(data:string){
+    selectedPanel.value = data
+    emits('update:okrxSubquery', data)
+}
+
+const isSubquery = computed(() => {
+    return route.query.sub === selectedPanel.value
+})
+
+onClickOutside(okrxMacroIcons, () => {
+    if(route.query.sub !== selectedPanel.value){
+        selectedPanel.value = ''
+    }
+})
+
+</script>
