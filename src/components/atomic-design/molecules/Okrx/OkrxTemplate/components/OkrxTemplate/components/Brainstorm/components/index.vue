@@ -33,7 +33,7 @@
   
 defineProps({
     okrxs: {
-      type: Object as PropType<Okrx[Okrx]>,
+      type: Object as PropType<Okrx[]>,
       required: true
     },
   })

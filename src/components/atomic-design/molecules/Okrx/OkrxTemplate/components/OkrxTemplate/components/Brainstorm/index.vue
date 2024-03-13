@@ -32,6 +32,8 @@
   
   // common components
   import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
+  //types   
+    import type { Okrx } from '@/types/Okrx/Okrx'
   // relative components
   import Okrxs from './components/Okrx/index.vue'
   //store
@@ -85,7 +87,7 @@ const ownOkrxs = computed(() =>
     .sort((a: any, b: any) => a.order - b.order)
 )
 
-function isSelectedOkrxId(item: number){
+function isSelectedOkrxId(item: any){
   return selectedOkrx.value.includes(item)
 }
 
