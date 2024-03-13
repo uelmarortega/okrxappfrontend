@@ -87,7 +87,7 @@
         <label for="observers" class="text-[.875rem] text-gray-600 font-normal leading-normal">
           Observers
         </label>
-        <UserList label="Add Observer" :user-list="selectedObservers" @remove="handleRemoveObserver"
+        <UserList label="Add Observer" :user-list="form.observer_users" @remove="handleRemoveObserver"
           @add-user="multipleUserSelectorModal?.show" />
       </div>
     </div>
@@ -135,7 +135,6 @@ const employeeSelect = ref<typeof SearchSelect | null>(null)
 const facilitatorSelect = ref<typeof SearchSelect | null>(null)
 const selectObserver = ref<InstanceType<typeof UserSearchSelect> | null>(null)
 const multipleUserSelectorModal = ref<typeof MultipleSelectorModal | null>(null)
-const selectedObservers = ref<{ user: User }[]>([])
 
 const review_options = reviewTypes
 
@@ -243,7 +242,7 @@ function handleRemoveFacilitator(user: User) {
 
 async function handleSelectedObserver(users: User[]) {
   props.form.observers.push(...users.map((user) => user.user_id))
-  selectedObservers.value.push(...users.map((user) => ({ user: user })))
+  props.form.observer_users.push(...users.map((user) => ({ user: user })))
   users.forEach((user) => selectedUserIds.value.push(user.user_id))
 
   await nextTick
@@ -254,8 +253,8 @@ function handleRemoveObserver(observer: any) {
   props.form.observers = props.form.observers.filter(
     (observer_id: { observer_id: any }) => observer_id !== observer.user_id
   )
-  selectedObservers.value = selectedObservers.value.filter(
-    (i) => i.user.user_id !== observer.user_id
+  props.form.observer_users = props.form.observer_users.filter(
+    (i: any) => i.user.user_id !== observer.user_id
   )
 }
 
