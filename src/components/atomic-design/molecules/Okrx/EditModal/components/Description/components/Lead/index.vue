@@ -24,7 +24,7 @@
         </div>
       </div>
       <LineInput :form="form" field="measure" placeholder="Action (e.g Outbound Calls)" />
-      <LineInput :form="form" field="action" placeholder="Quality (e.g quality standard checklist)" />
+      <LineInput :form="form" field="quality" placeholder="Quality (e.g quality standard checklist)" />
     </div>
 
     <table class="w-full">
@@ -104,6 +104,7 @@ const form = ref<Form>(
     xfactor_statement: null,
     action: null,
     measure: null,
+    quality: null,
     measurement_type: null,
     start_value: null,
     target_value: null,
