@@ -13,7 +13,7 @@
         </div>
       </div>
     </div>
-    <CardDisplay v-if="okrx.status != Status.Draft" :okrx="okrx" @fullNameClicked="options?.editOkrx('status')" />
+    <CardDisplay v-if="okrx.status !== Status.Draft" :okrx="okrx" />
   </div>
 </template>
 <script setup lang="ts">

@@ -9,11 +9,11 @@
       <div class="options absolute right-[10px] top-2">
         <div class="flex space-x-3">
           <Converter :okrx="okrx" v-if="showConvertButton" />
-          <Options ref="options" :okrx="okrx"  v-if="okrx.status === Status.Draft"/>
+          <Options ref="options" :okrx="okrx"/>
         </div>
       </div>
     </div>
-    <CardDisplay v-if="okrx.status != Status.Draft" :okrx="okrx" @fullNameClicked="openOptions" />
+    <CardDisplay v-if="okrx.status !== Status.Draft" :okrx="okrx"  @fullNameClicked="options?.editOkrx('status')" />
   </div>
 </template>
 <script setup lang="ts">
@@ -59,8 +59,4 @@ const paddingRight = computed(() => {
 
   return padding
 })
-
-function openOptions() {
-  options.value?.editOkrx('status')
-}
 </script>

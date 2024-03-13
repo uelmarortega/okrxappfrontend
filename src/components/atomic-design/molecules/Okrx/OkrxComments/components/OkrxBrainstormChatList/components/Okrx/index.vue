@@ -5,8 +5,7 @@
         <ObjectiveStatement  ref="objectiveStatement" @showKeyResult="focusOnKeyResult"
         @showXFactor="showXFactors" :okrx="okrx" :inputClass="isKeyResultVisible ? 'border-b rounded-b-none' : ''"
         :isKeyResultVisible="isKeyResultVisible" :isXFactorsVisible="false" />
-        <KeyResult ref="keyResult" :okrx="okrx" @enter="handleEnter"
-        @editScoreboard="objectiveStatement?.edit('status')" />
+        <KeyResult ref="keyResult" :okrx="okrx" @enter="handleEnter" />
       </div> 
       <div  v-else>
         <XFactorVue ref="xFactorsVue" :okrx="okrx"

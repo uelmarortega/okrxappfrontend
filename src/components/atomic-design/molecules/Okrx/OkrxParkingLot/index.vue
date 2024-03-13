@@ -52,7 +52,7 @@ import useOkrxSort from '@/composables/utils/Okrx/useOkrxSort'
 
 const props = defineProps({
     okrxableId: {
-    type: any as PropType<number | string>,
+    type: Number,
     required: true
     },
     okrxableType: {

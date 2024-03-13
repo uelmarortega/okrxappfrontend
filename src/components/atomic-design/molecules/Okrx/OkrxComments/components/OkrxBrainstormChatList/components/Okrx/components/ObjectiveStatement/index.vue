@@ -14,7 +14,7 @@
           <KeyResultIcon />
         </button>
         <Converter :okrx="okrx" v-if="showConvertButton" />
-        <Options ref="options" :okrx="okrx" v-if="okrx.status === Status.Draft" />
+        <Options ref="options" :okrx="okrx"/>
       </div>
     </div>
   </div>
@@ -35,8 +35,6 @@ import Options from './components/Options.vue'
 import Converter from './components/Converter/index.vue'
 import ObjectiveStatementInput from './components/ObjectiveStatementInput.vue'
 
-//enum
-import Status from '@/enum/modules/okrx/Status'
 
 const props = defineProps({
   okrx: {
@@ -88,15 +86,4 @@ const paddingRight = computed(() => {
   return padding
 })
 
-// methods
-function edit(view: string) {
-  if(options.value){
-    options.value?.editOkrx(view)
-  }
-
-}
-
-defineExpose({
-  edit
-})
 </script>

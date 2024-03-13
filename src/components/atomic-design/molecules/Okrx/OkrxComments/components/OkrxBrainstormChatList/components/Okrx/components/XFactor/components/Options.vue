@@ -1,6 +1,6 @@
 <template>
   <div>
-    <dropdown text="Bottom" placement="left" class="z-20">
+    <dropdown text="Bottom" placement="left" class="z-20" v-if="okrx.status == Status.Draft">
       <template #trigger>
         <span class="cursor-pointer px-1">
           <Fa :icon="['fas', 'ellipsis-v']"></Fa>
@@ -8,7 +8,7 @@
       </template>
       <list-group>
         <list-group-item
-          V-if="okrx.status == Status.Draft"
+          
           @click="remove"
           class="!text-danger"
         >

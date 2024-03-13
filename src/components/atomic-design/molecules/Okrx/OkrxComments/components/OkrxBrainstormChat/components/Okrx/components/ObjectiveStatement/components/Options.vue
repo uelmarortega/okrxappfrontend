@@ -1,13 +1,13 @@
 <template>
   <div>
-    <dropdown text="Bottom" placement="left" class="!z-50">
+    <dropdown text="Bottom" placement="left" class="!z-50" v-if="okrx.status == Status.Draft">
       <template #trigger>
         <span class="cursor-pointer px-1">
           <Fa :icon="['fas', 'ellipsis-v']"></Fa>
         </span>
       </template>
       <list-group class="!w-auto relative !z-50">
-        <list-group-item v-if="okrx.status == Status.Draft" @click="remove" class="!text-danger">
+        <list-group-item  @click="remove" class="!text-danger">
           <template #prefix>
             <Fa :icon="['fal', 'trash-alt']"></Fa>
           </template>
@@ -15,13 +15,14 @@
         </list-group-item>
       </list-group>
     </dropdown>
+    <OkrxEditModal :okrx="okrx" ref="okrxEditModal" />
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
 import { Dropdown, ListGroup, ListGroupItem } from 'flowbite-vue'
 import Swal from 'sweetalert2'
-import { type PropType } from 'vue'
+import {ref, type PropType } from 'vue'
 
 // store
 import { okrxStore } from '@/stores/okrx/okrx'
@@ -31,6 +32,8 @@ import type { Okrx } from '@/types/Okrx/Okrx'
 
 // enum
 import Status from '@/enum/modules/okrx/Status'
+// common components
+import OkrxEditModal from '@/components/atomic-design/molecules/Okrx/EditModal/index.vue'
 
 const props = defineProps({
   okrx: {
@@ -38,6 +41,14 @@ const props = defineProps({
     required: true
   }
 })
+
+//state
+const okrxEditModal = ref<typeof OkrxEditModal>()
+
+// methods
+function editOkrx(view: string) {
+  okrxEditModal.value?.show(view)
+}
 
 function remove() {
   Swal.fire({
@@ -59,4 +70,9 @@ function remove() {
     }
   })
 }
+
+
+defineExpose({
+  editOkrx,
+})
 </script>

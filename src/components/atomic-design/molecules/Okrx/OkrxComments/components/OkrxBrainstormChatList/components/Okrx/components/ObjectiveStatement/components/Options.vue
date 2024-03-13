@@ -1,13 +1,13 @@
 <template>
   <div>
-    <dropdown text="Bottom" placement="left" class="!z-50">
+    <dropdown text="Bottom" placement="left" class="!z-50" v-if="okrx.status == Status.Draft">
       <template #trigger>
         <span class="cursor-pointer px-1">
           <Fa :icon="['fas', 'ellipsis-v']"></Fa>
         </span>
       </template>
       <list-group class="!w-auto relative !z-50">
-        <list-group-item v-if="okrx.status == Status.Draft" @click="remove" class="!text-danger">
+        <list-group-item  @click="remove" class="!text-danger">
           <template #prefix>
             <Fa :icon="['fal', 'trash-alt']"></Fa>
           </template>

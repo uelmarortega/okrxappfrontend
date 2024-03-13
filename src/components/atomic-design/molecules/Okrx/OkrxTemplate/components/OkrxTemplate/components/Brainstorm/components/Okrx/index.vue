@@ -7,7 +7,7 @@
         <KeyResult ref="keyResult" v-if="isKeyResultVisible" :okrx="okrx" />
       </div>
   
-      <XFactorsVue ref="xFactorsVue" v-if="isXFactorsVisible && !hideXfactors" :xFactors="okrx.xfactors"
+      <XFactorsVue ref="xFactorsVue" v-if="isXFactorsVisible && !hideXfactors" :xFactors="okrx.xfactors!"
         :okrxableId="okrx.okrxable_id" :okrxableType="okrx.okrxable_type" :parentId="okrx.okrx_id" :readOnly="readOnly"
         :mode="mode" />
     </div>

@@ -4,7 +4,7 @@
       <KeyResultIcon v-tippy="'Key Result'" />
       <CumulativeAverageIcon class="ml-0.5" v-if="okrx.progress_type === 'cumulative'" v-tippy="'This goal is a Cumulative Average'" />
     </div>
-    <CardDisplay class="grow" :okrx="okrx" @fullNameClicked="$emit('editScoreboard')" />
+    <CardDisplay class="grow" :okrx="okrx" />
   </div>
   <div v-else class="relative">
     <div class="absolute top-[50%] translate-y-[-50%] left-2">

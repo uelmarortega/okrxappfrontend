@@ -14,7 +14,7 @@
           <KeyResultIcon />
         </button>
         <Converter :okrx="okrx" v-if="showConvertButton" />
-        <Options ref="options" :okrx="okrx" v-if="okrx.status === Status.Draft" />
+        <Options ref="options" :okrx="okrx" />
       </div>
     </div>
   </div>
@@ -35,8 +35,6 @@ import Options from './components/Options.vue'
 import Converter from './components/Converter/index.vue'
 import ObjectiveStatementInput from './components/ObjectiveStatementInput.vue'
 
-//enum
-import Status from '@/enum/modules/okrx/Status'
 
 const props = defineProps({
   okrx: {
@@ -59,6 +57,7 @@ defineEmits(['showKeyResult', 'showXFactor', 'restored'])
 
 // state
 const options = ref<InstanceType<typeof Options>>()
+
 
 // computed
 const showConvertButton = computed(() => props.okrx.status === 'draft')
@@ -96,4 +95,5 @@ function edit(view: string) {
 defineExpose({
   edit
 })
+
 </script>
