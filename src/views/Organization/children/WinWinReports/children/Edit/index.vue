@@ -255,12 +255,12 @@ function fetchWinWin() {
       if (win_win_report.video_room?.video_room_users) {
         const observers = win_win_report.video_room?.video_room_users
           .filter((video_room_user: { role: string }) => video_room_user.role === 'observer')
-          .map(video_room_user => {
+          .map((video_room_user: { user: any }) => {
             return {user: video_room_user.user}
           })
         form.value.update({
           observers: observers,
-          observers_id: observers.map((user: { user_id: number }) => user.user.user_id)
+          observers_id: observers.map((user: { user: { user_id: number } }) => user.user.user_id)
         })
       }
 
