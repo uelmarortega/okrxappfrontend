@@ -54,7 +54,11 @@
     <div class="ml-auto bg-white border-l w-[350px] xxl:w-[400px] sidebar-content">
       <ChatGptGenerationPanel class="h-full" :okrxableType="filter.okrxable_type === 'team' ? 'huddle' : 'user'"
         :huddle="huddle" v-if="currentSidebarContent === 'chatgpt'" />
+      <OkrxTemplate v-else-if="currentSidebarContent === 'template'" class="z-50" :okrxableId="filter.okrxable_type === 'user' ? sessionStore().meta?.current_user_id : huddle.huddle_id" :okrxableType="filter.okrxable_type === 'team' ? 'huddle' : 'user'" />
+      <OkrxComment v-else-if="currentSidebarContent === 'comment'" class="z-50" :okrxableId="filter.okrxable_type === 'user' ? sessionStore().meta?.current_user_id : huddle.huddle_id" :okrxableType="filter.okrxable_type === 'team' ? 'huddle' : 'user'"  :mode="brainstormMode" />
+      <OkrxParkingLot v-else-if="currentSidebarContent === 'parking_lot'" class="z-50" :okrxableId="filter.okrxable_type === 'user' ? sessionStore().meta?.current_user_id : huddle.huddle_id" :okrxableType="filter.okrxable_type === 'team' ? 'huddle' : 'user'"  :mode="brainstormMode" />
       <OkrxDisplays v-else class="h-full" :huddle="huddle" :okrxable-type="filter.okrxable_type" />
+      
     </div>
   </div>
 </template>
@@ -88,6 +92,9 @@ import TimeLeft from './components/BrainstormTimer/components/TimeLeft.vue'
 import Redo from './components/BrainstormTimer/components/Redo.vue'
 import TopLevelOkrs from './components/TopLevelOkrs/index.vue'
 import TimerProgressLine from './components/BrainstormTimer/components/TimerProgressLine.vue'
+import OkrxTemplate from '@/components/atomic-design/molecules/Okrx/OkrxTemplate/index.vue'
+import OkrxComment from '@/components/atomic-design/molecules/Okrx/OkrxComments/index.vue'
+import OkrxParkingLot from '@/components/atomic-design/molecules/Okrx/OkrxParkingLot/index.vue'
 
 const props = defineProps({
   huddle: {
