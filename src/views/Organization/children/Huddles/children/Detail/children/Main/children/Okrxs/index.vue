@@ -34,8 +34,8 @@
         </div>
       </div>
       <div class="scrollbar grow relative" :class="[height > 200 ? 'overflow-y-auto' : 'overflow-hidden']">
-        <div class="pr-1">
-          <TopLevelOkrs :huddle="huddle" ref="top_level" />
+        <div class="px-2">
+          <TopLevelOkrs :huddle="huddle" ref="top_level_okrs" />
         </div>
         <CustomScrollbar v-show="view == 'active'" class="!absolute w-full h-full pr-[5px] border-gray-300">
           <div class="pb-[500px] p-3">
@@ -117,8 +117,8 @@ const filter = ref<{ okrxable_type: OkrxDisplayType }>({
   okrxable_type: OkrxDisplayType.Team
 })
 const view = ref<'active' | 'retired'>('active')
-const top_level = ref(null)
-const { height } = useElementSize(top_level)
+const top_level_okrs = ref(null)
+const { height } = useElementSize(top_level_okrs)
 
 // computed
 const currentSidebarContent = computed(() => {
