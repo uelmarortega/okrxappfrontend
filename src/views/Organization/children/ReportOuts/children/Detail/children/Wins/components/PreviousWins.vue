@@ -157,7 +157,11 @@ function create() {
 watch(() => props.reportOutReporter.report_out_reporter_id, () => {
   fetch()
 }, { immediate: true})
-
+watch(() => reportOutWin.value, () => {
+  if (reportOutWin.value?.text == undefined && reportOutWin.value) {
+    reportOutWinStore().find(reportOutWin.value.report_out_win_id, {}, null, true)
+  }
+}, { immediate: true })
 watch(() => reportOutWin.value?.text, () => {
   if (reportOutWin.value) {
     form.value.text = reportOutWin.value.text
