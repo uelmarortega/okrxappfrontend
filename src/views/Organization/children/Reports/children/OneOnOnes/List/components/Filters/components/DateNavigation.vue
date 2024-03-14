@@ -1,7 +1,6 @@
 <template>
   <div>
-    <div class="date-navigation flex justify-center items-center"
-      :class="{ 'pb-1': oneOnOneStore().filterPriority == 'parent' }"
+    <div class="date-navigation flex justify-center items-center pb-1"
       :style="view == 'all-time' || view == 'custom' ? 'visibility: hidden' : ''" v-if="view != 'custom'">
       <button @click="prev">
         <Fa :icon="['fal', 'arrow-left']" />
@@ -23,11 +22,11 @@
         <Fa :icon="['fal', 'arrow-right']" />
       </button>
     </div>
-    <div class="flex justify-between" v-else>
+    <div class="flex justify-center mb-[0.5px]" v-else>
       <!-- custom date picker -->
       <DatePicker id="start_date" :form="customDateForm" field="start_date" :min-date="new Date()" :format="'MM/dd/yyy'"
         isStaticStyle />
-      <button>
+      <button class="mx-3">
         <Fa :icon="['fal', 'arrow-right']" />
       </button>
       <DatePicker id="end_date" :form="customDateForm" field="end_date" :min-date="new Date()" :format="'MM/dd/yyy'"
@@ -39,7 +38,7 @@
 <script setup lang="ts">
 //npm dependencies
 import { ref, computed, watch } from 'vue'
-import { addDays, addMonths, addWeeks, endOfWeek, format, startOfMonth, startOfWeek, subDays, subMonths, subWeeks } from 'date-fns'
+import { addDays, addMonths, addWeeks, endOfWeek, format, startOfMonth, startOfWeek, subDays, subMonths, subWeeks, subQuarters, addQuarters, subYears, addYears } from 'date-fns'
 import Form from '@/lib/Form'
 
 // common components
@@ -57,10 +56,6 @@ const props = defineProps({
     type: String,
     required: true
   },
-  priority: {
-    type: String,
-    required: true
-  }
 })
 
 const emits = defineEmits(['customDate'])
@@ -85,8 +80,18 @@ const dateFormatSelected = computed(() => {
       ' - ' +
       format(endOfWeek(oneOnOneStore().currentDate), 'dd MMMM yyyy')
     )
-  } else if (props.view == 'month') {
+  }
+  else if (props.view == 'month') {
     return format(startOfMonth(oneOnOneStore().currentDate), 'MMMM yyyy')
+
+  } else if (props.view == 'quarter') {
+    const quarter = Math.floor((oneOnOneStore().currentDate.getMonth() / 3)) + 1;
+    const year = oneOnOneStore().currentDate.getFullYear();
+
+    return `Q${quarter}, ${year}`;
+  } else if (props.view == 'year') {
+    const year = oneOnOneStore().currentDate.getFullYear();
+    return year
   }
   return ''
 })
@@ -100,6 +105,10 @@ function prev() {
       return oneOnOneStore().setCurrentDate(subWeeks(oneOnOneStore().currentDate, 1))
     case 'month':
       return oneOnOneStore().setCurrentDate(subMonths(oneOnOneStore().currentDate, 1))
+    case 'quarter':
+      return oneOnOneStore().setCurrentDate(subQuarters(oneOnOneStore().currentDate, 1))
+    case 'year':
+      return oneOnOneStore().setCurrentDate(subYears(oneOnOneStore().currentDate, 1))
   }
 }
 function next() {
@@ -110,6 +119,10 @@ function next() {
       return oneOnOneStore().setCurrentDate(addWeeks(oneOnOneStore().currentDate, 1))
     case 'month':
       return oneOnOneStore().setCurrentDate(addMonths(oneOnOneStore().currentDate, 1))
+    case 'quarter':
+      return oneOnOneStore().setCurrentDate(addQuarters(oneOnOneStore().currentDate, 1))
+    case 'year':
+      return oneOnOneStore().setCurrentDate(addYears(oneOnOneStore().currentDate, 1))
   }
 }
 
@@ -117,8 +130,4 @@ watch(customDateForm, (newValue) => {
   emits('customDate', newValue)
 }, { deep: true })
 
-
-watch(() => props.view, () => {
-  oneOnOneStore().filterPriority = props.priority
-}, { deep: true })
 </script>

@@ -32,7 +32,8 @@ const router = useRouter()
 const reportTabs = ref([
   { label: 'Huddles', value: 'huddle' },
   { label: '1:1 Meetings', value: 'one_on_one' },
-  // { label: 'WIN:WIN Agreements', value: 'win_win ' }
+  { label: 'WIN:WIN Agreements', value: 'win_win' },
+  { label: 'Retrospectives', value: 'retrospective' }
 ])
 
 const showTab = (value: any) => {

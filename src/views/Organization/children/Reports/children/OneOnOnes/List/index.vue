@@ -40,6 +40,10 @@
                 {{ query.order_direction }}
               </Button>
             </div>
+
+            <!-- <div v-tippy="'print table'" @click="print">
+              <Fa :icon="['fal', 'print']" class="text-gray-700" />
+            </div> -->
           </div>
         </div>
 
@@ -48,7 +52,7 @@
           :class="{ 'pr-3': isShowRightPanel }">
 
           <Table v-if="!noData" ref="table" :query="query" :ajaxUrl="'one_on_ones'" identifierField="one_on_one_id"
-            @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded" :tableClass="'reports-huddle-table'">
+            @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded" :tableClass="'reports-table'" id="printableTable">
             <template v-slot:header>
               <tr class="bg-gray-50 text-center th:border-r">
                 <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
@@ -63,10 +67,16 @@
                 <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Frequency</th>
 
                 <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
-                  Time
+                  Time Slot
                 </th>
                 <th class="px-4 py-2 text-gray-700 text-center font-bold text-base">
                   Times Conducted
+                </th>
+                <th class="px-4 py-2 text-gray-700 text-center font-bold text-base">
+                  Average Time Display
+                </th>
+                <th class="px-4 py-2 text-gray-700 text-center font-bold text-base">
+                  Meeting Logs
                 </th>
               </tr>
             </template>
@@ -105,6 +115,20 @@
         }}
                 </p>
               </td>
+
+              <td class="border-r border-b text-base text-center py-2 px-4" @click="toggleView(row)"
+                :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50' : ''">
+                average time display </td>
+
+              <td class="border-r border-b text-base text-center py-2 px-4" @click="toggleView(row)"
+                :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50' : ''">
+                <button @click="toggleView(row)"
+                  class="whitespace-nowrap border px-[0.5rem] py-[0.15rem] rounded text-primary bg-white ml-2 font-medium !text-[12px]">
+                  View
+                  <Fa class="ml-2" :icon="['fal', 'arrow-right']" />
+                </button>
+              </td>
+
             </template>
           </Table>
           <div v-else class="grow mb-20 flex flex-col justify-center items-center">
@@ -150,6 +174,12 @@ import {
   startOfWeek,
   subMonths,
   subWeeks,
+  startOfQuarter,
+  subQuarters,
+  endOfQuarter,
+  startOfYear,
+  endOfYear,
+  subYears,
 } from "date-fns";
 
 
@@ -239,6 +269,14 @@ const prevRange = computed(() => {
       fromDate = getPrevMonthFrom.value;
       toDate = getPrevMonthTo.value;
       break;
+    case 'quarter':
+      fromDate = getPrevQtrFrom.value;
+      toDate = getPrevQtrTo.value;
+      break;
+    case 'year':
+      fromDate = getPrevYearFrom.value;
+      toDate = getPrevYearTo.value;
+      break;
     default:
       return;
   }
@@ -255,12 +293,21 @@ const prevRange = computed(() => {
 const getPrevWeekFrom = computed(() => format(subWeeks(startOfWeek(oneOnOneStore().currentDate, { weekStartsOn: 0 }), 1), 'yyyy-MM-dd'));
 const getPrevWeekTo = computed(() => format(subWeeks(endOfWeek(oneOnOneStore().currentDate, { weekStartsOn: 0 }), 1), 'yyyy-MM-dd'));
 const getPrevMonthFrom = computed(() => format(subMonths(oneOnOneStore().currentMonth, 1), "yyyy-MM-01"))
+
 const getPrevMonthTo = computed(() => {
   const endOfMonth = oneOnOneStore().endOfMonth;
   const lastDayOfPrevMonth = new Date(endOfMonth.getFullYear(), endOfMonth.getMonth(), 0);
-  const formattedDate = format(lastDayOfPrevMonth, "yyyy-MMM-dd");
+  const formattedDate = format(lastDayOfPrevMonth, "yyyy-MM-dd");
   return formattedDate;
 });
+
+//get prev quarters
+const getPrevQtrFrom = computed(() => format(subQuarters(startOfQuarter(oneOnOneStore().startOfQuarter), 1), 'yyyy-MM-dd'));
+const getPrevQtrTo = computed(() => format(subQuarters(endOfQuarter(oneOnOneStore().endOfQuarter), 1), 'yyyy-MM-dd'));
+
+const getPrevYearFrom = computed(() => format(subYears(startOfYear(oneOnOneStore().currentDate), 1), 'yyyy-MM-dd'));
+const getPrevYearTo = computed(() => format(subYears(endOfYear(oneOnOneStore().currentDate), 1), 'yyyy-MM-dd'));
+
 const activeView = computed(() => oneOnOneStore().filterView)
 const view = ref('all-time')
 const defaultTime = computed(() => {
@@ -414,6 +461,7 @@ watch(
 
 onMounted(() => {
   fetchData()
+  // @ts-ignore
 })
 
 </script>

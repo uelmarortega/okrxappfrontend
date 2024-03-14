@@ -111,7 +111,7 @@ import Action from './components/Action.vue'
 import Status from './components/Status.vue'
 
 // states
-const table = ref<InstanceType < typeof Table>>()
+const table = ref<InstanceType<typeof Table>>()
 const route = useRoute()
 const router = useRouter()
 const noData = ref(false)

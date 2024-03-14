@@ -1007,6 +1007,24 @@ export default <RouteRecordRaw[]>[
                   )
               }
             ]
+          },
+          {
+            path: 'win_win',
+            name: 'reporting.win_win',
+            meta: { label: 'Win:Wins' },
+            component: () =>
+              import(
+                '@/views/Organization/children/Reports/children/WinWins/List/index.vue'
+              ),
+          },
+          {
+            path: 'retrospective',
+            name: 'reporting.retrospective',
+            meta: { label: 'Retrospectives' },
+            component: () =>
+              import(
+                '@/views/Organization/children/Reports/children/Retrospectives/List/index.vue'
+              ),
           }
         ],
 

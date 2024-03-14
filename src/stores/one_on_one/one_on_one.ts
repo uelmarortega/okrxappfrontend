@@ -18,7 +18,6 @@ export const oneOnOneStore = defineStore('one_on_one', () => {
   const statisticCharts = ref(null)
   const previousStatisticNumbers = ref(null)
   const filterView = ref('all-time')
-  const filterPriority = ref('parent')
   const crud = useCrud({
     resource: {
       identifier: 'one_on_one_id',
@@ -141,7 +140,6 @@ export const oneOnOneStore = defineStore('one_on_one', () => {
     statisticCharts,
     previousStatisticNumbers,
     filterView,
-    filterPriority,
     fetchOneOnOneStatisticNumbers,
     fetchPreviousOneOnOneStatisticNumbers,
     fetchOneOnOneStatisticCharts,

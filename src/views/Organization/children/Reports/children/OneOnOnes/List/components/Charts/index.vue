@@ -129,6 +129,10 @@ const chartDataRef = ref<ChartData>({
   ]
 });
 
+// regular datasets
+const inProgress = computed(() => props.chartData?.map((i: any) => i?.in_progress))
+const missed = computed(() => props.chartData?.map((i: any) => i?.missed))
+const completed = computed(() => props.chartData?.map((i: any) => i?.completed))
 
 const chartOptions = computed<any>(() => ({
   maintainAspectRatio: false,
@@ -195,10 +199,6 @@ const chartOptions = computed<any>(() => ({
   },
 }))
 
-const inProgress = computed(() => props.chartData?.map((i: any) => i?.in_progress))
-const missed = computed(() => props.chartData?.map((i: any) => i?.missed))
-const completed = computed(() => props.chartData?.map((i: any) => i?.completed))
-
 // Create a computed property to filter datasets with checked true
 const filteredChartData = computed(() => {
   return {
@@ -226,11 +226,85 @@ onBeforeMount(() => {
 watch([inProgress, missed, completed], ([inProgressValue, missedValue, completedValue]) => {
   chartLoader.value = true
 
-  if (props.dateView != 'all-time') {
-    chartDataRef.value.labels = props.chartData?.map((i: any) => format(new Date(i.session_date), "EEE, dd MMM yyyy"))
+  if (props.dateView == 'quarter') {
+    const groupedData = props.chartData?.reduce((acc, cur) => {
+      const monthYear = format(new Date(cur.session_date), "MMMM, yyyy");
+      if (!acc[monthYear]) {
+        acc[monthYear] = { inProgress: 0, missed: 0, completed: 0 };
+      }
+      acc[monthYear].inProgress += cur.in_progress;
+      acc[monthYear].missed += cur.missed;
+      acc[monthYear].completed += cur.completed;
+      return acc;
+    }, {});
+
+    // Sort the keys (quarters) based on their chronological order
+    const sortedKeys = Object.keys(groupedData).sort((a, b) => {
+      const dateA = new Date(a);
+      const dateB = new Date(b);
+      return dateA - dateB;
+    });
+
+    chartDataRef.value.labels = sortedKeys;
+    chartDataRef.value.datasets[0].data = sortedKeys.map(key => groupedData[key].inProgress);
+    chartDataRef.value.datasets[1].data = sortedKeys.map(key => groupedData[key].completed);
+    chartDataRef.value.datasets[2].data = sortedKeys.map(key => groupedData[key].missed);
+
+  } else if (props.dateView == 'week' || props.dateView == 'month' || props.dateView == 'custom') {
+    chartDataRef.value.labels = props.chartData?.map((i: any) => format(new Date(i.session_date), "EEE, dd MMM yyyy"));
+  } else if (props.dateView == 'year') {
+
+    const groupedData = props.chartData?.reduce((acc, cur) => {
+      const monthYear = format(new Date(cur.session_date), "MMMM yyyy");
+      if (!acc[monthYear]) {
+        acc[monthYear] = { inProgress: 0, missed: 0, completed: 0 };
+      }
+      acc[monthYear].inProgress += cur.in_progress;
+      acc[monthYear].missed += cur.missed;
+      acc[monthYear].completed += cur.completed;
+      return acc;
+    }, {});
+
+    // Initialize an array with months to ensure ordering
+    const months = [
+      "January", "February", "March", "April", "May", "June",
+      "July", "August", "September", "October", "November", "December"
+    ];
+
+    const yearMonthsData = {};
+
+    // Initialize year months data
+    Object.keys(groupedData).forEach(key => {
+      const [month, year] = key.split(" ");
+      if (!yearMonthsData[year]) {
+        yearMonthsData[year] = {};
+      }
+      yearMonthsData[year][month] = groupedData[key];
+    });
+
+    // Prepare labels and data
+    const labels = [];
+    const datasetsData = [[], [], []];
+
+    Object.keys(yearMonthsData).forEach(year => {
+      months.forEach(month => {
+        const monthYearKey = `${month} ${year}`;
+        labels.push(monthYearKey);
+        const data = yearMonthsData[year][month] || { inProgress: 0, missed: 0, completed: 0 };
+        datasetsData[0].push(data.inProgress);
+        datasetsData[1].push(data.completed);
+        datasetsData[2].push(data.missed);
+      });
+    });
+
+    chartDataRef.value.labels = labels;
+    chartDataRef.value.datasets[0].data = datasetsData[0];
+    chartDataRef.value.datasets[1].data = datasetsData[1];
+    chartDataRef.value.datasets[2].data = datasetsData[2];
   } else {
     chartDataRef.value.labels = ["All-Time"]
   }
+
 
   // @ts-ignore
   chartDataRef.value.datasets[0].data = inProgressValue;
@@ -238,6 +312,8 @@ watch([inProgress, missed, completed], ([inProgressValue, missedValue, completed
   chartDataRef.value.datasets[1].data = completedValue;
   // @ts-ignore
   chartDataRef.value.datasets[2].data = missedValue;
+
+
 
   setTimeout(() => {
     chartLoader.value = false

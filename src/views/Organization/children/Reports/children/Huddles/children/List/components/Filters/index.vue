@@ -5,7 +5,7 @@
       <FilterSearch :query="query" :filterHeader="'Huddle Name'" />
     </div>
     <div class="filter mr-3">
-      <FilterHolder :filterHeader="'Leadership Coaches'" :filterDefault="'All Leadership Coaches'" :filterCode="'coaches'"
+      <FilterHolder :filterHeader="'Coaches'" :filterDefault="'All Leadership Coaches'" :filterCode="'coaches'"
         @checked="filterSelection" />
     </div>
     <div class="filter mr-3">

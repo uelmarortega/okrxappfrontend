@@ -117,6 +117,7 @@ import {
   faUpload,
   faCalendarCircleUser,
   faCalendarPen,
+  faPrint,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -396,6 +397,7 @@ library.add(
   faCaretDownSolid,
   faArrowTrendUpSolid,
   faChartSimpleSolid,
+  faPrint,
 )
 
 export default {

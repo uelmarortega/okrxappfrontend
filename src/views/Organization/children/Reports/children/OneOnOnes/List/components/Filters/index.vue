@@ -6,8 +6,8 @@
         @checked="filterSelection" />
     </div>
     <div class="filter mr-3">
-      <FilterHolder :filterHeader="'Leadership Coaches'" :filterDefault="'All Leadership Coaches'"
-        :filterCode="'coaches'" @checked="filterSelection" />
+      <FilterHolder :filterHeader="'Coaches'" :filterDefault="'All Leadership Coaches'" :filterCode="'coaches'"
+        @checked="filterSelection" />
     </div>
     <div class="filter mr-3">
       <FilterHolder :filterHeader="'Clients'" :filterDefault="'All Clients'" :filterCode="'clients'"
@@ -27,19 +27,32 @@
     </div>
 
     <div class="ml-auto">
-      <DateNavigation :view="view" @customDate="customDateFilter" :priority="filterPriority" />
-      <ButtonGroup v-model="view" :options="dateOptions" size="sm" />
+      <DateNavigation :view="view" @customDate="customDateFilter" />
+      <div class="flex items-center">
+        <div v-tippy="`return to a current ${view}`" class="mr-2" v-if="!isCurrent" @click="setToToday">
+          <Fa :icon="['fal', 'undo']" />
+        </div>
+        <ButtonGroup v-model="view" :options="dateOptions" size="sm" />
+      </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, watch } from 'vue'
+import { ref, computed, watch } from 'vue'
 import {
   format,
   startOfWeek,
   endOfWeek,
+  startOfQuarter,
+  endOfQuarter,
+  startOfYear,
+  endOfYear,
+  startOfMonth,
+  endOfMonth,
+  isSameDay,
+  startOfDay,
 } from 'date-fns'
 
 // common components
@@ -51,6 +64,7 @@ import DateNavigation from './components/DateNavigation.vue'
 
 // stores
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
+import { timerStore } from '@/stores/timer'
 
 const props = defineProps({
   query: {
@@ -60,13 +74,16 @@ const props = defineProps({
 })
 
 const view = ref('all-time')
-const filterPriority = ref('parent')
 const emits = defineEmits(['viewForChart'])
+
+const isCurrent = computed(() => isSameDay(timerStore().date, oneOnOneStore().currentDate))
 
 const dateOptions = [
   { label: 'All Time', value: 'all-time' },
   { label: 'Weekly', value: 'week' },
   { label: 'Monthly', value: 'month' },
+  { label: 'Quarterly', value: 'quarter' },
+  { label: 'Yearly', value: 'year' },
   { label: 'Custom Date', value: 'custom' },
 ]
 
@@ -105,24 +122,37 @@ function customDateFilter(value: any) {
   })
 }
 
-watch([() => view.value, () => oneOnOneStore().startOfWeek, () => oneOnOneStore().currentMonth, () => oneOnOneStore().currentDate, () => props.query], ([viewValue]) => {
+function setToToday() {
+  oneOnOneStore().setCurrentDate(startOfDay(new Date()))
+}
+
+watch([() => view.value, () => oneOnOneStore().startOfWeek, () => oneOnOneStore().currentMonth, () => oneOnOneStore().startOfYear, () => oneOnOneStore().endOfYear, () => oneOnOneStore().startOfQuarter, () => oneOnOneStore().endOfQuarter, () => oneOnOneStore().currentDate, () => props.query], ([viewValue]) => {
 
   let fromDate, toDate;
+
   switch (viewValue) {
     case 'week':
-      fromDate = oneOnOneStore().startOfWeek;
-      toDate = oneOnOneStore().endOfWeek;
+      fromDate = startOfWeek(oneOnOneStore().startOfWeek);
+      toDate = endOfWeek(oneOnOneStore().endOfWeek);
       break;
     case 'month':
-      fromDate = oneOnOneStore().currentMonth;
-      toDate = oneOnOneStore().endOfMonth;
+      fromDate = startOfMonth(oneOnOneStore().currentMonth);
+      toDate = endOfMonth(oneOnOneStore().currentMonth);
+      break;
+    case 'quarter':
+      fromDate = startOfQuarter(oneOnOneStore().startOfQuarter);
+      toDate = endOfQuarter(oneOnOneStore().endOfQuarter);
       break;
     case 'custom':
       fromDate = startOfWeek(oneOnOneStore().currentDate, { weekStartsOn: 0 });
       toDate = endOfWeek(oneOnOneStore().currentDate, { weekStartsOn: 0 });
       break;
+    case 'year':
+      fromDate = startOfYear(oneOnOneStore().startOfYear);
+      toDate = endOfYear(oneOnOneStore().endOfYear);
+      break;
     default:
-      delete props.query.session_date_range
+      delete props.query.session_date_range;
       return;
   }
 
@@ -130,7 +160,6 @@ watch([() => view.value, () => oneOnOneStore().startOfWeek, () => oneOnOneStore(
     "from": format(fromDate, 'yyyy-MM-dd'),
     "to": format(toDate, 'yyyy-MM-dd')
   });
-
 }, { deep: true });
 
 watch(

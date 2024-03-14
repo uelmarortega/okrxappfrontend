@@ -1,11 +1,11 @@
 <template>
   <div>
     <p class="mb-1">By {{ filterHeader }}</p>
-    <Dropdown dontCloseOnContentClick align="right" :width="staticWidth ? '[180px]' : '[240px]'">
+    <Dropdown dontCloseOnContentClick align="right" :width="staticWidth ? '[180px]' : '[220px]'">
       <template #trigger>
         <button type="button"
           class="px-2 py-[0.5rem] text-[.7rem] text-gray-800 border border-gray-200 bg-white rounded-md"
-          :class="staticWidth ? 'w-[180px]' : 'w-[240px]'">
+          :class="staticWidth ? 'w-[180px]' : 'w-[220px]'">
           <div class="flex justify-between">
             <div v-if="selectedData" class="filter-long-results">
               {{ selectedData }}
@@ -24,11 +24,11 @@
       </template>
 
       <template #content>
-        <div class="pt-2" :class="staticWidth ? 'w-[180px]' : 'w-[240px]'">
+        <div class="pt-2" :class="staticWidth ? 'w-[180px]' : 'w-[220px]'">
           <div class="relative mr-3 pl-3" v-if="!staticData">
             <div class="relative flex">
-              <Input v-model="searchInput" class="text-sm border border-gray-300 rounded-md py-2 px-3"
-                :placeholder="`Search ${filterHeader}`" :debounce="500" style="width: 350px" />
+              <Input v-model="searchInput" class="text-sm border border-gray-300 rounded-md py-2 px-3 truncate"
+                :placeholder="`Search ${filterHeader}`" :debounce="500" style="width: 195px" />
               <div class="absolute inset-y-0 right-2 flex items-center">
                 <Fa :icon="['fal', 'search']" class="text-gray-600" />
               </div>
@@ -50,14 +50,15 @@
           <!-- other filters -->
           <!-- @vue-ignore -->
           <InfiniteScroll :store="baseFilter" :query="query" :identifier-field="baseId"
-            class="max-h-[240px] bg-white border-t mt-2" v-else>
+            class="max-h-[220px] bg-white border-t mt-2" v-else>
             <template v-slot:body="item">
               <div class="px-3 mt-2"
-                v-tippy="{ content: filterCode === 'coaches' || filterCode === 'members' ? item.profile.full_name : item.name, placement: 'left' }">
+                v-tippy="{ content: filterCode === 'coaches' || filterCode === 'members' || filterCode === 'facilitators' ? item.profile.full_name : item.name, placement: 'left' }">
                 <div class="flex items-center">
                   <input class="border border-gray-400 rounded-sm mr-3" type="checkbox" :checked="isSelected(item)"
                     @change="toggleSelection(item)" />
-                  {{ filterCode == 'coaches' || filterCode === 'members' ? item.profile.full_name : item.name }}
+                  {{ filterCode == 'coaches' || filterCode === 'members' || filterCode === 'facilitators' ?
+      item.profile.full_name : item.name }}
                 </div>
               </div>
             </template>
@@ -137,6 +138,33 @@ const statuses = ref([
   },
 ])
 
+const reportTypes = ref([
+  {
+    value: "No Cadence/Out-of-Period Review",
+    name: "No candence/Out-of-Period Review",
+  },
+  {
+    value: "30 Days Performance Review",
+    name: "30 Days Performance Review",
+  },
+  {
+    value: "90 Days Performance Review",
+    name: "90 Days Performance Review",
+  },
+  {
+    value: "5th Month Performance Review",
+    name: "5th Month Performance Review",
+  },
+  {
+    value: "Quarterly Review",
+    name: "Quarterly Review",
+  },
+  {
+    value: "Annual Performance Review",
+    name: "Annual Performance Review",
+  },
+])
+
 const searchInput = ref('')
 const selectedOptions = ref([])
 const emits = defineEmits(['checked'])
@@ -147,7 +175,7 @@ const selectedData = computed(() => {
     return `${length} ${props.filterCode} selected`;
   } else if (length === 1) {
     const firstOption = selectedOptions.value[0];
-    if (props.filterCode === 'coaches' || props.filterCode === 'members') {
+    if (props.filterCode === 'coaches' || props.filterCode === 'members' || props.filterCode == 'facilitators') {
       // @ts-ignore
       return firstOption?.profile?.full_name;
     } else {
@@ -181,6 +209,7 @@ const getKeyForComparison = (filterCode: string | null) => {
     case 'coaches':
     case 'members':
     case 'clients':
+    case 'facilitators':
       return 'uuid';
     case 'departments':
       return 'department_id';
@@ -191,7 +220,7 @@ const getKeyForComparison = (filterCode: string | null) => {
 
 
 const query = computed(() => {
-  if (props.filterCode == 'coaches' || props.filterCode == 'members') {
+  if (props.filterCode == 'coaches' || props.filterCode == 'members' || props.filterCode == 'facilitators') {
     return {
       search: searchInput.value,
       eager_loads: ['profile']
@@ -212,6 +241,8 @@ const baseFilter = computed(() => {
     return userStore()
   } else if (props.filterCode == 'members') {
     return userStore()
+  } else if (props.filterCode == 'facilitators') {
+    return userStore()
   }
   return;
 })
@@ -220,6 +251,8 @@ const baseStaticFilter = computed(() => {
     return statuses.value
   } else if (props.filterCode == 'frequencies') {
     return frequencies.value
+  } else if (props.filterCode == 'report_types') {
+    return reportTypes.value
   }
   return;
 })
@@ -232,6 +265,8 @@ const baseId = computed(() => {
   } else if (props.filterCode == 'coaches') {
     return 'user_id'
   } else if (props.filterCode == 'members') {
+    return 'user_id'
+  } else if (props.filterCode == 'facilitators') {
     return 'user_id'
   }
   return;
