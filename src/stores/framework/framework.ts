@@ -14,7 +14,7 @@ export const frameworkStore = defineStore('framework', () => {
       identifier: 'framework_id',
       path: 'frameworks',
     },
-    allowComplexProps: ['files'],
+    allowComplexProps: ['files', 'one_on_ones'],
   })
 
   return {

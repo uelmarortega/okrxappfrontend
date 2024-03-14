@@ -1,0 +1,106 @@
+
+<template>
+  <div class="p-4">
+    <div class="mb-3">
+      <div class="mb-2">
+        Title
+      </div>
+      <FormInput :form="form" field="title" />
+    </div>
+
+    <div class="mb-3">
+      <div class="mb-2">
+        Description
+      </div>
+      <FormTextarea :form="form" field="description" />
+    </div>
+
+    <div v-if="form.type" class="mb-3">
+      <div class="mb-2">
+        Visibility
+      </div>
+      <div class="px-2 py-1">
+        <Radio idProp="public" name="visibility" value="public" v-model="form.visibility">
+          Public
+          <div class="text-gray-400 text-sm">
+            Shared to ALL 1on1 rooms
+          </div>
+        </Radio>
+        <Radio idProp="private" name="visibility" value="private" v-model="form.visibility">
+          Private
+          <div class="text-gray-400 text-sm">
+            Available ONLY to selected 1on1 room
+          </div>
+        </Radio>
+        <div v-if="form.visibility == 'private'">
+          <MultipleSelector ref="multipleSelector" />
+        </div>
+      </div>
+    </div>
+
+    <div class="mb-3" v-if="form.type == 'video'">
+      <div class="mb-2">
+        Duration
+      </div>
+      <div class="bg-secondary inline-block px-2 py-1 text-white rounded">
+        {{ useFile().getHumanReadableDuration(file?.duration || 0) }}
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <div class="mb-2">
+        Size
+      </div>
+      <div class="bg-gray-300 inline-block px-2 py-1 rounded text-gray-600">
+        {{ useFile().getHumanReadableFileSize(file?.size || 0) }}
+      </div>
+    </div>
+
+    <div v-if="form.type" class="mb-3">
+      <div class="mb-2">
+        Type
+      </div>
+      <div class="bg-gray-300 inline-block px-2 py-1 rounded text-gray-600">
+        {{ form.type }}
+      </div>
+    </div>
+  </div>
+</template>
+<script setup lang="ts">
+// types
+import useFile from '@/composables/utils/File/useFile';
+
+// common components
+import FormInput from '@/components/atomic-design/molecules/FormInput.vue';
+import FormTextarea from '@/components/atomic-design/molecules/FormTextarea.vue';
+import Radio from '@/components/atomic-design/atoms/Radio.vue'
+import MultipleSelector from '@/components/atomic-design/molecules/OneOnOne/MultipleSelector/index.vue'
+import { onMounted, ref, watch, type PropType } from 'vue';
+import type { File } from '@/types/File';
+import type { OneOnOne } from '@/types/OneOnOne/OneOnOne';
+
+const props = defineProps({
+  file: {
+    type: Object as PropType<File>,
+  },
+  form: {
+    type: Form,
+    required: true
+  },
+  oneOnOnes: {
+    type: Array as PropType<OneOnOne[]>,
+    default: () => []
+  }
+})
+
+// refs
+const multipleSelector = ref<InstanceType <typeof MultipleSelector>>()
+
+onMounted(() => {
+  multipleSelector?.value?.setSelected(props.oneOnOnes)
+})
+
+watch(() => multipleSelector.value?.selectedIds, (selectedIds) => {
+  props.form.one_on_one_ids = selectedIds
+})
+</script>

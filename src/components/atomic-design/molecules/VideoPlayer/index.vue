@@ -115,16 +115,8 @@ export default {
         this.player.on('userinactive', () => {
             this.isActiveUser = false
         })
-
-        /**
-         * Detect video control progress bar click
-         */
-        jQuery(this.player.controlBar.progressControl.el_).find('.vjs-progress-holder').click((event) => {
-            this.$emit('progressChanged', this.player)
-        });
     },
     beforeDestroy() {
-        jQuery(this.player.controlBar.progressControl.el_).unbind()
         if (this.player) {
             this.player.dispose()
         }
@@ -210,7 +202,7 @@ export default {
 
                 .vjs-play-progress {
                     height: 4px;
-                    background: var(--primary);
+                    background: rgb(28 100 242 / var(--tw-bg-opacity));
                     &::before {
                         top: 50%;
                         transform: translateY(-50%) scale(0);

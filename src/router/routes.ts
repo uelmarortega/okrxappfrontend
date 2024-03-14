@@ -1134,6 +1134,32 @@ export default <RouteRecordRaw[]>[
             meta: { label: 'Roles and Permissions' },
             component: () =>
               import('@/views/Organization/children/Settings/children/Roles/index.vue')
+          },
+          {
+            path: 'frameworks',
+            name: 'settings.frameworks',
+            component: () =>
+              import('@/views/Organization/children/Settings/children/Frameworks/index.vue'),
+            redirect: { name: 'settings.frameworks.list' },
+            children: [
+              {
+                path: 'list',
+                name: 'settings.frameworks.list',
+                meta: { label: 'Frameworks' },
+                component: () =>
+                  import(
+                    '@/views/Organization/children/Settings/children/Frameworks/children/List/index.vue'
+                  )
+              },
+              {
+                path: ':framework_id',
+                name: 'settings.frameworks.detail',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/Settings/children/Frameworks/children/Detail/index.vue'
+                  )
+              }
+            ]
           }
         ]
       },
@@ -1149,15 +1175,19 @@ export default <RouteRecordRaw[]>[
             path: 'forms',
             name: 'tsd_feedback_form.forms',
             component: () =>
-              import('@/views/Organization/children/WinWinReportTsdFeedbackForm/children/FeedbackForms/index.vue')
+              import(
+                '@/views/Organization/children/WinWinReportTsdFeedbackForm/children/FeedbackForms/index.vue'
+              )
           },
           {
             path: 'value_ratings',
             name: 'tsd_feedback_form.value_ratings',
             component: () =>
-              import('@/views/Organization/children/WinWinReportTsdFeedbackForm/children/ValueRatings/index.vue')
+              import(
+                '@/views/Organization/children/WinWinReportTsdFeedbackForm/children/ValueRatings/index.vue'
+              )
           }
-        ],
+        ]
       }
     ]
   },

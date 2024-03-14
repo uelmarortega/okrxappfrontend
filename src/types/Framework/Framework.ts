@@ -1,4 +1,5 @@
 import type { File } from "../File"
+import type { OneOnOne } from "../OneOnOne/OneOnOne"
 
 type Framework = {
   framework_id: number
@@ -15,6 +16,7 @@ type Framework = {
   is_embedded: string
 
   files: File[]
+  one_on_ones: OneOnOne[]
 
   created_at: string
   updated_at: string

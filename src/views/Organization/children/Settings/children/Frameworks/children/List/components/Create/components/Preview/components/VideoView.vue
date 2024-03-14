@@ -1,0 +1,28 @@
+<template>
+  <video ref="video" controls muted autoplay class="relative h-full w-full object-scale-down bg-gray-500/50 p-3" />
+
+  <div class="absolute-center" v-if="!video?.src">
+    <Spinner />
+  </div>
+</template>
+<script setup lang="ts">
+// npm dependencies
+import { Spinner } from 'flowbite-vue';
+import { onMounted, ref, watch, type PropType } from 'vue';
+
+const props = defineProps({
+  file: {
+    type: Object as PropType<File>,
+    required: true
+  }
+})
+
+// refs
+const video = ref<HTMLVideoElement>()
+
+onMounted(() => {
+  if (video.value) {
+    video.value.src = URL.createObjectURL(props.file)
+  }
+})
+</script>

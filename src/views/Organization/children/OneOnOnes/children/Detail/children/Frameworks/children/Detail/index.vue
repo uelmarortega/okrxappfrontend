@@ -33,6 +33,7 @@ import Button from '@/components/atomic-design/atoms/Button.vue';
 // relative components
 import ImageView from './components/ImageView.vue'
 import PdfView from './components/PdfView.vue';
+import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue';
 
 const route = useRoute()
 
