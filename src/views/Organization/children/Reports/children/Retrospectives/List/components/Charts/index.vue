@@ -304,9 +304,13 @@ watch([onSchedule, inProgress, missed, completed], ([onScheduleValue, inProgress
         const monthYearKey = `${month} ${year}`;
         labels.push(monthYearKey);
         const data = yearMonthsData[year][month] || { onSchedule: 0, inProgress: 0, missed: 0, completed: 0 };
+        // @ts-ignore
         datasetsData[0].push(data.onSchedule);
+        // @ts-ignore
         datasetsData[1].push(data.inProgress);
+        // @ts-ignore
         datasetsData[2].push(data.completed);
+        // @ts-ignore
         datasetsData[3].push(data.missed);
       });
     });

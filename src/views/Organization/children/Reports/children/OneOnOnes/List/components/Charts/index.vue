@@ -242,6 +242,7 @@ watch([inProgress, missed, completed], ([inProgressValue, missedValue, completed
     const sortedKeys = Object.keys(groupedData).sort((a, b) => {
       const dateA = new Date(a);
       const dateB = new Date(b);
+      // @ts-ignore
       return dateA - dateB;
     });
 
@@ -271,7 +272,7 @@ watch([inProgress, missed, completed], ([inProgressValue, missedValue, completed
       "July", "August", "September", "October", "November", "December"
     ];
 
-    const yearMonthsData = {};
+    const yearMonthsData = <any>{};
 
     // Initialize year months data
     Object.keys(groupedData).forEach(key => {
@@ -283,7 +284,7 @@ watch([inProgress, missed, completed], ([inProgressValue, missedValue, completed
     });
 
     // Prepare labels and data
-    const labels = [];
+    const labels = <any>[];
     const datasetsData = [[], [], []];
 
     Object.keys(yearMonthsData).forEach(year => {
@@ -291,8 +292,11 @@ watch([inProgress, missed, completed], ([inProgressValue, missedValue, completed
         const monthYearKey = `${month} ${year}`;
         labels.push(monthYearKey);
         const data = yearMonthsData[year][month] || { inProgress: 0, missed: 0, completed: 0 };
+        // @ts-ignore
         datasetsData[0].push(data.inProgress);
+        // @ts-ignore
         datasetsData[1].push(data.completed);
+        // @ts-ignore
         datasetsData[2].push(data.missed);
       });
     });

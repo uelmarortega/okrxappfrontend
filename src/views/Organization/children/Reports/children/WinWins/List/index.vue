@@ -124,7 +124,7 @@
 // npm dependencies
 import { computed, ref, watch, onMounted } from 'vue'
 import { Button } from 'flowbite-vue'
-import { useRoute, useRouter } from 'vue-router';
+// import { useRoute, useRouter } from 'vue-router';
 import {
   format,
   endOfWeek,
@@ -165,8 +165,8 @@ const table = ref<InstanceType<typeof Table>>()
 const noData = ref(false)
 const isLoading = ref(false)
 
-const route = useRoute();
-const router = useRouter();
+// const route = useRoute();
+// const router = useRouter();
 
 const query = ref({
   search: null,
@@ -369,7 +369,7 @@ function fetchData() {
 }
 
 function toggleView(data: any) {
-  console.log("toggle")
+  console.log("toggle", data)
 }
 
 function viewForChart(data: any) {

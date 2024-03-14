@@ -127,7 +127,7 @@
 // npm dependencies
 import { computed, ref, watch, onMounted } from 'vue'
 import { Button } from 'flowbite-vue'
-import { useRoute, useRouter } from 'vue-router';
+// import { useRoute, useRouter } from 'vue-router';
 import {
   format,
   endOfWeek,
@@ -150,7 +150,6 @@ import { retrospectiveStore } from '@/stores/retrospective/retrospective';
 
 // common components
 import Table from '@/components/atomic-design/molecules/Table.vue'
-import TimeSchedule from '@/components/atomic-design/atoms/TimeSchedule.vue'
 import Input from '@/components/atomic-design/atoms/Input.vue'
 import ButtonGroup from '@/components/atomic-design/atoms/ButtonGroups.vue'
 import Select from '@/components/atomic-design/atoms/Select.vue'
@@ -169,8 +168,8 @@ const table = ref<InstanceType<typeof Table>>()
 const noData = ref(false)
 const isLoading = ref(false)
 
-const route = useRoute();
-const router = useRouter();
+// const route = useRoute();
+// const router = useRouter();
 
 const query = ref({
   search: null,
@@ -368,7 +367,7 @@ function fetchData() {
 }
 
 function toggleView(data: any) {
-  console.log("toggle")
+  console.log("toggle", data)
 }
 
 function viewForChart(data: any) {
