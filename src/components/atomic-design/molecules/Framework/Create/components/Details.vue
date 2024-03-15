@@ -1,4 +1,3 @@
-
 <template>
   <div class="p-4">
     <div class="mb-3">
@@ -15,7 +14,7 @@
       <FormTextarea :form="form" field="description" />
     </div>
 
-    <div v-if="form.type" class="mb-3">
+    <div v-if="showVisibilitySettings" class="mb-3">
       <div class="mb-2">
         Visibility
       </div>
@@ -32,7 +31,7 @@
             Available ONLY to selected 1on1 room
           </div>
         </Radio>
-        <div v-if="form.visibility == 'private'">
+        <div v-show="form.visibility == 'private'">
           <MultipleSelector ref="multipleSelector" />
         </div>
       </div>
@@ -75,7 +74,9 @@ import FormInput from '@/components/atomic-design/molecules/FormInput.vue';
 import FormTextarea from '@/components/atomic-design/molecules/FormTextarea.vue';
 import Radio from '@/components/atomic-design/atoms/Radio.vue'
 import MultipleSelector from '@/components/atomic-design/molecules/OneOnOne/MultipleSelector/index.vue'
-import { ref, watch } from 'vue';
+import { computed, onMounted, ref, watch, type PropType } from 'vue';
+import type { OneOnOne } from '@/types/OneOnOne/OneOnOne';
+import usePermission from '@/composables/usePermission';
 
 const props = defineProps({
   file: {
@@ -86,12 +87,29 @@ const props = defineProps({
     type: Form,
     required: true
   },
+  oneOnOne: {
+    type: Object as PropType<OneOnOne>,
+  },
 })
 
 // refs
-const multipleSelector = ref<InstanceType <typeof MultipleSelector>>()
+const multipleSelector = ref<InstanceType<typeof MultipleSelector>>()
+
+// computed
+const showVisibilitySettings = computed(() => {
+  return usePermission().isAdmin() || !props.oneOnOne
+})
+
+onMounted(() => {
+  if (props.oneOnOne) {
+    props.form.one_on_one_id = props.oneOnOne.one_on_one_id
+    props.form.visibility = 'private'
+    multipleSelector.value?.setSelected([props.oneOnOne])
+  }
+})
+
 
 watch(() => multipleSelector.value?.selectedIds, (selectedIds) => {
-  props.form.selected_one_on_ones = selectedIds
+  props.form.one_on_one_ids = selectedIds
 })
 </script>

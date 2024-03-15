@@ -59,13 +59,13 @@
             <Visibility :framework="row" />
           </td>
           <td class=" border-b text-base py-2 px-4 text-center">
-            <Actions @deleted="handleDeleted" :framework="row" />
+            <Actions @deleted="reload" :framework="row" />
           </td>
         </template>
       </Table>
     </div>
 
-    <Create ref="createModal" />
+    <Create ref="createModal" @created="reload" />
   </div>
 </template>
 <script setup lang="ts">
@@ -79,12 +79,12 @@ import { frameworkStore } from '@/stores/framework/framework'
 //common components
 import Table from '@/components/atomic-design/molecules/Table.vue'
 import Input from '@/components/atomic-design/atoms/Input.vue'
+import Create from '@/components/atomic-design/molecules/Framework/Create/index.vue'
 
 // relative components
 import FrameworkPreview from './components/FrameworkPreview.vue'
 import Title from './components/Title.vue'
 import Visibility from './components/Visibility.vue'
-import Create from './components/Create/index.vue'
 import Actions from './components/Actions.vue'
 
 // refs
@@ -105,7 +105,7 @@ function create() {
 function handleWhenLoaded(data: any) {
   frameworkStore().merge(data.data)
 }
-function handleDeleted() {
+function reload() {
   table.value?.fetch()
 }
 </script>

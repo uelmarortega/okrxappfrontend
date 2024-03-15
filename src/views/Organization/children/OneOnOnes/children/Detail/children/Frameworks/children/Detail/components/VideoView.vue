@@ -11,7 +11,7 @@ import { computed, type PropType } from 'vue';
 import type { Framework } from '@/types/Framework/Framework';
 
 // common components
-import VideoPlayer from '@/components/atomic-design/organisms/VideoRoom/components/VideoFeed/components/VideoPlayer.vue';
+import VideoPlayer from '@/components/atomic-design/molecules/VideoPlayer/index.vue';
 
 const props = defineProps({
   framework: {

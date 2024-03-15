@@ -10,7 +10,7 @@
             <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
           </div>
           <div class="grow relative flex flex-col">
-            <Details :form="form" :file="file" />
+            <Details :form="form" :file="file" :oneOnOne="oneOnOne" />
           </div>
           <div class="flex p-3 border-t">
             <div>
@@ -33,7 +33,7 @@
             </div>
           </div>
         </div>
-        <div class="w-[400px] relative h-[710px]">
+        <div class="w-[400px]">
           <Preview :file="file" :form="form" />
         </div>
       </div>
@@ -54,9 +54,8 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref } from 'vue'
+import { ref, type PropType } from 'vue'
 import { Button, Spinner } from 'flowbite-vue'
-import { parseISO } from 'date-fns'
 
 // stores
 import { frameworkStore } from '@/stores/framework/framework'
@@ -68,6 +67,13 @@ import Details from './components/Details.vue'
 
 // relative components
 import MediaUploader from './components/MediaUploader.vue'
+import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
+
+defineProps({
+  oneOnOne: {
+    type: Object as PropType<OneOnOne>,
+  },
+})
 
 // state
 const modal = ref<typeof Modal>()

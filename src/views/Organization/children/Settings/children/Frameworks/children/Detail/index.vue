@@ -42,13 +42,13 @@ import { frameworkStore } from '@/stores/framework/framework';
 
 // common components
 import Button from '@/components/atomic-design/atoms/Button.vue';
+import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue';
+import Edit from '@/components/atomic-design/molecules/Framework//Edit/index.vue'
 
 // relative components
 import ImageView from './components/ImageView.vue'
 import PdfView from './components/PdfView.vue';
 import VideoView from './components/VideoView.vue';
-import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue';
-import Edit from '../List/components/Edit/index.vue'
 
 const route = useRoute()
 

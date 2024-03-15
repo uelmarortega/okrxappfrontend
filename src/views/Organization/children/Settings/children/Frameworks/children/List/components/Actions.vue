@@ -24,7 +24,7 @@ import { frameworkStore } from '@/stores/framework/framework';
 import Button from '@/components/atomic-design/atoms/Button.vue';
 
 // relative components
-import Edit from './Edit/index.vue'
+import Edit from '@/components/atomic-design/molecules/Framework//Edit/index.vue'
 
 const props = defineProps({
   framework: {

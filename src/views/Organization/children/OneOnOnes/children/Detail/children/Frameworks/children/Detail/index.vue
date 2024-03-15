@@ -1,12 +1,13 @@
 <template>
   <div v-if="isLoaded && framework" class="p-4">
     <div class="mb-4">
-      <Button :to="{ name: 'one_on_one.frameworks.list' }" variant="light">
+      <Button @click="back" :to="{ name: 'one_on_one.frameworks.list' }" variant="light">
         <Fa :icon="['fal', 'chevron-left']" class="mr-2" /> Back
       </Button>
     </div>
     <ImageView :framework="framework" v-if="framework?.type == 'image'" class="rounded" />
     <PdfView :framework="framework" v-else-if="framework?.type == 'pdf'" class="rounded" />
+    <VideoView :framework="framework" v-else-if="framework?.type == 'video'" class="rounded" />
 
     <div class="my-4">
       <div class="text-lg mb-3">
@@ -26,6 +27,7 @@ import { computed, onMounted, ref } from 'vue';
 
 // stores
 import { frameworkStore } from '@/stores/framework/framework';
+import { sessionStore } from '@/stores/session/session';
 
 // common components
 import Button from '@/components/atomic-design/atoms/Button.vue';
@@ -33,6 +35,7 @@ import Button from '@/components/atomic-design/atoms/Button.vue';
 // relative components
 import ImageView from './components/ImageView.vue'
 import PdfView from './components/PdfView.vue';
+import VideoView from './components/VideoView.vue';
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue';
 
 const route = useRoute()
@@ -51,6 +54,11 @@ function fetch() {
   })
   .then(() => {
     isLoaded.value = true
+  })
+}
+function back() {
+  sessionStore().setMeta({
+    framework_id: null
   })
 }
 
