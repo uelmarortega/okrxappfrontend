@@ -21,7 +21,8 @@
 
           <div class="status">
             <a class="active" href="#" v-if="currentStatus.status == 'active'">Active</a>
-            <a style="color: #ff4e66" class="deactivated" href="#" v-else-if="'deactivated'">Deactivated</a>
+            <a style="color: #ff4e66" class="deactivated" href="#"
+              v-else-if="currentStatus.status == 'deactivated'">Deactivated</a>
             <a style="color: #ffa953" class="pending" href="#" v-else>Pending</a>
           </div>
         </div>
@@ -210,7 +211,6 @@ onMounted(async () => {
     }
 
     .pending {
-
       color: #ffa953;
       background-color: #ffa95333;
       padding: 2px 15px;
@@ -218,6 +218,7 @@ onMounted(async () => {
       font-size: 11px;
       text-transform: uppercase;
       font-weight: 500;
+
     }
 
   }
