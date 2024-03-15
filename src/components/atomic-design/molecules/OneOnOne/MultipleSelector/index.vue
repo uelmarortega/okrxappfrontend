@@ -19,7 +19,6 @@ import { computed, ref } from 'vue'
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 
 // common components
-import Modal from '@/components/atomic-design/molecules/Modal.vue'
 import SearchSelect from '../SearchSelect.vue'
 
 // relative components
@@ -36,10 +35,8 @@ const props = defineProps({
   }
 })
 
-const emit = defineEmits(['submit'])
 
 // state
-const modal = ref<typeof Modal>()
 const selectedItems = ref<OneOnOne[]>([])
 const searchSelect = ref<typeof SearchSelect>()
 

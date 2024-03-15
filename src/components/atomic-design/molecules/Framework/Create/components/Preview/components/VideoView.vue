@@ -8,7 +8,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { Spinner } from 'flowbite-vue';
-import { onMounted, ref, watch, type PropType } from 'vue';
+import { onMounted, ref, type PropType } from 'vue';
 
 const props = defineProps({
   file: {

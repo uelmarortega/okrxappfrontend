@@ -6,7 +6,6 @@ import useCrud from '@/composables/pinia/useCrud'
 
 // types
 import type { Framework } from '@/types/Framework/Framework'
-import { fileStore } from '../file/file'
 
 export const frameworkStore = defineStore('framework', () => {
   const crud = useCrud({

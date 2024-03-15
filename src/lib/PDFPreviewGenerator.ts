@@ -1,6 +1,6 @@
 export default function PDFPreviewGenerate(file: File) {
-  return new Promise((resolve, reject) => {
-    let pdfScript = document.createElement('script')
+  return new Promise((resolve) => {
+    const pdfScript = document.createElement('script')
     pdfScript.setAttribute(
       'src',
       'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.0.943/pdf.min.js'
@@ -8,7 +8,7 @@ export default function PDFPreviewGenerate(file: File) {
     document.head.appendChild(pdfScript)
 
     pdfScript.onload = () => {
-      var myState = {
+      const myState = {
         pdf: null,
         currentPage: 1,
         zoom: 1
@@ -19,10 +19,10 @@ export default function PDFPreviewGenerate(file: File) {
         myState.pdf = pdf
         // @ts-ignore
         myState.pdf.getPage(myState.currentPage).then((page) => {
-          var canvas = document.createElement('canvas')
-          var ctx = canvas.getContext('2d')
+          const canvas = document.createElement('canvas')
+          const ctx = canvas.getContext('2d')
 
-          var viewport = page.getViewport(myState.zoom)
+          const viewport = page.getViewport(myState.zoom)
 
           canvas.width = viewport.width
           canvas.height = viewport.height

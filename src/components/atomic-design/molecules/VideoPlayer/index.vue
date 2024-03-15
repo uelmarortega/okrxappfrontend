@@ -7,9 +7,6 @@
 // npm dependencies
 import videojs from 'video.js'
 
-// local components
-import VideoHeader from './components/VideoHeader/index'
-
 export default {
     props: {
         file: {
@@ -19,9 +16,6 @@ export default {
         autoplay: {
             type: Boolean
         }
-    },
-    components: {
-        VideoHeader
     },
     computed: {
         fileableId() {
@@ -92,10 +86,6 @@ export default {
                 }
             }, 5000)
         })
-        this.player.one('loadedmetadata', () => {
-            if(this.fileableId) {
-            }
-        });
         this.player.on('playing', () => {
             this.$emit('play', this.player)
             this.isPlaying = true
@@ -116,7 +106,7 @@ export default {
             this.isActiveUser = false
         })
     },
-    beforeDestroy() {
+    beforeUnmount() {
         if (this.player) {
             this.player.dispose()
         }

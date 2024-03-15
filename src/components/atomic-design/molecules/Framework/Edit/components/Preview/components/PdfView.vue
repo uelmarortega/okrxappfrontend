@@ -7,7 +7,7 @@
 // npm dependencies
 import type { File } from '@/types/File';
 import PDFObject from 'pdfobject'
-import { onMounted, watch, type PropType } from 'vue';
+import { onMounted, type PropType } from 'vue';
 
 const props = defineProps({
   file: {

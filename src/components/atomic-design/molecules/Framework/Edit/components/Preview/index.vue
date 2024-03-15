@@ -17,7 +17,7 @@ import ImageView from './components/ImageView.vue';
 import PdfView from './components/PdfView.vue';
 import VideoView from './components/VideoView.vue';
 
-const props = defineProps({
+defineProps({
   file: {
     type: Object as PropType<File>,
   },

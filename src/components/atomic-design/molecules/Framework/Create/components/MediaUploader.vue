@@ -124,14 +124,16 @@ async function getThumbnail(file: File) {
     return null
   }
 
-  return new Promise(async (resolve) => {
-    const blob = await useThumbnailGenerator().generateThumbnail(file)
-    // @ts-ignore
-    blob.name = file.name
-    await useFileUploader().uploadFile(blob)
-      .then((res: any) => {
-        resolve(res.key)
-        emits('thumbnail', res.key)
+  return new Promise((resolve) => {
+    useThumbnailGenerator().generateThumbnail(file)
+      .then((blob) => {
+        // @ts-ignore
+        blob.name = file.name
+        useFileUploader().uploadFile(blob)
+          .then((res: any) => {
+            resolve(res.key)
+            emits('thumbnail', res.key)
+          })
       })
   })
 }
