@@ -78,7 +78,7 @@
         </Button>
       </div>
     </div>
-    <IntegrationModal :scheduleId="form.schedule_id" class="mt-3" />
+    <IntegrationModal class="mt-3" :scheduleId="form.schedule_id"/>
   </div>
 </template>
 <script setup lang="ts">

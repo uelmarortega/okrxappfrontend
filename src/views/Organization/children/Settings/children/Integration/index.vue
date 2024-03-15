@@ -40,11 +40,12 @@
 
 <script setup lang="ts">
 //utils
-import { onBeforeUnmount, onMounted, reactive, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import axios from 'axios'
 
 //store
 import { authStore } from '@/stores/auth'
+import { oauthProviderStore } from '@/stores/oauth_provider'
 
 //type
 type Apps = {
@@ -74,6 +75,9 @@ const apps = reactive<[Apps]>([
     logout_url: 'oauth/provider/microsoft/logout'
   },
 ])
+const oauth_providers = computed(() => {
+  return oauthProviderStore().entries.filter(entry => entry.user_id === authStore().user?.user_id)
+})
 
 function appUrl(url: string) {
   return `${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/${url}`
@@ -110,6 +114,7 @@ function logOut(app: Apps) {
         .then(() => {
           app.is_connected = false
           toast.success(`Successfully logout to ${app.name}`)
+          oauthProviderStore().entries = oauthProviderStore().entries.filter((entry: { provider: string; }) => entry.provider !== app.key)
         })
         .catch(() => {
           toast.error(`Something went wrong when attempting to log-out to ${app.name}`)
@@ -122,7 +127,7 @@ function logOut(app: Apps) {
 }
 
 function checkConnectedProviders() {
-  const providers = authStore().user?.oauth_providers
+  const providers = oauth_providers.value
 
   if (providers?.length) {
     apps.forEach(function (element, index) {
@@ -157,7 +162,7 @@ function openWindow(url: string, title: string, options: any = {}) {
   return newWindow;
 }
 
-function onMessage(e: { origin: string; data: { status: string; provider: string }; }) {
+function onMessage(e: { origin: string; data: { status: string; provider: string; oauth_provider: any }; }) {
   let backend_url = import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''
   if (e.origin !== backend_url || !e.data.status) {
     return
@@ -168,6 +173,7 @@ function onMessage(e: { origin: string; data: { status: string; provider: string
   const name = app ? app.name : ''
   if (e.data.status === 'success') {
     if (app) {
+      oauthProviderStore().entries.push(JSON.parse(e.data.oauth_provider.replace(/&quot;/g,'"')))
       app.is_connected = true
     }
 

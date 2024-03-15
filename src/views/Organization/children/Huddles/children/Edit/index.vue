@@ -203,7 +203,6 @@ function fetchHuddle() {
       if (huddle.schedule) {
         form.value.update({
           schedule_id: huddle.schedule.schedule_id,
-          schedule_integration: huddle.schedule.scheduleIntegrations,
           start_time: huddle.schedule.start_time,
           end_time: huddle.schedule.end_time,
           is_recurring: huddle.schedule.is_recurring,
