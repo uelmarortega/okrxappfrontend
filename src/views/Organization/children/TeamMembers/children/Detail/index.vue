@@ -211,7 +211,6 @@ onMounted(async () => {
     }
 
     .pending {
-
       color: #ffa953;
       background-color: #ffa95333;
       padding: 2px 15px;
@@ -219,6 +218,7 @@ onMounted(async () => {
       font-size: 11px;
       text-transform: uppercase;
       font-weight: 500;
+
     }
 
   }
