@@ -246,6 +246,6 @@ export const authStore = defineStore({
             resolve(data)
           })
       })
-    },
+    }
   }
 })
