@@ -19,8 +19,7 @@ import { birdProfileStore } from './bird_profile'
 import { loveLanguageStore } from './love_language'
 import { employmentLeaveStore } from './employment/employment_leaves'
 import { userLeaveStore } from './user_leave'
-
-
+import { oauthProviderStore } from './oauth_provider'
 
 export const userStore = defineStore('user', () => {
   const crud = useCrud({
@@ -55,6 +54,9 @@ export const userStore = defineStore('user', () => {
       }
       if(user.latest_user_leave) {
         userLeaveStore().insert(user.latest_user_leave)
+      }
+      if(user.oauth_providers) {
+        oauthProviderStore().merge(user.oauth_providers)
       }
       if(user.employment_leaves){
         user.employment_leaves.forEach((i:any) => {

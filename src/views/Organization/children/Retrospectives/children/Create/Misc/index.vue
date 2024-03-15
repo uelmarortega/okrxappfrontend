@@ -17,11 +17,13 @@
         </h6>
       </div>
     </div>
+    <Integration v-model="form.send_to_microsoft_teams" />
   </div>
 </template>
 
 <script setup lang="ts">
 import YesNoToggleVue from '@/components/atomic-design/atoms/YesNoToggle.vue'
+import Integration from '@/components/atomic-design/molecules/Schedule/Integration.vue'
 
 defineProps({
   form: {
