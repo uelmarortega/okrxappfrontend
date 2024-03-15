@@ -1054,7 +1054,6 @@ export default <RouteRecordRaw[]>[
         meta: { label: 'Settings' },
         name: 'settings',
         component: () => import('@/views/Organization/children/Settings/index.vue'),
-        redirect: { name: 'settings.general' },
         children: [
           {
             path: 'general',
@@ -1102,6 +1101,13 @@ export default <RouteRecordRaw[]>[
             meta: { label: 'Roles and Permissions' },
             component: () =>
               import('@/views/Organization/children/Settings/children/Roles/index.vue')
+          },
+          {
+            path: 'integration',
+            name: 'settings.integration',
+            meta: { label: 'Integration' },
+            component: () =>
+              import('@/views/Organization/children/Settings/children/Integration/index.vue')
           }
         ]
       },
