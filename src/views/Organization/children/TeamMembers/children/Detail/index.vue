@@ -20,9 +20,9 @@
           </label>
 
           <div class="status">
-            <a class="active" href="#"
-              v-if="currentOrganizationUser && currentOrganizationUser?.status == 'active'">Active</a>
-            <a style="color: #ff4e66" class="deactivated" href="#" v-else>Deactivated</a>
+            <a class="active" href="#" v-if="currentStatus.status == 'active'">Active</a>
+            <a style="color: #ff4e66" class="deactivated" href="#" v-else-if="'deactivated'">Deactivated</a>
+            <a style="color: #ffa953" class="pending" href="#" v-else>Pending</a>
           </div>
         </div>
 
@@ -93,14 +93,21 @@ const user: any = computed(() =>
 )
 
 const currentOrganizationUser = computed(() => {
-  // if (user.value.organizations) {
-  //   return user.value.organizations.find(
-  //     (i: any) => i.uuid == authStore().current_organization_uuid
-  //   )
-  // } else {
-  //   return user.value.current_organization_user
-  // }
-  return user.value.current_organization_user
+  if (user.value.organizations) {
+    return user.value.organizations.find(
+      (i: any) => i.organization_id == user.value.current_organization_user?.organization_id
+    )
+  } else {
+    return user.value.current_organization_user
+  }
+})
+
+const currentStatus = computed(() => {
+  if (user.value.organizations) {
+    return currentOrganizationUser.value?.pivot;
+  } else {
+    return user;
+  }
 })
 
 const positionTitle = computed(() => {
@@ -201,6 +208,18 @@ onMounted(async () => {
       text-transform: uppercase;
       font-weight: 500;
     }
+
+    .pending {
+
+      color: #ffa953;
+      background-color: #ffa95333;
+      padding: 2px 15px;
+      border: 1px solid #ffa953;
+      font-size: 11px;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
   }
 }
 </style>
