@@ -163,8 +163,7 @@ function openWindow(url: string, title: string, options: any = {}) {
 }
 
 function onMessage(e: { origin: string; data: { status: string; provider: string; oauth_provider: any }; }) {
-  let backend_url = import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''
-  if (e.origin !== backend_url || !e.data.status) {
+  if (e.origin !== import.meta.env.VITE_BACKEND_URL || !e.data.status) {
     return
   }
 
