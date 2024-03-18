@@ -78,6 +78,7 @@ function deleteCoach(value: any) {
       if (result.isConfirmed) {
         selectSearch.value.removeSuccess()
         form.value.result_coach = null
+        employmentProfileStore().currentSelectedCoach = null
         employmentProfileStore().patch(props.employmentProfile?.employment_profile_id, form.value).then(() => {
           useToast().success('Leadership Coach has been unassigned.', { position: 'top-right' })
         })
