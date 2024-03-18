@@ -53,13 +53,39 @@ function UnickZoom(target) {
     this.toCenter = function(node, noTransition, top, marginLeft, dontZoom) {
 
         this.currentNode = this.container.find(node);
-
         if(this.currentNode.length != 0) {
 
             this.highlight()
+    
+            var coordinates =   this.getToCenterCoordinates(this.currentNode, top)
+            this.zoomable.css({
+                position: 'absolute',
+                // transition: noTransition ? 'none' : this.transition+'ms ease all',
+                ...coordinates,
+                left: marginLeft ? coordinates.left + marginLeft : coordinates.left
+            })
 
-            var coordinates = this.getToCenterCoordinates(this.currentNode, top);
+            this.zoomNow(dontZoom ? this.zoom : 1000, !noTransition)
+        }
 
+    }
+
+       /**
+     * Put to the center a certain node with selector string during reorder
+     *
+     * @param {string} node selector of the node
+     * @param noTransition
+     * @return {void}
+     */
+       this.toCenterForReorder = function(node, noTransition, top, marginLeft, dontZoom) {
+
+        this.currentNode = this.container.find(node);
+        if(this.currentNode.length != 0) {
+
+            this.highlight()
+    
+            var coordinates =  this.getToCenterCoordinatesForReorder(this.currentNode, top)
+          
             this.zoomable.css({
                 position: 'absolute',
                 // transition: noTransition ? 'none' : this.transition+'ms ease all',
@@ -79,7 +105,6 @@ function UnickZoom(target) {
      * @param {*} left 
      */
     this.positionNode = function(node, top, left, marginLeft, dontZoom, noTransition) {
-        console.log(node)
         this.currentNode = this.container.find(node);
 
         if(this.currentNode.length != 0) {
@@ -127,6 +152,39 @@ function UnickZoom(target) {
             top: ((top ? (top + origin_height) : null) || container_top_center) - node_center.y
         }
     }
+
+      /**
+     * Return to center coordinates for reorder
+     * 
+     * @param {string} node
+     * @return {object}
+     */
+      this.getToCenterCoordinatesForReorder = function(node, top , left) {
+        node = this.container.find(node);
+        var node_position = node.offset()
+        console.log(node_position)
+        var node_center = {}
+        var zoom_scale = this.zoom * 0.001
+
+        var origin_width = node.width() / 2
+        var origin_height = node.height() / 2
+
+        var wlr = ((node_position.left / zoom_scale) + origin_width) / this.zoomable.width()
+        var htr = ((node_position.top / zoom_scale) + origin_height) / this.zoomable.height()
+
+        node_center.x = (node_position.left / zoom_scale) + origin_width
+        node_center.y = (node_position.top / zoom_scale) + origin_height
+
+        var container_left_center = this.container.width() / 2
+        var container_top_center = this.container.height() / 2
+
+        return {
+            'transform-origin': `${wlr * 100}% ${htr * 100}%`,
+            left: ((left ? (left + origin_width) : null) || container_left_center) - node_center.x,
+            top: ((top ? (top + origin_height) : null) || container_top_center) - node_center.y
+        }
+    }
+
 
     /**
      * Highlight a node

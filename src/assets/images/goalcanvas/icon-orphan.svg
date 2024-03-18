@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="63.5" height="49" viewBox="0 0 63.5 49">
+  <defs>
+    <filter id="Rectangle_209" x="12.5" y="16" width="51" height="33" filterUnits="userSpaceOnUse">
+      <feOffset dy="3" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feFlood flood-opacity="0.161"/>
+      <feComposite operator="in" in2="blur"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+  </defs>
+  <g id="icon-orphan" transform="translate(-729.904 -346.177)">
+    <g id="Group_1724" data-name="Group 1724">
+      <g id="Rectangle_208" data-name="Rectangle 208" transform="translate(729.904 346.177)" fill="#f6f7f8" stroke="#c4c4c4" stroke-width="1">
+        <rect width="33" height="15" rx="3" stroke="none"/>
+        <rect x="0.5" y="0.5" width="32" height="14" rx="2.5" fill="none"/>
+      </g>
+      <g transform="matrix(1, 0, 0, 1, 729.9, 346.18)" filter="url(#Rectangle_209)">
+        <g id="Rectangle_209-2" data-name="Rectangle 209" transform="translate(21.5 22)" fill="#fff" stroke="#0fbcf9" stroke-width="2">
+          <rect width="33" height="15" rx="3" stroke="none"/>
+          <rect x="1" y="1" width="31" height="13" rx="2" fill="none"/>
+        </g>
+      </g>
+    </g>
+    <path id="Icon_material-compare-arrows" data-name="Icon material-compare-arrows" d="M5.243,0V2.461h9.211V4.1H5.243V6.563L0,3.281Z" transform="translate(768.275 367.876) rotate(-90)" fill="#6e707e"/>
+    <line id="Line_772" data-name="Line 772" x2="9" transform="translate(762.904 354.126)" fill="none" stroke="#6e707e" stroke-width="1.5"/>
+    <path id="Icon_ionic-ios-close" data-name="Icon ionic-ios-close" d="M18.008,16.722,21.89,12.84A.91.91,0,0,0,20.6,11.553l-3.882,3.882-3.882-3.882a.91.91,0,1,0-1.287,1.287l3.882,3.882L11.553,20.6a.91.91,0,0,0,1.287,1.287l3.882-3.882L20.6,21.891A.91.91,0,0,0,21.89,20.6Z" transform="translate(754.837 337.455)" fill="#ff5e57"/>
+  </g>
+</svg>

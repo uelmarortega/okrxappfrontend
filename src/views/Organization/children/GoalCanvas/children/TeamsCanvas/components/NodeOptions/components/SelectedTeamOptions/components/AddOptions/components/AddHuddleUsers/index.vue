@@ -75,7 +75,7 @@ const form = ref<Form>(
 
   
 const selectedHuddle = computed(() => {
-    return goalCanvasStore().current_item
+    return goalCanvasStore().currentItem
 })
 
 const selectedUsers = computed(() => {
@@ -124,7 +124,7 @@ function handleSubmit() {
   huddleUserStore().bulkStore(form.value).then((data:any) => {
     Object.values(data).forEach((i:any) =>
       i.forEach((element:any) => {
-        goalCanvasStore().current_item.huddle_users.push(element)
+        goalCanvasStore().currentItem.huddle_users.push(element)
       })
     )
     

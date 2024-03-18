@@ -98,6 +98,7 @@ const form: any = ref(
     facilitator: null,
     facilitator_id: null,
 
+    observer_users: [],
     observers: [],
 
     templates: [],
@@ -115,6 +116,7 @@ const form: any = ref(
     end_time: end_time,
     frequency: 'quarterly',
     days_reminder: 14,
+    send_to_microsoft_teams: false,
 
     add_client_poc: false,
     client_poc_is_existing_user: true,

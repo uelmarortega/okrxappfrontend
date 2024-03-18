@@ -33,8 +33,10 @@
           <Redo :timerable-id="huddle.huddle_id" :timerable-type="Model.Huddle" />
         </div>
       </div>
-      <TopLevelOkrs :huddle="huddle" />
-      <div class="grow relative">
+      <div class="scrollbar grow relative" :class="[height > 200 ? 'overflow-y-auto' : 'overflow-hidden']">
+        <div class="px-2">
+          <TopLevelOkrs :huddle="huddle" ref="top_level_okrs" />
+        </div>
         <CustomScrollbar v-show="view == 'active'" class="!absolute w-full h-full pr-[5px] border-gray-300">
           <div class="pb-[500px] p-3">
             <Brainstorm v-if="huddle.huddle_id" v-show="filter.okrxable_type === 'team'" ref="huddleBrainstorm"
@@ -54,7 +56,11 @@
     <div class="ml-auto bg-white border-l w-[350px] xxl:w-[400px] sidebar-content">
       <ChatGptGenerationPanel class="h-full" :okrxableType="filter.okrxable_type === 'team' ? 'huddle' : 'user'"
         :huddle="huddle" v-if="currentSidebarContent === 'chatgpt'" />
+      <OkrxTemplate v-else-if="currentSidebarContent === 'template'" class="z-50" :okrxableId="filter.okrxable_type === 'user' ? sessionStore().meta?.current_user_id : huddle.huddle_id" :okrxableType="filter.okrxable_type === 'team' ? 'huddle' : 'user'" />
+      <OkrxComment v-else-if="currentSidebarContent === 'comment'" class="z-50" :okrxableId="filter.okrxable_type === 'user' ? sessionStore().meta?.current_user_id : huddle.huddle_id" :okrxableType="filter.okrxable_type === 'team' ? 'huddle' : 'user'"  :mode="brainstormMode" />
+      <OkrxParkingLot v-else-if="currentSidebarContent === 'parking_lot'" class="z-50" :okrxableId="filter.okrxable_type === 'user' ? sessionStore().meta?.current_user_id : huddle.huddle_id" :okrxableType="filter.okrxable_type === 'team' ? 'huddle' : 'user'"  :mode="brainstormMode" />
       <OkrxDisplays v-else class="h-full" :huddle="huddle" :okrxable-type="filter.okrxable_type" />
+      
     </div>
   </div>
 </template>
@@ -62,6 +68,7 @@
 // npm dependencies
 import { type PropType, ref, computed, provide, toRef } from 'vue'
 import { useRoute } from 'vue-router'
+import { useElementSize } from '@vueuse/core'
 
 // types
 import type { Huddle } from '@/types/Huddle/Huddle'
@@ -88,6 +95,9 @@ import TimeLeft from './components/BrainstormTimer/components/TimeLeft.vue'
 import Redo from './components/BrainstormTimer/components/Redo.vue'
 import TopLevelOkrs from './components/TopLevelOkrs/index.vue'
 import TimerProgressLine from './components/BrainstormTimer/components/TimerProgressLine.vue'
+import OkrxTemplate from '@/components/atomic-design/molecules/Okrx/OkrxTemplate/index.vue'
+import OkrxComment from '@/components/atomic-design/molecules/Okrx/OkrxComments/index.vue'
+import OkrxParkingLot from '@/components/atomic-design/molecules/Okrx/OkrxParkingLot/index.vue'
 
 const props = defineProps({
   huddle: {
@@ -107,6 +117,8 @@ const filter = ref<{ okrxable_type: OkrxDisplayType }>({
   okrxable_type: OkrxDisplayType.Team
 })
 const view = ref<'active' | 'retired'>('active')
+const top_level_okrs = ref(null)
+const { height } = useElementSize(top_level_okrs)
 
 // computed
 const currentSidebarContent = computed(() => {
@@ -132,3 +144,19 @@ function create() {
   }
 }
 </script>
+
+<style lang="scss" scoped>
+.scrollbar::-webkit-scrollbar {
+    width: 8px;
+}
+
+.scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.scrollbar::-webkit-scrollbar-thumb {
+    background: #aaa;
+    border-radius: 6px;
+    opacity: 0.6;
+}
+</style>

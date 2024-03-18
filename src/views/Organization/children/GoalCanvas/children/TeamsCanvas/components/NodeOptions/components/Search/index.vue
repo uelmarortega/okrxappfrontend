@@ -22,7 +22,7 @@ import { goalCanvasStore } from '@/stores/huddle/goal_canvas';
 
 
 const selectedHuddle = computed(() => {
-  return goalCanvasStore().current_item
+  return goalCanvasStore().currentItem
 })
 
 const form = ref<Form>(
