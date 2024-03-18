@@ -7,7 +7,7 @@ import MakeId from '../MakeId'
 export default function handlePaste(view: any, event: any, slice: any, placeholderPlugin: any) {
   function findPlaceholder(state: any, id: any) {
     object_found = null
-    let decor = placeholderPlugin.getState(state)
+    const decor = placeholderPlugin.getState(state)
 
     crawlObjectInObject(decor, id)
 
@@ -18,7 +18,7 @@ export default function handlePaste(view: any, event: any, slice: any, placehold
 
   if (event.clipboardData?.items[0]) {
     // A fresh object to act as the ID for this upload
-    let id = MakeId(5)
+    const id = MakeId(5)
     console.log(id)
 
     // if dropping external files
@@ -40,7 +40,7 @@ export default function handlePaste(view: any, event: any, slice: any, placehold
         const img = new Image() /* global Image */
         img.src = _URL.createObjectURL(file)
         img.onload = function () {
-          let tr = view.state.tr
+          const tr = view.state.tr
           if (!tr.selection.empty) {
             tr.deleteSelection()
           }
@@ -55,6 +55,9 @@ export default function handlePaste(view: any, event: any, slice: any, placehold
             }
           })
           view.dispatch(tr)
+
+          console.log(view)
+          view.dom.editor.setEditable(false)
 
           if (img.width > 5000 || img.height > 5000) {
             window.alert('Your images need to be less than 5000 pixels in height and width.') // display alert
@@ -82,27 +85,27 @@ export default function handlePaste(view: any, event: any, slice: any, placehold
                     const node = schema.nodes.image.create({
                       src: import.meta.env.VITE_BACKEND_URL + response.route
                     }) // creates the image element
-                    node.attrs.style = `width: ${img.width}px; height: auto; cursor: pointer;`
+                    node.attrs.style = `width: ${img.width}px; height: ${img.height}px; cursor: pointer;`
                     // const transaction = view.state.tr.replaceSelectionWith(node) // places it in the correct position
                     // view.dispatch(transaction)
                     // console.log(view)
 
-                    let pos = findPlaceholder(view.state, id)
+                    const pos = findPlaceholder(view.state, id)
                     console.log(pos, id)
                     // If the content around the placeholder has been deleted, drop
                     // the image
                     if (pos == null) return
                     // Otherwise, insert it at the placeholder's position, and remove
                     // the placeholder
-                    view.dispatch(
-                      view.state.tr
-                        .replaceWith(
-                          pos.spec.pos,
-                          pos.spec.pos,
-                          node
-                        )
-                        .setMeta(placeholderPlugin, { remove: { id } })
-                    )
+                    loadImage(import.meta.env.VITE_BACKEND_URL + response.route)
+                    .finally(() => {
+                      view.dispatch(
+                        view.state.tr
+                          .replaceWith(pos.spec.pos, pos.spec.pos, node)
+                          .setMeta(placeholderPlugin, { remove: { id } })
+                      )
+                      view.dom.editor.setEditable(true)
+                    })
                   })
               })
               .catch(function (error) {
@@ -145,4 +148,13 @@ function crawlObjectInObject(data: any, id: any) {
       }
     }
   }
+}
+
+function loadImage(src: string) {
+  const image = new Image()
+  image.src = src
+  return new Promise((resolve, reject) => {
+    image.onload = () => resolve(image)
+    image.onerror = reject
+  })
 }

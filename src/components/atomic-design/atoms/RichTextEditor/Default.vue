@@ -1,5 +1,5 @@
 <template>
-  <div class="flex flex-col">
+  <div class="flex flex-col relative">
     <div v-if="editor" class="flex items-center border-b py-2 px-5">
       <div v-if="label" class="font-semibold mr-auto">{{ label }}</div>
       <div v-if="$slots.prependToolbar">
@@ -91,8 +91,14 @@
           <Fa :icon="['fal', 'link']" />
         </button>
       </div>
-      <div v-if="$slots.appendToolbar" class="ml-5">
+      <div v-if="$slots.appendToolbar" class="ml-5 flex items-center">
         <slot name="appendToolbar" />
+        <span v-if="!editor.isEditable">
+          <span>
+            <Spinner class="inline-block mr-2" />
+          </span>
+          Editor is busy...
+        </span>
       </div>
     </div>
     <div class="grow relative">
@@ -103,7 +109,7 @@
   </div>
 </template>
 <script setup lang="ts">
-import { Dropdown, ListGroup, ListGroupItem } from 'flowbite-vue'
+import { Dropdown, ListGroup, ListGroupItem, Spinner } from 'flowbite-vue'
 import { onBeforeUnmount, watch, onMounted, ref, computed } from 'vue'
 import { Editor, EditorContent } from '@tiptap/vue-3'
 import ImageResize from 'tiptap-extension-resize-image';
