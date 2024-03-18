@@ -99,12 +99,12 @@ export default function handlePaste(view: any, event: any, slice: any, placehold
                     // the placeholder
                     loadImage(import.meta.env.VITE_BACKEND_URL + response.route)
                     .finally(() => {
+                      view.dom.editor.setEditable(true)
                       view.dispatch(
                         view.state.tr
                           .replaceWith(pos.spec.pos, pos.spec.pos, node)
                           .setMeta(placeholderPlugin, { remove: { id } })
                       )
-                      view.dom.editor.setEditable(true)
                     })
                   })
               })
