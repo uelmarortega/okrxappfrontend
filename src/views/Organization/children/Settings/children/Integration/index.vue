@@ -80,11 +80,11 @@ const oauth_providers = computed(() => {
 })
 
 function appUrl(url: string) {
-  return `${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/${url}`
+  return `${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/${url}`
 }
 
 function login(app: Apps) {
-  const login_url = appUrl(`api/${app.login_url}`)
+  const login_url = appUrl(app.login_url)
 
   axios.get(login_url)
     .then((auth_url: any) => {
@@ -110,7 +110,7 @@ function logOut(app: Apps) {
   }).then((result) => {
     if (result.isConfirmed) {
       isLoading.value = true
-      axios.get(appUrl(app.logout_url))
+      axios.post(appUrl(app.logout_url))
         .then(() => {
           app.is_connected = false
           toast.success(`Successfully logout to ${app.name}`)
