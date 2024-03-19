@@ -321,7 +321,7 @@ function fetchPrevStatisticNumbers() {
     facilitator_ids: query.value.facilitator_ids,
     department_ids: query.value.department_ids,
     statuses: query.value.statuses,
-    report_types: query.value.report_types,
+    review_types: query.value.review_types,
 
     review_date_range: JSON.stringify(prevRange.value)
   }
@@ -342,7 +342,7 @@ function fetchStatisticCharts() {
     facilitator_ids: query.value.facilitator_ids,
     department_ids: query.value.department_ids,
     statuses: query.value.statuses,
-    report_types: query.value.report_types,
+    review_types: query.value.review_types,
 
     ...defaultTime.value
   }
