@@ -82,6 +82,7 @@ export const winWinReportStore = defineStore('win_win_report', () => {
               completed: data.data?.conducted_sessions_count,
               in_progress: data.data?.in_progress_sessions_count,
               missed: data.data?.missed_sessions_count,
+              on_schedule: data.data?.on_schedule_sessions_count,
               session_date: "All Time",
             }];
           }

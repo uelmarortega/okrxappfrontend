@@ -16,7 +16,7 @@
 
       <div class="chart">
         <!-- @vue-ignore -->
-        <Charts :height="400" :chartData="winWinChart" :query="query" :dateView="view" />
+        <Charts :height="400" :statistics="winWinStatistic" :chartData="winWinChart" :query="query" :dateView="view" />
       </div>
 
       <div class="pt-0">
@@ -103,7 +103,7 @@
                 <ClientName :winWin="row" />
               </td>
               <td class="border-r border-b text-base text-center py-2 px-4" @click="toggleView(row)">
-                average time display
+                {{ sessionDurationCalculation(row.average_session_duration) }}
               </td>
               <td class="border-r border-b text-base text-center py-2 px-4" @click="toggleView(row)">
                 <Action :winWinReport="row" @removed="reload" />
@@ -178,10 +178,10 @@ const query = ref({
   client_ids: null,
   department_ids: null,
   statuses: null,
-  report_types: null,
+  review_types: null,
   order_direction: 'ASC',
 
-  session_date_range: {
+  review_date_range: {
     from: null,
     to: null,
   },
@@ -194,12 +194,13 @@ const query = ref({
     'winWinReportClient.organization',
     'latestSession',
     'tsdFeedback'
-  ]
+  ],
+  average_session_duration: true
 })
 
 const roleFilter = computed(() => [
   { label: 'All', value: null },
-  { label: 'Leader', value: 'leader' },
+  { label: 'Facilitator', value: 'facilitator' },
   { label: 'Member', value: 'member' },
   { label: 'Observer', value: 'observer' }
 ])
@@ -240,12 +241,12 @@ const prevRange = computed(() => {
       return;
   }
 
-  let session_date_range = {
+  let review_date_range = {
     "from": fromDate,
     "to": toDate
   };
 
-  return session_date_range
+  return review_date_range
 })
 
 // prev ranges
@@ -272,7 +273,7 @@ const view = ref('all-time')
 const defaultTime = computed(() => {
   if (activeView.value != 'all-time') {
     return {
-      session_date_range: query.value.session_date_range
+      review_date_range: query.value.review_date_range
     }
   }
   return
@@ -299,9 +300,9 @@ function fetchWinWinStatisticNumbers() {
     facilitator_ids: query.value.facilitator_ids,
     department_ids: query.value.department_ids,
     statuses: query.value.statuses,
-    report_types: query.value.report_types,
+    review_types: query.value.review_types,
 
-    session_date_range: query.value.session_date_range
+    review_date_range: query.value.review_date_range
   }
 
   winWinReportStore().fetchWinWinStatisticNumbers(computedNumbers).then(() => {
@@ -322,7 +323,7 @@ function fetchPrevStatisticNumbers() {
     statuses: query.value.statuses,
     report_types: query.value.report_types,
 
-    session_date_range: JSON.stringify(prevRange.value)
+    review_date_range: JSON.stringify(prevRange.value)
   }
 
   winWinReportStore().fetchPreviousWinWinStatisticNumbers(computedNumbers).then(() => {
@@ -378,6 +379,17 @@ function viewForChart(data: any) {
 
 function reload() {
   table.value?.fetch()
+}
+
+function sessionDurationCalculation(average: any) {
+  average = average / 1000;
+
+  const hours = Math.floor(average / 3600);
+  const minutes = Math.floor((average % 3600) / 60);
+  const formattedHrs = String(hours).padStart(2, "0");
+  const formattedMins = String(minutes).padStart(2, "0");
+
+  return `${formattedHrs}h ${formattedMins}m`;
 }
 
 watch(

@@ -16,7 +16,8 @@
 
       <div class="chart">
         <!-- @vue-ignore -->
-        <Charts :height="400" :chartData="oneOnOneChart" :query="query" :dateView="view" />
+        <Charts :height="400" :statistics="oneOnOneStatistic" :chartData="oneOnOneChart" :query="query"
+          :dateView="view" />
       </div>
 
       <div class="pt-0">
@@ -118,7 +119,7 @@
 
               <td class="border-r border-b text-base text-center py-2 px-4" @click="toggleView(row)"
                 :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50' : ''">
-                average time display </td>
+                {{ sessionDurationCalculation(row.average_session_duration) }} </td>
 
               <td class="border-r border-b text-base text-center py-2 px-4" @click="toggleView(row)"
                 :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50' : ''">
@@ -240,6 +241,7 @@ const query = ref({
     'latestSession',
   ],
   eager_load_counts: ["completedOneOnOneSessions"],
+  average_session_duration: true
 })
 
 const roleFilter = computed(() => [
@@ -439,6 +441,17 @@ function closeRightPanel() {
 
 function viewForChart(data: any) {
   view.value = data
+}
+
+function sessionDurationCalculation(average: any) {
+  average = average / 1000;
+
+  const hours = Math.floor(average / 3600);
+  const minutes = Math.floor((average % 3600) / 60);
+  const formattedHrs = String(hours).padStart(2, "0");
+  const formattedMins = String(minutes).padStart(2, "0");
+
+  return `${formattedHrs}h ${formattedMins}m`;
 }
 
 watch(

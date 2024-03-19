@@ -11,12 +11,12 @@
       </div>
       <div>
         <!-- @vue-ignore -->
-        <Overview :activeView="activeView" :statistics="winWinStatistic" :isLoading="isLoading" />
+        <Overview :activeView="activeView" :statistics="retroStatistic" :isLoading="isLoading" />
       </div>
 
       <div class="chart">
         <!-- @vue-ignore -->
-        <Charts :height="400" :chartData="winWinChart" :query="query" :dateView="view" />
+        <Charts :height="400" :statistics="retroStatistic" :chartData="retroChart" :query="query" :dateView="view" />
       </div>
 
       <div class="pt-0">
@@ -106,7 +106,7 @@
                 </div>
               </td>
               <td class="border-r border-b text-base text-center py-2 px-4" @click="toggleView(row)">
-                average time display
+                {{ sessionDurationCalculation(row.average_session_duration) }}
               </td>
               <td class="border-r border-b text-base text-center py-2 px-4" @click="toggleView(row)">
                 <Action :retrospective="row" @removed="reload" />
@@ -198,7 +198,8 @@ const query = ref({
     'schedule',
     'latestSession',
   ],
-  eager_load_counts: ['retrospectiveUsers', 'retrospectiveActionItems']
+  eager_load_counts: ['retrospectiveUsers', 'retrospectiveActionItems'],
+  average_session_duration: true
 })
 
 
@@ -220,8 +221,8 @@ const sortFilter = computed(() => [
   { label: 'Schedule', value: 'schedule' }
 ])
 
-const winWinStatistic = computed(() => retrospectiveStore().statisticNumbers)
-const winWinChart = computed(() => retrospectiveStore().statisticCharts)
+const retroStatistic = computed(() => retrospectiveStore().statisticNumbers)
+const retroChart = computed(() => retrospectiveStore().statisticCharts)
 
 // prev range for query
 const prevRange = computed(() => {
@@ -380,6 +381,17 @@ function reload() {
 
 function retroImage(retro: any) {
   return retro.retrospective_format?.img || '/images/placeholder-image.png'
+}
+
+function sessionDurationCalculation(average: any) {
+  average = average / 1000;
+
+  const hours = Math.floor(average / 3600);
+  const minutes = Math.floor((average % 3600) / 60);
+  const formattedHrs = String(hours).padStart(2, "0");
+  const formattedMins = String(minutes).padStart(2, "0");
+
+  return `${formattedHrs}h ${formattedMins}m`;
 }
 
 watch(

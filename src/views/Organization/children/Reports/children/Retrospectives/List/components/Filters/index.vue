@@ -13,6 +13,10 @@
         @checked="filterSelection" staticData />
     </div>
     <div class="filter mr-3">
+      <FilterHolder :filterHeader="'Frequencies'" :filterDefault="'All Frequencies'" :filterCode="'frequencies'"
+        @checked="filterSelection" staticData />
+    </div>
+    <div class="filter mr-3">
       <FilterHolder :filterHeader="'Formats'" :filterDefault="'All Retrospective Formats'" :filterCode="'formats'"
         @checked="filterSelection" staticData />
     </div>
@@ -87,11 +91,11 @@ function filterSelection(val: any[], code: string) {
     'members': 'user_ids',
     'facilitators': 'facilitator_ids',
     'coaches': 'leadership_coach_ids',
-    'clients': 'client_ids',
-    'departments': 'department_ids',
-    'frequencies': 'frequencies',
+    // 'clients': 'client_ids',
+    // 'departments': 'department_ids',
     'statuses': 'statuses',
-    'report_types': 'report_types'
+    'frequencies': 'frequencies',
+    'formats': 'formats'
   };
 
   const queryKey: string | undefined = queryKeysMap[code];

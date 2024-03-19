@@ -38,7 +38,7 @@
           @checked="filterSelection" staticData />
       </div>
       <div class="filter mr-3">
-        <FilterHolder :filterHeader="'Report Types'" :filterDefault="'All Report Types'" :filterCode="'report_types'"
+        <FilterHolder :filterHeader="'Review Types'" :filterDefault="'All Review Types'" :filterCode="'review_types'"
           @checked="filterSelection" staticData />
       </div>
     </div>
@@ -107,7 +107,7 @@ function filterSelection(val: any[], code: string) {
     'departments': 'department_ids',
     'frequencies': 'frequencies',
     'statuses': 'statuses',
-    'report_types': 'report_types'
+    'review_types': 'review_types'
   };
 
   const queryKey: string | undefined = queryKeysMap[code];
@@ -125,7 +125,7 @@ function filterSelection(val: any[], code: string) {
 }
 
 function customDateFilter(value: any) {
-  props.query.session_date_range = JSON.stringify({
+  props.query.review_date_range = JSON.stringify({
     "from": value.start_date,
     "to": value.end_date
   })
@@ -161,11 +161,11 @@ watch([() => view.value, () => winWinReportStore().startOfWeek, () => winWinRepo
       toDate = endOfYear(winWinReportStore().endOfYear);
       break;
     default:
-      delete props.query.session_date_range;
+      delete props.query.review_date_range;
       return;
   }
 
-  props.query.session_date_range = JSON.stringify({
+  props.query.review_date_range = JSON.stringify({
     "from": format(fromDate, 'yyyy-MM-dd'),
     "to": format(toDate, 'yyyy-MM-dd')
   });

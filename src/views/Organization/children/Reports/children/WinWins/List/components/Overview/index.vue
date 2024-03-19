@@ -34,7 +34,7 @@
       :activeView="activeView">
       <div class="flex items-center justify-end" :style="{ columnGap: '5px' }">
         <Fa :icon="['fal', 'info-circle']" class="text-primary" v-tippy="{
-      content: `<div class='text-center text-sm'></div>`,
+      content: `<div class='text-center text-sm'>Coming Soon</div>`,
       placement: 'bottom'
     }" />
         <span class="card-desc-xs"> Re-scheduled WIN:WIN </span>
@@ -44,7 +44,7 @@
       :activeView="activeView">
       <div class="flex items-center justify-end" :style="{ columnGap: '5px' }">
         <Fa :icon="['fal', 'info-circle']" class="text-primary" v-tippy="{
-      content: `<div class='text-center text-sm'></div>`,
+      content: `<div class='text-center text-sm'>Coming Soon</div>`,
       placement: 'bottom'
     }" />
         <span class="card-desc-xs"> Meetings with action items </span>
@@ -91,17 +91,14 @@ const props = defineProps({
 const previousData = computed<any>(() => winWinReportStore().previousStatisticNumbers)
 
 const getStatsAverageSession = computed(() => {
-  const hours = Math.floor(
-    props.statistics?.average_session_duration / 3600
-  );
-  const minutes = Math.floor(
-    (props.statistics?.average_session_duration % 3600) / 60
-  );
+  const average = props.statistics?.average_session_duration / 1000;
+  const hours = Math.floor(average / 3600);
+  const minutes = Math.floor((average % 3600) / 60);
   const formattedHrs = String(hours).padStart(2, "0");
   const formattedMins = String(minutes).padStart(2, "0");
 
   return `${formattedHrs}h ${formattedMins}m`;
-})
+});
 
 const getPrevConducted = computed(() => {
   // @ts-ignore

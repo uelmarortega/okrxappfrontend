@@ -138,7 +138,7 @@ const statuses = ref([
   },
 ])
 
-const reportTypes = ref([
+const reviewTypes = ref([
   {
     value: "No Cadence/Out-of-Period Review",
     name: "No candence/Out-of-Period Review",
@@ -163,6 +163,41 @@ const reportTypes = ref([
     value: "Annual Performance Review",
     name: "Annual Performance Review",
   },
+])
+
+const retroFormats = ref([
+  {
+    value: "GoTeam Retro",
+    name: "GoTeam Retro",
+  },
+  {
+    value: "Start, Stop, Continue",
+    name: "Start, Stop, Continue",
+  },
+  {
+    value: "What went well?",
+    name: "What went well?",
+  },
+  {
+    value: "4Ls",
+    name: "4Ls",
+  },
+  {
+    value: "Glad, Sad, Mad",
+    name: "Glad, Sad, Mad",
+  },
+  {
+    value: "Annual Performance Review",
+    name: "Annual Performance Review",
+  },
+  {
+    value: "The Voyage",
+    name: "The Voyage",
+  },
+  {
+    value: "Childhood Blocks",
+    name: "Childhood Blocks",
+  }
 ])
 
 const searchInput = ref('')
@@ -251,8 +286,10 @@ const baseStaticFilter = computed(() => {
     return statuses.value
   } else if (props.filterCode == 'frequencies') {
     return frequencies.value
-  } else if (props.filterCode == 'report_types') {
-    return reportTypes.value
+  } else if (props.filterCode == 'review_types') {
+    return reviewTypes.value
+  } else if (props.filterCode == 'formats') {
+    return retroFormats.value
   }
   return;
 })

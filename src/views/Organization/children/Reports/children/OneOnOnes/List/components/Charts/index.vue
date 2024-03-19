@@ -21,7 +21,6 @@
         <!-- Bar 3 -->
         <div class="bg-gray-100 h-[358px] w-[200px]"></div>
       </div>
-
     </div>
   </div>
 </template>
@@ -133,6 +132,17 @@ const chartDataRef = ref<ChartData>({
 const inProgress = computed(() => props.chartData?.map((i: any) => i?.in_progress))
 const missed = computed(() => props.chartData?.map((i: any) => i?.missed))
 const completed = computed(() => props.chartData?.map((i: any) => i?.completed))
+const avgSessionDuration = computed(() => props.chartData?.map((i: any) => i?.average_session_duration))
+const totalAverageSessionDuration = computed(() => {
+  const average = props.statistics?.average_session_duration / 1000;
+  const hours = Math.floor(average / 3600);
+  const minutes = Math.floor((average % 3600) / 60);
+  const formattedHrs = String(hours).padStart(2, "0");
+  const formattedMins = String(minutes).padStart(2, "0");
+
+  return `${formattedHrs}h ${formattedMins}m`;
+})
+
 
 const chartOptions = computed<any>(() => ({
   maintainAspectRatio: false,
@@ -180,19 +190,21 @@ const chartOptions = computed<any>(() => ({
         },
         footer: function (tooltipItems: any) {
           const datasetIndex = tooltipItems[0].datasetIndex;
-          if (datasetIndex === 1) {
-            const conducted = props.chartData[tooltipItems[0].dataIndex].completed;
-            const scheduled = props.chartData[tooltipItems[0].dataIndex].in_progress + props.chartData[tooltipItems[0].dataIndex].missed;
-            const attendanceRate = (conducted / scheduled * 100).toFixed(2) + '%'; // Calculate attendance rate
-            const averageDuration = ''; // You need to calculate average duration here
-            return `Scheduled Meetings: ${scheduled}\nAttendance Rate: ${attendanceRate}\nAverage Duration: ${averageDuration}`;
-          } else if (datasetIndex === 2) {
-            const missed = props.chartData[tooltipItems[0].dataIndex].missed;
-            const scheduled = props.chartData[tooltipItems[0].dataIndex].in_progress + props.chartData[tooltipItems[0].dataIndex].completed;
-            const missRate = (missed / scheduled * 100).toFixed(2) + '%'; // Calculate miss rate
-            return `Scheduled Meetings: ${scheduled}\nMiss Rate: ${missRate}`;
+          if (props.dateView == 'all-time') {
+            if (datasetIndex === 1) {
+              const conducted = props.chartData[tooltipItems[0].dataIndex].completed;
+              const scheduled = props.chartData[tooltipItems[0].dataIndex].in_progress + props.chartData[tooltipItems[0].dataIndex].completed + props.chartData[tooltipItems[0].dataIndex].missed;
+              const attendanceRate = (conducted / scheduled * 100).toFixed(2) + '%'; // Calculate attendance rate
+              const averageDuration = props.dateView == 'all-time' ? totalAverageSessionDuration.value : '';
+              return `Scheduled Meetings: ${scheduled}\nAttendance Rate: ${attendanceRate}\nAverage Duration: ${averageDuration}`;
+            } else if (datasetIndex === 2) {
+              const missed = props.chartData[tooltipItems[0].dataIndex].missed;
+              const scheduled = props.chartData[tooltipItems[0].dataIndex].in_progress + props.chartData[tooltipItems[0].dataIndex].completed + props.chartData[tooltipItems[0].dataIndex].missed;
+              const missRate = (missed / scheduled * 100).toFixed(2) + '%'; // Calculate miss rate
+              return `Scheduled Meetings: ${scheduled}\nMiss Rate: ${missRate}`;
+            }
+            return '';
           }
-          return '';
         }
       }
     }
@@ -216,6 +228,27 @@ function toggleDataset() {
   chartDataRef.value = { ...chartDataRef.value, datasets: datasets };
 }
 
+function getAverageSessionDuration(perDateDuration: number, perTotalCount: number) {
+  const data = perDateDuration / perTotalCount
+  const average = data / 1000;
+  const hours = Math.floor(average / 3600);
+  const minutes = Math.floor((average % 3600) / 60);
+  const formattedHrs = String(hours).padStart(2, "0");
+  const formattedMins = String(minutes).padStart(2, "0");
+
+  return `${formattedHrs}h ${formattedMins}m`;
+}
+
+function getAverageSessionDurationByDay(perDateDuration: number) {
+  const average = perDateDuration / 1000;
+  const hours = Math.floor(average / 3600);
+  const minutes = Math.floor((average % 3600) / 60);
+  const formattedHrs = String(hours).padStart(2, "0");
+  const formattedMins = String(minutes).padStart(2, "0");
+
+  return `${formattedHrs}h ${formattedMins}m`;
+}
+
 onBeforeMount(() => {
   chartLoader.value = true
   // @vue-ignore
@@ -223,101 +256,155 @@ onBeforeMount(() => {
 });
 
 
-watch([inProgress, missed, completed], ([inProgressValue, missedValue, completedValue]) => {
+watch([inProgress, missed, completed, avgSessionDuration], ([inProgressValue, missedValue, completedValue]) => {
   chartLoader.value = true
 
-  if (props.dateView == 'quarter') {
-    const groupedData = props.chartData?.reduce((acc, cur) => {
-      const monthYear = format(new Date(cur.session_date), "MMMM, yyyy");
-      if (!acc[monthYear]) {
-        acc[monthYear] = { inProgress: 0, missed: 0, completed: 0 };
+  // QUARTER AND YEAR
+  if (props.dateView == 'quarter' || props.dateView == 'year') {
+    const groupedByMonth = props.chartData.reduce((groups, item) => {
+      const date = new Date(item.session_date);
+      const year = date.getFullYear();
+      const month = date.toLocaleString("default", { month: "long" });
+      const key = `${month} ${year}`;
+
+      if (!groups[key]) {
+        groups[key] = {
+          month: `${month} ${year}`,
+          inProgress: 0,
+          missed: 0,
+          completed: 0,
+          avgSessionDuration: 0,
+          count: 0,
+        };
       }
-      acc[monthYear].inProgress += cur.in_progress;
-      acc[monthYear].missed += cur.missed;
-      acc[monthYear].completed += cur.completed;
-      return acc;
+
+      groups[key].inProgress += parseFloat(item.in_progress);
+      groups[key].missed += parseFloat(item.missed);
+      groups[key].completed += parseFloat(item.completed);
+      groups[key].avgSessionDuration += parseFloat(item.average_session_duration);
+      groups[key].count++;
+
+      return groups;
     }, {});
 
-    // Sort the keys (quarters) based on their chronological order
-    const sortedKeys = Object.keys(groupedData).sort((a, b) => {
-      const dateA = new Date(a);
-      const dateB = new Date(b);
-      // @ts-ignore
-      return dateA - dateB;
-    });
+    // @ts-ignore
+    const labels = [];
+    const inProgressTotals = [];
+    const completedTotals = [];
+    const missedTotals = [];
+    const averageSessionDurationTotals = [];
 
-    chartDataRef.value.labels = sortedKeys;
-    chartDataRef.value.datasets[0].data = sortedKeys.map(key => groupedData[key].inProgress);
-    chartDataRef.value.datasets[1].data = sortedKeys.map(key => groupedData[key].completed);
-    chartDataRef.value.datasets[2].data = sortedKeys.map(key => groupedData[key].missed);
+    const countsByMonth = {};
 
-  } else if (props.dateView == 'week' || props.dateView == 'month' || props.dateView == 'custom') {
-    chartDataRef.value.labels = props.chartData?.map((i: any) => format(new Date(i.session_date), "EEE, dd MMM yyyy"));
-  } else if (props.dateView == 'year') {
+    for (const key in groupedByMonth) {
+      if (Object.prototype.hasOwnProperty.call(groupedByMonth, key)) {
+        const monthData = groupedByMonth[key];
+        const month = monthData.month.split(" ")[0]; // Extract month name
 
-    const groupedData = props.chartData?.reduce((acc, cur) => {
-      const monthYear = format(new Date(cur.session_date), "MMMM yyyy");
-      if (!acc[monthYear]) {
-        acc[monthYear] = { inProgress: 0, missed: 0, completed: 0 };
+        // @ts-ignore
+        if (!countsByMonth[month]) {
+          // @ts-ignore
+          countsByMonth[month] = 0;
+        }
+        // @ts-ignore
+        countsByMonth[month] += monthData.count;
+
+        labels.push(monthData.month);
+        inProgressTotals.push(monthData.inProgress);
+        completedTotals.push(monthData.completed);
+        missedTotals.push(monthData.missed);
+        averageSessionDurationTotals.push(monthData.avgSessionDuration, monthData.count)
       }
-      acc[monthYear].inProgress += cur.in_progress;
-      acc[monthYear].missed += cur.missed;
-      acc[monthYear].completed += cur.completed;
-      return acc;
-    }, {});
-
-    // Initialize an array with months to ensure ordering
-    const months = [
-      "January", "February", "March", "April", "May", "June",
-      "July", "August", "September", "October", "November", "December"
-    ];
-
-    const yearMonthsData = <any>{};
-
-    // Initialize year months data
-    Object.keys(groupedData).forEach(key => {
-      const [month, year] = key.split(" ");
-      if (!yearMonthsData[year]) {
-        yearMonthsData[year] = {};
-      }
-      yearMonthsData[year][month] = groupedData[key];
-    });
-
-    // Prepare labels and data
-    const labels = <any>[];
-    const datasetsData = [[], [], []];
-
-    Object.keys(yearMonthsData).forEach(year => {
-      months.forEach(month => {
-        const monthYearKey = `${month} ${year}`;
-        labels.push(monthYearKey);
-        const data = yearMonthsData[year][month] || { inProgress: 0, missed: 0, completed: 0 };
-        // @ts-ignore
-        datasetsData[0].push(data.inProgress);
-        // @ts-ignore
-        datasetsData[1].push(data.completed);
-        // @ts-ignore
-        datasetsData[2].push(data.missed);
-      });
-    });
+    }
 
     chartDataRef.value.labels = labels;
-    chartDataRef.value.datasets[0].data = datasetsData[0];
-    chartDataRef.value.datasets[1].data = datasetsData[1];
-    chartDataRef.value.datasets[2].data = datasetsData[2];
-  } else {
-    chartDataRef.value.labels = ["All-Time"]
+    chartDataRef.value.datasets[0].data = inProgressTotals;
+    chartDataRef.value.datasets[1].data = completedTotals;
+    chartDataRef.value.datasets[2].data = missedTotals;
+
+    // @ts-ignore
+    chartOptions.value.plugins.tooltip.callbacks.footer = function (tooltipItems) {
+      const datasetIndex = tooltipItems[0].datasetIndex;
+      // @ts-ignore
+      const quarterKey = labels[tooltipItems[0].dataIndex];
+      const quarterData = groupedByMonth[quarterKey];
+      const scheduled = quarterData.inProgress + quarterData.missed + quarterData.completed;
+
+      if (datasetIndex === 1) {
+        // @ts-ignore
+        const averageDuration = getAverageSessionDuration(quarterData.avgSessionDuration, countsByMonth[quarterKey.split(" ")[0]] // Pass the count for this quarter to the function
+        );
+        const attendanceRate = (quarterData.completed / scheduled * 100).toFixed(2) + '%';
+        return `Scheduled Meetings: ${scheduled}\nAttendance Rate: ${attendanceRate}\nAverage Duration: ${averageDuration}`;
+      } else if (datasetIndex === 2) {
+        const missed = quarterData.missed;
+        const missRate = (missed / scheduled * 100).toFixed(2) + '%'; // Calculate miss rate
+        return `Scheduled Meetings: ${scheduled}\nMiss Rate: ${missRate}`;
+      }
+      return '';
+    };
+
   }
 
+  // MONTH, WEEK, CUSTOM
+  else if (props.dateView == 'week' || props.dateView == 'month' || props.dateView == 'custom') {
+    chartDataRef.value.labels = props.chartData?.map((i: any) => format(new Date(i.session_date), "EEE, dd MMM yyyy"));
 
-  // @ts-ignore
-  chartDataRef.value.datasets[0].data = inProgressValue;
-  // @ts-ignore
-  chartDataRef.value.datasets[1].data = completedValue;
-  // @ts-ignore
-  chartDataRef.value.datasets[2].data = missedValue;
+    // @ts-ignore
+    chartDataRef.value.datasets[0].data = inProgressValue;
+    // @ts-ignore
+    chartDataRef.value.datasets[1].data = completedValue;
+    // @ts-ignore
+    chartDataRef.value.datasets[2].data = missedValue;
+    // @ts-ignore
+    chartOptions.value.plugins.tooltip.callbacks.footer = function (tooltipItems) {
+      const datasetIndex = tooltipItems[0].datasetIndex;
+      if (datasetIndex === 1) {
 
+        const conducted = props.chartData[tooltipItems[0].dataIndex].completed;
+        const scheduled = props.chartData[tooltipItems[0].dataIndex].in_progress + props.chartData[tooltipItems[0].dataIndex].completed + props.chartData[tooltipItems[0].dataIndex].missed;
+        const attendanceRate = (conducted / scheduled * 100).toFixed(2) + '%'; // Calculate attendance rate
+        const averageDuration = getAverageSessionDurationByDay(props.chartData[tooltipItems[0].dataIndex].average_session_duration);
+        return `Scheduled Meetings: ${scheduled}\nAttendance Rate: ${attendanceRate}\nAverage Duration: ${averageDuration}`;
+      } else if (datasetIndex === 2) {
+        const missed = props.chartData[tooltipItems[0].dataIndex].missed;
+        const scheduled = props.chartData[tooltipItems[0].dataIndex].in_progress + props.chartData[tooltipItems[0].dataIndex].completed + props.chartData[tooltipItems[0].dataIndex].missed;
+        const missRate = (missed / scheduled * 100).toFixed(2) + '%'; // Calculate miss rate
+        return `Scheduled Meetings: ${scheduled}\nMiss Rate: ${missRate}`;
+      }
+      return '';
+    };
 
+  } else {
+    // ALL TIME
+    chartDataRef.value.labels = ["All-Time"]
+
+    // @ts-ignore
+    chartDataRef.value.datasets[0].data = inProgressValue;
+    // @ts-ignore
+    chartDataRef.value.datasets[1].data = completedValue;
+    // @ts-ignore
+    chartDataRef.value.datasets[2].data = missedValue;
+    // @ts-ignore
+    chartOptions.value.plugins.tooltip.callbacks.footer = function (tooltipItems) {
+      const datasetIndex = tooltipItems[0].datasetIndex;
+      if (datasetIndex === 1) {
+
+        const conducted = props.chartData[tooltipItems[0].dataIndex].completed;
+        const scheduled = props.chartData[tooltipItems[0].dataIndex].in_progress + props.chartData[tooltipItems[0].dataIndex].completed + props.chartData[tooltipItems[0].dataIndex].missed;
+        const attendanceRate = (conducted / scheduled * 100).toFixed(2) + '%'; // Calculate attendance rate
+        const averageDuration = totalAverageSessionDuration.value;
+        return `Scheduled Meetings: ${scheduled}\nAttendance Rate: ${attendanceRate}\nAverage Duration: ${averageDuration}`;
+
+      } else if (datasetIndex === 2) {
+        const missed = props.chartData[tooltipItems[0].dataIndex].missed;
+        const scheduled = props.chartData[tooltipItems[0].dataIndex].in_progress + props.chartData[tooltipItems[0].dataIndex].completed + props.chartData[tooltipItems[0].dataIndex].missed;
+        const missRate = (missed / scheduled * 100).toFixed(2) + '%'; // Calculate miss rate
+        return `Scheduled Meetings: ${scheduled}\nMiss Rate: ${missRate}`;
+      }
+      return '';
+    };
+  }
 
   setTimeout(() => {
     chartLoader.value = false
