@@ -57,6 +57,7 @@ import CustomKeyDownHandler from '@/lib/Tiptap/extensions/CustomKeyDownHandler'
 import handleDrop from '@/lib/Tiptap/HandleDrop';
 import handlePaste from '@/lib/Tiptap/HandlePaste';
 import ImageResize from 'tiptap-extension-resize-image';
+import PlaceholderPlugin from '@/lib/Tiptap/plugins/PlaceholderPlugin'
 
 const emits = defineEmits(['update:modelValue', 'focus', 'blur'])
 const props = defineProps({
@@ -106,6 +107,8 @@ function focus() {
 onMounted(() => {
   initFlowbite()
 
+  const placeholderPlugin = PlaceholderPlugin()
+
   editor.value = new Editor({
     content: props.modelValue,
     extensions: [
@@ -145,9 +148,11 @@ onMounted(() => {
     },
     editorProps: {
       handleDrop: handleDrop,
-      handlePaste: handlePaste,
+      handlePaste: (view: any, event: any, slice: any) => handlePaste(view, event, slice, placeholderPlugin),
     },
   })
+
+  editor.value.registerPlugin(placeholderPlugin)
 })
 
 onBeforeUnmount(() => {
