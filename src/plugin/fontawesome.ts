@@ -206,7 +206,6 @@ import {
   faCalendarPen as faCalendarPenSolid,
   faUser as faUserSolid,
   faComment as faCommentSolid,
-  faStar as faStarSolid,
 } from '@fortawesome/pro-solid-svg-icons'
 
 import {
