@@ -34,7 +34,6 @@
   </div>
 </template>
 
-import type { end } from '@popperjs/core'
 <script setup lang="ts">
 //npm dependencies
 import { ref, computed, watch } from 'vue'

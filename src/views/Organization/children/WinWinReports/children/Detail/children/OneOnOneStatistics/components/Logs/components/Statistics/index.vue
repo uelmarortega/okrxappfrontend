@@ -72,7 +72,7 @@ const props = defineProps({
 
 
 const scope = ref({
-  scope: 'quarterly',
+  scope: 'all',
   year: null,
   quarter: null,
   start_date: null,
