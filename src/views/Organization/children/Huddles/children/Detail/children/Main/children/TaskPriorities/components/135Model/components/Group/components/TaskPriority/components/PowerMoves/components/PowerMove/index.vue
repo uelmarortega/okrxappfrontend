@@ -1,7 +1,7 @@
 <template>
   <div class="power-move border border-gray-200 rounded text-sm bg-light point-this">
     <div>
-      <ObjectiveKeyResult ref="ObjectiveKeyResult" :statement="statement" v-if="okrxHistory.type == 'okr'" />
+      <ObjectiveKeyResult ref="ObjectiveKeyResult" :statement="statement" v-if="okrxHistory?.type == 'okr'" />
       <XFactor ref="XFactor" :statement="statement" v-else />
     </div>
   </div>
@@ -28,10 +28,10 @@ const props = defineProps({
 const okrxHistory = ref()
 const okrx: any = computed(() => okrxStore().entries.find(i => i.okrx_id === props.powerMove.okrx_id))
 const statement = computed(() => {
-  if (okrxHistory?.value.type == 'okr') {
-    return okrxHistory.value.objective_statement
+  if (okrxHistory?.value?.type == 'okr') {
+    return okrxHistory.value?.objective_statement
   } else {
-    return okrxHistory.value.xfactor_statement
+    return okrxHistory.value?.xfactor_statement
   }
 })
 

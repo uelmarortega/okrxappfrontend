@@ -17,7 +17,8 @@
       </div>
     </div>
     <div v-if="isLoaded" class="grow">
-      <RickTextEditor v-if="reportOutWin" :debounce="1000" @change="handleUpdated" autoScroll v-model="form.text" class="h-full">
+      <RickTextEditor v-if="reportOutWin" :debounce="1000" @change="handleUpdated" autoScroll v-model="form.text"
+        class="h-full">
         <template #appendToolbar>
           <div v-if="form.busy" class="flex mr-5 items-center">
             <Spinner class="mr-2" />
@@ -127,6 +128,11 @@ onMounted(() => {
 watch(() => reportOutWin.value?.text, () => {
   if (reportOutWin.value) {
     form.value.text = reportOutWin.value.text
+  }
+}, { immediate: true })
+watch(() => reportOutWin.value, () => {
+  if (reportOutWin.value?.text == undefined && reportOutWin.value) {
+    reportOutWinStore().find(reportOutWin.value.report_out_win_id, {}, null, true)
   }
 }, { immediate: true })
 watch(() => [props.reportOutReporter.reporter_id, props.reportOutReporter.reporter_type], () => {

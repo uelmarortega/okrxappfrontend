@@ -33,7 +33,11 @@ export default {
         }
       }
     })
-    app.directive('admin', (el: any, binding: { value: string }, vnode: VNode) => {
+    app.directive('admin', (el: any, binding: { value: any }, vnode: VNode) => {
+      if ((Object.prototype.hasOwnProperty.call(binding, 'value')) && binding.value === false) {
+        return
+      }
+
       if (usePermission().isAdmin()) {
         if (vnode.el) {
           vnode.el.hidden = false

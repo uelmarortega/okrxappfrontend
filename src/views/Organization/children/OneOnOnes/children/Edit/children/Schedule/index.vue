@@ -6,11 +6,13 @@
         Date, time and frequency that the 1on1 is happening
       </div>
       <div class="space-y-2">
-        <label for="date_time" class="text-[.875rem] leading-normal text-gray-600 font-normal">
-          Time
-        </label>
         <div class="flex items-start space-x-2" id="date_time">
-          <TimeSelect @change="updateSchedule" v-model:start-time="form.start_time" v-model:end-time="form.end_time" />
+          <div class="">
+            <DatePicker @dayClick="updateSchedule" :form="form" field="start_date" :expanded="false" :min-date="new Date(form.start_date)" />
+          </div>
+          <div class="">
+            <TimeSelect @change="updateSchedule" v-model:start-time="form.start_time" v-model:end-time="form.end_time" />
+          </div>
         </div>
       </div>
       <div class="space-y-2">
@@ -26,6 +28,7 @@
           </label>
           <DatePicker id="start_date" @dayClick="updateSchedule" :form="form" field="start_date" :min-date="new Date()" />
         </div>
+        <IntegrationModal :scheduleId="schedule.schedule_id"/>
       </div>
     </div>
     <CreateSchedule v-else-if="oneOnOne" :oneOnOne="oneOnOne" />
@@ -45,6 +48,7 @@ import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 import TimeSelect from '@/components/atomic-design/molecules/TimeSelect.vue'
 import Frequency from '@/components/atomic-design/molecules/Frequency.vue'
 import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
+import IntegrationModal from '@/components/atomic-design/molecules/Schedule/IntegrationModal.vue'
 
 // relative components
 import CreateSchedule from './components/CreateSchedule.vue'

@@ -96,7 +96,7 @@ function fetchRetrospective() {
         'retrospectiveUsers.user.positions',
         'retrospectiveHuddles.huddle.huddleUsers',
         'retrospectiveFormat.retrospectiveTabs',
-        'schedule'
+        'schedule.scheduleIntegrations'
       ]
     })
     .then((retrospective: any) => {
