@@ -41,14 +41,14 @@
                         <span>Or</span>
                     </div>
                     <div class="px-5 pt-[50px] flex justify-center" >
-                        <Button type="button" class="py-1 px-2 bg-blue-600 text-white rounded-full text-sm" @click="create = false">
+                        <button type="button" class="py-1 px-2 bg-blue-600 text-white rounded-full text-sm" @click="create = false">
                             Create New Team
-                        </Button>
+                        </button>
                     </div>
                 </div>           
             </div>
             <div class="flex w-full justify-end p-2" @click="submit">
-                <button class="bg-green-500 py-1 px-5 rounded-full text-white flex" >
+                <button type="button" class="bg-green-500 py-1 px-5 rounded-full text-white flex" >
                     <CheckMark/>
                     <span class="mt-[3px]">
                         {{form.busy || formExisting.busy ? 'Saving...' : 'Save'}}
@@ -90,7 +90,7 @@ const create = ref(false)
 const huddle = ref<any>(null)
 
 const unickZoom = computed(() => {
-    return goalCanvasStore().unick_zoom
+    return goalCanvasStore().unickZoom
 })
 
 function show(){
@@ -157,9 +157,10 @@ const formExisting = ref<Form>(
 )
 
 function submit(){
-    props.parentHuddle.expand = true
+  
     if(!create.value){
         if(props.parentHuddle){
+            props.parentHuddle.expand = true
             form.value.parent_id = props.parentHuddle.huddle_id
             form.value.sort = props.parentHuddle.child_teams.length > 0 ? props.parentHuddle.child_teams[props.parentHuddle.child_teams.length-1].sort+1: 0
         }else{
@@ -167,7 +168,7 @@ function submit(){
         }
         form.value.name = form.value.team_name + 'Huddle'
         huddleStore().post(form.value).then((data:any) => {
-            goalCanvasStore().current_item = data
+            goalCanvasStore().currentItem = data
             if(!data.parent_id){
                 goalCanvasStore().topLevelTeams.push(data)
                 goalCanvasStore().topLevelTeams.sort((a:any,b:any) => a.sort - b.sort)
@@ -180,6 +181,7 @@ function submit(){
         })
     }else{
         if(props.parentHuddle){
+            props.parentHuddle.expand = true
             formExisting.value.parent_id = props.parentHuddle.huddle_id
             formExisting.value.sort = props.parentHuddle.child_teams.length > 0 ? props.parentHuddle.child_teams[props.parentHuddle.child_teams.length-1].sort+1: 0
         }else{
@@ -187,7 +189,7 @@ function submit(){
         }
         huddleStore().patch(huddle.value?.huddle_id,formExisting.value).then((data:any) => {
             goalCanvasStore().fetchHierarchy({})
-            goalCanvasStore().current_item = data
+            goalCanvasStore().currentItem = data
             if(!data.parent_id){
                 goalCanvasStore().topLevelTeams.push(data)
                 goalCanvasStore().topLevelTeams.sort((a:any,b:any) => a.sort - b.sort)
@@ -198,7 +200,9 @@ function submit(){
             hide()
             zoomTeam(data)
         })
-    } 
+    }
+    formExisting.value.reset()
+    form.value.reset() 
 }
 
 function zoomTeam(data:any) {
