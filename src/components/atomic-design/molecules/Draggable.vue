@@ -25,7 +25,7 @@
       <div
         v-if="!hideHandle && sort"
         :class="handleButtonTop ? '' : 'translate-y-[-50%] top-[50%]'"
-        :style="{ top: handleButtonTop }"
+        :style="{ top: handleButtonTop, left: handleButtonLeft }"
         class="active:cursor-grabbing cursor-grab hidden handle default-handle absolute bg-white rounded border translate-x-[-50%] p-[2px]"
       >
         <Fa :icon="['fas', 'grip-dots-vertical']" />
@@ -86,6 +86,9 @@ const props = defineProps({
   },
   handleButtonTop: {
     type: String
+  },
+  handleButtonLeft: {
+    type: String,
   },
   orientation: {
     type: String,

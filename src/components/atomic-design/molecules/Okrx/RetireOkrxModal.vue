@@ -63,6 +63,9 @@ import { Spinner, Checkbox } from 'flowbite-vue'
 // composables
 import useFullNamePreview from '@/composables/utils/Okrx/Lag/useFullNamePreview'
 
+// stores
+import { okrxStore } from '@/stores/okrx/okrx'
+
 // types
 import type { Okrx } from '@/types/Okrx/Okrx'
 
@@ -71,7 +74,6 @@ import Modal from '@/components/atomic-design/molecules/Modal.vue'
 import Button from '@/components/atomic-design/atoms/Button.vue'
 import XFactorIcon from '@/components/atomic-design/atoms/icons/okrx/XFactor.vue'
 import KeyResult from '../../atoms/icons/okrx/KeyResult.vue'
-import { okrxStore } from '@/stores/okrx/okrx'
 import Status from '@/enum/modules/okrx/Status'
 
 const props = defineProps({

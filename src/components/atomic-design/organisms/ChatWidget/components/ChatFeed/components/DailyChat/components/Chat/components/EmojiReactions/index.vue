@@ -9,7 +9,7 @@
     </span>
     <span class="text-xs mx-1" v-if="emojiReactionCount.reactorsCount >= 3 || emojiReactionCount.uniqueEmojisCount >= 3">{{ emojiReactionCount.reactorsCount }}</span>
     <div
-      class="bg-white text-black absolute m-2 p-2 shadow-sm w-48 max-h-20 overflow-y-auto z-30 rounded-md bg-opacity-90 text-sm bottom-3 hidden group-hover:block">
+      class="bg-white text-black absolute m-2 p-2 shadow-sm w-48 max-h-20 overflow-y-auto z-[1000] rounded-md bg-opacity-90 text-sm bottom-3 hidden group-hover:block">
       <p v-for="emoji in emojiReactionCount.emojiReactionCount" :key="emoji.custom_emoji_id">
         <span v-for="name in emoji.users" :key="name" class="flex">
           <!-- @vue-ignore -->

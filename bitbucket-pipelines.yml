@@ -13,7 +13,9 @@ definitions:
     - step: &build
         name: Build
         script:
+          - export NODE_OPTIONS=--max-old-space-size=6144
           - cp .env.pipeline .env
+          - export NODE_OPTIONS=--max-old-space-size=6144
           - npm run build
 
 
@@ -33,6 +35,7 @@ pipelines:
           script:
             - cp .npmrc.pipeline .npmrc
             - cp .env.pipeline .env
+            - export NODE_OPTIONS=--max-old-space-size=6144
             - npm run build
             - pipe: atlassian/aws-s3-deploy:1.1.0
               variables:
@@ -58,6 +61,7 @@ pipelines:
           script:
             - cp .npmrc.pipeline .npmrc
             - cp .env.pipeline .env
+            - export NODE_OPTIONS=--max-old-space-size=6144
             - npm run build
             - pipe: atlassian/aws-s3-deploy:1.1.0
               variables:
@@ -83,6 +87,7 @@ pipelines:
           script:
             - cp .npmrc.pipeline .npmrc
             - cp .env.pipeline .env
+            - export NODE_OPTIONS=--max-old-space-size=6144
             - npm run build
             - pipe: atlassian/aws-s3-deploy:1.1.0
               variables:

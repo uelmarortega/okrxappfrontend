@@ -1,12 +1,17 @@
 <template>
-  <div class="mt-3">
-    <!-- @vue-ignore -->
-    <Session :session="session" v-for="session in computedOneOnOneSessions" :key="session" />
-    <div v-if="currentPage < lastPage" class="text-center">
-      <button v-if="!busy" class="text-muted text-gray-500 underline" @click="loadMore()">{{ leftToLoad }}
-        more</button>
+  <div>
+    <div class="flex justify-end w-full p-2">
+      <ButtonGroup v-model="initialSelection" :options="selections" size="sm" class="h-[30px]" />
     </div>
-    <LoaderPlaceholder v-if="busy" />
+    <div class="mt-3">
+      <!-- @vue-ignore -->
+      <Session :session="session" v-for="session in computedOneOnOneSessions" :key="session" />
+      <div v-if="currentPage < lastPage" class="text-center" v-tippy="'Note: Show more includes all statuses'">
+        <button v-if="!busy" class="text-muted text-gray-500 underline" @click="loadMore()">{{ leftToLoad }}
+          more</button>
+      </div>
+      <LoaderPlaceholder v-if="busy" />
+    </div>
   </div>
 </template>
 
@@ -22,6 +27,7 @@ import { sessionStore } from '@/stores/session/session';
 
 // common components
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue';
+import ButtonGroup from '@/components/atomic-design/atoms/ButtonGroups.vue'
 
 // relative components
 import Session from './components/Session/index.vue'
@@ -38,23 +44,32 @@ const busy = ref(false)
 const currentDate = ref(new Date())
 const meta = ref({})
 const oneOnOneSessions = ref([])
+const initialSelection = ref('all')
+
+const selections = [
+  { label: 'All', value: 'all' },
+  { label: 'Conducted', value: 'conducted' },
+  { label: 'Missed', value: 'missed' },
+]
 
 // computed
-
-
-// const computedOneOnOneSessions = computed(() => sessionStore().entries.filter(i =>
-//   i.status != 'pending' && i.status != 'missed'
-//   && i.sessionable_id == props.oneOnOne.one_on_one_id
-//   && i.sessionable_type == 'one_on_one'
-// ).sort((a, b) => parseISO(b.session_date).getTime() - parseISO(a.session_date).getTime()))
-
-
 const computedOneOnOneSessions = computed(() => {
+  let filteredSessions = [...oneOnOneSessions.value];
+
+  // Filter sessions based on the active selection
+  if (initialSelection.value === 'conducted') {
+    // @ts-ignore
+    filteredSessions = filteredSessions.filter(session => session.status === 'completed');
+  } else if (initialSelection.value === 'missed') {
+    // @ts-ignore
+    filteredSessions = filteredSessions.filter(session => session.status === 'missed');
+  } else {
+    // @ts-ignore
+    filteredSessions;
+  }
   // @ts-ignore
-  return oneOnOneSessions.value.filter(i => i.status != 'pending' && i.status != 'missed').sort((a: any, b: any) => {
-    return parseISO(b.session_date).getTime() - parseISO(a.session_date).getTime()
-  })
-})
+  return filteredSessions.sort((a, b) => parseISO(b.session_date).getTime() - parseISO(a.session_date).getTime());
+});
 
 // methods
 function fetch(page = 1) {
@@ -71,10 +86,16 @@ function fetch(page = 1) {
   }).then((data => {
     busy.value = false
     meta.value = data.meta
+
+    const now = new Date();
+    // Filter out 'pending' sessions where the date is greater than the current date
+    // ts-ignore
+    const filteredSessions = data.data.filter((session: any) => !(session.status === 'pending' && parseISO(session.session_date) > now));
+
     // @ts-ignore
     oneOnOneSessions.value = [
       ...oneOnOneSessions.value,
-      ...data.data
+      ...filteredSessions
     ]
   }))
 }

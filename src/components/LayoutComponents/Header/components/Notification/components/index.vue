@@ -57,7 +57,7 @@ const dataCount = ref(0)
 const mounted = ref(false)
 
 function fetch() {
-  if (dataCount.value == 15 || dataCount.value == 0) {
+  if (dataCount.value == 15 || dataCount.value == 0 || isFromWebsocket.value) {
     isLoaded.value = false
     notificationStore().fetch()?.then((data: any) => {
       dataCount.value = data.data.data.length
@@ -82,6 +82,10 @@ const hasNotification = computed(() => {
   return notificationStore().entries.length > 0
 })
 
+const isFromWebsocket = computed(() => {
+  return notificationStore().entries[0] && isNaN(Number(notificationStore().entries[0].notification_id)) ? true : false
+})
+
 onClickOutside(notificationPanel, () => {
   onClick.value = false
 })
@@ -97,8 +101,13 @@ function isMatch(component: string, type: any) {
 }
 
 function notificationShow() {
-  if (!hasNotification.value) {
+  if (!hasNotification.value || isFromWebsocket.value) {
+    if(isFromWebsocket.value){
+      var entry:any = []
+      notificationStore().entries = entry
+    }
     fetch()
+
   } else {
     isChecked.value = true
   }
@@ -114,6 +123,7 @@ watch(() => onClick.value, () => {
   if (onClick.value) {
     if (notificationStore().unread_notifications_count > 0) {
       notificationStore().markAllAsRead()
+      dataCount.value = 0
     }
   }
 })

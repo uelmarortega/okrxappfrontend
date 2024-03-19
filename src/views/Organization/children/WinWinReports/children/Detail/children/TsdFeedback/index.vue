@@ -20,6 +20,21 @@
             Feedback Form
           </a>
         </router-link>
+        <router-link
+          :to="{ name: 'win_win_report.tsd_feedback.core_value_ratings' }"
+          custom
+          v-slot="{ isActive, href, navigate }"
+        >
+          <a
+            :class="{ 'bg-gray-100 text-primary': isActive }"
+            class="block relative p-3 rounded mb-2"
+            :href="href"
+            @click="navigate"
+          >
+            <Fa :icon="['fal', 'star']" class="mr-3" />
+            Organization Values Rating
+          </a>
+        </router-link>
       </div>
       <div class="grow relative">
         <PerfectScrollbar class="!absolute w-full h-full p-3">

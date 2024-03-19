@@ -60,7 +60,7 @@
         <Status :okrx="okrx" v-if="view == 'status'" />
         <Waypoints :okrx="okrx" v-else-if="view == 'waypoints'" />
         <Description :okrx="okrx" v-else-if="view == 'description'" />
-        <Settings :okrx="okrx" v-else-if="view == 'settings'" />
+        <Settings @restored="handleRestored" :okrx="okrx" v-else-if="view == 'settings'" />
         <Connections :okrx="okrx" v-else-if="view == 'connections'" />
       </div>
       <Footer :okrx="okrx" />
@@ -96,6 +96,8 @@ const props = defineProps({
   }
 })
 
+const emit = defineEmits(['restored'])
+
 // state
 const modal = ref<typeof Modal>()
 const view = ref<'status' | 'waypoints' | 'description' | 'settings' | 'connections'>('status')
@@ -115,6 +117,10 @@ function hide() {
   if (modal.value) {
     modal.value.hide()
   }
+}
+function handleRestored() {
+  emit('restored')
+  hide()
 }
 
 defineExpose({

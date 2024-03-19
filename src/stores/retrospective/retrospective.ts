@@ -13,6 +13,8 @@ import { retrospectiveFormatStore } from './retrospective_format'
 import useEmojiReactionListener from '@/composables/utils/Emoji/useEmojiReactionListener'
 import type { Ref } from 'vue'
 import { ref } from 'vue'
+import { scheduleStore } from '../schedule/schedule'
+import { retrospectiveTabStore } from './retrospective_tab'
 
 // composables
 import useDateNavigation from '@/composables/utils/OneOnOne/useDateNavigation'
@@ -60,6 +62,9 @@ export const retrospectiveStore = defineStore('retrospective', () => {
       if (retrospective.retrospective_action_items) {
         retrospectiveActionItemStore().merge(retrospective.retrospective_action_items)
       }
+      if (retrospective.schedule) {
+        scheduleStore().insert(retrospective.schedule)
+      }
     }
   })
 
@@ -70,6 +75,7 @@ export const retrospectiveStore = defineStore('retrospective', () => {
     crud.listen(retrospective_id).then((channel) => {
       if (!channel.existing) {
         retrospectiveUserStore().listen(channel.private_channel)
+        retrospectiveTabStore().listen(channel.private_channel)
         retrospectiveEntryStore().listen(channel.private_channel)
         retrospectiveActionItemStore().listen(channel.private_channel)
         useEmojiReactionListener().listen(channel.private_channel)

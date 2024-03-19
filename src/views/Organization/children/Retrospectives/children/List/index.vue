@@ -9,12 +9,16 @@
       <!-- Filters -->
       <Filters :query="query" />
 
-      <div v-permission="'Retrospectives.create'" class="ml-3">
-        <RouterLink v-slot="{ href, navigate }" :to="{ name: 'retrospectives.create' }">
+      <div class="ml-3 flex items-center">
+        <RouterLink v-permission="'Retrospectives.create'" v-slot="{ href, navigate }"
+          :to="{ name: 'retrospectives.create' }">
           <Button :href="href" @click="navigate" class="rounded-md py-[0.5rem]" size="xs">
             + Add
           </Button>
         </RouterLink>
+        <div class="ml-2" v-permission="'Retrospectives.delete-all|Retrospectives.delete-own'">
+          <MoreOptions />
+        </div>
       </div>
     </div>
     <div class="p-3 pt-0">
@@ -64,8 +68,9 @@
           </td>
           <td class="border-r border-b text-base py-2 px-4">
             <p class="whitespace-nowrap text-center" v-if="row.schedule">
-              {{ useDateFormatter().formatDate(row.schedule.start_date) }}
+              {{ useDateFormatter().formatDateTime(row.schedule.start_date + ' ' + (row.schedule.start_time || '')) }}
             </p>
+            <div v-else class="text-muted">No Schedule</div>
           </td>
           <td class="border-r border-b text-base text-center py-2 px-4">
             {{ row.retrospective_users_count }}
@@ -74,9 +79,7 @@
             {{ row.retrospective_action_items_count }}
           </td>
           <td class="border-r border-b text-base py-2 px-4 text-center">
-            <p class="whitespace-nowrap text-center" v-if="row.schedule">
-              <Status :retrospective="row" />
-            </p>
+            <Status :retrospective="row" :schedule="row.schedule" />
           </td>
           <td class="border-r border-b text-base py-2 px-4 text-center">
             <Action :retrospective="row" @removed="reload" />
@@ -109,6 +112,7 @@ import { retrospectiveStore } from '@/stores/retrospective/retrospective'
 import Filters from './components/Filters/index.vue'
 import Action from './components/Action.vue'
 import Status from './components/Status.vue'
+import MoreOptions from './components/MoreOptions.vue'
 
 // states
 const table = ref<InstanceType<typeof Table>>()

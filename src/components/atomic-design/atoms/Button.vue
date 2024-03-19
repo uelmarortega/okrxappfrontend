@@ -1,13 +1,17 @@
 <template>
-  <router-link v-if="to" :to="to" :class="variantClass + ' ' + sizeClass">
-    <slot></slot>
+  <router-link v-if="to" :to="to" 
+    v-slot="{ isActive, href, navigate, route }">
+    <a v-bind="$attrs" :class="variantClass + ' ' + sizeClass + ' ' + (isActive ? activeClass : '')">
+      <slot :isActive="isActive" :href="href" :navigate="navigate" :route="route"></slot>
+    </a>
   </router-link>
-  <button v-else type="button" :class="variantClass + ' ' + sizeClass">
+  <button v-bind="$attrs" v-else type="button" :class="variantClass + ' ' + sizeClass">
     <slot></slot>
   </button>
 </template>
 <script setup lang="ts">
 import { computed, type PropType } from 'vue'
+import type { RouteLocationRaw } from 'vue-router';
 
 const props = defineProps({
   variant: {
@@ -22,8 +26,16 @@ const props = defineProps({
     type: Boolean
   },
   to: {
-    type: Object,String,
-  }
+    type: Object as PropType<RouteLocationRaw>,
+  },
+  activeClass: {
+    type: String,
+    default: ''
+  },
+})
+
+defineOptions({
+  inheritAttrs: false
 })
 
 // computed
@@ -31,15 +43,15 @@ const variantClass = computed(() => {
   if (!props.outlined) {
     switch (props.variant) {
       case 'primary':
-        return 'text-white bg-blue-600 hover:bg-blue-700 focus:ring-4 focus:ring-blue-200 rounded dark:bg-blue-600 dark:hover:bg-blue-500 focus:outline-none dark:focus:ring-blue-600'
+        return 'text-white bg-blue-600 hover:bg-blue-700 focus:ring-4 focus:ring-blue-200 rounded dark:bg-blue-600 dark:hover:bg-blue-500 focus:outline-none dark:focus:ring-blue-600 disabled:bg-blue-300'
       case 'danger':
-        return 'text-white bg-red-500 hover:bg-red-600 focus:ring-4 focus:ring-red-200 rounded dark:bg-red-600 dark:hover:bg-red-500 focus:outline-none dark:focus:ring-red-600'
+        return 'text-white bg-red-500 hover:bg-red-600 focus:ring-4 focus:ring-red-200 rounded dark:bg-red-600 dark:hover:bg-red-500 focus:outline-none dark:focus:ring-red-600 disabled:bg-red-300'
       case 'warning':
-        return 'text-white bg-yellow-500 hover:bg-yellow-600 focus:ring-4 focus:ring-yellow-200 rounded dark:bg-yellow-600 dark:hover:bg-yellow-500 focus:outline-none dark:focus:ring-yellow-600'
+        return 'text-white bg-yellow-500 hover:bg-yellow-600 focus:ring-4 focus:ring-yellow-200 rounded dark:bg-yellow-600 dark:hover:bg-yellow-500 focus:outline-none dark:focus:ring-yellow-600 disabled:bg-yellow-300'
       case 'secondary':
-        return 'text-white bg-gray-500 hover:bg-gray-600 focus:ring-4 focus:ring-gray-200 rounded dark:bg-gray-600 dark:hover:bg-gray-500 focus:outline-none dark:focus:ring-gray-600'
+        return 'text-white bg-gray-500 hover:bg-gray-600 focus:ring-4 focus:ring-gray-200 rounded dark:bg-gray-600 dark:hover:bg-gray-500 focus:outline-none dark:focus:ring-gray-600 disabled:bg-gray-300'
       case 'success':
-        return 'text-white bg-success hover:bg-green-600 focus:ring-4 focus:ring-green-200 rounded dark:bg-green-600 dark:hover:bg-green-500 focus:outline-none dark:focus:ring-green-600'
+        return 'text-white bg-success hover:bg-green-600 focus:ring-4 focus:ring-green-200 rounded dark:bg-green-600 dark:hover:bg-green-500 focus:outline-none dark:focus:ring-green-600 disabled:bg-green-300'
       case 'light':
         return 'text-gray-800 border border-gray-200 bg-light hover:bg-gray-200 focus:ring-4 focus:ring-gray-200 rounded dark:bg-gray-600 dark:hover:bg-gray-500 focus:outline-none dark:focus:ring-gray-600'
     }
@@ -64,7 +76,7 @@ const sizeClass = computed(() => {
     case 'sm':
       return 'px-2 py-1 text-sm'
     case 'md':
-      return 'py-1 px-2 text-md'
+      return 'py-2 px-3'
     case 'lg':
       return 'px-6 py-3 text-lg'
   }

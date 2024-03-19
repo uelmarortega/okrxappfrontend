@@ -44,12 +44,12 @@
             >
               Number of Huddles
             </th>
-            <!-- <th
+           <th
               style="width: 350px"
               class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base"
             >
               Overall Attendance Rate
-            </th> -->
+            </th>
             <th
               style="width: 350px"
               class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base"
@@ -68,12 +68,16 @@
           <td class="flex border-r border-b text-base py-2 px-4">
             <UserProfile :user="row" />
             <ResendInviteBtn :user="row" />
+           
           </td>
           <td class="border-r border-b text-base py-2 px-4">
             <span v-if="row.profile.role">{{ row.profile.role }}</span
             ><span v-else>Unassigned</span>
           </td>
           <td class="border-r border-b text-base py-2 px-4 text-center">{{ row.huddles_count }}</td>
+          <td class="border-r border-b text-base py-2 px-4 text-center">
+            <RateColorLabelVue :rate="getHuddleReport(row.user_id)" />
+          </td>
           <!-- <td class="border-r border-b text-base py-2 px-4 text-center">undefined</td> -->
           <td class="border-r border-b text-base py-2 px-4 text-center">
             {{ row.active_assigned_tasks_count }}
@@ -94,7 +98,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref, watch } from 'vue'
+import { computed,ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
 // common components
@@ -106,6 +110,7 @@ import Filters from './components/Filters/index.vue'
 import UserProfile from './components/Profiles/index.vue'
 import ResendInviteBtn from './components/ResendInviteBtn.vue'
 import AddTeamMember from './components/AddTeamMember/index.vue'
+import RateColorLabelVue from './components/RateColorLabel.vue'
 
 // store
 import { userStore } from '@/stores/user'
@@ -113,6 +118,7 @@ import { userStore } from '@/stores/user'
 const route = useRoute()
 const router = useRouter()
 const noData = ref(false)
+const allowSearch = ref(false)
 const query = ref({
   search: null,
   status: 'all',
@@ -124,6 +130,7 @@ const currentRoute: any = computed(() => {
 })
 
 function handleWhenLoaded(data: any) {
+  allowSearch.value = true
   if (!data.data.length) {
     noData.value = true
   }
@@ -133,12 +140,30 @@ function mergeLoaded(data: any) {
   userStore().merge(data.data)
 }
 
+function getHuddleReport(id:number) {
+  if(allowSearch.value){
+    if(!userStore().entries.find((user: any) => user.user_id === id)?.huddle_reports){
+      userStore().getHuddleReport(id)
+    }
+    return userStore().entries.find((user: any) => user.user_id === id)?.huddle_reports
+  }
+}
+   
+
+
+
 watch(
-  query,
+  [query, query.value],
   () => {
     // set filter variables from $route.query
     router.replace({ query: { ...query.value } })
+    
+    if (!allowSearch.value) {
+      query.value.search = null
+    }
   },
-  { immediate: false }
+  { immediate: false },
+
 )
+
 </script>

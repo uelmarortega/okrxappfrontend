@@ -13,13 +13,13 @@
           </template>
           Graphical View
         </list-group-item>
-        <list-group-item @click="editOkrx('description')">
+        <list-group-item v-if="okrx.status !== Status.Retired" @click="editOkrx('description')">
           <template #prefix>
             <Fa :icon="['fal', 'pen']"></Fa>
           </template>
           Edit
         </list-group-item>
-        <list-group-item @click="duplicateOkrx">
+        <list-group-item v-if="okrx.status !== Status.Retired" @click="duplicateOkrx">
           <template #prefix>
             <Fa :icon="['fal', 'copy']"></Fa>
           </template>
@@ -49,7 +49,7 @@
         </list-group-item>
       </list-group>
     </dropdown>
-    <OkrxEditModal :okrx="okrx" ref="okrxEditModal" />
+    <OkrxEditModal @restored="$emit('restored')" :okrx="okrx" ref="okrxEditModal" />
     <RetireOkrxModal :okrx="okrx" ref="retireOkrxModal" />
     <RestoreOkrxModal @restored="$emit('restored')" :okrx="okrx" ref="restoreOkrxModal" />
   </div>

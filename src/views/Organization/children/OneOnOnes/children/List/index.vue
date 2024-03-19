@@ -9,12 +9,16 @@
       <!-- Filters -->
       <Filters :query="query" />
 
-      <div v-permission="'1:1 Meetings.create'" class="ml-3">
-        <RouterLink v-slot="{ href, navigate }" :to="{ name: 'one_on_ones.create' }">
+      <div class="ml-3 flex items-center">
+        <RouterLink v-permission="'1:1 Meetings.create'" v-slot="{ href, navigate }"
+          :to="{ name: 'one_on_ones.create' }">
           <Button :href="href" @click="navigate" class="rounded-md py-[0.5rem]" size="xs">
             + Add
           </Button>
         </RouterLink>
+        <div class="ml-2" v-permission="'1:1 Meetings.delete-all|1:1 Meetings.delete-own'">
+          <MoreOptions />
+        </div>
       </div>
     </div>
 
@@ -96,6 +100,7 @@ import OneOnOneParticipants from './components/OneOnOneParticipants/index.vue'
 import ClientName from './components/ClientName.vue'
 import Frequency from './components/Frequency.vue'
 import Action from './components/Action.vue'
+import MoreOptions from './components/MoreOptions.vue'
 
 // states
 const table = ref<InstanceType<typeof Table>>()

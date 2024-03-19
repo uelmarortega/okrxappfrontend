@@ -9,6 +9,7 @@ import { tsdFeedbackStore } from '../tsd_feedback/tsd_feedback'
 import { scheduleStore } from '../schedule/schedule'
 import { ref } from 'vue'
 import axios from 'axios'
+import { coreValueRatingStore } from '../core_value/core_value_rating'
 
 // composables
 import useDateNavigation from '@/composables/utils/OneOnOne/useDateNavigation'
@@ -49,6 +50,9 @@ export const winWinReportStore = defineStore('win_win_report', () => {
       }
       if (win_win_report.schedule) {
         scheduleStore().insert(win_win_report.schedule)
+      }
+      if (win_win_report.core_value_ratings) {
+        coreValueRatingStore().merge(win_win_report.core_value_ratings)
       }
     }
   })

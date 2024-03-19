@@ -6,7 +6,7 @@
         <label for="review_type" class="text-[.875rem] text-gray-600 font-normal leading-normal">
           Select from template
         </label>
-        <Select v-model="form.tsd_feedback_id" :options="form.templates" />
+        <Select v-model="form.tsd_feedback_id" :options="templateOptions" />
       </div>
 
       <div class="space-y-1">
@@ -87,7 +87,7 @@
         <label for="observers" class="text-[.875rem] text-gray-600 font-normal leading-normal">
           Observers
         </label>
-        <UserList label="Add Observer" :user-list="selectedObservers" @remove="handleRemoveObserver"
+        <UserList label="Add Observer" :user-list="form.observer_users" @remove="handleRemoveObserver"
           @add-user="multipleUserSelectorModal?.show" />
       </div>
     </div>
@@ -135,7 +135,6 @@ const employeeSelect = ref<typeof SearchSelect | null>(null)
 const facilitatorSelect = ref<typeof SearchSelect | null>(null)
 const selectObserver = ref<InstanceType<typeof UserSearchSelect> | null>(null)
 const multipleUserSelectorModal = ref<typeof MultipleSelectorModal | null>(null)
-const selectedObservers = ref<{ user: User }[]>([])
 
 const review_options = reviewTypes
 
@@ -164,6 +163,16 @@ const filterMemberByClient = computed(() => {
   }
 })
 
+const templateOptions = computed(() => {
+  return props.form.templates.map((template: { name: string; tsd_feedback_id: string }) => {
+    return { label: template.name, value: template.tsd_feedback_id.toString() }
+  })
+})
+
+const template = computed(() => {
+  return props.form.templates.find((template: any) => template.tsd_feedback_id.toString() === props.form.tsd_feedback_id)
+})
+
 function handleSelectClient(client: any) {
   props.form.client = client
   props.form.client_id = client.organization_id
@@ -183,7 +192,8 @@ function handleSelectEmployee(user: User) {
   employeeFullName.value = user.profile?.full_name!
   selectedUserIds.value.push(user.user_id)
 
-  props.form.win_win_feedback_forms.push({
+  props.form.tsd_feedback_forms.push({
+    tsd_feedback_form_id: template.value.tsd_feedback_forms.find((tsd_feedback_form: { is_auto_assign_member: boolean }) => tsd_feedback_form.is_auto_assign_member === true).tsd_feedback_form_id,
     assignee: user.user_id,
     is_auto_assign_facilitator: false,
     is_auto_assign_member: true,
@@ -197,7 +207,7 @@ function handleRemoveEmployee() {
   props.form.user_id = null
   employeeFullName.value = ''
 
-  props.form.win_win_feedback_forms = props.form.win_win_feedback_forms.filter(
+  props.form.tsd_feedback_forms = props.form.tsd_feedback_forms.filter(
     (ff: { is_auto_assign_member: boolean }) => ff.is_auto_assign_member !== true
   )
 }
@@ -207,27 +217,32 @@ function handleSelectFacilitator(user: User) {
   props.form.facilitator_id = user.user_id
   selectedUserIds.value.push(user.user_id)
 
-  props.form.win_win_feedback_forms.push({
-    assignee: user.user_id,
-    is_auto_assign_facilitator: true,
-    is_auto_assign_member: false,
-    is_enabled: true,
-    user: user
-  })
+  const feedback_form = template.value.tsd_feedback_forms.find((tsd_feedback_form: { is_auto_assign_facilitator: boolean }) => tsd_feedback_form.is_auto_assign_facilitator === true)
+
+  if (feedback_form) {
+    props.form.tsd_feedback_forms.push({
+      tsd_feedback_form_id: feedback_form.tsd_feedback_form_id,
+      assignee: [user.user_id],
+      is_auto_assign_facilitator: true,
+      is_auto_assign_member: false,
+      is_enabled: true,
+      users: [{ user: user }]
+    })
+  }
 }
 
 function handleRemoveFacilitator(user: User) {
   props.form.facilitator = null
   props.form.facilitator_id = null
 
-  props.form.win_win_feedback_forms = props.form.win_win_feedback_forms.filter(
+  props.form.tsd_feedback_forms = props.form.tsd_feedback_forms.filter(
     (ff: { assignee: number }) => ff.assignee !== user.user_id
   )
 }
 
 async function handleSelectedObserver(users: User[]) {
   props.form.observers.push(...users.map((user) => user.user_id))
-  selectedObservers.value.push(...users.map((user) => ({ user: user })))
+  props.form.observer_users.push(...users.map((user) => ({ user: user })))
   users.forEach((user) => selectedUserIds.value.push(user.user_id))
 
   await nextTick
@@ -238,8 +253,8 @@ function handleRemoveObserver(observer: any) {
   props.form.observers = props.form.observers.filter(
     (observer_id: { observer_id: any }) => observer_id !== observer.user_id
   )
-  selectedObservers.value = selectedObservers.value.filter(
-    (i) => i.user.user_id !== observer.user_id
+  props.form.observer_users = props.form.observer_users.filter(
+    (i: any) => i.user.user_id !== observer.user_id
   )
 }
 

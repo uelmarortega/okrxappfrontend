@@ -327,7 +327,7 @@ $side-default-width: 290px;
 
   &.minimized {
     .sidebar {
-      z-index: 4 !important;
+      z-index: 11 !important;
 
       .sidebar-content-wrapper {
         position: absolute;

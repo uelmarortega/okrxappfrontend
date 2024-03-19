@@ -33,15 +33,19 @@
           <Redo :timerable-id="huddle.huddle_id" :timerable-type="Model.Huddle" />
         </div>
       </div>
-      <TopLevelOkrs :huddle="huddle" />
-      <div class="grow relative">
+      <div class="scrollbar grow relative" :class="[height > 200 ? 'overflow-y-auto' : 'overflow-hidden']">
+        <div class="px-2">
+          <TopLevelOkrs :huddle="huddle" ref="top_level_okrs" />
+        </div>
         <CustomScrollbar v-show="view == 'active'" class="!absolute w-full h-full pr-[5px] border-gray-300">
           <div class="pb-[500px] p-3">
             <Brainstorm v-if="huddle.huddle_id" v-show="filter.okrxable_type === 'team'" ref="huddleBrainstorm"
-              :okrxable-id="huddle.huddle_id" okrxable-type="huddle" :mode="brainstormMode" />
+              :okrxable-id="huddle.huddle_id" okrxable-type="huddle" :mode="brainstormMode" 
+              displayable 
+            />
             <Brainstorm v-if="sessionStore().meta?.current_user_id" v-show="filter.okrxable_type === 'user'"
               ref="userBrainstorm" :okrxable-id="sessionStore().meta?.current_user_id" okrxable-type="user"
-              :mode="brainstormMode" />
+              :mode="brainstormMode" displayable />
           </div>
         </CustomScrollbar>
         <RetiredOkrxs v-if="view == 'retired'"
@@ -58,8 +62,9 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { type PropType, ref, computed } from 'vue'
+import { type PropType, ref, computed, provide, toRef } from 'vue'
 import { useRoute } from 'vue-router'
+import { useElementSize } from '@vueuse/core'
 
 // types
 import type { Huddle } from '@/types/Huddle/Huddle'
@@ -87,12 +92,14 @@ import Redo from './components/BrainstormTimer/components/Redo.vue'
 import TopLevelOkrs from './components/TopLevelOkrs/index.vue'
 import TimerProgressLine from './components/BrainstormTimer/components/TimerProgressLine.vue'
 
-defineProps({
+const props = defineProps({
   huddle: {
     type: Object as PropType<Huddle>,
     required: true
   }
 })
+
+provide('displayable', {okrxDisplayableType: 'huddle', okrxDisplayableId: toRef(props, 'huddle').value.huddle_id})
 
 const route = useRoute()
 
@@ -103,6 +110,8 @@ const filter = ref<{ okrxable_type: OkrxDisplayType }>({
   okrxable_type: OkrxDisplayType.Team
 })
 const view = ref<'active' | 'retired'>('active')
+const top_level_okrs = ref(null)
+const { height } = useElementSize(top_level_okrs)
 
 // computed
 const currentSidebarContent = computed(() => {
@@ -128,3 +137,19 @@ function create() {
   }
 }
 </script>
+
+<style lang="scss" scoped>
+.scrollbar::-webkit-scrollbar {
+    width: 8px;
+}
+
+.scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.scrollbar::-webkit-scrollbar-thumb {
+    background: #aaa;
+    border-radius: 6px;
+    opacity: 0.6;
+}
+</style>

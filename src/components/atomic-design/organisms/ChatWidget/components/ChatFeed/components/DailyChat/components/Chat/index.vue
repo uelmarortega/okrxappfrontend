@@ -15,9 +15,10 @@
               </div>
             </div>
           </div>
-          <div class="flex items-center">
-            <div class="p-3 options">
-              <Options :chat="chat" />
+          <div class="flex items-center ">
+            <div class="p-3 options relative flex items-center on-top-options">
+              <Emojis :chat="chat" :isLeftAlign="true" :isFirstChat="isFirstChat"/>
+              <OptionsAlternate :chat="chat" />
             </div>
             <div class="relative">
               <div v-html="chat.message" class="bg-primary text-white p-3 rounded message mr-3 mb-1 break-words"></div>
@@ -56,8 +57,8 @@
               <EmojiReactions :chat="chat" />
             </div>
           </div>
-          <div class="p-3">
-            <Emojis :chat="chat" />
+          <div class="p-3 options relative ">
+            <Emojis :chat="chat" class="on-top-options" :isLeftAlign="false" :isFirstChat="isFirstChat"/>
           </div>
         </div>
       </div>
@@ -80,15 +81,19 @@ import { chatStore } from '@/stores/chat/chat'
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 
 // relative components
-import Options from './components/Options/index.vue'
 import Emojis from './components/Emojis/index.vue'
 import EmojiReactions from './components/EmojiReactions/index.vue'
+import OptionsAlternate from './components/Options/index.vue'
 
 const props = defineProps({
   chat: {
     type: Object as PropType<Chat>,
     required: true
-  }
+  },
+  firstChatId: {
+    type: Number,
+    required: true
+  },
 })
 
 const emits = defineEmits(['imgLoaded'])
@@ -106,6 +111,8 @@ const replyChat = computed(() =>
 const replyingToUser = computed(() =>
   userStore().entries.find((i) => i.user_id === replyChat.value?.user_id)
 )
+
+const isFirstChat = computed(() => props.chat.chat_id === props.firstChatId)
 
 // functions
 function listenToImageLoaded() {
@@ -126,7 +133,7 @@ watch(() => props.chat, () => {
   listenToImageLoaded()
 })
 </script>
-<style lang="scss">
+<style lang="scss" scoped>
 .chat-item {
   .message {
     position: relative;
@@ -170,7 +177,12 @@ watch(() => props.chat, () => {
   }
 
 }
+
 .message-break {
   word-break: break-all;
+}
+
+.on-top-options{
+  z-index: 999;
 }
 </style>

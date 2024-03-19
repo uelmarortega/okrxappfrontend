@@ -12,7 +12,7 @@
           </button>
         </div>
       </template>
-      </Create>
+    </Create>
   </div>
 </template>
 
@@ -21,6 +21,7 @@
 import { ref, onMounted } from 'vue'
 import { Spinner } from 'flowbite-vue'
 import { useRouter } from 'vue-router'
+import axios from 'axios'
 
 // common components
 import Create from '@/components/atomic-design/molecules/Create/index.vue'
@@ -28,7 +29,6 @@ import { start_time, end_time } from '@/composables/utils/useDefaultScheduleTime
 
 //store
 import { winWinReportStore } from '@/stores/win_win/win_win_report'
-import { tsdFeedbackStore } from '@/stores/tsd_feedback/tsd_feedback'
 
 const menuItems = ref<{ name: String; link: String; fields: Array<string> }[]>([])
 menuItems.value = [
@@ -98,6 +98,7 @@ const form: any = ref(
     facilitator: null,
     facilitator_id: null,
 
+    observer_users: [],
     observers: [],
 
     templates: [],
@@ -124,7 +125,7 @@ const form: any = ref(
     client_poc_role: null,
     client_poc_email: null,
 
-    win_win_feedback_forms: [],
+    tsd_feedback_forms: [],
 
     huddle_setting: {
       huddle_id: null,
@@ -147,21 +148,22 @@ const form: any = ref(
   })
 )
 
-function fetchTemplates() {
-  tsdFeedbackStore()
-    .get({
+async function fetchTemplates() {
+  await axios
+    .get(`${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/tsd_feedbacks`, {
       params: {
         status: 'published',
         is_template: 1,
+        eager_loads: ['tsdFeedbackForms.form']
       }
-    }).then((template) => {
-      form.value.templates = template.data.map((template: { name: string; tsd_feedback_id: string }) => {
-        return { label: template.name, value: template.tsd_feedback_id }
-      })
+    })
+    .then((templates) => {
+      form.value.templates = templates.data.data
 
-      form.value.tsd_feedback_id = template.data[0]['tsd_feedback_id']
-    }).catch(error => {
-      console.log('error fetching tsd templates', error)
+      form.value.tsd_feedback_id = templates.data.data[0]['tsd_feedback_id'].toString()
+    })
+    .catch((error) => {
+      console.error('error fetching tsd templates', error)
     })
 }
 
