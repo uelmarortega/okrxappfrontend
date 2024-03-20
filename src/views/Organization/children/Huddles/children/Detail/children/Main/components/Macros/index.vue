@@ -4,32 +4,36 @@
       :macroableType="macroableType" />
     <PerfectScrollbar class="!absolute w-full h-full p-2">
       <router-link :to="{ name: 'huddle.main.top_priorities' }" custom v-slot="{ isActive, href, navigate, route }">
-        <a v-tippy="{ content: 'Task Priorities', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2"
-          :href="href" @click="(evt) => {
-            navigate(evt)
-            macroControl.updateCurrentPage(route.name)
-          }
-            " :class="macroControl.getClass(route.name) + (isActive ? ' primary' : '')">
+        <a v-tippy="{ content: 'Task Priorities', placement: 'left' }"
+          class="block relative w-full h-[40px] rounded mb-2" :href="href" @click="(evt) => {
+      navigate(evt)
+      macroControl.updateCurrentPage(route.name)
+    }
+      " :class="macroControl.getClass(route.name) + (isActive ? ' primary' : '')">
           <TaskPriority class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] dark" width="50" />
         </a>
       </router-link>
+      <button v-tippy="{ content: 'Keep Notes Widget', placement: 'left' }" @click="expandNoteWidget()"
+        class="block relative w-full h-[40px] rounded mb-2 text-lg">
+        <KeepNotesIcon class="absolute-center" />
+      </button>
       <router-link :to="{ name: 'huddle.main.power_moves' }" custom v-slot="{ isActive, href, navigate, route }">
         <a v-tippy="{ content: 'Power Moves', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2"
           :href="href" @click="(evt) => {
-            navigate(evt)
-            macroControl.updateCurrentPage(route.name)
-          }
-            " :class="macroControl.getClass(route.name) + (isActive ? ' warning' : '')">
+      navigate(evt)
+      macroControl.updateCurrentPage(route.name)
+    }
+      " :class="macroControl.getClass(route.name) + (isActive ? ' warning' : '')">
           <PowerMove class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] dark" width="50" />
         </a>
       </router-link>
       <router-link :to="{ name: 'huddle.main.kpis' }" custom v-slot="{ isActive, href, navigate, route }">
         <a v-tippy="{ content: 'KPIs', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2"
           :href="href" @click="(evt) => {
-            navigate(evt)
-            macroControl.updateCurrentPage(route.name)
-          }
-            " :class="macroControl.getClass(route.name)">
+      navigate(evt)
+      macroControl.updateCurrentPage(route.name)
+    }
+      " :class="macroControl.getClass(route.name)">
           <Kpi :is-active="isActive" class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] dark"
             width="20" />
         </a>
@@ -44,11 +48,12 @@
         </div>
       </button>
       <router-link :to="{ name: 'huddle.main.history' }" custom v-slot="{ href, navigate, route }">
-        <a v-tippy="{ content: 'Huddle History', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2 text-lg" :href="href" @click="(evt) => {
-          navigate(evt)
-          macroControl.updateCurrentPage(route.name)
-        }
-          " :class="macroControl.getClass(route.name)">
+        <a v-tippy="{ content: 'Huddle History', placement: 'left' }"
+          class="block relative w-full h-[40px] rounded mb-2 text-lg" :href="href" @click="(evt) => {
+      navigate(evt)
+      macroControl.updateCurrentPage(route.name)
+    }
+      " :class="macroControl.getClass(route.name)">
           <Fa :icon="['fal', 'clock']" class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" />
         </a>
       </router-link>
@@ -69,6 +74,7 @@ import useMacroControl from '@/composables/utils/Session/useMacroControl'
 import TaskPriority from '@/components/atomic-design/atoms/icons/huddle/TaskPriority.vue'
 import PowerMove from '@/components/atomic-design/atoms/icons/huddle/PowerMove.vue'
 import Kpi from '@/components/atomic-design/atoms/icons/huddle/Kpi.vue'
+import KeepNotesIcon from '@/components/atomic-design/atoms/icons/macro/KeepNotes.vue'
 
 // relative components
 import WidgetContainer from './components/WidgetContainer/index.vue'
@@ -100,6 +106,10 @@ const unreadChatsCount = computed(() => {
 // methods
 function expandWidget() {
   chatStore().toggleChatWidget()
+}
+
+function expandNoteWidget() {
+  console.log("toggle notes")
 }
 
 watch(() => chatStore().isWidgetExpanded, (isWidgetExpanded) => {
