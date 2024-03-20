@@ -271,7 +271,7 @@ watch([onSchedule, inProgress, missed, completed, avgSessionDuration], ([onSched
   // QUARTER AND YEAR
   if (props.dateView == 'quarter' || props.dateView == 'year') {
     const groupedByMonth = props.chartData.reduce((groups, item) => {
-      const date = new Date(item.review_date);
+      const date = new Date(item.session_date);
       const year = date.getFullYear();
       const month = date.toLocaleString("default", { month: "long" });
       const key = `${month} ${year}`;
@@ -362,7 +362,7 @@ watch([onSchedule, inProgress, missed, completed, avgSessionDuration], ([onSched
 
   // MONTH, WEEK, CUSTOM
   else if (props.dateView == 'week' || props.dateView == 'month' || props.dateView == 'custom') {
-    chartDataRef.value.labels = props.chartData?.map((i: any) => format(new Date(i.review_date), "EEE, dd MMM yyyy"));
+    chartDataRef.value.labels = props.chartData?.map((i: any) => format(new Date(i.session_date), "EEE, dd MMM yyyy"));
 
     // @ts-ignore
     chartDataRef.value.datasets[0].data = onScheduleValue;
