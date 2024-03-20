@@ -5,19 +5,14 @@ import { authStore } from '../auth'
 import { videoRoomStore } from '../video_room/video_room'
 import { sessionStore } from '../session/session'
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
-import { ref } from 'vue'
-import axios from 'axios'
 
 // composables
 import useDateNavigation from '@/composables/utils/OneOnOne/useDateNavigation'
 import useScheduleCalendarNavigator from '@/composables/utils/Schedule/useScheduleCalendarNavigator'
 import { scheduleStore } from '../schedule/schedule'
+import useOneOnOneReporting from './one_on_one_reporting'
 
 export const oneOnOneStore = defineStore('one_on_one', () => {
-  const statisticNumbers = ref(null)
-  const statisticCharts = ref(null)
-  const previousStatisticNumbers = ref(null)
-  const filterView = ref('all-time')
   const crud = useCrud({
     resource: {
       identifier: 'one_on_one_id',
@@ -62,86 +57,12 @@ export const oneOnOneStore = defineStore('one_on_one', () => {
     })
   }
 
-  /**
-  * 1:1 Statistic Numbers
-  */
-  function fetchOneOnOneStatisticNumbers(params: any) {
-    return new Promise((resolve, reject) => {
-      axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/one_on_ones/statistics/numbers`, { params })
-        .then((data: any) => {
-
-          //assign numbers
-          statisticNumbers.value = data.data
-
-          //set chart data from stat data if set to all-time
-          if (filterView.value === 'all-time') {
-            // @ts-ignore
-            statisticCharts.value = [{
-              completed: data.data?.conducted_sessions_count,
-              in_progress: data.data?.in_progress_sessions_count,
-              missed: data.data?.missed_sessions_count,
-              session_date: "All Time",
-            }];
-          }
-
-          resolve(data.data)
-        })
-        .catch((err) => {
-          reject(err)
-        })
-    })
-  }
-
-  /**
-  * Previous 1:1 Statistic Numbers
-  */
-  function fetchPreviousOneOnOneStatisticNumbers(params: any) {
-    return new Promise((resolve, reject) => {
-      axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/one_on_ones/statistics/numbers`, { params })
-        .then((data: any) => {
-
-          //assign numbers
-          previousStatisticNumbers.value = data.data
-          resolve(data.data)
-        })
-        .catch((err) => {
-          reject(err)
-        })
-    })
-  }
-
-  /**
-  * 1:1 Statistic Charts
-  */
-  function fetchOneOnOneStatisticCharts(params: any) {
-    return new Promise((resolve, reject) => {
-      axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/one_on_ones/statistics/chart`, { params })
-        .then((data: any) => {
-
-          //assign chart numbers for all-time
-          statisticCharts.value = data.data
-          resolve(data.data)
-        })
-        .catch((err) => {
-          reject(err)
-        })
-    })
-  }
-
-
-
   return {
     ...crud,
     entries: crud.entries.value as OneOnOne[],
     listen,
     ...useDateNavigation(),
     ...useScheduleCalendarNavigator(),
-    statisticNumbers,
-    statisticCharts,
-    previousStatisticNumbers,
-    filterView,
-    fetchOneOnOneStatisticNumbers,
-    fetchPreviousOneOnOneStatisticNumbers,
-    fetchOneOnOneStatisticCharts,
+    ...useOneOnOneReporting(),
   }
 })
