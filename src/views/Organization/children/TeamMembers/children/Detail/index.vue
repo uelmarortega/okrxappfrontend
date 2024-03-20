@@ -4,11 +4,12 @@
       :breadCrumbs="getEmploymentTabState === 'employment' ? breadCrumbsList : filteredBreadCrumbs"
       class="mt-2 p-3 capitalize" />
     <!-- add admin and user permission here -->
-    <div class="bg-white flex h-screen" v-permission="'Team Members.view-all'" possiblyRenderUnableToAccessPage :isOwn="usePermission().hasPermission('Team Members.view-own') && user.user_id === authStore().user?.user_id">
+    <div class="bg-white flex h-screen" v-permission="'Team Members.view-all'" possiblyRenderUnableToAccessPage
+      :isOwn="usePermission().hasPermission('Team Members.view-own') && user.user_id === authStore().user?.user_id">
       <div class="left-panel h-full w-[270px] left-0 top-0 border-r border-gray-200 p-3">
         <div class="user-summary text-center p-3 mb-4" v-if="user">
           <div class="flex">
-            <UserAvatar class="mx-auto" :user="user" :size="90"/>
+            <UserAvatar class="mx-auto" :user="user" :size="90" />
           </div>
 
           <h6 class="text-gray-900 capitalize mb-1 mt-2 font-medium" v-if="profile">
@@ -19,9 +20,10 @@
           </label>
 
           <div class="status">
-            <a class="active" href="#"
-              v-if="currentOrganizationUser && currentOrganizationUser?.status == 'active'">Active</a>
-            <a style="color: #ff4e66" class="deactivated" href="#" v-else>Deactivated</a>
+            <a class="active" href="#" v-if="currentStatus.status == 'active'">Active</a>
+            <a style="color: #ff4e66" class="deactivated" href="#"
+              v-else-if="currentStatus.status == 'deactivated'">Deactivated</a>
+            <a style="color: #ffa953" class="pending" href="#" v-else>Pending</a>
           </div>
         </div>
 
@@ -30,8 +32,8 @@
           <RouterLink v-for="link in links" :key="link.tab_name"
             class="w-full py-3 px-2 text-gray-600 hover:bg-gray-50 hover:text-primary transition-all ease-in-out duration-200"
             :class="{
-              'text-primary bg-gray-50 rounded-md p-2': getIsTabActive(link)
-            }" :to="{ name: link.router_name }">
+    'text-primary bg-gray-50 rounded-md p-2': getIsTabActive(link)
+  }" :to="{ name: link.router_name }">
             {{ link.tab_name }}</RouterLink>
         </div>
       </div>
@@ -72,7 +74,7 @@ const route = useRoute()
 //data
 const links = ref([
   { tab_name: 'Profile', router_name: 'member.profile', when_active: 'profile' },
-  { tab_name: 'OKRx Scoreboards', router_name: 'member.scoreboard', when_active: 'scoreboard'},
+  { tab_name: 'OKRx Scoreboards', router_name: 'member.scoreboard', when_active: 'scoreboard' },
   { tab_name: 'Employment', router_name: 'member.employment', when_active: 'employment' },
   { tab_name: 'Preferences', router_name: 'member.preferences', when_active: 'preferences' }
 
@@ -94,10 +96,18 @@ const user: any = computed(() =>
 const currentOrganizationUser = computed(() => {
   if (user.value.organizations) {
     return user.value.organizations.find(
-      (i: any) => i.uuid == authStore().current_organization_uuid
+      (i: any) => i.organization_id == user.value.current_organization_user?.organization_id
     )
   } else {
     return user.value.current_organization_user
+  }
+})
+
+const currentStatus = computed(() => {
+  if (user.value.organizations) {
+    return currentOrganizationUser.value?.pivot;
+  } else {
+    return user;
   }
 })
 
@@ -199,6 +209,18 @@ onMounted(async () => {
       text-transform: uppercase;
       font-weight: 500;
     }
+
+    .pending {
+      color: #ffa953;
+      background-color: #ffa95333;
+      padding: 2px 15px;
+      border: 1px solid #ffa953;
+      font-size: 11px;
+      text-transform: uppercase;
+      font-weight: 500;
+
+    }
+
   }
 }
 </style>

@@ -1,6 +1,6 @@
 <template>
-    <div class="mb-2 team-container">
-        <div class="flex pb-1">
+    <div class="mb-2 team-container ">
+        <div class="flex pb-1 w-full ">
             <div class="main-line pt-2 h-100 flex mr-2" :class="(huddle.child_teams.length > 0 ? 'has-children ' : '') + (expanded ? 'expanded' : '')">
                 <div @click="expand" :class="huddle.child_teams.length > 0 ? 'point-this' : ''" class="expandbox bg-white border rounded">
                     {{!expanded && huddle.child_teams.length > 0 ? '+' : '-'}}
@@ -40,7 +40,7 @@ const props = defineProps({
 const loading = ref(false)
 
 const unickZoom = computed(() => {
-    return goalCanvasStore().unick_zoom
+    return goalCanvasStore().unickZoom
 })
 
 const expanded = computed(() => {
@@ -48,7 +48,7 @@ const expanded = computed(() => {
 })
 
 const highlight = computed(() => {
-    return goalCanvasStore().current_item && goalCanvasStore().current_item.huddle_id === props.huddle.huddle_id
+    return goalCanvasStore().currentItem && goalCanvasStore().currentItem.huddle_id === props.huddle.huddle_id
 })
 
 
@@ -57,7 +57,7 @@ function expand(){
 }
 
 function setHighlight(){
-    goalCanvasStore().current_item = props.huddle
+    goalCanvasStore().currentItem = props.huddle
     nextTick(() =>{
         unickZoom.value.toCenter(`#node-${props.huddle.huddle_id}`,false, 200)
     })
