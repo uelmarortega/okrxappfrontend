@@ -7,8 +7,6 @@ import { videoRoomStore } from '../video_room/video_room'
 import type { WinWinReport } from '@/types/WinWinReport/WinWinReport'
 import { tsdFeedbackStore } from '../tsd_feedback/tsd_feedback'
 import { scheduleStore } from '../schedule/schedule'
-import { ref } from 'vue'
-import axios from 'axios'
 import { coreValueRatingStore } from '../core_value/core_value_rating'
 
 // composables
