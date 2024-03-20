@@ -3,7 +3,7 @@
     <div>
       {{ storedFramework?.title }}
     </div>
-    <div class="text-sm text-gray-400">
+    <div class="text-sm text-gray-400 line-clamp-3">
       {{ storedFramework?.description }}
     </div>
   </div>

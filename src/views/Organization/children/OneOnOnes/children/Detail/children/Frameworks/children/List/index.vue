@@ -15,6 +15,12 @@
       </div>
     </div>
 
+    <div class="mb-3">
+      <Input v-model="search"
+        class="ml-auto text-sm border border-gray-300 rounded-md py-2 px-3 focus:ring focus:ring-blue-300 focus:border-blue-300"
+        placeholder="Search Framework" :debounce="500" style="width: 280px" />
+    </div>
+
     <div class="relative">
       <Table :query="query" ref="table" :ajaxUrl="'frameworks'" identifierField="framework_id"
         @loaded="handleWhenLoaded">
@@ -39,7 +45,7 @@
             <router-link @click="expand(row)" class="flex"
               :to="{ name: 'one_on_one.frameworks.detail', params: { framework_id: row.framework_id } }">
               <FrameworkPreview :framework="row" class="mr-2" />
-              <Title :framework="row" />
+              <Title class="flex-1" :framework="row" />
             </router-link>
           </td>
           <td class="border-r border-b text-base text-center py-2 px-4">
@@ -72,6 +78,7 @@ import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 //common components
 import Table from '@/components/atomic-design/molecules/Table.vue'
 import Create from '@/components/atomic-design/molecules/Framework/Create/index.vue'
+import Input from '@/components/atomic-design/atoms/Input.vue'
 
 // relative components
 import FrameworkPreview from './components/FrameworkPreview.vue'
@@ -90,12 +97,14 @@ const props = defineProps({
 // refs
 const createModal = ref<InstanceType<typeof Create>>()
 const table = ref<InstanceType<typeof Table>>()
+const search = ref()
 
 // computed
 const query = computed(() => ({
   eager_loads: ['files'],
   one_on_one_ids: [props.oneOnOne.one_on_one_id],
-  include_public: true
+  include_public: true,
+  search: search.value,
 }))
 
 // methods

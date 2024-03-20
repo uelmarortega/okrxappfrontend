@@ -34,6 +34,9 @@
               Title
             </th>
             <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+              Date Added
+            </th>
+            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
               Type
             </th>
             <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
@@ -51,6 +54,9 @@
               <FrameworkPreview :framework="row" class="mr-2" />
               <Title class="flex-1" :framework="row" />
             </router-link>
+          </td>
+          <td class="border-r border-b text-base text-center py-2 px-4">
+            {{ useDateFormatter().formatDate(row.created_at) }}
           </td>
           <td class="border-r border-b text-base text-center py-2 px-4">
             {{ row.type }}
@@ -86,6 +92,7 @@ import FrameworkPreview from './components/FrameworkPreview.vue'
 import Title from './components/Title.vue'
 import Visibility from './components/Visibility.vue'
 import Actions from './components/Actions.vue'
+import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 
 // refs
 const search = ref()
@@ -95,7 +102,8 @@ const table = ref<InstanceType<typeof Table>>()
 // computed
 const query = computed(() => ({
   eager_loads: ['files'],
-  include_public: true
+  include_public: true,
+  search: search.value
 }))
 
 // methods
