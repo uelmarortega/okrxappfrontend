@@ -96,6 +96,10 @@ const props = defineProps({
     type: String,
     default: null,
   },
+  filterModule: {
+    type: String,
+    default: 'one_on_one'
+  },
   staticWidth: Boolean,
   staticData: Boolean,
 })
@@ -119,7 +123,7 @@ const frequencies = ref([
   },
 ])
 
-const statuses = ref([
+const statusesOneOnOne = ref([
   {
     value: "in-progress",
     name: "In-progress",
@@ -135,6 +139,40 @@ const statuses = ref([
   {
     value: "cancelled",
     name: "Cancelled",
+  },
+])
+
+const statusesWinWin = ref([
+  {
+    value: "in-progress",
+    name: "In-progress",
+  },
+  {
+    value: "on-schedule",
+    name: "On-schedule",
+  },
+  {
+    value: "completed",
+    name: "Completed",
+  },
+  {
+    value: "missed",
+    name: "Missed",
+  },
+])
+
+const statusesRetro = ref([
+  {
+    value: "in-progress",
+    name: "In-progress",
+  },
+  {
+    value: "pending",
+    name: "On-schedule",
+  },
+  {
+    value: "completed",
+    name: "Completed",
   },
 ])
 
@@ -282,14 +320,18 @@ const baseFilter = computed(() => {
   return;
 })
 const baseStaticFilter = computed(() => {
-  if (props.filterCode == 'statuses') {
-    return statuses.value
+  if (props.filterCode == 'statuses' && props.filterModule == 'one_on_one') {
+    return statusesOneOnOne.value
   } else if (props.filterCode == 'frequencies') {
     return frequencies.value
   } else if (props.filterCode == 'review_types') {
     return reviewTypes.value
   } else if (props.filterCode == 'formats') {
     return retroFormats.value
+  } else if (props.filterCode == 'statuses' && props.filterModule == 'win_win') {
+    return statusesWinWin.value
+  } else if (props.filterCode == 'statuses' && props.filterModule == 'retro') {
+    return statusesRetro.value
   }
   return;
 })

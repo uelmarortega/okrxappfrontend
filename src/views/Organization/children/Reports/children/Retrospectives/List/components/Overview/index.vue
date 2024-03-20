@@ -91,12 +91,9 @@ const props = defineProps({
 const previousData = computed<any>(() => retrospectiveStore().previousStatisticNumbers)
 
 const getStatsAverageSession = computed(() => {
-  const hours = Math.floor(
-    props.statistics?.average_session_duration / 3600
-  );
-  const minutes = Math.floor(
-    (props.statistics?.average_session_duration % 3600) / 60
-  );
+  const average = props.statistics?.average_session_duration / 1000;
+  const hours = Math.floor(average / 3600);
+  const minutes = Math.floor((average % 3600) / 60);
   const formattedHrs = String(hours).padStart(2, "0");
   const formattedMins = String(minutes).padStart(2, "0");
 
