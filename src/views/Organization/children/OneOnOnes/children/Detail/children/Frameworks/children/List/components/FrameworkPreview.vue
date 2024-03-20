@@ -1,6 +1,6 @@
 <template>
   <div class="w-[100px] h-[70px]">
-    <img v-if="isLoaded" class="object-cover w-[100px] h-[70px] rounded" :src="imageUrl" alt="Default avatar" />
+    <img v-if="isLoaded" class="object-cover w-[100px] h-[70px] rounded border" :src="imageUrl" alt="Default avatar" />
   </div>
 </template>
 <script setup lang="ts">

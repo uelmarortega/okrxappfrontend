@@ -9,7 +9,7 @@
     <PdfView :framework="framework" v-else-if="framework?.type == 'pdf'" class="rounded" />
     <VideoView :framework="framework" v-else-if="framework?.type == 'video'" class="rounded" />
 
-    <div class="my-4">
+    <div class="my-4 pb-[100px]">
       <div class="text-lg mb-3">
         {{ framework.title }}
       </div>
