@@ -161,7 +161,7 @@ function enter(event: { preventDefault: () => void; stopPropagation: () => void 
   event.stopPropagation()
 
   fetchUsers()
-  search.value = null
+ // search.value = null
 }
 
 function selectUser(user: any) {

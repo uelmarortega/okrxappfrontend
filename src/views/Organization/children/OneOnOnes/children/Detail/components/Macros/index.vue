@@ -100,6 +100,20 @@
             v-else />
         </a>
       </router-link>
+      <router-link :to="{ name: 'one_on_one.frameworks', query: routeRedirection.query }" custom
+        v-slot="{ route, isActive, href, navigate }">
+        <a v-tippy="{ content: 'Frameworks', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2"
+          :href="href" @click="(evt) => {
+        navigate(evt)
+        macroControl.updateCurrentPage(route.name)
+      }
+        " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary' : '')">
+          <FrameworkActive class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :width="25"
+            v-if="macroControl.getClass(route.name)" />
+          <FrameworkInActive class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :width="25"
+            v-else />
+        </a>
+      </router-link>
       <router-link :to="{ name: 'one_on_one.histories', query: routeRedirection.query }" custom
         v-slot="{ route, isActive, href, navigate }">
         <a v-tippy="{ content: '1on1 History', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2"
@@ -132,6 +146,8 @@ import OKRx from '@/components/atomic-design/atoms/icons/huddle/OKRx.vue'
 import HistoryActive from '@/components/atomic-design/atoms/icons/oneOnOne/history-active.vue'
 import HistoryInActive from '@/components/atomic-design/atoms/icons/oneOnOne/history-inactive.vue'
 import CoachingActive from '@/components/atomic-design/atoms/icons/oneOnOne/coaching-active.vue'
+import FrameworkActive from '@/components/atomic-design/atoms/icons/oneOnOne/framework-active.vue'
+import FrameworkInActive from '@/components/atomic-design/atoms/icons/oneOnOne/framework-inactive.vue'
 import CoachingInactive from '@/components/atomic-design/atoms/icons/oneOnOne/coaching-inactive.vue'
 import RetroStatisticActive from '@/components/atomic-design/atoms/icons/retrospective/statistic-active.vue'
 import RetroStatisticInActive from '@/components/atomic-design/atoms/icons/retrospective/statistic-inactive.vue'

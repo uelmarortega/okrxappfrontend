@@ -10,7 +10,7 @@
       </div>
     </div>
 
-    <Table @loaded="handleLoaded" ref="table" :query="query" :ajaxUrl="'roles'" identifierField="role_id" class="border-x-0">
+    <Table @loaded="handleLoaded" ref="table" :query="query" :ajaxUrl="'roles'" identifierField="role_id" tableClass="!bg-transparent" class="border-x-0">
       <template v-slot:header>
         <tr class="bg-gray-50 th:border-r">
           <th class="px-4 py-2 text-gray-700 border-r font-bold text-base w-[200px]">Name</th>
