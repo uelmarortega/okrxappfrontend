@@ -1,16 +1,11 @@
 <template>
-  <div
-    ref="expandPanel"
-    class="transition-all duration-500 absolute h-full w-0 bg-white right-full border-l shadow-lg z-20"
-  >
+  <div ref="expandPanel"
+    class="transition-all duration-500 absolute h-full w-0 bg-white right-full border-l shadow-lg z-20">
     <div v-if="displayedInitially" class="content w-[400px] h-full absolute">
-      <ChatWidget
-        ref="chatWidget"
-        @close="handleClose"
-        class="grow"
-        :chatableId="macroableId"
-        :chatableType="macroableType"
-      />
+      <ChatWidget v-if="activeWidget === 'chat'" ref="chatWidget" @close="handleClose" class="grow"
+        :chatableId="macroableId" :chatableType="macroableType" />
+      <NoteWidget v-if="activeWidget === 'note'" ref="noteWidget" @close="handleClose" class="grow"
+        :noteableId="macroableId" :noteableType="macroableType" />
     </div>
   </div>
 </template>
@@ -20,6 +15,7 @@ import { nextTick, ref } from 'vue'
 
 // relative components
 import ChatWidget from './components/ChatWidget/index.vue'
+import NoteWidget from './components/NoteWidget/index.vue'
 
 defineProps({
   macroableId: {
@@ -38,7 +34,11 @@ const emits = defineEmits(['close'])
 const isExpanded = ref(false)
 const expandPanel = ref<HTMLElement>()
 const displayedInitially = ref(false)
+
 const chatWidget = ref<InstanceType<typeof ChatWidget>>()
+const noteWidget = ref<InstanceType<typeof NoteWidget>>()
+
+const activeWidget = ref('') // Default to 'chat'
 
 // methods
 let timeout: any
@@ -52,8 +52,12 @@ function expand(yes: boolean) {
     var content = expandPanel.value.querySelector('.content') as HTMLElement
 
     nextTick(() => {
-      chatWidget.value?.focus()
-      chatWidget.value?.messageFeedToBottomMost()
+      if (activeWidget.value === 'chat') {
+        chatWidget.value?.focus()
+        chatWidget.value?.messageFeedToBottomMost()
+      } else if (activeWidget.value === 'note') {
+        // noteWidget.value?.focus() // Focus NoteWidget if active
+      }
     })
 
     expandPanel.value.style.overflow = 'hidden'
@@ -79,12 +83,17 @@ function expand(yes: boolean) {
     }, 500)
   }
 }
+
+function widgetSelection(selected: string) {
+  activeWidget.value = selected
+}
 function handleClose() {
   expand(false)
   emits('close')
 }
 
 defineExpose({
-  expand
+  expand,
+  widgetSelection,
 })
 </script>

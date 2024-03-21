@@ -1,6 +1,6 @@
 <template>
   <div class="flex flex-col">
-    <div v-if="editor" class="flex items-center border-b py-2 px-5">
+    <div v-if="editor" class="flex items-center border-b py-2" :class="emptyLabel ? 'justify-center' : 'px-5'">
       <div v-if="label" class="font-semibold mr-auto">{{ label }}</div>
       <div v-if="$slots.prependToolbar">
         <slot name="prependToolbar" />
@@ -15,42 +15,42 @@
         </template>
         <list-group>
           <ListGroupItem :class="{
-            'bg-gray-100 text-primary': editor.isActive('heading', {
-              level: 5
-            })
-          }" class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
+      'bg-gray-100 text-primary': editor.isActive('heading', {
+        level: 5
+      })
+    }" class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
             @click.prevent="editor.chain().focus().toggleHeading({ level: 1 }).run()">
             Normal
           </ListGroupItem>
           <ListGroupItem :class="{
-            'bg-gray-100 text-primary': editor.isActive('heading', {
-              level: 1
-            })
-          }" class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
+      'bg-gray-100 text-primary': editor.isActive('heading', {
+        level: 1
+      })
+    }" class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
             @click.prevent="editor.chain().focus().toggleHeading({ level: 1 }).run()">
             <Fa :icon="['fal', 'h1']" />
           </ListGroupItem>
           <ListGroupItem :class="{
-            'bg-gray-100 text-primary': editor.isActive('heading', {
-              level: 2
-            })
-          }" class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
+      'bg-gray-100 text-primary': editor.isActive('heading', {
+        level: 2
+      })
+    }" class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
             @click.prevent="editor.chain().focus().toggleHeading({ level: 2 }).run()">
             <Fa :icon="['fal', 'h2']" />
           </ListGroupItem>
           <ListGroupItem :class="{
-            'bg-gray-100 text-primary': editor.isActive('heading', {
-              level: 3
-            })
-          }" class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
+      'bg-gray-100 text-primary': editor.isActive('heading', {
+        level: 3
+      })
+    }" class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
             @click.prevent="editor.chain().focus().toggleHeading({ level: 3 }).run()">
             <Fa :icon="['fal', 'h3']" />
           </ListGroupItem>
           <ListGroupItem :class="{
-            'bg-gray-100 text-primary': editor.isActive('heading', {
-              level: 4
-            })
-          }" class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
+      'bg-gray-100 text-primary': editor.isActive('heading', {
+        level: 4
+      })
+    }" class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
             @click.prevent="editor.chain().focus().toggleHeading({ level: 4 }).run()">
             <Fa :icon="['fal', 'h4']" />
           </ListGroupItem>
@@ -91,7 +91,7 @@
           <Fa :icon="['fal', 'link']" />
         </button>
       </div>
-      <div v-if="$slots.appendToolbar" class="ml-5">
+      <div v-if="$slots.appendToolbar" :class="emptyLabel ? '' : 'ml-5'">
         <slot name="appendToolbar" />
       </div>
     </div>
@@ -138,7 +138,8 @@ const props = defineProps({
   },
   autoScroll: {
     type: Boolean
-  }
+  },
+  emptyLabel: Boolean,
 })
 
 // states
