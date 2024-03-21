@@ -3,7 +3,7 @@
         <div class="border-b p-3">
           <OkrxPreview :okrx="okrx"/>
         </div>
-        <div class="grow">
+        <div class="grow p">
           <ChatWidget ref="chatWidget" :chatable-id="okrx.okrx_id" chatable-type="okrx" />
         </div>
       </div>

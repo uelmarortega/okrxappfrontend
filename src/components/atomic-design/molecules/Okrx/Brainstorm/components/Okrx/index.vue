@@ -3,14 +3,14 @@
     <div class="bg-white rounded border border-gray-300">
       <ObjectiveStatement ref="objectiveStatement" @restored="$emit('restored')" @showKeyResult="focusOnKeyResult"
         @showXFactor="showXFactors" :okrx="okrx" :inputClass="isKeyResultVisible ? 'border-b rounded-b-none' : ''"
-        :isKeyResultVisible="isKeyResultVisible" :isXFactorsVisible="isXFactorsVisible" />
+        :isKeyResultVisible="isKeyResultVisible" :isXFactorsVisible="isXFactorsVisible" @handle-show-comments="$emit('showComments',okrx.okrx_id)" />
       <KeyResult ref="keyResult" v-if="isKeyResultVisible" :okrx="okrx" @enter="handleEnter"
         @editScoreboard="objectiveStatement?.edit('status')" />
     </div>
 
     <XFactorsVue ref="xFactorsVue" v-if="isXFactorsVisible && !hideXfactors" :xFactors="xFactors"
       :okrxableId="okrx.okrxable_id" :okrxableType="okrx.okrxable_type" :parentId="okrx.okrx_id" :readOnly="readOnly"
-      :mode="mode" :displayable="displayable" />
+      :mode="mode" :displayable="displayable" @showComments="handleXFactorShowComment" />
   </div>
 </template>
 <script setup lang="ts">
@@ -57,6 +57,9 @@ const props = defineProps({
     default: 'okrx'
   },
 })
+
+//emit
+const emits = defineEmits(['showComments'])
 
 // state
 const isKeyResultVisible = ref(false)
@@ -105,6 +108,10 @@ function showXFactors() {
 }
 function handleEnter() {
   showXFactors()
+}
+
+function handleXFactorShowComment(okrxId:number) {
+  emits('showComments',okrxId)
 }
 
 watch(

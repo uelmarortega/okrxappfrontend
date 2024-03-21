@@ -1,5 +1,5 @@
 <template>
-    <div class="h-full relative z-0">
+    <div class="h-full relative" style="z-index:20;">
       <div class="h-full overflow-y-hidden " v-if="currentOkrx">
         <div class="border-b flex h-10 w-full items-center p-3 justify-between  overflow-y-hidden">
             <div>
@@ -24,6 +24,7 @@ import { type PropType, ref, computed} from 'vue'
 // related components
 import OkrxBrainstormChatList from './components/OkrxBrainstormChatList/index.vue'
 import OkrxBrainstormChat from './components/OkrxBrainstormChat/index.vue'
+
 //store
 import { okrxStore } from '@/stores/okrx/okrx'
 
@@ -49,4 +50,8 @@ const currentOkrx = computed(() => {
 function handleOpenChats (okrxId: string | number) {
   currentOkrxId.value = okrxId
 }
+
+defineExpose({
+  handleOpenChats
+})
 </script>

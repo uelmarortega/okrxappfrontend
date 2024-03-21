@@ -18,7 +18,7 @@
         <div class="flex items-start">
           <ObjectiveDisplayCheckbox v-if="displayable && !readOnly" :okrx="item"/>
           <Okrx :okrx="item" :stateFilter="stateFilter" :isIncludeRetired="isIncludeRetired" :readOnly="readOnly"
-          :mode="mode" :displayable="displayable"/>
+          :mode="mode" :displayable="displayable" @show-comments="passChatsOKrxId"/>
         </div>
       </template>
     </Draggable>
@@ -77,6 +77,9 @@ const props = defineProps({
     default: 'okrx'
   },
 })
+
+//emits
+const emits = defineEmits(['handleOpenChats'])
 
 // state
 const abortController: any = ref(null)
@@ -159,6 +162,10 @@ function focusCreate() {
   } else {
     isFocusAfterLoaded.value = true
   }
+}
+
+function passChatsOKrxId(okrxId: number) {
+  emits('handleOpenChats', okrxId)
 }
 
 defineExpose({

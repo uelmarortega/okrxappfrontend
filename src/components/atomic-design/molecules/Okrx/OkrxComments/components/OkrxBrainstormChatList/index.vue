@@ -61,19 +61,18 @@ const okrxs = computed(() =>
   okrxStore()
     .entries.filter((entry: any) => {
       let match = entry.okrxable_id === props.okrxableId &&
-        entry.okrxable_type === props.okrxableType
+        entry.okrxable_type === props.okrxableType &&
+        entry.type === 'okr'
 
         match = match && entry.status !== Status.Retired
 
       return match
-    })
-    .sort((a: any, b: any) => a.order - b.order)
+    }).sort((a: any, b: any) => a.order - b.order)
 )
 
 
 function handleOpenChats(okrxId: string | number) {
   emits('openChats', okrxId)
-  console.log(okrxId + ' opened')
 
 }
 

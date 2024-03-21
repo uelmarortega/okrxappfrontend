@@ -12,7 +12,7 @@
         <div class="absolute -left-5 top-2 z-10" v-if="displayable && !readOnly">
           <ObjectiveDisplayCheckbox :okrx="item"/>
         </div>
-        <xFactorVue :okrx="item" />
+        <xFactorVue :okrx="item" @handleShowComments="$emit('showComments', item.okrx_id)"/>
       </template>
     </Draggable>
     <Create
