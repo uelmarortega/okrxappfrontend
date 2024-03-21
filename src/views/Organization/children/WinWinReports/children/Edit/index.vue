@@ -196,8 +196,8 @@ function fetchWinWin() {
         'user.goTeamOrganizationUser',
         'facilitator.profile',
         'facilitator.positions',
-        'schedule.scheduleUsers',
         'schedule.scheduleIntegrations',
+        'videoRoom.videoRoomUsers.user.profile',
       ]
     })
     .then((win_win_report: any) => {
@@ -253,11 +253,15 @@ function fetchWinWin() {
         })
       }
 
-      if (win_win_report.schedule?.schedule_users) {
+      if (win_win_report.video_room?.video_room_users) {
+        const observers = win_win_report.video_room?.video_room_users
+          .filter((video_room_user: { role: string }) => video_room_user.role === 'observer')
+          .map((video_room_user: { user: any }) => {
+            return {user: video_room_user.user}
+          })
         form.value.update({
-          observers: win_win_report.schedule.schedule_users
-            .filter((user: { user_id: number }) => ![win_win_report.facilitator_id, win_win_report.user_id].includes(user.user_id)),
-          observers_id: win_win_report.schedule.schedule_users.map((user: { schedule_user_id: number }) => user.schedule_user_id)
+          observers: observers,
+          observers_id: observers.map((user: { user: { user_id: number } }) => user.user.user_id)
         })
       }
 

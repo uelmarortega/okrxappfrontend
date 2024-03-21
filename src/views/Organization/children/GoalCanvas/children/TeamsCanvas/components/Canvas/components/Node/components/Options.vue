@@ -18,14 +18,14 @@
             </div>
             <div class="item mb-1">
                 <transition name="expand">
-                    <button v-if="showBtn3" type="button" class="border shadow-sm flex items-center justify-center text-amber-400 w-6 h-6 bg-white rounded-full">
+                    <button v-if="showBtn3" @click="moveModal.show()"  type="button" class="border shadow-sm flex items-center justify-center text-amber-400 w-6 h-6 bg-white rounded-full">
                         <Fa :icon="['fal', 'arrows-up-down-left-right']" class="text-[10px]"/>
                     </button>
                 </transition>
             </div>
             <div class="item mb-1">
                 <transition name="expand">
-                    <button v-if="showBtn4" type="button" class="border shadow-sm flex items-center justify-center text-red-400 w-6 h-6 bg-white rounded-full">
+                    <button v-if="showBtn4" @click="deleteModal.show()"  type="button" class="border shadow-sm flex items-center justify-center text-red-400 w-6 h-6 bg-white rounded-full">
                         <Fa :icon="['fal', 'trash-alt']" class="text-[10px]"/>
                     </button>
                 </transition>
@@ -33,8 +33,9 @@
         </div>
         <EditModal ref="editModal" :huddle="huddle"/>
         <AddModal ref="addModalComp" :parent-huddle="huddle"/>
+        <MoveNodeOptions ref="moveModal"/>
+        <DeleteTeamModal ref="deleteModal"/>
     </div>
-
 </template>
 <script setup lang="ts">
 //npm
@@ -46,6 +47,8 @@ import type { Huddle } from '@/types/Huddle/Huddle';
 //related component
 import EditModal from '../../EditModal/index.vue'
 import AddModal from '@/views/Organization/children/GoalCanvas/children/TeamsCanvas/components/Canvas/components/AddModal/index.vue'
+import MoveNodeOptions from '@/views/Organization/children/GoalCanvas/children/TeamsCanvas/components/NodeOptions/components/SelectedTeamOptions/components/MoveNodeOptions.vue'
+import DeleteTeamModal from '@/views/Organization/children/GoalCanvas/children/TeamsCanvas/components/NodeOptions/components/SelectedTeamOptions/components/DeleteTeamModal.vue'
 
 defineProps({
     huddle: {
@@ -66,6 +69,8 @@ const showBtn4 = ref(false)
 const showBtn4Timeout= ref<any>(null)
 const editModal = ref()
 const addModalComp = ref()
+const moveModal = ref()
+const deleteModal = ref()
 
 
 function show(){
@@ -123,6 +128,35 @@ watch(() => visible.value, () => {
 
 .options-list {
     z-index: 3;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  /* Width of the entire scrollbar */
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+  /* Color of the tracking area */
+}
+
+::-webkit-scrollbar-track:hover {
+  background: #f1f1f1;
+  /* Color of the tracking area */
+}
+
+
+::-webkit-scrollbar-thumb {
+  background-color: #c4c4c4;
+  /* Color of the scroll thumb */
+  border-radius: 3px;
+  /* Rounded corners of the thumb */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #908f8f;
+  /* Color of the thumb on hover */
+
 }
 
 </style>
