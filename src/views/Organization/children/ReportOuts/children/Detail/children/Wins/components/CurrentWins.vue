@@ -118,6 +118,7 @@ function handleUpdated() {
 }
 function create() {
   form.value.report_out_reporter_id = props.reportOutReporter.report_out_reporter_id
+  form.value.text = null
   reportOutWinStore().post(form.value)
 }
 
