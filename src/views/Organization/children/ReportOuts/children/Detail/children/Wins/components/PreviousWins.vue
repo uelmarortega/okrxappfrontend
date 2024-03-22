@@ -149,6 +149,7 @@ function handleUpdated() {
   }
 }
 function create() {
+  form.value.text = null
   form.value.is_previous = true
   form.value.report_out_reporter_id = props.reportOutReporter.report_out_reporter_id
   reportOutWinStore().post(form.value)
@@ -157,7 +158,11 @@ function create() {
 watch(() => props.reportOutReporter.report_out_reporter_id, () => {
   fetch()
 }, { immediate: true})
-
+watch(() => reportOutWin.value, () => {
+  if (reportOutWin.value?.text == undefined && reportOutWin.value) {
+    reportOutWinStore().find(reportOutWin.value.report_out_win_id, {}, null, true)
+  }
+}, { immediate: true })
 watch(() => reportOutWin.value?.text, () => {
   if (reportOutWin.value) {
     form.value.text = reportOutWin.value.text
