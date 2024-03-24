@@ -1,6 +1,11 @@
 export const useVideo = () => {
   function generateVideoDuration(file: File) {
     return new Promise((resolve) => {
+      // check file type is video
+      if (!file.type.startsWith('video')) {
+        resolve(0)
+      }
+      
       const video = document.createElement('video')
       video.autoplay = true
       video.src = URL.createObjectURL(file)
@@ -24,7 +29,16 @@ export const useVideo = () => {
     })
   }
 
+  function getFileTypeHumanReadable(type: string) {
+    if (type == 'application/pdf') {
+      return 'pdf'
+    } else {
+      return type.split('/')[0]
+    }
+  }
+
   return {
-    generateVideoDuration
+    generateVideoDuration,
+    getFileTypeHumanReadable
   }
 }
