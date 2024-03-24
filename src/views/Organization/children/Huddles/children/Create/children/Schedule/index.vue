@@ -65,6 +65,8 @@
           The huddle member and observers will receive an email invitation to this huddle.
         </p>
       </div>
+
+      <Integration v-model="form.send_to_microsoft_teams" />
     </div>
   </div>
 </template>
@@ -76,6 +78,7 @@ import TimeSelect from '@/components/atomic-design/molecules/TimeSelect.vue'
 import Frequency from '@/components/atomic-design/molecules/Frequency.vue'
 import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
 import { HasError } from 'vform/src/components/tailwind'
+import Integration from '@/components/atomic-design/molecules/Schedule/Integration.vue'
 
 defineProps({
   form: {
