@@ -1,5 +1,5 @@
 <template>
-    <div class="h-full relative z-0">
+    <div class="h-full relative" style="z-index:20;">
       <div class="h-full overflow-y-hidden " v-if="currentOkrx">
         <div class="border-b flex h-10 w-full items-center p-3 justify-between  overflow-y-hidden">
             <div>
@@ -37,7 +37,7 @@ defineProps({
       required: true
     },
     mode: {
-    type: String as PropType<'okrx' | 'okrx-display-team' | 'okrx-display-user'>,
+    type: String as PropType<'okrx' | 'okrx-display-team' | 'okrx-display-user' | "parked-okrx">,
     default: 'okrx'
   },
   })
@@ -49,4 +49,8 @@ const currentOkrx = computed(() => {
 function handleOpenChats (okrxId: string | number) {
   currentOkrxId.value = okrxId
 }
+
+defineExpose({
+  handleOpenChats
+})
 </script>

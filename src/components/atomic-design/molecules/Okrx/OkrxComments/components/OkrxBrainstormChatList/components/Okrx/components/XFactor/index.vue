@@ -14,14 +14,19 @@
       </div>
     </div>
     <CardDisplay v-if="okrx.status !== Status.Draft" :okrx="okrx" />
+
   </div>
+  <OkrxBrainstormChat :chat="latestChat" class="pt-3 pb-1"/>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref, type PropType } from 'vue'
+import { computed, ref, type PropType, watch } from 'vue'
 
 // enums
 import Status from '@/enum/modules/okrx/Status'
+
+//store
+import { chatStore } from '@/stores/chat/chat'
 
 // types
 import type { Okrx } from '@/types/Okrx/Okrx'
@@ -29,6 +34,8 @@ import type { Okrx } from '@/types/Okrx/Okrx'
 // common components
 import XFactorIcon from '@/components/atomic-design/atoms/icons/okrx/XFactor.vue'
 import CardDisplay from '@/components/atomic-design/molecules/Okrx/CardDisplay/index.vue'
+import OkrxBrainstormChat from '@/components/atomic-design/molecules/Okrx/OkrxComments/components/OkrxBrainstormChatList/components/OkrxBrainstormChat.vue'
+
 
 // relative components
 import Options from './components/Options.vue'
@@ -59,4 +66,28 @@ const paddingRight = computed(() => {
 
   return padding
 })
+
+const latestChat = computed(() => {
+  return chatStore().entries.sort((a: any, b: any) => b.chat_id - a.chat_id)
+  .find((chat: any) => {
+    return chat.chatable_id === props.okrx.okrx_id && chat.chatable_type === 'okrx'
+  })
+})
+
+
+function getChats(){
+  chatStore().get({
+    params:{
+      chatable_id: props.okrx.okrx_id,
+      chatable_type:'okrx',
+      order: 'id',
+      order_direction: 'desc',
+      eager_loads:['user.profile']
+    }
+  })
+}
+watch(() => props.okrx, () => {
+  getChats()
+}, {immediate: true})
+
 </script>

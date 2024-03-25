@@ -92,7 +92,7 @@ const props = defineProps({
     default: 'vertical'
   }
 })
-const emit = defineEmits(['sorted', 'end', 'choose', 'add', 'sort','added'])
+const emit = defineEmits(['sorted', 'end', 'choose', 'add', 'sort','added','removed'])
 
 const localList = ref<Array<any>>([])
 
@@ -100,6 +100,9 @@ function updateSort(event: any) {
   Object.keys(event).forEach((key) => {
     if (key === 'added') {
       emit('added', event.added)
+    }
+    if(key === 'removed') {
+      emit('removed', event.removed)
     }
   })
   emit('sorted', localList.value)

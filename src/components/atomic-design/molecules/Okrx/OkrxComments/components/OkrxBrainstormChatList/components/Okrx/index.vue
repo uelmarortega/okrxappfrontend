@@ -1,20 +1,23 @@
 <template>
-  <div class="border-b cursor-pointer" @click="$emit('openChats', okrx.okrx_id)">
+  <div class="border-b cursor-pointer pl-1 pt-2" @click="$emit('openChats', okrx.okrx_id)">
     <div class="bg-white rounded border border-gray-300">
-      <div v-if="okrx.type === 'okr'">
+      <div >
         <ObjectiveStatement  ref="objectiveStatement" @showKeyResult="focusOnKeyResult"
         @showXFactor="showXFactors" :okrx="okrx" :inputClass="isKeyResultVisible ? 'border-b rounded-b-none' : ''"
         :isKeyResultVisible="isKeyResultVisible" :isXFactorsVisible="false" />
         <KeyResult ref="keyResult" :okrx="okrx" @enter="handleEnter" />
       </div> 
-      <div  v-else>
-        <XFactorVue ref="xFactorsVue" :okrx="okrx"
-        :okrxableId="okrx.okrxable_id" :okrxableType="okrx.okrxable_type" :parentId="okrx.okrx_id" :readOnly="readOnly"
-        :mode="mode" />
-      </div>
+    
     </div>
-    <OkrxBrainstormChat :chat="latestChat" class="pt-3"/>
+    <OkrxBrainstormChat :chat="latestChat" class="pt-3 pb-1"/>
   </div>
+  <div v-if="xFactors.length > 0" class="pl-1 ">
+        <div  v-for="xFactor in xFactors" :key="xFactor.okrx_id" :okrx="xFactor" class="border-b pb-3 pt-2 cursor-pointer" @click="$emit('openChats', xFactor.okrx_id)">
+          <XFactorVue ref="xFactorsVue" :okrx="xFactor"
+          :okrxableId="xFactor.okrxable_id" :okrxableType="xFactor.okrxable_type" :parentId="xFactor.parent_id" :readOnly="readOnly"
+          :mode="mode" />
+        </div>
+      </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
@@ -22,7 +25,7 @@ import { computed, nextTick, ref,type PropType, watch } from 'vue'
 
 // store
 import { chatStore } from '@/stores/chat/chat'
-
+import { okrxStore } from '@/stores/okrx/okrx'
 // types
 import type { Okrx } from '@/types/Okrx/Okrx'
 
@@ -65,9 +68,22 @@ const objectiveStatement = ref<InstanceType<typeof ObjectiveStatement>>()
 
 // computed
 const latestChat = computed(() => {
-  return chatStore().entries.find((chat: any) => {
+  return chatStore().entries.sort((a: any, b: any) => b.chat_id - a.chat_id)
+  .find((chat: any) => {
     return chat.chatable_id === props.okrx.okrx_id && chat.chatable_type === 'okrx'
   })
+})
+
+const xFactors = computed(() =>{
+  return okrxStore()
+    .entries.filter(
+      (entry: any) => {
+        let match = entry.type == 'xfactor' && entry.parent_id == props.okrx.okrx_id
+        return match
+      }
+
+    )
+    .sort((a: any, b: any) => a.order - b.order)
 })
 
 defineEmits(['openChats'])

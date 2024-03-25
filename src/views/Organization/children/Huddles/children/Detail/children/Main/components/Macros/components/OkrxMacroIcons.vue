@@ -1,14 +1,14 @@
 <template>
     <div ref="okrxMacroIcons" class="flex w-full items-center justify-center py-3">
         <div>
-            <div class="p-2 cursor-pointer" @click="handleChange('template')">
+            <div class="p-2 cursor-pointer" @click="handleChange('template')" v-tippy="{ content: 'Templates', placement: 'left' }">
                 <Templates :is-active="selectedPanel === 'template' && isSubquery " class="dark" width="20" />
             </div>
-            <div class="p-2 cursor-pointer" @click="handleChange('comment')">
+            <div class="p-2 cursor-pointer" @click="handleChange('comment')" v-tippy="{ content: 'OKRx Comments', placement: 'left' }">
                 <Fa :icon="['fas', 'comment']" class="text-lg"
                  :class="[{'text-blue-500':selectedPanel === 'comment' && isSubquery},{'text-gray-800':selectedPanel !== 'comment'}]"/>
             </div>
-            <div class="p-2 cursor-pointer"  @click="handleChange('parking_lot')">
+            <div class="p-2 cursor-pointer"  @click="handleChange('parking_lot')" v-tippy="{ content: 'Parking Lot', placement: 'left' }">
                 <ParkingLot :is-active="selectedPanel === 'parking_lot' && isSubquery"/>
             </div>
            
