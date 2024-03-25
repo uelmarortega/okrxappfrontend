@@ -60,7 +60,7 @@ const props = defineProps({
       required: true
     },
     mode: {
-    type: String as PropType<'okrx' | 'okrx-display-team' | 'okrx-display-user' | 'xfactor'>,
+    type: String as PropType<'okrx' | 'okrx-display-team' | 'okrx-display-user' | 'xfactor' | "parked-okrx">,
     default: 'okrx'
   },
   })

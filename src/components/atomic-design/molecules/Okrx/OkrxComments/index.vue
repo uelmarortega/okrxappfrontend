@@ -38,7 +38,7 @@ defineProps({
       required: true
     },
     mode: {
-    type: String as PropType<'okrx' | 'okrx-display-team' | 'okrx-display-user'>,
+    type: String as PropType<'okrx' | 'okrx-display-team' | 'okrx-display-user' | "parked-okrx">,
     default: 'okrx'
   },
   })
