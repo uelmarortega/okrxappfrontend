@@ -210,7 +210,7 @@ const chartOptions = computed<any>(() => ({
               const missed = props.chartData[tooltipItems[0].dataIndex].missed;
               const scheduled = props.chartData[tooltipItems[0].dataIndex].on_schedule + props.chartData[tooltipItems[0].dataIndex].in_progress + props.chartData[tooltipItems[0].dataIndex].completed + props.chartData[tooltipItems[0].dataIndex].missed;
               const missRate = (missed / scheduled * 100).toFixed(2) + '%'; // Calculate miss rate
-              return `Scheduled Retros: ${scheduled}\nMiss Rate: ${missRate}`;
+              return `Scheduled Retros: ${scheduled}\nMissed Rate: ${missRate}`;
             }
             return '';
           }
@@ -353,7 +353,7 @@ watch([onSchedule, inProgress, missed, completed, avgSessionDuration], ([onSched
       } else if (datasetIndex === 3) {
         const missed = quarterData.missed;
         const missRate = (missed / scheduled * 100).toFixed(2) + '%'; // Calculate miss rate
-        return `Scheduled Retros: ${scheduled}\nMiss Rate: ${missRate}`;
+        return `Scheduled Retros: ${scheduled}\nMissed Rate: ${missRate}`;
       }
       return '';
     };
@@ -386,7 +386,7 @@ watch([onSchedule, inProgress, missed, completed, avgSessionDuration], ([onSched
         const missed = props.chartData[tooltipItems[0].dataIndex].missed;
         const scheduled = props.chartData[tooltipItems[0].dataIndex].on_schedule + props.chartData[tooltipItems[0].dataIndex].in_progress + props.chartData[tooltipItems[0].dataIndex].completed + props.chartData[tooltipItems[0].dataIndex].missed;
         const missRate = (missed / scheduled * 100).toFixed(2) + '%'; // Calculate miss rate
-        return `Scheduled Retros: ${scheduled}\nMiss Rate: ${missRate}`;
+        return `Scheduled Retros: ${scheduled}\nMissed Rate: ${missRate}`;
       }
       return '';
     };
@@ -418,7 +418,7 @@ watch([onSchedule, inProgress, missed, completed, avgSessionDuration], ([onSched
         const missed = props.chartData[tooltipItems[0].dataIndex].missed;
         const scheduled = props.chartData[tooltipItems[0].dataIndex].on_schedule + props.chartData[tooltipItems[0].dataIndex].in_progress + props.chartData[tooltipItems[0].dataIndex].completed + props.chartData[tooltipItems[0].dataIndex].missed;
         const missRate = (missed / scheduled * 100).toFixed(2) + '%'; // Calculate miss rate
-        return `Scheduled Retros: ${scheduled}\nMiss Rate: ${missRate}`;
+        return `Scheduled Retros: ${scheduled}\nMissed Rate: ${missRate}`;
       }
       return '';
     };

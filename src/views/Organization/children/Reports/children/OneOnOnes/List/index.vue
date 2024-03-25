@@ -48,16 +48,18 @@
           </div>
         </div>
 
-        <PerfectScrollbar class="left-panel px-7" id="#left-panel"
-          :style="`width: ${isShowRightPanel ? mainContentWidth + 'px' : '100%'}`"
-          :class="{ 'pr-3': isShowRightPanel }">
 
+        <!-- special cases for tables with side panel -->
+        <div class="left-panel w-full px-7" v-if="!isShowRightPanel">
           <Table v-if="!noData" ref="table" :query="query" :ajaxUrl="'one_on_ones'" identifierField="one_on_one_id"
             @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded" :tableClass="'reports-table'" id="printableTable">
             <template v-slot:header>
               <tr class="bg-gray-50 text-center th:border-r">
                 <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
                   Room Name
+                </th>
+                <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+                  Client Name
                 </th>
                 <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
                   Member
@@ -90,13 +92,110 @@
                   {{ row.name }}
                 </router-link>
               </td>
+              <td class="border-r border-b text-base py-2 px-4">
+                <ClientName :oneOnOne="row" />
+              </td>
+              <td class="border-r border-b text-base py-2 px-4" @click="toggleView(row)"
+                :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50' : ''">
+                <OneOnOneParticipants :oneOnOne="row" :role="'member'" />
+              </td>
               <td class="border-r border-b text-base py-2 px-4" @click="toggleView(row)"
                 :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50' : ''">
                 <OneOnOneParticipants :oneOnOne="row" :role="'leader'" />
               </td>
               <td class="border-r border-b text-base py-2 px-4" @click="toggleView(row)"
                 :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50' : ''">
+                <Frequency isDefaultWeekly :oneOnOne="row" />
+              </td>
+              <td class="border-r border-b text-base text-center py-2 px-4" @click="toggleView(row)"
+                :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50' : ''">
+                <p class="whitespace-nowrap" v-if="row.schedule">
+                  <TimeSchedule :time="row.schedule" class="ml-1" />
+                </p>
+              </td>
+              <td class="border-r border-b text-base text-center py-2 px-4" @click="toggleView(row)"
+                :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50' : ''">
+                <p v-if="row.completed_one_on_one_sessions_count">
+                  {{ row.completed_one_on_one_sessions_count }} time{{
+          row.completed_one_on_one_sessions_count > 1 ? "s" : ""
+        }}
+                </p>
+              </td>
+
+              <td class="border-r border-b text-base text-center py-2 px-4" @click="toggleView(row)"
+                :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50' : ''">
+                {{ sessionDurationCalculation(row.average_session_duration) }} </td>
+
+              <td class="border-r border-b text-base text-center py-2 px-4" @click="toggleView(row)"
+                :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50' : ''">
+                <button @click="toggleView(row)"
+                  class="whitespace-nowrap border px-[0.5rem] py-[0.15rem] rounded text-primary bg-white ml-2 font-medium !text-[12px]">
+                  View
+                  <Fa class="ml-2" :icon="['fal', 'arrow-right']" />
+                </button>
+              </td>
+
+            </template>
+          </Table>
+          <div v-else class="grow mb-20 flex flex-col justify-center items-center">
+            <p class="text-center text-lg font-semibold">No 1:1s available.</p>
+          </div>
+        </div>
+
+
+        <PerfectScrollbar class="left-panel pl-7" id="#left-panel" :style="`width: ${mainContentWidth + 'px'}`" v-else>
+
+          <Table v-if="!noData" ref="table" :query="query" :ajaxUrl="'one_on_ones'" identifierField="one_on_one_id"
+            @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded" :tableClass="'reports-table'" id="printableTable">
+            <template v-slot:header>
+              <tr class="bg-gray-50 text-center th:border-r">
+                <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+                  Room Name
+                </th>
+                <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+                  Client Name
+                </th>
+                <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+                  Member
+                </th>
+                <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base whitespace-nowrap">
+                  Leader
+                </th>
+                <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Frequency</th>
+
+                <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+                  Time Slot
+                </th>
+                <th class="px-4 py-2 text-gray-700 text-center font-bold text-base">
+                  Times Conducted
+                </th>
+                <th class="px-4 py-2 text-gray-700 text-center font-bold text-base">
+                  Average Time Display
+                </th>
+                <th class="px-4 py-2 text-gray-700 text-center font-bold text-base">
+                  Meeting Logs
+                </th>
+              </tr>
+            </template>
+
+            <template v-slot:body="row">
+              <td class="border-r border-b text-base py-2 px-4" @click="toggleView(row)"
+                :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50' : ''">
+                <router-link class="text-primary"
+                  :to="{ name: 'one_on_one.main', params: { one_on_one_id: row.one_on_one_id } }">
+                  {{ row.name }}
+                </router-link>
+              </td>
+              <td class="border-r border-b text-base py-2 px-4">
+                <ClientName :oneOnOne="row" />
+              </td>
+              <td class="border-r border-b text-base py-2 px-4" @click="toggleView(row)"
+                :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50' : ''">
                 <OneOnOneParticipants :oneOnOne="row" :role="'member'" />
+              </td>
+              <td class="border-r border-b text-base py-2 px-4" @click="toggleView(row)"
+                :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50' : ''">
+                <OneOnOneParticipants :oneOnOne="row" :role="'leader'" />
               </td>
               <td class="border-r border-b text-base py-2 px-4" @click="toggleView(row)"
                 :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50' : ''">
@@ -186,6 +285,7 @@ import {
 
 // store
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
+import { userStore } from '@/stores/user';
 
 // common components
 import Table from '@/components/atomic-design/molecules/Table.vue'
@@ -199,6 +299,7 @@ import Filters from './components/Filters/index.vue'
 import Overview from './components/Overview/index.vue'
 import OneOnOneParticipants from '@/views/Organization/children/OneOnOnes/children/List/components/OneOnOneParticipants/index.vue'
 import Frequency from '@/views/Organization/children/OneOnOnes/children/List/components/Frequency.vue'
+import ClientName from '@/views/Organization/children/OneOnOnes/children/List/components/ClientName.vue'
 import Charts from './components/Charts/index.vue'
 
 const table = ref<InstanceType<typeof Table>>()
@@ -320,6 +421,17 @@ const defaultTime = computed(() => {
   }
   return
 })
+
+function fetchUser() {
+  userStore().get({
+    params: {
+      eager_loads: [
+        'profile',
+        'currentOrganizationUser',
+      ],
+    }
+  })
+}
 
 function handleWhenLoaded(data: any) {
   if (!data.data.length) {
@@ -475,6 +587,8 @@ watch(
 onMounted(() => {
   fetchData()
   // @ts-ignore
+  fetchUser()
+
 })
 
 </script>

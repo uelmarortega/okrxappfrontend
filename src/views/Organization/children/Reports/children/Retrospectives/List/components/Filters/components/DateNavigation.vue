@@ -24,13 +24,11 @@
     </div>
     <div class="flex justify-center mb-[0.5px]" v-else>
       <!-- custom date picker -->
-      <DatePicker id="start_date" :form="customDateForm" field="start_date" :min-date="new Date()" :format="'MM/dd/yyy'"
-        isStaticStyle />
+      <DatePicker id="start_date" :form="customDateForm" field="start_date" :format="'MM/dd/yyy'" isStaticStyle />
       <button class="mx-3">
         <Fa :icon="['fal', 'arrow-right']" />
       </button>
-      <DatePicker id="end_date" :form="customDateForm" field="end_date" :min-date="new Date()" :format="'MM/dd/yyy'"
-        isStaticStyle />
+      <DatePicker id="end_date" :form="customDateForm" field="end_date" :format="'MM/dd/yyy'" isStaticStyle />
     </div>
   </div>
 </template>

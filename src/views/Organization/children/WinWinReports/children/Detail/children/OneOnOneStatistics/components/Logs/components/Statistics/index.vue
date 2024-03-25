@@ -4,7 +4,7 @@
       <div>Statistics</div>
       <div class="ml-auto flex items-center">
         <div class="mr-2">
-          <QuarterlyFilter v-if="scope.scope == 'quarterly'" :scope="scope" :dates="dates" />
+          <QuarterlyFilter v-if="scope.scope == 'quarterly'" :scope="scope" />
           <SpecificRange v-else-if="scope.scope == 'specific-range'" :scope="scope" />
         </div>
         <div>
