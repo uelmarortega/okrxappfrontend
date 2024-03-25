@@ -1,5 +1,6 @@
 <template>
   <div class="filter-holder flex items-center mb-3 filters text-sm h-[75px]">
+    <!-- search -->
     <div class="filter mr-3">
       <FilterHolder :filterHeader="'Team Members'" :filterDefault="'All Team Members'" :filterCode="'members'"
         @checked="filterSelection" />
@@ -9,12 +10,16 @@
         :filterCode="'facilitators'" @checked="filterSelection" />
     </div>
     <div class="filter mr-3">
-      <FilterHolder :filterHeader="'Status'" :filterDefault="'All Statuses'" :filterCode="'statuses'"
-        @checked="filterSelection" staticData />
+      <FilterHolder :filterHeader="'Coaches'" :filterDefault="'All Leadership Coaches'" :filterCode="'coaches'"
+        @checked="filterSelection" />
     </div>
     <div class="filter mr-3">
-      <FilterHolder :filterHeader="'Frequencies'" :filterDefault="'All Frequencies'" :filterCode="'frequencies'"
-        @checked="filterSelection" staticData />
+      <FilterHolder :filterHeader="'Departments'" :filterDefault="'All Departments'" :filterCode="'departments'"
+        @checked="filterSelection" />
+    </div>
+    <div class="filter mr-3">
+      <FilterHolder :filterHeader="'Status'" :filterDefault="'All Statuses'" :filterCode="'statuses'"
+        :filterModule="'retro'" @checked="filterSelection" staticData />
     </div>
     <div class="filter mr-3">
       <FilterHolder :filterHeader="'Formats'" :filterDefault="'All Retrospective Formats'" :filterCode="'formats'"
@@ -31,6 +36,7 @@
       </div>
     </div>
   </div>
+
 </template>
 
 <script setup lang="ts">
@@ -91,10 +97,8 @@ function filterSelection(val: any[], code: string) {
     'members': 'user_ids',
     'facilitators': 'facilitator_ids',
     'coaches': 'leadership_coach_ids',
-    // 'clients': 'client_ids',
-    // 'departments': 'department_ids',
+    'departments': 'department_ids',
     'statuses': 'statuses',
-    'frequencies': 'frequencies',
     'formats': 'formats'
   };
 

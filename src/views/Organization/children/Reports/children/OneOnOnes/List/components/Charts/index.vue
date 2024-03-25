@@ -200,8 +200,8 @@ const chartOptions = computed<any>(() => ({
             } else if (datasetIndex === 2) {
               const missed = props.chartData[tooltipItems[0].dataIndex].missed;
               const scheduled = props.chartData[tooltipItems[0].dataIndex].in_progress + props.chartData[tooltipItems[0].dataIndex].completed + props.chartData[tooltipItems[0].dataIndex].missed;
-              const missRate = (missed / scheduled * 100).toFixed(2) + '%'; // Calculate miss rate
-              return `Scheduled Meetings: ${scheduled}\nMiss Rate: ${missRate}`;
+              const missRate = (missed / scheduled * 100).toFixed(2) + '%'; // Calculate Missed rate
+              return `Scheduled Meetings: ${scheduled}\nMissed Rate: ${missRate}`;
             }
             return '';
           }
@@ -339,7 +339,7 @@ watch([inProgress, missed, completed, avgSessionDuration], ([inProgressValue, mi
       } else if (datasetIndex === 2) {
         const missed = quarterData.missed;
         const missRate = (missed / scheduled * 100).toFixed(2) + '%'; // Calculate miss rate
-        return `Scheduled Meetings: ${scheduled}\nMiss Rate: ${missRate}`;
+        return `Scheduled Meetings: ${scheduled}\nMissed Rate: ${missRate}`;
       }
       return '';
     };
@@ -369,8 +369,8 @@ watch([inProgress, missed, completed, avgSessionDuration], ([inProgressValue, mi
       } else if (datasetIndex === 2) {
         const missed = props.chartData[tooltipItems[0].dataIndex].missed;
         const scheduled = props.chartData[tooltipItems[0].dataIndex].in_progress + props.chartData[tooltipItems[0].dataIndex].completed + props.chartData[tooltipItems[0].dataIndex].missed;
-        const missRate = (missed / scheduled * 100).toFixed(2) + '%'; // Calculate miss rate
-        return `Scheduled Meetings: ${scheduled}\nMiss Rate: ${missRate}`;
+        const missRate = (missed / scheduled * 100).toFixed(2) + '%'; // Calculate Missed rate
+        return `Scheduled Meetings: ${scheduled}\nMissed Rate: ${missRate}`;
       }
       return '';
     };
@@ -399,8 +399,8 @@ watch([inProgress, missed, completed, avgSessionDuration], ([inProgressValue, mi
       } else if (datasetIndex === 2) {
         const missed = props.chartData[tooltipItems[0].dataIndex].missed;
         const scheduled = props.chartData[tooltipItems[0].dataIndex].in_progress + props.chartData[tooltipItems[0].dataIndex].completed + props.chartData[tooltipItems[0].dataIndex].missed;
-        const missRate = (missed / scheduled * 100).toFixed(2) + '%'; // Calculate miss rate
-        return `Scheduled Meetings: ${scheduled}\nMiss Rate: ${missRate}`;
+        const missRate = (missed / scheduled * 100).toFixed(2) + '%'; // Calculate Missed rate
+        return `Scheduled Meetings: ${scheduled}\nMissed Rate: ${missRate}`;
       }
       return '';
     };

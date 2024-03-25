@@ -81,7 +81,7 @@
 
             <template v-slot:body="row">
               <td class="border-r border-b text-base py-2 px-4" @click="toggleView(row)">
-                <Status :retrospective="row" />
+                <Status :retrospective="row" :schedule="row.schedule" />
               </td>
               <td class="border-r border-b text-base py-2 px-4" @click="toggleView(row)">
                 <p class="whitespace-nowrap flex" v-if="row.schedule">
@@ -176,7 +176,9 @@ const query = ref({
   role: null,
   order_by: null,
   user_ids: null,
+  leadership_coach_ids: null,
   facilitator_ids: null,
+  department_ids: null,
   statuses: null,
   formats: null,
   order_direction: 'ASC',
@@ -303,6 +305,8 @@ function fetchRetroStatisticNumbers() {
   let computedNumbers = {
     user_ids: query.value.user_ids,
     facilitator_ids: query.value.facilitator_ids,
+    leadership_coach_ids: query.value.leadership_coach_ids,
+    department_ids: query.value.department_ids,
     statuses: query.value.statuses,
     formats: query.value.formats,
 
@@ -321,6 +325,8 @@ function fetchPrevStatisticNumbers() {
   let computedNumbers = {
     user_ids: query.value.user_ids,
     facilitator_ids: query.value.facilitator_ids,
+    leadership_coach_ids: query.value.leadership_coach_ids,
+    department_ids: query.value.department_ids,
     statuses: query.value.statuses,
     formats: query.value.formats,
 
@@ -339,6 +345,8 @@ function fetchStatisticCharts() {
   let computedNumbers = {
     user_ids: query.value.user_ids,
     facilitator_ids: query.value.facilitator_ids,
+    leadership_coach_ids: query.value.leadership_coach_ids,
+    department_ids: query.value.department_ids,
     statuses: query.value.statuses,
     formats: query.value.formats,
 

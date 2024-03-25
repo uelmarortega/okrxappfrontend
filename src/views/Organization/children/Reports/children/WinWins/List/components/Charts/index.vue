@@ -205,12 +205,12 @@ const chartOptions = computed<any>(() => ({
               const scheduled = props.chartData[tooltipItems[0].dataIndex].on_schedule + props.chartData[tooltipItems[0].dataIndex].in_progress + props.chartData[tooltipItems[0].dataIndex].completed + props.chartData[tooltipItems[0].dataIndex].missed;
               const attendanceRate = (conducted / scheduled * 100).toFixed(2) + '%'; // Calculate attendance rate
               const averageDuration = props.dateView == 'all-time' ? totalAverageSessionDuration.value : '';
-              return `Scheduled Meetings: ${scheduled}\nAttendance Rate: ${attendanceRate}\nAverage Duration: ${averageDuration}`;
+              return `Scheduled Win:Wins: ${scheduled}\nAttendance Rate: ${attendanceRate}\nAverage Duration: ${averageDuration}`;
             } else if (datasetIndex === 3) {
               const missed = props.chartData[tooltipItems[0].dataIndex].missed;
               const scheduled = props.chartData[tooltipItems[0].dataIndex].on_schedule + props.chartData[tooltipItems[0].dataIndex].in_progress + props.chartData[tooltipItems[0].dataIndex].completed + props.chartData[tooltipItems[0].dataIndex].missed;
               const missRate = (missed / scheduled * 100).toFixed(2) + '%'; // Calculate miss rate
-              return `Scheduled Meetings: ${scheduled}\nMiss Rate: ${missRate}`;
+              return `Scheduled Win:Wins: ${scheduled}\nMissed Rate: ${missRate}`;
             }
             return '';
           }
@@ -349,11 +349,11 @@ watch([onSchedule, inProgress, missed, completed, avgSessionDuration], ([onSched
         const averageDuration = getAverageSessionDuration(quarterData.avgSessionDuration, countsByMonth[quarterKey.split(" ")[0]] // Pass the count for this quarter to the function
         );
         const attendanceRate = (quarterData.completed / scheduled * 100).toFixed(2) + '%';
-        return `Scheduled Meetings: ${scheduled}\nAttendance Rate: ${attendanceRate}\nAverage Duration: ${averageDuration}`;
+        return `Scheduled Win:Wins: ${scheduled}\nAttendance Rate: ${attendanceRate}\nAverage Duration: ${averageDuration}`;
       } else if (datasetIndex === 3) {
         const missed = quarterData.missed;
         const missRate = (missed / scheduled * 100).toFixed(2) + '%'; // Calculate miss rate
-        return `Scheduled Meetings: ${scheduled}\nMiss Rate: ${missRate}`;
+        return `Scheduled Win:Wins: ${scheduled}\nMissed Rate: ${missRate}`;
       }
       return '';
     };
@@ -381,12 +381,12 @@ watch([onSchedule, inProgress, missed, completed, avgSessionDuration], ([onSched
         const scheduled = props.chartData[tooltipItems[0].dataIndex].on_schedule + props.chartData[tooltipItems[0].dataIndex].in_progress + props.chartData[tooltipItems[0].dataIndex].completed + props.chartData[tooltipItems[0].dataIndex].missed;
         const attendanceRate = (conducted / scheduled * 100).toFixed(2) + '%'; // Calculate attendance rate
         const averageDuration = getAverageSessionDurationByDay(props.chartData[tooltipItems[0].dataIndex].average_session_duration);
-        return `Scheduled Meetings: ${scheduled}\nAttendance Rate: ${attendanceRate}\nAverage Duration: ${averageDuration}`;
+        return `Scheduled Win:Wins: ${scheduled}\nAttendance Rate: ${attendanceRate}\nAverage Duration: ${averageDuration}`;
       } else if (datasetIndex === 3) {
         const missed = props.chartData[tooltipItems[0].dataIndex].missed;
         const scheduled = props.chartData[tooltipItems[0].dataIndex].on_schedule + props.chartData[tooltipItems[0].dataIndex].in_progress + props.chartData[tooltipItems[0].dataIndex].completed + props.chartData[tooltipItems[0].dataIndex].missed;
         const missRate = (missed / scheduled * 100).toFixed(2) + '%'; // Calculate miss rate
-        return `Scheduled Meetings: ${scheduled}\nMiss Rate: ${missRate}`;
+        return `Scheduled Win:Wins: ${scheduled}\nMissed Rate: ${missRate}`;
       }
       return '';
     };
@@ -412,13 +412,13 @@ watch([onSchedule, inProgress, missed, completed, avgSessionDuration], ([onSched
         const scheduled = props.chartData[tooltipItems[0].dataIndex].on_schedule + props.chartData[tooltipItems[0].dataIndex].in_progress + props.chartData[tooltipItems[0].dataIndex].completed + props.chartData[tooltipItems[0].dataIndex].missed;
         const attendanceRate = (conducted / scheduled * 100).toFixed(2) + '%'; // Calculate attendance rate
         const averageDuration = totalAverageSessionDuration.value;
-        return `Scheduled Meetings: ${scheduled}\nAttendance Rate: ${attendanceRate}\nAverage Duration: ${averageDuration}`;
+        return `Scheduled Win:Wins: ${scheduled}\nAttendance Rate: ${attendanceRate}\nAverage Duration: ${averageDuration}`;
 
       } else if (datasetIndex === 3) {
         const missed = props.chartData[tooltipItems[0].dataIndex].missed;
         const scheduled = props.chartData[tooltipItems[0].dataIndex].on_schedule + props.chartData[tooltipItems[0].dataIndex].in_progress + props.chartData[tooltipItems[0].dataIndex].completed + props.chartData[tooltipItems[0].dataIndex].missed;
         const missRate = (missed / scheduled * 100).toFixed(2) + '%'; // Calculate miss rate
-        return `Scheduled Meetings: ${scheduled}\nMiss Rate: ${missRate}`;
+        return `Scheduled Win:Wins: ${scheduled}\nMissed Rate: ${missRate}`;
       }
       return '';
     };

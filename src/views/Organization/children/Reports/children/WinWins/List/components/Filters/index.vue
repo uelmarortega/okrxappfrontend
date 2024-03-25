@@ -35,7 +35,7 @@
       </div>
       <div class="filter mr-3">
         <FilterHolder :filterHeader="'Status'" :filterDefault="'All Statuses'" :filterCode="'statuses'"
-          @checked="filterSelection" staticData />
+          :filterModule="'win_win'" @checked="filterSelection" staticData />
       </div>
       <div class="filter mr-3">
         <FilterHolder :filterHeader="'Review Types'" :filterDefault="'All Review Types'" :filterCode="'review_types'"

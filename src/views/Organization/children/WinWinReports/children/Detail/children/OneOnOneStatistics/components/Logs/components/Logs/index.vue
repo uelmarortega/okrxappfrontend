@@ -14,6 +14,7 @@
       </div>
 
       <History v-if="view == 'history'" :oneOnOne="oneOnOne" />
+      <Activities v-if="view == 'activity'" />
     </div>
   </div>
 </template>
@@ -24,7 +25,7 @@ import { ref } from 'vue'
 
 // relative components
 import History from './components/History/index.vue'
-
+import Activities from './components/Activities/index.vue'
 
 defineProps({
   oneOnOne: {

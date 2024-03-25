@@ -52,7 +52,7 @@
           <InfiniteScroll :store="baseFilter" :query="query" :identifier-field="baseId"
             class="max-h-[220px] bg-white border-t mt-2" v-else>
             <template v-slot:body="item">
-              <div class="px-3 mt-2"
+              <div class="px-3 my-2"
                 v-tippy="{ content: filterCode === 'coaches' || filterCode === 'members' || filterCode === 'facilitators' ? item.profile.full_name : item.name, placement: 'left' }">
                 <div class="flex items-center">
                   <input class="border border-gray-400 rounded-sm mr-3" type="checkbox" :checked="isSelected(item)"
@@ -96,6 +96,10 @@ const props = defineProps({
     type: String,
     default: null,
   },
+  filterModule: {
+    type: String,
+    default: 'one_on_one'
+  },
   staticWidth: Boolean,
   staticData: Boolean,
 })
@@ -119,7 +123,7 @@ const frequencies = ref([
   },
 ])
 
-const statuses = ref([
+const statusesOneOnOne = ref([
   {
     value: "in-progress",
     name: "In-progress",
@@ -135,6 +139,40 @@ const statuses = ref([
   {
     value: "cancelled",
     name: "Cancelled",
+  },
+])
+
+const statusesWinWin = ref([
+  {
+    value: "in-progress",
+    name: "In-progress",
+  },
+  {
+    value: "on-schedule",
+    name: "On-schedule",
+  },
+  {
+    value: "completed",
+    name: "Completed",
+  },
+  {
+    value: "missed",
+    name: "Missed",
+  },
+])
+
+const statusesRetro = ref([
+  {
+    value: "in-progress",
+    name: "In-progress",
+  },
+  {
+    value: "pending",
+    name: "On-schedule",
+  },
+  {
+    value: "completed",
+    name: "Completed",
   },
 ])
 
@@ -258,13 +296,20 @@ const query = computed(() => {
   if (props.filterCode == 'coaches' || props.filterCode == 'members' || props.filterCode == 'facilitators') {
     return {
       search: searchInput.value,
-      eager_loads: ['profile']
+      eager_loads: ['profile'],
+      exceptions: userData.value.map((i: any) => i.user_id)
     }
   } else {
     return {
       search: searchInput.value
     }
   }
+})
+
+//get data status deactivated for exclusion
+const userData = computed(() => {
+  const users = userStore().entries.filter((i: any) => i?.current_organization_user?.status === 'deactivated')
+  return users;
 })
 
 const baseFilter = computed(() => {
@@ -282,14 +327,18 @@ const baseFilter = computed(() => {
   return;
 })
 const baseStaticFilter = computed(() => {
-  if (props.filterCode == 'statuses') {
-    return statuses.value
+  if (props.filterCode == 'statuses' && props.filterModule == 'one_on_one') {
+    return statusesOneOnOne.value
   } else if (props.filterCode == 'frequencies') {
     return frequencies.value
   } else if (props.filterCode == 'review_types') {
     return reviewTypes.value
   } else if (props.filterCode == 'formats') {
     return retroFormats.value
+  } else if (props.filterCode == 'statuses' && props.filterModule == 'win_win') {
+    return statusesWinWin.value
+  } else if (props.filterCode == 'statuses' && props.filterModule == 'retro') {
+    return statusesRetro.value
   }
   return;
 })

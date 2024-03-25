@@ -23,7 +23,7 @@
     </div>
     <div class="filter mr-3">
       <FilterHolder :filterHeader="'Status'" :filterDefault="'All Statuses'" :filterCode="'statuses'"
-        @checked="filterSelection" staticData />
+        :filterModule="'one_on_one'" @checked="filterSelection" staticData />
     </div>
 
     <div class="ml-auto">
@@ -98,7 +98,7 @@ function filterSelection(val: any[], code: string) {
     'clients': 'client_ids',
     'departments': 'department_ids',
     'frequencies': 'frequencies',
-    'statuses': 'statuses'
+    'statuses': 'statuses',
   };
 
   const queryKey: string | undefined = queryKeysMap[code];
