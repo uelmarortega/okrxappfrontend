@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="flex justify-content-between">
-      <div class="text-nowrap font-extralight">
+      <div class="text-nowrap font-extralight truncate w-[500px]">
         {{ scoreboard.objective_statement || '-' }}
       </div>
       <div class="ml-auto pl-3">
