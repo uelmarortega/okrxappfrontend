@@ -20,8 +20,13 @@ export const reportOutWinStore = defineStore('report_out_win', () => {
         crud.insert(e.model)
       })
       .listen('.reportOutWin.updated', (e: { model: any }) => {
-        console.log('updated')
-        crud.insert(e.model)
+        const match_report_out_win = crud.entries.value.find(i => i.report_out_win_id === e.model.report_out_win_id)
+
+        if (match_report_out_win && match_report_out_win.updated_at != e.model.updated_at) {
+          crud.find(match_report_out_win.report_out_win_id)
+        } else {
+          crud.insert(e.model)
+        }
       })
       .listen('.reportOutWin.deleted', (e: { model: any }) => {
         crud.remove(e.model)
