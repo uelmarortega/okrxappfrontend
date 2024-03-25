@@ -11,7 +11,7 @@
       </a>
     </router-link>
     <router-link :to="{ name: 'huddle.main.okrxs', query: { sub: okrxSubquery } }" >
-      <a v-tippy="{ content: 'OKRx Scoreboards', placement: 'left' }">
+      <a>
          <okrxMacroIcons v-if="isOkrxMacro" @update:okrxSubquery="changeOkrxSubquery" :okrxSubquery="okrxSubquery"/>
       </a>
     </router-link>
