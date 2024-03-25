@@ -24,6 +24,8 @@ function parseStatus(status: any) {
       return '__active'
     case 'deactivated':
       return '__deactivated'
+    case 'pending':
+      return '__pending'
   }
 }
 </script>
@@ -49,6 +51,7 @@ function parseStatus(status: any) {
     border: 1px solid #34d188;
     background-color: #34d18833;
   }
+
   &.__draft {
     color: #ffa953;
     border: 1px solid #ffa953;
@@ -65,6 +68,12 @@ function parseStatus(status: any) {
     color: #ff4e66;
     border: 1px solid #ff4e66;
     background-color: #ffa95333;
+  }
+
+  &.__pending {
+    color: #ffa953;
+    border: 1px solid #ffa953;
+    background-color: #ffa9535f;
   }
 }
 </style>
