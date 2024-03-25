@@ -1,10 +1,7 @@
 <template>
-  <div
-    ref="targetEl"
-    role="tooltip"
-    class="absolute z-20 px-3 invisible inline-block p text-sm font-medium transition-opacity duration-300 rounded-lg shadow-sm opacity-0 tooltip"
-    :class="padding + theming"
-  >
+  <div ref="targetEl" role="tooltip"
+    class="!absolute !z-20 px-3 invisible inline-block p text-sm font-medium transition-opacity duration-300 rounded-lg shadow-sm opacity-0 tooltip"
+    :class="padding + theming">
     <slot></slot>
     <div class="tooltip-arrow" data-popper-arrow></div>
   </div>
@@ -57,8 +54,12 @@ const theming = computed(() => {
   return
 })
 
+
 // options with default values
-let options: any
+const options = computed(() => ({
+  placement: props.placement,
+  triggerType: 'hover'
+}))
 
 /*
  * targetEl: required
@@ -75,27 +76,16 @@ function hide() {
   tooltip.value.hide()
 }
 
+
+
 onMounted(() => {
   // initTooltips()
   tooltip.value = new Tooltip(
     targetEl.value,
     document.getElementById(props.triggerElId + ''),
-    options
+    // @ts-ignore
+    options.value
   )
-
-  options = {
-    placement: props.placement,
-    triggerType: 'hover',
-    onHide: () => {
-      // console.log('tooltip is shown');
-    },
-    onShow: () => {
-      // console.log('tooltip is hidden');
-    },
-    onToggle: () => {
-      // console.log('tooltip is toggled');
-    }
-  }
 })
 
 defineExpose({

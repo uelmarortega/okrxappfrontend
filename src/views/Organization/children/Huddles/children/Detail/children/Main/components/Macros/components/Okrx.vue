@@ -10,6 +10,11 @@
           width="20" />
       </a>
     </router-link>
+    <router-link :to="{ name: 'huddle.main.okrxs', query: { sub: okrxSubquery } }" >
+      <a v-tippy="{ content: 'OKRx Scoreboards', placement: 'left' }">
+         <okrxMacroIcons v-if="isOkrxMacro" @update:okrxSubquery="changeOkrxSubquery" :okrxSubquery="okrxSubquery"/>
+      </a>
+    </router-link>
 
     <router-link :to="{ name: 'huddle.main.okrxs', query: { sub: 'chatgpt' } }" custom v-slot="{ isActive, href, navigate, route }">
       <a id="okrx-generator-icon" v-tippy="{ content: 'OKRx Generator', placement: 'left' }" class="block relative w-[35px] h-[35px] rounded mb-2 text-lg mx-auto" :href="href" @click="(evt) => {
@@ -23,9 +28,14 @@
   </div>
 </template>
 <script setup lang="ts">
+// npm dependencies
+import { computed,ref } from 'vue'
+import { useRoute } from 'vue-router';
 // common components
 import OKRxIcon from '@/components/atomic-design/atoms/icons/huddle/OKRx.vue'
 import ChatGptIcon from '@/components/atomic-design/atoms/icons/macro/ChatGpt.vue'
+//related components
+import okrxMacroIcons from './OkrxMacroIcons.vue'
 
 defineProps({
   macroControl: {
@@ -33,4 +43,16 @@ defineProps({
     required: true
   },
 })
+
+const route = useRoute()
+
+const okrxSubquery = ref<string>('')
+
+const isOkrxMacro = computed(() =>{
+   return route.name === 'huddle.main.okrxs'
+})
+
+function changeOkrxSubquery(data:string){
+  okrxSubquery.value = data
+}
 </script>

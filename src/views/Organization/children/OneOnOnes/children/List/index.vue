@@ -10,7 +10,8 @@
       <Filters :query="query" />
 
       <div class="ml-3 flex items-center">
-        <RouterLink v-permission="'1:1 Meetings.create'" v-slot="{ href, navigate }" :to="{ name: 'one_on_ones.create' }">
+        <RouterLink v-permission="'1:1 Meetings.create'" v-slot="{ href, navigate }"
+          :to="{ name: 'one_on_ones.create' }">
           <Button :href="href" @click="navigate" class="rounded-md py-[0.5rem]" size="xs">
             + Add
           </Button>
@@ -38,7 +39,7 @@
               Frequency
             </th>
             <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
-              Time
+              Time Slot
             </th>
             <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center font-bold text-base">
               Action Today
