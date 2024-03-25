@@ -127,6 +127,10 @@ const brainstormMode = computed(() => {
     } else {
       return 'okrx-display-user'
     }
+  }else{
+    if(route.query.sub === 'parking_lot'){
+      return 'parked-okrx'
+    }
   }
   return 'okrx'
 })

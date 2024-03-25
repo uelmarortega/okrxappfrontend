@@ -47,7 +47,13 @@
           </template>
           Retire
         </list-group-item>
-        <list-group-item v-else-if="okrx.status == Status.Draft" @click="remove" class="!text-danger">
+        <list-group-item v-if="okrx.status == Status.Draft" @click="sendToParked!.show()">
+          <template #prefix>
+            <ParkingLot class="w-4 h-4 ml-[-1px]"/>
+          </template>
+          Send to Parking Lot
+        </list-group-item>
+        <list-group-item v-if="okrx.status == Status.Draft" @click="remove" class="!text-danger">
           <template #prefix>
             <Fa :icon="['fal', 'trash-alt']"></Fa>
           </template>
@@ -65,6 +71,7 @@
     <RetireOkrxModal :okrx="okrx" ref="retireOkrxModal" />
     <RestoreOkrxModal @restored="$emit('restored')" :okrx="okrx" ref="restoreOkrxModal" />
     <TransferModal ref="transferModal" :okrx="props.okrx" />
+    <SendToParked :okrx="okrx" ref="sendToParked" /> 
   </div>
 </template>
 <script setup lang="ts">
@@ -90,6 +97,8 @@ import ChatGptIcon from '@/components/atomic-design/atoms/icons/macro/ChatGpt.vu
 import { useRouter } from 'vue-router'
 import useFullNamePreview from '@/composables/utils/Okrx/Lag/useFullNamePreview'
 import TransferModal from './TransferModal.vue'
+import SendToParked from '@/components/atomic-design/molecules/Okrx/Brainstorm/components/Okrx/components/SendToParked.vue'
+import ParkingLot from '@/components/atomic-design/atoms/icons/macro/ParkingLot.vue'
 
 const props = defineProps({
   okrx: {
@@ -105,6 +114,7 @@ const retireOkrxModal = ref<typeof RetireOkrxModal>()
 const okrxEditModal = ref<typeof OkrxEditModal>()
 const restoreOkrxModal = ref<typeof RestoreOkrxModal>()
 const transferModal = ref<typeof TransferModal>()
+const sendToParked = ref<typeof SendToParked>()
 
 // computed
 const isActive = computed(() => props.okrx.status === Status.Active)

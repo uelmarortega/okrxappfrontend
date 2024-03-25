@@ -66,7 +66,7 @@ const props = defineProps({
     type: Boolean
   },
   mode: {
-    type: String as PropType<'okrx' | 'okrx-display-team' | 'okrx-display-user'>,
+    type: String as PropType<'okrx' | 'okrx-display-team' | 'okrx-display-user' | 'parked-okrx'>,
     default: 'okrx'
   },
 })
@@ -80,6 +80,8 @@ const sortGroup = computed(() => {
   switch(props.mode) {
     case 'okrx':
       return 'xfactors'
+    case 'parked-okrx':
+      return 'parked-okrx'
     case 'okrx-display-team':
       return { name: 'okrx-display-team', pull: 'clone', put: false }
     case 'okrx-display-user':

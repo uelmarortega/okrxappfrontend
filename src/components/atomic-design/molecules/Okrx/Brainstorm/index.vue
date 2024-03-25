@@ -13,7 +13,7 @@
   </div>
   <div class="relative" :style="{ opacity: isSorting ? '0.6' : '1' }" v-else>
     <Draggable class="relative min-h-[20px]" :list="okrxs" @sorted="handleSorted" :group="sortGroup" handleButtonTop="5px" 
-      :handleButtonLeft="displayable ? '21px' : ''" identifier-field="okrx_id">
+      :handleButtonLeft="displayable ? '21px' : ''" identifier-field="okrx_id" :move="checkMove">
       <template v-slot:body="{ item }">
         <div class="flex items-start">
           <ObjectiveDisplayCheckbox v-if="displayable && !readOnly" :okrx="item"/>
@@ -73,7 +73,7 @@ const props = defineProps({
     type: Boolean
   },
   mode: {
-    type: String as PropType<'okrx' | 'okrx-display-team' | 'okrx-display-user'>,
+    type: String as PropType<'okrx' | 'okrx-display-team' | 'okrx-display-user' | 'parked-okrx'>,
     default: 'okrx'
   },
 })
@@ -93,6 +93,8 @@ const sortGroup = computed(() => {
   switch (props.mode) {
     case 'okrx':
       return 'okr'
+    case 'parked-okrx':
+      return 'parked-okrx'
     case 'okrx-display-team':
       return { name: 'okrx-display-team', pull: 'clone', put: false }
     case 'okrx-display-user':
@@ -166,6 +168,16 @@ function focusCreate() {
 
 function passChatsOKrxId(okrxId: number) {
   emits('handleOpenChats', okrxId)
+}
+
+function checkMove(event:any){
+  if(sortGroup.value === 'parked-okrx'){
+    if(event.draggedContext.element.status !== Status.Draft){
+      return false
+    }else{
+      return true
+    }
+  }
 }
 
 defineExpose({
