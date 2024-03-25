@@ -4,47 +4,47 @@
       :style="{ cursor: 'pointer' }" :activeView="activeView">
       <div class="flex items-center justify-end" :style="{ columnGap: '5px' }">
         <Fa :icon="['fal', 'info-circle']" class="text-primary" v-tippy="{
-      content: `<div class='text-center text-sm'>Total number of WIN:WIN reports created and active</div>`,
+      content: `<div class='text-center text-sm'>Total number of Retrospective reports created and active</div>`,
       placement: 'bottom'
     }" />
-        <span class="card-desc-xs"> Total WIN:WIN meeting rooms </span>
+        <span class="card-desc-xs"> Total Retrospective meeting rooms </span>
       </div>
     </NumberHolder>
     <NumberHolder :value="statistics?.conducted_sessions_count" :loading="isLoading" value-class="midnight"
       :percentage="getPrevConducted" :style="{ cursor: 'pointer' }" :activeView="activeView">
       <div class="flex items-center justify-end" :style="{ columnGap: '5px' }">
         <Fa :icon="['fal', 'info-circle']" class="text-primary" v-tippy="{
-      content: `<div class='text-center text-sm'>Total number of WIN:WINs being conducted on </br> their scheduled date</div>`,
+      content: `<div class='text-center text-sm'>Total number of Retrospectives being conducted on </br> their scheduled date</div>`,
       placement: 'bottom'
     }" />
-        <span class="card-desc-xs"> WIN:WIN conducted as scheduled </span>
+        <span class="card-desc-xs"> Retrospective conducted as scheduled </span>
       </div>
     </NumberHolder>
     <NumberHolder :value="statistics?.missed_sessions_count" :loading="isLoading" value-class="midnight"
       :percentage="getPrevMissed" :stats-type="'missed'" :style="{ cursor: 'pointer' }" :activeView="activeView">
       <div class="flex items-center justify-end" :style="{ columnGap: '5px' }">
         <Fa :icon="['fal', 'info-circle']" class="text-primary" v-tippy="{
-      content: `<div class='text-center text-sm'>Total number of WIN:WINs missed based on </br> their scheduled date</div>`,
+      content: `<div class='text-center text-sm'>Total number of Retrospectives missed based on </br> their scheduled date</div>`,
       placement: 'bottom'
     }" />
-        <span class="card-desc-xs"> Missed WIN:WIN meetings </span>
+        <span class="card-desc-xs"> Missed Retrospective meetings </span>
       </div>
     </NumberHolder>
     <NumberHolder :value="0" :loading="isLoading" value-class="midnight" :style="{ cursor: 'pointer' }"
       :activeView="activeView">
       <div class="flex items-center justify-end" :style="{ columnGap: '5px' }">
         <Fa :icon="['fal', 'info-circle']" class="text-primary" v-tippy="{
-      content: `<div class='text-center text-sm'></div>`,
+      content: `<div class='text-center text-sm'>Coming Soon</div>`,
       placement: 'bottom'
     }" />
-        <span class="card-desc-xs"> Re-scheduled WIN:WIN </span>
+        <span class="card-desc-xs"> Re-scheduled Retrospective </span>
       </div>
     </NumberHolder>
     <NumberHolder :value="0" :loading="isLoading" value-class="midnight" :style="{ cursor: 'pointer' }"
       :activeView="activeView">
       <div class="flex items-center justify-end" :style="{ columnGap: '5px' }">
         <Fa :icon="['fal', 'info-circle']" class="text-primary" v-tippy="{
-      content: `<div class='text-center text-sm'></div>`,
+      content: `<div class='text-center text-sm'>Coming Soon</div>`,
       placement: 'bottom'
     }" />
         <span class="card-desc-xs"> Meetings with action items </span>
@@ -54,7 +54,7 @@
       :style="{ cursor: 'pointer' }" :activeView="activeView" :border-class="'!border-none'">
       <div class="flex items-center justify-end" :style="{ columnGap: '5px' }">
         <Fa :icon="['fal', 'info-circle']" class="text-primary" v-tippy="{
-      content: `<div class='text-center text-sm'>Average running time of the conducted WIN:WINs</div>`,
+      content: `<div class='text-center text-sm'>Average running time of the conducted Retrospectives</div>`,
       placement: 'bottom'
     }" />
         <span class="card-desc-xs"> Average session duration </span>
