@@ -123,10 +123,8 @@ import {
   faChevronDoubleLeft,
   faCalendarCircleUser,
   faCalendarPen,
-  faPrint,
   faTrashCanArrowUp,
   faStar,
-  faExpand,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -197,11 +195,11 @@ import {
   faArrowsUpDownLeftRight as fasArrowsUpDownLeftRight,
   faCircleStop as faCircleStopSolid,
   faAlarmPlus as faAlarmPlusSolid,
+  faComment as faCommentSolid,
   faStar as faStarSolid,
   faClock as faClockSolid,
   faCalendarPen as faCalendarPenSolid,
   faUser as faUserSolid,
-  faComment as faCommentSolid,
 } from '@fortawesome/pro-solid-svg-icons'
 
 import {
@@ -410,22 +408,14 @@ library.add(
   faCalendarCircleUser,
   faCalendarPen,
   faArrowRightArrowLeft,
-  faCaretUpSolid,
-  faCaretDownSolid,
-  faArrowTrendUpSolid,
-  faChartSimpleSolid,
-  faPrint,
   faTrashCanArrowUp,
   faTrashList,
-  faCalendarPenSolid,
-  faUserSolid,
+  faCommentSolid,
   faStar,
   faStarSolid,
-  faCommentSolid,
   faClockSolid,
   faCalendarPenSolid,
-  faUserSolid,
-  faExpand,
+  faUserSolid
 )
 
 export default {
