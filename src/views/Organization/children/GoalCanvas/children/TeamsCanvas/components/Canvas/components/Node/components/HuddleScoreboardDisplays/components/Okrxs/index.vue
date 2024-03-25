@@ -137,19 +137,12 @@ function fetch() {
         display.value.closest('.ps').scrollTop = 0
       })
     })
-
-  if (props.okrxDisplayableType === Model.Huddle) {
-    huddleStore().find(props.okrxDisplayableId, {
-      huddle_id: props.okrxDisplayableId,
-      eager_loads: ['authHuddleUser']
-    }, null, true)
-  }
 }
 
 watch(
-  () => [props.okrxDisplayableId, props.okrxDisplayType, props.okrxDisplayableType, props.ownerId],
+  () => [props.okrxableId, props.okrxableType, props.okrxableType],
   async () => {
-    await okrxStore().listen(props.okrxDisplayType === 'user' ? (props.ownerId || 0) : props.okrxDisplayableId, props.okrxDisplayType === 'user' ? 'user' : 'huddle')
+    await okrxStore().listen(props.okrxableId, props.okrxableType === 'user' ? 'user' : 'huddle')
     fetch()
   
   },
