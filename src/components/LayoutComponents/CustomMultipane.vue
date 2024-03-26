@@ -293,7 +293,7 @@ $side-default-width: 290px;
       .btn-container {
         position: absolute;
         left: 50%;
-        top: 39px;
+        top: 38px;
         transform: translateX(-50%);
         opacity: 0;
         transition: 200ms ease all;
