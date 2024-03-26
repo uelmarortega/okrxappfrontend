@@ -1,5 +1,5 @@
 <template>
-    <div class="h-full flex relative z-0">
+    <div class="h-full flex relative">
       <div class="h-full okrx-template-panel " :class="[{ 'dismiss': !treeView }, { 'selected': treeView }]" >
         <div class="tree-filter" :class="{ 'expanded': treeView }">
               <div class="tree-filter-container">

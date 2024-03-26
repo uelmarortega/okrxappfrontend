@@ -55,7 +55,7 @@
       <ChatGptGenerationPanel class="h-full" :okrxableType="filter.okrxable_type === 'team' ? 'huddle' : 'user'"
         :huddle="huddle" v-if="currentSidebarContent === 'chatgpt'" />
       <OkrxTemplate v-else-if="currentSidebarContent === 'template'" class="z-50" :okrxableId="filter.okrxable_type === 'user' ? sessionStore().meta?.current_user_id : huddle.huddle_id" :okrxableType="filter.okrxable_type === 'team' ? 'huddle' : 'user'" />
-      <OkrxComment ref="okrxComments" v-else-if="currentSidebarContent === 'comment'" class="z-50" :okrxableId="filter.okrxable_type === 'user' ? sessionStore().meta?.current_user_id : huddle.huddle_id" :okrxableType="filter.okrxable_type === 'team' ? 'huddle' : 'user'"  :mode="brainstormMode" />
+      <OkrxComment ref="okrxComments" v-else-if="currentSidebarContent === 'comment'" class="z-50" :okrxableId="filter.okrxable_type === 'user' ? sessionStore().meta?.current_user_id : huddle.huddle_id" :okrxableType="filter.okrxable_type === 'team' ? 'huddle' : 'user'"  :mode="brainstormMode" :selectedOkrxId="selectedOkrxId" />
       <OkrxParkingLot v-else-if="currentSidebarContent === 'parking_lot'" class="z-50" :okrxableId="filter.okrxable_type === 'user' ? sessionStore().meta?.current_user_id : huddle.huddle_id" :okrxableType="filter.okrxable_type === 'team' ? 'huddle' : 'user'"  :mode="brainstormMode" />
       <OkrxDisplays v-else class="h-full" :huddle="huddle" :okrxable-type="filter.okrxable_type" />
       
@@ -106,6 +106,7 @@ const props = defineProps({
 provide('displayable', {okrxDisplayableType: 'huddle', okrxDisplayableId: toRef(props, 'huddle').value.huddle_id})
 
 const route = useRoute()
+const selectedOkrxId = ref<number | string | null>(null)
 
 // state
 const huddleBrainstorm = ref<InstanceType<typeof Brainstorm>>()
@@ -145,6 +146,10 @@ function create() {
 }
 
 function showChats(okrxId: number){
-  okrxComments.value?.handleOpenChats(okrxId)
+  selectedOkrxId.value = okrxId
+  if(okrxComments.value){
+    okrxComments.value.handleOpenChats(okrxId)
+  }
+
 }
 </script>

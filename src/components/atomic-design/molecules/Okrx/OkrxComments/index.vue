@@ -1,6 +1,6 @@
 <template>
     <div class="h-full relative" style="z-index:20;">
-      <div class="h-full overflow-y-hidden " v-if="currentOkrx">
+      <div class="h-full overflow-y-hidden " v-if="currentOkrxId">
         <div class="border-b flex h-10 w-full items-center p-3 justify-between  overflow-y-hidden">
             <div>
               <Fa :icon="['fal', 'comment']" class="mr-2 text-gray-700"/>
@@ -20,15 +20,17 @@
 </template>
 <script setup lang="ts">
 //  npm dependencies
-import { type PropType, ref, computed} from 'vue'
+import { type PropType, ref, computed, onMounted} from 'vue'
 // related components
 import OkrxBrainstormChatList from './components/OkrxBrainstormChatList/index.vue'
 import OkrxBrainstormChat from './components/OkrxBrainstormChat/index.vue'
 
 //store
 import { okrxStore } from '@/stores/okrx/okrx'
+//type
+import type { Okrx } from '@/types/Okrx/Okrx'
 
-defineProps({
+const props = defineProps({
     okrxableId: {
     type: [String, Number],
     required: true
@@ -40,16 +42,24 @@ defineProps({
     mode: {
     type: String as PropType<'okrx' | 'okrx-display-team' | 'okrx-display-user' | "parked-okrx">,
     default: 'okrx'
-  },
+    },
+    selectedOkrxId: {
+      type: [String, Number],
+      default: null
+      },
   })
 const currentOkrxId = ref<string | number | null>(null)
 const currentOkrx = computed(() => {
-  return okrxStore().entries.find((okrx) => okrx.okrx_id === currentOkrxId.value)
+  return okrxStore().entries.find((okrx:Okrx) => okrx.okrx_id === currentOkrxId.value)
 })
 
 function handleOpenChats (okrxId: string | number) {
   currentOkrxId.value = okrxId
 }
+
+onMounted(() => {
+  currentOkrxId.value = props.selectedOkrxId
+})
 
 defineExpose({
   handleOpenChats
