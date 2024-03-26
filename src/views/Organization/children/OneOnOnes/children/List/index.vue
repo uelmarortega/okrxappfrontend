@@ -15,7 +15,7 @@
             + Add
           </Button>
         </RouterLink>
-        <div class="ml-2" v-permission="'1:1 Meetings.delete-all|1:1 Meetings.delete-own'">
+        <div class="ml-3" v-permission="'1:1 Meetings.delete-all|1:1 Meetings.delete-own'">
           <MoreOptions />
         </div>
       </div>

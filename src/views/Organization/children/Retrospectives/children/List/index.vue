@@ -15,7 +15,7 @@
             + Add
           </Button>
         </RouterLink>
-        <div class="ml-2" v-permission="'Retrospectives.delete-all|Retrospectives.delete-own'">
+        <div class="ml-3" v-permission="'Retrospectives.delete-all|Retrospectives.delete-own'">
           <MoreOptions />
         </div>
       </div>

@@ -15,7 +15,7 @@
             + Add
           </Button>
         </RouterLink>
-        <div class="ml-2" v-permission="'Report Outs.delete-all|Report Outs.delete-own'">
+        <div class="ml-3" v-permission="'Report Outs.delete-all|Report Outs.delete-own'">
           <MoreOptions />
         </div>
       </div>
