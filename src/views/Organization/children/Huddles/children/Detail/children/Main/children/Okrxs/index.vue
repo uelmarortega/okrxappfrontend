@@ -106,7 +106,7 @@ const props = defineProps({
 provide('displayable', {okrxDisplayableType: 'huddle', okrxDisplayableId: toRef(props, 'huddle').value.huddle_id})
 
 const route = useRoute()
-const selectedOkrxId = ref<number | string | null>(null)
+const selectedOkrxId = ref<number | string>('')
 
 // state
 const huddleBrainstorm = ref<InstanceType<typeof Brainstorm>>()
