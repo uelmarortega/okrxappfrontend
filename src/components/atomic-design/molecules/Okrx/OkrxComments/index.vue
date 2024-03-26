@@ -10,7 +10,7 @@
               <Fa :icon="['fal', 'times']" class="mr-2 text-gray-700 cursor-pointer" @click="currentOkrxId = null"/>
             </div>
         </div>
-        <OkrxBrainstormChat :okrx="currentOkrx" />
+        <OkrxBrainstormChat :okrx="currentOkrx!" />
       </div>
       <div class="h-full " v-else>
         <OkrxBrainstormChatList :okrxable-id="okrxableId" :okrxable-type="okrxableType" @openChats="handleOpenChats" />
