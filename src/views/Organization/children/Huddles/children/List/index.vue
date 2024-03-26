@@ -13,7 +13,7 @@
             + Add
           </Button>
         </RouterLink>
-        <div class="ml-2" v-permission="'Huddles.delete-own'">
+        <div class="ml-3" v-permission="'Huddles.delete-own'">
           <MoreOptions />
         </div>
       </div>
