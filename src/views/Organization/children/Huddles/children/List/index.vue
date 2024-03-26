@@ -9,11 +9,11 @@
 
       <div class="ml-3 flex items-center">
         <RouterLink v-permission="'Huddles.create'" v-slot="{ href, navigate }" :to="{ name: 'huddles.create' }">
-          <Button :href="href" @click="navigate" class="rounded-md py-[0.5rem]" size="xs">
+          <Button :href="href" @click="navigate" class="rounded-md py-[0.5rem] mr-3" size="xs">
             + Add
           </Button>
         </RouterLink>
-        <div class="ml-3" v-permission="'Huddles.delete-own'">
+        <div v-permission="'Huddles.delete-own'">
           <MoreOptions />
         </div>
       </div>

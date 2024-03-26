@@ -11,11 +11,11 @@
       <div class="ml-3 flex items-center">
         <RouterLink v-permission="'WIN:WIN Reports.create'" v-slot="{ href, navigate }"
           :to="{ name: 'win_win_reports.create' }">
-          <Button :href="href" @click="navigate" class="rounded-md py-[0.5rem]" size="xs">
+          <Button :href="href" @click="navigate" class="rounded-md py-[0.5rem] mr-3" size="xs">
             + Add
           </Button>
         </RouterLink>
-        <div class="ml-3" v-permission="'WIN:WIN Reports.delete-own'">
+        <div v-permission="'WIN:WIN Reports.delete-own'">
           <MoreOptions />
         </div>
       </div>
