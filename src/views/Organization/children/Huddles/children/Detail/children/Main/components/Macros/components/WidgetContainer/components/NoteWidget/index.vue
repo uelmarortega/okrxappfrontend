@@ -13,8 +13,9 @@
         <button class="p-3" @click="newNote" v-tippy="'New private note'" v-if="privacy == NotePrivacy.Private">
           <Fa :icon="['fas', 'plus']" />
         </button>
+        <!-- @vue-ignore -->
         <button class="p-3" @click="openArchive" v-tippy="'Archive private huddle note'"
-          v-if="privacy == NotePrivacy.Private">
+          :class="[{ 'text-primary': huddleStore().isKeepNoteArchiveExpanded }]" v-if="privacy == NotePrivacy.Private">
           <Fa :icon="['fas', 'archive']" />
         </button>
         <button class="p-3" @click="$emit('close')">
@@ -24,6 +25,7 @@
     </div>
     <div class="grow">
 
+      <Archive v-if="huddleStore().isKeepNoteArchiveExpanded" />
       <NoteWidget ref="noteWidget" :noteable-id="noteableId" :noteable-type="noteableType"
         :privacy="NotePrivacy.Private" :isVisible="privacy === NotePrivacy.Private" :isNewNote="isNewNote"
         @set-new-false="toggleNewNote" />
@@ -49,6 +51,9 @@
 import { ref, onMounted } from 'vue';
 import Cookies from 'js-cookie'
 
+// store
+import { huddleStore } from '@/stores/huddle/huddle'
+
 // enums
 import NotePrivacy from '@/enum/modules/note/NotePrivacy'
 
@@ -56,6 +61,7 @@ import NotePrivacy from '@/enum/modules/note/NotePrivacy'
 // import ChatWidget from '@/components/atomic-design/organisms/ChatWidget/index.vue'
 
 import NoteWidget from '@/components/atomic-design/organisms/NoteWidget/index.vue'
+import Archive from '@/components/atomic-design/organisms/NoteWidget/components/archive.vue'
 import Select from '@/components/atomic-design/atoms/Select.vue'
 
 defineProps({
@@ -84,7 +90,8 @@ function handlePrivacyChange() {
 }
 
 function openArchive() {
-  console.log("open archive::")
+  // @ts-ignore
+  huddleStore().toggleKeepNoteArchive()
 }
 
 function newNote() {
@@ -99,4 +106,13 @@ onMounted(() => {
   privacy.value = Cookies.get('note_privacy') as NotePrivacy || NotePrivacy.Shared
 })
 
+
+// watch(
+//   () => props.session,
+//   () => {
+//     if (props.session)
+//       noteStore().listen(props.session?.session_id || 0, 'session')
+//   },
+//   { immediate: true }
+// )
 </script>
