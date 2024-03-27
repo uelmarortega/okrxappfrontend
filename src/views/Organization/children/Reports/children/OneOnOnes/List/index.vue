@@ -285,7 +285,6 @@ import {
 
 // store
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
-import { userStore } from '@/stores/user';
 
 // common components
 import Table from '@/components/atomic-design/molecules/Table.vue'
@@ -421,17 +420,6 @@ const defaultTime = computed(() => {
   }
   return
 })
-
-function fetchUser() {
-  userStore().get({
-    params: {
-      eager_loads: [
-        'profile',
-        'currentOrganizationUser',
-      ],
-    }
-  })
-}
 
 function handleWhenLoaded(data: any) {
   if (!data.data.length) {
@@ -586,9 +574,6 @@ watch(
 
 onMounted(() => {
   fetchData()
-  // @ts-ignore
-  fetchUser()
-
 })
 
 </script>
