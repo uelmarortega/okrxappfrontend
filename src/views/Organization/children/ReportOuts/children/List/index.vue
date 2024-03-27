@@ -35,6 +35,9 @@
             <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
               Schedule
             </th>
+            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+              Status
+            </th>
             <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
               Actions
             </th>
@@ -55,6 +58,9 @@
           </td>
           <td class="border-r border-b text-base text-left py-2 px-4">
             <ReportOutDate :reportOut="row" />
+          </td>
+          <td class="border-r border-b text-base text-left py-2 px-4">
+            <Status :reportOut="row" />
           </td>
           <td class="border-r border-b text-base py-2 px-4 text-center">
             <Action :reportOut="row" @removed="reload" />
@@ -86,6 +92,7 @@ import Author from './components/Author.vue'
 import ReportOutDate from './components/ReportOutDate.vue'
 import Action from './components/Action.vue'
 import MoreOptions from './components/MoreOptions.vue'
+import Status from './components/Status.vue'
 
 // state
 const table = ref<InstanceType < typeof Table>>()
