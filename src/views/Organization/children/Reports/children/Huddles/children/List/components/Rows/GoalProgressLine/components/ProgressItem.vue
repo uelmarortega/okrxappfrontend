@@ -50,14 +50,13 @@ const progress = computed(() => {
   const toleranceFrom = 80;
   const toleranceTo = 50;
 
-  if (computedProgress >= toleranceFrom) {
-    color = 'success';
-  } else if (computedProgress >= toleranceTo) {
+  if (computedProgress < toleranceTo) {
+    color = 'danger';
+  } else if (computedProgress >= toleranceTo && computedProgress < toleranceFrom) {
     color = 'yellow';
-  } else {
+  } else if (computedProgress >= toleranceFrom && computedProgress <= 100) {
     color = 'success';
   }
-
 
   return { color, progress: Math.round(computedProgress * 100) / 100 };
 });
