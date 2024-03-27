@@ -6,7 +6,8 @@
         <ProgressLine :disabled="disableProgress" :color="goalsProgress?.color" :percent="goalsProgress?.progress" />
       </div>
 
-      <Tooltip ref="tooltip" :placement="placement" :triggerElId="uniqueId" :size="'md'">
+      <Tooltip ref="tooltip" :placement="placement" :triggerElId="uniqueId" :size="'md'"
+        v-if="teamGoals.length > 0 || individualGoals.length > 0">
         <div v-if="isToggleData">
           <div class="mb-3" v-if="teamGoals.length > 0">
             <div class="text-muted text-sm">Team {{ label }}</div>
