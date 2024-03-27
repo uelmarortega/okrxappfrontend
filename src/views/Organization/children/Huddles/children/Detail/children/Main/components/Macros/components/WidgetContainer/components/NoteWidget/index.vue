@@ -58,10 +58,8 @@ import { huddleStore } from '@/stores/huddle/huddle'
 import NotePrivacy from '@/enum/modules/note/NotePrivacy'
 
 // common components
-// import ChatWidget from '@/components/atomic-design/organisms/ChatWidget/index.vue'
-
 import NoteWidget from '@/components/atomic-design/organisms/NoteWidget/index.vue'
-import Archive from '@/components/atomic-design/organisms/NoteWidget/components/archive.vue'
+import Archive from './components/Archive.vue'
 import Select from '@/components/atomic-design/atoms/Select.vue'
 
 defineProps({
