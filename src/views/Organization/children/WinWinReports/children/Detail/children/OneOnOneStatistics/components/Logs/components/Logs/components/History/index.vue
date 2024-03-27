@@ -19,19 +19,23 @@
         <td class="border-r border-b text-base py-2 px-4">
           {{
       row.timers.filter((i: any) => i.timerable_id === row.session_id)[0]?.time_run_in_milliseconds === 0 ?
-        '--' :
-        useDateFormatter().humanReadableTimeStringV2(row.timers.filter((i: any) => i.timerable_id ===
+        '--' : useDateFormatter().humanReadableTimeStringV2(row.timers.filter((i: any) => i.timerable_id ===
           row.session_id)[0]?.time_run_in_milliseconds)
     }}
         </td>
 
         <td class="border-r border-b text-base py-2 px-4">
           <div>
+
             <div v-if="row.status === 'missed'" class="__missed __report-status">
               Missed
             </div>
             <div v-else-if="row.status === 'completed'" class="__completed __report-status">
               Conducted
+            </div>
+            <div v-else-if="row.status === 'pending'"
+              class="border border-gray-500 bg-gray-300 text-gray-500 __report-status">
+              Pending
             </div>
           </div>
         </td>

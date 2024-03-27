@@ -61,7 +61,7 @@ export const useDateFormatter = () => {
   }
 
   //purposely used in 1:1 meeting room history based from milli (apply to others if possible)
-  const humanReadableTimeStringV2 = (milliseconds: number, errorMessage: string = "N/A"): string => {
+  const humanReadableTimeStringV2 = (milliseconds: number, errorMessage: string = "--"): string => {
     try {
       if (isNaN(milliseconds) || milliseconds < 0) {
         throw new Error(errorMessage);
