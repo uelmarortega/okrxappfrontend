@@ -6,6 +6,7 @@
       </div>
       <div class="ml-auto pl-3">
         <div class="progres-line-container">
+          <!-- @vue-ignore -->
           <ProgressLine :color="progress.color" :percent="progress.progress" popover_item />
         </div>
       </div>
@@ -16,13 +17,6 @@
 <script setup lang="ts">
 // npm dependencies
 import { computed } from 'vue';
-
-// lib
-import extractProgressPercentage from '@/lib/ExtractProgressPercentage';
-
-
-// composables
-import useFloat from '@/composables/utils/useFloat'
 
 // relative components
 import ProgressLine from '../../ProgressLine.vue'
@@ -39,72 +33,34 @@ const props = defineProps({
 })
 
 const progress = computed(() => {
-  let tolerance = 0;
-  let progressValue = 0;
-  let upwardProgress = true;
+  const targetValue = props.scoreboard?.target_value;
+  const progressValue = props.scoreboard?.latest_okrx_report?.progress;
 
-  if (props.scoreboard?.start_value > props.scoreboard?.target_value) {
-    upwardProgress = false;
-    const targetDiff =
-      props.scoreboard?.latest_okrx_report.progress -
-      props.scoreboard?.latest_okrx_report.target;
-
-    tolerance =
-      (targetDiff / props.scoreboard?.latest_okrx_report.target) * 100;
-
-    progressValue = extractProgressPercentage(
-      props.scoreboard?.start_value,
-      props.scoreboard?.target_value,
-      props.scoreboard?.latest_okrx_report.progress
-    );
-    progressValue = progressValue > 100 ? 100 : progressValue;
-  } else {
-    if (props.scoreboard?.latest_okrx_report?.target > 0) {
-      const targetDiff =
-        props.scoreboard?.latest_okrx_report.target -
-        props.scoreboard?.latest_okrx_report.progress;
-      tolerance =
-        (targetDiff / props.scoreboard?.latest_okrx_report.target) * 100;
-    }
-
-    if (props.scoreboard?.type === 'lead') {
-      if (props.scoreboard?.latest_okrx_report.target > 0) {
-        progressValue =
-          (useFloat().customParseFloat(
-            props.scoreboard?.latest_okrx_report.progress
-          ) /
-            useFloat().customParseFloat(
-              props.scoreboard?.latest_okrx_report.over_all_target
-            )) *
-          100;
-      }
-    } else if (props.scoreboard?.type === 'lag') {
-      progressValue = extractProgressPercentage(
-        props.scoreboard?.start_value,
-        props.scoreboard?.target_value,
-        props.scoreboard?.latest_okrx_report.progress
-      );
-    }
-
-    progressValue = progressValue > 100 ? 100 : progressValue;
+  if (progressValue === undefined || targetValue === undefined) {
+    return { color: null, progress: 0 };
   }
+
+  let computedProgress = (progressValue / targetValue) * 100;
+
+  // Ensure computed progress is not greater than 100%
+  computedProgress = Math.min(computedProgress, 100);
 
   let color = null;
 
-  if (
-    tolerance > 20 ||
-    (upwardProgress && progressValue < props.scoreboard?.start_value)
-  ) {
-    color = 'danger';
-  } else if (tolerance <= 0) {
+  const toleranceFrom = 80;
+  const toleranceTo = 50;
+
+  if (computedProgress >= toleranceFrom) {
     color = 'success';
-  } else {
+  } else if (computedProgress >= toleranceTo) {
     color = 'yellow';
+  } else {
+    color = 'success';
   }
 
-  return { color, progress: Math.round(progressValue * 100) / 100 };
-});
 
+  return { color, progress: Math.round(computedProgress * 100) / 100 };
+});
 </script>
 
 <style lang="scss" scoped>

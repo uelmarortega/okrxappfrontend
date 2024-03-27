@@ -403,7 +403,6 @@ watch(
 
 onMounted(() => {
   fetchData()
-  // @ts-ignore
 })
 
 </script>

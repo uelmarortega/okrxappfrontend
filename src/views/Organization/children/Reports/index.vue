@@ -20,8 +20,11 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+
+// stores
+import { userStore } from '@/stores/user';
 
 // common components
 import CustomScrollbar from '@/components/atomic-design/atoms/CustomScrollbar.vue'
@@ -45,6 +48,21 @@ const getActiveTab: any = computed(() => {
 
   return _activeTab
 })
+
+function fetchUser() {
+  userStore().get({
+    params: {
+      eager_loads: [
+        'profile',
+        'currentOrganizationUser',
+      ],
+    }
+  })
+}
+
+onMounted(() => {
+  fetchUser()
+});
 </script>
 
 <style lang="scss" scoped>
