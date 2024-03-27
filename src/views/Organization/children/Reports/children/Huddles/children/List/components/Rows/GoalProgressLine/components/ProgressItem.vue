@@ -6,6 +6,7 @@
       </div>
       <div class="ml-auto pl-3">
         <div class="progres-line-container">
+          <!-- @vue-ignore -->
           <ProgressLine :color="progress.color" :percent="progress.progress" popover_item />
         </div>
       </div>

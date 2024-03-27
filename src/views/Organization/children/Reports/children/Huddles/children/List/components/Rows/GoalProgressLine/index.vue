@@ -2,6 +2,7 @@
   <div class="flex flex-col">
     <div class="h-full my-auto">
       <div :id="uniqueId" class="h-full rounded progress-container" :class="!disableProgress ? 'active' : ''">
+        <!-- @vue-ignore -->
         <ProgressLine :disabled="disableProgress" :color="goalsProgress?.color" :percent="goalsProgress?.progress" />
       </div>
 
