@@ -32,7 +32,7 @@
           <!-- @vue-ignore -->
           <GoalsProgressLine :label="'XFactors'" :huddle="huddle"
             :teamOkrxBrainstorms="huddleUser.okrxs.filter(i => i.type === 'xfactor')"
-            :individualOkrxBrainstorms="huddleUser.okrxs.filter(i => i.type == 'xfactor')" :placement="'right'" />
+            :individualOkrxBrainstorms="huddleUser.okrxs.filter(i => i.type == 'xfactor')" :placement="'top'" />
         </div>
         <div class="border border-gray-200 rounded-sm">
           <p class="text-gray-700 text-center border-r font-bold text-[12px] px-4 mb-1">Attendance</p>
