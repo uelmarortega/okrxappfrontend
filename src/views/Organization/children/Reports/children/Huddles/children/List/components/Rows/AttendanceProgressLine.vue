@@ -6,15 +6,15 @@
       </div>
 
       <Tooltip ref="tooltip" placement="top" :triggerElId="uniqueId" size="xl" class="goal-progress-popover">
-        <div class="mb-2">
+        <div class="mb-2 text-center">
           <div class="text-muted text-sm">Present</div>
           <span class="success">{{ useReadable().makeHumanReadable(present) }}</span>
         </div>
-        <div class="mb-2">
+        <div class="mb-2 text-center">
           <div class="text-muted text-sm">Absent</div>
           <span class="danger">{{ useReadable().makeHumanReadable(absent) }}</span>
         </div>
-        <div>
+        <div class="text-center">
           <div class="text-muted text-sm">Leave</div>
           <span class="yellow">{{ useReadable().makeHumanReadable(leave) }}</span>
         </div>
