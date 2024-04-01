@@ -1,5 +1,5 @@
 <template>
-  <div v-if="task.priority">
+  <div v-if="task?.priority">
     <div>
       <p class="text-sm text-gray-600">Set as Priority</p>
       <Dropdown dontCloseOnContentClick align="left">

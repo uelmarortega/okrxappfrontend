@@ -22,7 +22,7 @@
               <Dropdown dontCloseOnContentClick align="bottom" width="220px">
                 <template #trigger>
                   <div class="flex py-1">
-                    <div class="cursor-pointer flex items-center gap-2" v-if="user.profile">
+                    <div class="cursor-pointer flex items-center gap-2" v-if="user?.profile">
                       <SearchSelect :selected-user="user" @selected-item="handleSelectedUser"/>
                     </div>
                   </div>

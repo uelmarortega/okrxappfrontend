@@ -27,7 +27,7 @@ import { Button } from 'flowbite-vue'
 import type { TaskPriority } from '@/types/Task/TaskPriority';
 import type { Task } from '@/types/Task/Task';
 //related components
-import CreateClearAPath from './components/Create';
+import CreateClearAPath from './components/Create.vue';
 import VTaskLink from '@/views/Organization/children/Huddles/children/Detail/children/Main/children/TaskPriorities/components/135Model/components/ClearAPath/components/TaskLink/index.vue'
 //store
 import { taskLinkStore } from '@/stores/task/task_link';
