@@ -126,6 +126,7 @@ import {
   faTrashCanArrowUp,
   faStar,
   faArchive,
+  faExpand,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -420,6 +421,7 @@ library.add(
   faNotesSolid,
   faArchive,
   faArchiveSolid,
+  faExpand,
 )
 
 export default {

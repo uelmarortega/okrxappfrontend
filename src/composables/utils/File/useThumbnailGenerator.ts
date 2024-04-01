@@ -1,6 +1,21 @@
-import { useDataURLToBlob } from "./useDataURLToBlob"
+import PDFPreviewGenerate from '@/lib/PDFPreviewGenerator'
+import { useDataURLToBlob } from './useDataURLToBlob'
 
 export const useThumbnailGenerator = () => {
+  function generateThumbnail(file: File) {
+    switch (file.type) {
+      case 'image/jpeg':
+      case 'image/png':
+        return Promise.resolve(file)
+      case 'video/mp4':
+        return generateVideoThumbnail(file)
+      case 'application/pdf':
+        return generatePDFThumbnail(file)
+      default:
+        return Promise.resolve(null)
+    }
+  }
+
   function generateVideoThumbnail(file: File) {
     return new Promise((resolve) => {
       const canvas = document.createElement('canvas')
@@ -22,14 +37,24 @@ export const useThumbnailGenerator = () => {
           video.pause()
           video.src = ''
           video.load()
-          
+
           resolve(useDataURLToBlob().getDataURLToBlob(canvas.toDataURL('image/jpeg')))
         }
       }
     })
   }
 
+  function generatePDFThumbnail(file: File) {
+    return new Promise((resolve) => {
+      PDFPreviewGenerate(file).then((dataURL: any) => {
+        resolve(useDataURLToBlob().getDataURLToBlob(dataURL))
+      })
+    })
+  }
+
   return {
-    generateVideoThumbnail
+    generateThumbnail,
+    generateVideoThumbnail,
+    generatePDFThumbnail,
   }
 }
