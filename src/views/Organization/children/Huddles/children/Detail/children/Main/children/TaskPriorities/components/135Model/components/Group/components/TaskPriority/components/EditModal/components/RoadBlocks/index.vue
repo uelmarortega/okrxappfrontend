@@ -15,7 +15,7 @@
     </div>
     <div class="pt-4 px-4">
         <Button v-if="!showTaskClearAPath" @click="showTaskClearAPath = true" class=" text-primary" color="blue" outline><Fa :icon="['fal', 'plus']" /> Add</Button>
-        <CreateClearAPath :task="task" v-else @cancel="showTaskClearAPath = false"/>
+        <CreateClearAPath :task="task!" v-else @cancel="showTaskClearAPath = false"/>
     </div>
    </div>
 </template>
