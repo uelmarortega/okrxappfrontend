@@ -1,28 +1,16 @@
 <template>
   <label class="mb-3 text-gray-600">Leadership Coach</label>
-  <UserSearchSelect
-    ref="selectSearch"
-    :placeholder="'Select Coach'"
-    :input-class="'pl-[50px] h-[40px]'"
-    :inputWidth="'w-[222px]'"
-    :query="query"
-    :store="userStore()"
-    :show-avatar="true"
-    :display-text="displayText"
-    :inputValue="'full_name'"
-    @removeItem="deleteCoach"
-    :for="'leadership_coach'"
-    @setSelectedItem="updateSelected"
-    :expected-value="'user_id'"
-    :initial-value="employmentProfile.results_coach"
-    :disabled="!usePermission().hasPermission('Team Members.update-all')"
-  />
+  <UserSearchSelect ref="selectSearch" :placeholder="'Select Coach'" :input-class="'pl-[50px] h-[40px]'"
+    :inputWidth="'w-[222px]'" :query="query" :store="userStore()" :show-avatar="true" :display-text="displayText"
+    :inputValue="'full_name'" @removeItem="deleteCoach" :for="'leadership_coach'" @setSelectedItem="updateSelected"
+    :expected-value="'user_id'" :initial-value="coachedData"
+    :disabled="!usePermission().hasPermission('Team Members.update-all')" />
 </template>
 <script setup lang="ts">
 //npm
 import { ref, type PropType, computed, onMounted } from 'vue'
 import Swal from 'sweetalert2'
-import {useToast} from 'vue-toast-notification';
+import { useToast } from 'vue-toast-notification';
 import 'vue-toast-notification/dist/theme-sugar.css';
 
 //store
@@ -53,13 +41,22 @@ const query = computed(() => {
 
 const form = ref<Form>(
   new Form({
-    result_coach: null
+    result_coach: {}
   })
 )
 
 const selectSearch = ref()
 
 const displayText = ref(['full_name', 'position'])
+const currentSelectedCoach = computed(() => employmentProfileStore().currentSelectedCoach)
+
+const coachedData = computed(() => {
+  if (currentSelectedCoach.value) {
+    return currentSelectedCoach.value
+  } else {
+    return props.employmentProfile?.results_coach
+  }
+})
 
 function deleteCoach(value: any) {
   if (value.for === 'leadership_coach') {
@@ -81,19 +78,21 @@ function deleteCoach(value: any) {
       if (result.isConfirmed) {
         selectSearch.value.removeSuccess()
         form.value.result_coach = null
+        employmentProfileStore().currentSelectedCoach = null
         employmentProfileStore().patch(props.employmentProfile?.employment_profile_id, form.value).then(() => {
-          useToast().success('Leadership Coach has been unassigned.',{position: 'top-right'})
+          useToast().success('Leadership Coach has been unassigned.', { position: 'top-right' })
         })
       }
     })
   }
 }
 
-function updateSelected(value: any) {
+function updateSelected(value: any, data: any) {
   if (value.for === 'leadership_coach') {
     form.value.result_coach = value.value
+    employmentProfileStore().currentSelectedCoach = data
     employmentProfileStore().patch(props.employmentProfile?.employment_profile_id, form.value).then(() => {
-      useToast().success('Leadership Coach has been assigned.',{position: 'top-right'})
+      useToast().success('Leadership Coach has been assigned.', { position: 'top-right' })
     })
   }
 }
@@ -107,9 +106,11 @@ onMounted(async () => {
 .my-actions {
   margin-right: 25px;
 }
+
 .order-1 {
   order: 1;
 }
+
 .order-2 {
   order: 2;
 }
