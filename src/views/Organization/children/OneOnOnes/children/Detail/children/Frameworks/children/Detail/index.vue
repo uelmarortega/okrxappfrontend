@@ -55,6 +55,9 @@ function fetch() {
   .then(() => {
     isLoaded.value = true
   })
+  .catch(() => {
+    back()
+  })
 }
 function back() {
   sessionStore().setMeta({

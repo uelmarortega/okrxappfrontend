@@ -11,6 +11,9 @@
           more</button>
       </div>
       <LoaderPlaceholder v-if="busy" />
+      <div v-else-if="computedOneOnOneSessions.length == 0" class="text-gray-400 text-center my-5">
+        No sessions found
+      </div>
     </div>
   </div>
 </template>
