@@ -126,6 +126,8 @@ import {
   faPrint,
   faTrashCanArrowUp,
   faStar,
+  faArchive,
+  faExpand,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -205,6 +207,8 @@ import {
   faClock as faClockSolid,
   faCalendarPen as faCalendarPenSolid,
   faUser as faUserSolid,
+  faNotes as faNotesSolid,
+  faArchive as faArchiveSolid,
 } from '@fortawesome/pro-solid-svg-icons'
 
 import {
@@ -425,7 +429,11 @@ library.add(
   faStarSolid,
   faClockSolid,
   faCalendarPenSolid,
-  faUserSolid
+  faUserSolid,
+  faNotesSolid,
+  faArchive,
+  faArchiveSolid,
+  faExpand,
 )
 
 export default {

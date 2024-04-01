@@ -13,6 +13,9 @@ import { wordBarometerStore } from './word_barometer'
 import useScheduleCalendarNavigator from '@/composables/utils/Schedule/useScheduleCalendarNavigator'
 import axios from 'axios'
 
+// composables
+import useKeepNoteWidget from '@/composables/utils/useKeepNoteWidget'
+
 export const huddleStore = defineStore('huddle', () => {
   const crud = useCrud({
     resource: {
@@ -89,8 +92,9 @@ export const huddleStore = defineStore('huddle', () => {
   return {
     ...crud,
     entries: crud.entries as Ref<Huddle[]>,
-    ...useScheduleCalendarNavigator(),
     listen,
-    fetchHuddleUserReports
+    fetchHuddleUserReports,
+    ...useKeepNoteWidget(),
+    ...useScheduleCalendarNavigator(),
   }
 })

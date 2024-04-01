@@ -96,6 +96,18 @@ export default function useCrud(options: {
     }
   }
 
+  const removeBulk = (ids: number[]) => {
+    ids.forEach(id => {
+      const index = entries.value.findIndex(
+        (entry: any) => entry[options.resource.identifier] === id
+      );
+
+      if (index !== -1) {
+        entries.value.splice(index, 1);
+      }
+    });
+  };
+
   const find = (
     id: number | string,
     params?: any,
@@ -407,6 +419,40 @@ export default function useCrud(options: {
   }
 
   /**
+   * Bulk Delete
+   */
+  const bulkDestroy = (
+    ids: number[],
+    params?: any,
+    abortController: AbortController | null = null,
+    immediate: boolean = false
+  ) => {
+    return new Promise((resolve, reject) => {
+      if (immediate) {
+        // If immediate is true, remove objects immediately
+        removeBulk(ids);
+      }
+
+      axios
+        .delete(`${import.meta.env.VITE_BACKEND_URL}/api/${options.resource.path}/bulk_destroy`, {
+          data: { ids },
+          params,
+          signal: abortController ? abortController.signal : undefined,
+        })
+        .then(({ data }) => {
+          if (immediate) {
+            // If immediate is true, remove objects after successful deletion
+            removeBulk(ids);
+          }
+          resolve(data);
+        })
+        .catch((error) => {
+          reject(error);
+        });
+    });
+  };
+
+  /**
    * Clear entries
    */
   function clear() {
@@ -435,6 +481,7 @@ export default function useCrud(options: {
     delete: destroy,
     sort,
     bulkStore,
+    bulkDestroy,
 
     // websocket
     listen: listen || listen
