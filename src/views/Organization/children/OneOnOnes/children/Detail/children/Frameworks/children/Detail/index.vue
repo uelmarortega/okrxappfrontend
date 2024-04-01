@@ -18,7 +18,9 @@
       </div>
     </div>
   </div>
-  <LoaderPlaceholder v-else />
+  <div v-else class="p-4">
+    <LoaderPlaceholder />
+  </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
