@@ -1,9 +1,4 @@
 <template>
-  <pre>noteable_id:: {{ noteableId }} </pre>
-  <pre>noteable_type:: {{ noteableType }} </pre>
-  <pre>last note {{ note }}</pre>
-  <pre>cookiess {{ Cookies.get('last_huddle_note_id') }}</pre>
-  <pre>{{ isNewNote }} </pre>
   <div class="p-4" v-if="!isLoadedOnce">
     <LoaderPlaceholder />
   </div>
@@ -22,8 +17,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, type PropType, nextTick, watch, computed, onMounted } from 'vue'
-import Cookies from 'js-cookie'
+import { ref, type PropType, watch, computed } from 'vue'
 
 // stores
 import { noteStore } from '@/stores/note/note'
@@ -35,6 +29,7 @@ import NotePrivacy from '@/enum/modules/note/NotePrivacy'
 // common components
 import RickTextEditor from '@/components/atomic-design/atoms/RichTextEditor/Default.vue'
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
+import { huddleStore } from '@/stores/huddle/huddle'
 
 const props = defineProps({
   noteableId: {
@@ -66,25 +61,36 @@ const form = ref(
     noteable_id: null,
     noteable_type: null,
     text: null,
-    privacy: null
+    privacy: null,
+    new_note: false,
   })
 )
 
 const isLoadedOnce = ref(false)
-const noteId = ref(null)
 const emits = defineEmits(['setNewFalse'])
-// computed
-const note = computed(() =>
-  noteStore().entries.find(
-    (i) =>
-      // @ts-ignore
-      i.note_id == Cookies.get('last_huddle_note_id') || noteId.value &&
-      i.noteable_id == props.noteableId &&
-      i.noteable_type == 'huddle' &&
-      i.privacy == props.privacy &&
-      (props.privacy === NotePrivacy.Private ? i.created_by == authStore().user?.user_id : true)
-  )
-)
+const noteSelection = ref(null)
+
+
+const note = computed(() => {
+  const entries = noteStore().entries;
+
+  // Filter entries based on specified criteria
+  const filteredEntries = entries.filter(i =>
+    i.noteable_id == props.noteableId &&
+    i.noteable_type == 'huddle' &&
+    i.privacy == props.privacy &&
+    (props.privacy === NotePrivacy.Private ? i.created_by == authStore().user?.user_id : true)
+  );
+
+  // Sort filtered entries by updated_at timestamp in descending order
+  const sortedEntries = filteredEntries.sort((a, b) => {
+    //  @ts-ignore 
+    return new Date(b.updated_at) - new Date(a.updated_at);
+  });
+
+  // Return the first entry after sorting
+  return sortedEntries.length > 0 ? sortedEntries[0] : null;
+});
 
 // methods
 function handleUpdated() {
@@ -100,11 +106,10 @@ function handleUpdated() {
     // Set noteable_id and noteable_type
     form.value.noteable_id = props.noteableId
     form.value.noteable_type = 'huddle'
+    form.value.new_note = true
 
     // Post the new note
-    noteStore().post(form.value, abortController).then((data: any) => {
-      Cookies.set('last_huddle_note_id', data.note_id)
-      noteId.value = data.note_id
+    noteStore().post(form.value, abortController).then(() => {
       emits('setNewFalse', false)
     })
   } else {
@@ -112,7 +117,11 @@ function handleUpdated() {
     if (note.value) {
       form.value.noteable_id = props.noteableId
       form.value.noteable_type = 'huddle'
-      noteStore().patch(note.value.note_id, form.value, abortController, true)
+      form.value.new_note = false
+      // @ts-ignore
+
+      const noteUpdatableId = noteSelection.value ? noteSelection.value?.note_id : note.value.note_id
+      noteStore().patch(noteUpdatableId, form.value, abortController, false)
       emits('setNewFalse', false)
     }
   }
@@ -155,16 +164,47 @@ watch(
 watch(
   () => note.value?.text,
   () => {
+    // @ts-ignore
     form.value.text = note.value?.text
+    // @ts-ignore
+    huddleStore().noteLoadSelection = note.value
   },
   { immediate: true }
 )
 
+watch(
+  () => huddleStore().noteActiveSelection,
+  (val) => {
+    // @ts-ignore
+    form.value.text = val?.text
+
+    // @ts-ignore
+    noteSelection.value = val
+  },
+  { immediate: true }
+)
+
+watch(
+  () => huddleStore().isKeepNoteArchiveExpanded,
+  () => {
+    // @ts-ignore
+    const noteIdExists = noteStore().entries.some(entry => entry.note_id === huddleStore().noteActiveSelection?.note_id);
+
+    if (noteIdExists) {
+      // @ts-ignore
+      form.value.text = huddleStore().noteActiveSelection?.text
+    } else {
+      form.value.text = note.value?.text
+    }
+  },
+  { immediate: true }
+)
+
+
 watch(() => props.isNewNote, (newValue) => {
   if (newValue) {
-    form.value.reset() // Reset the form
-    console.log("reset here", form.value)
+    form.value.reset()
   }
-})
+}, { immediate: true })
 
 </script>

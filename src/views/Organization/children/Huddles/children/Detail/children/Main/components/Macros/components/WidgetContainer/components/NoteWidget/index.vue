@@ -6,15 +6,18 @@
           <Fa :icon="['fad', 'notes']" />
         </div>
         <div>Keep Notes</div>
+        <div class="ml-1">
+          <Fa v-tippy="'Huddle notes are for private use only'" class="text-gray-400" :icon="['fa', 'info-circle']" />
+        </div>
       </div>
       <div class="ml-auto flex items-center">
 
-        <Select @change="handlePrivacyChange" v-model="privacy" :options="privacyOptions" size="sm" />
+        <!-- <Select @change="handlePrivacyChange" v-model="privacy" :options="privacyOptions" size="sm" /> -->
         <button class="p-3" @click="newNote" v-tippy="'New private note'" v-if="privacy == NotePrivacy.Private">
           <Fa :icon="['fas', 'plus']" />
         </button>
         <!-- @vue-ignore -->
-        <button class="p-3" @click="openArchive" v-tippy="'Archive private huddle note'"
+        <button class="p-3" @click="openArchive" v-tippy="'Archive notes'"
           :class="[{ 'text-primary': huddleStore().isKeepNoteArchiveExpanded }]" v-if="privacy == NotePrivacy.Private">
           <Fa :icon="['fas', 'archive']" />
         </button>
@@ -25,24 +28,10 @@
     </div>
     <div class="grow">
 
-      <Archive v-if="huddleStore().isKeepNoteArchiveExpanded" />
+      <Archive v-if="huddleStore().isKeepNoteArchiveExpanded" @set-new-note="newNote()" />
       <NoteWidget ref="noteWidget" :noteable-id="noteableId" :noteable-type="noteableType"
         :privacy="NotePrivacy.Private" :isVisible="privacy === NotePrivacy.Private" :isNewNote="isNewNote"
-        @set-new-false="toggleNewNote" />
-
-      <!-- <div class="absolute-center text-center">
-        <div class="text-primary mb-3">
-          <Fa :icon="['fad', 'notes']" class="text-[50px]" />
-        </div>
-        <div>
-          <div class="text-lg">Keep Notes</div>
-          <div class="text-sm mb-3">
-            Simple yet powerful tool for jotting down important details and ideas.
-          </div>
-        </div>
-      </div> -->
-
-      <!-- <ChatWidget ref="chatWidget" :chatable-id="chatableId" :chatable-type="chatableType" /> -->
+        @set-new-false="toggleNewNote" v-else />
     </div>
   </div>
 </template>
@@ -60,7 +49,7 @@ import NotePrivacy from '@/enum/modules/note/NotePrivacy'
 // common components
 import NoteWidget from '@/components/atomic-design/organisms/NoteWidget/index.vue'
 import Archive from './components/Archive.vue'
-import Select from '@/components/atomic-design/atoms/Select.vue'
+// import Select from '@/components/atomic-design/atoms/Select.vue'
 
 defineProps({
   noteableId: {
@@ -73,19 +62,19 @@ defineProps({
   }
 })
 
-const privacyOptions = [
-  { label: 'Private', value: NotePrivacy.Private },
-  { label: 'Shared', value: NotePrivacy.Shared }
-]
+// const privacyOptions = [
+//   { label: 'Private', value: NotePrivacy.Private },
+//   { label: 'Shared', value: NotePrivacy.Shared }
+// ]
 
 const privacy = ref<NotePrivacy>(NotePrivacy.Shared)
 const isNewNote = ref(false)
 
-function handlePrivacyChange() {
-  setTimeout(() => {
-    Cookies.set('note_privacy', privacy.value)
-  }, 100);
-}
+// function handlePrivacyChange() {
+//   setTimeout(() => {
+//     Cookies.set('note_privacy', privacy.value)
+//   }, 100);
+// }
 
 function openArchive() {
   // @ts-ignore
@@ -94,6 +83,9 @@ function openArchive() {
 
 function newNote() {
   isNewNote.value = true
+
+  // @ts-ignore
+  huddleStore().isKeepNoteArchiveExpanded = false
 }
 
 function toggleNewNote(data: boolean) {

@@ -3,6 +3,8 @@ import { ref } from "vue"
 export default function useKeepNoteWidget() {
   const isKeepNoteWidgetExpanded = ref(false)
   const isKeepNoteArchiveExpanded = ref(false)
+  const noteActiveSelection = ref(null)
+  const noteLoadSelection = ref(null)
 
   // functions
   function toggleKeepNoteWidget() {
@@ -17,6 +19,8 @@ export default function useKeepNoteWidget() {
     isKeepNoteWidgetExpanded,
     toggleKeepNoteWidget,
     isKeepNoteArchiveExpanded,
-    toggleKeepNoteArchive
+    toggleKeepNoteArchive,
+    noteActiveSelection,
+    noteLoadSelection
   }
 }

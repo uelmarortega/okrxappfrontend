@@ -75,7 +75,6 @@ import useMacroControl from '@/composables/utils/Session/useMacroControl'
 import TaskPriority from '@/components/atomic-design/atoms/icons/huddle/TaskPriority.vue'
 import PowerMove from '@/components/atomic-design/atoms/icons/huddle/PowerMove.vue'
 import Kpi from '@/components/atomic-design/atoms/icons/huddle/Kpi.vue'
-import KeepNotesIcon from '@/components/atomic-design/atoms/icons/macro/KeepNotes.vue'
 
 // relative components
 import WidgetContainer from './components/WidgetContainer/index.vue'
