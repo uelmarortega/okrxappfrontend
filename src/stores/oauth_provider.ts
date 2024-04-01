@@ -1,6 +1,7 @@
 import useCrud from '@/composables/pinia/useCrud'
 import type { OAuthProvider } from '@/types/OAuthProvider/OAuthProvider'
 import { defineStore } from 'pinia'
+import type { Ref } from 'vue'
 
 export const oauthProviderStore = defineStore('oauth_provider', () => {
   const crud = useCrud({
@@ -14,6 +15,6 @@ export const oauthProviderStore = defineStore('oauth_provider', () => {
 
   return {
     ...crud,
-    entries: crud.entries.value as OAuthProvider[],
+    entries: crud.entries as Ref<OAuthProvider[]>
   }
 })
