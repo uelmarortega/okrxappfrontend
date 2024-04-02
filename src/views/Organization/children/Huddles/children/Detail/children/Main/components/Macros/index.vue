@@ -1,6 +1,7 @@
 <template>
   <div>
-    <WidgetContainer @close="chatStore().isWidgetExpanded = false, huddleStore().isKeepNoteWidgetExpanded = false"
+    <!-- @vue-ignore -->
+    <WidgetContainer @close="chatStore().isWidgetExpanded = false, noteStore().isKeepNoteWidgetExpanded = false"
       ref="widgetContainer" :macroableId="macroableId" :macroableType="macroableType" />
     <PerfectScrollbar class="!absolute w-full h-full p-2">
       <router-link :to="{ name: 'huddle.main.top_priorities' }" custom v-slot="{ isActive, href, navigate, route }">
@@ -44,7 +45,7 @@
         </div>
       </button>
       <button v-tippy="{ content: 'Keep Notes Widget', placement: 'left' }"
-        :class="[{ 'text-primary': huddleStore().isKeepNoteWidgetExpanded }]" @click="expandNoteWidget()"
+        :class="[{ 'text-primary': isKeepNoteWidgetExpanded }]" @click="expandNoteWidget()"
         class="block relative w-full h-[40px] rounded mb-2 text-lg">
         <Fa :icon="['fas', 'notes']" class="absolute-center" />
       </button>
@@ -65,7 +66,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref, watch } from 'vue'
+import { computed, ref, watch, onBeforeMount } from 'vue'
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 
 // composables
@@ -81,6 +82,7 @@ import WidgetContainer from './components/WidgetContainer/index.vue'
 import Okrx from './components/Okrx.vue'
 import { huddleStore } from '@/stores/huddle/huddle'
 import { chatStore } from '@/stores/chat/chat'
+import { noteStore } from '@/stores/note/note'
 
 const props = defineProps({
   macroableId: {
@@ -103,13 +105,17 @@ const unreadChatsCount = computed(() => {
   return count
 })
 
+// @ts-ignore
+const isKeepNoteWidgetExpanded = computed(() => noteStore().isKeepNoteWidgetExpanded)
+
 // methods
 function expandWidget() {
   chatStore().toggleChatWidget()
 }
 
 function expandNoteWidget() {
-  huddleStore().toggleKeepNoteWidget()
+  // @ts-ignore
+  noteStore().toggleKeepNoteWidget()
 }
 
 watch(() => chatStore().isWidgetExpanded, (isWidgetExpanded) => {
@@ -117,9 +123,18 @@ watch(() => chatStore().isWidgetExpanded, (isWidgetExpanded) => {
   widgetContainer.value?.widgetSelection('chat')
 })
 
-watch(() => huddleStore().isKeepNoteWidgetExpanded, (isKeepNoteWidgetExpanded) => {
+watch(() => isKeepNoteWidgetExpanded.value, (isKeepNoteWidgetExpanded) => {
   widgetContainer.value?.expand(isKeepNoteWidgetExpanded)
   widgetContainer.value?.widgetSelection('note')
 })
 
+
+onBeforeMount(() => {
+
+  // making sure that states reset to false if opened in other huddle
+  // @ts-ignore
+  noteStore().isKeepNoteWidgetExpanded = false
+  // @ts-ignore
+  noteStore().isKeepNoteArchiveExpanded = false
+})
 </script>
