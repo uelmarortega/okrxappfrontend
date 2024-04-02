@@ -5,7 +5,7 @@
       <ChatWidget v-if="activeWidget === 'chat'" ref="chatWidget" @close="handleClose" class="grow"
         :chatableId="macroableId" :chatableType="macroableType" />
       <NoteWidget v-if="activeWidget === 'note'" ref="noteWidget" @close="handleClose" class="grow"
-        :noteableId="macroableId" :noteableType="macroableType" />
+        :noteableId="macroableId" :noteableType="macroableType" :huddleId="macroableId" />
     </div>
   </div>
 </template>
