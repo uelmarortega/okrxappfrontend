@@ -55,10 +55,15 @@ const selectedJobFamily = computed(() => {
     return okrxTemplateStore().jobFamilyIds
 })
 
+const selectedPosition = computed(() => {
+    return okrxTemplateStore().positionIds
+})
+
 const query = computed(() => {
     return {
       industry_ids: selectedIndustry.value,
       job_family_ids: selectedJobFamily.value,
+      position_ids: selectedPosition.value,
       template_scope: templateScope.value,
     }
 })

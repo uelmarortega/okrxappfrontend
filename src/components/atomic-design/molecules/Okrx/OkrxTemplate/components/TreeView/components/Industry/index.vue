@@ -14,11 +14,10 @@
                     />
                 <span class="ml-3 text-[14px]">{{ industry.primary_name }}</span>
             </div>
-
         </div>  
         <div class="job-family-list" v-if="isExpanded">
             <div class="py-1 item" :class="index == jobFamilies.length - 1 ? 'last-child' : ''" v-for="(job_family, index) in jobFamilies" :key="index">
-                <JobFamily :job-family="job_family" />
+                <JobFamily :job-family="job_family" :industry="industry" />
               </div>
         </div>  
     </div>
@@ -30,7 +29,7 @@ import { Checkbox } from 'flowbite-vue'
 //type
 import type { Industry } from '@/types/Industry/Industry'
 //related components
-import JobFamily from './components/JobFamily.vue';
+import JobFamily from './components/JobFamily/index.vue';
 //store
 import { jobFamilyStore } from '@/stores/organization/job_family'
 import { okrxTemplateStore } from '@/stores/okrx/okrx_template';
