@@ -10,9 +10,6 @@ import { departmentStore } from '../department/department'
 import type { Ref } from 'vue'
 import { wordBarometerStore } from './word_barometer'
 
-// composables
-import useKeepNoteWidget from '@/composables/utils/useKeepNoteWidget'
-
 export const huddleStore = defineStore('huddle', () => {
   const crud = useCrud({
     resource: {
@@ -70,6 +67,5 @@ export const huddleStore = defineStore('huddle', () => {
     ...crud,
     entries: crud.entries as Ref<Huddle[]>,
     listen,
-    ...useKeepNoteWidget(),
   }
 })

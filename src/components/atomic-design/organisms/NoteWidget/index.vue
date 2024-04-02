@@ -29,7 +29,6 @@ import NotePrivacy from '@/enum/modules/note/NotePrivacy'
 // common components
 import RickTextEditor from '@/components/atomic-design/atoms/RichTextEditor/Default.vue'
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
-import { huddleStore } from '@/stores/huddle/huddle'
 
 const props = defineProps({
   noteableId: {
@@ -102,7 +101,7 @@ function handleUpdated() {
 
   form.value.privacy = props.privacy
 
-  if (props.isNewNote) {
+  if (props.isNewNote || !note.value) {
     // Set noteable_id and noteable_type
     form.value.noteable_id = props.noteableId
     form.value.noteable_type = 'huddle'
@@ -167,13 +166,14 @@ watch(
     // @ts-ignore
     form.value.text = note.value?.text
     // @ts-ignore
-    huddleStore().noteLoadSelection = note.value
+    noteStore().noteLoadSelection = note.value
   },
   { immediate: true }
 )
 
 watch(
-  () => huddleStore().noteActiveSelection,
+  // @ts-ignore
+  () => noteStore().noteActiveSelection,
   (val) => {
     // @ts-ignore
     form.value.text = val?.text
@@ -185,14 +185,15 @@ watch(
 )
 
 watch(
-  () => huddleStore().isKeepNoteArchiveExpanded,
+  // @ts-ignore
+  () => noteStore().isKeepNoteArchiveExpanded,
   () => {
     // @ts-ignore
-    const noteIdExists = noteStore().entries.some(entry => entry.note_id === huddleStore().noteActiveSelection?.note_id);
+    const noteIdExists = noteStore().entries.some(entry => entry.note_id === noteStore().noteActiveSelection?.note_id);
 
     if (noteIdExists) {
       // @ts-ignore
-      form.value.text = huddleStore().noteActiveSelection?.text
+      form.value.text = noteStore().noteActiveSelection?.text
     } else {
       form.value.text = note.value?.text
     }

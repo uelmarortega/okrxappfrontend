@@ -1,12 +1,16 @@
 <template>
-  <div v-if="sortedNotes.length > 0">
+  <div class="p-4" v-if="!isLoadedOnce">
+    <LoaderPlaceholder />
+  </div>
+  <div v-else-if="sortedAndFilteredNotes.length > 0">
     <div class="p-4 pb-2 flex">
       <div class="font-semibold">Huddle Archive Notes</div>
       <div class="ml-auto"><input type="checkbox" v-model="isDeleteMultiple" class="rounded"></div>
     </div>
     <PerfectScrollbar class="flex flex-col h-[720px] p-4">
       <div>
-        <div v-for="note in sortedNotes" :key="note.note_id" class="border rounded-lg p-3 flex flex-col relative mb-2"
+        <div v-for="note in sortedAndFilteredNotes" :key="note.note_id"
+          class="border rounded-lg p-3 flex flex-col relative mb-2"
           :class="loadedNoteId == note.note_id ? 'border-blue-600' : 'border-gray-200'">
           <div class="flex items-center mb-2">
             <div class="mr-2 mt-3" v-if="isDeleteMultiple"><input type="checkbox" v-model="selectedNotes" :value="note"
@@ -48,23 +52,62 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed } from 'vue'
+import { ref, computed, type PropType, onMounted } from 'vue'
 import Swal from 'sweetalert2'
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 
 // stores
 import { noteStore } from '@/stores/note/note'
-import { huddleStore } from '@/stores/huddle/huddle'
+import { authStore } from '@/stores/auth'
 
 // common components
 import Button from '@/components/atomic-design/atoms/Button.vue'
+import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
+
+// enums
+import NotePrivacy from '@/enum/modules/note/NotePrivacy'
+
+const props = defineProps({
+  noteableId: {
+    type: Number,
+    required: true
+  },
+  noteableType: {
+    type: String,
+    required: true
+  },
+  privacy: {
+    type: String as PropType<NotePrivacy>,
+    required: true
+  },
+})
 
 const emits = defineEmits(['setNewNote'])
-const sortedNotes = computed(() => noteStore().entries.slice().sort((a, b) => b.note_id - a.note_id))
+const sortedAndFilteredNotes = computed(() => {
+  // Get the entries from noteStore
+  const entries = noteStore().entries;
+
+  // Filter entries based on specified criteria
+  const filteredEntries = entries.filter(i =>
+    i.noteable_id == props.noteableId &&
+    i.noteable_type == 'huddle' &&
+    i.privacy == props.privacy &&
+    (props.privacy === NotePrivacy.Private ? i.created_by == authStore().user?.user_id : true)
+  );
+
+  // Sort filtered entries by note_id in descending order
+  const sortedEntries = filteredEntries.sort((a, b) => b.note_id - a.note_id);
+
+  return sortedEntries;
+});
+
+
 const selectedNotes = ref([])
 const isDeleteMultiple = ref(false)
+const isLoadedOnce = ref(false)
+
 // @ts-ignore
-const loadedNoteId = computed(() => huddleStore().noteLoadSelection?.note_id)
+const loadedNoteId = computed(() => noteStore().noteLoadSelection?.note_id)
 
 // Function to strip HTML tags
 const stripHTML = (text: any) => {
@@ -74,9 +117,11 @@ const stripHTML = (text: any) => {
 };
 
 const editNote = (note: any) => {
-  huddleStore().isKeepNoteArchiveExpanded = false
+  // @ts-ignore
+  noteStore().isKeepNoteArchiveExpanded = false
   //assigning active selected note to edit
-  huddleStore().noteActiveSelection = note
+  // @ts-ignore
+  noteStore().noteActiveSelection = note
 };
 
 function addNote() {
@@ -125,4 +170,32 @@ function deleteMultipleNotes() {
     }
   })
 }
+
+function fetch() {
+  if (!isLoadedOnce.value) {
+    const params: any = {
+      noteable_id: props.noteableId,
+      noteable_type: `${props.noteableType}`,
+      privacy: props.privacy
+    }
+
+    if (props.privacy === NotePrivacy.Private) {
+      params.created_by = authStore().user?.user_id
+    }
+
+    noteStore()
+      .get({
+        params,
+        use_fetch_history: true
+      })
+      .then(() => {
+        isLoadedOnce.value = true
+      })
+  }
+}
+
+onMounted(() => {
+  fetch()
+})
+
 </script>
