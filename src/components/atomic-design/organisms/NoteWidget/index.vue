@@ -43,9 +43,6 @@ const props = defineProps({
     type: String as PropType<NotePrivacy>,
     required: true
   },
-  isVisible: {
-    type: Boolean
-  },
   isNewNote: {
     type: Boolean
   },
@@ -106,6 +103,7 @@ function handleUpdated() {
     form.value.noteable_id = props.noteableId
     form.value.noteable_type = 'huddle'
     form.value.new_note = true
+    form.value.privacy = props.privacy
 
     // Post the new note
     noteStore().post(form.value, abortController).then(() => {
@@ -117,9 +115,10 @@ function handleUpdated() {
       form.value.noteable_id = props.noteableId
       form.value.noteable_type = 'huddle'
       form.value.new_note = false
+      form.value.privacy = props.privacy
       // @ts-ignore
 
-      const noteUpdatableId = noteSelection.value ? noteSelection.value?.note_id : note.value.note_id
+      const noteUpdatableId = noteSelection.value && props.privacy === NotePrivacy.Private ? noteSelection.value?.note_id : note.value.note_id
       noteStore().patch(noteUpdatableId, form.value, abortController, false)
       emits('setNewFalse', false)
     }
@@ -131,7 +130,7 @@ function fetch() {
   if (!isLoadedOnce.value) {
     const params: any = {
       noteable_id: props.noteableId,
-      noteable_type: `${props.noteableType}`,
+      noteable_type: 'huddle',
       privacy: props.privacy
     }
 
@@ -151,9 +150,9 @@ function fetch() {
 }
 
 watch(
-  () => props.isVisible,
+  () => props.privacy,
   () => {
-    if (props.isVisible) {
+    if (props.privacy) {
       fetch()
     }
   },
@@ -175,9 +174,10 @@ watch(
   // @ts-ignore
   () => noteStore().noteActiveSelection,
   (val) => {
-    // @ts-ignore
-    form.value.text = val?.text
-
+    if (props.privacy === NotePrivacy.Private) {
+      // @ts-ignore
+      form.value.text = val?.text
+    }
     // @ts-ignore
     noteSelection.value = val
   },
@@ -191,7 +191,7 @@ watch(
     // @ts-ignore
     const noteIdExists = noteStore().entries.some(entry => entry.note_id === noteStore().noteActiveSelection?.note_id);
 
-    if (noteIdExists) {
+    if (noteIdExists && props.privacy === NotePrivacy.Private) {
       // @ts-ignore
       form.value.text = noteStore().noteActiveSelection?.text
     } else {
