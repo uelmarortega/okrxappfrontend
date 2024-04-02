@@ -13,12 +13,11 @@
       <div class="ml-auto flex items-center">
 
         <!-- <Select @change="handlePrivacyChange" v-model="privacy" :options="privacyOptions" size="sm" /> -->
-        <button class="p-3" @click="newNote" v-tippy="'New private note'" v-if="privacy == NotePrivacy.Private">
+        <button class="p-3" @click="newNote" v-tippy="'New private note'">
           <Fa :icon="['fas', 'plus']" />
         </button>
-        <!-- @vue-ignore -->
         <button class="p-3" @click="openArchive" v-tippy="'Archive notes'"
-          :class="[{ 'text-primary': huddleStore().isKeepNoteArchiveExpanded }]" v-if="privacy == NotePrivacy.Private">
+          :class="[{ 'text-primary': isKeepNoteArchiveExpanded }]">
           <Fa :icon="['fas', 'archive']" />
         </button>
         <button class="p-3" @click="$emit('close')">
@@ -27,8 +26,8 @@
       </div>
     </div>
     <div class="grow">
-
-      <Archive v-if="huddleStore().isKeepNoteArchiveExpanded" @set-new-note="newNote()" />
+      <Archive v-if="isKeepNoteArchiveExpanded" @set-new-note="newNote()" :noteable-id="noteableId"
+        :noteable-type="noteableType" :privacy="NotePrivacy.Private" />
       <NoteWidget ref="noteWidget" :noteable-id="noteableId" :noteable-type="noteableType"
         :privacy="NotePrivacy.Private" :isVisible="privacy === NotePrivacy.Private" :isNewNote="isNewNote"
         @set-new-false="toggleNewNote" v-else />
@@ -37,11 +36,11 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, computed } from 'vue';
 import Cookies from 'js-cookie'
 
 // store
-import { huddleStore } from '@/stores/huddle/huddle'
+import { noteStore } from '@/stores/note/note';
 
 // enums
 import NotePrivacy from '@/enum/modules/note/NotePrivacy'
@@ -64,12 +63,14 @@ defineProps({
 
 // const privacyOptions = [
 //   { label: 'Private', value: NotePrivacy.Private },
-//   { label: 'Shared', value: NotePrivacy.Shared }
+//   // { label: 'Shared', value: NotePrivacy.Shared }
 // ]
 
-const privacy = ref<NotePrivacy>(NotePrivacy.Shared)
+const privacy = ref<NotePrivacy>(NotePrivacy.Private)
 const isNewNote = ref(false)
 
+// @ts-ignore
+const isKeepNoteArchiveExpanded = computed(() => noteStore().isKeepNoteArchiveExpanded)
 // function handlePrivacyChange() {
 //   setTimeout(() => {
 //     Cookies.set('note_privacy', privacy.value)
@@ -78,14 +79,14 @@ const isNewNote = ref(false)
 
 function openArchive() {
   // @ts-ignore
-  huddleStore().toggleKeepNoteArchive()
+  noteStore().toggleKeepNoteArchive()
 }
 
 function newNote() {
   isNewNote.value = true
 
   // @ts-ignore
-  huddleStore().isKeepNoteArchiveExpanded = false
+  noteStore().isKeepNoteArchiveExpanded = false
 }
 
 function toggleNewNote(data: boolean) {
@@ -93,7 +94,7 @@ function toggleNewNote(data: boolean) {
 }
 
 onMounted(() => {
-  privacy.value = Cookies.get('note_privacy') as NotePrivacy || NotePrivacy.Shared
+  privacy.value = Cookies.get('note_privacy') as NotePrivacy || NotePrivacy.Private
 })
 
 
