@@ -48,7 +48,6 @@ import NotePrivacy from '@/enum/modules/note/NotePrivacy'
 // common components
 import NoteWidget from '@/components/atomic-design/organisms/NoteWidget/index.vue'
 import Archive from './components/Archive.vue'
-import Button from '@/components/atomic-design/atoms/Button.vue'
 // import Select from '@/components/atomic-design/atoms/Select.vue'
 
 defineProps({
