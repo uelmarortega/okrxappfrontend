@@ -193,9 +193,9 @@ const query = ref({
     'winWinReportClient',
     'winWinReportClient.organization',
     'latestSession',
-    'tsdFeedback'
+    'tsdFeedback',
+    'averageDuration',
   ],
-  average_session_duration: true
 })
 
 const roleFilter = computed(() => [
