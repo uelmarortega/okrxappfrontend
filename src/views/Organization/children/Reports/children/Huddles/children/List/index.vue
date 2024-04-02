@@ -48,7 +48,7 @@
               </tr>
             </template>
             <template v-slot:body="row">
-              <td class="border-r border-b text-base px-4 py-2" @click="toggleView(row)">
+              <td class="border-r border-b text-base px-4 py-2 w-[500px]" @click="toggleView(row)">
                 <router-link :to="{ name: 'huddle', params: { huddle_id: row.huddle_id } }">
                   <span class="font-medium">{{ row.team_name }}</span>
                 </router-link>

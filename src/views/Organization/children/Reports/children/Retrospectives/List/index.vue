@@ -199,9 +199,9 @@ const query = ref({
     'authRetrospectiveUser',
     'schedule',
     'latestSession',
+    'averageDuration',
   ],
   eager_load_counts: ['retrospectiveUsers', 'retrospectiveActionItems'],
-  average_session_duration: true
 })
 
 

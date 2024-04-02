@@ -339,9 +339,9 @@ const query = ref({
     'schedule',
     'oneOnOneClient.organization',
     'latestSession',
+    'averageDuration',
   ],
   eager_load_counts: ["completedOneOnOneSessions"],
-  average_session_duration: true
 })
 
 const roleFilter = computed(() => [
