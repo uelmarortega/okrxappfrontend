@@ -16,6 +16,9 @@
             <div class="mr-2 mt-3" v-if="isDeleteMultiple"><input type="checkbox" v-model="selectedNotes" :value="note"
                 class="rounded"></div>
             <div class="flex-grow truncate mt-3"> {{ stripHTML(note.text) }}</div>
+            <div class="absolute top-0 left-2 text-base text-gray-500 space-x-4 mt-1">
+              {{ useDateFormatter().humanReadable(note.updated_at, '') }}
+            </div>
             <div class="absolute top-0 right-2 flex items-center space-x-4 mt-1">
               <button @click="editNote(note)" class="text-gray-500 hover:text-gray-900" v-tippy="'view/edit note'">
                 <Fa :icon="['fal', 'pen']"></Fa>
@@ -59,6 +62,9 @@ import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 // stores
 import { noteStore } from '@/stores/note/note'
 import { authStore } from '@/stores/auth'
+
+// composables
+import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 
 // common components
 import Button from '@/components/atomic-design/atoms/Button.vue'
