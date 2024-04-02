@@ -98,6 +98,7 @@ const form: any = ref(
     facilitator: null,
     facilitator_id: null,
 
+    observer_users: [],
     observers: [],
 
     templates: [],

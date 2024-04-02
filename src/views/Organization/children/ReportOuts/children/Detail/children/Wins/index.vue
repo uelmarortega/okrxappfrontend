@@ -10,8 +10,8 @@
     </div>
 
     <div class="flex gap-4 grow px-4 pb-4" v-if="reportOutReporter">
-      <PreviousWins class="bg-white border rounded flex-1" v-if="reportOutReporter.is_referencing_previous_report_out_wins" :reportOut="reportOut" :reportOutReporter="reportOutReporter" />
-      <CurrentWins class="bg-white border rounded flex-1" :reportOut="reportOut" :reportOutReporter="reportOutReporter" />
+      <PreviousWins :key="reportOutReporter.report_out_reporter_id" class="bg-white border rounded flex-1" v-if="reportOutReporter.is_referencing_previous_report_out_wins" :reportOut="reportOut" :reportOutReporter="reportOutReporter" />
+      <CurrentWins :key="reportOutReporter.report_out_reporter_id" class="bg-white border rounded flex-1" :reportOut="reportOut" :reportOutReporter="reportOutReporter" />
     </div>
   </div>
 </template>
