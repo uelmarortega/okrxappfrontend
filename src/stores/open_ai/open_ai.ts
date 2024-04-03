@@ -35,9 +35,7 @@ export const openAiStore = defineStore('open_ai', () => {
 
       axios
         .post(
-          `${
-            import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''
-          }/api/open-ai/chat-gpt-completion`,
+          `${import.meta.env.VITE_BACKEND_URL}/api/open-ai/chat-gpt-completion`,
           {
             channel_id: channelId.value,
             completion_id,

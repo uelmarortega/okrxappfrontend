@@ -1,5 +1,6 @@
 <template>
   <div>
+    <div v-html="completion"></div>
     <div @click="test">
       test
     </div>
@@ -81,7 +82,6 @@
 //npm dependencies
 import { computed, ref } from 'vue'
 import { Button } from 'flowbite-vue'
-import axios from 'axios'
 
 // stores
 import { frameworkStore } from '@/stores/framework/framework'
@@ -103,6 +103,7 @@ import { openAiStore } from '@/stores/open_ai/open_ai'
 const search = ref()
 const createModal = ref<InstanceType<typeof Create>>()
 const table = ref<InstanceType<typeof Table>>()
+const completion = ref<string>('')
 
 // computed
 const query = computed(() => ({
@@ -124,9 +125,10 @@ function reload() {
 async function test() {
   openAiStore().generateCompletion('What is the meaning of life?', (content: string) => {
     console.log(content)
+    completion.value += content
   })
-  .then((response) => {
-    console.log(response)
+  .then((response: any) => {
+    completion.value = response
   })
 }
 </script>
