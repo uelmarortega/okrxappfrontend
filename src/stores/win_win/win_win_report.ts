@@ -9,13 +9,16 @@ import { tsdFeedbackStore } from '../tsd_feedback/tsd_feedback'
 import { scheduleStore } from '../schedule/schedule'
 import { coreValueRatingStore } from '../core_value/core_value_rating'
 
+// composables
+import useDateNavigation from '@/composables/utils/OneOnOne/useDateNavigation'
+
 export const winWinReportStore = defineStore('win_win_report', () => {
   const crud = useCrud({
     resource: {
       identifier: 'win_win_report_id',
       path: 'win_win_reports'
     },
-    allowComplexProps: ['schedule','facilitator', 'huddle_setting', 'scoreboard_setting', 'win_win_report_client'],
+    allowComplexProps: ['schedule', 'facilitator', 'huddle_setting', 'scoreboard_setting', 'win_win_report_client'],
     seedRelatedModels: (win_win_report) => {
       if (win_win_report.user) {
         userStore().insert(win_win_report.user)
@@ -60,6 +63,7 @@ export const winWinReportStore = defineStore('win_win_report', () => {
   return {
     ...crud,
     entries: crud.entries.value as WinWinReport[],
-    listen
+    listen,
+    ...useDateNavigation()
   }
 })
