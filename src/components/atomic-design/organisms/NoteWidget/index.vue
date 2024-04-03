@@ -1,23 +1,26 @@
 <template>
-  <div class="p-4" v-if="!isLoadedOnce">
-    <LoaderPlaceholder />
-  </div>
-  <RickTextEditor v-else :debounce="1000" @change="handleUpdated" v-model="form.text" class="h-full" emptyLabel>
-    <template #prependToolbar>
-      <div v-if="form.busy" class="flex mr-1 items-center">
-        <Spinner />
-      </div>
-    </template>
-    <template #appendToolbar>
-      <slot name="appendToolbar" />
-    </template>
-  </RickTextEditor>
+  <PerfectScrollbar class="flex flex-col h-[720px] pr-1 scrollbar" :options="{ wheelPropagation: false }">
+    <div class="p-4" v-if="!isLoadedOnce">
+      <LoaderPlaceholder />
+    </div>
+    <RickTextEditor v-else :debounce="1000" @change="handleUpdated" v-model="form.text" class="h-full" emptyLabel>
+      <template #prependToolbar>
+        <div v-if="form.busy" class="flex mr-1 items-center">
+          <Spinner />
+        </div>
+      </template>
+      <template #appendToolbar>
+        <slot name="appendToolbar" />
+      </template>
+    </RickTextEditor>
+  </PerfectScrollbar>
 </template>
 
 <script setup lang="ts">
 // npm dependencies
 import { ref, type PropType, watch, computed } from 'vue'
 import { Spinner } from 'flowbite-vue'
+import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 
 // stores
 import { noteStore } from '@/stores/note/note'

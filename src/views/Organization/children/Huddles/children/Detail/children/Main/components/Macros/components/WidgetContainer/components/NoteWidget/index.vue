@@ -27,13 +27,10 @@
       </div>
     </div>
     <div class="grow">
-      <PerfectScrollbar class="flex flex-col h-[720px] pr-1 scrollbar" :options="{ wheelPropagation: false }">
-        <Archive v-if="isKeepNoteArchiveExpanded && privacy === NotePrivacy.Private" @set-new-note="newNote()"
-          :noteable-id="noteableId" :noteable-type="noteableType" :privacy="NotePrivacy.Private" />
-        <NoteWidget :key="noteableId + 'private'" ref="noteWidget" :noteable-id="noteableId"
-          :noteable-type="noteableType" :privacy="privacy" :isNewNote="isNewNote" @set-new-false="toggleNewNote"
-          v-else />
-      </PerfectScrollbar>
+      <Archive v-if="isKeepNoteArchiveExpanded && privacy === NotePrivacy.Private" @set-new-note="newNote()"
+        :noteable-id="noteableId" :noteable-type="noteableType" :privacy="NotePrivacy.Private" />
+      <NoteWidget :key="noteableId + 'private'" ref="noteWidget" :noteable-id="noteableId" :noteable-type="noteableType"
+        :privacy="privacy" :isNewNote="isNewNote" @set-new-false="toggleNewNote" v-else />
     </div>
   </div>
 </template>
@@ -41,7 +38,6 @@
 // npm dependencies
 import { ref, onMounted, computed, watch } from 'vue';
 import Cookies from 'js-cookie'
-import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 
 // store
 import { noteStore } from '@/stores/note/note';
