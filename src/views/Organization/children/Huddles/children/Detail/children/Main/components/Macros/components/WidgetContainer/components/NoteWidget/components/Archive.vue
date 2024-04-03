@@ -5,7 +5,8 @@
   <div v-else-if="sortedAndFilteredNotes.length > 0">
     <div class="p-4 pb-2 flex">
       <div class="font-semibold">Huddle Archive Notes</div>
-      <div class="ml-auto"><input type="checkbox" v-model="isDeleteMultiple" class="rounded"></div>
+      <div class="ml-auto"><input type="checkbox" v-model="isDeleteMultiple" class="rounded"
+          v-tippy="'Multiple delete'"></div>
     </div>
     <PerfectScrollbar class="flex flex-col h-[720px] p-4">
       <div>
