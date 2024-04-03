@@ -27,13 +27,10 @@
       </div>
     </div>
     <div class="grow">
-      <PerfectScrollbar class="flex flex-col h-[720px] pr-1 scrollbar" :options="{ wheelPropagation: false }">
-        <Archive v-if="isKeepNoteArchiveExpanded && privacy === NotePrivacy.Private" @set-new-note="newNote()"
-          :noteable-id="noteableId" :noteable-type="noteableType" :privacy="NotePrivacy.Private" />
-        <NoteWidget :key="noteableId + 'private'" ref="noteWidget" :noteable-id="noteableId"
-          :noteable-type="noteableType" :privacy="privacy" :isNewNote="isNewNote" @set-new-false="toggleNewNote"
-          v-else />
-      </PerfectScrollbar>
+      <Archive v-if="isKeepNoteArchiveExpanded && privacy === NotePrivacy.Private" @set-new-note="newNote()"
+        :noteable-id="noteableId" :noteable-type="noteableType" :privacy="NotePrivacy.Private" />
+      <NoteWidget :key="noteableId + 'private'" ref="noteWidget" :noteable-id="noteableId" :noteable-type="noteableType"
+        :privacy="privacy" :isNewNote="isNewNote" @set-new-false="toggleNewNote" v-else />
     </div>
   </div>
 </template>
