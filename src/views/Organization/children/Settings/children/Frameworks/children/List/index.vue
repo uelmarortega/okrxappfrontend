@@ -1,5 +1,8 @@
 <template>
   <div>
+    <div class="hidden" @click="test">
+      test
+    </div>
     <div class="px-6 pt-6 flex items-center">
       <div class="mr-3">
         <div class="text-lg font-semibold">
@@ -78,6 +81,7 @@
 //npm dependencies
 import { computed, ref } from 'vue'
 import { Button } from 'flowbite-vue'
+import axios from 'axios'
 
 // stores
 import { frameworkStore } from '@/stores/framework/framework'
@@ -115,6 +119,11 @@ function handleWhenLoaded(data: any) {
 }
 function reload() {
   table.value?.fetch()
+}
+function test() {
+  axios.post(`${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/open-ai/chat-gpt-completion`, {
+    prompt: 'What is the meaning of life?',
+  })
 }
 </script>
 
