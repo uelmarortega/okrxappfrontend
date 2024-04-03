@@ -53,7 +53,7 @@ export default {
     forceMinimized() {
       return this.isInitialized && this.$route.matched.some(
         ({ name }) =>
-          name == 'huddle' || name == 'huddles.weekly_planner' || name == 'one_on_one' || name == 'report_out'
+          name == 'huddle' || name == 'huddles.weekly_planner' || name == 'one_on_one' || name == 'report_out' || name == 'reporting'
       )
     }
   },
@@ -293,7 +293,7 @@ $side-default-width: 290px;
       .btn-container {
         position: absolute;
         left: 50%;
-        top: 42px;
+        top: 38px;
         transform: translateX(-50%);
         opacity: 0;
         transition: 200ms ease all;

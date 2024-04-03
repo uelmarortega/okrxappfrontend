@@ -13,7 +13,7 @@ export default function handleDrop(view: any, event: any, slice: any, moved: any
     if ((file.type === 'image/jpeg' || file.type === 'image/png') && size < 10) {
       const id = fileId()
       addEventHandler(view, id)
-
+      fileStore().fileStatus = 'uploading'
       // check valid image type under 10MB
       // check the dimensions
       const _URL = window.URL || window.webkitURL
@@ -65,21 +65,26 @@ export default function handleDrop(view: any, event: any, slice: any, moved: any
                   })
                   const node = schema.nodes.image.create({ src: import.meta.env.VITE_BACKEND_URL + response.route }) // creates the image element
                   const transaction = view.state.tr.insert(coordinates.pos, node) // places it in the correct position
+                  fileStore().fileStatus = null
                   return view.dispatch(transaction)
                 })
+
+               
             })
             .catch(function (error) {
               if (error) {
                 window.alert('There was a problem uploading your image, please try again.')
               }
-            }).finally(() => {
+            }).finally(() => { 
               removeEventHandler(view, id)
+             
             })
         }
       }
     } else {
       window.alert('Images need to be in jpg or png format and less than 10mb in size.')
     }
+   
     return true // handled
   }
   return false // not handled use default behaviour

@@ -52,7 +52,7 @@ import DueDate from './components/DueDate.vue'
 import Status from './components/Status.vue'
 import Priority from './components/Priority.vue'
 import PowerMoves from './components/PowerMoves/index.vue'
-import EditModal from './components/EditModal.vue'
+import EditModal from './components/EditModal/index.vue'
 import RoadblocksCount from './components/RoadblocksCount.vue'
 
 const props = defineProps({
