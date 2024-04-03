@@ -97,6 +97,7 @@ import Title from './components/Title.vue'
 import Visibility from './components/Visibility.vue'
 import Actions from './components/Actions.vue'
 import { useDateFormatter } from '@/composables/utils/useDateFormatter'
+import { openAiStore } from '@/stores/open_ai/open_ai'
 
 // refs
 const search = ref()
@@ -121,16 +122,11 @@ function reload() {
   table.value?.fetch()
 }
 async function test() {
-  const response = await axios.post(`${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/open-ai/chat-gpt-completion`, {
-    prompt: 'What is the meaning of life?',
-  }, {
-    responseType: 'stream',
-    onDownloadProgress: progressEvent => {
-      const xhr = progressEvent.event.target
-      const { responseText } = xhr
-      console.log("=====responseText======")
-      console.log(responseText)
-    }
+  openAiStore().generateCompletion('What is the meaning of life?', (content: string) => {
+    console.log(content)
+  })
+  .then((response) => {
+    console.log(response)
   })
 }
 </script>
