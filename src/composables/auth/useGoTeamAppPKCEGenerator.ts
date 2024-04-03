@@ -7,7 +7,7 @@ import useRandomStringGenerator from '../utils/useRandomStringGenerator'
 export default function useGoTeamAppPKCEGenerator() {
   function generateRedirectURL() {
     const state = useRandomStringGenerator().createRandomString(40)
-    const code_verifier = useRandomStringGenerator().createRandomString(40)
+    const code_verifier = useRandomStringGenerator().createRandomString(128)
     const code_challenge = crypto
       .SHA256(code_verifier)
       .toString(crypto.enc.Base64)
