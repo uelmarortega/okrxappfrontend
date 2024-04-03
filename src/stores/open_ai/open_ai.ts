@@ -58,12 +58,15 @@ export const openAiStore = defineStore('open_ai', () => {
 
           if (callback) {
             callback.callback(e.content)
+            console.log('stream event', e.content)
           }
         })
 
         subscriptionChannel.value?.subscribed(function () {
           resolve()
         })
+      } else {
+        resolve()
       }
     })
   }
