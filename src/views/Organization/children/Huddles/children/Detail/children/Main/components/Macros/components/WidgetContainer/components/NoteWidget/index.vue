@@ -38,7 +38,6 @@
 // npm dependencies
 import { ref, onMounted, computed, watch } from 'vue';
 import Cookies from 'js-cookie'
-import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 
 // store
 import { noteStore } from '@/stores/note/note';
