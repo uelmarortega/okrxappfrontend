@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="hidden" @click="test">
+    <div @click="test">
       test
     </div>
     <div class="px-6 pt-6 flex items-center">
@@ -120,9 +120,17 @@ function handleWhenLoaded(data: any) {
 function reload() {
   table.value?.fetch()
 }
-function test() {
-  axios.post(`${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/open-ai/chat-gpt-completion`, {
+async function test() {
+  const response = await axios.post(`${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/open-ai/chat-gpt-completion`, {
     prompt: 'What is the meaning of life?',
+  }, {
+    responseType: 'stream',
+    onDownloadProgress: progressEvent => {
+      const xhr = progressEvent.event.target
+      const { responseText } = xhr
+      console.log("=====responseText======")
+      console.log(responseText)
+    }
   })
 }
 </script>
