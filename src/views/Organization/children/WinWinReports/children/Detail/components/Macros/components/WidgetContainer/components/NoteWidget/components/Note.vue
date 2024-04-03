@@ -4,8 +4,8 @@
   </div>
   <RickTextEditor v-else :debounce="1000" @change="handleUpdated" v-model="form.text" class="h-full" emptyLabel>
     <template #prependToolbar>
-      <div v-if="form.busy" class="flex mr-5 items-center">
-        <Spinner class="mr-2" />
+      <div v-if="form.busy" class="flex mr-1 items-center">
+        <Spinner />
       </div>
     </template>
     <template #appendToolbar>
