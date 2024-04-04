@@ -1,5 +1,5 @@
 <template>
-  <div v-if="isLoading" class="animate-pulse flex space-x-4 h-[600px]">
+  <div v-if="isLoading" class="animate-pulse flex space-x-4">
     <div class="flex-1 p-3">
       <div class="space-y-3">
         <div class="h-2 bg-slate-300 rounded"></div>
@@ -11,8 +11,8 @@
       </div>
     </div>
   </div>
-  <div  ref="scrollbar" v-else class="h-[600px] overflow-y-auto" :class="{' mt-1 ' : paginated}">
-    <Draggable class="relative min-h-[20px] mr-4" :list="okrxs" @sorted="handleSorted" :group="'okrx'" handleButtonTop="5px"
+  <div v-else>
+    <Draggable class="relative min-h-[20px]" :list="okrxs" @sorted="handleSorted" :group="'okrx'" handleButtonTop="5px"
       identifier-field="okrx_id" hideHandle>
       <template v-slot:body="{ item }">
         <Okrx :okrx="item" :stateFilter="stateFilter" :isIncludeRetired="isIncludeRetired" :readOnly="readOnly"
@@ -24,7 +24,6 @@
 <script setup lang="ts">
 // npm dependencies
 import { computed, ref, watch } from 'vue'
-import { useInfiniteScroll } from '@vueuse/core'
 
 // store
 import { okrxStore } from '@/stores/okrx/okrx'
@@ -64,18 +63,11 @@ const props = defineProps({
     type: Object,
     required: true
   },
-  paginated:{
-    type:Boolean,
-    default:false
-  }
 })
 
 // state
 const abortController: any = ref(null)
 const isLoading = ref(false)
-const scrollbar = ref<HTMLElement | null>(null)
-const lastPage = ref<number | null>(null)
-const page = ref<number>(0)
 
 // computed
 const okrxs: any = computed(() =>
@@ -100,32 +92,20 @@ const okrxs: any = computed(() =>
 
 // methods
 function fetch() {
-  isLoading.value = true
-  let params = props.paginated ? {
-    okrxable_id: props.okrxableId,
-    okrxable_type: props.okrxableType,
-    eager_loads: ['okrxWaypoints', 'okrxEntries'],
-    ...props.query,
-    page: page.value++
-  
-  } : {
-    okrxable_id: props.okrxableId,
-    okrxable_type: props.okrxableType,
-    not_paginated: true,
-    eager_loads: ['okrxWaypoints', 'okrxEntries'],
-    ...props.query,
-  } 
+  isLoading.value = true 
   okrxStore()
     .get({
-      params,
+      params: {
+        okrxable_id: props.okrxableId,
+        okrxable_type: props.okrxableType,
+        not_paginated: true,
+        eager_loads: ['okrxWaypoints', 'okrxEntries'],
+        ...props.query,
+      },
       abort_controller: abortController.value,
-      use_fetch_history: false
+      use_fetch_history: true
     })
-    .then((data) => {
-      console.log(data)
-      if(props.paginated && data.meta){
-        lastPage.value = data.meta.last_page
-      }
+    .then(() => {
       isLoading.value = false
     })
 }
@@ -136,17 +116,6 @@ function handleSorted(data: Array<any>) {
     sort_data: data.map((i: any, index: number) => ({ okrx_id: i.okrx_id, order: index + 1 }))
   })
 }
-
-useInfiniteScroll(
-  scrollbar,
-  () => {
-    if (!isLoading.value && props.paginated && lastPage.value && page.value < lastPage.value) {
-      fetch()
-    }
-  },
-  { distance: 10 }
-)
-
 
 // watch
 watch(
