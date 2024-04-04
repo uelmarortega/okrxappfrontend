@@ -75,7 +75,7 @@ const abortController: any = ref(null)
 const isLoading = ref(false)
 const scrollbar = ref<HTMLElement | null>(null)
 const lastPage = ref<number | null>(null)
-const page = ref<number>(0)
+const page = ref<number>(1)
 
 // computed
 const okrxs: any = computed(() =>
