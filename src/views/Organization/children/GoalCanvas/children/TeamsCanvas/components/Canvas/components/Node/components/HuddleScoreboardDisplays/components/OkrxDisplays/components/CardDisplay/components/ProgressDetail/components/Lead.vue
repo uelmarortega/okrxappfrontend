@@ -6,18 +6,18 @@
         <!-- progress bar -->
       </div>
 
-      <div class="flex relative p-2 cursor-pointer " @click="openEditModal">
-        <div>
-          <span class="text-xs text-gray-500 " :class="{ 'text-white': progressPercentage > 0 }">{{ type === 'xfactor' ?
-          'XFactor' : 'Key Result' }}</span>
+      <div class="flex relative p-2 cursor-pointer items-center" @click="openEditModal">
+        <div class="grow">
+          <div class="text-xs text-gray-500 ">{{ 'XFactor' }}</div>
           <!-- Full Name Preview  -->
-          <div class="overflow-hidden truncate"
-            :class="[{ 'text-white': progressPercentage > 80 }, { 'w-[270px]': !showAll }, , { 'w-[470px]': showAll }]">
+          <div class="line-clamp-1" :class="[{ 'text-white': progressPercentage > 80 }]">
             {{
           okrx.type == OkrxType.Okr ? okrx.objective_statement : okrx.xfactor_statement }}</div>
         </div>
-        <ConverterObjectResult v-if="okrx.type === 'okr' && okrx.status === Status.Draft" :okrx="okrx" />
-        <ConverterXFactor v-if="okrx.type === 'xfactor' && okrx.status === Status.Draft" :okrx="okrx" />
+        <div class="pl-2" v-if="okrx.status === Status.Draft">
+          <ConverterObjectResult v-if="okrx.type === 'okr'" :okrx="okrx" />
+          <ConverterXFactor v-if="okrx.type === 'xfactor'" :okrx="okrx" />
+        </div>
       </div>
     </div>
     <OkrxEditModal ref="okrxEditModal" :okrx="okrx" v-if="okrx.status !== Status.Draft" />
@@ -50,10 +50,6 @@ const props = defineProps({
   okrx: {
     type: Object as PropType<Okrx>,
     required: true
-  },
-  showAll: {
-    type: Boolean,
-    default: false
   }
 })
 // state
@@ -89,7 +85,7 @@ const waypointPercentage = computed(() => {
 })
 
 function openEditModal() {
-  if (props.showAll && props.okrx.status !== Status.Draft) {
+  if (props.okrx.status !== Status.Draft) {
     okrxEditModal!.value!.show()
   }
 }

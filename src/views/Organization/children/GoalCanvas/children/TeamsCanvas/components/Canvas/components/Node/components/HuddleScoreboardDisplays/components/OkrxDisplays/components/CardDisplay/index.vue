@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="border-t border-gray-300">
-      <ProgressDetail v-if="okrxDisplay.okrx" :okrx="okrxDisplay.okrx" :isLastMainGoal="isLastMainGoal" :showAll="showAll" />
+      <ProgressDetail v-if="okrxDisplay.okrx" :okrx="okrxDisplay.okrx" />
     </div>
 
     <div v-for="(child) in okrxDisplay.children"
@@ -24,12 +24,5 @@ defineProps({
     type: Object as PropType<OkrxDisplay>,
     required: true
   },
-  isLastMainGoal: {
-    type: Boolean
-  },
-  showAll: {
-    type: Boolean,
-    default: false
-  }
 })
 </script>

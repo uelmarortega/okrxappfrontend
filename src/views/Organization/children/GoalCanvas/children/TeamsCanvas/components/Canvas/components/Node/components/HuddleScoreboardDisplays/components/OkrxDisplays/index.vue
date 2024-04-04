@@ -12,10 +12,12 @@
         </div>
       </div>
     </div>
-    <div class="shadow bg-white" @click="openAll()">
-      <div class="relative grow mt-[1px]" v-for="(okrxDisplay, index) in okrxDisplays"
-        :key="okrxDisplay.okrx_display_id">
-        <CardDisplay :okrxDisplay="okrxDisplay" :isLastMainGoal="index == okrxDisplays.length - 1" :showAll="showAll" />
+    <div class="shadow bg-white">
+      <div class="relative grow mt-[1px]" v-for="(okrxDisplay) in displayableOkrxDisplays" :key="okrxDisplay.okrx_display_id">
+        <CardDisplay :okrxDisplay="okrxDisplay" />
+      </div>
+      <div @click="openAll" v-if="scoreboardsCount < okrxDisplays.length" class="border-t p-1 text-center text-sm font-semibold text-primary cursor-pointer">
+        Show {{ okrxDisplays.length - scoreboardsCount  }} more
       </div>
     </div>
   </div>
@@ -27,7 +29,6 @@ import { computed, watch, type PropType, ref, nextTick } from 'vue'
 
 // types
 import type { OkrxDisplay } from '@/types/Okrx/OkrxDisplay'
-import type { Okrx } from '@/types/Okrx/Okrx'
 
 // store
 import { okrxDisplayStore } from '@/stores/okrx/okrx_display'
@@ -61,73 +62,30 @@ const props = defineProps({
     type: Number as PropType<number | null>,
     required: false
   },
-  showAll: {
-    type: Boolean,
-    default: false
-  }
 })
 
 // state
 const isLoading = ref(false)
 const display = ref(null)
 const scoreboardModal = ref<typeof ScoreboardDisplay>()
+const scoreboardsCount = ref(0)
 
 // computed
-// const okrxDisplays = computed(() => {
-//   let okrx_displays = okrxDisplayStore().entries.filter((okrx_display: OkrxDisplay) => {
-//     let matched =
-//       okrx_display.okrx_displayable_id === props.okrxDisplayableId &&
-//       okrx_display.okrx_displayable_type === props.okrxDisplayableType &&
-//       okrx_display.type === props.okrxDisplayType
+const okrxDisplays = computed(() => okrxDisplayStore().entries.filter((okrx_display: OkrxDisplay) => {
+  let matched =
+    okrx_display.okrx_displayable_id === props.okrxDisplayableId &&
+    okrx_display.okrx_displayable_type === props.okrxDisplayableType &&
+    okrx_display.type === props.okrxDisplayType
 
-//     if (props.ownerId) {
-//       matched = matched && okrx_display.owner_id === props.ownerId
-//     }
-
-//     return matched
-//   })
-//   if(props.showAll){
-//       okrx_displays = okrx_displays.map((okrx_display: OkrxDisplay) => {
-
-//     return {
-//       ...okrx_display,
-
-//       okrx: okrxStore().entries.find((okrx: Okrx) => okrx.okrx_id === okrx_display.okrx_id) as Okrx,
-
-//       } as OkrxDisplay
-//     })
-//   }else{      
-//     okrx_displays = okrx_displays.filter((_,i) => i < 2).map((okrx_display: OkrxDisplay) => {
-
-//     return {
-//       ...okrx_display,
-//       okrx: okrxStore().entries.find((okrx: Okrx) => okrx.okrx_id === okrx_display.okrx_id),
-
-//       } as OkrxDisplay
-//     })}
-
-
-//   return okrx_displays
-
-// })
-const okrxDisplays = computed(() => {
-  let scoreboards_count = 0;
-  let okrx_displays: any = okrxDisplayStore().entries.filter((okrx_display: OkrxDisplay) => {
-    let matched =
-      okrx_display.okrx_displayable_id === props.okrxDisplayableId &&
-      okrx_display.okrx_displayable_type === props.okrxDisplayableType &&
-      okrx_display.type === props.okrxDisplayType
-
-    if (props.ownerId) {
-      matched = matched && okrx_display.owner_id === props.ownerId
-    }
-
-    return matched
-  }).sort((a, b) => a.order - b.order)
-
-  if (props.okrxDisplayableId == 120) {
-    console.log(okrx_displays)
+  if (props.ownerId) {
+    matched = matched && okrx_display.owner_id === props.ownerId
   }
+
+  return matched
+}).sort((a, b) => a.order - b.order))
+const displayableOkrxDisplays = computed(() => {
+  scoreboardsCount.value = 0
+  let okrx_displays: any = okrxDisplays.value
 
   let child_items: number[] = []
 
@@ -142,14 +100,14 @@ const okrxDisplays = computed(() => {
       return
     }
 
-    if (scoreboards_count > 2) {
+    if (scoreboardsCount.value > 2) {
       return
     }
 
-    scoreboards_count++
+    scoreboardsCount.value++
     const children = okrx_displays
       .map((_okrx_display: OkrxDisplay) => {
-        if (scoreboards_count > 2) {
+        if (scoreboardsCount.value > 2) {
           return
         }
 
@@ -158,7 +116,7 @@ const okrxDisplays = computed(() => {
         )
 
         if (_okrx?.parent_id === okrx_display.okrx_id) {
-          scoreboards_count++
+          scoreboardsCount.value++
           child_items.push(_okrx_display.okrx_display_id)
           return {
             ..._okrx_display,
@@ -175,10 +133,6 @@ const okrxDisplays = computed(() => {
     } as OkrxDisplay
   })
 
-  if (props.okrxDisplayableId == 120) {
-    console.log(okrx_displays)
-  }
-
   return okrx_displays
     .filter((okrx_display: OkrxDisplay) => {
       // @ts-ignore
@@ -187,9 +141,7 @@ const okrxDisplays = computed(() => {
 })
 
 function openAll() {
-  if (!props.showAll) {
-    scoreboardModal.value!.show()
-  }
+  scoreboardModal.value!.show()
 }
 
 
