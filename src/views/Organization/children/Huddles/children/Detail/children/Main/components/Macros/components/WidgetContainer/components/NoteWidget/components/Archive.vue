@@ -66,9 +66,6 @@ import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 import { noteStore } from '@/stores/note/note'
 import { authStore } from '@/stores/auth'
 
-// composables
-import { useDateFormatter } from '@/composables/utils/useDateFormatter'
-
 // common components
 import Button from '@/components/atomic-design/atoms/Button.vue'
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
