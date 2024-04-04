@@ -1,7 +1,7 @@
 <template>
   <div>
     <div v-html="completion"></div>
-    <div @click="test">
+    <div class="hidden" @click="test">
       test
     </div>
     <div class="px-6 pt-6 flex items-center">
@@ -124,7 +124,6 @@ function reload() {
 }
 async function test() {
   openAiStore().generateCompletion('What is the meaning of life?', (content: string) => {
-    console.log(content)
     completion.value += content
   })
   .then((response: any) => {
