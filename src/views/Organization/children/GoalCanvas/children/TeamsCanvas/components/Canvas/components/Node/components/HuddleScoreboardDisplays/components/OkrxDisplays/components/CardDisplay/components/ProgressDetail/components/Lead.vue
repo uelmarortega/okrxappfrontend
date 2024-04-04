@@ -80,18 +80,10 @@ const toleranceClasses = computed(() => {
 const progressPercentage = computed(() => {
   return useOkrxProgress().getPercentage(cumulativeProgress.value, overallCumulativeTarget.value)
 })
-const waypointPercentage = computed(() => {
-  return useOkrxProgress().getPercentage(waypointTarget.value, overallCumulativeTarget.value)
-})
 
 function openEditModal() {
   if (props.okrx.status !== Status.Draft) {
     okrxEditModal!.value!.show()
   }
 }
-
-const type = computed(() => {
-  return props.okrx.type
-})
-
 </script>

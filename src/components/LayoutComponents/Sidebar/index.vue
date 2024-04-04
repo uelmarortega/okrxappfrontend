@@ -168,7 +168,6 @@ defineProps({
 })
 
 const currentOrganization = computed(() => authStore().currentOrganization)
-const isInProduction = import.meta.env.VITE_ENV === 'production'
 </script>
 
 <style lang="scss">

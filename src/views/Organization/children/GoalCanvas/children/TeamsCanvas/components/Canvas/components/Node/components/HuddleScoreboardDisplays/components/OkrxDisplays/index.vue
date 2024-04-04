@@ -68,7 +68,6 @@ const props = defineProps({
 const isLoading = ref(false)
 const display = ref(null)
 const scoreboardModal = ref<typeof ScoreboardDisplay>()
-const scoreboardsCount = ref(0)
 
 // computed
 const okrxDisplays = computed(() => okrxDisplayStore().entries.filter((okrx_display: OkrxDisplay) => {
@@ -84,7 +83,7 @@ const okrxDisplays = computed(() => okrxDisplayStore().entries.filter((okrx_disp
   return matched
 }).sort((a, b) => a.order - b.order))
 const displayableOkrxDisplays = computed(() => {
-  scoreboardsCount.value = 0
+  let scoreboard_count = 0
   let okrx_displays: any = okrxDisplays.value
 
   let child_items: number[] = []
@@ -100,14 +99,14 @@ const displayableOkrxDisplays = computed(() => {
       return
     }
 
-    if (scoreboardsCount.value > 2) {
+    if (scoreboard_count > 2) {
       return
     }
 
-    scoreboardsCount.value++
+    scoreboard_count++
     const children = okrx_displays
       .map((_okrx_display: OkrxDisplay) => {
-        if (scoreboardsCount.value > 2) {
+        if (scoreboard_count > 2) {
           return
         }
 
@@ -116,7 +115,7 @@ const displayableOkrxDisplays = computed(() => {
         )
 
         if (_okrx?.parent_id === okrx_display.okrx_id) {
-          scoreboardsCount.value++
+          scoreboard_count++
           child_items.push(_okrx_display.okrx_display_id)
           return {
             ..._okrx_display,
@@ -138,6 +137,18 @@ const displayableOkrxDisplays = computed(() => {
       // @ts-ignore
       return okrx_display && child_items.indexOf(okrx_display.okrx_display_id) === -1
     })
+})
+const scoreboardsCount = computed(() => {
+  let scoreboard_count = 0
+
+  displayableOkrxDisplays.value.map((okrx_display: OkrxDisplay) => {
+    scoreboard_count++
+    if (okrx_display.children) {
+      scoreboard_count += okrx_display.children.length
+    }
+  })
+
+  return scoreboard_count
 })
 
 function openAll() {
