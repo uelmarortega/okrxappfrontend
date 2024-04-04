@@ -1,4 +1,5 @@
 <template>
+
   <div class="p-4" v-if="!isLoadedOnce">
     <LoaderPlaceholder />
   </div>
@@ -12,32 +13,40 @@
           <Fa :icon="['fal', 'trash-alt']"></Fa>
         </button>
       </div>
-
     </div>
-    <PerfectScrollbar class="flex flex-col h-[720px] p-4">
-      <div>
-        <div v-for="note in sortedAndFilteredNotes" :key="note.note_id"
-          class="border rounded-lg p-3 flex flex-col relative mb-2"
-          :class="loadedNoteId == note.note_id ? 'border-blue-600' : 'border-gray-200'">
-          <div class="flex items-center mb-2">
-            <div class="mr-2 mt-3" v-if="isDeleteMultiple"><input type="checkbox" v-model="selectedNotes" :value="note"
-                class="rounded"></div>
-            <div class="flex-grow truncate mt-3"> {{ stripHTML(note.text) }}</div>
-            <div class="absolute top-0 left-2 text-base text-gray-500 space-x-4 mt-1">
-              {{ dateNote(note) }}
-            </div>
-            <div class="absolute top-0 right-2 flex items-center space-x-4 mt-1">
-              <button @click="editNote(note)" class="text-gray-500 hover:text-gray-900" v-tippy="'view/edit note'">
-                <Fa :icon="['fal', 'pen']"></Fa>
-              </button>
-              <button @click="removeNote(note)" class="text-red-500 hover:text-red-900" v-tippy="'delete note'">
-                <Fa :icon="['fal', 'trash-alt']"></Fa>
-              </button>
-            </div>
+
+    <div class="h-full flex flex-col">
+      <div class="grow">
+        <div class="flex flex-col relative">
+          <div class="grow relative">
+            <PerfectScrollbar ref="scrollable" class="!absolute w-full !h-[70vh] p-4">
+              <div v-for="note in sortedAndFilteredNotes" :key="note.note_id"
+                class="border rounded-lg p-3 flex flex-col relative mb-2"
+                :class="loadedNoteId == note.note_id ? 'border-blue-600' : 'border-gray-200'">
+                <div class="flex items-center mb-2">
+                  <div class="mr-2 mt-3" v-if="isDeleteMultiple"><input type="checkbox" v-model="selectedNotes"
+                      :value="note" class="rounded"></div>
+                  <div class="flex-grow truncate mt-3"> {{ stripHTML(note.text) }}</div>
+                  <div class="absolute top-0 left-2 text-base text-gray-500 space-x-4 mt-1">
+                    {{ dateNote(note) }}
+                  </div>
+                  <div class="absolute top-0 right-2 flex items-center space-x-4 mt-1">
+                    <button @click="editNote(note)" class="text-gray-500 hover:text-gray-900"
+                      v-tippy="'view/edit note'">
+                      <Fa :icon="['fal', 'pen']"></Fa>
+                    </button>
+                    <button @click="removeNote(note)" class="text-red-500 hover:text-red-900" v-tippy="'delete note'">
+                      <Fa :icon="['fal', 'trash-alt']"></Fa>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+            </PerfectScrollbar>
           </div>
         </div>
       </div>
-    </PerfectScrollbar>
+    </div>
   </div>
   <div v-else>
     <div class="absolute-center text-center">

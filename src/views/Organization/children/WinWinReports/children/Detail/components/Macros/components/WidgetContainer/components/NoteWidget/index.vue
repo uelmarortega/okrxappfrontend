@@ -1,8 +1,7 @@
 <template>
   <div class="h-full flex flex-col bg-yellow-50">
-
-    <div v-if="session">
-      <div class="flex border-b items-center bg-yellow-50">
+    <div class="h-full flex flex-col" v-if="session">
+      <div class="flex border-b items-center">
         <div class="flex items-center p-3">
           <div class="text-lg pr-3">
             <Fa :icon="['fad', 'notes']" />
@@ -13,22 +12,24 @@
               class="text-gray-400" :icon="['fa', 'info-circle']" />
           </div>
         </div>
-        <div class="ml-auto flex items-center pr-2">
+        <div class="ml-auto flex items-center">
           <Select @change="handlePrivacyChange" v-model="privacy" :options="privacyOptions" size="sm" />
+          <button class="p-3" @click="$emit('close')">
+            <Fa :icon="['fal', 'close']" />
+          </button>
         </div>
       </div>
       <div class="grow">
-        <PerfectScrollbar class="flex flex-col h-[720px] pr-1 scrollbar" :options="{ wheelPropagation: false }">
-          <Note :key="winWinReportId + 'private'" :isVisible="privacy === NotePrivacy.Private"
-            v-show="privacy === NotePrivacy.Private" :privacy="NotePrivacy.Private" :noteable-id="winWinReportId">
-          </Note>
-          <Note :key="winWinReportId + 'shared'" :isVisible="privacy === NotePrivacy.Shared"
-            v-show="privacy === NotePrivacy.Shared" :privacy="NotePrivacy.Shared" :noteable-id="winWinReportId">
-          </Note>
-        </PerfectScrollbar>
+
+        <Note :key="winWinReportId + 'private'" :isVisible="privacy === NotePrivacy.Private"
+          v-show="privacy === NotePrivacy.Private" :privacy="NotePrivacy.Private" :noteable-id="winWinReportId">
+        </Note>
+        <Note :key="winWinReportId + 'shared'" :isVisible="privacy === NotePrivacy.Shared"
+          v-show="privacy === NotePrivacy.Shared" :privacy="NotePrivacy.Shared" :noteable-id="winWinReportId">
+        </Note>
+
       </div>
     </div>
-
     <div v-else class="absolute-center text-center">
       <div class="text-primary mb-3">
         <Fa :icon="['fad', 'notes']" class="text-[50px]" />
@@ -41,14 +42,12 @@
         <CreateSession label="Write Notes" :winWinReport="winWinReport" />
       </div>
     </div>
-
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
 import { ref, onMounted, watch, type PropType } from 'vue';
 import Cookies from 'js-cookie'
-import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 
 // store
 import { noteStore } from '@/stores/note/note';
