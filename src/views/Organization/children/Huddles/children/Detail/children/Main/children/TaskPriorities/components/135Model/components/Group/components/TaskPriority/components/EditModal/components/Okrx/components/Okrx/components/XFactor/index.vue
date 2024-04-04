@@ -42,7 +42,7 @@ defineProps({
   },
   powerMoveId:{
     type: Number as PropType<number>,
-    required: false
+    required: true
   }
 })
 
