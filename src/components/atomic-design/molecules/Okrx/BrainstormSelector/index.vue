@@ -62,7 +62,7 @@ const props = defineProps({
   form: {
     type: Object,
     required: true
-  },
+  }
 })
 
 // state
@@ -92,7 +92,7 @@ const okrxs: any = computed(() =>
 
 // methods
 function fetch() {
-  isLoading.value = true 
+  isLoading.value = true
   okrxStore()
     .get({
       params: {
