@@ -1,5 +1,5 @@
 <template>
-  <div class="border-r page-links" :class="{ 'expanded': isMinimized }">
+  <div class="page-links" :class="{ 'expanded': isMinimized }">
     <div class="organization-brand flex items-center p-2 border-b">
       <div class="mr-2 ml-1">
         <org-thumbnail opacity :imgSrc="currentOrganization.brand" />
@@ -51,15 +51,15 @@
         <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"
           class="sidebar-link flex items-center rounded">
           <div class="p-[10px] w-43 image rounded">
-            <OneOnOneIcon :class="isActive ? (isMinimized ? 'white' : 'primary') : 'gray-dark'" :isMinimized="isMinimized"
-              :isActive="isActive" />
+            <OneOnOneIcon :class="isActive ? (isMinimized ? 'white' : 'primary') : 'gray-dark'"
+              :isMinimized="isMinimized" :isActive="isActive" />
           </div>
           <div class="p-[10px] pl-[15px] link-label">1:1 Meetings</div>
         </a>
       </RouterLink>
 
-      <RouterLink v-permission="'WIN:WIN Reports.view-all|WIN:WIN Reports.view-own'" v-slot="{ href, isActive, navigate }"
-        :to="{ name: 'win_win_reports' }"
+      <RouterLink v-permission="'WIN:WIN Reports.view-all|WIN:WIN Reports.view-own'"
+        v-slot="{ href, isActive, navigate }" :to="{ name: 'win_win_reports' }"
         class="mb-1 flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
         <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"
           class="sidebar-link flex items-center rounded">
@@ -83,8 +83,8 @@
         </a>
       </RouterLink>
 
-      <RouterLink v-if="!isInProduction" v-permission="'Goal Canvas.view-all|Goal Canvas.manage'" v-slot="{ href, isActive, navigate }"
-        :to="{ name: 'goal-canvas' }"
+      <RouterLink v-if="!isInProduction" v-permission="'Goal Canvas.view-all|Goal Canvas.manage'"
+        v-slot="{ href, isActive, navigate }" :to="{ name: 'goal-canvas' }"
         class="mb-1 flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
         <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"
           class="sidebar-link flex items-center rounded">
@@ -119,6 +119,17 @@
         </a>
       </RouterLink>
 
+      <RouterLink v-slot="{ href, isActive, navigate }" :to="{ name: 'reporting' }"
+        class="mb-1 flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
+        <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"
+          class="sidebar-link flex items-center rounded">
+          <div class="p-[10px] w-43 image rounded">
+            <ReportsIcon :class="isActive ? (isMinimized ? 'white' : 'primary') : 'gray-dark'" />
+          </div>
+          <div class="p-[10px] pl-[15px] link-label">Reports</div>
+        </a>
+      </RouterLink>
+
       <!-- <RouterLink v-permission="'Reports.view-huddle-reports|Reports.view-1on1-reports|Reports.view-win:win-reports|Reports.view-login-reports'" v-slot="{ href, isActive, navigate }" :to="{ name: 'reporting' }"
         class="mb-1 flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
         <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"
@@ -131,7 +142,7 @@
       </RouterLink> -->
 
       <!-- should have admin permission here for settings -->
-      <RouterLink v-admin v-slot="{ href, isActive, navigate }" :to="{ name: 'settings' }"
+      <RouterLink v-slot="{ href, isActive, navigate }" :to="{ name: 'settings' }"
         class="mb-1 flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
         <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"
           class="sidebar-link flex items-center rounded">
@@ -156,6 +167,7 @@ import RetrospectiveIcon from '@/components/atomic-design/molecules/icons/sideba
 import GoalCanvasIcon from '@/components/atomic-design/molecules/icons/sidebar/goal-canvas.vue'
 import TeamMembersIcon from '@/components/atomic-design/molecules/icons/sidebar/team-members.vue'
 import ReportOutIcon from '@/components/atomic-design/molecules/icons/sidebar/report-out.vue'
+import ReportsIcon from '@/components/atomic-design/molecules/icons/sidebar/reports.vue'
 import SettingsIcon from '@/components/atomic-design/molecules/icons/sidebar/settings.vue'
 import WinWinIcon from '@/components/atomic-design/molecules/icons/sidebar/win-win.vue'
 import OrgThumbnail from '@/components/atomic-design/molecules/OrgThumbnail.vue'

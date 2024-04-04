@@ -7,8 +7,11 @@ import { sessionStore } from '../session/session'
 import { authStore } from '../auth'
 import { scheduleStore } from '../schedule/schedule'
 import { departmentStore } from '../department/department'
+import { userStore } from '../user'
 import type { Ref } from 'vue'
 import { wordBarometerStore } from './word_barometer'
+import useScheduleCalendarNavigator from '@/composables/utils/Schedule/useScheduleCalendarNavigator'
+import axios from 'axios'
 
 export const huddleStore = defineStore('huddle', () => {
   const crud = useCrud({
@@ -24,7 +27,7 @@ export const huddleStore = defineStore('huddle', () => {
       if (huddle.current_huddle_user) {
         huddleUserStore().insert(huddle.current_huddle_user)
       }
-      if(huddle.auth_huddle_user) {
+      if (huddle.auth_huddle_user) {
         huddleUserStore().insert(huddle.auth_huddle_user)
       }
       if (huddle.video_room) {
@@ -63,9 +66,31 @@ export const huddleStore = defineStore('huddle', () => {
     })
   }
 
+  /**
+  * Huddle User Reports
+  */
+  function fetchHuddleUserReports(params: any) {
+    return new Promise((resolve, reject) => {
+      axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/huddle_users/reports`, { params })
+        .then(({ data: { data } }: any) => {
+          data.forEach((element: any) => {
+            if (element.user) {
+              userStore().insert(element.user)
+            }
+          });
+          resolve(data)
+        })
+        .catch((err) => {
+          reject(err)
+        })
+    })
+  }
+
   return {
     ...crud,
     entries: crud.entries as Ref<Huddle[]>,
-    listen
+    listen,
+    fetchHuddleUserReports,
+    ...useScheduleCalendarNavigator(),
   }
 })

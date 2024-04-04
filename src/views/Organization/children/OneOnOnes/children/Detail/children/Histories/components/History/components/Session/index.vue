@@ -1,70 +1,85 @@
 <template>
-  <div>
-    <RouterLink target="_blank" :to="sessionRedirect" class="border-b mb-3 flex items-center p-2"
-      :class="{ 'pb-4': session.status == 'pending' || session.status == 'missed' }">
-
-      <div>
-        <div class="text-primary" :class="{ '!text-gray-500': session.status == 'pending' }">
+  <div class="flex border-b mb-3 p-2 items-center">
+    <div>
+      <div class="text-primary" :class="{ '!text-gray-500': session.status == 'pending' }">
+        <RouterLink target="_blank" :to="sessionRedirect"
+          :class="{ 'pb-4': session.status == 'pending' || session.status == 'missed' }">
           {{ formattedDate }}
-        </div>
+        </RouterLink>
+      </div>
 
-        <div class="flex items-center mt-1 w-[300px]">
-          <div class="flex w-[140px]" :class="{ '!w-[200px]': session.status == 'pending' }">
-            <Fa :icon="['fas', 'clock']" class="fa-md text-primary mr-2" v-if="session.status != 'pending'" />
-            <Fa :icon="['fas', 'calendar-pen']" class="fa-md text-gray-500 mr-2" v-if="session.status == 'pending'" />
-            <div class="text-gray-600 text-sm"
-              :class="{ '!text-danger': session.status == 'missed', '!text-warning': session.status == 'stopped' || session.status == 'in-progress' }"
-              v-if="session.status != 'pending'">
-              <div v-if="session.status != 'missed'">
-                <div v-for="(duration, index)  in milliDuration" :key="index" v-tippy="'Duration'">{{
-      useDateFormatter().humanReadableTimeStringV2(duration.time_run_in_milliseconds, "--") }}</div>
-              </div>
-              <div v-if="session.status == 'missed'">no duration</div>
+      <div class="flex items-center mt-1 w-[300px]">
+        <div class="flex w-[140px]" :class="{ '!w-[200px]': session.status == 'pending' }">
+          <Fa :icon="['fas', 'clock']" class="fa-md text-primary mr-2" v-if="session.status != 'pending'" />
+          <Fa :icon="['fas', 'calendar-pen']" class="fa-md text-gray-500 mr-2" v-if="session.status == 'pending'" />
+          <div class="text-gray-600 text-sm"
+            :class="{ '!text-danger': session.status == 'missed', '!text-warning': session.status == 'stopped' || session.status == 'in-progress' }"
+            v-if="session.status != 'pending'">
+            <div v-if="session.status != 'missed'">
+              <div v-for="(duration, index)  in milliDuration" :key="index" v-tippy="'Duration'">{{
+        useDateFormatter().humanReadableTimeStringV2(duration.time_run_in_milliseconds, "--") }}</div>
             </div>
-
-            <div class="text-gray-500 text-sm" v-if="session.status == 'pending'">Filled-in but not conducted</div>
+            <div v-if="session.status == 'missed'">no duration</div>
           </div>
 
-          <div class="flex items-center ml-5" v-if="session.status != 'pending'">
-            <Fa :icon="['fas', 'user']" class="fa-md text-primary mr-2"
-              v-if="sessionAttendances.length <= 1 && session.status != 'missed'" />
-            <Fa :icon="['fas', 'user-slash']" class="fa-md text-primary mr-2" v-if="session.status == 'missed'" />
-            <Fa :icon="['fas', 'users']" class="fa-md text-primary mr-2"
-              v-if="sessionAttendances.length > 1 && session.status != 'missed'" />
-            <Attendance class="mr-2 inline-block" :oneOnOneAttendance="attendance"
-              v-for="attendance in sessionAttendances" :key="attendance.session_attendance_id" />
-            <div class="text-danger text-sm" v-if="session.status == 'missed'">no attendees</div>
-          </div>
-
-
+          <div class="text-gray-500 text-sm" v-if="session.status == 'pending'">Filled-in but not conducted</div>
         </div>
+
+        <div class="flex items-center ml-5" v-if="session.status != 'pending'">
+          <Fa :icon="['fas', 'user']" class="fa-md text-primary mr-2"
+            v-if="sessionAttendances.length <= 1 && session.status != 'missed'" />
+          <Fa :icon="['fas', 'user-slash']" class="fa-md text-primary mr-2" v-if="session.status == 'missed'" />
+          <Fa :icon="['fas', 'users']" class="fa-md text-primary mr-2"
+            v-if="sessionAttendances.length > 1 && session.status != 'missed'" />
+          <Attendance class="mr-2 inline-block" :oneOnOneAttendance="attendance"
+            v-for="attendance in sessionAttendances" :key="attendance.session_attendance_id" />
+          <div class="text-danger text-sm" v-if="session.status == 'missed'">no attendees</div>
+        </div>
+
 
       </div>
-      <div class="ml-auto">
-        <div class="flex">
 
-          <div>
-            <div v-if="session.status === 'in-progress'" class="__in-progress __report-status">
-              In-progress
-            </div>
-            <div v-if="session.status === 'completed'" class="__completed __report-status">
-              Conducted
-            </div>
-            <div v-else-if="session.status === 'stopped'" class="__draft __report-status">
-              Stopped
-            </div>
-            <div v-else-if="session.status === 'pending'"
-              class="__report-status border border-gray-500 bg-gray-300 text-gray-500">
-              Pending
-            </div>
-            <div v-else-if="session.status === 'missed'" class="__missed __report-status">
-              Missed
-            </div>
+    </div>
+    <div class="ml-auto">
+      <div class="flex">
+
+        <div>
+          <div v-if="session.status === 'in-progress'" class="__in-progress __report-status">
+            In-progress
+          </div>
+          <div v-if="session.status === 'completed'" class="__completed __report-status">
+            Conducted
+          </div>
+          <div v-else-if="session.status === 'stopped'" class="__draft __report-status">
+            Stopped
+          </div>
+          <div v-else-if="session.status === 'pending'"
+            class="__report-status border border-gray-500 bg-gray-300 text-gray-500">
+            Pending
+          </div>
+          <div v-else-if="session.status === 'missed'" class="__missed __report-status">
+            Missed
           </div>
         </div>
 
+        <dropdown v-if="isAuthAbleToDelete" text="Bottom" placement="left" class="ml-3 z-20">
+          <template #trigger>
+            <span class="cursor-pointer px-1">
+              <Fa :icon="['fas', 'ellipsis-v']"></Fa>
+            </span>
+          </template>
+          <list-group>
+            <list-group-item @click="remove" class="!text-danger">
+              <template #prefix>
+                <Fa :icon="['fal', 'trash-alt']"></Fa>
+              </template>
+              Delete
+            </list-group-item>
+          </list-group>
+        </dropdown>
       </div>
-    </RouterLink>
+
+    </div>
   </div>
 </template>
 
@@ -72,6 +87,7 @@
 // npm dependencies
 import { computed, type PropType } from 'vue'
 import { parseISO, format } from 'date-fns'
+import { Dropdown, ListGroup, ListGroupItem } from 'flowbite-vue'
 
 // types
 import type { Session } from '@/types/Session/Session'
@@ -81,9 +97,12 @@ import { useDateFormatter } from '@/composables/utils/useDateFormatter';
 
 // stores
 import { sessionAttendanceStore } from '@/stores/session/session_attendance'
+import { sessionStore } from '@/stores/session/session';
 
 // relative components
 import Attendance from './components/Attendance.vue'
+import SuperAdmins from '@/configs/Role/SuperAdmins';
+import { authStore } from '@/stores/auth';
 
 const props = defineProps({
   session: {
@@ -92,6 +111,12 @@ const props = defineProps({
   }
 })
 
+const emits = defineEmits(['removed'])
+
+// computed
+const isAuthAbleToDelete = computed(() => {
+  return SuperAdmins.includes(authStore().user?.email || '')
+})
 const formattedDate = computed(() => {
   if (props.session.status == 'missed' || props.session.status == 'pending') {
     return format(parseISO(props.session.started_at || props.session.session_date), 'cccc, LLL do, yyyy')
@@ -108,6 +133,29 @@ const sessionAttendances = computed(() => sessionAttendanceStore().entries.filte
 const sessionRedirect = computed(() => {
   return { name: 'one_on_one', params: { one_on_one_id: props.session.sessionable_id }, query: { session_date: props.session.session_date } }
 })
+
+// functions
+function remove() {
+  Swal.fire({
+    title: 'Are you sure?',
+    text: 'This can be manually restored from the database.',
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: '#3085d6',
+    cancelButtonColor: '#d33',
+    confirmButtonText: 'Yes, delete it!',
+    showLoaderOnConfirm: true,
+    allowOutsideClick: () => !Swal.isLoading(),
+    preConfirm: () => {
+      return sessionStore().delete(props.session.session_id)
+    }
+  }).then((result) => {
+    if (result.isConfirmed) {
+      Swal.fire('Deleted!', 'Session deleted.', 'success')
+      emits('removed')
+    }
+  })
+}
 
 </script>
 

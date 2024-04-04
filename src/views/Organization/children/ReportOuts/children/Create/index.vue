@@ -13,7 +13,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref } from 'vue'
+import { ref, provide } from 'vue'
 import Form from '@/lib/Form'
 import { authStore } from '@/stores/auth'
 import { start_time, end_time } from '@/composables/utils/useDefaultScheduleTime'
@@ -49,6 +49,11 @@ const router = useRouter()
 const moduleName = ref('Report Out')
 const moduleList = ref('report_outs.list')
 
+provide('report_out', {
+  selected_reporters: ref([]),
+  sort: ref(1)
+})
+
 const form: any = ref(
   new Form({
     //details
@@ -63,6 +68,7 @@ const form: any = ref(
     start_date: format(new Date(), 'yyyy-MM-dd'),
     start_time: start_time,
     end_time: end_time,
+    send_to_microsoft_teams: false,
 
     reporters: [],
 

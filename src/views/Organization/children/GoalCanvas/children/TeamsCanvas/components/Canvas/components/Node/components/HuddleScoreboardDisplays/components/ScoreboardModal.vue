@@ -9,10 +9,9 @@
             </div>
             <div class="w-full relative " >
                 <PerfectScrollbar class="absolute h-[500px] w-full p-2">
-                    <OkrxDisplays
-                        :okrxDisplayableId="selectedHuddle.huddle_id"
-                        okrxDisplayableType="huddle"
-                        :okrxDisplayType="OkrxDisplayType.Team"
+                    <Okrxs
+                        :okrxableId="selectedHuddle.huddle_id"
+                        okrxableType="huddle"
                         :showAll="true"
                     />  
                 </PerfectScrollbar>  
@@ -29,9 +28,7 @@ import Modal from '@/components/atomic-design/molecules/Modal.vue'
 //store
 import { goalCanvasStore } from '@/stores/huddle/goal_canvas';
 // common components
-import OkrxDisplays from '@/views/Organization/children/GoalCanvas/children/TeamsCanvas/components/Canvas/components/Node/components/HuddleScoreboardDisplays/components/OkrxDisplays/index.vue'
-// enum
-import OkrxDisplayType from '@/enum/modules/okrx/OkrxDisplayType'
+import Okrxs from '@/views/Organization/children/GoalCanvas/children/TeamsCanvas/components/Canvas/components/Node/components/HuddleScoreboardDisplays/components/Okrxs/index.vue'
 
 
 const selectedHuddle = computed(() => {

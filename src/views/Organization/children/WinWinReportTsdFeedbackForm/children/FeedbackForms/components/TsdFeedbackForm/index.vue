@@ -1,5 +1,5 @@
 <template>
-  <div class="border rounded bg-white shadow-sm">
+  <div v-if="responseDate" class="border rounded bg-white shadow-sm">
     <div class="flex items-center">
       <div class="p-4">
         <Fa :icon="['fad', 'messages']" />

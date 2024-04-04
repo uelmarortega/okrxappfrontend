@@ -1,7 +1,6 @@
 <template>
   <div>
-    <div class="px-3 mt-[0.6em] mb-[0.6rem] flex items-center whitespace-nowrap"
-      v-if="currentRoute == 'one_on_ones.list'">
+    <div class="px-3 my-[0.6rem] flex items-center whitespace-nowrap" v-if="currentRoute == 'one_on_ones.list'">
       <div class="mr-auto flex items-center">
         <h6 class="text-gray-700 font-semibold mb-0 mr-2">1-on-1 Meetings</h6>
       </div>
@@ -10,12 +9,13 @@
       <Filters :query="query" />
 
       <div class="ml-3 flex items-center">
-        <RouterLink v-permission="'1:1 Meetings.create'" v-slot="{ href, navigate }" :to="{ name: 'one_on_ones.create' }">
-          <Button :href="href" @click="navigate" class="rounded-md py-[0.5rem]" size="xs">
+        <RouterLink v-permission="'1:1 Meetings.create'" v-slot="{ href, navigate }"
+          :to="{ name: 'one_on_ones.create' }">
+          <Button :href="href" @click="navigate" class="rounded-md py-[0.5rem] mr-3" size="xs">
             + Add
           </Button>
         </RouterLink>
-        <div class="ml-2" v-permission="'1:1 Meetings.delete-all|1:1 Meetings.delete-own'">
+        <div v-permission="'1:1 Meetings.delete-all|1:1 Meetings.delete-own'">
           <MoreOptions />
         </div>
       </div>
@@ -38,7 +38,7 @@
               Frequency
             </th>
             <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
-              Time
+              Time Slot
             </th>
             <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center font-bold text-base">
               Action Today

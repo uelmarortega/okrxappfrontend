@@ -16,6 +16,7 @@ import useSession from '@/composables/utils/Session/useSession';
 
 // enums
 import Model from '@/enum/modules/Model';
+import SessionStatus from '@/enum/modules/session/SessionStatus';
 
 const props = defineProps({
   reportOut: {
@@ -25,7 +26,7 @@ const props = defineProps({
 })
 
 // computed
-const status = computed(() => useSession().getLatestSession(props.reportOut.report_out_id, Model.ReportOut).status)
+const status = computed(() => useSession().getLatestSession(props.reportOut.report_out_id, Model.ReportOut)?.status || SessionStatus.Pending)
 
 function parseStatus(status: any) {
   switch (status) {
@@ -33,8 +34,10 @@ function parseStatus(status: any) {
       return '__completed'
     case 'on-schedule':
       return '__on-schedule'
-    case 'draft':
-      return '__draft'
+    case 'pending':
+      return 'text-gray-500 border border-gray-500 bg-gray-200'
+    case 'in-progress':
+      return '__in-progress'
     case 'active':
       return '__active'
     case 'deactivated':
@@ -64,7 +67,8 @@ function parseStatus(status: any) {
     border: 1px solid #34d188;
     background-color: #34d18833;
   }
-  &.__draft {
+
+  &.__in-progress {
     color: #ffa953;
     border: 1px solid #ffa953;
     background-color: #ffa95333;

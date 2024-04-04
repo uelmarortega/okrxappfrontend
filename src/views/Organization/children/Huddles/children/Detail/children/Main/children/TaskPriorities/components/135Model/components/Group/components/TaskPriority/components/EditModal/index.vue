@@ -1,0 +1,130 @@
+<template>
+  <Modal ref="modal" style="z-index: 20;">
+    <div class="w-[1000px] bg-white rounded">
+      <div class="flex items-center border-b px-4 py-4">
+        <TaskType :taskPriority="taskPriority" class="mr-1"/>
+        <FormInput inputClass="text-sm" class="w-full" :noBorder="true" :form="form" field="title" placeholder="Task Title" @change="submit" />
+        <Fa :icon="['fal', 'times']" class="ml-2 cursor-pointer" @click="hide" />
+      </div>
+      <div class="relative w-full flex">
+        <div class="border-b border-r py-4 flex w-1/2">
+          <Status :taskPriority="taskPriority" class="pl-6 w-[70%]"/>
+          <ProductivityLevel :taskPriority="taskPriority" class="pl-2 w-[70%]"/>
+          <Assignee :taskPriority="taskPriority" class="pl-6 w-[70%]"/>
+          <Frequency :taskPriority="taskPriority" class="pl-6 w-[70%]"/>
+        </div>
+        <div class="w-1/2 flex pt-5 border-b">
+          <div class="px-6">
+            <div class="text-sm text-gray-600">Date Created</div>
+            <div class="text-sm text-gray-800 mt-2">{{ shortDateFormat }}</div>
+          </div>
+        
+         <SetAsPriority :taskPriority="taskPriority"/>
+         <div class="px-6" v-if="task!.priority === null">
+          <span class="text-sm text-gray-600 mb-2">Start Date</span>
+          <TaskDate :readOnly="task!.priority != null"
+             :taskDate="task!.start_date"
+             :taskStatus="task!.status"
+             :isEndDate="false"
+             :initHidden="false" :showYear="true"
+              />
+          </div>
+          <div class="px-6">
+            <span class="text-sm text-gray-600 mb-2">{{task!.priority == null ? 'End' : 'Due'}} Date</span>
+            <TaskDate :readOnly="task!.priority != null"
+             :taskDate="task!.due_date"
+             :taskStatus="task!.status"
+             :isEndDate="true"
+             :initHidden="false" :showYear="true"
+              />
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="py-2">
+          <Description :task="task!" />
+        </div>
+        <RoadBlocks :taskPriority="taskPriority"/>
+        <Okrx :task-priority="taskPriority"/>
+      </div>
+    </div>
+  </Modal>
+</template>
+<script setup lang="ts">
+// npm dependencies
+import { ref, type PropType, computed } from 'vue'
+import { parseISO, addMinutes, format } from 'date-fns'
+import {useToast} from 'vue-toast-notification';
+import 'vue-toast-notification/dist/theme-sugar.css';
+
+// types
+import type { TaskPriority } from '@/types/Task/TaskPriority';
+import type {Task} from '@/types/Task/Task';
+
+// stores
+import { taskStore } from '@/stores/task/task';
+
+// common components
+import Modal from '@/components/atomic-design/molecules/Modal.vue'
+import FormInput from '@/views/Organization/children/GoalCanvas/children/TeamsCanvas/components/Canvas/components/FormInput.vue'
+//related components
+import TaskType from './components/TaskType.vue'
+import Status from './components/Status.vue'
+import ProductivityLevel from './components/ProductivityLevel.vue'
+import Assignee from './components/Assignee/index.vue'
+import Frequency from './components/Frequency.vue'
+import SetAsPriority from './components/SetAsPriority.vue'
+import Description from './components/Description.vue'
+import RoadBlocks from './components/RoadBlocks/index.vue'
+import Okrx from './components/Okrx/index.vue'
+import TaskDate from './components/TaskDate.vue'
+
+const props = defineProps({
+  taskPriority: {
+    type: Object as PropType<TaskPriority>,
+    required: true
+  }
+})
+
+// state
+const modal = ref<typeof Modal>()
+const form = ref<Form>(new Form({
+  title: null
+}))
+
+// computed
+const task = computed(() => taskStore().entries.find((i:Task)=> i.task_id === props.taskPriority.task_id))
+
+const shortDateFormat = computed(() => {
+  if(!task.value?.created_at) return ''
+  let isoDate  = parseISO(task.value.created_at)
+  return format(addMinutes(isoDate , -1 * new Date().getTimezoneOffset()), 'MMM dd, yyyy')
+})
+
+// methods
+function show() {
+  if (modal.value) {
+    form.value.title = task.value?.title
+    modal.value.show()
+  }
+}
+function hide() {
+  if (modal.value) {
+    modal.value.hide()
+  }
+}
+
+
+function submit() {
+  if (task.value)
+    taskStore().patch(task.value?.task_id, form.value, null, true).then(() => {
+      useToast().success('Task has been updated successfully.',{position: 'top-right'})
+    })
+}
+
+
+defineExpose({
+  show,
+  hide
+})
+</script>
