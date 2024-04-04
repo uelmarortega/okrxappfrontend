@@ -111,6 +111,7 @@
 <script setup lang="ts">
 import { Dropdown, ListGroup, ListGroupItem, Spinner } from 'flowbite-vue'
 import { onBeforeUnmount, watch, onMounted, ref, computed } from 'vue'
+import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 import { Editor, EditorContent } from '@tiptap/vue-3'
 import ImageResize from 'tiptap-extension-resize-image';
 import Image from '@tiptap/extension-image';
