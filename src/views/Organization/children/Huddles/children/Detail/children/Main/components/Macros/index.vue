@@ -46,7 +46,7 @@
       </button>
       <button v-tippy="{ content: 'Keep Notes Widget', placement: 'left' }"
         :class="[{ 'text-primary': isKeepNoteWidgetExpanded }]" @click="expandNoteWidget()"
-        class="block relative w-full h-[40px] rounded mb-2 text-lg">
+        class="block relative w-full h-[40px] rounded mb-2 text-lg" v-if="hasPermission(authStore().user?.user_id)">
         <Fa :icon="['fas', 'notes']" class="absolute-center" />
       </button>
       <router-link :to="{ name: 'huddle.main.history' }" custom v-slot="{ href, navigate, route }">
@@ -83,6 +83,8 @@ import Okrx from './components/Okrx.vue'
 import { huddleStore } from '@/stores/huddle/huddle'
 import { chatStore } from '@/stores/chat/chat'
 import { noteStore } from '@/stores/note/note'
+import { huddleUserStore } from '@/stores/huddle/huddle_user'
+import { authStore } from '@/stores/auth'
 
 const props = defineProps({
   macroableId: {
@@ -108,6 +110,10 @@ const unreadChatsCount = computed(() => {
 // @ts-ignore
 const isKeepNoteWidgetExpanded = computed(() => noteStore().isKeepNoteWidgetExpanded)
 
+const huddleUsers = computed(() =>
+  huddleUserStore().entries.filter((i: any) => i.huddle_id == props.macroableId).sort((a: any, b: any) => a.order - b.order)
+)
+
 // methods
 function expandWidget() {
   chatStore().toggleChatWidget()
@@ -116,6 +122,10 @@ function expandWidget() {
 function expandNoteWidget() {
   // @ts-ignore
   noteStore().toggleKeepNoteWidget()
+}
+
+function hasPermission(userId: any) {
+  return huddleUsers.value && huddleUsers.value.some(user => user.user_id === userId);
 }
 
 watch(() => chatStore().isWidgetExpanded, (isWidgetExpanded) => {

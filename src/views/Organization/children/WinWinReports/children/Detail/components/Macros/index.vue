@@ -6,7 +6,8 @@
     <PerfectScrollbar class="!absolute w-full h-full p-2">
       <button v-tippy="{ content: 'Keep Notes Widget', placement: 'left' }"
         :class="[{ 'text-primary': isKeepNoteWidgetExpanded }]" @click="expandNoteWidget()"
-        class="block relative w-full h-[40px] rounded mb-2 text-lg">
+        class="block relative w-full h-[40px] rounded mb-2 text-lg"
+        v-if="hasPermission(authStore().user?.user_id, winWinReport)">
         <Fa :icon="['fas', 'notes']" class="absolute-center" />
       </button>
       <router-link :to="{ name: 'win_win_report.huddle_statistics' }" custom
@@ -103,6 +104,7 @@ import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 
 // stores
 import { noteStore } from '@/stores/note/note'
+import { authStore } from '@/stores/auth'
 
 // composables
 import useMacroControl from '@/composables/utils/Session/useMacroControl'
@@ -137,6 +139,11 @@ const isKeepNoteWidgetExpanded = computed(() => noteStore().isKeepNoteWidgetExpa
 function expandNoteWidget() {
   // @ts-ignore
   noteStore().toggleKeepNoteWidget()
+}
+
+function hasPermission(userId: any, winWinReport: WinWinReport) {
+  const { facilitator_id, user_id } = winWinReport;
+  return userId === facilitator_id || userId === user_id;
 }
 
 watch(() => isKeepNoteWidgetExpanded.value, (isKeepNoteWidgetExpanded) => {
