@@ -32,10 +32,10 @@
                   </div>
                   <div class="absolute top-0 right-2 flex items-center space-x-4 mt-1">
                     <button @click="editNote(note)" class="text-gray-500 hover:text-gray-900"
-                      v-tippy="'view/edit note'">
+                      v-tippy="'View/edit note'">
                       <Fa :icon="['fal', 'pen']"></Fa>
                     </button>
-                    <button @click="removeNote(note)" class="text-red-500 hover:text-red-900" v-tippy="'delete note'">
+                    <button @click="removeNote(note)" class="text-red-500 hover:text-red-900" v-tippy="'Delete note'">
                       <Fa :icon="['fal', 'trash-alt']"></Fa>
                     </button>
                   </div>
