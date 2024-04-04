@@ -1,12 +1,12 @@
 <template>
   <div class="border-t p-3 bg-slate-200 flex">
     <div class="grow">
-      <BubbleRichTextEditor ref="bubbleRichTextEditor" v-model="form.message" :disabled="form.busy"
+      <BubbleRichTextEditor ref="bubbleRichTextEditor" v-model="form.message" :disabled="form.busy || fileStatusBusy"
         @keydown.enter="handleEnter" class="bg-white rounded" />
     </div>
     <button @click="submit" class="px-4 active:ring-2 active:ring-blue-300" :disabled="fileStatusBusy">
       <Spinner v-if="form.busy" />
-      <Fa v-else :icon="['fas', 'paper-plane']" />
+      <Fa v-else :icon="['fas', 'paper-plane']" />{{ fileStatusBusy }}
     </button>
   </div>
 </template>
@@ -58,6 +58,7 @@ function handleEnter(evt: KeyboardEvent) {
 function submit() {
   form.value.chatable_id = props.chatableId
   form.value.chatable_type = props.chatableType
+  console.log(form.value.message)
 
   if (form.value.message && !fileStatusBusy.value) {
     chatStore()
