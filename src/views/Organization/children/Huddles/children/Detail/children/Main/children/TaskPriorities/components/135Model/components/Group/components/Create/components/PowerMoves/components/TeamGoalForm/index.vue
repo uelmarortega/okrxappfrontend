@@ -16,7 +16,7 @@
     <div v-if="currentHuddle" class="p-3">
       <label class="text-gray-600">Select from {{ currentHuddle.name }}'s Scoreboard</label>
       <BrainstormSelector ref="huddleBrainstorm" :okrxable-id="currentHuddle.huddle_id" okrxable-type="huddle"
-        class="mt-4" :form="form"/>
+        class="mt-4" :form="form" />
     </div>
     <div v-else class="p-3 text-muted text-center">
       <div class="p-2 border-dashed rounded bg-light">

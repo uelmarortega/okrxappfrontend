@@ -8,7 +8,7 @@
     <div v-if="currentUser" class="p-3">
       <label class="text-gray-600">Select from {{ currentUser.profile.first_name }}'s Scoreboard</label>
       <BrainstormSelector ref="userBrainstorm" :okrxable-id="currentUser.user_id" okrxable-type="user" class="mt-4"
-        :form="form" :paginated="true"/>
+        :form="form" />
     </div>
     <div v-else class="p-3 text-muted text-center">
       <div class="p-2 border-dashed rounded bg-light">
