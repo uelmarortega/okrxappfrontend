@@ -209,6 +209,7 @@ import {
   faUser as faUserSolid,
   faNotes as faNotesSolid,
   faArchive as faArchiveSolid,
+  faBars as faBarsSolid,
 } from '@fortawesome/pro-solid-svg-icons'
 
 import {
@@ -434,6 +435,7 @@ library.add(
   faArchive,
   faArchiveSolid,
   faExpand,
+  faBarsSolid,
 )
 
 export default {
