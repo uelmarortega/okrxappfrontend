@@ -39,7 +39,8 @@ export const openAiStore = defineStore('open_ai', () => {
           {
             channel_id: channelId.value,
             completion_id,
-            prompt
+            prompt,
+            stream_event: !!stream_event
           }
         )
         .then((response) => {
