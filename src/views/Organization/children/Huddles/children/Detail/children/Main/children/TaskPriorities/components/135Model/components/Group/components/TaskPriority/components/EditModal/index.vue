@@ -1,5 +1,5 @@
 <template>
-  <Modal ref="modal">
+  <Modal ref="modal" style="z-index: 20;">
     <div class="w-[1000px] bg-white rounded">
       <div class="flex items-center border-b px-4 py-4">
         <TaskType :taskPriority="taskPriority" class="mr-1"/>
@@ -45,7 +45,7 @@
           <Description :task="task!" />
         </div>
         <RoadBlocks :taskPriority="taskPriority"/>
-        <Okrx v-if="false"/>
+        <Okrx :task-priority="taskPriority"/>
       </div>
     </div>
   </Modal>
