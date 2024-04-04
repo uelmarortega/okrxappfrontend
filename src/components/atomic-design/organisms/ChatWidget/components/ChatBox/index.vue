@@ -6,7 +6,7 @@
     </div>
     <button @click="submit" class="px-4 active:ring-2 active:ring-blue-300" :disabled="fileStatusBusy">
       <Spinner v-if="form.busy" />
-      <Fa v-else :icon="['fas', 'paper-plane']" />{{ fileStatusBusy }}
+      <Fa v-else :icon="['fas', 'paper-plane']" />
     </button>
   </div>
 </template>
