@@ -39,7 +39,7 @@ export const authStore = defineStore({
     }
   },
   actions: {
-    async getRedirectUrl(use_fallback: boolean = true) {
+    async getRedirectUrl(use_fallback: boolean = true, prompt_login: boolean = false) {
       if (use_fallback) {
         Cookies.set('authorization_in_use', 'fallback')
         const { data } = await axios.get(import.meta.env.VITE_BACKEND_URL + '/auth/redirect', {
@@ -53,7 +53,7 @@ export const authStore = defineStore({
         return data.url
       } else {
         Cookies.set('authorization_in_use', 'default')
-        const pkce = useGoTeamAppPKCEGenerator().generateRedirectURL()
+        const pkce = useGoTeamAppPKCEGenerator().generateRedirectURL(prompt_login)
 
         return pkce.url
       }
