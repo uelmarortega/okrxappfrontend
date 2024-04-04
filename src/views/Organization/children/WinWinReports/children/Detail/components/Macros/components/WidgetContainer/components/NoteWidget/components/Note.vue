@@ -22,17 +22,14 @@ import { Spinner } from 'flowbite-vue'
 import { noteStore } from '@/stores/note/note'
 import { authStore } from '@/stores/auth'
 
-// types
-import type { Session } from '@/types/Session/Session'
-
 // common components
 import RickTextEditor from '@/components/atomic-design/atoms/RichTextEditor/Default.vue'
 import NotePrivacy from '@/enum/modules/note/NotePrivacy'
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
 
 const props = defineProps({
-  session: {
-    type: Object as PropType<Session>,
+  noteableId: {
+    type: Number,
     required: true
   },
   privacy: {
@@ -61,7 +58,7 @@ const isLoadedOnce = ref(false)
 const note = computed(() =>
   noteStore().entries.find(
     (i) =>
-      i.noteable_id == props.session.session_id &&
+      i.noteable_id == props.noteableId &&
       i.noteable_type == 'session' &&
       i.privacy == props.privacy &&
       (props.privacy === NotePrivacy.Private ? i.created_by == authStore().user?.user_id : true)
@@ -77,7 +74,7 @@ function handleUpdated() {
   abortController = new AbortController()
 
   form.value.privacy = props.privacy
-  form.value.noteable_id = props.session.session_id
+  form.value.noteable_id = props.noteableId
   form.value.noteable_type = 'session'
 
   nextTick(() => {
@@ -90,7 +87,7 @@ function handleUpdated() {
 function fetch() {
   if (!isLoadedOnce.value) {
     const params: any = {
-      noteable_id: props.session.session_id,
+      noteable_id: props.noteableId,
       noteable_type: 'session',
       privacy: props.privacy
     }

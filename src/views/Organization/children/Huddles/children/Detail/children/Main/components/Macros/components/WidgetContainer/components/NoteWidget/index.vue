@@ -19,7 +19,7 @@
         </button>
         <button class="p-3" @click="openArchive" v-tippy="'Archive notes are for private use only'"
           v-if="privacy == NotePrivacy.Private" :class="[{ 'text-primary': isKeepNoteArchiveExpanded }]">
-          <Fa :icon="['fas', 'archive']" />
+          <Fa :icon="['fas', 'bars']" />
         </button>
         <button class="p-3" @click="$emit('close')">
           <Fa :icon="['fal', 'close']" />

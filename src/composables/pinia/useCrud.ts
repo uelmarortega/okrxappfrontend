@@ -440,7 +440,7 @@ export default function useCrud(options: {
           signal: abortController ? abortController.signal : undefined,
         })
         .then(({ data }) => {
-          if (immediate) {
+          if (!immediate) {
             // If immediate is true, remove objects after successful deletion
             removeBulk(ids);
           }

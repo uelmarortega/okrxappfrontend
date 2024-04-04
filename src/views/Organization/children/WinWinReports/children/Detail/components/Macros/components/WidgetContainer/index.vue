@@ -3,7 +3,7 @@
     class="transition-all duration-500 absolute h-full w-0 bg-white right-full border-l shadow-lg z-20">
     <div v-if="displayedInitially" class="content w-[400px] h-full absolute">
       <NoteWidget v-if="activeWidget === 'note'" ref="noteWidget" @close="handleClose" class="grow"
-        :winWinReport="winWinReport" :session="currentSession" />
+        :winWinReport="winWinReport" :winWinReportId="winWinReport.win_win_report_id" :session="currentSession" />
     </div>
   </div>
 </template>

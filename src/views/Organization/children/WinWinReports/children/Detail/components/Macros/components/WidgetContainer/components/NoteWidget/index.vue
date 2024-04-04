@@ -8,6 +8,10 @@
             <Fa :icon="['fad', 'notes']" />
           </div>
           <div>Keep Notes</div>
+          <div class="ml-1">
+            <Fa v-tippy="`Shared notes are for the participants. </br> Private notes are for your own use.`"
+              class="text-gray-400" :icon="['fa', 'info-circle']" />
+          </div>
         </div>
         <div class="ml-auto flex items-center pr-2">
           <Select @change="handlePrivacyChange" v-model="privacy" :options="privacyOptions" size="sm" />
@@ -15,11 +19,11 @@
       </div>
       <div class="grow">
         <PerfectScrollbar class="flex flex-col h-[720px] pr-1 scrollbar" :options="{ wheelPropagation: false }">
-          <Note :key="session.session_id + 'private'" :isVisible="privacy === NotePrivacy.Private"
-            v-show="privacy === NotePrivacy.Private" :session="session" :privacy="NotePrivacy.Private">
+          <Note :key="winWinReportId + 'private'" :isVisible="privacy === NotePrivacy.Private"
+            v-show="privacy === NotePrivacy.Private" :privacy="NotePrivacy.Private" :noteable-id="winWinReportId">
           </Note>
-          <Note :key="session.session_id + 'shared'" :isVisible="privacy === NotePrivacy.Shared"
-            v-show="privacy === NotePrivacy.Shared" :session="session" :privacy="NotePrivacy.Shared">
+          <Note :key="winWinReportId + 'shared'" :isVisible="privacy === NotePrivacy.Shared"
+            v-show="privacy === NotePrivacy.Shared" :privacy="NotePrivacy.Shared" :noteable-id="winWinReportId">
           </Note>
         </PerfectScrollbar>
       </div>
@@ -54,7 +58,7 @@ import NotePrivacy from '@/enum/modules/note/NotePrivacy'
 
 // types
 import type { WinWinReport } from '@/types/WinWinReport/WinWinReport'
-import type { Session } from '@/types/Session/Session'
+import type { Session } from '@/types/Session/Session';
 
 // common components
 import Select from '@/components/atomic-design/atoms/Select.vue'
@@ -66,6 +70,10 @@ import CreateSession from '../../../../../CreateSession.vue'
 const props = defineProps({
   winWinReport: {
     type: Object as PropType<WinWinReport>,
+    required: true
+  },
+  winWinReportId: {
+    type: Number,
     required: true
   },
   session: {
@@ -94,10 +102,10 @@ onMounted(() => {
 
 
 watch(
-  () => props.session,
+  () => props.winWinReportId,
   () => {
-    if (props.session)
-      noteStore().listen(props.session?.session_id || 0, 'session')
+    if (props.winWinReportId)
+      noteStore().listen(props.winWinReportId || 0, 'session')
   },
   { immediate: true }
 )

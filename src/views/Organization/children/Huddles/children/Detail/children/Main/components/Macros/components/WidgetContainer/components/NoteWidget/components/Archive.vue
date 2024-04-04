@@ -4,9 +4,15 @@
   </div>
   <div v-else-if="sortedAndFilteredNotes.length > 0">
     <div class="p-4 pb-2 flex">
-      <div class="font-semibold">Huddle Archive Notes</div>
-      <div class="ml-auto"><input type="checkbox" v-model="isDeleteMultiple" class="rounded"
-          v-tippy="'Multiple delete'"></div>
+      <div class="font-semibold">Huddle Notes</div>
+      <div class="ml-auto flex items-center"><input type="checkbox" v-model="isDeleteMultiple" class="rounded mr-2"
+          v-tippy="'Multiple delete'">
+        <button @click="deleteMultipleNotes" :disabled="selectedNotes.length <= 1" v-if="isDeleteMultiple"
+          :class="selectedNotes.length <= 1 ? 'text-gray-500' : 'text-red-500'">
+          <Fa :icon="['fal', 'trash-alt']"></Fa>
+        </button>
+      </div>
+
     </div>
     <PerfectScrollbar class="flex flex-col h-[720px] p-4">
       <div>
@@ -18,7 +24,7 @@
                 class="rounded"></div>
             <div class="flex-grow truncate mt-3"> {{ stripHTML(note.text) }}</div>
             <div class="absolute top-0 left-2 text-base text-gray-500 space-x-4 mt-1">
-              {{ useDateFormatter().humanReadable(note.updated_at, '') }}
+              {{ dateNote(note) }}
             </div>
             <div class="absolute top-0 right-2 flex items-center space-x-4 mt-1">
               <button @click="editNote(note)" class="text-gray-500 hover:text-gray-900" v-tippy="'view/edit note'">
@@ -32,10 +38,6 @@
         </div>
       </div>
     </PerfectScrollbar>
-    <div class="pl-4 mt-4">
-      <Button variant="danger" size="sm" @click="deleteMultipleNotes" :disabled="selectedNotes.length <= 1">Delete
-        Multiple Notes</Button>
-    </div>
   </div>
   <div v-else>
     <div class="absolute-center text-center">
@@ -129,6 +131,18 @@ const editNote = (note: any) => {
   //assigning active selected note to edit
   // @ts-ignore
   noteStore().noteActiveSelection = note
+};
+
+const dateNote = (note: any) => {
+  var currentDate = new Date()
+  var noteDate = new Date(note.updated_at)
+  if (currentDate.getDate() == noteDate.getDate()) {
+    return 'Today'
+  } else if (currentDate.getDate() - 1 == noteDate.getDate()) {
+    return 'Yesterday'
+  } else {
+    return new Date(note.created_at).toLocaleDateString()
+  }
 };
 
 function addNote() {
