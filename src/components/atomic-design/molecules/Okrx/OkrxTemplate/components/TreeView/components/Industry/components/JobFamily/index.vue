@@ -24,7 +24,7 @@
 </template>
 <script setup lang="ts">
 //npm
-import { onMounted, ref, watch, type PropType } from 'vue';
+import {ref, watch, type PropType } from 'vue';
 import { Checkbox } from 'flowbite-vue'
 //store
 import { okrxTemplateStore } from '@/stores/okrx/okrx_template';
@@ -57,6 +57,9 @@ const positions = ref<Position[]>([])
 
 function expand(){
   isExpanded.value = !isExpanded.value
+  if(isExpanded.value && !isLoaded.value){
+      fetch()
+  }
 
 }
 
@@ -96,11 +99,6 @@ watch(() => checked.value, (newValue) => {
       okrxTemplateStore().jobFamilyIds = okrxTemplateStore().jobFamilyIds.filter((id) => id !== props.jobFamily.job_family_id)
   }
 })
-
-onMounted(() => {
-  fetch()
-})
-
 
 
 </script>
