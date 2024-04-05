@@ -99,6 +99,7 @@ export const goalCanvasStore = defineStore('goal_canvas', () => {
         selectedQuarter,
         selectedYear,
         activeOkrx,
+
         clipForReordering,
         clipForReconnect,
         childTeamWorking,
