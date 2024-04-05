@@ -1,5 +1,5 @@
 <template>
-  <Modal ref="modal" style="z-index:20;">
+  <Modal ref="modal">
     <div class="flex flex-col w-[500px] h-[90vh] bg-white rounded">
       <div class="flex items-center border-b px-6 py-4">
         <p class="font-bold text-gray-900">OKRX Comment</p>
