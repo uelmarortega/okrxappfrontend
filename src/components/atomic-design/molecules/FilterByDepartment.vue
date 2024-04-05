@@ -2,8 +2,9 @@
   <div>
     <Dropdown dontCloseOnContentClick align="right" width="[300px]">
       <template #trigger>
-        <Button class="py-[0.5rem]" color="light" @click="loadDepartment">
-          Filter by Department<span v-if="selectedDepartment">: {{ selectedDepartment }}</span></Button>
+        <Button class="rounded-md py-[0.4rem]" color="light" size="xs" @click="loadDepartment">
+          <span class="text-[12px]">Filter by Department</span><span class="text-[12px]" v-if="selectedDepartment">: {{
+          selectedDepartment }}</span></Button>
       </template>
 
       <template #content>
@@ -31,8 +32,8 @@
             </button>
           </div>
 
-          <InfiniteScroll v-if="loaded && !selectedDepartment" :query="{ search: searchInput }" :store="departmentStore()"
-            identifier-field="department_id" class="max-h-[350px] bg-white border-t">
+          <InfiniteScroll v-if="loaded && !selectedDepartment" :query="{ search: searchInput }"
+            :store="departmentStore()" identifier-field="department_id" class="max-h-[350px] bg-white border-t">
             <template v-slot:body="item">
               <!-- Filter departments based on search input -->
               <div class="cursor-pointer px-3 py-1 hover:bg-gray-200" @click="selectDepartment(item)">

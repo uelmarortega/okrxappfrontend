@@ -1,7 +1,6 @@
 <template>
   <div>
-    <div class="px-3 mt-[0.6rem] mb-[0.6rem] flex items-center whitespace-nowrap"
-      v-if="currentRoute == 'report_outs.list'">
+    <div class="px-3 my-[0.6rem] flex items-center whitespace-nowrap" v-if="currentRoute == 'report_outs.list'">
       <div class="mr-auto flex items-center">
         <h6 class="text-gray-700 font-semibold mb-0 mr-2">Report Outs</h6>
       </div>
@@ -10,12 +9,13 @@
       <Filters :query="query" />
 
       <div class="ml-3 flex items-center">
-        <RouterLink v-permission="'Report Outs.create'" v-slot="{ href, navigate }" :to="{ name: 'report_outs.create' }">
-          <Button :href="href" @click="navigate" class="rounded-md py-[0.5rem]" size="xs">
+        <RouterLink v-permission="'Report Outs.create'" v-slot="{ href, navigate }"
+          :to="{ name: 'report_outs.create' }">
+          <Button :href="href" @click="navigate" class="rounded-md py-[0.5rem] mr-3" size="xs">
             + Add
           </Button>
         </RouterLink>
-        <div class="ml-2" v-permission="'Report Outs.delete-all|Report Outs.delete-own'">
+        <div v-permission="'Report Outs.delete-all|Report Outs.delete-own'">
           <MoreOptions />
         </div>
       </div>
@@ -88,7 +88,7 @@ import Action from './components/Action.vue'
 import MoreOptions from './components/MoreOptions.vue'
 
 // state
-const table = ref<InstanceType < typeof Table>>()
+const table = ref<InstanceType<typeof Table>>()
 const route = useRoute()
 const router = useRouter()
 const noData = ref(false)

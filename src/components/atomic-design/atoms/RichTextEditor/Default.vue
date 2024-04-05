@@ -1,5 +1,5 @@
 <template>
-  <div class="flex flex-col">
+  <div class="flex flex-col relative">
     <div v-if="editor" class="flex items-center border-b py-2 px-5">
       <div v-if="label" class="font-semibold mr-auto">{{ label }}</div>
       <div v-if="$slots.prependToolbar">
@@ -15,42 +15,42 @@
         </template>
         <list-group>
           <ListGroupItem :class="{
-            'bg-gray-100 text-primary': editor.isActive('heading', {
-              level: 5
-            })
-          }" class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
+      'bg-gray-100 text-primary': editor.isActive('heading', {
+        level: 5
+      })
+    }" class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
             @click.prevent="editor.chain().focus().toggleHeading({ level: 1 }).run()">
             Normal
           </ListGroupItem>
           <ListGroupItem :class="{
-            'bg-gray-100 text-primary': editor.isActive('heading', {
-              level: 1
-            })
-          }" class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
+      'bg-gray-100 text-primary': editor.isActive('heading', {
+        level: 1
+      })
+    }" class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
             @click.prevent="editor.chain().focus().toggleHeading({ level: 1 }).run()">
             <Fa :icon="['fal', 'h1']" />
           </ListGroupItem>
           <ListGroupItem :class="{
-            'bg-gray-100 text-primary': editor.isActive('heading', {
-              level: 2
-            })
-          }" class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
+      'bg-gray-100 text-primary': editor.isActive('heading', {
+        level: 2
+      })
+    }" class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
             @click.prevent="editor.chain().focus().toggleHeading({ level: 2 }).run()">
             <Fa :icon="['fal', 'h2']" />
           </ListGroupItem>
           <ListGroupItem :class="{
-            'bg-gray-100 text-primary': editor.isActive('heading', {
-              level: 3
-            })
-          }" class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
+      'bg-gray-100 text-primary': editor.isActive('heading', {
+        level: 3
+      })
+    }" class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
             @click.prevent="editor.chain().focus().toggleHeading({ level: 3 }).run()">
             <Fa :icon="['fal', 'h3']" />
           </ListGroupItem>
           <ListGroupItem :class="{
-            'bg-gray-100 text-primary': editor.isActive('heading', {
-              level: 4
-            })
-          }" class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
+      'bg-gray-100 text-primary': editor.isActive('heading', {
+        level: 4
+      })
+    }" class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
             @click.prevent="editor.chain().focus().toggleHeading({ level: 4 }).run()">
             <Fa :icon="['fal', 'h4']" />
           </ListGroupItem>
@@ -91,8 +91,14 @@
           <Fa :icon="['fal', 'link']" />
         </button>
       </div>
-      <div v-if="$slots.appendToolbar" class="ml-5">
+      <div v-if="$slots.appendToolbar" class="ml-5 flex items-center">
         <slot name="appendToolbar" />
+        <span v-if="!editor.isEditable">
+          <span>
+            <Spinner class="inline-block mr-2" />
+          </span>
+          Editor is busy...
+        </span>
       </div>
     </div>
     <div class="grow relative">
@@ -103,7 +109,7 @@
   </div>
 </template>
 <script setup lang="ts">
-import { Dropdown, ListGroup, ListGroupItem } from 'flowbite-vue'
+import { Dropdown, ListGroup, ListGroupItem, Spinner } from 'flowbite-vue'
 import { onBeforeUnmount, watch, onMounted, ref, computed } from 'vue'
 import { Editor, EditorContent } from '@tiptap/vue-3'
 import ImageResize from 'tiptap-extension-resize-image';
@@ -118,6 +124,7 @@ import { Link } from '@tiptap/extension-link'
 import { initFlowbite } from 'flowbite'
 import handleDrop from '@/lib/Tiptap/HandleDrop';
 import handlePaste from '@/lib/Tiptap/HandlePaste';
+import PlaceholderPlugin from '@/lib/Tiptap/plugins/PlaceholderPlugin'
 
 const emits = defineEmits(['update:modelValue', 'focus', 'blur', 'change'])
 const props = defineProps({
@@ -175,6 +182,7 @@ let debounceTimeout: any
 onMounted(() => {
   initFlowbite()
 
+  const placeholderPlugin = PlaceholderPlugin()
 
   editor.value = new Editor({
     content: props.modelValue,
@@ -200,24 +208,7 @@ onMounted(() => {
         openOnClick: false
       })
     ],
-    onUpdate: ({ editor }) => {
-      const content = editor.getHTML()
-      // Emit the custom event with the updated content
-      if (debounceTimeout) {
-        clearTimeout(debounceTimeout)
-      }
-
-      if (props.debounce > 0) {
-        debounceTimeout = setTimeout(() => {
-          emits('update:modelValue', content)
-          emits('change', content)
-          debounceTimeout = null
-        }, props.debounce)
-      } else {
-        emits('update:modelValue', content)
-        emits('change', content)
-      }
-    },
+    onUpdate: handleUpdate,
     onFocus: () => {
       isFocused.value = true
       emits('focus')
@@ -228,9 +219,11 @@ onMounted(() => {
     },
     editorProps: {
       handleDrop: handleDrop,
-      handlePaste: handlePaste,
+      handlePaste: (view: any, event: any, slice: any) => handlePaste(view, event, slice, placeholderPlugin),
     },
   })
+
+  editor.value.registerPlugin(placeholderPlugin)
 })
 
 onBeforeUnmount(() => {
@@ -255,6 +248,24 @@ const toggleLink = () => {
     if (url) {
       editor.value?.chain().focus().toggleLink({ href: url }).run()
     }
+  }
+}
+function handleUpdate() {
+  const content = editor.value?.getHTML()
+  // Emit the custom event with the updated content
+  if (debounceTimeout) {
+    clearTimeout(debounceTimeout)
+  }
+
+  if (props.debounce > 0) {
+    debounceTimeout = setTimeout(() => {
+      emits('update:modelValue', content)
+      emits('change', content)
+      debounceTimeout = null
+    }, props.debounce)
+  } else {
+    emits('update:modelValue', content)
+    emits('change', content)
   }
 }
 
