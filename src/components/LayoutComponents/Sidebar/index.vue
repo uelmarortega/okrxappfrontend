@@ -51,15 +51,15 @@
         <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"
           class="sidebar-link flex items-center rounded">
           <div class="p-[10px] w-43 image rounded">
-            <OneOnOneIcon :class="isActive ? (isMinimized ? 'white' : 'primary') : 'gray-dark'" :isMinimized="isMinimized"
-              :isActive="isActive" />
+            <OneOnOneIcon :class="isActive ? (isMinimized ? 'white' : 'primary') : 'gray-dark'"
+              :isMinimized="isMinimized" :isActive="isActive" />
           </div>
           <div class="p-[10px] pl-[15px] link-label">1:1 Meetings</div>
         </a>
       </RouterLink>
 
-      <RouterLink v-permission="'WIN:WIN Reports.view-all|WIN:WIN Reports.view-own'" v-slot="{ href, isActive, navigate }"
-        :to="{ name: 'win_win_reports' }"
+      <RouterLink v-permission="'WIN:WIN Reports.view-all|WIN:WIN Reports.view-own'"
+        v-slot="{ href, isActive, navigate }" :to="{ name: 'win_win_reports' }"
         class="mb-1 flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
         <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"
           class="sidebar-link flex items-center rounded">
@@ -83,8 +83,8 @@
         </a>
       </RouterLink>
 
-      <RouterLink v-if="!isInProduction" v-permission="'Goal Canvas.view-all|Goal Canvas.manage'"
-        v-slot="{ href, isActive, navigate }" :to="{ name: 'goal-canvas' }"
+      <RouterLink v-permission="'Goal Canvas.view-all|Goal Canvas.manage'" v-slot="{ href, isActive, navigate }"
+        :to="{ name: 'goal-canvas' }"
         class="mb-1 flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
         <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"
           class="sidebar-link flex items-center rounded">
@@ -180,7 +180,6 @@ defineProps({
 })
 
 const currentOrganization = computed(() => authStore().currentOrganization)
-const isInProduction = import.meta.env.VITE_ENV === 'production'
 </script>
 
 <style lang="scss">
