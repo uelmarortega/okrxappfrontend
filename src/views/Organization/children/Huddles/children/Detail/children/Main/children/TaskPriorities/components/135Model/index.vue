@@ -116,7 +116,7 @@ function fetch() {
 
   isLoading.value = true
   const params: any = {
-    user_id: sessionStore().meta?.current_user_id,
+    user_id: props.huddleUser.user_id,
     not_paginated: true,
     eager_loads: ['task.powerMoves.okrx', 'task.taskLinks.linkedTask.assignee.profile'],
     huddle_id: props.huddleUser.huddle_id
