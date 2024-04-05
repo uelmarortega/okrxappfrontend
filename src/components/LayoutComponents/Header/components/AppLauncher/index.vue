@@ -12,7 +12,7 @@
           <div class="font-medium p-3">Current Desk</div>
 
           <!-- current organization -->
-          <div class="p-3">
+          <div class="p-3" v-if="currentOrganization">
             <OrganizationItem :organization="currentOrganization" :user="authStore().user" />
           </div>
           <PerfectScrollbar class="border-t max-h-[400px]">
