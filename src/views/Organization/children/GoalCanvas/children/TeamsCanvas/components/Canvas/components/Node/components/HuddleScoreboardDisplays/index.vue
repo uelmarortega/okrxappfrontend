@@ -1,7 +1,8 @@
 <template>
-    <Okrxs
-        :okrxableId="huddle.huddle_id"
-        :okrxableType="'huddle'"
+    <OkrxDisplays
+        :okrxDisplayableId="huddle.huddle_id"
+        okrxDisplayableType="huddle"
+        :okrxDisplayType="OkrxDisplayType.Team"
       />
 </template>
 <script setup lang="ts">
@@ -11,7 +12,9 @@ import { type PropType } from 'vue';
 //types
 import type { Huddle } from '@/types/Huddle/Huddle';
 // common components
-import Okrxs from './components/Okrxs/index.vue'
+import OkrxDisplays from './components/OkrxDisplays/index.vue'
+// enum
+import OkrxDisplayType from '@/enum/modules/okrx/OkrxDisplayType'
 
 
 defineProps({

@@ -83,6 +83,7 @@ function handlePrivacyChange() {
 
 function openArchive() {
   // @ts-ignore
+  isNewNote.value = false
   noteStore().toggleKeepNoteArchive()
 }
 

@@ -30,10 +30,6 @@ import type { Okrx } from '@/types/Okrx/Okrx'
 
 // store
 import { okrxStore } from '@/stores/okrx/okrx'
-import { huddleStore } from '@/stores/huddle/huddle'
-
-// enum
-import Model from '@/enum/modules/Model'
 
 // relative components
 import CardDisplay from './components/CardDisplay/index.vue'
