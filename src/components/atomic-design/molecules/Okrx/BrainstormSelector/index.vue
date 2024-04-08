@@ -120,7 +120,7 @@ function fetch() {
     .get({
       params,
       abort_controller: abortController.value,
-      use_fetch_history: false
+      use_fetch_history: true
     })
     .then((data) => {
       if(props.paginated && data.meta){
