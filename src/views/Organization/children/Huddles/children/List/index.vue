@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="p-3 flex items-center whitespace-nowrap" v-if="currentRoute == 'huddles.list'">
+    <div class="px-3 my-[0.6rem] flex items-center whitespace-nowrap" v-if="currentRoute == 'huddles.list'">
       <div class="mr-auto flex items-center">
         <h6 class="text-gray-700 font-semibold mb-0 mr-2">Huddles</h6>
       </div>
@@ -9,11 +9,11 @@
 
       <div class="ml-3 flex items-center">
         <RouterLink v-permission="'Huddles.create'" v-slot="{ href, navigate }" :to="{ name: 'huddles.create' }">
-          <Button :href="href" @click="navigate" class="rounded-md py-[0.5rem]" size="xs">
+          <Button :href="href" @click="navigate" class="rounded-md py-[0.5rem] mr-3" size="xs">
             + Add
           </Button>
         </RouterLink>
-        <div class="ml-2" v-permission="'Huddles.delete-own'">
+        <div v-permission="'Huddles.delete-own'">
           <MoreOptions />
         </div>
       </div>

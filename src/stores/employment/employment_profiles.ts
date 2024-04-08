@@ -1,6 +1,7 @@
 import useCrud from '@/composables/pinia/useCrud'
 import { defineStore } from 'pinia'
 import { userStore } from '../user'
+import { ref } from 'vue'
 
 export const employmentProfileStore = defineStore('employment_profiles', () => {
   const crud = useCrud({
@@ -9,9 +10,9 @@ export const employmentProfileStore = defineStore('employment_profiles', () => {
       path: 'employment_profiles'
     },
     allowComplexProps: true,
-    seedRelatedModels: () => {}
+    seedRelatedModels: () => { }
   })
-
+  const currentSelectedCoach = ref(null)
   const addOrganizationToUser = (
     id: number,
     form: { patch: (arg0: string, arg1: { signal: any }) => Promise<{ data: { data: any } }> },
@@ -34,6 +35,7 @@ export const employmentProfileStore = defineStore('employment_profiles', () => {
 
   return {
     ...crud,
-    addOrganizationToUser
+    addOrganizationToUser,
+    currentSelectedCoach
   }
 })

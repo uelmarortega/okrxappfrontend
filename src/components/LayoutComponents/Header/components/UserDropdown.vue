@@ -85,7 +85,7 @@ function logout() {
   authStore()
     .logout()
     .then(() => {
-      window.location.href = '/'
+      router.push({ name: 'login', query: { force: 'true' } })
     })
 }
 
