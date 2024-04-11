@@ -9,6 +9,7 @@ import { ref } from 'vue'
 
 // composables
 import useDateNavigation from '@/composables/utils/OneOnOne/useDateNavigation'
+import useExportPdf from '@/composables/utils/OneOnOne/useExportPdf'
 import { scheduleStore } from '../schedule/schedule'
 
 export const oneOnOneStore = defineStore('one_on_one', () => {
@@ -62,6 +63,7 @@ export const oneOnOneStore = defineStore('one_on_one', () => {
     entries: crud.entries.value as OneOnOne[],
     listen,
     ...useDateNavigation(),
-    statisticNumbers
+    ...useExportPdf(),
+    statisticNumbers,
   }
 })

@@ -5,6 +5,19 @@
         <div class="text-lg p-3">
           {{ oneOnOne.name }}
         </div>
+        <div>
+          <Popover :reference-props="{ class: 'grow flex-col flex' }" :date="currentDate" :one-on-one="oneOnOne"
+            :isLoaded="isLoaded">
+            <!-- @vue-ignore -->
+            <button class="py-1 px-2 text-md focus:outline-none  rounded text-center border"
+              :class="oneOnOneStore().isExportPdfExpanded ? 'focus:ring-blue-300 focus:ring-2 text-white border-primary bg-primary' : 'focus:ring-gray-300 focus:ring-2 text-gray-500 border-gray-500 bg-white'"
+              @click="expandExport()">
+              <Fa class="mr-2" :icon="['fal', 'download']" />
+              Export
+            </button>
+          </Popover>
+        </div>
+
         <div class="ml-auto pr-[40px]">
           <SessionTimer />
         </div>
@@ -37,6 +50,10 @@
             <router-view :oneOnOne="oneOnOne" :currentDate="currentDate" :session="currentSession" />
           </PerfectScrollbar>
         </div>
+
+        <!-- export macro pdf -->
+        <!-- @vue-ignore -->
+        <ExportMacro class="border-l" v-if="oneOnOneStore().isExportPdfExpanded" />
       </div>
       <div class="bg-white border-l relative w-[60px]">
         <Macros />
@@ -80,6 +97,8 @@ import Observers from './components/Observers/index.vue'
 import Notes from './components/Notes/index.vue'
 import DateNavigation from './components/DateNavigation/index.vue'
 import SessionControls from './components/SessionControls.vue'
+import Popover from './components/Export/index.vue'
+import ExportMacro from './components/Export/Macros/index.vue'
 
 // states
 const isLoaded = ref(false)
@@ -148,6 +167,11 @@ function fetchUserSignature() {
       ],
     },
   })
+}
+
+function expandExport() {
+  // @ts-ignore
+  oneOnOneStore().toggleExport()
 }
 
 onMounted(async () => {
