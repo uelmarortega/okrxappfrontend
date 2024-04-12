@@ -26,7 +26,10 @@ export default function useGoTeamAppPKCEGenerator() {
     url.searchParams.append('redirect_uri', import.meta.env.VITE_APP_URL.replace('https', import.meta.env.VITE_ENV === 'production' ? 'https' : 'http') + '/auth/callback')
     url.searchParams.append('response_type', 'code')
     url.searchParams.append('state', state)
-    url.searchParams.append('prompt', 'login')
+
+    if (prompt_login) {
+      url.searchParams.append('prompt', 'login')
+    }
 
     return {
       state,
