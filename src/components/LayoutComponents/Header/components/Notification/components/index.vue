@@ -19,6 +19,8 @@
                 <WinWinNotification :notification="notification" v-if="isMatch('win_win', notification.type)" />
                 <RetrospectiveNotification :notification="notification"
                   v-if="isMatch('retrospective', notification.type)" />
+                  <ReportOut :notification="notification"
+                  v-if="isMatch('report_out', notification.type)" />
               </div>
               <LoaderPlaceholder v-if="!isLoaded" class="p-5" />
             </div>
@@ -47,6 +49,7 @@ import HuddleNotification from './Huddle/index.vue'
 import WinWinNotification from './WinWin/index.vue'
 import OneOnOne from './OneOneOne/index.vue'
 import RetrospectiveNotification from './Retrospective/index.vue'
+import ReportOut from './ReportOut/index.vue'
 
 const scrollbar = ref<HTMLElement | null>(null)
 const notificationPanel = ref(null)
@@ -95,7 +98,8 @@ function isMatch(component: string, type: any) {
     "huddle": "App\\Notifications\\Huddle",
     "win_win": "App\\Notifications\\WinWin",
     "one_on_one": "App\\Notifications\\OneOnOne",
-    "retrospective": "App\\Notifications\\Retrospective"
+    "retrospective": "App\\Notifications\\Retrospective",
+    "report_out":  "App\\Notifications\\ReportOut",
   }
   return type.includes(notification_types[component as keyof typeof notification_types])
 }
