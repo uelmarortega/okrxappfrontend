@@ -7,7 +7,7 @@ export default function useGoTeamAppPKCEGenerator() {
   function createRandomString(num: number) {
     return [...Array(num)].map(() => Math.random().toString(36)[2]).join('')
   }
-  function generateRedirectURL() {
+  function generateRedirectURL(prompt_login: boolean = false) {
     const state = createRandomString(40)
     const code_verifier = createRandomString(128)
     const code_challenge = crypto
@@ -28,7 +28,10 @@ export default function useGoTeamAppPKCEGenerator() {
     url.searchParams.append('redirect_uri', import.meta.env.VITE_APP_URL.replace('https', import.meta.env.VITE_ENV === 'production' ? 'https' : 'http') + '/auth/callback')
     url.searchParams.append('response_type', 'code')
     url.searchParams.append('state', state)
-    url.searchParams.append('prompt', 'login')
+
+    if (prompt_login) {
+      url.searchParams.append('prompt', 'login')
+    }
 
     return {
       state,
