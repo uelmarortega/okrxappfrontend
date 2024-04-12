@@ -128,9 +128,6 @@ import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one';
 import { userStore } from '@/stores/user'
 
-// common
-import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
-
 // relative components
 import Notes from '../../components/Notes/index.vue'
 import CheckIn from '../CheckIn/index.vue'
