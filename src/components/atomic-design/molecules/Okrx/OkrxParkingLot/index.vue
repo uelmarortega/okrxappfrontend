@@ -88,10 +88,6 @@ const okrxs = computed(() =>
     .sort((a: any, b: any) => a.order - b.order)
 )
 
-<<<<<<< HEAD
-=======
-
->>>>>>> feature/OKRX_Scoreboard_Macro
 function fetch() {
   isLoading.value = true
   okrxStore()
@@ -116,30 +112,6 @@ async function handleSorted(data: Array<any>) {
   isSorting.value = false
 }
 
-<<<<<<< HEAD
-// computed
-const sortGroup = computed(() => {
-  switch (props.mode) {
-    case 'okrx':
-      return 'okr'
-    case 'okrx-display-team':
-      return { name: 'okrx-display-team', pull: 'clone', put: false }
-    case 'okrx-display-user':
-      return { name: 'okrx-display-user', pull: 'clone', put: false }
-    default:
-      return
-  }
-})
-
-function addToParked(event:any){
-  busy.value = true
-  form.value.okrxable_type = props.okrxableType+'-parked'
-  okrxStore().patch(event.element.okrx_id,form.value).then(() => {
-    busy.value = false
-  })
-}
-
-=======
 function addToParked(event:any){
   busy.value = true
   if(event.element.status === Status.Draft){
@@ -169,7 +141,6 @@ function removedToParked(event:any){
 }
 
 
->>>>>>> feature/OKRX_Scoreboard_Macro
 
 watch(() => [props.okrxableId, props.okrxableType], () => {
   fetch()
