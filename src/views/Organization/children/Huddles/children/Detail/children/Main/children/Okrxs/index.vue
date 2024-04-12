@@ -33,8 +33,10 @@
           <Redo :timerable-id="huddle.huddle_id" :timerable-type="Model.Huddle" />
         </div>
       </div>
-      <TopLevelOkrs :huddle="huddle" />
-      <div class="grow relative">
+      <div class="scrollbar grow relative" :class="[height > 200 ? 'overflow-y-auto' : 'overflow-hidden']">
+        <div class="px-2">
+          <TopLevelOkrs :huddle="huddle" ref="top_level_okrs" />
+        </div>
         <CustomScrollbar v-show="view == 'active'" class="!absolute w-full h-full pr-[5px] border-gray-300">
           <div class="pb-[500px] p-3">
             <Brainstorm v-if="huddle.huddle_id" v-show="filter.okrxable_type === 'team'" ref="huddleBrainstorm"
@@ -66,6 +68,7 @@
 // npm dependencies
 import { type PropType, ref, computed, provide, toRef } from 'vue'
 import { useRoute } from 'vue-router'
+import { useElementSize } from '@vueuse/core'
 
 // types
 import type { Huddle } from '@/types/Huddle/Huddle'
@@ -116,6 +119,8 @@ const filter = ref<{ okrxable_type: OkrxDisplayType }>({
 })
 const view = ref<'active' | 'retired'>('active')
 const okrxComments = ref<InstanceType<typeof OkrxComment>>()
+const top_level_okrs = ref(null)
+const { height } = useElementSize(top_level_okrs)
 
 // computed
 const currentSidebarContent = computed(() => {
@@ -153,3 +158,19 @@ function showChats(okrxId: number){
 
 }
 </script>
+
+<style lang="scss" scoped>
+.scrollbar::-webkit-scrollbar {
+    width: 8px;
+}
+
+.scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.scrollbar::-webkit-scrollbar-thumb {
+    background: #aaa;
+    border-radius: 6px;
+    opacity: 0.6;
+}
+</style>

@@ -19,9 +19,16 @@ export const retrospectiveTabStore = defineStore('retrospective_tab', () => {
   })
 
   const listen = (channel: Channel) => {
-    channel.listen('.retrospectiveTab.updated', (e: { model: any }) => {
-      crud.insert(e.model)
-    })
+    channel
+      .listen('.retrospectiveTab.created', (e: { model: any }) => {
+        crud.insert(e.model)
+      })
+      .listen('.retrospectiveTab.updated', (e: { model: any }) => {
+        crud.insert(e.model)
+      })
+      .listen('.retrospectiveTab.deleted', (e: { model: any }) => {
+        crud.remove(e.model)
+      })
   }
 
   return {

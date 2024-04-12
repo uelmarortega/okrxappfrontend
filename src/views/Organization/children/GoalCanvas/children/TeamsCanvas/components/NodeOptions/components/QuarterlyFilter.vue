@@ -39,7 +39,7 @@
 </template>
 <script setup lang="ts">
 //npm
-import { computed } from 'vue';
+import { computed,onMounted} from 'vue';
 import { parseISO } from 'date-fns';
 
 // common components
@@ -52,11 +52,11 @@ import useGenerateDates from '@/composables/utils/useGenereteDates'
 import { goalCanvasStore } from '@/stores/huddle/goal_canvas';
 
 const selectedYear = computed(() => {
-  return goalCanvasStore().selected_year ? goalCanvasStore().selected_year : new Date().getFullYear()
+  return goalCanvasStore().selectedYear ? goalCanvasStore().selectedYear : new Date().getFullYear()
 })
 
 const selectedQuarter = computed(() => {
-  return goalCanvasStore().selected_quarter
+  return goalCanvasStore().selectedQuarter
 })
 
 const years = computed(() => {
@@ -70,12 +70,17 @@ const years = computed(() => {
 })
 
 function setSelectedYear(year:any){
-  goalCanvasStore().selected_year = year
+  goalCanvasStore().selectedYear = year
 }
 
 function setSelectedQuarter(quarter:any){
-  goalCanvasStore().selected_quarter = quarter
+  goalCanvasStore().selectedQuarter = quarter
 }
 
+onMounted(() => {
+  if(!goalCanvasStore().selectedYear){
+    goalCanvasStore().selectedYear = new Date().getFullYear()
+  }
+})
 
 </script>

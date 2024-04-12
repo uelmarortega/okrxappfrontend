@@ -20,6 +20,7 @@ import Model from '@/enum/modules/Model';
 import { sessionStore } from '@/stores/session/session'
 import { videoRoomStore } from '@/stores/video_room/video_room'
 import { useRouter } from 'vue-router';
+import { format } from 'date-fns';
 
 const props = defineProps({
   sessionableId: {
@@ -36,7 +37,10 @@ const props = defineProps({
   sessionName: {
     type: String,
     default: ''
-  }
+  },
+  isOneSessionPerDay: {
+    type: Boolean
+  },
 })
 
 // state
@@ -44,7 +48,9 @@ const form = ref<Form>(
   new Form({
     sessionable_id: null,
     sessionable_type: null,
-    status: 'in-progress'
+    status: 'in-progress',
+    is_one_session_per_day: null,
+    session_date: null
   })
 )
 const router = useRouter()
@@ -66,6 +72,8 @@ function submit() {
   form.value.sessionable_id = props.sessionableId
   form.value.sessionable_type = props.sessionableType
   form.value.status = 'in-progress'
+  form.value.is_one_session_per_day = props.isOneSessionPerDay
+  form.value.session_date = format(new Date(), 'yyyy-MM-dd')
   form.value.meta = sessionStore().meta
 
   Swal.fire({

@@ -35,8 +35,6 @@ import PositionVue from './components/Position.vue';
 import type { JobFamily } from '@/types/JobFamily/JobFamily';
 import type { Industry } from '@/types/Industry/Industry';
 import type { Position } from '@/types/Position/Position';
-import { post } from 'jquery';
-
 
 const props = defineProps({
   jobFamily: {
