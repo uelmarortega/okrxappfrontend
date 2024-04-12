@@ -45,7 +45,7 @@ const props = defineProps({
 const isExpanded = ref(false)
 const checked = ref(false)
 const jobFamilies = computed(() => {
-    return jobFamilyStore().entries
+    return jobFamilyStore().entries.sort((a, b) => a.name.localeCompare(b.name))
 })
 function expand(){
     isExpanded.value = !isExpanded.value

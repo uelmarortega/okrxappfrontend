@@ -51,7 +51,7 @@ const queryParams = ref({
 })
 
 const industries = computed(() => {
-  return industryStore().entries
+  return industryStore().entries.sort((a, b) => a.primary_name.localeCompare(b.primary_name))
 })
 
 defineEmits(['closeTreeView'])
