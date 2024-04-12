@@ -39,7 +39,7 @@ import Popper from '@/components/atomic-design/atoms/Popper.vue'
 // @ts-ignore
 import SessionDate from './Popover/components/SessionDate.vue'
 
-const props = defineProps({
+defineProps({
   referenceProps: {
     type: Object,
     default: () => ({})
@@ -55,15 +55,6 @@ const props = defineProps({
   isLoaded: Boolean,
 })
 
-
 // state
 const popper = ref<InstanceType<typeof Popper>>()
-
-// methods
-function handleLoaded() {
-  popper.value?.update()
-}
-
-
-
 </script>

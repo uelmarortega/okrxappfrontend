@@ -1,7 +1,7 @@
 <template>
   <div class="exportMacro w-[200px] ml-auto p-4 bg-white ">
     <div class="flex">
-      <button @click="close" class="ml-auto" v-tippy="'Close export'">
+      <button @click="close" class="ml-auto" v-tippy="'Close export'" v-if="route.name != 'one_on_one.export_preview'">
         <Fa :icon="['fal', 'close']" class="text-[10px]" />
       </button>
     </div>
@@ -11,6 +11,10 @@
     </h6>
 
     <div class="mt-4">
+      <Switch v-model="filterExport.note" class="my-1">
+        <Fa :icon="['fad', 'notes']" class="mr-2" />
+        Keep Notes
+      </Switch>
       <Switch v-model="filterExport.checkIn" class="my-1">
         <Fa :icon="['fal', 'user-check']" class="mr-2" />
         Check In
@@ -41,7 +45,7 @@
       </Switch>
       <Switch v-model="filterExport.framework" class="my-1">
         <FrameworkInActive class="absolute top-[50%] translate-y-[-50%]" :width="15" />
-        <span class="ml-[24px]">Framework</span>
+        <span class="ml-[24px]">Frameworks</span>
       </Switch>
       <Switch v-model="filterExport.history" class="my-1">
         <HistoryInActive class="absolute top-[50%] translate-y-[-50%]" :width="15" />
@@ -50,20 +54,31 @@
     </div>
 
     <div class="mt-3">
-      <button
-        class="w-full py-1 px-2 text-sm focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center text-white border border-blue-500 bg-primary">
+      <button v-if="route.name === 'one_on_one.export_preview'"
+        class="w-full py-1 px-2 text-sm focus:outline-none focus:ring-2 rounded text-center text-white"
+        :class="!anyFilterTrue ? 'border-gray-300 bg-gray-300' : 'focus:ring-blue-300 border border-blue-500 bg-primary'"
+        v-tippy="{ placement: 'bottom', content: 'Export and download' }" :disabled="!anyFilterTrue" @click="download">
         <Fa class="mr-2" :icon="['fal', 'download']" />
         Export to PDF
       </button>
+      <router-link :to="{ name: 'one_on_one.export_preview', query: route.query }" custom
+        v-slot="{ route, href, navigate }" v-else>
+        <button :href="href" @click="(evt) => { navigate(evt) }"
+          class="w-full py-1 px-2 text-sm focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center text-white border border-blue-500 bg-primary"
+          v-tippy="{ placement: 'bottom', content: 'Preview export' }">
+          <Fa class="mr-2" :icon="['fal', 'eye']" />
+          Preview
+        </button>
+      </router-link>
     </div>
-
   </div>
 </template>
 
 
 <script setup lang="ts">
 // npm dependencies
-import { ref } from 'vue'
+import { ref, watch, computed } from 'vue'
+import { useRoute } from 'vue-router'
 
 // stores
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
@@ -78,8 +93,10 @@ import FrameworkInActive from '@/components/atomic-design/atoms/icons/oneOnOne/f
 import CoachingInactive from '@/components/atomic-design/atoms/icons/oneOnOne/coaching-inactive.vue'
 import RetroStatisticInActive from '@/components/atomic-design/atoms/icons/retrospective/statistic-inactive.vue'
 
-
+const route = useRoute()
+const emits = defineEmits(['filterFormExport'])
 const filterExport = ref({
+  note: true,
   checkIn: true,
   agenda: true,
   scoreboard: true,
@@ -91,9 +108,27 @@ const filterExport = ref({
   history: true,
 })
 
+const anyFilterTrue = computed(() => {
+  for (const key in filterExport.value) {
+    // @ts-ignore
+    if (filterExport.value[key]) {
+      return true;
+    }
+  }
+  return false;
+});
+
 function close() {
   // @ts-ignore
   oneOnOneStore().toggleExport()
 }
+
+function download() {
+  oneOnOneStore().isExportPdfDownloaded = true
+}
+
+watch(() => filterExport.value, () => {
+  emits('filterFormExport', filterExport.value)
+}, { immediate: true })
 
 </script>

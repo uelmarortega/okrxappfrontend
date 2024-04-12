@@ -413,7 +413,15 @@ export default <RouteRecordRaw[]>[
                       )
                   }
                 ]
-              }
+              },
+              {
+                path: 'export_preview',
+                name: 'one_on_one.export_preview',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/OneOnOnes/children/Detail/children/Export/index.vue'
+                  )
+              },
             ]
           }
         ]

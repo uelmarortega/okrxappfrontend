@@ -201,6 +201,7 @@ import {
   faClock as faClockSolid,
   faCalendarPen as faCalendarPenSolid,
   faUser as faUserSolid,
+  faEmptySet as faEmptySetSolid,
 } from '@fortawesome/pro-solid-svg-icons'
 
 import {
@@ -418,6 +419,7 @@ library.add(
   faUserSolid,
   faExpand,
   faDownload,
+  faEmptySetSolid,
 )
 
 export default {
