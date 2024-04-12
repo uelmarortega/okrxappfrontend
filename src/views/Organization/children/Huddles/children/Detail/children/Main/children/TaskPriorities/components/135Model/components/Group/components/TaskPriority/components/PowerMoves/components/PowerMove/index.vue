@@ -1,9 +1,14 @@
 <template>
-  <div class="power-move border border-gray-200 rounded text-sm bg-light point-this">
-    <div>
-      <ObjectiveKeyResult ref="ObjectiveKeyResult" :statement="statement" v-if="okrxHistory.type == 'okr'" />
-      <XFactor ref="XFactor" :statement="statement" v-else />
+  <div class="power-move inline-block relative">
+    <div @click="editOkrx" class=" border border-gray-200 rounded text-sm bg-light cursor-pointer ">
+      <ObjectiveKeyResult ref="ObjectiveKeyResult" :statement="fullNamePreview" v-if="okrx?.type == 'okr'" />
+      <XFactor ref="XFactor" :statement="fullNamePreview" v-else />
     </div>
+    <div @click="remove"
+      class="remove-btn absolute top-[0px] translate-y-[-50%] translate-x-[50%] right-[0px] px-1 bg-danger rounded-full text-white cursor-pointer">
+      <Fa icon="fal fa-times" />
+    </div>
+    <OkrxEditModal v-if="okrx" :okrx="okrx" ref="okrxEditModal" />
   </div>
 </template>
 
@@ -11,12 +16,21 @@
 //npm dependencies
 import { ref, computed, watch } from 'vue'
 
+// composables
+import useLagFullNamePreview from '@/composables/utils/Okrx/Lag/useFullNamePreview';
+import useLeadFullNamePreview from '@/composables/utils/Okrx/Lead/useFullNamePreview';
+
 // store
 import { okrxStore } from '@/stores/okrx/okrx'
+
+// common components
+import OkrxEditModal from '@/components/atomic-design/molecules/Okrx/EditModal/index.vue'
 
 // relative components
 import ObjectiveKeyResult from './components/ObjectiveKeyResult.vue';
 import XFactor from './components/XFactor.vue';
+import ScoreboardType from '@/enum/modules/okrx/ScoreboardType';
+import { powerMoveStore } from '@/stores/power_moves/power_move';
 
 const props = defineProps({
   powerMove: {
@@ -25,34 +39,58 @@ const props = defineProps({
   },
 })
 
-const okrxHistory = ref()
-const okrx: any = computed(() => okrxStore().entries.find(i => i.okrx_id === props.powerMove.okrx_id))
-const statement = computed(() => {
-  if (okrxHistory?.value.type == 'okr') {
-    return okrxHistory.value.objective_statement
+// refs
+const okrxEditModal = ref<typeof OkrxEditModal>()
+
+const okrx = computed(() => okrxStore().entries.find(i => i.okrx_id === props.powerMove.okrx_id))
+const fullNamePreview = computed(() => {
+  if (okrx.value?.scoreboard_type == ScoreboardType.Lag) {
+    return useLagFullNamePreview().getFullNamePreview(okrx.value) || ''
   } else {
-    return okrxHistory.value.xfactor_statement
+    return useLeadFullNamePreview().getFullNamePreview(okrx.value) || ''
   }
 })
 
-watch(
-  () => okrxStore().entries.values,
-  () => {
-    okrxHistory.value = okrx.value
-  },
-  {
-    immediate: true
-  }
-)
+// functions
+function editOkrx() {
+  okrxEditModal.value?.show('status')
+}
+function remove() {
+  Swal.fire({
+    title: 'Are you sure?',
+    text: 'Detach this OKRx from this Power Move?',
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: '#3085d6',
+    cancelButtonColor: '#d33',
+    confirmButtonText: 'Yes, remove it!',
+    showLoaderOnConfirm: true,
+    allowOutsideClick: () => !Swal.isLoading(),
+    preConfirm: () => {
+      return powerMoveStore().delete(props.powerMove.power_move_id)
+    }
+  }).then((result) => {
+    if (result.isConfirmed) {
+      Swal.fire('Detached!', 'OKRx Detached.', 'success')
+    }
+  })
+}
 </script>
 
 <style lang="scss" scoped>
 .power-move {
-  max-width: 150px;
-  display: inline-block;
-
   &.is-loading {
     cursor: progress !important;
+  }
+
+  .remove-btn {
+    display: none;
+  }
+
+  &:hover {
+    .remove-btn {
+      display: block;
+    }
   }
 }
 </style>

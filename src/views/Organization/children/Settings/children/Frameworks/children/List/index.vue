@@ -1,9 +1,5 @@
 <template>
   <div>
-    <div v-html="completion"></div>
-    <div class="hidden" @click="test">
-      test
-    </div>
     <div class="px-6 pt-6 flex items-center">
       <div class="mr-3">
         <div class="text-lg font-semibold">
@@ -97,13 +93,11 @@ import Title from './components/Title.vue'
 import Visibility from './components/Visibility.vue'
 import Actions from './components/Actions.vue'
 import { useDateFormatter } from '@/composables/utils/useDateFormatter'
-import { openAiStore } from '@/stores/open_ai/open_ai'
 
 // refs
 const search = ref()
 const createModal = ref<InstanceType<typeof Create>>()
 const table = ref<InstanceType<typeof Table>>()
-const completion = ref<string>('')
 
 // computed
 const query = computed(() => ({
@@ -121,14 +115,6 @@ function handleWhenLoaded(data: any) {
 }
 function reload() {
   table.value?.fetch()
-}
-async function test() {
-  openAiStore().generateCompletion('What is the meaning of life?', (content: string) => {
-    completion.value += content
-  })
-  .then((response: any) => {
-    completion.value = response
-  })
 }
 </script>
 

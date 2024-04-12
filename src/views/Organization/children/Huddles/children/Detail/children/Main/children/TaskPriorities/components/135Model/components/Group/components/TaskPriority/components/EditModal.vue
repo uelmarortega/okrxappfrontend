@@ -10,7 +10,7 @@
       <div class="relative p-4">
         <div>
           <div class="text-[.875rem] leading-normal text-gray-600 font-normal mb-1">Task Tile</div>
-          <FormInput inputClass="text-sm" :form="form" field="title" placeholder="Task Title" />
+          <FormInput @enter="submit" inputClass="text-sm" :form="form" field="title" placeholder="Task Title" />
         </div>
       </div>
       <div class="flex mt-5 p-3 border-t">
