@@ -3,8 +3,7 @@
     <div class="pl-1">
       <XFactorIcon v-tippy="'XFactor'" />
     </div>
-    <div class="truncate p-1">
-      {{ statement }}
+    <div v-html="statement" class="line-clamp-1 p-1">
     </div>
   </div>
 </template>

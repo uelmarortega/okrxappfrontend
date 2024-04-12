@@ -25,20 +25,4 @@ const props = defineProps({
 const powerMoves = computed(() =>
   powerMoveStore().entries.filter((i: any) => i.task_id === props.taskPriority.task_id)
 )
-
-function fetch() {
-  const params: any = {
-    task_id: props.taskPriority.task_id
-  }
-  powerMoveStore().get({ params })
-}
-
-watch(
-  () => [props.taskPriority],
-  () => {
-    fetch()
-  },
-  { immediate: true }
-)
-
 </script>
