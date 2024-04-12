@@ -5,7 +5,7 @@ import crypto from 'crypto-js'
 import useRandomStringGenerator from '../utils/useRandomStringGenerator'
 
 export default function useGoTeamAppPKCEGenerator() {
-  function generateRedirectURL() {
+  function generateRedirectURL(prompt_login: boolean = false) {
     const state = useRandomStringGenerator().createRandomString(40)
     const code_verifier = useRandomStringGenerator().createRandomString(128)
     const code_challenge = crypto
