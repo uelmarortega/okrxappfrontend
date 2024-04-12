@@ -128,6 +128,7 @@ import {
   faStar,
   faArchive,
   faExpand,
+  faChartMixed,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -436,6 +437,7 @@ library.add(
   faArchiveSolid,
   faExpand,
   faBarsSolid,
+  faChartMixed,
 )
 
 export default {
