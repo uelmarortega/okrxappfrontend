@@ -1,25 +1,13 @@
 <template>
   <div>
-    <label
-      for="selects"
-      class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
-      v-if="title"
-      >{{ title }}</label
-    >
-    <select
-      id="selects"
-      class="disabled:text-gray-700 disabled:bg-gray-200 select-icon border text-gray-900 text-base block w-full no-focus-visible focus:ring-2 focus:ring-blue-300 "
-      :class="[padding, rounded, error]"
-      @change="handleUpdate"
-      :disabled="disabled"
-    >
-      <option
-        v-for="(option, index) in options"
-        :key="index"
-        :class="[{ 'bg-white text-primary': value === option.value }]"
-        :value="option.value"
-        :selected="option.value === value"
-      >
+    <label for="selects" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white" v-if="title">{{ title
+      }}</label>
+    <select id="selects"
+      class="py-[0.2rem] disabled:text-gray-700 disabled:bg-gray-200 select-icon border text-gray-900 text-base block w-full no-focus-visible focus:ring-3 focus:ring-blue-200"
+      :class="[padding, rounded, error]" @change="handleUpdate" :disabled="disabled">
+      <option v-for="(option, index) in options" :key="index"
+        :class="[{ 'bg-white text-primary': value === option.value }]" :value="option.value"
+        :selected="option.value === value">
         <slot name="selects" v-bind="option">{{ option.label }}</slot>
       </option>
     </select>
@@ -59,7 +47,7 @@ const props = defineProps({
 const emits = defineEmits(['update:modelValue', 'change'])
 
 const value = computed(() => {
-  if(props.form && props.field) {
+  if (props.form && props.field) {
     return props.form[props.field]
   } else {
     return props.modelValue
@@ -108,9 +96,7 @@ function handleUpdate(event) {
 
 <style type="scss" scoped>
 .select-icon {
-  background: #fff
-    url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='5'%3E%3Cpath fill='%232F385B' d='M2 0L0 2h4zm0 5L0 3h4z'/%3E%3C/svg%3E")
-    no-repeat right 0.75rem center/8px 10px;
+  background: #fff url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='5'%3E%3Cpath fill='%232F385B' d='M2 0L0 2h4zm0 5L0 3h4z'/%3E%3C/svg%3E") no-repeat right 0.75rem center/8px 10px;
 }
 
 .no-focus-visible:focus-visible {

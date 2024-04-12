@@ -9,6 +9,7 @@ export const okrxTemplateStore = defineStore('okrx_template', () => {
   const template_scope = ref<string>('')
   const industryIds = ref<Array<number>>([])
   const jobFamilyIds = ref<Array<number>>([])
+  const positionIds = ref<Array<number>>([])
 
   const fetchTemplate = ({
     params,
@@ -47,6 +48,7 @@ export const okrxTemplateStore = defineStore('okrx_template', () => {
     template_scope,
     industryIds,
     jobFamilyIds,
+    positionIds,
     fetchTemplate
   }
 })

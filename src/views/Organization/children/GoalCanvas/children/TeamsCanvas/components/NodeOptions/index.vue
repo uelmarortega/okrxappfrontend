@@ -19,7 +19,7 @@
             <QuarterlyFilter/>
        </div>
        <AddTeam ref="addModal"/>
-    </div>
+    </div> 
   <div>
     <div  class="flex-col border-b border-t absolute left-0 right-0 bg-white shadow-s"  v-if="clipForReordering">
       <div class="pt-2 px-6">
@@ -50,7 +50,7 @@
         <SelectedTeamOptions/>
       </div>
       <div class="ml-auto p-2 pr-3">
-          <QuarterlyFilter/>
+          <!-- <QuarterlyFilter/> -->
       </div>
       <AddTeam ref="addModal"/>
     </div> 

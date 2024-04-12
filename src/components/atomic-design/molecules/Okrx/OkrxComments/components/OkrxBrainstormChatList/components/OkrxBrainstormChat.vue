@@ -1,23 +1,26 @@
 <template>
-    <div v-if="chat">
-        <div class="pl-1 flex relative">
-            <div v-if="user" class="flex-none">
-                <UserAvatar isShowOnlineIndicator :user="user" />
-            </div>
-            <div class="pl-2">
-                <div class="text-black">
-                    <span>{{ user!.profile?.full_name }}</span>
-                </div>
-               <div v-html="chat.message" class="text-blue-500"></div>
-               <div class="text-xs text-gray-500">{{formatedDate}}</div>
-            </div>
-        <div>
+    <div>
+      <div v-if="chat">
+          <div class="pl-1 flex relative">
+              <div v-if="user" class="flex-none">
+                  <UserAvatar isShowOnlineIndicator :user="user" />
+              </div>
+              <div class="pl-2">
+                  <div class="text-black">
+                      <span>{{ user!.profile?.full_name }}</span>
+                  </div>
+                <div v-html="chat.message" class="text-blue-500"></div>
+                <div class="text-xs text-gray-500">{{formatedDate}}</div>
+              </div>
+          <div>
+        </div>
+      </div>
+      </div>
+      <div v-else>
+          <span class="text-gray-500 px-2">No Comments</span>
       </div>
     </div>
-    </div>
-    <div v-else>
-        <span class="text-gray-500 px-2">No Comments</span>
-    </div>
+
 </template>
 <script setup lang="ts">
 // npm dependencies

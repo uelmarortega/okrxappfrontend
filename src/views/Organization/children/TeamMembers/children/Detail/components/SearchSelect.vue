@@ -1,56 +1,33 @@
 <template>
-  <div class="relative w-full flex"   >
+  <div class="relative w-full flex">
     <div class="absolute left-[8px] pt-1" v-if="showAvatar">
-      <UserAvatar v-if="selectedItem" :size="32" :user="selectedItem" class="w-[32px] h-[32px]"/>
+      <UserAvatar v-if="selectedItem" :size="32" :user="selectedItem" class="w-[32px] h-[32px]" />
       <Avatar v-else :value="AvatarUrl" />
     </div>
-    <FormInput
-      :placeholder="!readOnlyEnable ? placeholder : '--'"
-      :form="form"
-      :field="'name'"
-      :class="inputWidth"
-      :add-class="inputClass"
-      @click="showOptionsClick"
-      ref="inputField"
-      :disabled="disabled"
-      :readonly="readOnlyEnable"
-    />
-    <div
-      class="flex relative right-8 h-10 items-center p-1"
-      v-if="!disabled && !readOnlyEnable"
-    >
-      <Fa
-        v-if="selectedItem"
-        :icon="['fal', 'times']"
-        class="pr-1 pl-1 bg-white hover:text-rose-600"
-        @click="removeItem"
-      />
+    <FormInput :placeholder="!readOnlyEnable ? placeholder : '--'" :form="form" :field="'name'" :class="inputWidth"
+      :add-class="inputClass" @click="showOptionsClick" ref="inputField" :disabled="disabled"
+      :readonly="readOnlyEnable" />
+    <div class="flex relative right-8 h-10 items-center p-1" v-if="!disabled && !readOnlyEnable">
+      <Fa v-if="selectedItem" :icon="['fal', 'times']" class="pr-1 pl-1 bg-white hover:text-rose-600"
+        @click="removeItem" />
       <Fa v-else :icon="['fal', 'chevron-down']" class="bg-white p-1" @click="showQuery" />
     </div>
   </div>
   <div class="relative w-[220px]">
-    <InfiniteScroll
-      v-if="specialShowOptions"
-      :query="queryParams"
-      :store="store"
-      :identifier-field="expectedValue"
-      class="!absolute w-full max-h-[350px] top-full translate-y-[1px] z-50 bg-white border drop-shadow-md"
-    >
+    <InfiniteScroll v-if="specialShowOptions" :query="queryParams" :store="store" :identifier-field="expectedValue"
+      class="!absolute w-full max-h-[350px] top-full translate-y-[1px] z-50 bg-white border drop-shadow-md">
       <template v-slot:body="item">
-        <div
-          class="flex cursor-pointer px-3 py-3 hover:bg-gray-50 items-center"
-          @click="selectItem(item)"
-          v-if="hideEntry(item)"
-        >
-          <UserAvatar v-if="item && showAvatar" :size="40" :user="item" class="w-[40px] h-[40px]"/>
+        <div class="flex cursor-pointer px-3 py-3 hover:bg-gray-50 items-center" @click="selectItem(item)"
+          v-if="hideEntry(item)">
+          <UserAvatar v-if="item && showAvatar" :size="40" :user="item" class="w-[40px] h-[40px]" />
           <div class="flex-col pl-1">
             <div class="text-[14px]" v-for="text in displayText" :key="text">
               <span v-if="text !== 'position'">{{
-                useExtractValueInObject().extractValueInNestedObject(item, text)
-              }}</span>
+      useExtractValueInObject().extractValueInNestedObject(item, text)
+    }}</span>
               <span v-else class="text-[13px] text-[#9CA0B1]">{{
-                useMemberUtility().extractPositionInUser(item)
-              }}</span>
+        useMemberUtility().extractPositionInUser(item)
+                }}</span>
             </div>
           </div>
         </div>
@@ -163,12 +140,12 @@ const specialShowOptions = computed(() => {
 })
 
 const queryParams = computed(() => {
-  if(form.value.name !== ''){
+  if (form.value.name !== '') {
     return {
       search: form.value.name,
-      ... props.query,
+      ...props.query,
     }
-  }else{
+  } else {
     return props.query
   }
 })
@@ -182,7 +159,7 @@ function showOptionsClick() {
 
 function showQuery() {
   // inputField.value.focusVisible()
-  
+
 }
 
 function selectItem(value: any) {
@@ -190,7 +167,7 @@ function selectItem(value: any) {
   form.value.name = useExtractValueInObject().extractValueInNestedObject(value, props.inputValue)
   selectedItem.value = value
   finalValue = value[props.expectedValue]
-  emits('setSelectedItem', { value: finalValue, for: props.for })
+  emits('setSelectedItem', { value: finalValue, for: props.for }, value)
   showOptions.value = false
 }
 

@@ -1,7 +1,6 @@
 <template>
-  <Button @click="create" class="rounded-md py-[0.4rem]" size="xs">
-    <span class="text-[12px]">+ Add New </span></Button
-  >
+  <Button @click="create" class="rounded-md py-[0.5rem]" size="xs">
+    + Add</Button>
   <Modal ref="modal">
     <div class="bg-white rounded-md">
       <div class="p-4 border-b text-black text-[16px] font-semibold flex w-full">
@@ -31,16 +30,13 @@
           <FormInput class="mt-1 h-[15px]" :form="form" :field="'role'" />
         </div>
         <div class="py-4">
-          <span class="text-xs text-gray-400 font-semibold"
-            >Let people know the role of this team member.</span
-          >
+          <span class="text-xs text-gray-400 font-semibold">Let people know the role of this team member.</span>
         </div>
         <div class="pt-2 text-center">
           <Button class="rounded-3xl py-[0.5rem] px-[0.8rem]" size="xs">
-            <span class="text-[14px] flex items-center"
-              ><spinner class="mr-2" v-if="form.busy" />Send Invite</span
-            ></Button
-          >
+            <span class="text-[14px] flex items-center">
+              <spinner class="mr-2" v-if="form.busy" />Send Invite
+            </span></Button>
         </div>
       </form>
     </div>

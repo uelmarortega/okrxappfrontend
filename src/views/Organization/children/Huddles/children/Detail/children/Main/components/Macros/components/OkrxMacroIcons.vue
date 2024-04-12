@@ -1,15 +1,15 @@
 <template>
-    <div ref="okrxMacroIcons" class="flex w-full items-center justify-center py-3">
+    <div ref="okrxMacroIcons" class="flex w-full items-center justify-center">
         <div>
-            <div class="p-2 cursor-pointer" @click="handleChange('template')">
-                <Templates :is-active="selectedPanel === 'template' && isSubquery " class="dark" width="20" />
+            <div class="p-2 cursor-pointer" @click="handleChange('template')" v-tippy="{ content: 'Templates', placement: 'left' }">
+                <Templates :is-active="route.query.sub === 'template'" class="dark" width="20" />
             </div>
-            <div class="p-2 cursor-pointer" @click="handleChange('comment')">
+            <div class="p-2 cursor-pointer" @click="handleChange('comment')" v-tippy="{ content: 'OKRx Comments', placement: 'left' }">
                 <Fa :icon="['fas', 'comment']" class="text-lg"
-                 :class="[{'text-blue-500':selectedPanel === 'comment' && isSubquery},{'text-gray-800':selectedPanel !== 'comment'}]"/>
+                 :class="[{'text-blue-500':route.query.sub === 'comment'},{'text-gray-800':route.query.sub !== 'comment'}]"/>
             </div>
-            <div class="p-2 cursor-pointer"  @click="handleChange('parking_lot')">
-                <ParkingLot :is-active="selectedPanel === 'parking_lot' && isSubquery"/>
+            <div class="p-2 cursor-pointer"  @click="handleChange('parking_lot')" v-tippy="{ content: 'Parking Lot', placement: 'left' }">
+                <ParkingLot :is-active="route.query.sub === 'parking_lot'"/>
             </div>
            
         </div>
@@ -17,7 +17,7 @@
 </template>
 <script setup lang="ts">
 //npm dependencies
-import { computed, ref } from 'vue'
+import { ref } from 'vue'
 import { useRoute } from 'vue-router';
 import { onClickOutside } from '@vueuse/core';
 
@@ -44,10 +44,6 @@ function handleChange(data:string){
     selectedPanel.value = data
     emits('update:okrxSubquery', data)
 }
-
-const isSubquery = computed(() => {
-    return route.query.sub === selectedPanel.value
-})
 
 onClickOutside(okrxMacroIcons, () => {
     if(route.query.sub !== selectedPanel.value){
