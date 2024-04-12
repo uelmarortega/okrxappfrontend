@@ -7,7 +7,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { computed, watch } from 'vue'
+import { computed } from 'vue'
 
 // store
 import { powerMoveStore } from '@/stores/power_moves/power_move'

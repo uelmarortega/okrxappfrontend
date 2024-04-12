@@ -14,7 +14,7 @@
 
 <script setup lang="ts">
 //npm dependencies
-import { ref, computed, watch } from 'vue'
+import { ref, computed } from 'vue'
 
 // composables
 import useLagFullNamePreview from '@/composables/utils/Okrx/Lag/useFullNamePreview';
