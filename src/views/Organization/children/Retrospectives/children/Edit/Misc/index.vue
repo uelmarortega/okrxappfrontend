@@ -17,12 +17,14 @@
         </h6>
       </div>
     </div>
+    <IntegrationModal class="mt-3" :scheduleId="form.schedule_id"/>
   </div>
 </template>
 
 <script setup lang="ts">
 //components
 import YesNoToggleVue from '@/components/atomic-design/atoms/YesNoToggle.vue'
+import IntegrationModal from '@/components/atomic-design/molecules/Schedule/IntegrationModal.vue'
 
 //dependencies
 import { computed } from 'vue';

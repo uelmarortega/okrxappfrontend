@@ -7,11 +7,11 @@
 
       <Tooltip ref="tooltip" placement="top" :triggerElId="uniqueId" size="xl" class="goal-progress-popover"
         v-if="!disableProgress">
-        <div class="mb-2">
+        <div class="mb-2 text-center">
           <div class="text-muted text-sm">Completed Task Priorities</div>
           <span class="success">{{ useReadable().makeHumanReadable(completedTaskPrioritiesCount) }}</span>
         </div>
-        <div>
+        <div class="text-center">
           <div class="text-muted text-sm">Uncompleted Task Priorities</div>
           <span class="danger">{{ useReadable().makeHumanReadable(unCompletedTaskPrioritiesCount) }}</span>
         </div>

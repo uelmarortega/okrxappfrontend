@@ -2,13 +2,17 @@
   <div class="flex flex-col">
     <div class="h-full my-auto">
       <div :id="uniqueId" class="h-full rounded progress-container" :class="!disableProgress ? 'active' : ''">
+        <!-- @vue-ignore -->
         <ProgressLine :disabled="disableProgress" :color="goalsProgress?.color" :percent="goalsProgress?.progress" />
       </div>
 
-      <Tooltip ref="tooltip" :placement="placement" :triggerElId="uniqueId" size="xl">
-        <div class="mb-3" v-if="teamGoals.length > 0">
-          <div class="text-muted text-sm">Team {{ label }}</div>
-          <ProgressItem :huddle="huddle" v-for="(item, index) in teamGoals" :key="index" :scoreboard="item" />
+      <Tooltip ref="tooltip" :placement="placement" :triggerElId="uniqueId" :size="'md'"
+        v-if="teamGoals.length > 0 || individualGoals.length > 0">
+        <div v-if="isToggleData">
+          <div class="mb-3" v-if="teamGoals.length > 0">
+            <div class="text-muted text-sm">Team {{ label }}</div>
+            <ProgressItem :huddle="huddle" v-for="(item, index) in teamGoals" :key="index" :scoreboard="item" />
+          </div>
         </div>
         <div v-if="individualGoals.length > 0">
           <div class="flex items-center justify-content-between">
@@ -24,9 +28,6 @@
 <script setup lang="ts">
 // npm dependencies
 import { computed, ref, getCurrentInstance } from 'vue';
-
-// lib
-import extractProgressPercentage from '@/lib/ExtractProgressPercentage';
 
 // common components
 import Tooltip from '@/components/atomic-design/atoms/Tooltip.vue'
@@ -70,7 +71,8 @@ const props = defineProps({
   placement: {
     type: String,
     default: 'right'
-  }
+  },
+  isToggleData: Boolean
 });
 
 const teamGoals = computed<any[]>(() => props.teamOkrxBrainstorms);
@@ -81,48 +83,17 @@ const disableProgress = computed(() => goals.value.length === 0 || !goals.value[
 
 const goalsProgress = computed(() => {
   let overAllProgress = 0;
-  // var overAllTarget = 0;
-  let foundBelowTarget = false;
-  let tolerance = 0;
 
-  // @ts-ignore
   goals.value.forEach((goal: Goal) => {
     let progress = 0;
 
     if (goal.latest_okrx_report) {
-      // @ts-ignore
-      // overAllTarget += (parseFloat(goal.latest_okrx_report.target) / parseFloat(goal.latest_okrx_report.over_all_target)) * 100;
-
-      let _tolerance = 0;
-
       if (goal.start_value > goal.target_value) {
-        const targetDiff = goal.latest_okrx_report.progress - goal.latest_okrx_report.target;
-        _tolerance = (targetDiff / goal.latest_okrx_report.target) * 100;
-
-        progress = extractProgressPercentage(goal.start_value, goal.target_value, goal.latest_okrx_report.progress);
-        progress = progress > 100 ? 100 : progress;
+        progress = Math.min((goal.latest_okrx_report.progress / goal.target_value) * 100, 100);
       } else {
-        if (goal.latest_okrx_report.target > 0) {
-          const targetDiff = goal.latest_okrx_report.target - goal.latest_okrx_report.progress;
-          _tolerance = (targetDiff / goal.latest_okrx_report.target) * 100;
-        }
-
         if (goal.latest_okrx_report.progress != 0) {
-          if (goal.type === 'lead') {
-            // @ts-ignore
-            progress = (parseFloat(goal.latest_okrx_report.progress) / parseFloat(goal.latest_okrx_report.over_all_target)) * 100;
-          } else if (goal.type === 'lag') {
-            progress = extractProgressPercentage(goal.start_value, goal.target_value, goal.latest_okrx_report.progress);
-          }
+          progress = Math.min((goal.latest_okrx_report.progress / goal.target_value) * 100, 100);
         }
-
-        progress = progress > 100 ? 100 : progress;
-      }
-
-      tolerance += _tolerance;
-
-      if (_tolerance > 0) {
-        foundBelowTarget = true;
       }
     }
 
@@ -132,19 +103,17 @@ const goalsProgress = computed(() => {
   overAllProgress = overAllProgress / goals.value.length;
 
   let color = null;
-  tolerance = tolerance / goals.value.length;
 
-  if (tolerance > 20) {
+  if (overAllProgress < 50) {
     color = 'danger';
-  } else if (tolerance <= 0 && !foundBelowTarget) {
-    color = 'success';
-  } else {
+  } else if (overAllProgress >= 50 && overAllProgress < 80) {
     color = 'yellow';
+  } else if (overAllProgress >= 80 && overAllProgress <= 100) {
+    color = 'success';
   }
 
   return { color, progress: Math.round((overAllProgress + Number.EPSILON) * 100) / 100 };
 });
-
 </script>
 
 <style lang="scss" scoped>

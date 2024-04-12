@@ -118,6 +118,8 @@ const filter = ref<{ okrxable_type: OkrxDisplayType }>({
   okrxable_type: OkrxDisplayType.Team
 })
 const view = ref<'active' | 'retired'>('active')
+const top_level_okrs = ref(null)
+const { height } = useElementSize(top_level_okrs)
 const okrxComments = ref<InstanceType<typeof OkrxComment>>()
 const top_level_okrs = ref(null)
 const { height } = useElementSize(top_level_okrs)

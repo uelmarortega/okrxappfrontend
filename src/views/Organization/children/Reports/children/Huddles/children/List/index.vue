@@ -48,7 +48,7 @@
               </tr>
             </template>
             <template v-slot:body="row">
-              <td class="border-r border-b text-base px-4 py-2" @click="toggleView(row)">
+              <td class="border-r border-b text-base px-4 py-2 w-[500px]" @click="toggleView(row)">
                 <router-link :to="{ name: 'huddle', params: { huddle_id: row.huddle_id } }">
                   <span class="font-medium">{{ row.team_name }}</span>
                 </router-link>
@@ -57,14 +57,16 @@
                 <!-- @vue-ignore -->
                 <GoalsProgressLine :label="'Objective/KR1'" :huddle="row"
                   :teamOkrxBrainstorms="row.converted_team_okrxs.filter(i => i.type === 'okr')"
-                  :individualOkrxBrainstorms="row.converted_users_okrxs.filter(i => i.type == 'okr')" />
+                  :individualOkrxBrainstorms="row.converted_users_okrxs.filter(i => i.type == 'okr')"
+                  :is-toggle-data="toggleData" :placement="'right'" />
               </td>
 
               <td class="border-r border-b text-base" @click="toggleView(row)">
                 <!-- @vue-ignore -->
                 <GoalsProgressLine :label="'XFactors'" :huddle="row"
                   :teamOkrxBrainstorms="row.converted_team_okrxs.filter(i => i.type === 'xfactor')"
-                  :individualOkrxBrainstorms="row.converted_users_okrxs.filter(i => i.type == 'xfactor')" />
+                  :individualOkrxBrainstorms="row.converted_users_okrxs.filter(i => i.type == 'xfactor')"
+                  :is-toggle-data="toggleData" :placement="'right'" />
               </td>
               <td class="border-r border-b text-base" @click="toggleView(row)">
                 <AttendanceProgressLine :huddle="row" />
@@ -113,7 +115,8 @@
 
           <!-- @vue-ignore -->
           <div v-if="huddleMembers?.length > 0">
-            <div class="mb-2 font-bold text-medium text-center" v-if="currentHuddleData">{{ currentHuddleData.team_name }}
+            <div class="mb-2 font-bold text-medium text-center" v-if="currentHuddleData">{{ currentHuddleData.team_name
+              }}
             </div>
             <Member v-for="member in huddleMembers" :key="member.huddle_user_id" :huddle="currentHuddleData"
               :huddleUser="member" />
@@ -166,6 +169,7 @@ const currentHuddleData = ref()
 const isOrigSizeSet = ref(false);
 const isShowRightPanel = ref(false)
 const mainContentWidth = ref(0)
+const toggleData = ref(false)
 
 const table = ref<InstanceType<typeof Table>>()
 const noData = ref(false)
@@ -224,8 +228,10 @@ const huddleObservers = computed(() => {
 function handleWhenLoaded(data: any) {
   if (!data.data.length) {
     noData.value = true
+    toggleData.value = false
   } else {
     currentHuddleData.value = data.data[0]
+    toggleData.value = true
   }
 }
 
@@ -261,6 +267,7 @@ function toggleView(huddle: any) {
   //calling users from huddles on click
   fetchHuddleUserReports(huddle)
   currentHuddleData.value = huddle
+  toggleData.value = true
 
 }
 
@@ -268,6 +275,7 @@ function closeRightPanel() {
   isShowRightPanel.value = false;
   currentHuddleData.value = null;
   members.value = null;
+  toggleData.value = true
 }
 
 watch(
