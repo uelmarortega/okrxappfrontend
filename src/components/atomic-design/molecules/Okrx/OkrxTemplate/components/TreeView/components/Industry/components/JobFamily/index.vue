@@ -36,7 +36,6 @@ import type { JobFamily } from '@/types/JobFamily/JobFamily';
 import type { Industry } from '@/types/Industry/Industry';
 import type { Position } from '@/types/Position/Position';
 
-
 const props = defineProps({
   jobFamily: {
     type: Object as PropType<JobFamily>,
@@ -83,9 +82,11 @@ function fetch(page?:any) {
       if(!meta.value.current_page){
             meta.value = data.meta
             positions.value = data.data
+            positions.value.sort((a, b) => a.title.localeCompare(b.title))
         }else{
             meta.value.current_page++
             positions.value = [...positions.value, ...data.data]
+            positions.value.sort((a, b) => a.title.localeCompare(b.title))
         }
      
       isLoaded.value = true
