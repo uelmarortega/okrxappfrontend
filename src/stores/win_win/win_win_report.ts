@@ -12,7 +12,7 @@ import { coreValueRatingStore } from '../core_value/core_value_rating'
 // composables
 import useDateNavigation from '@/composables/utils/OneOnOne/useDateNavigation'
 import useScheduleCalendarNavigator from '@/composables/utils/Schedule/useScheduleCalendarNavigator'
-import useWinWinReporting from './win_win_reporting'
+import useWinWinReporting from '@/composables/utils/WinWinReport/useWinWIinReporting'
 
 export const winWinReportStore = defineStore('win_win_report', () => {
   const crud = useCrud({

@@ -11,9 +11,9 @@
             <div class="w-full relative" >
                 <div>
                     <div class="pt-5 w-full flex justify-center">
-                        <Button type="button" class="py-1 px-2 bg-blue-600 text-white rounded-full text-sm" @click="create = true">
+                        <button type="button" class="py-1 px-2 bg-blue-600 text-white rounded-full text-sm" @click="create = true">
                             Select from existing Teams
-                        </Button>
+                        </button>
                     </div>
                     <div class="text-gray-500 py-4 flex justify-center">
                         <span>Or</span>
@@ -156,7 +156,7 @@ const formExisting = ref<Form>(
     })
 )
 
-function submit(){
+async function submit(){
   
     if(!create.value){
         if(props.parentHuddle){
@@ -167,7 +167,7 @@ function submit(){
             form.value.sort =  goalCanvasStore().topLevelTeams.length > 0 ? goalCanvasStore().topLevelTeams[goalCanvasStore().topLevelTeams.length-1].sort+1: 0
         }
         form.value.name = form.value.team_name + 'Huddle'
-        huddleStore().post(form.value).then((data:any) => {
+        await huddleStore().post(form.value).then((data:any) => {
             goalCanvasStore().currentItem = data
             if(!data.parent_id){
                 goalCanvasStore().topLevelTeams.push(data)
@@ -187,7 +187,7 @@ function submit(){
         }else{
             formExisting.value.sort =  goalCanvasStore().topLevelTeams.length > 0 ? goalCanvasStore().topLevelTeams[goalCanvasStore().topLevelTeams.length-1].sort+1: 0
         }
-        huddleStore().patch(huddle.value?.huddle_id,formExisting.value).then((data:any) => {
+        await huddleStore().patch(huddle.value?.huddle_id,formExisting.value).then((data:any) => {
             goalCanvasStore().fetchHierarchy({})
             goalCanvasStore().currentItem = data
             if(!data.parent_id){
