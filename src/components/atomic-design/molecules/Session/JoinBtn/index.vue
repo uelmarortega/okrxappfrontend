@@ -5,12 +5,12 @@
         :sessionableType="sessionableType" :sessionName="sessionName" :isOneSessionPerDay="isOneSessionPerDay" />
       <div v-else-if="currentSession">
         <InProgressBtn v-if="status === 'in-progress'" :session="currentSession" />
-        <StoppedBtn v-if="status === 'stopped'" :session="currentSession" />
-        <CompletedBtn v-else-if="status === 'completed' && !dontShowCompleted" :sessionableId="sessionableId"
+        <StoppedBtn v-if="status === 'stopped' && !hideStatus" :session="currentSession" />
+        <CompletedBtn v-else-if="status === 'completed' && !dontShowCompleted && !hideStatus" :sessionableId="sessionableId"
           :sessionableType="sessionableType" />
       </div>
     </div>
-    <div v-else>
+    <div v-else-if="!hideStatus">
       <div v-if="status === 'pending'" class="__on-schedule __report-status">
         On-schedule
       </div>
@@ -80,6 +80,9 @@ const props = defineProps({
     default: ''
   },
   isOneSessionPerDay: {
+    type: Boolean
+  },
+  hideStatus: {
     type: Boolean
   },
 })

@@ -10,8 +10,8 @@
         <Fa :icon="['fal', 'plus']" size="sm" />
         Add
       </button>
-      <div v-if="props.form.reporters.length">
-        <VReporter v-for="reporters in props.form.reporters.sort(
+      <div v-if="selected_reporters.length">
+        <VReporter v-for="reporters in selected_reporters.sort(
           (a: Reporter, b: Reporter) => a.sort - b.sort
         )" :reporters="reporters" :key="reporters.sort" @remove="handleRemove" @moveUp="sortUp" @moveDown="sortDown" />
       </div>
@@ -26,7 +26,7 @@ import Groups from './components/Groups.vue'
 import VReporter from './components/Reporter.vue'
 
 //vue
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, watch, inject } from 'vue'
 
 interface Reporter {
   children?: Array<Reporter>
@@ -45,7 +45,7 @@ const props = defineProps({
 })
 
 const isClicked = ref(false)
-const sort = ref(1)
+const { selected_reporters, sort } = inject<any>('report_out')
 
 function handleSelected(reporter: Reporter) {
   if (props.form.errors.has('reporters')) {
@@ -56,11 +56,11 @@ function handleSelected(reporter: Reporter) {
     return
   }
   
-  props.form.reporters.push({ ...reporter, sort: sort.value++ })
+  selected_reporters.value.push({ ...reporter, sort: sort.value++ })
 }
 
 function handleRemove(reporter: Reporter) {
-  props.form.reporters = props.form.reporters
+  selected_reporters.value = selected_reporters.value
     .filter((r: Reporter) => {
       if (r.reporter_id === null) {
         return r.name !== reporter.name
@@ -77,7 +77,7 @@ function handleRemove(reporter: Reporter) {
 function sortUp(reporter: Reporter) {
   let sort = reporter.sort - 1
   if (sort >= 1) {
-    props.form.reporters = props.form.reporters.map((item: Reporter) => {
+    selected_reporters.value = selected_reporters.value.map((item: Reporter) => {
       if (sort === item.sort) {
         return { ...item, sort: sort + 1 }
       } else if (item.reporter_id === reporter.reporter_id) {
@@ -91,7 +91,7 @@ function sortUp(reporter: Reporter) {
 function sortDown(reporter: Reporter) {
   let sort = reporter.sort + 1
   if (sort >= 1) {
-    props.form.participants.reporters = props.form.participants.reporters.map((item: Reporter) => {
+    selected_reporters.value = selected_reporters.value.map((item: Reporter) => {
       if (sort === item.sort) {
         return { ...item, sort: sort - 1 }
       } else if (item.reporter_id === reporter.reporter_id) {
@@ -103,12 +103,35 @@ function sortDown(reporter: Reporter) {
 }
 
 function isAlreadyAdded(reporter: Reporter) {
-  if (props.form.reporters.find((current_reporter: Reporter) => current_reporter.reporter_id === reporter.reporter_id && current_reporter.reporter_type === reporter.reporter_type)) {
+  if (selected_reporters.value.find((current_reporter: Reporter) => current_reporter.reporter_id === reporter.reporter_id && current_reporter.reporter_type === reporter.reporter_type)) {
     return true
   }
 
   return false
 }
+
+function removeReporterKey(obj: { [key: string]: any }): { [key: string]: any } {
+  const newObj: { [key: string]: any } = {};
+  for (const key in obj) {
+    if (key === 'reporter') {
+      continue;
+    }
+    if (typeof obj[key] === 'object' && obj[key] !== null) {
+      newObj[key] = removeReporterKey(obj[key]);
+    } else {
+      newObj[key] = obj[key];
+    }
+  }
+  return newObj;
+}
+
+watch(
+  selected_reporters,
+  (new_reporter) => {
+    props.form.reporters = new_reporter.length ? new_reporter.map((obj: Reporter) => removeReporterKey(obj)) : []
+  },
+  { deep: true }
+)
 
 onMounted(() => {
   if (props.form.reporters.length) {

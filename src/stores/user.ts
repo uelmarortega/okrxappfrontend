@@ -47,17 +47,17 @@ export const userStore = defineStore('user', () => {
       if (user.bird_profile) {
         birdProfileStore().insert(user.bird_profile)
       }
-      if(user.love_language) {
+      if (user.love_language) {
         loveLanguageStore().insert(user.love_language)
       }
-      if(user.user_leaves) {
+      if (user.user_leaves) {
         userLeaveStore().insert(user.user_leaves)
       }
-      if(user.latest_user_leave) {
+      if (user.latest_user_leave) {
         userLeaveStore().insert(user.latest_user_leave)
       }
-      if(user.employment_leaves){
-        user.employment_leaves.forEach((i:any) => {
+      if (user.employment_leaves) {
+        user.employment_leaves.forEach((i: any) => {
           employmentLeaveStore().insert(i)
         })
       }
@@ -122,7 +122,7 @@ export const userStore = defineStore('user', () => {
   ) => {
     return new Promise((resolve, reject) => {
       form
-        .post(`${import.meta.env.VITE_BACKEND_URL}/api/users/` + id+`/avatar/acknowledge`, {
+        .post(`${import.meta.env.VITE_BACKEND_URL}/api/users/` + id + `/avatar/acknowledge`, {
           signal: abort_controller ? abort_controller.signal : undefined
         })
         .then(({ data: { data } }) => {
@@ -141,7 +141,7 @@ export const userStore = defineStore('user', () => {
   ) => {
     return new Promise((resolve, reject) => {
       axios
-        .post(`${import.meta.env.VITE_BACKEND_URL}/api/users/` + id+`/avatar/remove_picture`, {
+        .post(`${import.meta.env.VITE_BACKEND_URL}/api/users/` + id + `/avatar/remove_picture`, {
           signal: abort_controller ? abort_controller.signal : undefined
         })
         .then(({ data: { data } }) => {
@@ -155,24 +155,24 @@ export const userStore = defineStore('user', () => {
   }
 
   const getHuddleReport = (
-      id: number,
-      abort_controller: AbortController | null = null,
-    ) => {
-      return new Promise((resolve, reject) => {
-        axios
-          .get(`${import.meta.env.VITE_BACKEND_URL}/api/users/` + id+`/overall_attendance`, {
-            signal: abort_controller ? abort_controller.signal : undefined
-          })
-          .then(({ data: { data } }) => {
-            data.huddle_reports =useMemberUtility().huddleOverallAttendance(data.huddle_reports)
-            crud.insert(data)
-            resolve(data)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
-    }
+    id: number,
+    abort_controller: AbortController | null = null,
+  ) => {
+    return new Promise((resolve, reject) => {
+      axios
+        .get(`${import.meta.env.VITE_BACKEND_URL}/api/users/` + id + `/overall_attendance`, {
+          signal: abort_controller ? abort_controller.signal : undefined
+        })
+        .then(({ data: { data } }) => {
+          data.huddle_reports = useMemberUtility().huddleOverallAttendance(data.huddle_reports)
+          crud.insert(data)
+          resolve(data)
+        })
+        .catch((error) => {
+          reject(error)
+        })
+    })
+  }
 
 
 
