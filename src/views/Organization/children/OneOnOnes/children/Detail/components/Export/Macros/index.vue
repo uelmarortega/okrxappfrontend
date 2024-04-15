@@ -1,5 +1,11 @@
 <template>
   <div class="exportMacro w-[200px] ml-auto p-4 bg-white ">
+    <div class="text-base border rounded border-gray-500 p-2 mb-4">
+      <Fa :icon="['fal', 'info-circle']" class="text-primary" /> <span>PDF exporting exclusively relies on
+        the
+        screen
+        webpage.</span>
+    </div>
     <div class="flex">
       <button @click="close" class="ml-auto" v-tippy="'Close export'" v-if="route.name != 'one_on_one.export_preview'">
         <Fa :icon="['fal', 'close']" class="text-[10px]" />
@@ -10,7 +16,7 @@
       Select Macros to export:
     </h6>
 
-    <div class="mt-4">
+    <div class="mt-3">
       <Switch v-model="filterExport.note" class="my-1">
         <Fa :icon="['fad', 'notes']" class="mr-2" />
         Keep Notes
@@ -35,7 +41,8 @@
         <Fa :icon="['fal', 'hand-point-up']" class="mr-2" />
         Action Items
       </Switch>
-      <Switch v-model="filterExport.retroStat" class="my-1">
+      <Switch v-model="filterExport.retroStat" class="my-1"
+        v-tippy="{ content: 'Retro Stats disabled due to pagination', placement: 'left' }">
         <RetroStatisticInActive class="absolute top-[50%] translate-y-[-50%]" :width="15" />
         <span class="ml-[24px]">Retro Stats</span>
       </Switch>
@@ -43,7 +50,8 @@
         <CoachingInactive class="absolute top-[50%] translate-y-[-50%]" :width="15" />
         <span class="ml-[24px]">Coaching Log</span>
       </Switch>
-      <Switch v-model="filterExport.framework" class="my-1">
+      <Switch v-model="filterExport.framework" class="my-1"
+        v-tippy="{ content: 'Frameworks disabled due to pagination', placement: 'left' }">
         <FrameworkInActive class="absolute top-[50%] translate-y-[-50%]" :width="15" />
         <span class="ml-[24px]">Frameworks</span>
       </Switch>
@@ -102,9 +110,9 @@ const filterExport = ref({
   scoreboard: true,
   taskPriority: true,
   actionItem: true,
-  retroStat: true,
+  retroStat: false,
   coachingLog: true,
-  framework: true,
+  framework: false,
   history: true,
 })
 
