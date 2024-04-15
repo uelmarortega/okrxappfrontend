@@ -114,7 +114,7 @@
             </template>
           </Table>
           <div v-else class="grow mb-20 flex flex-col justify-center items-center">
-            <p class="text-center text-lg font-semibold">No 1:1s available.</p>
+            <p class="text-center text-lg font-semibold">No Retrospectives available.</p>
           </div>
         </div>
 
