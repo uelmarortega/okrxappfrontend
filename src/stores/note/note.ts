@@ -3,7 +3,7 @@ import useCrud from '@/composables/pinia/useCrud'
 
 import { defineStore } from 'pinia'
 import { authStore } from '../auth'
-import useKeepNoteWidget from '@/composables/utils/useKeepNoteWidget'
+import useKeepNoteWidget from '@/composables/pinia/Note/useKeepNoteWidget'
 import type { Note } from '@/types/Note/Note'
 
 export const noteStore = defineStore('note', () => {
