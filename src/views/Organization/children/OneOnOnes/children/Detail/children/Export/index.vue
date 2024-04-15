@@ -190,7 +190,7 @@ function handleDownload() {
   // const element = previewContainer.value.$el;
   const element = document.querySelector<HTMLElement>('.export');
 
-  const filename = `1-1-session-export_${leaderProfile?.value?.last_name}_&_${memberProfile?.value?.last_name}_${props.session?.session_date}.pdf`
+  const filename = `1-1-session-export_${leaderProfile?.value?.last_name}_&_${memberProfile?.value?.last_name}_${props.session?.session_date ? props.session?.session_date : 'session_unset'}.pdf`
 
   const options = {
     filename: filename,
@@ -227,6 +227,6 @@ watch(() => oneOnOneStore().isExportPdfDownloaded, (val) => {
   justify-content: center;
   align-items: center;
   z-index: 9999;
-  background-color: rgba(255, 255, 255, 0.612);
+  background-color: rgba(255, 255, 255, 0.749);
 }
 </style>

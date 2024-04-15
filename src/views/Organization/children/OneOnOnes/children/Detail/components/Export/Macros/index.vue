@@ -1,15 +1,16 @@
 <template>
   <div class="exportMacro w-[200px] ml-auto p-4 bg-white ">
+    <div class="flex mb-2">
+      <button @click="close" class="ml-auto" v-tippy="'Close export'" v-if="route.name != 'one_on_one.export_preview'">
+        <Fa :icon="['fal', 'close']" class="text-[10px]" />
+      </button>
+    </div>
+
     <div class="text-base border rounded border-gray-500 p-2 mb-4">
       <Fa :icon="['fal', 'info-circle']" class="text-primary" /> <span>PDF exporting exclusively relies on
         the
         screen
         webpage.</span>
-    </div>
-    <div class="flex">
-      <button @click="close" class="ml-auto" v-tippy="'Close export'" v-if="route.name != 'one_on_one.export_preview'">
-        <Fa :icon="['fal', 'close']" class="text-[10px]" />
-      </button>
     </div>
 
     <h6 class="mb-0 font-semibold text-ellipsis overflow-hidden whitespace-nowrap">
@@ -42,7 +43,7 @@
         Action Items
       </Switch>
       <Switch v-model="filterExport.retroStat" class="my-1"
-        v-tippy="{ content: 'Retro Stats disabled due to pagination', placement: 'left' }">
+        v-tippy="{ content: `${filterExport.retroStat ? '' : 'Retro stats disabled by default due to pagination'}`, placement: 'left' }">
         <RetroStatisticInActive class="absolute top-[50%] translate-y-[-50%]" :width="15" />
         <span class="ml-[24px]">Retro Stats</span>
       </Switch>
@@ -51,7 +52,7 @@
         <span class="ml-[24px]">Coaching Log</span>
       </Switch>
       <Switch v-model="filterExport.framework" class="my-1"
-        v-tippy="{ content: 'Frameworks disabled due to pagination', placement: 'left' }">
+        v-tippy="{ content: `${filterExport.framework ? '' : 'Frameworks disabled by default due to pagination'}`, placement: 'left' }">
         <FrameworkInActive class="absolute top-[50%] translate-y-[-50%]" :width="15" />
         <span class="ml-[24px]">Frameworks</span>
       </Switch>
