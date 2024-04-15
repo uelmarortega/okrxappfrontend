@@ -128,8 +128,8 @@ function fetchOneOnOne() {
         'oneOnOneClient.organization',
         'oneOnOneUsers.user.profile',
         'oneOnOneUsers.user.positions',
-        'schedule',
-        'macros'
+        'schedule.scheduleIntegrations',
+        'macros',
       ]
     })
     .then((one_on_one: any) => {
