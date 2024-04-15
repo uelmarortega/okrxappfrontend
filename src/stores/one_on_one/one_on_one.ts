@@ -13,7 +13,6 @@ import useExportPdf from '@/composables/utils/OneOnOne/useExportPdf'
 import { scheduleStore } from '../schedule/schedule'
 
 export const oneOnOneStore = defineStore('one_on_one', () => {
-  const statisticNumbers = ref([])
   const crud = useCrud({
     resource: {
       identifier: 'one_on_one_id',
@@ -64,6 +63,5 @@ export const oneOnOneStore = defineStore('one_on_one', () => {
     listen,
     ...useDateNavigation(),
     ...useExportPdf(),
-    statisticNumbers,
   }
 })
