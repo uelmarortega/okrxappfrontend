@@ -51,7 +51,7 @@
 
         <!-- special cases for tables with side panel -->
         <div class="left-panel w-full px-7" v-if="!isShowRightPanel">
-          <Table v-if="!noData" ref="table" :query="query" :ajaxUrl="'one_on_ones'" identifierField="one_on_one_id"
+          <Table ref="table" :query="query" :ajaxUrl="'one_on_ones'" identifierField="one_on_one_id"
             @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded" :tableClass="'reports-table'" id="printableTable">
             <template v-slot:header>
               <tr class="bg-gray-50 text-center th:border-r">
@@ -134,15 +134,12 @@
 
             </template>
           </Table>
-          <div v-else class="grow mb-20 flex flex-col justify-center items-center">
-            <p class="text-center text-lg font-semibold">No 1:1s available.</p>
-          </div>
         </div>
 
 
         <PerfectScrollbar class="left-panel pl-7" id="#left-panel" :style="`width: ${mainContentWidth + 'px'}`" v-else>
 
-          <Table v-if="!noData" ref="table" :query="query" :ajaxUrl="'one_on_ones'" identifierField="one_on_one_id"
+          <Table ref="table" :query="query" :ajaxUrl="'one_on_ones'" identifierField="one_on_one_id"
             @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded" :tableClass="'reports-table'" id="printableTable">
             <template v-slot:header>
               <tr class="bg-gray-50 text-center th:border-r">
@@ -225,9 +222,6 @@
 
             </template>
           </Table>
-          <div v-else class="grow mb-20 flex flex-col justify-center items-center">
-            <p class="text-center text-lg font-semibold">No 1:1s available.</p>
-          </div>
         </PerfectScrollbar>
 
 
