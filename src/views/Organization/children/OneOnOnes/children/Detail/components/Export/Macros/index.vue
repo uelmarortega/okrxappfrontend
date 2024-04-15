@@ -1,15 +1,16 @@
 <template>
   <div class="exportMacro w-[200px] ml-auto p-4 bg-white ">
+    <div class="flex mb-2">
+      <button @click="close" class="ml-auto" v-tippy="'Close export'" v-if="route.name != 'one_on_one.export_preview'">
+        <Fa :icon="['fal', 'close']" class="text-[10px]" />
+      </button>
+    </div>
+
     <div class="text-base border rounded border-gray-500 p-2 mb-4">
       <Fa :icon="['fal', 'info-circle']" class="text-primary" /> <span>PDF exporting exclusively relies on
         the
         screen
         webpage.</span>
-    </div>
-    <div class="flex">
-      <button @click="close" class="ml-auto" v-tippy="'Close export'" v-if="route.name != 'one_on_one.export_preview'">
-        <Fa :icon="['fal', 'close']" class="text-[10px]" />
-      </button>
     </div>
 
     <h6 class="mb-0 font-semibold text-ellipsis overflow-hidden whitespace-nowrap">
