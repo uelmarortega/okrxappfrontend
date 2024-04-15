@@ -43,7 +43,7 @@
         Action Items
       </Switch>
       <Switch v-model="filterExport.retroStat" class="my-1"
-        v-tippy="{ content: 'Retro Stats disabled due to pagination', placement: 'left' }">
+        v-tippy="{ content: `${filterExport.retroStat ? '' : 'Retro stats disabled by default due to pagination'}`, placement: 'left' }">
         <RetroStatisticInActive class="absolute top-[50%] translate-y-[-50%]" :width="15" />
         <span class="ml-[24px]">Retro Stats</span>
       </Switch>
@@ -52,7 +52,7 @@
         <span class="ml-[24px]">Coaching Log</span>
       </Switch>
       <Switch v-model="filterExport.framework" class="my-1"
-        v-tippy="{ content: 'Frameworks disabled due to pagination', placement: 'left' }">
+        v-tippy="{ content: `${filterExport.framework ? '' : 'Frameworks disabled by default due to pagination'}`, placement: 'left' }">
         <FrameworkInActive class="absolute top-[50%] translate-y-[-50%]" :width="15" />
         <span class="ml-[24px]">Frameworks</span>
       </Switch>
