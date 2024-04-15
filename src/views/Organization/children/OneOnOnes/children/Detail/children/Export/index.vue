@@ -1,0 +1,232 @@
+<template>
+  <div>
+    <div class="spinner-overlay" v-if="oneOnOneStore().isExportPdfDownloaded">
+      <Spinner size="10" />
+      <div>
+        <h2 class="text-lg font-medium ml-2">Exporting...</h2>
+      </div>
+    </div>
+    <div class="p-4 export" v-if="anyFilterTrue" ref="previewContainer">
+      <div class="flex flex-col mb-4" v-if="filterExportForm.note">
+        <div class="border bg-white">
+          <div class="p-4 overflow-auto">
+            <h2 class="text-lg font-medium">
+              Keep Notes
+            </h2>
+            <Notes :oneOnOne="oneOnOne" :session="session" />
+          </div>
+        </div>
+      </div>
+      <div :class="{ 'grid-container grid grid-cols-2 gap-4': !oneOnOneStore().isExportPdfDownloaded }">
+        <div class="flex flex-col space-y-4">
+          <div class="border bg-white" v-if="filterExportForm.checkIn">
+            <div class="p-4 overflow-auto">
+              <h2 class="text-lg font-medium">
+                Check-in
+              </h2>
+              <CheckIn :oneOnOne="oneOnOne" :session="session" isExport />
+            </div>
+          </div>
+          <div class="border bg-white" v-if="filterExportForm.scoreboard">
+            <div class="p-4 overflow-auto">
+              <h2 class="text-lg font-medium">
+                Scoreboards
+              </h2>
+              <Scoreboard :oneOnOne="oneOnOne" />
+            </div>
+          </div>
+          <div class="border bg-white" v-if="filterExportForm.actionItem">
+            <div class="p-4 overflow-auto">
+              <h2 class="text-lg font-medium">
+                Action Items
+              </h2>
+              <ActionItem :oneOnOne="oneOnOne" :session="session" isExport />
+            </div>
+          </div>
+          <div class="border bg-white" v-if="filterExportForm.coachingLog">
+            <div class="p-4 overflow-auto">
+              <h2 class="text-lg font-medium">
+                Coaching Log
+              </h2>
+              <CoachingLog :oneOnOne="oneOnOne" :currentDate="currentDate" :session="session" />
+            </div>
+          </div>
+          <div class="border bg-white" v-if="filterExportForm.history">
+            <div class="p-4 overflow-auto">
+              <h2 class="text-lg font-medium">
+                1:1 histories
+              </h2>
+              <History :oneOnOne="oneOnOne" />
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-col space-y-4" :class="{ 'pt-4': oneOnOneStore().isExportPdfDownloaded }">
+          <div class="border bg-white" v-if="filterExportForm.agenda">
+            <div class="p-4 overflow-auto">
+              <h2 class="text-lg font-medium">
+                Agenda
+              </h2>
+              <Agenda :oneOnOne="oneOnOne" :session="session" isExport />
+            </div>
+          </div>
+          <div class="border bg-white" v-if="filterExportForm.taskPriority">
+            <div class="p-4 overflow-auto">
+              <h2 class="text-lg font-medium">
+                Task Priorities
+              </h2>
+              <TaskPriority :oneOnOne="oneOnOne" />
+            </div>
+          </div>
+          <div class="border bg-white" v-if="filterExportForm.retroStat">
+            <div class="p-4 overflow-auto">
+              <h2 class="text-lg font-medium">
+                Retro Stats
+              </h2>
+              <RetroStat :oneOnOne="oneOnOne" />
+            </div>
+          </div>
+
+          <div class="border bg-white" v-if="filterExportForm.framework">
+            <div class="p-4 overflow-auto">
+              <h2 class="text-lg font-medium">
+                Frameworks
+              </h2>
+              <Framework :oneOnOne="oneOnOne" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div v-else class="absolute-center text-center">
+      <div class="text-gray-400 mb-3">
+        <Fa :icon="['fas', 'empty-set']" class="text-[50px]" />
+      </div>
+      <div>
+        <div class="font-medium text-[20px]">No macros selected</div>
+        <div class="mb-3 text-[16px]">
+          Please select at least one to export.
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+// npm dependencies
+import { ref, type PropType, computed, watch } from 'vue'
+// @ts-ignore
+import html2pdf from "html2pdf.js";
+import { Spinner } from 'flowbite-vue';
+
+// types
+import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
+import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
+import type { Session } from '@/types/Session/Session'
+
+// stores
+import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
+import { oneOnOneStore } from '@/stores/one_on_one/one_on_one';
+import { userStore } from '@/stores/user'
+
+// relative components
+import Notes from '../../components/Notes/index.vue'
+import CheckIn from '../CheckIn/index.vue'
+import Agenda from '../Agendas/index.vue'
+import Scoreboard from '../Okrxs/index.vue'
+import TaskPriority from '../TaskPriorities/index.vue'
+import ActionItem from '../ActionItems/index.vue'
+import RetroStat from '../RetrospectiveStatistics/index.vue'
+import CoachingLog from '../Coaching/index.vue'
+import Framework from '../Frameworks/children/List/index.vue'
+import History from '../Histories/index.vue'
+
+
+const props = defineProps({
+  oneOnOne: {
+    type: Object as PropType<OneOnOne>,
+    required: true
+  },
+  session: {
+    type: Object as PropType<Session>,
+  },
+  currentDate: {
+    type: String,
+    required: true
+  },
+  filterExportForm: {
+    type: Object,
+    required: true
+  },
+})
+
+const busy = ref(false)
+const previewContainer: any = ref(null)
+const oneOnOneUsers = computed<OneOnOneUser[]>(() =>
+  oneOnOneUserStore().entries.filter(
+    (entry: OneOnOneUser) => entry.one_on_one_id === props.oneOnOne.one_on_one_id
+  )
+)
+const leaderProfile = computed(() =>
+  userStore().entries.find((i: any) => i.user_id == oneOnOneUsers.value.find((i: any) => i.role == 'leader')?.user_id
+  )?.profile)
+
+const memberProfile = computed(() =>
+  userStore().entries.find((i: any) => i.user_id == oneOnOneUsers.value.find((i: any) => i.role == 'member')?.user_id
+  )?.profile)
+
+const anyFilterTrue = computed(() => {
+  for (const key in props.filterExportForm) {
+    // @ts-ignore
+    if (props.filterExportForm[key]) {
+      return true;
+    }
+  }
+  return false;
+});
+
+function handleDownload() {
+  busy.value = true;
+
+  // const element = previewContainer.value.$el;
+  const element = document.querySelector<HTMLElement>('.export');
+
+  const filename = `1-1-session-export_${leaderProfile?.value?.last_name}_&_${memberProfile?.value?.last_name}_${props.session?.session_date}.pdf`
+
+  const options = {
+    filename: filename,
+    image: { type: 'jpeg', quality: 0.98 },
+    html2canvas: { scale: 2 },
+    jsPDF: { unit: 'pt', format: 'legal', orientation: 'portrait' },
+    margin: 10,
+  };
+
+  html2pdf().from(element).set(options).save().then(() => {
+    setTimeout(() => {
+      busy.value = false
+      oneOnOneStore().isExportPdfDownloaded = false
+    }, 500)
+  });
+}
+
+watch(() => oneOnOneStore().isExportPdfDownloaded, (val) => {
+  if (val) {
+    handleDownload()
+  }
+}, { immediate: true })
+</script>
+
+
+<style lang="scss" scoped>
+.spinner-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  background-color: rgba(255, 255, 255, 0.612);
+}
+</style>

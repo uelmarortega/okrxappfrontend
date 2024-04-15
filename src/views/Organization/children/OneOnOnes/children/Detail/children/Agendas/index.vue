@@ -4,30 +4,20 @@
       <div class="text-lg font-semibold mb-5">Meeting Agenda</div>
 
       <div v-if="!isLoading">
-        <Draggable
-          class="relative"
-          :list="agendaItems"
-          @sorted="handleSorted"
-          :group="'agenda_items'"
-          handleButtonTop="5px"
-          identifier-field="okrx_id"
-        >
+        <Draggable class="relative" :list="agendaItems" @sorted="handleSorted" :group="'agenda_items'"
+          handleButtonTop="5px" identifier-field="okrx_id">
           <template v-slot:body="{ item }">
             <VAgendaItem :agendaItem="item" />
           </template>
         </Draggable>
-        <CreateAgendaItem
-          ref="vCreate"
-          :agendable-id="session.session_id"
-          agendable-type="session"
-          :order="agendaItems.length + 1"
-        />
+        <CreateAgendaItem ref="vCreate" :agendable-id="session.session_id" agendable-type="session"
+          :order="agendaItems.length + 1" />
       </div>
       <div v-else>
         <LoaderPlaceholder />
       </div>
     </div>
-    <div v-else class="absolute-center text-center">
+    <div v-else class="text-center" :class="{ 'absolute-center': !isExport }">
       <div class="text-primary mb-3">
         <Fa :icon="['fal', 'circle-o']" class="text-[50px]" />
       </div>
@@ -43,7 +33,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, watch, type PropType, onMounted, ref } from 'vue'
+import { computed, watch, type PropType, ref } from 'vue'
 
 // stores
 import { agendaItemStore } from '@/stores/macro/agenda_item'
@@ -69,6 +59,9 @@ const props = defineProps({
   },
   session: {
     type: Object as PropType<Session>,
+  },
+  isExport: {
+    type: Boolean
   },
 })
 
@@ -96,8 +89,6 @@ function handleSorted(data: AgendaItem[]) {
   })
 }
 
-onMounted(() => {})
-
 watch(
   () => props.session?.session_id,
   () => {
@@ -112,9 +103,9 @@ watch(
         },
         use_fetch_history: true
       })
-      .then(() => {
-        isLoading.value = false
-      })
+        .then(() => {
+          isLoading.value = false
+        })
     }
   },
   { immediate: true }

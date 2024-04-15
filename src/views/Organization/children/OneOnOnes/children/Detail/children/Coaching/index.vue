@@ -88,8 +88,8 @@
           </label>
 
           <FormTextarea :form="form" id="team_member_response" field="team_member_response"
-            placeholder="What are the expectations set by the team member? What is his/her perspective?" @change="submit"
-            resize />
+            placeholder="What are the expectations set by the team member? What is his/her perspective?"
+            @change="submit" resize />
         </div>
       </div>
 
@@ -156,14 +156,15 @@
 // npm dependencies
 import { ref, computed, type PropType, onMounted, nextTick, watch } from 'vue'
 import { Button, Spinner } from 'flowbite-vue'
-import jsPDF from "jspdf"
-import html2canvas from 'html2canvas';
+// @ts-ignore
+import html2pdf from "html2pdf.js";
 import { format } from 'date-fns'
 
 // types
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
-import type { Session } from '@/types/Session/Session';
+import type { Session } from '@/types/Session/Session'
+
 
 // stores
 import { sessionStore } from '@/stores/session/session'
@@ -171,6 +172,7 @@ import { coachingLogStore } from '@/stores/macro/coaching_log'
 import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
 import { authStore } from '@/stores/auth'
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
+import { userStore } from '@/stores/user'
 
 // lib
 import Form from '@/lib/Form'
@@ -223,6 +225,14 @@ const oneOnOneUsers = computed<OneOnOneUser[]>(() =>
   )
 )
 const isPerformanceImprovementPlan = computed(() => coachingLog?.value.purpose == 'performance_improvement_plan')
+const leaderProfile = computed(() =>
+  userStore().entries.find((i: any) => i.user_id == oneOnOneUsers.value.find((i: any) => i.role == 'leader')?.user_id
+  )?.profile)
+
+const memberProfile = computed(() =>
+  userStore().entries.find((i: any) => i.user_id == oneOnOneUsers.value.find((i: any) => i.role == 'member')?.user_id
+  )?.profile)
+
 
 const form = ref(new Form({
   session_id: null,
@@ -296,26 +306,23 @@ function handleDownload() {
       })
     })
   } else {
-    const doc = new jsPDF({
-      orientation: 'portrait',
-      unit: 'pt',
-      format: 'letter',
-    });
 
-    const htmlContent = summaries.value.$el;
+    const element = summaries.value.$el;
+    const filename = `coaching_log_${leaderProfile?.value?.last_name}_&_${memberProfile?.value?.last_name}_${props.session?.session_date}.pdf`
 
-    html2canvas(htmlContent, {
-      scale: 8,
-      useCORS: true
-    }).then((canvas) => {
-      const imageData = canvas.toDataURL('image/jpeg');
+    const options = {
+      filename: filename,
+      image: { type: 'jpeg', quality: 0.98 },
+      html2canvas: { scale: 2 },
+      jsPDF: { unit: 'pt', format: 'letter', orientation: 'portrait' },
+      margin: 10,
+    };
 
-      doc.addImage(imageData, 'JPEG', 10, 10, doc.internal.pageSize.width - 20, doc.internal.pageSize.height - 20);
-      doc.save()
+    html2pdf().from(element).set(options).save().then(() => {
       setTimeout(() => {
         busy.value = false
       }, 500)
-    })
+    });
   }
 }
 
