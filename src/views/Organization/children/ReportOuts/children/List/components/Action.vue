@@ -1,6 +1,6 @@
 <template>
   <div class="flex items-center justify-end">
-    <JoinBtn :sessionableId="reportOut.report_out_id" :sessionableType="Model.ReportOut" isNotRecurring
+    <JoinBtn :sessionableId="reportOut.report_out_id" :sessionableType="Model.ReportOut" isNotRecurring hideStatus
       sessionName="Report Out" />
     <router-link :to="{ name: 'report_out', params: { report_out_id: reportOut.report_out_id } }"
       class="whitespace-nowrap border px-[0.5rem] py-[0.15rem] rounded text-primary bg-white ml-2 font-medium !text-[12px]">
