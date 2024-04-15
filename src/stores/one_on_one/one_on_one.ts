@@ -5,15 +5,15 @@ import { authStore } from '../auth'
 import { videoRoomStore } from '../video_room/video_room'
 import { sessionStore } from '../session/session'
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
-import { ref } from 'vue'
 
 // composables
 import useDateNavigation from '@/composables/utils/OneOnOne/useDateNavigation'
 import useExportPdf from '@/composables/utils/OneOnOne/useExportPdf'
+import useScheduleCalendarNavigator from '@/composables/utils/Schedule/useScheduleCalendarNavigator'
 import { scheduleStore } from '../schedule/schedule'
+import useOneOnOneReporting from '@/composables/pinia/Reporting/useOneOnOneReporting'
 
 export const oneOnOneStore = defineStore('one_on_one', () => {
-  const statisticNumbers = ref([])
   const crud = useCrud({
     resource: {
       identifier: 'one_on_one_id',
@@ -65,5 +65,7 @@ export const oneOnOneStore = defineStore('one_on_one', () => {
     ...useDateNavigation(),
     ...useExportPdf(),
     statisticNumbers,
+    ...useScheduleCalendarNavigator(),
+    ...useOneOnOneReporting(),
   }
 })
