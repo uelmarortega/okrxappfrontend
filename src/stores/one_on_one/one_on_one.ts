@@ -10,7 +10,7 @@ import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 import useDateNavigation from '@/composables/utils/OneOnOne/useDateNavigation'
 import useScheduleCalendarNavigator from '@/composables/utils/Schedule/useScheduleCalendarNavigator'
 import { scheduleStore } from '../schedule/schedule'
-import useOneOnOneReporting from '@/composables/utils/OneOnOne/useOneOnOneReporting'
+import useOneOnOneReporting from '@/composables/pinia/Reporting/useOneOnOneReporting'
 
 export const oneOnOneStore = defineStore('one_on_one', () => {
   const crud = useCrud({
