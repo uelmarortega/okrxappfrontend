@@ -87,10 +87,7 @@
             <template v-slot:body="row">
               <td class="border-r border-b text-base py-2 px-4" @click="toggleView(row)"
                 :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50' : ''">
-                <router-link class="text-primary"
-                  :to="{ name: 'one_on_one.main', params: { one_on_one_id: row.one_on_one_id } }">
-                  {{ row.name }}
-                </router-link>
+                <div class="text-primary">{{ row.name }}</div>
               </td>
               <td class="border-r border-b text-base py-2 px-4">
                 <ClientName :oneOnOne="row" />
@@ -181,10 +178,7 @@
             <template v-slot:body="row">
               <td class="border-r border-b text-base py-2 px-4" @click="toggleView(row)"
                 :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50' : ''">
-                <router-link class="text-primary"
-                  :to="{ name: 'one_on_one.main', params: { one_on_one_id: row.one_on_one_id } }">
-                  {{ row.name }}
-                </router-link>
+                <div class="text-primary">{{ row.name }}</div>
               </td>
               <td class="border-r border-b text-base py-2 px-4">
                 <ClientName :oneOnOne="row" />
