@@ -64,7 +64,6 @@ export const oneOnOneStore = defineStore('one_on_one', () => {
     listen,
     ...useDateNavigation(),
     ...useExportPdf(),
-    statisticNumbers,
     ...useScheduleCalendarNavigator(),
     ...useOneOnOneReporting(),
   }
