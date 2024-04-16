@@ -7,7 +7,7 @@
       </div>
     </div>
     <div class="p-4 export" v-if="anyFilterTrue" ref="previewContainer">
-      <div class="flex flex-col mb-4" v-if="filterExportForm.note">
+      <div class="flex flex-col mb-4 macro" v-if="filterExportForm.note">
         <div class="border bg-white">
           <div class="p-4 overflow-auto">
             <h2 class="text-lg font-medium">
@@ -27,7 +27,7 @@
               <CheckIn :oneOnOne="oneOnOne" :session="session" isExport />
             </div>
           </div>
-          <div class="border bg-white macro" v-if="filterExportForm.scoreboard">
+          <div class="border bg-white macro scoreboards" v-if="filterExportForm.scoreboard">
             <div class="p-4 overflow-auto">
               <h2 class="text-lg font-medium">
                 Scoreboards
@@ -35,7 +35,7 @@
               <Scoreboard :oneOnOne="oneOnOne" />
             </div>
           </div>
-          <div class="border bg-white macro" v-if="filterExportForm.actionItem">
+          <div class="border bg-white macro action-item" v-if="filterExportForm.actionItem">
             <div class="p-4 overflow-auto">
               <h2 class="text-lg font-medium">
                 Action Items
@@ -61,7 +61,7 @@
           </div>
         </div>
         <div class="flex flex-col space-y-4" :class="{ 'pt-4': oneOnOneStore().isExportPdfDownloaded }">
-          <div class="border bg-white macro" v-if="filterExportForm.agenda">
+          <div class="border bg-white macro agenda" v-if="filterExportForm.agenda">
             <div class="p-4 overflow-auto">
               <h2 class="text-lg font-medium">
                 Agenda
@@ -69,7 +69,7 @@
               <Agenda :oneOnOne="oneOnOne" :session="session" isExport />
             </div>
           </div>
-          <div class="border bg-white macro" v-if="filterExportForm.taskPriority">
+          <div class="border bg-white macro task-priority" v-if="filterExportForm.taskPriority">
             <div class="p-4 overflow-auto">
               <h2 class="text-lg font-medium">
                 Task Priorities
@@ -197,6 +197,7 @@ function handleDownload() {
     image: { type: 'jpeg', quality: 0.98 },
     html2canvas: { scale: 2, useCORS: true },
     jsPDF: { unit: 'pt', format: 'legal', orientation: 'portrait' },
+    pagebreak: { mode: "avoid-all", after: ".macro" },
     margin: 20,
   };
 
@@ -216,6 +217,19 @@ function handleDownload() {
     });
   };
 
+  const storeOriginalStylesAbsolute = (elements: any) => {
+    elements?.forEach((el: any) => {
+      // @ts-ignore
+      originalStyles[el] = {
+        top: el.style.top,
+        right: el.style.right,
+        left: el.style.left,
+        bottom: el.style.bottom,
+      };
+    });
+  };
+
+
   const restoreOriginalStyles = (elements: any) => {
     elements?.forEach((el: any) => {
       // @ts-ignore
@@ -233,10 +247,35 @@ function handleDownload() {
   const spanElements = element?.querySelectorAll('span');
   const buttonElements = element?.querySelectorAll('button');
 
+  //scoreboards
+  const inputScoreboardListElements = element?.querySelectorAll('.scoreboards .list-group input');
+  const lineClampElements = element?.querySelectorAll('.line-clamp-2')
+  const spanListElements = element?.querySelectorAll('.list-group div span')
+
+  //task prio
+  const inputTaskPrioElements = element?.querySelectorAll('.task-priority .bg-white input')
+  const labelTaskPrioElements = element?.querySelectorAll('.task-priority .text-thin')
+
+  //agenda
+  const checkboxElements = element?.querySelectorAll('.agenda .list-group label input')
+  const inputAgendaListElements = element?.querySelectorAll('.agenda .list-group .agenda-input')
+
+  //action-item
+  const inputActionListElements = element?.querySelectorAll('.action-item .list-group input')
+
   storeOriginalStyles(inputElements);
   storeOriginalStyles(selectElements);
   storeOriginalStyles(spanElements);
   storeOriginalStyles(buttonElements);
+  storeOriginalStyles(inputScoreboardListElements)
+  storeOriginalStyles(lineClampElements)
+  storeOriginalStyles(spanListElements)
+
+  storeOriginalStyles(inputTaskPrioElements)
+  storeOriginalStylesAbsolute(labelTaskPrioElements)
+  storeOriginalStylesAbsolute(checkboxElements)
+  storeOriginalStyles(inputAgendaListElements)
+  storeOriginalStyles(inputActionListElements)
 
   inputElements?.forEach(input => {
     input.style.paddingTop = '0';
@@ -263,6 +302,71 @@ function handleDownload() {
     btn.style.paddingRight = '2px'
   })
 
+  inputScoreboardListElements?.forEach(list => {
+    // @ts-ignore
+    list.style.paddingTop = '0';
+    // @ts-ignore
+    list.style.paddingLeft = '2rem';
+    // @ts-ignore
+    list.style.paddingRight = '0.25rem'
+    // @ts-ignore
+    list.style.paddingBottom = '0.25rem'
+  })
+
+  inputAgendaListElements?.forEach(list => {
+    // @ts-ignore
+    list.style.paddingTop = '0';
+    // @ts-ignore
+    list.style.paddingLeft = '2rem';
+    // @ts-ignore
+    list.style.paddingRight = '0.25rem'
+    // @ts-ignore
+    list.style.paddingBottom = '0.25rem'
+  })
+
+  inputActionListElements?.forEach(list => {
+    // @ts-ignore
+    list.style.paddingTop = '0';
+    // @ts-ignore
+    list.style.paddingLeft = '0.25rem';
+    // @ts-ignore
+    list.style.paddingRight = '0.25rem'
+    // @ts-ignore
+    list.style.paddingBottom = '0.25rem'
+  })
+
+  inputTaskPrioElements?.forEach(list => {
+    // @ts-ignore
+    list.style.paddingTop = '0';
+    // @ts-ignore
+    list.style.paddingLeft = '140px';
+    // @ts-ignore
+    list.style.paddingRight = '0.5rem'
+    // @ts-ignore
+    list.style.paddingBottom = '0.5rem'
+  })
+
+
+  spanListElements?.forEach(list => {
+    // @ts-ignore
+    list.style.paddingBottom = '0.75rem'
+  })
+
+  lineClampElements?.forEach(list => {
+    // @ts-ignore
+    list.style.paddingBottom = '2rem'
+  })
+
+  labelTaskPrioElements?.forEach(list => {
+    // @ts-ignore
+    list.style.top = '0px';
+  })
+
+  checkboxElements?.forEach(list => {
+    // @ts-ignore
+    list.style.left = '0px';
+  })
+
   html2pdf().from(element).set(options).save().then(() => {
     setTimeout(() => {
       busy.value = false
@@ -272,6 +376,13 @@ function handleDownload() {
       restoreOriginalStyles(selectElements);
       restoreOriginalStyles(spanElements);
       restoreOriginalStyles(buttonElements);
+      restoreOriginalStyles(inputScoreboardListElements);
+      restoreOriginalStyles(lineClampElements);
+      restoreOriginalStyles(spanListElements);
+      restoreOriginalStyles(inputTaskPrioElements);
+      restoreOriginalStyles(labelTaskPrioElements)
+      restoreOriginalStyles(inputAgendaListElements);
+      restoreOriginalStyles(inputActionListElements)
     }, 500)
   });
 }

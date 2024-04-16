@@ -18,7 +18,7 @@
           <Popover :reference-props="{ class: 'grow flex-col flex' }" :date="currentDate" :one-on-one="oneOnOne"
             :isLoaded="isLoaded">
             <!-- @vue-ignore -->
-            <button class="py-1 px-2 text-md focus:outline-none  rounded text-center border"
+            <button class="py-1 px-2 text-md focus:outline-none  rounded text-center border border-[#D8DBE2]"
               :class="oneOnOneStore().isExportPdfExpanded ? 'focus:ring-blue-300 focus:ring-2 text-white border-primary bg-primary' : 'focus:ring-gray-300 focus:ring-2 text-gray-500 border-gray-500 bg-white'"
               @click="expandExport()">
               <Fa class="mr-2" :icon="['fal', 'download']" />
