@@ -138,6 +138,7 @@ const form: any = ref(
     is_during_1on1: true,
     one_on_one_id: null,
 
+    schedule_id: null,
     start_date: null,
     start_time: start_time,
     end_time: end_time,
@@ -195,8 +196,8 @@ function fetchWinWin() {
         'user.goTeamOrganizationUser',
         'facilitator.profile',
         'facilitator.positions',
-        'schedule',
-        'videoRoom.videoRoomUsers.user.profile'
+        'schedule.scheduleIntegrations',
+        'videoRoom.videoRoomUsers.user.profile',
       ]
     })
     .then((win_win_report: any) => {
@@ -266,6 +267,7 @@ function fetchWinWin() {
 
       if (win_win_report.schedule) {
         form.value.update({
+          schedule_id: win_win_report.schedule.schedule_id,
           start_date: win_win_report.schedule.start_date,
           start_time: win_win_report.schedule.start_time,
           end_time: win_win_report.schedule.end_time,

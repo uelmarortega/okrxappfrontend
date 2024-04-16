@@ -133,7 +133,8 @@ const form: any = ref(
       { alias: 'W', name: 'Wednesday', day_of_week: 'day-4' },
       { alias: 'Th', name: 'Thursday', day_of_week: 'day-5' },
       { alias: 'F', name: 'Friday', day_of_week: 'day-6' }
-    ]
+    ],
+    send_to_microsoft_teams: false,
   })
 )
 

@@ -91,6 +91,6 @@ export const huddleStore = defineStore('huddle', () => {
     entries: crud.entries as Ref<Huddle[]>,
     ...useScheduleCalendarNavigator(),
     listen,
-    fetchHuddleUserReports
+    fetchHuddleUserReports,
   }
 })
