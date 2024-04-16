@@ -195,48 +195,83 @@ function handleDownload() {
   const options = {
     filename: filename,
     image: { type: 'jpeg', quality: 0.98 },
-    html2canvas: { scale: 2 },
+    html2canvas: { scale: 2, useCORS: true },
     jsPDF: { unit: 'pt', format: 'legal', orientation: 'portrait' },
     margin: 20,
   };
+
+
+  // Store original styles
+  const originalStyles = {};
+
+  const storeOriginalStyles = (elements: any) => {
+    elements?.forEach((el: any) => {
+      // @ts-ignore
+      originalStyles[el] = {
+        paddingTop: el.style.paddingTop,
+        paddingBottom: el.style.paddingBottom,
+        paddingLeft: el.style.paddingLeft,
+        paddingRight: el.style.paddingRight,
+      };
+    });
+  };
+
+  const restoreOriginalStyles = (elements: any) => {
+    elements?.forEach((el: any) => {
+      // @ts-ignore
+      const originalStyle = originalStyles[el];
+      if (originalStyle) {
+        Object.assign(el.style, originalStyle);
+      }
+    });
+  };
+
 
   // Adjust CSS for input elements
   const inputElements = element?.querySelectorAll('input');
   const selectElements = element?.querySelectorAll('select');
   const spanElements = element?.querySelectorAll('span');
   const buttonElements = element?.querySelectorAll('button');
-  const imgElements = element?.querySelector('img');
-  // const macroElements = element?.querySelectorAll('.macro')
+
+  storeOriginalStyles(inputElements);
+  storeOriginalStyles(selectElements);
+  storeOriginalStyles(spanElements);
+  storeOriginalStyles(buttonElements);
 
   inputElements?.forEach(input => {
     input.style.paddingTop = '0';
     input.style.paddingBottom = '0';
-    input.style.paddingLeft = '2';
-    input.style.paddingRight = '2'
+    input.style.paddingLeft = '2px';
+    input.style.paddingRight = '2px'
   });
 
   selectElements?.forEach(select => {
     select.style.paddingTop = '0';
     select.style.paddingLeft = '25px';
-    select.style.paddingRight = '2'
+    select.style.paddingRight = '2px'
   })
 
   spanElements?.forEach(span => {
     span.style.paddingTop = '0';
-    span.style.paddingLeft = '2';
-    span.style.paddingRight = '2'
+    span.style.paddingLeft = '2px';
+    span.style.paddingRight = '2px'
   })
 
   buttonElements?.forEach(btn => {
-    btn.style.paddingTop = '0';
-    btn.style.paddingLeft = '2';
-    btn.style.paddingRight = '2'
+    btn.style.paddingTop = '0px';
+    btn.style.paddingLeft = '2px';
+    btn.style.paddingRight = '2px'
   })
 
   html2pdf().from(element).set(options).save().then(() => {
     setTimeout(() => {
       busy.value = false
       oneOnOneStore().isExportPdfDownloaded = false
+
+      restoreOriginalStyles(inputElements);
+      restoreOriginalStyles(selectElements);
+      restoreOriginalStyles(spanElements);
+      restoreOriginalStyles(buttonElements);
     }, 500)
   });
 }
@@ -260,6 +295,6 @@ watch(() => oneOnOneStore().isExportPdfDownloaded, (val) => {
   justify-content: center;
   align-items: center;
   z-index: 9999;
-  background-color: rgba(255, 255, 255, 0.749);
+  background-color: rgba(255, 255, 255, 0.878);
 }
 </style>
