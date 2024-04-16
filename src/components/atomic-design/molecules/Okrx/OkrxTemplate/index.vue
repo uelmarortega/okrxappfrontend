@@ -7,7 +7,7 @@
               </div>
           </div>
       </div>
-      <div class="w-full h-full overflow-y-hidden">
+      <div class="w-full h-full overflow-y-hidden bg-white">
         <div class="border-b flex p-3">
         <img class="mr-2" src="@/assets/images/icons/template-dark.svg"/>
         <span>OKRX Templates</span>
