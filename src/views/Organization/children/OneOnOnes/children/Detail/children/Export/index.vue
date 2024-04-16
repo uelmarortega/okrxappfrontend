@@ -19,7 +19,7 @@
       </div>
       <div :class="{ 'grid-container grid grid-cols-2 gap-4': !oneOnOneStore().isExportPdfDownloaded }">
         <div class="flex flex-col space-y-4">
-          <div class="border bg-white" v-if="filterExportForm.checkIn">
+          <div class="border bg-white macro" v-if="filterExportForm.checkIn">
             <div class="p-4 overflow-auto">
               <h2 class="text-lg font-medium">
                 Check-in
@@ -27,7 +27,7 @@
               <CheckIn :oneOnOne="oneOnOne" :session="session" isExport />
             </div>
           </div>
-          <div class="border bg-white" v-if="filterExportForm.scoreboard">
+          <div class="border bg-white macro" v-if="filterExportForm.scoreboard">
             <div class="p-4 overflow-auto">
               <h2 class="text-lg font-medium">
                 Scoreboards
@@ -35,7 +35,7 @@
               <Scoreboard :oneOnOne="oneOnOne" />
             </div>
           </div>
-          <div class="border bg-white" v-if="filterExportForm.actionItem">
+          <div class="border bg-white macro" v-if="filterExportForm.actionItem">
             <div class="p-4 overflow-auto">
               <h2 class="text-lg font-medium">
                 Action Items
@@ -43,7 +43,7 @@
               <ActionItem :oneOnOne="oneOnOne" :session="session" isExport />
             </div>
           </div>
-          <div class="border bg-white" v-if="filterExportForm.coachingLog">
+          <div class="border bg-white macro" v-if="filterExportForm.coachingLog">
             <div class="p-4 overflow-auto">
               <h2 class="text-lg font-medium">
                 Coaching Log
@@ -51,7 +51,7 @@
               <CoachingLog :oneOnOne="oneOnOne" :currentDate="currentDate" :session="session" />
             </div>
           </div>
-          <div class="border bg-white" v-if="filterExportForm.history">
+          <div class="border bg-white macro" v-if="filterExportForm.history">
             <div class="p-4 overflow-auto">
               <h2 class="text-lg font-medium">
                 1:1 histories
@@ -61,7 +61,7 @@
           </div>
         </div>
         <div class="flex flex-col space-y-4" :class="{ 'pt-4': oneOnOneStore().isExportPdfDownloaded }">
-          <div class="border bg-white" v-if="filterExportForm.agenda">
+          <div class="border bg-white macro" v-if="filterExportForm.agenda">
             <div class="p-4 overflow-auto">
               <h2 class="text-lg font-medium">
                 Agenda
@@ -69,7 +69,7 @@
               <Agenda :oneOnOne="oneOnOne" :session="session" isExport />
             </div>
           </div>
-          <div class="border bg-white" v-if="filterExportForm.taskPriority">
+          <div class="border bg-white macro" v-if="filterExportForm.taskPriority">
             <div class="p-4 overflow-auto">
               <h2 class="text-lg font-medium">
                 Task Priorities
@@ -77,7 +77,7 @@
               <TaskPriority :oneOnOne="oneOnOne" />
             </div>
           </div>
-          <div class="border bg-white" v-if="filterExportForm.retroStat">
+          <div class="border bg-white macro" v-if="filterExportForm.retroStat">
             <div class="p-4 overflow-auto">
               <h2 class="text-lg font-medium">
                 Retro Stats
@@ -86,7 +86,7 @@
             </div>
           </div>
 
-          <div class="border bg-white" v-if="filterExportForm.framework">
+          <div class="border bg-white macro" v-if="filterExportForm.framework">
             <div class="p-4 overflow-auto">
               <h2 class="text-lg font-medium">
                 Frameworks
@@ -184,12 +184,12 @@ const anyFilterTrue = computed(() => {
   return false;
 });
 
+
 function handleDownload() {
   busy.value = true;
 
   // const element = previewContainer.value.$el;
   const element = document.querySelector<HTMLElement>('.export');
-
   const filename = `1-1-session-export_${leaderProfile?.value?.last_name}_&_${memberProfile?.value?.last_name}_${props.session?.session_date ? props.session?.session_date : 'session_unset'}.pdf`
 
   const options = {
@@ -197,8 +197,41 @@ function handleDownload() {
     image: { type: 'jpeg', quality: 0.98 },
     html2canvas: { scale: 2 },
     jsPDF: { unit: 'pt', format: 'legal', orientation: 'portrait' },
-    margin: 10,
+    margin: 20,
   };
+
+  // Adjust CSS for input elements
+  const inputElements = element?.querySelectorAll('input');
+  const selectElements = element?.querySelectorAll('select');
+  const spanElements = element?.querySelectorAll('span');
+  const buttonElements = element?.querySelectorAll('button');
+  const imgElements = element?.querySelector('img');
+  // const macroElements = element?.querySelectorAll('.macro')
+
+  inputElements?.forEach(input => {
+    input.style.paddingTop = '0';
+    input.style.paddingBottom = '0';
+    input.style.paddingLeft = '2';
+    input.style.paddingRight = '2'
+  });
+
+  selectElements?.forEach(select => {
+    select.style.paddingTop = '0';
+    select.style.paddingLeft = '25px';
+    select.style.paddingRight = '2'
+  })
+
+  spanElements?.forEach(span => {
+    span.style.paddingTop = '0';
+    span.style.paddingLeft = '2';
+    span.style.paddingRight = '2'
+  })
+
+  buttonElements?.forEach(btn => {
+    btn.style.paddingTop = '0';
+    btn.style.paddingLeft = '2';
+    btn.style.paddingRight = '2'
+  })
 
   html2pdf().from(element).set(options).save().then(() => {
     setTimeout(() => {
