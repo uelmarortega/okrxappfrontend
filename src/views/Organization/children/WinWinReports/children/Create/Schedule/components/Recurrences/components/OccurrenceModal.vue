@@ -17,19 +17,19 @@
           <div class="text-sm text-gray-500 mb-2">
             Review Date
           </div>
-          <DatePicker :form="form" field="start_date" />
+          <DatePicker :form="localForm" field="start_date" />
         </div>
         <div class="mb-3">
           <div class="text-sm text-gray-500 mb-2">
             Period Start Date
           </div>
-          <DatePicker :form="form" field="period_start_date" />
+          <DatePicker :form="localForm" field="period_start_date" />
         </div>
         <div class="mb-3">
           <div class="text-sm text-gray-500 mb-2">
             Period End Date
           </div>
-          <DatePicker :form="form" field="period_end_date" />
+          <DatePicker :form="localForm" field="period_end_date" />
         </div>
       </div>
 
@@ -77,7 +77,7 @@ const emits = defineEmits(['submitted'])
 
 // refs
 const modal = ref<InstanceType<typeof Modal>>()
-const form = ref(new Form({
+const localForm = ref(new Form({
   start_date: null,
   period_start_date: null,
   period_end_date: null
@@ -86,7 +86,7 @@ const submitResolve = ref()
 const submitReject = ref()
 
 // computed
-const isValid = computed(() => form.value.start_date && form.value.period_start_date && form.value.period_end_date)
+const isValid = computed(() => localForm.value.start_date && localForm.value.period_start_date && localForm.value.period_end_date)
 const sortedOccurrences = computed(() => {
   return [...props.form.recurrences].sort((a: any, b: any) => {
     return new Date(b.start_date).getTime() - new Date(a.start_date).getTime()
@@ -95,7 +95,7 @@ const sortedOccurrences = computed(() => {
 })
 const previousOccurrence = computed(() => {
   for (let i = 0; i < sortedOccurrences.value.length; i++) {
-    if (sortedOccurrences.value[i].start_date < form.value.start_date) {
+    if (sortedOccurrences.value[i].start_date < localForm.value.start_date) {
       return sortedOccurrences.value[i]
     }
   }
@@ -114,7 +114,7 @@ const previousOccurrence = computed(() => {
 // functions
 function show() {
   modal.value?.show()
-  form.value.update(props.occurrence)
+  localForm.value.update(props.occurrence)
 
   return new Promise((resolve, reject) => {
     submitResolve.value = resolve
@@ -122,8 +122,8 @@ function show() {
   })
 }
 function submit() {
-  submitResolve.value?.(form.value.data())
-  emits('submitted', form.value.data())
+  submitResolve.value?.(localForm.value.data())
+  emits('submitted', localForm.value.data())
   hide()
 }
 function hide() {
@@ -139,11 +139,11 @@ defineExpose({
   hide
 })
 
-watch(() => form.value.start_date, () => {
+watch(() => localForm.value.start_date, () => {
   console.log(previousOccurrence.value)
   if (previousOccurrence.value) {
-    form.value.period_start_date = format(addDays(parseISO(previousOccurrence.value.period_end_date), 1), 'yyyy-MM-dd')
-    form.value.period_end_date = form.value.start_date
+    localForm.value.period_start_date = format(addDays(parseISO(previousOccurrence.value.period_end_date), 1), 'yyyy-MM-dd')
+    localForm.value.period_end_date = localForm.value.start_date
   }
 })
 </script>
