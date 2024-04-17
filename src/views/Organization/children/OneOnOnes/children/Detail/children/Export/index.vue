@@ -195,9 +195,9 @@ function handleDownload() {
   const options = {
     filename: filename,
     image: { type: 'jpeg', quality: 0.98 },
-    html2canvas: { scale: 2, useCORS: true },
+    html2canvas: { scale: 2, useCORS: true, allowTaint: true },
     jsPDF: { unit: 'pt', format: 'legal', orientation: 'portrait' },
-    pagebreak: { mode: "avoid-all", after: ".macro" },
+    pagebreak: { after: ".macro" },
     margin: 20,
   };
 
