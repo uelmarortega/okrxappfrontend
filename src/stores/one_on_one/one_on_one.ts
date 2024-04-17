@@ -5,7 +5,6 @@ import { authStore } from '../auth'
 import { videoRoomStore } from '../video_room/video_room'
 import { sessionStore } from '../session/session'
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
-import { ref } from 'vue'
 
 // composables
 import useDateNavigation from '@/composables/utils/OneOnOne/useDateNavigation'

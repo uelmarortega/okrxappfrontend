@@ -222,4 +222,12 @@ watch(
     fetchSession()
   }
 )
+
+watch(
+  () => route.params.one_on_one_id,
+  () => {
+    // @ts-ignore
+    oneOnOneStore().isExportPdfExpanded = false
+  }
+)
 </script>

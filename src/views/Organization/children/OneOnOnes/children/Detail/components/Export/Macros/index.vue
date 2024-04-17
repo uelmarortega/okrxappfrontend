@@ -133,6 +133,7 @@ function close() {
 }
 
 function download() {
+  // @ts-ignore
   oneOnOneStore().isExportPdfDownloaded = true
 }
 
