@@ -1,0 +1,167 @@
+<template>
+  <div>
+    <div class="flex pt-3">
+      <div>
+        Is Recurring
+      </div>
+      <YesNoToggle class="ml-2" v-model="form.is_win_win_recurring" />
+    </div>
+
+    <div v-if="form.is_win_win_recurring">
+      <div v-if="isChoosingOptions && sortRecurrences.length == 0" class="mt-3">
+        <div class="mb-2 text-gray-500">
+          Select an Option:
+        </div>
+
+        <div class="flex gap-3">
+          <div @click="create135" class="cursor-pointer border rounded p-2 hover:text-primary">
+            <div>
+              End of Months 1, 3, 5
+            </div>
+            <div class="text-sm">
+              Conduct WIN:WIN Reviews at the
+              end of months 1, 3 and 5.
+            </div>
+          </div>
+
+          <div @click="chooseSpecificDates" class="cursor-pointer border rounded p-2 hover:text-primary">
+            <div>
+              Specific Dates
+            </div>
+            <div class="text-sm">
+              Setup specific dates for the occurrence of this WIN:WIN Review
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-3" v-else>
+        <div class="inline-block mr-2 mb-2 align-text-top"
+          v-if="form.start_date && form.period_start_date && form.period_end_date">
+          <Item notRemovable :form="form" :startDate="form.start_date" :period-start-date="form.period_start_date"
+            :period-end-date="form.period_end_date" @updated="handleInitialOccurrenceUpdate" />
+        </div>
+
+        <div class="inline-block mr-2 mb-2 align-text-top" v-for="recurrence in sortRecurrences"
+          :key="recurrence.start_date">
+          <Item :form="form" :startDate="recurrence.start_date" :period-start-date="recurrence.period_start_date"
+            :period-end-date="recurrence.period_end_date" @removed="handleRemoved(recurrence)"
+            @updated="$evt => handleEdited({ temp_id: recurrence.temp_id, ...$evt })" />
+        </div>
+
+        <div class="inline-block mr-2 mb-2 align-text-top">
+          <AddItem :form="form" />
+        </div>
+      </div>
+    </div>
+
+    <EmploymentDateModal :form="form" ref="employmentDateModal" />
+    <OccurrenceModal :form="form" :occurrence="initialOccurrence" ref="editInitialOccurrence" />
+  </div>
+</template>
+<script setup lang="ts">
+// npm dependencies
+import { computed, ref, type PropType } from 'vue';
+import { addDays, addMonths, addWeeks, endOfMonth, format, isWeekend, parseISO, startOfMonth, startOfWeek } from 'date-fns';
+
+// common components
+import YesNoToggle from '@/components/atomic-design/atoms/YesNoToggle.vue'
+
+// relative components
+import Item from './components/Item.vue'
+import EmploymentDateModal from './components/EmploymentDateModal.vue'
+import OccurrenceModal from './components/OccurrenceModal.vue'
+import AddItem from './components/AddItem.vue'
+
+const props = defineProps({
+  form: {
+    type: Object as PropType<Form>,
+    required: true
+  },
+})
+
+// refs
+const isChoosingOptions = ref(true)
+const employmentDateModal = ref<InstanceType<typeof EmploymentDateModal>>()
+const editInitialOccurrence = ref<InstanceType<typeof OccurrenceModal>>()
+
+// computed
+const initialOccurrence = computed(() => ({
+  start_date: props.form.start_date,
+  period_start_date: props.form.period_start_date,
+  period_end_date: props.form.period_end_date
+}))
+const sortRecurrences = computed(() => {
+  return [...props.form.recurrences].sort((a: any, b: any) => {
+    return new Date(a.start_date).getTime() - new Date(b.start_date).getTime()
+  })
+})
+
+// functions
+function createRandomString(num: number) {
+  return [...Array(num)].map(() => Math.random().toString(36)[2]).join('')
+}
+function create135() {
+  employmentDateModal.value?.show()
+    .then(() => {
+      isChoosingOptions.value = false
+      props.form.recurrences = []
+
+      let end_of_first_month = endOfMonth(parseISO(props.form.employment_date))
+      let end_of_third_month = endOfMonth(addMonths(startOfMonth(end_of_first_month), 3))
+      let end_of_fifth_month = endOfMonth(addMonths(startOfMonth(end_of_third_month), 3))
+
+      // set the original WIN:WIN Review dates
+      props.form.start_date = format(end_of_first_month, 'yyyy-MM-dd')
+      props.form.period_start_date = props.form.employment_date
+      props.form.period_end_date = props.form.start_date
+
+      props.form.recurrences.push({
+        temp_id: createRandomString(10),
+        start_date: format(correctWeekday(end_of_third_month), 'yyyy-MM-dd'),
+        period_start_date: format(addDays(end_of_first_month, 1), 'yyyy-MM-dd'),
+        period_end_date: format(correctWeekday(end_of_third_month), 'yyyy-MM-dd')
+      })
+      props.form.recurrences.push({
+        temp_id: createRandomString(10),
+        start_date: format(correctWeekday(end_of_fifth_month), 'yyyy-MM-dd'),
+        period_start_date: format(addDays(end_of_third_month, 1), 'yyyy-MM-dd'),
+        period_end_date: format(correctWeekday(end_of_fifth_month), 'yyyy-MM-dd')
+      })
+    })
+}
+function correctWeekday(date: Date) {
+  if (isWeekend(date)) {
+    return startOfWeek(addWeeks(date, 1))
+  }
+
+  return date
+}
+function chooseSpecificDates() {
+  if (initialOccurrence.value.start_date && initialOccurrence.value.period_start_date && initialOccurrence.value.period_end_date) {
+    isChoosingOptions.value = false
+  } else {
+    editInitialOccurrence.value?.show()
+      .then((occurrence: any) => {
+        props.form.start_date = occurrence.start_date
+        props.form.period_start_date = occurrence.period_start_date
+        props.form.period_end_date = occurrence.period_end_date
+        isChoosingOptions.value = false
+      })
+  }
+}
+function handleRemoved(occurrence: any) {
+  props.form.recurrences = props.form.recurrences.filter((i: any) => i.temp_id != occurrence.temp_id)
+}
+function handleEdited(occurrence: any) {
+  props.form.recurrences = props.form.recurrences.map((i: any) => {
+    if (i.temp_id == occurrence.temp_id) {
+      return { ...i, ...occurrence }
+    }
+    return i
+  })
+}
+function handleInitialOccurrenceUpdate(occurrence: any) {
+  props.form.update(occurrence)
+}
+</script>
