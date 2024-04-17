@@ -1,0 +1,86 @@
+<template>
+  <div class="border p-2 rounded bg-gray-50">
+    <div class="mb-2 flex">
+      <div>{{ useDateFormatter().formatDate(startDate) }}</div>
+      <div class="ml-auto">
+        <button @click="edit" v-tippy="'Edit'" type="button" class="px-1 hover:text-primary">
+          <Fa :icon="['fal', 'pen']" />
+        </button>
+        <button v-if="!notRemovable" @click="remove" v-tippy="'Remove'" type="button" class="px-1 hover:text-danger">
+          <Fa :icon="['fal', 'trash-alt']" />
+        </button>
+      </div>
+    </div>
+    <div class="text-sm">
+      <div class="text-gray-400">
+        Period
+      </div>
+      {{ useDateFormatter().formatDate(periodStartDate) }} - {{ useDateFormatter().formatDate(periodEndDate) }}
+    </div>
+
+    <OccurrenceModal :form="form" :occurrence="{ start_date: startDate, period_start_date: periodStartDate, period_end_date: periodEndDate }" ref="editInitialOccurrence" />
+  </div>
+</template>
+<script setup lang="ts">
+// npm dependencies
+import { ref, type PropType } from 'vue';
+
+// composables
+import { useDateFormatter } from '@/composables/utils/useDateFormatter';
+
+// relative components
+import OccurrenceModal from './OccurrenceModal.vue';
+
+const emits = defineEmits(['removed', 'updated'])
+
+defineProps({
+  form: {
+    type: Object as PropType<Form>,
+    required: true
+  },
+  startDate: {
+    type: String,
+    required: true,
+  },
+  periodStartDate: {
+    type: String,
+    required: true
+  },
+  periodEndDate: {
+    type: String,
+    required: true
+  },
+  notRemovable: {
+    type: Boolean
+  },
+})
+
+// refs
+const editInitialOccurrence = ref<InstanceType <typeof OccurrenceModal>>()
+
+// functions
+function remove() {
+  Swal.fire({
+    title: `Discard Occurrence`,
+    text: 'Are you sure?',
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: '#3085d6',
+    cancelButtonColor: '#d33',
+    confirmButtonText: 'Confirm',
+    showLoaderOnConfirm: true,
+    allowOutsideClick: () => !Swal.isLoading()
+  }).then((result) => {
+    if (result.isConfirmed) {
+      emits('removed')
+      Swal.close()
+    }
+  })
+}
+function edit() {
+  editInitialOccurrence.value?.show()
+  .then((occurrence) => {
+    emits('updated', occurrence)
+  })
+}
+</script>
