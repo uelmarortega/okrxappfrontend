@@ -7,7 +7,11 @@
       <YesNoToggle class="ml-2" v-model="form.is_win_win_recurring" />
     </div>
 
+
     <div v-if="form.is_win_win_recurring">
+      <div class="text-sm text-gray-500">
+        This will only be saved if you click the "Initiate WIN:WIN Agreement" button.
+      </div>
       <div v-if="isChoosingOptions && sortRecurrences.length == 0" class="mt-3">
         <div class="mb-2 text-gray-500">
           Select an Option:
@@ -46,7 +50,7 @@
           :key="recurrence.start_date">
           <Item :form="form" :startDate="recurrence.start_date" :period-start-date="recurrence.period_start_date"
             :period-end-date="recurrence.period_end_date" @removed="handleRemoved(recurrence)"
-            @updated="$evt => handleEdited({ temp_id: recurrence.temp_id, ...$evt })" />
+            @updated="$evt => handleEdited({ temp_id: recurrence.temp_id, ...$evt })" :tempId="recurrence.temp_id" />
         </div>
 
         <div class="inline-block mr-2 mb-2 align-text-top">

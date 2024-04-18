@@ -50,7 +50,7 @@
   </Modal>
 </template>
 <script setup lang="ts">
-import { computed, ref, watch, type PropType } from 'vue';
+import { computed, onMounted, ref, watch, type PropType } from 'vue';
 
 // common components
 import Modal from '@/components/atomic-design/molecules/Modal.vue'
@@ -58,6 +58,10 @@ import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
 import { addDays, format, parseISO } from 'date-fns';
 
 const props = defineProps({
+  tempId: {
+    type: String,
+    default: ''
+  },
   form: {
     type: Object as PropType<Form>,
     required: true
@@ -69,7 +73,11 @@ const props = defineProps({
   title: {
     type: String,
     default: 'Edit Occurrence'
-  }
+  },
+  isAutoFilled: {
+    type: Boolean,
+    default: true
+  },
 })
 
 // emits
@@ -95,12 +103,12 @@ const sortedOccurrences = computed(() => {
 })
 const previousOccurrence = computed(() => {
   for (let i = 0; i < sortedOccurrences.value.length; i++) {
-    if (sortedOccurrences.value[i].start_date < localForm.value.start_date) {
+    if (sortedOccurrences.value[i].start_date < localForm.value.start_date && sortedOccurrences.value[i].temp_id !== props.tempId) {
       return sortedOccurrences.value[i]
     }
   }
 
-  if (props.form.start_date && props.form.period_start_date && props.form.period_end_date && sortedOccurrences.value.length === 0) {
+  if (props.form.start_date && props.form.period_start_date && props.form.period_end_date && props.tempId) {
     return {
       start_date: props.form.start_date,
       period_start_date: props.form.period_start_date,
@@ -123,6 +131,7 @@ function show() {
 }
 function submit() {
   submitResolve.value?.(localForm.value.data())
+  localForm.value.reset()
   emits('submitted', localForm.value.data())
   hide()
 }
@@ -140,8 +149,8 @@ defineExpose({
 })
 
 watch(() => localForm.value.start_date, () => {
-  console.log(previousOccurrence.value)
-  if (previousOccurrence.value) {
+  console.log(props.isAutoFilled)
+  if (previousOccurrence.value && props.isAutoFilled) {
     localForm.value.period_start_date = format(addDays(parseISO(previousOccurrence.value.period_end_date), 1), 'yyyy-MM-dd')
     localForm.value.period_end_date = localForm.value.start_date
   }
