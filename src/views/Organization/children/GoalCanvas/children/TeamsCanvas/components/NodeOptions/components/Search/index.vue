@@ -1,6 +1,6 @@
 <template>
   <div>
-    <Dropdown dontCloseOnContentClick align="right" width="[300px]">
+    <Dropdown align="right" width="[300px]">
       <template #trigger>
         <label class="absolute text-sm px-3 mt-1 text-gray-500" v-if="selectedHuddle">Selected Team</label>
         <FormInput
@@ -10,7 +10,6 @@
             :placeholder="'Search Team'"
             :noBorder="true"
             :add-class="classFormat"
-            @change="revertForm"
             @click="loaded = true"
         />
       </template>
@@ -79,15 +78,17 @@ function selectTeam(huddle: Huddle){
     })
 }
 
-function revertForm(){
-  if(form.value.team_name === ''){
-    goalCanvasStore().currentItem = null
-  }
-}
+
 
 watch(() =>teamName.value, (value) => {
   if(value !==  form.value.team_name){
     form.value.team_name = value
+  }
+})
+
+watch(() =>form.value.team_name, (value) => {
+  if(value === ''){
+    goalCanvasStore().currentItem = null
   }
 })
 
