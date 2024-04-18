@@ -18,7 +18,7 @@
       {{ useDateFormatter().formatDate(periodStartDate) }} - {{ useDateFormatter().formatDate(periodEndDate) }}
     </div>
 
-    <OccurrenceModal :form="form" :occurrence="{ start_date: startDate, period_start_date: periodStartDate, period_end_date: periodEndDate }" ref="editInitialOccurrence" />
+    <OccurrenceModal :tempId="tempId" :form="form" :isAutoFilled="!notRemovable" :occurrence="{ start_date: startDate, period_start_date: periodStartDate, period_end_date: periodEndDate }" ref="editInitialOccurrence" />
   </div>
 </template>
 <script setup lang="ts">
@@ -34,6 +34,10 @@ import OccurrenceModal from './OccurrenceModal.vue';
 const emits = defineEmits(['removed', 'updated'])
 
 defineProps({
+  tempId: {
+    type: String,
+    default: ''
+  },
   form: {
     type: Object as PropType<Form>,
     required: true
