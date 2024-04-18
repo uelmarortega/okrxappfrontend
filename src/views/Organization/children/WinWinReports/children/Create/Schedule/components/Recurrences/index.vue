@@ -7,7 +7,11 @@
       <YesNoToggle class="ml-2" v-model="form.is_win_win_recurring" />
     </div>
 
+
     <div v-if="form.is_win_win_recurring">
+      <div class="text-sm text-gray-500">
+        This will only be saved if you click the "Initiate WIN:WIN Agreement" button.
+      </div>
       <div v-if="isChoosingOptions && sortRecurrences.length == 0" class="mt-3">
         <div class="mb-2 text-gray-500">
           Select an Option:
