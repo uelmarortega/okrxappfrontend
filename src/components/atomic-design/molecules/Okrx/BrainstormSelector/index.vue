@@ -76,10 +76,14 @@ const isLoading = ref(false)
 const scrollbar = ref<HTMLElement | null>(null)
 const lastPage = ref<number | null>(null)
 const page = ref<number>(1)
+const items = ref<any>([])
 
 // computed
-const okrxs: any = computed(() =>
-  okrxStore()
+const okrxs: any = computed(() =>{
+  if(props.paginated){
+    return items.value
+  }else{
+    return okrxStore()
     .entries.filter((entry: any) => {
       let match = entry.okrxable_id === props.okrxableId &&
         entry.okrxable_type === props.okrxableType &&
@@ -96,7 +100,8 @@ const okrxs: any = computed(() =>
       return match
     })
     .sort((a: any, b: any) => a.order - b.order)
-)
+  }
+})
 
 // methods
 function fetch() {
@@ -104,6 +109,8 @@ function fetch() {
   let params = props.paginated ? {
     okrxable_id: props.okrxableId,
     okrxable_type: props.okrxableType,
+    type: 'okr',
+    status: 'active',
     eager_loads: ['okrxWaypoints', 'okrxEntries'],
     ...props.query,
     page: page.value++
@@ -120,11 +127,12 @@ function fetch() {
     .get({
       params,
       abort_controller: abortController.value,
-      use_fetch_history: true
+      use_fetch_history: false
     })
     .then((data) => {
       if(props.paginated && data.meta){
         lastPage.value = data.meta.last_page
+        items.value = [...items.value, ...data.data]
       }
 
       isLoading.value = false
@@ -145,7 +153,7 @@ useInfiniteScroll(
       fetch()
     }
   },
-  { distance: 10 }
+  { distance: 5 }
 )
 
 // watch
@@ -153,7 +161,14 @@ watch(
   () => [props.okrxableId, props.okrxableType],
   async () => {
     await okrxStore().listen(props.okrxableId, props.okrxableType)
-    fetch()
+    if(props.paginated){
+      if(okrxs.value.length === 0){
+        fetch()
+      }
+    }else{
+      fetch()
+    }
+  
 
     // props.form.value.okrx_ids = [okrxs[0].okrx_id]
   },
