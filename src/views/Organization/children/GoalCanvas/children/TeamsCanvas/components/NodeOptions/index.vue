@@ -50,7 +50,7 @@
         <SelectedTeamOptions/>
       </div>
       <div class="ml-auto p-2 pr-3">
-          <QuarterlyFilter/>
+          <!-- <QuarterlyFilter/> -->
       </div>
       <AddTeam ref="addModal"/>
     </div> 

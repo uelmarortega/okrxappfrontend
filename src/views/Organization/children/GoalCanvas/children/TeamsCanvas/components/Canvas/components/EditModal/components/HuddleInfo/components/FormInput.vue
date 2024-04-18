@@ -17,7 +17,7 @@
         :name="field"
       />
       <div
-        class="text-danger text-base w-full py-2 mt-[-10px] rounded"
+        class="text-danger text-base w-full py-2 rounded"
         v-if="form.errors && form.errors.has(field)"
       >
         {{ form.errors.get(field) }}
