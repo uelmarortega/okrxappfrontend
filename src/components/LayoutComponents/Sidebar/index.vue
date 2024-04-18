@@ -131,7 +131,7 @@
       </RouterLink> -->
 
       <!-- should have admin permission here for settings -->
-      <RouterLink v-admin v-slot="{ href, isActive, navigate }" :to="{ name: 'settings' }"
+      <RouterLink v-slot="{ href, isActive, navigate }" :to="{ name: 'settings' }"
         class="mb-1 flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
         <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"
           class="sidebar-link flex items-center rounded">
