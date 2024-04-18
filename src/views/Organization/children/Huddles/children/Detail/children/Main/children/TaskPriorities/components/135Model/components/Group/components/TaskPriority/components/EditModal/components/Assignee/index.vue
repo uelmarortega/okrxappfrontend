@@ -53,6 +53,7 @@ import SearchSelect from './components/SearchSelect.vue'
 //store
 import { taskStore } from '@/stores/task/task'
 import { userStore } from '@/stores/user';
+import { taskPriorityStore } from '@/stores/task/task_priority';
 
 const props = defineProps({
   taskPriority: {
@@ -66,6 +67,10 @@ const form = ref<Form>(new Form({
   eager_load: ['user.profile']
 }))
 
+const taskPriorityForm = ref<Form>(new Form({
+  user_id: null
+}))
+
 const task = computed(() =>
   taskStore().entries.find((i: Task) => i.task_id === props.taskPriority.task_id)
 )
@@ -76,7 +81,9 @@ const user = computed(() =>
 
 function handleSelectedUser(data: User) {
   form.value.assigned_user_id = data.user_id
-  taskStore().patch(task.value!.task_id, form.value, null, true).then(() => {
+  taskPriorityForm.value.user_id = data.user_id
+  taskStore().patch(task.value!.task_id, form.value, null, true)
+  taskPriorityStore().patch(props.taskPriority.task_priority_id, taskPriorityForm.value, null, true).then(() => {
       useToast().success('Task has been updated successfully.',{position: 'top-right'})
     })
 }

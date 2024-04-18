@@ -1,10 +1,10 @@
 <template>
   <div>
     <div class="px-10 h-[150px] py-5 text-gray-500" v-if="!editDescription && !task.description" @click="editDescription = !editDescription">Add a description...</div>
-    <div v-else class="w-full flex justify-center">
+    <div v-else class="w-full flex justify-center mb-2">
       <RickTextEditor  :debounce="1000" v-model="form.description" @change="handleChange" label="Description" class="h-full w-[90%] border">
         <template #prependToolbar>
-          <div  class="flex mr-5 items-center">
+          <div  class="flex mr-5 items-center" v-if="form.busy">
             <Spinner class="mr-2" />
             Saving...
           </div>
@@ -45,6 +45,7 @@ const form = ref<Form>(new Form({
 const editDescription = ref(false)
 
 function handleChange() {
+  console.log('form.value', form.value)
   taskStore().patch(props.task.task_id, form.value, null, true).then(() => {
       useToast().success('Task has been updated successfully.',{position: 'top-right'})
     })

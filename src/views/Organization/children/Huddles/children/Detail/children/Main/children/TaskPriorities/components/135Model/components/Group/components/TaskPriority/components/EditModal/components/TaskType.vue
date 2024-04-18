@@ -1,7 +1,7 @@
 <template>
   <div>
     <div>
-      <Dropdown dontCloseOnContentClick align="right">
+      <Dropdown align="right">
         <template #trigger>
           <div v-if="task?.type" class="flex py-1">
             <div class="cursor-pointer flex">
