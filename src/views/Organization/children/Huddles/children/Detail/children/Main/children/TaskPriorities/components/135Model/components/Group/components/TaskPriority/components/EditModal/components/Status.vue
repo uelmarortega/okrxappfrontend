@@ -25,6 +25,9 @@
               <div class="flex py-1 hover:bg-gray-200 px-8" @click="submitStatus('todo')">
                 <p>To-Do</p>
               </div>
+              <div class="flex py-1 hover:bg-gray-200 px-8" @click="submitStatus('this-week')">
+                <p>This-Week</p>
+              </div>
               <div class="flex py-1 hover:bg-gray-200 px-8" @click="submitStatus('in-progress')">
                 <p>In-Progress</p>
               </div>
@@ -72,7 +75,8 @@ const taskStatuses = ref([{label:'To-do', value:'todo'},
 {label:'For Review', value:'for-review'},
 {label:'Done', value:'done'},
 {label:'Today', value:'today'},
-{label:'Completed', value:'completed'}])
+{label:'Completed', value:'completed'},
+{label:'This-Week', value:'this-week'}])
 
 const task = computed(() =>
   taskStore().entries.find((i: any) => i.task_id === props.taskPriority.task_id)

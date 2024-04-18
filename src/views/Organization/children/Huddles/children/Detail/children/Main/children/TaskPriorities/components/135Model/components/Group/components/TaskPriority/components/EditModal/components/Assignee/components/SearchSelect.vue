@@ -1,6 +1,6 @@
 <template>
   <div class="w-full">
-    <Dropdown align="right" fullWidth>
+    <Dropdown align="right" ref="target" fullWidth>
       <template #trigger="{ show }">
         <div class="relative" @click="isLoaded = true">
           <div class="relative">
@@ -77,6 +77,7 @@
 <script setup lang="ts">
 //npm dependencies
 import { ref, computed, onMounted } from 'vue'
+import { onClickOutside } from '@vueuse/core'
 
 // common components
 import InfiniteScroll from './InfiniteScroll.vue'
@@ -92,7 +93,16 @@ import { userStore } from '@/stores/user'
 
 const searchInput = ref('')
 const selected = ref(null)
+
 const emits = defineEmits(['selectedItem', 'clearItem'])
+const target = ref(null)
+
+onClickOutside(target, () =>{
+  if(target.value) {
+    target.value?.close()
+  }
+
+})
 
 const props = defineProps({
   label: {
