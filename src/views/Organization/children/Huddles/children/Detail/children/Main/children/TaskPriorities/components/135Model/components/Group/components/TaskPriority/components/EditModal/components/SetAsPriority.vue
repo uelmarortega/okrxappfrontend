@@ -28,7 +28,7 @@
           </div>
         </template>
         <template #content>
-          <div class="py-3 px-2 hover:bg-gray-200 cursor-pointer">
+          <div class="py-3 px-2 hover:bg-gray-200 cursor-pointer"  @click="moveDate">
               <div class="w-[600px]">
                 <span>Move Task to Specific Date</span>
               </div>
@@ -36,15 +36,17 @@
         </template>
       </Dropdown>
     </div>
+    <MoveToSpecificDate :taskPriority="taskPriority" ref="moveToSpecificDate" />
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { type PropType, computed } from 'vue'
+import { type PropType, computed, ref } from 'vue'
 // types
 import type { TaskPriority } from '@/types/Task/TaskPriority';
 // common components
 import Dropdown from '@/components/atomic-design/atoms/Dropdown.vue'
+import MoveToSpecificDate from '@/views/Organization/children/Huddles/children/Detail/children/Main/children/TaskPriorities/components/135Model/components/Group/components/TaskPriority/components/Options/components/MoveToSpecificDate.vue'
 //store
 import { taskStore } from '@/stores/task/task'
 
@@ -54,6 +56,16 @@ const props = defineProps({
     required: true
   }
 })
+
+// state
+const moveToSpecificDate: any = ref(null)
+
+// methods
+function moveDate() {
+  if (moveToSpecificDate.value) {
+    moveToSpecificDate.value.show()
+  }
+}
 
 const task = computed(() =>
   taskStore().entries.find((i: any) => i.task_id === props.taskPriority.task_id)

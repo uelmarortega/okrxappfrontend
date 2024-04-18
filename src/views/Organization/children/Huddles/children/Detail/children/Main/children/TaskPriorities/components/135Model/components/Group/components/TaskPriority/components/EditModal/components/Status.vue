@@ -45,7 +45,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { type PropType, computed,ref } from 'vue'
+import { type PropType, computed,ref,onMounted } from 'vue'
 import {useToast} from 'vue-toast-notification';
 import 'vue-toast-notification/dist/theme-sugar.css';
 // types
@@ -54,6 +54,7 @@ import type { TaskPriority } from '@/types/Task/TaskPriority';
 import Dropdown from '@/components/atomic-design/atoms/Dropdown.vue'
 //store
 import { taskStore } from '@/stores/task/task'
+import { taskPriorityStore } from '@/stores/task/task_priority';
 
 const props = defineProps({
   taskPriority: {
@@ -79,7 +80,7 @@ const task = computed(() =>
 
 const taskStatus = computed(() => {
   taskStatuses.value.find((i: any) => console.log(i.value, task.value?.status))
-  return taskStatuses.value.find((i: any) => i.value === task.value?.status)
+  return taskStatuses.value.find((i: any) => i.value === props.taskPriority.status)
 })
 
 
@@ -87,8 +88,12 @@ const taskStatus = computed(() => {
 function submitStatus(status: string){
   if (task.value)
     form.value.status = status
-    taskStore().patch(task.value!.task_id, form.value, null, true).then(() => {
+    taskPriorityStore().patch(props.taskPriority.task_priority_id, form.value, null, true).then(() => {
       useToast().success('Task has been updated successfully.',{position: 'top-right'})
     })
 }
+
+onMounted(() => {
+  form.value.status = props.taskPriority.status
+})
 </script>

@@ -4,10 +4,11 @@
       <div class="flex items-center border-b px-4 py-4">
         <TaskType :taskPriority="taskPriority" class="mr-1"/>
         <FormInput inputClass="text-sm" class="w-full" :noBorder="true" :form="form" field="title" placeholder="Task Title" @change="submit" />
-        <Fa :icon="['fal', 'times']" class="ml-2 cursor-pointer" @click="hide" />
+        <Fa :icon="['fal', 'times']" class="ml-2 cursor-pointer font-sans" @click="hide" />
       </div>
       <div class="relative w-full flex">
         <div class="border-b border-r py-4 flex w-1/2">
+          
           <Status :taskPriority="taskPriority" class="pl-6 w-[70%]"/>
           <ProductivityLevel :taskPriority="taskPriority" class="pl-2 w-[70%]"/>
           <Assignee :taskPriority="taskPriority" class="pl-6 w-[70%]"/>
@@ -66,7 +67,7 @@ import { taskStore } from '@/stores/task/task';
 
 // common components
 import Modal from '@/components/atomic-design/molecules/Modal.vue'
-import FormInput from '@/views/Organization/children/GoalCanvas/children/TeamsCanvas/components/Canvas/components/FormInput.vue'
+import FormInput from './components/FormInput.vue'
 //related components
 import TaskType from './components/TaskType.vue'
 import Status from './components/Status.vue'
@@ -116,7 +117,7 @@ function hide() {
 
 
 function submit() {
-  if (task.value)
+  if (task.value && form.value.title)
     taskStore().patch(task.value?.task_id, form.value, null, true).then(() => {
       useToast().success('Task has been updated successfully.',{position: 'top-right'})
     })
