@@ -95,7 +95,7 @@ const searchInput = ref('')
 const selected = ref(null)
 
 const emits = defineEmits(['selectedItem', 'clearItem'])
-const target = ref(null)
+const target = ref()
 
 onClickOutside(target, () =>{
   if(target.value) {
