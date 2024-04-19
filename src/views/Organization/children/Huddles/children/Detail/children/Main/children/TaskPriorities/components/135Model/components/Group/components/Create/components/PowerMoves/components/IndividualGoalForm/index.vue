@@ -8,7 +8,7 @@
     <div v-if="currentUser" class="p-3">
       <label class="text-gray-600">Select from {{ currentUser.profile.first_name }}'s Scoreboard</label>
       <BrainstormSelector ref="userBrainstorm" :okrxable-id="currentUser.user_id" okrxable-type="user" class="mt-4"
-        :form="form" />
+        :form="form" :paginated="true"/>
     </div>
     <div v-else class="p-3 text-muted text-center">
       <div class="p-2 border-dashed rounded bg-light">
@@ -22,9 +22,9 @@
 //npm dependencies
 import { ref, type PropType, onMounted } from 'vue'
 
-//common components
+//common components`
 import SearchSelect from '@/components/atomic-design/molecules/User/SearchSelect.vue'
-import BrainstormSelector from '@/components/atomic-design/molecules/Okrx/BrainstormSelector/index.vue'
+import BrainstormSelector from '@/views/Organization/children/Huddles/children/Detail/children/Main/children/TaskPriorities/components/135Model/components/Group/components/Create/components/PowerMoves/components/BrainstormSelector/index.vue'
 import type { User } from '@/types/User/User';
 
 const props = defineProps({

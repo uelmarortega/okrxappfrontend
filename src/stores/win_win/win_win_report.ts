@@ -11,6 +11,8 @@ import { coreValueRatingStore } from '../core_value/core_value_rating'
 
 // composables
 import useDateNavigation from '@/composables/utils/OneOnOne/useDateNavigation'
+import useScheduleCalendarNavigator from '@/composables/utils/Schedule/useScheduleCalendarNavigator'
+import useWinWinReporting from '@/composables/pinia/Reporting/useWinWinReporting'
 
 export const winWinReportStore = defineStore('win_win_report', () => {
   const crud = useCrud({
@@ -64,6 +66,8 @@ export const winWinReportStore = defineStore('win_win_report', () => {
     ...crud,
     entries: crud.entries.value as WinWinReport[],
     listen,
-    ...useDateNavigation()
+    ...useDateNavigation(),
+    ...useScheduleCalendarNavigator(),
+    ...useWinWinReporting(),
   }
 })

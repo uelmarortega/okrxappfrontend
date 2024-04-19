@@ -7,7 +7,8 @@
       </div>
 
       <div class="mb-3 min-h-[500px] px-4">
-        <Activity class="my-4" :form="form" :participants="participants" />
+        <Activity class="mt-4 mb-2" :form="form" :participants="participants" />
+        <Integration v-model="form.send_to_microsoft_teams" />
       </div>
       <div class="flex items-center justify-between pb-3 px-4">
         <button type="button" @click="hide" :disabled="form.busy"
@@ -41,6 +42,7 @@ import Modal from '@/components/atomic-design/molecules/Modal.vue'
 
 // relative components
 import Activity from './components/Activity/index.vue'
+import Integration from '@/components/atomic-design/molecules/Schedule/Integration.vue'
 
 // store
 import { scheduleStore } from '@/stores/schedule/schedule'
@@ -86,6 +88,8 @@ const form = ref<Form>(
     review_date: null,
     review_time: null,
     eager_loads: ['authScheduleUser'],
+
+    send_to_microsoft_teams: false
   })
 )
 
@@ -149,7 +153,6 @@ function validateParticipants() {
   return true
 }
 
-
 function show(time_slot?: TimeSlot) {
   modal.value.show()
   form.value.reset()
@@ -161,6 +164,7 @@ function hide() {
     modal.value.hide()
   }
 }
+
 
 defineExpose({
   show,

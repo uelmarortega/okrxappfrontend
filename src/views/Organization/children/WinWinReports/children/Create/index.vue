@@ -116,6 +116,7 @@ const form: any = ref(
     end_time: end_time,
     frequency: 'quarterly',
     days_reminder: 14,
+    send_to_microsoft_teams: false,
 
     add_client_poc: false,
     client_poc_is_existing_user: true,
@@ -144,7 +145,10 @@ const form: any = ref(
       ownership: 'individual',
     },
 
-    call_to_action_format: 'textarea'
+    call_to_action_format: 'textarea',
+    is_win_win_recurring: false,
+    recurrences: [],
+    recurrences_format: null, // specific_dates, 1-3-5
   })
 )
 

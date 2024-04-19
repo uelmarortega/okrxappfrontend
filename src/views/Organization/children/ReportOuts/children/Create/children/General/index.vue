@@ -61,6 +61,8 @@
           </div>
         </div>
       </div>
+
+      <Integration v-model="form.send_to_microsoft_teams" />
     </div>
   </div>
 </template>
@@ -70,6 +72,7 @@
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import TimeSelect from '@/components/atomic-design/molecules/TimeSelect.vue'
 import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
+import Integration from '@/components/atomic-design/molecules/Schedule/Integration.vue'
 
 //utils
 import { addYears, eachYearOfInterval, format, subYears } from 'date-fns'

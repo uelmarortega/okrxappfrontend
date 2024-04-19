@@ -7,7 +7,7 @@ type Task = {
   title: string
   description: string
   status: string
-  productivity_level: string
+  productivity_level: number
   frequency: string
   start_date: string
   due_date: string

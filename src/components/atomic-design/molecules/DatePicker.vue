@@ -1,47 +1,31 @@
 <template>
   <div class="relative" ref="datepicker">
     <div class="relative cursor-pointer select-none" @click="isOpen = !isOpen">
-      <div class="absolute top-[20%] left-3 z-10">
+      <div class="absolute left-3" :class="isStaticStyle ? 'top-[10%]' : ' top-[20%]'">
         <Fa :icon="['fal', 'calendar']" size="lg" />
       </div>
       <div>
-        <div
-          id="date-string"
-          class="flex items-center w-full h-[33.2px] text-base border rounded-md pl-[40px] pr-[10px]"
-          :class="[
-            isOpen ? 'ring-2 ring-blue-300' : '',
-            date === null ? 'text-gray-500' : 'text-gray-900 ',
-            form.errors.has(field) ? 'border-red-500' : 'border-gray-300'
-          ]"
-        >
+        <div id="date-string" class="flex items-center w-full text-base border rounded-md pl-[40px] pr-[10px]" :class="[
+          isOpen ? 'ring-2 ring-blue-300' : '',
+          date === null ? 'text-gray-500' : 'text-gray-900 ',
+          form.errors.has(field) ? 'border-red-500' : 'border-gray-300',
+          isStaticStyle ? 'h-[21.2px]' : 'h-[33.2px]'
+        ]">
           {{ dateFormatString }}
         </div>
       </div>
     </div>
 
-    <Transition
-      enter-active-class="transition ease-out duration-200"
-      enter-from-class="opacity-0 scale-95"
-      enter-to-class="opacity-100 scale-100"
-      leave-active-class="transition ease-in duration-75"
-      leave-from-class="opacity-100 scale-100"
-      leave-to-class="opacity-0 scale-95"
-    >
-      <div v-if="isOpen" class="mt-1 absolute z-10 w-full">
-        <VDatePicker
-          v-model="date"
-          mode="date"
-          :title-position="titlePosition"
-          :min-date="minDate"
-          :max-date="maxDate"
-          :expanded="expanded"
-          :disabled-dates="disabledDate"
-        />
+    <Transition enter-active-class="transition ease-out duration-200" enter-from-class="opacity-0 scale-95"
+      enter-to-class="opacity-100 scale-100" leave-active-class="transition ease-in duration-75"
+      leave-from-class="opacity-100 scale-100" leave-to-class="opacity-0 scale-95">
+      <div v-if="isOpen" class="mt-1 absolute z-10 w-full" :class="isStaticStyle ? 'right-[7rem]' : ''">
+        <VDatePicker v-model="date" mode="date" :title-position="titlePosition" :min-date="minDate" :max-date="maxDate"
+          :expanded="expanded" :disabled-dates="disabledDate" />
       </div>
     </Transition>
     <HasError :form="form" :field="field" />
   </div>
-  
 </template>
 
 <script setup>
@@ -80,7 +64,8 @@ const props = defineProps({
   },
   disabledDates: {
     type: Array
-  }
+  },
+  isStaticStyle: Boolean,
 })
 
 const emit = defineEmits(['dayClick'])

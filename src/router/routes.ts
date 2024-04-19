@@ -413,7 +413,15 @@ export default <RouteRecordRaw[]>[
                       )
                   }
                 ]
-              }
+              },
+              {
+                path: 'export_preview',
+                name: 'one_on_one.export_preview',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/OneOnOnes/children/Detail/children/Export/index.vue'
+                  )
+              },
             ]
           }
         ]
@@ -1058,35 +1066,63 @@ export default <RouteRecordRaw[]>[
         name: 'reporting',
         meta: { label: 'Reports' },
         component: () => import('@/views/Organization/children/Reports/index.vue'),
-        redirect: { name: 'huddle.index' },
+        redirect: { name: 'reporting.huddle' },
         children: [
           {
             path: 'huddle',
-            name: 'huddle.index',
+            name: 'reporting.huddle',
             meta: { label: 'Huddle' },
             component: () =>
               import(
-                '@/views/Organization/children/Reports/children/ReportOuts/children/List/index.vue'
+                '@/views/Organization/children/Reports/children/Huddles/children/List/index.vue'
               ),
+          },
+          {
+            path: 'one_on_one',
+            name: 'reporting.one_on_one',
+            meta: { label: '1:1s' },
+            component: () =>
+              import(
+                '@/views/Organization/children/Reports/children/OneOnOnes/List/index.vue'
+              ),
+
             children: [
               {
-                path: '/',
-                name: 'huddle.list',
+                path: ':one_on_one_id/logs',
+                name: 'reporting.one_on_one.logs',
                 component: () =>
                   import(
-                    '@/views/Organization/children/Reports/children/ReportOuts/children/List/index.vue'
+                    '@/views/Organization/children/Reports/children/OneOnOnes/List/components/Logs/index.vue'
                   )
               }
             ]
+          },
+          {
+            path: 'win_win',
+            name: 'reporting.win_win',
+            meta: { label: 'Win:Wins' },
+            component: () =>
+              import(
+                '@/views/Organization/children/Reports/children/WinWins/List/index.vue'
+              ),
+          },
+          {
+            path: 'retrospective',
+            name: 'reporting.retrospective',
+            meta: { label: 'Retrospectives' },
+            component: () =>
+              import(
+                '@/views/Organization/children/Reports/children/Retrospectives/List/index.vue'
+              ),
           }
-        ]
+        ],
+
       },
       {
         path: 'settings',
         meta: { label: 'Settings' },
         name: 'settings',
         component: () => import('@/views/Organization/children/Settings/index.vue'),
-        redirect: { name: 'settings.general' },
         children: [
           {
             path: 'general',
@@ -1134,6 +1170,13 @@ export default <RouteRecordRaw[]>[
             meta: { label: 'Roles and Permissions' },
             component: () =>
               import('@/views/Organization/children/Settings/children/Roles/index.vue')
+          },
+          {
+            path: 'integration',
+            name: 'settings.integration',
+            meta: { label: 'Integration' },
+            component: () =>
+              import('@/views/Organization/children/Settings/children/Integration/index.vue')
           },
           {
             path: 'frameworks',

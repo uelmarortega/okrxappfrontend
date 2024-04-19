@@ -1,5 +1,8 @@
 <template>
   <div class="mx-auto">
+    <div class="flex mb-2">
+      <div class="text-lg font-semibold">Coaching</div>
+    </div>
     <div class="content">
       <div class="flex flex-wrap">
         <div class="mb-2 w-full md:w-1/2 pr-2">
@@ -107,9 +110,9 @@
             <div class="Leader">
               <UserAvatar :id="userLeader.user_id" class="rounded-full hover:ring-2 hover:ring-green-300" :size="32"
                 :user="userLeader" v-tippy="{
-                  content: `<span class='capitalize text-sm'>${userLeader.profile?.full_name} </br>(Leader) </span>`,
-                  placement: 'top'
-                }" />
+            content: `<span class='capitalize text-sm'>${userLeader.profile?.full_name} </br>(Leader) </span>`,
+            placement: 'top'
+          }" />
             </div>
 
             <div class="ml-3">
@@ -138,9 +141,9 @@
             <div class="Leader">
               <UserAvatar :id="userMember.user_id" class="rounded-full hover:ring-2 hover:ring-green-300" :size="32"
                 :user="userMember" v-tippy="{
-                  content: `<span class='capitalize text-sm'>${userMember.profile?.full_name} </br>(Member) </span>`,
-                  placement: 'top'
-                }" />
+            content: `<span class='capitalize text-sm'>${userMember.profile?.full_name} </br>(Member) </span>`,
+            placement: 'top'
+          }" />
             </div>
 
             <div class="ml-3">
