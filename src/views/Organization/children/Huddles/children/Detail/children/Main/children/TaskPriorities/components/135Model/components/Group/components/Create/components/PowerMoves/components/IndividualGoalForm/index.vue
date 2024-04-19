@@ -22,9 +22,9 @@
 //npm dependencies
 import { ref, type PropType, onMounted } from 'vue'
 
-//common components
+//common components`
 import SearchSelect from '@/components/atomic-design/molecules/User/SearchSelect.vue'
-import BrainstormSelector from '@/components/atomic-design/molecules/Okrx/BrainstormSelector/index.vue'
+import BrainstormSelector from '@/views/Organization/children/Huddles/children/Detail/children/Main/children/TaskPriorities/components/135Model/components/Group/components/Create/components/PowerMoves/components/BrainstormSelector/index.vue'
 import type { User } from '@/types/User/User';
 
 const props = defineProps({
