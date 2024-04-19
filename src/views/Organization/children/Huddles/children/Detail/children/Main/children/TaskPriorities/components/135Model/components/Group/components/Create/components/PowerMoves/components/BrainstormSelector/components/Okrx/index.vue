@@ -3,26 +3,23 @@
     <CheckBox v-model="selectMainOkrxId">
       <div class="bg-white rounded border border-gray-300">
         <ObjectiveStatement @restored="$emit('restored')" @showKeyResult="focusOnKeyResult" @showXFactor="showXFactors"
-          :okrx="okrx" :inputClass="isKeyResultVisible ? 'border-b rounded-b-none' : ''"
+          :okrx="OkrxDisplay.okrx" :inputClass="isKeyResultVisible ? 'border-b rounded-b-none' : ''"
           :isKeyResultVisible="isKeyResultVisible" :isXFactorsVisible="isXFactorsVisible" />
-        <KeyResult ref="keyResult" v-if="isKeyResultVisible" :okrx="okrx" />
+        <KeyResult ref="keyResult" v-if="isKeyResultVisible" :okrx="OkrxDisplay.okrx" />
       </div>
     </CheckBox>
 
     <XFactorsVue ref="xFactorsVue" v-if="isXFactorsVisible && !hideXfactors" :xFactors="xFactors"
-      :okrxableId="okrx.okrxable_id" :okrxableType="okrx.okrxable_type" :parentId="okrx.okrx_id" :readOnly="readOnly"
+      :okrxableId="OkrxDisplay.okrx.okrxable_id" :okrxableType="OkrxDisplay.okrx.okrxable_type" :parentId="OkrxDisplay.okrx.okrx_id" :readOnly="readOnly"
       :form="form" @update-form-okrx-ids="updateFormOkrxIds" />
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, nextTick, ref, watch, watchEffect, type PropType } from 'vue'
+import { computed, nextTick, ref, watch, watchEffect } from 'vue'
 
 // store
 import { okrxStore } from '@/stores/okrx/okrx'
-
-// types
-import type { Okrx } from '@/types/Okrx/Okrx'
 
 // enum
 import Status from '@/enum/modules/okrx/Status'
@@ -36,8 +33,8 @@ import KeyResult from './components/KeyResult/index.vue'
 import XFactorsVue from './components/XFactors/index.vue'
 
 const props = defineProps({
-  okrx: {
-    type: Object as PropType<Okrx>,
+  OkrxDisplay: {
+    type: Object,
     required: true
   },
   hideXfactors: {
@@ -73,7 +70,7 @@ const updateFormOkrxIds = (updatedCheckboxModels: number[]) => {
 };
 
 // computed
-const okrxId = computed(() => props.okrx.okrx_id)
+const okrxId = computed(() => props.OkrxDisplay.okrx.okrx_id)
 const xFactors = computed(() => {
   return okrxStore()
     .entries.filter(
@@ -112,9 +109,9 @@ function showXFactors() {
 }
 
 watch(
-  () => props.okrx.key_result_statement,
+  () => props.OkrxDisplay.okrx.key_result_statement,
   () => {
-    if (props.okrx.key_result_statement) {
+    if (props.OkrxDisplay.okrx.key_result_statement) {
       isKeyResultVisible.value = true
     }
   },
@@ -135,14 +132,14 @@ watch(
 
 watchEffect(() => {
   if (selectMainOkrxId.value) {
-    selectedOkrxIds.value.push(props.okrx.okrx_id)
+    selectedOkrxIds.value.push(props.OkrxDisplay.okrx.okrx_id)
     props.form.okrx_ids = Array.from(new Set([...selectedOkrxIds.value, ...props.form.okrx_ids,]))
   } else {
     selectedOkrxIds.value = selectedOkrxIds.value.filter(
-      (i: any) => i != props.okrx.okrx_id
+      (i: any) => i != props.OkrxDisplay.okrx.okrx_id
     )
     props.form.okrx_ids = props.form.okrx_ids.filter(
-      (i: any) => i != props.okrx.okrx_id
+      (i: any) => i != props.OkrxDisplay.okrx.okrx_id
     )
   }
 })
