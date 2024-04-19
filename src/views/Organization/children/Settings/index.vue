@@ -53,9 +53,7 @@ const menus = [
 ]
 
 onBeforeMount(() => {
-  if (usePermission().isAdmin()) {
-    router.push({ name: 'settings.general' })
-  } else {
+  if (!usePermission().isAdmin()) {
     router.push({ name: 'settings.integration' })
   }
 })

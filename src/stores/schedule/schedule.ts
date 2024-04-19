@@ -12,7 +12,7 @@ import { winWinReportStore } from '../win_win/win_win_report'
 import { retrospectiveStore } from '../retrospective/retrospective'
 import { reportOutStore } from '../report_out/report_out'
 import { authStore } from '../auth'
-import { scheduleIntegrationStore } from './schedule_integrations'
+import { scheduleIntegrationStore } from './schedule_integration'
 
 export const scheduleStore = defineStore('schedule', () => {
   const crud = useCrud({
