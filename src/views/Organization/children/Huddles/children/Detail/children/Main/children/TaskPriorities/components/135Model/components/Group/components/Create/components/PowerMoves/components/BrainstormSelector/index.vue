@@ -23,7 +23,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref, watch } from 'vue'
+import { ref } from 'vue'
 import { useInfiniteScroll } from '@vueuse/core'
 
 // store
@@ -131,23 +131,23 @@ useInfiniteScroll(
 )
 
 // watch
-watch(
-  () => [props.okrxableId, props.okrxableType],
-  async () => {
-    await okrxStore().listen(props.okrxableId, props.okrxableType)
-    if(props.paginated){
-      if(items.value.length === 0){
-        fetch()
-      }
-    }else{
-      fetch()
-    }
+//watch(
+  //() => [props.okrxableId, props.okrxableType],
+  //async () => {
+   // await okrxStore().listen(props.okrxableId, props.okrxableType)
+   // if(props.paginated){
+    //  if(items.value.length === 0){
+      //  fetch()
+      //}
+   // }else{
+     // fetch()
+    //}
   
 
     // props.form.value.okrx_ids = [okrxs[0].okrx_id]
-  },
-  { immediate: true }
-)
+//  },
+ // { immediate: true }
+//)
 </script>
 <style scoped>
 ::-webkit-scrollbar {
