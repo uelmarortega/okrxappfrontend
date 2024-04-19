@@ -38,7 +38,7 @@
               Frequency
             </th>
             <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
-              Time
+              Time Slot
             </th>
             <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center font-bold text-base">
               Action Today
