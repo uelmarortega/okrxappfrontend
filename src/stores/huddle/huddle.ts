@@ -24,7 +24,7 @@ export const huddleStore = defineStore('huddle', () => {
       if (huddle.current_huddle_user) {
         huddleUserStore().insert(huddle.current_huddle_user)
       }
-      if(huddle.auth_huddle_user) {
+      if (huddle.auth_huddle_user) {
         huddleUserStore().insert(huddle.auth_huddle_user)
       }
       if (huddle.video_room) {
@@ -66,6 +66,6 @@ export const huddleStore = defineStore('huddle', () => {
   return {
     ...crud,
     entries: crud.entries as Ref<Huddle[]>,
-    listen
+    listen,
   }
 })
