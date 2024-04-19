@@ -32,8 +32,9 @@ import { okrxDisplayStore } from '@/stores/okrx/okrx_display'
 import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
 // relative components
 import Okrx from './components/Okrx/index.vue'
+// enum
+import OkrxDisplayType from '@/enum/modules/okrx/OkrxDisplayType'
 //types
-import type { OkrxDisplayType } from '@/types/Okrx/OkrxDisplayType'
 import type { OkrxDisplay } from '@/types/Okrx/OkrxDisplay'
 
 const props = defineProps({
