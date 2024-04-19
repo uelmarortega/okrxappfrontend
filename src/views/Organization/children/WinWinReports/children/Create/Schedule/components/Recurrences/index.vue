@@ -2,7 +2,7 @@
   <div>
     <div class="flex pt-3">
       <div>
-        Is Recurring
+        Recurrences
       </div>
       <YesNoToggle class="ml-2" v-model="form.is_win_win_recurring" />
     </div>
@@ -12,23 +12,22 @@
       <div class="text-sm text-gray-500">
         This will only be saved if you click the "Initiate WIN:WIN Agreement" button.
       </div>
-      <div v-if="isChoosingOptions && sortRecurrences.length == 0" class="mt-3">
+      <div v-if="form.recurrences_format == null" class="mt-3">
         <div class="mb-2 text-gray-500">
           Select an Option:
         </div>
 
         <div class="flex gap-3">
-          <div @click="create135" class="cursor-pointer border rounded p-2 hover:text-primary">
+          <div @click="create135" class="flex-1 cursor-pointer border rounded p-2 hover:text-primary">
             <div>
-              End of Months 1, 3, 5
+              End of Months 1, 3, 5 Review
             </div>
             <div class="text-sm">
-              Conduct WIN:WIN Reviews at the
-              end of months 1, 3 and 5.
+              New Team Member will have WIN:WIN Reviews at the end of months 1, 3, and 5 from his employment date.
             </div>
           </div>
 
-          <div @click="chooseSpecificDates" class="cursor-pointer border rounded p-2 hover:text-primary">
+          <div @click="chooseSpecificDates" class="flex-1 cursor-pointer border rounded p-2 hover:text-primary">
             <div>
               Specific Dates
             </div>
@@ -42,19 +41,25 @@
       <div class="mt-3" v-else>
         <div class="inline-block mr-2 mb-2 align-text-top"
           v-if="form.start_date && form.period_start_date && form.period_end_date">
-          <Item notRemovable :form="form" :startDate="form.start_date" :period-start-date="form.period_start_date"
+          <Item :isAutoFilled="false" :form="form"
+            :startDate="form.start_date" :period-start-date="form.period_start_date"
             :period-end-date="form.period_end_date" @updated="handleInitialOccurrenceUpdate" />
         </div>
 
         <div class="inline-block mr-2 mb-2 align-text-top" v-for="recurrence in sortRecurrences"
           :key="recurrence.start_date">
-          <Item :form="form" :startDate="recurrence.start_date" :period-start-date="recurrence.period_start_date"
-            :period-end-date="recurrence.period_end_date" @removed="handleRemoved(recurrence)"
+          <Item :editable="form.recurrences_format != '1-3-5'" :form="form" :startDate="recurrence.start_date"
+            :period-start-date="recurrence.period_start_date" :period-end-date="recurrence.period_end_date"
+            @removed="handleRemoved(recurrence)"
             @updated="$evt => handleEdited({ temp_id: recurrence.temp_id, ...$evt })" :tempId="recurrence.temp_id" />
         </div>
 
-        <div class="inline-block mr-2 mb-2 align-text-top">
+        <div v-if="form.recurrences_format != '1-3-5'" class="inline-block mr-2 mb-2 align-text-top">
           <AddItem :form="form" />
+        </div>
+
+        <div @click="undoRecurrencesFormat" class="text-gray-500 text-sm underline cursor-pointer">
+          Back to select a different option
         </div>
       </div>
     </div>
@@ -85,7 +90,6 @@ const props = defineProps({
 })
 
 // refs
-const isChoosingOptions = ref(true)
 const employmentDateModal = ref<InstanceType<typeof EmploymentDateModal>>()
 const editInitialOccurrence = ref<InstanceType<typeof OccurrenceModal>>()
 
@@ -108,7 +112,7 @@ function createRandomString(num: number) {
 function create135() {
   employmentDateModal.value?.show()
     .then(() => {
-      isChoosingOptions.value = false
+      props.form.recurrences_format = '1-3-5'
       props.form.recurrences = []
 
       let end_of_first_month = endOfMonth(parseISO(props.form.employment_date))
@@ -142,15 +146,16 @@ function correctWeekday(date: Date) {
   return date
 }
 function chooseSpecificDates() {
+  props.form.recurrences_format = 'specific_dates'
   if (initialOccurrence.value.start_date && initialOccurrence.value.period_start_date && initialOccurrence.value.period_end_date) {
-    isChoosingOptions.value = false
+    // 
   } else {
     editInitialOccurrence.value?.show()
       .then((occurrence: any) => {
         props.form.start_date = occurrence.start_date
         props.form.period_start_date = occurrence.period_start_date
         props.form.period_end_date = occurrence.period_end_date
-        isChoosingOptions.value = false
+        props.form.recurrences_format = 'specific_dates'
       })
   }
 }
@@ -167,5 +172,9 @@ function handleEdited(occurrence: any) {
 }
 function handleInitialOccurrenceUpdate(occurrence: any) {
   props.form.update(occurrence)
+}
+function undoRecurrencesFormat() {
+  props.form.recurrences_format = null
+  props.form.recurrences = []
 }
 </script>
