@@ -58,8 +58,10 @@
           <AddItem :form="form" />
         </div>
 
-        <div @click="undoRecurrencesFormat" class="text-gray-500 text-sm underline cursor-pointer">
-          Back to select a different option
+        <div>
+          <span @click="undoRecurrencesFormat" class="text-gray-500 text-sm underline cursor-pointer">
+            Back to select a different option
+          </span>
         </div>
       </div>
     </div>
