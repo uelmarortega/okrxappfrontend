@@ -10,7 +10,7 @@
       <BrainstormSelector ref="userBrainstorm"
        :okrxDisplayableId="huddle.huddle_id" 
        :okrxDisplayableType="'huddle'" class="mt-4"
-       :okrxDisplayType="'user'"
+       :okrxDisplayType="OKrxDisplayType.User"
        :owner-id="currentUser.user_id"
         :form="form" :paginated="true"/>
     </div>
@@ -32,6 +32,8 @@ import BrainstormSelector from '@/views/Organization/children/Huddles/children/D
 //type
 import type { User } from '@/types/User/User';
 import type { Huddle } from '@/types/Huddle/Huddle';
+//enum
+import OKrxDisplayType from '@/enum/modules/okrx/OkrxDisplayType'
 
 const props = defineProps({
   form: {

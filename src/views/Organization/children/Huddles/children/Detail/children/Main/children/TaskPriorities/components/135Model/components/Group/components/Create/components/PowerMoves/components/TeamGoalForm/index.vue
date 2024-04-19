@@ -18,7 +18,7 @@
       <BrainstormSelector ref="huddleBrainstorm" 
       :okrxDisplayableId="currentHuddle.huddle_id" 
       :okrxDisplayableType="'huddle'" class="mt-4"
-       :okrxDisplayType="'team'"
+       :okrxDisplayType="OKrxDisplayType.Team"
         :form="form" :paginated="true"/>
     </div>
     <div v-else class="p-3 text-muted text-center">
@@ -37,6 +37,7 @@ import { ref, type PropType, onMounted } from 'vue'
 import HuddleSearchSelect from '@/components/atomic-design/molecules/HuddleSearchSelect.vue'
 import BrainstormSelector from '@/views/Organization/children/Huddles/children/Detail/children/Main/children/TaskPriorities/components/135Model/components/Group/components/Create/components/PowerMoves/components/BrainstormSelector/index.vue'
 import type { Huddle } from '@/types/Huddle/Huddle';
+import OKrxDisplayType from '@/enum/modules/okrx/OkrxDisplayType'
 
 const props = defineProps({
   form: {
