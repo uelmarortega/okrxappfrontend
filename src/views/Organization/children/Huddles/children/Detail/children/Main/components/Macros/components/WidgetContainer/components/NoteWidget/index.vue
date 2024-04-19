@@ -77,7 +77,7 @@ const isNewNote = ref(false)
 const isKeepNoteArchiveExpanded = computed(() => noteStore().isKeepNoteArchiveExpanded)
 function handlePrivacyChange() {
   setTimeout(() => {
-    Cookies.set('note_privacy', 'shared') // always set the cookies to shared
+    Cookies.set('note_huddle_privacy', privacy.value)
   }, 100);
 }
 
@@ -99,7 +99,7 @@ function toggleNewNote(data: boolean) {
 }
 
 onMounted(() => {
-  privacy.value = Cookies.get('note_privacy') as NotePrivacy || NotePrivacy.Shared
+  privacy.value = Cookies.get('note_huddle_privacy') as NotePrivacy || NotePrivacy.Shared
 })
 
 
