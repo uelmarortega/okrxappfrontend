@@ -136,7 +136,7 @@ watch(
   async () => {
     await okrxStore().listen(props.okrxableId, props.okrxableType)
     if(props.paginated){
-      if(okrxs.value.length === 0){
+      if(items.value.length === 0){
         fetch()
       }
     }else{
