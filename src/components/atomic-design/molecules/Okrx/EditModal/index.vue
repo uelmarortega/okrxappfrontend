@@ -72,7 +72,8 @@
 import { computed, ref, type PropType } from 'vue'
 
 // composables
-import useFullNamePreview from '@/composables/utils/Okrx/Lag/useFullNamePreview'
+import useFullNamePreviewLag from '@/composables/utils/Okrx/Lag/useFullNamePreview'
+import useFullNamePreviewLead from '@/composables/utils/Okrx/Lead/useFullNamePreview'
 
 // types
 import type { Okrx } from '@/types/Okrx/Okrx'
@@ -88,6 +89,7 @@ import Settings from './components/Settings/index.vue'
 import Connections from './components/Connections/index.vue'
 import Footer from './components/Footer.vue'
 import OkrxType from '@/enum/modules/okrx/OkrxType'
+import ScoreboardType from '@/enum/modules/okrx/ScoreboardType'
 
 const props = defineProps({
   okrx: {
@@ -104,7 +106,13 @@ const view = ref<'status' | 'waypoints' | 'description' | 'settings' | 'connecti
 
 // computed
 const objectiveState = computed(() => props.okrx.type === OkrxType.Okr ? props.okrx.objective_statement : props.okrx.xfactor_statement)
-const fullNamePreview = computed(() => useFullNamePreview().getFullNamePreview(props.okrx))
+const fullNamePreview = computed(() => {
+  if (props.okrx.scoreboard_type === ScoreboardType.Lag) {
+    return useFullNamePreviewLag().getFullNamePreview(props.okrx)
+  } else if (props.okrx.scoreboard_type === ScoreboardType.Lead) {
+    return useFullNamePreviewLead().getFullNamePreview(props.okrx)
+  }
+})
 
 // methods
 function show(_view: typeof view.value = 'status') {
