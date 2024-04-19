@@ -44,18 +44,16 @@ import { useRouter } from 'vue-router'
 const router = useRouter()
 
 const menus = [
-  { route: 'settings.general', label: 'General' },
-  { route: 'settings.roles', label: 'Roles and Permissions' },
-  { route: 'settings.macro_instructions', label: 'Macro Instructions' },
-  { route: 'settings.reels', label: 'Video Reels' },
-  { route: 'settings.frameworks', label: 'Frameworks' },
+  { route: 'settings.general', label: 'General', admin_access: true },
+  { route: 'settings.roles', label: 'Roles and Permissions', admin_access: true },
+  { route: 'settings.macro_instructions', label: 'Macro Instructions', admin_access: true },
+  { route: 'settings.reels', label: 'Video Reels', admin_access: true },
+  { route: 'settings.frameworks', label: 'Frameworks', admin_access: true },
   { route: 'settings.integration', label: 'Integration', admin_access: false },
 ]
 
 onBeforeMount(() => {
-  if (usePermission().isAdmin()) {
-    router.push({ name: 'settings.general' })
-  } else {
+  if (!usePermission().isAdmin()) {
     router.push({ name: 'settings.integration' })
   }
 })

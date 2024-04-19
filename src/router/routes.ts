@@ -1123,6 +1123,7 @@ export default <RouteRecordRaw[]>[
         meta: { label: 'Settings' },
         name: 'settings',
         component: () => import('@/views/Organization/children/Settings/index.vue'),
+        redirect: { name: 'settings.general' },
         children: [
           {
             path: 'general',

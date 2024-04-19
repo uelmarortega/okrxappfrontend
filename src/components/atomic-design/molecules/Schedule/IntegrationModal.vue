@@ -37,7 +37,7 @@ import { Spinner } from 'flowbite-vue'
 
 // store
 import { authStore } from '@/stores/auth'
-import { scheduleIntegrationStore } from '@/stores/schedule/schedule_integrations'
+import { scheduleIntegrationStore } from '@/stores/schedule/schedule_integration'
 
 //util
 import { computed, ref} from 'vue'
@@ -92,9 +92,6 @@ function sendToMicrosoftCalendar() {
             'provider': 'microsoft'
           })
         )
-        .then((scheduleIntegration: any) => {
-          scheduleIntegrationStore().entries.push(scheduleIntegration)
-        })
         .finally(() => is_busy.value = false)
       Swal.close()
     }
@@ -118,9 +115,6 @@ function removeFromMicrosoftCalendar() {
       if (microsoft_event.value) {
         scheduleIntegrationStore()
           .delete(microsoft_event.value.schedule_integration_id)
-          .then(() => {
-            scheduleIntegrationStore().entries = scheduleIntegrationStore().entries.filter(entry => entry.schedule_integration_id !== microsoft_event.value?.schedule_integration_id)
-          })
           .finally(() => is_busy.value = false)
       }
       Swal.close()
