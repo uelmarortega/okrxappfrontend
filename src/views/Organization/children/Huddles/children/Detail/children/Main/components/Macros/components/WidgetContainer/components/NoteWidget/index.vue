@@ -70,7 +70,7 @@ const privacyOptions = [
   { label: 'Shared', value: NotePrivacy.Shared }
 ]
 
-const privacy = ref<NotePrivacy>(NotePrivacy.Private)
+const privacy = ref<NotePrivacy>(NotePrivacy.Shared)
 const isNewNote = ref(false)
 
 // @ts-ignore
