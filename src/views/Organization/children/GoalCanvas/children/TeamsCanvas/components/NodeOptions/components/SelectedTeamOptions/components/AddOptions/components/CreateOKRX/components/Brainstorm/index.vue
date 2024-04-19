@@ -1,0 +1,143 @@
+<template>
+    <div v-if="isLoading" class="animate-pulse flex space-x-4">
+      <div class="flex-1 p-3">
+        <div class="space-y-3">
+          <div class="h-2 bg-slate-300 rounded"></div>
+          <div class="grid grid-cols-3 gap-4">
+            <div class="h-2 bg-slate-300 rounded col-span-2"></div>
+            <div class="h-2 bg-slate-200 rounded col-span-1"></div>
+          </div>
+          <div class="h-2 bg-slate-300 rounded"></div>
+        </div>
+      </div>
+    </div>
+    <div class="relative" :style="{ opacity: isSorting ? '0.6' : '1' }" v-else>
+      <Draggable class="relative min-h-[20px]" :list="okrxs" @sorted="handleSorted" :group="sortGroup" handleButtonTop="5px"
+        identifier-field="okrx_id">
+        <template v-slot:body="{ item }">
+          <Okrx :okrx="item" :stateFilter="stateFilter" :isIncludeRetired="isIncludeRetired" :readOnly="readOnly"
+            :mode="mode" />
+        </template>
+      </Draggable>
+      <Create v-if="!readOnly" ref="create" :okrxableId="okrxableId" :okrxableType="okrxableType"
+        :order="(okrxs[okrxs.length - 1]?.order || 0) + 1" />
+  
+      <!-- overlay when sorting is in-progress -->
+      <div v-if="isSorting" class="absolute w-full h-full top-0 left-0 z-10 cursor-wait"></div>
+    </div>
+  </template>
+  <script setup lang="ts">
+  // npm dependencies
+  import { computed, ref, watch, type PropType } from 'vue'
+  
+  // store
+  import { okrxStore } from '@/stores/okrx/okrx'
+  
+  // common components
+  import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
+  
+  // relative components
+  import Okrx from '@/components/atomic-design/molecules/Okrx/Brainstorm/components/Okrx/index.vue'
+  import Create from '@/components/atomic-design/molecules/Okrx/Brainstorm/components/Create.vue'
+  import Status from '@/enum/modules/okrx/Status'
+  import useOkrxSort from '@/composables/utils/Okrx/useOkrxSort'
+  
+  const props = defineProps({
+    okrxableId: {
+      type: Number,
+      required: true
+    },
+    okrxableType: {
+      type: String,
+      required: true
+    },
+    query: {
+      type: Object,
+      default: () => ({})
+    },
+    stateFilter: {
+      type: Function,
+    },
+    isIncludeRetired: {
+      type: Boolean,
+      default: false
+    },
+    readOnly: {
+      type: Boolean
+    },
+    mode: {
+      type: String as PropType<'okrx' | 'okrx-display-team' | 'okrx-display-user'>,
+      default: 'okrx'
+    },
+  })
+  
+  // state
+  const isLoading = ref(true)
+  const create = ref<typeof Create>()
+  const isSorting = ref(false)
+  const isFocusAfterLoaded = ref(false)
+  
+  // computed
+  const sortGroup = computed(() => {
+    switch (props.mode) {
+      case 'okrx':
+        return 'okr'
+      case 'okrx-display-team':
+        return { name: 'okrx-display-team', pull: 'clone', put: false }
+      case 'okrx-display-user':
+        return { name: 'okrx-display-user', pull: 'clone', put: false }
+      default:
+        return
+    }
+  })
+  const okrxs = computed(() =>
+    okrxStore()
+      .entries.filter((entry: any) => {
+        let match = entry.okrxable_id === props.okrxableId &&
+          entry.okrxable_type === props.okrxableType &&
+          entry.type === 'okr'
+  
+        if (!props.isIncludeRetired) {
+          match = match && entry.status !== Status.Retired
+        }
+  
+        if (props.stateFilter) {
+          match = match && props.stateFilter(entry)
+        }
+  
+        return match
+      })
+      .sort((a: any, b: any) => a.order - b.order)
+  )
+  
+  // function
+  async function handleSorted(data: Array<any>) {
+    isSorting.value = true
+    await useOkrxSort().sort(data, props.okrxableId, props.okrxableType)
+    isSorting.value = false
+  }
+  
+  // create
+  function focusCreate() {
+    if (create.value) {
+      create.value.focus()
+    } else {
+      isFocusAfterLoaded.value = true
+    }
+  }
+  
+  defineExpose({
+    focusCreate
+  })
+  
+  // watch
+  watch(
+    () => [props.okrxableId, props.okrxableType],
+    async () => {
+      await okrxStore().listen(props.okrxableId, props.okrxableType)
+      isLoading.value = false
+    },
+    { immediate: true }
+  )
+  </script>
+  

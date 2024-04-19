@@ -11,7 +11,7 @@
     </div>
   </div>
   <!-- status filter -->
-  <FilterByStatus class="mr-3" @status-selected="handleStatus" />
+  <FilterByStatus @status-selected="handleStatus" />
 </template>
 
 <script setup lang="ts">

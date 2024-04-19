@@ -39,7 +39,7 @@
 </template>
 <script setup lang="ts">
 //npm
-import { computed } from 'vue';
+import { computed,onMounted} from 'vue';
 import { parseISO } from 'date-fns';
 
 // common components
@@ -77,5 +77,10 @@ function setSelectedQuarter(quarter:any){
   goalCanvasStore().selectedQuarter = quarter
 }
 
+onMounted(() => {
+  if(!goalCanvasStore().selectedYear){
+    goalCanvasStore().selectedYear = new Date().getFullYear()
+  }
+})
 
 </script>
