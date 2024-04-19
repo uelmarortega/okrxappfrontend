@@ -112,6 +112,7 @@ const fullNamePreview = computed(() => {
   } else if (props.okrx.scoreboard_type === ScoreboardType.Lead) {
     return useFullNamePreviewLead().getFullNamePreview(props.okrx)
   }
+  return
 })
 
 // methods
