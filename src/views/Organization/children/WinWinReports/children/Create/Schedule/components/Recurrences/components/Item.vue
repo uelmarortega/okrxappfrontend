@@ -3,10 +3,10 @@
     <div class="mb-2 flex">
       <div>{{ useDateFormatter().formatDate(startDate) }}</div>
       <div class="ml-auto">
-        <button @click="edit" v-tippy="'Edit'" type="button" class="px-1 hover:text-primary">
+        <button v-if="editable" @click="edit" v-tippy="'Edit'" type="button" class="px-1 hover:text-primary">
           <Fa :icon="['fal', 'pen']" />
         </button>
-        <button v-if="!notRemovable" @click="remove" v-tippy="'Remove'" type="button" class="px-1 hover:text-danger">
+        <button v-if="editable" @click="remove" v-tippy="'Remove'" type="button" class="px-1 hover:text-danger">
           <Fa :icon="['fal', 'trash-alt']" />
         </button>
       </div>
@@ -18,7 +18,7 @@
       {{ useDateFormatter().formatDate(periodStartDate) }} - {{ useDateFormatter().formatDate(periodEndDate) }}
     </div>
 
-    <OccurrenceModal :tempId="tempId" :form="form" :isAutoFilled="!notRemovable" :occurrence="{ start_date: startDate, period_start_date: periodStartDate, period_end_date: periodEndDate }" ref="editInitialOccurrence" />
+    <OccurrenceModal :tempId="tempId" :form="form" :isAutoFilled="isAutoFilled" :occurrence="{ start_date: startDate, period_start_date: periodStartDate, period_end_date: periodEndDate }" ref="editInitialOccurrence" />
   </div>
 </template>
 <script setup lang="ts">
@@ -54,8 +54,12 @@ defineProps({
     type: String,
     required: true
   },
-  notRemovable: {
+  editable: {
     type: Boolean
+  },
+  isAutoFilled: {
+    type: Boolean,
+    default: true
   },
 })
 

@@ -108,7 +108,7 @@ const previousOccurrence = computed(() => {
     }
   }
 
-  if (props.form.start_date && props.form.period_start_date && props.form.period_end_date && props.tempId) {
+  if (props.form.start_date && props.form.period_start_date && props.form.period_end_date) {
     return {
       start_date: props.form.start_date,
       period_start_date: props.form.period_start_date,
@@ -149,7 +149,7 @@ defineExpose({
 })
 
 watch(() => localForm.value.start_date, () => {
-  console.log(props.isAutoFilled)
+  console.log(props.isAutoFilled, previousOccurrence.value)
   if (previousOccurrence.value && props.isAutoFilled) {
     localForm.value.period_start_date = format(addDays(parseISO(previousOccurrence.value.period_end_date), 1), 'yyyy-MM-dd')
     localForm.value.period_end_date = localForm.value.start_date
