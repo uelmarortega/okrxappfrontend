@@ -3,6 +3,7 @@ import useCrud from '@/composables/pinia/useCrud'
 
 import { defineStore } from 'pinia'
 import { authStore } from '../auth'
+import useKeepNoteWidget from '@/composables/pinia/Note/useKeepNoteWidget'
 import type { Note } from '@/types/Note/Note'
 
 export const noteStore = defineStore('note', () => {
@@ -39,6 +40,7 @@ export const noteStore = defineStore('note', () => {
   return {
     ...crud,
     entries: crud.entries.value as Note[],
-    listen
+    listen,
+    ...useKeepNoteWidget()
   }
 })
