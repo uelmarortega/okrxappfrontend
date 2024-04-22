@@ -109,12 +109,11 @@ function fetchReportOut() {
 
 function handleDelete() {
   Swal.fire({
-    title: 'Delete Report Out',
-    text: 'Are you sure?',
+    title: `You are about to archive ${form.value.name}.`,
+    text: 'This Report Out will be archived and can be restored later.',
     icon: 'warning',
     showCancelButton: true,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
+    confirmButtonColor: '#ffa953',
     confirmButtonText: 'Confirm',
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading()
