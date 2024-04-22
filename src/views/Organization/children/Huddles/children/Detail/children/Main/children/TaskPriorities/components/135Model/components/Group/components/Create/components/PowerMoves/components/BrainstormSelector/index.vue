@@ -12,10 +12,10 @@
     </div>
   </div>
   <div  ref="scrollbar" v-else class="h-[600px] overflow-y-auto" :class="{' mt-1 ' : paginated}">
-    <Draggable class="relative min-h-[20px] mr-4" :list="displayableOkrxDisplays" @sorted="handleSorted" :group="'okrx'" handleButtonTop="5px"
+    <Draggable class="relative min-h-[20px] mr-4" :list="okrxDisplays" @sorted="handleSorted" :group="'okrx'" handleButtonTop="5px"
       identifier-field="okrx_id" hideHandle>
       <template v-slot:body="{ item }">
-        <Okrx :OkrxDisplay="item" :stateFilter="stateFilter" :isIncludeRetired="isIncludeRetired" :readOnly="readOnly"
+        <Okrxs :OkrxDisplay="item" :stateFilter="stateFilter" :isIncludeRetired="isIncludeRetired" :readOnly="readOnly"
           :form="form" />
       </template>
     </Draggable>
@@ -31,11 +31,12 @@ import { okrxDisplayStore } from '@/stores/okrx/okrx_display'
 // common components
 import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
 // relative components
-import Okrx from './components/Okrx/index.vue'
+import Okrxs from './components/Okrx/index.vue'
 // enum
 import OkrxDisplayType from '@/enum/modules/okrx/OkrxDisplayType'
 //types
 import type { OkrxDisplay } from '@/types/Okrx/OkrxDisplay'
+import type { Okrx } from '@/types/Okrx/Okrx'
 
 const props = defineProps({
   okrxDisplayableId: {
@@ -83,56 +84,42 @@ const isLoading = ref(false)
 const scrollbar = ref<HTMLElement | null>(null)
 
 // computed
-const okrxDisplays = computed(() => okrxDisplayStore().entries.filter((okrx_display: OkrxDisplay) => {
-  let matched =
-    okrx_display.okrx_displayable_id === props.okrxDisplayableId &&
-    okrx_display.okrx_displayable_type === props.okrxDisplayableType &&
-    okrx_display.type === props.okrxDisplayType
+const okrxDisplays = computed(() => {
+  let okrx_displays = okrxDisplayStore().entries.filter((okrx_display: OkrxDisplay) => {
+    let matched =
+      okrx_display.okrx_displayable_id === props.okrxDisplayableId &&
+      okrx_display.okrx_displayable_type === props.okrxDisplayableType &&
+      okrx_display.type === props.okrxDisplayType
 
-  if (props.ownerId) {
-    matched = matched && okrx_display.owner_id === props.ownerId
-  }
+    if (props.ownerId) {
+      matched = matched && okrx_display.owner_id === props.ownerId
+    }
 
-  return matched
-}).sort((a, b) => a.order - b.order))
-
-const displayableOkrxDisplays = computed(() => {
-  let okrx_displays: any = okrxDisplays.value
-
+    return matched
+  })
   let child_items: number[] = []
 
   okrx_displays = okrx_displays.map((okrx_display: OkrxDisplay) => {
-    const okrx = okrxStore().entries.find(
-      (okrx) => okrx.okrx_id === okrx_display.okrx_id
-    )
-
-    // find parent
-    if (okrx_displays.find((i: any) => i.okrx_id === okrx?.parent_id)) {
-      child_items.push(okrx_display.okrx_display_id)
-      return
-    }
-
     const children = okrx_displays
       .map((_okrx_display: OkrxDisplay) => {
-   
-
-        const _okrx = okrxStore().entries.find(
-          (i) => i.okrx_id === _okrx_display.okrx_id
+        const okrx = okrxStore().entries.find(
+          (okrx) => okrx.okrx_id === _okrx_display.okrx_id
         )
 
-        if (_okrx?.parent_id === okrx_display.okrx_id) {
+        if (okrx?.parent_id === okrx_display.okrx_id) {
           child_items.push(_okrx_display.okrx_display_id)
           return {
             ..._okrx_display,
-            okrx: _okrx
+            okrx: okrx
           }
         }
       })
-      .filter((i: any) => i != undefined)
+      .filter((i) => i !== undefined)
+      .sort((a: any, b: any) => a.order - b.order)
 
     return {
       ...okrx_display,
-      okrx,
+      okrx: okrxStore().entries.find((okrx: Okrx) => okrx.okrx_id === okrx_display.okrx_id),
       children
     } as OkrxDisplay
   })
@@ -140,11 +127,10 @@ const displayableOkrxDisplays = computed(() => {
   return okrx_displays
     .filter((okrx_display: OkrxDisplay) => {
       // @ts-ignore
-      return okrx_display && child_items.indexOf(okrx_display.okrx_display_id) === -1
+      return child_items.indexOf(okrx_display.okrx_display_id) === -1
     })
+    .sort((a, b) => a.order - b.order)
 })
-
-console.log(displayableOkrxDisplays.value)
 
 
 function fetch() {
@@ -161,8 +147,7 @@ function fetch() {
       },
       use_fetch_history: true
     })
-    .then((data) => {
-      console.log(data)
+    .then(() => {
       isLoading.value = false
       nextTick(() => {
         /* @ts-ignore */
