@@ -35,6 +35,8 @@
           <InputMinute v-model="form.reminder_minutes" />
         </div>
       </div>
+
+      <Integration v-model="form.send_to_microsoft_teams" />
     </div>
   </div>
 </template>
@@ -45,6 +47,7 @@ import TimeSelect from '@/components/atomic-design/molecules/TimeSelect.vue'
 import InputMinute from '@/components/atomic-design/molecules/InputMinute.vue'
 import Frequency from '@/components/atomic-design/molecules/Frequency.vue'
 import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
+import Integration from '@/components/atomic-design/molecules/Schedule/Integration.vue'
 
 defineProps({
   form: {

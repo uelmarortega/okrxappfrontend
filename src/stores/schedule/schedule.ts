@@ -12,6 +12,7 @@ import { winWinReportStore } from '../win_win/win_win_report'
 import { retrospectiveStore } from '../retrospective/retrospective'
 import { reportOutStore } from '../report_out/report_out'
 import { authStore } from '../auth'
+import { scheduleIntegrationStore } from './schedule_integration'
 
 export const scheduleStore = defineStore('schedule', () => {
   const crud = useCrud({
@@ -43,6 +44,10 @@ export const scheduleStore = defineStore('schedule', () => {
 
       if (schedule.report_out) {
         reportOutStore().insert(schedule.report_out)
+      }
+
+      if (schedule.schedule_integrations) {
+        scheduleIntegrationStore().merge(schedule.schedule_integrations)
       }
     }
   })

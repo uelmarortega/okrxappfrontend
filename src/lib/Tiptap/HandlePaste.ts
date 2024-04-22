@@ -10,13 +10,13 @@ export default function handlePaste(view: any, event: any, slice: any, placehold
     const decor = placeholderPlugin.getState(state)
 
     crawlObjectInObject(decor, id)
-
     console.log(object_found, decor)
 
     return object_found
   }
 
   if (event.clipboardData?.items[0]) {
+ 
     // A fresh object to act as the ID for this upload
     const id = MakeId(5)
     console.log(id)
@@ -25,12 +25,14 @@ export default function handlePaste(view: any, event: any, slice: any, placehold
     let file = event.clipboardData?.items[0] // the dropped file
     // read the clipboard item or file
     file = file.getAsFile()
-
+   
     const reader = new FileReader()
     reader.onload = () => {
+      fileStore().fileStatus = 'uploading'
       const size = parseFloat((file.size / 1024 / 1024).toFixed(4)) // get the file size in MB
-
+     
       if ((file.type === 'image/jpeg' || file.type === 'image/png') && size < 10) {
+       
         const file_id = fileId()
         addEventHandler(view, file_id)
 
@@ -100,6 +102,7 @@ export default function handlePaste(view: any, event: any, slice: any, placehold
                     loadImage(import.meta.env.VITE_BACKEND_URL + response.route)
                     .finally(() => {
                       view.dom.editor.setEditable(true)
+                     
                       view.dispatch(
                         view.state.tr
                           .replaceWith(pos.spec.pos, pos.spec.pos, node)
@@ -117,15 +120,17 @@ export default function handlePaste(view: any, event: any, slice: any, placehold
                 removeEventHandler(view, file_id)
               })
           }
+    
         }
       } else {
         window.alert('Images need to be in jpg or png format and less than 10mb in size.')
       }
-    }
-    reader.readAsDataURL(file)
 
+    }
+    reader.readAsDataURL(file);
     return true // handled
   }
+  //fileStore().fileStatus = null
   return false // not handled use default behaviour
 }
 
@@ -151,8 +156,10 @@ function crawlObjectInObject(data: any, id: any) {
 }
 
 function loadImage(src: string) {
+  
   const image = new Image()
   image.src = src
+  fileStore().fileStatus = null
   return new Promise((resolve, reject) => {
     image.onload = () => resolve(image)
     image.onerror = reject
