@@ -11,9 +11,9 @@
       <div class="w-[200px]">
         <list-group-item @click="view">
           <template #prefix>
-            <Fa :icon="['fad', 'trash-list']"></Fa>
+            <Fa :icon="['fad', 'archive']"></Fa>
           </template>
-          View Trash
+          View Archived
         </list-group-item>
       </div>
     </template>
