@@ -49,13 +49,11 @@ const menus = [
   { route: 'settings.macro_instructions', label: 'Macro Instructions', admin_access: true },
   { route: 'settings.reels', label: 'Video Reels', admin_access: true },
   { route: 'settings.integration', label: 'Integration', admin_access: false },
-  { route: 'settings.frameworks', label: 'Frameworks', admin_access: true  },
+  { route: 'settings.frameworks', label: 'Frameworks', admin_access: true },
 ]
 
 onBeforeMount(() => {
-  if (usePermission().isAdmin()) {
-    router.push({ name: 'settings.general' })
-  } else {
+  if (!usePermission().isAdmin()) {
     router.push({ name: 'settings.integration' })
   }
 })
