@@ -15,7 +15,7 @@
 
     <!-- items -->
     <div class="py-3">
-      <Item :item="item" v-for="item in topChallenges" :key="Item.id" @updated="handleUpdated"
+      <Item :item="item" v-for="item in topChallenges" :key="item.id" @updated="handleUpdated"
         @removed="handleRemoved" />
 
       <AddItem :session="session" />
