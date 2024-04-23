@@ -18,7 +18,7 @@
       <Item :item="item" v-for="item in topChallenges" :key="item.id" @updated="handleUpdated"
         @removed="handleRemoved" />
 
-      <AddItem :session="session" />
+      <AddItem :session="session" :topChallenges="topChallenges" />
     </div>
   </div>
 </template>
