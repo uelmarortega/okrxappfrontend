@@ -2,7 +2,7 @@
   <div v-if="!form.busy" @click="add" class="text-primary font-semibold cursor-pointer py-3">
     + Add More
   </div>
-  <div v-else class="flex">
+  <div v-else class="flex py-3">
     <Spinner class="mr-2" /> Adding...
   </div>
 </template>
