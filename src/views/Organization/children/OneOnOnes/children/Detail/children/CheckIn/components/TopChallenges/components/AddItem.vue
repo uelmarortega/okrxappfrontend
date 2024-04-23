@@ -33,7 +33,7 @@ const form = ref(new Form({
 function add() {
   const id = useRandomStringGenerator().createRandomString()
   form.value.meta.top_challenges = [
-    ...props.session.meta.top_challenges || [],
+    ...props.session.meta?.top_challenges || [],
     {
       id,
       top_challenge: null,
