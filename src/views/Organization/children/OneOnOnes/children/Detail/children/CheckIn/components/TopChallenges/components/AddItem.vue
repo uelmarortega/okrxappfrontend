@@ -36,22 +36,25 @@ const form = ref(new Form({
 // functions
 function add() {
   const id = useRandomStringGenerator().createRandomString()
-  form.value.meta.top_challenges = [
-    ...props.topChallenges,
-    {
-      id,
-      top_challenge: null,
-      option_opportunity: null
-    }
-  ]
+  form.value.meta = {
+    ...props.session.meta,
+    top_challenges: [
+      ...props.topChallenges,
+      {
+        id,
+        top_challenge: null,
+        option_opportunity: null
+      }
+    ]
+  }
 
   sessionStore().patch(props.session.session_id, form.value)
-  .then(() => {
-    nextTick(() => {
-      console.log(document.querySelector(`.${id}`))
-      // @ts-ignore
-      document.querySelector(`.${id}`)?.focus()
+    .then(() => {
+      nextTick(() => {
+        console.log(document.querySelector(`.${id}`))
+        // @ts-ignore
+        document.querySelector(`.${id}`)?.focus()
+      })
     })
-  })
 }
 </script>
