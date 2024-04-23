@@ -65,12 +65,15 @@ function handleUpdated(data: any) {
 
   abortController = new AbortController()
 
-  form.value.meta.top_challenges = form.value.meta.top_challenges.map((item: any) => {
-    if (item.id === data.id) {
-      return { ...item, ...data }
-    }
-    return item
-  })
+  form.value.meta = {
+    ...props.session.meta,
+    top_challenges: form.value.meta.top_challenges.map((item: any) => {
+      if (item.id === data.id) {
+        return { ...item, ...data }
+      }
+      return item
+    })
+  }
 
   sessionStore().patch(props.session.session_id, form.value, abortController, true)
 }
