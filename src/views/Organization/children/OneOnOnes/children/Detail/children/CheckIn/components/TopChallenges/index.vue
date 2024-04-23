@@ -94,9 +94,9 @@ watch(() => props.session.meta?.top_challenges, () => {
     form.value.meta = {
       ...props.session.meta,
       top_challenges: [
-        { id: useRandomStringGenerator().createRandomString(), top_challenge: '', options_and_opportunities: '' },
-        { id: useRandomStringGenerator().createRandomString(), top_challenge: '', options_and_opportunities: '' },
-        { id: useRandomStringGenerator().createRandomString(), top_challenge: '', options_and_opportunities: '' },
+        { id: useRandomStringGenerator().createRandomString(), top_challenge: '', option_opportunity: '' },
+        { id: useRandomStringGenerator().createRandomString(), top_challenge: '', option_opportunity: '' },
+        { id: useRandomStringGenerator().createRandomString(), top_challenge: '', option_opportunity: '' },
       ],
     }
   } else {
