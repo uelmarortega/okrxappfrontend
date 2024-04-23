@@ -8,8 +8,8 @@
 // npm dependencies
 import { onMounted, ref, watch } from 'vue'
 
-const props = defineProps(['modelValue', 'debounce', 'placeholder'])
-const emits = defineEmits(['update:modelValue'])
+const props = defineProps(['modelValue', 'debounce', 'placeholder', 'emitChangeOnModelUpdate'])
+const emits = defineEmits(['update:modelValue', 'change'])
 
 // states
 const textarea = ref<HTMLElement>()
@@ -22,6 +22,7 @@ const handleInput = (value: any) => {
 
     debounceTimeout = setTimeout(() => {
       emits('update:modelValue', value)
+      emits('change')
     }, props.debounce)
   } else {
     emits('update:modelValue', value)
