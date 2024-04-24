@@ -1,5 +1,5 @@
 <template>
-  <div class="absolute w-full h-full bg-white rounded border flex flex-col">
+  <div class="absolute w-full min-h-full bg-white rounded border flex flex-col">
     <div class="border-b p-3 flex">
       <div class="font-semibold text-lg">Designed Future</div>
     </div>
