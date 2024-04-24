@@ -5,7 +5,7 @@
     </template>
 
     <template #default>
-      <div class="w-[150px] px-2 py-2 rounded">
+      <div class="w-[200px] px-2 py-2 rounded">
         <div class="text-left">
           <!-- @vue-ignore -->
           <UserAvatar class="inline-block mr-1 rounded-full hover:ring-2 hover:ring-green-300"
@@ -18,7 +18,13 @@
           <span class="text-warning">IN-PROGRESS</span>
         </div>
         <div v-else-if="day?.one_on_one_session?.status == 'completed'">
-          <span class="">Duration:</span> --
+          <span class="">Duration: {{
+              day?.one_on_one_session?.timers.filter((i: any) => i.timerable_id ===
+                day?.one_on_one_session?.session_id)[0]?.time_run_in_milliseconds === 0 ?
+                '--' : useDateFormatter().humanReadableTimeStringV2(day?.one_on_one_session?.timers.filter((i: any) =>
+                  i.timerable_id ===
+                  day?.one_on_one_session?.session_id)[0]?.time_run_in_milliseconds)
+            }}</span>
         </div>
         <div v-else-if="day?.one_on_one_session?.status == 'paused'" class="text-danger text-center">PAUSED</div>
         <div v-else-if="day?.one_on_one_session?.status == 'missed'" class="text-danger text-center">MISSED</div>
@@ -33,6 +39,9 @@ import { computed } from 'vue';
 
 // store
 import { sessionAttendanceStore } from '@/stores/session/session_attendance';
+
+// composables
+import { useDateFormatter } from '@/composables/utils/useDateFormatter';
 
 // common components
 import Popper from '@/components/atomic-design/atoms/Popper.vue';

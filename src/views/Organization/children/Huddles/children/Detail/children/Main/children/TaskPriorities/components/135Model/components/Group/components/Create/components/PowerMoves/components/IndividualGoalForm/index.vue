@@ -7,8 +7,12 @@
 
     <div v-if="currentUser" class="p-3">
       <label class="text-gray-600">Select from {{ currentUser.profile.first_name }}'s Scoreboard</label>
-      <BrainstormSelector ref="userBrainstorm" :okrxable-id="currentUser.user_id" okrxable-type="user" class="mt-4"
-        :form="form" />
+      <BrainstormSelector ref="userBrainstorm"
+       :okrxDisplayableId="huddle.huddle_id" 
+       :okrxDisplayableType="'huddle'" class="mt-4"
+       :okrxDisplayType="OKrxDisplayType.User"
+       :owner-id="currentUser.user_id"
+        :form="form" :paginated="true"/>
     </div>
     <div v-else class="p-3 text-muted text-center">
       <div class="p-2 border-dashed rounded bg-light">
@@ -22,10 +26,14 @@
 //npm dependencies
 import { ref, type PropType, onMounted } from 'vue'
 
-//common components
+//common components`
 import SearchSelect from '@/components/atomic-design/molecules/User/SearchSelect.vue'
-import BrainstormSelector from '@/components/atomic-design/molecules/Okrx/BrainstormSelector/index.vue'
+import BrainstormSelector from '@/components/atomic-design/molecules/Okrx/OkrxDisplays/index.vue'
+//type
 import type { User } from '@/types/User/User';
+import type { Huddle } from '@/types/Huddle/Huddle';
+//enum
+import OKrxDisplayType from '@/enum/modules/okrx/OkrxDisplayType'
 
 const props = defineProps({
   form: {
@@ -35,6 +43,11 @@ const props = defineProps({
   user: {
     type: Object as PropType<User>,
   },
+  huddle:{
+    type: Object as PropType<Huddle>,
+    required: true
+  
+  }
 })
 
 // state

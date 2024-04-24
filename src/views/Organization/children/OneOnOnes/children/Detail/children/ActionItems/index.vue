@@ -4,30 +4,20 @@
       <div class="text-lg font-semibold mb-5">Action Items</div>
 
       <div v-if="!isLoading">
-        <Draggable
-          class="relative"
-          :list="actionItems"
-          @sorted="handleSorted"
-          :group="'xfactors'"
-          handleButtonTop="5px"
-          identifier-field="okrx_id"
-        >
+        <Draggable class="relative" :list="actionItems" @sorted="handleSorted" :group="'xfactors'" handleButtonTop="5px"
+          identifier-field="okrx_id">
           <template v-slot:body="{ item }">
             <VActionItem :actionItem="item" />
           </template>
         </Draggable>
-        <CreateActionItem
-          ref="vCreate"
-          :actionable-id="session.session_id"
-          actionable-type="session"
-          :order="actionItems.length + 1"
-        />
+        <CreateActionItem ref="vCreate" :actionable-id="session.session_id" actionable-type="session"
+          :order="actionItems.length + 1" />
       </div>
       <div v-else>
         <LoaderPlaceholder />
       </div>
     </div>
-    <div v-else class="absolute-center text-center">
+    <div v-else class="text-center" :class="{ 'absolute-center': !isExport }">
       <div class="text-primary mb-3">
         <Fa :icon="['fal', 'circle-o']" class="text-[50px]" />
       </div>
@@ -70,6 +60,9 @@ const props = defineProps({
   session: {
     type: Object as PropType<Session>,
   },
+  isExport: {
+    type: Boolean
+  },
 })
 
 // state
@@ -111,9 +104,9 @@ watch(
         },
         use_fetch_history: true
       })
-      .then(() => {
-        isLoading.value = false
-      })
+        .then(() => {
+          isLoading.value = false
+        })
     }
   },
   { immediate: true }

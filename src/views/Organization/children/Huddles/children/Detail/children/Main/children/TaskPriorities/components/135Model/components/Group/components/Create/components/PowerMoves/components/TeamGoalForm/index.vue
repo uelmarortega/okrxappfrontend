@@ -15,8 +15,11 @@
 
     <div v-if="currentHuddle" class="p-3">
       <label class="text-gray-600">Select from {{ currentHuddle.name }}'s Scoreboard</label>
-      <BrainstormSelector ref="huddleBrainstorm" :okrxable-id="currentHuddle.huddle_id" okrxable-type="huddle"
-        class="mt-4" :form="form" />
+      <BrainstormSelector ref="huddleBrainstorm" 
+      :okrxDisplayableId="currentHuddle.huddle_id" 
+      :okrxDisplayableType="'huddle'" class="mt-4"
+       :okrxDisplayType="OKrxDisplayType.Team"
+        :form="form" :paginated="true"/>
     </div>
     <div v-else class="p-3 text-muted text-center">
       <div class="p-2 border-dashed rounded bg-light">
@@ -32,8 +35,9 @@ import { ref, type PropType, onMounted } from 'vue'
 
 //common components
 import HuddleSearchSelect from '@/components/atomic-design/molecules/HuddleSearchSelect.vue'
-import BrainstormSelector from '@/components/atomic-design/molecules/Okrx/BrainstormSelector/index.vue'
+import BrainstormSelector from '@/components/atomic-design/molecules/Okrx/OkrxDisplays/index.vue'
 import type { Huddle } from '@/types/Huddle/Huddle';
+import OKrxDisplayType from '@/enum/modules/okrx/OkrxDisplayType'
 
 const props = defineProps({
   form: {

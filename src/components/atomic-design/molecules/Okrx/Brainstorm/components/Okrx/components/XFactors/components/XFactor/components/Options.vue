@@ -31,8 +31,14 @@
           </template>
           Retire
         </list-group-item>
+        <list-group-item v-if="okrx.status == Status.Draft" @click="sendToParked!.show()">
+          <template #prefix>
+            <ParkingLot class="w-4 h-4 ml-[-1px]"/>
+          </template>
+          Send to Parking Lot
+        </list-group-item>
         <list-group-item
-          v-else-if="okrx.status == Status.Draft"
+          v-if="okrx.status == Status.Draft"
           @click="remove"
           class="!text-danger"
         >
@@ -52,6 +58,7 @@
     <OkrxEditModal @restored="$emit('restored')" :okrx="okrx" ref="okrxEditModal" />
     <RetireOkrxModal :okrx="okrx" ref="retireOkrxModal" />
     <RestoreOkrxModal @restored="$emit('restored')" :okrx="okrx" ref="restoreOkrxModal" />
+    <SendToParked :okrx="okrx" ref="sendToParked" /> 
   </div>
 </template>
 <script setup lang="ts">
@@ -73,6 +80,8 @@ import Status from '@/enum/modules/okrx/Status'
 import OkrxEditModal from '@/components/atomic-design/molecules/Okrx/EditModal/index.vue'
 import RetireOkrxModal from '@/components/atomic-design/molecules/Okrx/RetireOkrxModal.vue'
 import RestoreOkrxModal from '@/components/atomic-design/molecules/Okrx/RestoreOkrxModal.vue'
+import ParkingLot from '@/components/atomic-design/atoms/icons/macro/ParkingLot.vue'
+import SendToParked from '@/components/atomic-design/molecules/Okrx/Brainstorm/components/Okrx/components/SendToParked.vue'
 
 const props = defineProps({
   okrx: {
@@ -85,7 +94,7 @@ const props = defineProps({
 const retireOkrxModal = ref<typeof RetireOkrxModal>()
 const okrxEditModal = ref<typeof OkrxEditModal>()
 const restoreOkrxModal = ref<typeof RestoreOkrxModal>()
-
+const sendToParked = ref<typeof SendToParked>()
 // methods
 function editOkrx(view: string) {
   okrxEditModal.value?.show(view)
@@ -121,7 +130,7 @@ function duplicateOkrx() {
   Swal.fire({
     title: 'Duplicate OKRx',
     text: 'Do you want to duplicate this OKRx?',
-    icon: 'question',
+    iconHtml: '<img src="https://picsum.photos/100/100">',
     showCancelButton: true,
     confirmButtonColor: '#3085d6',
     cancelButtonColor: '#d33',

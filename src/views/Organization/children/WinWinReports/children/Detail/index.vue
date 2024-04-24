@@ -200,7 +200,8 @@ function fetch() {
         'videoRoom',
         'todaysSession',
         'latestSession',
-        'tsdFeedback'
+        'tsdFeedback',
+        'schedule',
       ],
       eager_load_counts: ['child'],
     })

@@ -66,6 +66,7 @@ function handleUpdate(date: Date) {
   if (date.getTime() != oneOnOneStore().currentDate.getTime()) {
     oneOnOneStore().setCurrentDate(date)
 
+    console.log("date:::", date)
 
     setSessionDateUrl('anyDay')
   }
