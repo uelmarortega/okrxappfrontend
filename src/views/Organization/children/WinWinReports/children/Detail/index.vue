@@ -14,11 +14,21 @@
                   <TeamMemberAvatar :winWinReport="winWinReport" />
                 </div>
                 <div v-if="user" class="border-l grow flex flex-col">
-                  <div class="grow p-3 border-b flex">
+                  <div class="grow p-3 border-b flex items-center">
                     <div class="text-lg font-semibold">
                       {{ user.profile?.full_name }}
                     </div>
-                    <div class="ml-auto flex items-center">
+                    <div v-if="route.name != 'win_win_report.export_preview'" class="ml-3">
+                      <!-- @vue-ignore -->
+                      <button class="py-1 px-2 text-md focus:outline-none  rounded text-center border border-[#D8DBE2]"
+                        :class="winWinReportStore().isExportPdfExpanded ? 'focus:ring-blue-300 focus:ring-2 text-white border-primary bg-primary' : 'focus:ring-gray-300 focus:ring-2 text-gray-500 border-gray-500 bg-white'"
+                        @click="expandExport()">
+                        <Fa class="mr-2" :icon="['fal', 'download']" />
+                        Export
+                      </button>
+
+                    </div>
+                    <div class="ml-auto flex items-center" v-if="route.name != 'win_win_report.export_preview'">
                       <SessionTimer class="mr-3" />
                       <CompleteWinWinVue class="mr-2" :win-win-report="winWinReport" />
                       <div>
@@ -76,19 +86,37 @@
 
             <div class="grow px-3 pb-3 flex">
               <div class="relative grow flex flex-col">
-                <div class="flex pb-3">
+                <div class="flex pb-3 items-center">
+                  <div v-if="route.name === 'win_win_report.export_preview'">
+                    <router-link :to="{ name: 'win_win_report.huddle_statistics', query: route.query }" custom
+                      v-slot="{ route, href, navigate }">
+                      <a v-tippy="{ content: 'Back to WIN:WIN', placement: 'bottom' }"
+                        class="px-2 py-1 active:ring-2 focus:ring-2 rounded mr-2" :href="href"
+                        @click="(evt) => { navigate(evt) }">
+                        <Fa :icon="['fal', 'arrow-left']" />
+                      </a>
+                    </router-link>
+                  </div>
                   <Status :status="winWinReport.status" />
                   <div class="px-3 font-semibold">
                     {{ winWinReport.name }}
                   </div>
                 </div>
                 <div class="grow relative">
-                  <router-view :winWinReport="winWinReport" />
+                  <router-view :winWinReport="winWinReport" :filterExportForm="filterExportForm" />
                 </div>
               </div>
             </div>
           </PerfectScrollbar>
         </div>
+
+
+        <!-- export macro pdf -->
+        <!-- @vue-ignore -->
+        <ExportMacro class="border-l"
+          v-if="winWinReportStore().isExportPdfExpanded || route.name === 'win_win_report.export_preview'"
+          @filter-form-export="filterExport" :winWinReport="winWinReport" />
+
       </div>
       <div class="bg-white border-l relative w-[60px]">
         <Macros :winWinReport="winWinReport" class="macros" />
@@ -103,7 +131,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 
 // composables
@@ -130,11 +158,14 @@ import TeamMemberAvatar from './components/TeamMemberAvatar.vue'
 import Facilitator from './components/Facilitator.vue'
 import SessionControls from './components/SessionControls/index.vue'
 import CompleteWinWinVue from './components/CompleteWinWin.vue'
+// @ts-ignore
+import ExportMacro from './components/Export/index.vue'
 
 // states
 const isLoaded = ref(false)
 const route = useRoute()
 const isViewable = ref()
+const filterExportForm = ref({})
 
 // computed
 const winWinReport = computed(() =>
@@ -184,8 +215,26 @@ function fetch() {
     })
 }
 
+function expandExport() {
+  // @ts-ignore
+  winWinReportStore().toggleExport()
+}
+
+function filterExport(form: any) {
+  filterExportForm.value = form
+}
+
+
 onMounted(async () => {
   winWinReportStore().listen(route.params.win_win_report_id.toString())
   fetch()
 })
+
+watch(
+  () => route.params.win_win_report_id,
+  () => {
+    // @ts-ignore
+    winWinReportStore().isExportPdfExpanded = false
+  }
+)
 </script>
