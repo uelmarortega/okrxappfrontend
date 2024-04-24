@@ -4,10 +4,10 @@
 
     <div class="relative agenda-item flex gap-3 mb-2">
       <div class="flex-1">
-        Items <span class="text-gray-500">({{ owner == 'leader' ? 'Leader' : 'Team Member'}} to complete)</span>
+        Items <span class="text-gray-500">({{ owner == 'leader' ? 'Leader' : 'Team Member' }} to complete)</span>
       </div>
       <div class="flex-1">
-        Action steps <span class="text-gray-500">({{ owner == 'leader' ? 'Team Member' : 'Leader'}} to complete)</span>
+        Action steps <span class="text-gray-500">({{ owner == 'leader' ? 'Team Member' : 'Leader' }} to complete)</span>
       </div>
     </div>
     <Draggable class="relative" :list="agendaItems" @sorted="handleSorted" :group="'agenda_items'" handleButtonTop="5px"
@@ -131,4 +131,9 @@ watch(
   },
   { immediate: true }
 )
+watch(() => agendaItems.value, (value, old) => {
+  if (value.length === 0 && old.length > 0) {
+    createEmptyAgendaItems()
+  }
+})
 </script>
