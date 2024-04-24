@@ -49,21 +49,6 @@ watch(() => props.modelValue, () => {
   resize()
 }, { immediate: true })
 
-// functions
-function resize() {
-  if (textarea.value) {
-    textarea.value.style.height = (textarea.value.scrollHeight + 2) + "px";
-  }
-}
-
-onMounted(() => {
-  resize()
-})
-
-watch(() => props.modelValue, () => {
-  resize()
-}, { immediate: true })
-
 defineExpose({
   focus: () => {
     textarea.value?.focus()
