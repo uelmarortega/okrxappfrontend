@@ -2,13 +2,9 @@
   <div class="relative agenda-item">
     <Checkbox class="absolute left-3 top-2" :agendaItem="agendaItem" />
     <RemoveBtn :agenda-item="agendaItem" class="absolute right-3 top-2 remove-btn" />
-    <FormInput
-      @change="submit"
-      :inputClass="'text-sm pl-10 ' + (agendaItem.is_checked ? 'line-through' : '')"
-      :form="form"
-      field="text"
-      placeholder="Write agenda"
-    />
+    <FormInput @change="submit"
+      :inputClass="'text-sm pl-10 agenda-input ' + (agendaItem.is_checked ? 'line-through' : '')" :form="form"
+      field="text" placeholder="Write agenda" />
   </div>
 </template>
 <script setup lang="ts">
