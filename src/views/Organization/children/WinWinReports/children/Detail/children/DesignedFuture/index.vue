@@ -4,21 +4,22 @@
       <div class="font-semibold text-lg">Designed Future</div>
     </div>
     <div class="relative grow p-4">
-      <Note title="What is your 3 year career goal?" type="three_year_career_goal" :winWinReport="winWinReport" />
-      <Note title="What is your salary goal? by when?" type="three_year_career_goal" :winWinReport="winWinReport" />
-      <Note title="What are you currently not doing that you would like " type="three_year_career_goal" :winWinReport="winWinReport" />
+      <Note class="mb-3" title="What is your 3 year career goal?" type="three_year_career_goal" :winWinReport="winWinReport" />
+      <Note class="mb-3" title="What is your salary goal? by when?" type="salary_goal" :winWinReport="winWinReport" />
+      <Note class="mb-3" :title="`What are you currently not doing that you would like to do to add value to the growth of ${organizationName} to help us help you reach your goals?`" type="value_add" :winWinReport="winWinReport" />
     </div>
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { type PropType } from 'vue';
+import { computed, type PropType } from 'vue';
 
 // custom types
 import type { WinWinReport } from '@/types/WinWinReport/WinWinReport';
 
 // relative components
 import Note from './components/Note.vue';
+import { authStore } from '@/stores/auth';
 
 defineProps({
   winWinReport: {
@@ -27,4 +28,6 @@ defineProps({
   }
 })
 
+// computed
+const organizationName = computed(() => authStore().currentOrganization?.name)
 </script>
