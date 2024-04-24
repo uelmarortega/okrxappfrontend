@@ -1,7 +1,7 @@
 <template>
   <div>
-    <Default v-if="isLoaded" class="border bg-gray-50 rounded hover:shadow-md" ref="editor" :label="title" :debounce="1000" @change="handleUpdated"
-      v-model="form.text">
+    <Default v-if="isLoaded" class="border bg-gray-50 rounded hover:shadow-md" ref="editor" :label="title"
+      :debounce="1000" @change="handleUpdated" v-model="form.text">
       <template #prependToolbar>
         <div v-if="form.busy" class="flex mr-5 items-center">
           <Spinner class="mr-2" />
@@ -15,6 +15,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { computed, ref, watch, type PropType } from 'vue';
+import { Spinner } from 'flowbite-vue';
 
 // custom types
 import type { WinWinReport } from '@/types/WinWinReport/WinWinReport';
@@ -81,9 +82,12 @@ function fetch() {
 }
 
 watch(() => props.winWinReport.win_win_report_id, () => {
-  fetch()
+  noteStore().listen(props.winWinReport.win_win_report_id, `win_win_report-${props.type}`)
+    .then(() => {
+      fetch()
+    })
 }, { immediate: true })
-watch(() => note.value, () => {
+watch(() => note.value?.text, () => {
   if (note.value) {
     form.value.text = note.value.text
   }
