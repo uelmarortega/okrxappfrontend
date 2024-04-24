@@ -1,6 +1,6 @@
 <template>
   <div class="flex flex-col relative">
-    <div v-if="editor" class="flex items-center border-b py-2 px-5">
+    <div v-if="editor" class="flex items-center border-b py-2" :class="emptyLabel ? 'justify-center' : 'px-5'">
       <div v-if="label" class="font-semibold mr-auto">{{ label }}</div>
       <div v-if="$slots.prependToolbar">
         <slot name="prependToolbar" />
@@ -91,7 +91,7 @@
           <Fa :icon="['fal', 'link']" />
         </button>
       </div>
-      <div v-if="$slots.appendToolbar" class="ml-5 flex items-center">
+      <div v-if="$slots.appendToolbar" :class="emptyLabel ? '' : 'ml-5 flex items-center'">
         <slot name="appendToolbar" />
         <span v-if="!editor.isEditable">
           <span>
@@ -111,6 +111,7 @@
 <script setup lang="ts">
 import { Dropdown, ListGroup, ListGroupItem, Spinner } from 'flowbite-vue'
 import { onBeforeUnmount, watch, onMounted, ref, computed } from 'vue'
+import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 import { Editor, EditorContent } from '@tiptap/vue-3'
 import ImageResize from 'tiptap-extension-resize-image';
 import Image from '@tiptap/extension-image';
@@ -145,7 +146,8 @@ const props = defineProps({
   },
   autoScroll: {
     type: Boolean
-  }
+  },
+  emptyLabel: Boolean,
 })
 
 // states

@@ -91,7 +91,7 @@
         </div>
       </div>
       <div class="bg-white border-l relative w-[60px]">
-        <Macros />
+        <Macros :winWinReport="winWinReport" class="macros border-l" />
       </div>
     </div>
   </div>

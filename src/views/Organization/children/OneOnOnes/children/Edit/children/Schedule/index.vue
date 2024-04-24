@@ -28,6 +28,7 @@
           </label>
           <DatePicker id="start_date" @dayClick="updateSchedule" :form="form" field="start_date" :min-date="new Date()" />
         </div>
+        <IntegrationModal :scheduleId="schedule.schedule_id"/>
       </div>
     </div>
     <CreateSchedule v-else-if="oneOnOne" :oneOnOne="oneOnOne" />
@@ -47,6 +48,7 @@ import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 import TimeSelect from '@/components/atomic-design/molecules/TimeSelect.vue'
 import Frequency from '@/components/atomic-design/molecules/Frequency.vue'
 import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
+import IntegrationModal from '@/components/atomic-design/molecules/Schedule/IntegrationModal.vue'
 
 // relative components
 import CreateSchedule from './components/CreateSchedule.vue'
