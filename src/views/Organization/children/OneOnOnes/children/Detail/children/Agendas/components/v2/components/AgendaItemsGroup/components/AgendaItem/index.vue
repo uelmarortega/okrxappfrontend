@@ -77,6 +77,7 @@ function remove() {
     }
   }).then((result) => {
     if (result.isConfirmed) {
+      // 
     }
   })
 }
