@@ -1165,6 +1165,13 @@ export default <RouteRecordRaw[]>[
               import('@/views/Organization/children/Settings/children/Roles/index.vue')
           },
           {
+            path: 'integration',
+            name: 'settings.integration',
+            meta: { label: 'Integration' },
+            component: () =>
+              import('@/views/Organization/children/Settings/children/Integration/index.vue')
+          },
+          {
             path: 'frameworks',
             name: 'settings.frameworks',
             component: () =>

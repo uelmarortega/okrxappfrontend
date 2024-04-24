@@ -1,8 +1,8 @@
 <template>
   <Popper ref="popper" trigger="click-to-toggle">
     <template #trigger>
-      <Button variant="light">
-        <span class="cursor-pointer px-1">
+      <Button color="light" class="rounded-md py-[0.4rem] px-[1rem]" size="xs">
+        <span class="cursor-pointer text-[12px]">
           <Fa :icon="['fas', 'ellipsis-v']"></Fa>
         </span>
       </Button>
@@ -11,9 +11,9 @@
       <div class="w-[200px]">
         <list-group-item @click="view">
           <template #prefix>
-            <Fa :icon="['fad', 'trash-list']"></Fa>
+            <Fa :icon="['fal', 'archive']"></Fa>
           </template>
-          View Trash
+          View Archive
         </list-group-item>
       </div>
     </template>
@@ -22,10 +22,10 @@
 <script setup lang="ts">
 // npm dependencies
 import { ListGroupItem } from 'flowbite-vue'
+import { Button } from 'flowbite-vue'
 import { useRouter } from 'vue-router';
 
 // common components
-import Button from '@/components/atomic-design/atoms/Button.vue';
 import Popper from '@/components/atomic-design/atoms/Popper.vue';
 
 const router = useRouter()

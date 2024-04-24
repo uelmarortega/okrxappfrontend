@@ -1,6 +1,6 @@
 <template>
   <div class="flex items-center justify-end">
-    <JoinBtn :sessionableId="reportOut.report_out_id" :sessionableType="Model.ReportOut" isNotRecurring
+    <JoinBtn :sessionableId="reportOut.report_out_id" :sessionableType="Model.ReportOut" isNotRecurring hideStatus
       sessionName="Report Out" />
     <router-link :to="{ name: 'report_out', params: { report_out_id: reportOut.report_out_id } }"
       class="whitespace-nowrap border px-[0.5rem] py-[0.15rem] rounded text-primary bg-white ml-2 font-medium !text-[12px]">
@@ -23,9 +23,9 @@
           </list-group-item>
           <list-group-item v-if="isAbleToDelete" @click="remove(); close();" class="border-b-0 hover:text-danger">
             <template #prefix>
-              <Fa :icon="['fal', 'trash-alt']"></Fa>
+              <Fa :icon="['fal', 'archive']"></Fa>
             </template>
-            Delete
+            Archive
           </list-group-item>
         </div>
       </template>
@@ -74,12 +74,12 @@ function edit() {
 }
 function remove() {
   Swal.fire({
-    title: 'Delete Report Out?',
-    text: 'This cannot be undone.',
+    title: `You are about to archive ${props.reportOut.name}.`,
+    text: 'This Report Out will be archived and can be restored later.',
     icon: 'warning',
     showCancelButton: true,
     confirmButtonColor: '#ffa953',
-    confirmButtonText: 'Yes, delete it!',
+    confirmButtonText: 'Confirm',
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading(),
     preConfirm: () => {
