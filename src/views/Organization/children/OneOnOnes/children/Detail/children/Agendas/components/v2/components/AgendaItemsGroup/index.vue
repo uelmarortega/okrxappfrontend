@@ -109,7 +109,7 @@ watch(
   () => props.session?.session_id,
   () => {
     if (props.session) {
-      agendaItemStore().listen(props.session?.session_id || 0, 'session')
+      agendaItemStore().listen(props.session?.session_id || 0, `session-${props.owner}`)
       isLoading.value = true
 
       agendaItemStore().get({
