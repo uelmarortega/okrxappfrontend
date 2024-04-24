@@ -225,10 +225,6 @@ const retroFormats = ref([
     name: "Glad, Sad, Mad",
   },
   {
-    value: "Annual Performance Review",
-    name: "Annual Performance Review",
-  },
-  {
     value: "The Voyage",
     name: "The Voyage",
   },
