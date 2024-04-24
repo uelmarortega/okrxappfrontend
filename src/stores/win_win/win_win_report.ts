@@ -11,6 +11,7 @@ import { coreValueRatingStore } from '../core_value/core_value_rating'
 
 // composables
 import useDateNavigation from '@/composables/utils/OneOnOne/useDateNavigation'
+import useExportPdf from '@/composables/utils/WinWinReport/useExportPdf'
 
 export const winWinReportStore = defineStore('win_win_report', () => {
   const crud = useCrud({
@@ -64,6 +65,7 @@ export const winWinReportStore = defineStore('win_win_report', () => {
     ...crud,
     entries: crud.entries.value as WinWinReport[],
     listen,
-    ...useDateNavigation()
+    ...useDateNavigation(),
+    ...useExportPdf()
   }
 })

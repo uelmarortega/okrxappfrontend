@@ -659,8 +659,16 @@ export default <RouteRecordRaw[]>[
                   )
               }
             ]
-          }
-        ]
+          },
+          {
+            path: 'export_preview',
+            name: 'win_win_report.export_preview',
+            component: () =>
+              import(
+                '@/views/Organization/children/WinWinReports/children/Detail/children/Export/index.vue'
+              )
+          },
+        ],
       },
       {
         path: 'retrospectives',
