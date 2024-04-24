@@ -6,75 +6,31 @@
         <h2 class="text-lg font-medium ml-2">Exporting...</h2>
       </div>
     </div>
-    <div class="p-4 export" v-if="anyFilterTrue" ref="previewContainer">
-      <div class="flex flex-col mb-4 macro" v-if="filterExportForm.note">
-        <div class="border bg-white">
-          <div class="p-4 overflow-auto">
-            <h2 class="text-lg font-medium">
-              Keep Notes
-            </h2>
-            <!-- <Notes :oneOnOne="oneOnOne" :session="session" /> -->
-          </div>
-        </div>
-      </div>
+    <div class="export" v-if="anyFilterTrue" ref="previewContainer">
       <div :class="{ 'grid-container grid grid-cols-2 gap-4': !winWinReportStore().isExportPdfDownloaded }">
         <div class="flex flex-col space-y-4">
-          <div class="border bg-white macro" v-if="filterExportForm.checkIn">
+          <div class="border bg-white macro"
+            v-if="filterExportForm.note && hasPermission(authStore().user?.user_id, winWinReport)">
             <div class="p-4 overflow-auto">
-              <h2 class="text-lg font-medium">
-                Check-in
+              <h2 class="text-lg font-medium mb-2">
+                Keep Notes
               </h2>
-              <!-- <CheckIn :oneOnOne="oneOnOne" :session="session" isExport /> -->
+
+              <Notes :winWinReport="winWinReport" :winWinReportId="winWinReport.win_win_report_id"
+                :session="currentSession" isExport />
             </div>
           </div>
-          <div class="border bg-white macro scoreboards" v-if="filterExportForm.scoreboard">
+          <div class="border bg-white macro" v-if="filterExportForm.huddleStat">
             <div class="p-4 overflow-auto">
-              <h2 class="text-lg font-medium">
-                Scoreboards
-              </h2>
-              <!-- <Scoreboard :oneOnOne="oneOnOne" /> -->
+              <HuddleStatistic :winWinReport="winWinReport" isExport />
             </div>
           </div>
-          <div class="border bg-white macro action-item" v-if="filterExportForm.actionItem">
+          <div class="border bg-white macro tsd" v-if="filterExportForm.feedback">
             <div class="p-4 overflow-auto">
-              <h2 class="text-lg font-medium">
-                Action Items
+              <h2 class="text-lg font-medium mb-2">
+                360 Degree Feedback
               </h2>
-              <!-- <ActionItem :oneOnOne="oneOnOne" :session="session" isExport /> -->
-            </div>
-          </div>
-          <div class="border bg-white macro" v-if="filterExportForm.coachingLog">
-            <div class="p-4 overflow-auto">
-              <h2 class="text-lg font-medium">
-                Coaching Log
-              </h2>
-              <!-- <CoachingLog :oneOnOne="oneOnOne" :currentDate="currentDate" :session="session" /> -->
-            </div>
-          </div>
-          <div class="border bg-white macro" v-if="filterExportForm.history">
-            <div class="p-4 overflow-auto">
-              <h2 class="text-lg font-medium">
-                1:1 histories
-              </h2>
-              <!-- <History :oneOnOne="oneOnOne" /> -->
-            </div>
-          </div>
-        </div>
-        <div class="flex flex-col space-y-4" :class="{ 'pt-4': winWinReportStore().isExportPdfDownloaded }">
-          <div class="border bg-white macro agenda" v-if="filterExportForm.agenda">
-            <div class="p-4 overflow-auto">
-              <h2 class="text-lg font-medium">
-                Agenda
-              </h2>
-              <!-- <Agenda :oneOnOne="oneOnOne" :session="session" isExport /> -->
-            </div>
-          </div>
-          <div class="border bg-white macro task-priority" v-if="filterExportForm.taskPriority">
-            <div class="p-4 overflow-auto">
-              <h2 class="text-lg font-medium">
-                Task Priorities
-              </h2>
-              <!-- <TaskPriority :oneOnOne="oneOnOne" /> -->
+              <TsdFeedback :winWinReport="winWinReport" isExport />
             </div>
           </div>
           <div class="border bg-white macro" v-if="filterExportForm.retroStat">
@@ -82,16 +38,38 @@
               <h2 class="text-lg font-medium">
                 Retro Stats
               </h2>
-              <!-- <RetroStat :oneOnOne="oneOnOne" /> -->
+              <RetroStat :winWinReport="winWinReport" isExport />
             </div>
           </div>
-          <div class="border bg-white macro" v-if="filterExportForm.framework">
+        </div>
+        <div class="flex flex-col space-y-4" :class="{ 'pt-4': winWinReportStore().isExportPdfDownloaded }">
+          <div class="border bg-white macro" v-if="filterExportForm.scoreboard">
+            <div class="p-4 overflow-auto">
+              <Scoreboard :winWinReport="winWinReport" isExport />
+            </div>
+          </div>
+          <div class="border bg-white macro" v-if="filterExportForm.callToAction">
+            <div class="p-4 overflow-auto">
+              <CallToAction :winWinReport="winWinReport" isExport />
+            </div>
+          </div>
+          <div class="border bg-white macro" v-if="filterExportForm.oneOnOneStat">
             <div class="p-4 overflow-auto">
               <h2 class="text-lg font-medium">
-                Frameworks
+                1:1 Stats
               </h2>
-              <!-- <Framework :oneOnOne="oneOnOne" /> -->
+              <OneOnOneStat :winWinReport="winWinReport" isExport />
             </div>
+          </div>
+        </div>
+      </div>
+      <div class="flex flex-col my-4 macro" v-if="filterExportForm.winWin">
+        <div class="border bg-white">
+          <div class="p-4 overflow-auto">
+            <h2 class="text-lg font-medium">
+              WIN:WIN Agreements History
+            </h2>
+            <WinWinHistory :winWinReport="winWinReport" isExport />
           </div>
         </div>
       </div>
@@ -112,28 +90,36 @@
 <script setup lang="ts">
 // npm dependencies
 import { ref, type PropType, computed, watch } from 'vue'
+import { format } from 'date-fns'
+
 // @ts-ignore
 import html2pdf from "html2pdf.js";
 import { Spinner } from 'flowbite-vue';
+
+// enums
+import Model from '@/enum/modules/Model'
+
 // types
 import type { WinWinReport } from '@/types/WinWinReport/WinWinReport';
-import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
-import type { Session } from '@/types/Session/Session'
+
 // stores
 import { winWinReportStore } from '@/stores/win_win/win_win_report';
+import { sessionStore } from '@/stores/session/session'
+import { authStore } from '@/stores/auth'
 
-import { userStore } from '@/stores/user'
 // relative components
+import Notes from '../../components/Macros/components/WidgetContainer/components/NoteWidget/index.vue'
+import HuddleStatistic from '../HuddleStatistics/index.vue'
+import Scoreboard from '../Okrx/index.vue'
+import TsdFeedback from '../TsdFeedback/children/Forms/index.vue'
+import CallToAction from '../ActionItems/index.vue'
+import RetroStat from '../RetrospectiveStatistics/index.vue'
+import OneOnOneStat from '../OneOnOneStatistics/index.vue'
+import WinWinHistory from '../History/index.vue'
+
 const props = defineProps({
-  oneOnOne: {
-    type: Object as PropType<OneOnOne>,
-    required: true
-  },
-  session: {
-    type: Object as PropType<Session>,
-  },
-  currentDate: {
-    type: String,
+  winWinReport: {
+    type: Object as PropType<WinWinReport>,
     required: true
   },
   filterExportForm: {
@@ -141,19 +127,13 @@ const props = defineProps({
     required: true
   },
 })
+const currentSession = computed(() =>
+  sessionStore().entries.find(
+    (i) => i.sessionable_id === props.winWinReport.win_win_report_id && i.sessionable_type === Model.WinWinReport && i.session_date === format(winWinReportStore().currentDate, 'yyyy-MM-dd')
+  )
+)
 const busy = ref(false)
 const previewContainer: any = ref(null)
-// const oneOnOneUsers = computed<OneOnOneUser[]>(() =>
-//   oneOnOneUserStore().entries.filter(
-//     (entry: OneOnOneUser) => entry.one_on_one_id === props.oneOnOne.one_on_one_id
-//   )
-// )
-// const leaderProfile = computed(() =>
-//   userStore().entries.find((i: any) => i.user_id == oneOnOneUsers.value.find((i: any) => i.role == 'leader')?.user_id
-//   )?.profile)
-// const memberProfile = computed(() =>
-//   userStore().entries.find((i: any) => i.user_id == oneOnOneUsers.value.find((i: any) => i.role == 'member')?.user_id
-//   )?.profile)
 const anyFilterTrue = computed(() => {
   for (const key in props.filterExportForm) {
     // @ts-ignore
@@ -163,12 +143,15 @@ const anyFilterTrue = computed(() => {
   }
   return false;
 });
+const exportNameFormatter = computed(() => {
+  // Replace spaces with hyphens
+  return props.winWinReport?.name.replace(/\s+/g, '-');
+});
 function handleDownload() {
   busy.value = true;
   // const element = previewContainer.value.$el;
   const element = document.querySelector<HTMLElement>('.export');
-  // const filename = `win-win-session-export_${leaderProfile?.value?.last_name}_&_${memberProfile?.value?.last_name}_${props.session?.session_date ? props.session?.session_date : 'session_unset'}.pdf`
-  const filename = `win-win-session-export_.pdf`
+  const filename = `win-win-session-export_${exportNameFormatter.value}.pdf`
   const options = {
     filename: filename,
     image: { type: 'jpeg', quality: 0.98 },
@@ -177,163 +160,19 @@ function handleDownload() {
     pagebreak: { after: ".macro" },
     margin: 20,
   };
-  // Store original styles
-  const originalStyles = {};
-  const storeOriginalStyles = (elements: any) => {
-    elements?.forEach((el: any) => {
-      // @ts-ignore
-      originalStyles[el] = {
-        paddingTop: el.style.paddingTop,
-        paddingBottom: el.style.paddingBottom,
-        paddingLeft: el.style.paddingLeft,
-        paddingRight: el.style.paddingRight,
-      };
-    });
-  };
-  const storeOriginalStylesAbsolute = (elements: any) => {
-    elements?.forEach((el: any) => {
-      // @ts-ignore
-      originalStyles[el] = {
-        top: el.style.top,
-        right: el.style.right,
-        left: el.style.left,
-        bottom: el.style.bottom,
-      };
-    });
-  };
-  const restoreOriginalStyles = (elements: any) => {
-    elements?.forEach((el: any) => {
-      // @ts-ignore
-      const originalStyle = originalStyles[el];
-      if (originalStyle) {
-        Object.assign(el.style, originalStyle);
-      }
-    });
-  };
-  // Adjust CSS for input elements
-  const inputElements = element?.querySelectorAll('input');
-  const selectElements = element?.querySelectorAll('select');
-  const spanElements = element?.querySelectorAll('span');
-  const buttonElements = element?.querySelectorAll('button');
-  //scoreboards
-  const inputScoreboardListElements = element?.querySelectorAll('.scoreboards .list-group input');
-  const lineClampElements = element?.querySelectorAll('.line-clamp-2')
-  const spanListElements = element?.querySelectorAll('.list-group div span')
-  //task prio
-  const inputTaskPrioElements = element?.querySelectorAll('.task-priority .bg-white input')
-  const labelTaskPrioElements = element?.querySelectorAll('.task-priority .text-thin')
-  //agenda
-  const checkboxElements = element?.querySelectorAll('.agenda .list-group label input')
-  const inputAgendaListElements = element?.querySelectorAll('.agenda .list-group .agenda-input')
-  //action-item
-  const inputActionListElements = element?.querySelectorAll('.action-item .list-group input')
-  storeOriginalStyles(inputElements);
-  storeOriginalStyles(selectElements);
-  storeOriginalStyles(spanElements);
-  storeOriginalStyles(buttonElements);
-  storeOriginalStyles(inputScoreboardListElements)
-  storeOriginalStyles(lineClampElements)
-  storeOriginalStyles(spanListElements)
-  storeOriginalStyles(inputTaskPrioElements)
-  storeOriginalStylesAbsolute(labelTaskPrioElements)
-  storeOriginalStylesAbsolute(checkboxElements)
-  storeOriginalStyles(inputAgendaListElements)
-  storeOriginalStyles(inputActionListElements)
-  inputElements?.forEach(input => {
-    input.style.paddingTop = '0';
-    input.style.paddingBottom = '0';
-    input.style.paddingLeft = '2px';
-    input.style.paddingRight = '2px'
-  });
-  selectElements?.forEach(select => {
-    select.style.paddingTop = '0';
-    select.style.paddingLeft = '25px';
-    select.style.paddingRight = '2px'
-  })
-  spanElements?.forEach(span => {
-    span.style.paddingTop = '0';
-    span.style.paddingLeft = '2px';
-    span.style.paddingRight = '2px'
-  })
-  buttonElements?.forEach(btn => {
-    btn.style.paddingTop = '0px';
-    btn.style.paddingLeft = '2px';
-    btn.style.paddingRight = '2px'
-  })
-  inputScoreboardListElements?.forEach(list => {
-    // @ts-ignore
-    list.style.paddingTop = '0';
-    // @ts-ignore
-    list.style.paddingLeft = '2rem';
-    // @ts-ignore
-    list.style.paddingRight = '0.25rem'
-    // @ts-ignore
-    list.style.paddingBottom = '0.25rem'
-  })
-  inputAgendaListElements?.forEach(list => {
-    // @ts-ignore
-    list.style.paddingTop = '0';
-    // @ts-ignore
-    list.style.paddingLeft = '2rem';
-    // @ts-ignore
-    list.style.paddingRight = '0.25rem'
-    // @ts-ignore
-    list.style.paddingBottom = '0.25rem'
-  })
-  inputActionListElements?.forEach(list => {
-    // @ts-ignore
-    list.style.paddingTop = '0';
-    // @ts-ignore
-    list.style.paddingLeft = '0.25rem';
-    // @ts-ignore
-    list.style.paddingRight = '0.25rem'
-    // @ts-ignore
-    list.style.paddingBottom = '0.25rem'
-  })
-  inputTaskPrioElements?.forEach(list => {
-    // @ts-ignore
-    list.style.paddingTop = '0';
-    // @ts-ignore
-    list.style.paddingLeft = '140px';
-    // @ts-ignore
-    list.style.paddingRight = '0.5rem'
-    // @ts-ignore
-    list.style.paddingBottom = '0.5rem'
-  })
-  spanListElements?.forEach(list => {
-    // @ts-ignore
-    list.style.paddingBottom = '0.75rem'
-  })
-  lineClampElements?.forEach(list => {
-    // @ts-ignore
-    list.style.paddingBottom = '2rem'
-  })
-  labelTaskPrioElements?.forEach(list => {
-    // @ts-ignore
-    list.style.top = '0px';
-  })
-  checkboxElements?.forEach(list => {
-    // @ts-ignore
-    list.style.left = '0px';
-  })
   html2pdf().from(element).set(options).save().then(() => {
     setTimeout(() => {
       busy.value = false
       winWinReportStore().isExportPdfDownloaded = false
-      restoreOriginalStyles(inputElements);
-      restoreOriginalStyles(selectElements);
-      restoreOriginalStyles(spanElements);
-      restoreOriginalStyles(buttonElements);
-      restoreOriginalStyles(inputScoreboardListElements);
-      restoreOriginalStyles(lineClampElements);
-      restoreOriginalStyles(spanListElements);
-      restoreOriginalStyles(inputTaskPrioElements);
-      restoreOriginalStyles(labelTaskPrioElements)
-      restoreOriginalStyles(inputAgendaListElements);
-      restoreOriginalStyles(inputActionListElements)
     }, 500)
   });
 }
+
+function hasPermission(userId: any, winWinReport: WinWinReport) {
+  const { facilitator_id, user_id } = winWinReport;
+  return userId === facilitator_id || userId === user_id;
+}
+
 watch(() => winWinReportStore().isExportPdfDownloaded, (val) => {
   if (val) {
     handleDownload()

@@ -1,5 +1,5 @@
 <template>
-  <div class="absolute w-full h-full bg-white rounded border flex flex-col">
+  <div class="w-full h-full bg-white rounded border flex flex-col" :class="{ 'absolute': !isExport }">
     <div class="border-b p-3">
       <div class="font-semibold text-lg">OKRx and Scoreboards</div>
     </div>
@@ -9,7 +9,7 @@
           {{ user?.profile?.first_name }}'s Scoreboards
         </div>
         <div class="grow relative">
-          <PerfectScrollbar class="!absolute w-full h-full p-4">
+          <PerfectScrollbar class="w-full h-full p-4" :class="{ '!absolute': !isExport }">
             <Brainstorm ref="brainstorm" :query="okrxQuery" :okrxable-id="winWinReport.user_id" okrxable-type="user"
               isIncludeRetired />
           </PerfectScrollbar>
@@ -20,11 +20,11 @@
           Team Scoreboards
         </div>
         <div class="grow relative">
-          <InfiniteScroll :query="huddleQuery" :store="huddleStore()" identifierField="huddle_id"
-            class="!absolute w-full h-full">
+          <InfiniteScroll :query="huddleQuery" :store="huddleStore()" identifierField="huddle_id" class="w-full h-full"
+            :class="{ '!absolute': !isExport }">
             <template v-slot:body="item">
               <!-- item -->
-              <Huddle class="mb-4" :huddle="item" :win-win-report="winWinReport"/>
+              <Huddle class="mb-4" :huddle="item" :win-win-report="winWinReport" />
             </template>
           </InfiniteScroll>
         </div>
@@ -55,7 +55,10 @@ const props = defineProps({
   winWinReport: {
     type: Object as PropType<WinWinReport>,
     required: true
-  }
+  },
+  isExport: {
+    type: Boolean
+  },
 })
 
 // computed
