@@ -91,7 +91,7 @@
         </div>
       </div>
       <div class="bg-white border-l relative w-[60px]">
-        <Macros :winWinReport="winWinReport" class="macros border-l" />
+        <Macros :winWinReport="winWinReport" class="macros" />
       </div>
     </div>
   </div>
@@ -169,7 +169,8 @@ function fetch() {
         'videoRoom',
         'todaysSession',
         'latestSession',
-        'tsdFeedback'
+        'tsdFeedback',
+        'schedule',
       ],
       eager_load_counts: ['child'],
     })
