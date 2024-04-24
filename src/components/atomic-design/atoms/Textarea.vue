@@ -1,7 +1,7 @@
 <template>
   <textarea ref="textarea" :value="modelValue"
     class="block text-base w-full h-full text-gray-900 bg-white rounded-lg border border-gray-300 focus:ring-blue-300 focus:border-blue-500"
-    :placeholder="placeholder" @input="($event: any) => { handleInput($event.target.value); }"></textarea>
+    :placeholder="placeholder" @input="($event: any) => { handleInput($event.target.value); }" @change="handleChange"></textarea>
 </template>
 
 <script setup lang="ts">
@@ -27,6 +27,11 @@ const handleInput = (value: any) => {
   } else {
     emits('update:modelValue', value)
   }
+}
+function handleChange(evt: any) {
+  clearTimeout(debounceTimeout)
+  emits('update:modelValue', evt.target.value)
+  emits('change')
 }
 
 // functions
