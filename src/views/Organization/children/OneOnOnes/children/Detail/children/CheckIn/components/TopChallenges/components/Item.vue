@@ -40,7 +40,7 @@ const form = ref(new Form({
 function handleChange() {
   emits('updated', {
     ...props.item,
-    ...form.value
+    ...form.value.data()
   })
 }
 function remove() {
