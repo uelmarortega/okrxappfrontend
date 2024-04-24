@@ -94,10 +94,6 @@ defineProps({
     type: Object as PropType<WinWinReport>,
     required: true
   },
-  filterExportForm: {
-    type: Object,
-    required: true
-  },
 })
 
 const route = useRoute()
