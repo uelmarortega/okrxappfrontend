@@ -131,7 +131,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 
 // composables
@@ -229,4 +229,12 @@ onMounted(async () => {
   winWinReportStore().listen(route.params.win_win_report_id.toString())
   fetch()
 })
+
+watch(
+  () => route.params.win_win_report_id,
+  () => {
+    // @ts-ignore
+    winWinReportStore().isExportPdfExpanded = false
+  }
+)
 </script>
