@@ -179,7 +179,7 @@ function deleteMultipleNotes() {
   // @ts-ignore
   const ids = selectedNotes.value.map(note => note.note_id);
   Swal.fire({
-    title: 'Delete Multiple Note',
+    title: 'Delete Multiple Notes',
     text: 'This cannot be undone.',
     icon: 'warning',
     showCancelButton: true,
