@@ -83,7 +83,7 @@ const updateCheckboxModel = (itemId: number, isChecked: boolean) => {
     props.form.okrx_ids.push(itemId)
   } else {
     let selectedOkrxIds
-    selectedOkrxIds = props.form.okrx_ids.filter((id) => id !== itemId)
+    selectedOkrxIds = props.form.okrx_ids.filter((id:any) => id !== itemId)
     emits('updateFormOkrxIds', selectedOkrxIds)
   }
 

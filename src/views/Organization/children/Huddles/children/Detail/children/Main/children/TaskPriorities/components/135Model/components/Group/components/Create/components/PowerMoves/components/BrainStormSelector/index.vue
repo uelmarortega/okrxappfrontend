@@ -75,7 +75,7 @@ const props = defineProps({
 
 // state
 const isLoading = ref(false)
-const display = ref(null)
+const display = ref()
 
 // computed
 const okrxDisplays = computed(() => {
