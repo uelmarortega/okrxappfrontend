@@ -137,8 +137,8 @@ const statusesOneOnOne = ref([
     name: "Completed",
   },
   {
-    value: "cancelled",
-    name: "Cancelled",
+    value: "missed",
+    name: "Missed",
   },
 ])
 
@@ -173,6 +173,10 @@ const statusesRetro = ref([
   {
     value: "completed",
     name: "Completed",
+  },
+  {
+    value: "missed",
+    name: "Missed",
   },
 ])
 
