@@ -1,5 +1,5 @@
 <template>
-  <div class="p-4">
+  <div class="p-4 pb-[150px]">
     <div class="container" v-if="session">
       <div v-if="!isLoading">
         <v1 v-if="showOldVersion" :oneOnOne="oneOnOne" :session="session" />
