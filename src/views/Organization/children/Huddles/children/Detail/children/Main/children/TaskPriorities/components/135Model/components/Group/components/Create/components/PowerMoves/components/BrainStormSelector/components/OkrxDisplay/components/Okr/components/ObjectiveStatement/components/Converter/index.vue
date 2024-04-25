@@ -99,11 +99,11 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref, type PropType } from 'vue'
+import { ref } from 'vue'
 import { Button, Spinner } from 'flowbite-vue'
 
-// types
-import type { Okrx } from '@/types/Okrx/Okrx'
+// lib
+import Form from '@/lib/Form'
 
 // common components
 import Modal from '@/components/atomic-design/molecules/Modal.vue'
@@ -119,11 +119,10 @@ import StatementPreview from './components/StatementPreview.vue'
 // import { userStore } from '@/stores/user'
 // import { huddleStore } from '@/stores/huddle/huddle'
 import { okrxStore } from '@/stores/okrx/okrx'
-import OkrxMeasurementType from '@/enum/modules/okrx/OkrxMeasurementType'
 
 const props = defineProps({
   okrx: {
-    type: Object as PropType<Okrx>,
+    type: Object,
     required: true
   }
 })
@@ -188,7 +187,6 @@ function convert() {
 const show = () => {
   form.value.fill(props.okrx)
   form.value.scoreboard_type = props.okrx.scoreboard_type || 'lag'
-  form.value.measurement_type = props.okrx.measurement_type || OkrxMeasurementType.Number
   form.value.start_value = 0
   if (modal.value) {
     modal.value.show()
