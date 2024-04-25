@@ -581,6 +581,14 @@ export default <RouteRecordRaw[]>[
                   )
               },
               {
+                path: 'designed_future',
+                name: 'win_win_report.designed_future',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/WinWinReports/children/Detail/children/DesignedFuture/index.vue'
+                  )
+              },
+              {
                 path: 'retrospective_stats',
                 name: 'win_win_report.retrospective_stats',
                 component: () =>
