@@ -56,7 +56,7 @@ const isLoading = ref(false)
 // computed
 const showOldVersion = computed(() => {
   if (props.session?.session_date) {
-    return parseISO(props.session.session_date).getTime() <= parseISO('2024-04-26').getTime()
+    return parseISO(props.session.session_date).getTime() < parseISO('2024-04-26').getTime()
   }
   return
 })
