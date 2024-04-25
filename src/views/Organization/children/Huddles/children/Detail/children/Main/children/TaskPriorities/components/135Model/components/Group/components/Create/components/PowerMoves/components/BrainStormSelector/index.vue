@@ -1,42 +1,53 @@
 <template>
-  <div v-if="isLoading" class="animate-pulse flex space-x-4 h-[600px]">
-    <div class="flex-1 p-3">
-      <div class="space-y-3">
-        <div class="h-2 bg-slate-300 rounded"></div>
-        <div class="grid grid-cols-3 gap-4">
-          <div class="h-2 bg-slate-300 rounded col-span-2"></div>
-          <div class="h-2 bg-slate-200 rounded col-span-1"></div>
+  <div ref="display" class="flex flex-col">
+    <div v-if="isLoading" class="animate-pulse flex space-x-4">
+      <div class="flex-1 p-3">
+        <div class="space-y-3">
+          <div class="h-2 bg-slate-300 rounded"></div>
+          <div class="grid grid-cols-3 gap-4">
+            <div class="h-2 bg-slate-300 rounded col-span-2"></div>
+            <div class="h-2 bg-slate-200 rounded col-span-1"></div>
+          </div>
+          <div class="h-2 bg-slate-300 rounded"></div>
         </div>
-        <div class="h-2 bg-slate-300 rounded"></div>
       </div>
     </div>
-  </div>
-  <div  ref="scrollbar" v-else class="h-[600px] overflow-y-auto" :class="{' mt-1 ' : paginated}">
-    <Draggable class="relative min-h-[20px] mr-4" :list="okrxDisplays" @sorted="handleSorted" :group="'okrx'" handleButtonTop="5px"
-      identifier-field="okrx_id" hideHandle>
+    <div class="text-sm text-slate-400 absolute" v-else-if="okrxDisplays.length === 0">Nothing to display.</div>
+    <PerfectScrollbar class="h-[600px] w-full px-4">
+      <Draggable ref="draggable" class="relative grow pb-3" :list="okrxDisplays" @sorted="handleSorted"
+      :group="`okrx-display-${okrxDisplayType}`" handleButtonTop="5px" identifier-field="okrx_id " hideHandle>
       <template v-slot:body="{ item }">
-        <Okrxs :OkrxDisplay="item" :stateFilter="stateFilter" :isIncludeRetired="isIncludeRetired" :readOnly="readOnly"
-          :form="form" />
+        <OkrxDisplayVue class="mb-3" :okrx-display="item" :form="form"/>
       </template>
     </Draggable>
+    </PerfectScrollbar>
+
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref, watch, type PropType, computed, nextTick } from 'vue'
+import { computed, watch, type PropType, ref, nextTick } from 'vue'
 
-// store
-import { okrxStore } from '@/stores/okrx/okrx'
-import { okrxDisplayStore } from '@/stores/okrx/okrx_display'
-// common components
-import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
-// relative components
-import Okrxs from './components/Okrx/index.vue'
-// enum
-import OkrxDisplayType from '@/enum/modules/okrx/OkrxDisplayType'
-//types
+// types
 import type { OkrxDisplay } from '@/types/Okrx/OkrxDisplay'
 import type { Okrx } from '@/types/Okrx/Okrx'
+
+// store
+import { okrxDisplayStore } from '@/stores/okrx/okrx_display'
+import { okrxStore } from '@/stores/okrx/okrx'
+
+// enum
+import OkrxDisplayType from '@/enum/modules/okrx/OkrxDisplayType'
+
+// common components
+import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
+
+
+// relative components
+import OkrxDisplayVue from './components/OkrxDisplay/index.vue'
+import useOkrxDisplaySort from '@/composables/utils/Okrx/OkrxDisplay/useOkrxDisplaySort'
+import { huddleStore } from '@/stores/huddle/huddle'
+import Model from '@/enum/modules/Model'
 
 const props = defineProps({
   okrxDisplayableId: {
@@ -55,33 +66,16 @@ const props = defineProps({
     type: Number as PropType<number | null>,
     required: false
   },
-  query: {
-    type: Object,
-    default: () => ({})
-  },
-  stateFilter: {
-    type: Function,
-  },
-  isIncludeRetired: {
-    type: Boolean,
-    default: false
-  },
-  readOnly: {
-    type: Boolean
-  },
   form: {
     type: Object,
     required: true
-  },
-  paginated:{
-    type:Boolean,
-    default:false
   }
+  
 })
 
 // state
 const isLoading = ref(false)
-const scrollbar = ref<HTMLElement | null>(null)
+const display = ref()
 
 // computed
 const okrxDisplays = computed(() => {
@@ -132,7 +126,10 @@ const okrxDisplays = computed(() => {
     .sort((a, b) => a.order - b.order)
 })
 
-
+// methods
+function handleSorted(data: OkrxDisplay[]) {
+  useOkrxDisplaySort().sort(data, props.okrxDisplayableId, props.okrxDisplayableType, props.okrxDisplayType, props.ownerId)
+}
 function fetch() {
   isLoading.value = true
   okrxDisplayStore()
@@ -151,57 +148,28 @@ function fetch() {
       isLoading.value = false
       nextTick(() => {
         /* @ts-ignore */
-        scrollbar.value.closest('.ps').scrollTop = 0
+        if(display.value && display.value.closest('.ps')){
+          display.value.closest('.ps').scrollTop = 0
+        }
+
       })
     })
-}
-// function
-function handleSorted(data: Array<any>) {
-  okrxStore().sort({
-    sort_data: data.map((i: any, index: number) => ({ okrx_id: i.okrx_id, order: index + 1 }))
-  })
+
+  if (props.okrxDisplayableType === Model.Huddle) {
+    huddleStore().find(props.okrxDisplayableId, {
+      huddle_id: props.okrxDisplayableId,
+      eager_loads: ['authHuddleUser']
+    }, null, true)
+  }
 }
 
-// watch
 watch(
   () => [props.okrxDisplayableId, props.okrxDisplayType, props.okrxDisplayableType, props.ownerId],
   async () => {
     await okrxStore().listen(props.okrxDisplayType === 'user' ? (props.ownerId || 0) : props.okrxDisplayableId, props.okrxDisplayType === 'user' ? 'user' : 'huddle')
     await okrxDisplayStore().listen(props.okrxDisplayableId, props.okrxDisplayableType)
     fetch()
-
   },
   { immediate: true }
 )
 </script>
-<style scoped>
-::-webkit-scrollbar {
-  width: 7px;
-  /* Width of the entire scrollbar */
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-  /* Color of the tracking area */
-}
-
-::-webkit-scrollbar-track:hover {
-  background: #f1f1f1;
-  /* Color of the tracking area */
-}
-
-
-::-webkit-scrollbar-thumb {
-  background-color: #c4c4c4;
-  /* Color of the scroll thumb */
-  border-radius: 5px;
-  /* Rounded corners of the thumb */
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background-color: #908f8f;
-  /* Color of the thumb on hover */
-
-}
-
-</style>

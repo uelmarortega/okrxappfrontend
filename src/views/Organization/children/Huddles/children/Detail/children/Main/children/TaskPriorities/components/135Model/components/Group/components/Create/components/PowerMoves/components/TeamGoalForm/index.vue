@@ -35,7 +35,7 @@ import { ref, type PropType, onMounted } from 'vue'
 
 //common components
 import HuddleSearchSelect from '@/components/atomic-design/molecules/HuddleSearchSelect.vue'
-import BrainstormSelector from '@/components/atomic-design/molecules/Okrx/OkrxDisplays/index.vue'
+import BrainstormSelector from '@/views/Organization/children/Huddles/children/Detail/children/Main/children/TaskPriorities/components/135Model/components/Group/components/Create/components/PowerMoves/components/BrainStormSelector/index.vue'
 import type { Huddle } from '@/types/Huddle/Huddle';
 import OKrxDisplayType from '@/enum/modules/okrx/OkrxDisplayType'
 

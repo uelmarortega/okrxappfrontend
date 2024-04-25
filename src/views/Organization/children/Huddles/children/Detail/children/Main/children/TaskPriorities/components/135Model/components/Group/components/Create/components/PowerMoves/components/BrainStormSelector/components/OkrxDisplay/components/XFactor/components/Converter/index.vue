@@ -5,7 +5,7 @@
   <Modal ref="modal">
     <div class="w-[1100px] bg-white rounded">
       <div class="flex items-center border-b px-6 py-4">
-        <p class="font-bold text-gray-900">Convert XFactor to Scoreboard</p>
+        <p class="font-bold text-gray-900">Pick a date</p>
         <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
       </div>
       <div v-if="parentOkrx" class="border-b p-3">
@@ -153,8 +153,6 @@ import Quantity from './components/Quantity.vue'
 import ByWhen from './components/ByWhen.vue'
 import StatementPreview from './components/StatementPreview.vue'
 import Consistency from './components/Consistency.vue'
-import OkrxMeasurementType from '@/enum/modules/okrx/OkrxMeasurementType'
-import { format } from 'date-fns'
 
 const props = defineProps({
   okrx: {
@@ -206,8 +204,6 @@ const parentOkrx: any = computed(() =>
 // })
 
 function submit() {
-  // include eager loads
-  form.value.eager_loads = ['okrxWaypoints']
   okrxStore()
     .patch(props.okrx.okrx_id, form.value)
     .then(() => {
@@ -230,8 +226,6 @@ const show = () => {
   form.value.operator = props.okrx.operator || '='
   form.value.scoreboard_type = props.okrx.scoreboard_type || 'lead'
   form.value.frequency = props.okrx.frequency || 'daily'
-  form.value.measurement_type = props.okrx.measurement_type || OkrxMeasurementType.Number
-  form.value.start_date = props.okrx.start_date || format(new Date(), 'yyyy-MM-dd')
   form.value.start_value = 0
   if (modal.value) {
     modal.value.show()
