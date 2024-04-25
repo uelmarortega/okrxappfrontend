@@ -413,7 +413,15 @@ export default <RouteRecordRaw[]>[
                       )
                   }
                 ]
-              }
+              },
+              {
+                path: 'export_preview',
+                name: 'one_on_one.export_preview',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/OneOnOnes/children/Detail/children/Export/index.vue'
+                  )
+              },
             ]
           }
         ]
@@ -578,6 +586,14 @@ export default <RouteRecordRaw[]>[
                 component: () =>
                   import(
                     '@/views/Organization/children/WinWinReports/children/Detail/children/ActionItems/index.vue'
+                  )
+              },
+              {
+                path: 'designed_future',
+                name: 'win_win_report.designed_future',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/WinWinReports/children/Detail/children/DesignedFuture/index.vue'
                   )
               },
               {
@@ -1196,7 +1212,7 @@ export default <RouteRecordRaw[]>[
                   )
               }
             ]
-          }
+          },
         ]
       },
 
