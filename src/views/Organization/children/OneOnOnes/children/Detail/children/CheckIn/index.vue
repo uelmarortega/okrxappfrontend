@@ -1,5 +1,5 @@
 <template>
-  <div class="p-4">
+  <div class="p-4 pb-[100px]">
     <div class="container" v-if="session">
       <div class="text-lg font-semibold mb-5">Team Member Check-in</div>
 
