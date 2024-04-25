@@ -1,11 +1,11 @@
 <template>
-  <div class="absolute w-full h-full bg-white rounded border flex flex-col">
+  <div class="w-full h-full bg-white rounded border flex flex-col" :class="{ 'absolute': !isExport }">
     <div class="border-b p-3">
       <div class="font-semibold text-lg">1:1 Statistics</div>
     </div>
 
     <div class="relative grow">
-      <PerfectScrollbar class="!absolute w-full h-full p-3">
+      <PerfectScrollbar class="w-full h-full p-3" :class="{ '!absolute': !isExport }">
         <div>
           <div class="text-gray-500 mb-3">
             All statistics shown are your records only, and not from the overall team performance.
@@ -52,7 +52,10 @@ const props = defineProps({
   winWinReport: {
     type: Object as PropType<WinWinReport>,
     required: true
-  }
+  },
+  isExport: {
+    type: Boolean
+  },
 })
 
 const dateFilter = [

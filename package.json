@@ -49,6 +49,7 @@
     "flowbite": "^1.8.1",
     "flowbite-vue": "^0.0.17-next.2",
     "font-color-contrast": "^11.1.0",
+    "html2pdf.js": "^0.10.1",
     "jquery": "^3.7.1",
     "js-cookie": "^3.0.5",
     "jspdf": "^2.5.1",
