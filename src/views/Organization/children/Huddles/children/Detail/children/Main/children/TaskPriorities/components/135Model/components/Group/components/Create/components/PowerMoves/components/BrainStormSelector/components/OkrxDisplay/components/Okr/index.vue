@@ -1,6 +1,6 @@
 <template>
   <div>
-    <CheckBox v-model="selectMainOkrxId" :value="true" @click="updateOkrxId">
+    <CheckBox v-model="selectMainOkrxId" :value="'true'" @click="updateOkrxId">
     <div class=" bg-white border border-gray-300 rounded">
      
       <ObjectiveStatement ref="objectiveStatement" @showKeyResult="focusOnKeyResult" @showXFactor="showXFactors"
