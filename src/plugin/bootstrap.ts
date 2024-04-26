@@ -12,7 +12,7 @@ import { useToast, type ToastPluginApi }  from 'vue-toast-notification'
 ;(window as any).initializeSelfieSegmentation
 // @ts-ignore
 ;(window as any).ProdCamp = ProdCamp
-;(window as any).ProdCampSettings = ProdCampSettings
+;(window as any).ProdCampSettings = {}
 
 declare global {
   class Form extends BaseForm {}
