@@ -233,7 +233,6 @@ onMounted(async () => {
 watch(
   () => route.params.win_win_report_id,
   () => {
-    fetch()
     // @ts-ignore
     winWinReportStore().isExportPdfExpanded = false
   }
