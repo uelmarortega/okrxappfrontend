@@ -204,6 +204,9 @@ function handleDownload() {
 
   // Store original styles
   const originalStyles = {};
+  const originalTextAreas = [];
+  // @ts-ignore
+  const textAreasWithStyles = [];
 
   const storeOriginalStyles = (elements: any) => {
     elements?.forEach((el: any) => {
@@ -214,6 +217,12 @@ function handleDownload() {
         paddingLeft: el.style.paddingLeft,
         paddingRight: el.style.paddingRight,
       };
+    });
+  };
+
+  const storeOriginalTextAreas = (elements: any) => {
+    elements?.forEach((el: any) => {
+      originalTextAreas.push(el);
     });
   };
 
@@ -246,6 +255,7 @@ function handleDownload() {
   const selectElements = element?.querySelectorAll('select');
   const spanElements = element?.querySelectorAll('span');
   const buttonElements = element?.querySelectorAll('button');
+  const textAreaElements = element?.querySelectorAll('textarea');
 
   //scoreboards
   const inputScoreboardListElements = element?.querySelectorAll('.scoreboards .list-group input');
@@ -276,6 +286,30 @@ function handleDownload() {
   storeOriginalStylesAbsolute(checkboxElements)
   storeOriginalStyles(inputAgendaListElements)
   storeOriginalStyles(inputActionListElements)
+
+  storeOriginalTextAreas(textAreaElements)
+
+  textAreaElements?.forEach((textarea) => {
+    const text = textarea.value;
+    const p = document.createElement('p');
+    p.textContent = text;
+
+    if (text) {
+      p.style.paddingTop = '0';
+      p.style.paddingBottom = '1rem';
+      p.style.paddingLeft = '0.5rem';
+      p.style.paddingRight = '0.5rem';
+      p.style.border = '1px solid #d8dbe2';
+      p.style.borderRadius = '0.5rem';
+    } else {
+      p.style.paddingTop = '1rem';
+      p.style.paddingBottom = '1rem';
+      p.style.border = '1px solid #d8dbe2';
+      p.style.borderRadius = '0.5rem';
+    }
+    textAreasWithStyles.push({ textarea, p });
+    textarea.parentNode?.replaceChild(p, textarea);
+  });
 
   inputElements?.forEach(input => {
     input.style.paddingTop = '0';
@@ -383,6 +417,11 @@ function handleDownload() {
       restoreOriginalStyles(labelTaskPrioElements)
       restoreOriginalStyles(inputAgendaListElements);
       restoreOriginalStyles(inputActionListElements)
+
+      // @ts-ignore
+      textAreasWithStyles.forEach(({ textarea, p }) => {
+        p.parentNode.replaceChild(textarea, p);
+      });
     }, 500)
   });
 }
