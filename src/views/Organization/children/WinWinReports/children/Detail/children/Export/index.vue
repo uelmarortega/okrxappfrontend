@@ -69,7 +69,7 @@
             <h2 class="text-lg font-medium">
               WIN:WIN Agreements History
             </h2>
-            <WinWinHistory :winWinReport="winWinReport" isExport />
+            <!-- <WinWinHistory :winWinReport="winWinReport" isExport /> -->
           </div>
         </div>
       </div>
