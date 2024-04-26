@@ -88,7 +88,7 @@ function remove() {
   }).then((result) => {
     if (result.isConfirmed) {
       emits('removed')
-      Swal.fire('Deleted!', '1:1 Meeting Deleted.', 'success')
+      Swal.fire('Archived!', '1:1 Meeting Archived.', 'success')
     }
   })
 }
