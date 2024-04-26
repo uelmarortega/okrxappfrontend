@@ -7,10 +7,8 @@
     </div>
 
     <div class="text-base border rounded border-gray-500 p-2 mb-4">
-      <Fa :icon="['fal', 'info-circle']" class="text-primary" /> <span>PDF exporting exclusively relies on
-        the
-        screen
-        webpage.</span>
+      <Fa :icon="['fal', 'info-circle']" class="text-primary" /> <span>The PDF export captures only the content
+        currently displayed on your screen.</span>
     </div>
 
     <h6 class="mb-0 font-semibold text-ellipsis overflow-hidden whitespace-nowrap">
