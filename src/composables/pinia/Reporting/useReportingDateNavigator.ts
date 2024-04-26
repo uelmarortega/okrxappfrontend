@@ -1,7 +1,7 @@
 import { computed, ref } from "vue"
 import { startOfWeek as vStartOfWeek, endOfWeek as vEndOfWeek, startOfMonth, endOfMonth as vEndOfMonth, startOfQuarter as vStartOfQuarter, endOfQuarter as vEndOfQuarter, startOfYear as vStartOfYear, endOfYear as vEndOfYear } from "date-fns"
 
-export default function useScheduleCalendarNavigator() {
+export default function useReportingDateNavigator() {
   const currentDate = ref(new Date)
 
   // computed
