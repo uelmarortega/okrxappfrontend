@@ -13,7 +13,7 @@
     <Draggable class="relative" :list="agendaItems" @sorted="handleSorted" :group="'agenda_items'" handleButtonTop="5px"
       identifier-field="okrx_id">
       <template v-slot:body="{ item, index }">
-        <VAgendaItem :agendaItem="item" @updated="handleUpdated(item, index)" />
+        <VAgendaItem :key="item.agenda_item_id" :agendaItem="item" @updated="handleUpdated(item, index)" />
       </template>
     </Draggable>
   </div>
@@ -101,7 +101,7 @@ async function createEmptyAgendaItems() {
 }
 function handleUpdated(item: AgendaItem, index: number) {
   if (agendaItems.value.length == index + 1) {
-    createEmptyAgendaItem(index + 2)
+    createEmptyAgendaItem(item.order + 1)
   }
 }
 

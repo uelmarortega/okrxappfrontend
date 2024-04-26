@@ -1,7 +1,7 @@
 <template>
-  <div class="relative agenda-item flex gap-3 relative">
-    <Textarea class="flex-1" debounce="500" @change="submit" :form="form" v-model="item" emitChangeOnModelUpdate />
-    <Textarea class="flex-1" debounce="500" @change="submit" :form="form" v-model="actionStep" emitChangeOnModelUpdate />
+  <div class="relative agenda-item flex gap-3">
+    <Textarea class="flex-1" debounce="500" @change="submit" :form="form" v-model="item" emitChangeOnModelUpdate autoResize />
+    <Textarea class="flex-1" debounce="500" @change="submit" :form="form" v-model="actionStep" emitChangeOnModelUpdate autoResize />
 
     <div
       @click="remove"
@@ -34,8 +34,8 @@ const props = defineProps({
 const emits = defineEmits(['updated'])
 
 // states
-const item = ref(null)
-const actionStep = ref(null)
+const item = ref()
+const actionStep = ref()
 const form = ref<Form>(
   new Form({
     text: null

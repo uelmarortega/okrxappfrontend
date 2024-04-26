@@ -6,7 +6,7 @@
         <MemberMood :session="session" />
       </div>
     </div>
-    <Textarea rows="5" debounce="500" @change="handleChange" inputClass="text-sm" v-model="model" emitChangeOnModelUpdate />
+    <Textarea rows="5" debounce="500" @change="handleChange" inputClass="text-sm" v-model="model" emitChangeOnModelUpdate autoResize />
   </div>
 </template>
 <script setup lang="ts">
