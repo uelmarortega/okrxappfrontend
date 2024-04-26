@@ -8,7 +8,7 @@ import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 
 // composables
 import useDateNavigation from '@/composables/utils/OneOnOne/useDateNavigation'
-import useScheduleCalendarNavigator from '@/composables/utils/Schedule/useScheduleCalendarNavigator'
+import useScheduleCalendarNavigator from '@/composables/pinia/Reporting/useScheduleCalendarNavigator'
 import { scheduleStore } from '../schedule/schedule'
 import useOneOnOneReporting from '@/composables/pinia/Reporting/useOneOnOneReporting'
 

@@ -17,7 +17,7 @@ import { retrospectiveTabStore } from './retrospective_tab'
 
 // composables
 import useDateNavigation from '@/composables/utils/OneOnOne/useDateNavigation'
-import useScheduleCalendarNavigator from '@/composables/utils/Schedule/useScheduleCalendarNavigator'
+import useScheduleCalendarNavigator from '@/composables/pinia/Reporting/useScheduleCalendarNavigator'
 import useRetrospectiveReporting from '@/composables/pinia/Reporting/useRetrospectiveReporting'
 
 export const retrospectiveStore = defineStore('retrospective', () => {
