@@ -31,16 +31,6 @@
           <SessionTimer />
         </div>
       </div>
-      <div class="flex-1 flex items-center" :class="{ 'hidden': route.name === 'one_on_one.export_preview' }">
-        <div class="mx-auto">
-          <DateNavigation :oneOnOne="oneOnOne" />
-        </div>
-        <div class="text-lg px-3">
-          <SessionControls :oneOnOne="oneOnOne" />
-        </div>
-      </div>
-
-
       <!-- show in export preview route -->
       <div class="flex-1 flex items-center" v-if="route.name == 'one_on_one.export_preview'">
         <div class="flex mx-auto items-center">
@@ -54,7 +44,14 @@
           </Popover>
         </div>
       </div>
-
+      <div class="flex items-center" :class="{ 'flex-1': route.name != 'one_on_one.export_preview' }">
+        <div class="mx-auto" v-if="route.name != 'one_on_one.export_preview'">
+          <DateNavigation :oneOnOne="oneOnOne" />
+        </div>
+        <div class="text-lg px-3">
+          <SessionControls :oneOnOne="oneOnOne" />
+        </div>
+      </div>
     </div>
     <div class="grow flex">
       <div class="grow flex">
