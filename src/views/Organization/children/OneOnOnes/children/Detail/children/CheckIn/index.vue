@@ -1,5 +1,5 @@
 <template>
-  <div class="p-4">
+  <div class="p-4 pb-[100px]">
     <div class="container" v-if="session">
       <div class="text-lg font-semibold mb-5">Team Member Check-in</div>
 
@@ -76,7 +76,7 @@ const props = defineProps({
 
 const showOldCheckIn = computed(() => {
   if (props.session?.session_date) {
-    return parseISO(props.session.session_date).getTime() <= parseISO('2024-04-22').getTime()
+    return parseISO(props.session.session_date).getTime() < parseISO('2024-04-26').getTime()
   }
   return
 })

@@ -1,10 +1,10 @@
 <template>
   <div class="item flex gap-3 p-3 border-b hover:bg-gray-200 rounded relative">
     <div class="flex-1">
-      <Textarea :class="item.id" rows="2" @change="handleChange" inputClass="text-sm" v-model="form.top_challenge" />
+      <Textarea :class="item.id" rows="2" debounce="500" @change="handleChange" inputClass="text-sm" v-model="form.top_challenge" emitChangeOnModelUpdate autoResize />
     </div>
     <div class="flex-1">
-      <Textarea rows="2" @change="handleChange" inputClass="text-sm" v-model="form.option_opportunity" />
+      <Textarea rows="2" debounce="500" @change="handleChange" inputClass="text-sm" v-model="form.option_opportunity" emitChangeOnModelUpdate autoResize />
     </div>
 
     <div
