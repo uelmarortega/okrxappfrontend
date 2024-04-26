@@ -5,7 +5,7 @@ import useOkrxMeasurementType from '../useOkrxMeasurementType'
 export default function useFullNamePreview() {
   function getFullNamePreview(okrx: any) {
     if (okrx.measure && okrx.action && okrx.target_value && okrx.end_date) {
-      let measurement_type = okrx.measurement_type
+      const measurement_type = okrx.measurement_type
 
       const end_date = format(parseISO(okrx.end_date), 'MMMM d, yyyy')
 
