@@ -25,7 +25,7 @@
               <HuddleStatistic :winWinReport="winWinReport" isExport />
             </div>
           </div>
-          <div class="border bg-white macro tsd" v-if="filterExportForm.feedback">
+          <div class="border bg-white macro" v-if="filterExportForm.feedback">
             <div class="p-4 overflow-auto">
               <h2 class="text-lg font-medium mb-2">
                 360 Degree Feedback
@@ -147,6 +147,8 @@ const exportNameFormatter = computed(() => {
   // Replace spaces with hyphens
   return props.winWinReport?.name.replace(/\s+/g, '-');
 });
+
+
 function handleDownload() {
   busy.value = true;
   // const element = previewContainer.value.$el;
@@ -160,10 +162,43 @@ function handleDownload() {
     pagebreak: { after: ".macro" },
     margin: 20,
   };
+
+  const originalStyles = {};
+  const storeOriginalStyles = (elements: any) => {
+    elements?.forEach((el: any) => {
+      // @ts-ignore
+      originalStyles[el] = {
+        paddingTop: el.style.paddingTop,
+        paddingBottom: el.style.paddingBottom,
+        paddingLeft: el.style.paddingLeft,
+        paddingRight: el.style.paddingRight,
+      };
+    });
+  };
+
+  const restoreOriginalStyles = (elements: any) => {
+    elements?.forEach((el: any) => {
+      // @ts-ignore
+      const originalStyle = originalStyles[el];
+      if (originalStyle) {
+        Object.assign(el.style, originalStyle);
+      }
+    });
+  };
+
+  const selectElements = element?.querySelectorAll('select');
+  storeOriginalStyles(selectElements);
+  selectElements?.forEach(select => {
+    select.style.paddingTop = '0';
+    select.style.paddingLeft = '25px';
+    select.style.paddingRight = '2px'
+  })
+
   html2pdf().from(element).set(options).save().then(() => {
     setTimeout(() => {
       busy.value = false
       winWinReportStore().isExportPdfDownloaded = false
+      restoreOriginalStyles(selectElements);
     }, 500)
   });
 }

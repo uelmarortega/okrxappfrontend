@@ -59,7 +59,10 @@
       </button>
       <router-link :to="{ name: 'win_win_report.export_preview', query: route.query }" custom
         v-slot="{ route, href, navigate }" v-else>
-        <button :href="href" @click="(evt) => { navigate(evt) }"
+        <button :href="href" @click="(evt) => {
+          navigate(evt)
+          macroControl.updateCurrentPage(route.name)
+        }"
           class="w-full py-1 px-2 text-sm focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center text-white border border-blue-500 bg-primary"
           v-tippy="{ placement: 'bottom', content: 'Preview export' }">
           <Fa class="mr-2" :icon="['fal', 'eye']" />
@@ -80,6 +83,9 @@ import { authStore } from '@/stores/auth'
 
 // types
 import type { WinWinReport } from '@/types/WinWinReport/WinWinReport';
+
+// composables
+import useMacroControl from '@/composables/utils/Session/useMacroControl'
 
 // common components
 import Switch from '@/components/atomic-design/atoms/Switch.vue'
@@ -108,6 +114,7 @@ const filterExport = ref({
   oneOnOneStat: false,
   winWin: true,
 })
+const macroControl = useMacroControl()
 const anyFilterTrue = computed(() => {
   for (const key in filterExport.value) {
     // @ts-ignore
