@@ -28,10 +28,11 @@
                       </button>
 
                     </div>
-                    <div class="ml-auto flex items-center" v-if="route.name != 'win_win_report.export_preview'">
+                    <div class="ml-auto flex items-center">
                       <SessionTimer class="mr-3" />
-                      <CompleteWinWinVue class="mr-2" :win-win-report="winWinReport" />
-                      <div>
+                      <CompleteWinWinVue class="mr-2" :win-win-report="winWinReport"
+                        v-if="route.name != 'win_win_report.export_preview'" />
+                      <div v-if="route.name != 'win_win_report.export_preview'">
                         <Button v-if="useWinWinReport().checkIfAuthCanEdit(winWinReport)"
                           :to="{ name: 'win_win_reports.edit', params: { win_win_report_id: winWinReport.win_win_report_id } }"
                           variant="light" class="mr-2">
