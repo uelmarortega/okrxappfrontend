@@ -7,7 +7,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { computed, watch } from 'vue'
+import { computed } from 'vue'
 
 // store
 import { powerMoveStore } from '@/stores/power_moves/power_move'
@@ -25,20 +25,4 @@ const props = defineProps({
 const powerMoves = computed(() =>
   powerMoveStore().entries.filter((i: any) => i.task_id === props.taskPriority.task_id)
 )
-
-function fetch() {
-  const params: any = {
-    task_id: props.taskPriority.task_id
-  }
-  powerMoveStore().get({ params })
-}
-
-watch(
-  () => [props.taskPriority],
-  () => {
-    fetch()
-  },
-  { immediate: true }
-)
-
 </script>

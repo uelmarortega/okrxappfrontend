@@ -229,12 +229,17 @@ export default [
   },
   {
     name: 'Win:Win Reports',
-    description: 'Allow to access 1:1 Meeting Reports',
+    description: 'Allow to access Win:Win Reports',
     permission: 'Reports.view-win:win-reports'
   },
   {
     name: 'Login Reports',
-    description: 'Allow to access 1:1 Meeting Reports',
+    description: 'Allow to access Login Reports',
     permission: 'Reports.view-login-reports'
-  }
+  },
+  {
+    name: 'Retrospective Reports',
+    description: 'Allow to access Retrospective Meeting Reports',
+    permission: 'Reports.view-retrospective-reports'
+  },
 ]

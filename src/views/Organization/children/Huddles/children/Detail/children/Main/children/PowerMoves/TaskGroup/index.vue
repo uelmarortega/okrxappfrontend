@@ -42,7 +42,7 @@
         <div v-if="isLoading" class="px-3 pt-3">
           <spinner class="inline-block mr-2" />
         </div>
-        <div>
+        <div v-if="canCreate">
           <Create class="mt-2" :huddleUser="huddleUser" :priority="''" :priorityDate="currentDate" :status="status"
             enablePowerMoveOption />
         </div>
@@ -85,6 +85,9 @@ const props = defineProps({
   notPaginated: {
     type: Boolean
   },
+  canCreate: {
+    type: Boolean
+  },
   huddleUser: {
     type: Object as PropType<HuddleUser>,
     required: true
@@ -97,25 +100,27 @@ const initialLoaded = ref(false)
 const abortController: any = ref(null)
 const currentDate = computed(() => taskPriorityStore().current_date)
 const tasks = computed(() =>
-  taskStore().entries.filter(i => i.assigned_user_id === props.userId && i.type === 'power-move' && i.status === props.status)
+  taskStore().entries.filter(i => i.assigned_user_id === props.userId && i.type === 'power-move' && i.status === props.status).sort((a: any, b: any) => a.sort - b.sort)
 )
-const fetchHistory = computed(() => taskStore().entries.find(i => i.assigned_user_id === props.userId))
-const totalItemsCount = computed(() => taskStore().entries.length)
+const fetchHistory = computed(() => taskStore().fetch_histories.find(i => i.assigned_user_id === props.userId && i.status == props.status))
+const totalItemsCount = computed(() => tasks.value.length)
+const canLoadMore = computed(() => fetchHistory.value?.meta?.current_page < fetchHistory.value?.meta?.last_page)
 
 function fetch() {
   const params: any = {
     assigned_user_id: props.userId,
     status: props.status,
-    // not_paginated: props.notPaginated,
+    not_paginated: props.notPaginated,
     type: 'power-move',
     eager_loads: ['powerMoves.okrx']
   }
 
   abortController.value = new AbortController()
 
-  if (!fetchHistory.value) {
+  if (!fetchHistory.value || canLoadMore.value) {
     isLoading.value = true
     taskStore().get({ params, abort_controller: abortController.value, use_fetch_history: true }).then(() => {
+
       isLoading.value = false
       initialLoaded.value = true
     })

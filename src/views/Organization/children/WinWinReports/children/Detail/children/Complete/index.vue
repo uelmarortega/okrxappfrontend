@@ -139,6 +139,7 @@ const form = ref(new Form({
   facilitator_id: null,
 
   observers: [],
+  observer_users: [],
 
   templates: [],
   tsd_feedback_id: null,

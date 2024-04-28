@@ -1,6 +1,6 @@
 <template>
   <div ref="target">
-    <Button v-if="!isCreating" size="sm" @click="onAdd" outline>
+    <Button v-if="!isCreating" size="xs" @click="onAdd" class="rounded-[5px]" outline>
       <Fa class="mr-2" :icon="['fas', 'plus']" /> Add
     </Button>
 
@@ -31,7 +31,17 @@
             </template>
           </InfiniteScroll>
         </div>
+        <div v-if="isUsingScoreboardSuggestions" class="p-2">
+          <MatchScoreboard v-show="!form.busy" ref="matchScoreboard" :form="form" :huddleId="huddleUser.huddle_id" :userId="huddleUser.user_id"
+            :task-title="form.title" />
+        </div>
         <div class="flex p-2">
+          <div v-if="!isUsingScoreboardSuggestions">
+            <button @click="isUsingScoreboardSuggestions = !isUsingScoreboardSuggestions" v-tippy="'Match Scoreboard'"
+              class="px-2 py-1">
+              <AiHelpIcon :class="{ 'primary': isUsingScoreboardSuggestions }" />
+            </button>
+          </div>
           <div v-if="enablePowerMoveOption">
             <div class="flex items-center">
               <DueDateSettings class="mr-2" :form="formTaskPowerMove" />
@@ -44,7 +54,8 @@
           </div>
 
           <div class="ml-auto">
-            <Button :disabled="form.busy" size="xs" outline class="mr-2 border-0" @click="isCreating = false" color="red">
+            <Button :disabled="form.busy" size="xs" outline class="mr-2 border-0" @click="isCreating = false"
+              color="red">
               Discard
             </Button>
             <Button :disabled="form.busy" size="xs" class="mr-2" @click="submit">
@@ -85,6 +96,8 @@ import { taskPriorityStore } from '@/stores/task/task_priority'
 // common components
 import InfiniteScroll from '@/components/atomic-design/molecules/InfiniteScroll.vue'
 import Input from '@/components/atomic-design/atoms/Input.vue'
+import OKRxIcon from '@/components/atomic-design/atoms/icons/huddle/OKRx.vue'
+import AiHelpIcon from '@/components/atomic-design/atoms/icons/AI/AiHelp.vue'
 
 // relative components
 import TaskType from './components/TaskType.vue'
@@ -93,7 +106,7 @@ import ErrorIndicator from './components/ErrorIndicator.vue'
 import PowerMoves from './components/PowerMoves/index.vue'
 import PrioritySettings from './components/PowerMoves/components/Settings/Priority.vue'
 import DueDateSettings from './components/PowerMoves/components/Settings/DueDate/index.vue'
-import OKRxIcon from '@/components/atomic-design/atoms/icons/huddle/OKRx.vue'
+import MatchScoreboard from './components/MatchScoreboard/index.vue'
 
 const props = defineProps({
   priority: {
@@ -119,6 +132,7 @@ const props = defineProps({
 })
 
 // state
+const matchScoreboard = ref<InstanceType <typeof MatchScoreboard>>()
 const target = ref(null)
 const input = ref<InstanceType<typeof Input>>()
 const searchInput = ref<InstanceType<typeof Input>>()
@@ -138,9 +152,11 @@ const form = ref(
     user_id: null,
     huddle_id: null,
     status: 'today',
-    eager_loads: ['task']
+    okrx_ids: [],
+    eager_loads: ['task.powerMoves']
   })
 )
+const isUsingScoreboardSuggestions = ref(false)
 
 const formTaskPowerMove = ref(
   new Form({
@@ -217,6 +233,7 @@ function submit() {
       taskPriorityStore()
         .post(form.value).then(() => {
           form.value.title = null
+
           nextTick(() => {
             input.value?.focus()
           })
@@ -231,11 +248,19 @@ function submit() {
       form.value.task_id = null
     }
     form.value.order = props.order
+    matchScoreboard.value?.abort()
     taskPriorityStore()
       .post(form.value)
-      .then(() => {
-        reset()
+      .then((data: any) => {
+        if (isUsingScoreboardSuggestions.value && form.value.okrx_ids.length == 0) {
+          taskPriorityStore().insert({
+            task_priority_id: data.task_priority_id,
+            is_suggesting_scoreboards: true
+          })
+        }
         nextTick(() => {
+          reset()
+          isUsingScoreboardSuggestions.value = false
           input.value?.focus()
         })
       })
