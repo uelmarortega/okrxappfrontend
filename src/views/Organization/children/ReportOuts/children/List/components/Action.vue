@@ -88,7 +88,7 @@ function remove() {
   }).then((result) => {
     if (result.isConfirmed) {
       emits('removed')
-      Swal.fire('Deleted!', 'Report Out Deleted.', 'success')
+      Swal.fire('Archived!', 'Report Out Archived.', 'success')
     }
   })
 }

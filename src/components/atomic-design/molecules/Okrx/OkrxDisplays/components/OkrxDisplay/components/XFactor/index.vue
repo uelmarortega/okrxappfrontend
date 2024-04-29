@@ -30,10 +30,10 @@ import XFactorIcon from '@/components/atomic-design/atoms/icons/okrx/XFactor.vue
 import CardDisplay from '@/components/atomic-design/molecules/Okrx/CardDisplay/index.vue'
 import Comments from '@/components/atomic-design/molecules/Okrx/Brainstorm/components/Okrx/components/ObjectiveStatement/components/Comments/index.vue'
 import XFactorStatement from '@/components/atomic-design/molecules/Okrx/Brainstorm/components/Okrx/components/XFactors/components/XFactor/components/XFactorStatement.vue'
+import Converter from '@/components/atomic-design/molecules/Okrx/Brainstorm/components/Okrx/components/XFactors/components/XFactor/components/Converter/index.vue'
 
 // relative components
 import Options from './components/Options.vue'
-import Converter from './components/Converter/index.vue'
 
 const props = defineProps({
   okrx: {

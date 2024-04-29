@@ -88,7 +88,7 @@ function remove() {
   }).then((result) => {
     if (result.isConfirmed) {
       emits('removed')
-      Swal.fire('Deleted!', 'Retrospective Deleted.', 'success')
+      Swal.fire('Archived!', 'Retrospective Archived.', 'success')
     }
   })
 }

@@ -15,6 +15,9 @@
 <script setup lang="ts">
 //npm dependencies
 import { ref, computed } from 'vue'
+// common components
+import OkrxEditModal from '@/components/atomic-design/molecules/Okrx/EditModal/index.vue'
+
 
 // composables
 import useLagFullNamePreview from '@/composables/utils/Okrx/Lag/useFullNamePreview';
@@ -22,9 +25,6 @@ import useLeadFullNamePreview from '@/composables/utils/Okrx/Lead/useFullNamePre
 
 // store
 import { okrxStore } from '@/stores/okrx/okrx'
-
-// common components
-import OkrxEditModal from '@/components/atomic-design/molecules/Okrx/EditModal/index.vue'
 
 // relative components
 import ObjectiveKeyResult from './components/ObjectiveKeyResult.vue';
