@@ -128,6 +128,8 @@ import {
   faArchive,
   faExpand,
   faChartMixed,
+  faCommentAltSmile,
+  faBullhorn,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -426,6 +428,8 @@ library.add(
   faExpand,
   faBarsSolid,
   faChartMixed,
+  faCommentAltSmile,
+  faBullhorn,
 )
 
 export default {
