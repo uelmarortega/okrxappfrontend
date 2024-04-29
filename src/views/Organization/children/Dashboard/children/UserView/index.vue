@@ -22,7 +22,9 @@
           <Draggable ref="draggable" class="relative grow pb-3" :list="column.widgets" @sorted="handleSorted"
             :group="`okrx-display`" handleButtonTop="5px" identifier-field="widget_id">
             <template v-slot:body="{ item }">
-              <testComponent class="mb-3" :title="item.title" :content="item.content" />
+              <!-- <testComponent class="mb-3" :title="item.title" :content="item.content" /> -->
+              <!-- <WinWinAgreements /> -->
+              <TaskPriorities />
             </template>
           </Draggable>
 
@@ -45,10 +47,6 @@
       </template>
     </div>
   </div>
-
-
-  <!-- <pre>{{ columns }}</pre> -->
-
 </template>
 
 <script setup lang="ts">
@@ -65,6 +63,9 @@ import LayoutOptions from './components/LayoutOptions.vue'
 import WidgetOptions from './components/WidgetOptions.vue'
 
 import testComponent from '../WidgetContainer/test.vue'
+import WinWinAgreements from '../WidgetContainer/WinWinAgreements/index.vue'
+import TaskPriorities from '../WidgetContainer/TaskPriorities/index.vue'
+
 
 const route = useRoute()
 const router = useRouter()

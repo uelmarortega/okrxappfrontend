@@ -6,8 +6,9 @@
 
     <div class="relative grow">
       <PerfectScrollbar class="!absolute w-full h-full p-3">
-        <UpComingWinWinAgreements v-if="user" :user="user"/>
-        <PreviewWinWinAgreements v-if="user" :user="user"/>
+        <pre>{{ user }}</pre>
+        <UpComingWinWinAgreements v-if="user" :user="user" />
+        <!-- <PreviewWinWinAgreements v-if="user" :user="user"/> -->
       </PerfectScrollbar>
     </div>
   </div>
