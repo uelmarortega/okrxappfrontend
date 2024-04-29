@@ -23,9 +23,6 @@ import useLeadFullNamePreview from '@/composables/utils/Okrx/Lead/useFullNamePre
 // store
 import { okrxStore } from '@/stores/okrx/okrx'
 
-// common components
-import OkrxEditModal from '@/components/atomic-design/molecules/Okrx/EditModal/index.vue'
-
 // relative components
 import ObjectiveKeyResult from './components/ObjectiveKeyResult.vue';
 import XFactor from './components/XFactor.vue';
