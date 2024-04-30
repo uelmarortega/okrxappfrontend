@@ -59,8 +59,8 @@
           <div class="border-t border-b p-3 flex items-center justify-between">
             <div class="flex items-center ml-3">
               <button type="button" @click="emit('delete')" class="outline-none border-none text-red-500">
-                <Fa :icon="['fal', 'trash-alt']" class="mr-1" />
-                Delete
+                <Fa :icon="['fal', 'archive']" class="mr-1" />
+                Archive
               </button>
             </div>
             <div v-if="showSaveButton" class="flex items-center">

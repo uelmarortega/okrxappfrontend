@@ -13,7 +13,7 @@
           </h6>
 
           <span class="text-danger ml-2">
-            (Deleted)
+            (Archived)
           </span>
         </div>
       </div>
@@ -44,7 +44,7 @@
             </th>
             <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Client</th>
             <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
-              Deleted Date
+              Archived Date
             </th>
             <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center font-bold text-base">
               Action

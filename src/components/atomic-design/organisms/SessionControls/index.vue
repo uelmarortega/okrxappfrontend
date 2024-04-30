@@ -1,21 +1,42 @@
 <template>
   <div>
-    <StartBtn :readonly="!isAbleToStartSession" v-if="status == null || status === SessionStatus.Pending || status === SessionStatus.Missed"
-      :sessionableId="sessionableId" :sessionableType="sessionableType" :sessionName="sessionName" :isOneSessionPerDay="isOneSessionPerDay" :session="currentSession" />
+    <StartBtn :readonly="!isAbleToStartSession"
+      v-if="status == null || status === SessionStatus.Pending || status === SessionStatus.Missed"
+      :sessionableId="sessionableId" :sessionableType="sessionableType" :sessionName="sessionName"
+      :isOneSessionPerDay="isOneSessionPerDay" :session="currentSession" />
     <div v-else-if="currentSession">
-      <InProgressBtn :readonly="!isAbleToStartSession" v-if="status === 'in-progress'" :session="currentSession" :sessionName="sessionName" />
-      <StoppedBtn :readonly="!isAbleToStartSession" v-if="status === 'stopped'" :session="currentSession" :sessionName="sessionName" />
-      <CompletedBtn :readonly="!isAbleToStartSession" v-else-if="status === 'completed'" :session="currentSession" :sessionableId="sessionableId"
-        :sessionableType="sessionableType" :isOneSessionPerDay="isOneSessionPerDay" :sessionName="sessionName" />
+      <InProgressBtn :readonly="!isAbleToStartSession" v-if="status === SessionStatus.InProgress" :session="currentSession"
+        :sessionName="sessionName" />
+      <StoppedBtn :readonly="!isAbleToStartSession" v-if="status === SessionStatus.Stopped" :session="currentSession"
+        :sessionName="sessionName" />
+      <CompletedBtn :readonly="!isAbleToStartSession" v-else-if="status === SessionStatus.Completed" :session="currentSession"
+        :sessionableId="sessionableId" :sessionableType="sessionableType" :isOneSessionPerDay="isOneSessionPerDay"
+        :sessionName="sessionName" />
+      <CancelledBtn :readonly="!isAbleToStartSession" v-else-if="status === SessionStatus.Cancelled" :session="currentSession"
+        :sessionableId="sessionableId" :sessionableType="sessionableType" :isOneSessionPerDay="isOneSessionPerDay"
+        :sessionName="sessionName" />
     </div>
 
-    <SessionVue ref="videoRoom" v-if="status === SessionStatus.InProgress && currentSession" :key="currentSession.session_id" :role="role"
-      :session="currentSession" :isDefaultEmojiHidden="isDefaultEmojiHidden" :isChatDisabled="isChatDisabled" :disableFloatingVideoFeedForUserIds="disableFloatingVideoFeedForUserIds" :isFloatingVideoFeedMinimizedIfNoVideo="isFloatingVideoFeedMinimizedIfNoVideo" />
+    <SessionVue ref="videoRoom" v-if="status === SessionStatus.InProgress && currentSession"
+      :key="currentSession.session_id" :role="role" :session="currentSession"
+      :isDefaultEmojiHidden="isDefaultEmojiHidden" :isChatDisabled="isChatDisabled"
+      :disableFloatingVideoFeedForUserIds="disableFloatingVideoFeedForUserIds"
+      :isFloatingVideoFeedMinimizedIfNoVideo="isFloatingVideoFeedMinimizedIfNoVideo" />
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
 import { computed, ref, onMounted, type PropType, onUnmounted } from 'vue'
+
+// composables
+import useHuddle from '@/composables/utils/Huddle/useHuddle'
+import useOneOnOne from '@/composables/utils/OneOnOne/useOneOnOne'
+import useWinWinReport from '@/composables/utils/WinWinReport/useWinWinReport'
+import useRetrospective from '@/composables/utils/Retrospective/useRetrospective'
+
+// enums
+import Model from '@/enum/modules/Model'
+import SessionStatus from '@/enum/modules/session/SessionStatus'
 
 // stores
 import { sessionStore } from '@/stores/session/session'
@@ -27,12 +48,7 @@ import InProgressBtn from './components/InProgressBtn.vue'
 import SessionVue from './components/Session.vue'
 import StoppedBtn from './components/StoppedBtn.vue'
 import CompletedBtn from './components/CompletedBtn.vue'
-import SessionStatus from '@/enum/modules/session/SessionStatus'
-import Model from '@/enum/modules/Model'
-import useHuddle from '@/composables/utils/Huddle/useHuddle'
-import useOneOnOne from '@/composables/utils/OneOnOne/useOneOnOne'
-import useWinWinReport from '@/composables/utils/WinWinReport/useWinWinReport'
-import useRetrospective from '@/composables/utils/Retrospective/useRetrospective'
+import CancelledBtn from './components/CancelledBtn.vue'
 
 const props = defineProps({
   sessionableId: {
@@ -79,7 +95,7 @@ const videoRoom = ref<typeof SessionVue>()
 const status = computed(() => sessionStore().currentSession?.status)
 const currentSession = computed(() => sessionStore().currentSession)
 const isAbleToStartSession = computed(() => {
-  switch(props.sessionableType) {
+  switch (props.sessionableType) {
     case Model.Huddle:
       return useHuddle().checkIfAuthCanStartSession(props.sessionableId)
     case Model.OneOnOne:
@@ -88,7 +104,7 @@ const isAbleToStartSession = computed(() => {
       return useWinWinReport().checkIfAuthCanStartSession(props.sessionableId)
     case Model.Retrospective:
       return useRetrospective().checkIfAuthCanStartSession(props.sessionableId)
-      // add for each module
+    // add for each module
   }
   return true
 })

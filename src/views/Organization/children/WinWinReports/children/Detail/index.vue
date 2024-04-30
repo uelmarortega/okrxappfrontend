@@ -91,7 +91,7 @@
         </div>
       </div>
       <div class="bg-white border-l relative w-[60px]">
-        <Macros />
+        <Macros :winWinReport="winWinReport" class="macros" />
       </div>
     </div>
   </div>
@@ -103,7 +103,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 
 // composables
@@ -169,7 +169,8 @@ function fetch() {
         'videoRoom',
         'todaysSession',
         'latestSession',
-        'tsdFeedback'
+        'tsdFeedback',
+        'schedule',
       ],
       eager_load_counts: ['child'],
     })
@@ -185,6 +186,10 @@ function fetch() {
 
 onMounted(async () => {
   winWinReportStore().listen(route.params.win_win_report_id.toString())
+  fetch()
+})
+
+watch(() => route.params.win_win_report_id, () => {
   fetch()
 })
 </script>

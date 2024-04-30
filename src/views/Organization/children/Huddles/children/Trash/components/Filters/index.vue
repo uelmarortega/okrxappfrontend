@@ -56,7 +56,7 @@ const sortFilter = computed(() => [
   { label: 'Name', value: 'name' },
   { label: 'Department', value: 'department' },
   { label: 'Client', value: 'client' },
-  { label: 'Deleted Date', value: 'deleted_at' },
+  { label: 'Archived Date', value: 'deleted_at' },
 ])
 
 const orderBy = ref()

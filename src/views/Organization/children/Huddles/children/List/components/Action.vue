@@ -22,9 +22,9 @@
           </list-group-item>
           <list-group-item v-if="isAbleToDelete" @click="remove(); close();" class="border-b-0 hover:text-danger">
             <template #prefix>
-              <Fa :icon="['fal', 'trash-alt']"></Fa>
+              <Fa :icon="['fal', 'archive']"></Fa>
             </template>
-            Delete
+            Archive
           </list-group-item>
         </div>
       </template>
@@ -76,12 +76,12 @@ function edit() {
 }
 function remove() {
   Swal.fire({
-    title: 'Delete Huddle',
-    text: 'This cannot be undone.',
+    title: `You are about to archive ${props.huddle.name}.`,
+    text: 'This huddle will be archived and can be restored later.',
     icon: 'warning',
     showCancelButton: true,
     confirmButtonColor: '#ffa953',
-    confirmButtonText: 'Yes, delete it!',
+    confirmButtonText: 'Confirm',
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading(),
     preConfirm: () => {
@@ -90,7 +90,7 @@ function remove() {
   }).then((result) => {
     if (result.isConfirmed) {
       emits('removed')
-      Swal.fire('Deleted!', 'Huddle Deleted.', 'success')
+      Swal.fire('Archived!', 'Huddle Archived.', 'success')
     }
   })
 }

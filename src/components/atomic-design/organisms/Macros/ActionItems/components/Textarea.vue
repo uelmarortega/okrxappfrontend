@@ -11,13 +11,17 @@
   </div>
 </template>
 <script setup lang="ts">
+// npm dependencies
+import { Spinner } from 'flowbite-vue';
+import { computed, nextTick, ref, watch } from 'vue';
+
+// stores
+import { actionItemStore } from '@/stores/macro/action_item';
 
 // common components
 import Default from '@/components/atomic-design/atoms/RichTextEditor/Default.vue';
 import ActionItemType from '@/enum/modules/macro/ActionItemType';
-import { actionItemStore } from '@/stores/macro/action_item';
-import { Spinner } from 'flowbite-vue';
-import { computed, nextTick, ref, watch } from 'vue';
+
 
 const props = defineProps({
   actionableId: {

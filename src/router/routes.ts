@@ -581,6 +581,14 @@ export default <RouteRecordRaw[]>[
                   )
               },
               {
+                path: 'designed_future',
+                name: 'win_win_report.designed_future',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/WinWinReports/children/Detail/children/DesignedFuture/index.vue'
+                  )
+              },
+              {
                 path: 'retrospective_stats',
                 name: 'win_win_report.retrospective_stats',
                 component: () =>
@@ -1134,6 +1142,13 @@ export default <RouteRecordRaw[]>[
             meta: { label: 'Roles and Permissions' },
             component: () =>
               import('@/views/Organization/children/Settings/children/Roles/index.vue')
+          },
+          {
+            path: 'integration',
+            name: 'settings.integration',
+            meta: { label: 'Integration' },
+            component: () =>
+              import('@/views/Organization/children/Settings/children/Integration/index.vue')
           },
           {
             path: 'frameworks',

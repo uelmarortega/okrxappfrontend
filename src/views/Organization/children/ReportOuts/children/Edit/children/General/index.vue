@@ -47,6 +47,8 @@
           </div>
         </div>
       </div>
+
+      <IntegrationModal class="mt-3" :scheduleId="form.schedule_id"/>
     </div>
   </div>
 </template>
@@ -56,6 +58,7 @@
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import TimeSelect from '@/components/atomic-design/molecules/TimeSelect.vue'
 import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
+import IntegrationModal from '@/components/atomic-design/molecules/Schedule/IntegrationModal.vue'
 
 //utils
 import { addHours, addYears, eachYearOfInterval, format, subYears } from 'date-fns'
