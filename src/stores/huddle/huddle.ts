@@ -10,7 +10,7 @@ import { departmentStore } from '../department/department'
 import { userStore } from '../user'
 import type { Ref } from 'vue'
 import { wordBarometerStore } from './word_barometer'
-import useScheduleCalendarNavigator from '@/composables/utils/Schedule/useScheduleCalendarNavigator'
+import useReportingDateNavigator from '@/composables/pinia/Reporting/useReportingDateNavigator'
 import axios from 'axios'
 
 export const huddleStore = defineStore('huddle', () => {
@@ -90,7 +90,7 @@ export const huddleStore = defineStore('huddle', () => {
     ...crud,
     entries: crud.entries as Ref<Huddle[]>,
     listen,
-    ...useScheduleCalendarNavigator(),
+    ...useReportingDateNavigator(),
     fetchHuddleUserReports
   }
 })

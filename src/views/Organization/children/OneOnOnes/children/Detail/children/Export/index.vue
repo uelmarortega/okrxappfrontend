@@ -113,7 +113,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, type PropType, computed, watch } from 'vue'
+import { ref, type PropType, computed, watch, onMounted } from 'vue'
 // @ts-ignore
 import html2pdf from "html2pdf.js";
 import { Spinner } from 'flowbite-vue';
@@ -431,6 +431,10 @@ watch(() => oneOnOneStore().isExportPdfDownloaded, (val) => {
     handleDownload()
   }
 }, { immediate: true })
+
+onMounted(() => {
+  oneOnOneStore().isExportPdfExpanded = true
+})
 </script>
 
 

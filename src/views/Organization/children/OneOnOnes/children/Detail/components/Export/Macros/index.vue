@@ -1,11 +1,5 @@
 <template>
-  <div class="exportMacro w-[200px] ml-auto p-4 bg-white ">
-    <div class="flex mb-2">
-      <button @click="close" class="ml-auto" v-tippy="'Close export'" v-if="route.name != 'one_on_one.export_preview'">
-        <Fa :icon="['fal', 'close']" class="text-[10px]" />
-      </button>
-    </div>
-
+  <div class="exportMacro w-[250px] ml-auto p-4 bg-white ">
     <div class="text-base border rounded border-gray-500 p-2 mb-4">
       <Fa :icon="['fal', 'info-circle']" class="text-primary" /> <span>The PDF export captures only the content
         currently displayed on your screen.</span>
@@ -59,24 +53,15 @@
         <span class="ml-[24px]">1:1 History</span>
       </Switch>
     </div>
-
+    <div class="border-t mt-3"></div>
     <div class="mt-3">
       <button v-if="route.name === 'one_on_one.export_preview'"
-        class="w-full py-1 px-2 text-sm focus:outline-none focus:ring-2 rounded text-center text-white"
+        class="w-full py-1 px-2  focus:outline-none focus:ring-2 rounded text-center text-white"
         :class="!anyFilterTrue ? 'border-gray-300 bg-gray-300' : 'focus:ring-blue-300 border border-blue-500 bg-primary'"
         v-tippy="{ placement: 'bottom', content: 'Export and download' }" :disabled="!anyFilterTrue" @click="download">
         <Fa class="mr-2" :icon="['fal', 'download']" />
         Export to PDF
       </button>
-      <router-link :to="{ name: 'one_on_one.export_preview', query: route.query }" custom
-        v-slot="{ route, href, navigate }" v-else>
-        <button :href="href" @click="(evt) => { navigate(evt) }"
-          class="w-full py-1 px-2 text-sm focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center text-white border border-blue-500 bg-primary"
-          v-tippy="{ placement: 'bottom', content: 'Preview export' }">
-          <Fa class="mr-2" :icon="['fal', 'eye']" />
-          Preview
-        </button>
-      </router-link>
     </div>
   </div>
 </template>
@@ -124,11 +109,6 @@ const anyFilterTrue = computed(() => {
   }
   return false;
 });
-
-function close() {
-  // @ts-ignore
-  oneOnOneStore().toggleExport()
-}
 
 function download() {
   // @ts-ignore

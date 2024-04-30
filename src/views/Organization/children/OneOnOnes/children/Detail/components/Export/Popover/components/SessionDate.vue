@@ -15,8 +15,8 @@
         <div class="flex px-3 py-1 items-center hover:bg-gray-100 cursor-pointer" @click="select(item)">
           <div class="flex items-center">
             <div class="text-based"
-              :class="item.status == 'missed' || item.status == 'pending' ? 'text-gray-500' : 'text-gray-800'"
-              v-tippy="item.status == 'missed' || item.status == 'pending' ? 'Missed' : 'Conducted'">
+              :class="item.status == 'missed' ? 'text-gray-500' : 'text-gray-800'"
+              v-tippy="item.status === 'missed' || item.status === 'pending' ? 'Missed' : (item.status === 'in-progress' ? 'In Progress' : 'Conducted')">
               <Fa :icon="['fal', 'calendar']" class="mr-1" /> {{ formattedDate(item) }}
             </div>
           </div>
@@ -88,15 +88,17 @@ function handleUpdate(date: any) {
 }
 
 function select(item: any) {
-  const selectedDate = new Date(item.session_date)
-  oneOnOneStore().setCurrentDate(selectedDate);
-  form.value.session_date = selectedDate
+  if (item.status != 'missed') {
+    const selectedDate = new Date(item.session_date)
+    oneOnOneStore().setCurrentDate(selectedDate);
+    form.value.session_date = selectedDate
 
-  setTimeout(() => {
-    const newParams = { one_on_one_id: props.oneOnOne.one_on_one_id };
-    const newQuery = { session_date: item.session_date };
-    router.push({ params: { ...router.currentRoute.value.params, ...newParams }, query: { ...router.currentRoute.value.query, ...newQuery } });
-  }, 500);
+    setTimeout(() => {
+      const newParams = { one_on_one_id: props.oneOnOne.one_on_one_id };
+      const newQuery = { session_date: item.session_date };
+      router.push({ params: { ...router.currentRoute.value.params, ...newParams }, query: { ...router.currentRoute.value.query, ...newQuery } });
+    }, 500);
+  }
 }
 
 function setToToday() {
