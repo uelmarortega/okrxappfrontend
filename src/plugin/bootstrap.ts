@@ -10,6 +10,9 @@ import { useToast, type ToastPluginApi }  from 'vue-toast-notification'
 ;(window as any).Swal = BaseSwal
 ;(window as any).toast = useToast()
 ;(window as any).initializeSelfieSegmentation
+// @ts-ignore
+;(window as any).ProdCamp = ProdCamp
+;(window as any).ProdCampSettings = {}
 
 declare global {
   class Form extends BaseForm {}
@@ -20,6 +23,8 @@ declare global {
   let selfieSegmentationOnResults: Function
   let Swal: typeof BaseSwal
   let toast: ToastPluginApi
+  let ProdCamp: any
+  let ProdCampSettings: any
 }
 
 (window as any).selfieSegmentationOnResults = () => {}
