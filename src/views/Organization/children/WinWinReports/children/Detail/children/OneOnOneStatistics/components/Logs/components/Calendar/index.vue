@@ -118,7 +118,13 @@ function fetch() {
     params: {
       sessionable_id: props.oneOnOne.one_on_one_id,
       sessionable_type: 'one_on_one',
-      eager_loads: ['attendances.user.profile'],
+      session_date_range: JSON.stringify({
+        "from": format(month.value, 'yyyy-MM-dd'),
+        "to": format(endOfMonth(month.value), 'yyyy-MM-dd'),
+      }),
+      eager_loads: ['attendances.user.profile', 'timers'],
+      order_by: 'session_date',
+      order_direction: 'desc',
     }
   })
 }
