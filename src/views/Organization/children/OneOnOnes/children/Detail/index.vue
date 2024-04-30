@@ -196,11 +196,6 @@ function filterExport(form: any) {
   filterExportForm.value = form
 }
 
-function mainNavigate() {
-  const macroControl = useMacroControl()
-  macroControl.updateCurrentPage('one_on_one.main')
-}
-
 onMounted(async () => {
   oneOnOneStore().listen(route.params.one_on_one_id.toString())
   await fetch()
