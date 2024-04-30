@@ -94,6 +94,18 @@
             class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :width="25" />
         </a>
       </router-link>
+      <div class="border-t"></div>
+
+      <router-link :to="{ name: 'win_win_report.export_preview' }" custom v-slot="{ href, navigate }">
+        <a v-tippy="{ content: 'Export WIN:WIN Session', placement: 'left' }" target="_blank"
+          class="block relative w-full h-[40px] rounded mt-2" :href="href" @click="(evt) => {
+        navigate(evt)
+      }
+        ">
+          <Fa :icon="['fal', 'download']" class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" />
+        </a>
+      </router-link>
+
     </PerfectScrollbar>
   </div>
 </template>

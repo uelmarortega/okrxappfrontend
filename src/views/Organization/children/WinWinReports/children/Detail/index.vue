@@ -18,8 +18,7 @@
                     <div class="text-lg font-semibold">
                       {{ user.profile?.full_name }}
                     </div>
-                    <div v-if="route.name != 'win_win_report.export_preview'" class="ml-3">
-                      <!-- @vue-ignore -->
+                    <!-- <div v-if="route.name != 'win_win_report.export_preview'" class="ml-3">
                       <button class="py-1 px-2 text-md focus:outline-none  rounded text-center border border-[#D8DBE2]"
                         :class="winWinReportStore().isExportPdfExpanded ? 'focus:ring-blue-300 focus:ring-2 text-white border-primary bg-primary' : 'focus:ring-gray-300 focus:ring-2 text-gray-500 border-gray-500 bg-white'"
                         @click="expandExport()">
@@ -27,7 +26,7 @@
                         Export
                       </button>
 
-                    </div>
+                    </div> -->
                     <div class="ml-auto flex items-center">
                       <SessionTimer class="mr-3" />
                       <CompleteWinWinVue class="mr-2" :win-win-report="winWinReport"
