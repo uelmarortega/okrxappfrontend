@@ -110,11 +110,6 @@ const anyFilterTrue = computed(() => {
   return false;
 });
 
-function close() {
-  // @ts-ignore
-  oneOnOneStore().toggleExport()
-}
-
 function download() {
   // @ts-ignore
   oneOnOneStore().isExportPdfDownloaded = true

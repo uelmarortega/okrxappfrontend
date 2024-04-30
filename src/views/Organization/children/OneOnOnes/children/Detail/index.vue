@@ -87,7 +87,6 @@ import { format } from 'date-fns'
 // composables
 import useOneOnOne from '@/composables/utils/OneOnOne/useOneOnOne'
 import { useDateFormatter } from '@/composables/utils/useDateFormatter'
-import useMacroControl from '@/composables/utils/Session/useMacroControl'
 
 // enums
 import Model from '@/enum/modules/Model'
