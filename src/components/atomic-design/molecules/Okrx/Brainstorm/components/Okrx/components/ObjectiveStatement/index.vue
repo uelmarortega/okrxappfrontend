@@ -17,7 +17,7 @@
           <XFactorIcon />
         </button>
         <Converter :okrx="okrx" v-if="showConvertButton" />
-        <Comments :okrx="okrx" />
+        <Comments :okrx="okrx "  @showComments="$emit('handleShowComments')"/>
         <Options ref="options" @restored="$emit('restored')" :okrx="okrx" />
       </div>
     </div>
@@ -58,7 +58,7 @@ const props = defineProps({
   }
 })
 
-defineEmits(['showKeyResult', 'showXFactor', 'restored'])
+defineEmits(['showKeyResult', 'showXFactor', 'restored', 'handleShowComments'])
 
 // state
 const options = ref<InstanceType<typeof Options>>()

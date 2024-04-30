@@ -12,6 +12,18 @@
         </template>
         Move to Specific Date
       </list-group-item>
+      <list-group-item @click="$emit('edit')">
+        <template #prefix>
+          <Fa :icon="['fal', 'edit']"></Fa>
+        </template>
+        Edit Task
+      </list-group-item>
+      <list-group-item @click="matchScoreboard">
+        <template #prefix>
+          <AiHelpIcon />
+        </template>
+        Match Scoreboard
+      </list-group-item>
       <list-group-item v-if="canBeRemoved" @click="remove" class="!text-danger">
         <template #prefix>
           <Fa :icon="['fal', 'trash-alt']"></Fa>
@@ -28,6 +40,9 @@ import { computed, ref } from 'vue'
 import { Dropdown, ListGroup, ListGroupItem } from 'flowbite-vue'
 import { isBefore, parseISO, startOfDay } from 'date-fns'
 import Swal from 'sweetalert2'
+
+// common components
+import AiHelpIcon from '@/components/atomic-design/atoms/icons/AI/AiHelp.vue'
 
 // relative components
 import MoveToSpecificDate from './components/MoveToSpecificDate.vue'
@@ -57,7 +72,6 @@ function moveDate() {
     moveToSpecificDate.value.show()
   }
 }
-
 function remove() {
   Swal.fire({
     title: 'Are you sure?',
@@ -76,6 +90,12 @@ function remove() {
     if (result.isConfirmed) {
       Swal.fire('Removed!', 'Task Priority Removed.', 'success')
     }
+  })
+}
+function matchScoreboard() {
+  taskPriorityStore().insert({
+    task_priority_id: props.taskPriority.task_priority_id,
+    is_suggesting_scoreboards: true
   })
 }
 </script>
