@@ -69,6 +69,12 @@
             </span>
           </template>
           <list-group>
+            <list-group-item @click="exportSession" class="!text-primary" v-if="session.status != 'missed'">
+              <template #prefix>
+                <Fa :icon="['fal', 'download']"></Fa>
+              </template>
+              Export
+            </list-group-item>
             <list-group-item @click="remove" class="!text-danger">
               <template #prefix>
                 <Fa :icon="['fal', 'trash-alt']"></Fa>
@@ -88,6 +94,7 @@
 import { computed, type PropType } from 'vue'
 import { parseISO, format } from 'date-fns'
 import { Dropdown, ListGroup, ListGroupItem } from 'flowbite-vue'
+import { useRouter } from 'vue-router'
 
 // types
 import type { Session } from '@/types/Session/Session'
@@ -112,6 +119,7 @@ const props = defineProps({
 })
 
 const emits = defineEmits(['removed'])
+const router = useRouter()
 
 // computed
 const isAuthAbleToDelete = computed(() => {
@@ -155,6 +163,17 @@ function remove() {
       emits('removed')
     }
   })
+}
+
+function exportSession() {
+  setTimeout(() => {
+    const newParams = { one_on_one_id: props.session.sessionable_id };
+    const newQuery = { session_date: props.session.session_date };
+    const newRouteUrl = router.resolve({ name: 'one_on_one.export_preview', params: newParams, query: newQuery }).href;
+
+    // Open the new route in a new tab
+    window.open(newRouteUrl, '_blank');
+  }, 500);
 }
 
 </script>

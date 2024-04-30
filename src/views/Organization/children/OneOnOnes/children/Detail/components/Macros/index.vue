@@ -2,14 +2,14 @@
   <div>
     <PerfectScrollbar class="!absolute w-full h-full p-2 text-lg">
       <router-link :to="{ name: 'one_on_one.main', query: routeRedirection.query }" custom
-        v-slot="{ route, href, navigate }">
+        v-slot="{ route, isActive, href, navigate }">
         <a v-tippy="{ content: '1on1 Room', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2"
           :href="href" @click="(evt) => {
         navigate(evt)
         macroControl.updateCurrentPage(route.name)
       }
-        " :class="macroControl.getClass(route.name)">
-          <Fa class="absolute-center" :icon="['fal', 'video']" />
+        " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary bg-blue-200' : '')">
+          <Fa :icon="['fal', 'video']" class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" />
         </a>
       </router-link>
       <router-link :to="{ name: 'one_on_one.check_in', query: routeRedirection.query }" custom
@@ -128,14 +128,34 @@
             v-else />
         </a>
       </router-link>
+
+      <div class="border-t" v-if="session && session?.status != 'missed'"></div>
+
+      <router-link :to="{ name: 'one_on_one.export_preview', query: routeRedirection.query }" custom
+        v-slot="{ href, navigate }">
+        <a v-tippy="{ content: 'Export 1on1 Session', placement: 'left' }" target="_blank"
+          class="block relative w-full h-[40px] rounded mt-2" :href="href" @click="(evt) => {
+        navigate(evt)
+      }
+        " v-if="session && session?.status != 'missed'">
+          <Fa :icon="['fal', 'download']" class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" />
+        </a>
+      </router-link>
     </PerfectScrollbar>
   </div>
 </template>
 
 <script setup lang="ts">
 // npm dependencies
+import { watch, type PropType } from 'vue'
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 import { useRoute } from 'vue-router'
+
+// types
+import type { Session } from '@/types/Session/Session'
+
+// stores
+import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 
 // composables
 import useMacroControl from '@/composables/utils/Session/useMacroControl'
@@ -155,4 +175,19 @@ import RetroStatisticInActive from '@/components/atomic-design/atoms/icons/retro
 // state
 const macroControl = useMacroControl()
 const routeRedirection = useRoute()
+const route = useRoute()
+
+defineProps({
+  session: {
+    type: Object as PropType<Session>,
+  },
+})
+
+watch(
+  () => route.params.one_on_one_id,
+  () => {
+    // @ts-ignore
+    oneOnOneStore().isExportPdfExpanded = false
+  }
+)
 </script>
