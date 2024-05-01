@@ -18,20 +18,11 @@
                     <div class="text-lg font-semibold">
                       {{ user.profile?.full_name }}
                     </div>
-                    <!-- <div v-if="route.name != 'win_win_report.export_preview'" class="ml-3">
-                      <button class="py-1 px-2 text-md focus:outline-none  rounded text-center border border-[#D8DBE2]"
-                        :class="winWinReportStore().isExportPdfExpanded ? 'focus:ring-blue-300 focus:ring-2 text-white border-primary bg-primary' : 'focus:ring-gray-300 focus:ring-2 text-gray-500 border-gray-500 bg-white'"
-                        @click="expandExport()">
-                        <Fa class="mr-2" :icon="['fal', 'download']" />
-                        Export
-                      </button>
-
-                    </div> -->
-                    <div class="ml-auto flex items-center">
+                    <div class="ml-auto flex items-center"
+                      :class="{ 'hidden': route.name == 'win_win_report.export_preview' }">
                       <SessionTimer class="mr-3" />
-                      <CompleteWinWinVue class="mr-2" :win-win-report="winWinReport"
-                        v-if="route.name != 'win_win_report.export_preview'" />
-                      <div v-if="route.name != 'win_win_report.export_preview'">
+                      <CompleteWinWinVue class="mr-2" :win-win-report="winWinReport" />
+                      <div>
                         <Button v-if="useWinWinReport().checkIfAuthCanEdit(winWinReport)"
                           :to="{ name: 'win_win_reports.edit', params: { win_win_report_id: winWinReport.win_win_report_id } }"
                           variant="light" class="mr-2">
@@ -118,7 +109,7 @@
           @filter-form-export="filterExport" :winWinReport="winWinReport" />
 
       </div>
-      <div class="bg-white border-l relative w-[60px]">
+      <div class="bg-white border-l relative w-[60px]" v-if="route.name != 'win_win_report.export_preview'">
         <Macros :winWinReport="winWinReport" class="macros border-l" />
       </div>
     </div>
@@ -212,11 +203,6 @@ function fetch() {
       isLoaded.value = true
       isViewable.value = false
     })
-}
-
-function expandExport() {
-  // @ts-ignore
-  winWinReportStore().toggleExport()
 }
 
 function filterExport(form: any) {
