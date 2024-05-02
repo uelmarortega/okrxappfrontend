@@ -1,5 +1,5 @@
 <template>
-  <div class="exportMacro w-[300px] ml-auto p-4 bg-white ">
+  <div class="exportMacro w-[250px] ml-auto p-4 bg-white ">
     <div class="flex mb-2">
       <button @click="close" class="ml-auto" v-tippy="'Close export'"
         v-if="route.name != 'win_win_report.export_preview'">
@@ -46,30 +46,22 @@
       </Switch>
       <Switch v-model="filterExport.winWin" class="my-1">
         <WinWinAgreementIcon class="absolute top-[50%] translate-y-[-50%]" :width="15" />
-        <span class="ml-[24px]">WIN:WIN Agreements History</span>
+        <span class="ml-[24px]">WIN:WIN History</span>
       </Switch>
     </div>
+    <div class="border-t mt-3"></div>
     <div class="mt-3">
       <button v-if="route.name === 'win_win_report.export_preview'"
-        class="w-full py-1 px-2 text-sm focus:outline-none focus:ring-2 rounded text-center text-white"
+        class="w-full py-1 px-2  focus:outline-none focus:ring-2 rounded text-center text-white"
         :class="!anyFilterTrue ? 'border-gray-300 bg-gray-300' : 'focus:ring-blue-300 border border-blue-500 bg-primary'"
         v-tippy="{ placement: 'bottom', content: 'Export and download' }" :disabled="!anyFilterTrue" @click="download">
         <Fa class="mr-2" :icon="['fal', 'download']" />
         Export to PDF
       </button>
-
-      <router-link :to="{ name: 'win_win_report.export_preview', query: route.query }" custom
-        v-slot="{ route, href, navigate }" v-else>
-        <button :href="href" @click="(evt) => { navigate(evt) }"
-          class="w-full py-1 px-2 text-sm focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center text-white border border-blue-500 bg-primary"
-          v-tippy="{ placement: 'bottom', content: 'Preview export' }">
-          <Fa class="mr-2" :icon="['fal', 'eye']" />
-          Preview
-        </button>
-      </router-link>
     </div>
   </div>
 </template>
+
 <script setup lang="ts">
 // npm dependencies
 import { ref, watch, computed, type PropType } from 'vue'
@@ -90,7 +82,7 @@ import RetroStatisticInActive from '@/components/atomic-design/atoms/icons/retro
 import OneOnOneStatisticInActive from '@/components/atomic-design/atoms/icons/oneOnOne/statistic-inactive.vue'
 import WinWinAgreementIcon from '@/components/atomic-design/atoms/icons/winWinReport/WinWinAgreementIcon.vue'
 
-defineProps({
+const props = defineProps({
   winWinReport: {
     type: Object as PropType<WinWinReport>,
     required: true
@@ -99,8 +91,9 @@ defineProps({
 
 const route = useRoute()
 const emits = defineEmits(['filterFormExport'])
+
 const filterExport = ref({
-  note: true,
+  note: computed(() => hasPermission(authStore().user?.user_id, props.winWinReport)),
   huddleStat: true,
   scoreboard: true,
   feedback: true,
@@ -108,7 +101,8 @@ const filterExport = ref({
   retroStat: false,
   oneOnOneStat: false,
   winWin: true,
-})
+});
+
 const anyFilterTrue = computed(() => {
   for (const key in filterExport.value) {
     // @ts-ignore
