@@ -14,9 +14,8 @@
         <!-- item -->
         <div class="flex px-3 py-1 items-center hover:bg-gray-100 cursor-pointer" @click="select(item)">
           <div class="flex items-center">
-            <div class="text-based"
-              :class="item.status == 'missed' ? 'text-gray-500' : 'text-gray-800'"
-              v-tippy="item.status === 'missed' || item.status === 'pending' ? 'Missed' : (item.status === 'in-progress' ? 'In Progress' : 'Conducted')">
+            <div class="text-based" :class="item.status == 'missed' ? 'text-gray-500' : 'text-gray-800'"
+              v-tippy="item.status === 'missed' ? 'Missed' : (item.status === 'pending' ? 'Pending' : (item.status === 'in-progress' ? 'In Progress' : 'Conducted'))">
               <Fa :icon="['fal', 'calendar']" class="mr-1" /> {{ formattedDate(item) }}
             </div>
           </div>
