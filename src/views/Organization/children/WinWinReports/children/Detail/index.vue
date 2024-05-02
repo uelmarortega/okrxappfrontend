@@ -191,7 +191,8 @@ function fetch() {
         'videoRoom',
         'todaysSession',
         'latestSession',
-        'tsdFeedback'
+        'tsdFeedback',
+        'schedule',
       ],
       eager_load_counts: ['child'],
     })
@@ -215,11 +216,9 @@ onMounted(async () => {
   fetch()
 })
 
-watch(
-  () => route.params.win_win_report_id,
-  () => {
-    // @ts-ignore
-    winWinReportStore().isExportPdfExpanded = false
-  }
-)
+watch(() => route.params.win_win_report_id, () => {
+  fetch()
+  // @ts-ignore
+  winWinReportStore().isExportPdfExpanded = false
+})
 </script>

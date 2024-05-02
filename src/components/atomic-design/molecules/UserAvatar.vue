@@ -4,11 +4,12 @@
       width: `${props.size}px`,
       height: `${props.size}px`,
     }" v-show="user && user.profile?.avatar && isImageLoaded" :value="user.profile?.avatar" />
-    <div v-if="!(user && user.profile?.avatar && isImageLoaded)" class="flex rounded-full bg-slate-50 border text-slate-950" :style="{
-      width: `${props.size}px`,
-      height: `${props.size}px`,
-      fontSize: `${props.size / 2.5}px`
-    }">
+    <div v-if="!(user && user.profile?.avatar && isImageLoaded)"
+      class="flex rounded-full bg-slate-50 border text-slate-950" :style="{
+        width: `${props.size}px`,
+        height: `${props.size}px`,
+        fontSize: `${props.size / 2.5}px`
+      }">
       <div v-if="user && user.profile" class="absolute-center font-semibold uppercase">
         {{ user.profile?.initials }}
       </div>
