@@ -92,10 +92,8 @@ const props = defineProps({
 const route = useRoute()
 const emits = defineEmits(['filterFormExport'])
 
-// @ts-ignore
 const filterExport = ref({
-  // @ts-ignore
-  note: hasPermission(authStore().user?.user_id, props.winWinReport) ? true : false,
+  note: computed(() => hasPermission(authStore().user?.user_id, props.winWinReport)),
   huddleStat: true,
   scoreboard: true,
   feedback: true,
@@ -103,7 +101,7 @@ const filterExport = ref({
   retroStat: false,
   oneOnOneStat: false,
   winWin: true,
-})
+});
 
 const anyFilterTrue = computed(() => {
   for (const key in filterExport.value) {
