@@ -62,6 +62,10 @@
           </div>
         </div>
 
+        <div v-tippy="'Export 1on1 Session'" class="ml-3" @click="exportSession" v-if="session.status != 'missed'">
+          <Fa :icon="['fal', 'download']"></Fa>
+        </div>
+
         <dropdown v-if="isAuthAbleToDelete" text="Bottom" placement="left" class="ml-3 z-20">
           <template #trigger>
             <span class="cursor-pointer px-1">
@@ -69,12 +73,6 @@
             </span>
           </template>
           <list-group>
-            <list-group-item @click="exportSession" class="!text-primary" v-if="session.status != 'missed'">
-              <template #prefix>
-                <Fa :icon="['fal', 'download']"></Fa>
-              </template>
-              Export
-            </list-group-item>
             <list-group-item @click="remove" class="!text-danger">
               <template #prefix>
                 <Fa :icon="['fal', 'trash-alt']"></Fa>
