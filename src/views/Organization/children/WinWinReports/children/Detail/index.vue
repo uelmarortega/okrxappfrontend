@@ -109,8 +109,8 @@
           @filter-form-export="filterExport" :winWinReport="winWinReport" />
 
       </div>
-      <div class="bg-white border-l relative w-[60px]" v-if="route.name != 'win_win_report.export_preview'">
-        <Macros :winWinReport="winWinReport" class="macros border-l" />
+      <div class="bg-white relative w-[60px]" v-if="route.name != 'win_win_report.export_preview'">
+        <Macros :winWinReport="winWinReport" class="macros" />
       </div>
     </div>
   </div>
