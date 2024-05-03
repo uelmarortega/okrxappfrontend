@@ -32,7 +32,7 @@ import CardDisplay from '@/components/atomic-design/molecules/Okrx/CardDisplay/i
 
 // relative components
 import Options from './components/Options.vue'
-import Converter from './components/Converter/index.vue'
+import Converter from '@/components/atomic-design/molecules/Okrx/Brainstorm/components/Okrx/components/XFactors/components/XFactor/components/Converter/index.vue'
 import XFactorStatement from './components/XFactorStatement.vue'
 
 const props = defineProps({
