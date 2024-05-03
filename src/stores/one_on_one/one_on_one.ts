@@ -5,12 +5,13 @@ import { authStore } from '../auth'
 import { videoRoomStore } from '../video_room/video_room'
 import { sessionStore } from '../session/session'
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
+import { scheduleStore } from '../schedule/schedule'
 
 // composables
 import useDateNavigation from '@/composables/utils/OneOnOne/useDateNavigation'
 import useExportPdf from '@/composables/utils/OneOnOne/useExportPdf'
 import useScheduleCalendarNavigator from '@/composables/utils/Schedule/useScheduleCalendarNavigator'
-import { scheduleStore } from '../schedule/schedule'
+import useReportingDateNavigator from '@/composables/pinia/Reporting/useReportingDateNavigator'
 import useOneOnOneReporting from '@/composables/pinia/Reporting/useOneOnOneReporting'
 
 export const oneOnOneStore = defineStore('one_on_one', () => {
@@ -65,6 +66,7 @@ export const oneOnOneStore = defineStore('one_on_one', () => {
     ...useDateNavigation(),
     ...useExportPdf(),
     ...useScheduleCalendarNavigator(),
+    ...useReportingDateNavigator(),
     ...useOneOnOneReporting(),
   }
 })

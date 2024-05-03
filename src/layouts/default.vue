@@ -14,10 +14,29 @@
 </template>
 
 <script setup lang="ts">
+// npm dependencies
+import { onBeforeMount, onMounted } from 'vue';
+
+// stores
+import { authStore } from '@/stores/auth';
+
+// libs
+import _Prodcamp from '@/lib/Prodcamp';
+
 // components
 import Header from '@/components/LayoutComponents/Header/index.vue'
 import Sidebar from '@/components/LayoutComponents/Sidebar/index.vue'
 import CustomMultipane from '@/components/LayoutComponents/CustomMultipane.vue'
+
+onBeforeMount(() => {
+  _Prodcamp.initChangeLog()
+
+  setTimeout(() => {
+    _Prodcamp.setToken()
+    _Prodcamp.initializeFeedbackWidget(authStore().user, authStore().currentOrganization)
+    _Prodcamp.initNPSWidget(authStore().user, authStore().currentOrganization)
+  }, 1000)
+})
 </script>
 <style scoped lang="scss">
 .main-content {
@@ -37,5 +56,11 @@ import CustomMultipane from '@/components/LayoutComponents/CustomMultipane.vue'
     right: 0;
     background-color: #f5f5f5;
   }
+}
+</style>
+<style lang="scss">
+// hide prodcamp feedback toggle button
+.prodcamp-widget_button {
+    display: none!important;
 }
 </style>
