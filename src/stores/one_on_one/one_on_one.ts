@@ -10,7 +10,6 @@ import { scheduleStore } from '../schedule/schedule'
 // composables
 import useDateNavigation from '@/composables/utils/OneOnOne/useDateNavigation'
 import useReportingDateNavigator from '@/composables/pinia/Reporting/useReportingDateNavigator'
-import useScheduleCalendarNavigator from '@/composables/utils/Schedule/useScheduleCalendarNavigator'
 import useOneOnOneReporting from '@/composables/pinia/Reporting/useOneOnOneReporting'
 import useExportPdf from '@/composables/utils/OneOnOne/useExportPdf'
 
@@ -65,7 +64,6 @@ export const oneOnOneStore = defineStore('one_on_one', () => {
     listen,
     ...useDateNavigation(),
     ...useReportingDateNavigator(),
-    ...useScheduleCalendarNavigator(),
     ...useOneOnOneReporting(),
     ...useExportPdf(),
   }
