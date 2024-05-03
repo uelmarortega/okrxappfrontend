@@ -15,10 +15,6 @@
       </div>
 
     </div>
-
-
-    <pre>form {{ huddlesNotMemberOf }}</pre>
-
   </div>
 </template>
 
@@ -37,7 +33,7 @@ import { huddleStore } from '@/stores/huddle/huddle'
 import { authStore } from '@/stores/auth'
 
 // common components
-import HuddleSearchSelect from '@/components/atomic-design/molecules/HuddleSearchSelect.vue'
+import HuddleSearchSelect from './components/HuddleSearchSelect.vue'
 
 // relative components
 import V135Model from '@/views/Organization/children/Huddles/children/Detail/children/Main/children/TaskPriorities/components/135Model/index.vue'
@@ -74,20 +70,6 @@ const fetch = () => {
       ],
     })
 }
-
-const huddlesNotMemberOf = computed(() => {
-  const currentUserID = authStore().user?.user_id;
-  if (!currentUserID) return [];
-
-  return huddleStore().entries.reduce((acc: any[], huddle: any) => {
-    if (!huddle.huddleUsers.some((user: any) => user.user_id === currentUserID)) {
-      acc.push(huddle.huddle_id);
-    }
-    return acc;
-  }, []);
-});
-
-
 
 watch(() => form.value.huddle_id, (val) => {
   if (val) {

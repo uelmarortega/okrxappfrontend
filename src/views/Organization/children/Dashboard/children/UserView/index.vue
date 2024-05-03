@@ -51,9 +51,12 @@
 
 <script setup lang="ts">
 //npm dependencies
-import { computed, ref, watch } from 'vue'
+import { computed, ref, watch, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { Button } from 'flowbite-vue'
+
+// store
+import { dashboardSettingStore } from '@/stores/dashboard/dashboard_setting'
 
 // common components
 import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
@@ -70,6 +73,7 @@ import TaskPriorities from '../WidgetContainer/TaskPriorities/index.vue'
 const route = useRoute()
 const router = useRouter()
 
+const isLoading = ref(true)
 const defaultLayout = ref('3-3-3-3')
 const currentRoute: any = computed(() => {
   return route.name
@@ -96,6 +100,17 @@ function changeLayout(layout: string) {
 function handleSorted() {
 
 }
+
+function fetch() {
+  isLoading.value = true
+  dashboardSettingStore().get({}).then(() => {
+    isLoading.value = false
+  })
+}
+
+onMounted(() => {
+  fetch()
+})
 </script>
 
 <style lang="scss" scoped>
