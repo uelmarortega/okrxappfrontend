@@ -64,7 +64,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, watch, computed, type PropType } from 'vue'
+import { ref, watch, computed, type PropType, toRef } from 'vue'
 import { useRoute } from 'vue-router'
 
 // stores
@@ -93,7 +93,7 @@ const route = useRoute()
 const emits = defineEmits(['filterFormExport'])
 
 const filterExport = ref({
-  note: computed(() => hasPermission(authStore().user?.user_id, props.winWinReport)),
+  note: hasPermission(authStore().user?.user_id, toRef(props, 'winWinReport').value),
   huddleStat: true,
   scoreboard: true,
   feedback: true,
