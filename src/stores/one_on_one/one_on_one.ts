@@ -11,7 +11,7 @@ import { scheduleStore } from '../schedule/schedule'
 import useDateNavigation from '@/composables/utils/OneOnOne/useDateNavigation'
 import useReportingDateNavigator from '@/composables/pinia/Reporting/useReportingDateNavigator'
 import useOneOnOneReporting from '@/composables/pinia/Reporting/useOneOnOneReporting'
-import useExportPdf from '@/composables/utils/OneOnOne/useExportPdf'
+import useExportPdf from '@/composables/pinia/PDF/useExportPdf'
 
 export const oneOnOneStore = defineStore('one_on_one', () => {
   const crud = useCrud({
