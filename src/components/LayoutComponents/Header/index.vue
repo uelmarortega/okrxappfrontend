@@ -11,7 +11,7 @@
         v-b-tooltip.hover.bottom="'Share Feedback'">
         <Fa :icon="['fal', 'comment-alt-smile']" />
       </button>
-      <div class="mx-2 mr-5">
+      <div class="mx-2">
         <Notification />
       </div>
       <div class="pr-5">
