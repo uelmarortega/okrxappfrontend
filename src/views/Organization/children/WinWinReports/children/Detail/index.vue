@@ -30,8 +30,10 @@
                           Edit
                         </Button>
                       </div>
-                      <SessionControls v-if="role" :role="role" :sessionableId="winWinReport.win_win_report_id"
-                        sessionableType="win_win_report" isNotRecurring />
+                      <!-- in export view session controller should be excluded -->
+                      <SessionControls v-if="role && route.name !== 'win_win_report.export_preview'" :role="role"
+                        :sessionableId="winWinReport.win_win_report_id" sessionableType="win_win_report"
+                        isNotRecurring />
                     </div>
                   </div>
                   <div class="flex border-b">
