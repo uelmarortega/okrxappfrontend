@@ -89,7 +89,7 @@ function fetch() {
   if (!isLoadedOnce.value) {
     const params: any = {
       noteable_id: props.noteableId,
-      noteable_type: 'win_win_report',
+      noteable_type: 'session',
       privacy: props.privacy
     }
 
