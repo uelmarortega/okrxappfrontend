@@ -1,6 +1,6 @@
 <template>
   <Teleport to="body">
-    <div :class="{ 'absolute z-50 top-0 right-0 h-full w-full bg-neutral-500/50 shadow-xl ': onClick }">
+    <div :class="{ 'absolute z-[2000] top-0 right-0 h-full w-full bg-neutral-500/50 shadow-xl ': onClick }">
       <div class="absolute z-50 top-0 right-0 h-full w-[400px] bg-white" ref="notificationPanel"
         :class="[{ 'dismiss': !onClick }, { 'selected': onClick }]" :style="{ opacity: mounted ? '1' : '0' }">
         <div class="p-4 border-b-2">
