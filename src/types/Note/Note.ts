@@ -1,6 +1,6 @@
 import type NotePrivacy from '@/enum/modules/note/NotePrivacy'
-import type {Huddle} from '@/types/Huddle/Huddle.ts'
-import type { Session } from '@/types/Session/Session.ts'
+import type {Huddle} from '../Huddle/Huddle'
+import type { Session } from '../Session/Session'
 
 type Note = {
   note_id: number
