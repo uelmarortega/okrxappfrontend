@@ -71,7 +71,7 @@ const dateNote = computed(() => {
 
 function goToOneOnOne(){
   emit('generalNotesClose')
-  router.push({ name: 'one_on_one.main', params: { one_on_one_id: props.note.session.sessionable_id } })
+  router.push({ name: 'one_on_one.main', params: { one_on_one_id: props.note.session?.sessionable_id } })
 }
 </script>
 <style lang="scss" scoped>
