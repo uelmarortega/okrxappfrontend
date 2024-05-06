@@ -100,7 +100,19 @@ const route = useRoute()
 const emits = defineEmits(['filterFormExport'])
 const isDesignedFutureEnabled = computed(() => props.winWinReport.schedule ? parseISO(props.winWinReport.schedule.start_date).getTime() > parseISO('2024-04-25').getTime() : false)
 
-const filterExport = ref({
+interface FilterExport {
+  note: boolean;
+  huddleStat: boolean;
+  scoreboard: boolean;
+  feedback: boolean;
+  designedFuture?: boolean;
+  callToAction?: boolean;
+  retroStat: boolean;
+  oneOnOneStat: boolean;
+  winWin: boolean;
+}
+
+const filterExport = ref<FilterExport>({
   note: hasPermission(authStore().user?.user_id, toRef(props, 'winWinReport').value),
   huddleStat: true,
   scoreboard: true,
