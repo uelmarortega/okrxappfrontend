@@ -55,7 +55,7 @@ export const userStore = defineStore('user', () => {
       if (user.latest_user_leave) {
         userLeaveStore().insert(user.latest_user_leave)
       }
-      if(user.oauth_providers) {
+      if (user.oauth_providers) {
         oauthProviderStore().merge(user.oauth_providers)
       }
       if (user.employment_leaves) {

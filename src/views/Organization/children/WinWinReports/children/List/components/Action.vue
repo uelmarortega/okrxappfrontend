@@ -87,7 +87,7 @@ function remove() {
   }).then((result) => {
     if (result.isConfirmed) {
       emits('removed')
-      Swal.fire('Deleted!', 'WIN:WIN Agreement Deleted.', 'success')
+      Swal.fire('Archived!', 'WIN:WIN Agreement Archived.', 'success')
     }
   })
 }

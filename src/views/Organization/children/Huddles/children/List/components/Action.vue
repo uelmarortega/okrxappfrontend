@@ -90,7 +90,7 @@ function remove() {
   }).then((result) => {
     if (result.isConfirmed) {
       emits('removed')
-      Swal.fire('Deleted!', 'Huddle Deleted.', 'success')
+      Swal.fire('Archived!', 'Huddle Archived.', 'success')
     }
   })
 }

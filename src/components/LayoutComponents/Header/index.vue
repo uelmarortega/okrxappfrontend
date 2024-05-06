@@ -4,8 +4,15 @@
     <img src="@/assets/logo/okrx-logo.svg" class="mr-8 w-[130px]" />
 
     <div class="ml-auto flex items-center" v-if="auth">
-      <div class="px-2">
-        <Notification  />
+      <button class="text-gray-600 cursor-pointer border-none outline-none hover:text-blue-500 mx-2" data-prodcamp-changelog v-b-tooltip.hover.bottom="'What\'s New'">
+        <Fa :icon="['fal', 'bullhorn']" />
+      </button>
+      <button class="text-gray-600 cursor-pointer border-none outline-none hover:text-blue-500 mx-2" @click="openFeedbackWidget"
+        v-b-tooltip.hover.bottom="'Share Feedback'">
+        <Fa :icon="['fal', 'comment-alt-smile']" />
+      </button>
+      <div class="mx-2 mr-5">
+        <Notification />
       </div>
       <div class="pr-5">
         <GeneralNotes/>
@@ -22,14 +29,28 @@
 // npm dependencies
 import { computed } from 'vue'
 
+// store
+import { authStore } from '@/stores/auth'
+
+// libs
+import _Prodcamp from '@/lib/Prodcamp';
+
 // relative components
 import UserDropdown from './components/UserDropdown.vue'
 import AppLauncher from './components/AppLauncher/index.vue'
 import Notification from './components/Notification/index.vue'
 import GeneralNotes from './components/GeneralNotes/index.vue'
 
-// store
-import { authStore } from '@/stores/auth'
-
 const auth = computed(() => authStore().user)
+
+// function
+function openFeedbackWidget() {
+  var feedback_widget = document.querySelector('.prodcamp-widget_layout');
+
+  if (feedback_widget?.classList.contains('-minimized')) {
+    _Prodcamp.openFeedbackWidget();
+  } else {
+    _Prodcamp.closeFeedbackWidget();
+  }
+}
 </script>
