@@ -35,9 +35,6 @@
           </div>
           <div class="border bg-white macro" v-if="filterExportForm.retroStat">
             <div class="p-4 overflow-auto">
-              <h2 class="text-lg font-medium">
-                Retro Stats
-              </h2>
               <RetroStat :winWinReport="winWinReport" isExport />
             </div>
           </div>
@@ -62,9 +59,6 @@
           </div>
           <div class="border bg-white macro" v-if="filterExportForm.oneOnOneStat">
             <div class="p-4 overflow-auto">
-              <h2 class="text-lg font-medium">
-                1:1 Stats
-              </h2>
               <OneOnOneStat :winWinReport="winWinReport" isExport />
             </div>
           </div>
@@ -73,9 +67,6 @@
       <div class="flex flex-col my-4 macro" v-if="filterExportForm.winWin">
         <div class="border bg-white">
           <div class="p-4 overflow-auto">
-            <h2 class="text-lg font-medium">
-              WIN:WIN Agreements History
-            </h2>
             <WinWinHistory :winWinReport="winWinReport" isExport />
           </div>
         </div>
