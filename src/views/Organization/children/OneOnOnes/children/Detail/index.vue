@@ -37,8 +37,9 @@
         <div class="mx-auto" :class="{ 'hidden': route.name == 'one_on_one.export_preview' }">
           <DateNavigation :oneOnOne="oneOnOne" />
         </div>
+        <!-- purposely hidden to keep the layout in export view -->
         <div class="text-lg px-3" :class="{ 'hidden': route.name == 'one_on_one.export_preview' }">
-          <SessionControls :oneOnOne="oneOnOne" />
+          <SessionControls :oneOnOne="oneOnOne" v-if="route.name !== 'one_on_one.export_preview'" />
         </div>
       </div>
     </div>
