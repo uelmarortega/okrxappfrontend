@@ -11,7 +11,8 @@ export const noteStore = defineStore('note', () => {
     resource: {
       identifier: 'note_id',
       path: 'notes'
-    }
+    },
+    allowComplexProps: ['huddle','session','win_win_report']
   })
 
   /**

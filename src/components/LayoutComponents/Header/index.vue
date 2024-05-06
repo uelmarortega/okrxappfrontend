@@ -4,8 +4,11 @@
     <img src="@/assets/logo/okrx-logo.svg" class="mr-8 w-[130px]" />
 
     <div class="ml-auto flex items-center" v-if="auth">
-      <div class="px-5">
+      <div class="px-2">
         <Notification  />
+      </div>
+      <div class="pr-5">
+        <GeneralNotes/>
       </div>
       <div class="profile-setting-info">
         <h6 class="font-bold text-right capitalize text-gray-700">{{ auth.profile?.full_name }}</h6>
@@ -23,6 +26,7 @@ import { computed } from 'vue'
 import UserDropdown from './components/UserDropdown.vue'
 import AppLauncher from './components/AppLauncher/index.vue'
 import Notification from './components/Notification/index.vue'
+import GeneralNotes from './components/GeneralNotes/index.vue'
 
 // store
 import { authStore } from '@/stores/auth'

@@ -1,4 +1,6 @@
 import type NotePrivacy from '@/enum/modules/note/NotePrivacy'
+import type {Huddle} from '@/types/modules/huddle/Huddle'
+import type { Session } from '@/types/modules/session/Session'
 
 type Note = {
   note_id: number
@@ -13,6 +15,9 @@ type Note = {
 
   created_at: string
   updated_at: string
+
+  huddle?: Huddle
+  session?: Session
 }
 
 export type { Note }
