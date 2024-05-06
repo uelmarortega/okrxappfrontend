@@ -48,6 +48,13 @@
               <Scoreboard :winWinReport="winWinReport" isExport />
             </div>
           </div>
+          <!-- @vue-ignore -->
+          <div class="border bg-white macro" v-if="filterExportForm.designedFuture">
+            <div class="p-4 overflow-auto">
+              <DesignedFuture :winWinReport="winWinReport" isExport />
+            </div>
+          </div>
+          <!-- @vue-ignore -->
           <div class="border bg-white macro" v-if="filterExportForm.callToAction">
             <div class="p-4 overflow-auto">
               <CallToAction :winWinReport="winWinReport" isExport />
@@ -113,6 +120,7 @@ import HuddleStatistic from '../HuddleStatistics/index.vue'
 import Scoreboard from '../Okrx/index.vue'
 import TsdFeedback from '../TsdFeedback/children/Forms/index.vue'
 import CallToAction from '../ActionItems/index.vue'
+import DesignedFuture from '../DesignedFuture/index.vue'
 import RetroStat from '../RetrospectiveStatistics/index.vue'
 import OneOnOneStat from '../OneOnOneStatistics/index.vue'
 import WinWinHistory from '../History/index.vue'

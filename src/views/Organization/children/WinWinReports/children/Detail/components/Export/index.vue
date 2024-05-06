@@ -30,7 +30,13 @@
         <TsdFeedback class="absolute top-[50%] translate-y-[-50%] dark" width="15" />
         <span class="ml-[24px]"> 360 Degree Feedback</span>
       </Switch>
-      <Switch v-model="filterExport.callToAction" class="my-1">
+      <!-- @vue-ignore -->
+      <Switch v-if="isDesignedFutureEnabled" v-model="filterExport.designedFuture" class="my-1">
+        <Fa :icon="['fal', 'hand-point-up']" class="mr-2" />
+        Designed Future
+      </Switch>
+      <!-- @vue-ignore -->
+      <Switch v-model="filterExport.callToAction" class="my-1" v-else>
         <Fa :icon="['fal', 'hand-point-up']" class="mr-2" />
         Call to Action
       </Switch>
@@ -64,8 +70,9 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, watch, computed, type PropType } from 'vue'
+import { ref, watch, computed, type PropType, toRef } from 'vue'
 import { useRoute } from 'vue-router'
+import { parseISO } from 'date-fns'
 
 // stores
 import { winWinReportStore } from '@/stores/win_win/win_win_report';
@@ -91,13 +98,26 @@ const props = defineProps({
 
 const route = useRoute()
 const emits = defineEmits(['filterFormExport'])
+const isDesignedFutureEnabled = computed(() => props.winWinReport.schedule ? parseISO(props.winWinReport.schedule.start_date).getTime() > parseISO('2024-04-25').getTime() : false)
 
-const filterExport = ref({
-  note: computed(() => hasPermission(authStore().user?.user_id, props.winWinReport)),
+interface FilterExport {
+  note: boolean;
+  huddleStat: boolean;
+  scoreboard: boolean;
+  feedback: boolean;
+  designedFuture?: boolean;
+  callToAction?: boolean;
+  retroStat: boolean;
+  oneOnOneStat: boolean;
+  winWin: boolean;
+}
+
+const filterExport = ref<FilterExport>({
+  note: hasPermission(authStore().user?.user_id, toRef(props, 'winWinReport').value),
   huddleStat: true,
   scoreboard: true,
   feedback: true,
-  callToAction: true,
+  ...(isDesignedFutureEnabled.value ? { designedFuture: true } : { callToAction: true }),
   retroStat: false,
   oneOnOneStat: false,
   winWin: true,
