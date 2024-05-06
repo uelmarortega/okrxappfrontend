@@ -18,7 +18,7 @@
           </Button>
         </div>
 
-        <router-view v-if="tsdFeedbackForm" :winWinReport="winWinReport" :tsdFeedbackForm="tsdFeedbackForm" />
+        <router-view v-if="tsdFeedbackForm && tsdFeedback" :winWinReport="winWinReport" :tsdFeedbackForm="tsdFeedbackForm" :tsdFeedback="tsdFeedback" />
       </div>
       <UnableToAccessPage v-else-if="isLoaded && !isAllowed" />
     </PerfectScrollbar>
@@ -41,6 +41,7 @@ import Button from '@/components/atomic-design/atoms/Button.vue'
 
 // relative components
 import WinWinReportDetails from './components/WinWinReportDetails/index.vue'
+import { tsdFeedbackStore } from '@/stores/tsd_feedback/tsd_feedback'
 
 const route = useRoute()
 
@@ -53,6 +54,7 @@ const winWinReport = computed(() =>
     (i) => i.win_win_report_id == parseInt(route.params.win_win_report_id.toString())
   )
 )
+const tsdFeedback = computed(() => tsdFeedbackStore().entries.find(i => i.tsd_feedback_id === winWinReport.value?.tsd_feedback_id))
 const tsdFeedbackForm = computed(() =>
   tsdFeedbackFormStore().entries.find(
     (i) => i.tsd_feedback_form_id == parseInt(route.params.tsd_feedback_form_id.toString())
@@ -76,25 +78,14 @@ function fetchWinWinReport() {
       'facilitator.profile',
       'schedule',
       'tsdFeedback.tsdFeedbackForms.tsdFeedbackFormUsers.user.profile',
+      'tsdFeedback.tsdFeedbackForms.form.formFields.formResponses',
       "coreValueRatings.rater.profile",
     ]
-  })
-}
-function fetchTsdFeedbackForm() {
-  let eager_loads = ['form.formFields.authFormResponse']
-
-  if (winWinReport.value?.facilitator_id == authStore().user?.user_id) {
-    eager_loads = ['form.formFields.formResponses']
-  }
-
-  return tsdFeedbackFormStore().find(route.params.tsd_feedback_form_id.toString(), {
-    eager_loads
   })
 }
 
 onMounted(async () => {
   await fetchWinWinReport()
-  await fetchTsdFeedbackForm()
   isLoaded.value = true
 })
 </script>

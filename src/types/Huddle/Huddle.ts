@@ -1,3 +1,4 @@
+import type { Note } from '../Note/Note'
 import type { Schedule } from '../Schedule/Schedule'
 import type { Session } from '../Session/Session'
 import type { VideoRoom } from '../VideoRoom/VideoRoom'
@@ -21,9 +22,9 @@ type Huddle = {
   rotation_frequency: string
   default_report_minutes_per_member: number
 
-  sort:number,
-  is_in_chart:boolean,
-  parent_id:number,
+  sort: number,
+  is_in_chart: boolean,
+  parent_id: number,
 
   scoreboards_display: string
 
@@ -41,8 +42,13 @@ type Huddle = {
   schedule?: Schedule
 
   child_teams: Huddle[]
-  hide:boolean
-  expand:boolean
+  hide: boolean
+  expand: boolean
+
+  isKeepNoteWidgetExpanded: boolean,
+  isKeepNoteArchiveExpanded: boolean,
+  noteActiveSelection: Note,
+  noteLoadSelection: Note,
 }
 
 export type { Huddle }

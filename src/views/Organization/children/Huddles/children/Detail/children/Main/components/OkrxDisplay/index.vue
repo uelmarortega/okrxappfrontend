@@ -30,7 +30,7 @@
         :okrxDisplayType="OkrxDisplayType.Team"
       />
     </div>
-
+    <SubTeamScoreboards :ownerId="sessionStore().meta?.current_user_id" :huddle-id="huddle.huddle_id"/> 
     <div class="border-t p-4">
       <div>
         <span class="text-sm"> Individual Scoreboards </span>
@@ -63,6 +63,7 @@ import OkrxDisplays from '@/components/atomic-design/molecules/Okrx/OkrxDisplays
 
 // relative components
 import Create from './components/Create/index.vue'
+import SubTeamScoreboards from './components/SubTeamScoreboards.vue'
 
 defineProps({
   huddle: {

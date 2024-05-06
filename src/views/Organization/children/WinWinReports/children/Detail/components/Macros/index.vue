@@ -1,13 +1,23 @@
 <template>
   <div>
+    <!-- @vue-ignore -->
+    <WidgetContainer @close="noteStore().isKeepNoteWidgetExpanded = false" ref="widgetContainer"
+      :winWinReport="winWinReport" />
     <PerfectScrollbar class="!absolute w-full h-full p-2">
-      <router-link :to="{ name: 'win_win_report.huddle_statistics' }" custom v-slot="{ route, isActive, href, navigate }">
+      <button v-tippy="{ content: 'Keep Notes Widget', placement: 'left' }"
+        :class="[{ 'text-primary': isKeepNoteWidgetExpanded }]" @click="expandNoteWidget()"
+        class="block relative w-full h-[40px] rounded mb-2 text-lg"
+        v-if="hasPermission(authStore().user?.user_id, winWinReport)">
+        <Fa :icon="['fas', 'notes']" class="absolute-center" />
+      </button>
+      <router-link :to="{ name: 'win_win_report.huddle_statistics' }" custom
+        v-slot="{ route, isActive, href, navigate }">
         <a v-tippy="{ content: 'Huddle Statistics', placement: 'left' }"
           class="block relative w-full h-[40px] rounded mb-2" :href="href" @click="(evt) => {
-            navigate(evt)
-            macroControl.updateCurrentPage(route.name)
-          }
-            " :class="macroControl.getClass(route.name)">
+        navigate(evt)
+        macroControl.updateCurrentPage(route.name)
+      }
+        " :class="macroControl.getClass(route.name)">
           <Fa :class="isActive ? 'text-primary' : 'text-gray-600'"
             class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :icon="['fas', 'chart-user']" />
         </a>
@@ -15,10 +25,10 @@
       <router-link :to="{ name: 'win_win_report.okrx' }" custom v-slot="{ route, isActive, href, navigate }">
         <a v-tippy="{ content: 'OKRX and Scoreboards', placement: 'left' }"
           class="block relative w-full h-[40px] rounded mb-2 text-lg" :href="href" @click="(evt) => {
-            navigate(evt)
-            macroControl.updateCurrentPage(route.name)
-          }
-            " :class="macroControl.getClass(route.name)">
+        navigate(evt)
+        macroControl.updateCurrentPage(route.name)
+      }
+        " :class="macroControl.getClass(route.name)">
           <OKRx :is-active="isActive" class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] dark"
             width="20" />
         </a>
@@ -26,20 +36,32 @@
       <router-link :to="{ name: 'win_win_report.tsd_feedback' }" custom v-slot="{ route, isActive, href, navigate }">
         <a v-tippy="{ content: '360 Degree Feedback', placement: 'left' }"
           class="block relative w-full h-[40px] rounded mb-2 text-lg" :href="href" @click="(evt) => {
-            navigate(evt)
-            macroControl.updateCurrentPage(route.name)
-          }
-            " :class="macroControl.getClass(route.name)">
+        navigate(evt)
+        macroControl.updateCurrentPage(route.name)
+      }
+        " :class="macroControl.getClass(route.name)">
           <TsdFeedback :is-active="isActive"
             class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] dark" width="20" />
         </a>
       </router-link>
-      <router-link :to="{ name: 'win_win_report.action_items' }" custom v-slot="{ route, isActive, href, navigate }">
-        <a v-tippy="{ content: 'Call to Action', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2" :href="href" @click="(evt) => {
-          navigate(evt)
-          macroControl.updateCurrentPage(route.name)
-        }
-          " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary' : '')">
+      <router-link v-if="isDesignedFutureEnabled" :to="{ name: 'win_win_report.designed_future' }" custom v-slot="{ route, isActive, href, navigate }">
+        <a v-tippy="{ content: 'Designed Future', placement: 'left' }"
+          class="block relative w-full h-[40px] rounded mb-2" :href="href" @click="(evt) => {
+        navigate(evt)
+        macroControl.updateCurrentPage(route.name)
+      }
+        " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary' : '')">
+          <Fa :icon="['fal', 'hand-point-up']"
+            class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" />
+        </a>
+      </router-link>
+      <router-link v-else :to="{ name: 'win_win_report.action_items' }" custom v-slot="{ route, isActive, href, navigate }">
+        <a v-tippy="{ content: 'Call to Action', placement: 'left' }"
+          class="block relative w-full h-[40px] rounded mb-2" :href="href" @click="(evt) => {
+        navigate(evt)
+        macroControl.updateCurrentPage(route.name)
+      }
+        " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary' : '')">
           <Fa :icon="['fal', 'hand-point-up']"
             class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" />
         </a>
@@ -48,25 +70,26 @@
         v-slot="{ route, isActive, href, navigate }">
         <a v-tippy="{ content: 'Retrospective Statistics', placement: 'left' }"
           class="block relative w-full h-[40px] rounded mb-2" :href="href" @click="(evt) => {
-            navigate(evt)
-            macroControl.updateCurrentPage(route.name)
-          }
-            " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary' : '')">
+        navigate(evt)
+        macroControl.updateCurrentPage(route.name)
+      }
+        " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary' : '')">
           <RetroStatisticActive class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :width="25"
             v-if="macroControl.getClass(route.name)" />
-          <RetroStatisticInActive class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :width="25"
-            v-else />
+          <RetroStatisticInActive class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]"
+            :width="25" v-else />
         </a>
       </router-link>
-      <router-link :to="{ name: 'win_win_report.one_on_one_stats' }" custom v-slot="{ route, isActive, href, navigate }">
-        <a v-tippy="{ content: '1:1 Statistics', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2"
-          :href="href" @click="(evt) => {
-            navigate(evt)
-            macroControl.updateCurrentPage(route.name)
-          }
-            " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary' : '')">
-          <OneOnOneStatisticActive class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :width="25"
-            v-if="macroControl.getClass(route.name)" />
+      <router-link :to="{ name: 'win_win_report.one_on_one_stats' }" custom
+        v-slot="{ route, isActive, href, navigate }">
+        <a v-tippy="{ content: '1:1 Statistics', placement: 'left' }"
+          class="block relative w-full h-[40px] rounded mb-2" :href="href" @click="(evt) => {
+        navigate(evt)
+        macroControl.updateCurrentPage(route.name)
+      }
+        " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary' : '')">
+          <OneOnOneStatisticActive class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]"
+            :width="25" v-if="macroControl.getClass(route.name)" />
           <OneOnOneStatisticInActive class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]"
             :width="25" v-else />
         </a>
@@ -74,10 +97,10 @@
       <router-link :to="{ name: 'win_win_report.history' }" custom v-slot="{ route, isActive, href, navigate }">
         <a v-tippy="{ content: 'WIN:WIN Agreements History', placement: 'left' }"
           class="block relative w-full h-[40px] rounded mb-2" :href="href" @click="(evt) => {
-            navigate(evt)
-            macroControl.updateCurrentPage(route.name)
-          }
-            " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary' : '')">
+        navigate(evt)
+        macroControl.updateCurrentPage(route.name)
+      }
+        " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary' : '')">
           <WinWinAgreementIcon :is-active="macroControl.getClass(route.name) != null"
             class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :width="25" />
         </a>
@@ -87,10 +110,19 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
+import { ref, computed, watch, onBeforeMount, type PropType } from 'vue'
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
+import { parseISO } from 'date-fns'
+
+// stores
+import { noteStore } from '@/stores/note/note'
+import { authStore } from '@/stores/auth'
 
 // composables
 import useMacroControl from '@/composables/utils/Session/useMacroControl'
+
+// types
+import type { WinWinReport } from '@/types/WinWinReport/WinWinReport'
 
 // common components
 import OKRx from '@/components/atomic-design/atoms/icons/huddle/OKRx.vue'
@@ -101,7 +133,45 @@ import RetroStatisticActive from '@/components/atomic-design/atoms/icons/retrosp
 import RetroStatisticInActive from '@/components/atomic-design/atoms/icons/retrospective/statistic-inactive.vue'
 import WinWinAgreementIcon from '@/components/atomic-design/atoms/icons/winWinReport/WinWinAgreementIcon.vue'
 
+// relative components
+import WidgetContainer from './components/WidgetContainer/index.vue'
+
+const props = defineProps({
+  winWinReport: {
+    type: Object as PropType<WinWinReport>,
+    required: true
+  },
+})
 
 // state
 const macroControl = useMacroControl()
+const widgetContainer = ref<InstanceType<typeof WidgetContainer>>()
+
+// computed
+const isDesignedFutureEnabled = computed(() => props.winWinReport.schedule ? parseISO(props.winWinReport.schedule.start_date).getTime() > parseISO('2024-04-25').getTime() : false)
+const isKeepNoteWidgetExpanded = computed(() => noteStore().isKeepNoteWidgetExpanded)
+
+function expandNoteWidget() {
+  // @ts-ignore
+  noteStore().toggleKeepNoteWidget()
+}
+
+function hasPermission(userId: any, winWinReport: WinWinReport) {
+  const { facilitator_id, user_id } = winWinReport;
+  return userId === facilitator_id || userId === user_id;
+}
+
+watch(() => isKeepNoteWidgetExpanded.value, (isKeepNoteWidgetExpanded) => {
+  widgetContainer.value?.expand(isKeepNoteWidgetExpanded)
+  widgetContainer.value?.widgetSelection('note')
+})
+
+onBeforeMount(() => {
+
+  // making sure that states reset to false if opened in other huddle
+  // @ts-ignore
+  noteStore().isKeepNoteWidgetExpanded = false
+  // @ts-ignore
+  noteStore().isKeepNoteArchiveExpanded = false
+})
 </script>

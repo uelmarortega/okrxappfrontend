@@ -22,6 +22,7 @@ import useLeadFullNamePreview from '@/composables/utils/Okrx/Lead/useFullNamePre
 
 // store
 import { okrxStore } from '@/stores/okrx/okrx'
+import { powerMoveStore } from '@/stores/power_moves/power_move';
 
 // common components
 import OkrxEditModal from '@/components/atomic-design/molecules/Okrx/EditModal/index.vue'
@@ -30,7 +31,6 @@ import OkrxEditModal from '@/components/atomic-design/molecules/Okrx/EditModal/i
 import ObjectiveKeyResult from './components/ObjectiveKeyResult.vue';
 import XFactor from './components/XFactor.vue';
 import ScoreboardType from '@/enum/modules/okrx/ScoreboardType';
-import { powerMoveStore } from '@/stores/power_moves/power_move';
 
 const props = defineProps({
   powerMove: {

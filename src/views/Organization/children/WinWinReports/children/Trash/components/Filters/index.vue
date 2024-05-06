@@ -57,7 +57,7 @@ const sortFilter = computed(() => [
   { label: 'Type', value: 'review_type' },
   { label: 'Leader/Facilitator', value: 'facilitator' },
   { label: 'Client', value: 'client' },
-  { label: 'Deleted Date', value: 'deleted_at' }
+  { label: 'Archived Date', value: 'deleted_at' }
 ])
 
 // refs
