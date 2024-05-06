@@ -325,12 +325,11 @@ function handleSubmit(initiate = false) {
 
 function handleDelete() {
   Swal.fire({
-    title: `You are about to delete ${form.value.name}.`,
-    text: 'Are you sure?',
+    title: `You are about to archive ${form.value.name}.`,
+    text: 'This WIN:WIN Agreement will be archived and can be restored later.',
     icon: 'warning',
     showCancelButton: true,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
+    confirmButtonColor: '#ffa953',
     confirmButtonText: 'Confirm',
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading()
