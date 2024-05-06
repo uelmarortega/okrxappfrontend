@@ -7,6 +7,13 @@
       </div>
     </div>
     <div class="export" v-if="anyFilterTrue" ref="previewContainer">
+
+      <div class="detailed-info text-center mb-5" style="display: none;">
+        <h2 class="text-md capitalize font-medium">{{ winWinReport?.name }}</h2>
+        <div>Employee: {{ member?.profile?.full_name }}</div>
+        <div>Facilitator: {{ facilitator }}</div>
+      </div>
+
       <div :class="{ 'grid-container grid grid-cols-2 gap-4': !winWinReportStore().isExportPdfDownloaded }">
         <div class="flex flex-col space-y-4">
           <div class="border bg-white macro"
@@ -15,7 +22,6 @@
               <h2 class="text-lg font-medium mb-2">
                 Keep Notes
               </h2>
-
               <Notes :winWinReport="winWinReport" :winWinReportId="winWinReport.win_win_report_id"
                 :session="currentSession" isExport />
             </div>
@@ -104,6 +110,7 @@ import type { WinWinReport } from '@/types/WinWinReport/WinWinReport';
 import { winWinReportStore } from '@/stores/win_win/win_win_report';
 import { sessionStore } from '@/stores/session/session'
 import { authStore } from '@/stores/auth'
+import { userStore } from '@/stores/user'
 
 // relative components
 import Notes from '../../components/Macros/components/WidgetContainer/components/NoteWidget/index.vue'
@@ -146,7 +153,11 @@ const exportNameFormatter = computed(() => {
   // Replace spaces with hyphens
   return props.winWinReport?.name.replace(/\s+/g, '-');
 });
-
+const member = computed(() => {
+  return userStore().entries.find((i) => i.user_id === (props.winWinReport ? props.winWinReport.user_id : null));
+});
+// @ts-ignore
+const facilitator = computed(() => props.winWinReport.facilitator?.profile?.full_name)
 
 function handleDownload() {
   busy.value = true;
@@ -186,18 +197,21 @@ function handleDownload() {
   };
 
   const selectElements = element?.querySelectorAll('select');
+  const detailedInfoElement = element?.querySelector('.detailed-info') as HTMLElement;
   storeOriginalStyles(selectElements);
   selectElements?.forEach(select => {
     select.style.paddingTop = '0';
     select.style.paddingLeft = '25px';
     select.style.paddingRight = '2px'
   })
+  detailedInfoElement.style.display = 'block';
 
   html2pdf().from(element).set(options).save().then(() => {
     setTimeout(() => {
       busy.value = false
       winWinReportStore().isExportPdfDownloaded = false
       restoreOriginalStyles(selectElements);
+      detailedInfoElement.style.display = 'none';
     }, 500)
   });
 }
