@@ -33,10 +33,10 @@ import ObjectiveIcon from '@/components/atomic-design/atoms/icons/okrx/Objective
 import KeyResultIcon from '@/components/atomic-design/atoms/icons/okrx/KeyResult.vue'
 import Comments from '@/components/atomic-design/molecules/Okrx/Brainstorm/components/Okrx/components/ObjectiveStatement/components/Comments/index.vue'
 import ObjectiveStatementInput from '@/components/atomic-design/molecules/Okrx/Brainstorm/components/Okrx/components/ObjectiveStatement/components/ObjectiveStatementInput.vue'
+import Converter from '@/components/atomic-design/molecules/Okrx/Brainstorm/components/Okrx/components/ObjectiveStatement/components/Converter/index.vue'
 
 // relative components
 import Options from './components/Options.vue'
-import Converter from './components/Converter/index.vue'
 
 const props = defineProps({
   okrx: {

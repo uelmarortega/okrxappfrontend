@@ -1,15 +1,15 @@
 <template>
   <div>
-    <div class="flex pt-3">
+    <div class="flex pt-3 mb-1">
       <div>
         Recurrences
       </div>
-      <YesNoToggle class="ml-2" v-model="form.is_win_win_recurring" />
     </div>
 
 
+    <YesNoToggle v-model="form.is_win_win_recurring" label="Is Recurring" />
     <div v-if="form.is_win_win_recurring">
-      <div class="text-sm text-gray-500">
+      <div class="text-sm text-gray-500 mt-1">
         This will only be saved if you click the "Initiate WIN:WIN Agreement" button.
       </div>
       <div v-if="form.recurrences_format == null" class="mt-3">
@@ -41,9 +41,9 @@
       <div class="mt-3" v-else>
         <div class="inline-block mr-2 mb-2 align-text-top"
           v-if="form.start_date && form.period_start_date && form.period_end_date">
-          <Item :isAutoFilled="false" :form="form"
-            :startDate="form.start_date" :period-start-date="form.period_start_date"
-            :period-end-date="form.period_end_date" @updated="handleInitialOccurrenceUpdate" />
+          <Item :isAutoFilled="false" :form="form" :startDate="form.start_date"
+            :period-start-date="form.period_start_date" :period-end-date="form.period_end_date"
+            @updated="handleInitialOccurrenceUpdate" />
         </div>
 
         <div class="inline-block mr-2 mb-2 align-text-top" v-for="recurrence in sortRecurrences"

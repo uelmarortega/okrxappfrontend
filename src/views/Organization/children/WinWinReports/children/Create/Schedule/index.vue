@@ -62,6 +62,7 @@
 
       <!-- Recurrences -->
       <Recurrences :form="form" />
+      <Integration v-model="form.send_to_microsoft_teams" />
     </div>
   </div>
 </template>
@@ -79,6 +80,7 @@ import TimeSelect from '@/components/atomic-design/molecules/TimeSelect.vue'
 import Select from '@/components/atomic-design/atoms/Select.vue'
 import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
 import OneOnOneSearchSelect from '@/components/atomic-design/molecules/OneOnOneSearchSelect.vue'
+import Integration from '@/components/atomic-design/molecules/Schedule/Integration.vue'
 
 // relative components
 import Recurrences from './components/Recurrences/index.vue'
