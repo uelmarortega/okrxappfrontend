@@ -7,6 +7,14 @@
       </div>
     </div>
     <div class="p-4 export" v-if="anyFilterTrue" ref="previewContainer">
+
+      <div class="detailed-info text-center mb-5" style="display: none;">
+        <h2 class="text-md capitalize font-medium">{{ oneOnOne?.name + ' (' +
+      useDateFormatter().formatDate(oneOnOneStore().currentDate, 'LLL do, yyyy') + ')' }}</h2>
+        <div>Member: {{ memberProfile?.full_name }}</div>
+        <div>Leader: {{ leaderProfile?.full_name }}</div>
+      </div>
+
       <div class="flex flex-col mb-4 macro" v-if="filterExportForm.note">
         <div class="border bg-white">
           <div class="p-4 overflow-auto">
@@ -21,41 +29,26 @@
         <div class="flex flex-col space-y-4">
           <div class="border bg-white macro" v-if="filterExportForm.checkIn">
             <div class="p-4 overflow-auto">
-              <h2 class="text-lg font-medium">
-                Check-in
-              </h2>
               <CheckIn :oneOnOne="oneOnOne" :session="session" isExport />
             </div>
           </div>
           <div class="border bg-white macro scoreboards" v-if="filterExportForm.scoreboard">
             <div class="p-4 overflow-auto">
-              <h2 class="text-lg font-medium">
-                Scoreboards
-              </h2>
               <Scoreboard :oneOnOne="oneOnOne" />
             </div>
           </div>
           <div class="border bg-white macro action-item" v-if="filterExportForm.actionItem">
             <div class="p-4 overflow-auto">
-              <h2 class="text-lg font-medium">
-                Action Items
-              </h2>
               <ActionItem :oneOnOne="oneOnOne" :session="session" isExport />
             </div>
           </div>
           <div class="border bg-white macro" v-if="filterExportForm.coachingLog">
             <div class="p-4 overflow-auto">
-              <h2 class="text-lg font-medium">
-                Coaching Log
-              </h2>
               <CoachingLog :oneOnOne="oneOnOne" :currentDate="currentDate" :session="session" />
             </div>
           </div>
           <div class="border bg-white macro" v-if="filterExportForm.history">
             <div class="p-4 overflow-auto">
-              <h2 class="text-lg font-medium">
-                1:1 histories
-              </h2>
               <History :oneOnOne="oneOnOne" />
             </div>
           </div>
@@ -63,34 +56,22 @@
         <div class="flex flex-col space-y-4" :class="{ 'pt-4': oneOnOneStore().isExportPdfDownloaded }">
           <div class="border bg-white macro agenda" v-if="filterExportForm.agenda">
             <div class="p-4 overflow-auto">
-              <h2 class="text-lg font-medium">
-                Agenda
-              </h2>
               <Agenda :oneOnOne="oneOnOne" :session="session" isExport />
             </div>
           </div>
           <div class="border bg-white macro task-priority" v-if="filterExportForm.taskPriority">
             <div class="p-4 overflow-auto">
-              <h2 class="text-lg font-medium">
-                Task Priorities
-              </h2>
               <TaskPriority :oneOnOne="oneOnOne" />
             </div>
           </div>
           <div class="border bg-white macro" v-if="filterExportForm.retroStat">
             <div class="p-4 overflow-auto">
-              <h2 class="text-lg font-medium">
-                Retro Stats
-              </h2>
               <RetroStat :oneOnOne="oneOnOne" />
             </div>
           </div>
 
           <div class="border bg-white macro" v-if="filterExportForm.framework">
             <div class="p-4 overflow-auto">
-              <h2 class="text-lg font-medium">
-                Frameworks
-              </h2>
               <Framework :oneOnOne="oneOnOne" />
             </div>
           </div>
@@ -113,7 +94,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, type PropType, computed, watch } from 'vue'
+import { ref, type PropType, computed, watch, onMounted } from 'vue'
 // @ts-ignore
 import html2pdf from "html2pdf.js";
 import { Spinner } from 'flowbite-vue';
@@ -126,7 +107,10 @@ import type { Session } from '@/types/Session/Session'
 // stores
 import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one';
-import { userStore } from '@/stores/user'
+import { userStore } from '@/stores/user';
+
+// composables
+import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 
 // relative components
 import Notes from '../../components/Notes/index.vue'
@@ -204,6 +188,9 @@ function handleDownload() {
 
   // Store original styles
   const originalStyles = {};
+  const originalTextAreas = [];
+  // @ts-ignore
+  const textAreasWithStyles = [];
 
   const storeOriginalStyles = (elements: any) => {
     elements?.forEach((el: any) => {
@@ -214,6 +201,12 @@ function handleDownload() {
         paddingLeft: el.style.paddingLeft,
         paddingRight: el.style.paddingRight,
       };
+    });
+  };
+
+  const storeOriginalTextAreas = (elements: any) => {
+    elements?.forEach((el: any) => {
+      originalTextAreas.push(el);
     });
   };
 
@@ -246,6 +239,7 @@ function handleDownload() {
   const selectElements = element?.querySelectorAll('select');
   const spanElements = element?.querySelectorAll('span');
   const buttonElements = element?.querySelectorAll('button');
+  const textAreaElements = element?.querySelectorAll('textarea');
 
   //scoreboards
   const inputScoreboardListElements = element?.querySelectorAll('.scoreboards .list-group input');
@@ -262,6 +256,7 @@ function handleDownload() {
 
   //action-item
   const inputActionListElements = element?.querySelectorAll('.action-item .list-group input')
+  const detailedInfoElement = element?.querySelector('.detailed-info') as HTMLElement;
 
   storeOriginalStyles(inputElements);
   storeOriginalStyles(selectElements);
@@ -276,6 +271,30 @@ function handleDownload() {
   storeOriginalStylesAbsolute(checkboxElements)
   storeOriginalStyles(inputAgendaListElements)
   storeOriginalStyles(inputActionListElements)
+
+  storeOriginalTextAreas(textAreaElements)
+
+  textAreaElements?.forEach((textarea) => {
+    const text = textarea.value;
+    const p = document.createElement('p');
+    p.textContent = text;
+
+    if (text) {
+      p.style.paddingTop = '0';
+      p.style.paddingBottom = '1rem';
+      p.style.paddingLeft = '0.5rem';
+      p.style.paddingRight = '0.5rem';
+      p.style.border = '1px solid #d8dbe2';
+      p.style.borderRadius = '0.5rem';
+    } else {
+      p.style.paddingTop = '1rem';
+      p.style.paddingBottom = '1rem';
+      p.style.border = '1px solid #d8dbe2';
+      p.style.borderRadius = '0.5rem';
+    }
+    textAreasWithStyles.push({ textarea, p });
+    textarea.parentNode?.replaceChild(p, textarea);
+  });
 
   inputElements?.forEach(input => {
     input.style.paddingTop = '0';
@@ -366,6 +385,7 @@ function handleDownload() {
     // @ts-ignore
     list.style.left = '0px';
   })
+  detailedInfoElement.style.display = 'block';
 
   html2pdf().from(element).set(options).save().then(() => {
     setTimeout(() => {
@@ -382,7 +402,13 @@ function handleDownload() {
       restoreOriginalStyles(inputTaskPrioElements);
       restoreOriginalStyles(labelTaskPrioElements)
       restoreOriginalStyles(inputAgendaListElements);
-      restoreOriginalStyles(inputActionListElements)
+      restoreOriginalStyles(inputActionListElements);
+      detailedInfoElement.style.display = 'none';
+
+      // @ts-ignore
+      textAreasWithStyles.forEach(({ textarea, p }) => {
+        p.parentNode.replaceChild(textarea, p);
+      });
     }, 500)
   });
 }
@@ -392,6 +418,10 @@ watch(() => oneOnOneStore().isExportPdfDownloaded, (val) => {
     handleDownload()
   }
 }, { immediate: true })
+
+onMounted(() => {
+  oneOnOneStore().isExportPdfExpanded = true
+})
 </script>
 
 

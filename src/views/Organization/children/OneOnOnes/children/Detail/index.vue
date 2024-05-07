@@ -2,47 +2,26 @@
   <div v-if="isViewable && oneOnOne" class="h-full flex flex-col">
     <div class="border-b bg-white flex items-center">
       <div class="flex-1 flex items-center">
+        <!-- regular routing -->
         <div v-if="route.name === 'one_on_one.export_preview'">
-          <router-link :to="{ name: 'one_on_one.main', query: route.query }" custom v-slot="{ route, href, navigate }">
+          <a
+            :href="`/organization/${authStore()?.current_organization_uuid}/one-on-ones/${oneOnOne.one_on_one_id}/main`">
             <a v-tippy="{ content: '1on1 Room', placement: 'left' }"
-              class="px-2 py-1 active:ring-2 focus:ring-2 rounded ml-3" :href="href"
-              @click="(evt) => { navigate(evt) }">
+              class="px-2 py-1 active:ring-2 focus:ring-2 rounded ml-3">
               <Fa :icon="['fal', 'arrow-left']" />
             </a>
-          </router-link>
+          </a>
         </div>
         <div class="text-lg p-3">
           {{ oneOnOne.name }}
         </div>
-        <div v-if="route.name != 'one_on_one.export_preview'">
-          <Popover :reference-props="{ class: 'grow flex-col flex' }" :date="currentDate" :one-on-one="oneOnOne"
-            :isLoaded="isLoaded">
-            <!-- @vue-ignore -->
-            <button class="py-1 px-2 text-md focus:outline-none  rounded text-center border border-[#D8DBE2]"
-              :class="oneOnOneStore().isExportPdfExpanded ? 'focus:ring-blue-300 focus:ring-2 text-white border-primary bg-primary' : 'focus:ring-gray-300 focus:ring-2 text-gray-500 border-gray-500 bg-white'"
-              @click="expandExport()">
-              <Fa class="mr-2" :icon="['fal', 'download']" />
-              Export
-            </button>
-          </Popover>
-        </div>
 
-        <div class="ml-auto pr-[40px]">
+        <div class="ml-auto pr-[40px]" :class="{ 'hidden': route.name == 'one_on_one.export_preview' }">
           <SessionTimer />
         </div>
       </div>
-      <div class="flex-1 flex items-center" :class="{ 'hidden': route.name === 'one_on_one.export_preview' }">
-        <div class="mx-auto">
-          <DateNavigation :oneOnOne="oneOnOne" />
-        </div>
-        <div class="text-lg px-3">
-          <SessionControls :oneOnOne="oneOnOne" />
-        </div>
-      </div>
-
-
       <!-- show in export preview route -->
-      <div class="flex-1 flex items-center" v-if="route.name == 'one_on_one.export_preview'">
+      <div class="flex-1 flex items-center" v-if="route.name === 'one_on_one.export_preview'">
         <div class="flex mx-auto items-center">
           <div class="mr-2 text-base">Session Date: </div>
           <Popover :reference-props="{ class: 'grow flex-col flex' }" :date="currentDate" :one-on-one="oneOnOne"
@@ -54,7 +33,15 @@
           </Popover>
         </div>
       </div>
-
+      <div class="flex items-center" :class="{ 'flex-1': route.name != 'one_on_one.export_preview' }">
+        <div class="mx-auto" :class="{ 'hidden': route.name == 'one_on_one.export_preview' }">
+          <DateNavigation :oneOnOne="oneOnOne" />
+        </div>
+        <!-- purposely hidden to keep the layout in export view -->
+        <div class="text-lg px-3" :class="{ 'hidden': route.name == 'one_on_one.export_preview' }">
+          <SessionControls :oneOnOne="oneOnOne" v-if="route.name !== 'one_on_one.export_preview'" />
+        </div>
+      </div>
     </div>
     <div class="grow flex">
       <div class="grow flex">
@@ -78,13 +65,11 @@
         </div>
 
         <!-- export macro pdf -->
-        <!-- @vue-ignore -->
-        <ExportMacro class="border-l"
-          v-if="oneOnOneStore().isExportPdfExpanded || route.name === 'one_on_one.export_preview'"
+        <ExportMacro class="border-l" v-if="route.name == 'one_on_one.export_preview'"
           @filter-form-export="filterExport" />
       </div>
       <div class="bg-white border-l relative w-[60px]" v-if="route.name != 'one_on_one.export_preview'">
-        <Macros />
+        <Macros :session="currentSession" />
       </div>
     </div>
   </div>
@@ -112,6 +97,7 @@ import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 import { sessionStore } from '@/stores/session/session'
 import { userSignatureStore } from '@/stores/user_signature/user_signature'
 import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
+import { authStore } from '@/stores/auth'
 
 // common components
 import SessionTimer from '@/components/atomic-design/organisms/Timer/SessionTimer/index.vue'
