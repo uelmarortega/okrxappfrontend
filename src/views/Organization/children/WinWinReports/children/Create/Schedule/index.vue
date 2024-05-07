@@ -60,9 +60,9 @@
         </h6>
       </div>
 
-      <Integration v-model="form.send_to_microsoft_teams" />
       <!-- Recurrences -->
       <Recurrences :form="form" />
+      <Integration v-model="form.send_to_microsoft_teams" />
     </div>
   </div>
 </template>
