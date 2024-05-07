@@ -1,11 +1,10 @@
 <template>
   <div>
-    <ValueRating ref="authValueRating" class="mb-3" v-if="auth" :user="auth" :winWinReport="winWinReport" />
-
     <div v-if="isAuthReviewer">
       <ValueRating readOnly notExpanded notDisplayedWithoutResponse class="mb-3" v-for="user in relevantUsers"
         :key="user.user_id" :user="user" :winWinReport="winWinReport" />
     </div>
+    <ValueRating ref="authValueRating" class="mb-3" v-if="auth" :user="auth" :winWinReport="winWinReport" />
   </div>
 </template>
 
