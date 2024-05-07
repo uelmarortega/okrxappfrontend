@@ -1,5 +1,5 @@
 <template>
-  <div class="flex pt-5 px-5 align-items-center">
+  <div class="flex pt-3 px-3 align-items-center">
     <CheckBox :modelValue="all" @update:model-value="updatePrivacy('all', $event)" class="pr-3" >All</CheckBox> 
     <CheckBox  :modelValue="shared" @update:model-value="updatePrivacy('private', $event)"  class="pr-3">Private</CheckBox> 
     <CheckBox  :modelValue="privateOption" @update:model-value="updatePrivacy('shared', $event)">Shared</CheckBox> 

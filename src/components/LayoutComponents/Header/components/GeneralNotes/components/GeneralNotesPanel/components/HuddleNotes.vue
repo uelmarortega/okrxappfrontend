@@ -42,9 +42,11 @@
 //npm
 import { type PropType, computed } from 'vue';
 import { Dropdown, ListGroup, ListGroupItem } from 'flowbite-vue'
-import { useRouter } from 'vue-router'
+import { useRouter} from 'vue-router'
+import Cookies from 'js-cookie'
 //type
 import type { Note } from '@/types/Note/Note';
+import { noteStore } from '@/stores/note/note';
 
 const props = defineProps({
   note:{ 
@@ -71,6 +73,9 @@ const dateNote = computed(() => {
 function goToHuddle(){
   emit('generalNotesClose')
   router.push({name: 'huddle.main', params: {huddle_id: props.note.noteable_id}})
+  Cookies.set('note_huddle_privacy', props.note.privacy)
+    noteStore().redirectedFromGeneralNotes = true
+
 }
 </script>
 <style lang="scss" scoped>
