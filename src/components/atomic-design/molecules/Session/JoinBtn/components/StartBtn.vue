@@ -1,5 +1,6 @@
 <template>
   <div>
+    {{ sessionStore().meta }}
     <button class="__start __report-status" @click="submit" v-if="!readonly">
       <Fa class="mr-2" :icon="['fal', 'circle-play']" />
       Start
@@ -74,7 +75,9 @@ function submit() {
   form.value.status = 'in-progress'
   form.value.is_one_session_per_day = props.isOneSessionPerDay
   form.value.session_date = format(new Date(), 'yyyy-MM-dd')
-  form.value.meta = sessionStore().meta
+  form.value.meta = {
+    current_page: sessionStore().meta?.current_page
+  } 
 
   Swal.fire({
     title: 'Are you sure?',
