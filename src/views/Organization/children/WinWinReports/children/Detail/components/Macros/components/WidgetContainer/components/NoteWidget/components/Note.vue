@@ -80,7 +80,7 @@ function handleUpdated() {
 
   form.value.privacy = props.privacy
   form.value.noteable_id = props.noteableId
-  form.value.noteable_type = 'session'
+  form.value.noteable_type = 'win_win_report'
 
   nextTick(() => {
     if (note.value) {
@@ -93,7 +93,7 @@ function fetch() {
   if (!isLoadedOnce.value) {
     const params: any = {
       noteable_id: props.noteableId,
-      noteable_type: 'session',
+      noteable_type: 'win_win_report',
       privacy: props.privacy
     }
 

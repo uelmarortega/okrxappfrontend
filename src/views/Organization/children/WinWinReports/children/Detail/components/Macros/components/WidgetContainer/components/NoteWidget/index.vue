@@ -107,7 +107,7 @@ watch(
   () => props.winWinReportId,
   () => {
     if (props.winWinReportId)
-      noteStore().listen(props.winWinReportId || 0, 'session')
+      noteStore().listen(props.winWinReportId || 0, 'win_win_report')
   },
   { immediate: true }
 )
