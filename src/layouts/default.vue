@@ -15,7 +15,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { onBeforeMount, onMounted } from 'vue';
+import { onBeforeMount } from 'vue';
 
 // stores
 import { authStore } from '@/stores/auth';
