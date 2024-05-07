@@ -1,22 +1,22 @@
 <template>
-    <div class="activities-filter px-3 pt-3">
+    <div class="activities-filter px-3 pt-2">
     <div>Activities</div>
-    <div class="py-3">
-      <div class="flex w-full items-center mb-3">
+    <div class="pt-1">
+      <div class="flex w-full items-center mb-1">
         <Switch v-model="filter.showHuddles">Daily Huddles</Switch>
         <div class="ml-auto">
           <div class="color-palette huddle"></div>
         </div>
       </div>
 
-      <div class="flex w-full items-center mb-3">
+      <div class="flex w-full items-center mb-1">
         <Switch v-model="filter.showOneOnOnes">1:1 Meetings</Switch>
         <div class="ml-auto">
           <div class="color-palette one_on_one"></div>
         </div>
       </div>
 
-      <div class="flex w-full items-center mb-3">
+      <div class="flex w-full items-center">
         <Switch v-model="filter.showWinWinReports">WIN:WIN Agreements</Switch>
         <div class="ml-auto">
           <div class="color-palette win_win_report"></div>

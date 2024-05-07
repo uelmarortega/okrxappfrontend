@@ -9,16 +9,16 @@
             @click="onClick = false" />
         </div>
         <div>
-          <PrivacyOptions @update-privacy="handlePrivacyUpdate"/>
+          <NotableTypeToggle :filter="filter" />
         </div>
         <div>
-          <NotableTypeToggle :filter="filter" />
+          <PrivacyOptions @update-privacy="handlePrivacyUpdate"/>
         </div>
         <div>
           <Search :query="query" @searching="fetch"/>
         </div>
 
-        <div ref="scrollbar" class=" overflow-y-auto max-h-[85.5%] py-3">
+        <div ref="scrollbar" class=" overflow-y-auto max-h-[75.5%] py-3">
           <div v-if="isChecked">
             <div v-if="hasKeepNotes">
               <div v-for="note in noteList" :key="note.note_id">
@@ -128,7 +128,8 @@ function fetch(page?:any) {
   }
 
 const handlePrivacyUpdate = (privacy: string) => {
-  if (privacy !== '') {
+  if (privacy === 'private' ||privacy === 'shared') {
+
     query.value.privacy = privacy
   } else {
     query.value= {
