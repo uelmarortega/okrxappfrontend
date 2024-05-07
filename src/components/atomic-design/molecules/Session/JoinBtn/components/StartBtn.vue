@@ -1,6 +1,5 @@
 <template>
   <div>
-    {{ sessionStore().meta }}
     <button class="__start __report-status" @click="submit" v-if="!readonly">
       <Fa class="mr-2" :icon="['fal', 'circle-play']" />
       Start
