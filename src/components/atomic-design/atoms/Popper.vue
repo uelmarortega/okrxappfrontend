@@ -1,8 +1,8 @@
 <template>
   <Popper ref="popper" @hide="handleHide" @show="isTeleportDisabled = false"
-    :popper-props="popperProps || { class: 'bg-white shadow-lg rounded z-20 border !mt-1' }" :trigger="trigger"
-    :placement="placement" :teleport-props="{ to: 'body', disabled: isTeleportDisabled || disableTeleport }"
-    :transition-props="{ name: 'fade' }" :referenceProps="referenceProps">
+    :popper-props="popperProps || { class: 'bg-white shadow-lg rounded z-[1001] border' }" :trigger="trigger" :placement="placement"
+    :teleport-props="{ to: 'body', disabled: isTeleportDisabled || disableTeleport }" :transition-props="{ name: 'fade' }"
+    :referenceProps="referenceProps">
     <template #reference>
       <slot name="trigger" />
     </template>
