@@ -5,35 +5,35 @@
         Select Huddle
       </label>
       <HuddleSearchSelect id="huddle" ref="huddleSelect" @selected-item="form.huddle_id = $event.huddle_id"
-        @clearItem="form.huddle_id = null" useSlot>
+        @clearItem="form.huddle_id = null" :query="{ user_id: authStore().user?.user_id }" useSlot>
         <template v-slot:default="item">
           {{ item.name }}
         </template>
       </HuddleSearchSelect>
       <div class="w-full">
-        <V135Model :huddleUser="currentHuddleUser" :date="currentDate" />
+        <V135Model :huddleUser="currentHuddleUser" :date="currentDate" v-if="currentHuddleUser" />
+        <div v-else class="border text-gray-600 p-2 text-base text-center">No huddle selected</div>
       </div>
-
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed, watch } from 'vue';
+import { ref, computed, watch, onMounted } from 'vue';
+import Cookies from 'js-cookie'
 
 // lib
 import Form from '@/lib/Form'
 
 // store
 import { huddleUserStore } from '@/stores/huddle/huddle_user'
-import { sessionStore } from '@/stores/session/session'
 import { taskPriorityStore } from '@/stores/task/task_priority'
 import { huddleStore } from '@/stores/huddle/huddle'
 import { authStore } from '@/stores/auth'
 
 // common components
-import HuddleSearchSelect from './components/HuddleSearchSelect.vue'
+import HuddleSearchSelect from '@/components/atomic-design/molecules/HuddleSearchSelect.vue'
 
 // relative components
 import V135Model from '@/views/Organization/children/Huddles/children/Detail/children/Main/children/TaskPriorities/components/135Model/index.vue'
@@ -71,9 +71,16 @@ const fetch = () => {
     })
 }
 
+onMounted(() => {
+  form.value.huddle_id = Cookies.get('widget_taskPriorities_huddle_id')
+})
+
 watch(() => form.value.huddle_id, (val) => {
   if (val) {
     fetch()
+    setTimeout(() => {
+      Cookies.set('widget_taskPriorities_huddle_id', val)
+    }, 100);
   }
 }, { immediate: true })
 
