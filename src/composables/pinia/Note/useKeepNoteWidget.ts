@@ -5,6 +5,7 @@ export default function useKeepNoteWidget() {
   const isKeepNoteArchiveExpanded = ref(false)
   const noteActiveSelection = ref(null)
   const noteLoadSelection = ref(null)
+  const redirectedFromGeneralNotes = ref(false)
 
   // functions
   function toggleKeepNoteWidget() {
@@ -21,6 +22,7 @@ export default function useKeepNoteWidget() {
     isKeepNoteArchiveExpanded,
     toggleKeepNoteArchive,
     noteActiveSelection,
-    noteLoadSelection
+    noteLoadSelection,
+    redirectedFromGeneralNotes
   }
 }

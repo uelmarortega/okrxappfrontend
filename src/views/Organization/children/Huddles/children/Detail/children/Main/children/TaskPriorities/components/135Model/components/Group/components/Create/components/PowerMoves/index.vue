@@ -11,7 +11,7 @@
       </div>
 
       <div class="p-3">
-        <IndividualGoalForm v-if="goalCategory == 'individual'" :form="form" :user="user" />
+        <IndividualGoalForm v-if="goalCategory == 'individual'" :form="form" :user="user" :huddle="huddle!" />
         <TeamGoalForm v-else-if="goalCategory == 'team'" :form="form" :huddle="huddle" />
       </div>
 

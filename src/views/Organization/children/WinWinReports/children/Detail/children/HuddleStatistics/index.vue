@@ -1,11 +1,11 @@
 <template>
-  <div class="absolute w-full h-full bg-white rounded border flex flex-col">
+  <div class="w-full h-full bg-white rounded border flex flex-col" :class="{ 'absolute': !isExport }">
     <div class="border-b p-3 flex">
       <div class="font-semibold text-lg">Huddle Statistics</div>
       <Filter class="ml-auto" :winWinReport="winWinReport" />
     </div>
     <div class="relative grow">
-      <PerfectScrollbar class="!absolute w-full h-full p-3">
+      <PerfectScrollbar class="w-full h-full p-3" :class="{ '!absolute': !isExport }">
         <Table ref="table" :query="query" :ajaxUrl="'huddles'" identifierField="huddle_id" @loaded="mergeLoaded">
           <template v-slot:header>
             <tr class="bg-gray-50 text-center th:border-r">
@@ -78,7 +78,10 @@ const props = defineProps({
   winWinReport: {
     type: Object as PropType<WinWinReport>,
     required: true
-  }
+  },
+  isExport: {
+    type: Boolean
+  },
 })
 
 // computed

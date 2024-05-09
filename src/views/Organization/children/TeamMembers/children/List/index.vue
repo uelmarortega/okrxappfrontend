@@ -54,7 +54,7 @@
           </td>
           <td class="border-r border-b text-base py-2 px-4 text-center">{{ row.huddles_count }}</td>
           <td class="border-r border-b text-base py-2 px-4 text-center">
-            <RateColorLabelVue :rate="getHuddleReport(row.user_id)" />
+            <RateColorLabelVue :rate="row.huddle_average_attendance" />
           </td>
           <!-- <td class="border-r border-b text-base py-2 px-4 text-center">undefined</td> -->
           <td class="border-r border-b text-base py-2 px-4 text-center">
@@ -97,8 +97,9 @@ const allowSearch = ref(false)
 const query = ref({
   search: null,
   status: 'all',
+  include_average_attendance: 'true',
   eager_loads: ['profile', 'currentOrganizationUser'],
-  eager_load_counts: ['huddles', 'activeAssignedTasks']
+  eager_load_counts: ['activeAssignedTasks'],
 })
 const currentRoute: any = computed(() => {
   return route.name
@@ -113,19 +114,7 @@ function handleWhenLoaded(data: any) {
 
 function mergeLoaded(data: any) {
   userStore().merge(data.data)
-}
-
-function getHuddleReport(id: number) {
-  if (allowSearch.value) {
-    if (!userStore().entries.find((user: any) => user.user_id === id)?.huddle_reports) {
-      userStore().getHuddleReport(id)
-    }
-    return userStore().entries.find((user: any) => user.user_id === id)?.huddle_reports
-  }
-}
-
-
-
+} 
 
 watch(
   [query, query.value],

@@ -3,14 +3,16 @@
     <LoaderPlaceholder />
   </div>
   <RickTextEditor v-else :debounce="1000" @change="handleUpdated" v-model="form.text" class="h-full" emptyLabel
-    autoScroll>
+    :autoScroll="route.name != 'win_win_report.export_preview' ? true : undefined">
     <template #prependToolbar>
       <div v-if="form.busy" class="flex mr-1 items-center">
         <Spinner />
       </div>
     </template>
     <template #appendToolbar>
+
       <slot name="appendToolbar" />
+
     </template>
   </RickTextEditor>
 </template>
@@ -18,6 +20,7 @@
 // npm dependencies
 import { ref, type PropType, nextTick, watch, computed } from 'vue'
 import { Spinner } from 'flowbite-vue'
+import { useRoute } from 'vue-router'
 
 // stores
 import { noteStore } from '@/stores/note/note'
@@ -39,12 +42,13 @@ const props = defineProps({
   },
   isVisible: {
     type: Boolean
-  }
+  },
 })
 
 let abortController: AbortController
 
 // states
+const route = useRoute()
 const form = ref(
   new Form({
     noteable_id: null,
@@ -76,7 +80,7 @@ function handleUpdated() {
 
   form.value.privacy = props.privacy
   form.value.noteable_id = props.noteableId
-  form.value.noteable_type = 'session'
+  form.value.noteable_type = 'win_win_report'
 
   nextTick(() => {
     if (note.value) {
@@ -89,7 +93,7 @@ function fetch() {
   if (!isLoadedOnce.value) {
     const params: any = {
       noteable_id: props.noteableId,
-      noteable_type: 'session',
+      noteable_type: 'win_win_report',
       privacy: props.privacy
     }
 

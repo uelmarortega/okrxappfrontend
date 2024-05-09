@@ -1,0 +1,74 @@
+<template>
+    <div class="activities-filter px-3 pt-2">
+    <div>Activities</div>
+    <div class="pt-1">
+      <div class="flex w-full items-center mb-1">
+        <Switch v-model="filter.showHuddles">Daily Huddles</Switch>
+        <div class="ml-auto">
+          <div class="color-palette huddle"></div>
+        </div>
+      </div>
+
+      <div class="flex w-full items-center mb-1">
+        <Switch v-model="filter.showOneOnOnes">1:1 Meetings</Switch>
+        <div class="ml-auto">
+          <div class="color-palette one_on_one"></div>
+        </div>
+      </div>
+
+      <div class="flex w-full items-center">
+        <Switch v-model="filter.showWinWinReports">WIN:WIN Agreements</Switch>
+        <div class="ml-auto">
+          <div class="color-palette win_win_report"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</template>
+<script setup lang="ts">
+//common components
+import Switch from '@/components/atomic-design/atoms/Switch.vue'
+
+defineProps({
+  filter: {
+    type: Object,
+    required: true
+  }
+})
+
+</script>
+<style lang="scss" scoped>
+.color-palette {
+  height: 15px;
+  width: 15px;
+  border-radius: 3px;
+  border: 1px solid #1560f6;
+  background: #2d8fff42;
+
+  &.huddle {
+    border: 1px solid #1560f6;
+    background: #2d8fff42;
+  }
+
+  &.one_on_one {
+    border: 1px solid #c252f6;
+    background: #c252f642;
+  }
+
+  &.retrospective {
+    border: 1px solid #ff8a3c;
+    background: #ff8a3c42;
+  }
+
+  &.win_win_report {
+    border: 1px solid #34d188;
+    background: #34d18842;
+  }
+
+  &.report_out {
+    border: 1px solid #ff4e66;
+    background: #fe4e6647;
+  }
+}
+</style>

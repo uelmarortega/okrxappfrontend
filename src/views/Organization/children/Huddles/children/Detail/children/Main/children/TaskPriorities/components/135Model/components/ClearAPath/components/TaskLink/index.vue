@@ -4,7 +4,7 @@
       <div class="mr-2">
         <RoadBlock />
       </div>
-      <div class="grow">
+      <div class="grow" @click="editTask">
         {{ task?.title }}
       </div>
       <div>
@@ -15,11 +15,12 @@
       <Status class="mr-2" :task="task" />
       <Assignee class="ml-auto" :task="task" />
     </div>
+    <EditModal ref="editModal" :task="task" v-if="task" />
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, type PropType } from 'vue';
+import { computed, type PropType, ref } from 'vue';
 
 // custom types
 import { taskStore } from '@/stores/task/task';
@@ -32,6 +33,7 @@ import RoadBlock from '@/components/atomic-design/atoms/icons/task/RoadBlock.vue
 import Options from './components/Options.vue'
 import Assignee from './components/Assignee.vue'
 import Status from './components/Status.vue'
+import EditModal from './components/EditModal.vue'
 
 const props = defineProps({
   taskLink: {
@@ -40,6 +42,14 @@ const props = defineProps({
   }
 })
 
+// state
+const editModal = ref<InstanceType<typeof EditModal>>()
+
 // computed
 const task = computed(() => taskStore().entries.find(i => i.task_id === props.taskLink.linked_task_id))
+
+// functions
+function editTask() {
+  editModal.value?.show()
+}
 </script>

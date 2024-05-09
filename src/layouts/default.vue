@@ -15,7 +15,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { onBeforeMount} from 'vue';
+import { onBeforeMount } from 'vue';
 
 // stores
 import { authStore } from '@/stores/auth';
@@ -61,6 +61,6 @@ onBeforeMount(() => {
 <style lang="scss">
 // hide prodcamp feedback toggle button
 .prodcamp-widget_button {
-    display: none!important;
+  display: none !important;
 }
 </style>
