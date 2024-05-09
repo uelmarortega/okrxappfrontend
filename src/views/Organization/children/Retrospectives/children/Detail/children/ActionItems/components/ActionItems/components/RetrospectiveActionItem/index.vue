@@ -65,7 +65,6 @@ import { userStore } from '@/stores/user'
 import { retrospectiveActionItemStore } from '@/stores/retrospective/retrospective_action_item'
 
 // common components
-import UserAvatarVue from '@/components/atomic-design/molecules/UserAvatar.vue'
 import TaskPriorityIcon from '@/components/atomic-design/atoms/icons/huddle/TaskPriority.vue'
 import ObjectiveIcon from '@/components/atomic-design/atoms/icons/okrx/Objective.vue'
 import XFactorIcon from '@/components/atomic-design/atoms/icons/okrx/XFactor.vue'

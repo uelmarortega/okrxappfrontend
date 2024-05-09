@@ -55,31 +55,32 @@ const user = computed(() => {
   switch (props.retrospectiveActionItem?.action_itemable_type) {
     case 'okr':
     case 'xfactor':
-      const okrx = okrxStore().entries.find(i => i.okrx_id === props.retrospectiveActionItem.action_itemable_id)
+      var okrx = okrxStore().entries.find(i => i.okrx_id === props.retrospectiveActionItem.action_itemable_id)
 
-      if (okrx?.okrxable_type == Model.User) {
-        return userStore().entries.find(i => i.user_id === okrx.okrxable_id)
+      if (okrx && okrx?.okrxable_type == Model.User) {
+        return userStore().entries.find(i => i.user_id === okrx?.okrxable_id)
       }
+      break
     case 'task_priority':
-      const task_priority = taskPriorityStore().entries.find(i => i.task_priority_id == props.retrospectiveActionItem.action_itemable_id)
+      var task_priority = taskPriorityStore().entries.find(i => i.task_priority_id == props.retrospectiveActionItem.action_itemable_id)
       if (task_priority) {
-        return userStore().entries.find(i => i.user_id === task_priority.user_id)
+        return userStore().entries.find(i => i.user_id === task_priority?.user_id)
       }
-    default:
-      return null
+      break
   }
+  return
 })
 const huddle = computed(() => {
   switch (props.retrospectiveActionItem?.action_itemable_type) {
     case 'okr':
     case 'xfactor':
-      const okrx = okrxStore().entries.find(i => i.okrx_id === props.retrospectiveActionItem.action_itemable_id)
+      var okrx = okrxStore().entries.find(i => i.okrx_id === props.retrospectiveActionItem.action_itemable_id)
 
       if (okrx?.okrxable_type == Model.Huddle) {
-        return huddleStore().entries.find(i => i.huddle_id === okrx.okrxable_id)
+        return huddleStore().entries.find(i => i.huddle_id === okrx?.okrxable_id)
       }
-    default:
-      return null
+      break
   }
+  return
 })
 </script>
