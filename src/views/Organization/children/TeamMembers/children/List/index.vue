@@ -99,7 +99,7 @@ const query = ref({
   status: 'all',
   include_average_attendance: 'true',
   eager_loads: ['profile', 'currentOrganizationUser'],
-  eager_load_counts: ['activeAssignedTasks'],
+  eager_load_counts: ['huddles', 'activeAssignedTasks'],
 })
 const currentRoute: any = computed(() => {
   return route.name
