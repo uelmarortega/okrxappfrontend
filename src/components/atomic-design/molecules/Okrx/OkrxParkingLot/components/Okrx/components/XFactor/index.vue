@@ -1,0 +1,57 @@
+<template>
+  <div class="bg-white rounded">
+    <div class="relative">
+      <div class="absolute top-[50%] translate-y-[-50%] left-2">
+        <XFactorIcon v-tippy="'XFactor'" />
+      </div>
+      <XFactorStatement :okrx="okrx" :paddingRight="paddingRight" />
+      <div class="options absolute right-[10px] top-2">
+        <div class="flex space-x-3">
+          <Options ref="options" :okrx="okrx"  v-if="okrx.status === Status.Draft"/>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+<script setup lang="ts">
+// npm dependencies
+import { computed, ref, type PropType } from 'vue'
+
+// enums
+import Status from '@/enum/modules/okrx/Status'
+
+// types
+import type { Okrx } from '@/types/Okrx/Okrx'
+
+// common components
+import XFactorIcon from '@/components/atomic-design/atoms/icons/okrx/XFactor.vue'
+
+// relative components
+import Options from './components/Options.vue'
+import XFactorStatement from './components/XFactorStatement.vue'
+
+const props = defineProps({
+  okrx: {
+    type: Object as PropType<Okrx>,
+    required: true
+  }
+})
+
+// state
+const options = ref<InstanceType <typeof Options>>()
+// computed
+const showConvertButton = computed(() => props.okrx.status === 'draft')
+const showOptions = computed(() => true)
+const paddingRight = computed(() => {
+  let padding = 30
+
+  if (showConvertButton.value) {
+    padding += 30
+  }
+  if (showOptions.value) {
+    padding += 30
+  }
+
+  return padding
+})
+</script>
