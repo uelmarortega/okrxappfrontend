@@ -15,7 +15,7 @@
       :style="`left: ${isShowRightPanel ? mainContentWidth + 'px' : '100%'};`" v-show="currentOneOnOne">
       <div class="px-4 py-3">
         <div class="flex header">
-          <div class="ml-auto">
+          <div class="ml-auto mb-2">
 
             <router-link class="text-primary mr-4" v-if="currentOneOnOne"
               :to="{ name: 'one_on_one.main', params: { one_on_one_id: currentOneOnOne.one_on_one_id } }"

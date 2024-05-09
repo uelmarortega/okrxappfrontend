@@ -15,6 +15,11 @@ import type { Ref } from 'vue'
 import { scheduleStore } from '../schedule/schedule'
 import { retrospectiveTabStore } from './retrospective_tab'
 
+// composables
+import useDateNavigation from '@/composables/utils/OneOnOne/useDateNavigation'
+import useReportingDateNavigator from '@/composables/pinia/Reporting/useReportingDateNavigator'
+import useRetrospectiveReporting from '@/composables/pinia/Reporting/useRetrospectiveReporting'
+
 export const retrospectiveStore = defineStore('retrospective', () => {
   const crud = useCrud({
     resource: {
@@ -89,6 +94,9 @@ export const retrospectiveStore = defineStore('retrospective', () => {
     ...crud,
     entries: crud.entries as Ref<Retrospective[]>,
     listen,
-    generateQuestionForm
+    generateQuestionForm,
+    ...useDateNavigation(),
+    ...useReportingDateNavigator(),
+    ...useRetrospectiveReporting(),
   }
 })
