@@ -4,7 +4,7 @@
       <ObjectiveIcon v-tippy="'Objective'" />
     </div>
     <ObjectiveStatementInput :input-class="inputClass" :paddingRight="paddingRight" :okrx="okrx" @showKeyResult="$emit('showKeyResult')" />
-    <div class="options absolute right-[10px] top-[7px]">
+    <div v-if="!readOnly" class="options absolute right-[10px] top-[7px]">
       <div class="flex space-x-3">
         <button
           v-tippy="'Add Key Result'"
@@ -55,7 +55,10 @@ const props = defineProps({
   },
   isXFactorsVisible: {
     type: Boolean
-  }
+  },
+  readOnly: {
+    type: Boolean
+  },
 })
 
 defineEmits(['showKeyResult', 'showXFactor', 'restored'])
