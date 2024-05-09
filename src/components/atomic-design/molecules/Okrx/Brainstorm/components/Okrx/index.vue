@@ -3,7 +3,7 @@
     <div class="bg-white rounded border border-gray-300">
       <ObjectiveStatement ref="objectiveStatement" @restored="$emit('restored')" @showKeyResult="focusOnKeyResult"
         @showXFactor="showXFactors" :okrx="okrx" :inputClass="isKeyResultVisible ? 'border-b rounded-b-none' : ''"
-        :isKeyResultVisible="isKeyResultVisible" :isXFactorsVisible="isXFactorsVisible" />
+        :isKeyResultVisible="isKeyResultVisible" :isXFactorsVisible="isXFactorsVisible" :readOnly="readOnly" />
       <KeyResult ref="keyResult" v-if="isKeyResultVisible" :okrx="okrx" @enter="handleEnter"
         @editScoreboard="objectiveStatement?.edit('status')" />
     </div>
