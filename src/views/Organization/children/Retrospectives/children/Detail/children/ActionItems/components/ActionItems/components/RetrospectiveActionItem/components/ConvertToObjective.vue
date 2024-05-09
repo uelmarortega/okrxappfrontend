@@ -80,8 +80,6 @@
 import { ref, type PropType } from 'vue'
 import { Spinner } from 'flowbite-vue'
 import { Radio } from 'flowbite-vue'
-// @ts-ignore
-import { HasError } from 'vform/src/components/tailwind'
 
 // custom types
 import type { RetrospectiveActionItem } from '@/types/Retrospective/RetrospectiveFormat/RetrospectiveActionItem'

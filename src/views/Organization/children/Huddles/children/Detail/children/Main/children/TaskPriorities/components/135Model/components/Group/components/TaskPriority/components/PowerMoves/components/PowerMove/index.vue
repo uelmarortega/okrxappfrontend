@@ -9,7 +9,7 @@
 
 <script setup lang="ts">
 //npm dependencies
-import { ref, computed, watch } from 'vue'
+import { computed } from 'vue'
 
 // store
 import { okrxStore } from '@/stores/okrx/okrx'
