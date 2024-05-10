@@ -50,7 +50,7 @@
 
           </td>
           <td class="border-r border-b text-base py-2 px-4">
-            <span v-if="row.profile.role">{{ row.profile.role }}</span><span v-else>Unassigned</span>
+            <span>{{ row.profile?.role ?? 'Unassigned' }}</span>
           </td>
           <td class="border-r border-b text-base py-2 px-4 text-center">{{ row.huddles_count }}</td>
           <td class="border-r border-b text-base py-2 px-4 text-center">
@@ -98,6 +98,7 @@ const query = ref({
   search: null,
   status: 'all',
   include_average_attendance: 'true',
+  include_no_profiles: 'true',
   eager_loads: ['profile', 'currentOrganizationUser'],
   eager_load_counts: ['huddles', 'activeAssignedTasks'],
 })

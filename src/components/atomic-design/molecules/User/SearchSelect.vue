@@ -51,10 +51,10 @@
                 <UserAvatar :user="item" class="rounded-full" :size="32" />
                 <div class="ml-3">
                   <div class="text-sm font-medium text-gray-900">
-                    {{ item.profile.full_name }}
+                    {{ item.profile?.full_name ?? 'Unnamed' }}
                   </div>
                   <div class="text-sm text-gray-500">
-                    {{ item.profile.role ?? 'Unassigned' }}
+                    {{ item.profile?.role ?? 'Unassigned' }}
                   </div>
                 </div>
               </div>
