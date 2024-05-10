@@ -15,7 +15,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { onBeforeMount, onMounted } from 'vue';
+import { onBeforeMount } from 'vue';
 
 // stores
 import { authStore } from '@/stores/auth';
@@ -29,7 +29,7 @@ import Sidebar from '@/components/LayoutComponents/Sidebar/index.vue'
 import CustomMultipane from '@/components/LayoutComponents/CustomMultipane.vue'
 
 onBeforeMount(() => {
-  _Prodcamp.initChangeLog()
+  // _Prodcamp.initChangeLog()
 
   setTimeout(() => {
     _Prodcamp.setToken()
