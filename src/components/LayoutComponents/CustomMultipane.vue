@@ -22,7 +22,7 @@
       </div>
     </div>
     <div class="main-content" :style="{ left: `${computedMainContentWidth}px` }">
-      <PerfectScrollbar class="h-full">
+      <PerfectScrollbar class="h-full" id="main-content">
         <slot></slot>
       </PerfectScrollbar>
     </div>

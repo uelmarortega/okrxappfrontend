@@ -31,7 +31,7 @@ import CustomMultipane from '@/components/LayoutComponents/CustomMultipane.vue'
 import SpeechRecognition from '@/components/atomic-design/organisms/SpeechRecognition/index.vue'
 
 onBeforeMount(() => {
-  _Prodcamp.initChangeLog()
+  // _Prodcamp.initChangeLog()
 
   setTimeout(() => {
     _Prodcamp.setToken()
