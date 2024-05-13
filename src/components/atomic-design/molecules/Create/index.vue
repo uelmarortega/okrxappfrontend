@@ -80,7 +80,7 @@
               </div>
               <slot name="action_button"></slot>
             </div>
-            <router-view class="p-6 grow" :form="form" />
+            <router-view class="p-6 flex-1" :form="form" />
           </div>
 
           <div class="border-t border-b p-3 flex items-center">
