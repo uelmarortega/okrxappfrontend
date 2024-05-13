@@ -29,7 +29,7 @@ import 'vue-toast-notification/dist/theme-sugar.css';
 //store
 import { videoRoomStore } from '@/stores/video_room/video_room'
 
-
+    // @ts-ignore
 var SpeechRecognition = SpeechRecognition || webkitSpeechRecognition;
 
 const isVideoRoomInProgress = computed(() =>{
@@ -94,9 +94,9 @@ function initializeSpeechRecognition() {
       }
 
       if(inProgress.value){
-        const browser = detect()
-  
-        if(navigator?.userAgentData.platform === 'macOS' && browser.name === 'chrome'){
+        const browser = detect()  
+      // @ts-ignore
+        if(navigator?.userAgent?.platform === 'macOS' && browser?.name === 'chrome'){
           if(interimTranscript.value.length === 0){
        
             originalValue.value = target.value.value
