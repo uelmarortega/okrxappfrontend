@@ -74,7 +74,7 @@
     "vue-tippy": "^6.3.1",
     "vue-toast-notification": "^3.1.2",
     "vue-use-popperjs": "^2.3.8",
-    "vue3-perfect-scrollbar": "^1.6.1",
+    "vue3-perfect-scrollbar": "^2.0.0",
     "vuejs3-datepicker": "^1.0.19",
     "webrtc-adapter": "^8.2.3"
   },
