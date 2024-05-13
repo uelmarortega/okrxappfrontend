@@ -23,7 +23,7 @@
             <div class="text-gray-500 mb-1">
               Assign To
             </div>
-            <UserSearchSelect :inputClass="form.errors.has('user_id') ? 'border-red-500' : ''" @selectedItem="handleUserSelected" @clearItem="form.user_id = null"/>
+            <UserSearchSelect ref="userSearchSelect" :inputClass="form.errors.has('user_id') ? 'border-red-500' : ''" @selectedItem="handleUserSelected" @clearItem="form.user_id = null" :additionQuery="{ huddle_id: form.huddle_id }"/>
             <HasError :form="form" field="user_id" />
           </div>
 
@@ -91,6 +91,8 @@ const props = defineProps({
   }
 })
 
+// refs
+const userSearchSelect = ref<InstanceType<typeof UserSearchSelect>>()
 const modal = ref<InstanceType<typeof Modal>>()
 const form = ref(
   new Form({
@@ -122,6 +124,8 @@ function show() {
 function handleHuddleSelected(huddle: any) {
   form.value.huddle_id = huddle.huddle_id
   form.value.errors.clear('huddle_id')
+  userSearchSelect.value?.clear()
+  form.value.user_id = null
 }
 function handleUserSelected(user: any) {
   form.value.user_id = user.user_id
@@ -142,6 +146,7 @@ function submit() {
       const _form = new Form({
         action_itemable_id: data.task_priority_id,
         action_itemable_type: 'task_priority',
+        user_id: form.value.user_id,
       })
       retrospectiveActionItemStore().patch(props.retrospectiveActionItem.retrospective_action_item_id, _form)
 
