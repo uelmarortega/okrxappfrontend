@@ -11,7 +11,7 @@
       </div>
     </div>
   </div>
-  <div class="relative" :style="{ opacity: isSorting ? '0.6' : '1' }" v-else>
+  <div class="okrx-brainstorms-list relative" :style="{ opacity: isSorting ? '0.6' : '1' }" v-else>
     <Draggable class="relative min-h-[20px]" :list="okrxs" @sorted="handleSorted" :group="sortGroup" handleButtonTop="5px" 
       :handleButtonLeft="displayable ? '21px' : ''" identifier-field="okrx_id">
       <template v-slot:body="{ item }">
