@@ -1,5 +1,5 @@
 <template>
-  <div class="w-full">
+  <div class="w-full okrx-container">
     <div class="bg-white rounded border border-gray-300">
       <ObjectiveStatement ref="objectiveStatement" @restored="$emit('restored')" @showKeyResult="focusOnKeyResult"
         @showXFactor="showXFactors" :okrx="okrx" :inputClass="isKeyResultVisible ? 'border-b rounded-b-none' : ''"

@@ -50,7 +50,7 @@
 
           </td>
           <td class="border-r border-b text-base py-2 px-4">
-            <span v-if="row.profile.role">{{ row.profile.role }}</span><span v-else>Unassigned</span>
+            <span v-if="row.profile?.role">{{ row.profile?.role }}</span><span v-else>Unassigned</span>
           </td>
           <td class="border-r border-b text-base py-2 px-4 text-center">{{ row.huddles_count }}</td>
           <td class="border-r border-b text-base py-2 px-4 text-center">
