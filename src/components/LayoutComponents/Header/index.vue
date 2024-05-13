@@ -4,9 +4,9 @@
     <img src="@/assets/logo/okrx-logo.svg" class="mr-8 w-[130px]" />
 
     <div class="ml-auto flex items-center" v-if="auth">
-      <button class="text-gray-600 cursor-pointer border-none outline-none hover:text-blue-500 mx-2" data-prodcamp-changelog v-b-tooltip.hover.bottom="'What\'s New'">
+      <!-- <button class="text-gray-600 cursor-pointer border-none outline-none hover:text-blue-500 mx-2" data-prodcamp-changelog v-b-tooltip.hover.bottom="'What\'s New'">
         <Fa :icon="['fal', 'bullhorn']" />
-      </button>
+      </button> -->
       <button class="text-gray-600 cursor-pointer border-none outline-none hover:text-blue-500 mx-2" @click="openFeedbackWidget"
         v-b-tooltip.hover.bottom="'Share Feedback'">
         <Fa :icon="['fal', 'comment-alt-smile']" />
