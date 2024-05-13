@@ -2,7 +2,7 @@
   <Modal ref="modal">
     <div class="w-[500px] bg-white rounded">
       <div class="flex items-center border-b px-6 py-4">
-        <p class="font-bold text-gray-900">Convert to Objective</p>
+        <p class="font-bold text-gray-900">Convert to XFactor</p>
         <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
       </div>
       <div class="flex flex-col gap-y-4">
@@ -13,7 +13,7 @@
                 Owner
               </div>
               <div class="text-sm mb-1">
-                To whom should this Objective be assigned to?
+                To whom should this XFactor be assigned to?
               </div>
               <div class="flex">
                 <div class="mr-5">
