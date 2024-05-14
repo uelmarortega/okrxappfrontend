@@ -8,11 +8,58 @@
     </div>
     <div class="export" v-if="anyFilterTrue" ref="previewContainer">
 
-      <div class="detailed-info text-center mb-5" style="display: none;">
-        <h2 class="text-md capitalize font-medium">{{ winWinReport?.name }}</h2>
-        <div>Employee: {{ member?.profile?.full_name }}</div>
-        <div>Facilitator: {{ facilitator }}</div>
+      <div class="detailed-info text-center mb-6" style="display: none;">
+        <h2 class="text-md capitalize font-medium mb-3">{{ winWinReport?.name || winWinReport?.review_type || `WIN:WIN
+          Review` }}</h2>
+        <div class="border">
+          <div class="grow pb-4 border-b text-center">
+            <div class="text-lg font-semibold text-center">
+              {{ member?.profile?.full_name }}
+            </div>
+            <span class="text-gray-500"> Member </span>
+          </div>
+          <div class="flex border-b">
+            <div class="flex-1 p-3 border-r">
+              <span class="text-gray-500"> Position: </span>
+              <span class="font-semibold">
+                {{ member?.profile?.role }}
+              </span>
+            </div>
+            <div class="flex-1 p-3 border-r">
+              <span class="text-gray-500"> Client: </span>
+              <span class="font-semibold"> GoTeam Inc. </span>
+            </div>
+            <div class="flex-1 p-3">
+              <span class="text-gray-500"> Employment Start Date: </span>
+              <span class="font-semibold">
+                {{ useDateFormatter().formatDate(winWinReport?.employment_date) }}
+              </span>
+            </div>
+          </div>
+          <div class="flex">
+            <div class="flex-1 p-3 border-r">
+              <span class="text-gray-500"> Employment Category: </span>
+              <span class="font-semibold">
+                {{ member?.employment_profile?.employment_category || '--' }}
+              </span>
+            </div>
+            <div class="flex-1 flex p-3 border-r">
+              <div class="text-gray-500">Reviewer / Facilitator:</div>
+              {{ facilitator }}
+            </div>
+            <div class="flex-1 p-3">
+              <span class="text-gray-500"> Period Covered (for this report): </span>
+              <span class="font-semibold">
+                {{ useDateFormatter().formatDate(winWinReport.period_start_date) }} -
+                {{ useDateFormatter().formatDate(winWinReport.period_end_date) }}
+              </span>
+            </div>
+          </div>
+        </div>
+
       </div>
+
+
 
       <div :class="{ 'grid-container grid grid-cols-2 gap-4': !winWinReportStore().isExportPdfDownloaded }">
         <div class="flex flex-col space-y-4">
@@ -105,6 +152,9 @@ import Model from '@/enum/modules/Model'
 
 // types
 import type { WinWinReport } from '@/types/WinWinReport/WinWinReport';
+
+// composables
+import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 
 // stores
 import { winWinReportStore } from '@/stores/win_win/win_win_report';
