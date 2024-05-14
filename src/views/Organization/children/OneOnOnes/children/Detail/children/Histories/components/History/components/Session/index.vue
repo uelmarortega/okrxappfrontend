@@ -62,7 +62,8 @@
           </div>
         </div>
 
-        <div v-tippy="'Export 1on1 Session'" class="ml-3" @click="exportSession" v-if="session.status != 'missed'">
+        <div v-tippy="'Export 1on1 Session'" class="ml-3 cursor-pointer" @click="exportSession"
+          v-if="session.status != 'missed'">
           <Fa :icon="['fal', 'download']"></Fa>
         </div>
 
