@@ -18,7 +18,7 @@
     </div>
   </div>
 
-  <!-- <div class="p-3 pt-0">
+  <div class="p-3 pt-0">
     <div class="gap-4 item dashboard-widget grid grid-cols-12">
       <template v-for="(column, colIndex) in columns" :key="colIndex">
 
@@ -26,31 +26,34 @@
           <Draggable ref="draggable" class="relative grow pb-3" :list="column.widgets" @sorted="handleSorted"
             :group="`okrx-display`" handleButtonTop="5px" identifier-field="widget_id">
             <template v-slot:body="{ item }">
-              {{ item }}
+              <!-- <TaskPriorities /> -->
+              <!-- <WinWin :current_member="authStore().user" class="mb-3" /> -->
+              <Activities :current_member="authStore().user" class="mb-3" />
+              <Scoreboards :current_member="authStore().user" class="mb-3" />
+              <TaskPriorities :current_member="authStore().user" />
             </template>
-</Draggable>
+          </Draggable>
 
-<div>
-  <div
-    class="flex justify-center items-center card bg-transparent cursor-pointer add-widget-panel border rounded border-dashed border-gray-400">
-    <div class="flex p-3 justify-center items-center text-sm flex-wrap">
-      <div class="text-truncate text-center text-gray-500">
-        Drag widgets here, or
-        <br>
-        <Button class="!text-base !px-2 !py-1 !rounded mt-1 !text-gray-500" type="button" color="light">
-          <Fa :icon="['fa', 'plus']" class="fa-xs cursor-pointer" /> <span class=" text-[12px]">Add</span>
-        </Button>
-      </div>
+          <div>
+            <div
+              class="flex justify-center items-center card bg-transparent cursor-pointer add-widget-panel border rounded border-dashed border-gray-400">
+              <div class="flex p-3 justify-center items-center text-sm flex-wrap">
+                <div class="text-truncate text-center text-gray-500">
+                  Drag widgets here, or
+                  <br>
+                  <Button class="!text-base !px-2 !py-1 !rounded mt-1 !text-gray-500" type="button" color="light">
+                    <Fa :icon="['fa', 'plus']" class="fa-xs cursor-pointer" /> <span class=" text-[12px]">Add</span>
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </template>
     </div>
   </div>
-</div>
-</div>
 
-</template>
-</div>
-</div> -->
-
-  <div class="p-3 pt-0">
+  <!-- <div class="p-3 pt-0">
     <div class="gap-4 item dashboard-widget grid grid-cols-12">
       <template v-for="(row, rowIndex) in parsedLayout.children" :key="rowIndex">
         <div v-for="(column, colIndex) in row.children" :key="colIndex"
@@ -58,10 +61,9 @@
           <Draggable ref="draggable" class="relative grow pb-3" :list="column.children" @sorted="handleSorted"
             :group="`okrx-display`" handleButtonTop="5px" identifier-field="tag">
             <template v-slot:body="{ item }">
-              <!-- Render the widget based on the 'tag' -->
               <pre>{{ item }}</pre>
             </template>
-          </Draggable>
+    </Draggable>
           <div>
             <div
               class="flex justify-center items-center card bg-transparent cursor-pointer add-widget-panel border rounded border-dashed border-gray-400">
@@ -79,10 +81,9 @@
         </div>
       </template>
     </div>
-  </div>
+  </div> -->
 
 
-  <pre>{{ form }} </pre>
 </template>
 
 <script setup lang="ts">
@@ -106,7 +107,9 @@ import LayoutOptions from './components/LayoutOptions.vue'
 import WidgetOptions from './components/WidgetOptions.vue'
 
 import TaskPriorities from '../WidgetContainer/TaskPriorities/index.vue'
-
+import WinWin from '../WidgetContainer/WinWinAgreements/index.vue'
+import Scoreboards from '../WidgetContainer/Scoreboards/index.vue'
+import Activities from '../WidgetContainer/Activities/index.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -155,21 +158,21 @@ const form = ref<Form>(
   })
 )
 
-// const columns = computed(() => {
-//   const formValue = form.value
-//   const layout = JSON.parse(formValue.layout)
+const columns = computed(() => {
+  const formValue = form.value
+  const layout = JSON.parse(formValue.layout)
 
-//   const row = layout.children[0];
-//   const columns = row.children;
+  const row = layout.children[0];
+  const columns = row.children;
 
-//   return columns.map((column: any, index: any) => ({
-//     width: column.properties.cols,
-//     widgets: column.children.map((child: any) => ({
-//       widget_id: child.tag,
-//       content: `Content for ${child.tag}`
-//     }))
-//   }));
-// });
+  return columns.map((column: any, index: any) => ({
+    width: column.properties.cols,
+    widgets: column.children.map((child: any) => ({
+      widget_id: child.tag,
+      content: `Content for ${child.tag}`
+    }))
+  }));
+});
 
 // const columns = computed(() => {
 //   const layout = JSON.parse(form.value.layout);

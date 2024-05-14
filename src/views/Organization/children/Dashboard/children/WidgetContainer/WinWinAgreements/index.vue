@@ -1,27 +1,46 @@
 <template>
   <div>
-    <!-- <WinWinAgreements v-if="nextWinWinReport" :next-win-win-report="nextWinWinReport" /> -->
+    <Accordion title="WIN:WIN Agreements">
+      <div class="space-y-2 bg-white rounded">
+        <WinWinAgreements v-if="nextWinWinReport" :next-win-win-report="nextWinWinReport" />
+      </div>
+    </Accordion>
   </div>
 </template>
 
 <script setup lang="ts">
 // npm dependencies
-import { computed, onMounted } from 'vue';
+import { type PropType, onMounted, computed } from 'vue';
 
+//type
+import type { User } from '@/types/User/User'
 
 // store
-import { authStore } from '@/stores/auth'
 import { winWinReportStore } from '@/stores/win_win/win_win_report';
 
-// relative components
-import WinWinAgreements from './components/WinWinAgreement.vue'
+// common components
+import Accordion from '../components/Accordion.vue'
 
-const nextWinWinReport = computed(() => winWinReportStore().entries.filter((i: any) => i.user_id == authStore().user?.user_id))
+// relative components
+import WinWinAgreements from './components/WinWinAgreements.vue'
+
+
+const props = defineProps({
+  current_member: {
+    type: Object as PropType<User>,
+    default: null
+  }
+})
+
+
+const nextWinWinReport = computed(() => {
+  return winWinReportStore().entries.filter((i) => i.user_id == props.current_member.user_id)[0]
+})
 
 onMounted(() => {
   winWinReportStore().get({
     params: {
-      user_id: authStore().user?.user_id,
+      user_id: props.current_member.user_id,
       status: 'on-schedule',
       eager_loads: ['schedule', 'facilitator.profile'],
       not_paginated: true,
