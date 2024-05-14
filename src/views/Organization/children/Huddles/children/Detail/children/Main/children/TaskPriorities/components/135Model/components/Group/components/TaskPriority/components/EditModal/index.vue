@@ -3,7 +3,7 @@
     <div class="w-[1000px] bg-white rounded">
       <div class="flex items-center border-b px-4 py-4">
         <TaskType :taskPriority="taskPriority" class="mr-1"/>
-        <FormInput inputClass="text-sm" class="w-full" :noBorder="true" :form="form" field="title" placeholder="Task Title" @change="submit" />
+        <FormInput inputClass="text-sm p-2 border-none" class="w-full" :form="form" field="title" placeholder="Task Title" @change="submit" />
         <Fa :icon="['fal', 'times']" class="ml-2 cursor-pointer font-sans" @click="hide" />
       </div>
       <div class="relative w-full flex">
@@ -67,7 +67,7 @@ import { taskStore } from '@/stores/task/task';
 
 // common components
 import Modal from '@/components/atomic-design/molecules/Modal.vue'
-import FormInput from './components/FormInput.vue'
+import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 //related components
 import TaskType from './components/TaskType.vue'
 import Status from './components/Status.vue'
@@ -129,3 +129,11 @@ defineExpose({
   hide
 })
 </script>
+<style scoped>
+.no-padding {
+  padding: 2px;
+}
+
+.no-border {
+  border: none;
+}</style>
