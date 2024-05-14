@@ -38,7 +38,7 @@ import XFactorStatement from '@/components/atomic-design/molecules/Okrx/Brainsto
 import CheckBox from '@/components/atomic-design/atoms/Checkbox.vue'
 // relative components
 import Options from '@/components/atomic-design/molecules/Okrx/OkrxDisplays/components/OkrxDisplay/components/XFactor/components/Options.vue'
-import Converter from '@/components/atomic-design/molecules/Okrx/OkrxDisplays/components/OkrxDisplay/components/XFactor/components/Converter/index.vue'
+import Converter from '@/components/atomic-design/molecules/Okrx/Brainstorm/components/Okrx/components/XFactors/components/XFactor/components/Converter/index.vue'
 
 const props = defineProps({
   okrx: {
