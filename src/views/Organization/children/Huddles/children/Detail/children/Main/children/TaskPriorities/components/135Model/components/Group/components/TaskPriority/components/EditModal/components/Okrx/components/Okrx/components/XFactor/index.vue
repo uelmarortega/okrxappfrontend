@@ -29,11 +29,11 @@ import type { Okrx } from '@/types/Okrx/Okrx'
 // common components
 import XFactorIcon from '@/components/atomic-design/atoms/icons/okrx/XFactor.vue'
 import CardDisplay from '@/components/atomic-design/molecules/Okrx/CardDisplay/index.vue'
-import Comments from '@/views/Organization/children/Huddles/children/Detail/children/Main/children/TaskPriorities/components/135Model/components/Group/components/TaskPriority/components/EditModal/components/Okrx/components/Okrx/components/ObjectiveStatement/components/Comments/index.vue'
+import Comments from '@/components/atomic-design/molecules/Okrx/Brainstorm/components/Okrx/components/ObjectiveStatement/components/Comments/index.vue'
 
 // relative components
 import Options from './components/Options.vue'
-import XFactorStatement from './components/XFactorStatement.vue'
+import XFactorStatement from '@/components/atomic-design/molecules/Okrx/Brainstorm/components/Okrx/components/XFactors/components/XFactor/components/XFactorStatement.vue'
 
 defineProps({
   okrx: {
