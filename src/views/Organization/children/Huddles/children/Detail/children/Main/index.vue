@@ -161,4 +161,36 @@ const isInWeeklyPlanner = computed(() => route.matched.some(
     left: 410px;
   }
 }
+
+@media (max-width: 1600px) {
+  .member-list {
+    width: 250px;
+  }
+
+  .okrx-display {
+    left: 250px;
+    width: 350px;
+  }
+
+  .main-content {
+    left: 600px;
+    right: 60px;
+  }
+}
+
+@media (max-width: 1280px) {
+  .member-list {
+    width: 200px;
+  }
+
+  .okrx-display {
+    left: 200px;
+    width: 300px;
+  }
+
+  .main-content {
+    left: 500px;
+    right: 60px;
+  }
+}
 </style>
