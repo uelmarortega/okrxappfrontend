@@ -26,8 +26,8 @@ import { okrxStore } from '@/stores/okrx/okrx'
 import type { Okrx } from '@/types/Okrx/Okrx'
 
 // relative components
-import ObjectiveStatement from './components/ObjectiveStatement/index.vue'
-import KeyResult from './components/KeyResult/index.vue'
+import ObjectiveStatement from '@/components/atomic-design/molecules/Okrx/OkrxDisplays/components/OkrxDisplay/components/Okr/components/ObjectiveStatement/index.vue'
+import KeyResult from '@/components/atomic-design/molecules/Okrx/OkrxDisplays/components/OkrxDisplay/components/Okr/components/KeyResult/index.vue'
 import type { OkrxDisplay } from '@/types/Okrx/OkrxDisplay'
 import Status from '@/enum/modules/okrx/Status'
 
