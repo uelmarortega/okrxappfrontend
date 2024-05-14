@@ -43,7 +43,7 @@ import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
 // relative components
 import Okr from './components/Okr/index.vue'
 import XFactor from './components/XFactor/index.vue'
-import ExpandBtn from './components/ExpandBtn.vue'
+import ExpandBtn from '@/components/atomic-design/molecules/Okrx/OkrxDisplays/components/OkrxDisplay/components/ExpandBtn.vue'
 import useOkrxDisplaySort from '@/composables/utils/Okrx/OkrxDisplay/useOkrxDisplaySort'
 
 const props = defineProps({
