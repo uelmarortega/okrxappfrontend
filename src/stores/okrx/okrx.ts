@@ -10,6 +10,7 @@ import { huddleStore } from '../huddle/huddle'
 import { userStore } from '../user'
 import axios from 'axios'
 import useOkrxGenerator from '@/composables/pinia/Okrx/useOkrxGenerator'
+import { chatStore } from '../chat/chat'
 
 export const okrxStore = defineStore('okrx', () => {
   const crud = useCrud({
@@ -107,6 +108,17 @@ export const okrxStore = defineStore('okrx', () => {
           })
           .listen('.okrx.deleted', (e: { model: any }) => {
             crud.remove(e.model)
+          })
+          .listen('.okrx.new_chat', (e: { model: any }) => {
+            chatStore().insert(e.model)
+            const okrx = crud.entries.value.find(i => i.okrx_id === e.model.chatable_id)
+
+            if (okrx) {
+              okrxStore().insert({
+                okrx_id: okrx.okrx_id,
+                unread_chats_count: (okrx.unread_chats_count || 0) + 1
+              })
+            }
           })
         okrxWaypointStore().listen(channel.private_channel)
         okrxEntryStore().listen(channel.private_channel)
