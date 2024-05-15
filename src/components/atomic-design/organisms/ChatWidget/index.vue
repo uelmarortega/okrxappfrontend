@@ -1,7 +1,7 @@
 <template>
   <div class="h-full flex flex-col bg-gray-100">
     <div class="grow relative">
-      <ChatFeed ref="chatFeed" :chatable-id="chatableId" :chatable-type="chatableType" />
+      <ChatFeed ref="chatFeed" :chatable-id="chatableId" :chatable-type="chatableType" :unreadChatsCount="unreadChatsCount" />
     </div>
     <ChatBox ref="chatBox" @created="handleCreated" :chatable-id="chatableId" :chatable-type="chatableType" />
   </div>
@@ -25,7 +25,11 @@ const props = defineProps({
   chatableType: {
     type: String,
     required: true
-  }
+  },
+  unreadChatsCount: {
+    type: Number,
+    default: 0
+  },
 })
 
 // states
