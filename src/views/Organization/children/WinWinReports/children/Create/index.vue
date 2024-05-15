@@ -145,7 +145,10 @@ const form: any = ref(
       ownership: 'individual',
     },
 
-    call_to_action_format: 'textarea'
+    call_to_action_format: 'textarea',
+    is_win_win_recurring: false,
+    recurrences: [],
+    recurrences_format: null, // specific_dates, 1-3-5
   })
 )
 
