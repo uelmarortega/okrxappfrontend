@@ -5,7 +5,6 @@ import type { Ref } from 'vue'
 
 // composables
 import useCrud from '@/composables/pinia/useCrud'
-import useMemberUtility from '@/composables/utils/useMemberUtility'
 
 // types
 import type { User } from '@/types/User/User'
@@ -156,28 +155,6 @@ export const userStore = defineStore('user', () => {
     })
   }
 
-  const getHuddleReport = (
-    id: number,
-    abort_controller: AbortController | null = null,
-  ) => {
-    return new Promise((resolve, reject) => {
-      axios
-        .get(`${import.meta.env.VITE_BACKEND_URL}/api/users/` + id + `/overall_attendance`, {
-          signal: abort_controller ? abort_controller.signal : undefined
-        })
-        .then(({ data: { data } }) => {
-          data.huddle_reports = useMemberUtility().huddleOverallAttendance(data.huddle_reports)
-          crud.insert(data)
-          resolve(data)
-        })
-        .catch((error) => {
-          reject(error)
-        })
-    })
-  }
-
-
-
   return {
     ...crud,
     acknowledgeAvatar,
@@ -185,7 +162,6 @@ export const userStore = defineStore('user', () => {
     entries: crud.entries as Ref<User[]>,
     deactivateUser,
     reactivateUser,
-    resendInvitation,
-    getHuddleReport
+    resendInvitation
   }
 })

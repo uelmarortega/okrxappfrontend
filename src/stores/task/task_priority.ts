@@ -15,6 +15,7 @@ import type { TaskPriority } from '@/types/Task/TaskPriority'
 import useWeeklyPlanner from '@/composables/pinia/TaskPriority/useWeeklyPlanner'
 import useDraggable from '@/composables/pinia/TaskPriority/useDraggable'
 import { okrxStore } from '../okrx/okrx'
+import { userStore } from '../user'
 
 export const taskPriorityStore = defineStore('task_priority', () => {
   const current_date = ref(format(new Date(), 'yyyy-MM-dd'))
@@ -29,6 +30,9 @@ export const taskPriorityStore = defineStore('task_priority', () => {
     seedRelatedModels: (task_priority) => {
       if (task_priority.task) {
         taskStore().insert(task_priority.task)
+      }
+      if (task_priority.user) {
+        userStore().insert(task_priority.user)
       }
     }
   })
