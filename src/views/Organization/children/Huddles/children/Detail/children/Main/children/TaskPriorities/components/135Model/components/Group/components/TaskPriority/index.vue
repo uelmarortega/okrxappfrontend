@@ -21,8 +21,12 @@
         <div v-if="task.type == 'power-move'">
           <PowerMoves :taskPriority="taskPriority" />
         </div>
+        <!-- @vue-ignore -->
+        <div v-if="taskPriority.is_suggesting_scoreboards">
+          <MatchScoreboard :task="task" :task-priority="taskPriority" closeable />
+        </div>
       </div>
-      <Options :taskPriority="taskPriority" />
+      <Options :taskPriority="taskPriority" @edit="editTask" />
     </div>
     <div class="flex items-center">
       <DueDate :taskPriority="taskPriority" />
@@ -55,6 +59,7 @@ import Priority from './components/Priority.vue'
 import PowerMoves from './components/PowerMoves/index.vue'
 import EditModal from './components/EditModal/index.vue'
 import RoadblocksCount from './components/RoadblocksCount.vue'
+import MatchScoreboard from './components/MatchScoreboard.vue'
 
 const props = defineProps({
   taskPriority: {
