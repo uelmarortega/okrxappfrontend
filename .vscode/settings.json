@@ -54,6 +54,7 @@
     "ptype",
     "ratingable",
     "reactionable",
+    "removeable",
     "responseable",
     "Roomable",
     "rushstack",
