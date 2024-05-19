@@ -3,7 +3,7 @@
     'opacity-80': taskPriority.has_catch_up,
     'handle cursor-grab active:cursor-grabbing': !taskPriority.has_catch_up
   }">
-    <div v-if="task" class="flex mb-3 items-start">
+    <div v-if="task" class="flex mb-3 items-start" >
       <div class="grow">
         <div class="flex">
           <div v-if="task.type == 'power-move'" class="mr-2" v-tippy="'Power Move'">
@@ -13,7 +13,8 @@
             <RoadBlockIcon class="warning relative" height="20" />
           </div>
           <div class="cursor-pointer" @click="editTask">
-            {{ task.title }}
+            <div v-if="task.title">{{ task.title }}</div> 
+            <div v-else class="text-white">Untitled Task</div> 
           </div>
         </div>
         <!-- if task type is power-move display brainstorms -->
@@ -56,7 +57,7 @@ import DueDate from './components/DueDate.vue'
 import Status from './components/Status.vue'
 import Priority from './components/Priority.vue'
 import PowerMoves from './components/PowerMoves/index.vue'
-import EditModal from './components/EditModal.vue'
+import EditModal from './components/EditModal/index.vue'
 import RoadblocksCount from './components/RoadblocksCount.vue'
 import MatchScoreboard from './components/MatchScoreboard.vue'
 
