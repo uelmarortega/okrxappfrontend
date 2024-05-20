@@ -11,7 +11,7 @@
             <Input
               v-model="searchInput"
               class="text-sm border pl-[50px] pr-[25px] px-3"
-              :class="[hasAppended ? 'rounded-l-none rounded-r-md' : 'rounded-md', height, form?.errors.has(field) ? 'border-red-500' : 'border-gray-300']"
+              :class="[hasAppended ? 'rounded-l-none rounded-r-md' : 'rounded-md', height, form?.errors.has(field) ? 'border-red-500' : 'border-gray-300', inputClass]"
               :placeholder="`Select ${label}`"
               :debounce="700"
               @keydown.enter="show"
@@ -51,10 +51,10 @@
                 <UserAvatar :user="item" class="rounded-full" :size="32" />
                 <div class="ml-3">
                   <div class="text-sm font-medium text-gray-900">
-                    {{ item.profile.full_name }}
+                    {{ item.profile?.full_name ?? 'Unnamed' }}
                   </div>
                   <div class="text-sm text-gray-500">
-                    {{ item.profile.role ?? 'Unassigned' }}
+                    {{ item.profile?.role ?? 'Unassigned' }}
                   </div>
                 </div>
               </div>
@@ -104,6 +104,7 @@ const props = defineProps({
   hasAppended: Boolean,
   form: Object,
   field: String,
+  inputClass: String,
 })
 
 const isLoaded = ref(false)
