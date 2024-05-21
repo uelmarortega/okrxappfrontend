@@ -25,7 +25,7 @@ import type { Okrx } from '@/types/Okrx/Okrx'
 
 // relative components
 import ObjectiveStatement from './components/ObjectiveStatement/index.vue'
-import KeyResult from './components/KeyResult/index.vue'
+import KeyResult from '@/components/atomic-design/molecules/Okrx/Brainstorm/components/Okrx/components/KeyResult/index.vue'
 import XFactorVue from './components/XFactor/index.vue'
 
 defineProps({
