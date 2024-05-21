@@ -1,12 +1,12 @@
 <template>
   <div>
     <div class="border-b p-3">
-      <label class="mb-1 text-gray-600">Select Team</label>
+      <label class="mb-1 text-gray-600">Select Huddle</label>
       <HuddleSearchSelect ref="huddleSelect" id="client" @selectedItem="handleSelectedItem"
         @clearItem="removeSelectedItem" useSlot>
         <template v-slot:default="item">
           <div class="block space-y-1">
-            <p>{{ item.team_name }}</p>
+            <p>{{ item.name }}<span class="text-gray-400 text-sm italic"> ({{ item.team_name }})</span></p>
           </div>
         </template>
       </HuddleSearchSelect>
@@ -18,7 +18,7 @@
     </div>
     <div v-else class="p-3 text-muted text-center">
       <div class="p-2 border-dashed rounded bg-light">
-        Please select a team
+        Please select a huddle
       </div>
     </div>
   </div>
