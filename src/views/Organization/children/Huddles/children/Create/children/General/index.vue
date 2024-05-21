@@ -95,7 +95,7 @@ import DepartmentSearchSelect from '@/components/atomic-design/molecules/Departm
 import SearchSelect from '@/components/atomic-design/molecules/User/SearchSelect.vue'
 
 //vue
-import { ref, watchEffect } from 'vue'
+import { ref, onMounted } from 'vue'
 
 //store
 import { authStore } from '@/stores/auth'
@@ -149,7 +149,7 @@ function handleRemoveClient() {
   props.form.client_id = null
 }
 
-watchEffect(() => {
+onMounted(() => {
   if(props.form.department) {
     departmentSelect.value?.select(props.form.department)
   }
