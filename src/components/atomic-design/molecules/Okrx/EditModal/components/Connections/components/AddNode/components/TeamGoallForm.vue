@@ -12,7 +12,7 @@
       </HuddleSearchSelect>
     </div>
     <div v-if="currentHuddle" class="p-3">
-      <label class="text-gray-600">Select from {{ currentHuddle.team_name }}'s Scoreboard</label>
+      <label class="text-gray-600">Select from {{ currentHuddle.name }}'s Scoreboard</label>
       <BrainstormSelect ref="huddleBrainstorm" :okrxable-id="currentHuddle.huddle_id" okrxable-type="huddle" class="mt-4"
         :form="form" :isRecipient="isRecipient" :okrx="okrx"  @selected="selectedOkrxFinal"/>
     </div>
