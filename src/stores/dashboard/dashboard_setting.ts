@@ -8,6 +8,7 @@ import { authStore } from '@/stores/auth'
 export const dashboardSettingStore = defineStore('dashboard_setting', () => {
 
   const currentUserSetting = ref(null)
+  const currentUserLayout = ref('')
   const crud = useCrud({
     resource: {
       identifier: 'dashboard_setting_id',
@@ -26,6 +27,16 @@ export const dashboardSettingStore = defineStore('dashboard_setting', () => {
         .then(({ data: { data } }: any) => {
           if (data) {
             currentUserSetting.value = data
+
+            //save the cols data here
+            const colsString = ref<string>('');
+            const extractCols = (node: any): number[] =>
+              node.children?.flatMap(extractCols).concat(node.properties?.cols ?? []) || [];
+
+            const layout = JSON.parse(data.layout);
+            colsString.value = extractCols(layout).join('-');
+
+            currentUserLayout.value = colsString.value
           }
           resolve(data)
         })
@@ -35,9 +46,28 @@ export const dashboardSettingStore = defineStore('dashboard_setting', () => {
     })
   }
 
+  /**
+* Dashboard User Attendances
+*/
+  function fetchUserAttendances(params: any) {
+    return new Promise((resolve, reject) => {
+      axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/sessions/report`, { params })
+        .then((data: any) => {
+          resolve(data)
+        })
+        .catch((error: any) => {
+          reject(error)
+        })
+    })
+  }
+
+
   return {
     ...crud,
     fetchUserDashboardSettings,
+    fetchUserAttendances,
     currentUserSetting,
+    currentUserLayout,
   }
 })
+

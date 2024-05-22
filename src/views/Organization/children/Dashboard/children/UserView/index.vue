@@ -3,34 +3,47 @@
     <div class="flex items-center">
       <h6 class="text-gray-700 font-semibold mb-0 mr-2">Dashboard</h6>
     </div>
-
     <div class="ml-auto flex items-center">
-      <div class="text-gray-600 text-sm text-center" @click="setToDefault" v-tippy="'Set to default layout'"
-        v-if="!isDefaultLayout">
+      <div class="text-gray-600 text-sm text-center cursor-pointer" @click="setToDefault"
+        v-tippy="'Set to default layout'" v-if="!isDefaultLayout">
         <Fa :icon="['fal', 'undo']" class="fa-lg cursor-pointer mr-1" />
       </div>
       <div class="mr-1">
-        <LayoutOptions @layout="changeLayout" />
+        <LayoutOptions @layout="changeLayout" :savingLayout="savingLayout" />
       </div>
       <div>
-        <WidgetOptions />
+        <WidgetOptions @widgets="changeWidgets" :savingWidgets="savingWidgets" />
       </div>
     </div>
   </div>
 
+  <div class="spinner-overlay" v-if="savingLayout || savingWidgets">
+    <Spinner size="10" />
+    <div>
+      <h2 class="text-lg font-medium ml-2">Saving...</h2>
+    </div>
+  </div>
+
+
+
   <div class="p-3 pt-0">
     <div class="gap-4 item dashboard-widget grid grid-cols-12">
-      <template v-for="(column, colIndex) in columns" :key="colIndex">
+      <template v-for="(row, rowIndex) in parsedLayout.children" :key="rowIndex">
+        <div v-for="(column, colIndex) in row.children" :key="colIndex"
+          :class="'w-full h-full mb-3 item my-dashboard-widget col-span-' + column.properties.cols">
 
-        <div class="w-full h-full mb-3 item my-dashboard-widget" :class="`col-span-${column.width}`">
-          <Draggable ref="draggable" class="relative grow pb-3" :list="column.widgets" @sorted="handleSorted"
-            :group="`okrx-display`" handleButtonTop="5px" identifier-field="widget_id">
+          <div class="p-3" v-if="isLoading">
+            <LoaderPlaceholder />
+          </div>
+          <Draggable ref="draggable" class="relative grow pb-3" :list="column.children"
+            @sorted="$event => handleSorted($event, colIndex)" :group="`okrx-display`" handleButtonTop="5px"
+            identifier-field="widget_id" v-else>
             <template v-slot:body="{ item }">
-              <!-- <TaskPriorities /> -->
-              <!-- <WinWin :current_member="authStore().user" class="mb-3" /> -->
-              <Activities :current_member="authStore().user" class="mb-3" />
-              <Scoreboards :current_member="authStore().user" class="mb-3" />
-              <TaskPriorities :current_member="authStore().user" />
+              <Attendances :current_member="authStore().user" class="mb-4" v-if="item.tag === 'Attendances'" />
+              <WinWin :current_member="authStore().user" class="mb-4" v-if="item.tag === 'WinWins'" />
+              <Activities :current_member="authStore().user" class="mb-4" v-if="item.tag === 'Activities'" />
+              <Scoreboards :current_member="authStore().user" class="mb-4" v-if="item.tag === 'Scoreboards'" />
+              <TaskPriorities :current_member="authStore().user" class="mb-4" v-if="item.tag === 'Priorities'" />
             </template>
           </Draggable>
 
@@ -52,38 +65,6 @@
       </template>
     </div>
   </div>
-
-  <!-- <div class="p-3 pt-0">
-    <div class="gap-4 item dashboard-widget grid grid-cols-12">
-      <template v-for="(row, rowIndex) in parsedLayout.children" :key="rowIndex">
-        <div v-for="(column, colIndex) in row.children" :key="colIndex"
-          :class="'w-full h-full mb-3 item my-dashboard-widget col-span-' + column.properties.cols">
-          <Draggable ref="draggable" class="relative grow pb-3" :list="column.children" @sorted="handleSorted"
-            :group="`okrx-display`" handleButtonTop="5px" identifier-field="tag">
-            <template v-slot:body="{ item }">
-              <pre>{{ item }}</pre>
-            </template>
-    </Draggable>
-          <div>
-            <div
-              class="flex justify-center items-center card bg-transparent cursor-pointer add-widget-panel border rounded border-dashed border-gray-400">
-              <div class="flex p-3 justify-center items-center text-sm flex-wrap">
-                <div class="text-truncate text-center text-gray-500">
-                  Drag widgets here, or
-                  <br>
-                  <button class="!text-base !px-2 !py-1 !rounded mt-1 !text-gray-500" type="button" color="light">
-                    <i class="fas fa-plus cursor-pointer"></i> <span class="text-[12px]">Add</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </template>
-    </div>
-  </div> -->
-
-
 </template>
 
 <script setup lang="ts">
@@ -91,6 +72,7 @@
 import { computed, ref, watch, onMounted, onBeforeMount } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { Button } from 'flowbite-vue'
+import { Spinner } from 'flowbite-vue';
 
 // store
 import { dashboardSettingStore } from '@/stores/dashboard/dashboard_setting'
@@ -101,6 +83,8 @@ import Form from '@/lib/Form'
 
 // common components
 import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
+import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
+
 
 // relative components
 import LayoutOptions from './components/LayoutOptions.vue'
@@ -110,6 +94,7 @@ import TaskPriorities from '../WidgetContainer/TaskPriorities/index.vue'
 import WinWin from '../WidgetContainer/WinWinAgreements/index.vue'
 import Scoreboards from '../WidgetContainer/Scoreboards/index.vue'
 import Activities from '../WidgetContainer/Activities/index.vue'
+import Attendances from '../WidgetContainer/Attendances/index.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -118,7 +103,9 @@ const isLoading = ref(true)
 const currentRoute: any = computed(() => {
   return route.name
 })
-
+const savingLayout = ref(false)
+const savingWidgets = ref(false)
+const selectedWidgets = ref([])
 const form = ref<Form>(
   new Form({
     layout: JSON.stringify({
@@ -132,7 +119,7 @@ const form = ref<Form>(
               "properties": { "cols": 3 },
               "children": [
                 { "tag": "WinWins", "preferences": { "expanded": true } },
-                { "tag": "Attendances", "preferences": { "expanded": true } }
+                { "tag": "Attendances", "preferences": { "expanded": true } },
               ],
             },
             {
@@ -146,6 +133,7 @@ const form = ref<Form>(
               "tag": "Column",
               "properties": { "cols": 3 },
               "children": [
+                { "tag": "Activities", "preferences": { "expanded": true } },
                 { "tag": "Priorities", "preferences": { "expanded": true } },
               ],
             },
@@ -158,75 +146,21 @@ const form = ref<Form>(
   })
 )
 
-const columns = computed(() => {
-  const formValue = form.value
-  const layout = JSON.parse(formValue.layout)
-
-  const row = layout.children[0];
-  const columns = row.children;
-
-  return columns.map((column: any, index: any) => ({
-    width: column.properties.cols,
-    widgets: column.children.map((child: any) => ({
-      widget_id: child.tag,
-      content: `Content for ${child.tag}`
-    }))
-  }));
-});
-
-// const columns = computed(() => {
-//   const layout = JSON.parse(form.value.layout);
-//   const row = layout.children[0];
-//   const columns = row.children;
-
-//   return columns.map((column: any, index: any) => ({
-//     width: column.properties.cols,
-//     widgets: column.children.map((child: any) => ({
-//       widget_id: child.tag,
-//       content: `Content for ${child.tag}`
-//     }))
-//   }));
-// });
-
 const parsedLayout = computed(() => {
   return JSON.parse(form.value.layout);
 });
 
-function handleSorted(event) {
+const isDefaultLayout = computed(() => dashboardSettingStore().currentUserLayout == '3-6-3')
 
-  console.log("event:::", event)
+function handleSorted(event: any, colIndex: number) {
+  // Assuming the first row is what we are dealing with, adjust as necessary
+  parsedLayout.value.children[0].children[colIndex].children = event;
 
-  const { moved, oldIndex, newIndex, from, to } = event;
-  const sourceRowIndex = parseInt(from.parentNode.getAttribute('data-row-index'));
-  const destinationRowIndex = parseInt(to.parentNode.getAttribute('data-row-index'));
+  // Update the form layout
+  form.value.layout = JSON.stringify(parsedLayout.value);
 
-  const sourceColumn = parsedLayout.value.children[sourceRowIndex].children[oldIndex];
-  const destinationColumn = parsedLayout.value.children[destinationRowIndex].children[newIndex];
-
-  // Move the widget from source column to destination column
-  sourceColumn.children.splice(oldIndex, 1);
-  destinationColumn.children.splice(newIndex, 0, moved);
-
-  console.log("source::", sourceColumn)
-  console.log("destination::", destinationColumn)
-
+  changeLayout(dashboardSettingStore().currentUserLayout)
 }
-
-// Computed value to replicate form data structure
-// const formDataCopy = computed(() => {
-//   const formValue = form.value;
-//   const layoutCopy = JSON.parse(JSON.stringify(formValue.layout)); // Deep copy
-
-//   return new Form({
-//     layout: JSON.stringify(layoutCopy),
-//     user_id: formValue.user_id
-//   });
-// });
-
-
-const isDefaultLayout = computed(() => {
-  return true
-})
 
 function changeLayout(layout: string) {
 
@@ -247,16 +181,31 @@ function changeLayout(layout: string) {
     }]
   });
 
-
+  savingLayout.value = true
   dashboardSettingStore().patch(dashboardSettingStore().currentUserSetting?.dashboard_setting_id, formValue).then((data) => {
     form.value.fill(data)
+    setTimeout(() => {
+      savingLayout.value = false
+    }, 1000);
   })
+
+  // saved cols layout
+  dashboardSettingStore().currentUserLayout = layout
+  // saved entire layout
+  dashboardSettingStore().currentUserSetting.layout = formValue.layout
 }
 
-function fetch() {
+function changeWidgets(widget: any) {
+  console.log("widgets from emit:::", widget)
+  selectedWidgets.value = widget
+}
+
+
+async function fetch() {
   isLoading.value = true
-  dashboardSettingStore().fetchUserDashboardSettings({}).then((data: any) => {
+  await dashboardSettingStore().fetchUserDashboardSettings({}).then((data: any) => {
     isLoading.value = false
+    console.log("dataxx::", data)
     //checking if user has setting, if not the save the default
     if (!data) {
       saveDefaultSetting()
@@ -267,16 +216,25 @@ function fetch() {
 }
 
 async function saveDefaultSetting() {
-  await dashboardSettingStore().post(form.value).then((data) => {
+  await dashboardSettingStore().post(form.value).then((data: any) => {
     form.value.fill(data)
+
+    const colsString = ref<string>('');
+    const extractCols = (node: any): number[] => node.children?.flatMap(extractCols).concat(node.properties?.cols ?? []) || [];
+
+    const layout = JSON.parse(data.layout);
+    colsString.value = extractCols(layout).join('-');
+
+    dashboardSettingStore().currentUserSetting = data
+    dashboardSettingStore().currentUserLayout = colsString.value
   })
 }
 
 function setToDefault() {
-  console.log("set to default")
+  changeLayout('3-6-3')
 }
 
-onBeforeMount(() => {
+onMounted(() => {
   fetch()
 })
 </script>
@@ -318,5 +276,18 @@ onBeforeMount(() => {
   .col-span-12 {
     grid-column: span 12 / span 12;
   }
+}
+
+.spinner-overlay {
+  position: absolute;
+  top: 50px;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgb(255 255 255 / 70%);
+  z-index: 10;
 }
 </style>

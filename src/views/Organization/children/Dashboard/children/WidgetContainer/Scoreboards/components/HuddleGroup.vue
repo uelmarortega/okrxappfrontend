@@ -1,5 +1,6 @@
 <template>
-  <div class="border bg-white w-full rounded p-2 pl-3 mb-2" v-for="(item, index) in items" :key="index">
+  <div class="border bg-white w-full rounded p-2 pl-3 mb-2 cursor-pointer" v-for="(item, index) in items" :key="index"
+    @click="huddleSelected(item)" :class="{ 'border-primary': item.huddle_id == activeHuddle?.huddle_id }">
     <div class="flex items-center">
       <div class="h-[42px]">
         <div class="">
@@ -22,7 +23,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref, type PropType, onMounted } from 'vue';
+import { ref, type PropType, onMounted, computed, watch } from 'vue';
 
 //type
 import type { User } from '@/types/User/User';
@@ -40,9 +41,10 @@ const props = defineProps({
   }
 })
 
-const emits = defineEmits(['huddleCount', 'isLoading'])
+const emits = defineEmits(['huddleCount', 'isLoading', 'huddleSelected'])
 const items: any = ref([])
 const isLoading = ref(false)
+const activeHuddle = ref(null)
 
 const fetch = () => {
   isLoading.value = true
@@ -70,9 +72,18 @@ const fetch = () => {
   })
 }
 
+function huddleSelected(huddle: any) {
+  activeHuddle.value = huddle
+  emits('huddleSelected', huddle)
+}
+
 onMounted(() => {
   fetch()
   emits('isLoading', isLoading.value)
+  setTimeout(() => {
+    const selectedHuddle = items.value.length > 0 ? items.value[0] : null
+    activeHuddle.value = selectedHuddle
+    emits('huddleSelected', selectedHuddle)
+  }, 1000)
 })
-
 </script>

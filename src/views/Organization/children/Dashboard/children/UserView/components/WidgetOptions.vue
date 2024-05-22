@@ -38,8 +38,9 @@
 
           <div class="flex p-4">
             <p class="text-gray-600 text-base">Selecting widgets may alter current <br> dashboard.</p>
-            <Button class="!text-base !px-2 !py-1 !rounded ml-auto" type="button" size="xs">
-              Apply and Save
+            <Button class="!text-base !px-2 !py-1 !rounded ml-auto w-[120px]" type="button" size="xs"
+              :disabled="savingWidgets" @click="saveWidget">
+              <span v-if="savingLayout">Saving...</span><span v-else>Apply and Save</span>
             </Button>
           </div>
         </div>
@@ -49,39 +50,44 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { Button } from 'flowbite-vue'
 
 // common components
 import Dropdown from '@/components/atomic-design/atoms/Dropdown.vue'
 import Input from '@/components/atomic-design/atoms/Input.vue'
 
-const emits = defineEmits(['layout'])
-const selectedOptions = ref([])
+const props = defineProps({
+  savingWidgets: {
+    type: Boolean,
+    required: true
+  },
+})
+const emits = defineEmits(['widgets'])
 const searchInput = ref('')
 const widgets = ref([
   {
-    value: 'attendance',
+    value: 'Attendances',
     name: 'Attendance'
   },
   {
-    value: 'scoreboards',
+    value: 'Scoreboards',
     name: 'OKRx Scoreboard'
   },
   {
-    value: 'activities',
+    value: 'Activities',
     name: 'Activities'
   },
   {
-    value: 'priorities',
+    value: 'Priorities',
     name: 'Task Priorities'
   },
   {
-    value: 'win_win_agreements',
+    value: 'WinWins',
     name: 'Win:Win Agreements'
   },
 ])
-
+const selectedOptions = ref([...widgets.value]);
 const isSelected = (item: any) => {
   const key = 'value';
   return selectedOptions.value.some(selectedItem => selectedItem[key] === item[key]);
@@ -98,10 +104,25 @@ const filteredWidgets = computed(() => {
 });
 
 function toggleSelection(widget: any) {
-  // emits('layout', layout)
+  emits('widgets', widget)
+
+
+  const index = selectedOptions.value.findIndex(selectedItem => selectedItem['value'] === widget['value']);
+  if (index !== -1) {
+    selectedOptions.value.splice(index, 1);
+  } else {
+    // @ts-ignore
+    selectedOptions.value.push(widget);
+  }
 }
 
+function saveWidget() {
+  emits('widgets', selectedOptions.value)
+}
 
+onMounted(() => {
+  emits('widgets', selectedOptions.value)
+});
 
 </script>
 

@@ -4,7 +4,7 @@
       <div class="mr-auto">
         <p class="mb-0  text-base text-gray-600">{{ `${title} (${item})` }}</p>
       </div>
-      <Fa v-tippy="'info here.'" class="fa-sm text-gray-500 cursor-pointer mr-2" :icon="['fal', 'info-circle']" />
+      <Fa v-tippy="description" class="fa-sm text-gray-500 cursor-pointer mr-2" :icon="['fal', 'info-circle']" />
       <Fa :icon="['fal', 'chevron-down']" :class="{ 'fa-rotate-180': showContent }"
         class="fa-md text-gray-700 cursor-pointer" />
     </div>
@@ -19,6 +19,10 @@ import { ref } from 'vue'
 
 defineProps({
   title: {
+    type: String,
+    required: true
+  },
+  description: {
     type: String,
     required: true
   },

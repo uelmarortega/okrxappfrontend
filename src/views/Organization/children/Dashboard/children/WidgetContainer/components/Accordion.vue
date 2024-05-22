@@ -7,7 +7,7 @@
       <Fa :icon="['fal', 'chevron-down']" :class="{ 'fa-rotate-180': showContent }" class="fa-md cursor-pointer" />
     </div>
     <div class="border-t"></div>
-    <div v-if="showContent" class="p-4">
+    <div v-if="showContent" class="px-4">
       <slot />
     </div>
   </div>
@@ -23,5 +23,5 @@ defineProps({
   },
 })
 
-const showContent = ref(false)
+const showContent = ref(true)
 </script>

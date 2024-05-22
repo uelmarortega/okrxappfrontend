@@ -1,12 +1,17 @@
 <template>
   <div>
-    <MemberListView :members="users" moduleType="huddle" />
+    <!-- @vue-ignore -->
+    <MemberListView v-if="isLoaded" :members="users" />
+    <div v-else>loading...</div>
+
+    <!-- @vue-ignore -->
+    <div v-if="users.length == 0" class="text-base ">--</div>
   </div>
 </template>
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed, watch, type PropType, onBeforeMount } from 'vue'
+import { ref, computed, watch, type PropType, onMounted } from 'vue'
 
 // stores
 import { huddleUserStore } from '@/stores/huddle/huddle_user';
@@ -31,10 +36,14 @@ const props = defineProps({
   schedule: {
     type: Object as PropType<Schedule>,
     required: true
+  },
+  view: {
+    type: String,
+    required: true
   }
 })
 
-const isLoading = ref(true)
+const isLoaded = ref(false)
 
 const users = computed(() => {
   if (props.schedule.scheduleable_type == Model.OneOnOne) {
@@ -51,7 +60,6 @@ const users = computed(() => {
 
 // methods
 async function fetch() {
-  isLoading.value = true
   switch (props.schedule.scheduleable_type) {
     case Model.Huddle:
       await huddleStore().find(props.schedule.scheduleable_id, {
@@ -80,13 +88,14 @@ async function fetch() {
       break
   }
 
-  isLoading.value = false
+  isLoaded.value = true
 }
 
-
-
-
-onBeforeMount(() => {
+watch(() => props.view, () => {
   fetch()
+})
+
+onMounted(async () => {
+  await fetch()
 })
 </script>

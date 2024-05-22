@@ -2,7 +2,7 @@
   <div>
     <Accordion title="WIN:WIN Agreements">
       <div class="space-y-2 bg-white rounded">
-        <WinWinAgreements v-if="nextWinWinReport" :next-win-win-report="nextWinWinReport" />
+        <WinWinAgreements v-if="nextWinWinReport" :next-win-win-report="nextWinWinReport" class="py-4" />
       </div>
     </Accordion>
   </div>

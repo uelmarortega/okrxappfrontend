@@ -1,13 +1,24 @@
 <template>
   <div>
     <Accordion title="TaskPriorities">
-      <div class="space-y-2 w-full">
+      <div class="space-y-2 w-full py-4">
         <label for="huddle" class="text-sm leading-normal text-gray-700 font-bold">
           Select Huddle
         </label>
 
+
+        <div class="relative" v-if="savedHuddle">
+          <Input ref="huddleSearchInput" :value="savedHuddle.name"
+            class="text-sm border border-gray-300 pr-[25px] pl-3 py-2 rounded" />
+
+          <button type="button" class="absolute inset-y-0 right-2 flex items-center hover:text-red-500"
+            @click="removeSelectedItem">
+            <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" />
+          </button>
+        </div>
+
         <HuddleSearchSelect ref="huddleSelect" id="client" @selectedItem="handleSelectedItem"
-          @clearItem="removeSelectedItem" :query="{ user_id: current_member.user_id }" useSlot>
+          @clearItem="removeSelectedItem" :query="{ user_id: current_member.user_id }" useSlot v-else>
           <template v-slot:default="item">
             <div class="block space-y-1">
               <p>{{ item.name }}</p>
@@ -45,6 +56,7 @@ import { huddleStore } from '@/stores/huddle/huddle'
 // common components
 import HuddleSearchSelect from '@/components/atomic-design/molecules/HuddleSearchSelect.vue'
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
+import Input from '@/components/atomic-design/atoms/Input.vue'
 
 // relative components
 import V135Model from '@/views/Organization/children/Huddles/children/Detail/children/Main/children/TaskPriorities/components/135Model/index.vue'
@@ -61,7 +73,7 @@ const props = defineProps({
 const currentHuddle: any = ref(null)
 const cookieHuddle: any = ref(null)
 const isLoading = ref(false)
-
+const savedHuddle: any = ref(null)
 const currentHuddleUser = computed((): any =>
   huddleUserStore().entries.find((i: any) => i.huddle_id == (currentHuddle?.value?.huddle_id || cookieHuddle.value) && i.user_id === props.current_member?.user_id)
 )
@@ -74,6 +86,7 @@ function handleSelectedItem(data: any) {
 
 function removeSelectedItem() {
   currentHuddle.value = null
+  savedHuddle.value = null
 }
 
 const fetch = () => {
@@ -93,13 +106,17 @@ const fetch = () => {
       eager_load_counts: [
         'unreadChats'
       ],
+    }).then((data) => {
+      savedHuddle.value = data
     })
 }
 
 onMounted(() => {
   cookieHuddle.value = Cookies.get('widget_taskPriorities_huddle_id')
 
-  fetch()
+  if (cookieHuddle.value) {
+    fetch()
+  }
 })
 
 watch(() => currentHuddle.value, (val) => {

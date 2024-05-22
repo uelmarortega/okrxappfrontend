@@ -214,6 +214,7 @@ import {
   faNotes as faNotesSolid,
   faArchive as faArchiveSolid,
   faBars as faBarsSolid,
+  faCrown as faCrownSolid,
 } from '@fortawesome/pro-solid-svg-icons'
 
 import {
@@ -444,6 +445,7 @@ library.add(
   faObjectsAlignTop,
   faCommentAltSmile,
   faBullhorn,
+  faCrownSolid,
 )
 
 export default {

@@ -9,6 +9,7 @@
           <div class=" w-full flex items-center">
             <div class="font-medium grow text-ellipsis whitespace-nowrap">
               {{ user.profile?.full_name + ` (Me)` }}
+              <Fa :icon="['fas', 'crown']" class="text-warning" />
             </div>
           </div>
         </div>
