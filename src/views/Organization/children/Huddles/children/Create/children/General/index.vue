@@ -34,7 +34,7 @@
               Leadership Coach
             </label>
             <SearchSelect ref="coachSelect" id="leadership_coach" label="Coach" @selectedItem="handleSelectCoach" @clearItem="handleRemoveCoach"
-              :excludeUserIds="[form.leader_user_id]" :form="form" field="coach_id" />            
+              :excludeUserIds="form.leader_user_id ? [form.leader_user_id] : []" :form="form" field="coach_id" />            
           </div>
         </div>
       </div>
