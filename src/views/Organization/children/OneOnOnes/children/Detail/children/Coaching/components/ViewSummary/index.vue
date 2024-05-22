@@ -9,9 +9,6 @@
       <PerfectScrollbar ref="scrollbar" class="h-[720px]" :options="{ wheelPropagation: false }">
         <div class="mb-3 px-4 max-w-[600px] mx-auto">
           <div class="pt-4">
-            <div class="flex mb-2">
-              <div class="text-lg font-semibold">Coaching</div>
-            </div>
             <!-- SUMMARIES -->
             <SummaryCoaching :coachingLog="coachingLog" :oneOnOneUsers="oneOnOneUsers" />
           </div>

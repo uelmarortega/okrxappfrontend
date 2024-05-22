@@ -1,0 +1,243 @@
+<template>
+  <div>
+    <div class="spinner-overlay" v-if="winWinReportStore().isExportPdfDownloaded">
+      <Spinner size="10" />
+      <div>
+        <h2 class="text-lg font-medium ml-2">Exporting...</h2>
+      </div>
+    </div>
+    <div class="export" v-if="anyFilterTrue" ref="previewContainer">
+
+      <div class="detailed-info text-center mb-5" style="display: none;">
+        <h2 class="text-md capitalize font-medium">{{ winWinReport?.name }}</h2>
+        <div>Employee: {{ member?.profile?.full_name }}</div>
+        <div>Facilitator: {{ facilitator }}</div>
+      </div>
+
+      <div :class="{ 'grid-container grid grid-cols-2 gap-4': !winWinReportStore().isExportPdfDownloaded }">
+        <div class="flex flex-col space-y-4">
+          <div class="border bg-white macro"
+            v-if="filterExportForm.note && hasPermission(authStore().user?.user_id, winWinReport)">
+            <div class="p-4 overflow-auto">
+              <h2 class="text-lg font-medium mb-2">
+                Keep Notes
+              </h2>
+              <Notes :winWinReport="winWinReport" :winWinReportId="winWinReport.win_win_report_id"
+                :session="currentSession" isExport />
+            </div>
+          </div>
+          <div class="border bg-white macro" v-if="filterExportForm.huddleStat">
+            <div class="p-4 overflow-auto">
+              <HuddleStatistic :winWinReport="winWinReport" isExport />
+            </div>
+          </div>
+          <div class="border bg-white macro" v-if="filterExportForm.feedback">
+            <div class="p-4 overflow-auto">
+              <h2 class="text-lg font-medium mb-2">
+                360 Degree Feedback
+              </h2>
+              <TsdFeedback :winWinReport="winWinReport" isExport />
+            </div>
+          </div>
+          <div class="border bg-white macro" v-if="filterExportForm.retroStat">
+            <div class="p-4 overflow-auto">
+              <RetroStat :winWinReport="winWinReport" isExport />
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-col space-y-4" :class="{ 'pt-4': winWinReportStore().isExportPdfDownloaded }">
+          <div class="border bg-white macro" v-if="filterExportForm.scoreboard">
+            <div class="p-4 overflow-auto">
+              <Scoreboard :winWinReport="winWinReport" isExport />
+            </div>
+          </div>
+          <!-- @vue-ignore -->
+          <div class="border bg-white macro" v-if="filterExportForm.designedFuture">
+            <div class="p-4 overflow-auto">
+              <DesignedFuture :winWinReport="winWinReport" isExport />
+            </div>
+          </div>
+          <!-- @vue-ignore -->
+          <div class="border bg-white macro" v-if="filterExportForm.callToAction">
+            <div class="p-4 overflow-auto">
+              <CallToAction :winWinReport="winWinReport" isExport />
+            </div>
+          </div>
+          <div class="border bg-white macro" v-if="filterExportForm.oneOnOneStat">
+            <div class="p-4 overflow-auto">
+              <OneOnOneStat :winWinReport="winWinReport" isExport />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flex flex-col my-4 macro" v-if="filterExportForm.winWin">
+        <div class="border bg-white">
+          <div class="p-4 overflow-auto">
+            <WinWinHistory :winWinReport="winWinReport" isExport />
+          </div>
+        </div>
+      </div>
+    </div>
+    <div v-else class="absolute-center text-center">
+      <div class="text-gray-400 mb-3">
+        <Fa :icon="['fas', 'empty-set']" class="text-[50px]" />
+      </div>
+      <div>
+        <div class="font-medium text-[20px]">No macros selected</div>
+        <div class="mb-3 text-[16px]">
+          Please select at least one to export.
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+<script setup lang="ts">
+// npm dependencies
+import { ref, type PropType, computed, watch } from 'vue'
+import { format } from 'date-fns'
+
+// @ts-ignore
+import html2pdf from "html2pdf.js";
+import { Spinner } from 'flowbite-vue';
+
+// enums
+import Model from '@/enum/modules/Model'
+
+// types
+import type { WinWinReport } from '@/types/WinWinReport/WinWinReport';
+
+// stores
+import { winWinReportStore } from '@/stores/win_win/win_win_report';
+import { sessionStore } from '@/stores/session/session'
+import { authStore } from '@/stores/auth'
+import { userStore } from '@/stores/user'
+
+// relative components
+import Notes from '../../components/Macros/components/WidgetContainer/components/NoteWidget/index.vue'
+import HuddleStatistic from '../HuddleStatistics/index.vue'
+import Scoreboard from '../Okrx/index.vue'
+import TsdFeedback from '../TsdFeedback/children/Forms/index.vue'
+import CallToAction from '../ActionItems/index.vue'
+import DesignedFuture from '../DesignedFuture/index.vue'
+import RetroStat from '../RetrospectiveStatistics/index.vue'
+import OneOnOneStat from '../OneOnOneStatistics/index.vue'
+import WinWinHistory from '../History/index.vue'
+
+const props = defineProps({
+  winWinReport: {
+    type: Object as PropType<WinWinReport>,
+    required: true
+  },
+  filterExportForm: {
+    type: Object,
+    required: true
+  },
+})
+const currentSession = computed(() =>
+  sessionStore().entries.find(
+    (i) => i.sessionable_id === props.winWinReport.win_win_report_id && i.sessionable_type === Model.WinWinReport && i.session_date === format(winWinReportStore().currentDate, 'yyyy-MM-dd')
+  )
+)
+const busy = ref(false)
+const previewContainer: any = ref(null)
+const anyFilterTrue = computed(() => {
+  for (const key in props.filterExportForm) {
+    // @ts-ignore
+    if (props.filterExportForm[key]) {
+      return true;
+    }
+  }
+  return false;
+});
+const exportNameFormatter = computed(() => {
+  // Replace spaces with hyphens
+  return props.winWinReport?.name.replace(/\s+/g, '-');
+});
+const member = computed(() => {
+  return userStore().entries.find((i) => i.user_id === (props.winWinReport ? props.winWinReport.user_id : null));
+});
+// @ts-ignore
+const facilitator = computed(() => props.winWinReport.facilitator?.profile?.full_name)
+
+function handleDownload() {
+  busy.value = true;
+  // const element = previewContainer.value.$el;
+  const element = document.querySelector<HTMLElement>('.export');
+  const filename = `win-win-session-export_${exportNameFormatter.value}.pdf`
+  const options = {
+    filename: filename,
+    image: { type: 'jpeg', quality: 0.98 },
+    html2canvas: { scale: 2, useCORS: true, allowTaint: true },
+    jsPDF: { unit: 'pt', format: 'legal', orientation: 'portrait' },
+    pagebreak: { after: ".macro" },
+    margin: 20,
+  };
+
+  const originalStyles = {};
+  const storeOriginalStyles = (elements: any) => {
+    elements?.forEach((el: any) => {
+      // @ts-ignore
+      originalStyles[el] = {
+        paddingTop: el.style.paddingTop,
+        paddingBottom: el.style.paddingBottom,
+        paddingLeft: el.style.paddingLeft,
+        paddingRight: el.style.paddingRight,
+      };
+    });
+  };
+
+  const restoreOriginalStyles = (elements: any) => {
+    elements?.forEach((el: any) => {
+      // @ts-ignore
+      const originalStyle = originalStyles[el];
+      if (originalStyle) {
+        Object.assign(el.style, originalStyle);
+      }
+    });
+  };
+
+  const selectElements = element?.querySelectorAll('select');
+  const detailedInfoElement = element?.querySelector('.detailed-info') as HTMLElement;
+  storeOriginalStyles(selectElements);
+  selectElements?.forEach(select => {
+    select.style.paddingTop = '0';
+    select.style.paddingLeft = '25px';
+    select.style.paddingRight = '2px'
+  })
+  detailedInfoElement.style.display = 'block';
+
+  html2pdf().from(element).set(options).save().then(() => {
+    setTimeout(() => {
+      busy.value = false
+      winWinReportStore().isExportPdfDownloaded = false
+      restoreOriginalStyles(selectElements);
+      detailedInfoElement.style.display = 'none';
+    }, 500)
+  });
+}
+
+function hasPermission(userId: any, winWinReport: WinWinReport) {
+  const { facilitator_id, user_id } = winWinReport;
+  return userId === facilitator_id || userId === user_id;
+}
+
+watch(() => winWinReportStore().isExportPdfDownloaded, (val) => {
+  if (val) {
+    handleDownload()
+  }
+}, { immediate: true })
+</script>
+<style lang="scss" scoped>
+.spinner-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  background-color: rgba(255, 255, 255, 0.878);
+}
+</style>
