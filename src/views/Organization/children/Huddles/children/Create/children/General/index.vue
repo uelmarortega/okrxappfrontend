@@ -155,6 +155,7 @@ onMounted(() => {
   }
 
   if(props.form.coach) {
+    console.log('coach', props.form.coach)
     coachSelect.value?.select(props.form.coach)
   }
 
