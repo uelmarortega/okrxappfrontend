@@ -80,7 +80,7 @@
         </div>
         <div class="border-t p-4 flex">
           <div>
-            {{ okrx.okrxable_type }}
+            <Okrxable :okrx="okrx" />
           </div>
           <div class="ml-auto space-x-3">
             <Button :disabled="form.busy" type="submit" outline>
@@ -104,6 +104,10 @@ import { Button, Spinner } from 'flowbite-vue'
 
 // types
 import type { Okrx } from '@/types/Okrx/Okrx'
+import OkrxMeasurementType from '@/enum/modules/okrx/OkrxMeasurementType'
+
+// stores
+import { okrxStore } from '@/stores/okrx/okrx'
 
 // common components
 import Modal from '@/components/atomic-design/molecules/Modal.vue'
@@ -116,10 +120,7 @@ import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import Quantity from './components/Quantity.vue'
 import ByWhen from './components/ByWhen.vue'
 import StatementPreview from './components/StatementPreview.vue'
-// import { userStore } from '@/stores/user'
-// import { huddleStore } from '@/stores/huddle/huddle'
-import { okrxStore } from '@/stores/okrx/okrx'
-import OkrxMeasurementType from '@/enum/modules/okrx/OkrxMeasurementType'
+import Okrxable from './components/Okrxable.vue'
 
 const props = defineProps({
   okrx: {
@@ -155,18 +156,7 @@ const form: any = ref(
   })
 )
 
-// computed
-// const user = computed(() => {
-//   if (props.okrx.okrxable_type == 'user') {
-//     return userStore().entries.find((user: any) => user.user_id == props.okrx.okrxable_id)
-//   }
-// })
-// const huddle = computed(() => {
-//   if (props.okrx.okrxable_type == 'huddle') {
-//     return huddleStore().entries.find((huddle: any) => huddle.huddle_id == props.okrx.okrxable_id)
-//   }
-// })
-
+// functions
 function submit() {
   okrxStore()
     .patch(props.okrx.okrx_id, form.value)

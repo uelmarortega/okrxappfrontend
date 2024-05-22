@@ -5,7 +5,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref, watch } from 'vue';
+import { ref, watch, onMounted } from 'vue';
 import { useRoute } from 'vue-router';
 
 const route = useRoute();
@@ -18,4 +18,12 @@ watch(() => route.fullPath, (newValue) => {
       overFlowYHidden.value = true
     }
 });
+
+onMounted(() => {
+  if(route.fullPath.includes('list')) {
+    overFlowYHidden.value = false
+  }else{
+    overFlowYHidden.value = true
+  }
+})
 </script>

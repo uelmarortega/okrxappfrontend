@@ -14,6 +14,7 @@ import { authStore } from '../auth'
 import type { TaskPriority } from '@/types/Task/TaskPriority'
 import useWeeklyPlanner from '@/composables/pinia/TaskPriority/useWeeklyPlanner'
 import useDraggable from '@/composables/pinia/TaskPriority/useDraggable'
+import { okrxStore } from '../okrx/okrx'
 import { userStore } from '../user'
 
 export const taskPriorityStore = defineStore('task_priority', () => {
@@ -147,6 +148,27 @@ export const taskPriorityStore = defineStore('task_priority', () => {
     })
   }
 
+  /**
+   * Suggest Scoreboards
+   */
+  function getScoreboardSuggestions(task_title: string, huddle_id: number, user_id: number, abort_controller?: AbortController | undefined) {
+    return new Promise((resolve, reject) => {
+      axios.get(`${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/task_priorities/suggest_scoreboards`, {
+        params: {
+          task_title,
+          huddle_id,
+          user_id
+        },
+        signal: abort_controller?.signal
+      })
+      .then(({ data: { data } }) => {
+        resolve(data)
+        okrxStore().merge(data)
+      })
+      .catch(reject)
+    })
+  }
+
   return {
     ...crud,
     entries: crud.entries as Ref<TaskPriority[]>,
@@ -156,6 +178,7 @@ export const taskPriorityStore = defineStore('task_priority', () => {
     delete: destroy,
     sort,
     moveToSpecificDate,
+    getScoreboardSuggestions,
     ...useWeeklyPlanner(),
     ...useDraggable(),
   }
