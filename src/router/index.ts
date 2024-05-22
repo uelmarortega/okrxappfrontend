@@ -3,6 +3,7 @@ import routes from './routes'
 // @ts-ignore
 import NProgress from 'nprogress'
 import type { App } from 'vue'
+import PerfectScrollbar from 'perfect-scrollbar'
 
 const router = createRouter({
   scrollBehavior,
@@ -254,6 +255,8 @@ function scrollBehavior(to: any, from: any, savedPosition: any) {
 
   try {
     match.instances.default.$el.closest('.ps').scrollTop = 0
+    const ps = new PerfectScrollbar(match.instances.default.$el.closest('.ps'))
+    ps.update()
   } catch (err) {
     console.log(err)
   }

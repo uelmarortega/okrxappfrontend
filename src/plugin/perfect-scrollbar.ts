@@ -1,8 +1,8 @@
-import PerfectScrollbar from 'vue3-perfect-scrollbar'
-import 'vue3-perfect-scrollbar/dist/vue3-perfect-scrollbar.css'
+import { PerfectScrollbarPlugin } from 'vue3-perfect-scrollbar';
+import 'vue3-perfect-scrollbar/style.css';
 
 export default {
   install: (app: any) => {
-    app.use(PerfectScrollbar)
+    app.use(PerfectScrollbarPlugin)
   }
 }
