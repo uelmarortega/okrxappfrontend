@@ -101,6 +101,7 @@ function reset() {
 onUnmounted(() => {
   console.log('unmounted')
   console.log('items', items.value)
+  reset()
   if (abortController.value) {
     abortController.value.abort()
   }
@@ -115,7 +116,7 @@ watch(
   () => props.query,
   () => {
     console.log('query is change', props.query)
-    reset()
+    // reset()
     fetch()
   },
   { immediate: true }
