@@ -33,8 +33,9 @@
             <label for="leadership_coach" class="text-[.875rem] leading-normal text-gray-600 font-normal">
               Leadership Coach
             </label>
-            <SearchSelect ref="coachSelect" id="leadership_coach" label="Coach" @selectedItem="handleSelectCoach" @clearItem="handleRemoveCoach"
-              :excludeUserIds="form.leader_user_id ? [form.leader_user_id] : []" :form="form" field="coach_id" />            
+            <SearchSelect ref="coachSelect" label="Coach" 
+              @selectedItem="handleSelectCoach" @clearItem="handleRemoveCoach" :form="form" field="coach_id" 
+            />            
           </div>
         </div>
       </div>
