@@ -24,8 +24,8 @@ import ObjectiveIcon from '@/components/atomic-design/atoms/icons/okrx/Objective
 
 // relative components
 import Options from './components/Options.vue'
-import ObjectiveStatementInput from './components/ObjectiveStatementInput.vue'
-import Comments from './components/Comments/index.vue'
+import ObjectiveStatementInput from '@/components/atomic-design/molecules/Okrx/Brainstorm/components/Okrx/components/ObjectiveStatement/components/ObjectiveStatementInput.vue'
+import Comments from '@/components/atomic-design/molecules/Okrx/Brainstorm/components/Okrx/components/ObjectiveStatement/components/Comments/index.vue'
 
 const props = defineProps({
   okrx: {

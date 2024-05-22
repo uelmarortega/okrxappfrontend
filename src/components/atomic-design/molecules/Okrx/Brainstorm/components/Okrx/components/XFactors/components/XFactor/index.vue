@@ -9,7 +9,7 @@
       <div class="options absolute right-[10px] top-2">
         <div class="flex space-x-3">
           <Converter :okrx="okrx" v-if="showConvertButton" />
-          <Comments :okrx="okrx"/>
+          <Comments :okrx="okrx" @showComments="$emit('handleShowComments')"/>
           <Options ref="options" @restored="$emit('restored')" :okrx="okrx" />
         </div>
       </div>

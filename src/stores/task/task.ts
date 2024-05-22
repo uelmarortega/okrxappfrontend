@@ -15,9 +15,7 @@ export const taskStore = defineStore('task', () => {
     allowComplexProps: ['powerMoves'],
     seedRelatedModels: (task) => {
       if (task.power_moves) {
-        task.power_moves.forEach((powerMove: any) => {
-          powerMoveStore().insert(powerMove)
-        })
+        powerMoveStore().merge(task.power_moves)
       }
       if (task.assignee) {
         userStore().insert(task.assignee)
@@ -50,9 +48,24 @@ export const taskStore = defineStore('task', () => {
     })
   }
 
+  /**
+   * Assign Okrx Scoreboards
+   */
+  function assignOkrxScoreboards(task_id: number, form: Form) {
+    return new Promise((resolve, reject) => {
+      form.patch(`${import.meta.env.VITE_BACKEND_URL}/api/tasks/${task_id}/okrxs`)
+      .then(({ data: { data } }: any) => {
+        crud.insert(data)
+        resolve(data)
+      })
+      .then(reject)
+    })
+  }
+
   return {
     ...crud,
     entries: crud.entries as Ref<Task[]>,
-    listen
+    listen,
+    assignOkrxScoreboards
   }
 })

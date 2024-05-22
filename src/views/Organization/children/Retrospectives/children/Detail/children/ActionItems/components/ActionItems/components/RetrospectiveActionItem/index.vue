@@ -18,13 +18,7 @@
     </div>
     <div class="flex">
       <div v-if="user" class="flex mt-3 items-center">
-        <div>
-          <UserAvatarVue :user="user" />
-        </div>
-        <div class="ml-3">
-          <div class="truncate w-[200px]">{{ user.profile?.full_name }}</div>
-          <div class="text-gray-500 text-sm  truncate w-[200px]">{{ user.profile?.role }}</div>
-        </div>
+        <Assignee :retrospectiveActionItem="retrospectiveActionItem" :original-assignee="user" />
       </div>
       <div v-if="!isEditing && retrospectiveActionItem.action_itemable_type == null" class="ml-auto mt-2 flex items-center">
         <div>
@@ -71,7 +65,6 @@ import { userStore } from '@/stores/user'
 import { retrospectiveActionItemStore } from '@/stores/retrospective/retrospective_action_item'
 
 // common components
-import UserAvatarVue from '@/components/atomic-design/molecules/UserAvatar.vue'
 import TaskPriorityIcon from '@/components/atomic-design/atoms/icons/huddle/TaskPriority.vue'
 import ObjectiveIcon from '@/components/atomic-design/atoms/icons/okrx/Objective.vue'
 import XFactorIcon from '@/components/atomic-design/atoms/icons/okrx/XFactor.vue'
@@ -82,6 +75,7 @@ import Options from './components/Options.vue'
 import ConvertToTaskPriority from './components/ConvertToTaskPriority.vue'
 import ConvertToObjective from './components/ConvertToObjective.vue'
 import ConvertToXFactor from './components/ConvertToXFactor/index.vue'
+import Assignee from './components/Assignee.vue'
 
 const props = defineProps({
   retrospectiveActionItem: {

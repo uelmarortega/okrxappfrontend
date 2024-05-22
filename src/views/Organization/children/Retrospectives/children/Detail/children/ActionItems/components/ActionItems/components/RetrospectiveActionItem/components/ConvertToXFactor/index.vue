@@ -2,64 +2,72 @@
   <Modal ref="modal">
     <div class="w-[500px] bg-white rounded">
       <div class="flex items-center border-b px-6 py-4">
-        <p class="font-bold text-gray-900">Convert to Objective</p>
+        <p class="font-bold text-gray-900">Convert to XFactor</p>
         <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
       </div>
-      <div class="flex flex-col gap-y-4 px-6 py-4">
+      <div class="flex flex-col gap-y-4">
         <form @keydown="form.onKeydown($event)" @submit.prevent="submit">
-          <div class="mb-3">
-            <div class="text-gray-500 mb-1">
-              Owner
-            </div>
-            <div class="text-sm mb-1">
-              To whom should this Objective be assigned to?
-            </div>
-            <div class="flex">
-              <div class="mr-5">
-                <Radio v-model="form.okrxable_type" :value="Model.Huddle" label="Huddle" />
+          <div class="min-h-[400px] max-h-[calc(100vh-300px)] overflow-auto px-6 py-4">
+            <div class="mb-3">
+              <div class="text-gray-500 mb-1">
+                Owner
               </div>
-              <div>
-                <Radio v-model="form.okrxable_type" :value="Model.User" label="Team Member" />
-              </div>  
-            </div>
-          </div>
-          <div v-if="form.okrxable_type == Model.Huddle" class="mb-3">
-            <div class="text-gray-500 mb-1">
-              Huddle
-            </div>
-            <HuddleSearchSelect :inputClass="form.errors.has('okrxable_id') ? 'border-red-500' : ''" @selectedItem="handleHuddleSelected" @clearItem="form.huddle_id = null"/>
-            <div v-if="form.errors.has('okrxable_id')" class="text-danger text-sm">Please select a huddle.</div>
-          </div>
-          <div v-else-if="form.okrxable_type == Model.User" class="mb-3">
-            <div class="text-gray-500 mb-1">
-              Team Member
-            </div>
-            <UserSearchSelect :inputClass="form.errors.has('okrxable_id') ? 'border-red-500' : ''"
-              @selectedItem="handleUserSelected" @clearItem="form.user_id = null" />
-            <div v-if="form.errors.has('okrxable_id')" class="text-danger text-sm">Please select a team member.</div>
-          </div>
-
-          <div class="mb-3">
-            <OkrSelector :form="form" :class="form.errors.has('parent_id') && form.parent_id == null ? 'border-danger' : ''" />
-            <div v-if="form.errors.has('parent_id') && form.parent_id == null" class="text-danger text-sm">Please select an Objective and Key Result first.</div>
-          </div>
-
-          <div class="mb-3">
-            <div class="text-gray-500">
-              XFactor
-            </div>
-
-            <div class="border rounded">
-              <div class="relative">
-                <div class="absolute left-[10px] top-[10px]">
-                  <XFactorIcon/>
+              <div class="text-sm mb-1">
+                To whom should this XFactor be assigned to?
+              </div>
+              <div class="flex">
+                <div class="mr-5">
+                  <Radio v-model="form.okrxable_type" :value="Model.Huddle" label="Huddle" />
                 </div>
-                <input placeholder="Objective" class="pl-8 outline-none w-full px-3 py-2 text-base focus:ring-2 focus:ring-blue-300" v-model="form.xfactor_statement" />
+                <div>
+                  <Radio v-model="form.okrxable_type" :value="Model.User" label="Team Member" />
+                </div>
+              </div>
+            </div>
+            <div v-if="form.okrxable_type == Model.Huddle" class="mb-3">
+              <div class="text-gray-500 mb-1">
+                Huddle
+              </div>
+              <HuddleSearchSelect :inputClass="form.errors.has('okrxable_id') ? 'border-red-500' : ''"
+                @selectedItem="handleHuddleSelected" @clearItem="form.huddle_id = null" />
+              <div v-if="form.errors.has('okrxable_id')" class="text-danger text-sm">Please select a huddle.</div>
+            </div>
+            <div v-else-if="form.okrxable_type == Model.User" class="mb-3">
+              <div class="text-gray-500 mb-1">
+                Team Member
+              </div>
+              <UserSearchSelect :inputClass="form.errors.has('okrxable_id') ? 'border-red-500' : ''"
+                @selectedItem="handleUserSelected" @clearItem="form.user_id = null" />
+              <div v-if="form.errors.has('okrxable_id')" class="text-danger text-sm">Please select a team member.</div>
+            </div>
+
+            <div class="mb-3">
+              <OkrSelector :form="form"
+                :class="form.errors.has('parent_id') && form.parent_id == null ? 'border-danger' : ''" />
+              <div v-if="form.errors.has('parent_id') && form.parent_id == null" class="text-danger text-sm">Please
+                select
+                an Objective and Key Result first.</div>
+            </div>
+
+            <div class="mb-3">
+              <div class="text-gray-500">
+                XFactor
+              </div>
+
+              <div class="border rounded">
+                <div class="relative">
+                  <div class="absolute left-[10px] top-[10px]">
+                    <XFactorIcon />
+                  </div>
+                  <input placeholder="Objective"
+                    class="pl-8 outline-none w-full px-3 py-2 text-base focus:ring-2 focus:ring-blue-300"
+                    v-model="form.xfactor_statement" />
+                </div>
               </div>
             </div>
           </div>
 
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between px-6 py-4 border-t">
             <button type="button" @click="hide" :disabled="form.busy"
               class="text-danger px-3 py-1.5 text-base rounded hover:bg-danger/[.15]">
               Discard
@@ -132,10 +140,12 @@ function show() {
 function handleHuddleSelected(huddle: any) {
   form.value.okrxable_id = huddle.huddle_id
   form.value.errors.clear('okrxable_id')
+  form.value.parent_id = null
 }
 function handleUserSelected(user: any) {
   form.value.okrxable_id = user.user_id
   form.value.errors.clear('okrxable_id')
+  form.value.parent_id = null
 }
 
 function hide() {
@@ -151,7 +161,13 @@ function submit() {
       const _form = new Form({
         action_itemable_id: data.okrx_id,
         action_itemable_type: OkrxType.Xfactor,
+        title: form.value.xfactor_statement
       })
+
+      if (form.value.okrxable_type === Model.User) {
+        _form.user_id = form.value.okrxable_id
+      }
+
       retrospectiveActionItemStore().patch(props.retrospectiveActionItem.retrospective_action_item_id, _form)
 
       hide()

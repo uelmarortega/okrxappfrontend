@@ -15,7 +15,7 @@
           </div>
           <div class="flex-1 relative">
             <Okrx readOnly hideXfactors :okrx="okrx" />
-            <label @click="selectItem('okrxable_id-'+okrx.okrx_id)" class="absolute block w-full h-full z-50 top-0 left-0"></label>
+            <div @click="selectItem('okrxable_id-'+okrx.okrx_id)" class="absolute block w-full h-full z-50 top-0 left-0"></div>
           </div>
         </div>
       </div>
