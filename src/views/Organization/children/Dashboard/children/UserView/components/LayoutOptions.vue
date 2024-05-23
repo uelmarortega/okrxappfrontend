@@ -288,7 +288,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, watch } from 'vue'
 import { Button } from 'flowbite-vue'
 
 // store
@@ -326,9 +326,21 @@ function changeLayout(layout: string) {
 function saveLayout() {
   emits('layout', selectedLayout.value)
   setTimeout(() => {
-      selectedLayout.value = ''
-    }, 1000);
+    selectedLayout.value = ''
+  }, 1000);
 }
+
+watch(
+  () => currentUserLayout.value,
+  (val) => {
+    if (val !== val) {
+      isSaveDisabled.value = false
+    } else {
+      isSaveDisabled.value = true
+    }
+  },
+  { deep: true, immediate: true }
+);
 </script>
 
 <style lang="scss" scoped>

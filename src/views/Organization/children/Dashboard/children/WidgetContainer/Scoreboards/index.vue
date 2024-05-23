@@ -94,7 +94,7 @@ import OkrxDisplayType from '@/enum/modules/okrx/OkrxDisplayType'
 
 //types
 import type { User } from '@/types/User/User';
-import type { Huddle } from '@/types/Huddle/Huddle';
+// import type { Huddle } from '@/types/Huddle/Huddle';
 
 // store
 import { sessionStore } from '@/stores/session/session'
@@ -112,15 +112,11 @@ import AccordionScoreboard from './components/AccordionScoreboard.vue'
 import ScoreboardUser from './components/User.vue'
 import HuddleGroup from './components/HuddleGroup.vue'
 
-const props = defineProps({
+defineProps({
   current_member: {
     type: Object as PropType<User>,
     default: null
   },
-  huddle: {
-    type: Object as PropType<Huddle>,
-    required: true
-  }
 })
 
 const selectedOptions = ref({

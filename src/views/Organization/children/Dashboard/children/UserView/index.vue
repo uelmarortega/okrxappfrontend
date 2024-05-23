@@ -12,7 +12,7 @@
         <LayoutOptions @layout="changeLayout" :savingLayout="savingLayout" />
       </div>
       <div>
-        <WidgetOptions @widgets="changeWidgets" :savingWidgets="savingWidgets" />
+        <WidgetOptions @widgets="changeWidgets" :savingWidgets="savingWidgets" :form="formWidgets" />
       </div>
     </div>
   </div>
@@ -30,37 +30,45 @@
     <div class="gap-4 item dashboard-widget grid grid-cols-12">
       <template v-for="(row, rowIndex) in parsedLayout.children" :key="rowIndex">
         <div v-for="(column, colIndex) in row.children" :key="colIndex"
-          :class="'w-full h-full mb-3 item my-dashboard-widget col-span-' + column.properties.cols">
+          :class="'w-full h-full item my-dashboard-widget col-span-' + column.properties.cols">
 
           <div class="p-3" v-if="isLoading">
             <LoaderPlaceholder />
           </div>
-          <Draggable ref="draggable" class="relative grow pb-3" :list="column.children"
+          <Draggable ref="draggable" class="relative grow" :list="column.children"
             @sorted="$event => handleSorted($event, colIndex)" :group="`okrx-display`" handleButtonTop="5px"
             identifier-field="widget_id" v-else>
             <template v-slot:body="{ item }">
-              <Attendances :current_member="authStore().user" class="mb-4" v-if="item.tag === 'Attendances'" />
-              <WinWin :current_member="authStore().user" class="mb-4" v-if="item.tag === 'WinWins'" />
-              <Activities :current_member="authStore().user" class="mb-4" v-if="item.tag === 'Activities'" />
-              <Scoreboards :current_member="authStore().user" class="mb-4" v-if="item.tag === 'Scoreboards'" />
-              <TaskPriorities :current_member="authStore().user" class="mb-4" v-if="item.tag === 'Priorities'" />
+              <div v-show="formWidgets.winWins">
+                <WinWin :current_member="authStore().user" class="pb-4" v-if="item.tag === 'WinWins'" />
+              </div>
+              <div v-show="formWidgets.attendances">
+                <Attendances :current_member="authStore().user" class="pb-4" v-if="item.tag === 'Attendances'" />
+              </div>
+              <div v-show="formWidgets.scoreboards">
+                <Scoreboards :current_member="authStore().user" class="pb-4" v-if="item.tag === 'Scoreboards'" />
+              </div>
+              <div v-show="formWidgets.activities">
+                <Activities :current_member="authStore().user" class="pb-4" v-if="item.tag === 'Activities'" />
+              </div>
+              <div v-show="formWidgets.priorities">
+                <TaskPriorities :current_member="authStore().user" class="pb-4" v-if="item.tag === 'Priorities'" />
+              </div>
             </template>
           </Draggable>
-
-          <div>
-            <div
-              class="flex justify-center items-center card bg-transparent cursor-pointer add-widget-panel border rounded border-dashed border-gray-400">
-              <div class="flex p-3 justify-center items-center text-sm flex-wrap">
-                <div class="text-truncate text-center text-gray-500">
-                  Drag widgets here, or
-                  <br>
-                  <Button class="!text-base !px-2 !py-1 !rounded mt-1 !text-gray-500" type="button" color="light">
-                    <Fa :icon="['fa', 'plus']" class="fa-xs cursor-pointer" /> <span class=" text-[12px]">Add</span>
-                  </Button>
-                </div>
+          <div
+            class="flex justify-center items-center card bg-transparent cursor-pointer add-widget-panel border rounded border-dashed border-gray-400">
+            <div class="flex p-3 justify-center items-center text-sm flex-wrap">
+              <div class="text-truncate text-center text-gray-500">
+                Drag widgets here, or
+                <br>
+                <Button class="!text-base !px-2 !py-1 !rounded mt-1 !text-gray-500" type="button" color="light">
+                  <Fa :icon="['fa', 'plus']" class="fa-xs cursor-pointer" /> <span class=" text-[12px]">Add</span>
+                </Button>
               </div>
             </div>
           </div>
+
         </div>
       </template>
     </div>
@@ -69,10 +77,11 @@
 
 <script setup lang="ts">
 //npm dependencies
-import { computed, ref, watch, onMounted, onBeforeMount } from 'vue'
+import { computed, ref, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { Button } from 'flowbite-vue'
 import { Spinner } from 'flowbite-vue';
+import Cookies from 'js-cookie'
 
 // store
 import { dashboardSettingStore } from '@/stores/dashboard/dashboard_setting'
@@ -105,7 +114,6 @@ const currentRoute: any = computed(() => {
 })
 const savingLayout = ref(false)
 const savingWidgets = ref(false)
-const selectedWidgets = ref([])
 const form = ref<Form>(
   new Form({
     layout: JSON.stringify({
@@ -146,12 +154,21 @@ const form = ref<Form>(
   })
 )
 
+const formWidgets = ref<Form>(
+  new Form({
+    winWins: true,
+    attendances: true,
+    scoreboards: true,
+    activities: true,
+    priorities: true,
+  }
+  ))
+
 const parsedLayout = computed(() => {
   return JSON.parse(form.value.layout);
 });
 
 const isDefaultLayout = computed(() => dashboardSettingStore().currentUserLayout == '3-6-3')
-
 function handleSorted(event: any, colIndex: number) {
   // Assuming the first row is what we are dealing with, adjust as necessary
   parsedLayout.value.children[0].children[colIndex].children = event;
@@ -182,6 +199,7 @@ function changeLayout(layout: string) {
   });
 
   savingLayout.value = true
+  // @ts-ignore
   dashboardSettingStore().patch(dashboardSettingStore().currentUserSetting?.dashboard_setting_id, formValue).then((data) => {
     form.value.fill(data)
     setTimeout(() => {
@@ -191,13 +209,26 @@ function changeLayout(layout: string) {
 
   // saved cols layout
   dashboardSettingStore().currentUserLayout = layout
+
   // saved entire layout
+  // @ts-ignore
   dashboardSettingStore().currentUserSetting.layout = formValue.layout
 }
 
-function changeWidgets(widget: any) {
-  console.log("widgets from emit:::", widget)
-  selectedWidgets.value = widget
+function changeWidgets() {
+  // saved widget in store
+  savingWidgets.value = true;
+  setTimeout(() => {
+
+    const { winWins = false, attendances = false, scoreboards = false, activities = false, priorities = false } = formWidgets.value;
+    const widgetData = { winWins, attendances, scoreboards, activities, priorities };
+
+    // Save the merged data in the cookie
+    Cookies.set('available_widgets', JSON.stringify(widgetData));
+    dashboardSettingStore().currentUserWidget = widgetData
+
+    savingWidgets.value = false;
+  }, 1000);
 }
 
 
@@ -205,12 +236,18 @@ async function fetch() {
   isLoading.value = true
   await dashboardSettingStore().fetchUserDashboardSettings({}).then((data: any) => {
     isLoading.value = false
-    console.log("dataxx::", data)
     //checking if user has setting, if not the save the default
     if (!data) {
       saveDefaultSetting()
     } else {
       form.value.fill(data)
+    }
+
+    // get widgets from cookies and assign to formWidgets
+    const savedWidgets = Cookies.get('available_widgets')
+    if (savedWidgets) {
+      formWidgets.value = JSON.parse(savedWidgets)
+      dashboardSettingStore().currentUserWidget = JSON.parse(savedWidgets)
     }
   })
 }

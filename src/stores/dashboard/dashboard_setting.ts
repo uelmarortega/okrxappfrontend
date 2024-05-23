@@ -9,6 +9,7 @@ export const dashboardSettingStore = defineStore('dashboard_setting', () => {
 
   const currentUserSetting = ref(null)
   const currentUserLayout = ref('')
+  const currentUserWidget = ref()
   const crud = useCrud({
     resource: {
       identifier: 'dashboard_setting_id',
@@ -68,6 +69,7 @@ export const dashboardSettingStore = defineStore('dashboard_setting', () => {
     fetchUserAttendances,
     currentUserSetting,
     currentUserLayout,
+    currentUserWidget,
   }
 })
 

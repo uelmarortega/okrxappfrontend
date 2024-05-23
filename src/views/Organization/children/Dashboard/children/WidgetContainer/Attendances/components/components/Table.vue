@@ -20,12 +20,14 @@
       <p class="text-sm text-gray-600">
         <span class="text-primary">{{ meta?.total ?? 0 }}</span> found
       </p>
-      <Pagination v-if="meta" v-model="currentPage" :meta="meta" :showCount="perPage" @select="$evt => fetch($evt)" />
+
+      <!-- <Pagination v-if="meta" v-model="currentPage" :meta="meta" :showCount="perPage" @select="$evt => fetch($evt)" /> -->
       <!-- <Pagination v-model="currentPage" :total-pages="meta?.last_page" show-icons></Pagination> -->
       <div class="flex items-center ml-auto">
         <span class="text-sm text-gray-700 mr-2">Show</span>
         <select @change="fetch(1)" v-model="perPage"
           class="border-gray-300 bg-white rounded py-0 text-base h-[32px] focus:ring-0 focus:outline-none">
+          <option :value="5">5</option>
           <option :value="10">10</option>
           <option :value="20">20</option>
           <option :value="30">30</option>
@@ -74,7 +76,7 @@ const props = defineProps({
 const result = ref(null)
 const loadedOnce = ref(false)
 const isLoading = ref(false)
-const perPage = ref(10)
+const perPage = ref(5)
 const abortController = ref(null)
 const emit = defineEmits(['loaded', 'initialLoaded'])
 const table = ref(null)

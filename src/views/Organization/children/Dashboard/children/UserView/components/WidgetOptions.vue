@@ -1,4 +1,6 @@
 <template>
+  <!-- <pre>selected:: {{ selectedOptions }}</pre>
+  <pre>saved::{{ savedWidget }} </pre> -->
   <div>
     <Dropdown dontCloseOnContentClick align="right" width="[400px]">
       <template #trigger>
@@ -24,14 +26,10 @@
               </div>
             </div>
 
-
-            <div v-for="(  item, index  ) in   filteredWidgets  " :key="index">
-              <div class="px-3 mt-1" v-tippy="{ content: item.name, placement: 'left' }">
-                <div class="flex items-center">
-                  <input class="border border-gray-400 rounded-sm mr-3" type="checkbox" :checked="isSelected(item)"
-                    @change="toggleSelection(item)" />
-                  {{ item.name }}
-                </div>
+            <div>
+              <div class="px-3 mt-1">
+                <Checkbox v-for="option in filteredOptions" :key="option.key" v-model="form[option.key]" :value="true"
+                  :label="option.label" class="mb-2" />
               </div>
             </div>
           </div>
@@ -39,8 +37,8 @@
           <div class="flex p-4">
             <p class="text-gray-600 text-base">Selecting widgets may alter current <br> dashboard.</p>
             <Button class="!text-base !px-2 !py-1 !rounded ml-auto w-[120px]" type="button" size="xs"
-              :disabled="savingWidgets" @click="saveWidget">
-              <span v-if="savingLayout">Saving...</span><span v-else>Apply and Save</span>
+              :disabled="isSaveDisabled || savingWidgets" @click="saveWidget">
+              <span v-if="savingWidgets">Saving...</span><span v-else>Apply and Save</span>
             </Button>
           </div>
         </div>
@@ -50,79 +48,74 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed, onMounted } from 'vue'
-import { Button } from 'flowbite-vue'
+import { ref, computed, onMounted, watch } from 'vue'
+import { Button, Checkbox } from 'flowbite-vue'
+import Cookies from 'js-cookie'
 
 // common components
 import Dropdown from '@/components/atomic-design/atoms/Dropdown.vue'
 import Input from '@/components/atomic-design/atoms/Input.vue'
+import { dashboardSettingStore } from '@/stores/dashboard/dashboard_setting'
 
 const props = defineProps({
   savingWidgets: {
     type: Boolean,
     required: true
   },
+  form: {
+    type: Object,
+    required: true
+  },
 })
+const isSaveDisabled = ref(true)
 const emits = defineEmits(['widgets'])
 const searchInput = ref('')
-const widgets = ref([
-  {
-    value: 'Attendances',
-    name: 'Attendance'
-  },
-  {
-    value: 'Scoreboards',
-    name: 'OKRx Scoreboard'
-  },
-  {
-    value: 'Activities',
-    name: 'Activities'
-  },
-  {
-    value: 'Priorities',
-    name: 'Task Priorities'
-  },
-  {
-    value: 'WinWins',
-    name: 'Win:Win Agreements'
-  },
-])
-const selectedOptions = ref([...widgets.value]);
-const isSelected = (item: any) => {
-  const key = 'value';
-  return selectedOptions.value.some(selectedItem => selectedItem[key] === item[key]);
-};
+const currentUserWidget = computed(() => dashboardSettingStore().currentUserWidget)
 
+const options = [
+  { key: 'winWins', label: 'Win:Win Agreements' },
+  { key: 'attendances', label: 'Attendances' },
+  { key: 'scoreboards', label: 'OKRx Scoreboards' },
+  { key: 'activities', label: 'Upcoming Activities' },
+  { key: 'priorities', label: 'Task Priorities' },
+];
 
-const filteredWidgets = computed(() => {
-  const query = searchInput.value.trim().toLowerCase();
-  if (!query) return widgets.value;
-
-  return widgets.value.filter(widget => {
-    return widget.name.toLowerCase().includes(query);
-  });
-});
-
-function toggleSelection(widget: any) {
-  emits('widgets', widget)
-
-
-  const index = selectedOptions.value.findIndex(selectedItem => selectedItem['value'] === widget['value']);
-  if (index !== -1) {
-    selectedOptions.value.splice(index, 1);
-  } else {
-    // @ts-ignore
-    selectedOptions.value.push(widget);
+const filteredOptions = computed(() => {
+  if (!searchInput.value) {
+    return options;
   }
-}
+  return options.filter(option =>
+    option.label.toLowerCase().includes(searchInput.value.toLowerCase())
+  );
+});
 
 function saveWidget() {
-  emits('widgets', selectedOptions.value)
+  emits('widgets')
 }
 
-onMounted(() => {
-  emits('widgets', selectedOptions.value)
-});
+watch(
+  () => props.form,
+  (val) => {
+    if (JSON.stringify(currentUserWidget.value) !== JSON.stringify(val)) {
+      isSaveDisabled.value = false
+    } else {
+      isSaveDisabled.value = true
+    }
+  },
+  { deep: true, immediate: true }
+);
+
+watch(
+  () => currentUserWidget.value,
+  (val) => {
+    if (val !== val) {
+      isSaveDisabled.value = false
+    } else {
+      isSaveDisabled.value = true
+    }
+  },
+  { deep: true, immediate: true }
+);
 
 </script>
 

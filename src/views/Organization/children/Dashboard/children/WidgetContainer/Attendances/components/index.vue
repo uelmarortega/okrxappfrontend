@@ -32,7 +32,7 @@
         <div class="p-3 pt-0">
           <PerfectScrollbar class="h-full">
             <Table ref="table" :query="query" :ajaxUrl="ajaxUrl" :identifierField="identifierField"
-              @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded" :customPerPage="5">
+              @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded">
               <template v-slot:header>
                 <tr class="bg-gray-50 text-center th:border-r">
 
@@ -53,6 +53,13 @@
                     Room Name
                   </th>
 
+                  <!-- for retro -->
+                  <th class="px-1 py-2 text-gray-700 text-center border-r font-bold text-base"
+                    v-if="Model.Retrospective == moduleType">
+                    Facilitator
+                  </th>
+
+
                   <!-- for winwin -->
                   <th class="px-1 py-2 text-gray-700 text-center border-r font-bold text-base"
                     v-if="Model.WinWinReport == moduleType">
@@ -66,12 +73,12 @@
 
                   <!-- any except huddle -->
                   <th class="px-1 py-2 text-gray-700 text-center border-r font-bold text-base"
-                    v-if="Model.Huddle !== moduleType">
+                    v-if="Model.Huddle !== moduleType && Model.WinWinReport !== moduleType && Model.Retrospective !== moduleType">
                     Conducted
                   </th>
 
                   <th class="px-1 py-2 text-gray-700 text-center border-r font-bold text-base"
-                    v-if="Model.Huddle !== moduleType">
+                    v-if="Model.Huddle !== moduleType && Model.WinWinReport !== moduleType && Model.Retrospective !== moduleType">
                     Missed
                   </th>
 
@@ -87,7 +94,14 @@
                   </th>
 
                   <!-- any -->
-                  <th class="px-1 py-2 text-gray-700 text-center border-r font-bold text-base">
+                  <th class="px-1 py-2 text-gray-700 text-center border-r font-bold text-base"
+                    v-if="Model.WinWinReport == moduleType || Model.Retrospective == moduleType">
+                    Status
+                  </th>
+
+                  <!-- any -->
+                  <th class="px-1 py-2 text-gray-700 text-center border-r font-bold text-base"
+                    v-if="Model.WinWinReport !== moduleType && Model.Retrospective !== moduleType">
                     Completion Rate
                   </th>
                 </tr>
@@ -127,6 +141,10 @@
                   </router-link>
                 </td>
 
+                <td class="border-r border-b text-base py-2 px-1 text-center" v-if="Model.Retrospective == moduleType">
+                  <MemberListView :members="row.retrospective_facilitators" :moduleType="'retrospective'" />
+                </td>
+
                 <!-- for 1:1 -->
                 <td class="border-r border-b text-base py-2 px-4" v-if="Model.OneOnOne == moduleType">
                   <router-link class="text-primary"
@@ -143,23 +161,34 @@
                   {{ row.absent_attendances_count }}
                 </td>
 
-                <td class="border-r border-b text-base py-2 px-1 text-center" v-if="Model.Huddle !== moduleType">
-                  data for conducted
-                </td>
-
-                <td class="border-r border-b text-base py-2 px-1 text-center" v-if="Model.Huddle !== moduleType">
-                  data for missed
+                <td class="border-r border-b text-base py-2 px-1 text-center"
+                  v-if="Model.Huddle !== moduleType && Model.WinWinReport !== moduleType && Model.Retrospective !== moduleType">
+                  {{ row.completed_one_on_one_sessions_count }}
                 </td>
 
 
-                <td class="border-r border-b text-base py-2 px-1 text-center" v-if="Model.Huddle !== moduleType">
+                <td class="border-r border-b text-base py-2 px-1 text-center"
+                  v-if="Model.Huddle !== moduleType && Model.WinWinReport !== moduleType && Model.Retrospective !== moduleType">
+                  {{ row.missed_one_on_one_sessions_count }}
+                </td>
+
+                <td class="border-r border-b text-base py-2 px-1 text-center" v-if="Model.WinWinReport == moduleType">
+                  <Status :status="row.status" />
+                </td>
+
+                <td class="border-r border-b text-base py-2 px-1 text-center" v-if="Model.Retrospective == moduleType">
+                  <StatusRetro :retrospective="row" :schedule="row.schedule" />
+                </td>
+
+
+                <td class="border-r border-b text-base py-2 px-1 text-center"
+                  v-if="Model.Huddle !== moduleType && Model.WinWinReport !== moduleType && Model.Retrospective !== moduleType">
                   data for rate
                 </td>
 
                 <td class="border-r border-b text-base py-2 px-1 text-center" v-if="Model.Huddle == moduleType">
                   <Attendance :huddle="row" />
                 </td>
-
               </template>
 
             </Table>
@@ -213,6 +242,8 @@ import { scheduleStore } from '@/stores/schedule/schedule';
 // common components
 import ButtonGroup from '@/components/atomic-design/atoms/ButtonGroups.vue'
 import Input from '@/components/atomic-design/atoms/Input.vue'
+import Status from '@/components/atomic-design/atoms/Status.vue'
+import MemberListView from '@/components/atomic-design/molecules/MemberListView/index.vue'
 
 // relative components
 import Details from './components/Details.vue'
@@ -225,8 +256,8 @@ import WinWinParticipants from '@/views/Organization/children/WinWinReports/chil
 // huddle relative
 import Attendance from '@/views/Organization/children/Huddles/children/List/components/Attendance.vue'
 
-// oneonone relative
-import ClientName from '@/views/Organization/children/OneOnOnes/children/List/components/ClientName.vue'
+// retro relative
+import StatusRetro from '@/views/Organization/children/Retrospectives/children/List/components/Status.vue'
 
 const props = defineProps({
   current_member: {
@@ -271,6 +302,10 @@ const oneOnOneQuery = ref({
     'oneOnOneUsers.user',
     'oneOnOneUsers.user.profile',
   ],
+  eager_load_counts: [
+    'completedOneOnOneSessions',
+    'missedOneOnOneSessions',
+  ],
 })
 
 const retroQuery = ref({
@@ -282,6 +317,8 @@ const retroQuery = ref({
     'retrospectiveFacilitators.user',
     'retrospectiveFacilitators.user.profile',
     'authRetrospectiveUser',
+    'schedule',
+    'latestSession',
   ],
   eager_load_counts: ['retrospectiveUsers']
 })
