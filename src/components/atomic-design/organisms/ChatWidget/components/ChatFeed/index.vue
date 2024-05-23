@@ -31,7 +31,11 @@ const props = defineProps({
   chatableType: {
     type: String,
     required: true
-  }
+  },
+  unreadChatsCount: {
+    type: Number,
+    default: 0
+  },
 })
 
 // state
@@ -165,6 +169,10 @@ function handleScroll(evt: Event) {
 
 onMounted(() => {
   fetch()
+
+  if (props.unreadChatsCount > 0) {
+    chatStore().markChatsAsRead(props.chatableId, props.chatableType)
+  } 
 })
 
 watch(
