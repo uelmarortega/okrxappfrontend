@@ -122,7 +122,8 @@ function fetch() {
         'questionForm.formFields.formResponses',
         'retrospectiveFormat.retrospectiveTabs.retrospectiveEntries.user.profile',
         'retrospectiveFormat.retrospectiveTabs.retrospectiveEntries.emojiReactions',
-        'retrospectiveActionItems.user.profile'
+        'retrospectiveActionItems.user.profile',
+        'retrospectiveActionItems.retrospectiveActionItemable',
       ]
     })
     .then(() => {
