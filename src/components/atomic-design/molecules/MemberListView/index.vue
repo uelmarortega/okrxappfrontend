@@ -2,6 +2,7 @@
   <div>
     <ul class="member-list flex">
       <li v-for="member in visibleMembers" :key="member.user_id">
+        <!-- @vue-ignore -->
         <Member class="item" :member="member" :moduleType="moduleType" />
       </li>
       <li v-if="members.length > max">
