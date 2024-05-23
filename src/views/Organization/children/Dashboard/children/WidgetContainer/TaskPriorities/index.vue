@@ -42,7 +42,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed, watch, onMounted, type PropType, onBeforeMount } from 'vue';
+import { ref, computed, watch, onMounted, type PropType } from 'vue';
 import Cookies from 'js-cookie'
 
 //type

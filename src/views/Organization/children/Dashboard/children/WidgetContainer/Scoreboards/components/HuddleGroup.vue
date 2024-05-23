@@ -23,7 +23,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref, type PropType, onMounted, computed, watch } from 'vue';
+import { ref, type PropType, onMounted } from 'vue';
 
 //type
 import type { User } from '@/types/User/User';
@@ -41,10 +41,13 @@ const props = defineProps({
   }
 })
 
+interface ActiveHuddle {
+  huddle_id: number,
+}
 const emits = defineEmits(['huddleCount', 'isLoading', 'huddleSelected'])
 const items: any = ref([])
 const isLoading = ref(false)
-const activeHuddle = ref(null)
+const activeHuddle = ref<ActiveHuddle>()
 
 const fetch = () => {
   isLoading.value = true
@@ -64,6 +67,7 @@ const fetch = () => {
       eager_load_counts: [
         'unreadChats'
       ],
+      use_fetch_history: true
     }
   }).then((data) => {
     items.value = data.data

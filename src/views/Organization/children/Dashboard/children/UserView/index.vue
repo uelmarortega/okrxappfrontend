@@ -37,7 +37,7 @@
           </div>
           <Draggable ref="draggable" class="relative grow" :list="column.children"
             @sorted="$event => handleSorted($event, colIndex)" :group="`okrx-display`" handleButtonTop="5px"
-            identifier-field="widget_id" v-else>
+            identifier-field="widget_id" itemsNoMarginBottom v-else>
             <template v-slot:body="{ item }">
               <div v-show="formWidgets.winWins">
                 <WinWin :current_member="authStore().user" class="pb-4" v-if="item.tag === 'WinWins'" />
@@ -78,7 +78,7 @@
 <script setup lang="ts">
 //npm dependencies
 import { computed, ref, onMounted } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { useRoute } from 'vue-router'
 import { Button } from 'flowbite-vue'
 import { Spinner } from 'flowbite-vue';
 import Cookies from 'js-cookie'
@@ -106,8 +106,6 @@ import Activities from '../WidgetContainer/Activities/index.vue'
 import Attendances from '../WidgetContainer/Attendances/index.vue'
 
 const route = useRoute()
-const router = useRouter()
-
 const isLoading = ref(true)
 const currentRoute: any = computed(() => {
   return route.name
@@ -183,20 +181,62 @@ function changeLayout(layout: string) {
 
   const formValue = form.value
   const cols = layout.split('-').map(Number);
-  const widgets = JSON.parse(formValue.layout)
+  const widgets = JSON.parse(formValue.layout).children[0].children
 
-  formValue.layout = JSON.stringify({
-    tag: "Layout",
-    children: [{
-      tag: "Row",
-      children: cols.map((col, index) => ({
-        tag: "Column",
-        properties: { cols: col },
-        children: widgets.children[0].children[index]?.children || [],
-      })),
-      preferences: { expanded: true }
-    }]
-  });
+  let newLayout;
+
+  if (cols.length === 1 || cols.length === 2) {
+
+    // Gather all widgets into a single array
+    const allWidgets = widgets.flatMap((column: any) => column.children);
+
+    // formValue.layout = JSON.stringify({
+    //   tag: "Layout",
+    //   children: [{
+    //     tag: "Row",
+    //     children: cols.map((col, index) => ({
+    //       tag: "Column",
+    //       properties: { cols: col },
+    //       children: widgets.children[0].children[index]?.children || [],
+    //     })),
+    //     preferences: { expanded: true }
+    //   }]
+    // });
+
+
+    // Calculate the new layout
+    newLayout = {
+      tag: "Layout",
+      children: [{
+        tag: "Row",
+        children: cols.map((col, index) => {
+          const columnWidgets = allWidgets.splice(0, Math.ceil(allWidgets.length / (cols.length - index)));
+          return {
+            tag: "Column",
+            properties: { cols: col },
+            children: columnWidgets,
+          };
+        }),
+        preferences: { expanded: true },
+      }],
+    };
+  } else {
+    // Keep the original widget distribution
+    newLayout = {
+      tag: "Layout",
+      children: [{
+        tag: "Row",
+        children: cols.map((col, index) => ({
+          tag: "Column",
+          properties: { cols: col },
+          children: widgets[index]?.children || [],
+        })),
+        preferences: { expanded: true },
+      }],
+    };
+  }
+
+  formValue.layout = JSON.stringify(newLayout);
 
   savingLayout.value = true
   // @ts-ignore

@@ -41,16 +41,16 @@
                     Huddle Name
                   </th>
                   <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base"
-                    v-else-if="Model.OneOnOne == moduleType">
+                    v-if="Model.OneOnOne == moduleType">
                     Room Name
                   </th>
                   <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base"
-                    v-else-if="Model.Retrospective == moduleType" style="width: 450px">
+                    v-if="Model.Retrospective == moduleType" style="width: 450px">
                     Board Name
                   </th>
                   <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base"
-                    v-else-if="Model.OneOnOne == moduleType">
-                    Room Name
+                    v-if="Model.WinWinReport == moduleType" style="width: 450px">
+                    Type of Review
                   </th>
 
                   <!-- for retro -->
@@ -110,6 +110,9 @@
               <template v-slot:body="row">
 
                 <!-- for winwin -->
+                <td class="border-r border-b text-base py-2 px-4" v-if="Model.WinWinReport == moduleType">
+                  {{ row?.review_type }}
+                </td>
                 <td class="border-r border-b text-base py-2 px-4" v-if="Model.WinWinReport == moduleType">
                   <WinWinParticipants :winWin="row" :participantId="row.user_id" />
                 </td>
@@ -182,8 +185,8 @@
 
 
                 <td class="border-r border-b text-base py-2 px-1 text-center"
-                  v-if="Model.Huddle !== moduleType && Model.WinWinReport !== moduleType && Model.Retrospective !== moduleType">
-                  data for rate
+                  :class="'font-bold text-' + completionColor" v-if="Model.OneOnOne == moduleType">
+                  {{ oneOnOneCompletionRate(row) }}%
                 </td>
 
                 <td class="border-r border-b text-base py-2 px-1 text-center" v-if="Model.Huddle == moduleType">
@@ -222,8 +225,6 @@ import {
   endOfQuarter,
   startOfMonth,
   endOfMonth,
-  startOfDay,
-  endOfDay,
 } from 'date-fns'
 // enums
 import Model from '@/enum/modules/Model';
@@ -238,6 +239,7 @@ import { winWinReportStore } from '@/stores/win_win/win_win_report';
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one';
 import { retrospectiveStore } from '@/stores/retrospective/retrospective';
 import { scheduleStore } from '@/stores/schedule/schedule';
+import { authStore } from '@/stores/auth';
 
 // common components
 import ButtonGroup from '@/components/atomic-design/atoms/ButtonGroups.vue'
@@ -279,7 +281,7 @@ const emits = defineEmits(['view'])
 const huddleQuery = ref({
   search: null,
   order_direction: 'ASC',
-  user_id: props.current_member?.user_id,
+  user_id: authStore()?.user?.user_id,
   eager_loads: [
     'limitedHuddleUsers.user.profile',
     'authHuddleUser',
@@ -296,7 +298,7 @@ const huddleQuery = ref({
 const oneOnOneQuery = ref({
   search: null,
   order_direction: 'ASC',
-  user_id: props.current_member?.user_id,
+  user_id: authStore()?.user?.user_id,
   eager_loads: [
     'oneOnOneUsers',
     'oneOnOneUsers.user',
@@ -311,7 +313,7 @@ const oneOnOneQuery = ref({
 const retroQuery = ref({
   search: null,
   order_direction: 'ASC',
-  user_id: props.current_member?.user_id,
+  user_id: authStore()?.user?.user_id,
   eager_loads: [
     'retrospectiveFacilitators',
     'retrospectiveFacilitators.user',
@@ -326,7 +328,7 @@ const retroQuery = ref({
 const winWinQuery = ref({
   search: null,
   order_direction: 'ASC',
-  user_id: props.current_member?.user_id,
+  user_id: authStore()?.user?.user_id,
   eager_loads: [
     'user.profile',
     'facilitator.profile',
@@ -372,6 +374,7 @@ const ajaxUrl = computed(() => {
   } else if (Model.Retrospective === moduleType.value) {
     return 'retrospectives'
   }
+  return
 })
 
 const identifierField = computed(() => {
@@ -384,7 +387,20 @@ const identifierField = computed(() => {
   } else if (Model.Retrospective === moduleType.value) {
     return 'retrospective_id'
   }
+  return
 })
+
+const oneOnOneCompletionData = ref(0)
+const completionColor = computed(() => {
+  if (oneOnOneCompletionData.value >= 80) {
+    return 'success'
+  } else if (oneOnOneCompletionData.value >= 50) {
+    return 'warning'
+  } else {
+    return 'danger'
+  }
+})
+
 
 function viewAll(isVisible: boolean, type: string) {
   visibility.value = isVisible
@@ -422,6 +438,20 @@ function retroImage(retro: any) {
 
 function reloadTable() {
   table.value?.fetch()
+}
+
+function oneOnOneCompletionRate(oneOnOne: any) {
+  let result;
+  const completed = oneOnOne.completed_one_on_one_sessions_count
+  const total = oneOnOne.completed_one_on_one_sessions_count + oneOnOne.missed_one_on_one_sessions_count
+  if (total === 0) {
+    result = 0
+    oneOnOneCompletionData.value = result
+    return result
+  }
+  result = Math.round((completed / total) * 100)
+  oneOnOneCompletionData.value = result
+  return result
 }
 
 watch([

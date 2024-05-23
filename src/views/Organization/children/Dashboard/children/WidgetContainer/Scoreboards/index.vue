@@ -153,7 +153,7 @@ function huddleSelected(huddle: any) {
   isActiveHuddleLoad.value = false
   setTimeout(() => {
     isActiveHuddleLoad.value = true
-  }, 500)
+  }, 1000)
 }
 
 

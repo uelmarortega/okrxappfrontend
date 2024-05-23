@@ -3,6 +3,7 @@
     <Accordion title="Upcoming Activities">
       <div class="space-y-2 bg-white rounded">
         <div class="w-full">
+          <!-- @vue-ignore -->
           <Activities :current_member="current_member" class="py-4" />
         </div>
       </div>

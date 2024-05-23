@@ -55,6 +55,7 @@ const users = computed(() => {
   } else if (props.schedule.scheduleable_type == Model.ReportOut) {
     return reportOutReporterStore().entries.filter(i => i.reporter_type === 'user' && i.report_out_id === props.schedule.scheduleable_id)
   }
+  return
 })
 
 

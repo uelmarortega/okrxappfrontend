@@ -288,7 +288,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed, onMounted, watch } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { Button } from 'flowbite-vue'
 
 // store
@@ -301,7 +301,7 @@ import CustomLayout from '@/enum/modules/dashboard/CustomLayout'
 import Dropdown from '@/components/atomic-design/atoms/Dropdown.vue'
 
 
-const props = defineProps({
+defineProps({
   savingLayout: {
     type: Boolean,
     required: true

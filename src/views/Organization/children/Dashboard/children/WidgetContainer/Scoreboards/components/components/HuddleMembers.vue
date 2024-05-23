@@ -7,7 +7,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed, type PropType, onMounted } from 'vue';
+import { computed, type PropType } from 'vue';
 
 //type
 import type { Huddle } from '@/types/Huddle/Huddle'

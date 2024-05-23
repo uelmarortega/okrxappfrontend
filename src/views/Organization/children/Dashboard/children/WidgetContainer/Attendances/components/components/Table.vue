@@ -47,8 +47,6 @@ import axios from 'axios'
 import { computed, onMounted, ref, watch, onUnmounted } from 'vue'
 import { Spinner } from 'flowbite-vue'
 import Table from '@/components/atomic-design/atoms/Table.vue'
-import Pagination from '@/components/atomic-design/atoms/Pagination.vue'
-// import { Pagination } from 'flowbite-vue'
 
 const props = defineProps({
   query: {

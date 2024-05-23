@@ -7,7 +7,6 @@
     <div class="relative grow">
       <PerfectScrollbar class="!absolute w-full h-full p-3">
         <UpComingWinWinAgreements v-if="user" :user="user" />
-        <!-- <PreviewWinWinAgreements v-if="user" :user="user"/> -->
       </PerfectScrollbar>
     </div>
   </div>
@@ -20,7 +19,6 @@ import { computed, type PropType } from 'vue';
 import type { WinWinReport } from '@/types/WinWinReport/WinWinReport';
 
 // relative components
-import PreviewWinWinAgreements from './components/PreviewWinWinAgreements.vue';
 import UpComingWinWinAgreements from './components/UpComingWinWinAgreements.vue'
 import { userStore } from '@/stores/user';
 

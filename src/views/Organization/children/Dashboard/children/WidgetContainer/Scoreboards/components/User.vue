@@ -29,7 +29,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref, type PropType, onMounted, computed } from 'vue';
+import { type PropType, computed } from 'vue';
 
 //type
 import type { User } from '@/types/User/User';

@@ -1,6 +1,4 @@
 <template>
-  <!-- <pre>selected:: {{ selectedOptions }}</pre>
-  <pre>saved::{{ savedWidget }} </pre> -->
   <div>
     <Dropdown dontCloseOnContentClick align="right" width="[400px]">
       <template #trigger>
@@ -48,9 +46,8 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed, onMounted, watch } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { Button, Checkbox } from 'flowbite-vue'
-import Cookies from 'js-cookie'
 
 // common components
 import Dropdown from '@/components/atomic-design/atoms/Dropdown.vue'
@@ -118,7 +115,3 @@ watch(
 );
 
 </script>
-
-<style lang="scss" scoped>
-.layout-options {}
-</style>

@@ -14,7 +14,8 @@
         <div class="flex items-center">
           <div class="text-base"><span class="text-midnight font-bold text-[32px]">{{ completed
               }}</span>
-            Completed</div>
+            <span class="font-medium ml-1">Completed</span>
+          </div>
 
           <div class="ml-auto font-semibold percentage p-1 rounded" :class="`text-${progression}`">
             {{ attendanceRate }}%
@@ -31,7 +32,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed, type PropType } from 'vue';
+import { computed, type PropType } from 'vue';
 
 //type
 import type { User } from '@/types/User/User'
@@ -67,15 +68,22 @@ const props = defineProps({
 const emits = defineEmits(['view'])
 
 // @ts-ignore
-const completed = computed(() => props.statistic[0]?.completed_session_count)
+const completed = computed(() => props.statistic[0]?.completed_session_count ?? 0)
 
 const attendanceRate = computed(() => {
   // @ts-ignore
   if (props.statistic[0]?.completed_session_count) {
     // @ts-ignore
-    const totalHuddles = props.statistic[0].completed_session_count;
-    // @ts-ignore
-    const attendanceRate = (props.statistic[0].present_attendance_count / totalHuddles) * 100;
+    const total = props.statistic[0].session_count;
+
+    let attendanceRate;
+    if (Model.WinWinReport == props.moduleType || Model.Retrospective == props.moduleType) {
+      // @ts-ignore
+      attendanceRate = (props.statistic[0].completed_session_count / total) * 100;
+    } else {
+      // @ts-ignore
+      attendanceRate = (props.statistic[0].present_attendance_count / total) * 100;
+    }
     return Math.round((attendanceRate + Number.EPSILON) * 100) / 100;
   }
   return 0;
@@ -90,15 +98,13 @@ const progression = computed(() => {
   if (attendanceRate.value < toleranceTo) {
     color = 'danger bg-[#ffe7e6]';
   } else if (attendanceRate.value >= toleranceTo && attendanceRate.value < toleranceFrom) {
-    color = 'yellow bg-[#ffeee2]';
+    color = 'warning bg-[#ffeee2]';
   } else if (attendanceRate.value >= toleranceFrom && attendanceRate.value <= 100) {
     color = 'success bg-[#d9fbea]';
   }
 
   return color
 });
-
-
 
 function view() {
   emits("view", true, props.moduleType)

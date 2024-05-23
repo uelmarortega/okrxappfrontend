@@ -47,8 +47,10 @@ const visibleMembers = computed<any>(() => {
   padding: 0 0 0 0.35rem;
   list-style: none;
   margin: 0px;
+
   .item {
     display: inline-block;
+
     &:first-child {
       margin-left: 0;
     }
