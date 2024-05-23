@@ -47,6 +47,7 @@ import Cookies from 'js-cookie'
 //type
 import type { Note } from '@/types/Note/Note';
 import { organizationStore } from '@/stores/organization/organization';
+import { noteStore } from '@/stores/note/note';
 
 const props = defineProps({
   note:{ 
