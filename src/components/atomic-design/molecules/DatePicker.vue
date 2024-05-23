@@ -1,7 +1,7 @@
 <template>
   <div class="relative" ref="datepicker">
     <div class="relative cursor-pointer select-none" @click="isOpen = !isOpen">
-      <div class="absolute left-3 z-10" :class="isStaticStyle ? 'top-[10%]' : ' top-[20%]'">
+      <div class="absolute left-3" :class="isStaticStyle ? 'top-[10%]' : ' top-[20%]'">
         <Fa :icon="['fal', 'calendar']" size="lg" />
       </div>
       <div>

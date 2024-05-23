@@ -6,6 +6,7 @@ enum Model {
   ReportOut = 'report_out',
   User = 'user',
   Okrx = 'okrx',
+  TaskPriority = 'task_priority',
 }
 
 export default Model

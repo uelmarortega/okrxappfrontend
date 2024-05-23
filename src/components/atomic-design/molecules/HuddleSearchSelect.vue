@@ -10,7 +10,7 @@
               @input="handleChange"
               @change="searchInput = $event.target.value"
               class="text-sm border border-gray-300 pr-[25px] pl-3 py-2"
-              :class="[hasAppended ? 'rounded-l-none rounded-r-md' : 'rounded']"
+              :class="[hasAppended ? 'rounded-l-none rounded-r-md' : 'rounded', inputClass]"
               placeholder="Select Huddle"
             />
 
@@ -44,6 +44,7 @@
               @click="select(item)"
             >
               <slot v-if="useSlot" v-bind="item" />
+              <div v-else>{{ item.name }}</div>
             </div>
           </template>
         </InfiniteScroll>
@@ -81,7 +82,8 @@ const props = defineProps({
   },
   useSlot: Boolean,
   hasAppended: Boolean,
-  notClearable: Boolean
+  notClearable: Boolean,
+  inputClass: String
 })
 
 const dropdown = ref<InstanceType<typeof Dropdown>>()
