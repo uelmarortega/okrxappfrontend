@@ -25,7 +25,7 @@
 
     <!-- birthday indicator -->
     <div :id="'birthday-indicator-' + user.profile?.user_id" v-if="isBirthdaythisWeek"
-      v-tippy="{ content: formattedBirthDate, placement: 'top' }"
+      v-tippy="{ content: formattedBirthDate, placement: 'bottom' }"
       class="birthday-indicator text-danger">
       <Fa :icon="['fas', 'cake-candles']" />
     </div>
