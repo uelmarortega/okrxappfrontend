@@ -7,6 +7,7 @@ type Note = {
   noteable_id: number
   noteable_type: string
   created_by?: number
+  organization_id: number
 
   title: string
   text: string
