@@ -26,7 +26,6 @@ const props = defineProps({
   },
   moduleType: {
     type: String,
-    required: true
   },
   max: {
     default: 5

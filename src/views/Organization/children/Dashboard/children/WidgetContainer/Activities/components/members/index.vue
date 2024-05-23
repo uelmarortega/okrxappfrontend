@@ -45,7 +45,7 @@ const props = defineProps({
 
 const isLoaded = ref(false)
 
-const users = computed(() => {
+const users = computed<any>(() => {
   if (props.schedule.scheduleable_type == Model.OneOnOne) {
     return oneOnOneUserStore().entries.filter(i => i.one_on_one_id === props.schedule.scheduleable_id)
   } else if (props.schedule.scheduleable_type == Model.WinWinReport) {
