@@ -45,6 +45,7 @@ import { Dropdown, ListGroup, ListGroupItem } from 'flowbite-vue'
 import { useRouter } from 'vue-router'
 //type
 import type { Note } from '@/types/Note/Note';
+import { organizationStore } from '@/stores/organization/organization';
 
 
 const props = defineProps({
@@ -69,10 +70,15 @@ const dateNote = computed(() => {
   }
 })
 
+const getSaveOrganization = computed(() => {
+  return organizationStore().entries.find(i => i.organization_id == props.note.organization_id);
+})
+
 function goToOneOnOne(){
   emit('generalNotesClose')
-  router.push({ name: 'one_on_one.main', params: { one_on_one_id: props.note.session?.sessionable_id } })
+  router.push({ name: 'one_on_one.main', params: { one_on_one_id: props.note.session?.sessionable_id, uuid: getSaveOrganization.value?.uuid}, query: { session_date: props.note.session?.session_date}})
 }
+
 </script>
 <style lang="scss" scoped>
 .note-huddle {
