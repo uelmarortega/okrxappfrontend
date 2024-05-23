@@ -24,7 +24,8 @@
     </div>
 
     <!-- birthday indicator -->
-    <div :id="'birthday-indicator-' + user.profile?.user_id" v-if="isBirthdayToday"
+    <div :id="'birthday-indicator-' + user.profile?.user_id" v-if="isBirthdaythisWeek"
+      v-tippy="{ content: formattedBirthDate, placement: 'bottom' }"
       class="birthday-indicator text-danger">
       <Fa :icon="['fas', 'cake-candles']" />
     </div>
@@ -32,7 +33,7 @@
 </template>
 
 <script setup lang="ts">
-import { isSameDay } from 'date-fns'
+import { isSameWeek, format } from 'date-fns'
 
 // common components
 import { computed, ref, type PropType } from 'vue'
@@ -65,17 +66,28 @@ const isOnline = computed(
   () =>
     organizationUserPresenceStore().onlineUsers.find((i) => i.user_id == props.user.user_id) != null
 )
-const isBirthdayToday = computed(() => {
-  if (props.user?.profile?.birth_day && props.user?.profile?.birth_month) {
-    var birth_date = new Date()
-    birth_date.setDate(parseInt(props.user.profile?.birth_day))
-    birth_date.setMonth(parseInt(props.user.profile?.birth_month) - 1)
 
-    return isSameDay(birth_date, new Date())
+const birthDate = computed(() => {
+  if (props.user?.profile?.birth_day && props.user?.profile?.birth_month) {
+    return new Date(
+      new Date().getFullYear(),
+      parseInt(props.user.profile?.birth_month) - 1,
+      parseInt(props.user.profile?.birth_day)
+    )
   }
 
   return null
 })
+
+const formattedBirthDate = computed(() => {
+  if (birthDate.value == null) return ''
+  return format(birthDate.value, 'MMM dd, yyyy')
+})
+const isBirthdaythisWeek = computed(() => {
+  if(birthDate.value == null) return false
+  return isSameWeek(birthDate.value, new Date())
+})
+
 const tooltipContent = computed(() => {
   if (isOnline.value) {
     return `<div class="text-success">online</div>`

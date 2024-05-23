@@ -86,7 +86,8 @@ function fetch() {
 }
 
 function onReachEnd() {
-  // @ts-ignore
+  console.log('offset height', scrollbar.value?.$el.offsetHeight)
+  
   if (meta.value.current_page < meta.value.last_page && scrollbar.value?.$el.offsetHeight > 0) {
     fetch()
   }
@@ -98,6 +99,8 @@ function reset() {
 }
 
 onUnmounted(() => {
+  console.log('unmounted')
+  console.log('items', items.value)
   if (abortController.value) {
     abortController.value.abort()
   }
@@ -111,6 +114,7 @@ defineExpose({
 watch(
   () => props.query,
   () => {
+    console.log('query is change', props.query)
     reset()
     fetch()
   },

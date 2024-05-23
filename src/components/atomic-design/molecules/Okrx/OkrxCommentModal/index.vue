@@ -9,7 +9,7 @@
         <OkrxPreview :okrx="okrx"/>
       </div>
       <div class="grow">
-        <ChatWidget ref="chatWidget" :chatable-id="okrx.okrx_id" chatable-type="okrx" />
+        <ChatWidget ref="chatWidget" :chatable-id="okrx.okrx_id" chatable-type="okrx" :unreadChatsCount="okrx.unread_chats_count" />
       </div>
     </div>
   </Modal>

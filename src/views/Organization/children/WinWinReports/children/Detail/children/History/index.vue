@@ -1,12 +1,13 @@
 <template>
-  <div class="absolute w-full h-full bg-white rounded border flex flex-col">
+  <div class="w-full h-full bg-white rounded border flex flex-col" :class="{ 'absolute': !isExport }">
     <div class="border-b p-3">
       <div class="font-semibold text-lg">WIN:WIN Agreements History</div>
     </div>
 
     <div class="relative grow">
-      <PerfectScrollbar class="!absolute w-full h-full p-3">
+      <PerfectScrollbar class="w-full h-full p-3" :class="{ '!absolute': !isExport }">
         <UpComingWinWinAgreements v-if="user" :user="user" />
+        <PreviewWinWinAgreements v-if="user" :user="user" />
       </PerfectScrollbar>
     </div>
   </div>
@@ -27,7 +28,10 @@ const props = defineProps({
   winWinReport: {
     type: Object as PropType<WinWinReport>,
     required: true
-  }
+  },
+  isExport: {
+    type: Boolean
+  },
 })
 
 // computed

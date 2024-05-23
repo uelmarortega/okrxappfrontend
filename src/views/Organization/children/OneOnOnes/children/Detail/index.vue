@@ -2,25 +2,50 @@
   <div v-if="isViewable && oneOnOne" class="h-full flex flex-col">
     <div class="border-b bg-white flex items-center">
       <div class="flex-1 flex items-center">
+        <!-- regular routing -->
+        <div v-if="route.name === 'one_on_one.export_preview'">
+          <a
+            :href="`/organization/${authStore()?.current_organization_uuid}/one-on-ones/${oneOnOne.one_on_one_id}/main`">
+            <a v-tippy="{ content: '1on1 Room', placement: 'left' }"
+              class="px-2 py-1 active:ring-2 focus:ring-2 rounded ml-3">
+              <Fa :icon="['fal', 'arrow-left']" />
+            </a>
+          </a>
+        </div>
         <div class="text-lg p-3">
           {{ oneOnOne.name }}
         </div>
-        <div class="ml-auto pr-[40px]">
+
+        <div class="ml-auto pr-[40px]" :class="{ 'hidden': route.name == 'one_on_one.export_preview' }">
           <SessionTimer />
         </div>
       </div>
-      <div class="flex-1 flex items-center">
-        <div class="mx-auto">
+      <!-- show in export preview route -->
+      <div class="flex-1 flex items-center" v-if="route.name === 'one_on_one.export_preview'">
+        <div class="flex mx-auto items-center">
+          <div class="mr-2 text-base">Session Date: </div>
+          <Popover :reference-props="{ class: 'grow flex-col flex' }" :date="currentDate" :one-on-one="oneOnOne"
+            :isLoaded="isLoaded" v-tippy="'View session dates'">
+            <!-- @vue-ignore -->
+            <button class="text-lg flex items-center text-primary" @click="expandExport()">
+              {{ useDateFormatter().formatDate(oneOnOneStore().currentDate, 'cccc, LLL do, yyyy') }}
+            </button>
+          </Popover>
+        </div>
+      </div>
+      <div class="flex items-center" :class="{ 'flex-1': route.name != 'one_on_one.export_preview' }">
+        <div class="mx-auto" :class="{ 'hidden': route.name == 'one_on_one.export_preview' }">
           <DateNavigation :oneOnOne="oneOnOne" />
         </div>
-        <div class="text-lg px-3">
-          <SessionControls :oneOnOne="oneOnOne" />
+        <!-- purposely hidden to keep the layout in export view -->
+        <div class="text-lg px-3" :class="{ 'hidden': route.name == 'one_on_one.export_preview' }">
+          <SessionControls :oneOnOne="oneOnOne" v-if="route.name !== 'one_on_one.export_preview'" />
         </div>
       </div>
     </div>
     <div class="grow flex">
       <div class="grow flex">
-        <div class="flex-1 relative">
+        <div class="flex-1 relative" v-if="route.name != 'one_on_one.export_preview'">
           <PerfectScrollbar class="!absolute w-full h-full">
             <div class="flex flex-col h-full min-h-[400px]">
               <ParticipantsVideoFeed :one-on-one="oneOnOne" />
@@ -34,12 +59,17 @@
             <LoaderPlaceholder />
           </div>
           <PerfectScrollbar v-else class="!absolute w-full h-full">
-            <router-view :oneOnOne="oneOnOne" :currentDate="currentDate" :session="currentSession" />
+            <router-view :oneOnOne="oneOnOne" :currentDate="currentDate" :session="currentSession"
+              :filterExportForm="filterExportForm" />
           </PerfectScrollbar>
         </div>
+
+        <!-- export macro pdf -->
+        <ExportMacro class="border-l" v-if="route.name == 'one_on_one.export_preview'"
+          @filter-form-export="filterExport" />
       </div>
-      <div class="bg-white border-l relative w-[60px]">
-        <Macros />
+      <div class="bg-white border-l relative w-[60px]" v-if="route.name != 'one_on_one.export_preview'">
+        <Macros :session="currentSession" />
       </div>
     </div>
   </div>
@@ -57,6 +87,7 @@ import { format } from 'date-fns'
 
 // composables
 import useOneOnOne from '@/composables/utils/OneOnOne/useOneOnOne'
+import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 
 // enums
 import Model from '@/enum/modules/Model'
@@ -66,6 +97,7 @@ import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 import { sessionStore } from '@/stores/session/session'
 import { userSignatureStore } from '@/stores/user_signature/user_signature'
 import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
+import { authStore } from '@/stores/auth'
 
 // common components
 import SessionTimer from '@/components/atomic-design/organisms/Timer/SessionTimer/index.vue'
@@ -80,12 +112,17 @@ import Observers from './components/Observers/index.vue'
 import Notes from './components/Notes/index.vue'
 import DateNavigation from './components/DateNavigation/index.vue'
 import SessionControls from './components/SessionControls.vue'
+// @ts-ignore
+import Popover from './components/Export/index.vue'
+// @ts-ignore
+import ExportMacro from './components/Export/Macros/index.vue'
 
 // states
 const isLoaded = ref(false)
 const route = useRoute()
 const currentDate = format(new Date, 'y-LL-dd')
 const isFetchingSession = ref(true)
+const filterExportForm = ref({})
 let abortController: AbortController
 
 // computed
@@ -150,6 +187,15 @@ function fetchUserSignature() {
   })
 }
 
+function expandExport() {
+  // @ts-ignore
+  oneOnOneStore().toggleExport()
+}
+
+function filterExport(form: any) {
+  filterExportForm.value = form
+}
+
 onMounted(async () => {
   oneOnOneStore().listen(route.params.one_on_one_id.toString())
   await fetch()
@@ -160,6 +206,14 @@ watch(
   () => oneOnOneStore().currentDate,
   () => {
     fetchSession()
+  }
+)
+
+watch(
+  () => route.params.one_on_one_id,
+  () => {
+    // @ts-ignore
+    oneOnOneStore().isExportPdfExpanded = false
   }
 )
 </script>

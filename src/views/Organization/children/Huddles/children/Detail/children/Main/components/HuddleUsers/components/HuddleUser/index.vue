@@ -24,7 +24,7 @@
     <div class="ml-3 grow relative h-[42px]">
       <div class="relative h-[21px] mb-1">
         <div class="absolute w-full flex items-center">
-          <div class="font-medium grow text-ellipsis whitespace-nowrap overflow-hidden">
+          <div v-tippy="user.profile?.full_name" class="font-medium grow text-ellipsis whitespace-nowrap overflow-hidden">
             {{ user.profile?.full_name }}
           </div>
           <BirdProfileIcon class="opacity-40 hover:opacity-100" height="h-4" :user="user" />
@@ -37,7 +37,7 @@
       <div class="flex h-[18px] relative">
         <div class="grow text-slate-400 text-[.7rem] relative">
           <div class="flex items-center">
-            <div class="absolute text-ellipsis whitespace-nowrap overflow-hidden w-[160px]"
+            <div class="absolute text-ellipsis whitespace-nowrap overflow-hidden left-0 right-[65px]"
               v-tippy="{ content: `${user.profile?.role || 'Unassigned'}`, placement: 'top' }">
               {{ user.profile?.role || 'Unassigned' }}
             </div>
@@ -62,8 +62,8 @@ import useUserSelector from '@/composables/utils/Session/useUserSelector'
 
 // store
 import { userStore } from '@/stores/user'
-import { authStore } from '@/stores/auth'
 import { userLeaveStore } from '@/stores/user_leave'
+import { authStore } from '@/stores/auth'
 
 // types
 import type { HuddleUser } from '@/types/Huddle/HuddleUser'
