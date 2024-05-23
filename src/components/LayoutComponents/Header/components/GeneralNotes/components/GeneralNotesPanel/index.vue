@@ -15,7 +15,7 @@
           <PrivacyOptions @update-privacy="handlePrivacyUpdate"/>
         </div>
         <div>
-          <Search :query="query" @searching="fetch"/>
+          <Search :query="query"/>
         </div>
 
         <div ref="scrollbar" class=" overflow-y-auto max-h-[75.5%] py-3">
@@ -24,7 +24,6 @@
               <div v-for="note in noteList" :key="note.note_id">
                 <HuddleNotes :note="note" v-if="note.noteable_type === 'huddle'" @generalNotesClose="onClick=false" />
                 <OneOnOneNotes :note="note" v-if="note.session && note.session.sessionable_type === 'one_on_one'" />
-                <WinWinNotes :note="note"  v-if="note.noteable_type === 'win_win_report'"/>
               </div>
             </div>
             <div class="p-4" v-else >
@@ -35,6 +34,9 @@
             <LoaderPlaceholder class="p-5" />
           </div>
         </div>
+
+
+        
       </div>
     </div>
   </Teleport>
@@ -44,14 +46,13 @@
 import { ref, onMounted,computed,watch } from 'vue';
 import { useInfiniteScroll, onClickOutside } from '@vueuse/core'
 //atom component
-import LoaderPlaceholder from '@/components/LayoutComponents/Header/components/GeneralNotes/components/LoaderPlaceHolder.vue';
+import LoaderPlaceholder from '@/components/LayoutComponents/Header/components/Notification/components/LoaderPlaceHolder.vue';
 //related components
 import PrivacyOptions from '@/components/LayoutComponents/Header/components/GeneralNotes/components/GeneralNotesPanel/components/PrivacyOptions.vue'
 import NotableTypeToggle from '@/components/LayoutComponents/Header/components/GeneralNotes/components/GeneralNotesPanel/components/NoteableTypeToggle.vue'
 import Search from '@/components/LayoutComponents/Header/components/GeneralNotes/components/GeneralNotesPanel/components/Search.vue'
 import HuddleNotes from '@/components/LayoutComponents/Header/components/GeneralNotes/components/GeneralNotesPanel/components/HuddleNotes.vue'
 import OneOnOneNotes from '@/components/LayoutComponents/Header/components/GeneralNotes/components/GeneralNotesPanel/components/OneOnOneNotes.vue'
-import WinWinNotes from '@/components/LayoutComponents/Header/components/GeneralNotes/components/GeneralNotesPanel/components/WinWinNotes.vue'
 //store
 import { noteStore } from '@/stores/note/note';
 import { authStore } from '@/stores/auth'
@@ -62,9 +63,9 @@ const isLoaded = ref(false)
 const isChecked = ref(false)
 const onClick = ref(false)
 const mounted = ref(false)
-const dataCount = ref(0)
 const noteList = ref<any>([])
 const meta: any = ref({})
+const noteableType = ref(['huddle','session', 'win_win_report'])
 
 const hasKeepNotes = computed(() => {
   return noteStore().entries.length > 0
@@ -85,12 +86,8 @@ const filter = ref({
 useInfiniteScroll(
   scrollbar,
   () => {
-    if (isLoaded.value) {
-      if (dataCount.value == 15 || dataCount.value == 0) {
-        if (isLoaded.value && (meta.value.current_page && meta.value.current_page < meta.value.last_page)) {
-           fetch(meta.value.current_page + 1)
-        }
-      }
+    if (isLoaded.value && (meta.value.current_page && meta.value.current_page < meta.value.last_page)) {
+        fetch(meta.value.current_page + 1)
     }
   },
   { distance: 10 }
@@ -103,41 +100,37 @@ const query = ref<any>({
     eager_loads: ['noteable'],
 })
 
-function fetch(page?:any) {
-    isLoaded.value = false
-    noteStore().get({params: {
-        ...query.value,
-        page
-      }})?.then((data: any) => {
-        if(!meta.value.current_page){
-            meta.value = data.meta
-        }else{
-            meta.value.current_page++
-        }
-     
-        if(query.value.search !== '' || query.value.privacy) {
-          noteList.value = data.data
-        } else {
-          noteList.value = [...noteList.value, ...data.data]
-        }
-        dataCount.value = data.data.length
-      setTimeout(() => {
-        isLoaded.value = true
-      }, 1000);
-    }).finally(() => isChecked.value = true)
+async function fetch(page?: number) {
+  isLoaded.value = false;
+  try {
+    const data = await noteStore().get({ params: { ...query.value, page } });
+    if (!meta.value.current_page) {
+      meta.value = data.meta;
+    } else {
+      meta.value.current_page++;
+    }
+    noteList.value = noteList.value.length ? [...noteList.value, ...data.data] : data.data;
+  } finally {
+    isLoaded.value = true;
+    isChecked.value = true;
   }
+}
 
 const handlePrivacyUpdate = (privacy: string) => {
-  if (privacy === 'private' ||privacy === 'shared') {
+  if (privacy === 'private') {
 
-    query.value.privacy = privacy
+    query.value.privacy = 'private'
+  } else if(privacy === 'shared'){
+    query.value.privacy = 'shared'
   } else {
     query.value= {
       search:'',
       created_by: authUserId.value,
+      noteableType: noteableType.value.length > 0 ? noteableType.value : ['none'],
       eager_loads: ['noteable'],
     }
   }
+  noteList.value = []
   fetch()
 }
 
@@ -149,12 +142,24 @@ onClickOutside(notificationPanel, () => {
 
 
 function generalNotesShow() {
-    if (dataCount.value == 15 || dataCount.value == 0) {
-    fetch()
-  }
-  isChecked.value = true
-  onClick.value = !onClick.value
+    if (noteList.value.length === 0) {
+      fetch()
+    }
+    isChecked.value = true
+    onClick.value = !onClick.value
 }
+
+const updateNoteableType = (type:string, value:boolean) => {
+  if (!value) {
+    noteableType.value = noteableType.value.filter(item => item !== type);
+  } else if (!noteableType.value.includes(type)) {
+    noteableType.value.push(type);
+  }
+  query.value.noteableType = noteableType.value.length ? noteableType.value : ['none'];
+  noteList.value = [];
+  fetch();
+};
+
 
 
 defineExpose({
@@ -169,23 +174,13 @@ onMounted(async () => {
   }, 1000);
 })
 
-watch(() => filter.value, (value) => {
-  noteList.value = noteStore().entries.filter((note: any) => {
-    let match = note
-    if(!value.showHuddles ){
-       match = match && note.noteable_type !== 'huddle'
-    }
-    if(!value.showOneOnOnes){
-      match = match  &&  note.noteable_type !== 'session'
-    }
-    if(!value.showWinWinReports){
-      match = match  && note.noteable_type !== 'win_win_report'
-    }
-    return match 
-  
-  })
-}, { deep: true })
+watch(() => filter.value.showHuddles, (value) => updateNoteableType('huddle', value));
+watch(() => filter.value.showOneOnOnes, (value) => updateNoteableType('session', value));
 
+watch(() => query.value.search, () => {
+  noteList.value = []
+    fetch()
+})
 
 </script>
 <style lang="scss" scoped>

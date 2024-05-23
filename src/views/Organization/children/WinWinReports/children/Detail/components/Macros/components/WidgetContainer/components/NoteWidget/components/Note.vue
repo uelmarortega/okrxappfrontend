@@ -60,7 +60,7 @@ const note = computed(() =>
   noteStore().entries.find(
     (i) =>
       i.noteable_id == props.noteableId &&
-      i.noteable_type == 'session' &&
+      i.noteable_type == 'win_win_report' &&
       i.privacy == props.privacy &&
       (props.privacy === NotePrivacy.Private ? i.created_by == authStore().user?.user_id : true)
   )

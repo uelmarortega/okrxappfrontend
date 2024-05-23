@@ -50,7 +50,7 @@
   </Modal>
 </template>
 <script setup lang="ts">
-import { computed, onMounted, ref, watch, type PropType } from 'vue';
+import { computed, ref, watch, type PropType } from 'vue';
 
 // common components
 import Modal from '@/components/atomic-design/molecules/Modal.vue'

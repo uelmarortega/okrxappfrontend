@@ -46,7 +46,7 @@ import { useRouter} from 'vue-router'
 import Cookies from 'js-cookie'
 //type
 import type { Note } from '@/types/Note/Note';
-import { noteStore } from '@/stores/note/note';
+import { organizationStore } from '@/stores/organization/organization';
 
 const props = defineProps({
   note:{ 
@@ -70,9 +70,13 @@ const dateNote = computed(() => {
   }
 })
 
+const getSaveOrganization = computed(() => {
+  return organizationStore().entries.find(i => i.organization_id == props.note.organization_id);
+})
+
 function goToHuddle(){
   emit('generalNotesClose')
-  router.push({name: 'huddle.main', params: {huddle_id: props.note.noteable_id}})
+  router.push({name: 'huddle.main', params: {huddle_id: props.note.noteable_id, uuid: getSaveOrganization.value?.uuid}})
   Cookies.set('note_huddle_privacy', props.note.privacy)
     noteStore().redirectedFromGeneralNotes = true
 

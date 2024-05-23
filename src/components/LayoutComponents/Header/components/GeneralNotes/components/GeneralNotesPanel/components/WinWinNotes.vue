@@ -45,6 +45,7 @@ import { Dropdown, ListGroup, ListGroupItem } from 'flowbite-vue'
 import { useRouter } from 'vue-router'
 //type
 import type { Note } from '@/types/Note/Note';
+import { organizationStore } from '@/stores/organization/organization';
 
 const props = defineProps({
   note:{ 
@@ -68,10 +69,14 @@ const dateNote = computed(() => {
   }
 })
 
+const getSaveOrganization = computed(() => {
+  return organizationStore().entries.find(i => i.organization_id == props.note.organization_id);
+})
+
 
 function goToWinWin(){
   emit('generalNotesClose')
-  router.push({ name: 'win_win_report.huddle_statistics', params: { win_win_report_id: props.note.noteable_id } })
+  router.push({ name: 'win_win_report.huddle_statistics', params: { uuid: getSaveOrganization.value?.uuid, win_win_report_id: props.note.noteable_id } })
 }
 </script>
 <style lang="scss" scoped>
