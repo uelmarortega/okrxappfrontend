@@ -5,7 +5,7 @@
     </div>
     <div class="ml-auto flex items-center">
       <div class="text-gray-600 text-sm text-center cursor-pointer" @click="setToDefault"
-        v-tippy="'Set to default layout'" v-if="!isDefaultLayout">
+        v-tippy="'Set to default layout and widgets'" v-if="!isDefaultLayout">
         <Fa :icon="['fal', 'undo']" class="fa-lg cursor-pointer mr-1" />
       </div>
       <div class="mr-1">
@@ -24,6 +24,12 @@
     </div>
   </div>
 
+  <div class="spinner-overlay" v-if="isDeletingLayout">
+    <Spinner size="10" />
+    <div>
+      <h2 class="text-lg font-medium ml-2">Reverting Layout...</h2>
+    </div>
+  </div>
 
 
   <div class="p-3 pt-0">
@@ -82,6 +88,7 @@ import { useRoute } from 'vue-router'
 import { Button } from 'flowbite-vue'
 import { Spinner } from 'flowbite-vue';
 import Cookies from 'js-cookie'
+import Swal from 'sweetalert2'
 
 // store
 import { dashboardSettingStore } from '@/stores/dashboard/dashboard_setting'
@@ -112,6 +119,7 @@ const currentRoute: any = computed(() => {
 })
 const savingLayout = ref(false)
 const savingWidgets = ref(false)
+const isDeletingLayout = ref(false)
 const form = ref<Form>(
   new Form({
     layout: JSON.stringify({
@@ -152,6 +160,43 @@ const form = ref<Form>(
   })
 )
 
+const originalLayoutAndWidget = ref({
+  layout: JSON.stringify({
+    "tag": "Layout",
+    "children": [
+      {
+        "tag": "Row",
+        "children": [
+          {
+            "tag": "Column",
+            "properties": { "cols": 3 },
+            "children": [
+              { "tag": "WinWins", "preferences": { "expanded": true } },
+              { "tag": "Attendances", "preferences": { "expanded": true } },
+            ],
+          },
+          {
+            "tag": "Column",
+            "properties": { "cols": 6 },
+            "children": [
+              { "tag": "Scoreboards", "preferences": { "expanded": true } },
+            ],
+          },
+          {
+            "tag": "Column",
+            "properties": { "cols": 3 },
+            "children": [
+              { "tag": "Activities", "preferences": { "expanded": true } },
+              { "tag": "Priorities", "preferences": { "expanded": true } },
+            ],
+          },
+        ],
+        "preferences": { "expanded": true }
+      }
+    ]
+  }),
+})
+
 const formWidgets = ref<Form>(
   new Form({
     winWins: true,
@@ -166,7 +211,8 @@ const parsedLayout = computed(() => {
   return JSON.parse(form.value.layout);
 });
 
-const isDefaultLayout = computed(() => dashboardSettingStore().currentUserLayout == '3-6-3')
+const isDefaultLayout = computed(() => JSON.stringify(originalLayoutAndWidget.value.layout) == JSON.stringify(form.value.layout))
+
 function handleSorted(event: any, colIndex: number) {
   // Assuming the first row is what we are dealing with, adjust as necessary
   parsedLayout.value.children[0].children[colIndex].children = event;
@@ -276,7 +322,7 @@ async function fetch() {
   isLoading.value = true
   await dashboardSettingStore().fetchUserDashboardSettings({}).then((data: any) => {
     isLoading.value = false
-    //checking if user has setting, if not the save the default
+    //checking if user has setting, if not then save the default
     if (!data) {
       saveDefaultSetting()
     } else {
@@ -307,10 +353,35 @@ async function saveDefaultSetting() {
   })
 }
 
-function setToDefault() {
+function restoreDefault() {
+  form.value.layout = originalLayoutAndWidget.value.layout
   changeLayout('3-6-3')
 }
 
+function setToDefault() {
+  Swal.fire({
+    title: `Are you sure?`,
+    text: 'You are about to reset your desk layout to default. Your customizations will be lost.',
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: '#3085d6',
+    cancelButtonColor: '#d33',
+    confirmButtonText: 'Confirm',
+    showLoaderOnConfirm: true,
+    allowOutsideClick: () => !Swal.isLoading(),
+    preConfirm: () => {
+      restoreDefault()
+    }
+  }).then((result) => {
+    if (result.isConfirmed) {
+      Swal.close()
+
+      setTimeout(() => {
+        toast.success('Your dashboard layout and widgets has been successfully reset to default.')
+      }, 1000)
+    }
+  })
+}
 onMounted(() => {
   fetch()
 })
