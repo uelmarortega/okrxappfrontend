@@ -8,34 +8,41 @@
         <ButtonGroup v-model="view" :options="dateOptions" size="sm" />
       </div>
     </div>
-    <div v-if="upcomingActivities.length > 0">
-      <div class="border bg-white w-full rounded mb-2" v-for="(selectedDate, index) in upcomingActivities" :key="index">
-        <div class="flex">
-          <div class="w-[25%] p-2 border-r">
-            <div class="text-primary font-medium">{{ formattedDateFrequency(selectedDate) }}</div>
 
-            <div class="text-sm">
-              <div v-if="selectedDate.is_recurring">
-                {{ getFrequencyString(selectedDate) }}
+    <div class="p-3" v-if="isLoading">
+      <LoaderPlaceholder />
+    </div>
+    <div v-else>
+      <div v-if="upcomingActivities.length > 0">
+        <div class="border bg-white w-full rounded mb-2" v-for="(selectedDate, index) in upcomingActivities"
+          :key="index">
+          <div class="flex">
+            <div class="w-[25%] p-2 border-r">
+              <div class="text-primary font-medium">{{ formattedDateFrequency(selectedDate) }}</div>
+              <div class="text-sm">
+                <div v-if="selectedDate.is_recurring">
+                  {{ GetFrequencyString(selectedDate) }}
+                </div>
+                <div v-else>
+                  <span>Once on {{ formattedNoRecurring(selectedDate) }}</span>
+                </div>
               </div>
-              <div v-else>
-                <span>Once on {{ formattedNoRecurring(selectedDate) }}</span>
-              </div>
+
+              <span class="text-gray-600 text-base" v-tippy="getZonedTimeToUtcString(selectedDate)">
+                {{ useDateFormatter().formatDate(getZonedTimeToUtc(selectedDate, selectedDate.start_time), 'h:mm a') }}
+              </span>
             </div>
-
-            <span class="text-gray-600 text-base" v-tippy="getZonedTimeToUtcString(selectedDate)">
-              {{ useDateFormatter().formatDate(getZonedTimeToUtc(selectedDate, selectedDate.start_time), 'h:mm a') }}
-            </span>
-          </div>
-          <div class="w-[75%] p-2">
-            <div class="text-gray-700 mb-1 font-semibold">{{ selectedDate.title }}</div>
-            <!-- @vue-ignore -->
-            <MembersListView :schedule="selectedDate" :view="view" />
+            <div class="w-[75%] p-2">
+              <div class="text-gray-700 mb-1 font-semibold">{{ selectedDate.title }}</div>
+              <!-- @vue-ignore -->
+              <MembersListView :schedule="selectedDate" :view="view" />
+            </div>
           </div>
         </div>
       </div>
+      <div v-else class="border text-gray-600 p-2 text-base text-center">No Upcoming Activities</div>
+
     </div>
-    <div v-else class="border text-gray-600 p-2 text-base text-center">No Upcoming Activities</div>
   </div>
 </template>
 
@@ -50,7 +57,7 @@ import { scheduleStore } from '@/stores/schedule/schedule'
 // libs
 import getZonedTimeToUtcString from '@/lib/Schedule/GetZonedTimeToUtcString';
 import getZonedTimeToUtc from '@/lib/Schedule/GetZonedTimeToUtc';
-import getFrequencyString from '@/lib/Schedule/GetFrequencyString';
+import GetFrequencyString from '@/lib/Schedule/GetFrequencyString'
 
 // types
 import type { User } from '@/types/User/User'
@@ -60,6 +67,7 @@ import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 
 // common components
 import ButtonGroup from '@/components/atomic-design/atoms/ButtonGroups.vue'
+import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
 
 // relative components
 import MembersListView from './members/index.vue'
@@ -77,6 +85,7 @@ interface SelectedDate {
   start_time: string;
   title: string;
   is_recurring: boolean,
+  scheduleable_id: number,
 }
 
 const view = ref('today')

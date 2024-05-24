@@ -1,6 +1,6 @@
 <template>
   <div>
-    <Accordion title="TaskPriorities">
+    <Accordion title="Task Priorities">
       <div class="space-y-2 w-full py-4">
         <label for="huddle" class="text-sm leading-normal text-gray-700 font-bold">
           Select Huddle

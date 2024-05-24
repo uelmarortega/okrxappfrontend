@@ -1,25 +1,17 @@
 <template>
-  <div v-if="user" class="border bg-white w-full rounded p-2 pl-3">
-    <div class="flex items-center">
-      <div class="">
-        <UserAvatar :user="user" :size="avatarSize" />
-      </div>
-      <div class="ml-3 h-[42px]">
-        <div class="">
-          <div class=" w-full flex items-center">
-            <div class="font-medium grow text-ellipsis whitespace-nowrap">
-              {{ user.profile?.full_name + ` (Me)` }}
-              <Fa :icon="['fas', 'crown']" class="text-warning" />
-            </div>
-          </div>
-        </div>
-        <div class="">
-          <div class="grow text-slate-400 text-[.7rem] relative">
-            <div class="flex items-center">
-              <div class=" text-ellipsis whitespace-nowrap overflow-hidden w-[160px]"
-                v-tippy="{ content: `${user.profile?.role || 'Unassigned'}`, placement: 'top' }">
-                {{ user.profile?.role || 'Unassigned' }}
-              </div>
+  <div v-if="user"
+    class="border bg-white items-center ease-in-out duration-100 relative shadow-md rounded p-2 pl-3 mb-2 cursor-pointer">
+    <div class="">
+      <div class="grow relative h-[42px]">
+        <div class="w-full flex items-center">
+          <UserAvatar :user="user" :size="avatarSize" />
+          <div class="font-medium grow text-ellipsis whitespace-nowrap overflow-hidden ml-2"
+            v-tippy="{ content: `${user.profile?.full_name}`, placement: 'top' }">
+            {{ user.profile?.full_name + ` (Me)` }}
+            <Fa :icon="['fas', 'crown']" class="text-warning ml-1" />
+            <div class="grow text-slate-400 text-[.7rem] relative text-ellipsis whitespace-nowrap overflow-hidden"
+              v-tippy="{ content: `${user.profile?.role || 'Unassigned'}`, placement: 'top' }">
+              {{ user.profile?.role || 'Unassigned' }}
             </div>
           </div>
         </div>
