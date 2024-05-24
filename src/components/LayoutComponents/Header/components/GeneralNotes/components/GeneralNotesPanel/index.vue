@@ -22,6 +22,7 @@
           <div v-if="isChecked">
             <div v-if="hasKeepNotes">
               <div v-for="note in noteList" :key="note.note_id">
+                {{note.noteable_type}}
                 <HuddleNotes :note="note" v-if="note.noteable_type === 'huddle'" @generalNotesClose="onClick=false" />
                 <OneOnOneNotes :note="note" v-if="note.session && note.session.sessionable_type === 'one_on_one'" />
               </div>
@@ -97,7 +98,7 @@ useInfiniteScroll(
 const query = ref<any>({
     search:'',
     created_by: authUserId.value,
-    eager_loads: ['noteable'],
+   // eager_loads: ['noteable'],
 })
 
 async function fetch(page?: number) {
@@ -127,7 +128,7 @@ const handlePrivacyUpdate = (privacy: string) => {
       search:'',
       created_by: authUserId.value,
       noteableType: noteableType.value.length > 0 ? noteableType.value : ['none'],
-      eager_loads: ['noteable'],
+      //eager_loads: ['noteable'],
     }
   }
   noteList.value = []
