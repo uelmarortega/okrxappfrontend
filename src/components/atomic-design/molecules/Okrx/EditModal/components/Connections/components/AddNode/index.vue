@@ -76,7 +76,7 @@ const selectedscoreboard = computed(() => {
 })
 
 const isDisableSubmitButton = computed(() => {
-  return form.value.recipient_id === null || localSelectedscoreboard.value === null
+  return form.value.recipient_id === null 
 })
 
 const unickZoom = computed(() => {
