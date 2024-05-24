@@ -14,10 +14,21 @@
   </div>
 </template>
 <script setup lang="ts">
+// npm dependencies
+import { useRoute } from 'vue-router'
+import { useRouter } from 'vue-router';
+import { computed, ref, type PropType } from 'vue';
+
 // common components
 import OkrxCommentModal from '@/components/atomic-design/molecules/Okrx/OkrxCommentModal/index.vue'
 import type { Okrx } from '@/types/Okrx/Okrx';
-import { computed, ref, type PropType } from 'vue';
+
+//store 
+import { okrxDisplayStore } from '@/stores/okrx/okrx_display';
+//enum
+import Model from '@/enum/modules/Model';
+import OkrxDisplayType from '@/enum/modules/okrx/OkrxDisplayType';
+
 
 const props = defineProps({
   okrx: {
@@ -26,6 +37,9 @@ const props = defineProps({
   },
 })
 
+const route = useRoute()
+const router = useRouter()
+
 const okrxCommentModal = ref<InstanceType <typeof OkrxCommentModal>>()
 
 // computed
@@ -33,10 +47,24 @@ const unreadChatsCount = computed(() => {
   return props.okrx.unread_chats_count > 5 ? '5+' : props.okrx.unread_chats_count
 })
 
+const currentRoute: any = computed(() => {
+  return route
+})
+
+const emits = defineEmits(['showComments'])
+
+const checkTopLevelOkrx = computed(() => okrxDisplayStore().entries.find(i => i.okrx_id === props.okrx.okrx_id &&
+  i.okrx_displayable_type === Model.Huddle &&
+  i.type === OkrxDisplayType.TopLevelOkr)
+)
+
 // functions
 function showComments() {
-  if (okrxCommentModal.value) {
+  if (okrxCommentModal.value && (currentRoute.value.name !== 'huddle.main.okrxs' || checkTopLevelOkrx.value)) {
     okrxCommentModal.value.show()
+  }else{
+    router.push({query: { sub: 'comment' } })
+    emits('showComments')
   }
 }
 </script>

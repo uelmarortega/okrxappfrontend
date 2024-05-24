@@ -62,6 +62,11 @@
           </div>
         </div>
 
+        <div v-tippy="'Export 1on1 Session'" class="ml-3 cursor-pointer" @click="exportSession"
+          v-if="session.status != 'missed'">
+          <Fa :icon="['fal', 'download']"></Fa>
+        </div>
+
         <dropdown v-if="isAuthAbleToDelete" text="Bottom" placement="left" class="ml-3 z-20">
           <template #trigger>
             <span class="cursor-pointer px-1">
@@ -88,6 +93,7 @@
 import { computed, type PropType } from 'vue'
 import { parseISO, format } from 'date-fns'
 import { Dropdown, ListGroup, ListGroupItem } from 'flowbite-vue'
+import { useRouter } from 'vue-router'
 
 // types
 import type { Session } from '@/types/Session/Session'
@@ -112,6 +118,7 @@ const props = defineProps({
 })
 
 const emits = defineEmits(['removed'])
+const router = useRouter()
 
 // computed
 const isAuthAbleToDelete = computed(() => {
@@ -155,6 +162,17 @@ function remove() {
       emits('removed')
     }
   })
+}
+
+function exportSession() {
+  setTimeout(() => {
+    const newParams = { one_on_one_id: props.session.sessionable_id };
+    const newQuery = { session_date: props.session.session_date };
+    const newRouteUrl = router.resolve({ name: 'one_on_one.export_preview', params: newParams, query: newQuery }).href;
+
+    // Open the new route in a new tab
+    window.open(newRouteUrl, '_blank');
+  }, 500);
 }
 
 </script>

@@ -1,7 +1,7 @@
 <template>
   <router-link v-if="to" :to="to" 
     v-slot="{ isActive, href, navigate, route }">
-    <a v-bind="$attrs" :class="variantClass + ' ' + sizeClass + ' ' + (isActive ? activeClass : '')">
+    <a class="inline-block" v-bind="$attrs" :class="variantClass + ' ' + sizeClass + ' ' + (isActive ? activeClass : '')">
       <slot :isActive="isActive" :href="href" :navigate="navigate" :route="route"></slot>
     </a>
   </router-link>

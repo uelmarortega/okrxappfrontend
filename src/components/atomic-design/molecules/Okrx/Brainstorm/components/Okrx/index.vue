@@ -10,7 +10,7 @@
 
     <XFactorsVue ref="xFactorsVue" v-if="isXFactorsVisible && !hideXfactors" :xFactors="xFactors"
       :okrxableId="okrx.okrxable_id" :okrxableType="okrx.okrxable_type" :parentId="okrx.okrx_id" :readOnly="readOnly"
-      :mode="mode" :displayable="displayable" />
+      :mode="mode" :displayable="displayable" @showComments="handleXFactorShowComment" />
   </div>
 </template>
 <script setup lang="ts">
@@ -53,10 +53,13 @@ const props = defineProps({
     type: Boolean
   },
   mode: {
-    type: String as PropType<'okrx' | 'okrx-display-team' | 'okrx-display-user'>,
+    type: String as PropType<'okrx' | 'okrx-display-team' | 'okrx-display-user' | 'parked-okrx'>,
     default: 'okrx'
   },
 })
+
+//emit
+const emits = defineEmits(['showComments','restored'])
 
 // state
 const isKeyResultVisible = ref(false)
@@ -71,7 +74,8 @@ const xFactors = computed(() => {
   return okrxStore()
     .entries.filter(
       (entry: any) => {
-        let match = entry.type == 'xfactor' && entry.parent_id == okrxId.value
+        let match = entry.type == 'xfactor' && entry.parent_id == okrxId.value &&
+        entry.okrxable_type == props.okrx.okrxable_type
 
         if (props.stateFilter) {
           match = match && props.stateFilter(entry)
@@ -105,6 +109,10 @@ function showXFactors() {
 }
 function handleEnter() {
   showXFactors()
+}
+
+function handleXFactorShowComment(okrxId:number) {
+  emits('showComments',okrxId)
 }
 
 watch(

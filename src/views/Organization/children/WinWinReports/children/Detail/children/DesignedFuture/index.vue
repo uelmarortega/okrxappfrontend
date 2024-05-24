@@ -1,12 +1,15 @@
 <template>
-  <div class="absolute w-full min-h-full bg-white rounded border flex flex-col">
+  <div class="w-full min-h-full bg-white rounded border flex flex-col" :class="{ 'absolute': !isExport }">
     <div class="border-b p-3 flex">
       <div class="font-semibold text-lg">Designed Future</div>
     </div>
     <div class="relative grow p-4">
-      <Note class="mb-3" title="What is your 3 year career goal?" type="three_year_career_goal" :winWinReport="winWinReport" />
+      <Note class="mb-3" title="What is your 3 year career goal?" type="three_year_career_goal"
+        :winWinReport="winWinReport" />
       <Note class="mb-3" title="What is your salary goal? by when?" type="salary_goal" :winWinReport="winWinReport" />
-      <Note class="mb-3" :title="`What are you currently not doing that you would like to do to add value to the growth of ${organizationName} to help us help you reach your goals?`" type="value_add" :winWinReport="winWinReport" />
+      <Note class="mb-3"
+        :title="`What are you currently not doing that you would like to do to add value to the growth of ${organizationName} to help us help you reach your goals?`"
+        type="value_add" :winWinReport="winWinReport" />
     </div>
   </div>
 </template>
@@ -25,7 +28,10 @@ defineProps({
   winWinReport: {
     type: Object as PropType<WinWinReport>,
     required: true
-  }
+  },
+  isExport: {
+    type: Boolean
+  },
 })
 
 // computed
