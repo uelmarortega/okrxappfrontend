@@ -2,6 +2,7 @@
   <div>
     <LoaderPlaceholder v-if="!isLoaded" />
     <div v-else>
+      <ClientPocTsdFeedbackForm class="mb-3" v-if="winWinClientPoc" :winWinClientPoc="winWinClientPoc" :winWinReport="winWinReport" />
       <TsdFeedbackForm
         class="mb-3"
         :tsd-feedback-form="tsd_feedback_form"
@@ -21,12 +22,14 @@ import type { WinWinReport } from '@/types/WinWinReport/WinWinReport'
 
 // stores
 import { tsdFeedbackFormStore } from '@/stores/tsd_feedback/tsd_feedback_form'
+import { winWinClientPocStore } from '@/stores/win_win/win_win_client_poc'
 
 // common components
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
 
 // relative components
 import TsdFeedbackForm from './components/TsdFeedbackForm/index.vue'
+import ClientPocTsdFeedbackForm from './components/ClientPocTsdFeedbackForm/index.vue'
 
 const props = defineProps({
   winWinReport: {
@@ -44,6 +47,7 @@ const tsdFeedbackForms = computed(() =>
     (entry) => entry.tsd_feedback_id === props.winWinReport.tsd_feedback_id
   )
 )
+const winWinClientPoc = computed(() => winWinClientPocStore().entries.find(i => i.win_win_report_id === props.winWinReport.win_win_report_id))
 
 // methods
 async function fetch() {

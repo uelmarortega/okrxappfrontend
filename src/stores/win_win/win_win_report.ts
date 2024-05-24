@@ -8,6 +8,7 @@ import type { WinWinReport } from '@/types/WinWinReport/WinWinReport'
 import { tsdFeedbackStore } from '../tsd_feedback/tsd_feedback'
 import { scheduleStore } from '../schedule/schedule'
 import { coreValueRatingStore } from '../core_value/core_value_rating'
+import { winWinClientPocStore } from './win_win_client_poc'
 
 // composables
 import useDateNavigation from '@/composables/utils/OneOnOne/useDateNavigation'
@@ -49,6 +50,9 @@ export const winWinReportStore = defineStore('win_win_report', () => {
       }
       if (win_win_report.core_value_ratings) {
         coreValueRatingStore().merge(win_win_report.core_value_ratings)
+      }
+      if (win_win_report.win_win_client_poc) {
+        winWinClientPocStore().insert(win_win_report.win_win_client_poc)
       }
     }
   })
