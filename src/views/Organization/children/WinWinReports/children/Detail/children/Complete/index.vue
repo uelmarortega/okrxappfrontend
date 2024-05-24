@@ -1,7 +1,8 @@
 <template>
   <div class="absolute w-full h-full bg-white rounded border flex flex-col">
     <div class="border-b p-3">
-      <div class="font-semibold text-lg">{{ shouldScheduleNextWinWin ? 'Schedule Next WIN:WIN Review' : 'Complete WIN:WIN Review'
+      <div class="font-semibold text-lg">{{
+        shouldScheduleNextWinWin ? 'Schedule Next WIN:WIN Review' : 'Complete WIN:WIN Review'
       }}
       </div>
     </div>
@@ -183,7 +184,10 @@ const form = ref(new Form({
     ownership: 'individual',
   },
 
-  call_to_action_format: 'textarea'
+  call_to_action_format: 'textarea',
+  is_win_win_recurring: false,
+  recurrences: [],
+  recurrences_format: null, // specific_dates, 1-3-5
 }))
 const menuItems = ref([
   {
@@ -355,7 +359,7 @@ function fetchTemplates() {
         templates.data[0].tsd_feedback_forms.map((feedback_form: any) => {
           if (feedback_form.is_auto_assign_facilitator || feedback_form.is_auto_assign_member) {
             let user
-            
+
             if (feedback_form.is_auto_assign_facilitator) {
               user = userStore().entries.find((user: any) => user.user_id === props.winWinReport.facilitator_id)
             } else if (feedback_form.is_auto_assign_member) {
