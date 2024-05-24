@@ -34,7 +34,7 @@
               Leadership Coach
             </label>
             <SearchSelect ref="coachSelect" label="Coach" 
-              @selectedItem="handleSelectCoach" @clearItem="handleRemoveCoach" :form="form" field="coach_id" 
+              @selectedItem="handleSelectCoach" @clearItem="handleRemoveCoach" :form="form" field="coach_id"
             />            
           </div>
         </div>
@@ -156,7 +156,6 @@ onMounted(() => {
   }
 
   if(props.form.coach) {
-    console.log('coach', props.form.coach)
     coachSelect.value?.select(props.form.coach)
   }
 
