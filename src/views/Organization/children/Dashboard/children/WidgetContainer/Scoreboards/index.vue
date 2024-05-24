@@ -7,23 +7,22 @@
             <div class="">
               <AccordionScoreboard title="By Individual" :description="'OKRx Scoreboard User'" :item="1">
                 <div class="space-y-4">
-                  <div class="flex">
-                    <ScoreboardUser :current_member="current_member" />
-                  </div>
+                  <ScoreboardUser :current_member="current_member" />
                 </div>
               </AccordionScoreboard>
             </div>
             <div class="border-b my-3"></div>
             <div>
-              <AccordionScoreboard title="By Huddle Group" :item="huddleLength"
+              <AccordionScoreboard title="By Huddle Group" :item="huddleCount"
                 :description="'List of huddles you belong to'">
                 <div class="space-y-4">
                   <div class="p-3" v-if="isLoading">
                     <LoaderPlaceholder />
                   </div>
                   <div>
-                    <HuddleGroup :current_member="current_member" @huddle-count="huddleCount" @is-loading="checkLoading"
-                      @huddle-selected="huddleSelected" />
+                    <HuddleGroup :current_member="current_member" :huddleItems="huddleItems" :is-loading="isLoading"
+                      :huddle-count="huddleCount" @huddle-selected="huddleSelected"
+                      :on-load-huddle="activeHuddle?.huddle_id" />
                   </div>
                 </div>
               </AccordionScoreboard>
@@ -41,7 +40,7 @@
                 </div>
               </div>
             </div>
-            <div v-if="isActiveHuddleLoad">
+            <div v-if="isActiveHuddleLoad || isSelectedLoading">
               <div class="py-4" v-show="selectedOptions.reference">
                 <div>
                   <span class="text-sm"> Reference Scoreboards </span>
@@ -94,25 +93,22 @@ import OkrxDisplayType from '@/enum/modules/okrx/OkrxDisplayType'
 
 //types
 import type { User } from '@/types/User/User';
-// import type { Huddle } from '@/types/Huddle/Huddle';
 
 // store
 import { sessionStore } from '@/stores/session/session'
+import { huddleStore } from '@/stores/huddle/huddle';
 
 // common components
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
 import Accordion from '../components/Accordion.vue'
 import OkrxDisplays from '@/components/atomic-design/molecules/Okrx/OkrxDisplays/index.vue'
 
-
-// import RetiredOkrxs from './components/RetiredOKRx.vue'
-
 // relative components
 import AccordionScoreboard from './components/AccordionScoreboard.vue'
 import ScoreboardUser from './components/User.vue'
 import HuddleGroup from './components/HuddleGroup.vue'
 
-defineProps({
+const props = defineProps({
   current_member: {
     type: Object as PropType<User>,
     default: null
@@ -128,36 +124,62 @@ const selectedOptions = ref({
 interface ActiveHuddle {
   huddle_id: number,
 }
-const huddleLength = ref()
-const isLoading = ref(false)
 
+const huddleCount = ref(0)
+const isLoading = ref(false)
+const isSelectedLoading = ref(false)
 const activeHuddle = ref<ActiveHuddle>()
 const isActiveHuddleLoad = ref(false)
 
+const huddleItems = ref<any[]>([])
 
-function huddleCount(item: any) {
-  huddleLength.value = item
-}
-
-function checkLoading(loading: any) {
-  isLoading.value = loading
-
-  setTimeout(() => {
+const fetch = () => {
+  isLoading.value = true
+  huddleStore().get({
+    params: {
+      user_id: props.current_member.user_id, eager_loads: [
+        'huddleUsers.user.profile',
+        'huddleUsers.user.birdProfile',
+        'huddleUsers.user.loveLanguage',
+        'huddleUsers.user.latestUserLeave',
+        'videoRoom',
+        'todaysSession.stopwatch',
+        'latestSession.stopwatch',
+        'schedule',
+        'department'
+      ],
+      eager_load_counts: [
+        'unreadChats'
+      ],
+      use_fetch_history: true
+    }
+  }).then((data) => {
+    huddleItems.value = data.data
+    activeHuddle.value = huddleItems.value.length > 0 ? huddleItems.value[0] : null
     isLoading.value = false
-  }, 300)
+    huddleCount.value = huddleItems.value.length
+
+
+    setTimeout(() => {
+      isActiveHuddleLoad.value = true
+    }, 1000)
+
+  })
 }
 
 function huddleSelected(huddle: any) {
-
   activeHuddle.value = huddle
-  isActiveHuddleLoad.value = false
+  isSelectedLoading.value = true
+
   setTimeout(() => {
-    isActiveHuddleLoad.value = true
+    isSelectedLoading.value = false
   }, 1000)
 }
 
-
 onMounted(() => {
+
+  fetch()
+
   const savedOptions = Cookies.get('widget_scoreboards_types')
   if (savedOptions) {
     selectedOptions.value = JSON.parse(savedOptions)

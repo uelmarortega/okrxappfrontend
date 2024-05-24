@@ -32,7 +32,6 @@ import { winWinReportStore } from '@/stores/win_win/win_win_report';
 import Accordion from '../components/Accordion.vue'
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
 
-
 // relative components
 import WinWinAgreements from './components/WinWinAgreements.vue'
 
