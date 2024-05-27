@@ -20,11 +20,10 @@ import type { TsdFeedback } from '@/types/TsdFeedback/TsdFeedback'
 import type { WinWinClientPoc } from '@/types/WinWinReport/WinWinClientPoc'
 
 // stores
-import { authStore } from '@/stores/auth'
 import { tsdFeedbackFormStore } from '@/stores/tsd_feedback/tsd_feedback_form'
 
-// relative components
-import VTsdFeedbackForm from './components/TsdFeedbackForm/index.vue'
+// common components
+import VTsdFeedbackForm from '@/components/atomic-design/molecules/Tsd/TsdFeedbackForm/index.vue'
 
 const props = defineProps({
   winWinReport: {
