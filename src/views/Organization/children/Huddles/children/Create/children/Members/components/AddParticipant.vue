@@ -58,11 +58,10 @@
 //components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 import { Spinner } from 'flowbite-vue'
-import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
-import type { PerfectScrollbarExpose } from 'vue3-perfect-scrollbar';
+import { type PerfectScrollbarExpose, PerfectScrollbar } from 'vue3-perfect-scrollbar'
 
 //utils
-import { computed, nextTick, ref, onUnmounted, onMounted } from 'vue'
+import { computed, nextTick, ref, onUnmounted } from 'vue'
 import { userStore } from '@/stores/user'
 import { onClickOutside, useDebounceFn } from '@vueuse/core'
 
@@ -99,14 +98,6 @@ const isLoading = ref(false)
 const isLoaded = ref(false)
 
 const user_input = ref<HTMLInputElement | null>(null)
-
-onMounted(() => {
-  if (scrollbar.value) {
-    console.log('scrollbar', scrollbar.value.ps?.settings);
-  } else {
-    console.log('no scrollbar found')
-  }
-})
 
 onUnmounted(() => {
   users.value = []
