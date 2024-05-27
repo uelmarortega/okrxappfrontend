@@ -195,6 +195,7 @@ function fetch() {
         'latestSession',
         'tsdFeedback',
         'schedule',
+        'winWinClientPoc.user',
       ],
       eager_load_counts: ['child'],
     })

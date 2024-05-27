@@ -12,6 +12,7 @@ definitions:
           - node_modules/**
     - step: &build
         name: Build
+        size: 2x
         script:
           - export NODE_OPTIONS=--max-old-space-size=6144
           - cp .env.pipeline .env

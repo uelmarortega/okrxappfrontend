@@ -1,10 +1,13 @@
 <template>
   <div>
     <div v-if="isAuthReviewer">
+      <!-- client POC rating -->
+    <ValueRating v-if="winWinClientPoc && hasWinWinClientPocRating" class="mb-3" readOnly  :raterId="winWinClientPoc.win_win_client_poc_id" raterType="win_win_client_poc" :winWinReport="winWinReport" :winWinClientPoc="winWinClientPoc" />
+    
       <ValueRating readOnly notExpanded notDisplayedWithoutResponse class="mb-3" v-for="user in relevantUsers"
-        :key="user.user_id" :user="user" :winWinReport="winWinReport" />
+        :key="user.user_id" :user="user" :winWinReport="winWinReport" :raterId="user.user_id" raterType="user" />
     </div>
-    <ValueRating ref="authValueRating" class="mb-3" v-if="auth" :user="auth" :winWinReport="winWinReport" />
+    <ValueRating ref="authValueRating" class="mb-3" v-if="auth" :user="auth" :winWinReport="winWinReport" :raterId="auth.user_id" raterType="user" />
   </div>
 </template>
 
@@ -22,7 +25,8 @@ import { coreValueRatingStore } from '@/stores/core_value/core_value_rating';
 import { userStore } from '@/stores/user';
 
 // common components
-import ValueRating from './components/ValueRating/index.vue'
+import ValueRating from '@/components/atomic-design/molecules/Tsd/ValueRating/index.vue'
+import { winWinClientPocStore } from '@/stores/win_win/win_win_client_poc';
 
 const props = defineProps({
   winWinReport: {
@@ -50,6 +54,12 @@ const relevantUsers = computed(() => userStore().entries
     return a.first_core_value_rating?.created_at.localeCompare(b.first_core_value_rating?.created_at)
   })
 )
+const winWinClientPoc = computed(() => winWinClientPocStore().entries.find(i => i.win_win_report_id == props.winWinReport.win_win_report_id))
+const hasWinWinClientPocRating = computed(() => {
+  if (!winWinClientPoc.value) return false
+
+  return coreValueRatingStore().entries.some(i => i.rater_id == winWinClientPoc.value?.win_win_client_poc_id && i.rater_type == 'win_win_client_poc' && i.core_value_ratingable_id == props.winWinReport.win_win_report_id && i.core_value_ratingable_type == 'win_win_report')
+})
 
 onBeforeRouteLeave(async (to, from, next) => {
   if (authValueRating.value?.isUnsaved) {
