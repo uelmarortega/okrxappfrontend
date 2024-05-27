@@ -46,8 +46,16 @@ const props = defineProps({
 const isLoading = ref(false)
 
 const nextWinWinReport = computed(() => {
-  return winWinReportStore().entries.filter((i) => i.user_id == props.current_member.user_id)[0]
-})
+  const sortedEntries = winWinReportStore().entries.sort((a, b) => {
+    const dateA: any = new Date(a.schedule.start_date);
+    const dateB: any = new Date(b.schedule.start_date);
+    return dateA - dateB;
+  });
+
+  const userEntries = sortedEntries.filter(i => i.user_id === props.current_member.user_id);
+
+  return userEntries[0]; // or userEntries[0] if you want the first entry for the user
+});
 
 onMounted(() => {
   isLoading.value = true

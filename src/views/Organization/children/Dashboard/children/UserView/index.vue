@@ -5,7 +5,7 @@
     </div>
     <div class="ml-auto flex items-center">
       <div class="text-gray-600 text-sm text-center cursor-pointer" @click="setToDefault"
-        v-tippy="'Set to default layout and widgets'" v-if="!isDefaultLayout">
+        v-tippy="'Reset back to default layout and widgets'" v-if="!isDefaultLayout">
         <Fa :icon="['fal', 'undo']" class="fa-lg cursor-pointer mr-1" />
       </div>
       <div class="mr-1">
@@ -17,20 +17,12 @@
     </div>
   </div>
 
-  <div class="spinner-overlay" v-if="savingLayout || savingWidgets">
+  <div class="spinner-overlay z-50" v-if="savingLayout || savingWidgets">
     <Spinner size="10" />
     <div>
       <h2 class="text-lg font-medium ml-2">Saving...</h2>
     </div>
   </div>
-
-  <div class="spinner-overlay" v-if="isDeletingLayout">
-    <Spinner size="10" />
-    <div>
-      <h2 class="text-lg font-medium ml-2">Reverting Layout...</h2>
-    </div>
-  </div>
-
 
   <div class="p-3 pt-0">
     <div class="gap-4 item dashboard-widget grid grid-cols-12">
@@ -236,20 +228,6 @@ function changeLayout(layout: string) {
     // Gather all widgets into a single array
     const allWidgets = widgets.flatMap((column: any) => column.children);
 
-    // formValue.layout = JSON.stringify({
-    //   tag: "Layout",
-    //   children: [{
-    //     tag: "Row",
-    //     children: cols.map((col, index) => ({
-    //       tag: "Column",
-    //       properties: { cols: col },
-    //       children: widgets.children[0].children[index]?.children || [],
-    //     })),
-    //     preferences: { expanded: true }
-    //   }]
-    // });
-
-
     // Calculate the new layout
     newLayout = {
       tag: "Layout",
@@ -361,7 +339,7 @@ function restoreDefault() {
 function setToDefault() {
   Swal.fire({
     title: `Are you sure?`,
-    text: 'You are about to reset your desk layout to default. Your customizations will be lost.',
+    text: 'You are about to reset your dashboard layout to default. Your customizations will be lost.',
     icon: 'warning',
     showCancelButton: true,
     confirmButtonColor: '#3085d6',
@@ -375,8 +353,9 @@ function setToDefault() {
   }).then((result) => {
     if (result.isConfirmed) {
       Swal.close()
-
+      isDeletingLayout.value = true
       setTimeout(() => {
+        isDeletingLayout.value = false
         toast.success('Your dashboard layout and widgets has been successfully reset to default.')
       }, 1000)
     }
