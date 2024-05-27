@@ -383,8 +383,6 @@ const identifierField = computed(() => {
   return
 })
 
-const oneOnOneCompletionData = ref(0)
-
 function viewAll(isVisible: boolean, type: string) {
   visibility.value = isVisible
   moduleType.value = type
