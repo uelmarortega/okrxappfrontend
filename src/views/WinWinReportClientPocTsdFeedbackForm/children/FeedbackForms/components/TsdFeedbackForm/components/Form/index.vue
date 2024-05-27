@@ -30,19 +30,25 @@ import { Button, Spinner } from 'flowbite-vue'
 
 // stores
 import { formFieldStore } from '@/stores/form/form_field'
+import { formResponseStore } from '@/stores/form/form_response'
+import { winWinClientPocStore } from '@/stores/win_win/win_win_client_poc'
 
 // types
 import type { Form as FormType } from '@/types/Form/Form'
+import type { WinWinClientPoc } from '@/types/WinWinReport/WinWinClientPoc'
+
+// common components
+import FormField from '@/components/atomic-design/molecules/Form/FormField/index.vue'
 
 // relative components
-import FormField from './components/FormField/index.vue'
-import { formStore } from '@/stores/form/form'
-import { formResponseStore } from '@/stores/form/form_response'
 
 const props = defineProps({
   form: {
     type: Object as PropType<FormType>,
     required: true
+  },
+  winWinClientPoc: {
+    type: Object as PropType<WinWinClientPoc>,
   },
   userId: {
     type: Number,
@@ -70,9 +76,18 @@ const formFields = computed(() =>
 )
 const formResponses = computed(() =>
   formResponseStore().entries.filter(
-    (i) =>
-      i.user_id === props.userId &&
-      formFields.value.map((j) => j.form_field_id).includes(i.form_field_id)
+    (i) => {
+        let match = formFields.value.map((j) => j.form_field_id).includes(i.form_field_id)
+
+        if (match) {
+          if (!props.winWinClientPoc) {
+            return i.user_id === props.userId
+          } else {
+            return i.form_responseable_id == props.winWinClientPoc?.win_win_client_poc_id && i.form_responseable_type == 'win_win_client_poc'
+          }
+        }
+        return false
+      }
   )
 )
 const isModified = computed(() => {
@@ -81,7 +96,10 @@ const isModified = computed(() => {
 
 // methods
 async function submit() {
-  await formStore().submitResponse(props.form.form_id, vform.value)
+  vform.value.form_responseable_id = props.winWinClientPoc?.win_win_client_poc_id
+  vform.value.form_responseable_type = 'win_win_client_poc'
+  
+  await winWinClientPocStore().submitFormResponse(props.winWinClientPoc?.uuid || 0, vform.value)
   emits('submitted')
 }
 

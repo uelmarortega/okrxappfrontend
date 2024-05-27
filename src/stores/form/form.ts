@@ -23,7 +23,7 @@ export const formStore = defineStore('form', () => {
     }
   })
 
-  // methods
+  // actions
   function submitResponse(
     form_id: number,
     form: Form,

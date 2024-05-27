@@ -1,5 +1,5 @@
 <template>
-  <div class="h-full relative">
+  <div class="h-full relative bg-gray-100">
     <PerfectScrollbar class="!absolute p-4 w-full h-full">
       <div v-if="winWinReport && isLoaded && isAllowed" class="max-w-[1140px] mx-auto pb-6">
         <div class="text-lg font-semibold py-3">
@@ -8,17 +8,17 @@
         <WinWinReportDetails class="mb-3" :win-win-report="winWinReport" />
 
         <div class="flex justify-center gap-3 mb-5 mt-5">
-          <Button activeClass="!bg-gray-200" :to="{ name: 'tsd_feedback_form.forms' }"
+          <Button activeClass="!bg-gray-200" :to="{ name: 'client_poc_tsd_feedback_form.forms' }"
             variant="light" class="rounded-full">
             Feedback Form
           </Button>
-          <Button activeClass="!bg-gray-200" :to="{ name: 'tsd_feedback_form.value_ratings' }" variant="light"
+          <Button activeClass="!bg-gray-200" :to="{ name: 'client_poc_tsd_feedback_form.value_ratings' }" variant="light"
             class="rounded-full">
             Company Values Rating
           </Button>
         </div>
 
-        <router-view v-if="tsdFeedbackForm && tsdFeedback" :winWinReport="winWinReport" :tsdFeedbackForm="tsdFeedbackForm" :tsdFeedback="tsdFeedback" />
+        <router-view v-if="tsdFeedbackForm && tsdFeedback" :winWinReport="winWinReport" :tsdFeedbackForm="tsdFeedbackForm" :tsdFeedback="tsdFeedback" :winWinClientPoc="winWinClientPoc" />
       </div>
       <UnableToAccessPage v-else-if="isLoaded && !isAllowed" />
     </PerfectScrollbar>
@@ -38,8 +38,8 @@ import { useRoute } from 'vue-router'
 // stores
 import { tsdFeedbackFormStore } from '@/stores/tsd_feedback/tsd_feedback_form'
 import { winWinReportStore } from '@/stores/win_win/win_win_report'
-import { tsdFeedbackFormUserStore } from '@/stores/tsd_feedback/tsd_feedback_form_user'
-import { authStore } from '@/stores/auth'
+import { tsdFeedbackStore } from '@/stores/tsd_feedback/tsd_feedback'
+import { winWinClientPocStore } from '@/stores/win_win/win_win_client_poc'
 
 // common components
 import UnableToAccessPage from '@/components/atomic-design/atoms/UnableToAccessPage.vue'
@@ -47,8 +47,6 @@ import Button from '@/components/atomic-design/atoms/Button.vue'
 
 // relative components
 import WinWinReportDetails from './components/WinWinReportDetails/index.vue'
-import { tsdFeedbackStore } from '@/stores/tsd_feedback/tsd_feedback'
-import { winWinClientPocStore } from '@/stores/win_win/win_win_client_poc'
 
 const route = useRoute()
 
@@ -56,41 +54,23 @@ const route = useRoute()
 const isLoaded = ref(false)
 
 // computed
+const winWinClientPoc = computed(() => winWinClientPocStore().entries.find(i => i.uuid == route.params.uuid.toString()))
 const winWinReport = computed(() =>
   winWinReportStore().entries.find(
-    (i) => i.win_win_report_id == parseInt(route.params.win_win_report_id.toString())
+    (i) => i.win_win_report_id == winWinClientPoc.value?.win_win_report_id
   )
 )
 const tsdFeedback = computed(() => tsdFeedbackStore().entries.find(i => i.tsd_feedback_id === winWinReport.value?.tsd_feedback_id))
 const tsdFeedbackForm = computed(() =>
   tsdFeedbackFormStore().entries.find(
-    (i) => i.tsd_feedback_form_id == parseInt(route.params.tsd_feedback_form_id.toString())
+    (i) => i.tsd_feedback_form_id == winWinClientPoc.value?.tsd_feedback_form_id
   )
 )
-const isAllowed = computed(() =>
-  tsdFeedbackFormUserStore().entries.find(
-    (i) =>
-      i.user_id == authStore().user?.user_id &&
-      i.tsd_feedback_form_id === tsdFeedbackForm.value?.tsd_feedback_form_id
-  ) != null
-)
+const isAllowed = computed(() => true)
 
 // methods
 function fetchWinWinReport() {
-  return winWinClientPocStore().get({
-    params: {
-      eager_loads: [
-        'user.profile',
-        'user.loveLanguage',
-        'user.birdProfile',
-        'facilitator.profile',
-        'schedule',
-        'tsdFeedback.tsdFeedbackForms.tsdFeedbackFormUsers.user.profile',
-        'tsdFeedback.tsdFeedbackForms.form.formFields.formResponses',
-        "coreValueRatings.rater.profile",
-      ]
-    }
-  })
+  return winWinClientPocStore().fetchByUuid(route.params.uuid.toString())
 }
 
 onMounted(async () => {

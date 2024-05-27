@@ -79,7 +79,9 @@ function fetchWinWinReport() {
       'schedule',
       'tsdFeedback.tsdFeedbackForms.tsdFeedbackFormUsers.user.profile',
       'tsdFeedback.tsdFeedbackForms.form.formFields.formResponses',
-      "coreValueRatings.rater.profile",
+      "coreValueRatings.rater",
+      'organization.coreValues',
+      'winWinClientPoc.user.profile'
     ]
   })
 }

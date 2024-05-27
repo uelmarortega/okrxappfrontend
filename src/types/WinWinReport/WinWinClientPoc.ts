@@ -1,5 +1,6 @@
 type WinWinClientPoc = {
   win_win_client_poc_id: number
+  uuid: string
   win_win_report_id: number
   tsd_feedback_form_id: number
   user_id?: number

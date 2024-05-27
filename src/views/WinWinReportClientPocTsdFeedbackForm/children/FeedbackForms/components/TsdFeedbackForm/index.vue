@@ -5,15 +5,16 @@
         <Fa :icon="['fad', 'messages']" />
       </div>
       <div>
-        {{ form?.title }}
+        {{ title || form?.title }}
 
         <div class="text-sm text-gray-500">
           <span v-if="responseDate"> {{ responseDate }} </span>
           <span v-else class="text-gray-500"> -- </span>
         </div>
       </div>
-      <div class="ml-auto px-3" v-if="user">
-        <UserDetails :user="user" />
+      <div class="ml-auto px-3">
+        <ClientPocDetails v-if="winWinClientPoc" :winWinClientPoc="winWinClientPoc" />
+        <UserDetails v-else-if="user" :user="user" />
       </div>
       <div class="px-3">
         <button @click="isExpanded = !isExpanded" class="p-3">
@@ -31,6 +32,7 @@
         :readonly="readonly"
         :form="form"
         :userId="userId"
+        :winWinClientPoc="winWinClientPoc"
       />
       <div v-else>
         <Fa class="text-success mr-3" :icon="['fal', 'circle-check']" /> Your response has been
@@ -48,17 +50,23 @@ import { type PropType, computed, ref, onBeforeMount } from 'vue'
 
 // types
 import type { TsdFeedbackForm } from '@/types/TsdFeedback/TsdFeedbackForm'
+import type { WinWinClientPoc } from '@/types/WinWinReport/WinWinClientPoc'
+
+// composables
+import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 
 // stores
 import { formStore } from '@/stores/form/form'
+import { formResponseStore } from '@/stores/form/form_response'
 import { userStore } from '@/stores/user'
+import { formFieldStore } from '@/stores/form/form_field'
+
+// common components
+import UserDetails from '@/components/atomic-design/molecules/Tsd/UserDetails.vue'
+import ClientPocDetails from '@/components/atomic-design/molecules/Tsd/ClientPocDetails.vue'
 
 // relative components
-import UserDetails from './components/UserDetails.vue'
 import Form from './components/Form/index.vue'
-import { formResponseStore } from '@/stores/form/form_response'
-import { formFieldStore } from '@/stores/form/form_field'
-import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 
 const props = defineProps({
   tsdFeedbackForm: {
@@ -69,9 +77,15 @@ const props = defineProps({
     type: Number,
     required: true
   },
+  winWinClientPoc: {
+    type: Object as PropType<WinWinClientPoc>,
+  },
   readonly: {
     type: Boolean
-  }
+  },
+  title: {
+    type: String
+  },
 })
 
 // states
@@ -91,9 +105,18 @@ const formFields = computed(() =>
 )
 const formResponses = computed(() =>
   formResponseStore().entries.filter(
-    (i) =>
-      i.user_id === props.userId &&
-      formFields.value.map((j) => j.form_field_id).includes(i.form_field_id)
+    (i) => {
+        let match = formFields.value.map((j) => j.form_field_id).includes(i.form_field_id)
+
+        if (match) {
+          if (!props.winWinClientPoc) {
+            return i.user_id === props.userId
+          } else {
+            return i.form_responseable_id == props.winWinClientPoc?.win_win_client_poc_id && i.form_responseable_type == 'win_win_client_poc'
+          }
+        }
+        return false
+      }
   )
 )
 const responseDate = computed(() => {

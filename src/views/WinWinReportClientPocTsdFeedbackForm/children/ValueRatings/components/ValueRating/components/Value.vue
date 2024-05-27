@@ -1,12 +1,12 @@
 <template>
   <tr class="border-b hover:bg-gray-100" :class="validate && !selected ? 'has-error' : ''">
     <td v-tippy="{ content: coreValue.description }" class="border-r border-b text-base py-2 px-4"
-      :id="'core-value-description-' + coreValue.core_value_id + '-' + user.user_id">
+      :id="'core-value-description-' + coreValue.core_value_id + '-' + winWinClientPoc.win_win_client_poc_id">
       {{ coreValue.title }}
     </td>
     <td v-tippy="option.value + ''" v-for="option in options" :key="option.value" class="border-r border-b py-2 px-4">
       <div class="flex justify-center">
-        <Radio :name="'core-value-' + coreValue.core_value_id + '-' + user.user_id" :disabled="disabled"
+        <Radio :name="'core-value-' + coreValue.core_value_id + '-' + winWinClientPoc.win_win_client_poc_id" :disabled="disabled"
           v-model="selected" :value="option.value" />
       </div>
     </td>
@@ -21,6 +21,7 @@ import type { CoreValue } from '@/types/CoreValue/CoreValue';
 
 // common components
 import Radio from '@/components/atomic-design/atoms/Radio.vue'
+import type { WinWinClientPoc } from '@/types/WinWinReport/WinWinClientPoc';
 
 const props = defineProps({
   coreValue: {
@@ -37,8 +38,8 @@ const props = defineProps({
   disabled: {
     type: Boolean,
   },
-  user: {
-    type: Object,
+  winWinClientPoc: {
+    type: Object as PropType<WinWinClientPoc>,
     required: true
   },
 })

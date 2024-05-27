@@ -14,19 +14,8 @@
         </div>
       </div>
       <div class="ml-auto">
-        <div class="flex items-center">
-          <div class="mr-2">
-            <UserAvatar :user="user" />
-          </div>
-          <div>
-            <div>
-              {{ user.profile?.full_name }}
-            </div>
-            <div class="text-gray-400">
-              {{ user.profile?.role }}
-            </div>
-          </div>
-        </div>
+        <ClientPocDetails v-if="winWinClientPoc" :winWinClientPoc="winWinClientPoc" />
+        <UserDetails v-else-if="user" :user="user" />
       </div>
       <div class="ml-3">
         <button class="p-3">
@@ -63,7 +52,7 @@
           </thead>
           <tbody>
             <ValueComponent ref="Value" @updated="handleUpdated" v-for="core_value in coreValues"
-              :key="core_value.core_value_id" :user="user" :coreValue="core_value"
+              :key="core_value.core_value_id" :winWinClientPoc="winWinClientPoc" :coreValue="core_value"
               :disabled="userResponses.length > 0 && !editResponse" :userResponses="userResponses"
               :validate="validate" />
           </tbody>
@@ -97,25 +86,24 @@ import { useDateFormatter } from '@/composables/utils/useDateFormatter';
 // store
 import { coreValueStore } from '@/stores/core_value/core_value'
 import { coreValueRatingStore } from '@/stores/core_value/core_value_rating';
+import { userStore } from '@/stores/user';
+import { winWinClientPocStore } from '@/stores/win_win/win_win_client_poc';
 
 // custom types
 import type { WinWinReport } from '@/types/WinWinReport/WinWinReport';
-import type { User } from '@/types/User/User';
+import type { WinWinClientPoc } from '@/types/WinWinReport/WinWinClientPoc';
 
 // common components
 import Button from '@/components/atomic-design/atoms/Button.vue';
+import UserDetails from '@/components/atomic-design/molecules/Tsd/UserDetails.vue'
+import ClientPocDetails from '@/components/atomic-design/molecules/Tsd/ClientPocDetails.vue'
 
 // relative components
 import ValueComponent from './components/Value.vue'
-import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue';
 
 const props = defineProps({
   winWinReport: {
     type: Object as PropType<WinWinReport>,
-    required: true
-  },
-  user: {
-    type: Object as PropType<User>,
     required: true
   },
   notExpanded: {
@@ -126,6 +114,10 @@ const props = defineProps({
   },
   readOnly: {
     type: Boolean,
+  },
+  winWinClientPoc: {
+    type: Object as PropType<WinWinClientPoc>,
+    required: true
   },
 })
 
@@ -142,7 +134,10 @@ const form = ref(new Form({
 // computed
 const coreValues = computed(() => coreValueStore().entries.sort((a, b) => a.sort - b.sort))
 const errors = computed(() => coreValues.value.filter((i) => form.value.core_values.find((j: any) => j.core_value_id == i.core_value_id && j.value == null)).map(i => ({ title: i.title })))
-const userResponses = computed(() => coreValueRatingStore().entries.filter(i => i.core_value_ratingable_id == props.winWinReport.win_win_report_id && i.core_value_ratingable_type == 'win_win_report' && i.rater_id == props.user.user_id && i.rater_type == 'user'))
+
+const userResponses = computed(() => coreValueRatingStore().entries.filter(i => i.core_value_ratingable_id == props.winWinReport.win_win_report_id && i.core_value_ratingable_type == 'win_win_report' && i.rater_id == props.winWinClientPoc.win_win_client_poc_id && i.rater_type == 'win_win_client_poc'))
+
+const user = computed(() => userStore().entries.find(i => i.user_id == props.winWinClientPoc.user_id))
 const formattedRespondedAt = computed(() => {
   const responded_at = userResponses.value[0]?.created_at
 
@@ -166,7 +161,7 @@ function submit() {
   validate.value = true
 
   if (errors.value.length == 0) {
-    coreValueRatingStore().bulkStore(form.value)
+    winWinClientPocStore().submitCoreValueRating(props.winWinClientPoc.uuid, form.value)
       .then(() => {
         editResponse.value = false
       })
@@ -191,9 +186,6 @@ onMounted(() => {
   isExpanded.value = !props.notExpanded
   form.value.core_value_ratingable_id = props.winWinReport.win_win_report_id
   form.value.core_value_ratingable_type = 'win_win_report'
-  coreValueStore().get({
-    use_fetch_history: true
-  })
 })
 
 defineExpose({
