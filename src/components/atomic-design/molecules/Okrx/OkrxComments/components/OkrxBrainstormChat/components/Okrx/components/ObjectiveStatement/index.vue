@@ -32,7 +32,7 @@ import KeyResultIcon from '@/components/atomic-design/atoms/icons/okrx/KeyResult
 
 // relative components
 import Options from './components/Options.vue'
-import Converter from './components/Converter/index.vue'
+import Converter from '@/components/atomic-design/molecules/Okrx/Brainstorm/components/Okrx/components/ObjectiveStatement/components/Converter/index.vue'
 import ObjectiveStatementInput from './components/ObjectiveStatementInput.vue'
 
 
