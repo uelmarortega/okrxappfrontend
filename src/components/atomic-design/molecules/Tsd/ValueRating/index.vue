@@ -14,8 +14,8 @@
         </div>
       </div>
       <div class="ml-auto">
-        <ClientPocDetails v-if="winWinClientPoc" :winWinClientPoc="winWinClientPoc" />
-        <UserDetails v-else-if="user" :user="user" />
+        <UserDetails v-if="user" :user="user" />
+        <ClientPocDetails v-else-if="winWinClientPoc" :winWinClientPoc="winWinClientPoc" />
       </div>
       <div class="ml-3">
         <button class="p-3">
@@ -146,7 +146,6 @@ const form = ref(new Form({
 const coreValues = computed(() => coreValueStore().entries.sort((a, b) => a.sort - b.sort))
 const errors = computed(() => coreValues.value.filter((i) => form.value.core_values.find((j: any) => j.core_value_id == i.core_value_id && j.value == null)).map(i => ({ title: i.title })))
 const userResponses = computed(() => coreValueRatingStore().entries.filter(i => i.core_value_ratingable_id == props.winWinReport.win_win_report_id && i.core_value_ratingable_type == 'win_win_report' && i.rater_id == props.raterId && i.rater_type == props.raterType))
-const user = computed(() => userStore().entries.find(i => i.user_id == props.raterId))
 const formattedRespondedAt = computed(() => {
   const responded_at = userResponses.value[0]?.created_at
 

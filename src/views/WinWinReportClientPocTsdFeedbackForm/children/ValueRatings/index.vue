@@ -1,12 +1,12 @@
 <template>
   <div>
-    <ValueRating ref="authValueRating" class="mb-3" :raterId="winWinClientPoc.win_win_client_poc_id" raterType="win_win_client_poc" :winWinReport="winWinReport" :winWinClientPoc="winWinClientPoc" />
+    <ValueRating ref="authValueRating" class="mb-3" :user="user" :raterId="winWinClientPoc.win_win_client_poc_id" raterType="win_win_client_poc" :winWinReport="winWinReport" :winWinClientPoc="winWinClientPoc" />
   </div>
 </template>
 
 <script setup lang="ts">
 // npm dependencies
-import { onMounted, ref, type PropType } from 'vue';
+import { computed, onMounted, ref, type PropType } from 'vue';
 import { onBeforeRouteLeave } from 'vue-router';
 
 // custom types
@@ -15,8 +15,9 @@ import type { WinWinClientPoc } from '@/types/WinWinReport/WinWinClientPoc';
 
 // common components
 import ValueRating from '@/components/atomic-design/molecules/Tsd/ValueRating/index.vue'
+import { userStore } from '@/stores/user';
 
-defineProps({
+const props = defineProps({
   winWinReport: {
     type: Object as PropType<WinWinReport>,
     required: true
@@ -29,6 +30,9 @@ defineProps({
 
 // refs
 const authValueRating = ref<InstanceType<typeof ValueRating>>()
+
+// computed
+const user = computed(() => userStore().entries.find(i => i.user_id === props.winWinClientPoc.user_id))
 
 onBeforeRouteLeave(async (to, from, next) => {
   if (authValueRating.value?.isUnsaved) {
