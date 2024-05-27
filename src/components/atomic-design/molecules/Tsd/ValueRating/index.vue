@@ -86,7 +86,6 @@ import { useDateFormatter } from '@/composables/utils/useDateFormatter';
 // store
 import { coreValueStore } from '@/stores/core_value/core_value'
 import { coreValueRatingStore } from '@/stores/core_value/core_value_rating';
-import { userStore } from '@/stores/user';
 
 // custom types
 import type { WinWinReport } from '@/types/WinWinReport/WinWinReport';

@@ -2,7 +2,7 @@
   <div>
     <div v-if="isAuthReviewer">
       <!-- client POC rating -->
-    <ValueRating v-if="winWinClientPoc && hasWinWinClientPocRating" class="mb-3" readOnly  :raterId="winWinClientPoc.win_win_client_poc_id" raterType="win_win_client_poc" :winWinReport="winWinReport" :winWinClientPoc="winWinClientPoc" />
+    <ValueRating v-if="winWinClientPoc && hasWinWinClientPocRating" class="mb-3" readOnly :user="winWinClientPocUser" :raterId="winWinClientPoc.win_win_client_poc_id" raterType="win_win_client_poc" :winWinReport="winWinReport" :winWinClientPoc="winWinClientPoc" />
     
       <ValueRating readOnly notExpanded notDisplayedWithoutResponse class="mb-3" v-for="user in relevantUsers"
         :key="user.user_id" :user="user" :winWinReport="winWinReport" :raterId="user.user_id" raterType="user" />
@@ -23,10 +23,10 @@ import type { WinWinReport } from '@/types/WinWinReport/WinWinReport';
 import { authStore } from '@/stores/auth';
 import { coreValueRatingStore } from '@/stores/core_value/core_value_rating';
 import { userStore } from '@/stores/user';
+import { winWinClientPocStore } from '@/stores/win_win/win_win_client_poc';
 
 // common components
 import ValueRating from '@/components/atomic-design/molecules/Tsd/ValueRating/index.vue'
-import { winWinClientPocStore } from '@/stores/win_win/win_win_client_poc';
 
 const props = defineProps({
   winWinReport: {
@@ -55,6 +55,7 @@ const relevantUsers = computed(() => userStore().entries
   })
 )
 const winWinClientPoc = computed(() => winWinClientPocStore().entries.find(i => i.win_win_report_id == props.winWinReport.win_win_report_id))
+const winWinClientPocUser = computed(() => userStore().entries.find(i => i.user_id === winWinClientPoc.value?.user_id))
 const hasWinWinClientPocRating = computed(() => {
   if (!winWinClientPoc.value) return false
 
