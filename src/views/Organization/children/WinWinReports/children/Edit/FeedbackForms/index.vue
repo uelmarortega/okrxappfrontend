@@ -126,7 +126,7 @@ const props = defineProps({
 const clientPocUser = ref<typeof SearchSelect | null>(null)
 const selectTeamFeedbackUsers = ref<typeof SelectParticipants | null>(null)
 const clientPocOptions = [
-  { text: 'HBA User', value: true },
+  { text: 'OKRx.app User', value: true },
   { text: 'Guest User', value: false }
 ]
 
