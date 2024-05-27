@@ -184,9 +184,9 @@
                 </td>
 
 
-                <td class="border-b text-base py-2 px-1 text-center" :class="'font-bold text-' + completionColor"
+                <td class="border-b text-base py-2 px-1 text-center" :class="'font-bold'"
                   v-if="Model.OneOnOne == moduleType">
-                  {{ oneOnOneCompletionRate(row) }}%
+                  <OneOnOneAttendance :module="row" />
                 </td>
 
                 <td class="border-b text-base py-2 px-1 text-center" v-if="Model.Huddle == moduleType">
@@ -261,6 +261,9 @@ import Attendance from '@/views/Organization/children/Huddles/children/List/comp
 // retro relative
 import StatusRetro from '@/views/Organization/children/Retrospectives/children/List/components/Status.vue'
 
+// oneOnOne relative
+import OneOnOneAttendance from './components/Attendance.vue'
+
 const props = defineProps({
   current_member: {
     type: Object as PropType<User>,
@@ -282,12 +285,7 @@ const huddleQuery = ref({
   search: null,
   order_direction: 'ASC',
   user_id: authStore()?.user?.user_id,
-  eager_loads: [
-    'limitedHuddleUsers.user.profile',
-    'authHuddleUser',
-  ],
   eager_load_counts: [
-    'huddleUsers',
     'presentAttendances',
     'absentAttendances',
     'vacationLeaveAttendances',
@@ -299,11 +297,6 @@ const oneOnOneQuery = ref({
   search: null,
   order_direction: 'ASC',
   user_id: authStore()?.user?.user_id,
-  eager_loads: [
-    'oneOnOneUsers',
-    'oneOnOneUsers.user',
-    'oneOnOneUsers.user.profile',
-  ],
   eager_load_counts: [
     'completedOneOnOneSessions',
     'missedOneOnOneSessions',

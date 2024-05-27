@@ -48,8 +48,8 @@ const isLoading = ref(false)
 
 const nextWinWinReport = computed(() => {
   const sortedEntries = winWinReportStore().entries.sort((a, b) => {
-    const dateA: any = new Date(a.schedule.start_date);
-    const dateB: any = new Date(b.schedule.start_date);
+    const dateA: any = new Date(a.schedule?.start_date);
+    const dateB: any = new Date(b.schedule?.start_date);
     return dateA - dateB;
   });
 
