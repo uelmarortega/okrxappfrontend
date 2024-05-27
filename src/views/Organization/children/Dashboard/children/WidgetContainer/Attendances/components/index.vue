@@ -94,13 +94,13 @@
                   </th>
 
                   <!-- any -->
-                  <th class="px-1 py-2 text-gray-700 text-center border-r font-bold text-base"
+                  <th class="px-1 py-2 text-gray-700 text-center font-bold text-base"
                     v-if="Model.WinWinReport == moduleType || Model.Retrospective == moduleType">
                     Status
                   </th>
 
                   <!-- any -->
-                  <th class="px-1 py-2 text-gray-700 text-center border-r font-bold text-base"
+                  <th class="px-1 py-2 text-gray-700 text-center font-bold text-base"
                     v-if="Model.WinWinReport !== moduleType && Model.Retrospective !== moduleType">
                     Completion Rate
                   </th>
@@ -179,17 +179,17 @@
                   <Status :status="row.status" />
                 </td>
 
-                <td class="border-r border-b text-base py-2 px-1 text-center" v-if="Model.Retrospective == moduleType">
+                <td class="border-b text-base py-2 px-1 text-center" v-if="Model.Retrospective == moduleType">
                   <StatusRetro :retrospective="row" :schedule="row.schedule" />
                 </td>
 
 
-                <td class="border-r border-b text-base py-2 px-1 text-center"
-                  :class="'font-bold text-' + completionColor" v-if="Model.OneOnOne == moduleType">
+                <td class="border-b text-base py-2 px-1 text-center" :class="'font-bold text-' + completionColor"
+                  v-if="Model.OneOnOne == moduleType">
                   {{ oneOnOneCompletionRate(row) }}%
                 </td>
 
-                <td class="border-r border-b text-base py-2 px-1 text-center" v-if="Model.Huddle == moduleType">
+                <td class="border-b text-base py-2 px-1 text-center" v-if="Model.Huddle == moduleType">
                   <Attendance :huddle="row" />
                 </td>
               </template>

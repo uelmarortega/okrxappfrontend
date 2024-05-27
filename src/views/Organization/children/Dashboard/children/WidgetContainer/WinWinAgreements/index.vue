@@ -6,7 +6,8 @@
           <LoaderPlaceholder />
         </div>
         <div v-else>
-          <WinWinAgreements v-if="nextWinWinReport" :next-win-win-report="nextWinWinReport" class="py-4" />
+          <WinWinAgreements v-if="nextWinWinReport" :next-win-win-report="nextWinWinReport"
+            :current_member="current_member" class="py-4" />
           <div v-else class="bg-[#ffe7e6] text-white rounded-md p-4 mt-3">
             <div class="flex">
               <h6 class="text-md font-semibold text-danger">No upcoming WIN:WIN Agreements</h6>
@@ -54,7 +55,7 @@ const nextWinWinReport = computed(() => {
 
   const userEntries = sortedEntries.filter(i => i.user_id === props.current_member.user_id);
 
-  return userEntries[0]; // or userEntries[0] if you want the first entry for the user
+  return userEntries[0];
 });
 
 onMounted(() => {
