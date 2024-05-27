@@ -187,7 +187,7 @@ function fetchWinWin() {
     .find(route.params.win_win_report_id.toString(), {
       eager_loads: [
         'winWinReportClient.organization',
-        'winWinReportClientPoc.user.profile',
+        'winWinClientPoc.user.profile',
         'tsdFeedback.tsdFeedbackForms.tsdFeedbackFormUsers.user.profile',
         'tsdFeedback.tsdFeedbackForms.form',
         'oneOnOne.schedule',
@@ -221,18 +221,18 @@ function fetchWinWin() {
         is_during_1on1: win_win_report.is_during_1on1
       })
 
-      if (win_win_report.win_win_report_client_poc) {
+      if (win_win_report.win_win_client_poc) {
         form.value.add_client_poc = true
-        if (win_win_report.win_win_report_client_poc.user_id) {
+        if (win_win_report.win_win_client_poc.user_id) {
           form.value.client_poc_is_existing_user = true
-          form.value.client_poc_user_id = win_win_report.win_win_report_client_poc.user_id
-          form.value.client_poc_user = win_win_report.win_win_report_client_poc.user
+          form.value.client_poc_user_id = win_win_report.win_win_client_poc.user_id
+          form.value.client_poc_user = win_win_report.win_win_client_poc.user
         } else {
           form.value.client_poc_is_existing_user = false
-          form.value.client_poc_first_name = win_win_report.win_win_report_client_poc.first_name
-          form.value.client_poc_last_name = win_win_report.win_win_report_client_poc.last_name
-          form.value.client_poc_role = win_win_report.win_win_report_client_poc.role
-          form.value.client_poc_email = win_win_report.win_win_report_client_poc.email
+          form.value.client_poc_first_name = win_win_report.win_win_client_poc.first_name
+          form.value.client_poc_last_name = win_win_report.win_win_client_poc.last_name
+          form.value.client_poc_role = win_win_report.win_win_client_poc.role
+          form.value.client_poc_email = win_win_report.win_win_client_poc.email
         }
       }
 

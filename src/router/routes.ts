@@ -1252,6 +1252,31 @@ export default <RouteRecordRaw[]>[
     ]
   },
   {
+    path: '/win_win_client_pocs/:uuid/feedback',
+    name: 'client_poc_tsd_feedback_form',
+    component: () =>
+      import('@/views/WinWinReportClientPocTsdFeedbackForm/index.vue'),
+    redirect: { name: 'client_poc_tsd_feedback_form.forms' },
+    children: [
+      {
+        path: 'forms',
+        name: 'client_poc_tsd_feedback_form.forms',
+        component: () =>
+          import(
+            '@/views/WinWinReportClientPocTsdFeedbackForm/children/FeedbackForms/index.vue'
+          )
+      },
+      {
+        path: 'value_ratings',
+        name: 'client_poc_tsd_feedback_form.value_ratings',
+        component: () =>
+          import(
+            '@/views/WinWinReportClientPocTsdFeedbackForm/children/ValueRatings/index.vue'
+          )
+      }
+    ]
+  },
+  {
     path: '/clients/:identifier/:pathMatch(.*)*',
     name: 'legacy-client-redirect',
     component: () => import('@/views/LegacyClientRedirect.vue')
