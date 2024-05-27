@@ -22,25 +22,59 @@
                     </div>
                 </div>
             </div>
+
+            <div class="text-right mt-2">
+                <RouterLink
+                    :to="{ name: 'win_win_report.huddle_statistics', params: { win_win_report_id: nextWinWinReport.win_win_report_id } }"
+                    class="whitespace-nowrap text-white px-3 py-1 text-base" target="_blank">
+                    <Fa class="mr-1" :icon="['fal', 'arrow-right']" /> <span class="underline">View Details</span>
+                </RouterLink>
+            </div>
+        </div>
+
+        <div class="text-left mt-3">
+            <button class="whitespace-nowrap text-primary py-1 text-base font-medium" @click="viewHistory = true"
+                v-if="!viewHistory">
+                <Fa class="mr-1" :icon="['fal', 'arrow-right']" /> View WIN:WIN History
+            </button>
+            <button class="whitespace-nowrap text-primary py-1 text-base font-medium" @click="viewHistory = false"
+                v-else>
+                <Fa class="mr-1" :icon="['fal', 'arrow-left']" /> Back
+            </button>
+        </div>
+
+        <div v-if="viewHistory">
+            <PreviousWinWinSchedule :current_member="current_member" />
         </div>
     </div>
 </template>
 <script setup lang="ts">
-//npm
-import { computed } from 'vue';
+// npm dependencies
+import { ref, type PropType, computed } from 'vue';
 import { format, parseISO } from "date-fns";
+
+//type
+import type { User } from '@/types/User/User'
 
 // common components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 import Position from '@/lib/Position'
 
+// relative components
+import PreviousWinWinSchedule from './PreviousWinWinSchedule.vue'
 
 const props = defineProps({
     nextWinWinReport: {
         type: Object,
         required: true
+    },
+    current_member: {
+        type: Object as PropType<User>,
+        default: null
     }
 })
+
+const viewHistory = ref(false)
 
 const reviewDay = computed(() => format(parseISO(props.nextWinWinReport?.schedule?.start_date), "dd"))
 const reviewMonthYear = computed(() => format(parseISO(props.nextWinWinReport?.schedule?.start_date), "MMM yy"))

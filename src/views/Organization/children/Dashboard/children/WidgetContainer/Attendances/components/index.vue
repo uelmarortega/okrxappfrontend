@@ -94,13 +94,13 @@
                   </th>
 
                   <!-- any -->
-                  <th class="px-1 py-2 text-gray-700 text-center border-r font-bold text-base"
+                  <th class="px-1 py-2 text-gray-700 text-center font-bold text-base"
                     v-if="Model.WinWinReport == moduleType || Model.Retrospective == moduleType">
                     Status
                   </th>
 
                   <!-- any -->
-                  <th class="px-1 py-2 text-gray-700 text-center border-r font-bold text-base"
+                  <th class="px-1 py-2 text-gray-700 text-center font-bold text-base"
                     v-if="Model.WinWinReport !== moduleType && Model.Retrospective !== moduleType">
                     Completion Rate
                   </th>
@@ -179,17 +179,17 @@
                   <Status :status="row.status" />
                 </td>
 
-                <td class="border-r border-b text-base py-2 px-1 text-center" v-if="Model.Retrospective == moduleType">
+                <td class="border-b text-base py-2 px-1 text-center" v-if="Model.Retrospective == moduleType">
                   <StatusRetro :retrospective="row" :schedule="row.schedule" />
                 </td>
 
 
-                <td class="border-r border-b text-base py-2 px-1 text-center"
-                  :class="'font-bold text-' + completionColor" v-if="Model.OneOnOne == moduleType">
-                  {{ oneOnOneCompletionRate(row) }}%
+                <td class="border-b text-base py-2 px-1 text-center" :class="'font-bold'"
+                  v-if="Model.OneOnOne == moduleType">
+                  <OneOnOneAttendance :module="row" />
                 </td>
 
-                <td class="border-r border-b text-base py-2 px-1 text-center" v-if="Model.Huddle == moduleType">
+                <td class="border-b text-base py-2 px-1 text-center" v-if="Model.Huddle == moduleType">
                   <Attendance :huddle="row" />
                 </td>
               </template>
@@ -261,6 +261,9 @@ import Attendance from '@/views/Organization/children/Huddles/children/List/comp
 // retro relative
 import StatusRetro from '@/views/Organization/children/Retrospectives/children/List/components/Status.vue'
 
+// oneOnOne relative
+import OneOnOneAttendance from './components/Attendance.vue'
+
 const props = defineProps({
   current_member: {
     type: Object as PropType<User>,
@@ -282,12 +285,7 @@ const huddleQuery = ref({
   search: null,
   order_direction: 'ASC',
   user_id: authStore()?.user?.user_id,
-  eager_loads: [
-    'limitedHuddleUsers.user.profile',
-    'authHuddleUser',
-  ],
   eager_load_counts: [
-    'huddleUsers',
     'presentAttendances',
     'absentAttendances',
     'vacationLeaveAttendances',
@@ -299,11 +297,6 @@ const oneOnOneQuery = ref({
   search: null,
   order_direction: 'ASC',
   user_id: authStore()?.user?.user_id,
-  eager_loads: [
-    'oneOnOneUsers',
-    'oneOnOneUsers.user',
-    'oneOnOneUsers.user.profile',
-  ],
   eager_load_counts: [
     'completedOneOnOneSessions',
     'missedOneOnOneSessions',
@@ -390,18 +383,6 @@ const identifierField = computed(() => {
   return
 })
 
-const oneOnOneCompletionData = ref(0)
-const completionColor = computed(() => {
-  if (oneOnOneCompletionData.value >= 80) {
-    return 'success'
-  } else if (oneOnOneCompletionData.value >= 50) {
-    return 'warning'
-  } else {
-    return 'danger'
-  }
-})
-
-
 function viewAll(isVisible: boolean, type: string) {
   visibility.value = isVisible
   moduleType.value = type
@@ -438,20 +419,6 @@ function retroImage(retro: any) {
 
 function reloadTable() {
   table.value?.fetch()
-}
-
-function oneOnOneCompletionRate(oneOnOne: any) {
-  let result;
-  const completed = oneOnOne.completed_one_on_one_sessions_count
-  const total = oneOnOne.completed_one_on_one_sessions_count + oneOnOne.missed_one_on_one_sessions_count
-  if (total === 0) {
-    result = 0
-    oneOnOneCompletionData.value = result
-    return result
-  }
-  result = Math.round((completed / total) * 100)
-  oneOnOneCompletionData.value = result
-  return result
 }
 
 watch([
