@@ -13,8 +13,8 @@
         </div>
       </div>
       <div class="ml-auto px-3">
-        <ClientPocDetails v-if="winWinClientPoc" :winWinClientPoc="winWinClientPoc" />
-        <UserDetails v-else-if="user" :user="user" />
+        <UserDetails v-if="user" :user="user" />
+        <ClientPocDetails v-else-if="winWinClientPoc" :winWinClientPoc="winWinClientPoc" />
       </div>
       <div class="px-3">
         <button @click="isExpanded = !isExpanded" class="p-3">
@@ -75,7 +75,6 @@ const props = defineProps({
   },
   userId: {
     type: Number,
-    required: true
   },
   winWinClientPoc: {
     type: Object as PropType<WinWinClientPoc>,
@@ -97,7 +96,13 @@ const vForm = ref<InstanceType<typeof Form>>()
 const form = computed(() =>
   formStore().entries.find((i) => i.form_id === props.tsdFeedbackForm.form_id)
 )
-const user = computed(() => userStore().entries.find((i) => i.user_id === props.userId))
+const user = computed(() => userStore().entries.find((i) => {
+  if (props.winWinClientPoc) {
+    return i.user_id === props.winWinClientPoc.user_id
+  } else {
+    return i.user_id === props.userId
+  }
+}))
 const formFields = computed(() =>
   formFieldStore()
     .entries.filter((i) => i.form_id === form.value?.form_id)

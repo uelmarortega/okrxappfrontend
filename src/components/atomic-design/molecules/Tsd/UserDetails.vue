@@ -5,7 +5,7 @@
     </div>
     <div>
       <div>{{ user.profile?.full_name }}</div>
-      <div class="text-gray-500 text-sm">{{ user.profile?.role }}</div>
+      <div class="text-gray-500 text-sm">{{ user.profile?.role || 'Unassigned' }}</div>
     </div>
   </div>
 </template>

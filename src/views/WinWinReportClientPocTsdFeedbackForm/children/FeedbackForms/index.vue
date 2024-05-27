@@ -4,8 +4,7 @@
       :userId="winWinReport.user_id" />
 
     <VTsdFeedbackForm ref="authFeedbackForm" :tsdFeedbackForm="tsdFeedbackForm" :winWinClientPoc="winWinClientPoc"
-      title="Client Feedback"
-      :userId="authStore().user?.user_id || 0" />
+      title="Client Feedback" />
   </div>
 </template>
 

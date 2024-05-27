@@ -52,7 +52,6 @@ const props = defineProps({
   },
   userId: {
     type: Number,
-    required: true
   },
   readonly: {
     type: Boolean
