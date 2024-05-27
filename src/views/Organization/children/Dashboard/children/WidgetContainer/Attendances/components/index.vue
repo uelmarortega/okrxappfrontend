@@ -384,16 +384,6 @@ const identifierField = computed(() => {
 })
 
 const oneOnOneCompletionData = ref(0)
-const completionColor = computed(() => {
-  if (oneOnOneCompletionData.value >= 80) {
-    return 'success'
-  } else if (oneOnOneCompletionData.value >= 50) {
-    return 'warning'
-  } else {
-    return 'danger'
-  }
-})
-
 
 function viewAll(isVisible: boolean, type: string) {
   visibility.value = isVisible
@@ -431,20 +421,6 @@ function retroImage(retro: any) {
 
 function reloadTable() {
   table.value?.fetch()
-}
-
-function oneOnOneCompletionRate(oneOnOne: any) {
-  let result;
-  const completed = oneOnOne.completed_one_on_one_sessions_count
-  const total = oneOnOne.completed_one_on_one_sessions_count + oneOnOne.missed_one_on_one_sessions_count
-  if (total === 0) {
-    result = 0
-    oneOnOneCompletionData.value = result
-    return result
-  }
-  result = Math.round((completed / total) * 100)
-  oneOnOneCompletionData.value = result
-  return result
 }
 
 watch([
