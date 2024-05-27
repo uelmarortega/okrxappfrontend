@@ -60,9 +60,8 @@
               <div class="text-truncate text-center text-gray-500">
                 Drag widgets here, or
                 <br>
-                <Button class="!text-base !px-2 !py-1 !rounded mt-1 !text-gray-500" type="button" color="light">
-                  <Fa :icon="['fa', 'plus']" class="fa-xs cursor-pointer" /> <span class=" text-[12px]">Add</span>
-                </Button>
+                <WidgetOptions @widgets="changeWidgets" @add-widget="(widgetTag, widgetKey) => addWidget(colIndex, widgetTag, widgetKey)"
+                  :savingWidgets="savingWidgets" :form="formWidgets" isAddOption />
               </div>
             </div>
           </div>
@@ -77,8 +76,7 @@
 //npm dependencies
 import { computed, ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
-import { Button } from 'flowbite-vue'
-import { Spinner } from 'flowbite-vue';
+import { Spinner } from 'flowbite-vue'
 import Cookies from 'js-cookie'
 import Swal from 'sweetalert2'
 
@@ -92,7 +90,6 @@ import Form from '@/lib/Form'
 // common components
 import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
-
 
 // relative components
 import LayoutOptions from './components/LayoutOptions.vue'
@@ -295,6 +292,42 @@ function changeWidgets() {
   }, 1000);
 }
 
+function addWidget(colIndex: number, widgetTag: string, widgetKey: string) {
+
+  const newWidget = {
+    tag: widgetTag, // Use the provided widgetTag
+    preferences: { expanded: true },
+  };
+
+  // Iterate over each column to find and remove the selected widget from its current column
+  for (const row of parsedLayout.value.children) {
+    for (const column of row.children) {
+      const index = column.children.findIndex((widget: any) => widget.tag === widgetTag);
+      if (index !== -1) {
+        column.children.splice(index, 1);
+        break; // Assuming each widget occurs only once
+      }
+    }
+  }
+
+  // Add the new widget to the specified column
+  parsedLayout.value.children[0].children[colIndex].children.push(newWidget);
+
+  // Update the form layout
+  form.value.layout = JSON.stringify(parsedLayout.value);
+
+  // Enable the selected widget in formWidgets
+  formWidgets.value[widgetKey] = true;
+
+
+  // Update the formWidgets reactive object
+  formWidgets.value = { ...formWidgets.value };
+
+  changeWidgets()
+
+  // Trigger any additional updates if necessary
+  changeLayout(dashboardSettingStore().currentUserLayout);
+}
 
 async function fetch() {
   isLoading.value = true
@@ -333,6 +366,7 @@ async function saveDefaultSetting() {
 
 function restoreDefault() {
   form.value.layout = originalLayoutAndWidget.value.layout
+  Cookies.remove('available_widgets');
   changeLayout('3-6-3')
 }
 
@@ -361,6 +395,7 @@ function setToDefault() {
     }
   })
 }
+
 onMounted(() => {
   fetch()
 })
