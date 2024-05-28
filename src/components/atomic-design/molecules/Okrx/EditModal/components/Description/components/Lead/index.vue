@@ -87,7 +87,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { type PropType, ref, onMounted, computed } from 'vue'
+import { type PropType, ref, onMounted, computed, watch } from 'vue'
 import { Radio, Spinner } from 'flowbite-vue'
 
 // types
@@ -121,6 +121,7 @@ const props = defineProps({
 const form = ref<Form>(
   new Form({
     xfactor_statement: null,
+    current_value: null,
     action: null,
     measure: null,
     quality: null,
@@ -176,6 +177,15 @@ const targetValueInputLeftPadding = computed(() => {
   }
   return ''
 })
+
+watch(
+  () => form.value.frequency,
+  (frequency: string) => {
+    if (frequency === null) {
+      form.value.current_value = 0
+    }
+  } 
+)
 
 // methods
 function submit() {
