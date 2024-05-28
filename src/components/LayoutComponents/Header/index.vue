@@ -4,11 +4,12 @@
     <img src="@/assets/logo/okrx-logo.svg" class="mr-8 w-[130px]" />
 
     <div class="ml-auto flex items-center" v-if="auth">
-      <button class="text-gray-600 cursor-pointer border-none outline-none hover:text-blue-500 mx-2" data-prodcamp-changelog v-b-tooltip.hover.bottom="'What\'s New'">
+      <button class="text-gray-600 cursor-pointer border-none outline-none hover:text-blue-500 mx-2"
+        data-prodcamp-changelog v-tippy="{ content: `What's New`, placement: 'bottom' }">
         <Fa :icon="['fal', 'bullhorn']" />
       </button>
-      <button class="text-gray-600 cursor-pointer border-none outline-none hover:text-blue-500 mx-2" @click="openFeedbackWidget"
-        v-b-tooltip.hover.bottom="'Share Feedback'">
+      <button class="text-gray-600 cursor-pointer border-none outline-none hover:text-blue-500 mx-2"
+        @click="openFeedbackWidget" v-tippy="{ content: 'Share Feedback', placement: 'bottom' }">
         <Fa :icon="['fal', 'comment-alt-smile']" />
       </button>
       <div class="mx-2 mr-5">

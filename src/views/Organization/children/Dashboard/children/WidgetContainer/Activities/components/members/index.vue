@@ -1,7 +1,7 @@
 <template>
   <div>
     <!-- @vue-ignore -->
-    <MemberListView v-if="isLoaded" :members="users" />
+    <MemberListView v-if="isLoaded" :members="users" :module-type="schedule.scheduleable_type" />
     <div v-else>loading...</div>
 
     <!-- @vue-ignore -->

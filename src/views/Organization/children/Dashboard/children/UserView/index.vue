@@ -1,17 +1,17 @@
 <template>
   <div class="px-3 my-[0.6rem] flex items-center whitespace-nowrap" v-if="currentRoute == 'dashboard.view'">
-    <div class="flex items-center">
+    <div class="flex items-center z-10">
       <h6 class="text-gray-700 font-semibold mb-0 mr-2">Dashboard</h6>
     </div>
     <div class="ml-auto flex items-center">
-      <div class="text-gray-600 text-sm text-center cursor-pointer" @click="setToDefault"
+      <div class="text-gray-600 text-sm text-center cursor-pointer z-50" @click="setToDefault"
         v-tippy="'Reset back to default layout and widgets'" v-if="!isDefaultLayout">
         <Fa :icon="['fal', 'undo']" class="fa-lg cursor-pointer mr-1" />
       </div>
-      <div class="mr-1">
+      <div class="mr-1 z-50">
         <LayoutOptions @layout="changeLayout" :savingLayout="savingLayout" />
       </div>
-      <div>
+      <div class="z-50">
         <WidgetOptions @widgets="changeWidgets" :savingWidgets="savingWidgets" :form="formWidgets" />
       </div>
     </div>
@@ -60,7 +60,8 @@
               <div class="text-truncate text-center text-gray-500">
                 Drag widgets here, or
                 <br>
-                <WidgetOptions @widgets="changeWidgets" @add-widget="(widgetTag, widgetKey) => addWidget(colIndex, widgetTag, widgetKey)"
+                <WidgetOptions @widgets="changeWidgets"
+                  @add-widget="(widgetTag, widgetKey) => addWidget(colIndex, widgetTag, widgetKey)"
                   :savingWidgets="savingWidgets" :form="formWidgets" isAddOption />
               </div>
             </div>
@@ -203,11 +204,12 @@ const parsedLayout = computed(() => {
 const isDefaultLayout = computed(() => JSON.stringify(originalLayoutAndWidget.value.layout) == JSON.stringify(form.value.layout))
 
 function handleSorted(event: any, colIndex: number) {
-  // Assuming the first row is what we are dealing with, adjust as necessary
   parsedLayout.value.children[0].children[colIndex].children = event;
 
-  // Update the form layout
-  form.value.layout = JSON.stringify(parsedLayout.value);
+  setTimeout(() => {
+    // Update the form layout
+    form.value.layout = JSON.stringify(parsedLayout.value);
+  }, 1000)
 
   changeLayout(dashboardSettingStore().currentUserLayout)
 }
@@ -441,8 +443,7 @@ onMounted(() => {
 }
 
 .spinner-overlay {
-  position: absolute;
-  top: 50px;
+  position: fixed;
   left: 0;
   width: 100%;
   height: 100%;
