@@ -12,10 +12,8 @@
         </tr>
       </template>
       <template v-slot:body="row">
-        <td class="px-3 py-3 text-center border-r">
-          <div class="capitalize p-1 rounded-md" :class="row.status">
-            {{ row.status }}
-          </div>
+        <td class="px-3 py-3 text-center text-base border-r">
+          <Status :status="row.status" />
         </td>
         <td class="px-3 py-3 border-r border-b text-base">{{ format(new Date(row.schedule.start_date), 'dd MMMM yyyy')
           }}</td>
@@ -49,6 +47,7 @@ import Table from '@/components/atomic-design/molecules/Table.vue'
 
 //common components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
+import Status from '@/components/atomic-design/atoms/Status.vue'
 
 //lib
 import Position from '@/lib/Position'

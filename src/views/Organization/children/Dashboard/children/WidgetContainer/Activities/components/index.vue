@@ -45,6 +45,14 @@
             more</button>
         </div>
 
+
+        <div class="text-left mt-2">
+          <RouterLink :to="{ name: 'calendar' }" class="whitespace-nowrap text-primary py-1 text-base font-medium"
+            target="_blank">
+            <Fa class="mr-1" :icon="['fal', 'arrow-right']" /> Open Calendar
+          </RouterLink>
+        </div>
+
       </div>
       <div v-else class="border text-gray-600 p-2 text-base text-center">No Upcoming Activities</div>
 
@@ -103,7 +111,7 @@ const dateOptions = [
 ]
 
 const visibleItems = ref<any[]>([])
-const loadMoreCount = ref(5)
+const loadMoreCount = ref(3)
 
 const currentDay = computed(() => {
   return format(scheduleStore().currentDate, 'dd, MMMM yyyy')
