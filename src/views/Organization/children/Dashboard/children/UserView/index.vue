@@ -227,7 +227,7 @@ function handleSorted(event: any, colIndex: number) {
       })
 
       // saved cols layout
-      dashboardSettingStore().currentUserLayout = form.value.layout
+      dashboardSettingStore().currentUserLayout = currentLayout
     }
   }, 500)
 }
