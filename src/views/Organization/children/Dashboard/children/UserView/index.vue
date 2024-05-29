@@ -206,10 +206,8 @@ const isDefaultLayout = computed(() => JSON.stringify(originalLayoutAndWidget.va
 function handleSorted(event: any, colIndex: number) {
   parsedLayout.value.children[0].children[colIndex].children = event;
 
-  setTimeout(() => {
-    // Update the form layout
-    form.value.layout = JSON.stringify(parsedLayout.value);
-  }, 1000)
+  //Update the form layout
+  form.value.layout = JSON.stringify(parsedLayout.value);
 
   changeLayout(dashboardSettingStore().currentUserLayout)
 }
