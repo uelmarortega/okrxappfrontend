@@ -43,7 +43,7 @@
 </template>
 <script setup lang="ts">
 //npm
-import { ref, onMounted,computed,watch } from 'vue';
+import { ref, onMounted,computed,watch, onUpdated } from 'vue';
 import { useInfiniteScroll, onClickOutside } from '@vueuse/core'
 //atom component
 import LoaderPlaceholder from '@/components/LayoutComponents/Header/components/Notification/components/LoaderPlaceHolder.vue';
@@ -101,11 +101,8 @@ const query = ref<any>({
     noteableType: noteableType.value,
 })
 
-const allNotes = computed(() => {
-  return noteStore().entries
-})
-
 async function fetch(page?: number) {
+
   isLoaded.value = false;
   try {
     const data = await noteStore().get({ params: { ...query.value, page } });
@@ -127,18 +124,15 @@ const handlePrivacyUpdate = (privacy: string) => {
       noteableType: noteableType.value.length > 0 ? noteableType.value : ['none'],
       eager_loads: ['noteable'],
     }
-    noteList.value = allNotes.value.filter((note: any) => noteableType.value.includes(note.noteable_type))
-   
+
   } else {
     if (privacy === 'private') {
-    query.value.privacy = 'private'
+      query.value.privacy = 'private'
     } else if(privacy === 'shared'){
     query.value.privacy = 'shared'
     } 
-    fetch()
-
   }
-  
+  fetch()
 }
 
 onClickOutside(notificationPanel, () => {
@@ -161,24 +155,9 @@ const updateNoteableType = (type:string, value:boolean) => {
     noteableType.value.push(type);
   }
   query.value.noteableType = noteableType.value.length ? noteableType.value : ['none'];
-  if(filter.value.showHuddles && filter.value.showOneOnOnes) {
-    noteList.value = allNotes.value.filter((note: any) => {
-      if(query.value.privacy){
-        return note.privacy === query.value.privacy
-      } else{
-        return note
-      }
-    } )
-
-
-  } else {
-    noteList.value = [];
+  noteList.value = [];
     fetch();
-  }
-  console.log(query.value)
 };
-
-
 
 defineExpose({
   generalNotesShow
@@ -199,6 +178,12 @@ watch(() => query.value.search, () => {
   noteList.value = []
   meta.value = null
     fetch()
+})
+
+onUpdated(() => {
+  if(scrollbar.value?.offsetHeight === scrollbar.value?.scrollHeight && meta.value && meta.value.current_page < meta.value.last_page) {
+    fetch(meta.value.current_page+1)
+  }
 })
 
 </script>
