@@ -17,7 +17,7 @@
     </div>
   </div>
 
-  <div class="spinner-overlay z-50" v-if="savingLayout || savingWidgets">
+  <div class="spinner-overlay !z-20" v-if="savingLayout || savingWidgets">
     <Spinner size="10" />
     <div>
       <h2 class="text-lg font-medium ml-2">Saving...</h2>
