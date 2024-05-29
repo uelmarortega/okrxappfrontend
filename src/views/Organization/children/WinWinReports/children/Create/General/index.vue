@@ -99,7 +99,6 @@
 <script setup lang="ts">
 //components
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
-import UserSearchSelect from '@/components/atomic-design/molecules/UserSearchSelect/index.vue'
 import ClientSearchSelect from '@/components/atomic-design/molecules/ClientSearchSelect.vue'
 import Select from '@/components/atomic-design/atoms/Select.vue'
 import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
@@ -133,7 +132,7 @@ const selectedUserIds = ref<Array<Number>>([])
 const clientSelect = ref<typeof ClientSearchSelect | null>(null)
 const employeeSelect = ref<typeof SearchSelect | null>(null)
 const facilitatorSelect = ref<typeof SearchSelect | null>(null)
-const selectObserver = ref<InstanceType<typeof UserSearchSelect> | null>(null)
+const selectObserver = ref<InstanceType<typeof SearchSelect> | null>(null)
 const multipleUserSelectorModal = ref<typeof MultipleSelectorModal | null>(null)
 
 const review_options = reviewTypes

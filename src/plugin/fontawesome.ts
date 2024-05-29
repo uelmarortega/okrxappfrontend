@@ -204,11 +204,11 @@ import {
   faArrowsUpDownLeftRight as fasArrowsUpDownLeftRight,
   faCircleStop as faCircleStopSolid,
   faAlarmPlus as faAlarmPlusSolid,
+  faComment as faCommentSolid,
   faCaretUp as faCaretUpSolid,
   faCaretDown as faCaretDownSolid,
   faArrowTrendUp as faArrowTrendUpSolid,
   faChartSimple as faChartSimpleSolid,
-  faComment as faCommentSolid,
   faStar as faStarSolid,
   faClock as faClockSolid,
   faCalendarPen as faCalendarPenSolid,
@@ -453,7 +453,7 @@ library.add(
   faCommentAltSmile,
   faBullhorn,
   faCrownSolid,
-  faRoadBarrier,
+  faRoadBarrier
 )
 
 export default {

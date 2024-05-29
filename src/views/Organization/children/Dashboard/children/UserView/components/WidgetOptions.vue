@@ -110,8 +110,10 @@ const addWidgetData = ref<Form>(
 
 
 const checkboxStates = ref<Record<string, boolean>>({})
-const lastSelectedKey = ref<string | null>(null)
-const lastSelectedTag = ref<string | null>(null)
+
+const selectedKeys = ref<string[]>([]);
+const selectedTags = ref<string[]>([]);
+
 const isSaveDisabled = ref(true)
 const emits = defineEmits(['widgets', 'addWidget'])
 const searchInput = ref('')
@@ -141,12 +143,23 @@ function initializeCheckboxStates() {
 }
 
 function handleCheckboxChange(key: string, tag: string, value: boolean) {
-  checkboxStates.value[tag] = value
-  addWidgetData.value[key] = value
-  // props.form[key] = value
-  lastSelectedKey.value = key
-  lastSelectedTag.value = tag
-  console.log("tag:::", tag)
+  if (value) {
+    if (!selectedKeys.value.includes(key)) {
+      selectedKeys.value.push(key);
+      selectedTags.value.push(tag);
+    }
+  } else {
+    const keyIndex = selectedKeys.value.indexOf(key);
+    const tagIndex = selectedTags.value.indexOf(tag);
+    if (keyIndex !== -1) {
+      selectedKeys.value.splice(keyIndex, 1);
+    }
+    if (tagIndex !== -1) {
+      selectedTags.value.splice(tagIndex, 1);
+    }
+  }
+  checkboxStates.value[tag] = value;
+  addWidgetData.value[key] = value;
 }
 
 
@@ -154,8 +167,8 @@ function saveWidget() {
   if (!props.isAddOption) {
     emits('widgets')
   } else {
-    if (lastSelectedKey.value) {
-      emits('addWidget', lastSelectedTag.value, lastSelectedKey.value)
+    if (selectedKeys.value.length > 0) {
+      emits('addWidget', selectedTags.value, selectedKeys.value);
     }
   }
 }

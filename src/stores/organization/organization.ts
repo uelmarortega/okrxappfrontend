@@ -12,7 +12,7 @@ export const organizationStore = defineStore('organization', () => {
     allowComplexProps: true,
     seedRelatedModels: (organization) => {
       if (organization.core_values) {
-        coreValueStore().insert(organization.core_values)
+        coreValueStore().merge(organization.core_values)
       }
     }
   })
