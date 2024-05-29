@@ -14,8 +14,7 @@
     </div>
     <div v-else>
       <div v-if="upcomingActivities.length > 0">
-        <div class="border bg-white w-full rounded mb-2" v-for="(selectedDate, index) in upcomingActivities"
-          :key="index">
+        <div class="border bg-white w-full rounded mb-2" v-for="(selectedDate, index) in visibleItems" :key="index">
           <div class="flex">
             <div class="w-[25%] p-2 border-r">
               <div class="text-primary font-medium">{{ formattedDateFrequency(selectedDate) }}</div>
@@ -39,6 +38,21 @@
             </div>
           </div>
         </div>
+
+        <div class="text-center">
+          <button v-if="remainingItems.length" @click="loadMore"
+            class="transparent text-base text-primary text-center">View
+            more</button>
+        </div>
+
+
+        <div class="text-left mt-2">
+          <RouterLink :to="{ name: 'calendar' }" class="whitespace-nowrap text-primary py-1 text-base font-medium"
+            target="_blank">
+            <Fa class="mr-1" :icon="['fal', 'arrow-right']" /> Open Calendar
+          </RouterLink>
+        </div>
+
       </div>
       <div v-else class="border text-gray-600 p-2 text-base text-center">No Upcoming Activities</div>
 
@@ -49,7 +63,7 @@
 <script setup lang="ts">
 // npm depdendencies
 import { ref, computed, watch, type PropType, onMounted, type Ref } from 'vue'
-import { format, startOfWeek, endOfWeek, startOfMonth, addDays, startOfDay, endOfDay } from 'date-fns'
+import { format, startOfWeek, endOfWeek, startOfMonth, addDays, startOfDay, endOfDay, parseISO } from 'date-fns'
 
 // store
 import { scheduleStore } from '@/stores/schedule/schedule'
@@ -96,10 +110,20 @@ const dateOptions = [
   { label: 'This Month', value: 'month' },
 ]
 
+const visibleItems = ref<any[]>([])
+const loadMoreCount = ref(3)
+
 const currentDay = computed(() => {
   return format(scheduleStore().currentDate, 'dd, MMMM yyyy')
 })
+
 const upcomingActivities: Ref<SelectedDate[]> = ref([])
+
+const remainingItems = computed(() => {
+  return upcomingActivities.value.slice(visibleItems.value.length)
+})
+
+
 const dateFormatSelected = computed(() => {
   if (view.value == 'today') {
     return currentDay.value
@@ -174,33 +198,51 @@ function formattedNoRecurring(date: any) {
 }
 
 function formattedDateFrequency(date: any) {
-  const dayOfWeek = date.frequency_days[0].day_of_week
+  if (date.frequency_days && date.frequency_days.length > 0) {
+    const dayOfWeek = date.frequency_days[0].day_of_week
 
-  const dayOffsets: any = {
-    'day-1': 0, // Monday
-    'day-2': 1, // Tuesday
-    'day-3': 2, // Wednesday
-    'day-4': 3, // Thursday
-    'day-5': 4, // Friday
-    'day-6': 5, // Saturday
-    'day-7': 6  // Sunday
-  }
+    const dayOffsets: any = {
+      'day-1': 0, // Monday
+      'day-2': 1, // Tuesday
+      'day-3': 2, // Wednesday
+      'day-4': 3, // Thursday
+      'day-5': 4, // Friday
+      'day-6': 5, // Saturday
+      'day-7': 6  // Sunday
+    }
 
-  const offset = dayOffsets[dayOfWeek]
-  const specificDate = addDays(scheduleStore().startOfWeek, offset)
+    const offset = dayOffsets[dayOfWeek]
+    const specificDate = addDays(scheduleStore().startOfWeek, offset)
 
-  if (view.value == 'today') {
-    return format(scheduleStore().currentDate, 'dd, MMMM')
+    if (view.value == 'today') {
+      return format(scheduleStore().currentDate, 'dd, MMMM')
+    } else {
+      return format(specificDate, 'dd, MMM')
+    }
   } else {
-    return format(specificDate, 'dd, MMM')
+    return format(date?.start_date instanceof Date ? date?.start_date : parseISO(date?.start_date), 'dd, MMM')
   }
+
 }
+
+function loadMore() {
+  const currentLength = visibleItems.value.length
+  const newItems = upcomingActivities.value.slice(currentLength, currentLength + loadMoreCount.value)
+  visibleItems.value = [...visibleItems.value, ...newItems]
+}
+
 
 onMounted(() => {
   fetch()
+
+  visibleItems.value = upcomingActivities.value.slice(0, loadMoreCount.value);
 });
 
 watch(() => view.value, () => {
   fetch()
 }, { deep: true })
+
+watch(() => upcomingActivities.value, (newItems) => {
+  visibleItems.value = newItems.slice(0, loadMoreCount.value);
+});
 </script>
