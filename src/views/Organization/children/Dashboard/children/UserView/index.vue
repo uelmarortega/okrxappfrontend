@@ -61,7 +61,7 @@
                 Drag widgets here, or
                 <br>
                 <WidgetOptions @widgets="changeWidgets"
-                  @add-widget="(widgetTag, widgetKey) => addWidget(colIndex, widgetTag, widgetKey)"
+                  @add-widget="(widgetTags, widgetKeys) => addWidgets(colIndex, widgetTags, widgetKeys)"
                   :savingWidgets="savingWidgets" :form="formWidgets" isAddOption />
               </div>
             </div>
@@ -204,58 +204,103 @@ const parsedLayout = computed(() => {
 const isDefaultLayout = computed(() => JSON.stringify(originalLayoutAndWidget.value.layout) == JSON.stringify(form.value.layout))
 
 function handleSorted(event: any, colIndex: number) {
+
   parsedLayout.value.children[0].children[colIndex].children = event;
 
-  //Update the form layout
   form.value.layout = JSON.stringify(parsedLayout.value);
 
-  changeLayout(dashboardSettingStore().currentUserLayout)
+  const currentLayout = dashboardSettingStore().currentUserLayout
+  const cols = currentLayout.split('-').map(Number);
+
+  setTimeout(() => {
+    // perform layout if cols not 2 else force layout to update
+    if (cols.length !== 2) {
+      changeLayout(dashboardSettingStore().currentUserLayout)
+    } else {
+      savingLayout.value = true
+      // @ts-ignore
+      dashboardSettingStore().patch(dashboardSettingStore().currentUserSetting?.dashboard_setting_id, form.value).then((data) => {
+        form.value.fill(data)
+        setTimeout(() => {
+          savingLayout.value = false
+        }, 1000);
+      })
+
+      // saved cols layout
+      dashboardSettingStore().currentUserLayout = form.value.layout
+    }
+  }, 500)
 }
 
 function changeLayout(layout: string) {
 
   const formValue = form.value
   const cols = layout.split('-').map(Number);
-  const widgets = JSON.parse(formValue.layout).children[0].children
+  const originalWidgets = JSON.parse(formValue.layout).children[0].children;
 
   let newLayout;
 
-  if (cols.length === 1 || cols.length === 2) {
-
-    // Gather all widgets into a single array
-    const allWidgets = widgets.flatMap((column: any) => column.children);
-
-    // Calculate the new layout
+  if (cols.length === 1) {
+    // Move all widgets to the first column
+    const allWidgets = originalWidgets.flatMap((column: any) => column.children);
     newLayout = {
       tag: "Layout",
       children: [{
         tag: "Row",
-        children: cols.map((col, index) => {
-          const columnWidgets = allWidgets.splice(0, Math.ceil(allWidgets.length / (cols.length - index)));
-          return {
-            tag: "Column",
-            properties: { cols: col },
-            children: columnWidgets,
-          };
-        }),
+        children: [{
+          tag: "Column",
+          properties: { cols: cols[0] },
+          children: allWidgets,
+        }],
+        preferences: { expanded: true },
+      }],
+    };
+  } else if (cols.length === 2) {
+    const firstColWidgets = originalWidgets[0]?.children || [];
+    const secondColWidgets = originalWidgets[1]?.children || [];
+    const thirdColWidgets = originalWidgets[2]?.children || [];
+    const fourthColWidgets = originalWidgets[3]?.children || [];
+
+    newLayout = {
+      tag: "Layout",
+      children: [{
+        tag: "Row",
+        children: [{
+          tag: "Column",
+          properties: { cols: cols[0] },
+          children: [...firstColWidgets, ...secondColWidgets],
+        }, {
+          tag: "Column",
+          properties: { cols: cols[1] },
+          children: [...thirdColWidgets, ...fourthColWidgets],
+        }],
         preferences: { expanded: true },
       }],
     };
   } else {
-    // Keep the original widget distribution
+    // Preserve the original widget distribution and handle extra widgets
+    const columns = cols.map((col, index) => ({
+      tag: "Column",
+      properties: { cols: col },
+      children: originalWidgets[index]?.children || [],
+    }));
+
+    // Handle any extra widgets by adding them to the last column
+    const extraWidgets = originalWidgets.slice(cols.length).flatMap((column: any) => column.children);
+    if (columns.length > 0) {
+      columns[columns.length - 1].children.push(...extraWidgets);
+    }
+
     newLayout = {
       tag: "Layout",
       children: [{
         tag: "Row",
-        children: cols.map((col, index) => ({
-          tag: "Column",
-          properties: { cols: col },
-          children: widgets[index]?.children || [],
-        })),
+        children: columns,
         preferences: { expanded: true },
       }],
     };
   }
+
 
   formValue.layout = JSON.stringify(newLayout);
 
@@ -292,35 +337,32 @@ function changeWidgets() {
   }, 1000);
 }
 
-function addWidget(colIndex: number, widgetTag: string, widgetKey: string) {
+function addWidgets(colIndex: number, widgetTags: string[], widgetKeys: string[]) {
+  widgetTags.forEach((widgetTag, index) => {
+    const widgetKey = widgetKeys[index];
+    const newWidget = {
+      tag: widgetTag,
+      preferences: { expanded: true },
+    };
 
-  const newWidget = {
-    tag: widgetTag, // Use the provided widgetTag
-    preferences: { expanded: true },
-  };
-
-  // Iterate over each column to find and remove the selected widget from its current column
-  for (const row of parsedLayout.value.children) {
-    for (const column of row.children) {
-      const index = column.children.findIndex((widget: any) => widget.tag === widgetTag);
-      if (index !== -1) {
-        column.children.splice(index, 1);
-        break; // Assuming each widget occurs only once
+    // Iterate over each column to find and remove the selected widget from its current column
+    for (const row of parsedLayout.value.children) {
+      for (const column of row.children) {
+        const widgetIndex = column.children.findIndex((widget: any) => widget.tag === widgetTag);
+        if (widgetIndex !== -1) {
+          column.children.splice(widgetIndex, 1);
+          break;
+        }
       }
     }
-  }
 
-  // Add the new widget to the specified column
-  parsedLayout.value.children[0].children[colIndex].children.push(newWidget);
+    // Add the new widget to the specified column
+    parsedLayout.value.children[0].children[colIndex].children.push(newWidget);
+    formWidgets.value[widgetKey] = true;
+  });
 
-  // Update the form layout
+
   form.value.layout = JSON.stringify(parsedLayout.value);
-
-  // Enable the selected widget in formWidgets
-  formWidgets.value[widgetKey] = true;
-
-
-  // Update the formWidgets reactive object
   formWidgets.value = { ...formWidgets.value };
 
   changeWidgets()
