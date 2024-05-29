@@ -29,7 +29,7 @@ import Sidebar from '@/components/LayoutComponents/Sidebar/index.vue'
 import CustomMultipane from '@/components/LayoutComponents/CustomMultipane.vue'
 
 onBeforeMount(() => {
-  _Prodcamp.initChangeLog()
+  // _Prodcamp.initChangeLog()
 
   setTimeout(() => {
     _Prodcamp.setToken()

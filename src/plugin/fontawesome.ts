@@ -128,6 +128,7 @@ import {
   faStar,
   faArchive,
   faExpand,
+  faDownload,
   faChartMixed,
   faObjectsColumn,
   faObjectsAlignTop,
@@ -203,6 +204,7 @@ import {
   faArrowsUpDownLeftRight as fasArrowsUpDownLeftRight,
   faCircleStop as faCircleStopSolid,
   faAlarmPlus as faAlarmPlusSolid,
+  faComment as faCommentSolid,
   faCaretUp as faCaretUpSolid,
   faCaretDown as faCaretDownSolid,
   faArrowTrendUp as faArrowTrendUpSolid,
@@ -211,6 +213,7 @@ import {
   faClock as faClockSolid,
   faCalendarPen as faCalendarPenSolid,
   faUser as faUserSolid,
+  faEmptySet as faEmptySetSolid,
   faNotes as faNotesSolid,
   faArchive as faArchiveSolid,
   faBars as faBarsSolid,
@@ -224,7 +227,8 @@ import {
   faNotes as faNotesDuotone,
   faForwardStep as faForwardStepDuotone,
   faBackwardStep as faBackwardStepDuotone,
-  faTrashList
+  faTrashList,
+  faRoadBarrier
 } from '@fortawesome/pro-duotone-svg-icons'
 
 library.add(
@@ -430,6 +434,7 @@ library.add(
   faPrint,
   faTrashCanArrowUp,
   faTrashList,
+  faCommentSolid,
   faStar,
   faStarSolid,
   faClockSolid,
@@ -439,6 +444,8 @@ library.add(
   faArchive,
   faArchiveSolid,
   faExpand,
+  faDownload,
+  faEmptySetSolid,
   faBarsSolid,
   faChartMixed,
   faObjectsColumn,
@@ -446,6 +453,7 @@ library.add(
   faCommentAltSmile,
   faBullhorn,
   faCrownSolid,
+  faRoadBarrier
 )
 
 export default {

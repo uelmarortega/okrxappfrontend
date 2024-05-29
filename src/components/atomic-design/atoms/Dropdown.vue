@@ -5,7 +5,7 @@
     </div>
 
     <!-- Full Screen Dropdown Overlay -->
-    <div v-show="open" class="fixed inset-0 z-40" @click="open = false"></div>
+    <div v-show="open" class="fixed inset-0 z-[51]" @click="open = false"></div>
 
     <Transition enter-active-class="transition ease-out duration-200" enter-from-class="opacity-0 scale-95"
       enter-to-class="opacity-100 scale-100" leave-active-class="transition ease-in duration-75"

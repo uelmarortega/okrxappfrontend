@@ -60,14 +60,14 @@ export default function useChatListener(crud: any) {
           }
         }
         break
-      case Model.Okrx:
-        {
-          const okrx = okrxStore().entries.find(i => i.okrx_id == chatable_id)
-          if (okrx) {
-            okrx.unread_chats_count++
-          }
-        }
-        break
+      // case Model.Okrx:
+      //   {
+      //     const okrx = okrxStore().entries.find(i => i.okrx_id == chatable_id)
+      //     if (okrx) {
+      //       okrx.unread_chats_count++
+      //     }
+      //   }
+      //   break
     }
   }
 

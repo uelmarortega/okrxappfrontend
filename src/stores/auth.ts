@@ -103,6 +103,9 @@ export const authStore = defineStore({
 
             resolve(data)
           })
+          .catch((error) => {
+            reject(error)
+          })
         }
       })
     },

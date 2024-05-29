@@ -4,7 +4,7 @@
       <ObjectiveIcon v-tippy="'Objective'" />
     </div>
     <ObjectiveStatementInput :input-class="inputClass" :paddingRight="paddingRight" :okrx="okrx" @showKeyResult="$emit('showKeyResult')" />
-    <div class="options absolute right-[10px] top-[7px]">
+    <div v-if="!readOnly" class="options absolute right-[10px] top-[7px]">
       <div class="flex space-x-3">
         <button
           v-tippy="'Add Key Result'"
@@ -17,7 +17,7 @@
           <XFactorIcon />
         </button>
         <Converter :okrx="okrx" v-if="showConvertButton" />
-        <Comments :okrx="okrx" />
+        <Comments :okrx="okrx "  @showComments="$emit('handleShowComments')"/>
         <Options ref="options" @restored="$emit('restored')" :okrx="okrx" />
       </div>
     </div>
@@ -55,10 +55,13 @@ const props = defineProps({
   },
   isXFactorsVisible: {
     type: Boolean
-  }
+  },
+  readOnly: {
+    type: Boolean
+  },
 })
 
-defineEmits(['showKeyResult', 'showXFactor', 'restored'])
+defineEmits(['showKeyResult', 'showXFactor', 'restored', 'handleShowComments'])
 
 // state
 const options = ref<InstanceType<typeof Options>>()

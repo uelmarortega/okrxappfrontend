@@ -109,7 +109,7 @@
           </div>
           <div class="border-t p-4 flex">
             <div>
-              {{ okrx.okrxable_type }}
+              <Okrxable :okrx="okrx" />
             </div>
             <div class="ml-auto space-x-3">
               <Button :disabled="form.busy" type="submit" outline>
@@ -129,15 +129,16 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref, watch } from 'vue'
+import { computed, ref, watch, type PropType } from 'vue'
 import { Button, Spinner } from 'flowbite-vue'
+import { format } from 'date-fns'
 
 // lib
 import Form from '@/lib/Form'
+import OkrxMeasurementType from '@/enum/modules/okrx/OkrxMeasurementType'
+import type { Okrx } from '@/types/Okrx/Okrx'
 
 // store
-// import { userStore } from '@/stores/user'
-// import { huddleStore } from '@/stores/huddle/huddle'
 import { okrxStore } from '@/stores/okrx/okrx'
 
 // common components
@@ -153,12 +154,11 @@ import Quantity from './components/Quantity.vue'
 import ByWhen from './components/ByWhen.vue'
 import StatementPreview from './components/StatementPreview.vue'
 import Consistency from './components/Consistency.vue'
-import OkrxMeasurementType from '@/enum/modules/okrx/OkrxMeasurementType'
-import { format } from 'date-fns'
+import Okrxable from '../../../../../ObjectiveStatement/components/Converter/components/Okrxable.vue'
 
 const props = defineProps({
   okrx: {
-    type: Object,
+    type: Object as PropType<Okrx>,
     required: true
   }
 })
@@ -194,16 +194,6 @@ const form: any = ref(
 const parentOkrx: any = computed(() =>
   okrxStore().entries.find((okrx: any) => okrx.okrx_id == props.okrx.parent_id)
 )
-// const user = computed(() => {
-//   if (props.okrx.okrxable_type == 'user') {
-//     return userStore().entries.find((user: any) => user.user_id == props.okrx.okrxable_id)
-//   }
-// })
-// const huddle = computed(() => {
-//   if (props.okrx.okrxable_type == 'huddle') {
-//     return huddleStore().entries.find((huddle: any) => huddle.huddle_id == props.okrx.okrxable_id)
-//   }
-// })
 
 function submit() {
   // include eager loads

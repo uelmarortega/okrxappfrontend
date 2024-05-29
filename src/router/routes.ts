@@ -420,7 +420,15 @@ export default <RouteRecordRaw[]>[
                       )
                   }
                 ]
-              }
+              },
+              {
+                path: 'export_preview',
+                name: 'one_on_one.export_preview',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/OneOnOnes/children/Detail/children/Export/index.vue'
+                  )
+              },
             ]
           }
         ]
@@ -672,10 +680,18 @@ export default <RouteRecordRaw[]>[
                   import(
                     '@/views/Organization/children/WinWinReports/children/Detail/children/History/index.vue'
                   )
-              }
+              },
+              {
+                path: 'export_preview',
+                name: 'win_win_report.export_preview',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/WinWinReports/children/Detail/children/Export/index.vue'
+                  )
+              },
             ]
-          }
-        ]
+          },
+        ],
       },
       {
         path: 'retrospectives',
@@ -1239,6 +1255,31 @@ export default <RouteRecordRaw[]>[
               )
           }
         ]
+      }
+    ]
+  },
+  {
+    path: '/win_win_client_pocs/:uuid/feedback',
+    name: 'client_poc_tsd_feedback_form',
+    component: () =>
+      import('@/views/WinWinReportClientPocTsdFeedbackForm/index.vue'),
+    redirect: { name: 'client_poc_tsd_feedback_form.forms' },
+    children: [
+      {
+        path: 'forms',
+        name: 'client_poc_tsd_feedback_form.forms',
+        component: () =>
+          import(
+            '@/views/WinWinReportClientPocTsdFeedbackForm/children/FeedbackForms/index.vue'
+          )
+      },
+      {
+        path: 'value_ratings',
+        name: 'client_poc_tsd_feedback_form.value_ratings',
+        component: () =>
+          import(
+            '@/views/WinWinReportClientPocTsdFeedbackForm/children/ValueRatings/index.vue'
+          )
       }
     ]
   },

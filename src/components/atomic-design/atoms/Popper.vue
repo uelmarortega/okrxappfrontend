@@ -1,15 +1,15 @@
 <template>
   <Popper ref="popper" @hide="handleHide" @show="isTeleportDisabled = false"
-    :popper-props="popperProps || { class: 'bg-white shadow-lg rounded z-20 border' }" :trigger="trigger" :placement="placement"
+    :popper-props="popperProps || { class: 'bg-white shadow-lg rounded z-[1001] border' }" :trigger="trigger" :placement="placement"
     :teleport-props="{ to: 'body', disabled: isTeleportDisabled || disableTeleport }" :transition-props="{ name: 'fade' }"
     :referenceProps="referenceProps">
     <template #reference>
-      <slot name="trigger"/>
+      <slot name="trigger" />
     </template>
     <div @click="update" v-if="!isTeleportDisabled">
       <slot v-bind="{ close }" />
     </div>
-    <div id="arrow" data-popper-arrow></div>
+    <div id="arrow" data-popper-arrow v-if="!disableArrow"></div>
   </Popper>
 </template>
 <script setup lang="ts">
@@ -35,6 +35,9 @@ defineProps({
     type: Object
   },
   disableTeleport: {
+    type: Boolean,
+  },
+  disableArrow: {
     type: Boolean,
   }
 })

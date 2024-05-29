@@ -9,7 +9,7 @@
         <LoaderPlaceholder />
       </div>
     </div>
-    <div v-else class="absolute-center text-center">
+    <div v-else class="text-center" :class="{ 'absolute-center': !isExport }">
       <div class="text-primary mb-3">
         <Fa :icon="['fal', 'circle-o']" class="text-[50px]" />
       </div>
@@ -47,6 +47,9 @@ const props = defineProps({
   },
   session: {
     type: Object as PropType<Session>,
+  },
+  isExport: {
+    type: Boolean
   },
 })
 

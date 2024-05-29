@@ -3,6 +3,8 @@ import { defineStore } from 'pinia'
 import { userStore } from '../user'
 import type { Channel } from 'laravel-echo'
 import type { RetrospectiveActionItem } from '@/types/Retrospective/RetrospectiveFormat/RetrospectiveActionItem'
+import { taskPriorityStore } from '../task/task_priority'
+import { okrxStore } from '../okrx/okrx'
 
 export const retrospectiveActionItemStore = defineStore('retrospective_action_item', () => {
   const crud = useCrud({
@@ -11,9 +13,15 @@ export const retrospectiveActionItemStore = defineStore('retrospective_action_it
       path: 'retrospective_action_items'
     },
     allowComplexProps: false,
-    seedRelatedModels: (retrospective_user) => {
-      if (retrospective_user.user) {
-        userStore().insert(retrospective_user.user)
+    seedRelatedModels: (retrospective_action_item) => {
+      if (retrospective_action_item.user) {
+        userStore().insert(retrospective_action_item.user)
+      }
+      if (retrospective_action_item.task_priority) {
+        taskPriorityStore().insert(retrospective_action_item.task_priority)
+      }
+      if (retrospective_action_item.okrx) {
+        okrxStore().insert(retrospective_action_item.okrx)
       }
     }
   })
