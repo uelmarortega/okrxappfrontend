@@ -67,7 +67,7 @@ import Input from '@/components/atomic-design/atoms/Input.vue'
 
 // relative components
 import V135Model from '@/views/Organization/children/Huddles/children/Detail/children/Main/children/TaskPriorities/components/135Model/index.vue'
-import Accordion from '../components/Accordion.vue'
+import Accordion from '../../Accordion.vue'
 
 const props = defineProps({
   current_member: {

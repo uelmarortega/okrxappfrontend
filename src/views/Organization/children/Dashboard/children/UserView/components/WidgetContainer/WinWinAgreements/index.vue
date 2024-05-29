@@ -21,7 +21,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, type PropType, onMounted, computed } from 'vue';
+import { ref, type PropType, onMounted } from 'vue';
 
 //type
 import type { User } from '@/types/User/User'
@@ -30,12 +30,11 @@ import type { User } from '@/types/User/User'
 import { winWinReportStore } from '@/stores/win_win/win_win_report';
 
 // common components
-import Accordion from '../components/Accordion.vue'
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
 
 // relative components
 import WinWinAgreements from './components/WinWinAgreements.vue'
-
+import Accordion from '../../Accordion.vue'
 
 const props = defineProps({
   current_member: {
@@ -45,18 +44,7 @@ const props = defineProps({
 })
 
 const isLoading = ref(false)
-
-const nextWinWinReport = computed(() => {
-  const sortedEntries = winWinReportStore().entries.sort((a, b) => {
-    const dateA: any = new Date(a.schedule?.start_date);
-    const dateB: any = new Date(b.schedule?.start_date);
-    return dateA - dateB;
-  });
-
-  const userEntries = sortedEntries.filter(i => i.user_id === props.current_member.user_id);
-
-  return userEntries[0];
-});
+const nextWinWinReport = ref(null)
 
 onMounted(() => {
   isLoading.value = true
@@ -64,10 +52,12 @@ onMounted(() => {
     params: {
       user_id: props.current_member.user_id,
       status: 'on-schedule',
+      latest_scheduled: true,
       eager_loads: ['schedule', 'facilitator.profile'],
       not_paginated: true,
     }
-  }).then(() => {
+  }).then((data) => {
+    nextWinWinReport.value = data.data[0]
     isLoading.value = false
   })
 })

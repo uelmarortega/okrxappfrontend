@@ -96,11 +96,11 @@ import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholde
 import LayoutOptions from './components/LayoutOptions.vue'
 import WidgetOptions from './components/WidgetOptions.vue'
 
-import TaskPriorities from '../WidgetContainer/TaskPriorities/index.vue'
-import WinWin from '../WidgetContainer/WinWinAgreements/index.vue'
-import Scoreboards from '../WidgetContainer/Scoreboards/index.vue'
-import Activities from '../WidgetContainer/Activities/index.vue'
-import Attendances from '../WidgetContainer/Attendances/index.vue'
+import TaskPriorities from './components/WidgetContainer/TaskPriorities/index.vue'
+import WinWin from './components/WidgetContainer/WinWinAgreements/index.vue'
+import Scoreboards from './components/WidgetContainer/Scoreboards/index.vue'
+import Activities from './components/WidgetContainer/Activities/index.vue'
+import Attendances from './components/WidgetContainer/Attendances/index.vue'
 
 const route = useRoute()
 const isLoading = ref(true)
