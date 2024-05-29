@@ -17,16 +17,18 @@
 // npm dependencies
 import { useRoute } from 'vue-router'
 import { useRouter } from 'vue-router';
-import { ref, type PropType, computed } from 'vue';
+import { computed, ref, type PropType } from 'vue';
 
 // common components
 import OkrxCommentModal from '@/components/atomic-design/molecules/Okrx/OkrxCommentModal/index.vue'
 import type { Okrx } from '@/types/Okrx/Okrx';
+
 //store 
 import { okrxDisplayStore } from '@/stores/okrx/okrx_display';
 //enum
 import Model from '@/enum/modules/Model';
 import OkrxDisplayType from '@/enum/modules/okrx/OkrxDisplayType';
+
 
 const props = defineProps({
   okrx: {
@@ -40,6 +42,11 @@ const router = useRouter()
 
 const okrxCommentModal = ref<InstanceType <typeof OkrxCommentModal>>()
 
+// computed
+const unreadChatsCount = computed(() => {
+  return props.okrx.unread_chats_count > 5 ? '5+' : props.okrx.unread_chats_count
+})
+
 const currentRoute: any = computed(() => {
   return route
 })
@@ -50,11 +57,6 @@ const checkTopLevelOkrx = computed(() => okrxDisplayStore().entries.find(i => i.
   i.okrx_displayable_type === Model.Huddle &&
   i.type === OkrxDisplayType.TopLevelOkr)
 )
-
-// computed
-const unreadChatsCount = computed(() => {
-  return props.okrx.unread_chats_count > 5 ? '5+' : props.okrx.unread_chats_count
-})
 
 // functions
 function showComments() {
