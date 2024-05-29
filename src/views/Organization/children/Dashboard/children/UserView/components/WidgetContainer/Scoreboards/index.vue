@@ -100,13 +100,13 @@ import { huddleStore } from '@/stores/huddle/huddle';
 
 // common components
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
-import Accordion from '../components/Accordion.vue'
 import OkrxDisplays from '@/components/atomic-design/molecules/Okrx/OkrxDisplays/index.vue'
 
 // relative components
 import AccordionScoreboard from './components/AccordionScoreboard.vue'
 import ScoreboardUser from './components/User.vue'
 import HuddleGroup from './components/HuddleGroup.vue'
+import Accordion from '../../Accordion.vue'
 
 const props = defineProps({
   current_member: {

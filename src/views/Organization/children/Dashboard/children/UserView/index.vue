@@ -1,23 +1,23 @@
 <template>
   <div class="px-3 my-[0.6rem] flex items-center whitespace-nowrap" v-if="currentRoute == 'dashboard.view'">
-    <div class="flex items-center">
+    <div class="flex items-center z-10">
       <h6 class="text-gray-700 font-semibold mb-0 mr-2">Dashboard</h6>
     </div>
     <div class="ml-auto flex items-center">
-      <div class="text-gray-600 text-sm text-center cursor-pointer" @click="setToDefault"
+      <div class="text-gray-600 text-sm text-center cursor-pointer z-50" @click="setToDefault"
         v-tippy="'Reset back to default layout and widgets'" v-if="!isDefaultLayout">
         <Fa :icon="['fal', 'undo']" class="fa-lg cursor-pointer mr-1" />
       </div>
-      <div class="mr-1">
+      <div class="mr-1 z-50">
         <LayoutOptions @layout="changeLayout" :savingLayout="savingLayout" />
       </div>
-      <div>
+      <div class="z-50">
         <WidgetOptions @widgets="changeWidgets" :savingWidgets="savingWidgets" :form="formWidgets" />
       </div>
     </div>
   </div>
 
-  <div class="spinner-overlay z-50" v-if="savingLayout || savingWidgets">
+  <div class="spinner-overlay !z-20" v-if="savingLayout || savingWidgets">
     <Spinner size="10" />
     <div>
       <h2 class="text-lg font-medium ml-2">Saving...</h2>
@@ -60,7 +60,8 @@
               <div class="text-truncate text-center text-gray-500">
                 Drag widgets here, or
                 <br>
-                <WidgetOptions @widgets="changeWidgets" @add-widget="(widgetTag, widgetKey) => addWidget(colIndex, widgetTag, widgetKey)"
+                <WidgetOptions @widgets="changeWidgets"
+                  @add-widget="(widgetTags, widgetKeys) => addWidgets(colIndex, widgetTags, widgetKeys)"
                   :savingWidgets="savingWidgets" :form="formWidgets" isAddOption />
               </div>
             </div>
@@ -95,11 +96,11 @@ import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholde
 import LayoutOptions from './components/LayoutOptions.vue'
 import WidgetOptions from './components/WidgetOptions.vue'
 
-import TaskPriorities from '../WidgetContainer/TaskPriorities/index.vue'
-import WinWin from '../WidgetContainer/WinWinAgreements/index.vue'
-import Scoreboards from '../WidgetContainer/Scoreboards/index.vue'
-import Activities from '../WidgetContainer/Activities/index.vue'
-import Attendances from '../WidgetContainer/Attendances/index.vue'
+import TaskPriorities from './components/WidgetContainer/TaskPriorities/index.vue'
+import WinWin from './components/WidgetContainer/WinWinAgreements/index.vue'
+import Scoreboards from './components/WidgetContainer/Scoreboards/index.vue'
+import Activities from './components/WidgetContainer/Activities/index.vue'
+import Attendances from './components/WidgetContainer/Attendances/index.vue'
 
 const route = useRoute()
 const isLoading = ref(true)
@@ -203,59 +204,103 @@ const parsedLayout = computed(() => {
 const isDefaultLayout = computed(() => JSON.stringify(originalLayoutAndWidget.value.layout) == JSON.stringify(form.value.layout))
 
 function handleSorted(event: any, colIndex: number) {
-  // Assuming the first row is what we are dealing with, adjust as necessary
+
   parsedLayout.value.children[0].children[colIndex].children = event;
 
-  // Update the form layout
   form.value.layout = JSON.stringify(parsedLayout.value);
 
-  changeLayout(dashboardSettingStore().currentUserLayout)
+  const currentLayout = dashboardSettingStore().currentUserLayout
+  const cols = currentLayout.split('-').map(Number);
+
+  setTimeout(() => {
+    // perform layout if cols not 2 else force layout to update
+    if (cols.length !== 2) {
+      changeLayout(dashboardSettingStore().currentUserLayout)
+    } else {
+      savingLayout.value = true
+      // @ts-ignore
+      dashboardSettingStore().patch(dashboardSettingStore().currentUserSetting?.dashboard_setting_id, form.value).then((data) => {
+        form.value.fill(data)
+        setTimeout(() => {
+          savingLayout.value = false
+        }, 1000);
+      })
+
+      // saved cols layout
+      dashboardSettingStore().currentUserLayout = currentLayout
+    }
+  }, 500)
 }
 
 function changeLayout(layout: string) {
 
   const formValue = form.value
   const cols = layout.split('-').map(Number);
-  const widgets = JSON.parse(formValue.layout).children[0].children
+  const originalWidgets = JSON.parse(formValue.layout).children[0].children;
 
   let newLayout;
 
-  if (cols.length === 1 || cols.length === 2) {
-
-    // Gather all widgets into a single array
-    const allWidgets = widgets.flatMap((column: any) => column.children);
-
-    // Calculate the new layout
+  if (cols.length === 1) {
+    // Move all widgets to the first column
+    const allWidgets = originalWidgets.flatMap((column: any) => column.children);
     newLayout = {
       tag: "Layout",
       children: [{
         tag: "Row",
-        children: cols.map((col, index) => {
-          const columnWidgets = allWidgets.splice(0, Math.ceil(allWidgets.length / (cols.length - index)));
-          return {
-            tag: "Column",
-            properties: { cols: col },
-            children: columnWidgets,
-          };
-        }),
+        children: [{
+          tag: "Column",
+          properties: { cols: cols[0] },
+          children: allWidgets,
+        }],
+        preferences: { expanded: true },
+      }],
+    };
+  } else if (cols.length === 2) {
+    const firstColWidgets = originalWidgets[0]?.children || [];
+    const secondColWidgets = originalWidgets[1]?.children || [];
+    const thirdColWidgets = originalWidgets[2]?.children || [];
+    const fourthColWidgets = originalWidgets[3]?.children || [];
+
+    newLayout = {
+      tag: "Layout",
+      children: [{
+        tag: "Row",
+        children: [{
+          tag: "Column",
+          properties: { cols: cols[0] },
+          children: [...firstColWidgets, ...secondColWidgets],
+        }, {
+          tag: "Column",
+          properties: { cols: cols[1] },
+          children: [...thirdColWidgets, ...fourthColWidgets],
+        }],
         preferences: { expanded: true },
       }],
     };
   } else {
-    // Keep the original widget distribution
+    // Preserve the original widget distribution and handle extra widgets
+    const columns = cols.map((col, index) => ({
+      tag: "Column",
+      properties: { cols: col },
+      children: originalWidgets[index]?.children || [],
+    }));
+
+    // Handle any extra widgets by adding them to the last column
+    const extraWidgets = originalWidgets.slice(cols.length).flatMap((column: any) => column.children);
+    if (columns.length > 0) {
+      columns[columns.length - 1].children.push(...extraWidgets);
+    }
+
     newLayout = {
       tag: "Layout",
       children: [{
         tag: "Row",
-        children: cols.map((col, index) => ({
-          tag: "Column",
-          properties: { cols: col },
-          children: widgets[index]?.children || [],
-        })),
+        children: columns,
         preferences: { expanded: true },
       }],
     };
   }
+
 
   formValue.layout = JSON.stringify(newLayout);
 
@@ -292,35 +337,32 @@ function changeWidgets() {
   }, 1000);
 }
 
-function addWidget(colIndex: number, widgetTag: string, widgetKey: string) {
+function addWidgets(colIndex: number, widgetTags: string[], widgetKeys: string[]) {
+  widgetTags.forEach((widgetTag, index) => {
+    const widgetKey = widgetKeys[index];
+    const newWidget = {
+      tag: widgetTag,
+      preferences: { expanded: true },
+    };
 
-  const newWidget = {
-    tag: widgetTag, // Use the provided widgetTag
-    preferences: { expanded: true },
-  };
-
-  // Iterate over each column to find and remove the selected widget from its current column
-  for (const row of parsedLayout.value.children) {
-    for (const column of row.children) {
-      const index = column.children.findIndex((widget: any) => widget.tag === widgetTag);
-      if (index !== -1) {
-        column.children.splice(index, 1);
-        break; // Assuming each widget occurs only once
+    // Iterate over each column to find and remove the selected widget from its current column
+    for (const row of parsedLayout.value.children) {
+      for (const column of row.children) {
+        const widgetIndex = column.children.findIndex((widget: any) => widget.tag === widgetTag);
+        if (widgetIndex !== -1) {
+          column.children.splice(widgetIndex, 1);
+          break;
+        }
       }
     }
-  }
 
-  // Add the new widget to the specified column
-  parsedLayout.value.children[0].children[colIndex].children.push(newWidget);
+    // Add the new widget to the specified column
+    parsedLayout.value.children[0].children[colIndex].children.push(newWidget);
+    formWidgets.value[widgetKey] = true;
+  });
 
-  // Update the form layout
+
   form.value.layout = JSON.stringify(parsedLayout.value);
-
-  // Enable the selected widget in formWidgets
-  formWidgets.value[widgetKey] = true;
-
-
-  // Update the formWidgets reactive object
   formWidgets.value = { ...formWidgets.value };
 
   changeWidgets()
@@ -441,8 +483,7 @@ onMounted(() => {
 }
 
 .spinner-overlay {
-  position: absolute;
-  top: 50px;
+  position: fixed;
   left: 0;
   width: 100%;
   height: 100%;

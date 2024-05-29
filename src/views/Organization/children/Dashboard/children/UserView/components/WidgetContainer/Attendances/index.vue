@@ -32,12 +32,9 @@ import { scheduleStore } from '@/stores/schedule/schedule';
 //type
 import type { User } from '@/types/User/User'
 
-// common components
-import Accordion from '../components/Accordion.vue'
-
 // relative components
 import Attendances from './components/index.vue'
-
+import Accordion from '../../Accordion.vue'
 
 defineProps({
   current_member: {

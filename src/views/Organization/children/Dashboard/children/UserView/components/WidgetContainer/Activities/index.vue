@@ -18,12 +18,9 @@ import { type PropType } from 'vue';
 //type
 import type { User } from '@/types/User/User'
 
-// common components
-import Accordion from '../components/Accordion.vue'
-
 // relative components
 import Activities from './components/index.vue'
-
+import Accordion from '../../Accordion.vue'
 
 defineProps({
   current_member: {

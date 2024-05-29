@@ -20,6 +20,7 @@ import { computed, type PropType } from 'vue';
 import type { WinWinReport } from '@/types/WinWinReport/WinWinReport';
 
 // relative components
+import PreviewWinWinAgreements from './components/PreviewWinWinAgreements.vue';
 import UpComingWinWinAgreements from './components/UpComingWinWinAgreements.vue'
 import { userStore } from '@/stores/user';
 
