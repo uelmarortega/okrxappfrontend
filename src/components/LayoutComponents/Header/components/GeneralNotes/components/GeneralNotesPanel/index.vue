@@ -18,7 +18,7 @@
           <Search :query="query"/>
         </div>
 
-        <div ref="scrollbar" class=" overflow-y-auto max-h-[75.5%] py-3">
+        <div ref="scrollbar" class="overflow-y-auto max-h-[78.5%] py-3">
           <div v-if="isChecked">
             <div v-if="hasKeepNotes">
               <div v-for="note in noteList" :key="note.note_id">
@@ -64,8 +64,8 @@ const isChecked = ref(false)
 const onClick = ref(false)
 const mounted = ref(false)
 const noteList = ref<any>([])
-const meta: any = ref({})
-const noteableType = ref(['huddle','session', 'win_win_report'])
+const meta: any = ref(null)
+const noteableType = ref(['huddle','session'])
 
 const hasKeepNotes = computed(() => {
   return noteStore().entries.length > 0
@@ -86,8 +86,8 @@ const filter = ref({
 useInfiniteScroll(
   scrollbar,
   () => {
-    if (isLoaded.value && (meta.value.current_page && meta.value.current_page < meta.value.last_page)) {
-        fetch(meta.value.current_page + 1)
+    if (isLoaded.value && (meta.value.current_page && meta.value.current_page <= meta.value.last_page)) {
+        fetch(meta.value.current_page+1)
     }
   },
   { distance: 10 }
@@ -98,18 +98,18 @@ const query = ref<any>({
     search:'',
     created_by: authUserId.value,
     eager_loads: ['noteable'],
-    noteableType: noteableType,
+    noteableType: noteableType.value,
+})
+
+const allNotes = computed(() => {
+  return noteStore().entries
 })
 
 async function fetch(page?: number) {
   isLoaded.value = false;
   try {
     const data = await noteStore().get({ params: { ...query.value, page } });
-    if (!meta.value.current_page) {
-      meta.value = data.meta;
-    } else {
-      meta.value.current_page++;
-    }
+    meta.value = data.meta;
     noteList.value = noteList.value.length ? [...noteList.value, ...data.data] : data.data;
   } finally {
     isLoaded.value = true;
@@ -118,24 +118,28 @@ async function fetch(page?: number) {
 }
 
 const handlePrivacyUpdate = (privacy: string) => {
-  if (privacy === 'private') {
+  noteList.value = []
 
-    query.value.privacy = 'private'
-  } else if(privacy === 'shared'){
-    query.value.privacy = 'shared'
-  } else {
+  if(privacy === '') {
     query.value= {
       search:'',
       created_by: authUserId.value,
       noteableType: noteableType.value.length > 0 ? noteableType.value : ['none'],
       eager_loads: ['noteable'],
     }
+    noteList.value = allNotes.value.filter((note: any) => noteableType.value.includes(note.noteable_type))
+   
+  } else {
+    if (privacy === 'private') {
+    query.value.privacy = 'private'
+    } else if(privacy === 'shared'){
+    query.value.privacy = 'shared'
+    } 
+    fetch()
+
   }
-  noteList.value = []
-  fetch()
+  
 }
-
-
 
 onClickOutside(notificationPanel, () => {
   onClick.value = false
@@ -157,8 +161,21 @@ const updateNoteableType = (type:string, value:boolean) => {
     noteableType.value.push(type);
   }
   query.value.noteableType = noteableType.value.length ? noteableType.value : ['none'];
-  noteList.value = [];
-  fetch();
+  if(filter.value.showHuddles && filter.value.showOneOnOnes) {
+    noteList.value = allNotes.value.filter((note: any) => {
+      if(query.value.privacy){
+        return note.privacy === query.value.privacy
+      } else{
+        return note
+      }
+    } )
+
+
+  } else {
+    noteList.value = [];
+    fetch();
+  }
+  console.log(query.value)
 };
 
 
@@ -180,6 +197,7 @@ watch(() => filter.value.showOneOnOnes, (value) => updateNoteableType('session',
 
 watch(() => query.value.search, () => {
   noteList.value = []
+  meta.value = null
     fetch()
 })
 
