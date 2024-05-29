@@ -4,16 +4,18 @@
     <img src="@/assets/logo/okrx-logo.svg" class="mr-8 w-[130px]" />
 
     <div class="ml-auto flex items-center" v-if="auth">
-      <button class="text-gray-600 cursor-pointer border-none outline-none hover:text-blue-500 mx-2"
-        data-prodcamp-changelog v-tippy="{ content: `What's New`, placement: 'bottom' }">
+      <!-- <button class="text-gray-600 cursor-pointer border-none outline-none hover:text-blue-500 mx-2" data-prodcamp-changelog v-b-tooltip.hover.bottom="'What\'s New'">
         <Fa :icon="['fal', 'bullhorn']" />
-      </button>
+      </button> -->
       <button class="text-gray-600 cursor-pointer border-none outline-none hover:text-blue-500 mx-2"
         @click="openFeedbackWidget" v-tippy="{ content: 'Share Feedback', placement: 'bottom' }">
         <Fa :icon="['fal', 'comment-alt-smile']" />
       </button>
-      <div class="mx-2 mr-5">
+      <div class="mx-2">
         <Notification />
+      </div>
+      <div class="pr-5">
+        <GeneralNotes />
       </div>
       <div class="profile-setting-info">
         <h6 class="font-bold text-right capitalize text-gray-700">{{ auth.profile?.full_name }}</h6>
@@ -37,6 +39,7 @@ import _Prodcamp from '@/lib/Prodcamp';
 import UserDropdown from './components/UserDropdown.vue'
 import AppLauncher from './components/AppLauncher/index.vue'
 import Notification from './components/Notification/index.vue'
+import GeneralNotes from './components/GeneralNotes/index.vue'
 
 const auth = computed(() => authStore().user)
 
