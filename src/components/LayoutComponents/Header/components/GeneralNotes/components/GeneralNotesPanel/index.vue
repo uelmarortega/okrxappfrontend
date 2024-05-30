@@ -25,6 +25,7 @@
                 <HuddleNotes :note="note" v-if="note.noteable_type === 'huddle'" @generalNotesClose="onClick=false" />
                 <OneOnOneNotes :note="note" v-if="note.session && note.session.sessionable_type === 'one_on_one'" />
               </div>
+              <LoaderPlaceholder v-if="!isLoaded" class="p-5" />
             </div>
             <div class="p-4" v-else >
               <span class="text-gray-600 text-[14px]">No Notes</span>
