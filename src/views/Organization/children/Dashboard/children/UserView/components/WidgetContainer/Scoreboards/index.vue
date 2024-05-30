@@ -65,7 +65,7 @@
                   </div>
                   <!-- @vue-ignore -->
                   <OkrxDisplays class="mt-3" :okrxDisplayableId="activeHuddle?.huddle_id" okrxDisplayableType="huddle"
-                    :okrxDisplayType="OkrxDisplayType.User" :ownerId="sessionStore().meta?.current_user_id" />
+                    :okrxDisplayType="OkrxDisplayType.User" :ownerId="current_member?.user_id" />
                 </div>
 
                 <div v-if="!selectedOptions.reference && !selectedOptions.team && !selectedOptions.individual"
@@ -97,7 +97,6 @@ import OkrxDisplayType from '@/enum/modules/okrx/OkrxDisplayType'
 import type { User } from '@/types/User/User';
 
 // store
-import { sessionStore } from '@/stores/session/session'
 import { huddleStore } from '@/stores/huddle/huddle';
 
 // common components

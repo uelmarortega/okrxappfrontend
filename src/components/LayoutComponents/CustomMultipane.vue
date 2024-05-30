@@ -271,7 +271,7 @@ $side-default-width: 290px;
         position: absolute;
         height: 100%;
         left: 0px;
-        width: 20px;
+        width: 10px;
         cursor: e-resize;
 
         .border-line {

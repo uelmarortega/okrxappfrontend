@@ -52,9 +52,11 @@ onMounted(() => {
     params: {
       user_id: props.current_member.user_id,
       status: 'on-schedule',
-      latest_scheduled: true,
       eager_loads: ['schedule', 'facilitator.profile'],
       not_paginated: true,
+      order_by: 'review_date',
+      order_direction: 'desc',
+      limit: true,
     }
   }).then((data) => {
     nextWinWinReport.value = data.data[0]
