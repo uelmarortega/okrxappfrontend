@@ -35,7 +35,10 @@
               @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded">
               <template v-slot:header>
                 <tr class="bg-gray-50 text-center th:border-r">
-
+                  <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base w-[50px]"
+                    v-if="Model.WinWinReport == moduleType">
+                    Action
+                  </th>
                   <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base w-[50px]"
                     v-if="Model.Huddle == moduleType">
                     Huddle Name
@@ -109,7 +112,18 @@
 
               <template v-slot:body="row">
 
+
                 <!-- for winwin -->
+
+                <td class="border-r border-b text-base py-2 px-4" v-if="Model.WinWinReport == moduleType">
+                  <router-link
+                    :to="{ name: 'win_win_report.huddle_statistics', params: { win_win_report_id: row.win_win_report_id } }"
+                    target="_blank" class="whitespace-nowrap border px-3 py-1 rounded text-primary bg-white ml-2">
+                    View
+                    <Fa class="ml-2" :icon="['fal', 'arrow-right']" />
+                  </router-link>
+                </td>
+
                 <td class="border-r border-b text-base py-2 px-4" v-if="Model.WinWinReport == moduleType">
                   {{ row?.review_type }}
                 </td>
@@ -451,24 +465,33 @@ watch([
       break;
     case 'all-time':
       // @ts-ignore
-      if (query.value && query.value.session_date_range) {
+      if (query.value && query.value.session_date_range && moduleType.value !== Model.WinWinReport) {
         // @ts-ignore
         delete query.value.session_date_range;
-        reloadTable()
+      } else {
+        // @ts-ignore
+        delete query.value.review_date_range;
       }
+      reloadTable()
       return;
     default:
       return;
   }
 
-  if (viewValue) {
+  if (viewValue && moduleType.value !== Model.WinWinReport) {
     // @ts-ignore
     query.value.session_date_range = JSON.stringify({
       "from": format(fromDate, 'yyyy-MM-dd'),
       "to": format(toDate, 'yyyy-MM-dd')
     })
-    reloadTable()
+  } else {
+    // @ts-ignore
+    query.value.review_date_range = JSON.stringify({
+      "from": format(fromDate, 'yyyy-MM-dd'),
+      "to": format(toDate, 'yyyy-MM-dd')
+    })
   }
+  reloadTable()
 }, { deep: true, immediate: true });
 
 

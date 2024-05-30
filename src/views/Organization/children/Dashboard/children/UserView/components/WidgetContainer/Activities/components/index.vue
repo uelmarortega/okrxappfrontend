@@ -19,7 +19,8 @@
             <div class="w-[25%] p-2 border-r">
               <div class="text-primary font-medium">{{ formattedDateFrequency(selectedDate) }}</div>
               <div class="text-sm">
-                <div v-if="selectedDate.is_recurring">
+                <div
+                  v-if="selectedDate?.is_recurring && selectedDate?.frequency_days && selectedDate?.frequency_days.length > 0">
                   {{ GetFrequencyString(selectedDate) }}
                 </div>
                 <div v-else>
@@ -32,7 +33,9 @@
               </span>
             </div>
             <div class="w-[75%] p-2">
-              <div class="text-gray-700 mb-1 font-semibold">{{ selectedDate.title }}</div>
+              <RouterLink :to="getLink(selectedDate)" target="_blank">
+                <div class="text-gray-700 mb-1 font-semibold hover:text-primary">{{ selectedDate.title }}</div>
+              </RouterLink>
               <!-- @vue-ignore -->
               <MembersListView :schedule="selectedDate" :view="view" />
             </div>
@@ -54,8 +57,7 @@
         </div>
 
       </div>
-      <div v-else class="border text-gray-600 p-2 text-base text-center">No Upcoming Activities</div>
-
+      <div v-else class="border text-gray-600 p-2 text-base text-center">{{ noActivities }}</div>
     </div>
   </div>
 </template>
@@ -78,6 +80,7 @@ import type { User } from '@/types/User/User'
 
 // composables
 import { useDateFormatter } from '@/composables/utils/useDateFormatter'
+import useModule from '@/composables/utils/useModule';
 
 // common components
 import ButtonGroup from '@/components/atomic-design/atoms/ButtonGroups.vue'
@@ -121,6 +124,18 @@ const upcomingActivities: Ref<SelectedDate[]> = ref([])
 
 const remainingItems = computed(() => {
   return upcomingActivities.value.slice(visibleItems.value.length)
+})
+
+const noActivities = computed(() => {
+  if (view.value == 'today') {
+    return 'No activities today'
+  } else if (view.value == 'week') {
+    return 'No upcoming activities this week'
+  } else if (view.value == 'month') {
+    return 'No upcoming activities this month'
+  } else {
+    return 'No Activities'
+  }
 })
 
 
@@ -229,6 +244,10 @@ function loadMore() {
   const currentLength = visibleItems.value.length
   const newItems = upcomingActivities.value.slice(currentLength, currentLength + loadMoreCount.value)
   visibleItems.value = [...visibleItems.value, ...newItems]
+}
+
+function getLink(date: any) {
+  return useModule().getModuleLink(date.scheduleable_id, date.scheduleable_type)
 }
 
 

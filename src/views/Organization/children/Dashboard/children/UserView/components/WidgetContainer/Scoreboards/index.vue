@@ -29,8 +29,7 @@
             </div>
           </div>
           <div class="w-[70%] px-4 py-4">
-            <div class="text-md mb-2">OKRx Scoreboards</div>
-            <div class="flex mb-4 mt-2 text-gray-600 text-base">
+            <div class="flex mb-4 text-gray-600 text-base">
 
               <div class="pr-4">
                 <div class="flex items-center">
@@ -41,37 +40,39 @@
               </div>
             </div>
             <div v-if="isActiveHuddleLoad || isSelectedLoading">
-              <div class="py-4" v-show="selectedOptions.reference">
-                <div>
-                  <span class="text-sm"> Reference Scoreboards </span>
+              <PerfectScrollbar class="h-full">
+                <div class="py-4" v-show="selectedOptions.reference">
+                  <div>
+                    <span class="text-sm"> Reference Scoreboards </span>
+                  </div>
+                  <!-- @vue-ignore -->
+                  <OkrxDisplays class="mt-3" :okrxDisplayableId="activeHuddle?.huddle_id" okrxDisplayableType="huddle"
+                    :okrxDisplayType="OkrxDisplayType.Reference" />
                 </div>
-                <!-- @vue-ignore -->
-                <OkrxDisplays class="mt-3" :okrxDisplayableId="activeHuddle?.huddle_id" okrxDisplayableType="huddle"
-                  :okrxDisplayType="OkrxDisplayType.Reference" />
-              </div>
 
-              <div class="border-t py-4" v-show="selectedOptions.team">
-                <div>
-                  <span class="text-sm"> Team Scoreboards </span>
+                <div class="border-t py-4" v-show="selectedOptions.team">
+                  <div>
+                    <span class="text-sm"> Team Scoreboards </span>
+                  </div>
+                  <!-- @vue-ignore -->
+                  <OkrxDisplays class="mt-3" :okrxDisplayableId="activeHuddle?.huddle_id" okrxDisplayableType="huddle"
+                    :okrxDisplayType="OkrxDisplayType.Team" />
                 </div>
-                <!-- @vue-ignore -->
-                <OkrxDisplays class="mt-3" :okrxDisplayableId="activeHuddle?.huddle_id" okrxDisplayableType="huddle"
-                  :okrxDisplayType="OkrxDisplayType.Team" />
-              </div>
 
-              <div class="border-t py-4" v-show="selectedOptions.individual">
-                <div>
-                  <span class="text-sm"> Individual Scoreboards </span>
+                <div class="border-t py-4" v-show="selectedOptions.individual">
+                  <div>
+                    <span class="text-sm"> Individual Scoreboards </span>
+                  </div>
+                  <!-- @vue-ignore -->
+                  <OkrxDisplays class="mt-3" :okrxDisplayableId="activeHuddle?.huddle_id" okrxDisplayableType="huddle"
+                    :okrxDisplayType="OkrxDisplayType.User" :ownerId="sessionStore().meta?.current_user_id" />
                 </div>
-                <!-- @vue-ignore -->
-                <OkrxDisplays class="mt-3" :okrxDisplayableId="activeHuddle?.huddle_id" okrxDisplayableType="huddle"
-                  :okrxDisplayType="OkrxDisplayType.User" :ownerId="sessionStore().meta?.current_user_id" />
-              </div>
 
-              <div v-if="!selectedOptions.reference && !selectedOptions.team && !selectedOptions.individual"
-                class="border text-gray-600 p-2 text-base text-center rounded">No scoreboard selected</div>
-
+                <div v-if="!selectedOptions.reference && !selectedOptions.team && !selectedOptions.individual"
+                  class="border text-gray-600 p-2 text-base text-center rounded">No scoreboard selected</div>
+              </PerfectScrollbar>
             </div>
+
             <div v-else>
               <LoaderPlaceholder class="pt-4" />
             </div>
@@ -84,9 +85,10 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, type PropType, watch, onMounted } from 'vue';
+import { ref, type PropType, watch, onMounted, nextTick } from 'vue';
 import { Checkbox } from 'flowbite-vue'
 import Cookies from 'js-cookie'
+import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 
 // enum
 import OkrxDisplayType from '@/enum/modules/okrx/OkrxDisplayType'
@@ -171,8 +173,15 @@ function huddleSelected(huddle: any) {
   activeHuddle.value = huddle
   isSelectedLoading.value = true
 
+  // Save the current scroll position
+  const currentScrollPosition = window.scrollY;
+
   setTimeout(() => {
     isSelectedLoading.value = false
+
+    nextTick(() => {
+      window.scrollTo(0, currentScrollPosition);
+    });
   }, 1000)
 }
 
