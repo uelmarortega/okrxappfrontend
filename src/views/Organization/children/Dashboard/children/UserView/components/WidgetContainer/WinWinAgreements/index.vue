@@ -54,7 +54,7 @@ onMounted(() => {
       status: 'on-schedule',
       eager_loads: ['schedule', 'facilitator.profile'],
       not_paginated: true,
-      order_by: 'latest_scheduled',
+      order_by: 'review_date',
       order_direction: 'desc',
       limit: true,
     }
