@@ -3,13 +3,15 @@
     <h6 class="font-normal text-gray-900">Members</h6>
     <h6 class="font-normal text-gray-600 mb-2">Main Participants of the huddle</h6>
     <HasError :form="form" field="members" />
-    <ParticipantList
-      :participants="members"
-      @remove-participant="removeMember"
-      @sorted="handleSort"
-      @update-report-minute="handleEditReportMinute"
-    />
-    <AddParticipant label="Add Member" :selectedUsers="selectedUsers" @user-select="addMember" />
+    <div class="space-y-1">
+      <AddParticipant label="Add Member" :selectedUsers="selectedUsers" @user-select="addMember" />
+      <ParticipantList
+        :participants="members"
+        @remove-participant="removeMember"
+        @sorted="handleSort"
+        @update-report-minute="handleEditReportMinute"
+      />
+    </div>
 
     <div class="mt-10">
       <h6 class="font-normal text-gray-900">Observers</h6>
@@ -17,17 +19,19 @@
         Observers can join and listen to the huddle, but usually do not take part on
         reporting/presenting their own priorities.
       </h6>
-      <ParticipantList
-        :participants="observers"
-        @remove-participant="removeObserver"
-        @sorted="handleSort"
-      />
-      <AddParticipant
-        label="Add Observer"
-        :hasDuration="false"
-        :selectedUsers="selectedUsers"
-        @user-select="addObserver"
-      />
+      <div class="space-y-1">
+        <AddParticipant
+          label="Add Observer"
+          :hasDuration="false"
+          :selectedUsers="selectedUsers"
+          @user-select="addObserver"
+        />
+        <ParticipantList
+          :participants="observers"
+          @remove-participant="removeObserver"
+          @sorted="handleSort"
+        />
+      </div>
     </div>
   </div>
 </template>

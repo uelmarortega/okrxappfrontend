@@ -1,6 +1,6 @@
 <template>
   <div>
-    <VueDraggableNext class="w-full space-y-2" :list="participants" @change="$emit('sorted', participants)"
+    <VueDraggableNext class="w-full space-y-1" :list="participants" @change="$emit('sorted', participants)"
       v-bind="dragOptions" @start="isDragging = true" @end="isDragging = false">
       <transition-group type="transition" name="flip-list">
         <div class="flex justify-between p-2 border border-gray-200 rounded-md" v-for="participant in participants"

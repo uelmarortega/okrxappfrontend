@@ -93,7 +93,7 @@ const props = defineProps({
     default: 'a User'
   },
   excludeUserIds: {
-    type: Object
+    type: Array
   },
   size: {
     type: String,

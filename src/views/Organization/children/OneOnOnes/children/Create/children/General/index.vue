@@ -43,15 +43,14 @@
               Leader
             </label>
             <SearchSelect ref="leaderRef" id="leader" label="Leader" @selectedItem="addLeader" @clearItem="removeLeader"
-              :excludeUserIds="[form.member_user_id]" :form="form" field="leader_user_id" />
+              :form="form" field="leader_user_id" />
           </div>
           <div class="space-y-2 w-full">
             <label for="member" class="text-[.875rem] leading-normal text-gray-600 font-normal">
               Team Member
             </label>
             <SearchSelect ref="memberRef" id="member" label="Team Member" @selectedItem="addMember"
-              @clearItem="removeMember" :addition-query="filterMemberByClient" :excludeUserIds="[form.leader_user_id]"
-              :form="form" field="member_user_id" />
+              @clearItem="removeMember" :addition-query="filterMemberByClient" :form="form" field="member_user_id" />
           </div>
         </div>
       </div>
