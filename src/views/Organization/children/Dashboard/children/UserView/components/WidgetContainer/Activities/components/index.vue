@@ -212,31 +212,36 @@ function formattedNoRecurring(date: any) {
 }
 
 function formattedDateFrequency(date: any) {
-  if (date.frequency_days && date.frequency_days.length > 0) {
-    const dayOfWeek = date.frequency_days[0].day_of_week
+  let daysArray = [];
+  if (date.frequency_days) {
+    daysArray = Array.isArray(date.frequency_days) ? date.frequency_days : JSON.parse(date.frequency_days);
 
-    const dayOffsets: any = {
-      'day-1': 0, // Monday
-      'day-2': 1, // Tuesday
-      'day-3': 2, // Wednesday
-      'day-4': 3, // Thursday
-      'day-5': 4, // Friday
-      'day-6': 5, // Saturday
-      'day-7': 6  // Sunday
+    if (daysArray.length > 0) {
+      daysArray.sort((a: any, b: any) => a.day_of_week.localeCompare(b.day_of_week));
+      const dayOfWeek = daysArray[0].day_of_week;
+      const dayOffsets: any = {
+        'day-1': 0, // Monday
+        'day-2': 1, // Tuesday
+        'day-3': 2, // Wednesday
+        'day-4': 3, // Thursday
+        'day-5': 4, // Friday
+        'day-6': 5, // Saturday
+        'day-7': 6  // Sunday
+      };
+
+      const offset = dayOffsets[dayOfWeek];
+      const specificDate = addDays(scheduleStore().startOfWeek, offset);
+
+      if (view.value == 'today') {
+        return format(scheduleStore().currentDate, 'dd, MMMM');
+      } else {
+        return format(specificDate, 'dd, MMM');
+      }
     }
-
-    const offset = dayOffsets[dayOfWeek]
-    const specificDate = addDays(scheduleStore().startOfWeek, offset)
-
-    if (view.value == 'today') {
-      return format(scheduleStore().currentDate, 'dd, MMMM')
-    } else {
-      return format(specificDate, 'dd, MMM')
-    }
-  } else {
-    return format(date?.start_date instanceof Date ? date?.start_date : parseISO(date?.start_date), 'dd, MMM')
   }
 
+  // Default return if no frequency_days or if it's empty
+  return format(date?.start_date instanceof Date ? date?.start_date : parseISO(date?.start_date), 'dd, MMM');
 }
 
 function loadMore() {
