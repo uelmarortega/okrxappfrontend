@@ -19,8 +19,7 @@
             <div class="w-[25%] p-2 border-r">
               <div class="text-primary font-medium">{{ formattedDateFrequency(selectedDate) }}</div>
               <div class="text-sm">
-                <div
-                  v-if="selectedDate?.is_recurring && selectedDate?.frequency_days && selectedDate?.frequency_days.length > 0">
+                <div v-if="selectedDate?.is_recurring">
                   {{ GetFrequencyString(selectedDate) }}
                 </div>
                 <div v-else>
