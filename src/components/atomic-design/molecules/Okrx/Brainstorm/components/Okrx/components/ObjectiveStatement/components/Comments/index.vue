@@ -14,7 +14,7 @@
   </div>
 </template>
 <script setup lang="ts">
-//npm
+// npm dependencies
 import { useRoute } from 'vue-router'
 import { useRouter } from 'vue-router';
 import { computed, ref, type PropType } from 'vue';
