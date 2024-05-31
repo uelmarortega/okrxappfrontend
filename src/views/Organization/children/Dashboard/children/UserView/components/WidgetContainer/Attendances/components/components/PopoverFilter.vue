@@ -6,7 +6,7 @@
       </template>
       <template #default="{ close }">
         <div class="w-full">
-          <div class="flex items-center p-2">
+          <div class="flex items-center p-2" @hidePopover="close">
             <ButtonGroup v-model="view" :options="dateOptions" size="sm" />
           </div>
         </div>
