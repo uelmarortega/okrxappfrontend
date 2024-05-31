@@ -1,7 +1,7 @@
 <template>
   <div class="border bg-white w-full rounded mb-3 shadow-md">
     <div class="flex">
-      <div class="w-[20%] p-2 flex items-center justify-center">
+      <div class="p-2 flex items-center justify-center">
         <div class="p-[10px] w-[60px] h-[60px] bg-[#E6E8FF] image rounded-full flex items-center justify-center">
           <HuddleIcon class="primary mx-auto" v-if="moduleType == Model.Huddle" />
           <OneOnOneIcon class="primary mx-auto" v-else-if="moduleType == Model.OneOnOne" />
