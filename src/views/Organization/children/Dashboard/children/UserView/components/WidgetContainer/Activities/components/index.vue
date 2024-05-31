@@ -1,9 +1,23 @@
 <template>
   <div>
     <div class="flex items-center mb-4">
-      <div class="date-selected text-primary font-medium">
+      <div class="date-selected text-primary font-medium hidden lg:inline xl:hidden 2xl:inline">
         {{ dateFormatSelected }}
       </div>
+
+      <Popper trigger="click-to-open">
+        <template #trigger>
+          <Button class="rounded-md py-[0.4rem] hidden lg:hidden xl:inline 2xl:hidden" color="light" size="xs"
+            v-tippy="'View Calendar'">
+            <span class="cursor-pointer text-[12px]">
+              <Fa :icon="['fal', 'calendar-lines-pen']" class="fa-lg cursor-pointer" />
+            </span>
+          </Button>
+        </template>
+        <template #default="{ }">
+          <CalendarPreview :view="view" />
+        </template>
+      </Popper>
       <div class="ml-auto">
         <ButtonGroup v-model="view" :options="dateOptions" size="sm" />
       </div>
@@ -14,31 +28,43 @@
     </div>
     <div v-else>
       <div v-if="upcomingActivities.length > 0">
-        <div class="border bg-white w-full rounded mb-2" v-for="(selectedDate, index) in visibleItems" :key="index">
-          <div class="flex">
-            <div class="w-[25%] p-2 border-r">
-              <div class="text-primary font-medium">{{ formattedDateFrequency(selectedDate) }}</div>
-              <div class="text-sm">
-                <div v-if="selectedDate?.is_recurring">
-                  {{ GetFrequencyString(selectedDate) }}
-                </div>
-                <div v-else>
-                  <span>Once on {{ formattedNoRecurring(selectedDate) }}</span>
-                </div>
+        <div class="border bg-white w-full rounded mb-2 hover:shadow-md cursor-pointer"
+          v-for="(selectedDate, index) in visibleItems" :key="index">
+          <Popover :referenceProps="{ class: 'grow flex-col flex' }" :schedule="selectedDate" :date="currentDate">
+            <div class="flex">
+              <div class="w-[25%] p-2 border-r">
+                <div class="text-primary font-medium">{{ formattedDateFrequency(selectedDate) }}</div>
+                <span class="text-gray-600 text-base" v-tippy="getZonedTimeToUtcString(selectedDate)">
+                  {{ useDateFormatter().formatDate(getZonedTimeToUtc(selectedDate, selectedDate.start_time), 'h:mm a')
+                  }}
+                </span>
               </div>
+              <div class="w-[75%] p-2">
+                <div class="text-gray-700 font-semibold">{{ selectedDate.title }}</div>
 
-              <span class="text-gray-600 text-base" v-tippy="getZonedTimeToUtcString(selectedDate)">
-                {{ useDateFormatter().formatDate(getZonedTimeToUtc(selectedDate, selectedDate.start_time), 'h:mm a') }}
-              </span>
+                <div class="hidden lg:inline xl:hidden 2xl:inline">
+                  <div class="flex items-center">
+                    <span class="text-xs font-medium px-1 rounded-sm mr-2 color-palette"
+                      :class="moduleTypePalette(selectedDate.scheduleable_type)">{{
+          moduleTypeText(selectedDate.scheduleable_type) }}
+                    </span>
+                    <!-- @vue-ignore -->
+                    <MembersListView :schedule="selectedDate" :view="view" />
+                  </div>
+                </div>
+
+                <div class="hidden lg:hidden xl:inline 2xl:hidden">
+                  <span class="text-xs font-medium px-1 rounded-sm mr-2 color-palette"
+                    :class="moduleTypePalette(selectedDate.scheduleable_type)">{{
+          moduleTypeText(selectedDate.scheduleable_type) }}
+                  </span>
+                  <!-- @vue-ignore -->
+                  <MembersListView :schedule="selectedDate" :view="view" class="mt-2" />
+                </div>
+
+              </div>
             </div>
-            <div class="w-[75%] p-2">
-              <RouterLink :to="getLink(selectedDate)" target="_blank">
-                <div class="text-gray-700 mb-1 font-semibold hover:text-primary">{{ selectedDate.title }}</div>
-              </RouterLink>
-              <!-- @vue-ignore -->
-              <MembersListView :schedule="selectedDate" :view="view" />
-            </div>
-          </div>
+          </Popover>
         </div>
 
         <div class="text-center">
@@ -65,6 +91,7 @@
 // npm depdendencies
 import { ref, computed, watch, type PropType, onMounted, type Ref } from 'vue'
 import { format, startOfWeek, endOfWeek, startOfMonth, addDays, startOfDay, endOfDay, parseISO } from 'date-fns'
+import { Button } from 'flowbite-vue'
 
 // store
 import { scheduleStore } from '@/stores/schedule/schedule'
@@ -72,21 +99,25 @@ import { scheduleStore } from '@/stores/schedule/schedule'
 // libs
 import getZonedTimeToUtcString from '@/lib/Schedule/GetZonedTimeToUtcString';
 import getZonedTimeToUtc from '@/lib/Schedule/GetZonedTimeToUtc';
-import GetFrequencyString from '@/lib/Schedule/GetFrequencyString'
 
 // types
 import type { User } from '@/types/User/User'
 
+// enums
+import Model from '@/enum/modules/Model';
+
 // composables
 import { useDateFormatter } from '@/composables/utils/useDateFormatter'
-import useModule from '@/composables/utils/useModule';
 
 // common components
 import ButtonGroup from '@/components/atomic-design/atoms/ButtonGroups.vue'
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
+import Popper from '@/components/atomic-design/atoms/Popper.vue'
 
 // relative components
 import MembersListView from './members/index.vue'
+import Popover from '@/views/Organization/children/Calendar/components/CalendarDay/components/CalendarItems/components/CalendarItem/components/Popover/index.vue'
+import CalendarPreview from './components/CalendarPreview.vue';
 
 const props = defineProps({
   current_member: {
@@ -118,6 +149,7 @@ const loadMoreCount = ref(3)
 const currentDay = computed(() => {
   return format(scheduleStore().currentDate, 'dd, MMMM yyyy')
 })
+const currentDate = computed(() => scheduleStore().currentDate)
 
 const upcomingActivities: Ref<SelectedDate[]> = ref([])
 
@@ -129,9 +161,9 @@ const noActivities = computed(() => {
   if (view.value == 'today') {
     return 'No activities today'
   } else if (view.value == 'week') {
-    return 'No upcoming activities this week'
+    return 'No activities this week'
   } else if (view.value == 'month') {
-    return 'No upcoming activities this month'
+    return 'No activities this month'
   } else {
     return 'No Activities'
   }
@@ -166,7 +198,6 @@ function fetch() {
 
   const params = {
     eager_loads: ['authScheduleUser'],
-    not_paginated: true,
     user_id: props.current_member?.user_id,
     date: view.value === 'today' ? format(scheduleStore().currentDate, 'yyyy-MM-dd') : undefined,
     date_range: view.value === 'month' ? {
@@ -207,10 +238,6 @@ function fetch() {
   });
 }
 
-function formattedNoRecurring(date: any) {
-  return useDateFormatter().formatDate(date?.start_date || '')
-}
-
 function formattedDateFrequency(date: any) {
   let daysArray = [];
   if (date.frequency_days) {
@@ -233,7 +260,7 @@ function formattedDateFrequency(date: any) {
       const specificDate = addDays(scheduleStore().startOfWeek, offset);
 
       if (view.value == 'today') {
-        return format(scheduleStore().currentDate, 'dd, MMMM');
+        return 'Today'
       } else {
         return format(specificDate, 'dd, MMM');
       }
@@ -250,8 +277,32 @@ function loadMore() {
   visibleItems.value = [...visibleItems.value, ...newItems]
 }
 
-function getLink(date: any) {
-  return useModule().getModuleLink(date.scheduleable_id, date.scheduleable_type)
+function moduleTypeText(type: string) {
+  if (Model.Huddle === type) {
+    return 'Huddle'
+  } else if (Model.OneOnOne === type) {
+    return '1:1'
+  } else if (Model.WinWinReport === type) {
+    return 'WIN:WIN'
+  } else if (Model.Retrospective === type) {
+    return 'Retrospective'
+  } else if (Model.ReportOut === type) {
+    return 'Report out'
+  }
+}
+
+function moduleTypePalette(type: string) {
+  if (Model.Huddle === type) {
+    return 'huddle'
+  } else if (Model.OneOnOne === type) {
+    return 'one_on_one'
+  } else if (Model.WinWinReport === type) {
+    return 'win_win_report'
+  } else if (Model.Retrospective === type) {
+    return 'retrospective'
+  } else if (Model.ReportOut === type) {
+    return 'report_out'
+  }
 }
 
 
@@ -269,3 +320,42 @@ watch(() => upcomingActivities.value, (newItems) => {
   visibleItems.value = newItems.slice(0, loadMoreCount.value);
 });
 </script>
+
+<style lang="scss" scoped>
+.color-palette {
+  padding: 2px;
+  border-radius: 3px;
+  border: 1px solid #1560f6;
+  background: #2d8fff42;
+
+  &.huddle {
+    border: 1px solid #1560f6;
+    color: #1560f6;
+    background: #2d8fff42;
+  }
+
+  &.one_on_one {
+    border: 1px solid #c252f6;
+    color: #c252f6;
+    background: #c252f642;
+  }
+
+  &.retrospective {
+    border: 1px solid #ff8a3c;
+    color: #ff8a3c;
+    background: #ff8a3c42;
+  }
+
+  &.win_win_report {
+    border: 1px solid #34d188;
+    color: #34d188;
+    background: #34d18842;
+  }
+
+  &.report_out {
+    border: 1px solid #ff4e66;
+    color: #ff4e66;
+    background: #fe4e6647;
+  }
+}
+</style>

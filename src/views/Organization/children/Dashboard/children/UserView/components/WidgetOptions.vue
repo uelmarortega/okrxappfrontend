@@ -123,7 +123,7 @@ const options = [
   { key: 'winWins', tag: 'WinWins', label: 'Win:Win Agreements', enabled: false },
   { key: 'attendances', tag: 'Attendances', label: 'Attendances', enabled: false },
   { key: 'scoreboards', tag: 'Scoreboards', label: 'OKRx Scoreboards', enabled: false },
-  { key: 'activities', tag: 'Activities', label: 'Upcoming Activities', enabled: false },
+  { key: 'activities', tag: 'Activities', label: 'Activities', enabled: false },
   { key: 'priorities', tag: 'Priorities', label: 'Task Priorities', enabled: false },
 ];
 

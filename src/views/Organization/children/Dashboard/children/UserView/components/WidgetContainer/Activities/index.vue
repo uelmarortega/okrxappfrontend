@@ -1,6 +1,6 @@
 <template>
   <div>
-    <Accordion title="Upcoming Activities">
+    <Accordion title="Activities">
       <div class="space-y-2 bg-white rounded">
         <div class="w-full">
           <!-- @vue-ignore -->

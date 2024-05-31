@@ -7,8 +7,7 @@
           <UserAvatar :user="user" :size="avatarSize" />
           <div class="font-medium grow text-ellipsis whitespace-nowrap overflow-hidden ml-2"
             v-tippy="{ content: `${user.profile?.full_name}`, placement: 'top' }">
-            {{ user.profile?.full_name + ` (Me)` }}
-            <Fa :icon="['fas', 'crown']" class="text-warning ml-1" />
+            {{ user.profile?.full_name }}
             <div class="grow text-slate-400 text-[.7rem] relative text-ellipsis whitespace-nowrap overflow-hidden"
               v-tippy="{ content: `${user.profile?.role || 'Unassigned'}`, placement: 'top' }">
               {{ user.profile?.role || 'Unassigned' }}
