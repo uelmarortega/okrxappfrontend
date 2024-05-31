@@ -4,10 +4,10 @@
       <h6 class="text-gray-700 font-semibold mb-0 mr-2">Dashboard</h6>
     </div>
     <div class="ml-auto flex items-center">
-      <div class="text-gray-600 text-sm text-center cursor-pointer z-50" @click="setToDefault"
-        v-tippy="'Reset back to default layout and widgets'" v-if="!isDefaultLayout">
-        <Fa :icon="['fal', 'undo']" class="fa-lg cursor-pointer mr-1" />
-      </div>
+      <Button class="rounded-md py-[0.4rem] mr-1" color="light" size="xs" v-if="!isDefaultLayout" @click="setToDefault">
+        <span class="cursor-pointer text-[12px]">
+          <Fa :icon="['fal', 'undo']" class="fa-lg cursor-pointer" />
+        </span></Button>
       <div class="mr-1 z-50">
         <LayoutOptions @layout="changeLayout" :savingLayout="savingLayout" />
       </div>
@@ -77,7 +77,7 @@
 //npm dependencies
 import { computed, ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
-import { Spinner } from 'flowbite-vue'
+import { Spinner, Button } from 'flowbite-vue'
 import Cookies from 'js-cookie'
 import Swal from 'sweetalert2'
 

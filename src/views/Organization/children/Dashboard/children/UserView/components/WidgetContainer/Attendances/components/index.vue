@@ -2,7 +2,21 @@
   <div>
     <div class="flex items-center mb-4">
       <div class="ml-auto">
-        <ButtonGroup v-model="view" :options="dateOptions" size="sm" />
+        <div class="hidden lg:inline xl:hidden 2xl:inline">
+          <ButtonGroup v-model="view" :options="dateOptions" size="sm" />
+        </div>
+        <div class="hidden lg:hidden xl:inline 2xl:hidden">
+          <PopoverDateFilter :referenceProps="{ class: 'grow flex-col flex' }" :view="view" :date-options="dateOptions"
+            @selected-view="setView">
+            <Button class="rounded-md py-[0.4rem] " color="light" size="xs" v-tippy="'Date filters'">
+              <span class="cursor-pointer text-[12px]">
+                <Fa :icon="['fal', 'calendar-pen']" class="fa-lg cursor-pointer mr-1" /> <span
+                  class="text-[12px]">Filters</span>
+              </span>
+            </Button>
+          </PopoverDateFilter>
+        </div>
+
       </div>
     </div>
     <div class="p-3" v-if="isLoading">
@@ -11,11 +25,11 @@
     <div v-else>
       <div class="border bg-white w-full rounded mb-3 shadow-md" v-if="visibility">
 
-        <div class="flex p-4 items-center">
-          <Button class="rounded-md py-[0.4rem]" color="light" size="xs" @click="viewDefault">
+        <div class="flex py-4 px-3 items-center">
+          <Button class="rounded-md py-[0.4rem]" color="light" size="xs" @click="viewDefault" v-tippy="'Back'">
             <span class="cursor-pointer text-[12px]">
               <Fa :icon="['fal', 'arrow-left']" class="fa-lg cursor-pointer mr-1" /> <span
-                class="text-[12px]">Back</span>
+                class="text-[12px] hidden lg:inline xl:hidden 2xl:inline">Back</span>
             </span></Button>
 
           <div class="relative flex ml-auto">
@@ -30,7 +44,7 @@
         </div>
 
         <div class="p-3 pt-0">
-          <PerfectScrollbar class="h-full">
+          <PerfectScrollbar class=" w-full h-full">
             <Table ref="table" :query="query" :ajaxUrl="ajaxUrl" :identifierField="identifierField"
               @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded">
               <template v-slot:header>
@@ -64,11 +78,6 @@
 
 
                   <!-- for winwin -->
-                  <th class="px-1 py-2 text-gray-700 text-center border-r font-bold text-base"
-                    v-if="Model.WinWinReport == moduleType">
-                    Member
-                  </th>
-
                   <th class="px-1 py-2 text-gray-700 text-center border-r font-bold text-base"
                     v-if="Model.WinWinReport == moduleType">
                     Leader
@@ -115,10 +124,10 @@
 
                 <!-- for winwin -->
 
-                <td class="border-r border-b text-base py-2 px-4" v-if="Model.WinWinReport == moduleType">
+                <td class="border-r border-b text-base py-2 px-1" v-if="Model.WinWinReport == moduleType">
                   <router-link
                     :to="{ name: 'win_win_report.huddle_statistics', params: { win_win_report_id: row.win_win_report_id } }"
-                    target="_blank" class="whitespace-nowrap border px-3 py-1 rounded text-primary bg-white ml-2">
+                    target="_blank" class="whitespace-nowrap border px-3 py-1 rounded text-primary bg-white">
                     View
                     <Fa class="ml-2" :icon="['fal', 'arrow-right']" />
                   </router-link>
@@ -126,9 +135,6 @@
 
                 <td class="border-r border-b text-base py-2 px-4" v-if="Model.WinWinReport == moduleType">
                   {{ row?.review_type }}
-                </td>
-                <td class="border-r border-b text-base py-2 px-4" v-if="Model.WinWinReport == moduleType">
-                  <WinWinParticipants :winWin="row" :participantId="row.user_id" />
                 </td>
                 <td class="border-r border-b text-base py-2 px-4" v-if="Model.WinWinReport == moduleType">
                   <WinWinParticipants :winWin="row" :participantId="row.facilitator_id" />
@@ -147,7 +153,7 @@
                   <router-link :to="{ name: 'retrospective', params: { retrospective_id: row.retrospective_id } }"
                     target="_blank">
                     <div class="flex items-center">
-                      <img :src="retroImage(row)" class="retro-format-image" />
+                      <img :src="retroImage(row)" class="retro-format-image hidden lg:inline xl:hidden 2xl:inline" />
                       <div class="ml-2 mr-auto">
                         <p class="mb-0 text-primary">{{ row.name }}</p>
                         <p v-if="row.retrospective_format" class="mb-0 text-gray-500">
@@ -198,8 +204,7 @@
                 </td>
 
 
-                <td class="border-b text-base py-2 px-1 text-center" :class="'font-bold'"
-                  v-if="Model.OneOnOne == moduleType">
+                <td class="border-b text-base py-2 px-1 text-center" v-if="Model.OneOnOne == moduleType">
                   <OneOnOneAttendance :module="row" />
                 </td>
 
@@ -265,6 +270,7 @@ import MemberListView from '@/components/atomic-design/molecules/MemberListView/
 import Details from './components/Details.vue'
 import Table from './components/Table.vue'
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
+import PopoverDateFilter from './components/PopoverFilter.vue'
 
 // winwin relative
 import WinWinParticipants from '@/views/Organization/children/WinWinReports/children/List/components/WinWinParticipants/index.vue'
@@ -322,6 +328,7 @@ const retroQuery = ref({
   order_direction: 'ASC',
   user_id: authStore()?.user?.user_id,
   eager_loads: [
+    'retrospectiveFormat',
     'retrospectiveFacilitators',
     'retrospectiveFacilitators.user',
     'retrospectiveFacilitators.user.profile',
@@ -433,6 +440,10 @@ function retroImage(retro: any) {
 
 function reloadTable() {
   table.value?.fetch()
+}
+
+function setView(selectedView: string) {
+  view.value = selectedView
 }
 
 watch([
