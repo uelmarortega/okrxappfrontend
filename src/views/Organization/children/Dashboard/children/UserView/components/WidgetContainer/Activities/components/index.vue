@@ -90,7 +90,7 @@
 <script setup lang="ts">
 // npm depdendencies
 import { ref, computed, watch, type PropType, onMounted, type Ref } from 'vue'
-import { format, startOfWeek, endOfWeek, startOfMonth, addDays, startOfDay, endOfDay, parseISO } from 'date-fns'
+import { format, endOfWeek, addDays, startOfDay, endOfDay, parseISO } from 'date-fns'
 import { Button } from 'flowbite-vue'
 
 // store
@@ -144,7 +144,7 @@ const dateOptions = [
 ]
 
 const visibleItems = ref<any[]>([])
-const loadMoreCount = ref(3)
+const loadMoreCount = ref(5)
 
 const currentDay = computed(() => {
   return format(scheduleStore().currentDate, 'dd, MMMM yyyy')
@@ -159,13 +159,13 @@ const remainingItems = computed(() => {
 
 const noActivities = computed(() => {
   if (view.value == 'today') {
-    return 'No activities today'
+    return 'No upcoming activities today'
   } else if (view.value == 'week') {
-    return 'No activities this week'
+    return 'No upcoming activities this week'
   } else if (view.value == 'month') {
-    return 'No activities this month'
+    return 'No upcoming activities this month'
   } else {
-    return 'No Activities'
+    return 'No Upcoming Activities'
   }
 })
 
@@ -175,12 +175,16 @@ const dateFormatSelected = computed(() => {
     return currentDay.value
   } else if (view.value == 'week') {
     return (
-      format(startOfWeek(scheduleStore().currentDate), 'dd MMMM') +
+      format(scheduleStore().currentDate, 'dd MMMM') +
       ' - ' +
       format(endOfWeek(scheduleStore().currentDate), 'dd MMMM yyyy')
     )
   } else if (view.value == 'month') {
-    return format(startOfMonth(scheduleStore().currentDate), 'MMMM yyyy')
+    return (
+      format(scheduleStore().currentDate, 'dd MMMM') +
+      ' - ' +
+      format(endOfDay(scheduleStore().endOfMonth), 'dd MMMM yyyy')
+    )
   }
   return
 })
@@ -199,12 +203,13 @@ function fetch() {
   const params = {
     eager_loads: ['authScheduleUser'],
     user_id: props.current_member?.user_id,
+    // not_paginated: true,
     date: view.value === 'today' ? format(scheduleStore().currentDate, 'yyyy-MM-dd') : undefined,
     date_range: view.value === 'month' ? {
-      from: format(startOfDay(scheduleStore().currentMonth), 'yyyy-MM-dd'),
+      from: format(startOfDay(scheduleStore().currentDate), 'yyyy-MM-dd'),
       to: format(endOfDay(scheduleStore().endOfMonth), 'yyyy-MM-dd'),
     } : view.value === 'week' ? {
-      from: format(scheduleStore().startOfWeek, 'yyyy-MM-dd'),
+      from: format(scheduleStore().currentDate, 'yyyy-MM-dd'),
       to: format(scheduleStore().endOfWeek, 'yyyy-MM-dd'),
     } : undefined,
   };
@@ -260,7 +265,7 @@ function formattedDateFrequency(date: any) {
       const specificDate = addDays(scheduleStore().startOfWeek, offset);
 
       if (view.value == 'today') {
-        return 'Today'
+        return format(scheduleStore().currentDate, 'dd, MMM')
       } else {
         return format(specificDate, 'dd, MMM');
       }
