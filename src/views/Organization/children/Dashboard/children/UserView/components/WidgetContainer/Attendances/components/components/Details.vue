@@ -9,7 +9,7 @@
           <RetrospectiveIcon class="primary mx-auto" v-else-if="moduleType == Model.Retrospective" />
         </div>
       </div>
-      <div class="w-[80%] pl-0 p-2">
+      <div class="w-full pl-0 p-2">
         <div class="text-gray-700 font-semibold">{{ label }}</div>
         <div class="flex items-center">
           <div class="text-base"><span class="text-midnight font-bold text-[32px]">{{ completed
