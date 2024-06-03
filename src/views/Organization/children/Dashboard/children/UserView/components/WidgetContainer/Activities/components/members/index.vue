@@ -19,6 +19,7 @@ import { retrospectiveStore } from '@/stores/retrospective/retrospective';
 import { reportOutStore } from '@/stores/report_out/report_out';
 import { reportOutReporterStore } from '@/stores/report_out/report_out_reporter';
 import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user';
+import { retrospectiveUserStore } from '@/stores/retrospective/retrospective_user';
 
 // enums
 import Model from '@/enum/modules/Model';
@@ -51,6 +52,8 @@ const users = computed<any>(() => {
     return huddleUserStore().entries.filter(i => i.huddle_id === props.schedule.scheduleable_id)
   } else if (props.schedule.scheduleable_type == Model.ReportOut) {
     return reportOutReporterStore().entries.filter(i => i.reporter_type === 'user' && i.report_out_id === props.schedule.scheduleable_id)
+  } else if (props.schedule.scheduleable_type == Model.Retrospective) {
+    return retrospectiveUserStore().entries.filter(i => i.retrospective_id === props.schedule.scheduleable_id)
   }
   return
 })
