@@ -204,16 +204,13 @@ function fetch() {
     eager_loads: ['authScheduleUser'],
     user_id: props.current_member?.user_id,
     // not_paginated: true,
-    // date: view.value === 'today' ? format(scheduleStore().currentDate, 'yyyy-MM-dd') : undefined,
+    date: view.value === 'today' ? format(scheduleStore().currentDate, 'yyyy-MM-dd') : undefined,
     date_range: view.value === 'month' ? {
       from: format(startOfDay(scheduleStore().currentDate), 'yyyy-MM-dd'),
       to: format(endOfDay(scheduleStore().endOfMonth), 'yyyy-MM-dd'),
     } : view.value === 'week' ? {
       from: format(scheduleStore().currentDate, 'yyyy-MM-dd'),
       to: format(scheduleStore().endOfWeek, 'yyyy-MM-dd'),
-    } : view.value === 'today' ? {
-      from: format(scheduleStore().currentDate, 'yyyy-MM-dd'),
-      to: format(scheduleStore().currentDate, 'yyyy-MM-dd'),
     } : undefined
   };
 
