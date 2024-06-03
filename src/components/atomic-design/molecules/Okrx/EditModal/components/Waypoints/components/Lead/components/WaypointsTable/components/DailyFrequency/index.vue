@@ -8,7 +8,6 @@
           <td class="border-b border-r">End</td>
           <td
             class="border-b w-[60px]"
-            v-b-tooltip.hover
             :title="day.full_label"
             v-for="day in useWeek().weekDays"
             :key="day.value"
