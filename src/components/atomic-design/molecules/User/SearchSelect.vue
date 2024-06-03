@@ -114,7 +114,6 @@ const query = computed(() => {
     eager_loads: ['profile'],
     //make sure there's exception in the backend
     exceptions: props.excludeUserIds,
-    status: 'all',
     ...props.additionQuery
   }
 })
