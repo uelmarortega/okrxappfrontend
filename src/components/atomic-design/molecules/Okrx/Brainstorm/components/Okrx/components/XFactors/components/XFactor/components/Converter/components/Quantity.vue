@@ -3,7 +3,7 @@
     <div class="col-span-1 py-3">Quantity</div>
     <div class="col-span-4">
       <div class="flex gap-2">
-        <div v-if="form.frequency == Frequency.Daily" class="flex col-span-2 items-center">
+        <div v-if="form.frequency != null" class="flex col-span-2 items-center">
           <Select class="col-span-1" v-model="form.operator" :options="operators" size="sm" />
         </div>
         <div class="flex col-span-2 items-center">
@@ -33,7 +33,6 @@ import { Select } from 'flowbite-vue'
 
 // enum
 import Enum from '@/enum'
-import Frequency from '@/enum/modules/okrx/Frequency'
 
 // common components
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'

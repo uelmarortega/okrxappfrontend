@@ -17,7 +17,7 @@
         <div class="border-r relative">
           <LineInput :form="form" field="target_value" :inputClass="`!${targetValueInputLeftPadding}`" placeholder="Quantity (e.g. 5)" />
 
-          <div v-if="form.frequency == Frequency.Daily" class="absolute top-[17px]">
+          <div v-if="form.frequency != null" class="absolute top-[17px]">
             <Dropdown align="left">
               <template #trigger>
                 <div class="text-sm px-1 rounded bg-gray-100 cursor-pointer">
@@ -98,7 +98,6 @@ import { okrxStore } from '@/stores/okrx/okrx'
 
 // enum
 import Status from '@/enum/modules/okrx/Status'
-import Frequency from '@/enum/modules/okrx/Frequency'
 
 // common components
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
@@ -161,7 +160,7 @@ const measurementTypes = computed(() => [
   { text: 'Amount ($)', value: 'amount' }
 ])
 const targetValueInputLeftPadding = computed(() => {
-  if (form.value.frequency == Frequency.Daily) {
+  if (form.value.frequency != null) {
     switch(form.value.operator) {
       case Enum.Okrx.Operator.Equal:
         return 'pl-[83px]'

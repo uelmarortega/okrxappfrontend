@@ -1,7 +1,6 @@
 // composables
 import { format, parseISO } from 'date-fns'
 import useOkrxMeasurementType from '../useOkrxMeasurementType'
-import Frequency from '@/enum/modules/okrx/Frequency'
 
 export default function useFullNamePreview() {
   function getFullNamePreview(okrx: any) {
@@ -11,7 +10,7 @@ export default function useFullNamePreview() {
         okrx.target_value
       )
 
-      if (okrx.operator != '=' && okrx.frequency == Frequency.Daily) {
+      if (okrx.operator != '=' && okrx.frequency != null) {
         quantity = okrx.operator + '' + quantity
       }
 

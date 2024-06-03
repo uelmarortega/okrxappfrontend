@@ -74,7 +74,8 @@ const tolerance = computed(() => {
         (total, okrxEntry) => total + okrxEntry.value,
         0
       )
-      _tolerance = useOkrxTolerance().getCumulativeTolerance(
+      _tolerance = useOkrxTolerance().getTolerance(
+        props.okrx,
         total_progress,
         props.okrxWaypoint.value
       )
