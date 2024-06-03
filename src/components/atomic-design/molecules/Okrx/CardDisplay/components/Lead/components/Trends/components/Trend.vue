@@ -91,7 +91,7 @@ const tolerance = computed(() => {
 })
 const toleranceClasses = computed(() =>
   tolerance.value !== null
-    ? useOkrxTolerance().getToleranceClasses(props.okrx, tolerance.value || 0, true).bg_class
+    ? useOkrxTolerance().getToleranceClasses(props.okrx, tolerance.value || 0).bg_class
     : ''
 )
 </script>
