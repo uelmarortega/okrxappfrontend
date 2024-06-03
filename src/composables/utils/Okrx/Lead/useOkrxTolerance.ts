@@ -6,34 +6,31 @@ export default function useOkrxTolerance() {
     let tolerance = 0
     let target_diff
 
-    switch (okrx.frequency) {
-      case 'daily':
-        if (okrx.enable_lower_upper_limits) {
-          tolerance = getLowerUpperLimitTolerance(okrx, current_value)
-        } else {
-          switch (okrx.operator) {
-            case '=':
-            case '>':
-            case '≥':
-              tolerance = ((target_value - current_value) / target_value) * 100
-              if (target_value < 0) {
-                tolerance = tolerance * -1
-              }
-              break
-            case '<':
-            case '≤':
-              tolerance = ((target_value - current_value) / target_value) * 100
-              if (target_value >= 0) {
-                tolerance = tolerance * -1
-              }
-              break
-          }
+    if (okrx.frequency != null) {
+      if (okrx.enable_lower_upper_limits) {
+        tolerance = getLowerUpperLimitTolerance(okrx, current_value)
+      } else {
+        switch (okrx.operator) {
+          case '=':
+          case '>':
+          case '≥':
+            tolerance = ((target_value - current_value) / target_value) * 100
+            if (target_value < 0) {
+              tolerance = tolerance * -1
+            }
+            break
+          case '<':
+          case '≤':
+            tolerance = ((target_value - current_value) / target_value) * 100
+            if (target_value >= 0) {
+              tolerance = tolerance * -1
+            }
+            break
         }
-        break
-      default:
-        target_diff = target_value - current_value
-        tolerance = (target_diff / target_value) * 100
-        break
+      }
+    } else {
+      target_diff = target_value - current_value
+      tolerance = (target_diff / target_value) * 100
     }
 
     return tolerance
@@ -82,42 +79,40 @@ export default function useOkrxTolerance() {
         color = '#ff4e66'
       }
     } else {
-      switch (okrx.frequency) {
-        case 'daily':
-          if (tolerance <= okrx.warning_tolerance_from) {
-            if (okrx.operator == '<' || okrx.operator == '>') {
-              bg_class = tolerance < okrx.warning_tolerance_from ? 'bg-success' : 'bg-warning'
-              color = tolerance < okrx.warning_tolerance_from ? '#34d188' : '#ffa953'
-            } else {
-              bg_class = 'bg-success'
-              color = '#34d188'
-            }
-          } else if (
-            tolerance >= okrx.warning_tolerance_from &&
-            tolerance <= okrx.warning_tolerance_to
-          ) {
-            bg_class = 'bg-warning'
-            color = '#ffa953'
+      if (okrx.operator != null) {
+        console.log('sample 123', okrx.operator, okrx)
+        if (tolerance <= okrx.warning_tolerance_from) {
+          if (okrx.operator == '<' || okrx.operator == '>') {
+            bg_class = tolerance < okrx.warning_tolerance_from ? 'bg-success' : 'bg-warning'
+            color = tolerance < okrx.warning_tolerance_from ? '#34d188' : '#ffa953'
           } else {
-            bg_class = 'bg-danger'
-            color = '#ff4e66'
-          }
-          break
-        default:
-          if (tolerance <= okrx.warning_tolerance_from) {
             bg_class = 'bg-success'
             color = '#34d188'
-          } else if (
-            tolerance >= okrx.warning_tolerance_from &&
-            tolerance <= okrx.warning_tolerance_to
-          ) {
-            bg_class = 'bg-warning'
-            color = '#ffa953'
-          } else {
-            bg_class = 'bg-danger'
-            color = '#ff4e66'
           }
-          break
+        } else if (
+          tolerance >= okrx.warning_tolerance_from &&
+          tolerance <= okrx.warning_tolerance_to
+        ) {
+          bg_class = 'bg-warning'
+          color = '#ffa953'
+        } else {
+          bg_class = 'bg-danger'
+          color = '#ff4e66'
+        }
+      } else {
+        if (tolerance <= okrx.warning_tolerance_from) {
+          bg_class = 'bg-success'
+          color = '#34d188'
+        } else if (
+          tolerance >= okrx.warning_tolerance_from &&
+          tolerance <= okrx.warning_tolerance_to
+        ) {
+          bg_class = 'bg-warning'
+          color = '#ffa953'
+        } else {
+          bg_class = 'bg-danger'
+          color = '#ff4e66'
+        }
       }
     }
 
