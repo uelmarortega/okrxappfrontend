@@ -21,7 +21,7 @@
       </div>
     </div>
   </div>
-  <ScoreboardDisplay ref="scoreboardModal" />
+  <ScoreboardDisplay ref="scoreboardModal" :okrxs="okrxs" />
 </template>
 <script setup lang="ts">
 // npm dependencies
@@ -32,7 +32,8 @@ import { okrxStore } from '@/stores/okrx/okrx'
 import { goalCanvasStore } from '@/stores/huddle/goal_canvas'
 // relative components
 import CardDisplay from './components/CardDisplay/index.vue'
-import ScoreboardDisplay from '@/views/Organization/children/GoalCanvas/children/TeamsCanvas/components/Canvas/components/Node/components/HuddleScoreboardDisplays/components/ScoreboardModal.vue'
+import ScoreboardDisplay from '@/views/Organization/children/GoalCanvas/children/TeamsCanvas/components/Canvas/components/Node/components/HuddleScoreboardDisplays/components/ScoreboardModalOkrx.vue'
+
 //type
 import type { Okrx } from '@/types/Okrx/Okrx'
 const props = defineProps({
