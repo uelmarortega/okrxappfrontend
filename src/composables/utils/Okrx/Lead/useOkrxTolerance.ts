@@ -80,7 +80,6 @@ export default function useOkrxTolerance() {
       }
     } else {
       if (okrx.operator != null) {
-        console.log('sample 123', okrx.operator, okrx)
         if (tolerance <= okrx.warning_tolerance_from) {
           if (okrx.operator == '<' || okrx.operator == '>') {
             bg_class = tolerance < okrx.warning_tolerance_from ? 'bg-success' : 'bg-warning'
