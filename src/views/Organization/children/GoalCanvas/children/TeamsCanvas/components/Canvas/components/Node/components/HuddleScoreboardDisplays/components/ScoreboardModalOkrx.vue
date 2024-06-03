@@ -17,7 +17,7 @@
 </template>
 <script setup lang="ts">
 //npm
-import { computed, ref } from 'vue';
+import { computed, ref} from 'vue';
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 
 //atomic component
@@ -29,10 +29,9 @@ import { goalCanvasStore } from '@/stores/huddle/goal_canvas';
 // common components
 import OkrxVue from '@/components/atomic-design/molecules/Okrx/Brainstorm/components/Okrx/index.vue'
 
-
 defineProps({
   okrxs: {
-    type: Array,
+    type: Array as any,
     required: true
   },
 
