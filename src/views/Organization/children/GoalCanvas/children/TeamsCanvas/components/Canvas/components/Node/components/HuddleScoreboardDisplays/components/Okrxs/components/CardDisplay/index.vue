@@ -1,32 +1,23 @@
 <template>
-  <div class="border-b border-gray-300 ">
-        <ProgressDetail :okrx="okrx" :isLastMainGoal="isLastMainGoal"  :showAll="showAll"/>
+  <div>
+    <div class="border-t border-gray-300">
+      <ProgressDetail v-if="okrx" :okrx="okrx.okrx" />
+    </div>
+    <div v-for="(child) in okrx.children"
+        :key="child.okrx_id" class="border-t border-gray-300">
+      <ProgressDetail v-if="child" :okrx="child" />
+    </div>
   </div>
 </template>
 <script setup lang="ts">
-//npm
-import { type PropType } from 'vue';
-// types
-import type { Okrx } from '@/types/Okrx/Okrx'
-
 // relative components
-import ProgressDetail from './components/ProgressDetail/index.vue'
+import ProgressDetail from '@/views/Organization/children/GoalCanvas/children/TeamsCanvas/components/Canvas/components/Node/components/HuddleScoreboardDisplays/components/OkrxDisplays/components/CardDisplay/components/ProgressDetail/index.vue'
 
- defineProps({
+defineProps({
   okrx: {
-    type: Object as PropType<Okrx>,
+    type: Object,
     required: true
   },
-  isLastMainGoal: {
-    type: Boolean
-  },
-  showAll: {
-    type: Boolean,
-    default: false
-  }
 })
-
-
-
 
 </script>
