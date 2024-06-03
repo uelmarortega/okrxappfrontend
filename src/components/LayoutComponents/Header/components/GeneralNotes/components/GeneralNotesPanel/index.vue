@@ -57,6 +57,8 @@ import OneOnOneNotes from '@/components/LayoutComponents/Header/components/Gener
 //store
 import { noteStore } from '@/stores/note/note';
 import { authStore } from '@/stores/auth'
+//composable
+import useMerge from '@/composables/utils/useMerge'
 
 const scrollbar = ref<HTMLElement | null>(null)
 const notificationPanel = ref(null)
@@ -75,7 +77,6 @@ const hasKeepNotes = computed(() => {
 const authUserId = computed(() => {
   return authStore()?.user?.user_id
 })
-
 
 const filter = ref({
   showHuddles: true,
@@ -108,7 +109,7 @@ async function fetch(page?: number) {
   try {
     const data = await noteStore().get({ params: { ...query.value, page } });
     meta.value = data.meta;
-    noteList.value = noteList.value.length ? [...noteList.value, ...data.data] : data.data;
+    noteList.value = noteList.value.length ? useMerge().mergeEntries(noteList.value, data.data, 'note_id') : data.data;
   } finally {
     isLoaded.value = true;
     isChecked.value = true;
