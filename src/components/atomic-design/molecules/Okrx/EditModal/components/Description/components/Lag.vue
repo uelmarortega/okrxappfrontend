@@ -178,7 +178,7 @@ const measurementTypes = computed(() => [
 function submit() {
   okrxStore().patch(props.okrx.okrx_id, form.value)
     .then(() => {
-      toast.success('oreboard updated successfully.', {
+      toast.success('Scoreboard updated successfully.', {
         position: 'top-right',
       })
     })
