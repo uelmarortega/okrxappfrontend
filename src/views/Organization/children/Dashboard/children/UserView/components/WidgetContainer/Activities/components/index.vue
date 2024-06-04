@@ -326,7 +326,16 @@ function formattedDateFrequency(date: any, useFor: string) {
   }
 
   // Default return if no frequency_days or if it's empty
-  return format(date?.start_date instanceof Date ? date?.start_date : parseISO(date?.start_date), 'dd, MMM');
+  const startDate = date?.start_date instanceof Date ? date.start_date : parseISO(date.start_date);
+  const [hours, minutes, seconds] = date.start_time.split(':').map(Number);
+
+  format(startDate.setHours(hours, minutes, seconds), 'dd, MMM');
+
+  if (useFor == 'format') {
+    return format(startDate, 'dd, MMM')
+  } else {
+    return startDate;
+  }
 }
 
 function loadMore() {
