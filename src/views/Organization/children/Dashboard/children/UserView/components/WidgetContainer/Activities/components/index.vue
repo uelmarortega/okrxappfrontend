@@ -280,7 +280,9 @@ function formattedDateFrequency(date: any, useFor: string) {
     daysArray = Array.isArray(date.frequency_days) ? date.frequency_days : JSON.parse(date.frequency_days);
 
     if (daysArray.length > 0) {
+      // Sort daysArray by day_of_week
       daysArray.sort((a: any, b: any) => a.day_of_week.localeCompare(b.day_of_week));
+
       const dayOffsets: any = {
         'day-1': 0, // Monday
         'day-2': 1, // Tuesday
@@ -296,8 +298,8 @@ function formattedDateFrequency(date: any, useFor: string) {
 
       let nextFrequencyDay = null;
 
+      // Find the next available day in the current week
       for (let day of daysArray) {
-        // @ts-ignore
         const offset = dayOffsets[day.day_of_week];
         if (offset >= currentDayOfWeek) {
           nextFrequencyDay = offset;
@@ -305,26 +307,24 @@ function formattedDateFrequency(date: any, useFor: string) {
         }
       }
 
+      // If no day is available in the current week, use the first day of the next week
       if (nextFrequencyDay === null) {
-        // @ts-ignore
-        nextFrequencyDay = dayOffsets[daysArray[0].day_of_week];
+        nextFrequencyDay = dayOffsets[daysArray[0].day_of_week] + 7;
       }
 
-      // @ts-ignore
       const specificDate = addDays(startOfWeek(currentDate), nextFrequencyDay);
 
-      if (useFor == 'format') {
+      if (useFor === 'format') {
         if (view.value === 'today') {
           return format(currentDate, 'dd, MMM');
         } else {
           return format(specificDate, 'dd, MMM');
         }
       } else {
-        return specificDate
+        return specificDate;
       }
     }
   }
-
   // Default return if no frequency_days or if it's empty
   const startDate = date?.start_date instanceof Date ? date.start_date : parseISO(date.start_date);
   const [hours, minutes, seconds] = date.start_time.split(':').map(Number);
