@@ -10,6 +10,7 @@
         <router-view class="h-full" />
       </CustomMultipane>
     </div>
+    <SpeechRecognition/>
   </div>
 </template>
 
@@ -27,6 +28,7 @@ import _Prodcamp from '@/lib/Prodcamp';
 import Header from '@/components/LayoutComponents/Header/index.vue'
 import Sidebar from '@/components/LayoutComponents/Sidebar/index.vue'
 import CustomMultipane from '@/components/LayoutComponents/CustomMultipane.vue'
+import SpeechRecognition from '@/components/atomic-design/organisms/SpeechRecognition/index.vue'
 
 onBeforeMount(() => {
   // _Prodcamp.initChangeLog()
@@ -61,6 +63,6 @@ onBeforeMount(() => {
 <style lang="scss">
 // hide prodcamp feedback toggle button
 .prodcamp-widget_button {
-    display: none!important;
+  display: none !important;
 }
 </style>

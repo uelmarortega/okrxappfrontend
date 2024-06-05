@@ -25,8 +25,15 @@ export default <RouteRecordRaw[]>[
       {
         path: 'dashboard',
         name: 'dashboard',
-        redirect: { name: 'calendar' },
-        component: () => import('@/views/Organization/children/Dashboard/index.vue')
+        component: () => import('@/views/Organization/children/Dashboard/index.vue'),
+        redirect: { name: 'dashboard.view' },
+        children: [
+          {
+            path: 'overview',
+            name: 'dashboard.view',
+            component: () => import('@/views/Organization/children/Dashboard/children/UserView/index.vue')
+          },
+        ]
       },
       {
         path: 'calendar',
@@ -1220,7 +1227,7 @@ export default <RouteRecordRaw[]>[
                   )
               }
             ]
-          }
+          },
         ]
       },
 

@@ -130,8 +130,11 @@ import {
   faExpand,
   faDownload,
   faChartMixed,
+  faObjectsColumn,
+  faObjectsAlignTop,
   faCommentAltSmile,
   faBullhorn,
+  faCircleEllipsis,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -215,6 +218,9 @@ import {
   faNotes as faNotesSolid,
   faArchive as faArchiveSolid,
   faBars as faBarsSolid,
+  faCrown as faCrownSolid,
+  faCircleEllipsis as faCircleEllipsisSolid,
+  faCalendarLinesPen as faCalendarLinesPenSolid,
 } from '@fortawesome/pro-solid-svg-icons'
 
 import {
@@ -445,9 +451,15 @@ library.add(
   faEmptySetSolid,
   faBarsSolid,
   faChartMixed,
+  faObjectsColumn,
+  faObjectsAlignTop,
   faCommentAltSmile,
   faBullhorn,
-  faRoadBarrier
+  faCrownSolid,
+  faRoadBarrier,
+  faCircleEllipsis,
+  faCircleEllipsisSolid,
+  faCalendarLinesPenSolid,
 )
 
 export default {

@@ -10,7 +10,8 @@
     </div>
 
     <div class="p-2">
-      <!-- <RouterLink v-slot="{ href, isActive, navigate }" :to="{ name: 'dashboard' }"
+      <!-- add available permission for dashboard soon -->
+      <RouterLink v-slot="{ href, isActive, navigate }" :to="{ name: 'dashboard' }"
         class="mb-1 flex mt-1 w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
         <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"
           class="sidebar-link flex items-center rounded">
@@ -19,7 +20,7 @@
           </div>
           <div class="p-[10px] pl-[15px] link-label">Dashboard</div>
         </a>
-      </RouterLink> -->
+      </RouterLink>
 
       <RouterLink v-slot="{ href, isActive, navigate }" :to="{ name: 'calendar' }"
         class="mb-1 flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
@@ -162,6 +163,7 @@
 import { computed } from 'vue'
 
 // common components
+import DashboardIcon from '@/components/atomic-design/molecules/icons/sidebar/dashboard.vue'
 import CalendarIcon from '@/components/atomic-design/molecules/icons/sidebar/calendar.vue'
 import HuddleIcon from '@/components/atomic-design/molecules/icons/sidebar/huddle.vue'
 import OneOnOneIcon from '@/components/atomic-design/molecules/icons/sidebar/1-on-1.vue'

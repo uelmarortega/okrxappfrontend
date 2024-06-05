@@ -33,8 +33,9 @@
             <label for="leadership_coach" class="text-[.875rem] leading-normal text-gray-600 font-normal">
               Leadership Coach
             </label>
-            <SearchSelect ref="coachSelect" id="leadership_coach" label="Coach" @selectedItem="handleSelectCoach" @clearItem="handleRemoveCoach"
-              :excludeUserIds="[form.leader_user_id]" :form="form" field="coach_id" />            
+            <SearchSelect ref="coachSelect" label="Coach" 
+              @selectedItem="handleSelectCoach" @clearItem="handleRemoveCoach" :form="form" field="coach_id"
+            />            
           </div>
         </div>
       </div>
@@ -95,7 +96,7 @@ import DepartmentSearchSelect from '@/components/atomic-design/molecules/Departm
 import SearchSelect from '@/components/atomic-design/molecules/User/SearchSelect.vue'
 
 //vue
-import { ref, watchEffect } from 'vue'
+import { ref, onMounted } from 'vue'
 
 //store
 import { authStore } from '@/stores/auth'
@@ -149,7 +150,7 @@ function handleRemoveClient() {
   props.form.client_id = null
 }
 
-watchEffect(() => {
+onMounted(() => {
   if(props.form.department) {
     departmentSelect.value?.select(props.form.department)
   }

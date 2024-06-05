@@ -2,6 +2,7 @@
   <div>
     <ul class="member-list flex">
       <li v-for="member in visibleMembers" :key="member.user_id">
+        <!-- @vue-ignore -->
         <Member class="item" :member="member" :moduleType="moduleType" />
       </li>
       <li v-if="members.length > max">
@@ -26,7 +27,6 @@ const props = defineProps({
   },
   moduleType: {
     type: String,
-    required: true
   },
   max: {
     default: 5
@@ -47,8 +47,10 @@ const visibleMembers = computed<any>(() => {
   padding: 0 0 0 0.35rem;
   list-style: none;
   margin: 0px;
+
   .item {
     display: inline-block;
+
     &:first-child {
       margin-left: 0;
     }
