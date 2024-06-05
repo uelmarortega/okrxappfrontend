@@ -63,7 +63,7 @@
 <script setup lang="ts">
 // npm depdendencies
 import { ref, computed, watch, type PropType, onMounted, type Ref } from 'vue'
-import { format, endOfWeek, addDays, startOfDay, endOfDay, addWeeks, endOfMonth } from 'date-fns'
+import { format, endOfWeek, addDays, startOfDay, endOfDay, endOfMonth } from 'date-fns'
 import { Button } from 'flowbite-vue'
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 
@@ -134,15 +134,14 @@ const weeks = computed<any>(() => {
   var weeks = [];
   var add = true;
 
-  // Initialize start_of_week to the current date and calculate the end of the first week
+  // Adjust the start of the week to the current date
   var start_of_week = currentDate;
   var end_of_week = endOfWeek(start_of_week, { weekStartsOn: 0 });
 
-  while (add) {
+  while (add && start_of_week <= end_of_month) {
     // If the end of the week is beyond the end of the current month, adjust it
     if (end_of_week > end_of_month) {
       end_of_week = end_of_month;
-      add = false; // This will be the last week we add
     }
 
     weeks.push({
@@ -151,13 +150,8 @@ const weeks = computed<any>(() => {
     });
 
     // Move to the start of the next week
-    start_of_week = addWeeks(start_of_week, 1);
+    start_of_week = addDays(end_of_week, 1);
     end_of_week = endOfWeek(start_of_week, { weekStartsOn: 0 });
-
-    // If the new start of the week is in the next month, stop adding weeks
-    if (start_of_week > end_of_month) {
-      add = false;
-    }
   }
 
   return weeks;
@@ -215,7 +209,6 @@ function fetch() {
   const params = {
     eager_loads: ['authScheduleUser'],
     user_id: props.current_member?.user_id,
-    not_paginated: true,
     date: view.value === 'today' ? format(scheduleStore().currentDate, 'yyyy-MM-dd') : undefined,
     date_range: view.value === 'month' ? {
       from: format(startOfDay(scheduleStore().currentDate), 'yyyy-MM-dd'),
