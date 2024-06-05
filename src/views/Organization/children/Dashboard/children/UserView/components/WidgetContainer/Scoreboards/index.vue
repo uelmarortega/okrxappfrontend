@@ -20,9 +20,12 @@
                     <LoaderPlaceholder />
                   </div>
                   <div>
+                    <div v-if="huddleItems.length === 0" class="border text-gray-600 p-2 text-base text-center">
+                      No huddle group
+                    </div>
                     <HuddleGroup :current_member="current_member" :huddleItems="huddleItems" :is-loading="isLoading"
                       :huddle-count="huddleCount" @huddle-selected="huddleSelected"
-                      :on-load-huddle="activeHuddle?.huddle_id" />
+                      :on-load-huddle="activeHuddle?.huddle_id" v-else />
                   </div>
                 </div>
               </AccordionScoreboard>
@@ -45,27 +48,36 @@
                   <div>
                     <span class="text-sm"> Reference Scoreboards </span>
                   </div>
+                  <div v-if="activeHuddle === null" class="border text-gray-600 p-2 text-base text-center">
+                    No huddle to fetch
+                  </div>
                   <!-- @vue-ignore -->
                   <OkrxDisplays class="mt-3" :okrxDisplayableId="activeHuddle?.huddle_id" okrxDisplayableType="huddle"
-                    :okrxDisplayType="OkrxDisplayType.Reference" />
+                    :okrxDisplayType="OkrxDisplayType.Reference" v-else />
                 </div>
 
                 <div class="border-t py-4" v-show="selectedOptions.team">
                   <div>
                     <span class="text-sm"> Team Scoreboards </span>
                   </div>
+                  <div v-if="activeHuddle === null" class="border text-gray-600 p-2 text-base text-center">
+                    No huddle to fetch
+                  </div>
                   <!-- @vue-ignore -->
                   <OkrxDisplays class="mt-3" :okrxDisplayableId="activeHuddle?.huddle_id" okrxDisplayableType="huddle"
-                    :okrxDisplayType="OkrxDisplayType.Team" />
+                    :okrxDisplayType="OkrxDisplayType.Team" v-else />
                 </div>
 
                 <div class="border-t py-4" v-show="selectedOptions.individual">
                   <div>
                     <span class="text-sm"> Individual Scoreboards </span>
                   </div>
+                  <div v-if="activeHuddle === null" class="border text-gray-600 p-2 text-base text-center">
+                    No huddle to fetch
+                  </div>
                   <!-- @vue-ignore -->
                   <OkrxDisplays class="mt-3" :okrxDisplayableId="activeHuddle?.huddle_id" okrxDisplayableType="huddle"
-                    :okrxDisplayType="OkrxDisplayType.User" :ownerId="current_member?.user_id" />
+                    :okrxDisplayType="OkrxDisplayType.User" :ownerId="current_member?.user_id" v-else />
                 </div>
 
                 <div v-if="!selectedOptions.reference && !selectedOptions.team && !selectedOptions.individual"
