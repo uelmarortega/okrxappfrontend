@@ -49,7 +49,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { format } from 'date-fns';
+import { format, isToday } from 'date-fns';
 import { computed, type PropType } from 'vue';
 
 // types
@@ -85,7 +85,10 @@ const props = defineProps({
 })
 
 
-const formattedDate = computed(() => format(props.date, 'dd, MMM'))
+const formattedDate = computed(() => {
+  return isToday(props.date) ? 'Today' : format(props.date, 'dd, MMM');
+});
+
 
 function moduleTypeText(type: string) {
   if (Model.Huddle === type) {
