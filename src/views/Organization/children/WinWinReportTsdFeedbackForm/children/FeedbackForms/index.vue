@@ -1,6 +1,10 @@
 <template>
   <div>
     <div v-if="isAuthReviewer">
+      <!-- poc feedback -->
+      <VTsdFeedbackForm class="mb-3" v-if="winWinClientPoc" readonly :tsdFeedbackForm="tsdFeedbackForm" :winWinClientPoc="winWinClientPoc"
+      title="Client Feedback" />
+
       <!-- iterate through the tsdForms -->
       <div v-for="tsd_feedback_form in tsdFeedbackForms" :key="tsd_feedback_form.tsd_feedback_form_id">
         <!-- iterate through the tsdFeedbackFormUsers -->
@@ -31,8 +35,9 @@ import { authStore } from '@/stores/auth'
 import { tsdFeedbackFormUserStore } from '@/stores/tsd_feedback/tsd_feedback_form_user'
 import { tsdFeedbackFormStore } from '@/stores/tsd_feedback/tsd_feedback_form'
 
-// relative components
-import VTsdFeedbackForm from './components/TsdFeedbackForm/index.vue'
+// common components
+import VTsdFeedbackForm from '@/components/atomic-design/molecules/Tsd/TsdFeedbackForm/index.vue'
+import { winWinClientPocStore } from '@/stores/win_win/win_win_client_poc'
 
 const props = defineProps({
   winWinReport: {
@@ -57,6 +62,7 @@ const isAuthReviewer = computed(
   () => props.winWinReport.facilitator_id === authStore().user?.user_id
 )
 const tsdFeedbackForms = computed(() => tsdFeedbackFormStore().entries.filter(i => i.tsd_feedback_id === props.tsdFeedback.tsd_feedback_id))
+const winWinClientPoc = computed(() => winWinClientPocStore().entries.find(i => i.win_win_report_id == props.winWinReport.win_win_report_id))
 
 // functions
 function getOtherTsdFeedbackFormUsers(tsd_feedback_form_id: number) {
