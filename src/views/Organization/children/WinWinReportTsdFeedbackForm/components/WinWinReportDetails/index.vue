@@ -22,7 +22,7 @@
         </div>
         <div class="flex-1 p-3 border-r">
           <div class="text-gray-500 mb-1">Client:</div>
-          <div class="font-semibold">GoTeam Inc.</div>
+          <div class="font-semibold">{{client.name || 'GoTeam Inc.'}}</div>
         </div>
         <div class="flex-1 p-3">
           <div class="text-gray-500 mb-1">Employment Start Date:</div>
@@ -71,6 +71,9 @@ import LoveLanguageIcon from '@/components/atomic-design/molecules/User/LoveLang
 
 // relative components
 import Facilitator from './components/Facilitator.vue'
+import { clientableStore } from '@/stores/clientable/clientable'
+import { organizationStore } from '@/stores/organization/organization'
+import Model from '@/enum/modules/Model'
 
 const props = defineProps({
   winWinReport: {
@@ -83,4 +86,6 @@ const props = defineProps({
 const user = computed(() =>
   userStore().entries.find((i) => i.user_id === props.winWinReport.user_id)
 )
+const clientable = computed(() => clientableStore().entries.find(i => i.resource_type === Model.WinWinReport && i.resource_id === props.winWinReport.win_win_report_id))
+const client = computed(() => organizationStore().entries.find(i => i.organization_id === (clientable.value?.organization_id || props.winWinReport.organization_id)))
 </script>

@@ -81,7 +81,8 @@ function fetchWinWinReport() {
       'tsdFeedback.tsdFeedbackForms.form.formFields.formResponses',
       "coreValueRatings.rater",
       'organization.coreValues',
-      'winWinClientPoc.user.profile'
+      'winWinClientPoc.user.profile',
+      'winWinReportClient.organization.coreValues'
     ]
   })
 }
