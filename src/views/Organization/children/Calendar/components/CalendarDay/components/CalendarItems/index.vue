@@ -1,6 +1,7 @@
 <template>
   <div>
-    <CalendarItem :schedule="schedule" :date="currentDate" v-for="schedule in positionedSchedules" :key="schedule.schedule_id+'-'+currentDate.getTime()"/>
+    <CalendarItem :schedule="schedule" :date="currentDate" v-for="schedule in positionedSchedules"
+      :key="schedule.schedule_id + '-' + currentDate.getTime()" />
   </div>
 </template>
 
