@@ -7,7 +7,7 @@
 <script setup lang="ts">
 // relative components
 import { computed } from 'vue';
-import { addDays, isSameWeek } from 'date-fns';
+import { addDays, endOfMonth } from 'date-fns';
 
 import CalendarItems from './calendarItems/index.vue'
 
@@ -27,12 +27,14 @@ const days = computed(() => {
   const days = []
   let add = true
   let start_of_week = props.week.start_of_week
+  const end_of_month = endOfMonth(start_of_week)
 
-  while (add) {
+  while (add && start_of_week <= end_of_month) {
     days.push(start_of_week)
     start_of_week = addDays(start_of_week, 1)
 
-    if (!isSameWeek(props.week.start_of_week, start_of_week)) {
+    // Check if the start of the next day exceeds the end of the month
+    if (start_of_week > end_of_month) {
       add = false
     }
   }
