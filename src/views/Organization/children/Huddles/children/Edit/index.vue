@@ -208,7 +208,7 @@ function fetchHuddle() {
           is_recurring: huddle.schedule.is_recurring,
           start_date: huddle.schedule.start_date,
           frequency: huddle.schedule.frequency,
-          frequency_days: huddle.schedule.frequency_days,
+          frequency_days: Array.isArray(huddle.schedule.frequency_days) ? huddle.schedule.frequency_days : JSON.parse(huddle.schedule.frequency_days),
           frequency_number: huddle.schedule.frequency_number,
           enable_reminder: huddle.schedule.enable_reminder,
           reminder_minutes: huddle.schedule.reminder_minutes
