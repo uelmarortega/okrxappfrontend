@@ -3,7 +3,8 @@
     <div class="bg-white">
       <div class="panel-nav border-b flex px-2 ml-1">
         <p v-for="(tab, index) in reportTabs" :key="index" :class="{ 'text-primary': tab.value === getActiveTab }"
-          class="cursor-pointer employment-tab mb-0 px-4 py-4" @click="showTab(tab.value)">
+          v-permission="tab.permission" class="cursor-pointer employment-tab mb-0 px-4 py-4"
+          @click="showTab(tab.value)">
           {{ tab.label }}
         </p>
       </div>
@@ -11,7 +12,9 @@
 
     <div class="grow relative">
       <CustomScrollbar class="!absolute h-full w-full pb-4 px-4 border-gray-300">
-        <RouterView />
+        <div v-permission="getActivePermission">
+          <RouterView />
+        </div>
       </CustomScrollbar>
     </div>
   </div>
@@ -23,6 +26,8 @@
 import { ref, computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
+import usePermission from '@/composables/usePermission'
+
 // stores
 import { userStore } from '@/stores/user';
 
@@ -33,10 +38,10 @@ const route = useRoute()
 const router = useRouter()
 
 const reportTabs = ref([
-  { label: 'Huddles', value: 'huddle' },
-  { label: '1:1 Meetings', value: 'one_on_one' },
-  { label: 'WIN:WIN Agreements', value: 'win_win' },
-  { label: 'Retrospectives', value: 'retrospective' }
+  { label: 'Huddles', value: 'huddle', permission: 'Reports.view-huddle-reports' },
+  { label: '1:1 Meetings', value: 'one_on_one', permission: 'Reports.view-1on1-reports' },
+  { label: 'WIN:WIN Agreements', value: 'win_win', permission: 'Reports.view-win:win-reports' },
+  { label: 'Retrospectives', value: 'retrospective', permission: 'Reports.view-retrospective-reports' }
 ])
 
 const showTab = (value: any) => {
@@ -48,6 +53,26 @@ const getActiveTab: any = computed(() => {
 
   return _activeTab
 })
+
+const getActivePermission = computed(() => {
+  const tab = reportTabs.value.find(tab => tab.value === getActiveTab.value)
+  return tab ? tab.permission : ''
+})
+
+// this code is for redirection for first active permission as default
+const getFirstPermissions = computed(() => {
+  if (usePermission().hasPermission('Reports.view-huddle-reports')) {
+    return reportTabs.value[0].value
+  } else if (usePermission().hasPermission('Reports.view-1on1-reports')) {
+    return reportTabs.value[1].value
+  } else if (usePermission().hasPermission('Reports.view-win:win-reports')) {
+    return reportTabs.value[2].value
+  } else if (usePermission().hasPermission('Reports.view-retrospective-reports')) {
+    return reportTabs.value[3].value
+  }
+  return
+})
+
 
 function fetchUser() {
   userStore().get({
@@ -62,6 +87,10 @@ function fetchUser() {
 
 onMounted(() => {
   fetchUser()
+
+  setTimeout(() => {
+    router.push({ name: `reporting.${getFirstPermissions.value}` })
+  })
 });
 </script>
 
