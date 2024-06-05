@@ -55,6 +55,9 @@
                 </Checkbox>
 
               </div>
+
+              <div v-if="filteredOptions.length === 0" class="text-left text-sm font-medium text-gray-500 px-3"><span
+                  class="px-3">No Result</span></div>
             </div>
           </div>
 

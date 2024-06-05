@@ -30,10 +30,22 @@
       <div v-if="upcomingActivities.length > 0">
         <div class="border bg-white w-full rounded mb-2 hover:shadow-md cursor-pointer"
           v-for="(selectedDate, index) in visibleItems" :key="index">
-          <Popover :referenceProps="{ class: 'grow flex-col flex' }" :schedule="selectedDate" :date="currentDate">
+          <!-- @vue-ignore -->
+          <Popover :referenceProps="{ class: 'grow flex-col flex' }" :schedule="selectedDate"
+            :date="formattedDateFrequency(selectedDate, 'status')">
             <div class="flex">
               <div class="w-[25%] p-2 border-r">
-                <div class="text-primary font-medium">{{ formattedDateFrequency(selectedDate) }}</div>
+                <div class="text-primary font-medium flex items-center">{{ formattedDateFrequency(selectedDate,
+          'format') }}
+                  <div class="ml-auto">
+                    <!-- @vue-ignore -->
+                    <IconStatus :sessionableId="selectedDate.scheduleable_id"
+                      :sessionableType="selectedDate.scheduleable_type"
+                      :date="formattedDateFrequency(selectedDate, 'status')" :sessionName="sessionName(selectedDate)"
+                      :isNotRecurring="!selectedDate.is_recurring"
+                      :isOneSessionPerDay="isOneSessionPerDay(selectedDate)" />
+                  </div>
+                </div>
                 <span class="text-gray-600 text-base" v-tippy="getZonedTimeToUtcString(selectedDate)">
                   {{ useDateFormatter().formatDate(getZonedTimeToUtc(selectedDate, selectedDate.start_time), 'h:mm a')
                   }}
@@ -90,7 +102,7 @@
 <script setup lang="ts">
 // npm depdendencies
 import { ref, computed, watch, type PropType, onMounted, type Ref } from 'vue'
-import { format, endOfWeek, addDays, startOfDay, endOfDay, parseISO } from 'date-fns'
+import { format, endOfWeek, addDays, startOfDay, endOfDay, parseISO, getDay, startOfWeek } from 'date-fns'
 import { Button } from 'flowbite-vue'
 
 // store
@@ -118,6 +130,7 @@ import Popper from '@/components/atomic-design/atoms/Popper.vue'
 import MembersListView from './members/index.vue'
 import Popover from '@/views/Organization/children/Calendar/components/CalendarDay/components/CalendarItems/components/CalendarItem/components/Popover/index.vue'
 import CalendarPreview from './components/CalendarPreview.vue';
+import IconStatus from './components/IconStatus.vue'
 
 const props = defineProps({
   current_member: {
@@ -149,7 +162,6 @@ const loadMoreCount = ref(5)
 const currentDay = computed(() => {
   return format(scheduleStore().currentDate, 'dd, MMMM yyyy')
 })
-const currentDate = computed(() => scheduleStore().currentDate)
 
 const upcomingActivities: Ref<SelectedDate[]> = ref([])
 
@@ -168,7 +180,6 @@ const noActivities = computed(() => {
     return 'No Upcoming Activities'
   }
 })
-
 
 const dateFormatSelected = computed(() => {
   if (view.value == 'today') {
@@ -225,8 +236,8 @@ function fetch() {
     upcomingActivities.value.sort((a, b) => {
 
 
-      const dateA = new Date(formattedDateFrequency(a)).getTime();
-      const dateB = new Date(formattedDateFrequency(b)).getTime();
+      const dateA = new Date(formattedDateFrequency(a, 'format')).getTime();
+      const dateB = new Date(formattedDateFrequency(b, 'format')).getTime();
 
       if (dateA !== dateB) {
         return dateA - dateB;
@@ -243,14 +254,35 @@ function fetch() {
   });
 }
 
-function formattedDateFrequency(date: any) {
+function sessionName(date: any) {
+  switch (date.scheduleable_type) {
+    case Model.Huddle:
+      return 'Huddle'
+    case Model.OneOnOne:
+      return '1on1'
+    case Model.WinWinReport:
+      return 'WIN:WIN Report'
+    case Model.Retrospective:
+      return 'Retrospective'
+    case Model.ReportOut:
+      return 'Report Out'
+  }
+  return
+}
+
+function isOneSessionPerDay(date: any) {
+  return date.scheduleable_type == Model.OneOnOne
+}
+
+function formattedDateFrequency(date: any, useFor: string) {
   let daysArray = [];
   if (date.frequency_days) {
     daysArray = Array.isArray(date.frequency_days) ? date.frequency_days : JSON.parse(date.frequency_days);
 
     if (daysArray.length > 0) {
+      // Sort daysArray by day_of_week
       daysArray.sort((a: any, b: any) => a.day_of_week.localeCompare(b.day_of_week));
-      const dayOfWeek = daysArray[0].day_of_week;
+
       const dayOffsets: any = {
         'day-1': 0, // Monday
         'day-2': 1, // Tuesday
@@ -261,19 +293,49 @@ function formattedDateFrequency(date: any) {
         'day-7': 6  // Sunday
       };
 
-      const offset = dayOffsets[dayOfWeek];
-      const specificDate = addDays(scheduleStore().startOfWeek, offset);
+      const currentDate = scheduleStore().currentDate;
+      const currentDayOfWeek = getDay(currentDate);
 
-      if (view.value == 'today') {
-        return format(scheduleStore().currentDate, 'dd, MMM')
+      let nextFrequencyDay = null;
+
+      // Find the next available day in the current week
+      for (let day of daysArray) {
+        const offset = dayOffsets[day.day_of_week];
+        if (offset >= currentDayOfWeek) {
+          nextFrequencyDay = offset;
+          break;
+        }
+      }
+
+      // If no day is available in the current week, use the first day of the next week
+      if (nextFrequencyDay === null) {
+        nextFrequencyDay = dayOffsets[daysArray[0].day_of_week] + 7;
+      }
+
+      const specificDate = addDays(startOfWeek(currentDate), nextFrequencyDay);
+
+      if (useFor === 'format') {
+        if (view.value === 'today') {
+          return format(currentDate, 'dd, MMM');
+        } else {
+          return format(specificDate, 'dd, MMM');
+        }
       } else {
-        return format(specificDate, 'dd, MMM');
+        return specificDate;
       }
     }
   }
-
   // Default return if no frequency_days or if it's empty
-  return format(date?.start_date instanceof Date ? date?.start_date : parseISO(date?.start_date), 'dd, MMM');
+  const startDate = date?.start_date instanceof Date ? date.start_date : parseISO(date.start_date);
+  const [hours, minutes, seconds] = date.start_time.split(':').map(Number);
+
+  format(startDate.setHours(hours, minutes, seconds), 'dd, MMM');
+
+  if (useFor == 'format') {
+    return format(startDate, 'dd, MMM')
+  } else {
+    return startDate;
+  }
 }
 
 function loadMore() {
