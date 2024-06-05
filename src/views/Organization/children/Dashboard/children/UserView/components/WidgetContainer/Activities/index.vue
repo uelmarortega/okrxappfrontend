@@ -4,7 +4,7 @@
       <div class="space-y-2 bg-white rounded">
         <div class="w-full">
           <!-- @vue-ignore -->
-          <Activities :current_member="current_member" class="py-4" />
+          <Activities :current_member="current_member" class="py-4" :filter="filter" />
         </div>
       </div>
     </Accordion>
@@ -13,7 +13,10 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { type PropType } from 'vue';
+import { ref, type PropType, onBeforeMount } from 'vue';
+
+// stores
+import { scheduleStore } from '@/stores/schedule/schedule'
 
 //type
 import type { User } from '@/types/User/User'
@@ -27,5 +30,19 @@ defineProps({
     type: Object as PropType<User>,
     default: null
   }
+})
+
+const filter = ref({
+  showHuddles: true,
+  showOneOnOnes: true,
+  showRetrospectives: true,
+  showWinWinReports: true,
+  showReportOuts: true
+})
+
+onBeforeMount(() => {
+  scheduleStore().listen()
+  scheduleStore().entries = []
+  scheduleStore().fetch_histories = []
 })
 </script>

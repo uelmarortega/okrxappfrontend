@@ -8,6 +8,7 @@
             :style="{ border: colors.border, background: colors.background, color: colors.color }">
             <div class="text-ellipsis overflow-hidden whitespace-nowrap">
               {{ schedule.title }}
+
             </div>
           </div>
         </button>
