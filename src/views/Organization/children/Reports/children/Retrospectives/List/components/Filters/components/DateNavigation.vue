@@ -28,7 +28,8 @@
       <button class="mx-3">
         <Fa :icon="['fal', 'arrow-right']" />
       </button>
-      <DatePicker id="end_date" :form="customDateForm" field="end_date" :format="'MM/dd/yyy'" isStaticStyle />
+      <DatePicker id="end_date" :form="customDateForm" field="end_date" :min-date="customDateForm.start_date"
+        :format="'MM/dd/yyy'" isStaticStyle />
     </div>
   </div>
 </template>

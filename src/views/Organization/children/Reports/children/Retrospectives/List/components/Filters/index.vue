@@ -127,7 +127,7 @@ function setToToday() {
   retrospectiveStore().setCurrentDate(startOfDay(new Date()))
 }
 
-watch([() => view.value, () => retrospectiveStore().startOfWeek, () => retrospectiveStore().currentMonth, () => retrospectiveStore().startOfYear, () => retrospectiveStore().endOfYear, () => retrospectiveStore().startOfQuarter, () => retrospectiveStore().endOfQuarter, () => retrospectiveStore().currentDate, () => props.query], ([viewValue]) => {
+watch([() => view.value, () => retrospectiveStore().startOfWeek, () => retrospectiveStore().currentMonth, () => retrospectiveStore().startOfYear, () => retrospectiveStore().endOfYear, () => retrospectiveStore().startOfQuarter, () => retrospectiveStore().endOfQuarter, () => retrospectiveStore().currentDate], ([viewValue]) => {
 
   let fromDate, toDate;
 
