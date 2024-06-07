@@ -28,63 +28,30 @@
     </div>
     <div v-else>
       <div v-if="upcomingActivities.length > 0">
-        <div class="border bg-white w-full rounded mb-2 hover:shadow-md cursor-pointer"
-          v-for="(selectedDate, index) in visibleItems" :key="index">
-          <!-- @vue-ignore -->
-          <Popover :referenceProps="{ class: 'grow flex-col flex' }" :schedule="selectedDate"
-            :date="formattedDateFrequency(selectedDate, 'status')">
-            <div class="flex">
-              <div class="w-[25%] p-2 border-r">
-                <div class="text-primary font-medium flex items-center">{{ formattedDateFrequency(selectedDate,
-          'format') }}
-                  <div class="ml-auto">
-                    <!-- @vue-ignore -->
-                    <IconStatus :sessionableId="selectedDate.scheduleable_id"
-                      :sessionableType="selectedDate.scheduleable_type"
-                      :date="formattedDateFrequency(selectedDate, 'status')" :sessionName="sessionName(selectedDate)"
-                      :isNotRecurring="!selectedDate.is_recurring"
-                      :isOneSessionPerDay="isOneSessionPerDay(selectedDate)" />
-                  </div>
-                </div>
-                <span class="text-gray-600 text-base" v-tippy="getZonedTimeToUtcString(selectedDate)">
-                  {{ useDateFormatter().formatDate(getZonedTimeToUtc(selectedDate, selectedDate.start_time), 'h:mm a')
-                  }}
-                </span>
-              </div>
-              <div class="w-[75%] p-2">
-                <div class="text-gray-700 font-semibold">{{ selectedDate.title }}</div>
 
-                <div class="hidden lg:inline xl:hidden 2xl:inline">
-                  <div class="flex items-center">
-                    <span class="text-xs font-medium px-1 rounded-sm mr-2 color-palette"
-                      :class="moduleTypePalette(selectedDate.scheduleable_type)">{{
-          moduleTypeText(selectedDate.scheduleable_type) }}
-                    </span>
-                    <!-- @vue-ignore -->
-                    <MembersListView :schedule="selectedDate" :view="view" />
-                  </div>
-                </div>
-
-                <div class="hidden lg:hidden xl:inline 2xl:hidden">
-                  <span class="text-xs font-medium px-1 rounded-sm mr-2 color-palette"
-                    :class="moduleTypePalette(selectedDate.scheduleable_type)">{{
-          moduleTypeText(selectedDate.scheduleable_type) }}
-                  </span>
-                  <!-- @vue-ignore -->
-                  <MembersListView :schedule="selectedDate" :view="view" class="mt-2" />
-                </div>
-
-              </div>
+        <!-- day -->
+        <div v-if="view == 'today'">
+          <PerfectScrollbar id="calendar-scrollbar" class="w-full"
+            :class="{ 'h-[433px]': upcomingActivities.length > 5 }">
+            <CalendarItems :date="currentDate" :view="view" />
+          </PerfectScrollbar>
+        </div>
+        <!-- week -->
+        <div v-else-if="view == 'week'">
+          <PerfectScrollbar id="calendar-scrollbar" class="w-full"
+            :class="{ 'h-[433px]': upcomingActivities.length > 5 }">
+            <div class="calendar-column relative" v-for="day in weekDays" :key="day.name">
+              <CalendarItems :date="day.date" :view="view" />
             </div>
-          </Popover>
+          </PerfectScrollbar>
         </div>
-
-        <div class="text-center">
-          <button v-if="remainingItems.length" @click="loadMore"
-            class="transparent text-base text-primary text-center">View
-            more</button>
+        <!-- month -->
+        <div v-else-if="view == 'month'">
+          <PerfectScrollbar id="calendar-scrollbar" class="w-full"
+            :class="{ 'h-[433px]': upcomingActivities.length > 5 }">
+            <DayOfMonth :view="view" :week="week" v-for="week in weeks" :key="week.start_date" />
+          </PerfectScrollbar>
         </div>
-
 
         <div class="text-left mt-2">
           <RouterLink :to="{ name: 'calendar' }" class="whitespace-nowrap text-primary py-1 text-base font-medium"
@@ -97,29 +64,21 @@
       <div v-else class="border text-gray-600 p-2 text-base text-center">{{ noActivities }}</div>
     </div>
   </div>
+
 </template>
 
 <script setup lang="ts">
 // npm depdendencies
 import { ref, computed, watch, type PropType, onMounted, type Ref } from 'vue'
-import { format, endOfWeek, addDays, startOfDay, endOfDay, parseISO, getDay, startOfWeek } from 'date-fns'
+import { format, endOfWeek, addDays, startOfDay, endOfDay, endOfMonth } from 'date-fns'
 import { Button } from 'flowbite-vue'
+import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 
 // store
 import { scheduleStore } from '@/stores/schedule/schedule'
 
-// libs
-import getZonedTimeToUtcString from '@/lib/Schedule/GetZonedTimeToUtcString';
-import getZonedTimeToUtc from '@/lib/Schedule/GetZonedTimeToUtc';
-
 // types
 import type { User } from '@/types/User/User'
-
-// enums
-import Model from '@/enum/modules/Model';
-
-// composables
-import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 
 // common components
 import ButtonGroup from '@/components/atomic-design/atoms/ButtonGroups.vue'
@@ -127,16 +86,16 @@ import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholde
 import Popper from '@/components/atomic-design/atoms/Popper.vue'
 
 // relative components
-import MembersListView from './members/index.vue'
-import Popover from '@/views/Organization/children/Calendar/components/CalendarDay/components/CalendarItems/components/CalendarItem/components/Popover/index.vue'
 import CalendarPreview from './components/CalendarPreview.vue';
-import IconStatus from './components/IconStatus.vue'
+import DayOfMonth from './components/DayOfMonth.vue'
+
+import CalendarItems from './components/calendarItems/index.vue'
 
 const props = defineProps({
   current_member: {
     type: Object as PropType<User>,
     default: null
-  }
+  },
 })
 
 interface SelectedDate {
@@ -156,18 +115,60 @@ const dateOptions = [
   { label: 'This Month', value: 'month' },
 ]
 
-const visibleItems = ref<any[]>([])
-const loadMoreCount = ref(5)
+
+const weekDays = computed(() => {
+  var days = []
+  var i = 0
+
+  while (addDays(scheduleStore().currentDate, i).getTime() <= scheduleStore().endOfWeek.getTime()) {
+    var date = addDays(scheduleStore().currentDate, i)
+    days.push({
+      date: date,
+      name: format(date, 'iiii'),
+      day_of_month: format(date, 'dd')
+    })
+    i++
+  }
+
+  return days
+})
+
+const weeks = computed<any>(() => {
+  var currentDate = new Date(); // Get the current date
+  var currentMonth = scheduleStore().currentMonth; // Assuming this gives the current month
+  var end_of_month = endOfMonth(currentMonth); // Get the end of the current month
+
+  var weeks = [];
+  var add = true;
+
+  // Adjust the start of the week to the current date
+  var start_of_week = currentDate;
+  var end_of_week = endOfWeek(start_of_week, { weekStartsOn: 0 });
+
+  while (add && start_of_week <= end_of_month) {
+    // If the end of the week is beyond the end of the current month, adjust it
+    if (end_of_week > end_of_month) {
+      end_of_week = end_of_month;
+    }
+
+    weeks.push({
+      start_of_week,
+      end_of_week
+    });
+
+    // Move to the start of the next week
+    start_of_week = addDays(end_of_week, 1);
+    end_of_week = endOfWeek(start_of_week, { weekStartsOn: 0 });
+  }
+
+  return weeks;
+});
 
 const currentDay = computed(() => {
   return format(scheduleStore().currentDate, 'dd, MMMM yyyy')
 })
 
 const upcomingActivities: Ref<SelectedDate[]> = ref([])
-
-const remainingItems = computed(() => {
-  return upcomingActivities.value.slice(visibleItems.value.length)
-})
 
 const noActivities = computed(() => {
   if (view.value == 'today') {
@@ -201,6 +202,7 @@ const dateFormatSelected = computed(() => {
 })
 
 const abortController: any = ref(null)
+const currentDate = computed(() => scheduleStore().currentDate)
 
 function fetch() {
   if (abortController.value) {
@@ -214,7 +216,6 @@ function fetch() {
   const params = {
     eager_loads: ['authScheduleUser'],
     user_id: props.current_member?.user_id,
-    // not_paginated: true,
     date: view.value === 'today' ? format(scheduleStore().currentDate, 'yyyy-MM-dd') : undefined,
     date_range: view.value === 'month' ? {
       from: format(startOfDay(scheduleStore().currentDate), 'yyyy-MM-dd'),
@@ -232,160 +233,22 @@ function fetch() {
     isLoading.value = false;
     upcomingActivities.value = data?.data
 
-    // Sort the upcoming activities by start_time in ascending order
-    upcomingActivities.value.sort((a, b) => {
-
-
-      const dateA = new Date(formattedDateFrequency(a, 'format')).getTime();
-      const dateB = new Date(formattedDateFrequency(b, 'format')).getTime();
-
-      if (dateA !== dateB) {
-        return dateA - dateB;
-      }
-
-      const timeA = getZonedTimeToUtc(a, a.start_time).getTime();
-      const timeB = getZonedTimeToUtc(b, b.start_time).getTime();
-
-      return timeA - timeB;
-    });
-  }).catch(error => {
+  }).catch(() => {
     isLoading.value = false;
-    console.log(error)
   });
 }
 
-function sessionName(date: any) {
-  switch (date.scheduleable_type) {
-    case Model.Huddle:
-      return 'Huddle'
-    case Model.OneOnOne:
-      return '1on1'
-    case Model.WinWinReport:
-      return 'WIN:WIN Report'
-    case Model.Retrospective:
-      return 'Retrospective'
-    case Model.ReportOut:
-      return 'Report Out'
-  }
-  return
-}
-
-function isOneSessionPerDay(date: any) {
-  return date.scheduleable_type == Model.OneOnOne
-}
-
-function formattedDateFrequency(date: any, useFor: string) {
-  let daysArray = [];
-  if (date.frequency_days) {
-    daysArray = Array.isArray(date.frequency_days) ? date.frequency_days : JSON.parse(date.frequency_days);
-
-    if (daysArray.length > 0) {
-      // Sort daysArray by day_of_week
-      daysArray.sort((a: any, b: any) => a.day_of_week.localeCompare(b.day_of_week));
-
-      const dayOffsets: any = {
-        'day-1': 0, // Monday
-        'day-2': 1, // Tuesday
-        'day-3': 2, // Wednesday
-        'day-4': 3, // Thursday
-        'day-5': 4, // Friday
-        'day-6': 5, // Saturday
-        'day-7': 6  // Sunday
-      };
-
-      const currentDate = scheduleStore().currentDate;
-      const currentDayOfWeek = getDay(currentDate);
-
-      let nextFrequencyDay = null;
-
-      // Find the next available day in the current week
-      for (let day of daysArray) {
-        const offset = dayOffsets[day.day_of_week];
-        if (offset >= currentDayOfWeek) {
-          nextFrequencyDay = offset;
-          break;
-        }
-      }
-
-      // If no day is available in the current week, use the first day of the next week
-      if (nextFrequencyDay === null) {
-        nextFrequencyDay = dayOffsets[daysArray[0].day_of_week] + 7;
-      }
-
-      const specificDate = addDays(startOfWeek(currentDate), nextFrequencyDay);
-
-      if (useFor === 'format') {
-        if (view.value === 'today') {
-          return format(currentDate, 'dd, MMM');
-        } else {
-          return format(specificDate, 'dd, MMM');
-        }
-      } else {
-        return specificDate;
-      }
-    }
-  }
-  // Default return if no frequency_days or if it's empty
-  const startDate = date?.start_date instanceof Date ? date.start_date : parseISO(date.start_date);
-  const [hours, minutes, seconds] = date.start_time.split(':').map(Number);
-
-  format(startDate.setHours(hours, minutes, seconds), 'dd, MMM');
-
-  if (useFor == 'format') {
-    return format(startDate, 'dd, MMM')
-  } else {
-    return startDate;
-  }
-}
-
-function loadMore() {
-  const currentLength = visibleItems.value.length
-  const newItems = upcomingActivities.value.slice(currentLength, currentLength + loadMoreCount.value)
-  visibleItems.value = [...visibleItems.value, ...newItems]
-}
-
-function moduleTypeText(type: string) {
-  if (Model.Huddle === type) {
-    return 'Huddle'
-  } else if (Model.OneOnOne === type) {
-    return '1:1'
-  } else if (Model.WinWinReport === type) {
-    return 'WIN:WIN'
-  } else if (Model.Retrospective === type) {
-    return 'Retrospective'
-  } else if (Model.ReportOut === type) {
-    return 'Report out'
-  }
-}
-
-function moduleTypePalette(type: string) {
-  if (Model.Huddle === type) {
-    return 'huddle'
-  } else if (Model.OneOnOne === type) {
-    return 'one_on_one'
-  } else if (Model.WinWinReport === type) {
-    return 'win_win_report'
-  } else if (Model.Retrospective === type) {
-    return 'retrospective'
-  } else if (Model.ReportOut === type) {
-    return 'report_out'
-  }
-}
-
-
 onMounted(() => {
   fetch()
-
-  visibleItems.value = upcomingActivities.value.slice(0, loadMoreCount.value);
 });
 
 watch(() => view.value, () => {
   fetch()
 }, { deep: true })
 
-watch(() => upcomingActivities.value, (newItems) => {
-  visibleItems.value = newItems.slice(0, loadMoreCount.value);
-});
+watch(() => scheduleStore().currentDate, () => {
+  fetch()
+})
 </script>
 
 <style lang="scss" scoped>
