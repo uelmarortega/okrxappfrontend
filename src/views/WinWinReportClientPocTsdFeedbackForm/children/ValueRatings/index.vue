@@ -26,7 +26,6 @@ import { clientableStore } from '@/stores/clientable/clientable';
 import ValueRating from '@/components/atomic-design/molecules/Tsd/ValueRating/index.vue'
 import Model from '@/enum/modules/Model';
 import { coreValueStore } from '@/stores/core_value/core_value';
-import { authStore } from '@/stores/auth';
 
 const props = defineProps({
   winWinReport: {
@@ -45,7 +44,7 @@ const authValueRating = ref<InstanceType<typeof ValueRating>>()
 // computed
 const user = computed(() => userStore().entries.find(i => i.user_id === props.winWinClientPoc.user_id))
 const clientable = computed(() => clientableStore().entries.find(i => i.resource_type === Model.WinWinReport && i.resource_id === props.winWinReport.win_win_report_id))
-const coreValues = computed(() => coreValueStore().entries.filter(i => i.organization_id == (clientable.value?.organization_id || authStore().currentOrganization.organization_id)))
+const coreValues = computed(() => coreValueStore().entries.filter(i => i.organization_id == (clientable.value?.organization_id || props.winWinReport.organization_id)))
 
 onBeforeRouteLeave(async (to, from, next) => {
   if (authValueRating.value?.isUnsaved) {
