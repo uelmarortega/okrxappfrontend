@@ -93,7 +93,7 @@ const props = defineProps({
     default: 'a User'
   },
   excludeUserIds: {
-    type: Object
+    type: Array
   },
   size: {
     type: String,
@@ -112,7 +112,7 @@ const query = computed(() => {
   return {
     search: searchInput.value,
     eager_loads: ['profile'],
-    //make sure there's exception in the backend
+    // //make sure there's exception in the backend
     exceptions: props.excludeUserIds,
     ...props.additionQuery
   }
