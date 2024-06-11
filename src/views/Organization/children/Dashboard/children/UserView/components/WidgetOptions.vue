@@ -1,6 +1,7 @@
 <template>
   <div>
-    <Dropdown dontCloseOnContentClick :align="isAddOption ? 'center' : 'right'" width="[400px]">
+    <Dropdown dontCloseOnContentClick :align="colIndex == 0 ? 'left' : (isAddOption ? 'center' : 'right')"
+      width="[400px]">
       <template #trigger>
         <!-- widget options -->
         <Button class="rounded-md py-[0.4rem]" color="light" size="xs" v-if="!isAddOption">
@@ -98,6 +99,9 @@ const props = defineProps({
   isAddOption: {
     type: Boolean
   },
+  colIndex: {
+    type: Number,
+  }
 })
 
 

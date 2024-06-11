@@ -1,6 +1,9 @@
 <template>
-  <div class="text-base">
-    <span class="text-primary font-bold">{{ `${membersCount}` }}</span> <span class="text-gray-500"> Members</span>
+  <div class="text-base flex items-center w-full" v-tippy="{ content: `${membersCount} Members` }">
+    <span class="text-primary font-bold mr-1">{{ `${membersCount}` }}</span> <span
+      class="text-gray-500 text-ellipsis whitespace-nowrap overflow-hidden">
+      Members
+    </span>
   </div>
 </template>
 

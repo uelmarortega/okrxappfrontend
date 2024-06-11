@@ -8,12 +8,10 @@
         <span class="cursor-pointer text-[12px]">
           <Fa :icon="['fal', 'undo']" class="fa-lg cursor-pointer" />
         </span></Button>
-      <div class="mr-1 z-50">
+      <div class="mr-1">
         <LayoutOptions @layout="changeLayout" :savingLayout="savingLayout" />
       </div>
-      <div class="z-50">
-        <WidgetOptions @widgets="changeWidgets" :savingWidgets="savingWidgets" :form="formWidgets" />
-      </div>
+      <WidgetOptions @widgets="changeWidgets" :savingWidgets="savingWidgets" :form="formWidgets" />
     </div>
   </div>
 
@@ -62,7 +60,7 @@
                 <br>
                 <WidgetOptions @widgets="changeWidgets"
                   @add-widget="(widgetTags, widgetKeys) => addWidgets(colIndex, widgetTags, widgetKeys)"
-                  :savingWidgets="savingWidgets" :form="formWidgets" isAddOption />
+                  :savingWidgets="savingWidgets" :form="formWidgets" isAddOption :colIndex="colIndex" />
               </div>
             </div>
           </div>
