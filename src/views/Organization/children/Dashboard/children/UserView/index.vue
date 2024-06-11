@@ -373,13 +373,13 @@ function addWidgets(colIndex: number, widgetTags: string[], widgetKeys: string[]
 
 async function fetch() {
   isLoading.value = true
-  await dashboardSettingStore().fetchUserDashboardSettings({}).then((data: any) => {
+  await dashboardSettingStore().fetchUserDashboardSettings({ user_id: authStore().user?.user_id, not_paginated: true }).then((data: any) => {
     isLoading.value = false
     //checking if user has setting, if not then save the default
     if (!data) {
       saveDefaultSetting()
     } else {
-      form.value.fill(data)
+      form.value.fill(data[0])
     }
 
     // get widgets from cookies and assign to formWidgets
@@ -393,15 +393,15 @@ async function fetch() {
 
 async function saveDefaultSetting() {
   await dashboardSettingStore().post(form.value).then((data: any) => {
-    form.value.fill(data)
+    form.value.fill(data[0])
 
     const colsString = ref<string>('');
     const extractCols = (node: any): number[] => node.children?.flatMap(extractCols).concat(node.properties?.cols ?? []) || [];
 
-    const layout = JSON.parse(data.layout);
+    const layout = JSON.parse(data[0].layout);
     colsString.value = extractCols(layout).join('-');
 
-    dashboardSettingStore().currentUserSetting = data
+    dashboardSettingStore().currentUserSetting = data[0]
     dashboardSettingStore().currentUserLayout = colsString.value
   })
 }

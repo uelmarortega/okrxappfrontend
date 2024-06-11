@@ -4,7 +4,7 @@
       <div class="space-y-2 bg-white rounded">
         <div class="w-full">
           <!-- @vue-ignore -->
-          <Activities :current_member="current_member" class="py-4" :filter="filter" />
+          <DateActivities :current_member="current_member" class="py-4" :filter="filter" />
         </div>
       </div>
     </Accordion>
@@ -22,7 +22,7 @@ import { scheduleStore } from '@/stores/schedule/schedule'
 import type { User } from '@/types/User/User'
 
 // relative components
-import Activities from './components/index.vue'
+import DateActivities from './components/DateActivities/index.vue'
 import Accordion from '../../Accordion.vue'
 
 defineProps({
