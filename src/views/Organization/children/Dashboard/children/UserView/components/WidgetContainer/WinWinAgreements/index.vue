@@ -56,7 +56,7 @@ onMounted(() => {
       not_paginated: true,
       order_by: 'review_date',
       order_direction: 'desc',
-      limit: true,
+      per_page: 1,
     }
   }).then((data) => {
     nextWinWinReport.value = data.data[0]
