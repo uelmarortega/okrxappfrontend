@@ -66,7 +66,7 @@ import getZonedTimeToUtc from '@/lib/Schedule/GetZonedTimeToUtc';
 
 // relative
 import Popover from '@/views/Organization/children/Calendar/components/CalendarDay/components/CalendarItems/components/CalendarItem/components/Popover/index.vue'
-import MembersListView from '../../../../Members/index.vue'
+import MembersListView from '@/views/Organization/children/Dashboard/children/UserView/components/WidgetContainer/Activities/components/Members/index.vue'
 import IconStatus from '../../IconStatus.vue';
 
 const props = defineProps({
