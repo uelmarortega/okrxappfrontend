@@ -98,7 +98,7 @@ function selectOKRx(item:any){
     form.value.fill(item)
     form.value.okrxable_id = props.okrxableId
     form.value.okrxable_type = props.okrxableType
-    form.value.order = ownOkrxs.value[ownOkrxs.value.length - 1].order + 1 ||  1
+    form.value.order = ownOkrxs.value[ownOkrxs.value.length - 1] ? ownOkrxs.value[ownOkrxs.value.length - 1].order + 1 :  1
     okrxStore()
     .post(form.value)
     .then((data:any) => {
