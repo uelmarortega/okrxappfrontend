@@ -1,13 +1,21 @@
 <template>
-  <div>
+  <div v-if="coreValues.length > 0">
     <div v-if="isAuthReviewer">
       <!-- client POC rating -->
-    <ValueRating v-if="winWinClientPoc && hasWinWinClientPocRating" class="mb-3" readOnly :user="winWinClientPocUser" :raterId="winWinClientPoc.win_win_client_poc_id" raterType="win_win_client_poc" :winWinReport="winWinReport" :winWinClientPoc="winWinClientPoc" />
-    
+      <ValueRating v-if="winWinClientPoc && hasWinWinClientPocRating" class="mb-3" readOnly
+        :organizationId="clientable?.organization_id" :user="winWinClientPocUser"
+        :raterId="winWinClientPoc.win_win_client_poc_id" raterType="win_win_client_poc" :winWinReport="winWinReport"
+        :winWinClientPoc="winWinClientPoc" />
+
       <ValueRating readOnly notExpanded notDisplayedWithoutResponse class="mb-3" v-for="user in relevantUsers"
-        :key="user.user_id" :user="user" :winWinReport="winWinReport" :raterId="user.user_id" raterType="user" />
+        :organizationId="clientable?.organization_id" :key="user.user_id" :user="user" :winWinReport="winWinReport"
+        :raterId="user.user_id" raterType="user" />
     </div>
-    <ValueRating ref="authValueRating" class="mb-3" v-if="auth" :user="auth" :winWinReport="winWinReport" :raterId="auth.user_id" raterType="user" />
+    <ValueRating ref="authValueRating" class="mb-3" v-if="auth" :organizationId="clientable?.organization_id"
+      :user="auth" :winWinReport="winWinReport" :raterId="auth.user_id" raterType="user" />
+  </div>
+  <div v-else>
+    <p class="text-center text-gray-500 mt-9">No core values found for this organization yet.</p>
   </div>
 </template>
 
@@ -27,6 +35,9 @@ import { winWinClientPocStore } from '@/stores/win_win/win_win_client_poc';
 
 // common components
 import ValueRating from '@/components/atomic-design/molecules/Tsd/ValueRating/index.vue'
+import Model from '@/enum/modules/Model';
+import { clientableStore } from '@/stores/clientable/clientable';
+import { coreValueStore } from '@/stores/core_value/core_value';
 
 const props = defineProps({
   winWinReport: {
@@ -56,6 +67,8 @@ const relevantUsers = computed(() => userStore().entries
 )
 const winWinClientPoc = computed(() => winWinClientPocStore().entries.find(i => i.win_win_report_id == props.winWinReport.win_win_report_id))
 const winWinClientPocUser = computed(() => userStore().entries.find(i => i.user_id === winWinClientPoc.value?.user_id))
+const clientable = computed(() => clientableStore().entries.find(i => i.resource_type === Model.WinWinReport && i.resource_id === props.winWinReport.win_win_report_id))
+const coreValues = computed(() => coreValueStore().entries.filter(i => i.organization_id == (clientable.value?.organization_id || authStore().currentOrganization.organization_id)))
 const hasWinWinClientPocRating = computed(() => {
   if (!winWinClientPoc.value) return false
 

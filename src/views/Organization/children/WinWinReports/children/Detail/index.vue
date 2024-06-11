@@ -45,7 +45,7 @@
                     </div>
                     <div class="flex-1 p-3 border-r">
                       <span class="text-gray-500"> Client: </span>
-                      <span class="font-semibold"> GoTeam Inc. </span>
+                      <div class="font-semibold">{{client.name || 'GoTeam Inc.'}}</div>
                     </div>
                     <div class="flex-1 p-3">
                       <span class="text-gray-500"> Employment Start Date: </span>
@@ -153,6 +153,9 @@ import SessionControls from './components/SessionControls/index.vue'
 import CompleteWinWinVue from './components/CompleteWinWin.vue'
 // @ts-ignore
 import ExportMacro from './components/Export/index.vue'
+import { clientableStore } from '@/stores/clientable/clientable'
+import { organizationStore } from '@/stores/organization/organization'
+import Model from '@/enum/modules/Model'
 
 // states
 const isLoaded = ref(false)
@@ -178,6 +181,8 @@ const role = computed(() => {
     return usePermission().isAdmin() ? 'observer' : null
   }
 })
+const clientable = computed(() => clientableStore().entries.find(i => i.resource_type === Model.WinWinReport && i.resource_id === winWinReport.value?.win_win_report_id))
+const client = computed(() => organizationStore().entries.find(i => i.organization_id === (clientable.value?.organization_id || winWinReport.value?.organization_id)))
 
 // methods
 function fetch() {
