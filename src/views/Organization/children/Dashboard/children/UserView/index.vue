@@ -374,7 +374,7 @@ async function fetch() {
   await dashboardSettingStore().fetchUserDashboardSettings({ user_id: authStore().user?.user_id, not_paginated: true }).then((data: any) => {
     isLoading.value = false
     //checking if user has setting, if not then save the default
-    if (!data) {
+    if (!data[0]) {
       saveDefaultSetting()
     } else {
       form.value.fill(data[0])
@@ -391,15 +391,16 @@ async function fetch() {
 
 async function saveDefaultSetting() {
   await dashboardSettingStore().post(form.value).then((data: any) => {
-    form.value.fill(data[0])
+    form.value.fill(data)
 
     const colsString = ref<string>('');
     const extractCols = (node: any): number[] => node.children?.flatMap(extractCols).concat(node.properties?.cols ?? []) || [];
 
-    const layout = JSON.parse(data[0].layout);
+    const layout = JSON.parse(data.layout);
+
     colsString.value = extractCols(layout).join('-');
 
-    dashboardSettingStore().currentUserSetting = data[0]
+    dashboardSettingStore().currentUserSetting = data
     dashboardSettingStore().currentUserLayout = colsString.value
   })
 }
