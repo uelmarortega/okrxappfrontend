@@ -3,7 +3,7 @@
     <Accordion title="Attendances">
       <div class="space-y-2 bg-white rounded">
         <div class="w-full">
-          <Attendances :current_member="current_member" :attendances="attendances" :isLoading="isLoading"
+          <AttendanceModule :current_member="current_member" :attendances="attendances" :isLoading="isLoading"
             @view="filterView" class="py-4" />
         </div>
       </div>
@@ -33,7 +33,7 @@ import { scheduleStore } from '@/stores/schedule/schedule';
 import type { User } from '@/types/User/User'
 
 // relative components
-import Attendances from './components/index.vue'
+import AttendanceModule from './components/AttendanceModule/index.vue'
 import Accordion from '../../Accordion.vue'
 
 defineProps({

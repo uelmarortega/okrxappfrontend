@@ -35,12 +35,21 @@
             <div class="flex mb-4 text-gray-600 text-base">
 
               <div class="pr-4">
-                <div class="flex items-center">
+                <div class="hidden lg:inline xl:hidden 2xl:inline scoreboard-selection">
+                  <div class="flex items-center">
+                    <Checkbox v-model="selectedOptions.reference" :value="true" :label="'Reference'" class="mr-4" />
+                    <Checkbox v-model="selectedOptions.team" :value="true" :label="'Team'" class="mr-4" />
+                    <Checkbox v-model="selectedOptions.individual" :value="true" :label="'Individual'" class="mr-4" />
+                  </div>
+                </div>
+                <div class="hidden lg:hidden xl:inline 2xl:hidden scoreboard-selection">
                   <Checkbox v-model="selectedOptions.reference" :value="true" :label="'Reference'" class="mr-4" />
-                  <Checkbox v-model="selectedOptions.team" :value="true" :label="'Team'" class="mr-4" />
+                  <Checkbox v-model="selectedOptions.team" :value="true" :label="'Team'" class="mr-4 my-1" />
                   <Checkbox v-model="selectedOptions.individual" :value="true" :label="'Individual'" class="mr-4" />
                 </div>
               </div>
+
+
             </div>
             <div v-if="isActiveHuddleLoad || isSelectedLoading">
               <PerfectScrollbar class="h-full">

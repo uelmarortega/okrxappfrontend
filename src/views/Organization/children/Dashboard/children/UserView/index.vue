@@ -8,12 +8,10 @@
         <span class="cursor-pointer text-[12px]">
           <Fa :icon="['fal', 'undo']" class="fa-lg cursor-pointer" />
         </span></Button>
-      <div class="mr-1 z-50">
+      <div class="mr-1">
         <LayoutOptions @layout="changeLayout" :savingLayout="savingLayout" />
       </div>
-      <div class="z-50">
-        <WidgetOptions @widgets="changeWidgets" :savingWidgets="savingWidgets" :form="formWidgets" />
-      </div>
+      <WidgetOptions @widgets="changeWidgets" :savingWidgets="savingWidgets" :form="formWidgets" />
     </div>
   </div>
 
@@ -62,7 +60,7 @@
                 <br>
                 <WidgetOptions @widgets="changeWidgets"
                   @add-widget="(widgetTags, widgetKeys) => addWidgets(colIndex, widgetTags, widgetKeys)"
-                  :savingWidgets="savingWidgets" :form="formWidgets" isAddOption />
+                  :savingWidgets="savingWidgets" :form="formWidgets" isAddOption :colIndex="colIndex" />
               </div>
             </div>
           </div>
@@ -373,13 +371,13 @@ function addWidgets(colIndex: number, widgetTags: string[], widgetKeys: string[]
 
 async function fetch() {
   isLoading.value = true
-  await dashboardSettingStore().fetchUserDashboardSettings({}).then((data: any) => {
+  await dashboardSettingStore().fetchUserDashboardSettings({ user_id: authStore().user?.user_id, not_paginated: true }).then((data: any) => {
     isLoading.value = false
     //checking if user has setting, if not then save the default
-    if (!data) {
+    if (!data[0]) {
       saveDefaultSetting()
     } else {
-      form.value.fill(data)
+      form.value.fill(data[0])
     }
 
     // get widgets from cookies and assign to formWidgets
@@ -399,6 +397,7 @@ async function saveDefaultSetting() {
     const extractCols = (node: any): number[] => node.children?.flatMap(extractCols).concat(node.properties?.cols ?? []) || [];
 
     const layout = JSON.parse(data.layout);
+
     colsString.value = extractCols(layout).join('-');
 
     dashboardSettingStore().currentUserSetting = data

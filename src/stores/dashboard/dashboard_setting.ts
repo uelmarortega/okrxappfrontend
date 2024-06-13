@@ -3,8 +3,6 @@ import { defineStore } from 'pinia'
 import axios from 'axios'
 import { ref } from 'vue'
 
-import { authStore } from '@/stores/auth'
-
 export const dashboardSettingStore = defineStore('dashboard_setting', () => {
 
   const currentUserSetting = ref(null)
@@ -24,17 +22,19 @@ export const dashboardSettingStore = defineStore('dashboard_setting', () => {
   */
   function fetchUserDashboardSettings(params: any) {
     return new Promise((resolve, reject) => {
-      axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/users/${authStore().user?.user_id}/dashboard_setting`, { params })
+      axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/dashboard_settings`, { params })
         .then(({ data: { data } }: any) => {
           if (data) {
-            currentUserSetting.value = data
+            currentUserSetting.value = data[0]
 
             //save the cols data here
             const colsString = ref<string>('');
             const extractCols = (node: any): number[] =>
               node.children?.flatMap(extractCols).concat(node.properties?.cols ?? []) || [];
 
-            const layout = JSON.parse(data.layout);
+            const layoutString = data[0]?.layout;
+            const layout = layoutString ? JSON.parse(layoutString) : {};
+
             colsString.value = extractCols(layout).join('-');
 
             currentUserLayout.value = colsString.value
