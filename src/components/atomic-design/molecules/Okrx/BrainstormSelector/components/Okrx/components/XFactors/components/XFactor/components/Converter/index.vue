@@ -1,5 +1,5 @@
 <template>
-  <button @click="show" v-tippy="'Covert to Scoreboard'">
+  <button @click="show" v-tippy="'Convert to Scoreboard'">
     <ScoreboardIcon />
   </button>
   <Modal ref="modal">
@@ -13,10 +13,7 @@
           <div class="col-span-1 py-3 font-semibold">Objective/KR1</div>
           <div class="col-span-4">
             <div class="border rounded mb-2">
-              <div
-                class="flex items-center"
-                :class="{ 'border-b': parentOkrx.key_result_statement }"
-              >
+              <div class="flex items-center" :class="{ 'border-b': parentOkrx.key_result_statement }">
                 <div class="pl-3">
                   <ObjectiveIcon />
                 </div>
@@ -59,46 +56,28 @@
             <div class="grid grid-cols-5 gap-4 mt-3">
               <div class="col-span-1 py-3 font-semibold">XFactor Statement</div>
               <div class="col-span-4">
-                <FormInput
-                  inputClass="text-sm"
-                  :form="form"
-                  field="xfactor_statement"
-                  placeholder="e.g Lead Outbound Calls"
-                />
+                <FormInput inputClass="text-sm" :form="form" field="xfactor_statement"
+                  placeholder="e.g Lead Outbound Calls" />
               </div>
             </div>
             <div class="grid grid-cols-5 gap-4 mt-3">
               <div class="col-span-1 py-3">Verb</div>
               <div class="col-span-4">
-                <FormInput
-                  inputClass="text-sm"
-                  :form="form"
-                  field="action"
-                  placeholder="e.g Deliver"
-                />
+                <FormInput inputClass="text-sm" :form="form" field="action" placeholder="e.g Deliver" />
               </div>
             </div>
             <Quantity :form="form" />
             <div class="grid grid-cols-5 gap-4 mt-3">
               <div class="col-span-1 py-3">To Measure</div>
               <div class="col-span-4">
-                <FormInput
-                  inputClass="text-sm"
-                  :form="form"
-                  field="measure"
-                  placeholder="e.g outbound calls"
-                />
+                <FormInput inputClass="text-sm" :form="form" field="measure" placeholder="e.g outbound calls" />
               </div>
             </div>
             <div class="grid grid-cols-5 gap-4 mt-3">
               <div class="col-span-1 py-3">Quality</div>
               <div class="col-span-4">
-                <FormInput
-                  inputClass="text-sm"
-                  :form="form"
-                  field="quality"
-                  placeholder="e.g using the latest matrix"
-                />
+                <FormInput inputClass="text-sm" :form="form" field="quality"
+                  placeholder="e.g using the latest matrix" />
               </div>
             </div>
             <Consistency :form="form" />

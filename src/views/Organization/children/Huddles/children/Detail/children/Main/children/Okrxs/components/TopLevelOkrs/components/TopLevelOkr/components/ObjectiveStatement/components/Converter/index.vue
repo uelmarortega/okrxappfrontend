@@ -1,26 +1,18 @@
 <template>
-  <button @click="show" v-tippy="'Covert to Scoreboard'">
+  <button @click="show" v-tippy="'Convert to Scoreboard'">
     <ScoreboardIcon />
   </button>
   <Modal ref="modal">
-    <form
-      @submit.prevent="saveAsDraft"
-      @keydown="form.onKeydown($event)"
-      class="w-[1100px] bg-white rounded"
-    >
+    <form @submit.prevent="saveAsDraft" @keydown="form.onKeydown($event)" class="w-[1100px] bg-white rounded">
       <div class="flex items-center border-b relative">
         <div class="absolute px-3">
           <ObjectiveIcon v-tippy="'Objective'" />
         </div>
-        <input
-          v-model="form.objective_statement"
-          type="text"
+        <input v-model="form.objective_statement" type="text"
           :class="form.errors.any() ? '!border-danger focus:ring-red-500' : ''"
           @keydown="form.errors.clear('objective_statement')"
           class="bg-gray-50 border-0 text-gray-900 rounded-t block w-full py-3 px-10"
-          placeholder="Type your Objective here"
-          required
-        />
+          placeholder="Type your Objective here" required />
         <button type="button" class="absolute right-[0px] ml-auto px-3" @click="hide">
           <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" />
         </button>
@@ -41,34 +33,20 @@
             <div class="grid grid-cols-5 gap-4 mt-3">
               <div class="col-span-1 py-3">Key Result Statement</div>
               <div class="col-span-4">
-                <FormInput
-                  inputClass="text-sm"
-                  :form="form"
-                  field="key_result_statement"
-                  placeholder="Enter Key Result Statement"
-                />
+                <FormInput inputClass="text-sm" :form="form" field="key_result_statement"
+                  placeholder="Enter Key Result Statement" />
               </div>
             </div>
             <div class="grid grid-cols-5 gap-4 mt-3">
               <div class="col-span-1 py-3">Action</div>
               <div class="col-span-4">
-                <FormInput
-                  inputClass="text-sm"
-                  :form="form"
-                  field="action"
-                  placeholder="e.g Increase"
-                />
+                <FormInput inputClass="text-sm" :form="form" field="action" placeholder="e.g Increase" />
               </div>
             </div>
             <div class="grid grid-cols-5 gap-4 mt-3">
               <div class="col-span-1 py-3">To Measure</div>
               <div class="col-span-4">
-                <FormInput
-                  inputClass="text-sm"
-                  :form="form"
-                  field="measure"
-                  placeholder="e.g Sales"
-                />
+                <FormInput inputClass="text-sm" :form="form" field="measure" placeholder="e.g Sales" />
               </div>
             </div>
             <Quantity :form="form" />
