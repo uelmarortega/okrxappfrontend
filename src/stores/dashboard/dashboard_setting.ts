@@ -32,7 +32,9 @@ export const dashboardSettingStore = defineStore('dashboard_setting', () => {
             const extractCols = (node: any): number[] =>
               node.children?.flatMap(extractCols).concat(node.properties?.cols ?? []) || [];
 
-            const layout = JSON.parse(data[0].layout);
+            const layoutString = data[0]?.layout;
+            const layout = layoutString ? JSON.parse(layoutString) : {};
+
             colsString.value = extractCols(layout).join('-');
 
             currentUserLayout.value = colsString.value
