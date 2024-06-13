@@ -70,7 +70,8 @@ const overallCumulativeTarget = computed(() =>
   useOkrxCumulative().getOverallCumulativeTarget(props.okrx, okrxWaypoints.value)
 )
 const toleranceClasses = computed(() => {
-  const tolerance = useOkrxTolerance().getCumulativeTolerance(
+  const tolerance = useOkrxTolerance().getTolerance(
+    props.okrx,
     cumulativeProgress.value,
     waypointTarget.value
   )

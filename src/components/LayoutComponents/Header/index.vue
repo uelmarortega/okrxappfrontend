@@ -7,8 +7,7 @@
       <!-- <button class="text-gray-600 cursor-pointer border-none outline-none hover:text-blue-500 mx-2" data-prodcamp-changelog v-b-tooltip.hover.bottom="'What\'s New'">
         <Fa :icon="['fal', 'bullhorn']" />
       </button> -->
-      <button class="text-gray-600 cursor-pointer border-none outline-none hover:text-blue-500 mx-2" @click="openFeedbackWidget"
-        v-b-tooltip.hover.bottom="'Share Feedback'">
+      <button class="text-gray-600 cursor-pointer border-none outline-none hover:text-blue-500 mx-2" @click="openFeedbackWidget">
         <Fa :icon="['fal', 'comment-alt-smile']" />
       </button>
       <div class="mx-2 mr-5">

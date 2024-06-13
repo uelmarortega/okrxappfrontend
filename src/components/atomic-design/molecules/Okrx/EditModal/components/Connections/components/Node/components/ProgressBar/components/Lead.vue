@@ -59,7 +59,8 @@ const progressPercentage = computed(() => {
   return useOkrxProgress().getPercentage(cumulativeProgress.value, overallCumulativeTarget.value)
 })
 const toleranceClasses = computed(() => {
-  const tolerance = useOkrxTolerance().getCumulativeTolerance(
+  const tolerance = useOkrxTolerance().getTolerance(
+    props.okrx,
     cumulativeProgress.value,
     waypointTarget.value
   )

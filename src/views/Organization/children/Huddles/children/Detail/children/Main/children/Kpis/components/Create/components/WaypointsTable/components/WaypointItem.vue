@@ -18,13 +18,13 @@
       </div>
     </td>
     <td class="border-r border-b">
-      <div v-b-tooltip.hover :title="!form.target_date ? 'Date is required' : ''">
+      <div :title="!form.target_date ? 'Date is required' : ''">
         <input v-model="form.value" type="number" class="text-center" :class="'inputV_' + form.target_date"
           @click="focusEventHandler(form.target_date)" @mouseup="blurEventHandler(form.target_date)">
       </div>
     </td>
     <td class="border-b">
-      <div v-b-tooltip.hover :title="!form.target_date ? 'Date is required' : ''">
+      <div :title="!form.target_date ? 'Date is required' : ''">
         <input v-model="form.target_value" type="number" class="text-center" :class="'inputT_' + form.target_date"
           @click="focusEventHandler(form.target_date)" @mouseup="blurEventHandler(form.target_date)">
       </div>

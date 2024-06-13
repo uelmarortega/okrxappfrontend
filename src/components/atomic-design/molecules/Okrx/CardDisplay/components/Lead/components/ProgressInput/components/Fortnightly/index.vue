@@ -119,7 +119,7 @@ const currentValue = computed(() => {
   currentOkrxEntries.value.forEach((entry: OkrxEntry) => {
     total += useFloat().customParseFloat(entry.value)
   })
-  return total
+  return useFloat().customParseFloat(total)
 })
 const currentTargetValue = computed(() =>
   useOkrxTargetValue().getCurrentTargetValue(props.okrx, props.currentWaypoint)
