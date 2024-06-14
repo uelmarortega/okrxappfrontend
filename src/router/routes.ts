@@ -1089,7 +1089,6 @@ export default <RouteRecordRaw[]>[
         name: 'reporting',
         meta: { label: 'Reports' },
         component: () => import('@/views/Organization/children/Reports/index.vue'),
-        redirect: { name: 'reporting.huddle' },
         children: [
           {
             path: 'huddle',

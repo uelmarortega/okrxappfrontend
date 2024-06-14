@@ -1,5 +1,5 @@
 <template>
-  <button @click="show" v-tippy="'Covert to Scoreboard'">
+  <button @click="show" v-tippy="'Convert to Scoreboard'">
     <ScoreboardIcon />
   </button>
   <Modal ref="modal">

@@ -56,6 +56,7 @@ const menuItems = ref<{ name: String; link: String; fields: Array<string> }[]>([
       'frequency',
       'frequency_number',
       'frequency_days',
+      'frequency_on',
       'start_time',
       'end_time',
       'enable_reminder',
@@ -127,6 +128,7 @@ const form: any = ref(
     is_recurring: true,
     frequency: 'week',
     frequency_number: 1,
+    frequency_on: null,
     frequency_days: [
       { alias: 'M', name: 'Monday', day_of_week: 'day-2' },
       { alias: 'T', name: 'Tuesday', day_of_week: 'day-3' },
