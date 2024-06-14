@@ -54,7 +54,7 @@
           <RadioGroup v-model="form.client_poc_is_existing_user" :options="clientPocOptions" name="client_poc_options" />
         </div>
         <SearchSelect v-if="form.client_poc_is_existing_user" ref="clientPocUser" id="client_poc_user" label="Team Member" @selectedItem="form.client_poc_user_id = $event.user_id"
-            @clearItem="form.client_poc_user_id = null" :form="form" field="client_poc_user_id" />
+            @clearItem="form.client_poc_user_id = null" :form="form" field="client_poc_user_id" :additionQuery="userSelectQuery" />
         <div class="flex flex-col gap-y-4" v-if="!form.client_poc_is_existing_user">
           <div class="flex gap-x-6">
             <div class="w-full">
@@ -135,6 +135,11 @@ const route = useRoute()
 // computed
 const winWinReport = computed(() => winWinReportStore().entries.find(i => i.win_win_report_id === Number(route.params.win_win_report_id)))
 const tsdFeedbackForms = computed(() => tsdFeedbackFormStore().entries.filter(i => i.tsd_feedback_id === winWinReport.value?.tsd_feedback_id))
+const userSelectQuery = computed(() => {
+  return {
+    include_with_client_id: props.form.client_id
+  }
+})
 
 function handleAddTeamMembers(users: User[]) {
   users.map((user) => {
