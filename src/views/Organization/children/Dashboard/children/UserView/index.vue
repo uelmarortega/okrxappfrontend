@@ -407,6 +407,13 @@ async function saveDefaultSetting() {
 
 function restoreDefault() {
   form.value.layout = originalLayoutAndWidget.value.layout
+
+  // Set all formWidgets values to true
+  Object.keys(formWidgets.value).forEach(key => {
+    formWidgets.value[key] = true;
+  });
+
+  // Save the merged data in the cookie
   Cookies.remove('available_widgets');
   changeLayout('3-6-3')
 }

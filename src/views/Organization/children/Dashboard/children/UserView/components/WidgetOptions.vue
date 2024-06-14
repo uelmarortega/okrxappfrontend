@@ -21,8 +21,6 @@
         <div class="w-[400px] layout-options mx-auto">
           <div class="border-b p-3 pb-5">
             <p class="mb-4 text-gray-800 text-center text-[16px] font-medium">Available Widgets</p>
-
-
             <div class="relative px-3 mb-4">
 
               <div class="flex items-center border border-gray-300 rounded mb-2 p-2" v-if="isAddOption">
@@ -177,6 +175,11 @@ function saveWidget() {
     if (selectedKeys.value.length > 0) {
       emits('addWidget', selectedTags.value, selectedKeys.value);
     }
+
+    setTimeout(() => {
+      selectedTags.value = []
+      selectedKeys.value = []
+    }, 100)
   }
 }
 
