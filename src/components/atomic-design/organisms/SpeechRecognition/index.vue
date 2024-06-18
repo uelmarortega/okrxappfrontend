@@ -98,14 +98,15 @@ function initializeSpeechRecognition() {
       // @ts-ignore
         if(navigator?.userAgent?.platform === 'macOS' && browser?.name === 'chrome'){
           if(interimTranscript.value.length === 0){
-       
             originalValue.value = target.value.value
           }else{
             target.value.value = originalValue.value + ' '+interimTranscript.value
           }
         }else{
-          target.value.value =  originalValue.value + ' '+interimTranscript.value
+         
+          target.value.value =  finalTranscript.value + ' '+interimTranscript.value
         }
+       
            target.value.dispatchEvent(new CustomEvent('input'))
       }
     }
