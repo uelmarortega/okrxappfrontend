@@ -130,6 +130,7 @@ function fetch() {
         okrx_displayable_type: props.okrxDisplayableType,
         type: props.okrxDisplayType,
         eager_loads: ['okrx.okrxEntries', 'okrx.okrxWaypoints'],
+        nested_with_counts: ['okrx.unreadChats'],
         owner_id: props.ownerId,
         not_paginated: true
       },

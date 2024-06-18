@@ -90,9 +90,9 @@ function setFormCurrentVal() {
   const converted_value = useStringMath().stringMath(formCurrentVal.value)
   if (converted_value) {
     if (currentOkrxEntry.value) {
-      form.value.value = converted_value - (props.currentValue - currentOkrxEntry.value.value)
+      form.value.value = (converted_value - (props.currentValue - currentOkrxEntry.value.value)).toFixed(2)
     } else {
-      form.value.value = converted_value - props.currentValue
+      form.value.value = (converted_value - props.currentValue).toFixed(2)
     }
     return true
   }

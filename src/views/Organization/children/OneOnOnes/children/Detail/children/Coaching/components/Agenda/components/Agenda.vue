@@ -12,7 +12,7 @@
       </div>
 
     </div>
-    <button v-b-tooltip.hover title="Remove Agenda" @click="handleDelete" class="bg-red-500 rounded-full  remove-btn">
+    <button title="Remove Agenda" @click="handleDelete" class="bg-red-500 rounded-full  remove-btn">
       <Fa :icon="['fal', 'times']" class="text-white" />
     </button>
   </div>

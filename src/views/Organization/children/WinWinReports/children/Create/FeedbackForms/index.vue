@@ -27,7 +27,8 @@
         <div class="flex space-x-4">
           <RadioGroup v-model="form.client_poc_is_existing_user" :options="clientPocOptions" name="client_poc_options" />
         </div>
-        <UserSearchSelect v-if="form.client_poc_is_existing_user" id="client_poc_user"
+        <SearchSelect v-if="form.client_poc_is_existing_user" id="client_poc_user"
+          :additionQuery="winWinClientPocQuery"
           @selected-item="form.client_poc_user_id = $event.user_id" @clearItem="form.client_poc_user_id = null"
           label="Team Member" useSlot>
           <template v-slot:default="item">
@@ -38,7 +39,7 @@
               {{ item.profile.full_name }}
             </div>
           </template>
-        </UserSearchSelect>
+        </SearchSelect>
         <div class="flex flex-col gap-y-4" v-if="!form.client_poc_is_existing_user">
           <div class="flex gap-x-6">
             <div class="w-full">
@@ -82,7 +83,7 @@ import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import YesNoToggle from '@/components/atomic-design/atoms/YesNoToggle.vue'
 import RadioGroup from '@/components/atomic-design/molecules/RadioGroup.vue'
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
-import UserSearchSelect from '@/components/atomic-design/molecules/UserSearchSelect/index.vue'
+import SearchSelect from '@/components/atomic-design/molecules/User/SearchSelect.vue'
 import FeedbackForm from './components/FeedbackForm.vue'
 
 //types
@@ -99,10 +100,18 @@ const props = defineProps({
 })
 
 const clientPocOptions = [
-  { text: 'HBA User', value: true },
+  { text: 'OKRx.app User', value: true },
   { text: 'Guest User', value: false }
 ]
 
+const winWinClientPocQuery = computed(() => {
+  let query: any = {}
+  if (props.form.client_id) {
+    query.include_with_client_id = props.form.client_id
+  }
+
+  return query
+})
 const tsdFeedbackForms = computed(() => {
   return props.form.templates.find((template: { tsd_feedback_id: number }) => template.tsd_feedback_id.toString() == props.form.tsd_feedback_id)?.tsd_feedback_forms
 })

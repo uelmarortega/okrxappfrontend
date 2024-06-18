@@ -74,7 +74,8 @@ const tolerance = computed(() => {
         (total, okrxEntry) => total + okrxEntry.value,
         0
       )
-      _tolerance = useOkrxTolerance().getCumulativeTolerance(
+      _tolerance = useOkrxTolerance().getTolerance(
+        props.okrx,
         total_progress,
         props.okrxWaypoint.value
       )
@@ -90,7 +91,7 @@ const tolerance = computed(() => {
 })
 const toleranceClasses = computed(() =>
   tolerance.value !== null
-    ? useOkrxTolerance().getToleranceClasses(props.okrx, tolerance.value || 0, true).bg_class
+    ? useOkrxTolerance().getToleranceClasses(props.okrx, tolerance.value || 0).bg_class
     : ''
 )
 </script>

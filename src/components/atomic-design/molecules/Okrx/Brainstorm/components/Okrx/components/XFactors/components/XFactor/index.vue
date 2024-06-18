@@ -9,7 +9,7 @@
       <div class="options absolute right-[10px] top-2">
         <div class="flex space-x-3">
           <Converter :okrx="okrx" v-if="showConvertButton" />
-          <Comments :okrx="okrx"/>
+          <Comments :okrx="okrx" @showComments="$emit('handleShowComments')"/>
           <Options ref="options" @restored="$emit('restored')" :okrx="okrx" />
         </div>
       </div>
@@ -36,6 +36,7 @@ import Options from './components/Options.vue'
 import Converter from './components/Converter/index.vue'
 import Comments from '../../../ObjectiveStatement/components/Comments/index.vue'
 import XFactorStatement from './components/XFactorStatement.vue'
+import { okrxStore } from '@/stores/okrx/okrx'
 
 const props = defineProps({
   okrx: {
@@ -62,6 +63,7 @@ const paddingRight = computed(() => {
 
   return padding
 })
+const xpactor = computed(() => okrxStore().entries.find(i => i.okrx_id == 36397))
 </script>
 <style scoped lang="scss">
 .xfactor {

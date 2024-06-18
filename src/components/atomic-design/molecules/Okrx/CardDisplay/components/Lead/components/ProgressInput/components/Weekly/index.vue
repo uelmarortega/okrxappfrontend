@@ -80,7 +80,7 @@ const tooltipContent = computed(() => {
     end_date,
     'MMMM d'
   )}</div>
-    <div class='text-sm'>Current Target: ${useOkrxMeasurementType().getValueWithMeasurementTypeStr(
+    <div class='text-sm'>Current Target: ${props.okrx.frequency != null ? props.okrx.operator : ''}${useOkrxMeasurementType().getValueWithMeasurementTypeStr(
       props.okrx.measurement_type,
       currentTargetValue.value
     )}</div>
@@ -123,8 +123,7 @@ const currentTargetProgress = computed(() =>
 const toleranceClasses = computed(() =>
   useOkrxTolerance().getToleranceClasses(
     props.okrx,
-    useOkrxTolerance().getCumulativeTolerance(currentValue.value, currentTargetValue.value),
-    true
+    useOkrxTolerance().getTolerance(props.okrx, currentValue.value, currentTargetValue.value),
   )
 )
 </script>
