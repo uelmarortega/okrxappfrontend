@@ -6,6 +6,7 @@
     :sessionableId="oneOnOne.one_on_one_id"
     sessionableType="one_on_one"
     isOneSessionPerDay
+    isChatDisabled
     sessionName="1on1"
   />
 </template>
