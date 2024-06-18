@@ -3,6 +3,7 @@ import { defineStore } from 'pinia'
 
 // types
 import type { Clientable } from '@/types/Clientable/Clientable'
+import { organizationStore } from '../organization/organization'
 
 export const clientableStore = defineStore('clientable', () => {
   const crud = useCrud({
@@ -11,7 +12,11 @@ export const clientableStore = defineStore('clientable', () => {
       path: 'clientables'
     },
     allowComplexProps: false,
-    seedRelatedModels: null
+    seedRelatedModels: (clientable) => {
+      if (clientable.client) {
+        organizationStore().insert(clientable.client)
+      }
+    }
   })
 
   return {

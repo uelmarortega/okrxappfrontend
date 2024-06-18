@@ -129,6 +129,9 @@ const props = defineProps({
     type: String,
     required: true
   },
+  organizationId: {
+    type: Number,
+  },
 })
 
 // refs
@@ -142,7 +145,7 @@ const form = ref(new Form({
 }))
 
 // computed
-const coreValues = computed(() => coreValueStore().entries.sort((a, b) => a.sort - b.sort))
+const coreValues = computed(() => coreValueStore().entries.filter(i => i.organization_id == (props.organizationId || props.winWinReport.organization_id)).sort((a, b) => a.sort - b.sort))
 const errors = computed(() => coreValues.value.filter((i) => form.value.core_values.find((j: any) => j.core_value_id == i.core_value_id && j.value == null)).map(i => ({ title: i.title })))
 const userResponses = computed(() => coreValueRatingStore().entries.filter(i => i.core_value_ratingable_id == props.winWinReport.win_win_report_id && i.core_value_ratingable_type == 'win_win_report' && i.rater_id == props.raterId && i.rater_type == props.raterType))
 const formattedRespondedAt = computed(() => {

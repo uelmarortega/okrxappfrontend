@@ -250,6 +250,7 @@ function fetchWinWin() {
         form.value.update({
           client: win_win_report.win_win_report_client.client,
           client_id: win_win_report.win_win_report_client.organization_id,
+          client_data_sharing: win_win_report.win_win_report_client.client_data_sharing == 'all-info'
         })
       }
 
@@ -299,6 +300,8 @@ function handleSubmit(initiate = false) {
   } else {
     form.value.status = 'draft'
   }
+
+  form.value.client_data_sharing = form.value.client_data_sharing ? 'all-info' : null
 
   winWinReportStore()
     .patch(

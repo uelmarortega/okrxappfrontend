@@ -61,7 +61,7 @@
             <WinWinParticipants :winWin="row" :participantId="row.user_id" />
           </td>
           <td class="border-r border-b text-base py-2 px-4">{{ row.review_type }}</td>
-          <td class="border-r border-b text-base py-2 px-4">{{ row.tsd_feedback.name }}</td>
+          <td class="border-r border-b text-base py-2 px-4">{{ row.tsd_feedback?.name }}</td>
           <td class="border-r border-b text-base py-2 px-4">
             <WinWinParticipants :winWin="row" :participantId="row.facilitator_id" />
           </td>
