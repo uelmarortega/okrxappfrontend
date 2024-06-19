@@ -19,8 +19,6 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { detect } from 'detect-browser'
-
 import { computed,onMounted,ref } from 'vue'
 import jQuery from 'jquery';
 import {useToast} from 'vue-toast-notification';
@@ -94,18 +92,11 @@ function initializeSpeechRecognition() {
       }
 
       if(inProgress.value){
-        const browser = detect()  
-      // @ts-ignore
-        if(navigator?.userAgent?.platform === 'macOS' && browser?.name === 'chrome'){
           if(interimTranscript.value.length === 0){
-            originalValue.value = target.value.value
+                originalValue.value = target.value.value
           }else{
             target.value.value = originalValue.value + ' '+interimTranscript.value
           }
-        }else{
-         
-          target.value.value =  finalTranscript.value + ' '+interimTranscript.value
-        }
        
            target.value.dispatchEvent(new CustomEvent('input'))
       }
