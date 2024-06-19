@@ -14,6 +14,9 @@
       <div class="mx-2">
         <Notification />
       </div>
+      <div class="pr-5">
+        <GeneralNotes/>
+      </div>
       <div class="profile-setting-info">
         <h6 class="font-bold text-right capitalize text-gray-700">{{ auth.profile?.full_name }}</h6>
         <p class="text-right text-sm font-semibold text-gray-500">{{ auth.profile?.role }}</p>
@@ -36,6 +39,7 @@ import _Prodcamp from '@/lib/Prodcamp';
 import UserDropdown from './components/UserDropdown.vue'
 import AppLauncher from './components/AppLauncher/index.vue'
 import Notification from './components/Notification/index.vue'
+import GeneralNotes from './components/GeneralNotes/index.vue'
 
 const auth = computed(() => authStore().user)
 

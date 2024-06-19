@@ -66,7 +66,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref, watch, onBeforeMount } from 'vue'
+import { computed, ref, watch, onBeforeMount, onMounted } from 'vue'
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 
 // composables
@@ -114,6 +114,8 @@ const huddleUsers = computed(() =>
   huddleUserStore().entries.filter((i: any) => i.huddle_id == props.macroableId).sort((a: any, b: any) => a.order - b.order)
 )
 
+const redirectedFromGeneralNotes = computed(() => noteStore().redirectedFromGeneralNotes)
+
 // methods
 function expandWidget() {
   chatStore().toggleChatWidget()
@@ -138,13 +140,35 @@ watch(() => isKeepNoteWidgetExpanded.value, (isKeepNoteWidgetExpanded) => {
   widgetContainer.value?.widgetSelection('note')
 })
 
+watch(() => isKeepNoteWidgetExpanded.value, (isKeepNoteWidgetExpanded) => {
+  widgetContainer.value?.expand(isKeepNoteWidgetExpanded)
+  widgetContainer.value?.widgetSelection('note')
+})
+
+watch(() => redirectedFromGeneralNotes.value, (value) => {
+  if(value){
+    widgetContainer.value?.expand(value)
+    widgetContainer.value?.widgetSelection('note')
+  }
+
+})
+
+
 
 onBeforeMount(() => {
 
   // making sure that states reset to false if opened in other huddle
-  // @ts-ignore
-  noteStore().isKeepNoteWidgetExpanded = false
-  // @ts-ignore
-  noteStore().isKeepNoteArchiveExpanded = false
+      // @ts-ignore
+      noteStore().isKeepNoteWidgetExpanded = false
+    // @ts-ignore
+    noteStore().isKeepNoteArchiveExpanded = false
+  
+})
+
+onMounted(() => {
+  if(redirectedFromGeneralNotes.value){
+    expandNoteWidget()
+    noteStore().redirectedFromGeneralNotes = false
+  }
 })
 </script>
