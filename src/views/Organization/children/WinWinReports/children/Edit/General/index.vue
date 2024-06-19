@@ -147,7 +147,7 @@ const props = defineProps({
 })
 
 const clientName = ref('')
-const employeeFullName = ref('')
+const employeeFullName = ref()
 const selectedUserIds = ref<Array<Number>>([])
 const clientSearchSelect = ref<typeof ClientSearchSelect | null>(null)
 const facilitatorSelect = ref<typeof SearchSelect | null>(null)
@@ -203,7 +203,8 @@ function handleRemoveClient() {
 
 function handleSelectEmployee(user: User) {
   props.form.user_id = user.user_id
-  employeeFullName.value = user.profile?.full_name!
+  props.form.user = user
+  employeeFullName.value = user.profile?.full_name
   selectedUserIds.value.push(user.user_id)
 }
 
@@ -214,6 +215,7 @@ function handleRemoveEmployee() {
 
 function handleSelectFacilitator(user: User) {
   props.form.facilitator_id = user.user_id
+  props.form.facilitator = user
   selectedUserIds.value.push(user.user_id)
 }
 
