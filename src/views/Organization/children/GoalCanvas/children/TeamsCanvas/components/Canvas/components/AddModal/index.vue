@@ -134,6 +134,7 @@ const form = ref<Form>(
       //frequency
       is_recurring: true,
       frequency: 'week',
+      frequency_on:null,
       frequency_number: 1,
       frequency_days: [
         { alias: 'M', name: 'Monday', day_of_week: 'day-2' },
