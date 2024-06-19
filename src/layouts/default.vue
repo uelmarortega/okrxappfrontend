@@ -61,6 +61,6 @@ onBeforeMount(() => {
 <style lang="scss">
 // hide prodcamp feedback toggle button
 .prodcamp-widget_button {
-    display: none!important;
+  display: none !important;
 }
 </style>

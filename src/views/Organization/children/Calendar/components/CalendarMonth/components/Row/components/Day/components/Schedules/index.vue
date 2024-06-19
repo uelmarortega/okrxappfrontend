@@ -61,6 +61,7 @@ const schedules = computed(() => scheduleStore().entries.filter(schedule => {
 
   return match
 }).sort((a, b) => parseISO(a.formatted_time).getTime() - parseISO(b.formatted_time).getTime()))
+
 const schedulesDisplayLimit = computed(() => {
   var schedule_height = 27
   var allowance = 20
