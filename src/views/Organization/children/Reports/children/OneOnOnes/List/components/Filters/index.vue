@@ -161,6 +161,7 @@ watch([() => view.value, () => oneOnOneStore().startOfWeek, () => oneOnOneStore(
   }
 
   if (viewValue == 'custom') {
+    console.log("customDate::", props.query)
     props.query.session_date_range = JSON.stringify({
       "from": customDateValue.value?.start_date ?? format(fromDate, 'yyyy-MM-dd'),
       "to": customDateValue.value?.end_date ?? format(toDate, 'yyyy-MM-dd')
