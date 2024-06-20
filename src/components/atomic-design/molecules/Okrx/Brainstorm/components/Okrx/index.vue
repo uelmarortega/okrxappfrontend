@@ -1,9 +1,9 @@
 <template>
-  <div class="w-full">
+  <div class="w-full okrx-container">
     <div class="bg-white rounded border border-gray-300">
       <ObjectiveStatement ref="objectiveStatement" @restored="$emit('restored')" @showKeyResult="focusOnKeyResult"
         @showXFactor="showXFactors" :okrx="okrx" :inputClass="isKeyResultVisible ? 'border-b rounded-b-none' : ''"
-        :isKeyResultVisible="isKeyResultVisible" :isXFactorsVisible="isXFactorsVisible" :readOnly="readOnly" />
+        :isKeyResultVisible="isKeyResultVisible" :isXFactorsVisible="isXFactorsVisible" @handle-show-comments="$emit('showComments',okrx.okrx_id)" :readOnly="readOnly" />
       <KeyResult ref="keyResult" v-if="isKeyResultVisible" :okrx="okrx" @enter="handleEnter"
         @editScoreboard="objectiveStatement?.edit('status')" />
     </div>
