@@ -87,6 +87,8 @@ const dateOptions = [
   { label: 'Custom Date', value: 'custom' },
 ]
 
+const customDateValue = ref()
+
 interface QueryKeysMap {
   [key: string]: string;
 }
@@ -116,6 +118,8 @@ function filterSelection(val: any[], code: string) {
 }
 
 function customDateFilter(value: any) {
+  customDateValue.value = value
+
   props.query.session_date_range = JSON.stringify({
     "from": value.start_date,
     "to": value.end_date
@@ -156,10 +160,17 @@ watch([() => view.value, () => oneOnOneStore().startOfWeek, () => oneOnOneStore(
       return;
   }
 
-  props.query.session_date_range = JSON.stringify({
-    "from": format(fromDate, 'yyyy-MM-dd'),
-    "to": format(toDate, 'yyyy-MM-dd')
-  });
+  if (viewValue == 'custom') {
+    props.query.session_date_range = JSON.stringify({
+      "from": customDateValue.value?.start_date ?? format(fromDate, 'yyyy-MM-dd'),
+      "to": customDateValue.value?.end_date ?? format(toDate, 'yyyy-MM-dd')
+    });
+  } else {
+    props.query.session_date_range = JSON.stringify({
+      "from": format(fromDate, 'yyyy-MM-dd'),
+      "to": format(toDate, 'yyyy-MM-dd')
+    });
+  }
 }, { deep: true });
 
 watch(
