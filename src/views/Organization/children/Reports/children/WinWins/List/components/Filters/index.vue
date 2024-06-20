@@ -139,7 +139,7 @@ function setToToday() {
   winWinReportStore().setCurrentDate(startOfDay(new Date()))
 }
 
-watch([() => view.value, () => winWinReportStore().startOfWeek, () => winWinReportStore().currentMonth, () => winWinReportStore().startOfYear, () => winWinReportStore().endOfYear, () => winWinReportStore().startOfQuarter, () => winWinReportStore().endOfQuarter, () => winWinReportStore().currentDate, () => props.query], ([viewValue]) => {
+watch([() => view.value, () => winWinReportStore().startOfWeek, () => winWinReportStore().currentMonth, () => winWinReportStore().startOfYear, () => winWinReportStore().endOfYear, () => winWinReportStore().startOfQuarter, () => winWinReportStore().endOfQuarter, () => winWinReportStore().currentDate], ([viewValue]) => {
 
   let fromDate, toDate;
 

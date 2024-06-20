@@ -11,7 +11,9 @@
         <HuddleUpdate :notification="notification" :current-date="currentDate" v-if="notification.type=='App\\Notifications\\Huddle\\HuddleUpdate'"/>
         <HuddleAdded :notification="notification" :current-date="currentDate" v-if="notification.type=='App\\Notifications\\Huddle\\HuddleUserCreated'"/>
         <HuddleAdded :notification="notification" :current-date="currentDate" v-if="notification.type=='App\\Notifications\\Huddle\\HuddleCreated'"/>
-    </div>
+        <TeamBirthdayWeekly  :notification="notification" :current-date="currentDate" v-if="notification.type=='App\\Notifications\\Huddle\\HuddleTeamBirthdayNotification'"/>
+        <TeamBirthDayThisDay  :notification="notification" :current-date="currentDate" v-if="notification.type=='App\\Notifications\\Huddle\\HuddleTeamBirthdayNotificationThisDay'"/>
+   </div>
 </template>
 <script setup lang="ts">
 //npm
@@ -28,6 +30,8 @@ import PreHuddleReminder from './components/PreHuddleReminder.vue';
 import HuddleNewObserver from './components/HuddleNewObserver.vue'
 import HuddleUpdate from './components/HuddleUpdate.vue';
 import HuddleAdded from './components/HuddleAdded.vue';
+import TeamBirthdayWeekly from './components/TeamBirthdayWeekly.vue';
+import TeamBirthDayThisDay from './components/TeamBirthDayThisDay.vue';
 //type
 import type { Notification } from '@/types/Notification/Notification'
 

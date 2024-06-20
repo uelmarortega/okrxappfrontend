@@ -130,7 +130,7 @@ function setToToday() {
   oneOnOneStore().setCurrentDate(startOfDay(new Date()))
 }
 
-watch([() => view.value, () => oneOnOneStore().startOfWeek, () => oneOnOneStore().currentMonth, () => oneOnOneStore().startOfYear, () => oneOnOneStore().endOfYear, () => oneOnOneStore().startOfQuarter, () => oneOnOneStore().endOfQuarter, () => oneOnOneStore().currentDate, () => props.query], ([viewValue]) => {
+watch([() => view.value, () => oneOnOneStore().startOfWeek, () => oneOnOneStore().currentMonth, () => oneOnOneStore().startOfYear, () => oneOnOneStore().endOfYear, () => oneOnOneStore().startOfQuarter, () => oneOnOneStore().endOfQuarter, () => oneOnOneStore().currentDate], ([viewValue]) => {
 
   let fromDate, toDate;
 
