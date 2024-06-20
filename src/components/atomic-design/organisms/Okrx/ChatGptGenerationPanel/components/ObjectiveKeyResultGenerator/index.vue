@@ -8,7 +8,8 @@
                         Objective and Key Result Suggestions
                     </div>
                     <Draggable class="draggable-list" handle=".drag-objective_key_result" :sort="false"
-                        :list="objectiveKeyResults" itemsNoMarginBottom hideHandle :group="sortGroup" dragButtonTop="20px">
+                        :list="objectiveKeyResults" itemsNoMarginBottom hideHandle :group="sortGroup"
+                        dragButtonTop="20px">
                         <template v-slot:body="{ index, item }">
                             <div class="flex mb-3 drag-objective_key_result cursor-grab">
                                 <div class="mr-2">
@@ -137,7 +138,7 @@ export default {
             prompt += 'example:'
             prompt += '\n[{'
             prompt += '\n"goal": "Slam dunk seats",'
-            prompt += '\n"outcome": "Hire new team members from 100 to 600 by July 2023",'
+            prompt += '\n"outcome": "Hire new team members from 100 to 600 by July ' + (new Date().getFullYear()) + '",'
             prompt += '\n"action": "Hire",'
             prompt += '\n"measure": "new team members",'
             prompt += '\n"measurement_type": "number", // this can be number, percentage, or amount (amount means money)'
@@ -186,7 +187,7 @@ export default {
 
                         // }
 
-                        prompt += 'What are the 5 most important GOAL/OUTCOME for this team in the year 2023:'
+                        prompt += 'What are the 5 most important GOAL/OUTCOME for this team in the year ' + (new Date().getFullYear()) + ':'
                         break;
                     case 'user':
                         if (this.organization.industries && this.organization.industries.length > 0) {
@@ -203,7 +204,7 @@ export default {
                             prompt += '\n\n'
                         }
                         prompt += `As a ${this.positionTitle}, what can I do to deliver value to the company?`
-                        prompt += '\n\nWhat are the 5 most important GOAL/OUTCOME for this position in the year 2023:'
+                        prompt += '\n\nWhat are the 5 most important GOAL/OUTCOME for this position in the year ' + (new Date().getFullYear()) + ':'
                         break;
                 }
 
@@ -317,6 +318,8 @@ export default {
     },
 }
 </script>
-<style lang="scss" scoped>.generate-btn {
+<style lang="scss" scoped>
+.generate-btn {
     width: 250px;
-}</style>
+}
+</style>
