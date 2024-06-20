@@ -97,7 +97,7 @@ function customDateFilter(value: any) {
 }
 
 
-watch([() => view.value, () => huddleStore().startOfWeek, () => huddleStore().currentMonth, () => huddleStore().currentDate], ([viewValue]) => {
+watch([() => view.value, () => huddleStore().startOfWeek, () => huddleStore().currentMonth, () => huddleStore().currentDate, () => props.query], ([viewValue]) => {
 
   let fromDate, toDate;
   switch (viewValue) {

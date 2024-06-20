@@ -107,5 +107,5 @@ function next() {
 
 watch(customDateForm, (newValue) => {
   emits('customDate', newValue)
-}, { deep: true });
+}, { immediate: true, deep: true })
 </script>
