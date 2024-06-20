@@ -16,6 +16,7 @@ import useReportingDateNavigator from '@/composables/pinia/Reporting/useReportin
 import useWinWinReporting from '@/composables/pinia/Reporting/useWinWinReporting'
 import useExportPdf from '@/composables/pinia/PDF/useExportPdf'
 import { organizationStore } from '../organization/organization'
+import { clientableStore } from '../clientable/clientable'
 
 export const winWinReportStore = defineStore('win_win_report', () => {
   const crud = useCrud({
@@ -57,6 +58,9 @@ export const winWinReportStore = defineStore('win_win_report', () => {
       }
       if (win_win_report.organization) {
         organizationStore().insert(win_win_report.organization)
+      }
+      if (win_win_report.win_win_report_client) {
+        clientableStore().insert(win_win_report.win_win_report_client)
       }
     }
   })

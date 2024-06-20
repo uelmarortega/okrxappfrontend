@@ -29,6 +29,7 @@ defineProps({
 <style lang="scss" scoped>
 .calendar-row {
   position: relative;
+
   .row-time {
     position: absolute;
     right: 0px;

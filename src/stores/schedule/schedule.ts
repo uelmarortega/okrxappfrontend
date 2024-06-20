@@ -49,6 +49,10 @@ export const scheduleStore = defineStore('schedule', () => {
       if (schedule.schedule_integrations) {
         scheduleIntegrationStore().merge(schedule.schedule_integrations)
       }
+
+      if (schedule.schedule_users) {
+        scheduleUserStore().merge(schedule.schedule_users)
+      }
     }
   })
 

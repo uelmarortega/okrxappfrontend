@@ -24,17 +24,24 @@ export default function getFrequencyString(schedule) {
     case 'week':
       str += ' on'
       if (schedule.frequency_days) {
-        var days = [...schedule.frequency_days].sort((a, b) =>
+
+        // some old data returns string instead of an array then we need to parse it first
+        let daysArray = Array.isArray(schedule.frequency_days)
+          ? schedule.frequency_days
+          : JSON.parse(schedule.frequency_days);
+
+        daysArray.sort((a, b) =>
           a.day_of_week.localeCompare(b.day_of_week)
-        )
-        days.map((day, index) => {
-          if (index < days.length - 1 && index != 0) {
-            str += ','
-          } else if (index != 0) {
-            str += ' and'
+        );
+
+        daysArray.forEach((day, index) => {
+          if (index < daysArray.length - 1 && index !== 0) {
+            str += ',';
+          } else if (index !== 0) {
+            str += ' and';
           }
-          str += ' ' + day.name
-        })
+          str += ' ' + day.name;
+        });
       }
       break
     case 'month':

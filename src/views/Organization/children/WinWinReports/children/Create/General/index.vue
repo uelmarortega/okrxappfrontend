@@ -35,7 +35,7 @@
             Employee Name
           </label>
           <SearchSelect ref="employeeSelect" id="employee_name" label="Team Member" @selectedItem="handleSelectEmployee"
-            @clearItem="handleRemoveEmployee" :excludeUserIds="[form.facilitator_id]"
+            @clearItem="handleRemoveEmployee" :excludeUserIds="excludedFacilitatorId"
             :addition-query="filterMemberByClient" :form="form" field="user_id" />
         </div>
 
@@ -44,7 +44,7 @@
             Reviewer/Facilitator
           </label>
           <SearchSelect ref="facilitatorSelect" id="reviewer" label="Reviewer/Facilitator"
-            @selectedItem="handleSelectFacilitator" @clearItem="handleRemoveFacilitator" :excludeUserIds="[form.user_id]"
+            @selectedItem="handleSelectFacilitator" @clearItem="handleRemoveFacilitator" :excludeUserIds="excludedTMId"
             :addition-query="filterLeaderByClient" :form="form" field="facilitator_id" />
         </div>
       </div>
@@ -160,6 +160,14 @@ const filterMemberByClient = computed(() => {
   return {
     client_id: props.form.client_id
   }
+})
+const excludedFacilitatorId = computed(() => {
+  return props.form.facilitator_id ? [props.form.facilitator_id] : []
+
+})
+const excludedTMId = computed(() => {
+  return props.form.user_id ? [props.form.user_id] : []
+
 })
 
 const templateOptions = computed(() => {

@@ -10,7 +10,6 @@ import type { Chat } from '@/types/Chat/Chat'
 // stores
 import { authStore } from '@/stores/auth'
 import { huddleStore } from '@/stores/huddle/huddle'
-import { okrxStore } from '@/stores/okrx/okrx'
 
 export default function useChatListener(crud: any) {
   const newChat = ref<Chat>()

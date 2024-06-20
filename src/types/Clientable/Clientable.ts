@@ -1,5 +1,6 @@
 type Clientable = {
   clientable_id: number
+  organization_id: number
   resource_id: number
   resource_type: string
 

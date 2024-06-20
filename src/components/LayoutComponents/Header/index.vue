@@ -7,11 +7,15 @@
       <!-- <button class="text-gray-600 cursor-pointer border-none outline-none hover:text-blue-500 mx-2" data-prodcamp-changelog v-b-tooltip.hover.bottom="'What\'s New'">
         <Fa :icon="['fal', 'bullhorn']" />
       </button> -->
-      <button class="text-gray-600 cursor-pointer border-none outline-none hover:text-blue-500 mx-2" @click="openFeedbackWidget">
+      <button class="text-gray-600 cursor-pointer border-none outline-none hover:text-blue-500 mx-2"
+        @click="openFeedbackWidget">
         <Fa :icon="['fal', 'comment-alt-smile']" />
       </button>
-      <div class="mx-2 mr-5">
+      <div class="mx-2">
         <Notification />
+      </div>
+      <div class="pr-5">
+        <GeneralNotes/>
       </div>
       <div class="profile-setting-info">
         <h6 class="font-bold text-right capitalize text-gray-700">{{ auth.profile?.full_name }}</h6>
@@ -35,6 +39,7 @@ import _Prodcamp from '@/lib/Prodcamp';
 import UserDropdown from './components/UserDropdown.vue'
 import AppLauncher from './components/AppLauncher/index.vue'
 import Notification from './components/Notification/index.vue'
+import GeneralNotes from './components/GeneralNotes/index.vue'
 
 const auth = computed(() => authStore().user)
 

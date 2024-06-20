@@ -194,11 +194,13 @@ const canShareToGoTeam = computed(() => {
 function handleSelectClient(client: any) {
   props.form.client_id = client.organization_id
   clientName.value = client.name
+  props.form.client = client
 }
 
 function handleRemoveClient() {
   props.form.client_id = null
   clientName.value = ''
+  props.form.client = null
 }
 
 function handleSelectEmployee(user: User) {

@@ -9,7 +9,8 @@
             {{ day.name }}
           </div>
           <div class="ml-auto p-1">
-            <div :class="today.getTime() == day.date.getTime() ? 'bg-primary text-white' : ''" class="py-1 px-2 rounded">
+            <div :class="today.getTime() == day.date.getTime() ? 'bg-primary text-white' : ''"
+              class="py-1 px-2 rounded">
               {{ day.day_of_month }}
             </div>
           </div>

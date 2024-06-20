@@ -1,5 +1,5 @@
 <template>
-  <PerfectScrollbar ref="scrollbar" :options="{ wheelPropagation: false }" @ps-y-reach-end="onReachEnd">
+  <PerfectScrollbar ref="scrollbar" :options="{ wheelPropagation: false }" @ps-scroll-y="handleScroll">
     <div v-for="(item, index) in items" :key="identifierField ? item[identifierField] : index">
       <slot name="body" v-bind="item" />
     </div>
@@ -85,16 +85,20 @@ function fetch() {
     })
 }
 
-function onReachEnd() {
-  // @ts-ignore
-  if (meta.value.current_page < meta.value.last_page && scrollbar.value?.$el.offsetHeight > 0) {
-    fetch()
+function handleScroll() {
+  if (scrollbar.value?.$el) {
+    if (scrollbar.value?.$el.scrollHeight - 100 < scrollbar.value?.$el.offsetHeight + scrollbar.value?.$el.scrollTop) {
+      fetch()
+    }
   }
 }
 
 function reset() {
   items.value = []
   meta.value = {}
+  if (scrollbar.value?.$el) {
+    scrollbar.value.$el.scrollTop = 0
+  }
 }
 
 onUnmounted(() => {
