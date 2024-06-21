@@ -1,6 +1,7 @@
 <template>
   <PopoverVoters :referenceProps="{ class: 'grow flex-col flex' }" :retrospectiveEntry="retrospectiveEntry">
-    <div class="py-2 px-3 border rounded" :class="emojiReaction ? 'text-primary' : 'text-gray-500'">
+    <div class="cursor-pointer py-2 px-3 border rounded" :class="emojiReaction ? 'text-primary' : 'text-gray-500'"
+      v-tippy="'View Voters'">
       <Fa :icon="['fas', 'thumbs-up']" class="mr-3" />
       {{ emojiReactions.length }}
     </div>
