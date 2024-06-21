@@ -15,7 +15,7 @@
         <Notification />
       </div>
       <div class="pr-5">
-        <GeneralNotes/>
+        <GeneralNotes />
       </div>
       <div class="profile-setting-info">
         <h6 class="font-bold text-right capitalize text-gray-700">{{ auth.profile?.full_name }}</h6>

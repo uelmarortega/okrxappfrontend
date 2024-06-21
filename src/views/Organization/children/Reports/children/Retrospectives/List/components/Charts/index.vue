@@ -238,6 +238,10 @@ function toggleDataset() {
 }
 
 function getAverageSessionDuration(perDateDuration: number, perTotalCount: number) {
+  if (perTotalCount === 0 || perDateDuration === 0 || isNaN(perDateDuration) || isNaN(perTotalCount)) {
+    return '00h 00m';
+  }
+
   const data = perDateDuration / perTotalCount
   const average = data / 1000;
   const hours = Math.floor(average / 3600);
