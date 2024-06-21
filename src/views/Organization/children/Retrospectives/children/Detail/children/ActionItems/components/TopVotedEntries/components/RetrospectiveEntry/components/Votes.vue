@@ -1,8 +1,10 @@
 <template>
-  <div class="py-2 px-3 border rounded" :class="emojiReaction ? 'text-primary' : 'text-gray-500'">
-    <Fa :icon="['fas', 'thumbs-up']" class="mr-3" />
-    {{ emojiReactions.length }}
-  </div>
+  <PopoverVoters :referenceProps="{ class: 'grow flex-col flex' }" :retrospectiveEntry="retrospectiveEntry">
+    <div class="py-2 px-3 border rounded" :class="emojiReaction ? 'text-primary' : 'text-gray-500'">
+      <Fa :icon="['fas', 'thumbs-up']" class="mr-3" />
+      {{ emojiReactions.length }}
+    </div>
+  </PopoverVoters>
 </template>
 <script setup lang="ts">
 // npm dependencies
@@ -12,6 +14,9 @@ import { computed, type PropType } from 'vue'
 import type { RetrospectiveEntry } from '@/types/Retrospective/RetrospectiveFormat/RetrospectiveEntry'
 import { emojiReactionStore } from '@/stores/emoji/emoji_reaction'
 import { authStore } from '@/stores/auth'
+
+// relative components
+import PopoverVoters from './PopoverVoters.vue'
 
 const props = defineProps({
   retrospectiveEntry: {
