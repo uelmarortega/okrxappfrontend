@@ -12,7 +12,7 @@
         <div class="p-4">
           <BubbleRichTextEditor
             v-model="form.message"
-            @keydown.enter="submit"
+            @keydown.enter.exact.prevent="submit"
             class="bg-gray-200 rounded"
           />
         </div>
