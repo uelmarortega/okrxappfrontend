@@ -23,13 +23,12 @@
     </div>
     <div class="flex justify-between" v-else>
       <!-- custom date picker -->
-      <DatePicker id="start_date" :form="customDateForm" field="start_date" :min-date="new Date()" :format="'MM/dd/yyy'"
-        isStaticStyle />
+      <DatePicker id="start_date" :form="customDateForm" field="start_date" :format="'MM/dd/yyy'" isStaticStyle />
       <button>
         <Fa :icon="['fal', 'arrow-right']" />
       </button>
-      <DatePicker id="end_date" :form="customDateForm" field="end_date" :min-date="new Date()" :format="'MM/dd/yyy'"
-        isStaticStyle />
+      <DatePicker id="end_date" :form="customDateForm" field="end_date" :min-date="customDateForm.start_date"
+        :format="'MM/dd/yyy'" isStaticStyle />
     </div>
   </div>
 </template>
@@ -108,5 +107,5 @@ function next() {
 
 watch(customDateForm, (newValue) => {
   emits('customDate', newValue)
-}, { deep: true });
+}, { immediate: true, deep: true })
 </script>
