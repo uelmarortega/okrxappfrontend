@@ -38,7 +38,7 @@
         </div>
         <!-- week -->
         <div v-else-if="view == 'week'">
-          <PerfectScrollbar id="calendar-scrollbar" class="w-full h-[433px]"
+          <PerfectScrollbar id="calendar-scrollbar" class="w-full"
             :class="{ 'h-[250px]': upcomingActivities.length > 3 }">
             <div class="calendar-column relative" v-for="day in weekDays" :key="day.name">
               <CalendarItems :date="day.date" :view="view" />
