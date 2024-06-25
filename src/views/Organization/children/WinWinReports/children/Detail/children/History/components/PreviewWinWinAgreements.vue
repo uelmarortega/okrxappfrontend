@@ -6,11 +6,11 @@
       @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded">
       <template v-slot:header>
         <tr class="bg-gray-50">
-          <th class="px-4 py-3 w-[248px] text-gray-700 border-r font-bold text-sm">Status</th>
+          <th class="px-4 py-3 w-[150px] text-gray-700 border-r font-bold text-sm">Status</th>
           <th class="px-4 py-3 w-[248px] text-gray-700  border-r font-bold  text-sm">Date</th>
           <th class="px-4 py-3 w-[248px] text-gray-700  border-r font-bold  text-sm">Title</th>
           <th class="px-4 py-3 w-[248px] text-gray-700  border-r font-bold text-sm">Facilitator</th>
-          <th class="px-4 py-3 w-[248px] text-gray-700  border-r font-bold text-sm">Duration</th>
+          <th class="px-4 py-3 w-[100px] text-gray-700  border-r font-bold text-sm">Duration</th>
           <th class="px-4 py-3 w-[248px] text-gray-700  font-bold text-sm">Action</th>
         </tr>
       </template>
