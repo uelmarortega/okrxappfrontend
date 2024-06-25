@@ -218,7 +218,7 @@ onMounted(() => {
 
 watch(() => selectedOptions.value, (val) => {
   setTimeout(() => {
-    Cookies.set('widget_scoreboards_types', JSON.stringify(val))
+    Cookies.set('widget_scoreboards_types', JSON.stringify(val), { expires: 365 })
   }, 100);
 }, { deep: true, immediate: true })
 </script>
