@@ -9,7 +9,8 @@
           <th class="px-4 py-3 w-[248px] text-gray-700 border-r font-bold text-sm">Status</th>
           <th class="px-4 py-3 w-[248px] text-gray-700  border-r font-bold  text-sm">Date</th>
           <th class="px-4 py-3 w-[248px] text-gray-700  border-r font-bold  text-sm">Title</th>
-          <th class="px-4 py-3 w-[248px] text-gray-700  font-bold text-sm">Facilitator</th>
+          <th class="px-4 py-3 w-[248px] text-gray-700  border-r font-bold text-sm">Facilitator</th>
+          <th class="px-4 py-3 w-[248px] text-gray-700  border-r font-bold text-sm">Duration</th>
           <th class="px-4 py-3 w-[248px] text-gray-700  font-bold text-sm">Action</th>
         </tr>
       </template>
@@ -19,7 +20,7 @@
             {{ row.status }}
           </div>
         </td>
-        <td class="px-3 py-3 border-r text-base">{{ format(new Date(row.schedule.start_date), 'dd MMMM yyyy') }}</td>
+        <td class="px-3 py-3 border-r text-base text-center">{{ format(new Date(row.schedule.start_date), 'dd MMMM yyyy') }}</td>
         <td class="px-3 py-3 border-r text-base">{{ row.name }}</td>
         <td class="px-3 py-3 border-r text-base flex">
           <UserAvatar :user="row.facilitator" :size="35" class="w-9 mr-2 items-center" />
@@ -28,7 +29,9 @@
             <span class="text-gray-600">{{ Position.extractPositionTitle(row.facilitator) }} </span>
 
           </div>
-
+        </td>
+        <td class="px-3 py-3 border-r text-base text-center">
+          {{ convertDuration(row.latest_session?.timers[0]?.time_run_in_milliseconds) }}
         </td>
         <td class="px-3 py-3 border-r text-center">
           <router-link
@@ -46,6 +49,9 @@
 //npm
 import { ref, type PropType, computed } from "vue";
 import { format } from "date-fns";
+
+// composables
+import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 
 // common components
 import Table from '@/components/atomic-design/molecules/Table.vue'
@@ -78,7 +84,7 @@ const userId = computed(() => {
 const query = ref({
   status: 'completed',
   user_id: userId.value,
-  eager_loads: ['schedule', 'facilitator.profile'],
+  eager_loads: ['schedule', 'facilitator.profile', 'latestSession.timers'],
   order_by: 'schedule',
   order_direction: 'desc',
 })
@@ -91,6 +97,14 @@ function handleWhenLoaded(data: any) {
 
 function mergeLoaded(data: any) {
   winWinReportStore().merge(data.data)
+}
+
+function convertDuration(duration: null | number) {
+  if (!duration || duration == 0) {
+    return '--'
+  }
+
+  return useDateFormatter().humanReadableTimeStringV2(duration)
 }
 
 </script>
