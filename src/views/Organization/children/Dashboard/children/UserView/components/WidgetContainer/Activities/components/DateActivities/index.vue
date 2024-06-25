@@ -32,14 +32,14 @@
         <!-- day -->
         <div v-if="view == 'today'">
           <PerfectScrollbar id="calendar-scrollbar" class="w-full"
-            :class="{ 'h-[433px]': upcomingActivities.length > 5 }">
+            :class="{ 'h-[250px]': upcomingActivities.length > 3 }">
             <CalendarItems :date="currentDate" :view="view" />
           </PerfectScrollbar>
         </div>
         <!-- week -->
         <div v-else-if="view == 'week'">
-          <PerfectScrollbar id="calendar-scrollbar" class="w-full"
-            :class="{ 'h-[433px]': upcomingActivities.length > 5 }">
+          <PerfectScrollbar id="calendar-scrollbar" class="w-full h-[433px]"
+            :class="{ 'h-[250px]': upcomingActivities.length > 3 }">
             <div class="calendar-column relative" v-for="day in weekDays" :key="day.name">
               <CalendarItems :date="day.date" :view="view" />
             </div>
@@ -48,7 +48,7 @@
         <!-- month -->
         <div v-else-if="view == 'month'">
           <PerfectScrollbar id="calendar-scrollbar" class="w-full"
-            :class="{ 'h-[433px]': upcomingActivities.length > 5 }">
+            :class="{ 'h-[250px]': upcomingActivities.length > 3 }">
             <DayOfMonth :view="view" :week="week" v-for="week in weeks" :key="week.start_date" />
           </PerfectScrollbar>
         </div>
