@@ -19,11 +19,12 @@
 
           <div v-if="users" class="px-2">
             <PerfectScrollbar id="calendar-scrollbar" class="w-full" :class="{ 'h-[200px]': users.length > 5 }">
-              <div v-for="user in users" :key="user.user_id" class="flex mb-2 items-center">
+              <div v-for="user in users" :key="user.user_id" class="flex mb-2 items-center"
+                v-tippy="user.profile?.full_name">
                 <div>
                   <UserAvatar :user="user" />
                 </div>
-                <div class="ml-3 w-[200px]">
+                <div class="ml-3 w-[130px]">
                   <div class="text-ellipsis whitespace-nowrap overflow-hidden">{{ user.profile?.full_name }}</div>
                 </div>
               </div>
