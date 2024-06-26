@@ -28,18 +28,15 @@
     </div>
     <div v-else>
       <div v-if="upcomingActivities.length > 0">
-
         <!-- day -->
         <div v-if="view == 'today'">
-          <PerfectScrollbar id="calendar-scrollbar" class="w-full"
-            :class="{ 'h-[250px]': upcomingActivities.length > 2 }">
+          <PerfectScrollbar id="calendar-scrollbar" class="w-full" :class="{ 'h-[400px]': totalDayActivities > 5 }">
             <CalendarItems :date="currentDate" :view="view" />
           </PerfectScrollbar>
         </div>
         <!-- week -->
         <div v-else-if="view == 'week'">
-          <PerfectScrollbar id="calendar-scrollbar" class="w-full"
-            :class="{ 'h-[250px]': upcomingActivities.length > 2 }">
+          <PerfectScrollbar id="calendar-scrollbar" class="w-full" :class="{ 'h-[400px]': totalWeekActivities > 5 }">
             <div class="calendar-column relative" v-for="day in weekDays" :key="day.name">
               <CalendarItems :date="day.date" :view="view" />
             </div>
@@ -47,8 +44,7 @@
         </div>
         <!-- month -->
         <div v-else-if="view == 'month'">
-          <PerfectScrollbar id="calendar-scrollbar" class="w-full"
-            :class="{ 'h-[250px]': upcomingActivities.length > 2 }">
+          <PerfectScrollbar id="calendar-scrollbar" class="w-full" :class="{ 'h-[400px]': totalMonthActivities > 5 }">
             <DayOfMonth :view="view" :week="week" v-for="week in weeks" :key="week.start_date" />
           </PerfectScrollbar>
         </div>
@@ -76,6 +72,10 @@ import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 
 // store
 import { scheduleStore } from '@/stores/schedule/schedule'
+import { authStore } from '@/stores/auth'
+
+// composables
+import useSchedule from '@/composables/utils/Schedule/useSchedule'
 
 // types
 import type { User } from '@/types/User/User'
@@ -203,6 +203,81 @@ const dateFormatSelected = computed(() => {
 
 const abortController: any = ref(null)
 const currentDate = computed(() => scheduleStore().currentDate)
+
+// code to get the total recurring activities for TODAY
+const totalDayActivities = computed(() => {
+  let totalMatches = 0;
+
+  scheduleStore().entries.forEach(schedule => {
+    let match = useSchedule().checkIfScheduleInDate(schedule, currentDate.value) &&
+      useSchedule().checkIfUserIsParticipant(schedule, authStore().user_id || 0);
+
+    if (match) {
+      totalMatches++;
+    }
+  });
+
+  return totalMatches;
+});
+
+// code to get the total recurring activities for this WEEK
+const totalWeekActivities = computed(() => {
+  let totalMatches = 0;
+
+  weekDays.value.forEach(day => {
+    scheduleStore().entries.forEach(schedule => {
+      let match = useSchedule().checkIfScheduleInDate(schedule, day.date) &&
+        useSchedule().checkIfUserIsParticipant(schedule, authStore().user_id || 0);
+
+      if (match) {
+        totalMatches++;
+      }
+    });
+  });
+  return totalMatches;
+});
+
+
+const days = (week: any) => {
+  const days = [];
+  let add = true;
+  let start_of_week = week.start_of_week;
+  const end_of_month = endOfMonth(start_of_week);
+
+  while (add && start_of_week <= end_of_month) {
+    days.push(start_of_week);
+    start_of_week = addDays(start_of_week, 1);
+
+    // Check if the start of the next day exceeds the end of the month
+    if (start_of_week > end_of_month) {
+      add = false;
+    }
+  }
+
+  return days;
+};
+
+// code to get the total recurring activities for this MONTH
+const totalMonthActivities = computed(() => {
+  let totalMatches = 0;
+
+  weeks.value.forEach((week: any) => {
+    const daysOfWeek = days(week);
+
+    daysOfWeek.forEach(day => {
+      scheduleStore().entries.forEach(schedule => {
+        let match = useSchedule().checkIfScheduleInDate(schedule, day) &&
+          useSchedule().checkIfUserIsParticipant(schedule, authStore().user_id || 0);
+
+        if (match) {
+          totalMatches++;
+        }
+      });
+    });
+  });
+  return totalMatches;
+});
+
 
 function fetch() {
   if (abortController.value) {
