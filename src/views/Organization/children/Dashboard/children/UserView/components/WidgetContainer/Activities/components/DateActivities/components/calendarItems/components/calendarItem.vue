@@ -18,7 +18,7 @@
             }}
           </span>
         </div>
-        <div class="w-[75%] p-2">
+        <div class="w-[75%] p-2 !pb-1">
           <div class="text-gray-700 font-semibold"> {{ schedule.title }}</div>
 
           <div class="hidden lg:inline xl:hidden 2xl:inline">

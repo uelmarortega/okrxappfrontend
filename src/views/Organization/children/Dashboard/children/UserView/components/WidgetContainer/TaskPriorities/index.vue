@@ -128,7 +128,7 @@ onMounted(() => {
 
 watch(() => currentHuddle.value, (val) => {
   setTimeout(() => {
-    Cookies.set('widget_taskPriorities_huddle_id', val.huddle_id)
+    Cookies.set('widget_taskPriorities_huddle_id', val.huddle_id, { expires: 365 })
   }, 100);
 })
 </script>
