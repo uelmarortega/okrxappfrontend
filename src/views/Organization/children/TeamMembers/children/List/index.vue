@@ -46,7 +46,8 @@
         <template v-slot:body="row">
           <td class="flex border-r border-b text-base py-2 px-4">
             <UserProfile :user="row" />
-            <ResendInviteBtn :user="row" />
+            <!-- disable for now, need to revisit gta api -->
+            <!-- <ResendInviteBtn :user="row" /> -->
 
           </td>
           <td class="border-r border-b text-base py-2 px-4">
