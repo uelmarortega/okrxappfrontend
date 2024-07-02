@@ -33,7 +33,7 @@ const props = defineProps({
 })
 
 const progress = computed(() => {
-  const targetValue = props.scoreboard?.target_value;
+  const targetValue = props.scoreboard?.latest_okrx_report?.over_all_target;
   const progressValue = props.scoreboard?.latest_okrx_report?.progress;
 
   if (progressValue === undefined || targetValue === undefined) {
