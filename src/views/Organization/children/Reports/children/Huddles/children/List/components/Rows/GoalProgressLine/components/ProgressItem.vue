@@ -2,7 +2,7 @@
   <div>
     <div class="flex justify-content-between">
       <div class="text-nowrap font-extralight truncate w-[500px]">
-        {{  finalStatement }}
+        {{  finalStatement }}{{ props.scoreboard.okrx_id }}
       </div>
       <div class="ml-auto pl-3">
         <div class="progres-line-container">
@@ -63,7 +63,11 @@ const progress = computed(() => {
 
 
 const finalStatement = computed(() => {
-  return props.scoreboard.xfactor_statement ?? props.scoreboard.objective_statement;
+  if(props.scoreboard?.type === 'xfactor') {
+    return props.scoreboard.xfactor_statement;
+  }else {
+   return props.scoreboard.objective_statement
+  }
 });
 </script>
 
