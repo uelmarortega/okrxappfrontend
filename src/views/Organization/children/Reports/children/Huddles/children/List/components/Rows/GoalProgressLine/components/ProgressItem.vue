@@ -2,7 +2,7 @@
   <div>
     <div class="flex justify-content-between">
       <div class="text-nowrap font-extralight truncate w-[500px]">
-        {{ scoreboard.objective_statement ?? scoreboard.xfactor_statement }}
+        {{  finalStatement }}
       </div>
       <div class="ml-auto pl-3">
         <div class="progres-line-container">
@@ -59,6 +59,11 @@ const progress = computed(() => {
   }
 
   return { color, progress: Math.round(computedProgress * 100) / 100 };
+});
+
+
+const finalStatement = computed(() => {
+  return props.scoreboard.xfactor_statement ?? props.scoreboard.objective_statement;
 });
 </script>
 
