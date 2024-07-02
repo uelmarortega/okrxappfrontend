@@ -18,6 +18,7 @@
           <div class="space-y-1 mb-5">
             <label for="core_value_title" class="text-gray-800 text-base font-bold">Title</label>
             <Input ref="titleRef" id="core_value_title" v-model="selectCoreValueForm.title" />
+            <HasError :form="selectCoreValueForm" field="title" />
           </div>
           <div class="space-y-1 mb-5">
             <label for="core_value_description" class="text-gray-800 text-base font-bold">Description</label>
@@ -49,6 +50,8 @@ import Input from '@/components/atomic-design/atoms/Input.vue'
 import Modal from '@/components/atomic-design/molecules/Modal.vue'
 import TipTapEditor from '@/components/TipTap/index.vue'
 import { Spinner } from 'flowbite-vue'
+// @ts-ignore
+import { HasError } from 'vform/src/components/tailwind'
 
 //utils
 import { nextTick, ref } from 'vue';
