@@ -162,7 +162,7 @@ const widgetContainer = ref<InstanceType<typeof WidgetContainer>>()
 // computed
 const isDesignedFutureEnabled = computed(() => props.winWinReport.schedule ? parseISO(props.winWinReport.schedule.start_date).getTime() > parseISO('2024-04-25').getTime() : false)
 const isKeepNoteWidgetExpanded = computed(() => noteStore().isKeepNoteWidgetExpanded)
- 
+
 function expandNoteWidget() {
   // @ts-ignore
   noteStore().toggleKeepNoteWidget()
