@@ -275,6 +275,8 @@ function submit() {
   winWinReportStore()
     .post(form.value)
     .then((result: any) => {
+      completeWinWin()
+
       router.push({
         name: 'win_win_report',
         params: { win_win_report_id: result.win_win_report_id }
@@ -288,9 +290,6 @@ function submit() {
     })
 }
 function completeWithoutNext() {
-  const completion_form = new Form({
-    status: 'completed',
-  })
   Swal.fire({
     title: 'Are you sure?',
     text: 'You are about to complete this WIN:WIN Review without scheduling the next one.',
@@ -302,7 +301,7 @@ function completeWithoutNext() {
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading(),
     preConfirm: () => {
-      return winWinReportStore().patch(props.winWinReport.win_win_report_id, completion_form)
+      return completeWinWin()
     }
   }).then((result) => {
     if (result.isConfirmed) {
@@ -313,6 +312,18 @@ function completeWithoutNext() {
     }
   })
 }
+
+function completeWinWin() {
+  winWinReportStore().patch(props.winWinReport.win_win_report_id, new Form({
+    status: 'completed',
+  }))
+  .catch(() => {
+    toast.error('Failed to complete Win:Win.', {
+      position: 'top-right',
+    })
+  })
+}
+
 function fillForm() {
   form.value.update(props.winWinReport)
   form.value.name = null
