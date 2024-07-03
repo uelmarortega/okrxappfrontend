@@ -44,28 +44,30 @@
             class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] dark" width="20" />
         </a>
       </router-link>
-      <router-link v-if="isDesignedFutureEnabled" :to="{ name: 'win_win_report.designed_future' }" custom v-slot="{ route, isActive, href, navigate }">
-        <a v-tippy="{ content: 'Designed Future', placement: 'left' }"
-          class="block relative w-full h-[40px] rounded mb-2" :href="href" @click="(evt) => {
-        navigate(evt)
-        macroControl.updateCurrentPage(route.name)
-      }
-        " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary' : '')">
-          <Fa :icon="['fal', 'hand-point-up']"
-            class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" />
-        </a>
-      </router-link>
-      <router-link v-else :to="{ name: 'win_win_report.action_items' }" custom v-slot="{ route, isActive, href, navigate }">
+
+      <router-link :to="{ name: 'win_win_report.action_items' }" custom v-slot="{ route, isActive, href, navigate }">
         <a v-tippy="{ content: 'Call to Action', placement: 'left' }"
           class="block relative w-full h-[40px] rounded mb-2" :href="href" @click="(evt) => {
         navigate(evt)
         macroControl.updateCurrentPage(route.name)
       }
         " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary' : '')">
-          <Fa :icon="['fal', 'hand-point-up']"
-            class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" />
+          <CallToActionIcon class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]"
+          :width="25" :isActive="isActive" />
         </a>
       </router-link>
+      <router-link :to="{ name: 'win_win_report.designed_future' }" custom v-slot="{ route, isActive, href, navigate }">
+        <a v-tippy="{ content: 'Designed Future', placement: 'left' }"
+          class="block relative w-full h-[40px] rounded mb-2" :href="href" @click="(evt) => {
+        navigate(evt)
+        macroControl.updateCurrentPage(route.name)
+      }
+        " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary' : '')">
+        <DesignFutureIcon class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]"
+        :width="25" :isActive="isActive" />
+        </a>
+      </router-link>
+
       <router-link :to="{ name: 'win_win_report.retrospective_stats' }" custom
         v-slot="{ route, isActive, href, navigate }">
         <a v-tippy="{ content: 'Retrospective Statistics', placement: 'left' }"
@@ -124,7 +126,6 @@
 // npm dependencies
 import { ref, computed, watch, onBeforeMount, type PropType } from 'vue'
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
-import { parseISO } from 'date-fns'
 
 // stores
 import { noteStore } from '@/stores/note/note'
@@ -144,6 +145,8 @@ import OneOnOneStatisticInActive from '@/components/atomic-design/atoms/icons/on
 import RetroStatisticActive from '@/components/atomic-design/atoms/icons/retrospective/statistic-active.vue'
 import RetroStatisticInActive from '@/components/atomic-design/atoms/icons/retrospective/statistic-inactive.vue'
 import WinWinAgreementIcon from '@/components/atomic-design/atoms/icons/winWinReport/WinWinAgreementIcon.vue'
+import CallToActionIcon from '@/components/atomic-design/atoms/icons/macro/CallToAction.vue'
+import DesignFutureIcon from '@/components/atomic-design/atoms/icons/macro/DesignFuture.vue'
 
 // relative components
 import WidgetContainer from './components/WidgetContainer/index.vue'
@@ -160,7 +163,6 @@ const macroControl = useMacroControl()
 const widgetContainer = ref<InstanceType<typeof WidgetContainer>>()
 
 // computed
-const isDesignedFutureEnabled = computed(() => props.winWinReport.schedule ? parseISO(props.winWinReport.schedule.start_date).getTime() > parseISO('2024-04-25').getTime() : false)
 const isKeepNoteWidgetExpanded = computed(() => noteStore().isKeepNoteWidgetExpanded)
  
 function expandNoteWidget() {
