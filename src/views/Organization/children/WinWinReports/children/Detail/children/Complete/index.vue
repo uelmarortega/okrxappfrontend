@@ -275,8 +275,10 @@ function submit() {
   winWinReportStore()
     .post(form.value)
     .then((result: any) => {
-      completeWinWin()
-
+      if (props.winWinReport.status !== 'completed') {
+        completeWinWin()
+      }
+      
       router.push({
         name: 'win_win_report',
         params: { win_win_report_id: result.win_win_report_id }
