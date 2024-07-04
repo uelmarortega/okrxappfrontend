@@ -73,9 +73,7 @@
           </td>
         </template>
       </Table>
-      <div v-else class="grow mb-20 flex flex-col justify-center items-center">
-        <p class="text-center text-lg font-semibold">No Huddles available.</p>
-      </div>
+      <NoHuddles v-else />
     </div>
   </div>
 </template>
@@ -98,6 +96,7 @@ import ClientName from '../List/components/ClientName.vue'
 import Filters from './components/Filters/index.vue'
 import Members from '../List/components/Members/index.vue'
 import Action from './components/Action.vue'
+import NoHuddles from '@/views/Organization/children/Huddles/children/List/components/NoHuddles.vue'
 
 // state
 const table = ref<InstanceType<typeof Table>>()
