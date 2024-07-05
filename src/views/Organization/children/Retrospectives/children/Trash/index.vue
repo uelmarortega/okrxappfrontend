@@ -90,9 +90,7 @@
           </td>
         </template>
       </Table>
-      <div v-else class="grow mb-20 flex flex-col justify-center items-center">
-        <p class="text-center text-lg font-semibold">No Retrospectives Available.</p>
-      </div>
+      <NoRetrospective v-else />
     </div>
   </div>
 </template>
@@ -115,6 +113,7 @@ import MemberListView from '@/components/atomic-design/molecules/MemberListView/
 import Filters from './components/Filters/index.vue'
 import Action from './components/Action.vue'
 import Status from '../List/components/Status.vue'
+import NoRetrospective from '@/views/Organization/children/Retrospectives/children/List/components/NoRetrospective.vue'
 
 // state
 const table = ref<InstanceType<typeof Table>>()
