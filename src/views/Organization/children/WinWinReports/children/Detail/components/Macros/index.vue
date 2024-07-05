@@ -164,7 +164,7 @@ const widgetContainer = ref<InstanceType<typeof WidgetContainer>>()
 
 // computed
 const isKeepNoteWidgetExpanded = computed(() => noteStore().isKeepNoteWidgetExpanded)
- 
+
 function expandNoteWidget() {
   // @ts-ignore
   noteStore().toggleKeepNoteWidget()

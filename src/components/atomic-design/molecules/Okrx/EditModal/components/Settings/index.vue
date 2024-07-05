@@ -87,9 +87,9 @@ const isNotAllowedForCumulativeAverage = computed(() => {
     return true
   }
 
-  const xfactors = okrxStore().entries.filter(okrx => okrx.parent_id === props.okrx.okrx_id && okrx.status === Status.Active)
+  const connectedOkrxs = okrxStore().entries.filter(okrx => (okrx.parent_id === props.okrx.okrx_id || okrx.recipient_id === props.okrx.okrx_id) && okrx.status === Status.Active)
 
-  if (! xfactors.length) {
+  if (! connectedOkrxs.length) {
     return true
   }
 
@@ -98,7 +98,7 @@ const isNotAllowedForCumulativeAverage = computed(() => {
   }
 
   for (const type of [OkrxMeasurementType.Number, OkrxMeasurementType.Amount]) {
-    if (props.okrx.measurement_type === type && xfactors.every(xfactor => xfactor.measurement_type === type)) {
+    if (props.okrx.measurement_type === type && connectedOkrxs.every(okrx => okrx.measurement_type === type)) {
       return false
     }
   }
