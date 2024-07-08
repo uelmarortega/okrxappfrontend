@@ -167,7 +167,7 @@ watch(() => disableButton.value, () => {
 })
 
 function onImageUpload(imageInput: any) {
-  handleUpload(editor.value.view,imageInput)
+  handleUpload(editor?.value.view,imageInput)
 }
 
 

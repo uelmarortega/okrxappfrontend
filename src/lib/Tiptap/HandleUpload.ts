@@ -2,7 +2,7 @@ import { useFileUploader } from '@/composables/utils/File/useFileUploader'
 import { fileStore } from '@/stores/file/file'
 import { addEventHandler, removeEventHandler, fileId } from './extensions/CustomKeyDownHandler'
 
-export default function handleUpload(view, file) {
+export default function handleUpload(view:any, file:any) {
   const size = parseFloat((file.size / 1024 / 1024).toFixed(4)); // get the file size in MB
 
   if ((file.type === 'image/jpeg' || file.type === 'image/png') && size < 10) {
@@ -34,7 +34,7 @@ export default function handleUpload(view, file) {
             });
             fileStore()
               .post(form)
-              .then((response) => {
+              .then((response:any) => {
                 const { schema } = view.state
   
                 const pos = view.state.selection.from || 0 // Use selection start position or default to 0
