@@ -25,7 +25,7 @@ export default function handleUpload(view:any, file:any) {
               // Handle progress if needed
             }
           })
-          .then((response) => {
+          .then((response:any) => {
             const form = new Form({
               name: file.name,
               mime: file.type,
