@@ -92,7 +92,9 @@ function onImageSelected() {
   const file = imageInput.value?.files?.[0];
   if (file) {
      bubbleRichTextEditor.value?.onImageUpload(file)
-     imageInput.value?.value = ''
+     if(imageInput.value){
+      imageInput.value.value = ''
+     }
   }
 
 }
