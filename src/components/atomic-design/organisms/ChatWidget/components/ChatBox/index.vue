@@ -1,9 +1,19 @@
 <template>
   <div class="border-t p-3 bg-slate-200 flex">
-    <div class="grow">
+    <div class="grow relative">
+      <div class=" border-gray-400 ml-2 absolute z-50 right-1 bottom-0" v-if="fileStore().fileStatus === null">
+          <!-- Existing buttons for text formatting -->
+          <!-- Add Image Upload Button -->
+          <input type="file" ref="imageInput" accept="image/*" class="hidden"  @change="onImageSelected" />
+          <button class="text-md text-gray-700 hover:text-blue-700" @click.prevent="triggerImageUpload" >
+            <Fa :icon="['fas', 'image']" />
+          </button>
+        </div>
       <BubbleRichTextEditor ref="bubbleRichTextEditor" v-model="form.message" :disabled="form.busy || fileStatusBusy"
-        @keydown.enter="handleEnter" class="bg-white rounded" />
+        @keydown.enter="handleEnter" class="bg-white rounded " :image="imageInput" />
+    
     </div>
+ 
     <button @click="submit" class="px-4 active:ring-2 active:ring-blue-300" :disabled="fileStatusBusy">
       <Spinner v-if="form.busy" />
       <Fa v-else :icon="['fas', 'paper-plane']" />
@@ -42,10 +52,15 @@ const form = ref<Form>(
   })
 )
 const bubbleRichTextEditor = ref<InstanceType<typeof BubbleRichTextEditor>>()
+const imageInput = ref<HTMLInputElement | null>(null);
 
 const fileStatusBusy = computed(() => {
   return fileStore().fileStatus === 'uploading'
 })
+
+const triggerImageUpload = () => {
+  imageInput.value?.click();
+};
 
 const emits = defineEmits(['created'])
 
@@ -72,6 +87,17 @@ function submit() {
       })
   }
 }
+
+function onImageSelected() {
+  const file = imageInput.value?.files?.[0];
+  if (file) {
+     bubbleRichTextEditor.value.onImageUpload(file)
+     imageInput.value.value = ''
+  }
+
+}
+
+
 function focus() {
   bubbleRichTextEditor.value?.focus()
 }
