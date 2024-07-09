@@ -2,7 +2,7 @@
   <div>
     <div class="flex justify-content-between">
       <div class="text-nowrap font-extralight truncate w-[500px]">
-        {{ scoreboard.objective_statement ?? scoreboard.xfactor_statement }}
+        {{  finalStatement }}
       </div>
       <div class="ml-auto pl-3">
         <div class="progres-line-container">
@@ -33,7 +33,7 @@ const props = defineProps({
 })
 
 const progress = computed(() => {
-  const targetValue = props.scoreboard?.target_value;
+  const targetValue = props.scoreboard?.latest_okrx_report?.over_all_target;
   const progressValue = props.scoreboard?.latest_okrx_report?.progress;
 
   if (progressValue === undefined || targetValue === undefined) {
@@ -59,6 +59,15 @@ const progress = computed(() => {
   }
 
   return { color, progress: Math.round(computedProgress * 100) / 100 };
+});
+
+
+const finalStatement = computed(() => {
+  if(props.scoreboard?.type === 'xfactor') {
+    return props.scoreboard.xfactor_statement;
+  }else {
+   return props.scoreboard.objective_statement
+  }
 });
 </script>
 
