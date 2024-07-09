@@ -60,14 +60,14 @@ const form = ref(
 const isLoadedOnce = ref(false)
 
 // computed
-const note = computed(() =>
-  noteStore().entries.find(
+const note = computed(() =>{
+  return noteStore().entries.find(
     (i) =>
       i.noteable_id == props.noteableId &&
-      i.noteable_type == 'session' &&
       i.privacy == props.privacy &&
       (props.privacy === NotePrivacy.Private ? i.created_by == authStore().user?.user_id : true)
-  )
+  )}
+  
 )
 
 // methods
@@ -80,7 +80,7 @@ function handleUpdated() {
 
   form.value.privacy = props.privacy
   form.value.noteable_id = props.noteableId
-  form.value.noteable_type = 'session'
+  form.value.noteable_type = 'win_win_report'
 
   nextTick(() => {
     if (note.value) {
@@ -93,7 +93,7 @@ function fetch() {
   if (!isLoadedOnce.value) {
     const params: any = {
       noteable_id: props.noteableId,
-      noteable_type: 'session',
+      noteableType: ['win_win_report','session'],
       privacy: props.privacy
     }
 
@@ -106,7 +106,8 @@ function fetch() {
         params,
         use_fetch_history: true
       })
-      .then(() => {
+      .then((data) => {
+        console.log(data)
         isLoadedOnce.value = true
       })
   }
