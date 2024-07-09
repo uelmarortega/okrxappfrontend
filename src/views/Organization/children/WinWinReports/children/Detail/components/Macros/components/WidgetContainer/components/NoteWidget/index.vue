@@ -20,12 +20,13 @@
         </div>
       </div>
       <div class="grow">
-
+        <!--:privacy="NotePrivacy.Private" -->
         <Note :key="winWinReportId + 'private'" :isVisible="privacy === NotePrivacy.Private"
-          v-show="privacy === NotePrivacy.Private" :privacy="NotePrivacy.Private" :noteable-id="winWinReportId">
+          v-show="privacy === NotePrivacy.Private" :privacy="privacy" :noteable-id="winWinReportId">
         </Note>
+          <!--:privacy="NotePrivacy.Shared" -->
         <Note :key="winWinReportId + 'shared'" :isVisible="privacy === NotePrivacy.Shared"
-          v-show="privacy === NotePrivacy.Shared" :privacy="NotePrivacy.Shared" :noteable-id="winWinReportId">
+          v-show="privacy === NotePrivacy.Shared" :privacy="privacy" :noteable-id="winWinReportId">
         </Note>
 
       </div>
@@ -92,6 +93,7 @@ const privacyOptions = [
 const privacy = ref<NotePrivacy>(NotePrivacy.Private)
 
 function handlePrivacyChange() {
+
   setTimeout(() => {
     Cookies.set('note_privacy_win_win', privacy.value)
   }, 100);
@@ -107,7 +109,8 @@ watch(
   () => props.winWinReportId,
   () => {
     if (props.winWinReportId)
-      noteStore().listen(props.winWinReportId || 0, 'session')
+      // noteStore().listen(props.winWinReportId || 0, 'session')
+      noteStore().listen(props.winWinReportId || 0, 'win_win_report')
   },
   { immediate: true }
 )
