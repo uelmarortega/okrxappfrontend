@@ -35,6 +35,7 @@
 
           <div class="pt-5">
             <div class="pt-0" v-if="resultView == 'team-members'">
+              <!-- @vue-ignore -->
               <TeamMembers :status-query="query.user_status" :users-query="query.user_ids" :activeView="activeView"
                 @member-status="viewForMemberStatus" />
             </div>

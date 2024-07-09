@@ -1,5 +1,4 @@
 <template>
-  <!-- <pre>{{ query }}</pre> -->
   <div class="flex mb-2 items-center mb-3">
     <h6 class="font-regular">Members</h6>
     <div class="relative flex ml-2">
@@ -132,7 +131,7 @@ const query = ref({
   search: null,
   order_by: null,
   status: 'all',
-  ids: [],
+  ids: null,
   order_direction: 'ASC',
   session_date_range: {
     from: null,
