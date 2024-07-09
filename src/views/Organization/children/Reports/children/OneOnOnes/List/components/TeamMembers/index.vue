@@ -46,10 +46,11 @@
             <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base w-[110px]">
               Member Status
             </th>
-            <th class="text-gray-700 text-center font-bold text-base" v-for="header in tableHeaders" :key="header"
-              v-if="activeView !== 'all-time' && activeView !== 'custom'">
-              <div class="py-2">{{ header }}</div>
-            </th>
+            <template v-if="activeView !== 'all-time' && activeView !== 'custom'">
+              <th class="text-gray-700 text-center font-bold text-base" v-for="header in tableHeaders" :key="header">
+                <div class="py-2">{{ header }}</div>
+              </th>
+            </template>
           </tr>
         </template>
         <template v-slot:body="row">
@@ -61,13 +62,13 @@
             :class="{ 'w-[110px]': activeView !== 'all-time' && activeView !== 'custom' }">
             <Status v-if="row.current_organization_user" :status="row.current_organization_user.status" />
           </td>
-          <td class="text-base border-r text-center" v-for="cell in tableBody(row)" :key="cell.value"
-            v-if="activeView !== 'all-time' && activeView !== 'custom'">
-            <!-- @vue-ignore -->
-            <MatchSession :one_on_ones="row.one_on_ones_member_role" :cellDate="cell" :active-view="activeView"
-              :cellHeader="filterInfo" />
-
-          </td>
+          <template v-if="activeView !== 'all-time' && activeView !== 'custom'">
+            <td class="text-base border-r text-center" v-for="cell in tableBody(row)" :key="cell.value">
+              <!-- @vue-ignore -->
+              <MatchSession :one_on_ones="row.one_on_ones_member_role" :cellDate="cell" :active-view="activeView"
+                :cellHeader="filterInfo" />
+            </td>
+          </template>
         </template>
 
       </Table>
