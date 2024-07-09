@@ -21,6 +21,7 @@
                   v-if="isMatch('retrospective', notification.type)" />
                   <ReportOut :notification="notification"
                   v-if="isMatch('report_out', notification.type)" />
+                <CoachingLogNotification :notification="notification" v-if="isMatch('coaching_log', notification.type)" />
               </div>
               <LoaderPlaceholder v-if="!isLoaded" class="p-5" />
             </div>
@@ -50,6 +51,7 @@ import WinWinNotification from './WinWin/index.vue'
 import OneOnOne from './OneOneOne/index.vue'
 import RetrospectiveNotification from './Retrospective/index.vue'
 import ReportOut from './ReportOut/index.vue'
+import CoachingLogNotification from './CoachingLog/index.vue'
 
 const scrollbar = ref<HTMLElement | null>(null)
 const notificationPanel = ref(null)
@@ -100,6 +102,7 @@ function isMatch(component: string, type: any) {
     "one_on_one": "App\\Notifications\\OneOnOne",
     "retrospective": "App\\Notifications\\Retrospective",
     "report_out":  "App\\Notifications\\ReportOut",
+    "coaching_log":  "App\\Notifications\\CoachingLog",
   }
   return type.includes(notification_types[component as keyof typeof notification_types])
 }
