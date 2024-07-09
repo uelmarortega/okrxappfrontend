@@ -106,8 +106,8 @@ function fetch() {
         params,
         use_fetch_history: true
       })
-      .then((data) => {
-        console.log(data)
+      .then(() => {
+
         isLoadedOnce.value = true
       })
   }
