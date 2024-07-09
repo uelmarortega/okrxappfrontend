@@ -64,6 +64,7 @@ const note = computed(() =>
  noteStore().entries.find(
     (i) =>
       i.noteable_id == props.noteableId &&
+     // i.noteable_type == 'session' &&
       i.privacy == props.privacy &&
       (props.privacy === NotePrivacy.Private ? i.created_by == authStore().user?.user_id : true)
   )
@@ -80,6 +81,7 @@ function handleUpdated() {
 
   form.value.privacy = props.privacy
   form.value.noteable_id = props.noteableId
+  //form.value.noteable_type = 'session'
   form.value.noteable_type = 'win_win_report'
 
   nextTick(() => {
@@ -93,6 +95,7 @@ function fetch() {
   if (!isLoadedOnce.value) {
     const params: any = {
       noteable_id: props.noteableId,
+      // noteable_type: 'session',
       noteableType: ['win_win_report','session'],
       privacy: props.privacy
     }
