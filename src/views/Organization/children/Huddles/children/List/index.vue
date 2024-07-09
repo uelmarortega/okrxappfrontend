@@ -87,10 +87,9 @@
           </td>
         </template>
       </Table>
-      <div v-else class="grow mb-20 flex flex-col justify-center items-center">
-        <p class="text-center text-lg font-semibold">No Huddles available.</p>
-      </div>
+      <NoHuddles v-else />
     </div>
+   
   </div>
 </template>
 <script setup lang="ts">
@@ -114,6 +113,7 @@ import Action from './components/Action.vue'
 import Attendance from './components/Attendance.vue'
 import Members from './components/Members/index.vue'
 import MoreOptions from './components/MoreOptions.vue'
+import NoHuddles from './components/NoHuddles.vue'
 
 // state
 const table = ref<InstanceType<typeof Table>>()
