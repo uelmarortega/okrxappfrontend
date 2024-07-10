@@ -32,7 +32,7 @@ const props = defineProps({
     required: true
   },
   cellHeader: {
-    type: String,
+    type: null,
   },
   activeView: {
     type: String,
@@ -68,7 +68,10 @@ const dayClass = computed(() => {
     return 'success'
   } else if (completionPercentage.value >= props.toleranceTo) {
     return 'yellow'
-  } else {
+  } else if (props.sessionTotal === 0) {
+    return 'gray'
+  }
+  else {
     return 'danger'
   }
 })
@@ -89,5 +92,10 @@ const dayClass = computed(() => {
 .danger {
   color: #FF4E66 !important;
   background-color: #ffe7e6;
+}
+
+.gray {
+  color: #F9FAFB !important;
+  background-color: #E5E7EB;
 }
 </style>
