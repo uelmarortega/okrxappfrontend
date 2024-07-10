@@ -31,7 +31,7 @@
       <Table v-if="!noData" ref="" :query="query" :ajaxUrl="'users/one-on-ones/member-report'" identifierField="user_id"
         @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded">
         <template v-slot:header>
-          <tr class="bg-gray-50 text-center th:border-r" v-if="activeView !== 'all-time' && activeView !== 'custom'">
+          <tr class="bg-gray-50 text-center th:border-r" v-if="activeView !== 'custom'">
             <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base border-b" colspan="2">Team
               Member
               Information</th>
@@ -45,7 +45,7 @@
             <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base w-[110px]">
               Member Status
             </th>
-            <template v-if="activeView !== 'all-time' && activeView !== 'custom'">
+            <template v-if="activeView !== 'custom'">
               <th class="text-gray-700 text-center font-bold text-base" v-for="header in tableHeaders" :key="header">
                 <div class="py-2">{{ header }}</div>
               </th>
@@ -53,18 +53,16 @@
           </tr>
         </template>
         <template v-slot:body="row">
-          <td class="flex border-r text-base py-2 px-4"
-            :class="{ 'w-[350px]': activeView !== 'all-time' && activeView !== 'custom' }">
+          <td class="flex border-r text-base py-2 px-4" :class="{ 'w-[350px]': activeView !== 'custom' }">
             <UserProfile :user="row" />
           </td>
-          <td class="text-base border-r py-2 px-12 text-center"
-            :class="{ 'w-[110px]': activeView !== 'all-time' && activeView !== 'custom' }">
+          <td class="text-base border-r py-2 px-12 text-center" :class="{ 'w-[110px]': activeView !== 'custom' }">
             <Status v-if="row.current_organization_user" :status="row.current_organization_user.status" />
           </td>
-          <template v-if="activeView !== 'all-time' && activeView !== 'custom'">
+          <template v-if="activeView !== 'custom'">
             <td class="text-base border-r text-center" v-for="cell in tableBody(row)" :key="cell.value">
               <!-- @vue-ignore -->
-              <MatchSession :one_on_ones="row.one_on_ones_member_role" :cellDate="cell" :active-view="activeView"
+              <MatchSession :one_on_ones="row.one_on_ones_participants" :cellDate="cell" :active-view="activeView"
                 :cellHeader="filterInfo" />
             </td>
           </template>
@@ -153,12 +151,12 @@ const filterInfo = computed(() => {
   } else if (props.activeView === 'quarter') {
     const quarter = Math.floor((oneOnOneStore().currentDate.getMonth() / 3)) + 1;
     const year = oneOnOneStore().currentDate.getFullYear();
-
     return `Q${quarter}, ${year}`;
-
   } else if (props.activeView === 'year') {
     const year = oneOnOneStore().currentDate.getFullYear();
     return year
+  } else if (props.activeView === 'all-time') {
+    return 'All-Time'
   }
   return '';
 });
@@ -191,6 +189,8 @@ const tableHeaders = computed(() => {
       new Date(currentDate.getFullYear(), startMonth + 1, 1).toLocaleString('default', { month: 'short' }),
       new Date(currentDate.getFullYear(), startMonth + 2, 1).toLocaleString('default', { month: 'short' }),
     ];
+  } else if (props.activeView === 'all-time') {
+    return ['From First To Last 1:1 Session']
   }
   return [];
 });
@@ -312,6 +312,8 @@ const tableBody = (row: any) => {
     });
     return cells;
 
+  } else if (props.activeView === 'all-time') {
+    return [{ date: 'All Time', value: 'data' }];
   }
   return [];
 };

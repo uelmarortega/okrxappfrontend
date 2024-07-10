@@ -31,7 +31,7 @@ const props = defineProps({
     required: true
   },
   cellHeader: {
-    type: String,
+    type: null,
   },
   activeView: {
     type: String,
@@ -51,7 +51,7 @@ const checkIfSameDay = (one_on_ones: OneOnOne[], cellDate: any) => {
     if (props.activeView === 'week') {
       // @ts-ignore
       sessionDetails = one_on_one.sessions.filter((session: Session) =>
-        isSameDay(parseISO(session.session_date), cellDate.date)
+        isSameDay(parseISO(session.session_date), parseISO(cellDate.date))
       );
     } else if (props.activeView === 'month') {
       const startOfWeek = parseISO(cellDate.startOfWeek);
@@ -69,6 +69,9 @@ const checkIfSameDay = (one_on_ones: OneOnOne[], cellDate: any) => {
         const sessionDate = parseISO(session.session_date);
         return sessionDate >= startOfMonth && sessionDate <= endOfMonth;
       });
+    } else if (props.activeView === 'all-time') {
+      // @ts-ignore
+      sessionDetails = one_on_one.sessions
     }
 
     matchedSessions.push(...sessionDetails);
