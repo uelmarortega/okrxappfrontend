@@ -109,7 +109,6 @@ function fetch() {
         use_fetch_history: true
       })
       .then(() => {
-
         isLoadedOnce.value = true
       })
   }
