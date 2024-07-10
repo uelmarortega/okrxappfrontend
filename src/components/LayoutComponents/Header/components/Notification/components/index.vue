@@ -9,7 +9,7 @@
             @click="onClick = false" />
         </div>
 
-        <div ref="scrollbar" class=" overflow-y-auto max-h-[94.5%]" @click="onClick = false">
+        <div ref="scrollbar" class=" overflow-y-auto max-h-[92%]" @click="onClick = false">
           <div v-if="isChecked">
             <div v-if="hasNotification">
               <div v-for="(notification, index) in notificationStore().entries"
