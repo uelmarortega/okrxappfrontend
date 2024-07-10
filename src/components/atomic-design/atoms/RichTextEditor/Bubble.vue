@@ -58,6 +58,7 @@ import handleDrop from '@/lib/Tiptap/HandleDrop';
 import handlePaste from '@/lib/Tiptap/HandlePaste';
 import ImageResize from 'tiptap-extension-resize-image';
 import PlaceholderPlugin from '@/lib/Tiptap/plugins/PlaceholderPlugin'
+import handleUpload from '@/lib/Tiptap/HandleUpload'
 
 const emits = defineEmits(['update:modelValue', 'focus', 'blur'])
 const props = defineProps({
@@ -165,8 +166,16 @@ watch(() => disableButton.value, () => {
   }
 })
 
+function onImageUpload(imageInput: any) {
+  handleUpload(editor.value?.view,imageInput)
+
+}
+
+
+
 defineExpose({
-  focus
+  focus,
+  onImageUpload
 })
 </script>
 <style lang="scss">
