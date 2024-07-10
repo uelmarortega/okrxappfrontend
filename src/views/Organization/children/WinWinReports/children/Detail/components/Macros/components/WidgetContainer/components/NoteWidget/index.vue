@@ -20,6 +20,7 @@
         </div>
       </div>
       <div class="grow">
+
         <Note :key="winWinReportId + 'private'" :isVisible="privacy === NotePrivacy.Private"
           v-show="privacy === NotePrivacy.Private" :privacy="NotePrivacy.Private" :noteable-id="winWinReportId">
         </Note>
@@ -91,7 +92,6 @@ const privacyOptions = [
 const privacy = ref<NotePrivacy>(NotePrivacy.Private)
 
 function handlePrivacyChange() {
-
   setTimeout(() => {
     Cookies.set('note_privacy_win_win', privacy.value)
   }, 100);
