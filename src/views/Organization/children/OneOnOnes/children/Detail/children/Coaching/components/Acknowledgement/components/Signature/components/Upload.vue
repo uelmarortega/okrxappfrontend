@@ -6,7 +6,7 @@
       </div>
 
       <div class="my-1">
-        <input type="file" ref="fileInput" @change="handleFileChange" class="hidden" />
+        <input type="file" ref="fileInput" @change="handleFileChange" class="hidden" accept=".jpg, .jpeg, .png" />
         <Button class="py-[0.5rem] mt-2" @click="openFileImage">
           Select Image
         </Button>
@@ -51,6 +51,12 @@ const maxHeight = 1080;
 
 function validateFile(file: File): Promise<boolean> {
   return new Promise((resolve) => {
+    if (!file.type.match('image/jpeg') && !file.type.match('image/png')) {
+      toast.error('File type not supported. Please upload a JPG or PNG image.', {
+        position: 'top-right',
+      })
+      return resolve(false);
+    }
     if (file.size > maxSize) {
       toast.error('File size exceeds 2MB limit', {
         position: 'top-right',
