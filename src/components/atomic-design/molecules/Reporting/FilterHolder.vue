@@ -41,7 +41,7 @@
               <p class="mt-1">Filter (Single Selection)</p>
             </div>
             <div v-for="(  item, index  ) in   memberStatuses  " :key="index">
-              <div class="px-3 mt-1" v-tippy="{ content: item.name, placement: 'left' }">
+              <div class="px-3 mt-1" v-tippy="{ content: item.name, placement: 'right' }">
                 <div class="flex">
                   <input class="border border-gray-400 rounded-sm mr-3" type="checkbox"
                     :checked="isStatusSelected(item)" @change="toggleStatusSelection(item)" />
@@ -59,7 +59,7 @@
           <!-- status and frequencies only -->
           <div v-if="staticData" class="mb-2">
             <div v-for="(  item, index  ) in   baseStaticFilter  " :key="index">
-              <div class="px-3 mt-1" v-tippy="{ content: item.name, placement: 'left' }">
+              <div class="px-3 mt-1" v-tippy="{ content: item.name, placement: 'right' }">
                 <div class="flex">
                   <input class="border border-gray-400 rounded-sm mr-3" type="checkbox" :checked="isSelected(item)"
                     @change="toggleSelection(item)" />
@@ -77,7 +77,7 @@
             v-else>
             <template v-slot:body="item">
               <div class="px-3 my-2"
-                v-tippy="{ content: filterCode === 'coaches' || filterCode === 'members' || filterCode === 'facilitators' ? item.profile.full_name : item.name, placement: 'left' }">
+                v-tippy="{ content: filterCode === 'coaches' || filterCode === 'members' || filterCode === 'facilitators' ? item.profile.full_name : item.name, placement: 'right' }">
                 <div class="flex items-center">
                   <input class="border border-gray-400 rounded-sm mr-3" type="checkbox" :checked="isSelected(item)"
                     @change="toggleSelection(item)" />
