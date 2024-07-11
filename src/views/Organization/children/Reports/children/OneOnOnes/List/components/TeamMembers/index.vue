@@ -62,7 +62,7 @@
           <template v-if="activeView !== 'custom'">
             <td class="text-base border-r text-center" v-for="cell in tableBody(row)" :key="cell.value">
               <!-- @vue-ignore -->
-              <MatchSession :one_on_ones="row.one_on_ones_participants" :cellDate="cell" :active-view="activeView"
+              <MatchSession :one_on_ones="row.one_on_ones_member_role" :cellDate="cell" :active-view="activeView"
                 :cellHeader="filterInfo" />
             </td>
           </template>

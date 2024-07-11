@@ -27,66 +27,61 @@
             </div>
             <h2 class="text-[14px] font-semibold mb-1 mt-2">Sessions</h2>
 
-            <PerfectScrollbar class="w-full" :class="{ 'h-[400px] pr-3': props.one_on_ones?.length > 10 }">
-              <div class="mb-2" v-if="filteredCompletedSessions.length > 0">
-                <h4 class="text-[12px]">Conducted</h4>
-                <div v-for="one_on_one in filteredCompletedSessions" :key="one_on_one.one_on_one_id">
-                  <div class="flex items-center py-1">
-                    <Fa :icon="['fas', 'square']" :class="`text-[16px] color-conducted`" />
-                    <div class="flex items-center text-sm font-semibold ml-1">
-                      <div class="inline-block text-ellipsis whitespace-nowrap overflow-hidden w-[200px]">
-                        <router-link
-                          :to="{ name: 'one_on_one.main', params: { one_on_one_id: one_on_one.one_on_one_id } }"
-                          v-tippy="`${one_on_one.name}`" target="_blank">
-                          {{ one_on_one.name }}
-                        </router-link>
-                      </div>
-                      <div
-                        class="capitalize inline-block text-xs font-medium px-1  rounded-sm ml-1 color-palette bg-black/30 text-white one_on_one !py-0">
-                        {{
-      one_on_one.role
-    }}</div>
-
-
+            <div class="mb-2" v-if="filteredCompletedSessions.length > 0">
+              <h4 class="text-[12px]">Conducted</h4>
+              <div v-for="one_on_one in filteredCompletedSessions" :key="one_on_one.one_on_one_id">
+                <div class="flex items-center py-1">
+                  <Fa :icon="['fas', 'square']" :class="`text-[16px] color-conducted`" />
+                  <div class="flex items-center text-sm font-semibold ml-1">
+                    <div class="inline-block text-ellipsis whitespace-nowrap overflow-hidden w-[200px]">
+                      <router-link
+                        :to="{ name: 'one_on_one.main', params: { one_on_one_id: one_on_one.one_on_one_id } }"
+                        v-tippy="`${one_on_one.name}`" target="_blank">
+                        {{ one_on_one.name }}
+                      </router-link>
                     </div>
-                    <div class="ml-auto text-sm">{{ `${one_on_one.sessions.length} ${one_on_one.sessions.length > 1 ?
+                    <!-- <div
+                      class="capitalize inline-block text-xs font-medium px-1  rounded-sm ml-1 color-palette bg-black/30 text-white one_on_one !py-0">
+                      {{
+      one_on_one.role
+    }}</div> -->
+                  </div>
+                  <div class="ml-auto text-sm">{{ `${one_on_one.sessions.length} ${one_on_one.sessions.length > 1 ?
       'sessions' :
       'session'} ` }} <span class="cursor-pointer" v-tippy="'Average Duration'">{{
       `(${formatDuration(one_on_one.averageDuration)})` }}</span></div>
-                  </div>
                 </div>
               </div>
+            </div>
 
-              <div v-if="filteredMissedSessions.length > 0">
-                <h4 class="text-[12px]">Missed</h4>
-                <div v-for="one_on_one in filteredMissedSessions" :key="one_on_one.one_on_one_id">
-                  <div class="flex items-center py-1">
-                    <Fa :icon="['fas', 'square']" :class="`text-[16px] color-missed`" />
-                    <div class="flex items-center text-sm font-semibold ml-1">
-                      <div class="inline-block text-ellipsis whitespace-nowrap overflow-hidden w-[200px]">
-                        <router-link
-                          :to="{ name: 'one_on_one.main', params: { one_on_one_id: one_on_one.one_on_one_id } }"
-                          v-tippy="`${one_on_one.name}`" target="_blank">
-                          {{ one_on_one.name }}
-                        </router-link>
-                      </div>
-                      <div
-                        class="capitalize inline-block text-xs font-medium px-1  rounded-sm ml-1 color-palette bg-black/30 text-white one_on_one !py-0">
-                        {{
-      one_on_one.role
-    }}</div>
+            <div v-if="filteredMissedSessions.length > 0">
+              <h4 class="text-[12px]">Missed</h4>
+              <div v-for="one_on_one in filteredMissedSessions" :key="one_on_one.one_on_one_id">
+                <div class="flex items-center py-1">
+                  <Fa :icon="['fas', 'square']" :class="`text-[16px] color-missed`" />
+                  <div class="flex items-center text-sm font-semibold ml-1">
+                    <div class="inline-block text-ellipsis whitespace-nowrap overflow-hidden w-[200px]">
+                      <router-link
+                        :to="{ name: 'one_on_one.main', params: { one_on_one_id: one_on_one.one_on_one_id } }"
+                        v-tippy="`${one_on_one.name}`" target="_blank">
+                        {{ one_on_one.name }}
+                      </router-link>
                     </div>
-                    <div class="ml-auto text-sm">{{ `${one_on_one.sessions.length} ${one_on_one.sessions.length > 1 ?
-      'sessions' :
-                      'session'} ` }} </div>
+                    <!-- <div
+                      class="capitalize inline-block text-xs font-medium px-1  rounded-sm ml-1 color-palette bg-black/30 text-white one_on_one !py-0">
+                      {{
+      one_on_one.role
+    }}</div> -->
                   </div>
+                  <div class="ml-auto text-sm">{{ `${one_on_one.sessions.length} ${one_on_one.sessions.length > 1 ?
+      'sessions' :
+      'session'} ` }} </div>
                 </div>
               </div>
+            </div>
 
-              <div v-if="filteredCompletedSessions.length == 0 && filteredMissedSessions.length == 0"
-                class="border text-gray-600 p-2 text-base text-center">No Sessions Available</div>
-            </PerfectScrollbar>
-
+            <div v-if="filteredCompletedSessions.length == 0 && filteredMissedSessions.length == 0"
+              class="border text-gray-600 p-2 text-base text-center">No Sessions Available</div>
           </div>
 
         </div>
@@ -99,7 +94,6 @@
 // npm dependencies
 import { type PropType, computed } from 'vue';
 import { parseISO, format } from 'date-fns';
-import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 
 // types
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne';

@@ -455,7 +455,7 @@ function mergeLoaded(data: any) {
 function fetchOneOnOneStatisticNumbers() {
   isLoading.value = true
 
-  let computedNumbers = {
+  let computedNumbers: any = {
     user_status: query.value.user_status,
     user_ids: query.value.user_ids,
     client_ids: query.value.client_ids,
@@ -464,7 +464,11 @@ function fetchOneOnOneStatisticNumbers() {
     frequencies: query.value.frequencies,
     statuses: query.value.statuses,
 
-    session_date_range: query.value.session_date_range
+    // session_date_range: query.value.session_date_range
+  }
+
+  if (view.value !== 'all-time') {
+    computedNumbers.session_date_range = query.value.session_date_range
   }
 
   oneOnOneStore().fetchOneOnOneStatisticNumbers(computedNumbers).then(() => {
