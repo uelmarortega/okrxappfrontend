@@ -17,15 +17,22 @@
       </div>
     </div>
     <div v-if="isLoaded" class="grow">
-      <RickTextEditor v-if="reportOutWin" :debounce="1000" @change="handleUpdated" autoScroll v-model="form.text"
-        class="h-full">
+      <RichTextEditor ref="richTextEditor" v-if="reportOutWin" :debounce="1000" @change="handleUpdated" autoScroll applyMaxWidth v-model="form.text"
+        class="h-full" :class="isEditorExpanded ? '!fixed w-full left-0 top-0 bg-white z-[100]' : ''">
         <template #appendToolbar>
           <div v-if="form.busy" class="flex mr-5 items-center">
             <Spinner class="mr-2" />
             Saving...
           </div>
+          <div class="ml-auto">
+            <button class="outline-none" @click="expand"
+              v-tippy="{ content: isEditorExpanded ? `Minimize Content <span class='bg-black px-1'>esc</span>` : 'Expand Content' }">
+              <Fa v-if="!isEditorExpanded" :icon="['fal', 'expand']" />
+              <Fa v-else :icon="['fal', 'close']" style="font-size: 25px;" />
+            </button>
+          </div>
         </template>
-      </RickTextEditor>
+      </RichTextEditor>
       <div v-else class="absolute-center">
         <Button @click="create">
           <Fa :icon="['fal', 'pen']" class="mr-2" />
@@ -40,7 +47,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref, type PropType, watch, onMounted } from 'vue';
+import { computed, ref, type PropType, watch, onMounted, onUnmounted, nextTick } from 'vue';
 import { Button, Spinner } from 'flowbite-vue';
 import { getQuarter, setQuarter, startOfQuarter } from 'date-fns';
 
@@ -52,7 +59,7 @@ import type { ReportOut } from '@/types/ReportOut/ReportOut';
 import { reportOutWinStore } from '@/stores/report_out/report_out_win';
 
 // common components
-import RickTextEditor from '@/components/atomic-design/atoms/RichTextEditor/Default.vue'
+import RichTextEditor from '@/components/atomic-design/atoms/RichTextEditor/Default.vue'
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue';
 
 const props = defineProps({
@@ -70,7 +77,9 @@ const props = defineProps({
 const form = ref<Form>(new Form({
   text: null
 }))
+const richTextEditor = ref<InstanceType <typeof RichTextEditor>>()
 const isLoaded = ref(false)
+const isEditorExpanded = ref(false)
 
 // computed
 const reportOutWin = computed(() => reportOutWinStore().entries.find(i => i.report_out_reporter_id === props.reportOutReporter.report_out_reporter_id && i.is_previous === false))
@@ -121,9 +130,30 @@ function create() {
   form.value.text = null
   reportOutWinStore().post(form.value)
 }
+function expand() {
+  isEditorExpanded.value = !isEditorExpanded.value
+
+  if (isEditorExpanded.value) {
+    // add esc key listener
+    window.addEventListener('keydown', minimize)
+  }
+
+  nextTick(() => {
+    richTextEditor.value?.focus(true)
+  })
+}
+function minimize(e: KeyboardEvent) {
+  if (e.key === 'Escape') {
+    isEditorExpanded.value = false
+    window.removeEventListener('keydown', minimize)
+  }
+}
 
 onMounted(() => {
   fetch()
+})
+onUnmounted(() => {
+  window.removeEventListener('keydown', minimize)
 })
 
 watch(() => reportOutWin.value?.text, () => {

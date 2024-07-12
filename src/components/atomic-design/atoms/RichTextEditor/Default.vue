@@ -15,42 +15,42 @@
         </template>
         <list-group>
           <ListGroupItem :class="{
-      'bg-gray-100 text-primary': editor.isActive('heading', {
-        level: 5
-      })
-    }" class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
+            'bg-gray-100 text-primary': editor.isActive('heading', {
+              level: 5
+            })
+          }" class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
             @click.prevent="editor.chain().focus().toggleHeading({ level: 1 }).run()">
             Normal
           </ListGroupItem>
           <ListGroupItem :class="{
-      'bg-gray-100 text-primary': editor.isActive('heading', {
-        level: 1
-      })
-    }" class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
+            'bg-gray-100 text-primary': editor.isActive('heading', {
+              level: 1
+            })
+          }" class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
             @click.prevent="editor.chain().focus().toggleHeading({ level: 1 }).run()">
             <Fa :icon="['fal', 'h1']" />
           </ListGroupItem>
           <ListGroupItem :class="{
-      'bg-gray-100 text-primary': editor.isActive('heading', {
-        level: 2
-      })
-    }" class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
+            'bg-gray-100 text-primary': editor.isActive('heading', {
+              level: 2
+            })
+          }" class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
             @click.prevent="editor.chain().focus().toggleHeading({ level: 2 }).run()">
             <Fa :icon="['fal', 'h2']" />
           </ListGroupItem>
           <ListGroupItem :class="{
-      'bg-gray-100 text-primary': editor.isActive('heading', {
-        level: 3
-      })
-    }" class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
+            'bg-gray-100 text-primary': editor.isActive('heading', {
+              level: 3
+            })
+          }" class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
             @click.prevent="editor.chain().focus().toggleHeading({ level: 3 }).run()">
             <Fa :icon="['fal', 'h3']" />
           </ListGroupItem>
           <ListGroupItem :class="{
-      'bg-gray-100 text-primary': editor.isActive('heading', {
-        level: 4
-      })
-    }" class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
+            'bg-gray-100 text-primary': editor.isActive('heading', {
+              level: 4
+            })
+          }" class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
             @click.prevent="editor.chain().focus().toggleHeading({ level: 4 }).run()">
             <Fa :icon="['fal', 'h4']" />
           </ListGroupItem>
@@ -91,7 +91,7 @@
           <Fa :icon="['fal', 'link']" />
         </button>
       </div>
-      <div v-if="$slots.appendToolbar" :class="emptyLabel ? '' : 'ml-5 flex items-center'">
+      <div v-if="$slots.appendToolbar" :class="emptyLabel ? '' : 'ml-5 flex items-center flex-1'">
         <slot name="appendToolbar" />
         <span v-if="!editor.isEditable">
           <span>
@@ -102,8 +102,12 @@
       </div>
     </div>
     <div class="grow relative">
-      <PerfectScrollbar id="calendar-scrollbar" class="w-full h-full" :class="{ '!absolute': autoScroll }">
-        <EditorContent ref="editorContent" :editor="editor" class="text-[14px] h-full" style="word-break: break-word" />
+      <PerfectScrollbar id="calendar-scrollbar" class="w-full h-full flex flex-col"
+        :class="{ '!absolute': autoScroll }">
+        <div class="mx-auto flex-1 w-full" :class="{ 'max-w-[900px]': applyMaxWidth }">
+          <EditorContent ref="editorContent" :editor="editor" class="text-[14px] h-full"
+            style="word-break: break-word" />
+        </div>
       </PerfectScrollbar>
     </div>
   </div>
@@ -145,6 +149,9 @@ const props = defineProps({
     default: 0
   },
   autoScroll: {
+    type: Boolean
+  },
+  applyMaxWidth: {
     type: Boolean
   },
   emptyLabel: Boolean,
@@ -239,8 +246,8 @@ onBeforeUnmount(() => {
 })
 
 // methods
-function focus() {
-  editor.value?.commands.focus('end')
+function focus(start: boolean = false) {
+  editor.value?.commands.focus(start ? 'start' : 'end')
 }
 const toggleLink = () => {
   if (editor.value?.isActive('link')) {
