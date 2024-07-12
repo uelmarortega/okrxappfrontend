@@ -302,7 +302,7 @@ function mergeLoaded(data: any) {
 function fetchRetroStatisticNumbers() {
   isLoading.value = true
 
-  let computedNumbers = {
+  let computedNumbers: any = {
     user_ids: query.value.user_ids,
     facilitator_ids: query.value.facilitator_ids,
     leadership_coach_ids: query.value.leadership_coach_ids,
@@ -310,7 +310,11 @@ function fetchRetroStatisticNumbers() {
     statuses: query.value.statuses,
     formats: query.value.formats,
 
-    session_date_range: query.value.session_date_range
+    // session_date_range: query.value.session_date_range
+  }
+
+  if (view.value !== 'all-time') {
+    computedNumbers.session_date_range = query.value.session_date_range
   }
 
   retrospectiveStore().fetchRetroStatisticNumbers(computedNumbers).then(() => {

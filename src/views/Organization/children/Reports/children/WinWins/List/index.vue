@@ -293,7 +293,7 @@ function mergeLoaded(data: any) {
 function fetchWinWinStatisticNumbers() {
   isLoading.value = true
 
-  let computedNumbers = {
+  let computedNumbers: any = {
     user_ids: query.value.user_ids,
     client_ids: query.value.client_ids,
     leadership_coach_ids: query.value.leadership_coach_ids,
@@ -302,7 +302,11 @@ function fetchWinWinStatisticNumbers() {
     statuses: query.value.statuses,
     review_types: query.value.review_types,
 
-    review_date_range: query.value.review_date_range
+    // review_date_range: query.value.review_date_range
+  }
+
+  if (view.value !== 'all-time') {
+    computedNumbers.review_date_range = query.value.review_date_range
   }
 
   winWinReportStore().fetchWinWinStatisticNumbers(computedNumbers).then(() => {
