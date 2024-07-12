@@ -55,12 +55,14 @@ function validateFile(file: File): Promise<boolean> {
       toast.error('File type not supported. Please upload a JPG or PNG image.', {
         position: 'top-right',
       })
+      clearFileInput()
       return resolve(false);
     }
     if (file.size > maxSize) {
       toast.error('File size exceeds 2MB limit', {
         position: 'top-right',
       })
+      clearFileInput()
       return resolve(false);
     }
 
@@ -70,6 +72,7 @@ function validateFile(file: File): Promise<boolean> {
         toast.error('Image dimensions exceed 1920x1080 limit', {
           position: 'top-right',
         })
+        clearFileInput()
         return resolve(false);
       }
       resolve(true);
@@ -98,6 +101,13 @@ async function handleFileChange(event: Event) {
 
 function openFileImage() {
   fileInput.value.click()
+}
+
+function clearFileInput() {
+  if (fileInput.value) {
+    fileInput.value.value = "";
+  }
+  clear();
 }
 
 function clear() {
