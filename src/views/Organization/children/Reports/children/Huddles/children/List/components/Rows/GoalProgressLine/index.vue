@@ -89,10 +89,10 @@ const goalsProgress = computed(() => {
 
     if (goal.latest_okrx_report) {
       if (goal.start_value > goal.target_value) {
-        progress = Math.min((goal.latest_okrx_report.progress / goal.target_value) * 100, 100);
+        progress = Math.min((goal.latest_okrx_report.progress / goal.latest_okrx_report?.over_all_target) * 100, 100);
       } else {
         if (goal.latest_okrx_report.progress != 0) {
-          progress = Math.min((goal.latest_okrx_report.progress / goal.target_value) * 100, 100);
+          progress = Math.min((goal.latest_okrx_report.progress / goal.latest_okrx_report?.over_all_target) * 100, 100);
         }
       }
     }

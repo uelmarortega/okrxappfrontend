@@ -2,7 +2,7 @@
   <Teleport to="body">
     <div
       v-if="webRtcStatus == 'pending'"
-      class="top-0 left-0 fixed h-full w-full z-50 bg-gray-100 overflow-auto"
+      class="top-0 left-0 fixed h-full w-full z-[60] bg-gray-100 overflow-auto"
     >
       <div v-if="isSomethingWrong" class="h-full flex items-center justify-center">
         <div class="mx-auto">
