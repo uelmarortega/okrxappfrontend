@@ -17,8 +17,9 @@
       </div>
     </div>
     <div v-if="isLoaded" class="grow">
-      <RichTextEditor ref="richTextEditor" v-if="reportOutWin" :debounce="1000" @change="handleUpdated" autoScroll applyMaxWidth v-model="form.text"
-        class="h-full" :class="isEditorExpanded ? '!fixed w-full left-0 top-0 bg-white z-[100]' : ''">
+      <RichTextEditor ref="richTextEditor" v-if="reportOutWin" :debounce="1000" @change="handleUpdated" autoScroll
+        applyMaxWidth v-model="form.text" class="h-full"
+        :class="isEditorExpanded ? '!fixed w-full left-0 top-0 bg-white z-[100]' : ''">
         <template #appendToolbar>
           <div v-if="form.busy" class="flex mr-5 items-center">
             <Spinner class="mr-2" />
@@ -63,6 +64,7 @@ import { reportOutStore } from '@/stores/report_out/report_out';
 import RichTextEditor from '@/components/atomic-design/atoms/RichTextEditor/Default.vue'
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue';
 import { reportOutReporterStore } from '@/stores/report_out/report_out_reporter';
+import { sessionStore } from '@/stores/session/session';
 
 const props = defineProps({
   reportOutReporter: {
@@ -79,11 +81,11 @@ const props = defineProps({
 const form = ref<Form>(new Form({
   text: null,
 }))
-const richTextEditor = ref<InstanceType <typeof RichTextEditor>>()
+const richTextEditor = ref<InstanceType<typeof RichTextEditor>>()
 const isLoaded = ref(false)
-const isEditorExpanded = ref(false)
 
 // computed
+const isEditorExpanded = computed(() => sessionStore().meta?.expanded_win == reportOutWin.value?.report_out_win_id)
 const reportOutWin = computed(() => {
   if (props.reportOutReporter.reference_report_out_id && props.reportOutReporter.is_referencing_previous_report_out_wins) {
     const report_out_user = reportOutReporterStore().entries.find(i => i.report_out_id === props.reportOutReporter.reference_report_out_id && i.reporter_id === props.reportOutReporter.reporter_id && i.reporter_type === props.reportOutReporter.reporter_type)
@@ -164,11 +166,11 @@ function create() {
   reportOutWinStore().post(form.value)
 }
 function expand() {
-  isEditorExpanded.value = !isEditorExpanded.value
 
-  if (isEditorExpanded.value) {
-    // add esc key listener
-    window.addEventListener('keydown', minimize)
+  if (!isEditorExpanded.value) {
+    sessionStore().setMeta({ expanded_win: reportOutWin.value?.report_out_win_id })
+  } else {
+    sessionStore().setMeta({ expanded_win: null })
   }
 
   nextTick(() => {
@@ -177,18 +179,26 @@ function expand() {
 }
 function minimize(e: KeyboardEvent) {
   if (e.key === 'Escape') {
-    isEditorExpanded.value = false
+    sessionStore().setMeta({ expanded_win: null })
     window.removeEventListener('keydown', minimize)
   }
 }
 
 onUnmounted(() => {
+  sessionStore().setMeta({ expanded_win: null })
   window.removeEventListener('keydown', minimize)
 })
 
+watch(() => isEditorExpanded.value, () => {
+  if (isEditorExpanded.value) {
+    // add esc key listener
+    window.addEventListener('keydown', minimize)
+  }
+}, { immediate: true })
+
 watch(() => props.reportOutReporter.report_out_reporter_id, () => {
   fetch()
-}, { immediate: true})
+}, { immediate: true })
 watch(() => reportOutWin.value, () => {
   if (reportOutWin.value?.text == undefined && reportOutWin.value) {
     reportOutWinStore().find(reportOutWin.value.report_out_win_id, {}, null, true)

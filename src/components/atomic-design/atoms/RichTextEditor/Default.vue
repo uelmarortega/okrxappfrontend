@@ -286,6 +286,7 @@ defineExpose({
 :deep(.ProseMirror) {
   height: 100%;
   padding: 1rem;
+  padding-bottom: 100px;
   min-height: 100px;
 
   &:focus {

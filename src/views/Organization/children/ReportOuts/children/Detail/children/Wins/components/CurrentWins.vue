@@ -17,8 +17,9 @@
       </div>
     </div>
     <div v-if="isLoaded" class="grow">
-      <RichTextEditor ref="richTextEditor" v-if="reportOutWin" :debounce="1000" @change="handleUpdated" autoScroll applyMaxWidth v-model="form.text"
-        class="h-full" :class="isEditorExpanded ? '!fixed w-full left-0 top-0 bg-white z-[100]' : ''">
+      <RichTextEditor ref="richTextEditor" v-if="reportOutWin" :debounce="1000" @change="handleUpdated" autoScroll
+        applyMaxWidth v-model="form.text" class="h-full"
+        :class="isEditorExpanded ? '!fixed w-full left-0 top-0 bg-white z-[100]' : ''">
         <template #appendToolbar>
           <div v-if="form.busy" class="flex mr-5 items-center">
             <Spinner class="mr-2" />
@@ -61,6 +62,7 @@ import { reportOutWinStore } from '@/stores/report_out/report_out_win';
 // common components
 import RichTextEditor from '@/components/atomic-design/atoms/RichTextEditor/Default.vue'
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue';
+import { sessionStore } from '@/stores/session/session';
 
 const props = defineProps({
   reportOutReporter: {
@@ -77,11 +79,11 @@ const props = defineProps({
 const form = ref<Form>(new Form({
   text: null
 }))
-const richTextEditor = ref<InstanceType <typeof RichTextEditor>>()
+const richTextEditor = ref<InstanceType<typeof RichTextEditor>>()
 const isLoaded = ref(false)
-const isEditorExpanded = ref(false)
 
 // computed
+const isEditorExpanded = computed(() => sessionStore().meta?.expanded_win == reportOutWin.value?.report_out_win_id)
 const reportOutWin = computed(() => reportOutWinStore().entries.find(i => i.report_out_reporter_id === props.reportOutReporter.report_out_reporter_id && i.is_previous === false))
 const quarter = computed(() => {
   if (startDate.value) {
@@ -131,11 +133,11 @@ function create() {
   reportOutWinStore().post(form.value)
 }
 function expand() {
-  isEditorExpanded.value = !isEditorExpanded.value
 
-  if (isEditorExpanded.value) {
-    // add esc key listener
-    window.addEventListener('keydown', minimize)
+  if (!isEditorExpanded.value) {
+    sessionStore().setMeta({ expanded_win: reportOutWin.value?.report_out_win_id })
+  } else {
+    sessionStore().setMeta({ expanded_win: null })
   }
 
   nextTick(() => {
@@ -144,7 +146,7 @@ function expand() {
 }
 function minimize(e: KeyboardEvent) {
   if (e.key === 'Escape') {
-    isEditorExpanded.value = false
+    sessionStore().setMeta({ expanded_win: null })
     window.removeEventListener('keydown', minimize)
   }
 }
@@ -153,8 +155,16 @@ onMounted(() => {
   fetch()
 })
 onUnmounted(() => {
+  sessionStore().setMeta({ expanded_win: null })
   window.removeEventListener('keydown', minimize)
 })
+
+watch(() => isEditorExpanded.value, () => {
+  if (isEditorExpanded.value) {
+    // add esc key listener
+    window.addEventListener('keydown', minimize)
+  }
+}, { immediate: true })
 
 watch(() => reportOutWin.value?.text, () => {
   if (reportOutWin.value) {
