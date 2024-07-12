@@ -64,7 +64,7 @@ const note = computed(() =>
  noteStore().entries.find(
     (i) =>
       i.noteable_id == props.noteableId &&
-     // i.noteable_type == 'session' &&
+      i.noteable_type == 'win_win_report' &&
       i.privacy == props.privacy &&
       (props.privacy === NotePrivacy.Private ? i.created_by == authStore().user?.user_id : true)
   )
@@ -95,8 +95,7 @@ function fetch() {
   if (!isLoadedOnce.value) {
     const params: any = {
       noteable_id: props.noteableId,
-      // noteable_type: 'session',
-      noteableType: ['win_win_report','session'],
+      noteable_type: 'win_win_report',
       privacy: props.privacy
     }
 
@@ -110,7 +109,6 @@ function fetch() {
         use_fetch_history: true
       })
       .then(() => {
-
         isLoadedOnce.value = true
       })
   }
