@@ -1,7 +1,7 @@
 <template>
   <div>
     <Button v-if="winWinReport.status != 'completed'"
-      :to="{ name: 'win_win_report.complete', params: { win_win_report_id: winWinReport.win_win_report_id } }"
+      :to="{ name: 'win_win_report.signature', params: { win_win_report_id: winWinReport.win_win_report_id } }"
       variant="success">
       <Fa :icon="['fal', 'check']" class="mr-2" />
       Complete

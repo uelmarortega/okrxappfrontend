@@ -630,6 +630,15 @@ export default <RouteRecordRaw[]>[
                 ]
               },
               {
+                path: 'signature',
+                name: 'win_win_report.signature',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/WinWinReports/children/Detail/children/Signature/index.vue'
+                  ),
+                meta: { label: 'Complete' },
+              },
+              {
                 path: 'complete',
                 name: 'win_win_report.complete',
                 component: () =>
