@@ -1,6 +1,6 @@
 <template>
   <div>
-    <Day :one_on_ones="one_on_ones" :sessionMatched="sessionMatched" :sessionTotal="sessionTotal"
+    <Day :oneOnOnes="oneOnOnes" :sessionMatched="sessionMatched" :sessionTotal="sessionTotal"
       :sessionCompleted="sessionCompleted" :cell="cellDate" :cellHeader="cellHeader" :activeView="activeView" />
   </div>
   <div class="absolute-center" v-if="loading">
@@ -22,7 +22,7 @@ import type { Session } from '@/types/Session/Session';
 import Day from './components/Day.vue';
 
 const props = defineProps({
-  one_on_ones: {
+  oneOnOnes: {
     type: Array as PropType<OneOnOne[]>,
     required: true
   },
@@ -40,13 +40,13 @@ const props = defineProps({
 })
 
 const loading = ref(false)
-const checkIfSameDay = (one_on_ones: OneOnOne[], cellDate: any) => {
+const checkIfSameDay = (oneOnOnes: OneOnOne[], cellDate: any) => {
   const matchedSessions: Session[] = [];
   let total = 0;
   let completed = 0;
   loading.value = true;
 
-  for (const one_on_one of one_on_ones) {
+  for (const one_on_one of oneOnOnes) {
     let sessionDetails: Session[] = [];
     if (props.activeView === 'week') {
       // @ts-ignore
@@ -83,7 +83,7 @@ const checkIfSameDay = (one_on_ones: OneOnOne[], cellDate: any) => {
   return { matchedSessions, total, completed };
 }
 
-const sessionMatched = computed(() => checkIfSameDay(props.one_on_ones, props.cellDate).matchedSessions)
-const sessionTotal = computed(() => checkIfSameDay(props.one_on_ones, props.cellDate).total)
-const sessionCompleted = computed(() => checkIfSameDay(props.one_on_ones, props.cellDate).completed)
+const sessionMatched = computed(() => checkIfSameDay(props.oneOnOnes, props.cellDate).matchedSessions)
+const sessionTotal = computed(() => checkIfSameDay(props.oneOnOnes, props.cellDate).total)
+const sessionCompleted = computed(() => checkIfSameDay(props.oneOnOnes, props.cellDate).completed)
 </script>

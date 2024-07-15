@@ -1,8 +1,7 @@
 <template>
   <div class="flex relative items-center justify-center">
-    <PopoverSessions :referenceProps="{ class: 'grow flex-col flex' }" :one_on_ones="one_on_ones"
-      :sessions="sessionMatched" :cell="cell" :cellHeader="cellHeader" :activeView="activeView"
-      :completionRate="completionPercentage">
+    <PopoverSessions :referenceProps="{ class: 'grow flex-col flex' }" :oneOnOnes="oneOnOnes" :sessions="sessionMatched"
+      :cell="cell" :cellHeader="cellHeader" :activeView="activeView" :completionRate="completionPercentage">
       <div ref="day" class="cursor-pointer flex h-[50px] w-full justify-center items-center" :class="dayClass">
       </div>
     </PopoverSessions>
@@ -20,7 +19,7 @@ import PopoverSessions from './PopoverSessions.vue'
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne';
 
 const props = defineProps({
-  one_on_ones: {
+  oneOnOnes: {
     type: Array as PropType<OneOnOne[]>,
     required: true
   },

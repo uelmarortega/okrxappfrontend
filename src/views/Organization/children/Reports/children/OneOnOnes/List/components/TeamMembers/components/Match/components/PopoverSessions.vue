@@ -40,11 +40,6 @@
                         {{ one_on_one.name }}
                       </router-link>
                     </div>
-                    <!-- <div
-                      class="capitalize inline-block text-xs font-medium px-1  rounded-sm ml-1 color-palette bg-black/30 text-white one_on_one !py-0">
-                      {{
-      one_on_one.role
-    }}</div> -->
                   </div>
                   <div class="ml-auto text-sm">{{ `${one_on_one.sessions.length} ${one_on_one.sessions.length > 1 ?
       'sessions' :
@@ -67,11 +62,6 @@
                         {{ one_on_one.name }}
                       </router-link>
                     </div>
-                    <!-- <div
-                      class="capitalize inline-block text-xs font-medium px-1  rounded-sm ml-1 color-palette bg-black/30 text-white one_on_one !py-0">
-                      {{
-      one_on_one.role
-    }}</div> -->
                   </div>
                   <div class="ml-auto text-sm">{{ `${one_on_one.sessions.length} ${one_on_one.sessions.length > 1 ?
       'sessions' :
@@ -108,7 +98,7 @@ import Popper from '@/components/atomic-design/atoms/Popper.vue';
 import CircularProgressBar from './CircularProgressBar.vue'
 
 const props = defineProps({
-  one_on_ones: {
+  oneOnOnes: {
     type: Array as PropType<OneOnOne[]>,
     required: true
   },
@@ -139,7 +129,7 @@ const props = defineProps({
 const filteredCompletedSessions = computed(() => {
   const completedSessions = props.sessions?.filter((session: any) => session.status === 'completed');
 
-  return props.one_on_ones
+  return props.oneOnOnes
     .map((oneOnOne: any) => {
       const filteredSessions = oneOnOne.sessions?.filter((session: any) =>
         completedSessions?.some((completedSession: any) => completedSession.session_id === session.session_id)
@@ -167,7 +157,7 @@ const filteredCompletedSessions = computed(() => {
 const filteredMissedSessions = computed(() => {
   const completedSessions = props.sessions?.filter((session: any) => session.status === 'missed');
 
-  return props.one_on_ones
+  return props.oneOnOnes
     .map((oneOnOne: any) => ({
       ...oneOnOne,
       sessions: oneOnOne.sessions?.filter((session: any) =>
