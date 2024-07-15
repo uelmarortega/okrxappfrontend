@@ -7,7 +7,7 @@
         </button>
       </template>
       <template #default="{ close }">
-        <div class="w-[470px]">
+        <div class="w-[500px]">
           <div class="p-3 border-b">
             Filter Huddle
           </div>
@@ -31,7 +31,7 @@
             <div class="flex">
               <Radio class=" w-auto mr-3" v-model="form.huddle_setting.scope" :value="'all-time'" label="All Time" />
               <Radio class=" w-auto mr-3" v-model="form.huddle_setting.scope" :value="'within-quarter'"
-                label="Within Quarter" />
+                label="Within the Quarter" />
               <Radio class=" w-auto mr-3" v-model="form.huddle_setting.scope" :value="'quarter-range'"
                 label="Quarter Range" />
               <Radio class=" w-auto mr-3" v-model="form.huddle_setting.scope" :value="'specific-range'"
