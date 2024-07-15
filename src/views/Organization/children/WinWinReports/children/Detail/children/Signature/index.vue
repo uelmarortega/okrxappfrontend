@@ -23,11 +23,12 @@
                 meeting.</div>
 
               <!-- ACKNOWLEDGEMENT -->
-              <Acknowledgement :winWinReport="winWinReport" class="mt-10" />
+              <Acknowledgement :winWinReport="winWinReport" class="mt-6" />
 
               <div class="flex justify-center mt-3">
-                <Button class="mr-2" @click="shouldScheduleNextWinWin = true" type="button">
+                <Button class="mr-2" @click="nextWinWinSchedule" :disabled="true">
                   Schedule next WIN:WIN Review
+                  <Fa :icon="['fal', 'arrow-right']" class="ml-1" />
                 </Button>
               </div>
             </div>
@@ -104,6 +105,15 @@ function fetch() {
       isLoaded.value = true
     })
 }
+
+function nextWinWinSchedule() {
+  router.push({
+    name: 'win_win_report.complete',
+    params: { win_win_report_id: props.winWinReport.win_win_report_id }
+  })
+}
+
+
 
 onMounted(async () => {
   await fetch()
