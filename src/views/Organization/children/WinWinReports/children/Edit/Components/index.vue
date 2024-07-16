@@ -165,7 +165,7 @@ const agendaOptions = [
 ]
 
 
-const { currentDate, setCurrentDate } = winWinReportStore();
+const { setCurrentDate } = winWinReportStore();
 const isCurrent = computed(() => isSameDay(timerStore().date, winWinReportStore().currentDate))
 
 
@@ -228,7 +228,7 @@ function generateYearsArray(selectedYear, startYear, endYear) {
   return years;
 }
 
-function setToToday(type) {
+function setToToday() {
   const today = startOfDay(new Date());
   const todayMonth = getMonth(today);
   let quarter;
@@ -239,9 +239,12 @@ function setToToday(type) {
   else quarter = 'q4';
 
   setCurrentDate(today);
+
+  return quarter;
 }
 
-watch([props.form.huddle_setting, props.form.scoreboard_setting], ([huddleSetting, scoreboardSetting]) => {
+
+watch([() => props.form.huddle_setting, () => props.form.scoreboard_setting], ([huddleSetting, scoreboardSetting]) => {
 
   if (huddleSetting.start_date && huddleSetting.end_date) {
     const startQuarter = getQuarterFromDate(new Date(huddleSetting.start_date));

@@ -38,9 +38,13 @@
                   format="iii, MMM d, yyyy" :expanded="false" />
               </div>
               <div class="flex items-center self-end gap-x-2" v-if="form.huddle_setting.scope === 'quarter-range'">
+                <div v-tippy="`Return to a current quarter and year`" class="mr-1" v-if="!isCurrent"
+                  @click.stop="setToToday">
+                  <Fa :icon="['fal', 'undo']" />
+                </div>
                 <ButtonGroup v-model="selectedQuarterHuddle" :options="quarterOptions" size="sm" />
                 <div class="w-26">
-                  <Select v-model="selectedYearHuddle" :options="quarterYears" size="sm" />
+                  <Select v-model="selectedYearHuddle" :options="quarterYearsHuddle" size="sm" />
                 </div>
               </div>
             </div>
@@ -79,9 +83,13 @@
                   format="iii, MMM d, yyyy" :expanded="false" />
               </div>
               <div class="flex items-center self-end gap-x-2" v-if="form.scoreboard_setting.scope === 'quarter-range'">
+                <div v-tippy="`Return to a current quarter and year`" class="mr-1" v-if="!isCurrent"
+                  @click.stop="setToToday">
+                  <Fa :icon="['fal', 'undo']" />
+                </div>
                 <ButtonGroup v-model="selectedQuarterScoreboard" :options="quarterOptions" size="sm" />
                 <div class="w-26">
-                  <Select v-model="selectedYearScoreboard" :options="quarterYears" size="sm" />
+                  <Select v-model="selectedYearScoreboard" :options="quarterYearsScoreboard" size="sm" />
                 </div>
               </div>
             </div>
@@ -114,8 +122,13 @@
 
 <script setup>
 // npm dependencies
-import { ref, computed, watch } from 'vue';
-import { getYear, getMonth, startOfQuarter, endOfQuarter, format } from 'date-fns';
+import { ref, computed, watch, watchEffect } from 'vue'
+import { getYear, getMonth, startOfQuarter, endOfQuarter, format, isSameDay, getDate, startOfDay } from 'date-fns'
+
+
+// stores
+import { winWinReportStore } from '@/stores/win_win/win_win_report'
+import { timerStore } from '@/stores/timer'
 
 // common components
 import RadioGroup from '@/components/atomic-design/molecules/RadioGroup.vue'
@@ -152,86 +165,168 @@ const agendaOptions = [
 ]
 
 
-// code here to cater quarter and specific ranges
-const getCurrentQuarter = () => {
-  const month = getMonth(new Date());
+const { setCurrentDate } = winWinReportStore();
+const isCurrent = computed(() => isSameDay(timerStore().date, winWinReportStore().currentDate))
+
+
+function getQuarterFromDate(date) {
+  const month = date.getMonth();
   if (month < 3) return 'q1';
   if (month < 6) return 'q2';
   if (month < 9) return 'q3';
   return 'q4';
-};
+}
 
-const getQuarterDates = (year, quarter) => {
-  switch (quarter) {
-    case 'q1':
-      return [startOfQuarter(new Date(year, 0, 1)), endOfQuarter(new Date(year, 2, 31))];
-    case 'q2':
-      return [startOfQuarter(new Date(year, 3, 1)), endOfQuarter(new Date(year, 5, 30))];
-    case 'q3':
-      return [startOfQuarter(new Date(year, 6, 1)), endOfQuarter(new Date(year, 8, 30))];
-    case 'q4':
-      return [startOfQuarter(new Date(year, 9, 1)), endOfQuarter(new Date(year, 11, 31))];
-    default:
-      return [null, null];
-  }
-};
-
-// Computed values and refs
-const currentYear = computed(() => getYear(new Date()));
-const currentQuarter = computed(() => getCurrentQuarter());
+const selectedQuarterHuddle = ref(getQuarterFromDate(new Date()));
+const selectedYearHuddle = ref(getYear(new Date()));
+const selectedQuarterScoreboard = ref(getQuarterFromDate(new Date()));
+const selectedYearScoreboard = ref(getYear(new Date()));
 
 const quarterOptions = [
   { label: 'Q1', value: 'q1' },
   { label: 'Q2', value: 'q2' },
   { label: 'Q3', value: 'q3' },
   { label: 'Q4', value: 'q4' },
-];
+]
 
-const quarterYears = computed(() => {
+const quarterYearsHuddle = computed(() => {
   const startYear = getYear(new Date());
   const endYear = 2014;
-  return Array.from({ length: startYear - endYear + 1 }, (_, i) => ({ label: startYear - i, value: startYear - i }));
+  const years = generateYearsArray(selectedYearHuddle.value, startYear, endYear);
+  return years;
 });
 
-const selectedQuarterHuddle = ref(currentQuarter.value);
-const selectedQuarterScoreboard = ref(currentQuarter.value);
-const selectedYearHuddle = ref(currentYear.value);
-const selectedYearScoreboard = ref(currentYear.value);
+const quarterYearsScoreboard = computed(() => {
+  const startYear = getYear(new Date());
+  const endYear = 2014;
+  const years = generateYearsArray(selectedYearHuddle.value, startYear, endYear);
+  return years;
+});
 
-// Watchers and update functions
-const updateQuarterDates = (scope, yearRef, quarterRef) => {
-  const updateDates = () => {
-    const [quarterStartDate, quarterEndDate] = getQuarterDates(yearRef.value, quarterRef.value);
-    if (quarterStartDate && quarterEndDate) {
-      props.form[scope].start_date = format(quarterStartDate, 'yyyy-MM-dd');
-      props.form[scope].end_date = format(quarterEndDate, 'yyyy-MM-dd');
-    }
-  };
+function generateYearsArray(selectedYear, startYear, endYear) {
+  const years = [];
 
-  watch([quarterRef, yearRef], updateDates, { immediate: true });
-};
+  years.push({
+    label: selectedYear,
+    value: selectedYear,
+    isActive: true // Set isActive to true for selected year
+  });
 
-updateQuarterDates('huddle_setting', selectedYearHuddle, selectedQuarterHuddle);
-updateQuarterDates('scoreboard_setting', selectedYearScoreboard, selectedQuarterScoreboard);
+  for (let year = startYear; year >= endYear; year--) {
+    years.push({
+      label: year,
+      value: year,
+      isActive: false
+    });
+  }
 
-const handleScopeChange = (scope, yearRef, quarterRef, currentYear, currentQuarter) => {
-  watch(() => props.form[scope].scope, (newScope) => {
-    if (newScope === 'specific-range') {
-      yearRef.value = currentYear.value;
-    } else if (newScope === 'quarter-range') {
-      yearRef.value = currentYear.value;
-      quarterRef.value = currentQuarter.value;
-    }
-    // Ensure the dates are updated immediately after changing the scope
-    const [quarterStartDate, quarterEndDate] = getQuarterDates(yearRef.value, quarterRef.value);
-    if (quarterStartDate && quarterEndDate) {
-      props.form[scope].start_date = format(quarterStartDate, 'yyyy-MM-dd');
-      props.form[scope].end_date = format(quarterEndDate, 'yyyy-MM-dd');
-    }
-  }, { immediate: true, deep: true });
-};
+  const selectedIndex = years.findIndex(year => year.value === selectedYear);
+  if (selectedIndex !== -1) {
+    years[selectedIndex].isActive = true;
+  }
 
-handleScopeChange('huddle_setting', selectedYearHuddle, selectedQuarterHuddle, currentYear, currentQuarter);
-handleScopeChange('scoreboard_setting', selectedYearScoreboard, selectedQuarterScoreboard, currentYear, currentQuarter);
+  return years;
+}
+
+function setToToday() {
+  const today = startOfDay(new Date());
+  const todayMonth = getMonth(today);
+  let quarter;
+
+  if (todayMonth < 3) quarter = 'q1';
+  else if (todayMonth < 6) quarter = 'q2';
+  else if (todayMonth < 9) quarter = 'q3';
+  else quarter = 'q4';
+
+  setCurrentDate(today);
+
+  return quarter;
+}
+
+
+watch([() => props.form.huddle_setting, () => props.form.scoreboard_setting], ([huddleSetting, scoreboardSetting]) => {
+
+  if (huddleSetting.start_date && huddleSetting.end_date) {
+    const startQuarter = getQuarterFromDate(new Date(huddleSetting.start_date));
+    selectedQuarterHuddle.value = startQuarter;
+    selectedYearHuddle.value = new Date(huddleSetting.start_date).getFullYear();
+  }
+
+  if (scoreboardSetting.start_date && scoreboardSetting.end_date) {
+    const startQuarter = getQuarterFromDate(new Date(scoreboardSetting.start_date));
+    selectedQuarterScoreboard.value = startQuarter;
+    selectedYearScoreboard.value = new Date(scoreboardSetting.start_date).getFullYear();
+  }
+
+}, { immediate: true, deep: true })
+
+
+
+watch([selectedQuarterHuddle, selectedYearHuddle], ([newQuarter, newYear]) => {
+  let newDate;
+  switch (newQuarter) {
+    case 'q1':
+      newDate = new Date(newYear, 0, getDate(new Date()));
+      break;
+    case 'q2':
+      newDate = new Date(newYear, 3, getDate(new Date()));
+      break;
+    case 'q3':
+      newDate = new Date(newYear, 6, getDate(new Date()));
+      break;
+    case 'q4':
+      newDate = new Date(newYear, 9, getDate(new Date()));
+      break;
+  }
+  // @ts-ignore
+  setCurrentDate(newDate);
+
+  if (props.form.huddle_setting.scope == 'quarter-range') {
+    props.form.huddle_setting.start_date = format(startOfQuarter(winWinReportStore().startOfQuarter), 'yyyy-MM-dd')
+    props.form.huddle_setting.end_date = format(endOfQuarter(winWinReportStore().endOfQuarter), 'yyyy-MM-dd')
+  }
+
+}, { immediate: true });
+
+
+watch([selectedQuarterScoreboard, selectedYearScoreboard], ([newQuarter, newYear]) => {
+  let newDate;
+  switch (newQuarter) {
+    case 'q1':
+      newDate = new Date(newYear, 0, getDate(new Date()));
+      break;
+    case 'q2':
+      newDate = new Date(newYear, 3, getDate(new Date()));
+      break;
+    case 'q3':
+      newDate = new Date(newYear, 6, getDate(new Date()));
+      break;
+    case 'q4':
+      newDate = new Date(newYear, 9, getDate(new Date()));
+      break;
+  }
+  // @ts-ignore
+  setCurrentDate(newDate);
+
+  if (props.form.scoreboard_setting.scope == 'quarter-range') {
+    props.form.scoreboard_setting.start_date = format(startOfQuarter(winWinReportStore().startOfQuarter), 'yyyy-MM-dd')
+    props.form.scoreboard_setting.end_date = format(endOfQuarter(winWinReportStore().endOfQuarter), 'yyyy-MM-dd')
+  }
+
+}, { immediate: true });
+
+
+
+watchEffect(() => {
+  if (props.form.huddle_setting.scope == 'quarter-range') {
+    props.form.huddle_setting.start_date = format(startOfQuarter(winWinReportStore().startOfQuarter), 'yyyy-MM-dd')
+    props.form.huddle_setting.end_date = format(endOfQuarter(winWinReportStore().endOfQuarter), 'yyyy-MM-dd')
+  }
+
+  if (props.form.scoreboard_setting.scope == 'quarter-range') {
+    props.form.scoreboard_setting.start_date = format(startOfQuarter(winWinReportStore().startOfQuarter), 'yyyy-MM-dd')
+    props.form.scoreboard_setting.end_date = format(endOfQuarter(winWinReportStore().endOfQuarter), 'yyyy-MM-dd')
+  }
+})
 
 </script>
