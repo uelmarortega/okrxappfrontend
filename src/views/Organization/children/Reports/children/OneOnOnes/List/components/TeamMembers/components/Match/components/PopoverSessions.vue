@@ -94,8 +94,8 @@
                       ${one_on_one.completed_one_on_one_sessions_count > 1 ?
         'sessions' :
         'session'} ` }}
-                      <!-- <span class="cursor-pointer" v-tippy="'Average Duration'">{{
-      `(${formatDuration(one_on_one.averageDuration)})` }}</span> -->
+                      <span class="cursor-pointer" v-tippy="'Average Duration'">{{
+      `(${formatDuration(one_on_one.completed_average_duration)})` }}</span>
                     </div>
                   </div>
                 </div>
