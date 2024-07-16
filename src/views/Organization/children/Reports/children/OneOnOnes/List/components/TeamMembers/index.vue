@@ -23,7 +23,7 @@
 
   <div class="left-panel w-full px-7" v-if="!isShowRightPanel">
     <PerfectScrollbar class="h-full">
-      <Table v-if="!noData" ref="" :query="query" :ajaxUrl="'users/one-on-ones/member-report'" identifierField="user_id"
+      <Table v-if="!noData" ref="" :query="query" :ajaxUrl="'one_on_ones/member-report'" identifierField="user_id"
         @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded">
         <template v-slot:header>
           <tr class="bg-gray-50 text-center th:border-r" v-if="activeView !== 'custom'">
