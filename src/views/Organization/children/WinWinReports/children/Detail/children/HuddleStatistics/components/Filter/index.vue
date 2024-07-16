@@ -38,13 +38,16 @@
                 label="Specific Range" />
             </div>
 
-            <div class="flex gap-x-2" v-if="form.huddle_setting.scope == 'quarter-range'">
+            <div class="flex items-center gap-x-2" v-if="form.huddle_setting.scope == 'quarter-range'">
+              <div v-tippy="`Return to a current quarter and year`" class="mr-1" v-if="!isCurrent"
+                @click.stop="setToToday">
+                <Fa :icon="['fal', 'undo']" />
+              </div>
               <ButtonGroup v-model="selectedQuarter" :options="quarterOptions" size="sm" />
               <div class="w-26">
                 <Select v-model="selectedYear" :options="quarterYears" size="sm" />
               </div>
             </div>
-
 
             <div class="flex gap-x-2" v-if="form.huddle_setting.scope == 'specific-range'">
               <Input ref="input" v-model="form.huddle_setting.start_date" type="date" />
@@ -69,10 +72,11 @@
 // npm dependencies
 import { ref, computed, watch, type PropType, watchEffect } from 'vue';
 import { Radio, Button } from 'flowbite-vue'
-import { getYear, getMonth, startOfQuarter, endOfQuarter, format } from 'date-fns';
+import { getYear, getMonth, startOfQuarter, endOfQuarter, format, isSameDay, startOfDay, getDate } from 'date-fns';
 
 // stores
 import { winWinReportStore } from '@/stores/win_win/win_win_report';
+import { timerStore } from '@/stores/timer'
 
 // custom types
 import type { WinWinReport } from '@/types/WinWinReport/WinWinReport';
@@ -104,16 +108,20 @@ const form = ref(new Form({
   }
 }))
 
-const currentYear = computed(() => getYear(new Date()));
-const currentQuarter = computed(() => getCurrentQuarter());
-const getCurrentQuarter = () => {
-  const month = getMonth(new Date());
+const { currentDate, setCurrentDate } = winWinReportStore();
+const isCurrent = computed(() => isSameDay(timerStore().date, winWinReportStore().currentDate))
+
+
+const currentQuarter = computed(() => {
+  const month = getMonth(currentDate);
   if (month < 3) return 'q1';
   if (month < 6) return 'q2';
   if (month < 9) return 'q3';
   return 'q4';
-};
-const selectedQuarter = ref(currentQuarter.value)
+});
+
+const selectedQuarter = ref(currentQuarter.value);
+
 const quarterOptions = [
   { label: 'Q1', value: 'q1' },
   { label: 'Q2', value: 'q2' },
@@ -125,75 +133,101 @@ const quarterYears = computed(() => {
   const endYear = 2014;
   const years = [];
 
+  years.push({
+    label: selectedYear.value,
+    value: selectedYear.value,
+    isActive: true // Set isActive to true for selected year
+  });
+
   for (let year = startYear; year >= endYear; year--) {
-    years.push({ label: year, value: year });
+    years.push({
+      label: year,
+      value: year,
+      isActive: false
+    });
+  }
+
+  const selectedIndex = years.findIndex(year => year.value === selectedYear.value);
+  if (selectedIndex !== -1) {
+    years[selectedIndex].isActive = true;
   }
 
   return years;
 });
-const selectedYear = ref(quarterYears.value[0].value);
+const selectedYear = ref(currentDate.getFullYear())
 
-
-const updateQuarterDates = () => {
-  const year = parseInt(selectedYear.value.toString(), 10);
-  let quarterStartDate, quarterEndDate;
-
-  switch (selectedQuarter.value) {
-    case 'q1':
-      quarterStartDate = startOfQuarter(new Date(year, 0, 1));
-      quarterEndDate = endOfQuarter(new Date(year, 2, 31));
-      break;
-    case 'q2':
-      quarterStartDate = startOfQuarter(new Date(year, 3, 1));
-      quarterEndDate = endOfQuarter(new Date(year, 5, 30));
-      break;
-    case 'q3':
-      quarterStartDate = startOfQuarter(new Date(year, 6, 1));
-      quarterEndDate = endOfQuarter(new Date(year, 8, 30));
-      break;
-    case 'q4':
-      quarterStartDate = startOfQuarter(new Date(year, 9, 1));
-      quarterEndDate = endOfQuarter(new Date(year, 11, 31));
-      break;
-  }
-
-  if (quarterStartDate && quarterEndDate) {
-    form.value.huddle_setting.start_date = format(quarterStartDate, 'yyyy-MM-dd');
-    form.value.huddle_setting.end_date = format(quarterEndDate, 'yyyy-MM-dd');
-  }
-};
 
 // functions
 function submit() {
   winWinReportStore().patch(props.winWinReport.win_win_report_id, form.value, null, true)
 }
 
+function setToToday() {
+  const today = startOfDay(new Date());
 
-watch(() => props.winWinReport.huddle_setting, () => {
-  form.value.huddle_setting.is_all_huddles_selected = props.winWinReport.huddle_setting.is_all_huddles_selected
-  form.value.huddle_setting.huddle_id = props.winWinReport.huddle_setting.huddle_id
-  form.value.huddle_setting.scope = props.winWinReport.huddle_setting.scope
-  form.value.huddle_setting.start_date = props.winWinReport.huddle_setting.start_date
-  form.value.huddle_setting.end_date = props.winWinReport.huddle_setting.end_date
+  // Update selectedQuarter and selectedYear
+  const todayYear = getYear(today);
+  const todayMonth = getMonth(today);
+  let quarter;
+
+  if (todayMonth < 3) quarter = 'q1';
+  else if (todayMonth < 6) quarter = 'q2';
+  else if (todayMonth < 9) quarter = 'q3';
+  else quarter = 'q4';
+
+  selectedYear.value = todayYear;
+  selectedQuarter.value = quarter;
+
+
+  setCurrentDate(today);
+}
+
+function getQuarterFromDate(date: Date): string {
+  const month = date.getMonth();
+  if (month < 3) return 'q1';
+  if (month < 6) return 'q2';
+  if (month < 9) return 'q3';
+  return 'q4';
+}
+
+watch(() => props.winWinReport.huddle_setting, (dateSetting) => {
+  form.value.fill({ huddle_setting: props.winWinReport.huddle_setting })
+
+  if (dateSetting.start_date && dateSetting.end_date) {
+    const startQuarter = getQuarterFromDate(new Date(dateSetting.start_date));
+    selectedQuarter.value = startQuarter;
+    selectedYear.value = new Date(dateSetting.start_date).getFullYear();
+  }
+
 }, { immediate: true, deep: true })
 
-
-watch(quarterYears, (newYears) => {
-  if (!newYears.find(year => year.value === selectedYear.value)) {
-    selectedYear.value = newYears[0].value;
+watch([selectedQuarter, selectedYear], ([newQuarter, newYear]) => {
+  let newDate;
+  switch (newQuarter) {
+    case 'q1':
+      newDate = new Date(newYear, 0, getDate(new Date()));
+      break;
+    case 'q2':
+      newDate = new Date(newYear, 3, getDate(new Date()));
+      break;
+    case 'q3':
+      newDate = new Date(newYear, 6, getDate(new Date()));
+      break;
+    case 'q4':
+      newDate = new Date(newYear, 9, getDate(new Date()));
+      break;
   }
+  // @ts-ignore
+  setCurrentDate(newDate);
+
+  if (form.value.huddle_setting.scope == 'quarter-range') {
+    form.value.huddle_setting.start_date = format(startOfQuarter(winWinReportStore().startOfQuarter), 'yyyy-MM-dd')
+    form.value.huddle_setting.end_date = format(endOfQuarter(winWinReportStore().startOfQuarter), 'yyyy-MM-dd')
+  }
+
+}, { immediate: true });
+
+watch(currentDate, (newDate) => {
+  selectedYear.value = newDate.getFullYear();
 });
-watch([selectedQuarter, selectedYear], updateQuarterDates, { immediate: true });
-watch(() => form.value.huddle_setting.scope, (newScope) => {
-  if (newScope === 'specific-range') {
-    // Reset to current year for specific range
-    selectedYear.value = currentYear.value;
-  } else if (newScope === 'quarter-range') {
-    // Reset to current year and current quarter for quarter range
-    selectedYear.value = currentYear.value;
-    selectedQuarter.value = currentQuarter.value;
-    updateQuarterDates()
-  }
-}, { immediate: true, deep: true });
-
 </script>
