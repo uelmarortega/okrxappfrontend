@@ -222,7 +222,7 @@ watch([selectedQuarter, selectedYear], ([newQuarter, newYear]) => {
 
   if (form.value.huddle_setting.scope == 'quarter-range') {
     form.value.huddle_setting.start_date = format(startOfQuarter(winWinReportStore().startOfQuarter), 'yyyy-MM-dd')
-    form.value.huddle_setting.end_date = format(endOfQuarter(winWinReportStore().startOfQuarter), 'yyyy-MM-dd')
+    form.value.huddle_setting.end_date = format(endOfQuarter(winWinReportStore().endOfQuarter), 'yyyy-MM-dd')
   }
 
 }, { immediate: true });
@@ -230,4 +230,12 @@ watch([selectedQuarter, selectedYear], ([newQuarter, newYear]) => {
 watch(currentDate, (newDate) => {
   selectedYear.value = newDate.getFullYear();
 });
+
+watchEffect(() => {
+  if (form.value.huddle_setting.scope == 'quarter-range') {
+    form.value.huddle_setting.start_date = format(startOfQuarter(winWinReportStore().startOfQuarter), 'yyyy-MM-dd')
+    form.value.huddle_setting.end_date = format(endOfQuarter(winWinReportStore().endOfQuarter), 'yyyy-MM-dd')
+  }
+})
+
 </script>
