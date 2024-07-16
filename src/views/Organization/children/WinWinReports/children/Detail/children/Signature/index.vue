@@ -23,7 +23,7 @@
                 meeting.</div>
 
               <!-- ACKNOWLEDGEMENT -->
-              <Acknowledgement :winWinReport="winWinReport" class="mt-6" />
+              <Acknowledgement :winWinReport="winWinReport" :member="member" :leader="leader" class="mt-6" />
 
               <div class="flex justify-center mt-3">
                 <Button class="mr-2" @click="nextWinWinSchedule" :disabled="true">
@@ -51,18 +51,16 @@ import { ref, type PropType, onMounted, computed } from 'vue';
 import { Button, Spinner } from 'flowbite-vue'
 import { useRoute, useRouter } from 'vue-router';
 
+// stores
+import { userSignatureStore } from '@/stores/user_signature/user_signature'
+import { userStore } from '@/stores/user';
+
 // custom types
 import type { WinWinReport } from '@/types/WinWinReport/WinWinReport';
 import { winWinReportStore } from '@/stores/win_win/win_win_report';
-import { userStore } from '@/stores/user';
-import { tsdFeedbackStore } from '@/stores/tsd_feedback/tsd_feedback';
-import { addQuarters, format, parseISO, startOfQuarter } from 'date-fns';
-import { tsdFeedbackFormStore } from '@/stores/tsd_feedback/tsd_feedback_form';
-import { tsdFeedbackFormUserStore } from '@/stores/tsd_feedback/tsd_feedback_form_user';
 
 // common components
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
-import Tooltip from '@/components/atomic-design/atoms/Tooltip.vue'
 
 // relative components
 import Acknowledgement from './Acknowledgement/index.vue'
@@ -81,8 +79,17 @@ const isLoaded = ref(false)
 const router = useRouter()
 const route = useRoute()
 
+const member = computed(() => userStore().entries.find((user) => user.user_id === props.winWinReport.user_id))
+const leader = computed(() => userStore().entries.find((user) => user.user_id === props.winWinReport.facilitator_id))
+const memberAndLeader = computed(() => {
+  const combinedUsers = []
+  if (member.value) combinedUsers.push(member.value)
+  if (leader.value) combinedUsers.push(leader.value)
+  return combinedUsers
+})
+
 // functions
-function fetch() {
+async function fetch() {
   return winWinReportStore()
     .find(props.winWinReport.win_win_report_id, {
       // eager_loads: [
@@ -113,10 +120,20 @@ function nextWinWinSchedule() {
   })
 }
 
-
+// re-initialized signature here - ensuring it is loaded inside 
+function fetchUserSignature() {
+  userSignatureStore().get({
+    params: {
+      user_ids: [
+        ...memberAndLeader.value.map(i => i.user_id)
+      ],
+    },
+  })
+}
 
 onMounted(async () => {
   await fetch()
+  fetchUserSignature()
 
   if (route.query.schedule_next) {
     shouldScheduleNextWinWin.value = true

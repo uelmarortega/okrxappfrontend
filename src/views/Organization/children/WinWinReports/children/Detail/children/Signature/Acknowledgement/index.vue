@@ -37,12 +37,14 @@ const props = defineProps({
     type: Object as PropType<WinWinReport>,
     required: true
   },
+  member: {
+    type: Object as PropType<User>,
+  },
+  leader: {
+    type: Object as PropType<User>,
+  }
 })
 
 const emits = defineEmits(['storeSession', 'updateSession'])
-const member = computed(() => userStore().entries.find((user) => user.user_id === props.winWinReport.user_id))
-const leader = computed(() => userStore().entries.find((user) => user.user_id === props.winWinReport.facilitator_id))
-
-
 
 </script>

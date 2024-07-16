@@ -26,7 +26,7 @@
           <Spinner v-else-if="isCurrentUser && props.form.busy" class="mr-1 !inline" /> Acknowledge
         </Button> -->
 
-        <Button type="button">
+        <Button type="button" @click="handleAcknowledgement">
           <Fa class="mr-1" :icon="['fal', 'check']" />
           Acknowledged
         </Button>
@@ -66,11 +66,63 @@ const props = defineProps({
 })
 
 const isCurrentUser = computed(() => authStore().user_id == props.user.user_id)
-
+const isAcknowledged = computed(() => {
+  if (props.role == 'Leader') {
+    return props.coachingLog?.leader_acknowledged || false
+  } else {
+    return props.coachingLog?.member_acknowledged || false
+  }
+})
 
 function handleAcknowledgement() {
-
+  if (isAcknowledged.value) {
+    unacknowledge()
+  } else {
+    acknowledge()
+  }
 }
+
+function acknowledge() {
+  Swal.fire({
+    title: `Acknowledge`,
+    text: 'Are you sure to acknowledge this win:win?',
+    icon: 'info',
+    showCancelButton: true,
+    confirmButtonColor: '#3085d6',
+    cancelButtonColor: '#d33',
+    confirmButtonText: 'Confirm',
+    showLoaderOnConfirm: true,
+    allowOutsideClick: () => !Swal.isLoading()
+  }).then((result) => {
+    if (result.isConfirmed) {
+
+      //show signature modal
+      signature.value.show()
+      Swal.close()
+    }
+  })
+}
+
+function unacknowledge() {
+  Swal.fire({
+    title: `Unacknowledge`,
+    text: 'Are you sure to unacknowledge this win:win?',
+    icon: 'info',
+    showCancelButton: true,
+    confirmButtonColor: '#3085d6',
+    cancelButtonColor: '#d33',
+    confirmButtonText: 'Confirm',
+    showLoaderOnConfirm: true,
+    allowOutsideClick: () => !Swal.isLoading()
+  }).then((result) => {
+    if (result.isConfirmed) {
+
+      approve()
+      Swal.close()
+    }
+  })
+}
+
 
 </script>
 
