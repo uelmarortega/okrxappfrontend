@@ -60,7 +60,8 @@ function sendReaction(custom_emoji: any) {
     {
       type: 'encouragement_emoji',
       seconds_to_expire: 2,
-      data: custom_emoji
+      data: custom_emoji,
+      video_room_id: props.videoRoom.video_room_id
     },
     props.videoRoom.video_room_id
   )

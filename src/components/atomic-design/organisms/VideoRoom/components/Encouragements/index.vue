@@ -23,7 +23,7 @@ import type { VideoRoom } from '@/types/VideoRoom/VideoRoom'
 import Encouragement from './components/Encouragement.vue'
 import { videoRoomStore } from '@/stores/video_room/video_room'
 
-defineProps({
+const props = defineProps({
   videoRoom: {
     type: Object as PropType<VideoRoom>,
     required: true
@@ -35,7 +35,7 @@ const isShowEmojis = computed(() => {
   return !videoRoomStore().isScreenShareViewExpand
 })
 const encouragements = computed(() =>
-  videoRoomStore().broadcastedDataEntries.filter((i) => i.type == 'encouragement_emoji')
+  videoRoomStore().broadcastedDataEntries.filter((i) => i.type == 'encouragement_emoji' && i.video_room_id == props.videoRoom.video_room_id )
 )
 
 // methods
@@ -57,6 +57,7 @@ watch(
   () => encouragements.value,
   () => {
     console.log(encouragements.value)
+    console.log(props.videoRoom)
   }
 )
 </script>
