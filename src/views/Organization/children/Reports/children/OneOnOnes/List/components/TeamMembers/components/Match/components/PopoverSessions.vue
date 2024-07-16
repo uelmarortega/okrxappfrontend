@@ -27,51 +27,104 @@
             </div>
             <h2 class="text-[14px] font-semibold mb-1 mt-2">Sessions</h2>
 
-            <div class="mb-2" v-if="filteredCompletedSessions.length > 0">
-              <h4 class="text-[12px]">Conducted</h4>
-              <div v-for="one_on_one in filteredCompletedSessions" :key="one_on_one.one_on_one_id">
-                <div class="flex items-center py-1">
-                  <Fa :icon="['fas', 'square']" :class="`text-[16px] color-conducted`" />
-                  <div class="flex items-center text-sm font-semibold ml-1">
-                    <div class="inline-block text-ellipsis whitespace-nowrap overflow-hidden w-[200px]">
-                      <router-link
-                        :to="{ name: 'one_on_one.main', params: { one_on_one_id: one_on_one.one_on_one_id } }"
-                        v-tippy="`${one_on_one.name}`" target="_blank">
-                        {{ one_on_one.name }}
-                      </router-link>
+            <div v-if="activeView != 'all-time'">
+              <div class="mb-2" v-if="filteredCompletedSessions.length > 0">
+                <h4 class="text-[12px]">Conducted</h4>
+                <div v-for="one_on_one in filteredCompletedSessions" :key="one_on_one.one_on_one_id">
+                  <div class="flex items-center py-1">
+                    <Fa :icon="['fas', 'square']" :class="`text-[16px] color-conducted`" />
+                    <div class="flex items-center text-sm font-semibold ml-1">
+                      <div class="inline-block text-ellipsis whitespace-nowrap overflow-hidden w-[200px]">
+                        <router-link
+                          :to="{ name: 'one_on_one.main', params: { one_on_one_id: one_on_one.one_on_one_id } }"
+                          v-tippy="`${one_on_one.name}`" target="_blank">
+                          {{ one_on_one.name }}
+                        </router-link>
+                      </div>
                     </div>
-                  </div>
-                  <div class="ml-auto text-sm">{{ `${one_on_one.sessions.length} ${one_on_one.sessions.length > 1 ?
+                    <div class="ml-auto text-sm">{{ `${one_on_one.sessions.length} ${one_on_one.sessions.length > 1 ?
       'sessions' :
       'session'} ` }} <span class="cursor-pointer" v-tippy="'Average Duration'">{{
       `(${formatDuration(one_on_one.averageDuration)})` }}</span></div>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div v-if="filteredMissedSessions.length > 0">
-              <h4 class="text-[12px]">Missed</h4>
-              <div v-for="one_on_one in filteredMissedSessions" :key="one_on_one.one_on_one_id">
-                <div class="flex items-center py-1">
-                  <Fa :icon="['fas', 'square']" :class="`text-[16px] color-missed`" />
-                  <div class="flex items-center text-sm font-semibold ml-1">
-                    <div class="inline-block text-ellipsis whitespace-nowrap overflow-hidden w-[200px]">
-                      <router-link
-                        :to="{ name: 'one_on_one.main', params: { one_on_one_id: one_on_one.one_on_one_id } }"
-                        v-tippy="`${one_on_one.name}`" target="_blank">
-                        {{ one_on_one.name }}
-                      </router-link>
+              <div v-if="filteredMissedSessions.length > 0">
+                <h4 class="text-[12px]">Missed</h4>
+                <div v-for="one_on_one in filteredMissedSessions" :key="one_on_one.one_on_one_id">
+                  <div class="flex items-center py-1">
+                    <Fa :icon="['fas', 'square']" :class="`text-[16px] color-missed`" />
+                    <div class="flex items-center text-sm font-semibold ml-1">
+                      <div class="inline-block text-ellipsis whitespace-nowrap overflow-hidden w-[200px]">
+                        <router-link
+                          :to="{ name: 'one_on_one.main', params: { one_on_one_id: one_on_one.one_on_one_id } }"
+                          v-tippy="`${one_on_one.name}`" target="_blank">
+                          {{ one_on_one.name }}
+                        </router-link>
+                      </div>
                     </div>
-                  </div>
-                  <div class="ml-auto text-sm">{{ `${one_on_one.sessions.length} ${one_on_one.sessions.length > 1 ?
+                    <div class="ml-auto text-sm">{{ `${one_on_one.sessions.length} ${one_on_one.sessions.length > 1 ?
       'sessions' :
       'session'} ` }} </div>
+                  </div>
                 </div>
               </div>
+
+              <div v-if="filteredCompletedSessions.length == 0 && filteredMissedSessions.length == 0"
+                class="border text-gray-600 p-2 text-base text-center">No Sessions Available</div>
             </div>
 
-            <div v-if="filteredCompletedSessions.length == 0 && filteredMissedSessions.length == 0"
-              class="border text-gray-600 p-2 text-base text-center">No Sessions Available</div>
+            <div v-else>
+              <div class="mb-2" v-if="filteredCompletedSessions > 0">
+                <h4 class="text-[12px]">Conducted</h4>
+                <div v-for="one_on_one in oneOnOnes" :key="one_on_one.one_on_one_id">
+                  <div class="flex items-center py-1">
+                    <Fa :icon="['fas', 'square']" :class="`text-[16px] color-conducted`" />
+                    <div class="flex items-center text-sm font-semibold ml-1">
+                      <div class="inline-block text-ellipsis whitespace-nowrap overflow-hidden w-[200px]">
+                        <router-link
+                          :to="{ name: 'one_on_one.main', params: { one_on_one_id: one_on_one.one_on_one_id } }"
+                          v-tippy="`${one_on_one.name}`" target="_blank">
+                          {{ one_on_one.name }}
+                        </router-link>
+                      </div>
+                    </div>
+                    <div class="ml-auto text-sm">{{ `${one_on_one.completed_one_on_one_sessions_count}
+                      ${one_on_one.completed_one_on_one_sessions_count > 1 ?
+        'sessions' :
+        'session'} ` }}
+                      <!-- <span class="cursor-pointer" v-tippy="'Average Duration'">{{
+      `(${formatDuration(one_on_one.averageDuration)})` }}</span> -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div v-if="filteredMissedSessions > 0">
+                <h4 class="text-[12px]">Missed</h4>
+                <div v-for="one_on_one in oneOnOnes" :key="one_on_one.one_on_one_id">
+                  <div class="flex items-center py-1">
+                    <Fa :icon="['fas', 'square']" :class="`text-[16px] color-missed`" />
+                    <div class="flex items-center text-sm font-semibold ml-1">
+                      <div class="inline-block text-ellipsis whitespace-nowrap overflow-hidden w-[200px]">
+                        <router-link
+                          :to="{ name: 'one_on_one.main', params: { one_on_one_id: one_on_one.one_on_one_id } }"
+                          v-tippy="`${one_on_one.name}`" target="_blank">
+                          {{ one_on_one.name }}
+                        </router-link>
+                      </div>
+                    </div>
+                    <div class="ml-auto text-sm">{{ `${one_on_one.missed_one_on_one_sessions_count}
+                      ${one_on_one.missed_one_on_one_sessions_count > 1 ?
+        'sessions' :
+                      'session'} ` }} </div>
+                  </div>
+                </div>
+              </div>
+              <div v-if="filteredCompletedSessions == 0 && filteredMissedSessions == 0"
+                class="border text-gray-600 p-2 text-base text-center">No Sessions Available</div>
+            </div>
           </div>
 
         </div>
@@ -126,57 +179,78 @@ const props = defineProps({
   }
 })
 
-const filteredCompletedSessions = computed(() => {
-  const completedSessions = props.sessions?.filter((session: any) => session.status === 'completed');
+const filteredCompletedSessions = computed((): any => {
+  if (props.activeView != 'all-time') {
+    const completedSessions = props.sessions?.filter((session: any) => session.status === 'completed');
 
-  return props.oneOnOnes
-    .map((oneOnOne: any) => {
-      const filteredSessions = oneOnOne.sessions?.filter((session: any) =>
-        completedSessions?.some((completedSession: any) => completedSession.session_id === session.session_id)
-      );
+    return props.oneOnOnes
+      .map((oneOnOne: any) => {
+        const filteredSessions = oneOnOne?.sessions?.filter((session: any) =>
+          completedSessions?.some((completedSession: any) => completedSession.session_id === session.session_id)
+        );
 
-      const totalDuration = filteredSessions.reduce((acc: any, session: any) => {
-        const sessionDuration = session.timers.reduce((timerAcc: any, timer: any) => {
-          return timerAcc + timer.time_run_in_milliseconds;
+        const totalDuration = filteredSessions.reduce((acc: any, session: any) => {
+          const sessionDuration = session.timers.reduce((timerAcc: any, timer: any) => {
+            return timerAcc + timer.time_run_in_milliseconds;
+          }, 0);
+          return acc + sessionDuration;
         }, 0);
-        return acc + sessionDuration;
-      }, 0);
 
-      const averageDuration = filteredSessions.length > 0 ? totalDuration / filteredSessions.length : 0;
+        const averageDuration = filteredSessions.length > 0 ? totalDuration / filteredSessions.length : 0;
 
-      return {
+        return {
+          ...oneOnOne,
+          sessions: filteredSessions,
+          averageDuration,
+        };
+      })
+      .filter(oneOnOne => oneOnOne.sessions.length > 0);
+  } else {
+    return props.oneOnOnes.reduce((total, oneOnOne) => {
+      // @ts-ignore
+      return total + (oneOnOne.completed_one_on_one_sessions_count || 0);
+    }, 0);
+  }
+});
+
+
+const filteredMissedSessions = computed((): any => {
+  if (props.activeView != 'all-time') {
+    const completedSessions = props.sessions?.filter((session: any) => session.status === 'missed');
+
+    return props.oneOnOnes
+      .map((oneOnOne: any) => ({
         ...oneOnOne,
-        sessions: filteredSessions,
-        averageDuration,
-      };
-    })
-    .filter(oneOnOne => oneOnOne.sessions.length > 0);
+        sessions: oneOnOne.sessions?.filter((session: any) =>
+          completedSessions?.some((completedSession: any) => completedSession.session_id === session.session_id)
+        ),
+      }))
+      .filter(oneOnOne => oneOnOne.sessions.length > 0);
+  } else {
+    return props.oneOnOnes.reduce((total, oneOnOne) => {
+      // @ts-ignore
+      return total + (oneOnOne.missed_one_on_one_sessions_count || 0);
+    }, 0);
+  }
 });
-
-
-const filteredMissedSessions = computed(() => {
-  const completedSessions = props.sessions?.filter((session: any) => session.status === 'missed');
-
-  return props.oneOnOnes
-    .map((oneOnOne: any) => ({
-      ...oneOnOne,
-      sessions: oneOnOne.sessions?.filter((session: any) =>
-        completedSessions?.some((completedSession: any) => completedSession.session_id === session.session_id)
-      ),
-    }))
-    .filter(oneOnOne => oneOnOne.sessions.length > 0);
-});
-
 
 const overallAverageDuration = computed(() => {
-  const allCompletedSessions = filteredCompletedSessions.value.flatMap((oneOnOne: any) => oneOnOne.sessions);
-  const totalDuration = allCompletedSessions.reduce((acc: any, session: any) => {
-    return acc + session.timers.reduce((timerAcc: any, timer: any) => {
-      return timerAcc + timer.time_run_in_milliseconds;
+  if (props.activeView != 'all-time') {
+    const allCompletedSessions = filteredCompletedSessions.value.flatMap((oneOnOne: any) => oneOnOne.sessions);
+    const totalDuration = allCompletedSessions.reduce((acc: any, session: any) => {
+      return acc + session.timers.reduce((timerAcc: any, timer: any) => {
+        return timerAcc + timer.time_run_in_milliseconds;
+      }, 0);
     }, 0);
-  }, 0);
-  const totalSessions = allCompletedSessions.length;
-  return totalSessions > 0 ? totalDuration / totalSessions : 0;
+    const totalSessions = allCompletedSessions.length;
+    return totalSessions > 0 ? totalDuration / totalSessions : 0;
+  } else {
+    const totalDuration = props.oneOnOnes.reduce((acc: any, oneOnOne: any) => {
+      return acc + oneOnOne.completed_average_duration;
+    }, 0);
+    const totalSessions = props.oneOnOnes.length;
+    return totalSessions > 0 ? totalDuration / totalSessions : 0;
+  }
 });
 
 
