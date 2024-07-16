@@ -95,7 +95,7 @@
         'sessions' :
         'session'} ` }}
                       <span class="cursor-pointer" v-tippy="'Average Duration'">{{
-      `(${formatDuration(one_on_one.completed_average_duration)})` }}</span>
+      `(${formatDuration(one_on_one.average_session_duration)})` }}</span>
                     </div>
                   </div>
                 </div>
@@ -153,7 +153,7 @@ import CircularProgressBar from './CircularProgressBar.vue'
 interface ExtendedOneOnOne extends OneOnOne {
   completed_one_on_one_sessions_count: number;
   missed_one_on_one_sessions_count: number;
-  completed_average_duration: number;
+  average_session_duration: number;
 }
 
 const props = defineProps({
@@ -250,7 +250,7 @@ const overallAverageDuration = computed(() => {
     return totalSessions > 0 ? totalDuration / totalSessions : 0;
   } else {
     const totalDuration = props.oneOnOnes.reduce((acc: any, oneOnOne: any) => {
-      return acc + oneOnOne.completed_average_duration;
+      return acc + oneOnOne.average_session_duration;
     }, 0);
     const totalSessions = props.oneOnOnes.length;
     return totalSessions > 0 ? totalDuration / totalSessions : 0;
