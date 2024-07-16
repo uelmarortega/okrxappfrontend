@@ -150,9 +150,15 @@ import Popper from '@/components/atomic-design/atoms/Popper.vue';
 // relative componetns
 import CircularProgressBar from './CircularProgressBar.vue'
 
+interface ExtendedOneOnOne extends OneOnOne {
+  completed_one_on_one_sessions_count: number;
+  missed_one_on_one_sessions_count: number;
+  completed_average_duration: number;
+}
+
 const props = defineProps({
   oneOnOnes: {
-    type: Array as PropType<OneOnOne[]>,
+    type: Array as PropType<ExtendedOneOnOne[]>,
     required: true
   },
   referenceProps: {
@@ -207,7 +213,6 @@ const filteredCompletedSessions = computed((): any => {
       .filter(oneOnOne => oneOnOne.sessions.length > 0);
   } else {
     return props.oneOnOnes.reduce((total, oneOnOne) => {
-      // @ts-ignore
       return total + (oneOnOne.completed_one_on_one_sessions_count || 0);
     }, 0);
   }
@@ -228,7 +233,6 @@ const filteredMissedSessions = computed((): any => {
       .filter(oneOnOne => oneOnOne.sessions.length > 0);
   } else {
     return props.oneOnOnes.reduce((total, oneOnOne) => {
-      // @ts-ignore
       return total + (oneOnOne.missed_one_on_one_sessions_count || 0);
     }, 0);
   }
