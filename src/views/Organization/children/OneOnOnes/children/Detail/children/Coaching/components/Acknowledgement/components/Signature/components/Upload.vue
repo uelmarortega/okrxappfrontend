@@ -6,7 +6,7 @@
       </div>
 
       <div class="my-1">
-        <input type="file" ref="fileInput" @change="handleFileChange" class="hidden" />
+        <input type="file" ref="fileInput" @change="handleFileChange" class="hidden" accept=".jpg, .jpeg, .png" />
         <Button class="py-[0.5rem] mt-2" @click="openFileImage">
           Select Image
         </Button>
@@ -17,7 +17,8 @@
       <!-- NOT UPLOADED YET -->
       <div class="flex justify-center">
         <img v-if="authSignature?.type != 'upload'" :src="previewUrl" alt="Preview" class="preview-image" />
-        <img v-if="authSignature?.type == 'upload'" :src="authSignature?.signature" alt="Preview" class="preview-image" />
+        <img v-if="authSignature?.type == 'upload'" :src="authSignature?.signature" alt="Preview"
+          class="preview-image" />
       </div>
     </div>
 
@@ -44,11 +45,48 @@ const previewUrl = ref()
 const dataURL = ref<string | null>(null);
 const emits = defineEmits(['uploadAdded'])
 
-function handleFileChange(event: Event): void {
+const maxSize = 2 * 1024 * 1024; // 2MB
+const maxWidth = 1920;
+const maxHeight = 1080;
+
+function validateFile(file: File): Promise<boolean> {
+  return new Promise((resolve) => {
+    if (!file.type.match('image/jpeg') && !file.type.match('image/png')) {
+      toast.error('File type not supported. Please upload a JPG or PNG image.', {
+        position: 'top-right',
+      })
+      clearFileInput()
+      return resolve(false);
+    }
+    if (file.size > maxSize) {
+      toast.error('File size exceeds 2MB limit', {
+        position: 'top-right',
+      })
+      clearFileInput()
+      return resolve(false);
+    }
+
+    const img = new Image();
+    img.onload = () => {
+      if (img.width > maxWidth || img.height > maxHeight) {
+        toast.error('Image dimensions exceed 1920x1080 limit', {
+          position: 'top-right',
+        })
+        clearFileInput()
+        return resolve(false);
+      }
+      resolve(true);
+    };
+    img.src = URL.createObjectURL(file);
+  });
+}
+
+
+async function handleFileChange(event: Event) {
   const target = event.target as HTMLInputElement;
   const file = (target.files as FileList)[0];
 
-  if (file) {
+  if (file && await validateFile(file)) {
     selectedFile.value = file;
     previewUrl.value = URL.createObjectURL(file);
 
@@ -63,6 +101,13 @@ function handleFileChange(event: Event): void {
 
 function openFileImage() {
   fileInput.value.click()
+}
+
+function clearFileInput() {
+  if (fileInput.value) {
+    fileInput.value.value = "";
+  }
+  clear();
 }
 
 function clear() {
