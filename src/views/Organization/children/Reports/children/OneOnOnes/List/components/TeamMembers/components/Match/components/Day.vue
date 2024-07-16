@@ -1,5 +1,6 @@
 <template>
   <div class="flex relative items-center justify-center">
+    <!-- @vue-ignore -->
     <PopoverSessions :referenceProps="{ class: 'grow flex-col flex' }" :oneOnOnes="oneOnOnes" :sessions="sessionMatched"
       :cell="cell" :cellHeader="cellHeader" :activeView="activeView" :completionRate="completionPercentage">
       <div ref="day" class="cursor-pointer flex h-[50px] w-full justify-center items-center" :class="dayClass">

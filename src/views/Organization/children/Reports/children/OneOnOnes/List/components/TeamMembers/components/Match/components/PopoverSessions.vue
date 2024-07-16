@@ -117,7 +117,7 @@
                     </div>
                     <div class="ml-auto text-sm">{{ `${one_on_one.missed_one_on_one_sessions_count}
                       ${one_on_one.missed_one_on_one_sessions_count > 1 ?
-        'sessions' :
+                      'sessions' :
                       'session'} ` }} </div>
                   </div>
                 </div>
