@@ -43,6 +43,11 @@
           @updated="handleUpdated"
           :form-field="currentFormField"
         />
+        <Section
+          v-else-if="currentFormField.type == FormFieldType.Section"
+          @updated="handleUpdated"
+          :form-field="currentFormField"
+        />
       </div>
       <div @click="duplicate" class="cursor-pointer px-3 py-2">
         <Fa :icon="['fal', 'copy']" class="mr-2" /> Duplicate
@@ -73,6 +78,7 @@ import YesNo from './components/YesNo.vue'
 import Numeric from './components/Numeric.vue'
 import Likert from './components/Likert/index.vue'
 import Semantic from './components/Semantic/index.vue'
+import Section from './components/Section.vue'
 
 const props = defineProps({
   form: {
@@ -99,7 +105,7 @@ function handleUpdated(data: FormField) {
 }
 function remove() {
   Swal.fire({
-    title: `Remove Form Field`,
+    title: `Remove ${ currentFormField.value.type == FormFieldType.Section ? 'Section' : 'Form Field'}`,
     text: 'Are you sure?',
     icon: 'warning',
     showCancelButton: true,
@@ -111,6 +117,13 @@ function remove() {
   }).then((result) => {
     if (result.isConfirmed) {
       Swal.close()
+
+      if (currentFormField.value.type == FormFieldType.Section) {
+        props.form.fields = props.form.fields.filter(
+          (field: any) => field.parent_id !== currentFormField.value.form_field_id
+        )
+      }
+
       props.form.fields = props.form.fields.filter(
         (field: any) => field.form_field_id !== currentFormField.value.form_field_id
       )
@@ -118,10 +131,31 @@ function remove() {
   })
 }
 function duplicate() {
-  props.form.fields.push({
-    ...currentFormField.value,
-    form_field_id: new Date().getTime(),
-    create_new: true
-  })
+  if (currentFormField.value.type == FormFieldType.Section) {
+    const new_section = {
+      ...currentFormField.value,
+      form_field_id: new Date().getTime() + '-section-temp',
+      create_new: true
+    }
+
+    props.form.fields.map((field: any, index: number) => {
+      if (field.parent_id === currentFormField.value.form_field_id) {
+        props.form.fields.push({
+          ...field,
+          parent_id: new_section.form_field_id,
+          form_field_id: new Date().getTime() + '-temp-' + index,
+          create_new: true
+        })
+      }
+    })
+
+    props.form.fields.push(new_section)
+  } else {
+    props.form.fields.push({
+      ...currentFormField.value,
+      form_field_id: new Date().getTime() + '-temp',
+      create_new: true
+    })
+  }
 }
 </script>

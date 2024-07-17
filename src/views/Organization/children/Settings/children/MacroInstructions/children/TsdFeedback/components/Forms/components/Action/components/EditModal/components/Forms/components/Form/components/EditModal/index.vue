@@ -92,6 +92,7 @@ import type { TsdFeedbackForm } from '@/types/TsdFeedback/TsdFeedbackForm'
 // stores
 import { formStore } from '@/stores/form/form'
 import { formFieldStore } from '@/stores/form/form_field'
+import { tsdFeedbackFormStore } from '@/stores/tsd_feedback/tsd_feedback_form'
 
 // common components
 import Modal from '@/components/atomic-design/molecules/Modal.vue'
@@ -99,10 +100,9 @@ import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import FormTextarea from '@/components/atomic-design/molecules/FormTextarea.vue'
 
 // relative components
-import RatingScales from './components/RatingScales/index.vue'
-import FieldSet from './components/FieldSet/index.vue'
-import FormFieldSettings from './components/FormFieldSettings/index.vue'
-import { tsdFeedbackFormStore } from '@/stores/tsd_feedback/tsd_feedback_form'
+import RatingScales from '../../../CreateModal/components/RatingScales/index.vue'
+import FieldSet from '../../../CreateModal/components/FieldSet/index.vue'
+import FormFieldSettings from '../../../CreateModal/components/FormFieldSettings/index.vue'
 
 const props = defineProps({
   form: {
