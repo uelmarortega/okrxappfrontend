@@ -1,14 +1,9 @@
 <template>
   <div class="flex" v-if="user">
     <router-link :to="{ name: 'member', params: { member_id: user.user_id } }">
-      <div class="member" >
-          <UserAvatar
-            :id="profile.user_id"
-            class="rounded-full"
-            :size="parseInt(size)"
-            :user="user"
-            isShowOnlineIndicator
-          />
+      <div class="member">
+        <UserAvatar :id="profile.user_id" class="rounded-full" :size="parseInt(size)" :user="user"
+          isShowOnlineIndicator />
       </div>
     </router-link>
     <div class="ml-3" v-if="user">
@@ -17,7 +12,8 @@
           {{ user.profile?.full_name ?? 'Unnamed' }}
         </div>
       </router-link>
-      <a class="text-slate-400 text-sm text-ellipsis overflow-hidden text-left cursor-pointer hover:text-blue-500" :href="`mailto:${user.email}`">
+      <a class="text-slate-400 text-sm text-ellipsis overflow-hidden text-left cursor-pointer hover:text-blue-500"
+        :href="`mailto:${user.email}`">
         {{ user.email || 'n/a' }}
       </a>
     </div>

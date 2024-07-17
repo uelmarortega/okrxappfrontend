@@ -84,7 +84,7 @@ import Status from '@/components/atomic-design/atoms/Status.vue'
 // relative components
 import Filters from './components/Filters/index.vue'
 import UserProfile from './components/Profiles/index.vue'
-import ResendInviteBtn from './components/ResendInviteBtn.vue'
+// import ResendInviteBtn from './components/ResendInviteBtn.vue'
 import AddTeamMember from './components/AddTeamMember/index.vue'
 import RateColorLabelVue from './components/RateColorLabel.vue'
 
@@ -116,7 +116,7 @@ function handleWhenLoaded(data: any) {
 
 function mergeLoaded(data: any) {
   userStore().merge(data.data)
-} 
+}
 
 watch(
   [query, query.value],

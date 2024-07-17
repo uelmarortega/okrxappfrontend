@@ -10,7 +10,7 @@
             <div v-if="selectedData" class="filter-long-results">
               {{ selectedData }}
             </div>
-            <div v-else>{{ filterDefault }}</div>
+            <div v-else class="capitalize">{{ filterDefaultSelection }}</div>
 
             <div v-if="selectedData" @click.stop="clearData"
               v-tippy="{ content: `<span>Clear ${filterCode} filter</span>`, placement: 'top' }">
@@ -35,10 +35,31 @@
             </div>
           </div>
 
+
+          <div v-if="filterCode === 'members'">
+            <div class="px-3 text-sm text-gray-500  mt-2">
+              <p class="mt-1">Filter (Single Selection)</p>
+            </div>
+            <div v-for="(  item, index  ) in   memberStatuses  " :key="index">
+              <div class="px-3 mt-1" v-tippy="{ content: item.name, placement: 'right' }">
+                <div class="flex">
+                  <input class="border border-gray-400 rounded-sm mr-3" type="checkbox"
+                    :checked="isStatusSelected(item)" @change="toggleStatusSelection(item)" />
+                  {{ item.name }}
+                </div>
+              </div>
+            </div>
+            <div class="px-3 text-sm text-gray-500  border-t mt-4">
+              <!-- @vue-ignore -->
+              <p class="mt-1 capitalize">{{ selectedStatusOptions }} Team Members</p>
+            </div>
+          </div>
+
+
           <!-- status and frequencies only -->
           <div v-if="staticData" class="mb-2">
             <div v-for="(  item, index  ) in   baseStaticFilter  " :key="index">
-              <div class="px-3 mt-1" v-tippy="{ content: item.name, placement: 'left' }">
+              <div class="px-3 mt-1" v-tippy="{ content: item.name, placement: 'right' }">
                 <div class="flex">
                   <input class="border border-gray-400 rounded-sm mr-3" type="checkbox" :checked="isSelected(item)"
                     @change="toggleSelection(item)" />
@@ -47,17 +68,21 @@
               </div>
             </div>
           </div>
+
+
           <!-- other filters -->
           <!-- @vue-ignore -->
-          <InfiniteScroll :store="baseFilter" :query="query" :identifier-field="baseId"
-            class="max-h-[220px] bg-white border-t mt-2" v-else>
+          <InfiniteScroll :store="baseFilter" :query="query" :identifier-field="baseId" class="max-h-[220px] bg-white"
+            :class="{ 'border-t mt-2': filterCode === 'clients' || filterCode === 'departments' || filterCode === 'frequencies' || filterCode === 'coaches' || filterCode === 'facilitators' }"
+            v-else>
             <template v-slot:body="item">
               <div class="px-3 my-2"
-                v-tippy="{ content: filterCode === 'coaches' || filterCode === 'members' || filterCode === 'facilitators' ? item.profile.full_name : item.name, placement: 'left' }">
+                v-tippy="{ content: filterCode === 'coaches' || filterCode === 'members' || filterCode === 'facilitators' ? item.profile.full_name : item.name, placement: 'right' }">
                 <div class="flex items-center">
                   <input class="border border-gray-400 rounded-sm mr-3" type="checkbox" :checked="isSelected(item)"
                     @change="toggleSelection(item)" />
-                  {{ filterCode == 'coaches' || filterCode === 'members' || filterCode === 'facilitators' ?
+                  {{ filterCode == 'coaches' || filterCode === 'members' || filterCode === 'facilitators' || filterCode
+      === 'status' ?
       item.profile.full_name : item.name }}
                 </div>
               </div>
@@ -100,8 +125,12 @@ const props = defineProps({
     type: String,
     default: 'one_on_one'
   },
+  query: {
+    type: Object,
+  },
   staticWidth: Boolean,
   staticData: Boolean,
+  isUserStatus: Boolean,
 })
 
 const frequencies = ref([
@@ -238,9 +267,25 @@ const retroFormats = ref([
   }
 ])
 
+const memberStatuses = ref([
+  {
+    value: "all",
+    name: "All Team Members",
+  },
+  {
+    value: "active",
+    name: "Active",
+  },
+  {
+    value: "deactivated",
+    name: "Deactivated",
+  },
+])
+
 const searchInput = ref('')
 const selectedOptions = ref([])
-const emits = defineEmits(['checked'])
+const selectedStatusOptions = ref('all')
+const emits = defineEmits(['checked', 'memberStatus'])
 
 const selectedData = computed(() => {
   const { length } = selectedOptions.value;
@@ -277,6 +322,43 @@ const toggleSelection = (item: any) => {
   }
 };
 
+const isStatusSelected = (item: any) => {
+  const key: any = 'value';
+  if (selectedStatusOptions.value === 'all') {
+    return item[key] === 'all'; // Only 'All Team Members' checkbox should be selected
+  }
+  return selectedStatusOptions.value === item[key];
+};
+
+const toggleStatusSelection = (item: any) => {
+  const key: any = 'value';
+
+  // Check if 'all' is currently selected
+  if (selectedStatusOptions.value === 'all') {
+    // @ts-ignore
+    // selectedStatusOptions.value = { [key]: item[key] };
+    selectedStatusOptions.value = item[key]
+  } else {
+    // Toggle selection for the specific item
+    if (selectedStatusOptions.value === item[key]) {
+      selectedStatusOptions.value = 'all'; // Deselect and set to 'all' if it was the only item selected
+    } else {
+      // @ts-ignore
+      // selectedStatusOptions.value = { [key]: item[key] };
+      selectedStatusOptions.value = item[key]
+    }
+  }
+};
+
+const filterDefaultSelection = computed(() => {
+  if (props.filterCode === 'members' || props.filterCode === 'coaches' || props.filterCode === 'facilitators') {
+    // @ts-ignore
+    return `${selectedStatusOptions.value == 'all' ? 'All' : selectedStatusOptions.value} Team Members`
+  } else {
+    return props.filterDefault
+  }
+})
+
 const getKeyForComparison = (filterCode: string | null) => {
   switch (filterCode) {
     case 'coaches':
@@ -297,19 +379,14 @@ const query = computed(() => {
     return {
       search: searchInput.value,
       eager_loads: ['profile'],
-      exceptions: userData.value.map((i: any) => i.user_id)
+      // @ts-ignore
+      status: selectedStatusOptions.value,
     }
   } else {
     return {
       search: searchInput.value
     }
   }
-})
-
-//get data status deactivated for exclusion
-const userData = computed(() => {
-  const users = userStore().entries.filter((i: any) => i?.current_organization_user?.status === 'deactivated')
-  return users;
 })
 
 const baseFilter = computed(() => {
@@ -339,6 +416,8 @@ const baseStaticFilter = computed(() => {
     return statusesWinWin.value
   } else if (props.filterCode == 'statuses' && props.filterModule == 'retro') {
     return statusesRetro.value
+  } else if (props.filterCode == 'members' && props.isUserStatus || props.filterCode == 'coaches' && props.isUserStatus) {
+    return memberStatuses.value
   }
   return;
 })
@@ -361,10 +440,18 @@ const baseId = computed(() => {
 function clearData() {
   searchInput.value = ""
   selectedOptions.value = []
+  selectedStatusOptions.value = 'all'
 }
 
 watch(() => selectedOptions.value, (v) => {
   emits('checked', v, props.filterCode)
 }, { deep: true })
 
+watch(() => selectedStatusOptions.value, (v) => {
+  emits('memberStatus', v)
+}, { deep: true })
+
+watch(() => props.query?.user_status, (v) => {
+  selectedStatusOptions.value = v
+}, { deep: true })
 </script>
