@@ -53,6 +53,17 @@
                       </div>
                     </div>
                   </div>
+                  <div class="flex-1">
+                    <div class="border rounded flex p-3">
+                      <div>
+                        Auto assign to client
+                        <Fa :icon="['fal', 'info-circle']" />
+                      </div>
+                      <div class="ml-auto">
+                        <Toggle v-model="vform.is_auto_assign_client" />
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
               <FieldSet :form="vform" />
@@ -82,7 +93,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref, type PropType } from 'vue'
+import { ref, watch, type PropType } from 'vue'
 import { Button, Spinner, Toggle } from 'flowbite-vue'
 
 // types
@@ -124,6 +135,7 @@ const vform = ref<Form>(
     description: null,
     is_auto_assign_member: null,
     is_auto_assign_facilitator: null,
+    is_auto_assign_client: null,
     fields: []
   })
 )
@@ -166,5 +178,22 @@ defineExpose({
   hide
 })
 
-//
+watch(() => vform.value.is_auto_assign_client, () => {
+  if (vform.value.is_auto_assign_client) {
+    vform.value.is_auto_assign_member = false
+    vform.value.is_auto_assign_facilitator = false
+  }
+})
+watch(() => vform.value.is_auto_assign_facilitator, () => {
+  if (vform.value.is_auto_assign_facilitator) {
+    vform.value.is_auto_assign_member = false
+    vform.value.is_auto_assign_client = false
+  }
+})
+watch(() => vform.value.is_auto_assign_member, () => {
+  if (vform.value.is_auto_assign_member) {
+    vform.value.is_auto_assign_client = false
+    vform.value.is_auto_assign_facilitator = false
+  }
+})
 </script>

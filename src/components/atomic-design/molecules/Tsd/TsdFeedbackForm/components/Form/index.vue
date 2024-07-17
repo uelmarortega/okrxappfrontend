@@ -1,8 +1,10 @@
 <template>
   <div>
     <form @submit.prevent="submit">
-      <FormField class="mb-6" :readonly="readonly" :form="vform" :form-field="form_field"
-        v-for="form_field in formFields" :key="form_field.form_field_id" />
+      <div v-for="form_field in formFields" :key="form_field.form_field_id">
+        <Section v-if="form_field.type === FormFieldType.Section" class="mb-6" :readonly="readonly" :form="vform" :form-field="form_field" />
+        <FormField class="mb-6" :readonly="readonly" :form="vform" :form-field="form_field" />
+      </div>
 
       <div class="flex" v-if="!readonly">
         <div class="ml-auto">
@@ -26,6 +28,7 @@ import { Button, Spinner } from 'flowbite-vue'
 import { formFieldStore } from '@/stores/form/form_field'
 import { formResponseStore } from '@/stores/form/form_response'
 import { winWinClientPocStore } from '@/stores/win_win/win_win_client_poc'
+import { formStore } from '@/stores/form/form'
 
 // types
 import type { Form as FormType } from '@/types/Form/Form'
@@ -33,7 +36,8 @@ import type { WinWinClientPoc } from '@/types/WinWinReport/WinWinClientPoc'
 
 // common components
 import FormField from '@/components/atomic-design/molecules/Form/FormField/index.vue'
-import { formStore } from '@/stores/form/form'
+import Section from '@/components/atomic-design/molecules/Form/Section.vue'
+import FormFieldType from '@/enum/modules/form/FormFieldType'
 
 // relative components
 
@@ -56,7 +60,7 @@ const props = defineProps({
 const emits = defineEmits(['submitted'])
 
 // state
-const vform = ref<Form>(
+const vform = ref(
   new Form({
     form_responses: []
   })
@@ -65,13 +69,14 @@ const vform = ref<Form>(
 // computed
 const formFields = computed(() =>
   formFieldStore()
-    .entries.filter((i) => i.form_id === props.form.form_id)
+    .entries.filter((i) => i.form_id === props.form.form_id && (i.type == FormFieldType.Section || !i.parent_id))
     .sort((a, b) => a.order - b.order)
 )
-const formResponses = computed(() =>
-  formResponseStore().entries.filter(
+const formResponses = computed(() => {
+  const form_fields = formFieldStore().entries.filter((i) => i.form_id === props.form.form_id)
+  return formResponseStore().entries.filter(
     (i) => {
-      let match = formFields.value.map((j) => j.form_field_id).includes(i.form_field_id)
+      let match = form_fields.map((j) => j.form_field_id).includes(i.form_field_id)
 
       if (match) {
         if (!props.winWinClientPoc) {
@@ -83,7 +88,7 @@ const formResponses = computed(() =>
       return false
     }
   )
-)
+})
 const isModified = computed(() => {
   return JSON.stringify(vform.value.form_responses) !== JSON.stringify(formResponses.value)
 })
@@ -103,6 +108,9 @@ async function submit() {
 
 onBeforeMount(() => {
   vform.value.form_responses = formResponses.value
+
+  console.log(formResponseStore().entries)
+  console.log(formResponses.value)
 })
 
 defineExpose({
