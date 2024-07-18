@@ -24,6 +24,7 @@
               <div v-for="note in noteList" :key="note.note_id">
                 <HuddleNotes :note="note" v-if="note.noteable_type === 'huddle'" @generalNotesClose="onClick=false" />
                 <OneOnOneNotes :note="note" v-if="note.session && note.session.sessionable_type === 'one_on_one'" />
+                <WinWinReportNotes :note="note" v-if="note.noteable_type === 'win_win_report'" />
               </div>
               <LoaderPlaceholder v-if="!isLoaded" class="p-5" />
             </div>
@@ -54,6 +55,7 @@ import NotableTypeToggle from '@/components/LayoutComponents/Header/components/G
 import Search from '@/components/LayoutComponents/Header/components/GeneralNotes/components/GeneralNotesPanel/components/Search.vue'
 import HuddleNotes from '@/components/LayoutComponents/Header/components/GeneralNotes/components/GeneralNotesPanel/components/HuddleNotes.vue'
 import OneOnOneNotes from '@/components/LayoutComponents/Header/components/GeneralNotes/components/GeneralNotesPanel/components/OneOnOneNotes.vue'
+import WinWinReportNotes from '@/components/LayoutComponents/Header/components/GeneralNotes/components/GeneralNotesPanel/components/WinWinNotes.vue'
 //store
 import { noteStore } from '@/stores/note/note';
 import { authStore } from '@/stores/auth'
@@ -68,7 +70,7 @@ const onClick = ref(false)
 const mounted = ref(false)
 const noteList = ref<any>([])
 const meta: any = ref(null)
-const noteableType = ref(['huddle','session'])
+const noteableType = ref(['huddle','session','win_win_report'])
 
 const hasKeepNotes = computed(() => {
   return noteStore().entries.length > 0
@@ -175,6 +177,7 @@ onMounted(async () => {
 
 watch(() => filter.value.showHuddles, (value) => updateNoteableType('huddle', value));
 watch(() => filter.value.showOneOnOnes, (value) => updateNoteableType('session', value));
+watch(() => filter.value.showWinWinReports, (value) => updateNoteableType('win_win_report', value));
 
 watch(() => query.value.search, () => {
   noteList.value = []
