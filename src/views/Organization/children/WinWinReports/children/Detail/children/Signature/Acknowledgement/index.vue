@@ -4,11 +4,11 @@
       <div class="flex flex-wrap">
         <div class="mb-3 w-full md:w-1/2 pr-3">
           <label class="text-[.875rem] leading-normal text-gray-600 font-normal">Leader</label>
-          <ParticipantItem :winWinReport="winWinReport" :user="leader" class="mt-3" />
+          <ParticipantItem :winWinReport="winWinReport" :user="leader" role="Leader" class="mt-3" />
         </div>
         <div class="mb-3 w-full md:w-1/2 pl-3">
           <label class="text-[.875rem] leading-normal text-gray-600 font-normal">Team Member</label>
-          <ParticipantItem :winWinReport="winWinReport" :user="member" class="mt-3" />
+          <ParticipantItem :winWinReport="winWinReport" :user="member" role="Member" class="mt-3" />
         </div>
       </div>
     </div>

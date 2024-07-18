@@ -31,8 +31,9 @@
           Acknowledged
         </Button>
       </div>
-
     </div>
+
+    <SignatureModal ref="signature" @truly-signed="approve" />
   </div>
 </template>
 
@@ -50,8 +51,10 @@ import { authStore } from '@/stores/auth'
 import type { WinWinReport } from '@/types/WinWinReport/WinWinReport';
 import type { User } from '@/types/User/User';
 
-// common components
+// atomic components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
+import SignatureModal from '@/components/atomic-design/organisms/Signature/index.vue'
+
 
 
 const props = defineProps({
@@ -63,8 +66,14 @@ const props = defineProps({
     type: Object as PropType<User>,
     required: true
   },
+  role: {
+    type: String,
+    required: true
+  },
 })
 
+const emits = defineEmits(['storeSession', 'updateSession'])
+const signature: any = ref(null)
 const isCurrentUser = computed(() => authStore().user_id == props.user.user_id)
 const isAcknowledged = computed(() => {
   if (props.role == 'Leader') {
@@ -121,6 +130,33 @@ function unacknowledge() {
       Swal.close()
     }
   })
+}
+
+
+function approve() {
+  if (!props.session) {
+    emits('storeSession') // now it will be to whoever table 
+  } else {
+    setTimeout(() => {
+      switch (props.role) {
+        case 'Leader':
+          setLeaderAcknowledged()
+          break
+        case 'Member':
+          setMemberAcknowledged()
+          break
+      }
+      emits('updateSession') // now it will be to whoever table 
+    }, 100)
+  }
+}
+
+function setLeaderAcknowledged() {
+  props.form.leader_acknowledged = !isAcknowledged.value
+}
+
+function setMemberAcknowledged() {
+  props.form.member_acknowledged = !isAcknowledged.value
 }
 
 
