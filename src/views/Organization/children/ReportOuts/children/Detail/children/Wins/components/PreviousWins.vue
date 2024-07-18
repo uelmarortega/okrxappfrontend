@@ -17,15 +17,23 @@
       </div>
     </div>
     <div v-if="isLoaded" class="grow">
-      <RickTextEditor v-if="reportOutWin" :debounce="1000" @change="handleUpdated" autoScroll v-model="form.text"
-        class="h-full">
+      <RichTextEditor ref="richTextEditor" v-if="reportOutWin" :debounce="1000" @change="handleUpdated" autoScroll
+        applyMaxWidth v-model="form.text" class="h-full"
+        :class="isEditorExpanded ? '!fixed w-full left-0 top-0 bg-white z-[100]' : ''">
         <template #appendToolbar>
           <div v-if="form.busy" class="flex mr-5 items-center">
             <Spinner class="mr-2" />
             Saving...
           </div>
+          <div class="ml-auto">
+            <button class="outline-none" @click="expand"
+              v-tippy="{ content: isEditorExpanded ? `Minimize Content <span class='bg-black px-1'>esc</span>` : 'Expand Content' }">
+              <Fa v-if="!isEditorExpanded" :icon="['fal', 'expand']" />
+              <Fa v-else :icon="['fal', 'close']" style="font-size: 25px;" />
+            </button>
+          </div>
         </template>
-      </RickTextEditor>
+      </RichTextEditor>
       <div v-else class="absolute-center">
         <Button @click="create">
           <Fa :icon="['fal', 'pen']" class="mr-2" />
@@ -40,7 +48,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref, type PropType, watch } from 'vue';
+import { computed, ref, type PropType, watch, onUnmounted, nextTick } from 'vue';
 import { Button, Spinner } from 'flowbite-vue';
 import { getQuarter, setQuarter, startOfQuarter, subQuarters } from 'date-fns';
 
@@ -53,9 +61,10 @@ import { reportOutWinStore } from '@/stores/report_out/report_out_win';
 import { reportOutStore } from '@/stores/report_out/report_out';
 
 // common components
-import RickTextEditor from '@/components/atomic-design/atoms/RichTextEditor/Default.vue'
+import RichTextEditor from '@/components/atomic-design/atoms/RichTextEditor/Default.vue'
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue';
 import { reportOutReporterStore } from '@/stores/report_out/report_out_reporter';
+import { sessionStore } from '@/stores/session/session';
 
 const props = defineProps({
   reportOutReporter: {
@@ -72,9 +81,11 @@ const props = defineProps({
 const form = ref<Form>(new Form({
   text: null,
 }))
+const richTextEditor = ref<InstanceType<typeof RichTextEditor>>()
 const isLoaded = ref(false)
 
 // computed
+const isEditorExpanded = computed(() => sessionStore().meta?.expanded_win == reportOutWin.value?.report_out_win_id)
 const reportOutWin = computed(() => {
   if (props.reportOutReporter.reference_report_out_id && props.reportOutReporter.is_referencing_previous_report_out_wins) {
     const report_out_user = reportOutReporterStore().entries.find(i => i.report_out_id === props.reportOutReporter.reference_report_out_id && i.reporter_id === props.reportOutReporter.reporter_id && i.reporter_type === props.reportOutReporter.reporter_type)
@@ -154,10 +165,40 @@ function create() {
   form.value.report_out_reporter_id = props.reportOutReporter.report_out_reporter_id
   reportOutWinStore().post(form.value)
 }
+function expand() {
+
+  if (!isEditorExpanded.value) {
+    sessionStore().setMeta({ expanded_win: reportOutWin.value?.report_out_win_id })
+  } else {
+    sessionStore().setMeta({ expanded_win: null })
+  }
+
+  nextTick(() => {
+    richTextEditor.value?.focus(true)
+  })
+}
+function minimize(e: KeyboardEvent) {
+  if (e.key === 'Escape') {
+    sessionStore().setMeta({ expanded_win: null })
+    window.removeEventListener('keydown', minimize)
+  }
+}
+
+onUnmounted(() => {
+  sessionStore().setMeta({ expanded_win: null })
+  window.removeEventListener('keydown', minimize)
+})
+
+watch(() => isEditorExpanded.value, () => {
+  if (isEditorExpanded.value) {
+    // add esc key listener
+    window.addEventListener('keydown', minimize)
+  }
+}, { immediate: true })
 
 watch(() => props.reportOutReporter.report_out_reporter_id, () => {
   fetch()
-}, { immediate: true})
+}, { immediate: true })
 watch(() => reportOutWin.value, () => {
   if (reportOutWin.value?.text == undefined && reportOutWin.value) {
     reportOutWinStore().find(reportOutWin.value.report_out_win_id, {}, null, true)
