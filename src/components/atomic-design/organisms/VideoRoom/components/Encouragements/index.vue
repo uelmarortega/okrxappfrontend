@@ -57,7 +57,6 @@ watch(
   () => encouragements.value,
   () => {
     console.log(encouragements.value)
-    console.log(props.videoRoom)
   }
 )
 </script>
