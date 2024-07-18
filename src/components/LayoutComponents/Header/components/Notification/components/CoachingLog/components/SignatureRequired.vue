@@ -1,0 +1,49 @@
+<template>
+  <router-link :to="notificationRedirectRoute" class="flex flex-row" >
+    <div class="w-[60px]">
+      <img width="40" src="@/assets/images/notification/coaching_log/coaching_log_check.svg" />
+    </div>
+    <div class="w-[310px]">
+        <span class="text-[0.78rem] text-[#535A78]">
+          Your {{ role }} has signed the coaching log for your <b>{{ sessionDateFormatted }}</b> session. Please sign to complete this step.
+        </span>
+        <div class="text-xs text-gray-500">{{ currentDate }}</div>
+    </div>
+  </router-link>
+</template>
+
+<script setup lang="ts">
+//npm
+import { computed, type PropType } from 'vue';
+import { format, parseISO } from 'date-fns'
+
+//type
+import type { Notification } from '@/types/Notification/Notification'
+
+const props = defineProps({
+  notification:{
+    type: Object as PropType<Notification>,
+    required:true
+  },
+  currentDate:{
+    type:String,
+    required:true
+  }
+})
+
+const role = computed(() => {
+  return props.notification.data.user_role === 'leader' ? 'team member' : 'leader'
+})
+
+const sessionDateFormatted = computed(() => {
+  return format(parseISO(props.notification.data.coaching_log_session.session_date), 'MMM d, yyyy')
+})
+
+const notificationRedirectRoute = computed(() => {
+  return { 
+    name: 'one_on_one.coaching', 
+    params: { one_on_one_id: props.notification.data.coaching_log_session.sessionable_id },
+    query: { session_date: props.notification.data.coaching_log_session.session_date },
+  }
+})
+</script>
