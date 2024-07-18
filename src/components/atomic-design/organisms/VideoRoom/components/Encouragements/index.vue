@@ -35,7 +35,7 @@ const isShowEmojis = computed(() => {
   return !videoRoomStore().isScreenShareViewExpand
 })
 const encouragements = computed(() =>
-  videoRoomStore().broadcastedDataEntries.filter((i) => i.type == 'encouragement_emoji' )
+  videoRoomStore().broadcastedDataEntries.filter((i) => i.type == 'encouragement_emoji' && i.video_room_id == props.videoRoom.video_room_id )
 )
 
 // methods
