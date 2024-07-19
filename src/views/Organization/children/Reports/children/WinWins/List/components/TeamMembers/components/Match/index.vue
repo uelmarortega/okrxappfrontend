@@ -47,7 +47,7 @@ const missedSessions = computed(() => {
 
   return props.winWins.filter((winWin) => {
     const { status, schedule } = winWin;
-    const startDate = new Date(schedule.start_date);
+    const startDate = new Date(schedule?.start_date);
 
     return (
       (status === 'missed') ||
