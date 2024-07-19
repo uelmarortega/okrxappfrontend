@@ -126,11 +126,9 @@
                     </div>
                     <div class="ml-auto text-sm">
                       {{ `${allTimeCompleted.length} report` }}
-
-                      <!-- @vue-ignore -->
-                      <span class="cursor-pointer" v-tippy="'Average Duration'">{{
-      `(${formatDuration(win_win.latest_session?.timers[0].time_run_in_milliseconds)})`
-    }}</span>
+                      <span class="cursor-pointer" v-tippy="'Average Duration'">
+                        {{ `(${timersDuration(win_win.latest_session)})`
+                        }}</span>
                     </div>
                   </div>
                 </div>
@@ -276,9 +274,11 @@ const onSchedWinWin = computed(() => {
 
 const filteredCompletedSessions = computed(() => {
   const totalDuration = completedWinWin.value.reduce((sum, winWin) => {
-    const session: any = winWin.latest_session;
+    const session = winWin.latest_session;
+    // @ts-ignore
     if (session && session.timers) {
-      return sum + session.timers.reduce((timerSum: any, timer: any) => timerSum + timer.time_run_in_milliseconds, 0);
+      // @ts-ignore
+      return sum + session?.timers.reduce((timerSum: any, timer: any) => timerSum + timer.time_run_in_milliseconds, 0);
     }
     return sum;
   }, 0);
@@ -352,6 +352,11 @@ const overallAverageDuration = computed(() => {
 const formatDuration = (duration: any) => {
   return useDateFormatter().humanReadableTimeStringV2(duration, "--");
 };
+
+const timersDuration = (session: any) => {
+  // @ts-ignore
+  return formatDuration(session?.timers[0].time_run_in_milliseconds)
+}
 
 const formattedDateRange = computed(() => {
 
