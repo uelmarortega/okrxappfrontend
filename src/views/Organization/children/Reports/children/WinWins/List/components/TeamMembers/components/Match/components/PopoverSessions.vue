@@ -367,7 +367,7 @@ const formattedDateRange = computed(() => {
   } else if (props.activeView == 'quarter' || props.activeView == 'year') {
     return `${format(parseISO(props.cell.startOfMonth), 'dd')} - ${format(parseISO(props.cell.endOfMonth), 'dd MMMM, yyyy')}`
   } else if (props.activeView == 'all-time') {
-    return 'All Time (First - Last 1:1s)'
+    return 'All Time (First To Last WIN:WIN Reports)'
   } else {
     return ''
   }
