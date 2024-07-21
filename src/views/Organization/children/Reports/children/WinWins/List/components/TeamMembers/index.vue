@@ -181,7 +181,7 @@ const tableHeaders = computed(() => {
       new Date(currentDate.getFullYear(), startMonth + 2, 1).toLocaleString('default', { month: 'short' }),
     ];
   } else if (props.activeView === 'all-time') {
-    return ['From First To Last WIN:WIN Report']
+    return ['From First To Last WIN:WIN Reports']
   }
   return [];
 });
