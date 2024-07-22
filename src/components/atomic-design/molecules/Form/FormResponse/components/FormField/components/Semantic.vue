@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="relative">
     <div class="flex bg-gray-100 p-2 rounded border px-3">
       <div class="mr-3">
         {{ option1.label }}
@@ -7,13 +7,13 @@
       <div class="flex-1" v-for="(option, index) in options" :key="index">
         <div class="flex">
           <Radio
-            :readonly="readonly"
             :required="field.is_required"
             @change="handleChange"
             class="mx-auto"
             :name="'radio-' + field.form_field_id.toString()"
             :idProp="'radio-' + field.form_field_id + '-' + option.value"
             :value="option.value"
+            v-model="model"
           >
           </Radio>
         </div>
@@ -25,6 +25,7 @@
         {{ option2.label }}
       </div>
     </div>
+    <div v-if="readonly" class="absolute top-0 left-0 h-full w-full z-10"></div>
   </div>
 </template>
 <script setup lang="ts">

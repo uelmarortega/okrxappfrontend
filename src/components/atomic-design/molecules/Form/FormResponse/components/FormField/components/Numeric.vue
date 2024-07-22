@@ -1,10 +1,9 @@
 <template>
-  <div>
+  <div class="relative">
     <div class="p-2 bg-gray-100 rounded border flex">
       <div class="flex-1" v-for="(option, index) in options" :key="index">
         <div class="flex">
           <Radio
-            :readonly="readonly"
             :required="field.is_required"
             @change="handleChange"
             v-model="model"
@@ -20,6 +19,7 @@
         </label>
       </div>
     </div>
+    <div v-if="readonly" class="absolute top-0 left-0 h-full w-full z-10"></div>
   </div>
 </template>
 <script setup lang="ts">
