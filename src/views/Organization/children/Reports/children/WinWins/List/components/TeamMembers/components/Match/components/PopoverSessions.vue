@@ -125,7 +125,7 @@
                       </div>
                     </div>
                     <div class="ml-auto text-sm">
-                      {{ `${allTimeCompleted.length} report` }}
+                      1 report
                       <span class="cursor-pointer" v-tippy="'Average Duration'">
                         {{ `(${timersDuration(win_win.latest_session)})`
                         }}</span>
@@ -149,7 +149,7 @@
                       </div>
                     </div>
                     <div class="ml-auto text-sm">
-                      {{ `${allTimeMissed.length} report` }}
+                      1 report
                     </div>
                   </div>
                 </div>
@@ -170,7 +170,7 @@
                       </div>
                     </div>
                     <div class="ml-auto text-sm">
-                      {{ `${allTimeOnSchedule.length} report` }}
+                     1 report
                     </div>
                   </div>
                 </div>
