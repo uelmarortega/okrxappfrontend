@@ -300,9 +300,7 @@ const filteredOnSchedSessions = computed(() => {
 const allTimeCompleted = computed(() => props.winWins.filter(winWin => winWin?.status === 'completed'))
 const allTimeMissed = computed(() => {
   return props.winWins.filter((winWin) => {
-    if (winWin.status === 'missed') {
-      return true;
-    } else if (winWin.status === 'on-schedule') {
+    if (winWin.status === 'on-schedule') {
       return new Date(winWin?.schedule?.start_date) < currentDate;
     }
     return false;
@@ -312,7 +310,7 @@ const allTimeMissed = computed(() => {
 const allTimeOnSchedule = computed(() => {
   return props.winWins.filter((winWin) =>
     winWin.status === 'on-schedule' &&
-    new Date(winWin?.schedule?.start_date) > currentDate
+    new Date(winWin?.schedule?.start_date) >= currentDate
   );
 });
 
