@@ -56,6 +56,20 @@ const missedSessions = computed(() => {
   }).length;
 });
 
+const onSchedSession = computed(() => {
+  const currentDate = new Date();
+
+  return props.winWins.filter((winWin) => {
+    const { status, schedule } = winWin;
+    const startDate = new Date(schedule?.start_date);
+
+    return (
+      status === 'on-schedule' && startDate >= currentDate
+    );
+  }).length;
+});
+
+
 
 const checkIfSameDay = (winWins: WinWinReport[], cellDate: any) => {
   const matchedSessions: Schedule[] = [];
@@ -119,7 +133,7 @@ const checkIfSameDay = (winWins: WinWinReport[], cellDate: any) => {
 
       } else {
         const completedSessions = props.winWins.filter(winWin => winWin?.status === 'completed').length;
-        total = completedSessions + missedSessions.value;
+        total = completedSessions + missedSessions.value + onSchedSession.value;
         completed = completedSessions;
       }
 
