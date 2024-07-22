@@ -15,6 +15,12 @@
           <div class="color-palette one_on_one"></div>
         </div>
       </div>
+      <div class="flex w-full items-center mb-1">
+        <Switch v-model="filter.showWinWinReports">Win:Win Report</Switch>
+        <div class="ml-auto">
+          <div class="color-palette win_win_report"></div>
+        </div>
+      </div>
     </div>
   </div>
 </template>

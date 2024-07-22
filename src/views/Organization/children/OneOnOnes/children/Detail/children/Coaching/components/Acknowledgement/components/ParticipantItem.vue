@@ -5,8 +5,8 @@
         <Button class="py-[0.5rem]" :disabled="props.form.busy || !isCurrentUser || !session"
           @click="handleAcknowledgement"
           :class="isAcknowledged && acknowledgedAt ? 'text-white bg-success hover:bg-green-600 focus-ring-4' : 'border !text-gray-700 border-gray-500 bg-light hover:bg-gray-300 hover:bg-gray-300'">
-          <Fa class="mr-1" :icon="['fal', 'check']" v-if="!props.form.busy" />
-          <Spinner v-else class="mr-1" /> Acknowledge
+          <Fa class="mr-1" :icon="['fal', 'check']" v-if="isAcknowledged" />
+          <Spinner v-else-if="isCurrentUser && props.form.busy" class="mr-1 !inline" /> Acknowledge
         </Button>
       </div>
 
@@ -14,9 +14,9 @@
         <div class="member" v-if="user">
           <UserAvatar :id="oneOnOneUser.one_on_one_user_id" class="rounded-full hover:ring-2 hover:ring-green-300"
             :size="32" :user="user" v-tippy="{
-              content: `<span class='capitalize text-sm'>${user.profile?.full_name} </br>(${role}) </span>`,
-              placement: 'top'
-            }" />
+          content: `<span class='capitalize text-sm'>${user.profile?.full_name} </br>(${role}) </span>`,
+          placement: 'top'
+        }" />
         </div>
 
         <div class="ml-3" v-if="user">
