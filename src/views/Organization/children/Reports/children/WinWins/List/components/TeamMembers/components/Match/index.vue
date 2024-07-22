@@ -11,7 +11,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { ref, computed, type PropType } from 'vue';
-import { isSameDay, parseISO } from 'date-fns';
+import { isSameDay, parseISO, startOfDay, isBefore } from 'date-fns';
 import { Spinner } from 'flowbite-vue';
 
 // types
@@ -43,32 +43,20 @@ const loading = ref(false)
 
 //missed, on-schedule report that is not conducted on the scheduled date will be counted as missed
 const missedSessions = computed(() => {
-  const currentDate = new Date();
-
+  const currentDate = startOfDay(new Date());
   return props.winWins.filter((winWin) => {
-    const { status, schedule } = winWin;
-    const startDate = new Date(schedule?.start_date);
-
-    return (
-      (status === 'missed') ||
-      (status === 'on-schedule' && startDate < currentDate)
-    );
+    return winWin.status === 'on-schedule' && isBefore(new Date(winWin?.schedule.start_date), currentDate);
   }).length;
 });
 
 const onSchedSession = computed(() => {
   const currentDate = new Date();
-
   return props.winWins.filter((winWin) => {
-    const { status, schedule } = winWin;
-    const startDate = new Date(schedule?.start_date);
-
-    return (
-      status === 'on-schedule' && startDate >= currentDate
-    );
+    const scheduleDateTime = new Date(`${winWin?.schedule.start_date}T${winWin?.schedule.start_time}`);
+    const isSameDate = new Date(winWin?.schedule.start_date).toDateString() === currentDate.toDateString();
+    return winWin.status === 'on-schedule' && (scheduleDateTime >= currentDate || isSameDate);
   }).length;
 });
-
 
 
 const checkIfSameDay = (winWins: WinWinReport[], cellDate: any) => {
