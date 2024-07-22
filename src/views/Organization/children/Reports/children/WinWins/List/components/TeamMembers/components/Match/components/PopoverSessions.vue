@@ -181,7 +181,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { type PropType, computed } from 'vue';
-import { parseISO, format } from 'date-fns';
+import { parseISO, format, startOfDay, isBefore } from 'date-fns';
 
 // types
 import type { WinWinReport } from '@/types/WinWinReport/WinWinReport';
@@ -244,24 +244,27 @@ const completedWinWin = computed(() => {
 
 
 const missedWinWin = computed(() => {
+  const currentDate = startOfDay(new Date());
   return props.winWins.filter((winWin) =>
     winWin.status === "on-schedule" &&
     props.sessions?.some((schedule) =>
       schedule.scheduleable_id === winWin.win_win_report_id &&
-      new Date(schedule.start_date) < currentDate
+      isBefore(new Date(winWin?.schedule.start_date), currentDate)
     )
   );
 });
 
 const onSchedWinWin = computed(() => {
-  return props.winWins.filter((winWin) =>
-    winWin.status === "on-schedule" &&
-    props.sessions?.some((schedule) =>
-      schedule.scheduleable_id === winWin.win_win_report_id &&
-      new Date(schedule.start_date) >= currentDate
-    )
-  );
+  return props.winWins.filter((winWin) => {
+    return winWin.status === "on-schedule" &&
+      props.sessions?.some((schedule) => {
+        const scheduleDateTime = new Date(`${schedule.start_date}T${schedule.start_time}`);
+        const isSameDate = new Date(schedule.start_date).toDateString() === currentDate.toDateString();
+        return schedule.scheduleable_id === winWin.win_win_report_id && (scheduleDateTime >= currentDate || isSameDate);
+      });
+  });
 });
+
 
 const filteredCompletedSessions = computed(() => {
   const totalDuration = completedWinWin.value.reduce((sum, winWin) => {
@@ -298,21 +301,22 @@ const filteredOnSchedSessions = computed(() => {
 // all time here
 
 const allTimeCompleted = computed(() => props.winWins.filter(winWin => winWin?.status === 'completed'))
+
 const allTimeMissed = computed(() => {
+  const currentDate = startOfDay(new Date());
   return props.winWins.filter((winWin) => {
-    if (winWin.status === 'on-schedule') {
-      return new Date(winWin?.schedule?.start_date) < currentDate;
-    }
-    return false;
+    return winWin.status === 'on-schedule' && isBefore(new Date(winWin?.schedule.start_date), currentDate);
   });
 });
 
 const allTimeOnSchedule = computed(() => {
-  return props.winWins.filter((winWin) =>
-    winWin.status === 'on-schedule' &&
-    new Date(winWin?.schedule?.start_date) >= currentDate
-  );
+  return props.winWins.filter((winWin) => {
+    const scheduleDateTime = new Date(`${winWin?.schedule.start_date}T${winWin?.schedule.start_time}`);
+    const isSameDate = new Date(winWin?.schedule.start_date).toDateString() === currentDate.toDateString();
+    return winWin.status === 'on-schedule' && (scheduleDateTime >= currentDate || isSameDate);
+  });
 });
+
 
 
 const overallAverageDuration = computed(() => {
