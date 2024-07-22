@@ -44,10 +44,7 @@
                       </div>
                     </div>
                     <div class="ml-auto text-sm">
-                      {{ `${filteredCompletedSessions.length}
-                      ${filteredCompletedSessions.length > 1 ?
-        'reports' :
-        'report'} ` }}
+                      1 report
                       <span class="cursor-pointer" v-tippy="'Average Duration'">{{
       `(${formatDuration(win_win.averageDuration)})` }}</span>
                     </div>
@@ -70,10 +67,7 @@
                       </div>
                     </div>
                     <div class="ml-auto text-sm">
-                      {{ `${filteredMissedSessions.length}
-                      ${filteredMissedSessions.length > 1 ?
-        'reports' :
-        'report'} ` }}
+                      1 report
                     </div>
                   </div>
                 </div>
@@ -95,10 +89,7 @@
                       </div>
                     </div>
                     <div class="ml-auto text-sm">
-                      {{ `${filteredOnSchedSessions.length}
-                      ${filteredOnSchedSessions.length > 1 ?
-        'reports' :
-        'report'} ` }}
+                      1 report
                     </div>
                   </div>
                 </div>
@@ -170,7 +161,7 @@
                       </div>
                     </div>
                     <div class="ml-auto text-sm">
-                     1 report
+                      1 report
                     </div>
                   </div>
                 </div>
@@ -267,7 +258,7 @@ const onSchedWinWin = computed(() => {
     winWin.status === "on-schedule" &&
     props.sessions?.some((schedule) =>
       schedule.scheduleable_id === winWin.win_win_report_id &&
-      new Date(schedule.start_date) > currentDate
+      new Date(schedule.start_date) >= currentDate
     )
   );
 });
@@ -350,7 +341,7 @@ const overallAverageDuration = computed(() => {
 
 
 const formatDuration = (duration: any) => {
-  return useDateFormatter().humanReadableTimeStringV2(duration, "--");
+  return useDateFormatter().humanReadableTimeStringV2(duration, "0 seconds");
 };
 
 const timersDuration = (session: any) => {

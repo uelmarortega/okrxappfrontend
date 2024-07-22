@@ -155,7 +155,7 @@ const filterInfo = computed(() => {
 const sortFilter = computed(() => [
   { label: 'Sort By Field', value: null },
   { label: 'Name', value: 'name' },
-  { label: 'Date', value: 'date' }
+  { label: 'Date Added', value: 'created_at' }
 ])
 
 const tableHeaders = computed(() => {
