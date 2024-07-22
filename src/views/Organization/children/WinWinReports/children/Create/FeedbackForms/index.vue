@@ -29,6 +29,7 @@
         </div>
         <SearchSelect v-if="form.client_poc_is_existing_user" id="client_poc_user"
           :additionQuery="winWinClientPocQuery"
+          :form="form" field="client_poc_user_id"
           @selected-item="form.client_poc_user_id = $event.user_id" @clearItem="form.client_poc_user_id = null"
           label="Team Member" useSlot>
           <template v-slot:default="item">
@@ -113,7 +114,7 @@ const winWinClientPocQuery = computed(() => {
   return query
 })
 const tsdFeedbackForms = computed(() => {
-  return props.form.templates.find((template: { tsd_feedback_id: number }) => template.tsd_feedback_id.toString() == props.form.tsd_feedback_id)?.tsd_feedback_forms
+  return props.form.templates.find((template: { tsd_feedback_id: number }) => template.tsd_feedback_id.toString() == props.form.tsd_feedback_id)?.tsd_feedback_forms.filter((i: any) => !i.is_auto_assign_client)
 })
 
 function handleRemoveTeamFeedbackUser(feedback_user: { tsd_feedback_form_id: number, user: User }) {

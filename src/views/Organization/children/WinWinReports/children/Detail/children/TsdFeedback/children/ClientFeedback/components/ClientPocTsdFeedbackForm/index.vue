@@ -34,7 +34,7 @@
         </div>
 
         <FormResponse class="mt-3" v-show="responseDate" :form="form"
-          :formResponseableId="winWinClientPoc.win_win_client_poc_id" @emitResponseDate="handleResponseDate" />
+          :formResponseableId="winWinClientPoc.win_win_client_poc_id" formResponseableType="win_win_client_poc" @emitResponseDate="handleResponseDate" />
         <div v-if="!responseDate" class="text-gray-500 mt-3">
           No response yet.
 
@@ -65,14 +65,11 @@ import type { WinWinReport } from '@/types/WinWinReport/WinWinReport';
 import { formStore } from '@/stores/form/form'
 import { tsdFeedbackFormStore } from '@/stores/tsd_feedback/tsd_feedback_form';
 import { userStore } from '@/stores/user';
+import { winWinClientPocStore } from '@/stores/win_win/win_win_client_poc';
 
 // common components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
-
-// relative components
-import FormResponse from './components/FormResponse/index.vue'
-import { winWinClientPocStore } from '@/stores/win_win/win_win_client_poc';
-
+import FormResponse from '@/components/atomic-design/molecules/Form/FormResponse/index.vue'
 
 const props = defineProps({
   winWinReport: {
@@ -98,7 +95,9 @@ const user = computed(() => userStore().entries.find(i => i.user_id === props.wi
 
 // functions
 function handleResponseDate(response_date: string) {
-  responseDate.value = response_date
+  if (!responseDate.value) {
+    responseDate.value = response_date
+  }
 }
 function sendReminder() {
   reminderStatus.value = 'sending'
