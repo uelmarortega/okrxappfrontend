@@ -21,6 +21,7 @@
           </a>
         </router-link>
         <router-link
+          v-if="winWinClientPoc"
           :to="{ name: 'win_win_report.tsd_feedback.client_feedback' }"
           custom
           v-slot="{ isActive, href, navigate }"
@@ -61,15 +62,21 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { type PropType } from 'vue'
+import { computed, type PropType } from 'vue'
+
+// stores
+import { winWinClientPocStore } from '@/stores/win_win/win_win_client_poc';
 
 // types
 import type { WinWinReport } from '@/types/WinWinReport/WinWinReport'
 
-defineProps({
+const props = defineProps({
   winWinReport: {
     type: Object as PropType<WinWinReport>,
     required: true
   }
 })
+
+// computed
+const winWinClientPoc = computed(() => winWinClientPocStore().entries.find(i => i.win_win_report_id === props.winWinReport.win_win_report_id))
 </script>
