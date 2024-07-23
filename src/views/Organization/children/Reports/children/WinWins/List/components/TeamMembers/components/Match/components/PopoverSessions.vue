@@ -333,10 +333,13 @@ const overallAverageDuration = computed(() => {
     return totalSessions > 0 ? totalDuration / totalSessions : 0;
 
   } else {
-    const totalDuration = props.winWins.reduce((acc: any, winWin: any) => {
-      return acc + winWin.latest_session?.timers[0].time_run_in_milliseconds;
+    const totalDuration = allTimeCompleted.value.reduce((acc: any, session: any) => {
+      return acc + session.timers.reduce((timerAcc: any, timer: any) => {
+        return timerAcc + timer.time_run_in_milliseconds;
+      }, 0);
     }, 0);
-    const totalSessions = allTimeCompleted.value.flatMap((winWin: any) => winWin.latest_session?.timers).length;
+
+    const totalSessions = allTimeCompleted.value.flatMap((winWin: any) => winWin.latest_session).length;
     return totalSessions > 0 ? totalDuration / totalSessions : 0;
   }
 });
