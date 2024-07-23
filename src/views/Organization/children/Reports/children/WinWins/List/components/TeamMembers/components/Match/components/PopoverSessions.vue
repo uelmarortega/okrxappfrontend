@@ -325,7 +325,7 @@ const overallAverageDuration = computed(() => {
     const allCompletedSessions = filteredCompletedSessions.value.flatMap((winWin: any) => winWin.latest_session);
 
     const totalDuration = allCompletedSessions.reduce((acc: any, session: any) => {
-      return acc + session?.timers.reduce((timerAcc: any, timer: any) => {
+      return acc + session?.timers?.reduce((timerAcc: any, timer: any) => {
         return timerAcc + timer?.time_run_in_milliseconds;
       }, 0);
     }, 0);
@@ -333,13 +333,13 @@ const overallAverageDuration = computed(() => {
     return totalSessions > 0 ? totalDuration / totalSessions : 0;
 
   } else {
-    const totalDuration = allTimeCompleted.value.reduce((acc: any, session: any) => {
-      return acc + session?.timers.reduce((timerAcc: any, timer: any) => {
+    const allTimeCompletedSession = allTimeCompleted.value.flatMap((winWin: any) => winWin.latest_session);
+    const totalDuration = allTimeCompletedSession.reduce((acc: any, session: any) => {
+      return acc + session?.timers?.reduce((timerAcc: any, timer: any) => {
         return timerAcc + timer?.time_run_in_milliseconds;
       }, 0);
     }, 0);
-
-    const totalSessions = allTimeCompleted.value.flatMap((winWin: any) => winWin.latest_session).length;
+    const totalSessions = allTimeCompletedSession.length;
     return totalSessions > 0 ? totalDuration / totalSessions : 0;
   }
 });
