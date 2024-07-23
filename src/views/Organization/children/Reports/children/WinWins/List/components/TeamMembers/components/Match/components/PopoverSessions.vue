@@ -336,7 +336,7 @@ const overallAverageDuration = computed(() => {
     const totalDuration = props.winWins.reduce((acc: any, winWin: any) => {
       return acc + winWin.latest_session?.timers[0].time_run_in_milliseconds;
     }, 0);
-    const totalSessions = allTimeCompleted.value.flatMap((winWin: any) => winWin.latest_session).length;
+    const totalSessions = allTimeCompleted.value.flatMap((winWin: any) => winWin.latest_session?.timers).length;
     return totalSessions > 0 ? totalDuration / totalSessions : 0;
   }
 });
