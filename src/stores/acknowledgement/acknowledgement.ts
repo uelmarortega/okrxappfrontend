@@ -1,10 +1,9 @@
 import useCrud from '@/composables/pinia/useCrud'
 import { defineStore } from 'pinia'
 import type { Acknowledgement } from '@/types/Acknowledgement/Acknowledgement'
-import axios from 'axios'
 import { authStore } from '../auth'
 
-export const coachingLogStore = defineStore('coaching_log', () => {
+export const acknowledgementStore = defineStore('acknowledgement', () => {
   const crud = useCrud({
     resource: {
       identifier: 'acknowledgement_id',
@@ -18,6 +17,7 @@ export const coachingLogStore = defineStore('coaching_log', () => {
    * Listen to Broadcast Channel
    */
   const listen = (member_id: number) => {
+    console.log("here in listen")
     const channel_name = `organizations.${authStore().currentOrganization
       ?.organization_id}.acknowledgement.${member_id}`
 

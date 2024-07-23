@@ -54,6 +54,7 @@ import { useRoute, useRouter } from 'vue-router';
 // stores
 import { userSignatureStore } from '@/stores/user_signature/user_signature'
 import { userStore } from '@/stores/user';
+import { acknowledgementStore } from '@/stores/acknowledgement/acknowledgement'
 
 // custom types
 import type { WinWinReport } from '@/types/WinWinReport/WinWinReport';
@@ -132,6 +133,9 @@ function fetchUserSignature() {
 }
 
 onMounted(async () => {
+  acknowledgementStore().listen(member.value?.user_id || 0)
+
+
   await fetch()
   fetchUserSignature()
 
