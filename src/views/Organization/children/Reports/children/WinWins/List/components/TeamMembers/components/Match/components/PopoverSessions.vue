@@ -12,7 +12,7 @@
             <h6 class="mb-0 font-semibold text-ellipsis overflow-hidden whitespace-nowrap">
               {{ formattedDateRange }}
             </h6>
-            <div class="ml-auto flex font-semibold" @click="close">
+            <div class="ml-auto flex font-semibold" @click="close" v-tippy="'Average Duration'">
               {{ formatDuration(overallAverageDuration) }}
             </div>
           </div>
@@ -44,9 +44,8 @@
                       </div>
                     </div>
                     <div class="ml-auto text-sm">
-                      1 report
-                      <span class="cursor-pointer" v-tippy="'Average Duration'">{{
-      `(${formatDuration(win_win.averageDuration)})` }}</span>
+                      <span class="cursor-pointer" v-tippy="'Report Duration'">{{
+      `${formatDuration(win_win.latestSessionDuration)}` }}</span>
                     </div>
                   </div>
                 </div>
@@ -66,9 +65,6 @@
                         </router-link>
                       </div>
                     </div>
-                    <div class="ml-auto text-sm">
-                      1 report
-                    </div>
                   </div>
                 </div>
               </div>
@@ -87,9 +83,6 @@
                           {{ win_win.name }}
                         </router-link>
                       </div>
-                    </div>
-                    <div class="ml-auto text-sm">
-                      1 report
                     </div>
                   </div>
                 </div>
@@ -116,9 +109,8 @@
                       </div>
                     </div>
                     <div class="ml-auto text-sm">
-                      1 report
-                      <span class="cursor-pointer" v-tippy="'Average Duration'">
-                        {{ `(${timersDuration(win_win.latest_session)})`
+                      <span class="cursor-pointer" v-tippy="'Report Duration'">
+                        {{ `${timersDuration(win_win.latest_session)}`
                         }}</span>
                     </div>
                   </div>
@@ -139,9 +131,6 @@
                         </router-link>
                       </div>
                     </div>
-                    <div class="ml-auto text-sm">
-                      1 report
-                    </div>
                   </div>
                 </div>
               </div>
@@ -159,9 +148,6 @@
                           {{ win_win.name }}
                         </router-link>
                       </div>
-                    </div>
-                    <div class="ml-auto text-sm">
-                      1 report
                     </div>
                   </div>
                 </div>
@@ -267,24 +253,30 @@ const onSchedWinWin = computed(() => {
 
 
 const filteredCompletedSessions = computed(() => {
-  const totalDuration = completedWinWin.value.reduce((sum, winWin) => {
+  const completedWinWins = completedWinWin.value.filter(winWin => winWin.status === 'completed');
+  const totalDuration = completedWinWins.reduce((sum, winWin) => {
     const session = winWin.latest_session;
     // @ts-ignore
     if (session && session.timers) {
       // @ts-ignore
-      return sum + session?.timers.reduce((timerSum: any, timer: any) => timerSum + timer?.time_run_in_milliseconds, 0);
+      return sum + session?.timers.reduce((timerSum: any, timer: any) => timerSum + timer.time_run_in_milliseconds, 0);
     }
     return sum;
   }, 0);
+  const averageDuration = completedWinWins.length > 0 ? totalDuration / completedWinWins.length : 0;
+  return completedWinWins.map(winWin => {
+    // @ts-ignore
+    const latestSessionDuration = winWin.latest_session?.timers.reduce((timerSum: any, timer: any) => timerSum + timer.time_run_in_milliseconds, 0) || 0;
 
-  const averageDuration = completedWinWin.value.length > 0 ? totalDuration / completedWinWin.value.length : 0;
-
-
-  return completedWinWin.value.map(winWin => ({
-    ...winWin,
-    averageDuration
-  }));
+    return {
+      ...winWin,
+      latestSessionDuration,
+      averageDuration
+    };
+  });
 });
+
+
 
 const filteredMissedSessions = computed(() => {
   return missedWinWin.value.map(winWin => ({
@@ -333,14 +325,20 @@ const overallAverageDuration = computed(() => {
     return totalSessions > 0 ? totalDuration / totalSessions : 0;
 
   } else {
-    const allTimeCompletedSession = allTimeCompleted.value.flatMap((winWin: any) => winWin.latest_session);
-    const totalDuration = allTimeCompletedSession.reduce((acc: any, session: any) => {
-      return acc + session?.timers?.reduce((timerAcc: any, timer: any) => {
-        return timerAcc + timer?.time_run_in_milliseconds;
-      }, 0);
+    const allTimeCompletedSession = allTimeCompleted.value
+    const totalDuration = allTimeCompletedSession.reduce((sum, winWin) => {
+      const session = winWin?.latest_session;
+      // @ts-ignore
+      if (session && session.timers) {
+        // @ts-ignore
+        return sum + session?.timers?.reduce((timerSum: any, timer: any) => timerSum + timer.time_run_in_milliseconds, 0);
+      }
+      return sum;
     }, 0);
-    const totalSessions = allTimeCompletedSession.length;
-    return totalSessions > 0 ? totalDuration / totalSessions : 0;
+
+    const averageDuration = allTimeCompletedSession.length > 0 ? totalDuration / allTimeCompletedSession.length : 0;
+
+    return allTimeCompletedSession.length > 0 ? averageDuration : 0;
   }
 });
 
