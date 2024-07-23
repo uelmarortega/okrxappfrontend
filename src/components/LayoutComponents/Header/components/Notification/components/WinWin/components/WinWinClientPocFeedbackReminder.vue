@@ -36,7 +36,12 @@ const props = defineProps({
 })
 
 const notificationRedirectRoute = computed(() => {
-  return '/'
+  return {
+    name: 'client_poc_tsd_feedback_form.forms',
+    params: {
+      uuid: props.notification.data.win_win_client_poc_uuid
+    }
+  }
 })
 const employee = computed(() => {
   return props.notification.data.employee
