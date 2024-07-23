@@ -13,7 +13,8 @@ export const openAiStore = defineStore('open_ai', () => {
 
   async function generateCompletion(
     prompt: string,
-    stream_event: Function | undefined = undefined
+    stream_event: Function | undefined = undefined,
+    abort_controller?: AbortController | null,
   ) {
     const completion_id = useRandomStringGenerator().createRandomString(10)
 
@@ -40,7 +41,8 @@ export const openAiStore = defineStore('open_ai', () => {
             channel_id: channelId.value,
             completion_id,
             prompt,
-            stream_event: !!stream_event
+            stream_event: !!stream_event,
+            signal: abort_controller ? abort_controller.signal : undefined
           }
         )
         .then((response) => {
