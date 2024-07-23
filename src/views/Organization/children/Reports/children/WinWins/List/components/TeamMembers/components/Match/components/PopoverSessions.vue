@@ -272,7 +272,7 @@ const filteredCompletedSessions = computed(() => {
     // @ts-ignore
     if (session && session.timers) {
       // @ts-ignore
-      return sum + session?.timers.reduce((timerSum: any, timer: any) => timerSum + timer.time_run_in_milliseconds, 0);
+      return sum + session?.timers.reduce((timerSum: any, timer: any) => timerSum + timer?.time_run_in_milliseconds, 0);
     }
     return sum;
   }, 0);
@@ -325,8 +325,8 @@ const overallAverageDuration = computed(() => {
     const allCompletedSessions = filteredCompletedSessions.value.flatMap((winWin: any) => winWin.latest_session);
 
     const totalDuration = allCompletedSessions.reduce((acc: any, session: any) => {
-      return acc + session.timers.reduce((timerAcc: any, timer: any) => {
-        return timerAcc + timer.time_run_in_milliseconds;
+      return acc + session?.timers.reduce((timerAcc: any, timer: any) => {
+        return timerAcc + timer?.time_run_in_milliseconds;
       }, 0);
     }, 0);
     const totalSessions = allCompletedSessions.length;
@@ -334,8 +334,8 @@ const overallAverageDuration = computed(() => {
 
   } else {
     const totalDuration = allTimeCompleted.value.reduce((acc: any, session: any) => {
-      return acc + session.timers.reduce((timerAcc: any, timer: any) => {
-        return timerAcc + timer.time_run_in_milliseconds;
+      return acc + session?.timers.reduce((timerAcc: any, timer: any) => {
+        return timerAcc + timer?.time_run_in_milliseconds;
       }, 0);
     }, 0);
 
@@ -351,7 +351,7 @@ const formatDuration = (duration: any) => {
 
 const timersDuration = (session: any) => {
   // @ts-ignore
-  return formatDuration(session?.timers[0].time_run_in_milliseconds)
+  return formatDuration(session?.timers[0]?.time_run_in_milliseconds)
 }
 
 const formattedDateRange = computed(() => {
