@@ -76,7 +76,7 @@ import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 
 import {
   format, startOfWeek, endOfWeek, startOfMonth, endOfMonth, startOfYear, endOfYear,
-  startOfQuarter, endOfQuarter
+  startOfQuarter, endOfQuarter, isSameMonth
 } from 'date-fns';
 
 
@@ -159,7 +159,7 @@ const filterInfo = computed(() => {
 const sortFilter = computed(() => [
   { label: 'Sort By Field', value: null },
   { label: 'Name', value: 'name' },
-  { label: 'Date', value: 'date' }
+  { label: 'Date Added', value: 'created_at' }
 ])
 
 const tableHeaders = computed(() => {
@@ -255,16 +255,26 @@ const tableBody = (row: any) => {
     const cells: any[] = [];
     weeks.value.forEach((week, index) => {
       const [startOfWeek, endOfWeek] = week;
+
+      let adjustedEndOfWeek = endOfWeek;
+
+      // Check if the current week is week 5
+      if (index === 4) {
+        const endOfMonthDate = endOfMonth(startOfWeek);
+        // Adjust end date to the end of the month if the endOfWeek is in the next month
+        if (!isSameMonth(endOfWeek, startOfWeek)) {
+          adjustedEndOfWeek = endOfMonthDate;
+        }
+      }
+
       cells.push({
         date: `Week ${index + 1}`,
         value: row[`week${index + 1}`],
         startOfWeek: format(startOfWeek, 'yyyy-MM-dd'),
-        endOfWeek: format(endOfWeek, 'yyyy-MM-dd')
+        endOfWeek: format(adjustedEndOfWeek, 'yyyy-MM-dd')
       });
     });
     return cells;
-
-
   } else if (props.activeView === 'quarter') {
     const cells: any[] = [];
     const currentDate = new Date(startDate.value);
