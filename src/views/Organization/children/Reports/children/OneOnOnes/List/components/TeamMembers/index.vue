@@ -11,7 +11,6 @@
     </div>
 
     <div class="ml-auto flex items-center">
-      <!-- @vue-ignore -->
       <ButtonGroup v-model="query.status" :options="statusFilter" size="sm" class="mr-3" />
       <Select @update:model-value="handleSort" :options="sortFilter" size="sm" hasAppended />
       <div class="input-group-append">
@@ -19,16 +18,12 @@
           {{ query.order_direction }}
         </Button>
       </div>
-
-      <!-- <div v-tippy="'print table'">
-        <Fa :icon="['fal', 'print']" class="text-gray-700" />
-      </div> -->
     </div>
   </div>
 
   <div class="left-panel w-full px-7" v-if="!isShowRightPanel">
     <PerfectScrollbar class="h-full">
-      <Table v-if="!noData" ref="" :query="query" :ajaxUrl="'users/one-on-ones/member-report'" identifierField="user_id"
+      <Table v-if="!noData" ref="" :query="query" :ajaxUrl="'one_on_ones/member-report'" identifierField="user_id"
         @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded">
         <template v-slot:header>
           <tr class="bg-gray-50 text-center th:border-r" v-if="activeView !== 'custom'">
@@ -62,7 +57,7 @@
           <template v-if="activeView !== 'custom'">
             <td class="text-base border-r text-center" v-for="cell in tableBody(row)" :key="cell.value">
               <!-- @vue-ignore -->
-              <MatchSession :one_on_ones="row.one_on_ones_member_role" :cellDate="cell" :active-view="activeView"
+              <MatchSession :oneOnOnes="row.one_on_ones_member_role" :cellDate="cell" :active-view="activeView"
                 :cellHeader="filterInfo" />
             </td>
           </template>
@@ -208,17 +203,6 @@ const weeks = computed(() => {
       currentDate.setDate(currentDate.getDate() + 7);
     }
   } else if (props.activeView === 'month') {
-    // Generate weeks for the month view
-    // const firstDayOfMonth = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1);
-    // const lastDayOfMonth = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0);
-
-    // let startOfWeek = firstDayOfMonth;
-    // while (startOfWeek <= lastDayOfMonth) {
-    //   const endOfWeek = new Date(startOfWeek);
-    //   endOfWeek.setDate(startOfWeek.getDate() + 7);
-    //   result.push([new Date(startOfWeek), new Date(endOfWeek)]);
-    //   startOfWeek.setDate(startOfWeek.getDate() + 7);
-    // }
     const firstDayOfMonth = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1);
     const lastDayOfMonth = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0);
 
@@ -350,9 +334,6 @@ watch(
     if (!allowSearch.value) {
       query.value.search = null
     }
-    // listens and close drawer expansion
-    // closeRightPanel()
-
     emits('memberStatus', query.value.status)
   },
   { immediate: false },
