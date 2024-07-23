@@ -1,17 +1,19 @@
 <template>
-  <div>
-    <div class="p-2 bg-gray-100 rounded border flex">
+  <div class="relative">
+    <div class="flex bg-gray-100 p-2 rounded border px-3">
+      <div class="mr-3">
+        {{ option1.label }}
+      </div>
       <div class="flex-1" v-for="(option, index) in options" :key="index">
         <div class="flex">
           <Radio
-            :readonly="readonly"
             :required="field.is_required"
             @change="handleChange"
-            v-model="model"
             class="mx-auto"
             :name="'radio-' + field.form_field_id.toString()"
             :idProp="'radio-' + field.form_field_id + '-' + option.value"
             :value="option.value"
+            v-model="model"
           >
           </Radio>
         </div>
@@ -19,7 +21,11 @@
           {{ option.text }}
         </label>
       </div>
+      <div>
+        {{ option2.label }}
+      </div>
     </div>
+    <div v-if="readonly" class="absolute top-0 left-0 h-full w-full z-10"></div>
   </div>
 </template>
 <script setup lang="ts">
@@ -50,14 +56,18 @@ const props = defineProps({
 // state
 const model = ref()
 
+// computed
+const option1 = computed(() => props.field.meta_data.options[0])
+const option2 = computed(
+  () => props.field.meta_data.options[props.field.meta_data.options.length - 1]
+)
 const options = computed(() => {
+  var start_value = parseInt(option1.value?.value)
+  var end_value = parseInt(option2.value?.value)
+
   var values = []
 
-  for (
-    var i = parseInt(props.field.meta_data.min);
-    i <= parseInt(props.field.meta_data.max);
-    i += parseInt(props.field.meta_data.step)
-  ) {
+  for (var i = start_value; i <= end_value; i++) {
     values.push({
       value: i,
       text: i
@@ -108,8 +118,8 @@ watch(
     display: block;
     text-align: center;
     flex: 1 1 auto !important;
-    max-width: 100px;
-    font-size: 0.78rem !important;
+    max-width: 150px;
+    font-size: 0.6rem !important;
   }
 
   .custom-control-label {

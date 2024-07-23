@@ -4,7 +4,7 @@
       <div class="mb-4">
         <BreadCrumb />
       </div>
-      <form @keydown="form.onKeydown($event)" class="p-3 tw-container"
+      <form @submit.prevent @keydown="form.onKeydown($event)" class="p-3 tw-container"
         :id="`update_${moduleName.toLowerCase()}_module`">
         <div class="bg-white shadow-xl rounded-md">
           <div class="border-b p-4 flex items-center">

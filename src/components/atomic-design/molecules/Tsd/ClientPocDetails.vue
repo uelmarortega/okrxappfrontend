@@ -1,5 +1,6 @@
 <template>
-  <div>
+  <UserDetails v-if="winWinClientPoc.user_id && user" :user="user" />
+  <div v-else>
     <div>
       {{ winWinClientPoc.first_name + ' ' + winWinClientPoc.last_name }}
     </div>
@@ -10,15 +11,24 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import type { PropType } from 'vue';
+import { computed, type PropType } from 'vue';
+
+// stores
+import { userStore } from '@/stores/user';
 
 // custom types
 import type { WinWinClientPoc } from '@/types/WinWinReport/WinWinClientPoc';
 
-defineProps({
+// relative components
+import UserDetails from './UserDetails.vue'
+
+const props = defineProps({
   winWinClientPoc: {
     type: Object as PropType<WinWinClientPoc>,
     required: true
   }
 })
+
+// computed
+const user = computed(() => userStore().entries.find(i => i.user_id === props.winWinClientPoc.user_id))
 </script>

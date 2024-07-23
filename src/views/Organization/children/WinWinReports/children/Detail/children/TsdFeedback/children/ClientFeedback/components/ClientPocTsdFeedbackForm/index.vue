@@ -11,30 +11,36 @@
 
     <div class="p-3">
       <div class="bg-white rounded hover:shadow p-3">
-        <div class="flex" v-if="user">
-          <UserAvatar :user="user" />
-          <div class="pl-2">
-            <div>
-              {{ user.profile?.full_name }}
-            </div>
-            <div class="text-sm text-gray-400">
-              {{ user.profile?.role || 'Unassigned' }}
+        <div class="flex">
+          <div class="flex" v-if="user">
+            <UserAvatar :user="user" />
+            <div class="pl-2">
+              <div>
+                {{ user.profile?.full_name }}
+              </div>
+              <div class="text-sm text-gray-400">
+                {{ user.profile?.role || 'Unassigned' }}
+              </div>
             </div>
           </div>
-        </div>
-        <div v-else-if="winWinClientPoc.first_name">
-          <div>
+          <div v-else-if="winWinClientPoc.first_name">
             <div>
-              {{ winWinClientPoc.first_name + ' ' + winWinClientPoc.last_name }}
+              <div>
+                {{ winWinClientPoc.first_name + ' ' + winWinClientPoc.last_name }}
+              </div>
+              <div class="text-sm text-gray-400">
+                {{ winWinClientPoc.role }}
+              </div>
             </div>
-            <div class="text-sm text-gray-400">
-              {{ winWinClientPoc.role }}
-            </div>
+          </div>
+          <div v-if="responseDate" class="ml-auto text-sm text-gray-500" v-tippy="'Responded Date'">
+            {{ useDateFormatter().formatDateTime(responseDate) }}
           </div>
         </div>
 
         <FormResponse class="mt-3" v-show="responseDate" :form="form"
-          :formResponseableId="winWinClientPoc.win_win_client_poc_id" @emitResponseDate="handleResponseDate" />
+          :formResponseableId="winWinClientPoc.win_win_client_poc_id" formResponseableType="win_win_client_poc"
+          @emitResponseDate="handleResponseDate" />
         <div v-if="!responseDate" class="text-gray-500 mt-3">
           No response yet.
 
@@ -57,6 +63,9 @@
 // npm dependencies
 import { computed, ref, type PropType } from 'vue'
 
+// composables
+import { useDateFormatter } from '@/composables/utils/useDateFormatter'
+
 // types
 import type { WinWinClientPoc } from '@/types/WinWinReport/WinWinClientPoc';
 import type { WinWinReport } from '@/types/WinWinReport/WinWinReport';
@@ -65,14 +74,11 @@ import type { WinWinReport } from '@/types/WinWinReport/WinWinReport';
 import { formStore } from '@/stores/form/form'
 import { tsdFeedbackFormStore } from '@/stores/tsd_feedback/tsd_feedback_form';
 import { userStore } from '@/stores/user';
+import { winWinClientPocStore } from '@/stores/win_win/win_win_client_poc';
 
 // common components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
-
-// relative components
-import FormResponse from './components/FormResponse/index.vue'
-import { winWinClientPocStore } from '@/stores/win_win/win_win_client_poc';
-
+import FormResponse from '@/components/atomic-design/molecules/Form/FormResponse/index.vue'
 
 const props = defineProps({
   winWinReport: {
@@ -98,7 +104,9 @@ const user = computed(() => userStore().entries.find(i => i.user_id === props.wi
 
 // functions
 function handleResponseDate(response_date: string) {
-  responseDate.value = response_date
+  if (!responseDate.value) {
+    responseDate.value = response_date
+  }
 }
 function sendReminder() {
   reminderStatus.value = 'sending'

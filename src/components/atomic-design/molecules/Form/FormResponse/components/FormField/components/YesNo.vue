@@ -1,8 +1,7 @@
 <template>
-  <div>
+  <div class="relative">
     <div class="p-2 bg-gray-100 rounded border">
       <RadioGroup
-        :readonly="readonly"
         :required="field.is_required"
         @change="handleChange"
         v-model="model"
@@ -10,6 +9,7 @@
         :name="'radio-' + field.form_field_id.toString()"
       />
     </div>
+    <div v-if="readonly" class="absolute top-0 left-0 h-full w-full z-10"></div>
   </div>
 </template>
 <script setup lang="ts">
