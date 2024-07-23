@@ -69,70 +69,72 @@
 
 
               <div class="py-7">
-                <Table v-if="!noData" ref="table" :query="query" :ajaxUrl="'win_win_reports'"
-                  identifierField="win_win_report_id" @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded"
-                  :tableClass="'reports-table'" id="printableTable">
-                  <template v-slot:header>
-                    <tr class="bg-gray-50 text-center th:border-r">
-                      <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
-                        Status
-                      </th>
-                      <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
-                        Schedule
-                      </th>
-                      <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base whitespace-nowrap">
-                        Member
-                      </th>
-                      <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base whitespace-nowrap">
-                        Leader/facilitator</th>
-                      <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
-                        Type of Review
-                      </th>
-                      <th class="px-4 py-2 text-gray-700 text-center font-bold text-base">
-                        Client
-                      </th>
-                      <th class="px-4 py-2 text-gray-700 text-center font-bold text-base">
-                        Average Time Display
-                      </th>
-                      <th class="px-4 py-2 text-gray-700 text-center font-bold text-base">
-                        Action
-                      </th>
-                    </tr>
-                  </template>
+                <PerfectScrollbar class="h-full">
+                  <Table v-if="!noData" ref="table" :query="query" :ajaxUrl="'win_win_reports'"
+                    identifierField="win_win_report_id" @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded"
+                    :tableClass="'reports-table'" id="printableTable">
+                    <template v-slot:header>
+                      <tr class="bg-gray-50 text-center th:border-r">
+                        <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+                          Status
+                        </th>
+                        <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+                          Schedule
+                        </th>
+                        <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base whitespace-nowrap">
+                          Member
+                        </th>
+                        <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base whitespace-nowrap">
+                          Leader/facilitator</th>
+                        <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+                          Type of Review
+                        </th>
+                        <th class="px-4 py-2 text-gray-700 text-center font-bold text-base">
+                          Client
+                        </th>
+                        <th class="px-4 py-2 text-gray-700 text-center font-bold text-base">
+                          Average Time Display
+                        </th>
+                        <th class="px-4 py-2 text-gray-700 text-center font-bold text-base">
+                          Action
+                        </th>
+                      </tr>
+                    </template>
 
-                  <template v-slot:body="row">
-                    <td class="border-r border-b text-base py-2 px-4" @click="toggleView(row)">
-                      <Status :status="row.status" />
-                    </td>
-                    <td class="border-r border-b text-base py-2 px-4" @click="toggleView(row)">
-                      <p class="whitespace-nowrap flex" v-if="row.schedule">
-                        {{ useDateFormatter().formatDate(row.schedule.start_date) }} @
-                        <TimeSchedule :time="row.schedule" class="ml-1" />
-                      </p>
-                    </td>
-                    <td class="border-r border-b text-base py-2 px-4" @click="toggleView(row)">
-                      <WinWinParticipants :winWin="row" :participantId="row.user_id" />
-                    </td>
-                    <td class="border-r border-b text-base py-2 px-4" @click="toggleView(row)">
-                      <WinWinParticipants :winWin="row" :participantId="row.facilitator_id" />
-                    </td>
-                    <td class="border-r border-b text-base text-center py-2 px-4" @click="toggleView(row)">
-                      {{ row.review_type }}
-                    </td>
-                    <td class="border-r border-b text-base text-center py-2 px-4" @click="toggleView(row)">
-                      <ClientName :winWin="row" />
-                    </td>
-                    <td class="border-r border-b text-base text-center py-2 px-4" @click="toggleView(row)">
-                      {{ sessionDurationCalculation(row.average_session_duration) }}
-                    </td>
-                    <td class="border-r border-b text-base text-center py-2 px-4" @click="toggleView(row)">
-                      <Action :winWinReport="row" @removed="reload" />
-                    </td>
-                  </template>
-                </Table>
-                <div v-else class="grow mb-20 flex flex-col justify-center items-center">
-                  <p class="text-center text-lg font-semibold">No WIN:WINs available.</p>
-                </div>
+                    <template v-slot:body="row">
+                      <td class="border-r border-b text-base py-2 px-4" @click="toggleView(row)">
+                        <Status :status="row.status" />
+                      </td>
+                      <td class="border-r border-b text-base py-2 px-4" @click="toggleView(row)">
+                        <p class="whitespace-nowrap flex" v-if="row.schedule">
+                          {{ useDateFormatter().formatDate(row.schedule.start_date) }} @
+                          <TimeSchedule :time="row.schedule" class="ml-1" />
+                        </p>
+                      </td>
+                      <td class="border-r border-b text-base py-2 px-4" @click="toggleView(row)">
+                        <WinWinParticipants :winWin="row" :participantId="row.user_id" />
+                      </td>
+                      <td class="border-r border-b text-base py-2 px-4" @click="toggleView(row)">
+                        <WinWinParticipants :winWin="row" :participantId="row.facilitator_id" />
+                      </td>
+                      <td class="border-r border-b text-base text-center py-2 px-4" @click="toggleView(row)">
+                        {{ row.review_type }}
+                      </td>
+                      <td class="border-r border-b text-base text-center py-2 px-4" @click="toggleView(row)">
+                        <ClientName :winWin="row" />
+                      </td>
+                      <td class="border-r border-b text-base text-center py-2 px-4" @click="toggleView(row)">
+                        {{ sessionDurationCalculation(row.average_session_duration) }}
+                      </td>
+                      <td class="border-r border-b text-base text-center py-2 px-4" @click="toggleView(row)">
+                        <Action :winWinReport="row" @removed="reload" />
+                      </td>
+                    </template>
+                  </Table>
+                  <div v-else class="grow mb-20 flex flex-col justify-center items-center">
+                    <p class="text-center text-lg font-semibold">No WIN:WINs available.</p>
+                  </div>
+                </PerfectScrollbar>
               </div>
 
             </div>
@@ -148,6 +150,7 @@
 // npm dependencies
 import { computed, ref, watch, onMounted } from 'vue'
 import { Button } from 'flowbite-vue'
+import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 // import { useRoute, useRouter } from 'vue-router';
 import {
   format,
