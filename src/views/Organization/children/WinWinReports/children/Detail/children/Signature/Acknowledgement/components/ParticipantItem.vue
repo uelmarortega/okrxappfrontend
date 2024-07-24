@@ -32,7 +32,7 @@
           Acknowledged
         </Button>
 
-        <div v-else class="ml-auto smMinMax:w-full smMinMax:mt-1 ">
+        <div v-else class="ml-auto smMinMax:mt-1 w-full">
           <div @click="handleAcknowledgement">
             <img :src="userSignature?.signature" class="signature-format-image border" />
           </div>
