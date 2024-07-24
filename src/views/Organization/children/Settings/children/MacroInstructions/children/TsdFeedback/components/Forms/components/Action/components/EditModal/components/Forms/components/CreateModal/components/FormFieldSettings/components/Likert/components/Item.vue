@@ -12,7 +12,7 @@
       <input class="w-full p-2" @change="update" v-model="form.value" placeholder="Value" />
     </div>
     <div>
-      <button class="p-2">
+      <button class="p-2" @click="remove">
         <Fa :icon="['fal', 'trash-alt']" class="hover:text-danger" />
       </button>
     </div>
@@ -28,7 +28,7 @@ const props = defineProps({
     required: true
   }
 })
-const emits = defineEmits(['updated'])
+const emits = defineEmits(['updated', 'removed'])
 
 // states
 const form = ref<Form>(
@@ -43,6 +43,25 @@ function update() {
   emits('updated', {
     ...props.option,
     ...form.value.data()
+  })
+}
+function remove() {
+  Swal.fire({
+    title: `Remove ${form.value.label}?`,
+    text: 'Are you sure?',
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: '#3085d6',
+    cancelButtonColor: '#d33',
+    confirmButtonText: 'Confirm',
+    showLoaderOnConfirm: true,
+    allowOutsideClick: () => !Swal.isLoading()
+  }).then((result) => {
+    if (result.isConfirmed) {
+      Swal.close()
+      
+      emits('removed', props.option)
+    }
   })
 }
 
