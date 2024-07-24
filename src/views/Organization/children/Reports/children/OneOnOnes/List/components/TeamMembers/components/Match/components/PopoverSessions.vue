@@ -12,7 +12,7 @@
             <h6 class="mb-0 font-semibold text-ellipsis overflow-hidden whitespace-nowrap">
               {{ formattedDateRange }}
             </h6>
-            <div class="ml-auto flex font-semibold" @click="close">
+            <div class="ml-auto flex font-semibold" @click="close" v-tippy="'Average Duration'">
               {{ formatDuration(overallAverageDuration) }}
             </div>
           </div>
@@ -44,7 +44,7 @@
                     </div>
                     <div class="ml-auto text-sm">{{ `${one_on_one.sessions.length} ${one_on_one.sessions.length > 1 ?
       'sessions' :
-      'session'} ` }} <span class="cursor-pointer" v-tippy="'Average Duration'">{{
+      'session'} ` }} <span class="cursor-pointer" v-tippy="'Session Duration'">{{
       `(${formatDuration(one_on_one.averageDuration)})` }}</span></div>
                   </div>
                 </div>
@@ -94,7 +94,7 @@
                       ${one_on_one.completed_one_on_one_sessions_count > 1 ?
         'sessions' :
         'session'} ` }}
-                      <span class="cursor-pointer" v-tippy="'Average Duration'">{{
+                      <span class="cursor-pointer" v-tippy="'Session Duration'">{{
       `(${formatDuration(one_on_one.average_session_duration)})` }}</span>
                     </div>
                   </div>

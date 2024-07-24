@@ -87,6 +87,8 @@ const props = defineProps({
 // computed
 const startDate = computed(() => {
   switch (props.winWinReport.huddle_setting?.scope) {
+    case 'quarter-range':
+      return props.winWinReport.huddle_setting?.start_date || props.winWinReport.period_start_date
     case 'within-quarter':
       var date = parseISO(props.winWinReport.period_start_date)
       return format(startOfQuarter(date), 'yyyy-MM-dd')
@@ -97,6 +99,8 @@ const startDate = computed(() => {
 })
 const endDate = computed(() => {
   switch (props.winWinReport.huddle_setting?.scope) {
+    case 'quarter-range':
+      return props.winWinReport.huddle_setting?.end_date || props.winWinReport.period_end_date
     case 'within-quarter':
       var date = parseISO(props.winWinReport.period_end_date)
       return format(endOfQuarter(date), 'yyyy-MM-dd')
