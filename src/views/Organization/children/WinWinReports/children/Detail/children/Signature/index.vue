@@ -1,5 +1,5 @@
 <template>
-  <div class="absolute w-full h-full bg-white rounded border flex flex-col">
+  <div class="w-full h-full bg-white rounded border flex flex-col">
     <div class="border-b p-3">
       <div class="font-semibold text-lg">{{
         shouldScheduleNextWinWin ? 'Schedule Next WIN:WIN Review' : 'Acknowledge WIN:WIN Review'
@@ -7,7 +7,7 @@
       </div>
     </div>
     <div v-if="isLoaded" class="grow">
-      <div class="h-full flex flex-col">
+      <div class="h-full flex flex-col sm:p-4">
         <div class="grow flex flex-col justify-center">
           <div>
             <div class="flex justify-center items-center">

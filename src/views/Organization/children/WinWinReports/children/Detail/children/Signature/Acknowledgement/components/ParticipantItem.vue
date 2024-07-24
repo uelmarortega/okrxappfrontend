@@ -1,20 +1,23 @@
 <template>
   <div>
-    <div class="flex items-center border rounded p-3" :class="!isAcknowledged ? 'border-gray-300' : 'border-blue-600'">
+    <div class="md:flex items-center border rounded p-3"
+      :class="!isAcknowledged ? 'border-gray-300' : 'border-blue-600'">
       <div class="flex items-center ">
         <div class="member" v-if="user">
           <UserAvatar :id="user.user_id" class="rounded-full hover:ring-2 hover:ring-green-300" :size="32" :user="user"
             v-tippy="{
-      content: `<span class='capitalize text-sm'>${user.profile?.full_name} </br>(${role}) </span>`,
-      placement: 'top'
-    }" />
+        content: `<span class='capitalize text-sm'>${user.profile?.full_name} </br>(${role}) </span>`,
+        placement: 'top'
+      }" />
         </div>
         <div class="ml-3" v-if="user">
-          <div class="font-medium text-left text-ellipsis overflow-hidden whitespace-nowrap w-[200px]"
+          <div
+            class="font-medium text-left text-ellipsis overflow-hidden whitespace-nowrap w-[200px] smMinMax:w-[150px] lg:w-[200px]"
             v-tippy="`${user.profile?.full_name}`">
             {{ user.profile?.full_name }}
           </div>
-          <div class="text-slate-400 text-sm text-ellipsis overflow-hidden text-left whitespace-nowrap w-[200px]"
+          <div
+            class="text-slate-400 text-sm text-ellipsis overflow-hidden text-left whitespace-nowrap smMinMax:w-[150px] lg:w-[200px]"
             v-tippy="`${user.profile?.role}`">
             {{ user.profile?.role || 'Unassigned' }}
           </div>
@@ -23,13 +26,13 @@
 
       <div class="ml-auto !w-full flex">
         <Button type="button" :disabled="props.form.busy || !isCurrentUser || !winWinReport"
-          @click="handleAcknowledgement" v-if="!isAcknowledged" class="ml-auto">
+          @click="handleAcknowledgement" v-if="!isAcknowledged" class="ml-auto smMinMax:w-full smMinMax:mt-1">
           <Spinner v-if="isCurrentUser && props.form.busy" class="mr-1 !inline" />
           <Fa class="mr-1" :icon="['fal', 'check']" v-else />
           Acknowledged
         </Button>
 
-        <div v-else class="ml-auto w-full">
+        <div v-else class="ml-auto smMinMax:w-full smMinMax:mt-1 ">
           <div @click="handleAcknowledgement">
             <img :src="userSignature?.signature" class="signature-format-image border" />
           </div>
