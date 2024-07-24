@@ -15,7 +15,7 @@
       <!-- search -->
       <div class="filter mr-3">
         <FilterHolder :filterHeader="'Team Members'" :filterDefault="'All Team Members'" :filterCode="'members'"
-          @checked="filterSelection" />
+          @checked="filterSelection" @member-status="filterMemberStatus" isUserStatus />
       </div>
       <div class="filter mr-3">
         <FilterHolder :filterHeader="'Facilitators'" :filterDefault="'All Leader/Facilitators'"
@@ -81,7 +81,7 @@ const props = defineProps({
 })
 
 const view = ref('all-time')
-const emits = defineEmits(['viewForChart'])
+const emits = defineEmits(['viewForChart', 'viewForMemberStatus'])
 
 const isCurrent = computed(() => isSameDay(timerStore().date, winWinReportStore().currentDate))
 
@@ -133,6 +133,10 @@ function customDateFilter(value: any) {
     "from": value.start_date,
     "to": value.end_date
   })
+}
+
+function filterMemberStatus(value: any) {
+  emits("viewForMemberStatus", value)
 }
 
 function setToToday() {

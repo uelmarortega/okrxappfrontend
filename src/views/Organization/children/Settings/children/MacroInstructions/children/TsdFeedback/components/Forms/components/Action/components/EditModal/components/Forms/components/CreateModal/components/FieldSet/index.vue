@@ -5,20 +5,15 @@
     </div>
 
     <div class="grow p-3">
-      <Draggable
-        handleButtonTop="20px"
-        class="main-content h-100"
-        :list="fields"
-        @sorted="handleSort"
-        identifierField="form_field_id"
-        :group="`form_fields`"
-      >
+      <Draggable handleButtonTop="20px" class="main-content h-100" :list="fields" @sorted="handleSort"
+        identifierField="form_field_id" :group="isSortingSection ? 'sections' : `form_fields`" @choose="handleChoose" @end="isSortingSection = false">
         <template v-slot:body="{ item }">
-          <FormField @remove="handleRemove" class="handle grab-this" :field="item" />
+          <Section v-if="item.type === FormFieldType.Section" class="handle grab-this" :form="form" :formField="item" />
+          <FormField v-else @remove="handleRemove" class="handle grab-this" :field="item" />
         </template>
 
         <template v-slot:footer>
-          <div class="border border-dashed p-3 bg-light rounded">+ Drag any rating scale here.</div>
+          <div @click="createNewSection" class="cursor-pointer border border-dashed p-3 bg-light rounded">+ Click to add new section or Drag any rating scale here.</div>
         </template>
       </Draggable>
     </div>
@@ -26,13 +21,17 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, type PropType } from 'vue'
+import { computed, ref, type PropType } from 'vue'
+
+// enums
+import FormFieldType from '@/enum/modules/form/FormFieldType';
 
 // common components
 import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
 
 // relative components
 import FormField from './components/FormField/index.vue'
+import Section from './components/Section.vue'
 
 const props = defineProps({
   form: {
@@ -41,8 +40,11 @@ const props = defineProps({
   }
 })
 
+// refs
+const isSortingSection = ref(false)
+
 // computed
-const fields = computed(() => [...props.form.fields].sort((a: any, b: any) => a.order - b.order))
+const fields = computed(() => props.form.fields.filter((i: any) => i.type == FormFieldType.Section || !i.parent_id).sort((a: any, b: any) => a.order - b.order))
 
 // methods
 function handleRemove(data: any) {
@@ -66,11 +68,11 @@ function handleRemove(data: any) {
   })
 }
 function handleSort(data: Array<any>) {
-  props.form.fields = data.map((item, index) => {
+  data.map((item, index) => {
     if (!item.form_field_id) {
       var form_field_id = new Date().getTime() + '-temp'
 
-      return {
+      props.form.fields.push({
         form_field_id,
         label: item.label,
         type: item.type,
@@ -79,14 +81,48 @@ function handleSort(data: Array<any>) {
         meta_data: item.meta_data,
         order: index + 1,
         create_new: true
+      })
+    } else {
+      props.form.fields = props.form.fields.map((i: any) => {
+        if (i.form_field_id === item.form_field_id) {
+          return {
+            ...i,
+            parent_id: null,
+            order: index + 1
+          }
+        } else {
+          return i
+        }
+      })
+      return {
+        ...item,
+        parent_id: null,
+        order: index + 1
       }
     }
-
-    return {
-      ...item,
-      order: index + 1
-    }
   })
+
+}
+function createNewSection() {
+  var form_field_id = new Date().getTime() + '-section-temp'
+
+  props.form.fields.push({
+    form_field_id,
+    label: 'Section Title',
+    description: null,
+    type: FormFieldType.Section,
+    is_required: false,
+    meta_data: null,
+    order: fields.value.length + 1,
+    create_new: true
+  })
+}
+function handleChoose(data: any) {
+  const form_field = fields.value[data.oldIndex]
+
+  if (form_field?.type == FormFieldType.Section) {
+    isSortingSection.value = true
+  }
 }
 </script>
 <style lang="scss" scoped>

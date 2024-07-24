@@ -11,15 +11,9 @@
       </div>
       <div class="flex-1" v-for="(option, index) in options" :key="index">
         <div class="flex">
-          <Radio
-            :readonly="readonly"
-            :required="field.is_required"
-            @change="handleChange"
-            class="mx-auto"
-            :name="'radio-' + field.form_field_id.toString()"
-            :idProp="'radio-' + field.form_field_id + '-' + option.value"
-            :value="option.value"
-          >
+          <Radio :readonly="readonly" :required="field.is_required" @change="handleChange" class="mx-auto"
+            :name="'radio-' + field.form_field_id.toString()" v-model="model"
+            :idProp="'radio-' + field.form_field_id + '-' + option.value" :value="option.value">
           </Radio>
         </div>
         <label :for="'radio-' + field.form_field_id + '-' + option.value" class="block text-center">
@@ -83,6 +77,7 @@ const options = computed(() => {
 
 // methods
 function handleChange() {
+  console.log('change')
   let is_match_found = false
   props.form.form_responses = props.form.form_responses.map((i: any) => {
     if (i.form_field_id === props.field.form_field_id) {
@@ -95,11 +90,14 @@ function handleChange() {
     return i
   })
 
+  console.log(is_match_found)
+
   if (!is_match_found) {
     props.form.form_responses.push({
       form_field_id: props.field.form_field_id,
       value: model.value
     })
+    console.log('added', props.form.form_responses)
   }
 }
 

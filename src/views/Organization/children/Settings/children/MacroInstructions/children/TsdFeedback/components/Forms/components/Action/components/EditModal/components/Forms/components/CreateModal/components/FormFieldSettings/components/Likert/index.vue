@@ -9,27 +9,16 @@
       <div class="mb-2">Selectable Items</div>
 
       <div>
-        <Item
-          class="mb-2"
-          v-for="option in options"
-          :key="option.id"
-          :option="option"
-          @updated="handleOptionUpdated"
-          @removed="handleOptionRemoved"
-        />
+        <Item class="mb-2" v-for="option in options" :key="option.id" :option="option" @updated="handleOptionUpdated"
+          @removed="handleOptionRemoved" />
       </div>
       <div class="mb-3">
         <button v-if="!isCreating" @click="isCreating = true" class="text-primary">
           + Add Item
         </button>
       </div>
-      <Create
-        class="mb-3"
-        v-if="isCreating"
-        :options="options"
-        @created="handleOptionCreated"
-        @cancelled="isCreating = false"
-      />
+      <Create class="mb-3" v-if="isCreating" :options="options" @created="handleOptionCreated"
+        @cancelled="isCreating = false" />
     </div>
 
     <div class="mb-3 flex">
@@ -85,45 +74,53 @@ const options = computed(() =>
 
 // methods
 function update() {
-  emits('updated', {
-    ...props.formField,
-    ...form.value.data()
-  })
+  setTimeout(() => {
+    emits('updated', {
+      ...props.formField,
+      ...form.value.data()
+    })
+  }, 100)
 }
 function handleOptionCreated(data: any) {
-  emits('updated', {
-    ...props.formField,
-    meta_data: {
-      ...props.formField.meta_data,
-      options: [...options.value, data]
-    }
-  })
+  setTimeout(() => {
+    emits('updated', {
+      ...props.formField,
+      meta_data: {
+        ...props.formField.meta_data,
+        options: [...options.value, data]
+      }
+    })
 
-  isCreating.value = false
+    isCreating.value = false
+  }, 100)
 }
 function handleOptionUpdated(data: any) {
-  emits('updated', {
-    ...props.formField,
-    meta_data: {
-      ...props.formField.meta_data,
-      options: options.value.map((option: any) => {
-        if (option.id === data.id) {
-          return data
-        } else {
-          return option
-        }
-      })
-    }
-  })
+  setTimeout(() => {
+    emits('updated', {
+      ...props.formField,
+      meta_data: {
+        ...props.formField.meta_data,
+        options: options.value.map((option: any) => {
+          if (option.id === data.id) {
+            return data
+          } else {
+            return option
+          }
+        })
+      }
+    })
+  }, 100)
 }
 function handleOptionRemoved(data: any) {
-  emits('updated', {
-    ...props.formField,
-    meta_data: {
-      ...props.formField.meta_data,
-      options: options.value.filter((option: any) => option.id !== data.id)
-    }
-  })
+  setTimeout(() => {
+    emits('updated', {
+      ...props.formField,
+      meta_data: {
+        ...props.formField.meta_data,
+        options: options.value.filter((option: any) => option.id !== data.id)
+      }
+    })
+  }, 100)
 }
 
 onMounted(() => {
