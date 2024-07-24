@@ -201,6 +201,7 @@ function fetch() {
         'tsdFeedback',
         'schedule',
         'winWinClientPoc.user.profile',
+        'acknowledgement'
       ],
       eager_load_counts: ['child'],
     })

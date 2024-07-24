@@ -1,36 +1,44 @@
 <template>
   <div>
-    <div class="flex items-center border border-gray-300 rounded p-3">
-      <div class="member" v-if="user">
-        <UserAvatar :id="user.user_id" class="rounded-full hover:ring-2 hover:ring-green-300" :size="32" :user="user"
-          v-tippy="{
-        content: `<span class='capitalize text-sm'>${user.profile?.full_name} </br>(${role}) </span>`,
-        placement: 'top'
-      }" />
-      </div>
-      <div class="ml-3" v-if="user">
-        <div class="font-medium text-left">
-          {{ user.profile?.full_name }}
+    <div class="flex items-center border rounded p-3" :class="!isAcknowledged ? 'border-gray-300' : 'border-blue-600'">
+      <div class="flex items-center ">
+        <div class="member" v-if="user">
+          <UserAvatar :id="user.user_id" class="rounded-full hover:ring-2 hover:ring-green-300" :size="32" :user="user"
+            v-tippy="{
+      content: `<span class='capitalize text-sm'>${user.profile?.full_name} </br>(${role}) </span>`,
+      placement: 'top'
+    }" />
         </div>
-        <div class="text-slate-400 text-sm text-ellipsis overflow-hidden text-left">
-          {{ user.profile?.role || 'Unassigned' }}
+        <div class="ml-3" v-if="user">
+          <div class="font-medium text-left text-ellipsis overflow-hidden whitespace-nowrap w-[200px]"
+            v-tippy="`${user.profile?.full_name}`">
+            {{ user.profile?.full_name }}
+          </div>
+          <div class="text-slate-400 text-sm text-ellipsis overflow-hidden text-left whitespace-nowrap w-[200px]"
+            v-tippy="`${user.profile?.role}`">
+            {{ user.profile?.role || 'Unassigned' }}
+          </div>
         </div>
       </div>
 
-
-      <div class="ml-auto">
-        <!-- <Button class="py-[0.5rem]" :disabled="props.form.busy || !isCurrentUser || !session"
-          @click="handleAcknowledgement"
-          :class="isAcknowledged && acknowledgedAt ? 'text-white bg-success hover:bg-green-600 focus-ring-4' : 'border !text-gray-700 border-gray-500 bg-light hover:bg-gray-300 hover:bg-gray-300'">
-          <Fa class="mr-1" :icon="['fal', 'check']" v-if="isAcknowledged" />
-          <Spinner v-else-if="isCurrentUser && props.form.busy" class="mr-1 !inline" /> Acknowledge
-        </Button> -->
-
-        <Button type="button" @click="handleAcknowledgement">
-          <Fa class="mr-1" :icon="['fal', 'check']" />
+      <div class="ml-auto !w-full flex">
+        <Button type="button" :disabled="props.form.busy || !isCurrentUser || !winWinReport"
+          @click="handleAcknowledgement" v-if="!isAcknowledged" class="ml-auto">
+          <Spinner v-if="isCurrentUser && props.form.busy" class="mr-1 !inline" />
+          <Fa class="mr-1" :icon="['fal', 'check']" v-else />
           Acknowledged
         </Button>
+
+        <div v-else class="ml-auto w-full">
+          <div @click="handleAcknowledgement">
+            <img :src="userSignature?.signature" class="signature-format-image border" />
+          </div>
+        </div>
       </div>
+    </div>
+
+    <div class="text-base font-medium text-right mt-2" v-if="isAcknowledged && acknowledgedAt">
+      Signed, {{ acknowledgedAt }}
     </div>
 
     <SignatureModal ref="signature" @truly-signed="approve" />
@@ -46,6 +54,7 @@ import { Button, Spinner } from 'flowbite-vue'
 
 // stores
 import { authStore } from '@/stores/auth'
+import { userSignatureStore } from '@/stores/user_signature/user_signature'
 
 // types
 import type { WinWinReport } from '@/types/WinWinReport/WinWinReport';
@@ -70,24 +79,51 @@ const props = defineProps({
     type: String,
     required: true
   },
+  form: {
+    type: Object,
+    required: true
+  },
+  acknowledged: {
+    type: Object
+  }
 })
 
-const emits = defineEmits(['storeSession', 'updateSession'])
+const emits = defineEmits(['storeAcknowledgement', 'updateAcknowledgement'])
 const signature: any = ref(null)
 const isCurrentUser = computed(() => authStore().user_id == props.user.user_id)
 const isAcknowledged = computed(() => {
   if (props.role == 'Leader') {
-    return props.coachingLog?.leader_acknowledged || false
+    return props.acknowledged?.leader_acknowledged || false
   } else {
-    return props.coachingLog?.member_acknowledged || false
+    return props.acknowledged?.member_acknowledged || false
   }
 })
+const acknowledgedAt = computed(() => {
+  if (props.role == 'Leader') {
+    if (props.acknowledged?.leader_acknowledged_at) {
+      return `on ` + format(parseISO(props.acknowledged?.leader_acknowledged_at), 'd MMM y, h:mm a')
+    }
+  } else {
+    if (props.acknowledged?.member_acknowledged_at) {
+      return `on ` + format(parseISO(props.acknowledged?.member_acknowledged_at), 'd MMM y, h:mm a')
+    }
+  }
+  return
+})
+
+const userSignature = computed(() => {
+  // @ts-ignore
+  return userSignatureStore().entries.find((i) => i.user_id == props.user?.user_id)
+});
+
 
 function handleAcknowledgement() {
-  if (isAcknowledged.value) {
-    unacknowledge()
-  } else {
-    acknowledge()
+  if (isCurrentUser.value) {
+    if (isAcknowledged.value) {
+      unacknowledge()
+    } else {
+      acknowledge()
+    }
   }
 }
 
@@ -134,8 +170,8 @@ function unacknowledge() {
 
 
 function approve() {
-  if (!props.session) {
-    emits('storeSession') // now it will be to whoever table 
+  if (!props.winWinReport) {
+    emits('storeAcknowledgement') // now it will be to whoever table 
   } else {
     setTimeout(() => {
       switch (props.role) {
@@ -146,7 +182,7 @@ function approve() {
           setMemberAcknowledged()
           break
       }
-      emits('updateSession') // now it will be to whoever table 
+      emits('updateAcknowledgement') // now it will be to whoever table 
     }, 100)
   }
 }
@@ -159,7 +195,19 @@ function setMemberAcknowledged() {
   props.form.member_acknowledged = !isAcknowledged.value
 }
 
-
+watch(() => isAcknowledged.value, () => {
+  if (isAcknowledged.value) {
+    // check if signature is loaded
+    // fetch if not
+    if (!userSignatureStore().entries.find(i => i.user_id === props.user?.user_id)) {
+      userSignatureStore().get({
+        params: {
+          user_ids: [props.user?.user_id]
+        }
+      })
+    }
+  }
+})
 </script>
 
 <style lang="scss" scoped>
@@ -169,5 +217,10 @@ function setMemberAcknowledged() {
   &:hover {
     z-index: 1;
   }
+}
+
+.signature-format-image {
+  width: 100%;
+  height: 38px;
 }
 </style>

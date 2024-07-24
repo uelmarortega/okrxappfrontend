@@ -6,24 +6,44 @@
         <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
       </div>
 
-      <div class="mb-3 min-h-[200px] px-4">
+      <div class="mb-3 min-h-[250px] px-4">
         <div>
-          <Tabs v-model="activeTab" variant="underline" class="pt-4">
-            <Tab name="draw" title="Draw" @click="activeTab == 'draw'">
+          <div class="flex border-b border-gray-200 mt-2">
+            <button class="py-2 px-4" :class="{
+          'border-b-2 border-blue-500 text-primary text-base font-semibold': activeTab === 'draw',
+          'text-gray-500 hover:text-blue-600 text-base': activeTab !== 'draw'
+        }" @click="handleTabClick('draw')">
+              Draw
+            </button>
+            <button class="py-2 px-4" :class="{
+          'border-b-2 border-blue-500 font-semibold text-primary text-base': activeTab === 'upload',
+          'text-gray-500 hover:text-blue-600 text-base': activeTab !== 'upload'
+        }" @click="handleTabClick('upload')">
+              Upload
+            </button>
+          </div>
+          <div class="pt-4">
+            <div v-if="activeTab === 'draw'">
               <Signature ref="signatureRef" @signature-added="insert" :authSignature="authSignature"
                 :activeTab="activeTab" />
-            </Tab>
-            <Tab name="upload" title="Upload" @click="activeTab == 'upload'">
+            </div>
+            <div v-if="activeTab === 'upload'">
               <Upload ref="uploadRef" @upload-added="insert" :authSignature="authSignature" :activeTab="activeTab" />
-            </Tab>
-          </Tabs>
+            </div>
+          </div>
+
+
+          <div class="text-sm text-gray-500">By signing with an electronic signature, I agree that such signature will
+            be as valid as handwritten
+            signatures to the extent allowed by local laws.</div>
         </div>
       </div>
       <div class="flex items-center justify-between pb-3 px-4">
 
-        <button type="button" @click="hide" class="text-danger px-3 py-1.5 text-base rounded hover:bg-danger/[.15]">
+        <!-- <button type="button" @click="hide" class="text-danger px-3 py-1.5 text-base rounded hover:bg-danger/[.15]">
           Discard
-        </button>
+        </button> -->
+        <div class="text-base text-gray-600">Signee: <span class="font-semibold text-gray-800">{{ signee }}</span></div>
         <div class="ml-auto">
 
           <div class="inline-block" v-if="activeTab == 'draw'">
@@ -50,7 +70,8 @@
           </div>
 
 
-          <button class=" text-white bg-primary px-3 py-1.5 text-base rounded" @click="submit">
+          <Button type="button" size="sm" class=" text-white bg-primary rounded-[5px] py-[7px]" @click="submit"
+            :disabled="isSubmitDisabled">
             Submit
           </button>
         </div>
@@ -62,7 +83,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { ref, computed, nextTick } from 'vue'
-import { Tabs, Tab } from 'flowbite-vue'
+import { Button } from 'flowbite-vue'
 
 // store
 import { authStore } from '@/stores/auth'
@@ -96,12 +117,14 @@ const modal: any = ref(null)
 const activeTab = ref('draw')
 const signatureBase64 = ref(null)
 const signatureRef: any = ref(null)
-
 const uploadBase64 = ref(null)
 const uploadRef: any = ref(null)
 
 const authSignature = computed(() => userSignatureStore().entries.find((i) => i.user_id == authStore().user_id))
+const currentSignatureDrawn = computed(() => userSignatureStore().currentSignature)
+const currentImgUpload = computed(() => userSignatureStore().currentImgUploaded)
 
+const signee = computed(() => authStore().user?.profile?.full_name)
 const isClearDrawHidden = computed(() => {
   if (activeTab.value == "draw" && !signatureBase64.value && authSignature?.value?.signature) {
     return "hidden"
@@ -143,19 +166,64 @@ const status = computed(() => {
   }
 })
 
+const isSubmitDisabled = computed(() => {
+  if (activeTab.value == 'upload') {
+    if (authSignature?.value?.type == 'upload' && authSignature?.value?.signature) {
+      return false;
+    } else if (!uploadBase64.value) {
+      return true
+    }
+  }
+
+  if (activeTab.value == 'draw') {
+    if (authSignature?.value?.type == 'draw' && authSignature?.value?.signature) {
+      return false;
+    } else if (!signatureBase64.value) {
+      return true
+    }
+  }
+});
+
+function handleTabClick(tabName: any) {
+  if (currentSignatureDrawn.value && tabName === 'upload') {
+    if (confirm('A signature exists, proceeding this will erase your current signature. Do you want to continue?')) {
+      activeTab.value = tabName;
+      signatureBase64.value = null;
+      userSignatureStore().currentSignature = null
+    }
+  } else if (currentImgUpload.value && tabName === 'draw') {
+    if (confirm('An upload exists, proceeding this will erase your current signature. Do you want to continue?')) {
+      activeTab.value = tabName;
+      uploadBase64.value = null;
+      userSignatureStore().currentImgUploaded = null
+
+      setTimeout(() => {
+        signatureBase64.value = null;
+      }, 100);
+    }
+  } else {
+    activeTab.value = tabName;
+  }
+}
+
+
 function insert(signature: any) {
   if (activeTab.value == 'draw') {
     signatureBase64.value = signature
   } else {
     uploadBase64.value = signature
+    userSignatureStore().currentImgUploaded = signature
   }
 }
 
 function clear() {
   if (activeTab.value == 'draw') {
     signatureRef.value.clear()
+    signatureBase64.value = null
+    userSignatureStore().currentSignature = null
   } else {
     uploadRef.value.clear()
+    uploadBase64.value = null
   }
 }
 
@@ -220,6 +288,12 @@ function submit() {
     }
     form.value.reset()
     emits('trulySigned')
+
+    //reset signatures back to default null
+    signatureBase64.value = null
+    uploadBase64.value = null
+    userSignatureStore().currentImgUploaded = null
+    userSignatureStore().currentSignature = null
   }, 100)
 
   hide()
@@ -229,10 +303,12 @@ function submit() {
 function show() {
   modal.value.show()
 
-  if (authSignature?.value.type == 'draw') {
-    activeTab.value = 'draw'
-  } else {
-    activeTab.value = 'upload'
+  if (authSignature.value) {
+    if (authSignature?.value.type == 'draw') {
+      activeTab.value = 'draw'
+    } else {
+      activeTab.value = 'upload'
+    }
   }
 }
 

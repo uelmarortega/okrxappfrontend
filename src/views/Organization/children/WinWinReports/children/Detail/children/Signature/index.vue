@@ -2,18 +2,16 @@
   <div class="absolute w-full h-full bg-white rounded border flex flex-col">
     <div class="border-b p-3">
       <div class="font-semibold text-lg">{{
-        shouldScheduleNextWinWin ? 'Schedule Next WIN:WIN Review' : 'Complete WIN:WIN Review'
+        shouldScheduleNextWinWin ? 'Schedule Next WIN:WIN Review' : 'Acknowledge WIN:WIN Review'
       }}
       </div>
     </div>
-
     <div v-if="isLoaded" class="grow">
-      <!-- User to choose whether or not to schedule the next WIN:WIN -->
       <div class="h-full flex flex-col">
         <div class="grow flex flex-col justify-center">
           <div>
             <div class="flex justify-center items-center">
-              <div class="text-6xl text-gray-500">
+              <div class="text-6xl" :class="!isAcknowledged ? 'text-gray-500' : 'text-blue-600'">
                 <Fa :icon="['fal', 'file-signature']" />
               </div>
             </div>
@@ -23,10 +21,12 @@
                 meeting.</div>
 
               <!-- ACKNOWLEDGEMENT -->
-              <Acknowledgement :winWinReport="winWinReport" :member="member" :leader="leader" class="mt-6" />
+              <Acknowledgement :winWinReport="winWinReport" :member="member" :leader="leader" :form="form"
+                :acknowledged="acknowledged" class="mt-6" @updateAcknowledgement="handleAcknowledgement" />
 
-              <div class="flex justify-center mt-3">
-                <Button class="mr-2" @click="nextWinWinSchedule" :disabled="true">
+              <div class="flex justify-center mt-3" v-if="isCurrentUserLeader" v-tooltip.hover
+                :title="!isAcknowledged ? 'WIN:WIN needs to be acknowledged by the leader and member before you can proceed with completion.' : ''">
+                <Button class="mr-2" @click="nextWinWinSchedule" :disabled="!isAcknowledged">
                   Schedule next WIN:WIN Review
                   <Fa :icon="['fal', 'arrow-right']" class="ml-1" />
                 </Button>
@@ -39,26 +39,31 @@
     <div v-else>
       <LoaderPlaceholder />
     </div>
-
-
   </div>
 
 </template>
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, type PropType, onMounted, computed } from 'vue';
-import { Button, Spinner } from 'flowbite-vue'
+import { ref, type PropType, onMounted, computed, watch } from 'vue';
+import { Button } from 'flowbite-vue'
 import { useRoute, useRouter } from 'vue-router';
 
 // stores
 import { userSignatureStore } from '@/stores/user_signature/user_signature'
 import { userStore } from '@/stores/user';
 import { acknowledgementStore } from '@/stores/acknowledgement/acknowledgement'
+import { authStore } from '@/stores/auth'
 
 // custom types
 import type { WinWinReport } from '@/types/WinWinReport/WinWinReport';
 import { winWinReportStore } from '@/stores/win_win/win_win_report';
+
+// lib
+import Form from '@/lib/Form'
+
+// enums
+import Model from '@/enum/modules/Model'
 
 // common components
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
@@ -73,15 +78,14 @@ const props = defineProps({
   }
 })
 
-
 // state
 const shouldScheduleNextWinWin = ref()
 const isLoaded = ref(false)
 const router = useRouter()
 const route = useRoute()
-
 const member = computed(() => userStore().entries.find((user) => user.user_id === props.winWinReport.user_id))
 const leader = computed(() => userStore().entries.find((user) => user.user_id === props.winWinReport.facilitator_id))
+const isCurrentUserLeader = computed(() => authStore().user_id === props.winWinReport.facilitator_id)
 const memberAndLeader = computed(() => {
   const combinedUsers = []
   if (member.value) combinedUsers.push(member.value)
@@ -89,22 +93,27 @@ const memberAndLeader = computed(() => {
   return combinedUsers
 })
 
+const acknowledged = computed(() =>
+  acknowledgementStore().entries.find((i: any) => i.acknowledgeable_id == props.winWinReport?.win_win_report_id && i.acknowledgeable_type == Model.WinWinReport)
+)
+
+const isAcknowledged = computed(() => acknowledged?.value?.leader_acknowledged && acknowledged?.value?.member_acknowledged)
+
+
+const form = ref(new Form({
+  organization_id: null,
+  acknowledgeable_type: null,
+  acknowledgeable_id: null,
+  leader_id: null,
+  member_id: null,
+  leader_acknowledged: null,
+  member_acknowledged: null,
+}))
+
 // functions
 async function fetch() {
   return winWinReportStore()
     .find(props.winWinReport.win_win_report_id, {
-      // eager_loads: [
-      //   'user.profile',
-      //   'user.employmentProfile',
-      //   'facilitator.profile',
-      //   'winWinReportClient',
-      //   'videoRoom',
-      //   'todaysSession',
-      //   'latestSession',
-      //   'tsdFeedback.tsdFeedbackForms.tsdFeedbackFormUsers.user.profile',
-      //   'winWinReportClient.organization',
-      //   'schedule'
-      // ],
     })
     .then(() => {
       isLoaded.value = true
@@ -132,9 +141,34 @@ function fetchUserSignature() {
   })
 }
 
+async function handleStore() {
+  form.value.organization_id = authStore().currentOrganization?.organization_id
+  form.value.acknowledgeable_type = Model.WinWinReport
+  form.value.acknowledgeable_id = props.winWinReport?.win_win_report_id
+  form.value.leader_id = leader.value?.user_id
+  form.value.member_id = member.value?.user_id
+
+  await acknowledgementStore().post(form.value).then(() => {
+    form.value.busy = false
+  })
+}
+
+function handleAcknowledgement() {
+  if (acknowledged.value) {
+    form.value.busy = true
+
+    acknowledgementStore().patch(Number(acknowledged.value?.acknowledgement_id), new Form({ ...form.value }))
+      .then(() => {
+        form.value.busy = false
+      })
+  } else {
+    handleStore()
+  }
+}
+
+
 onMounted(async () => {
   acknowledgementStore().listen(member.value?.user_id || 0)
-
 
   await fetch()
   fetchUserSignature()
@@ -142,6 +176,31 @@ onMounted(async () => {
   if (route.query.schedule_next) {
     shouldScheduleNextWinWin.value = true
   }
+
+  if (acknowledged.value) {
+    form.value.fill(acknowledged.value)
+  } else {
+    form.value.acknowledgeable_type = Model.WinWinReport
+    form.value.acknowledgeable_id = props.winWinReport?.win_win_report_id
+    form.value.leader_id = leader.value?.user_id
+    form.value.member_id = member.value?.user_id
+  }
 })
+
+watch(
+  () => acknowledged.value,
+  () => {
+    if (acknowledged.value) {
+      form.value.fill(acknowledged.value)
+    } else {
+      form.value.acknowledgeable_type = Model.WinWinReport
+      form.value.acknowledgeable_id = props.winWinReport?.win_win_report_id
+      form.value.leader_id = leader.value?.user_id
+      form.value.member_id = member.value?.user_id
+    }
+  },
+  { deep: true }
+)
+
 
 </script>
