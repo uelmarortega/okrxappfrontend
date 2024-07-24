@@ -188,13 +188,13 @@ const isSubmitDisabled = computed(() => {
 
 function handleTabClick(tabName: any) {
   if (currentSignatureDrawn.value && tabName === 'upload') {
-    if (confirm('A signature exists, proceeding this will erase your current signature. Do you want to continue?')) {
+    if (confirm('A signature exists. Proceeding will erase your current signature. \nDo you want to continue?')) {
       activeTab.value = tabName;
       signatureBase64.value = null;
       userSignatureStore().currentSignature = null
     }
   } else if (currentImgUpload.value && tabName === 'draw') {
-    if (confirm('An upload exists, proceeding this will erase your current signature. Do you want to continue?')) {
+    if (confirm('An upload exists. Proceeding will erase your current signature. \nDo you want to continue?')) {
       activeTab.value = tabName;
       uploadBase64.value = null;
       userSignatureStore().currentImgUploaded = null
