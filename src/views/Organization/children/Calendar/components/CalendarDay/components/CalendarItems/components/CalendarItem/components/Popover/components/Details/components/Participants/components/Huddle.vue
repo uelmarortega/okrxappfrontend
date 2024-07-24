@@ -34,6 +34,6 @@ const props = defineProps({
 })
 
 // computed
-const huddleUsers = computed(() => huddleUserStore().entries.filter(i => i.huddle_id === props.schedule.scheduleable_id))
+const huddleUsers = computed(() => huddleUserStore().entries.filter(i => i.huddle_id === props.schedule.scheduleable_id && i.role != 'observer'))
 const huddleObservers = computed(() => huddleUserStore().entries.filter(i => i.huddle_id === props.schedule.scheduleable_id && i.role === 'observer'))
 </script>

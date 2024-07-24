@@ -52,8 +52,8 @@
         macroControl.updateCurrentPage(route.name)
       }
         " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary' : '')">
-          <CallToActionIcon class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]"
-          :width="25" :isActive="isActive" />
+          <CallToActionIcon class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :width="25"
+            :isActive="isActive" />
         </a>
       </router-link>
       <router-link :to="{ name: 'win_win_report.designed_future' }" custom v-slot="{ route, isActive, href, navigate }">
@@ -63,8 +63,8 @@
         macroControl.updateCurrentPage(route.name)
       }
         " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary' : '')">
-        <DesignFutureIcon class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]"
-        :width="25" :isActive="isActive" />
+          <DesignFutureIcon class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :width="25"
+            :isActive="isActive" />
         </a>
       </router-link>
 
@@ -151,7 +151,7 @@ import DesignFutureIcon from '@/components/atomic-design/atoms/icons/macro/Desig
 // relative components
 import WidgetContainer from './components/WidgetContainer/index.vue'
 
-const props = defineProps({
+defineProps({
   winWinReport: {
     type: Object as PropType<WinWinReport>,
     required: true
