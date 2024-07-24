@@ -45,7 +45,7 @@
                     </div>
                     <div class="flex-1 p-3 border-r">
                       <span class="text-gray-500"> Client: </span>
-                      <div class="font-semibold">{{client.name || 'GoTeam Inc.'}}</div>
+                      <div class="font-semibold">{{ client.name || 'GoTeam Inc.' }}</div>
                     </div>
                     <div class="flex-1 p-3">
                       <span class="text-gray-500"> Employment Start Date: </span>
@@ -201,6 +201,7 @@ function fetch() {
         'tsdFeedback',
         'schedule',
         'winWinClientPoc.user.profile',
+        'acknowledgement'
       ],
       eager_load_counts: ['child'],
     })

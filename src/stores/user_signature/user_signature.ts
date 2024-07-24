@@ -1,7 +1,11 @@
+import { ref } from 'vue'
 import useCrud from '@/composables/pinia/useCrud'
 import { defineStore } from 'pinia'
 
 export const userSignatureStore = defineStore('user_signature', () => {
+
+  const currentImgUploaded = ref<string | null>(null);
+  const currentSignature = ref<string | null>(null);
   const crud = useCrud({
     resource: {
       identifier: 'signature_id',
@@ -12,6 +16,8 @@ export const userSignatureStore = defineStore('user_signature', () => {
   })
 
   return {
-    ...crud
+    ...crud,
+    currentImgUploaded,
+    currentSignature
   }
 })

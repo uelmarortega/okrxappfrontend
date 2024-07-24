@@ -135,6 +135,7 @@ import {
   faCommentAltSmile,
   faBullhorn,
   faCircleEllipsis,
+  faFileSignature,
   faThumbsUp,
 } from '@fortawesome/pro-light-svg-icons'
 
@@ -463,7 +464,8 @@ library.add(
   faCircleEllipsis,
   faCircleEllipsisSolid,
   faCalendarLinesPenSolid,
-  faImageSolid
+  faImageSolid,
+  faFileSignature,
 )
 
 export default {
