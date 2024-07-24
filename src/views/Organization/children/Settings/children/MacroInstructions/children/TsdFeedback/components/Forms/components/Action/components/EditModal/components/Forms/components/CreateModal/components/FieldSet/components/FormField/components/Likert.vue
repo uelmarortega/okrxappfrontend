@@ -7,13 +7,8 @@
     <div class="p-2 bg-gray-100 rounded border flex">
       <div class="flex-1" v-for="(option, index) in options" :key="index">
         <div class="flex">
-          <Radio
-            class="mx-auto"
-            disabled
-            name="radio"
-            :value="option.value"
-            @change="$emit('update:modelValue', option.value)"
-          >
+          <Radio class="mx-auto" disabled name="radio" :value="option.value"
+            @change="$emit('update:modelValue', option.value)">
           </Radio>
         </div>
         <div class="text-center">
@@ -37,16 +32,12 @@ const props = defineProps({
   }
 })
 
-const options = computed(() => {
-  var values = props.field.meta_data.options.map((i: any) => {
-    return {
-      value: i.value,
-      text: i.label
-    }
-  })
-
-  return values
-})
+const options = computed(() => props.field.meta_data.options.map((i: any) => {
+  return {
+    value: i.value,
+    text: i.label
+  }
+}).sort((a: any, b: any) => a.value - b.value))
 </script>
 <style lang="scss">
 .custom-radio-group {

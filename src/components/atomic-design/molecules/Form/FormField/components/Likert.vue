@@ -56,14 +56,12 @@ const model = ref()
 
 // computed
 const options = computed(() => {
-  var values = props.field.meta_data.options.map((i: any) => {
+  return props.field.meta_data.options.map((i: any) => {
     return {
       value: i.value,
       text: i.label
     }
-  })
-
-  return values
+  }).sort((a: any, b: any) => a.value - b.value)
 })
 
 // methods
