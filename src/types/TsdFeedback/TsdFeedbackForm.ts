@@ -9,6 +9,7 @@ type TsdFeedbackForm = {
   is_enabled: boolean
   is_auto_assign_member: boolean
   is_auto_assign_facilitator: boolean
+  is_auto_assign_client: boolean
   order: number
 
   form?: Form

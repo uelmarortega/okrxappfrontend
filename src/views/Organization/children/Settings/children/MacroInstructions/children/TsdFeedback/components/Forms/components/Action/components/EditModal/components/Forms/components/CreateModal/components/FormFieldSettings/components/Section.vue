@@ -1,36 +1,24 @@
 <template>
   <div>
     <div class="mb-3">
-      <div class="mb-1">Input Label</div>
+      <div class="mb-1">Section Title</div>
       <FormTextarea @change="update" :form="form" field="label" />
     </div>
     <div class="mb-3">
       <div class="mb-1">Description</div>
       <FormTextarea @keydown="update" :form="form" field="description" />
     </div>
-    <div class="mb-3">
-      <div class="mb-1">Placeholder</div>
-      <FormInput @keydown="update" :form="form" field="placeholder" />
-    </div>
-    <div class="mb-3 flex">
-      <div>Set as required</div>
-      <div class="ml-auto">
-        <Toggle @change="update" v-model="form.is_required" />
-      </div>
-    </div>
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
 import { ref, type PropType, onMounted } from 'vue'
-import { Toggle } from 'flowbite-vue'
 
 // types
 import type { FormField } from '@/types/Form/FormField'
 
 // common components
 import FormTextarea from '@/components/atomic-design/molecules/FormTextarea.vue'
-import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 
 const props = defineProps({
   formField: {
@@ -44,20 +32,19 @@ const emits = defineEmits(['updated'])
 // states
 const form = ref<Form>(
   new Form({
-    type: '',
     label: '',
     description: null,
-    placeholder: '',
-    is_required: false
   })
 )
 
 // methods
 function update() {
-  emits('updated', {
-    ...props.formField,
-    ...form.value.data()
-  })
+  setTimeout(() => {
+    emits('updated', {
+      ...props.formField,
+      ...form.value.data()
+    })
+  }, 100)
 }
 
 onMounted(() => {

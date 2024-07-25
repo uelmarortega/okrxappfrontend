@@ -1,10 +1,9 @@
 <template>
-  <div>
+  <div class="relative">
     <div class="p-2 bg-gray-100 rounded border flex">
       <div class="flex-1" v-for="(option, index) in options" :key="index">
-        <div class="flex">
+        <div class="flex ">
           <Radio
-            :readonly="readonly"
             :required="field.is_required"
             @change="handleChange"
             v-model="model"
@@ -19,6 +18,8 @@
           {{ option.text }}
         </label>
       </div>
+
+      <div v-if="readonly" class="absolute top-0 left-0 h-full w-full z-10"></div>
     </div>
   </div>
 </template>
@@ -47,24 +48,17 @@ const props = defineProps({
   }
 })
 
-// state
+// states
 const model = ref()
 
+// computed
 const options = computed(() => {
-  var values = []
-
-  for (
-    var i = parseInt(props.field.meta_data.min);
-    i <= parseInt(props.field.meta_data.max);
-    i += parseInt(props.field.meta_data.step)
-  ) {
-    values.push({
-      value: i,
-      text: i
-    })
-  }
-
-  return values
+  return props.field.meta_data.options.map((i: any) => {
+    return {
+      value: i.value,
+      text: i.label
+    }
+  }).sort((a: any, b: any) => a.value - b.value)
 })
 
 // methods
@@ -108,7 +102,7 @@ watch(
     display: block;
     text-align: center;
     flex: 1 1 auto !important;
-    max-width: 100px;
+    max-width: 150px;
     font-size: 0.78rem !important;
   }
 
