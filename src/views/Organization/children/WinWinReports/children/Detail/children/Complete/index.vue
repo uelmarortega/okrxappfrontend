@@ -1,7 +1,7 @@
 <template>
   <div class="w-full h-full bg-white rounded border flex flex-col"
     v-if="isLoaded && (!isAcknowledged || !isCurrentUserLeader)">
-    <UnableToAccessPage
+    <UnableToAccessPage :title="'Access Restricted'"
       :description="'You might not have access to this page, or the leader and member should acknowledge before scheduling.'" />
   </div>
   <div class="absolute w-full h-full bg-white rounded border flex flex-col" v-else>
