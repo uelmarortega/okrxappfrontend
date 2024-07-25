@@ -1,7 +1,7 @@
 <template>
-  <router-link v-if="to" :to="to" 
-    v-slot="{ isActive, href, navigate, route }">
-    <a class="inline-block" v-bind="$attrs" :class="variantClass + ' ' + sizeClass + ' ' + (isActive ? activeClass : '')">
+  <router-link v-if="to" :to="to" v-slot="{ isActive, href, navigate, route }">
+    <a class="inline-block" v-bind="$attrs"
+      :class="variantClass + ' ' + sizeClass + ' ' + (isActive ? activeClass : '')">
       <slot :isActive="isActive" :href="href" :navigate="navigate" :route="route"></slot>
     </a>
   </router-link>
@@ -15,7 +15,7 @@ import type { RouteLocationRaw } from 'vue-router';
 
 const props = defineProps({
   variant: {
-    type: String as PropType<'primary' | 'secondary' | 'danger' | 'warning' | 'success' | 'light'>,
+    type: String as PropType<'primary' | 'secondary' | 'danger' | 'warning' | 'success' | 'light' | 'transparent'>,
     default: 'primary'
   },
   size: {
@@ -54,6 +54,8 @@ const variantClass = computed(() => {
         return 'text-white bg-success hover:bg-green-600 focus:ring-4 focus:ring-green-200 rounded dark:bg-green-600 dark:hover:bg-green-500 focus:outline-none dark:focus:ring-green-600 disabled:bg-green-300'
       case 'light':
         return 'text-gray-800 border border-gray-200 bg-light hover:bg-gray-200 focus:ring-4 focus:ring-gray-200 rounded dark:bg-gray-600 dark:hover:bg-gray-500 focus:outline-none dark:focus:ring-gray-600'
+      case 'transparent':
+        return 'text-gray-800 border border-gray-200 bg-transparent hover:bg-gray-200 focus:ring-4 focus:ring-gray-200 rounded dark:bg-gray-600 dark:hover:bg-gray-500 focus:outline-none dark:focus:ring-gray-600'
     }
   } else {
     switch (props.variant) {
@@ -67,6 +69,8 @@ const variantClass = computed(() => {
         return 'border text-gray-500 border-gray-500 hover:text-white hover:bg-gray-500 focus:ring-4 focus:ring-gray-200 rounded dark:text-gray-500 dark:border-gray-500 dark:hover:text-white dark:hover:bg-gray-500 dark:focus:ring-gray-600 dark:focus:border-gray-600 focus:outline-none'
       case 'success':
         return 'border text-green-500 border-green-500 hover:text-white hover:bg-green-500 focus:ring-4 focus:ring-green-200 rounded dark:text-green-500 dark:border-green-500 dark:hover:text-white dark:hover:bg-green-500 dark:focus:ring-green-600 dark:focus:border-green-600 focus:outline-none'
+      case 'transparent':
+        return 'border text-gray-800 border-gray-200 bg-transparent hover:bg-gray-200 focus:ring-4 focus:ring-gray-200 rounded dark:bg-gray-600 dark:hover:bg-gray-500 focus:outline-none dark:focus:ring-gray-600'
     }
   }
   return

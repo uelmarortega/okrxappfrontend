@@ -24,11 +24,12 @@
                       <CompleteWinWinVue class="mr-2" :win-win-report="winWinReport" />
                       <div>
                         <Button v-if="useWinWinReport().checkIfAuthCanEdit(winWinReport)"
+                          v-tippy="{ content: 'Edit WIN:WIN' }"
                           :to="{ name: 'win_win_reports.edit', params: { win_win_report_id: winWinReport.win_win_report_id } }"
                           variant="light" class="mr-2">
-                          <Fa :icon="['fal', 'pen']" class="mr-2" />
-                          Edit
+                          <Fa :icon="['fal', 'pen']" />
                         </Button>
+
                       </div>
                       <!-- in export view session controller should be excluded -->
                       <SessionControls v-if="role && route.name !== 'win_win_report.export_preview'" :role="role"

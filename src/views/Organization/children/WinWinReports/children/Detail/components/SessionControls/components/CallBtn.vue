@@ -1,9 +1,7 @@
 <template>
-  <button v-if="!readonly" @click="submit"
-    v-tippy="{ content: 'Start Session' }"
-    class="py-1 px-2 text-md focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center bg-white border">
+  <Button v-if="!readonly" @click="submit" v-tippy="{ content: 'Start Session' }" variant="transparent">
     <Fa :icon="['fal', 'video']" />
-  </button>
+  </Button>
 </template>
 <script setup lang="ts">
 // npm dependencies
@@ -13,6 +11,9 @@ import { ref, type PropType, computed } from 'vue';
 import type { Session } from '@/types/Session/Session';
 import { sessionStore } from '@/stores/session/session';
 import { videoRoomStore } from '@/stores/video_room/video_room';
+
+// common components
+import Button from '@/components/atomic-design/atoms/Button.vue'
 
 const props = defineProps({
   sessionableId: {
@@ -81,12 +82,12 @@ function startSession() {
     try {
       if (props.session) {
         sessionStore().patch(props.session.session_id, form.value)
-        .then(resolve)
+          .then(resolve)
       } else {
         sessionStore().post(form.value)
-        .then(resolve)
+          .then(resolve)
       }
-    } catch(err) {
+    } catch (err) {
       console.error(err)
       reject(err)
     }
