@@ -27,7 +27,7 @@
                     <div v-else-if="loading">
                         <LoaderPlaceholder class="mb-3" />
                         <div class="text-center">
-                            <button @click="canceCurrentRequest" type="button"
+                            <button @click="cancelCurrentRequest" type="button"
                                 class="border border-primary text-primary px-3 py-2 rounded">
                                 <Fa :icon="['fas', 'stop']" class="mr-2" />
                                 Stop Response
@@ -54,13 +54,11 @@
     </div>
 </template>
 <script>
-// lib
-import openAi from '@/lib/openAi'
-
 // stores
 import { authStore } from '@/stores/auth'
 import { huddleUserStore } from '@/stores/huddle/huddle_user'
 import { userStore } from '@/stores/user'
+import { openAiStore } from '@/stores/open_ai/open_ai'
 
 // common components
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
@@ -146,7 +144,7 @@ export default {
             prompt += '\n"target_value": "600", // this needs to be a integer and remove any commas or special characters'
             prompt += '\n}]'
             prompt += '\n\nGOAL - Big hairy audacious goal. Should be concise.'
-            prompt += '\n\nOUTCOME - Should be measureable and composed of a verb, action, starting value and target value, and an end date.'
+            prompt += '\n\nOUTCOME - Should be measurable and composed of a verb, action, starting value and target value, and an end date.'
             prompt += '\n\nExtract the following from the outcome: action, measure, start_value, target_value'
             prompt += '\n\n'
             prompt += 'Give suggestions in a JSON format:'
@@ -223,10 +221,11 @@ export default {
         result: '',
         loading: false,
         compositePrompt: '',
-        currentBatchResult: '',
+        currentBatchResult: [],
         customPrompt: null,
         abortController: null,
-        somethingWentWrong: false
+        somethingWentWrong: false,
+        timeout: 0
     }),
     methods: {
         handleSelected(data) {
@@ -237,51 +236,47 @@ export default {
             }, 10)
         },
         submit() {
-            this.canceCurrentRequest()
+            this.cancelCurrentRequest()
+            this.abortController = new AbortController()
 
             this.result = ''
             this.loading = true
             this.compositePrompt = this.prompt + this.formatterPrompt
-            this.currentBatchResult = ''
-            openAi(this.compositePrompt, {
-                abort_controller: (controller) => {
-                    this.abortController = controller
-                },
-                stream_event: (data) => {
-                    this.result += data
-                    this.currentBatchResult += data
-                },
-                done: () => {
-                    this.loading = false
-                },
-                error: () => {
-                    this.somethingWentWrong = true
-                }
-            })
+            this.currentBatchResult = []
+            openAiStore()
+              .generateCompletion(this.compositePrompt, null, this.abortController)
+              .then((data) => {
+                this.typingEffect(data)
+                this.currentBatchResult.push(data)
+              })
+              .catch(() => {
+                this.somethingWentWrong = true
+              })
+              .finally(() => {
+                this.loading = false
+              })
         },
         moreSuggestions() {
-            this.canceCurrentRequest()
+            this.cancelCurrentRequest()
+            this.abortController = new AbortController()
 
             this.loading = true
-            this.compositePrompt += this.currentBatchResult
+            this.compositePrompt += JSON.stringify(this.currentBatchResult)
             this.compositePrompt += '\n\n'
             this.compositePrompt += 'Give more suggestions in a JSON format:'
-            this.currentBatchResult = ''
-            openAi(this.compositePrompt, {
-                abort_controller: (controller) => {
-                    this.abortController = controller
-                },
-                stream_event: (data) => {
-                    this.result += data
-                    this.currentBatchResult += data
-                },
-                done: () => {
-                    this.loading = false
-                },
-                error: () => {
-                    this.somethingWentWrong = true
-                }
-            })
+            this.currentBatchResult = []
+            openAiStore()
+              .generateCompletion(this.compositePrompt, null, this.abortController)
+              .then((data) => {
+                this.typingEffect(data)
+                this.currentBatchResult.push(data)
+              })
+              .catch(() => {
+                this.somethingWentWrong = true
+              })
+              .finally(() => {
+                this.loading = false
+              })
         },
         tryAgain() {
             this.somethingWentWrong = false
@@ -291,7 +286,7 @@ export default {
                 this.submit()
             }
         },
-        canceCurrentRequest() {
+        cancelCurrentRequest() {
             // cancel previous request if there is any
             if (this.abortController) {
                 this.abortController.abort()
@@ -307,15 +302,29 @@ export default {
             }
         },
         handleGenerateXFactors(data) {
-            this.canceCurrentRequest()
+            this.cancelCurrentRequest()
 
             this.$emit('generateXFactors', data)
         },
+        typingEffect(data) {
+          let index = 0;
+
+          this.timeout = setInterval(() => {
+            this.result += JSON.stringify(data[index]);
+            index++;
+            if (index === data.length) {
+              clearInterval(this.timeout);
+            }
+          }, 200);
+        },  
     },
     mounted() {
         this.selectedOkrxBrainstormable = true
         this.submit()
     },
+    unmounted() {
+      clearInterval(this.timeout);
+    }
 }
 </script>
 <style lang="scss" scoped>
