@@ -33,7 +33,10 @@
         </Button>
 
         <div v-else class="ml-auto smMinMax:mt-1 w-full">
-          <div @click="handleAcknowledgement">
+          <div v-if="!userSignature" class="flex items-center justify-center">
+            <Spinner size="6" />
+          </div>
+          <div @click="handleAcknowledgement" v-else>
             <img :src="userSignature?.signature" class="signature-format-image border" />
           </div>
         </div>
@@ -92,6 +95,7 @@ const props = defineProps({
 })
 
 const emits = defineEmits(['storeAcknowledgement', 'updateAcknowledgement'])
+const isLoading = ref(false)
 const signature: any = ref(null)
 const isCurrentUser = computed(() => authStore().user_id == props.user.user_id)
 const isAcknowledged = computed(() => {
