@@ -29,7 +29,7 @@
           @click="handleAcknowledgement" v-if="!isAcknowledged" class="ml-auto smMinMax:w-full smMinMax:mt-1">
           <Spinner v-if="isCurrentUser && props.form.busy" class="mr-1 !inline" />
           <Fa class="mr-1" :icon="['fal', 'check']" v-else />
-          Acknowledged
+          Acknowledge
         </Button>
 
         <div v-else class="ml-auto smMinMax:mt-1 w-full">
