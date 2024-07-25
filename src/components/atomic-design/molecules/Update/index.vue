@@ -4,7 +4,8 @@
       <div class="mb-4">
         <BreadCrumb />
       </div>
-      <form @keydown="form.onKeydown($event)" class="p-3 tw-container" :id="`update_${moduleName.toLowerCase()}_module`">
+      <form @submit.prevent @keydown="form.onKeydown($event)" class="p-3 tw-container"
+        :id="`update_${moduleName.toLowerCase()}_module`">
         <div class="bg-white shadow-xl rounded-md">
           <div class="border-b p-4 flex items-center">
             <div class="text-lg text-gray-900 mb-0 mr-auto capitalize">
@@ -53,7 +54,7 @@
               </div>
               <slot name="action_button"></slot>
             </div>
-            <router-view class="p-6 grow" :form="form"></router-view>
+            <router-view class="p-6 flex-1" :form="form"></router-view>
           </div>
 
           <div class="border-t border-b p-3 flex items-center justify-between">

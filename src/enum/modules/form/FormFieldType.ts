@@ -4,7 +4,8 @@ enum FormFieldType {
   YesNo = 'yes-no',
   Numeric = 'numeric',
   Likert = 'likert',
-  Semantic = 'semantic'
+  Semantic = 'semantic',
+  Section = 'section'
 }
 
 export default FormFieldType

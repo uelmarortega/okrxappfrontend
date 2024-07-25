@@ -136,6 +136,7 @@ import {
   faBullhorn,
   faCircleEllipsis,
   faFileSignature,
+  faThumbsUp,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -399,6 +400,7 @@ library.add(
   faUsersSolid,
   faReply,
   faNotesDuotone,
+  faThumbsUp,
   faThumbsUpSolid,
   faVolumeXmark,
   faVolumeHigh,

@@ -17,12 +17,8 @@
       </div>
     </div>
 
-    <FormResponse
-      v-show="responseDate"
-      @emitResponseDate="handleResponseDate"
-      :form="form"
-      :userId="userId"
-    />
+    <FormResponse v-show="responseDate" :form="form"
+    :formResponseableId="userId" formResponseableType="user" @emitResponseDate="handleResponseDate"/>
     <div v-if="!responseDate" class="text-gray-500">No response yet.</div>
   </div>
 </template>
@@ -32,6 +28,7 @@ import { type PropType, computed, ref } from 'vue'
 
 // types
 import type { Form as FormType } from '@/types/Form/Form'
+import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 
 // stores
 import { userStore } from '@/stores/user'
@@ -40,8 +37,7 @@ import { userStore } from '@/stores/user'
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 
 // relative components
-import FormResponse from './components/FormResponse/index.vue'
-import { useDateFormatter } from '@/composables/utils/useDateFormatter'
+import FormResponse from '@/components/atomic-design/molecules/Form/FormResponse/index.vue'
 
 const props = defineProps({
   form: {
@@ -62,6 +58,9 @@ const user = computed(() => userStore().entries.find((entry) => entry.user_id ==
 
 // methods
 function handleResponseDate(response_date: string) {
-  responseDate.value = response_date
+  console.log(response_date)
+  if (!responseDate.value) {
+    responseDate.value = response_date
+  }
 }
 </script>

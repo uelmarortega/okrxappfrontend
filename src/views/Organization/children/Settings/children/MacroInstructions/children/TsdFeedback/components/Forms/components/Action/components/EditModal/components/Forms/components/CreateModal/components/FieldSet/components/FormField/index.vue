@@ -1,6 +1,6 @@
 <template>
   <div
-    class="form-field p-2 hover:bg-gray-100 hover:shadow rounded"
+    class="form-field p-2 hover:bg-gray-200 hover:shadow hover:border-gray-200 border border-transparent rounded relative cursor-grab active:cursor-grabbing"
     :class="isSelected ? 'ring-primary ring-1 bg-gray-100 shadow' : ''"
   >
     <SingleInput v-if="field.type == 'single-input'" :field="field" />
@@ -9,6 +9,9 @@
     <Numeric v-else-if="field.type == 'numeric'" :field="field" />
     <Likert v-else-if="field.type == 'likert'" :field="field" />
     <Semantic v-else-if="field.type == 'semantic'" :field="field" />
+
+    <!-- transparent overlay -->
+    <div class="absolute left-0 top-0 h-full w-full"></div>
 
     <div class="absolute right-[5px] top-[5px] options">
       <!-- edit and delete options -->

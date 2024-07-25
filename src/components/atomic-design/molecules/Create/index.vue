@@ -5,7 +5,7 @@
         <BreadCrumb />
       </div>
       <form
-        @submit.prevent="submit"
+        @submit.prevent
         @keydown="form.onKeydown($event)"
         class="p-3 tw-container"
         :id="`create_${moduleName.toLowerCase()}_module`"

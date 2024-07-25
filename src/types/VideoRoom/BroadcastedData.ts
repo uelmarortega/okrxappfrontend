@@ -3,7 +3,8 @@ type BroadcastedData = {
   user_id?: number
   type: 'encouragement_emoji' | 'manifesto'
   remove?: boolean
-  seconds_to_expire?: number
+  seconds_to_expire?: number,
+  video_room_id?: number,
 
   data?: any
 }
