@@ -58,11 +58,9 @@
     </div>
 </template>
 <script>
-// lib
-import openAi from '@/lib/openAi'
-
 // stores
 import { departmentStore } from '@/stores/department/department'
+import { openAiStore } from '@/stores/open_ai/open_ai'
 
 // common components
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
@@ -185,59 +183,56 @@ export default {
         loading: false,
         objectiveKeyResult: null,
         compositePrompt: '',
-        currentBatchResult: '',
+        currentBatchResult: [],
         customPrompt: null,
         abortController: null,
         somethingWentWrong: false,
+        timeout: 0,
     }),
     methods: {
         submit() {
             this.cancelCurrentRequest()
+            this.abortController = new AbortController()
 
             this.result = ''
             this.loading = true
             this.somethingWentWrong = false
             this.compositePrompt = this.prompt + this.formatterPrompt
-            this.currentBatchResult = ''
-            openAi(this.compositePrompt, {
-                abort_controller: (controller) => {
-                    this.abortController = controller
-                },
-                stream_event: (data) => {
-                    this.result += data
-                    this.currentBatchResult += data
-                },
-                done: () => {
-                    this.loading = false
-                },
-                error: () => {
-                    this.somethingWentWrong = true
-                }
-            })
+            this.currentBatchResult = []
+            openAiStore()
+              .generateCompletion(this.compositePrompt, null, this.abortController)
+              .then((data) => {
+                this.typingEffect(data)
+                this.currentBatchResult.push(data)
+              })
+              .catch(() => {
+                this.somethingWentWrong = true
+              })
+              .finally(() => {
+                this.loading = false
+              })
         },
         moreSuggestions() {
             this.cancelCurrentRequest()
+            this.abortController = new AbortController()
 
             this.loading = true
-            this.compositePrompt += this.currentBatchResult
+            this.compositePrompt += JSON.stringify(this.currentBatchResult)
             this.compositePrompt += '\n\n'
             this.compositePrompt += 'Give more suggestions in a JSON format:'
-            this.currentBatchResult = ''
-            openAi(this.compositePrompt, {
-                abort_controller: (controller) => {
-                    this.abortController = controller
-                },
-                stream_event: (data) => {
-                    this.result += data
-                    this.currentBatchResult += data
-                },
-                done: () => {
-                    this.loading = false
-                },
-                error: () => {
-                    this.somethingWentWrong = true
-                }
-            })
+            this.currentBatchResult = []
+            openAiStore()
+              .generateCompletion(this.compositePrompt, null, this.abortController)
+              .then((data) => {
+                this.typingEffect(data)
+                this.currentBatchResult.push(data)
+              })
+              .catch(() => {
+                this.somethingWentWrong = true
+              })
+              .finally(() => {
+                this.loading = false
+              })
         },
         tryAgain() {
             this.somethingWentWrong = false
@@ -266,6 +261,20 @@ export default {
             this.objectiveKeyResult = data
             this.submit()
         },
+        typingEffect(data) {
+          let index = 0;
+
+          this.timeout = setInterval(() => {
+            this.result += JSON.stringify(data[index]);
+            index++;
+            if (index === data.length) {
+              clearInterval(this.timeout);
+            }
+          }, 200);
+        },
+    },
+    unmounted() {
+      clearInterval(this.timeout);
     }
 }
 </script>

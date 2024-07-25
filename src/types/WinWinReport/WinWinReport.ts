@@ -22,7 +22,7 @@ type WinWinReport = {
   feedback_reminders_sent_at: string
 
   huddle_setting: {
-    scope: 'within-quarter' | 'specific-range',
+    scope: 'within-quarter' | 'specific-range' | 'quarter-range',
     start_date: string,
     end_date: string,
     huddle_id: number,

@@ -159,6 +159,9 @@ function saveAsDraft() {
 
 function convert() {
   form.value.status = 'active'
+  if(!form.value.is_target_value_range) {
+    form.value.start_value = 0
+  }
   submit()
 }
 

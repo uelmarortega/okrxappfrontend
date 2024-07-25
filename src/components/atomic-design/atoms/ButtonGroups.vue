@@ -1,12 +1,9 @@
 <template>
   <div class="flex items-center bg-gray-200 border-2 border-gray-200 rounded">
-    <button
-      v-for="(option, index) in options"
-      :key="index"
+    <button v-for="(option, index) in options" :key="index"
       :class="[{ 'bg-white text-primary': modelValue === option.value }, height]"
       class="px-2 h-full text-sm text-gray-700 rounded w-full whitespace-nowrap transition-colors"
-      @click="select(option.value)"
-    >
+      @click="select(option.value)" type="button">
       <slot name="button" v-bind="option">{{ option.label }}</slot>
     </button>
   </div>
