@@ -48,6 +48,9 @@
             <div v-if="!isUpdateLoading">
               <img :src="finalUserSignature?.signature" class="signature-format-image border" />
             </div>
+            <div v-else class="flex items-center justify-center">
+              <Spinner size="6" />
+            </div>
           </div>
         </div>
       </div>
