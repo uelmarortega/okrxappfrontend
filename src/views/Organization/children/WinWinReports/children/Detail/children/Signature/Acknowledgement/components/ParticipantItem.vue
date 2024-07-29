@@ -45,7 +45,9 @@
             </div>
           </div>
           <div @click="handleAcknowledgement" v-else>
-            <img :src="finalUserSignature?.signature" class="signature-format-image border" />
+            <div v-if="!isUpdateLoading">
+              <img :src="finalUserSignature?.signature" class="signature-format-image border" />
+            </div>
           </div>
         </div>
       </div>
@@ -106,6 +108,7 @@ const props = defineProps({
 const emits = defineEmits(['storeAcknowledgement', 'updateAcknowledgement'])
 const route = useRoute()
 const isSignatureLoading = computed(() => userSignatureStore().isLoading)
+const isUpdateLoading = ref(false)
 const signature: any = ref(null)
 const isCurrentUser = computed(() => authStore().user_id == props.user.user_id)
 const isAcknowledged = computed(() => {
@@ -221,14 +224,14 @@ watch(
   () => isAcknowledged.value,
   (newValue) => {
     if (newValue) {
-
+      isUpdateLoading.value = true
       userSignatureStore().get({
         params: {
           user_ids: [props.user?.user_id]
         }
       }).then((data) => {
-
         userSignatureData.value = data.data[0];
+        isUpdateLoading.value = false
       });
     }
   },
