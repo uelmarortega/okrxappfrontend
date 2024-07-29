@@ -223,7 +223,9 @@ import {
   faCrown as faCrownSolid,
   faCircleEllipsis as faCircleEllipsisSolid,
   faCalendarLinesPen as faCalendarLinesPenSolid,
-  faImage as faImageSolid
+  faImage as faImageSolid,
+  faSignatureSlash as faSignatureSlashSolid,
+  faSignature
 } from '@fortawesome/pro-solid-svg-icons'
 
 import {
@@ -466,6 +468,8 @@ library.add(
   faCalendarLinesPenSolid,
   faImageSolid,
   faFileSignature,
+  faSignatureSlashSolid,
+  faSignature,
 )
 
 export default {

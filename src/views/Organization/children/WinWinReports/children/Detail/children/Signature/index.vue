@@ -24,7 +24,8 @@
               <Acknowledgement :winWinReport="winWinReport" :member="member" :leader="leader" :form="form"
                 :acknowledged="acknowledged" class="mt-6" @updateAcknowledgement="handleAcknowledgement" />
 
-              <div class="flex justify-center mt-3" v-if="isCurrentUserLeader" v-tooltip.hover
+              <div class="flex justify-center mt-3" v-if="isCurrentUserLeader && winWinReport.child_count === 0"
+                v-tooltip.hover
                 :title="!isAcknowledged ? 'WIN:WIN needs to be acknowledged by the leader and member before you can proceed with completion.' : ''">
                 <Button class="mr-2" @click="nextWinWinSchedule" :disabled="!isAcknowledged">
                   Schedule next WIN:WIN Review
@@ -92,7 +93,6 @@ const memberAndLeader = computed(() => {
   if (leader.value) combinedUsers.push(leader.value)
   return combinedUsers
 })
-
 const acknowledged = computed(() =>
   acknowledgementStore().entries.find((i: any) => i.acknowledgeable_id == props.winWinReport?.win_win_report_id && i.acknowledgeable_type == Model.WinWinReport)
 )
@@ -132,12 +132,15 @@ function nextWinWinSchedule() {
 
 // re-initialized signature here - ensuring it is loaded inside 
 function fetchUserSignature() {
+  userSignatureStore().isLoading = true
   userSignatureStore().get({
     params: {
       user_ids: [
         ...memberAndLeader.value.map(i => i.user_id)
       ],
     },
+  }).then(() => {
+    userSignatureStore().isLoading = false
   })
 }
 
@@ -169,6 +172,7 @@ function handleAcknowledgement() {
 
 onMounted(async () => {
   acknowledgementStore().listen(member.value?.user_id || 0)
+  userSignatureStore().listen(member.value?.user_id || 0)
 
   await fetch()
   fetchUserSignature()

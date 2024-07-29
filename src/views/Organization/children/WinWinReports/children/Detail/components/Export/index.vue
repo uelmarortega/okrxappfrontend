@@ -59,11 +59,16 @@
     <div class="mt-3">
       <button v-if="route.name === 'win_win_report.export_preview'"
         class="w-full py-1 px-2  focus:outline-none focus:ring-2 rounded text-center text-white"
-        :class="!anyFilterTrue ? 'border-gray-300 bg-gray-300' : 'focus:ring-blue-300 border border-blue-500 bg-primary'"
-        v-tippy="{ placement: 'bottom', content: 'Export and download' }" :disabled="!anyFilterTrue" @click="download">
+        :class="!canExport ? 'border-gray-300 bg-gray-300' : 'focus:ring-blue-300 border border-blue-500 bg-primary'"
+        v-tippy="{ placement: 'bottom', content: 'Export and download' }" :disabled="!canExport" @click="download">
         <Fa class="mr-2" :icon="['fal', 'download']" />
         Export to PDF
       </button>
+    </div>
+
+    <div class="text-base border rounded border-gray-500 p-2 mt-3" v-if="winWinReport.status != 'completed'">
+      <Fa :icon="['fal', 'close']" class="text-danger" /> <span>Export disabled, the WIN:WIN
+        is not yet completed.</span>
     </div>
   </div>
 </template>
@@ -123,15 +128,21 @@ const filterExport = ref<FilterExport>({
   winWin: true,
 });
 
-const anyFilterTrue = computed(() => {
-  for (const key in filterExport.value) {
-    // @ts-ignore
-    if (filterExport.value[key]) {
-      return true;
-    }
-  }
-  return false;
+// const anyFilterTrue = computed(() => {
+//   for (const key in filterExport.value) {
+//     // @ts-ignore
+//     if (filterExport.value[key]) {
+//       return true;
+//     }
+//   }
+//   return false;
+// });
+
+const canExport = computed(() => {
+  const anyFilterTrue = Object.values(filterExport.value).some(Boolean);
+  return anyFilterTrue && props.winWinReport.status === 'completed';
 });
+
 function close() {
   // @ts-ignore
   winWinReportStore().toggleExport()
