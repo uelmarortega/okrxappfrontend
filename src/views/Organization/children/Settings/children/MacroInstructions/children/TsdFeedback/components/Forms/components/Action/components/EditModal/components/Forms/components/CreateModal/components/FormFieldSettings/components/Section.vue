@@ -39,10 +39,12 @@ const form = ref<Form>(
 
 // methods
 function update() {
-  emits('updated', {
-    ...props.formField,
-    ...form.value.data()
-  })
+  setTimeout(() => {
+    emits('updated', {
+      ...props.formField,
+      ...form.value.data()
+    })
+  }, 100)
 }
 
 onMounted(() => {

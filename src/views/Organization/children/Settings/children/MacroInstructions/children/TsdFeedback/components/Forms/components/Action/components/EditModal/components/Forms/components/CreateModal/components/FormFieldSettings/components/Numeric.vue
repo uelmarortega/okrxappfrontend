@@ -58,16 +58,18 @@ const form = ref<Form>(
 
 // methods
 function update() {
-  emits('updated', {
-    ...props.formField,
-    label: form.value.label,
-    is_required: form.value.is_required,
-    meta_data: {
-      min: form.value.min,
-      max: form.value.max,
-      step: form.value.step
-    }
-  })
+  setTimeout(() => {
+    emits('updated', {
+      ...props.formField,
+      label: form.value.label,
+      is_required: form.value.is_required,
+      meta_data: {
+        min: form.value.min,
+        max: form.value.max,
+        step: form.value.step
+      }
+    })
+  }, 100)
 }
 
 onMounted(() => {

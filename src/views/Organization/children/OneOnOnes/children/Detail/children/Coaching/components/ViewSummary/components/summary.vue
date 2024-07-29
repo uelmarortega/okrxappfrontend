@@ -102,6 +102,12 @@
           <div v-if="isAcknowledgedLeader">
             <img :src="leaderSignature?.signature" class="signature-format-image" />
           </div>
+          <div v-else-if="isAcknowledgedLeader && !leaderSignature"
+            v-tippy="'Acknowledged, but the signature is broken or deleted. Please re-upload'"
+            class="border flex justify-center items-center signature-format-image ">
+            <Fa class="text-lg text-danger" :icon="['fas', 'signature-slash']" />
+            <span class="ml-2 text-gray-500">Signature is broken</span>
+          </div>
           <div class="text-base font-medium" v-if="isAcknowledgedLeader && isAcknowledgedLeaderAt">
             Signed, {{ isAcknowledgedLeaderAt }}
           </div>
@@ -130,8 +136,14 @@
           <div class="text-gray-500 text-sm">
             Team Member
           </div>
-          <div v-if="isAcknowledgedMember">
+          <div v-if="isAcknowledgedMember && memberSignature">
             <img :src="memberSignature?.signature" class="signature-format-image" />
+          </div>
+          <div v-else-if="isAcknowledgedMember && !memberSignature"
+            v-tippy="'Acknowledged, but the signature is broken or deleted. Please re-upload'"
+            class="border flex justify-center items-center signature-format-image ">
+            <Fa class="text-lg text-danger" :icon="['fas', 'signature-slash']" />
+            <span class="ml-2 text-gray-500">Signature is broken</span>
           </div>
           <div class="text-base font-medium" v-if="isAcknowledgedMember && isAcknowledgedMemberAt">
             Signed, {{ isAcknowledgedMemberAt }}

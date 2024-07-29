@@ -13,12 +13,13 @@
         <div class="ml-3" v-if="user">
           <div
             class="font-medium text-left text-ellipsis overflow-hidden whitespace-nowrap w-[200px] smMinMax:w-[150px] lg:w-[200px]"
+            :class="{ 'user-data': route.name === 'win_win_report.export_preview' }"
             v-tippy="`${user.profile?.full_name}`">
             {{ user.profile?.full_name }}
           </div>
           <div
             class="text-slate-400 text-sm text-ellipsis overflow-hidden text-left whitespace-nowrap smMinMax:w-[150px] lg:w-[200px]"
-            v-tippy="`${user.profile?.role}`">
+            :class="{ 'user-data': route.name === 'win_win_report.export_preview' }" v-tippy="`${user.profile?.role}`">
             {{ user.profile?.role || 'Unassigned' }}
           </div>
         </div>
@@ -33,11 +34,18 @@
         </Button>
 
         <div v-else class="ml-auto smMinMax:mt-1 w-full">
-          <div v-if="!userSignature" class="flex items-center justify-center">
+          <div v-if="isSignatureLoading" class="flex items-center justify-center">
             <Spinner size="6" />
           </div>
+          <div v-else-if="!finalUserSignature && isAcknowledged" @click="handleAcknowledgement">
+            <div class="signature-format-image border flex justify-center items-center"
+              v-tippy="'Acknowledged, but the signature is broken or deleted. Please re-upload'">
+              <Fa class="text-lg text-danger" :icon="['fas', 'signature-slash']" />
+              <span class="ml-2 text-gray-500">Signature is broken</span>
+            </div>
+          </div>
           <div @click="handleAcknowledgement" v-else>
-            <img :src="userSignature?.signature" class="signature-format-image border" />
+            <img :src="finalUserSignature?.signature" class="signature-format-image border" />
           </div>
         </div>
       </div>
@@ -54,6 +62,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { ref, type PropType, computed, watch } from 'vue'
+import { useRoute } from 'vue-router';
 import Swal from 'sweetalert2'
 import { format, parseISO } from 'date-fns'
 import { Button, Spinner } from 'flowbite-vue'
@@ -95,7 +104,8 @@ const props = defineProps({
 })
 
 const emits = defineEmits(['storeAcknowledgement', 'updateAcknowledgement'])
-const isLoading = ref(false)
+const route = useRoute()
+const isSignatureLoading = computed(() => userSignatureStore().isLoading)
 const signature: any = ref(null)
 const isCurrentUser = computed(() => authStore().user_id == props.user.user_id)
 const isAcknowledged = computed(() => {
@@ -123,6 +133,11 @@ const userSignature = computed(() => {
   return userSignatureStore().entries.find((i) => i.user_id == props.user?.user_id)
 });
 
+const userSignatureData = ref(null);
+
+const finalUserSignature = computed(() => {
+  return userSignatureData.value || userSignature.value;
+});
 
 function handleAcknowledgement() {
   if (isCurrentUser.value) {
@@ -202,19 +217,24 @@ function setMemberAcknowledged() {
   props.form.member_acknowledged = !isAcknowledged.value
 }
 
-watch(() => isAcknowledged.value, () => {
-  if (isAcknowledged.value) {
-    // check if signature is loaded
-    // fetch if not
-    if (!userSignatureStore().entries.find(i => i.user_id === props.user?.user_id)) {
+watch(
+  () => isAcknowledged.value,
+  (newValue) => {
+    if (newValue) {
+
       userSignatureStore().get({
         params: {
           user_ids: [props.user?.user_id]
         }
-      })
+      }).then((data) => {
+
+        userSignatureData.value = data.data[0];
+      });
     }
-  }
-})
+  },
+  { deep: true }
+);
+
 </script>
 
 <style lang="scss" scoped>
@@ -229,5 +249,9 @@ watch(() => isAcknowledged.value, () => {
 .signature-format-image {
   width: 100%;
   height: 38px;
+}
+
+.user-data {
+  height: 24px
 }
 </style>
