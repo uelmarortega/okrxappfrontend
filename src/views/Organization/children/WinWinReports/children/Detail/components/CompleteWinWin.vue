@@ -6,7 +6,7 @@
       <Fa :icon="['fal', 'check']" class="mr-2" />
       Complete
     </Button>
-    <Button v-else-if="isCurrentUserLeader && winWinReport.child_count == 0"
+    <Button v-else-if="isCurrentUserLeader && winWinReport.child_count === 0"
       v-tippy="{ content: 'Schedule Next WIN:WIN Review' }"
       :to="{ name: 'win_win_report.complete', params: { win_win_report_id: winWinReport.win_win_report_id }, query: { schedule_next: 'true' } }"
       variant="light" class="ml-2">
