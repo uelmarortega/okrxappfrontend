@@ -99,7 +99,7 @@
           <div class="text-gray-500 text-sm">
             Team Leader
           </div>
-          <div v-if="isAcknowledgedLeader">
+          <div v-if="isAcknowledgedLeader && leaderSignature">
             <img :src="leaderSignature?.signature" class="signature-format-image" />
           </div>
           <div v-else-if="isAcknowledgedLeader && !leaderSignature"
