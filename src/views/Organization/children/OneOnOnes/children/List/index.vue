@@ -74,9 +74,7 @@
           </td>
         </template>
       </Table>
-      <div v-else class="grow mb-20 flex flex-col justify-center items-center">
-        <p class="text-center text-lg font-semibold">No 1:1s Available.</p>
-      </div>
+      <NoOneOnOne v-else/>
     </div>
   </div>
 </template>
@@ -100,6 +98,7 @@ import ClientName from './components/ClientName.vue'
 import Frequency from './components/Frequency.vue'
 import Action from './components/Action.vue'
 import MoreOptions from './components/MoreOptions.vue'
+import NoOneOnOne from './components/NoOneOnOne.vue'
 
 // states
 const table = ref<InstanceType<typeof Table>>()

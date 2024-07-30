@@ -64,9 +64,7 @@
           </td>
         </template>
       </Table>
-      <div v-else class="grow mb-20 flex flex-col justify-center items-center">
-        <p class="text-center text-lg font-semibold">No Report Outs Available.</p>
-      </div>
+      <NoReportOuts v-else />
     </div>
   </div>
 </template>
@@ -90,6 +88,7 @@ import Action from './components/Action.vue'
 import Coverage from '../List/components/Coverage.vue'
 import Author from '../List/components/Author.vue'
 import ReportOutDate from '../List/components/ReportOutDate.vue'
+import NoReportOuts from '@/views/Organization/children/ReportOuts/children/List/components/NoReportOuts.vue'
 
 // state
 const table = ref<InstanceType<typeof Table>>()
