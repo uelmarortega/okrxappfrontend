@@ -80,9 +80,7 @@
           </td>
         </template>
       </Table>
-      <div v-else class="grow mb-20 flex flex-col justify-center items-center">
-        <p class="text-center text-lg font-semibold">No WIN:WINs Available.</p>
-      </div>
+      <NoWinWin v-else />
     </div>
   </div>
 </template>
@@ -107,6 +105,7 @@ import Filters from './components/Filters/index.vue'
 import WinWinParticipants from '../List/components/WinWinParticipants/index.vue'
 import ClientName from '../List/components/ClientName.vue'
 import Action from './components/Action.vue'
+import NoWinWin from '@/views/Organization/children/WinWinReports/children/List/components/NoWinWin.vue'
 
 // state
 const table = ref<InstanceType<typeof Table>>()
