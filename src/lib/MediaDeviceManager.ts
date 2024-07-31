@@ -78,10 +78,7 @@ export default class MediaDeviceManager extends Emitter {
   }
 
   saveSelectedDevice(name: string, inputDevice: InputDeviceInfo) {
-    const input = JSON.stringify(inputDevice)
-    window.localStorage.setItem(name, input)
-
-    console.log('input device', [{name: name, input: JSON.parse(input)}])
+    window.localStorage.setItem(name, JSON.stringify(inputDevice))
   }
 
   resolveDevice(kind: MediaDeviceKind, deviceId?: string | undefined) {
