@@ -35,18 +35,21 @@ export default class MediaDeviceManager extends Emitter {
   setCamera(camera: InputDeviceInfo) {
     this.camera = camera
     Cookies.set('camera', camera.deviceId)
+    this.saveSelectedDevice('camera', camera)
     this.emit('cameraChanged', camera)
   }
 
   setMicrophone(microphone: InputDeviceInfo) {
     this.microphone = microphone
     Cookies.set('microphone', microphone.deviceId)
+    this.saveSelectedDevice('microphone', microphone)
     this.emit('microphoneChanged', microphone)
   }
 
   setSpeaker(speaker: InputDeviceInfo) {
     this.speaker = speaker
     Cookies.set('speaker', speaker.deviceId)
+    this.saveSelectedDevice('speaker', speaker)
     this.emit('speakerChanged', speaker)
   }
 
@@ -74,25 +77,50 @@ export default class MediaDeviceManager extends Emitter {
     this.emit('isVirtualBackgroundEnabledChanged', isVirtualBackgroundEnabled)
   }
 
+  saveSelectedDevice(name: string, inputDevice: InputDeviceInfo) {
+    const input = JSON.stringify(inputDevice)
+    window.localStorage.setItem(name, input)
+
+    console.log('input device', [{name: name, input: JSON.parse(input)}])
+  }
+
   resolveDevice(kind: MediaDeviceKind, deviceId?: string | undefined) {
     const filtered_devices = this.devices.filter((device) => device.kind === kind)
     let device: InputDeviceInfo | null = null
 
     if (kind === 'videoinput') {
-      device =
-        filtered_devices.find(
-          (device) => device.deviceId === this.camera?.deviceId || device.deviceId == deviceId
-        ) || filtered_devices[0]
+      const pastSelectedCamera = window.localStorage.getItem('camera')
+
+      if (pastSelectedCamera) {
+        device = JSON.parse(pastSelectedCamera)
+      } else {
+        device =
+          filtered_devices.find(
+            (device) => device.deviceId === this.camera?.deviceId || device.deviceId == deviceId
+          ) || filtered_devices[0]
+      }
     } else if (kind === 'audioinput') {
-      device =
-        filtered_devices.find(
-          (device) => device.deviceId === this.microphone?.deviceId || device.deviceId == deviceId
-        ) || filtered_devices[0]
+      const pastSelectedMicrophone = window.localStorage.getItem('microphone')
+
+      if (pastSelectedMicrophone) {
+        device = JSON.parse(pastSelectedMicrophone)
+      } else {
+        device =
+          filtered_devices.find(
+            (device) => device.deviceId === this.microphone?.deviceId || device.deviceId == deviceId
+          ) || filtered_devices[0]
+      }
     } else if (kind === 'audiooutput') {
-      device =
-        filtered_devices.find(
-          (device) => device.deviceId === this.speaker?.deviceId || device.deviceId == deviceId
-        ) || filtered_devices[0]
+      const pastSelectedSpeaker = window.localStorage.getItem('speaker')
+
+      if (pastSelectedSpeaker) {
+        device = JSON.parse(pastSelectedSpeaker)
+      } else {
+        device =
+          filtered_devices.find(
+            (device) => device.deviceId === this.speaker?.deviceId || device.deviceId == deviceId
+          ) || filtered_devices[0]
+      }
     }
 
     return device
