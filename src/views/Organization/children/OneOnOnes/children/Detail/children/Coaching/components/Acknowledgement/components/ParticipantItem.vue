@@ -51,9 +51,9 @@ import { authStore } from '@/stores/auth'
 
 // atomic components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
+import SignatureModal from '@/components/atomic-design/organisms/Signature/index.vue'
 
 // relative components
-import SignatureModal from './Signature/index.vue'
 import { userSignatureStore } from '@/stores/user_signature/user_signature'
 
 const props = defineProps({
