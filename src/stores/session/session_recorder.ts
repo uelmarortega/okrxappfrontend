@@ -1,55 +1,243 @@
-import { useFileUploader } from '@/composables/utils/File/useFileUploader'
+// npm dependencies
 import { defineStore } from 'pinia'
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
 import axios from 'axios'
+// @ts-ignore
+import { RecordRTCPromisesHandler } from 'recordrtc'
+import { VideoStreamMerger } from 'video-stream-merger'
+
+import { useFileUploader } from '@/composables/utils/File/useFileUploader'
+import { sessionStore } from './session'
+import { videoRoomStore } from '../video_room/video_room'
+import useSessionRecorder from '@/composables/pinia/Session/useSessionRecorder'
+import SessionRecordingStatus from '@/enum/modules/session/SessionRecordingStatus'
 
 export const sessionRecorderStore = defineStore('session_recorder', () => {
-  const recorder = ref<MediaRecorder>()
-  const stream = ref<MediaStream>()
+  const recorder = ref()
+  const stream = ref<MediaStream | null>()
+  const recordingChunks = ref<Array<any>>([])
+  const uploadInterval = ref()
+  const isUploading = ref(false)
+  const videoStreamMerger = ref()
+  const originalAudioStream = ref()
+  const use_session_recorder = useSessionRecorder()
+  const recording_interval_in_seconds = 10
+
+  function startRecording() {
+    return new Promise<void>((resolve, reject) => {
+      use_session_recorder.setRecordingStatus('pending')
+      .then(() => {
+        captureScreen().then(() => {
+          use_session_recorder.setRecordingStatus('recording')
+
+          recorder.value = createRecorder(videoStreamMerger.value.result)
+          recorder.value.startRecording().then(() => {
+            resolve()
+          })
+
+          const recording_interval = setInterval(() => {
+            if (use_session_recorder.recordingStatus.value == SessionRecordingStatus.Recording) {
+              const _recorder = recorder.value
+              recorder.value.stopRecording().then(async () => {
+                addRecordingChunk({
+                  blob: await _recorder.getBlob(),
+                  timestamp: new Date().getTime()
+                })
+
+                _recorder.destroy()
+              })
+
+              recorder.value = createRecorder(videoStreamMerger.value.result)
+              recorder.value.startRecording()
+            } else {
+              clearInterval(recording_interval)
+            }
+          }, 1000 * recording_interval_in_seconds)
+
+          startUploadInterval()
+        })
+        .catch(reject)
+      })
+      .catch(reject)
+    })
+  }
 
   function captureScreen() {
-    return new Promise<MediaStream>((resolve) => {
+    return new Promise<MediaStream>((resolve, reject) => {
       navigator.mediaDevices
         .getDisplayMedia({
           video: true,
           audio: true
         })
         .then((_stream) => {
+          // Assume mediaStream is your MediaStream object
+          const videoTrack = _stream.getVideoTracks()[0]
+
+          // Get the settings of the video track
+          const settings = videoTrack.getSettings()
+
+          // initialize VideoStreamMerger
+          // @ts-ignore
+          videoStreamMerger.value = new VideoStreamMerger({
+            width: settings.width || 0,
+            height: settings.height || 0
+          })
+
+          // add stream
+          videoStreamMerger.value.addStream(_stream, {
+            x: 0,
+            y: 0,
+            width: settings.width,
+            height: settings.height
+          })
+
+          videoStreamMerger.value.start()
+
           stream.value = _stream
           resolve(_stream)
+
+          // detect screenshare ended
+          _stream.getVideoTracks()[0].onended = () => {
+            stopRecording()
+          }
+        })
+        .catch(() => {
+          reject()
+          use_session_recorder.setRecordingStatus(SessionRecordingStatus.Pending)
         })
     })
   }
 
-  function startRecording() {
-    captureScreen().then((_stream) => {
-      recorder.value = new MediaRecorder(_stream, { mimeType: 'video/webm;codecs=vp9' })
+  function createRecorder(stream: MediaStream) {
+    return new RecordRTCPromisesHandler(stream, {
+      type: 'video',
+      mimeType: 'video/webm; codecs=vp8'
+    })
+  }
 
-      recorder.value.ondataavailable = (event) => {
-        if (event.data && event.data.size > 0) {
-          uploadChunk(event.data)
-        }
+  function startUploadInterval() {
+    clearInterval(uploadInterval.value)
+    uploadInterval.value = setInterval(() => {
+      console.log('interval initiated')
+      if (!isUploading.value && recordingChunks.value.length > 0) {
+        console.log('proceeding to upload chunk')
+        const recording_chunk = recordingChunks.value[0]
+        uploadRecordingChunk(recording_chunk).then(() => {
+          recordingChunks.value = recordingChunks.value.filter(
+            (chunk) => chunk.timestamp != recording_chunk.timestamp
+          )
+
+          if (use_session_recorder.recordingStatus.value == SessionRecordingStatus.Stopping && recordingChunks.value.length == 0) {
+            clearInterval(uploadInterval.value)
+            use_session_recorder.setRecordingStatus(SessionRecordingStatus.Pending)
+          }
+        })
       }
-    })
+    }, 1000 * 3)
   }
 
-  function uploadChunk(chunk: Blob) {
-    const file = new File([chunk], `recording_chunk_${new Date().getTime()}.webm`, {
-      type: 'video/webm'
-    })
+  function addRecordingChunk(chunk: any) {
+    recordingChunks.value.push(chunk)
+  }
 
-    useFileUploader()
-      .uploadFile(file)
-      .then((response) => {
-        //
+  function uploadRecordingChunk({ blob, timestamp }: { blob: Blob; timestamp: string }) {
+    return new Promise<void>((resolve) => {
+      isUploading.value = true
+
+      const file = new File([blob], `recording_chunk_${timestamp}.webm`, {
+        type: 'video/webm; codecs=vp8'
       })
+
+      useFileUploader()
+        .uploadFile(file)
+        .then((response: any) => {
+          acknowledgeRecordingChunk({
+            file_key: response.key,
+            file_name: file.name
+          })
+          resolve()
+          isUploading.value = false
+        })
+        .catch(() => {
+          isUploading.value = false
+        })
+    })
   }
 
-  function acknowledgeRecordingChunk() {
-    axios.post(`${import.meta.env.VITE_BACKEND_URL}/api/`)
+  function acknowledgeRecordingChunk(payload: { file_key: string; file_name: string }) {
+    return axios.post(
+      `${import.meta.env.VITE_BACKEND_URL}/api/sessions/${sessionStore().currentSession
+        ?.session_id}/acknowledge_recording_chunk`,
+      payload
+    )
   }
+
+  function compileRecording() {
+    return axios.post(
+      `${import.meta.env.VITE_BACKEND_URL}/api/sessions/${sessionStore().currentSession
+        ?.session_id}/compile_recording_chunks`
+    )
+  }
+
+  async function stopRecording() {
+    use_session_recorder.setRecordingStatus(SessionRecordingStatus.Stopping)
+
+    recorder.value.stopRecording().then(async () => {
+      addRecordingChunk({ blob: await recorder.value.getBlob(), timestamp: new Date().getTime() })
+
+      recorder.value.destroy()
+      recorder.value = null
+    })
+
+    stopCurrentStream()
+  }
+
+  function stopCurrentStream() {
+    if (stream.value) {
+      stream.value.getTracks().map((track) => {
+        track.stop()
+      })
+      stream.value = null
+    }
+
+    if (videoStreamMerger.value) {
+      videoStreamMerger.value.stop()
+      videoStreamMerger.value.destroy()
+    }
+  }
+
+  watch(
+    () => [
+      videoStreamMerger.value?.result,
+      videoRoomStore().webrtc?.mainHandle?.audioStream?.merger?.result
+    ],
+    () => {
+      if (
+        videoStreamMerger.value?.result &&
+        videoRoomStore().webrtc?.mainHandle?.audioStream?.merger?.result
+      ) {
+        const _stream = videoRoomStore().webrtc?.mainHandle.audioStream?.merger?.result
+        videoStreamMerger.value.addStream(_stream, {})
+
+        if (originalAudioStream.value) {
+          videoStreamMerger.value.removeStream(originalAudioStream.value)
+        }
+
+        originalAudioStream.value = _stream
+      }
+    }
+  )
+
+  watch(() => [videoRoomStore().webrtc?.mediaDeviceManager?.isMicrophoneEnabled, originalAudioStream.value], () => {
+    originalAudioStream.value?.getAudioTracks().forEach((track: any) => track.enabled = videoRoomStore().webrtc?.mediaDeviceManager?.isMicrophoneEnabled);
+  }, { immediate: true })
 
   return {
-    startRecording
+    startRecording,
+    compileRecording,
+    stopRecording,
+    ...use_session_recorder,
+    recordingChunks,
+    recorder,
   }
 })

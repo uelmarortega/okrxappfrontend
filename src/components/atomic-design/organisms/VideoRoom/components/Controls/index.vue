@@ -32,6 +32,9 @@
           </div>
         </button>
       </div>
+      <div>
+        <Recorder />
+      </div>
     </div>
     <div class="flex items-center">
       <div>
@@ -55,6 +58,10 @@ import type { VideoRoom } from '@/types/VideoRoom/VideoRoom'
 // import FullScreenIcon from '@/components/atomic-design/atoms/icons/videoRoom/FullScreen.vue'
 import ChatIcon from '@/components/atomic-design/atoms/icons/videoRoom/Chat.vue'
 
+// stores
+import { huddleStore } from '@/stores/huddle/huddle'
+import { chatStore } from '@/stores/chat/chat'
+
 // relative components
 import Audio from './components/Audio/index.vue'
 import Video from './components/Video/index.vue'
@@ -62,8 +69,7 @@ import ScreenShare from './components/ScreenShare/index.vue'
 import Encouragement from './components/Encouragement/index.vue'
 import MinimizedFloatingVideoFeed from './components/MinimizedFloatingVideoFeed/index.vue'
 import ControlView from './components/ControlView.vue'
-import { huddleStore } from '@/stores/huddle/huddle'
-import { chatStore } from '@/stores/chat/chat'
+import Recorder from './components/Recorder.vue'
 
 const props = defineProps({
   videoRoom: {

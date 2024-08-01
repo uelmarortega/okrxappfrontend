@@ -189,7 +189,7 @@ import {
   faFileLines as faFileLinesSolid,
   faChartNetwork as faChartNetworkSolid,
   faChartUser as faChartUserSolid,
-  faCameraCircle as faCameraCircle,
+  faCameraCircle as faCameraCircleSolid,
   faPaperPlane as faPaperPlane,
   faPaperPlane as faPaperPlaneSolid,
   faChevronDown as faChevronDownSolid,
@@ -221,7 +221,9 @@ import {
   faCrown as faCrownSolid,
   faCircleEllipsis as faCircleEllipsisSolid,
   faCalendarLinesPen as faCalendarLinesPenSolid,
-  faImage as faImageSolid
+  faImage as faImageSolid,
+  faRecordVinyl as faRecordVinylSolid,
+  faCircle as faCircleSolid,
 } from '@fortawesome/pro-solid-svg-icons'
 
 import {
@@ -375,7 +377,7 @@ library.add(
   faArrowRotateLeft,
   faChartUserSolid,
   faCommentsQuestionDuotone,
-  faCameraCircle,
+  faCameraCircleSolid,
   faPaperPlane,
   faPaperPlaneSolid,
   faChevronDownSolid,
@@ -461,7 +463,9 @@ library.add(
   faCircleEllipsis,
   faCircleEllipsisSolid,
   faCalendarLinesPenSolid,
-  faImageSolid
+  faImageSolid,
+  faRecordVinylSolid,
+  faCircleSolid
 )
 
 export default {

@@ -1,4 +1,5 @@
 import type Model from '@/enum/modules/Model'
+import type SessionRecordingStatus from '@/enum/modules/session/SessionRecordingStatus'
 import type SessionStatus from '@/enum/modules/session/SessionStatus'
 
 type Session = {
@@ -10,6 +11,8 @@ type Session = {
   stopped_by?: number
 
   status: SessionStatus
+  recording_status: SessionRecordingStatus
+  last_recorded_by?: number
 
   started_at: string
   ended_at: string
