@@ -84,11 +84,35 @@ export const useDateFormatter = () => {
     }
   }
 
+  const convertSecondsToHours = (seconds: number, errorMessage: string = "--"): string => {
+    try {
+      if (isNaN(seconds) || seconds < 0) {
+        throw new Error(errorMessage);
+      }
+
+      const hours = Math.floor(seconds / 3600);
+
+      return `${hours} hr${hours !== 1 ? 's' : ''}`;
+    } catch (error) {
+      return errorMessage;
+    }
+  };
+
+  const formatUnixTimestamp = (timestamp: number, dateFormat: string = 'h:mm a', errorMessage: string = "--"): string => {
+    try {
+      return format(new Date(timestamp * 1000), dateFormat);
+    } catch (error) {
+      return errorMessage;
+    }
+  };
+
   return {
     formatDate,
     formatDateTime,
     humanReadable,
     humanReadableTimeString,
-    humanReadableTimeStringV2
+    humanReadableTimeStringV2,
+    convertSecondsToHours,
+    formatUnixTimestamp,
   }
 }
