@@ -32,7 +32,7 @@
 
           <div class="pt-5">
             <Snapshot v-if="view == 'screen_snapshots'" :oneOnOne="oneOnOne" :form="query" :activities="activities"
-              :perDayProductivities="perDayProductivities" :isLoading="isLoading" />
+              :isLoading="isLoading" />
             <Application v-if="view == 'applications'" :oneOnOne="oneOnOne" :form="form" :activities="activities" />
             <Website v-if="view == 'websites'" :oneOnOne="oneOnOne" :form="form" :activities="activities" />
             <Keystroke v-if="view == 'keystrokes'" :oneOnOne="oneOnOne" :form="form" :activities="activities" />
@@ -80,7 +80,7 @@ const props = defineProps({
 const view = ref('user_activity_summary')
 const isLoading = ref(false)
 const activities = ref({}) // overall activities
-const perDayProductivities = ref([])
+
 
 const hoursWorked = computed(() => productivityStore().userProductivity?.time_worked)
 const idledTime = computed(() => productivityStore().userProductivity?.idle)
@@ -119,23 +119,14 @@ const navItems = [
   { label: 'Keystrokes', view: 'keystrokes' },
 ]
 
-
-function fetchPerDayProductivity() {
-  productivityStore().fetchUserDayProductivities({ ...query.value }).then((data: any) => {
-    perDayProductivities.value = data
-  })
-}
-
-
 function fetchProductivity() {
   isLoading.value = true
   productivityStore().fetchUserProductivities({ ...query.value }).then((data: any) => {
     activities.value = data.data
-    isLoading.value = false
-  })
 
-  nextTick(() => {
-    fetchPerDayProductivity()
+    setTimeout(() => {
+      isLoading.value = false
+    }, 1000);
   })
 }
 

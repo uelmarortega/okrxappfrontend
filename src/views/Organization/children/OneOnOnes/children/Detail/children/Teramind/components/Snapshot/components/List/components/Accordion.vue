@@ -14,7 +14,7 @@
 </template>
 
 <script setup>
-import { ref, watch, watchEffect } from 'vue'
+import { ref, watch } from 'vue'
 
 const props = defineProps({
   activities: {

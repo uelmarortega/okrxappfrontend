@@ -1,17 +1,23 @@
 <template>
   <div>
-    <!-- @vue-ignore -->
     <Snapshot :oneOnOne="oneOnOne" :form="form" :activities="activities" :perDayProductivities="perDayProductivities"
-      :oneOnOneUser="member" :isLoading="isLoading" />
+      :oneOnOneUser="member" :isLoading="isLoading" v-if="perDayProductivities.length !== 0" />
+
+    <div v-else class="animate-pulse p-3 mx-auto flex items-center justify-center">
+      <div class="mx-auto p-4">
+        Initializing Snapshots...
+      </div>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
 // npm dependencies
-import { computed, type PropType } from 'vue'
+import { ref, computed, type PropType, onMounted, watch } from 'vue'
 
 // stores
 import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
+import { productivityStore } from '@/stores/teramind/productivity'
 
 // types
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
@@ -33,13 +39,12 @@ const props = defineProps({
     type: Object,
     required: true
   },
-  perDayProductivities: {
-    type: Array,
-  },
   isLoading: {
     type: Boolean
   }
 })
+
+const perDayProductivities = ref([])
 
 const oneOnOneUsers = computed(() =>
   oneOnOneUserStore().entries.filter(
@@ -47,4 +52,19 @@ const oneOnOneUsers = computed(() =>
   )
 )
 const member = computed(() => oneOnOneUsers.value?.find((entry: any) => entry.role === 'member'))
+
+
+function fetchPerDayProductivity() {
+  productivityStore().fetchUserDayProductivities({ ...props.form }).then((data: any) => {
+    perDayProductivities.value = data
+  })
+}
+
+onMounted(() => {
+  fetchPerDayProductivity()
+})
+
+watch(() => props.activities, () => {
+  fetchPerDayProductivity()
+}, { immediate: false })
 </script>
