@@ -1,5 +1,6 @@
 <template>
-  <div v-if="isLoaded && winWinReport" v-permission="useWinWinReport().checkIfAuthCanEdit(winWinReport)"
+  <NotEditablePage v-if="winWinReport?.status === 'completed'" />
+  <div v-else-if="isLoaded && winWinReport" v-permission="useWinWinReport().checkIfAuthCanEdit(winWinReport)"
     possiblyRenderUnableToAccessPage>
     <Update :menus="menuItems" :module-name="moduleName" :module-list="moduleList" :form="form" :title="title"
       @submit="handleSubmit" @delete="handleDelete">
@@ -43,6 +44,7 @@ import Update from '@/components/atomic-design/molecules/Update/index.vue'
 import LoadingIndicator from '@/components/atomic-design/molecules/LoadingIndicator.vue'
 import useWinWinReport from '@/composables/utils/WinWinReport/useWinWinReport'
 import UnableToAccessPage from '@/components/atomic-design/atoms/UnableToAccessPage.vue'
+import NotEditablePage from '@/components/atomic-design/atoms/NotEditablePage.vue'
 
 //store
 import { winWinReportStore } from '@/stores/win_win/win_win_report'
