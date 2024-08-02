@@ -25,12 +25,17 @@
   </div>
 </template>
 <script setup lang="ts">
-// stores
-import useSessionRecorder from '@/composables/pinia/Session/useSessionRecorder';
-import SessionRecordingStatus from '@/enum/modules/session/SessionRecordingStatus';
-import { sessionStore } from '@/stores/session/session';
-import { sessionRecorderStore } from '@/stores/session/session_recorder';
+// npm dependencies
 import { computed, onMounted, ref } from 'vue';
+
+// composables
+import useSessionRecorder from '@/composables/pinia/Session/useSessionRecorder';
+
+// enums
+import SessionRecordingStatus from '@/enum/modules/session/SessionRecordingStatus';
+
+// stores
+import { sessionRecorderStore } from '@/stores/session/session_recorder';
 
 // refs
 const isBusy = ref(false);
@@ -50,7 +55,6 @@ const recordingBtnColor = computed(() => {
 
   return
 })
-
 const recordingBtnTooltip = computed(() => {
   switch (sessionRecorderStore().recordingStatus) {
     case 'pending':
@@ -83,11 +87,8 @@ function toggleRecord() {
 }
 
 onMounted(() => {
-  console.log(sessionRecorderStore().recorder)
-  console.log(sessionRecorderStore().recordingStatus)
   if (sessionRecorderStore().recordingStatus != SessionRecordingStatus.Pending && sessionRecorderStore().recorder == null) {
     // put recording back to pending if the recorder has not been initiated yet
-    console.log("update the status")
     useSessionRecorder().setRecordingStatus(SessionRecordingStatus.Pending)
   }
 })
