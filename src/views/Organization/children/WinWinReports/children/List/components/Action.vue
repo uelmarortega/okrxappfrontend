@@ -64,7 +64,7 @@ const emits = defineEmits(['removed'])
 
 // computed
 const isOptionsVisible = computed(() => isAbleToEdit.value || isAbleToDelete.value)
-const isAbleToEdit = computed(() => useWinWinReport().checkIfAuthCanEdit(props.winWinReport))
+const isAbleToEdit = computed(() => useWinWinReport().checkIfAuthCanEdit(props.winWinReport) && props.winWinReport.status !== 'completed')
 const isAbleToDelete = computed(() => useWinWinReport().checkIfAuthCanDelete(props.winWinReport))
 
 // methods
