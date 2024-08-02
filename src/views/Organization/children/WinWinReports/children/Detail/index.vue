@@ -23,7 +23,7 @@
                       <SessionTimer class="mr-3" />
                       <CompleteWinWinVue class="mr-2" :win-win-report="winWinReport" />
                       <div>
-                        <Button v-if="useWinWinReport().checkIfAuthCanEdit(winWinReport)"
+                        <Button v-if="useWinWinReport().checkIfAuthCanEdit(winWinReport) && winWinReport.status !== 'completed'"
                           :to="{ name: 'win_win_reports.edit', params: { win_win_report_id: winWinReport.win_win_report_id } }"
                           variant="light" class="mr-2">
                           <Fa :icon="['fal', 'pen']" class="mr-2" />
