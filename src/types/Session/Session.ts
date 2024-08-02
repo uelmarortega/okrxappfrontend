@@ -12,6 +12,7 @@ type Session = {
 
   status: SessionStatus
   recording_status: SessionRecordingStatus
+  video_recording_url: string
   last_recorded_by?: number
 
   started_at: string

@@ -13,6 +13,7 @@ import useSessionRecorder from '@/composables/pinia/Session/useSessionRecorder'
 import SessionRecordingStatus from '@/enum/modules/session/SessionRecordingStatus'
 
 export const sessionRecorderStore = defineStore('session_recorder', () => {
+  const currentSessionId = ref()
   const recorder = ref()
   const stream = ref<MediaStream | null>()
   const recordingChunks = ref<Array<any>>([])
@@ -24,41 +25,48 @@ export const sessionRecorderStore = defineStore('session_recorder', () => {
   const recording_interval_in_seconds = 10
 
   function startRecording() {
+    currentSessionId.value = sessionStore().currentSession?.session_id
+    use_session_recorder.setSessionId(currentSessionId.value)
+
     return new Promise<void>((resolve, reject) => {
-      use_session_recorder.setRecordingStatus('pending')
-      .then(() => {
-        captureScreen().then(() => {
-          use_session_recorder.setRecordingStatus('recording')
-
-          recorder.value = createRecorder(videoStreamMerger.value.result)
-          recorder.value.startRecording().then(() => {
-            resolve()
-          })
-
-          const recording_interval = setInterval(() => {
-            if (use_session_recorder.recordingStatus.value == SessionRecordingStatus.Recording) {
-              const _recorder = recorder.value
-              recorder.value.stopRecording().then(async () => {
-                addRecordingChunk({
-                  blob: await _recorder.getBlob(),
-                  timestamp: new Date().getTime()
-                })
-
-                _recorder.destroy()
-              })
+      use_session_recorder
+        .setRecordingStatus('pending')
+        .then(() => {
+          captureScreen()
+            .then(() => {
+              use_session_recorder.setRecordingStatus('recording')
 
               recorder.value = createRecorder(videoStreamMerger.value.result)
-              recorder.value.startRecording()
-            } else {
-              clearInterval(recording_interval)
-            }
-          }, 1000 * recording_interval_in_seconds)
+              recorder.value.startRecording().then(() => {
+                resolve()
+              })
 
-          startUploadInterval()
+              const recording_interval = setInterval(() => {
+                if (
+                  use_session_recorder.recordingStatus.value == SessionRecordingStatus.Recording
+                ) {
+                  const _recorder = recorder.value
+                  recorder.value.stopRecording().then(async () => {
+                    addRecordingChunk({
+                      blob: await _recorder.getBlob(),
+                      timestamp: new Date().getTime()
+                    })
+
+                    _recorder.destroy()
+                  })
+
+                  recorder.value = createRecorder(videoStreamMerger.value.result)
+                  recorder.value.startRecording()
+                } else {
+                  clearInterval(recording_interval)
+                }
+              }, 1000 * recording_interval_in_seconds)
+
+              startUploadInterval()
+            })
+            .catch(reject)
         })
         .catch(reject)
-      })
-      .catch(reject)
     })
   }
 
@@ -118,18 +126,20 @@ export const sessionRecorderStore = defineStore('session_recorder', () => {
   function startUploadInterval() {
     clearInterval(uploadInterval.value)
     uploadInterval.value = setInterval(() => {
-      console.log('interval initiated')
       if (!isUploading.value && recordingChunks.value.length > 0) {
-        console.log('proceeding to upload chunk')
         const recording_chunk = recordingChunks.value[0]
         uploadRecordingChunk(recording_chunk).then(() => {
           recordingChunks.value = recordingChunks.value.filter(
             (chunk) => chunk.timestamp != recording_chunk.timestamp
           )
 
-          if (use_session_recorder.recordingStatus.value == SessionRecordingStatus.Stopping && recordingChunks.value.length == 0) {
+          if (
+            use_session_recorder.recordingStatus.value == SessionRecordingStatus.Stopping &&
+            recordingChunks.value.length == 0
+          ) {
             clearInterval(uploadInterval.value)
             use_session_recorder.setRecordingStatus(SessionRecordingStatus.Pending)
+            recorder.value = null
           }
         })
       }
@@ -166,16 +176,18 @@ export const sessionRecorderStore = defineStore('session_recorder', () => {
 
   function acknowledgeRecordingChunk(payload: { file_key: string; file_name: string }) {
     return axios.post(
-      `${import.meta.env.VITE_BACKEND_URL}/api/sessions/${sessionStore().currentSession
-        ?.session_id}/acknowledge_recording_chunk`,
+      `${import.meta.env.VITE_BACKEND_URL}/api/sessions/${
+        currentSessionId.value
+      }/acknowledge_recording_chunk`,
       payload
     )
   }
 
   function compileRecording() {
     return axios.post(
-      `${import.meta.env.VITE_BACKEND_URL}/api/sessions/${sessionStore().currentSession
-        ?.session_id}/compile_recording_chunks`
+      `${import.meta.env.VITE_BACKEND_URL}/api/sessions/${
+        currentSessionId.value
+      }/compile_recording_chunks`
     )
   }
 
@@ -186,7 +198,6 @@ export const sessionRecorderStore = defineStore('session_recorder', () => {
       addRecordingChunk({ blob: await recorder.value.getBlob(), timestamp: new Date().getTime() })
 
       recorder.value.destroy()
-      recorder.value = null
     })
 
     stopCurrentStream()
@@ -228,9 +239,21 @@ export const sessionRecorderStore = defineStore('session_recorder', () => {
     }
   )
 
-  watch(() => [videoRoomStore().webrtc?.mediaDeviceManager?.isMicrophoneEnabled, originalAudioStream.value], () => {
-    originalAudioStream.value?.getAudioTracks().forEach((track: any) => track.enabled = videoRoomStore().webrtc?.mediaDeviceManager?.isMicrophoneEnabled);
-  }, { immediate: true })
+  watch(
+    () => [
+      videoRoomStore().webrtc?.mediaDeviceManager?.isMicrophoneEnabled,
+      originalAudioStream.value
+    ],
+    () => {
+      originalAudioStream.value
+        ?.getAudioTracks()
+        .forEach(
+          (track: any) =>
+            (track.enabled = videoRoomStore().webrtc?.mediaDeviceManager?.isMicrophoneEnabled)
+        )
+    },
+    { immediate: true }
+  )
 
   return {
     startRecording,
@@ -238,6 +261,6 @@ export const sessionRecorderStore = defineStore('session_recorder', () => {
     stopRecording,
     ...use_session_recorder,
     recordingChunks,
-    recorder,
+    recorder
   }
 })
