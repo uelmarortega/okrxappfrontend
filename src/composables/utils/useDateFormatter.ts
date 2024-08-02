@@ -92,6 +92,11 @@ export const useDateFormatter = () => {
 
       const hours = Math.floor(seconds / 3600);
 
+      // Explicitly handle the case when hours are 0
+      if (hours === 0) {
+        return "0 hr";
+      }
+
       return `${hours} hr${hours !== 1 ? 's' : ''}`;
     } catch (error) {
       return errorMessage;

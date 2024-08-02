@@ -1,0 +1,259 @@
+<template>
+  <div class="relative">
+    <div v-if="isLoadingActivity" class="animate-pulse p-3 mx-auto flex items-center justify-center">
+      <div class="mx-auto p-4">
+        <span>
+          <Spinner size="10" class="inline-block mr-2" />
+        </span>
+        Loading...
+      </div>
+    </div>
+
+    <Accordion class="grouped-collapsed mb-3" @collapsed="setContent" :activities="activities"
+      v-if="!isLoadingActivity && userActivities.length !== 0">
+      <template v-slot:header>
+
+        <table ref="table" class="table-auto w-full">
+          <thead class="border-b">
+            <tr class="bg-gray-100 text-center th:border-r">
+              <th class="px-4 py-2 text-gray-700 text-left border-r font-bold text-base w-[200px]">
+                Employee
+              </th>
+              <th class="px-4 py-2 text-gray-700 text-left border-r font-bold text-base w-[130px]">
+                Hours Worked
+              </th>
+              <th class="px-4 py-2 text-gray-700 text-left border-r font-bold text-base w-[80px]">
+                Active
+              </th>
+              <th class="px-4 py-2 text-gray-700 text-left border-r font-bold text-base w-[80px]">
+                Idle
+              </th>
+              <th class="px-4 py-2 text-gray-700 text-left  font-bold text-base ">
+                Activity
+              </th>
+              <th class="px-4 py-2 text-gray-700 text-left  font-bold text-base">
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-b hover:bg-gray-100 relative">
+              <td class="border-b text-base py-2 px-4">
+                <OneOnOneParticipants :oneOnOne="oneOnOne" :role="'member'" />
+              </td>
+              <td class="border-b text-base py-2 px-4">
+                <p class="whitespace-nowrap font-semibold">
+                  {{ hoursWorked }}
+                </p>
+              </td>
+              <td class="border-b text-base py-2 px-4">
+                <p class="whitespace-nowrap font-semibold">
+                  {{ activeWorked }}
+                </p>
+              </td>
+              <td class="border-b text-base py-2 px-4">
+                <p class="whitespace-nowrap font-semibold">
+                  {{ idledTime }}
+                </p>
+              </td>
+              <td class="border-b text-base py-2 px-4 w-[80px]">
+                <p class="whitespace-nowrap font-bold" :class="`text-${progression}`">
+                  {{ activityRatePercentage }}
+                </p>
+              </td>
+              <td class="text-base py-2 px-4 flex items-center justify-between">
+                <div class="whitespace-nowrap mr-auto">
+                  <BarGraph :activities="activities" :item="userActivities[0]" :activityType="'Average'" />
+                </div>
+                <Fa :icon="['fal', 'chevron-down']" :class="{ 'fa-rotate-180': showContent }"
+                  class="fa-lg cursor-pointer" />
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </template>
+      <template v-slot:body>
+        <PerfectScrollbar ref="scrollbar" :options="{ wheelPropagation: false }"
+          class="w-full max-h-[400px] top-full translate-y-[1px]">
+
+          <div class="py-4">
+            <!-- @vue-ignore -->
+            <div v-for="(item, index) in userActivities.slice(1)" :key="index">
+              <table ref="table" class="table-auto w-full">
+                <tbody>
+                  <tr
+                    :class="['hover:bg-gray-50 relative', index === userActivities.slice(1).length - 1 ? '' : 'border-b hover:bg-gray-100']">
+                    <td class=" text-base py-2 px-4 w-[200px]">
+
+                      <div class="flex items-center space-x-2 justify-start ml-10">
+                        <div class="member">
+                          <UserAvatar :id="member.one_on_one_user_id"
+                            class="rounded-full hover:ring-2 hover:ring-green-300" :size="32" :user="user" v-tippy="{
+      content: `<span class='capitalize text-sm'>${user.profile?.full_name} </br>(Member) </span>`,
+      placement: 'top'
+    }" />
+                        </div>
+                        <div class="date font-semibold text-base"> {{ formatDate(item.agent.timestamp_ex) }}</div>
+                      </div>
+                    </td>
+                    <td class="text-base py-2 px-4 w-[130px]">
+                      <p class="whitespace-nowrap font-semibold">
+                        {{ useDateFormatter().convertSecondsToHours(item.worked) }}
+                      </p>
+                    </td>
+                    <td class="text-base py-2 px-4 w-[80px]">
+                      <p class="whitespace-nowrap font-semibold">
+                        {{ useDateFormatter().convertSecondsToHours(item.active) }}
+                      </p>
+                    </td>
+                    <td class="text-base py-2 px-4 w-[80px]">
+                      <p class="whitespace-nowrap font-semibold">
+                        {{ useDateFormatter().convertSecondsToHours(item.idle) }}
+                      </p>
+                    </td>
+                    <td class="text-base py-2 px-4 w-[80px]">
+                      <p class="whitespace-nowrap font-bold" :class="`text-${progression}`">
+                        {{ activityRatePerDay(item.score) }}
+                      </p>
+                    </td>
+                    <td class="text-base py-2 px-4 flex items-center justify-between">
+                      <BarGraph :activities="activities" :item="item" :activityType="'Daily'" />
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </PerfectScrollbar>
+      </template>
+    </Accordion>
+  </div>
+</template>
+
+<script setup lang="ts">
+// npm dependencies
+import { ref, computed, type PropType, watch } from 'vue'
+import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
+import { format } from 'date-fns'
+import { Spinner } from 'flowbite-vue';
+
+// stores
+import { userActivityStore } from '@/stores/teramind/user_activity'
+import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
+import { userStore } from '@/stores/user'
+
+// composables
+import { useDateFormatter } from '@/composables/utils/useDateFormatter'
+
+// types
+import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
+import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
+
+// relative components
+import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
+import Accordion from './components/Accordion.vue'
+import BarGraph from './components/BarGraph.vue'
+import OneOnOneParticipants from '../../../../../List/components/OneOnOneParticipants/index.vue'
+
+const props = defineProps({
+  oneOnOne: {
+    type: Object as PropType<OneOnOne>,
+    required: true
+  },
+  form: {
+    type: Object,
+    required: true
+  },
+  activities: {
+    type: Object,
+    required: true
+  },
+  isLoading: {
+    type: Boolean
+  }
+})
+
+const perDayProductivities = ref(null)
+
+const isLoadingActivity = ref(false)
+const showContent = ref(false)
+
+
+const oneOnOneUsers = computed(() =>
+  oneOnOneUserStore().entries.filter(
+    (entry: OneOnOneUser) => entry.one_on_one_id === props.oneOnOne.one_on_one_id
+  )
+)
+
+const member = computed(() => oneOnOneUsers.value?.find((entry: any) => entry.role === 'member'))
+
+const user = computed(() =>
+  userStore().entries.find((i: any) => i.user_id == member.value.user_id)
+)
+
+
+const activityRate = computed(() => props.activities.activity)
+const activityRatePercentage = computed(() => {
+  if (props.activities.activity) {
+    return `${props.activities.activity.toFixed(1)}%`
+  } else {
+    return `${0}%`
+  }
+}
+)
+const userActivities = computed(() => userActivityStore().userActivities)
+const idledTime = computed(() => useDateFormatter().convertSecondsToHours(props.activities.idle))
+const hoursWorked = computed(() => useDateFormatter().convertSecondsToHours(props.activities.time_worked))
+const activeWorked = computed(() => useDateFormatter().convertSecondsToHours(props.activities.active))
+
+const progression = computed(() => {
+  const toleranceFrom = 80;
+  const toleranceTo = 50;
+  let color = null
+  if (activityRate.value < toleranceTo) {
+    color = 'danger';
+  } else if (activityRate.value >= toleranceTo && activityRate.value < toleranceFrom) {
+    color = 'warning';
+  } else if (activityRate.value >= toleranceFrom && activityRate.value <= 100) {
+    color = 'success';
+  }
+  return color
+});
+
+const formatDate = (timestamp: number) => {
+
+  const date = new Date(timestamp * 1000);
+  const formattedDate = format(date, 'dd MMMM yyyy')
+  return formattedDate;
+};
+
+
+function setContent(show: boolean) {
+  showContent.value = show
+}
+
+function fetchUserActivities() {
+  isLoadingActivity.value = true
+  userActivityStore().fetchUserActivities({ ...props.form }).then((data: any) => {
+    perDayProductivities.value = data
+    isLoadingActivity.value = false
+  }).catch(() => {
+    isLoadingActivity.value = false
+  })
+}
+
+
+function activityRatePerDay(rate: string) {
+
+  let parsed = parseFloat(rate.replace('%', ''));
+
+  if (parsed) {
+    return `${parsed.toFixed(1)}%`
+  } else {
+    return `${0}%`
+  }
+}
+
+watch(() => props.activities, () => {
+  fetchUserActivities()
+}, { immediate: false })
+</script>

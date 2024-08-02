@@ -52,27 +52,26 @@ const props = defineProps({
     type: String,
     required: true
   },
-  hoursWorked: {
-    type: Number,
-    default: 0,
-  },
-  idleHours: {
-    type: Number,
-    default: 0,
-  },
-  activityPercentage: {
-    type: Number,
-    default: 0,
+  activities: {
+    type: Object,
+    required: true
   },
   isLoading: {
     type: Boolean
   }
 })
 
-const activityRate = computed(() => props.activityPercentage)
-const activityRatePercentage = computed(() => `${props.activityPercentage.toFixed(2)}%`)
-const idledTime = computed(() => useDateFormatter().convertSecondsToHours(props.idleHours))
-const hoursWorked = computed(() => useDateFormatter().convertSecondsToHours(props.hoursWorked))
+const activityRate = computed(() => props.activities.activity)
+const activityRatePercentage = computed(() => {
+  if (props.activities.activity) {
+    return `${props.activities.activity.toFixed(1)}%`
+  } else {
+    return `${0}%`
+  }
+}
+)
+const idledTime = computed(() => useDateFormatter().convertSecondsToHours(props.activities.idle))
+const hoursWorked = computed(() => useDateFormatter().convertSecondsToHours(props.activities.time_worked))
 
 const progression = computed(() => {
   const toleranceFrom = 80;

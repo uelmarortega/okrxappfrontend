@@ -22,15 +22,17 @@
           </div>
 
           <div class="pt-5 flex items-center space-x-3">
-            <StatisticOverview :label="'Hours Worked'" :subInfo="'worked'" :hoursWorked="hoursWorked"
+            <StatisticOverview :label="'Hours Worked'" :subInfo="'worked'" :activities="activities"
               :isLoading="isLoading" />
-            <StatisticOverview :label="'Idle Time'" :subInfo="'idle'" :idle-hours="idledTime" :isLoading="isLoading" />
-            <StatisticOverview :label="'Activity'" :subInfo="'activity'" :activity-percentage="activityRate"
+            <StatisticOverview :label="'Idle Time'" :subInfo="'idle'" :activities="activities" :isLoading="isLoading" />
+            <StatisticOverview :label="'Activity'" :subInfo="'activity'" :activities="activities"
               :isLoading="isLoading" />
           </div>
 
 
           <div class="pt-5">
+            <UserActivity v-if="view == 'user_activity_summary'" :oneOnOne="oneOnOne" :form="query"
+              :activities="activities" :isLoading="isLoading" />
             <Snapshot v-if="view == 'screen_snapshots'" :oneOnOne="oneOnOne" :form="query" :activities="activities"
               :isLoading="isLoading" />
             <Application v-if="view == 'applications'" :oneOnOne="oneOnOne" :form="form" :activities="activities" />
@@ -64,6 +66,7 @@ import Application from './components/Application/index.vue'
 import Website from './components/Website/index.vue'
 import Keystroke from './components/Keystroke/index.vue'
 import Snapshot from './components/Snapshot/index.vue'
+import UserActivity from './components/UserActivity/index.vue'
 import StatisticOverview from './components/StatisticOverview.vue'
 
 // common components
@@ -80,11 +83,6 @@ const props = defineProps({
 const view = ref('user_activity_summary')
 const isLoading = ref(false)
 const activities = ref({}) // overall activities
-
-
-const hoursWorked = computed(() => productivityStore().userProductivity?.time_worked)
-const idledTime = computed(() => productivityStore().userProductivity?.idle)
-const activityRate = computed(() => productivityStore().userProductivity?.activity)
 
 const oneOnOneUsers = computed<OneOnOneUser[]>(() =>
   oneOnOneUserStore().entries.filter(

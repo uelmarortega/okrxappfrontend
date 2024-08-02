@@ -2,8 +2,13 @@
   <div>
     <Snapshot :oneOnOne="oneOnOne" :form="form" :activities="activities" :perDayProductivities="perDayProductivities"
       :oneOnOneUser="member" :isLoading="isLoading" v-if="perDayProductivities.length !== 0" />
-
-    <div v-else class="animate-pulse p-3 mx-auto flex items-center justify-center">
+    <div v-else-if="perDayProductivities.length === 0 && !isLoaded"
+      class="text-gray-500 pt-4 flex items-center justify-center">
+      <div class="mx-auto p-4">
+        No results found
+      </div>
+    </div>
+    <div v-else-if="isLoaded" class="animate-pulse p-3 mx-auto flex items-center justify-center">
       <div class="mx-auto p-4">
         Initializing Snapshots...
       </div>
@@ -13,7 +18,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed, type PropType, onMounted, watch } from 'vue'
+import { ref, computed, type PropType, watch } from 'vue'
 
 // stores
 import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
@@ -51,20 +56,20 @@ const oneOnOneUsers = computed(() =>
     (entry: OneOnOneUser) => entry.one_on_one_id === props.oneOnOne.one_on_one_id
   )
 )
-const member = computed(() => oneOnOneUsers.value?.find((entry: any) => entry.role === 'member'))
 
+
+const member = computed(() => oneOnOneUsers.value?.find((entry: any) => entry.role === 'member'))
+const isLoaded = ref(false)
 
 function fetchPerDayProductivity() {
+  isLoaded.value = true
   productivityStore().fetchUserDayProductivities({ ...props.form }).then((data: any) => {
     perDayProductivities.value = data
+    isLoaded.value = false
   })
 }
 
-onMounted(() => {
-  fetchPerDayProductivity()
-})
-
 watch(() => props.activities, () => {
   fetchPerDayProductivity()
-}, { immediate: false })
+}, { immediate: true })
 </script>
