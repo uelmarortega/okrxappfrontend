@@ -54,6 +54,7 @@ let firstActiveHour = 0;
 
 onMounted(async () => {
   // Find the first active hour from the activities
+  // @ts-ignore
   firstActiveHour = Math.floor(Math.min(...props.item.bars.activityBar.entries.map(entry => entry.s)) / 3600);
 
   // Generate hours from the first active hour to 23

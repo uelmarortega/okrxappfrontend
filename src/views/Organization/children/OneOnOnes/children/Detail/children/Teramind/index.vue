@@ -71,7 +71,7 @@ import StatisticOverview from './components/StatisticOverview.vue'
 
 // common components
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue';
-import AdvancedDatePicker from '@/components/atomic-design/molecules/AdvancedDatePicker.vue';
+import AdvancedDatePicker from './components/AdvancedDatepicker.vue';
 
 const props = defineProps({
   oneOnOne: {

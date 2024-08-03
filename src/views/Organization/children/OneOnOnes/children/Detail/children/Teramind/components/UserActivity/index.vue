@@ -86,6 +86,7 @@
 
                       <div class="flex items-center space-x-2 justify-start ml-10">
                         <div class="member">
+                          <!-- @vue-ignore -->
                           <UserAvatar :id="member.one_on_one_user_id"
                             class="rounded-full hover:ring-2 hover:ring-green-300" :size="32" :user="user" v-tippy="{
       content: `<span class='capitalize text-sm'>${user.profile?.full_name} </br>(Member) </span>`,
@@ -97,17 +98,17 @@
                     </td>
                     <td class="text-base py-2 px-4 w-[130px]">
                       <p class="whitespace-nowrap font-semibold">
-                        {{ useDateFormatter().convertSecondsToHours(item.worked) }}
+                        {{ useDateFormatter().convertSecondsToHoursWithMinutes(item.worked) }}
                       </p>
                     </td>
                     <td class="text-base py-2 px-4 w-[80px]">
                       <p class="whitespace-nowrap font-semibold">
-                        {{ useDateFormatter().convertSecondsToHours(item.active) }}
+                        {{ useDateFormatter().convertSecondsToHoursWithMinutes(item.active) }}
                       </p>
                     </td>
                     <td class="text-base py-2 px-4 w-[80px]">
                       <p class="whitespace-nowrap font-semibold">
-                        {{ useDateFormatter().convertSecondsToHours(item.idle) }}
+                        {{ useDateFormatter().convertSecondsToHoursWithMinutes(item.idle) }}
                       </p>
                     </td>
                     <td class="text-base py-2 px-4 w-[80px]">
@@ -126,6 +127,12 @@
         </PerfectScrollbar>
       </template>
     </Accordion>
+
+    <div v-if="isLoaded && userActivities.length === 0" class="text-gray-500 pt-4 flex items-center justify-center">
+      <div class="mx-auto p-4">
+        No results found
+      </div>
+    </div>
   </div>
 </template>
 
@@ -176,7 +183,7 @@ const perDayProductivities = ref(null)
 
 const isLoadingActivity = ref(false)
 const showContent = ref(false)
-
+const isLoaded = ref(false)
 
 const oneOnOneUsers = computed(() =>
   oneOnOneUserStore().entries.filter(
@@ -187,6 +194,7 @@ const oneOnOneUsers = computed(() =>
 const member = computed(() => oneOnOneUsers.value?.find((entry: any) => entry.role === 'member'))
 
 const user = computed(() =>
+  // @ts-ignore
   userStore().entries.find((i: any) => i.user_id == member.value.user_id)
 )
 
@@ -201,9 +209,9 @@ const activityRatePercentage = computed(() => {
 }
 )
 const userActivities = computed(() => userActivityStore().userActivities)
-const idledTime = computed(() => useDateFormatter().convertSecondsToHours(props.activities.idle))
-const hoursWorked = computed(() => useDateFormatter().convertSecondsToHours(props.activities.time_worked))
-const activeWorked = computed(() => useDateFormatter().convertSecondsToHours(props.activities.active))
+const idledTime = computed(() => useDateFormatter().convertSecondsToHoursWithMinutes(props.activities.idle))
+const hoursWorked = computed(() => useDateFormatter().convertSecondsToHoursWithMinutes(props.activities.time_worked))
+const activeWorked = computed(() => useDateFormatter().convertSecondsToHoursWithMinutes(props.activities.active))
 
 const progression = computed(() => {
   const toleranceFrom = 80;
@@ -236,6 +244,7 @@ function fetchUserActivities() {
   userActivityStore().fetchUserActivities({ ...props.form }).then((data: any) => {
     perDayProductivities.value = data
     isLoadingActivity.value = false
+    isLoaded.value = true
   }).catch(() => {
     isLoadingActivity.value = false
   })
@@ -255,5 +264,6 @@ function activityRatePerDay(rate: string) {
 
 watch(() => props.activities, () => {
   fetchUserActivities()
+  isLoaded.value = false
 }, { immediate: false })
 </script>

@@ -91,7 +91,7 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 // npm dependencies
 import { computed, ref, watch, onMounted, nextTick } from 'vue'
 import { format, startOfWeek, endOfWeek, startOfDay, endOfDay, subDays, startOfMonth, endOfMonth, subMonths } from 'date-fns'
@@ -119,7 +119,7 @@ const emit = defineEmits(['applied', 'view'])
 const datepickerCalendar = ref(null)
 const datepicker = ref(null)
 const isOpen = ref(false)
-const cookieTeramindRange = ref(null)
+const cookieTeramindRange = ref<string | null>(null);
 
 
 const range = ref({
@@ -160,7 +160,7 @@ const currentLabel = computed(() => {
   return selected ? selected.label : '';
 });
 
-const setView = (newView) => {
+const setView = (newView: string) => {
   view.value = newView;
   const now = new Date();
   switch (view.value) {
@@ -200,8 +200,8 @@ const setView = (newView) => {
   emit('view', view.value);
 };
 
-const formatDateParent = (date) => format(date, 'd MMMM yyyy');
-const formatDateSub = (date) => format(date, 'yyyy-MM-dd');
+const formatDateParent = (date: any) => format(date, 'd MMMM yyyy');
+const formatDateSub = (date: any) => format(date, 'yyyy-MM-dd');
 
 
 watch(range, (newRange) => {
@@ -248,20 +248,27 @@ function setCustomDate() {
   // range.value.end = new Date()
 }
 
-function formattedDate(dateString) {
+function formattedDate(dateString: any) {
   const date = new Date(dateString);
   return isNaN(date.getTime()) ? '' : format(date, 'MM/dd/yyyy');
 }
 
-onClickOutside(datepicker, () => (isOpen.value = false, setView(cookieTeramindRange.value)))
-
 onMounted(() => {
-  cookieTeramindRange.value = Cookies.get('teramind_range_type')
 
-  if (cookieTeramindRange.value) {
+  const teramindRangeType = Cookies.get('teramind_range_type');
+  cookieTeramindRange.value = teramindRangeType ?? null;
+
+  if (cookieTeramindRange.value !== null) {
     setView(cookieTeramindRange.value);
   } else {
     setView('this-week') // ensure the default is this-week
   }
 })
+
+onClickOutside(datepicker, () => {
+  isOpen.value = false;
+  if (cookieTeramindRange.value !== null) {
+    setView(cookieTeramindRange.value);
+  }
+});
 </script>

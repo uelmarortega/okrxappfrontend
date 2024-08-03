@@ -85,6 +85,7 @@ export const useDateFormatter = () => {
   }
 
   const convertSecondsToHours = (seconds: number, errorMessage: string = "--"): string => {
+    //sample format 40 hrs
     try {
       if (isNaN(seconds) || seconds < 0) {
         throw new Error(errorMessage);
@@ -103,6 +104,25 @@ export const useDateFormatter = () => {
     }
   };
 
+
+  const convertSecondsToHoursWithMinutes = (seconds: number, errorMessage: string = "--"): string => {
+    //sample format 40:43 
+    try {
+      if (isNaN(seconds) || seconds < 0) {
+        throw new Error(errorMessage);
+      }
+
+      const totalMinutes = Math.floor(seconds / 60);
+      const hours = Math.floor(totalMinutes / 60);
+      const minutes = totalMinutes % 60;
+      return `${hours}:${minutes.toString().padStart(2, '0')}`;
+    } catch (error) {
+      return errorMessage;
+    }
+  };
+
+
+
   const formatUnixTimestamp = (timestamp: number, dateFormat: string = 'h:mm a', errorMessage: string = "--"): string => {
     try {
       return format(new Date(timestamp * 1000), dateFormat);
@@ -118,6 +138,7 @@ export const useDateFormatter = () => {
     humanReadableTimeString,
     humanReadableTimeStringV2,
     convertSecondsToHours,
+    convertSecondsToHoursWithMinutes,
     formatUnixTimestamp,
   }
 }
