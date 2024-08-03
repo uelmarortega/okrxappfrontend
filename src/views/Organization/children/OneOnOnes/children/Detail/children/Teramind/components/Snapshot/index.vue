@@ -1,5 +1,11 @@
 <template>
   <div>
+    <div class="flex">
+      <div>
+        <div class="text-md font-semibold mb-3">Snapshot Activity</div>
+      </div>
+    </div>
+
     <Snapshot :oneOnOne="oneOnOne" :form="form" :activities="activities" :perDayProductivities="perDayProductivities"
       :oneOnOneUser="member" :isLoading="isLoading" v-if="perDayProductivities.length !== 0" />
     <div v-else-if="perDayProductivities.length === 0 && !isLoaded"

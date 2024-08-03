@@ -1,11 +1,5 @@
 <template>
   <div>
-    <div class="flex">
-      <div>
-        <div class="text-md font-semibold mb-3">Snapshot Activity</div>
-      </div>
-    </div>
-
     <div class="relative">
       <!-- Initializing section in absolute due to ranges -->
       <div v-if="isLoading"
