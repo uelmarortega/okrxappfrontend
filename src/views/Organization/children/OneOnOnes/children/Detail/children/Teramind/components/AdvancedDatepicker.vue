@@ -119,7 +119,7 @@ const emit = defineEmits(['applied', 'view'])
 const datepickerCalendar = ref(null)
 const datepicker = ref(null)
 const isOpen = ref(false)
-const cookieTeramindRange = ref<string | null>(null);
+const cookieTeramindRange = ref<string | null>('this-week');
 
 
 const range = ref({
@@ -222,6 +222,7 @@ watch(() => props.form, (newForm) => {
 
 const discard = () => {
   isOpen.value = false;
+  // @ts-ignore
   setView(cookieTeramindRange.value)
 };
 
@@ -262,6 +263,7 @@ onMounted(() => {
     setView(cookieTeramindRange.value);
   } else {
     setView('this-week') // ensure the default is this-week
+    Cookies.set('teramind_range_type', 'this-week', { expires: 365 })
   }
 })
 
