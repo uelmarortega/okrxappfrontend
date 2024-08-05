@@ -73,7 +73,7 @@
           </div>
 
           <VDatePicker ref="datepickerCalendar" class="w-full" v-model.range="range" mode="date"
-            :title-position="titlePosition" :expanded="expanded" @click="setCustomDate" :max-date="maxDate" />
+            :title-position="titlePosition" :expanded="expanded" @click="setCustomDate" />
 
         </div>
 
@@ -128,7 +128,7 @@ const range = ref({
 });
 
 // const minDate = computed(() => startOfDay(range.value.start));
-const maxDate = computed(() => new Date());
+// const maxDate = computed(() => new Date());
 
 const dateFormatString = computed(() => {
   const start = range.value.start;
