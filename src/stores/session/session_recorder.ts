@@ -204,14 +204,6 @@ export const sessionRecorderStore = defineStore('session_recorder', () => {
     )
   }
 
-  function compileRecording() {
-    return axios.post(
-      `${import.meta.env.VITE_BACKEND_URL}/api/sessions/${
-        currentSessionId.value
-      }/compile_recording_chunks`
-    )
-  }
-
   async function stopRecording() {
     use_session_recorder.setRecordingStatus(SessionRecordingStatus.Stopping)
 
@@ -260,25 +252,8 @@ export const sessionRecorderStore = defineStore('session_recorder', () => {
     }
   )
 
-  watch(
-    () => [
-      videoRoomStore().webrtc?.mediaDeviceManager?.isMicrophoneEnabled,
-      originalAudioStream.value
-    ],
-    () => {
-      originalAudioStream.value
-        ?.getAudioTracks()
-        .forEach(
-          (track: any) =>
-            (track.enabled = videoRoomStore().webrtc?.mediaDeviceManager?.isMicrophoneEnabled)
-        )
-    },
-    { immediate: true }
-  )
-
   return {
     startRecording,
-    compileRecording,
     stopRecording,
     ...use_session_recorder,
     recordingChunks,
