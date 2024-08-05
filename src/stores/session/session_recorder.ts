@@ -11,9 +11,12 @@ import { sessionStore } from './session'
 import { videoRoomStore } from '../video_room/video_room'
 import useSessionRecorder from '@/composables/pinia/Session/useSessionRecorder'
 import SessionRecordingStatus from '@/enum/modules/session/SessionRecordingStatus'
+import RemoteFeedType from '@/enum/modules/video_room/RemoteFeedType'
+import type RemoteFeed from '@/lib/WebRtc/Handles/RemoteFeed'
 
 export const sessionRecorderStore = defineStore('session_recorder', () => {
   const currentSessionId = ref()
+  const shouldMergeOtherParticipantsAudio = ref(false)
   const recorder = ref()
   const stream = ref<MediaStream | null>()
   const recordingChunks = ref<Array<any>>([])
@@ -107,6 +110,24 @@ export const sessionRecorderStore = defineStore('session_recorder', () => {
           // detect screenshare ended
           _stream.getVideoTracks()[0].onended = () => {
             stopRecording()
+          }
+
+          shouldMergeOtherParticipantsAudio.value = _stream.getAudioTracks().length == 0
+
+          if (shouldMergeOtherParticipantsAudio.value) {
+            // merge remote stream audio
+            videoRoomStore().webrtc?.remoteFeeds.map((remote_feed) => {
+              if (remote_feed.type == RemoteFeedType.Audio && remote_feed.stream) {
+                videoStreamMerger.value.addStream(remote_feed.stream, {})
+              }
+            })
+
+            videoRoomStore().webrtc?.on('audioAvailable', (remote_feed: RemoteFeed) => {
+              if (remote_feed.type == RemoteFeedType.Audio && remote_feed.stream) {
+                console.log('merge remote audio1', remote_feed);
+                videoStreamMerger.value.addStream(remote_feed.stream, {})
+              }
+            })
           }
         })
         .catch(() => {
