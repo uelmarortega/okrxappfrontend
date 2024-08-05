@@ -3,6 +3,9 @@
     <div class="container" v-if="oneOnOne">
       <div class="text-lg font-semibold mb-5">Teramind Activity</div>
       <div class="mb-5">
+
+        <UnableToAccessTeramind v-if="errorData.isError" />
+
         <div class="content">
           <div class="line-nav flex border-b">
             <div v-for="(item, index) in navItems" :key="index" class="nav-item px-3 py-2 cursor-pointer"
@@ -29,8 +32,7 @@
               :isLoading="isLoading" />
           </div>
 
-
-          <div class="pt-5">
+          <div class="pt-5" v-if="!errorData.isError">
             <UserActivity v-if="view == 'user_activity_summary'" :oneOnOne="oneOnOne" :form="query"
               :activities="activities" :isLoading="isLoading" />
             <Snapshot v-if="view == 'screen_snapshots'" :oneOnOne="oneOnOne" :form="query" :activities="activities"
@@ -72,6 +74,7 @@ import StatisticOverview from './components/StatisticOverview.vue'
 // common components
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue';
 import AdvancedDatePicker from './components/AdvancedDatepicker.vue';
+import UnableToAccessTeramind from './components/UnableToAccessTeramind.vue'
 
 const props = defineProps({
   oneOnOne: {
@@ -83,7 +86,10 @@ const props = defineProps({
 const view = ref('user_activity_summary')
 const isLoading = ref(false)
 const activities = ref({}) // overall activities
-
+const errorData = ref({
+  isError: false,
+  isMsg: ""
+})
 const oneOnOneUsers = computed<OneOnOneUser[]>(() =>
   oneOnOneUserStore().entries.filter(
     (entry: OneOnOneUser) => entry.one_on_one_id === props.oneOnOne.one_on_one_id
@@ -125,6 +131,10 @@ function fetchProductivity() {
     setTimeout(() => {
       isLoading.value = false
     }, 1000);
+  }).catch((error: any) => {
+    isLoading.value = false
+    errorData.value.isError = true
+    errorData.value.isMsg = error.response.data.message
   })
 }
 

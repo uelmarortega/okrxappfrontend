@@ -56,7 +56,7 @@
                 </p>
               </td>
               <td class="border-b text-base py-2 px-4 w-[80px]">
-                <p class="whitespace-nowrap font-bold" :class="`text-${progression}`">
+                <p class="whitespace-nowrap font-bold" :class="`text-${progression(activityRate, 'perGroup')}`">
                   {{ activityRatePercentage }}
                 </p>
               </td>
@@ -77,7 +77,7 @@
 
           <div class="py-4">
             <!-- @vue-ignore -->
-            <div v-for="(item, index) in userActivities.slice(1)" :key="index">
+            <div v-for="(    item, index    ) in      userActivities.slice(1)     " :key="index">
               <table ref="table" class="table-auto w-full">
                 <tbody>
                   <tr
@@ -112,8 +112,8 @@
                       </p>
                     </td>
                     <td class="text-base py-2 px-4 w-[80px]">
-                      <p class="whitespace-nowrap font-bold" :class="`text-${progression}`">
-                        {{ activityRatePerDay(item.score) }}
+                      <p class="whitespace-nowrap font-bold" :class="`text-${progression(item.score, 'perDay')}`">
+                        {{ userActivities.length == 2 ? activityRatePercentage : activityRatePerDay(item.score) }}
                       </p>
                     </td>
                     <td class="text-base py-2 px-4 flex items-center justify-between">
@@ -213,19 +213,6 @@ const idledTime = computed(() => useDateFormatter().convertSecondsToHoursWithMin
 const hoursWorked = computed(() => useDateFormatter().convertSecondsToHoursWithMinutes(props.activities.time_worked))
 const activeWorked = computed(() => useDateFormatter().convertSecondsToHoursWithMinutes(props.activities.active))
 
-const progression = computed(() => {
-  const toleranceFrom = 80;
-  const toleranceTo = 50;
-  let color = null
-  if (activityRate.value < toleranceTo) {
-    color = 'danger';
-  } else if (activityRate.value >= toleranceTo && activityRate.value < toleranceFrom) {
-    color = 'warning';
-  } else if (activityRate.value >= toleranceFrom && activityRate.value <= 100) {
-    color = 'success';
-  }
-  return color
-});
 
 const formatDate = (timestamp: number) => {
 
@@ -234,6 +221,27 @@ const formatDate = (timestamp: number) => {
   return formattedDate;
 };
 
+function progression(productivity: any, type: string) {
+  const toleranceFrom = 80;
+  const toleranceTo = 50;
+
+  let parsed;
+  if (type == 'perDay') {
+    parsed = parseFloat(productivity.replace('%', '')).toFixed(1);
+  }
+
+  const dataProductivity = type === 'perDay' ? parsed : activityRate.value;
+
+  if (dataProductivity < toleranceTo) {
+    return 'danger';
+  } else if (dataProductivity < toleranceFrom) {
+    return 'warning';
+  } else if (dataProductivity <= 100) {
+    return 'success';
+  }
+
+  return null;
+}
 
 function setContent(show: boolean) {
   showContent.value = show
