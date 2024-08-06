@@ -27,7 +27,7 @@
               Select Date
             </label>
             <div class="mt-2" id="date_time">
-              <AdvancedDatePicker :form="form" :expanded="false" @applied="fetchProductivity" />
+              <AdvancedDatePicker :form="form" :expanded="false" :oneOnOne="oneOnOne" @applied="fetchProductivity" />
             </div>
           </div>
 

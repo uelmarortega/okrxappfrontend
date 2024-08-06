@@ -10,7 +10,7 @@
     </div>
 
     <Accordion class="grouped-collapsed mb-3" @collapsed="setContent" :activities="activities"
-      v-if="!isLoadingActivity && userActivities.length !== 0">
+      v-if="!isLoadingActivity && userActivities.length !== 0 && cookieTeramindRange != 'today'">
       <template v-slot:header>
 
         <table ref="table" class="table-auto w-full">
@@ -130,7 +130,7 @@
 
     <div v-if="isLoaded && userActivities.length === 0" class="text-gray-500 pt-4 flex items-center justify-center">
       <div class="mx-auto p-4">
-        No results found
+        No synced heatmap data from Teramind for the selected date range.
       </div>
     </div>
   </div>
@@ -142,6 +142,7 @@ import { ref, computed, type PropType, nextTick, watchEffect } from 'vue'
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 import { format } from 'date-fns'
 import { Spinner } from 'flowbite-vue';
+import Cookies from 'js-cookie'
 
 // stores
 import { userActivityStore } from '@/stores/teramind/user_activity'
@@ -181,7 +182,7 @@ const props = defineProps({
 })
 
 const perDayProductivities = ref(null)
-
+const cookieTeramindRange = ref<string | null>('this-week');
 const isLoadingActivity = ref(false)
 const showContent = ref(false)
 const isLoaded = ref(false)
@@ -260,6 +261,7 @@ function fetchUserActivities() {
     isLoaded.value = true
   }).catch(() => {
     isLoadingActivity.value = false
+    isLoaded.value = true
   })
 }
 
@@ -274,10 +276,14 @@ function activityRatePerDay(rate: string) {
   }
 }
 
+
 watchEffect(() => {
   if (userProductivities.value) {
     nextTick(() => {
       fetchUserActivities()
+
+      const teramindRangeType = Cookies.get(`teramind_range_type_id_${props.oneOnOne.one_on_one_id}`);
+      cookieTeramindRange.value = teramindRangeType ?? null;
       isLoaded.value = false
     })
   }
