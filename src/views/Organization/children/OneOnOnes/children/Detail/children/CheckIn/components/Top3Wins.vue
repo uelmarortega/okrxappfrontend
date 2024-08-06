@@ -10,7 +10,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { type PropType, ref, reactive} from 'vue';
+import { type PropType, ref, reactive, watch} from 'vue';
 
 // common components
 import Input from '@/components/atomic-design/atoms/Input.vue'
@@ -35,9 +35,9 @@ const form = ref<Form>(
 )
 
 const wins = reactive({
-  first: getTopWinValue(1),
-  second: getTopWinValue(2),
-  third: getTopWinValue(3),
+  first: '',
+  second: '',
+  third: '',
 })
 
 let abortController: AbortController
@@ -77,4 +77,14 @@ function mergeWins(data: {value: string, order: number}) {
     return [...props.session.meta.top_wins, data]
   }
 }
+
+watch(
+  () => props.session.meta?.top_wins,
+  () => {
+    wins.first = getTopWinValue(1)
+    wins.second = getTopWinValue(2)
+    wins.third = getTopWinValue(3)
+  },
+  { immediate: true }
+)
 </script>
