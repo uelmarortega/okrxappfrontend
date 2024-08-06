@@ -29,7 +29,7 @@
 
           <PerfectScrollbar ref="scrollbar" :options="{ wheelPropagation: false }"
             class="w-full max-h-[400px] top-full translate-y-[1px] grid grid-cols-3 gap-4"
-            :class="{ '!w-full !grid-cols-1': itemsByDate[formatDate(day.date, 'yyyy-MM-dd')]?.isBusy }">
+            :class="{ '!w-full !grid-cols-1': itemsByDate[formatDate(day.date, 'yyyy-MM-dd')]?.isBusy || itemsByDate[formatDate(day.date, 'yyyy-MM-dd')].items.length === 0 }">
 
             <div v-for="(item, index) in itemsByDate[formatDate(day.date, 'yyyy-MM-dd')]?.items || []" :key="index"
               class="border-b hover:bg-gray-100 relative">
@@ -61,7 +61,7 @@
             </div>
             <div
               v-if="itemsByDate[formatDate(day.date, 'yyyy-MM-dd')] && itemsByDate[formatDate(day.date, 'yyyy-MM-dd')].items.length === 0 && !itemsByDate[formatDate(day.date, 'yyyy-MM-dd')]?.isBusy"
-              class="text-gray-500 pt-4 flex items-center justify-center">
+              class="text-gray-500 p-3 mx-auto flex items-center justify-center">
               <div class="mx-auto p-4">
                 No results found
               </div>
