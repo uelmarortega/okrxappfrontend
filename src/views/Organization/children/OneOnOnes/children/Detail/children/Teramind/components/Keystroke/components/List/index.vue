@@ -17,7 +17,8 @@
             <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base w-[300px]">
               Computer
             </th>
-            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Keystrokes</th>
+            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+              Keystrokes</th>
           </tr>
         </template>
         <template v-slot:body="row">
@@ -27,7 +28,7 @@
           <td class="border-r border-b text-base py-2 px-4">
             {{ row.computer }}
           </td>
-          <td class="border-r border-b text-base py-2 px-4">
+          <td class="border-r border-b text-base py-2 px-4 !max-w-[500px] !break-words !whitespace-normal">
             {{ row.keystrokes }}
           </td>
         </template>
