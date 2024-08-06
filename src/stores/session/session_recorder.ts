@@ -11,9 +11,12 @@ import { sessionStore } from './session'
 import { videoRoomStore } from '../video_room/video_room'
 import useSessionRecorder from '@/composables/pinia/Session/useSessionRecorder'
 import SessionRecordingStatus from '@/enum/modules/session/SessionRecordingStatus'
+import RemoteFeedType from '@/enum/modules/video_room/RemoteFeedType'
+import type RemoteFeed from '@/lib/WebRtc/Handles/RemoteFeed'
 
 export const sessionRecorderStore = defineStore('session_recorder', () => {
   const currentSessionId = ref()
+  const shouldMergeOtherParticipantsAudio = ref(false)
   const recorder = ref()
   const stream = ref<MediaStream | null>()
   const recordingChunks = ref<Array<any>>([])
@@ -108,6 +111,24 @@ export const sessionRecorderStore = defineStore('session_recorder', () => {
           _stream.getVideoTracks()[0].onended = () => {
             stopRecording()
           }
+
+          shouldMergeOtherParticipantsAudio.value = _stream.getAudioTracks().length == 0
+
+          if (shouldMergeOtherParticipantsAudio.value) {
+            // merge remote stream audio
+            videoRoomStore().webrtc?.remoteFeeds.map((remote_feed) => {
+              if (remote_feed.type == RemoteFeedType.Audio && remote_feed.stream) {
+                videoStreamMerger.value.addStream(remote_feed.stream, {})
+              }
+            })
+
+            videoRoomStore().webrtc?.on('audioAvailable', (remote_feed: RemoteFeed) => {
+              if (remote_feed.type == RemoteFeedType.Audio && remote_feed.stream) {
+                console.log('merge remote audio1', remote_feed);
+                videoStreamMerger.value.addStream(remote_feed.stream, {})
+              }
+            })
+          }
         })
         .catch(() => {
           reject()
@@ -183,14 +204,6 @@ export const sessionRecorderStore = defineStore('session_recorder', () => {
     )
   }
 
-  function compileRecording() {
-    return axios.post(
-      `${import.meta.env.VITE_BACKEND_URL}/api/sessions/${
-        currentSessionId.value
-      }/compile_recording_chunks`
-    )
-  }
-
   async function stopRecording() {
     use_session_recorder.setRecordingStatus(SessionRecordingStatus.Stopping)
 
@@ -239,25 +252,8 @@ export const sessionRecorderStore = defineStore('session_recorder', () => {
     }
   )
 
-  watch(
-    () => [
-      videoRoomStore().webrtc?.mediaDeviceManager?.isMicrophoneEnabled,
-      originalAudioStream.value
-    ],
-    () => {
-      originalAudioStream.value
-        ?.getAudioTracks()
-        .forEach(
-          (track: any) =>
-            (track.enabled = videoRoomStore().webrtc?.mediaDeviceManager?.isMicrophoneEnabled)
-        )
-    },
-    { immediate: true }
-  )
-
   return {
     startRecording,
-    compileRecording,
     stopRecording,
     ...use_session_recorder,
     recordingChunks,
