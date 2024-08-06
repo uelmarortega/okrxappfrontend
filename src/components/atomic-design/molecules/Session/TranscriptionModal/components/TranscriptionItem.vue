@@ -1,6 +1,5 @@
 <template>
   <div class="flex py-3">
-    {{ transcription.timestamp }}
     <div v-if="isSelf" class="ml-auto flex items-end">
       <div class="bg-primary rounded p-3 text-white max-w-[400px]">
         {{ transcription.text }}
