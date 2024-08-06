@@ -10,7 +10,7 @@
     </div>
 
     <Accordion class="grouped-collapsed mb-3" @collapsed="setContent" :activities="activities"
-      v-if="!isLoadingActivity && userActivities.length !== 0 && cookieTeramindRange != 'today'">
+      v-if="!isLoadingActivity && userActivities.length !== 0">
       <template v-slot:header>
 
         <table ref="table" class="table-auto w-full">
@@ -62,7 +62,8 @@
               </td>
               <td class="text-base py-2 px-4 flex items-center justify-between">
                 <div class="whitespace-nowrap mr-auto">
-                  <BarGraph :activities="activities" :item="userActivities[0]" :activityType="'Average'" />
+                  <BarGraph :activities="activities" :item="userActivities[0]" :activityType="'Average'"
+                    v-tippy="`${cookieTeramindRange === 'today' || isDateEqualToday ? 'For today, the heatmap might not be updated in real-time' : ''}`" />
                 </div>
                 <Fa :icon="['fal', 'chevron-down']" :class="{ 'fa-rotate-180': showContent }"
                   class="fa-lg cursor-pointer" />
@@ -117,7 +118,8 @@
                       </p>
                     </td>
                     <td class="text-base py-2 px-4 flex items-center justify-between">
-                      <BarGraph :activities="activities" :item="item" :activityType="'Daily'" />
+                      <BarGraph :activities="activities" :item="item" :activityType="'Daily'"
+                        v-tippy="`${cookieTeramindRange === 'today' || isDateEqualToday ? 'For today, the heatmap might not be updated in real-time' : ''}`" />
                     </td>
                   </tr>
                 </tbody>
@@ -140,7 +142,7 @@
 // npm dependencies
 import { ref, computed, type PropType, nextTick, watchEffect } from 'vue'
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
-import { format } from 'date-fns'
+import { format, startOfDay, isEqual, parseISO } from 'date-fns'
 import { Spinner } from 'flowbite-vue';
 import Cookies from 'js-cookie'
 
@@ -186,6 +188,20 @@ const cookieTeramindRange = ref<string | null>('this-week');
 const isLoadingActivity = ref(false)
 const showContent = ref(false)
 const isLoaded = ref(false)
+
+const today = startOfDay(new Date()); // Normalize today to start of the day
+
+const isSameDateRange = computed(() => {
+  const fromDate = startOfDay(parseISO(props.form.from)); // Normalize from date to start of the day
+  const toDate = startOfDay(parseISO(props.form.to)); // Normalize to date to start of the day
+  return isEqual(fromDate, toDate);
+});
+
+const isDateEqualToday = computed(() => {
+  const fromDate = startOfDay(parseISO(props.form.from)); // Normalize from date to start of the day
+  return isSameDateRange.value && isEqual(fromDate, today);
+});
+
 
 const oneOnOneUsers = computed(() =>
   oneOnOneUserStore().entries.filter(
