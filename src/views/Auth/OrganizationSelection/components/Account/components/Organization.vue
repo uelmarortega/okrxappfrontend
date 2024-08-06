@@ -24,6 +24,8 @@
   </div>
 </template>
 <script>
+// npm dependencies
+import Cookies from 'js-cookie'
 // common components
 import ImageContainer from '@/components/atomic-design/molecules/ImageContainer.vue'
 import { authStore } from '@/stores/auth'
@@ -45,7 +47,7 @@ export default {
   methods: {
     setCurrentOrganization() {
       authStore().switchAccount(this.user.user_id)
-
+      Cookies.remove('isSwitchingOrganization')
       this.$router.push({
         name: 'dashboard',
         params: { uuid: this.organization.uuid }
