@@ -138,13 +138,14 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed, type PropType, watch } from 'vue'
+import { ref, computed, type PropType, nextTick, watchEffect } from 'vue'
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 import { format } from 'date-fns'
 import { Spinner } from 'flowbite-vue';
 
 // stores
 import { userActivityStore } from '@/stores/teramind/user_activity'
+import { productivityStore } from '@/stores/teramind/productivity'
 import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
 import { userStore } from '@/stores/user'
 
@@ -192,7 +193,7 @@ const oneOnOneUsers = computed(() =>
 )
 
 const member = computed(() => oneOnOneUsers.value?.find((entry: any) => entry.role === 'member'))
-
+const userProductivities = computed(() => productivityStore().userProductivity)
 const user = computed(() =>
   // @ts-ignore
   userStore().entries.find((i: any) => i.user_id == member.value.user_id)
@@ -262,7 +263,6 @@ function fetchUserActivities() {
 function activityRatePerDay(rate: string) {
 
   let parsed = parseFloat(rate.replace('%', ''));
-
   if (parsed) {
     return `${parsed.toFixed(1)}%`
   } else {
@@ -270,8 +270,13 @@ function activityRatePerDay(rate: string) {
   }
 }
 
-watch(() => props.activities, () => {
-  fetchUserActivities()
-  isLoaded.value = false
-}, { immediate: false })
+watchEffect(() => {
+  if (userProductivities.value) {
+    nextTick(() => {
+      fetchUserActivities()
+      isLoaded.value = false
+    })
+  }
+})
+
 </script>
