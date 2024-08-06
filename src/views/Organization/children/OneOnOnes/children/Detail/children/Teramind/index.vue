@@ -39,7 +39,7 @@
               :isLoading="isLoading" />
             <Application v-if="view == 'applications'" :oneOnOne="oneOnOne" :form="form" :activities="activities" />
             <Website v-if="view == 'websites'" :oneOnOne="oneOnOne" :form="form" :activities="activities" />
-            <Keystroke v-if="view == 'keystrokes'" :oneOnOne="oneOnOne" :form="form" :activities="activities" />
+            <!-- <Keystroke v-if="view == 'keystrokes'" :oneOnOne="oneOnOne" :form="form" :activities="activities" /> -->
           </div>
         </div>
       </div>
@@ -120,7 +120,7 @@ const navItems = [
   { label: 'Screen Snapshots', view: 'screen_snapshots' },
   { label: 'Applications', view: 'applications' },
   { label: 'Websites', view: 'websites' },
-  { label: 'Keystrokes', view: 'keystrokes' },
+  // { label: 'Keystrokes', view: 'keystrokes' },
 ]
 
 function fetchProductivity() {
