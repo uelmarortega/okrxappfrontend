@@ -10,9 +10,6 @@
         </div>
       </div>
       <div class="mb-5">
-
-        <UnableToAccessTeramind v-if="errorData.isError" />
-
         <div class="content">
           <div class="line-nav flex border-b">
             <div v-for="(item, index) in navItems" :key="index" class="nav-item px-3 py-2 cursor-pointer"
@@ -49,6 +46,9 @@
             <!-- <Keystroke v-if="view == 'keystrokes'" :oneOnOne="oneOnOne" :form="form" :activities="activities" /> -->
           </div>
         </div>
+
+        <UnableToAccessTeramind v-if="errorData.isError" />
+
       </div>
     </div>
     <div v-else class="absolute-center text-center">
