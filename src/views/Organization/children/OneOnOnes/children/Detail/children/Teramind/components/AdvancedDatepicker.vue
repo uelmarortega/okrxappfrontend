@@ -1,5 +1,4 @@
 <template>
-
   <div class="relative" ref="datepicker">
     <div class="flex items-center justify-between">
       <div class="relative cursor-pointer select-none" @click="isOpen = !isOpen">
@@ -93,13 +92,20 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref, watch, onMounted, nextTick } from 'vue'
+import { computed, ref, watch, onMounted, nextTick, type PropType } from 'vue'
 import { format, startOfWeek, endOfWeek, startOfDay, endOfDay, subDays, startOfMonth, endOfMonth, subMonths } from 'date-fns'
 import { onClickOutside } from '@vueuse/core'
 import { Button, Spinner } from 'flowbite-vue'
 import Cookies from 'js-cookie'
 
+// types
+import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
+
 const props = defineProps({
+  oneOnOne: {
+    type: Object as PropType<OneOnOne>,
+    required: true
+  },
   form: {
     type: Object,
     required: true
@@ -232,7 +238,7 @@ const apply = () => {
 
   isLabelLoad.value = true;
   setTimeout(() => {
-    Cookies.set('teramind_range_type', view.value, { expires: 365 })
+    Cookies.set(`teramind_range_type_id_${props.oneOnOne.one_on_one_id}`, view.value, { expires: 365 })
     cookieTeramindRange.value = view.value
   }, 100);
 
@@ -245,7 +251,7 @@ const apply = () => {
 
 function setCustomDate() {
   view.value = 'range'
-  Cookies.set('teramind_range_type', 'range', { expires: 365 })
+  Cookies.set(`teramind_range_type_id_${props.oneOnOne.one_on_one_id}`, 'range', { expires: 365 })
   // range.value.end = new Date()
 }
 
@@ -256,14 +262,14 @@ function formattedDate(dateString: any) {
 
 onMounted(() => {
 
-  const teramindRangeType = Cookies.get('teramind_range_type');
+  const teramindRangeType = Cookies.get(`teramind_range_type_id_${props.oneOnOne.one_on_one_id}`);
   cookieTeramindRange.value = teramindRangeType ?? null;
 
   if (cookieTeramindRange.value !== null) {
     setView(cookieTeramindRange.value);
   } else {
     setView('this-week') // ensure the default is this-week
-    Cookies.set('teramind_range_type', 'this-week', { expires: 365 })
+    Cookies.set(`teramind_range_type_id_${props.oneOnOne.one_on_one_id}`, 'this-week', { expires: 365 })
   }
 })
 
