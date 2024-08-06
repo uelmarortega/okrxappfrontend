@@ -57,7 +57,7 @@ const transcriptionItems = computed(() => {
         if (segment.text === '' || segment.text === ' ...') return
         transcriptions.push({
           user_id: attendance.user_id,
-          timestamp: (parseInt(segments.timestamp) / 1000) + parseFloat(segment.start),
+          timestamp: (parseInt(segments.timestamp) / 1000) + parseFloat(segment.end),
           ...segment,
         })
       })
