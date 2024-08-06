@@ -100,7 +100,7 @@ function profile() {
 function changePassword() { }
 
 function switchOrganization() {
-  Cookies.set('isSwitchingOrganization', true)
+  Cookies.set('isSwitchingOrganization', 'true')
   router.push({
     name: 'organization_selection'
   })
