@@ -63,7 +63,7 @@
               <td class="text-base py-2 px-4 flex items-center justify-between">
                 <div class="whitespace-nowrap mr-auto">
                   <BarGraph :activities="activities" :item="userActivities[0]" :activityType="'Average'"
-                    v-tippy="`${cookieTeramindRange === 'today' || isDateEqualToday ? 'For today, the heatmap might not be updated in real-time' : ''}`" />
+                    v-tippy="`${cookieTeramindRange === 'today' || isDateEqualToday ? 'The heatmap may not reflect real-time updates for today.' : ''}`" />
                 </div>
                 <Fa :icon="['fal', 'chevron-down']" :class="{ 'fa-rotate-180': showContent }"
                   class="fa-lg cursor-pointer" />
@@ -119,7 +119,7 @@
                     </td>
                     <td class="text-base py-2 px-4 flex items-center justify-between">
                       <BarGraph :activities="activities" :item="item" :activityType="'Daily'"
-                        v-tippy="`${cookieTeramindRange === 'today' || isDateEqualToday ? 'For today, the heatmap might not be updated in real-time' : ''}`" />
+                        v-tippy="`${cookieTeramindRange === 'today' || isDateEqualToday || isDateEqualTodayLoop(item.agent.timestamp_ex) ? 'The heatmap may not reflect real-time updates for today.' : ''}`" />
                     </td>
                   </tr>
                 </tbody>
@@ -202,6 +202,12 @@ const isDateEqualToday = computed(() => {
   return isSameDateRange.value && isEqual(fromDate, today);
 });
 
+
+const isDateEqualTodayLoop = (timestamp: number): boolean => {
+  const today = startOfDay(new Date());
+  const dateFromTimestamp = startOfDay(new Date(timestamp * 1000));
+  return isEqual(today, dateFromTimestamp);
+};
 
 const oneOnOneUsers = computed(() =>
   oneOnOneUserStore().entries.filter(
