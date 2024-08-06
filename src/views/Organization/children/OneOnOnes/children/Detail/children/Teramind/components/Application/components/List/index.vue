@@ -26,8 +26,8 @@
         <template v-slot:body="row">
           <td class="border-r border-b text-base py-2 px-4 border-l">
             <div class="flex items-center">
-              <div class="mr-3"><img class="activity-icon" :src="`data:image/png;base64,${row.app_icon}`" /></div>
-              <div>{{ row.app_name }}</div>
+              <div><img class="activity-icon mr-3 w-[32px]" :src="`data:image/png;base64,${row.app_icon}`" /></div>
+              <div class="text-ellipsis overflow-hidden whitespace-nowrap w-[200px]">{{ row.app_name }}</div>
             </div>
           </td>
           <td class="border-r border-b text-base py-2 px-4">
