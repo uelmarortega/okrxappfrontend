@@ -234,7 +234,8 @@ import {
   faForwardStep as faForwardStepDuotone,
   faBackwardStep as faBackwardStepDuotone,
   faTrashList,
-  faRoadBarrier
+  faRoadBarrier,
+  faComments as faCommentsDuotone, 
 } from '@fortawesome/pro-duotone-svg-icons'
 
 library.add(
@@ -465,7 +466,8 @@ library.add(
   faCalendarLinesPenSolid,
   faImageSolid,
   faRecordVinylSolid,
-  faCircleSolid
+  faCircleSolid,
+  faCommentsDuotone,
 )
 
 export default {

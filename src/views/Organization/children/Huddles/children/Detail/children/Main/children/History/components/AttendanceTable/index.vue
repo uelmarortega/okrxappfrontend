@@ -10,7 +10,14 @@
         </div>
       </div>
 
-      <div class="ml-auto">
+      <div class="ml-auto flex">
+        <button @click="transcriptionModal?.show()" class="flex items-center px-3 font-semibold border-r"
+          v-if="session.transcription_status == TranscriptionStatus.Completed">
+          <div class="mr-2">
+            <Fa :icon="['fad', 'comments']" />
+          </div>
+          View Transcription
+        </button>
         <button @click="showVideo" class="flex items-center px-3 font-semibold"
           v-if="session.recording_status != 'pending'">
           <div class="mr-2 relative border-4 border-gray-500 rounded-full inline-block w-[26px] h-[26px]">
@@ -22,6 +29,7 @@
         </button>
 
         <VideoPlayerModal ref="videoPlayerModal" :videoUrl="session.video_recording_url" />
+        <TranscriptionModal ref="transcriptionModal" :session="session" />
       </div>
     </div>
     <Table ref="table" :items="sessionAttendances" identifierField="session_attendance_id" class="border bg-white">
@@ -44,6 +52,9 @@
 // npm dependencies
 import { type PropType, computed, ref } from 'vue';
 
+// composables
+import { useDateFormatter } from '@/composables/utils/useDateFormatter';
+
 // stores
 import { sessionAttendanceStore } from '@/stores/session/session_attendance';
 
@@ -53,11 +64,12 @@ import type { Session } from '@/types/Session/Session';
 // common components
 import Table from '@/components/atomic-design/atoms/Table.vue'
 import VideoPlayerModal from '@/components/atomic-design/molecules/VideoPlayerModal.vue';
+import TranscriptionModal from '@/components/atomic-design/molecules/Session/TranscriptionModal/index.vue';
 
 // relative components
 import Participant from './components/Participant.vue'
-import { useDateFormatter } from '@/composables/utils/useDateFormatter';
 import SessionRecordingStatus from '@/enum/modules/session/SessionRecordingStatus';
+import TranscriptionStatus from '@/enum/modules/session/TranscriptionStatus';
 
 const props = defineProps({
   session: {
@@ -68,6 +80,7 @@ const props = defineProps({
 
 // refs
 const videoPlayerModal = ref<InstanceType<typeof VideoPlayerModal>>()
+const transcriptionModal = ref<InstanceType<typeof TranscriptionModal>>()
 
 // computed
 const sessionAttendances = computed(() => sessionAttendanceStore().entries.filter(i => i.session_id === props.session.session_id && i.role != 'observer'))
