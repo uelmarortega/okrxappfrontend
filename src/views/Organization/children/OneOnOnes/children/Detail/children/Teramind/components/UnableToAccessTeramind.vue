@@ -1,5 +1,5 @@
 <template>
-  <div class="absolute-center text-center" id="unable-to-access-page">
+  <div class="mt-20 text-center" id="unable-to-access-page">
     <div class="text-gray-400 mb-3">
       <Fa :icon="['fas', 'empty-set']" class="text-[50px]" />
     </div>
