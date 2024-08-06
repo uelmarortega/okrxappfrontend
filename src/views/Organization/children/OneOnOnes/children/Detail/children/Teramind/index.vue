@@ -1,7 +1,14 @@
 <template>
   <div class="p-4">
     <div class="container" v-if="oneOnOne">
-      <div class="text-lg font-semibold mb-5">Teramind Activity</div>
+      <div class="flex items-center justify-between mb-5">
+        <div class="text-lg font-semibold">Teramind Activity</div>
+        <div class="flex items-center"
+          v-tippy="{ content: colorCodeTooltipContent, placement: 'left', hideOnClick: false }">
+          <Fa :icon="['fal', 'info-circle']" class="text-primary mr-1" />
+          <div class="text-sm">Teramind Color Guide</div>
+        </div>
+      </div>
       <div class="mb-5">
 
         <UnableToAccessTeramind v-if="errorData.isError" />
@@ -66,7 +73,7 @@ import { productivityStore } from '@/stores/teramind/productivity'
 // relative components
 import Application from './components/Application/index.vue'
 import Website from './components/Website/index.vue'
-import Keystroke from './components/Keystroke/index.vue'
+// import Keystroke from './components/Keystroke/index.vue'
 import Snapshot from './components/Snapshot/index.vue'
 import UserActivity from './components/UserActivity/index.vue'
 import StatisticOverview from './components/StatisticOverview.vue'
@@ -122,6 +129,28 @@ const navItems = [
   { label: 'Websites', view: 'websites' },
   // { label: 'Keystrokes', view: 'keystrokes' },
 ]
+
+const colorCodeTooltipContent = computed(() => {
+
+  let html = `<div class="w-[170px] pb-1">
+  <div class="font-semibold text-base uppercase mb-2">Teramind Color Guide: </div>
+
+  <div class="flex items-center mb-1">
+    <div class="!mr-[5px] !h-[15px] w-[30px] rounded-sm" style="background-color:#486d49"> </div>
+    <div class="text-xs">Green: 70%-100% Activity</div>
+  </div>
+  <div class="flex items-center mb-1">
+    <div class="!mr-[5px] !h-[15px] w-[30px] rounded-sm" style="background-color:#f1ad4b"> </div>
+    <div class="text-xs">Yellow: 11%-69% Activity</div>
+  </div>
+  <div class="flex items-center">
+    <div class="!mr-[5px] !h-[15px] w-[30px] rounded-sm" style="background-color:#cb5047"> </div>
+    <div class="text-xs">Red: 0%-10% Activity</div>
+  </div>
+  </div>
+`
+  return html
+})
 
 function fetchProductivity() {
   isLoading.value = true

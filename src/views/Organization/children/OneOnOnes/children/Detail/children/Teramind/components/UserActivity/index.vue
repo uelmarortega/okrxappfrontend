@@ -223,25 +223,29 @@ const formatDate = (timestamp: number) => {
 };
 
 function progression(productivity: any, type: string) {
-  const toleranceFrom = 80;
-  const toleranceTo = 50;
+
+  // we based this color code strictly from teramind color guide:: 
+
+  const toleranceFrom = 70;
+  const toleranceTo = 10;
 
   let parsed;
   if (type == 'perDay') {
     parsed = parseFloat(productivity.replace('%', '')).toFixed(1);
   }
 
+  let color = null
+
   const dataProductivity = type === 'perDay' ? parsed : activityRate.value;
 
-  if (dataProductivity < toleranceTo) {
-    return 'danger';
-  } else if (dataProductivity < toleranceFrom) {
-    return 'warning';
-  } else if (dataProductivity <= 100) {
-    return 'success';
+  if (dataProductivity <= toleranceTo) {
+    color = 'danger';
+  } else if (dataProductivity > toleranceTo && dataProductivity < toleranceFrom) {
+    color = 'warning';
+  } else if (dataProductivity >= toleranceFrom && dataProductivity <= 100) {
+    color = 'success';
   }
-
-  return null;
+  return color
 }
 
 function setContent(show: boolean) {
