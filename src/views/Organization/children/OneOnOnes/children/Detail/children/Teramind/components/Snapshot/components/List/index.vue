@@ -175,19 +175,23 @@ function fetch(day: Date) {
 
 
 function progression(productivity: number, type: string) {
-  const toleranceFrom = 80;
-  const toleranceTo = 50;
+
+  // we based this color code strictly from teramind color guide:: 
+
+  const toleranceFrom = 70;
+  const toleranceTo = 10;
+
   let color = null
-  if (productivity < toleranceTo) {
-    color = 'danger';
+  if (productivity <= toleranceTo) {
     color = type == 'perDay' ? 'danger bg-[#ffe7e6]' : 'danger'
-  } else if (productivity >= toleranceTo && productivity < toleranceFrom) {
+  } else if (productivity > toleranceTo && productivity < toleranceFrom) {
     color = type == 'perDay' ? 'warning bg-[#ffeee2]' : 'warning'
   } else if (productivity >= toleranceFrom && productivity <= 100) {
     color = type == 'perDay' ? 'success bg-[#d9fbea]' : 'success'
   }
   return color
 }
+
 
 
 watch(() => props.activities, () => {

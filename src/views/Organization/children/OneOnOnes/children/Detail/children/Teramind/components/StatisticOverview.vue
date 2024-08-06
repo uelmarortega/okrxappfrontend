@@ -1,6 +1,6 @@
 <template>
-  <div class="border bg-white w-full rounded mb-3 shadow-md">
-    <div class="flex">
+  <div class="border bg-white w-full rounded mb-3 shadow-md cursor-pointer">
+    <div class="flex" v-tippy="`${subInfo == 'worked' || subInfo == 'idle' ? dataTypePopover : ''}`">
       <div class="p-2 flex items-center justify-center">
         <div class="p-[10px] w-[60px] h-[60px] bg-[#E6E8FF] image rounded-full flex items-center justify-center">
           <HoursIcon class="primary mx-auto" v-if="subInfo === 'worked'" />
@@ -73,13 +73,19 @@ const activityRatePercentage = computed(() => {
 const idledTime = computed(() => useDateFormatter().convertSecondsToHours(props.activities.idle))
 const hoursWorked = computed(() => useDateFormatter().convertSecondsToHours(props.activities.time_worked))
 
+const hoursWorkedWithMin = computed(() => useDateFormatter().convertSecondsToHoursWithMinutesOnly(props.activities.time_worked))
+const idledTimeWithMin = computed(() => useDateFormatter().convertSecondsToHoursWithMinutesOnly(props.activities.idle))
+
 const progression = computed(() => {
-  const toleranceFrom = 80;
-  const toleranceTo = 50;
+
+  // we based this color code strictly from teramind color guide:: 
+
+  const toleranceFrom = 70;
+  const toleranceTo = 10;
   let color = null
-  if (activityRate.value < toleranceTo) {
+  if (activityRate.value <= toleranceTo) {
     color = 'danger';
-  } else if (activityRate.value >= toleranceTo && activityRate.value < toleranceFrom) {
+  } else if (activityRate.value > toleranceTo && activityRate.value < toleranceFrom) {
     color = 'warning';
   } else if (activityRate.value >= toleranceFrom && activityRate.value <= 100) {
     color = 'success';
@@ -94,6 +100,15 @@ const dataType = computed(() => {
     return idledTime.value
   } else if (props.subInfo === 'activity') {
     return activityRatePercentage.value
+  }
+  return
+})
+
+const dataTypePopover = computed(() => {
+  if (props.subInfo === 'worked') {
+    return hoursWorkedWithMin.value
+  } else if (props.subInfo === 'idle') {
+    return idledTimeWithMin.value
   }
   return
 })
