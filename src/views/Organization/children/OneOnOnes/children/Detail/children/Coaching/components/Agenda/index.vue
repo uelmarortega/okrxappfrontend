@@ -17,17 +17,17 @@
     <div style="max-width: 500px">
       <div>
         <Draggable class="relative" :list="agendas" @sorted="handleSorted" identifier-field="arbitrary_id"
-          :group="'agendas'">
+          :group="'agendas'" :disabled="isAcknowledged">
           <template v-slot:body="{ item }">
-            <Agenda :agenda="item" @updated-agenda="update" @deleted-agenda="remove" />
+            <Agenda :agenda="item" @updated-agenda="update" @deleted-agenda="remove" :isAcknowledged="isAcknowledged"/>
           </template>
         </Draggable>
       </div>
 
       <Input ref="input" v-if="isAdding" :disabled="form.busy" @enter="handleInputEnter" type="text" size="sm"
         v-model="topicText" class="!w-[500px]" />
-      <Button class="py-[0.5rem] mt-2" @click="isAdding = true" v-else>
-        + Add Agenda
+      <Button class="py-[0.5rem] mt-2" @click="isAdding = true" :disabled="isAcknowledged" v-else>
+        + Add Agenda 
       </Button>
     </div>
 
@@ -63,6 +63,10 @@ const props = defineProps({
   },
   coachingLog: {
     type: Object
+  },
+  isAcknowledged: {
+    type: Boolean,
+    required: true
   }
 })
 const emits = defineEmits(['storeSession', 'updateSession'])
