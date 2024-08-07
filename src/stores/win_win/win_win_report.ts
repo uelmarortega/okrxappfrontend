@@ -63,8 +63,10 @@ export const winWinReportStore = defineStore('win_win_report', () => {
       if (win_win_report.win_win_report_client) {
         clientableStore().insert(win_win_report.win_win_report_client)
       }
-      if (win_win_report.acknowledgement) {
-        acknowledgementStore().insert(win_win_report.acknowledgement)
+      if (win_win_report.acknowledgements) {
+        win_win_report.acknowledgements.forEach((acknowledgements: any) => {
+          acknowledgementStore().insert(acknowledgements)
+        })
       }
     }
   })

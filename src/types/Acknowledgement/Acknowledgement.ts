@@ -5,14 +5,11 @@ type Acknowledgement = {
   acknowledgeable_id: number
   acknowledgeable_type: Model
 
-  leader_id: number
-  member_id: number
+  user_id: number
 
-  leader_acknowledged: boolean
-  member_acknowledged: boolean
+  acknowledged: boolean
+  acknowledged_at: string
 
-  leader_acknowledged_at: string
-  member_acknowledged_at: string
 
   organization_id: number
   created_at: string
