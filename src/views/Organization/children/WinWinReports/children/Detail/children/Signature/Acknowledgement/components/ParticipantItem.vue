@@ -136,8 +136,8 @@ const isAcknowledged = computed(() => {
 const acknowledgedAt = computed(() => {
   const userAcknowledgment = props.acknowledged?.find((entry: any) => entry.user_id === props.user?.user_id);
 
-  if (userAcknowledgment?.acknowledged_at) {
-    return `on ${format(parseISO(userAcknowledgment.acknowledged_at), 'd MMM y, h:mm a')}`;
+  if (userAcknowledgment?.acknowledged) {
+    return `on ${format(parseISO(userAcknowledgment.updated_at), 'd MMM y, h:mm a')}`;
   }
 
   return;
