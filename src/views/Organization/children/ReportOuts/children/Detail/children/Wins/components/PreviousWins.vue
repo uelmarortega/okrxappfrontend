@@ -185,7 +185,6 @@ function minimize(e: KeyboardEvent) {
 }
 
 onUnmounted(() => {
-  sessionStore().setMeta({ expanded_win: null })
   window.removeEventListener('keydown', minimize)
 })
 

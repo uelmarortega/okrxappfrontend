@@ -155,7 +155,6 @@ onMounted(() => {
   fetch()
 })
 onUnmounted(() => {
-  sessionStore().setMeta({ expanded_win: null })
   window.removeEventListener('keydown', minimize)
 })
 
