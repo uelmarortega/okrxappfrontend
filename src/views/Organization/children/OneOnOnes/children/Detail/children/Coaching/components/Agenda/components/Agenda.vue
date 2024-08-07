@@ -12,7 +12,7 @@
       </div>
 
     </div>
-    <button title="Remove Agenda" @click="handleDelete" class="bg-red-500 rounded-full  remove-btn">
+    <button title="Remove Agenda" @click="handleDelete" class="bg-red-500 rounded-full  remove-btn" :disabled="isAcknowledged" >
       <Fa :icon="['fal', 'times']" class="text-white" />
     </button>
   </div>
@@ -29,6 +29,10 @@ import Input from '@/components/atomic-design/atoms/Input.vue'
 const props = defineProps({
   agenda: {
     type: Object,
+    required: true
+  },
+  isAcknowledged: {
+    type: Boolean,
     required: true
   }
 })
