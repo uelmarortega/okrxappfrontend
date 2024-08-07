@@ -79,6 +79,7 @@ import { userSignatureStore } from '@/stores/user_signature/user_signature'
 // types
 import type { WinWinReport } from '@/types/WinWinReport/WinWinReport';
 import type { User } from '@/types/User/User';
+import type { Acknowledgement } from '@/types/Acknowledgement/Acknowledgement'
 
 // atomic components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
@@ -104,8 +105,8 @@ const props = defineProps({
     required: true
   },
   acknowledged: {
-    type: Object
-  }
+    type: Array as PropType<Acknowledgement[]>,
+  },
 })
 
 const emits = defineEmits(['storeAcknowledgement', 'updateAcknowledgement'])
@@ -114,25 +115,34 @@ const isSignatureLoading = computed(() => userSignatureStore().isLoading)
 const isUpdateLoading = ref(false)
 const signature: any = ref(null)
 const isCurrentUser = computed(() => authStore().user_id == props.user.user_id)
+
+
 const isAcknowledged = computed(() => {
-  if (props.role == 'Leader') {
-    return props.acknowledged?.leader_acknowledged || false
-  } else {
-    return props.acknowledged?.member_acknowledged || false
+  // Find the acknowledgment entry for the current user
+  const userAcknowledgment = props.acknowledged?.find((entry: any) => entry.user_id === props.user?.user_id);
+
+  if (!userAcknowledgment) {
+    return false;
   }
-})
+
+  // Check acknowledgment status based on role
+  if (props.role === 'Leader') {
+    return userAcknowledgment.acknowledged || false;
+  } else {
+    return userAcknowledgment.acknowledged || false;
+  }
+});
+
 const acknowledgedAt = computed(() => {
-  if (props.role == 'Leader') {
-    if (props.acknowledged?.leader_acknowledged_at) {
-      return `on ` + format(parseISO(props.acknowledged?.leader_acknowledged_at), 'd MMM y, h:mm a')
-    }
-  } else {
-    if (props.acknowledged?.member_acknowledged_at) {
-      return `on ` + format(parseISO(props.acknowledged?.member_acknowledged_at), 'd MMM y, h:mm a')
-    }
+  const userAcknowledgment = props.acknowledged?.find((entry: any) => entry.user_id === props.user?.user_id);
+
+  if (userAcknowledgment?.acknowledged_at) {
+    return `on ${format(parseISO(userAcknowledgment.acknowledged_at), 'd MMM y, h:mm a')}`;
   }
-  return
-})
+
+  return;
+});
+
 
 const userSignature = computed(() => {
   // @ts-ignore
@@ -216,11 +226,11 @@ function approve() {
 }
 
 function setLeaderAcknowledged() {
-  props.form.leader_acknowledged = !isAcknowledged.value
+  props.form.acknowledged = !isAcknowledged.value
 }
 
 function setMemberAcknowledged() {
-  props.form.member_acknowledged = !isAcknowledged.value
+  props.form.acknowledged = !isAcknowledged.value
 }
 
 watch(

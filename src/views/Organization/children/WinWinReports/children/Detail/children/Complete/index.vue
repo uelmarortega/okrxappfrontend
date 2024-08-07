@@ -257,10 +257,22 @@ const tsdFeedback = computed(() => {
 const tsdFeedbackForms = computed(() => tsdFeedbackFormStore().entries.filter((i) => i.tsd_feedback_id === tsdFeedback.value?.tsd_feedback_id))
 
 // restriction of redirect here
-const acknowledged = computed(() =>
-  acknowledgementStore().entries.find((i: any) => i.acknowledgeable_id == props.winWinReport?.win_win_report_id && i.acknowledgeable_type == Model.WinWinReport)
-)
-const isAcknowledged = computed(() => acknowledged?.value?.leader_acknowledged && acknowledged?.value?.member_acknowledged)
+const acknowledged = computed(() => {
+  return acknowledgementStore().entries.filter((i: any) =>
+    i.acknowledgeable_id === props.winWinReport?.win_win_report_id &&
+    i.acknowledgeable_type === Model.WinWinReport
+  );
+});
+
+const isAcknowledged = computed(() => {
+  if (!acknowledged.value) {
+    return false;
+  }
+  // Find the acknowledgment entry for the member
+  const memberAcknowledgment = acknowledged.value.find((entry: any) => entry.user_id === props.winWinReport?.user_id);
+  const leaderAcknowledgment = acknowledged.value.find((entry: any) => entry.user_id === props.winWinReport?.facilitator_id);
+  return (memberAcknowledgment?.acknowledged || false) && (leaderAcknowledgment?.acknowledged || false);
+});
 
 
 // functions

@@ -93,21 +93,30 @@ const memberAndLeader = computed(() => {
   if (leader.value) combinedUsers.push(leader.value)
   return combinedUsers
 })
-const acknowledged = computed(() =>
-  acknowledgementStore().entries.find((i: any) => i.acknowledgeable_id == props.winWinReport?.win_win_report_id && i.acknowledgeable_type == Model.WinWinReport)
-)
 
-const isAcknowledged = computed(() => acknowledged?.value?.leader_acknowledged && acknowledged?.value?.member_acknowledged)
+const acknowledged = computed(() => {
+  return acknowledgementStore().entries.filter((i: any) =>
+    i.acknowledgeable_id === props.winWinReport?.win_win_report_id &&
+    i.acknowledgeable_type === Model.WinWinReport
+  );
+});
 
+const isAcknowledged = computed(() => {
+  if (!acknowledged.value) {
+    return false;
+  }
+  // Find the acknowledgment entry for the member
+  const memberAcknowledgment = acknowledged.value.find((entry: any) => entry.user_id === member.value?.user_id);
+  const leaderAcknowledgment = acknowledged.value.find((entry: any) => entry.user_id === leader.value?.user_id);
+  return (memberAcknowledgment?.acknowledged || false) && (leaderAcknowledgment?.acknowledged || false);
+});
 
 const form = ref(new Form({
   organization_id: null,
   acknowledgeable_type: null,
   acknowledgeable_id: null,
-  leader_id: null,
-  member_id: null,
-  leader_acknowledged: null,
-  member_acknowledged: null,
+  user_id: null,
+  acknowledged: null,
 }))
 
 // functions
@@ -145,22 +154,27 @@ function fetchUserSignature() {
 }
 
 async function handleStore() {
-  form.value.organization_id = authStore().currentOrganization?.organization_id
-  form.value.acknowledgeable_type = Model.WinWinReport
-  form.value.acknowledgeable_id = props.winWinReport?.win_win_report_id
-  form.value.leader_id = leader.value?.user_id
-  form.value.member_id = member.value?.user_id
+  form.value.organization_id = authStore().currentOrganization?.organization_id,
+    form.value.acknowledgeable_type = Model.WinWinReport,
+    form.value.acknowledgeable_id = props.winWinReport?.win_win_report_id,
+    form.value.acknowledged = 1,
 
-  await acknowledgementStore().post(form.value).then(() => {
-    form.value.busy = false
-  })
+    await acknowledgementStore().post(form.value).then(() => {
+      form.value.busy = false
+    })
 }
 
-function handleAcknowledgement() {
-  if (acknowledged.value) {
+function handleAcknowledgement(user_id: number, acknowledgement_id: number) {
+  // set user_id
+  form.value.user_id = user_id
+
+  // Check if the user_id exists in the acknowledged computed property
+  const userAcknowledgment = acknowledged.value.find((entry: any) => entry.user_id === user_id);
+
+  if (userAcknowledgment && acknowledgement_id) {
     form.value.busy = true
 
-    acknowledgementStore().patch(Number(acknowledged.value?.acknowledgement_id), new Form({ ...form.value }))
+    acknowledgementStore().patch(Number(acknowledgement_id), new Form({ ...form.value }))
       .then(() => {
         form.value.busy = false
       })
@@ -171,7 +185,7 @@ function handleAcknowledgement() {
 
 
 onMounted(async () => {
-  acknowledgementStore().listen(member.value?.user_id || 0)
+  acknowledgementStore().listen(props.winWinReport?.win_win_report_id, Model.WinWinReport)
   userSignatureStore().listen(member.value?.user_id || 0)
 
   await fetch()
@@ -186,8 +200,7 @@ onMounted(async () => {
   } else {
     form.value.acknowledgeable_type = Model.WinWinReport
     form.value.acknowledgeable_id = props.winWinReport?.win_win_report_id
-    form.value.leader_id = leader.value?.user_id
-    form.value.member_id = member.value?.user_id
+    form.value.user_id = member.value?.user_id
   }
 })
 
@@ -199,8 +212,7 @@ watch(
     } else {
       form.value.acknowledgeable_type = Model.WinWinReport
       form.value.acknowledgeable_id = props.winWinReport?.win_win_report_id
-      form.value.leader_id = leader.value?.user_id
-      form.value.member_id = member.value?.user_id
+      form.value.user_id = member.value?.user_id
     }
   },
   { deep: true }
