@@ -129,6 +129,18 @@
         </a>
       </router-link>
 
+      <router-link :to="{ name: 'one_on_one.teramind' }" custom v-slot="{ route, isActive, href, navigate }">
+        <a v-tippy="{ content: 'Teramind', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2"
+          :href="href" @click="(evt) => {
+        navigate(evt)
+        macroControl.updateCurrentPage(route.name)
+      }
+        " :class="macroControl.getClass(route.name)">
+          <Teramind :is-active="isActive" class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]"
+            width="20" />
+        </a>
+      </router-link>
+
       <div class="border-t" v-if="session && session?.status != 'missed'"></div>
 
       <router-link :to="{ name: 'one_on_one.export_preview', query: routeRedirection.query }" custom
@@ -171,6 +183,7 @@ import FrameworkInActive from '@/components/atomic-design/atoms/icons/oneOnOne/f
 import CoachingInactive from '@/components/atomic-design/atoms/icons/oneOnOne/coaching-inactive.vue'
 import RetroStatisticActive from '@/components/atomic-design/atoms/icons/retrospective/statistic-active.vue'
 import RetroStatisticInActive from '@/components/atomic-design/atoms/icons/retrospective/statistic-inactive.vue'
+import Teramind from '@/components/atomic-design/atoms/icons/oneOnOne/teramind.vue'
 
 // state
 const macroControl = useMacroControl()
