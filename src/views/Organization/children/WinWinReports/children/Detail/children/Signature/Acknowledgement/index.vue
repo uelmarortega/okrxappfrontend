@@ -28,7 +28,7 @@ import { computed, type PropType } from 'vue'
 
 // types
 import type { WinWinReport } from '@/types/WinWinReport/WinWinReport';
-import type { Acknowledgement } from '@/types/Acknowledgement'
+import type { Acknowledgement } from '@/types/Acknowledgement/Acknowledgement'
 import type { User } from '@/types/User/User';
 
 // relative components

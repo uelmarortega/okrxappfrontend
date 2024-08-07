@@ -79,7 +79,7 @@ import { userSignatureStore } from '@/stores/user_signature/user_signature'
 // types
 import type { WinWinReport } from '@/types/WinWinReport/WinWinReport';
 import type { User } from '@/types/User/User';
-import type { Acknowledgement } from '@/types/Acknowledgement'
+import type { Acknowledgement } from '@/types/Acknowledgement/Acknowledgement'
 
 // atomic components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
