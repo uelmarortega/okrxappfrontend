@@ -58,16 +58,16 @@ const otherAuthenticatedAccounts = computed(() => {
 })
 
 onMounted(() => {
-  if (Cookies.get('intended_url')) {
+  if (!Cookies.get('isSwitchingOrganization') && Cookies.get('intended_url')) {
     isRedirecting.value = true
     var url = Cookies.get('intended_url')
     Cookies.remove('intended_url')
     window.location.href = url
-  } else if (Cookies.get('current_organization_uuid')) {
+  } else if (!Cookies.get('isSwitchingOrganization') && Cookies.get('current_organization_uuid')) {
     isRedirecting.value = true
     router.push({
       name: 'dashboard',
-      params: { uuid: Cookies.get('current_organization_uuid') }
+      params: { uuid: Cookies.get('current_organization_uuid') } 
     })
   }
 })

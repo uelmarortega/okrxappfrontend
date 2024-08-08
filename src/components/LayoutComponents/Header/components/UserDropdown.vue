@@ -69,6 +69,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { computed } from 'vue'
+import Cookies from 'js-cookie'
 
 // common components
 import Dropdown from '@/components/atomic-design/atoms/Dropdown.vue'
@@ -99,6 +100,7 @@ function profile() {
 function changePassword() { }
 
 function switchOrganization() {
+  Cookies.set('isSwitchingOrganization', 'true')
   router.push({
     name: 'organization_selection'
   })
