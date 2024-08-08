@@ -10,7 +10,7 @@
     </div>
 
     <Accordion class="grouped-collapsed mb-3" @collapsed="setContent" :activities="activities"
-      v-if="!isLoadingActivity && userActivities.length !== 0">
+      v-if="isLoaded && !isLoadingActivity && userActivities.length !== 0">
       <template v-slot:header>
 
         <table ref="table" class="table-auto w-full">
@@ -140,7 +140,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed, type PropType, nextTick, watchEffect } from 'vue'
+import { ref, computed, type PropType, nextTick, watch } from 'vue'
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 import { format, startOfDay, isEqual, parseISO } from 'date-fns'
 import { Spinner } from 'flowbite-vue';
@@ -298,9 +298,8 @@ function activityRatePerDay(rate: string) {
   }
 }
 
-
-watchEffect(() => {
-  if (userProductivities.value) {
+watch(() => userProductivities.value, (newValue) => {
+  if (newValue) {
     nextTick(() => {
       fetchUserActivities()
 
@@ -309,6 +308,6 @@ watchEffect(() => {
       isLoaded.value = false
     })
   }
-})
 
+}, { immediate: true })
 </script>
