@@ -158,6 +158,7 @@ import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 // types
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
+import type { UserActivity } from '@/types/Teramind/UserActivity'
 
 // relative components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
@@ -188,19 +189,18 @@ const isLoadingActivity = ref(false)
 const showContent = ref(false)
 const isLoaded = ref(false)
 
-const today = startOfDay(new Date()); // Normalize today to start of the day
+const today = startOfDay(new Date());
 
 const isSameDateRange = computed(() => {
-  const fromDate = startOfDay(parseISO(props.form.from)); // Normalize from date to start of the day
-  const toDate = startOfDay(parseISO(props.form.to)); // Normalize to date to start of the day
+  const fromDate = startOfDay(parseISO(props.form.from));
+  const toDate = startOfDay(parseISO(props.form.to));
   return isEqual(fromDate, toDate);
 });
 
 const isDateEqualToday = computed(() => {
-  const fromDate = startOfDay(parseISO(props.form.from)); // Normalize from date to start of the day
+  const fromDate = startOfDay(parseISO(props.form.from));
   return isSameDateRange.value && isEqual(fromDate, today);
 });
-
 
 const isDateEqualTodayLoop = (timestamp: number): boolean => {
   const today = startOfDay(new Date());
@@ -230,7 +230,8 @@ const activityRatePercentage = computed(() => {
   }
 }
 )
-const userActivities = ref([])
+
+const userActivities = ref<UserActivity[]>([])
 const idledTime = computed(() => useDateFormatter().convertSecondsToHoursWithMinutes(props.activities.idle))
 const hoursWorked = computed(() => useDateFormatter().convertSecondsToHoursWithMinutes(props.activities.time_worked))
 const activeWorked = computed(() => useDateFormatter().convertSecondsToHoursWithMinutes(props.activities.active))
@@ -307,6 +308,4 @@ watch(() => props.activities, (newValue) => {
     isLoaded.value = false
   }
 }, { immediate: true })
-
-
 </script>
