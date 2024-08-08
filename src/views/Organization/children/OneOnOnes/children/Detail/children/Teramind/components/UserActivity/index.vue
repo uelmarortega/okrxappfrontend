@@ -1,6 +1,6 @@
 <template>
   <div class="relative">
-    <div v-if="isLoadingActivity" class="animate-pulse p-3 mx-auto flex items-center justify-center">
+    <div v-if="isLoading || isLoadingActivity" class="animate-pulse p-3 mx-auto flex items-center justify-center">
       <div class="mx-auto p-4">
         <span>
           <Spinner size="10" class="inline-block mr-2" />
@@ -10,7 +10,7 @@
     </div>
 
     <Accordion class="grouped-collapsed mb-3" @collapsed="setContent" :activities="activities"
-      v-if="isLoaded && !isLoadingActivity && userActivities.length !== 0">
+      v-if="!isLoading && userActivities.length !== 0">
       <template v-slot:header>
 
         <table ref="table" class="table-auto w-full">
@@ -130,7 +130,8 @@
       </template>
     </Accordion>
 
-    <div v-if="isLoaded && userActivities.length === 0" class="text-gray-500 pt-4 flex items-center justify-center">
+    <div v-if="isLoaded && userActivities.length === 0 && !isLoadingActivity && !isLoading"
+      class="text-gray-500 pt-4 flex items-center justify-center">
       <div class="mx-auto p-4">
         No synced heatmap data from Teramind for the selected date range.
       </div>
@@ -140,7 +141,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed, type PropType, nextTick, watch } from 'vue'
+import { ref, computed, type PropType, watch } from 'vue'
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 import { format, startOfDay, isEqual, parseISO } from 'date-fns'
 import { Spinner } from 'flowbite-vue';
@@ -148,7 +149,6 @@ import Cookies from 'js-cookie'
 
 // stores
 import { userActivityStore } from '@/stores/teramind/user_activity'
-import { productivityStore } from '@/stores/teramind/productivity'
 import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
 import { userStore } from '@/stores/user'
 
@@ -183,7 +183,6 @@ const props = defineProps({
   }
 })
 
-const perDayProductivities = ref(null)
 const cookieTeramindRange = ref<string | null>('this-week');
 const isLoadingActivity = ref(false)
 const showContent = ref(false)
@@ -216,7 +215,6 @@ const oneOnOneUsers = computed(() =>
 )
 
 const member = computed(() => oneOnOneUsers.value?.find((entry: any) => entry.role === 'member'))
-const userProductivities = computed(() => productivityStore().userProductivity)
 const user = computed(() =>
   // @ts-ignore
   userStore().entries.find((i: any) => i.user_id == member.value.user_id)
@@ -232,7 +230,7 @@ const activityRatePercentage = computed(() => {
   }
 }
 )
-const userActivities = computed(() => userActivityStore().userActivities)
+const userActivities = ref([])
 const idledTime = computed(() => useDateFormatter().convertSecondsToHoursWithMinutes(props.activities.idle))
 const hoursWorked = computed(() => useDateFormatter().convertSecondsToHoursWithMinutes(props.activities.time_worked))
 const activeWorked = computed(() => useDateFormatter().convertSecondsToHoursWithMinutes(props.activities.active))
@@ -278,7 +276,7 @@ function setContent(show: boolean) {
 function fetchUserActivities() {
   isLoadingActivity.value = true
   userActivityStore().fetchUserActivities({ ...props.form }).then((data: any) => {
-    perDayProductivities.value = data
+    userActivities.value = data
     isLoadingActivity.value = false
     isLoaded.value = true
   }).catch(() => {
@@ -298,16 +296,17 @@ function activityRatePerDay(rate: string) {
   }
 }
 
-watch(() => userProductivities.value, (newValue) => {
+watch(() => props.activities, (newValue) => {
   if (newValue) {
-    nextTick(() => {
+    if (props.form.from && props.form.to) {
       fetchUserActivities()
+    }
+    const teramindRangeType = Cookies.get(`teramind_range_type_id_${props.oneOnOne.one_on_one_id}`);
+    cookieTeramindRange.value = teramindRangeType ?? null;
 
-      const teramindRangeType = Cookies.get(`teramind_range_type_id_${props.oneOnOne.one_on_one_id}`);
-      cookieTeramindRange.value = teramindRangeType ?? null;
-      isLoaded.value = false
-    })
+    isLoaded.value = false
   }
-
 }, { immediate: true })
+
+
 </script>
