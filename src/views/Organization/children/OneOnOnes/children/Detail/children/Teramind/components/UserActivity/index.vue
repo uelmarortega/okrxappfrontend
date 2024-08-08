@@ -66,7 +66,7 @@
                     v-tippy="`${cookieTeramindRange === 'today' || isDateEqualToday ? 'The heatmap may not reflect real-time updates for today.' : ''}`" />
                 </div>
                 <Fa :icon="['fal', 'chevron-down']" :class="{ 'fa-rotate-180': showContent }"
-                  class="fa-lg cursor-pointer" />
+                  class="ml-3 fa-lg cursor-pointer" />
               </td>
             </tr>
           </tbody>
