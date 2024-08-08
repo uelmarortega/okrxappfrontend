@@ -99,21 +99,25 @@
                     </td>
                     <td class="text-base py-2 px-4 w-[130px]">
                       <p class="whitespace-nowrap font-semibold">
-                        {{ useDateFormatter().convertSecondsToHoursWithMinutes(item.worked) }}
+                        {{ userActivities.length == 2 ? hoursWorked :
+      useDateFormatter().convertSecondsToHoursWithMinutes(item.worked) }}
                       </p>
                     </td>
                     <td class="text-base py-2 px-4 w-[80px]">
                       <p class="whitespace-nowrap font-semibold">
-                        {{ useDateFormatter().convertSecondsToHoursWithMinutes(item.active) }}
+                        {{ userActivities.length == 2 ? activeWorked :
+      useDateFormatter().convertSecondsToHoursWithMinutes(item.active) }}
                       </p>
                     </td>
                     <td class="text-base py-2 px-4 w-[80px]">
                       <p class="whitespace-nowrap font-semibold">
-                        {{ useDateFormatter().convertSecondsToHoursWithMinutes(item.idle) }}
+                        {{ userActivities.length == 2 ? idledTime :
+      useDateFormatter().convertSecondsToHoursWithMinutes(item.idle) }}
                       </p>
                     </td>
                     <td class="text-base py-2 px-4 w-[80px]">
-                      <p class="whitespace-nowrap font-bold" :class="`text-${progression(item.score, 'perDay')}`">
+                      <p class="whitespace-nowrap font-bold"
+                        :class="`text-${userActivities.length == 2 ? progression(activityRate, 'perGroup') : progression(item.score, 'perDay')}`">
                         {{ userActivities.length == 2 ? activityRatePercentage : activityRatePerDay(item.score) }}
                       </p>
                     </td>
