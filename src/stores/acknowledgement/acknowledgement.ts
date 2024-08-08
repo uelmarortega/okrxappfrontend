@@ -16,9 +16,9 @@ export const acknowledgementStore = defineStore('acknowledgement', () => {
   /**
    * Listen to Broadcast Channel
    */
-  const listen = (member_id: number) => {
+  const listen = (acknowledgeable_id: number, acknowledgeable_type: string) => {
     const channel_name = `organizations.${authStore().currentOrganization
-      ?.organization_id}.acknowledgements.${member_id}`
+      ?.organization_id}.acknowledgements.${acknowledgeable_id}.${acknowledgeable_type}`
 
     crud.listen(channel_name).then((channel: any) => {
       if (!channel.existing) {
