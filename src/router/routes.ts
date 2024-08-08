@@ -395,6 +395,14 @@ export default <RouteRecordRaw[]>[
                   )
               },
               {
+                path: 'one_on_one_teramind',
+                name: 'one_on_one.teramind',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/OneOnOnes/children/Detail/children/Teramind/index.vue'
+                  )
+              },
+              {
                 path: 'frameworks',
                 name: 'one_on_one.frameworks',
                 component: () =>

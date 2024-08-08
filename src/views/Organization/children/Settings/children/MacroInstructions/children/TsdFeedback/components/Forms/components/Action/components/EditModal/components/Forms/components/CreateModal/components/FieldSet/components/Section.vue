@@ -21,8 +21,8 @@
         </div>
       </div>
 
-      <Draggable handleButtonTop="20px" hideHandle :list="formFields" @sorted="handleSort" identifierField="form_field_id"
-        :group="`form_fields`">
+      <Draggable handleButtonTop="20px" hideHandle :list="formFields" @sorted="handleSort"
+        identifierField="form_field_id" :group="`form_fields`">
         <template v-slot:body="{ item }">
           <FormFieldV @remove="handleRemove" class="handle" :field="item" />
         </template>
@@ -47,7 +47,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref, type PropType } from 'vue';
+import { computed, type PropType } from 'vue';
 
 // custom types
 import type { FormField } from '@/types/Form/FormField';
