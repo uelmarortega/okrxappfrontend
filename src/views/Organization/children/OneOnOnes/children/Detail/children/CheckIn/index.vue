@@ -14,6 +14,7 @@
           </div>
         </div>
       </div>
+      <Top3Wins class="mb-5" :session="session" />
       <div v-if="showOldCheckIn">
         <MemberFeeling class="mb-5" :session="session" />
         <MemberMood class="mb-5" :session="session" />
@@ -58,6 +59,7 @@ import MemberFeeling from './components/MemberFeeling.vue'
 import MemberMood from './components/MemberMood.vue'
 import MemberCanDo from './components/MemberCanDo.vue'
 import LeaderHelp from './components/LeaderHelp.vue'
+import Top3Wins from './components/Top3Wins.vue'
 import FeelingAndDoWithAwareness from './components/FeelingAndDoWithAwareness/index.vue'
 import TopChallenges from './components/TopChallenges/index.vue'
 
