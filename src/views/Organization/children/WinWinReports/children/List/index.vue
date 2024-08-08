@@ -73,9 +73,7 @@
           </td>
         </template>
       </Table>
-      <div v-else class="grow mb-20 flex flex-col justify-center items-center">
-        <p class="text-center text-lg font-semibold">No WIN:WINs Available.</p>
-      </div>
+      <NoWinWin v-else />
     </div>
   </div>
 </template>
@@ -102,6 +100,7 @@ import WinWinParticipants from './components/WinWinParticipants/index.vue'
 import ClientName from './components/ClientName.vue'
 import Action from './components/Action.vue'
 import MoreOptions from './components/MoreOptions.vue'
+import NoWinWin from './components/NoWinWin.vue'
 
 // state
 const table = ref<InstanceType<typeof Table>>()
