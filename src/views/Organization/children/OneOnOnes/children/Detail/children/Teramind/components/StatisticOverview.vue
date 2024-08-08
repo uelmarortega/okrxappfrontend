@@ -1,6 +1,7 @@
 <template>
   <div class="border bg-white w-full rounded mb-3 shadow-md cursor-pointer">
-    <div class="flex" v-tippy="`${subInfo == 'worked' || subInfo == 'idle' ? dataTypePopover : ''}`">
+    <div class="flex"
+      v-tippy="`${(subInfo == 'worked' || subInfo == 'idle') && dataTypePopover !== '--' ? dataTypePopover : ''}`">
       <div class="p-2 flex items-center justify-center">
         <div class="p-[10px] w-[60px] h-[60px] bg-[#E6E8FF] image rounded-full flex items-center justify-center">
           <HoursIcon class="primary mx-auto" v-if="subInfo === 'worked'" />
