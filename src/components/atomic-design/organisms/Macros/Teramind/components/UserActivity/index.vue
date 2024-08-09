@@ -41,7 +41,7 @@
                 <OneOnOneParticipants :oneOnOne="actionableData" :role="'member'"
                   v-if="actionableType == Model.OneOnOne" />
 
-                <WinWinParticipants :winWinUser="user" v-else />
+                <WinWinParticipants :winWinUser="user" v-else-if="actionableType == Model.WinWinReport && user" />
               </td>
               <td class="border-b text-base py-2 px-4">
                 <p class="whitespace-nowrap font-semibold">
@@ -245,6 +245,7 @@ const modelIdListener = computed(() => {
     return props.actionableData?.one_on_one_id
   } else {
     // win:win
+    // @ts-ignore
     return props.actionableData?.win_win_report_id
   }
 })
@@ -253,9 +254,11 @@ const member = computed(() => oneOnOneUsers.value?.find((entry: any) => entry.ro
 const user = computed(() => {
   // 1:1
   if (props.actionableType === Model.OneOnOne) {
+    // @ts-ignore
     return userStore().entries.find((i: any) => i.user_id == member?.value.user_id)
   } else {
     // win:win
+    // @ts-ignore
     return userStore().entries.find((i: any) => i.user_id == props.actionableData?.user_id)
   }
 }
