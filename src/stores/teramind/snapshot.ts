@@ -1,5 +1,6 @@
 // npm dependencies
 import { defineStore } from 'pinia'
+import type { Ref } from 'vue'
 
 // composables
 import useCrud from '@/composables/pinia/useCrud'
@@ -18,6 +19,6 @@ export const snapshotStore = defineStore('snapshot', () => {
 
   return {
     ...crud,
-    entries: crud.entries.value as Snapshot[],
+    entries: crud.entries as Ref<Snapshot[]>,
   }
 })

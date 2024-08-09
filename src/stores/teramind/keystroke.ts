@@ -1,5 +1,6 @@
 // npm dependencies
 import { defineStore } from 'pinia'
+import type { Ref } from 'vue'
 
 // composables
 import useCrud from '@/composables/pinia/useCrud'
@@ -17,6 +18,6 @@ export const keystrokeStore = defineStore('keystroke', () => {
 
   return {
     ...crud,
-    entries: crud.entries.value as Keystroke[],
+    entries: crud.entries as Ref<Keystroke[]>,
   }
 })
