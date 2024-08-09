@@ -1,6 +1,7 @@
 <template>
   <div class="relative">
-    <div v-if="isLoading || isLoadingActivity" class="animate-pulse p-3 mx-auto flex items-center justify-center">
+    <div v-if="!isLoaded && (isLoading || isLoadingActivity)"
+      class="animate-pulse p-3 mx-auto flex items-center justify-center">
       <div class="mx-auto p-4">
         <span>
           <Spinner size="10" class="inline-block mr-2" />
