@@ -103,6 +103,7 @@ const query = ref<any>({
     created_by: authUserId.value,
     eager_loads: ['noteable'],
     noteableType: noteableType.value,
+    exclude_text_empty:true
 })
 
 async function fetch(page?: number) {
