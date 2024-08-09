@@ -13,8 +13,7 @@
           <div class="flex items-center space-x-2">
             <div class="member">
               <!-- @vue-ignore -->
-              <UserAvatar :id="oneOnOneUser.one_on_one_user_id" class="rounded-full hover:ring-2 hover:ring-green-300"
-                :size="32" :user="user" v-tippy="{
+              <UserAvatar class="rounded-full hover:ring-2 hover:ring-green-300" :size="32" :user="user" v-tippy="{
         content: `<span class='capitalize text-sm'>${user.profile?.full_name} </br>(Member) </span>`,
         placement: 'top'
       }" />
@@ -87,7 +86,8 @@ import { userStore } from '@/stores/user'
 
 // types
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
-import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
+import type { WinWinReport } from '@/types/WinWinReport/WinWinReport'
+import type { User } from '@/types/User/User'
 
 // composables
 import { useDateFormatter } from '@/composables/utils/useDateFormatter'
@@ -104,13 +104,15 @@ interface DayProductivity {
 }
 
 
+type ActionableData = OneOnOne | WinWinReport
+
 const props = defineProps({
-  oneOnOne: {
-    type: Object as PropType<OneOnOne>,
+  actionableData: {
+    type: Object as PropType<ActionableData>,
     required: true
   },
-  oneOnOneUser: {
-    type: Object as PropType<OneOnOneUser>,
+  user: {
+    type: Object as PropType<User>,
     default: null
   },
   form: {
@@ -138,7 +140,7 @@ const formatDate = (day: Date, dateFormat: string) => {
 
 // computed
 const user = computed(() =>
-  userStore().entries.find((i: any) => i.user_id == props.oneOnOneUser.user_id)
+  userStore().entries.find((i: any) => i.user_id == props.user.user_id)
 )
 
 function fetch(day: Date) {

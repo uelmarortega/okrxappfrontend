@@ -38,7 +38,10 @@
           <tbody>
             <tr class="border-b hover:bg-gray-100 relative">
               <td class="border-b text-base py-2 px-4">
-                <OneOnOneParticipants :oneOnOne="oneOnOne" :role="'member'" />
+                <OneOnOneParticipants :oneOnOne="actionableData" :role="'member'"
+                  v-if="actionableType == Model.OneOnOne" />
+
+                <WinWinParticipants :winWinUser="user" v-else />
               </td>
               <td class="border-b text-base py-2 px-4">
                 <p class="whitespace-nowrap font-semibold">
@@ -63,6 +66,7 @@
               <td class="text-base py-2 px-4 flex items-center justify-between">
                 <div class="whitespace-nowrap mr-auto">
                   <BarGraph :activities="activities" :item="userActivities[0]" :activityType="'Average'"
+                    :actionableType="actionableType"
                     v-tippy="`${cookieTeramindRange === 'today' || isDateEqualToday ? 'The heatmap may not reflect real-time updates for today.' : ''}`" />
                 </div>
                 <Fa :icon="['fal', 'chevron-down']" :class="{ 'fa-rotate-180': showContent }"
@@ -88,8 +92,8 @@
                       <div class="flex items-center space-x-2 justify-start ml-10">
                         <div class="member">
                           <!-- @vue-ignore -->
-                          <UserAvatar :id="member.one_on_one_user_id"
-                            class="rounded-full hover:ring-2 hover:ring-green-300" :size="32" :user="user" v-tippy="{
+                          <UserAvatar class="rounded-full hover:ring-2 hover:ring-green-300" :size="32" :user="user"
+                            v-tippy="{
       content: `<span class='capitalize text-sm'>${user.profile?.full_name} </br>(Member) </span>`,
       placement: 'top'
     }" />
@@ -123,6 +127,7 @@
                     </td>
                     <td class="text-base py-2 px-4 flex items-center justify-between">
                       <BarGraph :activities="activities" :item="item" :activityType="'Daily'"
+                        :actionableType="actionableType"
                         v-tippy="`${cookieTeramindRange === 'today' || isDateEqualToday || isDateEqualTodayLoop(item.agent.timestamp_ex) ? 'The heatmap may not reflect real-time updates for today.' : ''}`" />
                     </td>
                   </tr>
@@ -159,20 +164,32 @@ import { userStore } from '@/stores/user'
 // composables
 import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 
+// enums
+import Model from '@/enum/modules/Model';
+
 // types
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
 import type { UserActivity } from '@/types/Teramind/UserActivity'
+import type { WinWinReport } from '@/types/WinWinReport/WinWinReport'
 
 // relative components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 import Accordion from './components/Accordion.vue'
 import BarGraph from './components/BarGraph.vue'
-import OneOnOneParticipants from '../../../../../List/components/OneOnOneParticipants/index.vue'
+
+import WinWinParticipants from '@/views/Organization/children/WinWinReports/children/List/components/WinWinParticipants/components/ParticipantItem.vue'
+import OneOnOneParticipants from '@/views/Organization/children/OneOnOnes/children/List/components/OneOnOneParticipants/index.vue'
+
+type ActionableData = OneOnOne | WinWinReport
 
 const props = defineProps({
-  oneOnOne: {
-    type: Object as PropType<OneOnOne>,
+  actionableData: {
+    type: Object as PropType<ActionableData>,
+    required: true
+  },
+  actionableType: {
+    type: String,
     required: true
   },
   form: {
@@ -212,16 +229,36 @@ const isDateEqualTodayLoop = (timestamp: number): boolean => {
   return isEqual(today, dateFromTimestamp);
 };
 
-const oneOnOneUsers = computed(() =>
-  oneOnOneUserStore().entries.filter(
-    (entry: OneOnOneUser) => entry.one_on_one_id === props.oneOnOne.one_on_one_id
-  )
-)
+const oneOnOneUsers = computed<OneOnOneUser[]>(() => {
+  if (props.actionableType === Model.OneOnOne) {
+    // 1:1
+    return oneOnOneUserStore().entries.filter(
+      (entry: OneOnOneUser) => entry.one_on_one_id === props.actionableData?.one_on_one_id
+    );
+  }
+  return []; // Fallback if actionableType is not OneOnOne
+});
+
+const modelIdListener = computed(() => {
+  // 1:1
+  if (props.actionableType === Model.OneOnOne) {
+    return props.actionableData?.one_on_one_id
+  } else {
+    // win:win
+    return props.actionableData?.win_win_report_id
+  }
+})
 
 const member = computed(() => oneOnOneUsers.value?.find((entry: any) => entry.role === 'member'))
-const user = computed(() =>
-  // @ts-ignore
-  userStore().entries.find((i: any) => i.user_id == member.value.user_id)
+const user = computed(() => {
+  // 1:1
+  if (props.actionableType === Model.OneOnOne) {
+    return userStore().entries.find((i: any) => i.user_id == member?.value.user_id)
+  } else {
+    // win:win
+    return userStore().entries.find((i: any) => i.user_id == props.actionableData?.user_id)
+  }
+}
 )
 
 
@@ -306,10 +343,20 @@ watch(() => props.activities, (newValue) => {
     if (props.form.from && props.form.to) {
       fetchUserActivities()
     }
-    const teramindRangeType = Cookies.get(`teramind_range_type_id_${props.oneOnOne.one_on_one_id}`);
+    const teramindRangeType = Cookies.get(`teramind_range_type_id_${modelIdListener.value}_${props.actionableType}`);
     cookieTeramindRange.value = teramindRangeType ?? null;
 
     isLoaded.value = false
   }
 }, { immediate: true })
 </script>
+
+<style lang="scss" scoped>
+.member {
+  position: relative;
+
+  &:hover {
+    z-index: 1;
+  }
+}
+</style>

@@ -1,5 +1,6 @@
 <template>
-  <PerfectScrollbar ref="perfectScrollbar" class="max-w-[300px]">
+  <PerfectScrollbar ref="perfectScrollbar"
+    :class="actionableType == Model.OneOnOne ? 'max-w-[300px]' : 'max-w-[1250px]'">
     <div class="chart-container w-full max-h-[200px] flex m-0 p-0">
       <div class="chart min-w-[1500px] h-[110px] bg-white p-1">
         <div class="time-labels bg-white">
@@ -13,10 +14,10 @@
 
         <div class="activity-bar">
           <div v-for="(entry, index) in item.bars.activityBar.entries" :key="index" class="activity" :style="{
-            left: getStartX(entry.s),
-            width: getDurationWidth(entry.s, entry.e),
-            backgroundColor: entry.c
-          }" v-tippy="{ content: tooltipContent(entry), placement: 'left', hideOnClick: false }">
+      left: getStartX(entry.s),
+      width: getDurationWidth(entry.s, entry.e),
+      backgroundColor: entry.c
+    }" v-tippy="{ content: tooltipContent(entry), placement: 'left', hideOnClick: false }">
           </div>
         </div>
       </div>
@@ -29,6 +30,9 @@
 import { ref, onMounted } from 'vue'
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 
+// enums
+import Model from '@/enum/modules/Model';
+
 // types
 import type { PropType } from 'vue'
 import type { UserActivity } from '@/types/Teramind/UserActivity'
@@ -36,6 +40,10 @@ import type { UserActivity } from '@/types/Teramind/UserActivity'
 const props = defineProps({
   activities: {
     type: Object,
+    required: true
+  },
+  actionableType: {
+    type: String,
     required: true
   },
   item: {

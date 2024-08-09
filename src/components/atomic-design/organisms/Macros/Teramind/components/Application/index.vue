@@ -1,6 +1,6 @@
 <template>
   <div>
-    <Keystroke :oneOnOne="oneOnOne" :form="form" :activities="activities" />
+    <Applications :memberProfile="memberProfile" :form="form" :activities="activities" />
   </div>
 </template>
 
@@ -9,15 +9,15 @@
 import { type PropType } from 'vue'
 
 // types
-import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
+import type { Profile } from '@/types/Profile/Profile'
 
 // relative components
-import Keystroke from './components/List/index.vue'
+import Applications from './components/List/index.vue'
 
 defineProps({
-  oneOnOne: {
-    type: Object as PropType<OneOnOne>,
-    required: true
+  memberProfile: {
+    type: Object as PropType<Profile>,
+    default: null,
   },
   form: {
     type: Object,
