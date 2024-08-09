@@ -1,7 +1,6 @@
 <template>
   <div class="relative">
-    <div v-if="!isLoaded && (isLoading || isLoadingActivity)"
-      class="animate-pulse p-3 mx-auto flex items-center justify-center">
+    <div v-if="isLoadingActivity || isLoading" class="animate-pulse p-3 mx-auto flex items-center justify-center">
       <div class="mx-auto p-4">
         <span>
           <Spinner size="10" class="inline-block mr-2" />
@@ -11,7 +10,7 @@
     </div>
 
     <Accordion class="grouped-collapsed mb-3" @collapsed="setContent" :activities="activities"
-      v-if="!isLoading && userActivities.length !== 0">
+      v-if="!isLoading && !isLoadingActivity && userActivities.length !== 0">
       <template v-slot:header>
 
         <table ref="table" class="table-auto w-full">
