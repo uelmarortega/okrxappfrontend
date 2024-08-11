@@ -27,7 +27,7 @@
         <template v-slot:body>
 
           <PerfectScrollbar ref="scrollbar" :options="{ wheelPropagation: false }"
-            class="w-full max-h-[400px] top-full translate-y-[1px] grid grid-cols-3 gap-4"
+            class="w-full max-h-[400px] top-full translate-y-[1px] grid grid-cols-4 gap-4"
             :class="{ '!w-full !grid-cols-1': itemsByDate[formatDate(day.date, 'yyyy-MM-dd')]?.isBusy || itemsByDate[formatDate(day.date, 'yyyy-MM-dd')].items.length === 0 }">
 
             <div v-for="(item, index) in itemsByDate[formatDate(day.date, 'yyyy-MM-dd')]?.items || []" :key="index"
