@@ -13,6 +13,9 @@
 import { ref, onMounted, watchEffect } from 'vue'
 import SignaturePad from "signature_pad"
 
+// store
+import { userSignatureStore } from '@/stores/user_signature/user_signature'
+
 const emits = defineEmits(['signatureAdded'])
 const signaturePadCanvas: any = ref(null)
 const signaturePad = ref()
@@ -58,6 +61,7 @@ watchEffect(() => {
   if (signaturePad.value) {
     signaturePad.value.addEventListener("endStroke", () => {
       emits("signatureAdded", signaturePad.value.toDataURL())
+      userSignatureStore().currentSignature = signaturePad.value.toDataURL()
     });
   }
 })

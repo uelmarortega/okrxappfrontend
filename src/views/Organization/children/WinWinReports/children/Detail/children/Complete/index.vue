@@ -1,9 +1,14 @@
 <template>
-  <div class="absolute w-full h-full bg-white rounded border flex flex-col">
+  <div class="w-full h-full bg-white rounded border flex flex-col"
+    v-if="isLoaded && (!isAcknowledged || !isCurrentUserLeader)">
+    <UnableToAccessPage :title="'Access Restricted'"
+      :description="'You might not have access to this page, or the leader and member should acknowledge before scheduling.'" />
+  </div>
+  <div class="absolute w-full h-full bg-white rounded border flex flex-col" v-else>
     <div class="border-b p-3">
       <div class="font-semibold text-lg">{{
-        shouldScheduleNextWinWin ? 'Schedule Next WIN:WIN Review' : 'Complete WIN:WIN Review'
-      }}
+      shouldScheduleNextWinWin ? 'Schedule Next WIN:WIN Review' : 'Complete WIN:WIN Review'
+    }}
       </div>
     </div>
     <div v-if="shouldScheduleNextWinWin && isLoaded" class="grow flex flex-col">
@@ -109,10 +114,16 @@ import { tsdFeedbackStore } from '@/stores/tsd_feedback/tsd_feedback';
 import { addQuarters, format, parseISO, startOfQuarter } from 'date-fns';
 import { tsdFeedbackFormStore } from '@/stores/tsd_feedback/tsd_feedback_form';
 import { tsdFeedbackFormUserStore } from '@/stores/tsd_feedback/tsd_feedback_form_user';
+import { acknowledgementStore } from '@/stores/acknowledgement/acknowledgement';
+import { authStore } from '@/stores/auth'
+
+// enums
+import Model from '@/enum/modules/Model'
 
 // common components
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
 import Tooltip from '@/components/atomic-design/atoms/Tooltip.vue'
+import UnableToAccessPage from '@/components/atomic-design/atoms/UnableToAccessPage.vue'
 
 const props = defineProps({
   winWinReport: {
@@ -237,12 +248,32 @@ const menuItems = ref([
 const isLoaded = ref(false)
 const router = useRouter()
 const route = useRoute()
+const isCurrentUserLeader = computed(() => authStore().user_id === props.winWinReport.facilitator_id)
 
 // computed
 const tsdFeedback = computed(() => {
   return tsdFeedbackStore().entries.find((i: any) => i.tsd_feedback_id === form.value.tsd_feedback_id)
 })
 const tsdFeedbackForms = computed(() => tsdFeedbackFormStore().entries.filter((i) => i.tsd_feedback_id === tsdFeedback.value?.tsd_feedback_id))
+
+// restriction of redirect here
+const acknowledged = computed(() => {
+  return acknowledgementStore().entries.filter((i: any) =>
+    i.acknowledgeable_id === props.winWinReport?.win_win_report_id &&
+    i.acknowledgeable_type === Model.WinWinReport
+  );
+});
+
+const isAcknowledged = computed(() => {
+  if (!acknowledged.value) {
+    return false;
+  }
+  // Find the acknowledgment entry for the member
+  const memberAcknowledgment = acknowledged.value.find((entry: any) => entry.user_id === props.winWinReport?.user_id);
+  const leaderAcknowledgment = acknowledged.value.find((entry: any) => entry.user_id === props.winWinReport?.facilitator_id);
+  return (memberAcknowledgment?.acknowledged || false) && (leaderAcknowledgment?.acknowledged || false);
+});
+
 
 // functions
 function fetch() {
@@ -258,7 +289,7 @@ function fetch() {
         'latestSession',
         'tsdFeedback.tsdFeedbackForms.tsdFeedbackFormUsers.user.profile',
         'winWinReportClient.organization',
-        'schedule'
+        'schedule',
       ],
     })
     .then(() => {
@@ -278,7 +309,7 @@ function submit() {
       if (props.winWinReport.status !== 'completed') {
         completeWinWin()
       }
-      
+
       router.push({
         name: 'win_win_report',
         params: { win_win_report_id: result.win_win_report_id }
@@ -319,11 +350,11 @@ function completeWinWin() {
   winWinReportStore().patch(props.winWinReport.win_win_report_id, new Form({
     status: 'completed',
   }))
-  .catch(() => {
-    toast.error('Failed to complete Win:Win.', {
-      position: 'top-right',
+    .catch(() => {
+      toast.error('Failed to complete Win:Win.', {
+        position: 'top-right',
+      })
     })
-  })
 }
 
 function fillForm() {

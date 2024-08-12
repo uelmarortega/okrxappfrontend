@@ -4,13 +4,24 @@
       <FontAwesomeIcon :icon="['fal', 'triangle-exclamation']" class="text-[100px]" />
     </div>
     <div class="text-center">
-      Page Not Found
+      {{ title }}
       <div class="text-sm text-gray-500">
-        You might not have access to this page or it might have been deleted.
+        {{ description }}
       </div>
     </div>
   </div>
 </template>
 <script setup lang="ts">
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
+
+defineProps({
+  title: {
+    type: String,
+    default: "Page Not Found"
+  },
+  description: {
+    type: String,
+    default: "You might not have access to this page or it might have been deleted."
+  },
+})
 </script>

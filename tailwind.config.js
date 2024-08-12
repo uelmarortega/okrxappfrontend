@@ -57,6 +57,10 @@ module.exports = {
         "2xl": "1536px", // 2x Extra large screens (e.g. large desktops)
         "3xl": "1920px", // 3x Extra large screens
         "4xl": "2260px", // 4x Extra large screens
+        smMinMax: { min: '640px', max: '767px' },  // Small screens (640px - 767px)
+        mdMinMax: { min: '768px', max: '1023px' }, // Medium screens (768px - 1023px)
+        lgMinMax: { min: '1024px', max: '1279px' }, // Large screens (1024px - 1279px)
+        xlMinMax: { min: '1280px', max: '1535px' }, // Extra large screens (1280px - 1535px)
       },
       typography: {
         DEFAULT: {
