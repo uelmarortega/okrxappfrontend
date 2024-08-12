@@ -121,7 +121,7 @@
         </a>
       </router-link>
 
-      <div class="border-t"></div>
+      <div class="border-t" v-if="winWinReport.status === 'completed'"></div>
 
       <router-link :to="{ name: 'win_win_report.export_preview' }" custom v-slot="{ href, navigate }">
         <a v-tippy="{ content: 'Export WIN:WIN Session', placement: 'left' }" target="_blank"
