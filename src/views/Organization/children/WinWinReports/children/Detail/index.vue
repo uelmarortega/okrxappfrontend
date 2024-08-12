@@ -23,12 +23,13 @@
                       <SessionTimer class="mr-3" />
                       <CompleteWinWinVue class="mr-2" :win-win-report="winWinReport" />
                       <div>
-                        <Button v-if="useWinWinReport().checkIfAuthCanEdit(winWinReport)"
+                        <Button v-if="useWinWinReport().checkIfAuthCanEdit(winWinReport) && winWinReport.status !== 'completed'"
+                          v-tippy="{ content: 'Edit WIN:WIN' }"
                           :to="{ name: 'win_win_reports.edit', params: { win_win_report_id: winWinReport.win_win_report_id } }"
                           variant="light" class="mr-2">
-                          <Fa :icon="['fal', 'pen']" class="mr-2" />
-                          Edit
+                          <Fa :icon="['fal', 'pen']" />
                         </Button>
+
                       </div>
                       <!-- in export view session controller should be excluded -->
                       <SessionControls v-if="role && route.name !== 'win_win_report.export_preview'" :role="role"
@@ -45,7 +46,7 @@
                     </div>
                     <div class="flex-1 p-3 border-r">
                       <span class="text-gray-500"> Client: </span>
-                      <div class="font-semibold">{{client.name || 'GoTeam Inc.'}}</div>
+                      <div class="font-semibold">{{ client.name || 'GoTeam Inc.' }}</div>
                     </div>
                     <div class="flex-1 p-3">
                       <span class="text-gray-500"> Employment Start Date: </span>
@@ -201,6 +202,7 @@ function fetch() {
         'tsdFeedback',
         'schedule',
         'winWinClientPoc.user.profile',
+        'acknowledgement'
       ],
       eager_load_counts: ['child'],
     })

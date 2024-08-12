@@ -135,6 +135,7 @@ import {
   faCommentAltSmile,
   faBullhorn,
   faCircleEllipsis,
+  faFileSignature,
   faThumbsUp,
 } from '@fortawesome/pro-light-svg-icons'
 
@@ -190,7 +191,7 @@ import {
   faFileLines as faFileLinesSolid,
   faChartNetwork as faChartNetworkSolid,
   faChartUser as faChartUserSolid,
-  faCameraCircle as faCameraCircle,
+  faCameraCircle as faCameraCircleSolid,
   faPaperPlane as faPaperPlane,
   faPaperPlane as faPaperPlaneSolid,
   faChevronDown as faChevronDownSolid,
@@ -222,7 +223,11 @@ import {
   faCrown as faCrownSolid,
   faCircleEllipsis as faCircleEllipsisSolid,
   faCalendarLinesPen as faCalendarLinesPenSolid,
-  faImage as faImageSolid
+  faImage as faImageSolid,
+  faSignatureSlash as faSignatureSlashSolid,
+  faSignature,
+  faRecordVinyl as faRecordVinylSolid,
+  faCircle as faCircleSolid,
 } from '@fortawesome/pro-solid-svg-icons'
 
 import {
@@ -233,7 +238,8 @@ import {
   faForwardStep as faForwardStepDuotone,
   faBackwardStep as faBackwardStepDuotone,
   faTrashList,
-  faRoadBarrier
+  faRoadBarrier,
+  faComments as faCommentsDuotone, 
 } from '@fortawesome/pro-duotone-svg-icons'
 
 library.add(
@@ -376,7 +382,7 @@ library.add(
   faArrowRotateLeft,
   faChartUserSolid,
   faCommentsQuestionDuotone,
-  faCameraCircle,
+  faCameraCircleSolid,
   faPaperPlane,
   faPaperPlaneSolid,
   faChevronDownSolid,
@@ -463,7 +469,13 @@ library.add(
   faCircleEllipsis,
   faCircleEllipsisSolid,
   faCalendarLinesPenSolid,
-  faImageSolid
+  faImageSolid,
+  faFileSignature,
+  faSignatureSlashSolid,
+  faSignature,
+  faRecordVinylSolid,
+  faCircleSolid,
+  faCommentsDuotone,
 )
 
 export default {

@@ -5,12 +5,12 @@
     </div>
     <div class="period-covered flex items-center w-full">
       <FormInput inputClass="text-md !h-[37.9px]" :form="form" field="coaching_period_start_date" type="date"
-        @change="handleChange" />
+        @change="handleChange" :disabled="isAcknowledged"/>
       <div class="p-2">
         <Fa :icon="['fal', 'arrow-right']" />
       </div>
       <FormInput inputClass="text-md !h-[37.9px]" :form="form" field="coaching_period_end_date" type="date"
-        @change="handleChange" />
+        @change="handleChange"  :disabled="isAcknowledged" />
     </div>
     <div class="text-sm text-danger mt-1">
       {{ errorMessage }}
@@ -44,6 +44,10 @@ const props = defineProps({
   },
   session: {
     type: Object
+  },
+  isAcknowledged: {
+    type: Boolean,
+    required: true
   }
 })
 

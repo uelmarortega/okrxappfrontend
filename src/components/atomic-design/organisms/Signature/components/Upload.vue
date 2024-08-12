@@ -1,6 +1,6 @@
 <template>
   <div class="mb-3 border border-gray-200 rounded  items-center p-2 bg-light text-center">
-    <div v-if="!previewUrl && authSignature?.type != 'upload'">
+    <div v-if="!previewUrl && authSignature?.type != 'upload' && !currentUploaded">
       <div class="text-gray-500 mt-1">
         Note: Better to upload image with white/transparent background
       </div>
@@ -13,10 +13,12 @@
       </div>
     </div>
 
-    <div class="p-2 bg-light rounded text-center preview-container" v-else>
+    <div class="p-2 bg-light rounded text-center preview-container"
+      v-else-if="currentUploaded || authSignature?.signature">
       <!-- NOT UPLOADED YET -->
       <div class="flex justify-center">
-        <img v-if="authSignature?.type != 'upload'" :src="previewUrl" alt="Preview" class="preview-image" />
+        <img v-if="authSignature?.type != 'upload'" :src="previewUrl || currentUploaded" alt="Preview"
+          class="preview-image" />
         <img v-if="authSignature?.type == 'upload'" :src="authSignature?.signature" alt="Preview"
           class="preview-image" />
       </div>
@@ -27,8 +29,11 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, watchEffect } from 'vue'
+import { ref, computed, watchEffect } from 'vue'
 import { Button } from 'flowbite-vue'
+
+// store
+import { userSignatureStore } from '@/stores/user_signature/user_signature'
 
 defineProps({
   authSignature: {
@@ -48,6 +53,8 @@ const emits = defineEmits(['uploadAdded'])
 const maxSize = 2 * 1024 * 1024; // 2MB
 const maxWidth = 1920;
 const maxHeight = 1080;
+
+const currentUploaded = computed(() => userSignatureStore().currentImgUploaded)
 
 function validateFile(file: File): Promise<boolean> {
   return new Promise((resolve) => {
@@ -114,6 +121,7 @@ function clear() {
   selectedFile.value = null
   previewUrl.value = null
   dataURL.value = null
+  userSignatureStore().currentImgUploaded = null
 }
 
 watchEffect(() => {

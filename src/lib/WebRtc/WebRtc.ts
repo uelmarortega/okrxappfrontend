@@ -4,8 +4,9 @@ import MainHandle from './Handles/MainHandle'
 import VideoUploader from './Handles/VideoUploader'
 import RemoteFeed from './Handles/RemoteFeed'
 import ScreenShare from './Handles/ScreenShare'
+import Emitter from '@/lib/Emitter'
 
-export class WebRtc {
+export class WebRtc  extends Emitter {
   // private properties
   private janus!: typeof Janus
   private opaqueId: string
@@ -27,6 +28,7 @@ export class WebRtc {
     public interceptor: Function,
     public mediaDeviceManager: MediaDeviceManager
   ) {
+    super()
     this.opaqueId = Janus.randomString(12)
   }
 
@@ -144,6 +146,10 @@ export class WebRtc {
       this.userId,
       this.mediaDeviceManager
     )
+
+    remote_feed.on('audioAvailable', () => {
+      this.emit('audioAvailable', remote_feed)
+    })
 
     this.remoteFeeds.push(remote_feed)
     if (remote_feed.type == 'audio' && this.userId != remote_feed.userId) {

@@ -3,7 +3,7 @@
     <div class="mb-2">
       <label class="text-[.875rem] leading-normal text-gray-600 font-normal">Purpose</label>
     </div>
-    <Select @update:model-value="handleChange" :disabled="form.busy" v-model="form.purpose" :options="options" size="sm"
+    <Select @update:model-value="handleChange" :disabled="form.busy || isAcknowledged" v-model="form.purpose" :options="options" size="sm"
       class="text-black" />
   </div>
 </template>
@@ -30,6 +30,10 @@ const props = defineProps({
   },
   session: {
     type: Object,
+  },
+  isAcknowledged: {
+    type: Boolean,
+    required: true
   }
 })
 
