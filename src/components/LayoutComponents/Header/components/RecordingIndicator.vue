@@ -93,7 +93,7 @@ onBeforeUnmount(() => {
 })
 
 watch(() => currentSession.value?.status, (new_value, old_value) => {
-  if (old_value == SessionStatus.InProgress && new_value != SessionStatus.InProgress) {
+  if (old_value == SessionStatus.InProgress && new_value != SessionStatus.InProgress && currentSession.value?.recording_status == SessionRecordingStatus.Recording) {
     sessionRecorderStore().stopRecording()
   }
 })

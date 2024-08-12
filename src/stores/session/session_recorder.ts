@@ -49,7 +49,7 @@ export const sessionRecorderStore = defineStore('session_recorder', () => {
                   use_session_recorder.recordingStatus.value == SessionRecordingStatus.Recording
                 ) {
                   const _recorder = recorder.value
-                  recorder.value.stopRecording().then(async () => {
+                  recorder.value?.stopRecording().then(async () => {
                     addRecordingChunk({
                       blob: await _recorder.getBlob(),
                       timestamp: new Date().getTime()
@@ -114,6 +114,8 @@ export const sessionRecorderStore = defineStore('session_recorder', () => {
 
           shouldMergeOtherParticipantsAudio.value = _stream.getAudioTracks().length == 0
 
+          mergeCurrentUserAudio()
+
           if (shouldMergeOtherParticipantsAudio.value) {
             // merge remote stream audio
             videoRoomStore().webrtc?.remoteFeeds.map((remote_feed) => {
@@ -124,7 +126,7 @@ export const sessionRecorderStore = defineStore('session_recorder', () => {
 
             videoRoomStore().webrtc?.on('audioAvailable', (remote_feed: RemoteFeed) => {
               if (remote_feed.type == RemoteFeedType.Audio && remote_feed.stream) {
-                console.log('merge remote audio1', remote_feed);
+                console.log('merge remote audio1', remote_feed)
                 videoStreamMerger.value.addStream(remote_feed.stream, {})
               }
             })
@@ -228,27 +230,30 @@ export const sessionRecorderStore = defineStore('session_recorder', () => {
       videoStreamMerger.value.stop()
       videoStreamMerger.value.destroy()
     }
+
+    originalAudioStream.value = null
+  }
+
+  function mergeCurrentUserAudio() {
+    if (
+      videoStreamMerger.value?.result &&
+      videoRoomStore().webrtc?.mainHandle?.audioStream?.merger?.result
+    ) {
+      const _stream = videoRoomStore().webrtc?.mainHandle.audioStream?.merger?.result
+      videoStreamMerger.value.addStream(_stream, {})
+
+      if (originalAudioStream.value) {
+        videoStreamMerger.value.removeStream(originalAudioStream.value)
+      }
+
+      originalAudioStream.value = _stream
+    }
   }
 
   watch(
-    () => [
-      videoStreamMerger.value?.result,
-      videoRoomStore().webrtc?.mainHandle?.audioStream?.merger?.result
-    ],
+    () => [videoRoomStore().webrtc?.mainHandle?.audioStream?.merger?.result],
     () => {
-      if (
-        videoStreamMerger.value?.result &&
-        videoRoomStore().webrtc?.mainHandle?.audioStream?.merger?.result
-      ) {
-        const _stream = videoRoomStore().webrtc?.mainHandle.audioStream?.merger?.result
-        videoStreamMerger.value.addStream(_stream, {})
-
-        if (originalAudioStream.value) {
-          videoStreamMerger.value.removeStream(originalAudioStream.value)
-        }
-
-        originalAudioStream.value = _stream
-      }
+      mergeCurrentUserAudio()
     }
   )
 
