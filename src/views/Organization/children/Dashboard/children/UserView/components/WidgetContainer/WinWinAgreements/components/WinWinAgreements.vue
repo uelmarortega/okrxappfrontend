@@ -10,14 +10,15 @@
                 <div class="border-l px-4">
                     <p class="text-md font-semibold">{{ nextWinWinReport.name }}</p>
                     <p>{{ tConvert(nextWinWinReport.schedule.start_time) }}</p>
-                    <div class="flex">
-                        <UserAvatar :user="nextWinWinReport.facilitator" :size="30"
-                            class="w-8 flex items-center justify-center" />
-                        <div class="flex flex-col p-2">
-                            <span class="text-[15px] font-semibold">{{ nextWinWinReport.facilitator.profile.full_name
-                                }}</span>
-                            <span class="text-[13px]">{{ Position.extractPositionTitle(nextWinWinReport.facilitator)
-                                }}</span>
+                    <div class="w-full flex items-center mt-1">
+                        <UserAvatar :user="nextWinWinReport.facilitator" />
+                        <div class="font-medium grow text-ellipsis whitespace-nowrap overflow-hidden ml-2"
+                            v-tippy="{ content: `${nextWinWinReport.facilitator.profile.full_name}`, placement: 'top' }">
+                            {{ nextWinWinReport.facilitator.profile.full_name }}
+                            <div class="grow text-[.7rem] relative text-ellipsis whitespace-nowrap overflow-hidden"
+                                v-tippy="{ content: `${Position.extractPositionTitle(nextWinWinReport.facilitator) || 'Unassigned'}`, placement: 'top' }">
+                                {{ Position.extractPositionTitle(nextWinWinReport.facilitator) || 'Unassigned' }}
+                            </div>
                         </div>
                     </div>
                 </div>

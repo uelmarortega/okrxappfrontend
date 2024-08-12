@@ -1,9 +1,7 @@
 <template>
-  <button @click="submit(SessionStatus.Stopped)"
-    v-if="!readonly"
-    class="py-1 px-3 focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center text-white bg-danger">
+  <Button v-if="!readonly" @click="submit(SessionStatus.Stopped)" v-tippy="{ content: 'End Session' }" variant="danger">
     <Fa :icon="['fal', 'phone-hangup']" />
-  </button>
+  </Button>
   <div v-else class="rounded border border-warning px-2 py-1 bg-warning/10 text-warning font-semibold">
     In Progress
   </div>
@@ -14,6 +12,9 @@ import SessionStatus from '@/enum/modules/session/SessionStatus'
 import { sessionStore } from '@/stores/session/session'
 import type { Session } from '@/types/Session/Session'
 import { ref, type PropType } from 'vue'
+
+// common components
+import Button from '@/components/atomic-design/atoms/Button.vue'
 
 const props = defineProps({
   session: {
