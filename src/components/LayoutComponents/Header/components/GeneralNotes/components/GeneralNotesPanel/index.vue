@@ -128,6 +128,7 @@ const handlePrivacyUpdate = (privacy: string) => {
       created_by: authUserId.value,
       noteableType: noteableType.value.length > 0 ? noteableType.value : ['none'],
       eager_loads: ['noteable'],
+      exclude_text_empty:true
     }
 
   } else {
