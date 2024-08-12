@@ -84,25 +84,6 @@ export const useDateFormatter = () => {
     }
   }
 
-  // const convertSecondsToHours = (seconds: number, errorMessage: string = "--"): string => {
-  //   //sample format 40 hrs
-  //   try {
-  //     if (isNaN(seconds) || seconds < 0) {
-  //       throw new Error(errorMessage);
-  //     }
-
-  //     const hours = Math.floor(seconds / 3600);
-
-  //     // Explicitly handle the case when hours are 0
-  //     if (hours === 0) {
-  //       return "0 hr";
-  //     }
-
-  //     return `${hours} hr${hours !== 1 ? 's' : ''}`;
-  //   } catch (error) {
-  //     return errorMessage;
-  //   }
-  // };
 
   const convertSecondsToHours = (seconds: number, errorMessage: string = "--"): string => {
 
