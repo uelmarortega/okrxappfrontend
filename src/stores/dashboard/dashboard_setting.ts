@@ -3,6 +3,10 @@ import { defineStore } from 'pinia'
 import axios from 'axios'
 import { ref } from 'vue'
 
+// composables
+import useDateNavigation from '@/composables/utils/OneOnOne/useDateNavigation'
+import useReportingDateNavigator from '@/composables/pinia/Reporting/useReportingDateNavigator'
+
 export const dashboardSettingStore = defineStore('dashboard_setting', () => {
 
   const currentUserSetting = ref(null)
@@ -70,6 +74,8 @@ export const dashboardSettingStore = defineStore('dashboard_setting', () => {
     currentUserSetting,
     currentUserLayout,
     currentUserWidget,
+    ...useDateNavigation(),
+    ...useReportingDateNavigator()
   }
 })
 

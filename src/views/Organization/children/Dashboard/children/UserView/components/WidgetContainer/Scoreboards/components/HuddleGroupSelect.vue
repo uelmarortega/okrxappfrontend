@@ -5,8 +5,9 @@
         :placeholder="'Select Huddle Group'" @clearItem="removeSelectedItem" useSlot>
         <template v-slot:default="item">
           <div class="block space-y-1">
-            <p>{{ item.name }}</p>
-            <p class="text-sm text-gray-500">{{ item.huddle_users.length }} team members</p>
+            <p :class="{ 'text-primary font-semibold': item.huddle_id == currentHuddle?.huddle_id }">{{ item.name }}</p>
+            <p class="text-sm text-gray-500" :class="{ 'text-primary': item.huddle_id == currentHuddle?.huddle_id }">{{
+        item.huddle_users.length }} team members</p>
           </div>
         </template>
       </HuddleSearchSelect>
@@ -22,7 +23,7 @@ import { ref, type PropType, onMounted, nextTick } from 'vue'
 import HuddleSearchSelect from '@/components/atomic-design/molecules/HuddleSearchSelect.vue'
 import type { Huddle } from '@/types/Huddle/Huddle';
 
-const props = defineProps({
+defineProps({
   huddle: {
     type: Object as PropType<Huddle>,
   },
@@ -33,7 +34,6 @@ const props = defineProps({
 })
 
 // state
-
 const emits = defineEmits(['isSelectedLoading', 'selectedHuddle'])
 
 const currentHuddle: any = ref(null)

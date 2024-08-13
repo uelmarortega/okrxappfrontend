@@ -3,68 +3,37 @@
     <Accordion title="OKRx Scoreboard">
       <div class="space-y-2 bg-white rounded">
         <div class="flex">
-          <!-- <div class="w-[30%] pr-4 border-r">
-            <div class="">
-              <AccordionScoreboard title="By Individual" :description="'OKRx Scoreboard User'" :item="1">
-                <div class="space-y-4">
-                  <ScoreboardUser :current_member="current_member" />
-                </div>
-              </AccordionScoreboard>
-            </div>
-            <div class="border-b my-3"></div>
-            <div>
-              <AccordionScoreboard title="By Huddle Group" :item="huddleCount"
-                :description="'List of huddles you belong to'">
-                <div class="space-y-4">
-                  <div class="p-3" v-if="isLoading">
-                    <LoaderPlaceholder />
-                  </div>
-                  <div>
-                    <div v-if="huddleItems.length === 0" class="border text-gray-600 p-2 text-base text-center">
-                      No huddle group
-                    </div>
-                    <HuddleGroup :current_member="current_member" :huddleItems="huddleItems" :is-loading="isLoading"
-                      :huddle-count="huddleCount" @huddle-selected="huddleSelected"
-                      :on-load-huddle="activeHuddle?.huddle_id" v-else />
-                  </div>
-                </div>
-              </AccordionScoreboard>
-            </div>
-          </div> -->
-          <div class="w-full px-4 py-4">
-            <!-- <pre>{{ activeHuddle }} </pre>
-  <pre>{{ activeLocalStorageHuddle.huddle_id }}</pre> -->
+
+          <div class="w-full py-4 px-4 bg-[#f6f7f8] my-4 rounded">
             <div class="text-gray-600 text-base">
 
-              <div class="flex justify-between">
-
+              <div class="flex items-center justify-between" v-if="!isSettingsActive">
                 <div>
                   <HuddleGroupSelect :query="computedQuery" @isSelectedLoading="handleLoading"
                     @selectedHuddle="handleSelectedHuddle" />
                 </div>
 
-                <!-- <div class="scoreboard-selection">
-                  <div class="flex items-center">
-                    <Checkbox v-model="selectedOptions.reference" :value="true" :label="'Reference'" class="mr-4" />
-                    <Checkbox v-model="selectedOptions.team" :value="true" :label="'Team'" class="mr-4" />
-                    <Checkbox v-model="selectedOptions.individual" :value="true" :label="'Individual'" class="mr-4" />
-                  </div>
-                </div> -->
-                <!-- <div class="hidden lg:hidden xl:inline 2xl:hidden scoreboard-selection">
-                  <Checkbox v-model="selectedOptions.reference" :value="true" :label="'Reference'" class="mr-4" />
-                  <Checkbox v-model="selectedOptions.team" :value="true" :label="'Team'" class="mr-4 my-1" />
-                  <Checkbox v-model="selectedOptions.individual" :value="true" :label="'Individual'" class="mr-4" />
-                </div> -->
-
-                <button class="p-1 px-2 border rounded border-gray-400">
+                <Button class="!rounded !p-2 !px-3" color="light" @click="isSettingsActive = !isSettingsActive"
+                  v-tippy="'Settings'">
                   <Fa :icon="['fal', 'cog']" />
-                </button>
+                </Button>
+              </div>
 
+              <div class="flex justify-between items-center mb-4" v-else>
+                <p class="font-semibold text-gray-900 text-[.875rem]">Settings</p>
+
+                <div class="flex items-center space-x-2">
+                  <Button class="!rounded !px-2 !py-1" color="light" @click="cancel" v-tippy="'Back'">
+                    <span class="cursor-pointer text-[12px]">
+                      <Fa :icon="['fal', 'arrow-left']" class="fa-lg cursor-pointer mr-1" /> <span
+                        class="text-[12px] hidden lg:inline xl:hidden 2xl:inline">Back</span>
+                    </span></Button>
+                </div>
               </div>
 
 
             </div>
-            <div v-if="isActiveHuddleLoad || isSelectedLoading">
+            <div v-show="(isActiveHuddleLoad || isSelectedLoading) && !isSettingsActive">
               <PerfectScrollbar class="h-full">
                 <div class="py-4" v-show="selectedOptions.reference">
                   <div>
@@ -78,7 +47,7 @@
                     :okrxDisplayType="OkrxDisplayType.Reference" v-else />
                 </div>
 
-                <div class="border-t py-4" v-show="selectedOptions.team">
+                <div class="py-4" :class="{ 'border-t': selectedOptions.reference }" v-show="selectedOptions.team">
                   <div>
                     <span class="text-sm"> Team Scoreboards </span>
                   </div>
@@ -90,7 +59,7 @@
                     :okrxDisplayType="OkrxDisplayType.Team" v-else />
                 </div>
 
-                <div class="border-t py-4" v-show="selectedOptions.individual">
+                <div class="py-4" :class="{ 'border-t': selectedOptions.team }" v-show="selectedOptions.individual">
                   <div>
                     <span class="text-sm"> Individual Scoreboards </span>
                   </div>
@@ -103,13 +72,64 @@
                 </div>
 
                 <div v-if="!selectedOptions.reference && !selectedOptions.team && !selectedOptions.individual"
-                  class="border text-gray-600 p-2 text-base text-center rounded">No scoreboard selected</div>
+                  class="border text-gray-600 p-2 text-base text-center rounded mt-4">No scoreboard selected</div>
               </PerfectScrollbar>
             </div>
 
-            <div v-else>
+            <div v-show="!isSettingsActive && !isActiveHuddleLoad && !isSelectedLoading">
               <LoaderPlaceholder class="pt-4" />
             </div>
+
+
+
+            <div v-show="isSettingsActive">
+              <div>
+                <div class="flex items-center space-x-1 mt-2 p-4 bg-blue-50 rounded-md border border-blue-400">
+                  <Fa :icon="['fas', 'info-circle']" class="text-primary" />
+                  <div class="text-sm text-primary font-semibold">The settings will only be applicable to this panel.
+                  </div>
+                </div>
+
+                <div class="mt-4">
+                  <p class="font-semibold text-gray-700 text-base">Date Coverage</p>
+                </div>
+
+
+                <div class="my-3 w-[350px]">
+                  <DateFilter :form="form" />
+                </div>
+
+
+                <div class="mt-4">
+                  <p class="font-semibold text-gray-700 text-base">Ownership</p>
+                </div>
+
+                <div class="flex items-center border border-gray-300 p-3 rounded-md my-3 bg-white">
+                  <Switch v-model="selectedOptions.individual" />
+                  <div>
+                    <span>Individual Scoreboards</span>
+                    <div class="text-sm text-gray-500">Show Individual OKRx Scoreboards Panel</div>
+                  </div>
+                </div>
+
+                <div class="flex items-center border border-gray-300 p-3 rounded-md my-3 bg-white">
+                  <Switch v-model="selectedOptions.team" />
+                  <div>
+                    <span>Team Scoreboards</span>
+                    <div class="text-sm text-gray-500">Show Team OKRx Scoreboards Panel</div>
+                  </div>
+                </div>
+
+                <div class="flex items-center border border-gray-300 p-3 rounded-md my-3 bg-white">
+                  <Switch v-model="selectedOptions.reference" />
+                  <div>
+                    <span>Reference Scoreboards</span>
+                    <div class="text-sm text-gray-500">Show Team's Reference OKRx Scoreboards Panel</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
           </div>
         </div>
       </div>
@@ -119,8 +139,8 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed, type PropType, watch, onMounted, nextTick, onBeforeUnmount } from 'vue';
-import { Checkbox } from 'flowbite-vue'
+import { ref, computed, type PropType, watch, onMounted, nextTick } from 'vue';
+import { Button } from 'flowbite-vue'
 import Cookies from 'js-cookie'
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 
@@ -130,19 +150,15 @@ import OkrxDisplayType from '@/enum/modules/okrx/OkrxDisplayType'
 //types
 import type { User } from '@/types/User/User';
 
-// store
-import { huddleStore } from '@/stores/huddle/huddle';
-
 // common components
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
 import OkrxDisplays from '@/components/atomic-design/molecules/Okrx/OkrxDisplays/index.vue'
+import Switch from '@/components/atomic-design/atoms/Switch.vue'
 
 // relative components
-import AccordionScoreboard from './components/AccordionScoreboard.vue'
-import ScoreboardUser from './components/User.vue'
-import HuddleGroup from './components/HuddleGroup.vue'
 import Accordion from '../../Accordion.vue'
 import HuddleGroupSelect from './components/HuddleGroupSelect.vue'
+import DateFilter from './components/DateFilter.vue'
 
 const props = defineProps({
   current_member: {
@@ -157,13 +173,17 @@ const selectedOptions = ref({
   individual: true
 });
 
-interface ActiveHuddle {
-  huddle_id: number,
-}
+const form = ref(new Form({
+  okrx_setting: {
+    start_date: null,
+    end_date: null,
+  }
+}))
 
 const isSelectedLoading = ref(false)
 const activeHuddle = ref(null)
 const isActiveHuddleLoad = ref(false)
+const isSettingsActive = ref(false)
 
 const computedQuery = computed(() => {
   return {
@@ -185,15 +205,12 @@ const computedQuery = computed(() => {
   }
 })
 
-
 function handleLoading(isLoading: boolean) {
   isSelectedLoading.value = isLoading
 }
 
 function handleSelectedHuddle(huddle: any) {
   activeHuddle.value = huddle.huddle_id
-
-  console.log("huddle::", huddle)
 }
 
 const updateActiveHuddle = () => {
@@ -201,6 +218,10 @@ const updateActiveHuddle = () => {
   if (storedHuddle && storedHuddle.huddle_id !== activeHuddle.value) {
     activeHuddle.value = storedHuddle.huddle_id;
   }
+}
+
+function cancel() {
+  isSettingsActive.value = false
 }
 
 onMounted(() => {
@@ -213,7 +234,6 @@ onMounted(() => {
   setTimeout(() => {
     isActiveHuddleLoad.value = true
     nextTick(() => {
-      isActiveHuddleLoad.value = true
       window.scrollTo(0, currentScrollPosition);
     });
   }, 1000)
