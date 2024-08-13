@@ -40,48 +40,50 @@ export const sessionTranscriberStore = defineStore('session_transcriber', () => 
   function startRecording() {
     currentSessionId.value = sessionStore().currentSession?.session_id
 
-    return new Promise<void>((resolve) => {
-      //  @ts-ignore
-      merger.value = new VideoStreamMerger({
-        width: 0,
-        height: 0,
-        fps: 0,
-        clearRect: false,
-        // @ts-ignore
-        audioContext: null
-      })
+    if (!merger.value) {
+      return new Promise<void>((resolve) => {
+        //  @ts-ignore
+        merger.value = new VideoStreamMerger({
+          width: 0,
+          height: 0,
+          fps: 0,
+          clearRect: false,
+          // @ts-ignore
+          audioContext: null
+        })
 
-      merger.value.start()
+        merger.value.start()
 
-      mergeCurrentUserAudio()
+        mergeCurrentUserAudio()
 
-      recordingGroupName.value = new Date().getTime()
-      recorder.value = createRecorder(merger.value.result)
-      recorder.value.startRecording().then(() => {
-        resolve()
-      })
+        recordingGroupName.value = new Date().getTime()
+        recorder.value = createRecorder(merger.value.result)
+        recorder.value.startRecording().then(() => {
+          resolve()
+        })
 
-      const recording_interval = setInterval(() => {
-        if (sessionStore().currentSession?.status == SessionStatus.InProgress) {
-          const _recorder = recorder.value
-          recorder.value?.stopRecording().then(async () => {
-            addRecordingChunk({
-              blob: await _recorder.getBlob(),
-              timestamp: new Date().getTime()
+        const recording_interval = setInterval(() => {
+          if (sessionStore().currentSession?.status == SessionStatus.InProgress) {
+            const _recorder = recorder.value
+            recorder.value?.stopRecording().then(async () => {
+              addRecordingChunk({
+                blob: await _recorder.getBlob(),
+                timestamp: new Date().getTime()
+              })
+
+              _recorder.destroy()
             })
 
-            _recorder.destroy()
-          })
+            recorder.value = createRecorder(merger.value.result)
+            recorder.value.startRecording()
+          } else {
+            clearInterval(recording_interval)
+          }
+        }, 1000 * recording_interval_in_seconds)
 
-          recorder.value = createRecorder(merger.value.result)
-          recorder.value.startRecording()
-        } else {
-          clearInterval(recording_interval)
-        }
-      }, 1000 * recording_interval_in_seconds)
-
-      startUploadInterval()
-    })
+        startUploadInterval()
+      })
+    }
   }
 
   function createRecorder(stream: MediaStream) {
@@ -179,6 +181,7 @@ export const sessionTranscriberStore = defineStore('session_transcriber', () => 
       merger.value.destroy()
     }
 
+    merger.value = null
     originalAudioStream.value = null
   }
 

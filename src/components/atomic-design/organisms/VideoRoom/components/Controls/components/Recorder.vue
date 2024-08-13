@@ -1,10 +1,24 @@
 <template>
   <div>
-    <button @click="toggleRecord" v-tippy="{ content: recordingBtnTooltip }"
+    <button v-if="recordingStatus == SessionRecordingStatus.Pending" @click="toggleRecord" v-tippy="{ content: recordingBtnTooltip }"
       class="w-[40px] p-2 focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center"
       :class="recordingBtnColor">
       <Fa :icon="['fas', 'record-vinyl']" />
     </button>
+    <button v-else-if="recordingStatus == SessionRecordingStatus.Paused || recordingStatus == SessionRecordingStatus.Recording" @click="toggleRecord" v-tippy="{ content: 'Stop Recording' }"
+      class="text-danger w-[40px] p-2 focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center">
+      <Fa :icon="['fas', 'circle']" />
+    </button>
+
+    <button v-if="recordingStatus == SessionRecordingStatus.Paused" @click="sessionRecorderStore().continueRecording()" v-tippy="{ content: 'Continue Recording' }"
+      class="text-white w-[40px] p-2 focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center">
+      <Fa :icon="['fal', 'circle-play']" />
+    </button>
+    <button v-else-if="recordingStatus == SessionRecordingStatus.Recording" @click="sessionRecorderStore().pauseRecording()" v-tippy="{ content: 'Pause Recording' }"
+      class="text-white w-[40px] p-2 focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center">
+      <Fa :icon="['fas', 'pause']" />
+    </button>
+
     <Teleport to="body" v-if="recordingStatus == 'requesting' || isBusy">
       <div class="fixed h-full w-full bg-black/50 top-0 left-0 z-[100] flex">
         <div class="w-[600px] mx-auto my-auto bg-white shadow-sm rounded p-5">

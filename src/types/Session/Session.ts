@@ -21,6 +21,7 @@ type Session = {
   ended_at: string
   is_latest_of_the_day: string
   meta: any
+  macro_track: any
   session_date: string,
   coaching_log: any,
 }

@@ -3,6 +3,7 @@ enum SessionRecordingStatus {
   Requesting = 'requesting',
   Recording = 'recording',
   Stopping = 'stopping',
+  Paused = 'paused',
   Compiling = 'compiling',
   Completed = 'completed',
   FailedToCompile = 'failed-to-compile',
