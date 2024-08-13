@@ -35,7 +35,7 @@
               </th>
             </tr>
           </thead>
-          <tbody>
+          <tbody class="w-full">
             <tr class="border-b hover:bg-gray-100 relative">
               <td class="border-b text-base py-2 px-4">
                 <OneOnOneParticipants :oneOnOne="actionableData" :role="'member'"
@@ -77,7 +77,7 @@
         </table>
       </template>
       <template v-slot:body>
-        <PerfectScrollbar ref="scrollbar" :options="{ wheelPropagation: false }"
+        <PerfectScrollbar ref="scrollbar" :options="{ wheelPropagation: false, suppressScrollX: true }"
           class="w-full max-h-[400px] top-full translate-y-[1px]">
 
           <div class="py-4">

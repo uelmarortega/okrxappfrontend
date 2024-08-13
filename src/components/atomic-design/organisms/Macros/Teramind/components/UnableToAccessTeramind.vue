@@ -6,7 +6,7 @@
     <div>
       <div class="font-medium text-[20px]">No Terramind Connection</div>
       <div class="mb-3 text-[16px]">
-        This user is not connected to terramind.
+        This user is not connected.
       </div>
     </div>
   </div>
