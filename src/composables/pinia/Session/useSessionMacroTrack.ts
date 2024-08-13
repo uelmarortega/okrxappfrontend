@@ -17,7 +17,6 @@ export default function useSessionMacroTrack(crud: any, session: Ref<Session | n
       session.value?.recording_status === SessionRecordingStatus.Recording &&
       macro != latestMacro.value
     ) {
-      console.log(session.value?.macro_track)
       const form = new Form({
         macro_track: [
           ...(session.value?.macro_track || []),
@@ -34,13 +33,10 @@ export default function useSessionMacroTrack(crud: any, session: Ref<Session | n
   watch(
     () => session.value?.recording_status,
     () => {
-      console.log(session.value?.meta)
-      console.log(session.value?.meta?.current_page)
       if (
         session.value?.recording_status === SessionRecordingStatus.Recording &&
         session.value?.meta?.current_page
       ) {
-        console.log(session.value?.recording_status)
         setMacro(session.value?.meta?.current_page)
       }
     }
