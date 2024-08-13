@@ -1,6 +1,6 @@
 <template>
   <PerfectScrollbar ref="perfectScrollbar"
-    :class="actionableType == Model.OneOnOne ? 'max-w-[300px]' : 'max-w-[1250px]'">
+    :class="actionableType == Model.OneOnOne ? 'max-w-[300px]' : 'max-w-[1200px]'">
     <div class="chart-container w-full max-h-[200px] flex m-0 p-0">
       <div class="chart min-w-[1500px] h-[110px] bg-white p-1">
         <div class="time-labels bg-white">
