@@ -3,7 +3,7 @@
     <Accordion title="OKRx Scoreboard">
       <div class="space-y-2 bg-white rounded">
         <div class="flex">
-          <div class="w-[30%] pr-4 border-r">
+          <!-- <div class="w-[30%] pr-4 border-r">
             <div class="">
               <AccordionScoreboard title="By Individual" :description="'OKRx Scoreboard User'" :item="1">
                 <div class="space-y-4">
@@ -30,23 +30,36 @@
                 </div>
               </AccordionScoreboard>
             </div>
-          </div>
-          <div class="w-[70%] px-4 py-4">
-            <div class="flex mb-4 text-gray-600 text-base">
+          </div> -->
+          <div class="w-full px-4 py-4">
+            <!-- <pre>{{ activeHuddle }} </pre>
+  <pre>{{ activeLocalStorageHuddle.huddle_id }}</pre> -->
+            <div class="text-gray-600 text-base">
 
-              <div class="pr-4">
-                <div class="hidden lg:inline xl:hidden 2xl:inline scoreboard-selection">
+              <div class="flex justify-between">
+
+                <div>
+                  <HuddleGroupSelect :query="computedQuery" @isSelectedLoading="handleLoading"
+                    @selectedHuddle="handleSelectedHuddle" />
+                </div>
+
+                <!-- <div class="scoreboard-selection">
                   <div class="flex items-center">
                     <Checkbox v-model="selectedOptions.reference" :value="true" :label="'Reference'" class="mr-4" />
                     <Checkbox v-model="selectedOptions.team" :value="true" :label="'Team'" class="mr-4" />
                     <Checkbox v-model="selectedOptions.individual" :value="true" :label="'Individual'" class="mr-4" />
                   </div>
-                </div>
-                <div class="hidden lg:hidden xl:inline 2xl:hidden scoreboard-selection">
+                </div> -->
+                <!-- <div class="hidden lg:hidden xl:inline 2xl:hidden scoreboard-selection">
                   <Checkbox v-model="selectedOptions.reference" :value="true" :label="'Reference'" class="mr-4" />
                   <Checkbox v-model="selectedOptions.team" :value="true" :label="'Team'" class="mr-4 my-1" />
                   <Checkbox v-model="selectedOptions.individual" :value="true" :label="'Individual'" class="mr-4" />
-                </div>
+                </div> -->
+
+                <button class="p-1 px-2 border rounded border-gray-400">
+                  <Fa :icon="['fal', 'cog']" />
+                </button>
+
               </div>
 
 
@@ -61,7 +74,7 @@
                     No huddle to fetch
                   </div>
                   <!-- @vue-ignore -->
-                  <OkrxDisplays class="mt-3" :okrxDisplayableId="activeHuddle?.huddle_id" okrxDisplayableType="huddle"
+                  <OkrxDisplays class="mt-3" :okrxDisplayableId="activeHuddle" okrxDisplayableType="huddle"
                     :okrxDisplayType="OkrxDisplayType.Reference" v-else />
                 </div>
 
@@ -73,7 +86,7 @@
                     No huddle to fetch
                   </div>
                   <!-- @vue-ignore -->
-                  <OkrxDisplays class="mt-3" :okrxDisplayableId="activeHuddle?.huddle_id" okrxDisplayableType="huddle"
+                  <OkrxDisplays class="mt-3" :okrxDisplayableId="activeHuddle" okrxDisplayableType="huddle"
                     :okrxDisplayType="OkrxDisplayType.Team" v-else />
                 </div>
 
@@ -85,7 +98,7 @@
                     No huddle to fetch
                   </div>
                   <!-- @vue-ignore -->
-                  <OkrxDisplays class="mt-3" :okrxDisplayableId="activeHuddle?.huddle_id" okrxDisplayableType="huddle"
+                  <OkrxDisplays class="mt-3" :okrxDisplayableId="activeHuddle" okrxDisplayableType="huddle"
                     :okrxDisplayType="OkrxDisplayType.User" :ownerId="current_member?.user_id" v-else />
                 </div>
 
@@ -106,7 +119,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, type PropType, watch, onMounted, nextTick } from 'vue';
+import { ref, computed, type PropType, watch, onMounted, nextTick, onBeforeUnmount } from 'vue';
 import { Checkbox } from 'flowbite-vue'
 import Cookies from 'js-cookie'
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
@@ -129,6 +142,7 @@ import AccordionScoreboard from './components/AccordionScoreboard.vue'
 import ScoreboardUser from './components/User.vue'
 import HuddleGroup from './components/HuddleGroup.vue'
 import Accordion from '../../Accordion.vue'
+import HuddleGroupSelect from './components/HuddleGroupSelect.vue'
 
 const props = defineProps({
   current_member: {
@@ -147,67 +161,62 @@ interface ActiveHuddle {
   huddle_id: number,
 }
 
-const huddleCount = ref(0)
-const isLoading = ref(false)
 const isSelectedLoading = ref(false)
-const activeHuddle = ref<ActiveHuddle>()
+const activeHuddle = ref(null)
 const isActiveHuddleLoad = ref(false)
 
-const huddleItems = ref<any[]>([])
-
-const fetch = () => {
-  isLoading.value = true
-  huddleStore().get({
-    params: {
-      user_id: props.current_member.user_id, eager_loads: [
-        'huddleUsers.user.profile',
-        'huddleUsers.user.birdProfile',
-        'huddleUsers.user.loveLanguage',
-        'huddleUsers.user.latestUserLeave',
-        'videoRoom',
-        'todaysSession.stopwatch',
-        'latestSession.stopwatch',
-        'schedule',
-        'department'
-      ],
-      eager_load_counts: [
-        'unreadChats'
-      ],
-      use_fetch_history: true
-    }
-  }).then((data) => {
-    huddleItems.value = data.data
-    activeHuddle.value = huddleItems.value.length > 0 ? huddleItems.value[0] : null
-    isLoading.value = false
-    huddleCount.value = huddleItems.value.length
+const computedQuery = computed(() => {
+  return {
+    user_id: props.current_member.user_id, eager_loads: [
+      'huddleUsers.user.profile',
+      'huddleUsers.user.birdProfile',
+      'huddleUsers.user.loveLanguage',
+      'huddleUsers.user.latestUserLeave',
+      'videoRoom',
+      'todaysSession.stopwatch',
+      'latestSession.stopwatch',
+      'schedule',
+      'department'
+    ],
+    eager_load_counts: [
+      'unreadChats'
+    ],
+    use_fetch_history: true
+  }
+})
 
 
-    setTimeout(() => {
-      isActiveHuddleLoad.value = true
-    }, 1000)
-
-  })
+function handleLoading(isLoading: boolean) {
+  isSelectedLoading.value = isLoading
 }
 
-function huddleSelected(huddle: any) {
-  activeHuddle.value = huddle
-  isSelectedLoading.value = true
+function handleSelectedHuddle(huddle: any) {
+  activeHuddle.value = huddle.huddle_id
 
-  // Save the current scroll position
-  const currentScrollPosition = window.scrollY;
+  console.log("huddle::", huddle)
+}
 
-  setTimeout(() => {
-    isSelectedLoading.value = false
-
-    nextTick(() => {
-      window.scrollTo(0, currentScrollPosition);
-    });
-  }, 1000)
+const updateActiveHuddle = () => {
+  const storedHuddle = JSON.parse(localStorage.getItem('dashboard_active_huddle') || 'null');
+  if (storedHuddle && storedHuddle.huddle_id !== activeHuddle.value) {
+    activeHuddle.value = storedHuddle.huddle_id;
+  }
 }
 
 onMounted(() => {
 
-  fetch()
+  // Initial load
+  updateActiveHuddle();
+
+  const currentScrollPosition = window.scrollY;
+
+  setTimeout(() => {
+    isActiveHuddleLoad.value = true
+    nextTick(() => {
+      isActiveHuddleLoad.value = true
+      window.scrollTo(0, currentScrollPosition);
+    });
+  }, 1000)
 
   const savedOptions = Cookies.get('widget_scoreboards_types')
   if (savedOptions) {
@@ -221,6 +230,9 @@ watch(() => selectedOptions.value, (val) => {
     Cookies.set('widget_scoreboards_types', JSON.stringify(val), { expires: 365 })
   }, 100);
 }, { deep: true, immediate: true })
+
+
+
 </script>
 
 
