@@ -63,8 +63,8 @@
                   {{ activityRatePercentage }}
                 </p>
               </td>
-              <td class="text-base py-2 px-4 flex items-center justify-between">
-                <div class="whitespace-nowrap mr-auto">
+              <td class="text-base py-2 px-4 flex items-center">
+                <div class="whitespace-nowrap">
                   <BarGraph :activities="activities" :item="userActivities[0]" :activityType="'Average'"
                     :actionableType="actionableType"
                     v-tippy="`${cookieTeramindRange === 'today' || isDateEqualToday ? 'The heatmap may not reflect real-time updates for today.' : ''}`" />

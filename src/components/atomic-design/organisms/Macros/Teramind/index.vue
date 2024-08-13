@@ -1,6 +1,6 @@
 <template>
   <div :class="{ 'p-4': actionableType == Model.OneOnOne }">
-    <div class="container" v-if="actionableData">
+    <div class="relative" v-if="actionableData">
       <div class="flex items-center justify-between" :class="{ 'mb-5': actionableType == Model.OneOnOne }">
         <div class="text-lg font-semibold" :class="{ 'invisible': actionableType == Model.WinWinReport }">Teramind
           Activity</div>
