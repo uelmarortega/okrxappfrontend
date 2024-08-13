@@ -4,7 +4,7 @@
       <div class="space-y-2 bg-white rounded">
         <div class="flex">
 
-          <div class="w-full py-4 px-4 bg-[#f6f7f8] my-4 rounded">
+          <div class="w-full py-4 px-4 bg-[#f6f7f891] my-4 rounded">
             <div class="text-gray-600 text-base">
 
               <div class="flex items-center justify-between" v-if="!isSettingsActive">
