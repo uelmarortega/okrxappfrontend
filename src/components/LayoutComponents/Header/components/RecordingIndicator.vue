@@ -8,8 +8,7 @@
     {{ recordingText }}
   </button>
 
-  <VideoPlayerModal ref="videoPlayerModal" v-if="currentSession"
-    :videoUrl="currentSession.video_recording_url" />
+  <VideoPlayerModal ref="videoPlayerModal" v-if="currentSession" :videoUrl="currentSession.video_recording_url" />
 </template>
 <script setup lang="ts">
 // npm dependencies
@@ -64,6 +63,8 @@ const recordingText = computed(() => {
       return 'Recording is ready';
     case SessionRecordingStatus.FailedToCompile:
       return 'Failed to compile recording';
+    case SessionRecordingStatus.Paused:
+      return 'Recording Paused';
   }
 
   return
