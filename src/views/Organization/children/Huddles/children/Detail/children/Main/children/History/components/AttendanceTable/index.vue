@@ -1,27 +1,46 @@
 <template>
-  <div class="bg-white rounded hover:shadow">
-    <div class="p-3">
+  <div class="bg-white rounded">
+    <!-- <div class="p-4">
       <div class="text-sm text-gray-500">
         Conducted at
       </div>
+      <div class="text-sm font-semibold">
+        {{ useDateFormatter().formatDate(session.started_at, 'h:mm a dd MMMM yyyy') }}
+      </div>
+    </div> -->
+
+    <div class="p-4">
       <div>
-        {{ useDateFormatter().formatDate(session.started_at, 'h:mm	a dd MMMM yyyy') }}
+        <div class="flex items-center space-x-2 mb-2">
+          <div class="font-semibold">Team Members</div> <span
+            class="text-xs font-semibold bg-gray-200 p-2 py-1 rounded">{{
+              memberHuddleUsers.length
+            }}</span>
+        </div>
+        <div v-for="(item, index) in memberHuddleUsers" :key="item.user_id || index">
+          <div v-for="attendance in sessionAttendances" :key="attendance.session_attendance_id">
+            <div class="border rounded text-base py-2 px-4 my-2">
+              <Participant :sessionAttendance="attendance" :huddleUser="item" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-5">
+        <div class="flex items-center space-x-2 mb-2">
+          <div class="font-semibold">Observers</div> <span class="text-xs font-semibold bg-gray-200 p-2 py-1 rounded">{{
+              observerHuddleUsers.length
+            }}</span>
+        </div>
+        <div v-for="(item, index) in observerHuddleUsers" :key="item.user_id || index">
+          <div v-for="attendance in sessionAttendances" :key="attendance.session_attendance_id">
+            <div class="border rounded text-base pobserverHuddleUsersy-2 px-4 my-2">
+              <Participant :sessionAttendance="attendance" :huddleUser="item" />
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-    <Table ref="table" :items="sessionAttendances" identifierField="session_attendance_id" class="border bg-white">
-      <template v-slot:header>
-        <tr class="bg-gray-50 text-center th:border-r">
-          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
-            Team Member
-          </th>
-        </tr>
-      </template>
-      <template v-slot:body="row">
-        <td class="border-r border-b text-base py-2 px-4">
-          <Participant :sessionAttendance="row"/>
-        </td>
-      </template>
-    </Table>
   </div>
 </template>
 <script setup lang="ts">
@@ -30,12 +49,11 @@ import { type PropType, computed } from 'vue';
 
 // stores
 import { sessionAttendanceStore } from '@/stores/session/session_attendance';
+import { huddleUserStore } from '@/stores/huddle/huddle_user'
 
 // types
 import type { Session } from '@/types/Session/Session';
 
-// common components
-import Table from '@/components/atomic-design/atoms/Table.vue'
 
 // relative components
 import Participant from './components/Participant.vue'
@@ -50,4 +68,17 @@ const props = defineProps({
 
 // computed
 const sessionAttendances = computed(() => sessionAttendanceStore().entries.filter(i => i.session_id === props.session.session_id && i.role != 'observer'))
+
+const huddleUsers = computed(() =>
+  huddleUserStore().entries.filter((i: any) => i.huddle_id == props.session.sessionable_id).sort((a: any, b: any) => a.order - b.order)
+)
+
+const memberHuddleUsers: any = computed(() =>
+  huddleUsers.value.filter((i: any) => i.role != 'observer')
+)
+
+const observerHuddleUsers: any = computed(() =>
+  huddleUsers.value.filter((i: any) => i.role == 'observer')
+)
+
 </script>

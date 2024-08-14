@@ -4,7 +4,9 @@
       <div class="relative">
         <UserAvatar :user="user" />
         <div class="absolute bottom-0 right-0 h-[10px] w-[10px] rounded-full"
-          :class="sessionAttendance.is_present ? 'bg-success' : 'bg-danger'" v-tippy="sessionAttendance.is_present ? 'Attended' : 'Did not attend'"></div>
+          :class="sessionAttendance.user_id == huddleUser.user_id && sessionAttendance.is_present ? 'bg-success' : 'bg-danger'"
+          v-tippy="sessionAttendance.user_id == huddleUser.user_id && sessionAttendance.is_present ? 'Attended' : 'Did not attend'">
+        </div>
       </div>
     </div>
     <div v-if="user">
@@ -13,10 +15,9 @@
           {{ user.profile?.full_name }}
         </div>
         <div>
-          <LeaveStatusIcon 
-            v-if="sessionAttendance.is_present === false && sessionAttendance.reason_for_absence" 
-            :leave_type="sessionAttendance.reason_for_absence === 'is_sick_leave' ? 'sick' : 'vacation'" 
-          />
+          <LeaveStatusIcon
+            v-if="sessionAttendance.user_id == huddleUser.user_id && sessionAttendance.is_present === false && sessionAttendance.reason_for_absence"
+            :leave_type="sessionAttendance.user_id == huddleUser.user_id && sessionAttendance.reason_for_absence === 'is_sick_leave' ? 'sick' : 'vacation'" />
         </div>
       </div>
       <div class="text-sm text-gray-500">
@@ -29,9 +30,12 @@
 // npm dependencies
 import { computed, type PropType } from 'vue';
 
-// types
-import type { SessionAttendance } from '@/types/Session/SessionAttendance';
+// store
 import { userStore } from '@/stores/user';
+
+// types
+import type { HuddleUser } from '@/types/Huddle/HuddleUser'
+import type { SessionAttendance } from '@/types/Session/SessionAttendance';
 
 // components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue';
@@ -42,8 +46,12 @@ const props = defineProps({
     type: Object as PropType<SessionAttendance>,
     required: true
   },
+  huddleUser: {
+    type: Object as PropType<HuddleUser>,
+    required: true
+  },
 })
 
 // computed
-const user = computed(() => userStore().entries.find(i => i.user_id === props.sessionAttendance.user_id))
+const user = computed(() => userStore().entries.find(i => i.user_id === props.huddleUser.user_id))
 </script>

@@ -43,12 +43,30 @@
     </div>
     <div class="grow relative">
       <PerfectScrollbar class="!absolute w-full h-full">
-        <div class="p-4 container !max-w-[1200px] mx-auto">
-          <div v-if="sessions.length > 0">
-            <AttendanceTable v-for="session in sessions" :session="session" :key="session.session_id" />
-          </div>
-          <div v-else class="text-gray-500">
-            No sessions found for this date.
+        <div class="p-4 mx-auto ">
+          <div class="bg-white rounded shadow-md">
+            <div v-if="sessions.length > 0">
+              <div class="p-4">
+                <div class="text-sm text-gray-500">
+                  Conducted at
+                </div>
+                <div class="text-sm font-semibold">
+                  {{ useDateFormatter().formatDate(sessionFocused.started_at, 'h:mm a dd MMMM yyyy') }}
+                </div>
+              </div>
+              <div class="grid grid-cols-12">
+                <div class="col-span-3 border-r border-t">
+                  <AttendanceTable v-for="session in sessions" :session="session" :key="session.session_id" />
+                </div>
+                <div class="col-span-9 border-t">
+                  <Recorder class="p-5" :actionableData="huddle" :actionableId="huddle.huddle_id"
+                    :actionableType="Model.Huddle" />
+                </div>
+              </div>
+            </div>
+            <div v-else class="text-gray-500">
+              No sessions found for this date.
+            </div>
           </div>
         </div>
       </PerfectScrollbar>
@@ -62,9 +80,13 @@ import { format } from 'date-fns';
 
 // composables
 import useSchedule from '@/composables/utils/Schedule/useSchedule';
+import { useDateFormatter } from '@/composables/utils/useDateFormatter';
 
 // types
 import type { Huddle } from '@/types/Huddle/Huddle';
+
+// enums
+import Model from '@/enum/modules/Model';
 
 // stores
 import { scheduleStore } from '@/stores/schedule/schedule';
@@ -72,6 +94,7 @@ import { sessionStore } from '@/stores/session/session';
 
 // common components
 import Frequency from '@/components/atomic-design/molecules/Huddle/Frequency/index.vue';
+import Recorder from '@/components/atomic-design/organisms/Recorder/index.vue';
 
 // relative components
 import Observers from './components/Observers/index.vue';
@@ -94,6 +117,15 @@ const sessions = computed(() => sessionStore().entries.filter(i =>
   && i.sessionable_id === props.huddle.huddle_id
   && i.sessionable_type === 'huddle'
 ).sort((a, b) => b.session_id - a.session_id))
+
+
+const sessionFocused = computed(() => {
+  return sessions.value.find(i =>
+    i.session_date === format(currentDate.value, 'yyyy-MM-dd') &&
+    i.sessionable_id === props.huddle.huddle_id &&
+    i.sessionable_type === 'huddle'
+  ) || {};
+});
 
 // methods
 function fetch() {
