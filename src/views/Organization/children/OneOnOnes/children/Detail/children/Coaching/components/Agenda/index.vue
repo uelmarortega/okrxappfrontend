@@ -24,8 +24,8 @@
         </Draggable>
       </div>
 
-      <Input ref="input" v-if="isAdding" :disabled="form.busy" @enter="handleInputEnter" type="text" size="sm"
-        v-model="topicText" class="!w-[500px]" />
+      <Input ref="input" v-if="isAdding && !isAcknowledged" :disabled="form.busy" @enter="handleInputEnter" type="text" size="sm"
+        v-model="topicText" class="!w-[500px]"/>
       <Button class="py-[0.5rem] mt-2" @click="isAdding = true" :disabled="isAcknowledged" v-else>
         + Add Agenda 
       </Button>
