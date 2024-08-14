@@ -5,7 +5,7 @@
         <Fa :icon="['fal', 'check']"></Fa>
       </div>
       <Input ref="input" v-if="focused" @enter="handleChange" type="text" size="sm" v-model="text"
-        class="!w-[500px] ml-2" />
+        class="!w-[500px] ml-2" :disabled="isAcknowledged" />
       <div class="h-full flex-grow py-2 px-3" v-else @click="focus" :class="done ? 'text-primary' : ''">
         <span v-if="!done">{{ text }}</span>
         <del v-else>{{ text }}</del>

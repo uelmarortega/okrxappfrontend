@@ -44,7 +44,7 @@
 
 
                 <FormInput class="grow" inputClass="text-sm" :form="form" field="employee_movement_form_number"
-                  ref="employee_movement_form_number" @change="submitForm" />
+                  ref="employee_movement_form_number" @change="submitForm" :disabled="isAcknowledged" />
 
                 <div class="text-sm text-danger !mt-1">
                   {{ employeeMovementErrorMessage }}
