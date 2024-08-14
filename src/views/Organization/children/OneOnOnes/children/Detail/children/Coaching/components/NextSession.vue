@@ -3,7 +3,10 @@
     <div class="mb-2">
       <div class="text-lg font-semibold">Next Coaching Session</div>
     </div>
-    <Switch @change="handleChange" v-model="form.set_next_schedule" :disabled="isAcknowledged">Set Schedule</Switch>
+    <Switch @change="handleChange"
+     v-model="form.set_next_schedule" 
+     :disabled="isAcknowledged">
+      Set Schedule</Switch>
 
     <div class="flex mt-2 align-items-center" v-if="form.set_next_schedule">
       <FormInput inputClass="text-md !h-[37.9px]" :form="form" field="next_schedule_date" type="date" :min="minDate"
