@@ -6,7 +6,7 @@
       </div>
       <Input ref="input" v-if="focused" @enter="handleChange" type="text" size="sm" v-model="text"
         class="!w-[500px] ml-2" :disabled="isAcknowledged" />
-      <div class="h-full flex-grow py-2 px-3" v-else @click="focus" :class="done ? 'text-primary' : ''">
+      <div class="h-full flex-grow py-2 px-3" v-else @click="focus" :class="[{'text-primary' : done},{'text-slate-400':isAcknowledged}]">
         <span v-if="!done">{{ text }}</span>
         <del v-else>{{ text }}</del>
       </div>
@@ -50,7 +50,9 @@ function handleChange() {
 }
 
 function focus() {
-  focused.value = true
+  if(!props.isAcknowledged){
+    focused.value = true
+  }
 }
 
 function handleDelete() {

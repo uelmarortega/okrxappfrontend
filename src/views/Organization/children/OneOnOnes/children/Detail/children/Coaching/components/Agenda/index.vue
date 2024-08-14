@@ -9,9 +9,9 @@
           What will be discussed in the next session?
         </div>
       </div>
-      <div class="ml-auto">
+       <!-- <div class="ml-auto">
         <Spinner size="10" v-if="form.busy" />
-      </div>
+      </div> -->
     </div>
 
     <div style="max-width: 500px">
@@ -37,7 +37,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { type PropType, computed, watch, ref } from 'vue'
-import { Button, Spinner } from 'flowbite-vue'
+import { Button } from 'flowbite-vue'
 
 // types
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
