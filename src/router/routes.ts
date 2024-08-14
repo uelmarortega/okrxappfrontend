@@ -395,6 +395,14 @@ export default <RouteRecordRaw[]>[
                   )
               },
               {
+                path: 'one_on_one_teramind',
+                name: 'one_on_one.teramind',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/OneOnOnes/children/Detail/children/Teramind/index.vue'
+                  )
+              },
+              {
                 path: 'frameworks',
                 name: 'one_on_one.frameworks',
                 component: () =>
@@ -636,6 +644,15 @@ export default <RouteRecordRaw[]>[
                       )
                   }
                 ]
+              },
+              {
+                path: 'signature',
+                name: 'win_win_report.signature',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/WinWinReports/children/Detail/children/Signature/index.vue'
+                  ),
+                meta: { label: 'Complete' },
               },
               {
                 path: 'complete',

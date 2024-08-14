@@ -84,11 +84,88 @@ export const useDateFormatter = () => {
     }
   }
 
+
+  const convertSecondsToHours = (seconds: number, errorMessage: string = "--"): string => {
+
+    //sample format if more than hr = 40 hrs
+    // if less than hr then 40 mns
+    try {
+      if (isNaN(seconds) || seconds < 0) {
+        throw new Error(errorMessage);
+      }
+
+      const totalMinutes = Math.floor(seconds / 60);
+      const hours = Math.floor(totalMinutes / 60);
+      const minutes = totalMinutes % 60;
+
+      if (hours > 0) {
+        return `${hours} hr${hours > 1 ? 's' : ''}`;
+      } else {
+        return `${minutes} min${minutes > 1 ? 's' : ''}`;
+      }
+    } catch (error) {
+      return errorMessage;
+    }
+  };
+
+
+
+  const convertSecondsToHoursWithMinutes = (seconds: number, errorMessage: string = "--"): string => {
+    //sample format 40:43 
+    try {
+      if (isNaN(seconds) || seconds < 0) {
+        throw new Error(errorMessage);
+      }
+
+      const totalMinutes = Math.floor(seconds / 60);
+      const hours = Math.floor(totalMinutes / 60);
+      const minutes = totalMinutes % 60;
+      return `${hours}:${minutes.toString().padStart(2, '0')}`;
+    } catch (error) {
+      return errorMessage;
+    }
+  };
+
+  const convertSecondsToHoursWithMinutesOnly = (seconds: number, errorMessage: string = "--"): string => {
+    //sample format 1hrs 40mns
+    try {
+      if (isNaN(seconds) || seconds < 0) {
+        throw new Error(errorMessage);
+      }
+
+      const totalMinutes = Math.floor(seconds / 60);
+      const hours = Math.floor(totalMinutes / 60);
+      const minutes = totalMinutes % 60;
+
+      if (hours > 0) {
+        return `${hours} hr${hours > 1 ? 's' : ''} ${minutes} min${minutes > 1 ? 's' : ''}`;
+      } else {
+        return `${minutes} min${minutes > 1 ? 's' : ''}`;
+      }
+    } catch (error) {
+      return errorMessage;
+    }
+  };
+
+
+
+  const formatUnixTimestamp = (timestamp: number, dateFormat: string = 'h:mm a', errorMessage: string = "--"): string => {
+    try {
+      return format(new Date(timestamp * 1000), dateFormat);
+    } catch (error) {
+      return errorMessage;
+    }
+  };
+
   return {
     formatDate,
     formatDateTime,
     humanReadable,
     humanReadableTimeString,
-    humanReadableTimeStringV2
+    humanReadableTimeStringV2,
+    convertSecondsToHours,
+    convertSecondsToHoursWithMinutes,
+    convertSecondsToHoursWithMinutesOnly,
+    formatUnixTimestamp,
   }
 }

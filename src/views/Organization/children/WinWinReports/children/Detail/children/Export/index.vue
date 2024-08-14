@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div v-if="winWinReport.status === 'completed'">
     <div class="spinner-overlay" v-if="winWinReportStore().isExportPdfDownloaded">
       <Spinner size="10" />
       <div>
@@ -124,6 +124,13 @@
           </div>
         </div>
       </div>
+      <div class="flex flex-col my-4 macro">
+        <div class="border bg-white">
+          <div class="p-4 overflow-auto">
+            <Signature :winWinReport="winWinReport" class="signature-info" />
+          </div>
+        </div>
+      </div>
     </div>
     <div v-else class="absolute-center text-center">
       <div class="text-gray-400 mb-3">
@@ -136,6 +143,10 @@
         </div>
       </div>
     </div>
+  </div>
+  <div v-else class="!absolute w-full h-full bg-white rounded border">
+    <UnableToAccessPage :title="'Access Restricted'"
+      :description="'You might not have access to this page, or the WIN:WIN is not yet completed.'" />
   </div>
 </template>
 <script setup lang="ts">
@@ -162,6 +173,9 @@ import { sessionStore } from '@/stores/session/session'
 import { authStore } from '@/stores/auth'
 import { userStore } from '@/stores/user'
 
+// common components
+import UnableToAccessPage from '@/components/atomic-design/atoms/UnableToAccessPage.vue'
+
 // relative components
 import Notes from '../../components/Macros/components/WidgetContainer/components/NoteWidget/index.vue'
 import HuddleStatistic from '../HuddleStatistics/index.vue'
@@ -172,6 +186,7 @@ import DesignedFuture from '../DesignedFuture/index.vue'
 import RetroStat from '../RetrospectiveStatistics/index.vue'
 import OneOnOneStat from '../OneOnOneStatistics/index.vue'
 import WinWinHistory from '../History/index.vue'
+import Signature from '../Signature/index.vue'
 
 const props = defineProps({
   winWinReport: {
@@ -254,7 +269,6 @@ function handleDownload() {
     select.style.paddingLeft = '25px';
     select.style.paddingRight = '2px'
   })
-  detailedInfoElement.style.display = 'block';
 
   html2pdf().from(element).set(options).save().then(() => {
     setTimeout(() => {

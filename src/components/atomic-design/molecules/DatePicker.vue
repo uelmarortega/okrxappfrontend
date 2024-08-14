@@ -6,11 +6,11 @@
       </div>
       <div>
         <div id="date-string" class="flex items-center w-full text-base border rounded-md pl-[40px] pr-[10px]" :class="[
-          isOpen ? 'ring-2 ring-blue-300' : '',
-          date === null ? 'text-gray-500' : 'text-gray-900 ',
-          form.errors.has(field) ? 'border-red-500' : 'border-gray-300',
-          isStaticStyle ? 'h-[21.2px]' : 'h-[33.2px]'
-        ]">
+      isOpen ? 'ring-2 ring-blue-300' : '',
+      date === null ? 'text-gray-500' : 'text-gray-900 ',
+      form.errors.has(field) ? 'border-red-500' : 'border-gray-300',
+      isStaticStyle ? 'h-[21.2px]' : 'h-[33.2px]'
+    ]">
           {{ dateFormatString }}
         </div>
       </div>
