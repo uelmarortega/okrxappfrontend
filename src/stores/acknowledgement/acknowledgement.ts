@@ -2,6 +2,8 @@ import useCrud from '@/composables/pinia/useCrud'
 import { defineStore } from 'pinia'
 import type { Acknowledgement } from '@/types/Acknowledgement/Acknowledgement'
 import { authStore } from '../auth'
+import type { Ref } from 'vue'
+
 
 export const acknowledgementStore = defineStore('acknowledgement', () => {
   const crud = useCrud({
@@ -35,7 +37,7 @@ export const acknowledgementStore = defineStore('acknowledgement', () => {
 
   return {
     ...crud,
-    entries: crud.entries.value as Acknowledgement[],
+    entries: crud.entries as Ref<Acknowledgement[]>,
     listen,
   }
 })
