@@ -12,7 +12,7 @@
       </div>
 
     </div>
-    <button title="Remove Agenda" @click="handleDelete" class="bg-red-500 rounded-full  remove-btn" :disabled="isAcknowledged" >
+    <button title="Remove Agenda" @click="handleDelete" class="bg-red-500 rounded-full  remove-btn" v-if="!isAcknowledged" >
       <Fa :icon="['fal', 'times']" class="text-white" />
     </button>
   </div>

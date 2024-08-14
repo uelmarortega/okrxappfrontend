@@ -17,7 +17,7 @@
     <div style="max-width: 500px">
       <div>
         <Draggable class="relative" :list="agendas" @sorted="handleSorted" identifier-field="arbitrary_id"
-          :group="'agendas'" :disabled="isAcknowledged">
+          :group="'agendas'" :disabled="isAcknowledged" :hide-handle="isAcknowledged">
           <template v-slot:body="{ item }">
             <Agenda :agenda="item" @updated-agenda="update" @deleted-agenda="remove" :isAcknowledged="isAcknowledged"/>
           </template>
