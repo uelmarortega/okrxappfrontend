@@ -38,6 +38,12 @@
         </template>
         Manage Leave
       </list-group-item>
+      <list-group-item @click="openSyncTaskToHuddlesModal(huddleUser)" v-if="authStore().user?.user_id === huddleUser.user_id">
+        <template #prefix>
+          <Fa :icon="['fal', 'rotate']"></Fa>
+        </template>
+        Sync tasks to other huddles
+      </list-group-item>
       <list-group-item @click="remove" class="!text-danger" v-if="hasPermission">
         <template #prefix>
           <Fa :icon="['fal', 'trash-alt']"></Fa>
@@ -48,29 +54,32 @@
   </Popper>
   <SetLeaveModal ref="setLeaveModal" />
   <ManageLeaveModal ref="manageLeaveModal" />
+  <SyncTaskToHuddlesModal ref="syncTaskToHuddleModal" />
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref, type PropType } from 'vue';
+import { computed, ref, type PropType } from 'vue'
 import { ListGroupItem } from 'flowbite-vue'
 import { endOfDay, isWithinInterval, startOfDay } from 'date-fns'
 
 // types
-import type { HuddleUser } from '@/types/Huddle/HuddleUser';
+import type { HuddleUser } from '@/types/Huddle/HuddleUser'
+import type { UserLeave } from '@/types/User/UserLeave'
 
 // stores
-import { huddleUserStore } from '@/stores/huddle/huddle_user';
+import { huddleUserStore } from '@/stores/huddle/huddle_user'
 import { userStore } from '@/stores/user';
-import { userLeaveStore } from '@/stores/user_leave';
+import { userLeaveStore } from '@/stores/user_leave'
+import { authStore } from '@/stores/auth'
 
 // enums
-import HuddleUserRole from '@/enum/modules/huddle/HuddleUserRole';
+import HuddleUserRole from '@/enum/modules/huddle/HuddleUserRole'
 
 // common components
-import Popper from '@/components/atomic-design/atoms/Popper.vue';
-import SetLeaveModal from './components/SetLeaveModal.vue';
-import ManageLeaveModal from './components/ManageLeaveModal.vue';
-import type { UserLeave } from '@/types/User/UserLeave';
+import Popper from '@/components/atomic-design/atoms/Popper.vue'
+import SetLeaveModal from './components/SetLeaveModal.vue'
+import ManageLeaveModal from './components/ManageLeaveModal.vue'
+import SyncTaskToHuddlesModal from './components/SyncTaskToHuddlesModal.vue'
 
 const props = defineProps({
   huddleUser: {
@@ -83,8 +92,10 @@ const props = defineProps({
   }
 })
 
+const popper = ref<typeof Popper | null>(null)
 const setLeaveModal = ref<typeof SetLeaveModal | null>(null)
 const manageLeaveModal = ref<typeof ManageLeaveModal | null>(null)
+const syncTaskToHuddleModal = ref<typeof SyncTaskToHuddlesModal | null>(null)
 
 // computed
 const user = computed(() => userStore().entries.find(i => i.user_id === props.huddleUser.user_id))
@@ -133,6 +144,7 @@ function openSetLeaveModal(user_id: number, name: string | undefined) {
   if (user_id && name) {
     setLeaveModal.value?.setUser(user_id, name)
     setLeaveModal.value?.show()
+    popper.value?.close()
   }
 }
 
@@ -140,6 +152,15 @@ function openManageLeaveModal(name: string | undefined, leave_entry: UserLeave) 
   if (leave_entry && name) {
     manageLeaveModal.value?.setLeaveEntry(name, leave_entry)
     manageLeaveModal.value?.show()
+    popper.value?.close()
+  }
+}
+
+function openSyncTaskToHuddlesModal(huddle_user: HuddleUser) {
+  if (huddle_user) {
+    syncTaskToHuddleModal.value?.setHuddleUser(huddle_user)
+    syncTaskToHuddleModal.value?.show()
+    popper.value?.close()
   }
 }
 </script>
