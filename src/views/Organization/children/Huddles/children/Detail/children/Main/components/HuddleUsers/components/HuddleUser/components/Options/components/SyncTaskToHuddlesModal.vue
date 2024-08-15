@@ -1,63 +1,81 @@
 <template>
 	<Modal ref="syncTaskModal">
-		<div class="w-[40rem]">
-			<div class="bg-gray-50 p-4 flex justify-between items-center rounded-t">
-				<div>
-					<h1 class="text-gray-700 text-md font-medium leading-normal capitalize">
-						Sync tasks to other huddles
-						<span v-tippy="{
-							content: 'All task priorities, moving forward, will be synchronized on all selected huddles but the preexisting task priorities will remain as is',
-							placement: 'bottom',
-							maxWidth: 300
-						}">
-							<Fa :icon="['fal', 'circle-info']" class="w-3 h-3 align-top text-blue-500" id="task_icon" />
-						</span>
+		<div class="w-[50rem]">
+			<div class="bg-white p-5 flex justify-between items-start rounded-t-md">
+				<div class="leading-5">
+					<h1 class="text-gray-800 text-md font-medium leading-normal capitalize">
+						Huddle Preference
 					</h1>
+					<p class="text-sm text-gray-700 font-normal">
+						This setting customizes your view only
+					</p>
 				</div>
 				<div>
-					<button type="button" class="outline-none ring-0 focus:outline-none mr-3" @click.prevent="hide">
-						<Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" />
+					<button type="button" class="outline-none ring-0 focus:outline-none" @click.prevent="hide">
+						<Fa :icon="['fal', 'times']" class="w-5 h-5 ml-auto cursor-pointer" />
 					</button>
 				</div>
 			</div>
-			<div class="flex flex-col justify-between bg-white rounded-b px-4 pt-4 pb-4 space-y-4 min-h-[350px]">
-				<div class="space-y-1">
-					<label for="huddle" class="text-[.875rem] leading-normal text-gray-600 font-normal">
-						Huddles
+
+			<div class="flex flex-col justify-between bg-white rounded-b-md px-5 space-y-4 min-h-[350px]">
+				<div class="space-y-3">
+					<label for="task_priority_format" class="text-[.875rem] text-gray-800 font-medium leading-normal">
+						Task Priority Format
 					</label>
+					<Select id="task_priority_format" v-model="form.huddle_format" :options="taskPriorityFormat" />
+				</div>
 
-					<HuddleSearchSelect ref="huddleSelect" id="huddle" :query="huddleQuery" @selected-item="handleSelectHuddle"
-						useSlot>
-						<template v-slot:default="item">
-							<div class="block space-y-1">
-								<p class="text-sm">{{ item.name }}</p>
-								<p class="text-sm text-gray-500">{{ item.huddle_users.length }} team members</p>
-							</div>
-						</template>
-					</HuddleSearchSelect>
+				<div class="pt-4 pb-5">
+					<label for="sync_huddles" class="text-[.875rem] text-gray-800 font-medium leading-normal">
+						Sync Huddles
+					</label>
+					<div id="sync_huddles" class="mt-2">
+						<Radio name="progress_type" v-model="form.is_synched" :checked="!huddleUser?.is_synched"
+							value="false">
+							<p class="text-[14px] font-medium text-gray-800">Independent</p>
+						</Radio>
+						<div class="text-gray-700 text-sm mb-3 ml-6 mt-1">
+							Priorities are added specific for this huddle only
+						</div>
+						<Radio name="progress_type" v-model="form.is_synched" :checked="huddleUser?.is_synched"
+							value="true">
+							<p class="text-[14px] font-medium text-gray-800">Sync</p>
+						</Radio>
+						<div class="text-gray-700 text-sm mb-3 ml-6 mt-1">
+							This huddle will share the same priority format and task with your selected huddle below.
 
-					<div v-if="selectedHuddles.length" class="pt-3 flex flex-col space-y-1">
-						<div v-for="huddle in selectedHuddles" :key="huddle.huddle_id"
-							class="rounded border inline-block shadow-sm hover:shadow hover:bg-gray-100">
-							<div class="flex items-start justify-between p-2">
-								<div class="flex flex-col space-y-1 relative">
-									<p class="text-sm">{{ huddle.name }}</p>
-									<p class="text-sm text-gray-500">{{ huddle.huddle_users?.length }} team members</p>
-								</div>
-								<div>
-									<button type="button" @click="removeHuddle(huddle)">
-										<Fa :icon="['fal', 'close']" />
-									</button>
-								</div>
+							<div class="mt-3">
+								<TagInput v-model="selectedHuddles" :suggestions="availableHuddles" placeholder="Select Huddles" />
+								<p class="mt-2 text-gray-700 text-sm font-semibold">Accept Multiple Entries</p>
 							</div>
 						</div>
 					</div>
 				</div>
-				<div class="mx-auto">
-					<button type="button" @click="syncHuddles" :disabled="form.busy"
-						class="w-30 px-3 py-2 rounded-2xl text-white text-sm bg-blue-500 hover:bg-blue-800 disabled:bg-blue-300">
-						Sync Huddle
-					</button>
+
+				<div class="space-y-4 pb-4">
+					<Alert icon type="info" class="rounded-md">
+						All tasks priorities, moving forward, will be synchronized on all selected huddles but the pre-existing
+						task priorities will remain as is.
+					</Alert>
+
+					<Alert icon type="warning" class="rounded-md">
+						That said, all selected huddles will convert to the same task priority format. As a result, it may cause
+						some pre-existing task
+						priorities to disappear because of a change in format.
+					</Alert>
+				</div>
+
+				<div class="flex pb-4">
+					<div class="ml-auto space-x-3">
+						<button type="button" class="px-3 py-2 rounded-2xl text-red-700 text-sm" @click="hide">
+							Discard
+						</button>
+						<button type="button"
+							class="px-5 py-1.5 rounded-md text-white text-sm bg-blue-500 hover:bg-blue-800 disabled:bg-gray-300"
+							:disabled="isDisabled" @click="syncHuddles">
+							Save
+						</button>
+					</div>
 				</div>
 			</div>
 		</div>
@@ -67,7 +85,10 @@
 <script setup lang="ts">
 //components
 import Modal from '@/components/atomic-design/molecules/Modal.vue'
-import HuddleSearchSelect from '@/components/atomic-design/molecules/HuddleSearchSelect.vue'
+import TagInput from '@/components/atomic-design/molecules/TagInput.vue'
+import Select from '@/components/atomic-design/atoms/Select.vue'
+import Radio from '@/components/atomic-design/atoms/Radio.vue'
+import { Alert } from 'flowbite-vue'
 
 //utils
 import { ref, computed } from 'vue'
@@ -81,25 +102,36 @@ import { type Huddle } from '@/types/Huddle/Huddle'
 import { type HuddleUser } from '@/types/Huddle/HuddleUser';
 
 const abortController: any = ref(null)
-const huddleSelect = ref<typeof HuddleSearchSelect>()
+const abortController2: any = ref(null)
 const syncTaskModal = ref<typeof Modal | null>(null)
 const huddleUser = ref<HuddleUser | null>(null)
 
-const selectedHuddles = ref<Huddle[]>([])
+const availableHuddles = ref<{ label: string; value: string }[]>([])
+const selectedHuddles = ref<{ label: string; value: string }[]>([])
 
 const form = ref(
 	new Form({
 		'is_synched': null,
-		'synched_huddle_ids': null
+		'synched_huddle_ids': null,
+		'huddle_format': null,
 	})
 )
 
-const huddleQuery = computed(() => {
-	return {
-		user_id: huddleUser.value?.user_id,
-		exceptions: [huddleUser.value?.huddle_id],
-		except_observer: true
+const taskPriorityFormat = [
+	{ label: 'Top 3', value: 'top-3' },
+	{ label: '1-3-5 Model', value: '1-3-5' },
+]
+
+const isDisabled = computed(() => {
+	if (form.value.is_synched == "false") {
+		return false
 	}
+
+	if (form.value.is_synched && selectedHuddles.value.length == 0) {
+		return true
+	}
+	
+	return false
 })
 
 function show() {
@@ -110,48 +142,10 @@ function hide() {
 	syncTaskModal.value?.hide()
 }
 
-function setHuddleUser(huddle_user: HuddleUser) {
-	huddleUser.value = huddle_user
-
-	if (huddleUser.value && huddleUser.value.is_synched) {
-		abortController.value = new AbortController()
-		huddleStore()
-			.get({
-				params: {
-					huddle_ids: huddleUser.value.synched_huddle_ids,
-					eager_loads: ['huddleUsers']
-				},
-				abort_controller: abortController.value
-			})
-			.then((data) => {
-				if (data.data.length) {
-					for (const huddle of data.data) {
-						if (notSync(huddle)) {
-							selectedHuddles.value.push(huddle)
-						}
-					}
-				}
-			})
-			.catch((e) => console.error('error fetching huddles', e))
-	}
-}
-
-function handleSelectHuddle(huddle: Huddle) {
-	if (notSync(huddle)) {
-		selectedHuddles.value.push(huddle)
-	}
-
-	huddleSelect.value?.clear()
-}
-
-function removeHuddle(huddle: Huddle) {
-	selectedHuddles.value = selectedHuddles.value.filter((h: Huddle) => h.huddle_id !== huddle.huddle_id)
-}
-
 function syncHuddles() {
 	if (huddleUser.value) {
 		form.value.is_synched = selectedHuddles.value.length != 0
-		form.value.synched_huddle_ids = selectedHuddles.value.map((huddle: Huddle) => huddle.huddle_id)
+		form.value.synched_huddle_ids = selectedHuddles.value.map((huddle) => huddle.value)
 
 		huddleUserStore()
 			.patch(huddleUser.value.huddle_user_id, form.value)
@@ -159,8 +153,64 @@ function syncHuddles() {
 	}
 }
 
-function notSync(huddle: Huddle) {
-	return selectedHuddles.value.find((h: Huddle) => h.huddle_id === huddle.huddle_id) == null
+function setHuddleUser(huddle_user: HuddleUser) {
+	huddleUser.value = huddle_user
+	form.value.is_synched = huddle_user.is_synched
+
+	if (huddleUser.value && huddleUser.value.is_synched) {
+		if (availableHuddles.value.length == 0) {
+			getAvailableHuddles()
+		}
+		if (selectedHuddles.value.length == 0) {
+			synchHuddleIds()
+		}
+	}
+}
+
+function getAvailableHuddles() {
+	abortController.value = new AbortController()
+
+	huddleStore()
+		.get({
+			params: {
+				eager_loads: ['huddleUsers'],
+				user_id: huddleUser.value?.user_id,
+				exceptions: [huddleUser.value?.huddle_id],
+				except_observer: true
+			},
+			abort_controller: abortController.value
+		})
+		.then((result) => {
+			availableHuddles.value = result.data.map((huddle: Huddle) => {
+				return {
+					value: huddle.huddle_id + '',
+					label: huddle.name
+				}
+			})
+		})
+		.catch(e => console.error('failed to get available huddles', e))
+}
+
+async function synchHuddleIds() {
+	abortController2.value = new AbortController()
+
+	await huddleStore()
+		.get({
+			params: {
+				huddle_ids: huddleUser.value?.synched_huddle_ids,
+				eager_loads: ['huddleUsers']
+			},
+			abort_controller: abortController.value
+		})
+		.then((result) => {
+			selectedHuddles.value = result.data.map((huddle: Huddle) => {
+				return {
+					value: huddle.huddle_id + '',
+					label: huddle.name
+				}
+			})
+		})
+		.catch((e) => console.error('error fetching huddles', e))
 }
 
 defineExpose({

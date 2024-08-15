@@ -26,6 +26,12 @@
         </template>
         Remove Leader Role
       </list-group-item>
+      <list-group-item @click="openSyncTaskToHuddlesModal(huddleUser)" v-if="authStore().user?.user_id === huddleUser.user_id">
+        <template #prefix>
+          <Fa :icon="['fal', 'pen']"></Fa>
+        </template>
+        Change Task Priority Format
+      </list-group-item>
       <list-group-item @click="openSetLeaveModal(huddleUser.user_id, user?.profile?.full_name)" v-if="!latest_user_leave">
         <template #prefix>
           <Fa :icon="['fal', 'calendar-circle-user']"></Fa>
@@ -37,12 +43,6 @@
           <Fa :icon="['fal', 'calendar-pen']"></Fa>
         </template>
         Manage Leave
-      </list-group-item>
-      <list-group-item @click="openSyncTaskToHuddlesModal(huddleUser)" v-if="authStore().user?.user_id === huddleUser.user_id">
-        <template #prefix>
-          <Fa :icon="['fal', 'rotate']"></Fa>
-        </template>
-        Sync tasks to other huddles
       </list-group-item>
       <list-group-item @click="remove" class="!text-danger" v-if="hasPermission">
         <template #prefix>
