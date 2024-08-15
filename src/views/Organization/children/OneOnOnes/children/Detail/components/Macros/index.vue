@@ -73,8 +73,8 @@
 
       <router-link :to="{ name: 'one_on_one.retrospective_stats', query: routeRedirection.query }" custom
         v-slot="{ route, isActive, href, navigate }">
-        <a v-tippy="{ content: 'Retro Stats', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2"
-          :href="href" @click="(evt) => {
+        <a v-tippy="{ content: 'Retrospective Statistics', placement: 'left' }"
+          class="block relative w-full h-[40px] rounded mb-2" :href="href" @click="(evt) => {
         navigate(evt)
         macroControl.updateCurrentPage(route.name)
       }
