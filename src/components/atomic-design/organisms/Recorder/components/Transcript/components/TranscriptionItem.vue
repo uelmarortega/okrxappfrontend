@@ -99,6 +99,8 @@ interface Transcript {
   timestamp: number;
   start: number;
   end: number;
+  user_id: number;
+  text: string;
 }
 
 interface MacroEvent {
