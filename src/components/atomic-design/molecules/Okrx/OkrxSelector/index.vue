@@ -16,7 +16,7 @@
       identifier-field="okrx_id" hideHandle>
       <template v-slot:body="{ item }">
         <Okrx :okrx="item" :stateFilter="stateFilter" :isIncludeRetired="isIncludeRetired"
-          :form="form" :isOkrOnly="isOkrOnly" />
+          :form="form" :isOkrOnly="isOkrOnly" :showXFactors="showXFactors" />
       </template>
     </Draggable>
     <div v-if="okrxs.length == 0" class="text-gray-500 pb-6 min-h-[200px]">
@@ -64,6 +64,9 @@ const props = defineProps({
   form: {
     type: Object as PropType<Form>,
     required: true
+  },
+  showXFactors: {
+    type: Boolean,
   },
 })
 
