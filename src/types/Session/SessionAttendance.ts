@@ -7,6 +7,8 @@ type SessionAttendance = {
   is_present: boolean
   reason_for_absence: string
   meta: any,
+  transcription?: Array<any>,
+  transcription_status?: string,
   user: any,
 }
 

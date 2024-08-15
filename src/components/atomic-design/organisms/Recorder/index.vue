@@ -1,6 +1,12 @@
 <template>
   <div class="container">
-    <div class="line-nav flex border-b relative">
+
+    <!-- video playback -->
+    <VideoPlayback :videoUrl="session?.video_recording_url" :actionableData="actionableData" />
+
+    <!-- menu -->
+
+    <div class="line-nav flex border-b relative my-5">
       <div class="flex items-center nav-item px-3 py-2 cursor-pointer"
         :class="view === 'summary' ? 'active text-primary' : 'text-gray-500'" @click="view = 'summary'">
         <AiHelpIcon :class="{ 'primary': view === 'summary' }" class="mr-1" />
@@ -23,6 +29,10 @@
         <span v-if="view === 'notes'" class="border-indicator bg-primary"></span>
       </div>
     </div>
+
+    <!-- transcript -->
+    <Transcript :actionableData="actionableData" :session="session" v-if="view === 'transcript'" />
+
   </div>
 </template>
 
@@ -39,10 +49,14 @@ import type { WinWinReport } from '@/types/WinWinReport/WinWinReport'
 import type { Huddle } from '@/types/Huddle/Huddle';
 import type { Retrospective } from '@/types/Retrospective/Retrospective';
 import type { ReportOut } from '@/types/ReportOut/ReportOut';
-
+import type { Session } from '@/types/Session/Session'
 
 // common components
 import AiHelpIcon from '@/components/atomic-design/atoms/icons/AI/AiHelp.vue'
+
+// relative components
+import VideoPlayback from './components/VideoPlayback.vue'
+import Transcript from './components/Transcript/index.vue'
 
 type ActionableData = OneOnOne | WinWinReport | Huddle | Retrospective | ReportOut
 
@@ -59,14 +73,21 @@ const props = defineProps({
     type: String,
     required: true
   },
+  session: {
+    type: Object as PropType<Session>,
+    required: true
+  }
 })
 
-const view = ref('summary')
+const view = ref('transcript')
 const navItems = [
   { label: 'Summary', view: 'summary', icon: ['fas', 'user-group'], },
   { label: 'Transcript', view: 'transcript', icon: ['fas', 'comment'], },
   { label: 'Notes', view: 'notes', icon: ['fal', 'pen-to-square'], },
 ]
+
+
+
 
 </script>
 

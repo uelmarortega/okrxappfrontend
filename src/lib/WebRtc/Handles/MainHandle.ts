@@ -236,6 +236,11 @@ export default class MainHandle extends Emitter {
           //   // console.log('error', err)
           // }
         })
+
+        // enable or disable the audio stream
+        if (!this.mediaDeviceManager.isMicrophoneEnabled) {
+          this.audioStream.merger.result?.getAudioTracks().forEach((track) => track.enabled = false)
+        }
       },
       error: (error: any) => {
         console.error('WebRTC error:', error)

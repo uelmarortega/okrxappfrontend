@@ -1,14 +1,5 @@
 <template>
   <div class="bg-white rounded">
-    <!-- <div class="p-4">
-      <div class="text-sm text-gray-500">
-        Conducted at
-      </div>
-      <div class="text-sm font-semibold">
-        {{ useDateFormatter().formatDate(session.started_at, 'h:mm a dd MMMM yyyy') }}
-      </div>
-    </div> -->
-
     <div class="p-4">
       <div>
         <div class="flex items-center space-x-2 mb-2">
@@ -17,13 +8,16 @@
               memberHuddleUsers.length
             }}</span>
         </div>
-        <div v-for="(item, index) in memberHuddleUsers" :key="item.user_id || index">
-          <div v-for="attendance in sessionAttendances" :key="attendance.session_attendance_id">
-            <div class="border rounded text-base py-2 px-4 my-2">
-              <Participant :sessionAttendance="attendance" :huddleUser="item" />
+        <PerfectScrollbar ref="scrollbar" :options="{ wheelPropagation: false, suppressScrollX: true }"
+          class="max-h-[500px]">
+          <div v-for="(item, index) in memberHuddleUsers" :key="item.user_id || index">
+            <div v-for="attendance in sessionAttendances" :key="attendance.session_attendance_id">
+              <div class="border rounded text-base py-2 px-4 my-2">
+                <Participant :sessionAttendance="attendance" :huddleUser="item" />
+              </div>
             </div>
           </div>
-        </div>
+        </PerfectScrollbar>
       </div>
 
       <div class="mt-5">
@@ -34,7 +28,7 @@
         </div>
         <div v-for="(item, index) in observerHuddleUsers" :key="item.user_id || index">
           <div v-for="attendance in sessionAttendances" :key="attendance.session_attendance_id">
-            <div class="border rounded text-base pobserverHuddleUsersy-2 px-4 my-2">
+            <div class="border rounded text-base py-2 px-4 my-2">
               <Participant :sessionAttendance="attendance" :huddleUser="item" />
             </div>
           </div>
@@ -45,7 +39,8 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { type PropType, computed } from 'vue';
+import { type PropType, computed, ref } from 'vue';
+import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 
 // stores
 import { sessionAttendanceStore } from '@/stores/session/session_attendance';
@@ -57,7 +52,6 @@ import type { Session } from '@/types/Session/Session';
 
 // relative components
 import Participant from './components/Participant.vue'
-import { useDateFormatter } from '@/composables/utils/useDateFormatter';
 
 const props = defineProps({
   session: {
@@ -66,6 +60,7 @@ const props = defineProps({
   }
 })
 
+
 // computed
 const sessionAttendances = computed(() => sessionAttendanceStore().entries.filter(i => i.session_id === props.session.session_id && i.role != 'observer'))
 
@@ -73,12 +68,8 @@ const huddleUsers = computed(() =>
   huddleUserStore().entries.filter((i: any) => i.huddle_id == props.session.sessionable_id).sort((a: any, b: any) => a.order - b.order)
 )
 
-const memberHuddleUsers: any = computed(() =>
-  huddleUsers.value.filter((i: any) => i.role != 'observer')
-)
+const memberHuddleUsers: any = computed(() => huddleUsers.value.filter((i: any) => i.role != 'observer'))
 
-const observerHuddleUsers: any = computed(() =>
-  huddleUsers.value.filter((i: any) => i.role == 'observer')
-)
+const observerHuddleUsers: any = computed(() => huddleUsers.value.filter((i: any) => i.role == 'observer'))
 
 </script>

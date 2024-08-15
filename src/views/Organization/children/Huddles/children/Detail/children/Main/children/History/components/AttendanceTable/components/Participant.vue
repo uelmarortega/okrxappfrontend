@@ -24,6 +24,14 @@
         {{ user.profile?.role }}
       </div>
     </div>
+
+    <div v-if="user" class="!ml-auto">
+      <div class="rounded px-1 text-xs font-semibold"
+        :class="sessionAttendance.user_id == huddleUser.user_id && sessionAttendance.is_present ? 'text-success bg-[#d9fbea]' : 'text-danger bg-[#ffe7e6]'">
+        {{ sessionAttendance.user_id == huddleUser.user_id && sessionAttendance.is_present ? 'Attended' : 'Absent' }}
+      </div>
+    </div>
+
   </div>
 </template>
 <script setup lang="ts">

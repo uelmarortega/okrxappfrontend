@@ -1,5 +1,5 @@
 // npm dependencies
-import { format, formatDistance, parseISO } from 'date-fns'
+import { format, formatDistance, parseISO, isToday, isYesterday } from 'date-fns'
 
 /**
  * A composable for formatting dates.
@@ -147,6 +147,48 @@ export const useDateFormatter = () => {
     }
   };
 
+  const convertTimestampToReadableDate = (
+    timestamp: number,
+    errorMessage: string = "--"
+  ): string => {
+
+    // sample format if yesterday or today = Yesterday, 11:45 am
+    // sample format if other day = Tuesday, March 7th, 2023, 11:45 am
+    try {
+      if (isNaN(timestamp) || timestamp < 0) {
+        throw new Error(errorMessage);
+      }
+
+      const date = new Date(timestamp * 1000); // Convert to milliseconds
+
+      if (isToday(date)) {
+        return `Today, ${format(date, 'h:mm a')}`;
+      } else if (isYesterday(date)) {
+        return `Yesterday, ${format(date, 'h:mm a')}`;
+      } else {
+        return format(date, 'EEEE, MMMM do, yyyy, h:mm a');
+      }
+    } catch (error) {
+      return errorMessage;
+    }
+  };
+
+
+  const convertSecondsToMinutes = (seconds: number, errorMessage: string = "--"): string => {
+    // sample format 1:41 or 0:41
+    try {
+      if (isNaN(seconds) || seconds < 0) {
+        throw new Error(errorMessage);
+      }
+
+      const minutes = Math.floor(seconds / 60);
+      const remainingSeconds = seconds % 60;
+
+      return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
+    } catch (error) {
+      return errorMessage;
+    }
+  };
 
 
   const formatUnixTimestamp = (timestamp: number, dateFormat: string = 'h:mm a', errorMessage: string = "--"): string => {
@@ -167,5 +209,7 @@ export const useDateFormatter = () => {
     convertSecondsToHoursWithMinutes,
     convertSecondsToHoursWithMinutesOnly,
     formatUnixTimestamp,
+    convertTimestampToReadableDate,
+    convertSecondsToMinutes,
   }
 }

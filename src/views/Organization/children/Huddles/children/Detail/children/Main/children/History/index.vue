@@ -44,23 +44,31 @@
     <div class="grow relative">
       <PerfectScrollbar class="!absolute w-full h-full">
         <div class="p-4 mx-auto ">
-          <div class="bg-white rounded shadow-md">
+          <div class="">
             <div v-if="sessions.length > 0">
-              <div class="p-4">
-                <div class="text-sm text-gray-500">
-                  Conducted at
-                </div>
-                <div class="text-sm font-semibold">
-                  {{ useDateFormatter().formatDate(sessionFocused.started_at, 'h:mm a dd MMMM yyyy') }}
-                </div>
-              </div>
-              <div class="grid grid-cols-12">
-                <div class="col-span-3 border-r border-t">
-                  <AttendanceTable v-for="session in sessions" :session="session" :key="session.session_id" />
-                </div>
-                <div class="col-span-9 border-t">
-                  <Recorder class="p-5" :actionableData="huddle" :actionableId="huddle.huddle_id"
-                    :actionableType="Model.Huddle" />
+              <div v-for="session in sessions" :key="session.session_id">
+                <div class="p-4">
+                  <ConductedAccordion>
+                    <template v-slot:header>
+                      <div class="text-sm text-gray-500">
+                        Conducted at
+                      </div>
+                      <div class="text-sm font-semibold">
+                        {{ useDateFormatter().formatDate(session.started_at, 'h:mm a dd MMMM yyyy') }}
+                      </div>
+                    </template>
+                    <template v-slot:body>
+                      <div class="grid grid-cols-12">
+                        <div class="col-span-3 border-r border-t">
+                          <AttendanceTable :session="session" />
+                        </div>
+                        <div class="col-span-9 border-t">
+                          <Recorder class="p-10" :actionableData="huddle" :actionableId="huddle.huddle_id"
+                            :actionableType="Model.Huddle" :session="session" />
+                        </div>
+                      </div>
+                    </template>
+                  </ConductedAccordion>
                 </div>
               </div>
             </div>
@@ -99,6 +107,7 @@ import Recorder from '@/components/atomic-design/organisms/Recorder/index.vue';
 // relative components
 import Observers from './components/Observers/index.vue';
 import AttendanceTable from './components/AttendanceTable/index.vue'
+import ConductedAccordion from './components/ConductedAccordion.vue'
 
 const props = defineProps({
   huddle: {
@@ -118,14 +127,6 @@ const sessions = computed(() => sessionStore().entries.filter(i =>
   && i.sessionable_type === 'huddle'
 ).sort((a, b) => b.session_id - a.session_id))
 
-
-const sessionFocused = computed(() => {
-  return sessions.value.find(i =>
-    i.session_date === format(currentDate.value, 'yyyy-MM-dd') &&
-    i.sessionable_id === props.huddle.huddle_id &&
-    i.sessionable_type === 'huddle'
-  ) || {};
-});
 
 // methods
 function fetch() {
