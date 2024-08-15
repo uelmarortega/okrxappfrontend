@@ -10,14 +10,14 @@
         <Fa :icon="['fal', 'bullhorn']" />
       </button> -->
       <button class="text-gray-600 cursor-pointer border-none outline-none hover:text-blue-500 mx-2"
-        @click="openFeedbackWidget">
+        @click="openFeedbackWidget" v-tippy="{ content: 'Share Feedback', placement: 'bottom' }">
         <Fa :icon="['fal', 'comment-alt-smile']" />
       </button>
       <div class="mx-2">
         <Notification />
       </div>
       <div class="pr-5">
-        <GeneralNotes/>
+        <GeneralNotes />
       </div>
       <div class="profile-setting-info">
         <h6 class="font-bold text-right capitalize text-gray-700">{{ auth.profile?.full_name }}</h6>

@@ -37,14 +37,16 @@
     </div>
     <div class="border-b border-t absolute left-0 right-0 bg-white shadow-s flex items-center"
     :class="{'left-[300px]': clickedTeamFilter}" v-else>
-      <div class="flex items-center">
-          <Fa :icon="['fal', 'filter']" class="text-[13px] p-5 border-r text-gray-500" @click="clickTeamFilter" />
-          <div class="px-3 border-r font-bold">
-            <div class="px-5 text-sm text-blue-700 cursor-pointer" @click="addModal.show()">
-              + Create Team
+    <div class="flex items-center">
+            <Fa :icon="['fal', 'filter']" class="text-[13px] p-5 border-r text-gray-500" @click="clickTeamFilter" />
+            <div class="px-3 border-r font-bold">
+                <div class="px-5 text-sm text-blue-700 cursor-pointer" @click="addModal.show()">
+                    + Create Team
+                </div>
+             
             </div>
-          </div>
-      </div>
+        
+       </div>
       <Search class="border-r"/>
       <div class="px-2" v-if="goalCanvasStore().currentItem">
         <SelectedTeamOptions/>
