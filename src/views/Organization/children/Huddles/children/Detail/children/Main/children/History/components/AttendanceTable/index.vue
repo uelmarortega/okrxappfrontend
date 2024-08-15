@@ -10,13 +10,13 @@
         </div>
         <PerfectScrollbar ref="scrollbar" :options="{ wheelPropagation: false, suppressScrollX: true }"
           class="max-h-[500px]">
-          <div v-for="(item, index) in memberHuddleUsers" :key="item.user_id || index">
-            <div v-for="attendance in sessionAttendances" :key="attendance.session_attendance_id">
-              <div class="border rounded text-base py-2 px-4 my-2">
-                <Participant :sessionAttendance="attendance" :huddleUser="item" />
-              </div>
+          <!-- <div v-for="(item, index) in memberHuddleUsers" :key="item.user_id || index"> -->
+          <div v-for="attendance in sessionAttendancesMember" :key="attendance.session_attendance_id">
+            <div class="border rounded text-base py-2 px-4 my-2">
+              <Participant :sessionAttendance="attendance" />
             </div>
           </div>
+          <!-- </div> -->
         </PerfectScrollbar>
       </div>
 
@@ -26,20 +26,20 @@
               observerHuddleUsers.length
             }}</span>
         </div>
-        <div v-for="(item, index) in observerHuddleUsers" :key="item.user_id || index">
-          <div v-for="attendance in sessionAttendances" :key="attendance.session_attendance_id">
-            <div class="border rounded text-base py-2 px-4 my-2">
-              <Participant :sessionAttendance="attendance" :huddleUser="item" />
-            </div>
+        <!-- <div v-for="(item, index) in observerHuddleUsers" :key="item.user_id || index"> -->
+        <div v-for="attendance in sessionAttendancesObserver" :key="attendance.session_attendance_id">
+          <div class="border rounded text-base py-2 px-4 my-2">
+            <Participant :sessionAttendance="attendance" />
           </div>
         </div>
+        <!-- </div> -->
       </div>
     </div>
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { type PropType, computed, ref } from 'vue';
+import { type PropType, computed } from 'vue';
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 
 // stores
@@ -62,14 +62,14 @@ const props = defineProps({
 
 
 // computed
-const sessionAttendances = computed(() => sessionAttendanceStore().entries.filter(i => i.session_id === props.session.session_id && i.role != 'observer'))
+const sessionAttendancesMember = computed(() => sessionAttendanceStore().entries.filter(i => i.session_id === props.session.session_id && i.role != 'observer'))
+const sessionAttendancesObserver = computed(() => sessionAttendanceStore().entries.filter(i => i.session_id === props.session.session_id && i.role == 'observer'))
 
 const huddleUsers = computed(() =>
   huddleUserStore().entries.filter((i: any) => i.huddle_id == props.session.sessionable_id).sort((a: any, b: any) => a.order - b.order)
 )
 
 const memberHuddleUsers: any = computed(() => huddleUsers.value.filter((i: any) => i.role != 'observer'))
-
 const observerHuddleUsers: any = computed(() => huddleUsers.value.filter((i: any) => i.role == 'observer'))
 
 </script>

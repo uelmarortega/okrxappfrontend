@@ -30,7 +30,7 @@
       <div>
         <VDatePicker v-model="currentDate" class="w-full" borderless mode="date" />
       </div>
-      <div v-if="sessions.length > 0">
+      <!-- <div v-if="sessions.length > 0">
         <div class="flex border-t px-3 py-2 border-b">
           <div class="ml-2">
             Observers
@@ -39,7 +39,7 @@
         <div>
           <Observers :session="sessions[0]" />
         </div>
-      </div>
+      </div> -->
     </div>
     <div class="grow relative">
       <PerfectScrollbar class="!absolute w-full h-full">
@@ -105,7 +105,7 @@ import Frequency from '@/components/atomic-design/molecules/Huddle/Frequency/ind
 import Recorder from '@/components/atomic-design/organisms/Recorder/index.vue';
 
 // relative components
-import Observers from './components/Observers/index.vue';
+// import Observers from './components/Observers/index.vue';
 import AttendanceTable from './components/AttendanceTable/index.vue'
 import ConductedAccordion from './components/ConductedAccordion.vue'
 

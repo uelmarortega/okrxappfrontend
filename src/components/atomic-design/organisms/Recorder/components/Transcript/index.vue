@@ -3,14 +3,15 @@
     <PerfectScrollbar ref="scrollbar" :options="{ wheelPropagation: false, suppressScrollX: true }"
       class="max-h-[500px] pr-5">
       <TranscriptionItem v-for="item in transcriptionItems" :key="item.id + item.user_id + item.timestamp"
-        :transcription="item" />
+        :transcription="item" :actionableData="actionableData" :actionableType="actionableType"
+        :sessionMacro="session.macro_track" />
     </PerfectScrollbar>
   </div>
 </template>
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed, type PropType, onMounted, nextTick } from 'vue'
+import { computed, type PropType } from 'vue'
 
 
 // stores
@@ -34,6 +35,10 @@ const props = defineProps({
   actionableData: {
     type: Object as PropType<ActionableData>,
   },
+  actionableType: {
+    type: String,
+    required: true
+  },
   session: {
     type: Object as PropType<Session>,
     required: true
@@ -43,24 +48,35 @@ const props = defineProps({
 const sessionAttendances = computed(() => sessionAttendanceStore().entries.filter(i => i.is_present && i.session_id === props.session.session_id))
 const transcriptionItems = computed(() => {
   const transcriptions: any[] = []
+  let lastEndTime = 0; // Variable to store the end time of the last segment
 
   sessionAttendances.value.map((attendance) => {
-    attendance.transcription?.map((segments) => {
-      segments.segments.map((segment: any) => {
-        if (segment.text === '' || segment.text === ' ...') return
+    attendance.transcription?.map((transcription) => {
+      transcription.segments.map((segment: any) => {
+        if (segment.text === '' || segment.text === ' ...') return;
+
+        // Adjust the start time for the segment based on the last end time
+        const adjustedStart = lastEndTime;
+
+        // Adjust the end time for the segment based on the adjusted start time and segment's duration
+        const adjustedEnd = adjustedStart + (segment.end - segment.start);
+
+        // Push the updated segment with new timestamps
         transcriptions.push({
           user_id: attendance.user_id,
-          timestamp: (parseInt(segments.timestamp) / 1000) + parseFloat(segment.end),
+          timestamp: (parseInt(transcription.timestamp) / 1000) + adjustedEnd,
           ...segment,
-        })
-      })
-    })
-  })
+          start: adjustedStart,
+          end: adjustedEnd,
+        });
 
-  console.log(transcriptions.sort((a, b) => a.timestamp - b.timestamp))
+        // Update lastEndTime to be the end of the current segment
+        lastEndTime = adjustedEnd;
+      });
+    });
+  });
 
-  return transcriptions.sort((a, b) => a.timestamp - b.timestamp)
-})
-
+  return transcriptions.sort((a, b) => a.timestamp - b.timestamp);
+});
 
 </script>

@@ -178,11 +178,12 @@ export const useDateFormatter = () => {
     // sample format 1:41 or 0:41
     try {
       if (isNaN(seconds) || seconds < 0) {
-        throw new Error(errorMessage);
+        return errorMessage;
       }
 
-      const minutes = Math.floor(seconds / 60);
-      const remainingSeconds = seconds % 60;
+      const roundedSeconds = Math.round(seconds); // Round to the nearest second
+      const minutes = Math.floor(roundedSeconds / 60);
+      const remainingSeconds = roundedSeconds % 60;
 
       return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
     } catch (error) {

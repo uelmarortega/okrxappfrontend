@@ -46,7 +46,6 @@
 <script setup lang="ts">
 // npm dependencies
 import { computed, onMounted, ref } from 'vue';
-import { Spinner } from 'flowbite-vue'
 
 // composables
 import useSessionRecorder from '@/composables/pinia/Session/useSessionRecorder';

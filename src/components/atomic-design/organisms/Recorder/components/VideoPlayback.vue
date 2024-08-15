@@ -1,7 +1,8 @@
 <template>
   <div>
     <div class="flex justify-between items-center rounded-t mb-4">
-      <div>
+      <div class="flex items-center space-x-2">
+        <Fa :icon="['fas', 'circle-video']" class="text-md text-gray-700" />
         <h1 class="text-gray-700 text-md font-medium leading-normal">{{ actionableData?.name }}</h1>
       </div>
     </div>
@@ -13,7 +14,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed, type PropType, onMounted, nextTick } from 'vue'
+import { ref, type PropType, onMounted, nextTick } from 'vue'
 
 
 // types

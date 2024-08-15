@@ -228,6 +228,8 @@ import {
   faSignature,
   faRecordVinyl as faRecordVinylSolid,
   faCircle as faCircleSolid,
+  faCircleVideo as faCircleVideoSolid,
+  faSparkles as faSparklesSolid,
 } from '@fortawesome/pro-solid-svg-icons'
 
 import {
@@ -476,6 +478,8 @@ library.add(
   faRecordVinylSolid,
   faCircleSolid,
   faCommentsDuotone,
+  faCircleVideoSolid,
+  faSparklesSolid,
 )
 
 export default {

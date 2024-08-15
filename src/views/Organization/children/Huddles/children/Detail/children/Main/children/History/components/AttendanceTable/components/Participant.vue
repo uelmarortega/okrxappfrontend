@@ -4,8 +4,8 @@
       <div class="relative">
         <UserAvatar :user="user" />
         <div class="absolute bottom-0 right-0 h-[10px] w-[10px] rounded-full"
-          :class="sessionAttendance.user_id == huddleUser.user_id && sessionAttendance.is_present ? 'bg-success' : 'bg-danger'"
-          v-tippy="sessionAttendance.user_id == huddleUser.user_id && sessionAttendance.is_present ? 'Attended' : 'Did not attend'">
+          :class="sessionAttendance.user_id == user.user_id && sessionAttendance.is_present ? 'bg-success' : 'bg-danger'"
+          v-tippy="sessionAttendance.user_id == user.user_id && sessionAttendance.is_present ? 'Attended' : 'Did not attend'">
         </div>
       </div>
     </div>
@@ -16,8 +16,8 @@
         </div>
         <div>
           <LeaveStatusIcon
-            v-if="sessionAttendance.user_id == huddleUser.user_id && sessionAttendance.is_present === false && sessionAttendance.reason_for_absence"
-            :leave_type="sessionAttendance.user_id == huddleUser.user_id && sessionAttendance.reason_for_absence === 'is_sick_leave' ? 'sick' : 'vacation'" />
+            v-if="sessionAttendance.user_id == user.user_id && sessionAttendance.is_present === false && sessionAttendance.reason_for_absence"
+            :leave_type="sessionAttendance.user_id == user.user_id && sessionAttendance.reason_for_absence === 'is_sick_leave' ? 'sick' : 'vacation'" />
         </div>
       </div>
       <div class="text-sm text-gray-500">
@@ -27,8 +27,8 @@
 
     <div v-if="user" class="!ml-auto">
       <div class="rounded px-1 text-xs font-semibold"
-        :class="sessionAttendance.user_id == huddleUser.user_id && sessionAttendance.is_present ? 'text-success bg-[#d9fbea]' : 'text-danger bg-[#ffe7e6]'">
-        {{ sessionAttendance.user_id == huddleUser.user_id && sessionAttendance.is_present ? 'Attended' : 'Absent' }}
+        :class="sessionAttendance.user_id == user.user_id && sessionAttendance.is_present ? 'text-success bg-[#d9fbea]' : 'text-danger bg-[#ffe7e6]'">
+        {{ sessionAttendance.user_id == user.user_id && sessionAttendance.is_present ? 'Attended' : 'Absent' }}
       </div>
     </div>
 
@@ -42,7 +42,7 @@ import { computed, type PropType } from 'vue';
 import { userStore } from '@/stores/user';
 
 // types
-import type { HuddleUser } from '@/types/Huddle/HuddleUser'
+// import type { HuddleUser } from '@/types/Huddle/HuddleUser'
 import type { SessionAttendance } from '@/types/Session/SessionAttendance';
 
 // components
@@ -54,12 +54,8 @@ const props = defineProps({
     type: Object as PropType<SessionAttendance>,
     required: true
   },
-  huddleUser: {
-    type: Object as PropType<HuddleUser>,
-    required: true
-  },
 })
 
 // computed
-const user = computed(() => userStore().entries.find(i => i.user_id === props.huddleUser.user_id))
+const user = computed(() => userStore().entries.find(i => i.user_id === props.sessionAttendance.user_id))
 </script>
