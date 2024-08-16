@@ -44,7 +44,7 @@
                   </div>
                   <!-- @vue-ignore -->
                   <OkrxDisplays class="mt-3" :okrxDisplayableId="activeHuddle" okrxDisplayableType="huddle"
-                    :okrxDisplayType="OkrxDisplayType.Reference" v-else />
+                    :okrxDisplayType="OkrxDisplayType.Reference" :date-filter="form" v-else />
                 </div>
 
                 <div class="py-4" :class="{ 'border-t': selectedOptions.reference }" v-show="selectedOptions.team">
@@ -56,7 +56,7 @@
                   </div>
                   <!-- @vue-ignore -->
                   <OkrxDisplays class="mt-3" :okrxDisplayableId="activeHuddle" okrxDisplayableType="huddle"
-                    :okrxDisplayType="OkrxDisplayType.Team" v-else />
+                    :okrxDisplayType="OkrxDisplayType.Team" :date-filter="form" v-else />
                 </div>
 
                 <div class="py-4" :class="{ 'border-t': selectedOptions.team }" v-show="selectedOptions.individual">
@@ -68,7 +68,8 @@
                   </div>
                   <!-- @vue-ignore -->
                   <OkrxDisplays class="mt-3" :okrxDisplayableId="activeHuddle" okrxDisplayableType="huddle"
-                    :okrxDisplayType="OkrxDisplayType.User" :ownerId="current_member?.user_id" v-else />
+                    :okrxDisplayType="OkrxDisplayType.User" :ownerId="current_member?.user_id" :date-filter="form"
+                    v-else />
                 </div>
 
                 <div v-if="!selectedOptions.reference && !selectedOptions.team && !selectedOptions.individual"
@@ -94,9 +95,18 @@
                   <p class="font-semibold text-gray-700 text-base">Date Coverage</p>
                 </div>
 
+                <div class="border border-gray-300 p-3 rounded-md my-3 bg-white">
+                  <div class="flex items-start">
+                    <Switch v-model="form.set_date_coverage" class="mt-3" />
+                    <div>
+                      <span>Date Range Selection</span>
+                      <div class="text-sm text-gray-500">The time period shown on your scoreboard.</div>
 
-                <div class="my-3 w-[350px]">
-                  <DateFilter :form="form" />
+                      <div class="my-3 w-[350px]" v-if="form.set_date_coverage">
+                        <DateFilter :form="form" />
+                      </div>
+                    </div>
+                  </div>
                 </div>
 
 
@@ -174,10 +184,11 @@ const selectedOptions = ref({
 });
 
 const form = ref(new Form({
-  okrx_setting: {
-    start_date: null,
-    end_date: null,
-  }
+  date_range: {
+    from: null,
+    to: null,
+  },
+  set_date_coverage: false
 }))
 
 const isSelectedLoading = ref(false)
@@ -242,6 +253,12 @@ onMounted(() => {
   if (savedOptions) {
     selectedOptions.value = JSON.parse(savedOptions)
   }
+
+  // scoreboards date filter toggle
+  const savedDateFilterAvailability = Cookies.get('widget_scoreboards_enable_date_filter')
+  if (savedDateFilterAvailability) {
+    form.value.set_date_coverage = JSON.parse(savedDateFilterAvailability)
+  }
 })
 
 
@@ -251,6 +268,12 @@ watch(() => selectedOptions.value, (val) => {
   }, 100);
 }, { deep: true, immediate: true })
 
+
+watch(() => form.value.set_date_coverage, (val) => {
+  setTimeout(() => {
+    Cookies.set('widget_scoreboards_enable_date_filter', val, { expires: 365 })
+  }, 100);
+}, { deep: true, immediate: true })
 
 
 </script>
