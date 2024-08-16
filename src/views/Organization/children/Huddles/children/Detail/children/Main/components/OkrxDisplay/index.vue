@@ -35,7 +35,7 @@
         :okrxDisplayType="OkrxDisplayType.Team"
       />
     </div>
-    <SubTeamScoreboards :ownerId="sessionStore().meta?.current_user_id" :huddle-id="huddle.huddle_id" v-if="dipslayTeamScoreboards"/> 
+    <SubTeamScoreboards :ownerId="sessionStore().meta?.current_user_id" :huddle-id="huddle.huddle_id" v-if="displayTeamScoreboards"/> 
     <div class="border-t p-4" v-if="displayIndividualScoreboards">
       <div>
         <span class="text-sm"> Individual Scoreboards </span>
