@@ -134,7 +134,7 @@ export default function useOkrxTolerance() {
     let bg_class
     let text_color
 
-    if (okrx.current_value <= okrx.start_value) {
+    if (okrx.current_value < okrx.start_value) {
       bg_class = 'bg-[#FEE2E2]'
       text_color = 'text-danger'
     } else {
