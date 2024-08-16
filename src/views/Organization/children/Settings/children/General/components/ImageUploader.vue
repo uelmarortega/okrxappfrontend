@@ -1,7 +1,7 @@
 <template>
   <div class="inline-block relative">
     <Avatar :value="organization.brand" placeholder="/images/placeholder-image.png" :size="128" @image-loaded="isBrandUrlLoaded = true" />
-    <div class="absolute right-0 bottom-8">
+    <div class="absolute right-0 bottom-8" v-if="!organization.go_team_id">
       <Dropdown text="right" placement="left" class="!absolute right-2">
         <template #trigger>
           <button type="button" class="rounded-full bg-black px-2 py-1 ring ring-white">
