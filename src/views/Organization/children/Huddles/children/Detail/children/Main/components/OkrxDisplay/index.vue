@@ -92,7 +92,6 @@ const displayTeamScoreboards = computed(() => {
 })
 
 const displayIndividualScoreboards = computed(() => {
-  console.log(props.huddle.scoreboards_display)
   return props.huddle.scoreboards_display.includes(HuddleScoreboardsDisplay.Individual)
 })
 
