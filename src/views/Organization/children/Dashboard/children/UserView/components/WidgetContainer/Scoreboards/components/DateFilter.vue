@@ -63,7 +63,6 @@ const props = defineProps({
 });
 
 const datepicker = ref(null)
-const isOpen = ref(false)
 const view = ref('quarter');
 const dateOptions = [
   { label: 'Weekly', value: 'week' },
@@ -86,6 +85,7 @@ const isToday = computed(() => {
     case 'year':
       return isSameYear(selectedDate, currentDate);
   }
+  return
 });
 
 
@@ -222,7 +222,7 @@ function initializeFromDateRange(dateRange: { from: string, to: string }) {
   setCurrentDate(fromDate);
 }
 
-watch([view, selectedQuarter, selectedYear, selectedMonth, selectedWeek, () => props.form.date_range.from], ([newView, newQuarter, newYear, newMonth, newWeek, newFromDate]) => {
+watch([view, selectedQuarter, selectedYear, selectedMonth, selectedWeek, () => props.form.date_range.from], ([newView, newQuarter, newYear, newMonth, newWeek]) => {
   let newDate;
 
   switch (newView) {
