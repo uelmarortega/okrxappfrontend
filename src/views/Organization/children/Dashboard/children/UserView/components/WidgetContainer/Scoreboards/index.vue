@@ -163,7 +163,7 @@ import type { User } from '@/types/User/User';
 // common components
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
 import OkrxDisplays from '@/components/atomic-design/molecules/Okrx/OkrxDisplays/index.vue'
-import Switch from '@/components/atomic-design/atoms/Switch.vue'
+import Switch from './components/SwitchFilter.vue'
 
 // relative components
 import Accordion from '../../Accordion.vue'
