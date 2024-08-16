@@ -236,7 +236,8 @@ import {
   faForwardStep as faForwardStepDuotone,
   faBackwardStep as faBackwardStepDuotone,
   faTrashList,
-  faRoadBarrier
+  faRoadBarrier,
+  faBarsFilter
 } from '@fortawesome/pro-duotone-svg-icons'
 
 library.add(
@@ -470,6 +471,7 @@ library.add(
   faFileSignature,
   faSignatureSlashSolid,
   faSignature,
+  faBarsFilter
 )
 
 export default {

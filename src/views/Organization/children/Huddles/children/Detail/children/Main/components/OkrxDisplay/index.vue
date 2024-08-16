@@ -1,13 +1,18 @@
 <template>
   <div>
     <div class="flex items-center">
-      <div class="py-3 px-4">OKRx Scoreboards</div>
+      <div class="py-3 px-4">
+        <div class="mb-1">OKRx Scoreboards</div>
+        <FilterByOwnership :scoreboardsDisplay="huddle.scoreboards_display" :huddleId="huddle.huddle_id"/>
+      </div>
+
       <div class="ml-auto px-4 z-20 relative">
         <Create :huddle="huddle" />
       </div>
+     
     </div>
-
-    <div class="p-4">
+  
+    <div class="p-4" v-if="displayRefenceScoreboards">
       <div>
         <span class="text-sm"> Reference Scoreboards </span>
       </div>
@@ -19,7 +24,7 @@
       />
     </div>
 
-    <div class="border-t p-4">
+    <div class="border-t p-4" v-if="displayTeamScoreboards">
       <div>
         <span class="text-sm"> Team Scoreboards </span>
       </div>
@@ -30,8 +35,8 @@
         :okrxDisplayType="OkrxDisplayType.Team"
       />
     </div>
-    <SubTeamScoreboards :ownerId="sessionStore().meta?.current_user_id" :huddle-id="huddle.huddle_id"/> 
-    <div class="border-t p-4">
+    <SubTeamScoreboards :ownerId="sessionStore().meta?.current_user_id" :huddle-id="huddle.huddle_id" v-if="dipslayTeamScoreboards"/> 
+    <div class="border-t p-4" v-if="displayIndividualScoreboards">
       <div>
         <span class="text-sm"> Individual Scoreboards </span>
       </div>
@@ -47,7 +52,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import type { PropType } from 'vue';
+import  {type PropType, computed } from 'vue';
 
 // enum
 import OkrxDisplayType from '@/enum/modules/okrx/OkrxDisplayType'
@@ -64,11 +69,28 @@ import OkrxDisplays from '@/components/atomic-design/molecules/Okrx/OkrxDisplays
 // relative components
 import Create from './components/Create/index.vue'
 import SubTeamScoreboards from './components/SubTeamScoreboards.vue'
+import FilterByOwnership from './components/FilterByOwnership.vue'
+//types
+import HuddleScoreboardsDisplay from '@/enum/modules/huddle/HuddleScoreboardsDisplay'
 
-defineProps({
+const props  = defineProps({
   huddle: {
     type: Object as PropType<Huddle>,
     required: true
   }
 })
+
+
+const displayRefenceScoreboards = computed(() => {
+  return props.huddle.scoreboards_display.includes(HuddleScoreboardsDisplay.ReferenceGoals)
+})
+
+const displayTeamScoreboards = computed(() => {
+  return props.huddle.scoreboards_display.includes(HuddleScoreboardsDisplay.Team)
+})
+
+const displayIndividualScoreboards = computed(() => {
+  return props.huddle.scoreboards_display.includes(HuddleScoreboardsDisplay.Individual)
+})
+
 </script>

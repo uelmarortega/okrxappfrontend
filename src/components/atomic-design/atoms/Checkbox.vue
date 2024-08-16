@@ -13,9 +13,9 @@
 import { useVModel } from '@vueuse/core'
 
 const props = defineProps({
-  modelValue: Boolean,
+  modelValue: [Boolean,Array],
   disabled: Boolean,
-  value: Object,
+  value: [Object, String]
 })
 
 const emit = defineEmits(['update:modelValue'])
