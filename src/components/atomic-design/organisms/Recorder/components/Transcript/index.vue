@@ -1,35 +1,106 @@
 <template>
-  <div class="border border-gray-300 rounded p-4">
-    <PerfectScrollbar ref="scrollbar" :options="{ wheelPropagation: false, suppressScrollX: true }"
-      class="max-h-[500px] pr-5">
-      <TranscriptionItem v-for="item in transcriptionItems" :key="item.id + item.user_id + item.timestamp"
-        :transcription="item" :actionableData="actionableData" :actionableType="actionableType"
-        :sessionMacro="session.macro_track" />
-    </PerfectScrollbar>
+  <div>
+    <div class="flex items-center justify-between whitespace-nowrap mb-4 !mt-10">
+      <div class="relative mr-3">
+        <div class="relative flex">
+          <Input v-model="macroSearch"
+            class="text-sm border border-gray-300 rounded-md py-2 px-3 focus:ring focus:ring-blue-300 focus:border-blue-300 pr-7"
+            placeholder="Search" :debounce="500" style="width: 280px" />
+          <div class="absolute inset-y-0 right-2 flex items-center">
+            <Fa :icon="['fal', 'search']" class="text-gray-600" />
+          </div>
+        </div>
+      </div>
+
+      <Dropdown dontCloseOnContentClick align="right" :width="'[180px]'">
+        <template #trigger>
+          <button type="button"
+            class="px-2 py-[0.5rem] text-[.7rem] text-gray-800 border border-gray-300 bg-white rounded-md"
+            :class="'w-[180px]'">
+            <div class="flex justify-between">
+              <div class="capitalize">Task Priorities</div>
+              <div class="ml-[10px]">
+                <Fa :icon="['fal', 'chevron-down']" />
+              </div>
+            </div>
+          </button>
+        </template>
+        <template #content>
+          <div class="pt-2 w-[180px]">
+            <div class="mb-2">
+              <div v-for="(  item, index  ) in   baseStaticFilter  " :key="index">
+                <div class="px-3 mt-1" v-tippy="{ content: item.name, placement: 'right' }">
+                  <div class="flex items-center text-sm">
+                    <input class="border border-gray-400 rounded-sm mr-3" type="checkbox" :checked="isSelected(item)"
+                      @change="toggleSelection(item)" />
+                    {{ item.name }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </template>
+      </Dropdown>
+
+    </div>
+
+    <div class="border border-gray-300 rounded p-4">
+
+      <!-- Spinner for loading effect -->
+      <div v-if="loading" class="inset-0 flex items-center justify-center bg-white bg-opacity-50">
+        <Spinner size="10" />
+      </div>
+
+      <div v-if="!loading && filteredTranscriptionItems.length === 0">
+        <div class="text-2xl" id="unable-to-access-page">
+          <div class="text-center mb-1">
+            <Fa :icon="['fas', 'message-slash']" class="text-gray-300" />
+          </div>
+          <div class="text-center">
+            <div class="text-semibold text-base">No Transcripts Found</div>
+          </div>
+        </div>
+      </div>
+
+
+      <PerfectScrollbar ref="scrollbar" :options="{ wheelPropagation: false, suppressScrollX: true }"
+        class="max-h-[500px] pr-5" v-if="!loading">
+        <TranscriptionItem v-for="item in filteredTranscriptionItems" :key="item.id + item.user_id + item.timestamp"
+          :transcription="item" :actionableData="actionableData" :actionableType="actionableType"
+          :sessionMacro="session.macro_track" :selectedOptions="selectedOptions" class="mt-1" />
+
+      </PerfectScrollbar>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
 // npm dependencies
-import { computed, type PropType } from 'vue'
-
+import { ref, computed, type PropType, watch, onMounted } from 'vue'
+import { Spinner } from 'flowbite-vue'
 
 // stores
-import { sessionAttendanceStore } from '@/stores/session/session_attendance';
+import { sessionAttendanceStore } from '@/stores/session/session_attendance'
+
+// enums
+import Model from '@/enum/modules/Model'
 
 // types
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 import type { WinWinReport } from '@/types/WinWinReport/WinWinReport'
-import type { Huddle } from '@/types/Huddle/Huddle';
-import type { Retrospective } from '@/types/Retrospective/Retrospective';
-import type { ReportOut } from '@/types/ReportOut/ReportOut';
+import type { Huddle } from '@/types/Huddle/Huddle'
+import type { Retrospective } from '@/types/Retrospective/Retrospective'
+import type { ReportOut } from '@/types/ReportOut/ReportOut'
 import type { Session } from '@/types/Session/Session'
+
+// common components
+import Input from '@/components/atomic-design/atoms/Input.vue'
+import Dropdown from '@/components/atomic-design/atoms/Dropdown.vue'
 
 // relative components
 import TranscriptionItem from './components/TranscriptionItem.vue'
 
 type ActionableData = OneOnOne | WinWinReport | Huddle | Retrospective | ReportOut
-
 
 const props = defineProps({
   actionableData: {
@@ -44,6 +115,32 @@ const props = defineProps({
     required: true
   }
 })
+
+const selectedOptions = ref<any[]>([])
+const loading = ref(false)
+const macroSearch = ref('')
+const huddleMacros = ref([
+  {
+    value: "huddle.main.top_priorities",
+    name: "Task Priorities",
+  },
+  {
+    value: "huddle.main.power_moves",
+    name: "Power Moves",
+  },
+  {
+    value: "huddle.main.kpis",
+    name: "KPIs",
+  },
+  {
+    value: "huddle.main.okrxs",
+    name: "OKRx Scoreboards",
+  },
+  {
+    value: "huddle.main.history",
+    name: "Histories",
+  },
+])
 
 const sessionAttendances = computed(() => sessionAttendanceStore().entries.filter(i => i.is_present && i.session_id === props.session.session_id))
 const transcriptionItems = computed(() => {
@@ -79,4 +176,67 @@ const transcriptionItems = computed(() => {
   return transcriptions.sort((a, b) => a.timestamp - b.timestamp);
 });
 
+const filteredTranscriptionItems = computed(() => {
+  if (!macroSearch.value) {
+    return transcriptionItems.value;
+  }
+  return transcriptionItems.value.filter(item => item.text.toLowerCase().includes(macroSearch.value.toLowerCase()));
+});
+
+const baseStaticFilter = computed(() => {
+  if (props.actionableType === Model.Huddle) {
+    return huddleMacros.value;
+  }
+  return [];
+})
+
+const isSelected = (item: any) => {
+  return selectedOptions.value.some(selectedItem => selectedItem['value'] === item['value']);
+};
+
+const toggleSelection = (item: any) => {
+  const key = 'value';
+  const index = selectedOptions.value.findIndex(selectedItem => selectedItem[key] === item[key]);
+
+  if (index !== -1) {
+    selectedOptions.value.splice(index, 1);
+  } else {
+    selectedOptions.value.push(item);
+  }
+};
+
+const noTranscriptFound = computed(() => {
+  return transcriptionItems.value.some(transcription => {
+    const matchedMacro = props.session?.macro_track.find((macro: any) => macro.timestamp <= transcription.timestamp * 1000);
+    return matchedMacro && selectedOptions.value.some(option => option.value === matchedMacro.macro);
+  });
+});
+
+onMounted(() => {
+  if (props.actionableType === Model.Huddle) {
+    selectedOptions.value = [...huddleMacros.value]; // Initialize selectedOptions with all huddleMacros items
+  }
+});
+
+watch(macroSearch, (newValue) => {
+  if (newValue) {
+    loading.value = true;
+    setTimeout(() => {
+      loading.value = false;
+    }, 1000); // Delay of 1 second
+  } else {
+    loading.value = false;
+  }
+});
 </script>
+
+
+<style scoped>
+.append-inner-icon {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  right: 2px;
+  width: 32px;
+}
+</style>

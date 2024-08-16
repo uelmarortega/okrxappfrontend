@@ -1,5 +1,5 @@
 <template>
-  <div class="py-3">
+  <div v-if="isSelectedMacro" class="py-1">
     <div v-if="isSelf" class="flex items-start">
       <div class="flex items-center space-x-2">
         <div class="p-1 px-2 text-primary bg-blue-100 text-sm font-semibold rounded w-[150px]">
@@ -126,6 +126,10 @@ const props = defineProps({
     type: Array as PropType<MacroEvent[]>,
     required: true,
   },
+  selectedOptions: {
+    type: Array,
+    default: () => []
+  }
 });
 
 const huddlePriority = ref(false);
@@ -190,4 +194,11 @@ const modularizedMatchedMacroIcon = computed(() => {
   return huddlePriority.value || huddlePowerMoves.value || huddleHistory.value || huddleOKRx.value || huddleKPI.value;
 });
 
+// Check if the matchedMacro is in selectedOptions
+const isSelectedMacro = computed(() => {
+  if (props.selectedOptions) {
+    return props.selectedOptions.some((option: any) => option.value === matchedMacro.value);
+  }
+  return false;
+});
 </script>
