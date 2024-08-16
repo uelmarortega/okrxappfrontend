@@ -240,6 +240,7 @@ import {
   faTrashList,
   faRoadBarrier,
   faComments as faCommentsDuotone, 
+  faBarsFilter
 } from '@fortawesome/pro-duotone-svg-icons'
 
 library.add(
@@ -476,6 +477,7 @@ library.add(
   faRecordVinylSolid,
   faCircleSolid,
   faCommentsDuotone,
+  faBarsFilter
 )
 
 export default {
