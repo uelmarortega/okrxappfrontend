@@ -65,7 +65,8 @@
 
       <PerfectScrollbar ref="scrollbar" :options="{ wheelPropagation: false, suppressScrollX: true }"
         class="max-h-[500px] pr-5" v-if="!loading">
-        <TranscriptionItem v-for="item in filteredTranscriptionItems" :key="item.id + item.user_id + item.timestamp"
+
+        <TranscriptionItem v-for="item in transcriptionItems" :key="item.id + item.user_id + item.timestamp"
           :transcription="item" :actionableData="actionableData" :actionableType="actionableType"
           :sessionMacro="session.macro_track" :selectedOptions="selectedOptions" class="mt-1" />
 
@@ -142,6 +143,53 @@ const huddleMacros = ref([
   },
 ])
 
+const oneOnOneMacros = ref([
+  {
+    value: "one_on_one.main",
+    name: "Main View",
+  },
+  {
+    value: "one_on_one.check_in",
+    name: "Check In",
+  },
+  {
+    value: "one_on_one.agendas",
+    name: "Agendas",
+  },
+  {
+    value: "one_on_one.okrxs",
+    name: "OKRx Scoreboards",
+  },
+  {
+    value: "one_on_one.task_priorities",
+    name: "Task Priorities",
+  },
+  {
+    value: "one_on_one.action_items",
+    name: "Action Items",
+  },
+  {
+    value: "one_on_one.retrospective_stats",
+    name: "Retrospective Statistics",
+  },
+  {
+    value: "one_on_one.coaching",
+    name: "Coaching Log",
+  },
+  {
+    value: "one_on_one.frameworks",
+    name: "Frameworks",
+  },
+  {
+    value: "one_on_one.histories",
+    name: "Histories",
+  },
+  {
+    value: "one_on_one.teramind",
+    name: "Teramind",
+  },
+])
+
 const sessionAttendances = computed(() => sessionAttendanceStore().entries.filter(i => i.is_present && i.session_id === props.session.session_id))
 const transcriptionItems = computed(() => {
   const transcriptions: any[] = []
@@ -186,6 +234,8 @@ const filteredTranscriptionItems = computed(() => {
 const baseStaticFilter = computed(() => {
   if (props.actionableType === Model.Huddle) {
     return huddleMacros.value;
+  } else if (props.actionableType === Model.OneOnOne) {
+    return oneOnOneMacros.value;
   }
   return [];
 })
@@ -205,16 +255,12 @@ const toggleSelection = (item: any) => {
   }
 };
 
-const noTranscriptFound = computed(() => {
-  return transcriptionItems.value.some(transcription => {
-    const matchedMacro = props.session?.macro_track.find((macro: any) => macro.timestamp <= transcription.timestamp * 1000);
-    return matchedMacro && selectedOptions.value.some(option => option.value === matchedMacro.macro);
-  });
-});
 
 onMounted(() => {
   if (props.actionableType === Model.Huddle) {
     selectedOptions.value = [...huddleMacros.value]; // Initialize selectedOptions with all huddleMacros items
+  } else if (props.actionableType === Model.OneOnOne) {
+    selectedOptions.value = [...oneOnOneMacros.value];
   }
 });
 

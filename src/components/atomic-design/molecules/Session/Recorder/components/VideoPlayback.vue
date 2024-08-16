@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="flex justify-between items-center rounded-t mb-4">
+    <div class="flex justify-between items-center rounded-t mb-4" v-if="actionableType == Model.Huddle">
       <div class="flex items-center space-x-2">
         <Fa :icon="['fas', 'circle-video']" class="text-md text-gray-700" />
         <h1 class="text-gray-700 text-md font-medium leading-normal">{{ actionableData?.name }}</h1>
@@ -16,6 +16,8 @@
 // npm dependencies
 import { ref, type PropType, onMounted, nextTick } from 'vue'
 
+// enums
+import Model from '@/enum/modules/Model';
 
 // types
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
@@ -32,6 +34,10 @@ type ActionableData = OneOnOne | WinWinReport | Huddle | Retrospective | ReportO
 const props = defineProps({
   actionableData: {
     type: Object as PropType<ActionableData>,
+  },
+  actionableType: {
+    type: String,
+    required: true
   },
   videoUrl: {
     type: String,

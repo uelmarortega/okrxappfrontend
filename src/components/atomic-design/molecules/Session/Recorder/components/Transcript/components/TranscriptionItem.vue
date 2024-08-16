@@ -11,6 +11,19 @@
               <KpiNormal isActive width="14" v-if="huddleKPI" />
               <Fa :icon="['fas', 'clock']" class="text-base primary" v-if="huddleHistory" />
             </template>
+            <template v-else-if="actionableType == Model.OneOnOne && modularizedMatchedMacroIcon">
+              <Fa :icon="['fas', 'video']" class="text-base primary" v-if="oneOnOneMain" />
+              <Fa :icon="['fal', 'user-check']" class="text-base primary" v-if="oneOnOneCheckIn" />
+              <Fa :icon="['fal', 'circle-o']" class="text-base primary" v-if="oneOnOneAgendas" />
+              <Fa :icon="['fal', 'hand-point-up']" class="text-base primary" v-if="oneOnOneActionItems" />
+              <RetroStatisticActive :width="14" v-if="oneOnOneRetrospectiveStats" />
+              <HistoryActive :width="14" v-if="oneOnOneHistories" />
+              <CoachingActive :width="14" v-if="oneOnOneCoaching" />
+              <FrameworkActive :width="14" v-if="oneOnOneFrameworks" />
+              <TaskPriority class="primary" :width="14" v-if="oneOnOneTaskPriorities" />
+              <OKRx isActive :width="14" v-if="oneOnOneOKRx" />
+              <Teramind isActive :width="14" v-if="oneOnOneTeramind" />
+            </template>
             <div>{{ modularizedMatchedMacroLabel }}</div>
           </div>
         </div>
@@ -42,6 +55,19 @@
               <PowerMoveNormal class="primary" width="14" v-if="huddlePowerMoves" />
               <KpiNormal isActive width="14" v-if="huddleKPI" />
               <Fa :icon="['fas', 'clock']" class="text-base primary" v-if="huddleHistory" />
+            </template>
+            <template v-else-if="actionableType == Model.OneOnOne && modularizedMatchedMacroIcon">
+              <Fa :icon="['fas', 'video']" class="text-base primary" v-if="oneOnOneMain" />
+              <Fa :icon="['fal', 'user-check']" class="text-base primary" v-if="oneOnOneCheckIn" />
+              <Fa :icon="['fal', 'circle-o']" class="text-base primary" v-if="oneOnOneAgendas" />
+              <Fa :icon="['fal', 'hand-point-up']" class="text-base primary" v-if="oneOnOneActionItems" />
+              <RetroStatisticActive :width="14" v-if="oneOnOneRetrospectiveStats" />
+              <HistoryActive :width="14" v-if="oneOnOneHistories" />
+              <CoachingActive :width="14" v-if="oneOnOneCoaching" />
+              <FrameworkActive :width="14" v-if="oneOnOneFrameworks" />
+              <TaskPriority class="primary" :width="14" v-if="oneOnOneTaskPriorities" />
+              <OKRx isActive :width="14" v-if="oneOnOneOKRx" />
+              <Teramind isActive :width="14" v-if="oneOnOneTeramind" />
             </template>
             <div>{{ modularizedMatchedMacroLabel }}</div>
           </div>
@@ -90,10 +116,19 @@ import type { ReportOut } from '@/types/ReportOut/ReportOut';
 
 // common components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue';
+
+// huddle icons
 import TaskPriority from '@/components/atomic-design/atoms/icons/huddle/TaskPriority.vue';
 import OKRx from '@/components/atomic-design/atoms/icons/huddle/OKRx.vue';
 import PowerMoveNormal from '@/components/atomic-design/atoms/icons/huddle/PowerMoveNormal.vue';
 import KpiNormal from '@/components/atomic-design/atoms/icons/huddle/KpiNormal.vue';
+
+// 1:1 icons
+import HistoryActive from '@/components/atomic-design/atoms/icons/oneOnOne/history-active.vue'
+import RetroStatisticActive from '@/components/atomic-design/atoms/icons/retrospective/statistic-active.vue'
+import CoachingActive from '@/components/atomic-design/atoms/icons/oneOnOne/coaching-active.vue'
+import FrameworkActive from '@/components/atomic-design/atoms/icons/oneOnOne/framework-active.vue'
+import Teramind from '@/components/atomic-design/atoms/icons/oneOnOne/teramind.vue'
 
 interface Transcript {
   timestamp: number;
@@ -138,6 +173,19 @@ const huddleKPI = ref(false);
 const huddleHistory = ref(false);
 const huddleOKRx = ref(false);
 
+const oneOnOneMain = ref(false);
+const oneOnOneCheckIn = ref(false);
+const oneOnOneAgendas = ref(false);
+const oneOnOneOKRx = ref(false);
+const oneOnOneTaskPriorities = ref(false);
+const oneOnOneActionItems = ref(false);
+const oneOnOneRetrospectiveStats = ref(false);
+const oneOnOneCoaching = ref(false);
+const oneOnOneFrameworks = ref(false);
+const oneOnOneHistories = ref(false);
+const oneOnOneTeramind = ref(false);
+
+
 const isSelf = computed(() => props.transcription.user_id == authStore().user?.user_id);
 const user = computed(() => userStore().entries.find(i => i.user_id == props.transcription.user_id));
 
@@ -146,13 +194,13 @@ const matchedMacro = computed(() => {
     const transcriptTimestampMs = props.transcription.timestamp * 1000;
 
     const matchingMacro = props.sessionMacro
-      .filter(macro => macro.timestamp <= transcriptTimestampMs)
-      .reduce((prev, current) => {
+      ?.filter(macro => macro.timestamp <= transcriptTimestampMs)
+      ?.reduce((prev, current) => {
         return transcriptTimestampMs - current.timestamp <
           transcriptTimestampMs - prev.timestamp
           ? current
           : prev;
-      });
+      }); // Initial value for reduce
 
     return matchingMacro ? matchingMacro.macro : null;
   }
@@ -174,6 +222,31 @@ const modularizedMatchedMacroLabel = computed(() => {
       case 'huddle.main.kpis':
         return 'KPIs';
     }
+  } else if (props.actionableType == Model.OneOnOne) {
+    switch (matchedMacro.value) {
+      case 'one_on_one.main':
+        return 'Main View';
+      case 'one_on_one.check_in':
+        return 'Check In';
+      case 'one_on_one.agendas':
+        return 'Agendas';
+      case 'one_on_one.okrxs':
+        return 'OKRx Scoreboards';
+      case 'one_on_one.task_priorities':
+        return 'Task Priorities';
+      case 'one_on_one.action_items':
+        return 'Action Items';
+      case 'one_on_one.retrospective_stats':
+        return 'Retrospective Statistics';
+      case 'one_on_one.coaching':
+        return 'Coaching Log';
+      case 'one_on_one.frameworks':
+        return 'Frameworks';
+      case 'one_on_one.histories':
+        return 'Histories';
+      case 'one_on_one.teramind':
+        return 'Teramind';
+    }
   }
   return null;
 });
@@ -186,12 +259,28 @@ watch(matchedMacro, (newVal) => {
     huddleHistory.value = newVal === 'huddle.main.history';
     huddleOKRx.value = newVal === 'huddle.main.okrxs';
     huddleKPI.value = newVal === 'huddle.main.kpis';
+  } else if (props.actionableType == Model.OneOnOne) {
+    oneOnOneMain.value = newVal === 'one_on_one.main';
+    oneOnOneCheckIn.value = newVal === 'one_on_one.check_in';
+    oneOnOneAgendas.value = newVal === 'one_on_one.agendas';
+    oneOnOneOKRx.value = newVal === 'one_on_one.okrxs';
+    oneOnOneTaskPriorities.value = newVal === 'one_on_one.task_priorities';
+    oneOnOneActionItems.value = newVal === 'one_on_one.action_items';
+    oneOnOneRetrospectiveStats.value = newVal === 'one_on_one.retrospective_stats';
+    oneOnOneCoaching.value = newVal === 'one_on_one.coaching';
+    oneOnOneFrameworks.value = newVal === 'one_on_one.frameworks';
+    oneOnOneHistories.value = newVal === 'one_on_one.histories';
+    oneOnOneTeramind.value = newVal === 'one_on_one.teramind';
   }
 }, { immediate: true });
 
 // Pure computed property for the icon state
 const modularizedMatchedMacroIcon = computed(() => {
-  return huddlePriority.value || huddlePowerMoves.value || huddleHistory.value || huddleOKRx.value || huddleKPI.value;
+  if (props.actionableType == Model.Huddle) {
+    return huddlePriority.value || huddlePowerMoves.value || huddleHistory.value || huddleOKRx.value || huddleKPI.value;
+  } else if (props.actionableType == Model.OneOnOne) {
+    return oneOnOneMain.value || oneOnOneCheckIn.value || oneOnOneAgendas.value || oneOnOneOKRx.value || oneOnOneTaskPriorities.value || oneOnOneActionItems.value || oneOnOneRetrospectiveStats.value || oneOnOneCoaching.value || oneOnOneFrameworks.value || oneOnOneHistories.value || oneOnOneTeramind.value;
+  }
 });
 
 // Check if the matchedMacro is in selectedOptions

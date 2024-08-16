@@ -5,7 +5,8 @@
     </div>
     <div class="mt-3">
       <!-- @vue-ignore -->
-      <Session :session="session" v-for="session in computedOneOnOneSessions" :key="session" @removed="handleRemoved" />
+      <Session :session="session" v-for="session in computedOneOnOneSessions" :key="session" :one-on-one="oneOnOne"
+        @removed="handleRemoved" />
       <div v-if="currentPage < lastPage" class="text-center" v-tippy="'Note: Show more includes all statuses'">
         <button v-if="!busy" class="text-muted text-gray-500 underline" @click="loadMore()">{{ leftToLoad }}
           more</button>

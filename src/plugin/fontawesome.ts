@@ -481,7 +481,7 @@ library.add(
   faCommentsDuotone,
   faCircleVideoSolid,
   faSparklesSolid,
-  faMessageSlashSolid
+  faMessageSlashSolid,
 )
 
 export default {

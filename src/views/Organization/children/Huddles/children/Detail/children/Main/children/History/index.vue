@@ -102,7 +102,7 @@ import { sessionStore } from '@/stores/session/session';
 
 // common components
 import Frequency from '@/components/atomic-design/molecules/Huddle/Frequency/index.vue';
-import Recorder from '@/components/atomic-design/organisms/Recorder/index.vue';
+import Recorder from '@/components/atomic-design/molecules/Session/Recorder/index.vue';
 
 // relative components
 // import Observers from './components/Observers/index.vue';

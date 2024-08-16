@@ -2,7 +2,8 @@
   <div class="container">
 
     <!-- video playback -->
-    <VideoPlayback :videoUrl="session?.video_recording_url" :actionableData="actionableData" />
+    <VideoPlayback :videoUrl="session?.video_recording_url" :actionableData="actionableData"
+      :actionable-type="actionableType" />
 
     <!-- menu -->
     <div class="line-nav flex border-b relative my-5">

@@ -1,6 +1,13 @@
 <template>
-  <div class="flex border-b mb-3 p-2 items-center">
-    <div>
+  <div class="flex border-b mb-3 p-2 items-center space-x-2">
+    <div class="pr-3" @click="handleViewRecording"
+      v-tippy="isSessionComplete ? 'View Session Recording' : 'Recording Unavailable'">
+      <div class="p-1 px-2 rounded" :class="statusClass">
+        <Fa :icon="['fas', 'play']" class="text-white text-sm" />
+      </div>
+    </div>
+
+    <div class="border-l border-gray-300 pl-4">
       <div class="text-primary" :class="{ '!text-gray-500': session.status == 'pending' }">
         <RouterLink target="_blank" :to="sessionRedirect"
           :class="{ 'pb-4': session.status == 'pending' || session.status == 'missed' }">
@@ -38,9 +45,10 @@
 
 
       </div>
-
     </div>
-    <div class="ml-auto">
+
+
+    <div class="!ml-auto">
       <div class="flex">
 
         <div>
@@ -85,18 +93,27 @@
       </div>
 
     </div>
+
+    <!-- session recorder modal -->
+    <SessionRecorderModal ref="sessionRecorderModal" :actionableData="oneOnOne" :actionableId="oneOnOne.one_on_one_id"
+      :actionableType="Model.OneOnOne" :session="session" />
+
   </div>
 </template>
 
 <script setup lang="ts">
 // npm dependencies
-import { computed, type PropType } from 'vue'
+import { ref, computed, type PropType } from 'vue'
 import { parseISO, format } from 'date-fns'
 import { Dropdown, ListGroup, ListGroupItem } from 'flowbite-vue'
 import { useRouter } from 'vue-router'
 
+// enums
+import Model from '@/enum/modules/Model';
+
 // types
 import type { Session } from '@/types/Session/Session'
+import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 
 // composables
 import { useDateFormatter } from '@/composables/utils/useDateFormatter';
@@ -104,6 +121,9 @@ import { useDateFormatter } from '@/composables/utils/useDateFormatter';
 // stores
 import { sessionAttendanceStore } from '@/stores/session/session_attendance'
 import { sessionStore } from '@/stores/session/session';
+
+// common components
+import SessionRecorderModal from '@/components/atomic-design/organisms/RecorderModal/index.vue';
 
 // relative components
 import Attendance from './components/Attendance.vue'
@@ -114,9 +134,14 @@ const props = defineProps({
   session: {
     type: Object as PropType<Session>,
     required: true
+  },
+  oneOnOne: {
+    type: Object as PropType<OneOnOne>,
+    required: true
   }
 })
 
+const sessionRecorderModal = ref<InstanceType<typeof SessionRecorderModal>>()
 const emits = defineEmits(['removed'])
 const router = useRouter()
 
@@ -140,6 +165,24 @@ const sessionAttendances = computed(() => sessionAttendanceStore().entries.filte
 const sessionRedirect = computed(() => {
   return { name: 'one_on_one', params: { one_on_one_id: props.session.sessionable_id }, query: { session_date: props.session.session_date } }
 })
+
+
+const isSessionComplete = computed(() =>
+  props.session.status === 'completed' &&
+  props.session.transcription_status === 'completed' &&
+  props.session.recording_status === 'completed'
+);
+
+const statusClass = computed(() =>
+  isSessionComplete.value ? 'bg-primary' : 'bg-gray-300'
+);
+
+const handleViewRecording = () => {
+  if (isSessionComplete.value) {
+    sessionRecorderModal.value?.show();
+  }
+};
+
 
 // functions
 function remove() {
