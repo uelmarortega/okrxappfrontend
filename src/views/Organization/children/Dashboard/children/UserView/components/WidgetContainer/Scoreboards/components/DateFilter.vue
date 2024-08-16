@@ -152,7 +152,8 @@ function computeWeek(date: Date) {
 }
 
 function setToToday() {
-  const { setCurrentDate, startOfWeek, endOfWeek, currentMonth, endOfMonth, startOfQuarter, endOfQuarter, startOfYear, endOfYear } = dashboardSettingStore();
+  const { setCurrentDate } = timerStore();
+  const { startOfWeek, endOfWeek, currentMonth, endOfMonth, startOfQuarter, endOfQuarter, startOfYear, endOfYear } = dashboardSettingStore();
 
   switch (view.value) {
     case 'week':
