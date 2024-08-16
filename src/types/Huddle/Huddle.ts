@@ -2,6 +2,7 @@ import type { Schedule } from '../Schedule/Schedule'
 import type { Session } from '../Session/Session'
 import type { VideoRoom } from '../VideoRoom/VideoRoom'
 import type { HuddleUser } from './HuddleUser'
+import type HuddleScoreboardsDisplay from '@/enum/modules/huddle/HuddleScoreboardsDisplay'
 
 type Huddle = {
   huddle_id: number
@@ -25,7 +26,7 @@ type Huddle = {
   is_in_chart: boolean,
   parent_id: number,
 
-  scoreboards_display: string
+  scoreboards_display: HuddleScoreboardsDisplay[]
 
   present_attendances_count?: number
   absent_attendances_count?: number
