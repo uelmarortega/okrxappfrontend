@@ -137,6 +137,8 @@ import {
   faCircleEllipsis,
   faFileSignature,
   faThumbsUp,
+  faRotate,
+  faCircleXmark,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -244,6 +246,7 @@ import {
   faTrashList,
   faRoadBarrier,
   faComments as faCommentsDuotone,
+  faBarsFilter
 } from '@fortawesome/pro-duotone-svg-icons'
 
 library.add(
@@ -484,6 +487,9 @@ library.add(
   faSparklesSolid,
   faMessageSlashSolid,
   faSquareCheckSolid,
+  faBarsFilter,
+  faRotate,
+  faCircleXmark,
 )
 
 export default {

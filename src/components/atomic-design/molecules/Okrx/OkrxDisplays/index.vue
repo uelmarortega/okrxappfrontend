@@ -24,6 +24,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { computed, watch, type PropType, ref, nextTick } from 'vue'
+import { format, parseISO } from 'date-fns'
 
 // types
 import type { OkrxDisplay } from '@/types/Okrx/OkrxDisplay'
@@ -60,6 +61,10 @@ const props = defineProps({
   },
   ownerId: {
     type: Number as PropType<number | null>,
+    required: false
+  },
+  dateFilter: {
+    type: Object,
     required: false
   }
 })
@@ -123,23 +128,29 @@ function handleSorted(data: OkrxDisplay[]) {
 }
 function fetch() {
   isLoading.value = true
-  okrxDisplayStore()
-    .get({
-      params: {
-        okrx_displayable_id: props.okrxDisplayableId,
-        okrx_displayable_type: props.okrxDisplayableType,
-        type: props.okrxDisplayType,
-        eager_loads: ['okrx.okrxEntries', 'okrx.okrxWaypoints'],
-        nested_with_counts: ['okrx.unreadChats'],
-        owner_id: props.ownerId,
-        not_paginated: true,
-        date_range: [{
-          "from": "2023-01-01",
-          "to": "2023-03-31"
-        }]
-      },
-      use_fetch_history: true
+
+  const params = {
+    okrx_displayable_id: props.okrxDisplayableId,
+    okrx_displayable_type: props.okrxDisplayableType,
+    type: props.okrxDisplayType,
+    eager_loads: ['okrx.okrxEntries', 'okrx.okrxWaypoints'],
+    nested_with_counts: ['okrx.unreadChats'],
+    owner_id: props.ownerId,
+    not_paginated: true,
+  };
+
+  if (props.dateFilter && props.dateFilter.set_date_coverage) {
+    const fromDate = parseISO(props.dateFilter.date_range.from);
+    const toDate = parseISO(props.dateFilter.date_range.to);
+    // @ts-ignore
+    params.date_range = JSON.stringify({
+      from: format(fromDate, 'yyyy-MM-dd'),
+      to: format(toDate, 'yyyy-MM-dd'),
     })
+  }
+
+  okrxDisplayStore()
+    .get({ params, use_fetch_history: true })
     .then(() => {
       isLoading.value = false
       nextTick(() => {
@@ -165,4 +176,16 @@ watch(
   },
   { immediate: true }
 )
+
+watch(
+  () => props.dateFilter,
+  async (newVal) => {
+    if (newVal) {
+      await okrxStore().clear();
+      await okrxDisplayStore().clear();
+      fetch();
+    }
+  },
+  { immediate: false, deep: true }
+);
 </script>
