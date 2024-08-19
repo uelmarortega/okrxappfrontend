@@ -13,6 +13,18 @@
       </div>
       <WeeklyPlannerBtn />
       <TeamPurpose class="mr-3" :huddle="huddle" />
+
+      <!-- session recorder -->
+      <div>
+        <button @click="handleViewRecording" v-if="session?.status == 'completed'"
+          v-tippy="isSessionComplete ? 'View Session Recording' : 'Playback Unavailable'"
+          class="mr-2 flex space-x-2 items-center px-2 py-1 font-semibold focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center text-white"
+          :class="statusClass">
+          <Fa :icon="['fal', 'video']" />
+          <div>Playback</div>
+        </button>
+      </div>
+
       <div>
         <SessionControls v-if="authHuddleUser" :role="authHuddleUser?.role" :sessionableId="huddle.huddle_id"
           isFloatingVideoFeedMinimizedIfNoVideo sessionableType="huddle" session-name="Huddle" />
@@ -35,11 +47,17 @@
       <Macros :macroableId="huddle.huddle_id" macroableType="huddle" class="absolute macros border-l" />
     </div>
   </div>
+
+  <!-- session recorder modal -->
+  <!-- @vue-ignore -->
+  <SessionRecorderModal ref="sessionRecorderModal" :actionableData="huddle" :actionableType="Model.Huddle"
+    :actionable-id="huddle?.huddle_id" :session="session" isModal />
+
 </template>
 <script setup lang="ts">
 // npm dependencies
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
-import { computed, type PropType } from 'vue'
+import { ref, computed, type PropType } from 'vue'
 import { useRoute } from 'vue-router'
 
 // store
@@ -50,9 +68,13 @@ import { sessionStore } from '@/stores/session/session'
 // types
 import type { Huddle } from '@/types/Huddle/Huddle'
 
+// enums
+import Model from '@/enum/modules/Model'
+
 // common components
 import SessionControls from '@/components/atomic-design/organisms/SessionControls/index.vue'
 import SessionTimer from '@/components/atomic-design/organisms/Timer/SessionTimer/index.vue'
+import SessionRecorderModal from '@/components/atomic-design/organisms/RecorderModal/index.vue';
 
 // relative components
 import HuddleUsers from './components/HuddleUsers/index.vue'
@@ -71,8 +93,10 @@ const props = defineProps({
 })
 
 const route = useRoute()
+const sessionRecorderModal = ref<InstanceType<typeof SessionRecorderModal>>()
 
 // computed
+const session = computed(() => sessionStore().currentSession)
 const authHuddleUser = computed(() =>
   huddleUserStore().entries.find(
     (i: any) => i.huddle_id == props.huddle.huddle_id && i.user_id == authStore().user?.user_id
@@ -107,6 +131,24 @@ const isShowingHuddleUsers = computed(() => {
 const isInWeeklyPlanner = computed(() => route.matched.some(
   ({ name }) => name == 'huddle.main.weekly_planner'
 ))
+
+
+//session recorder
+const isSessionComplete = computed(() =>
+  session.value?.status === 'completed' &&
+  session.value?.transcription_status === 'completed' &&
+  session.value?.recording_status === 'completed'
+);
+
+const statusClass = computed(() =>
+  isSessionComplete.value ? 'bg-primary' : 'bg-gray-300'
+);
+
+const handleViewRecording = () => {
+  if (isSessionComplete.value) {
+    sessionRecorderModal.value?.show();
+  }
+};
 </script>
 <style lang="scss" scoped>
 .member-list {

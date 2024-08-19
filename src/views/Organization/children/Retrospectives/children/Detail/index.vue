@@ -7,23 +7,26 @@
         </div>
       </div>
       <div class="mx-auto">
-        <CountdownTimer
-          :timerableId="retrospective.retrospective_id"
-          timerableType="retrospective"
-        />
+        <CountdownTimer :timerableId="retrospective.retrospective_id" timerableType="retrospective" />
       </div>
       <div class="flex px-3 items-center">
         <RetrospectiveUserControls :retrospective="retrospective" class="border-r mr-3" />
         <SessionTimer class="mr-3" />
-        <SessionControls
-          isNotRecurring
-          isDefaultEmojiHidden
-          isChatDisabled
-          :role="authRetrospectiveUser?.role || 'guest'"
-          :sessionableId="retrospective.retrospective_id"
-          sessionableType="retrospective"
-          session-name="Retrospective"
-        />
+
+        <!-- session recorder -->
+        <div>
+          <button @click="handleViewRecording" v-if="session?.status == 'completed'"
+            v-tippy="isSessionComplete ? 'View Session Recording' : 'Playback Unavailable'"
+            class="mx-2 flex space-x-2 items-center px-2 py-1 font-semibold focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center text-white"
+            :class="statusClass">
+            <Fa :icon="['fal', 'video']" />
+            <div>Playback</div>
+          </button>
+        </div>
+
+        <SessionControls isNotRecurring isDefaultEmojiHidden isChatDisabled
+          :role="authRetrospectiveUser?.role || 'guest'" :sessionableId="retrospective.retrospective_id"
+          sessionableType="retrospective" session-name="Retrospective" />
       </div>
     </div>
     <div class="grow flex">
@@ -59,6 +62,12 @@
   <div class="absolute-center" v-else>
     <LoadingIndicator />
   </div>
+
+  <!-- session recorder modal -->
+  <!-- @vue-ignore -->
+  <SessionRecorderModal ref="sessionRecorderModal" :actionableData="retrospective" :actionableType="Model.Retrospective"
+    :actionable-id="retrospective?.retrospective_id" :session="session" />
+
 </template>
 <script setup lang="ts">
 // npm dependencies
@@ -72,6 +81,9 @@ import { authStore } from '@/stores/auth'
 import { retrospectiveUserStore } from '@/stores/retrospective/retrospective_user'
 import { sessionStore } from '@/stores/session/session'
 
+// enums
+import Model from '@/enum/modules/Model'
+
 // common components
 import SessionControls from '@/components/atomic-design/organisms/SessionControls/index.vue'
 import SessionTimer from '@/components/atomic-design/organisms/Timer/SessionTimer/index.vue'
@@ -79,6 +91,7 @@ import CountdownTimer from '@/components/atomic-design/organisms/Timer/Countdown
 import LoadingIndicator from '@/components/atomic-design/molecules/LoadingIndicator.vue'
 import RetrospectiveIcon from '@/components/atomic-design/atoms/icons/retrospective/retrospective.vue'
 import UnableToAccessPage from '@/components/atomic-design/atoms/UnableToAccessPage.vue'
+import SessionRecorderModal from '@/components/atomic-design/organisms/RecorderModal/index.vue';
 
 // relative components
 import Participants from './components/Participants/index.vue'
@@ -90,6 +103,7 @@ import SessionStatus from '@/enum/modules/session/SessionStatus'
 // states
 const isLoaded = ref(false)
 const route = useRoute()
+const sessionRecorderModal = ref<InstanceType<typeof SessionRecorderModal>>()
 
 // computed
 const retrospective = computed(() =>
@@ -110,6 +124,25 @@ const isViewable = computed(() => {
   return
 })
 
+
+//session recorder
+const isSessionComplete = computed(() =>
+  session.value?.status === 'completed' &&
+  session.value?.transcription_status === 'completed' &&
+  session.value?.recording_status === 'completed'
+);
+
+const statusClass = computed(() =>
+  isSessionComplete.value ? 'bg-primary' : 'bg-gray-300'
+);
+
+const handleViewRecording = () => {
+  if (isSessionComplete.value) {
+    sessionRecorderModal.value?.show();
+  }
+};
+
+
 // methods
 function fetch() {
   retrospectiveStore()
@@ -117,7 +150,7 @@ function fetch() {
       eager_loads: [
         'retrospectiveUsers.user.profile',
         'videoRoom',
-        'latestSession',
+        'latestSession.attendances',
         'countdownTimer',
         'questionForm.formFields.formResponses',
         'retrospectiveFormat.retrospectiveTabs.retrospectiveEntries.user.profile',

@@ -4,6 +4,7 @@
       <ButtonGroup v-model="initialSelection" :options="selections" size="sm" class="h-[30px]" />
     </div>
     <div class="mt-3">
+
       <!-- @vue-ignore -->
       <Session :session="session" v-for="session in computedOneOnOneSessions" :key="session" :one-on-one="oneOnOne"
         @removed="handleRemoved" />

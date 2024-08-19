@@ -2,7 +2,7 @@
   <Modal ref="modal">
     <div class="w-[60rem]">
       <div class="bg-gray-50 p-4 flex justify-between items-center border-b rounded-t">
-        <div class="flex justify-between items-center" v-if="actionableType != Model.Huddle">
+        <div class="flex justify-between items-center">
           <div class="flex items-center space-x-2">
             <Fa :icon="['fas', 'circle-video']" class="text-md text-gray-700" />
             <h1 class="text-gray-700 text-md font-medium leading-normal">{{ actionableData?.name }}</h1>
@@ -16,8 +16,8 @@
       </div>
       <div class="w-full bg-white rounded-b">
         <PerfectScrollbar class="max-h-[900px] p-3">
-          <Recorder class="p-10" :actionableData="actionableData" :actionableId="actionableId"
-            :actionableType="actionableType" :session="session" />
+          <Recorder class="p-6 pt-2" :actionableData="actionableData" :actionableId="actionableId"
+            :actionableType="actionableType" :session="session" :isModal="isModal" />
         </PerfectScrollbar>
       </div>
     </div>
@@ -26,10 +26,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref, type PropType } from 'vue'
-
-// enums
-import Model from '@/enum/modules/Model';
+import { ref, type PropType } from 'vue'
 
 // types
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
@@ -45,7 +42,7 @@ import Recorder from '@/components/atomic-design/molecules/Session/Recorder/inde
 
 type ActionableData = OneOnOne | WinWinReport | Huddle | Retrospective | ReportOut
 
-const props = defineProps({
+defineProps({
   actionableData: {
     type: Object as PropType<ActionableData>,
   },
@@ -61,6 +58,9 @@ const props = defineProps({
     type: Object as PropType<Session>,
     required: true
   },
+  isModal: {
+    type: Boolean
+  }
 })
 
 // refs

@@ -231,6 +231,7 @@ import {
   faCircleVideo as faCircleVideoSolid,
   faSparkles as faSparklesSolid,
   faMessageSlash as faMessageSlashSolid,
+  faSquareCheck as faSquareCheckSolid,
 } from '@fortawesome/pro-solid-svg-icons'
 
 import {
@@ -482,6 +483,7 @@ library.add(
   faCircleVideoSolid,
   faSparklesSolid,
   faMessageSlashSolid,
+  faSquareCheckSolid,
 )
 
 export default {

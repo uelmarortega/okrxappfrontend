@@ -1,5 +1,6 @@
 <template>
   <div>
+
     <div class="flex items-center justify-between whitespace-nowrap mb-4 !mt-10">
       <div class="relative mr-3">
         <div class="relative flex">
@@ -51,7 +52,7 @@
         <Spinner size="10" />
       </div>
 
-      <div v-if="!loading && filteredTranscriptionItems.length === 0">
+      <div v-if="!loading && noTranscriptsFound">
         <div class="text-2xl" id="unable-to-access-page">
           <div class="text-center mb-1">
             <Fa :icon="['fas', 'message-slash']" class="text-gray-300" />
@@ -64,20 +65,20 @@
 
 
       <PerfectScrollbar ref="scrollbar" :options="{ wheelPropagation: false, suppressScrollX: true }"
-        class="max-h-[500px] pr-5" v-if="!loading">
-
-        <TranscriptionItem v-for="item in transcriptionItems" :key="item.id + item.user_id + item.timestamp"
+        class="max-h-[500px] pr-5" v-if="!loading && filteredTranscriptionItems.length > 0">
+        <TranscriptionItem v-for="item in filteredTranscriptionItems" :key="item.id + item.user_id + item.timestamp"
           :transcription="item" :actionableData="actionableData" :actionableType="actionableType"
-          :sessionMacro="session.macro_track" :selectedOptions="selectedOptions" class="mt-1" />
-
+          :sessionMacro="session.macro_track" :selectedOptions="selectedOptions" class="mt-1 checkIfExist" />
       </PerfectScrollbar>
+
+
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed, type PropType, watch, onMounted } from 'vue'
+import { ref, computed, type PropType, watch, onMounted, nextTick } from 'vue'
 import { Spinner } from 'flowbite-vue'
 
 // stores
@@ -190,6 +191,81 @@ const oneOnOneMacros = ref([
   },
 ])
 
+const winWinReportMacros = ref([
+  {
+    value: "win_win_report.huddle_statistics",
+    name: "Huddle Statistics",
+  },
+  {
+    value: "win_win_report.okrx",
+    name: "OKRx Scoreboards",
+  },
+  {
+    value: "win_win_report.tsd_feedback",
+    name: "TSD Feedback",
+  },
+  {
+    value: "win_win_report.action_items",
+    name: "Action Items",
+  },
+  {
+    value: "win_win_report.designed_future",
+    name: "Designed Future",
+  },
+  {
+    value: "win_win_report.retrospective_stats",
+    name: "Retrospective Statistics",
+  },
+  {
+    value: "win_win_report.one_on_one_stats",
+    name: "1:1 Statistics",
+  },
+  {
+    value: "win_win_report.history",
+    name: "History",
+  },
+  {
+    value: "win_win_report.teramind",
+    name: "Teramind",
+  },
+]);
+
+const retrospectiveMacros = ref([
+  {
+    value: "retrospective.introduction",
+    name: "Introduction",
+  },
+  {
+    value: "retrospective.entries",
+    name: "Entries",
+  },
+  {
+    value: "retrospective.voting",
+    name: "Voting",
+  },
+  {
+    value: "retrospective.action_items",
+    name: "Action Items",
+  },
+]);
+
+const reportOutsMacros = ref([
+  {
+    value: 'report_outs.wins',
+    name: 'Wins',
+  },
+  {
+    value: 'report_outs.okrxs',
+    name: 'OKRx Scoreboards',
+  },
+  {
+    value: 'report_outs.kpis',
+    name: 'KPIs',
+  }
+]);
+
+const noTranscriptsFound = ref(false);
+
 const sessionAttendances = computed(() => sessionAttendanceStore().entries.filter(i => i.is_present && i.session_id === props.session.session_id))
 const transcriptionItems = computed(() => {
   const transcriptions: any[] = []
@@ -224,18 +300,45 @@ const transcriptionItems = computed(() => {
   return transcriptions.sort((a, b) => a.timestamp - b.timestamp);
 });
 
+
 const filteredTranscriptionItems = computed(() => {
-  if (!macroSearch.value) {
-    return transcriptionItems.value;
+  // If no options are selected, return an empty array
+  if (selectedOptions.value.length === 0) {
+    return [];
   }
-  return transcriptionItems.value.filter(item => item.text.toLowerCase().includes(macroSearch.value.toLowerCase()));
+
+  // Filter transcriptionItems based on selected options
+  const filteredItems = transcriptionItems.value.filter(item =>
+    item.text.toLowerCase().includes(macroSearch.value.toLowerCase())
+  );
+
+  // If no items match the selected options, return an empty array
+  if (filteredItems.length === 0) {
+    return [];
+  }
+
+  // Filter transcriptionItems based on the search input
+  if (macroSearch.value) {
+    return filteredItems.filter(item =>
+      item.text.toLowerCase().includes(macroSearch.value.toLowerCase())
+    );
+  }
+
+  return filteredItems;
 });
+
 
 const baseStaticFilter = computed(() => {
   if (props.actionableType === Model.Huddle) {
     return huddleMacros.value;
   } else if (props.actionableType === Model.OneOnOne) {
     return oneOnOneMacros.value;
+  } else if (props.actionableType === Model.WinWinReport) {
+    return winWinReportMacros.value;
+  } else if (props.actionableType === Model.Retrospective) {
+    return retrospectiveMacros.value;
+  } else if (props.actionableType === Model.ReportOut) {
+    return reportOutsMacros.value;
   }
   return [];
 })
@@ -255,13 +358,31 @@ const toggleSelection = (item: any) => {
   }
 };
 
+// Function to update noTranscriptsFound based on the presence of .checkIfExist elements
+const updateNoTranscriptsFound = () => {
+  nextTick(() => {
+    const items = document.querySelectorAll('.checkIfExist');
+    noTranscriptsFound.value = !loading.value && filteredTranscriptionItems.value.length === 0 || items.length === 0;
+  });
+};
+
+// Watch for changes in filteredTranscriptionItems and loading state
+watch([filteredTranscriptionItems, loading], updateNoTranscriptsFound, { immediate: true });
 
 onMounted(() => {
   if (props.actionableType === Model.Huddle) {
-    selectedOptions.value = [...huddleMacros.value]; // Initialize selectedOptions with all huddleMacros items
+    selectedOptions.value = [...huddleMacros.value];
   } else if (props.actionableType === Model.OneOnOne) {
     selectedOptions.value = [...oneOnOneMacros.value];
+  } else if (props.actionableType === Model.WinWinReport) {
+    selectedOptions.value = [...winWinReportMacros.value];
+  } else if (props.actionableType === Model.Retrospective) {
+    selectedOptions.value = [...retrospectiveMacros.value];
+  } else if (props.actionableType === Model.ReportOut) {
+    selectedOptions.value = [...reportOutsMacros.value];
   }
+
+  updateNoTranscriptsFound();
 });
 
 watch(macroSearch, (newValue) => {
@@ -269,7 +390,7 @@ watch(macroSearch, (newValue) => {
     loading.value = true;
     setTimeout(() => {
       loading.value = false;
-    }, 1000); // Delay of 1 second
+    }, 1000);
   } else {
     loading.value = false;
   }

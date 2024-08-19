@@ -1,7 +1,7 @@
 <template>
   <div class="flex border-b mb-3 p-2 items-center space-x-2">
     <div class="pr-3" @click="handleViewRecording"
-      v-tippy="isSessionComplete ? 'View Session Recording' : 'Recording Unavailable'">
+      v-tippy="isSessionComplete ? 'View Session Recording' : 'Playback Unavailable'">
       <div class="p-1 px-2 rounded" :class="statusClass">
         <Fa :icon="['fas', 'play']" class="text-white text-sm" />
       </div>
