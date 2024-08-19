@@ -30,22 +30,20 @@
 						Sync Huddles
 					</label>
 					<div id="sync_huddles" class="mt-2">
-						<Radio name="progress_type" v-model="form.is_synched" :checked="!huddleUser?.is_synched"
-							value="false">
+						<Radio name="progress_type" v-model="is_synched" :checked="!huddleUser?.is_synched" value="false">
 							<p class="text-[14px] font-medium text-gray-800">Independent</p>
 						</Radio>
 						<div class="text-gray-700 text-sm mb-3 ml-6 mt-1">
 							Priorities are added specific for this huddle only
 						</div>
-						<Radio name="progress_type" v-model="form.is_synched" :checked="huddleUser?.is_synched"
-							value="true">
+						<Radio name="progress_type" v-model="is_synched" :checked="huddleUser?.is_synched" value="true">
 							<p class="text-[14px] font-medium text-gray-800">Sync</p>
 						</Radio>
 						<div class="text-gray-700 text-sm mb-3 ml-6 mt-1">
 							This huddle will share the same priority format and task with your selected huddle below.
 
 							<div class="mt-3">
-								<TagInput v-model="selectedHuddles" :suggestions="availableHuddles" placeholder="Select Huddles" />
+								<TagInput placeholder="Select Huddles" v-model="selectedHuddles" :suggestions="availableHuddles" :disabled="is_synched === 'false'" />
 								<p class="mt-2 text-gray-700 text-sm font-semibold">Accept Multiple Entries</p>
 							</div>
 						</div>
@@ -105,9 +103,10 @@ const abortController: any = ref(null)
 const abortController2: any = ref(null)
 const syncTaskModal = ref<typeof Modal | null>(null)
 const huddleUser = ref<HuddleUser | null>(null)
+const is_synched = ref()
 
-const availableHuddles = ref<{ label: string; value: string }[]>([])
-const selectedHuddles = ref<{ label: string; value: string }[]>([])
+const availableHuddles = ref<{ id: number, label: string; value: string }[]>([])
+const selectedHuddles = ref<{ id: number, label: string; value: string }[]>([])
 
 const form = ref(
 	new Form({
@@ -123,14 +122,14 @@ const taskPriorityFormat = [
 ]
 
 const isDisabled = computed(() => {
-	if (form.value.is_synched == "false") {
+	if (is_synched.value === "false") {
 		return false
 	}
 
-	if (form.value.is_synched && selectedHuddles.value.length == 0) {
+	if (is_synched.value === 'true' && selectedHuddles.value.length == 0) {
 		return true
 	}
-	
+
 	return false
 })
 
@@ -144,8 +143,8 @@ function hide() {
 
 function syncHuddles() {
 	if (huddleUser.value) {
-		form.value.is_synched = selectedHuddles.value.length != 0
-		form.value.synched_huddle_ids = selectedHuddles.value.map((huddle) => huddle.value)
+		form.value.is_synched = (is_synched.value === 'true')
+		form.value.synched_huddle_ids = is_synched.value == 'false' ? null : selectedHuddles.value.map((huddle) => Number(huddle.value))
 
 		huddleUserStore()
 			.patch(huddleUser.value.huddle_user_id, form.value)
@@ -155,13 +154,13 @@ function syncHuddles() {
 
 function setHuddleUser(huddle_user: HuddleUser) {
 	huddleUser.value = huddle_user
-	form.value.is_synched = huddle_user.is_synched
+	is_synched.value = huddle_user.is_synched + ''
 
-	if (huddleUser.value && huddleUser.value.is_synched) {
+	if (huddleUser.value) {
 		if (availableHuddles.value.length == 0) {
 			getAvailableHuddles()
 		}
-		if (selectedHuddles.value.length == 0) {
+		if (huddleUser.value.is_synched) {
 			synchHuddleIds()
 		}
 	}
@@ -183,6 +182,7 @@ function getAvailableHuddles() {
 		.then((result) => {
 			availableHuddles.value = result.data.map((huddle: Huddle) => {
 				return {
+					id: huddle.huddle_id,
 					value: huddle.huddle_id + '',
 					label: huddle.name
 				}
@@ -205,6 +205,7 @@ async function synchHuddleIds() {
 		.then((result) => {
 			selectedHuddles.value = result.data.map((huddle: Huddle) => {
 				return {
+					id: huddle.huddle_id,
 					value: huddle.huddle_id + '',
 					label: huddle.name
 				}
