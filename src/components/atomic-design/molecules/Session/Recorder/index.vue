@@ -2,7 +2,8 @@
   <div class="container">
 
     <!-- video playback -->
-    <VideoPlayback :videoUrl="session?.video_recording_url" :actionableData="actionableData" />
+    <VideoPlayback :videoUrl="session?.video_recording_url" :actionableData="actionableData"
+      :actionable-type="actionableType" :session="session" :is-modal="isModal" />
 
     <!-- menu -->
     <div class="line-nav flex border-b relative my-5">
@@ -60,17 +61,18 @@ defineProps({
   session: {
     type: Object as PropType<Session>,
     required: true
+  },
+  isModal: {
+    type: Boolean
   }
 })
 
 const view = ref('transcript')
 const navItems = [
-  { label: 'Summary', view: 'summary', icon: ['fas', 'sparkles'], },
+  // { label: 'Summary', view: 'summary', icon: ['fas', 'sparkles'], },
   { label: 'Transcript', view: 'transcript', icon: ['fas', 'message-lines'], },
-  { label: 'Notes', view: 'notes', icon: ['fas', 'notes'], },
+  // { label: 'Notes', view: 'notes', icon: ['fas', 'notes'], },
 ]
-
-
 
 
 </script>
