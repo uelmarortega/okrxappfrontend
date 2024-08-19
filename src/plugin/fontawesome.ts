@@ -479,7 +479,7 @@ library.add(
   faRecordVinylSolid,
   faCircleSolid,
   faCommentsDuotone,
-  faBarsFilter
+  faBarsFilter,
   faRotate,
   faCircleXmark,
 )
