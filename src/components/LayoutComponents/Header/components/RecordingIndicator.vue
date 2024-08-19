@@ -1,5 +1,6 @@
 <template>
-  <button @click="showVideo" class="flex items-center border-l pl-3 font-semibold" v-if="recorderStatus != 'pending'">
+  <button @click="showVideo" class="flex items-center border-l pl-3 font-semibold" v-if="recorderStatus != 'pending'"
+    :class="recordingClass">
     <div class="mr-2 relative border-4 border-gray-500 rounded-full inline-block w-[26px] h-[26px]">
       <Fa v-if="recorderStatus != SessionRecordingStatus.Completed" :class="recordingBtnColor" class="absolute-center"
         :icon="['fas', 'circle']" />
@@ -70,6 +71,19 @@ const recordingText = computed(() => {
   return
 })
 
+const recordingClass = computed(() => {
+  const baseClass = '';
+  switch (recorderStatus.value) {
+    case SessionRecordingStatus.Recording:
+    case SessionRecordingStatus.Stopping:
+    case SessionRecordingStatus.Compiling:
+      return `${baseClass} animate-pulse flex items-center`;
+    default:
+      return baseClass;
+  }
+});
+
+
 const shouldPreventUnload = computed(() => {
   return sessionRecorderStore().recordingStatus == SessionRecordingStatus.Recording || sessionRecorderStore().recordingStatus == SessionRecordingStatus.Stopping
 })
@@ -99,3 +113,23 @@ watch(() => currentSession.value?.status, (new_value, old_value) => {
   }
 })
 </script>
+
+<style lang="scss" scoped>
+@keyframes bounce {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.bouncing-dots::after {
+  content: '...';
+  display: inline-block;
+  animation: bounce 2s infinite;
+}
+</style>

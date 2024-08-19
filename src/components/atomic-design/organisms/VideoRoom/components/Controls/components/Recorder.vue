@@ -1,20 +1,25 @@
 <template>
   <div>
-    <button v-if="recordingStatus == SessionRecordingStatus.Pending" @click="toggleRecord" v-tippy="{ content: recordingBtnTooltip }"
+    <button v-if="recordingStatus == SessionRecordingStatus.Pending" @click="toggleRecord"
+      v-tippy="{ content: recordingBtnTooltip }"
       class="w-[40px] p-2 focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center"
       :class="recordingBtnColor">
       <Fa :icon="['fas', 'record-vinyl']" />
     </button>
-    <button v-else-if="recordingStatus == SessionRecordingStatus.Paused || recordingStatus == SessionRecordingStatus.Recording" @click="toggleRecord" v-tippy="{ content: 'Stop Recording' }"
+    <button
+      v-else-if="recordingStatus == SessionRecordingStatus.Paused || recordingStatus == SessionRecordingStatus.Recording"
+      @click="toggleRecord" v-tippy="{ content: 'Stop Recording' }"
       class="text-danger w-[40px] p-2 focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center">
       <Fa :icon="['fas', 'circle']" />
     </button>
 
-    <button v-if="recordingStatus == SessionRecordingStatus.Paused" @click="sessionRecorderStore().continueRecording()" v-tippy="{ content: 'Continue Recording' }"
+    <button v-show="recordingStatus == SessionRecordingStatus.Paused"
+      @click="sessionRecorderStore().continueRecording()" v-tippy="{ content: 'Continue Recording' }"
       class="text-white w-[40px] p-2 focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center">
       <Fa :icon="['fal', 'circle-play']" />
     </button>
-    <button v-else-if="recordingStatus == SessionRecordingStatus.Recording" @click="sessionRecorderStore().pauseRecording()" v-tippy="{ content: 'Pause Recording' }"
+    <button v-show="recordingStatus == SessionRecordingStatus.Recording"
+      @click="sessionRecorderStore().pauseRecording()" v-tippy="{ content: 'Pause Recording' }"
       class="text-white w-[40px] p-2 focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center">
       <Fa :icon="['fas', 'pause']" />
     </button>

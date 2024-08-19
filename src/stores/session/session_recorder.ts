@@ -26,6 +26,7 @@ export const sessionRecorderStore = defineStore('session_recorder', () => {
   const originalAudioStream = ref()
   const use_session_recorder = useSessionRecorder()
   const recording_interval_in_seconds = 10
+  const isLoading = ref(false)
   let recording_interval: any
 
   function startRecording() {
@@ -75,6 +76,8 @@ export const sessionRecorderStore = defineStore('session_recorder', () => {
   }
 
   function pauseRecording() {
+    isLoading.value = true;
+
     use_session_recorder.setRecordingStatus(SessionRecordingStatus.Paused)
 
     clearInterval(recording_interval)
@@ -88,16 +91,22 @@ export const sessionRecorderStore = defineStore('session_recorder', () => {
         })
 
         _recorder.destroy()
+        isLoading.value = false;
       })
+    } else {
+      isLoading.value = false;
     }
   }
 
   function continueRecording() {
+    isLoading.value = true;
+
     use_session_recorder.setRecordingStatus(SessionRecordingStatus.Recording)
 
     return new Promise<void>((resolve) => {
       recorder.value = createRecorder(videoStreamMerger.value.result)
       recorder.value.startRecording().then(() => {
+        isLoading.value = false;
         resolve()
       })
 
@@ -117,6 +126,7 @@ export const sessionRecorderStore = defineStore('session_recorder', () => {
           recorder.value.startRecording()
         } else {
           clearInterval(recording_interval)
+          isLoading.value = false;
         }
       }, 1000 * recording_interval_in_seconds)
     })
@@ -260,8 +270,7 @@ export const sessionRecorderStore = defineStore('session_recorder', () => {
 
   function acknowledgeRecordingChunk(payload: { file_key: string; file_name: string }) {
     return axios.post(
-      `${import.meta.env.VITE_BACKEND_URL}/api/sessions/${
-        currentSessionId.value
+      `${import.meta.env.VITE_BACKEND_URL}/api/sessions/${currentSessionId.value
       }/acknowledge_recording_chunk`,
       payload
     )
@@ -313,6 +322,7 @@ export const sessionRecorderStore = defineStore('session_recorder', () => {
     stopRecording,
     ...use_session_recorder,
     recordingChunks,
-    recorder
+    recorder,
+    isLoading,
   }
 })

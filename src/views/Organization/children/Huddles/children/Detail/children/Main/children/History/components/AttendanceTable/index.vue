@@ -1,75 +1,57 @@
 <template>
-  <div class="bg-white rounded hover:shadow">
-    <div class="flex p-3 items-center">
+  <div class="bg-white rounded">
+    <div class="p-4">
       <div>
-        <div class="text-sm text-gray-500">
-          Conducted at
+        <div class="flex items-center space-x-2 mb-2">
+          <div class="font-semibold">Team Members</div> <span
+            class="text-xs font-semibold bg-gray-200 p-2 py-1 rounded">{{
+              memberHuddleUsers.length
+            }}</span>
         </div>
-        <div>
-          {{ useDateFormatter().formatDate(session.started_at, 'h:mm a dd MMMM yyyy') }}
-        </div>
+        <PerfectScrollbar ref="scrollbar" :options="{ wheelPropagation: false, suppressScrollX: true }"
+          class="max-h-[500px]">
+          <!-- <div v-for="(item, index) in memberHuddleUsers" :key="item.user_id || index"> -->
+          <div v-for="attendance in sessionAttendancesMember" :key="attendance.session_attendance_id">
+            <div class="border rounded text-base py-2 px-4 my-2">
+              <Participant :sessionAttendance="attendance" />
+            </div>
+          </div>
+          <!-- </div> -->
+        </PerfectScrollbar>
       </div>
 
-      <div class="ml-auto flex">
-        <button @click="transcriptionModal?.show()" class="flex items-center px-3 font-semibold border-r"
-          v-if="session.transcription_status == TranscriptionStatus.Completed">
-          <div class="mr-2">
-            <Fa :icon="['fad', 'comments']" />
+      <div class="mt-5">
+        <div class="flex items-center space-x-2 mb-2">
+          <div class="font-semibold">Observers</div> <span class="text-xs font-semibold bg-gray-200 p-2 py-1 rounded">{{
+              observerHuddleUsers.length
+            }}</span>
+        </div>
+        <!-- <div v-for="(item, index) in observerHuddleUsers" :key="item.user_id || index"> -->
+        <div v-for="attendance in sessionAttendancesObserver" :key="attendance.session_attendance_id">
+          <div class="border rounded text-base py-2 px-4 my-2">
+            <Participant :sessionAttendance="attendance" />
           </div>
-          View Transcription
-        </button>
-        <button @click="showVideo" class="flex items-center px-3 font-semibold"
-          v-if="session.recording_status != 'pending'">
-          <div class="mr-2 relative border-4 border-gray-500 rounded-full inline-block w-[26px] h-[26px]">
-            <Fa v-if="recorderStatus != SessionRecordingStatus.Completed" :class="recordingBtnColor"
-              class="absolute-center" :icon="['fas', 'circle']" />
-            <Fa v-else :class="recordingBtnColor" class="absolute-center ml-[1px]" :icon="['fas', 'play']" />
-          </div>
-          {{ recordingText }}
-        </button>
-
-        <VideoPlayerModal ref="videoPlayerModal" :videoUrl="session.video_recording_url" />
-        <TranscriptionModal ref="transcriptionModal" :session="session" />
+        </div>
+        <!-- </div> -->
       </div>
     </div>
-    <Table ref="table" :items="sessionAttendances" identifierField="session_attendance_id" class="border bg-white">
-      <template v-slot:header>
-        <tr class="bg-gray-50 text-center th:border-r">
-          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
-            Team Member
-          </th>
-        </tr>
-      </template>
-      <template v-slot:body="row">
-        <td class="border-r border-b text-base py-2 px-4">
-          <Participant :sessionAttendance="row" />
-        </td>
-      </template>
-    </Table>
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { type PropType, computed, ref } from 'vue';
-
-// composables
-import { useDateFormatter } from '@/composables/utils/useDateFormatter';
+import { type PropType, computed } from 'vue';
+import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 
 // stores
 import { sessionAttendanceStore } from '@/stores/session/session_attendance';
+import { huddleUserStore } from '@/stores/huddle/huddle_user'
 
 // types
 import type { Session } from '@/types/Session/Session';
 
-// common components
-import Table from '@/components/atomic-design/atoms/Table.vue'
-import VideoPlayerModal from '@/components/atomic-design/molecules/VideoPlayerModal.vue';
-import TranscriptionModal from '@/components/atomic-design/molecules/Session/TranscriptionModal/index.vue';
 
 // relative components
 import Participant from './components/Participant.vue'
-import SessionRecordingStatus from '@/enum/modules/session/SessionRecordingStatus';
-import TranscriptionStatus from '@/enum/modules/session/TranscriptionStatus';
 
 const props = defineProps({
   session: {
@@ -78,53 +60,16 @@ const props = defineProps({
   }
 })
 
-// refs
-const videoPlayerModal = ref<InstanceType<typeof VideoPlayerModal>>()
-const transcriptionModal = ref<InstanceType<typeof TranscriptionModal>>()
 
 // computed
-const sessionAttendances = computed(() => sessionAttendanceStore().entries.filter(i => i.session_id === props.session.session_id && i.role != 'observer'))
-const recorderStatus = computed(() => props.session.recording_status)
-const recordingBtnColor = computed(() => {
-  switch (recorderStatus.value) {
-    case SessionRecordingStatus.Pending:
-      return 'text-white';
-    case SessionRecordingStatus.Recording:
-      return 'text-danger';
-    case SessionRecordingStatus.Requesting:
-      return 'text-gray-500';
-    case SessionRecordingStatus.Stopping:
-      return 'text-warning';
-    case SessionRecordingStatus.Compiling:
-      return 'text-primary';
-    case SessionRecordingStatus.Completed:
-      return 'text-success';
-    case SessionRecordingStatus.FailedToCompile:
-      return 'text-gray-500';
-  }
-  return
-})
-const recordingText = computed(() => {
-  switch (recorderStatus.value) {
-    case SessionRecordingStatus.Recording:
-      return 'Recording...';
-    case SessionRecordingStatus.Stopping:
-      return 'Uploading recording...';
-    case SessionRecordingStatus.Compiling:
-      return 'Preparing recording...';
-    case SessionRecordingStatus.Completed:
-      return 'Recording is ready';
-    case SessionRecordingStatus.FailedToCompile:
-      return 'Failed to compile recording';
-  }
+const sessionAttendancesMember = computed(() => sessionAttendanceStore().entries.filter(i => i.session_id === props.session.session_id && i.role != 'observer'))
+const sessionAttendancesObserver = computed(() => sessionAttendanceStore().entries.filter(i => i.session_id === props.session.session_id && i.role == 'observer'))
 
-  return
-})
+const huddleUsers = computed(() =>
+  huddleUserStore().entries.filter((i: any) => i.huddle_id == props.session.sessionable_id).sort((a: any, b: any) => a.order - b.order)
+)
 
-// functions
-function showVideo() {
-  if (props.session.recording_status == SessionRecordingStatus.Completed) {
-    videoPlayerModal.value?.show()
-  }
-}
+const memberHuddleUsers: any = computed(() => huddleUsers.value.filter((i: any) => i.role != 'observer'))
+const observerHuddleUsers: any = computed(() => huddleUsers.value.filter((i: any) => i.role == 'observer'))
+
 </script>

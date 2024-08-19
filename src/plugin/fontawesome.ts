@@ -230,6 +230,10 @@ import {
   faSignature,
   faRecordVinyl as faRecordVinylSolid,
   faCircle as faCircleSolid,
+  faCircleVideo as faCircleVideoSolid,
+  faSparkles as faSparklesSolid,
+  faMessageSlash as faMessageSlashSolid,
+  faSquareCheck as faSquareCheckSolid,
 } from '@fortawesome/pro-solid-svg-icons'
 
 import {
@@ -241,7 +245,7 @@ import {
   faBackwardStep as faBackwardStepDuotone,
   faTrashList,
   faRoadBarrier,
-  faComments as faCommentsDuotone, 
+  faComments as faCommentsDuotone,
   faBarsFilter
 } from '@fortawesome/pro-duotone-svg-icons'
 
@@ -479,6 +483,10 @@ library.add(
   faRecordVinylSolid,
   faCircleSolid,
   faCommentsDuotone,
+  faCircleVideoSolid,
+  faSparklesSolid,
+  faMessageSlashSolid,
+  faSquareCheckSolid,
   faBarsFilter,
   faRotate,
   faCircleXmark,
