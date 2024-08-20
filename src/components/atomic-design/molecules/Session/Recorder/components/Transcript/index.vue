@@ -268,36 +268,53 @@ const noTranscriptsFound = ref(false);
 
 const sessionAttendances = computed(() => sessionAttendanceStore().entries.filter(i => i.is_present && i.session_id === props.session.session_id))
 const transcriptionItems = computed(() => {
-  const transcriptions: any[] = []
+  const transcriptions: any[] = [];
   let lastEndTime = 0; // Variable to store the end time of the last segment
 
-  sessionAttendances.value.map((attendance) => {
-    attendance.transcription?.map((transcription) => {
-      transcription.segments.map((segment: any) => {
+  // First, flatten and gather all segments with their associated timestamps
+  sessionAttendances.value.forEach((attendance) => {
+    attendance.transcription?.forEach((transcription) => {
+      transcription.segments.forEach((segment: any) => {
         if (segment.text === '' || segment.text === ' ...') return;
 
-        // Adjust the start time for the segment based on the last end time
-        const adjustedStart = lastEndTime;
-
-        // Adjust the end time for the segment based on the adjusted start time and segment's duration
-        const adjustedEnd = adjustedStart + (segment.end - segment.start);
-
-        // Push the updated segment with new timestamps
         transcriptions.push({
           user_id: attendance.user_id,
-          timestamp: (parseInt(transcription.timestamp) / 1000) + adjustedEnd,
-          ...segment,
-          start: adjustedStart,
-          end: adjustedEnd,
+          timestamp: parseInt(transcription.timestamp), // Keep timestamp as it is for sorting
+          originalSegment: segment, // Keep original segment data for later processing
         });
-
-        // Update lastEndTime to be the end of the current segment
-        lastEndTime = adjustedEnd;
       });
     });
   });
 
-  return transcriptions.sort((a, b) => a.timestamp - b.timestamp);
+  // Sort the transcriptions by timestamp first
+  transcriptions.sort((a, b) => a.timestamp - b.timestamp);
+
+  // Process the sorted segments to adjust start and end times
+  const accumulatedTranscriptions: any[] = transcriptions.map((item) => {
+    const segment = item.originalSegment;
+
+    // Adjust the start time for the segment based on the last end time
+    const adjustedStart = lastEndTime;
+
+    // Adjust the end time for the segment based on the adjusted start time and segment's duration
+    const adjustedEnd = adjustedStart + (segment.end - segment.start);
+
+    // Create the adjusted segment with updated timestamps
+    const adjustedSegment = {
+      user_id: item.user_id,
+      timestamp: (item.timestamp / 1000) + adjustedEnd,
+      ...segment,
+      start: adjustedStart,
+      end: adjustedEnd,
+    };
+
+    // Update lastEndTime to be the end of the current segment
+    lastEndTime = adjustedEnd;
+
+    return adjustedSegment;
+  });
+
+  return accumulatedTranscriptions;
 });
 
 
