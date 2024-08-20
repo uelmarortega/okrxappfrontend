@@ -62,9 +62,24 @@
                         <div class="col-span-3 border-r border-t">
                           <AttendanceTable :session="session" />
                         </div>
-                        <div class="col-span-9 border-t">
+                        <div class="col-span-9 border-t"
+                          :class="{ 'flex justify-center items-center': session.recording_status != 'completed' && session.transcription_status != 'completed' }">
+
+                          <div class="text-3xl"
+                            v-if="session.recording_status != 'completed' && session.transcription_status != 'completed'">
+                            <div class="text-center mb-3 text-gray-500">
+                              <Fa :icon="['fal', 'video-slash']" />
+                            </div>
+                            <div class="text-center">
+                              Playback Unavailable
+                              <div class="text-sm text-gray-500">
+                                The recording for this session is currently unavailable, or no recording occurred.
+                              </div>
+                            </div>
+                          </div>
+
                           <Recorder class="p-10" :actionableData="huddle" :actionableId="huddle.huddle_id"
-                            :actionableType="Model.Huddle" :session="session" />
+                            :actionableType="Model.Huddle" :session="session" v-else />
                         </div>
                       </div>
                     </template>

@@ -11,9 +11,9 @@
         <PerfectScrollbar ref="scrollbar" :options="{ wheelPropagation: false, suppressScrollX: true }"
           class="max-h-[500px]">
           <!-- <div v-for="(item, index) in memberHuddleUsers" :key="item.user_id || index"> -->
-          <div v-for="attendance in sessionAttendancesMember" :key="attendance.session_attendance_id">
+          <div v-for="(item, attendance) in sessionAttendancesMember" :key="item.session_attendance_id || attendance">
             <div class="border rounded text-base py-2 px-4 my-2">
-              <Participant :sessionAttendance="attendance" />
+              <Participant :sessionAttendance="item" />
             </div>
           </div>
           <!-- </div> -->
@@ -27,9 +27,9 @@
             }}</span>
         </div>
         <!-- <div v-for="(item, index) in observerHuddleUsers" :key="item.user_id || index"> -->
-        <div v-for="attendance in sessionAttendancesObserver" :key="attendance.session_attendance_id">
+        <div v-for="(item, attendance) in sessionAttendancesObserver" :key="item.session_attendance_id || attendance">
           <div class="border rounded text-base py-2 px-4 my-2">
-            <Participant :sessionAttendance="attendance" />
+            <Participant :sessionAttendance="item" />
           </div>
         </div>
         <!-- </div> -->

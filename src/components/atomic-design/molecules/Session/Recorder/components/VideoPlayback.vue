@@ -21,7 +21,7 @@
 
 
     <div class="w-full flex flex-col gap-y-4 bg-white rounded-b">
-      <video ref="video" controls autoplay class="relative h-full w-full object-scale-down rounded-md" />
+      <video ref="video" controls class="relative h-full w-full object-scale-down rounded-md" />
     </div>
   </div>
 </template>
