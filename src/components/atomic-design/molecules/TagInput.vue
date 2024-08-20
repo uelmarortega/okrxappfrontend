@@ -18,11 +18,13 @@
       </li>
     </ul>
     <ul v-show="isDropdownOpen && filteredSuggestions.length != 0"
-      class="absolute p-0 top-full left-0 right-0 mt-1 rounded-md bg-white border border-gray-200 min-h-5 overflow-y-auto list-none">
-      <li class="px-3 py-1 cursor-pointer text-base select-none hover:bg-gray-100"
-        v-for="(suggestion) in filteredSuggestions" :key="suggestion.id" @click="selectSuggestion(suggestion)">
-        {{ suggestion.label }}
-      </li>
+      class="absolute p-0 top-full left-0 right-0 mt-1 rounded-md bg-white border border-gray-200 list-none">
+      <PerfectScrollbar class="max-h-52">
+        <li class="px-3 py-1 cursor-pointer text-base select-none hover:bg-gray-100"
+          v-for="(suggestion) in filteredSuggestions" :key="suggestion.id" @click="selectSuggestion(suggestion)">
+          {{ suggestion.label }}
+        </li>
+      </PerfectScrollbar>
     </ul>
     <div class="absolute right-2 space-x-2 flex items-center">
       <button type="button" @click="removeAllTags()" :disabled="disabled">
