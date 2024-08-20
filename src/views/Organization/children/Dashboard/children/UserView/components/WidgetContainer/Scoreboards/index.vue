@@ -256,13 +256,13 @@ onMounted(() => {
     });
   }, 1000)
 
-  const savedOptions = Cookies.get('widget_scoreboards_types')
+  const savedOptions = Cookies.get(`widget_scoreboards_types_${currentOrganizationId.value}`)
   if (savedOptions) {
     selectedOptions.value = JSON.parse(savedOptions)
   }
 
   // scoreboards date filter toggle
-  const savedDateFilterAvailability = Cookies.get('widget_scoreboards_enable_date_filter')
+  const savedDateFilterAvailability = Cookies.get(`widget_scoreboards_enable_date_filter_${currentOrganizationId.value}`)
   if (savedDateFilterAvailability) {
     form.value.set_date_coverage = JSON.parse(savedDateFilterAvailability)
   }
@@ -271,14 +271,14 @@ onMounted(() => {
 
 watch(() => selectedOptions.value, (val) => {
   setTimeout(() => {
-    Cookies.set('widget_scoreboards_types', JSON.stringify(val), { expires: 365 })
+    Cookies.set(`widget_scoreboards_types_${currentOrganizationId.value}`, JSON.stringify(val), { expires: 365 })
   }, 100);
 }, { deep: true, immediate: true })
 
 
 watch(() => form.value.set_date_coverage, (val) => {
   setTimeout(() => {
-    Cookies.set('widget_scoreboards_enable_date_filter', val, { expires: 365 })
+    Cookies.set(`widget_scoreboards_enable_date_filter_${currentOrganizationId.value}`, val, { expires: 365 })
   }, 100);
 }, { deep: true, immediate: true })
 
