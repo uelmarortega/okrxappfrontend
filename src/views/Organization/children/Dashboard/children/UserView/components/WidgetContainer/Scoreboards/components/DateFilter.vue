@@ -83,7 +83,7 @@ const isToday = computed(() => {
     case 'month':
       return isSameMonth(selectedDate, currentDate);
     case 'quarter':
-      return isSameMonth(selectedDate, currentDate) && isSameQuarter(selectedDate, currentDate); // Assuming you have `isSameQuarter`
+      return isSameQuarter(selectedDate, currentDate); // Assuming you have `isSameQuarter`
     case 'year':
       return isSameYear(selectedDate, currentDate);
   }
