@@ -13,13 +13,13 @@
       <Fa :icon="['fas', 'circle']" />
     </button>
 
-    <button v-show="recordingStatus == SessionRecordingStatus.Paused"
-      @click="sessionRecorderStore().continueRecording()" v-tippy="{ content: 'Continue Recording' }"
+    <button v-show="recordingStatus == SessionRecordingStatus.Paused" @click="togglePauseContinue"
+      v-tippy="{ content: 'Continue Recording' }"
       class="text-white w-[40px] p-2 focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center">
       <Fa :icon="['fal', 'circle-play']" />
     </button>
-    <button v-show="recordingStatus == SessionRecordingStatus.Recording"
-      @click="sessionRecorderStore().pauseRecording()" v-tippy="{ content: 'Pause Recording' }"
+    <button v-show="recordingStatus == SessionRecordingStatus.Recording" @click="togglePauseContinue"
+      v-tippy="{ content: 'Pause Recording' }"
       class="text-white w-[40px] p-2 focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center">
       <Fa :icon="['fas', 'pause']" />
     </button>
@@ -116,6 +116,22 @@ function toggleRecord() {
       .finally(() => {
         isBusy.value = false
       })
+  }
+}
+
+function togglePauseContinue() {
+  if (recordingStatus.value == 'paused') {
+    if (isAllowedToRecord.value) {
+      sessionRecorderStore().continueRecording()
+    } else {
+      Swal.fire('Unavailable', `${currentRecorder.value?.profile?.first_name} is currently recording.`, 'warning')
+    }
+  } else if (recordingStatus.value == 'recording') {
+    if (isAllowedToRecord.value) {
+      sessionRecorderStore().pauseRecording()
+    } else {
+      Swal.fire('Unavailable', `${currentRecorder.value?.profile?.first_name} is currently recording.`, 'warning')
+    }
   }
 }
 
