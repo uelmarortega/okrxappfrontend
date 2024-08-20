@@ -17,7 +17,10 @@
 
 <script setup lang="ts">
 //npm dependencies
-import { ref, type PropType, onMounted, nextTick } from 'vue'
+import { ref, computed, type PropType, onMounted, nextTick } from 'vue'
+
+// store
+import { authStore } from '@/stores/auth'
 
 //common components
 import HuddleSearchSelect from '@/components/atomic-design/molecules/HuddleSearchSelect.vue'
@@ -38,15 +41,14 @@ const emits = defineEmits(['isSelectedLoading', 'selectedHuddle'])
 
 const currentHuddle: any = ref(null)
 const huddleSelect = ref<InstanceType<typeof HuddleSearchSelect>>()
-const storedHuddle = ref(JSON.parse(localStorage.getItem('dashboard_active_huddle') || 'null'));
-
-
+const currentOrganizationId = computed(() => authStore().currentOrganization.organization_id)
+const storedHuddle = ref(JSON.parse(localStorage.getItem(`dashboard_active_huddle_${currentOrganizationId.value}`) || 'null'));
 function handleSelectedItem(data: any) {
   currentHuddle.value = data
   emits('isSelectedLoading', true)
 
   setTimeout(() => {
-    window.localStorage.setItem('dashboard_active_huddle', JSON.stringify(data));
+    window.localStorage.setItem(`dashboard_active_huddle_${currentOrganizationId.value}`, JSON.stringify(data));
     emits('isSelectedLoading', false)
   }, 1000);
 
@@ -57,7 +59,7 @@ function handleSelectedItem(data: any) {
 
 function removeSelectedItem() {
   currentHuddle.value = null
-  window.localStorage.removeItem('dashboard_active_huddle')
+  window.localStorage.removeItem(`dashboard_active_huddle_${currentOrganizationId.value}`)
 }
 
 onMounted(() => {

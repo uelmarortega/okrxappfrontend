@@ -4,7 +4,7 @@
       <div class="space-y-2 bg-white rounded">
         <div class="flex">
 
-          <div class="w-full py-4 px-4 bg-[#f6f7f891] my-4 rounded">
+          <div class="w-full my-4 rounded">
             <div class="text-gray-600 text-base">
 
               <div class="flex items-center justify-between" v-if="!isSettingsActive">
@@ -35,7 +35,7 @@
             </div>
             <div v-show="(isActiveHuddleLoad || isSelectedLoading) && !isSettingsActive">
               <PerfectScrollbar class="h-full">
-                <div class="py-4" v-show="selectedOptions.reference">
+                <div class="py-4 mx-3" v-show="selectedOptions.reference">
                   <div>
                     <span class="text-sm"> Reference Scoreboards </span>
                   </div>
@@ -47,7 +47,7 @@
                     :okrxDisplayType="OkrxDisplayType.Reference" :date-filter="form" v-else />
                 </div>
 
-                <div class="py-4" :class="{ 'border-t': selectedOptions.reference }" v-show="selectedOptions.team">
+                <div class="py-4 mx-3" :class="{ 'border-t': selectedOptions.reference }" v-show="selectedOptions.team">
                   <div>
                     <span class="text-sm"> Team Scoreboards </span>
                   </div>
@@ -59,7 +59,8 @@
                     :okrxDisplayType="OkrxDisplayType.Team" :date-filter="form" v-else />
                 </div>
 
-                <div class="py-4" :class="{ 'border-t': selectedOptions.team }" v-show="selectedOptions.individual">
+                <div class="py-4 mx-3" :class="{ 'border-t': selectedOptions.team }"
+                  v-show="selectedOptions.individual">
                   <div>
                     <span class="text-sm"> Individual Scoreboards </span>
                   </div>
@@ -100,9 +101,11 @@
                     <Switch v-model="form.set_date_coverage" class="mt-3" />
                     <div>
                       <span>Date Range Selection</span>
-                      <div class="text-sm text-gray-500">The time period shown on your scoreboard.</div>
+                      <div class="text-sm text-gray-500">The time period shown on your scoreboard. <span
+                          class="invisible">expansion
+                          test text</span></div>
 
-                      <div class="my-3 w-[350px]" v-if="form.set_date_coverage">
+                      <div class="my-3" v-if="form.set_date_coverage">
                         <DateFilter :form="form" />
                       </div>
                     </div>
@@ -118,7 +121,7 @@
                   <Switch v-model="selectedOptions.individual" />
                   <div>
                     <span>Individual Scoreboards</span>
-                    <div class="text-sm text-gray-500">Show Individual OKRx Scoreboards Panel</div>
+                    <div class="text-sm text-gray-500">Show Individual OKRx Scoreboards Panel.</div>
                   </div>
                 </div>
 
@@ -126,7 +129,7 @@
                   <Switch v-model="selectedOptions.team" />
                   <div>
                     <span>Team Scoreboards</span>
-                    <div class="text-sm text-gray-500">Show Team OKRx Scoreboards Panel</div>
+                    <div class="text-sm text-gray-500">Show Team OKRx Scoreboards Panel.</div>
                   </div>
                 </div>
 
@@ -134,7 +137,7 @@
                   <Switch v-model="selectedOptions.reference" />
                   <div>
                     <span>Reference Scoreboards</span>
-                    <div class="text-sm text-gray-500">Show Team's Reference OKRx Scoreboards Panel</div>
+                    <div class="text-sm text-gray-500">Show Team's Reference OKRx Scoreboards Panel.</div>
                   </div>
                 </div>
               </div>
@@ -159,6 +162,9 @@ import OkrxDisplayType from '@/enum/modules/okrx/OkrxDisplayType'
 
 //types
 import type { User } from '@/types/User/User';
+
+// store
+import { authStore } from '@/stores/auth'
 
 // common components
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
@@ -196,6 +202,7 @@ const activeHuddle = ref(null)
 const isActiveHuddleLoad = ref(false)
 const isSettingsActive = ref(false)
 
+const currentOrganizationId = computed(() => authStore().currentOrganization.organization_id)
 const computedQuery = computed(() => {
   return {
     user_id: props.current_member.user_id, eager_loads: [
@@ -225,7 +232,7 @@ function handleSelectedHuddle(huddle: any) {
 }
 
 const updateActiveHuddle = () => {
-  const storedHuddle = JSON.parse(localStorage.getItem('dashboard_active_huddle') || 'null');
+  const storedHuddle = JSON.parse(localStorage.getItem(`dashboard_active_huddle_${currentOrganizationId.value}`) || 'null');
   if (storedHuddle && storedHuddle.huddle_id !== activeHuddle.value) {
     activeHuddle.value = storedHuddle.huddle_id;
   }
