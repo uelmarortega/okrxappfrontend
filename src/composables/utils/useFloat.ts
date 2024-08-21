@@ -18,7 +18,7 @@ export default function useFloat() {
     if (val % 1 == 0) {
       return parseFloat(val)
     } else if (countDecimals(val) > 1) {
-      return parseFloat(parseFloat(val).toFixed(2))
+      return parseFloat(parseFloat(val).toFixed(val > 1000 ? 0 : 2))
     } else {
       return parseFloat(val)
     }
