@@ -2,7 +2,7 @@ enum OkrxDisplayType {
   Team = 'team',
   User = 'user',
   TopLevelOkr = 'top_level_okr',
-  TopGoalOkrx = 'top_goal_okrx',
+  TopGoalOkr = 'top_goal_okr',
   Reference = 'reference'
 }
 

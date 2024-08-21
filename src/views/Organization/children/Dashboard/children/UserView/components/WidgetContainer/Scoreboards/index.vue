@@ -269,7 +269,7 @@ const computedQuery = computed(() => {
 
 const topGoalOkrx = computed(() => {
   return okrxDisplayStore().entries.filter(i => i.okrx_displayable_type === Model.Huddle &&
-  i.type === OkrxDisplayType.TopGoalOkrx).sort((a, b) => a.order - b.order)
+  i.type === OkrxDisplayType.TopGoalOkr).sort((a, b) => a.order - b.order)
 })
 
 function handleLoading(isLoading: boolean) {
@@ -295,7 +295,7 @@ function getTopGoalOkrxs() {
   okrxDisplayStore().get({
     params: {
       okrx_displayable_type: Model.Huddle,
-      type: OkrxDisplayType.TopGoalOkrx,
+      type: OkrxDisplayType.TopGoalOkr,
       eager_loads: ['okrx.okrxEntries', 'okrx.okrxWaypoints'],
     },
     use_fetch_history: true
