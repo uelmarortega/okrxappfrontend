@@ -35,10 +35,15 @@
             </div>
             <div v-show="(isActiveHuddleLoad || isSelectedLoading) && !isSettingsActive">
               <PerfectScrollbar class="h-full">
-
-                <!-- add new div here to cater top goals -->
-                 <!-- dont use selectedOptions as it always on display -->
-
+                <div class="py-4 mx-3 border-b">
+                  <div class="flex items-center space-x-1">
+                    <Fa :icon="['fa', 'star']" class="text-blue-600" />
+                    <p class="text-sm">Top Level Goal</p>
+                  </div>
+                  <div class="space-y-2 mt-3">
+                    <TopGoalOkrx v-for="okrx in topGoalOkrx" :key="okrx.okrx_display_id" :okrx-display="okrx" />
+                  </div>
+                </div>
 
                 <div class="py-4 mx-3" v-show="selectedOptions.reference">
                   <div>
@@ -147,13 +152,36 @@
                     <div class="text-sm text-gray-500">Show Team's Reference OKRx Scoreboards Panel.</div>
                   </div>
                 </div>
+
+                <div class="space-y-4" v-if="usePermission().isAdmin()">
+                  <div class="mt-4">
+                    <p class="font-semibold text-gray-700 text-base">Top Level Goals</p>
+                  </div>
+
+                  <div>
+                    <Alert icon type="warning" class="rounded-md">
+                      Admins can highlight and push top-level goals from other huddles to the top of OKRx Dashboard, ensuring
+                      team alignment with key objectives
+                    </Alert>
+                  </div>
+
+                  <div>
+                    <TopLevelOkr class="mb-3" v-for="okrx in topGoalOkrx" :key="okrx.okrx_display_id" :okrx-display="okrx" />
+                  </div>
+
+                  <button type="button" @click="addTopGoalModal?.show()" v-if="topGoalOkrx.length < 3"
+                    class="w-full flex items-center px-2 py-0 space-x-2 border border-dashed border-gray-300 hover:border-blue-600 rounded-md">
+                    <OKRxIcon :is-active="true" width="15" />
+                    <p class="text-gray-700 font-medium text-sm">Select OKRx Scoreboard</p>
+                  </button>
+                </div>
               </div>
             </div>
-
           </div>
         </div>
       </div>
     </Accordion>
+    <AddTopGoal ref="addTopGoalModal" :order="topGoalOkrx.length + 1" />
   </div>
 </template>
 
@@ -163,25 +191,33 @@ import { ref, computed, type PropType, watch, onMounted, nextTick } from 'vue';
 import { Button } from 'flowbite-vue'
 import Cookies from 'js-cookie'
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
+import usePermission from '@/composables/usePermission'
 
 // enum
 import OkrxDisplayType from '@/enum/modules/okrx/OkrxDisplayType'
+import Model from '@/enum/modules/Model'
 
 //types
 import type { User } from '@/types/User/User';
 
 // store
 import { authStore } from '@/stores/auth'
+import { okrxDisplayStore } from '@/stores/okrx/okrx_display'
 
 // common components
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
 import OkrxDisplays from '@/components/atomic-design/molecules/Okrx/OkrxDisplays/index.vue'
+import OKRxIcon from '@/components/atomic-design/atoms/icons/huddle/OKRx.vue'
 import Switch from './components/SwitchFilter.vue'
+import TopLevelOkr from '@/views/Organization/children/Huddles/children/Detail/children/Main/children/Okrxs/components/TopLevelOkrs/components/TopLevelOkr/index.vue'
+import { Alert } from 'flowbite-vue'
 
 // relative components
 import Accordion from '../../Accordion.vue'
 import HuddleGroupSelect from './components/HuddleGroupSelect.vue'
 import DateFilter from './components/DateFilter.vue'
+import AddTopGoal from './components/TopGoalOkrx/components/Add.vue'
+import TopGoalOkrx from './components/TopGoalOkrx/index.vue'
 
 const props = defineProps({
   current_member: {
@@ -208,6 +244,7 @@ const isSelectedLoading = ref(false)
 const activeHuddle = ref(null)
 const isActiveHuddleLoad = ref(false)
 const isSettingsActive = ref(false)
+const addTopGoalModal = ref<InstanceType<typeof AddTopGoal>>()
 
 const currentOrganizationId = computed(() => authStore().currentOrganization.organization_id)
 const computedQuery = computed(() => {
@@ -230,6 +267,11 @@ const computedQuery = computed(() => {
   }
 })
 
+const topGoalOkrx = computed(() => {
+  return okrxDisplayStore().entries.filter(i => i.okrx_displayable_type === Model.Huddle &&
+  i.type === OkrxDisplayType.TopGOalOkrx).sort((a, b) => a.order - b.order)
+})
+
 function handleLoading(isLoading: boolean) {
   isSelectedLoading.value = isLoading
 }
@@ -247,6 +289,17 @@ const updateActiveHuddle = () => {
 
 function cancel() {
   isSettingsActive.value = false
+}
+
+function getTopGoalOkrxs() {
+  okrxDisplayStore().get({
+    params: {
+      okrx_displayable_type: Model.Huddle,
+      type: OkrxDisplayType.TopGOalOkrx,
+      eager_loads: ['okrx.okrxEntries', 'okrx.okrxWaypoints'],
+    },
+    use_fetch_history: true
+  })
 }
 
 onMounted(() => {
@@ -273,6 +326,8 @@ onMounted(() => {
   if (savedDateFilterAvailability) {
     form.value.set_date_coverage = JSON.parse(savedDateFilterAvailability)
   }
+
+  getTopGoalOkrxs()
 })
 
 
