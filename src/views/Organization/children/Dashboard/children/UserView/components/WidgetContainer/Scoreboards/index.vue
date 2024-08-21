@@ -23,7 +23,7 @@
                 <p class="font-semibold text-gray-900 text-[.875rem]">Settings</p>
 
                 <div class="flex items-center space-x-2">
-                  <Button class="!rounded !px-2 !py-1" color="light" @click="cancel" v-tippy="'Back'">
+                  <Button class="rounded-md py-[0.4rem]" color="light" size="xs" @click="cancel" v-tippy="'Back'">
                     <span class="cursor-pointer text-[12px]">
                       <Fa :icon="['fal', 'arrow-left']" class="fa-lg cursor-pointer mr-1" /> <span
                         class="text-[12px] hidden lg:inline xl:hidden 2xl:inline">Back</span>
@@ -35,6 +35,11 @@
             </div>
             <div v-show="(isActiveHuddleLoad || isSelectedLoading) && !isSettingsActive">
               <PerfectScrollbar class="h-full">
+
+                <!-- add new div here to cater top goals -->
+                 <!-- dont use selectedOptions as it always on display -->
+
+
                 <div class="py-4 mx-3" v-show="selectedOptions.reference">
                   <div>
                     <span class="text-sm"> Reference Scoreboards </span>
@@ -107,6 +112,8 @@
 
                       <div class="my-3" v-if="form.set_date_coverage">
                         <DateFilter :form="form" />
+
+                        <!-- add new component here for top goals-->
                       </div>
                     </div>
                   </div>
@@ -256,13 +263,13 @@ onMounted(() => {
     });
   }, 1000)
 
-  const savedOptions = Cookies.get('widget_scoreboards_types')
+  const savedOptions = Cookies.get(`widget_scoreboards_types_${currentOrganizationId.value}`)
   if (savedOptions) {
     selectedOptions.value = JSON.parse(savedOptions)
   }
 
   // scoreboards date filter toggle
-  const savedDateFilterAvailability = Cookies.get('widget_scoreboards_enable_date_filter')
+  const savedDateFilterAvailability = Cookies.get(`widget_scoreboards_enable_date_filter_${currentOrganizationId.value}`)
   if (savedDateFilterAvailability) {
     form.value.set_date_coverage = JSON.parse(savedDateFilterAvailability)
   }
@@ -271,14 +278,14 @@ onMounted(() => {
 
 watch(() => selectedOptions.value, (val) => {
   setTimeout(() => {
-    Cookies.set('widget_scoreboards_types', JSON.stringify(val), { expires: 365 })
+    Cookies.set(`widget_scoreboards_types_${currentOrganizationId.value}`, JSON.stringify(val), { expires: 365 })
   }, 100);
 }, { deep: true, immediate: true })
 
 
 watch(() => form.value.set_date_coverage, (val) => {
   setTimeout(() => {
-    Cookies.set('widget_scoreboards_enable_date_filter', val, { expires: 365 })
+    Cookies.set(`widget_scoreboards_enable_date_filter_${currentOrganizationId.value}`, val, { expires: 365 })
   }, 100);
 }, { deep: true, immediate: true })
 

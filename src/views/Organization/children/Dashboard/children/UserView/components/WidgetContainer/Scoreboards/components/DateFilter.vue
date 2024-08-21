@@ -49,6 +49,7 @@ import Cookies from 'js-cookie';
 // stores
 import { dashboardSettingStore } from '@/stores/dashboard/dashboard_setting';
 import { timerStore } from '@/stores/timer'
+import { authStore } from '@/stores/auth'
 
 // common components
 import ButtonGroup from '@/components/atomic-design/atoms/ButtonGroups.vue';
@@ -71,6 +72,7 @@ const dateOptions = [
   { label: 'Yearly', value: 'year' },
 ];
 
+const currentOrganizationId = computed(() => authStore().currentOrganization.organization_id)
 const isToday = computed(() => {
   const { currentDate } = dashboardSettingStore();
   const selectedDate = timerStore().date; // Assuming this is the selected date
@@ -81,7 +83,7 @@ const isToday = computed(() => {
     case 'month':
       return isSameMonth(selectedDate, currentDate);
     case 'quarter':
-      return isSameMonth(selectedDate, currentDate) && isSameQuarter(selectedDate, currentDate); // Assuming you have `isSameQuarter`
+      return isSameQuarter(selectedDate, currentDate); // Assuming you have `isSameQuarter`
     case 'year':
       return isSameYear(selectedDate, currentDate);
   }
@@ -196,12 +198,12 @@ function setToToday() {
   }
 }
 onMounted(() => {
-  const savedOptions = Cookies.get('widget_scoreboards_date');
+  const savedOptions = Cookies.get(`widget_scoreboards_date_${currentOrganizationId.value}`);
   if (savedOptions) {
     view.value = savedOptions;
   }
 
-  const savedRangeFilter = Cookies.get('widget_scoreboards_date_range');
+  const savedRangeFilter = Cookies.get(`widget_scoreboards_date_range_${currentOrganizationId.value}`);
   if (savedRangeFilter) {
     const dateRange = JSON.parse(savedRangeFilter);
     props.form.date_range = dateRange;
@@ -264,13 +266,13 @@ watch([view, selectedQuarter, selectedYear, selectedMonth, selectedWeek, () => p
 
 watch(() => view.value, (val) => {
   setTimeout(() => {
-    Cookies.set('widget_scoreboards_date', val, { expires: 365 });
+    Cookies.set(`widget_scoreboards_date_${currentOrganizationId.value}`, val, { expires: 365 });
   }, 100);
 }, { deep: true, immediate: true });
 
 watch(() => props.form.date_range, (val) => {
   setTimeout(() => {
-    Cookies.set('widget_scoreboards_date_range', JSON.stringify(val), { expires: 365 });
+    Cookies.set(`widget_scoreboards_date_range_${currentOrganizationId.value}`, JSON.stringify(val), { expires: 365 });
   }, 100);
 }, { deep: true, immediate: true });
 

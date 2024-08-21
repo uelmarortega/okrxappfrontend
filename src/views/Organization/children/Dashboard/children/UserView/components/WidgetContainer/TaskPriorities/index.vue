@@ -59,6 +59,7 @@ import type { User } from '@/types/User/User'
 import { huddleUserStore } from '@/stores/huddle/huddle_user'
 import { taskPriorityStore } from '@/stores/task/task_priority'
 import { huddleStore } from '@/stores/huddle/huddle'
+import { authStore } from '@/stores/auth'
 
 // common components
 import HuddleSearchSelect from '@/components/atomic-design/molecules/HuddleSearchSelect.vue'
@@ -84,7 +85,7 @@ const savedHuddle: any = ref(null)
 const currentHuddleUser = computed((): any =>
   huddleUserStore().entries.find((i: any) => i.huddle_id == (currentHuddle?.value?.huddle_id || cookieHuddle.value) && i.user_id === props.current_member?.user_id)
 )
-
+const currentOrganizationId = computed(() => authStore().currentOrganization.organization_id)
 const currentDate = computed(() => taskPriorityStore().current_date)
 
 function handleSelectedItem(data: any) {
@@ -119,7 +120,7 @@ const fetch = () => {
 }
 
 onMounted(() => {
-  cookieHuddle.value = Cookies.get('widget_taskPriorities_huddle_id')
+  cookieHuddle.value = Cookies.get(`widget_taskPriorities_huddle_id_${currentOrganizationId.value}`)
 
   if (cookieHuddle.value) {
     fetch()
@@ -128,7 +129,7 @@ onMounted(() => {
 
 watch(() => currentHuddle.value, (val) => {
   setTimeout(() => {
-    Cookies.set('widget_taskPriorities_huddle_id', val.huddle_id, { expires: 365 })
+    Cookies.set(`widget_taskPriorities_huddle_id_${currentOrganizationId.value}`, val.huddle_id, { expires: 365 })
   }, 100);
 })
 </script>
