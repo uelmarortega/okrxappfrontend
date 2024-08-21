@@ -1,6 +1,6 @@
 <template>
-  <div class="container">
 
+  <div class="container">
     <!-- video playback -->
     <VideoPlayback :videoUrl="session?.video_recording_url" :actionableData="actionableData"
       :actionable-type="actionableType" :session="session" :is-modal="isModal" />
@@ -15,20 +15,28 @@
       </div>
     </div>
 
+    <div v-if="isFetchingSession" class="pt-5 w-full">
+      <LoaderPlaceholder />
+    </div>
 
-    <!-- transcript -->
-    <Transcript :actionableData="actionableData" :actionableType="actionableType" :session="session"
-      v-if="view === 'transcript'" />
+    <div v-else>
+      <!-- transcript -->
+      <Transcript :actionableData="actionableData" :actionableType="actionableType" :session="session"
+        v-if="view === 'transcript'" />
+    </div>
 
   </div>
 </template>
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, type PropType } from 'vue'
+import { ref, type PropType, onMounted } from 'vue'
 
 // enums
-// import Model from '@/enum/modules/Model';
+import Model from '@/enum/modules/Model';
+
+// stores
+import { sessionStore } from '@/stores/session/session'
 
 // types
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
@@ -42,11 +50,12 @@ import type { Session } from '@/types/Session/Session'
 // relative components
 import VideoPlayback from './components/VideoPlayback.vue'
 import Transcript from './components/Transcript/index.vue'
+import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
 
 type ActionableData = OneOnOne | WinWinReport | Huddle | Retrospective | ReportOut
 
 
-defineProps({
+const props = defineProps({
   actionableData: {
     type: Object as PropType<ActionableData>,
   },
@@ -67,6 +76,9 @@ defineProps({
   }
 })
 
+
+let abortController: AbortController
+const isFetchingSession = ref(true)
 const view = ref('transcript')
 const navItems = [
   // { label: 'Summary', view: 'summary', icon: ['fas', 'sparkles'], },
@@ -74,6 +86,32 @@ const navItems = [
   // { label: 'Notes', view: 'notes', icon: ['fas', 'notes'], },
 ]
 
+
+function fetchSession() {
+  isFetchingSession.value = true
+  if (abortController) {
+    abortController.abort()
+  }
+
+  abortController = new AbortController()
+  sessionStore()
+    .get({
+      params: {
+        sessionable_id: props.actionableId,
+        sessionable_type: props.actionableType,
+        eager_loads: ["attendances"]
+      },
+      abort_controller: abortController,
+      use_fetch_history: true
+    })
+    .finally(() => {
+      isFetchingSession.value = false
+    })
+}
+
+onMounted(() => {
+  fetchSession()
+})
 
 </script>
 
