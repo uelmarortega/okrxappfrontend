@@ -38,7 +38,7 @@
                 <div class="py-4 mx-3 border-b">
                   <div class="flex items-center space-x-1">
                     <Fa :icon="['fa', 'star']" class="text-blue-600" />
-                    <p class="text-sm">Top Level Goal</p>
+                    <p class="text-sm">Top Level Goals</p>
                   </div>
                   <div class="space-y-2 mt-3">
                     <TopGoalOkrx v-for="okrx in topGoalOkrx" :key="okrx.okrx_display_id" :okrx-display="okrx" />
@@ -117,8 +117,6 @@
 
                       <div class="my-3" v-if="form.set_date_coverage">
                         <DateFilter :form="form" />
-
-                        <!-- add new component here for top goals-->
                       </div>
                     </div>
                   </div>
@@ -154,19 +152,23 @@
                 </div>
 
                 <div class="space-y-4" v-if="usePermission().isAdmin()">
-                  <div class="mt-4">
+                  <div class="mt-8 flex items-center space-x-2">
                     <p class="font-semibold text-gray-700 text-base">Top Level Goals</p>
+                    <span class="text-xs font-semibold bg-primary text-white p-2 py-1 rounded">{{
+                topGoalOkrx.length }}</span>
+                  </div>
+
+                  <div class="flex items-center space-x-1 mt-2 p-4 bg-[#ffa9531f] rounded-md border border-[#ffa9532e]">
+                    <Fa :icon="['fas', 'info-circle']" class="text-warning" />
+                    <div class="text-sm text-warning font-semibold">Admins can highlight and push top-level goals from
+                      other huddles to the top of OKRx Dashboard, ensuring
+                      team alignment with key objectives.
+                    </div>
                   </div>
 
                   <div>
-                    <Alert icon type="warning" class="rounded-md">
-                      Admins can highlight and push top-level goals from other huddles to the top of OKRx Dashboard, ensuring
-                      team alignment with key objectives
-                    </Alert>
-                  </div>
-
-                  <div>
-                    <TopLevelOkr class="mb-3" v-for="okrx in topGoalOkrx" :key="okrx.okrx_display_id" :okrx-display="okrx" />
+                    <TopLevelOkr class="mb-3" v-for="okrx in topGoalOkrx" :key="okrx.okrx_display_id"
+                      :okrx-display="okrx" />
                   </div>
 
                   <button type="button" @click="addTopGoalModal?.show()" v-if="topGoalOkrx.length < 3"
@@ -210,7 +212,6 @@ import OkrxDisplays from '@/components/atomic-design/molecules/Okrx/OkrxDisplays
 import OKRxIcon from '@/components/atomic-design/atoms/icons/huddle/OKRx.vue'
 import Switch from './components/SwitchFilter.vue'
 import TopLevelOkr from '@/views/Organization/children/Huddles/children/Detail/children/Main/children/Okrxs/components/TopLevelOkrs/components/TopLevelOkr/index.vue'
-import { Alert } from 'flowbite-vue'
 
 // relative components
 import Accordion from '../../Accordion.vue'
@@ -269,7 +270,7 @@ const computedQuery = computed(() => {
 
 const topGoalOkrx = computed(() => {
   return okrxDisplayStore().entries.filter(i => i.okrx_displayable_type === Model.Huddle &&
-  i.type === OkrxDisplayType.TopGoalOkr).sort((a, b) => a.order - b.order)
+    i.type === OkrxDisplayType.TopGoalOkr).sort((a, b) => a.order - b.order)
 })
 
 function handleLoading(isLoading: boolean) {
