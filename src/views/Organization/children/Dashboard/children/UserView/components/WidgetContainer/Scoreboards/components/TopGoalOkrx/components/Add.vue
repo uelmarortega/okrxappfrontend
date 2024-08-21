@@ -85,7 +85,7 @@ const form = ref(new Form({
   okrx_id: null,
   okrx_displayable_id: null,
   okrx_displayable_type: null,
-  type: OkrxDisplayType.TopGOalOkrx,
+  type: OkrxDisplayType.TopGoalOkrx,
   order: null,
   eager_loads: ['okrx.okrxEntries', 'okrx.okrxWaypoints'],
 }))

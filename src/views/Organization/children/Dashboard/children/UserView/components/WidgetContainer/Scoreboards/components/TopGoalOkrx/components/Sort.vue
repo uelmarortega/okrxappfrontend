@@ -31,6 +31,6 @@ const props = defineProps({
 })
 
 function handleSorted(data: OkrxDisplay[]) {
-  useOkrxDisplaySort().sort(data, 1, Model.Huddle, OkrxDisplayType.TopGOalOkrx)
+  useOkrxDisplaySort().sort(data, 1, Model.Huddle, OkrxDisplayType.TopGoalOkrx)
 }
 </script>
