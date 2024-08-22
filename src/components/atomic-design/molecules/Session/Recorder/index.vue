@@ -13,6 +13,7 @@
         <Fa :icon="item.icon" class="text-gray-400 mr-1" :class="[{ 'text-primary': view === item.view }]" />
         {{ item.label }}
       </div>
+      <div class="!text-[10px] font-semibold !mt-2">Beta version</div>
     </div>
 
     <div v-if="isFetchingSession" class="pt-5 w-full">
