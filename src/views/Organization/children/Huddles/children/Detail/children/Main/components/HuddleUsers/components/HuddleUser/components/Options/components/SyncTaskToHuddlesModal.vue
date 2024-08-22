@@ -7,7 +7,7 @@
             Huddle Preference
           </h1>
           <p class="text-sm text-gray-700 font-normal">
-            This setting customizes your view only
+            This setting customizes your view only.
           </p>
         </div>
         <div>
@@ -34,7 +34,7 @@
               <p class="text-[14px] font-medium text-gray-800">Independent</p>
             </Radio>
             <div class="text-gray-700 text-sm mb-3 ml-6 mt-1">
-              Priorities are added specific for this huddle only
+              Priorities are added specific for this huddle only.
             </div>
             <Radio name="progress_type" v-model="isSynched" :checked="huddleUser?.is_synched" value="true">
               <p class="text-[14px] font-medium text-gray-800">Sync</p>
