@@ -326,9 +326,9 @@ onMounted(() => {
   }
 
   // scoreboards date filter toggle
-  const savedDateFilterAvailability = Cookies.get(`widget_scoreboards_enable_date_filter_${currentOrganizationId.value}`)
+  const savedDateFilterAvailability = Cookies.get(`widget_scoreboards_enable_date_filter_${currentOrganizationId.value}`) == 'true'
   if (savedDateFilterAvailability) {
-    setDateCoverage.value = JSON.parse(savedDateFilterAvailability)
+    setDateCoverage.value = savedDateFilterAvailability
   }
 
   getTopGoalOkrxs()
@@ -342,9 +342,9 @@ watch(() => selectedOptions.value, (val) => {
 }, { deep: true, immediate: true })
 
 
-watch(() => setDateCoverage.value, (val) => {
+watch(() => setDateCoverage.value, (val: boolean) => {
   setTimeout(() => {
-    Cookies.set(`widget_scoreboards_enable_date_filter_${currentOrganizationId.value}`, val, { expires: 365 })
+    Cookies.set(`widget_scoreboards_enable_date_filter_${currentOrganizationId.value}`, val.toString(), { expires: 365 })
   }, 100);
 }, { deep: true, immediate: true })
 
