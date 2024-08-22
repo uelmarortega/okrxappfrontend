@@ -1,12 +1,9 @@
 <template>
   <div ref="tagInputRef"
     class="relative border-2 border-gray-200 p-0.5 flex flex-wrap items-center rounded-md min-h-[40px]"
-    :class="{'bg-gray-100': disabled}">
+    :class="{ 'bg-gray-100': disabled }">
     <ul class="flex flex-wrap gap-1 list-none w-[93%]">
-      <li v-if="tags.length == 0" class="px-1 text-base text-gray-800 select-none">
-        {{ placeholder }}
-      </li>
-      <li v-else
+      <li
         class="flex items-center px-2.5 py-2 bg-gray-200 font-medium text-gray-800 text-sm rounded-md leading-none select-none"
         v-for="(tag) in tags" :key="tag.id">
         {{ tag.label }}
@@ -16,6 +13,10 @@
           </button>
         </span>
       </li>
+      <input ref="inputRef" type="text"
+        class="border-none focus:outline-none focus:ring-0 max-h-[30px] text-base w-24 pl-0.5 pr-0 py-0 disabled:bg-gray-100"
+        v-model="newTag" @keydown.enter.prevent="addTag" @keydown.backspace="handleBackspace" @input="filterSuggestions"
+        @click="isDropdownOpen = !isDropdownOpen" :placeholder="tags.length ? '' : placeholder" :disabled="disabled" />
     </ul>
     <ul v-show="isDropdownOpen && filteredSuggestions.length != 0"
       class="absolute p-0 top-full left-0 right-0 mt-1 rounded-md bg-white border border-gray-200 list-none">
@@ -27,8 +28,8 @@
       </PerfectScrollbar>
     </ul>
     <div class="absolute right-2 space-x-2 flex items-center">
-      <button type="button" @click="removeAllTags()" :disabled="disabled">
-        <Fa :icon="['fal', 'circle-xmark']" class="w-4 h-4 ml-auto cursor-pointer text-gray-500" />
+      <button type="button" v-if="tags.length > 0" @click="removeAllTags()" :disabled="disabled">
+        <Fa :icon="['fal', 'circle-xmark']" class="w-4 h-4 ml-auto cursor-pointer text-red-500" />
       </button>
       <button type="button" @click="isDropdownOpen = !isDropdownOpen" :disabled="disabled">
         <Fa :icon="['fal', 'chevron-down']" class="w-4 h-4 ml-auto cursor-pointer text-gray-900" />
@@ -64,8 +65,10 @@ const props = defineProps({
 
 const { modelValue, suggestions } = toRefs(props)
 const tags = ref([...modelValue.value])
+const newTag = ref<string>('')
 const isDropdownOpen = ref(false)
 const tagInputRef = ref<HTMLInputElement | null>(null)
+const inputRef = ref<HTMLInputElement | null>(null)
 
 const emit = defineEmits(['update:modelValue'])
 
@@ -75,7 +78,9 @@ onClickOutside(tagInputRef, async () => {
 })
 
 const filteredSuggestions = computed(() => {
-  return suggestions.value.filter((s) => tags.value.find((t) => t.value == s.value) == null)
+  return suggestions.value.filter((s) => {
+    return s.label.toLowerCase().includes(newTag.value.toLowerCase()) && tags.value.find((t) => t.label.toLowerCase().includes(s.label.toLowerCase())) == null
+  })
 })
 
 function removeTag(tag: Tag) {
@@ -92,6 +97,38 @@ function selectSuggestion(suggestion: Tag) {
   if (!tags.value.includes(suggestion)) {
     tags.value.push(suggestion);
     emit('update:modelValue', tags.value);
+    newTag.value = ''
+    inputRef.value?.focus()
+  }
+}
+
+function addTag() {
+  if (!newTag.value) {
+    isDropdownOpen.value = true
+    return
+  }
+
+  const tag = suggestions.value.find((t) => t.label.toLowerCase().includes(newTag.value.trim().toLowerCase()))
+
+  if (tag && tags.value.find((t) => t.value === tag.value) == null) {
+    tags.value.push(tag)
+    emit('update:modelValue', tags.value);
+    newTag.value = ''
+  }
+}
+
+function handleBackspace() {
+  if (!newTag.value && tags.value.length) {
+    tags.value.pop();
+    emit('update:modelValue', tags.value);
+  }
+}
+
+function filterSuggestions() {
+  if (newTag.value.trim()) {
+    isDropdownOpen.value = true;
+  } else {
+    isDropdownOpen.value = false;
   }
 }
 
