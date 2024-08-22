@@ -4,7 +4,10 @@
       v-tippy="{ content: recordingBtnTooltip }"
       class="w-[40px] p-2 focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center"
       :class="recordingBtnColor">
-      <Fa :icon="['fas', 'record-vinyl']" />
+      <div class="flex">
+        <Fa :icon="['fas', 'record-vinyl']" />
+        <div class="!text-[10px] absolute top-1 ml-[15px]">Beta version</div>
+      </div>
     </button>
     <button
       v-else-if="recordingStatus == SessionRecordingStatus.Paused || recordingStatus == SessionRecordingStatus.Recording"
@@ -29,7 +32,7 @@
         <div class="w-[600px] mx-auto my-auto bg-white shadow-sm rounded p-5">
           <div class="text-center">
             <Fa :icon="['fas', 'camera-circle']" size="7x" class=" text-gray-400" />
-            <div class="text-lg my-3"> Start Recording </div>
+            <div class="text-lg my-3"> Start Recording</div>
             <div class="mb-3">
               Record this call to review later.
             </div>
