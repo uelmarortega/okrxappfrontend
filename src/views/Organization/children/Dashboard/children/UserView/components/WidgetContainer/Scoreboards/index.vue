@@ -166,7 +166,7 @@
                   </div>
 
                   <div>
-                    <TopLevelOkr class="mb-3" v-for="okrx in topGoalOkrx" :key="okrx.okrx_display_id" :okrx-display="okrx" />
+                    <SortTopGoal :top-goals="topGoalOkrx" :organization-id="currentOrganizationId" />
                   </div>
 
                   <button type="button" @click="addTopGoalModal?.show()" v-if="topGoalOkrx.length < 3"
@@ -195,7 +195,6 @@ import usePermission from '@/composables/usePermission'
 
 // enum
 import OkrxDisplayType from '@/enum/modules/okrx/OkrxDisplayType'
-import Model from '@/enum/modules/Model'
 
 //types
 import type { User } from '@/types/User/User';
@@ -209,7 +208,6 @@ import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholde
 import OkrxDisplays from '@/components/atomic-design/molecules/Okrx/OkrxDisplays/index.vue'
 import OKRxIcon from '@/components/atomic-design/atoms/icons/huddle/OKRx.vue'
 import Switch from './components/SwitchFilter.vue'
-import TopLevelOkr from '@/views/Organization/children/Huddles/children/Detail/children/Main/children/Okrxs/components/TopLevelOkrs/components/TopLevelOkr/index.vue'
 import { Alert } from 'flowbite-vue'
 
 // relative components
@@ -217,6 +215,7 @@ import Accordion from '../../Accordion.vue'
 import HuddleGroupSelect from './components/HuddleGroupSelect.vue'
 import DateFilter from './components/DateFilter.vue'
 import AddTopGoal from './components/TopGoalOkrx/components/Add.vue'
+import SortTopGoal from './components/TopGoalOkrx/components/Sort.vue'
 import TopGoalOkrx from './components/TopGoalOkrx/index.vue'
 
 const props = defineProps({
@@ -250,25 +249,17 @@ const currentOrganizationId = computed(() => authStore().currentOrganization.org
 const computedQuery = computed(() => {
   return {
     user_id: props.current_member.user_id, eager_loads: [
-      'huddleUsers.user.profile',
-      'huddleUsers.user.birdProfile',
-      'huddleUsers.user.loveLanguage',
-      'huddleUsers.user.latestUserLeave',
-      'videoRoom',
-      'todaysSession.stopwatch',
-      'latestSession.stopwatch',
-      'schedule',
-      'department'
-    ],
-    eager_load_counts: [
-      'unreadChats'
+      'huddleUsers.user.profile'
     ],
     use_fetch_history: true
   }
 })
 
 const topGoalOkrx = computed(() => {
-  return okrxDisplayStore().entries.filter(i => i.okrx_displayable_type === Model.Huddle &&
+  console.log('running top goal')
+  return okrxDisplayStore().entries.filter(i => 
+  i.okrx_displayable_type === 'organization' &&
+  i.okrx_displayable_id === currentOrganizationId.value &&
   i.type === OkrxDisplayType.TopGoalOkr).sort((a, b) => a.order - b.order)
 })
 
@@ -294,7 +285,8 @@ function cancel() {
 function getTopGoalOkrxs() {
   okrxDisplayStore().get({
     params: {
-      okrx_displayable_type: Model.Huddle,
+      okrx_displayable_type: 'organization',
+      okrx_displayable_id: currentOrganizationId.value,
       type: OkrxDisplayType.TopGoalOkr,
       eager_loads: ['okrx.okrxEntries', 'okrx.okrxWaypoints'],
     },
@@ -306,6 +298,7 @@ onMounted(() => {
 
   // Initial load
   updateActiveHuddle();
+  getTopGoalOkrxs()
 
   const currentScrollPosition = window.scrollY;
 
@@ -327,7 +320,6 @@ onMounted(() => {
     form.value.set_date_coverage = JSON.parse(savedDateFilterAvailability)
   }
 
-  getTopGoalOkrxs()
 })
 
 

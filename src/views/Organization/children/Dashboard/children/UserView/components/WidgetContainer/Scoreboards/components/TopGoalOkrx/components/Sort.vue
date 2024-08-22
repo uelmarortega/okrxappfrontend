@@ -15,7 +15,6 @@ import { type PropType } from 'vue'
 import type { OkrxDisplay } from '@/types/Okrx/OkrxDisplay'
 
 // enums
-import Model from '@/enum/modules/Model'
 import OkrxDisplayType from '@/enum/modules/okrx/OkrxDisplayType';
 
 // common components
@@ -27,10 +26,14 @@ const props = defineProps({
   topGoals: {
     type: Array as PropType<OkrxDisplay[]>,
     required: true
+  },
+  organizationId: {
+    type: Number,
+    required: true
   }
 })
 
 function handleSorted(data: OkrxDisplay[]) {
-  useOkrxDisplaySort().sort(data, 1, Model.Huddle, OkrxDisplayType.TopGoalOkr)
+  useOkrxDisplaySort().sort(data, props.organizationId, 'organization', OkrxDisplayType.TopGoalOkr)
 }
 </script>

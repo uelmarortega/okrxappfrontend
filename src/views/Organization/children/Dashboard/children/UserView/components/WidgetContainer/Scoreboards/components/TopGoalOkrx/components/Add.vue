@@ -56,7 +56,10 @@ import { ref } from 'vue';
 import type { Huddle } from '@/types/Huddle/Huddle';
 
 // enums
-import OkrxDisplayType from '@/enum/modules/okrx/OkrxDisplayType';
+import OkrxDisplayType from '@/enum/modules/okrx/OkrxDisplayType'
+
+// store
+import { authStore } from '@/stores/auth'
 
 // common components
 import Modal from '@/components/atomic-design/molecules/Modal.vue'
@@ -118,7 +121,9 @@ function focusHuddleSelect() {
 }
 
 function submit() {
-  form.value.okrx_displayable_id = form.value.okrx_id
+  form.value.okrx_displayable_id = currentHuddle.value?.organization_id
+  form.value.okrx_displayable_type = 'organization'
+  form.value.owner_id = authStore().user?.user_id
   okrxDisplayStore().post(form.value)
   .then(() => {
     hide()
