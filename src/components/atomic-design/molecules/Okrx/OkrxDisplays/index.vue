@@ -66,6 +66,9 @@ const props = defineProps({
   dateFilter: {
     type: Object,
     required: false
+  },
+  isDateCoverage: {
+    type: Boolean
   }
 })
 
@@ -139,7 +142,7 @@ function fetch() {
     not_paginated: true,
   };
 
-  if (props.dateFilter && props.dateFilter.set_date_coverage) {
+  if (props.dateFilter && props.isDateCoverage) {
     const fromDate = parseISO(props.dateFilter.date_range.from);
     const toDate = parseISO(props.dateFilter.date_range.to);
     // @ts-ignore
