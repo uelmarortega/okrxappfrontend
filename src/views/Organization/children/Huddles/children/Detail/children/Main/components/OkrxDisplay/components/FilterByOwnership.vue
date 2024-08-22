@@ -23,7 +23,7 @@
 </template>
 <script setup lang="ts">
 //npm dependecies
-import {ref,onMounted, type PropType} from 'vue'
+import {ref,onMounted, type PropType,watch} from 'vue'
 //common components
 import Dropdown from '@/components/atomic-design/atoms/Dropdown.vue'
 import CheckBox from '@/components/atomic-design/atoms/Checkbox.vue'
@@ -56,11 +56,18 @@ const options = ref([
   { text: 'Show Individual Scoreboards', value: 'individual' },
 ])
 
+watch(() => props.scoreboardsDisplay, (val) => {
+  form.value.scoreboards_display = val
+})
+
+
+
 function changed() {
   huddleStore().patch(props.huddleId,form.value)
 }
 
 onMounted(async () => {
+
   form.value.scoreboards_display = props.scoreboardsDisplay
 })
 

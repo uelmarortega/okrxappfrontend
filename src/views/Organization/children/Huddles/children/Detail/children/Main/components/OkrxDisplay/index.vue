@@ -81,6 +81,8 @@ const props  = defineProps({
 })
 
 
+
+
 const displayRefenceScoreboards = computed(() => {
   return props.huddle.scoreboards_display.includes(HuddleScoreboardsDisplay.ReferenceGoals)
 })
