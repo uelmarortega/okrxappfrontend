@@ -102,6 +102,7 @@ import Modal from '@/components/atomic-design/molecules/Modal.vue'
 // relative components
 import WaypointsTable from './components/WaypointsTable/index.vue'
 import GraphicalPresentation from './components/GraphicalPresentation.vue'
+import { sessionStore } from '@/stores/session/session'
 
 const props = defineProps({
   huddle: {
@@ -129,7 +130,8 @@ const form: any = ref(
     waypoints: [],
     kpiable_id: null,
     kpiable_type: "huddle",
-    sort: null
+    sort: null,
+    eager_loads: ['kpiWaypoints']
   })
 )
 
@@ -156,7 +158,7 @@ function show() {
   modal.value.show()
 
   form.value.huddle_id = props.huddle.huddle_id
-  form.value.user_id = huddleUsers.value[0].user_id
+  form.value.user_id = sessionStore().meta?.current_user_id
   form.value.kpiable_id = props.huddle.huddle_id
 
   if (props.kpiLength == 0) {
