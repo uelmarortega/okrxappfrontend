@@ -14,7 +14,7 @@
       <Group class="mb-3 border-b" :readOnly="isDatePassed" :limit="3" :huddleUser="huddleUser" :currentDate="currentDate"
         priority="top-3" label="Top Commitments" :taskPriorities="taskPriorities" />
 
-      <ClearAPath :taskPriorities="taskPriorities" :readOnly="isDatePassed" />
+      <ClearAPath :huddleUser="huddleUser" :taskPriorities="taskPriorities" :readOnly="isDatePassed" />
     </div>
     <div v-else class="animate-pulse space-y-6">
       <div class="mb-3 border-b p-3">
