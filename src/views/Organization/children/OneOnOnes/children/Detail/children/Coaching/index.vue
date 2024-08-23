@@ -10,7 +10,7 @@
             </div>
             <div class="mb-3 w-full md:w-1/2 pl-2">
               <Period :oneOnOne="oneOnOne" :form="form" :session="session" @store-session="handleStoreSession"
-                @update-session="handleUpdateSession" />
+                @update-session="handleUpdateSession" :isAcknowledged="isAcknowledged" />
             </div>
           </div>
         </div>
@@ -21,11 +21,11 @@
           <div class="flex flex-wrap">
             <div class="mb-3 w-full md:w-1/2 pr-2">
               <Purpose :form="form" :oneOnOne="oneOnOne" :session="session" @store-session="handleStoreSession"
-                @update-session="handleUpdateSession" />
+                @update-session="handleUpdateSession" :isAcknowledged="isAcknowledged"/>
             </div>
             <div class="mb-3 w-full md:w-1/2 pl-2">
               <ActionItem :form="form" :oneOnOne="oneOnOne" :session="session" @store-session="handleStoreSession"
-                @update-session="handleUpdateSession" />
+                @update-session="handleUpdateSession" :isAcknowledged="isAcknowledged"/>
             </div>
           </div>
         </div>
@@ -44,7 +44,7 @@
 
 
                 <FormInput class="grow" inputClass="text-sm" :form="form" field="employee_movement_form_number"
-                  ref="employee_movement_form_number" @change="submitForm" />
+                  ref="employee_movement_form_number" @change="submitForm" :disabled="isAcknowledged" />
 
                 <div class="text-sm text-danger !mt-1">
                   {{ employeeMovementErrorMessage }}
@@ -64,7 +64,7 @@
           </label>
 
           <FormTextarea :form="form" id="topics_discussed" field="topics_discussed"
-            placeholder="What is our agenda/concern/issue/challenges" @change="submit" resize />
+            placeholder="What is our agenda/concern/issue/challenges" @change="submit" resize :disabled="isAcknowledged"  />
         </div>
       </div>
 
@@ -76,7 +76,7 @@
           </label>
 
           <FormTextarea :form="form" id="desired_results" field="desired_results"
-            placeholder="What do we expect from this session?" @change="submit" resize />
+            placeholder="What do we expect from this session?" @change="submit" resize :disabled="isAcknowledged" />
         </div>
       </div>
 
@@ -89,7 +89,7 @@
 
           <FormTextarea :form="form" id="team_member_response" field="team_member_response"
             placeholder="What are the expectations set by the team member? What is his/her perspective?"
-            @change="submit" resize />
+            @change="submit" resize :disabled="isAcknowledged"  />
         </div>
       </div>
 
@@ -101,16 +101,16 @@
           </label>
 
           <FormTextarea :form="form" id="coach_feedback" field="coach_feedback"
-            placeholder="Comments or feedback from the coach" @change="submit" resize />
+            placeholder="Comments or feedback from the coach" @change="submit" resize :disabled="isAcknowledged" />
         </div>
       </div>
 
       <!-- NEXT SESSION -->
       <NextSession :form="form" :oneOnOne="oneOnOne" :session="session" class="mb-7" @store-session="handleStoreSession"
-        @update-session="handleUpdateSession" />
+        @update-session="handleUpdateSession" :isAcknowledged="isAcknowledged" />
 
       <Agenda :form="form" :oneOnOne="oneOnOne" :session="session" :coachingLog="coachingLog" class="mb-7"
-        v-if="form.set_next_schedule" @store-session="handleStoreSession" @update-session="handleUpdateSession" />
+        v-if="form.set_next_schedule" @store-session="handleStoreSession" @update-session="handleUpdateSession" :isAcknowledged="isAcknowledged" />
 
       <!-- ACKNOWLEDGEMENT -->
       <Acknowledgement :form="form" :oneOnOne="oneOnOne" :coachingLog="coachingLog" :session="session" class="mb-7"
@@ -232,8 +232,7 @@ const leaderProfile = computed(() =>
 const memberProfile = computed(() =>
   userStore().entries.find((i: any) => i.user_id == oneOnOneUsers.value.find((i: any) => i.role == 'member')?.user_id
   )?.profile)
-
-
+ 
 const form = ref(new Form({
   session_id: null,
   organization_id: null,
@@ -392,7 +391,7 @@ function submit() {
 
 onMounted(() => {
   coachingLogStore().listen(oneOnOneUsers.value.find((i: any) => i.role == 'member')?.user_id || 0)
-
+  console.log('coachingLog', coachingLog.value)
   // Autopopulate form with existing data, if available
   if (props.session && coachingLog.value) {
     form.value.fill(coachingLog.value)
