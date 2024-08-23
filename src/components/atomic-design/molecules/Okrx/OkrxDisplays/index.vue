@@ -66,6 +66,9 @@ const props = defineProps({
   dateFilter: {
     type: Object,
     required: false
+  },
+  isDateCoverage: {
+    type: Boolean
   }
 })
 
@@ -88,24 +91,24 @@ const okrxDisplays = computed(() => {
     return matched
   })
   let child_items: number[] = []
-
+  
   okrx_displays = okrx_displays.map((okrx_display: OkrxDisplay) => {
     const children = okrx_displays
-      .map((_okrx_display: OkrxDisplay) => {
-        const okrx = okrxStore().entries.find(
-          (okrx) => okrx.okrx_id === _okrx_display.okrx_id
-        )
-
-        if (okrx?.parent_id === okrx_display.okrx_id) {
-          child_items.push(_okrx_display.okrx_display_id)
-          return {
-            ..._okrx_display,
-            okrx: okrx
-          }
+    .map((_okrx_display: OkrxDisplay) => {
+      const okrx = okrxStore().entries.find(
+        (okrx) => okrx.okrx_id === _okrx_display.okrx_id
+      )
+      
+      if (okrx?.parent_id === okrx_display.okrx_id) {
+        child_items.push(_okrx_display.okrx_display_id)
+        return {
+          ..._okrx_display,
+          okrx: okrx
         }
-      })
-      .filter((i) => i !== undefined)
-      .sort((a: any, b: any) => a.order - b.order)
+      }
+    })
+    .filter((i) => i !== undefined)
+    .sort((a: any, b: any) => a.order - b.order)
 
     return {
       ...okrx_display,
@@ -113,13 +116,13 @@ const okrxDisplays = computed(() => {
       children
     } as OkrxDisplay
   })
-
+  
   return okrx_displays
-    .filter((okrx_display: OkrxDisplay) => {
-      // @ts-ignore
-      return child_items.indexOf(okrx_display.okrx_display_id) === -1
-    })
-    .sort((a, b) => a.order - b.order)
+  .filter((okrx_display: OkrxDisplay) => {
+    // @ts-ignore
+    return child_items.indexOf(okrx_display.okrx_display_id) === -1
+  })
+  .sort((a, b) => a.order - b.order)
 })
 
 // methods
@@ -139,7 +142,7 @@ function fetch() {
     not_paginated: true,
   };
 
-  if (props.dateFilter && props.dateFilter.set_date_coverage) {
+  if (props.dateFilter && props.isDateCoverage) {
     const fromDate = parseISO(props.dateFilter.date_range.from);
     const toDate = parseISO(props.dateFilter.date_range.to);
     // @ts-ignore
@@ -181,8 +184,8 @@ watch(
   () => props.dateFilter,
   async (newVal) => {
     if (newVal) {
-      await okrxStore().clear();
-      await okrxDisplayStore().clear();
+      // await okrxStore().clear();
+      // await okrxDisplayStore().clear();
       fetch();
     }
   },
