@@ -47,11 +47,11 @@
                 Data metrics that can be measured and reported in a table or graphical format.
               </div>
               <div class="ml-auto">
-                <button class="p-0 px-1" @click="currentView = 'table'"
+                <button v-tippy="'Table View'" type="button" class="p-0 px-1" @click="currentView = 'table'"
                   :class="{ 'text-primary': currentView == 'table' }">
                   <Fa :icon="['fal', 'table']"></Fa>
                 </button>
-                <button class="p-0 px-1" @click="currentView = 'graph'"
+                <button v-tippy="'Graph View'" type="button" class="p-0 px-1" @click="currentView = 'graph'"
                   :class="{ 'text-primary': currentView == 'graph' }">
                   <Fa :icon="['fal', 'chart-line']"></Fa>
                 </button>
