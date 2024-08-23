@@ -1,7 +1,7 @@
 <template>
   <div ref="tagInputRef"
     class="relative border-2 border-gray-200 p-0.5 flex flex-wrap items-center rounded-md min-h-[40px]"
-    :class="{ 'bg-gray-100': disabled }">
+    :class="{ 'bg-gray-100': disabled }" @click="focusInput">
     <ul class="flex flex-wrap gap-1 list-none w-[93%]">
       <li
         class="flex items-center px-2.5 py-2 bg-gray-200 font-medium text-gray-800 text-sm rounded-md leading-none select-none"
@@ -129,6 +129,13 @@ function filterSuggestions() {
     isDropdownOpen.value = true;
   } else {
     isDropdownOpen.value = false;
+  }
+}
+
+function focusInput() {
+  if (!props.disabled && inputRef.value) {
+    inputRef.value.focus();
+    isDropdownOpen.value = true;
   }
 }
 
