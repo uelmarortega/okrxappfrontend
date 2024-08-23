@@ -72,7 +72,10 @@
             <button type="button"
               class="px-5 py-1.5 rounded-md text-white text-sm bg-blue-500 hover:bg-blue-800 disabled:bg-gray-300"
               :disabled="isDisabled" @click="save">
-              Save
+              <span class="flex items-center gap-2">
+                <spinner v-if="form.busy" />
+                Save
+              </span>
             </button>
           </div>
         </div>
@@ -87,7 +90,7 @@ import Modal from '@/components/atomic-design/molecules/Modal.vue'
 import TagInput from '@/components/atomic-design/molecules/TagInput.vue'
 import Select from '@/components/atomic-design/atoms/Select.vue'
 import Radio from '@/components/atomic-design/atoms/Radio.vue'
-import { Alert } from 'flowbite-vue'
+import { Alert, Spinner } from 'flowbite-vue'
 
 //utils
 import { ref, computed } from 'vue'
@@ -98,7 +101,7 @@ import { huddleUserStore } from '@/stores/huddle/huddle_user'
 
 //types
 import { type Huddle } from '@/types/Huddle/Huddle'
-import { type HuddleUser } from '@/types/Huddle/HuddleUser';
+import { type HuddleUser } from '@/types/Huddle/HuddleUser'
 
 const abortController: any = ref(null)
 const abortController2: any = ref(null)
@@ -176,6 +179,11 @@ function syncHuddles() {
 
     huddleUserStore()
       .patch(huddleUser.value.huddle_user_id, form.value)
+      .then((huddle_user: any) => {
+        if (huddle_user.is_synched === false) {
+          selectedHuddles.value = []
+        }
+      })
       .finally(() => hide())
   }
 }
@@ -211,7 +219,8 @@ function getAvailableHuddles() {
         eager_loads: ['huddleUsers'],
         user_id: huddleUser.value?.user_id,
         exceptions: [huddleUser.value?.huddle_id],
-        except_observer: true
+        except_observer: true,
+        not_paginated: true
       },
       abort_controller: abortController.value
     })
