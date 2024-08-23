@@ -64,7 +64,7 @@ const tasks = computed(() => {
         _tasks.push(task)
       }
     })
-  console.log('tasks', _tasks)
+
   return _tasks
 })
 const taskLinks = computed(() => taskLinkStore().entries.filter(task_link => tasks.value.find(task => task.task_id === task_link.task_id) != null))
