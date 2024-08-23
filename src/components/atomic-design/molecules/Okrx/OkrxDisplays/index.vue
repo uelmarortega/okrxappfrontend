@@ -184,8 +184,6 @@ watch(
   () => props.dateFilter,
   async (newVal) => {
     if (newVal) {
-      // await okrxStore().clear();
-      // await okrxDisplayStore().clear();
       fetch();
     }
   },
