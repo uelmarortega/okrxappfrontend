@@ -24,6 +24,7 @@ import { taskLinkStore } from '@/stores/task/task_link';
 // custom types
 import type { TaskPriority } from '@/types/Task/TaskPriority';
 import type { Task } from '@/types/Task/Task';
+import type { HuddleUser } from '@/types/Huddle/HuddleUser'
 
 // common components
 import RoadBlockVue from '@/components/atomic-design/atoms/icons/huddle/RoadBlock.vue';
@@ -35,6 +36,10 @@ const props = defineProps({
     type: Array as PropType<TaskPriority[]>,
     required: true
   },
+  huddleUser: {
+    type: Object as PropType<HuddleUser>,
+    required: true
+  },
   readOnly: {
     type: Boolean
   }
@@ -43,13 +48,23 @@ const props = defineProps({
 // computed
 const tasks = computed(() => {
   let _tasks: Task[] = []
-  props.taskPriorities.map(i => {
-    const task = taskStore().entries.find(task => task.task_id === i.task_id)
-    if (task) {
-      _tasks.push(task)
-    }
-  })
 
+  let taskPriorities = props.taskPriorities
+
+  if (props.huddleUser.task_priority_format === 'top-3') {
+    taskPriorities = taskPriorities.filter(t => t.priority === 'top-3')
+  } else {
+    taskPriorities = taskPriorities.filter(t => t.priority !== 'top-3')
+  }
+
+  taskPriorities
+    .map(i => {
+      const task = taskStore().entries.find(task => task.task_id === i.task_id)
+      if (task) {
+        _tasks.push(task)
+      }
+    })
+  console.log('tasks', _tasks)
   return _tasks
 })
 const taskLinks = computed(() => taskLinkStore().entries.filter(task_link => tasks.value.find(task => task.task_id === task_link.task_id) != null))
