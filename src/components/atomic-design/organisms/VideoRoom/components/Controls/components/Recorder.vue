@@ -49,6 +49,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { computed, onMounted, ref } from 'vue';
+import Swal from 'sweetalert2'
 
 // composables
 import useSessionRecorder from '@/composables/pinia/Session/useSessionRecorder';
