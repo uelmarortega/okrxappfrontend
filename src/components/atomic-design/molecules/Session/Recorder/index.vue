@@ -33,9 +33,6 @@
 // npm dependencies
 import { ref, type PropType, onMounted } from 'vue'
 
-// enums
-import Model from '@/enum/modules/Model';
-
 // stores
 import { sessionStore } from '@/stores/session/session'
 
@@ -98,6 +95,7 @@ function fetchSession() {
   sessionStore()
     .get({
       params: {
+        session_id: props.session.session_id,
         sessionable_id: props.actionableId,
         sessionable_type: props.actionableType,
         eager_loads: ["attendances"]

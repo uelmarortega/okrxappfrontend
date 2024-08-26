@@ -1,8 +1,8 @@
 <template>
-  <div v-if="isSelectedMacro" class="py-1">
-    <div v-if="isSelf" class="flex items-start">
+  <div class="py-1">
+    <div class="flex items-start">
       <div class="flex items-center space-x-2">
-        <div class="bg-blue-100 p-1 px-2 text-primary text-sm font-semibold rounded w-[150px]"
+        <div v-if="isSelectedMacro" class="bg-blue-100 p-1 px-2 text-primary text-sm font-semibold rounded w-[150px]"
           v-tippy="`${modularizedMatchedMacroLabel}`">
           <div class="flex space-x-2 items-center justify-center">
             <template v-if="actionableType == Model.Huddle && modularizedMatchedMacroIcon">
@@ -50,71 +50,7 @@
         <div class="interval text-primary text-base font-semibold">
           {{ useDateFormatter().convertSecondsToMinutes(transcription.start) }}
         </div>
-      </div>
-      <div class="!w-full">
-        <div class="flex items-start space-x-2">
-          <div v-if="user" v-tippy="`${user.profile?.full_name}`">
-            <UserAvatar :user="user" class="ml-2" />
-          </div>
-          <div class="bg-gray-100 rounded p-2 text-base text-gray-800 break-words !w-full">
-            {{ transcription.text }}
-          </div>
-        </div>
-        <div class="flex text-sm text-gray-400 justify-end">
-          {{ useDateFormatter().convertTimestampToReadableDate(transcription.timestamp) }}
-        </div>
-      </div>
-    </div>
-    <div v-else class="flex items-start">
-      <div class="flex items-center space-x-2">
-        <div class="bg-blue-100 p-1 px-2 text-primary text-sm font-semibold rounded w-[150px]"
-          v-tippy="`${modularizedMatchedMacroLabel}`">
-          <div class="flex space-x-2 items-center justify-center">
-            <template v-if="actionableType == Model.Huddle && modularizedMatchedMacroIcon">
-              <TaskPriority class="primary" width="14" v-if="huddlePriority" />
-              <OKRx isActive width="14" v-if="huddleOKRx" />
-              <PowerMoveNormal class="primary" width="14" v-if="huddlePowerMoves" />
-              <KpiNormal isActive width="14" v-if="huddleKPI" />
-              <Fa :icon="['fas', 'clock']" class="text-base primary" v-if="huddleHistory" />
-            </template>
-            <template v-else-if="actionableType == Model.OneOnOne && modularizedMatchedMacroIcon">
-              <Fa :icon="['fal', 'video']" class="text-base primary" v-if="oneOnOneMain" />
-              <Fa :icon="['fal', 'user-check']" class="text-base primary" v-if="oneOnOneCheckIn" />
-              <Fa :icon="['fal', 'circle-o']" class="text-base primary" v-if="oneOnOneAgendas" />
-              <Fa :icon="['fal', 'hand-point-up']" class="text-base primary" v-if="oneOnOneActionItems" />
-              <RetroStatisticActive :width="14" v-if="oneOnOneRetrospectiveStats" />
-              <HistoryActive :width="14" v-if="oneOnOneHistories" />
-              <CoachingActive :width="14" v-if="oneOnOneCoaching" />
-              <FrameworkActive :width="14" v-if="oneOnOneFrameworks" />
-              <TaskPriority class="primary" :width="14" v-if="oneOnOneTaskPriorities" />
-              <OKRx isActive :width="14" v-if="oneOnOneOKRx" />
-              <Teramind isActive :width="14" v-if="oneOnOneTeramind" />
-            </template>
-            <template v-else-if="actionableType == Model.WinWinReport && modularizedMatchedMacroIcon">
-              <HuddleIcon isActive
-                :class="winWinReportHuddleStatistics ? (winWinReportHuddleStatistics ? 'primary' : 'white') : 'gray-dark'"
-                :width="14" v-if="winWinReportHuddleStatistics" />
-              <OKRx isActive :width="14" v-if="winWinReportOKRx" />
-              <TsdFeedback isActive :width="14" v-if="winWinReportTsdFeedback" />
-              <CallToActionIcon isActive :width="14" v-if="winWinReportActionItems" />
-              <DesignFutureIcon isActive :width="14" v-if="winWinReportDesignedFuture" />
-              <RetroStatisticActive :width="14" v-if="winWinReportRetrospectiveStats" />
-              <OneOnOneStatisticActive :width="14" v-if="oneOnOneRetrospectiveStats" />
-              <WinWinAgreementIcon :width="14" v-if="winWinReportOneOnOneStats" />
-              <Teramind isActive :width="14" v-if="winWinReportTeramind" />
-            </template>
-            <template v-else-if="actionableType == Model.Retrospective && modularizedMatchedMacroIcon">
-              <Introduction class="primary" :width="20" :height="20" v-if="retrospectiveIntroduction" />
-              <ActionItem class="primary" :width="14" v-if="retrospectiveActionItems" />
-              <RetroEntry class="primary" :width="16" :height="15" v-if="retrospectiveEntries" />
-              <Vote class="primary" :width="16" v-if="retrospectiveVoting" />
-            </template>
-            <div class="text-ellipsis whitespace-nowrap overflow-hidden">{{ modularizedMatchedMacroLabel }}</div>
-          </div>
-        </div>
-        <div class="interval text-primary text-base font-semibold">
-          {{ useDateFormatter().convertSecondsToMinutes(transcription.start) }}
-        </div>
+        {{ transcription.noSpeechProb }}
       </div>
       <div class="!w-full">
         <div class="flex items-start space-x-2">
@@ -144,7 +80,6 @@ import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 import Model from '@/enum/modules/Model';
 
 // stores
-import { authStore } from '@/stores/auth';
 import { userStore } from '@/stores/user';
 
 // types
@@ -191,6 +126,7 @@ interface Transcript {
   end: number;
   user_id: number;
   text: string;
+  noSpeechProb: number;
 }
 
 interface MacroEvent {
@@ -259,23 +195,27 @@ const reportOutsWins = ref(false);
 const reportOutsOKRx = ref(false);
 const reportOutsKPIs = ref(false);
 
-const isSelf = computed(() => props.transcription.user_id == authStore().user?.user_id);
 const user = computed(() => userStore().entries.find(i => i.user_id == props.transcription.user_id));
 
 const matchedMacro = computed(() => {
   if (props.sessionMacro) {
     const transcriptTimestampMs = props.transcription.timestamp * 1000;
 
-    const matchingMacro = props.sessionMacro
-      ?.filter(macro => macro.timestamp <= transcriptTimestampMs)
-      ?.reduce((prev, current) => {
-        return transcriptTimestampMs - current.timestamp <
-          transcriptTimestampMs - prev.timestamp
-          ? current
-          : prev;
-      }); // Initial value for reduce
+    try {
 
-    return matchingMacro ? matchingMacro.macro : null;
+      const matchingMacro = props.sessionMacro
+        ?.filter(macro => macro.timestamp <= transcriptTimestampMs)
+        ?.reduce((prev, current) => {
+          return transcriptTimestampMs - current.timestamp <
+            transcriptTimestampMs - prev.timestamp
+            ? current
+            : prev;
+        }); // Initial value for reduce
+
+      return matchingMacro ? matchingMacro.macro : null;
+    } catch (error) {
+      // 
+    }
   }
   return null;
 });

@@ -29,7 +29,7 @@
         <template #content>
           <div class="pt-2 w-[180px]">
             <div class="mb-2">
-              <div v-for="(  item, index  ) in   baseStaticFilter  " :key="index">
+              <div v-for="(  item, index  ) in baseStaticFilter  " :key="index">
                 <div class="px-3 mt-1" v-tippy="{ content: item.name, placement: 'right' }">
                   <div class="flex items-center text-sm">
                     <input class="border border-gray-400 rounded-sm mr-3" type="checkbox" :checked="isSelected(item)"
@@ -269,17 +269,26 @@ const noTranscriptsFound = ref(false);
 const sessionAttendances = computed(() => sessionAttendanceStore().entries.filter(i => i.is_present && i.session_id === props.session.session_id))
 const transcriptionItems = computed(() => {
   const transcriptions: any[] = [];
-  let lastEndTime = 0; // Variable to store the end time of the last segment
+  let last_segment: any = null;
+  let start_timestamp_in_seconds = 0
 
   // First, flatten and gather all segments with their associated timestamps
   sessionAttendances.value.forEach((attendance) => {
     attendance.transcription?.forEach((transcription) => {
+
+      if (start_timestamp_in_seconds === 0) {
+        start_timestamp_in_seconds = transcription.timestamp / 1000
+      }
+
       transcription.segments.forEach((segment: any) => {
         if (segment.text === '' || segment.text === ' ...') return;
 
         transcriptions.push({
           user_id: attendance.user_id,
-          timestamp: parseInt(transcription.timestamp), // Keep timestamp as it is for sorting
+          timestamp: (parseInt(transcription.timestamp) / 1000) + parseFloat(segment.end), // Keep timestamp as it is for sorting
+          start_timestamp_in_seconds: parseInt(transcription.timestamp) / 1000,
+          end_timestamp_in_seconds: (parseInt(transcription.timestamp) / 1000) + transcription.duration,
+          recording_duration_in_seconds: transcription.duration,
           originalSegment: segment, // Keep original segment data for later processing
         });
       });
@@ -292,24 +301,48 @@ const transcriptionItems = computed(() => {
   // Process the sorted segments to adjust start and end times
   const accumulatedTranscriptions: any[] = transcriptions.map((item) => {
     const segment = item.originalSegment;
+    let start = segment.start
+    let end = segment.end
 
-    // Adjust the start time for the segment based on the last end time
-    const adjustedStart = lastEndTime;
-
-    // Adjust the end time for the segment based on the adjusted start time and segment's duration
-    const adjustedEnd = adjustedStart + (segment.end - segment.start);
+    if (last_segment) {
+      if (last_segment.end_timestamp_in_seconds < item.start_timestamp_in_seconds) {
+        var segment_end_timestamp = last_segment.start_timestamp_in_seconds + parseFloat(last_segment.original_segment.end)
+        var last_end_gap = last_segment.end_timestamp_in_seconds - segment_end_timestamp
+        start = start + last_end_gap + last_segment.end
+        end = end + last_end_gap + last_segment.end
+        if (item.user_id == 2025) {
+          console.log('Kenny if =====', item, last_segment)
+          console.log('segment_end_timestamp', segment_end_timestamp)
+          console.log('last_end_gap', last_end_gap)
+          console.log('last_segment.original_segment.end', last_segment.end)
+          console.log('start', start)
+          console.log('end', end)
+        }
+      } else {
+        var start_timestamp_gap = item.start_timestamp_in_seconds - last_segment.start_timestamp_in_seconds
+        var last_segment_timestamp_gap = last_segment.start - last_segment.original_segment.start
+        start = start + last_segment_timestamp_gap + start_timestamp_gap
+        end = end + last_segment_timestamp_gap + start_timestamp_gap
+        
+        if (item.user_id == 2025) {
+          console.log('Kenny else =====', item)
+        }
+      }
+    }
 
     // Create the adjusted segment with updated timestamps
     const adjustedSegment = {
       user_id: item.user_id,
-      timestamp: (item.timestamp / 1000) + adjustedEnd,
+      timestamp: item.timestamp,
       ...segment,
-      start: adjustedStart,
-      end: adjustedEnd,
+      start: start,
+      end: end,
+      original_segment: segment,
+      start_timestamp_in_seconds: item.start_timestamp_in_seconds,
+      end_timestamp_in_seconds: item.end_timestamp_in_seconds,
     };
 
-    // Update lastEndTime to be the end of the current segment
-    lastEndTime = adjustedEnd;
+    last_segment = adjustedSegment
 
     return adjustedSegment;
   });

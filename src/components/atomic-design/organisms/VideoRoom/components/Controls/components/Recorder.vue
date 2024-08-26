@@ -4,10 +4,7 @@
       v-tippy="{ content: recordingBtnTooltip }"
       class="w-[40px] p-2 focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center"
       :class="recordingBtnColor">
-      <div class="flex">
         <Fa :icon="['fas', 'record-vinyl']" />
-        <div class="!text-[10px] absolute top-1 ml-[15px]">Beta version</div>
-      </div>
     </button>
     <button
       v-else-if="recordingStatus == SessionRecordingStatus.Paused || recordingStatus == SessionRecordingStatus.Recording"
@@ -49,6 +46,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { computed, onMounted, ref } from 'vue';
+import Swal from 'sweetalert2'
 
 // composables
 import useSessionRecorder from '@/composables/pinia/Session/useSessionRecorder';
@@ -89,7 +87,7 @@ const recordingBtnColor = computed(() => {
 const recordingBtnTooltip = computed(() => {
   switch (recordingStatus.value) {
     case 'pending':
-      return 'Start Recording';
+      return 'Start Recording (Beta)';
     case 'recording':
       return isAllowedToRecord.value ? 'Recording in progress (Click to stop)' : `${currentRecorder.value?.profile?.first_name} is recording this call`;
     case 'requesting':
