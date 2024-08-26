@@ -191,14 +191,18 @@ export const sessionRecorderStore = defineStore('session_recorder', () => {
             // merge remote stream audio
             videoRoomStore().webrtc?.remoteFeeds.map((remote_feed) => {
               if (remote_feed.type == RemoteFeedType.Audio && remote_feed.stream) {
-                videoStreamMerger.value.addStream(remote_feed.stream, {})
+                const _stream = remote_feed.stream.clone()
+                console.log('merge remote audio1 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++', _stream)
+                videoStreamMerger.value.addStream(_stream, {})
               }
             })
 
             videoRoomStore().webrtc?.on('audioAvailable', (remote_feed: RemoteFeed) => {
+              console.log(remote_feed)
               if (remote_feed.type == RemoteFeedType.Audio && remote_feed.stream) {
-                console.log('merge remote audio1', remote_feed)
-                videoStreamMerger.value.addStream(remote_feed.stream, {})
+                const _stream = remote_feed.stream.clone()
+                console.log('merge remote audio1 =============================================================================================================================================', _stream)
+                videoStreamMerger.value.addStream(_stream, {})
               }
             })
           }
@@ -299,10 +303,6 @@ export const sessionRecorderStore = defineStore('session_recorder', () => {
     ) {
       const _stream = videoRoomStore().webrtc?.mainHandle.audioStream?.merger?.result
       videoStreamMerger.value.addStream(_stream, {})
-
-      if (originalAudioStream.value) {
-        videoStreamMerger.value.removeStream(originalAudioStream.value)
-      }
 
       originalAudioStream.value = _stream
     }
