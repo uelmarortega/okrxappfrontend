@@ -473,7 +473,7 @@ library.add(
   faFileSignature,
   faSignatureSlashSolid,
   faSignature,
-  faBarsFilter
+  faBarsFilter,
   faRotate,
   faCircleXmark,
 )
