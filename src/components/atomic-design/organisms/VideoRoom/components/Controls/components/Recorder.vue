@@ -1,26 +1,26 @@
 <template>
   <div>
-    <button v-if="recordingStatus == SessionRecordingStatus.Pending" @click="toggleRecord"
-      v-tippy="{ content: recordingBtnTooltip }"
-      class="w-[40px] p-2 focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center"
+    <button :disabled="sessionRecorderStore().isLoading" v-if="recordingStatus == SessionRecordingStatus.Pending"
+      @click="toggleRecord" v-tippy="{ content: recordingBtnTooltip }"
+      class="active:opacity-75 w-[40px] p-2 focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center"
       :class="recordingBtnColor">
-        <Fa :icon="['fas', 'record-vinyl']" />
+      <Fa :icon="['fas', 'record-vinyl']" />
     </button>
-    <button
+    <button :disabled="sessionRecorderStore().isLoading"
       v-else-if="recordingStatus == SessionRecordingStatus.Paused || recordingStatus == SessionRecordingStatus.Recording"
       @click="toggleRecord" v-tippy="{ content: 'Stop Recording' }"
-      class="text-danger w-[40px] p-2 focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center">
+      class="active:opacity-75 text-danger w-[40px] p-2 focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center">
       <Fa :icon="['fas', 'circle']" />
     </button>
 
-    <button v-show="recordingStatus == SessionRecordingStatus.Paused" @click="togglePauseContinue"
-      v-tippy="{ content: 'Continue Recording' }"
-      class="text-white w-[40px] p-2 focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center">
+    <button :disabled="sessionRecorderStore().isLoading" v-show="recordingStatus == SessionRecordingStatus.Paused"
+      @click="togglePauseContinue" v-tippy="{ content: 'Continue Recording' }"
+      class="active:opacity-75 text-white w-[40px] p-2 focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center">
       <Fa :icon="['fal', 'circle-play']" />
     </button>
-    <button v-show="recordingStatus == SessionRecordingStatus.Recording" @click="togglePauseContinue"
-      v-tippy="{ content: 'Pause Recording' }"
-      class="text-white w-[40px] p-2 focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center">
+    <button :disabled="sessionRecorderStore().isLoading" v-show="recordingStatus == SessionRecordingStatus.Recording"
+      @click="togglePauseContinue" v-tippy="{ content: 'Pause Recording' }"
+      class="active:opacity-75 text-white w-[40px] p-2 focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center">
       <Fa :icon="['fas', 'pause']" />
     </button>
 
