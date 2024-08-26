@@ -33,9 +33,6 @@
 // npm dependencies
 import { ref, type PropType, onMounted } from 'vue'
 
-// enums
-import Model from '@/enum/modules/Model';
-
 // stores
 import { sessionStore } from '@/stores/session/session'
 

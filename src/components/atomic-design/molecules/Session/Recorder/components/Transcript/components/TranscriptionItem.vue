@@ -80,7 +80,6 @@ import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 import Model from '@/enum/modules/Model';
 
 // stores
-import { authStore } from '@/stores/auth';
 import { userStore } from '@/stores/user';
 
 // types
@@ -214,7 +213,9 @@ const matchedMacro = computed(() => {
         }); // Initial value for reduce
 
       return matchingMacro ? matchingMacro.macro : null;
-    } catch (error) { }
+    } catch (error) {
+      // 
+    }
   }
   return null;
 });
