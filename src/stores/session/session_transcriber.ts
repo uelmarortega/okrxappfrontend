@@ -71,7 +71,7 @@ export const sessionTranscriberStore = defineStore('session_transcriber', () => 
             }--audio-recording_chunk_${new Date().getTime()}.ogg`
             const should_chunk =
               videoRoomStore().webrtc?.mainHandle?.soundMeter?.isSpeaking ||
-              new Date().getTime() - last_spoken_timestamp <= 5000
+              new Date().getTime() - last_spoken_timestamp <= (recording_interval_in_seconds + 1) * 1000
 
             if (!should_chunk) {
               recordingGroupName.value = new Date().getTime()
@@ -126,7 +126,7 @@ export const sessionTranscriberStore = defineStore('session_transcriber', () => 
           }
         })
       }
-    }, 1000 * 3)
+    }, 1000 * recording_interval_in_seconds)
   }
 
   function addRecordingChunk(chunk: any) {
