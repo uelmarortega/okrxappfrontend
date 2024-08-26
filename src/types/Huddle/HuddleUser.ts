@@ -13,8 +13,8 @@ type HuddleUser = {
   report_minutes: number
   order: number
 
-  is_synched: string
-  synched_huddle_ids: boolean
+  is_synched: boolean
+  synched_huddle_ids: []
 
   user: User
 }

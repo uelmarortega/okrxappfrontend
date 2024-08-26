@@ -1,5 +1,8 @@
 <template>
-  <div class="min-h-full">
+  <div v-if="isNotSupported">
+    Currently only supports the 1-3-5 model. Please change to 1-3-5 model
+  </div>
+  <div v-else class="min-h-full">
     <div class="flex week-days">
       <PreviousWeekBtn @navigate="navigateToPreviousWeek" />
       <Day class="flex-1" @navigate="navigateToNexWeek" v-for="day in weekDays" :date="day" :key="day.getTime()" />
@@ -27,6 +30,7 @@ import type { Huddle } from '@/types/Huddle/Huddle';
 
 // stores
 import { taskPriorityStore } from '@/stores/task/task_priority';
+import { huddleUserStore } from '@/stores/huddle/huddle_user'
 
 // relative components
 import Day from './components/Day.vue';
@@ -53,6 +57,18 @@ const weekDays = computed(() => {
     days.push(addDays(taskPriorityStore().currentWeek, i));
   }
   return days
+})
+
+const huddleUser = computed(() => {
+  return huddleUserStore().entries.find((h) => h.huddle_id === props.huddle.huddle_id && h.user_id === props.userId)
+})
+
+const isNotSupported = computed(() => {
+  if ( huddleUser.value?.task_priority_format) {
+    return huddleUser.value?.task_priority_format === 'top-3'
+  }
+
+  return props.huddle.task_priority_format === 'top-3'
 })
 
 let abortController: AbortController | null = null
