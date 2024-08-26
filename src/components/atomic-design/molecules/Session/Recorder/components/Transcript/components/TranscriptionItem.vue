@@ -50,7 +50,6 @@
         <div class="interval text-primary text-base font-semibold">
           {{ useDateFormatter().convertSecondsToMinutes(transcription.start) }}
         </div>
-        {{ transcription.noSpeechProb }}
       </div>
       <div class="!w-full">
         <div class="flex items-start space-x-2">
