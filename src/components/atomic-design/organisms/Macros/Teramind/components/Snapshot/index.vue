@@ -6,8 +6,9 @@
       </div>
     </div>
 
-    <Snapshot :oneOnOne="oneOnOne" :form="form" :activities="activities" :perDayProductivities="perDayProductivities"
-      :oneOnOneUser="member" :isLoading="isLoading" v-if="perDayProductivities.length !== 0" />
+    <Snapshot :actionableData="actionableData" :form="form" :activities="activities"
+      :perDayProductivities="perDayProductivities" :user="user" :isLoading="isLoading"
+      v-if="perDayProductivities.length !== 0" />
     <div v-else-if="perDayProductivities.length === 0 && !isLoaded"
       class="text-gray-500 pt-4 flex items-center justify-center">
       <div class="mx-auto p-4">
@@ -29,17 +30,28 @@ import { ref, computed, type PropType, watch } from 'vue'
 // stores
 import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
 import { productivityStore } from '@/stores/teramind/productivity'
+import { userStore } from '@/stores/user'
+
+// enums
+import Model from '@/enum/modules/Model';
 
 // types
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
+import type { WinWinReport } from '@/types/WinWinReport/WinWinReport'
 
 // relative components
 import Snapshot from './components/List/index.vue'
 
+type ActionableData = OneOnOne | WinWinReport
+
 const props = defineProps({
-  oneOnOne: {
-    type: Object as PropType<OneOnOne>,
+  actionableData: {
+    type: Object as PropType<ActionableData>,
+    required: true
+  },
+  actionableType: {
+    type: String,
     required: true
   },
   form: {
@@ -57,14 +69,31 @@ const props = defineProps({
 
 const perDayProductivities = ref([])
 
-const oneOnOneUsers = computed(() =>
-  oneOnOneUserStore().entries.filter(
-    (entry: OneOnOneUser) => entry.one_on_one_id === props.oneOnOne.one_on_one_id
-  )
-)
+const oneOnOneUsers = computed<OneOnOneUser[]>(() => {
+  if (props.actionableType === Model.OneOnOne) {
+    // 1:1
+    return oneOnOneUserStore().entries.filter(
+      (entry: OneOnOneUser) => entry.one_on_one_id === props.actionableData?.one_on_one_id
+    );
+  }
+  return []; // Fallback if actionableType is not OneOnOne
+});
 
 
 const member = computed(() => oneOnOneUsers.value?.find((entry: any) => entry.role === 'member'))
+const user = computed(() => {
+  // 1:1
+  if (props.actionableType === Model.OneOnOne) {
+    // @ts-ignore
+    return userStore().entries.find((i: any) => i.user_id == member?.value.user_id)
+  } else {
+    // win:win
+    // @ts-ignore
+    return userStore().entries.find((i: any) => i.user_id == props.actionableData?.user_id)
+  }
+}
+)
+
 const isLoaded = ref(false)
 
 function fetchPerDayProductivity() {

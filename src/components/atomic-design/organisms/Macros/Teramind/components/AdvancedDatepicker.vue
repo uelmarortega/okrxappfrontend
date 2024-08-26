@@ -98,12 +98,22 @@ import { onClickOutside } from '@vueuse/core'
 import { Button, Spinner } from 'flowbite-vue'
 import Cookies from 'js-cookie'
 
+// enums
+import Model from '@/enum/modules/Model';
+
 // types
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
+import type { WinWinReport } from '@/types/WinWinReport/WinWinReport'
+
+type ActionableData = OneOnOne | WinWinReport
 
 const props = defineProps({
-  oneOnOne: {
-    type: Object as PropType<OneOnOne>,
+  actionableData: {
+    type: Object as PropType<ActionableData>,
+    required: true
+  },
+  actionableType: {
+    type: String,
     required: true
   },
   form: {
@@ -232,13 +242,24 @@ const discard = () => {
   setView(cookieTeramindRange.value)
 };
 
+const modelIdListener = computed(() => {
+  // 1:1
+  if (props.actionableType === Model.OneOnOne) {
+    return props.actionableData?.one_on_one_id
+  } else {
+    // win:win
+    // @ts-ignore
+    return props.actionableData?.win_win_report_id
+  }
+})
+
 const apply = () => {
   isOpen.value = false;
   emit('applied')
 
   isLabelLoad.value = true;
   setTimeout(() => {
-    Cookies.set(`teramind_range_type_id_${props.oneOnOne.one_on_one_id}`, view.value, { expires: 365 })
+    Cookies.set(`teramind_range_type_id_${modelIdListener.value}_${props.actionableType}`, view.value, { expires: 365 })
     cookieTeramindRange.value = view.value
   }, 100);
 
@@ -251,7 +272,7 @@ const apply = () => {
 
 function setCustomDate() {
   view.value = 'range'
-  Cookies.set(`teramind_range_type_id_${props.oneOnOne.one_on_one_id}`, 'range', { expires: 365 })
+  Cookies.set(`teramind_range_type_id_${modelIdListener.value}_${props.actionableType}`, 'range', { expires: 365 })
   // range.value.end = new Date()
 }
 
@@ -262,14 +283,14 @@ function formattedDate(dateString: any) {
 
 onMounted(() => {
 
-  const teramindRangeType = Cookies.get(`teramind_range_type_id_${props.oneOnOne.one_on_one_id}`);
+  const teramindRangeType = Cookies.get(`teramind_range_type_id_${modelIdListener.value}_${props.actionableType}`);
   cookieTeramindRange.value = teramindRangeType ?? null;
 
   if (cookieTeramindRange.value !== null) {
     setView(cookieTeramindRange.value);
   } else {
     setView('this-week') // ensure the default is this-week
-    Cookies.set(`teramind_range_type_id_${props.oneOnOne.one_on_one_id}`, 'this-week', { expires: 365 })
+    Cookies.set(`teramind_range_type_id_${modelIdListener.value}_${props.actionableType}`, 'this-week', { expires: 365 })
   }
 })
 

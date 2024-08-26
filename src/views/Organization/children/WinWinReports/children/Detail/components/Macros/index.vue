@@ -107,6 +107,20 @@
             class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :width="25" />
         </a>
       </router-link>
+
+
+      <router-link :to="{ name: 'win_win_report.teramind' }" custom v-slot="{ route, isActive, href, navigate }">
+        <a v-tippy="{ content: 'Teramind', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2"
+          :href="href" @click="(evt) => {
+        navigate(evt)
+        macroControl.updateCurrentPage(route.name)
+      }
+        " :class="macroControl.getClass(route.name)">
+          <Teramind :is-active="isActive" class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]"
+            width="20" />
+        </a>
+      </router-link>
+
       <div class="border-t" v-if="winWinReport.status === 'completed'"></div>
 
       <router-link :to="{ name: 'win_win_report.export_preview' }" custom v-slot="{ href, navigate }"
@@ -148,6 +162,7 @@ import RetroStatisticInActive from '@/components/atomic-design/atoms/icons/retro
 import WinWinAgreementIcon from '@/components/atomic-design/atoms/icons/winWinReport/WinWinAgreementIcon.vue'
 import CallToActionIcon from '@/components/atomic-design/atoms/icons/macro/CallToAction.vue'
 import DesignFutureIcon from '@/components/atomic-design/atoms/icons/macro/DesignFuture.vue'
+import Teramind from '@/components/atomic-design/atoms/icons/oneOnOne/teramind.vue'
 
 // relative components
 import WidgetContainer from './components/WidgetContainer/index.vue'
