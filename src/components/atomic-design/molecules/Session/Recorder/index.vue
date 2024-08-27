@@ -2,8 +2,7 @@
 
   <div class="container">
     <!-- video playback -->
-    <VideoPlayback :videoUrl="session?.video_recording_url" :actionableData="actionableData"
-      :actionable-type="actionableType" :session="session" :is-modal="isModal" />
+    <VideoPlayback :videoUrl="session?.video_recording_url" :session="session" :is-modal="isModal" />
 
     <!-- menu -->
     <div class="line-nav flex border-b relative my-5">
@@ -13,7 +12,38 @@
         <Fa :icon="item.icon" class="text-gray-400 mr-1" :class="[{ 'text-primary': view === item.view }]" />
         {{ item.label }}
       </div>
-      <div class="!text-[10px] font-semibold !mt-2">Beta version</div>
+      <div class="!text-[10px] font-semibold !mt-2">Beta</div>
+    </div>
+
+    <div class="bg-amber-100 p-4 rounded">
+      <div class="flex">
+        <div class="mr-3">
+          <Fa :icon="['fal', 'triangle-exclamation']" class="text-amber-500" />
+        </div>
+        <div>
+          <div class="text-amber-900 font-semibold mb-4">
+            Disclaimer: Session Recorder and Transcription Feature (Beta)
+          </div>
+          <div class="text-amber-700">
+            Thank you for using our Session Recorder and Transcription feature, currently in its beta phase. Please note that as this feature is still under development, you may experience the following issues:
+            <span v-if="!isShowMore" class="underline font-semibold cursor-pointer" @click="isShowMore = true">see more</span>
+
+            <div v-if="isShowMore" class="mt-4">
+              <ol  style="list-style: initial; margin: initial; padding: initial;">
+                <li><b>Transcript Accuracy</b>: The transcript generated may not be fully accurate, especially when dealing with specialized jargon, diverse accents, or challenging audio conditions.</li>
+                <li><b>Timestamp Discrepancies</b>: There may be inconsistencies between playback timestamps and the corresponding transcript timestamps.
+                </li>
+                <li><b>Language Limitations</b>: Transcriptions may be incorrect or unavailable for portions of the session conducted in languages other than English, such as Bisaya or Tagalog.</li>
+              </ol>
+
+              <div class="mt-4">
+                We appreciate your understanding as we continue to improve this feature. Your feedback is invaluable in helping us enhance its performance and reliability.
+                <span class="underline font-semibold cursor-pointer" @click="isShowMore = false">see less</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div v-if="isFetchingSession" class="pt-5 w-full">
@@ -22,8 +52,7 @@
 
     <div v-else>
       <!-- transcript -->
-      <Transcript :actionableData="actionableData" :actionableType="actionableType" :session="session"
-        v-if="view === 'transcript'" />
+      <Transcript :session="session" v-if="view === 'transcript'" />
     </div>
 
   </div>
@@ -33,15 +62,7 @@
 // npm dependencies
 import { ref, type PropType, onMounted } from 'vue'
 
-// stores
-import { sessionStore } from '@/stores/session/session'
-
 // types
-import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
-import type { WinWinReport } from '@/types/WinWinReport/WinWinReport'
-import type { Huddle } from '@/types/Huddle/Huddle';
-import type { Retrospective } from '@/types/Retrospective/Retrospective';
-import type { ReportOut } from '@/types/ReportOut/ReportOut';
 import type { Session } from '@/types/Session/Session'
 
 
@@ -49,22 +70,9 @@ import type { Session } from '@/types/Session/Session'
 import VideoPlayback from './components/VideoPlayback.vue'
 import Transcript from './components/Transcript/index.vue'
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
-
-type ActionableData = OneOnOne | WinWinReport | Huddle | Retrospective | ReportOut
-
+import { sessionAttendanceStore } from '@/stores/session/session_attendance'
 
 const props = defineProps({
-  actionableData: {
-    type: Object as PropType<ActionableData>,
-  },
-  actionableId: {
-    type: Number,
-    required: true
-  },
-  actionableType: {
-    type: String,
-    required: true
-  },
   session: {
     type: Object as PropType<Session>,
     required: true
@@ -74,8 +82,7 @@ const props = defineProps({
   }
 })
 
-
-let abortController: AbortController
+const isShowMore = ref(false)
 const isFetchingSession = ref(true)
 const view = ref('transcript')
 const navItems = [
@@ -85,31 +92,21 @@ const navItems = [
 ]
 
 
-function fetchSession() {
+function fetchSessionAttendance() {
   isFetchingSession.value = true
-  if (abortController) {
-    abortController.abort()
-  }
-
-  abortController = new AbortController()
-  sessionStore()
-    .get({
-      params: {
-        session_id: props.session.session_id,
-        sessionable_id: props.actionableId,
-        sessionable_type: props.actionableType,
-        eager_loads: ["attendances"]
-      },
-      abort_controller: abortController,
-      use_fetch_history: true
-    })
+  sessionAttendanceStore().get({
+    params: {
+      session_id: props.session.session_id,
+    },
+    use_fetch_history: true
+  })
     .finally(() => {
       isFetchingSession.value = false
     })
 }
 
 onMounted(() => {
-  fetchSession()
+  fetchSessionAttendance()
 })
 
 </script>

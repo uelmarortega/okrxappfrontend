@@ -1,7 +1,7 @@
 <template>
   <div>
 
-    <div class="flex items-center justify-between whitespace-nowrap mb-4 !mt-10">
+    <div class="flex items-center justify-between whitespace-nowrap mb-4 !mt-5">
       <div class="relative mr-3">
         <div class="relative flex">
           <Input v-model="macroSearch"
@@ -64,12 +64,9 @@
       </div>
 
 
-      <PerfectScrollbar ref="scrollbar" :options="{ wheelPropagation: false, suppressScrollX: true }"
-        class="max-h-[500px] pr-5" v-if="!loading && filteredTranscriptionItems.length > 0">
-        <TranscriptionItem v-for="item in filteredTranscriptionItems" :key="item.id + item.user_id + item.timestamp"
-          :transcription="item" :actionableData="actionableData" :actionableType="actionableType"
-          :sessionMacro="session.macro_track" :selectedOptions="selectedOptions" class="mt-1 checkIfExist" />
-      </PerfectScrollbar>
+      <TranscriptionItem v-for="item in filteredTranscriptionItems" :key="item.id + item.user_id + item.timestamp"
+        :transcription="item" :sessionableType="session.sessionable_type" :sessionMacro="session.macro_track"
+        :selectedOptions="selectedOptions" class="mt-1 checkIfExist" />
 
 
     </div>
@@ -88,11 +85,6 @@ import { sessionAttendanceStore } from '@/stores/session/session_attendance'
 import Model from '@/enum/modules/Model'
 
 // types
-import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
-import type { WinWinReport } from '@/types/WinWinReport/WinWinReport'
-import type { Huddle } from '@/types/Huddle/Huddle'
-import type { Retrospective } from '@/types/Retrospective/Retrospective'
-import type { ReportOut } from '@/types/ReportOut/ReportOut'
 import type { Session } from '@/types/Session/Session'
 
 // common components
@@ -102,16 +94,7 @@ import Dropdown from '@/components/atomic-design/atoms/Dropdown.vue'
 // relative components
 import TranscriptionItem from './components/TranscriptionItem.vue'
 
-type ActionableData = OneOnOne | WinWinReport | Huddle | Retrospective | ReportOut
-
 const props = defineProps({
-  actionableData: {
-    type: Object as PropType<ActionableData>,
-  },
-  actionableType: {
-    type: String,
-    required: true
-  },
   session: {
     type: Object as PropType<Session>,
     required: true
@@ -323,7 +306,7 @@ const transcriptionItems = computed(() => {
         var last_segment_timestamp_gap = last_segment.start - last_segment.original_segment.start
         start = start + last_segment_timestamp_gap + start_timestamp_gap
         end = end + last_segment_timestamp_gap + start_timestamp_gap
-        
+
         if (item.user_id == 2025) {
           console.log('Kenny else =====', item)
         }
@@ -379,15 +362,15 @@ const filteredTranscriptionItems = computed(() => {
 
 
 const baseStaticFilter = computed(() => {
-  if (props.actionableType === Model.Huddle) {
+  if (props.session.sessionable_type === Model.Huddle) {
     return huddleMacros.value;
-  } else if (props.actionableType === Model.OneOnOne) {
+  } else if (props.session.sessionable_type === Model.OneOnOne) {
     return oneOnOneMacros.value;
-  } else if (props.actionableType === Model.WinWinReport) {
+  } else if (props.session.sessionable_type === Model.WinWinReport) {
     return winWinReportMacros.value;
-  } else if (props.actionableType === Model.Retrospective) {
+  } else if (props.session.sessionable_type === Model.Retrospective) {
     return retrospectiveMacros.value;
-  } else if (props.actionableType === Model.ReportOut) {
+  } else if (props.session.sessionable_type === Model.ReportOut) {
     return reportOutsMacros.value;
   }
   return [];
@@ -420,15 +403,15 @@ const updateNoTranscriptsFound = () => {
 watch([filteredTranscriptionItems, loading], updateNoTranscriptsFound, { immediate: true });
 
 onMounted(() => {
-  if (props.actionableType === Model.Huddle) {
+  if (props.session.sessionable_type === Model.Huddle) {
     selectedOptions.value = [...huddleMacros.value];
-  } else if (props.actionableType === Model.OneOnOne) {
+  } else if (props.session.sessionable_type === Model.OneOnOne) {
     selectedOptions.value = [...oneOnOneMacros.value];
-  } else if (props.actionableType === Model.WinWinReport) {
+  } else if (props.session.sessionable_type === Model.WinWinReport) {
     selectedOptions.value = [...winWinReportMacros.value];
-  } else if (props.actionableType === Model.Retrospective) {
+  } else if (props.session.sessionable_type === Model.Retrospective) {
     selectedOptions.value = [...retrospectiveMacros.value];
-  } else if (props.actionableType === Model.ReportOut) {
+  } else if (props.session.sessionable_type === Model.ReportOut) {
     selectedOptions.value = [...reportOutsMacros.value];
   }
 
