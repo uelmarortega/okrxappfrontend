@@ -6,9 +6,8 @@
     <input
       readonly
       :class="inputClass"
-      v-model="form.objective_statement"
+      :value="okrx.objective_statement ?? okrx.xfactor_statement"
       type="text"
-      @change="submit"
       name="objective_statement"
       @keydown.enter="$emit('showKeyResult')"
       :style="{ paddingRight: `${paddingRight}px` }"
@@ -20,13 +19,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, onMounted, ref, watch, type PropType } from 'vue'
-
-// lib
-import Form from '@/lib/Form'
-
-// store
-import { okrxStore } from '@/stores/okrx/okrx'
+import { computed, type PropType } from 'vue'
 
 // types
 import type { OkrxDisplay } from '@/types/Okrx/OkrxDisplay'
@@ -58,14 +51,6 @@ const props = defineProps({
 
 defineEmits(['showKeyResult', 'showXFactor'])
 
-// state
-const form = ref(
-  new Form({
-    objective_statement: null,
-    type: 'okr'
-  })
-)
-
 // computed
 const showConvertButton = computed(() => props.okrx.status === 'draft')
 const showKeyResultButton = computed(
@@ -89,20 +74,4 @@ const paddingRight = computed(() => {
 
   return padding
 })
-
-// methods
-function submit() {
-  okrxStore().patch(props.okrx.okrx_id, form.value)
-}
-
-onMounted(() => {
-  form.value.fill(props.okrx)
-})
-
-watch(
-  () => props.okrx.objective_statement,
-  () => {
-    form.value.fill(props.okrx)
-  }
-)
 </script>

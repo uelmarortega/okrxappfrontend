@@ -1,10 +1,8 @@
 <template>
-  <div>
-    <div class="bg-blue-200/25 rounded border border-gray-300" v-if="okrx">
-      <ObjectiveStatement ref="objectiveStatement" :okrx="okrx" :okrxDisplay="okrxDisplay"
-        :inputClass="'border-b rounded-b-none'" />
-      <KeyResult ref="keyResult" :okrx="okrx" />
-    </div>
+  <div class="bg-blue-200/25 rounded border border-gray-300" v-if="okrx">
+    <ObjectiveStatement ref="objectiveStatement" :okrx="okrx" :okrxDisplay="okrxDisplay"
+      :inputClass="'border-b rounded-b-none'" />
+    <KeyResult ref="keyResult" :okrx="okrx" />
   </div>
 </template>
 <script setup lang="ts">
