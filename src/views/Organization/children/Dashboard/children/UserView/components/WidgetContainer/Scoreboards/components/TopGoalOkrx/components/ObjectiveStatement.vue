@@ -15,6 +15,11 @@
       placeholder="Type your Objective here"
       required
     />
+    <div v-if="showOptions" class="options absolute right-[10px] top-[50%] translate-y-[-50%]">
+      <div class="flex space-x-3">
+        <Options ref="options" :okrx="okrx" :okrxDisplay="okrxDisplay" />
+      </div>
+    </div>
   </div>
 </template>
 <script setup lang="ts">
@@ -27,6 +32,7 @@ import type { Okrx } from '@/types/Okrx/Okrx'
 
 // common components
 import ObjectiveIcon from '@/components/atomic-design/atoms/icons/okrx/Objective.vue'
+import Options from '@/views/Organization/children/Huddles/children/Detail/children/Main/children/Okrxs/components/TopLevelOkrs/components/TopLevelOkr/components/ObjectiveStatement/components/Options.vue'
 
 const props = defineProps({
   okrx: {
@@ -46,6 +52,10 @@ const props = defineProps({
   },
   isXFactorsVisible: {
     type: Boolean
+  },
+  showOptions: {
+    type: Boolean,
+    default: false
   }
 })
 
