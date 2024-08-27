@@ -8,11 +8,11 @@
 
       <div class="ml-auto">
         <div class="ml-auto">
-          <button class="p-0 px-1" @click="updateCurrentView('table')"
+          <button v-tippy="'Table View'" class="p-0 px-1" @click="updateCurrentView('table')"
             :class="{ 'text-primary': form.current_view == 'table' }">
             <Fa :icon="['fal', 'table']"></Fa>
           </button>
-          <button class="p-0 px-1" @click="updateCurrentView('graph')"
+          <button v-tippy="'Graph View'" class="p-0 px-1" @click="updateCurrentView('graph')"
             :class="{ 'text-primary': form.current_view == 'graph' }">
             <Fa :icon="['fal', 'chart-line']"></Fa>
           </button>

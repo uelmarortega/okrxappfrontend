@@ -3,7 +3,7 @@
     <div class="chart-container px-5">
       <canvas ref="canvas" aria-label="Way Point Chart" role="img"></canvas>
     </div>
-    <!-- <HowToReadGuide /> -->
+    <HowToReadGuide />
   </div>
 </template>
 <script>
@@ -13,7 +13,7 @@ import Chart from 'chart.js/auto'
 import 'chartjs-adapter-date-fns'
 
 // relative components
-// import HowToReadGuide from '../../Create/components/HowToReadGuide.vue'
+import HowToReadGuide from '../../Create/components/HowToReadGuide.vue'
 
 // composables
 import useFloat from '@/composables/utils/useFloat'
@@ -26,7 +26,7 @@ export default {
     }
   },
   components: {
-    // HowToReadGuide
+    HowToReadGuide
   },
   computed: {
     validWaypoints() {
@@ -89,7 +89,7 @@ export default {
       return config
     },
     valuesDataset() {
-      return this.waypoints.filter(i => !isNaN(useFloat().customParseFloat(i.value))).map(i => {
+      return this.waypoints.map(i => {
         return {
           y: i.value,
           x: i.target_date,

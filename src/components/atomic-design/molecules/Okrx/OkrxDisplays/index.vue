@@ -24,6 +24,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { computed, watch, type PropType, ref, nextTick } from 'vue'
+import { format, parseISO } from 'date-fns'
 
 // types
 import type { OkrxDisplay } from '@/types/Okrx/OkrxDisplay'
@@ -61,6 +62,13 @@ const props = defineProps({
   ownerId: {
     type: Number as PropType<number | null>,
     required: false
+  },
+  dateFilter: {
+    type: Object,
+    required: false
+  },
+  isDateCoverage: {
+    type: Boolean
   }
 })
 
@@ -72,35 +80,35 @@ const display = ref(null)
 const okrxDisplays = computed(() => {
   let okrx_displays = okrxDisplayStore().entries.filter((okrx_display: OkrxDisplay) => {
     let matched =
-      okrx_display.okrx_displayable_id === props.okrxDisplayableId &&
-      okrx_display.okrx_displayable_type === props.okrxDisplayableType &&
-      okrx_display.type === props.okrxDisplayType
-
+    okrx_display.okrx_displayable_id === props.okrxDisplayableId &&
+    okrx_display.okrx_displayable_type === props.okrxDisplayableType &&
+    okrx_display.type === props.okrxDisplayType
+    
     if (props.ownerId) {
       matched = matched && okrx_display.owner_id === props.ownerId
     }
-
+  
     return matched
   })
   let child_items: number[] = []
-
+  
   okrx_displays = okrx_displays.map((okrx_display: OkrxDisplay) => {
     const children = okrx_displays
-      .map((_okrx_display: OkrxDisplay) => {
-        const okrx = okrxStore().entries.find(
-          (okrx) => okrx.okrx_id === _okrx_display.okrx_id
-        )
-
-        if (okrx?.parent_id === okrx_display.okrx_id) {
-          child_items.push(_okrx_display.okrx_display_id)
-          return {
-            ..._okrx_display,
-            okrx: okrx
-          }
+    .map((_okrx_display: OkrxDisplay) => {
+      const okrx = okrxStore().entries.find(
+        (okrx) => okrx.okrx_id === _okrx_display.okrx_id
+      )
+      
+      if (okrx?.parent_id === okrx_display.okrx_id) {
+        child_items.push(_okrx_display.okrx_display_id)
+        return {
+          ..._okrx_display,
+          okrx: okrx
         }
-      })
-      .filter((i) => i !== undefined)
-      .sort((a: any, b: any) => a.order - b.order)
+      }
+    })
+    .filter((i) => i !== undefined)
+    .sort((a: any, b: any) => a.order - b.order)
 
     return {
       ...okrx_display,
@@ -108,13 +116,13 @@ const okrxDisplays = computed(() => {
       children
     } as OkrxDisplay
   })
-
+  
   return okrx_displays
-    .filter((okrx_display: OkrxDisplay) => {
-      // @ts-ignore
-      return child_items.indexOf(okrx_display.okrx_display_id) === -1
-    })
-    .sort((a, b) => a.order - b.order)
+  .filter((okrx_display: OkrxDisplay) => {
+    // @ts-ignore
+    return child_items.indexOf(okrx_display.okrx_display_id) === -1
+  })
+  .sort((a, b) => a.order - b.order)
 })
 
 // methods
@@ -123,19 +131,29 @@ function handleSorted(data: OkrxDisplay[]) {
 }
 function fetch() {
   isLoading.value = true
-  okrxDisplayStore()
-    .get({
-      params: {
-        okrx_displayable_id: props.okrxDisplayableId,
-        okrx_displayable_type: props.okrxDisplayableType,
-        type: props.okrxDisplayType,
-        eager_loads: ['okrx.okrxEntries', 'okrx.okrxWaypoints'],
-        nested_with_counts: ['okrx.unreadChats'],
-        owner_id: props.ownerId,
-        not_paginated: true
-      },
-      use_fetch_history: true
+
+  const params = {
+    okrx_displayable_id: props.okrxDisplayableId,
+    okrx_displayable_type: props.okrxDisplayableType,
+    type: props.okrxDisplayType,
+    eager_loads: ['okrx.okrxEntries', 'okrx.okrxWaypoints'],
+    nested_with_counts: ['okrx.unreadChats'],
+    owner_id: props.ownerId,
+    not_paginated: true,
+  };
+
+  if (props.dateFilter && props.isDateCoverage) {
+    const fromDate = parseISO(props.dateFilter.date_range.from);
+    const toDate = parseISO(props.dateFilter.date_range.to);
+    // @ts-ignore
+    params.date_range = JSON.stringify({
+      from: format(fromDate, 'yyyy-MM-dd'),
+      to: format(toDate, 'yyyy-MM-dd'),
     })
+  }
+
+  okrxDisplayStore()
+    .get({ params: params, use_fetch_history: true })
     .then(() => {
       isLoading.value = false
       nextTick(() => {
@@ -161,4 +179,16 @@ watch(
   },
   { immediate: true }
 )
+
+watch(
+  () => props.dateFilter,
+  async (newVal) => {
+    okrxDisplayStore().entries = okrxDisplayStore().entries.filter(entry => entry.okrx_displayable_type === 'organization')
+    okrxDisplayStore().fetch_histories = []
+    if (newVal) {
+      fetch();
+    }
+  },
+  { immediate: false, deep: true }
+);
 </script>

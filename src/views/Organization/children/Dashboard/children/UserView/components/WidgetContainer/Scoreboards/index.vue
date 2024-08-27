@@ -3,57 +3,49 @@
     <Accordion title="OKRx Scoreboard">
       <div class="space-y-2 bg-white rounded">
         <div class="flex">
-          <div class="w-[30%] pr-4 border-r">
-            <div class="">
-              <AccordionScoreboard title="By Individual" :description="'OKRx Scoreboard User'" :item="1">
-                <div class="space-y-4">
-                  <ScoreboardUser :current_member="current_member" />
-                </div>
-              </AccordionScoreboard>
-            </div>
-            <div class="border-b my-3"></div>
-            <div>
-              <AccordionScoreboard title="By Huddle Group" :item="huddleCount"
-                :description="'List of huddles you belong to'">
-                <div class="space-y-4">
-                  <div class="p-3" v-if="isLoading">
-                    <LoaderPlaceholder />
-                  </div>
-                  <div>
-                    <div v-if="huddleItems.length === 0" class="border text-gray-600 p-2 text-base text-center">
-                      No huddle group
-                    </div>
-                    <HuddleGroup :current_member="current_member" :huddleItems="huddleItems" :is-loading="isLoading"
-                      :huddle-count="huddleCount" @huddle-selected="huddleSelected"
-                      :on-load-huddle="activeHuddle?.huddle_id" v-else />
-                  </div>
-                </div>
-              </AccordionScoreboard>
-            </div>
-          </div>
-          <div class="w-[70%] px-4 py-4">
-            <div class="flex mb-4 text-gray-600 text-base">
 
-              <div class="pr-4">
-                <div class="hidden lg:inline xl:hidden 2xl:inline scoreboard-selection">
-                  <div class="flex items-center">
-                    <Checkbox v-model="selectedOptions.reference" :value="true" :label="'Reference'" class="mr-4" />
-                    <Checkbox v-model="selectedOptions.team" :value="true" :label="'Team'" class="mr-4" />
-                    <Checkbox v-model="selectedOptions.individual" :value="true" :label="'Individual'" class="mr-4" />
-                  </div>
+          <div class="w-full my-4 rounded">
+            <div class="text-gray-600 text-base">
+
+              <div class="flex items-center justify-between" v-if="!isSettingsActive">
+                <div>
+                  <HuddleGroupSelect :query="computedQuery" @isSelectedLoading="handleLoading"
+                    @selectedHuddle="handleSelectedHuddle" />
                 </div>
-                <div class="hidden lg:hidden xl:inline 2xl:hidden scoreboard-selection">
-                  <Checkbox v-model="selectedOptions.reference" :value="true" :label="'Reference'" class="mr-4" />
-                  <Checkbox v-model="selectedOptions.team" :value="true" :label="'Team'" class="mr-4 my-1" />
-                  <Checkbox v-model="selectedOptions.individual" :value="true" :label="'Individual'" class="mr-4" />
+
+                <Button class="!rounded !p-2 !px-3" color="light" @click="isSettingsActive = !isSettingsActive"
+                  v-tippy="'Settings'">
+                  <Fa :icon="['fal', 'cog']" />
+                </Button>
+              </div>
+
+              <div class="flex justify-between items-center mb-4" v-else>
+                <p class="font-semibold text-gray-900 text-[.875rem]">Settings</p>
+
+                <div class="flex items-center space-x-2">
+                  <Button class="rounded-md py-[0.4rem]" color="light" size="xs" @click="cancel" v-tippy="'Back'">
+                    <span class="cursor-pointer text-[12px]">
+                      <Fa :icon="['fal', 'arrow-left']" class="fa-lg cursor-pointer mr-1" /> <span
+                        class="text-[12px] hidden lg:inline xl:hidden 2xl:inline">Back</span>
+                    </span></Button>
                 </div>
               </div>
 
 
             </div>
-            <div v-if="isActiveHuddleLoad || isSelectedLoading">
+            <div v-show="(isActiveHuddleLoad || isSelectedLoading) && !isSettingsActive">
               <PerfectScrollbar class="h-full">
-                <div class="py-4" v-show="selectedOptions.reference">
+                <div class="py-4 mx-3 border-b">
+                  <div class="flex items-center space-x-1">
+                    <Fa :icon="['fa', 'star']" class="text-blue-600" />
+                    <p class="text-sm">Top Level Goals</p>
+                  </div>
+                  <div class="space-y-2 mt-3">
+                    <TopGoalOkrx v-for="okrx in topGoalOkrx" :key="okrx.okrx_display_id" :okrx-display="okrx" />
+                  </div>
+                </div>
+
+                <div class="py-4 mx-3" v-show="selectedOptions.reference">
                   <div>
                     <span class="text-sm"> Reference Scoreboards </span>
                   </div>
@@ -61,11 +53,12 @@
                     No huddle to fetch
                   </div>
                   <!-- @vue-ignore -->
-                  <OkrxDisplays class="mt-3" :okrxDisplayableId="activeHuddle?.huddle_id" okrxDisplayableType="huddle"
-                    :okrxDisplayType="OkrxDisplayType.Reference" v-else />
+                  <OkrxDisplays class="mt-3" :okrxDisplayableId="activeHuddle" okrxDisplayableType="huddle"
+                    :okrxDisplayType="OkrxDisplayType.Reference" :date-filter="form" :isDateCoverage="setDateCoverage"
+                    v-else />
                 </div>
 
-                <div class="border-t py-4" v-show="selectedOptions.team">
+                <div class="py-4 mx-3" :class="{ 'border-t': selectedOptions.reference }" v-show="selectedOptions.team">
                   <div>
                     <span class="text-sm"> Team Scoreboards </span>
                   </div>
@@ -73,11 +66,13 @@
                     No huddle to fetch
                   </div>
                   <!-- @vue-ignore -->
-                  <OkrxDisplays class="mt-3" :okrxDisplayableId="activeHuddle?.huddle_id" okrxDisplayableType="huddle"
-                    :okrxDisplayType="OkrxDisplayType.Team" v-else />
+                  <OkrxDisplays class="mt-3" :okrxDisplayableId="activeHuddle" okrxDisplayableType="huddle"
+                    :okrxDisplayType="OkrxDisplayType.Team" :date-filter="form" :isDateCoverage="setDateCoverage"
+                    v-else />
                 </div>
 
-                <div class="border-t py-4" v-show="selectedOptions.individual">
+                <div class="py-4 mx-3" :class="{ 'border-t': selectedOptions.team }"
+                  v-show="selectedOptions.individual">
                   <div>
                     <span class="text-sm"> Individual Scoreboards </span>
                   </div>
@@ -85,31 +80,120 @@
                     No huddle to fetch
                   </div>
                   <!-- @vue-ignore -->
-                  <OkrxDisplays class="mt-3" :okrxDisplayableId="activeHuddle?.huddle_id" okrxDisplayableType="huddle"
-                    :okrxDisplayType="OkrxDisplayType.User" :ownerId="current_member?.user_id" v-else />
+                  <OkrxDisplays class="mt-3" :okrxDisplayableId="activeHuddle" okrxDisplayableType="huddle"
+                    :okrxDisplayType="OkrxDisplayType.User" :ownerId="current_member?.user_id" :date-filter="form"
+                    :isDateCoverage="setDateCoverage" v-else />
                 </div>
 
                 <div v-if="!selectedOptions.reference && !selectedOptions.team && !selectedOptions.individual"
-                  class="border text-gray-600 p-2 text-base text-center rounded">No scoreboard selected</div>
+                  class="border text-gray-600 p-2 text-base text-center rounded mt-4">No scoreboard selected</div>
               </PerfectScrollbar>
             </div>
 
-            <div v-else>
+            <div v-show="!isSettingsActive && !isActiveHuddleLoad && !isSelectedLoading">
               <LoaderPlaceholder class="pt-4" />
+            </div>
+
+
+
+            <div v-show="isSettingsActive">
+              <div>
+                <div class="flex items-center space-x-1 mt-2 p-4 bg-blue-50 rounded-md border border-blue-400">
+                  <Fa :icon="['fas', 'info-circle']" class="text-primary" />
+                  <div class="text-sm text-primary font-semibold">The settings will only be applicable to this panel.
+                  </div>
+                </div>
+
+                <div class="mt-4">
+                  <p class="font-semibold text-gray-700 text-base">Date Coverage</p>
+                </div>
+
+                <div class="border border-gray-300 p-3 rounded-md my-3 bg-white">
+                  <div class="flex items-start">
+                    <Switch v-model="setDateCoverage" class="mt-3" />
+                    <div>
+                      <span>Date Range Selection</span>
+                      <div class="text-sm text-gray-500">The time period shown on your scoreboard. <span
+                          class="invisible">expansion
+                          test text</span></div>
+
+                      <div class="my-3" v-if="setDateCoverage">
+                        <DateFilter :form="form" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+
+                <div class="mt-4">
+                  <p class="font-semibold text-gray-700 text-base">Ownership</p>
+                </div>
+
+                <div class="flex items-center border border-gray-300 p-3 rounded-md my-3 bg-white">
+                  <Switch v-model="selectedOptions.individual" />
+                  <div>
+                    <span>Individual Scoreboards</span>
+                    <div class="text-sm text-gray-500">Show Individual OKRx Scoreboards Panel.</div>
+                  </div>
+                </div>
+
+                <div class="flex items-center border border-gray-300 p-3 rounded-md my-3 bg-white">
+                  <Switch v-model="selectedOptions.team" />
+                  <div>
+                    <span>Team Scoreboards</span>
+                    <div class="text-sm text-gray-500">Show Team OKRx Scoreboards Panel.</div>
+                  </div>
+                </div>
+
+                <div class="flex items-center border border-gray-300 p-3 rounded-md my-3 bg-white">
+                  <Switch v-model="selectedOptions.reference" />
+                  <div>
+                    <span>Reference Scoreboards</span>
+                    <div class="text-sm text-gray-500">Show Team's Reference OKRx Scoreboards Panel.</div>
+                  </div>
+                </div>
+
+                <div class="space-y-4" v-if="usePermission().isAdmin()">
+                  <div class="mt-8 flex items-center space-x-2">
+                    <p class="font-semibold text-gray-700 text-base">Top Level Goals</p>
+                    <span class="text-xs font-semibold bg-primary text-white p-2 py-1 rounded">{{
+                topGoalOkrx.length }}</span>
+                  </div>
+
+                  <div class="flex items-start space-x-1 mt-2 p-4 bg-[#ffa9531f] rounded-md border border-[#ffa9532e]">
+                    <Fa :icon="['fas', 'info-circle']" class="text-warning" />
+                    <div class="text-sm text-warning font-semibold">
+                      Admins can prioritize and add top-level goals on the Scoreboards within the OKRx dashboard, ensuring the team stays aligned with key objectives.
+                    </div>
+                  </div>
+
+                  <div>
+                    <SortTopGoal :top-goals="topGoalOkrx" :organization-id="currentOrganizationId" />
+                  </div>
+
+                  <button type="button" @click="addTopGoalModal?.show()" v-if="topGoalOkrx.length < 3"
+                    class="w-full flex items-center px-2 py-0 space-x-2 border border-dashed border-gray-300 hover:border-blue-600 rounded-md">
+                    <OKRxIcon :is-active="true" width="15" />
+                    <p class="text-gray-700 font-medium text-sm">Select OKRx Scoreboard</p>
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </Accordion>
+    <AddTopGoal ref="addTopGoalModal" :order="topGoalOkrx.length + 1" />
   </div>
 </template>
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, type PropType, watch, onMounted, nextTick } from 'vue';
-import { Checkbox } from 'flowbite-vue'
+import { ref, computed, type PropType, watch, onMounted, nextTick } from 'vue';
+import { Button } from 'flowbite-vue'
 import Cookies from 'js-cookie'
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
+import usePermission from '@/composables/usePermission'
 
 // enum
 import OkrxDisplayType from '@/enum/modules/okrx/OkrxDisplayType'
@@ -118,17 +202,22 @@ import OkrxDisplayType from '@/enum/modules/okrx/OkrxDisplayType'
 import type { User } from '@/types/User/User';
 
 // store
-import { huddleStore } from '@/stores/huddle/huddle';
+import { authStore } from '@/stores/auth'
+import { okrxDisplayStore } from '@/stores/okrx/okrx_display'
 
 // common components
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
 import OkrxDisplays from '@/components/atomic-design/molecules/Okrx/OkrxDisplays/index.vue'
+import OKRxIcon from '@/components/atomic-design/atoms/icons/huddle/OKRx.vue'
+import Switch from './components/SwitchFilter.vue'
 
 // relative components
-import AccordionScoreboard from './components/AccordionScoreboard.vue'
-import ScoreboardUser from './components/User.vue'
-import HuddleGroup from './components/HuddleGroup.vue'
 import Accordion from '../../Accordion.vue'
+import HuddleGroupSelect from './components/HuddleGroupSelect.vue'
+import DateFilter from './components/DateFilter.vue'
+import AddTopGoal from './components/TopGoalOkrx/components/Add.vue'
+import SortTopGoal from './components/TopGoalOkrx/components/Sort.vue'
+import TopGoalOkrx from './components/TopGoalOkrx/index.vue'
 
 const props = defineProps({
   current_member: {
@@ -143,84 +232,112 @@ const selectedOptions = ref({
   individual: true
 });
 
-interface ActiveHuddle {
-  huddle_id: number,
-}
+const setDateCoverage = ref(false)
 
-const huddleCount = ref(0)
-const isLoading = ref(false)
+const form = ref(new Form({
+  date_range: {
+    from: null,
+    to: null,
+  },
+}))
+
 const isSelectedLoading = ref(false)
-const activeHuddle = ref<ActiveHuddle>()
+const activeHuddle = ref(null)
 const isActiveHuddleLoad = ref(false)
+const isSettingsActive = ref(false)
+const addTopGoalModal = ref<InstanceType<typeof AddTopGoal>>()
 
-const huddleItems = ref<any[]>([])
+const currentOrganizationId = computed(() => authStore().currentOrganization.organization_id)
+const computedQuery = computed(() => {
+  return {
+    user_id: props.current_member.user_id, eager_loads: [
+      'huddleUsers.user.profile'
+    ],
+    use_fetch_history: true
+  }
+})
 
-const fetch = () => {
-  isLoading.value = true
-  huddleStore().get({
-    params: {
-      user_id: props.current_member.user_id, eager_loads: [
-        'huddleUsers.user.profile',
-        'huddleUsers.user.birdProfile',
-        'huddleUsers.user.loveLanguage',
-        'huddleUsers.user.latestUserLeave',
-        'videoRoom',
-        'todaysSession.stopwatch',
-        'latestSession.stopwatch',
-        'schedule',
-        'department'
-      ],
-      eager_load_counts: [
-        'unreadChats'
-      ],
-      use_fetch_history: true
-    }
-  }).then((data) => {
-    huddleItems.value = data.data
-    activeHuddle.value = huddleItems.value.length > 0 ? huddleItems.value[0] : null
-    isLoading.value = false
-    huddleCount.value = huddleItems.value.length
+const topGoalOkrx = computed(() => {
+  return okrxDisplayStore().entries.filter(i => 
+  i.okrx_displayable_type === 'organization' &&
+  i.okrx_displayable_id === currentOrganizationId.value &&
+  i.type === OkrxDisplayType.TopGoalOkr).sort((a, b) => a.order - b.order)
+})
 
-
-    setTimeout(() => {
-      isActiveHuddleLoad.value = true
-    }, 1000)
-
-  })
+function handleLoading(isLoading: boolean) {
+  isSelectedLoading.value = isLoading
 }
 
-function huddleSelected(huddle: any) {
-  activeHuddle.value = huddle
-  isSelectedLoading.value = true
+function handleSelectedHuddle(huddle: any) {
+  activeHuddle.value = huddle.huddle_id
+}
 
-  // Save the current scroll position
-  const currentScrollPosition = window.scrollY;
+const updateActiveHuddle = () => {
+  const storedHuddle = JSON.parse(localStorage.getItem(`dashboard_active_huddle_${currentOrganizationId.value}`) || 'null');
+  if (storedHuddle && storedHuddle.huddle_id !== activeHuddle.value) {
+    activeHuddle.value = storedHuddle.huddle_id;
+  }
+}
 
-  setTimeout(() => {
-    isSelectedLoading.value = false
+function cancel() {
+  isSettingsActive.value = false
+}
 
-    nextTick(() => {
-      window.scrollTo(0, currentScrollPosition);
-    });
-  }, 1000)
+function getTopGoalOkrxs() {
+  okrxDisplayStore().get({
+    params: {
+      okrx_displayable_type: 'organization',
+      okrx_displayable_id: currentOrganizationId.value,
+      type: OkrxDisplayType.TopGoalOkr,
+      eager_loads: ['okrx.okrxEntries', 'okrx.okrxWaypoints'],
+    },
+    use_fetch_history: true
+  })
 }
 
 onMounted(() => {
 
-  fetch()
+  // Initial load
+  updateActiveHuddle();
+  getTopGoalOkrxs()
 
-  const savedOptions = Cookies.get('widget_scoreboards_types')
+  const currentScrollPosition = window.scrollY;
+
+  setTimeout(() => {
+    isActiveHuddleLoad.value = true
+    nextTick(() => {
+      window.scrollTo(0, currentScrollPosition);
+    });
+  }, 1000)
+
+  const savedOptions = Cookies.get(`widget_scoreboards_types_${currentOrganizationId.value}`)
   if (savedOptions) {
     selectedOptions.value = JSON.parse(savedOptions)
   }
+
+  // scoreboards date filter toggle
+  const savedDateFilterAvailability = Cookies.get(`widget_scoreboards_enable_date_filter_${currentOrganizationId.value}`) == 'true'
+  if (savedDateFilterAvailability) {
+    setDateCoverage.value = savedDateFilterAvailability
+  }
+
 })
 
 
 watch(() => selectedOptions.value, (val) => {
   setTimeout(() => {
-    Cookies.set('widget_scoreboards_types', JSON.stringify(val), { expires: 365 })
+    Cookies.set(`widget_scoreboards_types_${currentOrganizationId.value}`, JSON.stringify(val), { expires: 365 })
   }, 100);
 }, { deep: true, immediate: true })
+
+
+watch(() => setDateCoverage.value, (val: boolean) => {
+  setTimeout(() => {
+    Cookies.set(`widget_scoreboards_enable_date_filter_${currentOrganizationId.value}`, val.toString(), { expires: 365 })
+  }, 100);
+}, { deep: true, immediate: true })
+
+
 </script>
 
 

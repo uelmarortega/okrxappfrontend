@@ -65,6 +65,11 @@ export const timerStore = defineStore('timer', () => {
     })
   }
 
+  // methods
+  function setCurrentDate(date: Date) {
+    dateTime.value = date
+  }
+
   return {
     ...crud,
     entries: crud.entries.value as Timer[],
@@ -72,6 +77,7 @@ export const timerStore = defineStore('timer', () => {
     dateTime,
     date,
     initiateTimer,
-    ...useSessionAttendanceTimer(crud)
+    ...useSessionAttendanceTimer(crud),
+    setCurrentDate
   }
 })
