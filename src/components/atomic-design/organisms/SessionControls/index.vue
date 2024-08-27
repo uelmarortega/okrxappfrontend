@@ -5,16 +5,16 @@
       :sessionableId="sessionableId" :sessionableType="sessionableType" :sessionName="sessionName"
       :isOneSessionPerDay="isOneSessionPerDay" :session="currentSession" />
     <div v-else-if="currentSession">
-      <InProgressBtn :readonly="!isAbleToStartSession" v-if="status === SessionStatus.InProgress" :session="currentSession"
-        :sessionName="sessionName" />
+      <InProgressBtn :readonly="!isAbleToStartSession" v-if="status === SessionStatus.InProgress"
+        :session="currentSession" :sessionName="sessionName" />
       <StoppedBtn :readonly="!isAbleToStartSession" v-if="status === SessionStatus.Stopped" :session="currentSession"
         :sessionName="sessionName" />
-      <CompletedBtn :readonly="!isAbleToStartSession" v-else-if="status === SessionStatus.Completed" :session="currentSession"
-        :sessionableId="sessionableId" :sessionableType="sessionableType" :isOneSessionPerDay="isOneSessionPerDay"
-        :sessionName="sessionName" />
-      <CancelledBtn :readonly="!isAbleToStartSession" v-else-if="status === SessionStatus.Cancelled" :session="currentSession"
-        :sessionableId="sessionableId" :sessionableType="sessionableType" :isOneSessionPerDay="isOneSessionPerDay"
-        :sessionName="sessionName" />
+      <CompletedBtn :readonly="!isAbleToStartSession" v-else-if="status === SessionStatus.Completed"
+        :session="currentSession" :sessionableId="sessionableId" :sessionableType="sessionableType"
+        :isOneSessionPerDay="isOneSessionPerDay" :sessionName="sessionName" />
+      <CancelledBtn :readonly="!isAbleToStartSession" v-else-if="status === SessionStatus.Cancelled"
+        :session="currentSession" :sessionableId="sessionableId" :sessionableType="sessionableType"
+        :isOneSessionPerDay="isOneSessionPerDay" :sessionName="sessionName" />
     </div>
 
     <SessionVue ref="videoRoom" v-if="status === SessionStatus.InProgress && currentSession"

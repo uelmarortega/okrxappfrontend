@@ -1,4 +1,5 @@
 <template>
+  <!-- <pre>test:: {{ session }}</pre> -->
   <div v-if="isViewable && reportOut" class="h-full flex flex-col">
     <div class="bg-white border-b flex items-center">
       <div class="p-3">
@@ -11,15 +12,19 @@
       </div>
       <div class="flex p-3 items-center">
         <SessionTimer class="mr-3" />
-        <SessionControls
-          v-if="role"
-          :role="role"
-          :sessionableId="reportOut.report_out_id"
-          sessionableType="report_out"
-          isNotRecurring
-          isChatDisabled
-          session-name="Report Out"
-        />
+
+        <!-- session recorder -->
+        <div>
+          <button @click="handleViewRecording" v-if="session?.recording_status == 'completed'"
+            v-tippy="'View Session Recording'"
+            class="mx-2 flex space-x-2 items-center px-2 py-1 font-semibold focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center text-white bg-primary">
+            <Fa :icon="['fal', 'video']" />
+            <div>Playback</div>
+          </button>
+        </div>
+
+        <SessionControls v-if="role" :role="role" :sessionableId="reportOut.report_out_id" sessionableType="report_out"
+          isNotRecurring isChatDisabled session-name="Report Out" />
       </div>
     </div>
     <div class="grow flex">
@@ -38,6 +43,12 @@
   <div class="absolute-center" v-else>
     <LoadingIndicator />
   </div>
+
+  <!-- session recorder modal -->
+  <!-- @vue-ignore -->
+
+  <SessionRecorderModal ref="sessionRecorderModal" :actionableData="reportOut" :actionableType="Model.ReportOut"
+    :actionable-id="reportOut?.report_out_id" :session="session" />
 </template>
 <script setup lang="ts">
 // npm dependencies
@@ -49,6 +60,10 @@ import { authStore } from '@/stores/auth'
 import { reportOutStore } from '@/stores/report_out/report_out'
 import { reportOutReporterStore } from '@/stores/report_out/report_out_reporter'
 import { reportOutCollaboratorStore } from '@/stores/report_out/report_out_collaborator'
+import { sessionStore } from '@/stores/session/session'
+
+// enums
+import Model from '@/enum/modules/Model'
 
 // common components
 import SessionControls from '@/components/atomic-design/organisms/SessionControls/index.vue'
@@ -56,6 +71,7 @@ import SessionTimer from '@/components/atomic-design/organisms/Timer/SessionTime
 import CountdownTimer from '@/components/atomic-design/organisms/Timer/CountdownTimer/index.vue'
 import LoadingIndicator from '@/components/atomic-design/molecules/LoadingIndicator.vue'
 import UnableToAccessPage from '@/components/atomic-design/atoms/UnableToAccessPage.vue'
+import SessionRecorderModal from '@/components/atomic-design/organisms/RecorderModal/index.vue';
 
 // relative components
 import Reporters from './components/Reporters/index.vue'
@@ -65,8 +81,11 @@ import useReportOut from '@/composables/utils/ReportOut/useReportOut'
 // states
 const isLoaded = ref(false)
 const route = useRoute()
+const sessionRecorderModal = ref<InstanceType<typeof SessionRecorderModal>>()
 
 // computed
+const session = computed(() => sessionStore().currentSession)
+
 const reportOut = computed(() =>
   reportOutStore().entries.find((i: any) => i.report_out_id == route.params.report_out_id)
 )
@@ -100,6 +119,11 @@ const isViewable = computed(() => {
   return
 })
 
+const handleViewRecording = () => {
+  sessionRecorderModal.value?.show();
+};
+
+
 // methods
 function fetch() {
   reportOutStore()
@@ -109,7 +133,7 @@ function fetch() {
         'reportOutCollaborators.user.profile',
         'videoRoom',
         'todaysSession',
-        'latestSession',
+        'latestSession.attendances',
         'countdownTimer'
       ]
     })
