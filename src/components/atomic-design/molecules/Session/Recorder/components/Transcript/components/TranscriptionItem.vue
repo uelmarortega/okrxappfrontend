@@ -5,14 +5,14 @@
         <div v-if="isSelectedMacro" class="bg-blue-100 p-1 px-2 text-primary text-sm font-semibold rounded w-[150px]"
           v-tippy="`${modularizedMatchedMacroLabel}`">
           <div class="flex space-x-2 items-center justify-center">
-            <template v-if="actionableType == Model.Huddle && modularizedMatchedMacroIcon">
+            <template v-if="sessionableType == Model.Huddle && modularizedMatchedMacroIcon">
               <TaskPriority class="primary" width="14" v-if="huddlePriority" />
               <OKRx isActive width="14" v-if="huddleOKRx" />
               <PowerMoveNormal class="primary" width="14" v-if="huddlePowerMoves" />
               <KpiNormal isActive width="14" v-if="huddleKPI" />
               <Fa :icon="['fas', 'clock']" class="text-base primary" v-if="huddleHistory" />
             </template>
-            <template v-else-if="actionableType == Model.OneOnOne && modularizedMatchedMacroIcon">
+            <template v-else-if="sessionableType == Model.OneOnOne && modularizedMatchedMacroIcon">
               <Fa :icon="['fal', 'video']" class="text-base primary" v-if="oneOnOneMain" />
               <Fa :icon="['fal', 'user-check']" class="text-base primary" v-if="oneOnOneCheckIn" />
               <Fa :icon="['fal', 'circle-o']" class="text-base primary" v-if="oneOnOneAgendas" />
@@ -25,7 +25,7 @@
               <OKRx isActive :width="14" v-if="oneOnOneOKRx" />
               <Teramind isActive :width="14" v-if="oneOnOneTeramind" />
             </template>
-            <template v-else-if="actionableType == Model.WinWinReport && modularizedMatchedMacroIcon">
+            <template v-else-if="sessionableType == Model.WinWinReport && modularizedMatchedMacroIcon">
               <HuddleIcon isActive
                 :class="winWinReportHuddleStatistics ? (winWinReportHuddleStatistics ? 'primary' : 'white') : 'gray-dark'"
                 :width="14" v-if="winWinReportHuddleStatistics" />
@@ -38,7 +38,7 @@
               <WinWinAgreementIcon :width="14" v-if="winWinReportOneOnOneStats" />
               <Teramind isActive :width="14" v-if="winWinReportTeramind" />
             </template>
-            <template v-else-if="actionableType == Model.Retrospective && modularizedMatchedMacroIcon">
+            <template v-else-if="sessionableType == Model.Retrospective && modularizedMatchedMacroIcon">
               <Introduction class="primary" :width="20" :height="20" v-if="retrospectiveIntroduction" />
               <ActionItem class="primary" :width="14" v-if="retrospectiveActionItems" />
               <RetroEntry class="primary" :width="16" :height="15" v-if="retrospectiveEntries" />
@@ -80,13 +80,6 @@ import Model from '@/enum/modules/Model';
 
 // stores
 import { userStore } from '@/stores/user';
-
-// types
-import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
-import type { WinWinReport } from '@/types/WinWinReport/WinWinReport'
-import type { Huddle } from '@/types/Huddle/Huddle';
-import type { Retrospective } from '@/types/Retrospective/Retrospective';
-import type { ReportOut } from '@/types/ReportOut/ReportOut';
 
 // common components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue';
@@ -133,13 +126,8 @@ interface MacroEvent {
   macro: string;
 }
 
-type ActionableData = OneOnOne | WinWinReport | Huddle | Retrospective | ReportOut;
-
 const props = defineProps({
-  actionableData: {
-    type: Object as PropType<ActionableData>,
-  },
-  actionableType: {
+  sessionableType: {
     type: String,
     required: true,
   },
@@ -221,7 +209,7 @@ const matchedMacro = computed(() => {
 
 // Computed property: Pure, without side effects
 const modularizedMatchedMacroLabel = computed(() => {
-  if (props.actionableType == Model.Huddle) {
+  if (props.sessionableType == Model.Huddle) {
     switch (matchedMacro.value) {
       case 'huddle.main.top_priorities':
         return 'Task Priorities';
@@ -234,7 +222,7 @@ const modularizedMatchedMacroLabel = computed(() => {
       case 'huddle.main.kpis':
         return 'KPIs';
     }
-  } else if (props.actionableType == Model.OneOnOne) {
+  } else if (props.sessionableType == Model.OneOnOne) {
     switch (matchedMacro.value) {
       case 'one_on_one.main':
         return 'Main View';
@@ -259,7 +247,7 @@ const modularizedMatchedMacroLabel = computed(() => {
       case 'one_on_one.teramind':
         return 'Teramind';
     }
-  } else if (props.actionableType == Model.WinWinReport) {
+  } else if (props.sessionableType == Model.WinWinReport) {
     switch (matchedMacro.value) {
       case 'win_win_report.huddle_statistics':
         return 'Huddle Statistics';
@@ -280,7 +268,7 @@ const modularizedMatchedMacroLabel = computed(() => {
       case 'win_win_report.teramind':
         return 'Teramind';
     }
-  } else if (props.actionableType == Model.Retrospective) {
+  } else if (props.sessionableType == Model.Retrospective) {
     switch (matchedMacro.value) {
       case 'retrospective.introduction':
         return 'Introduction';
@@ -291,7 +279,7 @@ const modularizedMatchedMacroLabel = computed(() => {
       case 'retrospective.action_items':
         return 'Action Items';
     }
-  } else if (props.actionableType == Model.ReportOut) {
+  } else if (props.sessionableType == Model.ReportOut) {
     switch (matchedMacro.value) {
       case 'report_outs.wins':
         return 'Wins';
@@ -308,13 +296,13 @@ const modularizedMatchedMacroLabel = computed(() => {
 
 // Watcher: Handles the side effects
 watch(matchedMacro, (newVal) => {
-  if (props.actionableType == Model.Huddle) {
+  if (props.sessionableType == Model.Huddle) {
     huddlePriority.value = newVal === 'huddle.main.top_priorities';
     huddlePowerMoves.value = newVal === 'huddle.main.power_moves';
     huddleHistory.value = newVal === 'huddle.main.history';
     huddleOKRx.value = newVal === 'huddle.main.okrxs';
     huddleKPI.value = newVal === 'huddle.main.kpis';
-  } else if (props.actionableType == Model.OneOnOne) {
+  } else if (props.sessionableType == Model.OneOnOne) {
     oneOnOneMain.value = newVal === 'one_on_one.main';
     oneOnOneCheckIn.value = newVal === 'one_on_one.check_in';
     oneOnOneAgendas.value = newVal === 'one_on_one.agendas';
@@ -326,7 +314,7 @@ watch(matchedMacro, (newVal) => {
     oneOnOneFrameworks.value = newVal === 'one_on_one.frameworks';
     oneOnOneHistories.value = newVal === 'one_on_one.histories';
     oneOnOneTeramind.value = newVal === 'one_on_one.teramind';
-  } else if (props.actionableType == Model.WinWinReport) {
+  } else if (props.sessionableType == Model.WinWinReport) {
     winWinReportHuddleStatistics.value = newVal === 'win_win_report.huddle_statistics';
     winWinReportOKRx.value = newVal === 'win_win_report.okrx';
     winWinReportTsdFeedback.value = newVal === 'win_win_report.tsd_feedback';
@@ -336,12 +324,12 @@ watch(matchedMacro, (newVal) => {
     winWinReportOneOnOneStats.value = newVal === 'win_win_report.one_on_one_stats';
     winWinReportHistory.value = newVal === 'win_win_report.history';
     winWinReportTeramind.value = newVal === 'win_win_report.teramind';
-  } else if (props.actionableType == Model.Retrospective) {
+  } else if (props.sessionableType == Model.Retrospective) {
     retrospectiveIntroduction.value = newVal === 'retrospective.introduction';
     retrospectiveEntries.value = newVal === 'retrospective.entries';
     retrospectiveVoting.value = newVal === 'retrospective.voting';
     retrospectiveActionItems.value = newVal === 'retrospective.action_items';
-  } else if (props.actionableType == Model.ReportOut) {
+  } else if (props.sessionableType == Model.ReportOut) {
     reportOutsWins.value = newVal === 'report_outs.wins';
     reportOutsOKRx.value = newVal === 'report_outs.okrxs';
     reportOutsKPIs.value = newVal === 'report_outs.kpis';
@@ -350,7 +338,7 @@ watch(matchedMacro, (newVal) => {
 
 // Pure computed property for the icon state
 const modularizedMatchedMacroIcon = computed(() => {
-  if (props.actionableType == Model.Huddle) {
+  if (props.sessionableType == Model.Huddle) {
     return (
       huddlePriority.value ||
       huddlePowerMoves.value ||
@@ -358,7 +346,7 @@ const modularizedMatchedMacroIcon = computed(() => {
       huddleOKRx.value ||
       huddleKPI.value
     );
-  } else if (props.actionableType == Model.OneOnOne) {
+  } else if (props.sessionableType == Model.OneOnOne) {
     return (
       oneOnOneMain.value ||
       oneOnOneCheckIn.value ||
@@ -371,7 +359,7 @@ const modularizedMatchedMacroIcon = computed(() => {
       oneOnOneFrameworks.value ||
       oneOnOneHistories.value ||
       oneOnOneTeramind.value);
-  } else if (props.actionableType == Model.WinWinReport) {
+  } else if (props.sessionableType == Model.WinWinReport) {
     return (
       winWinReportHuddleStatistics.value ||
       winWinReportOKRx.value ||
@@ -383,14 +371,14 @@ const modularizedMatchedMacroIcon = computed(() => {
       winWinReportHistory.value ||
       winWinReportTeramind.value
     );
-  } else if (props.actionableType == Model.Retrospective) {
+  } else if (props.sessionableType == Model.Retrospective) {
     return (
       retrospectiveIntroduction.value ||
       retrospectiveEntries.value ||
       retrospectiveVoting.value ||
       retrospectiveActionItems.value
     );
-  } else if (props.actionableType == Model.ReportOut) {
+  } else if (props.sessionableType == Model.ReportOut) {
     return (reportOutsWins.value || reportOutsOKRx.value || reportOutsKPIs.value);
   }
   return

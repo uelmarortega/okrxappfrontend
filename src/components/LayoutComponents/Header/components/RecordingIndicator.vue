@@ -8,8 +8,9 @@
     </div>
     {{ recordingText }}
   </button>
-
-  <VideoPlayerModal ref="videoPlayerModal" v-if="currentSession" :videoUrl="currentSession.video_recording_url" />
+  
+  <!-- session recorder modal -->
+  <SessionRecorderModal ref="sessionRecorderModal" v-if="currentSession" :session="currentSession" isModal />
 </template>
 <script setup lang="ts">
 // npm dependencies
@@ -24,10 +25,10 @@ import { sessionRecorderStore } from '@/stores/session/session_recorder';
 import { sessionStore } from '@/stores/session/session';
 
 // common components
-import VideoPlayerModal from '@/components/atomic-design/molecules/VideoPlayerModal.vue';
+import SessionRecorderModal from '@/components/atomic-design/organisms/RecorderModal/index.vue';
 
 // refs
-const videoPlayerModal = ref<InstanceType<typeof VideoPlayerModal>>()
+const sessionRecorderModal = ref<InstanceType<typeof SessionRecorderModal>>()
 
 // computed
 const recorderStatus = computed(() => sessionRecorderStore().recordingStatus)
@@ -96,7 +97,7 @@ function attemptToPreventUnload(event: BeforeUnloadEvent) {
 }
 function showVideo() {
   if (currentSession.value?.recording_status == SessionRecordingStatus.Completed) {
-    videoPlayerModal.value?.show()
+    sessionRecorderModal.value?.show()
   }
 }
 

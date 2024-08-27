@@ -2,15 +2,15 @@
   <div>
     <!-- show only in huddle -->
     <div class="flex justify-between items-center rounded-t mb-4"
-      v-if="actionableType == Model.Huddle && route.name == 'huddle.main.history' && !isModal">
+      v-if="session.sessionable_type == Model.Huddle && route.name == 'huddle.main.history' && !isModal">
       <div class="flex items-center space-x-2">
         <Fa :icon="['fas', 'circle-video']" class="text-md text-gray-700" />
-        <h1 class="text-gray-700 text-md font-medium leading-normal">{{ actionableData?.name }}</h1>
+        <h1 class="text-gray-700 text-md font-medium leading-normal">{{ sessionable?.name }}</h1>
       </div>
     </div>
 
     <!-- show only if not in huddle -->
-    <div v-if="actionableType != Model.Huddle || isModal" class="mb-4">
+    <div v-if="session.sessionable_type != Model.Huddle || isModal" class="mb-4">
       <div class="text-sm text-gray-500">
         Conducted at
       </div>
@@ -28,7 +28,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, type PropType, onMounted, nextTick } from 'vue'
+import { ref, type PropType, onMounted, nextTick, computed } from 'vue'
 import { useRoute } from 'vue-router'
 
 // enums
@@ -38,26 +38,16 @@ import Model from '@/enum/modules/Model';
 import { useDateFormatter } from '@/composables/utils/useDateFormatter';
 
 // types
-import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
-import type { WinWinReport } from '@/types/WinWinReport/WinWinReport'
-import type { Huddle } from '@/types/Huddle/Huddle';
-import type { Retrospective } from '@/types/Retrospective/Retrospective';
-import type { ReportOut } from '@/types/ReportOut/ReportOut';
 import type { Session } from '@/types/Session/Session'
+import { oneOnOneStore } from '@/stores/one_on_one/one_on_one';
+import { winWinReportStore } from '@/stores/win_win/win_win_report';
+import { huddleStore } from '@/stores/huddle/huddle';
+import { retrospectiveStore } from '@/stores/retrospective/retrospective';
+import { reportOutStore } from '@/stores/report_out/report_out';
 
 const video = ref<HTMLVideoElement>()
 
-type ActionableData = OneOnOne | WinWinReport | Huddle | Retrospective | ReportOut
-
-
 const props = defineProps({
-  actionableData: {
-    type: Object as PropType<ActionableData>,
-  },
-  actionableType: {
-    type: String,
-    required: true
-  },
   videoUrl: {
     type: String,
     required: true,
@@ -72,6 +62,23 @@ const props = defineProps({
 })
 
 const route = useRoute()
+
+// computed
+const sessionable = computed(() => {
+  switch (props.session.sessionable_type) {
+    case Model.OneOnOne:
+      return oneOnOneStore().entries.find(i => i.one_on_one_id == props.session.sessionable_id)
+    case Model.WinWinReport:
+      return winWinReportStore().entries.find(i => i.win_win_report_id == props.session.sessionable_id)
+    case Model.Huddle:
+      return huddleStore().entries.find(i => i.huddle_id == props.session.sessionable_id)
+    case Model.Retrospective:
+      return retrospectiveStore().entries.find(i => i.retrospective_id == props.session.sessionable_id)
+    case Model.ReportOut:
+      return reportOutStore().entries.find(i => i.report_out_id == props.session.sessionable_id)
+  }
+  return
+})
 
 onMounted(() => {
   nextTick(() => {

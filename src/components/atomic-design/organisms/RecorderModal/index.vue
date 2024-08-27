@@ -5,7 +5,7 @@
         <div class="flex justify-between items-center">
           <div class="flex items-center space-x-2">
             <Fa :icon="['fas', 'circle-video']" class="text-md text-gray-700" />
-            <h1 class="text-gray-700 text-md font-medium leading-normal">{{ actionableData?.name }}</h1>
+            <h1 class="text-gray-700 text-md font-medium leading-normal">{{ sessionable?.name }}</h1>
           </div>
         </div>
         <div>
@@ -15,9 +15,8 @@
         </div>
       </div>
       <div class="w-full bg-white rounded-b">
-        <PerfectScrollbar class="max-h-[900px] p-3">
-          <Recorder class="p-6 pt-2" :actionableData="actionableData" :actionableId="actionableId"
-            :actionableType="actionableType" :session="session" :isModal="isModal" />
+        <PerfectScrollbar class=" max-h-[calc(100vh-100px)] p-3">
+          <Recorder class="p-6 pt-2" :session="session" :isModal="isModal" />
         </PerfectScrollbar>
       </div>
     </div>
@@ -26,34 +25,22 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, type PropType } from 'vue'
+import { computed, ref, type PropType } from 'vue'
 
 // types
-import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
-import type { WinWinReport } from '@/types/WinWinReport/WinWinReport'
-import type { Huddle } from '@/types/Huddle/Huddle';
-import type { Retrospective } from '@/types/Retrospective/Retrospective';
-import type { ReportOut } from '@/types/ReportOut/ReportOut';
 import type { Session } from '@/types/Session/Session'
 
 // common components
 import Modal from '@/components/atomic-design/molecules/Modal.vue'
 import Recorder from '@/components/atomic-design/molecules/Session/Recorder/index.vue';
+import { oneOnOneStore } from '@/stores/one_on_one/one_on_one';
+import { winWinReportStore } from '@/stores/win_win/win_win_report';
+import { huddleStore } from '@/stores/huddle/huddle';
+import { retrospectiveStore } from '@/stores/retrospective/retrospective';
+import { reportOutStore } from '@/stores/report_out/report_out';
+import Model from '@/enum/modules/Model';
 
-type ActionableData = OneOnOne | WinWinReport | Huddle | Retrospective | ReportOut
-
-defineProps({
-  actionableData: {
-    type: Object as PropType<ActionableData>,
-  },
-  actionableId: {
-    type: Number,
-    required: true
-  },
-  actionableType: {
-    type: String,
-    required: true
-  },
+const props = defineProps({
   session: {
     type: Object as PropType<Session>,
     required: true
@@ -65,6 +52,23 @@ defineProps({
 
 // refs
 const modal = ref<typeof Modal | null>(null)
+
+// computed
+const sessionable = computed(() => {
+  switch (props.session.sessionable_type) {
+    case Model.OneOnOne:
+      return oneOnOneStore().entries.find(i => i.one_on_one_id == props.session.sessionable_id)
+    case Model.WinWinReport:
+      return winWinReportStore().entries.find(i => i.win_win_report_id == props.session.sessionable_id)
+    case Model.Huddle:
+      return huddleStore().entries.find(i => i.huddle_id == props.session.sessionable_id)
+    case Model.Retrospective:
+      return retrospectiveStore().entries.find(i => i.retrospective_id == props.session.sessionable_id)
+    case Model.ReportOut:
+      return reportOutStore().entries.find(i => i.report_out_id == props.session.sessionable_id)
+  }
+  return
+})
 
 //functions
 function show() {
