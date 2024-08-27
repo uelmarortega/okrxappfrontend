@@ -395,7 +395,7 @@ export default <RouteRecordRaw[]>[
                   )
               },
               {
-                path: 'one_on_one_teramind',
+                path: 'teramind',
                 name: 'one_on_one.teramind',
                 component: () =>
                   import(
@@ -704,6 +704,14 @@ export default <RouteRecordRaw[]>[
                 component: () =>
                   import(
                     '@/views/Organization/children/WinWinReports/children/Detail/children/History/index.vue'
+                  )
+              },
+              {
+                path: 'teramind',
+                name: 'win_win_report.teramind',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/WinWinReports/children/Detail/children/Teramind/index.vue'
                   )
               },
               {
