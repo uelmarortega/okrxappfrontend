@@ -2,7 +2,7 @@
   <Draggable ref="draggable" class="relative grow" :list="props.topGoals" @sorted="handleSorted"
     :group="`huddle-top-goals-okrs`" handleButtonTop="5px" identifier-field="okrx_id">
     <template v-slot:body="{ item }">
-      <TopLevelOkr class="mb-3" :okrx-display="item" />
+      <TopGoalOkrx class="mb-3 !bg-white" :okrx-display="item" />
     </template>
   </Draggable>
 </template>
@@ -18,7 +18,7 @@ import type { OkrxDisplay } from '@/types/Okrx/OkrxDisplay'
 import OkrxDisplayType from '@/enum/modules/okrx/OkrxDisplayType';
 
 // common components
-import TopLevelOkr from '@/views/Organization/children/Huddles/children/Detail/children/Main/children/Okrxs/components/TopLevelOkrs/components/TopLevelOkr/index.vue'
+import TopGoalOkrx from '../index.vue'
 import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
 import useOkrxDisplaySort from '@/composables/utils/Okrx/OkrxDisplay/useOkrxDisplaySort'
 

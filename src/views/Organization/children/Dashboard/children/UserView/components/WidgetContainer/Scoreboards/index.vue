@@ -160,11 +160,10 @@
                 topGoalOkrx.length }}</span>
                   </div>
 
-                  <div class="flex items-center space-x-1 mt-2 p-4 bg-[#ffa9531f] rounded-md border border-[#ffa9532e]">
+                  <div class="flex items-start space-x-1 mt-2 p-4 bg-[#ffa9531f] rounded-md border border-[#ffa9532e]">
                     <Fa :icon="['fas', 'info-circle']" class="text-warning" />
-                    <div class="text-sm text-warning font-semibold">Admins can highlight and push top-level goals from
-                      other huddles to the top of OKRx Dashboard, ensuring
-                      team alignment with key objectives.
+                    <div class="text-sm text-warning font-semibold">
+                      Admins can prioritize and add top-level goals on the Scoreboards within the OKRx dashboard, ensuring the team stays aligned with key objectives.
                     </div>
                   </div>
 

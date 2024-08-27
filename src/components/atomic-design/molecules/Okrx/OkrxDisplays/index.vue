@@ -80,14 +80,14 @@ const display = ref(null)
 const okrxDisplays = computed(() => {
   let okrx_displays = okrxDisplayStore().entries.filter((okrx_display: OkrxDisplay) => {
     let matched =
-      okrx_display.okrx_displayable_id === props.okrxDisplayableId &&
-      okrx_display.okrx_displayable_type === props.okrxDisplayableType &&
-      okrx_display.type === props.okrxDisplayType
-
+    okrx_display.okrx_displayable_id === props.okrxDisplayableId &&
+    okrx_display.okrx_displayable_type === props.okrxDisplayableType &&
+    okrx_display.type === props.okrxDisplayType
+    
     if (props.ownerId) {
       matched = matched && okrx_display.owner_id === props.ownerId
     }
-
+  
     return matched
   })
   let child_items: number[] = []
@@ -153,7 +153,7 @@ function fetch() {
   }
 
   okrxDisplayStore()
-    .get({ params, use_fetch_history: true })
+    .get({ params: params, use_fetch_history: true })
     .then(() => {
       isLoading.value = false
       nextTick(() => {
@@ -183,6 +183,8 @@ watch(
 watch(
   () => props.dateFilter,
   async (newVal) => {
+    okrxDisplayStore().entries = okrxDisplayStore().entries.filter(entry => entry.okrx_displayable_type === 'organization')
+    okrxDisplayStore().fetch_histories = []
     if (newVal) {
       fetch();
     }

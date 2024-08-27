@@ -33,7 +33,7 @@ export default {
       return this.form.waypoints.filter(i => i.target_date).sort((a, b) => parseISO(a.target_date).getTime() - parseISO(b.target_date).getTime())
     },
     validWaypoints() {
-      return this.waypoints.filter(i => !isNaN(useFloat().customParseFloat(i.target_value)))
+      return this.waypoints
     },
     chartConfig() {
       var config = {
