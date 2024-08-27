@@ -6,9 +6,8 @@
     <input
       readonly
       :class="inputClass"
-      v-model="form.objective_statement"
+      :value="okrx.objective_statement ?? okrx.xfactor_statement"
       type="text"
-      @change="submit"
       name="objective_statement"
       @keydown.enter="$emit('showKeyResult')"
       :style="{ paddingRight: `${paddingRight}px` }"
@@ -16,17 +15,16 @@
       placeholder="Type your Objective here"
       required
     />
+    <div v-if="showOptions" class="options absolute right-[10px] top-[50%] translate-y-[-50%]">
+      <div class="flex space-x-3">
+        <Options ref="options" :okrx="okrx" :okrxDisplay="okrxDisplay" />
+      </div>
+    </div>
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, onMounted, ref, watch, type PropType } from 'vue'
-
-// lib
-import Form from '@/lib/Form'
-
-// store
-import { okrxStore } from '@/stores/okrx/okrx'
+import { computed, type PropType } from 'vue'
 
 // types
 import type { OkrxDisplay } from '@/types/Okrx/OkrxDisplay'
@@ -34,6 +32,7 @@ import type { Okrx } from '@/types/Okrx/Okrx'
 
 // common components
 import ObjectiveIcon from '@/components/atomic-design/atoms/icons/okrx/Objective.vue'
+import Options from '@/views/Organization/children/Huddles/children/Detail/children/Main/children/Okrxs/components/TopLevelOkrs/components/TopLevelOkr/components/ObjectiveStatement/components/Options.vue'
 
 const props = defineProps({
   okrx: {
@@ -53,18 +52,14 @@ const props = defineProps({
   },
   isXFactorsVisible: {
     type: Boolean
+  },
+  showOptions: {
+    type: Boolean,
+    default: false
   }
 })
 
 defineEmits(['showKeyResult', 'showXFactor'])
-
-// state
-const form = ref(
-  new Form({
-    objective_statement: null,
-    type: 'okr'
-  })
-)
 
 // computed
 const showConvertButton = computed(() => props.okrx.status === 'draft')
@@ -89,20 +84,4 @@ const paddingRight = computed(() => {
 
   return padding
 })
-
-// methods
-function submit() {
-  okrxStore().patch(props.okrx.okrx_id, form.value)
-}
-
-onMounted(() => {
-  form.value.fill(props.okrx)
-})
-
-watch(
-  () => props.okrx.objective_statement,
-  () => {
-    form.value.fill(props.okrx)
-  }
-)
 </script>

@@ -1,10 +1,8 @@
 <template>
-  <div>
-    <div class="bg-blue-200/25 rounded border border-gray-300" v-if="okrx">
-      <ObjectiveStatement ref="objectiveStatement" :okrx="okrx" :okrxDisplay="okrxDisplay"
-        :inputClass="'border-b rounded-b-none'" />
-      <KeyResult ref="keyResult" :okrx="okrx" />
-    </div>
+  <div class="bg-blue-200/25 rounded border border-gray-300" v-if="okrx">
+    <ObjectiveStatement ref="objectiveStatement" :okrx="okrx" :okrxDisplay="okrxDisplay"
+      :inputClass="'border-b rounded-b-none'" :showOptions="showOptions"/>
+    <KeyResult ref="keyResult" :okrx="okrx" />
   </div>
 </template>
 <script setup lang="ts">
@@ -21,6 +19,10 @@ const props = defineProps({
   okrxDisplay: {
     type: Object as PropType<OkrxDisplay>,
     required: true
+  },
+  showOptions: {
+    type: Boolean,
+    default: false
   }
 })
 
