@@ -1,6 +1,6 @@
 <template>
   <div>
-    <button :disabled="sessionRecorderStore().isLoading" v-if="recordingStatus == SessionRecordingStatus.Pending"
+    <button :disabled="sessionRecorderStore().isLoading" v-if="recordingStatus == SessionRecordingStatus.Pending || recordingStatus == SessionRecordingStatus.Stopped"
       @click="toggleRecord" v-tippy="{ content: recordingBtnTooltip }"
       class="active:opacity-75 w-[40px] p-2 focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center"
       :class="recordingBtnColor">
@@ -66,7 +66,7 @@ const isBusy = ref(false);
 // computed
 const isAllowedToRecord = computed(() => {
   const session = sessionStore().currentSession
-  return session?.last_recorded_by == null || session?.last_recorded_by == authStore().user?.user_id || session.recording_status == SessionRecordingStatus.Pending
+  return session?.last_recorded_by == null || session?.last_recorded_by == authStore().user?.user_id || session.recording_status == SessionRecordingStatus.Pending || session.recording_status == SessionRecordingStatus.Stopped
 })
 const currentRecorder = computed(() => userStore().entries.find(i => i.user_id == sessionStore().currentSession?.last_recorded_by))
 const recordingStatus = computed(() => sessionStore().currentSession?.recording_status)
@@ -137,7 +137,7 @@ function togglePauseContinue() {
 onMounted(() => {
   if (recordingStatus.value != SessionRecordingStatus.Pending && sessionRecorderStore().recorder == null) {
     // put recording back to pending if the recorder has not been initiated yet
-    useSessionRecorder().setRecordingStatus(SessionRecordingStatus.Pending)
+    useSessionRecorder().setRecordingStatus(SessionRecordingStatus.Stopped)
   }
 })
 </script>
