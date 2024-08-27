@@ -1,5 +1,5 @@
 <template>
-  <button @click="showVideo" class="flex items-center border-l pl-3 font-semibold" v-if="recorderStatus != 'pending'"
+  <button @click="showVideo" class="flex items-center border-l pl-3 font-semibold" v-if="recorderStatus != 'pending' && recorderStatus != 'stopped'"
     :class="recordingClass">
     <div class="mr-2 relative border-4 border-gray-500 rounded-full inline-block w-[26px] h-[26px]">
       <Fa v-if="recorderStatus != SessionRecordingStatus.Completed" :class="recordingBtnColor" class="absolute-center"
@@ -26,6 +26,7 @@ import { sessionStore } from '@/stores/session/session';
 
 // common components
 import SessionRecorderModal from '@/components/atomic-design/organisms/RecorderModal/index.vue';
+import { authStore } from '@/stores/auth';
 
 // refs
 const sessionRecorderModal = ref<InstanceType<typeof SessionRecorderModal>>()
@@ -36,6 +37,7 @@ const currentSession = computed(() => sessionStore().entries.find(i => i.session
 const recordingBtnColor = computed(() => {
   switch (recorderStatus.value) {
     case SessionRecordingStatus.Pending:
+    case SessionRecordingStatus.Stopped:
       return 'text-white';
     case SessionRecordingStatus.Recording:
       return 'text-danger';
@@ -109,7 +111,7 @@ onBeforeUnmount(() => {
 })
 
 watch(() => currentSession.value?.status, (new_value, old_value) => {
-  if (old_value == SessionStatus.InProgress && new_value != SessionStatus.InProgress && currentSession.value?.recording_status == SessionRecordingStatus.Recording) {
+  if (old_value == SessionStatus.InProgress && new_value != SessionStatus.InProgress && currentSession.value?.recording_status == SessionRecordingStatus.Recording && currentSession.value?.last_recorded_by == authStore().user?.user_id) {
     sessionRecorderStore().stopRecording()
   }
 })

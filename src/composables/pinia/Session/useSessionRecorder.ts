@@ -45,7 +45,7 @@ export default function useSessionRecorder() {
       sessionStore().find(sessionId.value || sessionStore().currentSession?.session_id || 0)
       .then((session: Session) => {
         // check if user has access to record at the moment
-        if (session.recording_status == SessionRecordingStatus.Pending || session.last_recorded_by == authStore().user?.user_id) {
+        if (session.recording_status == SessionRecordingStatus.Stopped || session.recording_status == SessionRecordingStatus.Pending || session.last_recorded_by == authStore().user?.user_id) {
           resolve(true)
         } else {
           reject()

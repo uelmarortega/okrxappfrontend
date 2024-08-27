@@ -15,10 +15,9 @@
 
         <!-- session recorder -->
         <div>
-          <button @click="handleViewRecording" v-if="session?.status == 'completed'"
-            v-tippy="isSessionComplete ? 'View Session Recording' : 'Playback Unavailable'"
-            class="mx-2 flex space-x-2 items-center px-2 py-1 font-semibold focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center text-white"
-            :class="statusClass">
+          <button @click="handleViewRecording" v-if="session?.recording_status == 'completed'"
+            v-tippy="'View Session Recording'"
+            class="mx-2 flex space-x-2 items-center px-2 py-1 font-semibold focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center text-white bg-primary">
             <Fa :icon="['fal', 'video']" />
             <div>Playback</div>
           </button>
@@ -120,22 +119,8 @@ const isViewable = computed(() => {
   return
 })
 
-
-//session recorder
-const isSessionComplete = computed(() =>
-  session.value?.status === 'completed' &&
-  session.value?.transcription_status === 'completed' &&
-  session.value?.recording_status === 'completed'
-);
-
-const statusClass = computed(() =>
-  isSessionComplete.value ? 'bg-primary' : 'bg-gray-300'
-);
-
 const handleViewRecording = () => {
-  if (isSessionComplete.value) {
-    sessionRecorderModal.value?.show();
-  }
+  sessionRecorderModal.value?.show();
 };
 
 

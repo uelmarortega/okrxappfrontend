@@ -236,7 +236,7 @@ export const sessionRecorderStore = defineStore('session_recorder', () => {
             recordingChunks.value.length == 0
           ) {
             clearInterval(uploadInterval.value)
-            use_session_recorder.setRecordingStatus(SessionRecordingStatus.Pending)
+            use_session_recorder.setRecordingStatus(SessionRecordingStatus.Stopped)
             recorder.value = null
           }
         })
