@@ -281,7 +281,7 @@ const transcriptionItems = computed(() => {
       }
 
       transcription.segments.forEach((segment: any) => {
-        if (segment.text === '' || segment.text === ' ...') return;
+        if (segment.text === '' || segment.text === ' ...' || segment.noSpeechProb > 0.9) return;
 
         transcriptions.push({
           user_id: attendance.user_id,

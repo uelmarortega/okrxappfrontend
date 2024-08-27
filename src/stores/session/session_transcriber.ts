@@ -25,6 +25,7 @@ export const sessionTranscriberStore = defineStore('session_transcriber', () => 
   const recordingGroupName = ref()
   const recording_interval_in_seconds = 2
   let last_spoken_timestamp = 0
+  let is_initial_chunk_uploaded = false
 
   // computed
   const recordingStatus = computed(() => {
@@ -39,6 +40,7 @@ export const sessionTranscriberStore = defineStore('session_transcriber', () => 
 
   // functions
   function startRecording() {
+    is_initial_chunk_uploaded = false
     currentSessionId.value = sessionStore().currentSession?.session_id
 
     if (!merger.value) {
@@ -69,20 +71,23 @@ export const sessionTranscriberStore = defineStore('session_transcriber', () => 
             const chunk_name = `${
               recordingGroupName.value
             }--audio-recording_chunk_${new Date().getTime()}.ogg`
-            const should_chunk =
+            const should_upload_chunk =
+              !is_initial_chunk_uploaded ||
               videoRoomStore().webrtc?.mainHandle?.soundMeter?.isSpeaking ||
               new Date().getTime() - last_spoken_timestamp <= (recording_interval_in_seconds + 1) * 1000
 
-            if (!should_chunk) {
+            if (!should_upload_chunk) {
               recordingGroupName.value = new Date().getTime()
             }
 
             recorder.value?.stopRecording().then(async () => {
-              if (should_chunk) {
+              if (should_upload_chunk) {
                 addRecordingChunk({
                   blob: await _recorder.getBlob(),
                   name: chunk_name
                 })
+
+                is_initial_chunk_uploaded = true
               }
 
               _recorder.destroy()

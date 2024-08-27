@@ -102,12 +102,10 @@ const recordingBtnTooltip = computed(() => {
 // methods
 function toggleRecord() {
   isBusy.value = true
-  if (recordingStatus.value == 'recording') {
+  if (recordingStatus.value == 'recording' || recordingStatus.value == SessionRecordingStatus.Paused) {
     if (isAllowedToRecord.value) {
       sessionRecorderStore().stopRecording()
-        .finally(() => {
-          isBusy.value = false
-        })
+      isBusy.value = false
     } else {
       isBusy.value = false
       Swal.fire('Unavailable', `${currentRecorder.value?.profile?.first_name} is currently recording.`, 'warning')
