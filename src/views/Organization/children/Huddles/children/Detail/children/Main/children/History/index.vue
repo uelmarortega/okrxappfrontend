@@ -30,7 +30,7 @@
       <div>
         <VDatePicker v-model="currentDate" class="w-full" borderless mode="date" />
       </div>
-      <div v-if="sessions.length > 0">
+      <!-- <div v-if="sessions.length > 0">
         <div class="flex border-t px-3 py-2 border-b">
           <div class="ml-2">
             Observers
@@ -39,16 +39,57 @@
         <div>
           <Observers :session="sessions[0]" />
         </div>
-      </div>
+      </div> -->
     </div>
     <div class="grow relative">
       <PerfectScrollbar class="!absolute w-full h-full">
-        <div class="p-4 container !max-w-[1200px] mx-auto">
-          <div v-if="sessions.length > 0">
-            <AttendanceTable v-for="session in sessions" :session="session" :key="session.session_id" />
-          </div>
-          <div v-else class="text-gray-500">
-            No sessions found for this date.
+        <div class="p-4 mx-auto ">
+          <div class="">
+            <div v-if="sessions.length > 0">
+              <div v-for="session in sessions" :key="session.session_id">
+                <div class="p-4">
+                  <ConductedAccordion>
+                    <template v-slot:header>
+                      <div class="text-sm text-gray-500">
+                        Conducted at
+                      </div>
+                      <div class="text-sm font-semibold">
+                        {{ useDateFormatter().formatDate(session.started_at, 'h:mm a dd MMMM yyyy') }}
+                      </div>
+                    </template>
+                    <template v-slot:body>
+                      <div class="grid grid-cols-12">
+                        <div class="col-span-3 border-r border-t">
+                          <AttendanceTable :session="session" />
+                        </div>
+                        <div class="col-span-9 border-t"
+                          :class="{ 'flex justify-center items-center': session.recording_status != 'completed' && session.transcription_status != 'completed' }">
+
+                          <div class="text-3xl"
+                            v-if="session.recording_status != 'completed' && session.transcription_status != 'completed'">
+                            <div class="text-center mb-3 text-gray-500">
+                              <Fa :icon="['fal', 'video-slash']" />
+                            </div>
+                            <div class="text-center">
+                              Playback Unavailable
+                              <div class="text-sm text-gray-500">
+                                The recording for this session is currently unavailable, or no recording occurred.
+                              </div>
+                            </div>
+                          </div>
+
+                          <Recorder class="p-10" :actionableData="huddle" :actionableId="huddle.huddle_id"
+                            :actionableType="Model.Huddle" :session="session" v-else />
+                        </div>
+                      </div>
+                    </template>
+                  </ConductedAccordion>
+                </div>
+              </div>
+            </div>
+            <div v-else class="text-gray-500">
+              No sessions found for this date.
+            </div>
           </div>
         </div>
       </PerfectScrollbar>
@@ -62,9 +103,13 @@ import { format } from 'date-fns';
 
 // composables
 import useSchedule from '@/composables/utils/Schedule/useSchedule';
+import { useDateFormatter } from '@/composables/utils/useDateFormatter';
 
 // types
 import type { Huddle } from '@/types/Huddle/Huddle';
+
+// enums
+import Model from '@/enum/modules/Model';
 
 // stores
 import { scheduleStore } from '@/stores/schedule/schedule';
@@ -72,10 +117,12 @@ import { sessionStore } from '@/stores/session/session';
 
 // common components
 import Frequency from '@/components/atomic-design/molecules/Huddle/Frequency/index.vue';
+import Recorder from '@/components/atomic-design/molecules/Session/Recorder/index.vue';
 
 // relative components
-import Observers from './components/Observers/index.vue';
+// import Observers from './components/Observers/index.vue';
 import AttendanceTable from './components/AttendanceTable/index.vue'
+import ConductedAccordion from './components/ConductedAccordion.vue'
 
 const props = defineProps({
   huddle: {
@@ -94,6 +141,7 @@ const sessions = computed(() => sessionStore().entries.filter(i =>
   && i.sessionable_id === props.huddle.huddle_id
   && i.sessionable_type === 'huddle'
 ).sort((a, b) => b.session_id - a.session_id))
+
 
 // methods
 function fetch() {

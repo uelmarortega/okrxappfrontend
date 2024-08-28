@@ -154,9 +154,9 @@ const query = computed(() => {
 
 const navItems = [
   { label: 'User Activity Summary', view: 'user_activity_summary' },
-  { label: 'Screen Snapshots', view: 'screen_snapshots' },
-  { label: 'Applications', view: 'applications' },
-  { label: 'Websites', view: 'websites' },
+  // { label: 'Screen Snapshots', view: 'screen_snapshots' },
+  // { label: 'Applications', view: 'applications' },
+  // { label: 'Websites', view: 'websites' },
   // { label: 'Keystrokes', view: 'keystrokes' },
 ]
 
