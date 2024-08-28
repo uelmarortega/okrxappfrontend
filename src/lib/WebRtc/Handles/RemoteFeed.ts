@@ -3,8 +3,9 @@ import type MediaDeviceManager from '../../MediaDeviceManager'
 import SoundMeter from '../../SoundMeter'
 import Janus from '../Janus'
 import IceState from '@/enum/modules/video_room/IceState'
+import Emitter from '@/lib/Emitter'
 
-export default class RemoteFeed {
+export default class RemoteFeed extends Emitter {
   handle: any
   state!: IceState
   soundMeter!: SoundMeter
@@ -28,6 +29,7 @@ export default class RemoteFeed {
     public subscriberUserId: number,
     public mediaDevicesManager: MediaDeviceManager
   ) {
+    super()
     this.determineUserIdAndType()
   }
 
@@ -98,6 +100,7 @@ export default class RemoteFeed {
           }
         },
         onremotestream: (stream: MediaStream) => {
+          this.emit('audioAvailable', this)
           this.handleRemoteStream(stream)
         },
         slowLink: (uplink: any, lost: any) => {
