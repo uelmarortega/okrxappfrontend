@@ -58,6 +58,7 @@
     "openai": "^4.24.1",
     "pdfobject": "^2.3.0",
     "pinia": "^2.1.4",
+    "recordrtc": "^5.6.2",
     "signature_pad": "^4.1.7",
     "sweetalert2": "^11.6.13",
     "tiptap-extension-resize-image": "^1.0.3",

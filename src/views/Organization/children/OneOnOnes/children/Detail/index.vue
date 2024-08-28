@@ -37,6 +37,15 @@
         <div class="mx-auto" :class="{ 'hidden': route.name == 'one_on_one.export_preview' }">
           <DateNavigation :oneOnOne="oneOnOne" />
         </div>
+        <!-- session recorder -->
+        <div>
+          <button @click="handleViewRecording" v-if="currentSession?.recording_status == 'completed'"
+            v-tippy="'View Session Recording'"
+            class="ml-2 flex space-x-2 items-center py-1 px-2 text-md focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center text-white bg-primary">
+            <Fa :icon="['fal', 'video']" />
+            <div>Playback</div>
+          </button>
+        </div>
         <!-- purposely hidden to keep the layout in export view -->
         <div class="text-lg px-3" :class="{ 'hidden': route.name == 'one_on_one.export_preview' }">
           <SessionControls :oneOnOne="oneOnOne" v-if="route.name !== 'one_on_one.export_preview'" />
@@ -77,6 +86,12 @@
   <div class="absolute-center" v-else>
     <LoadingIndicator />
   </div>
+
+  <!-- session recorder modal -->
+  <!-- @vue-ignore -->
+  <SessionRecorderModal ref="sessionRecorderModal" :actionableData="oneOnOne" :actionableType="Model.OneOnOne"
+    :actionable-id="oneOnOne?.one_on_one_id" :session="currentSession" />
+
 </template>
 <script setup lang="ts">
 // npm dependencies
@@ -104,6 +119,7 @@ import SessionTimer from '@/components/atomic-design/organisms/Timer/SessionTime
 import LoadingIndicator from '@/components/atomic-design/molecules/LoadingIndicator.vue'
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
 import UnableToAccessPage from '@/components/atomic-design/atoms/UnableToAccessPage.vue'
+import SessionRecorderModal from '@/components/atomic-design/organisms/RecorderModal/index.vue';
 
 // relative components
 import Macros from './components/Macros/index.vue'
@@ -124,6 +140,7 @@ const currentDate = format(new Date, 'y-LL-dd')
 const isFetchingSession = ref(true)
 const filterExportForm = ref({})
 let abortController: AbortController
+const sessionRecorderModal = ref<InstanceType<typeof SessionRecorderModal>>()
 
 // computed
 const isVideoFeedExpanded = computed(() => route.name == 'one_on_one.main')
@@ -142,6 +159,12 @@ const currentSession = computed(() =>
     (i) => i.sessionable_id === oneOnOne.value?.one_on_one_id && i.sessionable_type === Model.OneOnOne && i.session_date === format(oneOnOneStore().currentDate, 'yyyy-MM-dd')
   )
 )
+
+const handleViewRecording = () => {
+  sessionRecorderModal.value?.show();
+};
+
+
 
 // methods
 async function fetch() {
@@ -166,7 +189,7 @@ function fetchSession() {
         sessionable_id: oneOnOne.value?.one_on_one_id,
         sessionable_type: Model.OneOnOne,
         session_date: format(oneOnOneStore().currentDate, 'yyyy-MM-dd'),
-        eager_loads: ["coachingLog"]
+        eager_loads: ["coachingLog", "attendances"]
       },
       abort_controller: abortController,
       use_fetch_history: true

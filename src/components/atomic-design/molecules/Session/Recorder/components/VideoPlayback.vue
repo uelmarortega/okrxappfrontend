@@ -1,0 +1,90 @@
+<template>
+  <div>
+    <!-- show only in huddle -->
+    <div class="flex justify-between items-center rounded-t mb-4"
+      v-if="session.sessionable_type == Model.Huddle && route.name == 'huddle.main.history' && !isModal">
+      <div class="flex items-center space-x-2">
+        <Fa :icon="['fas', 'circle-video']" class="text-md text-gray-700" />
+        <h1 class="text-gray-700 text-md font-medium leading-normal">{{ sessionable?.name }}</h1>
+      </div>
+    </div>
+
+    <!-- show only if not in huddle -->
+    <div v-if="session.sessionable_type != Model.Huddle || isModal" class="mb-4">
+      <div class="text-sm text-gray-500">
+        Conducted at
+      </div>
+      <div class="text-sm font-semibold">
+        {{ useDateFormatter().formatDate(props.session.started_at, 'h:mm a dd MMMM yyyy') }}
+      </div>
+    </div>
+
+
+    <div class="w-full flex flex-col gap-y-4 bg-white rounded-b">
+      <video ref="video" controls class="relative h-full w-full object-scale-down rounded-md" />
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+// npm dependencies
+import { ref, type PropType, onMounted, nextTick, computed } from 'vue'
+import { useRoute } from 'vue-router'
+
+// enums
+import Model from '@/enum/modules/Model';
+
+// composables
+import { useDateFormatter } from '@/composables/utils/useDateFormatter';
+
+// types
+import type { Session } from '@/types/Session/Session'
+import { oneOnOneStore } from '@/stores/one_on_one/one_on_one';
+import { winWinReportStore } from '@/stores/win_win/win_win_report';
+import { huddleStore } from '@/stores/huddle/huddle';
+import { retrospectiveStore } from '@/stores/retrospective/retrospective';
+import { reportOutStore } from '@/stores/report_out/report_out';
+
+const video = ref<HTMLVideoElement>()
+
+const props = defineProps({
+  videoUrl: {
+    type: String,
+    required: true,
+  },
+  session: {
+    type: Object as PropType<Session>,
+    required: true
+  },
+  isModal: {
+    type: Boolean
+  }
+})
+
+const route = useRoute()
+
+// computed
+const sessionable = computed(() => {
+  switch (props.session.sessionable_type) {
+    case Model.OneOnOne:
+      return oneOnOneStore().entries.find(i => i.one_on_one_id == props.session.sessionable_id)
+    case Model.WinWinReport:
+      return winWinReportStore().entries.find(i => i.win_win_report_id == props.session.sessionable_id)
+    case Model.Huddle:
+      return huddleStore().entries.find(i => i.huddle_id == props.session.sessionable_id)
+    case Model.Retrospective:
+      return retrospectiveStore().entries.find(i => i.retrospective_id == props.session.sessionable_id)
+    case Model.ReportOut:
+      return reportOutStore().entries.find(i => i.report_out_id == props.session.sessionable_id)
+  }
+  return
+})
+
+onMounted(() => {
+  nextTick(() => {
+    if (video.value) {
+      video.value.src = props.videoUrl
+    }
+  })
+})
+</script>
