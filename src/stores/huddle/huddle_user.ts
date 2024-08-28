@@ -10,6 +10,7 @@ export const huddleUserStore = defineStore('huddle_user', () => {
       identifier: 'huddle_user_id',
       path: 'huddle_users'
     },
+    allowComplexProps: ['synched_huddle_ids'],
     seedRelatedModels: (huddle_user) => {
       if (huddle_user.user) {
         userStore().insert(huddle_user.user)
