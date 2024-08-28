@@ -49,6 +49,8 @@ const fetch = () => {
         'videoRoom',
         'todaysSession.stopwatch',
         'latestSession.stopwatch',
+        'todaysSession.attendances',
+        'latestSession.attendances',
         'schedule',
         'department'
       ],

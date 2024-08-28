@@ -2,6 +2,8 @@ export default class SoundMeter {
   volume = 0
   stream!: MediaStream
   mic!: MediaStreamAudioSourceNode
+  isSpeaking = false
+  speakingTimeout: any
 
   constructor() {
     //
@@ -47,6 +49,14 @@ export default class SoundMeter {
       // leds((_volume * 100) / _sensibility)
       // console.log(_volume)
       this.volume = _volume * _sensibility
+
+      if (this.volume > 0.05) {
+        clearTimeout(this.speakingTimeout)
+        this.isSpeaking = true
+        this.speakingTimeout = setTimeout(() => {
+          this.isSpeaking = false
+        }, 500)
+      }
     }
 
     this.mic.connect(node).connect(context.destination)

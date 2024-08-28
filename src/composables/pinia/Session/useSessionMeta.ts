@@ -6,9 +6,11 @@ import { sessionAttendanceStore } from '@/stores/session/session_attendance'
 // types
 import type { Session } from '@/types/Session/Session'
 import SessionStatus from '@/enum/modules/session/SessionStatus'
+import useSessionMacroTrack from './useSessionMacroTrack'
 
 export default function useSession(crud: any, session: Ref<Session | null>) {
   const localMeta = ref<any>()
+  const use_session_macro_track = useSessionMacroTrack(crud, session)
 
   // computed
   const meta = computed<{ current_user_id: number; current_page: string, [x: string]: any }>(() => {
@@ -46,6 +48,10 @@ export default function useSession(crud: any, session: Ref<Session | null>) {
         ..._meta
       }
     }
+
+    if (_meta?.current_page) {
+      use_session_macro_track.setMacro(_meta.current_page)
+    }
   }
   function reset() {
     localMeta.value = null
@@ -64,6 +70,7 @@ export default function useSession(crud: any, session: Ref<Session | null>) {
     localMeta,
     meta,
     setMeta,
-    reset
+    reset,
+    ...use_session_macro_track
   }
 }
