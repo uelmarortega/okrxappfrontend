@@ -16,7 +16,6 @@ import type RemoteFeed from '@/lib/WebRtc/Handles/RemoteFeed'
 
 export const sessionRecorderStore = defineStore('session_recorder', () => {
   const currentSessionId = ref()
-  const shouldMergeOtherParticipantsAudio = ref(false)
   const recorder = ref()
   const stream = ref<MediaStream | null>()
   const recordingChunks = ref<Array<any>>([])
@@ -76,7 +75,7 @@ export const sessionRecorderStore = defineStore('session_recorder', () => {
   }
 
   function pauseRecording() {
-    isLoading.value = true;
+    isLoading.value = true
 
     use_session_recorder.setRecordingStatus(SessionRecordingStatus.Paused)
 
@@ -91,22 +90,22 @@ export const sessionRecorderStore = defineStore('session_recorder', () => {
         })
 
         _recorder.destroy()
-        isLoading.value = false;
+        isLoading.value = false
       })
     } else {
-      isLoading.value = false;
+      isLoading.value = false
     }
   }
 
   function continueRecording() {
-    isLoading.value = true;
+    isLoading.value = true
 
     use_session_recorder.setRecordingStatus(SessionRecordingStatus.Recording)
 
     return new Promise<void>((resolve) => {
       recorder.value = createRecorder(videoStreamMerger.value.result)
       recorder.value.startRecording().then(() => {
-        isLoading.value = false;
+        isLoading.value = false
         resolve()
       })
 
@@ -126,7 +125,7 @@ export const sessionRecorderStore = defineStore('session_recorder', () => {
           recorder.value.startRecording()
         } else {
           clearInterval(recording_interval)
-          isLoading.value = false;
+          isLoading.value = false
         }
       }, 1000 * recording_interval_in_seconds)
     })
@@ -183,29 +182,31 @@ export const sessionRecorderStore = defineStore('session_recorder', () => {
             stopRecording()
           }
 
-          shouldMergeOtherParticipantsAudio.value = _stream.getAudioTracks().length == 0
-
           mergeCurrentUserAudio()
 
-          if (shouldMergeOtherParticipantsAudio.value) {
-            // merge remote stream audio
-            videoRoomStore().webrtc?.remoteFeeds.map((remote_feed) => {
-              if (remote_feed.type == RemoteFeedType.Audio && remote_feed.stream) {
-                const _stream = remote_feed.stream.clone()
-                console.log('merge remote audio1 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++', _stream)
-                videoStreamMerger.value.addStream(_stream, {})
-              }
-            })
+          // merge remote stream audio
+          videoRoomStore().webrtc?.remoteFeeds.map((remote_feed) => {
+            if (remote_feed.type == RemoteFeedType.Audio && remote_feed.stream) {
+              const _stream = remote_feed.stream.clone()
+              console.log(
+                'merge remote audio1 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++',
+                _stream
+              )
+              videoStreamMerger.value.addStream(_stream, {})
+            }
+          })
 
-            videoRoomStore().webrtc?.on('audioAvailable', (remote_feed: RemoteFeed) => {
-              console.log(remote_feed)
-              if (remote_feed.type == RemoteFeedType.Audio && remote_feed.stream) {
-                const _stream = remote_feed.stream.clone()
-                console.log('merge remote audio1 =============================================================================================================================================', _stream)
-                videoStreamMerger.value.addStream(_stream, {})
-              }
-            })
-          }
+          videoRoomStore().webrtc?.on('audioAvailable', (remote_feed: RemoteFeed) => {
+            console.log(remote_feed)
+            if (remote_feed.type == RemoteFeedType.Audio && remote_feed.stream) {
+              const _stream = remote_feed.stream.clone()
+              console.log(
+                'merge remote audio1 =============================================================================================================================================',
+                _stream
+              )
+              videoStreamMerger.value.addStream(_stream, {})
+            }
+          })
         })
         .catch(() => {
           reject()
@@ -274,7 +275,8 @@ export const sessionRecorderStore = defineStore('session_recorder', () => {
 
   function acknowledgeRecordingChunk(payload: { file_key: string; file_name: string }) {
     return axios.post(
-      `${import.meta.env.VITE_BACKEND_URL}/api/sessions/${currentSessionId.value
+      `${import.meta.env.VITE_BACKEND_URL}/api/sessions/${
+        currentSessionId.value
       }/acknowledge_recording_chunk`,
       payload
     )
@@ -323,6 +325,6 @@ export const sessionRecorderStore = defineStore('session_recorder', () => {
     ...use_session_recorder,
     recordingChunks,
     recorder,
-    isLoading,
+    isLoading
   }
 })
