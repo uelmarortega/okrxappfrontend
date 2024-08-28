@@ -14,7 +14,7 @@ export const sessionAttendanceStore = defineStore('session_attendance', () => {
       identifier: 'session_attendance_id',
       path: 'session_attendances'
     },
-    allowComplexProps: ['meta', 'user'],
+    allowComplexProps: ['meta', 'user', 'transcription'],
     seedRelatedModels: (entry: any) => {
       if (entry.timers) {
         timerStore().merge(entry.timers)

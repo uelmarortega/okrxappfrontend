@@ -21,9 +21,11 @@
                     <div class="ml-auto flex items-center"
                       :class="{ 'hidden': route.name == 'win_win_report.export_preview' }">
                       <SessionTimer class="mr-3" />
-                      <CompleteWinWinVue class="mr-2" :win-win-report="winWinReport" />
+                      <!-- @vue-ignore -->
+                      <CompleteWinWinVue class="mr-2" :win-win-report="winWinReport" :session="currentSession" />
                       <div>
-                        <Button v-if="useWinWinReport().checkIfAuthCanEdit(winWinReport) && winWinReport.status !== 'completed'"
+                        <Button
+                          v-if="useWinWinReport().checkIfAuthCanEdit(winWinReport) && winWinReport.status !== 'completed'"
                           v-tippy="{ content: 'Edit WIN:WIN' }"
                           :to="{ name: 'win_win_reports.edit', params: { win_win_report_id: winWinReport.win_win_report_id } }"
                           variant="light" class="mr-2">
@@ -133,10 +135,14 @@ import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 import usePermission from '@/composables/usePermission'
 import useWinWinReport from '@/composables/utils/WinWinReport/useWinWinReport'
 
+// enums
+import Model from '@/enum/modules/Model'
+
 // stores
 import { winWinReportStore } from '@/stores/win_win/win_win_report'
 import { userStore } from '@/stores/user'
 import { authStore } from '@/stores/auth'
+import { sessionStore } from '@/stores/session/session'
 
 // common components
 import BreadCrumb from '@/components/atomic-design/atoms/BreadCrumb.vue'
@@ -156,7 +162,6 @@ import CompleteWinWinVue from './components/CompleteWinWin.vue'
 import ExportMacro from './components/Export/index.vue'
 import { clientableStore } from '@/stores/clientable/clientable'
 import { organizationStore } from '@/stores/organization/organization'
-import Model from '@/enum/modules/Model'
 
 // states
 const isLoaded = ref(false)
@@ -184,6 +189,10 @@ const role = computed(() => {
 })
 const clientable = computed(() => clientableStore().entries.find(i => i.resource_type === Model.WinWinReport && i.resource_id === winWinReport.value?.win_win_report_id))
 const client = computed(() => organizationStore().entries.find(i => i.organization_id === (clientable.value?.organization_id || winWinReport.value?.organization_id)))
+
+const currentSession = computed(() =>
+  sessionStore().entries.find((i) => i.sessionable_id == Number(route.params.win_win_report_id) && i.sessionable_type === Model.WinWinReport)
+)
 
 // methods
 function fetch() {
@@ -216,6 +225,20 @@ function fetch() {
     })
 }
 
+function fetchSession() {
+  sessionStore()
+    .get({
+      params: {
+        sessionable_id: Number(route.params.win_win_report_id),
+        sessionable_type: Model.WinWinReport,
+        eager_loads: ["attendances"]
+      },
+      use_fetch_history: true
+    })
+    .finally(() => {
+    })
+}
+
 function filterExport(form: any) {
   filterExportForm.value = form
 }
@@ -224,10 +247,12 @@ function filterExport(form: any) {
 onMounted(async () => {
   winWinReportStore().listen(route.params.win_win_report_id.toString())
   fetch()
+  fetchSession()
 })
 
 watch(() => route.params.win_win_report_id, () => {
   fetch()
+  fetchSession()
   // @ts-ignore
   winWinReportStore().isExportPdfExpanded = false
 })

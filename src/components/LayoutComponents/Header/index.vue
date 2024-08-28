@@ -1,7 +1,9 @@
 <template>
   <div class="border-b border-solid h-13 position-relatize z-1000 p-2 pl-4 flex">
     <AppLauncher class="mr-2" />
-    <img src="@/assets/logo/okrx-logo.svg" class="mr-8 w-[130px]" />
+    <img src="@/assets/logo/okrx-logo.svg" class="mr-5 w-[130px]" />
+    <RecordingIndicator />
+    <Transcriber />
 
     <div class="ml-auto flex items-center" v-if="auth">
       <!-- <button class="text-gray-600 cursor-pointer border-none outline-none hover:text-blue-500 mx-2" data-prodcamp-changelog v-b-tooltip.hover.bottom="'What\'s New'">
@@ -40,6 +42,9 @@ import UserDropdown from './components/UserDropdown.vue'
 import AppLauncher from './components/AppLauncher/index.vue'
 import Notification from './components/Notification/index.vue'
 import GeneralNotes from './components/GeneralNotes/index.vue'
+import RecordingIndicator from './components/RecordingIndicator.vue'
+import Transcriber from './components/Transcriber.vue';
+
 
 const auth = computed(() => authStore().user)
 

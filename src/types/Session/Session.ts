@@ -1,5 +1,7 @@
 import type Model from '@/enum/modules/Model'
+import type SessionRecordingStatus from '@/enum/modules/session/SessionRecordingStatus'
 import type SessionStatus from '@/enum/modules/session/SessionStatus'
+import type TranscriptionStatus from '@/enum/modules/session/TranscriptionStatus'
 
 type Session = {
   session_id: number
@@ -10,11 +12,16 @@ type Session = {
   stopped_by?: number
 
   status: SessionStatus
+  recording_status: SessionRecordingStatus
+  transcription_status: TranscriptionStatus
+  video_recording_url: string
+  last_recorded_by?: number
 
   started_at: string
   ended_at: string
   is_latest_of_the_day: string
   meta: any
+  macro_track: any
   session_date: string,
   coaching_log: any,
 }

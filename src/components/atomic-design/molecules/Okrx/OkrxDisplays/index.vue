@@ -132,7 +132,11 @@ function fetch() {
         eager_loads: ['okrx.okrxEntries', 'okrx.okrxWaypoints'],
         nested_with_counts: ['okrx.unreadChats'],
         owner_id: props.ownerId,
-        not_paginated: true
+        not_paginated: true,
+        date_range: [{
+          "from": "2023-01-01",
+          "to": "2023-03-31"
+        }]
       },
       use_fetch_history: true
     })
