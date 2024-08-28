@@ -66,16 +66,16 @@
           Huddle Format
         </label>
         <div id="huddle_format" class="flex gap-x-4">
-          <Radio name="huddle_format" value="top-3" v-model="form.task_priority_format">
-            <span class="flex items-center gap-x-2">
-              <Top3Icon class="muted" />
-              Top 3 Daily
-            </span>
-          </Radio>
           <Radio name="huddle_format" value="1-3-5-model" v-model="form.task_priority_format" checked>
             <span class="flex items-center gap-x-2">
               <Task135Icon class="muted" />
               1-3-5 Model
+            </span>
+          </Radio>
+          <Radio name="huddle_format" value="top-3" v-model="form.task_priority_format">
+            <span class="flex items-center gap-x-2">
+              <Top3Icon class="muted" />
+              Top 3 Daily
             </span>
           </Radio>
         </div>

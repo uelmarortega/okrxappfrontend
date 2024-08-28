@@ -138,6 +138,8 @@ import {
   faFileSignature,
   faThumbsUp,
   faTable,
+  faRotate,
+  faCircleXmark,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -488,6 +490,8 @@ library.add(
   faSparklesSolid,
   faMessageSlashSolid,
   faSquareCheckSolid,
+  faRotate,
+  faCircleXmark,
 )
 
 export default {
