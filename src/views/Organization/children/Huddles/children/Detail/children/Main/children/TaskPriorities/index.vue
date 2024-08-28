@@ -8,19 +8,18 @@
         </div>
       </div>
 
-      <div v-if="taskPriorityFormat === '1-3-5-model'" class="bg-gray-100 rounded flex mb-10">
+      <div class="bg-gray-100 rounded flex mb-10">
         <div class="w-full">
-          <V135Model :huddleUser="currentHuddleUser" :date="previousDate" isPrevious />
+          <V135Model v-if="taskPriorityFormat === '1-3-5-model'" :huddleUser="currentHuddleUser" :date="previousDate" isPrevious />
+          <VTop3 v-else-if="taskPriorityFormat === 'top-3'" :huddleUser="currentHuddleUser" :date="previousDate" isPrevious />
         </div>
         <div class="p-4 mt-10">
           <Fa :icon="['fal', 'arrow-right']" class="text-slate-500" />
         </div>
         <div class="w-full">
-          <V135Model :huddleUser="currentHuddleUser" :date="currentDate" />
+          <V135Model v-if="taskPriorityFormat === '1-3-5-model'" :huddleUser="currentHuddleUser" :date="currentDate" />
+          <VTop3 v-else-if="taskPriorityFormat === 'top-3'" :huddleUser="currentHuddleUser" :date="currentDate" />
         </div>
-      </div>
-      <div v-else class="text-gray-500 p-3">
-        Only 1-3-5 Model is supported at the moment.
       </div>
     </div>
   </div>
@@ -40,6 +39,7 @@ import { sessionStore } from '@/stores/session/session'
 
 // relative components
 import V135Model from './components/135Model/index.vue'
+import VTop3 from './components/Top3Model/index.vue'
 import DateNavigation from './components/DateNavigation/index.vue'
 
 const props = defineProps({
