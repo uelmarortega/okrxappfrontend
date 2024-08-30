@@ -1,6 +1,12 @@
 <template>
   <Modal ref="modal">
-    <div class="w-[1100px] bg-white rounded">
+    <div v-if="isLoading" class="p-4 w-[500px] bg-white rounded">
+      <Spinner class="mx-auto" size="10" />
+    </div>
+    <div v-else-if="!isAccessible" class="w-[500px] h-[300px] relative bg-white rounded">
+      <UnableToAccessPage title="Access denied" description="You need permission to update this scoreboard." />
+    </div>
+    <div v-else class="w-[1100px] bg-white rounded">
       <div class="flex items-center border-b px-4 py-4">
         <p class="font-bold">
           {{ objectiveState }}
@@ -70,16 +76,21 @@
 <script setup lang="ts">
 // npm dependencies
 import { computed, ref, type PropType } from 'vue'
+import { Spinner } from 'flowbite-vue'
 
 // composables
 import useFullNamePreviewLag from '@/composables/utils/Okrx/Lag/useFullNamePreview'
 import useFullNamePreviewLead from '@/composables/utils/Okrx/Lead/useFullNamePreview'
+
+// stores
+import { okrxStore } from '@/stores/okrx/okrx'
 
 // types
 import type { Okrx } from '@/types/Okrx/Okrx'
 
 // common components
 import Modal from '@/components/atomic-design/molecules/Modal.vue'
+import UnableToAccessPage from '@/components/atomic-design/atoms/UnableToAccessPage.vue'
 
 // relative components
 import Status from './components/Status/index.vue'
@@ -103,6 +114,8 @@ const emit = defineEmits(['restored'])
 // state
 const modal = ref<typeof Modal>()
 const view = ref<'status' | 'waypoints' | 'description' | 'settings' | 'connections'>('status')
+const isLoading = ref(false)
+const isAccessible = ref(false)
 
 // computed
 const objectiveState = computed(() => props.okrx.type === OkrxType.Okr ? props.okrx.objective_statement : props.okrx.xfactor_statement)
@@ -121,6 +134,15 @@ function show(_view: typeof view.value = 'status') {
     modal.value.show()
     view.value = _view
   }
+
+  isLoading.value = true
+  okrxStore().validateAccess(props.okrx.okrx_id)
+  .then((data) => {
+    if (data) {
+      isAccessible.value = true
+    }
+    isLoading.value = false
+  })
 }
 function hide() {
   if (modal.value) {

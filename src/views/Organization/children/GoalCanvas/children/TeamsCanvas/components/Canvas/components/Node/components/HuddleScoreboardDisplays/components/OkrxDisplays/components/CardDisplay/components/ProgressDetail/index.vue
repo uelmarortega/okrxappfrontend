@@ -21,5 +21,4 @@ defineProps({
     required: true
   },
 })
-
 </script>
