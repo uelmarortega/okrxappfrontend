@@ -111,10 +111,15 @@ const sessionData = ref({});
 const sessionRecorderModal = ref<InstanceType<typeof SessionRecorderModal>>()
 
 // session recorder
-const isSessionComplete = (session: Session) =>
-  session.status === 'completed' &&
-  session.transcription_status === 'completed' &&
-  session.recording_status === 'completed';
+const isSessionComplete = (session: Session) => {
+  if (session) {
+    return session.status === 'completed' &&
+      session.transcription_status === 'completed' &&
+      session.recording_status === 'completed';
+  }
+  return false
+}
+
 
 const statusClass = (session: Session) =>
   isSessionComplete(session) ? 'bg-primary' : 'bg-gray-300';

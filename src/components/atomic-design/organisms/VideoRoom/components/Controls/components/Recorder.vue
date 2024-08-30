@@ -73,6 +73,7 @@ const recordingStatus = computed(() => sessionStore().currentSession?.recording_
 const recordingBtnColor = computed(() => {
   switch (recordingStatus.value) {
     case 'pending':
+    case 'stopped':
       return 'text-white';
     case 'recording':
       return 'text-danger';
@@ -87,6 +88,7 @@ const recordingBtnColor = computed(() => {
 const recordingBtnTooltip = computed(() => {
   switch (recordingStatus.value) {
     case 'pending':
+    case 'stopped':
       return 'Start Recording (Beta)';
     case 'recording':
       return isAllowedToRecord.value ? 'Recording in progress (Click to stop)' : `${currentRecorder.value?.profile?.first_name} is recording this call`;
@@ -110,7 +112,7 @@ function toggleRecord() {
       isBusy.value = false
       Swal.fire('Unavailable', `${currentRecorder.value?.profile?.first_name} is currently recording.`, 'warning')
     }
-  } else if (recordingStatus.value == 'pending') {
+  } else if (recordingStatus.value == 'pending' || recordingStatus.value == 'stopped') {
     sessionRecorderStore().startRecording()
       .finally(() => {
         isBusy.value = false

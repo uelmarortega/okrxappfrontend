@@ -22,7 +22,7 @@
       </Button>
 
       <!-- session recorder -->
-      <Button @click="handleViewRecording" v-if="session.recording_status === 'completed'"
+      <Button @click="handleViewRecording" v-if="session?.recording_status === 'completed'"
         v-tippy="'View Session Recording'" class="mx-2 flex items-center space-x-2 bg-primary">
         <Fa :icon="['fal', 'video']" />
         <span>Playback</span>
