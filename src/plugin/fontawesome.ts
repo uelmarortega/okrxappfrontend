@@ -137,9 +137,9 @@ import {
   faCircleEllipsis,
   faFileSignature,
   faThumbsUp,
-  faTable,
   faRotate,
   faCircleXmark,
+  faTable,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
