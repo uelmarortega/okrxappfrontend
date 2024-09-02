@@ -235,6 +235,7 @@ import {
   faSparkles as faSparklesSolid,
   faMessageSlash as faMessageSlashSolid,
   faSquareCheck as faSquareCheckSolid,
+  faList as faListSolid,
 } from '@fortawesome/pro-solid-svg-icons'
 
 import {
@@ -492,6 +493,7 @@ library.add(
   faSquareCheckSolid,
   faRotate,
   faCircleXmark,
+  faListSolid,
 )
 
 export default {

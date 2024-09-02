@@ -7,52 +7,39 @@
         </p>
         <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
       </div>
-      <div
-        v-html="fullNamePreview"
-        class="bg-gray-100 p-6 text-center text-primary text-xl font-semibold"
-      />
+      <div v-html="fullNamePreview" class="bg-gray-100 p-6 text-center text-primary text-xl font-semibold" />
       <div class="border-b">
         <!-- navigation -->
         <div class="flex">
-          <div
-            @click="view = 'status'"
-            class="p-3 cursor-pointer"
-            :class="view == 'status' ? 'border-b-2 border-primary' : 'text-gray-500'"
-          >
+          <div @click="view = 'status'" class="p-3 cursor-pointer"
+            :class="view == 'status' ? 'border-b-2 border-primary' : 'text-gray-500'">
             <Fa :icon="['fas', 'signal-bars']" class="mr-2" />
             Status
           </div>
-          <div
-            @click="view = 'waypoints'"
-            class="p-3 cursor-pointer"
-            :class="view == 'waypoints' ? 'border-b-2 border-primary' : 'text-gray-500'"
-          >
+          <div @click="view = 'waypoints'" class="p-3 cursor-pointer"
+            :class="view == 'waypoints' ? 'border-b-2 border-primary' : 'text-gray-500'">
             <Fa :icon="['fas', 'chart-line']" class="mr-2" />
             Waypoints
           </div>
-          <div
-            @click="view = 'description'"
-            class="p-3 cursor-pointer"
-            :class="view == 'description' ? 'border-b-2 border-primary' : 'text-gray-500'"
-          >
+          <div @click="view = 'description'" class="p-3 cursor-pointer"
+            :class="view == 'description' ? 'border-b-2 border-primary' : 'text-gray-500'">
             <Fa :icon="['fas', 'file-lines']" class="mr-2" />
             Description
           </div>
-          <div
-            @click="view = 'settings'"
-            class="p-3 cursor-pointer"
-            :class="view == 'settings' ? 'border-b-2 border-primary' : 'text-gray-500'"
-          >
+          <div @click="view = 'settings'" class="p-3 cursor-pointer"
+            :class="view == 'settings' ? 'border-b-2 border-primary' : 'text-gray-500'">
             <Fa :icon="['fal', 'gear']" class="mr-2" />
             Settings
           </div>
-          <div
-            @click="view = 'connections'"
-            class="p-3 cursor-pointer"
-            :class="view == 'connections' ? 'border-b-2 border-primary' : 'text-gray-500'"
-          >
+          <div @click="view = 'connections'" class="p-3 cursor-pointer"
+            :class="view == 'connections' ? 'border-b-2 border-primary' : 'text-gray-500'">
             <Fa :icon="['fas', 'chart-network']" class="mr-2" />
             Connections
+          </div>
+          <div @click="view = 'activities'" class="p-3 cursor-pointer"
+            :class="view == 'activities' ? 'border-b-2 border-primary' : 'text-gray-500'">
+            <Fa :icon="['fas', 'list']" class="mr-2" />
+            Activities
           </div>
         </div>
       </div>
@@ -62,6 +49,7 @@
         <Description :okrx="okrx" v-else-if="view == 'description'" />
         <Settings @restored="handleRestored" :okrx="okrx" v-else-if="view == 'settings'" />
         <Connections :okrx="okrx" v-else-if="view == 'connections'" />
+        <Activities v-else-if="view == 'activities'" class="mx-auto max-w-[800px] p-4 py-6" />
       </div>
       <Footer :okrx="okrx" />
     </div>
@@ -90,6 +78,7 @@ import Connections from './components/Connections/index.vue'
 import Footer from './components/Footer.vue'
 import OkrxType from '@/enum/modules/okrx/OkrxType'
 import ScoreboardType from '@/enum/modules/okrx/ScoreboardType'
+import Activities from './components/Activities/index.vue'
 
 const props = defineProps({
   okrx: {
@@ -102,7 +91,7 @@ const emit = defineEmits(['restored'])
 
 // state
 const modal = ref<typeof Modal>()
-const view = ref<'status' | 'waypoints' | 'description' | 'settings' | 'connections'>('status')
+const view = ref<'status' | 'waypoints' | 'description' | 'settings' | 'connections' | 'activities'>('status')
 
 // computed
 const objectiveState = computed(() => props.okrx.type === OkrxType.Okr ? props.okrx.objective_statement : props.okrx.xfactor_statement)
