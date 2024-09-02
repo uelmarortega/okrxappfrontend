@@ -481,8 +481,10 @@ library.add(
   faFileSignature,
   faSignatureSlashSolid,
   faSignature,
-  faBarsFilter,
   faTable,
+  faBarsFilter,
+  faRotate,
+  faCircleXmark,
   faRecordVinylSolid,
   faCircleSolid,
   faCommentsDuotone,
@@ -490,8 +492,6 @@ library.add(
   faSparklesSolid,
   faMessageSlashSolid,
   faSquareCheckSolid,
-  faRotate,
-  faCircleXmark,
 )
 
 export default {
