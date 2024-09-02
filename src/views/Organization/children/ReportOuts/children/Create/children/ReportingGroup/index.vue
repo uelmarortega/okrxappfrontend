@@ -11,9 +11,16 @@
         Add
       </button>
       <div v-if="selected_reporters.length">
-        <VReporter v-for="reporters in selected_reporters.sort(
-          (a: Reporter, b: Reporter) => a.sort - b.sort
-        )" :reporters="reporters" :key="reporters.sort" @remove="handleRemove" @moveUp="sortUp" @moveDown="sortDown" />
+        <Draggable 
+          class="relative min-h-[20px]"
+          :list="sortedReporters"
+          handleButtonTop="12px"
+          @sorted="handleSorted" 
+          identifier-field="reporter_id">
+          <template v-slot:body="{ item }">
+            <VReporter :reporters="item" :key="item.reporter_id" @remove="handleRemove" @moveUp="sortUp" @moveDown="sortDown" />
+          </template>
+        </Draggable>
       </div>
       <Groups class="mt-5" v-if="isClicked || form.reporters.length" :form="form" @selected="handleSelected" />
     </div>
@@ -24,9 +31,10 @@
 //components
 import Groups from './components/Groups.vue'
 import VReporter from './components/Reporter.vue'
+import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
 
 //vue
-import { ref, onMounted, watch, inject } from 'vue'
+import { ref, computed, onMounted, watch, inject } from 'vue'
 
 interface Reporter {
   children?: Array<Reporter>
@@ -46,6 +54,14 @@ const props = defineProps({
 
 const isClicked = ref(false)
 const { selected_reporters, sort } = inject<any>('report_out')
+
+const sortedReporters = computed(() => {
+  if (selected_reporters.value) {
+    return [...selected_reporters.value].sort((a, b) => a.sort - b.sort);
+  }
+
+  return []
+})
 
 function handleSelected(reporter: Reporter) {
   if (props.form.errors.has('reporters')) {
@@ -100,6 +116,14 @@ function sortDown(reporter: Reporter) {
       return item
     })
   }
+}
+
+function handleSorted(reporters: Array<Reporter>) {
+  selected_reporters.value = reporters.map((item: Reporter, index: number) => {
+    let temp = Object.assign({}, item)
+    temp.sort = index + 1
+    return temp
+  })
 }
 
 function isAlreadyAdded(reporter: Reporter) {
