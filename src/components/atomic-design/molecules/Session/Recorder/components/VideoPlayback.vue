@@ -93,7 +93,11 @@ const redirectToStartTime = () => {
 
 function playVideoSource() {
   if (video.value) {
-    video.value.src = props.videoUrl
+    // Set the start time without changing the src if it's already set
+    if (video.value.src !== props.videoUrl) {
+      video.value.src = props.videoUrl;
+    }
+
     redirectToStartTime()
   }
 }
@@ -105,6 +109,8 @@ onMounted(() => {
 })
 
 watch(() => props.startTime, () => {
-  playVideoSource()
+  nextTick(() => {
+    playVideoSource()
+  })
 }, { immediate: false })
 </script>
