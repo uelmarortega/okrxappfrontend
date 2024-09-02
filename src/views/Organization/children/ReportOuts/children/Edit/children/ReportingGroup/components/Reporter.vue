@@ -196,7 +196,7 @@ function handleMoveUp(reporter: ReportOutReporter) {
       return item
     })
 
-    saveSortedReports(re_sorted)
+    saveSortedReporters(re_sorted)
   }
 }
 
@@ -212,7 +212,7 @@ function handleMoveDown(reporter: ReportOutReporter) {
       return item
     })
 
-    saveSortedReports(re_sorted)
+    saveSortedReporters(re_sorted)
   }
 }
 
@@ -223,10 +223,10 @@ function handleSorted(child_reporters: Array<ReporterType>) {
     return temp
   })
 
-  saveSortedReports(re_sorted)
+  saveSortedReporters(re_sorted)
 }
 
-function saveSortedReports(re_sorted: Array<ReportOutReporter>) {
+function saveSortedReporters(re_sorted: Array<ReportOutReporter>) {
   reportOutReporterStore().sort({
       sort_data: re_sorted
     }).then(() => {
