@@ -53,13 +53,15 @@
   </div>
   <div class="pl-[30px] mt-2">
     <div v-if="reporters.children?.length">
-      <div v-for="(children, index) in reporters.children" :key="children.reporter_id + '-' + children.reporter_type">
-        <div
-          class="relative before:absolute before:-left-[15px] before:-top-[10px] before:h-[calc(100%+10px)] before:w-[1px] before:bg-gray-300 after:absolute after:-left-[15px] after:top-[25px] after:h-[1px] after:w-5 after:bg-gray-300"
-          :class="[index == reporters.children?.length - 1 ? 'before:h-[calc(10px+25px)]' : '']">
-          <Reporter :reporters="children" @remove="handleRemove" />
-        </div>
-      </div>
+      <Draggable class="relative min-h-[20px]" handleButtonTop="12px" :list="sortedChildren" @sorted="handleSorted" identifier-field="reporter_id">
+        <template v-slot:body="{ item, index }">
+          <div
+            class="relative before:absolute before:-left-[15px] before:-top-[10px] before:h-[calc(100%+10px)] before:w-[1px] before:bg-gray-300 after:absolute after:-left-[15px] after:top-[25px] after:h-[1px] after:w-5 after:bg-gray-300"
+            :class="[index == reporters.children?.length - 1 ? 'before:h-[calc(10px+25px)]' : '']">
+            <Reporter :reporters="item" :key="item.reporter_id" @remove="handleRemove" @move-up="handleMoveUp" @move-down="handleMoveDown" />
+          </div>
+        </template>
+      </Draggable>
     </div>
     <Groups v-if="isAddingAChild" :except="reporters.reporter_type" @selected="handleSelected" />
   </div>
@@ -69,6 +71,7 @@
 //components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 import Groups from './Groups.vue'
+import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
 
 //vue
 import { computed, ref, type PropType } from 'vue'
@@ -110,6 +113,14 @@ const reporterTypeName = computed(() => {
   }
 
   return name[props.reporters.reporter_type]
+})
+
+const sortedChildren = computed(() => {
+  if (props.reporters.children) {
+    return [...props.reporters.children].sort((a, b) => a.order - b.order);
+  }
+
+  return []
 })
 
 function handleSelected(new_reporter: Reporter) {
@@ -171,6 +182,64 @@ function handleRemove(child_reporter: ReporterType) {
       Swal.close()
     }
   })
+}
+
+function handleMoveUp(reporter: ReportOutReporter) {
+  let order = reporter.order - 1
+  if (order >= 1 && props.reporters.children) {
+    let re_sorted = props.reporters.children.map((item: ReportOutReporter) => {
+      if (order === item.order) {
+        return { ...item, order: order + 1 }
+      } else if (item.report_out_reporter_id === reporter.report_out_reporter_id) {
+        return { ...item, order }
+      }
+      return item
+    })
+
+    saveSortedReporters(re_sorted)
+  }
+}
+
+function handleMoveDown(reporter: ReportOutReporter) {
+  let order = reporter.order + 1
+  if (order >= 1 && props.reporters.children) {
+    let re_sorted = props.reporters.children.map((item: ReportOutReporter) => {
+      if (order === item.order) {
+        return { ...item, order: order - 1 }
+      } else if (item.report_out_reporter_id === reporter.report_out_reporter_id) {
+        return { ...item, order }
+      }
+      return item
+    })
+
+    saveSortedReporters(re_sorted)
+  }
+}
+
+function handleSorted(child_reporters: Array<ReporterType>) {
+  let re_sorted = child_reporters.map((item: ReportOutReporter, index: number) => {
+    let temp = Object.assign({}, item)
+    temp.order = index + 1
+    return temp
+  })
+
+  saveSortedReporters(re_sorted)
+}
+
+function saveSortedReporters(re_sorted: Array<ReportOutReporter>) {
+  reportOutReporterStore().sort({
+      sort_data: re_sorted
+    }).then(() => {
+      toast.success('Sorting successful!', {
+        position: 'top-right',
+      })
+      props.reporters.children = re_sorted
+    })
+    .catch(() => {
+      toast.error('Sorting failed. Please try again.', {
+        position: 'top-right',
+      })
+    })
 }
 
 function message(reporter: ReportOutReporter) {
