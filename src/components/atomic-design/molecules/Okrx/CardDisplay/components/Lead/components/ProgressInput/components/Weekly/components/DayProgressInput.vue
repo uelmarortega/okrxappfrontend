@@ -70,6 +70,9 @@ function submit() {
     form.value.value = useStringMath().stringMath(form.value.value)
 
     okrxEntryStore().post(form.value)
+    .catch(() => {
+      form.value.value = okrxEntry.value?.value
+    })
   } else if (okrxEntry.value) {
     okrxEntryStore().delete(okrxEntry.value.okrx_entry_id)
   }
