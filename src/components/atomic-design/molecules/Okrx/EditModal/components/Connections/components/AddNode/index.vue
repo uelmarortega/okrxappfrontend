@@ -103,7 +103,7 @@ function submit() {
     form.value.recipient_id = props.okrx.okrx_id
   }
   contributingScoreboardStore().busy = true
-  okrxStore().patch(Number(scoreboard?.okrx_id), form.value).then((data: any) => {
+  okrxStore().updateRecipient(Number(scoreboard?.okrx_id), form.value).then((data: any) => {
 
     contributingScoreboardStore().adding_contributor = null
     setTimeout(() => {
