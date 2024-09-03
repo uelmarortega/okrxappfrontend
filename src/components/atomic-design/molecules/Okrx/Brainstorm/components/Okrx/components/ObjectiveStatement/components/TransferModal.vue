@@ -1,12 +1,12 @@
 <template>
   <Modal ref="modal">
-    <div v-if="isLoading" class="p-4 w-[500px] bg-white rounded">
+    <div v-show="isLoading" class="p-4 w-[500px] bg-white rounded">
       <Spinner class="mx-auto" size="10" />
     </div>
-    <div v-else-if="!isAccessible" class="w-[500px] h-[300px] relative bg-white rounded">
+    <div v-show="!isLoading && !isAccessible" class="w-[500px] h-[300px] relative bg-white rounded">
       <UnableToAccessPage title="Access denied" description="You need permission to update this scoreboard." />
     </div>
-    <div v-else class="w-[28rem] rounded-t">
+    <div v-show="isAccessible" class="w-[28rem] rounded-t">
       <div class="bg-gray-50 p-4 flex justify-between items-center border-b">
         <div>
           <h1 class="text-gray-700 text-md font-medium leading-normal">Transfer OKRx To</h1>
@@ -94,17 +94,18 @@ const form = ref(
     'okrxable_id': null,
   })
 )
-const isLoading = ref(false)
+const isLoading = ref(true)
 const isAccessible = ref(false)
 
 //functions
 function show() {
+  isLoading.value = true
+
   if (modal.value) {
     clearForm()
     modal.value.show()
   }
 
-  isLoading.value = true
   okrxStore().validateAccess(props.okrx.okrx_id)
     .then((data) => {
       if (data) {
