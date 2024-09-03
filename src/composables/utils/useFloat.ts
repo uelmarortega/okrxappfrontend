@@ -17,7 +17,7 @@ export default function useFloat() {
   function customParseFloat(val: any) {
     if (val % 1 == 0) {
       return parseFloat(val)
-    } else if (countDecimals(val) > 1) {
+    } else if (countDecimals(val) > 0) {
       return parseFloat(parseFloat(val).toFixed(val > 1000 ? 0 : 2))
     } else {
       return parseFloat(val)
