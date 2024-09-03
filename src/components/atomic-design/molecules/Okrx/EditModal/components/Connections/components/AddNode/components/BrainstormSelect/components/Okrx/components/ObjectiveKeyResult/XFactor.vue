@@ -88,13 +88,11 @@ const isSelectable = computed(() => {
 watch(
   () => props.form.recipient_id,
   () => {
-    
-  if (!props.isRecipient) {
-      console.log(props.form.recipient_id)
-      var scoreboard = okrxStore().entries.find((i:any) => {
-        return i.okrx_id === Number(props.form.recipient_id)
-      })
-    emits('selectedXfactor', scoreboard)
+    if (!props.isRecipient) {
+        var scoreboard = okrxStore().entries.find((i:any) => {
+          return i.okrx_id === Number(props.form.recipient_id)
+        })
+      emits('selectedXfactor', scoreboard)
     }
   }
 )
