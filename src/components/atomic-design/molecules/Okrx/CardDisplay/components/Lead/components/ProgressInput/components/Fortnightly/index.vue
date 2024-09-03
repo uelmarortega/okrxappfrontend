@@ -82,6 +82,9 @@ import useOkrxProgress from '@/composables/utils/Okrx/Lead/useOkrxProgress'
 // relative components
 import ProgressInput from './components/ProgressInput.vue'
 
+// enum
+import Status from '@/enum/modules/okrx/Status'
+
 const props = defineProps({
   okrx: {
     type: Object as PropType<Okrx>,
@@ -150,6 +153,10 @@ const waypointPercentage = computed(() => {
 
 // methods
 function edit() {
+  if (props.okrx.status === Status.Retired) {
+    return
+  }
+  
   isEditing.value = true
 
   nextTick(() => {

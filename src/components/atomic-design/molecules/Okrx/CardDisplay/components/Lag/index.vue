@@ -139,6 +139,8 @@ import useOkrxProgress from '@/composables/utils/Okrx/Lag/useOkrxProgress'
 import useOkrxMeasurementType from '@/composables/utils/Okrx/useOkrxMeasurementType'
 import useFullNamePreview from '@/composables/utils/Okrx/Lag/useFullNamePreview'
 
+// enum
+import Status from '@/enum/modules/okrx/Status'
 
 // types
 import type { Okrx } from '@/types/Okrx/Okrx'
@@ -202,7 +204,7 @@ const topBackgroundClasses = computed(() => {
 })
 // methods
 function editCurrentValue() {
-  if(props.okrx.progress_type === 'cumulative') {
+  if(props.okrx.progress_type === 'cumulative' || props.okrx.status === Status.Retired) {
     return;
   }
 
