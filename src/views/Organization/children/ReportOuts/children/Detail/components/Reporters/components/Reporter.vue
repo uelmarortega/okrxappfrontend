@@ -90,6 +90,7 @@ const children = computed(() =>
   reportOutReporterStore().entries.filter(
     (i) => i.parent_id === props.reportOutReporter.report_out_reporter_id
   )
+  .sort((a, b) => a.order - b.order)
 )
 const isSelected = computed(() => {
   return (
