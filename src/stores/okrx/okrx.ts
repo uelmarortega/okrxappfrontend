@@ -82,6 +82,20 @@ export const okrxStore = defineStore('okrx', () => {
     })
   }
 
+  const updateRecipient = (id: number, form: Form) => {
+    return new Promise((resolve, reject) => {
+      form.patch(`${import.meta.env.VITE_BACKEND_URL}/api/okrxs/` + id + `/update_recipient`)
+      .then(({ data: { data } }: any) => {
+        crud.insert(data)
+
+        resolve(data)
+      })
+      .catch((error: any) => {
+        reject(error)
+      })
+    })
+  }
+
   const patch = (
     id: number,
     form: Form,
@@ -198,6 +212,7 @@ export const okrxStore = defineStore('okrx', () => {
     ...useOkrxGenerator(),
     duplicate,
     transfer,
-    validateAccess
+    validateAccess,
+    updateRecipient,
   }
 })

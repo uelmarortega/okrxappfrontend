@@ -4,10 +4,14 @@
       <template #trigger>
         <div class="relative" @click="isLoaded = true">
           <div class="relative">
-            <Input ref="huddleSearchInput" :value="selected" @input="handleChange"
-              @change="searchInput = $event.target.value" class="text-sm border border-gray-300 pr-[25px] pl-3 py-2"
+            <Input
+              ref="huddleSearchInput"
+              v-model="searchInput"
+              class="text-sm border border-gray-300 pr-[25px] pl-3 py-2"
               :class="[hasAppended ? 'rounded-l-none rounded-r-md' : 'rounded', inputClass]"
-              :placeholder="placeholder" />
+              :debounce="700"
+              :placeholder="placeholder"
+            />
 
             <button v-if="selected && !notClearable" type="button"
               class="absolute inset-y-0 right-2 flex items-center hover:text-red-500" @click="clear">
@@ -48,9 +52,6 @@ import Dropdown from '@/components/atomic-design/atoms/Dropdown.vue'
 // stores
 import { huddleStore } from '@/stores/huddle/huddle'
 
-//composables
-import { useDebounceFn } from '@vueuse/core'
-
 const searchInput = ref('')
 const selected = ref('')
 const emits = defineEmits(['selectedItem', 'clearItem'])
@@ -87,7 +88,7 @@ const computedQuery = computed(() => {
 
 function select(item: any) {
   selected.value = item.name
-  searchInput.value = ''
+  searchInput.value = item.name
   emits('selectedItem', item)
 }
 
@@ -97,10 +98,6 @@ function clear() {
   searchInput.value = ''
   huddleSearchInput.value?.focus()
 }
-
-const handleChange = useDebounceFn((event) => {
-  searchInput.value = event.target.value
-}, 800)
 
 defineExpose({
   clear,
