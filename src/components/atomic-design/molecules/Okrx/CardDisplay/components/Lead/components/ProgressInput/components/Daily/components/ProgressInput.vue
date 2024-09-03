@@ -1,8 +1,8 @@
 <template>
   <div class="relative">
-    <input @focus="$emit('showTooltip', tooltipContent)" @blur="$emit('hideTooltip')" @change="submit"
+    <input :disabled="okrx.status === Status.Retired" @focus="$emit('showTooltip', tooltipContent)" @blur="$emit('hideTooltip')" @change="submit"
       v-model="form.value" type="text" :class="(isToday ? 'border-primary ' : '') + classes"
-      class="p-0 text-sm w-full text-center border border-gray-300 border-b-0 leading-none" />
+      class="p-0 text-sm w-full text-center border border-gray-300 border-b-0 leading-none disabled:bg-gray-100" />
     <div class="absolute text-center top-full w-full text-[10px] text-gray-600 whitespace-nowrap">
       {{ dayAcronym }} / {{ targetStr }}
     </div>
@@ -25,6 +25,9 @@ import type { OkrxEntry } from '@/types/Okrx/OkrxEntry'
 // store
 import { okrxEntryStore } from '@/stores/okrx/okrx_entry'
 import useStringMath from '@/composables/utils/useStringMath'
+
+// enum
+import Status from '@/enum/modules/okrx/Status'
 
 const props = defineProps({
   okrx: {
