@@ -490,8 +490,6 @@ library.add(
   faSparklesSolid,
   faMessageSlashSolid,
   faSquareCheckSolid,
-  faRotate,
-  faCircleXmark,
 )
 
 export default {

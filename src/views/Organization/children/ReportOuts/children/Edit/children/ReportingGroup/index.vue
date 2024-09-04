@@ -6,10 +6,17 @@
     </h6>
     <div>
       <div v-if="props.form.reporters.length">
-        <VReporter v-for="reporters in props.form.reporters.sort(
-          (a: ReportOutReporter, b: ReportOutReporter) => a.order - b.order
-        )" :reporters="reporters" :key="reporters.order" @remove="handleRemove" @move-up="sortUp"
-          @move-down="sortDown" />
+        <Draggable 
+          class="relative min-h-[20px]"
+          :list="sortedReporters"
+          handleButtonTop="12px"
+          @sorted="handleSorted" 
+          identifier-field="reporter_id">
+          <template v-slot:body="{ item }">
+            <VReporter :reporters="item" :key="item.reporter_id" @remove="handleRemove" @move-up="sortUp"
+              @move-down="sortDown" />
+          </template>
+        </Draggable>
       </div>
       <Groups :form="form" @selected="handleSelected" />
     </div>
@@ -20,6 +27,10 @@
 //components
 import Groups from './components/Groups.vue'
 import VReporter from './components/Reporter.vue'
+import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
+
+//vue
+import { computed } from 'vue'
 
 //store
 import { reportOutReporterStore } from '@/stores/report_out/report_out_reporter'
@@ -40,6 +51,14 @@ const props = defineProps({
     type: Object,
     required: true
   }
+})
+
+const sortedReporters = computed(() => {
+  if (props.form.reporters) {
+    return [...props.form.reporters].sort((a, b) => a.order - b.order);
+  }
+
+  return []
 })
 
 function handleSelected(reporter: Reporter) {
@@ -117,11 +136,7 @@ function sortUp(reporter: ReportOutReporter) {
       return item
     })
 
-    reportOutReporterStore().sort({
-      sort_data: re_sorted
-    }).then(() => {
-      props.form.reporters = re_sorted
-    })
+    saveSortedReporters(re_sorted)
   }
 }
 
@@ -137,12 +152,35 @@ function sortDown(reporter: ReportOutReporter) {
       return item
     })
 
-    reportOutReporterStore().sort({
+    saveSortedReporters(re_sorted)
+  }
+}
+
+function handleSorted(reporters: Array<ReportOutReporter>) {
+  let re_sorted = reporters.map((item: ReportOutReporter, index: number) => {
+    let temp = Object.assign({}, item)
+    temp.order = index + 1
+    return temp
+  })
+
+  saveSortedReporters(re_sorted)
+}
+
+function saveSortedReporters(re_sorted: Array<ReportOutReporter>) {
+  reportOutReporterStore().sort({
       sort_data: re_sorted
-    }).then(() => {
+    })
+    .then(() => {
+      toast.success('Sorting successful!', {
+        position: 'top-right',
+      })
       props.form.reporters = re_sorted
     })
-  }
+    .catch(() => {
+      toast.error('Sorting failed. Please try again.', {
+        position: 'top-right',
+      })
+    })
 }
 
 function message(reporter: ReportOutReporter) {
