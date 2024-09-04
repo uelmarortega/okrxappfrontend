@@ -13,6 +13,7 @@ import useSessionRecorder from '@/composables/pinia/Session/useSessionRecorder'
 import SessionRecordingStatus from '@/enum/modules/session/SessionRecordingStatus'
 import RemoteFeedType from '@/enum/modules/video_room/RemoteFeedType'
 import type RemoteFeed from '@/lib/WebRtc/Handles/RemoteFeed'
+import useSessionRecorderTimer from '@/composables/pinia/Session/useSessionRecorderTimer'
 
 export const sessionRecorderStore = defineStore('session_recorder', () => {
   const currentSessionId = ref()
@@ -37,7 +38,9 @@ export const sessionRecorderStore = defineStore('session_recorder', () => {
         .setRecordingStatus('pending')
         .then(() => {
           captureScreen()
-            .then(() => {
+            .then(async () => {
+              await useSessionRecorderTimer().startTimer(currentSessionId.value)
+
               use_session_recorder.setRecordingStatus(SessionRecordingStatus.Recording)
 
               recorder.value = createRecorder(videoStreamMerger.value.result)

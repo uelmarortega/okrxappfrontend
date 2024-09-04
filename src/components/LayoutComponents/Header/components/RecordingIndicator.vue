@@ -27,6 +27,8 @@ import { sessionStore } from '@/stores/session/session';
 // common components
 import SessionRecorderModal from '@/components/atomic-design/organisms/RecorderModal/index.vue';
 import { authStore } from '@/stores/auth';
+import { timerStore } from '@/stores/timer';
+import TimerType from '@/enum/modules/timer/TimerType';
 
 // refs
 const sessionRecorderModal = ref<InstanceType<typeof SessionRecorderModal>>()
@@ -34,6 +36,7 @@ const sessionRecorderModal = ref<InstanceType<typeof SessionRecorderModal>>()
 // computed
 const recorderStatus = computed(() => sessionRecorderStore().recordingStatus)
 const currentSession = computed(() => sessionStore().entries.find(i => i.session_id == sessionRecorderStore().sessionId) || sessionStore().currentSession)
+const recorderTimer = computed(() => timerStore().entries.find(i => i.timerable_id == currentSession.value?.session_id && i.timerable_type == 'session-recorder' && i.type == TimerType.Stopwatch))
 const recordingBtnColor = computed(() => {
   switch (recorderStatus.value) {
     case SessionRecordingStatus.Pending:
