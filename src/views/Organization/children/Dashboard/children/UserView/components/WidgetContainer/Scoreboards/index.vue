@@ -43,14 +43,17 @@
                   <div class="space-y-2 mt-3">
                     <TopGoalOkrx v-for="okrx in topGoalOkrx" :key="okrx.okrx_display_id" :okrx-display="okrx" />
                   </div>
+                  <div v-if="!topGoalOkrx.length" class="rounded border text-gray-600 p-2 text-base text-center">
+                    No top level goal selected
+                  </div>
                 </div>
 
                 <div class="py-4 mx-3" v-show="selectedOptions.reference">
                   <div>
                     <span class="text-sm"> Reference Scoreboards </span>
                   </div>
-                  <div v-if="activeHuddle === null" class="border text-gray-600 p-2 text-base text-center">
-                    No huddle to fetch
+                  <div v-if="activeHuddle === null" class="rounded border text-gray-600 p-2 text-base text-center">
+                    No huddle selected
                   </div>
                   <!-- @vue-ignore -->
                   <OkrxDisplays class="mt-3" :okrxDisplayableId="activeHuddle" okrxDisplayableType="huddle"
@@ -62,8 +65,8 @@
                   <div>
                     <span class="text-sm"> Team Scoreboards </span>
                   </div>
-                  <div v-if="activeHuddle === null" class="border text-gray-600 p-2 text-base text-center">
-                    No huddle to fetch
+                  <div v-if="activeHuddle === null" class="rounded border text-gray-600 p-2 text-base text-center">
+                    No huddle selected
                   </div>
                   <!-- @vue-ignore -->
                   <OkrxDisplays class="mt-3" :okrxDisplayableId="activeHuddle" okrxDisplayableType="huddle"
@@ -76,8 +79,8 @@
                   <div>
                     <span class="text-sm"> Individual Scoreboards </span>
                   </div>
-                  <div v-if="activeHuddle === null" class="border text-gray-600 p-2 text-base text-center">
-                    No huddle to fetch
+                  <div v-if="activeHuddle === null" class="rounded border text-gray-600 p-2 text-base text-center">
+                    No huddle selected
                   </div>
                   <!-- @vue-ignore -->
                   <OkrxDisplays class="mt-3" :okrxDisplayableId="activeHuddle" okrxDisplayableType="huddle"
@@ -160,10 +163,11 @@
                 topGoalOkrx.length }}</span>
                   </div>
 
-                  <div class="flex items-start space-x-1 mt-2 p-4 bg-[#ffa9531f] rounded-md border border-[#ffa9532e]">
+                  <div class="flex items-start space-x-1 mt-2 p-4 bg-[#ffa9531f] rounded-md border border-[#ffa953]">
                     <Fa :icon="['fas', 'info-circle']" class="text-warning" />
                     <div class="text-sm text-warning font-semibold">
-                      Admins can prioritize and add top-level goals on the Scoreboards within the OKRx dashboard, ensuring the team stays aligned with key objectives.
+                      Admins can prioritize and add top-level goals on the Scoreboards within the OKRx dashboard,
+                      ensuring the team stays aligned with key objectives.
                     </div>
                   </div>
 
@@ -258,10 +262,10 @@ const computedQuery = computed(() => {
 })
 
 const topGoalOkrx = computed(() => {
-  return okrxDisplayStore().entries.filter(i => 
-  i.okrx_displayable_type === 'organization' &&
-  i.okrx_displayable_id === currentOrganizationId.value &&
-  i.type === OkrxDisplayType.TopGoalOkr).sort((a, b) => a.order - b.order)
+  return okrxDisplayStore().entries.filter(i =>
+    i.okrx_displayable_type === 'organization' &&
+    i.okrx_displayable_id === currentOrganizationId.value &&
+    i.type === OkrxDisplayType.TopGoalOkr).sort((a, b) => a.order - b.order)
 })
 
 function handleLoading(isLoading: boolean) {
