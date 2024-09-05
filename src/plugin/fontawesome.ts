@@ -137,9 +137,9 @@ import {
   faCircleEllipsis,
   faFileSignature,
   faThumbsUp,
+  faRotate,
   faCircleXmark,
   faTable,
-  faRotate,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -481,10 +481,8 @@ library.add(
   faFileSignature,
   faSignatureSlashSolid,
   faSignature,
-  faTable,
   faBarsFilter,
-  faRotate,
-  faCircleXmark,
+  faTable,
   faRecordVinylSolid,
   faCircleSolid,
   faCommentsDuotone,
