@@ -12,6 +12,8 @@ import { videoRoomStore } from '../video_room/video_room'
 import SessionStatus from '@/enum/modules/session/SessionStatus'
 import type { Session } from '@/types/Session/Session'
 import SessionRecordingStatus from '@/enum/modules/session/SessionRecordingStatus'
+import useSessionRecorderTimer from '@/composables/pinia/Session/useSessionRecorderTimer'
+import useTimer from '@/composables/utils/Timer/useTimer'
 
 export const sessionTranscriberStore = defineStore('session_transcriber', () => {
   const currentSessionId = ref()
@@ -25,7 +27,6 @@ export const sessionTranscriberStore = defineStore('session_transcriber', () => 
   const recordingGroupName = ref()
   const recording_interval_in_seconds = 2
   let last_spoken_timestamp = 0
-  let is_initial_chunk_uploaded = false
 
   // computed
   const recordingStatus = computed(() => {
@@ -37,70 +38,74 @@ export const sessionTranscriberStore = defineStore('session_transcriber', () => 
 
     return session?.recording_status
   })
+  const timer = computed(() => useSessionRecorderTimer().getTimer(currentSessionId.value))
 
   // functions
   function startRecording() {
-    is_initial_chunk_uploaded = false
     currentSessionId.value = sessionStore().currentSession?.session_id
 
     if (!merger.value) {
       return new Promise<void>((resolve) => {
-        //  @ts-ignore
-        merger.value = new VideoStreamMerger({
-          width: 0,
-          height: 0,
-          fps: 0,
-          clearRect: false,
-          // @ts-ignore
-          audioContext: null
-        })
-
-        merger.value.start()
-
-        mergeCurrentUserAudio()
-
-        recordingGroupName.value = new Date().getTime()
-        recorder.value = createRecorder(merger.value.result)
-        recorder.value.startRecording().then(() => {
-          resolve()
-        })
-
-        const recording_interval = setInterval(() => {
-          if (sessionStore().currentSession?.status == SessionStatus.InProgress) {
-            const _recorder = recorder.value
-            const chunk_name = `${
-              recordingGroupName.value
-            }--audio-recording_chunk_${new Date().getTime()}.ogg`
-            const should_upload_chunk =
-              !is_initial_chunk_uploaded ||
-              videoRoomStore().webrtc?.mainHandle?.soundMeter?.isSpeaking ||
-              new Date().getTime() - last_spoken_timestamp <= (recording_interval_in_seconds + 1) * 1000
-
-            if (!should_upload_chunk) {
-              recordingGroupName.value = new Date().getTime()
-            }
-
-            recorder.value?.stopRecording().then(async () => {
-              if (should_upload_chunk) {
-                addRecordingChunk({
-                  blob: await _recorder.getBlob(),
-                  name: chunk_name
-                })
-
-                is_initial_chunk_uploaded = true
-              }
-
-              _recorder.destroy()
+        useSessionRecorderTimer()
+          .fetchTimer(currentSessionId.value)
+          .then(() => {
+            //  @ts-ignore
+            merger.value = new VideoStreamMerger({
+              width: 0,
+              height: 0,
+              fps: 0,
+              clearRect: false,
+              // @ts-ignore
+              audioContext: null
             })
 
-            recorder.value = createRecorder(merger.value.result)
-            recorder.value.startRecording()
-          } else {
-            clearInterval(recording_interval)
-          }
-        }, 1000 * recording_interval_in_seconds)
+            merger.value.start()
 
-        startUploadInterval()
+            mergeCurrentUserAudio()
+
+            recordingGroupName.value = timer.value ? useTimer().getTotalTimeRun(timer.value) : ''
+            recorder.value = createRecorder(merger.value.result)
+            recorder.value.startRecording().then(() => {
+              resolve()
+            })
+
+            const recording_interval = setInterval(() => {
+              if (sessionStore().currentSession?.status == SessionStatus.InProgress) {
+                const _recorder = recorder.value
+                const chunk_name = `${
+                  recordingGroupName.value
+                }--audio-recording_chunk_${new Date().getTime()}.ogg`
+                const should_upload_chunk =
+                  videoRoomStore().webrtc?.mainHandle?.soundMeter?.isSpeaking ||
+                  new Date().getTime() - last_spoken_timestamp <=
+                    (recording_interval_in_seconds + 1) * 1000
+
+                if (!should_upload_chunk) {
+                  recordingGroupName.value = timer.value
+                    ? useTimer().getTotalTimeRun(timer.value)
+                    : ''
+                }
+
+                recorder.value?.stopRecording().then(async () => {
+                  if (should_upload_chunk) {
+                    addRecordingChunk({
+                      blob: await _recorder.getBlob(),
+                      name: chunk_name
+                    })
+                  }
+
+                  _recorder.destroy()
+                })
+
+                recorder.value = createRecorder(merger.value.result)
+                recorder.value.startRecording()
+              } else {
+                clearInterval(recording_interval)
+              }
+            }, 1000 * recording_interval_in_seconds)
+
+            startUploadInterval()
+          })
       })
     }
   }
@@ -173,8 +178,24 @@ export const sessionTranscriberStore = defineStore('session_transcriber', () => 
 
   async function stopRecording() {
     if (recorder.value) {
+      const chunk_name = `${
+        recordingGroupName.value
+      }--audio-recording_chunk_${new Date().getTime()}.ogg`
+      const should_upload_chunk =
+        videoRoomStore().webrtc?.mainHandle?.soundMeter?.isSpeaking ||
+        new Date().getTime() - last_spoken_timestamp <= (recording_interval_in_seconds + 1) * 1000
+
+      if (!should_upload_chunk) {
+        recordingGroupName.value = timer.value ? useTimer().getTotalTimeRun(timer.value) : ''
+      }
+
       recorder.value.stopRecording().then(async () => {
-        addRecordingChunk({ blob: await recorder.value.getBlob(), timestamp: new Date().getTime() })
+        if (should_upload_chunk) {
+          addRecordingChunk({
+            blob: await recorder.value.getBlob(),
+            name: chunk_name
+          })
+        }
 
         recorder.value.destroy()
       })

@@ -40,7 +40,7 @@ export default function useTimer() {
     const minutes = Math.floor((_milliseconds - hours * 3600000) / 60000)
     const seconds = Math.floor((_milliseconds - hours * 3600000 - minutes * 60000) / 1000)
 
-    return `${(time_run || 0) < 0 ? '-' : ''}${placeZeros(hours)}:${placeZeros(
+    return `${(time_run || 0) < 0 ? '-' : ''}${(hours > 0 ? placeZeros(hours) + ':' : '')}${placeZeros(
       minutes
     )}:${placeZeros(seconds)}`
   }
