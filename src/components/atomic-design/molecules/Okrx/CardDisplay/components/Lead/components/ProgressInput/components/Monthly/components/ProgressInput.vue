@@ -91,7 +91,7 @@ function submit() {
 }
 function setFormCurrentVal() {
   const converted_value = useStringMath().stringMath(formCurrentVal.value)
-  if (converted_value) {
+  if (typeof converted_value === 'number') {
     if (currentOkrxEntry.value) {
       form.value.value = (converted_value - (props.currentValue - currentOkrxEntry.value.value)).toFixed(2)
     } else {
