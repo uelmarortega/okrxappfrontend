@@ -10,7 +10,7 @@
                     <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide"/>
                 </div>
                 <div class="px-6 italic text-gray-500">
-                    Disconnect the contribution of this goal from it's recipient goal which means that the recipient goal will no longer recieve contribution from this goal.
+                    Disconnect the contribution of this goal from it's recipient goal which means that the recipient goal will no longer receive contribution from this goal.
                 </div>
                 <div class="w-full flex justify-end px-4 h-[60px] items-end">
                     <div>
@@ -76,7 +76,7 @@ const unickZoom = computed(() => {
    contributingScoreboardStore().busy = true
    recipient.value!.contributors_count--
    let recipientId = recipient.value?.okrx_id
-   await okrxStore().patch(props.okrx.okrx_id, form.value)
+   await okrxStore().updateRecipient(props.okrx.okrx_id, form.value)
    contributingScoreboardStore().busy = false
     contributingScoreboardStore().fetchHierarchy({
           eager_load: ['user.profile','okrxWaypoints', 'okrxEntries'],
