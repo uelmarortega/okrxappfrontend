@@ -28,7 +28,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, type PropType, onMounted, nextTick, computed } from 'vue'
+import { ref, type PropType, onMounted, nextTick, computed, watch } from 'vue'
 import { useRoute } from 'vue-router'
 
 // enums
@@ -58,6 +58,10 @@ const props = defineProps({
   },
   isModal: {
     type: Boolean
+  },
+  startTime: {
+    type: Number,
+    default: 0
   }
 })
 
@@ -80,11 +84,33 @@ const sessionable = computed(() => {
   return
 })
 
+// Method to handle redirection to specific time
+const redirectToStartTime = () => {
+  if (video.value && props.startTime > 0) {
+    video.value.currentTime = props.startTime
+  }
+}
+
+function playVideoSource() {
+  if (video.value) {
+    // Set the start time without changing the src if it's already set
+    if (video.value.src !== props.videoUrl) {
+      video.value.src = props.videoUrl;
+    }
+
+    redirectToStartTime()
+  }
+}
+
 onMounted(() => {
   nextTick(() => {
-    if (video.value) {
-      video.value.src = props.videoUrl
-    }
+    playVideoSource()
   })
 })
+
+watch(() => props.startTime, () => {
+  nextTick(() => {
+    playVideoSource()
+  })
+}, { immediate: false })
 </script>

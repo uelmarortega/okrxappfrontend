@@ -2,7 +2,8 @@
 
   <div class="container">
     <!-- video playback -->
-    <VideoPlayback :videoUrl="session?.video_recording_url" :session="session" :is-modal="isModal" />
+    <VideoPlayback :videoUrl="session?.video_recording_url" :session="session" :is-modal="isModal"
+      :start-time="startTimeDuration" />
 
     <!-- menu -->
     <div class="line-nav flex border-b relative my-5">
@@ -25,19 +26,25 @@
             Disclaimer: Session Recorder and Transcription Feature (Beta)
           </div>
           <div class="text-amber-700">
-            Thank you for using our Session Recorder and Transcription feature, currently in its beta phase. Please note that as this feature is still under development, you may experience the following issues:
-            <span v-if="!isShowMore" class="underline font-semibold cursor-pointer" @click="isShowMore = true">see more</span>
+            Thank you for using our Session Recorder and Transcription feature, currently in its beta phase. Please note
+            that as this feature is still under development, you may experience the following issues:
+            <span v-if="!isShowMore" class="underline font-semibold cursor-pointer" @click="isShowMore = true">see
+              more</span>
 
             <div v-if="isShowMore" class="mt-4">
-              <ol  style="list-style: initial; margin: initial; padding: initial;">
-                <li><b>Transcript Accuracy</b>: The transcript generated may not be fully accurate, especially when dealing with specialized jargon, diverse accents, or challenging audio conditions.</li>
-                <li><b>Timestamp Discrepancies</b>: There may be inconsistencies between playback timestamps and the corresponding transcript timestamps.
+              <ol style="list-style: initial; margin: initial; padding: initial;">
+                <li><b>Transcript Accuracy</b>: The transcript generated may not be fully accurate, especially when
+                  dealing with specialized jargon, diverse accents, or challenging audio conditions.</li>
+                <li><b>Timestamp Discrepancies</b>: There may be inconsistencies between playback timestamps and the
+                  corresponding transcript timestamps.
                 </li>
-                <li><b>Language Limitations</b>: Transcriptions may be incorrect or unavailable for portions of the session conducted in languages other than English, such as Bisaya or Tagalog.</li>
+                <li><b>Language Limitations</b>: Transcriptions may be incorrect or unavailable for portions of the
+                  session conducted in languages other than English, such as Bisaya or Tagalog.</li>
               </ol>
 
               <div class="mt-4">
-                We appreciate your understanding as we continue to improve this feature. Your feedback is invaluable in helping us enhance its performance and reliability.
+                We appreciate your understanding as we continue to improve this feature. Your feedback is invaluable in
+                helping us enhance its performance and reliability.
                 <span class="underline font-semibold cursor-pointer" @click="isShowMore = false">see less</span>
               </div>
             </div>
@@ -52,7 +59,7 @@
 
     <div v-else>
       <!-- transcript -->
-      <Transcript :session="session" v-if="view === 'transcript'" />
+      <Transcript :session="session" v-if="view === 'transcript'" @start-duration="redirectDuration" />
     </div>
 
   </div>
@@ -90,7 +97,7 @@ const navItems = [
   { label: 'Transcript', view: 'transcript', icon: ['fas', 'message-lines'], },
   // { label: 'Notes', view: 'notes', icon: ['fas', 'notes'], },
 ]
-
+const startTimeDuration = ref(0)
 
 function fetchSessionAttendance() {
   isFetchingSession.value = true
@@ -103,6 +110,10 @@ function fetchSessionAttendance() {
     .finally(() => {
       isFetchingSession.value = false
     })
+}
+
+function redirectDuration(duration: number) {
+  startTimeDuration.value = duration
 }
 
 onMounted(() => {
