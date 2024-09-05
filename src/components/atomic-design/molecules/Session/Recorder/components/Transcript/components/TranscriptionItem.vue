@@ -48,7 +48,7 @@
           </div>
         </div>
         <div class="interval text-primary text-base font-semibold">
-          {{ useDateFormatter().convertSecondsToMinutes(transcription.start) }}
+          {{ useDateFormatter().convertSecondsToMinutes(transcription.timestamp) }}
         </div>
       </div>
       <div class="!w-full">

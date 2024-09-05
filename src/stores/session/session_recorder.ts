@@ -78,6 +78,7 @@ export const sessionRecorderStore = defineStore('session_recorder', () => {
   }
 
   function pauseRecording() {
+    useSessionRecorderTimer().pauseTimer(currentSessionId.value)
     isLoading.value = true
 
     use_session_recorder.setRecordingStatus(SessionRecordingStatus.Paused)
@@ -106,35 +107,40 @@ export const sessionRecorderStore = defineStore('session_recorder', () => {
     use_session_recorder.setRecordingStatus(SessionRecordingStatus.Recording)
 
     return new Promise<void>((resolve) => {
-      recorder.value = createRecorder(videoStreamMerger.value.result)
-      recorder.value.startRecording().then(() => {
-        isLoading.value = false
-        resolve()
-      })
-
-      recording_interval = setInterval(() => {
-        if (use_session_recorder.recordingStatus.value == SessionRecordingStatus.Recording) {
-          const _recorder = recorder.value
-          recorder.value?.stopRecording().then(async () => {
-            addRecordingChunk({
-              blob: await _recorder.getBlob(),
-              timestamp: new Date().getTime()
-            })
-
-            _recorder.destroy()
+      useSessionRecorderTimer()
+        .startTimer(currentSessionId.value)
+        .then(() => {
+          recorder.value = createRecorder(videoStreamMerger.value.result)
+          recorder.value.startRecording().then(() => {
+            isLoading.value = false
+            resolve()
           })
 
-          recorder.value = createRecorder(videoStreamMerger.value.result)
-          recorder.value.startRecording()
-        } else {
-          clearInterval(recording_interval)
-          isLoading.value = false
-        }
-      }, 1000 * recording_interval_in_seconds)
+          recording_interval = setInterval(() => {
+            if (use_session_recorder.recordingStatus.value == SessionRecordingStatus.Recording) {
+              const _recorder = recorder.value
+              recorder.value?.stopRecording().then(async () => {
+                addRecordingChunk({
+                  blob: await _recorder.getBlob(),
+                  timestamp: new Date().getTime()
+                })
+
+                _recorder.destroy()
+              })
+
+              recorder.value = createRecorder(videoStreamMerger.value.result)
+              recorder.value.startRecording()
+            } else {
+              clearInterval(recording_interval)
+              isLoading.value = false
+            }
+          }, 1000 * recording_interval_in_seconds)
+        })
     })
   }
 
   async function stopRecording() {
+    useSessionRecorderTimer().pauseTimer(currentSessionId.value)
     use_session_recorder.setRecordingStatus(SessionRecordingStatus.Stopping)
 
     recorder.value.stopRecording().then(async () => {
