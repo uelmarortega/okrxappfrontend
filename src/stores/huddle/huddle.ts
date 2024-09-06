@@ -19,7 +19,7 @@ export const huddleStore = defineStore('huddle', () => {
       identifier: 'huddle_id',
       path: 'huddles'
     },
-    allowComplexProps: ['limited_huddle_users'],
+    allowComplexProps: ['limited_huddle_users','scoreboards_display'],
     seedRelatedModels: (huddle: any) => {
       if (huddle.huddle_users) {
         huddleUserStore().merge(huddle.huddle_users)

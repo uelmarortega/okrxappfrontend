@@ -18,7 +18,7 @@
       <Group :readOnly="isDatePassed" :limit="5" :huddleUser="huddleUser" :currentDate="currentDate" priority="5-small"
         label="5 Small Things" :taskPriorities="taskPriorities" />
 
-      <ClearAPath :taskPriorities="taskPriorities" :readOnly="isDatePassed" />
+      <ClearAPath :huddleUser="huddleUser" :taskPriorities="taskPriorities" :readOnly="isDatePassed" />
     </div>
     <div v-else class="animate-pulse space-y-6">
       <div class="mb-3 border-b p-3">

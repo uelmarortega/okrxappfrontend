@@ -1,0 +1,128 @@
+<template>
+
+  <div class="container">
+    <!-- video playback -->
+    <VideoPlayback :videoUrl="session?.video_recording_url" :session="session" :is-modal="isModal" />
+
+    <!-- menu -->
+    <div class="line-nav flex border-b relative my-5">
+      <div v-for="(item, index) in navItems" :key="index" class="nav-item px-3 py-2 cursor-pointer"
+        :class="view === item.view ? 'active text-primary border-b-2 border-primary' : 'text-gray-500'"
+        @click="view = item.view">
+        <Fa :icon="item.icon" class="text-gray-400 mr-1" :class="[{ 'text-primary': view === item.view }]" />
+        {{ item.label }}
+      </div>
+      <div class="!text-[10px] font-semibold !mt-2">Beta</div>
+    </div>
+
+    <div class="bg-amber-100 p-4 rounded">
+      <div class="flex">
+        <div class="mr-3">
+          <Fa :icon="['fal', 'triangle-exclamation']" class="text-amber-500" />
+        </div>
+        <div>
+          <div class="text-amber-900 font-semibold mb-4">
+            Disclaimer: Session Recorder and Transcription Feature (Beta)
+          </div>
+          <div class="text-amber-700">
+            Thank you for using our Session Recorder and Transcription feature, currently in its beta phase. Please note that as this feature is still under development, you may experience the following issues:
+            <span v-if="!isShowMore" class="underline font-semibold cursor-pointer" @click="isShowMore = true">see more</span>
+
+            <div v-if="isShowMore" class="mt-4">
+              <ol  style="list-style: initial; margin: initial; padding: initial;">
+                <li><b>Transcript Accuracy</b>: The transcript generated may not be fully accurate, especially when dealing with specialized jargon, diverse accents, or challenging audio conditions.</li>
+                <li><b>Timestamp Discrepancies</b>: There may be inconsistencies between playback timestamps and the corresponding transcript timestamps.
+                </li>
+                <li><b>Language Limitations</b>: Transcriptions may be incorrect or unavailable for portions of the session conducted in languages other than English, such as Bisaya or Tagalog.</li>
+              </ol>
+
+              <div class="mt-4">
+                We appreciate your understanding as we continue to improve this feature. Your feedback is invaluable in helping us enhance its performance and reliability.
+                <span class="underline font-semibold cursor-pointer" @click="isShowMore = false">see less</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div v-if="isFetchingSession" class="pt-5 w-full">
+      <LoaderPlaceholder />
+    </div>
+
+    <div v-else>
+      <!-- transcript -->
+      <Transcript :session="session" v-if="view === 'transcript'" />
+    </div>
+
+  </div>
+</template>
+
+<script setup lang="ts">
+// npm dependencies
+import { ref, type PropType, onMounted } from 'vue'
+
+// types
+import type { Session } from '@/types/Session/Session'
+
+
+// relative components
+import VideoPlayback from './components/VideoPlayback.vue'
+import Transcript from './components/Transcript/index.vue'
+import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
+import { sessionAttendanceStore } from '@/stores/session/session_attendance'
+
+const props = defineProps({
+  session: {
+    type: Object as PropType<Session>,
+    required: true
+  },
+  isModal: {
+    type: Boolean
+  }
+})
+
+const isShowMore = ref(false)
+const isFetchingSession = ref(true)
+const view = ref('transcript')
+const navItems = [
+  // { label: 'Summary', view: 'summary', icon: ['fas', 'sparkles'], },
+  { label: 'Transcript', view: 'transcript', icon: ['fas', 'message-lines'], },
+  // { label: 'Notes', view: 'notes', icon: ['fas', 'notes'], },
+]
+
+
+function fetchSessionAttendance() {
+  isFetchingSession.value = true
+  sessionAttendanceStore().get({
+    params: {
+      session_id: props.session.session_id,
+    },
+    use_fetch_history: true
+  })
+    .finally(() => {
+      isFetchingSession.value = false
+    })
+}
+
+onMounted(() => {
+  fetchSessionAttendance()
+})
+
+</script>
+
+<style lang="scss" scoped>
+.nav-item {
+  position: relative;
+  padding-bottom: 0.5rem;
+  /* Adjust this value as needed */
+}
+
+.border-indicator {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+}
+</style>

@@ -5,14 +5,14 @@
         <Fa :icon="['fal', 'check']"></Fa>
       </div>
       <Input ref="input" v-if="focused" @enter="handleChange" type="text" size="sm" v-model="text"
-        class="!w-[500px] ml-2" />
-      <div class="h-full flex-grow py-2 px-3" v-else @click="focus" :class="done ? 'text-primary' : ''">
+        class="!w-[500px] ml-2" :disabled="isAcknowledged" />
+      <div class="h-full flex-grow py-2 px-3" v-else @click="focus" :class="[{'text-primary' : done},{'text-slate-400':isAcknowledged}]">
         <span v-if="!done">{{ text }}</span>
         <del v-else>{{ text }}</del>
       </div>
 
     </div>
-    <button title="Remove Agenda" @click="handleDelete" class="bg-red-500 rounded-full  remove-btn">
+    <button title="Remove Agenda" @click="handleDelete" class="bg-red-500 rounded-full  remove-btn" v-if="!isAcknowledged" >
       <Fa :icon="['fal', 'times']" class="text-white" />
     </button>
   </div>
@@ -30,6 +30,10 @@ const props = defineProps({
   agenda: {
     type: Object,
     required: true
+  },
+  isAcknowledged: {
+    type: Boolean,
+    required: true
   }
 })
 
@@ -46,7 +50,9 @@ function handleChange() {
 }
 
 function focus() {
-  focused.value = true
+  if(!props.isAcknowledged){
+    focused.value = true
+  }
 }
 
 function handleDelete() {

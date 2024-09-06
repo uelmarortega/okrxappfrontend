@@ -13,12 +13,8 @@
               :debounce="700"
             />
 
-            <button
-              v-if="selected && !notClearable"
-              type="button"
-              class="absolute inset-y-0 right-2 flex items-center hover:text-red-500"
-              @click="clear"
-            >
+            <button v-if="selected && !notClearable" type="button"
+              class="absolute inset-y-0 right-2 flex items-center hover:text-red-500" @click="clear">
               <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" />
             </button>
             <button type="button" class="absolute inset-y-0 right-2 flex items-center" v-else>
@@ -29,19 +25,11 @@
       </template>
 
       <template #content>
-        <InfiniteScroll
-          v-if="isLoaded"
-          :query="computedQuery"
-          :store="huddleStore()"
-          identifierField="user_id"
-          class="w-full max-h-[200px] top-full translate-y-[1px]"
-        >
+        <InfiniteScroll v-if="isLoaded" :query="computedQuery" :store="huddleStore()" identifierField="user_id"
+          class="w-full max-h-[200px] top-full translate-y-[1px]">
           <template v-slot:body="item">
             <!-- item -->
-            <div
-              class="flex px-3 py-1 items-center cursor-pointer hover:bg-gray-100"
-              @click="select(item)"
-            >
+            <div class="flex px-3 py-1 items-center cursor-pointer hover:bg-gray-100" @click="select(item)">
               <slot v-if="useSlot" v-bind="item" />
               <div v-else>{{ item.name }}</div>
             </div>
@@ -76,6 +64,10 @@ const props = defineProps({
     type: Object,
     default: () => ({})
   },
+  placeholder: {
+    type: String,
+    default: 'Select Huddle'
+  },
   useSlot: Boolean,
   hasAppended: Boolean,
   notClearable: Boolean,
@@ -84,7 +76,7 @@ const props = defineProps({
 
 const dropdown = ref<InstanceType<typeof Dropdown>>()
 const isLoaded = ref(false)
-const huddleSearchInput = ref<HTMLInputElement  | null>(null)
+const huddleSearchInput = ref<HTMLInputElement | null>(null)
 const computedQuery = computed(() => {
   return {
     search: searchInput.value,

@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="relative pb-6">
+    <div class="relative pb-6" :class="topBackgroundClasses.bg_class">
       <div
         class="absolute progress h-full flex w-[0px] items-end transition-all duration-500 cursor-pointer"
         :class="toleranceClasses.bg_class"
@@ -19,7 +19,7 @@
           }}</span>
         </div>
         <div @click="editCurrentValue" class="ml-auto relative z-10">
-          <span class="px-2 font-bold inline-block" v-tippy="'Current Progress'">{{
+          <span class="px-2 font-bold inline-block" :class="topBackgroundClasses.text_color" tippy="'Current Progress'">{{
             useOkrxMeasurementType().getValueWithMeasurementTypeStr(
               okrx.measurement_type,
               okrx.current_value
@@ -159,7 +159,7 @@ const progressInput = ref<typeof ProgressInput>()
 // computed
 const okrxWaypoints = computed(() => useOkrxWaypoint().getWaypoints(props.okrx))
 const toleranceParams = computed(() => {
-  const current_waypoints = useOkrxWaypoint().getCurrentWaypoints(props.okrx, okrxWaypoints.value)
+const current_waypoints = useOkrxWaypoint().getCurrentWaypoints(props.okrx, okrxWaypoints.value)
 
   return useOkrxTolerance().getToleranceParams(
     props.okrx,
@@ -197,6 +197,9 @@ const toleranceClasses = computed(() =>
   )
 )
 
+const topBackgroundClasses = computed(() => {
+  return useOkrxTolerance().getTopBackgroundClasses(props.okrx)
+})
 // methods
 function editCurrentValue() {
   if(props.okrx.progress_type === 'cumulative') {
