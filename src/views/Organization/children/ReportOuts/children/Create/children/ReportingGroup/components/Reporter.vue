@@ -49,13 +49,15 @@
   </div>
   <div class="pl-[30px] mt-2">
     <div v-if="reporters.children?.length">
-      <div v-for="(children, index) in reporters.children" :key="children.reporter_id + '-' + children.reporter_type">
-        <div
-          class="relative before:absolute before:-left-[15px] before:-top-[10px] before:h-[calc(100%+10px)] before:w-[1px] before:bg-gray-300 after:absolute after:-left-[15px] after:top-[25px] after:h-[1px] after:w-5 after:bg-gray-300"
-          :class="[index == reporters.children.length - 1 ? 'before:h-[calc(10px+25px)]' : '']">
-          <Reporter :reporters="children" @remove="handleRemove" />
-        </div>
-      </div>
+      <Draggable class="relative min-h-[20px]" handleButtonTop="12px" :list="sortedChildren" @sorted="handleSorted" identifier-field="reporter_id">
+        <template v-slot:body="{ item, index }">
+          <div
+            class="relative before:absolute before:-left-[15px] before:-top-[10px] before:h-[calc(100%+10px)] before:w-[1px] before:bg-gray-300 after:absolute after:-left-[15px] after:top-[25px] after:h-[1px] after:w-5 after:bg-gray-300"
+            :class="[index == reporters.children.length - 1 ? 'before:h-[calc(10px+25px)]' : '']">
+            <Reporter :reporters="item" @remove="handleRemove" @moveDown="handleMoveDown" @moveUp="handleMoveUp"/>
+          </div>
+        </template>
+      </Draggable>
     </div>
     <Groups class="mt-1" v-if="isAddingAChild" :except="reporters.reporter_type" :exclude-user-ids="reporters.children?.map(r => r.reporter_id)" @selected="handleSelected" />
   </div>
@@ -65,6 +67,7 @@
 //components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 import Groups from './Groups.vue'
+import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
 
 //vue
 import { computed, ref, type PropType } from 'vue'
@@ -99,6 +102,14 @@ const reporterTypeName = computed(() => {
   return name[props.reporters.reporter_type]
 })
 
+const sortedChildren = computed(() => {
+  if (props.reporters.children) {
+    return [...props.reporters.children].sort((a, b) => a.sort - b.sort);
+  }
+
+  return []
+})
+
 function handleSelected(reporter: any) {
   if (!props.reporters.children?.find((current_reporter: Reporter) => current_reporter.reporter_id === reporter.reporter_id && current_reporter.reporter_type === reporter.reporter_type)) {
     props.reporters.children?.push({...reporter, sort: props.reporters.children.length + 1})
@@ -110,5 +121,47 @@ function handleRemove(child_reporter: any) {
   props.reporters.children = props.reporters.children?.filter(
     (child) => child.reporter_id !== child_reporter.reporter_id
   )
+}
+
+function handleMoveUp(reporter: Reporter) {
+  let sort = reporter.sort - 1
+  if (sort >= 1) {
+    props.reporters.children = props.reporters.children?.map((item: Reporter) => {
+      let temp = Object.assign({}, item)
+      if (sort === item.sort) {
+        temp.sort = sort + 1
+        return temp
+      } else if (item.reporter_id === reporter.reporter_id) {
+        temp.sort = sort
+        return temp
+      }
+      return item
+    })
+  }
+}
+
+function handleMoveDown(reporter: Reporter) {
+  let sort = reporter.sort + 1
+  if (sort >= 1) {
+    props.reporters.children = props.reporters.children?.map((item: Reporter) => {
+      let temp = Object.assign({}, item)
+      if (sort === item.sort) {
+        temp.sort = sort - 1
+        return temp
+      } else if (item.reporter_id === reporter.reporter_id) {
+        temp.sort = sort
+        return temp
+      }
+      return item
+    })
+  }
+}
+
+function handleSorted(child_reporters: Array<Reporter>) {
+  props.reporters.children = child_reporters.map((item: Reporter, index: number) => {
+    let temp = Object.assign({}, item)
+    temp.sort = index + 1
+    return temp
+  })
 }
 </script>
