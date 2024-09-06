@@ -63,7 +63,7 @@ export const sessionTranscriberStore = defineStore('session_transcriber', () => 
 
             mergeCurrentUserAudio()
 
-            recordingGroupName.value = timer.value ? useTimer().getTotalTimeRun(timer.value) : ''
+            recordingGroupName.value = timer.value ? useTimer().getTotalTimeRun(timer.value) + '-' + new Date().getTime() : ''
             recorder.value = createRecorder(merger.value.result)
             recorder.value.startRecording().then(() => {
               resolve()
@@ -82,7 +82,7 @@ export const sessionTranscriberStore = defineStore('session_transcriber', () => 
 
                 if (!should_upload_chunk) {
                   recordingGroupName.value = timer.value
-                    ? useTimer().getTotalTimeRun(timer.value)
+                    ? useTimer().getTotalTimeRun(timer.value) + '-' + new Date().getTime()
                     : ''
                 }
 
