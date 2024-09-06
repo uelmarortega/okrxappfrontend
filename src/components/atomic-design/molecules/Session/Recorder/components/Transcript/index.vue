@@ -66,7 +66,7 @@
 
       <TranscriptionItem v-for="item in filteredTranscriptionItems" :key="item.id + item.user_id + item.timestamp"
         :transcription="item" :sessionableType="session.sessionable_type" :sessionMacro="session.macro_track"
-        :selectedOptions="selectedOptions" class="mt-1 checkIfExist" />
+        :selectedOptions="selectedOptions" class="mt-1 checkIfExist" @start-duration="redirectDuration" />
 
 
     </div>
@@ -101,6 +101,7 @@ const props = defineProps({
   }
 })
 
+const emits = defineEmits(['startDuration'])
 const selectedOptions = ref<any[]>([])
 const loading = ref(false)
 const macroSearch = ref('')
@@ -340,6 +341,12 @@ const updateNoTranscriptsFound = () => {
     noTranscriptsFound.value = !loading.value && filteredTranscriptionItems.value.length === 0 || items.length === 0;
   });
 };
+
+function redirectDuration(timestamp: number) {
+  emits('startDuration', timestamp)
+}
+
+
 
 // Watch for changes in filteredTranscriptionItems and loading state
 watch([filteredTranscriptionItems, loading], updateNoTranscriptsFound, { immediate: true });

@@ -47,7 +47,10 @@
             <div class="text-ellipsis whitespace-nowrap overflow-hidden">{{ modularizedMatchedMacroLabel }}</div>
           </div>
         </div>
-        <div class="interval text-primary text-base font-semibold">
+        <div class="interval text-primary text-base font-semibold cursor-pointer"
+          @click="redirectDuration(transcription.timestamp)"
+          v-tippy="`Skip to ${useDateFormatter().convertSecondsToMinutes(transcription.timestamp)}`">
+          <!-- checked the timing not the start but end -->
           {{ useDateFormatter().convertSecondsToMinutes(transcription.timestamp) }}
         </div>
       </div>
@@ -145,6 +148,7 @@ const props = defineProps({
   }
 });
 
+const emits = defineEmits(['startDuration'])
 const huddlePriority = ref(false);
 const huddlePowerMoves = ref(false);
 const huddleKPI = ref(false);
@@ -391,4 +395,10 @@ const isSelectedMacro = computed(() => {
   }
   return false;
 });
+
+function redirectDuration(timestamp: number) {
+  const roundedSeconds = Math.round(timestamp)
+  emits('startDuration', roundedSeconds)
+}
+
 </script>
