@@ -9,12 +9,13 @@
         class="text-right"
       />
     </td>
-    <td style="width: 25%" class="border-b border-r text-right" v-if="okrx.enable_stretch_target">
+    <td style="width: 25%" class="border-b border-r text-right" :class="!isStretchTargetValid ? '!border !border-danger' : ''" v-if="okrx.enable_stretch_target">
       <input
         v-model="localStretchTargetTo"
         @change="validateStretchTargetTo"
         type="number"
         class="text-right"
+        v-tippy="{ trigger: 'focusin', content: isStretchTargetValid ? '' : `The stretch target field must be greater than ${okrx.target_value}.` }"
       />
     </td>
     <td style="width: 25%" class="border-b text-right !px-3">{{ endDate }}</td>
@@ -46,6 +47,7 @@ const form = ref<Form>(
     stretch_target_to: null
   })
 )
+const isStretchTargetValid = ref(true)
 
 // computed
 const endDate = computed(() => format(parseISO(props.okrx.end_date), 'dd/MM/yyyy'))
@@ -57,16 +59,23 @@ function validateTargetValue() {
   } else {
     localTargetValue.value = useFloat().customParseFloat(localTargetValue.value)
     form.value.target_value = localTargetValue.value
-    okrxStore().patch(props.okrx.okrx_id, form.value)
+    okrxStore().patch(props.okrx.okrx_id, form.value, null, true)
   }
 }
 function validateStretchTargetTo() {
+  isStretchTargetValid.value = true
+  
   if (Number.isNaN(useFloat().customParseFloat(localStretchTargetTo.value))) {
     localStretchTargetTo.value = form.value.stretch_target_to
   } else {
     localStretchTargetTo.value = useFloat().customParseFloat(localStretchTargetTo.value)
     form.value.stretch_target_to = localStretchTargetTo.value
-    okrxStore().patch(props.okrx.okrx_id, form.value)
+
+    if (props.okrx.target_value < form.value.stretch_target_to) {
+      okrxStore().patch(props.okrx.okrx_id, form.value, null, true)
+    } else {
+      isStretchTargetValid.value = false
+    }
   }
 }
 

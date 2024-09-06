@@ -20,12 +20,13 @@
         class="text-right"
       />
     </td>
-    <td style="width: 25%" class="border-b border-r text-right" v-if="okrx.enable_stretch_target">
+    <td style="width: 25%" class="border-b border-r text-right" :class="!isStretchTargetValid ? '!border !border-danger' : ''" v-if="okrx.enable_stretch_target">
       <input
         v-model="localStretchTargetFrom"
         @change="validateStretchTargetFrom"
         type="number"
         class="text-right"
+        v-tippy="{ trigger: 'focusin', content: isStretchTargetValid ? '' : `The stretch target field must be greater than ${okrx.start_value}.` }"
       />
     </td>
     <td style="width: 25%" class="border-b text-right !px-3">{{ startDate }}</td>
@@ -61,6 +62,7 @@ const form = ref<Form>(
     stretch_target_from: null
   })
 )
+const isStretchTargetValid = ref(true)
 
 // computed
 const startDate = computed(() => format(parseISO(props.okrx.start_date), 'dd/MM/yyyy'))
@@ -72,19 +74,26 @@ function validateTargetValue() {
   } else {
     localStartValue.value = useFloat().customParseFloat(localStartValue.value)
     form.value.start_value = localStartValue.value
-    okrxStore().patch(props.okrx.okrx_id, form.value)
+    okrxStore().patch(props.okrx.okrx_id, form.value, null, true)
     // .then((data) => {
     //   // toastr.success('Successfully updated waypoint.', 'Success!')
     // })
   }
 }
 function validateStretchTargetFrom() {
+  isStretchTargetValid.value = true
+
   if (Number.isNaN(useFloat().customParseFloat(localStretchTargetFrom.value))) {
     localStretchTargetFrom.value = form.value.stretch_target_from
   } else {
     localStretchTargetFrom.value = useFloat().customParseFloat(localStretchTargetFrom.value)
     form.value.stretch_target_from = localStretchTargetFrom.value
-    okrxStore().patch(props.okrx.okrx_id, form.value)
+
+    if (props.okrx.start_value < form.value.stretch_target_from) {
+      okrxStore().patch(props.okrx.okrx_id, form.value, null, true)
+    } else {
+      isStretchTargetValid.value = false
+    }
     // .then((data) => {
     //   // toastr.success('Successfully updated waypoint.', 'Success!')
     // })
