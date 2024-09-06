@@ -259,7 +259,8 @@ const transcriptionItems = computed(() => {
 
         transcriptions.push({
           user_id: attendance.user_id,
-          timestamp: (transcription.playback_timestamp / 1000) + parseFloat(segment.start),
+          playback_timestamp: (transcription.playback_timestamp / 1000) + parseFloat(segment.start),
+          timestamp: transcription.timestamp + (parseFloat(segment.start) * 1000),
           recording_duration_in_seconds: transcription.duration,
           ...segment, // Keep original segment data for later processing
         });
