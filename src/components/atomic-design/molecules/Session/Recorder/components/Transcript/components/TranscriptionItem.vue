@@ -48,7 +48,7 @@
           </div>
         </div>
         <div class="interval text-primary text-base font-semibold cursor-pointer"
-          @click="redirectDuration(transcription.end)"
+          @click="redirectDuration(transcription.timestamp)"
           v-tippy="`Skip to ${useDateFormatter().convertSecondsToMinutes(transcription.timestamp)}`">
           <!-- checked the timing not the start but end -->
           {{ useDateFormatter().convertSecondsToMinutes(transcription.timestamp) }}
