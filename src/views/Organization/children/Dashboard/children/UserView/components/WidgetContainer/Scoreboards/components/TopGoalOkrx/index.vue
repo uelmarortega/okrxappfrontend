@@ -1,7 +1,7 @@
 <template>
   <div class="bg-blue-200/25 rounded border border-gray-300" v-if="okrx">
     <ObjectiveStatement ref="objectiveStatement" :okrx="okrx" :okrxDisplay="okrxDisplay"
-      :inputClass="'border-b rounded-b-none'" :showOptions="showOptions"/>
+      :inputClass="'border-b rounded-b-none'" :showOptions="showOptions" />
     <KeyResult ref="keyResult" :okrx="okrx" />
   </div>
 </template>
