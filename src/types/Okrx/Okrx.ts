@@ -47,6 +47,7 @@ type Okrx = {
   stretch_target_to: number
 
   is_crossed_out: boolean
+  sop_link: string | null
   status: Status
   order: number
 
