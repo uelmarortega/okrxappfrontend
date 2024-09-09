@@ -8,7 +8,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 
 // stores
 import { chatStore } from '@/stores/chat/chat'
@@ -16,6 +16,9 @@ import { chatStore } from '@/stores/chat/chat'
 // relative components
 import ChatFeed from './components/ChatFeed/index.vue'
 import ChatBox from './components/ChatBox/index.vue'
+import { huddleStore } from '@/stores/huddle/huddle';
+import Model from '@/enum/modules/Model';
+import { okrxStore } from '@/stores/okrx/okrx';
 
 const props = defineProps({
   chatableId: {
@@ -26,15 +29,22 @@ const props = defineProps({
     type: String,
     required: true
   },
-  unreadChatsCount: {
-    type: Number,
-    default: 0
-  },
 })
 
 // states
 const chatFeed = ref<InstanceType<typeof ChatFeed>>()
 const chatBox = ref<InstanceType<typeof ChatBox>>()
+
+// computed
+const unreadChatsCount = computed(() => {
+  switch(props.chatableType) {
+    case Model.Huddle:
+      return huddleStore().entries.find(i => i.huddle_id === props.chatableId)?.unread_chats_count || 0
+    case Model.Okrx:
+      return okrxStore().entries.find(i => i.okrx_id === props.chatableId)?.unread_chats_count || 0
+  }
+  return
+})
 
 // methods
 function handleCreated() {
