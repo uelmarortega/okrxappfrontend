@@ -40,7 +40,15 @@
               <Fa :icon="['fas', 'chart-network']" class="mr-2" />
               Connections
             </div>
-          </div>
+            <div
+              @click="view = 'sourcewiki_sop'"
+              class="p-3 cursor-pointer flex items-center"
+              :class="view == 'sourcewiki_sop' ? 'border-b-2 border-primary' : 'text-gray-500'"
+            >
+              <SourceWikiLogo class="mr-2" />
+              SourceWiki SOP
+            </div>
+        </div>
         </div>
         <div class="min-h-[500px] relative">
           <Status :okrx="okrx" v-if="view == 'status'" />
@@ -48,6 +56,7 @@
           <Description :okrx="okrx" v-else-if="view == 'description'" />
           <Settings @restored="handleRestored" :okrx="okrx" v-else-if="view == 'settings'" />
           <Connections :okrx="okrx" v-else-if="view == 'connections'" />
+          <SourceWiki :okrx="okrx" v-else-if="view == 'sourcewiki_sop'" />
         </div>
       </div>
       <div v-else>
@@ -82,9 +91,11 @@ import Waypoints from './components/Waypoints/index.vue'
 import Description from './components/Description/index.vue'
 import Settings from './components/Settings/index.vue'
 import Connections from './components/Connections/index.vue'
+import SourceWiki from './components/SourceWiki/index.vue'
 import Footer from './components/Footer.vue'
 import OkrxType from '@/enum/modules/okrx/OkrxType'
 import ScoreboardType from '@/enum/modules/okrx/ScoreboardType'
+import SourceWikiLogo from '@/components/atomic-design/atoms/icons/okrx/SourceWiki.vue'
 
 const props = defineProps({
   okrx: {
@@ -97,7 +108,7 @@ const emit = defineEmits(['restored'])
 
 // state
 const modal = ref<typeof Modal>()
-const view = ref<'status' | 'waypoints' | 'description' | 'settings' | 'connections'>('status')
+const view = ref<'status' | 'waypoints' | 'description' | 'settings' | 'connections' | 'sourcewiki_sop'>('status')
 const isLoading = ref(false)
 const isReadOnly = ref(false)
 
