@@ -8,7 +8,7 @@
           Add SourceWiki SOP Link
         </label>
         <div class="w-full flex items-center space-x-3">
-          <FormInput ref="sop_input" type="url" :readonly="! isEditing" id="sop_url" placeholder="https://" :form="form" field="sop_link" class="grow" />
+          <FormInput ref="sop_input" type="url" :readonly="! isEditing" id="sop_url" placeholder="https://thesource.wiki" :form="form" field="sop_link" class="grow" />
           <a v-if="okrx.sop_link" :href="okrx.sop_link" target="_blank">
             <Fa :icon="['fal', 'arrow-up-right-from-square']" class="font-bold cursor-pointer text-gray-800" v-tippy="'Go to link'" />
           </a>
@@ -60,10 +60,16 @@ const sop_input = ref()
 
 function save() {
   okrxStore().patch(props.okrx.okrx_id, form.value)
-    .then(() => {
-      toast.success('Successfully added SOP link.', {
-        position: 'top-right',
-      })
+    .then((data: any) => {
+      if (data.sop_link === null || data.sop_link === "") {
+        toast.success('Successfully remove SOP link.', {
+          position: 'top-right',
+        })
+      } else {
+        toast.success('Successfully added SOP link.', {
+          position: 'top-right',
+        })
+      }
     })
     .catch(() => {
       toast.error('Failed to add SourceWiki SOP link.', {
