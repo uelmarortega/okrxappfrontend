@@ -33,15 +33,11 @@
         </list-group-item>
         <list-group-item v-if="okrx.status == Status.Draft" @click="sendToParked!.show()">
           <template #prefix>
-            <ParkingLot class="w-4 h-4 ml-[-1px]"/>
+            <ParkingLot class="w-4 h-4 ml-[-1px]" />
           </template>
           Send to Parking Lot
         </list-group-item>
-        <list-group-item
-          v-if="okrx.status == Status.Draft"
-          @click="remove"
-          class="!text-danger"
-        >
+        <list-group-item v-if="okrx.status == Status.Draft" @click="remove" class="!text-danger">
           <template #prefix>
             <Fa :icon="['fal', 'trash-alt']"></Fa>
           </template>
@@ -58,7 +54,7 @@
     <OkrxEditModal @restored="$emit('restored')" :okrx="okrx" ref="okrxEditModal" />
     <RetireOkrxModal :okrx="okrx" ref="retireOkrxModal" />
     <RestoreOkrxModal @restored="$emit('restored')" :okrx="okrx" ref="restoreOkrxModal" />
-    <SendToParked :okrx="okrx" ref="sendToParked" /> 
+    <SendToParked :okrx="okrx" ref="sendToParked" />
   </div>
 </template>
 <script setup lang="ts">
@@ -130,7 +126,7 @@ function duplicateOkrx() {
   Swal.fire({
     title: 'Duplicate OKRx',
     text: 'Do you want to duplicate this OKRx?',
-    iconHtml: '<img src="https://picsum.photos/100/100">',
+    icon: 'question',
     showCancelButton: true,
     confirmButtonColor: '#3085d6',
     cancelButtonColor: '#d33',

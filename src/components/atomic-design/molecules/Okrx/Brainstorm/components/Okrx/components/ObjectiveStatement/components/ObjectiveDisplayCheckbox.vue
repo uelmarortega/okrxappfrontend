@@ -37,7 +37,11 @@ const props = defineProps({
 const displayable = inject<{okrxDisplayableId: number, okrxDisplayableType: string}>('displayable')
 const is_busy = ref(false)
 const okrx_display = computed(() => {
-  return okrxDisplayStore().entries.find(displayed_okrx => displayed_okrx.okrx_id === props.okrx.okrx_id)
+  return okrxDisplayStore().entries.find(displayed_okrx => {
+    return displayed_okrx.okrx_id === props.okrx.okrx_id && 
+      displayed_okrx.okrx_displayable_type === displayable?.okrxDisplayableType &&
+      displayed_okrx.okrx_displayable_id === displayable?.okrxDisplayableId
+  })
 })
 
 function handleOkrxDisplay(event: Event) {

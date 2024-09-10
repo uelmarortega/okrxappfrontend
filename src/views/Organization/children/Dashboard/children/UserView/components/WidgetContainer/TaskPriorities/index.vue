@@ -32,7 +32,7 @@
           </div>
           <div v-else>
             <V135Model :huddleUser="currentHuddleUser" :date="currentDate" v-if="currentHuddleUser" />
-            <div v-else class="border text-gray-600 p-2 text-base text-center">No huddle selected</div>
+            <div v-else class="rounded border text-gray-600 p-2 text-base text-center">No huddle selected</div>
 
             <div class="text-left mt-2" v-if="currentHuddleUser">
               <RouterLink :to="{ name: 'huddle.main', params: { huddle_id: currentHuddle?.huddle_id || cookieHuddle } }"
