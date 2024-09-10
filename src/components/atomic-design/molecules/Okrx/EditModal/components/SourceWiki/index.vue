@@ -60,16 +60,10 @@ const sop_input = ref()
 
 function save() {
   okrxStore().patch(props.okrx.okrx_id, form.value)
-    .then((data: any) => {
-      if (data.sop_link === null || data.sop_link === "") {
-        toast.success('Successfully removed SOP link.', {
-          position: 'top-right',
-        })
-      } else {
-        toast.success('Successfully updated the SOP link.', {
-          position: 'top-right',
-        })
-      }
+    .then(() => {
+      toast.success('Successfully updated the SOP link.', {
+        position: 'top-right',
+      })
     })
     .catch(() => {
       toast.error('Failed to add SourceWiki SOP link.', {
