@@ -55,6 +55,7 @@
             Connections
           </div>
           <div
+            v-if="okrx.type === OkrxType.Xfactor"
             @click="view = 'sourcewiki_sop'"
             class="p-3 cursor-pointer flex items-center"
             :class="view == 'sourcewiki_sop' ? 'border-b-2 border-primary' : 'text-gray-500'"
@@ -87,6 +88,9 @@ import useFullNamePreviewLead from '@/composables/utils/Okrx/Lead/useFullNamePre
 // types
 import type { Okrx } from '@/types/Okrx/Okrx'
 
+// enum
+import OkrxType from '@/enum/modules/okrx/OkrxType'
+
 // common components
 import Modal from '@/components/atomic-design/molecules/Modal.vue'
 
@@ -98,7 +102,6 @@ import Settings from './components/Settings/index.vue'
 import Connections from './components/Connections/index.vue'
 import SourceWiki from './components/SourceWiki/index.vue'
 import Footer from './components/Footer.vue'
-import OkrxType from '@/enum/modules/okrx/OkrxType'
 import ScoreboardType from '@/enum/modules/okrx/ScoreboardType'
 import SourceWikiLogo from '@/components/atomic-design/atoms/icons/okrx/SourceWiki.vue'
 
