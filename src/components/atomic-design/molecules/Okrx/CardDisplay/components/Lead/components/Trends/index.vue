@@ -1,27 +1,19 @@
 <template>
   <div class="flex items-center">
-    <div
-      @click="navigateLeft"
-      class="cursor-pointer text-xs text-gray-400 hover:text-gray-800 mr-1"
-      v-if="isLeftNavigationVisible"
-    >
+    <div @click="navigateLeft" class="cursor-pointer text-xs text-gray-400 hover:text-gray-800 mr-1"
+      v-if="isLeftNavigationVisible">
       <Fa :icon="['fal', 'chevron-circle-left']" />
     </div>
     <div class="grid grid-flow-col auto-cols-auto gap-1 grow">
-      <Trend
-        @click="$emit('selected', trend)"
-        v-for="trend in trends"
-        :key="trend.okrx_waypoint_id"
-        :okrx="okrx"
-        :okrx-waypoint="trend"
-        :selectedWaypoint="selectedWaypoint"
-      />
+      <div v-for="trend in trends" :key="trend.okrx_waypoint_id">
+        <Trend @click="$emit('selected', trend)" :okrx="okrx" :okrx-waypoint="trend"
+          :selectedWaypoint="selectedWaypoint" />
+        <OkrxTrend @click="$emit('selected', trend)" :okrx="okrx" :okrx-waypoint="trend"
+          :selectedWaypoint="selectedWaypoint" />
+      </div>
     </div>
-    <div
-      @click="navigateRight"
-      class="cursor-pointer text-xs text-gray-400 hover:text-gray-800 ml-1"
-      v-if="isRightNavigationVisible"
-    >
+    <div @click="navigateRight" class="cursor-pointer text-xs text-gray-400 hover:text-gray-800 ml-1"
+      v-if="isRightNavigationVisible">
       <Fa :icon="['fal', 'chevron-circle-right']" />
     </div>
   </div>
@@ -38,6 +30,7 @@ import type { OkrxEntry } from '@/types/Okrx/OkrxEntry'
 
 // relative components
 import Trend from './components/Trend.vue'
+import OkrxTrend from './components/OkrxTrend.vue'
 
 const props = defineProps({
   okrx: {
