@@ -3,7 +3,7 @@
     <div class="relative">
       <div class="flex p-2 cursor-pointer" @click="$emit('fullNameClicked')">
         <div class="w-full"></div>
-        <div class="ml-auto" v-tippy="'Finish'"  >
+        <div class="ml-auto" v-tippy="'Finish'">
           <!-- Cumulative Value -->
           {{
             useOkrxMeasurementType().getValueWithMeasurementTypeStr(
@@ -14,42 +14,19 @@
         </div>
       </div>
       <div class="absolute right-0 top-0 py-1 translate-x-[50%]">
-        <Button
-          v-tippy="`<span class='capitalize'>${okrx.frequency} tracking</span>`"
-          @click="displayMode = 'default'"
-          :class="{ 'bg-white': displayMode != 'default' }"
-          class="!px-1 block !rounded border"
-        ></Button>
-        <Button
-          v-tippy="'Cumulative Target'"
-          @click="displayMode = 'cumulative'"
-          :class="{ 'bg-white': displayMode != 'cumulative' }"
-          class="!px-1 block !rounded mt-1 border"
-        ></Button>
+        <Button v-tippy="`<span class='capitalize'>${okrx.frequency} tracking</span>`" @click="displayMode = 'default'"
+          :class="{ 'bg-white': displayMode != 'default' }" class="!px-1 block !rounded border"></Button>
+        <Button v-tippy="'Cumulative Target'" @click="displayMode = 'cumulative'"
+          :class="{ 'bg-white': displayMode != 'cumulative' }" class="!px-1 block !rounded mt-1 border"></Button>
       </div>
       <div class="p-2" v-if="selectedWaypoint">
         <!-- progress input -->
-        <ProgressInput
-          v-show="displayMode === 'default'"
-          :okrx="okrx"
-          :currentWaypoint="selectedWaypoint"
-          :okrxEntries="okrxEntries"
-        />
-        <CumulativeProgressBar
-          v-show="displayMode === 'cumulative'"
-          :okrx="okrx"
-          :currentWaypoint="selectedWaypoint"
-          :okrxEntries="okrxEntries"
-          :okrxWaypoints="okrxWaypoints"
-        />
-        <Trends
-          @selected="($evt) => (selectedWaypoint = $evt)"
-          class="mt-1"
-          :okrx="okrx"
-          :okrx-entries="okrxEntries"
-          :okrx-waypoints="okrxWaypoints"
-          :selectedWaypoint="selectedWaypoint"
-        />
+        <ProgressInput v-show="displayMode === 'default'" :okrx="okrx" :currentWaypoint="selectedWaypoint"
+          :okrxEntries="okrxEntries" />
+        <CumulativeProgressBar v-show="displayMode === 'cumulative'" :okrx="okrx" :currentWaypoint="selectedWaypoint"
+          :okrxEntries="okrxEntries" :okrxWaypointTrends="okrxWaypointTrends" />
+        <Trends @selected="($evt) => (selectedWaypoint = $evt)" class="mt-1" :okrx="okrx" :okrx-entries="okrxEntries"
+          :okrxWaypointTrends="okrxWaypointTrends" :selectedWaypoint="selectedWaypoint" />
       </div>
     </div>
   </div>
@@ -71,6 +48,7 @@ import useOkrxMeasurementType from '@/composables/utils/Okrx/useOkrxMeasurementT
 
 // stores
 import { okrxEntryStore } from '@/stores/okrx/okrx_entry'
+import { okrxTrendStore } from '@/stores/okrx/okrx_trend'
 
 // relative components
 import ProgressInput from './components/ProgressInput/index.vue'
@@ -84,26 +62,25 @@ const props = defineProps({
   }
 })
 
-
-
 // state
 const selectedWaypoint = ref<OkrxWaypoint>()
 const displayMode = ref('default')
 
 // computed
-const okrxWaypoints = computed(() => useOkrxWaypoint().getWaypoints(props.okrx))
+const okrxTrend = computed(() => okrxTrendStore().entries.find(i => i.okrx_id == props.okrx.okrx_id))
+const okrxWaypointTrends = computed(() => okrxTrend.value?.trends || [])
 const okrxEntries = computed(() =>
   okrxEntryStore().entries.filter((entry: OkrxEntry) => entry.okrx_id === props.okrx.okrx_id)
 )
 const currentWaypoint = computed(() => {
-  return useOkrxWaypoint().getCurrentWaypoint(props.okrx, okrxWaypoints.value)
+  return useOkrxWaypoint().getCurrentWaypoint(props.okrx, okrxWaypointTrends.value)
 })
 const cumulativeTarget = computed(() => {
-  return useOkrxCumulative().getOverallCumulativeTarget(props.okrx, okrxWaypoints.value)
+  return useOkrxCumulative().getOverallCumulativeTarget(props.okrx, okrxWaypointTrends.value)
 })
 
 // watch
-watch( () => currentWaypoint?.value,
+watch(() => currentWaypoint?.value,
   (waypoint) => {
     selectedWaypoint.value = waypoint
   },

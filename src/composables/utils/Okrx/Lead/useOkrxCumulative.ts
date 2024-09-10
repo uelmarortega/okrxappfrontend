@@ -7,9 +7,10 @@ import { addDays, differenceInDays, format, parseISO } from 'date-fns'
 import useFloat from '../../useFloat'
 import useOkrxTargetValue from './useOkrxTargetValue'
 import type { OkrxEntry } from '@/types/Okrx/OkrxEntry'
+import type { Trend } from '@/types/Okrx/OkrxTrend'
 
 export default function useOkrxCumulative() {
-  function getCurrentCumulativeTarget(okrx: Okrx, okrx_waypoints: Array<OkrxWaypoint>): number {
+  function getCurrentCumulativeTarget(okrx: Okrx, okrx_waypoints: Array<Trend>): number {
     let total = 0
     const current_date = new Date()
     const goal_start_date = parseISO(okrx.start_date)
@@ -59,7 +60,7 @@ export default function useOkrxCumulative() {
     return total
   }
 
-  function getOverallCumulativeTarget(okrx: Okrx, okrx_waypoints: Array<OkrxWaypoint>) {
+  function getOverallCumulativeTarget(okrx: Okrx, okrx_waypoints: Array<Trend>) {
     let total = 0
     switch (okrx.frequency) {
       case 'daily':

@@ -74,6 +74,7 @@ import useOkrxCumulative from '@/composables/utils/Okrx/Lead/useOkrxCumulative'
 import useOkrxProgress from '@/composables/utils/Okrx/Lead/useOkrxProgress'
 import useOkrxTolerance from '@/composables/utils/Okrx/Lead/useOkrxTolerance'
 import useOkrxMeasurementType from '@/composables/utils/Okrx/useOkrxMeasurementType'
+import type { Trend } from '@/types/Okrx/OkrxTrend'
 
 const props = defineProps({
   okrx: {
@@ -88,8 +89,8 @@ const props = defineProps({
     type: Array as PropType<OkrxEntry[]>,
     required: true
   },
-  okrxWaypoints: {
-    type: Array as PropType<OkrxWaypoint[]>,
+  okrxWaypointTrends: {
+    type: Array as PropType<Trend[]>,
     required: true
   }
 })
@@ -99,10 +100,10 @@ const cumulativeProgress = computed(() =>
   useOkrxCumulative().getCumulativeProgress(props.okrx, props.okrxEntries)
 )
 const waypointTarget = computed(() =>
-  useOkrxCumulative().getCurrentCumulativeTarget(props.okrx, props.okrxWaypoints)
+  useOkrxCumulative().getCurrentCumulativeTarget(props.okrx, props.okrxWaypointTrends)
 )
 const overallCumulativeTarget = computed(() =>
-  useOkrxCumulative().getOverallCumulativeTarget(props.okrx, props.okrxWaypoints)
+  useOkrxCumulative().getOverallCumulativeTarget(props.okrx, props.okrxWaypointTrends)
 )
 const toleranceClasses = computed(() => {
   const tolerance = useOkrxTolerance().getTolerance(

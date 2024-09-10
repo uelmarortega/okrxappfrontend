@@ -1,9 +1,11 @@
+import type { DailyTarget } from "./DailyTarget"
+
 type Trend = {
   okrx_waypoint_id: number
   name: string
   value: number
   stretch_target: number
-  daily_targets: object
+  daily_targets?: Array<DailyTarget>
   date: string
   date_to: string
   progress: number
@@ -15,4 +17,4 @@ type OkrxTrend = {
   trends: Trend[]
 }
 
-export type { OkrxTrend }
+export type { OkrxTrend, Trend }

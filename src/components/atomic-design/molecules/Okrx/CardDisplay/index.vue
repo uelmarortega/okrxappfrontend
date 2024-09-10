@@ -8,7 +8,10 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, onMounted, ref, type PropType } from 'vue'
+import { onMounted, ref, type PropType } from 'vue'
+
+// stores
+import { okrxTrendStore } from '@/stores/okrx/okrx_trend';
 
 // types
 import type { Okrx } from '@/types/Okrx/Okrx'
@@ -17,7 +20,6 @@ import type { Okrx } from '@/types/Okrx/Okrx'
 import Lag from './components/Lag/index.vue'
 import Lead from './components/Lead/index.vue'
 import ScoreboardType from '@/enum/modules/okrx/ScoreboardType';
-import { okrxTrendStore } from '@/stores/okrx/okrx_trend';
 import OkrxType from '@/enum/modules/okrx/OkrxType';
 
 const props = defineProps({
@@ -30,9 +32,6 @@ const props = defineProps({
 // state
 const lag = ref<typeof Lag>()
 const lead = ref<typeof Lead>()
-
-// computed
-const trend = computed(() => okrxTrendStore().entries.find(i => i.okrx_id === props.okrx.okrx_id))
 
 // methods
 function editCurrentValue() {
