@@ -52,7 +52,8 @@
               Disclaimer: Session Recorder and Transcription Feature (Beta)
             </div>
             <div class="text-amber-700">
-              Thank you for using our Session Recorder and Transcription feature, currently in its beta phase. Please note
+              Thank you for using our Session Recorder and Transcription feature, currently in its beta phase. Please
+              note
               that as this feature is still under development, you may experience the following issues:
               <span v-if="!isShowMore" class="underline font-semibold cursor-pointer" @click="isShowMore = true">see
                 more</span>
@@ -69,7 +70,8 @@
                 </ol>
 
                 <div class="mt-4">
-                  We appreciate your understanding as we continue to improve this feature. Your feedback is invaluable in
+                  We appreciate your understanding as we continue to improve this feature. Your feedback is invaluable
+                  in
                   helping us enhance its performance and reliability.
                   <span class="underline font-semibold cursor-pointer" @click="isShowMore = false">see less</span>
                 </div>
@@ -83,9 +85,10 @@
         <LoaderPlaceholder />
       </div>
 
-    <div v-else>
-      <!-- transcript -->
-      <Transcript :session="session" v-if="view === 'transcript'" @start-duration="redirectDuration" />
+      <div v-else>
+        <!-- transcript -->
+        <Transcript :session="session" v-if="view === 'transcript'" @start-duration="redirectDuration" />
+      </div>
     </div>
   </div>
 </template>
