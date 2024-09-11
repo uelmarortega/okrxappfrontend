@@ -5,6 +5,7 @@ enum TranscriptionStatus {
   Transcribing = 'transcribing',
   Completed = 'completed',
   FailedToCompile = 'failed-to-compile',
+  FailedToTranscribe = 'failed-to-transcribe',
 }
 
 export default TranscriptionStatus
