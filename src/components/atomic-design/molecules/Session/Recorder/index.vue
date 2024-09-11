@@ -2,7 +2,8 @@
 
   <div class="container">
     <!-- video playback -->
-    <VideoPlayback :videoUrl="session?.video_recording_url" :session="session" :is-modal="isModal" />
+    <VideoPlayback :videoUrl="session?.video_recording_url" :session="session" :is-modal="isModal"
+      :start-time="startTimeDuration" />
 
     <!-- menu -->
     <div class="line-nav flex border-b relative my-5">
@@ -82,10 +83,9 @@
         <LoaderPlaceholder />
       </div>
 
-      <div v-else>
-        <!-- transcript -->
-        <Transcript :session="session" v-if="view === 'transcript'" />
-      </div>
+    <div v-else>
+      <!-- transcript -->
+      <Transcript :session="session" v-if="view === 'transcript'" @start-duration="redirectDuration" />
     </div>
   </div>
 </template>
@@ -124,7 +124,7 @@ const navItems = [
   { label: 'Transcript', view: 'transcript', icon: ['fas', 'message-lines'], },
   // { label: 'Notes', view: 'notes', icon: ['fas', 'notes'], },
 ]
-
+const startTimeDuration = ref(0)
 
 function fetchSessionAttendance() {
   isFetchingSession.value = true
@@ -137,6 +137,10 @@ function fetchSessionAttendance() {
     .finally(() => {
       isFetchingSession.value = false
     })
+}
+
+function redirectDuration(duration: number) {
+  startTimeDuration.value = duration
 }
 
 onMounted(() => {

@@ -67,12 +67,8 @@ const selectedScoreboard = computed(() => {
   return contributingScoreboardStore().selected_scoreboard
 })
 
-const recepientOkrx = computed(() => {
-  return okrxStore().entries.find((i) => i.okrx_id === props.recipientScoreboard.okrx_id)
-})
-
 const isNotRecipientXfactor = computed(()=>{
-  return  recepientOkrx.value && props.okrx.parent_id !== recepientOkrx.value.okrx_id
+  return props.okrx.recipient_id && props.okrx.recipient_id !== selectedScoreboard.value.okrx_id
 })
   
 const isSelectable = computed(() => {
@@ -92,13 +88,11 @@ const isSelectable = computed(() => {
 watch(
   () => props.form.recipient_id,
   () => {
-    
-  if (!props.isRecipient) {
-      
-    var scoreboard = okrxStore().entries.find((i:any) => {
-      return i.okrx_id === Number(props.form.recipient_id)
-    })
-    emits('selectedXfactor', scoreboard)
+    if (!props.isRecipient) {
+        var scoreboard = okrxStore().entries.find((i:any) => {
+          return i.okrx_id === Number(props.form.recipient_id)
+        })
+      emits('selectedXfactor', scoreboard)
     }
   }
 )

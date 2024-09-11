@@ -1,11 +1,12 @@
 <template>
   <div class="relative z-[1]">
     <input
+      :disabled="okrx.status === Status.Retired"
       @change="submit"
       v-model="form.value"
       type="text"
       :class="isToday ? 'border-primary ' : ''"
-      class="p-0 text-sm w-full text-center border border-gray-300 border-b-0 leading-none"
+      class="p-0 text-sm w-full text-center border border-gray-300 border-b-0 leading-none disabled:bg-gray-100"
     />
     <div class="absolute text-center top-full w-full text-[10px] text-gray-600">
       {{ dayAcronym }}
@@ -25,6 +26,9 @@ import type { OkrxEntry } from '@/types/Okrx/OkrxEntry'
 import { okrxEntryStore } from '@/stores/okrx/okrx_entry'
 import Form from '@/lib/Form'
 import useStringMath from '@/composables/utils/useStringMath'
+
+// enum
+import Status from '@/enum/modules/okrx/Status'
 
 const props = defineProps({
   okrx: {
