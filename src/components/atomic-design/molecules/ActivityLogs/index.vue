@@ -7,6 +7,7 @@
     </div>
 
     <div class="py-4">
+      <!-- @vue-ignore -->
       <Item :activity="activity" :activity-type="ActivityLogType.Okrx" :actionable-data="actionableData" />
     </div>
   </div>
