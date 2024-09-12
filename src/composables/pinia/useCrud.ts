@@ -112,7 +112,8 @@ export default function useCrud(options: {
     id: number | string,
     params?: any,
     abort_controller?: AbortController | null,
-    use_fetch_history?: boolean
+    use_fetch_history?: boolean,
+    dont_store?: boolean
   ): Promise<any> => {
     return new Promise((resolve, reject) => {
       /**
@@ -148,7 +149,10 @@ export default function useCrud(options: {
         )
         .then(({ data: { data } }) => {
           resolve(data)
-          insert(data)
+
+          if (!dont_store) {
+            insert(data)
+          }
 
           if (use_fetch_history) {
             fetch_histories.value.push({

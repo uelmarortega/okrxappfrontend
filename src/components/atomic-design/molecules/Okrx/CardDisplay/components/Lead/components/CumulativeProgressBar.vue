@@ -66,8 +66,6 @@ import { computed, type PropType } from 'vue'
 
 // types
 import type { Okrx } from '@/types/Okrx/Okrx'
-import type { OkrxWaypoint } from '@/types/Okrx/OkrxWaypoint'
-import type { OkrxEntry } from '@/types/Okrx/OkrxEntry'
 
 // composables
 import useOkrxCumulative from '@/composables/utils/Okrx/Lead/useOkrxCumulative'
@@ -81,14 +79,6 @@ const props = defineProps({
     type: Object as PropType<Okrx>,
     required: true
   },
-  currentWaypoint: {
-    type: Object as PropType<OkrxWaypoint>,
-    required: true
-  },
-  okrxEntries: {
-    type: Array as PropType<OkrxEntry[]>,
-    required: true
-  },
   okrxWaypointTrends: {
     type: Array as PropType<Trend[]>,
     required: true
@@ -96,9 +86,7 @@ const props = defineProps({
 })
 
 // computed
-const cumulativeProgress = computed(() =>
-  useOkrxCumulative().getCumulativeProgress(props.okrx, props.okrxEntries)
-)
+const cumulativeProgress = computed(() => props.okrxWaypointTrends.reduce((sum, trend) => sum + trend.progress, 0))
 const waypointTarget = computed(() =>
   useOkrxCumulative().getCurrentCumulativeTarget(props.okrx, props.okrxWaypointTrends)
 )

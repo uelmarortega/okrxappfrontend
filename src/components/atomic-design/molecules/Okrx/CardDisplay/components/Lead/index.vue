@@ -21,8 +21,7 @@
       </div>
       <div class="p-2" v-if="selectedWaypoint">
         <!-- progress input -->
-        <ProgressInput v-show="displayMode === 'default'" :okrx="okrx" :currentWaypoint="selectedWaypoint"
-          :okrxEntries="okrxEntries" />
+        <ProgressInput v-show="displayMode === 'default'" :okrx="okrx" :currentTrend="selectedWaypoint" />
         <CumulativeProgressBar v-show="displayMode === 'cumulative'" :okrx="okrx" :currentWaypoint="selectedWaypoint"
           :okrxEntries="okrxEntries" :okrxWaypointTrends="okrxWaypointTrends" />
         <Trends @selected="($evt) => (selectedWaypoint = $evt)" class="mt-1" :okrx="okrx" :okrx-entries="okrxEntries"
@@ -38,8 +37,8 @@ import { Button } from 'flowbite-vue'
 
 // types
 import type { Okrx } from '@/types/Okrx/Okrx'
-import type { OkrxWaypoint } from '@/types/Okrx/OkrxWaypoint'
 import type { OkrxEntry } from '@/types/Okrx/OkrxEntry'
+import type { OkrxTrend, Trend } from '@/types/Okrx/OkrxTrend'
 
 // composables
 import useOkrxCumulative from '@/composables/utils/Okrx/Lead/useOkrxCumulative'
@@ -48,7 +47,6 @@ import useOkrxMeasurementType from '@/composables/utils/Okrx/useOkrxMeasurementT
 
 // stores
 import { okrxEntryStore } from '@/stores/okrx/okrx_entry'
-import { okrxTrendStore } from '@/stores/okrx/okrx_trend'
 
 // relative components
 import ProgressInput from './components/ProgressInput/index.vue'
@@ -59,16 +57,19 @@ const props = defineProps({
   okrx: {
     type: Object as PropType<Okrx>,
     required: true
-  }
+  },
+  okrxTrend: {
+    type: Object as PropType<OkrxTrend>,
+    required: true
+  },
 })
 
 // state
-const selectedWaypoint = ref<OkrxWaypoint>()
+const selectedWaypoint = ref<Trend>()
 const displayMode = ref('default')
 
 // computed
-const okrxTrend = computed(() => okrxTrendStore().entries.find(i => i.okrx_id == props.okrx.okrx_id))
-const okrxWaypointTrends = computed(() => okrxTrend.value?.trends || [])
+const okrxWaypointTrends = computed(() => props.okrxTrend?.trends || [])
 const okrxEntries = computed(() =>
   okrxEntryStore().entries.filter((entry: OkrxEntry) => entry.okrx_id === props.okrx.okrx_id)
 )

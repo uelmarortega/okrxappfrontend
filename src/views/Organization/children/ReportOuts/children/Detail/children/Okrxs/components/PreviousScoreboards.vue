@@ -16,7 +16,7 @@
         </div>
       </div>
     </div>
-    <div v-if="isLoaded" class="grow relative">
+    <div class="grow relative">
       <PerfectScrollbar class="!absolute w-full h-full pb-[500px] p-4">
         <Brainstorm ref="brainstorm" :query="query" :okrxable-id="okrxableId || 0" :okrxable-type="okrxableType"
           :stateFilter="stateFilter" isIncludeRetired readOnly />
@@ -26,15 +26,13 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref, type PropType, watch, onMounted } from 'vue';
+import { computed, ref, watch, type PropType } from 'vue';
 import { endOfQuarter, format, getQuarter, setQuarter, startOfQuarter, subQuarters } from 'date-fns';
+import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 
 // types
 import type { ReportOutReporter } from '@/types/ReportOut/ReportOutReporter';
 import type { ReportOut } from '@/types/ReportOut/ReportOut';
-
-// stores
-import { reportOutWinStore } from '@/stores/report_out/report_out_win';
 
 // common components
 import Brainstorm from '@/components/atomic-design/molecules/Okrx/Brainstorm/index.vue'
@@ -53,10 +51,7 @@ const props = defineProps({
 })
 
 // state
-const form = ref<Form>(new Form({
-  text: null
-}))
-const isLoaded = ref(false)
+const scrollbar = ref<typeof PerfectScrollbar>()
 
 // computed
 const query = computed(() => ({ include_retired: true, date_range: { from: format(startDate.value, 'yyyy-MM-dd'), to: format(endDate.value, 'yyyy-MM-dd') } }))
@@ -74,7 +69,6 @@ const okrxableType = computed(() => {
     return props.reportOutReporter.reporter_type || ''
   }
 })
-const reportOutWin = computed(() => reportOutWinStore().entries.find(i => i.report_out_reporter_id === props.reportOutReporter.report_out_reporter_id && i.is_previous === false))
 const quarter = computed(() => {
   if (startDate.value) {
     return getQuarter(startDate.value)
@@ -102,29 +96,13 @@ const startDate = computed(() => {
 const endDate = computed(() => endOfQuarter(startDate.value || new Date))
 
 // methods
-function fetch() {
-  isLoaded.value = false
-  reportOutWinStore().get({
-    params: {
-      report_out_reporter_id: props.reportOutReporter.report_out_reporter_id,
-      is_previous: false
-    },
-  })
-    .finally(() => {
-      isLoaded.value = true
-    })
-}
 function stateFilter(okrx: Okrx) {
   return useOkrx().getIsInDateRange(okrx, startDate.value, endDate.value)
 }
 
-onMounted(() => {
-  fetch()
-})
-
-watch(() => reportOutWin.value?.text, () => {
-  if (reportOutWin.value) {
-    form.value.text = reportOutWin.value.text
+watch(() => [okrxableType.value, okrxableId.value], () => {
+  if (scrollbar.value?.$el) {
+    scrollbar.value.$el.scrollTop = 0
   }
-}, { immediate: true })
+})
 </script>

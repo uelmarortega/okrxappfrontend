@@ -23,6 +23,7 @@
           v-for="(waypoint, index) in okrxWaypoints"
           :key="waypoint.okrx_waypoint_id"
           :index="index"
+          @updated="handleUpdated"
         />
       </tbody>
     </div>
@@ -30,8 +31,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, type PropType } from 'vue'
-import { parseISO } from 'date-fns'
+import { type PropType } from 'vue'
 
 // composables
 import useWeek from '@/composables/utils/useWeek'
@@ -40,25 +40,26 @@ import useWeek from '@/composables/utils/useWeek'
 import type { Okrx } from '@/types/Okrx/Okrx'
 import type { OkrxWaypoint } from '@/types/Okrx/OkrxWaypoint'
 
-// stores
-import { okrxWaypointStore } from '@/stores/okrx/okrx_waypoint'
-
 // relative components
 import WaypointItem from './components/WaypointItem/index.vue'
 
-const props = defineProps({
+defineProps({
   okrx: {
     type: Object as PropType<Okrx>,
     required: true
-  }
+  },
+  okrxWaypoints: {
+    type: Array as PropType<OkrxWaypoint[]>,
+    required: true
+  },
 })
 
-// computed
-const okrxWaypoints = computed<OkrxWaypoint[]>(() =>
-  okrxWaypointStore()
-    .entries.filter((i: OkrxWaypoint) => i.okrx_id == props.okrx.okrx_id)
-    .sort((a, b) => parseISO(a.date).getTime() - parseISO(b.date).getTime())
-)
+const emits = defineEmits(['updated'])
+
+// functions
+function handleUpdated(data: OkrxWaypoint) {
+  emits('updated', data)
+}
 </script>
 <style lang="scss" scoped>
 .waypoints-table {

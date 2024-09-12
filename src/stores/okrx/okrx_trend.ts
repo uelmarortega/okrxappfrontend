@@ -10,12 +10,17 @@ export const okrxTrendStore = defineStore('okrx_trend', () => {
   const isFetching = ref(false)
 
   // functions
-  function fetchTrends(okrx_ids: number[]) {
+  function fetch(okrx_ids: number[], force?: boolean) {
+    if (force) {
+      // remove okrx_ids from fetch history
+      trendFetchHistories.value = trendFetchHistories.value.filter(i => !okrx_ids.includes(i))
+    }
+
     fetchQueue.value.push(...okrx_ids)
 
-    fetch()
+    fetchTrends()
   }
-  function fetch() {
+  function fetchTrends() {
     if (!isFetching.value) {
       // fetch trends 
       isFetching.value = true
@@ -33,11 +38,13 @@ export const okrxTrendStore = defineStore('okrx_trend', () => {
           entries.value.push(...data)
           addTrendFetchHistories(okrx_ids)
           isFetching.value = false
-          fetch()
+          fetchTrends()
         })
         .finally(() => {
           isFetching.value = false
         })
+      } else {
+        isFetching.value = false
       }
     }
   }
@@ -47,6 +54,6 @@ export const okrxTrendStore = defineStore('okrx_trend', () => {
 
   return {
     entries: entries as Ref<OkrxTrend[]>,
-    fetchTrends
+    fetch
   }
 })

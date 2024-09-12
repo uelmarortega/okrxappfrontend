@@ -37,6 +37,8 @@ const props = defineProps({
   }
 })
 
+const emits = defineEmits(['updated'])
+
 // state
 const form = ref<Form>(
   new Form({
@@ -53,6 +55,9 @@ function submit() {
   abortController.value = new AbortController()
 
   okrxWaypointStore().patch(props.waypoint.okrx_waypoint_id || 0, form.value, abortController.value)
+  .then((data) => {
+    emits('updated', data)
+  })
 }
 
 watch(

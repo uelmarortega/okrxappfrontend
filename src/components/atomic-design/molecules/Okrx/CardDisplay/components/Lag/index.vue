@@ -133,7 +133,6 @@ import { computed, nextTick, ref } from 'vue'
 import type { PropType } from 'vue'
 
 // composables
-import useOkrxWaypoint from '@/composables/utils/Okrx/Lag/useOkrxWaypoint'
 import useOkrxTolerance from '@/composables/utils/Okrx/Lag/useOkrxTolerance'
 import useOkrxProgress from '@/composables/utils/Okrx/Lag/useOkrxProgress'
 import useOkrxMeasurementType from '@/composables/utils/Okrx/useOkrxMeasurementType'
@@ -147,33 +146,29 @@ import type { Okrx } from '@/types/Okrx/Okrx'
 
 // relative components
 import ProgressInput from './components/ProgressInput.vue'
+import { okrxTrendStore } from '@/stores/okrx/okrx_trend'
+import type { Trend } from '@/types/Okrx/OkrxTrend'
 
 const props = defineProps({
   okrx: {
     type: Object as PropType<Okrx>,
     required: true
-  }
+  },
+  okrxTrend: {
+    type: Object as PropType<Trend>,
+    required: true
+  },
 })
 // state
 const isEditing = ref(false)
 const progressInput = ref<typeof ProgressInput>()
 
 // computed
-const okrxWaypoints = computed(() => useOkrxWaypoint().getWaypoints(props.okrx))
-const toleranceParams = computed(() => {
-const current_waypoints = useOkrxWaypoint().getCurrentWaypoints(props.okrx, okrxWaypoints.value)
-
-  return useOkrxTolerance().getToleranceParams(
-    props.okrx,
-    current_waypoints.current_waypoint,
-    current_waypoints.target_waypoint
-  )
-})
 const currentTargetValue = computed(() => {
-  return toleranceParams.value.current_target_value
+  return props.okrxTrend?.current_target_value || 0
 })
 const currentStretchTargetValue = computed(() => {
-  return toleranceParams.value.current_stretch_target_value
+  return props.okrxTrend?.current_stretch_target_value || 0
 })
 const progressPercentage = computed(() => useOkrxProgress().getProgressPercentage(props.okrx))
 const waypointPercentage = computed(() =>
@@ -182,14 +177,7 @@ const waypointPercentage = computed(() =>
 const stretchTargetPercentage = computed(() =>
   useOkrxProgress().getStretchTargetProgress(props.okrx, currentStretchTargetValue.value)
 )
-const tolerance = computed(() =>
-  useOkrxTolerance().getTolerance(
-    toleranceParams.value.start_value,
-    props.okrx.current_value,
-    toleranceParams.value.target_value,
-    currentTargetValue.value
-  )
-)
+const tolerance = computed(() => props.okrxTrend?.tolerance || 0)
 const toleranceClasses = computed(() =>
   useOkrxTolerance().getToleranceClasses(
     props.okrx,

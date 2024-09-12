@@ -11,6 +11,8 @@ import { userStore } from '../user'
 import axios from 'axios'
 import useOkrxGenerator from '@/composables/pinia/Okrx/useOkrxGenerator'
 import { chatStore } from '../chat/chat'
+import useOkrx from '@/composables/utils/Okrx/useOkrx'
+import { okrxTrendStore } from './okrx_trend'
 
 export const okrxStore = defineStore('okrx', () => {
   const crud = useCrud({
@@ -105,6 +107,12 @@ export const okrxStore = defineStore('okrx', () => {
           })
           .listen('.okrx.updated', (e: { model: any }) => {
             crud.insert(e.model)
+
+            const okrx = crud.entries.value.find(i => i.okrx_id === e.model.okrx_id)
+            // check if there is a change in the following values: 
+            if (!okrx || useOkrx().checkAnyScoreboardRelevantChanges(e.model, okrx)) {
+              okrxTrendStore().fetch([okrx.okrx_id], true)
+            }
           })
           .listen('.okrx.deleted', (e: { model: any }) => {
             crud.remove(e.model)
