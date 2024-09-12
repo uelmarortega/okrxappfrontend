@@ -143,11 +143,10 @@ import Status from '@/enum/modules/okrx/Status'
 
 // types
 import type { Okrx } from '@/types/Okrx/Okrx'
+import type { Trend } from '@/types/Okrx/OkrxTrend'
 
 // relative components
 import ProgressInput from './components/ProgressInput.vue'
-import { okrxTrendStore } from '@/stores/okrx/okrx_trend'
-import type { Trend } from '@/types/Okrx/OkrxTrend'
 
 const props = defineProps({
   okrx: {

@@ -24,8 +24,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { onMounted, ref, type PropType } from 'vue'
-import { parseISO } from 'date-fns'
+import { type PropType } from 'vue'
 
 // types
 import type { Okrx } from '@/types/Okrx/Okrx'
@@ -34,7 +33,7 @@ import type { OkrxWaypoint } from '@/types/Okrx/OkrxWaypoint'
 // relative components
 import WaypointItem from './components/WaypointItem.vue'
 
-const props = defineProps({
+defineProps({
   okrx: {
     type: Object as PropType<Okrx>,
     required: true

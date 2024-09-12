@@ -90,7 +90,6 @@ import { Spinner } from 'flowbite-vue'
 import Form from '@/lib/Form'
 
 // store
-import { huddleUserStore } from '@/stores/huddle/huddle_user'
 import { kpiStore } from '@/stores/kpi/kpi'
 
 // common components
@@ -144,11 +143,6 @@ const valueTypes = computed(() => {
 
   return options
 })
-
-const huddleUsers = computed(() =>
-  huddleUserStore().entries.filter((i: any) => i.huddle_id == props.huddle.huddle_id)
-)
-
 
 function handleValueType(type: any) {
   form.value.value_type = type
