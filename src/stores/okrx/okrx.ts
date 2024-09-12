@@ -13,6 +13,7 @@ import useOkrxGenerator from '@/composables/pinia/Okrx/useOkrxGenerator'
 import { chatStore } from '../chat/chat'
 import useOkrx from '@/composables/utils/Okrx/useOkrx'
 import { okrxTrendStore } from './okrx_trend'
+import Status from '@/enum/modules/okrx/Status'
 
 export const okrxStore = defineStore('okrx', () => {
   const crud = useCrud({
@@ -106,7 +107,14 @@ export const okrxStore = defineStore('okrx', () => {
   ) => {
     return new Promise((resolve, reject) => {
       crud.patch(id, form, abort_controller, immediate)
-      .then(resolve)
+      .then((data) => {
+        resolve(data)
+        const okrx = data as Okrx
+
+        if (okrx.status == Status.Active) {
+          okrxTrendStore().fetch([okrx.okrx_id], true)
+        }
+      })
       .catch((error) => {
         reject(error)
 
@@ -183,13 +191,13 @@ export const okrxStore = defineStore('okrx', () => {
             crud.insert(e.model)
           })
           .listen('.okrx.updated', (e: { model: any }) => {
-            crud.insert(e.model)
-
             const okrx = crud.entries.value.find(i => i.okrx_id === e.model.okrx_id)
             // check if there is a change in the following values: 
             if (!okrx || useOkrx().checkAnyScoreboardRelevantChanges(e.model, okrx)) {
               okrxTrendStore().fetch([okrx.okrx_id], true)
             }
+
+            crud.insert(e.model)
           })
           .listen('.okrx.deleted', (e: { model: any }) => {
             crud.remove(e.model)

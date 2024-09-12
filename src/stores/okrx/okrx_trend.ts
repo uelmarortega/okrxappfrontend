@@ -35,7 +35,8 @@ export const okrxTrendStore = defineStore('okrx_trend', () => {
           }
         })
         .then(({ data }) => {
-          entries.value.push(...data)
+          merge(data)
+          
           addTrendFetchHistories(okrx_ids)
           isFetching.value = false
           fetchTrends()
@@ -50,6 +51,24 @@ export const okrxTrendStore = defineStore('okrx_trend', () => {
   }
   function addTrendFetchHistories(okrx_ids: number[]) {
     trendFetchHistories.value.push(...okrx_ids)
+  }
+  function merge(okrx_trends: OkrxTrend[]) {
+    okrx_trends.map((entry: OkrxTrend) => {
+      let match_found = false
+
+      entries.value.map((i: { [x: string]: any }, index: number) => {
+        if (i['okrx_id'] == entry['okrx_id']) {
+          match_found = true
+          const duplicate: any = { ...entry }
+          delete duplicate['okrx_id']
+          Object.assign(entries.value[index], duplicate)
+        }
+      })
+
+      if (!match_found) {
+        entries.value.push(entry)
+      }
+    })
   }
 
   return {

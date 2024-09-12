@@ -3,6 +3,7 @@ import { defineStore } from 'pinia'
 import type { Channel } from 'laravel-echo'
 import type { Ref } from 'vue'
 import type { OkrxEntry } from '@/types/Okrx/OkrxEntry'
+import { okrxTrendStore } from './okrx_trend'
 
 export const okrxEntryStore = defineStore('okrx_entry', () => {
   const crud = useCrud({
@@ -34,7 +35,12 @@ export const okrxEntryStore = defineStore('okrx_entry', () => {
     return new Promise((resolve, reject) => {
       crud
         .post(form, abort_controller)
-        .then(resolve)
+        .then((data) => {
+          resolve(data)
+
+          const okrx = data as OkrxEntry
+          okrxTrendStore().fetch([okrx.okrx_id], true)
+        })
         .catch((error) => {
           reject(error)
 

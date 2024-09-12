@@ -24,7 +24,7 @@
         <ProgressInput v-show="displayMode === 'default'" :okrx="okrx" :currentTrend="selectedWaypoint" />
         <CumulativeProgressBar v-show="displayMode === 'cumulative'" :okrx="okrx" :currentWaypoint="selectedWaypoint"
           :okrxEntries="okrxEntries" :okrxWaypointTrends="okrxWaypointTrends" />
-        <Trends @selected="($evt) => (selectedWaypoint = $evt)" class="mt-1" :okrx="okrx" :okrx-entries="okrxEntries"
+        <Trends @selected="($evt) => (selectedWaypointId = $evt.okrx_waypoint_id)" class="mt-1" :okrx="okrx" :okrx-entries="okrxEntries"
           :okrxWaypointTrends="okrxWaypointTrends" :selectedWaypoint="selectedWaypoint" />
       </div>
     </div>
@@ -65,7 +65,7 @@ const props = defineProps({
 })
 
 // state
-const selectedWaypoint = ref<Trend>()
+const selectedWaypointId = ref()
 const displayMode = ref('default')
 
 // computed
@@ -73,6 +73,7 @@ const okrxWaypointTrends = computed(() => props.okrxTrend?.trends || [])
 const okrxEntries = computed(() =>
   okrxEntryStore().entries.filter((entry: OkrxEntry) => entry.okrx_id === props.okrx.okrx_id)
 )
+const selectedWaypoint = computed(() => props.okrxTrend.trends.find((trend: Trend) => trend.okrx_waypoint_id === selectedWaypointId.value))
 const currentWaypoint = computed(() => {
   return useOkrxWaypoint().getCurrentWaypoint(props.okrx, okrxWaypointTrends.value)
 })
@@ -81,9 +82,9 @@ const cumulativeTarget = computed(() => {
 })
 
 // watch
-watch(() => currentWaypoint?.value,
-  (waypoint) => {
-    selectedWaypoint.value = waypoint
+watch(() => currentWaypoint?.value?.okrx_waypoint_id,
+  (value) => {
+    selectedWaypointId.value = value
   },
   { immediate: true }
 )
