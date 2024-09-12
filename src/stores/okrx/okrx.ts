@@ -82,6 +82,83 @@ export const okrxStore = defineStore('okrx', () => {
     })
   }
 
+  const updateRecipient = (id: number, form: Form) => {
+    return new Promise((resolve, reject) => {
+      form.patch(`${import.meta.env.VITE_BACKEND_URL}/api/okrxs/` + id + `/update_recipient`)
+      .then(({ data: { data } }: any) => {
+        crud.insert(data)
+
+        resolve(data)
+      })
+      .catch((error: any) => {
+        reject(error)
+      })
+    })
+  }
+
+  const patch = (
+    id: number,
+    form: Form,
+    abort_controller: AbortController | null = null,
+    immediate: boolean = false
+  ) => {
+    return new Promise((resolve, reject) => {
+      crud.patch(id, form, abort_controller, immediate)
+      .then(resolve)
+      .catch((error) => {
+        reject(error)
+
+        if (error.response?.status == 403) {
+          Swal.fire({
+            icon: 'warning',
+            title: 'You need permission to do this update.',
+            reverseButtons: true,
+            confirmButtonText: 'Okay',
+            cancelButtonText: 'Close'
+          })
+        }
+      })
+    })
+  }
+
+  const destroy = (
+    id: number,
+    params?: any,
+    abort_controller: AbortController | null = null,
+    immediate: boolean = false
+  ) => {
+    return new Promise((resolve, reject) => {
+      crud.delete(id, params, abort_controller, immediate)
+      .then(resolve)
+      .catch((error) => {
+        reject(error)
+
+        if (error.response?.status == 403) {
+          Swal.fire({
+            icon: 'warning',
+            title: 'You need permission to do this action.',
+            reverseButtons: true,
+            confirmButtonText: 'Okay',
+            cancelButtonText: 'Close'
+          })
+        }
+      })
+    })
+  }
+
+  /**
+   * Validate Access Permission
+   */
+  const validateAccess = (okrx_id: number, params: object|null = null) => {
+    return new Promise((resolve, reject) => {
+      axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/okrxs/${okrx_id}/validate_access`, { params })
+      .then(({data}) => {
+        resolve(data)
+      })
+      .catch(reject)
+    })
+  }
+
   /**
    * Listen to Broadcast Channel
    */
@@ -128,10 +205,14 @@ export const okrxStore = defineStore('okrx', () => {
 
   return {
     ...crud,
-    entries: crud.entries as Ref<Okrx[]>,
+    patch,
+    delete: destroy,
     listen,
+    entries: crud.entries as Ref<Okrx[]>,
     ...useOkrxGenerator(),
     duplicate,
-    transfer
+    transfer,
+    validateAccess,
+    updateRecipient,
   }
 })

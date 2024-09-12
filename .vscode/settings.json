@@ -83,7 +83,8 @@
     "webrtc",
     "xfactor",
     "xfactors",
-    "Xmark"
+    "Xmark",
+    "sourcewiki",
   ],
   "editor.inlineSuggest.showToolbar": "always"
 }

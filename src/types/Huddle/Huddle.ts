@@ -1,4 +1,3 @@
-import type { Note } from '../Note/Note'
 import type { Schedule } from '../Schedule/Schedule'
 import type { Session } from '../Session/Session'
 import type { VideoRoom } from '../VideoRoom/VideoRoom'
@@ -30,6 +29,7 @@ type Huddle = {
   scoreboards_display: HuddleScoreboardsDisplay[]
 
   present_attendances_count?: number
+  huddle_users_count: number
   absent_attendances_count?: number
   vacation_leave_attendances_count?: number
   sick_leave_attendances_count?: number
@@ -45,11 +45,6 @@ type Huddle = {
   child_teams: Huddle[]
   hide: boolean
   expand: boolean
-
-  isKeepNoteWidgetExpanded: boolean,
-  isKeepNoteArchiveExpanded: boolean,
-  noteActiveSelection: Note,
-  noteLoadSelection: Note,
 }
 
 export type { Huddle }

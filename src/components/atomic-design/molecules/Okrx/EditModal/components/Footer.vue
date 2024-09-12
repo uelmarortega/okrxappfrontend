@@ -9,13 +9,25 @@
       </div>
     </div>
     <div v-else-if="okrx.okrxable_type == 'huddle' && huddle">
-      {{ huddle.name }}
+      <Spinner v-if="isLoading" class="mx-auto" size="10" />
+      <div v-else class="flex items-center">
+        <div v-if="huddleUsers.length > 0" class="mr-2">
+          <UserAvatarGroup :users="huddleUsers" />
+        </div>
+        <div>
+          {{ huddle.name }}
+          <div class="text-sm text-gray-400">
+            {{ huddle.huddle_users_count }} member{{ huddle.huddle_users_count > 1 ? 's' : '' }}
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, type PropType } from 'vue'
+import { computed, onMounted, ref, type PropType } from 'vue'
+import { Spinner } from 'flowbite-vue'
 
 // types
 import type { Okrx } from '@/types/Okrx/Okrx'
@@ -23,7 +35,10 @@ import { huddleStore } from '@/stores/huddle/huddle'
 import { userStore } from '@/stores/user'
 import type { Huddle } from '@/types/Huddle/Huddle'
 import type { User } from '@/types/User/User'
+
+// common components
 import UserAvatar from '../../../UserAvatar.vue'
+import UserAvatarGroup from '../../../UserAvatarGroup.vue'
 
 const props = defineProps({
   okrx: {
@@ -32,11 +47,33 @@ const props = defineProps({
   }
 })
 
+// refs
+const isLoading = ref(false)
+
 // computed
 const huddle = computed(() =>
   huddleStore().entries.find((huddle: Huddle) => huddle.huddle_id == props.okrx.okrxable_id)
 )
+const huddleUsers = computed(() => huddle.value?.limited_huddle_users?.map(i => i.user) || [])
 const user = computed(() =>
   userStore().entries.find((user: User) => user.user_id == props.okrx.okrxable_id)
 )
+
+// function
+function fetchHuddle() {
+  isLoading.value = true
+  huddleStore().find(props.okrx.okrxable_id, {
+    eager_loads: ['limitedHuddleUsers.user.profile'],
+    eager_load_counts: ['huddleUsers'],
+  }, null, true)
+  .then(() => {
+    isLoading.value = false
+  })
+}
+
+onMounted(() => {
+  if (props.okrx.okrxable_type == 'huddle') {
+    fetchHuddle()
+  }
+})
 </script>
