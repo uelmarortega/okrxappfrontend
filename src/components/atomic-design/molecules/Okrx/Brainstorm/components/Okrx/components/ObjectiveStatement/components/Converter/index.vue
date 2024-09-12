@@ -3,7 +3,14 @@
     <ScoreboardIcon />
   </button>
   <Modal ref="modal">
+    <div v-if="isLoading" class="p-4 w-[500px] bg-white rounded">
+      <Spinner class="mx-auto" size="10" />
+    </div>
+    <div v-else-if="!isAccessible" class="w-[500px] h-[300px] relative bg-white rounded">
+      <UnableToAccessPage title="Access denied" description="You need permission to convert this to scoreboard." />
+    </div>
     <form
+      v-else
       @submit.prevent="saveAsDraft"
       @keydown="form.onKeydown($event)"
       class="w-[1100px] bg-white rounded"
@@ -115,6 +122,7 @@ import ObjectiveIcon from '@/components/atomic-design/atoms/icons/okrx/Objective
 import ScoreboardIcon from '@/components/atomic-design/atoms/icons/okrx/Scoreboard.vue'
 import KeyResultIcon from '@/components/atomic-design/atoms/icons/okrx/KeyResult.vue'
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
+import UnableToAccessPage from '@/components/atomic-design/atoms/UnableToAccessPage.vue'
 
 // relative components
 import Quantity from './components/Quantity.vue'
@@ -155,6 +163,8 @@ const form: any = ref(
     status: 'active'
   })
 )
+const isLoading = ref(false)
+const isAccessible = ref(false)
 
 // functions
 function submit() {
@@ -186,6 +196,15 @@ const show = () => {
   if (modal.value) {
     modal.value.show()
   }
+
+  isLoading.value = true
+  okrxStore().validateAccess(props.okrx.okrx_id, { check_ability_to_convert: true })
+  .then((data) => {
+    if (data) {
+      isAccessible.value = true
+    }
+    isLoading.value = false
+  })
 }
 
 function hide() {

@@ -1,10 +1,12 @@
 <template>
-    <User v-if="okrx.okrxable_type==='user'" :user="user!"/>
-    <Huddle v-if="okrx.okrxable_type==='huddle'" :huddle="huddle!"/>
+  <div>
+    <User v-if="okrx.okrxable_type === 'user'" :user="user!" />
+    <Huddle v-if="okrx.okrxable_type === 'huddle'" :huddle="huddle!" />
+  </div>
 </template>
 <script setup lang="ts">
 //npm
-import { type PropType, onMounted, computed} from 'vue';
+import { type PropType, onMounted, computed } from 'vue';
 
 // types
 import type { Okrx } from '@/types/Okrx/Okrx'
@@ -30,17 +32,17 @@ const props = defineProps({
 })
 
 const user = computed(() => {
-    return props.okrx.okrxable_type === 'user' ?
-       userStore().entries.find((i) => i.user_id === props.okrx.okrxable_id): null
+  return props.okrx.okrxable_type === 'user' ?
+    userStore().entries.find((i) => i.user_id === props.okrx.okrxable_id) : null
 })
 
 const huddle = computed(() => {
-    return props.okrx.okrxable_type === 'huddle' ?
-       huddleStore().entries.find((i) => i.huddle_id === Number(props.okrx.okrxable_id)) : null
+  return props.okrx.okrxable_type === 'huddle' ?
+    huddleStore().entries.find((i) => i.huddle_id === Number(props.okrx.okrxable_id)) : null
 })
 
-onMounted(async() => {
-    switch (props.okrx.okrxable_type) {
+onMounted(async () => {
+  switch (props.okrx.okrxable_type) {
     case Model.Huddle:
       await huddleStore().find(props.okrx.okrxable_id, {
         eager_loads: ['huddleUsers.user.profile'],
@@ -51,7 +53,7 @@ onMounted(async() => {
         eager_loads: ['profile'],
       }, undefined, true)
       break
-    }
+  }
 
 })
 

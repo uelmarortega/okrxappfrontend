@@ -1,7 +1,13 @@
 <template>
   <Modal ref="modal">
-    <div class="w-[28rem]">
-      <div class="bg-gray-50 p-4 flex justify-between items-center border-b rounded-t">
+    <div v-show="isLoading" class="p-4 w-[500px] bg-white rounded">
+      <Spinner class="mx-auto" size="10" />
+    </div>
+    <div v-show="!isLoading && !isAccessible" class="w-[500px] h-[300px] relative bg-white rounded">
+      <UnableToAccessPage title="Access denied" description="You need permission to update this scoreboard." />
+    </div>
+    <div v-show="isAccessible" class="w-[28rem] rounded-t">
+      <div class="bg-gray-50 p-4 flex justify-between items-center border-b">
         <div>
           <h1 class="text-gray-700 text-md font-medium leading-normal">Transfer OKRx To</h1>
         </div>
@@ -49,13 +55,15 @@
 </template>
 
 <script setup lang="ts">
+// npm dependencies
+import { Spinner } from 'flowbite-vue'
+import { ref, type PropType, watch } from 'vue'
+
 //components
 import Modal from '@/components/atomic-design/molecules/Modal.vue'
 import SearchSelect from '@/components/atomic-design/molecules/User/SearchSelect.vue'
 import HuddleSearchSelect from '@/components/atomic-design/molecules/HuddleSearchSelect.vue'
-
-//utils
-import { ref, type PropType, watch } from 'vue'
+import UnableToAccessPage from '@/components/atomic-design/atoms/UnableToAccessPage.vue'
 
 //types
 import type { Okrx } from '@/types/Okrx/Okrx'
@@ -86,13 +94,25 @@ const form = ref(
     'okrxable_id': null,
   })
 )
+const isLoading = ref(true)
+const isAccessible = ref(false)
 
 //functions
 function show() {
+  isLoading.value = true
+
   if (modal.value) {
     clearForm()
     modal.value.show()
   }
+
+  okrxStore().validateAccess(props.okrx.okrx_id)
+    .then((data) => {
+      if (data) {
+        isAccessible.value = true
+      }
+      isLoading.value = false
+    })
 }
 
 function hide() {
@@ -113,7 +133,7 @@ function handleHuddleSelected(huddle: Huddle) {
     'okrxable_type': 'huddle',
     'okrxable_id': huddle.huddle_id,
   })
-  
+
   selectedName.value = huddle.name
 }
 

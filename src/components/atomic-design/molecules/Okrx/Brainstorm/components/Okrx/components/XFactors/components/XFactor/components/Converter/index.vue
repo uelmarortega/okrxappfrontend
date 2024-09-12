@@ -3,7 +3,13 @@
     <ScoreboardIcon />
   </button>
   <Modal ref="modal">
-    <div class="w-[1100px] bg-white rounded">
+    <div v-if="isLoading" class="p-4 w-[500px] bg-white rounded">
+      <Spinner class="mx-auto" size="10" />
+    </div>
+    <div v-else-if="!isAccessible" class="w-[500px] h-[300px] relative bg-white rounded">
+      <UnableToAccessPage title="Access denied" description="You need permission to convert this to scoreboard." />
+    </div>
+    <div v-else class="w-[1100px] bg-white rounded">
       <div class="flex items-center border-b px-6 py-4">
         <p class="font-bold text-gray-900">Convert XFactor to Scoreboard</p>
         <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
@@ -127,6 +133,7 @@ import ScoreboardIcon from '@/components/atomic-design/atoms/icons/okrx/Scoreboa
 import XFactorIcon from '@/components/atomic-design/atoms/icons/okrx/XFactor.vue'
 import KeyResultIcon from '@/components/atomic-design/atoms/icons/okrx/KeyResult.vue'
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
+import UnableToAccessPage from '@/components/atomic-design/atoms/UnableToAccessPage.vue'
 
 // relative components
 import Quantity from './components/Quantity.vue'
@@ -168,6 +175,8 @@ const form: any = ref(
     status: 'active'
   })
 )
+const isLoading = ref(false)
+const isAccessible = ref(false)
 
 // computed
 const parentOkrx: any = computed(() =>
@@ -205,6 +214,15 @@ const show = () => {
   if (modal.value) {
     modal.value.show()
   }
+
+  isLoading.value = true
+  okrxStore().validateAccess(props.okrx.okrx_id, { check_ability_to_convert: true })
+    .then((data) => {
+      if (data) {
+        isAccessible.value = true
+      }
+      isLoading.value = false
+    })
 }
 
 function hide() {

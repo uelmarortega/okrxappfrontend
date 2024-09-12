@@ -47,6 +47,7 @@ type Okrx = {
   stretch_target_to: number
 
   is_crossed_out: boolean
+  sop_link: string | null
   status: Status
   order: number
 
@@ -56,15 +57,15 @@ type Okrx = {
   xfactors_count: number
   unread_chats_count: number
 
-  okrx_waypoints?: OkrxWaypoint[]
-  okrx_entries?: OkrxEntry[]
-  objective?: Okrx
-  xfactors?: Okrx[]
-
   recipient_id: number
   recipient_count:number
   
   contributors_count: number
+
+  okrx_waypoints?: OkrxWaypoint[]
+  okrx_entries?: OkrxEntry[]
+  objective?: Okrx
+  xfactors?: Okrx[]
 }
 
 export type { Okrx }

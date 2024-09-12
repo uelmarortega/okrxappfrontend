@@ -47,11 +47,11 @@
             <div class="text-ellipsis whitespace-nowrap overflow-hidden">{{ modularizedMatchedMacroLabel }}</div>
           </div>
         </div>
-        <div class="interval text-primary text-base font-semibold cursor-pointer"
-          @click="redirectDuration(transcription.end)"
-          v-tippy="`Skip to ${useDateFormatter().convertSecondsToMinutes(transcription.end)}`">
+        <div class="interval text-primary text-base font-semibold cursor-pointer pt-1"
+          @click="redirectDuration(transcription.playback_timestamp)"
+          v-tippy="`Skip to ${useDateFormatter().convertSecondsToMinutes(transcription.playback_timestamp)}`">
           <!-- checked the timing not the start but end -->
-          {{ useDateFormatter().convertSecondsToMinutes(transcription.end) }}
+          {{ useDateFormatter().convertSecondsToMinutes(transcription.playback_timestamp) }}
         </div>
       </div>
       <div class="!w-full">
@@ -62,9 +62,6 @@
           <div class="bg-gray-100 rounded p-2 text-base text-gray-800 break-words !w-full">
             {{ transcription.text }}
           </div>
-        </div>
-        <div class="flex text-sm text-gray-400 justify-end">
-          {{ useDateFormatter().convertTimestampToReadableDate(transcription.timestamp) }}
         </div>
       </div>
     </div>
@@ -117,6 +114,7 @@ import Vote from '@/components/atomic-design/atoms/icons/retrospective/vote.vue'
 
 interface Transcript {
   timestamp: number;
+  playback_timestamp: number;
   start: number;
   end: number;
   user_id: number;
@@ -190,7 +188,7 @@ const user = computed(() => userStore().entries.find(i => i.user_id == props.tra
 
 const matchedMacro = computed(() => {
   if (props.sessionMacro) {
-    const transcriptTimestampMs = props.transcription.timestamp * 1000;
+    const transcriptTimestampMs = props.transcription.timestamp;
 
     try {
 
