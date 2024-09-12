@@ -7,28 +7,51 @@
     </div>
 
     <div class="py-4">
-      <Item />
+      <Item :activity="activity" :activity-type="ActivityLogType.Okrx" :actionable-data="actionableData" />
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed, type PropType, onMounted } from 'vue'
-import { isSameDay, isYesterday, format, isSameYear } from 'date-fns';
+import { computed, type PropType } from 'vue'
+import { isSameDay, isYesterday, format, isSameYear, parseISO } from 'date-fns';
 
 // enums
-import Model from '@/enum/modules/Model';
+import ActivityLogType from '@/enum/modules/activity/ActivityType';
+
+// types
+import type { Okrx } from '@/types/Okrx/Okrx'
+import type { Activity } from '@/types/Activity/Activity'
 
 // relative components
-import Item from './components/Item.vue'
+import Item from './components/Item/index.vue'
+
+
+type ActionableData = Okrx
+
+const props = defineProps({
+  actionableData: {
+    type: Object as PropType<ActionableData>,
+  },
+  activity: {
+    type: Object as PropType<Activity>,
+    required: true
+  },
+  activityType: {
+    type: String,
+    required: true
+  }
+})
+
 
 
 const timestamp = computed(() => {
-  var date = new Date; // props date
+  var date = parseISO(props.activity.created_at)
 
   if (isSameDay(date, new Date())) {
     return 'Today';
+    // @ts-ignore
   } else if (isYesterday(date, new Date())) {
     return 'Yesterday'
   } else if (isSameYear(date, new Date())) {

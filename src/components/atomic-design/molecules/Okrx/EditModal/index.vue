@@ -49,7 +49,7 @@
         <Description :okrx="okrx" v-else-if="view == 'description'" />
         <Settings @restored="handleRestored" :okrx="okrx" v-else-if="view == 'settings'" />
         <Connections :okrx="okrx" v-else-if="view == 'connections'" />
-        <Activities v-else-if="view == 'activities'" class="mx-auto max-w-[800px] p-4 py-6" />
+        <Activities :okrx="okrx" v-else-if="view == 'activities'" class="mx-auto max-w-[800px] p-4 py-6" />
       </div>
       <Footer :okrx="okrx" />
     </div>
