@@ -316,6 +316,12 @@ export default <RouteRecordRaw[]>[
             ]
           },
           {
+            path: ':one_on_one_id/overview',
+            name: 'one_on_one.overview',
+            component: () =>
+              import('@/views/Organization/children/OneOnOnes/children/Overview/index.vue'),
+          },
+          {
             path: ':one_on_one_id',
             name: 'one_on_one',
             component: () =>
