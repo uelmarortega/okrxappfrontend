@@ -1,5 +1,5 @@
 // npm dependencies
-import { ref } from 'vue'
+import { ref, type Ref } from 'vue'
 import { defineStore } from 'pinia'
 import { isSameDay, startOfDay } from 'date-fns'
 
@@ -72,7 +72,7 @@ export const timerStore = defineStore('timer', () => {
 
   return {
     ...crud,
-    entries: crud.entries.value as Timer[],
+    entries: crud.entries as Ref<Timer[]>,
     listen,
     dateTime,
     date,
