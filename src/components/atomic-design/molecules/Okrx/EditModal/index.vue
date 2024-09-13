@@ -101,8 +101,8 @@ import Connections from './components/Connections/index.vue'
 import SourceWiki from './components/SourceWiki/index.vue'
 import Footer from './components/Footer.vue'
 import ScoreboardType from '@/enum/modules/okrx/ScoreboardType'
-import Activities from './components/Activities/index.vue'
 import SourceWikiLogo from '@/components/atomic-design/atoms/icons/okrx/SourceWiki.vue'
+import Activities from './components/Activities/index.vue'
 
 const props = defineProps({
   okrx: {

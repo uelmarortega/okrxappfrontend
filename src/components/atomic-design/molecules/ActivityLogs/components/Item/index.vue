@@ -13,10 +13,16 @@
         <TotalValueScoreboard :activity="activity" v-else-if="activity.description == 'okrx:total_value'" />
         <CumulativeCompute :activity="activity" v-else-if="activity.description == 'okrx:cumulative_compute'" />
 
-        <CreatedRecepient :activity="activity" v-else-if="activity.description == 'okrx:recipient_added'"
+        <CreatedRecipient :activity="activity" v-else-if="activity.description == 'okrx:recipient_added'"
           :actionable-data="actionableData" />
-        <DeletedRecepient :activity="activity" v-else-if="activity.description == 'okrx:recipient_removed'"
+        <DeletedRecipient :activity="activity" v-else-if="activity.description == 'okrx:recipient_removed'"
           :actionable-data="actionableData" />
+
+        <RecipientConnected :activity="activity" v-else-if="activity.description == 'okrx:recipient_connected'"
+          :actionable-data="actionableData" />
+        <RecipientDisconnected :activity="activity" v-else-if="activity.description == 'okrx:recipient_disconnected'"
+          :actionable-data="actionableData" />
+
 
         <CreatedEntry :activity="activity" v-else-if="activity.description == 'okrx_entry:created'" />
         <UpdatedEntry :activity="activity" v-else-if="activity.description == 'okrx_entry:updated'" />
@@ -50,8 +56,10 @@ import DeletedEntry from './scoreboards/DeletedEntry.vue'
 import CreatedContribution from './scoreboards/CreatedContribution.vue'
 import UpdatedProgressType from './scoreboards/UpdatedProgressType.vue'
 import UpdatedStatusScoreboard from './scoreboards/UpdatedStatusScoreboard.vue'
-import CreatedRecepient from './scoreboards/CreatedRecepient.vue'
-import DeletedRecepient from './scoreboards/DeletedRecepient.vue'
+import CreatedRecipient from './scoreboards/CreatedRecipient.vue'
+import DeletedRecipient from './scoreboards/DeletedRecipient.vue'
+import RecipientConnected from './scoreboards/RecipientConnected.vue'
+import RecipientDisconnected from './scoreboards/RecipientDisconnected.vue'
 import CumulativeCompute from './scoreboards/CumulativeCompute.vue'
 
 type ActionableData = Okrx
