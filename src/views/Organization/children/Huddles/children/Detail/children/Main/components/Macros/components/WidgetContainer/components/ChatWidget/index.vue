@@ -19,9 +19,11 @@
   </div>
 </template>
 <script setup lang="ts">
+// npm dependencies
+import { ref } from 'vue';
+
 // common components
 import ChatWidget from '@/components/atomic-design/organisms/ChatWidget/index.vue'
-import { ref } from 'vue';
 
 defineProps({
   chatableId: {

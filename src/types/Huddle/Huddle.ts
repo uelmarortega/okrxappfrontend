@@ -30,6 +30,7 @@ type Huddle = {
   scoreboards_display: HuddleScoreboardsDisplay[]
 
   present_attendances_count?: number
+  huddle_users_count: number
   absent_attendances_count?: number
   vacation_leave_attendances_count?: number
   sick_leave_attendances_count?: number

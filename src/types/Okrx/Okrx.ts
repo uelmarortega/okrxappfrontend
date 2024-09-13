@@ -57,15 +57,15 @@ type Okrx = {
   xfactors_count: number
   unread_chats_count: number
 
-  okrx_waypoints?: OkrxWaypoint[]
-  okrx_entries?: OkrxEntry[]
-  objective?: Okrx
-  xfactors?: Okrx[]
-
   recipient_id: number
   recipient_count:number
   
   contributors_count: number
+
+  okrx_waypoints?: OkrxWaypoint[]
+  okrx_entries?: OkrxEntry[]
+  objective?: Okrx
+  xfactors?: Okrx[]
 }
 
 export type { Okrx }
