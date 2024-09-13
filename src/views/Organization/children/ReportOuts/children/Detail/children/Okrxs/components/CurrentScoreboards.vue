@@ -58,7 +58,12 @@ const form = ref<Form>(new Form({
 const isLoaded = ref(false)
 
 // computed
-const query = computed(() => ({ include_retired: true, date_range: { from: format(startDate.value, 'yyyy-MM-dd'), to: format(endDate.value, 'yyyy-MM-dd') } }))
+const query = computed(() => ({ 
+  include_retired: true, 
+  date_range: { from: format(startDate.value, 'yyyy-MM-dd'), to: format(endDate.value, 'yyyy-MM-dd') },
+  order_by: 'status',
+  order_direction: 'asc' 
+}))
 const okrxableId = computed(() => {
   if (props.reportOutReporter.is_displaying_team_scoreboards) {
     return props.reportOutReporter.huddle_id
