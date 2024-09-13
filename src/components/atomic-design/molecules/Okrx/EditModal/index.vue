@@ -40,16 +40,18 @@
               <Fa :icon="['fas', 'chart-network']" class="mr-2" />
               Connections
             </div>
-            <div
-              v-if="okrx.type === OkrxType.Xfactor"
-              @click="view = 'sourcewiki_sop'"
+            <div v-if="okrx.type === OkrxType.Xfactor" @click="view = 'sourcewiki_sop'"
               class="p-3 cursor-pointer flex items-center"
-              :class="view == 'sourcewiki_sop' ? 'border-b-2 border-primary' : 'text-gray-500'"
-            >
+              :class="view == 'sourcewiki_sop' ? 'border-b-2 border-primary' : 'text-gray-500'">
               <SourceWikiLogo class="mr-2" />
               SourceWiki SOP
             </div>
-        </div>
+            <div @click="view = 'activities'" class="p-3 cursor-pointer"
+              :class="view == 'activities' ? 'border-b-2 border-primary' : 'text-gray-500'">
+              <Fa :icon="['fas', 'list']" class="mr-2" />
+              Activities
+            </div>
+          </div>
         </div>
         <div class="min-h-[500px] relative">
           <Status :okrx="okrx" v-if="view == 'status'" />
@@ -58,6 +60,7 @@
           <Settings @restored="handleRestored" :okrx="okrx" v-else-if="view == 'settings'" />
           <Connections :okrx="okrx" v-else-if="view == 'connections'" />
           <SourceWiki :okrx="okrx" v-else-if="view == 'sourcewiki_sop'" />
+          <Activities :okrx="okrx" v-else-if="view == 'activities'" class="mx-auto max-w-[800px] p-4 py-6" />
         </div>
       </div>
       <div v-else>
@@ -99,6 +102,7 @@ import SourceWiki from './components/SourceWiki/index.vue'
 import Footer from './components/Footer.vue'
 import ScoreboardType from '@/enum/modules/okrx/ScoreboardType'
 import SourceWikiLogo from '@/components/atomic-design/atoms/icons/okrx/SourceWiki.vue'
+import Activities from './components/Activities/index.vue'
 
 const props = defineProps({
   okrx: {
@@ -111,7 +115,7 @@ const emit = defineEmits(['restored'])
 
 // state
 const modal = ref<typeof Modal>()
-const view = ref<'status' | 'waypoints' | 'description' | 'settings' | 'connections' | 'sourcewiki_sop'>('status')
+const view = ref<'status' | 'waypoints' | 'description' | 'settings' | 'connections' | 'sourcewiki_sop' | 'activities'>('status')
 const isLoading = ref(false)
 const isReadOnly = ref(false)
 
