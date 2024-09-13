@@ -83,6 +83,9 @@ function submit() {
     form.value.okrx_id = props.okrx.okrx_id
     form.value.date = format(currentDate.value, 'yyyy-MM-dd')
     okrxEntryStore().post(form.value)
+    .catch(() => {
+      formCurrentVal.value = props.currentValue.toString()
+    })
     emits('blur')
   }
 }
