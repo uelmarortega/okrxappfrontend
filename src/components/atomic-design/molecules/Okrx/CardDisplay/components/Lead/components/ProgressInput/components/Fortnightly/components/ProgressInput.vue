@@ -79,16 +79,23 @@ const currentOkrxEntry = computed(() =>
 
 // methods
 function submit() {
+  if (! formCurrentVal.value.trim().length) {
+    formCurrentVal.value = "0"
+  }
+  
   if (setFormCurrentVal()) {
     form.value.okrx_id = props.okrx.okrx_id
     form.value.date = format(currentDate.value, 'yyyy-MM-dd')
     okrxEntryStore().post(form.value)
+    .catch(() => {
+      formCurrentVal.value = props.currentValue.toString()
+    })
     emits('blur')
   }
 }
 function setFormCurrentVal() {
   const converted_value = useStringMath().stringMath(formCurrentVal.value)
-  if (converted_value) {
+  if (typeof converted_value === 'number') {
     if (currentOkrxEntry.value) {
       form.value.value = (converted_value - (props.currentValue - currentOkrxEntry.value.value)).toFixed(2)
     } else {

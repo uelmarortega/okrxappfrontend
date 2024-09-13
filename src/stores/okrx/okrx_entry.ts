@@ -30,8 +30,30 @@ export const okrxEntryStore = defineStore('okrx_entry', () => {
       })
   }
 
+  const post = (form: Form, abort_controller: AbortController | undefined = undefined) => {
+    return new Promise((resolve, reject) => {
+      crud
+        .post(form, abort_controller)
+        .then(resolve)
+        .catch((error) => {
+          reject(error)
+
+          if (error.response?.status == 403) {
+            Swal.fire({
+              icon: 'warning',
+              title: 'You need permission to do this update.',
+              reverseButtons: true,
+              confirmButtonText: 'Okay',
+              cancelButtonText: 'Close'
+            })
+          }
+        })
+    })
+  }
+
   return {
     ...crud,
+    post,
     entries: crud.entries as Ref<OkrxEntry[]>,
     listen
   }
