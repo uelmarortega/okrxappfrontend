@@ -1,6 +1,5 @@
 <template>
   <div>
-
     <div class="flex items-center justify-between whitespace-nowrap mb-4 !mt-5">
       <div class="relative mr-3">
         <div class="relative flex">
@@ -42,11 +41,9 @@
           </div>
         </template>
       </Dropdown>
-
     </div>
 
     <div class="border border-gray-300 rounded p-4">
-
       <!-- Spinner for loading effect -->
       <div v-if="loading" class="inset-0 flex items-center justify-center bg-white bg-opacity-50">
         <Spinner size="10" />
