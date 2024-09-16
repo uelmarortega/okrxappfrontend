@@ -35,7 +35,7 @@ function generateActivityDescription(properties: LogProperties): string {
 
   // Check if the value has changed
   if (old.status !== attributes.status) {
-    return `updated the scoreboard's <span class="text-gray-700">Status</span> from <span class="text-gray-700 capitalize">${old.status}</span> to <span class="text-gray-700 capitalize">${attributes.status}</span>.`;
+    return `Updated the scoreboard's <span class="text-gray-700">Status</span> from <span class="text-gray-700 capitalize">${old.status}</span> to <span class="text-gray-700 capitalize">${attributes.status}</span>.`;
   }
 
   return 'No changes detected.';

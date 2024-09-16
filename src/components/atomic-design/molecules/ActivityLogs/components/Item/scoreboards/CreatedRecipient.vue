@@ -39,6 +39,6 @@ function generateActivityDescription(properties: LogProperties): string {
   const { statement } = properties;
 
   // Generate the description
-  return `added this ${props.actionableData.type == 'okr' ? 'scoreboard' : 'xfactor'} as recipient for <span class="text-gray-700">${statement.type == 'okr' ? statement?.objective_statement || statement?.xfactor_statement : statement?.xfactor_statement || statement?.objective_statement}</span>.`;
+  return `Added this ${props.actionableData.type == 'okr' ? 'scoreboard' : 'xfactor'} as recipient for <span class="text-gray-700">${statement.type == 'okr' ? statement?.objective_statement || statement?.xfactor_statement : statement?.xfactor_statement || statement?.objective_statement}</span>.`;
 }
 </script>
