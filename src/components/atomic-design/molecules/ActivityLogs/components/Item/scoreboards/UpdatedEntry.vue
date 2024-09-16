@@ -39,7 +39,7 @@ function generateActivityDescription(properties: LogProperties): string {
 
   // Check if the value has changed
   if (old.value !== attributes.value) {
-    return `updated the <span class="text-gray-700">Progress</span> value for <span class="text-gray-700">${formattedDate}</span> from <span class="text-gray-700">${old.value}</span> to <span class="text-gray-700">${attributes.value}</span>.`;
+    return `Updated the <span class="text-gray-700">Progress</span> value for <span class="text-gray-700">${formattedDate}</span> from <span class="text-gray-700">${old.value}</span> to <span class="text-gray-700">${attributes.value}</span>.`;
   }
 
   return 'No changes detected.';

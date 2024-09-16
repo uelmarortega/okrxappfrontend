@@ -1,7 +1,7 @@
 <template>
   <div class="flex items-center">
     <div class="mr-2">
-      <UserAvatar :user="causer" v-tippy="causer?.profile?.full_name"/>
+      <UserAvatar :user="causer" v-tippy="causer?.profile?.full_name" />
     </div>
     <div>
       <span class="text-gray-500" v-html="generateActivityDescription(activity.properties)"></span>
@@ -38,6 +38,6 @@ function generateActivityDescription(properties: LogProperties): string {
   const formattedDate = format(new Date(attributes.date), 'MMMM d');
 
   // Generate the description
-  return `created the <span class="text-gray-700">Progress</span> value for <span class="text-gray-700">${formattedDate}</span> to <span class="text-gray-700">${attributes.value}</span>.`;
+  return `Created the <span class="text-gray-700">Progress</span> value for <span class="text-gray-700">${formattedDate}</span> to <span class="text-gray-700">${attributes.value}</span>.`;
 }
 </script>

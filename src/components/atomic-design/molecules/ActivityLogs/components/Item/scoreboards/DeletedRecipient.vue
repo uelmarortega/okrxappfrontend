@@ -1,7 +1,7 @@
 <template>
   <div class="flex items-center">
     <div class="mr-2">
-      <UserAvatar :user="causer" v-tippy="causer?.profile?.full_name"/>
+      <UserAvatar :user="causer" v-tippy="causer?.profile?.full_name" />
     </div>
     <div>
       <span class="text-gray-500" v-html="generateActivityDescription(activity.properties)"></span>
@@ -39,6 +39,6 @@ function generateActivityDescription(properties: LogProperties): string {
   const { statement } = properties;
 
   // Generate the description
-  return `removed this ${props.actionableData.type == 'okr' ? 'scoreboard' : 'xfactor'} as recipient for <span class="text-gray-700">${statement.type == 'okr' ? statement?.objective_statement || statement?.xfactor_statement : statement?.xfactor_statement || statement?.objective_statement}</span>.`;
+  return `Removed this ${props.actionableData.type == 'okr' ? 'scoreboard' : 'xfactor'} as recipient for <span class="text-gray-700">${statement.type == 'okr' ? statement?.objective_statement || statement?.xfactor_statement : statement?.xfactor_statement || statement?.objective_statement}</span>.`;
 }
 </script>

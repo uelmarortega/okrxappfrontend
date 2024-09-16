@@ -51,7 +51,7 @@ function generateActivityDescription(properties: LogProperties): string {
       // Add the description for the updated field with text-gray-700 class applied
       if (oldValue !== newValue) {
         descriptions.push(
-          `updated the <span class="text-gray-700">${transformedKey}</span> to <span class="text-gray-700">"${newValue}"</span>.<br>`
+          `Updated the <span class="text-gray-700">${transformedKey}</span> to <span class="text-gray-700">"${newValue}"</span>.<br>`
         );
       }
     }
