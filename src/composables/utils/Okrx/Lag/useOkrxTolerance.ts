@@ -8,6 +8,7 @@ import useTimezone from '../../useTimezone'
 // types
 import type { Okrx } from '@/types/Okrx/Okrx'
 import type { OkrxWaypoint } from '@/types/Okrx/OkrxWaypoint'
+import useFloat from '../../useFloat'
 
 export default function useOkrxTolerance() {
   function getToleranceParams(
@@ -75,7 +76,7 @@ export default function useOkrxTolerance() {
       stretch_target_daily_increment,
 
       // current
-      current_target_value: current_target_value > okrx.target_value ? okrx.target_value : current_target_value,
+      current_target_value: useFloat().customParseFloat(current_target_value),
       current_stretch_target_value:
         (current_waypoint?.stretch_target || okrx.stretch_target_from) +
         start_date_to_current_date_diff * stretch_target_daily_increment
