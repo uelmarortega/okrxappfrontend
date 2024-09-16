@@ -39,6 +39,6 @@ function generateActivityDescription(properties: LogProperties): string {
   const formattedDate = format(new Date(attributes.date), 'MMMM d');
 
   // Generate the description
-  return `contributed a value of <span class="text-gray-700">${attributes?.contribution}</span> on <span class="text-gray-700">${formattedDate}</span> for <span class="text-gray-700">${attributes.type == 'okr' ? recipient?.objective_statement || recipient?.xfactor_statement : recipient?.xfactor_statement || recipient?.objective_statement}</span>.`;
+  return `Contributed a value of <span class="text-gray-700">${attributes?.contribution}</span> on <span class="text-gray-700">${formattedDate}</span> for <span class="text-gray-700">${attributes.type == 'okr' ? recipient?.objective_statement || recipient?.xfactor_statement : recipient?.xfactor_statement || recipient?.objective_statement}</span>.`;
 }
 </script>

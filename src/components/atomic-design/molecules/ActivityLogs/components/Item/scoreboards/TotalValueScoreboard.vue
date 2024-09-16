@@ -1,8 +1,5 @@
 <template>
   <div class="flex items-center">
-    <div class="mr-2">
-      <!-- <UserAvatar :user="causer" /> -->
-    </div>
     <div>
       <span class="text-gray-500" v-html="generateActivityDescription(activity.properties)"></span>
     </div>
