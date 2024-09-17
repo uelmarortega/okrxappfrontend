@@ -190,7 +190,7 @@ const matchedMacro = computed(() => {
   const transcriptTimestampMs = props.transcription.timestamp;
 
   return props.sessionMacro
-    ?.find(macro => macro.timestamp <= transcriptTimestampMs)?.macro || ''
+    ?.find(macro => macro.timestamp <= transcriptTimestampMs)?.macro || props.sessionMacro[0]?.macro
 });
 
 // Computed property: Pure, without side effects
