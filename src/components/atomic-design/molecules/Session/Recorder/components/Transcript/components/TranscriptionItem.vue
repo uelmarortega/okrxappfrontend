@@ -187,26 +187,10 @@ const reportOutsKPIs = ref(false);
 const user = computed(() => userStore().entries.find(i => i.user_id == props.transcription.user_id));
 
 const matchedMacro = computed(() => {
-  if (props.sessionMacro) {
-    const transcriptTimestampMs = props.transcription.timestamp;
+  const transcriptTimestampMs = props.transcription.timestamp;
 
-    try {
-
-      const matchingMacro = props.sessionMacro
-        ?.filter(macro => macro.timestamp <= transcriptTimestampMs)
-        ?.reduce((prev, current) => {
-          return transcriptTimestampMs - current.timestamp <
-            transcriptTimestampMs - prev.timestamp
-            ? current
-            : prev;
-        }); // Initial value for reduce
-
-      return matchingMacro ? matchingMacro.macro : null;
-    } catch (error) {
-      // 
-    }
-  }
-  return null;
+  return props.sessionMacro
+    ?.find(macro => macro.timestamp <= transcriptTimestampMs)?.macro || ''
 });
 
 // Computed property: Pure, without side effects
