@@ -70,7 +70,6 @@
       </form>
 
       <div class="flex items-center justify-between pb-3 px-4">
-        <!-- <UserMiniView :user="huddleUsers" /> -->
         <div class="ml-auto">
           <button @click="submit" :disabled="form.busy" class="text-white bg-primary px-3 py-1.5 text-base rounded">
             <Spinner v-if="form.busy" class="inline-block mr-1" />

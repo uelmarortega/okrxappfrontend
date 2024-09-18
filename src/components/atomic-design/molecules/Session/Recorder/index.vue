@@ -16,62 +16,92 @@
       <div class="!text-[10px] font-semibold !mt-2">Beta</div>
     </div>
 
-    <div class="bg-amber-100 p-4 rounded">
-      <div class="flex">
-        <div class="mr-3">
-          <Fa :icon="['fal', 'triangle-exclamation']" class="text-amber-500" />
+    <div class="mt-5"
+      v-if="session.transcription_status != TranscriptionStatus.Completed && session.transcription_status != TranscriptionStatus.FailedToCompile && session.transcription_status != TranscriptionStatus.FailedToTranscribe">
+      <div id="unable-to-access-page">
+        <div class="text-center mb-1 animate-pulse">
+          <Fa :icon="['fal', 'comment-dots']" size="5x" />
         </div>
-        <div>
-          <div class="text-amber-900 font-semibold mb-4">
-            Disclaimer: Session Recorder and Transcription Feature (Beta)
+        <div class="text-center">
+          <div class="text-semibold">Transcription is in progress. Please wait...</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-5"
+      v-else-if="session.transcription_status == TranscriptionStatus.FailedToCompile || session.transcription_status == TranscriptionStatus.FailedToTranscribe">
+      <div id="unable-to-access-page">
+        <div class="text-center mb-1 text-danger/50">
+          <Fa :icon="['fas', 'heart-crack']" size="5x" />
+        </div>
+        <div class="text-center">
+          <div class="text-semibold">Transcription has failed.</div>
+          <div class="text-gray-500">We apologize for this error</div>
+        </div>
+      </div>
+    </div>
+
+    <div v-else>
+      <div class="bg-amber-100 p-4 rounded">
+        <div class="flex">
+          <div class="mr-3">
+            <Fa :icon="['fal', 'triangle-exclamation']" class="text-amber-500" />
           </div>
-          <div class="text-amber-700">
-            Thank you for using our Session Recorder and Transcription feature, currently in its beta phase. Please note
-            that as this feature is still under development, you may experience the following issues:
-            <span v-if="!isShowMore" class="underline font-semibold cursor-pointer" @click="isShowMore = true">see
-              more</span>
+          <div>
+            <div class="text-amber-900 font-semibold mb-4">
+              Disclaimer: Session Recorder and Transcription Feature (Beta)
+            </div>
+            <div class="text-amber-700">
+              Thank you for using our Session Recorder and Transcription feature, currently in its beta phase. Please
+              note
+              that as this feature is still under development, you may experience the following issues:
+              <span v-if="!isShowMore" class="underline font-semibold cursor-pointer" @click="isShowMore = true">see
+                more</span>
 
-            <div v-if="isShowMore" class="mt-4">
-              <ol style="list-style: initial; margin: initial; padding: initial;">
-                <li><b>Transcript Accuracy</b>: The transcript generated may not be fully accurate, especially when
-                  dealing with specialized jargon, diverse accents, or challenging audio conditions.</li>
-                <li><b>Timestamp Discrepancies</b>: There may be inconsistencies between playback timestamps and the
-                  corresponding transcript timestamps.
-                </li>
-                <li><b>Language Limitations</b>: Transcriptions may be incorrect or unavailable for portions of the
-                  session conducted in languages other than English, such as Bisaya or Tagalog.</li>
-              </ol>
+              <div v-if="isShowMore" class="mt-4">
+                <ol style="list-style: initial; margin: initial; padding: initial;">
+                  <li><b>Transcript Accuracy</b>: The transcript generated may not be fully accurate, especially when
+                    dealing with specialized jargon, diverse accents, or challenging audio conditions.</li>
+                  <li><b>Timestamp Discrepancies</b>: There may be inconsistencies between playback timestamps and the
+                    corresponding transcript timestamps.
+                  </li>
+                  <li><b>Language Limitations</b>: Transcriptions may be incorrect or unavailable for portions of the
+                    session conducted in languages other than English, such as Bisaya or Tagalog.</li>
+                </ol>
 
-              <div class="mt-4">
-                We appreciate your understanding as we continue to improve this feature. Your feedback is invaluable in
-                helping us enhance its performance and reliability.
-                <span class="underline font-semibold cursor-pointer" @click="isShowMore = false">see less</span>
+                <div class="mt-4">
+                  We appreciate your understanding as we continue to improve this feature. Your feedback is invaluable
+                  in
+                  helping us enhance its performance and reliability.
+                  <span class="underline font-semibold cursor-pointer" @click="isShowMore = false">see less</span>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
 
-    <div v-if="isFetchingSession" class="pt-5 w-full">
-      <LoaderPlaceholder />
-    </div>
+      <div v-if="isFetchingSession" class="pt-5 w-full">
+        <LoaderPlaceholder />
+      </div>
 
-    <div v-else>
-      <!-- transcript -->
-      <Transcript :session="session" v-if="view === 'transcript'" @start-duration="redirectDuration" />
+      <div v-else>
+        <!-- transcript -->
+        <Transcript :session="session" v-if="view === 'transcript'" @start-duration="redirectDuration" />
+      </div>
     </div>
-
   </div>
 </template>
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, type PropType, onMounted } from 'vue'
+import { ref, type PropType, onMounted, watch } from 'vue'
 
 // types
 import type { Session } from '@/types/Session/Session'
 
+// enums
+import TranscriptionStatus from '@/enum/modules/session/TranscriptionStatus'
 
 // relative components
 import VideoPlayback from './components/VideoPlayback.vue'
@@ -117,7 +147,15 @@ function redirectDuration(duration: number) {
 }
 
 onMounted(() => {
-  fetchSessionAttendance()
+  if (props.session.transcription_status == TranscriptionStatus.Completed) {
+    fetchSessionAttendance()
+  }
+})
+
+watch(() => props.session.transcription_status, () => {
+  if (props.session.transcription_status == TranscriptionStatus.Completed) {
+    fetchSessionAttendance()
+  }
 })
 
 </script>

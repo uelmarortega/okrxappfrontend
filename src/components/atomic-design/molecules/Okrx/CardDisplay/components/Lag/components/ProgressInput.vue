@@ -44,6 +44,10 @@ const form = ref<Form>(
 
 // methods
 function submit() {
+  if (! form.value.current_value.trim().length) {
+    form.value.current_value = "0"
+  }
+
   if (form.value.current_value) {
     form.value.current_value = useStringMath().stringMath(form.value.current_value)
     okrxStore().patch(props.okrx.okrx_id, form.value)
@@ -51,8 +55,6 @@ function submit() {
       form.value.current_value = props.okrx.current_value
     })
     emits('blur')
-  } else {
-    form.value.current_value = props.okrx.current_value
   }
 }
 

@@ -1,14 +1,20 @@
 <template>
-  <button @click="showVideo" class="flex items-center border-l pl-3 font-semibold" v-if="recorderStatus != 'pending' && recorderStatus != 'stopped'"
-    :class="recordingClass">
-    <div class="mr-2 relative border-4 border-gray-500 rounded-full inline-block w-[26px] h-[26px]">
-      <Fa v-if="recorderStatus != SessionRecordingStatus.Completed" :class="recordingBtnColor" class="absolute-center"
-        :icon="['fas', 'circle']" />
-      <Fa v-else :class="recordingBtnColor" class="absolute-center ml-[1px]" :icon="['fas', 'play']" />
+  <button @click="showVideo" class="flex items-center border-l pl-3 font-semibold"
+    v-if="recorderStatus != 'pending' && recorderStatus != 'stopped'">
+    <div class="flex items-center" :class="recordingClass">
+      <div class="mr-2 relative border-4 border-gray-500 rounded-full inline-block w-[26px] h-[26px]">
+        <Fa v-if="recorderStatus != SessionRecordingStatus.Completed" :class="recordingBtnColor" class="absolute-center"
+          :icon="['fas', 'circle']" />
+        <Fa v-else :class="recordingBtnColor" class="absolute-center ml-[1px]" :icon="['fas', 'play']" />
+      </div>
+      {{ recordingText }}
     </div>
-    {{ recordingText }}
+
+    <div v-if="recorderTimer" class="ml-3 bg-primary/30 px-1 rounded text-primary">
+      {{ useTimer().getTimeRunString(recorderTimer) }}
+    </div>
   </button>
-  
+
   <!-- session recorder modal -->
   <SessionRecorderModal ref="sessionRecorderModal" v-if="currentSession" :session="currentSession" isModal />
 </template>
@@ -16,17 +22,22 @@
 // npm dependencies
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 
+// composables
+import useTimer from '@/composables/utils/Timer/useTimer'
+
 // enums
 import SessionRecordingStatus from '@/enum/modules/session/SessionRecordingStatus';
 import SessionStatus from '@/enum/modules/session/SessionStatus';
+import TimerType from '@/enum/modules/timer/TimerType';
 
 // stores
 import { sessionRecorderStore } from '@/stores/session/session_recorder';
 import { sessionStore } from '@/stores/session/session';
+import { authStore } from '@/stores/auth';
+import { timerStore } from '@/stores/timer';
 
 // common components
 import SessionRecorderModal from '@/components/atomic-design/organisms/RecorderModal/index.vue';
-import { authStore } from '@/stores/auth';
 
 // refs
 const sessionRecorderModal = ref<InstanceType<typeof SessionRecorderModal>>()
@@ -34,6 +45,7 @@ const sessionRecorderModal = ref<InstanceType<typeof SessionRecorderModal>>()
 // computed
 const recorderStatus = computed(() => sessionRecorderStore().recordingStatus)
 const currentSession = computed(() => sessionStore().entries.find(i => i.session_id == sessionRecorderStore().sessionId) || sessionStore().currentSession)
+const recorderTimer = computed(() => timerStore().entries.find(i => i.timerable_id == currentSession.value?.session_id && i.timerable_type == 'session-recorder' && i.type == TimerType.Stopwatch))
 const recordingBtnColor = computed(() => {
   switch (recorderStatus.value) {
     case SessionRecordingStatus.Pending:
@@ -115,6 +127,11 @@ watch(() => currentSession.value?.status, (new_value, old_value) => {
     sessionRecorderStore().stopRecording()
   }
 })
+watch(() => currentSession.value?.session_id, () => {
+  if (currentSession.value) {
+    timerStore().listen(currentSession.value.session_id, 'session-recorder')
+  }
+}, { immediate: true })
 </script>
 
 <style lang="scss" scoped>
