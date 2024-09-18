@@ -4,7 +4,7 @@
       <div class="flex px-3 py-2 items-center">
         <Fa :icon="['fad', 'forward-step']" class="mr-2" />
         <div>
-          Current Scoreboards
+          Previous Scoreboards
         </div>
       </div>
       <div class="flex border rounded ml-auto mr-3">
@@ -50,6 +50,10 @@ const props = defineProps({
     type: Object as PropType<ReportOut>,
     required: true,
   },
+  okrxStatus: {
+    type: String as PropType<'active' | 'retired' | 'all'>,
+    default: 'all'
+  }
 })
 
 // state
@@ -59,12 +63,7 @@ const form = ref<Form>(new Form({
 const isLoaded = ref(false)
 
 // computed
-const query = computed(() => ({ 
-  include_retired: true, 
-  date_range: { from: format(startDate.value, 'yyyy-MM-dd'), to: format(endDate.value, 'yyyy-MM-dd') },
-  order_by: 'status',
-  order_direction: 'asc' 
-}))
+const query = computed(() => ({ include_retired: true, date_range: { from: format(startDate.value, 'yyyy-MM-dd'), to: format(endDate.value, 'yyyy-MM-dd') } }))
 const okrxableId = computed(() => {
   if (props.reportOutReporter.is_displaying_team_scoreboards) {
     return props.reportOutReporter.huddle_id
@@ -115,12 +114,19 @@ function fetch() {
       is_previous: false
     },
   })
-    .finally(() => {
-      isLoaded.value = true
-    })
+  .finally(() => {
+    isLoaded.value = true
+  })
 }
+
 function stateFilter(okrx: Okrx) {
-  return useOkrx().getIsInDateRange(okrx, startDate.value, endDate.value)
+  const isInDateRange = useOkrx().getIsInDateRange(okrx, startDate.value, endDate.value)
+
+  if (props.okrxStatus === 'all') {
+    return isInDateRange
+  }
+
+  return isInDateRange && okrx.status === props.okrxStatus
 }
 
 onMounted(() => {
