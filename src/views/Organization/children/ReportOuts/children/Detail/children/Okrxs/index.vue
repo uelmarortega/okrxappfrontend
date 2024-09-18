@@ -66,7 +66,7 @@ defineProps({
 // state
 const okrx_status = ref<'all' | 'active' | 'retired'>('all')
 const form = ref<Form>(new Form({
-  is_referencing_previous_scoreboards: null,
+  is_referencing_previous_scoreboards: null
 }))
 
 // computed
