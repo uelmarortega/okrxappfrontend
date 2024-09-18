@@ -23,10 +23,12 @@
           :okrxWaypoints="okrxWaypoints"
           :tableWidth="tableWidth"
           v-for="(waypoint, index) in okrxWaypoints"
-          :key="waypoint.temp_id"
+          :key="waypoint.okrx_waypoint_id"
           :index="index"
           :okrxWaypoint="waypoint"
           :okrx="okrx"
+          @updated="$evt => $emit('updated', $evt)"
+          @deleted="$evt => $emit('deleted', $evt)"
         />
         <TargetWaypoint :okrx="okrx" />
       </tbody>
@@ -60,8 +62,14 @@ const props = defineProps({
   okrx: {
     type: Object as PropType<Okrx>,
     required: true
-  }
+  },
+  okrxWaypoints: {
+    type: Array as PropType<OkrxWaypoint[]>,
+    required: true
+  },
 })
+
+const emits = defineEmits(['created', 'updated', 'deleted'])
 
 // state
 const isBusy = ref(false)
@@ -69,16 +77,11 @@ const waypointsTable = ref()
 const tableWidth = ref(0)
 
 // computed
-const okrxWaypoints = computed(() =>
-  okrxWaypointStore()
-    .entries.filter((i: OkrxWaypoint) => i.okrx_id == props.okrx.okrx_id)
-    .sort((a, b) => parseISO(a.date).getTime() - parseISO(b.date).getTime())
-)
 const canAddBelow = computed(() => {
   let date_a
   let date_b
-  if (okrxWaypoints.value.length > 0) {
-    var _waypoint = okrxWaypoints.value[0]
+  if (props.okrxWaypoints.length > 0) {
+    var _waypoint = props.okrxWaypoints[0]
     date_a = parseISO(props.okrx.start_date)
     date_b = parseISO(_waypoint.date)
   } else {
@@ -104,6 +107,9 @@ function addWaypoint(waypoint: any) {
   isBusy.value = true
   okrxWaypointStore()
     .post(form)
+    .then((data) => {
+      emits('created', data)
+    })
     .finally(() => {
       isBusy.value = false
     })
@@ -113,8 +119,8 @@ function addBelowStartDate() {
   let date_b
   let value_a
   let value_b
-  if (okrxWaypoints.value.length > 0) {
-    var _waypoint = okrxWaypoints.value[0]
+  if (props.okrxWaypoints.length > 0) {
+    var _waypoint = props.okrxWaypoints[0]
     value_a = props.okrx.start_value
     value_b = _waypoint.value
     date_a = parseISO(props.okrx.start_date)
