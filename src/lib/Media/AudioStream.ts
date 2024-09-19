@@ -12,21 +12,10 @@ export default class AudioStream extends Emitter {
     super()
 
     this.mediaDeviceManager.on('microphoneChanged', this.handleMicrophoneChanged, this)
-    this.mediaDeviceManager.on('speakerChanged', this.handleSpeakerChanged, this)
   }
 
   handleMicrophoneChanged() {
     this.initialize()
-  }
-
-  handleSpeakerChanged() {
-    navigator.mediaDevices.getUserMedia({ audio: true, video: false }).then((stream: MediaStream) => {
-      if (this.merger == null) {
-        this.createMerger()
-      }
-
-      this.setStream(stream)
-    })
   }
 
   initialize() {
