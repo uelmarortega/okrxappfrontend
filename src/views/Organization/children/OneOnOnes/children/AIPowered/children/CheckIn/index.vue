@@ -72,20 +72,19 @@
 // npm dependencies
 import { ref, computed, type PropType } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { Spinner } from 'flowbite-vue';
 
 // types
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 import type { Session } from '@/types/Session/Session'
 
 // relative components
-import CreateSession from './components/CreateSession'
+import CreateSession from './components/CreateSession.vue'
 import WordBarometer from './components/Steps/WordBarometer.vue'
 import TopWins from './components/Steps/TopWins.vue'
 import FeelingAwareness from './components/Steps/FeelingAwareness.vue'
 import TopChallenges from './components/Steps/TopChallenges/index.vue'
 
-const props = defineProps({
+defineProps({
   oneOnOne: {
     type: Object as PropType<OneOnOne>,
     required: true

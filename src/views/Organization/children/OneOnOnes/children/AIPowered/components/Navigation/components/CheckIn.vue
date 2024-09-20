@@ -18,11 +18,11 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { computed, watch, type PropType, onMounted } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { computed, type PropType } from 'vue'
+
 
 // stores
-import { sessionStore } from '@/stores/session/session'
+// import { sessionStore } from '@/stores/session/session'
 
 // types
 import type { Session } from '@/types/Session/Session'
@@ -46,7 +46,7 @@ const isActive = computed(() => props.index == props.currentStepIndex)
 const isDone = computed(() => props.index < props.currentStepIndex)
 
 function navigate() {
-
+  // to be continue here
 }
 
 

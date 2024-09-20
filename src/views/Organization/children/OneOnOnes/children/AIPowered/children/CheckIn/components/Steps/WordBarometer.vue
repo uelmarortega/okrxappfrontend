@@ -30,7 +30,6 @@
 <script setup lang="ts">
 // npm dependencies
 import { ref, computed, type PropType, watch } from 'vue'
-import { useRouter } from 'vue-router'
 import Form from '@/lib/Form'
 
 // types

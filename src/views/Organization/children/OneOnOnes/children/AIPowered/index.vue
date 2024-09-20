@@ -82,7 +82,7 @@ import UnableToAccessPage from '@/components/atomic-design/atoms/UnableToAccessP
 import LoadingIndicator from '@/components/atomic-design/molecules/LoadingIndicator.vue'
 
 // relative components
-import Navigation from './components/Navigation/index.vue'
+// import Navigation from './components/Navigation/index.vue'
 
 const route = useRoute()
 const router = useRouter();

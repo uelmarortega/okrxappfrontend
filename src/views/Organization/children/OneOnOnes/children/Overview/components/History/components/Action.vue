@@ -16,7 +16,7 @@ import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 import type { Session } from '@/types/Session/Session'
 
 // enums
-import Model from '@/enum/modules/Model';
+// import Model from '@/enum/modules/Model';
 
 const props = defineProps({
   oneOnOne: {

@@ -81,7 +81,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, type PropType } from 'vue';
+import { ref, computed, type PropType } from 'vue';
 import { format, parseISO } from 'date-fns'
 import { useRouter } from 'vue-router'
 
@@ -123,13 +123,12 @@ const selections = [
   { label: 'Missed', value: 'missed' },
 ]
 
-const query = ref({
+const query = computed(() => ({
   sessionable_id: props.oneOnOne.one_on_one_id,
   sessionable_type: 'one_on_one',
   eager_loads: ['attendances.user.profile', 'timers'],
   order_by: 'session_date',
-  order_direction: 'desc',
-})
+}));
 
 function getMilliDuration(session: any) {
   return session?.timers?.filter((i: any) => i.timerable_id === session.session_id) || [];

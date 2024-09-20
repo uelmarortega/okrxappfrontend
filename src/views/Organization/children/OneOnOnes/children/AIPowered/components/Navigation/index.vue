@@ -11,7 +11,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { computed, watch, type PropType, onMounted } from 'vue'
+import { computed, watch, type PropType } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
 // stores

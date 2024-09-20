@@ -108,7 +108,7 @@ import { userStore } from '@/stores/user'
 
 // common components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
-import Recorder from '@/components/atomic-design/molecules/Session/Recorder/index.vue';
+// import Recorder from '@/components/atomic-design/molecules/Session/Recorder/index.vue';
 
 // relative components
 import CheckIn from '@/views/Organization/children/OneOnOnes/children/Detail/children/CheckIn/index.vue'

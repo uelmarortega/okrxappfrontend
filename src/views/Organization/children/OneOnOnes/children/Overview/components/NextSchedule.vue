@@ -29,13 +29,13 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { computed, type PropType } from 'vue';
+import { type PropType } from 'vue';
 
 // types
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 
 
-const props = defineProps({
+defineProps({
   oneOnOne: {
     type: Object as PropType<OneOnOne>,
     required: true

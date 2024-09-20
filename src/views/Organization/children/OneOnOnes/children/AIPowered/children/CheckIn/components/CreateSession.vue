@@ -16,7 +16,7 @@
 // npm dependencies
 import { ref, type PropType, onMounted } from 'vue'
 import { Spinner } from 'flowbite-vue'
-import { useRoute, useRouter } from 'vue-router'
+import { useRouter } from 'vue-router'
 import Form from '@/lib/Form'
 
 // types
