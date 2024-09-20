@@ -1,9 +1,17 @@
 <template>
+  <div class="spinner-overlay" v-if="isGenerating">
+    <div class="flex flex-col items-center gap-3">
+      <div>
+        <Fa :icon="['fas', 'sparkles']" class="text-6xl text-primary animate-pulse" />
+      </div>
+      <div>
+        <h2 class="text-lg font-medium animate-pulse">Generating AI Insights...</h2>
+      </div>
+    </div>
+  </div>
+
   <div class="p-4">
     <div class="text-lg">Team Member Check-in</div>
-
-
-
     <div class="w-full h-full flex text-center absolute-center justify-center items-center">
       <div v-show="!session">
         <div class="flex justify-center"><img class="mb-10"
@@ -11,12 +19,7 @@
         <div class="text-[30px] font-bold mb-3">Team Member Check-in</div>
         <div class="text-md mb-5">Share your progress, challenges, and goals to get ready for your 1-on-1.</div>
         <div>
-
-
-          <!-- create session to start check-in -->
-          <!-- to add: only member can create -->
           <CreateSession label="Start" :one-on-one="oneOnOne" />
-
         </div>
       </div>
 
@@ -36,9 +39,7 @@
           </div>
 
 
-
           <div class="flex justify-end space-x-4 mt-10" v-if="session">
-            <!-- Prev button - only visible if currentStep > 1 -->
             <div v-if="currentStep > 1" class="flex">
               <button type="button" @click="goToPrevStep"
                 class="px-5 py-3 text-md font-medium text-center inline-flex items-center text-primary 
@@ -48,14 +49,13 @@
               </button>
             </div>
 
-            <!-- Next/Submit button - changes based on currentStep -->
             <div class="flex">
               <button type="button" @click="handleButtonClick" :class="[
-        'px-5 py-3 text-md font-medium text-center inline-flex items-center rounded-lg focus:ring-4 focus:outline-none focus:ring-blue-300',
-        currentStep < 4
-          ? 'bg-primary text-white hover:bg-blue-800'
-          : 'text-white border border-[#1560F6] bg-[linear-gradient(110deg,#1560F6,45%,#0f4acb,55%,#1560F6)] bg-[length:200%_100%] animate-shimmer'
-      ]">
+    'px-5 py-3 text-md font-medium text-center inline-flex items-center rounded-lg focus:ring-4 focus:outline-none focus:ring-blue-300',
+    currentStep < 4
+      ? 'bg-primary text-white hover:bg-blue-800'
+      : 'text-white border border-[#1560F6] bg-[linear-gradient(110deg,#1560F6,45%,#0f4acb,55%,#1560F6)] bg-[length:200%_100%] animate-shimmer'
+  ]">
                 <span v-if="currentStep < 4">Next</span>
                 <span v-else>Submit</span>
                 <Fa v-if="currentStep < 4" class="ml-2 text-md" :icon="['fal', 'arrow-right']" />
@@ -64,17 +64,15 @@
           </div>
         </div>
       </div>
-
-
     </div>
   </div>
 </template>
 
-
 <script setup lang="ts">
 // npm dependencies
-import { computed, type PropType } from 'vue'
+import { ref, computed, type PropType } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { Spinner } from 'flowbite-vue';
 
 // types
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
@@ -107,21 +105,40 @@ const currentStep = computed(() => {
   return Math.min(step, 4); // Ensure step doesn't exceed 4
 });
 
+const isGenerating = ref(false);
+
 const handleButtonClick = () => {
   if (currentStep.value < 4) {
     goToNextStep();
   } else {
-    // Navigate to the route when submitting
-    router.push({ name: 'one_on_one.ai_powered.insights' });
+    isGenerating.value = true
+
+    setTimeout(() => {
+      router.push({ name: 'one_on_one.ai_powered.insights' });
+    }, 500);
   }
 };
 
-
 function goToNextStep() {
-  emits('nextStep')
+  emits('nextStep');
 }
 
 function goToPrevStep() {
-  emits('prevStep')
+  emits('prevStep');
 }
 </script>
+
+<style lang="scss" scoped>
+.spinner-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  background-color: rgb(255 255 255 / 92%);
+}
+</style>
