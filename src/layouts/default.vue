@@ -10,7 +10,8 @@
         <router-view class="h-full" />
       </CustomMultipane>
     </div>
-    <SpeechRecognition/>
+    <SpeechRecognition />
+    <Versions />
   </div>
 </template>
 
@@ -29,6 +30,9 @@ import Header from '@/components/LayoutComponents/Header/index.vue'
 import Sidebar from '@/components/LayoutComponents/Sidebar/index.vue'
 import CustomMultipane from '@/components/LayoutComponents/CustomMultipane.vue'
 import SpeechRecognition from '@/components/atomic-design/organisms/SpeechRecognition/index.vue'
+
+//versioning
+import Versions from '@/components/atomic-design/molecules/Versions.vue'
 
 onBeforeMount(() => {
   // _Prodcamp.initChangeLog()
