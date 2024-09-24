@@ -5,19 +5,25 @@
         <Spinner />
       </div>
     </div>
-    <button v-else @click="createSession" type="button" class="px-5 py-3 text-md font-medium text-center inline-flex items-center text-white 
-    bg-primary rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300">
+    <button v-else @click="createSession" type="button"
+      class="px-5 py-3 text-md font-medium text-center inline-flex items-center rounded-lg" :class="{
+      'bg-primary text-white hover:bg-blue-800': isToday,
+      'bg-gray-300 text-gray-500 cursor-not-allowed border-gray-500': !isToday
+    }" v-tippy="!isToday ? 'Check-in is only available on the scheduled date' : ''">
       {{ label }}
       <Fa class="ml-2 text-md" :icon="['fal', 'arrow-right']" />
     </button>
+
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref, type PropType, onMounted } from 'vue'
+import { ref, type PropType, onMounted, computed } from 'vue'
+import { format, parseISO, isSameDay } from "date-fns";
 import { Spinner } from 'flowbite-vue'
-import { useRouter } from 'vue-router'
+import { useRouter, useRoute } from 'vue-router'
 import Form from '@/lib/Form'
+
 
 // types
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
@@ -27,7 +33,6 @@ import SessionStatus from '@/enum/modules/session/SessionStatus'
 
 // stores
 import { sessionStore } from '@/stores/session/session'
-import { format } from 'date-fns'
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 
 const props = defineProps({
@@ -51,14 +56,27 @@ const form = ref(
   })
 )
 const router = useRouter();
+const route = useRoute();
+
+const schedule = computed(() => {
+  return route.query.next_schedule ? JSON.parse(route.query.next_schedule as string) : null
+})
+
+const isToday = computed(() => {
+  return schedule.value
+    ? isSameDay(new Date(), parseISO(schedule.value))
+    : false;
+});
 
 // methods
 function createSession() {
-  form.value.session_date = format(oneOnOneStore().currentDate, 'yyyy-MM-dd')
-  sessionStore().post(form.value)
+  if (isToday.value) {
+    form.value.session_date = format(oneOnOneStore().currentDate, 'yyyy-MM-dd')
+    sessionStore().post(form.value)
 
-  //redirect to step-1 after creating session
-  router.push({ query: { step: '1' } })
+    //redirect to step-1 after creating session
+    router.push({ query: { step: '1' } })
+  }
 }
 
 onMounted(() => {
