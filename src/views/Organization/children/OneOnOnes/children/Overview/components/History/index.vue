@@ -119,16 +119,26 @@ const initialSelection = ref('all')
 
 const selections = [
   { label: 'All', value: 'all' },
-  { label: 'Conducted', value: 'conducted' },
+  { label: 'Conducted', value: 'completed' },
   { label: 'Missed', value: 'missed' },
 ]
 
-const query = computed(() => ({
-  sessionable_id: props.oneOnOne.one_on_one_id,
-  sessionable_type: 'one_on_one',
-  eager_loads: ['attendances.user.profile', 'timers'],
-  order_by: 'session_date',
-}));
+const query = computed(() => {
+  const baseQuery = {
+    sessionable_id: props.oneOnOne.one_on_one_id,
+    sessionable_type: 'one_on_one',
+    eager_loads: ['attendances.user.profile', 'timers'],
+    order_by: 'session_date',
+    order_direction: 'DESC',
+  };
+
+  if (initialSelection.value !== 'all') {
+    // @ts-ignore
+    baseQuery.status = initialSelection.value;
+  }
+
+  return baseQuery;
+});
 
 function getMilliDuration(session: any) {
   return session?.timers?.filter((i: any) => i.timerable_id === session.session_id) || [];

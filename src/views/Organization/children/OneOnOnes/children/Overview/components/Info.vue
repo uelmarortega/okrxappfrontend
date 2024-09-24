@@ -3,34 +3,33 @@
   <div class="grid grid-cols-12">
     <div class="w-full col-span-4">
 
-      <!-- Still a static data - waiting for API update -->
       <div class="border rounded p-3 m-4 px-4 bg-white">
-        <div class="flex items-center justify-between pl-5">
-          <div class="progress-row">
+        <div class="md:flex items-center justify-between">
+          <div class="progress-row md:pl-5 sm:mb-2">
             <div class="text-md font-semibold">All Time</div>
             <div class="text-md font-semibold">Completion Rate</div>
-            <div class="text-5xl font-semibold" :class="`${cssClass}`">{{ statistic }}%</div>
+            <div class="text-5xl font-semibold" :class="`${cssClass}`">{{ completionRate }}%</div>
           </div>
 
           <div class="flex flex-col items-center">
             <div class="relative !w-[8rem] !h-[8rem]">
               <Doughnut :data="chartData" :options="chartOptions" />
             </div>
-            <div class="flex gap-4">
+            <div class="md:flex gap-4">
               <div class="flex items-center gap-1">
-                <div class="w-3 h-3 rounded-full bg-primary text-sm" />
+                <div class="w-3 h-3 rounded-full bg-[#2d8fff] text-sm" />
                 <span class="text-sm">Conducted</span>
-                <span class="font-semibold">60%</span>
+                <span class="font-semibold">{{ data.conducted_sessions_count }}</span>
               </div>
               <div class="flex items-center gap-1">
-                <div class="w-3 h-3 rounded-full bg-danger" />
+                <div class="w-3 h-3 rounded-full bg-[#ff4e66]" />
                 <span class="text-sm">Missed</span>
-                <span class="font-semibold">20%</span>
+                <span class="font-semibold">{{ data.missed_sessions_count }}</span>
               </div>
               <div class="flex items-center gap-1">
                 <div class="w-3 h-3 rounded-full bg-gray-300" />
                 <span class="text-sm">Pending</span>
-                <span class="font-semibold">20%</span>
+                <span class="font-semibold">{{ data.pending_sessions_count }}</span>
               </div>
             </div>
           </div>
@@ -43,23 +42,23 @@
 
         <div class="!text-left text-md font-semibold mb-5 mt-1">Meeting Details</div>
 
-        <div class="grid grid-cols-4 gap-4 mb-3">
-          <div class="col text-left">
+        <div class="md:grid grid-cols-4 gap-4 mb-1">
+          <div class="col text-left sm:mb-2">
             <div class="text-base text-gray-500 mb-2">Leader</div>
             <OneOnOneParticipants :oneOnOne="oneOnOne" :role="'leader'" />
           </div>
 
-          <div class="col text-left">
+          <div class="col text-left sm:mb-2">
             <div class="text-base text-gray-500 mb-2">Team Member</div>
             <OneOnOneParticipants :oneOnOne="oneOnOne" :role="'member'" />
           </div>
 
-          <div class="col text-left">
+          <div class="col text-left sm:mb-2">
             <div class="text-base text-gray-500 mb-2">Schedule</div>
             <Frequency isDefaultWeekly :oneOnOne="oneOnOne" />
           </div>
 
-          <div class="col text-left">
+          <div class="col text-left sm:mb-2">
             <div class="text-base text-gray-500 mb-2">Time Slot</div>
             <p class="whitespace-nowrap" v-if="oneOnOne.schedule">
               <TimeSchedule :time="oneOnOne.schedule" />
@@ -73,7 +72,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed, type PropType } from 'vue';
+import { ref, computed, type PropType, onMounted, watch } from 'vue';
 import { Doughnut } from 'vue-chartjs'
 import {
   Chart as ChartJS,
@@ -81,6 +80,9 @@ import {
   Tooltip,
   Legend
 } from 'chart.js'
+
+// store
+import { oneOnOneStatisticStore } from '@/stores/one_on_one/statistic'
 
 // types
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
@@ -111,17 +113,28 @@ const props = defineProps({
 const toleranceFrom = ref(80)
 const toleranceTo = ref(50)
 
+const isLoading = ref(false)
+const data = computed(() => oneOnOneStatisticStore().statistics)
+const total = computed(() => data.value.conducted_sessions_count + data.value.missed_sessions_count)
+
+const completionRate = computed(() => {
+  if (total.value === 0) {
+    return 0
+  }
+  return Math.round((data.value.conducted_sessions_count / total.value) * 100)
+})
+
 const chartData = computed<any>(() => {
-  var data = {
+  var cData = {
     datasets: [
       {
-        backgroundColor: ['#1560f6', '#ff4e66', '#d8dbe2'],
-        data: [40, 20, 80]
+        backgroundColor: ['#2d8fff', '#ff4e66', '#d8dbe2'],
+        data: [data.value.conducted_sessions_count, data.value.missed_sessions_count, data.value.pending_sessions_count]
       }
     ]
   }
 
-  return data
+  return cData
 })
 
 const chartOptions = computed<any>(() => ({
@@ -142,13 +155,12 @@ const chartOptions = computed<any>(() => ({
           const value = tooltipItem.raw;
 
           const labels = ['Conducted', 'Missed', 'Pending'];
-          return ` ${labels[dataIndex]}: ${value}%`;
+          return ` ${labels[dataIndex]}: ${value}`;
         }
       }
     }
   }
 }));
-
 
 const cssClass = computed(() => {
   if (props.color) {
@@ -161,6 +173,25 @@ const cssClass = computed(() => {
     return 'danger'
   }
 })
+
+
+async function fetch() {
+  isLoading.value = true
+  // @ts-ignore
+  oneOnOneStatisticStore().fetch({ one_on_one_id: props.oneOnOne?.one_on_one_id })
+    .then(() => {
+      isLoading.value = false
+    })
+}
+
+onMounted(() => {
+  fetch()
+})
+
+watch(() => props.oneOnOne, () => {
+  fetch()
+})
+
 
 </script>
 

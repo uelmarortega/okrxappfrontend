@@ -42,6 +42,7 @@
         <div class="pl-3">
           <CheckIn :one-on-one="oneOnOne" :session="session" v-if="view == 'check-in'" />
           <Okrxs :one-on-one="oneOnOne" v-if="view == 'scoreboard'" />
+          <Recap :one-on-one="oneOnOne" v-if="view == 'recap'" />
         </div>
       </div>
 
@@ -113,6 +114,7 @@ import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 // relative components
 import CheckIn from '@/views/Organization/children/OneOnOnes/children/Detail/children/CheckIn/index.vue'
 import Okrxs from '@/views/Organization/children/OneOnOnes/children/Detail/children/Okrxs/index.vue'
+import Recap from './components/recap/index.vue'
 import GeneratedInsights from './components/generated/index.vue'
 
 const props = defineProps({

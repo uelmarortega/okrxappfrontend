@@ -7,6 +7,7 @@
 
       <div class="p-3 flex space-x-2 items-center">
         <div class="text-gray-500">
+          <!-- timer starts 1hr before the schedule -->
           Meeting starts in:
         </div>
         <div class="font-semibold text-base text-gray-700">--</div>
@@ -61,7 +62,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { format } from 'date-fns'
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
@@ -87,8 +88,6 @@ import LoadingIndicator from '@/components/atomic-design/molecules/LoadingIndica
 const route = useRoute()
 const router = useRouter();
 const isLoaded = ref(false)
-const isFetchingSession = ref(true)
-let abortController: AbortController
 
 const oneOnOne = computed(() =>
   oneOnOneStore().entries.find((i: any) => i.one_on_one_id == route.params.one_on_one_id)
@@ -145,42 +144,8 @@ async function fetch() {
     })
 }
 
-
-function fetchSession() {
-  isFetchingSession.value = true
-  if (abortController) {
-    abortController.abort()
-  }
-
-  abortController = new AbortController()
-  sessionStore()
-    .get({
-      params: {
-        sessionable_id: oneOnOne.value?.one_on_one_id,
-        sessionable_type: Model.OneOnOne,
-        session_date: format(oneOnOneStore().currentDate, 'yyyy-MM-dd'),
-        eager_loads: ["coachingLog", "attendances"]
-      },
-      abort_controller: abortController,
-      use_fetch_history: true
-    })
-    .finally(() => {
-      isFetchingSession.value = false
-    })
-}
-
-
 onMounted(async () => {
   oneOnOneStore().listen(route.params.one_on_one_id.toString())
   await fetch()
 })
-
-watch(
-  () => oneOnOneStore().currentDate,
-  () => {
-    fetchSession()
-  }
-)
-
-
 </script>
