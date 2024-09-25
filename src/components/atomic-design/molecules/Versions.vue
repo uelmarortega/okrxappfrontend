@@ -1,5 +1,5 @@
 <template>
-  <div class="fixed bottom-3 right-3">
+  <div class="fixed bottom-3 right-3 z-[9999]">
     <button class="cursor-pointer max-w-16 relative text-sm flex items-center z-50 text-gray-700
     bg-white gap-1 px-2 py-1.5 rounded-md shadow-sm shadow-gray-300" data-canny-changelog>
       <img src="@/assets/logo/okrx-icon.svg">
