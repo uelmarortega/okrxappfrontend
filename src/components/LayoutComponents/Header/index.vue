@@ -4,6 +4,7 @@
     <img src="@/assets/logo/okrx-logo.svg" class="mr-5 w-[130px]" />
     <RecordingIndicator />
     <Transcriber />
+    <Test />
 
     <div class="ml-auto flex items-center" v-if="auth">
       <!-- <button class="text-gray-600 cursor-pointer border-none outline-none hover:text-blue-500 mx-2" data-prodcamp-changelog v-b-tooltip.hover.bottom="'What\'s New'">
@@ -44,6 +45,7 @@ import Notification from './components/Notification/index.vue'
 import GeneralNotes from './components/GeneralNotes/index.vue'
 import RecordingIndicator from './components/RecordingIndicator.vue'
 import Transcriber from './components/Transcriber.vue';
+import Test from './components/Test.vue'
 
 
 const auth = computed(() => authStore().user)
