@@ -39,10 +39,12 @@ import { okrxStore } from '@/stores/okrx/okrx'
 // common components
 import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
 
+// enum
+import Status from '@/enum/modules/okrx/Status'
+
 // relative components
 import Okrx from './components/Okrx/index.vue'
 import Create from './components/Create.vue'
-import Status from '@/enum/modules/okrx/Status'
 import useOkrxSort from '@/composables/utils/Okrx/useOkrxSort'
 import ObjectiveDisplayCheckbox from './components/Okrx/components/ObjectiveStatement/components/ObjectiveDisplayCheckbox.vue'
 
@@ -154,6 +156,11 @@ function fetch() {
 // function
 async function handleSorted(data: Array<any>) {
   isSorting.value = true
+
+  if (props.isIncludeRetired) {
+    data = data.filter((data) => data.status !== Status.Retired)
+  }
+
   await useOkrxSort().sort(data, props.okrxableId, props.okrxableType)
   isSorting.value = false
 }
