@@ -1,0 +1,167 @@
+<template>
+  <div class="mx-4">
+
+    <div class="flex justify-between mb-4">
+      <div class="text-md">1:1 Meeting Room History</div>
+
+      <ButtonGroup v-model="initialSelection" :options="selections" size="sm" class="h-[30px]" />
+    </div>
+
+    <Table v-if="!noData" ref="table" :query="query" :ajaxUrl="'sessions'" identifierField="session_id"
+      @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded">
+      <template v-slot:header>
+        <tr class="bg-gray-50 text-center th:border-r">
+          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+            Date
+          </th>
+          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+            Status
+          </th>
+          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+            Attendees
+          </th>
+          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+            Duration
+          </th>
+          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base" style="width: 300px">
+            Action
+          </th>
+        </tr>
+      </template>
+      <template v-slot:body="row">
+        <td class="border-r border-b text-base py-2 px-4 text-center">
+          {{ format(parseISO(row.session_date), 'dd MMM yyyy') }}
+        </td>
+        <td class="border-r border-b text-base py-2 px-4 text-center">
+          <Status :session="row" />
+        </td>
+        <td class="border-r border-b text-base py-2 px-4 text-center">
+          <Attendance :session="row" />
+        </td>
+        <td class="border-r border-b text-base py-2 px-4 text-center">
+          <div class="text-gray-600"
+            :class="{ '!text-danger': row.status == 'missed', '!text-warning': row.status == 'stopped' || row.status == 'in-progress' }"
+            v-if="row.status != 'pending'">
+            <div v-if="row.status != 'missed'">
+              <div v-for="(duration, index) in getMilliDuration(row)" :key="index" v-tippy="'Duration'">
+                {{ useDateFormatter().humanReadableTimeStringV2(duration.time_run_in_milliseconds, "--") }}
+              </div>
+            </div>
+            <div v-if="row.status == 'missed'" class="capitalize">no duration</div>
+          </div>
+        </td>
+        <td class="border-r border-b text-base py-2 px-4">
+          <div class="flex space-x-1 items-center justify-center">
+            <Action :one-on-one="oneOnOne" :session="row" v-tippy="'View Session'" />
+            <div class="flex space-x-1">
+              <div>
+                <RecorderStatus :session="row" :oneOnOne="oneOnOne" />
+              </div>
+              <div>
+                <div v-if="row.status != 'missed'">
+                  <div v-tippy="'Export 1on1 Session'"
+                    class="px-3 py-1 ml-2 cursor-pointer rounded border bg-white cursor-pointer"
+                    @click="exportSession(row)">
+                    <Fa :icon="['fal', 'download']"></Fa>
+                  </div>
+                </div>
+                <div v-else>
+                  <div v-tippy="'Export Unavailable'" class="px-3 py-1 ml-2 rounded border bg-gray-100 text-gray-500">
+                    <Fa :icon="['fal', 'download']"></Fa>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </td>
+      </template>
+    </Table>
+  </div>
+</template>
+
+<script setup lang="ts">
+// npm dependencies
+import { ref, computed, type PropType } from 'vue';
+import { format, parseISO } from 'date-fns'
+import { useRouter } from 'vue-router'
+
+// types
+import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
+
+// composables
+import { useDateFormatter } from '@/composables/utils/useDateFormatter';
+
+// stores
+import { sessionStore } from '@/stores/session/session';
+
+// atomic components
+import ButtonGroup from '@/components/atomic-design/atoms/ButtonGroups.vue'
+import Table from '@/components/atomic-design/molecules/Table.vue'
+
+
+// relative components
+import Status from './components/Status.vue'
+import Attendance from './components/Attendance/index.vue'
+import RecorderStatus from './components/RecorderStatus.vue'
+import Action from './components/Action.vue'
+
+const props = defineProps({
+  oneOnOne: {
+    type: Object as PropType<OneOnOne>,
+    required: true
+  }
+})
+
+const router = useRouter()
+const table = ref<InstanceType<typeof Table>>()
+const noData = ref(false)
+const initialSelection = ref('all')
+
+const selections = [
+  { label: 'All', value: 'all' },
+  { label: 'Conducted', value: 'completed' },
+  { label: 'Missed', value: 'missed' },
+]
+
+const query = computed(() => {
+  const baseQuery = {
+    sessionable_id: props.oneOnOne.one_on_one_id,
+    sessionable_type: 'one_on_one',
+    eager_loads: ['attendances.user.profile', 'timers'],
+    order_by: 'session_date',
+    order_direction: 'DESC',
+  };
+
+  if (initialSelection.value !== 'all') {
+    // @ts-ignore
+    baseQuery.status = initialSelection.value;
+  }
+
+  return baseQuery;
+});
+
+function getMilliDuration(session: any) {
+  return session?.timers?.filter((i: any) => i.timerable_id === session.session_id) || [];
+}
+
+function handleWhenLoaded(data: any) {
+  if (!data.data.length) {
+    noData.value = true
+  }
+}
+function mergeLoaded(data: any) {
+  sessionStore().merge(data.data)
+}
+
+function exportSession(session: any) {
+  setTimeout(() => {
+    const newParams = { one_on_one_id: session.sessionable_id };
+    const newQuery = { session_date: session.session_date };
+    const newRouteUrl = router.resolve({ name: 'one_on_one.export_preview', params: newParams, query: newQuery }).href;
+
+    // Open the new route in a new tab
+    window.open(newRouteUrl, '_blank');
+  }, 500);
+}
+
+</script>
