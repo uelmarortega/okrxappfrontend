@@ -16,12 +16,8 @@
         </div>
 
         <div class="flex flex-col justify-center ml-auto">
-          <button @click="handleCheckIn" type="button" :class="{
-            'bg-blue text-white hover:bg-white hover:text-primary': isToday,
-            'bg-gray-300 text-gray-500 cursor-not-allowed border-gray-500': !isToday
-          }"
-            class="px-4 py-2 text-md font-medium text-center inline-flex items-center border !border-white rounded-lg focus:ring-4 focus:outline-none focus:ring-blue-300"
-            v-tippy="!isToday ? 'Check-in is only available on the scheduled date' : ''">
+          <button @click="handleCheckIn" type="button"
+            class="px-4 py-2 text-md font-medium text-center inline-flex items-center border bg-blue text-white hover:bg-white hover:text-primary !border-white rounded-lg focus:ring-4 focus:outline-none focus:ring-blue-300">
             Start Check-in
             <Fa class="ml-2 text-md" :icon="['fal', 'arrow-right']" />
           </button>
@@ -76,6 +72,28 @@ const handleCheckIn = () => {
       name: 'one_on_one.ai_powered.check_in',
       query: {
         next_schedule: JSON.stringify(props.oneOnOne.schedule?.next_schedule) // Serialize the object
+      }
+    })
+  } else {
+    Swal.fire({
+      title: 'This is not the day of the meeting',
+      text: 'Do you want to proceed?',
+      icon: 'question',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Confirm',
+      showLoaderOnConfirm: true,
+      allowOutsideClick: () => !Swal.isLoading()
+    }).then((result) => {
+      if (result.isConfirmed) {
+        router.push({
+          name: 'one_on_one.ai_powered.check_in',
+          query: {
+            next_schedule: JSON.stringify(props.oneOnOne.schedule?.next_schedule) // Serialize the object
+          }
+        })
+        Swal.close()
       }
     })
   }

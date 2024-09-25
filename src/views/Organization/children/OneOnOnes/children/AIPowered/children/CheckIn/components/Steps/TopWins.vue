@@ -7,11 +7,14 @@
       <Input @input="addTopWin($event.target.value, 2)" size="lg" v-model="wins.second" class="h-[45px] !text-md" />
       <Input @input="addTopWin($event.target.value, 3)" size="lg" v-model="wins.third" class="h-[45px] !text-md" />
     </div>
+    <div v-if="!isValid" class="text-danger mt-3 text-left">
+      Please fill in at least one WIN.
+    </div>
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref, type PropType, reactive, watch } from 'vue'
+import { ref, type PropType, reactive, watch, onMounted } from 'vue'
 import Form from '@/lib/Form'
 
 // types
@@ -35,7 +38,6 @@ const props = defineProps({
   }
 })
 
-
 const wins = reactive({
   first: '',
   second: '',
@@ -47,11 +49,23 @@ const form = ref<Form>(
     meta: null
   })
 )
+const isValid = ref(true)
 
 let abortController: AbortController
 
 // methods
+async function save() {
+  if (wins.first || wins.second || wins.third) {
+    await sessionStore().patch(props.session.session_id, form.value, abortController, true)
+    return true
+  } else {
+    isValid.value = false
+  }
+  return false
+}
+
 function addTopWin(data: any, order: number) {
+  isValid.value = true
   if (abortController) {
     abortController.abort()
   }
@@ -62,10 +76,7 @@ function addTopWin(data: any, order: number) {
     ...props.session.meta,
     top_wins: mergeWins({ value: data, order: order })
   }
-
-  sessionStore().patch(props.session.session_id, form.value, abortController, true)
 }
-
 
 function getTopWinValue(order: number) {
   const data = props.session.meta?.top_wins?.find((wins: any) => wins.order === order)
@@ -94,7 +105,12 @@ watch(
     wins.first = getTopWinValue(1)
     wins.second = getTopWinValue(2)
     wins.third = getTopWinValue(3)
+    form.value.meta = props.session.meta
   },
   { immediate: true }
 )
+
+defineExpose({
+  save
+})
 </script>

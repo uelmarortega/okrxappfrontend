@@ -11,8 +11,8 @@
   </div>
 
   <div class="p-4">
-    <div class="text-lg">Team Member Check-in</div>
-    <div class="w-full h-full flex text-center absolute-center justify-center items-center">
+    <div class="text-lg" v-if="session">Team Member Check-in</div>
+    <div class="text-center absolute-center">
       <div v-show="!session">
         <div class="flex justify-center"><img class="mb-10"
             src="@/assets/images/1on1/ai_powered/team-member-check-in.svg" /></div>
@@ -26,16 +26,16 @@
       <div v-show="session">
         <div>
           <div v-if="session && currentStep === 1">
-            <WordBarometer :one-on-one="oneOnOne" :session="session" />
+            <WordBarometer ref="step" :one-on-one="oneOnOne" :session="session" />
           </div>
           <div v-else-if="session && currentStep === 2">
-            <TopWins :one-on-one="oneOnOne" :session="session" />
+            <TopWins ref="step" :one-on-one="oneOnOne" :session="session" />
           </div>
           <div v-else-if="session && currentStep === 3">
-            <FeelingAwareness :one-on-one="oneOnOne" :session="session" />
+            <FeelingAwareness ref="step" :one-on-one="oneOnOne" :session="session" />
           </div>
           <div v-else-if="session && currentStep === 4">
-            <TopChallenges :one-on-one="oneOnOne" :session="session" />
+            <TopChallenges ref="step" :one-on-one="oneOnOne" :session="session" />
           </div>
 
 
@@ -50,15 +50,16 @@
             </div>
 
             <div class="flex">
-              <button type="button" @click="handleButtonClick" :class="[
-    'px-5 py-3 text-md font-medium text-center inline-flex items-center rounded-lg focus:ring-4 focus:outline-none focus:ring-blue-300',
-    currentStep < 4
-      ? 'bg-primary text-white hover:bg-blue-800'
-      : 'text-white border border-[#1560F6] bg-[linear-gradient(110deg,#1560F6,45%,#0f4acb,55%,#1560F6)] bg-[length:200%_100%] animate-shimmer'
-  ]">
+              <button type="button" @click="handleButtonClick" :disabled="isSubmitting" :class="[
+                'px-5 py-3 text-md font-medium text-center inline-flex items-center rounded-lg focus:ring-4 focus:outline-none focus:ring-blue-300',
+                currentStep < 4
+                  ? 'bg-primary text-white hover:bg-blue-800'
+                  : 'text-white border border-[#1560F6] bg-[linear-gradient(110deg,#1560F6,45%,#0f4acb,55%,#1560F6)] bg-[length:200%_100%] animate-shimmer'
+              ]">
                 <span v-if="currentStep < 4">Next</span>
                 <span v-else>Submit</span>
-                <Fa v-if="currentStep < 4" class="ml-2 text-md" :icon="['fal', 'arrow-right']" />
+                <Spinner v-if="isSubmitting" class="ml-2" />
+                <Fa v-else-if="currentStep < 4" class="ml-2 text-md" :icon="['fal', 'arrow-right']" />
               </button>
             </div>
           </div>
@@ -72,6 +73,7 @@
 // npm dependencies
 import { ref, computed, type PropType } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { Spinner } from 'flowbite-vue'
 
 // types
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
@@ -81,7 +83,7 @@ import type { Session } from '@/types/Session/Session'
 import CreateSession from './components/CreateSession.vue'
 import WordBarometer from './components/Steps/WordBarometer.vue'
 import TopWins from './components/Steps/TopWins.vue'
-import FeelingAwareness from './components/Steps/FeelingAwareness.vue'
+import FeelingAwareness from './components/Steps/FeelingAwareness/index.vue'
 import TopChallenges from './components/Steps/TopChallenges/index.vue'
 
 defineProps({
@@ -99,6 +101,10 @@ const emits = defineEmits(['nextStep', 'prevStep'])
 const route = useRoute()
 const router = useRouter()
 
+// refs
+const step = ref()
+const isSubmitting = ref(false)
+
 const currentStep = computed(() => {
   const step = parseInt(route.query.step as string, 10) || 1;
   return Math.min(step, 4); // Ensure step doesn't exceed 4
@@ -106,9 +112,13 @@ const currentStep = computed(() => {
 
 const isGenerating = ref(false);
 
-const handleButtonClick = () => {
+async function handleButtonClick() {
   if (currentStep.value < 4) {
-    goToNextStep();
+    isSubmitting.value = true
+    if (await step.value.save()) {
+      goToNextStep();
+    }
+    isSubmitting.value = false
   } else {
     isGenerating.value = true
 

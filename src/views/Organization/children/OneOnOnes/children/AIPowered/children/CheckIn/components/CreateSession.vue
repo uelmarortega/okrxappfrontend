@@ -5,24 +5,21 @@
         <Spinner />
       </div>
     </div>
-    <button v-else @click="createSession" type="button"
-      class="px-5 py-3 text-md font-medium text-center inline-flex items-center rounded-lg" :class="{
-      'bg-primary text-white hover:bg-blue-800': isToday,
-      'bg-gray-300 text-gray-500 cursor-not-allowed border-gray-500': !isToday
-    }" v-tippy="!isToday ? 'Check-in is only available on the scheduled date' : ''">
+    <button v-else @click="createSession" :disabled="form.busy" type="button"
+      class="px-5 py-3 text-md font-medium text-center inline-flex items-center rounded-lg bg-primary text-white hover:bg-blue-800">
       {{ label }}
-      <Fa class="ml-2 text-md" :icon="['fal', 'arrow-right']" />
+      <Spinner v-if="form.busy" class="ml-2" />
+      <Fa v-else class="ml-2 text-md" :icon="['fal', 'arrow-right']" />
     </button>
 
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref, type PropType, onMounted, computed } from 'vue'
-import { format, parseISO, isSameDay } from "date-fns";
+import { ref, type PropType, onMounted } from 'vue'
+import { format } from "date-fns";
 import { Spinner } from 'flowbite-vue'
-import { useRouter, useRoute } from 'vue-router'
-import Form from '@/lib/Form'
+import { useRouter } from 'vue-router'
 
 
 // types
@@ -56,27 +53,14 @@ const form = ref(
   })
 )
 const router = useRouter();
-const route = useRoute();
-
-const schedule = computed(() => {
-  return route.query.next_schedule ? JSON.parse(route.query.next_schedule as string) : null
-})
-
-const isToday = computed(() => {
-  return schedule.value
-    ? isSameDay(new Date(), parseISO(schedule.value))
-    : false;
-});
 
 // methods
 function createSession() {
-  if (isToday.value) {
-    form.value.session_date = format(oneOnOneStore().currentDate, 'yyyy-MM-dd')
-    sessionStore().post(form.value)
+  form.value.session_date = format(oneOnOneStore().currentDate, 'yyyy-MM-dd')
+  sessionStore().post(form.value)
 
-    //redirect to step-1 after creating session
-    router.push({ query: { step: '1' } })
-  }
+  //redirect to step-1 after creating session
+  router.push({ query: { step: '1' } })
 }
 
 onMounted(() => {
