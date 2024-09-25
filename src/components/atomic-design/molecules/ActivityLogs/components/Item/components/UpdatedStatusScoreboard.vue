@@ -1,22 +1,13 @@
 <template>
-  <div class="flex items-center">
-    <div class="mr-2">
-      <UserAvatar :user="causer" v-tippy="causer?.profile?.full_name" />
-    </div>
-    <div>
-      <span class="text-gray-500" v-html="generateActivityDescription(activity.properties)"></span>
-    </div>
+  <div>
+    <span class="text-gray-500" v-html="generateActivityDescription(activity.properties)"></span>
   </div>
 </template>
 
 <script setup lang="ts">
 // npm dependencies
-import { computed } from 'vue'
 
-// common components
-import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue';
-
-const props = defineProps({
+defineProps({
   activity: {
     type: Object,
     required: true
@@ -27,8 +18,6 @@ interface LogProperties {
   old: Record<string, string>;
   attributes: Record<string, string>;
 }
-
-const causer = computed(() => props.activity?.causer)
 
 function generateActivityDescription(properties: LogProperties): string {
   const { old, attributes } = properties;
