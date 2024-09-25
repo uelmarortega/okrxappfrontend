@@ -244,17 +244,17 @@ export default {
             this.compositePrompt = this.prompt + this.formatterPrompt
             this.currentBatchResult = []
             openAiStore()
-              .generateCompletion(this.compositePrompt, null, this.abortController)
-              .then((data) => {
-                this.typingEffect(data)
-                this.currentBatchResult.push(data)
-              })
-              .catch(() => {
-                this.somethingWentWrong = true
-              })
-              .finally(() => {
-                this.loading = false
-              })
+                .generateCompletion(this.compositePrompt, null, this.abortController)
+                .then((data) => {
+                    this.typingEffect(data)
+                    this.currentBatchResult.push(data)
+                })
+                .catch(() => {
+                    this.somethingWentWrong = true
+                })
+                .finally(() => {
+                    this.loading = false
+                })
         },
         moreSuggestions() {
             this.cancelCurrentRequest()
@@ -266,17 +266,17 @@ export default {
             this.compositePrompt += 'Give more suggestions in a JSON format:'
             this.currentBatchResult = []
             openAiStore()
-              .generateCompletion(this.compositePrompt, null, this.abortController)
-              .then((data) => {
-                this.typingEffect(data)
-                this.currentBatchResult.push(data)
-              })
-              .catch(() => {
-                this.somethingWentWrong = true
-              })
-              .finally(() => {
-                this.loading = false
-              })
+                .generateCompletion(this.compositePrompt, null, this.abortController)
+                .then((data) => {
+                    this.typingEffect(data)
+                    this.currentBatchResult.push(data)
+                })
+                .catch(() => {
+                    this.somethingWentWrong = true
+                })
+                .finally(() => {
+                    this.loading = false
+                })
         },
         tryAgain() {
             this.somethingWentWrong = false
@@ -307,23 +307,23 @@ export default {
             this.$emit('generateXFactors', data)
         },
         typingEffect(data) {
-          let index = 0;
+            let index = 0;
 
-          this.timeout = setInterval(() => {
-            this.result += JSON.stringify(data[index]);
-            index++;
-            if (index === data.length) {
-              clearInterval(this.timeout);
-            }
-          }, 200);
-        },  
+            this.timeout = setInterval(() => {
+                this.result += JSON.stringify(data[index]);
+                index++;
+                if (index === data.length) {
+                    clearInterval(this.timeout);
+                }
+            }, 200);
+        },
     },
     mounted() {
         this.selectedOkrxBrainstormable = true
         this.submit()
     },
     unmounted() {
-      clearInterval(this.timeout);
+        clearInterval(this.timeout);
     }
 }
 </script>

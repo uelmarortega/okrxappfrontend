@@ -17,10 +17,11 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { onBeforeMount } from 'vue';
+import { onBeforeMount, onMounted } from 'vue';
 
 // stores
 import { authStore } from '@/stores/auth';
+import { cannyStore } from '@/stores/canny';
 
 // libs
 import _Prodcamp from '@/lib/Prodcamp';
@@ -43,6 +44,18 @@ onBeforeMount(() => {
     _Prodcamp.initNPSWidget(authStore().user, authStore().currentOrganization)
   }, 1000)
 })
+
+onMounted(async () => {
+  try {
+    await cannyStore().fetchSSOToken()
+  }
+  catch (error) {
+    toast.error('Failed to issue Canny SSO token', {
+      position: 'top-right',
+    })
+  }
+})
+
 </script>
 <style scoped lang="scss">
 .main-content {

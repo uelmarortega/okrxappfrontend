@@ -29,7 +29,7 @@ type CallbackFunction = () => void
 export function useCannySDK(boardToken?: string, theme: 'light' | 'dark' = 'light') {
   const isLoading = ref(false)
   const cannySSOTokenStore = cannyStore()
-  const appID = "213d2e24-cecd-aa93-fc6c-7ccafa531752"
+  const appID = import.meta.env.VITE_CANNY_APP_ID
 
   function loadCannySDK(callback: CallbackFunction) {
     const sdkId = 'canny-jssdk'
