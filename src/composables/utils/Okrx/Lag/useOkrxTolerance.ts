@@ -4,11 +4,11 @@ import { differenceInDays, parseISO } from 'date-fns'
 
 // composables
 import useTimezone from '../../useTimezone'
-import useFloat from '../../useFloat'
 
 // types
 import type { Okrx } from '@/types/Okrx/Okrx'
 import type { OkrxWaypoint } from '@/types/Okrx/OkrxWaypoint'
+import useFloat from '../../useFloat'
 
 export default function useOkrxTolerance() {
   function getToleranceParams(
@@ -25,19 +25,17 @@ export default function useOkrxTolerance() {
       parseISO(start_date)
     )
 
-    const waypoint_increment = useFloat().customParseFloat(
+    const waypoint_increment =
       (target_waypoint?.value || okrx.target_value) - (current_waypoint?.value || okrx.start_value)
-    )
     const daily_increment =
       waypoint_increment != 0 && start_date_to_end_date_days_diff != 0
         ? waypoint_increment / start_date_to_end_date_days_diff
         : 0
 
     // stretch target
-    const stretch_target_waypoint_increment = useFloat().customParseFloat(
+    const stretch_target_waypoint_increment =
       (target_waypoint?.stretch_target || okrx.stretch_target_to) -
-        (current_waypoint?.stretch_target || okrx.stretch_target_from)
-    )
+      (current_waypoint?.stretch_target || okrx.stretch_target_from)
     const stretch_target_daily_increment =
       stretch_target_waypoint_increment != 0
         ? stretch_target_waypoint_increment / start_date_to_end_date_days_diff
@@ -57,6 +55,10 @@ export default function useOkrxTolerance() {
 
     const start_date_to_current_date_diff = differenceInDays(target_date, converted_start_date)
 
+    const current_target_value =
+      (current_waypoint?.value || okrx.start_value) +
+      start_date_to_current_date_diff * daily_increment
+
     return {
       start_value: current_waypoint?.value || okrx.start_value,
       start_date,
@@ -74,9 +76,7 @@ export default function useOkrxTolerance() {
       stretch_target_daily_increment,
 
       // current
-      current_target_value:
-        (current_waypoint?.value || okrx.start_value) +
-        start_date_to_current_date_diff * daily_increment,
+      current_target_value: useFloat().customParseFloat(current_target_value),
       current_stretch_target_value:
         (current_waypoint?.stretch_target || okrx.stretch_target_from) +
         start_date_to_current_date_diff * stretch_target_daily_increment
@@ -128,9 +128,7 @@ export default function useOkrxTolerance() {
     }
   }
 
-  function getTopBackgroundClasses(
-    okrx: Okrx,
-  ) {
+  function getTopBackgroundClasses(okrx: Okrx) {
     let bg_class
     let text_color
 
