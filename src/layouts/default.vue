@@ -10,16 +10,18 @@
         <router-view class="h-full" />
       </CustomMultipane>
     </div>
-    <SpeechRecognition/>
+    <SpeechRecognition />
+    <Versions />
   </div>
 </template>
 
 <script setup lang="ts">
 // npm dependencies
-import { onBeforeMount } from 'vue';
+import { onBeforeMount, onMounted } from 'vue';
 
 // stores
 import { authStore } from '@/stores/auth';
+import { cannyStore } from '@/stores/canny';
 
 // libs
 import _Prodcamp from '@/lib/Prodcamp';
@@ -30,6 +32,9 @@ import Sidebar from '@/components/LayoutComponents/Sidebar/index.vue'
 import CustomMultipane from '@/components/LayoutComponents/CustomMultipane.vue'
 import SpeechRecognition from '@/components/atomic-design/organisms/SpeechRecognition/index.vue'
 
+//versioning
+import Versions from '@/components/atomic-design/molecules/Versions.vue'
+
 onBeforeMount(() => {
   // _Prodcamp.initChangeLog()
 
@@ -39,6 +44,18 @@ onBeforeMount(() => {
     _Prodcamp.initNPSWidget(authStore().user, authStore().currentOrganization)
   }, 1000)
 })
+
+onMounted(async () => {
+  try {
+    await cannyStore().fetchSSOToken()
+  }
+  catch (error) {
+    toast.error('Failed to issue Canny SSO token', {
+      position: 'top-right',
+    })
+  }
+})
+
 </script>
 <style scoped lang="scss">
 .main-content {
