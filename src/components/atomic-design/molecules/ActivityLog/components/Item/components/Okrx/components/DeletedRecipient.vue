@@ -5,10 +5,10 @@
 </template>
 
 <script setup lang="ts">
+
 const props = defineProps({
   actionableData: {
-    type: Object,
-    required: true
+    type: Object
   },
   activity: {
     type: Object,
@@ -26,6 +26,6 @@ function generateActivityDescription(properties: LogProperties): string {
   const { statement } = properties;
 
   // Generate the description
-  return `Added this ${props.actionableData.type == 'okr' ? 'scoreboard' : 'xfactor'} as recipient for <span class="text-gray-700">${statement.type == 'okr' ? statement?.objective_statement || statement?.xfactor_statement : statement?.xfactor_statement || statement?.objective_statement}</span>.`;
+  return `Removed this ${props.actionableData?.type == 'okr' ? 'scoreboard' : 'xfactor'} as recipient for <span class="text-gray-700">${statement.type == 'okr' ? statement?.objective_statement || statement?.xfactor_statement : statement?.xfactor_statement || statement?.objective_statement}</span>.`;
 }
 </script>
