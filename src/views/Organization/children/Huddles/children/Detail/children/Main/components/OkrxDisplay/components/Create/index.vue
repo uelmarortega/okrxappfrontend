@@ -17,6 +17,9 @@
         <list-group-item @click="addReferenceScoreboard">
           Add Reference Scoreboard
         </list-group-item>
+        <list-group-item @click="addSubTeamReferenceScoreboard">
+          Add Sub-Team Reference Scoreboard
+        </list-group-item>
       </list-group>
     </Dropdown>
     <Create ref="createReferenceScoreboard" class="mr-2" :huddle="huddle" />
@@ -32,6 +35,9 @@ import { useRouter } from 'vue-router';
 import type { Huddle } from '@/types/Huddle/Huddle';
 import { userStore } from '@/stores/user';
 import { sessionStore } from '@/stores/session/session';
+
+// enum
+import OkrxDisplayType from '@/enum/modules/okrx/OkrxDisplayType';
 
 // relative components
 import Create from './components/Create.vue'
@@ -55,10 +61,22 @@ const user = computed(() => userStore().entries.find(i => i.user_id === sessionS
 function addTeamOkrx() {
   router.push({ name: 'huddle.main.okrxs', query: { okrxable_type: 'team' } })
 }
+
 function addMemberOkrx() {
   router.push({ name: 'huddle.main.okrxs', query: { okrxable_type: 'user', okrxable_id: sessionStore().meta?.current_user_id } })
 }
+
 function addReferenceScoreboard() {
-  createReferenceScoreboard.value?.show()
+  if (createReferenceScoreboard.value) {
+    createReferenceScoreboard.value.displayType(OkrxDisplayType.Reference)
+    createReferenceScoreboard.value.show()
+  }
+}
+
+function addSubTeamReferenceScoreboard() {
+  if (createReferenceScoreboard.value) {
+    createReferenceScoreboard.value.displayType(OkrxDisplayType.SubTeamReference)
+    createReferenceScoreboard.value.show()
+  }
 }
 </script>
