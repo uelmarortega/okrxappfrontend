@@ -20,6 +20,6 @@ export default defineConfig({
     port: 80
   },
   define: {
-    __APP_VERSION__: JSON.stringify(pkg.version),
+    appVersion: JSON.stringify(pkg.version),
   },
 })
