@@ -3,22 +3,24 @@
     <div class="bg-white rounded border border-gray-300">
       <ObjectiveStatement ref="objectiveStatement" @restored="$emit('restored')" @showKeyResult="focusOnKeyResult"
         @showXFactor="showXFactors" :okrx="okrx" :inputClass="isKeyResultVisible ? 'border-b rounded-b-none' : ''"
-        :isKeyResultVisible="isKeyResultVisible" :isXFactorsVisible="isXFactorsVisible" :readOnly="readOnly" />
+        :isKeyResultVisible="isKeyResultVisible" :isXFactorsVisible="isXFactorsVisible"
+        @handle-show-comments="$emit('showComments', okrx.okrx_id)" :readOnly="readOnly" />
       <KeyResult ref="keyResult" v-if="isKeyResultVisible" :okrx="okrx" @enter="handleEnter"
         @editScoreboard="objectiveStatement?.edit('status')" />
     </div>
 
-    <XFactorsVue ref="xFactorsVue" v-if="isXFactorsVisible && !hideXfactors" :xFactors="xFactors"
+    <XFactorsVue ref="xFactorsVue" v-if="isXFactorsVisible && !hideXfactors && isDisplayedInQueue" :xFactors="xFactors"
       :okrxableId="okrx.okrxable_id" :okrxableType="okrx.okrxable_type" :parentId="okrx.okrx_id" :readOnly="readOnly"
       :mode="mode" :displayable="displayable" @showComments="handleXFactorShowComment" />
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, nextTick, ref, watch, type PropType } from 'vue'
+import { computed, getCurrentInstance, nextTick, onBeforeUnmount, onMounted, ref, watch, type PropType } from 'vue'
 
 // store
 import { okrxStore } from '@/stores/okrx/okrx'
+import { displayQueueStore } from '@/stores/display_queue'
 
 // types
 import type { Okrx } from '@/types/Okrx/Okrx'
@@ -59,7 +61,7 @@ const props = defineProps({
 })
 
 //emit
-const emits = defineEmits(['showComments','restored'])
+const emits = defineEmits(['showComments', 'restored'])
 
 // state
 const isKeyResultVisible = ref(false)
@@ -75,7 +77,7 @@ const xFactors = computed(() => {
     .entries.filter(
       (entry: any) => {
         let match = entry.type == 'xfactor' && entry.parent_id == okrxId.value &&
-        entry.okrxable_type == props.okrx.okrxable_type
+          entry.okrxable_type == props.okrx.okrxable_type
 
         if (props.stateFilter) {
           match = match && props.stateFilter(entry)
@@ -90,6 +92,7 @@ const xFactors = computed(() => {
     )
     .sort((a: any, b: any) => a.order - b.order)
 })
+const isDisplayedInQueue = computed(() => displayQueueStore().displayedEntries.find(i => i == getCurrentInstance()?.uid))
 
 // methods
 function focusOnKeyResult() {
@@ -111,9 +114,16 @@ function handleEnter() {
   showXFactors()
 }
 
-function handleXFactorShowComment(okrxId:number) {
-  emits('showComments',okrxId)
+function handleXFactorShowComment(okrxId: number) {
+  emits('showComments', okrxId)
 }
+
+onMounted(() => {
+  displayQueueStore().enqueue(getCurrentInstance()?.uid as number)
+})
+onBeforeUnmount(() => {
+  displayQueueStore().remove(getCurrentInstance()?.uid as number)
+})
 
 watch(
   () => [props.okrx.key_result_statement, props.okrx.status],

@@ -1,38 +1,40 @@
 <template>
-  <dropdown v-if="hasOptions" text="Bottom" placement="left">
-    <template #trigger>
-      <span class="cursor-pointer">
-        <Fa :icon="['fas', 'ellipsis-h']"></Fa>
-      </span>
-    </template>
-    <list-group>
-      <list-group-item v-if="canBeMovedToASpecificDate" @click="moveDate">
-        <template #prefix>
-          <Fa :icon="['fal', 'calendar']"></Fa>
-        </template>
-        Move to Specific Date
-      </list-group-item>
-      <list-group-item @click="$emit('edit')">
-        <template #prefix>
-          <Fa :icon="['fal', 'edit']"></Fa>
-        </template>
-        Edit Task
-      </list-group-item>
-      <list-group-item @click="matchScoreboard">
-        <template #prefix>
-          <AiHelpIcon />
-        </template>
-        Match Scoreboard
-      </list-group-item>
-      <list-group-item v-if="canBeRemoved" @click="remove" class="!text-danger">
-        <template #prefix>
-          <Fa :icon="['fal', 'trash-alt']"></Fa>
-        </template>
-        Remove From Priorities
-      </list-group-item>
-    </list-group>
-  </dropdown>
-  <MoveToSpecificDate :taskPriority="taskPriority" ref="moveToSpecificDate" />
+  <div>
+    <dropdown v-if="hasOptions" text="Bottom" placement="left">
+      <template #trigger>
+        <span class="cursor-pointer">
+          <Fa :icon="['fas', 'ellipsis-h']"></Fa>
+        </span>
+      </template>
+      <list-group>
+        <list-group-item v-if="canBeMovedToASpecificDate" @click="moveDate">
+          <template #prefix>
+            <Fa :icon="['fal', 'calendar']"></Fa>
+          </template>
+          Move to Specific Date
+        </list-group-item>
+        <list-group-item @click="$emit('edit')">
+          <template #prefix>
+            <Fa :icon="['fal', 'edit']"></Fa>
+          </template>
+          Edit Task
+        </list-group-item>
+        <list-group-item @click="matchScoreboard">
+          <template #prefix>
+            <AiHelpIcon />
+          </template>
+          Match Scoreboard
+        </list-group-item>
+        <list-group-item v-if="canBeRemoved" @click="remove" class="!text-danger">
+          <template #prefix>
+            <Fa :icon="['fal', 'trash-alt']"></Fa>
+          </template>
+          Remove From Priorities
+        </list-group-item>
+      </list-group>
+    </dropdown>
+    <MoveToSpecificDate :taskPriority="taskPriority" ref="moveToSpecificDate" />
+  </div>
 </template>
 <script setup lang="ts">
 // npm dependencies

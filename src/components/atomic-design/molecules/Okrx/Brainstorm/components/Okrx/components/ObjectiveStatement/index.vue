@@ -4,7 +4,7 @@
       <ObjectiveIcon v-tippy="'Objective'" />
     </div>
     <ObjectiveStatementInput :input-class="inputClass" :paddingRight="paddingRight" :okrx="okrx" @showKeyResult="$emit('showKeyResult')" />
-    <div v-if="!readOnly" class="options absolute right-[10px] top-[7px]">
+    <div v-show="!readOnly" class="options absolute right-[10px] top-[7px]">
       <div class="flex space-x-3">
         <button
           v-tippy="'Add Key Result'"

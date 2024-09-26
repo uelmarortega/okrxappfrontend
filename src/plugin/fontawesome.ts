@@ -236,6 +236,7 @@ import {
   faSparkles as faSparklesSolid,
   faMessageSlash as faMessageSlashSolid,
   faSquareCheck as faSquareCheckSolid,
+  faList as faListSolid,
   faHeartCrack as faHeartCrackSolid,
 } from '@fortawesome/pro-solid-svg-icons'
 
@@ -492,8 +493,10 @@ library.add(
   faSparklesSolid,
   faMessageSlashSolid,
   faSquareCheckSolid,
+  faBarsFilter,
   faRotate,
   faCircleXmark,
+  faListSolid,
   faCommentDots,
   faHeartCrackSolid
 )

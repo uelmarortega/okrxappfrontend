@@ -1,12 +1,20 @@
 <template>
-  <div>
-    <Lag ref="lag" v-if="okrx.scoreboard_type == ScoreboardType.Lag" :okrx="okrx" @fullNameClicked="$emit('fullNameClicked')" />
-    <Lead ref="lead" v-else-if="okrx.scoreboard_type == ScoreboardType.Lead" :okrx="okrx" @fullNameClicked="$emit('fullNameClicked')"/>
+  <div v-if="okrxTrend">
+    <Lag ref="lag" v-if="okrx.scoreboard_type == ScoreboardType.Lag" :okrx="okrx"
+      @fullNameClicked="$emit('fullNameClicked')" :okrxTrend="okrxTrend.trends[0]" />
+    <Lead ref="lead" v-else-if="okrx.scoreboard_type == ScoreboardType.Lead" :okrx="okrx"
+      @fullNameClicked="$emit('fullNameClicked')" :okrxTrend="okrxTrend" />
+  </div>
+  <div v-else class="p-2 animate-pulse">
+    <div class="h-[70px] bg-gray-100 rounded dark:bg-gray-700"></div>
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref, type PropType } from 'vue'
+import { computed, onMounted, ref, type PropType } from 'vue'
+
+// stores
+import { okrxTrendStore } from '@/stores/okrx/okrx_trend';
 
 // types
 import type { Okrx } from '@/types/Okrx/Okrx'
@@ -26,6 +34,9 @@ const props = defineProps({
 // state
 const lag = ref<typeof Lag>()
 const lead = ref<typeof Lead>()
+const isLoading = ref(false)
+
+const okrxTrend = computed(() => okrxTrendStore().entries.find(i => i.okrx_id == props.okrx.okrx_id))
 
 // methods
 function editCurrentValue() {
@@ -35,6 +46,11 @@ function editCurrentValue() {
     lead.value?.editCurrentValue()
   }
 }
+
+onMounted(() => {
+  isLoading.value = true
+  okrxTrendStore().fetch([props.okrx.okrx_id])
+})
 
 defineExpose({
   editCurrentValue

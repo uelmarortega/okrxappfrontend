@@ -37,6 +37,7 @@ const form = ref<Form>(
   })
 )
 const abortController = ref<AbortController>()
+const emits = defineEmits(['updated'])
 
 // computed
 const isDisabled = computed(() => {
@@ -68,6 +69,9 @@ function submit() {
   abortController.value = new AbortController()
 
   okrxWaypointStore().patch(props.waypoint.okrx_waypoint_id || 0, form.value, abortController.value)
+  .then((data) => {
+    emits('updated', data)
+  })
 }
 
 watch(

@@ -10,7 +10,6 @@
 <script setup lang="ts">
 // npm dependencies
 import { ref, computed, type PropType } from 'vue'
-import { format } from 'date-fns'
 
 // types
 import type { WinWinReport } from '@/types/WinWinReport/WinWinReport'
@@ -20,7 +19,6 @@ import Model from '@/enum/modules/Model'
 
 // stores
 import { sessionStore } from '@/stores/session/session'
-import { winWinReportStore } from '@/stores/win_win/win_win_report';
 
 // relative components
 import NoteWidget from './components/NoteWidget/index.vue'
@@ -44,7 +42,7 @@ const activeWidget = ref('') // Default to 'chat'
 
 const currentSession = computed(() =>
   sessionStore().entries.find(
-    (i) => i.sessionable_id === props.winWinReport.win_win_report_id && i.sessionable_type === Model.WinWinReport && i.session_date === format(winWinReportStore().currentDate, 'yyyy-MM-dd')
+    (i) => i.sessionable_id === props.winWinReport.win_win_report_id && i.sessionable_type === Model.WinWinReport
   )
 )
 
