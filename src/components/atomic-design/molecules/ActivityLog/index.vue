@@ -4,6 +4,15 @@
     <template v-slot:body="item">
       <Item :activity="item" :subjectType="subjectType" :subjectId="subjectId" />
     </template>
+
+    <!-- Custom noResult slot -->
+    <template v-slot:noResult>
+      <div class="flex items-center text-center text-gray-500 p-2">
+        <div class="flex-grow border-t border-[#e0e0e0]"></div>
+        <span class="px-2">No Activity Logs</span>
+        <div class="flex-grow border-t border-[#e0e0e0]"></div>
+      </div>
+    </template>
   </InfiniteScroll>
 </template>
 
