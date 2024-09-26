@@ -49,6 +49,10 @@ const props = defineProps({
     type: Object as PropType<ReportOut>,
     required: true,
   },
+  okrxStatus: {
+    type: String as PropType<'active' | 'retired' | 'all'>,
+    default: 'all'
+  }
 })
 
 // state
@@ -112,8 +116,15 @@ function fetch() {
       isLoaded.value = true
     })
 }
+
 function stateFilter(okrx: Okrx) {
-  return useOkrx().getIsInDateRange(okrx, startDate.value, endDate.value)
+  const isInDateRange = useOkrx().getIsInDateRange(okrx, startDate.value, endDate.value)
+
+  if (props.okrxStatus === 'all') {
+    return isInDateRange
+  }
+
+  return isInDateRange && okrx.status === props.okrxStatus
 }
 
 onMounted(() => {
