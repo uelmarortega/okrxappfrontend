@@ -68,7 +68,7 @@ export function useCannySDK(boardToken?: string, theme: 'light' | 'dark' = 'ligh
       loadCannySDK(() => {
         window.Canny('initChangelog', {
           appID,
-          position: 'top',
+          position: 'bottom',
           align: 'right',
           theme,
         })
