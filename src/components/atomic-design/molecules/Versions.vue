@@ -3,7 +3,7 @@
     <button class="cursor-pointer max-w-16 relative text-sm flex items-center z-50 text-gray-700
     bg-white gap-1 px-2 py-1.5 rounded-md shadow-sm shadow-gray-300" data-canny-changelog>
       <img src="@/assets/logo/okrx-icon.svg">
-      v{{ appVersion }}
+      v{{ version }}
     </button>
   </div>
 </template>
@@ -15,8 +15,8 @@ import { onMounted, onUnmounted } from 'vue'
 import { useCannySDK } from '@/composables/utils/useCannySDK';
 
 // getting the global version based from package
-declare const __APP_VERSION__: string;
-const appVersion = __APP_VERSION__;
+declare const appVersion: string;
+const version = appVersion;
 
 const { initChangelog } = useCannySDK()
 
