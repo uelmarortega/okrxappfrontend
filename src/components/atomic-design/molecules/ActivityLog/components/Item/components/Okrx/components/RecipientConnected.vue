@@ -9,7 +9,6 @@
 const props = defineProps({
   actionableData: {
     type: Object,
-    required: true
   },
   activity: {
     type: Object,
@@ -27,6 +26,6 @@ function generateActivityDescription(properties: LogProperties): string {
   const { contributor } = properties;
 
   // Generate the description
-  return `Connected a contributor ${props.actionableData.type == 'okr' ? 'scoreboard' : 'xfactor'}: <span class="text-gray-700">${contributor.type == 'okr' ? contributor?.objective_statement || contributor?.xfactor_statement : contributor?.xfactor_statement || contributor?.objective_statement}</span>.`;
+  return `Connected a contributor ${props.actionableData?.type == 'okr' ? 'scoreboard' : 'xfactor'}: <span class="text-gray-700">${contributor.type == 'okr' ? contributor?.objective_statement || contributor?.xfactor_statement : contributor?.xfactor_statement || contributor?.objective_statement}</span>.`;
 }
 </script>

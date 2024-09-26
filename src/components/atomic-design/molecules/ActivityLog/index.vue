@@ -1,9 +1,9 @@
 <template>
   <!-- WHEN USING THIS - always include height-limit class to show scroll -->
   <InfiniteScroll :query="query" :store="activityStore()" identifierField="activity_log_id" class="w-full top-full">
-
-    <Item :activity="activity" :subjectType="subjectType" :subjectId="subjectId" />
-
+    <template v-slot:body="item">
+      <Item :activity="item" :subjectType="subjectType" :subjectId="subjectId" />
+    </template>
   </InfiniteScroll>
 </template>
 

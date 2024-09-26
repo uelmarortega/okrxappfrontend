@@ -15,14 +15,14 @@
     <CumulativeCompute :activity="activity" v-else-if="activity.description == 'okrx:cumulative_compute'" />
 
     <CreatedRecipient :activity="activity" v-else-if="activity.description == 'okrx:recipient_added'"
-      :actionable-data="scoreboard" />
+      :actionableData="currentOkrx" />
     <DeletedRecipient :activity="activity" v-else-if="activity.description == 'okrx:recipient_removed'"
-      :actionable-data="scoreboard" />
+      :actionableData="currentOkrx" />
 
     <RecipientConnected :activity="activity" v-else-if="activity.description == 'okrx:recipient_connected'"
-      :actionable-data="scoreboard" />
+      :actionableData="currentOkrx" />
     <RecipientDisconnected :activity="activity" v-else-if="activity.description == 'okrx:recipient_disconnected'"
-      :actionable-data="scoreboard" />
+      :actionableData="currentOkrx" />
 
 
     <CreatedEntry :activity="activity" v-else-if="activity.description == 'okrx_entry:created'" />
@@ -37,10 +37,11 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { computed, type PropType, onMounted } from 'vue'
+import { computed, type PropType } from 'vue'
 
 // types
 import type { Activity } from '@/types/Activity/Activity'
+import type { Okrx } from '@/types/Okrx/Okrx'
 
 // stores
 import { okrxStore } from '@/stores/okrx/okrx'
@@ -76,15 +77,11 @@ const props = defineProps({
 })
 
 const causer = computed(() => props.activity?.causer)
-const scoreboard = computed(() => okrxStore().entries.find((i: any) => i.okrx_id == props.subjectId))
 
-function fetch() {
-  okrxStore().find(props.subjectId)
-}
-
-onMounted(() => {
-  fetch()
+const currentOkrx = computed(() => {
+  return okrxStore().entries.find((okrx: Okrx) => okrx.okrx_id === props.subjectId)
 })
+
 </script>
 
 <style lang="scss" scoped>
