@@ -16,6 +16,7 @@ type ReportOutReporter = {
   is_expanded: boolean
   is_referencing_previous_report_out_wins: boolean
   is_referencing_previous_scoreboards: boolean
+  okrx_filter: 'all' | 'active' | 'retired'
   order: number
 
   created_at: string
