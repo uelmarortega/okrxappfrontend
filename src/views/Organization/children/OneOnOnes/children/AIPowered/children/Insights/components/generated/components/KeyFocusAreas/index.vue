@@ -31,7 +31,7 @@
     </div>
   </div>
 
-  <div class="text-medium mt-5 p-3">
+  <div class="text-base mt-5 p-3">
     This radar chart highlights your key performance areas from your check in, showing where you're excelling and
     where there's room for improvement.
   </div>
