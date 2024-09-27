@@ -20,7 +20,7 @@
       </div>
 
       <div>
-        <KeyFocusAreas />
+        <KeyFocusAreas :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session" :oneOnOneUser="authOneOnOneUser" />
       </div>
     </div>
 

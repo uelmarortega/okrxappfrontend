@@ -1,7 +1,7 @@
 <template>
   <div class="gap-1 grid grid-cols-12">
     <div class="relative w-full col-span-8">
-      <Radar :data="chartData" :options="chartOptions" />
+      <Radar :data="chartData" :options="chartOptions" class="w-[200px] h-[100px]" />
     </div>
     <div class="w-full col-span-4">
       <div class="p-6  rounded-lg shadow-md">
@@ -11,20 +11,20 @@
         </p>
 
         <div class="mb-6">
-          <button class="text-primary bg-primary text-white py-2 px-4 rounded-full">
-            Communication
+          <button class="capitalize bg-primary text-white py-2 px-4 rounded-full">
+            {{ focusArea1.area }}
           </button>
           <p class="text-gray-700 text-base italic mt-2">
-            Focus on strategies to enhance long-term development.
+            {{ focusArea1.advice }}
           </p>
         </div>
 
         <div>
-          <button class="text-primary bg-primary text-white py-2 px-4 rounded-full">
-            Growth
+          <button class="capitalize bg-primary text-white py-2 px-4 rounded-full">
+            {{ focusArea2.area }}
           </button>
           <p class="text-gray-700 text-base italic mt-2">
-            Streamline team communication for more effective collaboration.
+            {{ focusArea2.advice }}
           </p>
         </div>
       </div>
@@ -39,9 +39,8 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { computed } from 'vue';
+import { computed, type PropType } from 'vue';
 import { Radar } from 'vue-chartjs'
-
 import {
   Chart as ChartJS,
   RadialLinearScale,
@@ -52,9 +51,46 @@ import {
   Legend
 } from 'chart.js'
 
+// types
+import type { OneOnOne } from '@/types/OneOnOne/OneOnOne';
+import type { Session } from '@/types/Session/Session';
+import type { AiInsight } from '@/types/AI/AiInsight';
+import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser';
+import AiInsightType from '@/enum/modules/ai/AiInsightType';
+
 ChartJS.register(RadialLinearScale, PointElement, LineElement, Filler, Tooltip, Legend)
 
+const props = defineProps({
+  oneOnOne: {
+    type: Object as PropType<OneOnOne>,
+    required: true
+  },
+  session: {
+    type: Object as PropType<Session>,
+    required: true
+  },
+  aiInsights: {
+    type: Array as PropType<AiInsight[]>,
+    required: true
+  },
+  oneOnOneUser: {
+    type: Object as PropType<OneOnOneUser>
+  },
+})
+
+// computed
+const focusAreaAiInsight = computed(() => {
+  return props.aiInsights.find(i => i.type == AiInsightType.FocusArea)
+})
+const content = computed(() => focusAreaAiInsight.value?.content ? JSON.parse(focusAreaAiInsight.value?.content) : null)
+const focusArea1 = computed(() => {
+  return content.value?.focus_area_1
+})
+const focusArea2 = computed(() => {
+  return content.value?.focus_area_2
+})
 const chartData = computed<any>(() => {
+  console.log([content.value?.communication, content.value?.growth, content.value?.motivation, content.value?.work])
   var cData = {
     labels: [
       'Communication',
@@ -71,25 +107,13 @@ const chartData = computed<any>(() => {
         pointBorderColor: '#fff',                 // White for point border
         pointHoverBackgroundColor: '#fff',        // White for hover background
         pointHoverBorderColor: '#2d8fff',         // Base color for hover border
-        data: [100, 80, 60, 40]
+        data: [content.value?.communication, content.value?.growth, content.value?.motivation, content.value?.work]
       },
-      {
-        label: 'Last Meeting',
-        backgroundColor: 'rgba(216,219,226,0.6)',  // #d8dbe2 with 20% opacity
-        borderColor: '#d8dbe2',                    // #d8dbe2 as the border
-        pointBackgroundColor: '#d8dbe2',           // Same color for point background
-        pointBorderColor: '#fff',                  // White for point border
-        pointHoverBackgroundColor: '#fff',         // White for hover background
-        pointHoverBorderColor: '#d8dbe2',          // Base color for hover border
-        data: [90, 70, 50, 20]
-      }
     ]
   }
 
   return cData
 })
-
-
 const chartOptions = computed<any>(() => ({
   maintainAspectRatio: false,
   animation: true,
@@ -130,10 +154,14 @@ const chartOptions = computed<any>(() => ({
 
   scales: {
     r: {
+      suggestedMax: 100,
       ticks: {
         font: {
           size: 13, // Adjust font size for radar chart ticks
         },
+        beginAtZero: true,
+        min: 0,
+        stepSize: 50,
       },
       pointLabels: {
         font: {
@@ -146,6 +174,4 @@ const chartOptions = computed<any>(() => ({
   },
 
 }));
-
-
 </script>
