@@ -19,7 +19,9 @@
         <Fa :icon="['fal', 'wand-sparkles']" class="text-primary mr-3 animate-pulse" /> Key Focus Areas
       </div>
 
-      <div class="text-base">AI generated here</div>
+      <div>
+        <KeyFocusAreas />
+      </div>
     </div>
 
     <!-- Suggested Discussion Topics & Questions.-->
@@ -50,6 +52,7 @@ import EmotionalReflection from './components/EmotionalReflection.vue';
 import NvcGuide from './components/NvcGuide.vue';
 import OkrxOverview from './components/OkrxOverview.vue';
 import SuggestedDiscussionTopics from './components/SuggestedDiscussionTopics/index.vue';
+import KeyFocusAreas from './components/KeyFocusAreas/index.vue'
 
 const props = defineProps({
   oneOnOne: {
