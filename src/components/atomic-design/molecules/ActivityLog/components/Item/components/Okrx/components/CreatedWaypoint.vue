@@ -27,6 +27,6 @@ function generateActivityDescription(properties: LogProperties): string {
   const formattedDate = format(new Date(attributes.date), 'MMMM d');
 
   // Generate the description
-  return `Added the <span class="text-gray-700">Waypoint</span> for <span class="text-gray-700">${formattedDate}</span> with a value of <span class="text-gray-700">${attributes.value}</span>.`;
+  return `Added the <span class="text-gray-700">WAYPOINT</span> for <span class="text-gray-700">${formattedDate}</span> with a value of <span class="text-gray-700">${attributes.value}</span>.`;
 }
 </script>
