@@ -16,7 +16,7 @@
       <Item :item="item" v-for="item in topChallenges" :key="item.id" @updated="handleUpdated"
         @removed="handleRemoved" />
 
-      <AddItem :session="session" :topChallenges="topChallenges" class="!text-left ml-3" />
+      <AddItem @click="add" class="!text-left ml-3" />
     </div>
   </div>
 </template>
@@ -30,12 +30,10 @@ import useRandomStringGenerator from '@/composables/utils/useRandomStringGenerat
 // types
 import type { Session } from '@/types/Session/Session'
 
-// stores
-import { sessionStore } from '@/stores/session/session';
-
 // relative components
 import Item from './components/Item.vue'
 import AddItem from './components/AddItem.vue'
+import { sessionStore } from '@/stores/session/session';
 
 const props = defineProps({
   session: {
@@ -53,16 +51,13 @@ const form = ref(
 
 // computed
 const topChallenges = computed(() => form.value.meta?.top_challenges)
-let abortController: AbortController
 
 // functions
+async function save() {
+    await sessionStore().patch(props.session.session_id, form.value)
+    return true
+}
 function handleUpdated(data: any) {
-  if (abortController) {
-    abortController.abort()
-  }
-
-  abortController = new AbortController()
-
   form.value.meta = {
     ...props.session.meta,
     top_challenges: form.value.meta.top_challenges.map((item: any) => {
@@ -72,20 +67,16 @@ function handleUpdated(data: any) {
       return item
     })
   }
-
-  sessionStore().patch(props.session.session_id, form.value, abortController, true)
 }
 function handleRemoved(data: any) {
-  if (abortController) {
-    abortController.abort()
-  }
-
-  abortController = new AbortController()
-
   form.value.meta.top_challenges = form.value.meta.top_challenges.filter((item: any) => item.id !== data.id)
-
-  sessionStore().patch(props.session.session_id, form.value, abortController, true)
 }
+function add() {
+  if (form.value.meta.top_challenges) {
+    form.value.meta.top_challenges.push({ id: useRandomStringGenerator().createRandomString(), top_challenge: '', option_opportunity: '' })
+  }
+}
+
 
 watch(() => props.session.meta?.top_challenges, () => {
   if (!props.session.meta?.top_challenges || props.session.meta?.top_challenges?.length == 0) {
@@ -101,4 +92,8 @@ watch(() => props.session.meta?.top_challenges, () => {
     form.value.meta = props.session.meta
   }
 }, { immediate: true })
+
+defineExpose({
+  save
+})
 </script>

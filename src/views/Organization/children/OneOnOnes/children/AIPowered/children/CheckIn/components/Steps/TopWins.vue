@@ -14,7 +14,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref, type PropType, reactive, watch, onMounted } from 'vue'
+import { ref, type PropType, reactive, watch } from 'vue'
 import Form from '@/lib/Form'
 
 // types
@@ -85,17 +85,21 @@ function getTopWinValue(order: number) {
 }
 
 function mergeWins(data: { value: string, order: number }) {
-  if (!props.session.meta?.top_wins || props.session.meta?.top_wins?.length == 0) {
+  if (!form.value.meta?.top_wins || form.value.meta?.top_wins?.length == 0) {
     return [data]
   }
 
-  let win = props.session.meta?.top_wins?.find((wins: any) => wins.order === data.order)
+  let win = form.value.meta?.top_wins?.find((wins: any) => wins.order === data.order)
 
   if (win) {
-    Object.assign(win, data)
-    return props.session.meta.top_wins
+    return form.value.meta.top_wins.map((wins: any) => {
+      if (wins.order === data.order) {
+        return win
+      }
+      return wins
+    })
   } else {
-    return [...props.session.meta.top_wins, data]
+    return [...form.value.meta.top_wins, data]
   }
 }
 

@@ -242,6 +242,9 @@ import {
   faSquareCheck as faSquareCheckSolid,
   faHeartCrack as faHeartCrackSolid,
   faWandSparkles as faWandSparklesSolid,
+  faSeedling as faSeedlingSolid,
+  faBriefcase as faBriefcaseSolid,
+  faHeartCircleCheck as faHeartCircleCheckSolid,
 } from '@fortawesome/pro-solid-svg-icons'
 
 import {
@@ -508,6 +511,9 @@ library.add(
   faWandMagic,
   faWandSparkles,
   faWandSparklesSolid,
+  faSeedlingSolid,
+  faBriefcaseSolid,
+  faHeartCircleCheckSolid,
 )
 
 export default {

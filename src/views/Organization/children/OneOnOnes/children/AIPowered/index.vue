@@ -10,7 +10,7 @@
           <!-- timer starts 1hr before the schedule -->
           Meeting starts in:
         </div>
-        <div class="font-semibold text-base text-gray-700">--</div>
+        <Timer :oneOnOne="oneOnOne" />
       </div>
 
       <div class="ml-auto p-3 pr-5 text-primary font-semibold">
@@ -44,7 +44,7 @@
           <div class="grow relative">
             <PerfectScrollbar ref="scrollable" class="!absolute h-full w-full">
               <!-- router view redirects to check-in page -->
-              <router-view :oneOnOne="oneOnOne" :session="currentSession" class="grow" @nextStep="goToNextStep"
+              <router-view :oneOnOne="oneOnOne" :session="currentSession" class="h-full" @nextStep="goToNextStep"
                 @prevStep="goToPrevStep" />
             </PerfectScrollbar>
           </div>
@@ -81,6 +81,7 @@ import useOneOnOne from '@/composables/utils/OneOnOne/useOneOnOne'
 // common components
 import UnableToAccessPage from '@/components/atomic-design/atoms/UnableToAccessPage.vue'
 import LoadingIndicator from '@/components/atomic-design/molecules/LoadingIndicator.vue'
+import Timer from './components/Timer.vue'
 
 // relative components
 // import Navigation from './components/Navigation/index.vue'
@@ -137,7 +138,7 @@ const goToPrevStep = () => {
 async function fetch() {
   await oneOnOneStore()
     .find(route.params.one_on_one_id.toString(), {
-      eager_loads: ['oneOnOneUsers.user.profile', 'videoRoom', 'latestSession']
+      eager_loads: ['oneOnOneUsers.user.profile', 'videoRoom', 'latestSession', 'schedule']
     })
     .then(() => {
       isLoaded.value = true

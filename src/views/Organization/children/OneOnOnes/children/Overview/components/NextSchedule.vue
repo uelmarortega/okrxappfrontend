@@ -16,11 +16,16 @@
         </div>
 
         <div class="flex flex-col justify-center ml-auto">
-          <button @click="handleCheckIn" type="button"
+          <button v-if="authOneOnOneUser?.role === OneOnOneUserRole.Member" @click="handleCheckIn" type="button"
             class="px-4 py-2 text-md font-medium text-center inline-flex items-center border bg-blue text-white hover:bg-white hover:text-primary !border-white rounded-lg focus:ring-4 focus:outline-none focus:ring-blue-300">
             Start Check-in
             <Fa class="ml-2 text-md" :icon="['fal', 'arrow-right']" />
           </button>
+          <router-link v-else :to="{ name: 'one_on_one.ai_powered.insights' }" type="button"
+            class="px-4 py-2 text-md font-medium text-center inline-flex items-center border bg-blue text-white hover:bg-white hover:text-primary !border-white rounded-lg focus:ring-4 focus:outline-none focus:ring-blue-300">
+            View Pre-Meeting Insights
+            <Fa class="ml-2 text-md" :icon="['fal', 'arrow-right']" />
+          </router-link>
         </div>
       </div>
     </div>
@@ -38,6 +43,9 @@ import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 
 // atomic components
 import TimeSchedule from '@/components/atomic-design/atoms/TimeSchedule.vue'
+import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user';
+import { authStore } from '@/stores/auth';
+import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole';
 
 const props = defineProps({
   oneOnOne: {
@@ -48,24 +56,25 @@ const props = defineProps({
 
 const router = useRouter()
 
+// computed
+const authOneOnOneUser = computed(() => oneOnOneUserStore().entries.find(i => i.one_on_one_id === props.oneOnOne.one_on_one_id && i.user_id === authStore().user_id))
 const isToday = computed(() => {
   return props.oneOnOne?.schedule?.next_schedule
     ? isSameDay(new Date(), parseISO(props.oneOnOne.schedule.next_schedule))
     : false;
 });
-
 const reviewDay = computed(() => {
   return props.oneOnOne?.schedule?.next_schedule
     ? format(parseISO(props.oneOnOne.schedule.next_schedule), "dd")
     : "";
 });
-
 const reviewMonthYear = computed(() => {
   return props.oneOnOne?.schedule?.next_schedule
     ? format(parseISO(props.oneOnOne.schedule.next_schedule), "MMM yy")
     : "";
 });
 
+// functions
 const handleCheckIn = () => {
   if (isToday.value) {
     router.push({

@@ -3,11 +3,17 @@
     <div class="text-lg !text-left mb-4">How are you feeling and what will you do with this awareness?</div>
 
     <div class="!w-[800px]">
-      <MemberMood :form="form" class="mb-4" />
+      <div  class="mb-4">
+        <MemberMood :form="form" />
+        <div v-if="!isValid" class="text-danger mt-3 text-left">
+          Please select a mood.
+        </div>
+      </div>
 
-      <Textarea rows="5" debounce="500" v-model="memberFeelingAndAwareness" emitChangeOnModelUpdate autoResize
-        class="!text-md" />
-      <HasError :form="form" field="power_word" />
+      <Textarea @keydown="form.errors.clear('feeling_and_do_with_awareness')" rows="5" debounce="500"
+        v-model="memberFeelingAndAwareness" emitChangeOnModelUpdate autoResize class="!text-md"
+        :class="(form.errors && form.errors.has('feeling_and_do_with_awareness') ? ' !border-danger focus:ring-red-300' : '')" />
+      <HasError class="text-left" :form="form" field="feeling_and_do_with_awareness" />
     </div>
 
   </div>
@@ -66,7 +72,7 @@ async function save() {
     abortController = new AbortController()
 
     form.value.meta = {
-      ...props.session.meta,
+      ...form.value.meta,
       feeling_and_do_with_awareness: memberFeelingAndAwareness.value
     }
 
@@ -75,19 +81,19 @@ async function save() {
   }
 }
 function validate() {
+  isValid.value = true
   if (!(memberFeelingAndAwareness.value || '').trim()) {
     form.value.errors.set({
-      feeling_and_do_with_awareness: []
+      feeling_and_do_with_awareness: ['Please enter a value.']
     })
-    return false
-  }
-
-  if (!props.session.meta?.member_mood) {
     isValid.value = false
-    return false
   }
 
-  return true
+  if (!form.value.meta?.member_mood) {
+    isValid.value = false
+  }
+
+  return isValid.value
 }
 
 watch(
@@ -97,11 +103,8 @@ watch(
   },
   { immediate: true }
 )
-watch(() => props.session.meta?.member_mood, (value) => {
-  form.value.meta = {
-    ...form.value.meta,
-    member_mood: value
-  }
+watch(() => props.session.meta, (value) => {
+  form.value.meta = value
 }, { immediate: true })
 
 defineExpose({
