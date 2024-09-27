@@ -76,7 +76,9 @@
         <Fa :icon="['fal', 'wand-sparkles']" class="text-primary mr-3 animate-pulse" /> Key Focus Areas
       </div>
 
-      <div class="text-base">AI generated here</div>
+      <div>
+        <KeyFocusAreas />
+      </div>
     </div>
 
     <!-- Suggested Discussion Topics & Questions.-->
@@ -100,6 +102,9 @@ import { type PropType } from 'vue'
 // types
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 import type { Session } from '@/types/Session/Session'
+
+// relative components
+import KeyFocusAreas from './components/KeyFocusAreas/index.vue'
 
 defineProps({
   oneOnOne: {
