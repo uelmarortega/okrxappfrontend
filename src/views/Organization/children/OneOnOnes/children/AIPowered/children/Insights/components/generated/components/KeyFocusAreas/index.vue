@@ -39,7 +39,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed, type PropType, onMounted, watch } from 'vue';
+import { computed } from 'vue';
 import { Radar } from 'vue-chartjs'
 
 import {
