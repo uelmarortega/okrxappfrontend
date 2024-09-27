@@ -1,7 +1,6 @@
 <template>
   <div class="flex items-center">
-    <div class="mr-2"
-      v-if="activity.description !== 'okrx:cumulative_compute' && activity.description !== 'okrx:total_value'">
+    <div class="mr-2">
       <UserAvatar :user="causer" v-tippy="causer?.profile?.full_name" />
     </div>
 
