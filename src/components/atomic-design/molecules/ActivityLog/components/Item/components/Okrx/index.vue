@@ -52,7 +52,7 @@ import { okrxStore } from '@/stores/okrx/okrx'
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue';
 
 // relative components
-import CreatedScoreboard from './components/CreatedContribution.vue'
+import CreatedScoreboard from './components/CreatedScoreboard.vue'
 import UpdatedScoreboard from './components/UpdatedScoreboard.vue'
 import CreatedEntry from './components/CreatedEntry.vue'
 import UpdatedEntry from './components/UpdatedEntry.vue'

@@ -5,8 +5,6 @@
 </template>
 
 <script setup lang="ts">
-// npm dependencies
-import { format } from 'date-fns';
 
 defineProps({
   activity: {
@@ -20,13 +18,35 @@ interface LogProperties {
   attributes: Record<string, string>;
 }
 
+
 function generateActivityDescription(properties: LogProperties): string {
-  const { attributes, old } = properties;
+  const { old, attributes } = properties;
 
-  // Format the date using date-fns to "MMMM d" format
-  const formattedDate = format(new Date(attributes.date), 'MMMM d');
+  // Utility to transform param keys (uppercase and remove underscores)
+  const transformParamKey = (key: string) => {
+    return key.replace(/_/g, ' ').toUpperCase();
+  };
 
-  // Generate the description
-  return `Updated the <span class="text-gray-700">WAYPOINT</span> for <span class="text-gray-700">${formattedDate}</span> from ${old.value} to <span class="text-gray-700">${attributes.value}</span>.`;
+  // Initialize the description array
+  const descriptions: string[] = [];
+
+  // Dynamically process each key in the attributes (ignoring `updated_at`)
+  Object.keys(attributes).forEach((key) => {
+    if (key !== 'updated_at') {
+      const transformedKey = transformParamKey(key);
+      const oldValue = old[key] || 'N/A'; // Handle case where old value might be missing
+      const newValue = attributes[key];
+
+      // Add the description for the updated field with text-gray-700 class applied
+      if (oldValue !== newValue) {
+        descriptions.push(
+          `Updated the WAYPOINT <span class="text-gray-700">${transformedKey}</span> to <span class="text-gray-700">"${newValue}"</span>.<br>`
+        );
+      }
+    }
+  });
+
+  // Join all descriptions and return as a single string with new lines using <br>
+  return descriptions.length > 0 ? descriptions.join('') : 'No changes detected.';
 }
 </script>
