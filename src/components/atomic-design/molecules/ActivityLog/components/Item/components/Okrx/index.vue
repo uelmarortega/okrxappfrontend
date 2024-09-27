@@ -24,6 +24,9 @@
     <RecipientDisconnected :activity="activity" v-else-if="activity.description == 'okrx:recipient_disconnected'"
       :actionableData="currentOkrx" />
 
+    <CreatedWaypoint :activity="activity" v-else-if="activity.description == 'okrx_waypoint:created'" />
+    <UpdatedWaypoint :activity="activity" v-else-if="activity.description == 'okrx_waypoint:updated'" />
+    <DeletedWaypoint :activity="activity" v-else-if="activity.description == 'okrx_waypoint:deleted'" />
 
     <CreatedEntry :activity="activity" v-else-if="activity.description == 'okrx_entry:created'" />
     <UpdatedEntry :activity="activity" v-else-if="activity.description == 'okrx_entry:updated'" />
@@ -64,6 +67,9 @@ import DeletedRecipient from './components/DeletedRecipient.vue'
 import RecipientConnected from './components/RecipientConnected.vue'
 import RecipientDisconnected from './components/RecipientDisconnected.vue'
 import CumulativeCompute from './components/CumulativeCompute.vue'
+import CreatedWaypoint from './components/CreatedWaypoint.vue'
+import UpdatedWaypoint from './components/UpdatedWaypoint.vue'
+import DeletedWaypoint from './components/DeletedWaypoint.vue'
 
 const props = defineProps({
   activity: {
