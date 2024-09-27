@@ -54,12 +54,12 @@ const props = defineProps({
 
 
 const time = computed(() => {
-  var dateTime = parseISO(props.activity.created_at);
+  var dateTime = parseISO(props.activity?.created_at);
   return format(dateTime, 'h:mma');
 })
 
 const timestamp = computed(() => {
-  var date = parseISO(props.activity.created_at)
+  var date = parseISO(props.activity?.created_at)
 
   if (isSameDay(date, new Date())) {
     return 'Today';
