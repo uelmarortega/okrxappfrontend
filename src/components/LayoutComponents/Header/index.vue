@@ -16,12 +16,8 @@
       <div class="mx-2">
         <Notification />
       </div>
-      <div class="pr-3">
-        <GeneralNotes />
-      </div>
-
       <div class="pr-5">
-        <Versions />
+        <GeneralNotes />
       </div>
       <div class="profile-setting-info">
         <h6 class="font-bold text-right capitalize text-gray-700">{{ auth.profile?.full_name }}</h6>
@@ -48,8 +44,6 @@ import Notification from './components/Notification/index.vue'
 import GeneralNotes from './components/GeneralNotes/index.vue'
 import RecordingIndicator from './components/RecordingIndicator.vue'
 import Transcriber from './components/Transcriber.vue';
-import Versions from '../../atomic-design/molecules/Versions.vue'
-
 
 const auth = computed(() => authStore().user)
 
