@@ -1,14 +1,24 @@
 <template>
+
   <div>
-    <div class="timestamp">
+    <div class="datetime">
       <span class="!bg-gray-200 rounded text-gray-500 !p-1 !px-2">
         {{ timestamp }}
       </span>
     </div>
 
     <div class="py-4">
-      <!-- @vue-ignore -->
-      <Item :activity="activity" :activity-type="ActivityLogType.Okrx" :actionable-data="actionableData" />
+      <div class="flex items-center">
+        <div class="text-sm text-muted timestamp">{{ time }}</div>
+
+        <div>
+          <div v-if="subjectType == Model.Okrx">
+            <OkrxLogs :activity="activity" :subjectId="subjectId" />
+          </div>
+          <!-- add other modules here -->
+          <!-- make sure theres the activity and model type -->
+        </div>
+      </div>
     </div>
   </div>
 </template>
@@ -19,36 +29,37 @@ import { computed, type PropType } from 'vue'
 import { isSameDay, isYesterday, format, isSameYear, parseISO } from 'date-fns';
 
 // enums
-import ActivityLogType from '@/enum/modules/activity/ActivityType';
+import Model from '@/enum/modules/Model'
 
 // types
-import type { Okrx } from '@/types/Okrx/Okrx'
 import type { Activity } from '@/types/Activity/Activity'
 
 // relative components
-import Item from './components/Item/index.vue'
-
-
-type ActionableData = Okrx
+import OkrxLogs from './components/Okrx/index.vue'
 
 const props = defineProps({
-  actionableData: {
-    type: Object as PropType<ActionableData>,
-  },
   activity: {
     type: Object as PropType<Activity>,
     required: true
   },
-  activityType: {
+  subjectType: {
     type: String,
     required: true
-  }
+  },
+  subjectId: {
+    type: Number,
+    required: true,
+  },
 })
 
 
+const time = computed(() => {
+  var dateTime = parseISO(props.activity?.created_at);
+  return format(dateTime, 'h:mma');
+})
 
 const timestamp = computed(() => {
-  var date = parseISO(props.activity.created_at)
+  var date = parseISO(props.activity?.created_at)
 
   if (isSameDay(date, new Date())) {
     return 'Today';
@@ -61,11 +72,14 @@ const timestamp = computed(() => {
     return format(date, 'eeee, MMMM do, yyyy')
   }
 })
-
 </script>
 
 <style lang="scss" scoped>
 .timestamp {
+  min-width: 55px;
+}
+
+.datetime {
   position: relative;
 
   span {
