@@ -116,6 +116,25 @@ export const authStore = defineStore({
       this.token = data.access_token
       window.localStorage.setItem('token', JSON.stringify(data))
     },
+
+    authenticateWithToken (token: string|null) {
+      if (!token) {
+        return
+      }
+      
+      this.fetchUser(token).then((data: any) => {
+        this.setToken({
+          access_token: token
+        })
+
+        this.addAuthentication({
+          access_token: token,
+          ...data.data,
+          token_id: data.token_id
+        })
+      })
+    },
+
     switchAccount(user_id: number) {
       const account = this.authentications.find(
         (account: { user_id: number }) => account.user_id == user_id
