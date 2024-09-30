@@ -12,7 +12,7 @@
         </div>
       </div>
 
-      <div v-if="huddle" class="w-full flex flex-col gap-y-4 bg-white px-4 py-2 rounded-b min-h-[350px]">
+      <div v-if="huddle" class="w-full flex flex-col bg-white px-4 py-2 rounded-b min-h-[350px]">
         <PerfectScrollbar class="w-[98%] flex justify-center pb-2">
           <Members class="flex-shrink-0" v-if="teamMembers" :teamMembers="teamMembers" :max="teamMembers.length"
             :huddleUsersCount="teamMembers.length" :clickable="true" :selectedHuddleUser="selectedTeamMember"
@@ -52,12 +52,15 @@ import HuddleUserRole from '@/enum/modules/huddle/HuddleUserRole'
 // store
 import { goalCanvasStore } from '@/stores/huddle/goal_canvas'
 
+// composables
+import usePermission from '@/composables/usePermission'
+
 const modal = ref()
 const huddle = ref<Huddle>()
 const selectedTeamMember = ref<HuddleUser | null>(null)
 const teamMembers = computed(() => {
   return huddle.value?.huddle_users.filter((i: HuddleUser) => {
-    if (i.role !== HuddleUserRole.Observer) {
+    if (isAbleToAddSubTeamReferenceOkrx(i.role)) {
       return i
     }
   })
@@ -76,6 +79,10 @@ function hide() {
 
 function handleSelectedTeamMember(huddleUser: HuddleUser) {
   selectedTeamMember.value = huddleUser
+}
+
+function isAbleToAddSubTeamReferenceOkrx(role: HuddleUserRole) {
+  return usePermission().isAdmin() || [HuddleUserRole.Leader, HuddleUserRole.SecondaryLeader].includes(role)
 }
 
 defineExpose({

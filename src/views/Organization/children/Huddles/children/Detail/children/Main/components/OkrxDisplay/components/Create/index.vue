@@ -17,7 +17,7 @@
         <list-group-item @click="addReferenceScoreboard">
           Add Reference Scoreboard
         </list-group-item>
-        <list-group-item v-if="huddleUser?.role !== HuddleUserRole.Member" @click="addSubTeamReferenceScoreboard">
+        <list-group-item v-if="canAddSubTeamReferenceOkrx" @click="addSubTeamReferenceScoreboard">
           Add Sub-Team Reference Scoreboard
         </list-group-item>
       </list-group>
@@ -29,20 +29,23 @@
 // npm dependencies
 import { computed, ref, type PropType } from 'vue';
 import { Dropdown, ListGroup, ListGroupItem } from 'flowbite-vue'
-import { useRouter } from 'vue-router';
+import { useRouter } from 'vue-router'
 
 // custom types
-import type { Huddle } from '@/types/Huddle/Huddle';
-import { userStore } from '@/stores/user';
-import { sessionStore } from '@/stores/session/session';
+import type { Huddle } from '@/types/Huddle/Huddle'
+import { userStore } from '@/stores/user'
+import { sessionStore } from '@/stores/session/session'
 
 // enum
-import OkrxDisplayType from '@/enum/modules/okrx/OkrxDisplayType';
-import HuddleUserRole from '@/enum/modules/huddle/HuddleUserRole';
+import OkrxDisplayType from '@/enum/modules/okrx/OkrxDisplayType'
+import HuddleUserRole from '@/enum/modules/huddle/HuddleUserRole'
 
 // relative components
 import Create from './components/Create.vue'
-import { huddleUserStore } from '@/stores/huddle/huddle_user';
+import { huddleUserStore } from '@/stores/huddle/huddle_user'
+
+// composables
+import usePermission from '@/composables/usePermission'
 
 const props = defineProps({
   huddle: {
@@ -59,6 +62,13 @@ const createReferenceScoreboard = ref<InstanceType <typeof Create>>()
 // computed
 const user = computed(() => userStore().entries.find(i => i.user_id === sessionStore().meta?.current_user_id))
 const huddleUser = computed(() => huddleUserStore().entries.find(i => i.huddle_id === props.huddle.huddle_id && i.user_id === user.value?.user_id))
+const canAddSubTeamReferenceOkrx = computed(() => {
+  if (usePermission().isAdmin()) {
+    return true
+  }
+
+  return huddleUser.value && [HuddleUserRole.Leader, HuddleUserRole.SecondaryLeader].includes(huddleUser.value.role)
+})
 
 // functions
 function addTeamOkrx() {
