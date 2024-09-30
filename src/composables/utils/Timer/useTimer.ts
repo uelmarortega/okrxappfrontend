@@ -82,6 +82,16 @@ export default function useTimer() {
     return (_milliseconds / timer.allocated_time) * 100
   }
 
+  function getTimeStringFromMilliseconds(milliseconds: number) {
+    const hours = Math.floor(milliseconds / 3600000)
+    const minutes = Math.floor((milliseconds - hours * 3600000) / 60000)
+    const seconds = Math.floor((milliseconds - hours * 3600000 - minutes * 60000) / 1000)
+
+    return `${(hours > 0 ? placeZeros(hours) + ':' : '')}${placeZeros(
+      minutes
+    )}:${placeZeros(seconds)}`
+  }
+
   return {
     getTotalTimeRun,
     getTimeRunString,
@@ -89,5 +99,6 @@ export default function useTimer() {
     getTimeLeft,
     getRunningTimers,
     getTimerProgressPercentage,
+    getTimeStringFromMilliseconds,
   }
 }

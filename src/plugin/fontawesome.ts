@@ -141,6 +141,10 @@ import {
   faRotate,
   faCircleXmark,
   faCommentDots,
+  faLightbulbOn,
+  faWandMagicSparkles,
+  faWandMagic,
+  faWandSparkles,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -238,6 +242,10 @@ import {
   faSquareCheck as faSquareCheckSolid,
   faList as faListSolid,
   faHeartCrack as faHeartCrackSolid,
+  faWandSparkles as faWandSparklesSolid,
+  faSeedling as faSeedlingSolid,
+  faBriefcase as faBriefcaseSolid,
+  faHeartCircleCheck as faHeartCircleCheckSolid,
 } from '@fortawesome/pro-solid-svg-icons'
 
 import {
@@ -251,6 +259,7 @@ import {
   faRoadBarrier,
   faBarsFilter,
   faComments as faCommentsDuotone,
+  faLightbulbOn as faLightbulbOnDuotone,
 } from '@fortawesome/pro-duotone-svg-icons'
 
 library.add(
@@ -498,7 +507,16 @@ library.add(
   faCircleXmark,
   faListSolid,
   faCommentDots,
-  faHeartCrackSolid
+  faHeartCrackSolid,
+  faLightbulbOn,
+  faLightbulbOnDuotone,
+  faWandMagicSparkles,
+  faWandMagic,
+  faWandSparkles,
+  faWandSparklesSolid,
+  faSeedlingSolid,
+  faBriefcaseSolid,
+  faHeartCircleCheckSolid,
 )
 
 export default {

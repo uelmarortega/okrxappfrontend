@@ -1,0 +1,111 @@
+<template>
+
+  <div v-if="isFetchingSession" class="p-4 w-[80%]">
+    <LoaderPlaceholder />
+  </div>
+
+  <div v-else>
+    <div v-if="prevSession" class="p-4 pr-6">
+      <div class="mb-2 text-md"
+        v-if="prevSession.recording_status == 'completed' && prevSession.transcription_status == 'completed'"> 1-on-1
+        Meeting w/{{ userMember?.profile?.first_name }} Recap</div>
+
+      <div class="flex justify-center items-center">
+        <div class="text-3xl pt-6"
+          v-if="prevSession.recording_status != 'completed' && prevSession.transcription_status != 'completed'">
+          <div class="text-center mb-3 text-gray-500">
+            <Fa :icon="['fal', 'video-slash']" />
+          </div>
+          <div class="text-center">
+            Playback Unavailable
+            <div class="text-sm text-gray-500">
+              The recording for this session is currently unavailable, or no recording occurred.
+            </div>
+          </div>
+        </div>
+
+        <Recorder :actionableData="oneOnOne" :actionableId="oneOnOne.one_on_one_id" :session="prevSession" v-else />
+      </div>
+    </div>
+  </div>
+
+</template>
+
+<script setup lang="ts">
+// npm dependencies
+import { ref, computed, type PropType, onMounted, type Ref, onActivated } from 'vue'
+
+// stores
+import { sessionStore } from '@/stores/session/session'
+import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
+import { userStore } from '@/stores/user'
+
+// types
+import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
+import type { Session } from '@/types/Session/Session'
+import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
+
+// enums
+import Model from '@/enum/modules/Model'
+
+//common components
+import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
+import Recorder from '@/components/atomic-design/molecules/Session/Recorder/index.vue';
+
+
+const props = defineProps({
+  oneOnOne: {
+    type: Object as PropType<OneOnOne>,
+    required: true
+  },
+})
+
+
+const oneOnOneUsers = computed(() =>
+  oneOnOneUserStore().entries.filter(
+    (entry: OneOnOneUser) => entry.one_on_one_id === props.oneOnOne.one_on_one_id
+  )
+)
+const member = computed(() => oneOnOneUsers.value?.find((entry) => entry.role === 'member'))
+const userMember = computed(() =>
+  userStore().entries.find((entry: any) => entry.user_id === member.value?.user_id)
+)
+
+
+const prevSession: Ref<Session> = ref({} as Session)
+const isFetchingSession = ref(true)
+let abortController: AbortController
+
+function fetchSession() {
+  isFetchingSession.value = true
+  if (abortController) {
+    abortController.abort()
+  }
+
+  abortController = new AbortController()
+  sessionStore()
+    .get({
+      params: {
+        sessionable_id: props.oneOnOne?.one_on_one_id,
+        sessionable_type: Model.OneOnOne,
+        previous: 'completed',
+        not_paginated: true
+      },
+      abort_controller: abortController
+    }).then((data) => {
+      prevSession.value = data.data[0]
+    })
+    .finally(() => {
+      isFetchingSession.value = false
+    })
+}
+
+onMounted(async () => {
+  await fetchSession()
+})
+
+onActivated(() => {
+  fetchSession()
+})
+
+</script>
