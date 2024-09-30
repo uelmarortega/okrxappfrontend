@@ -17,7 +17,7 @@
         <list-group-item @click="addReferenceScoreboard">
           Add Reference Scoreboard
         </list-group-item>
-        <list-group-item @click="addSubTeamReferenceScoreboard">
+        <list-group-item v-if="huddleUser?.role !== HuddleUserRole.Member" @click="addSubTeamReferenceScoreboard">
           Add Sub-Team Reference Scoreboard
         </list-group-item>
       </list-group>
@@ -38,11 +38,13 @@ import { sessionStore } from '@/stores/session/session';
 
 // enum
 import OkrxDisplayType from '@/enum/modules/okrx/OkrxDisplayType';
+import HuddleUserRole from '@/enum/modules/huddle/HuddleUserRole';
 
 // relative components
 import Create from './components/Create.vue'
+import { huddleUserStore } from '@/stores/huddle/huddle_user';
 
-defineProps({
+const props = defineProps({
   huddle: {
     type: Object as PropType<Huddle>,
     required: true
@@ -56,6 +58,7 @@ const createReferenceScoreboard = ref<InstanceType <typeof Create>>()
 
 // computed
 const user = computed(() => userStore().entries.find(i => i.user_id === sessionStore().meta?.current_user_id))
+const huddleUser = computed(() => huddleUserStore().entries.find(i => i.huddle_id === props.huddle.huddle_id && i.user_id === user.value?.user_id))
 
 // functions
 function addTeamOkrx() {
