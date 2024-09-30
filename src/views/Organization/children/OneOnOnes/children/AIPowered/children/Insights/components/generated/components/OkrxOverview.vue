@@ -1,5 +1,5 @@
 <template>
-  <div class="border-b py-5">
+  <div>
     <div class="flex items-center mb-3 font-semibold">
       <Fa :icon="['fal', 'wand-sparkles']" class="text-primary mr-3 animate-pulse" /> Individual OKRx Scoreboard
       Overview

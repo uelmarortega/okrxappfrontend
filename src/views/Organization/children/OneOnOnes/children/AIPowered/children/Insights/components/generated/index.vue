@@ -1,31 +1,28 @@
 <template>
   <div v-if="isLoaded">
     <!-- Overview -->
-    <InsightOverview :one-on-one="oneOnOne" :ai-insights="aiInsights" :oneOnOneUser="authOneOnOneUser" />
+    <InsightOverview class="border-b py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights"
+      :oneOnOneUser="authOneOnOneUser" />
 
     <!-- Emotional Reflection -->
-    <EmotionalReflection :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
+    <EmotionalReflection class="border-b py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
       :oneOnOneUser="authOneOnOneUser" />
 
     <!-- Non-Violent Comm.-->
-    <NvcGuide :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session" :oneOnOneUser="authOneOnOneUser" />
+    <NvcGuide class="border-b py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
+      :oneOnOneUser="authOneOnOneUser" />
 
     <!-- Individual OKRx Scoreboard.-->
-    <OkrxOverview :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session" :oneOnOneUser="authOneOnOneUser" />
+    <OkrxOverview class="border-b py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
+      :oneOnOneUser="authOneOnOneUser" />
 
     <!-- Key focus areas.-->
-    <div class="border-b py-5">
-      <div class="flex items-center mb-2">
-        <Fa :icon="['fal', 'wand-sparkles']" class="text-primary mr-3 animate-pulse" /> Key Focus Areas
-      </div>
-
-      <div>
-        <KeyFocusAreas :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session" :oneOnOneUser="authOneOnOneUser" />
-      </div>
-    </div>
+    <KeyFocusAreas class="border-b py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
+      :oneOnOneUser="authOneOnOneUser" />
 
     <!-- Suggested Discussion Topics & Questions.-->
-    <SuggestedDiscussionTopics :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session" :oneOnOneUser="authOneOnOneUser" />
+    <SuggestedDiscussionTopics class="py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
+      :oneOnOneUser="authOneOnOneUser" />
   </div>
   <LoaderPlaceholder v-else />
 </template>
@@ -80,9 +77,9 @@ function fetch() {
       ai_insightable_type: 'session',
     },
   })
-  .then(() => {
-    isLoaded.value = true
-  })
+    .then(() => {
+      isLoaded.value = true
+    })
 }
 
 onMounted(() => {

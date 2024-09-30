@@ -1,39 +1,47 @@
 <template>
-  <div class="gap-1 grid grid-cols-12">
-    <div class="relative w-full col-span-8">
-      <Radar :data="chartData" :options="chartOptions" class="w-[200px] h-[100px]" />
+  <div>
+    <div class="flex items-center mb-2">
+      <Fa :icon="['fal', 'wand-sparkles']" class="text-primary mr-3 animate-pulse" /> Key Focus Areas
     </div>
-    <div class="w-full col-span-4">
-      <div class="p-6  rounded-lg shadow-md">
-        <p class="text-gray-700 mb-4">
-          Based on your Key Focus Areas you should discuss
-          <span class="ml-1">💬</span>
-        </p>
 
-        <div class="mb-6">
-          <button class="capitalize bg-primary text-white py-2 px-4 rounded-full">
-            {{ focusArea1.area }}
-          </button>
-          <p class="text-gray-700 text-base italic mt-2">
-            {{ focusArea1.advice }}
-          </p>
+    <div>
+      <div class="gap-1 grid grid-cols-12">
+        <div class="relative w-full col-span-8">
+          <Radar :data="chartData" :options="chartOptions" class="w-[200px] h-[100px]" />
         </div>
+        <div class="w-full col-span-4">
+          <div class="p-6  rounded-lg shadow-md">
+            <p class="text-gray-700 mb-4">
+              Based on your Key Focus Areas you should discuss
+              <span class="ml-1">💬</span>
+            </p>
 
-        <div>
-          <button class="capitalize bg-primary text-white py-2 px-4 rounded-full">
-            {{ focusArea2.area }}
-          </button>
-          <p class="text-gray-700 text-base italic mt-2">
-            {{ focusArea2.advice }}
-          </p>
+            <div class="mb-6">
+              <button class="capitalize bg-primary text-white py-2 px-4 rounded-full">
+                {{ focusArea1.area }}
+              </button>
+              <p class="text-gray-700 text-base italic mt-2">
+                {{ focusArea1.advice }}
+              </p>
+            </div>
+
+            <div>
+              <button class="capitalize bg-primary text-white py-2 px-4 rounded-full">
+                {{ focusArea2.area }}
+              </button>
+              <p class="text-gray-700 text-base italic mt-2">
+                {{ focusArea2.advice }}
+              </p>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-  </div>
 
-  <div class="text-base mt-5 p-3">
-    This radar chart highlights your key performance areas from your check in, showing where you're excelling and
-    where there's room for improvement.
+      <div class="text-base mt-5 p-3">
+        This radar chart highlights your key performance areas from your check in, showing where you're excelling and
+        where there's room for improvement.
+      </div>
+    </div>
   </div>
 </template>
 
