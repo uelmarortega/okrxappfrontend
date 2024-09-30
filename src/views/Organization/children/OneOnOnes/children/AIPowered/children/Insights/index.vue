@@ -1,5 +1,5 @@
 <template>
-  <div class="flex flex-col">
+  <div class="flex flex-col" v-if="session">
     <div class="flex items-center p-4 border-b">
       <div class="text-lg mr-auto">Pre-meeting Insights</div>
       <div class="flex">
@@ -12,12 +12,14 @@
 
         <!-- THIS SHOULD REDIRECT TO MAIN VIEW one_on_one.main -->
 
-        <SessionButton v-if="authOneOnOneUser && session.meta?.pre_meeting_insight_status == 'completed'" :session="session" :oneOnOneUser="authOneOnOneUser" />
+        <SessionButton v-if="authOneOnOneUser && session.meta?.pre_meeting_insight_status == 'completed'"
+          :session="session" :oneOnOneUser="authOneOnOneUser" />
       </div>
     </div>
 
     <div class="gap-4 grid grid-cols-12 flex-1">
-      <div class="w-full h-full flex flex-col" :class="session.meta?.pre_meeting_insight_status ? 'col-span-6 border-r': 'col-span-12'">
+      <div class="w-full h-full flex flex-col"
+        :class="session.meta?.pre_meeting_insight_status ? 'col-span-6 border-r' : 'col-span-12'">
 
         <div class="mt-4 pl-4">
           <div class="line-nav flex border-b">
@@ -38,10 +40,12 @@
             <div v-if="view == 'check-in'">
               <CheckIn v-if="session.meta?.pre_meeting_insight_status" :one-on-one="oneOnOne" :session="session" />
               <div class="absolute-center text-gray-500" v-else-if="member?.user_id != authStore().user_id">
-                The Team Member's Check-in has not been completed. Please wait for the Team Member to complete the Check-in.
+                The Team Member's Check-in has not been completed. Please wait for the Team Member to complete the
+                Check-in.
               </div>
               <div class="absolute-center" v-else>
-                <router-link :to="{ name: 'one_on_one.ai_powered.check_in' }" class="border border-primary text-primary p-3 rounded-lg">
+                <router-link :to="{ name: 'one_on_one.ai_powered.check_in' }"
+                  class="border border-primary text-primary p-3 rounded-lg">
                   Go to fill-up Check-in
                   <Fa class="ml-2 text-md" :icon="['fal', 'arrow-right']" />
                 </router-link>
@@ -56,7 +60,8 @@
 
       <!-- ai insights -->
       <div v-if="session.meta?.pre_meeting_insight_status" class="w-full h-full col-span-6 relative">
-        <PerfectScrollbar v-if="preMeetingInsightStatus == 'completed'" ref="scrollable" class="!absolute h-full w-full">
+        <PerfectScrollbar v-if="preMeetingInsightStatus == 'completed'" ref="scrollable"
+          class="!absolute h-full w-full">
           <div class="p-4">
             <div class="border-b pb-5">
               <div class="flex items-center text-md mb-2">
@@ -67,13 +72,13 @@
                 {{ userMember?.profile?.role }}
 
                 <div class="flex ml-3 space-x-1">
-                  <UserAvatar v-if="userLeader" :id="userLeader?.user_id" class="rounded-full hover:ring-2 hover:ring-green-300" :size="32"
-                    :user="userLeader" v-tippy="{
+                  <UserAvatar v-if="userLeader" :id="userLeader?.user_id"
+                    class="rounded-full hover:ring-2 hover:ring-green-300" :size="32" :user="userLeader" v-tippy="{
                       content: `<span class='capitalize text-sm'>${userLeader?.profile?.full_name} </br>(${userLeader?.profile?.role ? userLeader?.profile.role : 'Unassigned'}) </span>`,
                       placement: 'top'
                     }" />
-                  <UserAvatar v-if="userMember" :id="userMember?.user_id" class="rounded-full hover:ring-2 hover:ring-green-300" :size="32"
-                    :user="userMember" v-tippy="{
+                  <UserAvatar v-if="userMember" :id="userMember?.user_id"
+                    class="rounded-full hover:ring-2 hover:ring-green-300" :size="32" :user="userMember" v-tippy="{
                       content: `<span class='capitalize text-sm'>${userMember?.profile?.full_name} </br>(${userMember?.profile?.role ? userMember?.profile.role : 'Unassigned'}) </span>`,
                       placement: 'top'
                     }" />
@@ -100,6 +105,17 @@
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+  <div v-else>
+    <div class="absolute-center">
+      <div class="text-gray-500">
+        Please wait for the Team Member to complete his/her Check-in or remind the Team Member to complete the Check-in.
+      </div>
+      <div class=text-center>
+        <!-- reload page button -->
+        <button @click="reload" class="mt-4 bg-primary text-white px-4 py-2 rounded-lg">Reload Page</button>
       </div>
     </div>
   </div>
@@ -167,6 +183,11 @@ const userMember = computed(() =>
 const userLeader = computed(() =>
   userStore().entries.find((entry: any) => entry.user_id === leader.value?.user_id)
 )
+
+// functions
+function reload() {
+  location.reload()
+}
 
 onMounted(() => {
   sessionStore().listen(props.oneOnOne.one_on_one_id, Model.OneOnOne)

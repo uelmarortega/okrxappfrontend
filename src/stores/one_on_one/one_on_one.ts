@@ -22,9 +22,10 @@ export const oneOnOneStore = defineStore('one_on_one', () => {
     allowComplexProps: ['schedule', 'one_on_one_client'],
     seedRelatedModels: (one_on_one) => {
       if (one_on_one.one_on_one_users) {
-        one_on_one.one_on_one_users.forEach((oneOnOneUsers: any) => {
-          oneOnOneUserStore().insert(oneOnOneUsers)
-        })
+        oneOnOneUserStore().merge(one_on_one.one_on_one_users)
+      }
+      if (one_on_one.auth_one_on_one_user) {
+        oneOnOneUserStore().insert(one_on_one.auth_one_on_one_user)
       }
       if (one_on_one.video_room) {
         videoRoomStore().insert(one_on_one.video_room)
@@ -65,6 +66,6 @@ export const oneOnOneStore = defineStore('one_on_one', () => {
     ...useDateNavigation(),
     ...useReportingDateNavigator(),
     ...useOneOnOneReporting(),
-    ...useExportPdf(),
+    ...useExportPdf()
   }
 })
