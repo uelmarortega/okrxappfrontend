@@ -81,32 +81,30 @@ export default class MediaDeviceManager extends Emitter {
     window.localStorage.setItem(name, JSON.stringify(inputDevice))
   }
 
+  getStoredDevice(key: string, fallbackDevice: InputDeviceInfo | null) {
+    const storedDevice = window.localStorage.getItem(key)
+    
+    return storedDevice ? JSON.parse(storedDevice) : fallbackDevice
+  }
+
   resolveDevice(kind: MediaDeviceKind, deviceId?: string | undefined) {
     const filtered_devices = this.devices.filter((device) => device.kind === kind)
 
-    const getStoredDevice = (key: string, fallbackDevice: any) => {
-      const storedDevice = window.localStorage.getItem(key);
-      return storedDevice ? JSON.parse(storedDevice) : fallbackDevice;
-    };
-
-    let device: InputDeviceInfo | null = null
+    let selected_device: InputDeviceInfo | null = null
 
     switch (kind) {
       case 'videoinput':
-        device = getStoredDevice('camera', this.camera);
-        break;
+        selected_device = this.getStoredDevice('camera', this.camera)
+        break
       case 'audioinput':
-        device = getStoredDevice('microphone', this.microphone);
-        break;
+        selected_device = this.getStoredDevice('microphone', this.microphone)
+        break
       case 'audiooutput':
-        // eslint-disable-next-line @typescript-eslint/no-unused-vars
-        device = getStoredDevice('speaker', this.speaker);
-        break;
+        selected_device = this.getStoredDevice('speaker', this.speaker)
+        break
     }
     
-    const hasDevice = filtered_devices.find((device) => device.deviceId === device?.deviceId || device.deviceId === deviceId)
-    
-    return hasDevice ? device : filtered_devices[0]
+    return filtered_devices.find((device) => device.deviceId === selected_device?.deviceId || device.deviceId === deviceId) || filtered_devices[0]
   }
 
   /**
