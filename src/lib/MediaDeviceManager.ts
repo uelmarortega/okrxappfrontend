@@ -83,44 +83,30 @@ export default class MediaDeviceManager extends Emitter {
 
   resolveDevice(kind: MediaDeviceKind, deviceId?: string | undefined) {
     const filtered_devices = this.devices.filter((device) => device.kind === kind)
+
+    const getStoredDevice = (key: string, fallbackDevice: any) => {
+      const storedDevice = window.localStorage.getItem(key);
+      return storedDevice ? JSON.parse(storedDevice) : fallbackDevice;
+    };
+
     let device: InputDeviceInfo | null = null
 
-    if (kind === 'videoinput') {
-      const pastSelectedCamera = window.localStorage.getItem('camera')
-
-      if (pastSelectedCamera) {
-        device = JSON.parse(pastSelectedCamera)
-      } else {
-        device =
-          filtered_devices.find(
-            (device) => device.deviceId === this.camera?.deviceId || device.deviceId == deviceId
-          ) || filtered_devices[0]
-      }
-    } else if (kind === 'audioinput') {
-      const pastSelectedMicrophone = window.localStorage.getItem('microphone')
-
-      if (pastSelectedMicrophone) {
-        device = JSON.parse(pastSelectedMicrophone)
-      } else {
-        device =
-          filtered_devices.find(
-            (device) => device.deviceId === this.microphone?.deviceId || device.deviceId == deviceId
-          ) || filtered_devices[0]
-      }
-    } else if (kind === 'audiooutput') {
-      const pastSelectedSpeaker = window.localStorage.getItem('speaker')
-
-      if (pastSelectedSpeaker) {
-        device = JSON.parse(pastSelectedSpeaker)
-      } else {
-        device =
-          filtered_devices.find(
-            (device) => device.deviceId === this.speaker?.deviceId || device.deviceId == deviceId
-          ) || filtered_devices[0]
-      }
+    switch (kind) {
+      case 'videoinput':
+        device = getStoredDevice('camera', this.camera);
+        break;
+      case 'audioinput':
+        device = getStoredDevice('microphone', this.microphone);
+        break;
+      case 'audiooutput':
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
+        device = getStoredDevice('speaker', this.speaker);
+        break;
     }
-
-    return device
+    
+    const hasDevice = filtered_devices.find((device) => device.deviceId === device?.deviceId || device.deviceId === deviceId)
+    
+    return hasDevice ? device : filtered_devices[0]
   }
 
   /**
