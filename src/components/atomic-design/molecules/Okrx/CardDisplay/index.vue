@@ -47,7 +47,7 @@ function editCurrentValue() {
 }
 
 onMounted(() => {
-  // okrxTrendStore().fetch([props.okrx.okrx_id])
+  okrxTrendStore().fetch([props.okrx.okrx_id])
 })
 
 defineExpose({

@@ -25,7 +25,7 @@ export const okrxTrendStore = defineStore('okrx_trend', () => {
       // fetch trends 
       isFetching.value = true
 
-      let okrx_ids = fetchQueue.value.splice(0, 10) // fetch 10 at a time
+      let okrx_ids = fetchQueue.value.splice(0, 5) // fetch 10 at a time
       okrx_ids = okrx_ids.filter(okrx_id => !trendFetchHistories.value.find(i => i == okrx_id))
 
       if (okrx_ids.length > 0) {
