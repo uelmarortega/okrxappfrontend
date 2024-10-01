@@ -81,46 +81,30 @@ export default class MediaDeviceManager extends Emitter {
     window.localStorage.setItem(name, JSON.stringify(inputDevice))
   }
 
+  getStoredDevice(key: string, fallbackDevice: InputDeviceInfo | null) {
+    const storedDevice = window.localStorage.getItem(key)
+    
+    return storedDevice ? JSON.parse(storedDevice) : fallbackDevice
+  }
+
   resolveDevice(kind: MediaDeviceKind, deviceId?: string | undefined) {
     const filtered_devices = this.devices.filter((device) => device.kind === kind)
-    let device: InputDeviceInfo | null = null
 
-    if (kind === 'videoinput') {
-      const pastSelectedCamera = window.localStorage.getItem('camera')
+    let selected_device: InputDeviceInfo | null = null
 
-      if (pastSelectedCamera) {
-        device = JSON.parse(pastSelectedCamera)
-      } else {
-        device =
-          filtered_devices.find(
-            (device) => device.deviceId === this.camera?.deviceId || device.deviceId == deviceId
-          ) || filtered_devices[0]
-      }
-    } else if (kind === 'audioinput') {
-      const pastSelectedMicrophone = window.localStorage.getItem('microphone')
-
-      if (pastSelectedMicrophone) {
-        device = JSON.parse(pastSelectedMicrophone)
-      } else {
-        device =
-          filtered_devices.find(
-            (device) => device.deviceId === this.microphone?.deviceId || device.deviceId == deviceId
-          ) || filtered_devices[0]
-      }
-    } else if (kind === 'audiooutput') {
-      const pastSelectedSpeaker = window.localStorage.getItem('speaker')
-
-      if (pastSelectedSpeaker) {
-        device = JSON.parse(pastSelectedSpeaker)
-      } else {
-        device =
-          filtered_devices.find(
-            (device) => device.deviceId === this.speaker?.deviceId || device.deviceId == deviceId
-          ) || filtered_devices[0]
-      }
+    switch (kind) {
+      case 'videoinput':
+        selected_device = this.getStoredDevice('camera', this.camera)
+        break
+      case 'audioinput':
+        selected_device = this.getStoredDevice('microphone', this.microphone)
+        break
+      case 'audiooutput':
+        selected_device = this.getStoredDevice('speaker', this.speaker)
+        break
     }
-
-    return device
+    
+    return filtered_devices.find((device) => device.deviceId === selected_device?.deviceId || device.deviceId === deviceId) || filtered_devices[0]
   }
 
   /**
