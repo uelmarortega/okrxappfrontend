@@ -82,6 +82,10 @@ function handleSelectedTeamMember(huddleUser: HuddleUser) {
 }
 
 function isAbleToAddSubTeamReferenceOkrx(role: HuddleUserRole) {
+  if (role === HuddleUserRole.Observer) {
+    return false
+  }
+
   return usePermission().isAdmin() || [HuddleUserRole.Leader, HuddleUserRole.SecondaryLeader].includes(role)
 }
 
