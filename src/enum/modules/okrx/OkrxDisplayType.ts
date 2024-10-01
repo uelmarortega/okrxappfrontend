@@ -3,7 +3,8 @@ enum OkrxDisplayType {
   User = 'user',
   TopLevelOkr = 'top_level_okr',
   TopGoalOkr = 'top_goal_okr',
-  Reference = 'reference'
+  Reference = 'reference',
+  SubTeamReference = 'sub_team_reference',
 }
 
 export default OkrxDisplayType

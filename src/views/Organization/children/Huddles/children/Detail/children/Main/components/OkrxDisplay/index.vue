@@ -12,7 +12,7 @@
      
     </div>
   
-    <div class="p-4" v-if="displayRefenceScoreboards">
+    <div class="p-4" v-if="displayReferenceScoreboards">
       <div>
         <span class="text-sm"> Reference Scoreboards </span>
       </div>
@@ -35,7 +35,22 @@
         :okrxDisplayType="OkrxDisplayType.Team"
       />
     </div>
+
+    <div class="border-t p-4" v-if="displaySubTeamReferenceScoreboards">
+      <div>
+        <span class="text-sm"> Sub-Team Reference Scoreboards </span>
+      </div>
+      <OkrxDisplays
+        class="mt-3"
+        :okrxDisplayableId="huddle.huddle_id"
+        okrxDisplayableType="huddle"
+        :okrxDisplayType="OkrxDisplayType.SubTeamReference"
+        :ownerId="sessionStore().meta?.current_user_id"
+      />
+    </div>
+
     <SubTeamScoreboards :ownerId="sessionStore().meta?.current_user_id" :huddle-id="huddle.huddle_id" v-if="displayTeamScoreboards"/> 
+    
     <div class="border-t p-4" v-if="displayIndividualScoreboards">
       <div>
         <span class="text-sm"> Individual Scoreboards </span>
@@ -80,11 +95,12 @@ const props  = defineProps({
   }
 })
 
-
-
-
-const displayRefenceScoreboards = computed(() => {
+const displayReferenceScoreboards = computed(() => {
   return props.huddle.scoreboards_display.includes(HuddleScoreboardsDisplay.ReferenceGoals)
+})
+
+const displaySubTeamReferenceScoreboards = computed(() => {
+  return props.huddle.scoreboards_display.includes(HuddleScoreboardsDisplay.SubTeamReference)
 })
 
 const displayTeamScoreboards = computed(() => {

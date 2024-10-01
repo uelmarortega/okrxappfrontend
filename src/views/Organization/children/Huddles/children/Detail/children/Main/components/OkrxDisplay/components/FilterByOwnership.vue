@@ -1,38 +1,42 @@
 <template>
-    <Dropdown dontCloseOnContentClick align="left"  width="[250px]">
-      <template #trigger>
-        <div class="flex border border-gray-300 items-center py-1 px-[8px] hover:bg-gray-300 cursor-pointer">
-          <Fa :icon="['fad', 'bars-filter']" class="w-[14px] h-[11px]" />
-          <div class="text-[11px] h-full">Filter By Ownership</div>
-        </div>
+  <Dropdown dontCloseOnContentClick align="left" width="[250px]">
+    <template #trigger>
+      <div class="flex border border-gray-300 items-center py-1 px-[8px] hover:bg-gray-300 cursor-pointer">
+        <Fa :icon="['fad', 'bars-filter']" class="w-[14px] h-[11px]" />
+        <div class="text-[11px] h-full">Filter By Ownership</div>
+      </div>
 
-      </template>
+    </template>
 
-      <template #content>
-        <div class="w-[250px]">
-          <div v-for="(option, index) in options" :key="index" class="px-2 py-1 " :class="index != options.length -1 ? 'border-b-[1px]' : ''">
-            <div class="flex text-[14px] gap-2">
-              <CheckBox v-model="form.scoreboards_display" :value="option.value" @change="changed()" :disabled="form.busy">
-                <span :class="{'text-gray-600':form.busy}">{{option.text}}</span>
-              </CheckBox>
-            </div>
+    <template #content>
+      <div class="w-[250px]">
+        <div v-for="(option, index) in options" :key="index" class="px-2 py-1 "
+          :class="index != options.length - 1 ? 'border-b-[1px]' : ''">
+          <div class="flex text-[14px] gap-2">
+            <CheckBox v-model="form.scoreboards_display" :value="option.value" @change="changed()"
+              :disabled="form.busy">
+              <span :class="{ 'text-gray-600': form.busy }">{{ option.text }}</span>
+            </CheckBox>
           </div>
         </div>
-      </template>
-    </Dropdown>
+      </div>
+    </template>
+  </Dropdown>
 </template>
+
 <script setup lang="ts">
-//npm dependecies
-import {ref,onMounted, type PropType,watch} from 'vue'
-//common components
+// npm dependencies
+import { ref, onMounted, type PropType, watch } from 'vue'
+
+// common components
 import Dropdown from '@/components/atomic-design/atoms/Dropdown.vue'
 import CheckBox from '@/components/atomic-design/atoms/Checkbox.vue'
-//types
+
+// types
 import HuddleScoreboardsDisplay from '@/enum/modules/huddle/HuddleScoreboardsDisplay'
-//store
+
+// store
 import { huddleStore } from '@/stores/huddle/huddle';
-
-
 
 const props = defineProps({
   scoreboardsDisplay: {
@@ -49,25 +53,22 @@ const form = ref<Form>(new Form({
   scoreboards_display: null,
 }))
 
-
 const options = ref([
-  { text: 'Show Reference Scoreboards', value: 'reference-goals' },
-  { text: 'Show Team Scoreboards', value: 'team' },
-  { text: 'Show Individual Scoreboards', value: 'individual' },
+  { text: 'Show Reference Scoreboards', value: HuddleScoreboardsDisplay.ReferenceGoals },
+  { text: 'Show Sub-Team Reference Scoreboards', value: HuddleScoreboardsDisplay.SubTeamReference },
+  { text: 'Show Team Scoreboards', value: HuddleScoreboardsDisplay.Team },
+  { text: 'Show Individual Scoreboards', value: HuddleScoreboardsDisplay.Individual },
 ])
 
 watch(() => props.scoreboardsDisplay, (val) => {
   form.value.scoreboards_display = val
 })
 
-
-
 function changed() {
-  huddleStore().patch(props.huddleId,form.value)
+  huddleStore().patch(props.huddleId, form.value)
 }
 
 onMounted(async () => {
-
   form.value.scoreboards_display = props.scoreboardsDisplay
 })
 
