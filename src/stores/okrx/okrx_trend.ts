@@ -4,7 +4,6 @@ import axios from 'axios'
 import type { OkrxTrend } from '@/types/Okrx/OkrxTrend'
 
 export const okrxTrendStore = defineStore('okrx_trend', () => {
-  const fetchQueue = ref<number[]>([])
   const entries = ref<OkrxTrend[]>([])
   const trendFetchHistories = ref<number[]>([])
 
