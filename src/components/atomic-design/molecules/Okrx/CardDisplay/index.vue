@@ -34,7 +34,6 @@ const props = defineProps({
 // state
 const lag = ref<typeof Lag>()
 const lead = ref<typeof Lead>()
-const isLoading = ref(false)
 
 const okrxTrend = computed(() => okrxTrendStore().entries.find(i => i.okrx_id == props.okrx.okrx_id))
 
@@ -48,8 +47,7 @@ function editCurrentValue() {
 }
 
 onMounted(() => {
-  isLoading.value = true
-  okrxTrendStore().fetch([props.okrx.okrx_id])
+  // okrxTrendStore().fetch([props.okrx.okrx_id])
 })
 
 defineExpose({
