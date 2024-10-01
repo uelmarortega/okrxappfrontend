@@ -49,6 +49,10 @@ export const okrxStore = defineStore('okrx', () => {
             break
         }
       }
+
+      if (okrx.okrx_trend) {
+        okrxTrendStore().merge([okrx.okrx_trend])
+      }
     }
   })
 

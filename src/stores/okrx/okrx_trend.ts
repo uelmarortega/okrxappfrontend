@@ -73,6 +73,7 @@ export const okrxTrendStore = defineStore('okrx_trend', () => {
 
   return {
     entries: entries as Ref<OkrxTrend[]>,
-    fetch
+    fetch,
+    merge
   }
 })
