@@ -37,15 +37,15 @@
         <div class="px-2">
           <TopLevelOkrs :huddle="huddle" ref="top_level_okrs" />
         </div>
-        <CustomScrollbar v-show="view == 'active'" class="!absolute w-full h-full pr-[5px] border-gray-300">
+        <CustomScrollbar ref="customScrollbar" v-show="view == 'active'"
+          class="!absolute w-full h-full pr-[5px] border-gray-300">
           <div class="pb-[500px] p-3">
             <Brainstorm v-if="huddle.huddle_id" v-show="filter.okrxable_type === 'team'" ref="huddleBrainstorm"
-              :okrxable-id="huddle.huddle_id" okrxable-type="huddle" :mode="brainstormMode" 
-              displayable @handle-open-chats="showChats"
-            />
+              :okrxable-id="huddle.huddle_id" okrxable-type="huddle" :mode="brainstormMode" displayable
+              @handle-open-chats="showChats" />
             <Brainstorm v-if="sessionStore().meta?.current_user_id" v-show="filter.okrxable_type === 'user'"
               ref="userBrainstorm" :okrxable-id="sessionStore().meta?.current_user_id" okrxable-type="user"
-              :mode="brainstormMode" displayable   @handle-open-chats="showChats"/>
+              :mode="brainstormMode" displayable @handle-open-chats="showChats" />
           </div>
         </CustomScrollbar>
         <RetiredOkrxs v-if="view == 'retired'"
@@ -56,17 +56,24 @@
     <div class="ml-auto bg-white border-l w-[350px] xxl:w-[400px] sidebar-content">
       <ChatGptGenerationPanel class="h-full" :okrxableType="filter.okrxable_type === 'team' ? 'huddle' : 'user'"
         :huddle="huddle" v-if="currentSidebarContent === 'chatgpt'" />
-      <OkrxTemplate v-else-if="currentSidebarContent === 'template'" class="z-50" :okrxableId="filter.okrxable_type === 'user' ? sessionStore().meta?.current_user_id : huddle.huddle_id" :okrxableType="filter.okrxable_type === 'team' ? 'huddle' : 'user'" />
-      <OkrxComment ref="okrxComments" v-else-if="currentSidebarContent === 'comment'" class="z-50" :okrxableId="filter.okrxable_type === 'user' ? sessionStore().meta?.current_user_id : huddle.huddle_id" :okrxableType="filter.okrxable_type === 'team' ? 'huddle' : 'user'"  :mode="brainstormMode" :selectedOkrxId="selectedOkrxId" />
-      <OkrxParkingLot v-else-if="currentSidebarContent === 'parking_lot'" class="z-50" :okrxableId="filter.okrxable_type === 'user' ? sessionStore().meta?.current_user_id : huddle.huddle_id" :okrxableType="filter.okrxable_type === 'team' ? 'huddle' : 'user'"  :mode="brainstormMode" />
+      <OkrxTemplate v-else-if="currentSidebarContent === 'template'" class="z-50"
+        :okrxableId="filter.okrxable_type === 'user' ? sessionStore().meta?.current_user_id : huddle.huddle_id"
+        :okrxableType="filter.okrxable_type === 'team' ? 'huddle' : 'user'" />
+      <OkrxComment ref="okrxComments" v-else-if="currentSidebarContent === 'comment'" class="z-50"
+        :okrxableId="filter.okrxable_type === 'user' ? sessionStore().meta?.current_user_id : huddle.huddle_id"
+        :okrxableType="filter.okrxable_type === 'team' ? 'huddle' : 'user'" :mode="brainstormMode"
+        :selectedOkrxId="selectedOkrxId" />
+      <OkrxParkingLot v-else-if="currentSidebarContent === 'parking_lot'" class="z-50"
+        :okrxableId="filter.okrxable_type === 'user' ? sessionStore().meta?.current_user_id : huddle.huddle_id"
+        :okrxableType="filter.okrxable_type === 'team' ? 'huddle' : 'user'" :mode="brainstormMode" />
       <OkrxDisplays v-else class="h-full" :huddle="huddle" :okrxable-type="filter.okrxable_type" />
-      
+
     </div>
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { type PropType, ref, computed, provide, toRef } from 'vue'
+import { type PropType, ref, computed, provide, toRef, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useElementSize } from '@vueuse/core'
 
@@ -106,7 +113,7 @@ const props = defineProps({
   }
 })
 
-provide('displayable', {okrxDisplayableType: 'huddle', okrxDisplayableId: toRef(props, 'huddle').value.huddle_id})
+provide('displayable', { okrxDisplayableType: 'huddle', okrxDisplayableId: toRef(props, 'huddle').value.huddle_id })
 
 const route = useRoute()
 const selectedOkrxId = ref<number | string>('')
@@ -121,6 +128,7 @@ const view = ref<'active' | 'retired'>('active')
 const top_level_okrs = ref(null)
 const { height } = useElementSize(top_level_okrs)
 const okrxComments = ref<InstanceType<typeof OkrxComment>>()
+const customScrollbar = ref<InstanceType<typeof CustomScrollbar>>()
 
 // computed
 const currentSidebarContent = computed(() => {
@@ -133,8 +141,8 @@ const brainstormMode = computed(() => {
     } else {
       return 'okrx-display-user'
     }
-  }else{
-    if(route.query.sub === 'parking_lot'){
+  } else {
+    if (route.query.sub === 'parking_lot') {
       return 'parked-okrx'
     }
   }
@@ -150,27 +158,33 @@ function create() {
   }
 }
 
-function showChats(okrxId: number){
+function showChats(okrxId: number) {
   selectedOkrxId.value = okrxId
-  if(okrxComments.value){
+  if (okrxComments.value) {
     okrxComments.value.handleOpenChats(okrxId)
   }
 
 }
+
+watch(() => [filter.value.okrxable_type, sessionStore().meta?.current_user_id], () => {
+  if (customScrollbar.value) {
+    customScrollbar.value.scrollToTopMost()
+  }
+})
 </script>
 
 <style lang="scss" scoped>
 .scrollbar::-webkit-scrollbar {
-    width: 8px;
+  width: 8px;
 }
 
 .scrollbar::-webkit-scrollbar-track {
-    background: transparent;
+  background: transparent;
 }
 
 .scrollbar::-webkit-scrollbar-thumb {
-    background: #aaa;
-    border-radius: 6px;
-    opacity: 0.6;
+  background: #aaa;
+  border-radius: 6px;
+  opacity: 0.6;
 }
 </style>

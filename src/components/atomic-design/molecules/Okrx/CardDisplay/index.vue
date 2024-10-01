@@ -1,12 +1,14 @@
 <template>
-  <div v-if="okrxTrend">
-    <Lag ref="lag" v-if="okrx.scoreboard_type == ScoreboardType.Lag" :okrx="okrx"
-      @fullNameClicked="$emit('fullNameClicked')" :okrxTrend="okrxTrend.trends[0]" />
-    <Lead ref="lead" v-else-if="okrx.scoreboard_type == ScoreboardType.Lead" :okrx="okrx"
-      @fullNameClicked="$emit('fullNameClicked')" :okrxTrend="okrxTrend" />
-  </div>
-  <div v-else class="p-2 animate-pulse">
-    <div class="h-[70px] bg-gray-100 rounded dark:bg-gray-700"></div>
+  <div ref="root">
+    <div v-if="okrxTrend">
+      <Lag ref="lag" v-if="okrx.scoreboard_type == ScoreboardType.Lag" :okrx="okrx"
+        @fullNameClicked="$emit('fullNameClicked')" :okrxTrend="okrxTrend.trends[0]" />
+      <Lead ref="lead" v-else-if="okrx.scoreboard_type == ScoreboardType.Lead" :okrx="okrx"
+        @fullNameClicked="$emit('fullNameClicked')" :okrxTrend="okrxTrend" />
+    </div>
+    <div v-else class="p-2 animate-pulse">
+      <div class="h-[70px] bg-gray-100 rounded dark:bg-gray-700"></div>
+    </div>
   </div>
 </template>
 <script setup lang="ts">
@@ -32,6 +34,7 @@ const props = defineProps({
 })
 
 // state
+const root = ref<HTMLElement>()
 const lag = ref<typeof Lag>()
 const lead = ref<typeof Lead>()
 
@@ -45,9 +48,28 @@ function editCurrentValue() {
     lead.value?.editCurrentValue()
   }
 }
+function initVisibilityDetection() {
+  const options = {
+    root: root.value?.closest('.ps'),
+    rootMargin: '0px',
+    threshold: .8
+  }
+
+  var handleIntersect = (entries: any) => {
+    entries.forEach((entry: any) => {
+      if (entry.isIntersecting) {
+        okrxTrendStore().fetch([props.okrx.okrx_id])
+      }
+    })
+  }
+
+  const observer = new IntersectionObserver(handleIntersect, options)
+
+  observer.observe(root.value as Element)
+}
 
 onMounted(() => {
-  // okrxTrendStore().fetch([props.okrx.okrx_id])
+  initVisibilityDetection()
 })
 
 defineExpose({
