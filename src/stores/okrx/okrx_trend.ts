@@ -15,13 +15,11 @@ export const okrxTrendStore = defineStore('okrx_trend', () => {
       trendFetchHistories.value = trendFetchHistories.value.filter((i) => !okrx_ids.includes(i))
     }
 
-    fetchQueue.value.push(...okrx_ids)
-
-    fetchTrends()
+    fetchTrends(okrx_ids)
   }
-  function fetchTrends() {
-    let okrx_ids = fetchQueue.value.splice(0, 5) // fetch 5 at a time
+  function fetchTrends(okrx_ids: number[]) {
     okrx_ids = okrx_ids.filter((okrx_id) => !trendFetchHistories.value.find((i) => i == okrx_id))
+    addTrendFetchHistories(okrx_ids)
 
     if (okrx_ids.length > 0) {
       axios
@@ -37,9 +35,6 @@ export const okrxTrendStore = defineStore('okrx_trend', () => {
         )
         .then(({ data }) => {
           merge(data)
-
-          addTrendFetchHistories(okrx_ids)
-          fetchTrends()
         })
     }
   }
