@@ -11,7 +11,7 @@ export default (to: any, from: any, next: any) => {
   } else if (!auth_store.check) {
     Cookies.set('intended_url', to.path)
     next({ name: 'login', replace: true })
-  } else {
-    next()
   }
+  
+  next()
 }
