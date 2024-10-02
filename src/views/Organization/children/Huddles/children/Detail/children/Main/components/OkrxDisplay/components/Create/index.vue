@@ -44,9 +44,6 @@ import HuddleUserRole from '@/enum/modules/huddle/HuddleUserRole'
 import Create from './components/Create.vue'
 import { huddleUserStore } from '@/stores/huddle/huddle_user'
 
-// composables
-import usePermission from '@/composables/usePermission'
-
 const props = defineProps({
   huddle: {
     type: Object as PropType<Huddle>,
@@ -62,13 +59,7 @@ const createReferenceScoreboard = ref<InstanceType <typeof Create>>()
 // computed
 const user = computed(() => userStore().entries.find(i => i.user_id === sessionStore().meta?.current_user_id))
 const huddleUser = computed(() => huddleUserStore().entries.find(i => i.huddle_id === props.huddle.huddle_id && i.user_id === user.value?.user_id))
-const canAddSubTeamReferenceOkrx = computed(() => {
-  if (usePermission().isAdmin()) {
-    return true
-  }
-
-  return huddleUser.value && [HuddleUserRole.Leader, HuddleUserRole.SecondaryLeader].includes(huddleUser.value.role)
-})
+const canAddSubTeamReferenceOkrx = computed(() => huddleUser.value && [HuddleUserRole.Leader, HuddleUserRole.SecondaryLeader].includes(huddleUser.value.role))
 
 // functions
 function addTeamOkrx() {
