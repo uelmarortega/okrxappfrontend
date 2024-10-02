@@ -52,15 +52,12 @@ import HuddleUserRole from '@/enum/modules/huddle/HuddleUserRole'
 // store
 import { goalCanvasStore } from '@/stores/huddle/goal_canvas'
 
-// composables
-import usePermission from '@/composables/usePermission'
-
 const modal = ref()
 const huddle = ref<Huddle>()
 const selectedTeamMember = ref<HuddleUser | null>(null)
 const teamMembers = computed(() => {
   return huddle.value?.huddle_users.filter((i: HuddleUser) => {
-    if (isAbleToAddSubTeamReferenceOkrx(i.role)) {
+    if ([HuddleUserRole.Leader, HuddleUserRole.SecondaryLeader].includes(i.role)) {
       return i
     }
   })
@@ -79,14 +76,6 @@ function hide() {
 
 function handleSelectedTeamMember(huddleUser: HuddleUser) {
   selectedTeamMember.value = huddleUser
-}
-
-function isAbleToAddSubTeamReferenceOkrx(role: HuddleUserRole) {
-  if (role === HuddleUserRole.Observer) {
-    return false
-  }
-
-  return usePermission().isAdmin() || [HuddleUserRole.Leader, HuddleUserRole.SecondaryLeader].includes(role)
 }
 
 defineExpose({
