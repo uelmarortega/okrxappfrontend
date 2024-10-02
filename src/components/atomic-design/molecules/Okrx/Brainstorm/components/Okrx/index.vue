@@ -8,17 +8,18 @@
         @editScoreboard="objectiveStatement?.edit('status')" />
     </div>
 
-    <XFactorsVue ref="xFactorsVue" v-if="isXFactorsVisible && !hideXfactors" :xFactors="xFactors"
+    <XFactorsVue ref="xFactorsVue" v-if="isXFactorsVisible && !hideXfactors && isDisplayedInQueue" :xFactors="xFactors"
       :okrxableId="okrx.okrxable_id" :okrxableType="okrx.okrxable_type" :parentId="okrx.okrx_id" :readOnly="readOnly"
       :mode="mode" :displayable="displayable" @showComments="handleXFactorShowComment" />
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, nextTick, ref, watch, type PropType } from 'vue'
+import { computed, getCurrentInstance, nextTick, onBeforeUnmount, onMounted, ref, watch, type PropType } from 'vue'
 
 // store
 import { okrxStore } from '@/stores/okrx/okrx'
+import { displayQueueStore } from '@/stores/display_queue'
 
 // types
 import type { Okrx } from '@/types/Okrx/Okrx'
@@ -90,6 +91,7 @@ const xFactors = computed(() => {
     )
     .sort((a: any, b: any) => a.order - b.order)
 })
+const isDisplayedInQueue = computed(() => displayQueueStore().displayedEntries.find(i => i == getCurrentInstance()?.uid))
 
 // methods
 function focusOnKeyResult() {
@@ -114,6 +116,13 @@ function handleEnter() {
 function handleXFactorShowComment(okrxId:number) {
   emits('showComments',okrxId)
 }
+
+onMounted(() => {
+  displayQueueStore().enqueue(getCurrentInstance()?.uid as number)
+})
+onBeforeUnmount(() => {
+  displayQueueStore().remove(getCurrentInstance()?.uid as number)
+})
 
 watch(
   () => [props.okrx.key_result_statement, props.okrx.status],

@@ -66,50 +66,50 @@ export default function useOkrxTolerance() {
 
     if (disregard_frequency) {
       if (tolerance <= okrx.warning_tolerance_from) {
-        bg_class = 'bg-success'
+        bg_class = '!bg-success'
         color = '#34d188'
       } else if (
         tolerance >= okrx.warning_tolerance_from &&
         tolerance <= okrx.warning_tolerance_to
       ) {
-        bg_class = 'bg-warning'
+        bg_class = '!bg-warning'
         color = '#ffa953'
       } else {
-        bg_class = 'bg-danger'
+        bg_class = '!bg-danger'
         color = '#ff4e66'
       }
     } else {
       if (okrx.operator != null) {
         if (tolerance <= okrx.warning_tolerance_from) {
           if (okrx.operator == '<' || okrx.operator == '>') {
-            bg_class = tolerance < okrx.warning_tolerance_from ? 'bg-success' : 'bg-warning'
+            bg_class = tolerance < okrx.warning_tolerance_from ? '!bg-success' : '!bg-warning'
             color = tolerance < okrx.warning_tolerance_from ? '#34d188' : '#ffa953'
           } else {
-            bg_class = 'bg-success'
+            bg_class = '!bg-success'
             color = '#34d188'
           }
         } else if (
           tolerance >= okrx.warning_tolerance_from &&
           tolerance <= okrx.warning_tolerance_to
         ) {
-          bg_class = 'bg-warning'
+          bg_class = '!bg-warning'
           color = '#ffa953'
         } else {
-          bg_class = 'bg-danger'
+          bg_class = '!bg-danger'
           color = '#ff4e66'
         }
       } else {
         if (tolerance <= okrx.warning_tolerance_from) {
-          bg_class = 'bg-success'
+          bg_class = '!bg-success'
           color = '#34d188'
         } else if (
           tolerance >= okrx.warning_tolerance_from &&
           tolerance <= okrx.warning_tolerance_to
         ) {
-          bg_class = 'bg-warning'
+          bg_class = '!bg-warning'
           color = '#ffa953'
         } else {
-          bg_class = 'bg-danger'
+          bg_class = '!bg-danger'
           color = '#ff4e66'
         }
       }

@@ -27,13 +27,10 @@ import { parseISO } from 'date-fns'
 import type { Okrx } from '@/types/Okrx/Okrx'
 import type { OkrxEntry } from '@/types/Okrx/OkrxEntry'
 import type { DailyTarget } from '@/types/Okrx/DailyTarget'
-
-// store
-import { okrxEntryStore } from '@/stores/okrx/okrx_entry'
+import type { OkrxWaypoint } from '@/types/Okrx/OkrxWaypoint'
 
 // composables
 import useOkrxTolerance from '@/composables/utils/Okrx/Lead/useOkrxTolerance'
-import useOkrxWaypoint from '@/composables/utils/Okrx/Lead/useOkrxWaypoint'
 import useFloat from '@/composables/utils/useFloat'
 import useTooltip from '@/composables/utils/Okrx/Lead/ChartJs/useTooltip'
 import useDaysOfWeek from '@/composables/utils/useDaysOfWeek'
@@ -57,15 +54,22 @@ const props = defineProps({
   okrx: {
     type: Object as PropType<Okrx>,
     required: true
-  }
+  },
+  okrxWaypoints: {
+    type: Array as PropType<OkrxWaypoint[]>,
+    required: true
+  },
+  okrxEntries: {
+    type: Array as PropType<OkrxEntry[]>,
+    required: true
+  },
 })
 
 // computed
-const okrxWaypoints = computed(() => useOkrxWaypoint().getWaypoints(props.okrx))
 const okrxWaypointData = computed(() => {
   if (props.okrx.frequency == Frequency.Daily) {
     let data: Array<object> = []
-    okrxWaypoints.value.forEach((okrx_waypoint) => {
+    props.okrxWaypoints.forEach((okrx_waypoint) => {
       const daily_targets = okrx_waypoint.daily_targets
       daily_targets?.forEach((target) => {
         data.push({
@@ -78,21 +82,18 @@ const okrxWaypointData = computed(() => {
 
     return data
   } else {
-    return useWaypointChartData().getNoneDailyChartData(props.okrx, okrxWaypoints.value)
+    return useWaypointChartData().getNoneDailyChartData(props.okrx, props.okrxWaypoints)
   }
 })
-const okrxEntries = computed<OkrxEntry[]>(() =>
-  okrxEntryStore().entries.filter((entry: OkrxEntry) => entry.okrx_id == props.okrx.okrx_id)
-)
 const okrxEntryData = computed(() => {
   if (props.okrx.frequency == Frequency.Daily) {
     let data: Array<object> = []
 
-    okrxWaypoints.value.forEach((okrx_waypoint) => {
+    props.okrxWaypoints.forEach((okrx_waypoint) => {
       const daily_targets = okrx_waypoint.daily_targets
 
       daily_targets?.forEach((target) => {
-        const entry = okrxEntries.value.find((entry) => entry.date == target.date)
+        const entry = props.okrxEntries.find((entry) => entry.date == target.date)
 
         if (entry) {
           data.push({
@@ -115,8 +116,8 @@ const okrxEntryData = computed(() => {
 
   return useEntryChartData().getNoneDailyChartData(
     props.okrx,
-    okrxWaypoints.value,
-    okrxEntries.value
+    props.okrxWaypoints,
+    props.okrxEntries
   )
 })
 const chartData = computed(() => {
@@ -277,7 +278,7 @@ const chartOptions = computed(() => ({
 }))
 const maximumY = computed(() => {
   var max = 5
-  okrxWaypoints.value.map((okrx_waypoint) => {
+  props.okrxWaypoints.map((okrx_waypoint) => {
     if (props.okrx.frequency == Frequency.Daily) {
       const daily_targets = okrx_waypoint.daily_targets
 

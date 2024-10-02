@@ -8,6 +8,7 @@ import useTimezone from '../../useTimezone'
 // types
 import type { Okrx } from '@/types/Okrx/Okrx'
 import type { OkrxWaypoint } from '@/types/Okrx/OkrxWaypoint'
+import type { Trend } from '@/types/Okrx/OkrxTrend'
 
 // store
 import { okrxWaypointStore } from '@/stores/okrx/okrx_waypoint'
@@ -19,7 +20,7 @@ export default function useOkrxWaypoint() {
       .sort((a, b) => parseISO(a.date).getTime() - parseISO(b.date).getTime())
   }
 
-  function getCurrentWaypoint(okrx: Okrx, okrx_waypoints: Array<OkrxWaypoint>) {
+  function getCurrentWaypoint(okrx: Okrx, okrx_waypoints: Array<Trend>) {
     const currentDate = new Date()
 
     let waypoint = okrx_waypoints
