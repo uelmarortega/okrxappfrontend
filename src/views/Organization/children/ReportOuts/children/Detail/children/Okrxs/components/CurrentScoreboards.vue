@@ -48,6 +48,10 @@ const props = defineProps({
     type: Object as PropType<ReportOut>,
     required: true,
   },
+  okrxStatus: {
+    type: String as PropType<'active' | 'retired' | 'all'>,
+    default: 'all'
+  }
 })
 
 // state
@@ -96,7 +100,13 @@ const endDate = computed(() => endOfQuarter(startDate.value || new Date))
 
 // methods
 function stateFilter(okrx: Okrx) {
-  return useOkrx().getIsInDateRange(okrx, startDate.value, endDate.value)
+  const isInDateRange = useOkrx().getIsInDateRange(okrx, startDate.value, endDate.value)
+
+  if (props.okrxStatus === 'all') {
+    return isInDateRange
+  }
+
+  return isInDateRange && okrx.status === props.okrxStatus
 }
 
 watch(() => [okrxableType.value, okrxableId.value], () => {

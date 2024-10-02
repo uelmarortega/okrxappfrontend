@@ -137,9 +137,9 @@ import {
   faCircleEllipsis,
   faFileSignature,
   faThumbsUp,
-  faTable,
   faRotate,
   faCircleXmark,
+  faTable,
   faCommentDots,
 } from '@fortawesome/pro-light-svg-icons'
 
@@ -236,6 +236,7 @@ import {
   faSparkles as faSparklesSolid,
   faMessageSlash as faMessageSlashSolid,
   faSquareCheck as faSquareCheckSolid,
+  faList as faListSolid,
   faHeartCrack as faHeartCrackSolid,
 } from '@fortawesome/pro-solid-svg-icons'
 
@@ -494,6 +495,7 @@ library.add(
   faSquareCheckSolid,
   faRotate,
   faCircleXmark,
+  faListSolid,
   faCommentDots,
   faHeartCrackSolid
 )

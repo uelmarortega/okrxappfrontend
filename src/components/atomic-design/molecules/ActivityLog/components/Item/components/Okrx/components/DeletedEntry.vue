@@ -1,0 +1,33 @@
+<template>
+  <div>
+    <span class="text-gray-500" v-html="generateActivityDescription(activity.properties)"></span>
+  </div>
+</template>
+
+<script setup lang="ts">
+// npm dependencies
+import { format } from 'date-fns';
+
+defineProps({
+  activity: {
+    type: Object,
+    required: true
+  },
+})
+
+interface LogProperties {
+  old: Record<string, string>;
+  attributes: Record<string, string>;
+}
+
+function generateActivityDescription(properties: LogProperties): string {
+  const { old } = properties;
+
+  // Format the date using date-fns to "MMMM d" format
+  const formattedDate = format(new Date(old.date), 'MMMM d');
+
+  // Generate the description for a deletion event
+  return `Deleted the <span class="text-gray-700">Progress</span> value for <span class="text-gray-700">${formattedDate}</span>.`;
+}
+
+</script>
