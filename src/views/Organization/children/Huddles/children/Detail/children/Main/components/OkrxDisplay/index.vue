@@ -23,19 +23,7 @@
         :okrxDisplayType="OkrxDisplayType.Reference"
       />
     </div>
-
-    <div class="border-t p-4" v-if="displayTeamScoreboards">
-      <div>
-        <span class="text-sm"> Team Scoreboards </span>
-      </div>
-      <OkrxDisplays
-        class="mt-3"
-        :okrxDisplayableId="huddle.huddle_id"
-        okrxDisplayableType="huddle"
-        :okrxDisplayType="OkrxDisplayType.Team"
-      />
-    </div>
-
+    
     <div class="border-t p-4" v-if="displaySubTeamReferenceScoreboards">
       <div>
         <span class="text-sm"> Sub-Team Reference Scoreboards </span>
@@ -46,6 +34,18 @@
         okrxDisplayableType="huddle"
         :okrxDisplayType="OkrxDisplayType.SubTeamReference"
         :ownerId="sessionStore().meta?.current_user_id"
+      />
+    </div>
+
+    <div class="border-t p-4" v-if="displayTeamScoreboards">
+      <div>
+        <span class="text-sm"> Team Scoreboards </span>
+      </div>
+      <OkrxDisplays
+        class="mt-3"
+        :okrxDisplayableId="huddle.huddle_id"
+        okrxDisplayableType="huddle"
+        :okrxDisplayType="OkrxDisplayType.Team"
       />
     </div>
 
