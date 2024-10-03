@@ -3,6 +3,7 @@ import axios from 'axios'
 import { userStore } from './user'
 import Cookies from 'js-cookie'
 import useGoTeamAppPKCEGenerator from '@/composables/auth/useGoTeamAppPKCEGenerator'
+import { resolve } from 'chart.js/helpers'
 
 export const authStore = defineStore({
   id: 'auth',
@@ -118,19 +119,23 @@ export const authStore = defineStore({
     },
 
     authenticateWithToken (token: string|null) {
-      if (!token) {
-        return
-      }
+      return new Promise((resolve, reject) => {
+        if (!token) {
+          reject()
+        }
       
-      this.fetchUser(token).then((data: any) => {
-        this.setToken({
-          access_token: token
-        })
-
-        this.addAuthentication({
-          access_token: token,
-          ...data.data,
-          token_id: data.token_id
+        this.fetchUser(token).then((data: any) => {
+          this.setToken({
+            access_token: token
+          })
+  
+          this.addAuthentication({
+            access_token: token,
+            ...data.data,
+            token_id: data.token_id
+          })
+          
+          resolve(data)
         })
       })
     },
