@@ -13,7 +13,7 @@ import { okrxWaypointStore } from '@/stores/okrx/okrx_waypoint'
 import { parseISO } from 'date-fns'
 
 export default function useOkrxWaypoint() {
-  function getWaypoints(okrx: Okrx): Array<OkrxWaypoint> {
+  function getWaypoints(okrx: Okrx, okrx_waypoints?: OkrxWaypoint[]): Array<OkrxWaypoint> {
     return [
       {
         name: 'A',
@@ -21,7 +21,7 @@ export default function useOkrxWaypoint() {
         date: okrx.start_date,
         stretch_target: okrx.stretch_target_from
       },
-      ...okrxWaypointStore().entries.filter((i: OkrxWaypoint) => i.okrx_id == okrx.okrx_id),
+      ...(okrx_waypoints || okrxWaypointStore().entries).filter((i: OkrxWaypoint) => i.okrx_id == okrx.okrx_id),
       {
         name: 'B',
         value: okrx.target_value,

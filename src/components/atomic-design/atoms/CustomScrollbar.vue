@@ -46,6 +46,11 @@ const computedClass = computed(() => {
 })
 
 // methods
+function scrollToTopMost() {
+  if (perfectScrollbar.value) {
+    perfectScrollbar.value.ps.element.scrollTop = 0
+  }
+}
 function scrollToBottomMost() {
   if (perfectScrollbar.value) {
     perfectScrollbar.value.ps.element.scrollTop =
@@ -55,6 +60,7 @@ function scrollToBottomMost() {
 }
 
 defineExpose({
-  scrollToBottomMost
+  scrollToBottomMost,
+  scrollToTopMost
 })
 </script>

@@ -15,6 +15,7 @@
       :key="target.day"
       :okrx="okrx"
       :waypoint="waypoint"
+      @updated="$evt => $emit('updated', $evt)"
     />
   </tr>
 </template>
