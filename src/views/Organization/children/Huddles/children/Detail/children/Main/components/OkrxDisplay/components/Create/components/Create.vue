@@ -4,7 +4,7 @@
       <div class="w-[1100px] bg-white rounded">
         <div class="flex items-center border-b px-4 py-4">
           <p class="font-bold">
-            Select Reference Scoreboard
+            Select {{ title }} Scoreboard
           </p>
           <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
         </div>
@@ -25,8 +25,8 @@
             <div class="px-4">
               <label class="text-gray-600">Select from {{ currentHuddle.name }}'s Scoreboard</label>
               <PerfectScrollbar class="max-h-[60vh] relative px-5">
-                <OkrxSelector ref="okrxSelector" :query="{ status: Status.Active }" :okrxable-id="currentHuddle.huddle_id" okrxable-type="huddle"
-                  class="mt-4" :form="form" />
+                <OkrxSelector ref="okrxSelector" :query="{ status: Status.Active }"
+                  :okrxable-id="currentHuddle.huddle_id" okrxable-type="huddle" class="mt-4" :form="form" />
               </PerfectScrollbar>
             </div>
 
@@ -58,6 +58,8 @@ import type { Huddle } from '@/types/Huddle/Huddle';
 
 // stores
 import { okrxDisplayStore } from '@/stores/okrx/okrx_display';
+import { userStore } from '@/stores/user';
+import { sessionStore } from '@/stores/session/session';
 
 // enums
 import Model from '@/enum/modules/Model';
@@ -72,7 +74,6 @@ import OkrxSelector from '@/components/atomic-design/molecules/Okrx/OkrxSelector
 import HuddleSearchSelect from '@/components/atomic-design/molecules/HuddleSearchSelect.vue'
 import Button from '@/components/atomic-design/atoms/Button.vue'
 
-
 // state
 const modal = ref<InstanceType<typeof Modal>>()
 const currentHuddle = ref<Huddle | null>(null)
@@ -85,20 +86,24 @@ const props = defineProps({
 })
 
 // state
+const type = ref()
 const huddleSelect = ref<InstanceType<typeof HuddleSearchSelect>>()
 const form = ref(new Form({
   okrx_id: null,
   okrx_displayable_id: null,
   okrx_displayable_type: null,
-  type: OkrxDisplayType.Reference,
+  type: null,
   order: null,
   eager_loads: ['okrx.okrxEntries', 'okrx.okrxWaypoints'],
 }))
 
 // computed
+const user = computed(() => userStore().entries.find(i => i.user_id === sessionStore().meta?.current_user_id))
+const title = computed(() => type.value === OkrxDisplayType.Reference ? 'Reference' : 'Sub-Team Reference')
+
 const order = computed(() => {
   const reference_scoreboards = okrxDisplayStore().entries.filter(i => i.okrx_displayable_id === props.huddle.huddle_id && i.okrx_displayable_type === Model.Huddle && i.type === OkrxDisplayType.Reference)
-  .sort((a, b) => a.order - b.order)
+    .sort((a, b) => a.order - b.order)
 
   console.log(reference_scoreboards)
 
@@ -109,11 +114,17 @@ const order = computed(() => {
 function handleHuddleSelected(data: Huddle) {
   currentHuddle.value = data
 }
+
 function show() {
   currentHuddle.value = null
   form.value.okrx_displayable_id = props.huddle.huddle_id
   form.value.okrx_displayable_type = Model.Huddle
   form.value.order = order.value
+  form.value.type = type.value
+
+  if (type.value === OkrxDisplayType.SubTeamReference) {
+    form.value.owner_id = user.value?.user_id
+  }
 
   modal.value?.show()
 
@@ -121,23 +132,31 @@ function show() {
     focusHuddleSelect()
   }, 200)
 }
+
 function hide() {
   if (modal.value) {
     modal.value.hide()
   }
 }
+
 function focusHuddleSelect() {
   huddleSelect.value?.focus()
 }
+
+function displayType(display_type: OkrxDisplayType) {
+  type.value = display_type
+}
+
 function submit() {
   okrxDisplayStore().post(form.value)
-  .then(() => {
-    hide()
-  })
+    .then(() => {
+      hide()
+    })
 }
 
 defineExpose({
   show,
-  hide
+  hide,
+  displayType
 })
 </script>

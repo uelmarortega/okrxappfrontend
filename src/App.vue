@@ -4,26 +4,26 @@
     if (!e.getElementById(a)) {
       var t = e.getElementsByTagName(n)[0],
         o = e.createElement(n)
-      ;(o.type = 'text/javascript'),
-        (o.async = !0),
-        (o.src = 'https://cdn.prodcamp.com/js/prdcmp-sdk.js'),
-        t.parentNode.insertBefore(o, t)
+        ; (o.type = 'text/javascript'),
+          (o.async = !0),
+          (o.src = 'https://cdn.prodcamp.com/js/prdcmp-sdk.js'),
+          t.parentNode.insertBefore(o, t)
     }
   }
   if ('function' != typeof t.ProdCamp) {
     var c = function () {
       c.args.push(arguments)
     }
-    ;(c.p = import.meta.env.VITE_PRODCAMP_ID ?? 'PANUCIFOP'),
-      (c.args = []),
-      (c.t = t.ProdCampSettings && t.ProdCampSettings.token),
-      (c.f = true),
-      (t.ProdCamp = c),
-      'complete' === e.readyState
-        ? o()
-        : t.attachEvent
-        ? t.attachEvent('onload', o)
-        : t.addEventListener('load', o, !1)
+      ; (c.p = import.meta.env.VITE_PRODCAMP_ID ?? 'PANUCIFOP'),
+        (c.args = []),
+        (c.t = t.ProdCampSettings && t.ProdCampSettings.token),
+        (c.f = true),
+        (t.ProdCamp = c),
+        'complete' === e.readyState
+          ? o()
+          : t.attachEvent
+            ? t.attachEvent('onload', o)
+            : t.addEventListener('load', o, !1)
   }
 })(window, document, 'prodcamp-js', 'script')
 

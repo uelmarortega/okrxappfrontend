@@ -174,6 +174,10 @@ export default class RemoteFeed extends Emitter {
     }
     this.audioElement.srcObject = this.stream
     this.setSpeaker(this.mediaDevicesManager.speaker?.deviceId || '')
+
+    this.mediaDevicesManager.on('speakerChanged', (speaker: InputDeviceInfo) => {
+      this.setSpeaker(speaker.deviceId)
+    })
   }
 
   setSpeaker(deviceId: string) {
@@ -190,6 +194,10 @@ export default class RemoteFeed extends Emitter {
     if (this.soundMeter) {
       this.soundMeter.destroy()
     }
+
+    this.mediaDevicesManager.removeListener('speakerChanged', (speaker: InputDeviceInfo) => {
+      this.setSpeaker(speaker.deviceId)
+    })
 
     this.destroyStream()
     this.handle = null
