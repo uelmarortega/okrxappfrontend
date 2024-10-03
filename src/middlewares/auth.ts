@@ -8,6 +8,7 @@ export default (to: any, from: any, next: any) => {
 
   if (params.has('token')) {
     auth_store.authenticateWithToken(params.get('token'))
+    next()
   } else if (!auth_store.check) {
     Cookies.set('intended_url', to.path)
     next({ name: 'login', replace: true })
