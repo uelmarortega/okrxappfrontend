@@ -118,7 +118,7 @@ export const authStore = defineStore({
       window.localStorage.setItem('token', JSON.stringify(data))
     },
 
-    authenticateWithToken (token: string|null) {
+    authenticateWithToken (token?: string) {
       return new Promise((resolve, reject) => {
         if (!token) {
           reject()
