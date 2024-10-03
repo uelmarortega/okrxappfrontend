@@ -156,6 +156,13 @@
         </a>
       </RouterLink>
     </div>
+
+
+    <div class="!absolute flex items-center p-[10px] bottom-[0]"
+      :class="!isMinimized ? 'justify-center w-full' : 'w-43'">
+      <Versions :is-minimized="isMinimized" />
+    </div>
+
   </div>
 </template>
 <script setup lang="ts">
@@ -175,6 +182,7 @@ import ReportsIcon from '@/components/atomic-design/molecules/icons/sidebar/repo
 import SettingsIcon from '@/components/atomic-design/molecules/icons/sidebar/settings.vue'
 import WinWinIcon from '@/components/atomic-design/molecules/icons/sidebar/win-win.vue'
 import OrgThumbnail from '@/components/atomic-design/molecules/OrgThumbnail.vue'
+import Versions from '@/components/atomic-design/molecules/Versions.vue'
 
 // stores
 import { authStore } from '@/stores/auth'
