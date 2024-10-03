@@ -9,13 +9,24 @@
 
       <!-- Edit and Action Buttons -->
       <div>
+        <Button v-if="!isEditing" @click="startEditing" size="xs" color="light" class="rounded-md">
+          <Fa :icon="['fal', 'pen']" class="mr-1"></Fa> Edit
+        </Button>
+        <div v-if="isEditing" class="flex space-x-2">
+          <Button @click="cancelEdit" size="xs" color="light" class="rounded-md">Cancel</Button>
+          <Button @click="saveEdit" :disabled="!isChanged" size="xs" color="default" class="rounded-md"> <span
+              class="inline-flex items-center">
+              Save
+              <Spinner v-if="isSaving" class="ml-1" size="3" />
+            </span></Button>
+        </div>
       </div>
     </div>
 
     <div>
-      <div class="gap-1 grid grid-cols-12">
-        <div class="relative w-full col-span-8">
-          <Radar :data="chartData" :options="chartOptions" class="w-[200px] h-[100px]" />
+      <div class="gap-3 grid grid-cols-12">
+        <div class="relative w-full col-span-8 h-64">
+          <Radar :data="chartData" :options="chartOptions" class="h-full w-full" />
         </div>
         <div class="w-full col-span-4">
           <div class="p-6  rounded-lg shadow-md">
@@ -28,7 +39,10 @@
               <button class="capitalize bg-primary text-white py-2 px-4 rounded-full">
                 {{ focusArea1?.area }}
               </button>
-              <p class="text-gray-700 text-base italic mt-2">
+              <div v-if="isEditing" class="text-base w-full mt-2">
+                <Textarea rows="1" debounce="500" v-model="form.content.focus_area_1.advice" autoResize />
+              </div>
+              <p class="text-gray-700 text-base italic mt-2" v-else>
                 {{ focusArea1?.advice }}
               </p>
             </div>
@@ -37,9 +51,13 @@
               <button class="capitalize bg-primary text-white py-2 px-4 rounded-full">
                 {{ focusArea2?.area }}
               </button>
-              <p class="text-gray-700 text-base italic mt-2">
+              <div v-if="isEditing" class="text-base w-full mt-2">
+                <Textarea rows="1" debounce="500" v-model="form.content.focus_area_2.advice" autoResize />
+              </div>
+              <p class="text-gray-700 text-base italic mt-2" v-else>
                 {{ focusArea2?.advice }}
               </p>
+
             </div>
           </div>
         </div>
@@ -75,6 +93,12 @@ import type { AiInsight } from '@/types/AI/AiInsight';
 import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser';
 import AiInsightType from '@/enum/modules/ai/AiInsightType';
 
+// stores
+import { aiInsightStore } from '@/stores/ai/ai_insight';
+
+// common components
+import Textarea from '@/components/atomic-design/atoms/Textarea.vue';
+
 ChartJS.register(RadialLinearScale, PointElement, LineElement, Filler, Tooltip, Legend)
 
 const props = defineProps({
@@ -96,6 +120,30 @@ const props = defineProps({
 })
 
 
+const isEditing = ref(false);
+const isSaving = ref(false);
+const form = ref<Form>(
+  new Form({
+    content: {
+      focus_area_1: {
+        advice: null,
+      },
+      focus_area_2: {
+        advice: null,
+      },
+    }
+  })
+)
+const originalContent = ref({
+  focus_area_1: {
+    advice: null,
+  },
+  focus_area_2: {
+    advice: null,
+  }
+});
+
+
 // computed
 const focusAreaAiInsight = computed(() => {
   return props.aiInsights.find(i => i.type == AiInsightType.FocusArea)
@@ -107,6 +155,12 @@ const focusArea1 = computed(() => {
 const focusArea2 = computed(() => {
   return content.value?.focus_area_2
 })
+
+const isChanged = computed(() => {
+  return JSON.stringify(form.value.content) !== JSON.stringify(originalContent.value);
+});
+
+
 const chartData = computed<any>(() => {
   console.log([content.value?.communication, content.value?.growth, content.value?.motivation, content.value?.work])
   var cData = {
@@ -127,6 +181,7 @@ const chartData = computed<any>(() => {
         pointHoverBorderColor: '#2d8fff',         // Base color for hover border
         data: [content.value?.communication, content.value?.growth, content.value?.motivation, content.value?.work]
       },
+      // add the previous meeting here and supply the data
     ]
   }
 
@@ -190,6 +245,65 @@ const chartOptions = computed<any>(() => ({
       },
     },
   },
-
 }));
+
+
+function startEditing() {
+
+  if (focusAreaAiInsight.value) {
+    const parsedContent = JSON.parse(focusAreaAiInsight.value.content);
+
+    form.value.content.focus_area_1.advice = parsedContent.focus_area_1.advice;
+    form.value.content.focus_area_2.advice = parsedContent.focus_area_2.advice;
+
+    // deep copy to ensure it reflects the original state - FOR REF. only for nested contents
+    originalContent.value = JSON.parse(JSON.stringify(form.value.content));
+  }
+  isEditing.value = true;
+}
+
+function cancelEdit() {
+  // Revert changes
+  form.value.content = { ...originalContent.value };
+  isEditing.value = false;
+}
+
+function saveEdit() {
+
+  if (focusAreaAiInsight.value) {
+    isSaving.value = true
+
+
+    const updatedData = {
+      ...content.value, //getting the original data
+      focus_area_1: {
+        ...focusArea1?.value,
+        advice: form.value.content.focus_area_1.advice
+      },
+      focus_area_2: {
+        ...focusArea2?.value,
+        advice: form.value.content.focus_area_2.advice
+      }
+    };
+
+    const contentString = JSON.stringify(updatedData)
+    //re-init form due to stringify
+    const concatenation = ref<Form>(
+      new Form({
+        content: contentString
+      })
+    )
+
+    aiInsightStore().patch(focusAreaAiInsight.value.ai_insight_id, concatenation.value)
+      .then(() => {
+        originalContent.value = { ...form.value.content };
+
+        setTimeout(() => {
+          isEditing.value = false;
+          isSaving.value = false
+        }, 500);
+      });
+  }
+}
+
 </script>

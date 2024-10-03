@@ -10,23 +10,27 @@
 
       <!-- Edit and Action Buttons -->
       <div>
-        <!-- <Button v-if="!isEditing" size="xs" color="light" class="rounded-md">
+        <Button v-if="!isEditing" @click="startEditing" size="xs" color="light" class="rounded-md">
           <Fa :icon="['fal', 'pen']" class="mr-1"></Fa> Edit
         </Button>
         <div v-if="isEditing" class="flex space-x-2">
-          <Button size="xs" color="light" class="rounded-md">Cancel</Button>
-          <Button size="xs" color="default" class="rounded-md">
-            <span class="inline-flex items-center">
+          <Button @click="cancelEdit" size="xs" color="light" class="rounded-md">Cancel</Button>
+          <Button @click="saveEdit" :disabled="!isChanged" size="xs" color="default" class="rounded-md"> <span
+              class="inline-flex items-center">
               Save
               <Spinner v-if="isSaving" class="ml-1" size="3" />
-            </span>
-          </Button>
-        </div> -->
+            </span></Button>
+        </div>
       </div>
     </div>
 
-    <FocusArea v-if="focusArea1" :focus-area="focusArea1" :oneOnOneUser="oneOnOneUser" />
-    <FocusArea v-if="focusArea2" :focus-area="focusArea2" :oneOnOneUser="oneOnOneUser" />
+
+    <FocusArea v-if="focusArea1" :focus-area="focusArea1" :identifier-area="'focus_area_1'" :oneOnOneUser="oneOnOneUser"
+      :is-editing="isEditing" @updateInsight="updateInsight" @updateSuggestions="updateSuggestions" />
+
+    <FocusArea v-if="focusArea2" :focus-area="focusArea2" :identifier-area="'focus_area_2'" :oneOnOneUser="oneOnOneUser"
+      :is-editing="isEditing" @updateInsight="updateInsight" @updateSuggestions="updateSuggestions" />
+
   </div>
 </template>
 <script lang="ts" setup>
@@ -36,6 +40,7 @@ import { Button, Spinner } from 'flowbite-vue';
 
 // enums
 import AiInsightType from '@/enum/modules/ai/AiInsightType';
+import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole';
 
 // types
 import type { AiInsight } from '@/types/AI/AiInsight';
@@ -64,16 +69,48 @@ const props = defineProps({
   },
 })
 
-// const isEditing = ref(false);
-// const isSaving = ref(false);
-// const form = ref<Form>(
-//   new Form({
-//     content: null
-//   })
-// )
-// const originalContent = ref('');
+const isEditing = ref(false);
+const isSaving = ref(false);
+const form = ref<Form>(
+  new Form({
+    content: {
+      focus_area_1: {
+        team_member_insight: null,
+        leader_insight: null,
+        team_member_discussion_suggestions: null,
+        leader_discussion_suggestions: null,
+      },
+      focus_area_2: {
+        team_member_insight: null,
+        leader_insight: null,
+        team_member_discussion_suggestions: null,
+        leader_discussion_suggestions: null,
+      },
+    }
+  })
+)
+const originalContent = ref({
+  focus_area_1: {
+    team_member_insight: null,
+    leader_insight: null,
+    team_member_discussion_suggestions: null,
+    leader_discussion_suggestions: null,
+  },
+  focus_area_2: {
+    team_member_insight: null,
+    leader_insight: null,
+    team_member_discussion_suggestions: null,
+    leader_discussion_suggestions: null,
+  },
+});
+
 
 // computed
+const isChanged = computed(() => {
+  return JSON.stringify(form.value.content) !== JSON.stringify(originalContent.value);
+});
+
+
 const aiInsight = computed(() => {
   return props.aiInsights.find(i => i.type == AiInsightType.FocusArea)
 })
@@ -86,5 +123,44 @@ const focusArea1 = computed(() => {
 const focusArea2 = computed(() => {
   return insightContent.value?.focus_area_2
 })
-// const isChanged = computed(() => form.value.content !== originalContent.value);
+
+
+// functions
+function startEditing() {
+  isEditing.value = true;
+}
+
+function cancelEdit() {
+  // Revert changes
+  form.value.content = { ...originalContent.value };
+  isEditing.value = false;
+}
+function saveEdit() { }
+
+
+
+// Function to update insight in the form
+function updateInsight({ idArea, insight, role }) {
+
+  console.log("insight::", { idArea, insight, role })
+
+  if (role === OneOnOneUserRole.Member) {
+    form.value.content[idArea].team_member_insight = insight;
+  } else {
+    form.value.content[idArea].leader_insight = insight;
+  }
+}
+
+// Function to update suggestions in the form
+function updateSuggestions({ idArea, suggestions, role }) {
+
+
+  console.log("suggestion::", { idArea, insight, role })
+
+  if (role === OneOnOneUserRole.Member) {
+    form.value.content[idArea].team_member_discussion_suggestions = suggestions;
+  } else {
+    form.value.content[idArea].leader_discussion_suggestions = suggestions;
+  }
+}
 </script>
