@@ -1,7 +1,15 @@
 <template>
   <div>
-    <div class="flex items-center mb-2">
-      <Fa :icon="['fal', 'wand-sparkles']" class="text-primary mr-3 animate-pulse" /> Key Focus Areas
+    <div class="flex items-center mb-3">
+      <div class="mr-auto">
+        <div class="flex items-center font-semibold">
+          <Fa :icon="['fal', 'wand-sparkles']" class="text-primary mr-3 animate-pulse" /> Key Focus Areas
+        </div>
+      </div>
+
+      <!-- Edit and Action Buttons -->
+      <div>
+      </div>
     </div>
 
     <div>
@@ -18,19 +26,19 @@
 
             <div class="mb-6">
               <button class="capitalize bg-primary text-white py-2 px-4 rounded-full">
-                {{ focusArea1.area }}
+                {{ focusArea1?.area }}
               </button>
               <p class="text-gray-700 text-base italic mt-2">
-                {{ focusArea1.advice }}
+                {{ focusArea1?.advice }}
               </p>
             </div>
 
             <div>
               <button class="capitalize bg-primary text-white py-2 px-4 rounded-full">
-                {{ focusArea2.area }}
+                {{ focusArea2?.area }}
               </button>
               <p class="text-gray-700 text-base italic mt-2">
-                {{ focusArea2.advice }}
+                {{ focusArea2?.advice }}
               </p>
             </div>
           </div>
@@ -47,7 +55,8 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { computed, type PropType } from 'vue';
+import { ref, computed, type PropType } from 'vue';
+import { Button, Spinner } from 'flowbite-vue';
 import { Radar } from 'vue-chartjs'
 import {
   Chart as ChartJS,
@@ -85,6 +94,7 @@ const props = defineProps({
     type: Object as PropType<OneOnOneUser>
   },
 })
+
 
 // computed
 const focusAreaAiInsight = computed(() => {

@@ -7,29 +7,30 @@
           {{ label }}
         </div>
       </div>
-      <div class="flex-1 p-3">
+      <div class="flex-1 p-4">
         <!-- Overview -->
-        <InsightOverview v-show="view == 'AI Insights Overview'" :one-on-one="oneOnOne" :ai-insights="aiInsights" :oneOnOneUser="authOneOnOneUser" />
+        <InsightOverview v-show="view == 'AI Insights Overview'" :one-on-one="oneOnOne" :ai-insights="aiInsights"
+          :oneOnOneUser="authOneOnOneUser" />
 
         <!-- Emotional Reflection -->
-        <EmotionalReflection v-show="view == 'Emotional Reflection'" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
-          :oneOnOneUser="authOneOnOneUser" />
+        <EmotionalReflection v-show="view == 'Emotional Reflection'" :one-on-one="oneOnOne" :ai-insights="aiInsights"
+          :session="session" :oneOnOneUser="authOneOnOneUser" />
 
         <!-- Non-Violent Comm.-->
         <NvcGuide v-show="view == 'NVC Guide'" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
           :oneOnOneUser="authOneOnOneUser" />
 
         <!-- Individual OKRx Scoreboard.-->
-        <OkrxOverview v-show="view == 'OKRx Overview'" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
-          :oneOnOneUser="authOneOnOneUser" />
+        <OkrxOverview v-show="view == 'OKRx Overview'" :one-on-one="oneOnOne" :ai-insights="aiInsights"
+          :session="session" :oneOnOneUser="authOneOnOneUser" />
 
         <!-- Key focus areas.-->
-        <KeyFocusAreas v-show="view == 'Key Focus Areas'" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
-          :oneOnOneUser="authOneOnOneUser" />
+        <KeyFocusAreas v-show="view == 'Key Focus Areas'" :one-on-one="oneOnOne" :ai-insights="aiInsights"
+          :session="session" :oneOnOneUser="authOneOnOneUser" />
 
         <!-- Suggested Discussion Topics & Questions.-->
-        <SuggestedDiscussionTopics v-show="view == 'Suggested Discussions'" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
-          :oneOnOneUser="authOneOnOneUser" />
+        <SuggestedDiscussionTopics v-show="view == 'Suggested Discussions'" :one-on-one="oneOnOne"
+          :ai-insights="aiInsights" :session="session" :oneOnOneUser="authOneOnOneUser" />
       </div>
     </div>
     <LoaderPlaceholder v-else />

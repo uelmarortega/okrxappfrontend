@@ -1,5 +1,5 @@
 <template>
-  <div class="border-b py-5">
+  <div :class="{ 'border-b py-5': route.name === 'one_on_one.ai_powered.insights' }">
 
     <div class="flex items-center mb-3">
       <div class="mr-auto">
@@ -95,6 +95,7 @@
 // npm dependencies
 import { ref, computed, type PropType } from 'vue';
 import { Button, Spinner } from 'flowbite-vue';
+import { useRoute } from 'vue-router'
 
 // enums
 import AiInsightType from '@/enum/modules/ai/AiInsightType';
@@ -130,6 +131,7 @@ const props = defineProps({
   },
 })
 
+const route = useRoute()
 const isEditing = ref(false);
 const isSaving = ref(false);
 const form = ref<Form>(

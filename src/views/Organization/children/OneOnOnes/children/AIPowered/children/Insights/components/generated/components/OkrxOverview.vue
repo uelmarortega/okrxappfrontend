@@ -15,7 +15,11 @@
         </Button>
         <div v-if="isEditingOverall" class="flex space-x-2">
           <Button @click="cancelEditOverall" size="xs" color="light" class="rounded-md">Cancel</Button>
-          <Button @click="saveEditOverall" :disabled="!hasChanges" size="xs" color="default" class="rounded-md">Save</Button>
+          <Button @click="saveEditOverall" :disabled="!isChanged" size="xs" color="default" class="rounded-md"> <span
+              class="inline-flex items-center">
+              Save
+              <Spinner v-if="isSaving" class="ml-1" size="3" />
+            </span></Button>
         </div>
       </div>
     </div>
@@ -27,18 +31,10 @@
         </div>
 
         <div v-if="isEditingOverall || isEditing[ai_insight.content?.okrx_id]" class="text-base w-full">
-          <Textarea v-if="oneOnOneUser?.role == OneOnOneUserRole.Member"
-            rows="1"
-            debounce="500"
-            v-model="form[ai_insight.content?.okrx_id].team_member_insight"
-            autoResize
-          />
-          <Textarea v-else
-            rows="1"
-            debounce="500"
-            v-model="form[ai_insight.content?.okrx_id].leader_insight"
-            autoResize
-          />
+          <Textarea v-if="oneOnOneUser?.role == OneOnOneUserRole.Member" rows="1" debounce="500"
+            v-model="form[ai_insight.content?.okrx_id].team_member_insight" autoResize />
+          <Textarea v-else rows="1" debounce="500" v-model="form[ai_insight.content?.okrx_id].leader_insight"
+            autoResize />
         </div>
 
         <div v-else>
@@ -56,7 +52,7 @@
 <script lang="ts" setup>
 // npm dependencies
 import { ref, computed, type PropType } from 'vue';
-import { Button } from 'flowbite-vue';
+import { Button, Spinner } from 'flowbite-vue';
 
 // enums
 import AiInsightType from '@/enum/modules/ai/AiInsightType';
@@ -93,10 +89,10 @@ const props = defineProps({
   },
 })
 
-const isEditingOverall = ref(false); // Overall editing mode
+const isEditingOverall = ref(false);
 const isEditing = ref<Record<string, boolean>>({}); // Track individual insight editing states
+const isSaving = ref(false);
 
-// Form data for each ai_insight
 const form = ref<Record<string, any>>({});
 
 // Initialize form and isEditing for each ai_insight
@@ -117,17 +113,10 @@ const okrxAiInsights = computed(() => {
     });
 });
 
-// Track if form has changed for a specific insight
 const isChanged = (okrxId: string) => {
   return JSON.stringify(form.value[okrxId]) !== JSON.stringify(okrxAiInsights.value.find(insight => insight.content?.okrx_id === okrxId)?.content);
 };
 
-// Computed property to determine if any insights have changed
-const hasChanges = computed(() => {
-  return okrxAiInsights.value.some(insight => isChanged(insight.content?.okrx_id));
-});
-
-// Start editing all insights
 function startEditingOverall() {
   isEditingOverall.value = true;
 }
@@ -150,8 +139,10 @@ function cancelEditOverall() {
 
 // Save all edited insights
 function saveEditOverall() {
-  // Create an array to hold promises for the updates
+
+  // @ts-ignore
   const updatePromises = [];
+  isSaving.value = true
 
   okrxAiInsights.value.forEach(insight => {
     const okrxId = insight.content?.okrx_id;
@@ -166,31 +157,33 @@ function saveEditOverall() {
         type: insight.content?.type
       };
 
-      // Prepare the API request
       const contentString = JSON.stringify(updatedContent);
+
       const patchPromise = aiInsightStore().patch(insight.ai_insight_id, new Form({ content: contentString }))
         .then(() => {
-          isEditing.value[okrxId] = false; // Mark as no longer editing
+          setTimeout(() => {
+            isEditing.value[okrxId] = false;
+            isSaving.value = false
+          }, 500);
         })
         .catch(error => {
           console.error("Error saving insight:", error);
         });
 
-      updatePromises.push(patchPromise); // Add the promise to the array
+      updatePromises.push(patchPromise);
     }
   });
 
-  // Execute all update promises if any exist
+  // @ts-ignore
   Promise.all(updatePromises).then(() => {
     if (updatePromises.length > 0) {
       console.log('All changes saved successfully.');
     }
-    isEditingOverall.value = false; // Reset overall editing state
+    isEditingOverall.value = false;
   }).catch(error => {
     console.error("Error during batch update:", error);
   });
 
-  // If no changes detected, reset overall editing state
   if (updatePromises.length === 0) {
     isEditingOverall.value = false;
   }

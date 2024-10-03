@@ -1,16 +1,12 @@
 <template>
   <div class="flex flex-col" v-if="session">
+
+    <!-- for leader view only -->
+    <GeneratedModal ref="generatedModal" />
+
     <div class="flex items-center p-4 border-b">
       <div class="text-lg mr-auto">Pre-meeting Insights</div>
       <div class="flex">
-
-        <!-- MEMBER POV - Proceed to Session
-        FACILITATOR POV - Start the Session -->
-
-        <!-- MAKE SURE THIS WILL ENABLED IF MEETING TIME IS 0 AND
-        CHECK-IN WAS FILLED-IN -->
-
-        <!-- THIS SHOULD REDIRECT TO MAIN VIEW one_on_one.main -->
 
         <SessionButton v-if="authOneOnOneUser && session.meta?.pre_meeting_insight_status == 'completed'"
           :session="session" :oneOnOneUser="authOneOnOneUser" />
@@ -44,7 +40,7 @@
               <CheckIn v-if="session.meta?.pre_meeting_insight_status" :one-on-one="oneOnOne" :session="session" />
               <div class="text-center absolute-center" v-else-if="member?.user_id != authStore().user_id">
                 <div class="flex justify-center"><img class="mb-10"
-                    src="@/assets/images/1on1/ai_powered/waiting-for-check-in.svg" /></div>
+                    src="@/assets/images/1on1/ai_powered/waiting-for-check-in-completion.svg" /></div>
                 <div class="text-[30px] font-bold mb-3">Waiting for Check-in Completion</div>
                 <div class="text-md mb-5">
                   The Team Member has not yet completed their Check-in. Please allow time for its completion.
@@ -151,7 +147,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed, type PropType, onMounted } from 'vue'
+import { ref, computed, type PropType, onMounted, watch } from 'vue'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 
 
@@ -171,6 +167,7 @@ import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
 import { userStore } from '@/stores/user'
 import { sessionStore } from '@/stores/session/session'
+import { authStore } from '@/stores/auth'
 
 // common components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
@@ -181,7 +178,7 @@ import Okrxs from '@/views/Organization/children/OneOnOnes/children/Detail/child
 import Recap from './components/Recap/index.vue'
 import GeneratedInsights from './components/Generated/index.vue'
 import SessionButton from './components/SessionButton.vue'
-import { authStore } from '@/stores/auth'
+import GeneratedModal from './components/Generated/components/GeneratedModal.vue'
 
 const props = defineProps({
   oneOnOne: {
@@ -196,6 +193,7 @@ const props = defineProps({
 
 // refs
 const view = ref('check-in')
+const generatedModal = ref<InstanceType<typeof GeneratedModal>>()
 
 // computed
 const preMeetingInsightStatus = computed(() => props.session?.meta?.pre_meeting_insight_status)
@@ -222,5 +220,17 @@ function reload() {
 onMounted(() => {
   sessionStore().listen(props.oneOnOne.one_on_one_id, Model.OneOnOne)
 })
+
+// watcher for generated modal for leader only
+watch(
+  () => props.session?.meta?.pre_meeting_insight_status,
+  () => {
+    if (generatedModal.value && preMeetingInsightStatus.value == 'completed') {
+      if (member.value?.user_id != authStore().user_id) {
+        generatedModal.value.show()
+      }
+    }
+  }
+)
 
 </script>
