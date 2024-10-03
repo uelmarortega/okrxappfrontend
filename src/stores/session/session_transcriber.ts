@@ -14,6 +14,7 @@ import type { Session } from '@/types/Session/Session'
 import SessionRecordingStatus from '@/enum/modules/session/SessionRecordingStatus'
 import useSessionRecorderTimer from '@/composables/pinia/Session/useSessionRecorderTimer'
 import useTimer from '@/composables/utils/Timer/useTimer'
+import TimerStatus from '@/enum/modules/timer/TimerStatus'
 
 export const sessionTranscriberStore = defineStore('session_transcriber', () => {
   const currentSessionId = ref()
@@ -29,14 +30,14 @@ export const sessionTranscriberStore = defineStore('session_transcriber', () => 
   let last_spoken_timestamp = 0
 
   // computed
-  const recordingStatus = computed(() => {
+  const sessionStatus = computed(() => {
     let session: Session | undefined | null = sessionStore().currentSession
 
     if (currentSessionId.value) {
       session = sessionStore().entries.find((i) => i.session_id === currentSessionId.value)
     }
 
-    return session?.recording_status
+    return session?.status
   })
   const timer = computed(() => useSessionRecorderTimer().getTimer(currentSessionId.value))
 
@@ -63,7 +64,10 @@ export const sessionTranscriberStore = defineStore('session_transcriber', () => 
 
             mergeCurrentUserAudio()
 
-            recordingGroupName.value = timer.value ? useTimer().getTotalTimeRun(timer.value) + '-' + new Date().getTime() : ''
+            recordingGroupName.value =
+              timer.value?.status == TimerStatus.InProgress
+                ? useTimer().getTotalTimeRun(timer.value) + '-' + new Date().getTime()
+                : 'undefined-' + new Date().getTime()
             recorder.value = createRecorder(merger.value.result)
             recorder.value.startRecording().then(() => {
               resolve()
@@ -81,9 +85,10 @@ export const sessionTranscriberStore = defineStore('session_transcriber', () => 
                     (recording_interval_in_seconds + 1) * 1000
 
                 if (!should_upload_chunk) {
-                  recordingGroupName.value = timer.value
-                    ? useTimer().getTotalTimeRun(timer.value) + '-' + new Date().getTime()
-                    : ''
+                  recordingGroupName.value =
+                    timer.value?.status == TimerStatus.InProgress
+                      ? useTimer().getTotalTimeRun(timer.value) + '-' + new Date().getTime()
+                      : 'undefined-' + new Date().getTime()
                 }
 
                 recorder.value?.stopRecording().then(async () => {
@@ -129,7 +134,7 @@ export const sessionTranscriberStore = defineStore('session_transcriber', () => 
 
           if (
             recordingChunks.value.length == 0 &&
-            recordingStatus.value != SessionRecordingStatus.Recording
+            sessionStatus.value != SessionStatus.InProgress
           ) {
             clearInterval(uploadInterval.value)
             recorder.value = null
@@ -186,7 +191,10 @@ export const sessionTranscriberStore = defineStore('session_transcriber', () => 
         new Date().getTime() - last_spoken_timestamp <= (recording_interval_in_seconds + 1) * 1000
 
       if (!should_upload_chunk) {
-        recordingGroupName.value = timer.value ? useTimer().getTotalTimeRun(timer.value) : ''
+        recordingGroupName.value =
+          timer.value?.status == TimerStatus.InProgress
+            ? useTimer().getTotalTimeRun(timer.value) + '-' + new Date().getTime()
+            : 'undefined-' + new Date().getTime()
       }
 
       recorder.value.stopRecording().then(async () => {

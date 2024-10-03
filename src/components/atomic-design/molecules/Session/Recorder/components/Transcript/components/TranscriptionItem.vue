@@ -47,7 +47,7 @@
             <div class="text-ellipsis whitespace-nowrap overflow-hidden">{{ modularizedMatchedMacroLabel }}</div>
           </div>
         </div>
-        <div class="interval text-primary text-base font-semibold cursor-pointer pt-1"
+        <div v-if="typeof transcription.playback_timestamp == 'number'" class="interval text-primary text-base font-semibold cursor-pointer pt-1"
           @click="redirectDuration(transcription.playback_timestamp)"
           v-tippy="`Skip to ${useDateFormatter().convertSecondsToMinutes(transcription.playback_timestamp)}`">
           <!-- checked the timing not the start but end -->
@@ -114,7 +114,7 @@ import Vote from '@/components/atomic-design/atoms/icons/retrospective/vote.vue'
 
 interface Transcript {
   timestamp: number;
-  playback_timestamp: number;
+  playback_timestamp: number|string;
   start: number;
   end: number;
   user_id: number;
