@@ -70,7 +70,7 @@
 
             </div>
             <Okrxs :one-on-one="oneOnOne" v-else-if="view == 'scoreboard'" />
-            <Recap :one-on-one="oneOnOne" v-else-if="view == 'recap'" />
+            <SessionRecap :one-on-one="oneOnOne" v-else-if="view == 'recap'" />
           </PerfectScrollbar>
         </div>
       </div>
@@ -175,7 +175,7 @@ import CheckIn from '@/views/Organization/children/OneOnOnes/children/Detail/chi
 import Okrxs from '@/views/Organization/children/OneOnOnes/children/Detail/children/Okrxs/index.vue'
 
 // relative components
-import Recap from './components/Recap/index.vue'
+import SessionRecap from './components/SessionRecap/index.vue'
 import GeneratedInsights from './components/Generated/index.vue'
 import SessionButton from './components/SessionButton.vue'
 import GeneratedModal from './components/Generated/components/GeneratedModal.vue'

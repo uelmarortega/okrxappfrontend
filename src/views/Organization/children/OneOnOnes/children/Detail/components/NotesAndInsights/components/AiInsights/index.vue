@@ -54,12 +54,12 @@ import { authStore } from '@/stores/auth';
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue';
 
 // relative components
-import InsightOverview from '../../../../../AIPowered/children/Insights/components/generated/components/InsightOverview.vue';
-import EmotionalReflection from '../../../../../AIPowered/children/Insights/components/generated/components/EmotionalReflection.vue';
-import NvcGuide from '../../../../../AIPowered/children/Insights/components/generated/components/NvcGuide.vue';
-import OkrxOverview from '../../../../../AIPowered/children/Insights/components/generated/components/OkrxOverview.vue';
-import KeyFocusAreas from '../../../../../AIPowered/children/Insights/components/generated/components/KeyFocusAreas/index.vue';
-import SuggestedDiscussionTopics from '../../../../../AIPowered/children/Insights/components/generated/components/SuggestedDiscussionTopics/index.vue';
+import InsightOverview from '../../../../../AIPowered/children/Insights/components/Generated/components/InsightOverview.vue';
+import EmotionalReflection from '../../../../../AIPowered/children/Insights/components/Generated/components/EmotionalReflection.vue';
+import NvcGuide from '../../../../../AIPowered/children/Insights/components/Generated/components/NvcGuide.vue';
+import OkrxOverview from '../../../../../AIPowered/children/Insights/components/Generated/components/OkrxOverview.vue';
+import KeyFocusAreas from '../../../../../AIPowered/children/Insights/components/Generated/components/KeyFocusAreas/index.vue';
+import SuggestedDiscussionTopics from '../../../../../AIPowered/children/Insights/components/Generated/components/SuggestedDiscussionTopics/index.vue';
 
 const props = defineProps({
   oneOnOne: {
