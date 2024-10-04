@@ -109,7 +109,7 @@
 
 
             <!-- generated insights -->
-            <GeneratedInsights :one-on-one="oneOnOne" :session="session" />
+            <Generated :one-on-one="oneOnOne" :session="session" />
 
           </div>
         </PerfectScrollbar>
@@ -176,7 +176,7 @@ import Okrxs from '@/views/Organization/children/OneOnOnes/children/Detail/child
 
 // relative components
 import SessionRecap from './components/SessionRecap/index.vue'
-import GeneratedInsights from './components/Generated/index.vue'
+import Generated from './components/Generated/index.vue'
 import SessionButton from './components/SessionButton.vue'
 import GeneratedModal from './components/Generated/components/GeneratedModal.vue'
 
