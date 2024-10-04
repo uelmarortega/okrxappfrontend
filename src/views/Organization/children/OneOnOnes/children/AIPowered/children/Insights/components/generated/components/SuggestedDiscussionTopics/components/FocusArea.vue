@@ -21,9 +21,10 @@
       <li>
         <div class="font-bold">AI-Suggested Questions</div>
         <ol class="list-disc pl-10" v-if="isEditing">
+          <!-- @vue-ignore -->
           <li v-for="(discussion, index) in currentSuggestionsInput" :key="index">
             <Textarea rows="1" debounce="500" v-model="currentSuggestionsInput[index]" class="mt-1"
-              @change="updateSuggestions(index)" />
+              @change="updateSuggestions" />
           </li>
         </ol>
         <ol class="list-disc pl-10" v-else>

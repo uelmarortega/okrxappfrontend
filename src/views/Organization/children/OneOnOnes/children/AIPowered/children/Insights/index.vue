@@ -85,21 +85,21 @@
               <div class="flex items-center text-md mb-2">
                 <Fa :icon="['fas', 'sparkles']" class="text-primary mr-3" />
                 Pre-Meeting Insights for {{
-    userMember?.profile?.full_name
-  }} -
+                  userMember?.profile?.full_name
+                }} -
                 {{ userMember?.profile?.role }}
 
                 <div class="flex ml-3 space-x-1">
                   <UserAvatar v-if="userLeader" :id="userLeader?.user_id"
                     class="rounded-full hover:ring-2 hover:ring-green-300" :size="32" :user="userLeader" v-tippy="{
-    content: `<span class='capitalize text-sm'>${userLeader?.profile?.full_name} </br>(${userLeader?.profile?.role ? userLeader?.profile.role : 'Unassigned'}) </span>`,
-    placement: 'top'
-  }" />
+                      content: `<span class='capitalize text-sm'>${userLeader?.profile?.full_name} </br>(${userLeader?.profile?.role ? userLeader?.profile.role : 'Unassigned'}) </span>`,
+                      placement: 'top'
+                    }" />
                   <UserAvatar v-if="userMember" :id="userMember?.user_id"
                     class="rounded-full hover:ring-2 hover:ring-green-300" :size="32" :user="userMember" v-tippy="{
-    content: `<span class='capitalize text-sm'>${userMember?.profile?.full_name} </br>(${userMember?.profile?.role ? userMember?.profile.role : 'Unassigned'}) </span>`,
-    placement: 'top'
-  }" />
+                      content: `<span class='capitalize text-sm'>${userMember?.profile?.full_name} </br>(${userMember?.profile?.role ? userMember?.profile.role : 'Unassigned'}) </span>`,
+                      placement: 'top'
+                    }" />
                 </div>
               </div>
               <span class="text-primary font-semibold text-base bg-blue-100 p-1 px-2 rounded">
