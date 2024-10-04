@@ -1,4 +1,6 @@
 enum AiInsightType {
+  SessionSummary = 'session-summary',
+
   LeaderOverView = 'leader-overview',
   LeaderEmotionalReflection = 'leader-emotional-reflection',
   LeaderNVC = 'leader-nvc',

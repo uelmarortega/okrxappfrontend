@@ -2,8 +2,11 @@
 
   <div class="container">
     <!-- video playback -->
-    <VideoPlayback :videoUrl="session?.video_recording_url" :session="session" :is-modal="isModal"
+    <VideoPlayback v-if="session.recording_status == SessionRecordingStatus.Completed" :videoUrl="session?.video_recording_url" :session="session" :is-modal="isModal"
       :start-time="startTimeDuration" />
+    <div class="bg-gray-200 p-3 rounded text-center text-gray-500">
+      No Playback Video Available
+    </div>
 
     <!-- menu -->
     <div class="line-nav flex border-b relative my-5">
@@ -42,52 +45,58 @@
     </div>
 
     <div v-else>
-      <div class="bg-amber-100 p-4 rounded">
-        <div class="flex">
-          <div class="mr-3">
-            <Fa :icon="['fal', 'triangle-exclamation']" class="text-amber-500" />
-          </div>
-          <div>
-            <div class="text-amber-900 font-semibold mb-4">
-              Disclaimer: Session Recorder and Transcription Feature (Beta)
-            </div>
-            <div class="text-amber-700">
-              Thank you for using our Session Recorder and Transcription feature, currently in its beta phase. Please
-              note
-              that as this feature is still under development, you may experience the following issues:
-              <span v-if="!isShowMore" class="underline font-semibold cursor-pointer" @click="isShowMore = true">see
-                more</span>
-
-              <div v-if="isShowMore" class="mt-4">
-                <ol style="list-style: initial; margin: initial; padding: initial;">
-                  <li><b>Transcript Accuracy</b>: The transcript generated may not be fully accurate, especially when
-                    dealing with specialized jargon, diverse accents, or challenging audio conditions.</li>
-                  <li><b>Timestamp Discrepancies</b>: There may be inconsistencies between playback timestamps and the
-                    corresponding transcript timestamps.
-                  </li>
-                  <li><b>Language Limitations</b>: Transcriptions may be incorrect or unavailable for portions of the
-                    session conducted in languages other than English, such as Bisaya or Tagalog.</li>
-                </ol>
-
-                <div class="mt-4">
-                  We appreciate your understanding as we continue to improve this feature. Your feedback is invaluable
-                  in
-                  helping us enhance its performance and reliability.
-                  <span class="underline font-semibold cursor-pointer" @click="isShowMore = false">see less</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
       <div v-if="isFetchingSession" class="pt-5 w-full">
         <LoaderPlaceholder />
       </div>
 
       <div v-else>
-        <!-- transcript -->
-        <Transcript :session="session" v-if="view === 'transcript'" @start-duration="redirectDuration" />
+        <div v-if="view === 'transcript'">
+          <div class="bg-amber-100 p-4 rounded">
+            <div class="flex">
+              <div class="mr-3">
+                <Fa :icon="['fal', 'triangle-exclamation']" class="text-amber-500" />
+              </div>
+              <div>
+                <div class="text-amber-900 font-semibold mb-4">
+                  Disclaimer: Transcription Feature (Beta)
+                </div>
+                <div class="text-amber-700">
+                  Thank you for using our Transcription feature, currently in its beta phase. Please
+                  note
+                  that as this feature is still under development, you may experience the following issues:
+                  <span v-if="!isShowMore" class="underline font-semibold cursor-pointer" @click="isShowMore = true">see
+                    more</span>
+
+                  <div v-if="isShowMore" class="mt-4">
+                    <ol style="list-style: initial; margin: initial; padding: initial;">
+                      <li><b>Transcript Accuracy</b>: The transcript generated may not be fully accurate, especially when
+                        dealing with specialized jargon, diverse accents, or challenging audio conditions.</li>
+                      <li><b>Timestamp Discrepancies</b>: There may be inconsistencies between playback timestamps and the
+                        corresponding transcript timestamps.
+                      </li>
+                      <li><b>Language Limitations</b>: Transcriptions may be incorrect or unavailable for portions of the
+                        session conducted in languages other than English, such as Bisaya or Tagalog.</li>
+                    </ol>
+
+                    <div class="mt-4">
+                      We appreciate your understanding as we continue to improve this feature. Your feedback is invaluable
+                      in
+                      helping us enhance its performance and reliability.
+                      <span class="underline font-semibold cursor-pointer" @click="isShowMore = false">see less</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- transcript -->
+
+          <Transcript :session="session" @start-duration="redirectDuration" />
+        </div>
+        <div v-else-if="view === 'summary'">
+          <!-- summary -->
+          <Summary :session="session" />
+        </div>
       </div>
     </div>
   </div>
@@ -100,14 +109,20 @@ import { ref, type PropType, onMounted, watch } from 'vue'
 // types
 import type { Session } from '@/types/Session/Session'
 
+// stores
+import { sessionAttendanceStore } from '@/stores/session/session_attendance'
+
 // enums
 import TranscriptionStatus from '@/enum/modules/session/TranscriptionStatus'
+
+// common components
+import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
 
 // relative components
 import VideoPlayback from './components/VideoPlayback.vue'
 import Transcript from './components/Transcript/index.vue'
-import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
-import { sessionAttendanceStore } from '@/stores/session/session_attendance'
+import Summary from './components/Summary/index.vue'
+import SessionRecordingStatus from '@/enum/modules/session/SessionRecordingStatus'
 
 const props = defineProps({
   session: {
@@ -121,9 +136,9 @@ const props = defineProps({
 
 const isShowMore = ref(false)
 const isFetchingSession = ref(true)
-const view = ref('transcript')
+const view = ref('summary')
 const navItems = [
-  // { label: 'Summary', view: 'summary', icon: ['fas', 'sparkles'], },
+  { label: 'Summary', view: 'summary', icon: ['fas', 'sparkles'], },
   { label: 'Transcript', view: 'transcript', icon: ['fas', 'message-lines'], },
   // { label: 'Notes', view: 'notes', icon: ['fas', 'notes'], },
 ]

@@ -16,7 +16,7 @@
     <AiInsights class="flex-1" v-if="session && session?.meta?.pre_meeting_insight_status == 'completed'"
       :oneOnOne="oneOnOne" :session="session" v-show="view == 'insights'" />
 
-    <!-- no insights  placeholder -->
+    <!-- no insights placeholder -->
     <div class="flex-1" v-if="session && !session?.meta?.pre_meeting_insight_status" v-show="view == 'insights'">
       <div
         class="text-2xl bg-white min-h-[200px] h-full border rounded-b relative flex flex-col items-center justify-center">

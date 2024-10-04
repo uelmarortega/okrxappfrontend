@@ -124,7 +124,6 @@ import SessionRecorderModal from '@/components/atomic-design/organisms/RecorderM
 import Macros from './components/Macros/index.vue'
 import ParticipantsVideoFeed from './components/ParticipantsVideoFeed/index.vue'
 import Observers from './components/Observers/index.vue'
-import Notes from './components/Notes/index.vue'
 import DateNavigation from './components/DateNavigation/index.vue'
 import SessionControls from './components/SessionControls.vue'
 import Popover from './components/Export/index.vue'
