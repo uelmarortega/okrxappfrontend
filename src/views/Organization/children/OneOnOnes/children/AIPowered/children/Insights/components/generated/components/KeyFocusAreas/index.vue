@@ -273,7 +273,6 @@ function saveEdit() {
   if (focusAreaAiInsight.value) {
     isSaving.value = true
 
-
     const updatedData = {
       ...content.value, //getting the original data
       focus_area_1: {

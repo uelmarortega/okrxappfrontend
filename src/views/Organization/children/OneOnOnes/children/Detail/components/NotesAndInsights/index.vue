@@ -15,6 +15,22 @@
     <Notes class="flex-1" :one-on-one="oneOnOne" :session="session" v-show="view == 'notes'" />
     <AiInsights class="flex-1" v-if="session && session?.meta?.pre_meeting_insight_status == 'completed'"
       :oneOnOne="oneOnOne" :session="session" v-show="view == 'insights'" />
+
+    <!-- no insights  placeholder -->
+    <div class="flex-1" v-if="session && !session?.meta?.pre_meeting_insight_status" v-show="view == 'insights'">
+      <div
+        class="text-2xl bg-white min-h-[200px] h-full border rounded-b relative flex flex-col items-center justify-center">
+        <div class="text-center mb-3 text-gray-500">
+          <Fa :icon="['fas', 'sparkles']" />
+        </div>
+        <div class="text-center">
+          Pre-Meeting Insights Unavailable
+          <div class="text-sm text-gray-500">
+            The Pre-Meeting Insights for this session are currently unavailable, or no insights were generated.
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 <script lang="ts" setup>

@@ -15,24 +15,28 @@
         </Button>
         <div v-if="isEditing" class="flex space-x-2">
           <Button @click="cancelEdit" size="xs" color="light" class="rounded-md">Cancel</Button>
-          <Button @click="saveEdit" :disabled="!isChanged" size="xs" color="default" class="rounded-md"> <span
-              class="inline-flex items-center">
+          <Button @click="saveEdit" :disabled="!isChanged" size="xs" color="default" class="rounded-md">
+            <span class="inline-flex items-center">
               Save
               <Spinner v-if="isSaving" class="ml-1" size="3" />
-            </span></Button>
+            </span>
+          </Button>
         </div>
       </div>
     </div>
 
+    <!-- FocusArea Components for focus_area_1 and focus_area_2 -->
+    <FocusArea v-if="focusArea1" :form="form" :focus-area="focusArea1" :identifier-area="'focus_area_1'"
+      :oneOnOneUser="oneOnOneUser" :is-editing="isEditing" @updateInsight="updateFocusAreaInsight"
+      @updateSuggestions="updateFocusAreaSuggestions" />
 
-    <FocusArea v-if="focusArea1" :focus-area="focusArea1" :identifier-area="'focus_area_1'" :oneOnOneUser="oneOnOneUser"
-      :is-editing="isEditing" @updateInsight="updateInsight" @updateSuggestions="updateSuggestions" />
-
-    <FocusArea v-if="focusArea2" :focus-area="focusArea2" :identifier-area="'focus_area_2'" :oneOnOneUser="oneOnOneUser"
-      :is-editing="isEditing" @updateInsight="updateInsight" @updateSuggestions="updateSuggestions" />
-
+    <FocusArea v-if="focusArea2" :form="form" :focus-area="focusArea2" :identifier-area="'focus_area_2'"
+      :oneOnOneUser="oneOnOneUser" :is-editing="isEditing" @updateInsight="updateFocusAreaInsight"
+      @updateSuggestions="updateFocusAreaSuggestions" />
   </div>
 </template>
+
+
 <script lang="ts" setup>
 // npm dependencies
 import { ref, computed, type PropType } from 'vue';
@@ -47,6 +51,9 @@ import type { AiInsight } from '@/types/AI/AiInsight';
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne';
 import type { Session } from '@/types/Session/Session';
 import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser';
+
+// store
+import { aiInsightStore } from '@/stores/ai/ai_insight';
 
 // relative components
 import FocusArea from './components/FocusArea.vue'
@@ -77,14 +84,14 @@ const form = ref<Form>(
       focus_area_1: {
         team_member_insight: null,
         leader_insight: null,
-        team_member_discussion_suggestions: null,
-        leader_discussion_suggestions: null,
+        team_member_discussion_suggestions: [],
+        leader_discussion_suggestions: [],
       },
       focus_area_2: {
         team_member_insight: null,
         leader_insight: null,
-        team_member_discussion_suggestions: null,
-        leader_discussion_suggestions: null,
+        team_member_discussion_suggestions: [],
+        leader_discussion_suggestions: [],
       },
     }
   })
@@ -93,74 +100,120 @@ const originalContent = ref({
   focus_area_1: {
     team_member_insight: null,
     leader_insight: null,
-    team_member_discussion_suggestions: null,
-    leader_discussion_suggestions: null,
+    team_member_discussion_suggestions: [],
+    leader_discussion_suggestions: [],
   },
   focus_area_2: {
     team_member_insight: null,
     leader_insight: null,
-    team_member_discussion_suggestions: null,
-    leader_discussion_suggestions: null,
+    team_member_discussion_suggestions: [],
+    leader_discussion_suggestions: [],
   },
 });
 
-
-// computed
+// computed properties to check if form has changed
 const isChanged = computed(() => {
   return JSON.stringify(form.value.content) !== JSON.stringify(originalContent.value);
 });
 
-
+// computed properties to fetch AI insights and content
 const aiInsight = computed(() => {
-  return props.aiInsights.find(i => i.type == AiInsightType.FocusArea)
-})
+  return props.aiInsights.find(i => i.type == AiInsightType.FocusArea);
+});
 const insightContent = computed(() => {
-  return aiInsight.value?.content ? JSON.parse(aiInsight.value.content) : null
-})
+  return aiInsight.value?.content ? JSON.parse(aiInsight.value.content) : null;
+});
 const focusArea1 = computed(() => {
-  return insightContent.value?.focus_area_1
-})
+  return insightContent.value?.focus_area_1;
+});
 const focusArea2 = computed(() => {
-  return insightContent.value?.focus_area_2
-})
+  return insightContent.value?.focus_area_2;
+});
 
 
-// functions
 function startEditing() {
+  // Check if there's any insight content to copy
+  if (insightContent.value) {
+    // Deep copy the content from insightContent to form
+    form.value.content.focus_area_1.team_member_insight = focusArea1.value.team_member_insight;
+    form.value.content.focus_area_1.leader_insight = focusArea1.value.leader_insight;
+    form.value.content.focus_area_1.team_member_discussion_suggestions = focusArea1.value.team_member_discussion_suggestions;
+    form.value.content.focus_area_1.leader_discussion_suggestions = focusArea1.value.leader_discussion_suggestions;
+
+    form.value.content.focus_area_2.team_member_insight = focusArea2.value.team_member_insight;
+    form.value.content.focus_area_2.leader_insight = focusArea2.value.leader_insight;
+    form.value.content.focus_area_2.team_member_discussion_suggestions = focusArea2.value.team_member_discussion_suggestions;
+    form.value.content.focus_area_2.leader_discussion_suggestions = focusArea2.value.leader_discussion_suggestions;
+
+    // Deep copy to originalContent for reference
+    originalContent.value = JSON.parse(JSON.stringify(form.value.content));
+  }
+
   isEditing.value = true;
+}
+
+function updateFocusAreaInsight(identifierArea: string, insight: string) {
+  if (props.oneOnOneUser?.role === OneOnOneUserRole.Member) {
+    form.value.content[identifierArea].team_member_insight = insight;
+  } else {
+    form.value.content[identifierArea].leader_insight = insight;
+  }
+}
+
+function updateFocusAreaSuggestions(identifierArea: string, suggestion: string) {
+  if (props.oneOnOneUser?.role === OneOnOneUserRole.Member) {
+    form.value.content[identifierArea].team_member_discussion_suggestions = suggestion;
+  } else {
+    form.value.content[identifierArea].leader_discussion_suggestions = suggestion;
+  }
 }
 
 function cancelEdit() {
   // Revert changes
-  form.value.content = { ...originalContent.value };
+  form.value.content = JSON.parse(JSON.stringify(originalContent.value));
   isEditing.value = false;
 }
-function saveEdit() { }
 
+function saveEdit() {
 
+  if (aiInsight.value) {
+    isSaving.value = true
 
-// Function to update insight in the form
-function updateInsight({ idArea, insight, role }) {
+    const updatedData = {
+      ...insightContent.value, //getting the original data
+      focus_area_1: {
+        ...focusArea1?.value,
+        team_member_insight: form.value.content.focus_area_1.team_member_insight,
+        leader_insight: form.value.content.focus_area_1.leader_insight,
+        team_member_discussion_suggestions: form.value.content.focus_area_1.team_member_discussion_suggestions,
+        leader_discussion_suggestions: form.value.content.focus_area_1.leader_discussion_suggestions,
+      },
+      focus_area_2: {
+        ...focusArea2?.value,
+        team_member_insight: form.value.content.focus_area_2.team_member_insight,
+        leader_insight: form.value.content.focus_area_2.leader_insight,
+        team_member_discussion_suggestions: form.value.content.focus_area_2.team_member_discussion_suggestions,
+        leader_discussion_suggestions: form.value.content.focus_area_2.leader_discussion_suggestions,
+      }
+    };
 
-  console.log("insight::", { idArea, insight, role })
+    const contentString = JSON.stringify(updatedData)
+    //re-init form due to stringify
+    const concatenation = ref<Form>(
+      new Form({
+        content: contentString
+      })
+    )
 
-  if (role === OneOnOneUserRole.Member) {
-    form.value.content[idArea].team_member_insight = insight;
-  } else {
-    form.value.content[idArea].leader_insight = insight;
-  }
-}
+    aiInsightStore().patch(aiInsight.value.ai_insight_id, concatenation.value)
+      .then(() => {
+        originalContent.value = { ...form.value.content };
 
-// Function to update suggestions in the form
-function updateSuggestions({ idArea, suggestions, role }) {
-
-
-  console.log("suggestion::", { idArea, insight, role })
-
-  if (role === OneOnOneUserRole.Member) {
-    form.value.content[idArea].team_member_discussion_suggestions = suggestions;
-  } else {
-    form.value.content[idArea].leader_discussion_suggestions = suggestions;
+        setTimeout(() => {
+          isEditing.value = false;
+          isSaving.value = false
+        }, 500);
+      });
   }
 }
 </script>

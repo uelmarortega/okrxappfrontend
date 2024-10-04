@@ -12,7 +12,7 @@
       <li class="mb-3">
         <span class="font-bold">Insight:</span>
         <div v-if="isEditing">
-          <Textarea rows="1" debounce="500" v-model="currentInsight" class="mt-1" @input="handleInsightChange" />
+          <Textarea rows="1" debounce="500" @change="updateInsight" v-model="currentInsightInput" class="mt-1" />
         </div>
         <span v-else class="ml-1">
           {{ focusAreaInsight }}
@@ -20,13 +20,15 @@
       </li>
       <li>
         <div class="font-bold">AI-Suggested Questions</div>
-        <ol class="list-disc pl-10">
+        <ol class="list-disc pl-10" v-if="isEditing">
+          <li v-for="(discussion, index) in currentSuggestionsInput" :key="index">
+            <Textarea rows="1" debounce="500" v-model="currentSuggestionsInput[index]" class="mt-1"
+              @change="updateSuggestions(index)" />
+          </li>
+        </ol>
+        <ol class="list-disc pl-10" v-else>
           <li v-for="(discussion, index) in focusAreaDiscussionSuggestions" :key="index">
-            <div v-if="isEditing">
-              <Textarea rows="1" debounce="500" v-model="currentSuggestions[index]" class="mt-1"
-                @input="handleSuggestionsChange(index)" />
-            </div>
-            <div v-else>
+            <div>
               {{ discussion }}
             </div>
           </li>
@@ -58,66 +60,81 @@ const props = defineProps({
     type: Object as PropType<OneOnOneUser>,
   },
   isEditing: {
-    type: Boolean
+    type: Boolean,
+    default: false
   },
   identifierArea: {
-    type: String
+    type: String,
+  },
+  form: {
+    type: Object,
+    required: true
   }
-})
+});
 
 interface FocusArea {
-  area: string
-  advice: string
-  team_member_insight: string
-  leader_insight: string
-  team_member_discussion_suggestions: string[]
-  leader_discussion_suggestions: string[]
+  area: string;
+  advice: string;
+  team_member_insight: string;
+  leader_insight: string;
+  team_member_discussion_suggestions: string[];
+  leader_discussion_suggestions: string[];
 }
 
-// computed
-// lowercase prop
-const area = computed(() => props.focusArea?.area.toLowerCase())
+const emit = defineEmits(['updateInsight', 'updateSuggestions']);
+
+// Computed Properties
+const area = computed(() => props.focusArea?.area.toLowerCase());
 
 const focusAreaInsight = computed(() => {
-  return props.oneOnOneUser?.role == OneOnOneUserRole.Member ? props.focusArea.team_member_insight : props.focusArea.leader_insight;
+  return props.oneOnOneUser?.role === OneOnOneUserRole.Member
+    ? props.focusArea.team_member_insight
+    : props.focusArea.leader_insight;
 });
 
 const focusAreaDiscussionSuggestions = computed(() => {
-  return props.oneOnOneUser?.role === OneOnOneUserRole.Member ? props.focusArea.team_member_discussion_suggestions : props.focusArea.leader_discussion_suggestions;
+  if (props.oneOnOneUser?.role == OneOnOneUserRole.Member) {
+    return props.focusArea.team_member_discussion_suggestions;
+  } else {
+    return props.focusArea.leader_discussion_suggestions;
+  }
 });
 
-// Create a reactive reference for the current insight and suggestions
-const currentInsight = ref(focusAreaInsight.value)
-const currentSuggestions = ref([...props.focusArea.team_member_discussion_suggestions]);
+// Editing and Updating Logic
+const currentInsight = computed(() => {
+  return props.oneOnOneUser?.role === OneOnOneUserRole.Member
+    ? props.form.content[`${props.identifierArea}`].team_member_insight
+    : props.form.content[`${props.identifierArea}`].leader_insight;
+});
 
+const currentSuggestions = computed(() => {
+  return props.oneOnOneUser?.role === OneOnOneUserRole.Member
+    ? props.form.content[`${props.identifierArea}`].team_member_discussion_suggestions
+    : props.form.content[`${props.identifierArea}`].leader_discussion_suggestions;
+});
 
-// Emit changes when the insights or suggestions are updated
-const emit = defineEmits(['updateInsight', 'updateSuggestions']);
+const currentInsightInput = ref(currentInsight.value); // Editable input
+const currentSuggestionsInput = ref(currentSuggestions.value.slice()); // Editable input
 
-// Watch for changes in current insight and emit them
+// Emit methods
+// Emit changes to the parent component
+function updateInsight() {
+  console.log("update insight:::", currentInsightInput.value)
+  emit('updateInsight', props.identifierArea, currentInsightInput.value);
+}
+
+function updateSuggestions() {
+  console.log("update suggestion:::", currentSuggestionsInput.value)
+  emit('updateSuggestions', props.identifierArea, currentSuggestionsInput.value);
+}
+
+// Watch for updates from the parent
 watch(currentInsight, (newVal) => {
-  emit('updateInsight', {
-    idArea: props.identifierArea,
-    insight: newVal,
-    role: props.oneOnOneUser?.role
-  });
+  currentInsightInput.value = newVal;
 });
 
 watch(currentSuggestions, (newVal) => {
-  emit('updateSuggestions', {
-    idArea: props.identifierArea,
-    suggestions: newVal,
-    role: props.oneOnOneUser?.role
-  });
+  currentSuggestionsInput.value = newVal.slice();
 });
 
-// Handle input changes for insight
-function handleInsightChange() {
-  currentInsight.value = currentInsight.value; // Trigger the watcher
-}
-
-// Handle input changes for suggestions
-function handleSuggestionsChange(index: number) {
-  currentSuggestions.value[index] = currentSuggestions.value[index]; // Trigger the watcher
-}
 </script>
