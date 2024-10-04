@@ -138,7 +138,7 @@ const props = defineProps({
   },
   sessionMacro: {
     type: Array as PropType<MacroEvent[]>,
-    required: true,
+    default: () => ([]),
   },
   selectedOptions: {
     type: Array,
@@ -190,7 +190,7 @@ const matchedMacro = computed(() => {
   const transcriptTimestampMs = props.transcription.timestamp;
 
   return props.sessionMacro
-    ?.find(macro => macro.timestamp <= transcriptTimestampMs)?.macro || props.sessionMacro[0]?.macro
+    ?.find(macro => macro.timestamp <= transcriptTimestampMs)?.macro || (props.sessionMacro ? props.sessionMacro[0]?.macro : null)
 });
 
 // Computed property: Pure, without side effects

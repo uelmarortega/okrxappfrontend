@@ -18,7 +18,7 @@
             class="px-2 py-[0.5rem] text-[.7rem] text-gray-800 border border-gray-300 bg-white rounded-md"
             :class="'w-[180px]'">
             <div class="flex justify-between">
-              <div class="capitalize">Task Priorities</div>
+              <div class="capitalize">Filter</div>
               <div class="ml-[10px]">
                 <Fa :icon="['fal', 'chevron-down']" />
               </div>
