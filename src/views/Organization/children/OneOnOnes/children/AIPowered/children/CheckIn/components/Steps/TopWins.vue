@@ -91,12 +91,12 @@ function mergeWins(data: { value: string, order: number }) {
 
   let win = form.value.meta?.top_wins?.find((wins: any) => wins.order === data.order)
 
-  if (win) {
-    return form.value.meta.top_wins.map((wins: any) => {
-      if (wins.order === data.order) {
-        return win
+    if (win) {
+    return form.value.meta.top_wins.map((_win: any) => {
+      if (_win.order === data.order) {
+        return data
       }
-      return wins
+      return _win
     })
   } else {
     return [...form.value.meta.top_wins, data]
