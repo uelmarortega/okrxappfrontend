@@ -8,7 +8,11 @@
           <div class="progress-row md:pl-5 sm:mb-2">
             <div class="text-md font-semibold">All Time</div>
             <div class="text-md font-semibold">Completion Rate</div>
-            <div class="text-5xl font-semibold" :class="`${cssClass}`">{{ completionRate }}%</div>
+
+            <div v-if="!completionRate" class="mt-4">
+              <Spinner size="8" />
+            </div>
+            <div v-else class="text-5xl font-semibold" :class="`${cssClass}`">{{ completionRate }}%</div>
           </div>
 
           <div class="flex flex-col items-center">
@@ -73,6 +77,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { ref, computed, type PropType, onMounted, watch } from 'vue';
+import { Spinner } from 'flowbite-vue'
 import { Doughnut } from 'vue-chartjs'
 import {
   Chart as ChartJS,

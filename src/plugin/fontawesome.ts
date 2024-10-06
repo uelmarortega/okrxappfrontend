@@ -246,6 +246,7 @@ import {
   faSeedling as faSeedlingSolid,
   faBriefcase as faBriefcaseSolid,
   faHeartCircleCheck as faHeartCircleCheckSolid,
+  faCommentDots as faCommentDotsSolid,
   faKey as faKeySolid,
 } from '@fortawesome/pro-solid-svg-icons'
 
@@ -518,6 +519,8 @@ library.add(
   faSeedlingSolid,
   faBriefcaseSolid,
   faHeartCircleCheckSolid,
+  faCommentDotsSolid,
+  faCommentDots,
   faKeySolid,
 )
 

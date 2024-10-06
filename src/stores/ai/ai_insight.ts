@@ -37,6 +37,6 @@ export const aiInsightStore = defineStore('ai_insight', () => {
   return {
     ...crud,
     entries: crud.entries as Ref<AiInsight[]>,
-    generateAiInsights
+    generateAiInsights,
   }
 })

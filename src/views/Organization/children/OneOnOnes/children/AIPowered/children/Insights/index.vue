@@ -1,16 +1,12 @@
 <template>
   <div class="flex flex-col" v-if="session">
+
+    <!-- for leader view only -->
+    <GeneratedModal ref="generatedModal" />
+
     <div class="flex items-center p-4 border-b">
       <div class="text-lg mr-auto">Pre-meeting Insights</div>
       <div class="flex">
-
-        <!-- MEMBER POV - Proceed to Session
-        FACILITATOR POV - Start the Session -->
-
-        <!-- MAKE SURE THIS WILL ENABLED IF MEETING TIME IS 0 AND
-        CHECK-IN WAS FILLED-IN -->
-
-        <!-- THIS SHOULD REDIRECT TO MAIN VIEW one_on_one.main -->
 
         <SessionButton v-if="authOneOnOneUser && session.meta?.pre_meeting_insight_status == 'completed'"
           :session="session" :oneOnOneUser="authOneOnOneUser" />
@@ -21,7 +17,9 @@
       <div class="w-full h-full flex flex-col"
         :class="session.meta?.pre_meeting_insight_status ? 'col-span-6 border-r' : 'col-span-12'">
 
-        <div class="mt-4 pl-4">
+
+        <!-- added changes to display this section only if insight status is completed -->
+        <div class="mt-4 pl-4" v-if="session.meta?.pre_meeting_insight_status">
           <div class="line-nav flex border-b">
             <div class="nav-item px-3 py-2 cursor-pointer"
               :class="view == 'check-in' ? 'active text-primary border-b-2 border-primary' : 'text-gray-500'"
@@ -38,21 +36,41 @@
         <div class="flex-1 relative">
           <PerfectScrollbar ref="scrollable" class="!absolute h-full w-full">
             <div v-if="view == 'check-in'">
+
               <CheckIn v-if="session.meta?.pre_meeting_insight_status" :one-on-one="oneOnOne" :session="session" />
-              <div class="absolute-center text-gray-500" v-else-if="member?.user_id != authStore().user_id">
-                The Team Member's Check-in has not been completed. Please wait for the Team Member to complete the
-                Check-in.
+              <div class="text-center absolute-center" v-else-if="member?.user_id != authStore().user_id">
+                <div class="flex justify-center"><img class="mb-10"
+                    src="@/assets/images/1on1/ai_powered/waiting-for-check-in-completion.svg" /></div>
+                <div class="text-[30px] font-bold mb-3">Waiting for Check-in Completion</div>
+                <div class="text-md mb-5">
+                  The Team Member has not yet completed their Check-in. Please allow time for its completion.
+                </div>
               </div>
+
               <div class="absolute-center" v-else>
-                <router-link :to="{ name: 'one_on_one.ai_powered.check_in' }"
-                  class="border border-primary text-primary p-3 rounded-lg">
-                  Go to fill-up Check-in
-                  <Fa class="ml-2 text-md" :icon="['fal', 'arrow-right']" />
-                </router-link>
+
+                <div class="text-center mb-3 text-warning">
+                  <FontAwesomeIcon :icon="['fal', 'triangle-exclamation']" class="text-[100px]" />
+                </div>
+                <div class="text-center mb-10">
+                  <div class="text-3xl mb-2">Access Restricted</div>
+                  <div class="text-base text-gray-500">
+                    Your Check-in has not yet been finalized. We kindly encourage you to complete this process as soon
+                    as possible.
+                  </div>
+                </div>
+                <div class="text-center">
+                  <router-link :to="{ name: 'one_on_one.ai_powered.check_in' }"
+                    class="border border-primary text-primary p-3 rounded-lg hover:bg-primary hover:text-white">
+                    Go to fill-up Check-in
+                    <Fa class="ml-2 text-md" :icon="['fal', 'arrow-right']" />
+                  </router-link>
+                </div>
               </div>
+
             </div>
             <Okrxs :one-on-one="oneOnOne" v-else-if="view == 'scoreboard'" />
-            <Recap :one-on-one="oneOnOne" v-else-if="view == 'recap'" />
+            <SessionRecap :one-on-one="oneOnOne" v-else-if="view == 'recap'" />
           </PerfectScrollbar>
         </div>
       </div>
@@ -91,7 +109,7 @@
 
 
             <!-- generated insights -->
-            <GeneratedInsights :one-on-one="oneOnOne" :session="session" />
+            <Generated :one-on-one="oneOnOne" :session="session" />
 
           </div>
         </PerfectScrollbar>
@@ -109,13 +127,19 @@
     </div>
   </div>
   <div v-else>
-    <div class="absolute-center">
-      <div class="text-gray-500">
-        Please wait for the Team Member to complete his/her Check-in or remind the Team Member to complete the Check-in.
+    <div class="text-center absolute-center">
+      <div class="flex justify-center"><img class="mb-10"
+          src="@/assets/images/1on1/ai_powered/waiting-for-check-in.svg" /></div>
+      <div class="text-[30px] font-bold mb-3">Waiting for Team Member Check-in</div>
+      <div class="text-md mb-5">
+        Please wait for the Team Member to start the Check-in. You may send a reminder if needed.
       </div>
-      <div class=text-center>
+      <div>
         <!-- reload page button -->
-        <button @click="reload" class="mt-4 bg-primary text-white px-4 py-2 rounded-lg">Reload Page</button>
+        <button @click="reload"
+          class="px-5 py-3 text-md font-medium text-center inline-flex items-center rounded-lg bg-primary text-white hover:bg-blue-800">
+          <Fa class="mr-2 text-md" :icon="['fal', 'arrow-rotate-left']" />Reload Page
+        </button>
       </div>
     </div>
   </div>
@@ -123,7 +147,9 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed, type PropType, onMounted } from 'vue'
+import { ref, computed, type PropType, onMounted, watch } from 'vue'
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
+
 
 // enums
 import Model from '@/enum/modules/Model'
@@ -141,6 +167,7 @@ import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
 import { userStore } from '@/stores/user'
 import { sessionStore } from '@/stores/session/session'
+import { authStore } from '@/stores/auth'
 
 // common components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
@@ -148,10 +175,10 @@ import CheckIn from '@/views/Organization/children/OneOnOnes/children/Detail/chi
 import Okrxs from '@/views/Organization/children/OneOnOnes/children/Detail/children/Okrxs/index.vue'
 
 // relative components
-import Recap from './components/recap/index.vue'
-import GeneratedInsights from './components/generated/index.vue'
+import SessionRecap from './components/SessionRecap/index.vue'
+import Generated from './components/Generated/index.vue'
 import SessionButton from './components/SessionButton.vue'
-import { authStore } from '@/stores/auth'
+import GeneratedModal from './components/Generated/components/GeneratedModal.vue'
 
 const props = defineProps({
   oneOnOne: {
@@ -166,6 +193,7 @@ const props = defineProps({
 
 // refs
 const view = ref('check-in')
+const generatedModal = ref<InstanceType<typeof GeneratedModal>>()
 
 // computed
 const preMeetingInsightStatus = computed(() => props.session?.meta?.pre_meeting_insight_status)
@@ -192,5 +220,17 @@ function reload() {
 onMounted(() => {
   sessionStore().listen(props.oneOnOne.one_on_one_id, Model.OneOnOne)
 })
+
+// watcher for generated modal for leader only
+watch(
+  () => props.session?.meta?.pre_meeting_insight_status,
+  () => {
+    if (generatedModal.value && preMeetingInsightStatus.value == 'completed') {
+      if (member.value?.user_id != authStore().user_id) {
+        generatedModal.value.show()
+      }
+    }
+  }
+)
 
 </script>

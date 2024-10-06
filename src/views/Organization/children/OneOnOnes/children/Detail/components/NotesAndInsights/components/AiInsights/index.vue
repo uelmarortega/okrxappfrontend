@@ -7,29 +7,30 @@
           {{ label }}
         </div>
       </div>
-      <div class="flex-1 p-3">
+      <div class="flex-1 p-4">
         <!-- Overview -->
-        <InsightOverview v-show="view == 'AI Insights Overview'" :one-on-one="oneOnOne" :ai-insights="aiInsights" :oneOnOneUser="authOneOnOneUser" />
+        <InsightOverview v-show="view == 'AI Insights Overview'" :one-on-one="oneOnOne" :ai-insights="aiInsights"
+          :oneOnOneUser="authOneOnOneUser" />
 
         <!-- Emotional Reflection -->
-        <EmotionalReflection v-show="view == 'Emotional Reflection'" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
-          :oneOnOneUser="authOneOnOneUser" />
+        <EmotionalReflection v-show="view == 'Emotional Reflection'" :one-on-one="oneOnOne" :ai-insights="aiInsights"
+          :session="session" :oneOnOneUser="authOneOnOneUser" />
 
         <!-- Non-Violent Comm.-->
         <NvcGuide v-show="view == 'NVC Guide'" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
           :oneOnOneUser="authOneOnOneUser" />
 
         <!-- Individual OKRx Scoreboard.-->
-        <OkrxOverview v-show="view == 'OKRx Overview'" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
-          :oneOnOneUser="authOneOnOneUser" />
+        <OkrxOverview v-show="view == 'OKRx Overview'" :one-on-one="oneOnOne" :ai-insights="aiInsights"
+          :session="session" :oneOnOneUser="authOneOnOneUser" />
 
         <!-- Key focus areas.-->
-        <KeyFocusAreas v-show="view == 'Key Focus Areas'" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
-          :oneOnOneUser="authOneOnOneUser" />
+        <KeyFocusAreas v-show="view == 'Key Focus Areas'" :one-on-one="oneOnOne" :ai-insights="aiInsights"
+          :session="session" :oneOnOneUser="authOneOnOneUser" />
 
         <!-- Suggested Discussion Topics & Questions.-->
-        <SuggestedDiscussionTopics v-show="view == 'Suggested Discussions'" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
-          :oneOnOneUser="authOneOnOneUser" />
+        <SuggestedDiscussionTopics v-show="view == 'Suggested Discussions'" :one-on-one="oneOnOne"
+          :ai-insights="aiInsights" :session="session" :oneOnOneUser="authOneOnOneUser" />
       </div>
     </div>
     <LoaderPlaceholder v-else />
@@ -53,12 +54,12 @@ import { authStore } from '@/stores/auth';
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue';
 
 // relative components
-import InsightOverview from '../../../../../AIPowered/children/Insights/components/generated/components/InsightOverview.vue';
-import EmotionalReflection from '../../../../../AIPowered/children/Insights/components/generated/components/EmotionalReflection.vue';
-import NvcGuide from '../../../../../AIPowered/children/Insights/components/generated/components/NvcGuide.vue';
-import OkrxOverview from '../../../../../AIPowered/children/Insights/components/generated/components/OkrxOverview.vue';
-import KeyFocusAreas from '../../../../../AIPowered/children/Insights/components/generated/components/KeyFocusAreas/index.vue';
-import SuggestedDiscussionTopics from '../../../../../AIPowered/children/Insights/components/generated/components/SuggestedDiscussionTopics/index.vue';
+import InsightOverview from '../../../../../AIPowered/children/Insights/components/Generated/components/InsightOverview.vue';
+import EmotionalReflection from '../../../../../AIPowered/children/Insights/components/Generated/components/EmotionalReflection.vue';
+import NvcGuide from '../../../../../AIPowered/children/Insights/components/Generated/components/NvcGuide.vue';
+import OkrxOverview from '../../../../../AIPowered/children/Insights/components/Generated/components/OkrxOverview.vue';
+import KeyFocusAreas from '../../../../../AIPowered/children/Insights/components/Generated/components/KeyFocusAreas/index.vue';
+import SuggestedDiscussionTopics from '../../../../../AIPowered/children/Insights/components/Generated/components/SuggestedDiscussionTopics/index.vue';
 
 const props = defineProps({
   oneOnOne: {

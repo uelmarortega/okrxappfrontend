@@ -25,9 +25,8 @@
         <!-- Dynamic Progress Bar -->
         <div v-if="currentSession && !isInsightsRoute">
           <div class="w-full bg-blue-200 !rounded-tr-md !rounded-tl-md h-2.5">
-            <div
-              class="bg-blue-600 h-2.5 !rounded-tl-md rounded-tr-md rounded-br-md transition-all duration-500 ease-in-out"
-              :style="{ width: progressWidth }">
+            <div class="bg-blue-600 h-2.5 !rounded-tl-md rounded-tr-md transition-all duration-500 ease-in-out"
+              :class="{ '!rounded-br-md': currentStep != 4 }" :style="{ width: progressWidth }">
             </div>
           </div>
 
