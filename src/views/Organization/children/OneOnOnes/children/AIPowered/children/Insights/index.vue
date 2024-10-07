@@ -38,12 +38,21 @@
             <div v-if="view == 'check-in'">
 
               <CheckIn v-if="session.meta?.pre_meeting_insight_status" :one-on-one="oneOnOne" :session="session" />
+
+              <!-- session started, but the team-member has not yet completed the check-in -->
               <div class="text-center absolute-center" v-else-if="member?.user_id != authStore().user_id">
                 <div class="flex justify-center"><img class="mb-10"
                     src="@/assets/images/1on1/ai_powered/waiting-for-check-in-completion.svg" /></div>
                 <div class="text-[30px] font-bold mb-3">Waiting for Check-in Completion</div>
                 <div class="text-md mb-5">
                   The Team Member has not yet completed their Check-in. Please allow time for its completion.
+                </div>
+                <div>
+                  <div class="flex items-center justify-center space-x-1">
+                    <div class="animate-bounce bg-primary rounded-full h-2 w-2"></div>
+                    <div class="animate-bounce bg-primary rounded-full h-2 w-2 animation-delay-200"></div>
+                    <div class="animate-bounce bg-primary rounded-full h-2 w-2 animation-delay-400"></div>
+                  </div>
                 </div>
               </div>
 
@@ -126,6 +135,8 @@
       </div>
     </div>
   </div>
+
+  <!-- session not yet started, or the team-member has not yet the clicked the CHECK-IN button -->
   <div v-else>
     <div class="text-center absolute-center">
       <div class="flex justify-center"><img class="mb-10"
@@ -242,3 +253,29 @@ watch(
 )
 
 </script>
+
+<style lang="scss" scoped>
+@keyframes bounce {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-bounce {
+  animation: bounce 1.2s infinite; // Slowed down the animation
+}
+
+.animation-delay-200 {
+  animation-delay: 0.2s;
+}
+
+.animation-delay-400 {
+  animation-delay: 0.4s;
+}
+</style>

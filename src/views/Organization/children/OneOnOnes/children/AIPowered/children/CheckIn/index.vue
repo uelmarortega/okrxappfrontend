@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="p-4">
+    <div class="p-4" v-if="authOneOnOneUser?.role === OneOnOneUserRole.Member">
       <div class="text-lg" v-if="session">Team Member Check-in</div>
       <div class="text-center absolute-center">
         <div v-show="!session">
@@ -57,14 +57,36 @@
         </div>
       </div>
     </div>
+
+    <!-- if the leader directly access the check-in steps link -->
+    <div class="absolute-center" v-else>
+      <div class="text-center mb-3 text-warning">
+        <FontAwesomeIcon :icon="['fal', 'triangle-exclamation']" class="text-[100px]" />
+      </div>
+      <div class="text-center mb-10">
+        <div class="text-3xl mb-2">Access Restricted</div>
+        <div class="text-base text-gray-500">
+          The team member should be the one in charge of completing the check-in.
+        </div>
+      </div>
+      <div class="text-center">
+        <router-link :to="{ name: 'one_on_one.ai_powered.insights' }"
+          class="border border-primary text-primary p-3 rounded-lg hover:bg-primary hover:text-white">
+          Go back to the waiting page
+          <Fa class="ml-2 text-md" :icon="['fal', 'arrow-right']" />
+        </router-link>
+      </div>
+    </div>
+
   </div>
 </template>
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed, type PropType, onMounted } from 'vue'
+import { ref, computed, type PropType } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { Spinner } from 'flowbite-vue'
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 
 // enums
 import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole'
@@ -126,16 +148,16 @@ async function handleButtonClick() {
   if (currentStep.value == 4) {
     isSubmitting.value = true
     aiInsightStore().generateAiInsights(props.session?.session_id as number, 'session', true)
-    .then(() => {
-      // refresh session data
-      sessionStore().find(props.session?.session_id as number)
       .then(() => {
+        // refresh session data
+        sessionStore().find(props.session?.session_id as number)
+          .then(() => {
+            router.push({ name: 'one_on_one.ai_powered.insights' });
+          })
+      })
+      .catch(() => {
         router.push({ name: 'one_on_one.ai_powered.insights' });
       })
-    })
-    .catch(() => {
-      router.push({ name: 'one_on_one.ai_powered.insights' });
-    })
   }
 };
 
@@ -146,13 +168,6 @@ function goToNextStep() {
 function goToPrevStep() {
   emits('prevStep');
 }
-
-onMounted(() => {
-  // redirect to insights page if auth is not the team member
-  if (authOneOnOneUser.value?.role != OneOnOneUserRole.Member || props.session?.meta.pre_meeting_insight_status) {
-    router.push({ name: 'one_on_one.ai_powered.insights' });
-  }
-})
 </script>
 
 <style lang="scss" scoped>
