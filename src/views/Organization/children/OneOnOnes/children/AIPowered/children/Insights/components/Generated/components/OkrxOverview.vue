@@ -94,6 +94,8 @@ const isEditing = ref<Record<string, boolean>>({}); // Track individual insight 
 const isSaving = ref(false);
 
 const form = ref<Record<string, any>>({});
+const originalContent = ref<Record<string, any>>({});
+
 
 // Initialize form and isEditing for each ai_insight
 const okrxAiInsights = computed(() => {
@@ -108,14 +110,24 @@ const okrxAiInsights = computed(() => {
           leader_insight: content.leader_insight || ''
         };
         isEditing.value[content.okrx_id] = false;
+
+        // Store original content for change detection
+        originalContent.value[content.okrx_id] = {
+          team_member_insight: content.team_member_insight || '',
+          leader_insight: content.leader_insight || ''
+        };
       }
       return { ...i, content };
     });
 });
 
-const isChanged = (okrxId: string) => {
-  return JSON.stringify(form.value[okrxId]) !== JSON.stringify(okrxAiInsights.value.find(insight => insight.content?.okrx_id === okrxId)?.content);
-};
+
+// Computed property to check if any changes have been made
+const isChanged = computed(() => {
+  return Object.keys(form.value).some((okrxId) => {
+    return JSON.stringify(form.value[okrxId]) !== JSON.stringify(originalContent.value[okrxId]);
+  });
+});
 
 function startEditingOverall() {
   isEditingOverall.value = true;
@@ -148,7 +160,7 @@ function saveEditOverall() {
     const okrxId = insight.content?.okrx_id;
 
     // Check if the insight has changed
-    if (okrxId && isChanged(okrxId)) {
+    if (okrxId) {
       const updatedContent = {
         okrx_id: okrxId,
         name: insight.content?.name,
