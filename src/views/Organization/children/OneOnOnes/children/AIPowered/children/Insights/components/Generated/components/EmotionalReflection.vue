@@ -1,5 +1,5 @@
 <template>
-    <div>
+  <div>
     <div class="flex items-center mb-3">
       <div class="mr-auto">
         <div class="flex items-center font-semibold">
@@ -14,10 +14,11 @@
         </Button>
         <div v-if="isEditing" class="flex space-x-2">
           <Button @click="cancelEdit" size="xs" color="light" class="rounded-md">Cancel</Button>
-          <Button @click="saveEdit" :disabled="!isChanged" size="xs" color="default" class="rounded-md">            <span class="inline-flex items-center">
-            Save
-            <Spinner v-if="isSaving" class="ml-1" size="3" />
-          </span></Button>
+          <Button @click="saveEdit" :disabled="!isChanged" size="xs" color="default" class="rounded-md"> <span
+              class="inline-flex items-center">
+              Save
+              <Spinner v-if="isSaving" class="ml-1" size="3" />
+            </span></Button>
         </div>
       </div>
     </div>
@@ -31,7 +32,7 @@
           <h2 class="text-xl font-semibold my-3 text-white">{{ session.meta?.release_word }}</h2>
           <div class="flex text-base text-white space-x-2">
             <span class="text-white text-md">
-              <Fa :icon="['fal', 'lightbulb-on']" />
+              <Fa :icon="['fal', 'lightbulb-on']" class="animate-pulse" />
             </span>
 
             <div v-if="isEditing" class="text-base w-full">
@@ -50,7 +51,7 @@
           <h2 class="text-xl font-semibold my-3 text-white">{{ session.meta?.power_word }}</h2>
           <div class="flex text-base text-white space-x-2">
             <span class="text-white text-md">
-              <Fa :icon="['fal', 'lightbulb-on']" />
+              <Fa :icon="['fal', 'lightbulb-on']" class="animate-pulse" />
             </span>
 
             <div v-if="isEditing" class="text-base w-full">
@@ -151,7 +152,7 @@ function startEditing() {
   if (aiInsight.value) {
     const parsedContent = JSON.parse(aiInsight.value.content);
     form.value.content.release_word = parsedContent.release_word;
-    form.value.content.power_word = parsedContent.power_word; 
+    form.value.content.power_word = parsedContent.power_word;
     originalContent.value = { ...form.value.content };
   }
   isEditing.value = true;
@@ -169,15 +170,15 @@ function saveEdit() {
     const contentString = JSON.stringify(form.value.content)
     //re-init form due to stringify
     const concatenation = ref<Form>(
-    new Form({
-      content: contentString
+      new Form({
+        content: contentString
       })
     )
 
     aiInsightStore().patch(aiInsight.value.ai_insight_id, concatenation.value)
       .then(() => {
         originalContent.value = { ...form.value.content };
-        
+
         setTimeout(() => {
           isEditing.value = false;
           isSaving.value = false
