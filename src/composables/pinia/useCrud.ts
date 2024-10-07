@@ -147,7 +147,6 @@ export default function useCrud(options: {
           }
         )
         .then(({ data: { data } }) => {
-          resolve(data)
           insert(data)
 
           if (use_fetch_history) {
@@ -156,6 +155,7 @@ export default function useCrud(options: {
               ...params
             })
           }
+          resolve(data)
         })
         .catch((error) => {
           reject(error)
