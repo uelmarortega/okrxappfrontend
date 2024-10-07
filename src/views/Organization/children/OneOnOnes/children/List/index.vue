@@ -51,7 +51,7 @@
           </td>
           <td class="border-r border-b text-base py-2 px-4">
             <router-link class="text-primary"
-              :to="{ name: 'one_on_one.main', params: { one_on_one_id: row.one_on_one_id } }">
+              :to="{ name: 'one_on_one.overview', params: { one_on_one_id: row.one_on_one_id } }">
               {{ row.name }}
             </router-link>
           </td>
