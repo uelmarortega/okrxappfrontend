@@ -9,7 +9,7 @@
             <div class="text-md font-semibold">All Time</div>
             <div class="text-md font-semibold">Completion Rate</div>
 
-            <div v-if="!completionRate" class="mt-4">
+            <div v-if="isLoading" class="mt-4">
               <Spinner size="8" />
             </div>
             <div v-else class="text-5xl font-semibold" :class="`${cssClass}`">{{ completionRate }}%</div>
