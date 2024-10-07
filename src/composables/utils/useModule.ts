@@ -10,7 +10,7 @@ export default function useModule() {
         }
       case 'one_on_one':
         return {
-          name: 'one_on_one.main',
+          name: 'one_on_one.overview',
           params: { one_on_one_id: id }
         }
       case 'retrospective':
