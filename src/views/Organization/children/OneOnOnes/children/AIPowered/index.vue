@@ -5,7 +5,7 @@
         {{ oneOnOne.name }}
       </div>
 
-      <div class="p-3 flex space-x-2 items-center">
+      <div v-if="currentSession?.status == SessionStatus.Pending" class="p-3 flex space-x-2 items-center">
         <div class="text-gray-500">
           <!-- timer starts 1hr before the schedule -->
           Meeting starts in:
@@ -81,6 +81,7 @@ import useOneOnOne from '@/composables/utils/OneOnOne/useOneOnOne'
 import UnableToAccessPage from '@/components/atomic-design/atoms/UnableToAccessPage.vue'
 import LoadingIndicator from '@/components/atomic-design/molecules/LoadingIndicator.vue'
 import Timer from './components/Timer.vue'
+import SessionStatus from '@/enum/modules/session/SessionStatus'
 
 // relative components
 // import Navigation from './components/Navigation/index.vue'
