@@ -193,6 +193,8 @@ import SessionRecap from './components/SessionRecap/index.vue'
 import Generated from './components/Generated/index.vue'
 import SessionButton from './components/SessionButton.vue'
 import GeneratedModal from './components/Generated/components/GeneratedModal.vue'
+import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole'
+import { useRouter } from 'vue-router'
 
 const props = defineProps({
   oneOnOne: {
@@ -204,6 +206,8 @@ const props = defineProps({
     required: true
   }
 })
+
+const router = useRouter()
 
 // refs
 const view = ref('check-in')
@@ -218,7 +222,7 @@ const oneOnOneUsers = computed(() =>
 )
 const member = computed(() => oneOnOneUsers.value?.find((entry) => entry.role === 'member'))
 const leader = computed(() => oneOnOneUsers.value?.find((entry) => entry.role === 'leader'))
-const authOneOnOneUser = computed(() => oneOnOneUsers.value?.find(i => i.user_id === authStore().user_id))
+const authOneOnOneUser = computed(() => oneOnOneUsers.value?.find(i => i.one_on_one_id == props.oneOnOne.one_on_one_id && i.user_id === authStore().user_id))
 const userMember = computed(() =>
   userStore().entries.find((entry: any) => entry.user_id === member.value?.user_id)
 )
@@ -238,6 +242,10 @@ function reload() {
 
 onMounted(() => {
   sessionStore().listen(props.oneOnOne.one_on_one_id, Model.OneOnOne)
+
+  if (!props.session && authOneOnOneUser.value?.role == OneOnOneUserRole.Member) {
+    router.push({ name: 'one_on_one.ai_powered.check_in' })
+  }
 })
 
 // watcher for generated modal for leader only
