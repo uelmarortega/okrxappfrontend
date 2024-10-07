@@ -41,6 +41,13 @@ import { useRouter } from 'vue-router'
 // types
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 
+// enums
+import Model from '@/enum/modules/Model'
+
+// stores
+import { sessionStore } from '@/stores/session/session'
+import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
+
 // atomic components
 import TimeSchedule from '@/components/atomic-design/atoms/TimeSchedule.vue'
 import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user';
@@ -74,15 +81,26 @@ const reviewMonthYear = computed(() => {
     : "";
 });
 
+const currentSession = computed(() =>
+  sessionStore().entries.find(
+    (i) => i.sessionable_id === props.oneOnOne.one_on_one_id && i.sessionable_type === Model.OneOnOne && i.session_date === format(oneOnOneStore().currentDate, 'yyyy-MM-dd')
+  )
+)
+
 // functions
 const handleCheckIn = () => {
   if (isToday.value) {
-    router.push({
-      name: 'one_on_one.ai_powered.check_in',
-      query: {
-        next_schedule: JSON.stringify(props.oneOnOne.schedule?.next_schedule) // Serialize the object
-      }
-    })
+    //strictly redirect to insights if generated ElSE to last steps
+    if (currentSession.value?.meta?.pre_meeting_insight_status) {
+      router.push({ name: 'one_on_one.ai_powered.insights' });
+    } else {
+      router.push({
+        name: 'one_on_one.ai_powered.check_in',
+        query: {
+          next_schedule: JSON.stringify(props.oneOnOne.schedule?.next_schedule) // Serialize the object
+        }
+      })
+    }
   } else {
     Swal.fire({
       title: 'This is not the day of the meeting',
@@ -96,12 +114,18 @@ const handleCheckIn = () => {
       allowOutsideClick: () => !Swal.isLoading()
     }).then((result) => {
       if (result.isConfirmed) {
-        router.push({
-          name: 'one_on_one.ai_powered.check_in',
-          query: {
-            next_schedule: JSON.stringify(props.oneOnOne.schedule?.next_schedule) // Serialize the object
-          }
-        })
+        //strictly redirect to insights if generated ElSE to last steps
+        if (currentSession.value?.meta?.pre_meeting_insight_status) {
+          router.push({ name: 'one_on_one.ai_powered.insights' });
+        } else {
+          router.push({
+            name: 'one_on_one.ai_powered.check_in',
+            query: {
+              next_schedule: JSON.stringify(props.oneOnOne.schedule?.next_schedule) // Serialize the object
+            }
+          })
+        }
+
         Swal.close()
       }
     })
