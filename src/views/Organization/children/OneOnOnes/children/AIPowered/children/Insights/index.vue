@@ -102,8 +102,8 @@
                     }" />
                 </div>
               </div>
-              <span class="text-primary font-semibold text-base bg-blue-100 p-1 px-2 rounded">
-                {{ useDateFormatter().formatDate(oneOnOneStore().currentDate, 'EEEE, dd MMM yyyy') }}
+              <span class="text-primary font-semibold text-base bg-blue-100 p-1 px-2 rounded" v-if="oneOnOne?.schedule">
+                {{ useDateFormatter().formatDate(oneOnOneStore().currentDate, 'EEEE, dd MMM yyyy') + ` | ${timeSlot}` }}
               </span>
             </div>
 
@@ -149,7 +149,7 @@
 // npm dependencies
 import { ref, computed, type PropType, onMounted, watch } from 'vue'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-
+import { format } from 'date-fns'
 
 // enums
 import Model from '@/enum/modules/Model'
@@ -161,6 +161,9 @@ import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
 
 // composables
 import { useDateFormatter } from '@/composables/utils/useDateFormatter'
+
+// common libs
+import GetZonedTimeToUtc from '@/lib/Schedule/GetZonedTimeToUtc'
 
 // stores
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
@@ -211,6 +214,11 @@ const userMember = computed(() =>
 const userLeader = computed(() =>
   userStore().entries.find((entry: any) => entry.user_id === leader.value?.user_id)
 )
+
+const timeSlot = computed(() => {
+  var startTime = GetZonedTimeToUtc(props.oneOnOne?.schedule, props.oneOnOne?.schedule?.start_time)
+  return format(startTime, 'h:mm a')
+})
 
 // functions
 function reload() {

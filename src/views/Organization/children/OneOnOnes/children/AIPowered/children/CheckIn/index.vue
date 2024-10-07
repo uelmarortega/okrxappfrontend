@@ -66,9 +66,18 @@ import { ref, computed, type PropType, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { Spinner } from 'flowbite-vue'
 
+// enums
+import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole'
+
 // types
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 import type { Session } from '@/types/Session/Session'
+
+// stores
+import { aiInsightStore } from '@/stores/ai/ai_insight'
+import { sessionStore } from '@/stores/session/session'
+import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
+import { authStore } from '@/stores/auth'
 
 // relative components
 import CreateSession from './components/CreateSession.vue'
@@ -76,11 +85,6 @@ import WordBarometer from './components/Steps/WordBarometer.vue'
 import TopWins from './components/Steps/TopWins.vue'
 import FeelingAwareness from './components/Steps/FeelingAwareness/index.vue'
 import TopChallenges from './components/Steps/TopChallenges/index.vue'
-import { aiInsightStore } from '@/stores/ai/ai_insight'
-import { sessionStore } from '@/stores/session/session'
-import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
-import { authStore } from '@/stores/auth'
-import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole'
 
 const props = defineProps({
   oneOnOne: {
@@ -106,7 +110,7 @@ const currentStep = computed(() => {
   const step = parseInt(route.query.step as string, 10) || 1;
   return Math.min(step, 4); // Ensure step doesn't exceed 4
 });
-const authOneOnOneUser = computed(() => oneOnOneUserStore().entries.find(i => i.user_id === authStore().user_id))
+const authOneOnOneUser = computed(() => oneOnOneUserStore().entries.find(i => i.one_on_one_id == props.oneOnOne.one_on_one_id && i.user_id === authStore().user_id))
 
 // functions
 async function handleButtonClick() {
