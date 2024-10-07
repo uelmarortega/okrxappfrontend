@@ -1,5 +1,5 @@
 <template>
-  <div v-if="isViewable && oneOnOne" class="h-full flex flex-grow flex-col">
+  <div v-if="isViewable && oneOnOne && isLoaded" class="h-full flex flex-grow flex-col">
     <div class="border-b bg-white flex items-center">
       <div class="mr-auto text-lg p-3 font-semibold">
         {{ oneOnOne.name }}
