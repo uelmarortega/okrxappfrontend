@@ -82,7 +82,9 @@ function fetch() {
     })
 }
 
-onMounted(() => {
+onMounted(async () => {
+  await aiInsightStore().listen(props.session?.session_id, 'session')
+  
   fetch()
 })
 
