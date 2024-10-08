@@ -1,6 +1,6 @@
 <template>
   <div class="mx-4 mb-5">
-    <div class="text-md mb-3">{{ isToday ? "Today's" : 'Next'}} 1:1 Meeting Schedule</div>
+    <div class="text-md mb-3" v-if="nextSchedule">{{ isToday ? "Today's" : 'Next'}} 1:1 Meeting Schedule</div>
 
     <div class="bg-blue-600 text-white rounded py-4 px-6">
       <div class="flex">
