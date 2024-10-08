@@ -27,6 +27,26 @@
         <Recorder :actionableData="oneOnOne" :actionableId="oneOnOne.one_on_one_id" :session="prevSession" v-else />
       </div>
     </div>
+
+    <!-- for newly created 1:1 or no total history -->
+    <div v-else>
+      <div class="flex justify-center items-center">
+        <div class="text-3xl pt-6">
+          <div class="text-center mb-3 text-gray-500">
+            <Fa :icon="['fal', 'video-slash']" />
+          </div>
+          <div class="text-center">
+            Playback Unavailable
+            <div class="text-sm text-gray-500">
+              Playback is currently unavailable as this is a newly created 1:1 session and no recording has been made.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
   </div>
 
 </template>

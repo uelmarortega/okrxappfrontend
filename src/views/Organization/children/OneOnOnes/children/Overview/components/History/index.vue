@@ -76,6 +76,18 @@
         </td>
       </template>
     </Table>
+
+    <div v-else>
+      <div class=" flex flex-col items-center">
+        <img class="mr-2 mb-10" src="@/assets/images/empty_list/no-1on1.svg" />
+        <p class="text-2xl font-normal mb-4 text-slate-700">No History of 1:1 Meetings</p>
+        <p class="text-[15px] font-normal text-slate-600">There are no recorded 1:1 meetings at this time. Once meetings
+          take place,</p>
+        <p class="text-[15px] font-normal text-slate-600">you’ll find a history of past
+          discussions, feedback, and action points to help track progress</p>
+        <p class="text-[15px] font-normal text-slate-600">and stay aligned with your goals.</p>
+      </div>
+    </div>
   </div>
 </template>
 
