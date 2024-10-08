@@ -247,6 +247,7 @@ import {
   faHeartCircleCheck as faHeartCircleCheckSolid,
   faCommentDots as faCommentDotsSolid,
   faKey as faKeySolid,
+  faRedo as faRedoSolid,
 } from '@fortawesome/pro-solid-svg-icons'
 
 import {
@@ -519,6 +520,7 @@ library.add(
   faCommentDotsSolid,
   faCommentDots,
   faKeySolid,
+  faRedoSolid
 )
 
 export default {

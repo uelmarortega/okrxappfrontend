@@ -1,12 +1,22 @@
 <template>
-  <button v-if="oneOnOneUser.role == OneOnOneUserRole.Leader && session.status != SessionStatus.InProgress"
-    @click="startSession" type="button" :class="[
+  <button v-if="oneOnOneUser.role == OneOnOneUserRole.Leader && session.status != SessionStatus.InProgress && session.status != SessionStatus.Completed"
+    @click="startSession()" type="button" :class="[
       'px-3 py-2 text-base font-medium text-center inline-flex items-center rounded-lg focus:ring-4 focus:outline-none focus:ring-blue-300',
       'text-white border border-[#1560F6] bg-[linear-gradient(110deg,#1560F6,45%,#0f4acb,55%,#1560F6)] bg-[length:200%_100%] animate-shimmer'
     ]">
     <span>Proceed to Session</span>
     <Fa class="ml-2 text-md" :icon="['fal', 'arrow-right']" />
   </button>
+  <div v-else-if=" session.status == SessionStatus.Completed">
+    <span class="text-lg border border-success text-success inline-blockS rounded py-1 px-2">
+      <Fa :icon="['fal', 'check-circle']" class="mr-1" />
+      Session Completed
+    </span>
+    <!-- redo btn -->
+    <button v-if="oneOnOneUser.role == OneOnOneUserRole.Leader" @click="startSession(true)" v-tippy="'Redo Session'" class="text-lg text-warning ml-3">
+      <Fa :icon="['fas', 'redo']" class="mr-1" />
+    </button>
+  </div>
   <!-- apply the animate-shimmer but with bg-warning -->
   <button v-else-if="session.status == SessionStatus.InProgress" @click="joinSession" type="button" :class="[
     'px-3 py-2 text-base font-medium text-center inline-flex items-center rounded-lg focus:ring-4 focus:outline-none focus:ring-blue-300',
@@ -50,19 +60,19 @@ const props = defineProps({
 const router = useRouter()
 
 // functions
-function startSession() {
+function startSession(redo = false) {
   const form = new Form({
     status: SessionStatus.InProgress
   })
 
   Swal.fire({
     text: 'Are you sure?',
-    title: `Start Session`,
+    title: `${!redo ? 'Start' : 'Redo'} Session`,
     icon: 'warning',
     showCancelButton: true,
     confirmButtonColor: '#3085d6',
     cancelButtonColor: '#d33',
-    confirmButtonText: 'Yes, Start it!',
+    confirmButtonText: `Yes, ${!redo ? 'Start' : 'Redo'} it!`,
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading(),
     preConfirm: () => {
