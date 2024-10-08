@@ -88,7 +88,7 @@ function _getNextSchedule(schedule) {
 
         if (endOfWeek(current_week).getTime() > today.getTime()) {
           var day = frequency_days.find(
-            (i) => i.day_of_week.replace('day-', '') > today_current_day_of_week
+            (i) => i.day_of_week.replace('day-', '') >= today_current_day_of_week
           )
           if (day) {
             return addDays(startOfWeek(current_week), day.day_of_week.replace('day-', '') - 1)

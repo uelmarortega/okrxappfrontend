@@ -2,8 +2,8 @@
   <Modal ref="modal">
     <div class="w-[50rem] bg-white rounded text-center">
       <div class="w-full">
-        <div class="flex justify-center"><img class="mt-10 mb-5"
-            src="@/assets/images/1on1/ai_powered/insights-generated.svg" /></div>
+        <div class="flex justify-center"><img class="mt-10 mb-5 w-[25rem]"
+            src="@/assets/images/1on1/ai_powered/insights-generated.gif" /></div>
         <div class="text-[30px] font-bold mb-3">Pre-meeting Insights Generated</div>
         <div class="text-md mb-5">Your customized insights are ready to guide your upcoming discussion.</div>
         <div>
