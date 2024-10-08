@@ -116,13 +116,42 @@ const selectedScoreboard = computed(() => {
 const isSelectable = computed(() => {
   var is_selectable = props.okrx.okrx_id != selectedScoreboard.value.okrx_id
   if (!props.isRecipient) {
-    is_selectable = is_selectable && !props.okrx.recipient_id
+    is_selectable = is_selectable && !props.okrx.recipient_id && !isAlreadyConnectedToChain(props.okrx.okrx_id, selectedScoreboard.value.recipient_id)
   }
   if (selectedScoreboard.value.scoreboard_type === 'lead') {
     is_selectable = is_selectable && props.okrx.scoreboard_type !== 'lag'
   }
   return is_selectable
 })
+
+function isAlreadyConnectedToChain(okrx_id: number, recipient_id: number | null) {
+  if (recipient_id === null) {
+    return false;
+  }
+
+  if (okrx_id === recipient_id) {
+    return true
+  }
+
+  let current_recipient_id : number | null = recipient_id
+  let isConnected = false
+  while (current_recipient_id !== null) {
+    let recipient = okrxStore().entries.find((okrx: Okrx) => okrx.okrx_id === current_recipient_id)
+
+    if (recipient) {
+      if (recipient.recipient_id === okrx_id) {
+        isConnected = true
+        current_recipient_id = null
+      } else {
+        current_recipient_id = recipient.recipient_id
+      }
+    } else {
+      current_recipient_id = null
+    }
+  }
+  
+  return isConnected
+}
 
 watch(
   () => props.okrx.key_result_statement,
