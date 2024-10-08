@@ -14,6 +14,7 @@ import {
   startOfDay,
   startOfMonth,
   startOfWeek,
+  startOfYear,
   subDays
 } from 'date-fns'
 import { utcToZonedTime } from 'date-fns-tz'
@@ -52,7 +53,7 @@ function _getNextSchedule(schedule) {
         schedule.timezone
       )
 
-      if (new Date().getTime() > zoned_start_datetime.getTime()) {
+      if (startOfDay(new Date()).getTime() > startOfDay(zoned_start_datetime.getTime())) {
         return null
       }
 
@@ -72,7 +73,7 @@ function _getNextSchedule(schedule) {
             schedule.frequency_number
         )
       case 'week':
-        date_diff = differenceInWeeks(today, zoned_start_date)
+        date_diff = differenceInWeeks(today, startOfWeek(zoned_start_date))
         intervals = date_diff / schedule.frequency_number
 
         var current_week = addWeeks(
@@ -107,7 +108,7 @@ function _getNextSchedule(schedule) {
         }
         break
       case 'month':
-        date_diff = differenceInMonths(today, zoned_start_date)
+        date_diff = differenceInMonths(today, startOfMonth(zoned_start_date))
         intervals = date_diff / schedule.frequency_number
 
         current_month = addMonths(
@@ -159,7 +160,7 @@ function _getNextSchedule(schedule) {
         }
         break
       case 'year':
-        date_diff = differenceInYears(today, zoned_start_date)
+        date_diff = differenceInYears(today, startOfYear(zoned_start_date))
         intervals = date_diff / schedule.frequency_number
 
         current_month = addYears(
