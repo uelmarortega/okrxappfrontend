@@ -187,7 +187,7 @@ const toleranceClasses = computed(() =>
 )
 
 const topBackgroundClasses = computed(() => {
-  return useOkrxTolerance().getTopBackgroundClasses(props.okrx)
+  return useOkrxTolerance().getTopBackgroundClasses(props.okrx, tolerance.value)
 })
 // methods
 function editCurrentValue() {
