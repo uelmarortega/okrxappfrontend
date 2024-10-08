@@ -193,7 +193,7 @@ export default [
       },
       {
         name: 'Allow to create Report Outs',
-        permission: 'Retrospectives.create'
+        permission: 'Report Outs.create'
       },
       {
         name: 'Allow to update own Report Outs',
