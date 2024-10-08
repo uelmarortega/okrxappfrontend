@@ -4,8 +4,8 @@
       <div class="text-lg" v-if="session">Team Member Check-in</div>
       <div class="text-center absolute-center">
         <div v-show="!session">
-          <div class="flex justify-center"><img class="mb-10"
-              src="@/assets/images/1on1/ai_powered/team-member-check-in.svg" /></div>
+          <div class="flex justify-center"><img class="mb-10 w-[25rem]"
+              src="@/assets/images/1on1/ai_powered/team-member-check-in.gif" /></div>
           <div class="text-[30px] font-bold mb-3">Team Member Check-in</div>
           <div class="text-md mb-5">Share your progress, challenges, and goals to get ready for your 1-on-1.</div>
           <div>
