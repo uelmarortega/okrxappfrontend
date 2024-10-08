@@ -124,6 +124,8 @@ const isSelectable = computed(() => {
   return is_selectable
 })
 
+// check if this okrx is already a recipient to the other scoreboards in this
+// chain. this is to prevent infinite looping of scoreboards
 function isAlreadyConnectedToChain(okrx_id: number, recipient_id: number | null) {
   if (recipient_id === null) {
     return false;
