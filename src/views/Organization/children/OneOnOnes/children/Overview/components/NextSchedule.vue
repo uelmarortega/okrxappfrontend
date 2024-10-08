@@ -1,6 +1,6 @@
 <template>
   <div class="mx-4 mb-5">
-    <div class="text-md mb-3">Next 1:1 Meeting Schedule</div>
+    <div class="text-md mb-3">{{ isToday ? "Today's" : 'Next'}} 1:1 Meeting Schedule</div>
 
     <div class="bg-blue-600 text-white rounded py-4 px-6">
       <div class="flex">
@@ -35,7 +35,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { type PropType, computed } from 'vue'
-import { format, parseISO, isSameDay } from "date-fns";
+import { format, isSameDay } from "date-fns";
 import { useRouter } from 'vue-router'
 
 // types
@@ -47,12 +47,15 @@ import Model from '@/enum/modules/Model'
 // stores
 import { sessionStore } from '@/stores/session/session'
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
+import { scheduleStore } from '@/stores/schedule/schedule';
+import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user';
+import { authStore } from '@/stores/auth';
+import { timerStore } from '@/stores/timer';
 
 // atomic components
 import TimeSchedule from '@/components/atomic-design/atoms/TimeSchedule.vue'
-import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user';
-import { authStore } from '@/stores/auth';
 import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole';
+import getNextSchedule from '@/lib/Schedule/GetNextSchedule';
 
 const props = defineProps({
   oneOnOne: {
@@ -65,27 +68,24 @@ const router = useRouter()
 
 // computed
 const authOneOnOneUser = computed(() => oneOnOneUserStore().entries.find(i => i.one_on_one_id === props.oneOnOne.one_on_one_id && i.user_id === authStore().user_id))
-const isToday = computed(() => {
-  return props.oneOnOne?.schedule?.next_schedule
-    ? isSameDay(new Date(), parseISO(props.oneOnOne.schedule.next_schedule))
-    : false;
-});
+const schedule = computed(() => scheduleStore().entries.find(i => i.scheduleable_id === props.oneOnOne.one_on_one_id && i.scheduleable_type === Model.OneOnOne))
 const reviewDay = computed(() => {
-  return props.oneOnOne?.schedule?.next_schedule
-    ? format(parseISO(props.oneOnOne.schedule.next_schedule), "dd")
+  return nextSchedule.value
+    ? format(nextSchedule.value, "dd")
     : "";
 });
 const reviewMonthYear = computed(() => {
-  return props.oneOnOne?.schedule?.next_schedule
-    ? format(parseISO(props.oneOnOne.schedule.next_schedule), "MMM yy")
+  return nextSchedule.value
+    ? format(nextSchedule.value, "MMM yy")
     : "";
 });
-
 const currentSession = computed(() =>
   sessionStore().entries.find(
     (i) => i.sessionable_id === props.oneOnOne.one_on_one_id && i.sessionable_type === Model.OneOnOne && i.session_date === format(oneOnOneStore().currentDate, 'yyyy-MM-dd')
   )
 )
+const nextSchedule = computed(() => schedule.value ? getNextSchedule(schedule.value) : null)
+const isToday = computed(() => nextSchedule.value ? isSameDay(timerStore().date, nextSchedule.value) : false)
 
 // functions
 const handleCheckIn = () => {
@@ -97,7 +97,7 @@ const handleCheckIn = () => {
       router.push({
         name: 'one_on_one.ai_powered.check_in',
         query: {
-          next_schedule: JSON.stringify(props.oneOnOne.schedule?.next_schedule) // Serialize the object
+          next_schedule: nextSchedule.value ? format(nextSchedule.value, 'yyyy-MM-dd') : null // Serialize the object
         }
       })
     }
@@ -121,7 +121,7 @@ const handleCheckIn = () => {
           router.push({
             name: 'one_on_one.ai_powered.check_in',
             query: {
-              next_schedule: JSON.stringify(props.oneOnOne.schedule?.next_schedule) // Serialize the object
+              next_schedule: nextSchedule.value ? format(nextSchedule.value, 'yyyy-MM-dd') : null // Serialize the object
             }
           })
         }
