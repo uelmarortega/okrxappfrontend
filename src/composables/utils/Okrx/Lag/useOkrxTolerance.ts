@@ -128,19 +128,29 @@ export default function useOkrxTolerance() {
     }
   }
 
-  function getTopBackgroundClasses(okrx: Okrx) {
+  function getTopBackgroundClasses(okrx: Okrx, tolerance: number) {
     let bg_class
     let text_color
 
     if (okrx.start_value < okrx.target_value) {
-      if (okrx.current_value < okrx.start_value) {
-        bg_class = 'bg-[#FEE2E2]'
-        text_color = 'text-danger'
+      if (okrx.current_value <= okrx.start_value) {
+        if (tolerance >= okrx.warning_tolerance_from && tolerance <= okrx.warning_tolerance_to) {
+          bg_class = 'bg-[#f6c23e1a]'
+          text_color = 'text-[#f6c23e]'
+        } else {
+          bg_class = 'bg-[#FEE2E2]'
+          text_color = 'text-danger'
+        }
       }
     } else {
-      if (okrx.current_value > okrx.start_value) {
-        bg_class = 'bg-[#FEE2E2]'
-        text_color = 'text-danger'
+      if (okrx.current_value >= okrx.start_value) {
+        if (tolerance >= okrx.warning_tolerance_from && tolerance <= okrx.warning_tolerance_to) {
+          bg_class = 'bg-[#f6c23e1a]'
+          text_color = 'text-[#f6c23e]'
+        } else {
+          bg_class = 'bg-[#FEE2E2]'
+          text_color = 'text-danger'
+        }
       }
     }
 

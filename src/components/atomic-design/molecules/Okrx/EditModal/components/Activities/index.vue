@@ -1,6 +1,6 @@
 <template>
   <div>
-    <ActivityLog :subjectType="Model.Okrx" :subjectId="props.okrx.okrx_id" class="max-h-[400px]" />
+    <ActivityLogs :subjectType="Model.Okrx" :subjectId="props.okrx.okrx_id" class="max-h-[400px]" />
   </div>
 </template>
 
@@ -17,7 +17,7 @@ import Model from '@/enum/modules/Model'
 
 
 // common components
-import ActivityLog from '@/components/atomic-design/molecules/ActivityLog/index.vue'
+import ActivityLogs from '@/components/atomic-design/molecules/ActivityLogs/index.vue'
 
 const props = defineProps({
   okrx: {
