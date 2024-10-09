@@ -42,7 +42,7 @@
               <!-- session started, but the team-member has not yet completed the check-in -->
               <div class="text-center absolute-center" v-else-if="member?.user_id != authStore().user_id">
                 <div class="flex justify-center">
-                    <LottieAnimation class="mb-10" path="/src/assets/images/1on1/ai_powered/waiting-for-check-in-completion.json"  :loop="true" :autoplay="true" />
+                    <LottieAnimation class="mb-10" path="/json/ai_powered/waiting-for-check-in-completion.json"  :loop="true" :autoplay="true" />
                   </div>
                 <div class="text-[30px] font-bold mb-3">Waiting for Check-in Completion</div>
                 <div class="text-md mb-5">
@@ -126,7 +126,7 @@
         <div v-else class="absolute-center">
           <div class="flex flex-col items-center gap-3">
             <div>
-              <LottieAnimation path="/src/assets/images/1on1/ai_powered/ai-icon.json" :customClass="'!w-[2rem] animate-pulse'" :loop="true" :autoplay="true" />
+              <LottieAnimation path="/json/ai_powered/ai-icon.json" :customClass="'!w-[2rem] animate-pulse'" :loop="true" :autoplay="true" />
             </div>
             <div>
               <h2 class="text-lg font-medium animate-pulse">Generating AI Insights...</h2>
@@ -141,7 +141,7 @@
   <div v-else>
     <div class="text-center absolute-center">
       <div class="flex justify-center">
-        <LottieAnimation class="mb-10" path="/src/assets/images/1on1/ai_powered/waiting-for-check-in.json" :loop="true" :autoplay="true" /></div>
+        <LottieAnimation class="mb-10" path="/json/ai_powered/waiting-for-check-in.json" :loop="true" :autoplay="true" /></div>
       <div class="text-[30px] font-bold mb-3">Waiting for Team Member Check-in</div>
       <div class="text-md mb-5">
         Please wait for the Team Member to start the Check-in. You may send a reminder if needed.

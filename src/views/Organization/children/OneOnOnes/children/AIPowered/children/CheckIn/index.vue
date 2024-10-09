@@ -5,7 +5,7 @@
       <div class="text-center absolute-center">
         <div v-show="!session">
           <div class="flex justify-center">            
-              <LottieAnimation class="mb-10" path="/src/assets/images/1on1/ai_powered/team-member-check-in.json" :loop="true" :autoplay="true" />
+              <LottieAnimation class="mb-10" path="/json/ai_powered/team-member-check-in.json" :loop="true" :autoplay="true" />
             </div>
           <div class="text-[30px] font-bold mb-3">Team Member Check-in</div>
           <div class="text-md mb-5">Share your progress, challenges, and goals to get ready for your 1-on-1.</div>
