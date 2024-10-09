@@ -134,7 +134,7 @@
 
               <button :disabled="isRequestingToGenerate" @click="generateAIInsights"
                 class="text-primary border border-primary rounded px-3 mt-3">
-                <Spinner v-if="isRequestingToGenerate" />
+                <Spinner class="my-1" v-if="isRequestingToGenerate" />
                 <span v-else>Try Again</span>
               </button>
             </div>
