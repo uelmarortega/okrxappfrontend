@@ -3,7 +3,7 @@
     <div class="w-[50rem] bg-white rounded text-center">
       <div class="w-full">
         <div class="flex justify-center">
-          <LottieAnimation class="mt-10 mb-5" path="/src/assets/images/1on1/ai_powered/insights-generated.json" :loop="true" :autoplay="true" />
+          <LottieAnimation class="mt-10 mb-5" path="/json/ai_powered/insights-generated.json" :loop="true" :autoplay="true" />
         </div>
         <div class="text-[30px] font-bold mb-3">Pre-meeting Insights Generated</div>
         <div class="text-md mb-5">Your customized insights are ready to guide your upcoming discussion.</div>
