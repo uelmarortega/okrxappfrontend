@@ -80,7 +80,7 @@ const props = defineProps({
   }
 })
 
-const emits = defineEmits(['create'])
+const emits = defineEmits(['create', 'updated', 'deleted'])
 
 // state
 const localName = ref('')
@@ -125,6 +125,9 @@ function validateName() {
   if (str) {
     form.value.name = localName.value
     okrxWaypointStore().patch(props.okrxWaypoint.okrx_waypoint_id || 0, form.value)
+    .then((data) => {
+      emits('updated', data)
+    })
   } else {
     localName.value = props.okrxWaypoint.name
   }
@@ -135,6 +138,9 @@ function validateValue() {
   } else {
     form.value.value = useFloat().customParseFloat(localValue.value)
     okrxWaypointStore().patch(props.okrxWaypoint.okrx_waypoint_id || 0, form.value)
+    .then((data) => {
+      emits('updated', data)
+    })
   }
 }
 function validateStretchTarget() {
@@ -143,11 +149,17 @@ function validateStretchTarget() {
   } else {
     form.value.stretch_target = useFloat().customParseFloat(localStretchTarget.value)
     okrxWaypointStore().patch(props.okrxWaypoint.okrx_waypoint_id || 0, form.value)
+    .then((data) => {
+      emits('updated', data)
+    })
   }
 }
 function blurDate() {
   form.value.date = localDate.value
   okrxWaypointStore().patch(props.okrxWaypoint.okrx_waypoint_id || 0, form.value)
+  .then((data) => {
+      emits('updated', data)
+    })
 }
 function remove() {
   Swal.fire({
@@ -162,6 +174,9 @@ function remove() {
     allowOutsideClick: () => !Swal.isLoading(),
     preConfirm: () => {
       return okrxWaypointStore().delete(props.okrxWaypoint.okrx_waypoint_id || 0)
+      .then(() => {
+        emits('deleted', props.okrxWaypoint)
+      })
     }
   }).then((result) => {
     if (result.isConfirmed) {

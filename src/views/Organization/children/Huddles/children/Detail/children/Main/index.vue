@@ -45,13 +45,11 @@
       </div>
       <Macros :macroableId="huddle.huddle_id" macroableType="huddle" class="absolute macros border-l" />
     </div>
+
+    <!-- session recorder modal -->
+    <!-- @vue-ignore -->
+    <SessionRecorderModal ref="sessionRecorderModal" v-if="session" :session="session" isModal />
   </div>
-
-  <!-- session recorder modal -->
-  <!-- @vue-ignore -->
-  <SessionRecorderModal ref="sessionRecorderModal" :actionableData="huddle" :actionableType="Model.Huddle"
-    :actionable-id="huddle?.huddle_id" :session="session" isModal />
-
 </template>
 <script setup lang="ts">
 // npm dependencies
@@ -66,9 +64,6 @@ import { sessionStore } from '@/stores/session/session'
 
 // types
 import type { Huddle } from '@/types/Huddle/Huddle'
-
-// enums
-import Model from '@/enum/modules/Model'
 
 // common components
 import SessionControls from '@/components/atomic-design/organisms/SessionControls/index.vue'

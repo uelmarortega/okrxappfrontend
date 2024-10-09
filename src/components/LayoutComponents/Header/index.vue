@@ -17,7 +17,7 @@
         <Notification />
       </div>
       <div class="pr-5">
-        <GeneralNotes/>
+        <GeneralNotes />
       </div>
       <div class="profile-setting-info">
         <h6 class="font-bold text-right capitalize text-gray-700">{{ auth.profile?.full_name }}</h6>
@@ -44,7 +44,6 @@ import Notification from './components/Notification/index.vue'
 import GeneralNotes from './components/GeneralNotes/index.vue'
 import RecordingIndicator from './components/RecordingIndicator.vue'
 import Transcriber from './components/Transcriber.vue';
-
 
 const auth = computed(() => authStore().user)
 

@@ -17,6 +17,9 @@
         <list-group-item @click="addReferenceScoreboard">
           Add Reference Scoreboard
         </list-group-item>
+        <list-group-item v-if="canAddSubTeamReferenceOkrx" @click="addSubTeamReferenceScoreboard">
+          Add Sub-Team Reference Scoreboard
+        </list-group-item>
       </list-group>
     </Dropdown>
     <Create ref="createReferenceScoreboard" class="mr-2" :huddle="huddle" />
@@ -26,17 +29,22 @@
 // npm dependencies
 import { computed, ref, type PropType } from 'vue';
 import { Dropdown, ListGroup, ListGroupItem } from 'flowbite-vue'
-import { useRouter } from 'vue-router';
+import { useRouter } from 'vue-router'
 
 // custom types
-import type { Huddle } from '@/types/Huddle/Huddle';
-import { userStore } from '@/stores/user';
-import { sessionStore } from '@/stores/session/session';
+import type { Huddle } from '@/types/Huddle/Huddle'
+import { userStore } from '@/stores/user'
+import { sessionStore } from '@/stores/session/session'
+
+// enum
+import OkrxDisplayType from '@/enum/modules/okrx/OkrxDisplayType'
+import HuddleUserRole from '@/enum/modules/huddle/HuddleUserRole'
 
 // relative components
 import Create from './components/Create.vue'
+import { huddleUserStore } from '@/stores/huddle/huddle_user'
 
-defineProps({
+const props = defineProps({
   huddle: {
     type: Object as PropType<Huddle>,
     required: true
@@ -50,15 +58,29 @@ const createReferenceScoreboard = ref<InstanceType <typeof Create>>()
 
 // computed
 const user = computed(() => userStore().entries.find(i => i.user_id === sessionStore().meta?.current_user_id))
+const huddleUser = computed(() => huddleUserStore().entries.find(i => i.huddle_id === props.huddle.huddle_id && i.user_id === user.value?.user_id))
+const canAddSubTeamReferenceOkrx = computed(() => huddleUser.value && [HuddleUserRole.Leader, HuddleUserRole.SecondaryLeader].includes(huddleUser.value.role))
 
 // functions
 function addTeamOkrx() {
   router.push({ name: 'huddle.main.okrxs', query: { okrxable_type: 'team' } })
 }
+
 function addMemberOkrx() {
   router.push({ name: 'huddle.main.okrxs', query: { okrxable_type: 'user', okrxable_id: sessionStore().meta?.current_user_id } })
 }
+
 function addReferenceScoreboard() {
-  createReferenceScoreboard.value?.show()
+  if (createReferenceScoreboard.value) {
+    createReferenceScoreboard.value.displayType(OkrxDisplayType.Reference)
+    createReferenceScoreboard.value.show()
+  }
+}
+
+function addSubTeamReferenceScoreboard() {
+  if (createReferenceScoreboard.value) {
+    createReferenceScoreboard.value.displayType(OkrxDisplayType.SubTeamReference)
+    createReferenceScoreboard.value.show()
+  }
 }
 </script>

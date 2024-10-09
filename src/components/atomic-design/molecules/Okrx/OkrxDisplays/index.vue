@@ -80,35 +80,35 @@ const display = ref(null)
 const okrxDisplays = computed(() => {
   let okrx_displays = okrxDisplayStore().entries.filter((okrx_display: OkrxDisplay) => {
     let matched =
-    okrx_display.okrx_displayable_id === props.okrxDisplayableId &&
-    okrx_display.okrx_displayable_type === props.okrxDisplayableType &&
-    okrx_display.type === props.okrxDisplayType
-    
+      okrx_display.okrx_displayable_id === props.okrxDisplayableId &&
+      okrx_display.okrx_displayable_type === props.okrxDisplayableType &&
+      okrx_display.type === props.okrxDisplayType
+
     if (props.ownerId) {
       matched = matched && okrx_display.owner_id === props.ownerId
     }
-  
+
     return matched
   })
   let child_items: number[] = []
-  
+
   okrx_displays = okrx_displays.map((okrx_display: OkrxDisplay) => {
     const children = okrx_displays
-    .map((_okrx_display: OkrxDisplay) => {
-      const okrx = okrxStore().entries.find(
-        (okrx) => okrx.okrx_id === _okrx_display.okrx_id
-      )
-      
-      if (okrx?.parent_id === okrx_display.okrx_id) {
-        child_items.push(_okrx_display.okrx_display_id)
-        return {
-          ..._okrx_display,
-          okrx: okrx
+      .map((_okrx_display: OkrxDisplay) => {
+        const okrx = okrxStore().entries.find(
+          (okrx) => okrx.okrx_id === _okrx_display.okrx_id
+        )
+
+        if (okrx?.parent_id === okrx_display.okrx_id) {
+          child_items.push(_okrx_display.okrx_display_id)
+          return {
+            ..._okrx_display,
+            okrx: okrx
+          }
         }
-      }
-    })
-    .filter((i) => i !== undefined)
-    .sort((a: any, b: any) => a.order - b.order)
+      })
+      .filter((i) => i !== undefined)
+      .sort((a: any, b: any) => a.order - b.order)
 
     return {
       ...okrx_display,
@@ -116,13 +116,13 @@ const okrxDisplays = computed(() => {
       children
     } as OkrxDisplay
   })
-  
+
   return okrx_displays
-  .filter((okrx_display: OkrxDisplay) => {
-    // @ts-ignore
-    return child_items.indexOf(okrx_display.okrx_display_id) === -1
-  })
-  .sort((a, b) => a.order - b.order)
+    .filter((okrx_display: OkrxDisplay) => {
+      // @ts-ignore
+      return child_items.indexOf(okrx_display.okrx_display_id) === -1
+    })
+    .sort((a, b) => a.order - b.order)
 })
 
 // methods
@@ -136,7 +136,8 @@ function fetch() {
     okrx_displayable_id: props.okrxDisplayableId,
     okrx_displayable_type: props.okrxDisplayableType,
     type: props.okrxDisplayType,
-    eager_loads: ['okrx.okrxEntries', 'okrx.okrxWaypoints'],
+    // eager_loads: ['okrx.okrxEntries', 'okrx.okrxWaypoints'],
+    // include_trends: true,
     nested_with_counts: ['okrx.unreadChats'],
     owner_id: props.ownerId,
     not_paginated: true,

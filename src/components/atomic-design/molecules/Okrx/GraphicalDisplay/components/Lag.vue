@@ -24,9 +24,7 @@ import { format, isSameDay, parseISO } from 'date-fns'
 // types
 import type { Okrx } from '@/types/Okrx/Okrx'
 import type { OkrxEntry } from '@/types/Okrx/OkrxEntry'
-
-// store
-import { okrxEntryStore } from '@/stores/okrx/okrx_entry'
+import type { OkrxWaypoint } from '@/types/Okrx/OkrxWaypoint'
 
 // composables
 import useOkrxTolerance from '@/composables/utils/Okrx/Lag/useOkrxTolerance'
@@ -53,24 +51,29 @@ const props = defineProps({
     type: Number,
     default: 200
   },
+  okrxWaypoints: {
+    type: Array as PropType<OkrxWaypoint[]>,
+    required: true
+  },
+  okrxEntries: {
+    type: Array as PropType<OkrxEntry[]>,
+    required: true
+  },
 })
 
 // computed
-const okrxWaypoints = computed(() => useOkrxWaypoint().getWaypoints(props.okrx))
-const okrxEntries = computed<OkrxEntry[]>(() =>
-  okrxEntryStore().entries.filter((entry: OkrxEntry) => entry.okrx_id == props.okrx.okrx_id)
-)
+const computedOkrxWaypoints = computed(() => useOkrxWaypoint().getWaypoints(props.okrx, props.okrxWaypoints))
 const formattedOkrxEntries = computed(() => {
-  var entries: any[] = okrxEntries.value
+  var entries: any[] = props.okrxEntries
 
-  if (okrxEntries.value.find(i => isSameDay(parseISO(i.date), parseISO(props.okrx.start_date))) == null) {
+  if (props.okrxEntries.find(i => isSameDay(parseISO(i.date), parseISO(props.okrx.start_date))) == null) {
     entries.unshift({
       value: props.okrx.start_value,
       date: props.okrx.start_date
     })
   }
 
-  if (okrxEntries.value.find(i => isSameDay(parseISO(i.date), new Date)) == null) {
+  if (props.okrxEntries.find(i => isSameDay(parseISO(i.date), new Date)) == null) {
     entries.push({
       value: props.okrx.current_value,
       date: format(new Date, 'yyyy-MM-dd')
@@ -83,7 +86,7 @@ const okrxEntryData = computed(() => {
   return formattedOkrxEntries.value.map((entry) => {
     const current_waypoints = useOkrxWaypoint().getCurrentWaypoints(
       props.okrx,
-      okrxWaypoints.value,
+      computedOkrxWaypoints.value,
       parseISO(entry.date)
     )
     const tolerance_params = useOkrxTolerance().getToleranceParams(
@@ -132,7 +135,7 @@ const chartData = computed<any>(() => {
         backgroundColor: '#6189DA',
         borderColor: '#6189DA',
         lineTension: 0,
-        data: okrxWaypoints.value.map((i) => ({
+        data: computedOkrxWaypoints.value.map((i) => ({
           y: i.value,
           x: i.date,
           name: i.name
@@ -147,7 +150,7 @@ const chartData = computed<any>(() => {
       backgroundColor: '#c151f5',
       borderColor: '#c151f5',
       lineTension: 0,
-      data: okrxWaypoints.value.map((i) => ({
+      data: computedOkrxWaypoints.value.map((i) => ({
         y: i.stretch_target,
         x: i.date,
         name: i.name
