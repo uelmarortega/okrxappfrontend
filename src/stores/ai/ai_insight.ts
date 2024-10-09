@@ -20,13 +20,15 @@ export const aiInsightStore = defineStore('ai_insight', () => {
   function generateAiInsights(
     ai_insightable_id: number,
     ai_insightable_type: string,
-    queued_generation: boolean = false
+    queued_generation: boolean = false,
+    force: boolean = false
   ) {
     return new Promise((resolve, reject) => {
       const form = new Form({
         ai_insightable_id,
         ai_insightable_type,
-        queued_generation
+        queued_generation,
+        force
       })
       form
         .post(`${import.meta.env.VITE_BACKEND_URL}/api/ai_insights/generate`)
