@@ -1,7 +1,7 @@
 <template>
   <div v-if="memberOneOnOneUser" class="p-4 pb-[200px]">
-    <div class="mb-3 flex">
-      <div class="text-lg font-semibold">
+    <div class="mb-3 flex items-center">
+      <div :class="route.name == 'one_on_one.ai_powered.insights' ? 'text-md' : 'text-lg font-semibold'">
         OKRx Scoreboards
       </div>
       <div class="ml-3">
@@ -16,6 +16,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { computed, ref, type PropType } from 'vue';
+import { useRoute } from 'vue-router'
 
 // enums
 import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole';
@@ -41,7 +42,8 @@ const props = defineProps({
 const memberOneOnOneUser = computed(() => oneOnOneUserStore().entries.find((i) => i.one_on_one_id === props.oneOnOne.one_on_one_id && i.role === OneOnOneUserRole.Member))
 
 // state
-const brainstorm = ref<InstanceType <typeof Brainstorm>>()
+const route = useRoute()
+const brainstorm = ref<InstanceType<typeof Brainstorm>>()
 
 // methods
 function create() {

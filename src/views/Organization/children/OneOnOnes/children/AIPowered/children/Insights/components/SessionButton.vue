@@ -1,0 +1,106 @@
+<template>
+  <button v-if="oneOnOneUser.role == OneOnOneUserRole.Leader && session.status != SessionStatus.InProgress && session.status != SessionStatus.Completed"
+    @click="startSession()" type="button" :class="[
+      'px-3 py-2 text-base font-medium text-center inline-flex items-center rounded-lg focus:ring-4 focus:outline-none focus:ring-blue-300',
+      'text-white border border-[#1560F6] bg-[linear-gradient(110deg,#1560F6,45%,#0f4acb,55%,#1560F6)] bg-[length:200%_100%] animate-shimmer'
+    ]">
+    <span>Proceed to Session</span>
+    <Fa class="ml-2 text-md" :icon="['fal', 'arrow-right']" />
+  </button>
+  <div v-else-if=" session.status == SessionStatus.Completed">
+    <span class="text-lg border border-success text-success inline-blockS rounded py-1 px-2">
+      <Fa :icon="['fal', 'check-circle']" class="mr-1" />
+      Session Completed
+    </span>
+    <!-- redo btn -->
+    <button v-if="oneOnOneUser.role == OneOnOneUserRole.Leader" @click="startSession(true)" v-tippy="'Redo Session'" class="text-lg text-warning ml-3">
+      <Fa :icon="['fas', 'redo']" class="mr-1" />
+    </button>
+  </div>
+  <!-- apply the animate-shimmer but with bg-warning -->
+  <button v-else-if="session.status == SessionStatus.InProgress" @click="joinSession" type="button" :class="[
+    'px-3 py-2 text-base font-medium text-center inline-flex items-center rounded-lg focus:ring-4 focus:outline-none focus:ring-blue-300',
+    'text-white bg-warning border border-[#FFA500] bg-[linear-gradient(110deg,#FFA500,45%,#FFD700,55%,#FFA500)] bg-[length:200%_100%] animate-shimmer'
+  ]">
+    <span>Proceed to Session</span>
+    <Fa class="ml-2 text-md" :icon="['fal', 'arrow-right']" />
+  </button>
+  <div v-else class="bg-gray-100 p-3 rounded text-gray-600">
+    Please wait for the leader to start the session.
+  </div>
+</template>
+<script lang="ts" setup>
+// npm dependencies
+import type { PropType } from 'vue';
+import { useRouter } from 'vue-router';
+
+// enums
+import SessionStatus from '@/enum/modules/session/SessionStatus';
+
+// stores
+import { sessionStore } from '@/stores/session/session';
+
+// types
+import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser';
+import type { Session } from '@/types/Session/Session';
+import { videoRoomStore } from '@/stores/video_room/video_room';
+import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole';
+
+const props = defineProps({
+  session: {
+    type: Object as PropType<Session>,
+    required: true
+  },
+  oneOnOneUser: {
+    type: Object as PropType<OneOnOneUser>,
+    required: true
+  },
+})
+
+const router = useRouter()
+
+// functions
+function startSession(redo = false) {
+  const form = new Form({
+    status: SessionStatus.InProgress
+  })
+
+  Swal.fire({
+    text: 'Are you sure?',
+    title: `${!redo ? 'Start' : 'Redo'} Session`,
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: '#3085d6',
+    cancelButtonColor: '#d33',
+    confirmButtonText: `Yes, ${!redo ? 'Start' : 'Redo'} it!`,
+    showLoaderOnConfirm: true,
+    allowOutsideClick: () => !Swal.isLoading(),
+    preConfirm: () => {
+      return Promise.all([createVideoRoom(), sessionStore().patch(props.session.session_id, form)])
+    }
+  }).then((result) => {
+    if (result.isConfirmed) {
+      router.push({
+        name: 'one_on_one.main',
+        params: { one_on_one_id: props.oneOnOneUser.one_on_one_id }
+      })
+    }
+  })
+}
+function joinSession() {
+  router.push({
+    name: 'one_on_one.main',
+    params: { one_on_one_id: props.oneOnOneUser.one_on_one_id }
+  })
+}
+async function createVideoRoom() {
+  // create video room
+  var form = new Form({
+    name: 'Video Room',
+    video_roomable_id: props.session.sessionable_id,
+    video_roomable_type: props.session.sessionable_type
+  })
+
+  await videoRoomStore().post(form)
+}
+</script>

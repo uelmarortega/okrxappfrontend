@@ -160,6 +160,7 @@ export default function useCrud(options: {
               ...params
             })
           }
+          resolve(data)
         })
         .catch((error) => {
           reject(error)

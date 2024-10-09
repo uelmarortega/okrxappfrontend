@@ -22,6 +22,7 @@
     "goteam",
     "headlessui",
     "imagekit",
+    "insightable",
     "itemable",
     "jsep",
     "keyresult",
@@ -62,6 +63,7 @@
     "scheduleable",
     "SCREENSHARE",
     "sessionable",
+    "sourcewiki",
     "substream",
     "Swal",
     "sweetalert",
@@ -83,8 +85,7 @@
     "webrtc",
     "xfactor",
     "xfactors",
-    "Xmark",
-    "sourcewiki",
+    "Xmark"
   ],
   "editor.inlineSuggest.showToolbar": "always"
 }
