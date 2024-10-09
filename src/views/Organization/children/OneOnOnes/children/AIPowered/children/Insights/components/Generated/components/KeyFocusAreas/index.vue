@@ -313,11 +313,17 @@ function saveEdit() {
       });
   }
 }
-
-
-onMounted(() => {
+function regenerate() {
   if (!focusArea1.value || !focusArea2.value) {
     aiInsightStore().regenerateFocusAreaAiInsights(focusAreaAiInsight.value?.ai_insight_id || 0)
+      .then(() => {
+        // retry if failed
+        regenerate()
+      })
   }
+}
+
+onMounted(() => {
+  regenerate()
 })
 </script>
