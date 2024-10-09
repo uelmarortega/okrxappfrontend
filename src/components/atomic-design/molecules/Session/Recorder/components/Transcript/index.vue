@@ -18,7 +18,7 @@
             class="px-2 py-[0.5rem] text-[.7rem] text-gray-800 border border-gray-300 bg-white rounded-md"
             :class="'w-[180px]'">
             <div class="flex justify-between">
-              <div class="capitalize">Task Priorities</div>
+              <div class="capitalize">Filter</div>
               <div class="ml-[10px]">
                 <Fa :icon="['fal', 'chevron-down']" />
               </div>
@@ -259,7 +259,7 @@ const transcriptionItems = computed(() => {
 
         transcriptions.push({
           user_id: attendance.user_id,
-          playback_timestamp: (transcription.playback_timestamp / 1000) + parseFloat(segment.start),
+          playback_timestamp: transcription.playback_timestamp == 'undefined' ? (transcription.playback_timestamp / 1000) + parseFloat(segment.start) : 'undefined',
           timestamp: parseFloat(transcription.timestamp) + (parseFloat(segment.start) * 1000),
           recording_duration_in_seconds: transcription.duration,
           ...segment, // Keep original segment data for later processing

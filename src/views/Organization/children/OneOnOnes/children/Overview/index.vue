@@ -1,0 +1,80 @@
+<template>
+  <div v-if="isViewable && oneOnOne" class="h-full flex flex-col">
+    <div class="border-b bg-white flex items-center">
+      <div class="mr-auto text-lg p-3 font-semibold">
+        {{ oneOnOne.name }}
+      </div>
+      <div class="p-3 pr-5 text-primary font-semibold">
+        {{ useDateFormatter().formatDate(oneOnOneStore().currentDate, 'cccc, LLL do, yyyy') }}
+      </div>
+    </div>
+    <Info :one-on-one="oneOnOne" />
+    <NextSchedule :one-on-one="oneOnOne" />
+    <History :one-on-one="oneOnOne" />
+  </div>
+  <UnableToAccessPage v-else-if="isLoaded" />
+  <div class="absolute-center" v-else>
+    <LoadingIndicator />
+  </div>
+</template>
+
+<script setup lang="ts">
+// npm dependencies
+import { computed, onMounted, ref } from 'vue'
+import { useRoute } from 'vue-router'
+
+// stores
+import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
+
+// composables
+import { useDateFormatter } from '@/composables/utils/useDateFormatter'
+import useOneOnOne from '@/composables/utils/OneOnOne/useOneOnOne'
+
+// common components
+import UnableToAccessPage from '@/components/atomic-design/atoms/UnableToAccessPage.vue'
+import LoadingIndicator from '@/components/atomic-design/molecules/LoadingIndicator.vue'
+
+// relative components
+import Info from './components/Info.vue'
+import NextSchedule from './components/NextSchedule.vue'
+import History from './components/History/index.vue'
+
+
+const route = useRoute()
+const isLoaded = ref(false)
+const oneOnOne = computed(() =>
+  oneOnOneStore().entries.find((i: any) => i.one_on_one_id == route.params.one_on_one_id)
+)
+const isViewable = computed(() => {
+  if (isLoaded.value && oneOnOne.value) {
+    return useOneOnOne().checkIfAuthCanView(oneOnOne.value)
+  }
+  return
+})
+
+// methods
+async function fetch() {
+  await oneOnOneStore()
+    .find(route.params.one_on_one_id.toString(), {
+      include_next_schedule: true,
+      eager_loads: [
+        'oneOnOneUsers',
+        'oneOnOneUsers.user',
+        'oneOnOneUsers.user.profile',
+        'oneOnOneUsers.user.organizations',
+        'oneOnOneClient',
+        'schedule',
+        'oneOnOneClient.organization',
+        'latestSession',
+      ]
+    })
+    .then(() => {
+      isLoaded.value = true
+    })
+}
+
+onMounted(async () => {
+  await fetch()
+})
+
+</script>

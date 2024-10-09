@@ -40,6 +40,7 @@ type Schedule = {
 
   created_at: string
   updated_at: string
+  next_schedule: string
 }
 
 export type { Schedule }

@@ -316,6 +316,40 @@ export default <RouteRecordRaw[]>[
             ]
           },
           {
+            path: ':one_on_one_id/overview',
+            name: 'one_on_one.overview',
+            component: () =>
+              import('@/views/Organization/children/OneOnOnes/children/Overview/index.vue'),
+          },
+
+          {
+            path: ':one_on_one_id/ai_powered',
+            name: 'one_on_one.ai_powered',
+            component: () =>
+              import('@/views/Organization/children/OneOnOnes/children/AIPowered/index.vue'),
+            redirect: { name: 'one_on_one.ai_powered.check_in' },
+            children: [
+              {
+                path: 'check_in',
+                name: 'one_on_one.ai_powered.check_in',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/OneOnOnes/children/AIPowered/children/CheckIn/index.vue'
+                  )
+              },
+              {
+                path: 'insights',
+                name: 'one_on_one.ai_powered.insights',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/OneOnOnes/children/AIPowered/children/Insights/index.vue'
+                  )
+              },
+            ]
+          },
+
+
+          {
             path: ':one_on_one_id',
             name: 'one_on_one',
             component: () =>
