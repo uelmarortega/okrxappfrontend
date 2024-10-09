@@ -4,8 +4,9 @@
       <div class="text-lg" v-if="session">Team Member Check-in</div>
       <div class="text-center absolute-center">
         <div v-show="!session">
-          <div class="flex justify-center"><img class="mb-10 w-[25rem]"
-              src="@/assets/images/1on1/ai_powered/team-member-check-in.gif" /></div>
+          <div class="flex justify-center">            
+              <LottieAnimation class="mb-10" path="/src/assets/images/1on1/ai_powered/team-member-check-in.json" :loop="true" :autoplay="true" />
+            </div>
           <div class="text-[30px] font-bold mb-3">Team Member Check-in</div>
           <div class="text-md mb-5">Share your progress, challenges, and goals to get ready for your 1-on-1.</div>
           <div>
@@ -100,6 +101,9 @@ import { aiInsightStore } from '@/stores/ai/ai_insight'
 import { sessionStore } from '@/stores/session/session'
 import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
 import { authStore } from '@/stores/auth'
+
+// atomic components
+import LottieAnimation from '@/components/atomic-design/atoms/LottieAnimation.vue'
 
 // relative components
 import CreateSession from './components/CreateSession.vue'

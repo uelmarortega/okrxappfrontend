@@ -41,8 +41,9 @@
 
               <!-- session started, but the team-member has not yet completed the check-in -->
               <div class="text-center absolute-center" v-else-if="member?.user_id != authStore().user_id">
-                <div class="flex justify-center"><img class="mb-10 w-[25rem]"
-                    src="@/assets/images/1on1/ai_powered/waiting-for-check-in-completion.gif" /></div>
+                <div class="flex justify-center">
+                    <LottieAnimation class="mb-10" path="/src/assets/images/1on1/ai_powered/waiting-for-check-in-completion.json"  :loop="true" :autoplay="true" />
+                  </div>
                 <div class="text-[30px] font-bold mb-3">Waiting for Check-in Completion</div>
                 <div class="text-md mb-5">
                   The Team Member has not yet completed their Check-in. Please allow time for its completion.
@@ -125,7 +126,7 @@
         <div v-else class="absolute-center">
           <div class="flex flex-col items-center gap-3">
             <div>
-              <img class="w-[2rem] animate-pulse" src="@/assets/images/1on1/ai_powered/ai-icon.gif" />
+              <LottieAnimation path="/src/assets/images/1on1/ai_powered/ai-icon.json" :customClass="'!w-[2rem] animate-pulse'" :loop="true" :autoplay="true" />
             </div>
             <div>
               <h2 class="text-lg font-medium animate-pulse">Generating AI Insights...</h2>
@@ -139,8 +140,8 @@
   <!-- session not yet started, or the team-member has not yet the clicked the CHECK-IN button -->
   <div v-else>
     <div class="text-center absolute-center">
-      <div class="flex justify-center"><img class="mb-10 w-[25rem]"
-          src="@/assets/images/1on1/ai_powered/waiting-for-check-in.gif" /></div>
+      <div class="flex justify-center">
+        <LottieAnimation class="mb-10" path="/src/assets/images/1on1/ai_powered/waiting-for-check-in.json" :loop="true" :autoplay="true" /></div>
       <div class="text-[30px] font-bold mb-3">Waiting for Team Member Check-in</div>
       <div class="text-md mb-5">
         Please wait for the Team Member to start the Check-in. You may send a reminder if needed.
@@ -187,6 +188,8 @@ import { authStore } from '@/stores/auth'
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 import CheckIn from '@/views/Organization/children/OneOnOnes/children/Detail/children/CheckIn/index.vue'
 import Okrxs from '@/views/Organization/children/OneOnOnes/children/Detail/children/Okrxs/index.vue'
+import LottieAnimation from '@/components/atomic-design/atoms/LottieAnimation.vue'
+
 
 // relative components
 import SessionRecap from './components/SessionRecap/index.vue'
