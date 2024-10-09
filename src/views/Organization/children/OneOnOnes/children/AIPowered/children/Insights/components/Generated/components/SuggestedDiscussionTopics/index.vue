@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div v-if="focusArea1 && focusArea2">
     <div class="flex items-center mb-3">
       <div class="mr-auto">
         <div class="flex items-center font-semibold">
@@ -33,6 +33,17 @@
     <FocusArea v-if="focusArea2" :form="form" :focus-area="focusArea2" :identifier-area="'focus_area_2'"
       :oneOnOneUser="oneOnOneUser" :is-editing="isEditing" @updateInsight="updateFocusAreaInsight"
       @updateSuggestions="updateFocusAreaSuggestions" />
+  </div>
+  <div v-else>
+    <div class="flex items-center mb-3">
+      <div class="mr-auto">
+        <div class="flex items-center font-semibold">
+          <Fa :icon="['fal', 'wand-sparkles']" class="text-primary mr-3 animate-pulse" /> Suggested Discussion Topics &
+          Questions
+        </div>
+      </div>
+    </div>
+    <Spinner />
   </div>
 </template>
 
