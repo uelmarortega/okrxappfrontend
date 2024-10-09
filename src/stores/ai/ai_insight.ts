@@ -14,7 +14,8 @@ export const aiInsightStore = defineStore('ai_insight', () => {
     resource: {
       identifier: 'ai_insight_id',
       path: 'ai_insights'
-    }
+    },
+    allowComplexProps: true,
   })
 
   function generateAiInsights(
@@ -34,6 +35,24 @@ export const aiInsightStore = defineStore('ai_insight', () => {
         .post(`${import.meta.env.VITE_BACKEND_URL}/api/ai_insights/generate`)
         .then(({ data: { data } }: any) => {
           crud.merge(data)
+
+          resolve(data)
+        })
+        .catch(reject)
+    })
+  }
+
+  function regenerateFocusAreaAiInsights(ai_insight_id: number) {
+    return new Promise((resolve, reject) => {
+      const form = new Form({})
+      form
+        .patch(
+          `${
+            import.meta.env.VITE_BACKEND_URL
+          }/api/ai_insights/${ai_insight_id}/regenerate_focus_area`
+        )
+        .then(({ data: { data } }: any) => {
+          crud.insert(data)
 
           resolve(data)
         })
@@ -68,6 +87,7 @@ export const aiInsightStore = defineStore('ai_insight', () => {
     ...crud,
     entries: crud.entries as Ref<AiInsight[]>,
     generateAiInsights,
+    regenerateFocusAreaAiInsights,
     listen
   }
 })

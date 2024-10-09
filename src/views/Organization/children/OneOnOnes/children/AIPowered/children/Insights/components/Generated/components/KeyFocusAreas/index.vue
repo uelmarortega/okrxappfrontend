@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div v-if="focusArea1 && focusArea2">
     <div class="flex items-center mb-3">
       <div class="mr-auto">
         <div class="flex items-center font-semibold">
@@ -69,11 +69,21 @@
       </div>
     </div>
   </div>
+  <div v-else>
+    <div class="flex items-center mb-3">
+      <div class="mr-auto">
+        <div class="flex items-center font-semibold">
+          <Fa :icon="['fal', 'wand-sparkles']" class="text-primary mr-3 animate-pulse" /> Key Focus Areas
+        </div>
+      </div>
+    </div>
+    <Spinner />
+  </div>
 </template>
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed, type PropType } from 'vue';
+import { ref, computed, type PropType, onMounted } from 'vue';
 import { Button, Spinner } from 'flowbite-vue';
 import { Radar } from 'vue-chartjs'
 import {
@@ -162,7 +172,6 @@ const isChanged = computed(() => {
 
 
 const chartData = computed<any>(() => {
-  console.log([content.value?.communication, content.value?.growth, content.value?.motivation, content.value?.work])
   var cData = {
     labels: [
       'Communication',
@@ -305,4 +314,10 @@ function saveEdit() {
   }
 }
 
+
+onMounted(() => {
+  if (!focusArea1.value || !focusArea2.value) {
+    aiInsightStore().regenerateFocusAreaAiInsights(focusAreaAiInsight.value?.ai_insight_id || 0)
+  }
+})
 </script>
