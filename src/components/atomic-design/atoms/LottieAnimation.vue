@@ -4,7 +4,8 @@
 
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
-import lottie, { AnimationItem } from 'lottie-web'
+import lottie from 'lottie-web'
+import type { AnimationItem } from 'lottie-web'
 
 // Define props
 const props = defineProps({
