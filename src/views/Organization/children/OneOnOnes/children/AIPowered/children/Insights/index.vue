@@ -42,8 +42,9 @@
               <!-- session started, but the team-member has not yet completed the check-in -->
               <div class="text-center absolute-center" v-else-if="member?.user_id != authStore().user_id">
                 <div class="flex justify-center">
-                    <LottieAnimation class="mb-10" path="/json/ai_powered/waiting-for-check-in-completion.json"  :loop="true" :autoplay="true" />
-                  </div>
+                  <LottieAnimation class="mb-10" path="/json/ai_powered/waiting-for-check-in-completion.json"
+                    :loop="true" :autoplay="true" />
+                </div>
                 <div class="text-[30px] font-bold mb-3">Waiting for Check-in Completion</div>
                 <div class="text-md mb-5">
                   The Team Member has not yet completed their Check-in. Please allow time for its completion.
@@ -123,10 +124,27 @@
 
           </div>
         </PerfectScrollbar>
+        <div v-else-if="preMeetingInsightStatus == 'failed'" class="absolute-center">
+          <div class="flex flex-col items-center gap-3">
+            <div>
+              <Fa class="text-danger" size="4x" :icon="['fal', 'user-robot-xmarks']" />
+            </div>
+            <div class="text-center">
+              <h2 class="text-lg font-medium">Something went wrong while generating AI insights...</h2>
+
+              <button :disabled="isRequestingToGenerate" @click="generateAIInsights"
+                class="text-primary border border-primary rounded px-3 mt-3">
+                <Spinner v-if="isRequestingToGenerate" />
+                <span v-else>Try Again</span>
+              </button>
+            </div>
+          </div>
+        </div>
         <div v-else class="absolute-center">
           <div class="flex flex-col items-center gap-3">
             <div>
-              <LottieAnimation path="/json/ai_powered/ai-icon.json" :customClass="'!w-[2rem] animate-pulse'" :loop="true" :autoplay="true" />
+              <LottieAnimation path="/json/ai_powered/ai-icon.json" :customClass="'!w-[2rem] animate-pulse'"
+                :loop="true" :autoplay="true" />
             </div>
             <div>
               <h2 class="text-lg font-medium animate-pulse">Generating AI Insights...</h2>
@@ -141,7 +159,9 @@
   <div v-else>
     <div class="text-center absolute-center">
       <div class="flex justify-center">
-        <LottieAnimation class="mb-10" path="/json/ai_powered/waiting-for-check-in.json" :loop="true" :autoplay="true" /></div>
+        <LottieAnimation class="mb-10" path="/json/ai_powered/waiting-for-check-in.json" :loop="true"
+          :autoplay="true" />
+      </div>
       <div class="text-[30px] font-bold mb-3">Waiting for Team Member Check-in</div>
       <div class="text-md mb-5">
         Please wait for the Team Member to start the Check-in. You may send a reminder if needed.
@@ -198,6 +218,8 @@ import SessionButton from './components/SessionButton.vue'
 import GeneratedModal from './components/Generated/components/GeneratedModal.vue'
 import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole'
 import { useRouter } from 'vue-router'
+import { aiInsightStore } from '@/stores/ai/ai_insight'
+import { Spinner } from 'flowbite-vue'
 
 const props = defineProps({
   oneOnOne: {
@@ -215,6 +237,7 @@ const router = useRouter()
 // refs
 const view = ref('check-in')
 const generatedModal = ref<InstanceType<typeof GeneratedModal>>()
+const isRequestingToGenerate = ref(false)
 
 // computed
 const preMeetingInsightStatus = computed(() => props.session?.meta?.pre_meeting_insight_status)
@@ -241,6 +264,17 @@ const timeSlot = computed(() => {
 // functions
 function reload() {
   location.reload()
+}
+function generateAIInsights() {
+  isRequestingToGenerate.value = true
+  aiInsightStore().generateAiInsights(props.session?.session_id as number, 'session', true)
+    .then(() => {
+      // refresh session data
+      sessionStore().find(props.session?.session_id as number)
+        .then(() => {
+          isRequestingToGenerate.value = true
+        })
+    })
 }
 
 onMounted(() => {

@@ -145,6 +145,7 @@ import {
   faWandMagicSparkles,
   faWandMagic,
   faWandSparkles,
+  faUserRobotXmarks,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -523,7 +524,8 @@ library.add(
   faCommentDotsSolid,
   faCommentDots,
   faKeySolid,
-  faRedoSolid
+  faRedoSolid,
+  faUserRobotXmarks
 )
 
 export default {
