@@ -146,6 +146,10 @@ import {
   faWandMagic,
   faWandSparkles,
   faUserRobotXmarks,
+  faHandshake,
+  faBullseyeArrow,
+  faComments,
+  faMemoPad,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -524,7 +528,11 @@ library.add(
   faCommentDots,
   faKeySolid,
   faRedoSolid,
-  faUserRobotXmarks
+  faUserRobotXmarks,
+  faHandshake,
+  faBullseyeArrow,
+  faComments,
+  faMemoPad,
 )
 
 export default {
