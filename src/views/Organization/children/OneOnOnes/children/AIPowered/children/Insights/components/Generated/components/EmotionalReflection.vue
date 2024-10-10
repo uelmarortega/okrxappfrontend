@@ -25,7 +25,8 @@
 
     <div class="text-base">
       <div class="flex gap-4">
-        <div class="bg-gradient-to-r from-yellow-300 to-orange-500 rounded-md p-4 w-1/2">
+        <div class="dynamic-background bg-gradient-to-r from-yellow-300 to-orange-500 rounded-md p-4 w-1/2"
+          @mousemove="handleMouseMove" @mouseleave="resetBackground">
           <span class="bg-[#f0f0f0] text-yellow-300 text-sm font-semibold rounded px-2 py-1 mb-3">
             Release Word
           </span>
@@ -44,7 +45,8 @@
           </div>
         </div>
 
-        <div class="bg-gradient-to-r from-blue-400 to-blue-700 rounded-md p-4 w-1/2">
+        <div class="dynamic-background bg-gradient-to-r from-blue-400 to-blue-700 rounded-md p-4 w-1/2"
+          @mousemove="handleMouseMove" @mouseleave="resetBackground">
           <span class="bg-[#f0f0f0] text-blue-400 text-sm font-semibold rounded px-2 py-1 mb-3">
             Power Word
           </span>
@@ -147,6 +149,25 @@ const isChanged = computed(() => {
   return JSON.stringify(form.value.content) !== JSON.stringify(originalContent.value);
 });
 
+// Mouse hover functions for dynamic background
+function handleMouseMove(event: MouseEvent) {
+  const { offsetX, offsetY, target } = event;
+  const targetElement = target as HTMLElement;
+  const width = targetElement.offsetWidth;
+  const height = targetElement.offsetHeight;
+
+  const xPercent = (offsetX / width) * 100;
+  const yPercent = (offsetY / height) * 100;
+
+  targetElement.style.backgroundPosition = `${xPercent}% ${yPercent}%`;
+  targetElement.style.backgroundSize = '200% 200%'; // Enlarges the background for the hover effect
+}
+
+function resetBackground(event: MouseEvent) {
+  const targetElement = event.target as HTMLElement;
+  targetElement.style.backgroundPosition = 'center';
+  targetElement.style.backgroundSize = '100% 100%'; // Resets the background size
+}
 
 function startEditing() {
   if (aiInsight.value) {
@@ -187,3 +208,11 @@ function saveEdit() {
   }
 }
 </script>
+
+<style scoped>
+.dynamic-background {
+  background-position: center;
+  background-size: 100% 100%;
+  transition: background-position 0.3s ease, background-size 0.3s ease;
+}
+</style>
