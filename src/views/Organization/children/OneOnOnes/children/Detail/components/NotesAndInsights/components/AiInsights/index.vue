@@ -1,10 +1,17 @@
 <template>
   <div>
     <div v-if="isLoaded" class="flex bg-white min-h-[200px] h-full border rounded-b relative">
-      <div class="w-[200px] border-r">
-        <div @click="view = label" :class="{ 'bg-gray-200 text-primary': view == label }"
-          class="border-b p-3 py-2 cursor-pointer" v-for="label in insightLabels" :key="label">
-          {{ label }}
+      <div class="w-[210px] border-r">
+        <div @click="view = option.label" :class="{ 'bg-gray-200 text-primary': view == option.label }"
+          class="border-b p-3 py-4 cursor-pointer text-base flex items-center space-x-1"
+          v-for="(option, index) in insightLabels" :key="index">
+
+          <div class="w-6 flex justify-center">
+            <Fa :icon="['fal', `${option.icon}`]" />
+            <OKRxIcon :is-active="view == option.label" width="14" height="13" v-if="index == 3" />
+          </div>
+
+          <span>{{ option.label }}</span>
         </div>
       </div>
       <div class="flex-1 p-4">
@@ -60,6 +67,7 @@ import NvcGuide from '../../../../../AIPowered/children/Insights/components/Gene
 import OkrxOverview from '../../../../../AIPowered/children/Insights/components/Generated/components/OkrxOverview.vue';
 import KeyFocusAreas from '../../../../../AIPowered/children/Insights/components/Generated/components/KeyFocusAreas/index.vue';
 import SuggestedDiscussionTopics from '../../../../../AIPowered/children/Insights/components/Generated/components/SuggestedDiscussionTopics/index.vue';
+import OKRxIcon from '@/components/atomic-design/atoms/icons/huddle/OKRx.vue'
 
 const props = defineProps({
   oneOnOne: {
@@ -73,13 +81,35 @@ const props = defineProps({
 })
 
 const insightLabels = [
-  'AI Insights Overview',
-  'Emotional Reflection',
-  'NVC Guide',
-  'OKRx Overview',
-  'Key Focus Areas',
-  'Suggested Discussions',
-]
+  {
+    icon: 'memo-pad',
+    label: 'AI Insights Overview'
+  },
+  {
+    icon: 'face-smile',
+    label: 'Emotional Reflection'
+  },
+  {
+    icon: 'handshake',
+    label: 'NVC Guide'
+  },
+  {
+    icon: '',
+    label: 'OKRx Overview'
+  },
+  {
+    icon: 'bullseye-arrow',
+    label: 'Key Focus Areas'
+  },
+  {
+    icon: 'comments',
+    label: 'Suggested Discussions'
+  },
+  // {
+  //   icon: 'thumbs-up',
+  //   label: 'Feedback & Recognition'
+  // }
+];
 
 // refs
 const view = ref('AI Insights Overview')
