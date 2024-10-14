@@ -141,14 +141,13 @@
         </a>
       </router-link>
 
-      <div class="border-t" v-if="session && session?.status != 'missed'"></div>
+      <div class="border-t"></div>
 
       <button v-tippy="{ content: 'OKRx AI', placement: 'left' }"
         :class="[{ 'text-primary': okrxStore().isWidgetExpanded }]" @click="expandWidget()"
         class="block relative w-full h-[40px] rounded mt-2 text-lg">
         <Fa :icon="['fas', 'sparkles']" class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" />
       </button>
-
 
       <router-link :to="{ name: 'one_on_one.export_preview', query: routeRedirection.query }" custom
         v-slot="{ href, navigate }">
