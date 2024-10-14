@@ -28,9 +28,11 @@
           <div class="my-10">
             <div
               class="text-2xl font-bold bg-gradient-to-r from-blue-500 via-blue-600 to-blue-700 bg-clip-text text-transparent">
-              Hello, <span class="capitalized">{{ userMember?.profile?.first_name }}</span>
+              Hello, <span class="capitalize">{{ userMember?.profile?.first_name }}</span>
             </div>
-            <div class="font-medium text-gray-500 text-lg">How can I help you today?</div>
+            <div class="font-medium text-gray-500 text-lg typewriter-animation">
+              How can I help you today?
+            </div>
           </div>
 
           <div class="space-y-4 w-full">
@@ -130,3 +132,37 @@ function handleRemoveItem() {
 }
 
 </script>
+
+
+<style lang="scss" scoped>
+@keyframes typewriter {
+  0% {
+    width: 0;
+  }
+
+  100% {
+    width: 100%;
+  }
+}
+
+.typewriter-animation {
+  white-space: nowrap;
+  overflow: hidden;
+  display: inline-block;
+  border-right: white;
+  animation: typewriter 2s steps(40) 1 normal both,
+    blink 0.75s step-end infinite;
+}
+
+@keyframes blink {
+
+  0%,
+  100% {
+    border-color: transparent;
+  }
+
+  50% {
+    border-color: black;
+  }
+}
+</style>
