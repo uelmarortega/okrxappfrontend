@@ -10,6 +10,7 @@ import type { Chat } from '@/types/Chat/Chat'
 // stores
 import { authStore } from '@/stores/auth'
 import { huddleStore } from '@/stores/huddle/huddle'
+import CompletionStatus from '@/enum/modules/ai/CompletionStatus'
 
 export default function useChatListener(crud: any) {
   const newChat = ref<Chat>()
@@ -35,6 +36,16 @@ export default function useChatListener(crud: any) {
           })
           .listen('.chat.deleted', (e: { model: any }) => {
             crud.remove(e.model)
+          })
+          .listen('.messageCompletionStreamEvent', (e: any) => {
+            const chat = crud.entries.value.find((i: any) => i.chat_id == e.chatId)
+            if (chat.completion_status == CompletionStatus.InProgress) {
+              crud.insert({
+                ...chat,
+                chat_id: e.chatId,
+                message: (chat?.message || '') + e.content
+              })
+            }
           })
       }
     })

@@ -1,0 +1,101 @@
+<template>
+  <div class="border-t p-3 bg-slate-200 flex">
+    <div class="grow relative">
+      <Input v-model="form.message" :disabled="form.busy || fileStatusBusy" @keydown.enter="handleEnter" />
+    </div>
+
+    <button @click="submit" class="px-4 active:ring-2 active:ring-blue-300" :disabled="fileStatusBusy">
+      <Spinner v-if="form.busy" />
+      <Fa v-else :icon="['fas', 'paper-plane']" />
+    </button>
+  </div>
+</template>
+<script setup lang="ts">
+// npm dependencies
+import { computed, ref } from 'vue'
+import { Spinner } from 'flowbite-vue'
+
+// stores
+import { chatStore } from '@/stores/chat/chat'
+import { fileStore } from '@/stores/file/file'
+
+// common components
+import BubbleRichTextEditor from '@/components/atomic-design/atoms/RichTextEditor/Bubble.vue'
+import Input from '@/components/atomic-design/atoms/Input.vue'
+
+const props = defineProps({
+  chatableId: {
+    type: Number,
+    required: true
+  },
+  chatableType: {
+    type: String,
+    required: true
+  }
+})
+
+// states
+const form = ref<Form>(
+  new Form({
+    chatable_id: null,
+    chatable_type: null,
+    message: null
+  })
+)
+const bubbleRichTextEditor = ref<InstanceType<typeof BubbleRichTextEditor>>()
+const imageInput = ref<HTMLInputElement | null>(null);
+
+const fileStatusBusy = computed(() => {
+  return fileStore().fileStatus === 'uploading'
+})
+
+const triggerImageUpload = () => {
+  imageInput.value?.click();
+};
+
+const emits = defineEmits(['created'])
+
+// methods
+function handleEnter(evt: KeyboardEvent) {
+  if (evt.key == 'Enter' && !(evt.ctrlKey || evt.shiftKey)) {
+    submit()
+  }
+}
+function submit() {
+  form.value.chatable_id = props.chatableId
+  form.value.chatable_type = props.chatableType
+  console.log(form.value.message)
+
+  if (form.value.message && !fileStatusBusy.value) {
+    chatStore()
+      .post(form.value)
+      .then((data) => {
+        form.value.reset()
+        bubbleRichTextEditor.value?.focus()
+        setTimeout(() => {
+          emits('created', data)
+        }, 200)
+      })
+  }
+}
+
+function onImageSelected() {
+  const file = imageInput.value?.files?.[0];
+  if (file) {
+    bubbleRichTextEditor.value?.onImageUpload(file)
+    if (imageInput.value) {
+      imageInput.value.value = ''
+    }
+  }
+
+}
+
+
+function focus() {
+  bubbleRichTextEditor.value?.focus()
+}
+
+defineExpose({
+  focus
+})
+</script>

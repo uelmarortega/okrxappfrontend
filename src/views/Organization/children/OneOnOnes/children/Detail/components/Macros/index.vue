@@ -154,6 +154,9 @@
         </a>
       </router-link>
     </PerfectScrollbar>
+    <div v-if="session" class="bg-danger h-full w-[400px] absolute right-full">
+      <Copilot :sessionable-id="session.session_id" sessionable-type="session" />
+    </div>
   </div>
 </template>
 
@@ -184,6 +187,7 @@ import CoachingInactive from '@/components/atomic-design/atoms/icons/oneOnOne/co
 import RetroStatisticActive from '@/components/atomic-design/atoms/icons/retrospective/statistic-active.vue'
 import RetroStatisticInActive from '@/components/atomic-design/atoms/icons/retrospective/statistic-inactive.vue'
 import Teramind from '@/components/atomic-design/atoms/icons/oneOnOne/teramind.vue'
+import Copilot from '@/components/atomic-design/organisms/Copilot/index.vue'
 
 // state
 const macroControl = useMacroControl()
