@@ -77,7 +77,7 @@
         <transition enter-active-class="transition-opacity ease-in-out duration-500"
           leave-active-class="transition-opacity ease-in-out" enter-from-class="opacity-0" enter-to-class="opacity-100"
           leave-from-class="opacity-100" leave-to-class="opacity-0">
-          <CoPilot v-if="okrxStore().isWidgetExpanded" @close="handleCloseCopilot" />
+          <CoPilot v-if="okrxStore().isWidgetExpanded" @close="handleCloseCopilot" :oneOnOne="oneOnOne" />
         </transition>
 
         <!-- export macro pdf -->

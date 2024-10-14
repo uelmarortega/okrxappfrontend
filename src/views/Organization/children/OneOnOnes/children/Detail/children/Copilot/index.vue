@@ -3,8 +3,8 @@
     <div class="flex border-b items-center">
       <div class="flex items-center p-3">
 
-        <Options ref="departmentSelect" id="department" @selected-item="handleSelectItem"
-          @clearItem="handleRemoveItem" useSlot>
+        <Options ref="departmentSelect" id="department" @selected-item="handleSelectItem" @clearItem="handleRemoveItem"
+          :member="userMember" useSlot>
           <template v-slot:default="item">
             {{ item.name }}
           </template>
@@ -28,7 +28,7 @@
           <div class="my-10">
             <div
               class="text-3xl font-semibold bg-gradient-to-r from-blue-500 via-blue-600 to-blue-700 bg-clip-text text-transparent">
-              Hello, Vivian
+              Hello, {{ userMember?.profile?.first_name }}
             </div>
             <div class="font-medium text-gray-500 text-xl">How can I help you today?</div>
           </div>
@@ -85,9 +85,38 @@
 </template>
 
 <script setup lang="ts">
-//relative components
+// npm dependencies
+import { computed, type PropType } from 'vue'
 
+// types
+import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
+import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
+
+// stores
+import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
+import { userStore } from '@/stores/user'
+
+//relative components
 import Options from './components/Options.vue'
+
+
+const props = defineProps({
+  oneOnOne: {
+    type: Object as PropType<OneOnOne>,
+    required: true
+  },
+})
+
+
+const oneOnOneUsers = computed(() =>
+  oneOnOneUserStore().entries.filter(
+    (entry: OneOnOneUser) => entry.one_on_one_id === props.oneOnOne.one_on_one_id
+  )
+)
+const member = computed(() => oneOnOneUsers.value?.find((entry) => entry.role === 'member'))
+const userMember = computed(() =>
+  userStore().entries.find((entry: any) => entry.user_id === member.value?.user_id)
+)
 
 
 function handleSelectItem(item: any) {

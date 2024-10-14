@@ -12,7 +12,6 @@
               <!-- @vue-ignore -->
               {{ selected.label }}
             </div>
-
           </div>
 
           <button type="button" class="absolute inset-y-0 right-2 flex items-center">
@@ -41,14 +40,29 @@
 
 <script setup lang="ts">
 //npm dependencies
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, computed, type PropType } from 'vue'
+
+//types
+import type { User } from '@/types/User/User';
 
 // common components
 import Dropdown from '@/components/atomic-design/atoms/Dropdown.vue'
 
-const searchInput = ref('')
-const selected = ref({})
-const emits = defineEmits(['selectedItem', 'clearItem'])
+
+const props = defineProps({
+  member: {
+    type: Object as PropType<User>,
+  },
+})
+
+
+const selected = ref<Item>({
+  value: '',
+  label: '',
+  icon: '',
+  description: ''
+})
+const emits = defineEmits(['selectedItem'])
 
 const isLoaded = ref(false)
 
@@ -60,10 +74,10 @@ interface Item {
 }
 
 
-const options = ref([
+const options = computed(() => [
   {
     value: "oneOnOne",
-    label: "1-on-1 Meeting w/Vivian",
+    label: `1-on-1 Meeting w/${props.member?.profile?.first_name ?? 'Unknown'}`, // Fallback in case first_name is undefined
     icon: "message-lines",
     description: "For questions specific to the current meeting"
   },
@@ -73,25 +87,15 @@ const options = ref([
     icon: "file-lines",
     description: "For general questions and assistance"
   }
-])
+]);
 
 
 function select(item: Item) {
   emits('selectedItem', item)
   selected.value = item
-  searchInput.value = ''
-}
-
-function clear() {
-
 }
 
 onMounted(() => {
   selected.value = options.value[0]
-})
-
-defineExpose({
-  clear,
-  select
 })
 </script>
