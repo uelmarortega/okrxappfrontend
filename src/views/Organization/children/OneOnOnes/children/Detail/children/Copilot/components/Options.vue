@@ -4,7 +4,7 @@
       <template #trigger>
         <div class="relative" @click="isLoaded = true">
 
-          <div class="border rounded p-1 px-2 w-[250px]">
+          <div class="border rounded p-1 px-2 w-[270px]">
 
             <div class="flex">
               <!-- @vue-ignore -->
@@ -29,7 +29,7 @@
 
             <div class="text-base">
               <div class="font-semibold">{{ item.label }}</div>
-              <p class="text-sm text-gray-500">{{ item.description }}</p>
+              <div class="text-sm text-gray-500">{{ item.description }}</div>
             </div>
           </div>
         </div>
@@ -79,13 +79,13 @@ const options = computed(() => [
     value: "oneOnOne",
     label: `1-on-1 Meeting w/${props.member?.profile?.first_name ?? 'Unknown'}`, // Fallback in case first_name is undefined
     icon: "message-lines",
-    description: "For questions specific to the current meeting"
+    description: "For questions specific to the current meeting."
   },
   {
     value: "general",
     label: "General",
     icon: "file-lines",
-    description: "For general questions and assistance"
+    description: "For general questions and assistance."
   }
 ]);
 

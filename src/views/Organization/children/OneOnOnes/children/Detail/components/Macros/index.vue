@@ -144,15 +144,16 @@
       <div class="border-t"></div>
 
       <button v-tippy="{ content: 'OKRx AI', placement: 'left' }"
-        :class="[{ 'text-primary': okrxStore().isWidgetExpanded }]" @click="expandWidget()"
+        :class="okrxStore().isWidgetExpanded ? 'text-primary' : 'text-gray-700'" @click="expandWidget()"
         class="block relative w-full h-[40px] rounded mt-2 text-lg">
+
         <Fa :icon="['fas', 'sparkles']" class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" />
       </button>
 
       <router-link :to="{ name: 'one_on_one.export_preview', query: routeRedirection.query }" custom
         v-slot="{ href, navigate }">
         <a v-tippy="{ content: 'Export 1on1 Session', placement: 'left' }" target="_blank"
-          class="block relative w-full h-[40px] rounded mt-2" :href="href" @click="(evt) => {
+          class="block relative w-full h-[40px] rounded" :href="href" @click="(evt) => {
             navigate(evt)
           }
             " v-if="session && session?.status != 'missed'">
@@ -204,7 +205,6 @@ defineProps({
 })
 
 function expandWidget() {
-  console.log("expand::")
   okrxStore().toggleOKRxAi()
 }
 
