@@ -7,13 +7,13 @@
         </span>
       </template>
       <list-group>
-        <list-group-item @click="editOkrx('status')">
+        <list-group-item @click="editOkrx('status')" v-if="okrx.status === Status.Active">
           <template #prefix>
             <Fa :icon="['fal', 'chart-line']"></Fa>
           </template>
           Graphical View
         </list-group-item>
-        <list-group-item v-if="okrx.status !== Status.Retired" @click="editOkrx('description')">
+        <list-group-item v-if="okrx.status === Status.Active" @click="editOkrx('description')">
           <template #prefix>
             <Fa :icon="['fal', 'pen']"></Fa>
           </template>
