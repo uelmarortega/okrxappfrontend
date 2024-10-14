@@ -78,7 +78,7 @@
           <button class="absolute inset-y-0 right-2 flex items-center text-white rounded focus:outline-none"
             v-tippy="'Submit'">
             <span
-              class="bg-primary p-1 px-1.5 rounded focus:ring-2 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300">
+              class="bg-primary p-1 px-2 rounded focus:ring-2 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300">
               <Fa :icon="['fas', 'paper-plane']" />
             </span>
           </button>
