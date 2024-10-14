@@ -73,6 +73,13 @@
           </PerfectScrollbar>
         </div>
 
+        <!-- copilot toggable -->
+        <transition enter-active-class="transition-opacity ease-in-out duration-500"
+          leave-active-class="transition-opacity ease-in-out" enter-from-class="opacity-0" enter-to-class="opacity-100"
+          leave-from-class="opacity-100" leave-to-class="opacity-0">
+          <CoPilot v-if="okrxStore().isWidgetExpanded" @close="handleCloseCopilot" />
+        </transition>
+
         <!-- export macro pdf -->
         <ExportMacro class="border-l" v-if="route.name == 'one_on_one.export_preview'"
           @filter-form-export="filterExport" />
@@ -88,8 +95,8 @@
   </div>
 
   <!-- session recorder modal -->
-  <SessionRecorderModal ref="sessionRecorderModal" v-if="currentSession" :actionableData="oneOnOne" :actionableType="Model.OneOnOne"
-    :actionable-id="oneOnOne?.one_on_one_id" :session="currentSession" />
+  <SessionRecorderModal ref="sessionRecorderModal" v-if="currentSession" :actionableData="oneOnOne"
+    :actionableType="Model.OneOnOne" :actionable-id="oneOnOne?.one_on_one_id" :session="currentSession" />
 
 </template>
 <script setup lang="ts">
@@ -112,6 +119,7 @@ import { sessionStore } from '@/stores/session/session'
 import { userSignatureStore } from '@/stores/user_signature/user_signature'
 import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
 import { authStore } from '@/stores/auth'
+import { okrxStore } from '@/stores/okrx/okrx'
 
 // common components
 import SessionTimer from '@/components/atomic-design/organisms/Timer/SessionTimer/index.vue'
@@ -129,6 +137,7 @@ import SessionControls from './components/SessionControls.vue'
 import Popover from './components/Export/index.vue'
 import ExportMacro from './components/Export/Macros/index.vue'
 import NoteAndInsights from './components/NotesAndInsights/index.vue'
+import CoPilot from './children/Copilot/index.vue'
 
 // states
 const isLoaded = ref(false)
@@ -161,6 +170,9 @@ const handleViewRecording = () => {
   sessionRecorderModal.value?.show();
 };
 
+const handleCloseCopilot = () => {
+  okrxStore().isWidgetExpanded = false
+}
 
 
 // methods
