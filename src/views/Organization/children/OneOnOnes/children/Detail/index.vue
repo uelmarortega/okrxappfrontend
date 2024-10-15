@@ -172,11 +172,6 @@ const handleViewRecording = () => {
   sessionRecorderModal.value?.show();
 };
 
-const handleCloseCopilot = () => {
-  copilotSessionStore().toggleCopilotWidget()
-}
-
-
 // methods
 async function fetch() {
   await oneOnOneStore()

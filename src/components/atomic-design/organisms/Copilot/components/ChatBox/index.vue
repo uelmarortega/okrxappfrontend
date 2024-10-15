@@ -47,15 +47,10 @@ const form = ref<Form>(
   })
 )
 const bubbleRichTextEditor = ref<InstanceType<typeof BubbleRichTextEditor>>()
-const imageInput = ref<HTMLInputElement | null>(null);
 
 const fileStatusBusy = computed(() => {
   return fileStore().fileStatus === 'uploading'
 })
-
-const triggerImageUpload = () => {
-  imageInput.value?.click();
-};
 
 const emits = defineEmits(['created'])
 
@@ -81,18 +76,6 @@ function submit() {
       })
   }
 }
-
-function onImageSelected() {
-  const file = imageInput.value?.files?.[0];
-  if (file) {
-    bubbleRichTextEditor.value?.onImageUpload(file)
-    if (imageInput.value) {
-      imageInput.value.value = ''
-    }
-  }
-
-}
-
 
 function focus() {
   bubbleRichTextEditor.value?.focus()
