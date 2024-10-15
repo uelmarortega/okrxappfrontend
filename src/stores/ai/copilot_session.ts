@@ -4,6 +4,7 @@ import type { Ref } from 'vue'
 
 // composables
 import useCrud from '@/composables/pinia/useCrud'
+import useCopilotWidget from '@/composables/pinia/AI/CopilotSession/useCopilotWidget'
 
 // stores
 import { authStore } from '../auth'
@@ -46,6 +47,7 @@ export const copilotSessionStore = defineStore('copilot_session', () => {
   return {
     ...crud,
     entries: crud.entries as Ref<CopilotSession[]>,
-    listen
+    listen,
+    ...useCopilotWidget(),
   }
 })

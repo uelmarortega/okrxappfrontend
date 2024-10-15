@@ -1,15 +1,15 @@
 import { ref } from "vue"
 
-export default function useOkrxAi() {
+export default function useCopilotWidget() {
   const isWidgetExpanded = ref(false)
 
   // functions
-  function toggleOKRxAi() {
+  function toggleCopilotWidget() {
     isWidgetExpanded.value = !isWidgetExpanded.value
   }
 
   return {
     isWidgetExpanded,
-    toggleOKRxAi
+    toggleCopilotWidget
   }
 }

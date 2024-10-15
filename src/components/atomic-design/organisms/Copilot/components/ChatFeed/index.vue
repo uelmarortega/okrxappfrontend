@@ -4,7 +4,7 @@
       <div class="p-3" v-if="isLoading">
         <LoaderPlaceholder />
       </div>
-      <DailyChat :group="group" v-for="group in dailyChatGroups" :key="group.date" @imgLoaded="handleImageLoaded" @messageUpdated="toBottomMost" :firstChatId="firstChatId"/>
+      <DailyChat :group="group" v-for="group in dailyChatGroups" :key="group.date" @imgLoaded="handleImageLoaded" @messageUpdated="handleMessageUpdated" :firstChatId="firstChatId"/>
       <div v-if="dailyChatGroups.length === 0" class="absolute-center text-gray-400">No messages yet.</div>
     </div>
   </PerfectScrollbar>
@@ -37,6 +37,8 @@ const props = defineProps({
     default: 0
   },
 })
+
+const emits = defineEmits(['noMessages'])
 
 // state
 const meta = ref()
@@ -132,6 +134,10 @@ async function fetch() {
             toBottomMost()
           }, 100)
         }
+
+        if (data.data.length === 0 && !params.earlier_than) {
+          emits('noMessages')
+        }
       })
   }
 }
@@ -164,6 +170,13 @@ function handleScroll(evt: Event) {
   } else {
     isKeepBottom.value = target.scrollTop + target.offsetHeight >= target.scrollHeight
     chatStore().markChatsAsRead(props.chatableId, props.chatableType)
+  }
+}
+function handleMessageUpdated() {
+  if (isKeepBottom.value) {
+    nextTick(() => {
+      toBottomMost()
+    })
   }
 }
 

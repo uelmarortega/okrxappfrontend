@@ -143,8 +143,8 @@
 
       <div class="border-t"></div>
 
-      <button v-tippy="{ content: 'OKRx AI', placement: 'left' }"
-        :class="okrxStore().isWidgetExpanded ? 'text-primary' : 'text-gray-700'" @click="expandWidget()"
+      <button v-tippy="{ content: 'Copilot', placement: 'left' }"
+        :class="copilotSessionStore().isWidgetExpanded ? 'text-primary' : 'text-gray-700'" @click="copilotSessionStore().toggleCopilotWidget"
         class="block relative w-full h-[40px] rounded mt-2 text-lg">
 
         <Fa :icon="['fas', 'sparkles']" class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" />
@@ -161,9 +161,6 @@
         </a>
       </router-link>
     </PerfectScrollbar>
-    <div v-if="session" class="bg-danger h-full w-[400px] absolute right-full">
-      <Copilot :sessionable-id="session.session_id" sessionable-type="session" />
-    </div>
   </div>
 </template>
 
@@ -178,7 +175,7 @@ import type { Session } from '@/types/Session/Session'
 
 // stores
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
-import { okrxStore } from '@/stores/okrx/okrx'
+import { copilotSessionStore } from '@/stores/ai/copilot_session'
 
 // composables
 import useMacroControl from '@/composables/utils/Session/useMacroControl'
@@ -195,7 +192,6 @@ import CoachingInactive from '@/components/atomic-design/atoms/icons/oneOnOne/co
 import RetroStatisticActive from '@/components/atomic-design/atoms/icons/retrospective/statistic-active.vue'
 import RetroStatisticInActive from '@/components/atomic-design/atoms/icons/retrospective/statistic-inactive.vue'
 import Teramind from '@/components/atomic-design/atoms/icons/oneOnOne/teramind.vue'
-import Copilot from '@/components/atomic-design/organisms/Copilot/index.vue'
 
 // state
 const macroControl = useMacroControl()
@@ -207,10 +203,6 @@ defineProps({
     type: Object as PropType<Session>,
   },
 })
-
-function expandWidget() {
-  okrxStore().toggleOKRxAi()
-}
 
 watch(
   () => route.params.one_on_one_id,
