@@ -5,10 +5,10 @@
         v-slot="{ route, isActive, href, navigate }">
         <a v-tippy="{ content: '1on1 Room', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2"
           :href="href" @click="(evt) => {
-        navigate(evt)
-        macroControl.updateCurrentPage(route.name)
-      }
-        " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary bg-blue-200' : '')">
+            navigate(evt)
+            macroControl.updateCurrentPage(route.name)
+          }
+            " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary bg-blue-200' : '')">
           <Fa :icon="['fal', 'video']" class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" />
         </a>
       </router-link>
@@ -16,10 +16,10 @@
         v-slot="{ route, href, navigate }">
         <a v-tippy="{ content: 'Check-in', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2"
           :href="href" @click="(evt) => {
-        navigate(evt)
-        macroControl.updateCurrentPage(route.name)
-      }
-        " :class="macroControl.getClass(route.name)">
+            navigate(evt)
+            macroControl.updateCurrentPage(route.name)
+          }
+            " :class="macroControl.getClass(route.name)">
           <Fa :icon="['fal', 'user-check']"
             class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" />
         </a>
@@ -28,10 +28,10 @@
         v-slot="{ route, isActive, href, navigate }">
         <a v-tippy="{ content: 'Agenda', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2"
           :href="href" @click="(evt) => {
-        navigate(evt)
-        macroControl.updateCurrentPage(route.name)
-      }
-        " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary' : '')">
+            navigate(evt)
+            macroControl.updateCurrentPage(route.name)
+          }
+            " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary' : '')">
           <Fa :icon="['fal', 'circle-o']" class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" />
         </a>
       </router-link>
@@ -39,10 +39,10 @@
         v-slot="{ route, isActive, href, navigate }">
         <a v-tippy="{ content: 'OKRx Scoreboards', placement: 'left' }"
           class="block relative w-full h-[40px] rounded mb-2 text-lg" :href="href" @click="(evt) => {
-        navigate(evt)
-        macroControl.updateCurrentPage(route.name)
-      }
-        " :class="macroControl.getClass(route.name)">
+            navigate(evt)
+            macroControl.updateCurrentPage(route.name)
+          }
+            " :class="macroControl.getClass(route.name)">
           <OKRx :is-active="isActive" class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] dark"
             width="20" />
         </a>
@@ -51,10 +51,10 @@
         v-slot="{ route, isActive, href, navigate }">
         <a v-tippy="{ content: 'Task Priorities', placement: 'left' }"
           class="block relative w-full h-[40px] rounded mb-2" :href="href" @click="(evt) => {
-        navigate(evt)
-        macroControl.updateCurrentPage(route.name)
-      }
-        " :class="macroControl.getClass(route.name) + (isActive ? ' primary' : '')">
+            navigate(evt)
+            macroControl.updateCurrentPage(route.name)
+          }
+            " :class="macroControl.getClass(route.name) + (isActive ? ' primary' : '')">
           <TaskPriority class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] dark" width="50" />
         </a>
       </router-link>
@@ -62,10 +62,10 @@
         v-slot="{ route, isActive, href, navigate }">
         <a v-tippy="{ content: 'Action Items', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2"
           :href="href" @click="(evt) => {
-        navigate(evt)
-        macroControl.updateCurrentPage(route.name)
-      }
-        " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary' : '')">
+            navigate(evt)
+            macroControl.updateCurrentPage(route.name)
+          }
+            " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary' : '')">
           <Fa :icon="['fal', 'hand-point-up']"
             class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" />
         </a>
@@ -75,10 +75,10 @@
         v-slot="{ route, isActive, href, navigate }">
         <a v-tippy="{ content: 'Retrospective Statistics', placement: 'left' }"
           class="block relative w-full h-[40px] rounded mb-2" :href="href" @click="(evt) => {
-        navigate(evt)
-        macroControl.updateCurrentPage(route.name)
-      }
-        " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary' : '')">
+            navigate(evt)
+            macroControl.updateCurrentPage(route.name)
+          }
+            " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary' : '')">
           <RetroStatisticActive class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :width="25"
             v-if="macroControl.getClass(route.name)" />
           <RetroStatisticInActive class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]"
@@ -90,10 +90,10 @@
         v-slot="{ route, isActive, href, navigate }">
         <a v-tippy="{ content: 'Coaching Log', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2"
           :href="href" @click="(evt) => {
-        navigate(evt)
-        macroControl.updateCurrentPage(route.name)
-      }
-        " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary' : '')">
+            navigate(evt)
+            macroControl.updateCurrentPage(route.name)
+          }
+            " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary' : '')">
           <CoachingActive class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :width="25"
             v-if="macroControl.getClass(route.name)" />
           <CoachingInactive class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :width="25"
@@ -104,10 +104,10 @@
         v-slot="{ route, isActive, href, navigate }">
         <a v-tippy="{ content: 'Frameworks', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2"
           :href="href" @click="(evt) => {
-        navigate(evt)
-        macroControl.updateCurrentPage(route.name)
-      }
-        " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary' : '')">
+            navigate(evt)
+            macroControl.updateCurrentPage(route.name)
+          }
+            " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary' : '')">
           <FrameworkActive class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :width="25"
             v-if="macroControl.getClass(route.name)" />
           <FrameworkInActive class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :width="25"
@@ -118,10 +118,10 @@
         v-slot="{ route, isActive, href, navigate }">
         <a v-tippy="{ content: '1on1 History', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2"
           :href="href" @click="(evt) => {
-        navigate(evt)
-        macroControl.updateCurrentPage(route.name)
-      }
-        " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary' : '')">
+            navigate(evt)
+            macroControl.updateCurrentPage(route.name)
+          }
+            " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary' : '')">
           <HistoryActive class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :width="25"
             v-if="macroControl.getClass(route.name)" />
           <HistoryInActive class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :width="25"
@@ -132,24 +132,31 @@
       <router-link :to="{ name: 'one_on_one.teramind' }" custom v-slot="{ route, isActive, href, navigate }">
         <a v-tippy="{ content: 'Teramind', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2"
           :href="href" @click="(evt) => {
-        navigate(evt)
-        macroControl.updateCurrentPage(route.name)
-      }
-        " :class="macroControl.getClass(route.name)">
+            navigate(evt)
+            macroControl.updateCurrentPage(route.name)
+          }
+            " :class="macroControl.getClass(route.name)">
           <Teramind :is-active="isActive" class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]"
             width="20" />
         </a>
       </router-link>
 
-      <div class="border-t" v-if="session && session?.status != 'missed'"></div>
+      <div class="border-t"></div>
+
+      <button v-tippy="{ content: 'OKRx AI', placement: 'left' }"
+        :class="okrxStore().isWidgetExpanded ? 'text-primary' : 'text-gray-700'" @click="expandWidget()"
+        class="block relative w-full h-[40px] rounded mt-2 text-lg">
+
+        <Fa :icon="['fas', 'sparkles']" class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" />
+      </button>
 
       <router-link :to="{ name: 'one_on_one.export_preview', query: routeRedirection.query }" custom
         v-slot="{ href, navigate }">
         <a v-tippy="{ content: 'Export 1on1 Session', placement: 'left' }" target="_blank"
-          class="block relative w-full h-[40px] rounded mt-2" :href="href" @click="(evt) => {
-        navigate(evt)
-      }
-        " v-if="session && session?.status != 'missed'">
+          class="block relative w-full h-[40px] rounded" :href="href" @click="(evt) => {
+            navigate(evt)
+          }
+            " v-if="session && session?.status != 'missed'">
           <Fa :icon="['fal', 'download']" class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" />
         </a>
       </router-link>
@@ -171,6 +178,7 @@ import type { Session } from '@/types/Session/Session'
 
 // stores
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
+import { okrxStore } from '@/stores/okrx/okrx'
 
 // composables
 import useMacroControl from '@/composables/utils/Session/useMacroControl'
@@ -199,6 +207,10 @@ defineProps({
     type: Object as PropType<Session>,
   },
 })
+
+function expandWidget() {
+  okrxStore().toggleOKRxAi()
+}
 
 watch(
   () => route.params.one_on_one_id,

@@ -107,9 +107,6 @@ const props = defineProps({
     type: Object as PropType<OneOnOne>,
     required: true
   },
-  statistic: {
-    default: 80
-  },
   color: {
     type: String,
   },
@@ -170,9 +167,9 @@ const chartOptions = computed<any>(() => ({
 const cssClass = computed(() => {
   if (props.color) {
     return props.color
-  } else if (props.statistic >= toleranceFrom.value) {
+  } else if (completionRate.value >= toleranceFrom.value) {
     return 'success'
-  } else if (props.statistic >= toleranceTo.value) {
+  } else if (completionRate.value >= toleranceTo.value) {
     return 'yellow'
   } else {
     return 'danger'
