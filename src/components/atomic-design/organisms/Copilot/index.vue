@@ -39,6 +39,7 @@ import ChatFeed from './components/ChatFeed/index.vue'
 import ChatBox from './components/ChatBox/index.vue'
 import useCopilot from '@/composables/utils/Chat/useCopilot';
 import Placeholder from './components/Placeholder.vue';
+import { authStore } from '@/stores/auth';
 
 const props = defineProps({
   sessionableId: {
@@ -61,7 +62,7 @@ const form = ref(new Form({
 const isNoMessage = ref(false)
 
 // computed
-const copilotSession = computed(() => copilotSessionStore().entries.find(i => i.sessionable_id == props.sessionableId && i.sessionable_type == props.sessionableType))
+const copilotSession = computed(() => copilotSessionStore().entries.find(i => i.sessionable_id == props.sessionableId && i.sessionable_type == props.sessionableType && i.created_by == authStore().user_id))
 
 // methods
 function handleCreated(chat: Chat) {
@@ -92,6 +93,7 @@ onMounted(() => {
       sessionable_id: props.sessionableId,
       sessionable_type: props.sessionableType,
       eager_loads: ['sessionable'],
+      created_by: authStore().user_id,
     },
   })
     .then(() => {

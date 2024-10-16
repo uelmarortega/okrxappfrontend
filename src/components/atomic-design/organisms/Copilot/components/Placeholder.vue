@@ -1,5 +1,5 @@
 <template>
-  <div class="h-full relative px-3 bg-white">
+  <div class="h-full relative px-3 bg-white pt-5">
     <div>
       <div class="flex flex-col items-center justify-center text-center">
         <div>
@@ -22,12 +22,12 @@
             Meeting Overview
           </div>
 
-          <div @click="submit('Please generate a conversation guidance.')"
+          <div @click="submit('Please generate a conversation guide.')"
             class="cursor-pointer block w-full border border-gray-300 text-center text-gray-700 py-4 rounded hover:bg-gray-100">
             Conversation Guidance
           </div>
 
-          <div @click="submit('Please generate a possible action items.')"
+          <div @click="submit('Please generate possible action items.')"
             class="cursor-pointer block w-full border border-gray-300 text-center text-gray-700 py-4 rounded hover:bg-gray-100">
             Action Items Generator
           </div>
