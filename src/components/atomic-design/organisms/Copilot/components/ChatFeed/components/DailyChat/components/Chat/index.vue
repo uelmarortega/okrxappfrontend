@@ -11,7 +11,7 @@
         <div class="items-center">
           <div class="bg-white p-5 rounded message ml-3 mb-1">
             <LoaderPlaceholder class="w-full" v-if="!chat.completion_status && chat.causer == ChatCauser.AiSystem" />
-            <VueMarkdown v-else-if="chat.message" :source="chat.message" />
+            <VueMarkdown class="message-content" v-else-if="chat.message" :source="chat.message" />
           </div>
         </div>
       </div>
@@ -93,7 +93,7 @@ watch(() => props.chat.message, () => {
     }
   }
 
-  & :deep(div) {
+  & :deep(.message-content) {
     * {
       margin: revert;
     }
