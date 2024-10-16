@@ -23,10 +23,10 @@
 
               <div class="flex items-center">
                 <FormInput :form="form" field="start_date" type="date"
-                  class="w-[50%] bg-white bg-white border-gray-300 text-gray-900 text-base rounded-[0.35rem] mr-4" />
+                  class="w-[50%] bg-white border-gray-300 text-gray-900 text-base rounded-[0.35rem] mr-4" />
                 <span>to</span>
                 <FormInput :form="form" field="end_date" type="date"
-                  class="w-[50%] bg-white bg-white border-gray-300 text-gray-900 text-base rounded-[0.35rem] ml-4" />
+                  class="w-[50%] bg-white border-gray-300 text-gray-900 text-base rounded-[0.35rem] ml-4" />
               </div>
             </div>
           </div>
@@ -172,6 +172,7 @@ function hide() {
 function submit() {
   kpiStore().post(form.value).then((data: any) => {
     console.log("kpi added", data)
+
     hide()
   }).catch((error: any) => {
     console.log("failed", error)

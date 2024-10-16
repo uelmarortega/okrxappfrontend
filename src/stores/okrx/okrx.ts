@@ -14,6 +14,7 @@ import { chatStore } from '../chat/chat'
 import useOkrx from '@/composables/utils/Okrx/useOkrx'
 import { okrxTrendStore } from './okrx_trend'
 import Status from '@/enum/modules/okrx/Status'
+import { kpiDetailStore } from '../kpi/kpi_detail'
 
 export const okrxStore = defineStore('okrx', () => {
   const crud = useCrud({
@@ -37,6 +38,10 @@ export const okrxStore = defineStore('okrx', () => {
 
       if (okrx.xfactors) {
         okrxStore().merge(okrx.xfactors)
+      }
+
+      if (okrx.kpi_detail) {
+        kpiDetailStore().insert(okrx.kpi_detail)
       }
 
       if (okrx.okrxable) {

@@ -45,9 +45,8 @@
 //npm dependencies
 import { ref, computed, onMounted, watch } from 'vue'
 
-// types
-import type { Kpi } from '@/types/Kpi/Kpi'
-import Model from '@/enum/modules/Model'
+//types
+import type { Okrx } from '@/types/Okrx/Okrx'
 
 //common components
 import Button from '@/components/atomic-design/atoms/Button.vue'
@@ -60,7 +59,7 @@ import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholde
 import KpiDisplay from './components/Kpi/index.vue'
 
 //store
-import { kpiStore } from '@/stores/kpi/kpi'
+import { okrxStore } from '@/stores/okrx/okrx'
 
 const props = defineProps({
   huddle: {
@@ -78,7 +77,7 @@ const isLoaded = ref(false)
 const create: any = ref(null)
 
 // computed
-const kpis = computed(() => kpiStore().entries.filter(i => i.kpiable_type == Model.Huddle && i.kpiable_id == props.huddle.huddle_id && i.user_id == props.userId).sort((a, b) => a.sort - b.sort))
+const kpis = computed(() => okrxStore().entries.filter(i => i.okrxable_type == 'user-kpi' && i.okrxable_id == props.userId).sort((a, b) => a.order - b.order))
 const kpiCurrentSort = computed(() => kpis.value.length)
 
 let abortController: AbortController
@@ -96,11 +95,11 @@ function fetch() {
 
   abortController = new AbortController()
 
-  kpiStore().get({
+  okrxStore().get({
     params: {
-      huddle_id: props.huddle.huddle_id,
-      user_id: props.userId,
-      eager_loads: ['kpiWaypoints']
+      okrxable_type: 'user-kpi',
+      okrxable_id: props.userId,
+      eager_loads: ['kpiDetail', 'okrxEntries', 'okrxWaypoints']
     },
     use_fetch_history: true,
     abort_controller: abortController
@@ -109,12 +108,10 @@ function fetch() {
       isLoaded.value = true
     })
 }
-function handleSorted(data: Kpi[]) {
-  kpiStore().sort({
-    sort_data: data.map((i, index: number) => ({
-      kpi_id: i.kpi_id,
-      sort: index + 1,
-    }))
+
+function handleSorted(data: Okrx[]) {
+  okrxStore().sort({
+    sort_data: data.map((i: any, index: number) => ({ okrx_id: i.okrx_id, order: index + 1 }))
   })
 }
 

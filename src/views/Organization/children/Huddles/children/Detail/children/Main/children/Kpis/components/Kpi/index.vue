@@ -1,10 +1,10 @@
 <template>
-  <div class="kpi-item bg-white rounded hover:boder-gray-500">
+  <div class="kpi-item bg-white rounded hover:border-gray-500">
     <div class="flex p-3 items-center">
       <div class="pr-3 pt-2">
         <VKpi :is-active="true" class="!relative mt-2" width="20" />
       </div>
-      <div>{{ kpi.name }}</div>
+      <div>{{ kpi.objective_statement }}</div>
 
       <div class="ml-auto">
         <div class="ml-auto">
@@ -23,7 +23,7 @@
 
     <div>
       <div class="px-3 pb-3" v-if="form.current_view == 'table'">
-        <WaypointsTable :kpi="kpi" :waypoints="waypoints" />
+        <WaypointsTable :kpi="kpi" :kpi_detail="kpi_detail" :waypoints="waypoints" />
       </div>
       <GraphicalPresentation v-else-if="waypoints.length > 0" :waypoints="waypoints" />
       <div v-else class="px-3 pb-3">
@@ -47,11 +47,15 @@ import { parseISO } from 'date-fns'
 import VKpi from '@/components/atomic-design/atoms/icons/huddle/Kpi.vue'
 
 // store
-import { kpiStore } from '@/stores/kpi/kpi'
-import { kpiWaypointStore } from '@/stores/kpi/kpi_waypoint'
+import { okrxEntryStore } from '@/stores/okrx/okrx_entry'
+import { okrxWaypointStore } from '@/stores/okrx/okrx_waypoint'
+import { kpiDetailStore } from '@/stores/kpi/kpi_detail'
 
 // types
-import type { Kpi } from '@/types/Kpi/Kpi'
+import type { Okrx } from '@/types/Okrx/Okrx'
+import type { OkrxEntry } from '@/types/Okrx/OkrxEntry'
+import type { OkrxWaypoint } from '@/types/Okrx/OkrxWaypoint'
+import type { KpiDetail } from '@/types/Kpi/KpiDetail'
 
 // relative components
 import GraphicalPresentation from './components/GraphicalPresentation.vue'
@@ -61,7 +65,7 @@ import Edit from './components/Edit.vue'
 
 const props = defineProps({
   kpi: {
-    type: Object as PropType<Kpi>,
+    type: Object as PropType<Okrx>,
     required: true
   }
 })
@@ -74,27 +78,48 @@ const form: any = ref(
   })
 )
 
-const waypoints = computed(() => kpiWaypointStore()
-  .entries.filter(i => i.kpi_id == props.kpi.kpi_id)
-  .sort((a, b) => parseISO(a.target_date).getTime() - parseISO(b.target_date).getTime())
-)
+const kpi_detail = computed(() => kpiDetailStore().entries.find((detail: KpiDetail) => detail.okrx_id === props.kpi.okrx_id))
+const okrx_entries = computed(() => okrxEntryStore().entries.filter((entries: OkrxEntry) => entries.okrx_id === props.kpi.okrx_id) || [])
+const okrx_waypoints = computed(() => okrxWaypointStore().entries.filter((waypoints: OkrxWaypoint) => waypoints.okrx_id === props.kpi.okrx_id) || [])
+const waypoints = computed(() => combineArrays(okrx_entries.value, okrx_waypoints.value))
 
 // functions
 function handleEdit() {
   edit.value?.show()
 }
+
 function updateCurrentView(view: any) {
   form.value.current_view = view
 
-  kpiStore().patch(props.kpi.kpi_id, form.value)
+  if (kpi_detail.value) {
+    kpiDetailStore().patch(kpi_detail.value.kpi_detail_id, form.value)
+  }
+}
+
+function combineArrays(okrxEntries: OkrxEntry[], okrxWaypoints: OkrxWaypoint[]) {
+  const map = new Map<string, { target_date: string, value: number, target_value: number }>();
+
+  okrxEntries.forEach(({ date, value }) => {
+    map.set(date, { target_date: date, value: value || 0, target_value: 0 });
+  });
+
+  okrxWaypoints.forEach(({ date, value }) => {
+    if (map.has(date)) {
+      map.get(date)!.target_value = value;
+    } else {
+      map.set(date, { target_date: date, value: 0, target_value: value || 0 });
+    }
+  });
+
+  return Array.from(map.values()).sort((a, b) => parseISO(a.target_date).getTime() - parseISO(b.target_date).getTime());
 }
 
 onMounted(() => {
-  form.value.current_view = props.kpi.current_view
+  form.value.current_view = kpi_detail.value?.current_view
 })
 
-watch(() => props.kpi.current_view, () => {
-  form.value.current_view = props.kpi.current_view
+watch(() => kpi_detail.value?.current_view, () => {
+  form.value.current_view = kpi_detail.value?.current_view
 })
 
 </script>

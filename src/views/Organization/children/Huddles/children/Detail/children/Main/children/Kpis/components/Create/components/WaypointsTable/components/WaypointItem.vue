@@ -12,7 +12,7 @@
         </button>
       </div>
       <input :min="minDate" :max="maxDate" v-model="form.target_date" type="date" class="text-center">
-      <div v-if="canAddBelow" @click="addWaypointBelow" class="add-btn" :style="`width: ${tableWidth}px`">
+      <div v-if="canAddBelow" @click.prevent="addWaypointBelow" class="add-btn" :style="`width: ${tableWidth}px`">
         <div class="line"></div>
         <button class="btn text-white bg-primary p-1.5 py-0.5 text-base rounded-full">+</button>
       </div>

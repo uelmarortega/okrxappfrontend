@@ -23,10 +23,10 @@
 
               <div class="flex items-center">
                 <FormInput :form="form" field="start_date" type="date"
-                  class="w-[50%] bg-white bg-white border-gray-300 text-gray-900 text-base rounded-[0.35rem] mr-4" />
+                  class="w-[50%] bg-white border-gray-300 text-gray-900 text-base rounded-[0.35rem] mr-4" />
                 <span>to</span>
                 <FormInput :form="form" field="end_date" type="date"
-                  class="w-[50%] bg-white bg-white border-gray-300 text-gray-900 text-base rounded-[0.35rem] ml-4" />
+                  class="w-[50%] bg-white border-gray-300 text-gray-900 text-base rounded-[0.35rem] ml-4" />
               </div>
             </div>
           </div>
@@ -54,24 +54,27 @@
   </Modal>
 </template>
 <script setup lang="ts">
-//npm dependencies
+// npm dependencies
 import { ref, computed, type PropType } from 'vue'
 import { Spinner } from 'flowbite-vue'
+
 // lib
 import Form from '@/lib/Form'
 
 // store
-import { kpiStore } from '@/stores/kpi/kpi'
+import { okrxStore } from '@/stores/okrx/okrx'
 
 // common components
 import Select from '@/components/atomic-design/atoms/Select.vue'
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import Modal from '@/components/atomic-design/molecules/Modal.vue'
-import type { Kpi } from '@/types/Kpi/Kpi'
+
+// type
+import type { Okrx } from '@/types/Okrx/Okrx'
 
 const props = defineProps({
   kpi: {
-    type: Object as PropType<Kpi>,
+    type: Object as PropType<Okrx>,
     required: true
   }
 })
@@ -81,7 +84,7 @@ const form = ref<Form>(new Form({
   name: null,
   start_date: null,
   end_date: null,
-  value_type: null
+  measurement_type: null
 }))
 
 const valueTypes = computed(() => {
@@ -96,7 +99,7 @@ const valueTypes = computed(() => {
 
 
 function handleValueType(type: any) {
-  form.value.value_type = type
+  form.value.measurement_type = type
 }
 
 function show() {
@@ -111,7 +114,7 @@ function hide() {
 }
 
 function submit() {
-  kpiStore().patch(props.kpi.kpi_id, form.value)
+  okrxStore().patch(props.kpi.okrx_id, form.value)
     .then(() => {
       hide()
     })

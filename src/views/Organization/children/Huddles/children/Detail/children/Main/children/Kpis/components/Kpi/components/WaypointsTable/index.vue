@@ -13,6 +13,18 @@
           @remove="removeWaypoint" :waypoints="waypoints" :targetValue="kpi.target_value"
           :startDate="kpi.start_date" :endDate="kpi.end_date" :tableWidth="tableWidth" :waypoint="waypoint"
           :tempId="tempId" v-for="(waypoint, index) in waypoints" :key="waypoint.kpi_waypoint_id" :index="index" />
+
+          <tr v-if="kpi_detail.show_total" class="text-md font-semibold relative">
+            <td class="border-r border-b">
+              Total
+            </td>
+            <td class="border-r border-b !pr-5">
+              {{ valuesAcquiredTotal }}
+            </td>
+            <td class="border-r border-b !pr-5">
+              {{ targetValueTotal }}
+            </td>
+          </tr>
       </tbody>
     </div>
     <button @click="addWaypoint({ index: waypoints.length, sort: waypoints.length })"
@@ -38,6 +50,10 @@ export default {
       type: Object,
       required: true
     },
+    kpi_detail: {
+      type: Array[{}],
+      required: true
+    },  
     waypoints: {
       type: Array,
       required: true
@@ -56,7 +72,7 @@ export default {
         return this.validWaypoints[0].target_date
       }
       return
-    },
+    }, 
     // @vue-ignore
     waypointEndDate() {
       if (this.validWaypoints.length > 0) {
@@ -66,7 +82,13 @@ export default {
     },
     validWaypoints() {
       return this.waypoints.filter(i => i.target_date)
-    }
+    },
+    valuesAcquiredTotal() {
+      return this.waypoints.reduce((accumulated, waypoint) => accumulated + waypoint.value, 0)
+    },  
+    targetValueTotal() {
+      return this.waypoints.reduce((accumulated, waypoint) => accumulated + waypoint.target_value, 0)
+    },  
   },
   components: {
     WaypointItem,

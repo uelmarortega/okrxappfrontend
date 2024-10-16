@@ -10,13 +10,13 @@
       </thead>
       <tbody>
         <waypoint-item @updated="waypointUpdated" @create="addWaypoint"
-          @addEmptyRow="addWaypoint({ index: waypoints.length })" @remove="removeWaypoint" :waypoints="sortedWaypoints"
+          @addEmptyRow="addWaypoint({ index: waypoints.length, sort: waypoints.length, value: null, target_value: null })" @remove="removeWaypoint" :waypoints="sortedWaypoints"
           :targetValue="form.target_value" :startDate="form.start_date" :endDate="form.end_date" :tableWidth="tableWidth"
           :waypoint="waypoint" :tempId="tempId" v-for="(waypoint, index) in waypoints" :key="waypoint.temp_id"
           :index="index" />
       </tbody>
     </div>
-    <button @click="addWaypoint({ index: waypoints.length, sort: waypoints.length })"
+    <button @click.prevent="addWaypoint({ index: waypoints.length, sort: waypoints.length, value: null, target_value: null })"
       class="text-primary px-3 py-1.5 text-base">
       + Add Row
     </button>
