@@ -93,9 +93,10 @@ watch(() => props.chat.message, () => {
     }
   }
 
-  & :deep(p) {
-    // return defaultpi styles
-    margin-bottom: 0.5em;
+  & :deep(div) {
+    * {
+      margin: revert;
+    }
   }
 
   .message {
