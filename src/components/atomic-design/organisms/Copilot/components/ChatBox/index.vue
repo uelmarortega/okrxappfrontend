@@ -1,13 +1,13 @@
 <template>
   <div class="border-t p-3 bg-slate-200 flex relative">
     <!-- Input Field -->
-    <input v-model="form.message" :disabled="form.busy || fileStatusBusy" @keydown.enter="handleEnter" type="text" placeholder="Ask me anything..."
+    <input v-model="form.message" :disabled="isBusy" @keydown.enter="handleEnter" type="text" placeholder="Ask me anything..."
       class="w-full pr-10 py-2 border border-gray-300 rounded focus:outline-none placeholder-gray-400 text-base" />
 
     <!-- Send Button Icon -->
-    <button class="absolute inset-y-0 right-5 flex items-center text-white rounded focus:outline-none"
+    <button :disabled="isBusy" @click="submit" class="absolute inset-y-0 right-5 flex items-center text-white rounded focus:outline-none"
       v-tippy="'Submit'">
-      <Spinner v-if="form.busy" />
+      <Spinner v-if="isBusy" />
       <span v-else
         class="bg-primary p-1 px-2 rounded hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300">
         <Fa :icon="['fas', 'paper-plane']" />
@@ -22,10 +22,10 @@ import { Spinner } from 'flowbite-vue'
 
 // stores
 import { chatStore } from '@/stores/chat/chat'
-import { fileStore } from '@/stores/file/file'
 
 // common components
 import BubbleRichTextEditor from '@/components/atomic-design/atoms/RichTextEditor/Bubble.vue'
+import CompletionStatus from '@/enum/modules/ai/CompletionStatus';
 
 const props = defineProps({
   chatableId: {
@@ -38,6 +38,8 @@ const props = defineProps({
   }
 })
 
+const emits = defineEmits(['created'])
+
 // states
 const form = ref<Form>(
   new Form({
@@ -48,11 +50,8 @@ const form = ref<Form>(
 )
 const bubbleRichTextEditor = ref<InstanceType<typeof BubbleRichTextEditor>>()
 
-const fileStatusBusy = computed(() => {
-  return fileStore().fileStatus === 'uploading'
-})
-
-const emits = defineEmits(['created'])
+// computed
+const isBusy = computed(() => form.value.busy || chatStore().entries.find(i => i.completion_status == CompletionStatus.InProgress) != null)
 
 // methods
 function handleEnter(evt: KeyboardEvent) {
@@ -64,7 +63,7 @@ function submit() {
   form.value.chatable_id = props.chatableId
   form.value.chatable_type = props.chatableType
 
-  if (form.value.message && !fileStatusBusy.value) {
+  if (form.value.message) {
     chatStore()
       .post(form.value)
       .then((data) => {
