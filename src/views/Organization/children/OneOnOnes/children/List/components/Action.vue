@@ -1,7 +1,8 @@
 <template>
   <div class="flex items-center justify-end">
-    <JoinBtn :sessionableId="oneOnOne.one_on_one_id" :sessionableType="Model.OneOnOne" sessionName="1on1" isOneSessionPerDay />
-    <router-link :to="{ name: 'one_on_one.main', params: { one_on_one_id: oneOnOne.one_on_one_id } }"
+    <JoinBtn :sessionableId="oneOnOne.one_on_one_id" :sessionableType="Model.OneOnOne" sessionName="1on1"
+      isOneSessionPerDay />
+    <router-link :to="{ name: 'one_on_one.overview', params: { one_on_one_id: oneOnOne.one_on_one_id } }"
       class="whitespace-nowrap border px-[0.5rem] py-[0.15rem] rounded text-primary bg-white ml-2 font-medium !text-[12px]">
       View
       <Fa class="ml-2" :icon="['fal', 'arrow-right']" />

@@ -47,7 +47,7 @@
             <div class="text-ellipsis whitespace-nowrap overflow-hidden">{{ modularizedMatchedMacroLabel }}</div>
           </div>
         </div>
-        <div class="interval text-primary text-base font-semibold cursor-pointer pt-1"
+        <div v-if="typeof transcription.playback_timestamp == 'number'" class="interval text-primary text-base font-semibold cursor-pointer pt-1"
           @click="redirectDuration(transcription.playback_timestamp)"
           v-tippy="`Skip to ${useDateFormatter().convertSecondsToMinutes(transcription.playback_timestamp)}`">
           <!-- checked the timing not the start but end -->
@@ -114,7 +114,7 @@ import Vote from '@/components/atomic-design/atoms/icons/retrospective/vote.vue'
 
 interface Transcript {
   timestamp: number;
-  playback_timestamp: number;
+  playback_timestamp: number|string;
   start: number;
   end: number;
   user_id: number;
@@ -138,7 +138,7 @@ const props = defineProps({
   },
   sessionMacro: {
     type: Array as PropType<MacroEvent[]>,
-    required: true,
+    default: () => ([]),
   },
   selectedOptions: {
     type: Array,
@@ -190,7 +190,7 @@ const matchedMacro = computed(() => {
   const transcriptTimestampMs = props.transcription.timestamp;
 
   return props.sessionMacro
-    ?.find(macro => macro.timestamp <= transcriptTimestampMs)?.macro || props.sessionMacro[0]?.macro
+    ?.find(macro => macro.timestamp <= transcriptTimestampMs)?.macro || (props.sessionMacro ? props.sessionMacro[0]?.macro : null)
 });
 
 // Computed property: Pure, without side effects
