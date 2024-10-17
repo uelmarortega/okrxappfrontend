@@ -113,7 +113,7 @@ import { userStore } from '@/stores/user';
 import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 
 // relative components
-import Notes from '../../components/Notes/index.vue'
+import Notes from '../../components/NotesAndInsights/components/Notes/index.vue'
 import CheckIn from '../CheckIn/index.vue'
 import Agenda from '../Agendas/index.vue'
 import Scoreboard from '../Okrxs/index.vue'

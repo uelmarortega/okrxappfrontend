@@ -1,7 +1,8 @@
 <template>
-  <div class="p-4 pb-[100px]">
+  <div class="p-4 pb-[100px]" :class="{ '!pr-[1.8rem]': route.name == 'one_on_one.ai_powered.insights' }">
     <div class="container" v-if="session">
-      <div class="text-lg font-semibold mb-5">Team Member Check-in</div>
+      <div class="mb-5" :class="route.name == 'one_on_one.ai_powered.insights' ? 'text-md' : 'text-lg font-semibold'">
+        Team Member Check-in</div>
 
       <div class="mb-5">
         <div class="mb-2">Two-word Barometer</div>
@@ -46,6 +47,7 @@
 // npm dependencies
 import { computed, type PropType } from 'vue'
 import { parseISO } from 'date-fns'
+import { useRoute } from 'vue-router'
 
 // types
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
@@ -76,6 +78,7 @@ const props = defineProps({
   },
 })
 
+const route = useRoute()
 const showOldCheckIn = computed(() => {
   if (props.session?.session_date) {
     return parseISO(props.session.session_date).getTime() < parseISO('2024-04-26').getTime()

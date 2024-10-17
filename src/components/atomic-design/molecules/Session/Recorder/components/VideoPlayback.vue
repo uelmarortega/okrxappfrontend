@@ -11,11 +11,18 @@
 
     <!-- show only if not in huddle -->
     <div v-if="session.sessionable_type != Model.Huddle || isModal" class="mb-4">
-      <div class="text-sm text-gray-500">
-        Conducted at
+
+      <!-- display this section only in insights -->
+      <div v-if="route.name == 'one_on_one.ai_powered.insights'" class="mb-5">
+        <span class="text-primary font-semibold text-base bg-blue-100 p-1 px-2 rounded">
+          {{ useDateFormatter().formatDate(props.session.started_at, "EEEE, dd MMM yyyy | h:mm a") }}
+        </span>
       </div>
-      <div class="text-sm font-semibold">
-        {{ useDateFormatter().formatDate(props.session.started_at, 'h:mm a dd MMMM yyyy') }}
+      <div class="mb-4" v-else>
+        <div class="text-sm text-gray-500">Conducted at</div>
+        <div class="text-sm font-semibold">
+          {{ useDateFormatter().formatDate(props.session.started_at, 'h:mm a dd MMMM yyyy') }}
+        </div>
       </div>
     </div>
 

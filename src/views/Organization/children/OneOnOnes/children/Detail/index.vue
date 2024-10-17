@@ -58,7 +58,7 @@
           <PerfectScrollbar class="!absolute w-full h-full">
             <div class="flex flex-col h-full min-h-[400px]">
               <ParticipantsVideoFeed :one-on-one="oneOnOne" />
-              <Notes :one-on-one="oneOnOne" class="flex-1" :session="currentSession" />
+              <NoteAndInsights class="flex-1" :one-on-one="oneOnOne" :session="currentSession" />
               <Observers :oneOnOne="oneOnOne" />
             </div>
           </PerfectScrollbar>
@@ -88,8 +88,7 @@
   </div>
 
   <!-- session recorder modal -->
-  <!-- @vue-ignore -->
-  <SessionRecorderModal ref="sessionRecorderModal" :actionableData="oneOnOne" :actionableType="Model.OneOnOne"
+  <SessionRecorderModal ref="sessionRecorderModal" v-if="currentSession" :actionableData="oneOnOne" :actionableType="Model.OneOnOne"
     :actionable-id="oneOnOne?.one_on_one_id" :session="currentSession" />
 
 </template>
@@ -125,13 +124,11 @@ import SessionRecorderModal from '@/components/atomic-design/organisms/RecorderM
 import Macros from './components/Macros/index.vue'
 import ParticipantsVideoFeed from './components/ParticipantsVideoFeed/index.vue'
 import Observers from './components/Observers/index.vue'
-import Notes from './components/Notes/index.vue'
 import DateNavigation from './components/DateNavigation/index.vue'
 import SessionControls from './components/SessionControls.vue'
-// @ts-ignore
 import Popover from './components/Export/index.vue'
-// @ts-ignore
 import ExportMacro from './components/Export/Macros/index.vue'
+import NoteAndInsights from './components/NotesAndInsights/index.vue'
 
 // states
 const isLoaded = ref(false)
