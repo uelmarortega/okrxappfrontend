@@ -10,13 +10,13 @@
       </thead>
       <tbody>
         <waypoint-item @updated="waypointUpdated" @create="addWaypoint"
-          @addEmptyRow="addWaypoint({ index: waypoints.length, sort: waypoints.length, value: null, target_value: null })" @remove="removeWaypoint" :waypoints="sortedWaypoints"
+          @addEmptyRow="addWaypoint({ index: waypoints.length, sort: waypoints.length, value: 0, target_value: 0 })" @remove="removeWaypoint" :waypoints="sortedWaypoints"
           :targetValue="form.target_value" :startDate="form.start_date" :endDate="form.end_date" :tableWidth="tableWidth"
-          :waypoint="waypoint" :tempId="tempId" v-for="(waypoint, index) in waypoints" :key="waypoint.temp_id"
+          :waypoint="waypoint" v-for="(waypoint, index) in waypoints" :key="waypoint.temp_id"
           :index="index" />
       </tbody>
     </div>
-    <button @click.prevent="addWaypoint({ index: waypoints.length, sort: waypoints.length, value: null, target_value: null })"
+    <button @click.prevent="addWaypoint({ index: waypoints.length, sort: waypoints.length, value: 0, target_value: 0 })"
       class="text-primary px-3 py-1.5 text-base">
       + Add Row
     </button>
@@ -52,15 +52,15 @@ export default {
         {
           sort: 0,
           target_date: this.startDate,
-          value: null,
-          target_value: null,
+          value: 0,
+          target_value: 0,
           temp_id: new Date().getTime() + 'first'
         },
         {
           sort: 1,
           target_date: this.endDate,
-          value: null,
-          target_value: null,
+          value: 0,
+          target_value: 0,
           temp_id: new Date().getTime() + 'last'
         }
       ]
@@ -86,9 +86,6 @@ export default {
   },
   methods: {
     addWaypoint(waypoint) {
-      this.tempId = new Date().getTime()
-      waypoint.temp_id = this.tempId
-
       this.waypoints.splice(waypoint.index, 0, waypoint)
     },
     tableResizeEventHandler() {
@@ -108,7 +105,6 @@ export default {
     },
   },
   data: () => ({
-    tempId: null,
     waypoints: [],
     isAdding: false,
     tableWidth: '764.8',

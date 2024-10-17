@@ -38,7 +38,6 @@
 </template>
 
 <script setup lang="ts">
-
 //npm dependencies
 import { ref, computed, onMounted, watch, type PropType } from 'vue'
 import { parseISO } from 'date-fns'
@@ -81,7 +80,7 @@ const form: any = ref(
 const kpi_detail = computed(() => kpiDetailStore().entries.find((detail: KpiDetail) => detail.okrx_id === props.kpi.okrx_id))
 const okrx_entries = computed(() => okrxEntryStore().entries.filter((entries: OkrxEntry) => entries.okrx_id === props.kpi.okrx_id) || [])
 const okrx_waypoints = computed(() => okrxWaypointStore().entries.filter((waypoints: OkrxWaypoint) => waypoints.okrx_id === props.kpi.okrx_id) || [])
-const waypoints = computed(() => combineArrays(okrx_entries.value, okrx_waypoints.value))
+const waypoints = computed(() => combine(okrx_entries.value, okrx_waypoints.value))
 
 // functions
 function handleEdit() {
@@ -96,18 +95,19 @@ function updateCurrentView(view: any) {
   }
 }
 
-function combineArrays(okrxEntries: OkrxEntry[], okrxWaypoints: OkrxWaypoint[]) {
-  const map = new Map<string, { target_date: string, value: number, target_value: number }>();
+function combine(okrxEntries: OkrxEntry[], okrxWaypoints: OkrxWaypoint[]) {
+  const map = new Map<string, { target_date: string, value: number, target_value: number, waypoint_id: number | null, entry_id: number | null }>()
 
-  okrxEntries.forEach(({ date, value }) => {
-    map.set(date, { target_date: date, value: value || 0, target_value: 0 });
+  okrxEntries.forEach(({ okrx_entry_id, date, value }) => {
+    map.set(date, { target_date: date, value: value || 0, target_value: 0, waypoint_id: null, entry_id:  okrx_entry_id})
   });
 
-  okrxWaypoints.forEach(({ date, value }) => {
+  okrxWaypoints.forEach(({ okrx_waypoint_id, date, value }) => {
     if (map.has(date)) {
-      map.get(date)!.target_value = value;
+      map.get(date)!.target_value = value
+      map.get(date)!.waypoint_id = okrx_waypoint_id
     } else {
-      map.set(date, { target_date: date, value: 0, target_value: value || 0 });
+      map.set(date, { target_date: date, value: 0, target_value: value || 0, waypoint_id: okrx_waypoint_id, entry_id:  null })
     }
   });
 

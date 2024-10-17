@@ -43,10 +43,11 @@
 <script setup lang="ts">
 
 //npm dependencies
-import { ref, computed, onMounted, watch } from 'vue'
+import { ref, computed, onMounted, watch, type PropType } from 'vue'
 
 //types
 import type { Okrx } from '@/types/Okrx/Okrx'
+import type { Huddle } from '@/types/Huddle/Huddle'
 
 //common components
 import Button from '@/components/atomic-design/atoms/Button.vue'
@@ -63,7 +64,7 @@ import { okrxStore } from '@/stores/okrx/okrx'
 
 const props = defineProps({
   huddle: {
-    type: Object,
+    type: Object as PropType<Huddle>,
     required: true
   },
   userId: {

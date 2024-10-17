@@ -9,29 +9,29 @@
         </tr>
       </thead>
       <tbody>
-        <waypoint-item @create="addWaypoint" @addEmptyRow="addWaypoint({ sort: waypoints.length })"
-          @remove="removeWaypoint" :waypoints="waypoints" :targetValue="kpi.target_value"
-          :startDate="kpi.start_date" :endDate="kpi.end_date" :tableWidth="tableWidth" :waypoint="waypoint"
-          :tempId="tempId" v-for="(waypoint, index) in waypoints" :key="waypoint.kpi_waypoint_id" :index="index" />
+        <waypoint-item @create="addWaypoint" @addEmptyRow="openModal" @remove="removeWaypoint" :waypoints="waypoints"
+          :targetValue="kpi.target_value" :startDate="kpi.start_date" :endDate="kpi.end_date" :tableWidth="tableWidth"
+          :waypoint="waypoint" :okrxId="kpi.okrx_id" :tempId="tempId" v-for="(waypoint, index) in waypoints" :key="waypoint.kpi_waypoint_id"
+          :index="index" />
 
-          <tr v-if="kpi_detail.show_total" class="text-md font-semibold relative">
-            <td class="border-r border-b">
-              Total
-            </td>
-            <td class="border-r border-b !pr-5">
-              {{ valuesAcquiredTotal }}
-            </td>
-            <td class="border-r border-b !pr-5">
-              {{ targetValueTotal }}
-            </td>
-          </tr>
+        <tr v-if="kpi_detail.show_total" class="text-md font-semibold relative">
+          <td class="border-r border-b">
+            Total
+          </td>
+          <td class="border-r border-b !pr-5">
+            {{ valuesAcquiredTotal }}
+          </td>
+          <td class="border-r border-b !pr-5">
+            {{ targetValueTotal }}
+          </td>
+        </tr>
       </tbody>
     </div>
-    <button @click="addWaypoint({ index: waypoints.length, sort: waypoints.length })"
-      class="text-primary px-3 py-1.5 text-base">
+    <button @click="openModal" class="text-primary px-3 py-1.5 text-base">
       + Add Row
     </button>
   </div>
+  <AddWaypointModal ref="addWaypointModal" :kpi="kpi" />
 </template>
 <script>
 // npm dependencies
@@ -39,10 +39,12 @@ import { format, parseISO } from 'date-fns'
 
 // local components
 import WaypointItem from './components/WaypointItem'
+import AddWaypointModal from './components/AddWaypointModal.vue'
 
 // store
-import { kpiWaypointStore } from '@/stores/kpi/kpi_waypoint'
-import { kpiStore } from '@/stores/kpi/kpi'
+import { okrxStore } from '@/stores/okrx/okrx';
+import { okrxWaypointStore } from '@/stores/okrx/okrx_waypoint';
+import { okrxEntryStore } from '@/stores/okrx/okrx_entry';
 
 export default {
   props: {
@@ -53,7 +55,7 @@ export default {
     kpi_detail: {
       type: Array[{}],
       required: true
-    },  
+    },
     waypoints: {
       type: Array,
       required: true
@@ -72,7 +74,7 @@ export default {
         return this.validWaypoints[0].target_date
       }
       return
-    }, 
+    },
     // @vue-ignore
     waypointEndDate() {
       if (this.validWaypoints.length > 0) {
@@ -85,13 +87,14 @@ export default {
     },
     valuesAcquiredTotal() {
       return this.waypoints.reduce((accumulated, waypoint) => accumulated + waypoint.value, 0)
-    },  
+    },
     targetValueTotal() {
       return this.waypoints.reduce((accumulated, waypoint) => accumulated + waypoint.target_value, 0)
-    },  
+    },
   },
   components: {
     WaypointItem,
+    AddWaypointModal
   },
   data: () => ({
     tempId: null,
@@ -100,20 +103,29 @@ export default {
   }),
   methods: {
     async addWaypoint(waypoint) {
-      const form = new Form({
-        kpi_id: this.kpi.kpi_id,
+      const waypointForm = new Form({
+        okrx_id: this.kpi.okrx_id,
+        name: this.kpi.objective_statement,
         value: waypoint.value,
-        target_value: waypoint.target_value,
-        target_date: waypoint.target_date,
+        date: waypoint.target_date,
+        date_to: waypoint.target_date,
+      })
+
+      const entryForm = new Form({
+        okrx_id: this.kpi.okrx_id,
+        value: 0,
+        date: waypoint.target_date
       })
 
       this.isBusy = true
 
-      kpiWaypointStore().post(form)
+      okrxWaypointStore().post(waypointForm)
         .then((data) => {
           this.isBusy = false
           this.tempId = data.kpi_waypoint_id
         })
+
+      okrxEntryStore().post(entryForm)
     },
     tableResizeEventHandler() {
       this.tableWidth = this.$refs['waypoints-table'].offsetWidth
@@ -132,9 +144,15 @@ export default {
       }).then((result) => {
         if (result.isConfirmed) {
           Swal.close()
-          kpiWaypointStore().delete(waypoint.kpi_waypoint_id)
+          okrxWaypointStore().delete(waypoint.waypoint_id)
+          if (waypoint.entry_id) {
+            okrxEntryStore().delete(waypoint.entry_id)
+          }
         }
       })
+    },
+    openModal() {
+      this.$refs.addWaypointModal.show()
     },
   },
   mounted() {
@@ -157,7 +175,7 @@ export default {
               target_date: this.startDate
             })
 
-            kpiWaypointStore().patch(first_waypoint.kpi_waypoint_id, form)
+            okrxStore().patch(first_waypoint.kpi_waypoint_id, form)
           }
         }
       }
@@ -171,7 +189,7 @@ export default {
               target_date: this.endDate
             })
 
-            kpiWaypointStore().patch(last_waypoint.kpi_waypoint_id, form)
+            okrxStore().patch(last_waypoint.kpi_waypoint_id, form)
           }
         }
       }
@@ -183,7 +201,7 @@ export default {
             start_date: this.waypointStartDate
           })
 
-          kpiStore().patch(this.kpi.kpi_id, form)
+          okrxStore().patch(this.kpi.okrx_id, form)
         }
       }
     },
@@ -194,7 +212,7 @@ export default {
             end_date: this.waypointEndDate
           })
 
-          kpiStore().patch(this.kpi.kpi_id, form)
+          okrxStore().patch(this.kpi.okrx_id, form)
         }
       }
     }

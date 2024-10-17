@@ -19,7 +19,7 @@
     </td>
     <td class="border-r border-b">
       <div v-tippy="!form.target_date ? 'Date is required' : ''">
-        <input v-model="form.value" type="number" class="text-center" :class="'inputV_' + form.target_date" @change="handleChange">
+        <input v-model="form.value" type="number" class="text-center" :class="'inputV_' + form.target_date" @change="handleEntryChange">
       </div>
     </td>
     <td class="border-b">
@@ -35,7 +35,8 @@ import { addDays, format, subDays, differenceInDays } from 'date-fns'
 import { parseISO } from 'date-fns/fp'
 
 // stores
-import { kpiWaypointStore } from '@/stores/kpi/kpi_waypoint'
+import { okrxEntryStore } from '@/stores/okrx/okrx_entry'
+import { okrxWaypointStore } from '@/stores/okrx/okrx_waypoint'
 
 // composables
 import useFloat from '@/composables/utils/useFloat'
@@ -61,6 +62,10 @@ export default {
     },
     endDate: {
       type: String
+    },
+    okrxId: {
+      type: Number,
+      required: true
     },
     targetValue: {
       required: true
@@ -133,7 +138,7 @@ export default {
     form: new Form({
       target_date: null,
       value: 0,
-      target_value: null,
+      target_value: 0,
     }),
     debounceTimeout: null,
     abortController: null
@@ -172,6 +177,30 @@ export default {
 
       this.$emit('create', waypoint)
     },
+    handleEntryChange() {
+      clearTimeout(this.debounceTimeout)
+
+      if (this.abortController) {
+        this.abortController.abort()
+      }
+      this.abortController = new AbortController()
+
+      this.debounceTimeout = setTimeout(() => {
+        if (this.form.value) {
+          const entryForm = new Form({
+            okrx_id: this.okrxId,
+            value: this.form.value,
+            date: this.waypoint.target_date
+          })
+
+          okrxEntryStore().post(entryForm, this.abortController)
+        } else {
+          if (this.waypoint.entry_id) {
+            okrxEntryStore().delete(this.waypoint.entry_id)
+          }
+        }
+      }, 500)
+    },  
     handleChange() {
       clearTimeout(this.debounceTimeout)
 
@@ -181,7 +210,11 @@ export default {
       this.abortController = new AbortController()
 
       this.debounceTimeout = setTimeout(() => {
-        kpiWaypointStore().patch(this.waypoint.kpi_waypoint_id, this.form, this.abortController)
+        const waypointForm = new Form({
+          date: this.form.target_date,
+          value: this.form.target_value ? this.form.target_value : 0
+        })
+        okrxWaypointStore().patch(this.waypoint.waypoint_id, waypointForm, this.abortController)
       }, 500)
     },
   },

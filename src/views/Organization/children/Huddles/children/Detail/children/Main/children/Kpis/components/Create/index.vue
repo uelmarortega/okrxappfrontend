@@ -1,4 +1,5 @@
 <template>
+
   <Modal ref="modal" title="">
     <div class="bg-white rounded w-[800px]">
       <div class="flex items-center border-b px-4 py-4">
@@ -9,10 +10,18 @@
       <form class="mb-3 min-h-[450px] px-4 border-b" @keydown="form.onKeydown($event)" @submit.prevent="submit">
         <div class="my-4">
           <div class="py-2">
-            <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+            <label for="objective_statement" class="text-[.875rem] leading-normal text-gray-600 font-normal">
               KPI Name or Title
             </label>
-            <FormInput :form="form" field="name" placeholder="e.g. Increase Revenue from $10M to $20M" />
+            <FormInput :form="form" field="objective_statement" placeholder="e.g. Increase Revenue from $10M to $20M" />
+          </div>
+
+          <div class="py-2">
+            <label for="kpiableType" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+              For
+            </label>
+            <Select id="kpiableType" @update:model-value="handleKpiableType" :options="kpiableTypes" size="sm"
+              class="w-[120px]" />
           </div>
 
           <div class="flex">
@@ -35,7 +44,8 @@
             <label for="valueType" class="text-[.875rem] leading-normal text-gray-600 font-normal">
               Value Type
             </label>
-            <Select @update:model-value="handleValueType" :options="valueTypes" size="sm" class="w-[80px]" />
+            <Select id="valueType" @update:model-value="handleValueType" :options="valueTypes" size="sm"
+              class="w-[80px]" />
           </div>
 
           <div class="py-2">
@@ -71,7 +81,7 @@
 
       <div class="flex items-center justify-between pb-3 px-4">
         <div class="ml-auto">
-          <button @click="submit" :disabled="form.busy" class="text-white bg-primary px-3 py-1.5 text-base rounded">
+          <button type="button" @click="submit" :disabled="form.busy" class="text-white bg-primary px-3 py-1.5 text-base rounded">
             <Spinner v-if="form.busy" class="inline-block mr-1" />
             Save
           </button>
@@ -83,19 +93,25 @@
 </template>
 <script setup lang="ts">
 //npm dependencies
-import { ref, computed } from 'vue'
+import { ref, computed, type PropType } from 'vue'
 import { Spinner } from 'flowbite-vue'
+
 // lib
 import Form from '@/lib/Form'
 
 // store
 import { kpiStore } from '@/stores/kpi/kpi'
 
+// type
+import type { Huddle } from '@/types/Huddle/Huddle'
+
+// enum
+import Status from '@/enum/modules/okrx/Status'
+
 // common components
 import Select from '@/components/atomic-design/atoms/Select.vue'
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import Modal from '@/components/atomic-design/molecules/Modal.vue'
-
 
 // relative components
 import WaypointsTable from './components/WaypointsTable/index.vue'
@@ -104,7 +120,7 @@ import { sessionStore } from '@/stores/session/session'
 
 const props = defineProps({
   huddle: {
-    type: Object,
+    type: Object as PropType<Huddle>,
     required: true
   },
   kpiLength: {
@@ -117,19 +133,17 @@ const modal: any = ref(null)
 const currentView = ref('table')
 const form: any = ref(
   new Form({
-    huddle_id: null,
-    user_id: null,
-
-    name: null,
+    objective_statement: null,
     value_type: 'number',
     start_date: null,
     end_date: null,
     current_view: "graph",
     waypoints: [],
-    kpiable_id: null,
-    kpiable_type: "huddle",
+    okrxable_id: null,
+    okrxable_type: "huddle-kpi",
+    status: Status.Active,
     sort: null,
-    eager_loads: ['kpiWaypoints']
+    eager_loads: ['kpiDetail', 'okrxWaypoints', 'okrxEntries']
   })
 )
 
@@ -143,17 +157,31 @@ const valueTypes = computed(() => {
   return options
 })
 
+const kpiableTypes = computed(() => {
+  return [
+    { label: 'Team', value: 'huddle-kpi' },
+    { label: 'Individual', value: 'user-kpi' },
+  ]
+})
+
 function handleValueType(type: any) {
   form.value.value_type = type
+}
+
+function handleKpiableType(type: string) {
+  form.value.okrxable_type = type
+
+  if (form.value.okrxable_type === 'huddle-kpi') {
+    form.value.okrxable_id = props.huddle.huddle_id
+  } else {
+    form.value.okrxable_id = sessionStore().meta?.current_user_id
+  }
 }
 
 function show() {
   modal.value.show()
 
-  form.value.huddle_id = props.huddle.huddle_id
-  form.value.user_id = sessionStore().meta?.current_user_id
-  form.value.kpiable_id = props.huddle.huddle_id
-
+  form.value.okrxable_id = props.huddle.huddle_id
   if (props.kpiLength == 0) {
     form.value.sort = 0
   } else if (props.kpiLength == 1) {

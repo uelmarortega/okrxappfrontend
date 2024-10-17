@@ -13,13 +13,19 @@
           </template>
           Edit
         </list-group-item>
-        <list-group-item v-if="!kpi_detail?.show_total" @click="showTotal">
+        <list-group-item 
+          v-if="!kpi_detail?.show_total && kpi_detail?.current_view === 'table'" 
+          @click="showTotal"
+        >
           <template #prefix>
             <Fa :icon="['fal', 'eye']"></Fa>
           </template>
           View Total
         </list-group-item>
-        <list-group-item v-if="kpi_detail?.show_total" @click="hideTotal">
+        <list-group-item 
+          v-if="kpi_detail?.show_total && kpi_detail?.current_view === 'table'" 
+          @click="hideTotal"
+        >
           <template #prefix>
             <Fa :icon="['fal', 'eye-slash']"></Fa>
           </template>
@@ -43,11 +49,11 @@ import Swal from 'sweetalert2'
 
 // stores
 import { kpiDetailStore } from '@/stores/kpi/kpi_detail';
+import { okrxStore } from '@/stores/okrx/okrx';
 
 // types
 import type { Okrx } from '@/types/Okrx/Okrx';
 import type { KpiDetail } from '@/types/Kpi/KpiDetail';
-import { okrxStore } from '@/stores/okrx/okrx';
 
 const props = defineProps({
   kpi: {
