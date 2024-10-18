@@ -12,16 +12,16 @@
       <div class="w-[162px] ml-3 mb-3 items-center bg-gray-300 border-2 border-gray-300 rounded">
         <button type="button" @click="view = 'team'" :class="{ 'bg-white text-primary': view === 'team' }"
           class="px-2 py-1 h-full text-sm rounded-l whitespace-nowrap transition-colors">
-          <Fa :icon="['fal', 'users']" class="mr-1"/>
+          <Fa :icon="['fal', 'users']" class="mr-1" />
           Team
         </button>
         <button type="button" @click="view = 'individual'" :class="{ 'bg-white text-primary': view === 'individual' }"
           class="px-2 py-1 h-full text-sm text-gray-700 rounded-r whitespace-nowrap transition-colors">
-          <Fa :icon="['fal', 'user']" class="mr-1"/>
+          <Fa :icon="['fal', 'user']" class="mr-1" />
           Individual
         </button>
       </div>
-      <div v-if="kpiCurrentSort > 0">
+      <div v-if="kpis.length">
         <div class="px-3">
           <Draggable class="relative min-h-[20px]" @sorted="handleSorted" :list="kpis" :group="'kpis'"
             handleButtonTop="5px" identifier-field="okrx_id">
@@ -48,41 +48,37 @@
           </div>
         </div>
       </div>
-      <Create ref="create" :huddle="huddle" :userId="userId" :view="view" :kpiLength="kpiCurrentSort" />
+      <Create ref="create" :huddle="huddle" :view="view" :kpiLength="kpiCurrentSort" />
     </PerfectScrollbar>
   </div>
 </template>
 <script setup lang="ts">
+// npm dependencies
+import { ref, computed, watch, type PropType, onBeforeMount } from 'vue'
 
-//npm dependencies
-import { ref, computed, onMounted, watch, type PropType } from 'vue'
-
-//types
+// types
 import type { Okrx } from '@/types/Okrx/Okrx'
 import type { Huddle } from '@/types/Huddle/Huddle'
 
-//common components
+// common components
 import Button from '@/components/atomic-design/atoms/Button.vue'
 import VKpi from '@/components/atomic-design/atoms/icons/huddle/Kpi.vue'
 import Create from './components/Create/index.vue'
 import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
 
-//relative components
+// relative components
 import KpiDisplay from './components/Kpi/index.vue'
 
-//store
+// store
 import { okrxStore } from '@/stores/okrx/okrx'
+import { sessionStore } from '@/stores/session/session'
 
 const props = defineProps({
   huddle: {
     type: Object as PropType<Huddle>,
     required: true
-  },
-  userId: {
-    type: Number,
-    required: true
-  },
+  }
 })
 
 // state
@@ -95,12 +91,16 @@ const kpis = computed(() => {
   let kpis
 
   if (view.value === 'team') {
-    kpis = okrxStore().entries.filter(i => i.okrxable_type === 'huddle-kpi' && i.okrxable_id === props.huddle.huddle_id)
+    kpis = okrxStore().entries.filter(i => i.okrxable_type === 'huddle-kpi' && i.okrxable_id === props.huddle.huddle_id) || []
   } else {
-    kpis = okrxStore().entries.filter(i => i.okrxable_type === 'user-kpi' && i.okrxable_id === props.userId)
+    kpis = okrxStore().entries.filter(i => i.okrxable_type === 'user-kpi' && i.okrxable_id === sessionStore().meta?.current_user_id) || []
   }
 
-  return kpis.sort((a, b) => a.order - b.order)
+  if (kpis.length) {
+    return kpis.sort((a, b) => a.order - b.order)
+  } else {
+    return kpis
+  }
 })
 
 const kpiCurrentSort = computed(() => kpis.value.length)
@@ -124,7 +124,7 @@ function fetchIndividualKpi() {
   okrxStore().get({
     params: {
       okrxable_type: 'user-kpi',
-      okrxable_id: props.userId,
+      okrxable_id: sessionStore().meta?.current_user_id,
       eager_loads: ['kpiDetail', 'okrxEntries', 'okrxWaypoints']
     },
     use_fetch_history: true,
@@ -137,21 +137,13 @@ function fetchIndividualKpi() {
 
 function fetchTeamKpi() {
   isLoaded.value = false
-
-  if (abortController) {
-    abortController.abort()
-  }
-
-  abortController = new AbortController()
-
   okrxStore().get({
     params: {
       okrxable_type: 'huddle-kpi',
       okrxable_id: props.huddle.huddle_id,
       eager_loads: ['kpiDetail', 'okrxEntries', 'okrxWaypoints']
     },
-    use_fetch_history: true,
-    abort_controller: abortController
+    use_fetch_history: true
   })
     .then(() => {
       isLoaded.value = true
@@ -164,12 +156,25 @@ function handleSorted(data: Okrx[]) {
   })
 }
 
-onMounted(() => {
-  fetchTeamKpi()
-})
+watch(
+  view,
+  (current_view) => {
+    if (current_view === 'individual') {
+      fetchIndividualKpi()
+    }
+  }
+)
 
 watch(
-  () => props.userId,
-  () => fetchIndividualKpi()
+  () => sessionStore().meta?.current_user_id,
+  () => {
+    if (view.value === 'individual') {
+      fetchIndividualKpi()
+    }
+  }
 )
+
+onBeforeMount(() => {
+  fetchTeamKpi()
+})
 </script>

@@ -116,14 +116,11 @@ import Modal from '@/components/atomic-design/molecules/Modal.vue'
 // relative components
 import WaypointsTable from './components/WaypointsTable/index.vue'
 import GraphicalPresentation from './components/GraphicalPresentation.vue'
+import { sessionStore } from '@/stores/session/session'
 
 const props = defineProps({
   huddle: {
     type: Object as PropType<Huddle>,
-    required: true
-  },
-  userId: {
-    type: Number,
     required: true
   },
   view: {
@@ -182,7 +179,7 @@ function handleKpiableType(type: string) {
   if (form.value.okrxable_type === 'huddle-kpi') {
     form.value.okrxable_id = props.huddle.huddle_id
   } else {
-    form.value.okrxable_id = props.userId
+    form.value.okrxable_id = sessionStore().meta?.current_user_id
   }
 }
 

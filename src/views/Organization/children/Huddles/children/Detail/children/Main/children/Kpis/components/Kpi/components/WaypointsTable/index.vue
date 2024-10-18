@@ -157,7 +157,7 @@ export default {
   },
   mounted() {
     setTimeout(() => {
-      this.tableWidth = this.$refs['waypoints-table'].offsetWidth
+      this.tableWidth = this.$refs['waypoints-table']?.offsetWidth
     }, 500)
 
     window.addEventListener('resize', this.tableResizeEventHandler)
