@@ -14,7 +14,7 @@ import CompletionStatus from '@/enum/modules/ai/CompletionStatus'
 
 interface Completion {
   chatId: number
-  events: { event_index: number, content: string }[]
+  events: { content: string }[]
 }
 
 export default function useChatListener(crud: any) {
@@ -49,22 +49,21 @@ export default function useChatListener(crud: any) {
             crud.remove(e.model)
           })
           .listen('.messageCompletionStreamEvent', (e: any) => {
-            addCompletion(e.chatId, e.content, e.eventIndex)
+            addCompletion(e.chatId, e.content)
           })
       }
     })
   }
 
-  function addCompletion(chat_id: number, content: string, event_index: number) {
+  function addCompletion(chat_id: number, content: string) {
     let completion = completions.find((i) => i.chatId == chat_id)
 
     if (completion) {
-      completion.events.push({ event_index, content })
-      completion.events.sort((a, b) => a.event_index - b.event_index)
+      completion.events.push({ content })
     } else {
       completion = {
         chatId: chat_id,
-        events: [ { event_index, content } ]
+        events: [ { content } ]
       }
       
       completions.push(completion)
@@ -75,7 +74,7 @@ export default function useChatListener(crud: any) {
       crud.insert({
         ...chat,
         chat_id,
-        message: completion.events.map((i, index) => i.event_index == index ? i.content : '').join(''),
+        message: completion.events.map((i) => i.content).join(''),
       })
     }
   }
