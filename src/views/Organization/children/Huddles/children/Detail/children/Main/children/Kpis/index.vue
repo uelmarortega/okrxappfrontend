@@ -1,15 +1,27 @@
 <template>
   <div>
     <PerfectScrollbar class="!absolute w-full h-full pb-[300px]">
-      <div v-if="kpiCurrentSort > 0">
-        <div class="flex p-3">
-          <div class="text-lg">
-            Key Performance Indicators
-          </div>
-          <div class="ml-auto">
-            <Button size="sm" variant="primary" @click="createKPI"> + Add KPI </Button>
-          </div>
+      <div class="flex p-3">
+        <div class="text-lg">
+          Key Performance Indicators
         </div>
+        <div class="ml-auto">
+          <Button size="sm" variant="primary" @click="createKPI"> + Add KPI </Button>
+        </div>
+      </div>
+      <div class="w-[152px] ml-3 mb-3 items-center bg-gray-300 border-2 border-gray-300 rounded">
+        <button @click="view = 'team'" :class="{ 'bg-white text-primary': view === 'team' }"
+          class="px-2 py-1 h-full text-sm rounded-l whitespace-nowrap transition-colors">
+          <Fa :icon="['fal', 'chart-line']" />
+          Team
+        </button>
+        <button @click="view = 'individual'" :class="{ 'bg-white text-primary': view === 'individual' }"
+          class="px-2 py-1 h-full text-sm text-gray-700 rounded-r whitespace-nowrap transition-colors">
+          <Fa :icon="['fad', 'box-archive']" />
+          Individual
+        </button>
+      </div>
+      <div v-if="kpiCurrentSort > 0">
         <div class="px-3">
           <Draggable class="relative min-h-[20px]" @sorted="handleSorted" :list="kpis" :group="'kpis'"
             handleButtonTop="5px" identifier-field="okrx_id">
@@ -74,11 +86,23 @@ const props = defineProps({
 })
 
 // state
+const view = ref('team')
 const isLoaded = ref(false)
 const create: any = ref(null)
 
 // computed
-const kpis = computed(() => okrxStore().entries.filter(i => i.okrxable_type === 'user-kpi' && i.okrxable_id === props.userId).sort((a, b) => a.order - b.order))
+const kpis = computed(() => {
+  let kpis
+
+  if (view.value === 'team') {
+    kpis = okrxStore().entries.filter(i => i.okrxable_type === 'huddle-kpi' && i.okrxable_id === props.huddle.huddle_id)
+  } else {
+    kpis = okrxStore().entries.filter(i => i.okrxable_type === 'user-kpi' && i.okrxable_id === props.userId)
+  }
+
+  return kpis.sort((a, b) => a.order - b.order)
+})
+
 const kpiCurrentSort = computed(() => kpis.value.length)
 
 let abortController: AbortController
@@ -87,7 +111,8 @@ let abortController: AbortController
 function createKPI() {
   create.value.show()
 }
-function fetch() {
+
+function fetchIndividualKpi() {
   isLoaded.value = false
 
   if (abortController) {
@@ -110,6 +135,29 @@ function fetch() {
     })
 }
 
+function fetchTeamKpi() {
+  isLoaded.value = false
+
+  if (abortController) {
+    abortController.abort()
+  }
+
+  abortController = new AbortController()
+
+  okrxStore().get({
+    params: {
+      okrxable_type: 'huddle-kpi',
+      okrxable_id: props.huddle.huddle_id,
+      eager_loads: ['kpiDetail', 'okrxEntries', 'okrxWaypoints']
+    },
+    use_fetch_history: true,
+    abort_controller: abortController
+  })
+    .then(() => {
+      isLoaded.value = true
+    })
+}
+
 function handleSorted(data: Okrx[]) {
   okrxStore().sort({
     sort_data: data.map((i: any, index: number) => ({ okrx_id: i.okrx_id, order: index + 1 }))
@@ -117,10 +165,11 @@ function handleSorted(data: Okrx[]) {
 }
 
 onMounted(() => {
-  fetch()
+  fetchTeamKpi()
 })
 
-watch(() => [props.huddle.huddle_id, props.userId], () => {
-  fetch()
-})
+watch(
+  () => props.userId,
+  () => fetchIndividualKpi()
+)
 </script>

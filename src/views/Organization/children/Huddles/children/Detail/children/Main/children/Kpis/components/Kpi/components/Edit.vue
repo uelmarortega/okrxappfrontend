@@ -12,7 +12,7 @@
             <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
               KPI Name or Title
             </label>
-            <FormInput :form="form" field="name" placeholder="e.g. Increase Revenue from $10M to $20M" />
+            <FormInput :form="form" field="objective_statement" placeholder="e.g. Increase Revenue from $10M to $20M" />
           </div>
 
           <div class="flex">
@@ -35,7 +35,7 @@
             <label for="valueType" class="text-[.875rem] leading-normal text-gray-600 font-normal">
               Value Type
             </label>
-            <Select @update:model-value="handleValueType" :options="valueTypes" size="sm" class="w-[80px]" />
+            <Select @update:model-value="handleValueType" :options="valueTypes" v-model="kpi.measurement_type" size="sm" class="w-[80px]" />
           </div>
         </div>
       </form>
@@ -81,7 +81,7 @@ const props = defineProps({
 
 const modal: any = ref(null)
 const form = ref<Form>(new Form({
-  name: null,
+  objective_statement: null,
   start_date: null,
   end_date: null,
   measurement_type: null
@@ -96,7 +96,6 @@ const valueTypes = computed(() => {
 
   return options
 })
-
 
 function handleValueType(type: any) {
   form.value.measurement_type = type

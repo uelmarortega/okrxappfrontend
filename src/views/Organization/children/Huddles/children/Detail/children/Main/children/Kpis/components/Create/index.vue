@@ -1,5 +1,4 @@
 <template>
-
   <Modal ref="modal" title="">
     <div class="bg-white rounded w-[800px]">
       <div class="flex items-center border-b px-4 py-4">
@@ -7,7 +6,7 @@
         <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
       </div>
 
-      <form class="mb-3 min-h-[450px] px-4 border-b" @keydown="form.onKeydown($event)" @submit.prevent="submit">
+      <form class="mb-3 min-h-[450px] px-4 border-b" @keydown="form.onKeydown($event)">
         <div class="my-4">
           <div class="py-2">
             <label for="objective_statement" class="text-[.875rem] leading-normal text-gray-600 font-normal">
@@ -81,19 +80,19 @@
 
       <div class="flex items-center justify-between pb-3 px-4">
         <div class="ml-auto">
-          <button type="button" @click="submit" :disabled="form.busy" class="text-white bg-primary px-3 py-1.5 text-base rounded">
+          <button type="button" @click="submit" :disabled="form.busy"
+            class="text-white bg-primary px-3 py-1.5 text-base rounded">
             <Spinner v-if="form.busy" class="inline-block mr-1" />
             Save
           </button>
         </div>
       </div>
-
     </div>
   </Modal>
 </template>
 
 <script setup lang="ts">
-//npm dependencies
+// npm dependencies
 import { ref, computed, type PropType } from 'vue'
 import { Spinner } from 'flowbite-vue'
 
@@ -199,8 +198,20 @@ function hide() {
 }
 
 function submit() {
-  okrxStore().storeKpi(form.value).then((data: any) => {
-    console.log("kpi added", data)
+  okrxStore().storeKpi(form.value).then(() => {
+    form.value = new Form({
+      objective_statement: null,
+      value_type: 'number',
+      start_date: null,
+      end_date: null,
+      current_view: "graph",
+      waypoints: [],
+      okrxable_id: null,
+      okrxable_type: "huddle-kpi",
+      status: Status.Active,
+      sort: null,
+      eager_loads: ['kpiDetail', 'okrxWaypoints', 'okrxEntries']
+    })
     hide()
   }).catch((error: any) => {
     console.log("failed", error)
