@@ -12,7 +12,7 @@
         </div>
         <div class="px-3">
           <Draggable class="relative min-h-[20px]" @sorted="handleSorted" :list="kpis" :group="'kpis'"
-            handleButtonTop="5px" identifier-field="kpi_id">
+            handleButtonTop="5px" identifier-field="okrx_id">
             <template v-slot:body="{ item }">
               <KpiDisplay class="mb-2" :kpi="item" />
             </template>
@@ -78,7 +78,7 @@ const isLoaded = ref(false)
 const create: any = ref(null)
 
 // computed
-const kpis = computed(() => okrxStore().entries.filter(i => i.okrxable_type == 'user-kpi' && i.okrxable_id == props.userId).sort((a, b) => a.order - b.order))
+const kpis = computed(() => okrxStore().entries.filter(i => i.okrxable_type === 'user-kpi' && i.okrxable_id === props.userId).sort((a, b) => a.order - b.order))
 const kpiCurrentSort = computed(() => kpis.value.length)
 
 let abortController: AbortController

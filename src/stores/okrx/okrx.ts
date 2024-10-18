@@ -108,6 +108,20 @@ export const okrxStore = defineStore('okrx', () => {
     })
   }
 
+  const storeKpi = (form: Form) => {
+    return new Promise((resolve, reject) => {
+      form.post(`${import.meta.env.VITE_BACKEND_URL}/api/okrxs/store_kpi`)
+      .then(({ data: { data } }: any) => {
+        crud.insert(data)
+
+        resolve(data)
+      })
+      .catch((error: any) => {
+        reject(error)
+      })
+    })
+  }
+
   const patch = (
     id: number,
     form: Form,
@@ -239,5 +253,6 @@ export const okrxStore = defineStore('okrx', () => {
     transfer,
     validateAccess,
     updateRecipient,
+    storeKpi
   }
 })

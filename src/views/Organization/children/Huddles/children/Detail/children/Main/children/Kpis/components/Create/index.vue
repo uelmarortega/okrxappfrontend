@@ -91,6 +91,7 @@
     </div>
   </Modal>
 </template>
+
 <script setup lang="ts">
 //npm dependencies
 import { ref, computed, type PropType } from 'vue'
@@ -100,7 +101,7 @@ import { Spinner } from 'flowbite-vue'
 import Form from '@/lib/Form'
 
 // store
-import { kpiStore } from '@/stores/kpi/kpi'
+import { okrxStore } from '@/stores/okrx/okrx'
 
 // type
 import type { Huddle } from '@/types/Huddle/Huddle'
@@ -198,9 +199,8 @@ function hide() {
 }
 
 function submit() {
-  kpiStore().post(form.value).then((data: any) => {
+  okrxStore().storeKpi(form.value).then((data: any) => {
     console.log("kpi added", data)
-
     hide()
   }).catch((error: any) => {
     console.log("failed", error)
