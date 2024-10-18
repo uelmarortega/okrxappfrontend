@@ -72,7 +72,7 @@ const props = defineProps({
 const isLoading = ref(true)
 
 // computed
-const aiInsight = computed(() => aiInsightStore().entries.find(i => i.ai_insightable_type == 'session-summary' && i.ai_insightable_id == props.session.session_id))
+const aiInsight = computed(() => aiInsightStore().entries.find(i => i.type == AiInsightType.SessionSummary && i.ai_insightable_type == 'session' && i.ai_insightable_id == props.session.session_id))
 const summaryOverview = computed(() => JSON.parse(aiInsight.value?.content || '')?.overview)
 const keyInsights = computed(() => JSON.parse(aiInsight.value?.content || '')?.key_insights || [])
 const actionItems = computed(() => JSON.parse(aiInsight.value?.content || '')?.action_items || [])
