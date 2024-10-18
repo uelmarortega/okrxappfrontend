@@ -169,7 +169,6 @@ function handleScroll(evt: Event) {
     }
   } else {
     isKeepBottom.value = target.scrollTop + target.offsetHeight >= target.scrollHeight
-    chatStore().markChatsAsRead(props.chatableId, props.chatableType)
   }
 }
 function handleMessageUpdated() {

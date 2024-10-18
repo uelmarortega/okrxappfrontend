@@ -12,8 +12,14 @@ import { authStore } from '@/stores/auth'
 import { huddleStore } from '@/stores/huddle/huddle'
 import CompletionStatus from '@/enum/modules/ai/CompletionStatus'
 
+interface Completion {
+  chatId: number
+  events: { event_index: number, content: string }[]
+}
+
 export default function useChatListener(crud: any) {
   const newChat = ref<Chat>()
+  let completions: Completion[] = []
 
   /**
    * Listen to Broadcast Channel
@@ -33,22 +39,45 @@ export default function useChatListener(crud: any) {
           })
           .listen('.chat.updated', (e: { model: any }) => {
             crud.insert(e.model)
+
+            const chat = crud.entries.value.find((i: any) => i.chat_id == e.model.chat_id)
+            if (chat.completion_status == CompletionStatus.Completed) {
+              completions = completions.filter((i) => i.chatId != e.model.chat_id)
+            }
           })
           .listen('.chat.deleted', (e: { model: any }) => {
             crud.remove(e.model)
           })
           .listen('.messageCompletionStreamEvent', (e: any) => {
-            const chat = crud.entries.value.find((i: any) => i.chat_id == e.chatId)
-            if (chat.completion_status == CompletionStatus.InProgress) {
-              crud.insert({
-                ...chat,
-                chat_id: e.chatId,
-                message: (chat?.message || '') + e.content
-              })
-            }
+            addCompletion(e.chatId, e.content, e.eventIndex)
           })
       }
     })
+  }
+
+  function addCompletion(chat_id: number, content: string, event_index: number) {
+    let completion = completions.find((i) => i.chatId == chat_id)
+
+    if (completion) {
+      completion.events.push({ event_index, content })
+      completion.events.sort((a, b) => a.event_index - b.event_index)
+    } else {
+      completion = {
+        chatId: chat_id,
+        events: [ { event_index, content } ]
+      }
+      
+      completions.push(completion)
+    }
+
+    const chat = crud.entries.value.find((i: any) => i.chat_id == chat_id)
+    if (chat.completion_status == CompletionStatus.InProgress) {
+      crud.insert({
+        ...chat,
+        chat_id,
+        message: completion.events.map((i) => i.content).join(''),
+      })
+    }
   }
 
   function soundNotification(chatable_id: number, chatable_type: string) {
