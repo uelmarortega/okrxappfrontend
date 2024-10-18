@@ -75,7 +75,7 @@ export default function useChatListener(crud: any) {
       crud.insert({
         ...chat,
         chat_id,
-        message: completion.events.map((i) => i.content).join(''),
+        message: completion.events.map((i, index) => i.event_index == index ? i.content : '').join(''),
       })
     }
   }
