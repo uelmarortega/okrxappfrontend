@@ -28,7 +28,8 @@
     </button>
   </div>
   <!-- apply the animate-shimmer but with bg-warning -->
-  <div class="relative inline-block" v-else-if="session.status == SessionStatus.InProgress">
+  <div class="relative inline-block"
+    v-else-if="session.status == SessionStatus.InProgress && oneOnOneUser.role == OneOnOneUserRole.Member">
     <button @click="joinSession" type="button" :class="[
       'px-3 py-2 text-base font-medium text-center inline-flex items-center rounded-lg focus:ring-4 focus:outline-none focus:ring-blue-300',
       'text-white bg-warning border border-[#FFA500] bg-[linear-gradient(110deg,#FFA500,45%,#FFD700,55%,#FFA500)] bg-[length:200%_100%] animate-shimmer'
@@ -44,8 +45,18 @@
     </SessionPopupInfo>
   </div>
 
-  <div v-else class="bg-gray-100 p-3 rounded text-gray-600">
-    Please wait for the leader to start the session.
+  <div v-else-if="session.status == SessionStatus.Pending && oneOnOneUser.role == OneOnOneUserRole.Member"
+    class="bg-gray-100 p-3 rounded text-gray-700 border flex">
+    <div class="mr-3 flex items-center">
+      Please wait for the leader to start the
+      session
+    </div>
+
+    <div class="flex items-center space-x-0.5">
+      <div class="bg-gray-700 rounded-full h-1 w-1 animate-appear"></div>
+      <div class="bg-gray-700 rounded-full h-1 w-1 animate-appear animation-delay-600"></div>
+      <div class="bg-gray-700 rounded-full h-1 w-1 animate-appear animation-delay-1200"></div>
+    </div>
   </div>
 </template>
 <script lang="ts" setup>
@@ -126,3 +137,34 @@ async function createVideoRoom() {
   await videoRoomStore().post(form)
 }
 </script>
+
+<style lang="scss" scoped>
+@keyframes appear {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+
+  50% {
+    opacity: 0.5;
+    transform: scale(1.2);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-appear {
+  animation: appear 3s ease-in-out infinite;
+}
+
+.animation-delay-600 {
+  animation-delay: 0.6s;
+}
+
+.animation-delay-1200 {
+  animation-delay: 1.2s;
+}
+</style>
