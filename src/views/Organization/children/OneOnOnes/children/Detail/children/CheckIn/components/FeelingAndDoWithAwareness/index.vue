@@ -1,12 +1,13 @@
 <template>
   <div>
-    <div class="mb-2 flex">
+    <div class="mb-2 flex items-center">
       <div> How are you feeling and what will you do with this awareness?</div>
       <div class="ml-auto">
         <MemberMood :session="session" />
       </div>
     </div>
-    <Textarea rows="5" debounce="500" @change="handleChange" inputClass="text-sm" v-model="model" emitChangeOnModelUpdate autoResize />
+    <Textarea rows="5" debounce="500" @change="handleChange" inputClass="text-sm" v-model="model"
+      emitChangeOnModelUpdate autoResize />
   </div>
 </template>
 <script setup lang="ts">
