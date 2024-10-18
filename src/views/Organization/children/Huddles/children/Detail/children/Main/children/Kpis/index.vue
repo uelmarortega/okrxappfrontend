@@ -9,15 +9,15 @@
           <Button size="sm" variant="primary" @click="createKPI"> + Add KPI </Button>
         </div>
       </div>
-      <div class="w-[152px] ml-3 mb-3 items-center bg-gray-300 border-2 border-gray-300 rounded">
-        <button @click="view = 'team'" :class="{ 'bg-white text-primary': view === 'team' }"
+      <div class="w-[162px] ml-3 mb-3 items-center bg-gray-300 border-2 border-gray-300 rounded">
+        <button type="button" @click="view = 'team'" :class="{ 'bg-white text-primary': view === 'team' }"
           class="px-2 py-1 h-full text-sm rounded-l whitespace-nowrap transition-colors">
-          <Fa :icon="['fal', 'chart-line']" />
+          <Fa :icon="['fal', 'users']" class="mr-1"/>
           Team
         </button>
-        <button @click="view = 'individual'" :class="{ 'bg-white text-primary': view === 'individual' }"
+        <button type="button" @click="view = 'individual'" :class="{ 'bg-white text-primary': view === 'individual' }"
           class="px-2 py-1 h-full text-sm text-gray-700 rounded-r whitespace-nowrap transition-colors">
-          <Fa :icon="['fad', 'box-archive']" />
+          <Fa :icon="['fal', 'user']" class="mr-1"/>
           Individual
         </button>
       </div>
@@ -48,7 +48,7 @@
           </div>
         </div>
       </div>
-      <Create ref="create" :huddle="huddle" :kpiLength="kpiCurrentSort" />
+      <Create ref="create" :huddle="huddle" :userId="userId" :view="view" :kpiLength="kpiCurrentSort" />
     </PerfectScrollbar>
   </div>
 </template>

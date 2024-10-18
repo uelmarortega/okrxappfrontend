@@ -19,7 +19,7 @@
             <label for="kpiableType" class="text-[.875rem] leading-normal text-gray-600 font-normal">
               For
             </label>
-            <Select id="kpiableType" @update:model-value="handleKpiableType" :options="kpiableTypes" size="sm"
+            <Select id="kpiableType" @update:model-value="handleKpiableType" :options="kpiableTypes" v-model="okrxableType" size="sm"
               class="w-[120px]" />
           </div>
 
@@ -93,7 +93,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed, type PropType } from 'vue'
+import { ref, computed, type PropType, watch } from 'vue'
 import { Spinner } from 'flowbite-vue'
 
 // lib
@@ -116,11 +116,18 @@ import Modal from '@/components/atomic-design/molecules/Modal.vue'
 // relative components
 import WaypointsTable from './components/WaypointsTable/index.vue'
 import GraphicalPresentation from './components/GraphicalPresentation.vue'
-import { sessionStore } from '@/stores/session/session'
 
 const props = defineProps({
   huddle: {
     type: Object as PropType<Huddle>,
+    required: true
+  },
+  userId: {
+    type: Number,
+    required: true
+  },
+  view: {
+    type: String,
     required: true
   },
   kpiLength: {
@@ -131,6 +138,7 @@ const props = defineProps({
 
 const modal: any = ref(null)
 const currentView = ref('table')
+const okrxableType = ref('huddle-kpi')
 const form: any = ref(
   new Form({
     objective_statement: null,
@@ -174,7 +182,7 @@ function handleKpiableType(type: string) {
   if (form.value.okrxable_type === 'huddle-kpi') {
     form.value.okrxable_id = props.huddle.huddle_id
   } else {
-    form.value.okrxable_id = sessionStore().meta?.current_user_id
+    form.value.okrxable_id = props.userId
   }
 }
 
@@ -217,6 +225,17 @@ function submit() {
     console.log("failed", error)
   })
 }
+
+watch(
+  () => props.view,
+  (view) => {
+    if (view === 'team') {
+      okrxableType.value = 'huddle-kpi'
+    } else {
+      okrxableType.value = 'user-kpi'
+    }
+  }
+)
 
 defineExpose({
   show,
