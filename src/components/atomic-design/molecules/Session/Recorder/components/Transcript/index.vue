@@ -255,11 +255,11 @@ const transcriptionItems = computed(() => {
   sessionAttendances.value.forEach((attendance) => {
     attendance.transcription?.forEach((transcription) => {
       transcription.segments.forEach((segment: any) => {
-        if (segment.text === '' || segment.text === ' ...' || segment.noSpeechProb > 0.9) return;
+        if (segment.text === '' || segment.text === ' ...' || segment.noSpeechProb > 0.9 || parseFloat(segment.end) > parseFloat(transcription.duration)) return;
 
         transcriptions.push({
           user_id: attendance.user_id,
-          playback_timestamp: transcription.playback_timestamp == 'undefined' ? (transcription.playback_timestamp / 1000) + parseFloat(segment.start) : 'undefined',
+          playback_timestamp: transcription.playback_timestamp == 'undefined' ? 'undefined' : (transcription.playback_timestamp / 1000) + parseFloat(segment.start),
           timestamp: parseFloat(transcription.timestamp) + (parseFloat(segment.start) * 1000),
           recording_duration_in_seconds: transcription.duration,
           ...segment, // Keep original segment data for later processing
