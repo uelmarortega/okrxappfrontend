@@ -3,7 +3,6 @@ import axios from 'axios'
 import { userStore } from './user'
 import Cookies from 'js-cookie'
 import useGoTeamAppPKCEGenerator from '@/composables/auth/useGoTeamAppPKCEGenerator'
-import { resolve } from 'chart.js/helpers'
 
 export const authStore = defineStore({
   id: 'auth',
