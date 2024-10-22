@@ -11,7 +11,7 @@
           <Fa :icon="['fal', 'trash-alt']"></Fa>
         </button>
       </div>
-      <input :min="minDate" :max="maxDate" v-model="form.target_date" type="date" class="text-center" @change="handleChange">
+      <input :min="minDate" :max="maxDate" v-model="form.target_date" type="date" class="text-center" @change="handleDateChange">
       <div v-if="canAddBelow" @click="addWaypointBelow" class="add-btn" :style="`width: ${tableWidth}px`">
         <div class="line"></div>
         <button class="btn text-white bg-primary p-0 text-base rounded-full">+</button>
@@ -19,12 +19,12 @@
     </td>
     <td class="border-r border-b">
       <div v-tippy="!form.target_date ? 'Date is required' : ''">
-        <input v-model="form.value" type="number" class="text-center" :class="'inputV_' + form.target_date" @change="handleChange">
+        <input v-model="form.value" type="number" class="text-center" :class="'inputV_' + form.target_date" @change="handleEntryChange">
       </div>
     </td>
     <td class="border-b">
       <div v-tippy="!form.target_date ? 'Date is required' : ''">
-        <input v-model="form.target_value" type="number" class="text-center" :class="'inputT_' + form.target_date" @change="handleChange">
+        <input v-model="form.target_value" type="number" class="text-center" :class="'inputT_' + form.target_date" @change="handleWaypointChange">
       </div>
     </td>
   </tr>
@@ -35,7 +35,8 @@ import { addDays, format, subDays, differenceInDays } from 'date-fns'
 import { parseISO } from 'date-fns/fp'
 
 // stores
-import { kpiWaypointStore } from '@/stores/kpi/kpi_waypoint'
+import { okrxEntryStore } from '@/stores/okrx/okrx_entry'
+import { okrxWaypointStore } from '@/stores/okrx/okrx_waypoint'
 
 // composables
 import useFloat from '@/composables/utils/useFloat'
@@ -61,6 +62,10 @@ export default {
     },
     endDate: {
       type: String
+    },
+    okrxId: {
+      type: Number,
+      required: true
     },
     targetValue: {
       required: true
@@ -133,7 +138,7 @@ export default {
     form: new Form({
       target_date: null,
       value: 0,
-      target_value: null,
+      target_value: 0,
     }),
     debounceTimeout: null,
     abortController: null
@@ -172,7 +177,7 @@ export default {
 
       this.$emit('create', waypoint)
     },
-    handleChange() {
+    handleEntryChange() {
       clearTimeout(this.debounceTimeout)
 
       if (this.abortController) {
@@ -181,7 +186,72 @@ export default {
       this.abortController = new AbortController()
 
       this.debounceTimeout = setTimeout(() => {
-        kpiWaypointStore().patch(this.waypoint.kpi_waypoint_id, this.form, this.abortController)
+        if (this.form.value || this.form.value === 0) {
+          const entryForm = new Form({
+            okrx_id: this.okrxId,
+            value: this.form.value,
+            date: this.waypoint.target_date
+          })
+
+          okrxEntryStore().post(entryForm, this.abortController)
+        } else {
+          if (this.waypoint.entry_id) {
+            okrxEntryStore().delete(this.waypoint.entry_id)
+          }
+        }
+      }, 500)
+    },
+    handleWaypointChange() {
+      clearTimeout(this.debounceTimeout)
+
+      if (this.abortController) {
+        this.abortController.abort()
+      }
+      this.abortController = new AbortController()
+
+      this.debounceTimeout = setTimeout(() => {
+        const waypointForm = new Form()
+
+        if (this.waypoint.waypoint_id) {
+          if (this.form.target_value) {
+            waypointForm.value = this.form.target_value
+            okrxWaypointStore().patch(this.waypoint.waypoint_id, waypointForm, this.abortController)
+          } else {
+            okrxWaypointStore().delete(this.waypoint.waypoint_id)
+          }
+        } else {
+          waypointForm.date = this.form.target_date
+          waypointForm.okrx_id = this.okrxId
+          waypointForm.name = `Waypoint ${this.index + 1}`
+          waypointForm.value = 0
+
+          okrxWaypointStore().post(waypointForm)
+        }
+      }, 500)
+    }, 
+    handleDateChange() {
+      clearTimeout(this.debounceTimeout)
+
+      if (this.abortController) {
+        this.abortController.abort()
+      }
+      this.abortController = new AbortController()
+
+      this.debounceTimeout = setTimeout(() => {
+        const waypointForm = new Form({
+          date: this.form.target_date
+        })
+
+        if (this.waypoint.waypoint_id) {
+          okrxWaypointStore().patch(this.waypoint.waypoint_id, waypointForm, this.abortController)
+        } else {
+          waypointForm.okrx_id = this.okrxId
+          waypointForm.name = `Waypoint ${this.index + 1}`
+          waypointForm.value = this.form.target_value ? this.form.target_value : 0
+
+          okrxWaypointStore().post(waypointForm)
+        }
+
       }, 500)
     },
   },
