@@ -86,6 +86,9 @@ export default {
   },
   methods: {
     addWaypoint(waypoint) {
+      this.tempId = new Date().getTime()
+      waypoint.temp_id = this.tempId
+
       this.waypoints.splice(waypoint.index, 0, waypoint)
     },
     tableResizeEventHandler() {

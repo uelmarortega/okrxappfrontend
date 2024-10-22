@@ -19,8 +19,8 @@
             <label for="kpiableType" class="text-[.875rem] leading-normal text-gray-600 font-normal">
               For
             </label>
-            <Select id="kpiableType" @update:model-value="handleKpiableType" :options="kpiableTypes" v-model="okrxableType" size="sm"
-              class="w-[120px]" />
+            <Select id="kpiableType" @update:model-value="handleKpiableType" :options="kpiableTypes"
+              v-model="form.okrxable_type" size="sm" class="w-[120px]" />
           </div>
 
           <div class="flex">
@@ -73,6 +73,9 @@
             <div v-else>
               <WaypointsTable v-if="currentView == 'table'" :form="form" />
               <GraphicalPresentation v-else :form="form" />
+              <div v-if="waypointError">
+                <p v-for="(error, index) in waypointError" :key="index" class="text-red-500 text-sm">{{ error }}</p>
+              </div>
             </div>
           </div>
         </div>
@@ -135,7 +138,7 @@ const props = defineProps({
 
 const modal: any = ref(null)
 const currentView = ref('table')
-const okrxableType = ref('huddle-kpi')
+const waypointError = ref()
 const form: any = ref(
   new Form({
     objective_statement: null,
@@ -145,7 +148,7 @@ const form: any = ref(
     current_view: "graph",
     waypoints: [],
     okrxable_id: null,
-    okrxable_type: "huddle-kpi",
+    okrxable_type: "huddle_kpi",
     status: Status.Active,
     sort: null,
     eager_loads: ['kpiDetail', 'okrxWaypoints', 'okrxEntries']
@@ -164,8 +167,8 @@ const valueTypes = computed(() => {
 
 const kpiableTypes = computed(() => {
   return [
-    { label: 'Team', value: 'huddle-kpi' },
-    { label: 'Individual', value: 'user-kpi' },
+    { label: 'Team', value: 'huddle_kpi' },
+    { label: 'Individual', value: 'user_kpi' },
   ]
 })
 
@@ -176,7 +179,7 @@ function handleValueType(type: any) {
 function handleKpiableType(type: string) {
   form.value.okrxable_type = type
 
-  if (form.value.okrxable_type === 'huddle-kpi') {
+  if (form.value.okrxable_type === 'huddle_kpi') {
     form.value.okrxable_id = props.huddle.huddle_id
   } else {
     form.value.okrxable_id = sessionStore().meta?.current_user_id
@@ -186,7 +189,6 @@ function handleKpiableType(type: string) {
 function show() {
   modal.value.show()
 
-  form.value.okrxable_id = props.huddle.huddle_id
   if (props.kpiLength == 0) {
     form.value.sort = 0
   } else if (props.kpiLength == 1) {
@@ -212,14 +214,20 @@ function submit() {
       current_view: "graph",
       waypoints: [],
       okrxable_id: null,
-      okrxable_type: "huddle-kpi",
+      okrxable_type: "huddle_kpi",
       status: Status.Active,
       sort: null,
       eager_loads: ['kpiDetail', 'okrxWaypoints', 'okrxEntries']
     })
     hide()
   }).catch((error: any) => {
-    console.log("failed", error)
+    if (error.response.status === 422) {
+      waypointError.value = Object.keys(error.response.data.errors)
+        .filter((error: string) => error.includes('waypoints'))
+        .map((name) => {
+            return error.response.data.errors[name][0]
+        })
+    }
   })
 }
 
@@ -227,9 +235,19 @@ watch(
   () => props.view,
   (view) => {
     if (view === 'team') {
-      okrxableType.value = 'huddle-kpi'
+      handleKpiableType('huddle_kpi')
     } else {
-      okrxableType.value = 'user-kpi'
+      handleKpiableType('user_kpi')
+    }
+  },
+  { immediate: true }
+)
+
+watch(
+  () => sessionStore().meta?.current_user_id,
+  (current_user_id) => {
+    if (current_user_id) {
+      form.value.okrxable_id = current_user_id
     }
   }
 )

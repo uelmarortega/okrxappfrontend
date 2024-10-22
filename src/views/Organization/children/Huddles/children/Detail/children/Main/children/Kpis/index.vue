@@ -91,9 +91,9 @@ const kpis = computed(() => {
   let kpis
 
   if (view.value === 'team') {
-    kpis = okrxStore().entries.filter(i => i.okrxable_type === 'huddle-kpi' && i.okrxable_id === props.huddle.huddle_id) || []
+    kpis = okrxStore().entries.filter(i => i.okrxable_type === 'huddle_kpi' && i.okrxable_id === props.huddle.huddle_id) || []
   } else {
-    kpis = okrxStore().entries.filter(i => i.okrxable_type === 'user-kpi' && i.okrxable_id === sessionStore().meta?.current_user_id) || []
+    kpis = okrxStore().entries.filter(i => i.okrxable_type === 'user_kpi' && i.okrxable_id === sessionStore().meta?.current_user_id) || []
   }
 
   if (kpis.length) {
@@ -123,7 +123,7 @@ function fetchIndividualKpi() {
 
   okrxStore().get({
     params: {
-      okrxable_type: 'user-kpi',
+      okrxable_type: 'user_kpi',
       okrxable_id: sessionStore().meta?.current_user_id,
       eager_loads: ['kpiDetail', 'okrxEntries', 'okrxWaypoints']
     },
@@ -139,7 +139,7 @@ function fetchTeamKpi() {
   isLoaded.value = false
   okrxStore().get({
     params: {
-      okrxable_type: 'huddle-kpi',
+      okrxable_type: 'huddle_kpi',
       okrxable_id: props.huddle.huddle_id,
       eager_loads: ['kpiDetail', 'okrxEntries', 'okrxWaypoints']
     },
@@ -157,16 +157,7 @@ function handleSorted(data: Okrx[]) {
 }
 
 watch(
-  view,
-  (current_view) => {
-    if (current_view === 'individual') {
-      fetchIndividualKpi()
-    }
-  }
-)
-
-watch(
-  () => sessionStore().meta?.current_user_id,
+  () => [view.value, sessionStore().meta?.current_user_id],
   () => {
     if (view.value === 'individual') {
       fetchIndividualKpi()

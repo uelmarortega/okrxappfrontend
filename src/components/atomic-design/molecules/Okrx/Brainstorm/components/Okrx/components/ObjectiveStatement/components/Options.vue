@@ -211,10 +211,11 @@ function convertToKpi() {
   }).then((result) => {
     if (result.isConfirmed) {
       const form = new Form({
-        okrxable_type: props.okrx.okrxable_type === 'huddle' ? 'huddle-kpi' : 'user-kpi'
+        okrxable_type: props.okrx.okrxable_type === 'huddle' ? 'huddle_kpi' : 'user_kpi',
+        eager_loads: ['kpiDetail', 'okrxEntries', 'okrxWaypoints']
       })
 
-      okrxStore().patch(props.okrx.okrx_id, form)
+      okrxStore().patch(props.okrx.okrx_id, form, null, true)
         .then(() => {
           toast.success('Successfully convert scoreboard to KPI')
         })
@@ -226,7 +227,7 @@ function convertToKpi() {
 }
 
 function isAllowedToConvertToKpi(okrx: Okrx) {
-  if (okrx.status === Status.Retired) {
+  if (okrx.status === Status.Retired || okrx.status === Status.Draft) {
     return false
   }
 

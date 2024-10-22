@@ -47,6 +47,9 @@ export default {
       type: Array,
       required: true
     },
+    tempId: {
+      type: Number,
+    },
     tableWidth: {
       type: String
     },

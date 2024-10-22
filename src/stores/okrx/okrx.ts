@@ -134,7 +134,7 @@ export const okrxStore = defineStore('okrx', () => {
         resolve(data)
         const okrx = data as Okrx
 
-        if (okrx.status == Status.Active) {
+        if (okrx.status == Status.Active && ! isKpi(okrx.okrx_id)) {
           okrxTrendStore().fetch([okrx.okrx_id], true)
         }
       })
@@ -200,9 +200,11 @@ export const okrxStore = defineStore('okrx', () => {
 
     switch (okrxable_type) {
       case 'huddle':
+      case 'huddle_kpi':
         channel_name += `huddles.${okrxable_id}.okrxs`
         break
       case 'user':
+      case 'user_kpi':
         channel_name += `users.${okrxable_id}.okrxs`
         break
     }
@@ -242,6 +244,16 @@ export const okrxStore = defineStore('okrx', () => {
     })
   }
 
+  const isKpi = (okrx_id: number | undefined) => {
+    if (okrx_id == null) {
+      return false
+    }
+
+    const okrx = crud.entries.value.find((okrx: Okrx) => okrx.okrx_id === okrx_id)
+
+    return okrx && ['user_kpi', 'huddle_kpi'].includes(okrx.okrxable_type)
+  }
+
   return {
     ...crud,
     patch,
@@ -253,6 +265,7 @@ export const okrxStore = defineStore('okrx', () => {
     transfer,
     validateAccess,
     updateRecipient,
-    storeKpi
+    storeKpi,
+    isKpi
   }
 })

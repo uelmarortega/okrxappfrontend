@@ -145,6 +145,10 @@ const classes = computed(() => {
 // methods
 function submit() {
   if (form.value.value) {
+    if (typeof form.value.current_value === 'number') {
+      form.value.current_value = form.value.current_value.toString()
+    }
+
     form.value.value = useStringMath().stringMath(form.value.value)
 
     okrxEntryStore().post(form.value)

@@ -14,7 +14,7 @@
           :waypoint="waypoint" :okrxId="kpi.okrx_id" :tempId="tempId" v-for="(waypoint, index) in waypoints" :key="waypoint.kpi_waypoint_id"
           :index="index" />
 
-        <tr v-if="kpi_detail.show_total" class="text-md font-semibold relative">
+        <tr v-if="kpi_detail?.show_total" class="text-md font-semibold relative">
           <td class="border-r border-b">
             Total
           </td>
@@ -102,18 +102,17 @@ export default {
     tableWidth: 764.8,
   }),
   methods: {
-    async addWaypoint(waypoint) {
+    addWaypoint(waypoint) {
       const waypointForm = new Form({
         okrx_id: this.kpi.okrx_id,
-        name: this.kpi.objective_statement,
-        value: waypoint.value,
+        name: `Waypoint ${waypoint.index}`,
+        value: waypoint.target_value ?? 0,
         date: waypoint.target_date,
-        date_to: waypoint.target_date,
       })
 
       const entryForm = new Form({
         okrx_id: this.kpi.okrx_id,
-        value: 0,
+        value: waypoint.value ?? 0,
         date: waypoint.target_date
       })
 
@@ -144,7 +143,10 @@ export default {
       }).then((result) => {
         if (result.isConfirmed) {
           Swal.close()
-          okrxWaypointStore().delete(waypoint.waypoint_id)
+          if (waypoint.waypoint_id) {
+            okrxWaypointStore().delete(waypoint.waypoint_id)
+          }
+          
           if (waypoint.entry_id) {
             okrxEntryStore().delete(waypoint.entry_id)
           }
