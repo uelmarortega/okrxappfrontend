@@ -14,8 +14,8 @@
         <div class="mt-4 pl-4" v-if="session.meta?.pre_meeting_insight_status">
           <div class="line-nav flex border-b">
             <div class="nav-item px-3 py-2 cursor-pointer"
-              :class="view == 'check-in' ? 'active text-primary border-b-2 border-primary' : 'text-gray-500'"
-              @click="view = 'check-in'">Meeting Recap</div>
+              :class="view == 'recap' ? 'active text-primary border-b-2 border-primary' : 'text-gray-500'"
+              @click="view = 'recap'">Meeting Recap</div>
             <div class="nav-item px-3 py-2 cursor-pointer"
               :class="view == 'scoreboard' ? 'active text-primary border-b-2 border-primary' : 'text-gray-500'"
               @click="view = 'scoreboard'">Scoreboard</div>
@@ -230,29 +230,3 @@ onMounted(() => {
 
 
 </script>
-
-<style lang="scss" scoped>
-@keyframes bounce {
-
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-5px);
-  }
-}
-
-.animate-bounce {
-  animation: bounce 1.2s infinite; // Slowed down the animation
-}
-
-.animation-delay-200 {
-  animation-delay: 0.2s;
-}
-
-.animation-delay-400 {
-  animation-delay: 0.4s;
-}
-</style>
