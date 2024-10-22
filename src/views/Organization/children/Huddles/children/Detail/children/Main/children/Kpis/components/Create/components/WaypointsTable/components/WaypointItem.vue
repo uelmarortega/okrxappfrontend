@@ -168,10 +168,14 @@ export default {
         waypoint.target_date = format(addDays(parseISO(this.waypoint.target_date), (date_diff / 2)), 'yyyy-MM-dd')
         if (!isNaN(value_diff)) {
           waypoint.value = useFloat().customParseFloat(this.waypoint.value) + (value_diff / 2)
+        } else {
+          waypoint.value = ""
         }
 
         if (!isNaN(target_value_diff)) {
           waypoint.target_value = useFloat().customParseFloat(this.waypoint.target_value) + (target_value_diff / 2)
+        } else {
+          waypoint.target_value = ""
         }
 
         waypoint.index = this.index + 1

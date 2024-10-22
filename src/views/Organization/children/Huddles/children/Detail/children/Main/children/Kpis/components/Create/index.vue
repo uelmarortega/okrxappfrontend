@@ -189,6 +189,12 @@ function handleKpiableType(type: string) {
 function show() {
   modal.value.show()
 
+  if (form.value.okrxable_type === 'huddle_kpi') {
+    form.value.okrxable_id = props.huddle.huddle_id
+  } else {
+    form.value.okrxable_id = sessionStore().meta?.current_user_id
+  }
+
   if (props.kpiLength == 0) {
     form.value.sort = 0
   } else if (props.kpiLength == 1) {
@@ -241,15 +247,6 @@ watch(
     }
   },
   { immediate: true }
-)
-
-watch(
-  () => sessionStore().meta?.current_user_id,
-  (current_user_id) => {
-    if (current_user_id) {
-      form.value.okrxable_id = current_user_id
-    }
-  }
 )
 
 defineExpose({

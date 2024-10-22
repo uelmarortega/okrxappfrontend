@@ -96,10 +96,10 @@ function updateCurrentView(view: any) {
 }
 
 function combine(okrxEntries: OkrxEntry[], okrxWaypoints: OkrxWaypoint[]) {
-  const map = new Map<string, { target_date: string, value: number | null, target_value: number | null, waypoint_id: number | null, entry_id: number | null }>()
+  const map = new Map<string, { target_date: string, value: number | string, target_value: number | string, waypoint_id: number | null, entry_id: number | null }>()
 
   okrxEntries.forEach(({ okrx_entry_id, date, value }) => {
-    map.set(date, { target_date: date, value: value, target_value: null, waypoint_id: null, entry_id:  okrx_entry_id})
+    map.set(date, { target_date: date, value: value ?? "", target_value: "", waypoint_id: null, entry_id:  okrx_entry_id})
   });
 
   okrxWaypoints.forEach(({ okrx_waypoint_id, date, value }) => {
@@ -107,7 +107,7 @@ function combine(okrxEntries: OkrxEntry[], okrxWaypoints: OkrxWaypoint[]) {
       map.get(date)!.target_value = value
       map.get(date)!.waypoint_id = okrx_waypoint_id
     } else {
-      map.set(date, { target_date: date, value: null, target_value: value, waypoint_id: okrx_waypoint_id, entry_id:  null })
+      map.set(date, { target_date: date, value: "", target_value: value ?? "", waypoint_id: okrx_waypoint_id, entry_id:  null })
     }
   });
 
