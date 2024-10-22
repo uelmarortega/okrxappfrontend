@@ -78,8 +78,8 @@ const form: any = ref(
 )
 
 const kpi_detail = computed(() => kpiDetailStore().entries.find((detail: KpiDetail) => detail.okrx_id === props.kpi.okrx_id))
-const okrx_entries = computed(() => okrxEntryStore().entries.filter((entries: OkrxEntry) => entries.okrx_id === props.kpi.okrx_id) || [])
-const okrx_waypoints = computed(() => okrxWaypointStore().entries.filter((waypoints: OkrxWaypoint) => waypoints.okrx_id === props.kpi.okrx_id) || [])
+const okrx_entries = computed(() => okrxEntryStore().entries.filter((entries: OkrxEntry) => entries.okrx_id === props.kpi.okrx_id))
+const okrx_waypoints = computed(() => okrxWaypointStore().entries.filter((waypoints: OkrxWaypoint) => waypoints.okrx_id === props.kpi.okrx_id))
 const waypoints = computed(() => combine(okrx_entries.value, okrx_waypoints.value))
 
 // functions

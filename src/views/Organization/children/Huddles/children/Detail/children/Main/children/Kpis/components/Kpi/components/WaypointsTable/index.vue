@@ -87,12 +87,12 @@ export default {
     },
     valuesAcquiredTotal() {
       return this.waypoints
-        .filter(waypoint => typeof waypoint.value === 'number')
+        .filter(waypoint => waypoint.value !== "")
         .reduce((accumulated, waypoint) => accumulated + waypoint.value, 0)
     },
     targetValueTotal() {
       return this.waypoints
-        .filter(waypoint => typeof waypoint.target_value === 'number')
+        .filter(waypoint => waypoint.target_value !== "")
         .reduce((accumulated, waypoint) => accumulated + waypoint.target_value, 0)
     },
   },
