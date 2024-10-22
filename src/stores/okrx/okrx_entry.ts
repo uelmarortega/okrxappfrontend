@@ -4,6 +4,7 @@ import type { Channel } from 'laravel-echo'
 import type { Ref } from 'vue'
 import type { OkrxEntry } from '@/types/Okrx/OkrxEntry'
 import { okrxTrendStore } from './okrx_trend'
+import { okrxStore } from './okrx'
 
 export const okrxEntryStore = defineStore('okrx_entry', () => {
   const crud = useCrud({
@@ -23,7 +24,6 @@ export const okrxEntryStore = defineStore('okrx_entry', () => {
         crud.insert(e.model)
       })
       .listen('.okrxEntry.updated', (e: { model: any }) => {
-        console.log('okrxEntry.updated', e.model)
         crud.insert(e.model)
       })
       .listen('.okrxEntry.deleted', (e: { model: any }) => {
@@ -38,8 +38,11 @@ export const okrxEntryStore = defineStore('okrx_entry', () => {
         .then((data) => {
           resolve(data)
 
-          const okrx = data as OkrxEntry
-          okrxTrendStore().fetch([okrx.okrx_id], true)
+          const okrx_entry = data as OkrxEntry
+          
+          if (! okrxStore().isKpi(okrx_entry.okrx_id)) {
+            okrxTrendStore().fetch([okrx_entry.okrx_id], true)
+          }
         })
         .catch((error) => {
           reject(error)

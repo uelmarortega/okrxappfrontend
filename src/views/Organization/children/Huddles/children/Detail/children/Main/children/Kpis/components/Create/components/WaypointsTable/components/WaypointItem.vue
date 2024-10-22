@@ -12,7 +12,7 @@
         </button>
       </div>
       <input :min="minDate" :max="maxDate" v-model="form.target_date" type="date" class="text-center">
-      <div v-if="canAddBelow" @click="addWaypointBelow" class="add-btn" :style="`width: ${tableWidth}px`">
+      <div v-if="canAddBelow" @click.prevent="addWaypointBelow" class="add-btn" :style="`width: ${tableWidth}px`">
         <div class="line"></div>
         <button class="btn text-white bg-primary p-1.5 py-0.5 text-base rounded-full">+</button>
       </div>
@@ -35,6 +35,7 @@
 // npm dependencies
 import { addDays, format, subDays, differenceInDays } from 'date-fns'
 import { parseISO } from 'date-fns/fp'
+import useFloat from '@/composables/utils/useFloat'
 
 export default {
   props: {
@@ -50,7 +51,7 @@ export default {
       type: Number,
     },
     tableWidth: {
-      type: Number
+      type: String
     },
     startDate: {
       type: String
@@ -166,11 +167,11 @@ export default {
 
         waypoint.target_date = format(addDays(parseISO(this.waypoint.target_date), (date_diff / 2)), 'yyyy-MM-dd')
         if (!isNaN(value_diff)) {
-          waypoint.value = customParseFloat(this.waypoint.value) + (value_diff / 2)
+          waypoint.value = useFloat().customParseFloat(this.waypoint.value) + (value_diff / 2)
         }
 
         if (!isNaN(target_value_diff)) {
-          waypoint.target_value = customParseFloat(this.waypoint.target_value) + (target_value_diff / 2)
+          waypoint.target_value = useFloat().customParseFloat(this.waypoint.target_value) + (target_value_diff / 2)
         }
 
         waypoint.index = this.index + 1
