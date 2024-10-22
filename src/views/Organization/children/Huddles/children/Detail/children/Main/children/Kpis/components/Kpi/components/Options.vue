@@ -13,6 +13,24 @@
           </template>
           Edit
         </list-group-item>
+        <list-group-item 
+          v-if="!kpi_detail?.show_total && kpi_detail?.current_view === 'table'" 
+          @click="showTotal"
+        >
+          <template #prefix>
+            <Fa :icon="['fal', 'eye']"></Fa>
+          </template>
+          View Total
+        </list-group-item>
+        <list-group-item 
+          v-if="kpi_detail?.show_total && kpi_detail?.current_view === 'table'" 
+          @click="hideTotal"
+        >
+          <template #prefix>
+            <Fa :icon="['fal', 'eye-slash']"></Fa>
+          </template>
+          Hide Total
+        </list-group-item>
         <list-group-item @click="remove" class="!text-danger">
           <template #prefix>
             <Fa :icon="['fal', 'trash-alt']"></Fa>
@@ -26,21 +44,31 @@
 <script setup lang="ts">
 // npm dependencies
 import { Dropdown, ListGroup, ListGroupItem } from 'flowbite-vue'
-import { type PropType } from 'vue';
+import { computed, ref, type PropType } from 'vue';
 import Swal from 'sweetalert2'
 
 // stores
-import { kpiStore } from '@/stores/kpi/kpi';
+import { kpiDetailStore } from '@/stores/kpi/kpi_detail';
+import { okrxStore } from '@/stores/okrx/okrx';
 
 // types
-import type { Kpi } from '@/types/Kpi/Kpi';
+import type { Okrx } from '@/types/Okrx/Okrx';
+import type { KpiDetail } from '@/types/Kpi/KpiDetail';
 
 const props = defineProps({
   kpi: {
-    type: Object as PropType<Kpi>,
+    type: Object as PropType<Okrx>,
     required: true
   }
 })
+
+const form: any = ref(
+  new Form({
+    show_total: null
+  })
+)
+
+const kpi_detail = computed(() => kpiDetailStore().entries.find((detail: KpiDetail) => detail.okrx_id === props.kpi.okrx_id))
 
 // functions
 function remove() {
@@ -55,12 +83,30 @@ function remove() {
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading(),
     preConfirm: () => {
-      return kpiStore().delete(props.kpi.kpi_id)
+      return okrxStore().delete(props.kpi.okrx_id)
     }
   }).then((result) => {
     if (result.isConfirmed) {
       Swal.fire('Removed!', 'KPI Removed.', 'success')
     }
   })
+}
+
+function showTotal() {
+  form.value.show_total = true
+  
+  if (kpi_detail.value) {
+    kpiDetailStore().patch(kpi_detail.value.kpi_detail_id, form.value)
+      .catch(() => console.error('failed to show total'))
+  }
+}
+
+function hideTotal() {
+  form.value.show_total = false
+
+  if (kpi_detail.value) {
+    kpiDetailStore().patch(kpi_detail.value.kpi_detail_id, form.value)
+      .catch(() => console.error('failed to hide total'))
+  }
 }
 </script>

@@ -33,6 +33,12 @@
           </template>
           Transfer
         </list-group-item>
+        <list-group-item v-if="isAllowedToConvertToKpi(okrx)" @click="convertToKpi">
+          <template #prefix>
+            <Kpi :is-active="true" :absoluteCenter="false" width="12" />
+          </template>
+          Convert to KPI
+        </list-group-item>
         <list-group-item v-if="okrx.status !== Status.Retired && canGenerateXFactors" @click="generateXFactors">
           <template #prefix>
             <ChatGptIcon class="success success" isActive width="15" />
@@ -99,6 +105,7 @@ import useFullNamePreview from '@/composables/utils/Okrx/Lag/useFullNamePreview'
 import TransferModal from './TransferModal.vue'
 import SendToParked from '@/components/atomic-design/molecules/Okrx/Brainstorm/components/Okrx/components/SendToParked.vue'
 import ParkingLot from '@/components/atomic-design/atoms/icons/macro/ParkingLot.vue'
+import Kpi from '@/components/atomic-design/atoms/icons/huddle/Kpi.vue'
 
 const props = defineProps({
   okrx: {
@@ -188,6 +195,48 @@ function duplicateOkrx() {
         })
     }
   })
+}
+
+function convertToKpi() {
+  Swal.fire({
+    title: 'Convert OKRx to KPI',
+    text: 'Do you want to convert this scoreboard to KPI?',
+    icon: 'question',
+    showCancelButton: true,
+    confirmButtonColor: '#3085d6',
+    cancelButtonColor: '#d33',
+    confirmButtonText: 'Confirm',
+    showLoaderOnConfirm: true,
+    allowOutsideClick: () => !Swal.isLoading(),
+  }).then((result) => {
+    if (result.isConfirmed) {
+      const form = new Form({
+        okrxable_type: props.okrx.okrxable_type === 'huddle' ? 'huddle_kpi' : 'user_kpi',
+        eager_loads: ['kpiDetail', 'okrxEntries', 'okrxWaypoints']
+      })
+
+      okrxStore().patch(props.okrx.okrx_id, form, null)
+        .then((data: any) => {
+          okrxStore().insert(data)
+          toast.success('Successfully convert scoreboard to KPI')
+        })
+        .catch(() => {
+          toast.error('Failed to convert OKRx to KPI')
+        })
+    }
+  })
+}
+
+function isAllowedToConvertToKpi(okrx: Okrx) {
+  if (okrx.status === Status.Retired || okrx.status === Status.Draft) {
+    return false
+  }
+
+  if (! ['user', 'huddle'].includes(okrx.okrxable_type)) {
+    return false
+  }
+
+  return true
 }
 
 function transferOkrx() {
