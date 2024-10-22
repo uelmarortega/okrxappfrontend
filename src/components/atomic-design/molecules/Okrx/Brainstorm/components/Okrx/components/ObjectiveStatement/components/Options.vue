@@ -215,8 +215,9 @@ function convertToKpi() {
         eager_loads: ['kpiDetail', 'okrxEntries', 'okrxWaypoints']
       })
 
-      okrxStore().patch(props.okrx.okrx_id, form, null, true)
-        .then(() => {
+      okrxStore().patch(props.okrx.okrx_id, form, null)
+        .then((data: any) => {
+          okrxStore().insert(data)
           toast.success('Successfully convert scoreboard to KPI')
         })
         .catch(() => {
