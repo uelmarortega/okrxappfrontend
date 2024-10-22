@@ -103,12 +103,21 @@ export default {
   }),
   methods: {
     addWaypoint(waypoint) {
-      const waypointForm = new Form({
-        okrx_id: this.kpi.okrx_id,
-        name: `Waypoint ${waypoint.index}`,
-        value: waypoint.target_value ?? 0,
-        date: waypoint.target_date,
-      })
+      this.isBusy = true
+
+      if (waypoint.target_value || waypoint.target_value === 0) {
+        const waypointForm = new Form({
+          okrx_id: this.kpi.okrx_id,
+          name: `Waypoint ${waypoint.index}`,
+          value: waypoint.target_value,
+          date: waypoint.target_date,
+        })
+
+        okrxWaypointStore().post(waypointForm)
+          .then((data) => {
+            this.tempId = data.kpi_waypoint_id
+          })
+      }
 
       const entryForm = new Form({
         okrx_id: this.kpi.okrx_id,
@@ -116,15 +125,9 @@ export default {
         date: waypoint.target_date
       })
 
-      this.isBusy = true
-
-      okrxWaypointStore().post(waypointForm)
-        .then((data) => {
-          this.isBusy = false
-          this.tempId = data.kpi_waypoint_id
-        })
-
       okrxEntryStore().post(entryForm)
+      
+      this.isBusy = false
     },
     tableResizeEventHandler() {
       this.tableWidth = this.$refs['waypoints-table'].offsetWidth
@@ -146,7 +149,7 @@ export default {
           if (waypoint.waypoint_id) {
             okrxWaypointStore().delete(waypoint.waypoint_id)
           }
-          
+
           if (waypoint.entry_id) {
             okrxEntryStore().delete(waypoint.entry_id)
           }
