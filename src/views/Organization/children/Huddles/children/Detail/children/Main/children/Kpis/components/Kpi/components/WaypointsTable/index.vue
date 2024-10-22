@@ -86,10 +86,14 @@ export default {
       return this.waypoints.filter(i => i.target_date)
     },
     valuesAcquiredTotal() {
-      return this.waypoints.reduce((accumulated, waypoint) => accumulated + waypoint.value, 0)
+      return this.waypoints
+        .filter(waypoint => typeof waypoint.value === 'number')
+        .reduce((accumulated, waypoint) => accumulated + waypoint.value, 0)
     },
     targetValueTotal() {
-      return this.waypoints.reduce((accumulated, waypoint) => accumulated + waypoint.target_value, 0)
+      return this.waypoints
+        .filter(waypoint => typeof waypoint.target_value === 'number')
+        .reduce((accumulated, waypoint) => accumulated + waypoint.target_value, 0)
     },
   },
   components: {

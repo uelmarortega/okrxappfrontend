@@ -89,9 +89,11 @@ function handleEdit() {
 
 function updateCurrentView(view: any) {
   form.value.current_view = view
+  let controller
 
   if (kpi_detail.value) {
-    kpiDetailStore().patch(kpi_detail.value.kpi_detail_id, form.value)
+    controller = new AbortController()
+    kpiDetailStore().patch(kpi_detail.value.kpi_detail_id, form.value, controller, true)
   }
 }
 
