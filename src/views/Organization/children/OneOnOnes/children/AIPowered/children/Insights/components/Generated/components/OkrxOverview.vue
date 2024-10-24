@@ -9,7 +9,7 @@
       </div>
 
       <!-- Edit and Action Buttons -->
-      <div>
+      <div v-if="oneOnOneUser">
         <Button v-if="!isEditingOverall" @click="startEditingOverall" size="xs" color="light" class="rounded-md">
           <Fa :icon="['fal', 'pen']" class="mr-1"></Fa> Edit
         </Button>

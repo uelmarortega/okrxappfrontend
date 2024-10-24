@@ -1,18 +1,30 @@
 <template>
   <div>
     <PerfectScrollbar class="!absolute w-full h-full pb-[300px]">
-      <div v-if="kpiCurrentSort > 0">
-        <div class="flex p-3">
-          <div class="text-lg">
-            Key Performance Indicators
-          </div>
-          <div class="ml-auto">
-            <Button size="sm" variant="primary" @click="createKPI"> + Add KPI </Button>
-          </div>
+      <div class="flex p-3">
+        <div class="text-lg">
+          Key Performance Indicators
         </div>
+        <div class="ml-auto">
+          <Button size="sm" variant="primary" @click="createKPI"> + Add KPI </Button>
+        </div>
+      </div>
+      <div class="w-[162px] ml-3 mb-3 items-center bg-gray-300 border-2 border-gray-300 rounded">
+        <button type="button" @click="view = 'team'" :class="{ 'bg-white text-primary': view === 'team' }"
+          class="px-2 py-1 h-full text-sm rounded-l whitespace-nowrap transition-colors">
+          <Fa :icon="['fal', 'users']" class="mr-1" />
+          Team
+        </button>
+        <button type="button" @click="view = 'individual'" :class="{ 'bg-white text-primary': view === 'individual' }"
+          class="px-2 py-1 h-full text-sm text-gray-700 rounded-r whitespace-nowrap transition-colors">
+          <Fa :icon="['fal', 'user']" class="mr-1" />
+          Individual
+        </button>
+      </div>
+      <div v-if="kpis.length">
         <div class="px-3">
           <Draggable class="relative min-h-[20px]" @sorted="handleSorted" :list="kpis" :group="'kpis'"
-            handleButtonTop="5px" identifier-field="kpi_id">
+            handleButtonTop="5px" identifier-field="okrx_id">
             <template v-slot:body="{ item }">
               <KpiDisplay class="mb-2" :kpi="item" />
             </template>
@@ -36,49 +48,61 @@
           </div>
         </div>
       </div>
-      <Create ref="create" :huddle="huddle" :kpiLength="kpiCurrentSort" />
+      <Create ref="create" :huddle="huddle" :view="view" :kpiLength="kpiCurrentSort" />
     </PerfectScrollbar>
   </div>
 </template>
 <script setup lang="ts">
-
-//npm dependencies
-import { ref, computed, onMounted, watch } from 'vue'
+// npm dependencies
+import { ref, computed, watch, type PropType, onBeforeMount } from 'vue'
 
 // types
-import type { Kpi } from '@/types/Kpi/Kpi'
-import Model from '@/enum/modules/Model'
+import type { Okrx } from '@/types/Okrx/Okrx'
+import type { Huddle } from '@/types/Huddle/Huddle'
 
-//common components
+// common components
 import Button from '@/components/atomic-design/atoms/Button.vue'
 import VKpi from '@/components/atomic-design/atoms/icons/huddle/Kpi.vue'
 import Create from './components/Create/index.vue'
 import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
 
-//relative components
+// relative components
 import KpiDisplay from './components/Kpi/index.vue'
 
-//store
-import { kpiStore } from '@/stores/kpi/kpi'
+// store
+import { okrxStore } from '@/stores/okrx/okrx'
+import { sessionStore } from '@/stores/session/session'
 
 const props = defineProps({
   huddle: {
-    type: Object,
+    type: Object as PropType<Huddle>,
     required: true
-  },
-  userId: {
-    type: Number,
-    required: true
-  },
+  }
 })
 
 // state
+const view = ref('team')
 const isLoaded = ref(false)
 const create: any = ref(null)
 
 // computed
-const kpis = computed(() => kpiStore().entries.filter(i => i.kpiable_type == Model.Huddle && i.kpiable_id == props.huddle.huddle_id && i.user_id == props.userId).sort((a, b) => a.sort - b.sort))
+const kpis = computed(() => {
+  let kpis
+
+  if (view.value === 'team') {
+    kpis = okrxStore().entries.filter(i => i.okrxable_type === 'huddle_kpi' && i.okrxable_id === props.huddle.huddle_id) || []
+  } else {
+    kpis = okrxStore().entries.filter(i => i.okrxable_type === 'user_kpi' && i.okrxable_id === sessionStore().meta?.current_user_id) || []
+  }
+
+  if (kpis.length) {
+    return kpis.sort((a, b) => a.order - b.order)
+  } else {
+    return kpis
+  }
+})
+
 const kpiCurrentSort = computed(() => kpis.value.length)
 
 let abortController: AbortController
@@ -87,7 +111,8 @@ let abortController: AbortController
 function createKPI() {
   create.value.show()
 }
-function fetch() {
+
+function fetchIndividualKpi() {
   isLoaded.value = false
 
   if (abortController) {
@@ -96,11 +121,11 @@ function fetch() {
 
   abortController = new AbortController()
 
-  kpiStore().get({
+  okrxStore().get({
     params: {
-      huddle_id: props.huddle.huddle_id,
-      user_id: props.userId,
-      eager_loads: ['kpiWaypoints']
+      okrxable_type: 'user_kpi',
+      okrxable_id: sessionStore().meta?.current_user_id,
+      eager_loads: ['kpiDetail', 'okrxEntries', 'okrxWaypoints']
     },
     use_fetch_history: true,
     abort_controller: abortController
@@ -109,20 +134,38 @@ function fetch() {
       isLoaded.value = true
     })
 }
-function handleSorted(data: Kpi[]) {
-  kpiStore().sort({
-    sort_data: data.map((i, index: number) => ({
-      kpi_id: i.kpi_id,
-      sort: index + 1,
-    }))
+
+function fetchTeamKpi() {
+  isLoaded.value = false
+  okrxStore().get({
+    params: {
+      okrxable_type: 'huddle_kpi',
+      okrxable_id: props.huddle.huddle_id,
+      eager_loads: ['kpiDetail', 'okrxEntries', 'okrxWaypoints']
+    },
+    use_fetch_history: true
+  })
+    .then(() => {
+      isLoaded.value = true
+    })
+}
+
+function handleSorted(data: Okrx[]) {
+  okrxStore().sort({
+    sort_data: data.map((okrx: Okrx, index: number) => ({ okrx_id: okrx.okrx_id, order: index + 1 }))
   })
 }
 
-onMounted(() => {
-  fetch()
-})
+watch(
+  () => [view.value, sessionStore().meta?.current_user_id],
+  () => {
+    if (view.value === 'individual') {
+      fetchIndividualKpi()
+    }
+  }
+)
 
-watch(() => [props.huddle.huddle_id, props.userId], () => {
-  fetch()
+onBeforeMount(() => {
+  fetchTeamKpi()
 })
 </script>

@@ -154,6 +154,11 @@ export default [
     ]
   },
   {
+    name: 'OKRx Scoreboards',
+    description: 'Allow to manage all OKRx Scoreboards',
+    permission: 'OKRx Scoreboards.manage-all',
+  },
+  {
     name: 'Team Members',
     description: 'Allow to view all team members',
     permission: 'Team Members.view-all',

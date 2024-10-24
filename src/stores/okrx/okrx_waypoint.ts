@@ -3,6 +3,7 @@ import { defineStore } from 'pinia'
 import type { Channel } from 'laravel-echo'
 import { okrxTrendStore } from './okrx_trend'
 import type { OkrxWaypoint } from '@/types/Okrx/OkrxWaypoint'
+import { okrxStore } from './okrx'
 
 export const okrxWaypointStore = defineStore('okrx_waypoint', () => {
   const crud = useCrud({
@@ -22,7 +23,9 @@ export const okrxWaypointStore = defineStore('okrx_waypoint', () => {
           resolve(data)
           const waypoint = data as OkrxWaypoint
 
-          okrxTrendStore().fetch([waypoint.okrx_id as number], true)
+          if (!okrxStore().isKpi(waypoint.okrx_id)) {
+            okrxTrendStore().fetch([waypoint.okrx_id as number], true)
+          }
         })
         .catch((error: any) => {
           reject(error)
@@ -43,7 +46,9 @@ export const okrxWaypointStore = defineStore('okrx_waypoint', () => {
           resolve(data)
           const waypoint = data as OkrxWaypoint
 
-          okrxTrendStore().fetch([waypoint.okrx_id as number], true)
+          if (!okrxStore().isKpi(waypoint.okrx_id)) {
+            okrxTrendStore().fetch([waypoint.okrx_id as number], true)
+          }
         })
         .catch((error) => {
           reject(error)
@@ -59,15 +64,23 @@ export const okrxWaypointStore = defineStore('okrx_waypoint', () => {
       .listen('.okrxWaypoint.created', (e: { model: any }) => {
         crud.insert(e.model)
 
-        okrxTrendStore().fetch([e.model.okrx_id], true)
+        if (!okrxStore().isKpi(e.model.okrx_id)) {
+          okrxTrendStore().fetch([e.model.okrx_id], true)
+        }
       })
       .listen('.okrxWaypoint.updated', (e: { model: any }) => {
         crud.insert(e.model)
-        okrxTrendStore().fetch([e.model.okrx_id], true)
+
+        if (!okrxStore().isKpi(e.model.okrx_id)) {
+          okrxTrendStore().fetch([e.model.okrx_id], true)
+        }
       })
       .listen('.okrxWaypoint.deleted', (e: { model: any }) => {
         crud.remove(e.model)
-        okrxTrendStore().fetch([e.model.okrx_id], true)
+
+        if (!okrxStore().isKpi(e.model.okrx_id)) {
+          okrxTrendStore().fetch([e.model.okrx_id], true)
+        }
       })
   }
 

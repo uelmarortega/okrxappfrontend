@@ -14,6 +14,7 @@ import { chatStore } from '../chat/chat'
 import useOkrx from '@/composables/utils/Okrx/useOkrx'
 import { okrxTrendStore } from './okrx_trend'
 import Status from '@/enum/modules/okrx/Status'
+import { kpiDetailStore } from '../kpi/kpi_detail'
 
 export const okrxStore = defineStore('okrx', () => {
   const crud = useCrud({
@@ -37,6 +38,10 @@ export const okrxStore = defineStore('okrx', () => {
 
       if (okrx.xfactors) {
         okrxStore().merge(okrx.xfactors)
+      }
+
+      if (okrx.kpi_detail) {
+        kpiDetailStore().insert(okrx.kpi_detail)
       }
 
       if (okrx.okrxable) {
@@ -92,14 +97,28 @@ export const okrxStore = defineStore('okrx', () => {
   const updateRecipient = (id: number, form: Form) => {
     return new Promise((resolve, reject) => {
       form.patch(`${import.meta.env.VITE_BACKEND_URL}/api/okrxs/` + id + `/update_recipient`)
+        .then(({ data: { data } }: any) => {
+          crud.insert(data)
+
+          resolve(data)
+        })
+        .catch((error: any) => {
+          reject(error)
+        })
+    })
+  }
+
+  const storeKpi = (form: Form) => {
+    return new Promise((resolve, reject) => {
+      form.post(`${import.meta.env.VITE_BACKEND_URL}/api/okrxs/store_kpi`)
       .then(({ data: { data } }: any) => {
         crud.insert(data)
 
-        resolve(data)
-      })
-      .catch((error: any) => {
-        reject(error)
-      })
+          resolve(data)
+        })
+        .catch((error: any) => {
+          reject(error)
+        })
     })
   }
 
@@ -111,27 +130,27 @@ export const okrxStore = defineStore('okrx', () => {
   ) => {
     return new Promise((resolve, reject) => {
       crud.patch(id, form, abort_controller, immediate)
-      .then((data) => {
-        resolve(data)
-        const okrx = data as Okrx
+        .then((data) => {
+          resolve(data)
+          const okrx = data as Okrx
 
-        if (okrx.status == Status.Active) {
-          okrxTrendStore().fetch([okrx.okrx_id], true)
-        }
-      })
-      .catch((error) => {
-        reject(error)
+          if (okrx.status == Status.Active && ! isKpi(okrx.okrx_id)) {
+            okrxTrendStore().fetch([okrx.okrx_id], true)
+          }
+        })
+        .catch((error) => {
+          reject(error)
 
-        if (error.response?.status == 403) {
-          Swal.fire({
-            icon: 'warning',
-            title: 'You need permission to do this update.',
-            reverseButtons: true,
-            confirmButtonText: 'Okay',
-            cancelButtonText: 'Close'
-          })
-        }
-      })
+          if (error.response?.status == 403) {
+            Swal.fire({
+              icon: 'warning',
+              title: 'You need permission to do this update.',
+              reverseButtons: true,
+              confirmButtonText: 'Okay',
+              cancelButtonText: 'Close'
+            })
+          }
+        })
     })
   }
 
@@ -143,33 +162,33 @@ export const okrxStore = defineStore('okrx', () => {
   ) => {
     return new Promise((resolve, reject) => {
       crud.delete(id, params, abort_controller, immediate)
-      .then(resolve)
-      .catch((error) => {
-        reject(error)
+        .then(resolve)
+        .catch((error) => {
+          reject(error)
 
-        if (error.response?.status == 403) {
-          Swal.fire({
-            icon: 'warning',
-            title: 'You need permission to do this action.',
-            reverseButtons: true,
-            confirmButtonText: 'Okay',
-            cancelButtonText: 'Close'
-          })
-        }
-      })
+          if (error.response?.status == 403) {
+            Swal.fire({
+              icon: 'warning',
+              title: 'You need permission to do this action.',
+              reverseButtons: true,
+              confirmButtonText: 'Okay',
+              cancelButtonText: 'Close'
+            })
+          }
+        })
     })
   }
 
   /**
    * Validate Access Permission
    */
-  const validateAccess = (okrx_id: number, params: object|null = null) => {
+  const validateAccess = (okrx_id: number, params: object | null = null) => {
     return new Promise((resolve, reject) => {
       axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/okrxs/${okrx_id}/validate_access`, { params })
-      .then(({data}) => {
-        resolve(data)
-      })
-      .catch(reject)
+        .then(({ data }) => {
+          resolve(data)
+        })
+        .catch(reject)
     })
   }
 
@@ -181,9 +200,11 @@ export const okrxStore = defineStore('okrx', () => {
 
     switch (okrxable_type) {
       case 'huddle':
+      case 'huddle_kpi':
         channel_name += `huddles.${okrxable_id}.okrxs`
         break
       case 'user':
+      case 'user_kpi':
         channel_name += `users.${okrxable_id}.okrxs`
         break
     }
@@ -223,6 +244,16 @@ export const okrxStore = defineStore('okrx', () => {
     })
   }
 
+  const isKpi = (okrx_id: number | undefined) => {
+    if (okrx_id == null) {
+      return false
+    }
+
+    const okrx = crud.entries.value.find((okrx: Okrx) => okrx.okrx_id === okrx_id)
+
+    return okrx && ['user_kpi', 'huddle_kpi'].includes(okrx.okrxable_type)
+  }
+
   return {
     ...crud,
     patch,
@@ -234,5 +265,7 @@ export const okrxStore = defineStore('okrx', () => {
     transfer,
     validateAccess,
     updateRecipient,
+    storeKpi,
+    isKpi
   }
 })
