@@ -86,22 +86,26 @@ export default {
       return this.waypoints.filter(i => i.target_date)
     },
     valuesAcquiredTotal() {
-      return this.waypoints
+      let total = this.waypoints
         .filter(waypoint => waypoint.value !== "")
         .reduce((accumulated, waypoint) => {
           let waypoint_value = typeof waypoint.value === "string" ? parseFloat(waypoint.value) : waypoint.value;
 
           return accumulated + (isNaN(waypoint_value) ? 0 : waypoint_value)
         }, 0)
+
+        return Math.round(total * 100) / 100
     },
     targetValueTotal() {
-      return this.waypoints
+      let total = this.waypoints
         .filter(waypoint => waypoint.target_value !== "")
         .reduce((accumulated, waypoint) => {
           let waypoint_target_value = typeof waypoint.target_value === "string" ? parseFloat(waypoint.target_value) : waypoint.target_value;
 
           return accumulated + (isNaN(waypoint_target_value) ? 0 : waypoint_target_value)
         }, 0)
+
+        return Math.round(total * 100) / 100
     },
   },
   components: {
@@ -112,6 +116,8 @@ export default {
     tempId: null,
     isAdding: false,
     tableWidth: 764.8,
+    waypointAbortController: null,
+    entryAbortController: null,
   }),
   methods: {
     addWaypoint(waypoint) {
@@ -192,13 +198,31 @@ export default {
           if (this.startDate != first_waypoint.target_date) {
             const form = new Form({})
 
-            if (this.kpi.type === 'okrx') {
+            if (this.kpi.type === 'okr') {
               form.date = this.startDate
             } else {
               form.date_to = this.startDate
             }
 
-            okrxWaypointStore().patch(first_waypoint.waypoint_id, form)
+            if (first_waypoint.waypoint_id) {
+              if (this.waypointAbortController) {
+                this.waypointAbortController.abort()
+              }
+
+              this.waypointAbortController = new AbortController()
+
+              okrxWaypointStore().patch(first_waypoint.waypoint_id, form, this.waypointAbortController, true)
+            }
+
+            if (first_waypoint.entry_id) {
+              if (this.entryAbortController) {
+                this.entryAbortController.abort()
+              }
+
+              this.entryAbortController = new AbortController()
+
+              okrxEntryStore().patch(first_waypoint.entry_id, form, this.entryAbortController, true)
+            }
           }
         }
       }
@@ -210,13 +234,31 @@ export default {
           if (this.endDate != last_waypoint.target_date) {
             const form = new Form({})
 
-            if (this.kpi.type === 'okrx') {
+            if (this.kpi.type === 'okr') {
               form.date = this.endDate
             } else {
               form.date_to = this.endDate
             }
 
-            okrxWaypointStore().patch(last_waypoint.waypoint_id, form)
+            if (last_waypoint.waypoint_id) {
+              if (this.waypointAbortController) {
+                this.waypointAbortController.abort()
+              }
+
+              this.waypointAbortController = new AbortController()
+
+              okrxWaypointStore().patch(last_waypoint.waypoint_id, form, this.waypointAbortController, true)
+            }
+
+            if (last_waypoint.entry_id) {
+              if (this.entryAbortController) {
+                this.entryAbortController.abort()
+              }
+
+              this.entryAbortController = new AbortController()
+
+              okrxEntryStore().patch(last_waypoint.entry_id, form, this.entryAbortController, true)
+            }
           }
         }
       }
