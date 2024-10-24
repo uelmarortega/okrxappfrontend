@@ -1,146 +1,190 @@
 <template>
   <div class="p-4">
     <div class="container pb-[100px]" v-if="oneOnOne">
-      <div class="text-lg font-semibold mb-5">Coaching</div>
-      <div class="mb-3">
-        <div class="content">
-          <div class="flex flex-wrap">
-            <div class="mb-3 w-full md:w-1/2 pr-2">
-              <LogNo :oneOnOne="oneOnOne" :session="session" :currentDate="currentDate" />
-            </div>
-            <div class="mb-3 w-full md:w-1/2 pl-2">
-              <Period :oneOnOne="oneOnOne" :form="form" :session="session" @store-session="handleStoreSession"
-                @update-session="handleUpdateSession" :isAcknowledged="isAcknowledged" />
-            </div>
+      <div class="flex items-center mb-5">
+
+        <div class="mr-auto">
+          <div class="text-lg font-semibold">{{ coachingViewTitle }} </div>
+          <div class="text-gray-500 mb-3"> {{ coachingViewDescription }}</div>
+        </div>
+
+        <div class="flex" v-if="view == 'log-history'">
+          <Select @update:model-value="handleSort" :options="sortFilter" size="sm" hasAppended />
+          <div class="input-group-append">
+            <Button color="light" class="rounded-none rounded-r-md py-[0.5rem] mr-3" @click="switchOrder" size="xs">{{
+              query.order_direction
+            }}</Button>
           </div>
         </div>
-      </div>
-
-      <div class="mb-3">
-        <div class="content">
-          <div class="flex flex-wrap">
-            <div class="mb-3 w-full md:w-1/2 pr-2">
-              <Purpose :form="form" :oneOnOne="oneOnOne" :session="session" @store-session="handleStoreSession"
-                @update-session="handleUpdateSession" :isAcknowledged="isAcknowledged"/>
-            </div>
-            <div class="mb-3 w-full md:w-1/2 pl-2">
-              <ActionItem :form="form" :oneOnOne="oneOnOne" :session="session" @store-session="handleStoreSession"
-                @update-session="handleUpdateSession" :isAcknowledged="isAcknowledged"/>
-            </div>
+        <Button color="light" size="sm" class="rounded-md py-[0.5rem]" @click="handleViewHistory"
+          v-if="view == 'log-creation'">
+          <div class="flex items-center">
+            <Fa :icon="['fal', 'clock-rotate-left']" class="mr-1" /> View History
           </div>
-        </div>
+        </Button>
+        <Button variant="primary" size="sm" class="rounded-md py-[0.5rem]" @click="handleViewLogCreation" v-else>
+          <div class="flex items-center">
+            <span v-if="!coachingLog">
+              <Fa :icon="['fal', 'plus']" class="mr-1" /> Create New
+            </span>
+            <span v-else>
+              <Fa :icon="['fal', 'edit']" class="mr-1" /> View/Edit
+            </span>
+          </div>
+        </Button>
+
       </div>
 
-      <div class="mb-3" v-if="form.purpose == 'performance_improvement_plan'">
-        <div class="content">
-          <div class="flex flex-wrap">
-            <div class="mb-3 w-full md:w-1/2 pr-2">
-              <div class="space-y-2">
-
-                <label for="employee_movement_form_number"
-                  class="text-[.875rem] leading-normal text-gray-600 font-normal">
-                  Employee Movement Form Number
-                </label>
-
-
-                <FormInput class="grow" inputClass="text-sm" :form="form" field="employee_movement_form_number"
-                  ref="employee_movement_form_number" @change="submitForm" :disabled="isAcknowledged" />
-
-                <div class="text-sm text-danger !mt-1">
-                  {{ employeeMovementErrorMessage }}
-                </div>
-
+      <div v-if="view == 'log-creation'">
+        <div class="mb-3">
+          <div class="content">
+            <div class="flex flex-wrap">
+              <div class="mb-3 w-full md:w-1/2 pr-2">
+                <LogNo :oneOnOne="oneOnOne" :session="session" :currentDate="currentDate" />
+              </div>
+              <div class="mb-3 w-full md:w-1/2 pl-2">
+                <Period :oneOnOne="oneOnOne" :form="form" :session="session" @store-session="handleStoreSession"
+                  @update-session="handleUpdateSession" :isAcknowledged="isAcknowledged" />
               </div>
             </div>
           </div>
         </div>
-      </div>
 
-
-      <div class="mb-3">
-        <div class="space-y-2">
-          <label for="topics_discussed" class="text-[.875rem] leading-normal text-gray-600 font-normal">
-            Topics Discussed
-          </label>
-
-          <FormTextarea :form="form" id="topics_discussed" field="topics_discussed"
-            placeholder="What is our agenda/concern/issue/challenges" @change="submit" resize :disabled="isAcknowledged"  />
-        </div>
-      </div>
-
-      <div class="mb-3">
-        <div class="space-y-2">
-
-          <label for="desired_results" class="text-[.875rem] leading-normal text-gray-600 font-normal">
-            Desired Results
-          </label>
-
-          <FormTextarea :form="form" id="desired_results" field="desired_results"
-            placeholder="What do we expect from this session?" @change="submit" resize :disabled="isAcknowledged" />
-        </div>
-      </div>
-
-      <div class="mb-3">
-        <div class="space-y-2">
-
-          <label for="team_member_response" class="text-[.875rem] leading-normal text-gray-600 font-normal">
-            Team Member's Response
-          </label>
-
-          <FormTextarea :form="form" id="team_member_response" field="team_member_response"
-            placeholder="What are the expectations set by the team member? What is his/her perspective?"
-            @change="submit" resize :disabled="isAcknowledged"  />
-        </div>
-      </div>
-
-      <div class="mb-7">
-        <div class="space-y-2">
-
-          <label for="coach_feedback" class="text-[.875rem] leading-normal text-gray-600 font-normal">
-            Coach's Feedback
-          </label>
-
-          <FormTextarea :form="form" id="coach_feedback" field="coach_feedback"
-            placeholder="Comments or feedback from the coach" @change="submit" resize :disabled="isAcknowledged" />
-        </div>
-      </div>
-
-      <!-- NEXT SESSION -->
-      <NextSession :form="form" :oneOnOne="oneOnOne" :session="session" class="mb-7" @store-session="handleStoreSession"
-        @update-session="handleUpdateSession" :isAcknowledged="isAcknowledged" />
-
-      <Agenda :form="form" :oneOnOne="oneOnOne" :session="session" :coachingLog="coachingLog" class="mb-7"
-        v-if="form.set_next_schedule" @store-session="handleStoreSession" @update-session="handleUpdateSession" :isAcknowledged="isAcknowledged" />
-
-      <!-- ACKNOWLEDGEMENT -->
-      <Acknowledgement :form="form" :oneOnOne="oneOnOne" :coachingLog="coachingLog" :session="session" class="mb-7"
-        @update-session="handleUpdateSession" />
-
-
-      <!-- SUMMARIES AND ACTIONS -->
-      <div class="text-center border-t pt-3" v-if="coachingLog">
-        <ViewSummary ref="viewSummary" :coachingLog="coachingLog" :oneOnOne="oneOnOne" @download="handleDownload"
-          :busy="busy" :oneOnOneUsers="oneOnOneUsers" />
-        <Button color="light" size="sm" class="mr-2" @click="handleViewSummary">
-          <Fa :icon="['fal', 'file-alt']" class="mr-1" /> View Summary
-        </Button>
-
-
-
-        <div class="inline-block mr-2" v-tooltip.hover
-          :title="!isAcknowledged ? 'Coaching log needs to be acknowledged by the leader and member before you can send an email.' : ''">
-          <SendToEmail :coachingLog="coachingLog" @send-form="handleSendForm" />
+        <div class="mb-3">
+          <div class="content">
+            <div class="flex flex-wrap">
+              <div class="mb-3 w-full md:w-1/2 pr-2">
+                <Purpose :form="form" :oneOnOne="oneOnOne" :session="session" @store-session="handleStoreSession"
+                  @update-session="handleUpdateSession" :isAcknowledged="isAcknowledged" />
+              </div>
+              <div class="mb-3 w-full md:w-1/2 pl-2">
+                <ActionItem :form="form" :oneOnOne="oneOnOne" :session="session" @store-session="handleStoreSession"
+                  @update-session="handleUpdateSession" :isAcknowledged="isAcknowledged" />
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div class="inline-block mr-2" v-tooltip.hover
-          :title="!isAcknowledged ? 'Coaching log needs to be acknowledged by the leader and member before you can download the pdf file.' : ''">
-          <Button color="light" size="sm" class="mr-2" :disabled="!isAcknowledged" @click="handleDownload">
-            <Spinner v-if="busy" class="mr-1 inline-block" />
-            <Fa :icon="['fal', 'file-pdf']" class="mr-1" v-else />
-            Download to PDF
+        <div class="mb-3" v-if="form.purpose == 'performance_improvement_plan'">
+          <div class="content">
+            <div class="flex flex-wrap">
+              <div class="mb-3 w-full md:w-1/2 pr-2">
+                <div class="space-y-2">
+
+                  <label for="employee_movement_form_number"
+                    class="text-[.875rem] leading-normal text-gray-600 font-normal">
+                    Employee Movement Form Number
+                  </label>
+
+
+                  <FormInput class="grow" inputClass="text-sm" :form="form" field="employee_movement_form_number"
+                    ref="employee_movement_form_number" @change="submitForm" :disabled="isAcknowledged" />
+
+                  <div class="text-sm text-danger !mt-1">
+                    {{ employeeMovementErrorMessage }}
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="mb-3">
+          <div class="space-y-2">
+            <label for="topics_discussed" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+              Topics Discussed
+            </label>
+
+            <FormTextarea :form="form" id="topics_discussed" field="topics_discussed"
+              placeholder="What is our agenda/concern/issue/challenges" @change="submit" resize
+              :disabled="isAcknowledged" />
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <div class="space-y-2">
+
+            <label for="desired_results" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+              Desired Results
+            </label>
+
+            <FormTextarea :form="form" id="desired_results" field="desired_results"
+              placeholder="What do we expect from this session?" @change="submit" resize :disabled="isAcknowledged" />
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <div class="space-y-2">
+
+            <label for="team_member_response" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+              Team Member's Response
+            </label>
+
+            <FormTextarea :form="form" id="team_member_response" field="team_member_response"
+              placeholder="What are the expectations set by the team member? What is his/her perspective?"
+              @change="submit" resize :disabled="isAcknowledged" />
+          </div>
+        </div>
+
+        <div class="mb-7">
+          <div class="space-y-2">
+
+            <label for="coach_feedback" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+              Coach's Feedback
+            </label>
+
+            <FormTextarea :form="form" id="coach_feedback" field="coach_feedback"
+              placeholder="Comments or feedback from the coach" @change="submit" resize :disabled="isAcknowledged" />
+          </div>
+        </div>
+
+        <!-- NEXT SESSION -->
+        <NextSession :form="form" :oneOnOne="oneOnOne" :session="session" class="mb-7"
+          @store-session="handleStoreSession" @update-session="handleUpdateSession" :isAcknowledged="isAcknowledged" />
+
+        <Agenda :form="form" :oneOnOne="oneOnOne" :session="session" :coachingLog="coachingLog" class="mb-7"
+          v-if="form.set_next_schedule" @store-session="handleStoreSession" @update-session="handleUpdateSession"
+          :isAcknowledged="isAcknowledged" />
+
+        <!-- ACKNOWLEDGEMENT -->
+        <Acknowledgement :form="form" :oneOnOne="oneOnOne" :coachingLog="coachingLog" :session="session" class="mb-7"
+          @update-session="handleUpdateSession" />
+
+
+        <!-- SUMMARIES AND ACTIONS -->
+        <div class="text-center border-t pt-3" v-if="coachingLog">
+          <ViewSummary ref="viewSummary" :coachingLog="coachingLog" :oneOnOne="oneOnOne" @download="handleDownload"
+            :busy="busy" :oneOnOneUsers="oneOnOneUsers" />
+          <Button color="light" size="sm" class="mr-2" @click="handleViewSummary">
+            <Fa :icon="['fal', 'file-alt']" class="mr-1" /> View Summary
           </Button>
+
+
+
+          <div class="inline-block mr-2" v-tooltip.hover
+            :title="!isAcknowledged ? 'Coaching log needs to be acknowledged by the leader and member before you can send an email.' : ''">
+            <SendToEmail :coachingLog="coachingLog" @send-form="handleSendForm" />
+          </div>
+
+          <div class="inline-block mr-2" v-tooltip.hover
+            :title="!isAcknowledged ? 'Coaching log needs to be acknowledged by the leader and member before you can download the pdf file.' : ''">
+            <Button color="light" size="sm" class="mr-2" :disabled="!isAcknowledged" @click="handleDownload">
+              <Spinner v-if="busy" class="mr-1 inline-block" />
+              <Fa :icon="['fal', 'file-pdf']" class="mr-1" v-else />
+              Download to PDF
+            </Button>
+          </div>
         </div>
+
       </div>
+
+      <div v-else>
+        <History :oneOnOne="oneOnOne" :session="session" :query="query" />
+      </div>
+
+
     </div>
     <div v-else class="absolute-center text-center">
       <LoaderPlaceholder />
@@ -181,6 +225,7 @@ import Form from '@/lib/Form'
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
 import FormTextarea from '@/components/atomic-design/molecules/FormTextarea.vue'
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
+import Select from '@/components/atomic-design/atoms/Select.vue'
 
 // relative components
 import LogNo from './components/LogNo.vue'
@@ -193,6 +238,7 @@ import Agenda from './components/Agenda/index.vue'
 import SendToEmail from './components/SendMailButton.vue'
 import ViewSummary from './components/ViewSummary/index.vue'
 import SummaryCoaching from './components/ViewSummary/components/summary.vue'
+import History from './components/History.vue';
 
 const props = defineProps({
   oneOnOne: {
@@ -211,6 +257,17 @@ const props = defineProps({
 const busy = ref(false)
 const viewSummary: any = ref(null)
 const summaries: any = ref(null)
+const view = ref('log-creation')
+
+// Destructure props in a reactive way using `computed`
+const oneOnOneId = computed(() => props.oneOnOne?.one_on_one_id);
+
+const sortFilter = computed(() => [
+  { label: 'Sort By Field', value: null },
+  { label: 'Log No', value: 'log_no' },
+  { label: 'Purpose', value: 'purpose' },
+])
+
 
 // computed
 const isAcknowledged = computed(() => coachingLog?.value?.leader_acknowledged && coachingLog?.value?.member_acknowledged)
@@ -218,6 +275,9 @@ const isAcknowledged = computed(() => coachingLog?.value?.leader_acknowledged &&
 const coachingLog = computed(() =>
   coachingLogStore().entries.find((i: any) => i.session_id == props.session?.session_id) || props.session?.coaching_log
 )
+
+const coachingViewTitle = computed(() => view.value == 'log-creation' ? 'Coaching' : 'Coaching History')
+const coachingViewDescription = computed(() => view.value == 'log-creation' ? 'Help your team member unlock their personal potential.' : 'Track your journey of personal growth with progress from past coaching sessions.')
 
 const oneOnOneUsers = computed<OneOnOneUser[]>(() =>
   oneOnOneUserStore().entries.filter(
@@ -232,7 +292,7 @@ const leaderProfile = computed(() =>
 const memberProfile = computed(() =>
   userStore().entries.find((i: any) => i.user_id == oneOnOneUsers.value.find((i: any) => i.role == 'member')?.user_id
   )?.profile)
- 
+
 const form = ref(new Form({
   session_id: null,
   organization_id: null,
@@ -256,6 +316,15 @@ const form = ref(new Form({
   leader_acknowledged: null,
   member_acknowledged: null,
 }))
+
+const query = ref({
+  one_on_one_id: oneOnOneId.value,
+  order_by: null,
+  order_direction: 'ASC',
+  eager_loads: [
+    'session',
+  ]
+})
 
 const sessionForm: any = ref(
   new Form({
@@ -387,6 +456,26 @@ function submit() {
     handleUpdateSession()
     console.log("handle_update")
   }
+}
+
+function handleViewHistory() {
+  view.value = 'log-history'
+}
+
+function handleViewLogCreation() {
+  view.value = 'log-creation'
+}
+
+function handleSort(sort: any) {
+  if (sort != 'log_no') {
+    query.value.order_by = sort;
+  } else {
+    // @ts-ignore
+    delete query.value?.order_by;
+  }
+}
+function switchOrder() {
+  query.value.order_direction = query.value.order_direction == 'ASC' ? 'DESC' : 'ASC'
 }
 
 onMounted(() => {

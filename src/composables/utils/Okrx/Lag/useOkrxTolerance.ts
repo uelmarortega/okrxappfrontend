@@ -117,9 +117,12 @@ export default function useOkrxTolerance() {
     } else if (tolerance >= okrx.warning_tolerance_from && tolerance <= okrx.warning_tolerance_to) {
       bg_class = 'bg-[#f6c23e]'
       color = '#f6c23e'
-    } else {
+    } else if (tolerance > okrx.warning_tolerance_to) {
       bg_class = 'bg-danger'
       color = '#ff4e66'
+    } else {
+      bg_class = '#9ca0b1c4'
+      color = '#9ca0b1'
     }
 
     return {
@@ -134,10 +137,10 @@ export default function useOkrxTolerance() {
 
     if (okrx.start_value < okrx.target_value) {
       if (okrx.current_value <= okrx.start_value) {
-        if (tolerance >= okrx.warning_tolerance_from && tolerance <= okrx.warning_tolerance_to) {
+        if (tolerance > okrx.warning_tolerance_from && tolerance <= okrx.warning_tolerance_to) {
           bg_class = 'bg-[#f6c23e1a]'
           text_color = 'text-[#f6c23e]'
-        } else {
+        } else if (tolerance != 0) {
           bg_class = 'bg-[#FEE2E2]'
           text_color = 'text-danger'
         }
