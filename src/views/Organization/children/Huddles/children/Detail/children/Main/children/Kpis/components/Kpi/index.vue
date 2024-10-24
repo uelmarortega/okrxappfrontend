@@ -4,7 +4,7 @@
       <div class="pr-3 pt-2">
         <VKpi :is-active="true" class="!relative mt-2" width="20" />
       </div>
-      <div>{{ title }}</div>
+      <div>{{ kpi.objective_statement }}</div>
 
       <div class="ml-auto">
         <div class="ml-auto">
@@ -38,11 +38,11 @@
 </template>
 
 <script setup lang="ts">
-//npm dependencies
+// npm dependencies
 import { ref, computed, onMounted, watch, type PropType } from 'vue'
 import { parseISO } from 'date-fns'
 
-//common components
+// common components
 import VKpi from '@/components/atomic-design/atoms/icons/huddle/Kpi.vue'
 
 // store
@@ -74,6 +74,7 @@ const props = defineProps({
 
 // state
 const edit = ref<InstanceType<typeof Edit>>()
+const currentViewAbortController = ref<AbortController | null>(null)
 const form: any = ref(
   new Form({
     current_view: null
@@ -81,7 +82,6 @@ const form: any = ref(
 )
 
 const kpi_detail = computed(() => kpiDetailStore().entries.find((detail: KpiDetail) => detail.okrx_id === props.kpi.okrx_id))
-const title = computed(() => props.kpi.type === OkrxType.Okr ? props.kpi.objective_statement : props.kpi.xfactor_statement)
 const waypoints = computed(() => {
   const okrx_entries = okrxEntryStore().entries.filter((entries: OkrxEntry) => entries.okrx_id === props.kpi.okrx_id)
   const okrx_waypoints = okrxWaypointStore().entries.filter((waypoints: OkrxWaypoint) => waypoints.okrx_id === props.kpi.okrx_id)
@@ -96,11 +96,14 @@ function handleEdit() {
 
 function updateCurrentView(view: any) {
   form.value.current_view = view
-  let controller
-
+  
   if (kpi_detail.value) {
-    controller = new AbortController()
-    kpiDetailStore().patch(kpi_detail.value.kpi_detail_id, form.value, controller, true)
+    if (currentViewAbortController.value) {
+      currentViewAbortController.value.abort()
+    }
+
+    currentViewAbortController.value = new AbortController()
+    kpiDetailStore().patch(kpi_detail.value.kpi_detail_id, form.value, currentViewAbortController.value, true)
   }
 }
 

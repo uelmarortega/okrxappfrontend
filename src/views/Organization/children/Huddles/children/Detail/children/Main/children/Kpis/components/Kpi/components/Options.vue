@@ -62,6 +62,7 @@ const props = defineProps({
   }
 })
 
+const abortController = ref<AbortController | null>(null)
 const form: any = ref(
   new Form({
     show_total: null
@@ -94,22 +95,28 @@ function remove() {
 
 function showTotal() {
   form.value.show_total = true
-  let controller
   
   if (kpi_detail.value) {
-    controller = new AbortController()
-    kpiDetailStore().patch(kpi_detail.value.kpi_detail_id, form.value, controller, true)
+    if (abortController.value) {
+      abortController.value.abort()
+    }
+
+    abortController.value = new AbortController()
+    kpiDetailStore().patch(kpi_detail.value.kpi_detail_id, form.value, abortController.value, true)
       .catch(() => console.error('failed to show total'))
   }
 }
 
 function hideTotal() {
   form.value.show_total = false
-  let controller
-
+  
   if (kpi_detail.value) {
-    controller = new AbortController()
-    kpiDetailStore().patch(kpi_detail.value.kpi_detail_id, form.value, controller, true)
+    if (abortController.value) {
+      abortController.value.abort()
+    }
+    
+    abortController.value = new AbortController()
+    kpiDetailStore().patch(kpi_detail.value.kpi_detail_id, form.value, abortController.value, true)
       .catch(() => console.error('failed to hide total'))
   }
 }
