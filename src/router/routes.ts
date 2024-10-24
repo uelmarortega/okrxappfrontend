@@ -1293,7 +1293,7 @@ export default <RouteRecordRaw[]>[
                   )
               }
             ]
-          }
+          },
         ]
       },
 

@@ -137,9 +137,9 @@ import {
   faCircleEllipsis,
   faFileSignature,
   faThumbsUp,
-  faTable,
   faRotate,
   faCircleXmark,
+  faTable,
   faCommentDots,
   faLightbulbOn,
   faWandMagicSparkles,
@@ -255,6 +255,7 @@ import {
   faCommentDots as faCommentDotsSolid,
   faKey as faKeySolid,
   faRedo as faRedoSolid,
+  faPaperclip as faPaperclipSolid,
 } from '@fortawesome/pro-solid-svg-icons'
 
 import {
@@ -535,6 +536,7 @@ library.add(
   faComments,
   faMemoPad,
   faClockRotateLeft,
+  faPaperclipSolid,
 )
 
 export default {
