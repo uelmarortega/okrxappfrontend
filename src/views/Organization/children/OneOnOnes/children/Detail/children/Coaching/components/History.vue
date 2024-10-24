@@ -1,6 +1,6 @@
 <template>
   <div>
-    <Table v-if="!noData" ref="table" :query="query" :ajaxUrl="'coaching_logs'" identifierField="one_on_one_id"
+    <Table v-if="!noData" ref="table" :query="query" :ajaxUrl="'coaching_logs'" identifierField="coaching_log_id"
       @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded">
       <template v-slot:header>
         <tr class="bg-gray-50 text-center th:border-r">
@@ -15,14 +15,41 @@
         <td class="border-r border-b text-base text-center py-2 px-4">
           {{ formattedLog(row) }}
         </td>
-        <td class="border-r border-b text-base py-2 px-4">
-
+        <td class="border-r border-b text-base py-2 px-4 flex justify-center">
+          <div>
+            <div v-if="row?.session.status === 'in-progress'" class="__in-progress __report-status">
+              In-progress
+            </div>
+            <div v-if="row?.session.status === 'completed'" class="__completed __report-status">
+              Conducted
+            </div>
+            <div v-else-if="row?.session.status === 'stopped'" class="__draft __report-status">
+              Stopped
+            </div>
+            <div v-else-if="row?.session.status === 'pending'"
+              class="__report-status border border-gray-500 bg-gray-300 text-gray-500">
+              Pending
+            </div>
+            <div v-else-if="row?.session.status === 'missed'" class="__missed __report-status">
+              Missed
+            </div>
+          </div>
         </td>
         <td class="border-r border-b text-base py-2 px-4">
-          {{ row.purpose }}
+          <span v-if="row.purpose == null" class="text-gray-500">
+            No purpose provided
+          </span>
+          <span v-else>
+            {{ row.formatted_purpose }}
+          </span>
         </td>
         <td class="border-r border-b text-base py-2 px-4">
-
+          <div class="text-primary" :class="{ '!text-gray-500': row?.session.status == 'pending' }">
+            <RouterLink target="_blank" :to="sessionRedirect(row)"
+              :class="{ 'pb-4': row?.session.status == 'pending' || row?.session.status == 'missed' }">
+              {{ formattedDate(row) }}
+            </RouterLink>
+          </div>
         </td>
         <td class="border-r border-b text-base py-2 px-4">
           <span v-if="formattedPeriodRange(row) === 'No date period covered'" class="text-gray-500">
@@ -34,22 +61,35 @@
         </td>
       </template>
     </Table>
+
+    <div v-else class="pt-10">
+      <div class="flex flex-col items-center">
+        <img class="mr-2 mb-10" src="@/assets/images/empty_list/no-1on1.svg" />
+        <p class="text-2xl font-normal mb-4 text-slate-700">No Coaching Log History</p>
+        <p class="text-[15px] font-normal text-slate-600">Currently, there are no coaching logs available. Once a
+          coaching
+          log is recorded,</p>
+        <p class="text-[15px] font-normal text-slate-600">you'll be able to review past discussions, responses,
+          feedback,
+          and action points</p>
+        <p class="text-[15px] font-normal text-slate-600">to keep track of your team and stay aligned with your goals.
+        </p>
+      </div>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed, type PropType } from 'vue'
+import { ref, type PropType, onMounted } from 'vue'
 import { format, parseISO } from 'date-fns'
 
 // types
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 import type { CoachingLog } from '@/types/Macro/CoachingLog'
-import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
 
 // stores
 import { coachingLogStore } from '@/stores/macro/coaching_log'
-import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
 
 // common components
 import Table from '@/components/atomic-design/molecules/Table.vue'
@@ -62,30 +102,14 @@ const props = defineProps({
   session: {
     type: Object,
   },
+  query: {
+    type: Object,
+    default: () => ({})
+  },
 })
 
 const table = ref<InstanceType<typeof Table>>()
 const noData = ref(false)
-
-// const oneOnOneUsers = computed(() =>
-//   oneOnOneUserStore().entries.filter(
-//     (entry: OneOnOneUser) => entry.one_on_one_id === props.oneOnOne.one_on_one_id
-//   )
-// )
-
-// const leader = computed(() => oneOnOneUsers.value?.find((entry) => entry.role === 'leader'))
-// const member = computed(() => oneOnOneUsers.value?.find((entry) => entry.role === 'member'))
-
-const query = ref({
-  sessionable_id: props.oneOnOne?.one_on_one_id,
-  // leader_id: leader.value?.user_id,
-  // member_id: member.value?.user_id,
-  order_direction: 'ASC',
-  eager_loads: [
-    'Session',
-  ]
-})
-
 
 function formattedPeriodRange(log: CoachingLog) {
   const startDate = log.coaching_period_start_date;
@@ -114,6 +138,13 @@ function formattedLog(log: CoachingLog) {
   return;
 }
 
+function formattedDate(log: CoachingLog) {
+  return format(parseISO(log?.session.started_at || log?.session.session_date), 'cccc, LLL do, yyyy')
+}
+
+function sessionRedirect(log: CoachingLog) {
+  return { name: 'one_on_one.coaching', params: { one_on_one_id: log?.session.sessionable_id }, query: { session_date: log?.session.session_date } }
+}
 
 // methods
 function handleWhenLoaded(data: any) {
@@ -124,4 +155,56 @@ function handleWhenLoaded(data: any) {
 function mergeLoaded(data: any) {
   coachingLogStore().merge(data.data)
 }
+function reload() {
+  table.value?.fetch()
+}
+
+onMounted(() => {
+  // making sure new logs are added if there's new generated
+  reload()
+})
 </script>
+
+
+<style lang="scss" scoped>
+.__report-status {
+  padding: 0.15rem 0.5rem;
+  border-radius: 3px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  width: 100px;
+
+  &.__pending {
+    color: #34d188;
+    border: 1px solid #34d188;
+    background-color: #34d18833;
+  }
+
+  &.__draft {
+    color: #ffa953;
+    border: 1px solid #ffa953;
+    background-color: #ffa95333;
+  }
+
+  &.__in-progress {
+    color: #ffa953;
+    border: 1px solid #ffa953;
+    background-color: #ffa95333;
+  }
+
+
+  &.__missed {
+    color: #ff4e66;
+    border: 1px solid #ff4e66;
+    background-color: #ffa95333;
+  }
+
+  &.__completed {
+    color: #1560f6;
+    border: 1px solid #1560f6;
+    background-color: #1560f633;
+  }
+}
+</style>

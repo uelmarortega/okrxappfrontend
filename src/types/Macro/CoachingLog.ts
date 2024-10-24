@@ -1,3 +1,5 @@
+import type { Session } from "../Session/Session"
+
 type CoachingLog = {
   coaching_log_id: number
   organization_id: number
@@ -27,6 +29,8 @@ type CoachingLog = {
 
   leader_id: number
   member_id: number
+
+  session: Session
 }
 
 export type { CoachingLog }

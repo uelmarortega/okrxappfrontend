@@ -8,20 +8,34 @@
           <div class="text-gray-500 mb-3"> {{ coachingViewDescription }}</div>
         </div>
 
-        <Button color="light" size="sm" @click="handleViewHistory" v-if="view == 'log-creation'">
+        <div class="flex" v-if="view == 'log-history'">
+          <Select @update:model-value="handleSort" :options="sortFilter" size="sm" hasAppended />
+          <div class="input-group-append">
+            <Button color="light" class="rounded-none rounded-r-md py-[0.5rem] mr-3" @click="switchOrder" size="xs">{{
+              query.order_direction
+            }}</Button>
+          </div>
+        </div>
+        <Button color="light" size="sm" class="rounded-md py-[0.5rem]" @click="handleViewHistory"
+          v-if="view == 'log-creation'">
           <div class="flex items-center">
             <Fa :icon="['fal', 'clock-rotate-left']" class="mr-1" /> View History
           </div>
         </Button>
-        <Button variant="primary" size="sm" @click="handleViewLogCreation" v-else>
+        <Button variant="primary" size="sm" class="rounded-md py-[0.5rem]" @click="handleViewLogCreation" v-else>
           <div class="flex items-center">
-            <Fa :icon="['fal', 'plus']" class="mr-1" /> Create New
+            <span v-if="!coachingLog">
+              <Fa :icon="['fal', 'plus']" class="mr-1" /> Create New
+            </span>
+            <span v-else>
+              <Fa :icon="['fal', 'edit']" class="mr-1" /> View/Edit
+            </span>
           </div>
         </Button>
 
       </div>
 
-      <div v-show="view == 'log-creation'">
+      <div v-if="view == 'log-creation'">
         <div class="mb-3">
           <div class="content">
             <div class="flex flex-wrap">
@@ -166,8 +180,8 @@
 
       </div>
 
-      <div v-show="view == 'log-history'">
-        <History :oneOnOne="oneOnOne" :session="session" />
+      <div v-else>
+        <History :oneOnOne="oneOnOne" :session="session" :query="query" />
       </div>
 
 
@@ -211,6 +225,7 @@ import Form from '@/lib/Form'
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
 import FormTextarea from '@/components/atomic-design/molecules/FormTextarea.vue'
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
+import Select from '@/components/atomic-design/atoms/Select.vue'
 
 // relative components
 import LogNo from './components/LogNo.vue'
@@ -243,6 +258,13 @@ const busy = ref(false)
 const viewSummary: any = ref(null)
 const summaries: any = ref(null)
 const view = ref('log-creation')
+
+const sortFilter = computed(() => [
+  { label: 'Sort By Field', value: null },
+  { label: 'Log No', value: 'log_no' },
+  { label: 'Purpose', value: 'purpose' },
+])
+
 
 // computed
 const isAcknowledged = computed(() => coachingLog?.value?.leader_acknowledged && coachingLog?.value?.member_acknowledged)
@@ -291,6 +313,17 @@ const form = ref(new Form({
   leader_acknowledged: null,
   member_acknowledged: null,
 }))
+
+const query = ref({
+  one_on_one_id: props.oneOnOne?.one_on_one_id,
+  order_by: null,
+  // leader_id: leader.value?.user_id,
+  // member_id: member.value?.user_id,
+  order_direction: 'ASC',
+  eager_loads: [
+    'session',
+  ]
+})
 
 const sessionForm: any = ref(
   new Form({
@@ -430,6 +463,18 @@ function handleViewHistory() {
 
 function handleViewLogCreation() {
   view.value = 'log-creation'
+}
+
+function handleSort(sort: any) {
+  if (sort != 'log_no') {
+    query.value.order_by = sort;
+  } else {
+    // @ts-ignore
+    delete query.value?.order_by;
+  }
+}
+function switchOrder() {
+  query.value.order_direction = query.value.order_direction == 'ASC' ? 'DESC' : 'ASC'
 }
 
 onMounted(() => {
