@@ -259,6 +259,9 @@ const viewSummary: any = ref(null)
 const summaries: any = ref(null)
 const view = ref('log-creation')
 
+// Destructure props in a reactive way using `computed`
+const oneOnOneId = computed(() => props.oneOnOne?.one_on_one_id);
+
 const sortFilter = computed(() => [
   { label: 'Sort By Field', value: null },
   { label: 'Log No', value: 'log_no' },
@@ -315,10 +318,8 @@ const form = ref(new Form({
 }))
 
 const query = ref({
-  one_on_one_id: props.oneOnOne?.one_on_one_id,
+  one_on_one_id: oneOnOneId.value,
   order_by: null,
-  // leader_id: leader.value?.user_id,
-  // member_id: member.value?.user_id,
   order_direction: 'ASC',
   eager_loads: [
     'session',

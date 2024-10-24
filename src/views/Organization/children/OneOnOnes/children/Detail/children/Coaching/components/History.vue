@@ -94,7 +94,7 @@ import { coachingLogStore } from '@/stores/macro/coaching_log'
 // common components
 import Table from '@/components/atomic-design/molecules/Table.vue'
 
-const props = defineProps({
+defineProps({
   oneOnOne: {
     type: Object as PropType<OneOnOne>,
     required: true
