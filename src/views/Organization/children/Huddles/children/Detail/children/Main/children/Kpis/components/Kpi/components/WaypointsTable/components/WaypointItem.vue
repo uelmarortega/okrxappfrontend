@@ -215,14 +215,14 @@ export default {
         const waypointForm = new Form()
 
         if (this.waypoint.waypoint_id) {
-          if (this.form.target_value) {
+          if (this.form.target_value || this.form.target_value === 0) {
             waypointForm.value = this.form.target_value
             okrxWaypointStore().patch(this.waypoint.waypoint_id, waypointForm, this.abortController, true)
           } else {
             okrxWaypointStore().delete(this.waypoint.waypoint_id, null, this.abortController, true)
           }
         } else {
-          if (this.form.target_value) {
+          if (this.form.target_value || this.form.target_value === 0) {
             waypointForm.date = this.form.target_date
             waypointForm.okrx_id = this.okrxId
             waypointForm.name = `Waypoint ${this.index + 1}`
