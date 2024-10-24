@@ -6,7 +6,7 @@
         <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
       </div>
 
-      <form class="mb-3 min-h-[450px] px-4 border-b" @keydown="form.onKeydown($event)" @submit.prevent="submit">
+      <div class="mb-3 min-h-[450px] px-4 border-b">
         <div class="my-4">
           <div class="py-2">
             <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
@@ -38,12 +38,12 @@
             <Select @update:model-value="handleValueType" :options="valueTypes" v-model="kpi.measurement_type" size="sm" class="w-[80px]" />
           </div>
         </div>
-      </form>
+      </div>
 
       <div class="flex items-center justify-between pb-3 px-4">
         <!-- <UserMiniView :user="huddleUsers" /> -->
         <div class="ml-auto">
-          <button @click="submit" :disabled="form.busy" class="text-white bg-primary px-3 py-1.5 text-base rounded">
+          <button type="button" @click="submit" :disabled="form.busy" class="text-white bg-primary px-3 py-1.5 text-base rounded">
             <Spinner v-if="form.busy" class="inline-block mr-1" />
             Save
           </button>
@@ -118,7 +118,7 @@ function submit() {
       hide()
     })
     .catch(() => {
-      //
+      toast.error('Failed to update KPI')
     })
 }
 

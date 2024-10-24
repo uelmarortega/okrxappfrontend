@@ -31,7 +31,7 @@
       + Add Row
     </button>
   </div>
-  <AddWaypointModal ref="addWaypointModal" :kpi="kpi" />
+  <AddWaypointModal ref="addWaypointModal" :kpi="kpi" :waypointCount="waypoints.length" />
 </template>
 <script>
 // npm dependencies
@@ -88,12 +88,20 @@ export default {
     valuesAcquiredTotal() {
       return this.waypoints
         .filter(waypoint => waypoint.value !== "")
-        .reduce((accumulated, waypoint) => accumulated + waypoint.value, 0)
+        .reduce((accumulated, waypoint) => {
+          let waypoint_value = typeof waypoint.value === "string" ? parseFloat(waypoint.value) : waypoint.value;
+
+          return accumulated + (isNaN(waypoint_value) ? 0 : waypoint_value)
+        }, 0)
     },
     targetValueTotal() {
       return this.waypoints
         .filter(waypoint => waypoint.target_value !== "")
-        .reduce((accumulated, waypoint) => accumulated + waypoint.target_value, 0)
+        .reduce((accumulated, waypoint) => {
+          let waypoint_target_value = typeof waypoint.target_value === "string" ? parseFloat(waypoint.target_value) : waypoint.target_value;
+
+          return accumulated + (isNaN(waypoint_target_value) ? 0 : waypoint_target_value)
+        }, 0)
     },
   },
   components: {
@@ -182,11 +190,15 @@ export default {
         const first_waypoint = this.waypoints[0]
         if (first_waypoint) {
           if (this.startDate != first_waypoint.target_date) {
-            const form = new Form({
-              target_date: this.startDate
-            })
+            const form = new Form({})
 
-            okrxStore().patch(first_waypoint.kpi_waypoint_id, form)
+            if (this.kpi.type === 'okrx') {
+              form.date = this.startDate
+            } else {
+              form.date_to = this.startDate
+            }
+
+            okrxWaypointStore().patch(first_waypoint.waypoint_id, form)
           }
         }
       }
@@ -196,11 +208,15 @@ export default {
         const last_waypoint = this.waypoints[this.waypoints.length - 1]
         if (last_waypoint) {
           if (this.endDate != last_waypoint.target_date) {
-            const form = new Form({
-              target_date: this.endDate
-            })
+            const form = new Form({})
 
-            okrxStore().patch(last_waypoint.kpi_waypoint_id, form)
+            if (this.kpi.type === 'okrx') {
+              form.date = this.endDate
+            } else {
+              form.date_to = this.endDate
+            }
+
+            okrxWaypointStore().patch(last_waypoint.waypoint_id, form)
           }
         }
       }
