@@ -23,9 +23,9 @@
 
 
         <!-- Dynamic Progress Bar -->
-        <div v-if="currentSession && !isInsightsRoute">
+        <div v-if="currentSession && (!isInsightsRoute && !isInsightsPostMeetingRoute)">
           <div class="w-full bg-blue-200 !rounded-tr-md !rounded-tl-md h-2.5">
-            <div class="bg-blue-600 h-2.5 !rounded-tl-md rounded-tr-md transition-all duration-500 ease-in-out"
+            <div class="bg-blue-600 h-2.5 !rounded-tl-md rounded-tr-md transition-all duration-500 ease-in-out "
               :class="{ '!rounded-br-md': currentStep != 4 }" :style="{ width: progressWidth }">
             </div>
           </div>
@@ -107,6 +107,7 @@ const currentSession = computed(() =>
 )
 
 const isInsightsRoute = computed(() => route.name === 'one_on_one.ai_powered.insights');
+const isInsightsPostMeetingRoute = computed(() => route.name === 'one_on_one.ai_powered.wrap_up');
 
 // Constants for step control
 const totalSteps = 4;
