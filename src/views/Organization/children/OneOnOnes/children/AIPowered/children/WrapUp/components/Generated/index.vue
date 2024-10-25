@@ -1,7 +1,4 @@
 <template>
-
-  <!-- ADD CONDITION FOR EACH PARTICIPANT VIEW -->
-
   <div v-if="isLoaded">
     <!-- Topics Discussed FOR MEMBER ONLY -->
     <TopicsDiscussed class="border-b py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
@@ -16,7 +13,7 @@
       :oneOnOneUser="authOneOnOneUser" />
 
     <!-- Next Steps FOR BOTH-->
-    <NextSteps class="border-b py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
+    <NextSteps class="py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
       :oneOnOneUser="authOneOnOneUser" />
 
   </div>

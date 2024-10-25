@@ -113,6 +113,7 @@ function fetchSession() {
       },
       abort_controller: abortController
     }).then((data) => {
+      console.log("session previous recap:::", data.data)
       prevSession.value = data.data[0]
     })
     .finally(() => {
