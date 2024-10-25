@@ -1,63 +1,10 @@
 <template>
   <!-- Overview -->
   <div>
-    <div class="flex items-center mb-3">
+    <div class="items-center mb-3">
       <div class="mr-auto">
         <div class="flex items-center font-semibold">
-          <Fa :icon="['fal', 'wand-sparkles']" class="text-primary mr-3 animate-pulse" /> Topics Discussed
-        </div>
-      </div>
-
-      <div class="text-base" v-if="oneOnOneUser?.role == OneOnOneUserRole.Member">
-        <div class="mb-3">
-          Strengths:
-          <ul class="list-disc pl-10">
-            <li v-for="(item, index) in keyInsight.strengths" :key="index">
-              {{ item }}
-            </li>
-          </ul>
-        </div>
-        <div>
-          Opportunities:
-          <ul class="list-disc pl-10">
-            <li v-for="(item, index) in keyInsight.opportunities" :key="index">
-              {{ item }}
-            </li>
-          </ul>
-        </div>
-      </div>
-      <div v-else class="text-base">
-        <div class="mb-3">
-          Performance:
-          <ul class="list-disc pl-10">
-            <li v-for="(item, index) in keyInsight.performance" :key="index">
-              {{ item }}
-            </li>
-          </ul>
-        </div>
-        <div class="mb-3">
-          Morale:
-          <ul class="list-disc pl-10">
-            <li v-for="(item, index) in keyInsight.morale" :key="index">
-              {{ item }}
-            </li>
-          </ul>
-        </div>
-        <div class="mb-3">
-          OKRx Scoreboard Insights:
-          <ul class="list-disc pl-10">
-            <li v-for="(item, index) in keyInsight.okrx_scoreboard_insights" :key="index">
-              {{ item }}
-            </li>
-          </ul>
-        </div>
-        <div class="mb-3">
-          Additional Information:
-          <ul class="list-disc pl-10">
-            <li v-for="(item, index) in keyInsight.morale" :key="index">
-              {{ item }}
-            </li>
-          </ul>
+          <Fa :icon="['fal', 'wand-sparkles']" class="text-primary mr-3 animate-pulse" /> Key Insights
         </div>
       </div>
     </div>
@@ -83,8 +30,8 @@
 
     <ol v-else class="list-disc mt-1 mb-5">
       <!-- Display 'Performance', 'Morale', and 'Additional Information' for non-members -->
-      <div class="mb-3" v-for="sectionKey in ['performance', 'morale', 'additional_information']" :key="sectionKey">
-        <div class="font-bold">{{ capitalize(sectionKey) }}:</div>
+      <div class="mb-3" v-for="sectionKey in ['performance', 'morale', 'okrx_scoreboard_insights', 'additional_information']" :key="sectionKey">
+        <div class="font-semibold">{{ capitalize(sectionKey) }}:</div>
         <ol class="list-disc pl-10" v-if="!isEditing">
           <li v-for="(item, index) in keyInsight[sectionKey]" :key="index">
             {{ item }}

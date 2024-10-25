@@ -27,7 +27,7 @@
 
     <!-- Content Display or Edit Mode -->
     <ol class="list-disc mt-1 mb-5">
-      <div class="font-bold">Recommendations:</div>
+      <div class="font-semibold">Recommendations:</div>
       <ol class="list-disc pl-10" v-if="isEditing">
         <li v-for="(recommendation, index) in recommendations" :key="index">
           <Textarea rows="1" debounce="500" v-model="form.content[role][index]" class="mt-1" />
