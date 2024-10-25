@@ -182,12 +182,13 @@ export default {
     handleEntryChange() {
       clearTimeout(this.debounceTimeout)
 
-      if (this.waypointEntryAbortController) {
-        this.waypointEntryAbortController.abort()
-      }
-      this.waypointEntryAbortController = new AbortController()
-
       this.debounceTimeout = setTimeout(() => {
+        if (this.waypointEntryAbortController) {
+          this.waypointEntryAbortController.abort()
+        }
+
+        this.waypointEntryAbortController = new AbortController()
+
         if (this.form.value || this.form.value === 0) {
           const entryForm = new Form({
             okrx_id: this.okrxId,
@@ -197,8 +198,9 @@ export default {
 
           okrxEntryStore().post(entryForm, this.waypointEntryAbortController)
         } else {
+          console.log('here')
           if (this.waypoint.entry_id) {
-            okrxEntryStore().delete(this.waypoint.entry_id, null, waypointEntryAbortController, true)
+            okrxEntryStore().delete(this.waypoint.entry_id, null, this.waypointEntryAbortController, true)
           }
         }
       }, 500)

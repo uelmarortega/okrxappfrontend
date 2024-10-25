@@ -94,7 +94,7 @@ function handleEdit() {
   edit.value?.show()
 }
 
-function updateCurrentView(view: any) {
+function updateCurrentView(view: string) {
   form.value.current_view = view
   
   if (kpi_detail.value) {
