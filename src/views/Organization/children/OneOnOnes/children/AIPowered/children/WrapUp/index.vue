@@ -59,8 +59,9 @@
 
                 <!-- we'll add download button here -->
               </div>
+              <!-- we use session date here not the 1:1 current date -->
               <span class="text-primary font-semibold text-base bg-blue-100 p-1 px-2 rounded" v-if="oneOnOne?.schedule">
-                {{ useDateFormatter().formatDate(oneOnOneStore().currentDate, 'EEEE, dd MMM yyyy') + ` | ${timeSlot}` }}
+                {{ useDateFormatter().formatDate(session?.session_date, 'EEEE, dd MMM yyyy') + ` | ${timeSlot}` }}
               </span>
             </div>
 
@@ -145,7 +146,6 @@ import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 import GetZonedTimeToUtc from '@/lib/Schedule/GetZonedTimeToUtc'
 
 // stores
-import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
 import { userStore } from '@/stores/user'
 import { sessionStore } from '@/stores/session/session'

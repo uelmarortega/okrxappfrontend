@@ -4,15 +4,10 @@
       <div class="flex-1 flex items-center">
         <!-- regular routing -->
         <div v-if="route.name === 'one_on_one.export_preview'">
-          <a
-            :href="`/organization/${authStore()?.current_organization_uuid}/one-on-ones/${
-              oneOnOne.one_on_one_id
-            }/main`"
-          >
-            <a
-              v-tippy="{ content: '1on1 Room', placement: 'left' }"
-              class="px-2 py-1 active:ring-2 focus:ring-2 rounded ml-3"
-            >
+          <a :href="`/organization/${authStore()?.current_organization_uuid}/one-on-ones/${oneOnOne.one_on_one_id
+            }/main`">
+            <a v-tippy="{ content: '1on1 Room', placement: 'left' }"
+              class="px-2 py-1 active:ring-2 focus:ring-2 rounded ml-3">
               <Fa :icon="['fal', 'arrow-left']" />
             </a>
           </a>
@@ -21,10 +16,7 @@
           {{ oneOnOne.name }}
         </div>
 
-        <div
-          class="ml-auto pr-[40px]"
-          :class="{ hidden: route.name == 'one_on_one.export_preview' }"
-        >
+        <div class="ml-auto pr-[40px]" :class="{ hidden: route.name == 'one_on_one.export_preview' }">
           <SessionTimer />
         </div>
       </div>
@@ -32,13 +24,8 @@
       <div class="flex-1 flex items-center" v-if="route.name === 'one_on_one.export_preview'">
         <div class="flex mx-auto items-center">
           <div class="mr-2 text-base">Session Date:</div>
-          <Popover
-            :reference-props="{ class: 'grow flex-col flex' }"
-            :date="currentDate"
-            :one-on-one="oneOnOne"
-            :isLoaded="isLoaded"
-            v-tippy="'View session dates'"
-          >
+          <Popover :reference-props="{ class: 'grow flex-col flex' }" :date="currentDate" :one-on-one="oneOnOne"
+            :isLoaded="isLoaded" v-tippy="'View session dates'">
             <!-- @vue-ignore -->
             <button class="text-lg flex items-center text-primary" @click="expandExport()">
               {{ useDateFormatter().formatDate(oneOnOneStore().currentDate, 'cccc, LLL do, yyyy') }}
@@ -46,26 +33,26 @@
           </Popover>
         </div>
       </div>
-      <div
-        class="flex items-center px-3"
-        :class="{ 'flex-1': route.name != 'one_on_one.export_preview' }"
-      >
+      <div class="flex items-center px-3" :class="{ 'flex-1': route.name != 'one_on_one.export_preview' }">
         <div class="mx-auto" :class="{ hidden: route.name == 'one_on_one.export_preview' }">
           <DateNavigation :oneOnOne="oneOnOne" />
         </div>
         <!-- purposely hidden to keep the layout in export view -->
         <div :class="{ hidden: route.name == 'one_on_one.export_preview' }">
-          <SessionControls :currentSession="currentSession" :oneOnOne="oneOnOne" v-if="route.name !== 'one_on_one.export_preview'" />
+          <SessionControls :currentSession="currentSession" :oneOnOne="oneOnOne"
+            v-if="route.name !== 'one_on_one.export_preview'" />
         </div>
         <!-- session recorder -->
         <div v-if="currentSession?.status == SessionStatus.Completed" class="border-l pl-2">
-          <Button v-if="currentSession?.pmi_status == SessionStatus.Completed" outlined disabled :to="{ name: 'one_on_one.ai_powered.wrap_up' }">
+          <Button v-if="currentSession?.pmi_status == SessionStatus.Completed" outlined disabled
+            :to="{ name: 'one_on_one.ai_powered.wrap_up' }">
             <Fa class="mr-2" :icon="['fas', 'sparkles']" />
             View Insights
           </Button>
-          <div v-else-if="currentSession?.pmi_status == SessionStatus.InProgress" class="flex mr-2 animate-pulse font-semibold" v-tippy="'AI Insights of this will be available soon!'">
-            <LottieAnimation path="/json/ai_powered/ai-icon.json" :customClass="'!w-[1rem] mr-3'"
-                :loop="true" :autoplay="true" />
+          <div v-else-if="currentSession?.pmi_status == SessionStatus.InProgress"
+            class="flex mr-2 animate-pulse font-semibold" v-tippy="'AI Insights of this will be available soon!'">
+            <LottieAnimation path="/json/ai_powered/ai-icon.json" :customClass="'!w-[1rem] mr-3'" :loop="true"
+              :autoplay="true" />
             Generating Insights
           </div>
         </div>
@@ -87,12 +74,8 @@
             <LoaderPlaceholder />
           </div>
           <PerfectScrollbar v-else class="!absolute w-full h-full">
-            <router-view
-              :oneOnOne="oneOnOne"
-              :currentDate="currentDate"
-              :session="currentSession"
-              :filterExportForm="filterExportForm"
-            />
+            <router-view :oneOnOne="oneOnOne" :currentDate="currentDate" :session="currentSession"
+              :filterExportForm="filterExportForm" />
           </PerfectScrollbar>
         </div>
 
@@ -105,29 +88,17 @@
         </transition>
 
         <!-- export macro pdf -->
-        <ExportMacro
-          class="border-l"
-          v-if="route.name == 'one_on_one.export_preview'"
-          @filter-form-export="filterExport"
-        />
+        <ExportMacro class="border-l" v-if="route.name == 'one_on_one.export_preview'"
+          @filter-form-export="filterExport" />
       </div>
-      <div
-        class="bg-white border-l relative w-[60px]"
-        v-if="route.name != 'one_on_one.export_preview'"
-      >
+      <div class="bg-white border-l relative w-[60px]" v-if="route.name != 'one_on_one.export_preview'">
         <Macros :session="currentSession" />
       </div>
     </div>
 
     <!-- session recorder modal -->
-    <SessionRecorderModal
-      ref="sessionRecorderModal"
-      v-if="currentSession"
-      :actionableData="oneOnOne"
-      :actionableType="Model.OneOnOne"
-      :actionable-id="oneOnOne?.one_on_one_id"
-      :session="currentSession"
-    />
+    <SessionRecorderModal ref="sessionRecorderModal" v-if="currentSession" :actionableData="oneOnOne"
+      :actionableType="Model.OneOnOne" :actionable-id="oneOnOne?.one_on_one_id" :session="currentSession" />
   </div>
   <UnableToAccessPage v-else-if="isLoaded" />
   <div class="absolute-center" v-else>
@@ -208,6 +179,11 @@ const currentSession = computed(() =>
       i.session_date === format(oneOnOneStore().currentDate, 'yyyy-MM-dd')
   )
 )
+
+// @ts-ignore
+// const handleViewRecording = () => {
+//   sessionRecorderModal.value?.show()
+// }
 
 // methods
 async function fetch() {

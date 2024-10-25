@@ -6,9 +6,18 @@
 
   <div v-else>
     <div v-if="prevSession" class="p-4 pr-6">
-      <div class="mb-2 text-md"
-        v-if="prevSession.recording_status == 'completed' && prevSession.transcription_status == 'completed'"> 1-on-1
-        Meeting w/{{ userMember?.profile?.first_name }} Recap</div>
+
+      <div class="flex items-center">
+        <div class="mb-2 text-md mr-auto"
+          v-if="prevSession.recording_status == 'completed' && prevSession.transcription_status == 'completed'"> 1-on-1
+          Meeting w/{{ userMember?.profile?.first_name }} Recap</div>
+
+        <PopoverDownload :session="prevSession">
+          <Button @click="showDownloadPopover" size="sm" color="light" class="rounded-md !text-gray-700">
+            <Fa :icon="['fal', 'download']" class="mr-1"></Fa> Download
+          </Button>
+        </PopoverDownload>
+      </div>
 
       <div class="flex justify-center items-center">
         <div class="text-3xl pt-6"
@@ -24,7 +33,8 @@
           </div>
         </div>
 
-        <Recorder :isSummaryVisible="false" :actionableData="oneOnOne" :actionableId="oneOnOne.one_on_one_id" :session="prevSession" v-else />
+        <Recorder :isSummaryVisible="false" :actionableData="oneOnOne" :actionableId="oneOnOne.one_on_one_id"
+          :session="prevSession" v-else />
       </div>
     </div>
 
@@ -51,6 +61,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { ref, computed, type PropType, onMounted, type Ref, onActivated } from 'vue'
+import { Button } from 'flowbite-vue';
 
 // stores
 import { sessionStore } from '@/stores/session/session'
@@ -69,6 +80,8 @@ import Model from '@/enum/modules/Model'
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
 import Recorder from '@/components/atomic-design/molecules/Session/Recorder/index.vue';
 
+// relative components
+import PopoverDownload from './components/PopoverDownload.vue';
 
 const props = defineProps({
   oneOnOne: {
@@ -94,6 +107,7 @@ const isFetchingSession = ref(true)
 let abortController: AbortController
 
 function fetchSession() {
+  console.log("test")
   isFetchingSession.value = true
   if (abortController) {
     abortController.abort()
@@ -115,6 +129,10 @@ function fetchSession() {
     .finally(() => {
       isFetchingSession.value = false
     })
+}
+
+function showDownloadPopover() {
+
 }
 
 onMounted(async () => {

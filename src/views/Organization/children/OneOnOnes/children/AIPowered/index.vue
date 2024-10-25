@@ -13,7 +13,10 @@
         <Timer :oneOnOne="oneOnOne" />
       </div>
 
-      <div class="ml-auto p-3 pr-5 text-primary font-semibold">
+      <div class="ml-auto p-3 pr-5 text-primary font-semibold" v-if="currentSession">
+        {{ useDateFormatter().formatDate(currentSession?.session_date, 'cccc, LLL do, yyyy') }}
+      </div>
+      <div class="ml-auto p-3 pr-5 text-primary font-semibold" v-else>
         {{ useDateFormatter().formatDate(oneOnOneStore().currentDate, 'cccc, LLL do, yyyy') }}
       </div>
     </div>
