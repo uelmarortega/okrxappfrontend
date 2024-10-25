@@ -1,28 +1,18 @@
 <template>
   <div>
-    <span class="text-success bg-gray-100 rounded px-2 py-1 font-semibold mr-2 border-success border">Completed</span>
-    <dropdown v-if="!readonly" text="Bottom" placement="left">
-      <template #trigger>
-        <span class="cursor-pointer px-1">
-          <Fa :icon="['fas', 'ellipsis-v']"></Fa>
-        </span>
-      </template>
-      <list-group>
-        <list-group-item @click="submit" class="!text-warning font-bold">
-          <template #prefix>
-            <Fa :icon="['fal', 'redo']"></Fa>
-          </template>
-          Reconduct Session
-        </list-group-item>
-      </list-group>
-    </dropdown>
+    <button outlined v-if="!readonly || true" v-tippy="{content: 'Reconduct Session', placement: 'bottom'}" class="text-warning py-2 px-3">
+      <Fa :icon="['fal', 'rotate-right']" @click="submit" />
+    </button>
+    <span v-if="!doNotDisplayCompletedStatus" class="text-success rounded py-2 px-3 font-semibold border-success border">
+      <Fa :icon="['fal', 'check-circle']" class="mr-2"></Fa>
+      Completed
+    </span>
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
 import { sessionStore } from '@/stores/session/session'
 import { ref, type PropType } from 'vue'
-import { Dropdown, ListGroup, ListGroupItem } from 'flowbite-vue'
 import type { Session } from '@/types/Session/Session';
 
 const props = defineProps({
@@ -47,7 +37,10 @@ const props = defineProps({
   sessionName: {
     type: String,
     default: ''
-  }
+  },
+  doNotDisplayCompletedStatus: {
+    type: Boolean
+  },
 })
 
 const emits = defineEmits(['started'])

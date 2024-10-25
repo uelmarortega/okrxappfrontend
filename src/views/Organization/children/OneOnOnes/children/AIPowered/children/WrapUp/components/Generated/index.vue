@@ -3,9 +3,6 @@
   <!-- ADD CONDITION FOR EACH PARTICIPANT VIEW -->
 
   <div v-if="isLoaded">
-    <!-- Agenda FOR LEADER ONLY-->
-    <Agenda class="border-b py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :oneOnOneUser="authOneOnOneUser" />
-
     <!-- Topics Discussed FOR MEMBER ONLY -->
     <TopicsDiscussed class="border-b py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
       :oneOnOneUser="authOneOnOneUser" />
@@ -43,7 +40,6 @@ import { authStore } from '@/stores/auth';
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue';
 
 // relative components
-import Agenda from './components/Agenda.vue'
 import ClearPath from './components/ClearPath.vue'
 import KeyInsights from './components/KeyInsights.vue';
 import NextSteps from './components/NextSteps.vue';

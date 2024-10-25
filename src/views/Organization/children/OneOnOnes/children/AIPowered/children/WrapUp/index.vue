@@ -127,6 +127,8 @@
 // npm dependencies
 import { ref, computed, type PropType, onMounted } from 'vue'
 import { format } from 'date-fns'
+import { useRouter } from 'vue-router'
+import { Spinner } from 'flowbite-vue'
 
 // enums
 import Model from '@/enum/modules/Model'
@@ -148,10 +150,10 @@ import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
 import { userStore } from '@/stores/user'
 import { sessionStore } from '@/stores/session/session'
 import { authStore } from '@/stores/auth'
+import { aiInsightStore } from '@/stores/ai/ai_insight'
 
 // common components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
-import CheckIn from '@/views/Organization/children/OneOnOnes/children/Detail/children/CheckIn/index.vue'
 import Okrxs from '@/views/Organization/children/OneOnOnes/children/Detail/children/Okrxs/index.vue'
 import LottieAnimation from '@/components/atomic-design/atoms/LottieAnimation.vue'
 
@@ -160,9 +162,6 @@ import LottieAnimation from '@/components/atomic-design/atoms/LottieAnimation.vu
 import SessionRecap from './components/SessionRecap/index.vue'
 import Generated from './components/Generated/index.vue'
 import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole'
-import { useRouter } from 'vue-router'
-import { aiInsightStore } from '@/stores/ai/ai_insight'
-import { Spinner } from 'flowbite-vue'
 
 const props = defineProps({
   oneOnOne: {
@@ -178,7 +177,7 @@ const props = defineProps({
 const router = useRouter()
 
 // refs
-const view = ref('check-in')
+const view = ref('recap')
 
 const isRequestingToGenerate = ref(false)
 
