@@ -1,12 +1,12 @@
 <template>
   <div class="flex flex-col px-3 mb-3">
     <div class="flex">
-      <div class="cursor-pointer px-3 py-1" :class="{ 'text-primary border-primary border-b': view == 'notes' }"
+      <div class="cursor-pointer px-3 py-2" :class="{ 'text-primary border-primary border-b': view == 'notes' }"
         @click="view = 'notes'">
         <Fa :icon="['fad', 'notes']" />
         Keep Notes
       </div>
-      <div class="cursor-pointer px-3 py-1" :class="{ 'text-primary border-primary border-b': view == 'insights' }"
+      <div class="cursor-pointer px-3 py-2" :class="{ 'text-primary border-primary border-b': view == 'insights' }"
         @click="view = 'insights'">
         <Fa :icon="['fas', 'sparkles']" />
         AI Coach for 1:1

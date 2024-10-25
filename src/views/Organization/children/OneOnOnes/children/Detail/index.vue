@@ -96,6 +96,14 @@
           </PerfectScrollbar>
         </div>
 
+        <!-- copilot toggable -->
+        <transition enter-active-class="transition-opacity ease-in-out duration-500"
+          leave-active-class="transition-opacity ease-in-out" enter-from-class="opacity-0" enter-to-class="opacity-100"
+          leave-from-class="opacity-100" leave-to-class="opacity-0">
+          <!-- <CoPilot v-if="copilotSessionStore().isWidgetExpanded" @close="handleCloseCopilot" :oneOnOne="oneOnOne" /> -->
+          <Copilot class="w-[350px] border-l" v-if="currentSession && copilotSessionStore().isWidgetExpanded" :sessionableId="currentSession .session_id" />
+        </transition>
+
         <!-- export macro pdf -->
         <ExportMacro
           class="border-l"
@@ -146,6 +154,7 @@ import { sessionStore } from '@/stores/session/session'
 import { userSignatureStore } from '@/stores/user_signature/user_signature'
 import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
 import { authStore } from '@/stores/auth'
+import { copilotSessionStore } from '@/stores/ai/copilot_session'
 
 // common components
 import SessionTimer from '@/components/atomic-design/organisms/Timer/SessionTimer/index.vue'
@@ -154,6 +163,7 @@ import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholde
 import UnableToAccessPage from '@/components/atomic-design/atoms/UnableToAccessPage.vue'
 import SessionRecorderModal from '@/components/atomic-design/organisms/RecorderModal/index.vue'
 import LottieAnimation from '@/components/atomic-design/atoms/LottieAnimation.vue'
+import Copilot from '@/components/atomic-design/organisms/Copilot/index.vue'
 
 // relative components
 import Macros from './components/Macros/index.vue'
@@ -165,7 +175,6 @@ import Popover from './components/Export/index.vue'
 import ExportMacro from './components/Export/Macros/index.vue'
 import NoteAndInsights from './components/NotesAndInsights/index.vue'
 import Button from '@/components/atomic-design/atoms/Button.vue'
-import SessionRecordingStatus from '@/enum/modules/session/SessionRecordingStatus'
 import SessionStatus from '@/enum/modules/session/SessionStatus'
 
 // states
@@ -199,10 +208,6 @@ const currentSession = computed(() =>
       i.session_date === format(oneOnOneStore().currentDate, 'yyyy-MM-dd')
   )
 )
-
-const handleViewRecording = () => {
-  sessionRecorderModal.value?.show()
-}
 
 // methods
 async function fetch() {
