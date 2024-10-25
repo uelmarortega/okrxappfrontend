@@ -45,6 +45,14 @@
           </ul>
         </div>
         <div class="mb-3">
+          OKRx Scoreboard Insights:
+          <ul class="list-disc pl-10">
+            <li v-for="(item, index) in keyInsight.okrx_scoreboard_insights" :key="index">
+              {{ item }}
+            </li>
+          </ul>
+        </div>
+        <div class="mb-3">
           Additional Information:
           <ul class="list-disc pl-10">
             <li v-for="(item, index) in keyInsight.morale" :key="index">
