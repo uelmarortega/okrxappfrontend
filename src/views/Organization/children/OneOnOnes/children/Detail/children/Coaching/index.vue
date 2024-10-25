@@ -266,6 +266,7 @@ const sortFilter = computed(() => [
   { label: 'Sort By Field', value: null },
   { label: 'Log No', value: 'log_no' },
   { label: 'Purpose', value: 'purpose' },
+  { label: 'Coaching Date', value: 'coaching_date' },
 ])
 
 
@@ -320,7 +321,7 @@ const form = ref(new Form({
 const query = ref({
   one_on_one_id: oneOnOneId.value,
   order_by: null,
-  order_direction: 'ASC',
+  order_direction: 'DESC',
   eager_loads: [
     'session',
   ]
