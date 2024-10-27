@@ -1,36 +1,47 @@
 <template>
-  <div>
-    <div v-if="isSessionComplete">
-      <div v-tippy="'View Session Recording'"
-        class="px-3 py-1 ml-2 cursor-pointer rounded border bg-white cursor-pointer" @click="handleViewRecording">
-        <Fa :icon="['fal', 'video']" />
+  <div v-if="session.pmi_status != SessionStatus.Completed">
+    <div>
+      <div v-if="isSessionComplete">
+        <div v-tippy="'View Session Recording'"
+          class="px-3 py-1 ml-2 cursor-pointer rounded border bg-white cursor-pointer" @click="handleViewRecording">
+          <Fa :icon="['fal', 'video']" />
+        </div>
+      </div>
+      <div v-else>
+        <div v-tippy="'Playback Unavailable'" class="px-3 py-1 ml-2 rounded border bg-gray-100 text-gray-500">
+          <Fa :icon="['fal', 'video-slash']"></Fa>
+        </div>
       </div>
     </div>
-    <div v-else>
-      <div v-tippy="'Playback Unavailable'" class="px-3 py-1 ml-2 rounded border bg-gray-100 text-gray-500">
-        <Fa :icon="['fal', 'video-slash']"></Fa>
-      </div>
-    </div>
-  </div>
 
-  <SessionRecorderModal ref="sessionRecorderModal" :actionableData="oneOnOne" :actionableId="oneOnOne.one_on_one_id"
-    :actionableType="Model.OneOnOne" :session="session" />
+    <SessionRecorderModal ref="sessionRecorderModal" :actionableData="oneOnOne" :actionableId="oneOnOne.one_on_one_id"
+      :actionableType="Model.OneOnOne" :session="session" />
+  </div>
+  <div v-else>
+    <div v-tippy="'View AI Insights'"
+      class="px-3 py-1 ml-2 cursor-pointer rounded border text-primary bg-white cursor-pointer"
+      @click="handleViewPostMeeting">
+      <Fa :icon="['fas', 'sparkles']" class="animate-pulse" />
+    </div>
+
+  </div>
 </template>
 
 <script setup lang="ts">
 // npm dependencies
 import { ref, computed, type PropType } from 'vue'
+import { useRouter } from 'vue-router'
 
 // types
 import type { Session } from '@/types/Session/Session'
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 
 // enums
-import Model from '@/enum/modules/Model';
+import Model from '@/enum/modules/Model'
 
 // common components
-import SessionRecorderModal from '@/components/atomic-design/organisms/RecorderModal/index.vue';
-
+import SessionRecorderModal from '@/components/atomic-design/organisms/RecorderModal/index.vue'
+import SessionStatus from '@/enum/modules/session/SessionStatus'
 
 const props = defineProps({
   session: {
@@ -43,20 +54,23 @@ const props = defineProps({
   }
 })
 
-
+const router = useRouter()
 const sessionRecorderModal = ref<InstanceType<typeof SessionRecorderModal>>()
 
-const isSessionComplete = computed(() =>
-  props.session.status === 'completed' &&
-  props.session.transcription_status === 'completed' &&
-  props.session.recording_status === 'completed'
-);
+const isSessionComplete = computed(
+  () =>
+    props.session.status === 'completed' &&
+    props.session.transcription_status === 'completed' &&
+    props.session.recording_status === 'completed'
+)
 
 function handleViewRecording() {
   if (isSessionComplete.value) {
-    sessionRecorderModal.value?.show();
+    sessionRecorderModal.value?.show()
   }
 }
 
-
+function handleViewPostMeeting() {
+  router.push({ name: 'one_on_one.ai_powered.wrap_up', params: { one_on_one_id: props.session.sessionable_id }, query: { session_date: props.session.session_date } })
+}
 </script>

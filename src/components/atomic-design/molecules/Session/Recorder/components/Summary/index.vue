@@ -31,7 +31,7 @@
 
       <div v-if="actionItems.length > 0" class="rounded border p-3 mb-3">
         <div class="mb-3">
-          <Fa class="text-primary mr-2" :icon="['fas', 'key']" />
+          <Fa class="text-primary mr-2" :icon="['fas', 'bolt']" />
           <span class="font-bold">
             Action Items
           </span>

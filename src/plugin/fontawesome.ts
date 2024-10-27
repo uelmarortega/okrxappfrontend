@@ -151,6 +151,7 @@ import {
   faComments,
   faMemoPad,
   faClockRotateLeft,
+  faMessageLines,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -256,6 +257,7 @@ import {
   faKey as faKeySolid,
   faRedo as faRedoSolid,
   faPaperclip as faPaperclipSolid,
+  faBolt as faBoltSolid,
 } from '@fortawesome/pro-solid-svg-icons'
 
 import {
@@ -538,6 +540,8 @@ library.add(
   faMemoPad,
   faClockRotateLeft,
   faPaperclipSolid,
+  faBoltSolid,
+  faMessageLines
 )
 
 export default {

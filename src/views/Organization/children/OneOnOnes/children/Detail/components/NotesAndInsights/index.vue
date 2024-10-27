@@ -9,7 +9,7 @@
       <div class="cursor-pointer px-3 py-2" :class="{ 'text-primary border-primary border-b': view == 'insights' }"
         @click="view = 'insights'">
         <Fa :icon="['fas', 'sparkles']" />
-        Pre-Meeting Insights
+        AI Coach for 1:1
       </div>
     </div>
     <Notes class="flex-1" :one-on-one="oneOnOne" :session="session" v-show="view == 'notes'" />

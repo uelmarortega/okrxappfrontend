@@ -10,7 +10,7 @@
       <div class="grow">
         <div class="items-center">
           <div class="bg-white px-5 py-1 rounded message ml-3 mb-1">
-            <LoaderPlaceholder class="w-full" v-if="!chat.completion_status && chat.causer == ChatCauser.AiSystem" />
+            <LoaderPlaceholder class="w-full" v-if="!chat.message && chat.causer == ChatCauser.AiSystem" />
             <VueMarkdown class="message-content" v-else-if="chat.message" :source="chat.message" />
           </div>
         </div>

@@ -1,5 +1,5 @@
 <template>
-  <div v-if="copilotSession" class="h-full flex flex-col bg-gray-100">
+  <div class="h-full flex flex-col bg-gray-100">
     <div class="bg-white border-b flex">
       <div class="p-3">
         <Fa :icon="['fas', 'sparkles']" class="mr-3" />
@@ -12,13 +12,19 @@
         </button>
       </div>
     </div>
-    <div class="grow relative">
+    <div v-if="copilotSession" class="grow relative">
       <Placeholder v-if="isNoMessage" @created="handleCreated" :chatable-id="copilotSession.copilot_session_id"
         chatable-type="copilot_session" />
       <ChatFeed v-show="!isNoMessage" ref="chatFeed" :chatable-id="copilotSession.copilot_session_id" @noMessages="isNoMessage = true"
         chatable-type="copilot_session" />
     </div>
-    <ChatBox ref="chatBox" @created="handleCreated" :chatable-id="copilotSession.copilot_session_id"
+    <div class="grow relative" v-else>
+      <div class="absolute-center">
+        <Spinner size="10" />
+      </div>
+    </div>
+
+    <ChatBox v-if="copilotSession" ref="chatBox" @created="handleCreated" :chatable-id="copilotSession.copilot_session_id"
       chatable-type="copilot_session" />
   </div>
 </template>
@@ -40,6 +46,7 @@ import ChatBox from './components/ChatBox/index.vue'
 import useCopilot from '@/composables/utils/Chat/useCopilot';
 import Placeholder from './components/Placeholder.vue';
 import { authStore } from '@/stores/auth';
+import { Spinner } from 'flowbite-vue';
 
 const props = defineProps({
   sessionableId: {
