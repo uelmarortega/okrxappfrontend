@@ -60,8 +60,8 @@
                   :class="{ 'text-primary': currentView == 'table' }">
                   <Fa :icon="['fal', 'table']"></Fa>
                 </button>
-                <button v-tippy="'Graph View'" type="button" class="p-0 px-1" @click="currentView = 'graph'"
-                  :class="{ 'text-primary': currentView == 'graph' }">
+                <button v-tippy="'Graph View'" type="button" class="p-0 px-1" @click="currentView = 'chart'"
+                  :class="{ 'text-primary': currentView == 'chart' }">
                   <Fa :icon="['fal', 'chart-line']"></Fa>
                 </button>
               </div>
@@ -142,10 +142,10 @@ const waypointError = ref()
 const form: any = ref(
   new Form({
     objective_statement: null,
-    value_type: 'number',
+    measurement_type: 'number',
     start_date: null,
     end_date: null,
-    current_view: "graph",
+    current_view: "chart",
     waypoints: [],
     okrxable_id: null,
     okrxable_type: "huddle_kpi",
@@ -173,7 +173,7 @@ const kpiableTypes = computed(() => {
 })
 
 function handleValueType(type: any) {
-  form.value.value_type = type
+  form.value.measurement_type = type
 }
 
 function handleKpiableType(type: string) {
@@ -214,10 +214,10 @@ function submit() {
   okrxStore().storeKpi(form.value).then(() => {
     form.value = new Form({
       objective_statement: null,
-      value_type: 'number',
+      measurement_type: 'number',
       start_date: null,
       end_date: null,
-      current_view: "graph",
+      current_view: "chart",
       waypoints: [],
       okrxable_id: null,
       okrxable_type: "huddle_kpi",
