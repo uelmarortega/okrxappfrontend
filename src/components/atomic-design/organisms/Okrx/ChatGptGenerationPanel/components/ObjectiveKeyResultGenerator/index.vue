@@ -147,7 +147,7 @@ export default {
             prompt += '\n\nOUTCOME - Should be measurable and composed of a verb, action, starting value and target value, and an end date.'
             prompt += '\n\nExtract the following from the outcome: action, measure, start_value, target_value'
             prompt += '\n\n'
-            prompt += 'Give suggestions in a JSON format:'
+            prompt += 'Return Output as a JSON Array. Remove any wrapper text on the response.\n\n'
             return prompt
         },
         prompt() {
