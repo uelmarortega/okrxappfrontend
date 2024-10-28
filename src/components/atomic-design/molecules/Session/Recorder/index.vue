@@ -4,7 +4,7 @@
     <!-- video playback -->
     <VideoPlayback v-if="session.recording_status == SessionRecordingStatus.Completed" :videoUrl="session?.video_recording_url" :session="session" :is-modal="isModal"
       :start-time="startTimeDuration" />
-    <div class="bg-gray-200 p-3 rounded text-center text-gray-500">
+    <div v-else class="bg-gray-200 p-3 rounded text-center text-gray-500">
       No Playback Video Available
     </div>
 
