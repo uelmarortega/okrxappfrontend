@@ -152,7 +152,7 @@ function fetchTeamKpi() {
 
 function handleSorted(data: Okrx[]) {
   okrxStore().sort({
-    sort_data: data.map((i: any, index: number) => ({ okrx_id: i.okrx_id, order: index + 1 }))
+    sort_data: data.map((okrx: Okrx, index: number) => ({ okrx_id: okrx.okrx_id, order: index + 1 }))
   })
 }
 

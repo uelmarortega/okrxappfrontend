@@ -83,6 +83,10 @@ const props = defineProps({
   kpi: {
     type: Object as PropType<Okrx>,
     required: true
+  },
+  waypointCount: {
+    type: Number,
+    required: true
   }
 })
 
@@ -118,7 +122,7 @@ function hide() {
 
 function submit() {
   waypointForm.value.okrx_id = props.kpi.okrx_id
-  waypointForm.value.name = props.kpi.objective_statement
+  waypointForm.value.name = `Waypoint ${props.waypointCount + 1}`
   waypointForm.value.date_to = waypointForm.value.date
   entryForm.value.okrx_id = props.kpi.okrx_id
   entryForm.value.date = waypointForm.value.date
