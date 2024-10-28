@@ -3,69 +3,29 @@
 
   <div v-if="isLoaded">
     <!-- Topics Discussed FOR MEMBER ONLY -->
-    <TopicsDiscussed
-      class="border-b py-5"
-      :one-on-one="oneOnOne"
-      :ai-insights="aiInsights"
-      :session="session"
-      :oneOnOneUser="authOneOnOneUser"
-    />
+    <TopicsDiscussed class="border-b py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
+      :oneOnOneUser="authOneOnOneUser" />
 
     <!-- Key Insights FOR BOTH -->
-    <KeyInsights
-      class="border-b py-5"
-      :one-on-one="oneOnOne"
-      :ai-insights="aiInsights"
-      :session="session"
-      :oneOnOneUser="authOneOnOneUser"
-    />
+    <KeyInsights class="border-b py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
+      :oneOnOneUser="authOneOnOneUser" />
 
-    <ActionItems
-      v-if="authOneOnOneUser?.role == OneOnOneUserRole.Member"
-      class="border-b py-5"
-      :one-on-one="oneOnOne"
-      :ai-insights="aiInsights"
-      :session="session"
-      :oneOnOneUser="authOneOnOneUser"
-    />
+    <ActionItems v-if="authOneOnOneUser?.role == OneOnOneUserRole.Member" class="border-b py-5" :one-on-one="oneOnOne"
+      :ai-insights="aiInsights" :session="session" :oneOnOneUser="authOneOnOneUser" />
 
-    <OkrxScoreboardInsights
-      v-if="authOneOnOneUser?.role == OneOnOneUserRole.Member"
-      class="border-b py-5"
-      :one-on-one="oneOnOne"
-      :ai-insights="aiInsights"
-      :session="session"
-      :oneOnOneUser="authOneOnOneUser"
-    />
+    <OkrxScoreboardInsights v-if="authOneOnOneUser?.role == OneOnOneUserRole.Member" class="border-b py-5"
+      :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session" :oneOnOneUser="authOneOnOneUser" />
 
     <!-- Clear Path FOR BOTH -->
-    <ClearPath
-      v-if="authOneOnOneUser?.role == OneOnOneUserRole.Leader"
-      class="border-b py-5"
-      :one-on-one="oneOnOne"
-      :ai-insights="aiInsights"
-      :session="session"
-      :oneOnOneUser="authOneOnOneUser"
-    />
+    <ClearPath v-if="authOneOnOneUser?.role == OneOnOneUserRole.Leader" class="border-b py-5" :one-on-one="oneOnOne"
+      :ai-insights="aiInsights" :session="session" :oneOnOneUser="authOneOnOneUser" />
 
     <!-- Next Steps FOR BOTH-->
-    <NextSteps
-      v-if="authOneOnOneUser?.role == OneOnOneUserRole.Leader"
-      class="border-b py-5"
-      :one-on-one="oneOnOne"
-      :ai-insights="aiInsights"
-      :session="session"
-      :oneOnOneUser="authOneOnOneUser"
-    />
+    <NextSteps v-if="authOneOnOneUser?.role == OneOnOneUserRole.Leader" class="py-5" :one-on-one="oneOnOne"
+      :ai-insights="aiInsights" :session="session" :oneOnOneUser="authOneOnOneUser" />
 
-    <MotivationAndEncouragement
-      v-if="authOneOnOneUser?.role == OneOnOneUserRole.Member"
-      class="border-b py-5"
-      :one-on-one="oneOnOne"
-      :ai-insights="aiInsights"
-      :session="session"
-      :oneOnOneUser="authOneOnOneUser"
-    />
+    <MotivationAndEncouragement v-if="authOneOnOneUser?.role == OneOnOneUserRole.Member" class="py-5"
+      :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session" :oneOnOneUser="authOneOnOneUser" />
   </div>
   <LoaderPlaceholder v-else />
 </template>

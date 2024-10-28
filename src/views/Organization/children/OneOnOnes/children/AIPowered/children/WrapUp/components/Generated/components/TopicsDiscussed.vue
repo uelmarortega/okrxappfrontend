@@ -1,11 +1,9 @@
 <template>
-  <!-- Overview -->
   <div>
     <div class="flex items-center mb-3">
       <div class="mr-auto">
         <div class="flex items-center font-semibold">
-          <Fa :icon="['fal', 'wand-sparkles']" class="text-primary mr-3 animate-pulse" /> Topics
-          Discussed
+          <Fa :icon="['fal', 'wand-sparkles']" class="text-primary mr-3 animate-pulse" /> Topics Discussed
         </div>
       </div>
 
@@ -16,13 +14,7 @@
         </Button>
         <div v-if="isEditing" class="flex space-x-2">
           <Button @click="cancelEdit" size="xs" color="light" class="rounded-md">Cancel</Button>
-          <Button
-            @click="saveEdit"
-            :disabled="!isChanged"
-            size="xs"
-            color="default"
-            class="rounded-md"
-          >
+          <Button @click="saveEdit" :disabled="!isChanged" size="xs" color="default" class="rounded-md">
             <span class="inline-flex items-center">
               Save
               <Spinner v-if="isSaving" class="ml-1" size="3" />
@@ -33,12 +25,19 @@
     </div>
 
     <!-- Content Display or Edit Mode -->
-    <ol class="list-disc pl-10">
-      <li v-for="(topic, index) in discussedTopics" :key="index">
-        <div>
-          {{ topic }}
-        </div>
-      </li>
+    <ol class="list-disc mt-1 mb-5">
+      <ol class="list-disc pl-10" v-if="isEditing">
+        <li v-for="(topic, index) in discussedTopics" :key="index">
+          <Textarea rows="1" debounce="500" v-model="form.content[role][index]" class="mt-1" />
+        </li>
+      </ol>
+      <ol class="list-disc pl-10" v-else>
+        <li v-for="(topic, index) in discussedTopics" :key="index">
+          <div>
+            {{ topic }}
+          </div>
+        </li>
+      </ol>
     </ol>
   </div>
 </template>
@@ -46,7 +45,7 @@
 <script lang="ts" setup>
 // npm dependencies
 import { ref, computed, type PropType } from 'vue'
-import { Button, Spinner } from 'flowbite-vue'
+import { Button, Spinner } from 'flowbite-vue';
 
 // enums
 import AiInsightType from '@/enum/modules/ai/AiInsightType'
@@ -54,14 +53,14 @@ import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole'
 
 // types
 import type { AiInsight } from '@/types/AI/AiInsight'
-import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
-import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
+import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser';
+import type { OneOnOne } from '@/types/OneOnOne/OneOnOne';
 
 // store
-import { aiInsightStore } from '@/stores/ai/ai_insight'
+import { aiInsightStore } from '@/stores/ai/ai_insight';
 
 // components
-import Textarea from '@/components/atomic-design/atoms/Textarea.vue'
+import Textarea from '@/components/atomic-design/atoms/Textarea.vue';
 
 const props = defineProps({
   oneOnOne: {
@@ -77,8 +76,8 @@ const props = defineProps({
   }
 })
 
-const isEditing = ref(false)
-const isSaving = ref(false)
+const isEditing = ref(false);
+const isSaving = ref(false);
 const form = ref<Form>(
   new Form({
     content: {
@@ -91,43 +90,41 @@ const form = ref<Form>(
 const originalContent = ref({
   leader: [],
   member: []
-})
+});
 
 // Role-based display
-const role = computed(() =>
-  props.oneOnOneUser?.role === OneOnOneUserRole.Member ? 'member' : 'leader'
-)
+const role = computed(() => props.oneOnOneUser?.role === OneOnOneUserRole.Member ? 'member' : 'leader');
 
 // Computed properties
 const aiInsight = computed(() =>
   props.aiInsights.find((i) => i.type == AiInsightType.TopicsDiscussed)
 )
 const discussedTopics = computed(() => {
-  const content = JSON.parse(aiInsight.value?.content || '') || {}
-  return content[role.value] || []
+  const content = JSON.parse(aiInsight.value?.content || '') || {};
+  return content[role.value] || [];
 })
 
 const isChanged = computed(() => {
-  return JSON.stringify(form.value.content) !== JSON.stringify(originalContent.value)
-})
+  return JSON.stringify(form.value.content) !== JSON.stringify(originalContent.value);
+});
 
 function startEditing() {
   if (aiInsight.value) {
-    const content = JSON.parse(aiInsight.value?.content || '') || {}
-    form.value.content = { ...content } // Deep copy to form for editing
-    originalContent.value = JSON.parse(JSON.stringify(content)) // Store original for cancel/revert
+    const content = JSON.parse(aiInsight.value?.content || '') || {};
+    form.value.content = { ...content };  // Deep copy to form for editing
+    originalContent.value = JSON.parse(JSON.stringify(content)); // Store original for cancel/revert
   }
-  isEditing.value = true
+  isEditing.value = true;
 }
 
 function cancelEdit() {
-  form.value.content = JSON.parse(JSON.stringify(originalContent.value)) // Revert to original
-  isEditing.value = false
+  form.value.content = JSON.parse(JSON.stringify(originalContent.value)); // Revert to original
+  isEditing.value = false;
 }
 
 function saveEdit() {
   if (isChanged.value && aiInsight.value) {
-    isSaving.value = true
+    isSaving.value = true;
 
     const contentString = JSON.stringify(form.value.content)
     //re-init form due to stringify
@@ -137,16 +134,15 @@ function saveEdit() {
       })
     )
 
-    aiInsightStore()
-      .patch(aiInsight.value.ai_insight_id, concatenation.value)
+    aiInsightStore().patch(aiInsight.value.ai_insight_id, concatenation.value)
       .then(() => {
-        originalContent.value = { ...form.value.content }
+        originalContent.value = { ...form.value.content };
 
         setTimeout(() => {
-          isEditing.value = false
+          isEditing.value = false;
           isSaving.value = false
-        }, 500)
-      })
+        }, 500);
+      });
   }
 }
 </script>

@@ -1,32 +1,61 @@
 <template>
-  <!-- Overview -->
-  <div :class="{ 'border-b py-5': route.name === 'one_on_one.ai_powered.insights' }">
-    <div class="pb-3">
-      <div class="mb-3">
+  <div>
+    <div class="flex items-center mb-3">
+      <div class="mr-auto">
         <div class="flex items-center font-semibold">
           <Fa :icon="['fal', 'wand-sparkles']" class="text-primary mr-3 animate-pulse" /> Motivation & Encouragement
         </div>
       </div>
 
-      <!-- Content Display or Edit Mode -->
-      <div class="text-base">
-        {{ content }}
+      <!-- Edit and Action Buttons -->
+      <div v-if="oneOnOneUser">
+        <Button v-if="!isEditing" @click="startEditing" size="xs" color="light" class="rounded-md">
+          <Fa :icon="['fal', 'pen']" class="mr-1"></Fa> Edit
+        </Button>
+        <div v-if="isEditing" class="flex space-x-2">
+          <Button @click="cancelEdit" size="xs" color="light" class="rounded-md">Cancel</Button>
+          <Button @click="saveEdit" :disabled="!isChanged" size="xs" color="default" class="rounded-md">
+            <span class="inline-flex items-center">
+              Save
+              <Spinner v-if="isSaving" class="ml-1" size="3" />
+            </span>
+          </Button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Content Display or Edit Mode -->
+    <div class="mt-1">
+      <div v-if="isEditing" class="text-base">
+        <Textarea rows="2" debounce="500" v-model="form.content[singleData]" autoResize />
+      </div>
+      <div v-else class="text-base">
+        {{ motivationAndEncouragement }}
       </div>
     </div>
   </div>
+
+
 </template>
+
 <script lang="ts" setup>
 // npm dependencies
-import { computed, type PropType } from 'vue'
-import { useRoute } from 'vue-router'
+import { ref, computed, type PropType } from 'vue'
+import { Button, Spinner } from 'flowbite-vue';
 
 // enums
 import AiInsightType from '@/enum/modules/ai/AiInsightType'
 
 // types
 import type { AiInsight } from '@/types/AI/AiInsight'
-import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
-import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
+import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser';
+import type { OneOnOne } from '@/types/OneOnOne/OneOnOne';
+
+// store
+import { aiInsightStore } from '@/stores/ai/ai_insight';
+
+// components
+import Textarea from '@/components/atomic-design/atoms/Textarea.vue';
 
 const props = defineProps({
   oneOnOne: {
@@ -42,13 +71,71 @@ const props = defineProps({
   }
 })
 
-const route = useRoute()
+const isEditing = ref(false);
+const isSaving = ref(false);
+const form = ref<Form>(
+  new Form({
+    content: {
+      encouragement_and_motivation: {},
+    }
+  })
+)
 
-// computed
+const originalContent = ref({
+  encouragement_and_motivation: {},
+});
+
+// Role-based display
+const singleData = computed(() => 'encouragement_and_motivation');
+
+// Computed properties
 const aiInsight = computed(() =>
   props.aiInsights.find((i) => i.type == AiInsightType.MotivationAndEncouragement)
 )
-const content = computed(() => {
-  return JSON.parse(aiInsight.value?.content || '')?.encouragement_and_motivation
+const motivationAndEncouragement = computed(() => {
+  const content = JSON.parse(aiInsight.value?.content || '') || {};
+  return content[singleData.value] || {};
 })
+
+const isChanged = computed(() => {
+  return JSON.stringify(form.value.content) !== JSON.stringify(originalContent.value);
+});
+
+function startEditing() {
+  if (aiInsight.value) {
+    const content = JSON.parse(aiInsight.value?.content || '') || {};
+    form.value.content = { ...content };  // Deep copy to form for editing
+    originalContent.value = JSON.parse(JSON.stringify(content)); // Store original for cancel/revert
+  }
+  isEditing.value = true;
+}
+
+function cancelEdit() {
+  form.value.content = JSON.parse(JSON.stringify(originalContent.value)); // Revert to original
+  isEditing.value = false;
+}
+
+function saveEdit() {
+  if (isChanged.value && aiInsight.value) {
+    isSaving.value = true;
+
+    const contentString = JSON.stringify(form.value.content)
+    //re-init form due to stringify
+    const concatenation = ref<Form>(
+      new Form({
+        content: contentString
+      })
+    )
+
+    aiInsightStore().patch(aiInsight.value.ai_insight_id, concatenation.value)
+      .then(() => {
+        originalContent.value = { ...form.value.content };
+
+        setTimeout(() => {
+          isEditing.value = false;
+          isSaving.value = false
+        }, 500);
+      });
+  }
+}
 </script>

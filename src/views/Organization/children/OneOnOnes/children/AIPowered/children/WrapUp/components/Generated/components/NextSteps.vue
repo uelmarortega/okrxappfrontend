@@ -1,5 +1,4 @@
 <template>
-  <!-- Overview -->
   <div>
     <div class="flex items-center mb-3">
       <div class="mr-auto">
