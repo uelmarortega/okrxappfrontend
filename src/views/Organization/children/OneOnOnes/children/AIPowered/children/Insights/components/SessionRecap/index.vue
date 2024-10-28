@@ -108,12 +108,10 @@ function fetchSession() {
       params: {
         sessionable_id: props.oneOnOne?.one_on_one_id,
         sessionable_type: Model.OneOnOne,
-        previous: 'completed',
         not_paginated: true
       },
       abort_controller: abortController
     }).then((data) => {
-      console.log("session previous recap:::", data.data)
       prevSession.value = data.data[0]
     })
     .finally(() => {

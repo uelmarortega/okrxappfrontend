@@ -13,7 +13,7 @@
           Meeting w/{{ userMember?.profile?.first_name }} Recap</div>
 
         <PopoverDownload :session="prevSession" v-if="prevSession?.video_recording_url">
-          <Button @click="showDownloadPopover" size="sm" color="light" class="rounded-md !text-gray-700">
+          <Button size="sm" color="light" class="rounded-md !text-gray-700">
             <Fa :icon="['fal', 'download']" class="mr-1"></Fa> Download
           </Button>
         </PopoverDownload>
@@ -62,11 +62,13 @@
 // npm dependencies
 import { ref, computed, type PropType, onMounted, type Ref, onActivated } from 'vue'
 import { Button } from 'flowbite-vue';
+import { format } from 'date-fns';
 
 // stores
 import { sessionStore } from '@/stores/session/session'
 import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
 import { userStore } from '@/stores/user'
+import { oneOnOneStore } from '@/stores/one_on_one/one_on_one';
 
 // types
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
@@ -119,6 +121,7 @@ function fetchSession() {
       params: {
         sessionable_id: props.oneOnOne?.one_on_one_id,
         sessionable_type: Model.OneOnOne,
+        session_date: format(oneOnOneStore().currentDate, 'yyyy-MM-dd'), // making sure that we are in the right date if navigate to previous session
         previous: 'completed',
         not_paginated: true
       },
@@ -129,10 +132,6 @@ function fetchSession() {
     .finally(() => {
       isFetchingSession.value = false
     })
-}
-
-function showDownloadPopover() {
-
 }
 
 onMounted(async () => {
