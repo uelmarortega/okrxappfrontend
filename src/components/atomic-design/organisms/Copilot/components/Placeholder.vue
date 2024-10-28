@@ -17,22 +17,22 @@
         </div>
 
         <div :class="{ 'opacity-5': isBusy }" class="space-y-4 w-full">
-          <div @click="submit('Please generate a meeting overview based on the Pre-Meeting Insight.')"
+          <div @click="submit('Please generate a meeting overview based on the Pre-Meeting Insight for me.')"
             class="cursor-pointer block w-full border border-gray-300 text-center text-gray-700 py-4 rounded hover:bg-gray-100">
             Meeting Overview
           </div>
 
-          <div @click="submit('Please generate a conversation guide.')"
+          <div @click="submit('Please generate a conversation guide for me.')"
             class="cursor-pointer block w-full border border-gray-300 text-center text-gray-700 py-4 rounded hover:bg-gray-100">
             Conversation Guidance
           </div>
 
-          <div @click="submit('Please generate possible action items.')"
+          <div @click="submit('Please generate possible action items for me.')"
             class="cursor-pointer block w-full border border-gray-300 text-center text-gray-700 py-4 rounded hover:bg-gray-100">
             Action Items Generator
           </div>
 
-          <div @click="submit('Please generate OKRx scoreboard insights.')"
+          <div @click="submit('Please generate OKRx scoreboard insights for me.')"
             class="cursor-pointer block w-full border border-gray-300 text-center text-gray-700 py-4 rounded hover:bg-gray-100">
             OKRx Scoreboard Insights
           </div>
