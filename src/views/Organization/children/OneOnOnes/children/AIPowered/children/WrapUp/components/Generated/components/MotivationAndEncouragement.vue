@@ -29,7 +29,7 @@
       <div v-if="isEditing" class="text-base">
         <Textarea rows="2" debounce="500" v-model="form.content[singleData]" autoResize />
       </div>
-      <div v-else class="text-base">
+      <div v-else class="text-base whitespace-pre-wrap">
         {{ motivationAndEncouragement }}
       </div>
     </div>

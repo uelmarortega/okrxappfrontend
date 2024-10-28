@@ -29,7 +29,7 @@
       <div v-if="isEditing" class="text-base">
         <Textarea rows="2" debounce="500" v-model="form.content" autoResize />
       </div>
-      <div v-else class="text-base">
+      <div v-else class="text-base whitespace-pre-wrap">
         {{ aiInsight?.content }}
       </div>
     </div>
@@ -44,7 +44,6 @@ import { useRoute } from 'vue-router'
 
 // enums
 import AiInsightType from '@/enum/modules/ai/AiInsightType';
-import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole';
 
 // types
 import type { AiInsight } from '@/types/AI/AiInsight';
@@ -71,7 +70,6 @@ const props = defineProps({
   }
 });
 
-const route = useRoute()
 const isEditing = ref(false);
 const isSaving = ref(false);
 const form = ref<Form>(
