@@ -26,36 +26,36 @@
 
 
     <!-- Render Key Insights based on User Role -->
-    <ol v-if="oneOnOneUser?.role == OneOnOneUserRole.Member" class="list-disc mt-1 mb-5">
+    <ol v-if="oneOnOneUser?.role == OneOnOneUserRole.Member" class="list-disc mt-1 mb-5 text-base">
       <!-- Display 'Strengths' and 'Opportunities' for Members -->
       <div class="mb-3" v-for="sectionKey in ['strengths', 'opportunities']" :key="sectionKey">
         <div class="font-bold">{{ capitalize(sectionKey) }}:</div>
         <ol class="list-disc pl-10" v-if="!isEditing">
-          <li v-for="(item, index) in keyInsight[sectionKey]" :key="index">
+          <li v-for="(item, index) in keyInsight[sectionKey]" :key="index" class="text-base">
             {{ item }}
           </li>
         </ol>
         <ol class="list-disc pl-10" v-else>
-          <li v-for="(topic, index) in form.content[sectionKey]" :key="index">
+          <li v-for="(topic, index) in form.content[sectionKey]" :key="index" class="text-base">
             <Textarea :key="index" v-model="form.content[sectionKey][index]" rows="1" class="mt-1" />
           </li>
         </ol>
       </div>
     </ol>
 
-    <ol v-else class="list-disc mt-1 mb-5">
+    <ol v-else class="list-disc mt-1 text-base">
       <!-- Display 'Performance', 'Morale', and 'Additional Information' for non-members -->
       <div class="mb-3"
         v-for="sectionKey in ['performance', 'morale', 'okrx_scoreboard_insights', 'additional_information']"
         :key="sectionKey">
         <div class="font-bold">{{ capitalize(sectionKey) }}:</div>
         <ol class="list-disc pl-10" v-if="!isEditing">
-          <li v-for="(item, index) in keyInsight[sectionKey]" :key="index">
+          <li v-for="(item, index) in keyInsight[sectionKey]" :key="index" class="text-base">
             {{ item }}
           </li>
         </ol>
         <ol class="list-disc pl-10" v-else>
-          <li v-for="(topic, index) in form.content[sectionKey]" :key="index">
+          <li v-for="(topic, index) in form.content[sectionKey]" :key="index" class="text-base">
             <Textarea :key="index" v-model="form.content[sectionKey][index]" rows="1" class="mt-1" />
           </li>
         </ol>

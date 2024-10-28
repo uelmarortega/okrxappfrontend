@@ -25,15 +25,15 @@
     </div>
 
     <!-- Content Display or Edit Mode -->
-    <ol class="list-disc mt-1 mb-5">
+    <ol class="list-disc mt-1">
       <!-- <div class="font-bold">Recommendations:</div> -->
       <ol class="list-disc pl-10" v-if="isEditing">
-        <li v-for="(item, index) in actionItems" :key="index">
+        <li v-for="(item, index) in actionItems" :key="index" class="text-base">
           <Textarea rows="1" debounce="500" v-model="form.content[singleData][index]" class="mt-1" />
         </li>
       </ol>
       <ol class="list-disc pl-10" v-else>
-        <li v-for="(item, index) in actionItems" :key="index">
+        <li v-for="(item, index) in actionItems" :key="index" class="text-base">
           <div>
             {{ item }}
           </div>
