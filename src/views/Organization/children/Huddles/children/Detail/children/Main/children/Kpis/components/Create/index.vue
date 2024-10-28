@@ -60,8 +60,8 @@
                   :class="{ 'text-primary': currentView == 'table' }">
                   <Fa :icon="['fal', 'table']"></Fa>
                 </button>
-                <button v-tippy="'Graph View'" type="button" class="p-0 px-1" @click="currentView = 'graph'"
-                  :class="{ 'text-primary': currentView == 'graph' }">
+                <button v-tippy="'Graph View'" type="button" class="p-0 px-1" @click="currentView = 'chart'"
+                  :class="{ 'text-primary': currentView == 'chart' }">
                   <Fa :icon="['fal', 'chart-line']"></Fa>
                 </button>
               </div>
@@ -145,7 +145,7 @@ const form: any = ref(
     value_type: 'number',
     start_date: null,
     end_date: null,
-    current_view: "graph",
+    current_view: "chart",
     waypoints: [],
     okrxable_id: null,
     okrxable_type: "huddle_kpi",
@@ -217,7 +217,7 @@ function submit() {
       value_type: 'number',
       start_date: null,
       end_date: null,
-      current_view: "graph",
+      current_view: "chart",
       waypoints: [],
       okrxable_id: null,
       okrxable_type: "huddle_kpi",
