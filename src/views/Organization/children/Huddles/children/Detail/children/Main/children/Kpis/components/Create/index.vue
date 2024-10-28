@@ -142,7 +142,7 @@ const waypointError = ref()
 const form: any = ref(
   new Form({
     objective_statement: null,
-    value_type: 'number',
+    measurement_type: 'number',
     start_date: null,
     end_date: null,
     current_view: "chart",
@@ -173,7 +173,7 @@ const kpiableTypes = computed(() => {
 })
 
 function handleValueType(type: any) {
-  form.value.value_type = type
+  form.value.measurement_type = type
 }
 
 function handleKpiableType(type: string) {
@@ -214,7 +214,7 @@ function submit() {
   okrxStore().storeKpi(form.value).then(() => {
     form.value = new Form({
       objective_statement: null,
-      value_type: 'number',
+      measurement_type: 'number',
       start_date: null,
       end_date: null,
       current_view: "chart",
