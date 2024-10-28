@@ -1,6 +1,6 @@
 <template>
   <div class="mx-4 mb-5">
-    <div class="text-md mb-3" v-if="nextSchedule">{{ isToday ? "Today's" : 'Next'}} 1:1 Meeting Schedule</div>
+    <div class="text-md mb-3" v-if="nextSchedule">{{ isToday ? "Today's" : 'Next' }} 1:1 Meeting Schedule</div>
 
     <div class="bg-blue-600 text-white rounded py-4 px-6">
       <div class="flex">
@@ -16,11 +16,18 @@
         </div>
 
         <div class="flex flex-col justify-center ml-auto">
-          <button v-if="authOneOnOneUser?.role === OneOnOneUserRole.Member" @click="handleCheckIn" type="button"
+          <button v-if="authOneOnOneUser?.role === OneOnOneUserRole.Member && !currentSession" @click="handleCheckIn"
+            type="button"
             class="px-4 py-2 text-md font-medium text-center inline-flex items-center border bg-blue text-white hover:bg-white hover:text-primary !border-white rounded-lg focus:ring-4 focus:outline-none focus:ring-blue-300">
             Start Check-in
             <Fa class="ml-2 text-md" :icon="['fal', 'arrow-right']" />
           </button>
+          <router-link v-else-if="currentSession?.pmi_status === 'completed'"
+            :to="{ name: 'one_on_one.ai_powered.wrap_up' }" type="button"
+            class="px-4 py-2 text-md font-medium text-center inline-flex items-center border bg-blue text-white hover:bg-white hover:text-primary !border-white rounded-lg focus:ring-4 focus:outline-none focus:ring-blue-300">
+            View Post-Meeting Insights
+            <Fa class="ml-2 text-md" :icon="['fal', 'arrow-right']" />
+          </router-link>
           <router-link v-else :to="{ name: 'one_on_one.ai_powered.insights' }" type="button"
             class="px-4 py-2 text-md font-medium text-center inline-flex items-center border bg-blue text-white hover:bg-white hover:text-primary !border-white rounded-lg focus:ring-4 focus:outline-none focus:ring-blue-300">
             View Pre-Meeting Insights
