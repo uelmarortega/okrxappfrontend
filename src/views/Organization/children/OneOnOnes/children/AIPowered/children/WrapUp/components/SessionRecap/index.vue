@@ -12,7 +12,7 @@
           v-if="prevSession.recording_status == 'completed' && prevSession.transcription_status == 'completed'"> 1-on-1
           Meeting w/{{ userMember?.profile?.first_name }} Recap</div>
 
-        <PopoverDownload :session="prevSession">
+        <PopoverDownload :session="prevSession" v-if="prevSession?.video_recording_url">
           <Button @click="showDownloadPopover" size="sm" color="light" class="rounded-md !text-gray-700">
             <Fa :icon="['fal', 'download']" class="mr-1"></Fa> Download
           </Button>

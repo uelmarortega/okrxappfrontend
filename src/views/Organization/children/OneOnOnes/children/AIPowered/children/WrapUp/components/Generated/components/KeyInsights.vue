@@ -1,10 +1,25 @@
 <template>
-  <!-- Overview -->
   <div>
-    <div class="items-center mb-3">
+    <div class="flex items-center mb-3">
       <div class="mr-auto">
         <div class="flex items-center font-semibold">
           <Fa :icon="['fal', 'wand-sparkles']" class="text-primary mr-3 animate-pulse" /> Key Insights
+        </div>
+      </div>
+
+      <!-- Edit and Action Buttons -->
+      <div v-if="oneOnOneUser">
+        <Button v-if="!isEditing" @click="startEditing" size="xs" color="light" class="rounded-md">
+          <Fa :icon="['fal', 'pen']" class="mr-1"></Fa> Edit
+        </Button>
+        <div v-if="isEditing" class="flex space-x-2">
+          <Button @click="cancelEdit" size="xs" color="light" class="rounded-md">Cancel</Button>
+          <Button @click="saveEdit" :disabled="!isChanged" size="xs" color="default" class="rounded-md">
+            <span class="inline-flex items-center">
+              Save
+              <Spinner v-if="isSaving" class="ml-1" size="3" />
+            </span>
+          </Button>
         </div>
       </div>
     </div>
@@ -30,8 +45,10 @@
 
     <ol v-else class="list-disc mt-1 mb-5">
       <!-- Display 'Performance', 'Morale', and 'Additional Information' for non-members -->
-      <div class="mb-3" v-for="sectionKey in ['performance', 'morale', 'okrx_scoreboard_insights', 'additional_information']" :key="sectionKey">
-        <div class="font-semibold">{{ capitalize(sectionKey) }}:</div>
+      <div class="mb-3"
+        v-for="sectionKey in ['performance', 'morale', 'okrx_scoreboard_insights', 'additional_information']"
+        :key="sectionKey">
+        <div class="font-bold">{{ capitalize(sectionKey) }}:</div>
         <ol class="list-disc pl-10" v-if="!isEditing">
           <li v-for="(item, index) in keyInsight[sectionKey]" :key="index">
             {{ item }}
