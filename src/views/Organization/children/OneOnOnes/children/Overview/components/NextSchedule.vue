@@ -155,9 +155,10 @@ function handlePreMeetingInsights() {
   //they should be redirected to currrent insights
   oneOnOneStore().setCurrentDate(timerStore().date)
   //strictly redirect to insights if generated ElSE to last steps
-  if (currentSession.value?.meta?.pre_meeting_insight_status) {
+  setTimeout(() => {
     router.push({ name: 'one_on_one.ai_powered.insights' });
-  }
+  }, 100)
+
 }
 
 function handlePostMeetingInsights() {
@@ -167,7 +168,9 @@ function handlePostMeetingInsights() {
   //and navigate to overview -> select existing post-insights generated
   //they should be redirected to currrent post insights
   oneOnOneStore().setCurrentDate(timerStore().date)
-  router.push({ name: 'one_on_one.ai_powered.wrap_up' });
+  setTimeout(() => {
+    router.push({ name: 'one_on_one.ai_powered.wrap_up' });
+  }, 100)
 }
 
 </script>
