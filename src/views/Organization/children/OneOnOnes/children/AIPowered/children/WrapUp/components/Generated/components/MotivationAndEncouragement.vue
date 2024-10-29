@@ -29,8 +29,17 @@
       <div v-if="isEditing" class="text-base">
         <Textarea rows="2" debounce="500" v-model="form.content[singleData]" autoResize />
       </div>
-      <div v-else class="text-base whitespace-pre-wrap">
-        {{ motivationAndEncouragement }}
+
+      <div v-else
+        class="text-base whitespace-pre-wrap text-white dynamic-background bg-gradient-to-r from-blue-400 to-blue-700 rounded-md p-4"
+        @mousemove="handleMouseMove" @mouseleave="resetBackground">
+
+        <div class="flex justify-center">
+          <LottieAnimation class="mb-10 !w-[300px]" path="/json/ai_powered/recognition.json" :loop="true"
+            :autoplay="true" />
+        </div>
+
+        <div class="px-4 pb-2">{{ motivationAndEncouragement }}</div>
       </div>
     </div>
   </div>
@@ -56,6 +65,7 @@ import { aiInsightStore } from '@/stores/ai/ai_insight';
 
 // components
 import Textarea from '@/components/atomic-design/atoms/Textarea.vue';
+import LottieAnimation from '@/components/atomic-design/atoms/LottieAnimation.vue'
 
 const props = defineProps({
   oneOnOne: {
@@ -138,4 +148,33 @@ function saveEdit() {
       });
   }
 }
+
+// Mouse hover functions for dynamic background
+function handleMouseMove(event: MouseEvent) {
+  const { offsetX, offsetY, target } = event;
+  const targetElement = target as HTMLElement;
+  const width = targetElement.offsetWidth;
+  const height = targetElement.offsetHeight;
+
+  const xPercent = (offsetX / width) * 100;
+  const yPercent = (offsetY / height) * 100;
+
+  targetElement.style.backgroundPosition = `${xPercent}% ${yPercent}%`;
+  targetElement.style.backgroundSize = '200% 200%'; // Enlarges the background for the hover effect
+}
+
+function resetBackground(event: MouseEvent) {
+  const targetElement = event.target as HTMLElement;
+  targetElement.style.backgroundPosition = 'center';
+  targetElement.style.backgroundSize = '100% 100%'; // Resets the background size
+}
 </script>
+
+
+<style lang="scss" scoped>
+.dynamic-background {
+  background-position: center;
+  background-size: 100% 100%;
+  transition: background-position 0.3s ease, background-size 0.3s ease;
+}
+</style>
