@@ -53,7 +53,6 @@ import Model from '@/enum/modules/Model'
 
 // stores
 import { sessionStore } from '@/stores/session/session'
-import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 import { scheduleStore } from '@/stores/schedule/schedule';
 import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user';
 import { authStore } from '@/stores/auth';
@@ -86,11 +85,14 @@ const reviewMonthYear = computed(() => {
     ? format(nextSchedule.value, "MMM yy")
     : "";
 });
+
+// change oneOnOneStore().currentDate to timerStore() to always show the next or upcoming not from dynamically change date from 1:1
 const currentSession = computed(() =>
   sessionStore().entries.find(
-    (i) => i.sessionable_id === props.oneOnOne.one_on_one_id && i.sessionable_type === Model.OneOnOne && i.session_date === format(oneOnOneStore().currentDate, 'yyyy-MM-dd')
+    (i) => i.sessionable_id === props.oneOnOne.one_on_one_id && i.sessionable_type === Model.OneOnOne && i.session_date === format(timerStore().date, 'yyyy-MM-dd')
   )
 )
+
 const nextSchedule = computed(() => schedule.value ? getNextSchedule(schedule.value) : null)
 const isToday = computed(() => nextSchedule.value ? isSameDay(timerStore().date, nextSchedule.value) : false)
 
