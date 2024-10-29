@@ -154,11 +154,9 @@ function handlePreMeetingInsights() {
   //and navigate to overview -> select existing pre-insights generated
   //they should be redirected to currrent insights
   oneOnOneStore().setCurrentDate(timerStore().date)
-  if (isToday.value) {
-    //strictly redirect to insights if generated ElSE to last steps
-    if (currentSession.value?.meta?.pre_meeting_insight_status) {
-      router.push({ name: 'one_on_one.ai_powered.insights' });
-    }
+  //strictly redirect to insights if generated ElSE to last steps
+  if (currentSession.value?.meta?.pre_meeting_insight_status) {
+    router.push({ name: 'one_on_one.ai_powered.insights' });
   }
 }
 
