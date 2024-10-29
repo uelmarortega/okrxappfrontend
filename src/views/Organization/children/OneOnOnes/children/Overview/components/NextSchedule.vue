@@ -22,17 +22,17 @@
             Start Check-in
             <Fa class="ml-2 text-md" :icon="['fal', 'arrow-right']" />
           </button>
-          <router-link v-else-if="currentSession?.pmi_status === 'completed'"
-            :to="{ name: 'one_on_one.ai_powered.wrap_up' }" type="button"
+          <button v-else-if="currentSession?.pmi_status === 'completed'" @click="handlePostMeetingInsights"
+            type="button"
             class="px-4 py-2 text-md font-medium text-center inline-flex items-center border bg-blue text-white hover:bg-white hover:text-primary !border-white rounded-lg focus:ring-4 focus:outline-none focus:ring-blue-300">
             View Post-Meeting Insights
             <Fa class="ml-2 text-md" :icon="['fal', 'arrow-right']" />
-          </router-link>
-          <router-link v-else :to="{ name: 'one_on_one.ai_powered.insights' }" type="button"
+          </button>
+          <button v-else @click="handlePreMeetingInsights" type="button"
             class="px-4 py-2 text-md font-medium text-center inline-flex items-center border bg-blue text-white hover:bg-white hover:text-primary !border-white rounded-lg focus:ring-4 focus:outline-none focus:ring-blue-300">
             View Pre-Meeting Insights
             <Fa class="ml-2 text-md" :icon="['fal', 'arrow-right']" />
-          </router-link>
+          </button>
         </div>
       </div>
     </div>
@@ -57,6 +57,7 @@ import { scheduleStore } from '@/stores/schedule/schedule';
 import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user';
 import { authStore } from '@/stores/auth';
 import { timerStore } from '@/stores/timer';
+import { oneOnOneStore } from '@/stores/one_on_one/one_on_one';
 
 // atomic components
 import TimeSchedule from '@/components/atomic-design/atoms/TimeSchedule.vue'
@@ -98,6 +99,11 @@ const isToday = computed(() => nextSchedule.value ? isSameDay(timerStore().date,
 
 // functions
 const handleCheckIn = () => {
+
+  //making sure that each check-in is based from currentDate in timerStore
+  //not overriding the currentDate in 1:1 store
+  oneOnOneStore().setCurrentDate(timerStore().date)
+
   if (isToday.value) {
     //strictly redirect to insights if generated ElSE to last steps
     if (currentSession.value?.meta?.pre_meeting_insight_status) {
@@ -140,4 +146,28 @@ const handleCheckIn = () => {
     })
   }
 }
+
+function handlePreMeetingInsights() {
+
+  //making sure that no old session date fetch
+  //due to user casually visit the old session date
+  //and navigate to overview -> select existing pre-insights generated
+  //they should be redirected to currrent insights
+  oneOnOneStore().setCurrentDate(timerStore().date)
+  //strictly redirect to insights if generated ElSE to last steps
+  if (currentSession.value?.meta?.pre_meeting_insight_status) {
+    router.push({ name: 'one_on_one.ai_powered.insights' });
+  }
+}
+
+function handlePostMeetingInsights() {
+
+  //making sure that no old session date fetch
+  //due to user casually visit the old session date
+  //and navigate to overview -> select existing post-insights generated
+  //they should be redirected to currrent post insights
+  oneOnOneStore().setCurrentDate(timerStore().date)
+  router.push({ name: 'one_on_one.ai_powered.wrap_up' });
+}
+
 </script>
