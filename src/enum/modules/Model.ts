@@ -7,6 +7,7 @@ enum Model {
   User = 'user',
   Okrx = 'okrx',
   TaskPriority = 'task_priority',
+  CopilotSession = 'copilot_session',
 }
 
 export default Model
