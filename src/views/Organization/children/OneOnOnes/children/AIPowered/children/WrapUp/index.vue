@@ -105,7 +105,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed, type PropType, onMounted } from 'vue'
+import { ref, computed, type PropType, onMounted, watch } from 'vue'
 import { format } from 'date-fns'
 import { useRouter } from 'vue-router'
 import { Spinner } from 'flowbite-vue'
@@ -177,6 +177,10 @@ const userLeader = computed(() =>
   userStore().entries.find((entry: any) => entry.user_id === leader.value?.user_id)
 )
 
+const authUser = authOneOnOneUser.value;
+const isMemberRole = authUser?.role === OneOnOneUserRole.Member;
+const isLeaderRole = authUser?.role === OneOnOneUserRole.Leader;
+
 const timeSlot = computed(() => {
   var startTime = GetZonedTimeToUtc(props.oneOnOne?.schedule, props.oneOnOne?.schedule?.start_time)
   return format(startTime, 'h:mm a')
@@ -194,11 +198,7 @@ function generateAIInsights() {
     })
 }
 
-onMounted(async () => {
-  const authUser = authOneOnOneUser.value;
-  const isMemberRole = authUser?.role === OneOnOneUserRole.Member;
-  const isLeaderRole = authUser?.role === OneOnOneUserRole.Leader;
-
+const checkSession = async () => {
   try {
     await sessionStore().listen(props.oneOnOne.one_on_one_id, Model.OneOnOne);
 
@@ -217,15 +217,30 @@ onMounted(async () => {
         router.push({ name: 'one_on_one.ai_powered.insights' });
       }
     }
-    // strictly redirected to its own session if hard refresh
-    if (props.session && props.session.pmi_status === 'completed') {
-      router.push({ name: 'one_on_one.ai_powered.wrap_up', params: { one_on_one_id: props.session.sessionable_id }, query: { session_date: props.session.session_date } })
-    }
 
+    // If session is completed, redirect to wrap-up
+    if (props.session && props.session.pmi_status === 'completed') {
+      router.push({
+        name: 'one_on_one.ai_powered.wrap_up',
+        params: { one_on_one_id: props.session.sessionable_id },
+        query: { session_date: props.session.session_date }
+      });
+    }
   } catch (error) {
     console.error("Failed to listen to session:", error);
   }
-})
+};
 
+onMounted(async () => {
+  await checkSession();
+});
 
+watch(
+  () => props.session,
+  async (newSession) => {
+    if (newSession) {
+      await checkSession();
+    }
+  }
+);
 </script>
