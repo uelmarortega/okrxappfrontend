@@ -219,11 +219,17 @@ function generateAIInsights() {
     })
 }
 
-onMounted(() => {
-  sessionStore().listen(props.oneOnOne.one_on_one_id, Model.OneOnOne)
+onMounted(async () => {
+  const authUser = authOneOnOneUser.value;
+  const isMemberRole = authUser?.role === OneOnOneUserRole.Member;
 
-  if (!props.session && authOneOnOneUser.value?.role == OneOnOneUserRole.Member) {
+  await sessionStore().listen(props.oneOnOne.one_on_one_id, Model.OneOnOne)
+
+  if (!props.session && isMemberRole) {
     router.push({ name: 'one_on_one.ai_powered.check_in' })
+  } else if (props.session.pmi_status === null && isMemberRole) {
+    //if incase user manually navigate to wrap-up without post meeting insights generated
+    router.push({ name: 'one_on_one.ai_powered.insights' })
   }
 })
 
