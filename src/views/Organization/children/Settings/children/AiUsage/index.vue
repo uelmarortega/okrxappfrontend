@@ -64,7 +64,6 @@ import Table from '@/components/atomic-design/molecules/Table.vue'
 // relative components
 import Usage from './components/Usage.vue'
 import { aiUsageStore } from '@/stores/ai/ai_usage';
-import useReadable from '@/composables/utils/useReadable';
 import useFloat from '@/composables/utils/useFloat';
 
 const fm = new FormatMoney({
