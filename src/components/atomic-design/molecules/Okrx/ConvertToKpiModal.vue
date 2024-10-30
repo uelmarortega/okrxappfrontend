@@ -67,7 +67,7 @@ const modal = ref<typeof Modal>()
 const includeXfactors = ref(false)
 const form = new Form({
   convert_xfactors_to_kpi: false,
-  okrxable_type: props.okrx.okrxable_type === 'huddle' ? 'huddle_kpi' : 'user_kpi',
+  okrxable_type: props.okrx.okrxable_type === 'huddle' ? 'huddle-kpi' : 'user-kpi',
   eager_loads: ['kpiDetail', 'okrxEntries', 'okrxWaypoints']
 })
 
