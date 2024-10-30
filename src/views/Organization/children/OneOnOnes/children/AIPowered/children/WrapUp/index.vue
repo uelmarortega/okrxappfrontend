@@ -205,7 +205,6 @@ onMounted(async () => {
     // If no session exists, redirect based on user role
     if (!props.session) {
       if (isMemberRole) {
-        console.log("")
         router.push({ name: 'one_on_one.ai_powered.check_in' });
       } else if (isLeaderRole) {
         router.push({ name: 'one_on_one.ai_powered.insights' });
