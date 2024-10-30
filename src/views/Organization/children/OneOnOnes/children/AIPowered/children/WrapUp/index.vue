@@ -205,6 +205,7 @@ onMounted(async () => {
     // If no session exists, redirect based on user role
     if (!props.session) {
       if (isMemberRole) {
+        console.log("")
         router.push({ name: 'one_on_one.ai_powered.check_in' });
       } else if (isLeaderRole) {
         router.push({ name: 'one_on_one.ai_powered.insights' });
@@ -217,6 +218,11 @@ onMounted(async () => {
         router.push({ name: 'one_on_one.ai_powered.insights' });
       }
     }
+    // strictly redirected to its own session if hard refresh
+    if (props.session && props.session.pmi_status === 'completed') {
+      router.push({ name: 'one_on_one.ai_powered.wrap_up', params: { one_on_one_id: props.session.sessionable_id }, query: { session_date: props.session.session_date } })
+    }
+
   } catch (error) {
     console.error("Failed to listen to session:", error);
   }
