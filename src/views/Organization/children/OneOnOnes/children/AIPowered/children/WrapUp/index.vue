@@ -101,27 +101,6 @@
       </div>
     </div>
   </div>
-
-  <!-- session not yet started, or the team-member has not yet the clicked the CHECK-IN button -->
-  <div v-else>
-    <div class="text-center absolute-center">
-      <div class="flex justify-center">
-        <LottieAnimation class="mb-10" path="/json/ai_powered/waiting-for-check-in.json" :loop="true"
-          :autoplay="true" />
-      </div>
-      <div class="text-[30px] font-bold mb-3">Waiting for Team Member Check-in</div>
-      <div class="text-md mb-5">
-        Please wait for the Team Member to start the Check-in. You may send a reminder if needed.
-      </div>
-      <div>
-        <!-- reload page button -->
-        <button @click="reload"
-          class="px-5 py-3 text-md font-medium text-center inline-flex items-center rounded-lg bg-primary text-white hover:bg-blue-800">
-          <Fa class="mr-2 text-md" :icon="['fal', 'arrow-rotate-left']" />Reload Page
-        </button>
-      </div>
-    </div>
-  </div>
 </template>
 
 <script setup lang="ts">
@@ -203,10 +182,6 @@ const timeSlot = computed(() => {
   return format(startTime, 'h:mm a')
 })
 
-// functions
-function reload() {
-  location.reload()
-}
 function generateAIInsights() {
   isRequestingToGenerate.value = true
   aiInsightStore().generateAiInsights(props.session?.session_id as number, 'session', true)
@@ -222,14 +197,28 @@ function generateAIInsights() {
 onMounted(async () => {
   const authUser = authOneOnOneUser.value;
   const isMemberRole = authUser?.role === OneOnOneUserRole.Member;
+  const isLeaderRole = authUser?.role === OneOnOneUserRole.Leader;
 
-  await sessionStore().listen(props.oneOnOne.one_on_one_id, Model.OneOnOne)
+  try {
+    await sessionStore().listen(props.oneOnOne.one_on_one_id, Model.OneOnOne);
 
-  if (!props.session && isMemberRole) {
-    router.push({ name: 'one_on_one.ai_powered.check_in' })
-  } else if (props.session.pmi_status === null && isMemberRole) {
-    //if incase user manually navigate to wrap-up without post meeting insights generated
-    router.push({ name: 'one_on_one.ai_powered.insights' })
+    // If no session exists, redirect based on user role
+    if (!props.session) {
+      if (isMemberRole) {
+        router.push({ name: 'one_on_one.ai_powered.check_in' });
+      } else if (isLeaderRole) {
+        router.push({ name: 'one_on_one.ai_powered.insights' });
+      }
+    }
+
+    // If session exists but pmi_status is null, redirect to insights
+    if (props.session && props.session.pmi_status === null) {
+      if (isLeaderRole || isMemberRole) {
+        router.push({ name: 'one_on_one.ai_powered.insights' });
+      }
+    }
+  } catch (error) {
+    console.error("Failed to listen to session:", error);
   }
 })
 
