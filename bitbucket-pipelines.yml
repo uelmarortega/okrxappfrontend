@@ -4,8 +4,6 @@ definitions:
   steps:
     - step: &test
         name: Test
-        caches:
-          - node
         script:
           - cp .npmrc.pipeline .npmrc
           - npm i
@@ -44,7 +42,7 @@ pipelines:
               variables:
                 AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID # Optional if already defined in the context or OIDC used.
                 AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY # Optional if already defined in the context or OIDC used.
-                AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION # Optional if already defined in the context or OIDC used.
+                AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION # Optional if already defined in the context or OIDC used. 
                 S3_BUCKET: 'dev.okrx.app'
                 ACL: "public-read"
                 LOCAL_PATH: "dist"
