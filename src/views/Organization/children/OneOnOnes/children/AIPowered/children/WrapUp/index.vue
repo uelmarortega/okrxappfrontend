@@ -217,6 +217,11 @@ onMounted(async () => {
         router.push({ name: 'one_on_one.ai_powered.insights' });
       }
     }
+    // strictly redirected to its own session if hard refresh
+    if (props.session && props.session.pmi_status === 'completed') {
+      router.push({ name: 'one_on_one.ai_powered.wrap_up', params: { one_on_one_id: props.session.sessionable_id }, query: { session_date: props.session.session_date } })
+    }
+
   } catch (error) {
     console.error("Failed to listen to session:", error);
   }
