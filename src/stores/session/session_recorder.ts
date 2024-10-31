@@ -156,65 +156,82 @@ export const sessionRecorderStore = defineStore('session_recorder', () => {
     return new Promise<MediaStream>((resolve, reject) => {
       navigator.mediaDevices
         .getDisplayMedia({
-          video: true,
-          audio: true
+          audio: true,
+          video: {
+            frameRate: {
+              max: 30
+            }
+          }
         })
         .then((_stream) => {
-          // Assume mediaStream is your MediaStream object
-          const videoTrack = _stream.getVideoTracks()[0]
-
           // Get the settings of the video track
-          const settings = videoTrack.getSettings()
-
-          // initialize VideoStreamMerger
-          // @ts-ignore
-          videoStreamMerger.value = new VideoStreamMerger({
-            width: settings.width || 0,
-            height: settings.height || 0
-          })
-
-          // add stream
-          videoStreamMerger.value.addStream(_stream, {
-            x: 0,
-            y: 0,
-            width: settings.width,
-            height: settings.height
-          })
-
-          videoStreamMerger.value.start()
-
-          stream.value = _stream
-          resolve(_stream)
-
-          // detect screenshare ended
-          _stream.getVideoTracks()[0].onended = () => {
-            stopRecording()
+          const settings = {
+            height: 0,
+            width: 0
           }
 
-          mergeCurrentUserAudio()
+          const video_element = document.createElement('video')
+          video_element.srcObject = _stream
+          video_element.play()
 
-          // merge remote stream audio
-          videoRoomStore().webrtc?.remoteFeeds.map((remote_feed) => {
-            if (remote_feed.type == RemoteFeedType.Audio && remote_feed.stream) {
-              const _stream = remote_feed.stream.clone()
-              console.log(
-                'merge remote audio1 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++',
-                _stream
-              )
-              videoStreamMerger.value.addStream(_stream, {})
-            }
-          })
+          video_element.addEventListener('loadedmetadata', () => {
+            settings.height = video_element.videoHeight
+            settings.width = video_element.videoWidth
 
-          videoRoomStore().webrtc?.on('audioAvailable', (remote_feed: RemoteFeed) => {
-            console.log(remote_feed)
-            if (remote_feed.type == RemoteFeedType.Audio && remote_feed.stream) {
-              const _stream = remote_feed.stream.clone()
-              console.log(
-                'merge remote audio1 =============================================================================================================================================',
-                _stream
-              )
-              videoStreamMerger.value.addStream(_stream, {})
+            video_element.srcObject = null
+            video_element.pause()
+            video_element.load()
+
+            // initialize VideoStreamMerger
+            // @ts-ignore
+            videoStreamMerger.value = new VideoStreamMerger({
+              width: settings.width,
+              height: settings.height
+            })
+
+            // add stream
+            videoStreamMerger.value.addStream(_stream, {
+              x: 0,
+              y: 0,
+              width: settings.width,
+              height: settings.height
+            })
+
+            videoStreamMerger.value.start()
+
+            stream.value = _stream
+            resolve(_stream)
+
+            // detect screenshare ended
+            _stream.getVideoTracks()[0].onended = () => {
+              stopRecording()
             }
+
+            mergeCurrentUserAudio()
+
+            // merge remote stream audio
+            videoRoomStore().webrtc?.remoteFeeds.map((remote_feed) => {
+              if (remote_feed.type == RemoteFeedType.Audio && remote_feed.stream) {
+                const _stream = remote_feed.stream.clone()
+                console.log(
+                  'merge remote audio1 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++',
+                  _stream
+                )
+                videoStreamMerger.value.addStream(_stream, {})
+              }
+            })
+
+            videoRoomStore().webrtc?.on('audioAvailable', (remote_feed: RemoteFeed) => {
+              console.log(remote_feed)
+              if (remote_feed.type == RemoteFeedType.Audio && remote_feed.stream) {
+                const _stream = remote_feed.stream.clone()
+                console.log(
+                  'merge remote audio1 =============================================================================================================================================',
+                  _stream
+                )
+                videoStreamMerger.value.addStream(_stream, {})
+              }
+            })
           })
         })
         .catch(() => {

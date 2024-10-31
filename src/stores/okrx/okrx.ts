@@ -130,9 +130,9 @@ export const okrxStore = defineStore('okrx', () => {
   ) => {
     return new Promise((resolve, reject) => {
       crud.patch(id, form, abort_controller, immediate)
-      .then((data) => {
-        resolve(data)
-        const okrx = data as Okrx
+        .then((data) => {
+          resolve(data)
+          const okrx = data as Okrx
 
         if (okrx.status == Status.Active && ! isKpi(okrx.okrx_id)) {
           okrxTrendStore().fetch([okrx.okrx_id], true)
@@ -141,16 +141,16 @@ export const okrxStore = defineStore('okrx', () => {
       .catch((error) => {
         reject(error)
 
-        if (error.response?.status == 403) {
-          Swal.fire({
-            icon: 'warning',
-            title: 'You need permission to do this update.',
-            reverseButtons: true,
-            confirmButtonText: 'Okay',
-            cancelButtonText: 'Close'
-          })
-        }
-      })
+          if (error.response?.status == 403) {
+            Swal.fire({
+              icon: 'warning',
+              title: 'You need permission to do this update.',
+              reverseButtons: true,
+              confirmButtonText: 'Okay',
+              cancelButtonText: 'Close'
+            })
+          }
+        })
     })
   }
 
@@ -162,33 +162,33 @@ export const okrxStore = defineStore('okrx', () => {
   ) => {
     return new Promise((resolve, reject) => {
       crud.delete(id, params, abort_controller, immediate)
-      .then(resolve)
-      .catch((error) => {
-        reject(error)
+        .then(resolve)
+        .catch((error) => {
+          reject(error)
 
-        if (error.response?.status == 403) {
-          Swal.fire({
-            icon: 'warning',
-            title: 'You need permission to do this action.',
-            reverseButtons: true,
-            confirmButtonText: 'Okay',
-            cancelButtonText: 'Close'
-          })
-        }
-      })
+          if (error.response?.status == 403) {
+            Swal.fire({
+              icon: 'warning',
+              title: 'You need permission to do this action.',
+              reverseButtons: true,
+              confirmButtonText: 'Okay',
+              cancelButtonText: 'Close'
+            })
+          }
+        })
     })
   }
 
   /**
    * Validate Access Permission
    */
-  const validateAccess = (okrx_id: number, params: object|null = null) => {
+  const validateAccess = (okrx_id: number, params: object | null = null) => {
     return new Promise((resolve, reject) => {
       axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/okrxs/${okrx_id}/validate_access`, { params })
-      .then(({data}) => {
-        resolve(data)
-      })
-      .catch(reject)
+        .then(({ data }) => {
+          resolve(data)
+        })
+        .catch(reject)
     })
   }
 
