@@ -150,6 +150,7 @@ import {
   faBullseyeArrow,
   faComments,
   faMemoPad,
+  faClockRotateLeft,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -534,6 +535,7 @@ library.add(
   faBullseyeArrow,
   faComments,
   faMemoPad,
+  faClockRotateLeft,
   faPaperclipSolid,
 )
 
