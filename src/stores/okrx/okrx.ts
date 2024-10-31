@@ -200,11 +200,11 @@ export const okrxStore = defineStore('okrx', () => {
 
     switch (okrxable_type) {
       case 'huddle':
-      case 'huddle_kpi':
+      case 'huddle-kpi':
         channel_name += `huddles.${okrxable_id}.okrxs`
         break
       case 'user':
-      case 'user_kpi':
+      case 'user-kpi':
         channel_name += `users.${okrxable_id}.okrxs`
         break
     }
@@ -251,7 +251,7 @@ export const okrxStore = defineStore('okrx', () => {
 
     const okrx = crud.entries.value.find((okrx: Okrx) => okrx.okrx_id === okrx_id)
 
-    return okrx && ['user_kpi', 'huddle_kpi'].includes(okrx.okrxable_type)
+    return okrx && ['user-kpi', 'huddle-kpi'].includes(okrx.okrxable_type)
   }
 
   return {

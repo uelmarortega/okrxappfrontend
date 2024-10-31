@@ -12,8 +12,8 @@
             :class="{ 'text-primary': form.current_view == 'table' }">
             <Fa :icon="['fal', 'table']"></Fa>
           </button>
-          <button v-tippy="'Graph View'" class="p-0 px-1" @click="updateCurrentView('graph')"
-            :class="{ 'text-primary': form.current_view == 'graph' }">
+          <button v-tippy="'Graph View'" class="p-0 px-1" @click="updateCurrentView('chart')"
+            :class="{ 'text-primary': form.current_view == 'chart' }">
             <Fa :icon="['fal', 'chart-line']"></Fa>
           </button>
         </div>
