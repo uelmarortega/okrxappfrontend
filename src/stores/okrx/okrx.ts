@@ -184,7 +184,7 @@ export const okrxStore = defineStore('okrx', () => {
    */
   const validateAccess = (okrx_id: number, params: object | null = null) => {
     return new Promise((resolve, reject) => {
-      axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/okrxs/${okrx_id}/validate_access`, { params })
+      axios.get(`${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/okrxs/${okrx_id}/validate_access`, { params })
         .then(({ data }) => {
           resolve(data)
         })
