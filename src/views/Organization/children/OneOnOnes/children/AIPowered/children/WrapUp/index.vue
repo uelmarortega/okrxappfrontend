@@ -105,7 +105,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed, type PropType, onMounted, watch, watchEffect } from 'vue'
+import { ref, computed, type PropType, onMounted } from 'vue'
 import { format } from 'date-fns'
 import { useRouter } from 'vue-router'
 import { Spinner } from 'flowbite-vue'
