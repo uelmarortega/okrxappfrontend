@@ -40,7 +40,6 @@
 // npm dependencies
 import { ref, computed, type PropType } from 'vue';
 import { Button, Spinner } from 'flowbite-vue';
-import { useRoute } from 'vue-router'
 
 // enums
 import AiInsightType from '@/enum/modules/ai/AiInsightType';

@@ -1,5 +1,6 @@
 <template>
-  <div class="flex flex-col" v-if="session">
+  <!-- <pre>{{ currentSession }}</pre> -->
+  <div class="flex flex-col" v-if="currentSession">
 
     <div class="flex items-center p-4 border-b">
       <div class="text-lg mr-auto"> Post-meeting Insights</div>
@@ -7,11 +8,11 @@
 
     <div class="gap-4 grid grid-cols-12 flex-1">
       <div class="w-full h-full flex flex-col"
-        :class="session.meta?.pre_meeting_insight_status ? 'col-span-6 border-r' : 'col-span-12'">
+        :class="currentSession.meta?.pre_meeting_insight_status ? 'col-span-6 border-r' : 'col-span-12'">
 
 
         <!-- added changes to display this section only if insight status is completed -->
-        <div class="mt-4 pl-4" v-if="session.meta?.pre_meeting_insight_status">
+        <div class="mt-4 pl-4" v-if="currentSession.meta?.pre_meeting_insight_status">
           <div class="line-nav flex border-b">
             <div class="nav-item px-3 py-2 cursor-pointer"
               :class="view == 'recap' ? 'active text-primary border-b-2 border-primary' : 'text-gray-500'"
@@ -32,7 +33,7 @@
 
 
       <!-- ai insights -->
-      <div v-if="session.meta?.pre_meeting_insight_status" class="w-full h-full col-span-6 relative">
+      <div v-if="currentSession.meta?.pre_meeting_insight_status" class="w-full h-full col-span-6 relative">
         <PerfectScrollbar v-if="preMeetingInsightStatus == 'completed'" ref="scrollable"
           class="!absolute h-full w-full">
           <div class="p-4">
@@ -59,15 +60,16 @@
 
                 <!-- we'll add download button here -->
               </div>
-              <!-- we use session date here not the 1:1 current date -->
+              <!-- we use currentSession date here not the 1:1 current date -->
               <span class="text-primary font-semibold text-base bg-blue-100 p-1 px-2 rounded" v-if="oneOnOne?.schedule">
-                {{ useDateFormatter().formatDate(session?.session_date, 'EEEE, dd MMM yyyy') + ` | ${timeSlot}` }}
+                {{ useDateFormatter().formatDate(currentSession?.session_date, 'EEEE, dd MMM yyyy') + ` | ${timeSlot}`
+                }}
               </span>
             </div>
 
 
             <!-- generated insights -->
-            <Generated :one-on-one="oneOnOne" :session="session" />
+            <Generated :one-on-one="oneOnOne" :session="currentSession" />
 
           </div>
         </PerfectScrollbar>
@@ -105,7 +107,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed, type PropType, onMounted, watch } from 'vue'
+import { ref, computed, type PropType, onMounted } from 'vue'
 import { format } from 'date-fns'
 import { useRouter } from 'vue-router'
 import { Spinner } from 'flowbite-vue'
@@ -130,6 +132,7 @@ import { userStore } from '@/stores/user'
 import { sessionStore } from '@/stores/session/session'
 import { authStore } from '@/stores/auth'
 import { aiInsightStore } from '@/stores/ai/ai_insight'
+import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 
 // common components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
@@ -154,14 +157,18 @@ const props = defineProps({
 })
 
 const router = useRouter()
-
 // refs
 const view = ref('recap')
-
 const isRequestingToGenerate = ref(false)
 
 // computed
-const preMeetingInsightStatus = computed(() => props.session?.meta?.pre_meeting_insight_status)
+
+const currentSession = computed(() =>
+  sessionStore().entries.find(
+    (i) => i.sessionable_id === props.oneOnOne.one_on_one_id && i.sessionable_type === Model.OneOnOne && i.session_date === format(oneOnOneStore().currentDate, 'yyyy-MM-dd')
+  )
+)
+const preMeetingInsightStatus = computed(() => currentSession.value?.meta?.pre_meeting_insight_status)
 const oneOnOneUsers = computed(() =>
   oneOnOneUserStore().entries.filter(
     (entry: OneOnOneUser) => entry.one_on_one_id === props.oneOnOne.one_on_one_id
@@ -188,59 +195,45 @@ const timeSlot = computed(() => {
 
 function generateAIInsights() {
   isRequestingToGenerate.value = true
-  aiInsightStore().generateAiInsights(props.session?.session_id as number, 'session', true)
+  aiInsightStore().generateAiInsights(currentSession.value?.session_id as number, 'session', true)
     .then(() => {
       // refresh session data
-      sessionStore().find(props.session?.session_id as number)
+      sessionStore().find(currentSession.value?.session_id as number)
         .then(() => {
           isRequestingToGenerate.value = true
         })
     })
 }
 
-const checkSession = async () => {
-  try {
-    await sessionStore().listen(props.oneOnOne.one_on_one_id, Model.OneOnOne);
+onMounted(() => {
 
-    // If no session exists, redirect based on user role
-    if (!props.session) {
-      if (isMemberRole) {
-        router.push({ name: 'one_on_one.ai_powered.check_in' });
-      } else if (isLeaderRole) {
-        router.push({ name: 'one_on_one.ai_powered.insights' });
-      }
-    }
+  sessionStore().listen(props.oneOnOne.one_on_one_id, Model.OneOnOne);
 
-    // If session exists but pmi_status is null, redirect to insights
-    if (props.session && props.session.pmi_status === null) {
-      if (isLeaderRole || isMemberRole) {
-        router.push({ name: 'one_on_one.ai_powered.insights' });
-      }
+  // If no session exists, redirect based on user role
+  if (!currentSession.value) {
+    if (isMemberRole) {
+      router.push({ name: 'one_on_one.ai_powered.check_in' });
+    } else if (isLeaderRole) {
+      router.push({ name: 'one_on_one.ai_powered.insights' });
     }
-
-    // If session is completed, redirect to wrap-up
-    if (props.session && props.session.pmi_status === 'completed') {
-      router.push({
-        name: 'one_on_one.ai_powered.wrap_up',
-        params: { one_on_one_id: props.session.sessionable_id },
-        query: { session_date: props.session.session_date }
-      });
-    }
-  } catch (error) {
-    console.error("Failed to listen to session:", error);
   }
-};
 
-onMounted(async () => {
-  await checkSession();
+  // If session exists but pmi_status is null, redirect to insights
+  if (currentSession.value && currentSession.value.pmi_status === null) {
+    if (isLeaderRole || isMemberRole) {
+      router.push({ name: 'one_on_one.ai_powered.insights' });
+    }
+  }
+
+  // If session is completed, redirect to wrap-up
+  if (currentSession.value && currentSession.value.pmi_status === 'completed') {
+    router.push({
+      name: 'one_on_one.ai_powered.wrap_up',
+      params: { one_on_one_id: currentSession.value.sessionable_id },
+      query: { session_date: currentSession.value.session_date }
+    });
+  }
+
 });
 
-watch(
-  () => props.session,
-  async (newSession) => {
-    if (newSession) {
-      await checkSession();
-    }
-  }
-);
 </script>
