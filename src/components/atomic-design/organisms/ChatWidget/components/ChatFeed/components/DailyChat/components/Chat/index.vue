@@ -10,7 +10,7 @@
             </div>
             <div class="flex justify-end">
               <div class="relative">
-                <div v-html="replyChat?.message" class="bg-gray-200 rounded message p-2 break-words max-w-sm"></div>
+                <div v-html="replyChat?.message" class="bg-gray-200 rounded message p-2 break-words max-w-xs"></div>
                 <div class="absolute rounded-b w-full h-5 left-0 top-full bg-gray-200"></div>
               </div>
             </div>
@@ -22,7 +22,7 @@
             </div>
             <div class="relative">
               <div v-html="chat.message"
-                class="bg-primary text-white p-3 rounded message mr-3 mb-1 break-words max-w-sm"></div>
+                class="bg-primary text-white p-3 rounded message mr-3 mb-1 break-words max-w-xs"></div>
               <div class="absolute -left-3 -bottom-2">
                 <EmojiReactions :chat="chat" />
               </div>
@@ -46,14 +46,14 @@
           </div>
           <div class="flex">
             <div class="relative">
-              <div v-html="replyChat?.message" class="bg-gray-200 rounded-t p-2 relative break-words max-w-sm"></div>
+              <div v-html="replyChat?.message" class="bg-gray-200 rounded-t p-2 relative break-words max-w-xs"></div>
               <div class="absolute rounded-b w-full h-5 left-0 top-full bg-gray-200"></div>
             </div>
           </div>
         </div>
         <div class="flex items-center">
           <div class="bg-white p-3 rounded message ml-3 mb-1">
-            <div v-html="chat.message" class="break-words max-w-sm"></div>
+            <div v-html="chat.message" class="break-words max-w-xs"></div>
             <div class="absolute -right-3">
               <EmojiReactions :chat="chat" />
             </div>
