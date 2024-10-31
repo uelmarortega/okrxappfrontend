@@ -198,6 +198,7 @@ export default {
           })
 
           okrxEntryStore().post(entryForm, this.waypointEntryAbortController)
+            .then((data) => okrxEntryStore().insert(data))
         } else {
           if (this.waypoint.entry_id) {
             okrxEntryStore().delete(this.waypoint.entry_id, null, this.waypointEntryAbortController, true)
@@ -231,6 +232,7 @@ export default {
             waypointForm.value = this.form.target_value
   
             okrxWaypointStore().post(waypointForm, this.abortController)
+              .then((data) => okrxWaypointStore().insert(data))
           }
         }
       }, 500)
