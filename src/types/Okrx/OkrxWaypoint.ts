@@ -1,7 +1,7 @@
 import type { DailyTarget } from './DailyTarget'
 
 type OkrxWaypoint = {
-  okrx_waypoint_id?: number
+  okrx_waypoint_id: number
   organization_id?: number
   okrx_id?: number
 

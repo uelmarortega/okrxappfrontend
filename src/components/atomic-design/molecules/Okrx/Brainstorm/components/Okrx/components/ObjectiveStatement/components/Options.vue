@@ -33,6 +33,12 @@
           </template>
           Transfer
         </list-group-item>
+        <list-group-item v-if="isAllowedToConvertToKpi()" @click="openConvertToKpiModal">
+          <template #prefix>
+            <Kpi :is-active="true" :absoluteCenter="false" width="12" />
+          </template>
+          Convert to KPI
+        </list-group-item>
         <list-group-item v-if="okrx.status !== Status.Retired && canGenerateXFactors" @click="generateXFactors">
           <template #prefix>
             <ChatGptIcon class="success success" isActive width="15" />
@@ -72,6 +78,7 @@
     <RestoreOkrxModal @restored="$emit('restored')" :okrx="okrx" ref="restoreOkrxModal" />
     <TransferModal ref="transferModal" :okrx="props.okrx" />
     <SendToParked :okrx="okrx" ref="sendToParked" /> 
+    <ConvertToKpiModal ref="convertToKpiModal" :okrx="okrx" />
   </div>
 </template>
 <script setup lang="ts">
@@ -99,6 +106,8 @@ import useFullNamePreview from '@/composables/utils/Okrx/Lag/useFullNamePreview'
 import TransferModal from './TransferModal.vue'
 import SendToParked from '@/components/atomic-design/molecules/Okrx/Brainstorm/components/Okrx/components/SendToParked.vue'
 import ParkingLot from '@/components/atomic-design/atoms/icons/macro/ParkingLot.vue'
+import Kpi from '@/components/atomic-design/atoms/icons/huddle/Kpi.vue'
+import ConvertToKpiModal from '@/components/atomic-design/molecules/Okrx/ConvertToKpiModal.vue'
 
 const props = defineProps({
   okrx: {
@@ -115,6 +124,7 @@ const okrxEditModal = ref<typeof OkrxEditModal>()
 const restoreOkrxModal = ref<typeof RestoreOkrxModal>()
 const transferModal = ref<typeof TransferModal>()
 const sendToParked = ref<typeof SendToParked>()
+const convertToKpiModal = ref<typeof ConvertToKpiModal>()
 
 // computed
 const isActive = computed(() => props.okrx.status === Status.Active)
@@ -131,6 +141,12 @@ function retire() {
 }
 function restore() {
   restoreOkrxModal.value?.show()
+}
+function openConvertToKpiModal() {
+  convertToKpiModal.value?.show()
+}
+function transferOkrx() {
+  transferModal.value?.show()
 }
 function remove() {
   Swal.fire({
@@ -190,8 +206,16 @@ function duplicateOkrx() {
   })
 }
 
-function transferOkrx() {
-  transferModal.value?.show()
+function isAllowedToConvertToKpi() {
+  if (props.okrx.status === Status.Retired || props.okrx.status === Status.Draft) {
+    return false
+  }
+
+  if (! ['user', 'huddle'].includes(props.okrx.okrxable_type)) {
+    return false
+  }
+
+  return true
 }
 
 defineExpose({

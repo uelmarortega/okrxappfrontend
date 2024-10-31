@@ -9,6 +9,7 @@ type Kpi = {
   current_value: string
   value_type: string
   current_view: string
+  show_total: boolean
   sort: number
 
   start_date: string

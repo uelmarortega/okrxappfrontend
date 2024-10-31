@@ -5,7 +5,8 @@
     xmlns:xlink="http://www.w3.org/1999/xlink"
     width="19"
     viewBox="0 0 19 19"
-    class="icon absolute-center"
+    class="icon"
+    :class="{'absolute-center' : absoluteCenter}"
   >
     <defs>
       <clipPath id="clip-path">
@@ -125,7 +126,8 @@
     width="19"
     height="19"
     viewBox="0 0 19 19"
-    class="icon absolute-center"
+    class="icon"
+    :class="{'absolute-center' : absoluteCenter}"
   >
     <defs>
       <clipPath id="clip-path">
@@ -242,6 +244,10 @@
 defineProps({
   isActive: {
     type: Boolean
+  },
+  absoluteCenter: {
+    type: Boolean,
+    default: true
   }
 })
 </script>
