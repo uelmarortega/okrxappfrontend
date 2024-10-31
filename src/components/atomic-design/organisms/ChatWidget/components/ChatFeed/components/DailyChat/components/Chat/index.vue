@@ -10,18 +10,19 @@
             </div>
             <div class="flex justify-end">
               <div class="relative">
-                <div v-html="replyChat?.message" class="bg-gray-200 rounded message p-2 break-words"></div>
+                <div v-html="replyChat?.message" class="bg-gray-200 rounded message p-2 break-words max-w-sm"></div>
                 <div class="absolute rounded-b w-full h-5 left-0 top-full bg-gray-200"></div>
               </div>
             </div>
           </div>
           <div class="flex items-center ">
             <div class="p-3 options relative flex items-center on-top-options">
-              <Emojis :chat="chat" :isLeftAlign="true" :isFirstChat="isFirstChat"/>
+              <Emojis :chat="chat" :isLeftAlign="true" :isFirstChat="isFirstChat" />
               <OptionsAlternate :chat="chat" />
             </div>
             <div class="relative">
-              <div v-html="chat.message" class="bg-primary text-white p-3 rounded message mr-3 mb-1 break-words"></div>
+              <div v-html="chat.message"
+                class="bg-primary text-white p-3 rounded message mr-3 mb-1 break-words max-w-sm"></div>
               <div class="absolute -left-3 -bottom-2">
                 <EmojiReactions :chat="chat" />
               </div>
@@ -45,20 +46,20 @@
           </div>
           <div class="flex">
             <div class="relative">
-              <div v-html="replyChat?.message" class="bg-gray-200 rounded-t p-2 relative break-words"></div>
+              <div v-html="replyChat?.message" class="bg-gray-200 rounded-t p-2 relative break-words max-w-sm"></div>
               <div class="absolute rounded-b w-full h-5 left-0 top-full bg-gray-200"></div>
             </div>
           </div>
         </div>
         <div class="flex items-center">
           <div class="bg-white p-3 rounded message ml-3 mb-1">
-            <div v-html="chat.message" class="break-words"></div>
+            <div v-html="chat.message" class="break-words max-w-sm"></div>
             <div class="absolute -right-3">
               <EmojiReactions :chat="chat" />
             </div>
           </div>
           <div class="p-3 options relative ">
-            <Emojis :chat="chat" class="on-top-options" :isLeftAlign="false" :isFirstChat="isFirstChat"/>
+            <Emojis :chat="chat" class="on-top-options" :isLeftAlign="false" :isFirstChat="isFirstChat" />
           </div>
         </div>
       </div>
@@ -182,7 +183,7 @@ watch(() => props.chat, () => {
   word-break: break-all;
 }
 
-.on-top-options{
+.on-top-options {
   z-index: 999;
 }
 </style>
