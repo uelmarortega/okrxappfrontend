@@ -105,7 +105,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed, type PropType, onMounted } from 'vue'
+import { ref, computed, type PropType, onMounted, watch } from 'vue'
 import { format } from 'date-fns'
 import { useRouter } from 'vue-router'
 import { Spinner } from 'flowbite-vue'
@@ -198,17 +198,8 @@ function generateAIInsights() {
     })
 }
 
-const checkSession = async () => {
+const checkSession = () => {
   try {
-    // If no session exists, redirect based on user role
-    if (!props.session) {
-      if (isMemberRole) {
-        router.push({ name: 'one_on_one.ai_powered.check_in' });
-      } else if (isLeaderRole) {
-        router.push({ name: 'one_on_one.ai_powered.insights' });
-      }
-    }
-
     // If session exists but pmi_status is null, redirect to insights
     if (props.session && props.session.pmi_status === null) {
       if (isLeaderRole || isMemberRole) {
@@ -225,14 +216,31 @@ const checkSession = async () => {
       });
     }
   } catch (error) {
-    console.error("Failed to listen to session:", error);
+    console.error("Failed to check session:", error);
   }
 };
 
 onMounted(async () => {
+  // Initialize session listening
   sessionStore().listen(props.oneOnOne.one_on_one_id, Model.OneOnOne);
-
-  await checkSession();
 });
+
+// Watch for when props.session is updated and ready
+watch(
+  () => props.session,
+  (newSession) => {
+    if (newSession) {
+      checkSession();
+    } else {
+      // If no session exists, redirect based on user role
+      if (isMemberRole) {
+        router.push({ name: 'one_on_one.ai_powered.check_in' });
+      } else if (isLeaderRole) {
+        router.push({ name: 'one_on_one.ai_powered.insights' });
+      }
+    }
+  },
+  { immediate: true }  // Run immediately if `props.session` is already loaded
+);
 
 </script>
