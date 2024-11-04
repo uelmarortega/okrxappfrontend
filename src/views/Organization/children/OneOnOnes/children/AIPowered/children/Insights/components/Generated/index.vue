@@ -1,30 +1,32 @@
 <template>
-  <div v-if="isLoaded">
-    <!-- Overview -->
-    <InsightOverview class="border-b py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights"
-      :oneOnOneUser="authOneOnOneUser" />
+  <div>
+    <div v-if="isLoaded">
+      <!-- Overview -->
+      <InsightOverview class="border-b py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights"
+        :oneOnOneUser="authOneOnOneUser" />
 
-    <!-- Emotional Reflection -->
-    <EmotionalReflection class="border-b py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
-      :oneOnOneUser="authOneOnOneUser" />
+      <!-- Emotional Reflection -->
+      <EmotionalReflection class="border-b py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
+        :oneOnOneUser="authOneOnOneUser" />
 
-    <!-- Non-Violent Comm.-->
-    <NvcGuide class="border-b py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
-      :oneOnOneUser="authOneOnOneUser" />
+      <!-- Non-Violent Comm.-->
+      <NvcGuide class="border-b py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
+        :oneOnOneUser="authOneOnOneUser" />
 
-    <!-- Individual OKRx Scoreboard.-->
-    <OkrxOverview class="border-b py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
-      :oneOnOneUser="authOneOnOneUser" />
+      <!-- Individual OKRx Scoreboard.-->
+      <OkrxOverview class="border-b py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
+        :oneOnOneUser="authOneOnOneUser" />
 
-    <!-- Key focus areas.-->
-    <KeyFocusAreas class="border-b py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
-      :oneOnOneUser="authOneOnOneUser" />
+      <!-- Key focus areas.-->
+      <KeyFocusAreas class="border-b py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
+        :oneOnOneUser="authOneOnOneUser" />
 
-    <!-- Suggested Discussion Topics & Questions.-->
-    <SuggestedDiscussionTopics class="py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
-      :oneOnOneUser="authOneOnOneUser" />
+      <!-- Suggested Discussion Topics & Questions.-->
+      <SuggestedDiscussionTopics class="py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
+        :oneOnOneUser="authOneOnOneUser" />
+    </div>
+    <LoaderPlaceholder v-else />
   </div>
-  <LoaderPlaceholder v-else />
 </template>
 
 <script setup lang="ts">
@@ -85,7 +87,7 @@ function fetch() {
 
 onMounted(async () => {
   await aiInsightStore().listen(props.session?.session_id, 'session')
-  
+
   fetch()
 })
 
