@@ -10,7 +10,9 @@
             </div>
             <div class="flex justify-end">
               <div class="relative">
-                <div v-html="replyChat?.message" class="bg-gray-200 rounded message p-2 break-words max-w-xs"></div>
+                <div v-html="replyChat?.message" class="text-base bg-gray-200 rounded message p-2 break-words"
+                  :class="route.name == 'huddle.main.okrxs' ? 'customMaxWidth' : 'max-w-xs'">
+                </div>
                 <div class="absolute rounded-b w-full h-5 left-0 top-full bg-gray-200"></div>
               </div>
             </div>
@@ -22,7 +24,8 @@
             </div>
             <div class="relative">
               <div v-html="chat.message"
-                class="bg-primary text-white p-3 rounded message mr-3 mb-1 break-words max-w-xs"></div>
+                class="text-base bg-primary text-white p-3 rounded message mr-3 mb-1 break-words"
+                :class="route.name == 'huddle.main.okrxs' ? 'customMaxWidth' : 'max-w-xs'"></div>
               <div class="absolute -left-3 -bottom-2">
                 <EmojiReactions :chat="chat" />
               </div>
@@ -46,14 +49,16 @@
           </div>
           <div class="flex">
             <div class="relative">
-              <div v-html="replyChat?.message" class="bg-gray-200 rounded-t p-2 relative break-words max-w-xs"></div>
+              <div v-html="replyChat?.message" class="text-base bg-gray-200 rounded-t p-2 relative break-words"
+                :class="route.name == 'huddle.main.okrxs' ? 'customMaxWidth' : 'max-w-xs'"></div>
               <div class="absolute rounded-b w-full h-5 left-0 top-full bg-gray-200"></div>
             </div>
           </div>
         </div>
         <div class="flex items-center">
           <div class="bg-white p-3 rounded message ml-3 mb-1">
-            <div v-html="chat.message" class="break-words max-w-xs"></div>
+            <div v-html="chat.message" class="text-base break-words"
+              :class="route.name == 'huddle.main.okrxs' ? 'customMaxWidth' : 'max-w-xs'"></div>
             <div class="absolute -right-3">
               <EmojiReactions :chat="chat" />
             </div>
@@ -69,6 +74,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { type PropType, computed, watch, ref, onMounted } from 'vue'
+import { useRoute } from 'vue-router'
 
 // types
 import type { Chat } from '@/types/Chat/Chat'
@@ -98,6 +104,7 @@ const props = defineProps({
 })
 
 const emits = defineEmits(['imgLoaded'])
+const route = useRoute()
 
 // states
 const chatItem = ref<HTMLElement>()
@@ -177,6 +184,9 @@ watch(() => props.chat, () => {
     }
   }
 
+  .customMaxWidth {
+    max-width: 13rem;
+  }
 }
 
 .message-break {
