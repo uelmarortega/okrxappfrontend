@@ -21,8 +21,13 @@
       :oneOnOneUser="authOneOnOneUser" />
 
     <!-- Suggested Discussion Topics & Questions.-->
-    <SuggestedDiscussionTopics class="py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
+    <SuggestedDiscussionTopics class="border-b py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
       :oneOnOneUser="authOneOnOneUser" />
+
+    <!-- Coaching Log Overview -->
+    <CoachingLogOverview class="py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
+      :oneOnOneUser="authOneOnOneUser" />
+
   </div>
   <LoaderPlaceholder v-else />
 </template>
@@ -50,6 +55,7 @@ import NvcGuide from './components/NvcGuide.vue';
 import OkrxOverview from './components/OkrxOverview.vue';
 import SuggestedDiscussionTopics from './components/SuggestedDiscussionTopics/index.vue';
 import KeyFocusAreas from './components/KeyFocusAreas/index.vue'
+import CoachingLogOverview from './components/CoachingLogOverview.vue';
 
 const props = defineProps({
   oneOnOne: {
@@ -85,7 +91,7 @@ function fetch() {
 
 onMounted(async () => {
   await aiInsightStore().listen(props.session?.session_id, 'session')
-  
+
   fetch()
 })
 
