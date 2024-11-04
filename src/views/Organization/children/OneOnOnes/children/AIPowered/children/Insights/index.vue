@@ -30,9 +30,11 @@
             <div class="nav-item px-3 py-2 cursor-pointer"
               :class="view == 'scoreboard' ? 'active text-primary border-b-2 border-primary' : 'text-gray-500'"
               @click="view = 'scoreboard'">Scoreboard</div>
+
+            <!-- available for leader only -->
             <div class="nav-item px-3 py-2 cursor-pointer"
               :class="view == 'coaching-log' ? 'active text-primary border-b-2 border-primary' : 'text-gray-500'"
-              @click="view = 'coaching-log'">Coaching Log</div>
+              @click="view = 'coaching-log'" v-if="member?.user_id != authStore().user_id">Coaching Log</div>
           </div>
         </div>
 

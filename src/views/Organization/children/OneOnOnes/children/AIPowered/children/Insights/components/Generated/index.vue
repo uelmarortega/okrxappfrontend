@@ -21,12 +21,12 @@
       :oneOnOneUser="authOneOnOneUser" />
 
     <!-- Suggested Discussion Topics & Questions.-->
-    <SuggestedDiscussionTopics class="border-b py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
-      :oneOnOneUser="authOneOnOneUser" />
+    <SuggestedDiscussionTopics class="py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
+      :oneOnOneUser="authOneOnOneUser" :class="{ 'border-b': authOneOnOneUser?.role == OneOnOneUserRole.Leader }" />
 
     <!-- Coaching Log Overview -->
     <CoachingLogOverview class="py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
-      :oneOnOneUser="authOneOnOneUser" />
+      :oneOnOneUser="authOneOnOneUser" v-if="authOneOnOneUser?.role == OneOnOneUserRole.Leader" />
 
   </div>
   <LoaderPlaceholder v-else />
@@ -39,6 +39,9 @@ import { computed, onMounted, ref, type PropType } from 'vue'
 // types
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 import type { Session } from '@/types/Session/Session'
+
+// enums
+import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole'
 
 // stores
 import { aiInsightStore } from '@/stores/ai/ai_insight';
