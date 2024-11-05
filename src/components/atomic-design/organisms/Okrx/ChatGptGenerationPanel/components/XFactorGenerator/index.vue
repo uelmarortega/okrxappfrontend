@@ -142,7 +142,7 @@ export default {
             prompt += '\n"consistency": "daily"'
             prompt += '\n}]'
             prompt += '\n\n'
-            prompt += 'Give response in a JSON format:'
+            prompt += 'Return Output as a JSON Array. Remove any wrapper text on the response.\n\n'
 
             return prompt
         },
