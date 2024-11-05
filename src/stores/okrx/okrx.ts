@@ -111,8 +111,8 @@ export const okrxStore = defineStore('okrx', () => {
   const storeKpi = (form: Form) => {
     return new Promise((resolve, reject) => {
       form.post(`${import.meta.env.VITE_BACKEND_URL}/api/okrxs/store_kpi`)
-      .then(({ data: { data } }: any) => {
-        crud.insert(data)
+        .then(({ data: { data } }: any) => {
+          crud.insert(data)
 
           resolve(data)
         })
@@ -134,7 +134,7 @@ export const okrxStore = defineStore('okrx', () => {
           resolve(data)
           const okrx = data as Okrx
 
-          if (okrx.status == Status.Active && ! isKpi(okrx.okrx_id)) {
+          if (okrx.status == Status.Active && !isKpi(okrx.okrx_id)) {
             okrxTrendStore().fetch([okrx.okrx_id], true)
           }
         })
@@ -184,7 +184,7 @@ export const okrxStore = defineStore('okrx', () => {
    */
   const validateAccess = (okrx_id: number, params: object | null = null) => {
     return new Promise((resolve, reject) => {
-      axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/okrxs/${okrx_id}/validate_access`, { params })
+      axios.get(`${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/okrxs/${okrx_id}/validate_access`, { params })
         .then(({ data }) => {
           resolve(data)
         })

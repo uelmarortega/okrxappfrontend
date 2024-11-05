@@ -30,6 +30,11 @@
             <div class="nav-item px-3 py-2 cursor-pointer"
               :class="view == 'scoreboard' ? 'active text-primary border-b-2 border-primary' : 'text-gray-500'"
               @click="view = 'scoreboard'">Scoreboard</div>
+
+            <!-- available for leader only -->
+            <div class="nav-item px-3 py-2 cursor-pointer"
+              :class="view == 'coaching-log' ? 'active text-primary border-b-2 border-primary' : 'text-gray-500'"
+              @click="view = 'coaching-log'" v-if="member?.user_id != authStore().user_id">Coaching Log</div>
           </div>
         </div>
 
@@ -82,6 +87,7 @@
             </div>
             <Okrxs :one-on-one="oneOnOne" v-else-if="view == 'scoreboard'" />
             <SessionRecap :one-on-one="oneOnOne" v-else-if="view == 'recap'" />
+            <CoachingLog :one-on-one="oneOnOne" v-else-if="view == 'coaching-log'" />
           </PerfectScrollbar>
         </div>
       </div>
@@ -182,6 +188,8 @@
 import { ref, computed, type PropType, onMounted, watch } from 'vue'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import { format } from 'date-fns'
+import { useRouter } from 'vue-router'
+import { Spinner } from 'flowbite-vue'
 
 // enums
 import Model from '@/enum/modules/Model'
@@ -203,6 +211,7 @@ import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
 import { userStore } from '@/stores/user'
 import { sessionStore } from '@/stores/session/session'
 import { authStore } from '@/stores/auth'
+import { aiInsightStore } from '@/stores/ai/ai_insight'
 
 // common components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
@@ -217,9 +226,7 @@ import Generated from './components/Generated/index.vue'
 import SessionButton from './components/SessionButton.vue'
 import GeneratedModal from './components/Generated/components/GeneratedModal.vue'
 import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole'
-import { useRouter } from 'vue-router'
-import { aiInsightStore } from '@/stores/ai/ai_insight'
-import { Spinner } from 'flowbite-vue'
+import CoachingLog from './components/CoachingLog/index.vue'
 
 const props = defineProps({
   oneOnOne: {

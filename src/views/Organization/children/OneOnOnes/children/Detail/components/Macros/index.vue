@@ -143,7 +143,7 @@
 
       <div class="border-t"></div>
 
-      <button v-tippy="{ content: 'Copilot', placement: 'left' }"
+      <button v-if="session" v-tippy="{ content: 'Copilot', placement: 'left' }"
         :class="copilotSessionStore().isWidgetExpanded ? 'text-primary' : 'text-gray-700'" @click="copilotSessionStore().toggleCopilotWidget"
         class="block relative w-full h-[40px] rounded mt-2 text-lg">
 
