@@ -290,6 +290,11 @@ onMounted(() => {
   if (!props.session && authOneOnOneUser.value?.role == OneOnOneUserRole.Member) {
     router.push({ name: 'one_on_one.ai_powered.check_in' })
   }
+
+  // redirected to wrap_up if session is completed and pmi_status is completed
+  if (props.session?.status == 'completed' && props.session?.pmi_status == 'completed') {
+    router.push({ name: 'one_on_one.ai_powered.wrap_up' });
+  }
 })
 
 // watcher for generated modal for leader only

@@ -1,26 +1,45 @@
 <template>
-
   <div class="container">
     <!-- video playback -->
-    <VideoPlayback v-if="session.recording_status == SessionRecordingStatus.Completed" :videoUrl="session?.video_recording_url" :session="session" :is-modal="isModal"
-      :start-time="startTimeDuration" />
+    <VideoPlayback
+      v-if="session.recording_status == SessionRecordingStatus.Completed"
+      :videoUrl="session?.video_recording_url"
+      :session="session"
+      :is-modal="isModal"
+      :start-time="startTimeDuration"
+    />
     <div v-else class="bg-gray-200 p-3 rounded text-center text-gray-500">
       No Playback Video Available
     </div>
 
     <!-- menu -->
     <div class="line-nav flex border-b relative my-5">
-      <div v-for="(item, index) in navItems" :key="index" class="nav-item px-3 py-2 cursor-pointer"
-        :class="view === item.view ? 'active text-primary border-b-2 border-primary' : 'text-gray-500'"
-        @click="view = item.view">
-        <Fa :icon="item.icon" class="text-gray-400 mr-1" :class="[{ 'text-primary': view === item.view }]" />
+      <div
+        v-for="(item, index) in navItems"
+        :key="index"
+        class="nav-item px-3 py-2 cursor-pointer"
+        :class="
+          view === item.view ? 'active text-primary border-b-2 border-primary' : 'text-gray-500'
+        "
+        @click="view = item.view"
+      >
+        <Fa
+          :icon="item.icon"
+          class="text-gray-400 mr-1"
+          :class="[{ 'text-primary': view === item.view }]"
+        />
         {{ item.label }}
       </div>
-      <div class="!text-[10px] font-semibold !mt-2">Beta</div>
     </div>
 
-    <div class="mt-5"
-      v-if="session.transcription_status != TranscriptionStatus.Completed && session.transcription_status != TranscriptionStatus.FailedToCompile && session.transcription_status != TranscriptionStatus.FailedToTranscribe">
+    <div
+      class="mt-5"
+      v-if="
+        session.transcription_status != TranscriptionStatus.Completed &&
+        session.transcription_status != TranscriptionStatus.FailedToCompile &&
+        session.transcription_status != TranscriptionStatus.FailedToTranscribe
+      "
+    >
       <div id="unable-to-access-page">
         <div class="text-center mb-1 animate-pulse">
           <Fa :icon="['fal', 'comment-dots']" size="5x" />
@@ -31,8 +50,13 @@
       </div>
     </div>
 
-    <div class="mt-5"
-      v-else-if="session.transcription_status == TranscriptionStatus.FailedToCompile || session.transcription_status == TranscriptionStatus.FailedToTranscribe">
+    <div
+      class="mt-5"
+      v-else-if="
+        session.transcription_status == TranscriptionStatus.FailedToCompile ||
+        session.transcription_status == TranscriptionStatus.FailedToTranscribe
+      "
+    >
       <div id="unable-to-access-page">
         <div class="text-center mb-1 text-danger/50">
           <Fa :icon="['fas', 'heart-crack']" size="5x" />
@@ -51,7 +75,7 @@
 
       <div v-else>
         <div v-if="view === 'transcript'">
-          <div class="bg-amber-100 p-4 rounded">
+          <!-- <div class="bg-amber-100 p-4 rounded">
             <div class="flex">
               <div class="mr-3">
                 <Fa :icon="['fal', 'triangle-exclamation']" class="text-amber-500" />
@@ -88,7 +112,7 @@
                 </div>
               </div>
             </div>
-          </div>
+          </div> -->
           <!-- transcript -->
 
           <Transcript :session="session" @start-duration="redirectDuration" />
@@ -104,7 +128,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, type PropType, onMounted, watch } from 'vue'
+import { ref, type PropType, onMounted, watch, computed } from 'vue'
 
 // types
 import type { Session } from '@/types/Session/Session'
@@ -131,27 +155,41 @@ const props = defineProps({
   },
   isModal: {
     type: Boolean
+  },
+  isSummaryVisible: {
+    type: Boolean,
+    default: true
   }
 })
 
-const isShowMore = ref(false)
 const isFetchingSession = ref(true)
 const view = ref('summary')
-const navItems = [
-  { label: 'Summary', view: 'summary', icon: ['fas', 'sparkles'], },
-  { label: 'Transcript', view: 'transcript', icon: ['fas', 'message-lines'], },
-  // { label: 'Notes', view: 'notes', icon: ['fas', 'notes'], },
-]
 const startTimeDuration = ref(0)
+
+// computed
+const navItems = computed(() => {
+  let items = [{ label: 'Transcript', view: 'transcript', icon: ['fas', 'message-lines'] }]
+
+  if (props.isSummaryVisible) {
+    items = [
+      { label: 'Summary', view: 'summary', icon: ['fas', 'sparkles'] },
+      { label: 'Transcript', view: 'transcript', icon: ['fas', 'message-lines'] }
+      // { label: 'Notes', view: 'notes', icon: ['fas', 'notes'], },
+    ]
+  }
+
+  return items
+})
 
 function fetchSessionAttendance() {
   isFetchingSession.value = true
-  sessionAttendanceStore().get({
-    params: {
-      session_id: props.session.session_id,
-    },
-    use_fetch_history: true
-  })
+  sessionAttendanceStore()
+    .get({
+      params: {
+        session_id: props.session.session_id
+      },
+      use_fetch_history: true
+    })
     .finally(() => {
       isFetchingSession.value = false
     })
@@ -165,14 +203,20 @@ onMounted(() => {
   if (props.session.transcription_status == TranscriptionStatus.Completed) {
     fetchSessionAttendance()
   }
-})
 
-watch(() => props.session.transcription_status, () => {
-  if (props.session.transcription_status == TranscriptionStatus.Completed) {
-    fetchSessionAttendance()
+  if (!props.isSummaryVisible) {
+    view.value = 'transcript'
   }
 })
 
+watch(
+  () => props.session.transcription_status,
+  () => {
+    if (props.session.transcription_status == TranscriptionStatus.Completed) {
+      fetchSessionAttendance()
+    }
+  }
+)
 </script>
 
 <style lang="scss" scoped>

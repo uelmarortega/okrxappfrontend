@@ -10,7 +10,7 @@
         <Fa :icon="['fal', 'bullhorn']" />
       </button> -->
       <button class="text-gray-600 cursor-pointer border-none outline-none hover:text-blue-500 mx-2"
-        @click="openFeedbackWidget">
+        @click="openFeedbackWidget" v-tippy="{ content: 'Share Feedback', placement: 'bottom' }">
         <Fa :icon="['fal', 'comment-alt-smile']" />
       </button>
       <div class="mx-2">

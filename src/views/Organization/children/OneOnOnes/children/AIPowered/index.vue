@@ -13,7 +13,10 @@
         <Timer :oneOnOne="oneOnOne" />
       </div>
 
-      <div class="ml-auto p-3 pr-5 text-primary font-semibold">
+      <div class="ml-auto p-3 pr-5 text-primary font-semibold" v-if="currentSession">
+        {{ useDateFormatter().formatDate(currentSession?.session_date, 'cccc, LLL do, yyyy') }}
+      </div>
+      <div class="ml-auto p-3 pr-5 text-primary font-semibold" v-else>
         {{ useDateFormatter().formatDate(oneOnOneStore().currentDate, 'cccc, LLL do, yyyy') }}
       </div>
     </div>
@@ -23,9 +26,9 @@
 
 
         <!-- Dynamic Progress Bar -->
-        <div v-if="currentSession && !isInsightsRoute">
+        <div v-if="currentSession && (!isInsightsRoute && !isInsightsPostMeetingRoute)">
           <div class="w-full bg-blue-200 !rounded-tr-md !rounded-tl-md h-2.5">
-            <div class="bg-blue-600 h-2.5 !rounded-tl-md rounded-tr-md transition-all duration-500 ease-in-out"
+            <div class="bg-blue-600 h-2.5 !rounded-tl-md rounded-tr-md transition-all duration-500 ease-in-out "
               :class="{ '!rounded-br-md': currentStep != 4 }" :style="{ width: progressWidth }">
             </div>
           </div>
@@ -63,7 +66,7 @@
 // npm dependencies
 import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { format } from 'date-fns'
+import { format, parseISO } from 'date-fns'
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 
 // stores
@@ -89,6 +92,8 @@ import SessionStatus from '@/enum/modules/session/SessionStatus'
 const route = useRoute()
 const router = useRouter();
 const isLoaded = ref(false)
+const isFetchingSession = ref(true)
+let abortController: AbortController
 
 const oneOnOne = computed(() =>
   oneOnOneStore().entries.find((i: any) => i.one_on_one_id == route.params.one_on_one_id)
@@ -107,6 +112,7 @@ const currentSession = computed(() =>
 )
 
 const isInsightsRoute = computed(() => route.name === 'one_on_one.ai_powered.insights');
+const isInsightsPostMeetingRoute = computed(() => route.name === 'one_on_one.ai_powered.wrap_up');
 
 // Constants for step control
 const totalSteps = 4;
@@ -145,7 +151,39 @@ async function fetch() {
     })
 }
 
+async function fetchSession() {
+  isFetchingSession.value = true
+  if (abortController) {
+    abortController.abort()
+  }
+
+  abortController = new AbortController()
+  sessionStore()
+    .get({
+      params: {
+        sessionable_id: oneOnOne.value?.one_on_one_id,
+        sessionable_type: Model.OneOnOne,
+        session_date: format(oneOnOneStore().currentDate, 'yyyy-MM-dd'),
+        eager_loads: ['coachingLog', 'attendances']
+      },
+      abort_controller: abortController,
+      use_fetch_history: true
+    })
+    .finally(() => {
+      isFetchingSession.value = false
+    })
+}
+
 onMounted(async () => {
+
+  //making sure that generated insights are based from selected session_date
+  if (route.query.session_date) {
+    const selectedDate = parseISO(`${route.query.session_date}`)
+    oneOnOneStore().setCurrentDate(selectedDate)
+
+    await fetchSession()
+  }
+
   oneOnOneStore().listen(route.params.one_on_one_id.toString())
   await fetch()
 })

@@ -53,14 +53,14 @@
         <td class="border-r border-b text-base py-2 px-4">
           <div class="flex space-x-1 items-center justify-center">
             <Action :one-on-one="oneOnOne" :session="row" v-tippy="'View Session'" />
-            <div class="flex space-x-1">
+            <div class="flex items-center">
               <div>
                 <RecorderStatus :session="row" :oneOnOne="oneOnOne" />
               </div>
               <div>
                 <div v-if="row.status != 'missed'">
                   <div v-tippy="'Export 1on1 Session'"
-                    class="px-3 py-1 ml-2 cursor-pointer rounded border bg-white cursor-pointer"
+                    class="px-3 py-1 ml-2 cursor-pointer rounded border bg-white"
                     @click="exportSession(row)">
                     <Fa :icon="['fal', 'download']"></Fa>
                   </div>

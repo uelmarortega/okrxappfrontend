@@ -4,7 +4,7 @@
       <LoaderPlaceholder />
     </div>
 
-    <div v-else>
+    <div v-else-if="summaryOverview">
       <div v-if="summaryOverview" class="rounded border p-3 mb-3">
         <div class="mb-3">
           <Fa class="text-primary mr-2" :icon="['fas', 'file-lines']" />
@@ -31,7 +31,7 @@
 
       <div v-if="actionItems.length > 0" class="rounded border p-3 mb-3">
         <div class="mb-3">
-          <Fa class="text-primary mr-2" :icon="['fas', 'key']" />
+          <Fa class="text-primary mr-2" :icon="['fas', 'bolt']" />
           <span class="font-bold">
             Action Items
           </span>
@@ -42,6 +42,9 @@
           </li>
         </ol>
       </div>
+    </div>
+    <div v-else>
+      <div class="text-gray-400 text-center">No Summary.</div>
     </div>
   </div>
 </template>
@@ -73,9 +76,9 @@ const isLoading = ref(true)
 
 // computed
 const aiInsight = computed(() => aiInsightStore().entries.find(i => i.type == AiInsightType.SessionSummary && i.ai_insightable_type == 'session' && i.ai_insightable_id == props.session.session_id))
-const summaryOverview = computed(() => JSON.parse(aiInsight.value?.content || '')?.overview)
-const keyInsights = computed(() => JSON.parse(aiInsight.value?.content || '')?.key_insights || [])
-const actionItems = computed(() => JSON.parse(aiInsight.value?.content || '')?.action_items || [])
+const summaryOverview = computed(() => JSON.parse(aiInsight.value?.content || '{}')?.overview)
+const keyInsights = computed(() => JSON.parse(aiInsight.value?.content || '{}')?.key_insights || [])
+const actionItems = computed(() => JSON.parse(aiInsight.value?.content || '{}')?.action_items || [])
 
 // functions
 function fetch() {

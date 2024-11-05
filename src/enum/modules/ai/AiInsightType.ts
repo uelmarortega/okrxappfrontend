@@ -11,6 +11,14 @@ enum AiInsightType {
   MemberDiscussionSuggestion = 'member-discussion-suggestion',
   FocusArea = 'focus-area',
   OkrxOverview = 'okrx-overview',
+  
+  TopicsDiscussed = 'topics-discussed',
+  KeyInsights = 'key-insights',
+  OkrxScoreboardInsights = 'okrx-scoreboard-insights',
+  MotivationAndEncouragement = 'motivation-and-encouragement',
+  ClearAPaths = 'clear-a-paths',
+  ActionItems = 'action-items',
+  Recommendations = 'recommendations',
 }
 
 export default AiInsightType
