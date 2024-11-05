@@ -6,13 +6,13 @@
         <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
       </div>
 
-      <form class="mb-3 min-h-[450px] px-4 border-b" @keydown="form.onKeydown($event)" @submit.prevent="submit">
+      <div class="mb-3 min-h-[450px] px-4 border-b">
         <div class="my-4">
           <div class="py-2">
             <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
               KPI Name or Title
             </label>
-            <FormInput :form="form" field="name" placeholder="e.g. Increase Revenue from $10M to $20M" />
+            <FormInput :form="form" field="objective_statement" placeholder="e.g. Increase Revenue from $10M to $20M" />
           </div>
 
           <div class="flex">
@@ -23,10 +23,10 @@
 
               <div class="flex items-center">
                 <FormInput :form="form" field="start_date" type="date"
-                  class="w-[50%] bg-white bg-white border-gray-300 text-gray-900 text-base rounded-[0.35rem] mr-4" />
+                  class="w-[50%] bg-white border-gray-300 text-gray-900 text-base rounded-[0.35rem] mr-4" />
                 <span>to</span>
                 <FormInput :form="form" field="end_date" type="date"
-                  class="w-[50%] bg-white bg-white border-gray-300 text-gray-900 text-base rounded-[0.35rem] ml-4" />
+                  class="w-[50%] bg-white border-gray-300 text-gray-900 text-base rounded-[0.35rem] ml-4" />
               </div>
             </div>
           </div>
@@ -35,15 +35,15 @@
             <label for="valueType" class="text-[.875rem] leading-normal text-gray-600 font-normal">
               Value Type
             </label>
-            <Select @update:model-value="handleValueType" :options="valueTypes" size="sm" class="w-[80px]" />
+            <Select @update:model-value="handleValueType" :options="valueTypes" v-model="kpi.measurement_type" size="sm" class="w-[80px]" />
           </div>
         </div>
-      </form>
+      </div>
 
       <div class="flex items-center justify-between pb-3 px-4">
         <!-- <UserMiniView :user="huddleUsers" /> -->
         <div class="ml-auto">
-          <button @click="submit" :disabled="form.busy" class="text-white bg-primary px-3 py-1.5 text-base rounded">
+          <button type="button" @click="submit" :disabled="form.busy" class="text-white bg-primary px-3 py-1.5 text-base rounded">
             <Spinner v-if="form.busy" class="inline-block mr-1" />
             Save
           </button>
@@ -54,34 +54,37 @@
   </Modal>
 </template>
 <script setup lang="ts">
-//npm dependencies
+// npm dependencies
 import { ref, computed, type PropType } from 'vue'
 import { Spinner } from 'flowbite-vue'
+
 // lib
 import Form from '@/lib/Form'
 
 // store
-import { kpiStore } from '@/stores/kpi/kpi'
+import { okrxStore } from '@/stores/okrx/okrx'
 
 // common components
 import Select from '@/components/atomic-design/atoms/Select.vue'
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import Modal from '@/components/atomic-design/molecules/Modal.vue'
-import type { Kpi } from '@/types/Kpi/Kpi'
+
+// type
+import type { Okrx } from '@/types/Okrx/Okrx'
 
 const props = defineProps({
   kpi: {
-    type: Object as PropType<Kpi>,
+    type: Object as PropType<Okrx>,
     required: true
   }
 })
 
 const modal: any = ref(null)
 const form = ref<Form>(new Form({
-  name: null,
+  objective_statement: null,
   start_date: null,
   end_date: null,
-  value_type: null
+  measurement_type: null
 }))
 
 const valueTypes = computed(() => {
@@ -94,9 +97,8 @@ const valueTypes = computed(() => {
   return options
 })
 
-
 function handleValueType(type: any) {
-  form.value.value_type = type
+  form.value.measurement_type = type
 }
 
 function show() {
@@ -111,12 +113,12 @@ function hide() {
 }
 
 function submit() {
-  kpiStore().patch(props.kpi.kpi_id, form.value)
+  okrxStore().patch(props.kpi.okrx_id, form.value)
     .then(() => {
       hide()
     })
     .catch(() => {
-      //
+      toast.error('Failed to update KPI')
     })
 }
 

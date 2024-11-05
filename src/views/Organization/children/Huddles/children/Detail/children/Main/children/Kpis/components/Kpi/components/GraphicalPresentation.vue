@@ -243,13 +243,6 @@ export default {
     var ctx = this.$refs.canvas.getContext('2d');
     this.lineChart = new Chart(ctx, this.chartConfig);
   },
-  watch: {
-    chartConfig() {
-      this.lineChart.data.datasets = this.chartDatasets
-
-      this.lineChart.update();
-    }
-  }
 }
 </script>
 <style lang="scss" scoped>
