@@ -131,6 +131,7 @@ const query = ref({
     'authRetrospectiveUser',
     'schedule',
     'latestSession',
+    'latestChild',
   ],
   eager_load_counts: ['retrospectiveUsers', 'retrospectiveActionItems']
 })

@@ -3,6 +3,7 @@ import type { VideoRoom } from '../VideoRoom/VideoRoom'
 
 type Retrospective = {
   retrospective_id: number
+  parent_id: number
   organization_id: number
   created_by?: number
   question_form_id?: number
