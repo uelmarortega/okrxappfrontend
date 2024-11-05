@@ -38,26 +38,35 @@
           <div class="p-4">
             <div class="border-b pb-5">
               <div class="flex items-center text-md mb-2">
-                <Fa :icon="['fas', 'sparkles']" class="text-primary mr-3" />
-                Post-Meeting Insights for {{
-                  userMember?.profile?.full_name
-                }} -
-                {{ userMember?.profile?.role }}
+                <div class="flex items-center mr-auto">
+                  <Fa :icon="['fas', 'sparkles']" class="text-primary mr-3" />
+                  Post-Meeting Insights for {{
+                    userMember?.profile?.full_name
+                  }} -
+                  {{ userMember?.profile?.role }}
 
-                <div class="flex ml-3 space-x-1">
-                  <UserAvatar v-if="userLeader" :id="userLeader?.user_id"
-                    class="rounded-full hover:ring-2 hover:ring-green-300" :size="32" :user="userLeader" v-tippy="{
-                      content: `<span class='capitalize text-sm'>${userLeader?.profile?.full_name} </br>(${userLeader?.profile?.role ? userLeader?.profile.role : 'Unassigned'}) </span>`,
-                      placement: 'top'
-                    }" />
-                  <UserAvatar v-if="userMember" :id="userMember?.user_id"
-                    class="rounded-full hover:ring-2 hover:ring-green-300" :size="32" :user="userMember" v-tippy="{
-                      content: `<span class='capitalize text-sm'>${userMember?.profile?.full_name} </br>(${userMember?.profile?.role ? userMember?.profile.role : 'Unassigned'}) </span>`,
-                      placement: 'top'
-                    }" />
+                  <div class="flex ml-3 space-x-1">
+                    <UserAvatar v-if="userLeader" :id="userLeader?.user_id"
+                      class="rounded-full hover:ring-2 hover:ring-green-300" :size="32" :user="userLeader" v-tippy="{
+                        content: `<span class='capitalize text-sm'>${userLeader?.profile?.full_name} </br>(${userLeader?.profile?.role ? userLeader?.profile.role : 'Unassigned'}) </span>`,
+                        placement: 'top'
+                      }" />
+                    <UserAvatar v-if="userMember" :id="userMember?.user_id"
+                      class="rounded-full hover:ring-2 hover:ring-green-300" :size="32" :user="userMember" v-tippy="{
+                        content: `<span class='capitalize text-sm'>${userMember?.profile?.full_name} </br>(${userMember?.profile?.role ? userMember?.profile.role : 'Unassigned'}) </span>`,
+                        placement: 'top'
+                      }" />
+                  </div>
                 </div>
 
                 <!-- we'll add download button here -->
+                <Button size="sm" color="light" class="rounded-md !text-gray-700"
+                  v-tippy="'Download AI generated summary'" @click="download">
+                  <div class="flex items-center">
+                    <Fa :icon="['fal', 'download']" class="mr-1"></Fa> Download
+                    <Spinner size="4" class="ml-2" v-if="oneOnOneStore().isExportPdfDownloaded" />
+                  </div>
+                </Button>
               </div>
               <!-- we use session date here not the 1:1 current date -->
               <span class="text-primary font-semibold text-base bg-blue-100 p-1 px-2 rounded" v-if="oneOnOne?.schedule">
@@ -67,7 +76,7 @@
 
 
             <!-- generated insights -->
-            <Generated :one-on-one="oneOnOne" :session="session" />
+            <Generated :one-on-one="oneOnOne" :session="session" class="exportPdf" />
 
           </div>
         </PerfectScrollbar>
@@ -108,7 +117,9 @@
 import { ref, computed, type PropType, onMounted, watch } from 'vue'
 import { format } from 'date-fns'
 import { useRouter } from 'vue-router'
-import { Spinner } from 'flowbite-vue'
+import { Spinner, Button } from 'flowbite-vue'
+// @ts-ignore
+import html2pdf from "html2pdf.js";
 
 // enums
 import Model from '@/enum/modules/Model'
@@ -130,6 +141,7 @@ import { userStore } from '@/stores/user'
 import { sessionStore } from '@/stores/session/session'
 import { authStore } from '@/stores/auth'
 import { aiInsightStore } from '@/stores/ai/ai_insight'
+import { oneOnOneStore } from '@/stores/one_on_one/one_on_one';
 
 // common components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
@@ -157,7 +169,7 @@ const router = useRouter()
 
 // refs
 const view = ref('recap')
-
+const busy = ref(false)
 const isRequestingToGenerate = ref(false)
 
 // computed
@@ -220,6 +232,39 @@ const checkSession = () => {
   }
 };
 
+function download() {
+  // @ts-ignore
+  oneOnOneStore().isExportPdfDownloaded = true
+}
+
+function handleDownload() {
+  busy.value = true;
+
+  const element = document.querySelector<HTMLElement>('.exportPdf');
+  const filename = `AI_Post_Meeting_Summary_${props.session?.session_date}.pdf`
+
+  const options = {
+    filename: filename,
+    image: { type: 'jpeg', quality: 0.98 },
+    html2canvas: { scale: 2, useCORS: true, allowTaint: true },
+    jsPDF: { unit: 'pt', format: 'legal', orientation: 'portrait' },
+    pagebreak: { after: ".macro" },
+    margin: 20,
+  };
+
+  const buttonElements = element?.querySelectorAll('button');
+
+  buttonElements?.forEach(button => button.style.visibility = 'hidden');
+  html2pdf().from(element).set(options).save().then(() => {
+    setTimeout(() => {
+      busy.value = false
+      oneOnOneStore().isExportPdfDownloaded = false
+
+      buttonElements?.forEach(button => button.style.visibility = 'visible');
+    }, 500)
+  });
+}
+
 onMounted(async () => {
   // Initialize session listening
   sessionStore().listen(props.oneOnOne.one_on_one_id, Model.OneOnOne);
@@ -243,4 +288,9 @@ watch(
   { immediate: true }  // Run immediately if `props.session` is already loaded
 );
 
+watch(() => oneOnOneStore().isExportPdfDownloaded, (val) => {
+  if (val) {
+    handleDownload()
+  }
+}, { immediate: true })
 </script>
