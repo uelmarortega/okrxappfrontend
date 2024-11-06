@@ -42,8 +42,10 @@
           <SessionControls :currentSession="currentSession" :oneOnOne="oneOnOne"
             v-if="route.name !== 'one_on_one.export_preview'" />
         </div>
+
         <!-- session recorder -->
-        <div v-if="currentSession?.status == SessionStatus.Completed" class="border-l pl-2">
+        <div v-if="currentSession?.status == SessionStatus.Completed"
+          :class="{ 'border-l pl-2 ml-2': authOneOnOneUser?.role == OneOnOneUserRole.Leader }">
           <Button v-if="currentSession?.pmi_status == SessionStatus.Completed" outlined disabled
             :to="{ name: 'one_on_one.ai_powered.wrap_up' }">
             <Fa class="mr-2" :icon="['fas', 'sparkles']" />
@@ -84,7 +86,8 @@
           leave-active-class="transition-opacity ease-in-out" enter-from-class="opacity-0" enter-to-class="opacity-100"
           leave-from-class="opacity-100" leave-to-class="opacity-0">
           <!-- <CoPilot v-if="copilotSessionStore().isWidgetExpanded" @close="handleCloseCopilot" :oneOnOne="oneOnOne" /> -->
-          <Copilot class="w-[350px] border-l" v-if="currentSession && copilotSessionStore().isWidgetExpanded" :sessionableId="currentSession .session_id" />
+          <Copilot class="w-[350px] border-l" v-if="currentSession && copilotSessionStore().isWidgetExpanded"
+            :sessionableId="currentSession.session_id" />
         </transition>
 
         <!-- export macro pdf -->
@@ -118,6 +121,7 @@ import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 
 // enums
 import Model from '@/enum/modules/Model'
+import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole';
 
 // stores
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
@@ -165,6 +169,7 @@ const oneOnOne = computed(() =>
 const oneOnOneUsers = computed(() =>
   oneOnOneUserStore().entries.filter((i) => i.one_on_one_id === oneOnOne.value?.one_on_one_id)
 )
+const authOneOnOneUser = computed(() => oneOnOneUsers.value?.find(i => i.one_on_one_id == oneOnOne.value?.one_on_one_id && i.user_id === authStore().user_id))
 const isViewable = computed(() => {
   if (isLoaded.value && oneOnOne.value) {
     return useOneOnOne().checkIfAuthCanView(oneOnOne.value)

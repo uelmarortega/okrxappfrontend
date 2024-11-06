@@ -3,6 +3,12 @@
 
     <div class="flex items-center p-4 border-b">
       <div class="text-lg mr-auto"> Post-meeting Insights</div>
+
+      <router-link :to="sessionRedirect"
+        class="whitespace-nowrap border px-3 py-2 rounded-lg text-primary bg-white ml-2 font-medium">
+        <Fa class="mr-2" :icon="['fal', 'arrow-left']" />
+        Back to Session Room
+      </router-link>
     </div>
 
     <div class="gap-4 grid grid-cols-12 flex-1">
@@ -251,6 +257,10 @@ const checkSession = () => {
     console.error("Failed to check session:", error);
   }
 };
+
+const sessionRedirect = computed(() => {
+  return { name: 'one_on_one', params: { one_on_one_id: props.session.sessionable_id }, query: { session_date: props.session.session_date } }
+})
 
 function download() {
   // @ts-ignore
