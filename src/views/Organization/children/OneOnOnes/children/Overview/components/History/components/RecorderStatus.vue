@@ -31,6 +31,7 @@
 // npm dependencies
 import { ref, computed, type PropType } from 'vue'
 import { useRouter } from 'vue-router'
+import Cookies from 'js-cookie'
 
 // types
 import type { Session } from '@/types/Session/Session'
@@ -72,5 +73,8 @@ function handleViewRecording() {
 
 function handleViewPostMeeting() {
   router.push({ name: 'one_on_one.ai_powered.wrap_up', params: { one_on_one_id: props.session.sessionable_id }, query: { session_date: props.session.session_date } })
+  setTimeout(() => {
+    Cookies.set('wrap_up_from', 'overview', { expires: 365 })
+  })
 }
 </script>

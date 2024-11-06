@@ -151,6 +151,7 @@ import {
   faComments,
   faMemoPad,
   faMessageLines,
+  faTableList,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -538,7 +539,8 @@ library.add(
   faMemoPad,
   faPaperclipSolid,
   faBoltSolid,
-  faMessageLines
+  faMessageLines,
+  faTableList
 )
 
 export default {
