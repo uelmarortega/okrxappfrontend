@@ -46,8 +46,7 @@
         <!-- session recorder -->
         <div v-if="currentSession?.status == SessionStatus.Completed"
           :class="{ 'border-l pl-2 ml-2': authOneOnOneUser?.role == OneOnOneUserRole.Leader }">
-          <Button v-if="currentSession?.pmi_status == SessionStatus.Completed" outlined disabled
-            :to="{ name: 'one_on_one.ai_powered.wrap_up' }">
+          <Button v-if="currentSession?.pmi_status == SessionStatus.Completed" outlined @click="viewInsights">
             <Fa class="mr-2" :icon="['fas', 'sparkles']" />
             View Insights
           </Button>
@@ -112,8 +111,9 @@
 // npm dependencies
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 import { computed, onMounted, ref, watch } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { format } from 'date-fns'
+import Cookies from 'js-cookie'
 
 // composables
 import useOneOnOne from '@/composables/utils/OneOnOne/useOneOnOne'
@@ -155,6 +155,7 @@ import SessionStatus from '@/enum/modules/session/SessionStatus'
 // states
 const isLoaded = ref(false)
 const route = useRoute()
+const router = useRouter()
 const currentDate = format(new Date(), 'y-LL-dd')
 const isFetchingSession = ref(true)
 const filterExportForm = ref({})
@@ -239,6 +240,13 @@ function expandExport() {
 
 function filterExport(form: any) {
   filterExportForm.value = form
+}
+
+function viewInsights() {
+  router.push({ name: 'one_on_one.ai_powered.wrap_up' })
+  setTimeout(() => {
+    Cookies.set('wrap_up_from', 'room', { expires: 365 })
+  }, 100)
 }
 
 onMounted(async () => {

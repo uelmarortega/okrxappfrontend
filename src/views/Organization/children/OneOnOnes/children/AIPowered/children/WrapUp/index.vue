@@ -4,11 +4,18 @@
     <div class="flex items-center p-4 border-b">
       <div class="text-lg mr-auto"> Post-meeting Insights</div>
 
-      <router-link :to="sessionRedirect"
-        class="whitespace-nowrap border px-3 py-2 rounded-lg text-primary bg-white ml-2 font-medium">
-        <Fa class="mr-2" :icon="['fal', 'arrow-left']" />
-        Back to Session Room
-      </router-link>
+      <div class="flex items-center">
+        <router-link :to="sessionRedirect"
+          class="whitespace-nowrap border px-3 py-2 rounded-lg text-primary bg-white ml-2 font-medium">
+          <Fa class="mr-2" :icon="['fal', 'arrow-left']" v-if="buttonText == 'Back'" />
+          {{ buttonText }} to Session Room
+          <Fa class="ml-2" :icon="['fal', 'arrow-right']" v-if="buttonText == 'Go'" />
+        </router-link>
+        <router-link :to="{ name: 'one_on_one.overview' }" v-tippy="'View 1:1 Overview'"
+          class="whitespace-nowrap px-3 py-2 rounded-md text-white bg-blue-600 ml-2 font-medium hover:bg-blue-700">
+          <Fa :icon="['fal', 'table-list']" />
+        </router-link>
+      </div>
     </div>
 
     <div class="gap-4 grid grid-cols-12 flex-1">
@@ -136,6 +143,29 @@
       </div>
     </div>
   </div>
+
+  <!-- RARELY scenario: if NOT A PARTICIPANT visit the 1:1 in wrap_up and session not started -->
+  <div class="flex-1 relative" v-else-if="!authUser && !session">
+    <div class="absolute-center">
+
+      <div class="text-center mb-3 text-warning">
+        <FontAwesomeIcon :icon="['fal', 'triangle-exclamation']" class="text-[100px]" />
+      </div>
+      <div class="text-center mb-10">
+        <div class="text-3xl mb-2">Access Restricted</div>
+        <div class="text-base text-gray-500">
+          Check-in has not yet been finalized, or you are not a participant in this 1:1.
+        </div>
+      </div>
+      <div class="text-center">
+        <router-link :to="{ name: 'one_on_one.overview' }"
+          class="border border-primary text-primary p-3 rounded-lg hover:bg-primary hover:text-white">
+          Go to the 1:1 Overview
+          <Fa class="ml-2 text-md" :icon="['fal', 'arrow-right']" />
+        </router-link>
+      </div>
+    </div>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -146,6 +176,8 @@ import { useRouter } from 'vue-router'
 import { Spinner, Button } from 'flowbite-vue'
 // @ts-ignore
 import html2pdf from "html2pdf.js";
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
+import Cookies from 'js-cookie';
 
 // enums
 import Model from '@/enum/modules/Model'
@@ -197,6 +229,7 @@ const router = useRouter()
 const view = ref('recap')
 const busy = ref(false)
 const isRequestingToGenerate = ref(false)
+const buttonText = ref('')
 
 // computed
 const preMeetingInsightStatus = computed(() => props.session?.meta?.pre_meeting_insight_status)
@@ -299,6 +332,10 @@ function handleDownload() {
 onMounted(async () => {
   // Initialize session listening
   sessionStore().listen(props.oneOnOne.one_on_one_id, Model.OneOnOne);
+
+  // Get Cookies where route came from
+  const wrapUpFrom = Cookies.get('wrap_up_from');
+  buttonText.value = (!wrapUpFrom || wrapUpFrom === 'overview') ? 'Go' : 'Back';
 });
 
 // Watch for when props.session is updated and ready
