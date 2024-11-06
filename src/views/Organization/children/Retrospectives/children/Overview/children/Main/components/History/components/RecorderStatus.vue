@@ -6,14 +6,9 @@
         <Fa :icon="['fal', 'video']" />
       </div>
     </div>
-    <div v-else>
-      <div v-tippy="'Playback Unavailable'" class="px-3 py-1 ml-2 rounded border bg-gray-100 text-gray-500">
-        <Fa :icon="['fal', 'video-slash']"></Fa>
-      </div>
-    </div>
   </div>
 
-  <SessionRecorderModal ref="sessionRecorderModal" :actionableData="oneOnOne" :actionableId="oneOnOne.one_on_one_id"
+  <SessionRecorderModal v-if="session" ref="sessionRecorderModal" :actionableData="retrospective" :actionableId="retrospective.retrospective_id"
     :actionableType="Model.OneOnOne" :session="session" />
 </template>
 
@@ -22,23 +17,19 @@
 import { ref, computed, type PropType } from 'vue'
 
 // types
-import type { Session } from '@/types/Session/Session'
-import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
+import type { Retrospective } from '@/types/Retrospective/Retrospective';
 
 // enums
 import Model from '@/enum/modules/Model';
 
 // common components
 import SessionRecorderModal from '@/components/atomic-design/organisms/RecorderModal/index.vue';
+import { sessionStore } from '@/stores/session/session';
 
 
 const props = defineProps({
-  session: {
-    type: Object as PropType<Session>,
-    required: true
-  },
-  oneOnOne: {
-    type: Object as PropType<OneOnOne>,
+  retrospective: {
+    type: Object as PropType<Retrospective>,
     required: true
   }
 })
@@ -46,10 +37,11 @@ const props = defineProps({
 
 const sessionRecorderModal = ref<InstanceType<typeof SessionRecorderModal>>()
 
+const session = computed(() => sessionStore().entries.find(i => i.sessionable_id == props.retrospective.retrospective_id && i.sessionable_type == 'retrospective'))
 const isSessionComplete = computed(() =>
-  props.session.status === 'completed' &&
-  props.session.transcription_status === 'completed' &&
-  props.session.recording_status === 'completed'
+  session.value?.status === 'completed' &&
+  session.value?.transcription_status === 'completed' &&
+  session.value?.recording_status === 'completed'
 );
 
 function handleViewRecording() {

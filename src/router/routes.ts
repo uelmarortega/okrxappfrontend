@@ -31,8 +31,9 @@ export default <RouteRecordRaw[]>[
           {
             path: 'overview',
             name: 'dashboard.view',
-            component: () => import('@/views/Organization/children/Dashboard/children/UserView/index.vue')
-          },
+            component: () =>
+              import('@/views/Organization/children/Dashboard/children/UserView/index.vue')
+          }
         ]
       },
       {
@@ -319,7 +320,7 @@ export default <RouteRecordRaw[]>[
             path: ':one_on_one_id/overview',
             name: 'one_on_one.overview',
             component: () =>
-              import('@/views/Organization/children/OneOnOnes/children/Overview/index.vue'),
+              import('@/views/Organization/children/OneOnOnes/children/Overview/index.vue')
           },
 
           {
@@ -344,10 +345,9 @@ export default <RouteRecordRaw[]>[
                   import(
                     '@/views/Organization/children/OneOnOnes/children/AIPowered/children/Insights/index.vue'
                   )
-              },
+              }
             ]
           },
-
 
           {
             path: ':one_on_one_id',
@@ -470,7 +470,7 @@ export default <RouteRecordRaw[]>[
                   import(
                     '@/views/Organization/children/OneOnOnes/children/Detail/children/Export/index.vue'
                   )
-              },
+              }
             ]
           }
         ]
@@ -686,7 +686,7 @@ export default <RouteRecordRaw[]>[
                   import(
                     '@/views/Organization/children/WinWinReports/children/Detail/children/Signature/index.vue'
                   ),
-                meta: { label: 'Complete' },
+                meta: { label: 'Complete' }
               },
               {
                 path: 'complete',
@@ -755,10 +755,10 @@ export default <RouteRecordRaw[]>[
                   import(
                     '@/views/Organization/children/WinWinReports/children/Detail/children/Export/index.vue'
                   )
-              },
+              }
             ]
-          },
-        ],
+          }
+        ]
       },
       {
         path: 'retrospectives',
@@ -861,6 +861,31 @@ export default <RouteRecordRaw[]>[
                     '@/views/Organization/children/Retrospectives/children/Edit/Misc/index.vue'
                   )
               }
+            ]
+          },
+          {
+            path: ':retrospective_id/overview',
+            name: 'retrospective.overview',
+            component: () =>
+              import('@/views/Organization/children/Retrospectives/children/Overview/index.vue'),
+            redirect: { name: 'retrospective.overview.main' },
+            children: [
+              {
+                path: '',
+                name: 'retrospective.overview.main',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/Retrospectives/children/Overview/children/Main/index.vue'
+                  )
+              },
+              {
+                path: 'start_retro',
+                name: 'retrospective.overview.start_retro',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/Retrospectives/children/Overview/children/StartRetro/index.vue'
+                  )
+              },
             ]
           },
           {
@@ -1164,16 +1189,14 @@ export default <RouteRecordRaw[]>[
             component: () =>
               import(
                 '@/views/Organization/children/Reports/children/Huddles/children/List/index.vue'
-              ),
+              )
           },
           {
             path: 'one_on_one',
             name: 'reporting.one_on_one',
             meta: { label: '1:1s' },
             component: () =>
-              import(
-                '@/views/Organization/children/Reports/children/OneOnOnes/List/index.vue'
-              ),
+              import('@/views/Organization/children/Reports/children/OneOnOnes/List/index.vue'),
 
             children: [
               {
@@ -1191,21 +1214,16 @@ export default <RouteRecordRaw[]>[
             name: 'reporting.win_win',
             meta: { label: 'Win:Wins' },
             component: () =>
-              import(
-                '@/views/Organization/children/Reports/children/WinWins/List/index.vue'
-              ),
+              import('@/views/Organization/children/Reports/children/WinWins/List/index.vue')
           },
           {
             path: 'retrospective',
             name: 'reporting.retrospective',
             meta: { label: 'Retrospectives' },
             component: () =>
-              import(
-                '@/views/Organization/children/Reports/children/Retrospectives/List/index.vue'
-              ),
+              import('@/views/Organization/children/Reports/children/Retrospectives/List/index.vue')
           }
-        ],
-
+        ]
       },
       {
         path: 'settings',
@@ -1327,25 +1345,20 @@ export default <RouteRecordRaw[]>[
   {
     path: '/win_win_client_pocs/:uuid/feedback',
     name: 'client_poc_tsd_feedback_form',
-    component: () =>
-      import('@/views/WinWinReportClientPocTsdFeedbackForm/index.vue'),
+    component: () => import('@/views/WinWinReportClientPocTsdFeedbackForm/index.vue'),
     redirect: { name: 'client_poc_tsd_feedback_form.forms' },
     children: [
       {
         path: 'forms',
         name: 'client_poc_tsd_feedback_form.forms',
         component: () =>
-          import(
-            '@/views/WinWinReportClientPocTsdFeedbackForm/children/FeedbackForms/index.vue'
-          )
+          import('@/views/WinWinReportClientPocTsdFeedbackForm/children/FeedbackForms/index.vue')
       },
       {
         path: 'value_ratings',
         name: 'client_poc_tsd_feedback_form.value_ratings',
         component: () =>
-          import(
-            '@/views/WinWinReportClientPocTsdFeedbackForm/children/ValueRatings/index.vue'
-          )
+          import('@/views/WinWinReportClientPocTsdFeedbackForm/children/ValueRatings/index.vue')
       }
     ]
   },

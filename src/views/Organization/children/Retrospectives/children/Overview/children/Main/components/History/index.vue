@@ -1,7 +1,7 @@
 <template>
   <div class="mx-4">
     <div class="flex justify-between mb-4">
-      <div class="text-md">1:1 Meeting Room History</div>
+      <div class="text-md">Retrospective History</div>
 
       <ButtonGroup v-model="initialSelection" :options="selections" size="sm" class="h-[30px]" />
     </div>
@@ -10,8 +10,8 @@
       v-if="!noData"
       ref="table"
       :query="query"
-      :ajaxUrl="'sessions'"
-      identifierField="session_id"
+      :ajaxUrl="'retrospectives'"
+      identifierField="retrospective_id"
       @initialLoaded="handleWhenLoaded"
       @loaded="mergeLoaded"
     >
@@ -33,42 +33,19 @@
       </template>
       <template v-slot:body="row">
         <td class="border-r border-b text-base py-2 px-4 text-center">
-          {{ format(parseISO(row.session_date), 'dd MMM yyyy') }}
+          <SessionDate :retrospective="row" />
         </td>
         <td class="border-r border-b text-base py-2 px-4 text-center">
-          <Status :session="row" />
+          <Status :retrospective="row" />
         </td>
         <td class="border-r border-b text-base py-2 px-4 text-center">
-          <Attendance :session="row" />
+          <Attendance :retrospective="row" />
         </td>
         <td class="border-r border-b text-base py-2 px-4 text-center">
-          <div
-            class="text-gray-600"
-            :class="{
-              '!text-danger': row.status == 'missed',
-              '!text-warning': row.status == 'stopped' || row.status == 'in-progress'
-            }"
-            v-if="row.status != 'pending'"
-          >
-            <div v-if="row.status != 'missed'">
-              <div
-                v-for="(duration, index) in getMilliDuration(row)"
-                :key="index"
-                v-tippy="'Duration'"
-              >
-                {{
-                  useDateFormatter().humanReadableTimeStringV2(
-                    duration.time_run_in_milliseconds,
-                    '--'
-                  )
-                }}
-              </div>
-            </div>
-            <div v-if="row.status == 'missed'" class="capitalize">no duration</div>
-          </div>
+          <SessionDuration :retrospective="retrospective" />
         </td>
-        <td class="border-r border-b text-base py-2 px-4">
-          <!--  -->
+        <td class="border-r border-b text-center py-2 px-4">
+          <Action :retrospective="row" />
         </td>
       </template>
     </Table>
@@ -93,16 +70,12 @@
 <script setup lang="ts">
 // npm dependencies
 import { ref, computed, type PropType } from 'vue'
-import { format, parseISO } from 'date-fns'
 
 // types
 import type { Retrospective } from '@/types/Retrospective/Retrospective'
 
-// composables
-import { useDateFormatter } from '@/composables/utils/useDateFormatter'
-
 // stores
-import { sessionStore } from '@/stores/session/session'
+import { retrospectiveStore } from '@/stores/retrospective/retrospective'
 
 // atomic components
 import ButtonGroup from '@/components/atomic-design/atoms/ButtonGroups.vue'
@@ -111,7 +84,8 @@ import Table from '@/components/atomic-design/molecules/Table.vue'
 // relative components
 import Status from './components/Status.vue'
 import Attendance from './components/Attendance/index.vue'
-import RecorderStatus from './components/RecorderStatus.vue'
+import SessionDate from './components/SessionDate.vue'
+import SessionDuration from './components/SessionDuration.vue'
 import Action from './components/Action.vue'
 
 const props = defineProps({
@@ -133,8 +107,7 @@ const selections = [
 
 const query = computed(() => {
   const baseQuery = {
-    parent_id: props.retrospective.retrospective_id,
-    id: props.retrospective.retrospective_id,
+    include_children_of: props.retrospective.retrospective_id,
     order_by: 'id',
     order_direction: 'DESC',
     eager_loads: [
@@ -144,7 +117,8 @@ const query = computed(() => {
       'retrospectiveFacilitators.user.profile',
       'authRetrospectiveUser',
       'schedule',
-      'latestSession',
+      'latestSession.attendances.user.profile',
+      'latestSession.stopwatch',
     ],
     eager_load_counts: ['retrospectiveUsers', 'retrospectiveActionItems']
   }
@@ -156,17 +130,12 @@ const query = computed(() => {
 
   return baseQuery
 })
-
-function getMilliDuration(session: any) {
-  return session?.timers?.filter((i: any) => i.timerable_id === session.session_id) || []
-}
-
 function handleWhenLoaded(data: any) {
   if (!data.data.length) {
     noData.value = true
   }
 }
 function mergeLoaded(data: any) {
-  sessionStore().merge(data.data)
+  retrospectiveStore().merge(data.data)
 }
 </script>

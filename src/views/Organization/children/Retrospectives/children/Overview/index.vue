@@ -8,9 +8,11 @@
         {{ useDateFormatter().formatDate(oneOnOneStore().currentDate, 'cccc, LLL do, yyyy') }}
       </div>
     </div>
-    <Info :retrospective="retrospective" />
-    <NextSchedule :retrospective="retrospective" />
-    <History :retrospective="retrospective" />
+    <div class="relative grow">
+      <PerfectScrollbar class="!absolute h-full w-full">
+        <router-view :retrospective="retrospective" />
+      </PerfectScrollbar>
+    </div>
   </div>
   <UnableToAccessPage v-else-if="isLoaded" />
   <div class="absolute-center" v-else>
@@ -26,20 +28,14 @@ import { useRoute } from 'vue-router'
 // stores
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 import { retrospectiveStore } from '@/stores/retrospective/retrospective'
-import { scheduleStore } from '@/stores/schedule/schedule'
 
 // composables
 import { useDateFormatter } from '@/composables/utils/useDateFormatter'
+import useRetrospective from '@/composables/utils/Retrospective/useRetrospective'
 
 // common components
 import UnableToAccessPage from '@/components/atomic-design/atoms/UnableToAccessPage.vue'
 import LoadingIndicator from '@/components/atomic-design/molecules/LoadingIndicator.vue'
-
-// relative components
-import Info from './components/Info.vue'
-import NextSchedule from './components/NextSchedule.vue'
-import History from './components/History/index.vue'
-import useRetrospective from '@/composables/utils/Retrospective/useRetrospective'
 
 const route = useRoute()
 const isLoaded = ref(false)

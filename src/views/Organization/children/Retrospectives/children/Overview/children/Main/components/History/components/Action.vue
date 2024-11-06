@@ -1,5 +1,5 @@
 <template>
-  <div class="flex items-center justify-end">
+  <div>
     <router-link :to="sessionRedirect" target="_blank"
       class="whitespace-nowrap border px-[0.5rem] py-[0.15rem] rounded text-primary bg-white ml-2 font-medium !text-[12px]">
       View
@@ -12,25 +12,17 @@
 import { computed, type PropType } from 'vue';
 
 // types
-import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
-import type { Session } from '@/types/Session/Session'
-
-// enums
-// import Model from '@/enum/modules/Model';
+import type { Retrospective } from '@/types/Retrospective/Retrospective';
 
 const props = defineProps({
-  oneOnOne: {
-    type: Object as PropType<OneOnOne>,
-    required: true
-  },
-  session: {
-    type: Object as PropType<Session>,
+  retrospective: {
+    type: Object as PropType<Retrospective>,
     required: true
   },
 })
 
 const sessionRedirect = computed(() => {
-  return { name: 'one_on_one', params: { one_on_one_id: props.session.sessionable_id }, query: { session_date: props.session.session_date } }
+  return { name: 'retrospective', params: { retrospective_id: props.retrospective.retrospective_id } }
 })
 
 </script>

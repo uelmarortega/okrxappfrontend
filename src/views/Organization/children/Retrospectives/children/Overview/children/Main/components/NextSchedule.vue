@@ -1,6 +1,6 @@
 <template>
   <div class="mx-4 mb-5">
-    <div class="text-md mb-3" v-if="nextSchedule">{{ isToday ? "Today's" : 'Next'}} 1:1 Meeting Schedule</div>
+    <div class="text-md mb-3" v-if="nextSchedule">{{ isToday ? "Today's" : 'Next'}} Retrospective Schedule</div>
 
     <div class="bg-blue-600 text-white rounded py-4 px-6">
       <div class="flex">
@@ -16,16 +16,16 @@
         </div>
 
         <div class="flex flex-col justify-center ml-auto">
-          <!-- <button v-if="authOneOnOneUser?.role === OneOnOneUserRole.Member" @click="handleCheckIn" type="button"
+          <button v-if="authRetrospectiveUser?.role === RetrospectiveUserRole.Facilitator" type="button"
             class="px-4 py-2 text-md font-medium text-center inline-flex items-center border bg-blue text-white hover:bg-white hover:text-primary !border-white rounded-lg focus:ring-4 focus:outline-none focus:ring-blue-300">
-            Start Check-in
+            Start Session
             <Fa class="ml-2 text-md" :icon="['fal', 'arrow-right']" />
           </button>
-          <router-link v-else :to="{ name: 'one_on_one.ai_powered.insights' }" type="button"
+          <router-link v-else-if="isToday" :to="{ name: 'retrospective', params: { retrospective_id: retrospective.retrospective_id } }" type="button"
             class="px-4 py-2 text-md font-medium text-center inline-flex items-center border bg-blue text-white hover:bg-white hover:text-primary !border-white rounded-lg focus:ring-4 focus:outline-none focus:ring-blue-300">
-            View Pre-Meeting Insights
+            Proceed to Retrospective
             <Fa class="ml-2 text-md" :icon="['fal', 'arrow-right']" />
-          </router-link> -->
+          </router-link>
         </div>
       </div>
     </div>
@@ -51,8 +51,8 @@ import { retrospectiveUserStore } from '@/stores/retrospective/retrospective_use
 
 // atomic components
 import TimeSchedule from '@/components/atomic-design/atoms/TimeSchedule.vue'
-import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole';
 import getNextSchedule from '@/lib/Schedule/GetNextSchedule';
+import RetrospectiveUserRole from '@/enum/modules/retrospective_user/RetrospectiveUserRole';
 
 const props = defineProps({
   retrospective: {
