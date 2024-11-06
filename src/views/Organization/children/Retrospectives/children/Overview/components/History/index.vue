@@ -1,0 +1,172 @@
+<template>
+  <div class="mx-4">
+    <div class="flex justify-between mb-4">
+      <div class="text-md">1:1 Meeting Room History</div>
+
+      <ButtonGroup v-model="initialSelection" :options="selections" size="sm" class="h-[30px]" />
+    </div>
+
+    <Table
+      v-if="!noData"
+      ref="table"
+      :query="query"
+      :ajaxUrl="'sessions'"
+      identifierField="session_id"
+      @initialLoaded="handleWhenLoaded"
+      @loaded="mergeLoaded"
+    >
+      <template v-slot:header>
+        <tr class="bg-gray-50 text-center th:border-r">
+          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Date</th>
+          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Status</th>
+          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+            Attendees
+          </th>
+          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Duration</th>
+          <th
+            class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base"
+            style="width: 300px"
+          >
+            Action
+          </th>
+        </tr>
+      </template>
+      <template v-slot:body="row">
+        <td class="border-r border-b text-base py-2 px-4 text-center">
+          {{ format(parseISO(row.session_date), 'dd MMM yyyy') }}
+        </td>
+        <td class="border-r border-b text-base py-2 px-4 text-center">
+          <Status :session="row" />
+        </td>
+        <td class="border-r border-b text-base py-2 px-4 text-center">
+          <Attendance :session="row" />
+        </td>
+        <td class="border-r border-b text-base py-2 px-4 text-center">
+          <div
+            class="text-gray-600"
+            :class="{
+              '!text-danger': row.status == 'missed',
+              '!text-warning': row.status == 'stopped' || row.status == 'in-progress'
+            }"
+            v-if="row.status != 'pending'"
+          >
+            <div v-if="row.status != 'missed'">
+              <div
+                v-for="(duration, index) in getMilliDuration(row)"
+                :key="index"
+                v-tippy="'Duration'"
+              >
+                {{
+                  useDateFormatter().humanReadableTimeStringV2(
+                    duration.time_run_in_milliseconds,
+                    '--'
+                  )
+                }}
+              </div>
+            </div>
+            <div v-if="row.status == 'missed'" class="capitalize">no duration</div>
+          </div>
+        </td>
+        <td class="border-r border-b text-base py-2 px-4">
+          <!--  -->
+        </td>
+      </template>
+    </Table>
+
+    <div v-else>
+      <div class="flex flex-col items-center">
+        <img class="mr-2 mb-10" src="@/assets/images/empty_list/no-1on1.svg" />
+        <p class="text-2xl font-normal mb-4 text-slate-700">No History Meetings</p>
+        <p class="text-[15px] font-normal text-slate-600">
+          There are no recorded meetings at this time. Once meetings take place,
+        </p>
+        <p class="text-[15px] font-normal text-slate-600">
+          you’ll find a history of past discussions, feedback, and action points to help track
+          progress
+        </p>
+        <p class="text-[15px] font-normal text-slate-600">and stay aligned with your goals.</p>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+// npm dependencies
+import { ref, computed, type PropType } from 'vue'
+import { format, parseISO } from 'date-fns'
+
+// types
+import type { Retrospective } from '@/types/Retrospective/Retrospective'
+
+// composables
+import { useDateFormatter } from '@/composables/utils/useDateFormatter'
+
+// stores
+import { sessionStore } from '@/stores/session/session'
+
+// atomic components
+import ButtonGroup from '@/components/atomic-design/atoms/ButtonGroups.vue'
+import Table from '@/components/atomic-design/molecules/Table.vue'
+
+// relative components
+import Status from './components/Status.vue'
+import Attendance from './components/Attendance/index.vue'
+import RecorderStatus from './components/RecorderStatus.vue'
+import Action from './components/Action.vue'
+
+const props = defineProps({
+  retrospective: {
+    type: Object as PropType<Retrospective>,
+    required: true
+  }
+})
+
+const table = ref<InstanceType<typeof Table>>()
+const noData = ref(false)
+const initialSelection = ref('all')
+
+const selections = [
+  { label: 'All', value: 'all' },
+  { label: 'Conducted', value: 'completed' },
+  { label: 'Missed', value: 'missed' }
+]
+
+const query = computed(() => {
+  const baseQuery = {
+    parent_id: props.retrospective.retrospective_id,
+    id: props.retrospective.retrospective_id,
+    order_by: 'id',
+    order_direction: 'DESC',
+    eager_loads: [
+      'retrospectiveFormat',
+      'retrospectiveFacilitators',
+      'retrospectiveFacilitators.user',
+      'retrospectiveFacilitators.user.profile',
+      'authRetrospectiveUser',
+      'schedule',
+      'latestSession',
+    ],
+    eager_load_counts: ['retrospectiveUsers', 'retrospectiveActionItems']
+  }
+
+  if (initialSelection.value !== 'all') {
+    // @ts-ignore
+    baseQuery.status = initialSelection.value
+  }
+
+  return baseQuery
+})
+
+function getMilliDuration(session: any) {
+  return session?.timers?.filter((i: any) => i.timerable_id === session.session_id) || []
+}
+
+function handleWhenLoaded(data: any) {
+  if (!data.data.length) {
+    noData.value = true
+  }
+}
+function mergeLoaded(data: any) {
+  sessionStore().merge(data.data)
+}
+</script>

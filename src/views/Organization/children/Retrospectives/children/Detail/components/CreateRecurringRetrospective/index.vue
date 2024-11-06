@@ -1,7 +1,7 @@
 <template>
-    <div v-if="!isFetching">
-      <div v-if="shouldCreateNewChild">
-        <RetroFormatSelection :retrospective="retrospective" />
+    <div v-if="!isFetching" class="h-full flex items-center">
+      <div v-if="shouldCreateNewChild" class="mx-auto bg-white w-[500px] h-[300px] shadow rounded-md">
+        <!-- <RetroFormatSelection :retrospective="retrospective" /> -->
       </div>
       <div v-else>
         Redirecting...
