@@ -201,7 +201,7 @@ export default {
             .then((data) => okrxEntryStore().insert(data))
         } else {
           if (this.waypoint.entry_id) {
-            okrxEntryStore().delete(this.waypoint.entry_id, null, this.waypointEntryAbortController, true)
+            okrxEntryStore().delete(this.waypoint.entry_id, null, this.waypointEntryAbortController)
           }
         }
       }, 500)
@@ -220,9 +220,9 @@ export default {
         if (this.waypoint.waypoint_id) {
           if (this.form.target_value || this.form.target_value === 0) {
             waypointForm.value = this.form.target_value
-            okrxWaypointStore().patch(this.waypoint.waypoint_id, waypointForm, this.abortController, true)
+            okrxWaypointStore().patch(this.waypoint.waypoint_id, waypointForm, this.abortController)
           } else {
-            okrxWaypointStore().delete(this.waypoint.waypoint_id, null, this.abortController, true)
+            okrxWaypointStore().delete(this.waypoint.waypoint_id, null, this.abortController)
           }
         } else {
           if (this.form.target_value || this.form.target_value === 0) {
@@ -251,11 +251,11 @@ export default {
         })
 
         if (this.waypoint.waypoint_id) {
-          okrxWaypointStore().patch(this.waypoint.waypoint_id, waypointForm, this.abortController, true)
+          okrxWaypointStore().patch(this.waypoint.waypoint_id, waypointForm, this.abortController)
         }
         
         if (this.waypoint.entry_id) {
-          okrxEntryStore().patch(this.waypoint.entry_id, waypointForm, this.abortController, true)
+          okrxEntryStore().patch(this.waypoint.entry_id, waypointForm, this.abortController)
         } 
       }, 500)
     },
