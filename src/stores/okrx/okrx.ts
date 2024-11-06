@@ -97,14 +97,14 @@ export const okrxStore = defineStore('okrx', () => {
   const updateRecipient = (id: number, form: Form) => {
     return new Promise((resolve, reject) => {
       form.patch(`${import.meta.env.VITE_BACKEND_URL}/api/okrxs/` + id + `/update_recipient`)
-        .then(({ data: { data } }: any) => {
-          crud.insert(data)
+      .then(({ data: { data } }: any) => {
+        crud.insert(data)
 
-          resolve(data)
-        })
-        .catch((error: any) => {
-          reject(error)
-        })
+        resolve(data)
+      })
+      .catch((error: any) => {
+        reject(error)
+      })
     })
   }
 
@@ -184,7 +184,7 @@ export const okrxStore = defineStore('okrx', () => {
    */
   const validateAccess = (okrx_id: number, params: object | null = null) => {
     return new Promise((resolve, reject) => {
-      axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/okrxs/${okrx_id}/validate_access`, { params })
+      axios.get(`${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/okrxs/${okrx_id}/validate_access`, { params })
         .then(({ data }) => {
           resolve(data)
         })
