@@ -1,36 +1,35 @@
 <template>
-  <div>
-    <div v-if="isLoaded">
-      <!-- Overview -->
-      <InsightOverview class="border-b py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights"
-        :oneOnOneUser="authOneOnOneUser" />
 
-      <!-- Emotional Reflection -->
-      <EmotionalReflection class="border-b py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
-        :oneOnOneUser="authOneOnOneUser" />
+  <div v-if="isLoaded">
+    <!-- Overview -->
+    <InsightOverview class="border-b py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights"
+      :oneOnOneUser="authOneOnOneUser" />
 
-      <!-- Non-Violent Comm.-->
-      <NvcGuide class="border-b py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
-        :oneOnOneUser="authOneOnOneUser" />
+    <!-- Emotional Reflection -->
+    <EmotionalReflection class="border-b py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
+      :oneOnOneUser="authOneOnOneUser" />
 
-      <!-- Individual OKRx Scoreboard.-->
-      <OkrxOverview class="border-b py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
-        :oneOnOneUser="authOneOnOneUser" />
+    <!-- Non-Violent Comm.-->
+    <NvcGuide class="border-b py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
+      :oneOnOneUser="authOneOnOneUser" />
 
-      <!-- Key focus areas.-->
-      <KeyFocusAreas class="border-b py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
-        :oneOnOneUser="authOneOnOneUser" />
+    <!-- Individual OKRx Scoreboard.-->
+    <OkrxOverview class="border-b py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
+      :oneOnOneUser="authOneOnOneUser" />
 
-      <!-- Suggested Discussion Topics & Questions.-->
-      <SuggestedDiscussionTopics class="py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
-        :oneOnOneUser="authOneOnOneUser" :class="{ 'border-b': authOneOnOneUser?.role == OneOnOneUserRole.Leader }" />
+    <!-- Key focus areas.-->
+    <KeyFocusAreas class="border-b py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
+      :oneOnOneUser="authOneOnOneUser" />
 
-      <!-- Coaching Log Overview -->
-      <CoachingLogOverview class="py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
-        :oneOnOneUser="authOneOnOneUser" v-if="authOneOnOneUser?.role == OneOnOneUserRole.Leader" />
-    </div>
-    <LoaderPlaceholder v-else />
+    <!-- Suggested Discussion Topics & Questions.-->
+    <SuggestedDiscussionTopics class="py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
+      :oneOnOneUser="authOneOnOneUser" :class="{ 'border-b': authOneOnOneUser?.role == OneOnOneUserRole.Leader }" />
+
+    <!-- Coaching Log Overview -->
+    <CoachingLogOverview class="py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
+      :oneOnOneUser="authOneOnOneUser" v-if="authOneOnOneUser?.role == OneOnOneUserRole.Leader" />
   </div>
+  <LoaderPlaceholder v-else />
 </template>
 
 <script setup lang="ts">

@@ -9,9 +9,10 @@
       <Fa class="ml-2 text-md" :icon="['fal', 'arrow-right']" />
     </button>
 
-    <SessionPopupInfo description="Click the button above to start the session!">
+    <SessionPopupInfo description="Click the button above to start the session!" v-if="isVisible">
       <template #icon>
-        <Fa :icon="['fal', 'chevron-up']" class="text-white relative inline-flex h-3 w-3" />
+        <Fa :icon="['fal', 'chevron-up']" class="text-white relative inline-flex h-3 w-3" @click="hidePopover"
+          v-tippy="'Close'" />
       </template>
     </SessionPopupInfo>
   </div>
@@ -38,9 +39,10 @@
       <Fa class="ml-2 text-md" :icon="['fal', 'arrow-right']" />
     </button>
 
-    <SessionPopupInfo description="Click the button above to proceed with the session!">
+    <SessionPopupInfo description="Click the button above to proceed with the session!" v-if="isVisible">
       <template #icon>
-        <Fa :icon="['fal', 'chevron-up']" class="text-white relative inline-flex h-3 w-3" />
+        <Fa :icon="['fal', 'chevron-up']" class="text-white relative inline-flex h-3 w-3" @click="hidePopover"
+          v-tippy="'Close'" />
       </template>
     </SessionPopupInfo>
   </div>
@@ -61,7 +63,7 @@
 </template>
 <script lang="ts" setup>
 // npm dependencies
-import type { PropType } from 'vue';
+import { ref, type PropType } from 'vue';
 import { useRouter } from 'vue-router';
 
 // enums
@@ -91,6 +93,7 @@ const props = defineProps({
 })
 
 const router = useRouter()
+const isVisible = ref(true)
 
 // functions
 function startSession(redo = false) {
@@ -136,6 +139,10 @@ async function createVideoRoom() {
 
   await videoRoomStore().post(form)
 }
+function hidePopover() {
+  isVisible.value = false;
+};
+
 </script>
 
 <style lang="scss" scoped>

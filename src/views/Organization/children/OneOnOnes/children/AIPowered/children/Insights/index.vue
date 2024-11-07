@@ -95,52 +95,73 @@
 
       <!-- ai insights -->
       <div v-if="session.meta?.pre_meeting_insight_status" class="w-full h-full col-span-6 relative">
-        <PerfectScrollbar v-if="preMeetingInsightStatus == 'completed'" ref="scrollable"
-          class="!absolute h-full w-full">
-          <div class="p-4">
-            <div class="border-b pb-5">
-              <div class="flex items-center text-md mb-2">
-                <div class="flex items-center mr-auto">
-                  <Fa :icon="['fas', 'sparkles']" class="text-primary mr-3" />
-                  Pre-Meeting Insights for {{
-                    userMember?.profile?.full_name
-                  }} -
-                  {{ userMember?.profile?.role }}
 
-                  <div class="flex ml-3 space-x-1">
-                    <UserAvatar v-if="userLeader" :id="userLeader?.user_id"
-                      class="rounded-full hover:ring-2 hover:ring-green-300" :size="32" :user="userLeader" v-tippy="{
-                        content: `<span class='capitalize text-sm'>${userLeader?.profile?.full_name} </br>(${userLeader?.profile?.role ? userLeader?.profile.role : 'Unassigned'}) </span>`,
-                        placement: 'top'
-                      }" />
-                    <UserAvatar v-if="userMember" :id="userMember?.user_id"
-                      class="rounded-full hover:ring-2 hover:ring-green-300" :size="32" :user="userMember" v-tippy="{
-                        content: `<span class='capitalize text-sm'>${userMember?.profile?.full_name} </br>(${userMember?.profile?.role ? userMember?.profile.role : 'Unassigned'}) </span>`,
-                        placement: 'top'
-                      }" />
-                  </div>
-                </div>
-
-                <!-- we'll add download button here -->
-                <Button size="sm" color="light" class="rounded-md !text-gray-700"
-                  v-tippy="'Download AI generated summary'" @click="download">
-                  <div class="flex items-center">
-                    <Fa :icon="['fal', 'download']" class="mr-1"></Fa> Download
-                    <Spinner size="4" class="ml-2" v-if="oneOnOneStore().isExportPdfDownloaded" />
-                  </div>
-                </Button>
-              </div>
-              <span class="text-primary font-semibold text-base bg-blue-100 p-1 px-2 rounded" v-if="oneOnOne?.schedule">
-                {{ useDateFormatter().formatDate(oneOnOneStore().currentDate, 'EEEE, dd MMM yyyy') + ` | ${timeSlot}` }}
-              </span>
-            </div>
-
-
-            <!-- generated insights -->
-            <Generated :one-on-one="oneOnOne" :session="session" class="exportPdf" />
-
+        <!-- purposely put outside the scrollbar to eliminate scroll when exporting
+        in absolute centered -->
+        <div v-if="oneOnOneStore().isExportPdfDownloaded" class="spinner-overlay flex flex-col items-center">
+          <Spinner size="10" />
+          <div class="flex mt-2">
+            <h2 class="text-lg font-medium ml-2">Exporting...</h2>
           </div>
-        </PerfectScrollbar>
+        </div>
+
+        <div v-if="preMeetingInsightStatus == 'completed'">
+          <PerfectScrollbar ref="scrollable" class="!absolute h-full w-full">
+            <div class="p-4">
+              <div class="border-b pb-5">
+                <div class="flex items-center text-md mb-2">
+                  <div class="flex items-center mr-auto">
+                    <Fa :icon="['fas', 'sparkles']" class="text-primary mr-3" />
+                    Pre-Meeting Insights for {{
+                      userMember?.profile?.full_name
+                    }} -
+                    {{ userMember?.profile?.role }}
+
+                    <div class="flex ml-3 space-x-1">
+                      <UserAvatar v-if="userLeader" :id="userLeader?.user_id"
+                        class="rounded-full hover:ring-2 hover:ring-green-300" :size="32" :user="userLeader" v-tippy="{
+                          content: `<span class='capitalize text-sm'>${userLeader?.profile?.full_name} </br>(${userLeader?.profile?.role ? userLeader?.profile.role : 'Unassigned'}) </span>`,
+                          placement: 'top'
+                        }" />
+                      <UserAvatar v-if="userMember" :id="userMember?.user_id"
+                        class="rounded-full hover:ring-2 hover:ring-green-300" :size="32" :user="userMember" v-tippy="{
+                          content: `<span class='capitalize text-sm'>${userMember?.profile?.full_name} </br>(${userMember?.profile?.role ? userMember?.profile.role : 'Unassigned'}) </span>`,
+                          placement: 'top'
+                        }" />
+                    </div>
+                  </div>
+
+                  <!-- we'll add download button here -->
+                  <Button size="sm" color="light" class="rounded-md !text-gray-700"
+                    v-tippy="'Download AI generated summary'" @click="download">
+                    <div class="flex items-center">
+                      <Fa :icon="['fal', 'download']" class="mr-1"></Fa> Download
+                    </div>
+                  </Button>
+                </div>
+                <span class="text-primary font-semibold text-base bg-blue-100 p-1 px-2 rounded"
+                  v-if="oneOnOne?.schedule">
+                  {{ useDateFormatter().formatDate(oneOnOneStore().currentDate, 'EEEE, dd MMM yyyy') + ` | ${timeSlot}`
+                  }}
+                </span>
+              </div>
+
+              <div id="exportPdf">
+                <div class="export-name text-center mb-5" style="display: none;">
+                  <h2 class="text-md capitalize font-medium">{{ oneOnOne?.name + ' (' +
+                    useDateFormatter().formatDate(oneOnOneStore().currentDate, 'LLL do, yyyy') + ')' }} | Pre-Meeting
+                    Insights</h2>
+                  <div>Member: {{ userMember?.profile?.full_name }}</div>
+                  <div>Leader: {{ userLeader?.profile?.full_name }}</div>
+                </div>
+                <!-- generated insights -->
+                <Generated :one-on-one="oneOnOne" :session="session" />
+              </div>
+
+            </div>
+          </PerfectScrollbar>
+        </div>
+
         <div v-else-if="preMeetingInsightStatus == 'failed'" class="absolute-center">
           <div class="flex flex-col items-center gap-3">
             <div>
@@ -157,6 +178,7 @@
             </div>
           </div>
         </div>
+
         <div v-else class="absolute-center">
           <div class="flex flex-col items-center gap-3">
             <div>
@@ -260,6 +282,7 @@ const busy = ref(false)
 const generatedModal = ref<InstanceType<typeof GeneratedModal>>()
 const isRequestingToGenerate = ref(false)
 
+
 // computed
 const preMeetingInsightStatus = computed(() => props.session?.meta?.pre_meeting_insight_status)
 const oneOnOneUsers = computed(() =>
@@ -306,7 +329,7 @@ function download() {
 function handleDownload() {
   busy.value = true;
 
-  const element = document.querySelector<HTMLElement>('.exportPdf');
+  const element = document.getElementById('exportPdf')
   const filename = `AI_Pre_Meeting_Summary_${props.session?.session_date}.pdf`
 
   const options = {
@@ -319,14 +342,15 @@ function handleDownload() {
   };
 
   const buttonElements = element?.querySelectorAll('button');
-
   buttonElements?.forEach(button => button.style.visibility = 'hidden');
+  element?.classList.add('print')
   html2pdf().from(element).set(options).save().then(() => {
     setTimeout(() => {
       busy.value = false
       oneOnOneStore().isExportPdfDownloaded = false
 
       buttonElements?.forEach(button => button.style.visibility = 'visible');
+      element?.classList.remove('print');
     }, 500)
   });
 }
@@ -386,5 +410,25 @@ watch(() => oneOnOneStore().isExportPdfDownloaded, (val) => {
 
 .animation-delay-400 {
   animation-delay: 0.4s;
+}
+
+// for pdf export custom classes
+.print {
+  .export-name {
+    display: block !important;
+  }
+}
+
+.spinner-overlay {
+  position: fixed;
+  top: 8rem;
+  right: 0;
+  width: 50%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  background-color: rgba(255, 255, 255, 0.878);
 }
 </style>

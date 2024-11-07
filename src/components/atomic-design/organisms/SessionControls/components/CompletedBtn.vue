@@ -1,9 +1,11 @@
 <template>
   <div>
-    <button outlined v-if="!readonly || true" v-tippy="{content: 'Reconduct Session', placement: 'bottom'}" class="text-warning py-2 px-3">
+    <button outlined v-if="!readonly && role != 'member'"
+      v-tippy="{ content: 'Reconduct Session', placement: 'bottom' }" class="text-warning py-2 px-3">
       <Fa :icon="['fal', 'rotate-right']" @click="submit" />
     </button>
-    <span v-if="!doNotDisplayCompletedStatus" class="text-success rounded py-2 px-3 font-semibold border-success border">
+    <span v-if="!doNotDisplayCompletedStatus"
+      class="text-success rounded py-2 px-3 font-semibold border-success border">
       <Fa :icon="['fal', 'check-circle']" class="mr-2"></Fa>
       Completed
     </span>
@@ -40,6 +42,10 @@ const props = defineProps({
   },
   doNotDisplayCompletedStatus: {
     type: Boolean
+  },
+  role: {
+    type: String,
+    required: true
   },
 })
 
