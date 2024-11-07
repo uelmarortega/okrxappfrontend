@@ -56,6 +56,9 @@
           </div>
         </div>
 
+        <!-- Template selction available for leader only -->
+        <TemplateSelection v-if="isLeaderRole" />
+
         <div v-if="preMeetingInsightStatus == 'completed'">
           <PerfectScrollbar ref="scrollable" class="!absolute h-full w-full">
             <div class="p-4">
@@ -181,6 +184,7 @@ import Cookies from 'js-cookie';
 
 // enums
 import Model from '@/enum/modules/Model'
+import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole'
 
 // types
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
@@ -206,11 +210,10 @@ import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 import Okrxs from '@/views/Organization/children/OneOnOnes/children/Detail/children/Okrxs/index.vue'
 import LottieAnimation from '@/components/atomic-design/atoms/LottieAnimation.vue'
 
-
 // relative components
 import SessionRecap from './components/SessionRecap/index.vue'
 import Generated from './components/Generated/index.vue'
-import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole'
+import TemplateSelection from './components/TemplateSelection.vue';
 
 const props = defineProps({
   oneOnOne: {
