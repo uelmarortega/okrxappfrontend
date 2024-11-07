@@ -166,12 +166,12 @@ export default {
           Swal.close()
           if (waypoint.waypoint_id) {
             let waypoint_controller = new AbortController()
-            okrxWaypointStore().delete(waypoint.waypoint_id, null, waypoint_controller, true)
+            okrxWaypointStore().delete(waypoint.waypoint_id, null, waypoint_controller)
           }
           
           if (waypoint.entry_id) {
             let entry_controller = new AbortController()
-            okrxEntryStore().delete(waypoint.entry_id, null, entry_controller, true)
+            okrxEntryStore().delete(waypoint.entry_id, null, entry_controller)
           }
         }
       })
