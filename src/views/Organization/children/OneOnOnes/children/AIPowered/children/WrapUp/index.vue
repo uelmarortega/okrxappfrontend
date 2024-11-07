@@ -57,7 +57,7 @@
         </div>
 
         <!-- Template selction available for leader only -->
-        <TemplateSelection v-if="isLeaderRole" />
+        <!-- <TemplateSelection v-if="isLeaderRole" :one-on-one="oneOnOne" :session="session" /> -->
 
         <div v-if="preMeetingInsightStatus == 'completed'">
           <PerfectScrollbar ref="scrollable" class="!absolute h-full w-full">
@@ -213,7 +213,7 @@ import LottieAnimation from '@/components/atomic-design/atoms/LottieAnimation.vu
 // relative components
 import SessionRecap from './components/SessionRecap/index.vue'
 import Generated from './components/Generated/index.vue'
-import TemplateSelection from './components/TemplateSelection.vue';
+import TemplateSelection from './components/TemplateSelection/index.vue';
 
 const props = defineProps({
   oneOnOne: {
