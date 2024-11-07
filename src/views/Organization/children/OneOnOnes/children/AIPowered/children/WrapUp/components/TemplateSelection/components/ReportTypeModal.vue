@@ -70,6 +70,7 @@ import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 // stores
 import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
 import { userStore } from '@/stores/user'
+import { authStore } from '@/stores/auth';
 
 // common components
 import Modal from '@/components/atomic-design/molecules/Modal.vue'
