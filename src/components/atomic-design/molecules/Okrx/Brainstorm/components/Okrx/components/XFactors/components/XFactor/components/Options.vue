@@ -25,6 +25,12 @@
           </template>
           Duplicate
         </list-group-item>
+        <list-group-item v-if="isAllowedToConvertToKpi()" @click="openConvertToKpiModal">
+          <template #prefix>
+            <Kpi :is-active="true" :absoluteCenter="false" width="12" />
+          </template>
+          Convert to KPI
+        </list-group-item>
         <list-group-item v-if="okrx.status == Status.Active" @click="retire">
           <template #prefix>
             <Fa :icon="['fad', 'box-archive']"></Fa>
@@ -55,6 +61,7 @@
     <RetireOkrxModal :okrx="okrx" ref="retireOkrxModal" />
     <RestoreOkrxModal @restored="$emit('restored')" :okrx="okrx" ref="restoreOkrxModal" />
     <SendToParked :okrx="okrx" ref="sendToParked" />
+    <ConvertToKpiModal ref="convertToKpiModal" :okrx="okrx" />
   </div>
 </template>
 <script setup lang="ts">
@@ -78,6 +85,8 @@ import RetireOkrxModal from '@/components/atomic-design/molecules/Okrx/RetireOkr
 import RestoreOkrxModal from '@/components/atomic-design/molecules/Okrx/RestoreOkrxModal.vue'
 import ParkingLot from '@/components/atomic-design/atoms/icons/macro/ParkingLot.vue'
 import SendToParked from '@/components/atomic-design/molecules/Okrx/Brainstorm/components/Okrx/components/SendToParked.vue'
+import ConvertToKpiModal from '@/components/atomic-design/molecules/Okrx/ConvertToKpiModal.vue'
+import Kpi from '@/components/atomic-design/atoms/icons/huddle/Kpi.vue'
 
 const props = defineProps({
   okrx: {
@@ -91,6 +100,7 @@ const retireOkrxModal = ref<typeof RetireOkrxModal>()
 const okrxEditModal = ref<typeof OkrxEditModal>()
 const restoreOkrxModal = ref<typeof RestoreOkrxModal>()
 const sendToParked = ref<typeof SendToParked>()
+const convertToKpiModal = ref<typeof ConvertToKpiModal>()
 // methods
 function editOkrx(view: string) {
   okrxEditModal.value?.show(view)
@@ -100,6 +110,9 @@ function retire() {
 }
 function restore() {
   restoreOkrxModal.value?.show()
+}
+function openConvertToKpiModal() {
+  convertToKpiModal.value?.show()
 }
 function remove() {
   Swal.fire({
@@ -120,6 +133,18 @@ function remove() {
       Swal.fire('Removed!', 'OKRx Removed.', 'success')
     }
   })
+}
+
+function isAllowedToConvertToKpi() {
+  if (props.okrx.status === Status.Retired || props.okrx.status === Status.Draft) {
+    return false
+  }
+
+  if (! ['user', 'huddle'].includes(props.okrx.okrxable_type)) {
+    return false
+  }
+
+  return true
 }
 
 function duplicateOkrx() {
