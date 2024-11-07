@@ -250,6 +250,7 @@ export const okrxStore = defineStore('okrx', () => {
           })
         okrxWaypointStore().listen(channel.private_channel)
         okrxEntryStore().listen(channel.private_channel)
+        kpiDetailStore().listen(channel.private_channel)
       }
     })
   }
