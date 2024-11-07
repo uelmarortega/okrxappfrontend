@@ -282,14 +282,6 @@ const busy = ref(false)
 const generatedModal = ref<InstanceType<typeof GeneratedModal>>()
 const isRequestingToGenerate = ref(false)
 
-const computedClasses = computed(() => {
-  return {
-    'absolute': !oneOnOneStore().isExportPdfDownloaded,
-    'h-full': true, // Keep this class always
-    'w-full': true, // Keep this class always
-  };
-});
-
 
 // computed
 const preMeetingInsightStatus = computed(() => props.session?.meta?.pre_meeting_insight_status)

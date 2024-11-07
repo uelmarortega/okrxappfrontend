@@ -150,9 +150,9 @@ import {
   faBullseyeArrow,
   faComments,
   faMemoPad,
-  faClockRotateLeft,
   faMessageLines,
   faTableList,
+  faClockRotateLeft,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {

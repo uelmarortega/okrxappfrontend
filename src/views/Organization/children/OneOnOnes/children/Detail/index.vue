@@ -45,7 +45,7 @@
 
         <!-- session recorder -->
         <div v-if="currentSession?.status == SessionStatus.Completed"
-          :class="{ 'border-l pl-2 ml-2': authOneOnOneUser?.role == OneOnOneUserRole.Leader }">
+          :class="{ 'border-l pl-2': authOneOnOneUser?.role == OneOnOneUserRole.Leader }" class="ml-2">
           <Button v-if="currentSession?.pmi_status == SessionStatus.Completed" outlined @click="viewInsights">
             <Fa class="mr-2" :icon="['fas', 'sparkles']" />
             View Insights
