@@ -1,7 +1,7 @@
 <template>
   <Teleport to="body">
     <div :class="{ 'absolute z-[100] top-0 right-0 h-full w-full bg-neutral-500/50 shadow-xl ': onClick }">
-      <div class="absolute z-[100] top-0 right-0 h-full w-[400px] bg-white" ref="notificationPanel"
+      <div class="absolute z-[100] top-0 right-0 h-full w-[400px] bg-white flex-col flex" ref="notificationPanel"
         :class="[{ 'dismiss': !onClick }, { 'selected': onClick }]" :style="{ opacity: mounted ? '1' : '0' }">
         <div class="p-4 border-b-2">
           <span class="font-bold">Notifications</span>
@@ -9,7 +9,7 @@
             @click="onClick = false" />
         </div>
 
-        <div ref="scrollbar" class=" overflow-y-auto max-h-[92%]" @click="onClick = false">
+        <div ref="scrollbar" class=" overflow-y-auto grow" @click="onClick = false">
           <div v-if="isChecked">
             <div v-if="hasNotification">
               <div v-for="(notification, index) in notificationStore().entries"
