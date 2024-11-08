@@ -173,6 +173,9 @@ import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 // common libs
 import GetZonedTimeToUtc from '@/lib/Schedule/GetZonedTimeToUtc'
 
+// utils
+import usePermission from '@/composables/usePermission'
+
 // stores
 import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
 import { userStore } from '@/stores/user'
@@ -189,7 +192,7 @@ import LottieAnimation from '@/components/atomic-design/atoms/LottieAnimation.vu
 // relative components
 import SessionRecap from './components/SessionRecap/index.vue'
 import Generated from './components/Generated/index.vue'
-import TemplateSelection from './components/TemplateSelection/index.vue';
+// import TemplateSelection from './components/TemplateSelection/index.vue';
 
 const props = defineProps({
   oneOnOne: {
@@ -252,7 +255,7 @@ const checkSession = () => {
   try {
     // If session exists but pmi_status is null, redirect to insights
     if (props.session && props.session.pmi_status === null) {
-      if (isLeaderRole || isMemberRole) {
+      if (isLeaderRole || isMemberRole || usePermission().isAdmin()) {
         router.push({ name: 'one_on_one.ai_powered.insights' });
       }
     }
@@ -265,6 +268,7 @@ const checkSession = () => {
         query: { session_date: props.session.session_date }
       });
     }
+
   } catch (error) {
     console.error("Failed to check session:", error);
   }
@@ -316,28 +320,17 @@ onMounted(async () => {
   const wrapUpFrom = Cookies.get('wrap_up_from');
   buttonText.value = (!wrapUpFrom || wrapUpFrom === 'overview') ? 'Go' : 'Back';
 
-
+  if (props.session) {
+    checkSession()
+  } else {
+    // If no session exists, redirect based on user role
+    if (isMemberRole) {
+      router.push({ name: 'one_on_one.ai_powered.check_in' });
+    } else {
+      router.push({ name: 'one_on_one.ai_powered.insights' });
+    }
+  }
 });
-
-// Watch for when props.session is updated and ready
-watch(
-  () => props.session,
-  (newSession) => {
-    setTimeout(() => {
-      if (newSession) {
-        checkSession();
-      } else {
-        // If no session exists, redirect based on user role
-        if (isMemberRole) {
-          router.push({ name: 'one_on_one.ai_powered.check_in' });
-        } else if (isLeaderRole) {
-          router.push({ name: 'one_on_one.ai_powered.insights' });
-        }
-      }
-    }, 200)
-  },
-  { immediate: true }  // Run immediately if `props.session` is already loaded
-);
 
 watch(() => oneOnOneStore().isExportPdfDownloaded, (val) => {
   if (val) {
