@@ -13,7 +13,7 @@
       <Fa class="ml-2 text-md" :icon="['fal', 'arrow-right']" />
     </button>
     <Button
-      v-else
+      v-else-if="session?.status === SessionStatus.InProgress"
       variant="warning"
       :to="{
         name: 'retrospective',
