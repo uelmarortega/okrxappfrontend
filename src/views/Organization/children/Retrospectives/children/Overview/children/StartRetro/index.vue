@@ -3,9 +3,7 @@
     <div class="max-w-[1000px] w-full mx-auto bg-white shadow-md rounded-md p-4 border">
       <div v-if="!isLoading">
         <div class="flex mb-6">
-          <div class="text-lg">
-            Choose Retro Format
-          </div>
+          <div class="text-lg">Choose Retro Format</div>
           <div class="ml-auto">
             <Button :disabled="form.busy" @click="submit">
               Submit
@@ -36,59 +34,57 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { onMounted, ref, type PropType } from 'vue';
-import axios from 'axios';
+import { onMounted, ref, type PropType } from 'vue'
 
 // types
-import type { Retrospective } from '@/types/Retrospective/Retrospective';
+import type { Retrospective } from '@/types/Retrospective/Retrospective'
 
 // common components
-import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue';
-import Button from '@/components/atomic-design/atoms/Button.vue';
+import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
+import Button from '@/components/atomic-design/atoms/Button.vue'
 
 // relative components
 import RetroFormat from '../../../Create/RetroFormat/index.vue'
-import { retrospectiveStore } from '@/stores/retrospective/retrospective';
-import { Spinner } from 'flowbite-vue';
+import { retrospectiveStore } from '@/stores/retrospective/retrospective'
+import { Spinner } from 'flowbite-vue'
+import { retrospectiveFormatStore } from '@/stores/retrospective/retrospective_format'
+import { useRouter } from 'vue-router'
 
 const props = defineProps({
   retrospective: {
     type: Object as PropType<Retrospective>,
     required: true
-  },
+  }
 })
+
+const router = useRouter()
 
 // refs
 const form = ref(
   new Form({
     parent_id: null,
-    retrospective_format: 'GoTeam Retro',
     is_using_custom_format: false,
-    custom_retrospective_format_name: null,
-    custom_retrospective_format_description: null,
-    custom_retrospective_format_img: null,
-    custom_retrospective_format_retrospective_tabs: [],
-
-    templates: [],
+    retrospective_format: 'GoTeam Retro',
+    templates: []
   })
 )
 const isLoading = ref(true)
 
 // functions
-async function fetchRetroFormatTemplates() {
-  await axios
-    .get(`${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/retrospective_formats/templates`)
-    .then((templates) => {
-      form.value.templates = templates.data
+function fetchRetroFormatTemplates() {
+  retrospectiveFormatStore()
+    .fetchRetroFormatTemplates()
+    .then((data) => {
+      form.value.templates = data
       isLoading.value = false
-    })
-    .catch((error) => {
-      console.log('error fetching retro formats', error)
     })
 }
 function submit() {
   form.value.parent_id = props.retrospective.retrospective_id
   retrospectiveStore().createChildRetrospective(form.value)
+  .then((data: any) => {
+    router.push({ name: 'retrospective', params: { retrospective_id: data.retrospective_id } })
+  })
 }
 
 onMounted(() => {

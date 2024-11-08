@@ -2,7 +2,7 @@
   <div v-if="stopwatch">
     {{ useDateFormatter().humanReadableTimeStringV2(stopwatch.time_run_in_milliseconds, '--') }}
   </div>
-  <div v-else class="capitalize">{{ timerStore().entries }} no duration</div>
+  <div v-else class="capitalize"> no duration</div>
 </template>
 
 <script setup lang="ts">
@@ -14,6 +14,7 @@ import type { Retrospective } from '@/types/Retrospective/Retrospective'
 import { sessionStore } from '@/stores/session/session'
 import { timerStore } from '@/stores/timer'
 import { useDateFormatter } from '@/composables/utils/useDateFormatter'
+import TimerType from '@/enum/modules/timer/TimerType'
 
 const props = defineProps({
   retrospective: {
@@ -34,7 +35,8 @@ const stopwatch = computed(() =>
   timerStore().entries.find(
     (i) =>
       i.timerable_id == session.value?.session_id &&
-      i.timerable_type == 'session'
+      i.timerable_type == 'session' &&
+      i.type == TimerType.Stopwatch
   )
 )
 </script>

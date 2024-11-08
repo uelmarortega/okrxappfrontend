@@ -15,7 +15,7 @@ import type { Retrospective } from '@/types/Retrospective/Retrospective';
 
 // relative components
 import Info from './components/Info.vue'
-import NextSchedule from './components/NextSchedule.vue'
+import NextSchedule from './components/NextSchedule/index.vue'
 import History from './components/History/index.vue'
 
 defineProps({

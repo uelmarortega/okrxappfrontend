@@ -3,20 +3,17 @@
     <div v-if="session.status === 'in-progress'" class="__in-progress __report-status">
       In-progress
     </div>
-    <div v-if="session.status === 'completed'" class="__completed __report-status">
-      Conducted
-    </div>
-    <div v-else-if="session.status === 'stopped'" class="__draft __report-status">
-      Stopped
-    </div>
-    <div v-else-if="session.status === 'pending'"
-      class="__report-status border border-gray-500 bg-gray-300 text-gray-500">
+    <div v-if="session.status === 'completed'" class="__completed __report-status">Conducted</div>
+    <div v-else-if="session.status === 'stopped'" class="__draft __report-status">Stopped</div>
+    <div
+      v-else-if="session.status === 'pending'"
+      class="__report-status border border-gray-500 bg-gray-300 text-gray-500"
+    >
       Pending
     </div>
-    <div v-else-if="session.status === 'missed'" class="__missed __report-status">
-      Missed
-    </div>
+    <div v-else-if="session.status === 'missed'" class="__missed __report-status">Missed</div>
   </div>
+  <div v-else class="inline-block __report-status border border-gray-500 bg-gray-300 text-gray-500">Pending</div>
 </template>
 
 <script setup lang="ts">
@@ -24,18 +21,24 @@
 import { computed, type PropType } from 'vue'
 
 // types
-import type { Retrospective } from '@/types/Retrospective/Retrospective';
-import { sessionStore } from '@/stores/session/session';
+import type { Retrospective } from '@/types/Retrospective/Retrospective'
+import { sessionStore } from '@/stores/session/session'
 
 const props = defineProps({
   retrospective: {
     type: Object as PropType<Retrospective>,
     required: true
-  },
+  }
 })
 
 // computed
-const session = computed(() => sessionStore().entries.find(i => i.sessionable_id == props.retrospective.retrospective_id && i.sessionable_type == 'retrospective'))
+const session = computed(() =>
+  sessionStore().entries.find(
+    (i) =>
+      i.sessionable_id == props.retrospective.retrospective_id &&
+      i.sessionable_type == 'retrospective'
+  )
+)
 </script>
 
 <style lang="scss" scoped>
@@ -65,7 +68,6 @@ const session = computed(() => sessionStore().entries.find(i => i.sessionable_id
     border: 1px solid #ffa953;
     background-color: #ffa95333;
   }
-
 
   &.__missed {
     color: #ff4e66;

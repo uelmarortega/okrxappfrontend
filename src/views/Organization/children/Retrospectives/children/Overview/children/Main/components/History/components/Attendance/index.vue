@@ -1,14 +1,12 @@
 <template>
   <div>
-    <div v-if="session && session.status != 'pending'">
-      <Attendance
-        class="mr-2 inline-block"
-        :attendance="attendance"
-        v-for="attendance in sessionAttendances"
-        :key="attendance.session_attendance_id"
-      />
-      <div class="text-danger capitalize" v-if="session.status == 'missed'">no attendees</div>
-    </div>
+    <Attendance
+      class="mr-2 inline-block"
+      :participant="participant"
+      v-for="(participant, index) in participants"
+      :key="index"
+    />
+    <div class="text-gray-400 capitalize" v-if="participants.length == 0">no attendees</div>
   </div>
 </template>
 
@@ -25,6 +23,7 @@ import { sessionAttendanceStore } from '@/stores/session/session_attendance'
 // relative components
 import Attendance from './components/Attendance.vue'
 import { sessionStore } from '@/stores/session/session'
+import { retrospectiveUserStore } from '@/stores/retrospective/retrospective_user'
 
 const props = defineProps({
   retrospective: {
@@ -41,9 +40,15 @@ const session = computed(() =>
       i.sessionable_type == 'retrospective'
   )
 )
-const sessionAttendances = computed(() =>
-  sessionAttendanceStore().entries.filter(
+const participants = computed(() => {
+  if (session.value == null || session.value?.status == 'pending') {
+    return retrospectiveUserStore().entries.filter(
+      (i) => i.retrospective_id == props.retrospective.retrospective_id
+    )
+  }
+
+  return sessionAttendanceStore().entries.filter(
     (i) => i.session_id === session.value?.session_id && i.role != 'observer'
   )
-)
+})
 </script>

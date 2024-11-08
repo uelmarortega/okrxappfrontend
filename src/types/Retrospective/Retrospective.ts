@@ -23,6 +23,8 @@ type Retrospective = {
   video_room: VideoRoom
   todays_session: Session
   latest_session: Session
+
+  children_count: number
 }
 
 export type { Retrospective }

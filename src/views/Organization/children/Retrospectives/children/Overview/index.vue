@@ -4,9 +4,6 @@
       <div class="mr-auto text-lg p-3 font-semibold">
         {{ retrospective.name }}
       </div>
-      <div class="p-3 pr-5 text-primary font-semibold">
-        {{ useDateFormatter().formatDate(oneOnOneStore().currentDate, 'cccc, LLL do, yyyy') }}
-      </div>
     </div>
     <div class="relative grow">
       <PerfectScrollbar class="!absolute h-full w-full">
@@ -26,11 +23,9 @@ import { computed, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 
 // stores
-import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 import { retrospectiveStore } from '@/stores/retrospective/retrospective'
 
 // composables
-import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 import useRetrospective from '@/composables/utils/Retrospective/useRetrospective'
 
 // common components
@@ -40,7 +35,7 @@ import LoadingIndicator from '@/components/atomic-design/molecules/LoadingIndica
 const route = useRoute()
 const isLoaded = ref(false)
 const retrospective = computed(() =>
-  retrospectiveStore().entries.find((i: any) => i.one_on_one_id == route.params.one_on_one_id)
+  retrospectiveStore().entries.find((i) => i.retrospective_id == Number(route.params.retrospective_id))
 )
 const isViewable = computed(() => {
   if (isLoaded.value && retrospective.value) {
@@ -63,7 +58,8 @@ function fetch() {
         'retrospectiveFormat.retrospectiveTabs.retrospectiveEntries.emojiReactions',
         'retrospectiveActionItems.user.profile',
         'retrospectiveActionItems.retrospectiveActionItemable',
-        'schedule'
+        'schedule',
+        'latestChild.latestSession',
       ]
     })
     .then(() => {
@@ -72,6 +68,7 @@ function fetch() {
 }
 
 onMounted(async () => {
-  await fetch()
+  await retrospectiveStore().listen(parseInt(route.params.retrospective_id.toString()))
+  fetch()
 })
 </script>

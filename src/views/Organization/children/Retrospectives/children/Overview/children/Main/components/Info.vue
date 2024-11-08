@@ -2,7 +2,22 @@
   <div class="grid grid-cols-12">
     <div class="w-full col-span-12">
       <div class="border rounded p-6 m-4 px-5 text-right bg-white">
-        <div class="!text-left text-md font-semibold mb-5 mt-1">Meeting Details</div>
+        <div class="flex">
+          <div class="!text-left text-md font-semibold mb-5 mt-1">Meeting Details</div>
+          <div class="ml-auto">
+            <Button
+              v-tippy="{ content: 'Edit Retrospective' }"
+              :to="{
+                name: 'retrospectives.edit',
+                params: { retrospective_id: retrospective.retrospective_id }
+              }"
+              variant="light"
+              class="mr-2"
+            >
+              <Fa :icon="['fal', 'pen']" />
+            </Button>
+          </div>
+        </div>
 
         <div class="md:grid grid-cols-4 gap-4 mb-1">
           <div class="col text-left sm:mb-2">
@@ -55,6 +70,7 @@ import TimeSchedule from '@/components/atomic-design/atoms/TimeSchedule.vue'
 // common components
 import MemberListView from '@/components/atomic-design/molecules/MemberListView/index.vue'
 import { useDateFormatter } from '@/composables/utils/useDateFormatter'
+import Button from '@/components/atomic-design/atoms/Button.vue'
 
 // relative components
 

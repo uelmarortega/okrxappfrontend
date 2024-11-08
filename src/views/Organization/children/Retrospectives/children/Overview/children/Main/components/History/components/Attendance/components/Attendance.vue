@@ -14,19 +14,24 @@
 // npm dependencies
 import { computed, type PropType } from 'vue'
 
+// types
+import type { SessionAttendance } from '@/types/Session/SessionAttendance';
+import type { RetrospectiveUser } from '@/types/Retrospective/RetrospectiveUser';
+
+// stores
+import { userStore } from '@/stores/user';
+
 // atomic components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
-import { userStore } from '@/stores/user';
-import type { SessionAttendance } from '@/types/Session/SessionAttendance';
 
 const props = defineProps({
-  attendance: {
-    type: Object as PropType<SessionAttendance>,
+  participant: {
+    type: Object as PropType<SessionAttendance|RetrospectiveUser>,
     required: true
   }
 })
 
-const user = computed(() => userStore().entries.find(i => i.user_id == props.attendance.user_id))
+const user = computed(() => userStore().entries.find(i => i.user_id == props.participant.user_id))
 </script>
 
 <style lang="scss" scoped>

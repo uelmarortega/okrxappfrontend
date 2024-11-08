@@ -42,7 +42,7 @@
           <Attendance :retrospective="row" />
         </td>
         <td class="border-r border-b text-base py-2 px-4 text-center">
-          <SessionDuration :retrospective="retrospective" />
+          <SessionDuration :retrospective="row" />
         </td>
         <td class="border-r border-b text-center py-2 px-4">
           <Action :retrospective="row" />
@@ -112,13 +112,10 @@ const query = computed(() => {
     order_direction: 'DESC',
     eager_loads: [
       'retrospectiveFormat',
-      'retrospectiveFacilitators',
-      'retrospectiveFacilitators.user',
-      'retrospectiveFacilitators.user.profile',
-      'authRetrospectiveUser',
       'schedule',
       'latestSession.attendances.user.profile',
       'latestSession.stopwatch',
+      'retrospectiveUsers.user.profile'
     ],
     eager_load_counts: ['retrospectiveUsers', 'retrospectiveActionItems']
   }
