@@ -20,7 +20,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { computed, onMounted, ref } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 
 // stores
 import { retrospectiveStore } from '@/stores/retrospective/retrospective'
@@ -33,9 +33,12 @@ import UnableToAccessPage from '@/components/atomic-design/atoms/UnableToAccessP
 import LoadingIndicator from '@/components/atomic-design/molecules/LoadingIndicator.vue'
 
 const route = useRoute()
+const router = useRouter()
 const isLoaded = ref(false)
 const retrospective = computed(() =>
-  retrospectiveStore().entries.find((i) => i.retrospective_id == Number(route.params.retrospective_id))
+  retrospectiveStore().entries.find(
+    (i) => i.retrospective_id == Number(route.params.retrospective_id)
+  )
 )
 const isViewable = computed(() => {
   if (isLoaded.value && retrospective.value) {
@@ -59,11 +62,19 @@ function fetch() {
         'retrospectiveActionItems.user.profile',
         'retrospectiveActionItems.retrospectiveActionItemable',
         'schedule',
-        'latestChild.latestSession',
+        'latestChild.latestSession'
       ]
     })
-    .then(() => {
+    .then((data) => {
       isLoaded.value = true
+
+      // redirect if retro is not recurring
+      if (data.schedule.is_recurring === false) {
+        router.push({
+          name: 'retrospective.introduction',
+          params: { retrospective_id: data.retrospective_id }
+        })
+      }
     })
 }
 
