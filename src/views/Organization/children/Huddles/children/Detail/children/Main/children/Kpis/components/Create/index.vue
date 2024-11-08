@@ -225,7 +225,7 @@ function submit() {
     okrxStore().insert(result)
   })
   .catch((error: any) => {
-    if (error.response.status === 422) {
+    if (error.response?.status === 422) {
       waypointError.value = Object.keys(error.response.data.errors)
         .filter((error: string) => error.includes('waypoints'))
         .map((name) => {
