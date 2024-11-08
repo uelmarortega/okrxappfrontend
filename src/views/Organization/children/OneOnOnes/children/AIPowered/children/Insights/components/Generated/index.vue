@@ -23,11 +23,13 @@
 
     <!-- Suggested Discussion Topics & Questions.-->
     <SuggestedDiscussionTopics class="py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
-      :oneOnOneUser="authOneOnOneUser" :class="{ 'border-b': authOneOnOneUser?.role == OneOnOneUserRole.Leader }" />
+      :oneOnOneUser="authOneOnOneUser"
+      :class="{ 'border-b': (authOneOnOneUser?.role === OneOnOneUserRole.Leader || usePermission().isAdmin()) && authOneOnOneUser?.role !== OneOnOneUserRole.Member }" />
 
     <!-- Coaching Log Overview -->
     <CoachingLogOverview class="py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
-      :oneOnOneUser="authOneOnOneUser" v-if="authOneOnOneUser?.role == OneOnOneUserRole.Leader" />
+      :oneOnOneUser="authOneOnOneUser"
+      v-if="(authOneOnOneUser?.role === OneOnOneUserRole.Leader || usePermission().isAdmin()) && authOneOnOneUser?.role !== OneOnOneUserRole.Member" />
   </div>
   <LoaderPlaceholder v-else />
 </template>
@@ -42,6 +44,9 @@ import type { Session } from '@/types/Session/Session'
 
 // enums
 import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole'
+
+// utils
+import usePermission from '@/composables/usePermission'
 
 // stores
 import { aiInsightStore } from '@/stores/ai/ai_insight';
