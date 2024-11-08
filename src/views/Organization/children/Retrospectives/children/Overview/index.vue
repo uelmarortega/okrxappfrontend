@@ -31,6 +31,8 @@ import useRetrospective from '@/composables/utils/Retrospective/useRetrospective
 // common components
 import UnableToAccessPage from '@/components/atomic-design/atoms/UnableToAccessPage.vue'
 import LoadingIndicator from '@/components/atomic-design/molecules/LoadingIndicator.vue'
+import { sessionStore } from '@/stores/session/session'
+import Model from '@/enum/modules/Model'
 
 const route = useRoute()
 const router = useRouter()
@@ -80,6 +82,7 @@ function fetch() {
 
 onMounted(async () => {
   await retrospectiveStore().listen(parseInt(route.params.retrospective_id.toString()))
+  sessionStore().listen(Number(route.params.retrospective_id), Model.Retrospective)
   fetch()
 })
 </script>
