@@ -56,6 +56,9 @@
           </div>
         </div>
 
+        <!-- Template selction available for leader only -->
+        <!-- <TemplateSelection v-if="isLeaderRole" :one-on-one="oneOnOne" :session="session" /> -->
+
         <div v-if="preMeetingInsightStatus == 'completed'">
           <PerfectScrollbar ref="scrollable" class="!absolute h-full w-full">
             <div class="p-4">
@@ -143,29 +146,6 @@
       </div>
     </div>
   </div>
-
-  <!-- RARELY scenario: if NOT A PARTICIPANT visit the 1:1 in wrap_up and session not started -->
-  <div class="flex-1 relative" v-else-if="!authUser && !session">
-    <div class="absolute-center">
-
-      <div class="text-center mb-3 text-warning">
-        <FontAwesomeIcon :icon="['fal', 'triangle-exclamation']" class="text-[100px]" />
-      </div>
-      <div class="text-center mb-10">
-        <div class="text-3xl mb-2">Access Restricted</div>
-        <div class="text-base text-gray-500">
-          Check-in has not yet been finalized, or you are not a participant in this 1:1.
-        </div>
-      </div>
-      <div class="text-center">
-        <router-link :to="{ name: 'one_on_one.overview' }"
-          class="border border-primary text-primary p-3 rounded-lg hover:bg-primary hover:text-white">
-          Go to the 1:1 Overview
-          <Fa class="ml-2 text-md" :icon="['fal', 'arrow-right']" />
-        </router-link>
-      </div>
-    </div>
-  </div>
 </template>
 
 <script setup lang="ts">
@@ -176,11 +156,11 @@ import { useRouter } from 'vue-router'
 import { Spinner, Button } from 'flowbite-vue'
 // @ts-ignore
 import html2pdf from "html2pdf.js";
-import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import Cookies from 'js-cookie';
 
 // enums
 import Model from '@/enum/modules/Model'
+import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole'
 
 // types
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
@@ -206,11 +186,10 @@ import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 import Okrxs from '@/views/Organization/children/OneOnOnes/children/Detail/children/Okrxs/index.vue'
 import LottieAnimation from '@/components/atomic-design/atoms/LottieAnimation.vue'
 
-
 // relative components
 import SessionRecap from './components/SessionRecap/index.vue'
 import Generated from './components/Generated/index.vue'
-import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole'
+import TemplateSelection from './components/TemplateSelection/index.vue';
 
 const props = defineProps({
   oneOnOne: {
@@ -336,22 +315,26 @@ onMounted(async () => {
   // Get Cookies where route came from
   const wrapUpFrom = Cookies.get('wrap_up_from');
   buttonText.value = (!wrapUpFrom || wrapUpFrom === 'overview') ? 'Go' : 'Back';
+
+
 });
 
 // Watch for when props.session is updated and ready
 watch(
   () => props.session,
   (newSession) => {
-    if (newSession) {
-      checkSession();
-    } else {
-      // If no session exists, redirect based on user role
-      if (isMemberRole) {
-        router.push({ name: 'one_on_one.ai_powered.check_in' });
-      } else if (isLeaderRole) {
-        router.push({ name: 'one_on_one.ai_powered.insights' });
+    setTimeout(() => {
+      if (newSession) {
+        checkSession();
+      } else {
+        // If no session exists, redirect based on user role
+        if (isMemberRole) {
+          router.push({ name: 'one_on_one.ai_powered.check_in' });
+        } else if (isLeaderRole) {
+          router.push({ name: 'one_on_one.ai_powered.insights' });
+        }
       }
-    }
+    }, 200)
   },
   { immediate: true }  // Run immediately if `props.session` is already loaded
 );
