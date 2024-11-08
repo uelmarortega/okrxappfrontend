@@ -1,12 +1,12 @@
 <template>
   <div class="flex items-center justify-end">
-    <JoinBtn dontShowCompleted :sessionableId="retrospective.retrospective_id" :sessionableType="Model.Retrospective"
-      isNotRecurring sessionName="Retrospective" />
-    <router-link :to="{ name: 'retrospective', params: { retrospective_id: retrospective.retrospective_id } }"
+    <JoinBtn :retrospective="retrospective" />
+    <NameLink
+      :retrospective="retrospective"
       class="whitespace-nowrap border px-3 py-1 rounded text-primary bg-white ml-2">
       View
       <Fa class="ml-2" :icon="['fal', 'arrow-right']" />
-    </router-link>
+    </NameLink>
     <Popper v-if="isOptionsVisible" trigger="click-to-toggle">
       <template #trigger>
         <div class="px-3 py-1 ml-2 cursor-pointer rounded border bg-white">
@@ -42,15 +42,13 @@ import { useRouter } from 'vue-router';
 import type { Retrospective } from '@/types/Retrospective/Retrospective';
 import useRetrospective from '@/composables/utils/Retrospective/useRetrospective';
 
-// enums
-import Model from '@/enum/modules/Model';
-
 // stores
 import { retrospectiveStore } from '@/stores/retrospective/retrospective';
 
 // common components
-import JoinBtn from '@/components/atomic-design/molecules/Session/JoinBtn/index.vue';
 import Popper from '@/components/atomic-design/atoms/Popper.vue';
+import NameLink from '@/components/atomic-design/molecules/Retrospective/NameLink.vue';
+import JoinBtn from './components/JoinBtn.vue';
 
 const props = defineProps({
   retrospective: {

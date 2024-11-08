@@ -161,7 +161,7 @@ import MemberListView from '@/components/atomic-design/molecules/MemberListView/
 import Filters from './components/Filters/index.vue'
 import Overview from './components/Overview/index.vue'
 import Status from '@/views/Organization/children/Retrospectives/children/List/components/Status.vue'
-import Action from '@/views/Organization/children/Retrospectives/children/List/components/Action.vue'
+import Action from '@/views/Organization/children/Retrospectives/children/List/components/Action/index.vue'
 import Charts from './components/Charts/index.vue'
 
 const table = ref<InstanceType<typeof Table>>()

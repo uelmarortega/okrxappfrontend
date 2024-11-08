@@ -18,14 +18,17 @@
 </template>
 
 <script setup lang="ts">
+// npm dependencies
+import { format } from 'date-fns'
+import { onMounted, ref } from 'vue'
+import axios from 'axios'
+
 // common components
 import Create from '@/components/atomic-design/molecules/Create/index.vue'
-import Form from '@/lib/Form'
-import { start_time, end_time } from '@/composables/utils/useDefaultScheduleTime'
 
 //utils
-import axios from 'axios'
-import { onMounted, ref } from 'vue'
+import { start_time, end_time } from '@/composables/utils/useDefaultScheduleTime'
+import Form from '@/lib/Form'
 
 //store
 import { retrospectiveStore } from '@/stores/retrospective/retrospective'
@@ -63,7 +66,6 @@ menuItems.value = [
 const router = useRouter()
 const moduleName = ref('Retro Board')
 const moduleList = ref('retrospectives.list')
-
 const form = ref<Form>(
   new Form({
     name: null,
@@ -91,10 +93,28 @@ const form = ref<Form>(
     templates: [],
 
     is_anonymous_entries: false,
-    is_with_random_question: true
+    is_with_random_question: true,
+
+    is_recurring: false,
+    frequency: 'week',
+    frequency_number: 1,
+    frequency_on: null,
+    frequency_days: [
+      {
+        alias: dayInitial(),
+        name: format(new Date(), 'iiii'),
+        day_of_week: 'day-' + format(new Date(), 'e')
+      }
+    ],
   })
 )
 
+// functions
+function dayInitial() {
+  let dayToday = format(new Date(), 'iiiiii')
+
+  return !['Th', 'Sa', 'Su'].includes(dayToday) ? dayToday.charAt(0) : dayToday
+}
 async function fetchRetroFormatTemplates() {
   await axios
     .get(`${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/retrospective_formats/templates`)

@@ -54,24 +54,28 @@ export const sessionStore = defineStore('session', () => {
    * Listen to Broadcast Channel
    */
   const listen = (sessionable_id: number, sessionable_type: string) => {
-    const channel_name = `organizations.${authStore().currentOrganization
-      ?.organization_id}.sessions.${sessionable_id}.${sessionable_type}`
+    return new Promise<void>((resolve) => {
+      const channel_name = `organizations.${authStore().currentOrganization
+        ?.organization_id}.sessions.${sessionable_id}.${sessionable_type}`
 
-    crud.listen(channel_name).then((channel) => {
-      if (!channel.existing) {
-        channel.private_channel
-          .listen('.session.created', (e: { model: any }) => {
-            crud.insert(e.model)
-          })
-          .listen('.session.updated', (e: { model: any }) => {
-            crud.insert(e.model)
-          })
-          .listen('.session.deleted', (e: { model: any }) => {
-            crud.remove(e.model)
-          })
-        sessionAttendanceStore().listen(channel.private_channel)
-        timerStore().listenToSessionAttendanceTimer(channel.private_channel)
-      }
+      crud.listen(channel_name).then((channel) => {
+        if (!channel.existing) {
+          channel.private_channel
+            .listen('.session.created', (e: { model: any }) => {
+              crud.insert(e.model)
+            })
+            .listen('.session.updated', (e: { model: any }) => {
+              crud.insert(e.model)
+            })
+            .listen('.session.deleted', (e: { model: any }) => {
+              crud.remove(e.model)
+            })
+          sessionAttendanceStore().listen(channel.private_channel)
+          timerStore().listenToSessionAttendanceTimer(channel.private_channel)
+        }
+
+        resolve()
+      })
     })
   }
 

@@ -150,7 +150,7 @@ function fetch() {
 }
 
 onMounted(async () => {
-  retrospectiveStore().listen(parseInt(route.params.retrospective_id.toString()))
+  await retrospectiveStore().listen(parseInt(route.params.retrospective_id.toString()))
   fetch()
 })
 </script>
