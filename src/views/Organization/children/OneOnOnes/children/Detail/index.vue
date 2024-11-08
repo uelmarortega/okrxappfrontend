@@ -1,8 +1,8 @@
 <template>
   <div v-if="isViewable && oneOnOne" class="h-full flex flex-col">
-    <div class="border-b bg-white flex items-center">
+    <div class="border-b bg-white flex items-center my-[0.03rem]">
       <div class="flex-1 flex items-center">
-        <!-- regular routing -->
+        <!-- regular routing -->1
         <div v-if="route.name === 'one_on_one.export_preview'">
           <a
             :href="`/organization/${authStore()?.current_organization_uuid}/one-on-ones/${oneOnOne.one_on_one_id}/main`">
@@ -78,7 +78,8 @@
           leave-active-class="transition-opacity ease-in-out" enter-from-class="opacity-0" enter-to-class="opacity-100"
           leave-from-class="opacity-100" leave-to-class="opacity-0">
           <!-- <CoPilot v-if="copilotSessionStore().isWidgetExpanded" @close="handleCloseCopilot" :oneOnOne="oneOnOne" /> -->
-          <Copilot class="w-[350px] border-l" v-if="currentSession && copilotSessionStore().isWidgetExpanded" :sessionableId="currentSession .session_id" />
+          <Copilot class="w-[350px] border-l" v-if="currentSession && copilotSessionStore().isWidgetExpanded"
+            :sessionableId="currentSession.session_id" />
         </transition>
 
         <!-- export macro pdf -->

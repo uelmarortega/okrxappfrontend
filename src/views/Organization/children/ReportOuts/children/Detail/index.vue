@@ -1,7 +1,7 @@
 <template>
   <!-- <pre>test:: {{ session }}</pre> -->
   <div v-if="isViewable && reportOut" class="h-full flex flex-col">
-    <div class="bg-white border-b flex items-center">
+    <div class="bg-white border-b flex items-center my-[0.03rem]">
       <div class="p-3">
         <div class="text-lg font-semibold">
           {{ reportOut.name }}

@@ -1,9 +1,9 @@
 <template>
   <div class="flex h-full flex-col">
     <div class="bg-white">
-      <div class="panel-nav border-b flex px-2 ml-1">
+      <div class="panel-nav border-b flex px-2">
         <p v-for="(tab, index) in reportTabs" :key="index" :class="{ 'text-primary': tab.value === getActiveTab }"
-          v-permission="tab.permission" class="cursor-pointer employment-tab mb-0 px-4 py-4"
+          v-permission="tab.permission" class="cursor-pointer employment-tab mb-0 px-4 py-[0.96rem]"
           @click="showTab(tab.value)">
           {{ tab.label }}
         </p>
