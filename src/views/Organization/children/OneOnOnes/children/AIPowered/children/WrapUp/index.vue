@@ -79,10 +79,10 @@
         </div>
 
         <!-- Template selection available for leader only -->
-        <TemplateSelection v-if="isLeaderRole && session.post_meeting_template == null" :one-on-one="oneOnOne" :session="session" />
+        <!-- <TemplateSelection v-if="isLeaderRole && session.post_meeting_template == null" :one-on-one="oneOnOne" :session="session" /> -->
 
         <PerfectScrollbar
-          v-else-if="postMeetingStatus == 'completed'"
+          v-if="postMeetingStatus == 'completed'"
           ref="scrollable"
           class="!absolute h-full w-full"
         >
