@@ -34,10 +34,10 @@
         class="text-base whitespace-pre-wrap text-white dynamic-background bg-gradient-to-r from-blue-400 to-blue-700 rounded-md p-4"
         @mousemove="handleMouseMove" @mouseleave="resetBackground">
 
-        <div class="flex items-center pb-2">
+        <div class="flex items-center pb-1">
           <LottieAnimation class="!w-[300px] lottie-animation-left" path="/json/ai_powered/recognition.json"
             :loop="true" :autoplay="true" />
-          <div class="px-4 pb-2 w-[750px]">{{ motivationAndEncouragement }}</div>
+          <div class="px-4 pb-2 w-[950px]">{{ motivationAndEncouragement }}</div>
         </div>
       </div>
     </div>
