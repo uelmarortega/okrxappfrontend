@@ -23,13 +23,12 @@
 
     <!-- Suggested Discussion Topics & Questions.-->
     <SuggestedDiscussionTopics class="py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
-      :oneOnOneUser="authOneOnOneUser"
-      :class="{ 'border-b': (authOneOnOneUser?.role === OneOnOneUserRole.Leader || usePermission().isAdmin()) && authOneOnOneUser?.role !== OneOnOneUserRole.Member }" />
+      :oneOnOneUser="authOneOnOneUser" />
 
     <!-- Coaching Log Overview -->
-    <CoachingLogOverview class="py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
+    <!-- <CoachingLogOverview class="py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
       :oneOnOneUser="authOneOnOneUser"
-      v-if="(authOneOnOneUser?.role === OneOnOneUserRole.Leader || usePermission().isAdmin()) && authOneOnOneUser?.role !== OneOnOneUserRole.Member" />
+      v-if="(authOneOnOneUser?.role === OneOnOneUserRole.Leader || usePermission().isAdmin()) && authOneOnOneUser?.role !== OneOnOneUserRole.Member" /> -->
   </div>
   <LoaderPlaceholder v-else />
 </template>
@@ -63,7 +62,7 @@ import NvcGuide from './components/NvcGuide.vue';
 import OkrxOverview from './components/OkrxOverview.vue';
 import SuggestedDiscussionTopics from './components/SuggestedDiscussionTopics/index.vue';
 import KeyFocusAreas from './components/KeyFocusAreas/index.vue'
-import CoachingLogOverview from './components/CoachingLogOverview.vue';
+// import CoachingLogOverview from './components/CoachingLogOverview.vue';
 
 const props = defineProps({
   oneOnOne: {

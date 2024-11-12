@@ -44,6 +44,7 @@
 import { type PropType, computed } from 'vue'
 import { format, isSameDay } from "date-fns";
 import { useRouter } from 'vue-router'
+import Cookies from 'js-cookie'
 
 // types
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
@@ -169,6 +170,7 @@ function handlePostMeetingInsights() {
   //they should be redirected to currrent post insights
   oneOnOneStore().setCurrentDate(timerStore().date)
   setTimeout(() => {
+    Cookies.set('wrap_up_from', 'overview', { expires: 365 })
     router.push({ name: 'one_on_one.ai_powered.wrap_up' });
   }, 100)
 }
