@@ -151,8 +151,8 @@
 <script setup lang="ts">
 // npm dependencies
 import { ref, computed, type PropType, onMounted, watch } from 'vue'
-import { format } from 'date-fns'
-import { useRouter } from 'vue-router'
+import { format, parseISO } from 'date-fns'
+import { useRouter, useRoute } from 'vue-router'
 import { Spinner, Button } from 'flowbite-vue'
 // @ts-ignore
 import html2pdf from "html2pdf.js";
@@ -205,6 +205,7 @@ const props = defineProps({
   }
 })
 
+const route = useRoute()
 const router = useRouter()
 
 // refs
@@ -299,7 +300,12 @@ function handleDownload() {
   };
 
   const buttonElements = element?.querySelectorAll('button');
+  const lottieAnimationCenter = element?.querySelector('.lottie-animation-center') as HTMLElement
+  const lottieAnimationLeft = element?.querySelector('.lottie-animation-left') as HTMLElement
   buttonElements?.forEach(button => button.style.visibility = 'hidden');
+  lottieAnimationCenter.style.display = 'none';
+  lottieAnimationLeft.style.display = 'block'
+
   element?.classList.add('print')
   html2pdf().from(element).set(options).save().then(() => {
     setTimeout(() => {
@@ -307,10 +313,14 @@ function handleDownload() {
       oneOnOneStore().isExportPdfDownloaded = false
 
       buttonElements?.forEach(button => button.style.visibility = 'visible');
+      lottieAnimationCenter.style.display = 'flex'
+      lottieAnimationLeft.style.display = 'none'
+
       element?.classList.remove('print');
     }, 500)
   });
 }
+
 
 onMounted(async () => {
   // Initialize session listening
@@ -320,7 +330,7 @@ onMounted(async () => {
   const wrapUpFrom = Cookies.get('wrap_up_from');
   buttonText.value = (!wrapUpFrom || wrapUpFrom === 'overview') ? 'Go' : 'Back';
 
-  if (props.session) {
+  if (props.session || route.query.session_date) {
     checkSession()
   } else {
     // If no session exists, redirect based on user role
