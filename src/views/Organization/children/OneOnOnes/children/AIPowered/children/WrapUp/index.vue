@@ -216,7 +216,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { ref, computed, type PropType, onMounted, watch } from 'vue'
-import { format, parseISO } from 'date-fns'
+import { format } from 'date-fns'
 import { useRouter, useRoute } from 'vue-router'
 import { Spinner, Button } from 'flowbite-vue'
 // @ts-ignore
