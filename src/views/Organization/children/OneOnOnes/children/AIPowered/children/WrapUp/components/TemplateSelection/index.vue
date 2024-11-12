@@ -1,6 +1,6 @@
 <template>
-  <div>
-    <div class="p-4">
+  <div class="h-full">
+    <div class="p-4 flex h-full flex-col">
       <div class="pb-5">
         <div class="flex items-center text-md mb-2">
           <div class="flex items-center mr-auto">
@@ -8,36 +8,54 @@
             Choose Your Post-Meeting Report Template
           </div>
         </div>
-        <div class="text-base">
-          Select the type of report that best fits your needs: a <span class="font-semibold">Standard/Regular
-            Report</span> for routine insights or
-          an
+        <div class="text-sm">
+          Select the type of report that best fits your needs: a
+          <span class="font-semibold">Standard/Regular Report</span> for routine insights or an
           <span class="font-semibold">Urgent Report</span> for immediate action.
         </div>
       </div>
-      <div class="absolute-center">
-        <div class="flex flex-col items-center" v-for="(template, index) in templates" :key="template.type">
+      <div class="grow flex justify-center flex-col">
+        <div
+          class="flex flex-col items-center"
+          v-for="(template, index) in templates"
+          :key="template.type"
+        >
           <div
             class="relative w-full max-w-md p-4 mb-4 rounded-lg border cursor-pointer hover:bg-blue-50 hover:shadow-md"
-            :class="{ 'bg-blue-50 shadow-md': selectedTemplate === template.type }" @click="selectTemplate(template)">
+            :class="{ 'bg-blue-50 shadow-md': selectedTemplate === template.type }"
+            @click="selectTemplate(template)"
+          >
             <div v-if="selectedTemplate === template.type" class="absolute top-2 left-2">
-              <Fa :icon="['fas', 'check-circle']" class="text-success checked-mark text-md" v-tippy="'Saved layout'" />
+              <Fa
+                :icon="['fas', 'check-circle']"
+                class="text-success checked-mark text-md"
+                v-tippy="'Saved layout'"
+              />
             </div>
-            <div class="absolute top-2 right-3 border-none focus:outline-none" @click.stop="template.previewFunction">
-              <Fa :icon="['fas', 'eye']" class="text-primary focus:outline-none" v-tippy="'Preview Template'" />
+            <div
+              class="absolute top-2 right-3 border-none focus:outline-none"
+              @click.stop="template.previewFunction"
+            >
+              <Fa
+                :icon="['fas', 'eye']"
+                class="text-primary focus:outline-none"
+                v-tippy="'Preview Template'"
+              />
             </div>
             <div class="flex flex-col items-center text-center">
               <div class="mb-4">
-
-                <img :src="`/images/insights/${template.icon}.svg`">
+                <img :src="`/images/insights/${template.icon}.svg`" />
               </div>
               <h3 class="text-lg font-semibold">{{ template.title }}</h3>
-              <p class="text-base mt-2">{{ template.description }}</p>
+              <p class="text-sm mt-2">{{ template.description }}</p>
             </div>
           </div>
 
           <!-- Show the "OR" divider only between the items, not after the last one -->
-          <div v-if="index < templates.length - 1" class="flex items-center w-full max-w-md my-4 pb-3">
+          <div
+            v-if="index < templates.length - 1"
+            class="flex items-center w-full max-w-md my-4 pb-3"
+          >
             <div class="flex-grow border-t border-gray-300"></div>
             <span class="mx-2 text-base">OR</span>
             <div class="flex-grow border-t border-gray-300"></div>
@@ -45,10 +63,14 @@
         </div>
       </div>
     </div>
+    <ReportTypeModal
+      ref="reportTypeModal"
+      :template="passableTemplate"
+      @use-template="selectTemplate"
+      :one-on-one="oneOnOne"
+      :session="session"
+    />
   </div>
-
-  <ReportTypeModal ref="reportTypeModal" :template="passableTemplate" @use-template="selectTemplate"
-    :one-on-one="oneOnOne" :session="session" />
 </template>
 
 <script setup lang="ts">
@@ -60,13 +82,8 @@ import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 import type { Session } from '@/types/Session/Session'
 
 // relative components
-import ReportTypeModal from './components/ReportTypeModal.vue';
-
-interface TemplateType {
-  type: string,
-  title: string,
-  description: string,
-}
+import ReportTypeModal from './components/ReportTypeModal.vue'
+import { aiInsightStore } from '@/stores/ai/ai_insight';
 
 const props = defineProps({
   oneOnOne: {
@@ -79,31 +96,26 @@ const props = defineProps({
   }
 })
 
-const selectedTemplate = ref('standard')
-const passableTemplate = ref({})
+const selectedTemplate = ref()
+const passableTemplate = ref()
 const reportTypeModal = ref<InstanceType<typeof ReportTypeModal>>()
 
-
-function selectTemplate(templateType: TemplateType) {
+function selectTemplate(templateType: any) {
   selectedTemplate.value = templateType.type
 
-  setTimeout(() => {
-    reportTypeModal.value?.hide()
-  }, 100)
+  reportTypeModal.value?.hide()
+
+  aiInsightStore().generatePostMeetingInsightUsingUrgentTemplate(props.session.session_id)
 }
 
 function previewStandard() {
   passableTemplate.value = templates[0]
-  setTimeout(() => {
-    reportTypeModal.value?.show()
-  }, 100)
+  reportTypeModal.value?.show()
 }
 
 function previewUrgent() {
   passableTemplate.value = templates[1]
-  setTimeout(() => {
-    reportTypeModal.value?.show()
-  }, 100)
+  reportTypeModal.value?.show()
 }
 
 // Array of template options
@@ -111,16 +123,83 @@ const templates = [
   {
     type: 'standard',
     title: 'Standard/Regular Report',
-    description: 'Routine performance and morale summary, highlighting key meeting insights and action items.',
+    description:
+      'Routine performance and morale summary, highlighting key meeting insights and action items.',
     icon: 'standard',
     previewFunction: previewStandard,
+    insights: [
+      {
+        label: 'Topics Discussed',
+        placeholder:
+          'Placeholder: Summary of key points discussed, including performance, workload, collaboration items.'
+      },
+      {
+        label: 'Key Insights',
+        subitems: [
+          {
+            label: 'Performance',
+            placeholder: `Placeholder: Overview of team member's project performance and milestones.`
+          },
+          {
+            label: 'Morale',
+            placeholder: `Placeholder: Team member's morale and sentiment during the review period.`
+          }
+        ]
+      },
+      {
+        label: 'OKRx Scoreboard Insights',
+        placeholder: 'Placeholder: Performance related to OKRx or other measurable goals'
+      },
+      {
+        label: 'Clear-A-Path Items',
+        placeholder: 'Placeholder: Issues needing help from the leader.'
+      },
+      {
+        label: 'Next Steps',
+        subitems: [
+          {
+            label: 'Recommendations',
+            placeholder: `Placeholder: Specific recommendations for the team member's growth.`
+          },
+          {
+            label: 'Morale',
+            placeholder: `Placeholder: Team member's morale and sentiment during the review period.`
+          }
+        ]
+      }
+    ]
   },
   {
     type: 'urgent',
     title: 'Urgent Report',
     icon: 'urgent',
-    description: 'Addresses critical issues needing immediate attention, focusing on quick resolution.',
+    description:
+      'Addresses critical issues needing immediate attention, focusing on quick resolution.',
     previewFunction: previewUrgent,
-  },
+    insights: [
+      {
+        label: 'Areas for Improvement',
+        placeholder:
+          'Placeholder: Specific performance areas the team member needs to focus on improving.'
+      },
+      {
+        label: 'Actions Taken',
+        placeholder:
+          'Placeholder: Steps that have already been implemented to address performance issues.'
+      },
+      {
+        label: `Way Forward and Team Member's Commitment`,
+        placeholder: `Placeholder: Detailed plan for how the team member will improve, including specific actions they've committed to.`
+      },
+      {
+        label: `Support & Resources Needed`,
+        placeholder: `Placeholder: Outline of resources or support required to assist the team member in improving their performance.`
+      },
+      {
+        label: `Timeline and Follow-Up`,
+        placeholder: `Placeholder: Defined timelines for tracking improvement and ensuring accountability for progress.`
+      }
+    ]
+  }
 ]
 </script>

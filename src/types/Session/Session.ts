@@ -1,4 +1,5 @@
 import type Model from '@/enum/modules/Model'
+import type SessionPostMeetingTemplate from '@/enum/modules/session/SessionPostMeetingTemplate'
 import type SessionRecordingStatus from '@/enum/modules/session/SessionRecordingStatus'
 import type SessionStatus from '@/enum/modules/session/SessionStatus'
 import type TranscriptionStatus from '@/enum/modules/session/TranscriptionStatus'
@@ -23,8 +24,9 @@ type Session = {
   is_latest_of_the_day: string
   meta: any
   macro_track: any
-  session_date: string,
-  coaching_log: any,
+  session_date: string
+  post_meeting_template: SessionPostMeetingTemplate
+  coaching_log: any
 }
 
 export type { Session }
