@@ -8,6 +8,7 @@ import useCrud from '@/composables/pinia/useCrud'
 // types
 import type { AiInsight } from '@/types/AI/AiInsight'
 import { authStore } from '../auth'
+import { sessionStore } from '../session/session'
 
 export const aiInsightStore = defineStore('ai_insight', () => {
   const crud = useCrud({
@@ -15,7 +16,7 @@ export const aiInsightStore = defineStore('ai_insight', () => {
       identifier: 'ai_insight_id',
       path: 'ai_insights'
     },
-    allowComplexProps: true,
+    allowComplexProps: true
   })
 
   function generateAiInsights(
@@ -60,6 +61,23 @@ export const aiInsightStore = defineStore('ai_insight', () => {
     })
   }
 
+  function generatePostMeetingInsightUsingUrgentTemplate(session_id: number) {
+    return new Promise<void>((resolve, reject) => {
+      const form = new Form({
+        session_id
+      })
+
+      form.post(
+        `${import.meta.env.VITE_BACKEND_URL}/api/ai_insights/generate_post_meeting_using_urgent_report_template`
+      )
+      .then(({ data: { data } }: any) => {
+        sessionStore().insert(data)
+        resolve(data)
+      })
+      .catch(reject)
+    })
+  }
+
   /**
    * Listen to Broadcast Channel
    */
@@ -88,6 +106,7 @@ export const aiInsightStore = defineStore('ai_insight', () => {
     entries: crud.entries as Ref<AiInsight[]>,
     generateAiInsights,
     regenerateFocusAreaAiInsights,
+    generatePostMeetingInsightUsingUrgentTemplate,
     listen
   }
 })

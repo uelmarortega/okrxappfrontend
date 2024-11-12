@@ -21,7 +21,7 @@
     <div v-tippy="'View AI Insights'"
       class="px-3 py-1 ml-2 cursor-pointer rounded border text-primary bg-white cursor-pointer"
       @click="handleViewPostMeeting">
-      <Fa :icon="['fas', 'sparkles']" class="animate-pulse" />
+      <Fa :icon="['fas', 'sparkles']" />
     </div>
 
   </div>
