@@ -300,12 +300,7 @@ function handleDownload() {
   };
 
   const buttonElements = element?.querySelectorAll('button');
-  const lottieAnimationCenter = element?.querySelector('.lottie-animation-center') as HTMLElement
-  const lottieAnimationLeft = element?.querySelector('.lottie-animation-left') as HTMLElement
   buttonElements?.forEach(button => button.style.visibility = 'hidden');
-  lottieAnimationCenter.style.display = 'none';
-  lottieAnimationLeft.style.display = 'block'
-
   element?.classList.add('print')
   html2pdf().from(element).set(options).save().then(() => {
     setTimeout(() => {
@@ -313,8 +308,6 @@ function handleDownload() {
       oneOnOneStore().isExportPdfDownloaded = false
 
       buttonElements?.forEach(button => button.style.visibility = 'visible');
-      lottieAnimationCenter.style.display = 'flex'
-      lottieAnimationLeft.style.display = 'none'
 
       element?.classList.remove('print');
     }, 500)
