@@ -2,7 +2,7 @@
   <div>
     <div v-if="isSessionComplete">
       <div v-tippy="'View Session Recording'"
-        class="px-3 py-1 ml-2 cursor-pointer rounded border bg-white cursor-pointer" @click="handleViewRecording">
+        class="px-3 py-1 ml-2 rounded border bg-white cursor-pointer" @click="handleViewRecording">
         <Fa :icon="['fal', 'video']" />
       </div>
     </div>
@@ -22,9 +22,11 @@ import type { Retrospective } from '@/types/Retrospective/Retrospective';
 // enums
 import Model from '@/enum/modules/Model';
 
+// stores
+import { sessionStore } from '@/stores/session/session';
+
 // common components
 import SessionRecorderModal from '@/components/atomic-design/organisms/RecorderModal/index.vue';
-import { sessionStore } from '@/stores/session/session';
 
 
 const props = defineProps({
