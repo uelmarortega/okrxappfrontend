@@ -96,9 +96,6 @@ import { useRoute, useRouter } from 'vue-router'
 import Table from '@/components/atomic-design/molecules/Table.vue'
 import MemberListView from '@/components/atomic-design/molecules/MemberListView/index.vue'
 
-// composables
-import { useDateFormatter } from '@/composables/utils/useDateFormatter'
-
 // store
 import { retrospectiveStore } from '@/stores/retrospective/retrospective'
 
