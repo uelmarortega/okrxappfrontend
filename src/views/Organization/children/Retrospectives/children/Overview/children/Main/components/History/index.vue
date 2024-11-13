@@ -45,7 +45,10 @@
           <SessionDuration :retrospective="row" />
         </td>
         <td class="border-r border-b text-center py-2 px-4">
-          <Action :retrospective="row" />
+          <div class="flex items-center justify-center">
+            <Action :retrospective="row" />
+            <RecorderStatus :retrospective="row" />
+          </div>
         </td>
       </template>
     </Table>
@@ -87,6 +90,7 @@ import Attendance from './components/Attendance/index.vue'
 import SessionDate from './components/SessionDate.vue'
 import SessionDuration from './components/SessionDuration.vue'
 import Action from './components/Action.vue'
+import RecorderStatus from './components/RecorderStatus.vue'
 
 const props = defineProps({
   retrospective: {
