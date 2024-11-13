@@ -26,6 +26,10 @@
                 v-else-if="currentStatus.status == 'deactivated'">Deactivated</a>
               <a style="color: #ffa953" class="pending" href="#" v-else>Pending</a>
             </div>
+
+            <div v-if="employmentProfile?.employee_number" class="mt-3">
+              <span class="text-gray-600">Employ No: </span> {{ employmentProfile?.employee_number }}
+            </div>
           </div>
 
           <h5 class="font-normal content-title pb-2">User Account</h5>
@@ -70,6 +74,7 @@ import { profileStore } from '@/stores/profile'
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 import BreadCrumb from '@/components/atomic-design/atoms/BreadCrumb.vue'
 import usePermission from '@/composables/usePermission'
+import { employmentProfileStore } from '@/stores/employment/employment_profiles'
 
 //route
 const route = useRoute()
@@ -95,6 +100,8 @@ const profile = computed(() => {
 const user: any = computed(() =>
   userStore().entries.find((i: any) => i.user_id == route.params.member_id)
 )
+
+const employmentProfile = computed(() => employmentProfileStore().entries.find(i => i.user_id == user.value?.user_id))
 
 const currentOrganizationUser = computed(() => {
   if (user.value.organizations) {
@@ -174,6 +181,7 @@ function getIsTabActive(link: any) {
 
 onMounted(async () => {
   fetch()
+  userStore().listen(Number(route.params.member_id))
 })
 </script>
 
