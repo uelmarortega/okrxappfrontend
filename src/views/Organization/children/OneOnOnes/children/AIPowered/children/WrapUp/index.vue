@@ -79,10 +79,10 @@
         </div>
 
         <!-- Template selection available for leader only -->
-        <!-- <TemplateSelection v-if="isLeaderRole && session.post_meeting_template == null" :one-on-one="oneOnOne" :session="session" /> -->
+        <TemplateSelection v-if="isLeaderRole && session.post_meeting_template == null" :one-on-one="oneOnOne" :session="session" />
 
         <PerfectScrollbar
-          v-if="postMeetingStatus == 'completed'"
+          v-else-if="postMeetingStatus == 'completed'"
           ref="scrollable"
           class="!absolute h-full w-full"
         >
@@ -216,7 +216,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { ref, computed, type PropType, onMounted, watch } from 'vue'
-import { format, parseISO } from 'date-fns'
+import { format } from 'date-fns'
 import { useRouter, useRoute } from 'vue-router'
 import { Spinner, Button } from 'flowbite-vue'
 // @ts-ignore
@@ -305,7 +305,7 @@ const postMeetingStatus = computed(() => {
   var post_meeting_status: any
 
   try {
-    JSON.parse(props.session.pmi_status || '{}')
+    post_meeting_status = JSON.parse(props.session.pmi_status || '{}')
   } catch(err) {
     // 
   }

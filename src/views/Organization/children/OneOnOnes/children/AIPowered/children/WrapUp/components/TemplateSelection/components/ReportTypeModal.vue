@@ -4,7 +4,7 @@
       <div class="flex px-4 py-4">
         <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
       </div>
-      <div class="w-full bg-white rounded-b px-4">
+      <div class="w-full bg-white rounded-b px-6 pb-5">
         <div class="text-md font-semibold mb-4">Template View</div>
 
         <div class="flex items-center border-b pb-5">
@@ -12,7 +12,7 @@
           <Button variant="primary" @click="emit('useTemplate', template)">Use Template</Button>
         </div>
 
-        <div class="border-b p-5">
+        <div class="border-b p-5 mb-4">
           <div class="flex items-center text-md mb-2">
             <div class="flex items-center mr-auto">
               <Fa :icon="['fas', 'sparkles']" class="text-primary mr-3" />
@@ -65,7 +65,29 @@
           </span>
         </div>
 
-        <div></div>
+        <div class="mb-3" v-for="(insight, index) in template.insights" :key="index">
+          <div class="flex items-center font-semibold mb-2">
+            <Fa :icon="['fal', 'wand-sparkles']" class="text-primary mr-3 animate-pulse" />
+            {{ insight.label }}
+          </div>
+          <ol v-if="!insight.subitems" class="list-disc pl-8">
+            <li>
+              {{ insight.placeholder }}
+            </li>
+          </ol>
+          <div v-else>
+            <div class="mb-2 pl-4" v-for="(item, index) in insight.subitems" :key="index">
+              <div>
+                {{ item.label }}
+              </div>
+              <ol class="list-disc pl-8">
+                <li>
+                  {{ item.placeholder }}
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </Modal>
@@ -111,9 +133,9 @@ const props = defineProps({
             {
               label: String
               placeholder: String
-            },
+            }
           ]
-        },
+        }
       ]
     }>,
     required: true

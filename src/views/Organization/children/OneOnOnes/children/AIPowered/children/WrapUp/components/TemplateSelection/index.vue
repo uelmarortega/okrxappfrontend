@@ -83,7 +83,9 @@ import type { Session } from '@/types/Session/Session'
 
 // relative components
 import ReportTypeModal from './components/ReportTypeModal.vue'
-import { aiInsightStore } from '@/stores/ai/ai_insight';
+import { aiInsightStore } from '@/stores/ai/ai_insight'
+import { sessionStore } from '@/stores/session/session'
+import SessionPostMeetingTemplate from '@/enum/modules/session/SessionPostMeetingTemplate'
 
 const props = defineProps({
   oneOnOne: {
@@ -101,11 +103,30 @@ const passableTemplate = ref()
 const reportTypeModal = ref<InstanceType<typeof ReportTypeModal>>()
 
 function selectTemplate(templateType: any) {
+  const form = new Form({
+    post_meeting_template: SessionPostMeetingTemplate.Urgent
+  })
   selectedTemplate.value = templateType.type
 
   reportTypeModal.value?.hide()
 
-  aiInsightStore().generatePostMeetingInsightUsingUrgentTemplate(props.session.session_id)
+  if (templateType.type == 'urgent') {
+    aiInsightStore()
+      .generatePostMeetingInsightUsingUrgentTemplate(props.session.session_id)
+      .then(() => {
+        const pmi_status = JSON.parse(props.session.pmi_status || {})
+        pmi_status.urgent_report = 'in-progress'
+
+        sessionStore().insert({
+          ...props.session,
+          pmi_status: JSON.stringify(pmi_status)
+        })
+      })
+  } else {
+    form.post_meeting_template = SessionPostMeetingTemplate.Standard
+  }
+  
+  sessionStore().patch(props.session.session_id, form, null, true)
 }
 
 function previewStandard() {

@@ -19,6 +19,13 @@ enum AiInsightType {
   ClearAPaths = 'clear-a-paths',
   ActionItems = 'action-items',
   Recommendations = 'recommendations',
+
+  // Post-Meeting Insights using Urgent Template
+  TeamMemberAreasForImprovement = 'team-member-areas-for-improvement',
+  ActionsTaken = 'actions-taken',
+  WayForwardAndTeamMembersCommitments = 'way-forward-and-team-members-commitments',
+  SupportResourcesNeeded = 'support-resources-needed',
+  TimelinesAndFollowUps = 'timelines-and-follow-ups',
 }
 
 export default AiInsightType

@@ -41,12 +41,6 @@ import { computed, onMounted, ref, type PropType } from 'vue'
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 import type { Session } from '@/types/Session/Session'
 
-// enums
-import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole'
-
-// utils
-import usePermission from '@/composables/usePermission'
-
 // stores
 import { aiInsightStore } from '@/stores/ai/ai_insight';
 import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user';
