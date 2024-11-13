@@ -175,6 +175,8 @@ async function fetchSession() {
 }
 
 onMounted(async () => {
+  oneOnOneStore().listen(route.params.one_on_one_id.toString())
+  await fetch()
 
   //making sure that generated insights are based from selected session_date
   if (route.query.session_date) {
@@ -183,8 +185,5 @@ onMounted(async () => {
 
     await fetchSession()
   }
-
-  oneOnOneStore().listen(route.params.one_on_one_id.toString())
-  await fetch()
 })
 </script>
