@@ -1293,7 +1293,14 @@ export default <RouteRecordRaw[]>[
                   )
               }
             ]
-          }
+          },
+          {
+            path: 'ai_usage',
+            name: 'settings.ai_usage',
+            meta: { label: 'AI Usage' },
+            component: () =>
+              import('@/views/Organization/children/Settings/children/AiUsage/index.vue')
+          },
         ]
       },
 
