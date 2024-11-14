@@ -169,7 +169,7 @@ function fetchSession() {
     sessionStore()
       .get({
         params: {
-          sessionable_id: oneOnOne.value?.one_on_one_id,
+          sessionable_id: route.params.one_on_one_id.toString(),
           sessionable_type: Model.OneOnOne,
           session_date: format(oneOnOneStore().currentDate, 'yyyy-MM-dd'),
           eager_loads: ['coachingLog', 'attendances']
