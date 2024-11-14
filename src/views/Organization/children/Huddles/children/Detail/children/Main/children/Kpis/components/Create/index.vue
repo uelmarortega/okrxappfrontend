@@ -108,9 +108,6 @@ import { okrxStore } from '@/stores/okrx/okrx'
 // type
 import type { Huddle } from '@/types/Huddle/Huddle'
 
-// enum
-import Status from '@/enum/modules/okrx/Status'
-
 // common components
 import Select from '@/components/atomic-design/atoms/Select.vue'
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
@@ -149,7 +146,6 @@ const form: any = ref(
     waypoints: [],
     okrxable_id: null,
     okrxable_type: "huddle-kpi",
-    status: Status.Active,
     sort: null,
     eager_loads: ['kpiDetail', 'okrxWaypoints', 'okrxEntries']
   })
@@ -221,7 +217,6 @@ function submit() {
       waypoints: [],
       okrxable_id: null,
       okrxable_type: "huddle-kpi",
-      status: Status.Active,
       sort: null,
       eager_loads: ['kpiDetail', 'okrxWaypoints', 'okrxEntries']
     })
@@ -230,7 +225,7 @@ function submit() {
     okrxStore().insert(result)
   })
   .catch((error: any) => {
-    if (error.response.status === 422) {
+    if (error.response?.status === 422) {
       waypointError.value = Object.keys(error.response.data.errors)
         .filter((error: string) => error.includes('waypoints'))
         .map((name) => {
