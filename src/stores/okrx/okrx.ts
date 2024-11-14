@@ -73,6 +73,16 @@ export const okrxStore = defineStore('okrx', () => {
         })
         .catch((error) => {
           reject(error)
+
+          if (error.response?.status == 403) {
+            Swal.fire({
+              icon: 'warning',
+              title: 'You need permission to do this action.',
+              reverseButtons: true,
+              confirmButtonText: 'Okay',
+              cancelButtonText: 'Close'
+            })
+          }
         })
     })
   }
@@ -240,6 +250,7 @@ export const okrxStore = defineStore('okrx', () => {
           })
         okrxWaypointStore().listen(channel.private_channel)
         okrxEntryStore().listen(channel.private_channel)
+        kpiDetailStore().listen(channel.private_channel)
       }
     })
   }

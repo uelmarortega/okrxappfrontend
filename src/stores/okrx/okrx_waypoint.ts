@@ -29,6 +29,16 @@ export const okrxWaypointStore = defineStore('okrx_waypoint', () => {
         })
         .catch((error: any) => {
           reject(error)
+
+          if (error.response?.status == 403) {
+            Swal.fire({
+              icon: 'warning',
+              title: 'You need permission to do this update.',
+              reverseButtons: true,
+              confirmButtonText: 'Okay',
+              cancelButtonText: 'Close'
+            })
+          }
         })
     })
   }
@@ -52,6 +62,41 @@ export const okrxWaypointStore = defineStore('okrx_waypoint', () => {
         })
         .catch((error) => {
           reject(error)
+
+          if (error.response?.status == 403) {
+            Swal.fire({
+              icon: 'warning',
+              title: 'You need permission to do this update.',
+              reverseButtons: true,
+              confirmButtonText: 'Okay',
+              cancelButtonText: 'Close'
+            })
+          }
+        })
+    })
+  }
+  
+  const destroy = (
+    id: number,
+    params?: any,
+    abort_controller: AbortController | null = null,
+    immediate: boolean = false
+  ) => {
+    return new Promise((resolve, reject) => {
+      crud.delete(id, params, abort_controller, immediate)
+        .then(resolve)
+        .catch((error) => {
+          reject(error)
+
+          if (error.response?.status == 403) {
+            Swal.fire({
+              icon: 'warning',
+              title: 'You need permission to do this action.',
+              reverseButtons: true,
+              confirmButtonText: 'Okay',
+              cancelButtonText: 'Close'
+            })
+          }
         })
     })
   }
@@ -88,6 +133,7 @@ export const okrxWaypointStore = defineStore('okrx_waypoint', () => {
     ...crud,
     post,
     patch,
+    delete: destroy,
     listen,
   }
 })
