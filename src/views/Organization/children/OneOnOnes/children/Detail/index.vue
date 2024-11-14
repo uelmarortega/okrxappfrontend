@@ -4,8 +4,8 @@
       <div class="flex-1 flex items-center">
         <!-- regular routing -->
         <div v-if="route.name === 'one_on_one.export_preview'">
-          <a
-            :href="`/organization/${authStore()?.current_organization_uuid}/one-on-ones/${oneOnOne.one_on_one_id}/main`">
+          <a :href="`/organization/${authStore()?.current_organization_uuid}/one-on-ones/${oneOnOne.one_on_one_id
+            }/main`">
             <a v-tippy="{ content: '1on1 Room', placement: 'left' }"
               class="px-2 py-1 active:ring-2 focus:ring-2 rounded ml-3">
               <Fa :icon="['fal', 'arrow-left']" />
@@ -16,14 +16,14 @@
           {{ oneOnOne.name }}
         </div>
 
-        <div class="ml-auto pr-[40px]" :class="{ 'hidden': route.name == 'one_on_one.export_preview' }">
+        <div class="ml-auto pr-[40px]" :class="{ hidden: route.name == 'one_on_one.export_preview' }">
           <SessionTimer />
         </div>
       </div>
       <!-- show in export preview route -->
       <div class="flex-1 flex items-center" v-if="route.name === 'one_on_one.export_preview'">
         <div class="flex mx-auto items-center">
-          <div class="mr-2 text-base">Session Date: </div>
+          <div class="mr-2 text-base">Session Date:</div>
           <Popover :reference-props="{ class: 'grow flex-col flex' }" :date="currentDate" :one-on-one="oneOnOne"
             :isLoaded="isLoaded" v-tippy="'View session dates'">
             <!-- @vue-ignore -->
@@ -33,22 +33,29 @@
           </Popover>
         </div>
       </div>
-      <div class="flex items-center" :class="{ 'flex-1': route.name != 'one_on_one.export_preview' }">
-        <div class="mx-auto" :class="{ 'hidden': route.name == 'one_on_one.export_preview' }">
+      <div class="flex items-center px-3" :class="{ 'flex-1': route.name != 'one_on_one.export_preview' }">
+        <div class="mx-auto" :class="{ hidden: route.name == 'one_on_one.export_preview' }">
           <DateNavigation :oneOnOne="oneOnOne" />
         </div>
-        <!-- session recorder -->
-        <div>
-          <button @click="handleViewRecording" v-if="currentSession?.recording_status == 'completed'"
-            v-tippy="'View Session Recording'"
-            class="ml-2 flex space-x-2 items-center py-1 px-2 text-md focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center text-white bg-primary">
-            <Fa :icon="['fal', 'video']" />
-            <div>Playback</div>
-          </button>
-        </div>
         <!-- purposely hidden to keep the layout in export view -->
-        <div class="text-lg px-3" :class="{ 'hidden': route.name == 'one_on_one.export_preview' }">
-          <SessionControls :oneOnOne="oneOnOne" v-if="route.name !== 'one_on_one.export_preview'" />
+        <div :class="{ hidden: route.name == 'one_on_one.export_preview' }">
+          <SessionControls :currentSession="currentSession" :oneOnOne="oneOnOne"
+            v-if="route.name !== 'one_on_one.export_preview'" />
+        </div>
+
+        <!-- session recorder -->
+        <div v-if="currentSession?.status == SessionStatus.Completed"
+          :class="{ 'border-l pl-2': authOneOnOneUser?.role == OneOnOneUserRole.Leader }" class="ml-2">
+          <Button v-if="currentSession?.pmi_status == SessionStatus.Completed" outlined @click="viewInsights">
+            <Fa class="mr-2" :icon="['fas', 'sparkles']" />
+            View Insights
+          </Button>
+          <div v-else-if="currentSession?.pmi_status == SessionStatus.InProgress"
+            class="flex mr-2 animate-pulse font-semibold" v-tippy="'AI Insights of this will be available soon!'">
+            <LottieAnimation path="/json/ai_powered/ai-icon.json" :customClass="'!w-[1rem] mr-3'" :loop="true"
+              :autoplay="true" />
+            Generating Insights
+          </div>
         </div>
       </div>
     </div>
@@ -78,7 +85,8 @@
           leave-active-class="transition-opacity ease-in-out" enter-from-class="opacity-0" enter-to-class="opacity-100"
           leave-from-class="opacity-100" leave-to-class="opacity-0">
           <!-- <CoPilot v-if="copilotSessionStore().isWidgetExpanded" @close="handleCloseCopilot" :oneOnOne="oneOnOne" /> -->
-          <Copilot class="w-[350px] border-l" v-if="currentSession && copilotSessionStore().isWidgetExpanded" :sessionableId="currentSession .session_id" />
+          <Copilot class="w-[350px] border-l" v-if="currentSession && copilotSessionStore().isWidgetExpanded"
+            :sessionableId="currentSession.session_id" />
         </transition>
 
         <!-- export macro pdf -->
@@ -89,23 +97,23 @@
         <Macros :session="currentSession" />
       </div>
     </div>
+
+    <!-- session recorder modal -->
+    <SessionRecorderModal ref="sessionRecorderModal" v-if="currentSession" :actionableData="oneOnOne"
+      :actionableType="Model.OneOnOne" :actionable-id="oneOnOne?.one_on_one_id" :session="currentSession" />
   </div>
   <UnableToAccessPage v-else-if="isLoaded" />
   <div class="absolute-center" v-else>
     <LoadingIndicator />
   </div>
-
-  <!-- session recorder modal -->
-  <SessionRecorderModal ref="sessionRecorderModal" v-if="currentSession" :actionableData="oneOnOne"
-    :actionableType="Model.OneOnOne" :actionable-id="oneOnOne?.one_on_one_id" :session="currentSession" />
-
 </template>
 <script setup lang="ts">
 // npm dependencies
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 import { computed, onMounted, ref, watch } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { format } from 'date-fns'
+import Cookies from 'js-cookie'
 
 // composables
 import useOneOnOne from '@/composables/utils/OneOnOne/useOneOnOne'
@@ -113,6 +121,7 @@ import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 
 // enums
 import Model from '@/enum/modules/Model'
+import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole';
 
 // stores
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
@@ -127,7 +136,8 @@ import SessionTimer from '@/components/atomic-design/organisms/Timer/SessionTime
 import LoadingIndicator from '@/components/atomic-design/molecules/LoadingIndicator.vue'
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
 import UnableToAccessPage from '@/components/atomic-design/atoms/UnableToAccessPage.vue'
-import SessionRecorderModal from '@/components/atomic-design/organisms/RecorderModal/index.vue';
+import SessionRecorderModal from '@/components/atomic-design/organisms/RecorderModal/index.vue'
+import LottieAnimation from '@/components/atomic-design/atoms/LottieAnimation.vue'
 import Copilot from '@/components/atomic-design/organisms/Copilot/index.vue'
 
 // relative components
@@ -139,12 +149,14 @@ import SessionControls from './components/SessionControls.vue'
 import Popover from './components/Export/index.vue'
 import ExportMacro from './components/Export/Macros/index.vue'
 import NoteAndInsights from './components/NotesAndInsights/index.vue'
-// import CoPilot from './children/Copilot/index.vue'
+import Button from '@/components/atomic-design/atoms/Button.vue'
+import SessionStatus from '@/enum/modules/session/SessionStatus'
 
 // states
 const isLoaded = ref(false)
 const route = useRoute()
-const currentDate = format(new Date, 'y-LL-dd')
+const router = useRouter()
+const currentDate = format(new Date(), 'y-LL-dd')
 const isFetchingSession = ref(true)
 const filterExportForm = ref({})
 let abortController: AbortController
@@ -155,7 +167,10 @@ const isVideoFeedExpanded = computed(() => route.name == 'one_on_one.main')
 const oneOnOne = computed(() =>
   oneOnOneStore().entries.find((i: any) => i.one_on_one_id == route.params.one_on_one_id)
 )
-const oneOnOneUsers = computed(() => oneOnOneUserStore().entries.filter(i => i.one_on_one_id === oneOnOne.value?.one_on_one_id))
+const oneOnOneUsers = computed(() =>
+  oneOnOneUserStore().entries.filter((i) => i.one_on_one_id === oneOnOne.value?.one_on_one_id)
+)
+const authOneOnOneUser = computed(() => oneOnOneUsers.value?.find(i => i.one_on_one_id == oneOnOne.value?.one_on_one_id && i.user_id === authStore().user_id))
 const isViewable = computed(() => {
   if (isLoaded.value && oneOnOne.value) {
     return useOneOnOne().checkIfAuthCanView(oneOnOne.value)
@@ -164,13 +179,17 @@ const isViewable = computed(() => {
 })
 const currentSession = computed(() =>
   sessionStore().entries.find(
-    (i) => i.sessionable_id === oneOnOne.value?.one_on_one_id && i.sessionable_type === Model.OneOnOne && i.session_date === format(oneOnOneStore().currentDate, 'yyyy-MM-dd')
+    (i) =>
+      i.sessionable_id === oneOnOne.value?.one_on_one_id &&
+      i.sessionable_type === Model.OneOnOne &&
+      i.session_date === format(oneOnOneStore().currentDate, 'yyyy-MM-dd')
   )
 )
 
-const handleViewRecording = () => {
-  sessionRecorderModal.value?.show();
-};
+// @ts-ignore
+// const handleViewRecording = () => {
+//   sessionRecorderModal.value?.show()
+// }
 
 // methods
 async function fetch() {
@@ -195,7 +214,7 @@ function fetchSession() {
         sessionable_id: oneOnOne.value?.one_on_one_id,
         sessionable_type: Model.OneOnOne,
         session_date: format(oneOnOneStore().currentDate, 'yyyy-MM-dd'),
-        eager_loads: ["coachingLog", "attendances"]
+        eager_loads: ['coachingLog', 'attendances']
       },
       abort_controller: abortController,
       use_fetch_history: true
@@ -205,14 +224,12 @@ function fetchSession() {
     })
 }
 
-// re-initialized signature here - ensuring it is loaded inside 
+// re-initialized signature here - ensuring it is loaded inside
 function fetchUserSignature() {
   userSignatureStore().get({
     params: {
-      user_ids: [
-        ...oneOnOneUsers.value.map(i => i.user_id)
-      ],
-    },
+      user_ids: [...oneOnOneUsers.value.map((i) => i.user_id)]
+    }
   })
 }
 
@@ -223,6 +240,13 @@ function expandExport() {
 
 function filterExport(form: any) {
   filterExportForm.value = form
+}
+
+function viewInsights() {
+  router.push({ name: 'one_on_one.ai_powered.wrap_up' })
+  setTimeout(() => {
+    Cookies.set('wrap_up_from', 'room', { expires: 365 })
+  }, 100)
 }
 
 onMounted(async () => {

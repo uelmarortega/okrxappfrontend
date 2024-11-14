@@ -8,7 +8,7 @@
       </div>
 
       <!-- Edit and Action Buttons -->
-      <div>
+      <div v-if="oneOnOneUser">
         <Button v-if="!isEditing" @click="startEditing" size="xs" color="light" class="rounded-md">
           <Fa :icon="['fal', 'pen']" class="mr-1"></Fa> Edit
         </Button>
@@ -71,7 +71,7 @@
 
 <script lang="ts" setup>
 // npm dependencies
-import { ref, computed, type PropType } from 'vue';
+import { ref, computed, type PropType, watch } from 'vue';
 import { Button, Spinner } from 'flowbite-vue';
 
 // enums
@@ -86,6 +86,7 @@ import type { Session } from '@/types/Session/Session';
 
 // stores
 import { aiInsightStore } from '@/stores/ai/ai_insight';
+import { oneOnOneStore } from '@/stores/one_on_one/one_on_one';
 
 // common components
 import Textarea from '@/components/atomic-design/atoms/Textarea.vue';
@@ -207,12 +208,36 @@ function saveEdit() {
       });
   }
 }
+
+
+watch(
+  () => oneOnOneStore().isExportPdfDownloaded,
+  (val) => {
+    const elements = document.querySelectorAll<HTMLElement>('.dynamic-background');
+
+    // Use forEach to iterate over the NodeList
+    elements.forEach((element) => {
+      if (val) {
+        element.classList.add('customClassForExport'); // Add the class if val is true
+      } else {
+        element.classList.remove('customClassForExport'); // Remove the class if val is false
+      }
+    });
+  }
+);
 </script>
 
-<style scoped>
+<style lang="scss" scoped>
 .dynamic-background {
   background-position: center;
   background-size: 100% 100%;
   transition: background-position 0.3s ease, background-size 0.3s ease;
+}
+
+.customClassForExport {
+  span {
+    padding-top: 0 !important;
+    padding-bottom: 1rem !important;
+  }
 }
 </style>

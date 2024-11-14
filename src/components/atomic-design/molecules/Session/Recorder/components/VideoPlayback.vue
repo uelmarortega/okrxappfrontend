@@ -13,7 +13,8 @@
     <div v-if="session.sessionable_type != Model.Huddle || isModal" class="mb-4">
 
       <!-- display this section only in insights -->
-      <div v-if="route.name == 'one_on_one.ai_powered.insights'" class="mb-5">
+      <div v-if="route.name == 'one_on_one.ai_powered.insights' || route.name == 'one_on_one.ai_powered.wrap_up'"
+        class="mb-5">
         <span class="text-primary font-semibold text-base bg-blue-100 p-1 px-2 rounded">
           {{ useDateFormatter().formatDate(props.session.started_at, "EEEE, dd MMM yyyy | h:mm a") }}
         </span>
