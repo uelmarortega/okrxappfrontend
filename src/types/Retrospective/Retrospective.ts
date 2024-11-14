@@ -3,6 +3,7 @@ import type { VideoRoom } from '../VideoRoom/VideoRoom'
 
 type Retrospective = {
   retrospective_id: number
+  parent_id: number
   organization_id: number
   created_by?: number
   question_form_id?: number
@@ -22,6 +23,8 @@ type Retrospective = {
   video_room: VideoRoom
   todays_session: Session
   latest_session: Session
+
+  children_count: number
 }
 
 export type { Retrospective }

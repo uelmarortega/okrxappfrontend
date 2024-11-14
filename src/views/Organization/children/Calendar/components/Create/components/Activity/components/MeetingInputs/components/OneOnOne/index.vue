@@ -48,6 +48,15 @@
 // npm dependencies
 import { onMounted, ref } from 'vue'
 
+// composables
+import useDays from '@/composables/utils/Schedule/useDays'
+
+// enums
+import ScheduleFrequency from '@/enum/modules/schedule/ScheduleFrequency'
+
+// stores
+import { authStore } from '@/stores/auth'
+
 // common components
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import Frequency from '@/components/atomic-design/molecules/Frequency.vue'
@@ -56,9 +65,6 @@ import SearchSelect from '@/components/atomic-design/molecules/User/SearchSelect
 // relative components
 import Observers from './components/Observers/index.vue'
 import DateTime from '../../../../../DateTime/index.vue'
-import { authStore } from '@/stores/auth'
-import useDays from '@/composables/utils/Schedule/useDays'
-import ScheduleFrequency from '@/enum/modules/schedule/ScheduleFrequency'
 
 const props = defineProps({
   form: {
