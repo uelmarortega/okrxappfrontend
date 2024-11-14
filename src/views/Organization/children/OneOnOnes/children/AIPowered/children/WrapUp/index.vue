@@ -18,10 +18,11 @@
     </div>
 
     <div class="gap-4 grid grid-cols-12 flex-1">
-      <div class="w-full h-full flex flex-col"
-        :class="session.meta?.pre_meeting_insight_status ? 'col-span-6 border-r' : 'col-span-12'">
+      <div
+        class="w-full h-full flex flex-col col-span-6 border-r"
+      >
         <!-- added changes to display this section only if insight status is completed -->
-        <div class="mt-4 pl-4" v-if="session.meta?.pre_meeting_insight_status">
+        <div class="mt-4 pl-4">
           <div class="line-nav flex border-b">
             <div class="nav-item px-3 py-2 cursor-pointer" :class="view == 'recap' ? 'active text-primary border-b-2 border-primary' : 'text-gray-500'
               " @click="view = 'recap'">
@@ -45,7 +46,9 @@
       </div>
 
       <!-- ai insights -->
-      <div v-if="session.meta?.pre_meeting_insight_status" class="w-full h-full col-span-6 relative">
+      <div
+        class="w-full h-full col-span-6 relative"
+      >
         <!-- purposely put outside the scrollbar to eliminate scroll when exporting
         in absolute centered -->
         <div v-if="oneOnOneStore().isExportPdfDownloaded" class="spinner-overlay flex flex-col items-center">
