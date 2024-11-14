@@ -159,6 +159,11 @@ export default [
     permission: 'OKRx Scoreboards.manage-all',
   },
   {
+    name: 'KPI',
+    description: 'Allow to manage all KPIs',
+    permission: 'Kpi.manage-all',
+  },
+  {
     name: 'Team Members',
     description: 'Allow to view all team members',
     permission: 'Team Members.view-all',

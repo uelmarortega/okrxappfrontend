@@ -143,6 +143,8 @@ import { winWinReportStore } from '@/stores/win_win/win_win_report'
 import { userStore } from '@/stores/user'
 import { authStore } from '@/stores/auth'
 import { sessionStore } from '@/stores/session/session'
+import { videoRoomStore } from '@/stores/video_room/video_room'
+import { videoRoomUserStore } from '@/stores/video_room/video_room_user'
 
 // common components
 import BreadCrumb from '@/components/atomic-design/atoms/BreadCrumb.vue'
@@ -184,7 +186,7 @@ const role = computed(() => {
   } else if (winWinReport.value?.facilitator_id == authStore().user?.user_id) {
     return 'facilitator'
   } else {
-    return usePermission().isAdmin() ? 'observer' : null
+    return usePermission().isAdmin() || isObserver(authStore().user?.user_id) ? 'observer' : null
   }
 })
 const clientable = computed(() => clientableStore().entries.find(i => i.resource_type === Model.WinWinReport && i.resource_id === winWinReport.value?.win_win_report_id))
@@ -192,6 +194,14 @@ const client = computed(() => organizationStore().entries.find(i => i.organizati
 
 const currentSession = computed(() =>
   sessionStore().entries.find((i) => i.sessionable_id == Number(route.params.win_win_report_id) && i.sessionable_type === Model.WinWinReport)
+)
+
+const videoRoom = computed(() =>
+  videoRoomStore().entries.find(
+    (i: any) =>
+      i.video_roomable_id == currentSession.value?.sessionable_id &&
+      i.video_roomable_type == currentSession.value?.sessionable_type
+  )
 )
 
 // methods
@@ -205,7 +215,7 @@ function fetch() {
         'user.birdProfile',
         'facilitator.profile',
         'winWinReportClient',
-        'videoRoom',
+        'videoRoom.videoRoomUsers',
         'todaysSession',
         'latestSession',
         'tsdFeedback',
@@ -243,6 +253,17 @@ function filterExport(form: any) {
   filterExportForm.value = form
 }
 
+function isObserver(user_id: undefined | number) {
+  if (user_id == null) {
+    return false
+  }
+
+  const observer = videoRoomUserStore().entries.find((video_room_user) => {
+    return video_room_user.video_room_id === videoRoom.value?.video_room_id && video_room_user.user_id === user_id && video_room_user.role === 'observer'
+  })
+
+  return observer != null
+}
 
 onMounted(async () => {
   winWinReportStore().listen(route.params.win_win_report_id.toString())

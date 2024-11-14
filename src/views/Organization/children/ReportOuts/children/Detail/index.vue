@@ -1,5 +1,4 @@
 <template>
-  <!-- <pre>test:: {{ session }}</pre> -->
   <div v-if="isViewable && reportOut" class="h-full flex flex-col">
     <div class="bg-white border-b flex items-center">
       <div class="p-3">

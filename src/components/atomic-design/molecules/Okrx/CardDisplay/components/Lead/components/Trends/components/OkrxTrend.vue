@@ -1,6 +1,6 @@
 <template>
   <div :class="(isSelected ? 'border-primary ' : '') + toleranceClasses" class="h-[10px] border rounded cursor-pointer"
-    v-tippy="{ content: okrxWaypoint.name, placement: 'bottom' }">
+    v-tippy="{ content: tippyContent, placement: 'bottom' }">
     <div class="hidden">{{ waypointTrend }} -- {{ okrx.warning_tolerance_from }}</div>
   </div>
 </template>
@@ -15,6 +15,7 @@ import type { Okrx } from '@/types/Okrx/Okrx'
 // composables
 import useOkrxTolerance from '@/composables/utils/Okrx/Lead/useOkrxTolerance'
 import { okrxTrendStore } from '@/stores/okrx/okrx_trend'
+import { format, parseISO } from 'date-fns'
 
 const props = defineProps({
   okrx: {
@@ -32,6 +33,18 @@ const props = defineProps({
 })
 
 // computed
+const tippyContent = computed(() => {
+  const date_from = parseISO(props.okrxWaypoint.date)
+  const date_to = parseISO(String(props.okrxWaypoint.date_to))
+  const content = `<div>
+  ${props.okrxWaypoint.name}
+  <div class="text-sm">
+  ${format(date_from, 'MMM dd, yyyy')} - ${format(date_to, 'MMM dd, yyyy')}
+  </div>
+  </div>`
+
+  return content
+})
 const isSelected = computed(() => {
   return props.okrxWaypoint.okrx_waypoint_id === props.selectedWaypoint.okrx_waypoint_id
 })

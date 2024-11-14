@@ -22,10 +22,14 @@
     </div>
 
     <div>
-      <div class="px-3 pb-3" v-if="form.current_view == 'table'">
-        <WaypointsTable :kpi="kpi" :kpi_detail="kpi_detail" :waypoints="waypoints" />
+      <div v-if="waypoints.length">
+        <div class="px-3 pb-3" v-if="form.current_view === 'table'">
+          <WaypointsTable :kpi="kpi" :kpi_detail="kpi_detail" :waypoints="waypoints" />
+        </div>
+        <div v-else-if="form.current_view === 'chart'">
+          <GraphicalPresentation :waypoints="waypoints" />
+        </div>
       </div>
-      <GraphicalPresentation :key="kpi.okrx_id" v-else-if="waypoints.length" :waypoints="waypoints" />
       <div v-else class="px-3 pb-3">
         <div class="border p-3 rounded bg-light">
           No data available. <a href="javascript:void(0)" @click="updateCurrentView('table')">+ Add data.</a>
@@ -132,8 +136,11 @@ onMounted(() => {
   form.value.current_view = kpi_detail.value?.current_view
 })
 
-watch(() => kpi_detail.value?.current_view, () => {
-  form.value.current_view = kpi_detail.value?.current_view
-})
+watch(
+  () => kpi_detail.value?.current_view, 
+  () => {
+    form.value.current_view = kpi_detail.value?.current_view
+  }
+)
 
 </script>

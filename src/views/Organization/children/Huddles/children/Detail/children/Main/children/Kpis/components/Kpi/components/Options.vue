@@ -13,6 +13,12 @@
           </template>
           Edit
         </list-group-item>
+        <list-group-item @click="duplicateKpi">
+          <template #prefix>
+            <Fa :icon="['fal', 'copy']"></Fa>
+          </template>
+          Duplicate
+        </list-group-item>
         <list-group-item 
           v-if="!kpi_detail?.show_total && kpi_detail?.current_view === 'table'" 
           @click="showTotal"
@@ -119,5 +125,29 @@ function hideTotal() {
     kpiDetailStore().patch(kpi_detail.value.kpi_detail_id, form.value, abortController.value, true)
       .catch(() => console.error('failed to hide total'))
   }
+}
+
+function duplicateKpi() {
+  Swal.fire({
+    title: 'Duplicate KPI',
+    text: 'Do you want to duplicate this KPI?',
+    icon: 'question',
+    showCancelButton: true,
+    confirmButtonColor: '#3085d6',
+    cancelButtonColor: '#d33',
+    confirmButtonText: 'Confirm',
+    showLoaderOnConfirm: true,
+    allowOutsideClick: () => !Swal.isLoading(),
+  }).then((result) => {
+    if (result.isConfirmed) {
+      okrxStore().duplicate(props.kpi.okrx_id)
+        .then(() => {
+          toast.success('Duplicate KPI successfully')
+        })
+        .catch(() => {
+          toast.error('Failed to duplicate KPI')
+        })
+    }
+  })
 }
 </script>
