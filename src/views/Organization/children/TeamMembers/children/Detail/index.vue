@@ -28,7 +28,7 @@
             </div>
 
             <div v-if="employmentProfile?.employee_number" class="mt-3">
-              <span class="text-gray-600">Employ No: </span> {{ employmentProfile?.employee_number }}
+              <span class="text-gray-600">Employee No: </span> {{ employmentProfile?.employee_number }}
             </div>
           </div>
 
