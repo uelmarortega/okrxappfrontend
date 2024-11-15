@@ -345,6 +345,14 @@ export default <RouteRecordRaw[]>[
                     '@/views/Organization/children/OneOnOnes/children/AIPowered/children/Insights/index.vue'
                   )
               },
+              {
+                path: 'wrap_up',
+                name: 'one_on_one.ai_powered.wrap_up',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/OneOnOnes/children/AIPowered/children/WrapUp/index.vue'
+                  )
+              },
             ]
           },
 
@@ -1293,7 +1301,14 @@ export default <RouteRecordRaw[]>[
                   )
               }
             ]
-          }
+          },
+          {
+            path: 'ai_usage',
+            name: 'settings.ai_usage',
+            meta: { label: 'AI Usage' },
+            component: () =>
+              import('@/views/Organization/children/Settings/children/AiUsage/index.vue')
+          },
         ]
       },
 

@@ -5,7 +5,7 @@
         {{ oneOnOne.name }}
       </div>
       <div class="p-3 pr-5 text-primary font-semibold">
-        {{ useDateFormatter().formatDate(oneOnOneStore().currentDate, 'cccc, LLL do, yyyy') }}
+        {{ useDateFormatter().formatDate(timerStore().date, 'cccc, LLL do, yyyy') }}
       </div>
     </div>
     <Info :one-on-one="oneOnOne" />
@@ -25,6 +25,7 @@ import { useRoute } from 'vue-router'
 
 // stores
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
+import { timerStore } from '@/stores/timer'
 
 // composables
 import { useDateFormatter } from '@/composables/utils/useDateFormatter'

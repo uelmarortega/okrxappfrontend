@@ -60,9 +60,35 @@ export const okrxEntryStore = defineStore('okrx_entry', () => {
     })
   }
 
+  const destroy = (
+    id: number,
+    params?: any,
+    abort_controller: AbortController | null = null,
+    immediate: boolean = false
+  ) => {
+    return new Promise((resolve, reject) => {
+      crud.delete(id, params, abort_controller, immediate)
+        .then(resolve)
+        .catch((error) => {
+          reject(error)
+
+          if (error.response?.status == 403) {
+            Swal.fire({
+              icon: 'warning',
+              title: 'You need permission to do this action.',
+              reverseButtons: true,
+              confirmButtonText: 'Okay',
+              cancelButtonText: 'Close'
+            })
+          }
+        })
+    })
+  }
+
   return {
     ...crud,
     post,
+    delete: destroy,
     entries: crud.entries as Ref<OkrxEntry[]>,
     listen
   }

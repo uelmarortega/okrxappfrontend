@@ -2,13 +2,13 @@
   <div>
     <div v-if="isLoaded" class="flex bg-white min-h-[200px] h-full border rounded-b relative">
       <div class="w-[210px] border-r">
-        <div @click="view = option.label" :class="{ 'bg-gray-200 text-primary': view == option.label }"
+        <div @click="view = option.label" :class="{ 'bg-gray-200 text-primary': view === option.label }"
           class="border-b p-3 py-4 cursor-pointer text-base flex items-center space-x-1"
-          v-for="(option, index) in insightLabels" :key="index">
-
+          v-for="(option, index) in filteredInsightLabels" :key="index">
           <div class="w-6 flex justify-center">
             <Fa :icon="['fal', `${option.icon}`]" />
-            <OKRxIcon :is-active="view == option.label" width="14" height="13" v-if="index == 3" />
+            <OKRxIcon :is-active="view === option.label" width="14" height="13" v-if="index === 3" />
+            <!-- <CoachingLogIcon :is-active="view === option.label" v-if="index === 6" /> -->
           </div>
 
           <span>{{ option.label }}</span>
@@ -38,6 +38,11 @@
         <!-- Suggested Discussion Topics & Questions.-->
         <SuggestedDiscussionTopics v-show="view == 'Suggested Discussions'" :one-on-one="oneOnOne"
           :ai-insights="aiInsights" :session="session" :oneOnOneUser="authOneOnOneUser" />
+
+        <!-- Coaching Log -->
+        <!-- <CoachingLogOverview v-show="view == 'Coaching Log'" :one-on-one="oneOnOne" :ai-insights="aiInsights"
+          :session="session" :oneOnOneUser="authOneOnOneUser" /> -->
+
       </div>
     </div>
     <LoaderPlaceholder v-else />
@@ -51,6 +56,13 @@ import { computed, onMounted, ref, type PropType } from 'vue';
 // types
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne';
 import type { Session } from '@/types/Session/Session';
+
+// enums
+import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole'
+
+// utils
+import usePermission from '@/composables/usePermission'
+
 
 // stores
 import { aiInsightStore } from '@/stores/ai/ai_insight';
@@ -67,7 +79,9 @@ import NvcGuide from '../../../../../AIPowered/children/Insights/components/Gene
 import OkrxOverview from '../../../../../AIPowered/children/Insights/components/Generated/components/OkrxOverview.vue';
 import KeyFocusAreas from '../../../../../AIPowered/children/Insights/components/Generated/components/KeyFocusAreas/index.vue';
 import SuggestedDiscussionTopics from '../../../../../AIPowered/children/Insights/components/Generated/components/SuggestedDiscussionTopics/index.vue';
+// import CoachingLogOverview from '../../../../../AIPowered/children/Insights/components/Generated/components/CoachingLogOverview.vue'
 import OKRxIcon from '@/components/atomic-design/atoms/icons/huddle/OKRx.vue'
+// import CoachingLogIcon from '@/components/atomic-design/atoms/icons/oneOnOne/coaching-outlined.vue'
 
 const props = defineProps({
   oneOnOne: {
@@ -80,37 +94,6 @@ const props = defineProps({
   },
 })
 
-const insightLabels = [
-  {
-    icon: 'memo-pad',
-    label: 'AI Insights Overview'
-  },
-  {
-    icon: 'face-smile',
-    label: 'Emotional Reflection'
-  },
-  {
-    icon: 'handshake',
-    label: 'NVC Guide'
-  },
-  {
-    icon: '',
-    label: 'OKRx Overview'
-  },
-  {
-    icon: 'bullseye-arrow',
-    label: 'Key Focus Areas'
-  },
-  {
-    icon: 'comments',
-    label: 'Suggested Discussions'
-  },
-  // {
-  //   icon: 'thumbs-up',
-  //   label: 'Feedback & Recognition'
-  // }
-];
-
 // refs
 const view = ref('AI Insights Overview')
 const isLoaded = ref(false)
@@ -118,6 +101,32 @@ const isLoaded = ref(false)
 // computed
 const aiInsights = computed(() => aiInsightStore().entries.filter(i => i.ai_insightable_id === props.session?.session_id && i.ai_insightable_type === 'session'))
 const authOneOnOneUser = computed(() => oneOnOneUserStore().entries.find(i => i.one_on_one_id === props.oneOnOne.one_on_one_id && i.user_id === authStore().user?.user_id))
+
+
+const insightLabels = ref([
+  { icon: 'memo-pad', label: 'AI Insights Overview' },
+  { icon: 'face-smile', label: 'Emotional Reflection' },
+  { icon: 'handshake', label: 'NVC Guide' },
+  { icon: '', label: 'OKRx Overview' },
+  { icon: 'bullseye-arrow', label: 'Key Focus Areas' },
+  { icon: 'comments', label: 'Suggested Discussions' },
+  // { icon: '', label: 'Coaching Log' }
+]);
+
+// Filtering logic
+const filteredInsightLabels = computed(() => {
+  return insightLabels.value.filter(option => {
+    // Allow 'Coaching Log' only if the user is Leader or Admin, excluding Members
+    if (option.label === 'Coaching Log') {
+      return (
+        authOneOnOneUser.value?.role === OneOnOneUserRole.Leader ||
+        (usePermission().isAdmin() && authOneOnOneUser.value?.role !== OneOnOneUserRole.Member)
+      );
+    }
+    return true; // Include all other options
+  });
+});
+
 
 // functions
 function fetch() {
