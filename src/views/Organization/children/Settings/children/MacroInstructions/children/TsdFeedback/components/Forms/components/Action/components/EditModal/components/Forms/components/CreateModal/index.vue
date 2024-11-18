@@ -1,6 +1,6 @@
 <template>
   <Modal ref="modal">
-    <div class="w-[1100px] bg-white rounded">
+    <div class="w-[1500px] bg-white rounded">
       <div class="flex items-center border-b px-6 py-4">
         <p class="font-bold text-gray-900">Create Form</p>
         <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
@@ -69,7 +69,7 @@
               <FieldSet :form="vform" />
             </PerfectScrollbar>
           </div>
-          <div class="bg-gray-100 w-[300px] flex flex-col">
+          <div class="bg-gray-100 w-[500px] flex flex-col">
             <FormFieldSettings :form="vform" v-if="formFieldStore().currentFormFieldId" />
             <RatingScales v-else />
           </div>
