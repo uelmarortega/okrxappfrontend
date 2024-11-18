@@ -44,6 +44,7 @@ export const Indent = Extension.create({
                             : nextLevel
 
                 if (indent !== node.attrs.indent) {
+                    // eslint-disable-next-line no-unused-vars
                     const { indent: oldIndent, ...currentAttrs } = node.attrs
                     const nodeAttrs =
                         indent > minLevel ? { ...currentAttrs, indent } : currentAttrs
