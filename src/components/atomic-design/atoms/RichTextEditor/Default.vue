@@ -26,7 +26,7 @@
               })
             }"
             class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
-            @click.prevent="editor.chain().focus().toggleHeading({ level: 1 }).run()"
+            @click.prevent="editor.chain().focus().toggleHeading({ level: 6 }).run()"
           >
             Normal
           </ListGroupItem>
