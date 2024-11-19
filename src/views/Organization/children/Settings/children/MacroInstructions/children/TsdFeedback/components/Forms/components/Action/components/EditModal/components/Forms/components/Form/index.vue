@@ -4,10 +4,13 @@
       {{ form?.title }}
     </div>
     <div>
-      <button @click="edit" class="px-2 hover:text-primary">
+      <button v-tippy="{ content: 'Edit' }" @click="edit" class="px-2 hover:text-primary">
         <Fa :icon="['fal', 'pen']" />
       </button>
-      <button @click="remove" class="px-3 hover:text-danger">
+      <button v-tippy="{ content: 'Duplicate' }" @click="duplicate" class="px-2 hover:text-primary">
+        <Fa :icon="['fal', 'copy']" />
+      </button>
+      <button v-tippy="{ content: 'Remove' }" @click="remove" class="px-3 hover:text-danger">
         <Fa :icon="['fal', 'trash-alt']" />
       </button>
     </div>
@@ -46,6 +49,22 @@ const form = computed(() =>
 // methods
 function edit() {
   editModal.value?.show()
+}
+function duplicate() {
+  Swal.fire({
+    title: 'Are you sure?',
+    text: 'Create a copy of this form.',
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: '#3085d6',
+    cancelButtonColor: '#d33',
+    confirmButtonText: 'Yes, duplicate it!',
+    showLoaderOnConfirm: true,
+    allowOutsideClick: () => !Swal.isLoading(),
+    preConfirm: () => {
+      return tsdFeedbackFormStore().duplicate(props.tsdFeedbackForm.tsd_feedback_form_id)
+    }
+  })
 }
 function remove() {
   Swal.fire({
