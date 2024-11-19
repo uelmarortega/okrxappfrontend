@@ -61,12 +61,16 @@ export const okrxStore = defineStore('okrx', () => {
     }
   })
 
-  const duplicate = (id: number, abort_controller: AbortController | null = null) => {
+  const duplicate = (id: number, include_progress = false, abort_controller: AbortController | null = null) => {
     return new Promise((resolve, reject) => {
       axios
-        .post(`${import.meta.env.VITE_BACKEND_URL}/api/okrxs/` + id + `/duplicate`, {
-          signal: abort_controller ? abort_controller.signal : null
-        })
+        .post(
+          `${import.meta.env.VITE_BACKEND_URL}/api/okrxs/` + id + `/duplicate`, 
+          { 
+            include_progress: include_progress,
+            signal: abort_controller ? abort_controller.signal : null 
+          }
+        )
         .then(({ data: { data } }) => {
           crud.insert(data)
           resolve(data)
