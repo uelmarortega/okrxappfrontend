@@ -1,93 +1,168 @@
 <template>
   <div class="flex flex-col relative">
-    <div v-if="editor" class="flex items-center border-b py-2" :class="emptyLabel ? 'justify-center' : 'px-5'">
+    <div
+      v-if="editor"
+      class="flex items-center border-b py-2"
+      :class="emptyLabel ? 'justify-center' : 'px-5'"
+    >
       <div v-if="label" class="font-semibold mr-auto">{{ label }}</div>
       <div v-if="$slots.prependToolbar">
         <slot name="prependToolbar" />
       </div>
-      <Dropdown text="Bottom">
+      <Dropdown align="left">
         <template #trigger>
           <button
-            class="flex items-center justify-between text-base px-3 py-1.5 rounded w-[94px] text-gray-700 transition-colors hover:bg-gray-100">
+            class="flex items-center justify-between text-base px-3 py-1.5 rounded w-[94px] text-gray-700 transition-colors hover:bg-gray-100"
+          >
             <p class="my-0 font-medium">{{ selectedHeading }}</p>
             <Fa :icon="['fal', 'chevron-down']" class="ml-2" />
           </button>
         </template>
-        <list-group>
-          <ListGroupItem :class="{
-            'bg-gray-100 text-primary': editor.isActive('heading', {
-              level: 5
-            })
-          }" class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
-            @click.prevent="editor.chain().focus().toggleHeading({ level: 1 }).run()">
+        <template #content>
+          <ListGroupItem
+            :class="{
+              'bg-gray-100 text-primary': editor.isActive('heading', {
+                level: 5
+              })
+            }"
+            class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
+            @click.prevent="editor.chain().focus().toggleHeading({ level: 6 }).run()"
+          >
             Normal
           </ListGroupItem>
-          <ListGroupItem :class="{
-            'bg-gray-100 text-primary': editor.isActive('heading', {
-              level: 1
-            })
-          }" class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
-            @click.prevent="editor.chain().focus().toggleHeading({ level: 1 }).run()">
+          <ListGroupItem
+            :class="{
+              'bg-gray-100 text-primary': editor.isActive('heading', {
+                level: 1
+              })
+            }"
+            class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
+            @click.prevent="editor.chain().focus().toggleHeading({ level: 1 }).run()"
+          >
             <Fa :icon="['fal', 'h1']" />
           </ListGroupItem>
-          <ListGroupItem :class="{
-            'bg-gray-100 text-primary': editor.isActive('heading', {
-              level: 2
-            })
-          }" class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
-            @click.prevent="editor.chain().focus().toggleHeading({ level: 2 }).run()">
+          <ListGroupItem
+            :class="{
+              'bg-gray-100 text-primary': editor.isActive('heading', {
+                level: 2
+              })
+            }"
+            class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
+            @click.prevent="editor.chain().focus().toggleHeading({ level: 2 }).run()"
+          >
             <Fa :icon="['fal', 'h2']" />
           </ListGroupItem>
-          <ListGroupItem :class="{
-            'bg-gray-100 text-primary': editor.isActive('heading', {
-              level: 3
-            })
-          }" class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
-            @click.prevent="editor.chain().focus().toggleHeading({ level: 3 }).run()">
+          <ListGroupItem
+            :class="{
+              'bg-gray-100 text-primary': editor.isActive('heading', {
+                level: 3
+              })
+            }"
+            class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
+            @click.prevent="editor.chain().focus().toggleHeading({ level: 3 }).run()"
+          >
             <Fa :icon="['fal', 'h3']" />
           </ListGroupItem>
-          <ListGroupItem :class="{
-            'bg-gray-100 text-primary': editor.isActive('heading', {
-              level: 4
-            })
-          }" class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
-            @click.prevent="editor.chain().focus().toggleHeading({ level: 4 }).run()">
+          <ListGroupItem
+            :class="{
+              'bg-gray-100 text-primary': editor.isActive('heading', {
+                level: 4
+              })
+            }"
+            class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
+            @click.prevent="editor.chain().focus().toggleHeading({ level: 4 }).run()"
+          >
             <Fa :icon="['fal', 'h4']" />
           </ListGroupItem>
-        </list-group>
+        </template>
       </Dropdown>
 
       <div class="flex gap-x-5 border-l border-gray-400 pl-5 ml-2">
-        <button :class="{ '!text-primary': editor.isActive('bold') }" class="text-gray-600 hover:text-gray-800"
-          @click.prevent="editor.chain().focus().toggleBold().run()">
+        <button
+          :class="{ '!text-primary': editor.isActive('bold') }"
+          class="text-gray-600 hover:text-gray-800"
+          @click.prevent="editor.chain().focus().toggleBold().run()"
+        >
           <Fa :icon="['fas', 'b']" />
         </button>
-        <button :class="{ '!text-primary': editor.isActive('italic') }" class="text-gray-600 hover:text-gray-800"
-          @click.prevent="editor.chain().focus().toggleItalic().run()">
+        <button
+          :class="{ '!text-primary': editor.isActive('italic') }"
+          class="text-gray-600 hover:text-gray-800"
+          @click.prevent="editor.chain().focus().toggleItalic().run()"
+        >
           <Fa :icon="['fas', 'italic']" />
         </button>
-        <button :class="{ '!text-primary': editor.isActive('underline') }" class="text-gray-600 hover:text-gray-800"
-          @click.prevent="editor.chain().focus().toggleUnderline().run()">
+        <button
+          :class="{ '!text-primary': editor.isActive('underline') }"
+          class="text-gray-600 hover:text-gray-800"
+          @click.prevent="editor.chain().focus().toggleUnderline().run()"
+        >
           <Fa :icon="['fas', 'underline']" />
         </button>
-        <button :class="{ '!text-primary': editor.isActive('bulletList') }" class="text-gray-600 hover:text-gray-800"
-          @click.prevent="editor.chain().focus().toggleBulletList().run()">
+        <button
+          :class="{ '!text-primary': editor.isActive('bulletList') }"
+          class="text-gray-600 hover:text-gray-800"
+          @click.prevent="editor.chain().focus().toggleBulletList().run()"
+        >
           <Fa :icon="['fas', 'list-ul']" />
         </button>
-        <button :class="{ '!text-primary': editor.isActive('orderedList') }" class="text-gray-600 hover:text-gray-800"
-          @click.prevent="editor.chain().focus().toggleOrderedList().run()">
+        <button
+          :class="{ '!text-primary': editor.isActive('orderedList') }"
+          class="text-gray-600 hover:text-gray-800"
+          @click.prevent="editor.chain().focus().toggleOrderedList().run()"
+        >
           <Fa :icon="['fas', 'list-ol']" />
         </button>
-        <button :class="{ '!text-primary': editor.isActive('strike') }" class="text-gray-600 hover:text-gray-800"
-          @click.prevent="editor.chain().focus().toggleStrike().run()">
+        <button
+          :class="{ '!text-primary': editor.isActive('strike') }"
+          class="text-gray-600 hover:text-gray-800"
+          @click.prevent="editor.chain().focus().toggleStrike().run()"
+        >
           <Fa :icon="['fas', 'strikethrough']" />
         </button>
-        <button :class="{ '!text-primary': editor.isActive('code') }" class="text-gray-600 hover:text-gray-800"
-          @click.prevent="editor.chain().focus().toggleCode().run()">
+        <button
+          :class="{ '!text-primary': editor.isActive('code') }"
+          class="text-gray-600 hover:text-gray-800"
+          @click.prevent="editor.chain().focus().toggleCode().run()"
+        >
           <Fa :icon="['fas', 'code']" />
         </button>
-        <button :class="{ '!text-primary': editor.isActive('link') }" class="text-gray-600 hover:text-gray-800"
-          @click.prevent="toggleLink">
+        <Dropdown align="right">
+          <template #trigger>
+            <button
+              :class="{ '!text-primary': editor.isActive('code') }"
+              class="text-gray-600 hover:text-gray-800"
+            >
+              <Fa :icon="['fas', 'a']" />
+
+              <div
+                class="h-1.5 w-4 border mt-[-3px] rounded"
+                :style="{ background: editor.getAttributes('textStyle').color }"
+              ></div>
+            </button>
+          </template>
+
+          <template #content>
+            <div class="grid grid-cols-7 gap-2 p-3 max-w-xs">
+              <div
+                v-for="(color, index) in colors"
+                :key="index"
+                :style="{ backgroundColor: color }"
+                class="w-5 h-5 rounded cursor-pointer border relative"
+                @click="editor.chain().focus().setColor(color).run()"
+              >
+                <div class="absolute-center">
+                  {{ editor.getAttributes('textStyle').color === color ? '✓' : '' }}
+                </div>
+              </div>
+            </div>
+          </template>
+        </Dropdown>
+        <button
+          :class="{ '!text-primary': editor.isActive('link') }"
+          class="text-gray-600 hover:text-gray-800"
+          @click.prevent="toggleLink"
+        >
           <Fa :icon="['fal', 'link']" />
         </button>
       </div>
@@ -102,23 +177,31 @@
       </div>
     </div>
     <div class="grow relative">
-      <PerfectScrollbar id="calendar-scrollbar" class="w-full h-full flex flex-col"
-        :class="{ '!absolute': autoScroll }">
+      <PerfectScrollbar
+        id="calendar-scrollbar"
+        class="w-full h-full flex flex-col"
+        :class="{ '!absolute': autoScroll }"
+      >
         <div class="mx-auto flex-1 w-full" :class="{ 'max-w-[900px]': applyMaxWidth }">
-          <EditorContent ref="editorContent" :editor="editor" class="text-[14px] h-full"
-            style="word-break: break-word" />
+          <EditorContent
+            ref="editorContent"
+            :editor="editor"
+            class="text-[14px] h-full default-editor"
+            style="word-break: break-word"
+          />
         </div>
       </PerfectScrollbar>
     </div>
   </div>
 </template>
 <script setup lang="ts">
-import { Dropdown, ListGroup, ListGroupItem, Spinner } from 'flowbite-vue'
+// npm dependencies
+import { ListGroupItem, Spinner } from 'flowbite-vue'
 import { onBeforeUnmount, watch, onMounted, ref, computed } from 'vue'
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 import { Editor, EditorContent } from '@tiptap/vue-3'
-import ImageResize from 'tiptap-extension-resize-image';
-import Image from '@tiptap/extension-image';
+import ImageResize from 'tiptap-extension-resize-image'
+import Image from '@tiptap/extension-image'
 import TextStyle from '@tiptap/extension-text-style'
 import { StarterKit } from '@tiptap/starter-kit'
 import { Underline } from '@tiptap/extension-underline'
@@ -127,9 +210,15 @@ import { Placeholder } from '@tiptap/extension-placeholder'
 import { TextAlign } from '@tiptap/extension-text-align'
 import { Link } from '@tiptap/extension-link'
 import { initFlowbite } from 'flowbite'
-import handleDrop from '@/lib/Tiptap/HandleDrop';
-import handlePaste from '@/lib/Tiptap/HandlePaste';
+
+// libs
+import handleDrop from '@/lib/Tiptap/HandleDrop'
+import handlePaste from '@/lib/Tiptap/HandlePaste'
 import PlaceholderPlugin from '@/lib/Tiptap/plugins/PlaceholderPlugin'
+import { Indent } from '@/lib/Tiptap/extensions/Indent'
+
+// common components
+import Dropdown from '@/components/atomic-design/atoms/Dropdown.vue'
 
 const emits = defineEmits(['update:modelValue', 'focus', 'blur', 'change'])
 const props = defineProps({
@@ -154,12 +243,40 @@ const props = defineProps({
   applyMaxWidth: {
     type: Boolean
   },
-  emptyLabel: Boolean,
+  emptyLabel: Boolean
 })
 
 // states
 const isFocused = ref(false)
 const editor = ref<Editor>()
+
+const colors = [
+  // Row 1
+  '#1f2937',
+  '#0055cc',
+  '#206a83',
+  '#216e4e',
+  '#e56910',
+  '#ae2e24',
+  // Row 2
+  '#5e4db2',
+  '#758195',
+  '#1d7afc',
+  '#2898bd',
+  '#22a06b',
+  '#fea362',
+  // Row 3
+  '#c9372c',
+  '#8270db',
+  '#ffffff',
+  '#cce0ff',
+  '#c6edfb',
+  '#baf3db',
+
+  '#f8e6a0',
+  '#ffd5d2',
+  '#dfd8fd'
+]
 
 // computed
 const selectedHeading = computed(() => {
@@ -196,10 +313,11 @@ onMounted(() => {
   editor.value = new Editor({
     content: props.modelValue,
     extensions: [
+      Indent,
       StarterKit,
       Underline,
       ImageResize,
-      Image.configure({ inline: true, allowBase64: true, }),
+      Image.configure({ inline: true, allowBase64: true }),
       Color,
       TextStyle,
       TextAlign.configure({
@@ -228,8 +346,9 @@ onMounted(() => {
     },
     editorProps: {
       handleDrop: handleDrop,
-      handlePaste: (view: any, event: any, slice: any) => handlePaste(view, event, slice, placeholderPlugin),
-    },
+      handlePaste: (view: any, event: any, slice: any) =>
+        handlePaste(view, event, slice, placeholderPlugin)
+    }
   })
 
   editor.value.registerPlugin(placeholderPlugin)
@@ -282,65 +401,3 @@ defineExpose({
   focus
 })
 </script>
-<style lang="scss" scoped>
-:deep(.ProseMirror) {
-  height: 100%;
-  padding: 1rem;
-  padding-bottom: 100px;
-  min-height: 100px;
-
-  &:focus {
-    outline: none;
-  }
-
-  p.is-editor-empty:first-child::before {
-    content: attr(data-placeholder);
-    float: left;
-    color: var(--gray-300);
-    pointer-events: none;
-    height: 0;
-  }
-
-  li {
-    margin: 0;
-  }
-
-  li>p {
-    margin: 0;
-  }
-
-  ul,
-  ol {
-    list-style: revert;
-    padding-left: 1rem;
-  }
-
-  a {
-    color: #1560f6 !important;
-
-    &:hover {
-      text-decoration: underline !important;
-    }
-  }
-
-  h1 {
-    font-size: 1.875rem;
-  }
-
-  h2 {
-    font-size: 1.5rem;
-  }
-
-  h3 {
-    font-size: 1.25rem;
-  }
-
-  h4 {
-    font-size: 1.125rem;
-  }
-
-  h5 {
-    font-size: 1rem;
-  }
-}
-</style>

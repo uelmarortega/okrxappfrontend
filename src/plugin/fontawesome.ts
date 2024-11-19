@@ -260,6 +260,7 @@ import {
   faPaperclip as faPaperclipSolid,
   faBolt as faBoltSolid,
   faEye as faEyeSolid,
+  faA as faASolid,
 } from '@fortawesome/pro-solid-svg-icons'
 
 import {
@@ -545,6 +546,7 @@ library.add(
   faMessageLines,
   faTableList,
   faEyeSolid,
+  faASolid,
 )
 
 export default {

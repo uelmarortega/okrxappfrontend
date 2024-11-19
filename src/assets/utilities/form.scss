@@ -1,0 +1,7 @@
+.is-required{
+  & > :last-child::after {
+    content: '*';
+    color: red;
+    margin-left: 5px;
+  }
+}
