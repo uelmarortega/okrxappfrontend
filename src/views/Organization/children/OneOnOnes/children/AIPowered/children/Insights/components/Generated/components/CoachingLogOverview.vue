@@ -39,21 +39,27 @@
 </template>
 <script lang="ts" setup>
 // npm dependencies
-import { type PropType } from 'vue';
+import { ref, type PropType, onMounted, type Ref, onActivated } from 'vue'
 // import { Button, Spinner } from 'flowbite-vue';
 import { useRoute } from 'vue-router'
+import { format } from 'date-fns'
 
 // enums
 // import AiInsightType from '@/enum/modules/ai/AiInsightType';
 // import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole';
 
+// enums
+import Model from '@/enum/modules/Model'
+
 // types
 import type { AiInsight } from '@/types/AI/AiInsight';
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne';
 import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser';
+import type { Session } from '@/types/Session/Session'
 
 // stores
-// import { aiInsightStore } from '@/stores/ai/ai_insight';
+import { aiInsightStore } from '@/stores/ai/ai_insight';
+import { sessionStore } from '@/stores/session/session'
 
 // common components
 // import Textarea from '@/components/atomic-design/atoms/Textarea.vue';
@@ -120,4 +126,49 @@ const route = useRoute()
 //       });
 //   }
 // }
+
+
+const currentDate = ref(format(new Date(), 'y-LL-dd'))
+const prevSession: Ref<Session> = ref({} as Session)
+const isFetchingSession = ref(true)
+let abortController: AbortController
+
+function fetchSession() {
+  isFetchingSession.value = true
+  if (abortController) {
+    abortController.abort()
+  }
+
+  abortController = new AbortController()
+  sessionStore()
+    .get({
+      params: {
+        sessionable_id: props.oneOnOne?.one_on_one_id,
+        sessionable_type: Model.OneOnOne,
+        previous: 'completed',
+        not_paginated: true,
+        eager_loads: ["coachingLog.aiInsights", "attendances"]
+      },
+      abort_controller: abortController
+    }).then((data) => {
+      prevSession.value = data.data[0]
+
+      if (prevSession.value.session_date) {
+        currentDate.value = format(new Date(prevSession.value.session_date), 'y-LL-dd')
+      }
+    })
+    .finally(() => {
+      isFetchingSession.value = false
+    })
+}
+
+onMounted(async () => {
+  await fetchSession()
+})
+
+onActivated(() => {
+  fetchSession()
+})
+
+
 </script>
