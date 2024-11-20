@@ -80,6 +80,7 @@ const customDateValue = ref()
 
 function filterSelection(val: any[], code: string) {
   const queryKeysMap: Record<string, string> = {
+    'members': 'user_ids',
     'coaches': 'leadership_coach_ids',
     'departments': 'department_ids',
     'clients': 'client_ids',
