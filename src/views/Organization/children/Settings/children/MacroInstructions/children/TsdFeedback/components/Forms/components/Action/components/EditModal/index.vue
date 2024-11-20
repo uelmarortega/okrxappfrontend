@@ -31,7 +31,12 @@
           </div>
           <div class="border-t flex p-3">
             <div class="ml-auto">
-              <Button> Save </Button>
+              <Button @click="submit" :disabled="form.busy">
+                <div class="flex">
+                  <Spinner v-if="form.busy" class="mr-2" />
+                  Save
+                </div>
+              </Button>
             </div>
           </div>
         </div>
@@ -47,7 +52,7 @@
 <script setup lang="ts">
 // common components
 import { ref, type PropType } from 'vue'
-import { Button } from 'flowbite-vue'
+import { Button, Spinner } from 'flowbite-vue'
 
 // types
 import type { TsdFeedback } from '@/types/TsdFeedback/TsdFeedback'
@@ -60,6 +65,7 @@ import FormTextarea from '@/components/atomic-design/molecules/FormTextarea.vue'
 // relative components
 import Forms from './components/Forms/index.vue'
 import Status from './components/Status.vue'
+import { tsdFeedbackStore } from '@/stores/tsd_feedback/tsd_feedback'
 
 const props = defineProps({
   tsdFeedback: {
@@ -84,6 +90,12 @@ function show() {
 }
 function hide() {
   modal.value?.hide()
+}
+function submit() {
+  tsdFeedbackStore().patch(props.tsdFeedback.tsd_feedback_id, form.value)
+  .then(() => {
+    hide()
+  })
 }
 
 defineExpose({
