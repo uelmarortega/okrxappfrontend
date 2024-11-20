@@ -50,8 +50,8 @@
             <Fa class="mr-2" :icon="['fas', 'sparkles']" />
             View Insights
           </Button>
-          <div v-else-if="postMeetingStatus == SessionStatus.InProgress"
-            class="flex mr-2 animate-pulse font-semibold" v-tippy="'AI Insights of this will be available soon!'">
+          <div v-else-if="postMeetingStatus == SessionStatus.InProgress" class="flex mr-2 animate-pulse font-semibold"
+            v-tippy="'AI Insights of this will be available soon!'">
             <LottieAnimation path="/json/ai_powered/ai-icon.json" :customClass="'!w-[1rem] mr-3'" :loop="true"
               :autoplay="true" />
             Generating Insights
@@ -168,7 +168,7 @@ const postMeetingStatus = computed(() => {
 
   try {
     post_meeting_status = JSON.parse(currentSession.value?.pmi_status || '{}')
-  } catch(err) {
+  } catch (err) {
     // 
   }
 

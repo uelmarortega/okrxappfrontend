@@ -247,7 +247,7 @@ const postMeetingStatus = computed(() => {
   var post_meeting_status: any
 
   try {
-    JSON.parse(props.session.pmi_status || '{}')
+    post_meeting_status = JSON.parse(props.session.pmi_status || '{}')
   } catch (err) {
     // 
   }
