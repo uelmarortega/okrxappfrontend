@@ -1,33 +1,41 @@
 <template>
-  <div class="filter-holder flex items-center mb-3 filters text-sm h-[75px]">
-    <!-- search -->
-    <div class="filter mr-3">
-      <FilterSearch :query="query" :filterHeader="'Huddle Name'" />
-    </div>
-    <div class="filter mr-3">
-      <FilterHolder :filterHeader="'Coaches'" :filterDefault="'All Leadership Coaches'" :filterCode="'coaches'"
-        @checked="filterSelection" />
-    </div>
-    <div class="filter mr-3">
-      <FilterHolder :filterHeader="'Clients'" :filterDefault="'All Clients'" :filterCode="'clients'"
-        @checked="filterSelection" />
-    </div>
-    <div class="filter mr-3">
-      <FilterHolder :filterHeader="'Departments'" :filterDefault="'All Departments'" :filterCode="'departments'"
-        @checked="filterSelection" />
-    </div>
-    <div class="filter mr-3">
-      <FilterHolder :filterHeader="'Frequencies'" :filterDefault="'All Frequencies'" :filterCode="'frequencies'"
-        @checked="filterSelection" staticData />
-    </div>
-    <div class="filter mr-3">
-      <FilterHolder :filterHeader="'Status'" :filterDefault="'All Statuses'" :filterCode="'statuses'"
-        @checked="filterSelection" staticData />
+  <div class="filter-holder filters text-sm h-[75px]">
+    <div class="flex">
+      <div class="ml-auto">
+        <DateNavigation :view="view" @customDate="customDateFilter" />
+        <ButtonGroup v-model="view" :options="dateOptions" size="sm" />
+      </div>
     </div>
 
-    <div class="ml-auto">
-      <DateNavigation :view="view" @customDate="customDateFilter" />
-      <ButtonGroup v-model="view" :options="dateOptions" size="sm" />
+    <div class="flex items-center mb-3 text-sm h-[75px]">
+      <!-- search -->
+      <div class="filter mr-3">
+        <FilterHolder :filterHeader="'Team Members'" :filterDefault="'All Team Members'" :filterCode="'members'"
+          :query="query" @checked="filterSelection" @member-status="filterMemberStatus" isUserStatus />
+      </div>
+      <div class="filter mr-3">
+        <FilterSearch :query="query" :filterHeader="'Huddle Name'" />
+      </div>
+      <div class="filter mr-3">
+        <FilterHolder :filterHeader="'Coaches'" :filterDefault="'All Leadership Coaches'" :filterCode="'coaches'"
+          @checked="filterSelection" />
+      </div>
+      <div class="filter mr-3">
+        <FilterHolder :filterHeader="'Clients'" :filterDefault="'All Clients'" :filterCode="'clients'"
+          @checked="filterSelection" />
+      </div>
+      <div class="filter mr-3">
+        <FilterHolder :filterHeader="'Departments'" :filterDefault="'All Departments'" :filterCode="'departments'"
+          @checked="filterSelection" />
+      </div>
+      <div class="filter mr-3">
+        <FilterHolder :filterHeader="'Frequencies'" :filterDefault="'All Frequencies'" :filterCode="'frequencies'"
+          @checked="filterSelection" staticData />
+      </div>
+      <div class="filter mr-3">
+        <FilterHolder :filterHeader="'Status'" :filterDefault="'All Statuses'" :filterCode="'statuses'"
+          @checked="filterSelection" staticData />
+      </div>
     </div>
   </div>
 </template>
@@ -59,6 +67,7 @@ const props = defineProps({
   }
 })
 
+const emits = defineEmits(['viewForMemberStatus'])
 const view = ref('all-time')
 const dateOptions = [
   { label: 'All Time', value: 'all-time' },
@@ -96,6 +105,9 @@ function customDateFilter(value: any) {
   })
 }
 
+function filterMemberStatus(value: any) {
+  emits("viewForMemberStatus", value)
+}
 
 watch([() => view.value, () => huddleStore().startOfWeek, () => huddleStore().currentMonth, () => huddleStore().currentDate, () => props.query], ([viewValue]) => {
 
