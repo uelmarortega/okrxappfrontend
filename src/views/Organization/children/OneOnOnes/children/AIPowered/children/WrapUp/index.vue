@@ -58,7 +58,7 @@
         <TemplateSelection v-if="isLeaderRole && session.post_meeting_template == null" :one-on-one="oneOnOne"
           :session="session" />
 
-        <PerfectScrollbar v-if="postMeetingStatus == 'completed'" ref="scrollable" class="!absolute h-full w-full">
+        <PerfectScrollbar v-else-if="postMeetingStatus == 'completed'" ref="scrollable" class="!absolute h-full w-full">
           <div class="p-4">
             <div class="border-b pb-5">
               <div class="flex items-center text-md mb-2">
