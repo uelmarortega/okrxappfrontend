@@ -11,7 +11,7 @@
       <!-- search -->
       <div class="filter mr-3">
         <FilterHolder :filterHeader="'Team Members'" :filterDefault="'All Team Members'" :filterCode="'members'"
-          :query="query" @checked="filterSelection" @member-status="filterMemberStatus" isUserStatus />
+          :query="query" @checked="filterSelection" isUserStatus />
       </div>
       <div class="filter mr-3">
         <FilterSearch :query="query" :filterHeader="'Huddle Name'" />
@@ -67,7 +67,6 @@ const props = defineProps({
   }
 })
 
-const emits = defineEmits(['viewForMemberStatus'])
 const view = ref('all-time')
 const dateOptions = [
   { label: 'All Time', value: 'all-time' },
@@ -104,10 +103,6 @@ function customDateFilter(value: any) {
     "from": value.start_date,
     "to": value.end_date
   })
-}
-
-function filterMemberStatus(value: any) {
-  emits("viewForMemberStatus", value)
 }
 
 watch([() => view.value, () => huddleStore().startOfWeek, () => huddleStore().currentMonth, () => huddleStore().currentDate, () => props.query], ([viewValue]) => {

@@ -7,7 +7,7 @@
         </h5>
       </div>
       <div class="relative z-2">
-        <Filters :query="query" @view-for-member-status="viewForMemberStatus" />
+        <Filters :query="query" />
       </div>
       <PerfectScrollbar class="left-panel px-7 mt-[4.5rem]" id="#left-panel"
         :style="`width: ${isShowRightPanel ? mainContentWidth + 'px' : '100%'}`" :class="{ 'pr-3': isShowRightPanel }">
