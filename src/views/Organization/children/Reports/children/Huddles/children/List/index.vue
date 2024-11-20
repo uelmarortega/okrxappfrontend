@@ -1,7 +1,7 @@
 <template>
   <div class="h-full">
     <div class="p-3 page-report">
-      <div class="flex items-center mb-4 relative z-2">
+      <div class="flex items-center relative z-2">
         <h5 class="page-title mr-3 flex mt-1">
           Huddles Overview
         </h5>
@@ -9,7 +9,7 @@
       <div class="relative z-2">
         <Filters :query="query" />
       </div>
-      <PerfectScrollbar class="left-panel px-7" id="#left-panel"
+      <PerfectScrollbar class="left-panel px-7 mt-[4.5rem]" id="#left-panel"
         :style="`width: ${isShowRightPanel ? mainContentWidth + 'px' : '100%'}`" :class="{ 'pr-3': isShowRightPanel }">
         <div class="pt-0">
           <Table v-if="!noData" ref="table" :query="query" :ajaxUrl="'huddles/reports'" identifierField="huddle_id"
@@ -177,6 +177,7 @@ const isLoading = ref(false)
 const members = ref<HuddleUser[] | null>(null)
 
 const query = ref({
+  user_ids: null,
   search: null,
 
   leadership_coach_ids: null,
