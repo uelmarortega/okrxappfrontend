@@ -8,6 +8,7 @@
     isOneSessionPerDay
     isChatDisabled
     sessionName="1on1"
+    :doNotDisplayCompletedStatus="currentSession?.pmi_status != null"
   />
 </template>
 <script setup lang="ts">
@@ -23,12 +24,16 @@ import { authStore } from '@/stores/auth'
 
 // common components
 import SessionControls from '@/components/atomic-design/organisms/SessionControls/index.vue'
+import type { Session } from '@/types/Session/Session'
 
 const props = defineProps({
   oneOnOne: {
     type: Object as PropType<OneOnOne>,
     required: true
-  }
+  },
+  currentSession: {
+    type: Object as PropType<Session>
+  },
 })
 
 // computed

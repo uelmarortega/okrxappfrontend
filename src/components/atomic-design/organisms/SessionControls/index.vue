@@ -9,9 +9,10 @@
         :session="currentSession" :sessionName="sessionName" />
       <StoppedBtn :readonly="!isAbleToStartSession" v-if="status === SessionStatus.Stopped" :session="currentSession"
         :sessionName="sessionName" />
-      <CompletedBtn :readonly="!isAbleToStartSession" v-else-if="status === SessionStatus.Completed"
-        :session="currentSession" :sessionableId="sessionableId" :sessionableType="sessionableType"
-        :isOneSessionPerDay="isOneSessionPerDay" :sessionName="sessionName" />
+      <CompletedBtn :doNotDisplayCompletedStatus="doNotDisplayCompletedStatus" :readonly="!isAbleToStartSession"
+        v-else-if="status === SessionStatus.Completed" :session="currentSession" :sessionableId="sessionableId"
+        :sessionableType="sessionableType" :isOneSessionPerDay="isOneSessionPerDay" :sessionName="sessionName"
+        :role="role" />
       <CancelledBtn :readonly="!isAbleToStartSession" v-else-if="status === SessionStatus.Cancelled"
         :session="currentSession" :sessionableId="sessionableId" :sessionableType="sessionableType"
         :isOneSessionPerDay="isOneSessionPerDay" :sessionName="sessionName" />
@@ -85,6 +86,9 @@ const props = defineProps({
   sessionName: {
     type: String,
     default: ''
+  },
+  doNotDisplayCompletedStatus: {
+    type: Boolean
   }
 })
 

@@ -7,7 +7,7 @@
   <div v-else>
     <div v-if="prevSession" class="p-4 pr-6">
       <div class="mb-2 text-md"
-        v-if="prevSession.recording_status == 'completed' && prevSession.transcription_status == 'completed'"> 1-on-1
+        v-if="prevSession.transcription_status == 'completed'"> 1-on-1
         Meeting w/{{ userMember?.profile?.first_name }} Recap</div>
 
       <div class="flex justify-center items-center">

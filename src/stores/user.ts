@@ -39,7 +39,7 @@ export const userStore = defineStore('user', () => {
       if (user.employment_requirement) {
         employmentRequirementStore().insert(user.employment_requirement)
       }
-      if (user.employment_details) {
+      if (user.employment_profile) {
         employmentProfileStore().insert(user.employment_profile)
       }
       if (user.bird_profile) {
@@ -119,7 +119,7 @@ export const userStore = defineStore('user', () => {
   const acknowledgeAvatar = (
     id: number,
     form: { post: (arg0: string, arg1: { signal: any }) => Promise<{ data: { data: any } }> },
-    abort_controller: AbortController | null = null,
+    abort_controller: AbortController | null = null
   ) => {
     return new Promise((resolve, reject) => {
       form
@@ -136,10 +136,7 @@ export const userStore = defineStore('user', () => {
     })
   }
 
-  const removeAvatar = (
-    id: number,
-    abort_controller: AbortController | null = null,
-  ) => {
+  const removeAvatar = (id: number, abort_controller: AbortController | null = null) => {
     return new Promise((resolve, reject) => {
       axios
         .post(`${import.meta.env.VITE_BACKEND_URL}/api/users/` + id + `/avatar/remove_picture`, {
@@ -155,6 +152,14 @@ export const userStore = defineStore('user', () => {
     })
   }
 
+  function listen(user_id: number) {
+    return crud.listen(`users.${user_id}`).then((channel) => {
+      channel.private_channel.listen('.employmentProfile.updated', (e: any) => {
+        employmentProfileStore().insert(e.model)
+      })
+    })
+  }
+
   return {
     ...crud,
     acknowledgeAvatar,
@@ -162,6 +167,7 @@ export const userStore = defineStore('user', () => {
     entries: crud.entries as Ref<User[]>,
     deactivateUser,
     reactivateUser,
-    resendInvitation
+    resendInvitation,
+    listen
   }
 })

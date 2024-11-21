@@ -1,5 +1,5 @@
 <template>
-  <div v-if="focusArea1 && focusArea2">
+  <div v-if="focusArea1 && focusArea2" class="exportClass">
     <div class="flex items-center mb-3">
       <div class="mr-auto">
         <div class="flex items-center font-semibold">
@@ -8,7 +8,7 @@
       </div>
 
       <!-- Edit and Action Buttons -->
-      <div>
+      <div v-if="oneOnOneUser">
         <Button v-if="!isEditing" @click="startEditing" size="xs" color="light" class="rounded-md">
           <Fa :icon="['fal', 'pen']" class="mr-1"></Fa> Edit
         </Button>
@@ -36,9 +36,9 @@
             </p>
 
             <div class="mb-6">
-              <button class="capitalize bg-primary text-white py-2 px-4 rounded-full">
+              <div class="focus-name inline-block capitalize bg-primary text-white py-2 px-4 rounded-full">
                 {{ focusArea1?.area }}
-              </button>
+              </div>
               <div v-if="isEditing" class="text-base w-full mt-2">
                 <Textarea rows="1" debounce="500" v-model="form.content.focus_area_1.advice" autoResize />
               </div>
@@ -48,9 +48,9 @@
             </div>
 
             <div>
-              <button class="capitalize bg-primary text-white py-2 px-4 rounded-full">
+              <div class="focus-name inline-block capitalize bg-primary text-white py-2 px-4 rounded-full">
                 {{ focusArea2?.area }}
-              </button>
+              </div>
               <div v-if="isEditing" class="text-base w-full mt-2">
                 <Textarea rows="1" debounce="500" v-model="form.content.focus_area_2.advice" autoResize />
               </div>
@@ -83,7 +83,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed, type PropType, onMounted } from 'vue';
+import { ref, computed, type PropType, onMounted, watch } from 'vue';
 import { Button, Spinner } from 'flowbite-vue';
 import { Radar } from 'vue-chartjs'
 import {
@@ -105,6 +105,7 @@ import AiInsightType from '@/enum/modules/ai/AiInsightType';
 
 // stores
 import { aiInsightStore } from '@/stores/ai/ai_insight';
+import { oneOnOneStore } from '@/stores/one_on_one/one_on_one';
 
 // common components
 import Textarea from '@/components/atomic-design/atoms/Textarea.vue';
@@ -326,4 +327,29 @@ function regenerate() {
 onMounted(() => {
   regenerate()
 })
+
+watch(
+  () => oneOnOneStore().isExportPdfDownloaded,
+  (val) => {
+    const elements = document.querySelectorAll<HTMLElement>('.exportClass');
+
+    // Use forEach to iterate over the NodeList
+    elements.forEach((element) => {
+      if (val) {
+        element.classList.add('customClassForExport'); // Add the class if val is true
+      } else {
+        element.classList.remove('customClassForExport'); // Remove the class if val is false
+      }
+    });
+  }
+);
 </script>
+
+<style lang="scss" scoped>
+.customClassForExport {
+  .focus-name {
+    padding-top: 0 !important;
+    padding-bottom: 1rem !important;
+  }
+}
+</style>

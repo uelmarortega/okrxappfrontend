@@ -30,6 +30,11 @@
             <div class="nav-item px-3 py-2 cursor-pointer"
               :class="view == 'scoreboard' ? 'active text-primary border-b-2 border-primary' : 'text-gray-500'"
               @click="view = 'scoreboard'">Scoreboard</div>
+
+            <!-- available for leader only -->
+            <!-- <div class="nav-item px-3 py-2 cursor-pointer"
+              :class="view == 'coaching-log' ? 'active text-primary border-b-2 border-primary' : 'text-gray-500'"
+              @click="view = 'coaching-log'" v-if="member?.user_id != authStore().user_id">Coaching Log</div> -->
           </div>
         </div>
 
@@ -82,6 +87,7 @@
             </div>
             <Okrxs :one-on-one="oneOnOne" v-else-if="view == 'scoreboard'" />
             <SessionRecap :one-on-one="oneOnOne" v-else-if="view == 'recap'" />
+            <!-- <CoachingLog :one-on-one="oneOnOne" v-else-if="view == 'coaching-log'" /> -->
           </PerfectScrollbar>
         </div>
       </div>
@@ -89,41 +95,73 @@
 
       <!-- ai insights -->
       <div v-if="session.meta?.pre_meeting_insight_status" class="w-full h-full col-span-6 relative">
-        <PerfectScrollbar v-if="preMeetingInsightStatus == 'completed'" ref="scrollable"
-          class="!absolute h-full w-full">
-          <div class="p-4">
-            <div class="border-b pb-5">
-              <div class="flex items-center text-md mb-2">
-                <Fa :icon="['fas', 'sparkles']" class="text-primary mr-3" />
-                Pre-Meeting Insights for {{
-                  userMember?.profile?.full_name
-                }} -
-                {{ userMember?.profile?.role }}
 
-                <div class="flex ml-3 space-x-1">
-                  <UserAvatar v-if="userLeader" :id="userLeader?.user_id"
-                    class="rounded-full hover:ring-2 hover:ring-green-300" :size="32" :user="userLeader" v-tippy="{
-                      content: `<span class='capitalize text-sm'>${userLeader?.profile?.full_name} </br>(${userLeader?.profile?.role ? userLeader?.profile.role : 'Unassigned'}) </span>`,
-                      placement: 'top'
-                    }" />
-                  <UserAvatar v-if="userMember" :id="userMember?.user_id"
-                    class="rounded-full hover:ring-2 hover:ring-green-300" :size="32" :user="userMember" v-tippy="{
-                      content: `<span class='capitalize text-sm'>${userMember?.profile?.full_name} </br>(${userMember?.profile?.role ? userMember?.profile.role : 'Unassigned'}) </span>`,
-                      placement: 'top'
-                    }" />
-                </div>
-              </div>
-              <span class="text-primary font-semibold text-base bg-blue-100 p-1 px-2 rounded" v-if="oneOnOne?.schedule">
-                {{ useDateFormatter().formatDate(oneOnOneStore().currentDate, 'EEEE, dd MMM yyyy') + ` | ${timeSlot}` }}
-              </span>
-            </div>
-
-
-            <!-- generated insights -->
-            <Generated :one-on-one="oneOnOne" :session="session" />
-
+        <!-- purposely put outside the scrollbar to eliminate scroll when exporting
+        in absolute centered -->
+        <div v-if="oneOnOneStore().isExportPdfDownloaded" class="spinner-overlay flex flex-col items-center">
+          <Spinner size="10" />
+          <div class="flex mt-2">
+            <h2 class="text-lg font-medium ml-2">Exporting...</h2>
           </div>
-        </PerfectScrollbar>
+        </div>
+
+        <div v-if="preMeetingInsightStatus == 'completed'">
+          <PerfectScrollbar ref="scrollable" class="!absolute h-full w-full">
+            <div class="p-4">
+              <div class="border-b pb-5">
+                <div class="flex items-center text-md mb-2">
+                  <div class="flex items-center mr-auto">
+                    <Fa :icon="['fas', 'sparkles']" class="text-primary mr-3" />
+                    Pre-Meeting Insights for {{
+                      userMember?.profile?.full_name
+                    }} -
+                    {{ userMember?.profile?.role }}
+
+                    <div class="flex ml-3 space-x-1">
+                      <UserAvatar v-if="userLeader" :id="userLeader?.user_id"
+                        class="rounded-full hover:ring-2 hover:ring-green-300" :size="32" :user="userLeader" v-tippy="{
+                          content: `<span class='capitalize text-sm'>${userLeader?.profile?.full_name} </br>(${userLeader?.profile?.role ? userLeader?.profile.role : 'Unassigned'}) </span>`,
+                          placement: 'top'
+                        }" />
+                      <UserAvatar v-if="userMember" :id="userMember?.user_id"
+                        class="rounded-full hover:ring-2 hover:ring-green-300" :size="32" :user="userMember" v-tippy="{
+                          content: `<span class='capitalize text-sm'>${userMember?.profile?.full_name} </br>(${userMember?.profile?.role ? userMember?.profile.role : 'Unassigned'}) </span>`,
+                          placement: 'top'
+                        }" />
+                    </div>
+                  </div>
+
+                  <!-- we'll add download button here -->
+                  <Button size="sm" color="light" class="rounded-md !text-gray-700"
+                    v-tippy="'Download AI generated summary'" @click="download">
+                    <div class="flex items-center">
+                      <Fa :icon="['fal', 'download']" class="mr-1"></Fa> Download
+                    </div>
+                  </Button>
+                </div>
+                <span class="text-primary font-semibold text-base bg-blue-100 p-1 px-2 rounded"
+                  v-if="oneOnOne?.schedule">
+                  {{ useDateFormatter().formatDate(oneOnOneStore().currentDate, 'EEEE, dd MMM yyyy') + ` | ${timeSlot}`
+                  }}
+                </span>
+              </div>
+
+              <div id="exportPdf">
+                <div class="export-name text-center mb-5" style="display: none;">
+                  <h2 class="text-md capitalize font-medium">{{ oneOnOne?.name + ' (' +
+                    useDateFormatter().formatDate(oneOnOneStore().currentDate, 'LLL do, yyyy') + ')' }} | Pre-Meeting
+                    Insights</h2>
+                  <div>Member: {{ userMember?.profile?.full_name }}</div>
+                  <div>Leader: {{ userLeader?.profile?.full_name }}</div>
+                </div>
+                <!-- generated insights -->
+                <Generated :one-on-one="oneOnOne" :session="session" />
+              </div>
+
+            </div>
+          </PerfectScrollbar>
+        </div>
+
         <div v-else-if="preMeetingInsightStatus == 'failed'" class="absolute-center">
           <div class="flex flex-col items-center gap-3">
             <div>
@@ -140,6 +178,7 @@
             </div>
           </div>
         </div>
+
         <div v-else class="absolute-center">
           <div class="flex flex-col items-center gap-3">
             <div>
@@ -182,6 +221,10 @@
 import { ref, computed, type PropType, onMounted, watch } from 'vue'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import { format } from 'date-fns'
+import { Spinner, Button } from 'flowbite-vue'
+// @ts-ignore
+import html2pdf from "html2pdf.js";
+import { useRouter } from 'vue-router'
 
 // enums
 import Model from '@/enum/modules/Model'
@@ -203,6 +246,7 @@ import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
 import { userStore } from '@/stores/user'
 import { sessionStore } from '@/stores/session/session'
 import { authStore } from '@/stores/auth'
+import { aiInsightStore } from '@/stores/ai/ai_insight'
 
 // common components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
@@ -217,9 +261,7 @@ import Generated from './components/Generated/index.vue'
 import SessionButton from './components/SessionButton.vue'
 import GeneratedModal from './components/Generated/components/GeneratedModal.vue'
 import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole'
-import { useRouter } from 'vue-router'
-import { aiInsightStore } from '@/stores/ai/ai_insight'
-import { Spinner } from 'flowbite-vue'
+// import CoachingLog from './components/CoachingLog/index.vue'
 
 const props = defineProps({
   oneOnOne: {
@@ -236,8 +278,10 @@ const router = useRouter()
 
 // refs
 const view = ref('check-in')
+const busy = ref(false)
 const generatedModal = ref<InstanceType<typeof GeneratedModal>>()
 const isRequestingToGenerate = ref(false)
+
 
 // computed
 const preMeetingInsightStatus = computed(() => props.session?.meta?.pre_meeting_insight_status)
@@ -277,11 +321,50 @@ function generateAIInsights() {
     })
 }
 
+function download() {
+  // @ts-ignore
+  oneOnOneStore().isExportPdfDownloaded = true
+}
+
+function handleDownload() {
+  busy.value = true;
+
+  const element = document.getElementById('exportPdf')
+  const filename = `AI_Pre_Meeting_Summary_${props.session?.session_date}.pdf`
+
+  const options = {
+    filename: filename,
+    image: { type: 'jpeg', quality: 0.98 },
+    html2canvas: { scale: 2, useCORS: true, allowTaint: true },
+    jsPDF: { unit: 'pt', format: 'legal', orientation: 'portrait' },
+    pagebreak: { after: ".macro" },
+    margin: 20,
+  };
+
+  const buttonElements = element?.querySelectorAll('button');
+  buttonElements?.forEach(button => button.style.visibility = 'hidden');
+  element?.classList.add('print')
+  html2pdf().from(element).set(options).save().then(() => {
+    setTimeout(() => {
+      busy.value = false
+      oneOnOneStore().isExportPdfDownloaded = false
+
+      buttonElements?.forEach(button => button.style.visibility = 'visible');
+      element?.classList.remove('print');
+    }, 500)
+  });
+}
+
 onMounted(() => {
   sessionStore().listen(props.oneOnOne.one_on_one_id, Model.OneOnOne)
 
   if (!props.session && authOneOnOneUser.value?.role == OneOnOneUserRole.Member) {
     router.push({ name: 'one_on_one.ai_powered.check_in' })
+  }
+
+  // redirected to wrap_up if session is completed and pmi_status is completed
+  if (props.session?.status == 'completed' && props.session?.pmi_status == 'completed') {
+    router.push({ name: 'one_on_one.ai_powered.wrap_up' });
   }
 })
 
@@ -297,6 +380,11 @@ watch(
   }
 )
 
+watch(() => oneOnOneStore().isExportPdfDownloaded, (val) => {
+  if (val) {
+    handleDownload()
+  }
+}, { immediate: true })
 </script>
 
 <style lang="scss" scoped>
@@ -322,5 +410,25 @@ watch(
 
 .animation-delay-400 {
   animation-delay: 0.4s;
+}
+
+// for pdf export custom classes
+.print {
+  .export-name {
+    display: block !important;
+  }
+}
+
+.spinner-overlay {
+  position: fixed;
+  top: 8rem;
+  right: 0;
+  width: 50%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  background-color: rgba(255, 255, 255, 0.878);
 }
 </style>
