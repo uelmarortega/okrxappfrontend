@@ -2,11 +2,12 @@
   <div>
     <div class="mb-3">
       <div class="mb-1">Section Title</div>
-      <FormTextarea @change="update" :form="form" field="label" />
+      <FormTextarea @keydown="update" :form="form" field="label" />
     </div>
     <div class="mb-3">
       <div class="mb-1">Description</div>
-      <FormTextarea @keydown="update" :form="form" field="description" />
+      <!-- <FormTextarea @keydown="update" :form="form" field="description" /> -->
+      <Default class="bg-white rounded border" @update:modelValue="update" v-model="form.description" />
     </div>
   </div>
 </template>
@@ -19,6 +20,7 @@ import type { FormField } from '@/types/Form/FormField'
 
 // common components
 import FormTextarea from '@/components/atomic-design/molecules/FormTextarea.vue'
+import Default from '@/components/atomic-design/atoms/RichTextEditor/Default.vue'
 
 const props = defineProps({
   formField: {
