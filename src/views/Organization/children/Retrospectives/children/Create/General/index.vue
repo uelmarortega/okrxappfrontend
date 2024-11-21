@@ -15,7 +15,8 @@
         <FormTextarea :form="form" field="description" />
       </div>
       <div class="space-y-2">
-        <div class="flex items-start space-x-2">
+        <Schedule :form="form" />
+        <!-- <div class="flex items-start space-x-2">
           <div class="w-2/5 space-y-2">
             <label for="start_date" class="text-[.875rem] leading-normal text-gray-600 font-normal">
               Schedule
@@ -32,7 +33,7 @@
               <TimeSelect v-model:start-time="form.start_time" v-model:end-time="form.end_time" />
             </div>
           </div>
-        </div>
+        </div> -->
       </div>
       <div class="space-y-2">
         <label for="facilitator" class="text-[.875rem] leading-normal text-gray-600 font-normal">Facilitator</label>
@@ -65,16 +66,17 @@
 </template>
 
 <script setup lang="ts">
-//components
+// npm dependencies
+import { ref } from 'vue'
+
+// common components
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import FormTextarea from '@/components/atomic-design/molecules/FormTextarea.vue'
-import TimeSelect from '@/components/atomic-design/molecules/TimeSelect.vue'
-import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
 import SearchSelect from '@/components/atomic-design/molecules/User/SearchSelect.vue'
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 
-//vue
-import { ref } from 'vue'
+// relative components
+import Schedule from './components/Schedule.vue'
 
 //types
 import type { User } from '@/types/User/User'

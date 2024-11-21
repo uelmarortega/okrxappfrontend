@@ -50,7 +50,7 @@
         </template>
         <template v-slot:body="row">
           <td class="border-r border-b text-base py-2 px-4">
-            <router-link :to="{ name: 'retrospective', params: { retrospective_id: row.retrospective_id } }">
+            <NameLink :retrospective="row">
               <div class="flex items-center">
                 <img :src="retroImage(row)" class="retro-format-image" />
                 <div class="ml-3 mr-auto">
@@ -60,16 +60,13 @@
                   </p>
                 </div>
               </div>
-            </router-link>
+            </NameLink>
           </td>
           <td class="border-r border-b text-base py-2 px-4">
             <MemberListView :members="row.retrospective_facilitators" :moduleType="'retrospective'" />
           </td>
           <td class="border-r border-b text-base py-2 px-4">
-            <p class="whitespace-nowrap text-center" v-if="row.schedule">
-              {{ useDateFormatter().formatDateTime(row.schedule.start_date + ' ' + (row.schedule.start_time || '')) }}
-            </p>
-            <div v-else class="text-muted">No Schedule</div>
+            <Schedule :retrospective="row" />
           </td>
           <td class="border-r border-b text-base text-center py-2 px-4">
             {{ row.retrospective_users_count }}
@@ -99,18 +96,17 @@ import { useRoute, useRouter } from 'vue-router'
 import Table from '@/components/atomic-design/molecules/Table.vue'
 import MemberListView from '@/components/atomic-design/molecules/MemberListView/index.vue'
 
-// composables
-import { useDateFormatter } from '@/composables/utils/useDateFormatter'
-
 // store
 import { retrospectiveStore } from '@/stores/retrospective/retrospective'
 
 // relative components
 import Filters from './components/Filters/index.vue'
-import Action from './components/Action.vue'
+import Action from './components/Action/index.vue'
 import Status from './components/Status.vue'
 import MoreOptions from './components/MoreOptions.vue'
 import NoRetrospective from './components/NoRetrospective.vue'
+import NameLink from '@/components/atomic-design/molecules/Retrospective/NameLink.vue'
+import Schedule from './components/Schedule.vue'
 
 // states
 const table = ref<InstanceType<typeof Table>>()
@@ -131,8 +127,10 @@ const query = ref({
     'authRetrospectiveUser',
     'schedule',
     'latestSession',
+    'latestChild.latestSession',
   ],
-  eager_load_counts: ['retrospectiveUsers', 'retrospectiveActionItems']
+  eager_load_counts: ['retrospectiveUsers', 'retrospectiveActionItems'],
+  is_parent_only: 1
 })
 const currentRoute: any = computed(() => {
   return route.name
