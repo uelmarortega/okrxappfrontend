@@ -4,7 +4,7 @@
       <div class="mb-4">
         <BreadCrumb />
       </div>
-      <div class="grow p-3 container" id="1_1_meeting_form">
+      <div class="grow container">
         <div class="bg-white shadow-xl rounded-md h-full flex flex-col">
           <div class="border-b p-4 flex items-center">
             <div class="text-lg text-gray-900 mb-0 mr-auto capitalize">Settings</div>

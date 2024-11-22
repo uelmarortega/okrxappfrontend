@@ -1,6 +1,6 @@
 <template>
   <div class="absolute h-full w-full flex flex-col">
-    <div class="border-b bg-white px-3 py-2 flex items-center">
+    <div class="border-b bg-white px-3 py-[0.4rem] flex items-center">
       <div class="w-[330px] flex items-center">
         <div class="grow truncate text-lg font-semibold">
           {{ huddle.name }}

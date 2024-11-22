@@ -1,6 +1,6 @@
 <template>
   <div v-if="isViewable && oneOnOne && isLoaded" class="h-full flex flex-grow flex-col">
-    <div class="border-b bg-white flex items-center">
+    <div class="border-b bg-white flex items-center my-[0.03rem]">
       <div class="mr-auto text-lg p-3 font-semibold">
         {{ oneOnOne.name }}
       </div>
