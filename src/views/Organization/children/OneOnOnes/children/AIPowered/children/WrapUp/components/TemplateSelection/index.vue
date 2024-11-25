@@ -91,9 +91,6 @@ function templateConfirmation(templateType: any) {
     preConfirm: () => {
       selectTemplate(templateType)
     }
-  }).then((result) => {
-    if (result.isConfirmed) {
-    }
   })
 }
 
