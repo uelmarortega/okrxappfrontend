@@ -93,13 +93,25 @@
                   </div>
                 </Button>
               </div>
-              <!-- we use session date here not the 1:1 current date -->
-              <span class="text-primary font-semibold text-base bg-blue-100 p-1 px-2 rounded" v-if="oneOnOne?.schedule">
-                {{
-                  useDateFormatter().formatDate(session?.session_date, 'EEEE, dd MMM yyyy') +
-                  ` | ${timeSlot}`
-                }}
-              </span>
+
+              <div class="flex items-center space-x-2">
+                <!-- we use session date here not the 1:1 current date -->
+                <span class="text-primary font-semibold text-base bg-blue-100 p-1 px-2 rounded"
+                  v-if="oneOnOne?.schedule">
+                  {{
+                    useDateFormatter().formatDate(session?.session_date, 'EEEE, dd MMM yyyy') +
+                    ` | ${timeSlot}`
+                  }}
+                </span>
+
+                <!-- for leaders view only -->
+                <span class="font-semibold text-base p-1 px-2 rounded"
+                  v-if="authOneOnOneUser?.role == OneOnOneUserRole.Leader"
+                  :class="session.post_meeting_template == SessionPostMeetingTemplate.Urgent ? 'text-danger bg-red-100' : 'text-warning bg-yellow-100'">
+                  {{ session.post_meeting_template == SessionPostMeetingTemplate.Urgent ? 'Urgent Report' :
+                    'Standard/Regular Report' }}
+                </span>
+              </div>
             </div>
 
             <div id="exportPdf">

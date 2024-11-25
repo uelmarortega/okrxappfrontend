@@ -6,11 +6,32 @@
           <Fa :icon="['fal', 'wand-sparkles']" class="text-primary mr-3 animate-pulse" /> Actions Taken
         </div>
       </div>
+
+      <!-- Edit and Action Buttons -->
+      <div v-if="oneOnOneUser && hasData">
+        <Button v-if="!isEditing" @click="startEditing" size="xs" color="light" class="rounded-md">
+          <Fa :icon="['fal', 'pen']" class="mr-1"></Fa> Edit
+        </Button>
+        <div v-if="isEditing" class="flex space-x-2">
+          <Button @click="cancelEdit" size="xs" color="light" class="rounded-md">Cancel</Button>
+          <Button @click="saveEdit" :disabled="!isChanged" size="xs" color="default" class="rounded-md">
+            <span class="inline-flex items-center">
+              Save
+              <Spinner v-if="isSaving" class="ml-1" size="3" />
+            </span>
+          </Button>
+        </div>
+      </div>
     </div>
 
     <!-- Content Display or Edit Mode -->
-    <ol class="list-disc mt-1">
-      <ol class="list-disc pl-10">
+    <ol class="list-disc mt-1" v-if="hasData">
+      <ol class="list-disc pl-10" v-if="isEditing">
+        <li v-for="(item, index) in actionsTaken" :key="index" class="text-base">
+          <Textarea rows="1" debounce="500" v-model="form.content.actions_taken[index]" class="mt-1" />
+        </li>
+      </ol>
+      <ol class="list-disc pl-10" v-else>
         <li v-for="(item, index) in actionsTaken" :key="index" class="text-base">
           <div>
             {{ item }}
@@ -18,22 +39,31 @@
         </li>
       </ol>
     </ol>
+
+    <div v-else class="bg-gray-200 p-3 rounded text-center text-gray-500">
+      No Areas for Improvement Available
+    </div>
   </div>
-
-
 </template>
 
 <script lang="ts" setup>
 // npm dependencies
-import { computed, type PropType } from 'vue'
+import { ref, computed, type PropType } from 'vue'
+import { Button, Spinner } from 'flowbite-vue';
 
 // enums
 import AiInsightType from '@/enum/modules/ai/AiInsightType'
 
 // types
 import type { AiInsight } from '@/types/AI/AiInsight'
-import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser';
-import type { OneOnOne } from '@/types/OneOnOne/OneOnOne';
+import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
+import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
+
+// components
+import Textarea from '@/components/atomic-design/atoms/Textarea.vue'
+
+// store
+import { aiInsightStore } from '@/stores/ai/ai_insight';
 
 const props = defineProps({
   oneOnOne: {
@@ -47,15 +77,65 @@ const props = defineProps({
   oneOnOneUser: {
     type: Object as PropType<OneOnOneUser>
   }
-})
+});
+
+const isEditing = ref(false);
+const isSaving = ref(false);
+const form = ref({ content: { actions_taken: [] } });
+const originalContent = ref({ actions_taken: [] });
 
 // Computed properties
 const aiInsight = computed(() =>
-  props.aiInsights.find((i) => i.type == AiInsightType.ActionsTaken)
-)
-const actionsTaken = computed(() => {
-  const actions = JSON.parse(aiInsight.value?.content || '{}')
+  props.aiInsights.find((i) => i.type === AiInsightType.ActionsTaken)
+);
 
-  return actions.actions_taken || []
-})
+const actionsTaken = computed(() => {
+  const content = JSON.parse(aiInsight.value?.content || '{}');
+  return content.actions_taken || [];
+});
+
+const isChanged = computed(() => {
+  return JSON.stringify(form.value.content) !== JSON.stringify(originalContent.value);
+});
+
+const hasData = computed(() => Array.isArray(actionsTaken.value) && actionsTaken.value.length > 0);
+
+// Methods
+function startEditing() {
+  if (aiInsight.value) {
+    const content = JSON.parse(aiInsight.value.content || '{}');
+    form.value.content = { ...content }; // Deep copy
+    originalContent.value = JSON.parse(JSON.stringify(content)); // Store original
+  }
+  isEditing.value = true;
+}
+
+function cancelEdit() {
+  form.value.content = JSON.parse(JSON.stringify(originalContent.value)); // Revert to original
+  isEditing.value = false;
+}
+
+function saveEdit() {
+  if (isChanged.value && aiInsight.value) {
+    isSaving.value = true;
+
+    const contentString = JSON.stringify(form.value.content)
+    //re-init form due to stringify
+    const concatenation = ref<Form>(
+      new Form({
+        content: contentString
+      })
+    )
+
+    aiInsightStore().patch(aiInsight.value.ai_insight_id, concatenation.value)
+      .then(() => {
+        originalContent.value = { ...form.value.content };
+
+        setTimeout(() => {
+          isEditing.value = false;
+          isSaving.value = false
+        }, 500);
+      });
+  }
+}
 </script>
