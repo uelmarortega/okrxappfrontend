@@ -84,12 +84,11 @@ export default function useOkrxTolerance() {
   }
 
   function getTolerance(
-    start_value: number,
+    okrx: Okrx,
     current_value: number,
-    target_value: number,
     current_target_value: number
   ) {
-    if (start_value > target_value) {
+    if (okrx.start_value > okrx.target_value) {
       const target_diff = current_value - current_target_value
 
       return (target_diff / current_target_value) * 100
