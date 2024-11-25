@@ -1,27 +1,33 @@
 <template>
   <div :class="parseStatus(status)" class="__report-status" v-if="status">
-    {{ status == SessionStatus.Ended ? 'completed' : (status == SessionStatus.Pending ? (schedule ? 'on-schedule' :
-    'on-hold') : status) }}
+    {{
+      status == SessionStatus.Ended
+        ? 'completed'
+        : status == SessionStatus.Pending
+        ? schedule
+          ? 'on-schedule'
+          : 'on-hold'
+        : status
+    }}
   </div>
   <!-- purposely cater the newly created retro -->
-  <div class="__on-schedule __report-status" v-else>
-    on schedule
-  </div>
+  <div class="__on-schedule __report-status" v-else>on schedule</div>
 </template>
 
 <script setup lang="ts">
 // npm dependencies
-import { computed, type PropType } from 'vue';
+import { computed, type PropType } from 'vue'
 
 // enums
 import SessionStatus from '@/enum/modules/session/SessionStatus'
 
 // types
-import type { Retrospective } from '@/types/Retrospective/Retrospective';
-import useSession from '@/composables/utils/Session/useSession';
-import Model from '@/enum/modules/Model';
-import type { Schedule } from '@/types/Schedule/Schedule';
-
+import type { Retrospective } from '@/types/Retrospective/Retrospective'
+import Model from '@/enum/modules/Model'
+import type { Schedule } from '@/types/Schedule/Schedule'
+import { retrospectiveStore } from '@/stores/retrospective/retrospective'
+import { sessionStore } from '@/stores/session/session'
+import { isToday, parseISO } from 'date-fns'
 
 const props = defineProps({
   retrospective: {
@@ -29,12 +35,39 @@ const props = defineProps({
     required: true
   },
   schedule: {
-    type: Object as PropType<Schedule>,
-  },
+    type: Object as PropType<Schedule>
+  }
 })
 
 // computed
-const status = computed(() => useSession().getLatestSession(props.retrospective.retrospective_id, Model.Retrospective)?.status)
+const status = computed(() => session.value?.status)
+const latestRetrospectiveInstance = computed(() => {
+  const latest_child = retrospectiveStore()
+    .entries.filter((i) => i.parent_id == props.retrospective.retrospective_id)
+    .sort((a, b) => b.retrospective_id - a.retrospective_id)[0]
+
+  if (latest_child) {
+    return latest_child
+  }
+
+  return props.retrospective
+})
+const session = computed(() => {
+  const _session = sessionStore().entries.find(
+    (i) =>
+      i.sessionable_id == latestRetrospectiveInstance.value.retrospective_id &&
+      i.sessionable_type == Model.Retrospective
+  )
+  if (
+    props.schedule?.is_recurring &&
+    _session &&
+    !isToday(parseISO(String(_session.session_date)))
+  ) {
+    return null
+  }
+
+  return _session
+})
 
 function parseStatus(status: any) {
   switch (status) {

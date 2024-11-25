@@ -15,6 +15,10 @@
     </div>
 
     <DateTime :form="form" />
+    <div class="py-2">
+      <label class="text-[.875rem] leading-normal text-gray-600 font-normal"> Frequency </label>
+      <Frequency :form="form" />
+    </div>
   </div>
 </template>
 
@@ -22,15 +26,20 @@
 // npm dependencies
 import { onMounted } from 'vue'
 
+// enums
+import ScheduleFrequency from '@/enum/modules/schedule/ScheduleFrequency'
+
 // store
 import { authStore } from '@/stores/auth'
 
 // common components
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
+import Frequency from '@/components/atomic-design/molecules/Frequency.vue'
 
 // relative components
 import Participants from './components/Participants/index.vue'
 import DateTime from '../../../../../DateTime/index.vue'
+import useDays from '@/composables/utils/Schedule/useDays'
 
 const props = defineProps({
   form: {
@@ -52,8 +61,8 @@ onMounted(() => {
   ]
 
   props.form.is_recurring = false
-  props.form.frequency = null
-  props.form.frequency_number = 1
-  props.form.frequency_days = null
+  props.form.frequency = ScheduleFrequency.Week
+  props.form.frequency_number = 2
+  props.form.frequency_days = [useDays().getCurrentDay(props.form.start_date)]
 })
 </script>

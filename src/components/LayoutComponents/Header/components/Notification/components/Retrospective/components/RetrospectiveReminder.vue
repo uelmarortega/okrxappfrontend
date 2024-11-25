@@ -30,12 +30,7 @@ const props = defineProps({
 const retrospective = computed(() => {
     return props.notification.data.retrospective
 })
-
-
 const notificationRedirectRoute = computed(() => {
-    return { name: 'retrospective.introduction', params: {retrospective_id: retrospective.value.retrospective_id}}
+    return { name: 'retrospective.overview', params: {retrospective_id: retrospective.value.retrospective_id}}
 })
-
-
-
 </script>

@@ -1,9 +1,34 @@
 <template>
-  <div v-if="isLoaded && retrospective"
+  <div
+    v-if="isLoaded && retrospective"
     v-permission="useRetrospective().checkIfAuthCanEdit(retrospective)"
-    possiblyRenderUnableToAccessPage>
-    <Update :menus="menuItems" :module-name="moduleName" :module-list="moduleList" :title="title" :form="form"
-      :show-save-button="false" @delete="handleDelete" />
+    possiblyRenderUnableToAccessPage
+  >
+    <Update
+      :menus="menuItems"
+      :module-name="moduleName"
+      :module-list="moduleList"
+      :title="title"
+      :form="form"
+      :show-save-button="false"
+      @delete="handleDelete"
+    >
+      <template v-slot:action_button>
+        <div class="flex items-center justify-center">
+          <RouterLink
+            :to="{ name: 'retrospective', params: { retrospective_id: retrospective.retrospective_id } }"
+          >
+            <button
+              type="button"
+              class="px-2 py-1.5 text-base text-center bg-gray-100 text-gray-600 border rounded border-gray-300 hover:bg-gray-300"
+            >
+              <Fa :icon="['fal', 'eye']" class="mr-1" />
+              View Retrospective Board
+            </button>
+          </RouterLink>
+        </div>
+      </template>
+    </Update>
   </div>
   <div class="absolute-center" v-else>
     <LoadingIndicator />
@@ -14,9 +39,6 @@
 // npm dependencies
 import { ref, onMounted, computed } from 'vue'
 import axios from 'axios'
-
-// composables
-import { start_time, end_time } from '@/composables/utils/useDefaultScheduleTime'
 
 // common components
 import Update from '@/components/atomic-design/molecules/Update/index.vue'
@@ -62,10 +84,16 @@ const form = ref<Form>(
   new Form({
     name: null,
     description: null,
+
     schedule_id: null,
-    start_date: null,
-    start_time: start_time,
-    end_time: end_time,
+    start_time: '',
+    end_time: '',
+    is_recurring: true,
+    frequency: 'week',
+    frequency_number: 1,
+    frequency_on: null,
+    frequency_days: [],
+
     participants: [],
 
     huddles: [],
@@ -85,7 +113,11 @@ const form = ref<Form>(
 const isLoaded = ref(false)
 
 // computed
-const retrospective = computed(() => retrospectiveStore().entries.find(i => i.retrospective_id === Number(route.params.retrospective_id)))
+const retrospective = computed(() =>
+  retrospectiveStore().entries.find(
+    (i) => i.retrospective_id === Number(route.params.retrospective_id)
+  )
+)
 
 function fetchRetrospective() {
   isLoaded.value = false
@@ -108,10 +140,10 @@ function fetchRetrospective() {
 
       if (retrospective.schedule) {
         form.value.update({
-          'schedule_id': retrospective.schedule.schedule_id,
-          'start_date': retrospective.schedule.start_date,
-          'start_time': retrospective.schedule.start_time,
-          'end_time': retrospective.schedule.end_time,
+          schedule_id: retrospective.schedule.schedule_id,
+          start_date: retrospective.schedule.start_date,
+          start_time: retrospective.schedule.start_time,
+          end_time: retrospective.schedule.end_time
         })
       }
 
@@ -128,11 +160,12 @@ function fetchRetrospective() {
         form.value.retrospective_format_name = retrospective.retrospective_format.name
         if (retrospective.is_using_custom_format) {
           form.value.custom_retrospective_format_name = retrospective.retrospective_format.name
-          form.value.custom_retrospective_format_description = retrospective.retrospective_format.description
+          form.value.custom_retrospective_format_description =
+            retrospective.retrospective_format.description
         }
       }
     })
-    .catch(error => console.error('error fetching retrospective', error))
+    .catch((error) => console.error('error fetching retrospective', error))
 }
 
 function handleDelete() {
@@ -159,7 +192,11 @@ function handleDelete() {
 
 async function fetchRetroFormatTemplates() {
   await axios
-    .get(`${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/retrospective_formats/templates`)
+    .get(
+      `${
+        import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''
+      }/api/retrospective_formats/templates`
+    )
     .then((templates) => {
       form.value.templates = templates.data
     })

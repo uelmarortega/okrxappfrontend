@@ -1,6 +1,6 @@
 <template>
   <div v-if="isViewable && retrospective" class="h-full flex flex-col">
-    <div class="bg-white border-b flex items-center">
+    <div class="bg-white border-b flex items-center my-[0.03rem]">
       <div class="p-3">
         <div class="text-lg font-semibold">
           {{ retrospective.name }}
@@ -150,7 +150,7 @@ function fetch() {
 }
 
 onMounted(async () => {
-  retrospectiveStore().listen(parseInt(route.params.retrospective_id.toString()))
+  await retrospectiveStore().listen(parseInt(route.params.retrospective_id.toString()))
   fetch()
 })
 </script>

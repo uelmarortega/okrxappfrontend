@@ -1,5 +1,5 @@
 <template>
-  <div class="px-3 my-[0.6rem] flex items-center whitespace-nowrap" v-if="currentRoute == 'dashboard.view'">
+  <div class="px-3 my-[0.55rem] flex items-center whitespace-nowrap" v-if="currentRoute == 'dashboard.view'">
     <div class="flex items-center z-10">
       <h6 class="text-gray-700 font-semibold mb-0 mr-2">Dashboard</h6>
     </div>
