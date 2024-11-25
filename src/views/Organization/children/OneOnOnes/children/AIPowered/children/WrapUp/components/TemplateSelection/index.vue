@@ -15,32 +15,16 @@
         </div>
       </div>
       <div class="grow flex justify-center flex-col">
-        <div
-          class="flex flex-col items-center"
-          v-for="(template, index) in templates"
-          :key="template.type"
-        >
+        <div class="flex flex-col items-center" v-for="(template, index) in templates" :key="template.type">
           <div
             class="relative w-full max-w-md p-4 mb-4 rounded-lg border cursor-pointer hover:bg-blue-50 hover:shadow-md"
             :class="{ 'bg-blue-50 shadow-md': selectedTemplate === template.type }"
-            @click="selectTemplate(template)"
-          >
+            @click="templateConfirmation(template)">
             <div v-if="selectedTemplate === template.type" class="absolute top-2 left-2">
-              <Fa
-                :icon="['fas', 'check-circle']"
-                class="text-success checked-mark text-md"
-                v-tippy="'Saved layout'"
-              />
+              <Fa :icon="['fas', 'check-circle']" class="text-success checked-mark text-md" v-tippy="'Saved layout'" />
             </div>
-            <div
-              class="absolute top-2 right-3 border-none focus:outline-none"
-              @click.stop="template.previewFunction"
-            >
-              <Fa
-                :icon="['fas', 'eye']"
-                class="text-primary focus:outline-none"
-                v-tippy="'Preview Template'"
-              />
+            <div class="absolute top-2 right-3 border-none focus:outline-none" @click.stop="template.previewFunction">
+              <Fa :icon="['fas', 'eye']" class="text-primary focus:outline-none" v-tippy="'Preview Template'" />
             </div>
             <div class="flex flex-col items-center text-center">
               <div class="mb-4">
@@ -52,10 +36,7 @@
           </div>
 
           <!-- Show the "OR" divider only between the items, not after the last one -->
-          <div
-            v-if="index < templates.length - 1"
-            class="flex items-center w-full max-w-md my-4 pb-3"
-          >
+          <div v-if="index < templates.length - 1" class="flex items-center w-full max-w-md my-4 pb-3">
             <div class="flex-grow border-t border-gray-300"></div>
             <span class="mx-2 text-base">OR</span>
             <div class="flex-grow border-t border-gray-300"></div>
@@ -63,13 +44,8 @@
         </div>
       </div>
     </div>
-    <ReportTypeModal
-      ref="reportTypeModal"
-      :template="passableTemplate"
-      @use-template="selectTemplate"
-      :one-on-one="oneOnOne"
-      :session="session"
-    />
+    <ReportTypeModal ref="reportTypeModal" :template="passableTemplate" @use-template="templateConfirmation"
+      :one-on-one="oneOnOne" :session="session" />
   </div>
 </template>
 
@@ -102,6 +78,22 @@ const selectedTemplate = ref()
 const passableTemplate = ref()
 const reportTypeModal = ref<InstanceType<typeof ReportTypeModal>>()
 
+function templateConfirmation(templateType: any) {
+  Swal.fire({
+    title: `You are about to select ${templateType.title}.`,
+    text: 'This template will be selected and cannot be undone.',
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: '#ffa953',
+    confirmButtonText: 'Confirm',
+    showLoaderOnConfirm: true,
+    allowOutsideClick: () => !Swal.isLoading(),
+    preConfirm: () => {
+      selectTemplate(templateType)
+    }
+  })
+}
+
 function selectTemplate(templateType: any) {
   const form = new Form({
     post_meeting_template: SessionPostMeetingTemplate.Urgent
@@ -125,7 +117,7 @@ function selectTemplate(templateType: any) {
   } else {
     form.post_meeting_template = SessionPostMeetingTemplate.Standard
   }
-  
+
   sessionStore().patch(props.session.session_id, form, null, true)
 }
 
