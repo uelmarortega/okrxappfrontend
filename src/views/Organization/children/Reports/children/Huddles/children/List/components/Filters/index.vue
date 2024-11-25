@@ -99,7 +99,7 @@ function filterSelection(val: any[], code: string) {
 function customDateFilter(value: any) {
   customDateValue.value = value
 
-  props.query.session_date_range = JSON.stringify({
+  props.query.date_filter = JSON.stringify({
     "from": value.start_date,
     "to": value.end_date
   })
@@ -122,17 +122,17 @@ watch([() => view.value, () => huddleStore().startOfWeek, () => huddleStore().cu
       toDate = endOfWeek(huddleStore().currentDate, { weekStartsOn: 0 });
       break;
     default:
-      delete props.query.session_date_range
+      delete props.query.date_filter
       return;
   }
 
   if (viewValue == 'custom') {
-    props.query.session_date_range = JSON.stringify({
+    props.query.date_filter = JSON.stringify({
       "from": customDateValue.value?.start_date ?? format(fromDate, 'yyyy-MM-dd'),
       "to": customDateValue.value?.end_date ?? format(toDate, 'yyyy-MM-dd')
     });
   } else {
-    props.query.session_date_range = JSON.stringify({
+    props.query.date_filter = JSON.stringify({
       "from": format(fromDate, 'yyyy-MM-dd'),
       "to": format(toDate, 'yyyy-MM-dd')
     });
