@@ -1,5 +1,5 @@
 <template>
-  <div v-if="session.pmi_status != SessionStatus.Completed">
+  <div v-if="meetingStatus != SessionStatus.Completed">
     <div>
       <div v-if="isSessionComplete">
         <div v-tippy="'View Session Recording'"
@@ -64,6 +64,19 @@ const isSessionComplete = computed(
     props.session.transcription_status === 'completed' &&
     props.session.recording_status === 'completed'
 )
+
+const meetingStatus = computed(() => {
+  var post_meeting_status: any
+
+  try {
+    post_meeting_status = JSON.parse(props.session?.pmi_status || '{}')
+  } catch (err) {
+    // 
+  }
+
+  return post_meeting_status?.standard_report || props.session.pmi_status
+})
+
 
 function handleViewRecording() {
   if (isSessionComplete.value) {

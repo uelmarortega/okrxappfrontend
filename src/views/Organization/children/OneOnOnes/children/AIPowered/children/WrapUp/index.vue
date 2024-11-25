@@ -55,13 +55,10 @@
         </div>
 
         <!-- Template selection available for leader only -->
-        <TemplateSelection v-if="isLeaderRole && session.post_meeting_template == null" :one-on-one="oneOnOne" :session="session" />
+        <TemplateSelection v-if="isLeaderRole && session.post_meeting_template == null" :one-on-one="oneOnOne"
+          :session="session" />
 
-        <PerfectScrollbar
-          v-else-if="postMeetingStatus == 'completed'"
-          ref="scrollable"
-          class="!absolute h-full w-full"
-        >
+        <PerfectScrollbar v-else-if="postMeetingStatus == 'completed'" ref="scrollable" class="!absolute h-full w-full">
           <div class="p-4">
             <div class="border-b pb-5">
               <div class="flex items-center text-md mb-2">
@@ -97,13 +94,25 @@
                   </div>
                 </Button>
               </div>
-              <!-- we use session date here not the 1:1 current date -->
-              <span class="text-primary font-semibold text-base bg-blue-100 p-1 px-2 rounded" v-if="oneOnOne?.schedule">
-                {{
-                  useDateFormatter().formatDate(session?.session_date, 'EEEE, dd MMM yyyy') +
-                  ` | ${timeSlot}`
-                }}
-              </span>
+
+              <div class="flex items-center space-x-2">
+                <!-- we use session date here not the 1:1 current date -->
+                <span class="text-primary font-semibold text-base bg-blue-100 p-1 px-2 rounded"
+                  v-if="oneOnOne?.schedule">
+                  {{
+                    useDateFormatter().formatDate(session?.session_date, 'EEEE, dd MMM yyyy') +
+                    ` | ${timeSlot}`
+                  }}
+                </span>
+
+                <!-- for leaders view only -->
+                <span class="font-semibold text-base p-1 px-2 rounded"
+                  v-if="authOneOnOneUser?.role == OneOnOneUserRole.Leader"
+                  :class="session.post_meeting_template == SessionPostMeetingTemplate.Urgent ? 'text-danger bg-red-100' : 'text-warning bg-yellow-100'">
+                  {{ session.post_meeting_template == SessionPostMeetingTemplate.Urgent ? 'Urgent Report' :
+                    'Standard/Regular Report' }}
+                </span>
+              </div>
             </div>
 
             <div id="exportPdf">
@@ -252,7 +261,7 @@ const postMeetingStatus = computed(() => {
 
   try {
     post_meeting_status = JSON.parse(props.session.pmi_status || '{}')
-  } catch(err) {
+  } catch (err) {
     // 
   }
 
