@@ -41,7 +41,7 @@
     </ol>
 
     <div v-else class="bg-gray-200 p-3 rounded text-center text-gray-500">
-      No Areas for Improvement Available
+      No Actions Taken Available
     </div>
   </div>
 </template>
