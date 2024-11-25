@@ -41,7 +41,8 @@
 
         <!-- Coaching Log -->
         <CoachingLogOverview v-show="view == 'Coaching Log'" :one-on-one="oneOnOne" :ai-insights="aiInsights"
-          :session="session" :oneOnOneUser="authOneOnOneUser" />
+          :session="session" :oneOnOneUser="authOneOnOneUser"
+          v-if="(authOneOnOneUser?.role === OneOnOneUserRole.Leader || usePermission().isAdmin()) && authOneOnOneUser?.role !== OneOnOneUserRole.Member" />
 
       </div>
     </div>

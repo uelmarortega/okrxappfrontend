@@ -22,11 +22,11 @@
       :oneOnOneUser="authOneOnOneUser" />
 
     <!-- Suggested Discussion Topics & Questions.-->
-    <SuggestedDiscussionTopics class="border-b py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
+    <SuggestedDiscussionTopics class="py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
       :oneOnOneUser="authOneOnOneUser" />
 
     <!-- Coaching Log Overview -->
-    <CoachingLogOverview class="py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
+    <CoachingLogOverview class="border-t" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
       :oneOnOneUser="authOneOnOneUser"
       v-if="(authOneOnOneUser?.role === OneOnOneUserRole.Leader || usePermission().isAdmin()) && authOneOnOneUser?.role !== OneOnOneUserRole.Member" />
   </div>

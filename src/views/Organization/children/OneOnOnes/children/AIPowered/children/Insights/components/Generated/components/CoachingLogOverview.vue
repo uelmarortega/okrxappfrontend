@@ -10,7 +10,7 @@
       </div>
 
       <!-- Edit and Action Buttons -->
-      <!-- <div>
+      <div v-if="oneOnOneUser && hasData">
         <Button v-if="!isEditing" @click="startEditing" size="xs" color="light" class="rounded-md">
           <Fa :icon="['fal', 'pen']" class="mr-1"></Fa> Edit
         </Button>
@@ -23,30 +23,44 @@
             </span>
           </Button>
         </div>
-      </div> -->
-
+      </div>
     </div>
 
-    <!-- Content Display or Edit Mode -->
-    <!-- <div v-if="isEditing" class="text-base">
-      <Textarea rows="2" debounce="500" v-model="form.content" autoResize />
+
+    <!-- Render Key Insights based on User Role -->
+    <ol class="list-disc mt-1 mb-5 text-base" v-if="hasData">
+      <!-- Display 'Strengths' and 'Opportunities' for Members -->
+      <div class="mb-3" v-for="sectionKey in ['challenges', 'coach_feedback_and_strategies', 'recommended_next_steps']"
+        :key="sectionKey">
+        <div class="font-bold">{{ capitalize(sectionKey) }}:</div>
+        <ol class="list-disc pl-10" v-if="!isEditing">
+          <li v-for="(item, index) in coachingLogInsight[sectionKey]" :key="index" class="text-base">
+            {{ item }}
+          </li>
+        </ol>
+        <ol class="list-disc pl-10" v-else>
+          <li v-for="(topic, index) in form.content[sectionKey]" :key="index" class="text-base">
+            <Textarea :key="index" v-model="form.content[sectionKey][index]" rows="1" class="mt-1" />
+          </li>
+        </ol>
+      </div>
+    </ol>
+
+    <div v-else class="bg-gray-200 p-3 rounded text-center text-gray-500">
+      No Coaching Log Overview Available
     </div>
-    <div v-else class="text-base">
-      {{ aiInsight?.content }}
-    </div> -->
 
   </div>
 </template>
 <script lang="ts" setup>
 // npm dependencies
-import { ref, type PropType, onMounted, type Ref, onActivated } from 'vue'
-// import { Button, Spinner } from 'flowbite-vue';
+import { ref, computed, type PropType, onMounted, type Ref, onActivated } from 'vue'
+import { Button, Spinner } from 'flowbite-vue';
 import { useRoute } from 'vue-router'
 import { format } from 'date-fns'
 
 // enums
-// import AiInsightType from '@/enum/modules/ai/AiInsightType';
-// import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole';
+import AiInsightType from '@/enum/modules/ai/AiInsightType';
 
 // enums
 import Model from '@/enum/modules/Model'
@@ -62,7 +76,7 @@ import { aiInsightStore } from '@/stores/ai/ai_insight';
 import { sessionStore } from '@/stores/session/session'
 
 // common components
-// import Textarea from '@/components/atomic-design/atoms/Textarea.vue';
+import Textarea from '@/components/atomic-design/atoms/Textarea.vue';
 
 const props = defineProps({
   oneOnOne: {
@@ -73,59 +87,106 @@ const props = defineProps({
     type: Array as PropType<AiInsight[]>,
     required: true
   },
+  session: {
+    type: Object as PropType<Session>,
+    required: true
+  },
   oneOnOneUser: {
     type: Object as PropType<OneOnOneUser>
   }
 });
 
 const route = useRoute()
-// const isEditing = ref(false);
-// const isSaving = ref(false);
-// const form = ref<Form>(
-//   new Form({
-//     content: null
-//   })
-// )
-// const originalContent = ref('');
+
+const aiInsight = computed(() => props.aiInsights.find((i) => i.type == AiInsightType.CoachingLogOverview))
+
+const form = ref<Form>(
+  new Form({
+    content: {
+      challenges: [],
+      coach_feedback_and_strategies: [],
+      recommended_next_steps: [],
+    }
+  })
+)
+
+const originalContent = ref({
+  challenges: [],
+  coach_feedback_and_strategies: [],
+  recommended_next_steps: [],
+});
 
 
-// const aiInsight = computed(() => {
-//   if (props.oneOnOneUser?.role === OneOnOneUserRole.Member) {
-//     return props.aiInsights.find(i => i.type === AiInsightType.MemberOverview);
-//   } else {
-//     return props.aiInsights.find(i => i.type === AiInsightType.LeaderOverView);
-//   }
-// });
-// const isChanged = computed(() => form.value.content !== originalContent.value);
+const isEditing = ref(false);
+const isSaving = ref(false);
 
-// function startEditing() {
-//   if (aiInsight.value) {
-//     // Make sure to load the data when editing starts
-//     form.value.content = aiInsight.value.content;
-//     originalContent.value = aiInsight.value.content;
-//   }
-//   isEditing.value = true;
-// }
+const isChanged = computed(() => {
+  return JSON.stringify(form.value.content) !== JSON.stringify(originalContent.value);
+});
 
-// function cancelEdit() {
-//   form.value.content = originalContent.value; // Revert to original content
-//   isEditing.value = false;
-// }
+const coachingLogInsight = computed(() => {
+  // Check if aiInsight.value and its content exist, else return an empty object
+  const content = aiInsight.value?.content;
+  if (!content) {
+    return {}; // Return an empty object if no record exists
+  }
+  try {
+    return JSON.parse(content); // Parse content if it exists
+  } catch (e) {
+    console.error('Error parsing content:', e);
+    return {}; // Return an empty object if parsing fails
+  }
+});
 
-// function saveEdit() {
-//   if (aiInsight.value) {
-//     isSaving.value = true
-//     aiInsightStore().patch(aiInsight.value.ai_insight_id, form.value)
-//       .then(() => {
-//         originalContent.value = form.value.content;
+const hasData = computed(() => {
+  const data = coachingLogInsight.value;
+  return data && (Array.isArray(data) ? data.length > 0 : typeof data === 'object' ? Object.keys(data).length > 0 : false);
+});
 
-//         setTimeout(() => {
-//           isEditing.value = false;
-//           isSaving.value = false
-//         }, 500);
-//       });
-//   }
-// }
+
+function capitalize(str: string) {
+  return str
+    .split('_')
+    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
+}
+
+function startEditing() {
+  if (aiInsight.value) {
+    const content = JSON.parse(aiInsight.value?.content || '') || {};
+    form.value.content = { ...content };  // Deep copy to form for editing
+    originalContent.value = JSON.parse(JSON.stringify(content)); // Store original for cancel/revert
+  }
+  isEditing.value = true;
+}
+
+function cancelEdit() {
+  form.value.content = JSON.parse(aiInsight.value?.content || '{}');
+  isEditing.value = false;
+}
+
+function saveEdit() {
+  if (isChanged.value && aiInsight.value) {
+    isSaving.value = true;
+
+    const contentString = JSON.stringify(form.value.content)
+    //re-init form due to stringify
+    const concatenation = ref<Form>(
+      new Form({
+        content: contentString
+      })
+    )
+    aiInsightStore().patch(aiInsight.value.ai_insight_id, concatenation.value)
+      .then(() => {
+        originalContent.value = { ...form.value.content };
+
+        setTimeout(() => {
+          isEditing.value = false;
+          isSaving.value = false
+        }, 500);
+      });
+  }
+}
 
 
 const currentDate = ref(format(new Date(), 'y-LL-dd'))
