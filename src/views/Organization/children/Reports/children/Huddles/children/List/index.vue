@@ -101,7 +101,7 @@
         </div>
       </PerfectScrollbar>
 
-      <PerfectScrollbar class="right-panel bg-white" :class="{ 'border border-t mr-7': isShowRightPanel }"
+      <PerfectScrollbar class="right-panel bg-white mt-[4.5rem]" :class="{ 'border border-t mr-7': isShowRightPanel }"
         :style="`left: ${isShowRightPanel ? mainContentWidth + 'px' : '100%'};`">
         <div class="px-4 py-3">
           <div class="flex header">
