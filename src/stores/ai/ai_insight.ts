@@ -9,6 +9,7 @@ import useCrud from '@/composables/pinia/useCrud'
 import type { AiInsight } from '@/types/AI/AiInsight'
 import { authStore } from '../auth'
 import { sessionStore } from '../session/session'
+import type AiInsightType from '@/enum/modules/ai/AiInsightType'
 
 export const aiInsightStore = defineStore('ai_insight', () => {
   const crud = useCrud({
@@ -36,6 +37,28 @@ export const aiInsightStore = defineStore('ai_insight', () => {
         .post(`${import.meta.env.VITE_BACKEND_URL}/api/ai_insights/generate`)
         .then(({ data: { data } }: any) => {
           crud.merge(data)
+
+          resolve(data)
+        })
+        .catch(reject)
+    })
+  }
+
+  function generateAiInsight(
+    ai_insightable_id: number,
+    ai_insightable_type: string,
+    type: AiInsightType
+  ) {
+    return new Promise((resolve, reject) => {
+      const form = new Form({
+        ai_insightable_id,
+        ai_insightable_type,
+        type
+      })
+      form
+        .post(`${import.meta.env.VITE_BACKEND_URL}/api/ai_insights/generate_insight`)
+        .then(({ data: { data } }: any) => {
+          crud.insert(data)
 
           resolve(data)
         })
@@ -105,6 +128,7 @@ export const aiInsightStore = defineStore('ai_insight', () => {
     ...crud,
     entries: crud.entries as Ref<AiInsight[]>,
     generateAiInsights,
+    generateAiInsight,
     regenerateFocusAreaAiInsights,
     generatePostMeetingInsightUsingUrgentTemplate,
     listen

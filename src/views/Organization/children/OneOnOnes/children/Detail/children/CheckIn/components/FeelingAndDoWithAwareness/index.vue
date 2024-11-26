@@ -8,6 +8,8 @@
     </div>
     <Textarea rows="5" debounce="500" @change="handleChange" inputClass="text-sm" v-model="model"
       emitChangeOnModelUpdate autoResize />
+
+    <TeamMemberEmotionalStateCoaching v-if="isAICoachingShown" :session="session" />
   </div>
 </template>
 <script setup lang="ts">
@@ -25,11 +27,15 @@ import Textarea from '@/components/atomic-design/atoms/Textarea.vue'
 
 // relative components
 import MemberMood from './components/MemberMood.vue'
+import TeamMemberEmotionalStateCoaching from '../Coaching/TeamMemberEmotionalStateCoaching.vue'
 
 const props = defineProps({
   session: {
     type: Object as PropType<Session>,
     required: true
+  },
+  isAICoachingShown: {
+    type: Boolean
   }
 })
 

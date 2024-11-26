@@ -6,6 +6,8 @@
         <Input @change="addTopWin($event.target.value, 2)" inputClass="text-sm" v-model="wins.second"/>
         <Input @change="addTopWin($event.target.value, 3)" inputClass="text-sm" v-model="wins.third"/>
     </div>
+
+    <TopWinsCoaching v-if="isAICoachingShown" :session="session" />
   </div>
 </template>
 <script setup lang="ts">
@@ -21,10 +23,16 @@ import type { Session } from '@/types/Session/Session'
 //store
 import { sessionStore } from '@/stores/session/session'
 
+// relative components
+import TopWinsCoaching from './Coaching/TopWinsCoaching.vue'
+
 const props = defineProps({
   session: {
     type: Object as PropType<Session>,
     required: true
+  },
+  isAICoachingShown: {
+    type: Boolean
   }
 })
 
