@@ -186,7 +186,7 @@ const query = ref({
   frequencies: null,
   statuses: null,
 
-  session_date_range: {
+  date_filter: {
     from: null,
     to: null,
   },
@@ -194,22 +194,6 @@ const query = ref({
   role: null,
   order_by: null,
   order_direction: 'ASC',
-  eager_loads: [
-    'limitedHuddleUsers.user.profile',
-    'department',
-    'schedule',
-    'huddleClient',
-    'huddleClient.organization',
-    'latestSession',
-    'authHuddleUser',
-  ],
-  eager_load_counts: [
-    'huddleUsers',
-    'presentAttendances',
-    'absentAttendances',
-    'vacationLeaveAttendances',
-    'sickLeaveAttendances',
-  ],
 })
 
 const huddleMembers = computed(() => {
