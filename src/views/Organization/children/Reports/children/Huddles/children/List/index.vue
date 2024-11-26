@@ -236,7 +236,11 @@ function setInitialRightPanelWidth() {
 function fetchHuddleUserReports(huddle: any) {
   isLoading.value = true
   members.value = null
-  huddleStore().fetchHuddleUserReports({ huddle_id: huddle?.huddle_id, eager_loads: ["user.profile"] }).then((data: any) => {
+  huddleStore().fetchHuddleUserReports({ 
+    huddle_id: huddle?.huddle_id,
+    date_filter: query.value.date_filter, 
+    eager_loads: ["user.profile"] 
+  }).then((data: any) => {
     members.value = data
     isLoading.value = false
   })
