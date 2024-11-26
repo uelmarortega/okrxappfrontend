@@ -14,12 +14,13 @@
     </div>
 
     <!-- items -->
-    <div class="py-3">
+    <div class="mt-3">
       <Item :item="item" v-for="item in topChallenges" :key="item.id" @updated="handleUpdated"
         @removed="handleRemoved" />
 
       <AddItem :session="session" :topChallenges="topChallenges" />
     </div>
+    <TopChallengesAndOpportunitiesCoaching v-if="isAICoachingShown" :session="session" />
   </div>
 </template>
 <script setup lang="ts">
@@ -38,12 +39,16 @@ import { sessionStore } from '@/stores/session/session';
 // relative components
 import Item from './components/Item.vue'
 import AddItem from './components/AddItem.vue'
+import TopChallengesAndOpportunitiesCoaching from '../Coaching/TopChallengesAndOpportunitiesCoaching.vue';
 
 const props = defineProps({
   session: {
     type: Object as PropType<Session>,
     required: true
-  }
+  },
+  isAICoachingShown: {
+    type: Boolean
+  },
 })
 
 // refs
