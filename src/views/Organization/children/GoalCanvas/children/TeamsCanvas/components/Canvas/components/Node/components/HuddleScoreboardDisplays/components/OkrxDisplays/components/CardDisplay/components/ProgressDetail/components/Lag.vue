@@ -76,9 +76,8 @@ const progressPercentage = computed(() => useOkrxProgress().getProgressPercentag
 
 const tolerance = computed(() =>
   useOkrxTolerance().getTolerance(
-    toleranceParams.value.start_value,
+    props.okrx,
     props.okrx.current_value,
-    toleranceParams.value.target_value,
     currentTargetValue.value
   )
 )

@@ -96,9 +96,8 @@ const okrxEntryData = computed(() => {
       parseISO(entry.date)
     )
     const tolerance = useOkrxTolerance().getTolerance(
-      tolerance_params.start_value,
+      props.okrx,
       entry.value,
-      props.okrx.target_value,
       tolerance_params.current_target_value
     )
     const color = useOkrxTolerance().getToleranceClasses(
