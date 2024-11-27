@@ -40,8 +40,8 @@
           :ai-insights="aiInsights" :session="session" :oneOnOneUser="authOneOnOneUser" />
 
         <!-- Coaching Log -->
-        <CoachingLogOverview v-show="view == 'Coaching Log'" :one-on-one="oneOnOne" :ai-insights="aiInsights"
-          :session="session" :oneOnOneUser="authOneOnOneUser"
+        <CoachingLogOverview v-show="view == 'Coaching Log'" :one-on-one="oneOnOne" :session="session"
+          :oneOnOneUser="authOneOnOneUser"
           v-if="(authOneOnOneUser?.role === OneOnOneUserRole.Leader || usePermission().isAdmin()) && authOneOnOneUser?.role !== OneOnOneUserRole.Member" />
 
       </div>
