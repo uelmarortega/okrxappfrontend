@@ -13,7 +13,7 @@
           Team Member Check-in
         </div>
         <div class="ml-auto">
-          <AICoachBtn :session="session" />
+          <AICoachBtn :session="session" :authOneOnOneUser="authOneOnOneUser" />
         </div>
       </div>
 
@@ -83,6 +83,7 @@ import FeelingAndDoWithAwareness from './components/FeelingAndDoWithAwareness/in
 import TopChallenges from './components/TopChallenges/index.vue'
 import WordBarometerCoaching from './components/Coaching/WordBarometerCoaching.vue'
 import AICoachBtn from './components/AICoachBtn.vue'
+import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
 
 const props = defineProps({
   oneOnOne: {
@@ -91,6 +92,9 @@ const props = defineProps({
   },
   session: {
     type: Object as PropType<Session>
+  },
+  authOneOnOneUser: {
+    type: Object as PropType<OneOnOneUser>
   },
   isExport: {
     type: Boolean
