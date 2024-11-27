@@ -26,8 +26,7 @@
       :oneOnOneUser="authOneOnOneUser" />
 
     <!-- Coaching Log Overview -->
-    <CoachingLogOverview class="border-t" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
-      :oneOnOneUser="authOneOnOneUser"
+    <CoachingLogOverview class="border-t" :one-on-one="oneOnOne" :session="session" :oneOnOneUser="authOneOnOneUser"
       v-if="(authOneOnOneUser?.role === OneOnOneUserRole.Leader || usePermission().isAdmin()) && authOneOnOneUser?.role !== OneOnOneUserRole.Member" />
   </div>
   <LoaderPlaceholder v-else />

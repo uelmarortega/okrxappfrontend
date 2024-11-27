@@ -60,9 +60,6 @@ import { useRoute } from 'vue-router'
 import { format } from 'date-fns'
 
 // enums
-import AiInsightType from '@/enum/modules/ai/AiInsightType';
-
-// enums
 import Model from '@/enum/modules/Model'
 
 // types
@@ -83,10 +80,6 @@ const props = defineProps({
     type: Object as PropType<OneOnOne>,
     required: true
   },
-  aiInsights: {
-    type: Array as PropType<AiInsight[]>,
-    required: true
-  },
   session: {
     type: Object as PropType<Session>,
     required: true
@@ -98,7 +91,8 @@ const props = defineProps({
 
 const route = useRoute()
 
-const aiInsight = computed(() => props.aiInsights.find((i) => i.type == AiInsightType.CoachingLogOverview))
+// specific selection for coaching log based from prevSession eagerload
+const aiInsight = computed(() => prevSession.value?.coaching_log?.ai_insights[0])
 
 const form = ref<Form>(
   new Form({
