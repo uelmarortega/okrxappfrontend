@@ -57,7 +57,6 @@ const isViewable = computed(() => {
 async function fetch() {
   await oneOnOneStore()
     .find(route.params.one_on_one_id.toString(), {
-      include_next_schedule: true,
       eager_loads: [
         'oneOnOneUsers',
         'oneOnOneUsers.user',
