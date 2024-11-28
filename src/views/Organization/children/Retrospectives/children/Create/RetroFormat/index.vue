@@ -2,12 +2,13 @@
   <Create :form="form" v-if="form.is_using_custom_format" />
 
   <div v-else>
-    <h6 class="font-normal text-gray-900 leading-normal">Retro Format</h6>
-    <h6 class="font-normal text-gray-600 leading-normal mb-4">
+    <h6 v-if="!hideHeader" class="font-normal text-gray-900 leading-normal">Retro Format</h6>
+    <h6 v-if="!hideHeader" class="font-normal text-gray-600 leading-normal mb-4">
       Enjoy our ready-to-use retrospective formats.
     </h6>
     <div class="space-y-4">
       <div
+        v-if="!disableCustomFormat"
         class="flex items-center rounded-md border border-gray-300 cursor-pointer"
         @click="form.is_using_custom_format = true"
       >
@@ -77,7 +78,13 @@ const props = defineProps({
   form: {
     type: Object,
     required: true
-  }
+  },
+  hideHeader: {
+    type: Boolean,
+  },
+  disableCustomFormat: {
+    type: Boolean
+  },
 })
 
 function selectRetroFormat(name: string) {

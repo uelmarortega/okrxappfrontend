@@ -47,7 +47,6 @@ import type { HuddleUser } from '@/types/Huddle/HuddleUser'
 
 // enums
 import OkrxDisplayType from '@/enum/modules/okrx/OkrxDisplayType'
-import HuddleUserRole from '@/enum/modules/huddle/HuddleUserRole'
 
 // store
 import { goalCanvasStore } from '@/stores/huddle/goal_canvas'
@@ -55,13 +54,7 @@ import { goalCanvasStore } from '@/stores/huddle/goal_canvas'
 const modal = ref()
 const huddle = ref<Huddle>()
 const selectedTeamMember = ref<HuddleUser | null>(null)
-const teamMembers = computed(() => {
-  return huddle.value?.huddle_users.filter((i: HuddleUser) => {
-    if ([HuddleUserRole.Leader, HuddleUserRole.SecondaryLeader].includes(i.role)) {
-      return i
-    }
-  })
-})
+const teamMembers = computed(() => huddle.value?.huddle_users)
 
 function show() {
   if (modal.value) {

@@ -1,34 +1,89 @@
 <template>
-  <div v-if="editor" class="flex flex-col relative" :class="{ 'ring-2 ring-blue-300 shadow-sm': isFocused }">
+  <div
+    v-if="editor"
+    class="flex flex-col relative"
+    :class="{ 'ring-2 ring-blue-300 shadow-sm': isFocused }"
+  >
     <bubble-menu :editor="editor" :tippy-options="{ duration: 100 }" v-if="editor">
       <div class="flex gap-x-5 border-gray-400 ml-2">
-        <button :class="{ '!text-primary': editor.isActive('bold') }" class="text-white hover:text-gray-400"
-          @click.prevent="editor.chain().focus().toggleBold().run()">
+        <button
+          :class="{ '!text-primary': editor.isActive('bold') }"
+          class="text-white hover:text-gray-400"
+          @click.prevent="editor.chain().focus().toggleBold().run()"
+        >
           <Fa :icon="['fas', 'b']" />
         </button>
-        <button :class="{ '!text-primary': editor.isActive('italic') }" class="text-white hover:text-gray-400"
-          @click.prevent="editor.chain().focus().toggleItalic().run()">
+        <button
+          :class="{ '!text-primary': editor.isActive('italic') }"
+          class="text-white hover:text-gray-400"
+          @click.prevent="editor.chain().focus().toggleItalic().run()"
+        >
           <Fa :icon="['fas', 'italic']" />
         </button>
-        <button :class="{ '!text-primary': editor.isActive('underline') }" class="text-white hover:text-gray-400"
-          @click.prevent="editor.chain().focus().toggleUnderline().run()">
+        <button
+          :class="{ '!text-primary': editor.isActive('underline') }"
+          class="text-white hover:text-gray-400"
+          @click.prevent="editor.chain().focus().toggleUnderline().run()"
+        >
           <Fa :icon="['fas', 'underline']" />
         </button>
-        <button :class="{ '!text-primary': editor.isActive('strike') }" class="text-white hover:text-gray-400"
-          @click.prevent="editor.chain().focus().toggleStrike().run()">
+        <button
+          :class="{ '!text-primary': editor.isActive('strike') }"
+          class="text-white hover:text-gray-400"
+          @click.prevent="editor.chain().focus().toggleStrike().run()"
+        >
           <Fa :icon="['fas', 'strikethrough']" />
         </button>
-        <button :class="{ '!text-primary': editor.isActive('code') }" class="text-white hover:text-gray-400"
-          @click.prevent="editor.chain().focus().toggleCode().run()">
+        <button
+          :class="{ '!text-primary': editor.isActive('code') }"
+          class="text-white hover:text-gray-400"
+          @click.prevent="editor.chain().focus().toggleCode().run()"
+        >
           <Fa :icon="['fas', 'code']" />
         </button>
-        <button :class="{ '!text-primary': editor.isActive('link') }" class="text-white hover:text-gray-400"
-          @click.prevent="toggleLink">
+        <Dropdown align="center">
+          <template #trigger>
+            <button
+              :class="{ '!text-primary': editor.isActive('code') }"
+              class="text-white hover:text-gray-400"
+            >
+              <Fa :icon="['fas', 'a']" />
+
+              <div class="h-1 border" :style="{ background: editor.getAttributes('textStyle').color }"></div>
+            </button>
+          </template>
+
+          <template #content>
+            <div class="grid grid-cols-7 gap-2 p-3 max-w-xs">
+              <div
+                v-for="(color, index) in colors"
+                :key="index"
+                :style="{ backgroundColor: color }"
+                class="w-5 h-5 rounded cursor-pointer border relative"
+                @click="editor.chain().focus().setColor(color).run()"
+              >
+                <div class="absolute-center">
+                  {{ editor.getAttributes('textStyle').color === color ? '✓' : '' }}
+                </div>
+              </div>
+            </div>
+          </template>
+        </Dropdown>
+        <button
+          :class="{ '!text-primary': editor.isActive('link') }"
+          class="text-white hover:text-gray-400"
+          @click.prevent="toggleLink"
+        >
           <Fa :icon="['fal', 'link']" />
         </button>
       </div>
     </bubble-menu>
-    <EditorContent ref="editorContent" :editor="editor" class="text-[14px] grow" style="word-break: break-word" />
+    <EditorContent
+      ref="editorContent"
+      :editor="editor"
+      class="text-[14px] grow"
+      style="word-break: break-word"
+    />
 
     <div v-if="disabled" class="absolute w-full h-full z-30">
       <!-- focuses here when editor is disabled -->
@@ -43,9 +98,10 @@
 </template>
 
 <script setup lang="ts">
+// npm dependencies
 import { onBeforeUnmount, watch, onMounted, ref } from 'vue'
 import { BubbleMenu, Editor, EditorContent } from '@tiptap/vue-3'
-import Image from '@tiptap/extension-image';
+import Image from '@tiptap/extension-image'
 import TextStyle from '@tiptap/extension-text-style'
 import { StarterKit } from '@tiptap/starter-kit'
 import { Underline } from '@tiptap/extension-underline'
@@ -53,12 +109,18 @@ import { Placeholder } from '@tiptap/extension-placeholder'
 import { TextAlign } from '@tiptap/extension-text-align'
 import { Link } from '@tiptap/extension-link'
 import { initFlowbite } from 'flowbite'
+import { Color } from '@tiptap/extension-color'
+
+// libs
 import CustomKeyDownHandler from '@/lib/Tiptap/extensions/CustomKeyDownHandler'
-import handleDrop from '@/lib/Tiptap/HandleDrop';
-import handlePaste from '@/lib/Tiptap/HandlePaste';
-import ImageResize from 'tiptap-extension-resize-image';
+import handleDrop from '@/lib/Tiptap/HandleDrop'
+import handlePaste from '@/lib/Tiptap/HandlePaste'
+import ImageResize from 'tiptap-extension-resize-image'
 import PlaceholderPlugin from '@/lib/Tiptap/plugins/PlaceholderPlugin'
 import handleUpload from '@/lib/Tiptap/HandleUpload'
+
+// common components
+import Dropdown from '@/components/atomic-design/atoms/Dropdown.vue'
 
 const emits = defineEmits(['update:modelValue', 'focus', 'blur'])
 const props = defineProps({
@@ -71,14 +133,43 @@ const props = defineProps({
     default: 'Start typing or adding content...'
   },
   disabled: {
-    type: Boolean,
-  },
+    type: Boolean
+  }
 })
 
 // states
 const isFocused = ref(false)
 const editor = ref<Editor>()
 const disableButton = ref<HTMLButtonElement>()
+
+// computed
+const colors = [
+  // Row 1
+  '#1f2937',
+  '#0055cc',
+  '#206a83',
+  '#216e4e',
+  '#e56910',
+  '#ae2e24',
+  // Row 2
+  '#5e4db2',
+  '#758195',
+  '#1d7afc',
+  '#2898bd',
+  '#22a06b',
+  '#fea362',
+  // Row 3
+  '#c9372c',
+  '#8270db',
+  '#ffffff',
+  '#cce0ff',
+  '#c6edfb',
+  '#baf3db',
+
+  '#f8e6a0',
+  '#ffd5d2',
+  '#dfd8fd',
+]
 
 watch(
   () => props.modelValue,
@@ -113,11 +204,12 @@ onMounted(() => {
   editor.value = new Editor({
     content: props.modelValue,
     extensions: [
+      Color,
       CustomKeyDownHandler,
       StarterKit,
       Underline,
       ImageResize,
-      Image.configure({ inline: true, allowBase64: true, }),
+      Image.configure({ inline: true, allowBase64: true }),
       TextStyle,
       TextAlign.configure({
         types: ['heading', 'paragraph']
@@ -149,8 +241,9 @@ onMounted(() => {
     },
     editorProps: {
       handleDrop: handleDrop,
-      handlePaste: (view: any, event: any, slice: any) => handlePaste(view, event, slice, placeholderPlugin),
-    },
+      handlePaste: (view: any, event: any, slice: any) =>
+        handlePaste(view, event, slice, placeholderPlugin)
+    }
   })
 
   editor.value.registerPlugin(placeholderPlugin)
@@ -160,100 +253,21 @@ onBeforeUnmount(() => {
   editor.value?.destroy()
 })
 
-watch(() => disableButton.value, () => {
-  if (disableButton.value) {
-    disableButton.value.focus()
+watch(
+  () => disableButton.value,
+  () => {
+    if (disableButton.value) {
+      disableButton.value.focus()
+    }
   }
-})
+)
 
 function onImageUpload(imageInput: any) {
-  handleUpload(editor.value?.view,imageInput)
-
+  handleUpload(editor.value?.view, imageInput)
 }
-
-
 
 defineExpose({
   focus,
   onImageUpload
 })
 </script>
-<style lang="scss">
-.ProseMirror {
-  height: 100%;
-  padding: 1rem;
-
-  p.is-editor-empty:first-child::before {
-    content: attr(data-placeholder);
-    float: left;
-    color: var(--gray-300);
-    pointer-events: none;
-    height: 0;
-  }
-
-  li {
-    margin: 0;
-  }
-
-  li>p {
-    margin: 0;
-  }
-
-  ul,
-  ol {
-    list-style: revert;
-    padding-left: 1rem;
-  }
-
-  a {
-    color: #1560f6 !important;
-
-    &:hover {
-      text-decoration: underline !important;
-    }
-  }
-}
-
-.ProseMirror:focus {
-  outline: none;
-}
-
-h1 {
-  font-size: 1.875rem;
-}
-
-h2 {
-  font-size: 1.5rem;
-}
-
-h3 {
-  font-size: 1.25rem;
-}
-
-h4 {
-  font-size: 1.125rem;
-}
-
-h5 {
-  font-size: 1rem;
-}
-
-
-@keyframes progress-bar {
-  0% {
-    width: 0;
-  }
-}
-
-.progress-bar {
-  width: 100%;
-  border-radius: 9999px;
-  height: 2.5rem;
-
-  &__inner {
-    height: 100%;
-    border-radius: 9999px;
-    animation: progress-bar .5s ease-in-out;
-  }
-}
-</style>

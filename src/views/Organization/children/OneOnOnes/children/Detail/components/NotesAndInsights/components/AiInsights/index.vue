@@ -135,6 +135,7 @@ function fetch() {
     params: {
       ai_insightable_id: props.session?.session_id,
       ai_insightable_type: 'session',
+      not_paginated: true,
     },
   })
     .then(() => {

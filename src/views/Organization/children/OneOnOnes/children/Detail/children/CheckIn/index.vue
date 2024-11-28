@@ -1,8 +1,21 @@
 <template>
-  <div class="p-4 pb-[100px]" :class="{ '!pr-[1.8rem]': route.name == 'one_on_one.ai_powered.insights' }">
+  <div
+    class="p-4 pb-[100px]"
+    :class="{ '!pr-[1.8rem]': route.name == 'one_on_one.ai_powered.insights' }"
+  >
     <div class="container" v-if="session">
-      <div class="mb-5" :class="route.name == 'one_on_one.ai_powered.insights' ? 'text-md' : 'text-lg font-semibold'">
-        Team Member Check-in</div>
+      <div class="mb-5 flex">
+        <div
+          :class="
+            route.name == 'one_on_one.ai_powered.insights' ? 'text-md' : 'text-lg font-semibold'
+          "
+        >
+          Team Member Check-in
+        </div>
+        <div class="ml-auto">
+          <AICoachBtn :session="session" :authOneOnOneUser="authOneOnOneUser" />
+        </div>
+      </div>
 
       <div class="mb-5">
         <div class="mb-2">Two-word Barometer</div>
@@ -14,8 +27,9 @@
             <PowerWord :session="session" />
           </div>
         </div>
+        <WordBarometerCoaching v-if="isAICoachingShown" :session="session" />
       </div>
-      <Top3Wins class="mb-5" :session="session" />
+      <Top3Wins class="mb-5" :session="session" :isAICoachingShown="isAICoachingShown" />
       <div v-if="showOldCheckIn">
         <MemberFeeling class="mb-5" :session="session" />
         <MemberMood class="mb-5" :session="session" />
@@ -23,8 +37,8 @@
         <LeaderHelp class="mb-5" :session="session" />
       </div>
       <div v-else>
-        <FeelingAndDoWithAwareness class="mb-5" :session="session" />
-        <TopChallenges class="mb-5" :session="session" />
+        <FeelingAndDoWithAwareness class="mb-5" :isAICoachingShown="isAICoachingShown" :session="session" />
+        <TopChallenges class="mb-5" :isAICoachingShown="isAICoachingShown" :session="session" />
       </div>
     </div>
     <div v-else class="text-center" :class="{ 'absolute-center': !isExport }">
@@ -53,6 +67,9 @@ import { useRoute } from 'vue-router'
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 import type { Session } from '@/types/Session/Session'
 
+// stores
+import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
+
 // relative components
 import CreateSession from '../../components/CreateSession.vue'
 import ReleaseWord from './components/ReleaseWord.vue'
@@ -64,6 +81,9 @@ import LeaderHelp from './components/LeaderHelp.vue'
 import Top3Wins from './components/Top3Wins.vue'
 import FeelingAndDoWithAwareness from './components/FeelingAndDoWithAwareness/index.vue'
 import TopChallenges from './components/TopChallenges/index.vue'
+import WordBarometerCoaching from './components/Coaching/WordBarometerCoaching.vue'
+import AICoachBtn from './components/AICoachBtn.vue'
+import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
 
 const props = defineProps({
   oneOnOne: {
@@ -71,14 +91,20 @@ const props = defineProps({
     required: true
   },
   session: {
-    type: Object as PropType<Session>,
+    type: Object as PropType<Session>
+  },
+  authOneOnOneUser: {
+    type: Object as PropType<OneOnOneUser>
   },
   isExport: {
     type: Boolean
-  },
+  }
 })
 
 const route = useRoute()
+
+// computed
+const isAICoachingShown = computed(() => oneOnOneStore().isAICoachingShown)
 const showOldCheckIn = computed(() => {
   if (props.session?.session_date) {
     return parseISO(props.session.session_date).getTime() < parseISO('2024-04-26').getTime()

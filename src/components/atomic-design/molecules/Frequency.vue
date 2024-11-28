@@ -5,10 +5,10 @@
       <p class="text-[.875rem] leading-normal text-gray-700 font-normal">Repeat Every</p>
       <div class="flex gap-x-2">
         <div class="w-20">
-          <Select v-model="form.frequency_number" :options="frequencyNumbers" size="sm" />
+          <Select @change="$emit('change')" v-model="form.frequency_number" :options="frequencyNumbers" size="sm" />
         </div>
         <div class="w-26">
-          <Select v-model="form.frequency" :options="frequency" size="sm" />
+          <Select @change="$emit('change')" v-model="form.frequency" :options="frequency" size="sm" />
         </div>
       </div>
       <DaysInput @change="$emit('change')" v-model="form.frequency_days" v-if="form.frequency === 'week'" />

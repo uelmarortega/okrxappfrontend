@@ -11,13 +11,7 @@
             Title Placeholder
           </span>
         </div>
-        <div>
-          <span v-if="formField.description">
-            {{ formField.description }}
-          </span>
-          <span v-else class="text-gray-500">
-            Description Placeholder
-          </span>
+        <div class="tiptap ProseMirror p-0 my-3" v-if="formField.description" v-html="formField.description">
         </div>
       </div>
 

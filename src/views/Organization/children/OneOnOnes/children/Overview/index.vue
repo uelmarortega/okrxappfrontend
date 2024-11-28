@@ -1,6 +1,6 @@
 <template>
   <div v-if="isViewable && oneOnOne" class="h-full flex flex-col">
-    <div class="border-b bg-white flex items-center">
+    <div class="border-b bg-white flex items-center my-[0.03rem]">
       <div class="mr-auto text-lg p-3 font-semibold">
         {{ oneOnOne.name }}
       </div>
@@ -57,7 +57,6 @@ const isViewable = computed(() => {
 async function fetch() {
   await oneOnOneStore()
     .find(route.params.one_on_one_id.toString(), {
-      include_next_schedule: true,
       eager_loads: [
         'oneOnOneUsers',
         'oneOnOneUsers.user',

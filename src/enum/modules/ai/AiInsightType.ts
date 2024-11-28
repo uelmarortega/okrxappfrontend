@@ -13,6 +13,12 @@ enum AiInsightType {
   OkrxOverview = 'okrx-overview',
   CoachingLogOverview = 'coaching-log-overview',
 
+  // Coaching
+  WordBarometerCoaching = 'word-barometer-coaching',
+  TopWinsCoaching = 'top-wins-coaching',
+  TeamMemberEmotionalStateCoaching = 'team-member-emotional-state-coaching',
+  TopChallengesAndOpportunitiesCoaching = 'top-challenges-and-opportunities-coaching',
+
   TopicsDiscussed = 'topics-discussed',
   KeyInsights = 'key-insights',
   OkrxScoreboardInsights = 'okrx-scoreboard-insights',

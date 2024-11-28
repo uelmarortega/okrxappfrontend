@@ -19,6 +19,7 @@ import { retrospectiveTabStore } from './retrospective_tab'
 import useDateNavigation from '@/composables/utils/OneOnOne/useDateNavigation'
 import useReportingDateNavigator from '@/composables/pinia/Reporting/useReportingDateNavigator'
 import useRetrospectiveReporting from '@/composables/pinia/Reporting/useRetrospectiveReporting'
+import Model from '@/enum/modules/Model'
 
 export const retrospectiveStore = defineStore('retrospective', () => {
   const crud = useCrud({
@@ -61,6 +62,9 @@ export const retrospectiveStore = defineStore('retrospective', () => {
       if (retrospective.schedule) {
         scheduleStore().insert(retrospective.schedule)
       }
+      if (retrospective.latest_child) {
+        crud.insert(retrospective.latest_child)
+      }
     }
   })
 
@@ -68,24 +72,57 @@ export const retrospectiveStore = defineStore('retrospective', () => {
    * Listen to Broadcast Channel
    */
   const listen = (retrospective_id: number) => {
-    crud.listen(retrospective_id).then((channel) => {
-      if (!channel.existing) {
-        retrospectiveUserStore().listen(channel.private_channel)
-        retrospectiveTabStore().listen(channel.private_channel)
-        retrospectiveEntryStore().listen(channel.private_channel)
-        retrospectiveActionItemStore().listen(channel.private_channel)
-        useEmojiReactionListener().listen(channel.private_channel)
-      }
+    return new Promise<void>((resolve) => {
+      crud.listen(retrospective_id).then((channel) => {
+        resolve()
+
+        if (!channel.existing) {
+          channel.private_channel.listen('.retrospective.created', (e: { model: any }) => {
+            crud.insert(e.model)
+            sessionStore().listen(e.model.retrospective_id, Model.Retrospective)
+            .then(() => {
+              crud.find(e.model.retrospective_id.toString(), {
+                eager_loads: [
+                  'authRetrospectiveUser'
+                ]
+              })
+            })
+          })
+
+          retrospectiveUserStore().listen(channel.private_channel)
+          retrospectiveTabStore().listen(channel.private_channel)
+          retrospectiveEntryStore().listen(channel.private_channel)
+          retrospectiveActionItemStore().listen(channel.private_channel)
+          useEmojiReactionListener().listen(channel.private_channel)
+        }
+      })
     })
   }
-
   function generateQuestionForm(retrospective_id: number) {
     return new Promise((resolve: any) => {
       axios
-        .post(`${import.meta.env.VITE_BACKEND_URL}/api/retrospectives/${retrospective_id}/generate_question_form`)
+        .post(
+          `${
+            import.meta.env.VITE_BACKEND_URL
+          }/api/retrospectives/${retrospective_id}/generate_question_form`
+        )
         .then(({ data: { data } }) => {
           crud.insert(data)
           resolve()
+        })
+    })
+  }
+  function createChildRetrospective(form: Form) {
+    return new Promise((resolve, reject) => {
+      form
+        .post(`${import.meta.env.VITE_BACKEND_URL}/api/retrospectives/child`)
+        .then(({ data: { data } }: any) => {
+          crud.insert(data)
+
+          resolve(data)
+        })
+        .catch((error: any) => {
+          reject(error)
         })
     })
   }
@@ -93,10 +130,11 @@ export const retrospectiveStore = defineStore('retrospective', () => {
   return {
     ...crud,
     entries: crud.entries as Ref<Retrospective[]>,
+    createChildRetrospective,
     listen,
     generateQuestionForm,
     ...useDateNavigation(),
     ...useReportingDateNavigator(),
-    ...useRetrospectiveReporting(),
+    ...useRetrospectiveReporting()
   }
 })

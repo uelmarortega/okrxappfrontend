@@ -6,6 +6,8 @@
 
     <CreatedScoreboard :activity="activity" v-if="activity.description == 'okrx:created'" />
     <UpdatedScoreboard :activity="activity" v-else-if="activity.description == 'okrx:updated'" />
+    <DuplicateSource :activity="activity" v-else-if="activity.description == 'okrx:duplicate_okrx'" />
+    <DuplicateNew :activity="activity" v-else-if="activity.description == 'okrx:new_duplicated_okrx'" />
 
     <UpdatedStatusScoreboard :activity="activity" v-else-if="activity.description == 'okrx:status_update'" />
     <UpdatedProgressType :activity="activity" v-else-if="activity.description == 'okrx:progress_type_update'" />
@@ -69,6 +71,8 @@ import CumulativeCompute from './components/CumulativeCompute.vue'
 import CreatedWaypoint from './components/CreatedWaypoint.vue'
 import UpdatedWaypoint from './components/UpdatedWaypoint.vue'
 import DeletedWaypoint from './components/DeletedWaypoint.vue'
+import DuplicateSource from './components/DuplicateSource.vue';
+import DuplicateNew from './components/DuplicateNew.vue';
 
 const props = defineProps({
   activity: {

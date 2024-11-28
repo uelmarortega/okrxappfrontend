@@ -1,8 +1,8 @@
 <template>
   <div v-if="isViewable && oneOnOne" class="h-full flex flex-col">
-    <div class="border-b bg-white flex items-center">
+    <div class="border-b bg-white flex items-center my-[0.03rem]">
       <div class="flex-1 flex items-center">
-        <!-- regular routing -->
+        <!-- regular routing -->1
         <div v-if="route.name === 'one_on_one.export_preview'">
           <a :href="`/organization/${authStore()?.current_organization_uuid}/one-on-ones/${oneOnOne.one_on_one_id
             }/main`">
@@ -46,12 +46,12 @@
         <!-- session recorder -->
         <div v-if="currentSession?.status == SessionStatus.Completed"
           :class="{ 'border-l pl-2': authOneOnOneUser?.role == OneOnOneUserRole.Leader }" class="ml-2">
-          <Button v-if="currentSession?.pmi_status == SessionStatus.Completed" outlined @click="viewInsights">
+          <Button v-if="postMeetingStatus == SessionStatus.Completed" outlined @click="viewInsights">
             <Fa class="mr-2" :icon="['fas', 'sparkles']" />
             View Insights
           </Button>
-          <div v-else-if="currentSession?.pmi_status == SessionStatus.InProgress"
-            class="flex mr-2 animate-pulse font-semibold" v-tippy="'AI Insights of this will be available soon!'">
+          <div v-else-if="postMeetingStatus == SessionStatus.InProgress" class="flex mr-2 animate-pulse font-semibold"
+            v-tippy="'AI Insights of this will be available soon!'">
             <LottieAnimation path="/json/ai_powered/ai-icon.json" :customClass="'!w-[1rem] mr-3'" :loop="true"
               :autoplay="true" />
             Generating Insights
@@ -76,7 +76,7 @@
           </div>
           <PerfectScrollbar v-else class="!absolute w-full h-full">
             <router-view :oneOnOne="oneOnOne" :currentDate="currentDate" :session="currentSession"
-              :filterExportForm="filterExportForm" />
+              :filterExportForm="filterExportForm" :authOneOnOneUser="authOneOnOneUser" />
           </PerfectScrollbar>
         </div>
 
@@ -163,6 +163,17 @@ let abortController: AbortController
 const sessionRecorderModal = ref<InstanceType<typeof SessionRecorderModal>>()
 
 // computed
+const postMeetingStatus = computed(() => {
+  var post_meeting_status: any
+
+  try {
+    post_meeting_status = JSON.parse(currentSession.value?.pmi_status || '{}')
+  } catch (err) {
+    // 
+  }
+
+  return post_meeting_status?.standard_report || currentSession.value?.pmi_status
+})
 const isVideoFeedExpanded = computed(() => route.name == 'one_on_one.main')
 const oneOnOne = computed(() =>
   oneOnOneStore().entries.find((i: any) => i.one_on_one_id == route.params.one_on_one_id)

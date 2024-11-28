@@ -3,51 +3,69 @@
     <div class="flex items-center mb-3">
       <div class="mr-auto">
         <div class="flex items-center font-semibold">
-          <Fa :icon="['fal', 'wand-sparkles']" class="text-primary mr-3 animate-pulse" /> Way
-          Forward and Team Member's Commitment
+          <Fa :icon="['fal', 'wand-sparkles']" class="text-primary mr-3 animate-pulse" /> Way Forward and Team Member's
+          Commitment
+        </div>
+      </div>
+
+      <!-- Edit and Action Buttons -->
+      <div v-if="oneOnOneUser && hasData">
+        <Button v-if="!isEditing" @click="startEditing" size="xs" color="light" class="rounded-md">
+          <Fa :icon="['fal', 'pen']" class="mr-1"></Fa> Edit
+        </Button>
+        <div v-if="isEditing" class="flex space-x-2">
+          <Button @click="cancelEdit" size="xs" color="light" class="rounded-md">Cancel</Button>
+          <Button @click="saveEdit" :disabled="!isChanged" size="xs" color="default" class="rounded-md">
+            <span class="inline-flex items-center">
+              Save
+              <Spinner v-if="isSaving" class="ml-1" size="3" />
+            </span>
+          </Button>
         </div>
       </div>
     </div>
 
-    <!-- Content Display or Edit Mode -->
-    <div class="mt-1">
-      <div class="mb-2">Next Steps:</div>
-      <ol class="list-disc">
-        <ol class="list-disc pl-10">
-          <li v-for="(item, index) in teamMemberNextSteps" :key="index" class="text-base">
-            <div>
-              {{ item }}
-            </div>
+    <ol class="list-disc mt-1 text-base" v-if="hasData">
+      <!-- Display 'Performance', 'Morale', and 'Additional Information' for non-members -->
+      <div class="mb-3" v-for="sectionKey in ['team_member_next_steps', 'leader_commitment']" :key="sectionKey">
+        <div class="font-bold">{{ capitalize(sectionKey) }}:</div>
+        <ol class="list-disc pl-10" v-if="!isEditing">
+          <li v-for="(item, index) in keyInsight[sectionKey]" :key="index" class="text-base">
+            {{ item }}
           </li>
         </ol>
-      </ol>
-    </div>
-    <div class="mt-1">
-      <div class="mb-2">Leadership Commitments:</div>
-      <ol class="list-disc">
-        <ol class="list-disc pl-10">
-          <li v-for="(item, index) in leaderCommitments" :key="index" class="text-base">
-            <div>
-              {{ item }}
-            </div>
+        <ol class="list-disc pl-10" v-else>
+          <li v-for="(topic, index) in form.content[sectionKey]" :key="index" class="text-base">
+            <Textarea :key="index" v-model="form.content[sectionKey][index]" rows="1" class="mt-1" />
           </li>
         </ol>
-      </ol>
+      </div>
+    </ol>
+
+    <div v-else class="bg-gray-200 p-3 rounded text-center text-gray-500">
+      No Way Forward and Team-Members Available
     </div>
   </div>
 </template>
 
 <script lang="ts" setup>
 // npm dependencies
-import { computed, type PropType } from 'vue'
+import { ref, computed, type PropType } from 'vue'
+import { Button, Spinner } from 'flowbite-vue';
 
 // enums
 import AiInsightType from '@/enum/modules/ai/AiInsightType'
 
 // types
 import type { AiInsight } from '@/types/AI/AiInsight'
-import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
+import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
+
+// store
+import { aiInsightStore } from '@/stores/ai/ai_insight';
+
+// common components
+import Textarea from '@/components/atomic-design/atoms/Textarea.vue';
 
 const props = defineProps({
   oneOnOne: {
@@ -63,13 +81,82 @@ const props = defineProps({
   }
 })
 
-// Computed properties
-const aiInsight = computed(() =>
-  props.aiInsights.find((i) => i.type == AiInsightType.WayForwardAndTeamMembersCommitments)
+
+// editable form with initial data
+const aiInsight = computed(() => props.aiInsights.find((i) => i.type == AiInsightType.WayForwardAndTeamMembersCommitments))
+
+const form = ref<Form>(
+  new Form({
+    content: {
+      team_member_next_steps: [],
+      leader_commitment: [],
+    }
+  })
 )
-const content = computed(() => {
-  return JSON.parse(aiInsight.value?.content || '{}')
+
+const originalContent = ref({
+  team_member_next_steps: [],
+  leader_commitment: [],
+});
+
+
+const isEditing = ref(false);
+const isSaving = ref(false);
+
+const isChanged = computed(() => {
+  return JSON.stringify(form.value.content) !== JSON.stringify(originalContent.value);
+});
+
+const keyInsight = computed(() => {
+  return JSON.parse(aiInsight.value?.content || '')
 })
-const teamMemberNextSteps = computed(() => content.value?.team_member_next_steps || [])
-const leaderCommitments = computed(() => content.value?.leader_commitment || [])
+
+const hasData = computed(() => {
+  const data = keyInsight.value;
+  return data && (Array.isArray(data) ? data.length > 0 : typeof data === 'object' ? Object.keys(data).length > 0 : false);
+});
+
+function capitalize(str: string) {
+  return str
+    .split('_')
+    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
+}
+
+function startEditing() {
+  if (aiInsight.value) {
+    const content = JSON.parse(aiInsight.value?.content || '') || {};
+    form.value.content = { ...content };  // Deep copy to form for editing
+    originalContent.value = JSON.parse(JSON.stringify(content)); // Store original for cancel/revert
+  }
+  isEditing.value = true;
+}
+
+function cancelEdit() {
+  form.value.content = JSON.parse(aiInsight.value?.content || '{}');
+  isEditing.value = false;
+}
+
+function saveEdit() {
+  if (isChanged.value && aiInsight.value) {
+    isSaving.value = true;
+
+    const contentString = JSON.stringify(form.value.content)
+    //re-init form due to stringify
+    const concatenation = ref<Form>(
+      new Form({
+        content: contentString
+      })
+    )
+    aiInsightStore().patch(aiInsight.value.ai_insight_id, concatenation.value)
+      .then(() => {
+        originalContent.value = { ...form.value.content };
+
+        setTimeout(() => {
+          isEditing.value = false;
+          isSaving.value = false
+        }, 500);
+      });
+  }
+}
 </script>

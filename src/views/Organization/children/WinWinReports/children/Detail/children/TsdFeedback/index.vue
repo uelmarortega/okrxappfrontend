@@ -21,7 +21,7 @@
           </a>
         </router-link>
         <router-link
-          v-if="winWinClientPoc"
+          v-if="winWinClientPoc && isAuthFacilitator"
           :to="{ name: 'win_win_report.tsd_feedback.client_feedback' }"
           custom
           v-slot="{ isActive, href, navigate }"
@@ -66,6 +66,8 @@ import { computed, type PropType } from 'vue'
 
 // stores
 import { winWinClientPocStore } from '@/stores/win_win/win_win_client_poc';
+import { authStore } from '@/stores/auth';
+import usePermission from '@/composables/usePermission';
 
 // types
 import type { WinWinReport } from '@/types/WinWinReport/WinWinReport'
@@ -79,4 +81,7 @@ const props = defineProps({
 
 // computed
 const winWinClientPoc = computed(() => winWinClientPocStore().entries.find(i => i.win_win_report_id === props.winWinReport.win_win_report_id))
+const isAuthFacilitator = computed(() => {
+  return props.winWinReport.facilitator_id == authStore().user_id || usePermission().isAdmin
+})
 </script>

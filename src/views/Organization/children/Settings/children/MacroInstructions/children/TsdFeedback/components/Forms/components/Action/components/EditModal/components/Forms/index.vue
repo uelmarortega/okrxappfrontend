@@ -73,7 +73,11 @@ async function fetch() {
   })
   isLoaded.value = true
 }
-function handleSorted() {}
+function handleSorted(data: Array<any>) {
+  tsdFeedbackFormStore().sort({
+    sort_data: data.map((i: any, index: number) => ({ tsd_feedback_form_id: i.tsd_feedback_form_id, order: index + 1 }))
+  })
+}
 
 onMounted(() => {
   fetch()
