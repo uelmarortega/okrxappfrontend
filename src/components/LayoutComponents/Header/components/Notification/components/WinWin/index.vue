@@ -57,11 +57,18 @@
     :current-date="currentDate"
     v-else-if="notification.type == 'App\\Notifications\\WinWin\\WinWinReportReminderWeek'"
   />
+  <ClientFeedbackFormCompletedNotification
+    class="border-b hover:bg-[#f8f8f8] py-3 pl-4"
+    :notification="notification"
+    :current-date="currentDate"
+    v-else-if="notification.type == 'App\\Notifications\\WinWin\\ClientFeedbackFormCompletedNotification'"
+  />
 </template>
 <script setup lang="ts">
 //npm
 import { ref, type PropType, onMounted } from 'vue'
 import { formatDistance, parseISO } from 'date-fns'
+
 //related components
 import WinWinInitiate from './components/WinWinInititate.vue'
 import WinWinCompletion from './components/WinWinCompletion.vue'
@@ -72,6 +79,7 @@ import WinWinFacilitator from './components/WinWInFacilitator.vue'
 import WinWinCompleted360FeedbackForm from './components/WinWinCompleted360FeedbackForm.vue'
 import WinWinSessionReminder from './components/WinWInSessionReminder.vue'
 import WinWinSessionReminderWeek from './components/WinWinSessionReminderWeek.vue'
+import ClientFeedbackFormCompletedNotification from './components/ClientFeedbackFormCompletedNotification.vue'
 
 //type
 import type { Notification } from '@/types/Notification/Notification'
