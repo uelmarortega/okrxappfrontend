@@ -63,7 +63,6 @@ import { format } from 'date-fns'
 import Model from '@/enum/modules/Model'
 
 // types
-import type { AiInsight } from '@/types/AI/AiInsight';
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne';
 import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser';
 import type { Session } from '@/types/Session/Session'
@@ -170,9 +169,11 @@ function saveEdit() {
         content: contentString
       })
     )
+
     aiInsightStore().patch(aiInsight.value.ai_insight_id, concatenation.value)
       .then(() => {
         originalContent.value = { ...form.value.content };
+        fetchSession() // refetch after update as insight is based from eagerload
 
         setTimeout(() => {
           isEditing.value = false;
