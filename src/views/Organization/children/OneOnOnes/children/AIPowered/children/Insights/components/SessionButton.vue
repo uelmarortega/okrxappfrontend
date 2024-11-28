@@ -30,7 +30,7 @@
   </div>
   <!-- apply the animate-shimmer but with bg-warning -->
   <div class="relative inline-block"
-    v-else-if="session.status == SessionStatus.InProgress && oneOnOneUser.role == OneOnOneUserRole.Member">
+    v-else-if="session.status == SessionStatus.InProgress">
     <button @click="joinSession" type="button" :class="[
       'px-3 py-2 text-base font-medium text-center inline-flex items-center rounded-lg focus:ring-4 focus:outline-none focus:ring-blue-300',
       'text-white bg-warning border border-[#FFA500] bg-[linear-gradient(110deg,#FFA500,45%,#FFD700,55%,#FFA500)] bg-[length:200%_100%] animate-shimmer'
