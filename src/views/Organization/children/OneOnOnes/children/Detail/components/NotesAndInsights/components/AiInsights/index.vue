@@ -8,7 +8,7 @@
           <div class="w-6 flex justify-center">
             <Fa :icon="['fal', `${option.icon}`]" />
             <OKRxIcon :is-active="view === option.label" width="14" height="13" v-if="index === 3" />
-            <!-- <CoachingLogIcon :is-active="view === option.label" v-if="index === 6" /> -->
+            <CoachingLogIcon :is-active="view === option.label" v-if="index === 6" />
           </div>
 
           <span>{{ option.label }}</span>
@@ -40,8 +40,9 @@
           :ai-insights="aiInsights" :session="session" :oneOnOneUser="authOneOnOneUser" />
 
         <!-- Coaching Log -->
-        <!-- <CoachingLogOverview v-show="view == 'Coaching Log'" :one-on-one="oneOnOne" :ai-insights="aiInsights"
-          :session="session" :oneOnOneUser="authOneOnOneUser" /> -->
+        <CoachingLogOverview v-show="view == 'Coaching Log'" :one-on-one="oneOnOne" :session="session"
+          :oneOnOneUser="authOneOnOneUser"
+          v-if="(authOneOnOneUser?.role === OneOnOneUserRole.Leader || usePermission().isAdmin()) && authOneOnOneUser?.role !== OneOnOneUserRole.Member" />
 
       </div>
     </div>
@@ -79,9 +80,9 @@ import NvcGuide from '../../../../../AIPowered/children/Insights/components/Gene
 import OkrxOverview from '../../../../../AIPowered/children/Insights/components/Generated/components/OkrxOverview.vue';
 import KeyFocusAreas from '../../../../../AIPowered/children/Insights/components/Generated/components/KeyFocusAreas/index.vue';
 import SuggestedDiscussionTopics from '../../../../../AIPowered/children/Insights/components/Generated/components/SuggestedDiscussionTopics/index.vue';
-// import CoachingLogOverview from '../../../../../AIPowered/children/Insights/components/Generated/components/CoachingLogOverview.vue'
+import CoachingLogOverview from '../../../../../AIPowered/children/Insights/components/Generated/components/CoachingLogOverview.vue'
 import OKRxIcon from '@/components/atomic-design/atoms/icons/huddle/OKRx.vue'
-// import CoachingLogIcon from '@/components/atomic-design/atoms/icons/oneOnOne/coaching-outlined.vue'
+import CoachingLogIcon from '@/components/atomic-design/atoms/icons/oneOnOne/coaching-outlined.vue'
 
 const props = defineProps({
   oneOnOne: {
@@ -110,7 +111,7 @@ const insightLabels = ref([
   { icon: '', label: 'OKRx Overview' },
   { icon: 'bullseye-arrow', label: 'Key Focus Areas' },
   { icon: 'comments', label: 'Suggested Discussions' },
-  // { icon: '', label: 'Coaching Log' }
+  { icon: '', label: 'Coaching Log' }
 ]);
 
 // Filtering logic
