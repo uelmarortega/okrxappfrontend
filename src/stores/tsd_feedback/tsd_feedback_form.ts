@@ -1,5 +1,9 @@
-import useCrud from '@/composables/pinia/useCrud'
+// npm dependencies
 import { defineStore } from 'pinia'
+import axios from 'axios'
+
+// composables
+import useCrud from '@/composables/pinia/useCrud'
 
 // types
 import type { TsdFeedbackForm } from '@/types/TsdFeedback/TsdFeedbackForm'
@@ -23,8 +27,21 @@ export const tsdFeedbackFormStore = defineStore('tsd_feedback_form', () => {
     }
   })
 
+  // functions
+  function duplicate(tsd_feedback_form_id: Number) {
+    return new Promise((resolve, reject) => {
+      axios.post(`${import.meta.env.VITE_BACKEND_URL}/api/tsd_feedback_forms/${tsd_feedback_form_id}/duplicate`)
+      .then(({ data: {data} }) => {
+        crud.insert(data)
+        resolve(data)
+      })
+      .catch(reject)
+    })
+  }
+
   return {
     ...crud,
-    entries: crud.entries as Ref<TsdFeedbackForm[]>
+    entries: crud.entries as Ref<TsdFeedbackForm[]>,
+    duplicate
   }
 })
