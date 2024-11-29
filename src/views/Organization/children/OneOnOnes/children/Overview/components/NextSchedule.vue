@@ -22,8 +22,7 @@
             Start Check-in
             <Fa class="ml-2 text-md" :icon="['fal', 'arrow-right']" />
           </button>
-          <button v-else-if="currentSession?.pmi_status === 'completed'" @click="handlePostMeetingInsights"
-            type="button"
+          <button v-else-if="meetingStatus === 'completed'" @click="handlePostMeetingInsights" type="button"
             class="px-4 py-2 text-md font-medium text-center inline-flex items-center border bg-blue text-white hover:bg-white hover:text-primary !border-white rounded-lg focus:ring-4 focus:outline-none focus:ring-blue-300">
             View Post-Meeting Insights
             <Fa class="ml-2 text-md" :icon="['fal', 'arrow-right']" />
@@ -94,6 +93,19 @@ const currentSession = computed(() =>
     (i) => i.sessionable_id === props.oneOnOne.one_on_one_id && i.sessionable_type === Model.OneOnOne && i.session_date === format(timerStore().date, 'yyyy-MM-dd')
   )
 )
+
+const meetingStatus = computed(() => {
+  var post_meeting_status: any
+
+  try {
+    post_meeting_status = JSON.parse(currentSession.value?.pmi_status || '{}')
+  } catch (err) {
+    // 
+  }
+
+  return post_meeting_status?.standard_report || currentSession.value?.pmi_status
+})
+
 
 const nextSchedule = computed(() => schedule.value ? getNextSchedule(schedule.value) : null)
 const isToday = computed(() => nextSchedule.value ? isSameDay(timerStore().date, nextSchedule.value) : false)

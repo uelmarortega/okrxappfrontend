@@ -1,9 +1,12 @@
 <template>
-  <div>
+  <div v-if="isAuthFacilitator">
     <LoaderPlaceholder v-if="!isLoaded" />
     <div v-else>
       <ClientPocTsdFeedbackForm class="mb-3" v-if="winWinClientPoc" :winWinClientPoc="winWinClientPoc" :winWinReport="winWinReport" />
     </div>
+  </div>
+  <div v-else>
+    <div class="p-3">You are not authorized to view this page.</div>
   </div>
 </template>
 <script setup lang="ts">
@@ -22,6 +25,8 @@ import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholde
 
 // relative components
 import ClientPocTsdFeedbackForm from './components/ClientPocTsdFeedbackForm/index.vue'
+import { authStore } from '@/stores/auth'
+import usePermission from '@/composables/usePermission'
 
 const props = defineProps({
   winWinReport: {
@@ -35,6 +40,9 @@ const isLoaded = ref(false)
 
 // computed
 const winWinClientPoc = computed(() => winWinClientPocStore().entries.find(i => i.win_win_report_id === props.winWinReport.win_win_report_id))
+const isAuthFacilitator = computed(() => {
+  return props.winWinReport.facilitator_id == authStore().user_id || usePermission().isAdmin
+})
 
 // methods
 async function fetch() {
@@ -53,7 +61,9 @@ async function fetch() {
 watch(
   () => props.winWinReport.win_win_report_id,
   () => {
-    fetch()
+    if (isAuthFacilitator.value) {
+      fetch()
+    }
   },
   { immediate: true }
 )

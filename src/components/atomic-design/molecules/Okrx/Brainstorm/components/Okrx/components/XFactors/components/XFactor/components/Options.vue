@@ -19,7 +19,7 @@
           </template>
           Edit
         </list-group-item>
-        <list-group-item v-if="okrx.status !== Status.Retired" @click="duplicateOkrx">
+        <list-group-item v-if="okrx.status !== Status.Retired" @click="duplicateXfactor">
           <template #prefix>
             <Fa :icon="['fal', 'copy']"></Fa>
           </template>
@@ -147,28 +147,31 @@ function isAllowedToConvertToKpi() {
   return true
 }
 
-function duplicateOkrx() {
-  Swal.fire({
-    title: 'Duplicate OKRx',
-    text: 'Do you want to duplicate this OKRx?',
+async function duplicateXfactor() {
+  const result = await Swal.fire({
+    title: 'Duplicate Xfactor',
+    text: 'Do you want to duplicate this xfactor?',
     icon: 'question',
     showCancelButton: true,
+    input: "checkbox",
+    inputValue: 0,
+    inputPlaceholder: `Include progress and waypoints?`,
     confirmButtonColor: '#3085d6',
     cancelButtonColor: '#d33',
     confirmButtonText: 'Confirm',
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading(),
-  }).then((result) => {
-    if (result.isConfirmed) {
-      okrxStore().duplicate(props.okrx.okrx_id)
-        .then(() => {
-          toast.success('Duplicate OKRx successfully')
-        })
-        .catch(() => {
-          toast.error('Failed to duplicate OKRx')
-        })
-    }
   })
+  
+  if (result.isConfirmed) {
+    okrxStore().duplicate(props.okrx.okrx_id, result.value)
+      .then(() => {
+        toast.success('Duplicate xfactor successfully')
+      })
+      .catch(() => {
+        toast.error('Failed to duplicate xfactor')
+      })
+  }
 }
 
 defineExpose({
