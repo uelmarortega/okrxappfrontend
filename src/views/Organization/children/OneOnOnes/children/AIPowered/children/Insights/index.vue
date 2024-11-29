@@ -32,9 +32,9 @@
               @click="view = 'scoreboard'">Scoreboard</div>
 
             <!-- available for leader only -->
-            <!-- <div class="nav-item px-3 py-2 cursor-pointer"
+            <div class="nav-item px-3 py-2 cursor-pointer"
               :class="view == 'coaching-log' ? 'active text-primary border-b-2 border-primary' : 'text-gray-500'"
-              @click="view = 'coaching-log'" v-if="member?.user_id != authStore().user_id">Coaching Log</div> -->
+              @click="view = 'coaching-log'" v-if="member?.user_id != authStore().user_id">Coaching Log</div>
           </div>
         </div>
 
@@ -87,7 +87,7 @@
             </div>
             <Okrxs :one-on-one="oneOnOne" v-else-if="view == 'scoreboard'" />
             <SessionRecap :one-on-one="oneOnOne" v-else-if="view == 'recap'" />
-            <!-- <CoachingLog :one-on-one="oneOnOne" v-else-if="view == 'coaching-log'" /> -->
+            <CoachingLog :one-on-one="oneOnOne" v-else-if="view == 'coaching-log'" />
           </PerfectScrollbar>
         </div>
       </div>
@@ -260,7 +260,7 @@ import Generated from './components/Generated/index.vue'
 import SessionButton from './components/SessionButton.vue'
 import GeneratedModal from './components/Generated/components/GeneratedModal.vue'
 import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole'
-// import CoachingLog from './components/CoachingLog/index.vue'
+import CoachingLog from './components/CoachingLog/index.vue'
 
 const props = defineProps({
   oneOnOne: {

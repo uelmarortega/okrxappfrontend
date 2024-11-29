@@ -11,7 +11,8 @@ enum AiInsightType {
   MemberDiscussionSuggestion = 'member-discussion-suggestion',
   FocusArea = 'focus-area',
   OkrxOverview = 'okrx-overview',
-  
+  CoachingLogOverview = 'coaching-log-overview',
+
   TopicsDiscussed = 'topics-discussed',
   KeyInsights = 'key-insights',
   OkrxScoreboardInsights = 'okrx-scoreboard-insights',
