@@ -41,7 +41,8 @@ const reportTabs = ref([
   { label: 'Huddles', value: 'huddle', permission: 'Reports.view-huddle-reports' },
   { label: '1:1 Meetings', value: 'one_on_one', permission: 'Reports.view-1on1-reports' },
   { label: 'WIN:WIN Agreements', value: 'win_win', permission: 'Reports.view-win:win-reports' },
-  { label: 'Retrospectives', value: 'retrospective', permission: 'Reports.view-retrospective-reports' }
+  { label: 'Retrospectives', value: 'retrospective', permission: 'Reports.view-retrospective-reports' },
+  { label: 'User Scoreboard Activity', value: 'user_scoreboard_activity', permission: 'Reports.view-scoreboard-activity-reports' }
 ])
 
 const showTab = (value: any) => {
@@ -69,6 +70,8 @@ const getFirstPermissions = computed(() => {
     return reportTabs.value[2].value
   } else if (usePermission().hasPermission('Reports.view-retrospective-reports')) {
     return reportTabs.value[3].value
+  } else if (usePermission().hasPermission('Reports.view-scoreboard-activity-reports')) {
+    return reportTabs.value[4].value
   }
   return
 })

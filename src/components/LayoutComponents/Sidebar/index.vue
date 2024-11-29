@@ -121,7 +121,7 @@
       </RouterLink>
 
       <RouterLink
-        v-permission="'Reports.view-huddle-reports|Reports.view-1on1-reports|Reports.view-win:win-reports|Reports.view-retrospective-reports'"
+        v-permission="'Reports.view-huddle-reports|Reports.view-1on1-reports|Reports.view-win:win-reports|Reports.view-retrospective-reports|Reports.view-scoreboard-activity-reports'"
         v-slot="{ href, isActive, navigate }" :to="{ name: 'reporting' }"
         class="mb-1 flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
         <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"
