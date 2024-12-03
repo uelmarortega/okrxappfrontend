@@ -12,6 +12,7 @@ import useDateNavigation from '@/composables/utils/OneOnOne/useDateNavigation'
 import useReportingDateNavigator from '@/composables/pinia/Reporting/useReportingDateNavigator'
 import useOneOnOneReporting from '@/composables/pinia/Reporting/useOneOnOneReporting'
 import useExportPdf from '@/composables/pinia/PDF/useExportPdf'
+import { ref } from 'vue'
 
 export const oneOnOneStore = defineStore('one_on_one', () => {
   const crud = useCrud({
@@ -44,6 +45,7 @@ export const oneOnOneStore = defineStore('one_on_one', () => {
       }
     }
   })
+  const isAICoachingShown = ref(false)
 
   /**
    * Listen to Broadcast Channel
@@ -62,6 +64,7 @@ export const oneOnOneStore = defineStore('one_on_one', () => {
   return {
     ...crud,
     entries: crud.entries.value as OneOnOne[],
+    isAICoachingShown,
     listen,
     ...useDateNavigation(),
     ...useReportingDateNavigator(),

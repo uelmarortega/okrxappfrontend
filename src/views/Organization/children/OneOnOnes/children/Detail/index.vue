@@ -76,7 +76,7 @@
           </div>
           <PerfectScrollbar v-else class="!absolute w-full h-full">
             <router-view :oneOnOne="oneOnOne" :currentDate="currentDate" :session="currentSession"
-              :filterExportForm="filterExportForm" />
+              :filterExportForm="filterExportForm" :authOneOnOneUser="authOneOnOneUser" />
           </PerfectScrollbar>
         </div>
 
