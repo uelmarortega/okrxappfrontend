@@ -64,10 +64,11 @@
               <div class="flex items-center text-md mb-2">
                 <div class="flex items-center mr-auto">
                   <Fa :icon="['fas', 'sparkles']" class="text-primary mr-3" />
-                  Post-Meeting Insights for {{ userMember?.profile?.full_name }} -
-                  {{ userMember?.profile?.role }}
+                  <span class="line-clamp-1" v-tippy="`Post-Meeting Insights for ${userMember?.profile?.full_name} -
+                  ${userMember?.profile?.role}`">Post-Meeting Insights for {{ userMember?.profile?.full_name }} -
+                    {{ userMember?.profile?.role }}</span>
 
-                  <div class="flex ml-3 space-x-1">
+                  <div class="flex mx-3 space-x-1">
                     <UserAvatar v-if="userLeader" :id="userLeader?.user_id"
                       class="rounded-full hover:ring-2 hover:ring-green-300" :size="32" :user="userLeader" v-tippy="{
                         content: `<span class='capitalize text-sm'>${userLeader?.profile?.full_name

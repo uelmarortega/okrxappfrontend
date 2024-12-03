@@ -18,6 +18,8 @@ enum AiInsightType {
   TeamMemberEmotionalStateCoaching = 'team-member-emotional-state-coaching',
   TopChallengesAndOpportunitiesCoaching = 'top-challenges-and-opportunities-coaching',
   
+  CoachingLogOverview = 'coaching-log-overview',
+
   TopicsDiscussed = 'topics-discussed',
   KeyInsights = 'key-insights',
   OkrxScoreboardInsights = 'okrx-scoreboard-insights',
