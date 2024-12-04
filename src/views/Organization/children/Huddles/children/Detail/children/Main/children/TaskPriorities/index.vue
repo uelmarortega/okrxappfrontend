@@ -4,14 +4,17 @@
       <div class="mb-3 flex">
         <div>Task Priorities</div>
         <div class="mx-auto">
-          <DateNavigation />
+          <DateNavigation v-if="huddle.task_frequency == 'weekly'" />
+          <AdvancedDateNavigation v-else />
         </div>
       </div>
 
       <div class="bg-gray-100 rounded flex mb-10">
         <div class="w-full">
-          <V135Model v-if="taskPriorityFormat === '1-3-5-model'" :huddleUser="currentHuddleUser" :date="previousDate" isPrevious />
-          <VTop3 v-else-if="taskPriorityFormat === 'top-3'" :huddleUser="currentHuddleUser" :date="previousDate" isPrevious />
+          <V135Model v-if="taskPriorityFormat === '1-3-5-model'" :huddleUser="currentHuddleUser" :date="previousDate"
+            isPrevious />
+          <VTop3 v-else-if="taskPriorityFormat === 'top-3'" :huddleUser="currentHuddleUser" :date="previousDate"
+            isPrevious />
         </div>
         <div class="p-4 mt-10">
           <Fa :icon="['fal', 'arrow-right']" class="text-slate-500" />
@@ -26,7 +29,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, type PropType } from 'vue'
+import { computed, type PropType, ref } from 'vue'
 import { format, parseISO, subDays } from 'date-fns'
 
 // types
@@ -41,6 +44,7 @@ import { sessionStore } from '@/stores/session/session'
 import V135Model from './components/135Model/index.vue'
 import VTop3 from './components/Top3Model/index.vue'
 import DateNavigation from './components/DateNavigation/index.vue'
+import AdvancedDateNavigation from './components/AdvanceDateNavigation/index.vue'
 
 const props = defineProps({
   huddle: {

@@ -16,6 +16,8 @@ type Huddle = {
   team_name: boolean
   team_purpose: string
   task_priority_format: string
+  task_frequency: string
+  check_in_format: string
 
   rotated_at: string
   rotation_enabled: boolean
