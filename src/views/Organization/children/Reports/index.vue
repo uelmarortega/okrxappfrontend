@@ -42,7 +42,7 @@ const reportTabs = ref([
   { label: '1:1 Meetings', value: 'one_on_one', permission: 'Reports.view-1on1-reports' },
   { label: 'WIN:WIN Agreements', value: 'win_win', permission: 'Reports.view-win:win-reports' },
   { label: 'Retrospectives', value: 'retrospective', permission: 'Reports.view-retrospective-reports' },
-  { label: 'User Scoreboard Activity', value: 'user_scoreboard_activity', permission: 'Reports.view-scoreboard-activity-reports' }
+  { label: 'Scoreboard Activities', value: 'scoreboard_activity', permission: 'Reports.view-scoreboard-activity-reports' }
 ])
 
 const showTab = (value: any) => {

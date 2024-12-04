@@ -1232,11 +1232,11 @@ export default <RouteRecordRaw[]>[
               import('@/views/Organization/children/Reports/children/Retrospectives/List/index.vue')
           },
           {
-            path: 'user_scoreboard_activity',
-            name: 'reporting.user_scoreboard_activity',
-            meta: { label: 'User Scoreboard Activity' },
+            path: 'scoreboard_activity',
+            name: 'reporting.scoreboard_activity',
+            meta: { label: 'Scoreboard Activity' },
             component: () =>
-              import('@/views/Organization/children/Reports/children/UserScoreboardActivity/List/index.vue')
+              import('@/views/Organization/children/Reports/children/ScoreboardActivities/List/index.vue')
           }
         ]
       },

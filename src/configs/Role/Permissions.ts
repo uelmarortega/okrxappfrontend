@@ -253,8 +253,8 @@ export default [
     permission: 'Reports.view-retrospective-reports'
   },
   {
-    name: 'User Scoreboard Activity Reports',
-    description: 'Allow to access User Scoreboard Activity Reports',
+    name: 'Scoreboard Activity Reports',
+    description: 'Allow to access Scoreboard Activity Reports',
     permission: 'Reports.view-scoreboard-activity-reports'
   },
 ]
