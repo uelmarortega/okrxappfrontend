@@ -22,7 +22,7 @@
       enter-to-class="opacity-100 scale-100" leave-active-class="transition ease-in duration-75"
       leave-from-class="opacity-100 scale-100" leave-to-class="opacity-0 scale-95">
       <div v-if="isOpen"
-        class="mt-2 pb-4 absolute z-10 border-t border-gray-200 bg-white w-[500px] rounded-md shadow-lg"
+        class="mt-2 pb-4 absolute z-50 border-t border-gray-200 bg-white w-[500px] rounded-md shadow-lg"
         :class="isStaticStyle ? 'right-[7rem]' : ''">
 
         <div class="date-ranges flex itesm-center space-x-4 p-4 bg-[#F9FAFC]">
@@ -64,8 +64,9 @@
             </div>
           </div>
 
-          <VDatePicker ref="datepickerCalendar" class="w-full" v-model.range="range" mode="date"
-            :title-position="titlePosition" :expanded="expanded" @click="setCustomDate" />
+          <VDatePicker ref="datepickerCalendar" class="w-full" v-model="selectedDate" mode="date"
+            :title-position="titlePosition" :expanded="expanded" :attributes="[...weekAttributes, currentDateAttribute]"
+            :first-day-of-week="2" @update:model-value="setCustomWeekRange" :select-attribute="selectAttribute" />
 
         </div>
 
@@ -74,9 +75,9 @@
 
         <div class="flex items-center justify-between px-4 space-x-4">
 
-          <Button size="md" @click="discard" color="light" :disabled="view == cookieTeramindRange"
-            class="rounded-md w-full"> Discard </Button>
-          <Button size="md" @click="apply" color="blue" class="rounded-md w-full"> Apply </Button>
+          <Button size="md" @click.stop="discard" color="light" class="rounded-md w-full"> Discard </Button>
+          <Button size="md" @click="apply" color="blue" class="rounded-md w-full" :disabled="!selectedDate"> Apply
+          </Button>
         </div>
       </div>
     </Transition>
@@ -86,17 +87,13 @@
 <script setup lang="ts">
 // npm dependencies
 import { computed, ref, watch, onMounted, nextTick, type PropType } from 'vue'
-import { format, startOfWeek, endOfWeek, startOfDay, endOfDay, subDays, startOfMonth, endOfMonth, subMonths } from 'date-fns'
+import { format, startOfWeek, endOfWeek, startOfDay, endOfDay, subDays, parseISO, startOfMonth, endOfMonth, subMonths, getMonth, getYear } from 'date-fns'
 import { onClickOutside } from '@vueuse/core'
 import { Button, Spinner } from 'flowbite-vue'
-import Cookies from 'js-cookie'
 
-// enums
-import Model from '@/enum/modules/Model';
+// stores
+import { taskPriorityStore } from '@/stores/task/task_priority';
 
-// types
-import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
-import type { WinWinReport } from '@/types/WinWinReport/WinWinReport'
 
 const props = defineProps({
   form: {
@@ -114,120 +111,149 @@ const props = defineProps({
   isStaticStyle: Boolean,
 })
 
+const selectedDate = ref(new Date()); // Tracks the selected date
+
 const emit = defineEmits(['applied', 'view'])
-const datepickerCalendar = ref(null)
 const datepicker = ref(null)
 const isOpen = ref(false)
-const cookieTeramindRange = ref<string | null>('this-week');
-
 
 const range = ref({
-  start: startOfWeek(new Date()),
-  end: endOfWeek(new Date())
+  start: startOfWeek(new Date(), { weekStartsOn: 1 }),
+  end: endOfWeek(new Date(), { weekStartsOn: 1 }),
 });
 
-// const minDate = computed(() => startOfDay(range.value.start));
-// const maxDate = computed(() => new Date());
+const currentDate = computed(() => taskPriorityStore().current_date)
+
+// First and last days of the current week
+const firstDayOfWeek = computed(() =>
+  startOfWeek(parseISO(currentDate.value), { weekStartsOn: 1 }) // Monday
+);
+const lastDayOfWeek = computed(() =>
+  endOfWeek(parseISO(currentDate.value), { weekStartsOn: 1 }) // Sunday
+);
+
 
 const dateFormatString = computed(() => {
-  const start = range.value.start;
-  const end = range.value.end;
+  const firstDay = firstDayOfWeek.value;
+  const lastDay = lastDayOfWeek.value;
 
-  if (view.value === 'this-week' || view.value === 'last-week') {
-    return `${formatDateParent(start)} - ${formatDateParent(end)}`;
-  }
-  return 'No Date Selected';
+  const firstDayFormatted = format(firstDay, 'd MMMM yyyy'); // e.g., "Nov 25"
+  const lastDayFormatted = format(lastDay, 'dd MMMM yyyy'); // e.g., "Dec 1, 2024"
+
+  return `${firstDayFormatted} - ${lastDayFormatted}`;
 });
 
+
 const view = ref('this-week')
-const isLabelLoad = ref(false)
+
 const quickSelect = [
   { label: 'This week', view: 'this-week' },
   { label: 'Last week', view: 'last-week' },
 ]
-
-const currentLabel = computed(() => {
-  const selected = quickSelect.find(item => item.view === view.value);
-  return selected ? selected.label : '';
-});
 
 const setView = (newView: string) => {
   view.value = newView;
   const now = new Date();
   switch (view.value) {
     case 'this-week': {
-      range.value = { start: startOfWeek(now), end: endOfWeek(now) };
+      range.value = {
+        start: startOfWeek(now, { weekStartsOn: 1 }), // Week starts on Monday
+        end: endOfWeek(now, { weekStartsOn: 1 })     // Week ends on Sunday
+      };
+      // always pinpoint to day in monday to start of the week
+      selectedDate.value = new Date()
       break;
     }
     case 'last-week': {
-      const lastWeek = subDays(now, 7);
-      range.value = { start: startOfWeek(lastWeek), end: endOfWeek(lastWeek) };
+      const lastWeekStart = startOfWeek(subDays(now, 7), { weekStartsOn: 1 });
+      const lastWeekEnd = endOfWeek(lastWeekStart, { weekStartsOn: 1 });
+      range.value = {
+        start: lastWeekStart,
+        end: lastWeekEnd
+      };
+      // always pinpoint to day in monday to start of the week
+      selectedDate.value = lastWeekStart
       break;
     }
   }
-
-  emit('view', view.value);
 };
 
 const formatDateParent = (date: any) => format(date, 'd MMMM yyyy');
 const formatDateSub = (date: any) => format(date, 'yyyy-MM-dd');
 
+const weekAttributes = computed(() => {
+  if (!range.value.start || !range.value.end) return [];
+
+  return [
+    {
+      key: 'highlighted-week',
+      highlight: 'gray',
+      dates: {
+        start: range.value.start,
+        end: range.value.end,
+      },
+      popover: {
+        label: 'Weekly Date Range'
+      }
+    },
+  ];
+});
+const selectAttribute = ref({ dot: { color: 'orange' }, popover: { label: 'Current Selected Date' } });
+const currentDateAttribute = computed(() => {
+  return {
+    key: 'today',
+    highlight: 'green',
+    dates: new Date(),
+    popover: {
+      label: 'Current Date'
+    }
+  };
+});
+
+
+function discard() {
+  taskPriorityStore().current_date = format(firstDayOfWeek.value, 'yyyy-MM-dd')
+  selectedDate.value = new Date()
+  range.value.start = new Date(format(firstDayOfWeek.value, 'yyyy-MM-dd'))
+  range.value.end = new Date(format(lastDayOfWeek.value, 'yyyy-MM-dd'))
+};
+const apply = () => {
+  isOpen.value = false;
+  emit('applied', selectedDate.value)
+};
+
+function setCustomWeekRange(date: Date) {
+  if (!date) return;
+
+  const start = startOfWeek(date, { weekStartsOn: 1 }); // Start of the week (Monday)
+  const end = endOfWeek(date, { weekStartsOn: 1 });    // End of the week (Sunday)
+
+  range.value = {
+    start,
+    end,
+  };
+  props.form.from = formatDateSub(startOfDay(start));
+  props.form.to = formatDateSub(endOfDay(end));
+}
+
 
 watch(range, (newRange) => {
-
-  // if (newRange.start >= newRange.end) {
-  //   newRange.start = subDays(newRange.end, 1);
-  // }
   props.form.from = formatDateSub(startOfDay(newRange.start));
   props.form.to = formatDateSub(endOfDay(newRange.end));
-
 }, { immediate: true });
 
 
+// watcher for onload in model
 watch(() => props.form, (newForm) => {
   range.value.start = new Date(newForm.from);
   range.value.end = new Date(newForm.to);
 }, { immediate: true, deep: true });
 
-const discard = () => {
-  isOpen.value = false;
-  // @ts-ignore
-  setView(cookieTeramindRange.value)
-};
+watch(() => currentDate.value, () => {
+  range.value.start = new Date(format(firstDayOfWeek.value, 'yyyy-MM-dd'))
+  range.value.end = new Date(format(lastDayOfWeek.value, 'yyyy-MM-dd'))
+}, { immediate: true, deep: true });
 
-const modelIdListener = computed(() => {
-  // 1:1
-  // if (props.actionableType === Model.OneOnOne) {
-  //   return props.actionableData?.one_on_one_id
-  // } else {
-  //   // win:win
-  //   // @ts-ignore
-  //   return props.actionableData?.win_win_report_id
-  // }
-})
-
-const apply = () => {
-  isOpen.value = false;
-  emit('applied')
-
-  isLabelLoad.value = true;
-  // setTimeout(() => {
-  //   Cookies.set(`teramind_range_type_id_${modelIdListener.value}_${props.actionableType}`, view.value, { expires: 365 })
-  //   cookieTeramindRange.value = view.value
-  // }, 100);
-
-  setTimeout(() => {
-    nextTick(() => {
-      isLabelLoad.value = false
-    });
-  }, 500);
-};
-
-function setCustomDate() {
-  view.value = 'range'
-  // Cookies.set(`teramind_range_type_id_${modelIdListener.value}_${props.actionableType}`, 'range', { expires: 365 })
-  // range.value.end = new Date()
-}
 
 function formattedDate(dateString: any) {
   const date = new Date(dateString);
@@ -236,21 +262,21 @@ function formattedDate(dateString: any) {
 
 onMounted(() => {
 
-  // const teramindRangeType = Cookies.get(`teramind_range_type_id_${modelIdListener.value}_${props.actionableType}`);
-  // cookieTeramindRange.value = teramindRangeType ?? null;
-
-  if (cookieTeramindRange.value !== null) {
-    setView(cookieTeramindRange.value);
-  } else {
-    setView('this-week') // ensure the default is this-week
-    // Cookies.set(`teramind_range_type_id_${modelIdListener.value}_${props.actionableType}`, 'this-week', { expires: 365 })
-  }
 })
 
 onClickOutside(datepicker, () => {
   isOpen.value = false;
-  if (cookieTeramindRange.value !== null) {
-    setView(cookieTeramindRange.value);
-  }
 });
 </script>
+
+
+<style lang="scss" scoped>
+.vc-highlight {
+  background-color: rgba(59, 130, 246, 0.2);
+  /* Light blue background */
+  color: #1d4ed8;
+  /* Blue text color */
+  border-radius: 50%;
+  /* Optional: Add rounded borders for dates */
+}
+</style>

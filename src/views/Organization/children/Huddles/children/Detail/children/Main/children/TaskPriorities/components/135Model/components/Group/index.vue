@@ -6,10 +6,7 @@
       </div>
 
       <div class="ml-auto">
-        <button
-          @click="expanded = !expanded"
-          class="rounded-full h-[25px] w-[25px] bg-white border"
-        >
+        <button @click="expanded = !expanded" class="rounded-full h-[25px] w-[25px] bg-white border">
           <Fa v-if="expanded" :icon="['fal', 'chevron-up']" />
           <Fa v-else :icon="['fal', 'chevron-down']" />
         </button>
@@ -17,42 +14,23 @@
     </div>
     <div v-show="expanded" class="relative">
       <div v-if="noneCatchupTaskPriorities.length != 0 || filteredTaskPriorities.length < limit">
-        <div
-          v-if="noneCatchupTaskPriorities.length === 0"
-          class="absolute w-full bg-gray-50 rounded border border-dashed border-slate-300 p-3"
-        >
+        <div v-if="noneCatchupTaskPriorities.length === 0"
+          class="absolute w-full bg-gray-50 rounded border border-dashed border-slate-300 p-3">
           <span class="text-gray-500 text-sm"> No Priority Tasks </span>
         </div>
-        <Draggable
-          hideHandle
-          class="relative min-h-[50px]"
-          :list="noneCatchupTaskPriorities"
-          @sorted="handleSorted"
-          :sort="!isDatePassed"
-          :group="group"
-          identifier-field="task_priority_id"
-        >
+        <Draggable hideHandle class="relative min-h-[50px]" :list="noneCatchupTaskPriorities" @sorted="handleSorted"
+          :sort="!isDatePassed" :group="group" identifier-field="task_priority_id">
           <template v-slot:body="{ item }">
             <VTaskPriority :taskPriority="item" />
           </template>
         </Draggable>
       </div>
-      <Create
-        class="mt-2"
-        v-if="canAddMore"
-        :priority="priority"
-        :priorityDate="currentDate"
-        :huddleUser="huddleUser"
-        :order="filteredTaskPriorities.length + 1"
-      />
-      <CatchUpTasks
-        :taskPrioritiesCount="filteredTaskPriorities.length"
-        :isDatePassed="isDatePassed"
-        :catchUpTaskPriorities="catchUpTaskPriorities"
-        :current-date="currentDate"
-        :priority="priority"
-        :limit="limit"
-      />
+      <Create class="mt-2" v-if="canAddMore" :priority="priority" :priorityDate="currentDate" :huddleUser="huddleUser"
+        :order="filteredTaskPriorities.length + 1" :huddle="huddle" :firstDateInWeek="firstDateInWeek"
+        :lastDateInWeek="lastDateInWeek" />
+      <CatchUpTasks :taskPrioritiesCount="filteredTaskPriorities.length" :isDatePassed="isDatePassed"
+        :catchUpTaskPriorities="catchUpTaskPriorities" :current-date="currentDate" :priority="priority"
+        :limit="limit" />
     </div>
   </div>
 </template>
@@ -64,6 +42,7 @@ import { isBefore, parseISO, startOfDay } from 'date-fns'
 // types
 import type { HuddleUser } from '@/types/Huddle/HuddleUser'
 import type { TaskPriority } from '@/types/Task/TaskPriority'
+import type { Huddle } from '@/types/Huddle/Huddle'
 
 // common components
 import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
@@ -102,6 +81,18 @@ const props = defineProps({
   },
   taskPriorities: {
     type: Array as PropType<TaskPriority[]>,
+    required: true
+  },
+  huddle: {
+    type: Object as PropType<Huddle>,
+    required: true
+  },
+  firstDateInWeek: {
+    type: String,
+    required: true
+  },
+  lastDateInWeek: {
+    type: String,
     required: true
   },
 })

@@ -6,7 +6,7 @@
       </button>
     </div>
     <!-- <day :day="day" v-for="day in days" :key="day.date" @click.stop="selectDate(day)" /> -->
-    <AdvancedDatePicker :form="form" :expanded="false" @applied="fetchWins" />
+    <AdvancedDatePicker :form="form" :expanded="false" @applied="fetchRange" />
     <div>
       <button @click="goNextWeek" title="Go to Following Week" class="btn ml-1 text-muted px-2 btn-sm">
         <Fa :icon="['fas', 'fa-angle-right']" />
@@ -16,7 +16,7 @@
 </template>
 <script>
 // npm dependencies
-import { startOfWeek, addDays, subWeeks, format, parseISO, lastDayOfWeek, addWeeks } from 'date-fns'
+import { startOfWeek, endOfWeek, addDays, subWeeks, format, parseISO, addWeeks, isThisWeek } from 'date-fns'
 
 // store
 import { taskPriorityStore } from '@/stores/task/task_priority'
@@ -40,45 +40,53 @@ export default {
     selectedDate() {
       return parseISO(taskPriorityStore().current_date)
     },
-    days() {
-      var days = [
-        { day: 'Monday', label: 'M' },
-        { day: 'Tuesday', label: 'T' },
-        { day: 'Wednesday', label: 'W' },
-        { day: 'Thursday', label: 'T' },
-        { day: 'Friday', label: 'F' },
-        { day: 'Saturday', label: 'S' },
-        { day: 'Sunday', label: 'S' }
-      ]
+    currentDate() {
+      return parseISO(taskPriorityStore().current_date)
+    },
+    previousDate() {
+      return parseISO(taskPriorityStore().previous_date)
+    },
+    // const isThisWeekCheck = computed(() => {
+    //   const parsedDate = parseISO(props.date);
+    //   return isThisWeek(parsedDate, { weekStartsOn: 1 });
+    // });
 
-      var start_of_week = startOfWeek(this.selectedDate, { weekStartsOn: 1 })
-
-      return days.map((i, index) => {
-        return {
-          ...i,
-          date: format(addDays(start_of_week, index), 'y-LL-dd')
-        }
-      })
-    }
   },
   methods: {
     selectDate(day) {
       taskPriorityStore().current_date = day.date
     },
     goNextWeek() {
-      var date = format(startOfWeek(addWeeks(this.selectedDate, 1), { weekStartsOn: 1 }), 'y-LL-dd')
-      taskPriorityStore().current_date = date
-    },
-    goPreviousWeek() {
-      var date = format(
-        lastDayOfWeek(subWeeks(this.selectedDate, 1), { weekStartsOn: 1 }),
-        'y-LL-dd'
-      )
-      taskPriorityStore().current_date = date
-    },
-    fetchWins() {
+      const today = new Date();
+      const nextWeekStart = startOfWeek(addWeeks(this.selectedDate, 1), { weekStartsOn: 1 });
+      const formattedDate = format(nextWeekStart, 'yyyy-MM-dd');
 
-    }
+      if (isThisWeek(nextWeekStart)) {
+        //if fall within week then make current date default
+        taskPriorityStore().current_date = format(today, 'yyyy-MM-dd');
+      } else {
+        //if not then make monday as first date for weekly
+        taskPriorityStore().current_date = formattedDate;
+      }
+    },
+
+    goPreviousWeek() {
+      const today = new Date();
+      const previousWeekStart = startOfWeek(subWeeks(this.selectedDate, 1), { weekStartsOn: 1 });
+      const formattedDate = format(previousWeekStart, 'yyyy-MM-dd');
+
+      if (isThisWeek(previousWeekStart)) {
+        //if fall within week then make current date default
+        taskPriorityStore().current_date = format(today, 'yyyy-MM-dd');
+      } else {
+        //if not then make monday as first date for weekly
+        taskPriorityStore().current_date = formattedDate;
+      }
+    },
+    fetchRange(date) {
+      const formattedDate = format(date, 'yyyy-MM-dd')
+      taskPriorityStore().current_date = formattedDate
+    },
   }
 }
 </script>

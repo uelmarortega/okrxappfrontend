@@ -1,22 +1,50 @@
 <template>
   <div v-if="currentDate">
-    <div class="flex p-3">
-      <div class="font-medium" v-if="isPrevious">Previous Day <span v-if="isToday" class="text-success">(Today)</span>
+    <div>
+      <!-- default daily -->
+      <div class="flex p-3" v-if="huddle.task_frequency == 'daily'">
+        <div class="font-medium" v-if="isPrevious">Previous Day <span v-if="isToday" class="text-success">(Today)</span>
+        </div>
+        <div class="font-medium" v-else>Selected Date <span v-if="isToday" class="text-success">(Today)</span> </div>
+        <div class="ml-auto font-medium" v-if="!isPrevious">
+          {{ useDateFormatter().formatDate(currentDate) }}
+        </div>
+        <DatePicker class="ml-auto font-medium" v-else v-model="currentDate" @update:modelValue="fetch" />
       </div>
-      <div class="font-medium" v-else>Selected Date <span v-if="isToday" class="text-success">(Today)</span> </div>
-      <div class="ml-auto font-medium" v-if="!isPrevious">
-        {{ useDateFormatter().formatDate(currentDate) }}
+      <!-- weekly -->
+      <div class="flex p-3" v-else>
+        <div class="font-medium" v-if="isPrevious">Previous Week
+          <span v-if="isThisWeekCheck" class="text-success">(This
+            Week)</span>
+        </div>
+        <div class="font-medium" v-else>Selected Week <span v-if="isThisWeekCheck" class="text-success">(This
+            Week)</span>
+        </div>
+        <div class="ml-auto font-medium" v-if="!isPrevious">
+          {{ formattedWeekRange }}
+        </div>
+
+        <DatePickerWeekly class="ml-auto font-medium" v-else v-model="selectedWeek"
+          @update:modelValue="fetchWeekData" />
       </div>
-      <DatePicker class="ml-auto font-medium" v-else v-model="currentDate" @update:modelValue="fetch" />
+
     </div>
-    <WordBarometer :date="currentDate" :huddleUser="huddleUser" />
+    <WordBarometer :date="currentDate" :huddleUser="huddleUser" :huddle="huddle" :firstDateInWeek="formattedFirstDay"
+      :lastDateInWeek="formattedLastDay" v-if="huddle.check_in_format == 'word_barometer'" />
+
+    <TopWin :date="currentDate" :huddle="huddle" :firstDateInWeek="formattedFirstDay" :lastDateInWeek="formattedLastDay"
+      :huddleUser="huddleUser" v-else />
+
     <div v-if="!isLoading">
-      <Group class="mb-3 border-b" :readOnly="isDatePassed" :limit="1" :huddleUser="huddleUser" :currentDate="currentDate"
-        priority="1-big" label="1 Big Thing" :taskPriorities="taskPriorities" />
-      <Group class="mb-3 border-b" :readOnly="isDatePassed" :limit="3" :huddleUser="huddleUser" :currentDate="currentDate"
-        priority="3-medium" label="3 Medium Things" :taskPriorities="taskPriorities" />
+      <Group class="mb-3 border-b" :readOnly="isDatePassed" :limit="1" :huddleUser="huddleUser"
+        :currentDate="currentDate" priority="1-big" label="1 Big Thing" :taskPriorities="taskPriorities"
+        :huddle="huddle" :firstDateInWeek="formattedFirstDay" :lastDateInWeek="formattedLastDay" />
+      <Group class="mb-3 border-b" :readOnly="isDatePassed" :limit="3" :huddleUser="huddleUser"
+        :currentDate="currentDate" priority="3-medium" label="3 Medium Things" :taskPriorities="taskPriorities"
+        :huddle="huddle" :firstDateInWeek="formattedFirstDay" :lastDateInWeek="formattedLastDay" />
       <Group :readOnly="isDatePassed" :limit="5" :huddleUser="huddleUser" :currentDate="currentDate" priority="5-small"
-        label="5 Small Things" :taskPriorities="taskPriorities" />
+        label="5 Small Things" :taskPriorities="taskPriorities" :huddle="huddle" :firstDateInWeek="formattedFirstDay"
+        :lastDateInWeek="formattedLastDay" />
 
       <ClearAPath :huddleUser="huddleUser" :taskPriorities="taskPriorities" :readOnly="isDatePassed" />
     </div>
@@ -42,13 +70,16 @@
 <script setup lang="ts">
 // npm dependencies
 import { computed, onMounted, ref, watch, type PropType } from 'vue'
-import { isSameDay, parseISO, startOfDay } from 'date-fns'
+import { format, isSameDay, parseISO, startOfDay, startOfWeek, endOfWeek, isWithinInterval, subWeeks, isThisWeek } from 'date-fns'
 
 // composables
 import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 
 // custom types
 import type { HuddleUser } from '@/types/Huddle/HuddleUser'
+
+// types
+import type { Huddle } from '@/types/Huddle/Huddle'
 
 // store
 import { taskPriorityStore } from '@/stores/task/task_priority'
@@ -58,8 +89,10 @@ import { sessionStore } from '@/stores/session/session'
 // relative components
 import Group from './components/Group/index.vue'
 import WordBarometer from './components/WordBarometer/index.vue'
+import TopWin from '@/views/Organization/children/Huddles/children/Detail/children/Main/children/TaskPriorities/components/135Model/components/TopWin/index.vue'
 import ClearAPath from './components/ClearAPath/index.vue'
 import DatePicker from './components/DatePicker.vue'
+import DatePickerWeekly from './components/DatePickerWeekly.vue'
 
 const props = defineProps({
   huddleUser: {
@@ -73,6 +106,10 @@ const props = defineProps({
   isPrevious: {
     type: Boolean,
     default: false
+  },
+  huddle: {
+    type: Object as PropType<Huddle>,
+    required: true
   }
 })
 
@@ -88,6 +125,53 @@ const isDatePassed = computed(() => {
   return date.getTime() < startOfDay(new Date()).getTime()
 })
 const isToday = computed(() => isSameDay(parseISO(currentDate.value), new Date()))
+const isThisWeekCheck = computed(() => {
+  const parsedDate = parseISO(props.date);
+  return isThisWeek(parsedDate, { weekStartsOn: 1 });
+});
+
+
+// First and last days of the current week
+const firstDayOfWeek = computed(() =>
+  startOfWeek(parseISO(currentDate.value), { weekStartsOn: 1 }) // Monday
+);
+const lastDayOfWeek = computed(() =>
+  endOfWeek(parseISO(currentDate.value), { weekStartsOn: 1 }) // Sunday
+);
+
+const formattedFirstDay = computed(() => format(firstDayOfWeek.value, 'yyyy-MM-dd'))
+const formattedLastDay = computed(() => format(lastDayOfWeek.value, 'yyyy-MM-dd'))
+
+// Formatted range
+const formattedWeekRange = computed(() => {
+  const firstDay = firstDayOfWeek.value;
+  const lastDay = lastDayOfWeek.value;
+
+  const firstDayFormatted = format(firstDay, 'dd MMM'); // e.g., "Nov 25"
+  const lastDayFormatted = format(lastDay, 'dd MMM, yyyy'); // e.g., "Dec 1, 2024"
+
+  return `${firstDayFormatted} - ${lastDayFormatted}`;
+});
+
+
+const selectedWeek = computed({
+  get() {
+    return {
+      start: formattedFirstDay.value,
+      end: formattedLastDay.value,
+    };
+  },
+  set(newValue: { start: string, end: string }) {
+    currentDate.value = newValue.start;
+  }
+});
+
+function fetchWeekData(newWeek: { start: string; end: string }) {
+  console.log('Fetching data for:', newWeek);
+  // Fetch data logic here
+}
+
+
 const taskPriorities = computed(() =>
   taskPriorityStore()
     .entries.filter(

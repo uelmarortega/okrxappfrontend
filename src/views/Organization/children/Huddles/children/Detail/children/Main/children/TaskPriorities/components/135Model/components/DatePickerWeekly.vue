@@ -1,0 +1,101 @@
+<template>
+  <div>
+    <Dropdown align="center" width="[300px]">
+      <template #trigger>
+        <button>
+          {{ formattedWeekRange }}
+        </button>
+      </template>
+
+      <template #content>
+        <div class="flex">
+          <VDatePicker v-model="selectedDate" @update:modelValue="handleUpdate" class="mx-auto" borderless mode="date"
+            :first-day-of-week="2" :max-date="maxDate" :attributes="[...weekAttributes, currentDateAttribute]" />
+        </div>
+      </template>
+    </Dropdown>
+  </div>
+</template>
+<script setup lang="ts">
+import { ref, computed, watch } from 'vue';
+import { format, startOfWeek, endOfWeek, subDays } from 'date-fns';
+
+// Common components
+import Dropdown from '@/components/atomic-design/atoms/Dropdown.vue';
+import { timerStore } from '@/stores/timer';
+
+const props = defineProps(['modelValue']);
+const emits = defineEmits(['update:modelValue']);
+
+// States
+const selectedDate = ref<Date | null>(null);
+
+// Computed Properties
+const startOfSelectedWeek = computed(() =>
+  selectedDate.value ? startOfWeek(selectedDate.value, { weekStartsOn: 1 }) : null
+);
+const endOfSelectedWeek = computed(() =>
+  selectedDate.value ? endOfWeek(selectedDate.value, { weekStartsOn: 1 }) : null
+);
+
+const formattedWeekRange = computed(() => {
+  if (!startOfSelectedWeek.value || !endOfSelectedWeek.value) return '';
+
+  const startDate = format(startOfSelectedWeek.value, 'MMM d'); // e.g., "Nov 25"
+  const endDate = format(endOfSelectedWeek.value, 'MMM d, yyyy'); // e.g., "Dec 1, 2024"
+
+  return `${startDate} - ${endDate}`;
+});
+
+const maxDate = computed(() => subDays(timerStore().date, 1));
+
+const weekAttributes = computed(() => {
+  if (!startOfSelectedWeek.value || !endOfSelectedWeek.value) return '';
+  return [
+    {
+      key: 'highlighted-week',
+      highlight: 'gray',
+      dates: {
+        start: new Date(format(startOfSelectedWeek.value, 'yyyy-MM-dd')),
+        end: new Date(format(endOfSelectedWeek.value, 'yyyy-MM-dd'))
+      },
+      popover: {
+        label: 'Weekly Date Range'
+      }
+    },
+  ];
+});
+
+const currentDateAttribute = computed(() => {
+  return {
+    key: 'today',
+    highlight: 'blue',
+    dates: new Date(),
+    popover: {
+      label: 'Current Date'
+    }
+  };
+});
+
+// Methods
+function handleUpdate(date: Date) {
+  if (!selectedDate.value || date.getTime() !== selectedDate.value.getTime()) {
+    selectedDate.value = date;
+    emits('update:modelValue', {
+      start: format(startOfWeek(date, { weekStartsOn: 1 }), 'yyyy-MM-dd'),
+      end: format(endOfWeek(date, { weekStartsOn: 1 }), 'yyyy-MM-dd'),
+    });
+  }
+}
+
+// Watch the `modelValue` to keep the state synced
+watch(
+  () => props.modelValue,
+  (newValue) => {
+    if (newValue && newValue.start) {
+      selectedDate.value = new Date(newValue.start);
+    }
+  },
+  { immediate: true }
+);
+</script>

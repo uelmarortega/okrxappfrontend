@@ -32,8 +32,8 @@
           </InfiniteScroll>
         </div>
         <div v-if="isUsingScoreboardSuggestions" class="p-2">
-          <MatchScoreboard v-show="!form.busy" ref="matchScoreboard" :form="form" :huddleId="huddleUser.huddle_id" :userId="huddleUser.user_id"
-            :task-title="form.title" />
+          <MatchScoreboard v-show="!form.busy" ref="matchScoreboard" :form="form" :huddleId="huddleUser.huddle_id"
+            :userId="huddleUser.user_id" :task-title="form.title" />
         </div>
         <div class="flex p-2">
           <div v-if="!isUsingScoreboardSuggestions">
@@ -88,6 +88,7 @@ import { Spinner } from 'flowbite-vue'
 
 // types
 import type { HuddleUser } from '@/types/Huddle/HuddleUser'
+import type { Huddle } from '@/types/Huddle/Huddle'
 
 // store
 import { taskStore } from '@/stores/task/task'
@@ -128,11 +129,23 @@ const props = defineProps({
   status: {
     type: String,
   },
-  enablePowerMoveOption: Boolean
+  enablePowerMoveOption: Boolean,
+  huddle: {
+    type: Object as PropType<Huddle>,
+    required: true
+  },
+  firstDateInWeek: {
+    type: String,
+    required: true
+  },
+  lastDateInWeek: {
+    type: String,
+    required: true
+  },
 })
 
 // state
-const matchScoreboard = ref<InstanceType <typeof MatchScoreboard>>()
+const matchScoreboard = ref<InstanceType<typeof MatchScoreboard>>()
 const target = ref(null)
 const input = ref<InstanceType<typeof Input>>()
 const searchInput = ref<InstanceType<typeof Input>>()
@@ -213,6 +226,12 @@ function selectExistingTask() {
 }
 
 function submit() {
+  if (props.huddle.task_frequency == 'weekly') {
+    //regular tasks
+    form.value.status = 'this-week'
+    form.value.prioriy_date = props.firstDateInWeek
+    form.value.due_date = props.lastDateInWeek
+  }
 
   //if type is power-move, call taskStore and trigger okrx selector
   if (form.value.task_type == 'power-move') {
