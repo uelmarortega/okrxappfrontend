@@ -1,13 +1,7 @@
 <template>
   <div v-permission="'Huddles.create'" possiblyRenderUnableToAccessPage>
-    <Create
-      :menus="menuItems"
-      :module-name="moduleName"
-      :module-list="moduleList"
-      :form="form"
-      :store="huddleStore()"
-      @successful="handleSuccess"
-    />
+    <Create :menus="menuItems" :module-name="moduleName" :module-list="moduleList" :form="form" :store="huddleStore()"
+      @successful="handleSuccess" />
   </div>
 </template>
 
@@ -137,6 +131,8 @@ const form: any = ref(
       { alias: 'F', name: 'Friday', day_of_week: 'day-6' }
     ],
     send_to_microsoft_teams: false,
+    task_frequency: 'daily',
+    check_in_format: 'word_barometer'
   })
 )
 
