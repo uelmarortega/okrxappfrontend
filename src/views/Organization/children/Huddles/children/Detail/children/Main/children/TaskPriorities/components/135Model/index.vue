@@ -123,6 +123,8 @@ const isDatePassed = computed(() => {
 
   return date.getTime() < startOfDay(new Date()).getTime()
 })
+
+
 const isToday = computed(() => isSameDay(parseISO(currentDate.value), new Date()))
 const isThisWeekCheck = computed(() => {
   const parsedDate = parseISO(props.date);
@@ -190,21 +192,18 @@ function getCurrentOrEarlierPriorityDate() {
       i.user_id === sessionStore().meta?.current_user_id &&
       i.huddle_id === props.huddleUser.huddle_id
     )
-    .sort((a: any, b: any) => b.priority_date.localeCompare(a.priority_date)); // Sort descending by priority_date
+    .sort((a: any, b: any) => b.priority_date.localeCompare(a.priority_date));
 
-
-  if (huddle.value?.task_frequency === 'daily') {
-    return task_priorities.find((i: any) => i.priority_date <= currentDate.value)?.priority_date;
-  }
-
-  if (huddle.value?.task_frequency === 'weekly') {
-    return task_priorities.find(
-      (i: any) =>
-        i.priority_date >= formattedFirstDay.value && i.due_date <= formattedLastDay.value
-    )?.priority_date;
-  }
-
-  return null; // Default return if no date is found
+  // if (huddle.value?.task_frequency === 'daily') {
+  return task_priorities.find((i: any) => i.priority_date <= currentDate.value)?.priority_date;
+  // }
+  // if (huddle.value?.task_frequency === 'weekly') {
+  //   return task_priorities.find(
+  //     (i: any) =>
+  //       i.priority_date >= formattedFirstDay.value && i.due_date <= formattedLastDay.value
+  //   )?.priority_date;
+  // }
+  // return null; // Default return if no date is found
 }
 
 
@@ -243,7 +242,10 @@ function fetch() {
       abort_controller: abortController.value
     })
     .then(() => {
-      if (props.isPrevious) {
+      //navigate to getCurrentOrEarlierPriorityDate method
+      //right now the auto detection for current or earlier is only available for daily
+      //not advisable for weekly
+      if (props.isPrevious && huddle.value?.task_frequency == 'daily') {
         const date = getCurrentOrEarlierPriorityDate()
         if (date) {
           currentDate.value = date

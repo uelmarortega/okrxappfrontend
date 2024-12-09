@@ -4,6 +4,10 @@
     <span v-if="huddle?.task_frequency === 'daily'">
       {{ useDateFormatter().formatDate(taskPriority.due_date, 'MMMM dd') }}
     </span>
+    <span v-else-if="taskPriority.is_catch_up">
+      {{
+        useDateFormatter().formatDate(taskPriority.priority_date, 'MMMM dd') }}
+    </span>
     <span v-else>
       {{ useDateFormatter().formatDate(taskPriority.priority_date, 'MMMM dd') }} - {{
         useDateFormatter().formatDate(taskPriority.due_date, 'MMMM dd') }}
@@ -39,10 +43,15 @@ const tooltipContent = computed(() => {
     return `<div class='text-sm'><span> Due Date: </span> ${dateFormatter.formatDate(
       props.taskPriority.due_date
     )}</div>`;
+  } else if (props.taskPriority.is_catch_up) {
+    return `<div class='text-sm'>
+              <span> Priority Date: </span> ${dateFormatter.formatDate(props.taskPriority.priority_date)} <br />
+              <span> Due Date: </span>  ${dateFormatter.formatDate(props.taskPriority.due_date)} (Catch Up) 
+            </div>`;
   } else {
     return `<div class='text-sm'>
               <span> Priority Date: </span> ${dateFormatter.formatDate(props.taskPriority.priority_date)} <br />
-              <span> Due Date: </span>  ${dateFormatter.formatDate(props.taskPriority.due_date)}
+              <span> Due Date: </span>  ${dateFormatter.formatDate(props.taskPriority.due_date)} 
             </div>`;
   }
 });
