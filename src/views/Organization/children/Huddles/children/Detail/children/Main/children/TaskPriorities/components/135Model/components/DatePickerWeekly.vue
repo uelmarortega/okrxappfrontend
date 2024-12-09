@@ -81,11 +81,13 @@ const currentDateAttribute = computed(() => {
 });
 
 // Methods
-function handleUpdate(date: Date) {
-  selectedDate.value = date;
+function handleUpdate(date?: Date) {
+  const targetDate = date || new Date();
+  selectedDate.value = targetDate;
+
   emits('update:modelValue', {
-    start: format(startOfWeek(date, { weekStartsOn: 1 }), 'yyyy-MM-dd'),
-    end: format(endOfWeek(date, { weekStartsOn: 1 }), 'yyyy-MM-dd'),
+    start: format(startOfWeek(targetDate, { weekStartsOn: 1 }), 'yyyy-MM-dd'),
+    end: format(endOfWeek(targetDate, { weekStartsOn: 1 }), 'yyyy-MM-dd'),
   });
 }
 // Watch the `modelValue` to keep the state synced
