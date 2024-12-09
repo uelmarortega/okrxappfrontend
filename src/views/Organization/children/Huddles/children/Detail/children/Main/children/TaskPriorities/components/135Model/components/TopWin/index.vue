@@ -15,11 +15,29 @@
         </div>
         <RichTextEditor ref="richTextEditor" v-else-if="topWin && isEditable" :debounce="1000" @change="handleUpdated"
           @blur="handleBlur" @focus="handleFocus" autoScroll applyMaxWidth v-model="form.win" class="h-[200px]"
-          :class="{ 'cursor-progress': form.busy }" disableToolbarCode>
+          :class="{ 'cursor-progress': form.busy, '!fixed !h-full w-full left-0 top-0 bg-white z-[100]': isEditorExpanded }"
+          :disableToolbarCode="!isEditorExpanded">
+          <template #appendToolbar>
+            <div class="ml-auto flex items-center font-bold text-gray-600">
+              <div class="mr-5" v-if="isEditorExpanded">
+                <div v-if="huddle?.task_frequency === 'daily'">
+                  {{ useDateFormatter().formatDate(date) }}
+                </div>
+                <div v-else>
+                  {{ formattedWeekRange }}
+                </div>
+              </div>
+              <button class="outline-none" @click="expand"
+                v-tippy="{ content: isEditorExpanded ? `Minimize Content <span class='bg-black px-1'>esc</span>` : 'Expand Content' }">
+                <Fa v-if="!isEditorExpanded" :icon="['fal', 'expand']" />
+                <Fa v-else :icon="['fal', 'close']" style="font-size: 25px;" />
+              </button>
+            </div>
+          </template>
         </RichTextEditor>
         <div class="h-[80px]" v-else>
           <div class="absolute-center">
-            <Button @click="create" size="xs" class="rounded-md">
+            <Button @click="create" size="md" class="rounded-md">
               <Fa :icon="['fal', 'pen']" class="mr-2" />
               Write Wins
             </Button>
@@ -34,8 +52,8 @@
 </template>
 <script setup lang="ts">
 //npm dependencies
-import { computed, watch, type PropType, ref } from 'vue';
-import { isToday, parseISO, startOfDay, startOfWeek } from 'date-fns';
+import { computed, watch, type PropType, ref, nextTick } from 'vue';
+import { isToday, parseISO, startOfDay, startOfWeek, format } from 'date-fns';
 import { Button } from 'flowbite-vue';
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 import { useRoute } from 'vue-router'
@@ -43,6 +61,10 @@ import { useRoute } from 'vue-router'
 // stores
 import { topWinStore } from '@/stores/huddle/top_win';
 import { huddleStore } from '@/stores/huddle/huddle'
+import { sessionStore } from '@/stores/session/session';
+
+// composables
+import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 
 //types
 import type { HuddleUser } from '@/types/Huddle/HuddleUser';
@@ -82,6 +104,7 @@ const form = ref(new Form({
   win: null,
 }))
 
+const richTextEditor = ref<InstanceType<typeof RichTextEditor>>()
 const handleFocus = () => {
   isFocused.value = true;
 };
@@ -92,6 +115,8 @@ const handleBlur = () => {
 const huddle = computed(() =>
   huddleStore().entries.find((i: any) => i.huddle_id == route.params.huddle_id)
 )
+
+const isEditorExpanded = computed(() => sessionStore().meta?.expanded_win == huddle.value?.huddle_id)
 
 const topWin = computed(() => {
   const storeEntries = topWinStore().entries;
@@ -148,6 +173,16 @@ const isDatePassed = computed(() => {
   return parseISO(props.firstDateInWeek) < startOfThisWeek;
 });
 
+const formattedWeekRange = computed(() => {
+  const firstDay = parseISO(props.firstDateInWeek);
+  const lastDay = parseISO(props.lastDateInWeek);
+
+  const firstDayFormatted = format(firstDay, 'dd MMMM'); // e.g., "Nov 25"
+  const lastDayFormatted = format(lastDay, 'dd MMMM, yyyy'); // e.g., "Dec 1, 2024"
+
+  return `${firstDayFormatted} - ${lastDayFormatted}`;
+});
+
 function handleUpdated() {
   if (topWin.value) {
     delete form.value.winable_type
@@ -164,6 +199,19 @@ function create() {
   form.value.win_date = props.date
   form.value.user_id = props.huddleUser.user_id
   topWinStore().post(form.value)
+}
+
+function expand() {
+
+  if (!isEditorExpanded.value) {
+    sessionStore().setMeta({ expanded_win: huddle.value?.huddle_id })
+  } else {
+    sessionStore().setMeta({ expanded_win: null })
+  }
+
+  nextTick(() => {
+    richTextEditor.value?.focus(true)
+  })
 }
 
 watch(() => [props.date, props.huddleUser], () => {
