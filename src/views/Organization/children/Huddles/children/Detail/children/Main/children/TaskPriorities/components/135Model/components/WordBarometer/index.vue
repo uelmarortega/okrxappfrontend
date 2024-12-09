@@ -36,14 +36,17 @@
   </div>
 </template>
 <script setup lang="ts">
-import { wordBarometerStore } from '@/stores/huddle/word_barometer';
-import type { HuddleUser } from '@/types/Huddle/HuddleUser';
-import { isToday, parseISO, startOfDay, startOfWeek, isThisWeek } from 'date-fns';
+// npm dependencies
 import { computed, watch, type PropType, ref } from 'vue';
+import { isToday, parseISO, startOfDay, startOfWeek } from 'date-fns';
+import { useRoute } from 'vue-router'
+
+// stores
+import { wordBarometerStore } from '@/stores/huddle/word_barometer';
+import { huddleStore } from '@/stores/huddle/huddle'
 
 // types
-import type { Huddle } from '@/types/Huddle/Huddle'
-
+import type { HuddleUser } from '@/types/Huddle/HuddleUser';
 
 const props = defineProps({
   date: {
@@ -54,22 +57,17 @@ const props = defineProps({
     type: Object as PropType<HuddleUser>,
     required: true
   },
-  huddle: {
-    type: Object as PropType<Huddle>,
-    required: true
-  },
   firstDateInWeek: {
     type: String,
-    required: true
   },
   lastDateInWeek: {
     type: String,
-    required: true
   },
 })
 
 // state
 const isLoading = ref(false)
+const route = useRoute()
 const form = ref(new Form({
   user_id: null,
   huddle_id: null,
@@ -81,10 +79,13 @@ const form = ref(new Form({
 // computed
 // const wordBarometer = computed(() => wordBarometerStore().entries.find(i => i.huddle_id === props.huddleUser.huddle_id && i.user_id === props.huddleUser.user_id && i.huddle_date === props.date))
 // const isDatePassed = computed(() => startOfDay(new Date).getTime() > parseISO(props.date).getTime())
+const huddle = computed(() =>
+  huddleStore().entries.find((i: any) => i.huddle_id == route.params.huddle_id)
+)
 const wordBarometer = computed(() => {
   const storeEntries = wordBarometerStore().entries;
 
-  if (props.huddle.task_frequency === 'daily') {
+  if (huddle.value?.task_frequency === 'daily') {
     return storeEntries.find(
       i =>
         i.huddle_id === props.huddleUser.huddle_id &&
@@ -93,12 +94,14 @@ const wordBarometer = computed(() => {
     );
   }
 
-  if (props.huddle.task_frequency === 'weekly') {
+  if (huddle.value?.task_frequency === 'weekly') {
     return storeEntries.find(
       i =>
         i.huddle_id === props.huddleUser.huddle_id &&
         i.user_id === props.huddleUser.user_id &&
+        // @ts-ignore
         i.huddle_date >= props.firstDateInWeek &&
+        // @ts-ignore
         i.huddle_date <= props.lastDateInWeek
     );
   }
@@ -108,12 +111,14 @@ const wordBarometer = computed(() => {
 // const isEditable = computed(() => isToday(parseISO(props.date)))
 
 const isEditable = computed(() => {
-  if (props.huddle.task_frequency === 'daily') {
+  if (huddle.value?.task_frequency === 'daily') {
     return isToday(parseISO(props.date));  // Check if it's today for daily frequency
   }
 
-  if (props.huddle.task_frequency === 'weekly') {
+  if (huddle.value?.task_frequency === 'weekly') {
+    // @ts-ignore
     const startOfWeekDate = parseISO(props.firstDateInWeek);
+    // @ts-ignore
     const endOfWeekDate = parseISO(props.lastDateInWeek);
     const currentDate = new Date();
 
@@ -129,30 +134,15 @@ const isDatePassed = computed(() => {
   const parsedDate = parseISO(props.date);
   const today = new Date();
 
-  if (props.huddle.task_frequency === 'daily') {
+  if (huddle.value?.task_frequency === 'daily') {
     return startOfDay(today).getTime() > parsedDate.getTime();
   }
 
   // For non-daily task frequencies, check if the date is before the start of this week
   const startOfThisWeek = startOfWeek(today, { weekStartsOn: 1 });
+  // @ts-ignore
   return parseISO(props.firstDateInWeek) < startOfThisWeek;
 });
-
-
-// const isPastWeek = computed(() => {
-//   const parsedDate = parseISO(props.date);
-//   const today = new Date();
-
-//   const startOfThisWeek = startOfWeek(today, { weekStartsOn: 1 }); // Week starts on Monday
-//   return parsedDate < startOfThisWeek;
-// });
-
-// const isThisWeekCheck = computed(() => {
-//   const parsedDate = parseISO(props.date);
-//   return isThisWeek(parsedDate, { weekStartsOn: 1 });
-// });
-
-
 
 // functions
 function submit() {
@@ -173,7 +163,7 @@ function submit() {
 watch(() => [props.date, props.huddleUser], () => {
   isLoading.value = true
 
-  const dateRange = props.huddle.task_frequency === 'weekly'
+  const dateRange = huddle.value?.task_frequency === 'weekly'
     ? { huddle_date_range: JSON.stringify({ from: props.firstDateInWeek, to: props.lastDateInWeek }) }
     : {};
 
@@ -181,7 +171,7 @@ watch(() => [props.date, props.huddleUser], () => {
     params: {
       user_id: props.huddleUser.user_id,
       huddle_id: props.huddleUser.huddle_id,
-      ...(props.huddle.task_frequency === 'daily' && { huddle_date: props.date }),
+      ...(huddle.value?.task_frequency === 'daily' && { huddle_date: props.date }),
       ...dateRange
     },
     use_fetch_history: true

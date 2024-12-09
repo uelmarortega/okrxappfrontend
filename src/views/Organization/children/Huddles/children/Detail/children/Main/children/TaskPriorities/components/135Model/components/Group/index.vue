@@ -26,7 +26,7 @@
         </Draggable>
       </div>
       <Create class="mt-2" v-if="canAddMore" :priority="priority" :priorityDate="currentDate" :huddleUser="huddleUser"
-        :order="filteredTaskPriorities.length + 1" :huddle="huddle" :firstDateInWeek="firstDateInWeek"
+        :order="filteredTaskPriorities.length + 1" :firstDateInWeek="firstDateInWeek"
         :lastDateInWeek="lastDateInWeek" />
       <CatchUpTasks :taskPrioritiesCount="filteredTaskPriorities.length" :isDatePassed="isDatePassed"
         :catchUpTaskPriorities="catchUpTaskPriorities" :current-date="currentDate" :priority="priority"
@@ -38,11 +38,14 @@
 // npm dependencies
 import { computed, ref, type PropType } from 'vue'
 import { isBefore, parseISO, startOfDay } from 'date-fns'
+import { useRoute } from 'vue-router'
 
 // types
 import type { HuddleUser } from '@/types/Huddle/HuddleUser'
 import type { TaskPriority } from '@/types/Task/TaskPriority'
-import type { Huddle } from '@/types/Huddle/Huddle'
+
+// stores
+import { huddleStore } from '@/stores/huddle/huddle'
 
 // common components
 import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
@@ -83,35 +86,41 @@ const props = defineProps({
     type: Array as PropType<TaskPriority[]>,
     required: true
   },
-  huddle: {
-    type: Object as PropType<Huddle>,
-    required: true
-  },
   firstDateInWeek: {
     type: String,
-    required: true
   },
   lastDateInWeek: {
     type: String,
-    required: true
   },
 })
 
 const expanded = ref(true)
+const route = useRoute()
 
 // computed
+const huddle = computed(() =>
+  huddleStore().entries.find((i: any) => i.huddle_id == route.params.huddle_id)
+)
 const label = computed(() => props.label || props.priority)
 const filteredTaskPriorities = computed(() =>
   props.taskPriorities
-    .filter(
-      (i) =>
+    .filter((i) => {
+      const isWeekly = huddle.value?.task_frequency === 'weekly';
+      const isWithinDateRange = isWeekly
+        // @ts-ignore
+        ? i.priority_date >= props.firstDateInWeek && i.priority_date <= props.lastDateInWeek
+        : i.priority_date === props.currentDate;
+
+      return (
         i.priority === props.priority &&
-        i.priority_date == props.currentDate &&
-        i.user_id == props.huddleUser.user_id &&
-        i.huddle_id == props.huddleUser.huddle_id
-    )
+        isWithinDateRange &&
+        i.user_id === props.huddleUser.user_id &&
+        i.huddle_id === props.huddleUser.huddle_id
+      );
+    })
     .sort((a, b) => a.order - b.order)
-)
+);
+
 const noneCatchupTaskPriorities = computed(() =>
   filteredTaskPriorities.value.filter((i: any) => !i.is_catch_up)
 )

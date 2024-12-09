@@ -9,7 +9,8 @@
 
       <template #content>
         <div class="flex">
-          <VDatePicker @update:modelValue="handleUpdate" v-model="currentDate" class="mx-auto" borderless mode="date" :max-date="maxDate" />
+          <VDatePicker @update:modelValue="handleUpdate" v-model="currentDate" class="mx-auto" borderless mode="date"
+            :max-date="maxDate" />
         </div>
       </template>
     </Dropdown>

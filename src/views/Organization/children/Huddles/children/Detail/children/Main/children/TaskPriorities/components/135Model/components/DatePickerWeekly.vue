@@ -17,12 +17,15 @@
   </div>
 </template>
 <script setup lang="ts">
+// npm dependencies
 import { ref, computed, watch } from 'vue';
 import { format, startOfWeek, endOfWeek, subDays } from 'date-fns';
 
+// stores
+import { timerStore } from '@/stores/timer';
+
 // Common components
 import Dropdown from '@/components/atomic-design/atoms/Dropdown.vue';
-import { timerStore } from '@/stores/timer';
 
 const props = defineProps(['modelValue']);
 const emits = defineEmits(['update:modelValue']);
@@ -79,15 +82,12 @@ const currentDateAttribute = computed(() => {
 
 // Methods
 function handleUpdate(date: Date) {
-  if (!selectedDate.value || date.getTime() !== selectedDate.value.getTime()) {
-    selectedDate.value = date;
-    emits('update:modelValue', {
-      start: format(startOfWeek(date, { weekStartsOn: 1 }), 'yyyy-MM-dd'),
-      end: format(endOfWeek(date, { weekStartsOn: 1 }), 'yyyy-MM-dd'),
-    });
-  }
+  selectedDate.value = date;
+  emits('update:modelValue', {
+    start: format(startOfWeek(date, { weekStartsOn: 1 }), 'yyyy-MM-dd'),
+    end: format(endOfWeek(date, { weekStartsOn: 1 }), 'yyyy-MM-dd'),
+  });
 }
-
 // Watch the `modelValue` to keep the state synced
 watch(
   () => props.modelValue,

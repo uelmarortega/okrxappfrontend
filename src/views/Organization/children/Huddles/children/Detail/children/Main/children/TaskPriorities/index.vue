@@ -11,7 +11,7 @@
       <div class="bg-gray-100 rounded flex mb-10">
         <div class="w-full">
           <V135Model v-if="taskPriorityFormat === '1-3-5-model'" :huddleUser="currentHuddleUser" :date="previousDate"
-            :huddle="huddle" isPrevious />
+            isPrevious />
           <VTop3 v-else-if="taskPriorityFormat === 'top-3'" :huddleUser="currentHuddleUser" :date="previousDate"
             isPrevious />
         </div>
@@ -19,8 +19,7 @@
           <Fa :icon="['fal', 'arrow-right']" class="text-slate-500" />
         </div>
         <div class="w-full">
-          <V135Model v-if="taskPriorityFormat === '1-3-5-model'" :huddleUser="currentHuddleUser" :date="currentDate"
-            :huddle="huddle" />
+          <V135Model v-if="taskPriorityFormat === '1-3-5-model'" :huddleUser="currentHuddleUser" :date="currentDate" />
           <VTop3 v-else-if="taskPriorityFormat === 'top-3'" :huddleUser="currentHuddleUser" :date="currentDate" />
         </div>
       </div>
@@ -29,7 +28,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, type PropType, ref } from 'vue'
+import { computed, type PropType } from 'vue'
 import { format, parseISO, subDays, startOfWeek, subWeeks } from 'date-fns'
 
 // types

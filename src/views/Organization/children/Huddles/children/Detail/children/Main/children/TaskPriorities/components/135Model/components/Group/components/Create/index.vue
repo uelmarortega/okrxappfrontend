@@ -85,14 +85,16 @@ import { computed, onMounted, ref, nextTick, watchEffect, type PropType } from '
 import { Button } from 'flowbite-vue'
 import { onClickOutside } from '@vueuse/core'
 import { Spinner } from 'flowbite-vue'
+import { useRoute } from 'vue-router'
 
 // types
 import type { HuddleUser } from '@/types/Huddle/HuddleUser'
-import type { Huddle } from '@/types/Huddle/Huddle'
+
 
 // store
 import { taskStore } from '@/stores/task/task'
 import { taskPriorityStore } from '@/stores/task/task_priority'
+import { huddleStore } from '@/stores/huddle/huddle'
 
 // common components
 import InfiniteScroll from '@/components/atomic-design/molecules/InfiniteScroll.vue'
@@ -130,21 +132,16 @@ const props = defineProps({
     type: String,
   },
   enablePowerMoveOption: Boolean,
-  huddle: {
-    type: Object as PropType<Huddle>,
-    required: true
-  },
   firstDateInWeek: {
     type: String,
-    required: true
   },
   lastDateInWeek: {
     type: String,
-    required: true
   },
 })
 
 // state
+const route = useRoute()
 const matchScoreboard = ref<InstanceType<typeof MatchScoreboard>>()
 const target = ref(null)
 const input = ref<InstanceType<typeof Input>>()
@@ -192,6 +189,9 @@ const ignoreSearch = ref(false)
 const errorIndicator = ref<InstanceType<typeof ErrorIndicator>>()
 
 // computed
+const huddle = computed(() =>
+  huddleStore().entries.find((i: any) => i.huddle_id == route.params.huddle_id)
+)
 const taskQuery = computed(() => ({
   search: ignoreSearch.value ? null : search.value,
   assigned_user_id: props.huddleUser.user_id
@@ -226,7 +226,7 @@ function selectExistingTask() {
 }
 
 function submit() {
-  if (props.huddle.task_frequency == 'weekly') {
+  if (huddle.value?.task_frequency == 'weekly') {
     //regular tasks
     form.value.status = 'this-week'
     form.value.prioriy_date = props.firstDateInWeek

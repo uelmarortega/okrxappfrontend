@@ -8,13 +8,18 @@
       { 'border-primary': isFocused }
     ]">
       <div v-if="!isLoading" class="grow">
-        <RichTextEditor ref="richTextEditor" v-if="topWin" :debounce="1000" @change="handleUpdated" @blur="handleBlur"
-          @focus="handleFocus" autoScroll applyMaxWidth v-model="form.win" class="h-[200px]"
+        <div v-if="topWin && !isEditable" class="min-h-[200px]">
+          <PerfectScrollbar id="calendar-scrollbar" class="w-full h-full flex flex-col !absolute">
+            <div v-html="form.win" class="px-3 py-2"></div>
+          </PerfectScrollbar>
+        </div>
+        <RichTextEditor ref="richTextEditor" v-else-if="topWin && isEditable" :debounce="1000" @change="handleUpdated"
+          @blur="handleBlur" @focus="handleFocus" autoScroll applyMaxWidth v-model="form.win" class="h-[200px]"
           :class="{ 'cursor-progress': form.busy }" disableToolbarCode>
         </RichTextEditor>
         <div class="h-[80px]" v-else>
           <div class="absolute-center">
-            <Button @click="create">
+            <Button @click="create" size="xs" class="rounded-md">
               <Fa :icon="['fal', 'pen']" class="mr-2" />
               Write Wins
             </Button>
@@ -29,17 +34,18 @@
 </template>
 <script setup lang="ts">
 //npm dependencies
-import { Button } from 'flowbite-vue';
-
-import { topWinStore } from '@/stores/huddle/top_win';
-
-import type { HuddleUser } from '@/types/Huddle/HuddleUser';
-import { isToday, parseISO, startOfDay, startOfWeek } from 'date-fns';
 import { computed, watch, type PropType, ref } from 'vue';
+import { isToday, parseISO, startOfDay, startOfWeek } from 'date-fns';
+import { Button } from 'flowbite-vue';
+import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
+import { useRoute } from 'vue-router'
 
-// types
-import type { Huddle } from '@/types/Huddle/Huddle'
+// stores
+import { topWinStore } from '@/stores/huddle/top_win';
+import { huddleStore } from '@/stores/huddle/huddle'
 
+//types
+import type { HuddleUser } from '@/types/Huddle/HuddleUser';
 
 // common components
 import RichTextEditor from '@/components/atomic-design/atoms/RichTextEditor/Default.vue'
@@ -62,13 +68,10 @@ const props = defineProps({
     type: String,
     required: true
   },
-  huddle: {
-    type: Object as PropType<Huddle>,
-    required: true
-  },
 })
 
 // state
+const route = useRoute()
 const isFocused = ref(false);
 const isLoading = ref(false)
 const form = ref(new Form({
@@ -86,11 +89,14 @@ const handleBlur = () => {
   isFocused.value = false;
 };
 
+const huddle = computed(() =>
+  huddleStore().entries.find((i: any) => i.huddle_id == route.params.huddle_id)
+)
 
 const topWin = computed(() => {
   const storeEntries = topWinStore().entries;
 
-  if (props.huddle.task_frequency === 'daily') {
+  if (huddle.value?.task_frequency === 'daily') {
     return storeEntries.find(
       i =>
         i.winable_id === props.huddleUser.huddle_id &&
@@ -99,7 +105,7 @@ const topWin = computed(() => {
     );
   }
 
-  if (props.huddle.task_frequency === 'weekly') {
+  if (huddle.value?.task_frequency === 'weekly') {
     return storeEntries.find(
       i =>
         i.winable_id === props.huddleUser.huddle_id &&
@@ -113,11 +119,11 @@ const topWin = computed(() => {
 
 
 const isEditable = computed(() => {
-  if (props.huddle.task_frequency === 'daily') {
+  if (huddle.value?.task_frequency === 'daily') {
     return isToday(parseISO(props.date));  // Check if it's today for daily frequency
   }
 
-  if (props.huddle.task_frequency === 'weekly') {
+  if (huddle.value?.task_frequency === 'weekly') {
     const startOfWeekDate = parseISO(props.firstDateInWeek);
     const endOfWeekDate = parseISO(props.lastDateInWeek);
     const currentDate = new Date();
@@ -133,7 +139,7 @@ const isDatePassed = computed(() => {
   const parsedDate = parseISO(props.date);
   const today = new Date();
 
-  if (props.huddle.task_frequency === 'daily') {
+  if (huddle.value?.task_frequency === 'daily') {
     return startOfDay(today).getTime() > parsedDate.getTime();
   }
 
@@ -163,7 +169,7 @@ function create() {
 watch(() => [props.date, props.huddleUser], () => {
   isLoading.value = true
 
-  const dateRange = props.huddle.task_frequency === 'weekly'
+  const dateRange = huddle.value?.task_frequency === 'weekly'
     ? { win_date_range: JSON.stringify({ from: props.firstDateInWeek, to: props.lastDateInWeek }) }
     : {};
 
@@ -171,7 +177,7 @@ watch(() => [props.date, props.huddleUser], () => {
     params: {
       user_id: props.huddleUser.user_id,
       winable_id: props.huddleUser.huddle_id,
-      ...(props.huddle.task_frequency === 'daily' && { win_date: props.date }),
+      ...(huddle.value?.task_frequency === 'daily' && { win_date: props.date }),
       ...dateRange
     },
     use_fetch_history: true

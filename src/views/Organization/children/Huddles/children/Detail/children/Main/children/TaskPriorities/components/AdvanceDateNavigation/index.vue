@@ -16,7 +16,7 @@
 </template>
 <script>
 // npm dependencies
-import { startOfWeek, endOfWeek, addDays, subWeeks, format, parseISO, addWeeks, isThisWeek } from 'date-fns'
+import { startOfWeek, subWeeks, format, parseISO, addWeeks, isThisWeek } from 'date-fns'
 
 // store
 import { taskPriorityStore } from '@/stores/task/task_priority'

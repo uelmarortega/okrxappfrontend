@@ -86,10 +86,10 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref, watch, onMounted, nextTick, type PropType } from 'vue'
-import { format, startOfWeek, endOfWeek, startOfDay, endOfDay, subDays, parseISO, startOfMonth, endOfMonth, subMonths, getMonth, getYear } from 'date-fns'
+import { computed, ref, watch, onMounted } from 'vue'
+import { format, startOfWeek, endOfWeek, startOfDay, endOfDay, subDays, parseISO } from 'date-fns'
 import { onClickOutside } from '@vueuse/core'
-import { Button, Spinner } from 'flowbite-vue'
+import { Button } from 'flowbite-vue'
 
 // stores
 import { taskPriorityStore } from '@/stores/task/task_priority';
@@ -178,7 +178,6 @@ const setView = (newView: string) => {
   }
 };
 
-const formatDateParent = (date: any) => format(date, 'd MMMM yyyy');
 const formatDateSub = (date: any) => format(date, 'yyyy-MM-dd');
 
 const weekAttributes = computed(() => {
