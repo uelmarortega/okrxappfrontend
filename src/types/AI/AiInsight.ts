@@ -6,6 +6,7 @@ type AiInsight = {
   ai_insightable_type: string
   type: string
   content: string
+  prompt: string
 
   created_at: string
   updated_at: string
