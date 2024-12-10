@@ -77,7 +77,7 @@ import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholde
 import InsightOverview from '../../../../../AIPowered/children/Insights/components/Generated/components/InsightOverview.vue';
 import EmotionalReflection from '../../../../../AIPowered/children/Insights/components/Generated/components/EmotionalReflection.vue';
 import NvcGuide from '../../../../../AIPowered/children/Insights/components/Generated/components/NvcGuide.vue';
-import OkrxOverview from '../../../../../AIPowered/children/Insights/components/Generated/components/OkrxOverview.vue';
+import OkrxOverview from '../../../../../AIPowered/children/Insights/components/Generated/components/OkrxOverview/index.vue';
 import KeyFocusAreas from '../../../../../AIPowered/children/Insights/components/Generated/components/KeyFocusAreas/index.vue';
 import SuggestedDiscussionTopics from '../../../../../AIPowered/children/Insights/components/Generated/components/SuggestedDiscussionTopics/index.vue';
 import CoachingLogOverview from '../../../../../AIPowered/children/Insights/components/Generated/components/CoachingLogOverview.vue'
