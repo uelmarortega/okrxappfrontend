@@ -53,7 +53,7 @@
                     :autoplay="true"
                   />
                   <Fa v-else :icon="['fas', 'sparkles']" class="mr-1" />
-                  Generate Preview
+                  Test Prompt
                 </button>
               </div>
             </div>
@@ -61,7 +61,7 @@
         </div>
         <div v-if="newInsightPreview" class="p-3 border-t bg-gray-200">
           <div>
-            <div class="font-semibold text-sm">Modified Prompt AI Insight Preview</div>
+            <div class="font-semibold text-sm">AI Insight Preview</div>
             <Textarea v-model="newInsightPreview" rows="2" debounce="500" autoResize />
           </div>
         </div>
