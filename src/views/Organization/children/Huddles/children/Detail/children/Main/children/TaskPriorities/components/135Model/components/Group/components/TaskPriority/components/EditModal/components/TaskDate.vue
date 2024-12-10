@@ -37,7 +37,7 @@
 </template>
 <script setup lang="ts">
 import { computed } from 'vue'
-import { isYesterday, isToday, isTomorrow, isPast, parseISO, addMinutes, format} from 'date-fns'
+import { isYesterday, isToday, isTomorrow, isPast, parseISO, addMinutes, format } from 'date-fns'
 const props = defineProps({
   taskDate: {
     type: String,
@@ -47,19 +47,19 @@ const props = defineProps({
     type: String,
     required: true
   },
-  isEndDate:{
+  isEndDate: {
     type: Boolean,
     required: true
   },
-  showYear:{
+  showYear: {
     type: Boolean,
     required: false,
   },
-  readOnly:{
+  readOnly: {
     type: Boolean,
     default: false
   },
-  initHidden:{
+  initHidden: {
     type: Boolean,
     default: false
   }
@@ -71,12 +71,12 @@ const isoDate = computed(() => {
 
 const relativeFormat = computed(() => {
 
-  if(isYesterday(isoDate.value!)){
+  if (isYesterday(isoDate.value!)) {
     return 'Yesterday'
-  }else{
-    if(isToday(isoDate.value!)) return 'Today'
-    if(isTomorrow(isoDate.value!)) return 'Tomorrow'
-    if(isPast(isoDate.value!)) return 'Overdue'
+  } else {
+    if (isToday(isoDate.value!)) return 'Today'
+    if (isTomorrow(isoDate.value!)) return 'Tomorrow'
+    if (isPast(isoDate.value!)) return 'Overdue'
   }
   return ''
 
@@ -84,33 +84,33 @@ const relativeFormat = computed(() => {
 })
 
 const isNearOrDue = computed(() => {
-  if(!['done', 'completed'].includes(props.taskStatus)){
-    if(props.isEndDate && isoDate.value){
-      if(isPast(isoDate.value)) return true
-      if(isToday(isoDate.value)) return true
-      if(isTomorrow(isoDate.value)) return  true
+  if (!['done', 'completed'].includes(props.taskStatus)) {
+    if (props.isEndDate && isoDate.value) {
+      if (isPast(isoDate.value)) return true
+      if (isToday(isoDate.value)) return true
+      if (isTomorrow(isoDate.value)) return true
       return false
-    }else{
+    } else {
       return false
     }
-  }else{
+  } else {
     return false
   }
 })
 
 const shortFormatWithYear = computed(() => {
-  if(!isoDate.value) return '';
-  return format(addMinutes(isoDate.value , -1 * new Date().getTimezoneOffset()), 'MMM dd, yyyy')
+  if (!isoDate.value) return '';
+  return format(addMinutes(isoDate.value, -1 * new Date().getTimezoneOffset()), 'MMM dd, yyyy')
 })
 
 const shortFormat = computed(() => {
-  if(!isoDate.value) return '';
-  return format(addMinutes(isoDate.value , -1 * new Date().getTimezoneOffset()), 'MMM dd')
+  if (!isoDate.value) return '';
+  return format(addMinutes(isoDate.value, -1 * new Date().getTimezoneOffset()), 'MMM dd')
 })
 
 const defaultDateFormat = computed(() => {
-  if(!isoDate.value) return '';
-  return format(addMinutes(isoDate.value , -1 * new Date().getTimezoneOffset()), 'MMMM dd, yyyy')
+  if (!isoDate.value) return '';
+  return format(addMinutes(isoDate.value, -1 * new Date().getTimezoneOffset()), 'MMMM dd, yyyy')
 })
 
 </script>

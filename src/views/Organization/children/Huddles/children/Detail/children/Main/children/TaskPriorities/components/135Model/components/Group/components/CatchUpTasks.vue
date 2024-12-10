@@ -4,24 +4,15 @@
       <Catchup class="inline-block mr-2" />
       <span class="text-danger font-medium">{{ catchUpTaskPriorities.length }}</span> Catch Up
     </div>
-    <div
-      v-if="catchUpTaskPriorities.length === 0"
-      class="absolute w-full bg-gray-50 rounded border border-dashed border-slate-300 p-3"
-    >
+    <div v-if="catchUpTaskPriorities.length === 0"
+      class="absolute w-full bg-gray-50 rounded border border-dashed border-slate-300 p-3">
       <span class="text-gray-500 text-sm"> Drag task from previous day </span>
     </div>
     <div class="relative">
-      <Draggable
-        hideHandle
-        class="relative min-h-[50px]"
-        :list="catchUpTaskPriorities"
-        @sorted="handleSorted"
-        :sort="!isDatePassed"
-        identifier-field="task_priority_id"
-        :group="group"
-      >
+      <Draggable hideHandle class="relative min-h-[50px]" :list="catchUpTaskPriorities" @sorted="handleSorted"
+        :sort="!isDatePassed" identifier-field="task_priority_id" :group="group">
         <template v-slot:body="{ item }">
-          <TaskPriority :taskPriority="item" />
+          <TaskPriority :taskPriority="item" :firstDateInWeek="firstDateInWeek" :lastDateInWeek="lastDateInWeek" />
         </template>
       </Draggable>
     </div>
@@ -64,6 +55,12 @@ const props = defineProps({
   currentDate: {
     type: [String],
     required: true
+  },
+  firstDateInWeek: {
+    type: String
+  },
+  lastDateInWeek: {
+    type: String
   }
 })
 
