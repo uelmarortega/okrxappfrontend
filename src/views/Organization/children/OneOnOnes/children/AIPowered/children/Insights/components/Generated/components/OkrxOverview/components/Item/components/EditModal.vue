@@ -27,7 +27,7 @@
             <Textarea v-if="oneOnOneUser?.role == OneOnOneUserRole.Member" v-model="memberInsight" rows="2" debounce="500" autoResize />
             <Textarea v-else v-model="leaderInsight" rows="2" debounce="500" autoResize />
           </div>
-          <div class="mb-3">
+          <div v-if="isPromptCustomizable" class="mb-3">
             <div class="font-semibold text-sm">Prompt</div>
             <div class="p-2 bg-primary text-white rounded">
               <Textarea v-if="isCustomizingPrompt" class="mb-2" v-model="prompt" rows="1" debounce="500" autoResize />
@@ -66,7 +66,7 @@
           </div>
         </div>
         <div class="border-t flex gap-y-4 p-2 justify-end">
-          <button :disabled="form.busy" class="text-danger mr-3">Discard</button>
+          <button @click="hide" :disabled="form.busy" class="text-danger mr-3">Discard</button>
           <Button @click="submit" :disabled="form.busy" class="flex items-center">
             <Spinner v-if="form.busy" class="mr-2" />
             Apply Changes
@@ -79,6 +79,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { computed, ref, type PropType } from 'vue'
+import { Spinner } from 'flowbite-vue'
 
 // enums
 import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole'
@@ -89,13 +90,14 @@ import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
 
 // store
 import { aiInsightStore } from '@/stores/ai/ai_insight'
+import { authStore } from '@/stores/auth'
 
 // common components
 import Modal from '@/components/atomic-design/molecules/Modal.vue'
 import Button from '@/components/atomic-design/atoms/Button.vue'
 import Textarea from '@/components/atomic-design/atoms/Textarea.vue'
 import LottieAnimation from '@/components/atomic-design/atoms/LottieAnimation.vue'
-import { Spinner } from 'flowbite-vue'
+import usePermission from '@/composables/usePermission'
 
 const props = defineProps({
   aiInsight: {
@@ -122,10 +124,14 @@ const form = ref(new Form({
 
 // computed
 const content = computed(() => JSON.parse(props.aiInsight.content))
+const isPromptCustomizable = computed(() => props.aiInsight.prompt != null && (usePermission().isAdmin() && authStore().currentOrganization?.organization_id == 1 || authStore().user?.email == 'matt@go.team'))
 
 // functions
 function edit() {
   fill()
+  isCustomizingPrompt.value = false
+  isGeneratingInsightPreview.value = false
+  newInsightPreview.value = null
   modal.value?.show()
 }
 function fill() {
@@ -145,6 +151,9 @@ function submit() {
   form.value.prompt = prompt.value
 
   aiInsightStore().patch(props.aiInsight.ai_insight_id, form.value)
+  .then(() => {
+    hide()
+  })
 }
 function generatePromptResultPreview() {
   isGeneratingInsightPreview.value = true

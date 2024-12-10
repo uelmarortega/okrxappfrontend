@@ -2,7 +2,7 @@
   <div v-if="isViewable && oneOnOne" class="h-full flex flex-col">
     <div class="border-b bg-white flex items-center my-[0.03rem]">
       <div class="flex-1 flex items-center">
-        <!-- regular routing -->1
+        <!-- regular routing -->
         <div v-if="route.name === 'one_on_one.export_preview'">
           <a :href="`/organization/${authStore()?.current_organization_uuid}/one-on-ones/${oneOnOne.one_on_one_id
             }/main`">
