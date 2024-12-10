@@ -1,43 +1,52 @@
 <template>
   <Modal ref="modal" style="z-index: 20;">
-    <div class="w-[1000px] bg-white rounded">
+    <div class="w-[1150px] bg-white rounded">
       <div class="flex items-center border-b px-4 py-4">
-        <TaskType :taskPriority="taskPriority" class="mr-1"/>
-        <FormInput inputClass="text-sm p-2 border-none" class="w-full" :form="form" field="title" placeholder="Task Title" @change="submit" />
+        <TaskType :taskPriority="taskPriority" class="mr-1" />
+        <FormInput inputClass="text-sm p-2 border-none" class="w-full" :form="form" field="title"
+          placeholder="Task Title" @change="submit" />
         <Fa :icon="['fal', 'times']" class="ml-2 cursor-pointer font-sans" @click="hide" />
       </div>
       <div class="relative w-full flex">
         <div class="border-b border-r py-4 flex w-1/2">
-          
-          <Status :taskPriority="taskPriority" class="pl-6 w-[70%]"/>
-          <ProductivityLevel :taskPriority="taskPriority" class="pl-2 w-[70%]"/>
-          <Assignee :taskPriority="taskPriority" class="pl-6 w-[70%]"/>
-          <Frequency :taskPriority="taskPriority" class="pl-6 w-[70%]"/>
+
+          <Status :taskPriority="taskPriority" class="pl-6 w-[70%]" />
+          <ProductivityLevel :taskPriority="taskPriority" class="pl-2 w-[70%]" />
+          <Assignee :taskPriority="taskPriority" class="pl-6 w-[70%]" />
+          <Frequency :taskPriority="taskPriority" class="pl-6 w-[70%]" />
         </div>
         <div class="w-1/2 flex pt-5 border-b">
           <div class="px-6">
             <div class="text-sm text-gray-600">Date Created</div>
             <div class="text-sm text-gray-800 mt-2">{{ shortDateFormat }}</div>
           </div>
-        
-         <SetAsPriority :taskPriority="taskPriority"/>
-         <div class="px-6" v-if="task!.priority === null">
-          <span class="text-sm text-gray-600 mb-2">Start Date</span>
-          <TaskDate :readOnly="task!.priority != null"
-             :taskDate="task!.start_date"
-             :taskStatus="task!.status"
-             :isEndDate="false"
-             :initHidden="false" :showYear="true"
-              />
+
+          <SetAsPriority :taskPriority="taskPriority" />
+          <div class="px-6" v-if="task!.priority === null">
+            <span class="text-sm text-gray-600 mb-2">Start Date</span>
+            <TaskDate :readOnly="task!.priority != null" :taskDate="task!.start_date" :taskStatus="task!.status"
+              :isEndDate="false" :initHidden="false" :showYear="true" />
           </div>
           <div class="px-6">
-            <span class="text-sm text-gray-600 mb-2">{{task!.priority == null ? 'End' : 'Due'}} Date</span>
-            <TaskDate :readOnly="task!.priority != null"
-             :taskDate="task!.due_date"
-             :taskStatus="task!.status"
-             :isEndDate="true"
-             :initHidden="false" :showYear="true"
-              />
+            <span class="text-sm text-gray-600 mb-2">{{ task!.priority == null ? 'End' : 'Due' }} Date</span>
+            <div class="flex items-center space-x-1 h-[30px]">
+              <TaskDate :readOnly="task!.priority != null" :taskDate="task!.due_date" :taskStatus="task!.status"
+                :isEndDate="true" :initHidden="false" :showYear="true" />
+
+              <div class="flex items-center space-x-1" v-if="!isDatePassed">
+                <span class="text-gray-500 mt-1">/</span>
+
+                <!-- Display "Set Time" when end_time is null -->
+                <div class="mt-1 text-gray-600 text-base hover:text-primary hover:font-medium cursor-pointer"
+                  @click="setTime" v-if="formDueDateTime.end_time == null && !isSetTime">
+                  Set Time
+                </div>
+
+                <!-- Display TimeSlot when end_time is not null or after clicking "Set Time" -->
+                <TimeSlot class="w-[132px] border-gray-300" v-model:end-time="formDueDateTime.end_time"
+                  :selected="formDueDateTime.end_time" @change="updateDueDateTime($event.target.value)" v-else />
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -45,29 +54,35 @@
         <div class="py-2">
           <Description :task="task!" />
         </div>
-        <RoadBlocks :taskPriority="taskPriority"/>
-        <Okrx :task-priority="taskPriority"/>
+        <RoadBlocks :taskPriority="taskPriority" />
+        <Okrx :task-priority="taskPriority" />
       </div>
     </div>
   </Modal>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref, type PropType, computed } from 'vue'
-import { parseISO, addMinutes, format } from 'date-fns'
-import {useToast} from 'vue-toast-notification';
+import { ref, type PropType, computed, onMounted } from 'vue'
+import { parseISO, addMinutes, format, startOfWeek } from 'date-fns'
+import { useToast } from 'vue-toast-notification';
 import 'vue-toast-notification/dist/theme-sugar.css';
 
 // types
 import type { TaskPriority } from '@/types/Task/TaskPriority';
-import type {Task} from '@/types/Task/Task';
+import type { Task } from '@/types/Task/Task';
 
 // stores
 import { taskStore } from '@/stores/task/task';
+import { taskPriorityStore } from '@/stores/task/task_priority';
+
+// composables
+import { end_time } from '@/composables/utils/useDefaultScheduleTime'
 
 // common components
 import Modal from '@/components/atomic-design/molecules/Modal.vue'
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
+import TimeSlot from '@/components/atomic-design/atoms/TimeSlot.vue'
+
 //related components
 import TaskType from './components/TaskType.vue'
 import Status from './components/Status.vue'
@@ -90,17 +105,31 @@ const props = defineProps({
 // state
 const modal = ref<typeof Modal>()
 const form = ref<Form>(new Form({
-  title: null
+  title: null,
 }))
 
+const formDueDateTime = ref<Form>(new Form({
+  end_time: end_time,
+}))
+
+const isSetTime = ref(false)
+
 // computed
-const task = computed(() => taskStore().entries.find((i:Task)=> i.task_id === props.taskPriority.task_id))
+const task = computed(() => taskStore().entries.find((i: Task) => i.task_id === props.taskPriority.task_id))
 
 const shortDateFormat = computed(() => {
-  if(!task.value?.created_at) return ''
-  let isoDate  = parseISO(task.value.created_at)
-  return format(addMinutes(isoDate , -1 * new Date().getTimezoneOffset()), 'MMM dd, yyyy')
+  if (!task.value?.created_at) return ''
+  let isoDate = parseISO(task.value.created_at)
+  return format(addMinutes(isoDate, -1 * new Date().getTimezoneOffset()), 'MMM dd, yyyy')
 })
+
+const isDatePassed = computed(() => {
+  const today = new Date();
+  // For non-daily task frequencies, check if the date is before the start of this week
+  const startOfThisWeek = startOfWeek(today, { weekStartsOn: 1 });
+  return parseISO(props.taskPriority.due_date) < startOfThisWeek;
+});
+
 
 // methods
 function show() {
@@ -112,17 +141,35 @@ function show() {
 function hide() {
   if (modal.value) {
     modal.value.hide()
+
+    setTimeout(() => {
+      isSetTime.value = false
+    }, 100)
   }
 }
-
+function setTime() {
+  isSetTime.value = true
+}
 
 function submit() {
   if (task.value && form.value.title)
     taskStore().patch(task.value?.task_id, form.value, null, true).then(() => {
-      useToast().success('Task has been updated successfully.',{position: 'top-right'})
+      useToast().success('Task has been updated successfully.', { position: 'top-right' })
     })
 }
 
+function updateDueDateTime(time: string) {
+  if (time) {
+    formDueDateTime.value.end_time = time
+    taskPriorityStore().patch(props.taskPriority.task_priority_id, formDueDateTime.value, null, true).then(() => {
+      useToast().success('Task has been updated successfully.', { position: 'top-right' })
+    })
+  }
+}
+
+onMounted(() => {
+  formDueDateTime.value.end_time = props.taskPriority.end_time
+})
 
 defineExpose({
   show,
@@ -136,4 +183,5 @@ defineExpose({
 
 .no-border {
   border: none;
-}</style>
+}
+</style>
