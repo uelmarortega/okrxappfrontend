@@ -1,6 +1,7 @@
 <template>
-  <Button disabled v-if="taskPriority.has_catch_up" size="xs" class="!py-1 task-placeholder" :class="taskPriority.status">
-    <span class="mr-2">
+  <Button disabled v-if="taskPriority.has_catch_up" size="xs" class="!py-1 px-2 rounded-sm task-placeholder"
+    :class="taskPriority.status">
+    <span class="mr-2 capitalize">
       {{ taskPriority.status }}
     </span>
   </Button>
@@ -35,7 +36,7 @@ import { taskPriorityStore } from '@/stores/task/task_priority'
 import Enum from '@/enum'
 
 // composables
-import { onMounted, ref } from 'vue'
+import { ref } from 'vue'
 
 // common components
 import Popper from '@/components/atomic-design/atoms/Popper.vue';
@@ -65,8 +66,4 @@ function updateStatus(status: any) {
       form.value.reset()
     })
 }
-
-onMounted(() => {
-  form.value.status = props.taskPriority.status
-})
 </script>

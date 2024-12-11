@@ -21,7 +21,7 @@
         <Draggable hideHandle class="relative min-h-[50px]" :list="noneCatchupTaskPriorities" @sorted="handleSorted"
           :sort="!isDatePassed" :group="group" identifier-field="task_priority_id">
           <template v-slot:body="{ item }">
-            <VTaskPriority :taskPriority="item" />
+            <VTaskPriority :taskPriority="item" :firstDateInWeek="firstDateInWeek" :lastDateInWeek="lastDateInWeek" />
           </template>
         </Draggable>
       </div>
@@ -29,8 +29,8 @@
         :order="filteredTaskPriorities.length + 1" :firstDateInWeek="firstDateInWeek"
         :lastDateInWeek="lastDateInWeek" />
       <CatchUpTasks :taskPrioritiesCount="filteredTaskPriorities.length" :isDatePassed="isDatePassed"
-        :catchUpTaskPriorities="catchUpTaskPriorities" :current-date="currentDate" :priority="priority"
-        :limit="limit" />
+        :catchUpTaskPriorities="catchUpTaskPriorities" :current-date="currentDate" :priority="priority" :limit="limit"
+        :firstDateInWeek="firstDateInWeek" :lastDateInWeek="lastDateInWeek" />
     </div>
   </div>
 </template>

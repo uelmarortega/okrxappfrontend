@@ -1,6 +1,6 @@
 <template>
   <div>
-    <Dropdown align="center" width="[300px]">
+    <Dropdown align="center" width="[300px]" :dont-close-on-content-click="isDateClicked">
       <template #trigger>
         <button>
           {{ formattedWeekRange }}
@@ -29,6 +29,7 @@ import Dropdown from '@/components/atomic-design/atoms/Dropdown.vue';
 
 const props = defineProps(['modelValue']);
 const emits = defineEmits(['update:modelValue']);
+const isDateClicked = ref(true)
 
 // States
 const selectedDate = ref<Date | null>(null);
@@ -84,11 +85,17 @@ const currentDateAttribute = computed(() => {
 function handleUpdate(date?: Date) {
   const targetDate = date || new Date();
   selectedDate.value = targetDate;
+  isDateClicked.value = false
 
   emits('update:modelValue', {
     start: format(startOfWeek(targetDate, { weekStartsOn: 1 }), 'yyyy-MM-dd'),
     end: format(endOfWeek(targetDate, { weekStartsOn: 1 }), 'yyyy-MM-dd'),
   });
+
+  setTimeout(() => {
+    //make sure set to default after emitted
+    isDateClicked.value = true
+  }, 1000)
 }
 // Watch the `modelValue` to keep the state synced
 watch(

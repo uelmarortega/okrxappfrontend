@@ -215,6 +215,8 @@ function discard() {
   selectedDate.value = new Date()
   range.value.start = new Date(format(firstDayOfWeek.value, 'yyyy-MM-dd'))
   range.value.end = new Date(format(lastDayOfWeek.value, 'yyyy-MM-dd'))
+
+  isOpen.value = false;
 };
 const apply = () => {
   isOpen.value = false;
