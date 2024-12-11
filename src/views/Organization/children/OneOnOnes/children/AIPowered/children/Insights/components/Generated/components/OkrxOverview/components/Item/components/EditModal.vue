@@ -1,8 +1,7 @@
 <template>
   <div>
-    <Button @click="edit" outlined size="sm">
-      <Fa :icon="['fal', 'pen']" class="mr-1" />
-      Edit
+    <Button @click="edit" size="xs" color="light" class="rounded-md">
+      <Fa :icon="['fal', 'pen']" class="mr-1"></Fa> Edit
     </Button>
 
     <Modal ref="modal">
@@ -24,14 +23,27 @@
         <div class="p-3">
           <div class="mb-3">
             <div class="font-semibold text-sm">Current Insight</div>
-            <Textarea v-if="oneOnOneUser?.role == OneOnOneUserRole.Member" v-model="memberInsight" rows="2" debounce="500" autoResize />
+            <Textarea
+              v-if="oneOnOneUser?.role == OneOnOneUserRole.Member"
+              v-model="memberInsight"
+              rows="2"
+              debounce="500"
+              autoResize
+            />
             <Textarea v-else v-model="leaderInsight" rows="2" debounce="500" autoResize />
           </div>
           <div v-if="isPromptCustomizable" class="mb-3">
             <div class="font-semibold text-sm">Prompt</div>
             <div class="p-2 bg-primary text-white rounded">
-              <Textarea v-if="isCustomizingPrompt" class="mb-2" v-model="prompt" rows="1" debounce="500" autoResize />
-              <div v-else class=" whitespace-pre-line">
+              <Textarea
+                v-if="isCustomizingPrompt"
+                class="mb-2"
+                v-model="prompt"
+                rows="1"
+                debounce="500"
+                autoResize
+              />
+              <div v-else class="whitespace-pre-line">
                 {{ aiInsight.prompt }}
               </div>
 
@@ -44,7 +56,13 @@
                 >
                   <Fa :icon="['fal', 'pen']" /> Customize
                 </button>
-                <button v-else :disabled="isGeneratingInsightPreview" @click="generatePromptResultPreview" class="bg-white !text-primary px-2 py-1 text-sm rounded inline-flex items-center" size="sm">
+                <button
+                  v-else
+                  :disabled="isGeneratingInsightPreview"
+                  @click="generatePromptResultPreview"
+                  class="bg-white !text-primary px-2 py-1 text-sm rounded inline-flex items-center"
+                  size="sm"
+                >
                   <LottieAnimation
                     v-if="isGeneratingInsightPreview"
                     path="/json/ai_powered/ai-icon.json"
@@ -79,7 +97,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { computed, ref, type PropType } from 'vue'
-import { Spinner } from 'flowbite-vue'
+import { Button, Spinner } from 'flowbite-vue';
 
 // enums
 import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole'
@@ -94,7 +112,6 @@ import { authStore } from '@/stores/auth'
 
 // common components
 import Modal from '@/components/atomic-design/molecules/Modal.vue'
-import Button from '@/components/atomic-design/atoms/Button.vue'
 import Textarea from '@/components/atomic-design/atoms/Textarea.vue'
 import LottieAnimation from '@/components/atomic-design/atoms/LottieAnimation.vue'
 import usePermission from '@/composables/usePermission'
@@ -117,14 +134,21 @@ const prompt = ref()
 const newInsightPreview = ref()
 const isCustomizingPrompt = ref(false)
 const isGeneratingInsightPreview = ref(false)
-const form = ref(new Form({
-  content: null,
-  prompt: null
-}))
+const form = ref(
+  new Form({
+    content: null,
+    prompt: null
+  })
+)
 
 // computed
 const content = computed(() => JSON.parse(props.aiInsight.content))
-const isPromptCustomizable = computed(() => props.aiInsight.prompt != null && (usePermission().isAdmin() && authStore().currentOrganization?.organization_id == 1 || authStore().user?.email == 'matt@go.team'))
+const isPromptCustomizable = computed(
+  () =>
+    props.aiInsight.prompt != null &&
+    ((usePermission().isAdmin() && authStore().currentOrganization?.organization_id == 1) ||
+      authStore().user?.email == 'matt@go.team')
+)
 
 // functions
 function edit() {
@@ -145,33 +169,32 @@ function hide() {
 function submit() {
   form.value.content = JSON.stringify({
     ...content.value,
-    leader_insight: leaderInsight.value,
-    team_member_insight: memberInsight.value
+    leader_insight: props.oneOnOneUser?.role == OneOnOneUserRole.Member ? leaderInsight.value : (newInsightPreview.value || leaderInsight.value),
+    team_member_insight: props.oneOnOneUser?.role == OneOnOneUserRole.Member ? (newInsightPreview.value || memberInsight.value) : memberInsight.value
   })
   form.value.prompt = prompt.value
 
-  aiInsightStore().patch(props.aiInsight.ai_insight_id, form.value)
-  .then(() => {
-    hide()
-  })
+  aiInsightStore()
+    .patch(props.aiInsight.ai_insight_id, form.value)
+    .then(() => {
+      hide()
+    })
 }
 function generatePromptResultPreview() {
   isGeneratingInsightPreview.value = true
-  aiInsightStore().generatePromptResultPreview(
-    props.aiInsight.ai_insight_id,
-    prompt.value
-  )
-  .then((data: any) => {
-    const result = JSON.parse(data.result)
-    console.log(result)
-    if (props.oneOnOneUser?.role == OneOnOneUserRole.Member) {
-      newInsightPreview.value = result.team_member_insight
-    } else {
-      newInsightPreview.value = result.leader_insight
-    }
-  })
-  .finally(() => {
-    isGeneratingInsightPreview.value = false
-  })
+  aiInsightStore()
+    .generatePromptResultPreview(props.aiInsight.ai_insight_id, prompt.value)
+    .then((data: any) => {
+      const result = JSON.parse(data.result)
+      console.log(result)
+      if (props.oneOnOneUser?.role == OneOnOneUserRole.Member) {
+        newInsightPreview.value = result.team_member_insight
+      } else {
+        newInsightPreview.value = result.leader_insight
+      }
+    })
+    .finally(() => {
+      isGeneratingInsightPreview.value = false
+    })
 }
 </script>
