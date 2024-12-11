@@ -88,6 +88,70 @@
           </Radio>
         </div>
       </div>
+
+      <div class="space-y-5 p-4 bg-blue-200/25 rounded-md" v-show="form.task_priority_format == '1-3-5-model'">
+        <div class="border-b pb-4">
+          <div class="text-[.875rem] leading-normal text-gray-600 font-medium">
+            Configure Your 1-3-5 Model Format
+          </div>
+          <p class="text-base text-gray-500">Choose your tasks format and set the frequency to align with your huddle
+            goals.
+          </p>
+
+          <div class="flex items-start space-x-1 mt-2 p-4 bg-[#ffa9531f] rounded-md border border-[#ffa953]">
+            <Fa :icon="['fas', 'info-circle']" class="text-warning" />
+            <div class="text-sm text-warning font-semibold">
+              Updating the Task Frequency or Check-in Format will result in the current format being hidden.
+              Additionally,
+              tasks will only be visible based on their priority dates.
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-2 w-1/2">
+          <div class="flex items-center">
+            <label for="task_frequency" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+              Task Frequency
+            </label>
+            <Fa v-tippy="'Set how often the huddle will occur, choosing between daily or weekly sessions.'"
+              class="text-gray-400 ml-2" :icon="['fa', 'info-circle']" />
+          </div>
+          <div id="task_frequency" class="flex gap-x-4">
+            <Radio name="task_frequency" value="daily" v-model="form.task_frequency">
+              <span class="flex items-center gap-x-2">
+                Daily
+              </span>
+            </Radio>
+            <Radio name="task_frequency" value="weekly" v-model="form.task_frequency">
+              <span class="flex items-center gap-x-2">
+                Weekly
+              </span>
+            </Radio>
+          </div>
+        </div>
+
+        <div class="space-y-2 w-1/2">
+          <div class="flex items-center">
+            <label for="check_in_format" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+              Check-In Format
+            </label>
+            <Fa v-tippy="'Select the focus of your huddle: share your Two Word Barometer or highlight your Top Wins.'"
+              class="text-gray-400 ml-2" :icon="['fa', 'info-circle']" />
+          </div>
+          <div id="check_in_format" class="flex gap-x-4">
+            <Radio name="check_in_format" value="word_barometer" v-model="form.check_in_format">
+              <span class="flex items-center gap-x-2">
+                Two-word Barometer
+              </span>
+            </Radio>
+            <Radio name="check_in_format" value="wins" v-model="form.check_in_format">
+              <span class="flex items-center gap-x-2">
+                Top Wins
+              </span>
+            </Radio>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </template>

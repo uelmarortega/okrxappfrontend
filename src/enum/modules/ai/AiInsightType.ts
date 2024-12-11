@@ -11,13 +11,14 @@ enum AiInsightType {
   MemberDiscussionSuggestion = 'member-discussion-suggestion',
   FocusArea = 'focus-area',
   OkrxOverview = 'okrx-overview',
-  CoachingLogOverview = 'coaching-log-overview',
 
   // Coaching
   WordBarometerCoaching = 'word-barometer-coaching',
   TopWinsCoaching = 'top-wins-coaching',
   TeamMemberEmotionalStateCoaching = 'team-member-emotional-state-coaching',
   TopChallengesAndOpportunitiesCoaching = 'top-challenges-and-opportunities-coaching',
+
+  CoachingLogOverview = 'coaching-log-overview',
 
   TopicsDiscussed = 'topics-discussed',
   KeyInsights = 'key-insights',

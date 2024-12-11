@@ -1,6 +1,6 @@
 <template>
   <div>
-    <Dropdown align="center" width="[300px]">
+    <Dropdown align="center" width="[300px]" :dont-close-on-content-click="isDateClicked">
       <template #trigger>
         <button>
           {{ formattedDate }}
@@ -9,7 +9,8 @@
 
       <template #content>
         <div class="flex">
-          <VDatePicker @update:modelValue="handleUpdate" v-model="currentDate" class="mx-auto" borderless mode="date" :max-date="maxDate" />
+          <VDatePicker @update:modelValue="handleUpdate" v-model="currentDate" class="mx-auto" borderless mode="date"
+            :max-date="maxDate" />
         </div>
       </template>
     </Dropdown>
@@ -28,7 +29,7 @@ import Dropdown from '@/components/atomic-design/atoms/Dropdown.vue'
 import { timerStore } from '@/stores/timer';
 
 const props = defineProps(['modelValue'])
-
+const isDateClicked = ref(true)
 const emits = defineEmits(['update:modelValue'])
 
 // states
@@ -40,6 +41,7 @@ const maxDate = computed(() => subDays(timerStore().date, 1))
 
 // methods
 function handleUpdate(date: Date) {
+  isDateClicked.value = false
   if (date.getTime() != currentDate.value?.getDate()) {
     currentDate.value = date
     emits('update:modelValue', format(date, 'yyyy-MM-dd'))
