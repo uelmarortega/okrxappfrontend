@@ -33,6 +33,7 @@
       <RoadblocksCount class="ml-3" v-if="task" :task="task" />
       <Priority :taskPriority="taskPriority" />
       <Status :taskPriority="taskPriority" />
+      <Assignee :taskPriority="taskPriority" class="ml-2" isTaskPreview />
     </div>
     <EditModal ref="editModal" :task-priority="taskPriority" />
   </div>
@@ -60,6 +61,7 @@ import PowerMoves from './components/PowerMoves/index.vue'
 import EditModal from './components/EditModal/index.vue'
 import RoadblocksCount from './components/RoadblocksCount.vue'
 import MatchScoreboard from './components/MatchScoreboard.vue'
+import Assignee from './components/EditModal/components/Assignee/index.vue'
 
 const props = defineProps({
   taskPriority: {
