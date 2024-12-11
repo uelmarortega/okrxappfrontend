@@ -62,8 +62,8 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref, type PropType, computed, onMounted } from 'vue'
-import { parseISO, addMinutes, format, startOfWeek } from 'date-fns'
+import { ref, type PropType, computed, onMounted, watch } from 'vue'
+import { parseISO, addMinutes, format, startOfWeek, startOfDay } from 'date-fns'
 import { useToast } from 'vue-toast-notification';
 import 'vue-toast-notification/dist/theme-sugar.css';
 
@@ -74,6 +74,7 @@ import type { Task } from '@/types/Task/Task';
 // stores
 import { taskStore } from '@/stores/task/task';
 import { taskPriorityStore } from '@/stores/task/task_priority';
+import { huddleStore } from '@/stores/huddle/huddle'
 
 // composables
 import { end_time } from '@/composables/utils/useDefaultScheduleTime'
@@ -116,15 +117,24 @@ const isSetTime = ref(false)
 
 // computed
 const task = computed(() => taskStore().entries.find((i: Task) => i.task_id === props.taskPriority.task_id))
-
+const huddle = computed(() =>
+  huddleStore().entries.find((i: any) => i.huddle_id == props.taskPriority.huddle_id)
+)
 const shortDateFormat = computed(() => {
   if (!task.value?.created_at) return ''
   let isoDate = parseISO(task.value.created_at)
   return format(addMinutes(isoDate, -1 * new Date().getTimezoneOffset()), 'MMM dd, yyyy')
 })
 
+
 const isDatePassed = computed(() => {
+  const parsedDate = parseISO(props.taskPriority.due_date);
   const today = new Date();
+
+  if (huddle.value?.task_frequency === 'daily') {
+    return startOfDay(today).getTime() > parsedDate.getTime();
+  }
+
   // For non-daily task frequencies, check if the date is before the start of this week
   const startOfThisWeek = startOfWeek(today, { weekStartsOn: 1 });
   return parseISO(props.taskPriority.due_date) < startOfThisWeek;
@@ -167,9 +177,17 @@ function updateDueDateTime(time: string) {
   }
 }
 
+watch(
+  () => props.taskPriority.end_time,
+  (newValue) => {
+    formDueDateTime.value.end_time = newValue
+  }, { immediate: true }
+)
+
 onMounted(() => {
   formDueDateTime.value.end_time = props.taskPriority.end_time
 })
+
 
 defineExpose({
   show,
