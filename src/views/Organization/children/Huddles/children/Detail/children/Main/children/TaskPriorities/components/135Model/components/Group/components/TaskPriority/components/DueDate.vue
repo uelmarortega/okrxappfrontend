@@ -2,7 +2,7 @@
   <div class="text-sm cursor-default" :id="tooltipId" v-tippy="{ content: tooltipContent }">
     <Fa :icon="['fal', 'calendar']" class="inline-block mr-2" />
     <span v-if="huddle?.task_frequency === 'daily'">
-      {{ useDateFormatter().formatDate(taskPriority.due_date, 'MMMM dd') + `${dueDateTimeFormatter ? `,
+      {{ useDateFormatter().formatDate(taskPriority.priority_date, 'MMMM dd') + `${dueDateTimeFormatter ? `,
       ${dueDateTimeFormatter}` : ''}` }}
     </span>
     <span v-else-if="taskPriority.is_catch_up && huddle?.task_frequency === 'weekly'">

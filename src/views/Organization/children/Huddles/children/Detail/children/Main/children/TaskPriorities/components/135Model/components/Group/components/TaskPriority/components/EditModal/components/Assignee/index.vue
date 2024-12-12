@@ -1,36 +1,32 @@
 <template>
   <div>
     <div>
-      <p class="text-sm text-gray-600">Assignee</p>
-      <Dropdown dontCloseOnContentClick align="left" width="280px">
+      <p class="text-sm text-gray-600" v-if="!isTaskPreview">Assignee</p>
+      <Dropdown dontCloseOnContentClick :align="isTaskPreview ? 'right' : 'left'" width="280px">
         <template #trigger>
           <div class="flex py-1">
-            <div class="cursor-pointer flex" >
+            <div class="cursor-pointer flex">
               <!-- @vue-ignore -->
-              <UserAvatar
-                v-if="user?.profile"
-                  :user="user"
-                  :size="35"
-                  class="w-[35px] h-[35px] items-center"
-                  />
+              <UserAvatar v-if="user?.profile" :user="user" :size="isTaskPreview ? 30 : 35" class="items-center"
+                :class="isTaskPreview ? 'w-[30px] h-[30px]' : 'w-[35px] h-[35px] '" />
             </div>
           </div>
         </template>
         <template #content>
-          <div class="p-2 w-[280px] ">
-            <div class="flex items-center border p-2 rounded-md">
+          <div class="p-1 w-[280px] ">
+            <div class="flex items-center p-1 pl-2 rounded-md">
               <Dropdown dontCloseOnContentClick align="bottom" width="220px">
                 <template #trigger>
                   <div class="flex py-1">
                     <div class="cursor-pointer flex items-center gap-2" v-if="user?.profile">
-                      <SearchSelect :selected-user="user" @selected-item="handleSelectedUser"/>
+                      <SearchSelect :selected-user="user" @selected-item="handleSelectedUser" />
                     </div>
                   </div>
                 </template>
               </Dropdown>
 
             </div>
-          
+
           </div>
         </template>
       </Dropdown>
@@ -39,12 +35,12 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { type PropType, computed,onMounted,ref } from 'vue'
+import { type PropType, computed, onMounted, ref } from 'vue'
 import { useToast } from 'vue-toast-notification'
 import 'vue-toast-notification/dist/theme-sugar.css'
 // types
 import type { TaskPriority } from '@/types/Task/TaskPriority';
-import type { Task  } from '@/types/Task/Task';
+import type { Task } from '@/types/Task/Task';
 import type { User } from '@/types/User/User';
 // common components
 import Dropdown from '@/components/atomic-design/atoms/Dropdown.vue'
@@ -59,7 +55,8 @@ const props = defineProps({
   taskPriority: {
     type: Object as PropType<TaskPriority>,
     required: true
-  }
+  },
+  isTaskPreview: Boolean
 })
 
 const form = ref<Form>(new Form({
@@ -84,15 +81,15 @@ function handleSelectedUser(data: User) {
   taskPriorityForm.value.user_id = data.user_id
   taskStore().patch(task.value!.task_id, form.value, null, true)
   taskPriorityStore().patch(props.taskPriority.task_priority_id, taskPriorityForm.value, null, true).then(() => {
-      useToast().success('Task has been updated successfully.',{position: 'top-right'})
-    })
+    useToast().success('Task has been updated successfully.', { position: 'top-right' })
+  })
 }
 
 onMounted(() => {
-  userStore().find(task.value!.assigned_user_id,{
+  userStore().find(task.value!.assigned_user_id, {
     eager_loads: [
-            'profile',
-          ]
+      'profile',
+    ]
   })
 })
 
