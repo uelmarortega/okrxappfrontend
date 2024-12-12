@@ -66,14 +66,14 @@ const computedOkrxWaypoints = computed(() => useOkrxWaypoint().getWaypoints(prop
 const formattedOkrxEntries = computed(() => {
   var entries: any[] = props.okrxEntries
 
-  if (props.okrxEntries.find(i => isSameDay(parseISO(i.date), parseISO(props.okrx.start_date))) == null) {
-    entries.unshift({
+  if (props.okrxEntries.find(i => isSameDay(parseISO(i.date), parseISO(props.okrx.start_date))) == null && props.okrxEntries.length == 0) {
+    entries.push({
       value: props.okrx.start_value,
       date: props.okrx.start_date
     })
   }
 
-  if (props.okrxEntries.find(i => isSameDay(parseISO(i.date), new Date)) == null) {
+  if (props.okrxEntries.find(i => isSameDay(parseISO(i.date), new Date)) == null && new Date().getTime() >= parseISO(props.okrx.start_date).getTime()) {
     entries.push({
       value: props.okrx.current_value,
       date: format(new Date, 'yyyy-MM-dd')
@@ -117,6 +117,7 @@ const okrxEntryData = computed(() => {
   })
 })
 const chartData = computed<any>(() => {
+  console.log(okrxEntryData.value)
   var data = {
     datasets: [
       {
