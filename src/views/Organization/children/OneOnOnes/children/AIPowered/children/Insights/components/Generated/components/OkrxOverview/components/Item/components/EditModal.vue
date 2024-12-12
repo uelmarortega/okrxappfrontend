@@ -85,9 +85,11 @@
         </div>
         <div class="border-t flex gap-y-4 p-2 justify-end">
           <button @click="hide" :disabled="form.busy" class="text-danger mr-3">Discard</button>
-          <Button @click="submit" :disabled="form.busy" class="flex items-center">
-            <Spinner v-if="form.busy" class="mr-2" />
-            Apply Changes
+          <Button @click="submit" :disabled="form.busy">
+            <div class="flex items-center">
+              <Spinner v-if="form.busy" class="mr-2" />
+              Apply Changes
+            </div>
           </Button>
         </div>
       </div>
