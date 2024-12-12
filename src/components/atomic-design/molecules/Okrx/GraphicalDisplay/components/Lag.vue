@@ -149,7 +149,7 @@ const chartData = computed<any>(() => {
       backgroundColor: '#c151f5',
       borderColor: '#c151f5',
       lineTension: 0,
-      data: computedOkrxWaypoints.value.map((i) => ({
+      data: computedOkrxWaypoints.value.filter(i => i.stretch_target).map((i) => ({
         y: i.stretch_target,
         x: i.date,
         name: i.name
