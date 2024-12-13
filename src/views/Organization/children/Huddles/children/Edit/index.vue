@@ -1,10 +1,7 @@
 <template>
-  <div v-if="isLoaded && huddle"
-    v-permission="useHuddle().checkIfAuthCanEdit(huddle)"
-    possiblyRenderUnableToAccessPage>
+  <div v-if="isLoaded && huddle" v-permission="useHuddle().checkIfAuthCanEdit(huddle)" possiblyRenderUnableToAccessPage>
     <Update :menus="menuItems" :module-name="moduleName" :module-list="moduleList" :title="title" :form="form"
-      :huddle="huddle"
-      @submit="handleSubmit" @delete="handleDelete" />
+      :huddle="huddle" @submit="handleSubmit" @delete="handleDelete" />
   </div>
   <div class="absolute-center" v-else>
     <LoadingIndicator />
@@ -132,11 +129,13 @@ const form: any = ref(
       { alias: 'Th', name: 'Thursday', day_of_week: 'day-5' },
       { alias: 'F', name: 'Friday', day_of_week: 'day-6' }
     ],
+    task_frequency: 'daily',
+    check_in_format: 'word_barometer'
   })
 )
 
 // computed
-const huddle = computed(() => huddleStore().entries.find(i=> i.huddle_id === Number(route.params.huddle_id)))
+const huddle = computed(() => huddleStore().entries.find(i => i.huddle_id === Number(route.params.huddle_id)))
 
 function fetchHuddle() {
   isLoaded.value = false
@@ -163,6 +162,8 @@ function fetchHuddle() {
       form.value.rotation_enabled = huddle.rotation_enabled
       form.value.rotation_type = huddle.rotation_type
       form.value.rotation_frequency = huddle.rotation_frequency
+      form.value.task_frequency = huddle.task_frequency
+      form.value.check_in_format = huddle.check_in_format
 
       if (huddle.huddle_client) {
         form.value.update({

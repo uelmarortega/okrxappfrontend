@@ -11,8 +11,8 @@
     </div>
     <WordBarometer :date="currentDate" :huddleUser="huddleUser" />
     <div v-if="!isLoading">
-      <Group class="mb-3 border-b" :readOnly="isDatePassed" :limit="3" :huddleUser="huddleUser" :currentDate="currentDate"
-        priority="top-3" label="Top Commitments" :taskPriorities="taskPriorities" />
+      <Group class="mb-3 border-b" :readOnly="isDatePassed" :limit="3" :huddleUser="huddleUser"
+        :currentDate="currentDate" priority="top-3" label="Top Commitments" :taskPriorities="taskPriorities" />
 
       <ClearAPath :huddleUser="huddleUser" :taskPriorities="taskPriorities" :readOnly="isDatePassed" />
     </div>
@@ -70,7 +70,7 @@ const props = defineProps({
   isPrevious: {
     type: Boolean,
     default: false
-  }
+  },
 })
 
 // state
