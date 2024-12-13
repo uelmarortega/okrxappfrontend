@@ -16,7 +16,8 @@
         <RichTextEditor ref="richTextEditor" v-else-if="topWin && isEditable" :debounce="1000" @change="handleUpdated"
           @blur="handleBlur" @focus="handleFocus" autoScroll applyMaxWidth v-model="form.win" class="h-[200px]"
           :class="{ 'cursor-progress': form.busy, '!fixed !h-full w-full left-0 top-0 bg-white z-[100]': isEditorExpanded }"
-          :disableToolbarCode="!isEditorExpanded">
+          :disableToolbarCode="!isEditorExpanded" :disableToolbarStrike="!isEditorExpanded"
+          :disableToolbarUnderline="!isEditorExpanded" :disableToolbarLink="!isEditorExpanded">
           <template #appendToolbar>
             <div class="ml-auto flex items-center font-bold text-gray-600">
               <div class="mr-5" v-if="isEditorExpanded">
