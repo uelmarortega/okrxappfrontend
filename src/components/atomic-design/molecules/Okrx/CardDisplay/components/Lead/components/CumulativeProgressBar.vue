@@ -86,7 +86,7 @@ const props = defineProps({
 })
 
 // computed
-const cumulativeProgress = computed(() => props.okrxWaypointTrends.reduce((sum, trend) => sum + trend.progress, 0))
+const cumulativeProgress = computed(() => props.okrx.current_value)
 const waypointTarget = computed(() =>
   useOkrxCumulative().getCurrentCumulativeTarget(props.okrx, props.okrxWaypointTrends)
 )
