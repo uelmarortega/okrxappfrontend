@@ -1,7 +1,7 @@
 <template>
   <div class="h-full">
     <div class="p-3 page-report">
-      <div class="flex items-center mb-4 relative z-2">
+      <div class="flex items-center relative z-2">
         <h5 class="page-title mr-3 flex mt-1">
           Huddles Overview
         </h5>
@@ -9,7 +9,7 @@
       <div class="relative z-2">
         <Filters :query="query" />
       </div>
-      <PerfectScrollbar class="left-panel px-7" id="#left-panel"
+      <PerfectScrollbar class="left-panel px-7 mt-[4.5rem]" id="#left-panel"
         :style="`width: ${isShowRightPanel ? mainContentWidth + 'px' : '100%'}`" :class="{ 'pr-3': isShowRightPanel }">
         <div class="pt-0">
           <Table v-if="!noData" ref="table" :query="query" :ajaxUrl="'huddles/reports'" identifierField="huddle_id"
@@ -101,7 +101,7 @@
         </div>
       </PerfectScrollbar>
 
-      <PerfectScrollbar class="right-panel bg-white" :class="{ 'border border-t mr-7': isShowRightPanel }"
+      <PerfectScrollbar class="right-panel bg-white mt-[4.5rem]" :class="{ 'border border-t mr-7': isShowRightPanel }"
         :style="`left: ${isShowRightPanel ? mainContentWidth + 'px' : '100%'};`">
         <div class="px-4 py-3">
           <div class="flex header">
@@ -177,6 +177,7 @@ const isLoading = ref(false)
 const members = ref<HuddleUser[] | null>(null)
 
 const query = ref({
+  user_ids: null,
   search: null,
 
   leadership_coach_ids: null,
@@ -185,7 +186,7 @@ const query = ref({
   frequencies: null,
   statuses: null,
 
-  session_date_range: {
+  date_filter: {
     from: null,
     to: null,
   },
@@ -193,22 +194,6 @@ const query = ref({
   role: null,
   order_by: null,
   order_direction: 'ASC',
-  eager_loads: [
-    'limitedHuddleUsers.user.profile',
-    'department',
-    'schedule',
-    'huddleClient',
-    'huddleClient.organization',
-    'latestSession',
-    'authHuddleUser',
-  ],
-  eager_load_counts: [
-    'huddleUsers',
-    'presentAttendances',
-    'absentAttendances',
-    'vacationLeaveAttendances',
-    'sickLeaveAttendances',
-  ],
 })
 
 const huddleMembers = computed(() => {
@@ -251,7 +236,11 @@ function setInitialRightPanelWidth() {
 function fetchHuddleUserReports(huddle: any) {
   isLoading.value = true
   members.value = null
-  huddleStore().fetchHuddleUserReports({ huddle_id: huddle?.huddle_id, eager_loads: ["user.profile"] }).then((data: any) => {
+  huddleStore().fetchHuddleUserReports({ 
+    huddle_id: huddle?.huddle_id,
+    date_filter: query.value.date_filter, 
+    eager_loads: ["user.profile"] 
+  }).then((data: any) => {
     members.value = data
     isLoading.value = false
   })

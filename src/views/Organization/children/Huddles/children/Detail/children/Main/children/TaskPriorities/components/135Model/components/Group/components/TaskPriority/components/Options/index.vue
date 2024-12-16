@@ -40,11 +40,14 @@
 // npm dependencies
 import { computed, ref } from 'vue'
 import { Dropdown, ListGroup, ListGroupItem } from 'flowbite-vue'
-import { isBefore, parseISO, startOfDay } from 'date-fns'
+import { parseISO, startOfDay, startOfWeek } from 'date-fns'
 import Swal from 'sweetalert2'
 
 // common components
 import AiHelpIcon from '@/components/atomic-design/atoms/icons/AI/AiHelp.vue'
+
+// store
+import { huddleStore } from '@/stores/huddle/huddle'
 
 // relative components
 import MoveToSpecificDate from './components/MoveToSpecificDate.vue'
@@ -54,6 +57,9 @@ const props = defineProps({
   taskPriority: {
     type: Object,
     required: true
+  },
+  firstDateInWeek: {
+    type: String
   }
 })
 
@@ -61,9 +67,27 @@ const props = defineProps({
 const moveToSpecificDate: any = ref(null)
 
 // computed
-const isDatePassed = computed(() =>
-  isBefore(parseISO(props.taskPriority.priority_date), startOfDay(new Date()))
+// const isDatePassed = computed(() =>
+//   isBefore(parseISO(props.taskPriority.priority_date), startOfDay(new Date()))
+// )
+const huddle = computed(() =>
+  huddleStore().entries.find((i: any) => i.huddle_id == props.taskPriority.huddle_id)
 )
+
+const isDatePassed = computed(() => {
+  const parsedDate = parseISO(props.taskPriority.priority_date);
+  const today = new Date();
+
+  if (huddle.value?.task_frequency === 'daily') {
+    return startOfDay(today).getTime() > parsedDate.getTime();
+  }
+
+  // For non-daily task frequencies, check if the date is before the start of this week
+  const startOfThisWeek = startOfWeek(today, { weekStartsOn: 1 });
+  return parseISO(props.firstDateInWeek!) < startOfThisWeek;
+});
+
+
 const canBeRemoved = computed(() => !isDatePassed.value)
 const canBeMovedToASpecificDate = computed(() => !props.taskPriority.has_catch_up)
 const hasOptions = computed(() => canBeRemoved.value || canBeMovedToASpecificDate.value)

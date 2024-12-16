@@ -1,10 +1,6 @@
 <template>
   <div class="flex flex-col relative">
-    <div
-      v-if="editor"
-      class="flex items-center border-b py-2"
-      :class="emptyLabel ? 'justify-center' : 'px-5'"
-    >
+    <div v-if="editor" class="flex items-center border-b py-2" :class="emptyLabel ? 'justify-center' : 'px-5'">
       <div v-if="label" class="font-semibold mr-auto">{{ label }}</div>
       <div v-if="$slots.prependToolbar">
         <slot name="prependToolbar" />
@@ -12,145 +8,99 @@
       <Dropdown align="left">
         <template #trigger>
           <button
-            class="flex items-center justify-between text-base px-3 py-1.5 rounded w-[94px] text-gray-700 transition-colors hover:bg-gray-100"
-          >
+            class="flex items-center justify-between text-base px-3 py-1.5 rounded w-[94px] text-gray-700 transition-colors hover:bg-gray-100">
             <p class="my-0 font-medium">{{ selectedHeading }}</p>
             <Fa :icon="['fal', 'chevron-down']" class="ml-2" />
           </button>
         </template>
         <template #content>
-          <ListGroupItem
-            :class="{
-              'bg-gray-100 text-primary': editor.isActive('heading', {
-                level: 5
-              })
-            }"
-            class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
-            @click.prevent="editor.chain().focus().toggleHeading({ level: 6 }).run()"
-          >
+          <ListGroupItem :class="{
+            'bg-gray-100 text-primary': editor.isActive('heading', {
+              level: 5
+            })
+          }" class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
+            @click.prevent="editor.chain().focus().toggleHeading({ level: 6 }).run()">
             Normal
           </ListGroupItem>
-          <ListGroupItem
-            :class="{
-              'bg-gray-100 text-primary': editor.isActive('heading', {
-                level: 1
-              })
-            }"
-            class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
-            @click.prevent="editor.chain().focus().toggleHeading({ level: 1 }).run()"
-          >
+          <ListGroupItem :class="{
+            'bg-gray-100 text-primary': editor.isActive('heading', {
+              level: 1
+            })
+          }" class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
+            @click.prevent="editor.chain().focus().toggleHeading({ level: 1 }).run()">
             <Fa :icon="['fal', 'h1']" />
           </ListGroupItem>
-          <ListGroupItem
-            :class="{
-              'bg-gray-100 text-primary': editor.isActive('heading', {
-                level: 2
-              })
-            }"
-            class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
-            @click.prevent="editor.chain().focus().toggleHeading({ level: 2 }).run()"
-          >
+          <ListGroupItem :class="{
+            'bg-gray-100 text-primary': editor.isActive('heading', {
+              level: 2
+            })
+          }" class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
+            @click.prevent="editor.chain().focus().toggleHeading({ level: 2 }).run()">
             <Fa :icon="['fal', 'h2']" />
           </ListGroupItem>
-          <ListGroupItem
-            :class="{
-              'bg-gray-100 text-primary': editor.isActive('heading', {
-                level: 3
-              })
-            }"
-            class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
-            @click.prevent="editor.chain().focus().toggleHeading({ level: 3 }).run()"
-          >
+          <ListGroupItem :class="{
+            'bg-gray-100 text-primary': editor.isActive('heading', {
+              level: 3
+            })
+          }" class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
+            @click.prevent="editor.chain().focus().toggleHeading({ level: 3 }).run()">
             <Fa :icon="['fal', 'h3']" />
           </ListGroupItem>
-          <ListGroupItem
-            :class="{
-              'bg-gray-100 text-primary': editor.isActive('heading', {
-                level: 4
-              })
-            }"
-            class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
-            @click.prevent="editor.chain().focus().toggleHeading({ level: 4 }).run()"
-          >
+          <ListGroupItem :class="{
+            'bg-gray-100 text-primary': editor.isActive('heading', {
+              level: 4
+            })
+          }" class="text-left px-3 py-2 text-gray-800 text-base bg-transparent hover:text-primary hover:bg-gray-100"
+            @click.prevent="editor.chain().focus().toggleHeading({ level: 4 }).run()">
             <Fa :icon="['fal', 'h4']" />
           </ListGroupItem>
         </template>
       </Dropdown>
 
       <div class="flex gap-x-5 border-l border-gray-400 pl-5 ml-2">
-        <button
-          :class="{ '!text-primary': editor.isActive('bold') }"
-          class="text-gray-600 hover:text-gray-800"
-          @click.prevent="editor.chain().focus().toggleBold().run()"
-        >
+        <button :class="{ '!text-primary': editor.isActive('bold') }" class="text-gray-600 hover:text-gray-800"
+          @click.prevent="editor.chain().focus().toggleBold().run()">
           <Fa :icon="['fas', 'b']" />
         </button>
-        <button
-          :class="{ '!text-primary': editor.isActive('italic') }"
-          class="text-gray-600 hover:text-gray-800"
-          @click.prevent="editor.chain().focus().toggleItalic().run()"
-        >
+        <button :class="{ '!text-primary': editor.isActive('italic') }" class="text-gray-600 hover:text-gray-800"
+          @click.prevent="editor.chain().focus().toggleItalic().run()">
           <Fa :icon="['fas', 'italic']" />
         </button>
-        <button
-          :class="{ '!text-primary': editor.isActive('underline') }"
-          class="text-gray-600 hover:text-gray-800"
-          @click.prevent="editor.chain().focus().toggleUnderline().run()"
-        >
+        <button :class="{ '!text-primary': editor.isActive('underline') }" v-if="!disableToolbarUnderline"
+          class="text-gray-600 hover:text-gray-800" @click.prevent="editor.chain().focus().toggleUnderline().run()">
           <Fa :icon="['fas', 'underline']" />
         </button>
-        <button
-          :class="{ '!text-primary': editor.isActive('bulletList') }"
-          class="text-gray-600 hover:text-gray-800"
-          @click.prevent="editor.chain().focus().toggleBulletList().run()"
-        >
+        <button :class="{ '!text-primary': editor.isActive('bulletList') }" class="text-gray-600 hover:text-gray-800"
+          @click.prevent="editor.chain().focus().toggleBulletList().run()">
           <Fa :icon="['fas', 'list-ul']" />
         </button>
-        <button
-          :class="{ '!text-primary': editor.isActive('orderedList') }"
-          class="text-gray-600 hover:text-gray-800"
-          @click.prevent="editor.chain().focus().toggleOrderedList().run()"
-        >
+        <button :class="{ '!text-primary': editor.isActive('orderedList') }" class="text-gray-600 hover:text-gray-800"
+          @click.prevent="editor.chain().focus().toggleOrderedList().run()">
           <Fa :icon="['fas', 'list-ol']" />
         </button>
-        <button
-          :class="{ '!text-primary': editor.isActive('strike') }"
-          class="text-gray-600 hover:text-gray-800"
-          @click.prevent="editor.chain().focus().toggleStrike().run()"
-        >
+        <button :class="{ '!text-primary': editor.isActive('strike') }" v-if="!disableToolbarStrike"
+          class="text-gray-600 hover:text-gray-800" @click.prevent="editor.chain().focus().toggleStrike().run()">
           <Fa :icon="['fas', 'strikethrough']" />
         </button>
-        <button
-          :class="{ '!text-primary': editor.isActive('code') }"
-          class="text-gray-600 hover:text-gray-800"
-          @click.prevent="editor.chain().focus().toggleCode().run()"
-        >
+        <button :class="{ '!text-primary': editor.isActive('code') }" class="text-gray-600 hover:text-gray-800"
+          @click.prevent="editor.chain().focus().toggleCode().run()" v-if="!disableToolbarCode">
           <Fa :icon="['fas', 'code']" />
         </button>
         <Dropdown align="right">
           <template #trigger>
-            <button
-              :class="{ '!text-primary': editor.isActive('code') }"
-              class="text-gray-600 hover:text-gray-800"
-            >
+            <button :class="{ '!text-primary': editor.isActive('code') }" class="text-gray-600 hover:text-gray-800">
               <Fa :icon="['fas', 'a']" />
 
-              <div
-                class="h-1.5 w-4 border mt-[-3px] rounded"
-                :style="{ background: editor.getAttributes('textStyle').color }"
-              ></div>
+              <div class="h-1.5 w-4 border mt-[-3px] rounded"
+                :style="{ background: editor.getAttributes('textStyle').color }"></div>
             </button>
           </template>
 
           <template #content>
             <div class="grid grid-cols-7 gap-2 p-3 max-w-xs">
-              <div
-                v-for="(color, index) in colors"
-                :key="index"
-                :style="{ backgroundColor: color }"
+              <div v-for="(color, index) in colors" :key="index" :style="{ backgroundColor: color }"
                 class="w-5 h-5 rounded cursor-pointer border relative"
-                @click="editor.chain().focus().setColor(color).run()"
-              >
+                @click="editor.chain().focus().setColor(color).run()">
                 <div class="absolute-center">
                   {{ editor.getAttributes('textStyle').color === color ? '✓' : '' }}
                 </div>
@@ -158,11 +108,8 @@
             </div>
           </template>
         </Dropdown>
-        <button
-          :class="{ '!text-primary': editor.isActive('link') }"
-          class="text-gray-600 hover:text-gray-800"
-          @click.prevent="toggleLink"
-        >
+        <button :class="{ '!text-primary': editor.isActive('link') }" v-if="!disableToolbarLink"
+          class="text-gray-600 hover:text-gray-800" @click.prevent="toggleLink">
           <Fa :icon="['fal', 'link']" />
         </button>
       </div>
@@ -177,18 +124,11 @@
       </div>
     </div>
     <div class="grow relative">
-      <PerfectScrollbar
-        id="calendar-scrollbar"
-        class="w-full h-full flex flex-col"
-        :class="{ '!absolute': autoScroll }"
-      >
+      <PerfectScrollbar id="calendar-scrollbar" class="w-full h-full flex flex-col"
+        :class="{ '!absolute': autoScroll }">
         <div class="mx-auto flex-1 w-full" :class="{ 'max-w-[900px]': applyMaxWidth }">
-          <EditorContent
-            ref="editorContent"
-            :editor="editor"
-            class="text-[14px] h-full default-editor"
-            style="word-break: break-word"
-          />
+          <EditorContent ref="editorContent" :editor="editor" class="text-[14px] h-full default-editor"
+            style="word-break: break-word" />
         </div>
       </PerfectScrollbar>
     </div>
@@ -243,7 +183,11 @@ const props = defineProps({
   applyMaxWidth: {
     type: Boolean
   },
-  emptyLabel: Boolean
+  emptyLabel: Boolean,
+  disableToolbarCode: Boolean,
+  disableToolbarStrike: Boolean,
+  disableToolbarUnderline: Boolean,
+  disableToolbarLink: Boolean,
 })
 
 // states

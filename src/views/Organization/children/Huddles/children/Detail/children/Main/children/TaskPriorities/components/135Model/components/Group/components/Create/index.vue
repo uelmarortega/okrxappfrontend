@@ -32,8 +32,8 @@
           </InfiniteScroll>
         </div>
         <div v-if="isUsingScoreboardSuggestions" class="p-2">
-          <MatchScoreboard v-show="!form.busy" ref="matchScoreboard" :form="form" :huddleId="huddleUser.huddle_id" :userId="huddleUser.user_id"
-            :task-title="form.title" />
+          <MatchScoreboard v-show="!form.busy" ref="matchScoreboard" :form="form" :huddleId="huddleUser.huddle_id"
+            :userId="huddleUser.user_id" :task-title="form.title" />
         </div>
         <div class="flex p-2">
           <div v-if="!isUsingScoreboardSuggestions">
@@ -85,13 +85,16 @@ import { computed, onMounted, ref, nextTick, watchEffect, type PropType } from '
 import { Button } from 'flowbite-vue'
 import { onClickOutside } from '@vueuse/core'
 import { Spinner } from 'flowbite-vue'
+import { useRoute } from 'vue-router'
 
 // types
 import type { HuddleUser } from '@/types/Huddle/HuddleUser'
 
+
 // store
 import { taskStore } from '@/stores/task/task'
 import { taskPriorityStore } from '@/stores/task/task_priority'
+import { huddleStore } from '@/stores/huddle/huddle'
 
 // common components
 import InfiniteScroll from '@/components/atomic-design/molecules/InfiniteScroll.vue'
@@ -128,11 +131,18 @@ const props = defineProps({
   status: {
     type: String,
   },
-  enablePowerMoveOption: Boolean
+  enablePowerMoveOption: Boolean,
+  firstDateInWeek: {
+    type: String,
+  },
+  lastDateInWeek: {
+    type: String,
+  },
 })
 
 // state
-const matchScoreboard = ref<InstanceType <typeof MatchScoreboard>>()
+const route = useRoute()
+const matchScoreboard = ref<InstanceType<typeof MatchScoreboard>>()
 const target = ref(null)
 const input = ref<InstanceType<typeof Input>>()
 const searchInput = ref<InstanceType<typeof Input>>()
@@ -179,6 +189,9 @@ const ignoreSearch = ref(false)
 const errorIndicator = ref<InstanceType<typeof ErrorIndicator>>()
 
 // computed
+const huddle = computed(() =>
+  huddleStore().entries.find((i: any) => i.huddle_id == route.params.huddle_id)
+)
 const taskQuery = computed(() => ({
   search: ignoreSearch.value ? null : search.value,
   assigned_user_id: props.huddleUser.user_id
@@ -213,6 +226,12 @@ function selectExistingTask() {
 }
 
 function submit() {
+  if (huddle.value?.task_frequency == 'weekly') {
+    //regular tasks
+    form.value.status = 'this-week'
+    form.value.prioriy_date = props.firstDateInWeek
+    form.value.due_date = props.lastDateInWeek
+  }
 
   //if type is power-move, call taskStore and trigger okrx selector
   if (form.value.task_type == 'power-move') {

@@ -6,10 +6,7 @@
       </div>
 
       <div class="ml-auto">
-        <button
-          @click="expanded = !expanded"
-          class="rounded-full h-[25px] w-[25px] bg-white border"
-        >
+        <button @click="expanded = !expanded" class="rounded-full h-[25px] w-[25px] bg-white border">
           <Fa v-if="expanded" :icon="['fal', 'chevron-up']" />
           <Fa v-else :icon="['fal', 'chevron-down']" />
         </button>
@@ -17,42 +14,23 @@
     </div>
     <div v-show="expanded" class="relative">
       <div v-if="noneCatchupTaskPriorities.length != 0 || filteredTaskPriorities.length < limit">
-        <div
-          v-if="noneCatchupTaskPriorities.length === 0"
-          class="absolute w-full bg-gray-50 rounded border border-dashed border-slate-300 p-3"
-        >
+        <div v-if="noneCatchupTaskPriorities.length === 0"
+          class="absolute w-full bg-gray-50 rounded border border-dashed border-slate-300 p-3">
           <span class="text-gray-500 text-sm"> No Priority Tasks </span>
         </div>
-        <Draggable
-          hideHandle
-          class="relative min-h-[50px]"
-          :list="noneCatchupTaskPriorities"
-          @sorted="handleSorted"
-          :sort="!isDatePassed"
-          :group="group"
-          identifier-field="task_priority_id"
-        >
+        <Draggable hideHandle class="relative min-h-[50px]" :list="noneCatchupTaskPriorities" @sorted="handleSorted"
+          :sort="!isDatePassed" :group="group" identifier-field="task_priority_id">
           <template v-slot:body="{ item }">
-            <VTaskPriority :taskPriority="item" />
+            <VTaskPriority :taskPriority="item" :firstDateInWeek="firstDateInWeek" :lastDateInWeek="lastDateInWeek" />
           </template>
         </Draggable>
       </div>
-      <Create
-        class="mt-2"
-        v-if="canAddMore"
-        :priority="priority"
-        :priorityDate="currentDate"
-        :huddleUser="huddleUser"
-        :order="filteredTaskPriorities.length + 1"
-      />
-      <CatchUpTasks
-        :taskPrioritiesCount="filteredTaskPriorities.length"
-        :isDatePassed="isDatePassed"
-        :catchUpTaskPriorities="catchUpTaskPriorities"
-        :current-date="currentDate"
-        :priority="priority"
-        :limit="limit"
-      />
+      <Create class="mt-2" v-if="canAddMore" :priority="priority" :priorityDate="currentDate" :huddleUser="huddleUser"
+        :order="filteredTaskPriorities.length + 1" :firstDateInWeek="firstDateInWeek"
+        :lastDateInWeek="lastDateInWeek" />
+      <CatchUpTasks :taskPrioritiesCount="filteredTaskPriorities.length" :isDatePassed="isDatePassed"
+        :catchUpTaskPriorities="catchUpTaskPriorities" :current-date="currentDate" :priority="priority" :limit="limit"
+        :firstDateInWeek="firstDateInWeek" :lastDateInWeek="lastDateInWeek" />
     </div>
   </div>
 </template>
@@ -60,10 +38,14 @@
 // npm dependencies
 import { computed, ref, type PropType } from 'vue'
 import { isBefore, parseISO, startOfDay } from 'date-fns'
+import { useRoute } from 'vue-router'
 
 // types
 import type { HuddleUser } from '@/types/Huddle/HuddleUser'
 import type { TaskPriority } from '@/types/Task/TaskPriority'
+
+// stores
+import { huddleStore } from '@/stores/huddle/huddle'
 
 // common components
 import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
@@ -104,23 +86,41 @@ const props = defineProps({
     type: Array as PropType<TaskPriority[]>,
     required: true
   },
+  firstDateInWeek: {
+    type: String,
+  },
+  lastDateInWeek: {
+    type: String,
+  },
 })
 
 const expanded = ref(true)
+const route = useRoute()
 
 // computed
+const huddle = computed(() =>
+  huddleStore().entries.find((i: any) => i.huddle_id == route.params.huddle_id)
+)
 const label = computed(() => props.label || props.priority)
 const filteredTaskPriorities = computed(() =>
   props.taskPriorities
-    .filter(
-      (i) =>
+    .filter((i) => {
+      const isWeekly = huddle.value?.task_frequency === 'weekly';
+      const isWithinDateRange = isWeekly
+        // @ts-ignore
+        ? i.priority_date >= props.firstDateInWeek && i.priority_date <= props.lastDateInWeek
+        : i.priority_date === props.currentDate;
+
+      return (
         i.priority === props.priority &&
-        i.priority_date == props.currentDate &&
-        i.user_id == props.huddleUser.user_id &&
-        i.huddle_id == props.huddleUser.huddle_id
-    )
+        isWithinDateRange &&
+        i.user_id === props.huddleUser.user_id &&
+        i.huddle_id === props.huddleUser.huddle_id
+      );
+    })
     .sort((a, b) => a.order - b.order)
-)
+);
+
 const noneCatchupTaskPriorities = computed(() =>
   filteredTaskPriorities.value.filter((i: any) => !i.is_catch_up)
 )

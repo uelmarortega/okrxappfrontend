@@ -12,6 +12,7 @@ import type { Ref } from 'vue'
 import { wordBarometerStore } from './word_barometer'
 import useReportingDateNavigator from '@/composables/pinia/Reporting/useReportingDateNavigator'
 import axios from 'axios'
+import { topWinStore } from './top_win'
 
 export const huddleStore = defineStore('huddle', () => {
   const crud = useCrud({
@@ -19,7 +20,7 @@ export const huddleStore = defineStore('huddle', () => {
       identifier: 'huddle_id',
       path: 'huddles'
     },
-    allowComplexProps: ['limited_huddle_users','scoreboards_display'],
+    allowComplexProps: ['limited_huddle_users', 'scoreboards_display'],
     seedRelatedModels: (huddle: any) => {
       if (huddle.huddle_users) {
         huddleUserStore().merge(huddle.huddle_users)
@@ -62,6 +63,7 @@ export const huddleStore = defineStore('huddle', () => {
       if (!channel.existing) {
         huddleUserStore().listen(channel.private_channel)
         wordBarometerStore().listen(channel.private_channel)
+        topWinStore().listen(channel.private_channel)
       }
     })
   }

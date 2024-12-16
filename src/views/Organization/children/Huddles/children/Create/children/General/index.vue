@@ -33,9 +33,8 @@
             <label for="leadership_coach" class="text-[.875rem] leading-normal text-gray-600 font-normal">
               Leadership Coach
             </label>
-            <SearchSelect ref="coachSelect" label="Coach" 
-              @selectedItem="handleSelectCoach" @clearItem="handleRemoveCoach" :form="form" field="coach_id"
-            />            
+            <SearchSelect ref="coachSelect" label="Coach" @selectedItem="handleSelectCoach"
+              @clearItem="handleRemoveCoach" :form="form" field="coach_id" />
           </div>
         </div>
       </div>
@@ -78,6 +77,61 @@
               Top 3 Daily
             </span>
           </Radio>
+        </div>
+      </div>
+
+      <div class="space-y-5 p-4 bg-blue-200/25 rounded-md" v-show="form.task_priority_format == '1-3-5-model'">
+        <div class="border-b pb-4">
+          <div class="text-[.875rem] leading-normal text-gray-600 font-medium">
+            Configure Your 1-3-5 Model Format
+          </div>
+          <p class="text-base text-gray-500">Choose your tasks format and set the frequency to align with your huddle
+            goals.
+          </p>
+        </div>
+
+        <div class="space-y-2 w-1/2">
+          <div class="flex items-center">
+            <label for="task_frequency" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+              Task Frequency
+            </label>
+            <Fa v-tippy="'Set how often the huddle will occur, choosing between daily or weekly sessions.'"
+              class="text-gray-400 ml-2" :icon="['fa', 'info-circle']" />
+          </div>
+          <div id="task_frequency" class="flex gap-x-4">
+            <Radio name="task_frequency" value="daily" v-model="form.task_frequency" checked>
+              <span class="flex items-center gap-x-2">
+                Daily
+              </span>
+            </Radio>
+            <Radio name="task_frequency" value="weekly" v-model="form.task_frequency">
+              <span class="flex items-center gap-x-2">
+                Weekly
+              </span>
+            </Radio>
+          </div>
+        </div>
+
+        <div class="space-y-2 w-1/2">
+          <div class="flex items-center">
+            <label for="check_in_format" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+              Check-In Format
+            </label>
+            <Fa v-tippy="'Select the focus of your huddle: share your Two Word Barometer or highlight your Top Wins.'"
+              class="text-gray-400 ml-2" :icon="['fa', 'info-circle']" />
+          </div>
+          <div id="check_in_format" class="flex gap-x-4">
+            <Radio name="check_in_format" value="word_barometer" v-model="form.check_in_format" checked>
+              <span class="flex items-center gap-x-2">
+                Two-word Barometer
+              </span>
+            </Radio>
+            <Radio name="check_in_format" value="wins" v-model="form.check_in_format">
+              <span class="flex items-center gap-x-2">
+                Top Wins
+              </span>
+            </Radio>
+          </div>
         </div>
       </div>
     </div>
@@ -151,15 +205,15 @@ function handleRemoveClient() {
 }
 
 onMounted(() => {
-  if(props.form.department) {
+  if (props.form.department) {
     departmentSelect.value?.select(props.form.department)
   }
 
-  if(props.form.coach) {
+  if (props.form.coach) {
     coachSelect.value?.select(props.form.coach)
   }
 
-  if(props.form.client) {
+  if (props.form.client) {
     clientSelect.value?.select(props.form.client)
   }
 })
