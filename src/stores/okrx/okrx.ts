@@ -4,7 +4,7 @@ import { authStore } from '../auth'
 import { okrxWaypointStore } from './okrx_waypoint'
 import { okrxEntryStore } from './okrx_entry'
 import type { Okrx } from '@/types/Okrx/Okrx'
-import type { Ref } from 'vue'
+import { ref, type Ref } from 'vue'
 import Model from '@/enum/modules/Model'
 import { huddleStore } from '../huddle/huddle'
 import { userStore } from '../user'
@@ -15,6 +15,7 @@ import useOkrx from '@/composables/utils/Okrx/useOkrx'
 import { okrxTrendStore } from './okrx_trend'
 import Status from '@/enum/modules/okrx/Status'
 import { kpiDetailStore } from '../kpi/kpi_detail'
+import useOkrxSession from '@/composables/pinia/Okrx/useOkrxSession'
 
 export const okrxStore = defineStore('okrx', () => {
   const crud = useCrud({
@@ -276,11 +277,12 @@ export const okrxStore = defineStore('okrx', () => {
     listen,
     entries: crud.entries as Ref<Okrx[]>,
     ...useOkrxGenerator(),
+    ...useOkrxSession(),
     duplicate,
     transfer,
     validateAccess,
     updateRecipient,
     storeKpi,
-    isKpi
+    isKpi,
   }
 })

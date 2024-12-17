@@ -11,7 +11,7 @@
 
     <XFactorsVue ref="xFactorsVue" v-if="isXFactorsVisible && !hideXfactors && isDisplayedInQueue" :xFactors="xFactors"
       :okrxableId="okrx.okrxable_id" :okrxableType="okrx.okrxable_type" :parentId="okrx.okrx_id" :readOnly="readOnly"
-      :mode="mode" :displayable="displayable" @showComments="handleXFactorShowComment" />
+      :mode="mode" :displayable="displayable" @showComments="handleXFactorShowComment" :isXFactorAiInsightsDisplayed="isXFactorAiInsightsDisplayed"  />
   </div>
 </template>
 <script setup lang="ts">
@@ -57,6 +57,9 @@ const props = defineProps({
   mode: {
     type: String as PropType<'okrx' | 'okrx-display-team' | 'okrx-display-user' | 'parked-okrx'>,
     default: 'okrx'
+  },
+  isXFactorAiInsightsDisplayed: {
+    type: Boolean,
   },
 })
 

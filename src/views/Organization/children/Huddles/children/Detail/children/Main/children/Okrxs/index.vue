@@ -1,7 +1,7 @@
 <template>
   <div class="flex h-full">
     <div class="grow flex flex-col h-full max-w-[1065px] mx-auto">
-      <div class="pt-4 border-b border-gray-300 flex relative">
+      <div class="pt-4 border-b border-gray-300 flex relative px-4">
         <div class="pb-2 flex items-center">
           <div class="text-xl">OKRx and Scoreboards</div>
           <div class="ml-3">
@@ -14,7 +14,7 @@
         </div>
         <TimerProgressLine :timerable-id="huddle.huddle_id" :timerable-type="Model.Huddle" />
       </div>
-      <div class="border-b border-gray-300 flex items-center">
+      <div class="border-b border-gray-300 flex items-center px-4">
         <OkrxableSelector :filter="filter" @option-selected="create" />
         <div class="ml-3 items-center bg-gray-300 border-2 border-gray-300 rounded">
           <button @click="view = 'active'" :class="{ 'bg-white text-primary': view === 'active' }"

@@ -39,6 +39,18 @@
         </li>
       </ol>
     </ol>
+    <div v-if="aiCoachingForLeader && role == OneOnOneUserRole.Leader"
+      class="rounded border border-[#6e3cfd] flex p-4 bg-[#6e3cfd17] mt-3">
+      <div>
+        <Fa :icon="['fal', 'wand-sparkles']" class="text-primary mr-3 animate-pulse" />
+      </div>
+      <div>
+        <div class="font-semibold">AI Coaching</div>
+        <div>
+          {{ aiCoachingForLeader }}
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -99,6 +111,10 @@ const role = computed(() => props.oneOnOneUser?.role === OneOnOneUserRole.Member
 const aiInsight = computed(() =>
   props.aiInsights.find((i) => i.type == AiInsightType.TopicsDiscussed)
 )
+const aiCoachingForLeader = computed(() => {
+  const content = JSON.parse(aiInsight.value?.content || '') || {}
+  return content.ai_coaching_for_leader
+})
 const discussedTopics = computed(() => {
   const content = JSON.parse(aiInsight.value?.content || '') || {};
   return content[role.value] || [];
