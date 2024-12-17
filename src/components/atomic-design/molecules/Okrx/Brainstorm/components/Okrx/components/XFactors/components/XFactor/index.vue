@@ -1,20 +1,27 @@
 <template>
-  <div class="border border-gray-300 bg-white rounded w-full">
-    <div class="relative xfactor">
-      <div class="absolute top-[50%] translate-y-[-50%] left-2">
-        <XFactorIcon v-tippy="'XFactor'" />
-      </div>
-      <XFactorStatement :okrx="okrx" :paddingRight="paddingRight" />
+  <div>
+    <div class="border border-gray-300 bg-white rounded w-full">
+      <div class="relative xfactor">
+        <div class="absolute top-[50%] translate-y-[-50%] left-2">
+          <XFactorIcon v-tippy="'XFactor'" />
+        </div>
+        <XFactorStatement :okrx="okrx" :paddingRight="paddingRight" />
 
-      <div class="options absolute right-[10px] top-2">
-        <div class="flex space-x-3">
-          <Converter :okrx="okrx" v-if="showConvertButton" />
-          <Comments :okrx="okrx" @showComments="$emit('handleShowComments')" />
-          <Options ref="options" @restored="$emit('restored')" :okrx="okrx" />
+        <div class="options absolute right-[10px] top-2">
+          <div class="flex space-x-3">
+            <Converter :okrx="okrx" v-if="showConvertButton" />
+            <Comments :okrx="okrx" @showComments="$emit('handleShowComments')" />
+            <Options ref="options" @restored="$emit('restored')" :okrx="okrx" />
+          </div>
         </div>
       </div>
+      <CardDisplay
+        v-if="okrx.status != Status.Draft"
+        :okrx="okrx"
+        @fullNameClicked="options?.editOkrx('status')"
+      />
     </div>
-    <CardDisplay v-if="okrx.status != Status.Draft" :okrx="okrx" @fullNameClicked="options?.editOkrx('status')" />
+    <AiInsight v-if="isXFactorAiInsightsDisplayed" :okrx="okrx" />
   </div>
 </template>
 <script setup lang="ts">
@@ -36,12 +43,15 @@ import Options from './components/Options.vue'
 import Converter from './components/Converter/index.vue'
 import Comments from '../../../ObjectiveStatement/components/Comments/index.vue'
 import XFactorStatement from './components/XFactorStatement.vue'
-// import { okrxStore } from '@/stores/okrx/okrx'
+import AiInsight from './components/AiInsight.vue'
 
 const props = defineProps({
   okrx: {
     type: Object as PropType<Okrx>,
     required: true
+  },
+  isXFactorAiInsightsDisplayed: {
+    type: Boolean
   }
 })
 
@@ -63,7 +73,6 @@ const paddingRight = computed(() => {
 
   return padding
 })
-// const xpactor = computed(() => okrxStore().entries.find(i => i.okrx_id == 36397))
 </script>
 <style scoped lang="scss">
 .xfactor {

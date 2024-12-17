@@ -10,12 +10,12 @@
         </Button>
       </div>
     </div>
-    <Brainstorm ref="brainstorm" :okrxable-id="memberOneOnOneUser.user_id" okrxable-type="user" />
+    <Brainstorm ref="brainstorm" :okrxable-id="memberOneOnOneUser.user_id" okrxable-type="user" isXFactorAiInsightsDisplayed />
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref, type PropType } from 'vue';
+import { computed, ref, watch, type PropType } from 'vue';
 import { useRoute } from 'vue-router'
 
 // enums
@@ -23,9 +23,11 @@ import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole';
 
 // stores
 import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user';
+import { okrxStore } from '@/stores/okrx/okrx';
 
 // types
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne';
+import type { Session } from '@/types/Session/Session';
 
 // common components
 import Brainstorm from '@/components/atomic-design/molecules/Okrx/Brainstorm/index.vue'
@@ -35,7 +37,10 @@ const props = defineProps({
   oneOnOne: {
     type: Object as PropType<OneOnOne>,
     required: true
-  }
+  },
+  session: {
+    type: Object as PropType<Session>,
+  },
 })
 
 // computed
@@ -49,4 +54,8 @@ const brainstorm = ref<InstanceType<typeof Brainstorm>>()
 function create() {
   brainstorm.value?.focusCreate()
 }
+
+watch(() => props.session, () => {
+  okrxStore().setCurrentSession(props.session)
+}, { immediate: true })
 </script>
