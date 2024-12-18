@@ -66,8 +66,8 @@
           @click.prevent="editor.chain().focus().toggleItalic().run()">
           <Fa :icon="['fas', 'italic']" />
         </button>
-        <button :class="{ '!text-primary': editor.isActive('underline') }" class="text-gray-600 hover:text-gray-800"
-          @click.prevent="editor.chain().focus().toggleUnderline().run()">
+        <button :class="{ '!text-primary': editor.isActive('underline') }" v-if="!disableToolbarUnderline"
+          class="text-gray-600 hover:text-gray-800" @click.prevent="editor.chain().focus().toggleUnderline().run()">
           <Fa :icon="['fas', 'underline']" />
         </button>
         <button :class="{ '!text-primary': editor.isActive('bulletList') }" class="text-gray-600 hover:text-gray-800"
@@ -78,8 +78,8 @@
           @click.prevent="editor.chain().focus().toggleOrderedList().run()">
           <Fa :icon="['fas', 'list-ol']" />
         </button>
-        <button :class="{ '!text-primary': editor.isActive('strike') }" class="text-gray-600 hover:text-gray-800"
-          @click.prevent="editor.chain().focus().toggleStrike().run()">
+        <button :class="{ '!text-primary': editor.isActive('strike') }" v-if="!disableToolbarStrike"
+          class="text-gray-600 hover:text-gray-800" @click.prevent="editor.chain().focus().toggleStrike().run()">
           <Fa :icon="['fas', 'strikethrough']" />
         </button>
         <button :class="{ '!text-primary': editor.isActive('code') }" class="text-gray-600 hover:text-gray-800"
@@ -108,8 +108,8 @@
             </div>
           </template>
         </Dropdown>
-        <button :class="{ '!text-primary': editor.isActive('link') }" class="text-gray-600 hover:text-gray-800"
-          @click.prevent="toggleLink">
+        <button :class="{ '!text-primary': editor.isActive('link') }" v-if="!disableToolbarLink"
+          class="text-gray-600 hover:text-gray-800" @click.prevent="toggleLink">
           <Fa :icon="['fal', 'link']" />
         </button>
       </div>
@@ -184,7 +184,10 @@ const props = defineProps({
     type: Boolean
   },
   emptyLabel: Boolean,
-  disableToolbarCode: Boolean
+  disableToolbarCode: Boolean,
+  disableToolbarStrike: Boolean,
+  disableToolbarUnderline: Boolean,
+  disableToolbarLink: Boolean,
 })
 
 // states
