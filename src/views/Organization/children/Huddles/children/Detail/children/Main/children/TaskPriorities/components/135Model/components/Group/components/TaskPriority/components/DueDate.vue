@@ -6,13 +6,13 @@
       ${dueDateTimeFormatter}` : ''}` }}
     </span>
     <span v-else-if="taskPriority.is_catch_up && huddle?.task_frequency === 'weekly'">
-      {{ useDateFormatter().formatDate(taskPriority.priority_date, 'MMMM dd') }} -
-      {{ useDateFormatter().formatDate(lastDateInWeek!, 'MMMM dd') + `${dueDateTimeFormatter ? `,
+      {{ useDateFormatter().formatDate(taskPriority.priority_date, 'MMM dd') }} -
+      {{ useDateFormatter().formatDate(lastDateInWeek!, 'MMM dd') + `${dueDateTimeFormatter ? `,
       ${dueDateTimeFormatter}` : ''}` }}
     </span>
     <span v-else>
-      {{ useDateFormatter().formatDate(taskPriority.priority_date, 'MMMM dd') }} -
-      {{ useDateFormatter().formatDate(lastDateInWeek!, 'MMMM dd') + `${dueDateTimeFormatter ? `,
+      {{ useDateFormatter().formatDate(taskPriority.priority_date, 'MMM dd') }} -
+      {{ useDateFormatter().formatDate(lastDateInWeek!, 'MMM dd') + `${dueDateTimeFormatter ? `,
       ${dueDateTimeFormatter}` : ''}` }}
 
     </span>
