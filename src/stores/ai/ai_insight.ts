@@ -124,6 +124,22 @@ export const aiInsightStore = defineStore('ai_insight', () => {
     })
   }
 
+  function generatePromptResultPreview(ai_insight_id: number, prompt: string) {
+    return new Promise<void>((resolve, reject) => {
+      const form = new Form({
+        prompt
+      })
+
+      form.post(
+        `${import.meta.env.VITE_BACKEND_URL}/api/ai_insights/${ai_insight_id}/generate_prompt_result_preview`
+      )
+      .then(({ data }: any) => {
+        resolve(data)
+      })
+      .catch(reject)
+    })
+  }
+
   return {
     ...crud,
     entries: crud.entries as Ref<AiInsight[]>,
@@ -131,6 +147,7 @@ export const aiInsightStore = defineStore('ai_insight', () => {
     generateAiInsight,
     regenerateFocusAreaAiInsights,
     generatePostMeetingInsightUsingUrgentTemplate,
-    listen
+    listen,
+    generatePromptResultPreview,
   }
 })

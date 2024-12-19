@@ -12,7 +12,7 @@
         <div class="absolute -left-5 top-2 z-10" v-if="displayable && !readOnly">
           <ObjectiveDisplayCheckbox :okrx="item"/>
         </div>
-        <xFactorVue :okrx="item" @handleShowComments="$emit('showComments', item.okrx_id)"/>
+        <xFactorVue :okrx="item" @handleShowComments="$emit('showComments', item.okrx_id)" :isXFactorAiInsightsDisplayed="isXFactorAiInsightsDisplayed"  />
       </template>
     </Draggable>
     <Create
@@ -68,6 +68,9 @@ const props = defineProps({
   mode: {
     type: String as PropType<'okrx' | 'okrx-display-team' | 'okrx-display-user' | 'parked-okrx'>,
     default: 'okrx'
+  },
+  isXFactorAiInsightsDisplayed: {
+    type: Boolean,
   },
 })
 

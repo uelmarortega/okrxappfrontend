@@ -18,7 +18,7 @@
         <div class="flex items-start">
           <ObjectiveDisplayCheckbox v-if="displayable && !readOnly" :okrx="item"/>
           <Okrx :okrx="item" :stateFilter="stateFilter" :isIncludeRetired="isIncludeRetired" :readOnly="readOnly"
-          :mode="mode" :displayable="displayable" @show-comments="passChatsOKrxId"/>
+          :mode="mode" :displayable="displayable" @show-comments="passChatsOKrxId" :isXFactorAiInsightsDisplayed="isXFactorAiInsightsDisplayed" />
         </div>
       </template>
     </Draggable>
@@ -77,6 +77,9 @@ const props = defineProps({
   mode: {
     type: String as PropType<'okrx' | 'okrx-display-team' | 'okrx-display-user' | 'parked-okrx'>,
     default: 'okrx'
+  },
+  isXFactorAiInsightsDisplayed: {
+    type: Boolean,
   },
 })
 
