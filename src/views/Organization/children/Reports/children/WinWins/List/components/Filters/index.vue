@@ -109,7 +109,7 @@ function filterSelection(val: any[], code: string) {
     'departments': 'department_ids',
     'frequencies': 'frequencies',
     'statuses': 'statuses',
-    'review_types': 'review_types'
+    'review_types': 'review_types',
   };
 
   const queryKey: string | undefined = queryKeysMap[code];
