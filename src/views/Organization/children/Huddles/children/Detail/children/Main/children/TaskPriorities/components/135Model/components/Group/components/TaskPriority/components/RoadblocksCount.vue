@@ -1,8 +1,7 @@
 <template>
-  <div v-if="roadblocks.length > 0" class="flex items-center text-sm text-gray-500">
-    <RoadBlock class="mr-2" />
-
-    {{ roadblocks.length }} Roadblocks
+  <div v-if="roadblocks.length > 0" class="flex items-center text-sm text-gray-500"
+    v-tippy="`${roadblocks.length} Roadblocks`">
+    <RoadBlock />
   </div>
 </template>
 <script setup lang="ts">
