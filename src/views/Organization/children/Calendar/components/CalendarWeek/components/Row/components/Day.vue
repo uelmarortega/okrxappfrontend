@@ -1,14 +1,14 @@
 <template>
   <div class="day flex flex-col">
-    <div @click="createSchedule(0)" class="timeslot point-this"></div>
-    <div @click="createSchedule(1)" class="timeslot point-this"></div>
+    <div @click="createSchedule(0)" class="timeslot point-this" :class="{ 'bg-[#ffffffab]': isActive }"></div>
+    <div @click="createSchedule(1)" class="timeslot point-this" :class="{ 'bg-[#ffffffab]': isActive }"></div>
     <Create ref="createRef" />
   </div>
 </template>
 
 <script setup lang="ts">
 // npm dependencies
-import { format, parseISO, addMinutes } from 'date-fns'
+import { format, parseISO, addMinutes, isToday } from 'date-fns'
 import { computed, ref } from 'vue'
 
 // relative components
@@ -27,6 +27,7 @@ const props = defineProps({
 
 const createRef: any = ref(null)
 
+const isActive = computed(() => isToday(props.day.date))
 const timeslots = computed<{
   date: string
   start_time: string
