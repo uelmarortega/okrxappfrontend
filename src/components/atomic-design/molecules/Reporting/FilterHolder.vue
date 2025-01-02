@@ -292,7 +292,7 @@ const scoreboardTypes = ref([
     name: "Individual Scoreboard",
   },
   {
-    value: "team",
+    value: "huddle",
     name: "Team Scoreboard",
   },
 ])
@@ -301,7 +301,7 @@ const searchInput = ref('')
 const selectedOptions = ref([])
 const selectedStatusOptions = ref('all')
 const selectedScoreboardsOptions = ref('all')
-const emits = defineEmits(['checked', 'memberStatus'])
+const emits = defineEmits(['checked', 'memberStatus', 'scoreboardTypes'])
 
 const selectedData = computed(() => {
   const { length } = selectedOptions.value;
@@ -324,10 +324,10 @@ const selectedData = computed(() => {
 const isSelected = (item: any) => {
   if (props.filterCode == 'scoreboard_types') {
     const key: any = 'value';
-    if (selectedStatusOptions.value === 'all') {
+    if (selectedScoreboardsOptions.value === 'all') {
       return item[key] === 'all'; // Only 'All Team Members' checkbox should be selected
     }
-    return selectedStatusOptions.value === item[key];
+    return selectedScoreboardsOptions.value === item[key];
   } else {
     const key = getKeyForComparison(props.filterCode);
     return selectedOptions.value.some(selectedItem => selectedItem[key] === item[key]);
@@ -338,18 +338,18 @@ const toggleSelection = (item: any) => {
   if (props.filterCode == 'scoreboard_types') {
     const key: any = 'value';
     // Check if 'all' is currently selected
-    if (selectedStatusOptions.value === 'all') {
+    if (selectedScoreboardsOptions.value === 'all') {
       // @ts-ignore
       // selectedStatusOptions.value = { [key]: item[key] };
-      selectedStatusOptions.value = item[key]
+      selectedScoreboardsOptions.value = item[key]
     } else {
       // Toggle selection for the specific item
-      if (selectedStatusOptions.value === item[key]) {
-        selectedStatusOptions.value = 'all'; // Deselect and set to 'all' if it was the only item selected
+      if (selectedScoreboardsOptions.value === item[key]) {
+        selectedScoreboardsOptions.value = 'all'; // Deselect and set to 'all' if it was the only item selected
       } else {
         // @ts-ignore
         // selectedStatusOptions.value = { [key]: item[key] };
-        selectedStatusOptions.value = item[key]
+        selectedScoreboardsOptions.value = item[key]
       }
     }
   } else {
@@ -523,6 +523,11 @@ watch(() => selectedOptions.value, (v) => {
 
 watch(() => selectedStatusOptions.value, (v) => {
   emits('memberStatus', v)
+}, { deep: true })
+
+
+watch(() => selectedScoreboardsOptions.value, (v) => {
+  emits('scoreboardTypes', v)
 }, { deep: true })
 
 watch(() => props.query?.user_status, (v) => {

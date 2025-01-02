@@ -1,6 +1,7 @@
 <template>
   <!-- WHEN USING THIS - always include height-limit class to show scroll -->
-  <InfiniteScroll :query="query" :store="activityStore()" identifierField="activity_log_id" class="w-full top-full">
+  <InfiniteScroll :query="query" :store="activityStore()" identifierField="activity_log_id" class="w-full top-full"
+    v-if="!isLatestOnlyDisplay">
     <template v-slot:body="item">
       <Item :activity="item" :subjectType="subjectType" :subjectId="subjectId" />
     </template>
@@ -14,15 +15,22 @@
       </div>
     </template>
   </InfiniteScroll>
+  <div v-else class="w-full">
+    <!-- @vue-ignore -->
+    <Item :activity="latestActivity" :subjectType="subjectType" :subjectId="subjectId"
+      :isLatestOnlyDisplay="isLatestOnlyDisplay" />
+  </div>
 </template>
 
 <script setup lang="ts">
 // npm dependencies
-import { computed } from 'vue'
-
+import { computed, type PropType } from 'vue'
 
 // stores
 import { activityStore } from '@/stores/activity/activity'
+
+// types
+import type { Activity } from '@/types/Activity/Activity'
 
 // common components
 import InfiniteScroll from '@/components/atomic-design/molecules/InfiniteScroll.vue'
@@ -38,6 +46,12 @@ const props = defineProps({
   subjectId: {
     type: Number,
     required: true,
+  },
+
+  //used for scoreboard activities reports
+  isLatestOnlyDisplay: Boolean,
+  latestActivity: {
+    type: Object as PropType<Activity>,
   },
 })
 

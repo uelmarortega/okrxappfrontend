@@ -1,15 +1,15 @@
 <template>
-  <pre>{{ query }} </pre>
   <div class="filter-holder flex items-center mb-3 filters text-sm h-[75px]">
     <div class="filter mr-3">
       <FilterHolder :filterHeader="'Scoreboard Types'" :filterDefault="'All Scoreboard Types'"
-        :filterCode="'scoreboard_types'" @checked="filterSelection" staticData />
+        :filterCode="'scoreboard_types'" @checked="filterSelection" @scoreboardTypes="filterScoreboardTypes"
+        staticData />
     </div>
-    <div class="filter mr-3">
+    <div class="filter mr-3" v-if="query.okrxable_type == 'user'">
       <FilterHolder :filterHeader="'Team Members'" :filterDefault="'All Team Members'" :filterCode="'members'"
         @checked="filterSelection" isUserStatus />
     </div>
-    <div class="filter mr-3">
+    <div class="filter mr-3" v-if="query.okrxable_type == 'huddle'">
       <FilterHolder :filterHeader="'Huddles'" :filterDefault="'All Huddles'" :filterCode="'huddles'"
         @checked="filterSelection" />
     </div>
@@ -18,13 +18,8 @@
 </template>
 
 <script setup lang="ts">
-// npm dependencies
-import { ref } from 'vue'
-
 // common components
 import FilterHolder from '@/components/atomic-design/molecules/Reporting/FilterHolder.vue'
-
-// stores
 
 const props = defineProps({
   query: {
@@ -33,16 +28,13 @@ const props = defineProps({
   }
 })
 
-const view = ref('all-time')
-const emits = defineEmits(['viewForChart'])
-
+const emits = defineEmits(['viewForChart', 'viewForScoreboardTypes'])
 
 interface QueryKeysMap {
   [key: string]: string;
 }
 
 function filterSelection(val: any[], code: string) {
-  console.log("log val", val)
   const queryKeysMap: QueryKeysMap = {
     'members': 'user_ids',
     'huddles': 'huddle_ids',
@@ -61,6 +53,10 @@ function filterSelection(val: any[], code: string) {
     });
     props.query[queryKey] = idsOrValues;
   }
+}
+
+function filterScoreboardTypes(value: any) {
+  emits("viewForScoreboardTypes", value)
 }
 
 

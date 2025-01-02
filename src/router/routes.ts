@@ -1236,7 +1236,18 @@ export default <RouteRecordRaw[]>[
             name: 'reporting.scoreboard_activity',
             meta: { label: 'Scoreboard Activity' },
             component: () =>
-              import('@/views/Organization/children/Reports/children/ScoreboardActivities/List/index.vue')
+              import('@/views/Organization/children/Reports/children/ScoreboardActivities/List/index.vue'),
+
+            children: [
+              {
+                path: ':okrx_id/logs',
+                name: 'reporting.scoreboard_activity.logs',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/Reports/children/ScoreboardActivities/List/components/Logs/index.vue'
+                  )
+              }
+            ]
           }
         ]
       },
