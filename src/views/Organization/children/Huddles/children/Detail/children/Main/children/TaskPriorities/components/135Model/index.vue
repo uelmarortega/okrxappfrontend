@@ -194,16 +194,7 @@ function getCurrentOrEarlierPriorityDate() {
     )
     .sort((a: any, b: any) => b.priority_date.localeCompare(a.priority_date));
 
-  // if (huddle.value?.task_frequency === 'daily') {
   return task_priorities.find((i: any) => i.priority_date <= currentDate.value)?.priority_date;
-  // }
-  // if (huddle.value?.task_frequency === 'weekly') {
-  //   return task_priorities.find(
-  //     (i: any) =>
-  //       i.priority_date >= formattedFirstDay.value && i.due_date <= formattedLastDay.value
-  //   )?.priority_date;
-  // }
-  // return null; // Default return if no date is found
 }
 
 
@@ -245,7 +236,9 @@ function fetch() {
       //navigate to getCurrentOrEarlierPriorityDate method
       //right now the auto detection for current or earlier is only available for daily
       //not advisable for weekly
-      if (props.isPrevious && huddle.value?.task_frequency == 'daily') {
+      //re-instate the old functionality in detecting current or earlier
+      // if (props.isPrevious && huddle.value?.task_frequency == 'daily') {
+      if (props.isPrevious) {
         const date = getCurrentOrEarlierPriorityDate()
         if (date) {
           currentDate.value = date
