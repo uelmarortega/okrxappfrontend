@@ -15,6 +15,7 @@ import useOkrx from '@/composables/utils/Okrx/useOkrx'
 import { okrxTrendStore } from './okrx_trend'
 import Status from '@/enum/modules/okrx/Status'
 import { kpiDetailStore } from '../kpi/kpi_detail'
+import { huddleUserStore } from '../huddle/huddle_user'
 
 export const okrxStore = defineStore('okrx', () => {
   const crud = useCrud({
@@ -48,6 +49,9 @@ export const okrxStore = defineStore('okrx', () => {
         switch (okrx.okrxable_type) {
           case Model.Huddle:
             huddleStore().insert(okrx.okrxable)
+            if (okrx.okrxable.limited_huddle_users) {
+              huddleUserStore().merge(okrx.okrxable.limited_huddle_users)
+            }
             break
           case Model.User:
             userStore().insert(okrx.okrxable)
@@ -65,10 +69,10 @@ export const okrxStore = defineStore('okrx', () => {
     return new Promise((resolve, reject) => {
       axios
         .post(
-          `${import.meta.env.VITE_BACKEND_URL}/api/okrxs/` + id + `/duplicate`, 
-          { 
+          `${import.meta.env.VITE_BACKEND_URL}/api/okrxs/` + id + `/duplicate`,
+          {
             include_progress: include_progress,
-            signal: abort_controller ? abort_controller.signal : null 
+            signal: abort_controller ? abort_controller.signal : null
           }
         )
         .then(({ data: { data } }) => {
@@ -111,28 +115,28 @@ export const okrxStore = defineStore('okrx', () => {
   const updateRecipient = (id: number, form: Form) => {
     return new Promise((resolve, reject) => {
       form.patch(`${import.meta.env.VITE_BACKEND_URL}/api/okrxs/` + id + `/update_recipient`)
-      .then(({ data: { data } }: any) => {
-        crud.insert(data)
+        .then(({ data: { data } }: any) => {
+          crud.insert(data)
 
-        resolve(data)
-      })
-      .catch((error: any) => {
-        reject(error)
-      })
+          resolve(data)
+        })
+        .catch((error: any) => {
+          reject(error)
+        })
     })
   }
 
   const storeKpi = (form: Form) => {
     return new Promise((resolve, reject) => {
       form.post(`${import.meta.env.VITE_BACKEND_URL}/api/okrxs/store_kpi`)
-      .then(({ data: { data } }: any) => {
-        crud.insert(data)
+        .then(({ data: { data } }: any) => {
+          crud.insert(data)
 
-        resolve(data)
-      })
-      .catch((error: any) => {
-        reject(error)
-      })
+          resolve(data)
+        })
+        .catch((error: any) => {
+          reject(error)
+        })
     })
   }
 
@@ -148,12 +152,12 @@ export const okrxStore = defineStore('okrx', () => {
           resolve(data)
           const okrx = data as Okrx
 
-        if (okrx.status == Status.Active && ! isKpi(okrx.okrx_id)) {
-          okrxTrendStore().fetch([okrx.okrx_id], true)
-        }
-      })
-      .catch((error) => {
-        reject(error)
+          if (okrx.status == Status.Active && !isKpi(okrx.okrx_id)) {
+            okrxTrendStore().fetch([okrx.okrx_id], true)
+          }
+        })
+        .catch((error) => {
+          reject(error)
 
           if (error.response?.status == 403) {
             Swal.fire({

@@ -64,7 +64,7 @@
                   </td>
                   <td class="border-r border-b text-base py-2 px-4 w-[350px]" @click="toggleView(row)">
                     <div v-if="query.okrxable_type == 'huddle' && row.okrxable?.limited_huddle_users">
-                      <MemberListView :members="row.okrxable?.limited_huddle_users" :moduleType="'huddle'" />
+                      <MemberListView :members="row.okrxable.limited_huddle_users" moduleType="huddle" />
                     </div>
                     <div class="flex items-center" v-else-if="query.okrxable_type == 'user' && row?.okrxable">
                       <UserAvatar :user="row.okrxable" />
@@ -152,7 +152,7 @@
                   </td>
                   <td class="border-r border-b text-base py-2 px-4 w-[350px]" @click="toggleView(row)">
                     <div v-if="query.okrxable_type == 'huddle' && row.okrxable?.limited_huddle_users">
-                      <MemberListView :members="row.okrxable?.limited_huddle_users" :moduleType="'huddle'" />
+                      <MemberListView :members="row.okrxable?.limited_huddle_users" moduleType="huddle" />
                     </div>
                     <div class="flex items-center" v-else-if="query.okrxable_type == 'user' && row?.okrxable">
                       <UserAvatar :user="row.okrxable" />
@@ -212,15 +212,21 @@
                   </div>
                 </div>
 
-                <!-- <div>
-                  <div class="flex" v-if="currentOkrx?.okrxable_type == 'user' && user">
-                    <UserAvatar :user="user" />
+                <!-- <pre>{{ currentOkrx }}</pre> -->
+                <!-- <pre>{{ huddleUsers }}</pre> -->
+                <div class="mb-5">
+                  <div class="flex items-center" v-if="currentOkrx?.okrxable_type == 'user' && user">
+                    <UserAvatar :user="user" class="rounded-full" :size="50" v-tippy="{
+                      content: `<span class='capitalize text-sm'>${user.profile?.full_name} </br>${user.profile?.role || 'Unassigned'} </span>`,
+                      placement: 'top'
+                    }" />
                     <div class="ml-2">
-                      <div>{{ user.profile?.full_name }}</div>
+                      <div class="font-medium">{{ getScoreboardName(currentOkrx) }}</div>
+                      <!-- <div>{{ user.profile?.full_name }}</div>
                       <div v-if="user.profile?.role" class="text-gray-500">{{ user?.profile?.role ? user.profile.role :
                         'Unassigned'
                         }}
-                      </div>
+                      </div> -->
                     </div>
                   </div>
                   <div v-else-if="currentOkrx?.okrxable_type == 'huddle' && huddle">
@@ -230,14 +236,17 @@
                         <UserAvatarGroup :users="huddleUsers" />
                       </div>
                       <div>
-                        {{ huddle.name }}
-                        <div class="text-sm text-gray-400">
-                          {{ huddle.huddle_users_count }} member{{ huddle.huddle_users_count > 1 ? 's' : '' }}
+                        <div class="font-medium">{{ getScoreboardName(currentOkrx) }}</div>
+                        <div class="flex items-center space-x-1">
+                          <div class="text-base">{{ huddle.name }} / </div>
+                          <div class="text-sm text-gray-500">
+                            {{ huddleUsers.length }} member{{ huddleUsers.length > 1 ? 's' : '' }}
+                          </div>
                         </div>
                       </div>
                     </div>
                   </div>
-                </div> -->
+                </div>
 
                 <router-view :okrx="currentOkrx" v-if="currentOkrx" />
               </div>
@@ -326,7 +335,7 @@ const huddle = computed(() =>
 const user = computed(() =>
   userStore().entries.find((user: User) => user.user_id == currentOkrx.value?.okrxable_id)
 )
-// const huddleUsers = computed(() => currentOkrx.value?.limited_huddle_users?.map(i => i.user) || [])
+const huddleUsers = computed(() => huddle.value?.limited_huddle_users?.map(i => i.user) || [])
 
 const sortFilter = computed(() => [
   { label: 'Sort By Field', value: null },
@@ -449,6 +458,6 @@ onMounted(() => {
   position: absolute;
   height: 100%;
   right: 0px;
-  transition: 200ms ease all;
+  transition: 200msease all;
 }
 </style>
