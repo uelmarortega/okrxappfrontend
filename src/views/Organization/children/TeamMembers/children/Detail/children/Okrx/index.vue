@@ -1,6 +1,6 @@
 <template>
       <div class="scoreboards relative h-full mx-auto w-full px-[100px]">
-        <div class="w-full pt-[50px]">
+        <div class="w-full pt-[50px] pb-[200px]">
             <div class="text-lg">OKRx Scoreboards</div>
             <div class="py-3 flex w-[95%] justify-between ">
                 <ButtonGroup v-model="selectedScoreboardStatus" :options="scoreboardStatus" size="sm" class="mr-3 w-[250px]" />
@@ -13,7 +13,6 @@
                 :okrxable-id="current_member.user_id"
                 :okrxable-type="'user'" />
         </div>
-
       </div>
 </template>
 <script setup lang="ts">
