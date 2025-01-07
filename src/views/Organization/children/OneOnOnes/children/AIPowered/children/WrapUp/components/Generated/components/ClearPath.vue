@@ -3,7 +3,8 @@
     <div class="flex items-center mb-3">
       <div class="mr-auto">
         <div class="flex items-center font-semibold">
-          <Fa :icon="['fal', 'wand-sparkles']" class="text-primary mr-3 animate-pulse" /> Clear-A-Path Items
+          <Fa :icon="['fal', 'wand-sparkles']" class="text-primary mr-3 animate-pulse" />
+          Clear-A-Path Items
         </div>
       </div>
 
@@ -14,7 +15,13 @@
         </Button>
         <div v-if="isEditing" class="flex space-x-2">
           <Button @click="cancelEdit" size="xs" color="light" class="rounded-md">Cancel</Button>
-          <Button @click="saveEdit" :disabled="!isChanged" size="xs" color="default" class="rounded-md">
+          <Button
+            @click="saveEdit"
+            :disabled="!isChanged"
+            size="xs"
+            color="default"
+            class="rounded-md"
+          >
             <span class="inline-flex items-center">
               Save
               <Spinner v-if="isSaving" class="ml-1" size="3" />
@@ -29,7 +36,12 @@
       <!-- <div class="font-bold">Recommendations:</div> -->
       <ol class="list-disc pl-10" v-if="isEditing">
         <li v-for="(item, index) in clearPaths" :key="index" class="text-base">
-          <Textarea rows="1" debounce="500" v-model="form.content[singleData][index]" class="mt-1" />
+          <Textarea
+            rows="1"
+            debounce="500"
+            v-model="form.content[singleData][index]"
+            class="mt-1"
+          />
         </li>
       </ol>
       <ol class="list-disc pl-10" v-else>
@@ -40,29 +52,39 @@
         </li>
       </ol>
     </ol>
+
+    <div v-if="aiCoachingForLeader" class="rounded border border-[#6e3cfd] flex p-4 bg-[#6e3cfd17] mt-3">
+      <div>
+        <Fa :icon="['fal', 'wand-sparkles']" class="text-primary mr-3 animate-pulse" />
+      </div>
+      <div>
+        <div class="font-semibold">AI Coaching</div>
+        <div>
+          {{ aiCoachingForLeader }}
+        </div>
+      </div>
+    </div>
   </div>
-
-
 </template>
 
 <script lang="ts" setup>
 // npm dependencies
 import { ref, computed, type PropType } from 'vue'
-import { Button, Spinner } from 'flowbite-vue';
+import { Button, Spinner } from 'flowbite-vue'
 
 // enums
 import AiInsightType from '@/enum/modules/ai/AiInsightType'
 
 // types
 import type { AiInsight } from '@/types/AI/AiInsight'
-import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser';
-import type { OneOnOne } from '@/types/OneOnOne/OneOnOne';
+import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
+import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 
 // store
-import { aiInsightStore } from '@/stores/ai/ai_insight';
+import { aiInsightStore } from '@/stores/ai/ai_insight'
 
 // components
-import Textarea from '@/components/atomic-design/atoms/Textarea.vue';
+import Textarea from '@/components/atomic-design/atoms/Textarea.vue'
 
 const props = defineProps({
   oneOnOne: {
@@ -78,53 +100,54 @@ const props = defineProps({
   }
 })
 
-const isEditing = ref(false);
-const isSaving = ref(false);
+const isEditing = ref(false)
+const isSaving = ref(false)
 const form = ref<Form>(
   new Form({
     content: {
-      clear_a_paths: [],
+      clear_a_paths: []
     }
   })
 )
 
 const originalContent = ref({
-  clear_a_paths: [],
-});
-
-// Role-based display
-const singleData = computed(() => 'clear_a_paths');
-
-// Computed properties
-const aiInsight = computed(() =>
-  props.aiInsights.find((i) => i.type == AiInsightType.ClearAPaths)
-)
-const clearPaths = computed(() => {
-  const content = JSON.parse(aiInsight.value?.content || '') || {};
-  return content[singleData.value] || [];
+  clear_a_paths: []
 })
 
+// Role-based display
+const singleData = computed(() => 'clear_a_paths')
+
+// Computed properties
+const aiInsight = computed(() => props.aiInsights.find((i) => i.type == AiInsightType.ClearAPaths))
+const clearPaths = computed(() => {
+  const content = JSON.parse(aiInsight.value?.content || '') || {}
+  return content[singleData.value] || []
+})
+const aiCoachingForLeader = computed(() => {
+  const content = JSON.parse(aiInsight.value?.content || '') || {}
+  return content.ai_coaching_for_leader
+})
 const isChanged = computed(() => {
-  return JSON.stringify(form.value.content) !== JSON.stringify(originalContent.value);
-});
+  return JSON.stringify(form.value.content) !== JSON.stringify(originalContent.value)
+})
 
 function startEditing() {
   if (aiInsight.value) {
-    const content = JSON.parse(aiInsight.value?.content || '') || {};
-    form.value.content = { ...content };  // Deep copy to form for editing
-    originalContent.value = JSON.parse(JSON.stringify(content)); // Store original for cancel/revert
+    const content = JSON.parse(aiInsight.value?.content || '') || {}
+    form.value.content = { ...content } // Deep copy to form for editing
+    originalContent.value = JSON.parse(JSON.stringify(content)) // Store original for cancel/revert
   }
-  isEditing.value = true;
+  isEditing.value = true
 }
 
 function cancelEdit() {
-  form.value.content = JSON.parse(JSON.stringify(originalContent.value)); // Revert to original
-  isEditing.value = false;
+  form.value.content = JSON.parse(JSON.stringify(originalContent.value)) // Revert to original
+  isEditing.value = false
 }
 
 function saveEdit() {
   if (isChanged.value && aiInsight.value) {
-    isSaving.value = true;
+    isSaving.value = true
 
     const contentString = JSON.stringify(form.value.content)
     //re-init form due to stringify
@@ -134,15 +157,16 @@ function saveEdit() {
       })
     )
 
-    aiInsightStore().patch(aiInsight.value.ai_insight_id, concatenation.value)
+    aiInsightStore()
+      .patch(aiInsight.value.ai_insight_id, concatenation.value)
       .then(() => {
-        originalContent.value = { ...form.value.content };
+        originalContent.value = { ...form.value.content }
 
         setTimeout(() => {
-          isEditing.value = false;
+          isEditing.value = false
           isSaving.value = false
-        }, 500);
-      });
+        }, 500)
+      })
   }
 }
 </script>

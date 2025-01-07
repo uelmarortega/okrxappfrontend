@@ -58,7 +58,7 @@ import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholde
 import InsightOverview from './components/InsightOverview.vue';
 import EmotionalReflection from './components/EmotionalReflection.vue';
 import NvcGuide from './components/NvcGuide.vue';
-import OkrxOverview from './components/OkrxOverview.vue';
+import OkrxOverview from './components/OkrxOverview/index.vue';
 import SuggestedDiscussionTopics from './components/SuggestedDiscussionTopics/index.vue';
 import KeyFocusAreas from './components/KeyFocusAreas/index.vue'
 import CoachingLogOverview from './components/CoachingLogOverview.vue';

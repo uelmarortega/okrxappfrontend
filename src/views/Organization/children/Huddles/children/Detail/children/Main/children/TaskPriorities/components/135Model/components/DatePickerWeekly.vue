@@ -45,8 +45,8 @@ const endOfSelectedWeek = computed(() =>
 const formattedWeekRange = computed(() => {
   if (!startOfSelectedWeek.value || !endOfSelectedWeek.value) return '';
 
-  const startDate = format(startOfSelectedWeek.value, 'MMM d'); // e.g., "Nov 25"
-  const endDate = format(endOfSelectedWeek.value, 'MMM d, yyyy'); // e.g., "Dec 1, 2024"
+  const startDate = format(startOfSelectedWeek.value, 'd MMM'); // e.g., "Nov 25"
+  const endDate = format(endOfSelectedWeek.value, 'd MMM, yyyy'); // e.g., "Dec 1, 2024"
 
   return `${startDate} - ${endDate}`;
 });
