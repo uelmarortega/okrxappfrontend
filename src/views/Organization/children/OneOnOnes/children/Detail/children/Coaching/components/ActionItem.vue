@@ -3,8 +3,8 @@
     <div class="mb-2">
       <label class="text-[.875rem] leading-normal text-gray-600 font-normal">Session Action Item</label>
     </div>
-    <Select @update:model-value="handleChange" :disabled="form.busy || isAcknowledged" v-model="form.action_item" :options="options"
-      size="sm" class="text-black" />
+    <Select @update:model-value="handleChange" :disabled="form.busy || isAcknowledged" v-model="form.action_item"
+      :options="options" size="sm" class="text-black" />
   </div>
 </template>
 
@@ -30,7 +30,7 @@ const props = defineProps({
   session: {
     type: Object,
   },
-  isAcknowledged:{
+  isAcknowledged: {
     type: Boolean,
     required: true
   }
@@ -42,6 +42,7 @@ const options = computed(() => [
   { value: 'goal_setting', label: 'Goal Setting' },
   { value: 'follow_up_on_previous_discussion', label: 'Follow-up on the Previous Discussion' },
   { value: 'change_previous_agreements', label: 'Change Previous Agreements' },
+  { value: 'coaching_concluded', label: 'Coaching Concluded' }
 ])
 
 
