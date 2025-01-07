@@ -7,6 +7,7 @@ import type { UserLeave } from './UserLeave'
 type User = {
   user_id: number
   email: string
+  is_dummy: boolean
 
   picture_url: string
 
