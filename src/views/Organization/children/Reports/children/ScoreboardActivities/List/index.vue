@@ -14,13 +14,23 @@
         <div class="content">
           <div class="pt-0">
             <div class="flex mb-2 items-center mb-3">
-              <h6 class="font-regular">Scoreboard Activity</h6>
-              <div class="relative flex ml-2">
-                <Input v-model="query.search"
-                  class="text-sm border border-gray-300 rounded-md py-2 px-3 focus:ring focus:ring-blue-300 focus:border-blue-300 pr-7"
-                  placeholder="Search Scoreboard or Team Member" :debounce="500" style="width: 300px" />
-                <div class="absolute inset-y-0 right-2 flex items-center">
-                  <Fa :icon="['fal', 'search']" class="text-gray-600" />
+              <h6 class="font-regular mr-auto">Scoreboard Activity</h6>
+              <div class="flex items-center">
+
+                <div class="relative flex mr-2">
+                  <Input v-model="query.search"
+                    class="text-sm border border-gray-300 rounded-md py-2 px-3 focus:ring focus:ring-blue-300 focus:border-blue-300 pr-7"
+                    placeholder="Search Scoreboard or Team Member" :debounce="500" style="width: 300px" />
+                  <div class="absolute inset-y-0 right-2 flex items-center">
+                    <Fa :icon="['fal', 'search']" class="text-gray-600" />
+                  </div>
+                </div>
+
+                <Select @update:model-value="handleSort" :options="sortFilter" size="sm" hasAppended />
+                <div class="input-group-append">
+                  <Button color="light" class="rounded-none rounded-r-md py-[0.5rem]" @click="switchOrder" size="xs">{{
+                    query.order_direction
+                  }}</Button>
                 </div>
               </div>
             </div>
@@ -47,7 +57,7 @@
                       Updated Details
                     </th>
                     <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
-                      Progress (%)
+                      Progress
                     </th>
                     <th class="px-4 py-2 text-gray-700 text-center font-bold text-base">
                       Action
@@ -64,12 +74,12 @@
                   </td>
                   <td class="border-r border-b text-base py-2 px-4 w-[350px]" @click="toggleView(row)">
                     <div v-if="query.okrxable_type == 'huddle' && row.okrxable?.limited_huddle_users">
-                      <MemberListView :members="row.okrxable.limited_huddle_users" moduleType="huddle" />
+                      <Members :huddle="row.okrxable" />
                     </div>
                     <div class="flex items-center" v-else-if="query.okrxable_type == 'user' && row?.okrxable">
                       <UserAvatar :user="row.okrxable" />
                       <div class="ml-2">
-                        <div>{{ row.okrxable.profile?.full_name }}</div>
+                        <div>{{ row.okrxable?.profile?.full_name }}</div>
                         <div class="text-gray-500">{{ row.okrxable?.profile?.role ||
                           'Unassigned' }}
                         </div>
@@ -96,8 +106,8 @@
                       No latest Activity Log
                     </div>
                   </td>
-                  <td class="border-r border-b text-base py-2 px-4 text-center" @click="toggleView(row)">
-                    {{ row.current_value }}
+                  <td class="border-r border-b text-base py-2 px-4 text-center font-bold" @click="toggleView(row)">
+                    <Progress :okrx="row" />
                   </td>
                   <td class="border-b text-base text-center py-2 px-4" @click="toggleView(row)">
                     <button @click="toggleView(row)"
@@ -135,7 +145,7 @@
                       Updated Details
                     </th>
                     <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
-                      Progress (%)
+                      Progress
                     </th>
                     <th class="px-4 py-2 text-gray-700 text-center font-bold text-base">
                       Action
@@ -144,15 +154,18 @@
                 </template>
 
                 <template v-slot:body="row">
-                  <td class="border-r border-b text-base py-2 px-4 w-[500px]" @click="toggleView(row)">
+                  <td class="border-r border-b text-base py-2 px-4 w-[500px]" @click="toggleView(row)"
+                    :class="row.okrx_id == route?.params?.okrx_id ? 'bg-blue-50' : ''">
                     {{ getScoreboardName(row) }}
                   </td>
-                  <td class="border-r border-b text-base py-2 px-4 text-center" @click="toggleView(row)">
+                  <td class="border-r border-b text-base py-2 px-4 text-center" @click="toggleView(row)"
+                    :class="row.okrx_id == route?.params?.okrx_id ? 'bg-blue-50' : ''">
                     {{ getScoreboardType(row) }}
                   </td>
-                  <td class="border-r border-b text-base py-2 px-4 w-[350px]" @click="toggleView(row)">
+                  <td class="border-r border-b text-base py-2 px-4 w-[350px]" @click="toggleView(row)"
+                    :class="row.okrx_id == route?.params?.okrx_id ? 'bg-blue-50' : ''">
                     <div v-if="query.okrxable_type == 'huddle' && row.okrxable?.limited_huddle_users">
-                      <MemberListView :members="row.okrxable?.limited_huddle_users" moduleType="huddle" />
+                      <Members :huddle="row.okrxable" />
                     </div>
                     <div class="flex items-center" v-else-if="query.okrxable_type == 'user' && row?.okrxable">
                       <UserAvatar :user="row.okrxable" />
@@ -167,7 +180,8 @@
                       No Team/Individual Assigned
                     </div>
                   </td>
-                  <td class="border-r border-b text-center text-base py-2 px-4" @click="toggleView(row)">
+                  <td class="border-r border-b text-center text-base py-2 px-4" @click="toggleView(row)"
+                    :class="row.okrx_id == route?.params?.okrx_id ? 'bg-blue-50' : ''">
                     <p class="whitespace-nowrap" v-if="row?.latest_activity">
                       {{ useDateFormatter().formatDate(row?.latest_activity?.updated_at, 'MMMM dd, yyyy') }}
                     </p>
@@ -175,7 +189,8 @@
                       {{ useDateFormatter().formatDate(row.created_at, 'MMMM dd, yyyy') }}
                     </p>
                   </td>
-                  <td class="border-r border-b text-base py-2 px-4" @click="toggleView(row)">
+                  <td class="border-r border-b text-base py-2 px-4" @click="toggleView(row)"
+                    :class="row.okrx_id == route?.params?.okrx_id ? 'bg-blue-50' : ''">
                     <div v-if="row?.latest_activity">
                       <ActivityLogs :subject-type="Model.Okrx" :subject-id="row.okrx_id"
                         :latest-activity="row?.latest_activity" isLatestOnlyDisplay />
@@ -184,10 +199,12 @@
                       No latest Activity Log
                     </div>
                   </td>
-                  <td class="border-r border-b text-base py-2 px-4 text-center" @click="toggleView(row)">
-                    {{ row.current_value }}
+                  <td class="border-r border-b text-base py-2 px-4 text-center font-bold" @click="toggleView(row)"
+                    :class="row.okrx_id == route?.params?.okrx_id ? 'bg-blue-50' : ''">
+                    <Progress :okrx="row" />
                   </td>
-                  <td class="border-b text-base text-center py-2 px-4" @click="toggleView(row)">
+                  <td class="border-b text-base text-center py-2 px-4" @click="toggleView(row)"
+                    :class="row.okrx_id == route?.params?.okrx_id ? 'bg-blue-50' : ''">
                     <button @click="toggleView(row)"
                       class="whitespace-nowrap border px-[0.5rem] py-[0.15rem] rounded text-primary bg-white ml-2 font-medium !text-[12px]">
                       View
@@ -200,33 +217,26 @@
             </PerfectScrollbar>
 
 
-            <PerfectScrollbar class="right-panel bg-white" :class="{ 'border-r border-t mr-7': isShowRightPanel }"
+            <PerfectScrollbar class="right-panel bg-white"
+              :class="{ 'border-r border-l border-t mr-7': isShowRightPanel }"
               :style="`left: ${isShowRightPanel ? mainContentWidth + 'px' : '100%'};`">
               <div class="px-4 py-3">
                 <div class="flex header items-center mb-5">
-                  <h6 class="font-regular">User Activity</h6>
+                  <h6 class="font-regular">{{ query.okrxable_type == 'user' ? 'User' : 'Team' }} Activity</h6>
                   <div class="ml-auto mb-2">
                     <button @click="closeRightPanel" class="btn" v-tippy="'Close'">
                       <Fa :icon="['fal', 'times']" class=" cursor-pointer" />
                     </button>
                   </div>
                 </div>
-
-                <!-- <pre>{{ currentOkrx }}</pre> -->
-                <!-- <pre>{{ huddleUsers }}</pre> -->
                 <div class="mb-5">
-                  <div class="flex items-center" v-if="currentOkrx?.okrxable_type == 'user' && user">
+                  <div class="flex items-center" v-if="query?.okrxable_type == 'user' && user">
                     <UserAvatar :user="user" class="rounded-full" :size="50" v-tippy="{
-                      content: `<span class='capitalize text-sm'>${user.profile?.full_name} </br>${user.profile?.role || 'Unassigned'} </span>`,
+                      content: `<span class='capitalize text-sm'>${user?.profile?.full_name} </br>${user?.profile?.role || 'Unassigned'} </span>`,
                       placement: 'top'
                     }" />
                     <div class="ml-2">
                       <div class="font-medium">{{ getScoreboardName(currentOkrx) }}</div>
-                      <!-- <div>{{ user.profile?.full_name }}</div>
-                      <div v-if="user.profile?.role" class="text-gray-500">{{ user?.profile?.role ? user.profile.role :
-                        'Unassigned'
-                        }}
-                      </div> -->
                     </div>
                   </div>
                   <div v-else-if="currentOkrx?.okrxable_type == 'huddle' && huddle">
@@ -239,9 +249,15 @@
                         <div class="font-medium">{{ getScoreboardName(currentOkrx) }}</div>
                         <div class="flex items-center space-x-1">
                           <div class="text-base">{{ huddle.name }} / </div>
-                          <div class="text-sm text-gray-500">
-                            {{ huddleUsers.length }} member{{ huddleUsers.length > 1 ? 's' : '' }}
-                          </div>
+                          <PopoverUsers :referenceProps="{ class: 'grow flex-col flex' }"
+                            :huddle="currentOkrx.okrxable">
+                            <div class="text-sm text-gray-500 cursor-pointer" v-tippy="'View Members'">
+                              {{ currentOkrx?.okrxable?.huddle_users_count }} member{{
+                                currentOkrx?.okrxable?.huddle_users_count > 1 ?
+                                  's' :
+                                  '' }}
+                            </div>
+                          </PopoverUsers>
                         </div>
                       </div>
                     </div>
@@ -251,8 +267,6 @@
                 <router-view :okrx="currentOkrx" v-if="currentOkrx" />
               </div>
             </PerfectScrollbar>
-
-
           </div>
         </div>
       </div>
@@ -262,10 +276,10 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref, watch, onMounted } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router';
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
-import { Spinner } from 'flowbite-vue'
+import { Spinner, Button } from 'flowbite-vue'
 
 // composables
 import { useDateFormatter } from '@/composables/utils/useDateFormatter'
@@ -273,6 +287,7 @@ import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 // store
 import { okrxStore } from '@/stores/okrx/okrx';
 import { huddleStore } from '@/stores/huddle/huddle'
+import { userStore } from '@/stores/user';
 
 // enums
 import Model from '@/enum/modules/Model';
@@ -286,14 +301,17 @@ import type { Huddle } from '@/types/Huddle/Huddle'
 // common components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue';
 import ActivityLogs from '@/components/atomic-design/molecules/ActivityLogs/index.vue'
-import MemberListView from '@/components/atomic-design/molecules/MemberListView/index.vue'
 import Table from '@/components/atomic-design/molecules/Table.vue'
 import Input from '@/components/atomic-design/atoms/Input.vue'
 import UserAvatarGroup from '@/components/atomic-design/molecules/UserAvatarGroup.vue';
+import Select from '@/components/atomic-design/atoms/Select.vue'
 
 // relative components
 import Filters from './components/Filters/index.vue'
-import { userStore } from '@/stores/user';
+import Members from './components/Members/index.vue'
+import PopoverUsers from './components/PopoverUsers.vue';
+import Progress from './components/Progress/index.vue'
+
 
 
 const table = ref<InstanceType<typeof Table>>()
@@ -309,9 +327,11 @@ const route = useRoute();
 const router = useRouter();
 
 const query = ref({
-  okrxable_type: null,
+  okrxable_type: 'user',
   okrxable_id: null,
   search: null,
+  order_by: null,
+  order_direction: 'ASC',
   eager_loads: [
     'latestActivity.causer',
   ],
@@ -327,6 +347,7 @@ const dynamicQuery = computed(() => ({
         ? ['okrxable.limitedHuddleUsers.user.profile']
         : []),
   ],
+  ...(query.value.okrxable_type === 'huddle' ? { nested_with_counts: ['okrxable.huddleUsers'] } : {}),
 }));
 
 const huddle = computed(() =>
@@ -339,9 +360,7 @@ const huddleUsers = computed(() => huddle.value?.limited_huddle_users?.map(i => 
 
 const sortFilter = computed(() => [
   { label: 'Sort By Field', value: null },
-  { label: 'Name', value: 'name' },
-  { label: 'Status', value: 'status' },
-  { label: 'Schedule', value: 'schedule' }
+  { label: 'Name', value: 'objective_statement' },
 ])
 
 function getScoreboardName(data: Okrx) {
@@ -371,16 +390,11 @@ function mergeLoaded(data: any) {
 }
 
 
-// function handleSort(sort: any) {
-//   query.value.order_by = sort
-// }
-
-// function switchOrder() {
-//   query.value.order_direction = query.value.order_direction == 'ASC' ? 'DESC' : 'ASC'
-// }
-
-function fetchData() {
-
+function handleSort(sort: any) {
+  query.value.order_by = sort
+}
+function switchOrder() {
+  query.value.order_direction = query.value.order_direction == 'ASC' ? 'DESC' : 'ASC'
 }
 
 function viewForScoreboardTypes(data: any) {
@@ -417,18 +431,9 @@ function closeRightPanel() {
   }, 200);
 }
 
-function reload() {
-  table.value?.fetch()
-}
-
-watch(
-  [query],
-  () => {
-    // listens query changes
-    fetchData()
-  },
-  { deep: true }
-)
+// function reload() {
+//   table.value?.fetch()
+// }
 
 watch(
   query,
@@ -438,11 +443,6 @@ watch(
   },
   { deep: true }
 )
-
-
-onMounted(() => {
-  fetchData()
-})
 
 </script>
 

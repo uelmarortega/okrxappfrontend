@@ -1,7 +1,7 @@
 <template>
   <div class="filter-holder flex items-center mb-3 filters text-sm h-[75px]">
     <div class="filter mr-3">
-      <FilterHolder :filterHeader="'Scoreboard Types'" :filterDefault="'All Scoreboard Types'"
+      <FilterHolder :filterHeader="'Scoreboard Types'" :filterDefault="'Individual Scoreboard'"
         :filterCode="'scoreboard_types'" @checked="filterSelection" @scoreboardTypes="filterScoreboardTypes"
         staticData />
     </div>
@@ -36,8 +36,8 @@ interface QueryKeysMap {
 
 function filterSelection(val: any[], code: string) {
   const queryKeysMap: QueryKeysMap = {
-    'members': 'user_ids',
-    'huddles': 'huddle_ids',
+    'members': 'okrxable_ids',
+    'huddles': 'okrxable_ids',
     'scoreboard_types': 'scoreboard_types',
   };
 
@@ -48,7 +48,7 @@ function filterSelection(val: any[], code: string) {
       if (Object.prototype.hasOwnProperty.call(item, 'user_id')) {
         return item.user_id;
       } else {
-        return item.department_id ?? item.organization_id ?? item.value;
+        return item.huddle_id ?? item.value;
       }
     });
     props.query[queryKey] = idsOrValues;

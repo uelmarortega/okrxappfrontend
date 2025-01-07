@@ -284,10 +284,6 @@ const memberStatuses = ref([
 
 const scoreboardTypes = ref([
   {
-    value: "all",
-    name: "All Scoreboard Types",
-  },
-  {
     value: "user",
     name: "Individual Scoreboard",
   },
@@ -300,7 +296,7 @@ const scoreboardTypes = ref([
 const searchInput = ref('')
 const selectedOptions = ref([])
 const selectedStatusOptions = ref('all')
-const selectedScoreboardsOptions = ref('all')
+const selectedScoreboardsOptions = ref('user')
 const emits = defineEmits(['checked', 'memberStatus', 'scoreboardTypes'])
 
 const selectedData = computed(() => {
@@ -514,7 +510,7 @@ function clearData() {
   searchInput.value = ""
   selectedOptions.value = []
   selectedStatusOptions.value = 'all'
-  selectedScoreboardsOptions.value = 'all'
+  selectedScoreboardsOptions.value = 'user'
 }
 
 watch(() => selectedOptions.value, (v) => {
