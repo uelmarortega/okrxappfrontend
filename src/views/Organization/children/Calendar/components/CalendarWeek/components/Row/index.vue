@@ -1,6 +1,6 @@
 <template>
-  <div class="calendar-row" :style="{ height: rowHeight + 'px' }">
-    <div class="row-time flex flex-col border-b">
+  <div class="calendar-row border-b" :style="{ height: rowHeight + 'px' }">
+    <div class="row-time flex flex-col">
       <div class="time py-1">
         {{ time.text }}
       </div>
@@ -49,6 +49,7 @@ defineProps({
     width: 100%;
     transform: translateY(-50%);
     border-top: 1px dashed #dbdbdb;
+    z-index: 1;
   }
 
   .day {
