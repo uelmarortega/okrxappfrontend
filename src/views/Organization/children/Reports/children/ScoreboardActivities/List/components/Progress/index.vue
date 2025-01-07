@@ -47,6 +47,8 @@ const toleranceText = computed(() => {
   } else if (toleranceClasses.value.bg_class == 'bg-[#f6c23e]') {
     return 'yellow'
   }
+
+  return
 })
 
 function getCurrentProgress(data: Okrx) {

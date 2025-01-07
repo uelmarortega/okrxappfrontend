@@ -390,27 +390,6 @@ const toggleStatusSelection = (item: any) => {
   }
 };
 
-
-const toggleScoreboardSelection = (item: any) => {
-  const key: any = 'value';
-
-  // Check if 'all' is currently selected
-  if (selectedScoreboardsOptions.value === 'all') {
-    // @ts-ignore
-    // selectedStatusOptions.value = { [key]: item[key] };
-    selectedScoreboardsOptions.value = item[key]
-  } else {
-    // Toggle selection for the specific item
-    if (selectedScoreboardsOptions.value === item[key]) {
-      selectedScoreboardsOptions.value = 'all'; // Deselect and set to 'all' if it was the only item selected
-    } else {
-      // @ts-ignore
-      // selectedStatusOptions.value = { [key]: item[key] };
-      selectedScoreboardsOptions.value = item[key]
-    }
-  }
-};
-
 const filterDefaultSelection = computed(() => {
   if (props.filterCode === 'members' || props.filterCode === 'coaches' || props.filterCode === 'facilitators') {
     // @ts-ignore

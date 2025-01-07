@@ -41,7 +41,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, type PropType, onMounted, watch } from 'vue';
+import { ref, computed, type PropType, onMounted, watch } from 'vue';
 
 // types
 import type { Huddle } from '@/types/Huddle/Huddle';
@@ -63,10 +63,10 @@ const props = defineProps({
   }
 })
 
-const query = ref({
+const query = computed(() => ({
   huddle_id: props.huddle.huddle_id,
-  eager_loads: ['user.profile']
-})
+  eager_loads: ['user.profile'],
+}));
 
 // state
 const popper = ref<InstanceType<typeof Popper>>()
