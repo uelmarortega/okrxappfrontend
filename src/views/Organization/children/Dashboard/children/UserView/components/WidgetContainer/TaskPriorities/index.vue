@@ -31,7 +31,8 @@
             <LoaderPlaceholder />
           </div>
           <div v-else>
-            <V135Model :huddleUser="currentHuddleUser" :date="currentDate" v-if="currentHuddleUser" />
+            <V135Model :widget-huddle="cookieHuddle" :huddleUser="currentHuddleUser" :date="currentDate"
+              v-if="currentHuddleUser && taskPriorityFormat === '1-3-5-model'" />
             <div v-else class="rounded border text-gray-600 p-2 text-base text-center">No huddle selected</div>
 
             <div class="text-left mt-2" v-if="currentHuddleUser">
@@ -85,6 +86,11 @@ const savedHuddle: any = ref(null)
 const currentHuddleUser = computed((): any =>
   huddleUserStore().entries.find((i: any) => i.huddle_id == (currentHuddle?.value?.huddle_id || cookieHuddle.value) && i.user_id === props.current_member?.user_id)
 )
+
+const taskPriorityFormat = computed(
+  () => currentHuddleUser?.value?.task_priority_format || currentHuddle.value.task_priority_format
+)
+
 const currentOrganizationId = computed(() => authStore().currentOrganization.organization_id)
 const currentDate = computed(() => taskPriorityStore().current_date)
 
