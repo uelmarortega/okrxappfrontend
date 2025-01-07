@@ -4,7 +4,7 @@ import { authStore } from '../auth'
 import { okrxWaypointStore } from './okrx_waypoint'
 import { okrxEntryStore } from './okrx_entry'
 import type { Okrx } from '@/types/Okrx/Okrx'
-import { ref, type Ref } from 'vue'
+import { type Ref } from 'vue'
 import Model from '@/enum/modules/Model'
 import { huddleStore } from '../huddle/huddle'
 import { userStore } from '../user'
@@ -15,6 +15,7 @@ import useOkrx from '@/composables/utils/Okrx/useOkrx'
 import { okrxTrendStore } from './okrx_trend'
 import Status from '@/enum/modules/okrx/Status'
 import { kpiDetailStore } from '../kpi/kpi_detail'
+import { huddleUserStore } from '../huddle/huddle_user'
 import useOkrxSession from '@/composables/pinia/Okrx/useOkrxSession'
 
 export const okrxStore = defineStore('okrx', () => {
@@ -49,6 +50,9 @@ export const okrxStore = defineStore('okrx', () => {
         switch (okrx.okrxable_type) {
           case Model.Huddle:
             huddleStore().insert(okrx.okrxable)
+            if (okrx.okrxable.limited_huddle_users) {
+              huddleUserStore().merge(okrx.okrxable.limited_huddle_users)
+            }
             break
           case Model.User:
             userStore().insert(okrx.okrxable)
@@ -66,10 +70,10 @@ export const okrxStore = defineStore('okrx', () => {
     return new Promise((resolve, reject) => {
       axios
         .post(
-          `${import.meta.env.VITE_BACKEND_URL}/api/okrxs/` + id + `/duplicate`, 
-          { 
+          `${import.meta.env.VITE_BACKEND_URL}/api/okrxs/` + id + `/duplicate`,
+          {
             include_progress: include_progress,
-            signal: abort_controller ? abort_controller.signal : null 
+            signal: abort_controller ? abort_controller.signal : null
           }
         )
         .then(({ data: { data } }) => {
