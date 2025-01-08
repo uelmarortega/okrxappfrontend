@@ -3,7 +3,7 @@
     <Avatar @imageLoaded="isImageLoaded = true" :style="{
       width: `${props.size}px`,
       height: `${props.size}px`,
-    }" v-show="user && user.profile?.avatar && isImageLoaded" :value="user.profile?.avatar" />
+    }" v-show="user && user.profile?.avatar && isImageLoaded" :value="user?.profile?.avatar" />
     <div v-if="!(user && user.profile?.avatar && isImageLoaded)"
       class="flex rounded-full bg-slate-50 border text-slate-950" :style="{
         width: `${props.size}px`,
@@ -25,8 +25,7 @@
 
     <!-- birthday indicator -->
     <div :id="'birthday-indicator-' + user.profile?.user_id" v-if="isBirthdaythisWeek"
-      v-tippy="{ content: formattedBirthDate, placement: 'bottom' }"
-      class="birthday-indicator text-danger">
+      v-tippy="{ content: formattedBirthDate, placement: 'bottom' }" class="birthday-indicator text-danger">
       <Fa :icon="['fas', 'cake-candles']" />
     </div>
   </div>
@@ -84,7 +83,7 @@ const formattedBirthDate = computed(() => {
   return format(birthDate.value, 'MMM dd, yyyy')
 })
 const isBirthdaythisWeek = computed(() => {
-  if(birthDate.value == null) return false
+  if (birthDate.value == null) return false
   return isSameWeek(birthDate.value, new Date())
 })
 

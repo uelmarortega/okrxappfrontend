@@ -252,4 +252,9 @@ export default [
     description: 'Allow to access Retrospective Meeting Reports',
     permission: 'Reports.view-retrospective-reports'
   },
+  {
+    name: 'Scoreboard Activity Reports',
+    description: 'Allow to access Scoreboard Activity Reports',
+    permission: 'Reports.view-scoreboard-activity-reports'
+  },
 ]
