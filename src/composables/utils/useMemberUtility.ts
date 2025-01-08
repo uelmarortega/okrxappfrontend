@@ -60,7 +60,12 @@ export default function useMemberUtility() {
     { value: '--', name: '--' },
     { value: 'probationary', name: 'Probationary' },
     { value: 'regular', name: 'Regular' },
-    { value: 'temporary', name: 'Temporary' }
+    { value: 'temporary', name: 'Temporary' },
+    { value: 'maternity-leave', name: 'Maternity Leave' },
+    { value: 'project-based', name: 'Project-Based' },
+    { value: 'recall', name: 'Recall' },
+    { value: 'separated', name: 'Separated' },
+    { value: 'subsequent-hire', name: 'Subsequent Hire' },
   ]
 
   const employmentStatuses: Array<any> = [
