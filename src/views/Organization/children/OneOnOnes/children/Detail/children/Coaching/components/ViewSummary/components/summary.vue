@@ -116,9 +116,9 @@
             <div class="Leader">
               <UserAvatar :id="userLeader.user_id" class="rounded-full hover:ring-2 hover:ring-green-300" :size="32"
                 :user="userLeader" v-tippy="{
-            content: `<span class='capitalize text-sm'>${userLeader.profile?.full_name} </br>(Leader) </span>`,
-            placement: 'top'
-          }" />
+                  content: `<span class='capitalize text-sm'>${userLeader.profile?.full_name} </br>(Leader) </span>`,
+                  placement: 'top'
+                }" />
             </div>
 
             <div class="ml-3">
@@ -153,9 +153,9 @@
             <div class="Leader">
               <UserAvatar :id="userMember.user_id" class="rounded-full hover:ring-2 hover:ring-green-300" :size="32"
                 :user="userMember" v-tippy="{
-            content: `<span class='capitalize text-sm'>${userMember.profile?.full_name} </br>(Member) </span>`,
-            placement: 'top'
-          }" />
+                  content: `<span class='capitalize text-sm'>${userMember.profile?.full_name} </br>(Member) </span>`,
+                  placement: 'top'
+                }" />
             </div>
 
             <div class="ml-3">
@@ -221,6 +221,7 @@ const actionItem = computed(() => {
     { value: 'goal_setting', text: 'Goal Setting' },
     { value: 'follow_up_on_previous_discussion', text: 'Follow-up on the Previous Discussion' },
     { value: 'change_previous_agreements', text: 'Change Previous Agreements' },
+    { value: 'coaching_concluded', text: 'Coaching Concluded' }
   ]
 
   return action_items.find(i => i.value == props.coachingLog?.action_item)?.text || '-'
