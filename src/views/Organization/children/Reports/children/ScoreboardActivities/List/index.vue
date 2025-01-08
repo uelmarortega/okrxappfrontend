@@ -20,7 +20,7 @@
                 <div class="relative flex mr-2">
                   <Input v-model="query.search"
                     class="text-sm border border-gray-300 rounded-md py-2 px-3 focus:ring focus:ring-blue-300 focus:border-blue-300 pr-7"
-                    placeholder="Search Scoreboard or Team Member" :debounce="500" style="width: 300px" />
+                    placeholder="Search Scoreboard Name" :debounce="500" style="width: 300px" />
                   <div class="absolute inset-y-0 right-2 flex items-center">
                     <Fa :icon="['fal', 'search']" class="text-gray-600" />
                   </div>

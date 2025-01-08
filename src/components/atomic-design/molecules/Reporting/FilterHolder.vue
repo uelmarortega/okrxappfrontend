@@ -320,8 +320,8 @@ const selectedData = computed(() => {
 const isSelected = (item: any) => {
   if (props.filterCode == 'scoreboard_types') {
     const key: any = 'value';
-    if (selectedScoreboardsOptions.value === 'all') {
-      return item[key] === 'all'; // Only 'All Team Members' checkbox should be selected
+    if (selectedScoreboardsOptions.value === 'user') {
+      return item[key] === 'user'; // Only 'All Team Members' checkbox should be selected
     }
     return selectedScoreboardsOptions.value === item[key];
   } else {
@@ -334,14 +334,14 @@ const toggleSelection = (item: any) => {
   if (props.filterCode == 'scoreboard_types') {
     const key: any = 'value';
     // Check if 'all' is currently selected
-    if (selectedScoreboardsOptions.value === 'all') {
+    if (selectedScoreboardsOptions.value === 'user') {
       // @ts-ignore
       // selectedStatusOptions.value = { [key]: item[key] };
       selectedScoreboardsOptions.value = item[key]
     } else {
       // Toggle selection for the specific item
       if (selectedScoreboardsOptions.value === item[key]) {
-        selectedScoreboardsOptions.value = 'all'; // Deselect and set to 'all' if it was the only item selected
+        selectedScoreboardsOptions.value = 'user'; // Deselect and set to 'all' if it was the only item selected
       } else {
         // @ts-ignore
         // selectedStatusOptions.value = { [key]: item[key] };
@@ -394,6 +394,8 @@ const filterDefaultSelection = computed(() => {
   if (props.filterCode === 'members' || props.filterCode === 'coaches' || props.filterCode === 'facilitators') {
     // @ts-ignore
     return `${selectedStatusOptions.value == 'all' ? 'All' : selectedStatusOptions.value} Team Members`
+  } else if (props.filterCode === 'scoreboard_types') {
+    return `${selectedScoreboardsOptions.value == 'user' ? 'Individual' : 'Team'} Scoreboards`
   } else {
     return props.filterDefault
   }
