@@ -2,7 +2,7 @@
   <div v-if="(isDatePassed && wordBarometer) || isEditable" class="px-3">
     <div class="bg-white rounded border">
       <div class="border-b relative">
-        <div v-if="!isLoading" class="absolute left-[10px] top-[10px] text-thin">
+        <div v-if="!isLoading" class="absolute left-[10px] top-[10px] text-thin z-10">
           <Fa class="mr-2 relative z-20 text-primary"
             v-tippy="'Can be any word that can conveys a positive or negative emotion. Example could be Relieved, Nervousness, Happiness, Gratitude, Accomplishment or Progress.'"
             :icon="['fal', 'info-circle']" />
@@ -18,7 +18,7 @@
           class="absolute-center animate-pulse h-7 bg-gray-200 rounded-full dark:bg-gray-700 w-[95%] mb-2.5 z-10"></div>
       </div>
       <div class="relative">
-        <div v-if="!isLoading" class="absolute left-[10px] top-[10px] text-thin">
+        <div v-if="!isLoading" class="absolute left-[10px] top-[10px] text-thin z-10">
           <Fa class="mr-2 relative z-20 text-primary"
             v-tippy="'Can be any word that can conveys a positive emotion. Example could be Focus, Excitement, Joyful, Empowered, Inspired or Enthusiastic.'"
             :icon="['fal', 'info-circle']" />
@@ -63,6 +63,9 @@ const props = defineProps({
   lastDateInWeek: {
     type: String,
   },
+  widgetHuddle: {
+    type: Number
+  }
 })
 
 // state
@@ -80,7 +83,7 @@ const form = ref(new Form({
 // const wordBarometer = computed(() => wordBarometerStore().entries.find(i => i.huddle_id === props.huddleUser.huddle_id && i.user_id === props.huddleUser.user_id && i.huddle_date === props.date))
 // const isDatePassed = computed(() => startOfDay(new Date).getTime() > parseISO(props.date).getTime())
 const huddle = computed(() =>
-  huddleStore().entries.find((i: any) => i.huddle_id == route.params.huddle_id)
+  huddleStore().entries.find((i: any) => i.huddle_id == route.params.huddle_id || i.huddle_id == props.widgetHuddle)
 )
 const wordBarometer = computed(() => {
   const storeEntries = wordBarometerStore().entries;

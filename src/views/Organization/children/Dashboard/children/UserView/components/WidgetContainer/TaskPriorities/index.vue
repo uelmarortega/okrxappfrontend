@@ -31,8 +31,11 @@
             <LoaderPlaceholder />
           </div>
           <div v-else>
-            <V135Model :huddleUser="currentHuddleUser" :date="currentDate" v-if="currentHuddleUser" />
-            <div v-else class="rounded border text-gray-600 p-2 text-base text-center">No huddle selected</div>
+            <V135Model :widget-huddle="cookieHuddle" :huddleUser="currentHuddleUser" :date="currentDate"
+              v-if="currentHuddleUser" />
+            <div v-else class="rounded border text-gray-600 p-2 text-base text-center">No huddle
+              selected
+            </div>
 
             <div class="text-left mt-2" v-if="currentHuddleUser">
               <RouterLink :to="{ name: 'huddle.main', params: { huddle_id: currentHuddle?.huddle_id || cookieHuddle } }"
@@ -130,6 +133,7 @@ onMounted(() => {
 watch(() => currentHuddle.value, (val) => {
   setTimeout(() => {
     Cookies.set(`widget_taskPriorities_huddle_id_${currentOrganizationId.value}`, val.huddle_id, { expires: 365 })
+    cookieHuddle.value = val.huddle_id
   }, 100);
 })
 </script>
