@@ -5,13 +5,15 @@
       <p class="text-[.875rem] leading-normal text-gray-700 font-normal">Repeat Every</p>
       <div class="flex gap-x-2">
         <div class="w-20">
-          <Select @change="$emit('change')" v-model="form.frequency_number" :options="frequencyNumbers" size="sm" />
+          <Select @change="$emit('change')" :disabled="frequency_selected === 'fortnightly'"
+            v-model="form.frequency_number" :options="frequencyNumbers" size="sm" />
         </div>
         <div class="w-26">
-          <Select @change="$emit('change')" v-model="form.frequency" :options="frequency" size="sm" />
+          <Select @change="$emit('change')" v-model="frequency_selected" :options="frequency" size="sm" />
         </div>
       </div>
-      <DaysInput @change="$emit('change')" v-model="form.frequency_days" v-if="form.frequency === 'week'" />
+      <DaysInput @change="$emit('change')" v-model="form.frequency_days"
+        v-if="form.frequency === 'week' || form.frequency === 'fortnightly'" />
       <div class="flex flex-col gap-y-1" v-else-if="form.frequency !== 'day'">
         <Radio @change="$emit('change')" name="frequency_on" value="day-of-month" v-model="form.frequency_on">
           On Day <span class="font-bold">{{ format(startDate, 'd') }}</span>
@@ -35,7 +37,7 @@ import Radio from '@/components/atomic-design/atoms/Radio.vue'
 import RadioGroup from '@/components/atomic-design/molecules/RadioGroup.vue'
 import DaysInput from '@/components/atomic-design/molecules/DaysInput.vue'
 import Select from '@/components/atomic-design/atoms/Select.vue'
-import { computed } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { format, getWeekOfMonth } from 'date-fns'
 
 const props = defineProps({
@@ -45,6 +47,7 @@ const props = defineProps({
   }
 })
 
+const frequency_selected = ref('week')
 const startDate = computed(() => {
   return props.form.start_date ? new Date(props.form.start_date) : new Date()
 })
@@ -62,9 +65,10 @@ const dayOfWeek = computed(() => {
   return weeks[week_of_month - 1] + ' ' + day_name
 })
 
-const frequency: any = [
+const frequency = [
   { label: 'Day', value: 'day' },
   { label: 'Week', value: 'week' },
+  { label: 'Fortnightly', value: 'fortnightly' },
   { label: 'Month', value: 'month' },
   { label: 'Year', value: 'year' }
 ]
@@ -76,4 +80,16 @@ const frequencyNumbers = computed(() => {
   }
   return numbers
 })
+
+watch(
+  frequency_selected,
+  (selected: string) => {
+    if (selected === 'fortnightly') {
+      props.form.frequency = 'week'
+      props.form.frequency_number = 2
+    } else {
+      props.form.frequency = selected
+    }
+  }
+)
 </script>
