@@ -12,8 +12,7 @@
           <Select @change="$emit('change')" v-model="frequency_selected" :options="frequency" size="sm" />
         </div>
       </div>
-      <DaysInput @change="$emit('change')" v-model="form.frequency_days"
-        v-if="form.frequency === 'week' || form.frequency === 'fortnightly'" />
+      <DaysInput @change="$emit('change')" v-model="form.frequency_days" v-if="form.frequency === 'week'" />
       <div class="flex flex-col gap-y-1" v-else-if="form.frequency !== 'day'">
         <Radio @change="$emit('change')" name="frequency_on" value="day-of-month" v-model="form.frequency_on">
           On Day <span class="font-bold">{{ format(startDate, 'd') }}</span>
