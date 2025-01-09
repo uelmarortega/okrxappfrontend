@@ -6,8 +6,13 @@
         <b>Copilot</b>
       </div>
       <div class="ml-auto">
-        <button v-if="!showPlaceholder" class="p-3" @click="generateOtherOptions" v-tippy="'Generate other options'">
+        <button v-if="!showPlaceholder && !isNoMessage" class="p-3" @click="generateOtherOptions"
+          v-tippy="'Generate Other Options'">
           <Fa :icon="['fa', 'arrows-retweet']" />
+        </button>
+        <button v-if="showPlaceholder && !isNoMessage" class="p-3" @click="showPlaceholder = false"
+          v-tippy="'Prompt History'">
+          <Fa :icon="['fal', 'list']" />
         </button>
         <button class="p-3" @click="copilotSessionStore().toggleCopilotWidget">
           <Fa :icon="['fal', 'close']" />
