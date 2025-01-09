@@ -111,7 +111,8 @@
                         :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50' : ''">
                         <div class="text-primary">{{ row.name }}</div>
                       </td>
-                      <td class="border-r border-b text-base py-2 px-4">
+                      <td class="border-r border-b text-base py-2 px-4"
+                        :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50' : ''">
                         <ClientName :oneOnOne="row" />
                       </td>
                       <td class="border-r border-b text-base py-2 px-4" @click="toggleView(row)"
@@ -136,8 +137,8 @@
                         :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50' : ''">
                         <p v-if="row.completed_one_on_one_sessions_count">
                           {{ row.completed_one_on_one_sessions_count }} time{{
-          row.completed_one_on_one_sessions_count > 1 ? "s" : ""
-        }}
+                            row.completed_one_on_one_sessions_count > 1 ? "s" : ""
+                          }}
                         </p>
                       </td>
 
@@ -202,7 +203,8 @@
                       :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50' : ''">
                       <div class="text-primary">{{ row.name }}</div>
                     </td>
-                    <td class="border-r border-b text-base py-2 px-4">
+                    <td class="border-r border-b text-base py-2 px-4"
+                      :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50' : ''">
                       <ClientName :oneOnOne="row" />
                     </td>
                     <td class="border-r border-b text-base py-2 px-4" @click="toggleView(row)"
@@ -227,8 +229,8 @@
                       :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50' : ''">
                       <p v-if="row.completed_one_on_one_sessions_count">
                         {{ row.completed_one_on_one_sessions_count }} time{{
-          row.completed_one_on_one_sessions_count > 1 ? "s" : ""
-        }}
+                          row.completed_one_on_one_sessions_count > 1 ? "s" : ""
+                        }}
                       </p>
                     </td>
 
