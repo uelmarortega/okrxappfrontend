@@ -1,4 +1,3 @@
-<!-- eslint-disable vue/no-setup-props-destructure -->
 <template>
   <div class="space-y-1">
     <RadioGroup v-model="form.is_recurring" :options="recurringOptions" name="is-recurring" />
