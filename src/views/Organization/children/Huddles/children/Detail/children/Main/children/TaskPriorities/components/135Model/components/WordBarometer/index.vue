@@ -63,7 +63,7 @@ const props = defineProps({
   lastDateInWeek: {
     type: String,
   },
-  widgetHuddle: {
+  huddleId: {
     type: Number
   }
 })
@@ -83,7 +83,7 @@ const form = ref(new Form({
 // const wordBarometer = computed(() => wordBarometerStore().entries.find(i => i.huddle_id === props.huddleUser.huddle_id && i.user_id === props.huddleUser.user_id && i.huddle_date === props.date))
 // const isDatePassed = computed(() => startOfDay(new Date).getTime() > parseISO(props.date).getTime())
 const huddle = computed(() =>
-  huddleStore().entries.find((i: any) => i.huddle_id == route.params.huddle_id || i.huddle_id == props.widgetHuddle)
+  huddleStore().entries.find((i: any) => i.huddle_id == route.params.huddle_id || i.huddle_id == props.huddleId)
 )
 const wordBarometer = computed(() => {
   const storeEntries = wordBarometerStore().entries;
