@@ -35,14 +35,26 @@
         <HuddleUsers :isMinimized="isInWeeklyPlanner" :huddle="huddle" />
       </PerfectScrollbar>
       <PerfectScrollbar v-if="sessionStore().meta?.current_user_id && isShowingOkrxDisplay"
-        class="!absolute okrx-display border-r">
-        <OkrxDisplay class="mt-3" :huddle="huddle" />
+        class="!absolute okrx-display border-r" :class="{ '!w-full pr-[30rem]': isOkrxDisplayExpanded }">
+        <OkrxDisplay class="mt-3" :huddle="huddle" :is-okrx-display-expand="isOkrxDisplayExpanded"
+          @expand-okrx-display="expandOkrxDisplay" />
       </PerfectScrollbar>
-      <div class="absolute main-content bg-gray-200">
+      <div class="absolute main-content bg-gray-200" :class="{ 'hidden': isOkrxDisplayExpanded }">
         <PerfectScrollbar class="!absolute w-full h-full">
           <RouterView :huddle="huddle" :userId="sessionStore().meta?.current_user_id" />
         </PerfectScrollbar>
       </div>
+
+      <!-- for orkx display expansion custom route labels -->
+      <div class="flex flex-col !absolute collapsed-macro right-[50px] p-2"
+        :class="{ 'hidden': !isOkrxDisplayExpanded }" @click="expandOkrxDisplay">
+        <div class="relative text-gray-700 w-full h-full cursor-pointer bg-gray-200 rounded">
+          <span class="macro-item font-medium text-md">
+            {{ routeLabel }}
+          </span>
+        </div>
+      </div>
+
       <Macros :macroableId="huddle.huddle_id" macroableType="huddle" class="absolute macros border-l" />
     </div>
 
@@ -54,13 +66,15 @@
 <script setup lang="ts">
 // npm dependencies
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
-import { ref, computed, type PropType } from 'vue'
+import { ref, computed, type PropType, watch } from 'vue'
 import { useRoute } from 'vue-router'
 
 // store
 import { huddleUserStore } from '@/stores/huddle/huddle_user'
 import { authStore } from '@/stores/auth'
 import { sessionStore } from '@/stores/session/session'
+import { userStore } from '@/stores/user'
+import { videoRoomStore } from '@/stores/video_room/video_room';
 
 // types
 import type { Huddle } from '@/types/Huddle/Huddle'
@@ -88,6 +102,7 @@ const props = defineProps({
 
 const route = useRoute()
 const sessionRecorderModal = ref<InstanceType<typeof SessionRecorderModal>>()
+const isOkrxDisplayExpanded = ref(false)
 
 // computed
 const session = computed(() => sessionStore().currentSession)
@@ -129,6 +144,48 @@ const isInWeeklyPlanner = computed(() => route.matched.some(
 const handleViewRecording = () => {
   sessionRecorderModal.value?.show();
 };
+
+const okrxDisplayExpander = computed(() => userStore().entries.find(i => i.user_id === sessionStore().meta?.okrx_display_expander_user_id))
+const routeLabel = computed(() => {
+  const matchedRecord = route.matched.find((record) => record.name === route.name)
+  return matchedRecord?.meta?.label || 'No label found'
+})
+
+
+// function to expand okrx display in huddles
+function expandOkrxDisplay() {
+  if (okrxDisplayExpander.value) {
+    sessionStore().setMeta({
+      okrx_display_expander_user_id: null
+    })
+  } else {
+    sessionStore().setMeta({
+      okrx_display_expander_user_id: authStore().user_id
+    })
+  }
+}
+
+watch(() => okrxDisplayExpander.value, () => {
+  if (okrxDisplayExpander.value && videoRoomStore().webrtc?.status === 'connected') {
+    isOkrxDisplayExpanded.value = true
+  } else {
+    isOkrxDisplayExpanded.value = false
+  }
+})
+watch(() => videoRoomStore().webrtc?.status, () => {
+  if (videoRoomStore().webrtc?.status === 'connected' && okrxDisplayExpander.value) {
+    isOkrxDisplayExpanded.value = true
+  }
+})
+
+watch(() => route.name, () => {
+  //expanded okrx display only available to other route except these two macros
+  if (route.name == 'huddle.main.history' || route.name == 'huddle.main.okrxs') {
+    isOkrxDisplayExpanded.value = false
+  }
+})
+
+
 </script>
 <style lang="scss" scoped>
 .member-list {
@@ -181,6 +238,22 @@ const handleViewRecording = () => {
 
   .main-content {
     left: 410px;
+  }
+}
+
+.collapsed-macro {
+  width: 60px;
+  height: 100%;
+  border-radius: 6px;
+  margin: 0 10px;
+
+  .macro-item {
+    position: absolute;
+    top: 10px;
+    left: 33px;
+    white-space: nowrap;
+    transform-origin: 0 0;
+    transform: rotate(90deg);
   }
 }
 
