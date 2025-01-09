@@ -79,6 +79,9 @@ import { videoRoomStore } from '@/stores/video_room/video_room';
 // types
 import type { Huddle } from '@/types/Huddle/Huddle'
 
+// enums
+import SessionStatus from '@/enum/modules/session/SessionStatus'
+
 // common components
 import SessionControls from '@/components/atomic-design/organisms/SessionControls/index.vue'
 import SessionTimer from '@/components/atomic-design/organisms/Timer/SessionTimer/index.vue'
@@ -154,14 +157,19 @@ const routeLabel = computed(() => {
 
 // function to expand okrx display in huddles
 function expandOkrxDisplay() {
-  if (okrxDisplayExpander.value) {
-    sessionStore().setMeta({
-      okrx_display_expander_user_id: null
-    })
+  if (session.value?.status === SessionStatus.InProgress) {
+    if (okrxDisplayExpander.value) {
+      sessionStore().setMeta({
+        okrx_display_expander_user_id: null
+      })
+    } else {
+      sessionStore().setMeta({
+        okrx_display_expander_user_id: authStore().user_id
+      })
+    }
   } else {
-    sessionStore().setMeta({
-      okrx_display_expander_user_id: authStore().user_id
-    })
+    //allow expansion to work even if session is not in progress
+    isOkrxDisplayExpanded.value = !isOkrxDisplayExpanded.value
   }
 }
 
