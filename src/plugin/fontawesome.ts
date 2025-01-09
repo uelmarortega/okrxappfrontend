@@ -262,6 +262,7 @@ import {
   faEye as faEyeSolid,
   faA as faASolid,
   faUserMagnifyingGlass as faUserMagnifyingGlassSolid,
+  faArrowsRetweet as faArrowsRetweetSolid,
 } from '@fortawesome/pro-solid-svg-icons'
 
 import {
@@ -550,6 +551,7 @@ library.add(
   faEyeSolid,
   faASolid,
   faUserMagnifyingGlassSolid,
+  faArrowsRetweetSolid
 )
 
 export default {
