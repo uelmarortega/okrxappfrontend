@@ -36,7 +36,7 @@ import Radio from '@/components/atomic-design/atoms/Radio.vue'
 import RadioGroup from '@/components/atomic-design/molecules/RadioGroup.vue'
 import DaysInput from '@/components/atomic-design/molecules/DaysInput.vue'
 import Select from '@/components/atomic-design/atoms/Select.vue'
-import { computed, ref, watch } from 'vue'
+import { computed, ref, toRef, watch } from 'vue'
 import { format, getWeekOfMonth } from 'date-fns'
 
 const props = defineProps({
@@ -46,7 +46,8 @@ const props = defineProps({
   }
 })
 
-const frequency_selected = ref('week')
+const current_frequency = toRef(() => props.form.frequency)
+const frequency_selected = ref(current_frequency.value ?? 'week')
 const startDate = computed(() => {
   return props.form.start_date ? new Date(props.form.start_date) : new Date()
 })
