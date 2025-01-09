@@ -148,8 +148,6 @@ export default function useCrud(options: {
           }
         )
         .then(({ data: { data } }) => {
-          resolve(data)
-
           if (!dont_store) {
             insert(data)
           }

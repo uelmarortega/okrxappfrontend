@@ -1,6 +1,6 @@
 <template>
   <div ref="target">
-    <Button v-if="!isCreating" size="sm" @click="onAdd" outline>
+    <Button v-if="!isCreating" size="xs" @click="onAdd" class="rounded-[5px]" outline>
       <Fa class="mr-2" :icon="['fas', 'plus']" /> Add
     </Button>
 

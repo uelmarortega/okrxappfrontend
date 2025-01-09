@@ -73,9 +73,8 @@ const disableProgress = computed(() => present.value == 0)
 
 const attendanceRate = computed(() => {
   if (props.huddle?.huddle_attendances_count) {
-    const totalHuddles = present.value + absent.value + leave.value;
-    const attendanceRate = (present.value / totalHuddles) * 100;
-    return Math.round((attendanceRate + Number.EPSILON) * 100) / 100;
+    const rate = (present.value / (present.value + absent.value)) * 100
+    return Math.round((rate + Number.EPSILON) * 100) / 100;
   }
   return 0;
 });

@@ -3,20 +3,22 @@
     <div class="bg-white border-b flex">
       <div class="p-3">
         <Fa :icon="['fas', 'sparkles']" class="mr-3" />
-
         <b>Copilot</b>
       </div>
       <div class="ml-auto">
+        <button v-if="!showPlaceholder" class="p-3" @click="generateOtherOptions" v-tippy="'Generate other options'">
+          <Fa :icon="['fa', 'arrows-retweet']" />
+        </button>
         <button class="p-3" @click="copilotSessionStore().toggleCopilotWidget">
           <Fa :icon="['fal', 'close']" />
         </button>
       </div>
     </div>
     <div v-if="copilotSession" class="grow relative">
-      <Placeholder v-if="isNoMessage" @created="handleCreated" :chatable-id="copilotSession.copilot_session_id"
+      <Placeholder v-if="showPlaceholder" @created="handleCreated" :chatable-id="copilotSession.copilot_session_id"
         chatable-type="copilot_session" />
-      <ChatFeed v-show="!isNoMessage" ref="chatFeed" :chatable-id="copilotSession.copilot_session_id" @noMessages="isNoMessage = true"
-        chatable-type="copilot_session" />
+      <ChatFeed v-show="!showPlaceholder" ref="chatFeed" :chatable-id="copilotSession.copilot_session_id"
+        @noMessages="isNoMessage = true" chatable-type="copilot_session" />
     </div>
     <div class="grow relative" v-else>
       <div class="absolute-center">
@@ -24,8 +26,8 @@
       </div>
     </div>
 
-    <ChatBox v-if="copilotSession" ref="chatBox" @created="handleCreated" :chatable-id="copilotSession.copilot_session_id"
-      chatable-type="copilot_session" />
+    <ChatBox v-if="copilotSession" ref="chatBox" @created="handleCreated"
+      :chatable-id="copilotSession.copilot_session_id" chatable-type="copilot_session" />
   </div>
 </template>
 <script setup lang="ts">
@@ -67,6 +69,7 @@ const form = ref(new Form({
   sessionable_type: 'session',
 }))
 const isNoMessage = ref(false)
+const showPlaceholder = ref(true)
 
 // computed
 const copilotSession = computed(() => copilotSessionStore().entries.find(i => i.sessionable_id == props.sessionableId && i.sessionable_type == props.sessionableType && i.created_by == authStore().user_id))
@@ -74,6 +77,7 @@ const copilotSession = computed(() => copilotSessionStore().entries.find(i => i.
 // methods
 function handleCreated(chat: Chat) {
   isNoMessage.value = false
+  showPlaceholder.value = false
   chatFeed.value?.toBottomMost()
 
   useCopilot().generateAIResponse(chat)
@@ -93,6 +97,11 @@ function initiateCopilotSession() {
   form.value.sessionable_id = props.sessionableId
   copilotSessionStore().post(form.value)
 }
+function generateOtherOptions() {
+  showPlaceholder.value = true
+  isNoMessage.value = false
+}
+
 
 onMounted(() => {
   copilotSessionStore().get({

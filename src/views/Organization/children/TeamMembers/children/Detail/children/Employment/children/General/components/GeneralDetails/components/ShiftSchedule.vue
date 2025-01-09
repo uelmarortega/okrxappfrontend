@@ -6,7 +6,7 @@
     </div>
     <FormSelect
       :size="'sm'"
-      :options="useMemberUtility().shiftSchedules"
+      :options="options"
       :widthSize="'min-w-[200px] px-[2px]'"
       :style="2"
       :model-value="initialValue(form.shift_schedule)"
@@ -18,11 +18,10 @@
 </template>
 <script setup lang="ts">
 //npm
-import { ref, type PropType, onMounted } from 'vue'
+import { ref, type PropType, onMounted, computed } from 'vue'
 import { Spinner } from 'flowbite-vue'
-import {useToast} from 'vue-toast-notification';
-import 'vue-toast-notification/dist/theme-sugar.css';
-
+import { useToast } from 'vue-toast-notification'
+import 'vue-toast-notification/dist/theme-sugar.css'
 
 //related components
 import FormSelect from '../../../../../../../components/FormSelect.vue'
@@ -52,6 +51,18 @@ const form = ref<Form>(
   })
 )
 
+// computed
+const options = computed(() => {
+  if (!useMemberUtility().shiftSchedules.find((i) => i == form.value.shift_schedule)) {
+    return [
+      { value: form.value.shift_schedule, name: form.value.shift_schedule },
+      ...useMemberUtility().shiftSchedules
+    ]
+  }
+
+  return useMemberUtility().shiftSchedules
+})
+
 function initialValue(value: any) {
   if (!value) {
     return '--'
@@ -63,11 +74,16 @@ function initialValue(value: any) {
 function updateEmploymentProfile(value: any) {
   if (value.for === 'shift_schedule') {
     form.value.shift_schedule = value.value === '--' ? null : value.value
-    employmentProfileStore().patch(props.employmentProfile?.employment_profile_id, form.value).then(() => {
-      useToast().success('Shift schedule has been updated successfully.',{position: 'top-right'})
-    }).catch(() => {
-      useToast().error('Error in updating the field.',{position: 'top-right'})
-    })
+    employmentProfileStore()
+      .patch(props.employmentProfile?.employment_profile_id, form.value)
+      .then(() => {
+        useToast().success('Shift schedule has been updated successfully.', {
+          position: 'top-right'
+        })
+      })
+      .catch(() => {
+        useToast().error('Error in updating the field.', { position: 'top-right' })
+      })
   }
 }
 

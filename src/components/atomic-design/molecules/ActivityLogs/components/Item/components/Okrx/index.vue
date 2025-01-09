@@ -83,6 +83,7 @@ const props = defineProps({
     type: Number,
     required: true,
   },
+  isLatestOnlyDisplay: Boolean
 })
 
 const causer = computed(() => props.activity?.causer)

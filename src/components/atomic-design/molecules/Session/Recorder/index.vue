@@ -1,45 +1,26 @@
 <template>
   <div class="container">
     <!-- video playback -->
-    <VideoPlayback
-      v-if="session.recording_status == SessionRecordingStatus.Completed"
-      :videoUrl="session?.video_recording_url"
-      :session="session"
-      :is-modal="isModal"
-      :start-time="startTimeDuration"
-    />
+    <VideoPlayback v-if="session.recording_status == SessionRecordingStatus.Completed"
+      :videoUrl="session?.video_recording_url" :session="session" :is-modal="isModal" :start-time="startTimeDuration" />
     <div v-else class="bg-gray-200 p-3 rounded text-center text-gray-500">
       No Playback Video Available
     </div>
 
     <!-- menu -->
     <div class="line-nav flex border-b relative my-5">
-      <div
-        v-for="(item, index) in navItems"
-        :key="index"
-        class="nav-item px-3 py-2 cursor-pointer"
-        :class="
-          view === item.view ? 'active text-primary border-b-2 border-primary' : 'text-gray-500'
-        "
-        @click="view = item.view"
-      >
-        <Fa
-          :icon="item.icon"
-          class="text-gray-400 mr-1"
-          :class="[{ 'text-primary': view === item.view }]"
-        />
+      <div v-for="(item, index) in navItems" :key="index" class="nav-item px-3 py-2 cursor-pointer" :class="view === item.view ? 'active text-primary border-b-2 border-primary' : 'text-gray-500'
+        " @click="view = item.view">
+        <Fa :icon="item.icon" class="text-gray-400 mr-1" :class="[{ 'text-primary': view === item.view }]" />
         {{ item.label }}
       </div>
     </div>
 
-    <div
-      class="mt-5"
-      v-if="
-        session.transcription_status != TranscriptionStatus.Completed &&
-        session.transcription_status != TranscriptionStatus.FailedToCompile &&
-        session.transcription_status != TranscriptionStatus.FailedToTranscribe
-      "
-    >
+    <div class="mt-5" v-if="
+      session.transcription_status != TranscriptionStatus.Completed &&
+      session.transcription_status != TranscriptionStatus.FailedToCompile &&
+      session.transcription_status != TranscriptionStatus.FailedToTranscribe
+    ">
       <div id="unable-to-access-page">
         <div class="text-center mb-1 animate-pulse">
           <Fa :icon="['fal', 'comment-dots']" size="5x" />
@@ -50,13 +31,10 @@
       </div>
     </div>
 
-    <div
-      class="mt-5"
-      v-else-if="
-        session.transcription_status == TranscriptionStatus.FailedToCompile ||
-        session.transcription_status == TranscriptionStatus.FailedToTranscribe
-      "
-    >
+    <div class="mt-5" v-else-if="
+      session.transcription_status == TranscriptionStatus.FailedToCompile ||
+      session.transcription_status == TranscriptionStatus.FailedToTranscribe
+    ">
       <div id="unable-to-access-page">
         <div class="text-center mb-1 text-danger/50">
           <Fa :icon="['fas', 'heart-crack']" size="5x" />
@@ -115,7 +93,14 @@
           </div> -->
           <!-- transcript -->
 
-          <Transcript :session="session" @start-duration="redirectDuration" />
+          <!-- transcript only shows if recording status is completed or the user click the screen record button -->
+          <Transcript :session="session" @start-duration="redirectDuration"
+            v-if="session.recording_status === SessionRecordingStatus.Completed" />
+
+          <div v-else class="bg-gray-200 p-3 rounded text-center text-gray-500">
+            No transcript available. The members have not recorded the session.
+          </div>
+
         </div>
         <div v-else-if="view === 'summary'">
           <!-- summary -->
