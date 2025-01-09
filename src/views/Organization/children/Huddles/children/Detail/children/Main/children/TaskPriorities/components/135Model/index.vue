@@ -29,10 +29,10 @@
 
     </div>
     <WordBarometer :date="currentDate" :huddleUser="huddleUser" :firstDateInWeek="formattedFirstDay"
-      :lastDateInWeek="formattedLastDay" v-if="huddle?.check_in_format == 'word_barometer'" />
+      :lastDateInWeek="formattedLastDay" v-if="huddle?.check_in_format == 'word_barometer'" :huddleId="huddleId" />
 
     <TopWin :date="currentDate" :huddle="huddle" :firstDateInWeek="formattedFirstDay" :lastDateInWeek="formattedLastDay"
-      :huddleUser="huddleUser" v-else />
+      :huddleUser="huddleUser" :huddleId="huddleId" v-else />
 
     <div v-if="!isLoading">
       <Group class="mb-3 border-b" :readOnly="isDatePassed" :limit="1" :huddleUser="huddleUser"
@@ -105,6 +105,9 @@ const props = defineProps({
     type: Boolean,
     default: false
   },
+  huddleId: {
+    type: Number
+  }
 })
 
 // state
@@ -115,7 +118,7 @@ const route = useRoute()
 
 // computed
 const huddle = computed(() =>
-  huddleStore().entries.find((i: any) => i.huddle_id == route.params.huddle_id)
+  huddleStore().entries.find((i: any) => i.huddle_id == route.params.huddle_id || i.huddle_id == props.huddleId)
 )
 
 const isDatePassed = computed(() => {
