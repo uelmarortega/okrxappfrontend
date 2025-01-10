@@ -46,6 +46,7 @@
             <button
               type="submit"
               class="px-4 py-2 border border-blue-500 text-blue-500 hover:bg-blue-500 hover:text-white rounded cursor-pointer"
+              :disabled="form.busy"
             >
               <span v-if="form.busy"> <spinner class="inline-block mr-2" /> Saving... </span>
               <span v-else>Save</span>

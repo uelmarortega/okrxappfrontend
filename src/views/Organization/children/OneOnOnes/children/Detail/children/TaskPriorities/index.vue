@@ -15,7 +15,8 @@
         </HuddleSearchSelect>
       </div>
       <div class="p-4 mb-5" v-if="taskPriorityFormat === '1-3-5-model'">
-        <V135Model v-if="authHuddleUser" :huddleUser="authHuddleUser" :date="format(oneOnOneStore().currentDate, 'yyyy-MM-dd')" />
+        <V135Model :huddle-id="macro?.meta?.huddle_id" v-if="authHuddleUser" :huddleUser="authHuddleUser"
+          :date="format(oneOnOneStore().currentDate, 'yyyy-MM-dd')" />
       </div>
       <div v-else-if="!macro?.meta?.huddle_id" class="text-gray-500 px-4">
         No Huddle Selected. Please select a huddle first.
@@ -125,9 +126,9 @@ function fetchHuddle() {
       eager_loads: ['currentHuddleUser'],
       user_id: memberOneOnOneUser.value?.user_id
     }, null, true)
-    .then((huddle: Huddle) => {
-      huddleSelect.value?.select(huddle)
-    })
+      .then((huddle: Huddle) => {
+        huddleSelect.value?.select(huddle)
+      })
   }
 }
 
