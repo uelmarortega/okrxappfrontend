@@ -97,7 +97,12 @@ function profile() {
   })
 }
 
-function changePassword() { }
+function changePassword() { 
+  router.push({
+    name: 'member.preferences',
+    params: { member_id: auth.value?.user_id }
+  })
+}
 
 function switchOrganization() {
   Cookies.set('isSwitchingOrganization', 'true')
