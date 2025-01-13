@@ -180,9 +180,12 @@ watch(() => okrxDisplayExpander.value, () => {
     isOkrxDisplayExpanded.value = false
   }
 })
+
 watch(() => videoRoomStore().webrtc?.status, () => {
   if (videoRoomStore().webrtc?.status === 'connected' && okrxDisplayExpander.value) {
     isOkrxDisplayExpanded.value = true
+  } else {
+    isOkrxDisplayExpanded.value = false // always return to false if expander is set from empty session
   }
 })
 
