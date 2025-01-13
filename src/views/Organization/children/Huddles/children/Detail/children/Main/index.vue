@@ -35,7 +35,8 @@
         <HuddleUsers :isMinimized="isInWeeklyPlanner" :huddle="huddle" />
       </PerfectScrollbar>
       <PerfectScrollbar v-if="sessionStore().meta?.current_user_id && isShowingOkrxDisplay"
-        class="!absolute okrx-display border-r" :class="{ '!w-full pr-[30rem]': isOkrxDisplayExpanded }">
+        class="!absolute okrx-display border-r"
+        :class="{ '!left-0 !w-full pl-[21.9rem] pr-[8rem]': isOkrxDisplayExpanded }">
         <OkrxDisplay class="mt-3" :huddle="huddle" :is-okrx-display-expand="isOkrxDisplayExpanded"
           @expand-okrx-display="expandOkrxDisplay" />
       </PerfectScrollbar>
