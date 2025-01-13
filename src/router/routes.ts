@@ -130,7 +130,10 @@ export default <RouteRecordRaw[]>[
                     component: () =>
                       import(
                         '@/views/Organization/children/Huddles/children/Detail/children/Main/children/WeeklyPlanner/index.vue'
-                      )
+                      ),
+                    meta: {
+                      label: 'Weekly Planner',
+                    },
                   }
                 ]
               }

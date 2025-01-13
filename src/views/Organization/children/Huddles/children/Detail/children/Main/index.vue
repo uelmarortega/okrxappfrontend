@@ -29,11 +29,12 @@
           isFloatingVideoFeedMinimizedIfNoVideo sessionableType="huddle" session-name="Huddle" />
       </div>
     </div>
-    <div class="grow relative" :class="displayClass + (isInWeeklyPlanner ? ' is-in-weekly-planner' : '')">
+    <div class="grow relative"
+      :class="displayClass + (isInWeeklyPlannerAndOkrxDisplayNotExpandedComputed ? ' is-in-weekly-planner' : '')">
       <PerfectScrollbar v-if="isShowingHuddleUsers" class="!absolute member-list bg-slate-50 border-r"
-        :class="[isInWeeklyPlanner ? 'p-2' : 'p-4', isOkrxDisplayExpanded ? 'z-10' : '']">
+        :class="[isInWeeklyPlannerAndOkrxDisplayNotExpandedComputed ? 'p-2' : 'p-4', isOkrxDisplayExpanded ? 'z-10' : '']">
 
-        <HuddleUsers :isMinimized="isInWeeklyPlanner" :huddle="huddle" />
+        <HuddleUsers :isMinimized="isInWeeklyPlannerAndOkrxDisplayNotExpandedComputed" :huddle="huddle" />
       </PerfectScrollbar>
       <PerfectScrollbar v-if="sessionStore().meta?.current_user_id && isShowingOkrxDisplay"
         class="!absolute okrx-display border-r"
@@ -146,6 +147,10 @@ const isShowingHuddleUsers = computed(() => {
 const isInWeeklyPlanner = computed(() => route.matched.some(
   ({ name }) => name == 'huddle.main.weekly_planner'
 ))
+
+const isInWeeklyPlannerAndOkrxDisplayNotExpandedComputed = computed(() =>
+  isInWeeklyPlanner.value && !isOkrxDisplayExpanded.value
+);
 
 const handleViewRecording = () => {
   sessionRecorderModal.value?.show();
