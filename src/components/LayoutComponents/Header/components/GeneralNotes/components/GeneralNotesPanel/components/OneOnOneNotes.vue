@@ -4,7 +4,7 @@
       <div class="flex justify-between">
         <div class="flex items-center">
           <span class="muted mr-1">1:1</span>
-          <span class="text-xs muted mr-2 capitalize px-1 rounded bg-[#d276fd42]" >{{ note.privacy }}</span>
+          <span class="text-xs muted mr-2 px-1 rounded bg-[#d276fd42]" >{{ privacy }}</span>
         </div>
         <div class="flex">
           <div class="flex items-center">
@@ -43,9 +43,13 @@
 import { type PropType, computed } from 'vue';
 import { Dropdown, ListGroup, ListGroupItem } from 'flowbite-vue'
 import { useRouter } from 'vue-router'
+import Cookies from 'js-cookie'
+
 //type
 import type { Note } from '@/types/Note/Note';
 import { organizationStore } from '@/stores/organization/organization';
+import NotePrivacy from '@/enum/modules/note/NotePrivacy';
+import { userStore } from '@/stores/user';
 
 
 const props = defineProps({
@@ -69,14 +73,27 @@ const dateNote = computed(() => {
     return noteDate.toLocaleDateString()
   }
 })
-
 const getSaveOrganization = computed(() => {
   return organizationStore().entries.find(i => i.organization_id == props.note.organization_id);
+})
+const privacy = computed(() => {
+  switch (props.note.privacy) {
+    case NotePrivacy.Private:
+      return 'Private'
+    case NotePrivacy.Shared:
+      return 'Shared'
+    case NotePrivacy.PrivateSharedWithCoach:
+      var creator = userStore().entries.find(i => i.user_id == props.note.created_by)
+      return creator ? `Shared to you by ${creator.profile?.first_name}` : 'Shared to you as Coach'
+    default:
+      return props.note.privacy
+  }
 })
 
 function goToOneOnOne(){
   emit('generalNotesClose')
-  router.push({ name: 'one_on_one.main', params: { one_on_one_id: props.note.session?.sessionable_id, uuid: getSaveOrganization.value?.uuid}, query: { session_date: props.note.session?.session_date}})
+  Cookies.set('note_privacy', privacy.value)
+  router.push({ name: 'one_on_one.main', params: { one_on_one_id: props.note.session?.sessionable_id, uuid: getSaveOrganization.value?.uuid}, query: { session_date: props.note.session?.session_date, note_id: props.note.note_id }})
 }
 
 </script>
