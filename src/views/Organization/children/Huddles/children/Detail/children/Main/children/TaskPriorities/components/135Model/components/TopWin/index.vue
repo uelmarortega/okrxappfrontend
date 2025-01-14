@@ -91,7 +91,7 @@ const props = defineProps({
     type: String,
     required: true
   },
-  widgetHuddle: {
+  huddleId: {
     type: Number
   }
 })
@@ -117,7 +117,7 @@ const handleBlur = () => {
 };
 
 const huddle = computed(() =>
-  huddleStore().entries.find((i: any) => i.huddle_id == route.params.huddle_id || i.huddle_id == props.widgetHuddle)
+  huddleStore().entries.find((i: any) => i.huddle_id == route.params.huddle_id || i.huddle_id == props.huddleId)
 )
 
 const isEditorExpanded = computed(() => sessionStore().meta?.expanded_win == huddle.value?.huddle_id)
