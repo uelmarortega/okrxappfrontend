@@ -206,7 +206,7 @@ const currentSession = computed(() =>
 async function fetch() {
   await oneOnOneStore()
     .find(route.params.one_on_one_id.toString(), {
-      eager_loads: ['oneOnOneUsers.user.profile', 'videoRoom', 'latestSession']
+      eager_loads: ['oneOnOneUsers.user.profile', 'oneOnOneUsers.user.employmentProfile.resultsCoach', 'videoRoom', 'latestSession']
     })
     .then(() => {
       isLoaded.value = true

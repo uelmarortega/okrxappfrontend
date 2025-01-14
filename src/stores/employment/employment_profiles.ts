@@ -10,7 +10,11 @@ export const employmentProfileStore = defineStore('employment_profiles', () => {
       path: 'employment_profiles'
     },
     allowComplexProps: true,
-    seedRelatedModels: () => { }
+    seedRelatedModels: (data) => {
+      if (data.results_coach) {
+        userStore().insert(data.results_coach)
+      }
+    }
   })
   const currentSelectedCoach = ref(null)
   const addOrganizationToUser = (
