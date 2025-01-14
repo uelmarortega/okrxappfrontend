@@ -118,6 +118,7 @@ import Select from '@/components/atomic-design/atoms/Select.vue'
 // relative components
 import Note from './components/Note.vue'
 import CreateSession from '../../../CreateSession.vue'
+import { useRoute } from 'vue-router'
 
 const props = defineProps({
   oneOnOne: {
@@ -129,8 +130,10 @@ const props = defineProps({
   }
 })
 
+const route = useRoute()
+
 // states
-const privacy = ref(NotePrivacy.Shared)
+const privacy = ref()
 
 // computed
 const oneOnOneUserMember = computed(() =>
@@ -183,6 +186,10 @@ function handlePrivacyChange() {
 
 onMounted(() => {
   privacy.value = (Cookies.get('note_privacy') as NotePrivacy) || NotePrivacy.Shared
+  
+  if (route.query.note_id) {
+    privacy.value = NotePrivacy.PrivateSharedWithCoach + '-' + route.query.note_id
+  }
 })
 
 watch(
