@@ -53,6 +53,7 @@ import FormTextarea from '@/components/atomic-design/molecules/FormTextarea.vue'
 import { departmentStore } from '@/stores/department/department'
 
 const modal = ref<InstanceType<typeof Modal>>()
+const emits = defineEmits(['saved'])
 const form = ref(
   new Form({
     'name': null,
@@ -73,6 +74,7 @@ function save() {
   departmentStore().post(form.value)
     .then(() => {
       hide()
+      emits('saved')
       form.value.reset()
       toast.success('Successfully added a department')
     })

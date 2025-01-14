@@ -28,7 +28,7 @@
             {{ row.description }}
           </td>
           <td class="border-r border-b text-base py-2 px-4">
-            <button @click="edit" class="p-2 hover:text-primary">
+            <button @click="edit(row)" class="p-2 hover:text-primary">
               <Fa :icon="['fal', 'pen']"></Fa>
             </button>
             <button @click="remove(row)" class="p-2 hover:text-danger">
@@ -40,7 +40,8 @@
     </div>
   </div>
   
-  <AddDepartmentModal ref="addDepartmentModal"/>
+  <AddDepartmentModal ref="addDepartmentModal" @saved="() => table?.fetch()"/>
+  <EditDepartmentModal ref="editDepartmentModal" @edited="() => table?.fetch()"/>
 </template>
 
 <script setup lang="ts">
@@ -51,24 +52,29 @@ import { Button } from 'flowbite-vue'
 // common components
 import Table from '@/components/atomic-design/molecules/Table.vue'
 import AddDepartmentModal from './components/AddDepartmentModal.vue'
+import EditDepartmentModal from './components/EditDepartmentModal.vue'
 
-//store
+// store
 import { departmentStore } from '@/stores/department/department'
 
-//types
+// types
 import type { Department } from '@/types/Department/Department'
 
 // refs
 const table = ref<InstanceType <typeof Table>>()
 const addDepartmentModal = ref<InstanceType<typeof AddDepartmentModal>>()
+const editDepartmentModal = ref<InstanceType<typeof EditDepartmentModal>>()
 
 // functions
 function openModal() {
   addDepartmentModal.value?.show()
 }
 
-function edit() {
-
+function edit(department: Department) {
+  if (editDepartmentModal.value) {
+    editDepartmentModal.value.setDepartment(department)
+    editDepartmentModal.value.show()
+  }
 }
 
 function remove(department: Department) {
@@ -88,8 +94,8 @@ function remove(department: Department) {
   }).then((result) => {
     if (result.isConfirmed) {
       Swal.fire('Removed!', 'Department Removed.', 'success')
+      table.value?.fetch()
     }
-    table.value?.fetch()
   })
 }
 </script>
