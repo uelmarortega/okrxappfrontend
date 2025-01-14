@@ -51,6 +51,7 @@ const menus = [
   { route: 'settings.frameworks', label: 'Frameworks', admin_access: true },
   { route: 'settings.integration', label: 'Integration', admin_access: false },
   { route: 'settings.ai_usage', label: 'AI Usage', admin_access: true },
+  { route: 'settings.department', label: 'Department', admin_access: true },
 ]
 
 onBeforeMount(() => {
