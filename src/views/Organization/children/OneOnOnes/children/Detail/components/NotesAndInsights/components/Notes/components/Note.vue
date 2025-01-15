@@ -2,7 +2,14 @@
   <div class="p-4" v-if="!isLoadedOnce">
     <LoaderPlaceholder />
   </div>
-  <RickTextEditor v-else :debounce="1000" @change="handleUpdated" v-model="form.text" label="Keep Notes" class="h-full">
+  <RickTextEditor
+    v-else
+    :debounce="1000"
+    @change="handleUpdated"
+    v-model="form.text"
+    label="Keep Notes"
+    class="h-full"
+  >
     <template #prependToolbar>
       <div v-if="form.busy" class="flex mr-5 items-center">
         <Spinner class="mr-2" />
@@ -19,12 +26,20 @@
 import { ref, type PropType, nextTick, watch, computed } from 'vue'
 import { Spinner } from 'flowbite-vue'
 
+// composables
+import useOneOnOne from '@/composables/utils/OneOnOne/useOneOnOne'
+
+// enums
+import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole'
+
 // stores
 import { noteStore } from '@/stores/note/note'
 import { authStore } from '@/stores/auth'
 
 // types
 import type { Session } from '@/types/Session/Session'
+import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
+import type { Note } from '@/types/Note/Note'
 
 // common components
 import RickTextEditor from '@/components/atomic-design/atoms/RichTextEditor/Default.vue'
@@ -39,6 +54,13 @@ const props = defineProps({
   privacy: {
     type: String as PropType<NotePrivacy>,
     required: true
+  },
+  oneOnOne: {
+    type: Object as PropType<OneOnOne>,
+    required: true
+  },
+  note: {
+    type: Object as PropType<Note>,
   },
   isVisible: {
     type: Boolean
@@ -60,13 +82,23 @@ const isLoadedOnce = ref(false)
 
 // computed
 const note = computed(() =>
-  noteStore().entries.find(
-    (i) =>
-      i.noteable_id == props.session.session_id &&
-      i.noteable_type == 'session' &&
-      i.privacy == props.privacy &&
-      (props.privacy === NotePrivacy.Private ? i.created_by == authStore().user?.user_id : true)
-  )
+  props.note || noteStore().entries.find((i) => {
+    let is_match = i.noteable_id == props.session.session_id && i.noteable_type == 'session' && i.privacy == props.privacy
+
+    if (is_match) {
+      if (props.privacy === NotePrivacy.Shared) {
+        return true
+      } else if (props.privacy === NotePrivacy.Private) {
+        return i.created_by == authStore().user?.user_id
+      } else if (props.privacy === NotePrivacy.PrivateSharedWithCoach && authOneOnOneUser.value && Object.values(OneOnOneUserRole).includes(authOneOnOneUser.value?.role)) {
+        return i.created_by == authOneOnOneUser.value?.user_id
+      }
+    }
+    return false
+  })
+)
+const authOneOnOneUser = computed(() =>
+  useOneOnOne().getAuthOneOnOneUser(props.oneOnOne.one_on_one_id)
 )
 
 // methods
@@ -84,11 +116,15 @@ function handleUpdated() {
   nextTick(() => {
     if (note.value) {
       noteStore().patch(note.value.note_id, form.value, abortController, true)
-    } else
-      noteStore().post(form.value, abortController)
+    } else noteStore().post(form.value, abortController)
   })
 }
 function fetch() {
+  if (props.note) {
+    isLoadedOnce.value = true
+    return
+  }
+
   if (!isLoadedOnce.value) {
     const params: any = {
       noteable_id: props.session.session_id,

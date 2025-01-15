@@ -1,7 +1,7 @@
 <template>
   <div class="flex flex-col relative">
     <div v-if="editor" class="flex items-center border-b py-2" :class="emptyLabel ? 'justify-center' : 'px-5'">
-      <div v-if="label" class="font-semibold mr-auto">{{ label }}</div>
+      <div v-if="label" class="font-semibold mr-auto whitespace-nowrap">{{ label }}</div>
       <div v-if="$slots.prependToolbar">
         <slot name="prependToolbar" />
       </div>
@@ -113,7 +113,7 @@
           <Fa :icon="['fal', 'link']" />
         </button>
       </div>
-      <div v-if="$slots.appendToolbar" :class="emptyLabel ? '' : 'ml-5 flex items-center flex-1'">
+      <div v-if="$slots.appendToolbar" :class="emptyLabel ? '' : 'ml-5 flex items-center'">
         <slot name="appendToolbar" />
         <span v-if="!editor.isEditable">
           <span>
