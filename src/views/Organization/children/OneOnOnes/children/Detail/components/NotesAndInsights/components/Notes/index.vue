@@ -95,13 +95,11 @@
 <script setup lang="ts">
 // npm dependencies
 import { ref, type PropType, watch, onMounted, computed } from 'vue'
+import { useRoute } from 'vue-router'
 import Cookies from 'js-cookie'
 
 // stores
 import { noteStore } from '@/stores/note/note'
-import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
-import { employmentProfileStore } from '@/stores/employment/employment_profiles'
-import { authStore } from '@/stores/auth'
 import { userStore } from '@/stores/user'
 
 // types
@@ -110,7 +108,6 @@ import type { Session } from '@/types/Session/Session'
 
 // enums
 import NotePrivacy from '@/enum/modules/note/NotePrivacy'
-import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole'
 
 // common components
 import Select from '@/components/atomic-design/atoms/Select.vue'
@@ -118,7 +115,7 @@ import Select from '@/components/atomic-design/atoms/Select.vue'
 // relative components
 import Note from './components/Note.vue'
 import CreateSession from '../../../CreateSession.vue'
-import { useRoute } from 'vue-router'
+import useOneOnOne from '@/composables/utils/OneOnOne/useOneOnOne'
 
 const props = defineProps({
   oneOnOne: {
@@ -136,17 +133,7 @@ const route = useRoute()
 const privacy = ref()
 
 // computed
-const oneOnOneUserMember = computed(() =>
-  oneOnOneUserStore().entries.find(
-    (i) => i.one_on_one_id == props.oneOnOne.one_on_one_id && i.role == OneOnOneUserRole.Member
-  )
-)
-const isAuthResultCoach = computed(() => {
-  const employment_profile = employmentProfileStore().entries.find(
-    (i) => i.user_id == oneOnOneUserMember.value?.user_id
-  )
-  return employment_profile?.result_coach == authStore().user_id
-})
+const isAuthResultCoach = computed(() => useOneOnOne().checkIfAuthIsCoachOfTeamMember(props.oneOnOne.one_on_one_id))
 const privacyOptions = computed(() => {
   const options = [
     { label: 'Private', value: NotePrivacy.Private.toString() },
@@ -187,7 +174,7 @@ function handlePrivacyChange() {
 onMounted(() => {
   privacy.value = (Cookies.get('note_privacy') as NotePrivacy) || NotePrivacy.Shared
   
-  if (route.query.note_id) {
+  if (route.query.note_id && privacy.value === NotePrivacy.PrivateSharedWithCoach) {
     privacy.value = NotePrivacy.PrivateSharedWithCoach + '-' + route.query.note_id
   }
 })

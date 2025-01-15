@@ -23,7 +23,7 @@
             <div v-if="hasKeepNotes">
               <div v-for="note in noteList" :key="note.note_id">
                 <HuddleNotes :note="note" v-if="note.noteable_type === 'huddle'" @generalNotesClose="onClick=false" />
-                <OneOnOneNotes :note="note" v-if="note.session && note.session.sessionable_type === 'one_on_one'" />
+                <OneOnOneNotes :note="note" v-if="note.session && note.session.sessionable_type === 'one_on_one'" @generalNotesClose="onClick=false" />
                 <WinWinReportNotes :note="note" v-if="note.noteable_type === 'win_win_report'" />
               </div>
               <LoaderPlaceholder v-if="!isLoaded" class="p-5" />

@@ -92,7 +92,7 @@ const privacy = computed(() => {
 
 function goToOneOnOne(){
   emit('generalNotesClose')
-  Cookies.set('note_privacy', privacy.value)
+  Cookies.set('note_privacy', props.note.privacy)
   router.push({ name: 'one_on_one.main', params: { one_on_one_id: props.note.session?.sessionable_id, uuid: getSaveOrganization.value?.uuid}, query: { session_date: props.note.session?.session_date, note_id: props.note.note_id }})
 }
 
