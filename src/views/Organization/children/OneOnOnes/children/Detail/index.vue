@@ -247,7 +247,7 @@ const authOneOnOneUser = computed(
 )
 const isViewable = computed(() => {
   if (isLoaded.value && oneOnOne.value) {
-    return useOneOnOne().checkIfAuthCanView(oneOnOne.value)
+    return useOneOnOne().checkIfAuthCanView(oneOnOne.value) || useOneOnOne().checkIfAuthIsCoachOfTeamMember(oneOnOne.value.one_on_one_id)
   }
   return
 })
