@@ -28,6 +28,7 @@ export default class RealTimeApi {
       apiKey: await this.generateEphemeralKey(),
       dangerouslyAllowAPIKeyInBrowser: true,
     })
+    console.log(this.client)
     this.wavRecorder = new WavRecorder({
       sampleRate: 24000,
     })
