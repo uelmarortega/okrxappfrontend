@@ -49,6 +49,7 @@ import type { Note } from '@/types/Note/Note'
 import { organizationStore } from '@/stores/organization/organization'
 import NotePrivacy from '@/enum/modules/note/NotePrivacy'
 import { userStore } from '@/stores/user'
+import { authStore } from '@/stores/auth'
 
 const props = defineProps({
   note: {
@@ -81,8 +82,12 @@ const privacy = computed(() => {
     case NotePrivacy.Shared:
       return 'Shared'
     case NotePrivacy.PrivateSharedWithCoach:
-      var creator = userStore().entries.find((i) => i.user_id == props.note.created_by)
-      return creator ? `Shared to you by ${creator.profile?.first_name}` : 'Shared to you as Coach'
+      if (props.note.created_by == authStore().user_id) {
+        return 'Shared with Coach'
+      } else {
+        var creator = userStore().entries.find((i) => i.user_id == props.note.created_by)
+        return creator ? `Shared to you by ${creator.profile?.first_name}` : 'Shared to you as Coach'
+      }
     default:
       return props.note.privacy
   }
@@ -94,8 +99,10 @@ function goToOneOnOne() {
 
   const query: any = { session_date: props.note.session?.session_date }
 
-  if (props.note.privacy === NotePrivacy.PrivateSharedWithCoach) {
+  if (props.note.privacy === NotePrivacy.PrivateSharedWithCoach && props.note.created_by != authStore().user_id) {
     query.note_id = props.note.note_id
+  } else {
+    query.privacy = props.note.privacy
   }
 
   router.push({
