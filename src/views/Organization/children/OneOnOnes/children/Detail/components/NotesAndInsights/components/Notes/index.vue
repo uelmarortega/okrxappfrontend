@@ -133,7 +133,9 @@ const route = useRoute()
 const privacy = ref()
 
 // computed
-const isAuthResultCoach = computed(() => useOneOnOne().checkIfAuthIsCoachOfTeamMember(props.oneOnOne.one_on_one_id))
+const isAuthResultCoach = computed(() =>
+  useOneOnOne().checkIfAuthIsCoachOfTeamMember(props.oneOnOne.one_on_one_id)
+)
 const privacyOptions = computed(() => {
   const options = [
     { label: 'Private', value: NotePrivacy.Private.toString() },
@@ -170,30 +172,38 @@ function handlePrivacyChange() {
     Cookies.set('note_privacy', privacy.value)
   }, 100)
 }
+function initializePrivacy() {
+  privacy.value = (Cookies.get('note_privacy') as NotePrivacy) || NotePrivacy.Shared
+
+  if (route.query.note_id) {
+    privacy.value = NotePrivacy.PrivateSharedWithCoach + '-' + route.query.note_id
+  } else if (privacy.value == NotePrivacy.PrivateSharedWithCoach) {
+    privacy.value = NotePrivacy.Shared
+    console.log(!Object.values(NotePrivacy).includes(privacy.value))
+    console.log(privacy.value)
+  }
+}
 
 onMounted(() => {
-  privacy.value = (Cookies.get('note_privacy') as NotePrivacy) || NotePrivacy.Shared
-  
-  if (route.query.note_id && privacy.value === NotePrivacy.PrivateSharedWithCoach) {
-    privacy.value = NotePrivacy.PrivateSharedWithCoach + '-' + route.query.note_id
-  }
+  initializePrivacy()
 })
 
 watch(
-  () => props.session,
+  () => [props.session, route.query.note_id],
   () => {
     if (props.session) {
+      initializePrivacy()
+
       noteStore().listen(props.session?.session_id || 0, 'session')
 
-      noteStore()
-        .get({
-          params: {
-            noteable_id: props.session.session_id,
-            noteable_type: 'session',
-            privacy: NotePrivacy.PrivateSharedWithCoach
-          },
-          use_fetch_history: true
-        })
+      noteStore().get({
+        params: {
+          noteable_id: props.session.session_id,
+          noteable_type: 'session',
+          privacy: NotePrivacy.PrivateSharedWithCoach
+        },
+        use_fetch_history: true
+      })
     }
   },
   { immediate: true }
