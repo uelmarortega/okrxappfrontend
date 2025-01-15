@@ -9,7 +9,7 @@
       </div>
       <div class="flex border rounded ml-auto mr-3">
         <div class="border-r px-2">
-          Q{{ quarter }}
+          {{ reportOut.coverage.coverage === 'quarter' ? `Q${quarter}` : reportOut.coverage.month }}
         </div>
         <div class="px-2">
           {{ year }}
@@ -105,6 +105,9 @@ const startDate = computed(() => {
       date.setFullYear(props.reportOut.coverage?.year)
       date = setQuarter(date, props.reportOut.coverage?.quarter)
       return startOfQuarter(date)
+    case 'month':
+      var coverage_month = new Date(`${props.reportOut.coverage.month} 1, ${props.reportOut.coverage.year}`)
+      return coverage_month
   }
   return
 })
