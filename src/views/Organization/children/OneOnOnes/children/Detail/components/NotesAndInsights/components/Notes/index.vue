@@ -177,10 +177,8 @@ function initializePrivacy() {
 
   if (route.query.note_id) {
     privacy.value = NotePrivacy.PrivateSharedWithCoach + '-' + route.query.note_id
-  } else if (privacy.value == NotePrivacy.PrivateSharedWithCoach) {
+  } else if (privacy.value == NotePrivacy.PrivateSharedWithCoach && !route.query.privacy) {
     privacy.value = NotePrivacy.Shared
-    console.log(!Object.values(NotePrivacy).includes(privacy.value))
-    console.log(privacy.value)
   }
 }
 
