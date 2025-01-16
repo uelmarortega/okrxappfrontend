@@ -1357,6 +1357,13 @@ export default <RouteRecordRaw[]>[
             component: () =>
               import('@/views/Organization/children/Settings/children/AiUsage/index.vue')
           },
+          {
+            path: 'department',
+            name: 'settings.department',
+            meta: { label: 'Department' },
+            component: () =>
+              import('@/views/Organization/children/Settings/children/Department/index.vue')
+          },
         ]
       },
 
