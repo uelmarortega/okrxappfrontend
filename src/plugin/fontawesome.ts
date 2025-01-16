@@ -153,6 +153,8 @@ import {
   faMessageLines,
   faTableList,
   faClockRotateLeft,
+  faArrowRightToLine,
+  faArrowLeftToLine,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -261,6 +263,8 @@ import {
   faBolt as faBoltSolid,
   faEye as faEyeSolid,
   faA as faASolid,
+  faArrowRightToLine as faArrowRightToLineSolid,
+  faArrowLeftToLine as faArrowLeftToLineSolid,
   faArrowsRetweet as faArrowsRetweetSolid,
 } from '@fortawesome/pro-solid-svg-icons'
 
@@ -548,6 +552,10 @@ library.add(
   faTableList,
   faEyeSolid,
   faASolid,
+  faArrowRightToLine,
+  faArrowRightToLineSolid,
+  faArrowLeftToLine,
+  faArrowLeftToLineSolid,
   faArrowsRetweetSolid
 )
 

@@ -1,7 +1,7 @@
 <template>
   <Teleport to="body">
     <div :class="{ 'absolute z-[2000] top-0 right-0 h-full w-full bg-neutral-500/50 shadow-xl ': onClick }">
-      <div class="absolute z-50 top-0 right-0 h-full w-[400px] bg-white" ref="notificationPanel"
+      <div class="absolute z-50 top-0 right-0 h-full w-[400px] bg-white flex flex-col" ref="notificationPanel"
         :class="[{ 'dismiss': !onClick }, { 'selected': onClick }]" :style="{ opacity: mounted ? '1' : '0' }">
         <div class="p-4 border-b-2">
           <span class="font-bold">Keep Notes</span>
@@ -14,16 +14,16 @@
         <div>
           <PrivacyOptions @update-privacy="handlePrivacyUpdate"/>
         </div>
-        <div>
+        <div class="mb-3">
           <Search :query="query"/>
         </div>
 
-        <div ref="scrollbar" class="overflow-y-auto max-h-[78.5%] py-3">
+        <div ref="scrollbar" class="overflow-y-auto flex-1 pb-3">
           <div v-if="isChecked">
             <div v-if="hasKeepNotes">
               <div v-for="note in noteList" :key="note.note_id">
                 <HuddleNotes :note="note" v-if="note.noteable_type === 'huddle'" @generalNotesClose="onClick=false" />
-                <OneOnOneNotes :note="note" v-if="note.session && note.session.sessionable_type === 'one_on_one'" />
+                <OneOnOneNotes :note="note" v-if="note.session && note.session.sessionable_type === 'one_on_one'" @generalNotesClose="onClick=false" />
                 <WinWinReportNotes :note="note" v-if="note.noteable_type === 'win_win_report'" />
               </div>
               <LoaderPlaceholder v-if="!isLoaded" class="p-5" />
@@ -58,7 +58,6 @@ import OneOnOneNotes from '@/components/LayoutComponents/Header/components/Gener
 import WinWinReportNotes from '@/components/LayoutComponents/Header/components/GeneralNotes/components/GeneralNotesPanel/components/WinWinNotes.vue'
 //store
 import { noteStore } from '@/stores/note/note';
-import { authStore } from '@/stores/auth'
 //composable
 import useMerge from '@/composables/utils/useMerge'
 
@@ -74,10 +73,6 @@ const noteableType = ref(['huddle','session','win_win_report'])
 
 const hasKeepNotes = computed(() => {
   return noteStore().entries.length > 0
-})
-
-const authUserId = computed(() => {
-  return authStore()?.user?.user_id
 })
 
 const filter = ref({
@@ -100,10 +95,12 @@ useInfiniteScroll(
 
 const query = ref<any>({
     search:'',
-    created_by: authUserId.value,
-    eager_loads: ['noteable'],
+    auth_have_access: true,
+    eager_loads: ['noteable', 'creator.profile'],
     noteableType: noteableType.value,
-    exclude_text_empty:true
+    exclude_text_empty:true,
+    order_by: 'id',
+    order_direction: 'desc',
 })
 
 async function fetch(page?: number) {
@@ -125,10 +122,12 @@ const handlePrivacyUpdate = (privacy: string) => {
   if(privacy === '') {
     query.value= {
       search:'',
-      created_by: authUserId.value,
+      auth_have_access: true,
       noteableType: noteableType.value.length > 0 ? noteableType.value : ['none'],
-      eager_loads: ['noteable'],
-      exclude_text_empty:true
+      eager_loads: ['noteable', 'creator.profile'],
+      exclude_text_empty:true,
+      order_by: 'id',
+      order_direction: 'desc',
     }
 
   } else {
@@ -155,6 +154,9 @@ function generalNotesShow() {
 }
 
 const updateNoteableType = (type:string, value:boolean) => {
+  noteList.value = []
+  meta.value = null
+
   if (!value) {
     noteableType.value = noteableType.value.filter(item => item !== type);
   } else if (!noteableType.value.includes(type)) {

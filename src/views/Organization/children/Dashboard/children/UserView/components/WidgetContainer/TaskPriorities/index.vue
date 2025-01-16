@@ -31,11 +31,15 @@
             <LoaderPlaceholder />
           </div>
           <div v-else>
-            <V135Model :huddleUser="currentHuddleUser" :date="currentDate" v-if="currentHuddleUser" />
-            <div v-else class="rounded border text-gray-600 p-2 text-base text-center">No huddle selected</div>
+            <V135Model :huddleId="cookieHuddleId" :huddleUser="currentHuddleUser" :date="currentDate"
+              v-if="currentHuddleUser" />
+            <div v-else class="rounded border text-gray-600 p-2 text-base text-center">No huddle
+              selected
+            </div>
 
             <div class="text-left mt-2" v-if="currentHuddleUser">
-              <RouterLink :to="{ name: 'huddle.main', params: { huddle_id: currentHuddle?.huddle_id || cookieHuddle } }"
+              <RouterLink
+                :to="{ name: 'huddle.main', params: { huddle_id: currentHuddle?.huddle_id || cookieHuddleId } }"
                 class="whitespace-nowrap text-primary py-1 text-base font-medium" target="_blank">
                 <Fa class="mr-1" :icon="['fal', 'arrow-right']" /> View Task Priorities
               </RouterLink>
@@ -79,11 +83,11 @@ const props = defineProps({
 
 
 const currentHuddle: any = ref(null)
-const cookieHuddle: any = ref(null)
+const cookieHuddleId: any = ref(null)
 const isLoading = ref(false)
 const savedHuddle: any = ref(null)
 const currentHuddleUser = computed((): any =>
-  huddleUserStore().entries.find((i: any) => i.huddle_id == (currentHuddle?.value?.huddle_id || cookieHuddle.value) && i.user_id === props.current_member?.user_id)
+  huddleUserStore().entries.find((i: any) => i.huddle_id == (currentHuddle?.value?.huddle_id || cookieHuddleId.value) && i.user_id === props.current_member?.user_id)
 )
 const currentOrganizationId = computed(() => authStore().currentOrganization.organization_id)
 const currentDate = computed(() => taskPriorityStore().current_date)
@@ -99,7 +103,7 @@ function removeSelectedItem() {
 
 const fetch = () => {
   huddleStore()
-    .find(cookieHuddle.value, {
+    .find(cookieHuddleId.value, {
       eager_loads: [
         'huddleUsers.user.profile',
         'huddleUsers.user.birdProfile',
@@ -120,9 +124,9 @@ const fetch = () => {
 }
 
 onMounted(() => {
-  cookieHuddle.value = Cookies.get(`widget_taskPriorities_huddle_id_${currentOrganizationId.value}`)
+  cookieHuddleId.value = Cookies.get(`widget_taskPriorities_huddle_id_${currentOrganizationId.value}`)
 
-  if (cookieHuddle.value) {
+  if (cookieHuddleId.value) {
     fetch()
   }
 })
@@ -130,6 +134,7 @@ onMounted(() => {
 watch(() => currentHuddle.value, (val) => {
   setTimeout(() => {
     Cookies.set(`widget_taskPriorities_huddle_id_${currentOrganizationId.value}`, val.huddle_id, { expires: 365 })
+    cookieHuddleId.value = val.huddle_id
   }, 100);
 })
 </script>

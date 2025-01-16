@@ -29,10 +29,10 @@
 
     </div>
     <WordBarometer :date="currentDate" :huddleUser="huddleUser" :firstDateInWeek="formattedFirstDay"
-      :lastDateInWeek="formattedLastDay" v-if="huddle?.check_in_format == 'word_barometer'" />
+      :lastDateInWeek="formattedLastDay" v-if="huddle?.check_in_format == 'word_barometer'" :huddleId="huddleId" />
 
     <TopWin :date="currentDate" :huddle="huddle" :firstDateInWeek="formattedFirstDay" :lastDateInWeek="formattedLastDay"
-      :huddleUser="huddleUser" v-else />
+      :huddleUser="huddleUser" :huddleId="huddleId" v-else />
 
     <div v-if="!isLoading">
       <Group class="mb-3 border-b" :readOnly="isDatePassed" :limit="1" :huddleUser="huddleUser"
@@ -105,6 +105,9 @@ const props = defineProps({
     type: Boolean,
     default: false
   },
+  huddleId: {
+    type: Number
+  }
 })
 
 // state
@@ -115,7 +118,7 @@ const route = useRoute()
 
 // computed
 const huddle = computed(() =>
-  huddleStore().entries.find((i: any) => i.huddle_id == route.params.huddle_id)
+  huddleStore().entries.find((i: any) => i.huddle_id == route.params.huddle_id || i.huddle_id == props.huddleId)
 )
 
 const isDatePassed = computed(() => {
@@ -206,16 +209,11 @@ function fetch() {
 
   isLoading.value = true
 
-  const dateRange = huddle.value?.task_frequency === 'weekly'
-    ? { priority_date_range: JSON.stringify({ from: formattedFirstDay.value, to: formattedLastDay.value }) }
-    : {};
-
   const params: any = {
     user_id: props.huddleUser.user_id,
     not_paginated: true,
     eager_loads: ['task.powerMoves.okrx', 'task.taskLinks.linkedTask.assignee.profile'],
     huddle_id: props.huddleUser.huddle_id,
-    ...dateRange
   }
 
   if (huddle.value?.task_frequency == 'daily') {
@@ -226,6 +224,16 @@ function fetch() {
     }
   }
 
+  //code separately to avoid confusion
+  if (huddle.value?.task_frequency == 'weekly') {
+    if (!isThisWeekCheck.value) {
+      params.or_earlier_priority_date = props.date
+      params.by_week = true
+    } else {
+      params.priority_date_range = JSON.stringify({ from: formattedFirstDay.value, to: formattedLastDay.value })
+    }
+  }
+
   taskPriorityStore()
     .get({
       params,
@@ -233,11 +241,6 @@ function fetch() {
       abort_controller: abortController.value
     })
     .then(() => {
-      //navigate to getCurrentOrEarlierPriorityDate method
-      //right now the auto detection for current or earlier is only available for daily
-      //not advisable for weekly
-      //re-instate the old functionality in detecting current or earlier
-      // if (props.isPrevious && huddle.value?.task_frequency == 'daily') {
       if (props.isPrevious) {
         const date = getCurrentOrEarlierPriorityDate()
         if (date) {

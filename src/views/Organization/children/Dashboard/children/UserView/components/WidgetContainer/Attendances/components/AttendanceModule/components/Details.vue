@@ -80,6 +80,9 @@ const attendanceRate = computed(() => {
     if (Model.WinWinReport == props.moduleType || Model.Retrospective == props.moduleType) {
       // @ts-ignore
       attendanceRate = (props.statistic[0].completed_session_count / total) * 100;
+    } else if (Model.Huddle == props.moduleType) {
+      // @ts-ignore
+      attendanceRate = (props.statistic[0].present_attendance_count / (props.statistic[0].present_attendance_count + props.statistic[0].missed_attendance_count)) * 100
     } else {
       // @ts-ignore
       attendanceRate = (props.statistic[0].present_attendance_count / total) * 100;
