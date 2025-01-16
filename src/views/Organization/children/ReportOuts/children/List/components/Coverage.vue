@@ -1,9 +1,14 @@
 <template>
-  <div>
+  <div v-if="reportOut.coverage?.coverage === 'quarter'">
     <span class="mr-2">
       {{ quarter }}
     </span>
     <span class="text-sm text-muted"> ({{ dateRangeLabel }}) </span>
+  </div>
+  <div v-else-if="reportOut.coverage?.coverage === 'month'">
+    <span class="mr-2">
+      {{ `${reportOut.coverage.month} ${reportOut.coverage.year}` }}
+    </span>
   </div>
 </template>
 
