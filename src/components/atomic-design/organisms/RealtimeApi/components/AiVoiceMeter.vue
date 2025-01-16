@@ -31,7 +31,7 @@ function animateSoundMeters() {
         serverCtx = serverCtx || serverCanvas.value.getContext('2d')
         if (serverCtx) {
           serverCtx.clearRect(0, 0, serverCanvas.value.width, serverCanvas.value.height)
-          const result = props.realtimeApi.wavStreamPlayer.analyser
+          const result = props.realtimeApi?.wavStreamPlayer?.analyser
             ? props.realtimeApi.wavStreamPlayer.getFrequencies('voice')
             : { values: new Float32Array([0]) }
           WavRenderer.drawBars(

@@ -138,11 +138,6 @@ export default class RealTimeApi {
     // Connect to realtime API
     await client.connect()
 
-    client.sendUserMessageContent([{
-      type: 'input_text',
-      text: 'Hello!',
-    }])
-
     if (client.getTurnDetectionType() === 'server_vad') {
       await wavRecorder.record((data) => client.appendInputAudio(data.mono))
     }

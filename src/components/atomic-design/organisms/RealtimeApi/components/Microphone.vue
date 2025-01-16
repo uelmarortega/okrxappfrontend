@@ -49,7 +49,7 @@ function animateSoundMeters() {
   const render = () => {
     try {
       const points = normalizeArray(
-        (props.realtimeApi.wavRecorder.recording
+        (props.realtimeApi?.wavRecorder?.recording
           ? props.realtimeApi.wavRecorder.getFrequencies("voice")
           : { values: new Float32Array([0]) }
         ).values,
