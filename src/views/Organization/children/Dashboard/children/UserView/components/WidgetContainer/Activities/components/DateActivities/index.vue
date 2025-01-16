@@ -289,7 +289,7 @@ function fetch() {
 
 
   const params = {
-    eager_loads: ['authScheduleUser', 'scheduleUsers.user.profile'],
+    eager_loads: ['authScheduleUser', 'scheduleUsers.user.profile', 'scheduleable.latestSession'],
     user_id: props.current_member?.user_id,
     date: view.value === 'today' ? format(scheduleStore().currentDate, 'yyyy-MM-dd') : undefined,
     date_range: view.value === 'month' ? {
