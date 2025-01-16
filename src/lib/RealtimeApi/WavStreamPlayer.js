@@ -157,4 +157,5 @@ export class WavStreamPlayer {
   }
 }
 
+// eslint-disable-next-line no-undef
 globalThis.WavStreamPlayer = WavStreamPlayer;
