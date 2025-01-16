@@ -81,7 +81,10 @@ export default <RouteRecordRaw[]>[
                     component: () =>
                       import(
                         '@/views/Organization/children/Huddles/children/Detail/children/Main/children/TaskPriorities/index.vue'
-                      )
+                      ),
+                    meta: {
+                      label: 'Task Priorities',
+                    },
                   },
                   {
                     path: 'power_moves',
@@ -89,7 +92,10 @@ export default <RouteRecordRaw[]>[
                     component: () =>
                       import(
                         '@/views/Organization/children/Huddles/children/Detail/children/Main/children/PowerMoves/index.vue'
-                      )
+                      ),
+                    meta: {
+                      label: 'Power Moves',
+                    },
                   },
                   {
                     path: 'kpis',
@@ -97,7 +103,10 @@ export default <RouteRecordRaw[]>[
                     component: () =>
                       import(
                         '@/views/Organization/children/Huddles/children/Detail/children/Main/children/Kpis/index.vue'
-                      )
+                      ),
+                    meta: {
+                      label: 'Key Performance Indicators',
+                    },
                   },
                   {
                     path: 'history',
@@ -121,7 +130,10 @@ export default <RouteRecordRaw[]>[
                     component: () =>
                       import(
                         '@/views/Organization/children/Huddles/children/Detail/children/Main/children/WeeklyPlanner/index.vue'
-                      )
+                      ),
+                    meta: {
+                      label: 'Weekly Planner',
+                    },
                   }
                 ]
               }
