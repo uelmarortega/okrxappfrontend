@@ -14,6 +14,7 @@ import { retrospectiveStore } from '../retrospective/retrospective'
 import { reportOutStore } from '../report_out/report_out'
 import useSessionPresence from '@/composables/pinia/Session/useSessionPresence'
 import { coachingLogStore } from '../macro/coaching_log'
+import axios from 'axios'
 
 export const sessionStore = defineStore('session', () => {
   const crud = useCrud({
@@ -79,10 +80,18 @@ export const sessionStore = defineStore('session', () => {
     })
   }
 
+  /**
+   * Fetch Session AI Usage
+   */
+  function fetchAiUsage(session_id: number) {
+    return axios.get(`${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/sessions/${session_id}/ai_usage`)
+  }
+
   return {
     ...crud,
     entries: crud.entries.value as Session[],
     listen,
+    fetchAiUsage,
     ...useSession(crud),
     ...useSessionPresence(),
   }
