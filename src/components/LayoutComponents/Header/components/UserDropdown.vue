@@ -45,7 +45,7 @@
           Manage Profile
         </router-link>
 
-        <button
+        <!-- <button
           class="flex items-center w-full px-4 py-2 text-left text-[14px] leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out"
           @click="changePassword()">
           <svg class="w-4 h-4 text-gray-600 dark:text-white mr-2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
@@ -54,7 +54,7 @@
               d="M7.418 17.861 1 20l2.139-6.418m4.279 4.279 10.7-10.7a3.027 3.027 0 0 0-2.14-5.165c-.802 0-1.571.319-2.139.886l-10.7 10.7m4.279 4.279-4.279-4.279m2.139 2.14 7.844-7.844m-1.426-2.853 4.279 4.279" />
           </svg>
           Change Password
-        </button>
+        </button> -->
       </div>
 
       <div class="mx-auto text-center p-3">
@@ -97,7 +97,12 @@ function profile() {
   })
 }
 
-function changePassword() { }
+// function changePassword() { 
+//   router.push({
+//     name: 'member.preferences',
+//     params: { member_id: auth.value?.user_id }
+//   })
+// }
 
 function switchOrganization() {
   Cookies.set('isSwitchingOrganization', 'true')
