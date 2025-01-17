@@ -61,6 +61,7 @@ const form: any = ref(
     coverage: {
       coverage: 'quarter',
       quarter: getQuarter(new Date()),
+      month: format(new Date(), 'MMMM'),
       year: getYear(new Date())
     },
 
