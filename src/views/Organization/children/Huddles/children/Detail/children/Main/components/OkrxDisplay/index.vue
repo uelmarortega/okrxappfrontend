@@ -6,7 +6,7 @@
         <FilterByOwnership :scoreboardsDisplay="huddle.scoreboards_display" :huddleId="huddle.huddle_id" />
       </div>
 
-      <div class="ml-auto px-4 z-20 relative flex items-center space-x-1">
+      <div class="ml-auto px-4 z-10 relative flex items-center space-x-1">
         <Create :huddle="huddle" />
         <button class="text-base py-1 px-2 bg-white rounded border hover:text-primary hover:border-primary"
           :class="{ 'border-primary text-primary': isOkrxDisplayExpand }" @click="expandOkrxDisplay"
