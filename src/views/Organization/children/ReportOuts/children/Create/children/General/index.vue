@@ -98,7 +98,7 @@ const monthOptions = Array.from({ length: 12 }, (_, i) => {
 })
 
 const yearIntervalOptions = eachYearOfInterval({
-  start: subYears(new Date(), 1),
+  start: subYears(new Date(), 4),
   end: addYears(new Date(), 4)
 }).map((interval) => {
   return { label: format(interval, 'y'), value: format(interval, 'y') }
