@@ -26,6 +26,9 @@
           <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base" style="width: 300px">
             Action
           </th>
+          <th v-if="hasAbilityToFetchCost" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base" style="width: 300px">
+            Cost
+          </th>
         </tr>
       </template>
       <template v-slot:body="row">
@@ -74,6 +77,9 @@
             </div>
           </div>
         </td>
+        <td v-if="hasAbilityToFetchCost" class="border-r border-b text-base py-2 px-4 text-center">
+          <Cost :session="row" />
+        </td>
       </template>
     </Table>
 
@@ -93,7 +99,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed, type PropType } from 'vue';
+import { ref, computed, type PropType, onMounted } from 'vue';
 import { format, parseISO } from 'date-fns'
 import { useRouter } from 'vue-router'
 
@@ -116,6 +122,7 @@ import Status from './components/Status.vue'
 import Attendance from './components/Attendance/index.vue'
 import RecorderStatus from './components/RecorderStatus.vue'
 import Action from './components/Action.vue'
+import Cost from './components/Cost.vue';
 
 const props = defineProps({
   oneOnOne: {
@@ -128,6 +135,7 @@ const router = useRouter()
 const table = ref<InstanceType<typeof Table>>()
 const noData = ref(false)
 const initialSelection = ref('all')
+const hasAbilityToFetchCost = ref(false)
 
 const selections = [
   { label: 'All', value: 'all' },
@@ -175,5 +183,10 @@ function exportSession(session: any) {
     window.open(newRouteUrl, '_blank');
   }, 500);
 }
+
+onMounted(() => {
+  // @ts-ignore
+  hasAbilityToFetchCost.value = window.hasAbilityToFetchCost
+})
 
 </script>
