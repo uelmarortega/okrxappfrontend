@@ -10,8 +10,11 @@
         height: `${props.size}px`,
         fontSize: `${props.size / 2.5}px`
       }">
-      <div v-if="user && user.profile" class="absolute-center font-semibold uppercase">
-        {{ user.profile?.initials }}
+      <div v-if="user.profile" class="absolute-center font-semibold uppercase">
+        <span v-if="!user.is_dummy">
+          {{ user.profile?.initials }}
+        </span>
+        <Fa v-else :icon="['fas', 'user-magnifying-glass']" />
       </div>
     </div>
 
