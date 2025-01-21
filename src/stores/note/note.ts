@@ -5,6 +5,7 @@ import { defineStore } from 'pinia'
 import { authStore } from '../auth'
 import useKeepNoteWidget from '@/composables/pinia/Note/useKeepNoteWidget'
 import type { Note } from '@/types/Note/Note'
+import { userStore } from '../user'
 
 export const noteStore = defineStore('note', () => {
   const crud = useCrud({
@@ -12,7 +13,12 @@ export const noteStore = defineStore('note', () => {
       identifier: 'note_id',
       path: 'notes'
     },
-    allowComplexProps: ['huddle','session','win_win_report']
+    allowComplexProps: ['huddle', 'session', 'win_win_report'],
+    seedRelatedModels: (data) => {
+      if (data.creator) {
+        userStore().insert(data.creator)
+      }
+    }
   })
 
   /**

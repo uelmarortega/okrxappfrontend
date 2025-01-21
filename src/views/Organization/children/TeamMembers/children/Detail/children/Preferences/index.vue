@@ -28,8 +28,7 @@
         </div>
       </div>
 
-      <!-- UPDATE PASSWORD -->
-      <PasswordChange :profile="current_member?.profile" />
+      <!-- <PasswordChange :profile="current_member?.profile" /> -->
 
       <!-- DEACTIVATE ACCOUNT -->
       <DeactivateAccount class="mt-5" :current_member="current_member" />
@@ -42,7 +41,7 @@ import { ref, onMounted } from 'vue'
 
 //components
 import FormInput from '../../components/FormInput.vue'
-import PasswordChange from './children/PasswordChange.vue'
+// import PasswordChange from './children/PasswordChange.vue'
 import DeactivateAccount from './children/DeactivateAccount.vue'
 
 const props = defineProps({

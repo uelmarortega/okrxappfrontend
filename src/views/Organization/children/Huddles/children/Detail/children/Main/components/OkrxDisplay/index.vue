@@ -3,71 +3,60 @@
     <div class="flex items-center">
       <div class="py-3 px-4">
         <div class="mb-1">OKRx Scoreboards</div>
-        <FilterByOwnership :scoreboardsDisplay="huddle.scoreboards_display" :huddleId="huddle.huddle_id"/>
+        <FilterByOwnership :scoreboardsDisplay="huddle.scoreboards_display" :huddleId="huddle.huddle_id" />
       </div>
 
-      <div class="ml-auto px-4 z-20 relative">
+      <div class="ml-auto px-4 z-10 relative flex items-center space-x-1">
         <Create :huddle="huddle" />
+        <button class="text-base py-1 px-2 bg-white rounded border hover:text-primary hover:border-primary"
+          :class="{ 'border-primary text-primary': isOkrxDisplayExpand }" @click="expandOkrxDisplay"
+          v-tippy="`${isOkrxDisplayExpand ? 'Collapse' : 'Expand'} Scoreboard`">
+          <Fa :icon="['fal', 'arrow-right-to-line']" v-if="!isOkrxDisplayExpand" />
+          <Fa :icon="['fal', 'arrow-left-to-line']" v-else />
+        </button>
       </div>
-     
+
     </div>
-  
+
     <div class="p-4" v-if="displayReferenceScoreboards">
       <div>
         <span class="text-sm"> Reference Scoreboards </span>
       </div>
-      <OkrxDisplays
-        class="mt-3"
-        :okrxDisplayableId="huddle.huddle_id"
-        okrxDisplayableType="huddle"
-        :okrxDisplayType="OkrxDisplayType.Reference"
-      />
+      <OkrxDisplays class="mt-3" :okrxDisplayableId="huddle.huddle_id" okrxDisplayableType="huddle"
+        :okrxDisplayType="OkrxDisplayType.Reference" />
     </div>
-    
+
     <div class="border-t p-4" v-if="displaySubTeamReferenceScoreboards">
       <div>
         <span class="text-sm"> Sub-Team Reference Scoreboards </span>
       </div>
-      <OkrxDisplays
-        class="mt-3"
-        :okrxDisplayableId="huddle.huddle_id"
-        okrxDisplayableType="huddle"
-        :okrxDisplayType="OkrxDisplayType.SubTeamReference"
-        :ownerId="sessionStore().meta?.current_user_id"
-      />
+      <OkrxDisplays class="mt-3" :okrxDisplayableId="huddle.huddle_id" okrxDisplayableType="huddle"
+        :okrxDisplayType="OkrxDisplayType.SubTeamReference" :ownerId="sessionStore().meta?.current_user_id" />
     </div>
 
     <div class="border-t p-4" v-if="displayTeamScoreboards">
       <div>
         <span class="text-sm"> Team Scoreboards </span>
       </div>
-      <OkrxDisplays
-        class="mt-3"
-        :okrxDisplayableId="huddle.huddle_id"
-        okrxDisplayableType="huddle"
-        :okrxDisplayType="OkrxDisplayType.Team"
-      />
+      <OkrxDisplays class="mt-3" :okrxDisplayableId="huddle.huddle_id" okrxDisplayableType="huddle"
+        :okrxDisplayType="OkrxDisplayType.Team" />
     </div>
 
-    <SubTeamScoreboards :ownerId="sessionStore().meta?.current_user_id" :huddle-id="huddle.huddle_id" v-if="displayTeamScoreboards"/> 
-    
+    <SubTeamScoreboards :ownerId="sessionStore().meta?.current_user_id" :huddle-id="huddle.huddle_id"
+      v-if="displayTeamScoreboards" />
+
     <div class="border-t p-4" v-if="displayIndividualScoreboards">
       <div>
         <span class="text-sm"> Individual Scoreboards </span>
       </div>
-      <OkrxDisplays
-        class="mt-3"
-        :okrxDisplayableId="huddle.huddle_id"
-        okrxDisplayableType="huddle"
-        :okrxDisplayType="OkrxDisplayType.User"
-        :ownerId="sessionStore().meta?.current_user_id"
-      />
+      <OkrxDisplays class="mt-3" :okrxDisplayableId="huddle.huddle_id" okrxDisplayableType="huddle"
+        :okrxDisplayType="OkrxDisplayType.User" :ownerId="sessionStore().meta?.current_user_id" />
     </div>
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import  {type PropType, computed } from 'vue';
+import { type PropType, computed } from 'vue';
 
 // enum
 import OkrxDisplayType from '@/enum/modules/okrx/OkrxDisplayType'
@@ -85,15 +74,21 @@ import OkrxDisplays from '@/components/atomic-design/molecules/Okrx/OkrxDisplays
 import Create from './components/Create/index.vue'
 import SubTeamScoreboards from './components/SubTeamScoreboards.vue'
 import FilterByOwnership from './components/FilterByOwnership.vue'
+
 //types
 import HuddleScoreboardsDisplay from '@/enum/modules/huddle/HuddleScoreboardsDisplay'
 
-const props  = defineProps({
+const props = defineProps({
   huddle: {
     type: Object as PropType<Huddle>,
     required: true
+  },
+  isOkrxDisplayExpand: {
+    type: Boolean
   }
 })
+
+const emits = defineEmits(['expandOkrxDisplay'])
 
 const displayReferenceScoreboards = computed(() => {
   return props.huddle.scoreboards_display.includes(HuddleScoreboardsDisplay.ReferenceGoals)
@@ -110,5 +105,9 @@ const displayTeamScoreboards = computed(() => {
 const displayIndividualScoreboards = computed(() => {
   return props.huddle.scoreboards_display.includes(HuddleScoreboardsDisplay.Individual)
 })
+
+function expandOkrxDisplay() {
+  emits('expandOkrxDisplay')
+}
 
 </script>
