@@ -1,5 +1,5 @@
 <template>
-  <Dropdown align="right" width="[350px]" style="z-index: 20">
+  <Dropdown align="right" width="[350px]" style="z-index: 25">
     <template #trigger>
       <span class="inline-flex rounded-md">
         <button type="button"
