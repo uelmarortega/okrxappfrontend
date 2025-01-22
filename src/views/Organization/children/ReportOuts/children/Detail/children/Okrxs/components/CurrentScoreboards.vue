@@ -9,7 +9,7 @@
       </div>
       <div class="flex border rounded ml-auto mr-3">
         <div class="border-r px-2">
-          Q{{ quarter }}
+          {{ reportOut.coverage.coverage === 'quarter' ? `Q${quarter}` : reportOut.coverage.month }}
         </div>
         <div class="px-2">
           {{ year }}
@@ -27,7 +27,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { computed, ref, watch, type PropType } from 'vue';
-import { endOfQuarter, format, getQuarter, setQuarter, startOfQuarter } from 'date-fns';
+import { endOfMonth, endOfQuarter, format, getQuarter, setQuarter, startOfQuarter } from 'date-fns';
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 
 // types
@@ -93,10 +93,22 @@ const startDate = computed(() => {
       date.setFullYear(props.reportOut.coverage?.year)
       date = setQuarter(date, props.reportOut.coverage?.quarter)
       return startOfQuarter(date)
+    case 'month':
+      var coverage_month = new Date(`${props.reportOut.coverage.month} 1, ${props.reportOut.coverage.year}`)
+      return coverage_month
   }
   return new Date
 })
-const endDate = computed(() => endOfQuarter(startDate.value || new Date))
+
+const endDate = computed(() => {
+  switch (props.reportOut.coverage?.coverage) {
+    case 'quarter':
+      return endOfQuarter(startDate.value)
+    case 'month':
+      return endOfMonth(startDate.value)
+  }
+  return new Date
+})
 
 // methods
 function stateFilter(okrx: Okrx) {
