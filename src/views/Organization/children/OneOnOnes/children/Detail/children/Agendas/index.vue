@@ -1,6 +1,11 @@
 <template>
   <div class="p-4 pb-[150px]">
     <div class="container" v-if="session">
+      <div class="mb-5">
+        <div class="text-lg font-semibold">Agenda</div>
+        <Timer macro="agendas" />
+      </div>
+
       <div v-if="!isLoading">
         <v1 v-if="showOldVersion" :oneOnOne="oneOnOne" :session="session" />
         <v2 v-else :oneOnOne="oneOnOne" :session="session" />
@@ -34,6 +39,7 @@ import type { Session } from '@/types/Session/Session'
 
 // common components
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
+import Timer from '../../components/Timer.vue'
 
 // relative components
 import CreateSession from '../../components/CreateSession.vue'

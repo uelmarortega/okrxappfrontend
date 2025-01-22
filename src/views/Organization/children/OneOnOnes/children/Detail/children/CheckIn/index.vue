@@ -5,12 +5,15 @@
   >
     <div class="container" v-if="session">
       <div class="mb-5 flex">
-        <div
-          :class="
-            route.name == 'one_on_one.ai_powered.insights' ? 'text-md' : 'text-lg font-semibold'
-          "
-        >
-          Team Member Check-in
+        <div class="flex flex-col">
+          <div
+            :class="
+              route.name == 'one_on_one.ai_powered.insights' ? 'text-md' : 'text-lg font-semibold'
+            "
+          >
+            Team Member Check-in
+          </div>
+          <Timer macro="check_in" />
         </div>
         <div class="ml-auto">
           <AICoachBtn :session="session" :authOneOnOneUser="authOneOnOneUser" />
@@ -84,6 +87,7 @@ import TopChallenges from './components/TopChallenges/index.vue'
 import WordBarometerCoaching from './components/Coaching/WordBarometerCoaching.vue'
 import AICoachBtn from './components/AICoachBtn.vue'
 import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
+import Timer from '../../components/Timer.vue'
 
 const props = defineProps({
   oneOnOne: {

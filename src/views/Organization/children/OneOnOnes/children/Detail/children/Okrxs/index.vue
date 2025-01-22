@@ -1,8 +1,11 @@
 <template>
   <div v-if="memberOneOnOneUser" class="p-4 pb-[200px]">
-    <div class="mb-3 flex items-center">
-      <div :class="route.name == 'one_on_one.ai_powered.insights' ? 'text-md' : 'text-lg font-semibold'">
-        OKRx Scoreboards
+    <div class="mb-3 flex items-center justify-between">
+      <div class="flex flex-col">
+        <div :class="route.name == 'one_on_one.ai_powered.insights' ? 'text-md' : 'text-lg font-semibold'">
+          OKRx Scoreboards
+        </div>
+        <Timer macro="okrxs"/>
       </div>
       <div class="ml-3">
         <Button size="sm" variant="primary" @click="create">
@@ -32,6 +35,7 @@ import type { Session } from '@/types/Session/Session';
 // common components
 import Brainstorm from '@/components/atomic-design/molecules/Okrx/Brainstorm/index.vue'
 import Button from '@/components/atomic-design/atoms/Button.vue'
+import Timer from '../../components/Timer.vue'
 
 const props = defineProps({
   oneOnOne: {

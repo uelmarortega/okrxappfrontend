@@ -15,6 +15,7 @@ import { computed, watch } from 'vue'
 
 // enums
 import TimerType from '@/enum/modules/timer/TimerType'
+import TimerPurpose from '@/enum/modules/timer/TimerPurpose'
 
 // composables
 import useTimer from '@/composables/utils/Timer/useTimer'
@@ -30,6 +31,7 @@ const timer = computed(() =>
     (i) =>
       i.timerable_id == session.value?.session_id &&
       i.timerable_type == 'session' &&
+      i.purpose === TimerPurpose.Default &&
       i.type == TimerType.Stopwatch
   )
 )

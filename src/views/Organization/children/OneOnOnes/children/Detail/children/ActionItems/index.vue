@@ -1,7 +1,10 @@
 <template>
   <div class="p-4">
     <div class="container" v-if="session">
-      <div class="text-lg font-semibold mb-5">Action Items</div>
+      <div class="mb-5">
+        <div class="text-lg font-semibold">Action Items</div>
+        <Timer macro="action_items"/>
+      </div>
 
       <div v-if="!isLoading">
         <Draggable class="relative" :list="actionItems" @sorted="handleSorted" :group="'xfactors'" handleButtonTop="5px"
@@ -51,6 +54,7 @@ import CreateSession from '../../components/CreateSession.vue'
 import CreateActionItem from './components/Create.vue'
 import VActionItem from './components/ActionItem/index.vue'
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
+import Timer from '../../components/Timer.vue'
 
 const props = defineProps({
   oneOnOne: {
