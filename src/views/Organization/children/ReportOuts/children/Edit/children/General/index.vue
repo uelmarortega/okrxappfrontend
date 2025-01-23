@@ -13,17 +13,28 @@
         <label for="date_coverage" class="text-[.875rem] leading-normal text-gray-600 font-normal">
           Date Coverage
         </label>
-        <div class="flex w-1/4" id="date_coverage">
-          <select id="selects"
-            class="select-icon px-2 py-1 rounded-l-sm border-r-0 border-gray-300 text-gray-900 text-base block w-full no-focus no-focus-visible focus:ring-2 focus:ring-blue-300"
+        <div>
+          <RadioGroup v-model="coverage" :options="coverageOption" name="coverage" class="mt-1" />
+        </div>
+        <div class="flex w-1/3 space-x-1" id="date_coverage">
+          <select v-if="form.coverage.coverage === 'quarter'" id="quarter_coverage"
+            class="select-icon px-2 py-1 rounded-md border-gray-300 text-gray-900 text-base block w-full no-focus no-focus-visible focus:ring-2 focus:ring-blue-300"
             v-model="coverage_quarter">
             <option v-for="(quarter, index) in quarterOptions" :key="index" :value="quarter.value"
               :selected="quarter.value === form.coverage.quarter">
               {{ quarter.label }}
             </option>
           </select>
+          <select v-if="form.coverage.coverage === 'month'" id="month_coverage"
+            class="select-icon px-2 py-1 rounded-md border-gray-300 text-gray-900 text-base block w-full no-focus no-focus-visible focus:ring-2 focus:ring-blue-300"
+            v-model="coverage_month">
+            <option v-for="(month, index) in monthOptions" :key="index" :value="month.value"
+              :selected="month.value === form.coverage.month">
+              {{ month.label }}
+            </option>
+          </select>
           <select id="selects"
-            class="select-icon px-2 py-1 rounded-r-sm border border-gray-300 text-gray-900 text-base block w-full no-focus no-focus-visible focus:ring-2 focus:ring-blue-300"
+            class="select-icon px-2 py-1 rounded-md border border-gray-300 text-gray-900 text-base block w-full no-focus no-focus-visible focus:ring-2 focus:ring-blue-300"
             v-model="coverage_year">
             <option v-for="(year, index) in yearIntervalOptions" :key="index" :value="year.value"
               :selected="year.value === form.coverage.year">
@@ -59,6 +70,7 @@ import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import TimeSelect from '@/components/atomic-design/molecules/TimeSelect.vue'
 import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
 import IntegrationModal from '@/components/atomic-design/molecules/Schedule/IntegrationModal.vue'
+import RadioGroup from '@/components/atomic-design/molecules/RadioGroup.vue'
 
 //utils
 import { addHours, addYears, eachYearOfInterval, format, subYears } from 'date-fns'
@@ -86,6 +98,15 @@ const quarterOptions = [
   { label: 'Q4', value: 4 }
 ]
 
+const coverageOption = [
+  { text: 'Quarter', value: 'quarter' },
+  { text: 'Month', value: 'month' },
+]
+
+const monthOptions = Array.from({ length: 12 }, (_, i) => {
+  return { label: format(new Date(2000, i, 1), 'MMMM'), value: format(new Date(2000, i, 1), 'MMMM') }
+})
+
 const yearIntervalOptions = eachYearOfInterval({
   start: subYears(new Date(), 4),
   end: addYears(new Date(), 4)
@@ -97,12 +118,31 @@ const handleEditedName = useDebounceFn((name: string) => {
   updateReportOutDetails({ name }, 'Report Out Name Updated')
 }, 700)
 
+const coverage = computed({
+  get() {
+    return props.form.coverage.coverage
+  },
+  set(coverage: string) {
+    updateReportOutDetails({ coverage: { ...props.form.coverage, coverage } }, 'Report Out Coverage Updated')
+    props.form.coverage.coverage = coverage
+  }
+})
+
 const coverage_quarter = computed({
   get() {
     return props.form.coverage.quarter
   },
   set(quarter: string) {
-    updateReportOutDetails({ coverage: { ...props.form.coverage, quarter } }, 'Report Out Coverage Updated')
+    updateReportOutDetails({ coverage: { ...props.form.coverage, quarter } }, 'Report Out Coverage Quarter Updated')
+  }
+})
+
+const coverage_month = computed({
+  get() {
+    return props.form.coverage.month
+  },
+  set(month: string) {
+    updateReportOutDetails({ coverage: { ...props.form.coverage, month } }, 'Report Out Coverage Month Updated')
   }
 })
 
@@ -111,7 +151,7 @@ const coverage_year = computed({
     return props.form.coverage.year
   },
   set(year: string) {
-    updateReportOutDetails({ coverage: { ...props.form.coverage, year } }, 'Report Out Coverage Updated')
+    updateReportOutDetails({ coverage: { ...props.form.coverage, year } }, 'Report Out Coverage Year Updated')
   }
 })
 
