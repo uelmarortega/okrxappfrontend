@@ -16,8 +16,9 @@
           {{ oneOnOne.name }}
         </div>
 
-        <div class="ml-auto pr-[40px]" :class="{ hidden: route.name == 'one_on_one.export_preview' }">
+        <div class="ml-auto pr-[40px] flex" :class="{ hidden: route.name == 'one_on_one.export_preview' }">
           <SessionTimer />
+          <MacroTimer :session="currentSession"/>
         </div>
       </div>
       <!-- show in export preview route -->
@@ -151,6 +152,7 @@ import ExportMacro from './components/Export/Macros/index.vue'
 import NoteAndInsights from './components/NotesAndInsights/index.vue'
 import Button from '@/components/atomic-design/atoms/Button.vue'
 import SessionStatus from '@/enum/modules/session/SessionStatus'
+import MacroTimer from './components/MacroTimer.vue'
 
 // states
 const isLoaded = ref(false)

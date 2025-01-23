@@ -13,7 +13,6 @@
           >
             Team Member Check-in
           </div>
-          <Timer macro="check_in" />
         </div>
         <div class="ml-auto">
           <AICoachBtn :session="session" :authOneOnOneUser="authOneOnOneUser" />
@@ -87,7 +86,6 @@ import TopChallenges from './components/TopChallenges/index.vue'
 import WordBarometerCoaching from './components/Coaching/WordBarometerCoaching.vue'
 import AICoachBtn from './components/AICoachBtn.vue'
 import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
-import Timer from '../../components/Timer.vue'
 
 const props = defineProps({
   oneOnOne: {
