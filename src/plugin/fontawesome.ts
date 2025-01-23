@@ -263,9 +263,9 @@ import {
   faBolt as faBoltSolid,
   faEye as faEyeSolid,
   faA as faASolid,
-  faArrowsRetweet as faArrowsRetweetSolid,
   faArrowRightToLine as faArrowRightToLineSolid,
-  faArrowLeftToLine as faArrowLeftToLineSolid
+  faArrowLeftToLine as faArrowLeftToLineSolid,
+  faArrowsRetweet as faArrowsRetweetSolid,
 } from '@fortawesome/pro-solid-svg-icons'
 
 import {
@@ -552,11 +552,11 @@ library.add(
   faTableList,
   faEyeSolid,
   faASolid,
-  faArrowsRetweetSolid,
   faArrowRightToLine,
   faArrowRightToLineSolid,
   faArrowLeftToLine,
   faArrowLeftToLineSolid,
+  faArrowsRetweetSolid
 )
 
 export default {
