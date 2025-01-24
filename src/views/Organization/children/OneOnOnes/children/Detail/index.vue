@@ -3,13 +3,11 @@
     <div class="border-b bg-white flex items-center my-[0.03rem]">
       <div class="flex-1 flex items-center">
         <!-- regular routing -->
-        <router-link v-if="route.name !== 'one_on_one.export_preview'"
-          v-permission="'1:1 Meetings.view-all|1:1 Meetings.view-own'" :to="{ name: 'one-on-ones' }"
-          v-tippy="'Back to 1:1 Meetings'"
-          class="whitespace-nowrap p-2 rounded text-white bg-blue-600 ml-3 font-medium hover:bg-blue-700">
+        <router-link v-if="route.name !== 'one_on_one.export_preview'" :to="{ name: 'one_on_one.overview' }"
+          v-tippy="'Back to 1:1 Overview'"
+          class="whitespace-nowrap rounded text-gray-500 ml-3 font-medium hover:text-gray-900">
           <div class="flex items-center space-x-1">
             <Fa :icon="['fal', 'chevron-left']" />
-            <OneOnOneIcon class="white w-[14px] mr-1" />
           </div>
         </router-link>
 
@@ -149,7 +147,6 @@ import UnableToAccessPage from '@/components/atomic-design/atoms/UnableToAccessP
 import SessionRecorderModal from '@/components/atomic-design/organisms/RecorderModal/index.vue'
 import LottieAnimation from '@/components/atomic-design/atoms/LottieAnimation.vue'
 import Copilot from '@/components/atomic-design/organisms/Copilot/index.vue'
-import OneOnOneIcon from '@/components/atomic-design/molecules/icons/sidebar/1-on-1.vue'
 
 // relative components
 import Macros from './components/Macros/index.vue'
