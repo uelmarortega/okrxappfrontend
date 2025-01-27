@@ -15,7 +15,8 @@
       <LineInput :form="form" field="action" placeholder="Verb (e.g. deliver)" />
       <div class="flex items-center">
         <div class="border-r relative">
-          <LineInput :form="form" field="target_value" :inputClass="`!${targetValueInputLeftPadding}`" placeholder="Quantity (e.g. 5)" />
+          <LineInput :form="form" field="target_value" :inputClass="`!${targetValueInputLeftPadding}`"
+            placeholder="Quantity (e.g. 5)" />
 
           <div v-if="form.frequency != null" class="absolute top-[17px]">
             <Dropdown align="left">
@@ -26,7 +27,9 @@
               </template>
 
               <template #content>
-                <div @click="form.operator = operator.value" class="cursor-pointer hover:bg-gray-100 p-1" :class="index < operators.length - 1 ? 'border-b' : ''" v-for="(operator, index) in operators" :key="operator.value">
+                <div @click="form.operator = operator.value" class="cursor-pointer hover:bg-gray-100 p-1"
+                  :class="index < operators.length - 1 ? 'border-b' : ''" v-for="(operator, index) in operators"
+                  :key="operator.value">
                   {{ operator.name }}
                 </div>
               </template>
@@ -77,8 +80,6 @@
       </tr>
     </table>
 
-    <Checkbox v-if="isChanged" v-model="form.do_not_reset_waypoints" :value="true" label="Do not reset waypoints" />
-
     <div class="mt-3 text-right">
       <Button :disabled="form.busy || okrx.status === Status.Retired" @click="submit" size="md" variant="primary">
         <Spinner v-if="form.busy" class="inline-block mr-2" />
@@ -90,7 +91,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { type PropType, ref, onMounted, computed, watch } from 'vue'
-import { Radio, Spinner, Checkbox } from 'flowbite-vue'
+import { Radio, Spinner } from 'flowbite-vue'
 
 // types
 import type { Okrx } from '@/types/Okrx/Okrx'
@@ -163,7 +164,7 @@ const measurementTypes = computed(() => [
 ])
 const targetValueInputLeftPadding = computed(() => {
   if (form.value.frequency != null) {
-    switch(form.value.operator) {
+    switch (form.value.operator) {
       case Enum.Okrx.Operator.Equal:
         return 'pl-[83px]'
       case Enum.Okrx.Operator.GreaterThan:
@@ -178,13 +179,6 @@ const targetValueInputLeftPadding = computed(() => {
   }
   return ''
 })
-const isChanged = computed(() => {
-  return (
-    form.value.start_date != form.value.originalData.start_date ||
-    form.value.end_date != form.value.originalData.end_date ||
-    form.value.target_value != form.value.originalData.target_value
-  )
-})
 
 watch(
   () => form.value.frequency,
@@ -192,7 +186,7 @@ watch(
     if (frequency === null) {
       form.value.current_value = 0
     }
-  } 
+  }
 )
 
 // methods
@@ -211,15 +205,18 @@ onMounted(() => {
 </script>
 <style lang="scss">
 .\!pl-\[83px\] {
-  padding-left: 83px!important;
+  padding-left: 83px !important;
 }
+
 .\!pl-\[103px\] {
-  padding-left: 103px!important;
+  padding-left: 103px !important;
 }
+
 .\!pl-\[165px\] {
-  padding-left: 165px!important;
+  padding-left: 165px !important;
 }
+
 .\!pl-\[148px\] {
-  padding-left: 148px!important;
+  padding-left: 148px !important;
 }
 </style>

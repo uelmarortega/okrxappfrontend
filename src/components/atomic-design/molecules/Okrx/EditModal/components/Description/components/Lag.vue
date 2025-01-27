@@ -107,7 +107,11 @@
       </tr>
     </table>
 
-    <Checkbox v-if="isChanged" v-model="form.do_not_reset_waypoints" :value="true" label="Do not reset waypoints" />
+    <Alert v-if="isSubjectForWaypointReset" icon type="warning" class="rounded-md">
+      Changes to the Key Result (Y values, Start/End Dates) will reset your waypoints. You can opt to not reset the waypoints by checking the checkbox.
+
+      <Checkbox class="mt-3" v-model="form.maintain_waypoints" :value="true" label="Maintain Waypoints" />
+    </Alert>
 
     <div class="mt-3 text-right">
       <Button :disabled="form.busy || okrx.status === Status.Retired" @click="submit" size="md" variant="primary">
@@ -120,7 +124,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { type PropType, ref, onMounted, computed, watch } from 'vue'
-import { Radio, Spinner } from 'flowbite-vue'
+import { Radio, Spinner, Alert } from 'flowbite-vue'
 
 // common components
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
@@ -166,7 +170,7 @@ const form = ref<Form>(
     end_date: null,
     frequency: null,
     scoreboard_type: null,
-    do_not_reset_waypoints: false,
+    maintain_waypoints: false,
     eager_loads: ['okrxWaypoints']
   })
 )
@@ -178,7 +182,7 @@ const measurementTypes = computed(() => [
   { text: 'Amount ($)', value: 'amount' }
 ])
 
-const isChanged = computed(() => {
+const isSubjectForWaypointReset = computed(() => {
   return (
     form.value.start_date != form.value.originalData.start_date ||
     form.value.end_date != form.value.originalData.end_date ||
