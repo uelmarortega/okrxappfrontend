@@ -107,6 +107,8 @@
       </tr>
     </table>
 
+    <Checkbox v-if="isChanged" v-model="form.do_not_reset_waypoints" :value="true" label="Do not reset waypoints" />
+
     <div class="mt-3 text-right">
       <Button :disabled="form.busy || okrx.status === Status.Retired" @click="submit" size="md" variant="primary">
         <Spinner v-if="form.busy" class="inline-block mr-2" />
@@ -124,6 +126,7 @@ import { Radio, Spinner } from 'flowbite-vue'
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import LineInput from '@/components/atomic-design/molecules/Inputs/LineInput.vue'
 import Button from '@/components/atomic-design/atoms/Button.vue'
+import { Checkbox } from 'flowbite-vue'
 
 // types
 import type { Okrx } from '@/types/Okrx/Okrx'
@@ -163,6 +166,7 @@ const form = ref<Form>(
     end_date: null,
     frequency: null,
     scoreboard_type: null,
+    do_not_reset_waypoints: false,
     eager_loads: ['okrxWaypoints']
   })
 )
@@ -173,6 +177,14 @@ const measurementTypes = computed(() => [
   { text: 'Percentage (%)', value: 'percent' },
   { text: 'Amount ($)', value: 'amount' }
 ])
+
+const isChanged = computed(() => {
+  return (
+    form.value.start_date != form.value.originalData.start_date ||
+    form.value.end_date != form.value.originalData.end_date ||
+    form.value.target_value != form.value.originalData.target_value
+  )
+})
 
 // methods
 function submit() {

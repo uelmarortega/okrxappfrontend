@@ -77,6 +77,8 @@
       </tr>
     </table>
 
+    <Checkbox v-if="isChanged" v-model="form.do_not_reset_waypoints" :value="true" label="Do not reset waypoints" />
+
     <div class="mt-3 text-right">
       <Button :disabled="form.busy || okrx.status === Status.Retired" @click="submit" size="md" variant="primary">
         <Spinner v-if="form.busy" class="inline-block mr-2" />
@@ -88,7 +90,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { type PropType, ref, onMounted, computed, watch } from 'vue'
-import { Radio, Spinner } from 'flowbite-vue'
+import { Radio, Spinner, Checkbox } from 'flowbite-vue'
 
 // types
 import type { Okrx } from '@/types/Okrx/Okrx'
@@ -175,6 +177,13 @@ const targetValueInputLeftPadding = computed(() => {
     }
   }
   return ''
+})
+const isChanged = computed(() => {
+  return (
+    form.value.start_date != form.value.originalData.start_date ||
+    form.value.end_date != form.value.originalData.end_date ||
+    form.value.target_value != form.value.originalData.target_value
+  )
 })
 
 watch(
