@@ -109,9 +109,9 @@ function pauseTimer(timer: Timer) {
 
 watch(
   () => props.session?.status,
-  async (status) => {
+  (status) => {
     if (status === SessionStatus.InProgress) {
-      await startTimer()
+      startTimer()
     }
   }
 )
@@ -119,12 +119,10 @@ watch(
 watch(
   () => route.name,
   (newValue, oldValue) => {
-    console.log('route name new:', newValue)
     // start the timer of the current macro
     startTimer()
     
     // pause the timer of the last macro
-    console.log('route name old:', oldValue)
     const prevRouteTimer = timerStore().entries.find(
       (timer) =>
         timer.timerable_id == props.session?.session_id &&
