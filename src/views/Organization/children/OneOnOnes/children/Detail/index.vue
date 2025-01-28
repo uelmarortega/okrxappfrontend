@@ -18,7 +18,7 @@
 
         <div class="ml-auto pr-[40px] flex" :class="{ hidden: route.name == 'one_on_one.export_preview' }">
           <SessionTimer />
-          <MacroTimer :session="currentSession"/>
+          <MacroTimer :session="currentSession" :oneOnOne="oneOnOne" />
         </div>
       </div>
       <!-- show in export preview route -->
@@ -218,7 +218,8 @@ async function fetch() {
         'oneOnOneUsers.user.profile',
         'oneOnOneUsers.user.employmentProfile.resultsCoach',
         'videoRoom',
-        'latestSession'
+        'latestSession',
+        'macros'
       ]
     })
     .then(() => {

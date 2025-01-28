@@ -1,7 +1,7 @@
 <template>
-  <div class="flex items-center" v-if="session && timerPurpose">
-    <div class="text-gray-400 mr-3 font-semibold">{{ macroName }}</div>
-    <p v-if="timer" class="text-lg">
+  <div class="flex items-center" v-if="session && macro_details">
+    <div class="text-gray-400 mr-3 font-semibold">{{ macro_details.macro_name }}</div>
+    <p v-if="timer" class="text-lg" :class="text_color">
       {{ useTimer().getTimeRunString(timer) }}
     </p>
     <p v-else class="text-gray-400">
@@ -30,10 +30,15 @@ import { timerStore } from '@/stores/timer'
 // types
 import type { Session } from '@/types/Session/Session'
 import type { Timer } from '@/types/Timer/Timer'
+import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 
 const props = defineProps({
   session: {
     type: Object as PropType<Session>
+  },
+  oneOnOne: {
+    type: Object as PropType<OneOnOne>,
+    required: true
   }
 })
 
@@ -42,46 +47,64 @@ const macros = [
     route_name: 'one_on_one.check_in',
     timer_purpose: TimerPurpose.CheckIn,
     macro_name: 'Check-In',
+    default_timer_in_milliseconds: 300000,
   },
   {
     route_name: 'one_on_one.agendas',
     timer_purpose: TimerPurpose.Agenda,
     macro_name: 'Agenda',
+    default_timer_in_milliseconds: 300000,
   },
   {
     route_name: 'one_on_one.okrxs',
     timer_purpose: TimerPurpose.Okrx,
     macro_name: 'OKRx',
+    default_timer_in_milliseconds: 900000,
   },
   {
     route_name: 'one_on_one.action_items',
     timer_purpose: TimerPurpose.ActionItem,
     macro_name: 'Action Item',
+    default_timer_in_milliseconds: 300000,
   },
 ]
 
 const route = useRoute()
-const timerPurpose = computed(() => macros.find(macro => macro.route_name === route.name)?.timer_purpose)
-const macroName = computed(() => macros.find(macro => macro.route_name === route.name)?.macro_name)
+const macro_details = computed(() => macros.find(macro => macro.route_name === route.name))
 
 const timer = computed(() =>
   timerStore().entries.find(
     (i) =>
       i.timerable_id == props.session?.session_id &&
       i.timerable_type == 'session' &&
-      i.purpose === timerPurpose.value &&
+      i.purpose === macro_details.value?.timer_purpose &&
       i.type == TimerType.Stopwatch
   )
 )
 
+const text_color = computed(() => {
+  if (!timer.value) return 'text-gray-800'
+
+  const progress = (useTimer().getTotalTimeRun(timer.value) / timer.value.allocated_time) * 100
+
+  if (progress > 100) {
+    return 'text-red-500'
+  } else if (progress >= 80) {
+    return 'text-yellow-300'
+  } else {
+    return 'text-gray-800'
+  }
+})
+
 function startTimer() {
-  if (props.session && props.session.status === SessionStatus.InProgress && timerPurpose.value) {
+  if (props.session && props.session.status === SessionStatus.InProgress && macro_details.value?.timer_purpose) {
     const form = new Form({
       timerable_id: props.session.session_id,
       timerable_type: 'session',
 
       type: TimerType.Stopwatch,
-      purpose: timerPurpose.value,
+      purpose: macro_details.value.timer_purpose,
+      allocated_time: allocated_time(),
       status: TimerStatus.InProgress,
 
       start_timestamp: new Date().getTime(),
@@ -107,6 +130,16 @@ function pauseTimer(timer: Timer) {
   }
 }
 
+function allocated_time() {
+  if (!timer.value) return null
+
+  if (props.oneOnOne.macros?.meta?.default_timer_in_minutes) {
+    return props.oneOnOne.macros.meta.default_timer_in_minutes * 60 * 1000
+  } else {
+    return macro_details.value?.default_timer_in_milliseconds ?? null
+  }
+}
+
 watch(
   () => props.session?.status,
   (status) => {
@@ -118,19 +151,19 @@ watch(
 
 watch(
   () => route.name,
-  (newValue, oldValue) => {
+  (currentMacro, prevMacro) => {
     // start the timer of the current macro
     startTimer()
-    
+
     // pause the timer of the last macro
     const prevRouteTimer = timerStore().entries.find(
       (timer) =>
         timer.timerable_id == props.session?.session_id &&
         timer.timerable_type == 'session' &&
-        timer.purpose === macros.find(macro => macro.route_name === oldValue)?.timer_purpose &&
+        timer.purpose === macros.find(macro => macro.route_name === prevMacro)?.timer_purpose &&
         timer.type == TimerType.Stopwatch
     )
-    
+
     if (prevRouteTimer) {
       pauseTimer(prevRouteTimer)
     }

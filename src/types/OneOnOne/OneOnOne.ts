@@ -2,6 +2,7 @@ import type { Session } from '../Session/Session'
 import type { VideoRoom } from '../VideoRoom/VideoRoom'
 import type { Schedule } from '../Schedule/Schedule'
 import type { OneOnOneUser } from './OneOnOneUser'
+import type { Macro } from '../Macro/Macro'
 
 type OneOnOne = {
   one_on_one_id: number
@@ -18,6 +19,7 @@ type OneOnOne = {
   schedule?: Schedule
   todays_session: Session
   latest_session: Session
+  macros: Macro
 }
 
 export type { OneOnOne }
