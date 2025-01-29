@@ -18,7 +18,7 @@
 
         <div class="ml-auto pr-[40px] flex" :class="{ hidden: route.name == 'one_on_one.export_preview' }">
           <SessionTimer />
-          <MacroTimer :session="currentSession" :oneOnOne="oneOnOne" />
+          <MacroTimer :session="currentSession" />
         </div>
       </div>
       <!-- show in export preview route -->

@@ -30,38 +30,40 @@ import { timerStore } from '@/stores/timer'
 // types
 import type { Session } from '@/types/Session/Session'
 import type { Timer } from '@/types/Timer/Timer'
-import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
+import { macrosStore } from '@/stores/macro/macros'
+import type { Macro } from '@/types/Macro/Macro'
+import MacroName from '@/enum/modules/macro/MacroName'
 
 const props = defineProps({
   session: {
     type: Object as PropType<Session>
-  },
-  oneOnOne: {
-    type: Object as PropType<OneOnOne>,
-    required: true
   }
 })
 
 const macros = [
   {
+    macro: MacroName.checkin,
     route_name: 'one_on_one.check_in',
     timer_purpose: TimerPurpose.CheckIn,
     macro_name: 'Check-In',
     default_timer_in_milliseconds: 300000,
   },
   {
+    macro: MacroName.agenda,
     route_name: 'one_on_one.agendas',
     timer_purpose: TimerPurpose.Agenda,
     macro_name: 'Agenda',
     default_timer_in_milliseconds: 300000,
   },
   {
+    macro: MacroName.scoreboards,
     route_name: 'one_on_one.okrxs',
     timer_purpose: TimerPurpose.Okrx,
     macro_name: 'OKRx',
     default_timer_in_milliseconds: 900000,
   },
   {
+    macro: MacroName.action_items,
     route_name: 'one_on_one.action_items',
     timer_purpose: TimerPurpose.ActionItem,
     macro_name: 'Action Item',
@@ -94,6 +96,14 @@ const text_color = computed(() => {
   } else {
     return 'text-gray-800'
   }
+})
+
+const macro = computed(() => {
+  if (!macro_details.value) return null
+
+  return macrosStore().entries.find((macro: Macro) => {
+    return macro_details.value ? macro.name === macro_details.value.macro : null
+  })    
 })
 
 function startTimer() {
@@ -133,8 +143,8 @@ function pauseTimer(timer: Timer) {
 function allocated_time() {
   if (!timer.value) return null
 
-  if (props.oneOnOne.macros?.meta?.default_timer_in_minutes) {
-    return props.oneOnOne.macros.meta.default_timer_in_minutes * 60 * 1000
+  if (macro.value) {
+    return macro.value.meta.default_timer_in_minutes * 60 * 1000
   } else {
     return macro_details.value?.default_timer_in_milliseconds ?? null
   }

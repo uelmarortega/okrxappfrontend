@@ -44,6 +44,16 @@ menuItems.value = [
       'frequency_days'
     ]
   },
+  {
+    name: 'Macro',
+    link: 'one_on_ones.create.macro_timer',
+    fields: [
+      'macro.checkin.default_timer_in_minutes',
+      'macro.agenda.default_timer_in_minutes',
+      'macro.scoreboards.default_timer_in_minutes',
+      'macro.action_items.default_timer_in_minutes',
+    ]
+  },
   /**
    * Disabling macros settings for now.
    */
