@@ -1,5 +1,5 @@
 <template>
-  <Modal ref="modal" style="z-index: 20;">
+  <Modal ref="modal" style="z-index: 30;">
     <div class="w-[1150px] bg-white rounded">
       <div class="flex items-center border-b px-4 py-4">
         <TaskType :taskPriority="taskPriority" class="mr-1" />
