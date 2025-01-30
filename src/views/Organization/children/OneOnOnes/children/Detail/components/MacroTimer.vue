@@ -108,22 +108,25 @@ const macro = computed(() => {
 
 function startTimer() {
   if (props.session && props.session.status === SessionStatus.InProgress && macro_details.value?.timer_purpose) {
+
     const form = new Form({
       timerable_id: props.session.session_id,
       timerable_type: 'session',
 
       type: TimerType.Stopwatch,
       purpose: macro_details.value.timer_purpose,
-      allocated_time: allocated_time(),
       status: TimerStatus.InProgress,
 
       start_timestamp: new Date().getTime(),
     })
 
     if (timer.value) {
-      timerStore().patch(timer.value.timer_id, form, null, true)
+      if (timer.value.status !== TimerStatus.InProgress) {
+        timerStore().patch(timer.value.timer_id, form)
+      }
     } else {
-      form.time_run_in_milliseconds = 0
+      form.allocated_time = macro.value ? macro.value.meta.default_timer_in_minutes * 60 * 1000 : macro_details.value?.default_timer_in_milliseconds ?? null
+
       timerStore().post(form)
     }
   }
@@ -137,16 +140,6 @@ function pauseTimer(timer: Timer) {
     })
 
     timerStore().patch(timer.timer_id, form, null, true)
-  }
-}
-
-function allocated_time() {
-  if (!timer.value) return null
-
-  if (macro.value) {
-    return macro.value.meta.default_timer_in_minutes * 60 * 1000
-  } else {
-    return macro_details.value?.default_timer_in_milliseconds ?? null
   }
 }
 
