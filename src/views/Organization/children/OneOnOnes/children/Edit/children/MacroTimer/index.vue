@@ -15,8 +15,8 @@
         </h1>
         <input type="number"
           class="h-[33.2px] sm:text-[13px] text-gray-900 border border-gray-300 rounded-md no-focus-visible focus:ring-2 focus:ring-blue-300 disabled:text-slate-400"
-          :value="props.form.macros.checkin.default_timer_in_minutes"
-          @input="updateTimer('checkin', ($event.target as HTMLInputElement).value)">
+          v-model="props.form.macros.checkin.default_timer_in_minutes"
+          @change="updateTimer('checkin', ($event.target as HTMLInputElement).value)">
       </div>
       <div class="flex items-center justify-between w-[410px]">
         <h1 class="font-medium text-[13px] text-gray-800 leading-normal">
@@ -27,8 +27,8 @@
         </h1>
         <input type="number"
           class="h-[33.2px] sm:text-[13px] text-gray-900 border border-gray-300 rounded-md no-focus-visible focus:ring-2 focus:ring-blue-300 disabled:text-slate-400"
-          :value="form.macros.agenda.default_timer_in_minutes"
-          @input="updateTimer('agenda', ($event.target as HTMLInputElement).value)">
+          v-model="form.macros.agenda.default_timer_in_minutes"
+          @change="updateTimer('agenda', ($event.target as HTMLInputElement).value)">
       </div>
       <div class="flex items-center justify-between w-[410px]">
         <h1 class="font-medium text-[13px] text-gray-800 leading-normal">
@@ -39,8 +39,8 @@
         </h1>
         <input type="number"
           class="h-[33.2px] sm:text-[13px] text-gray-900 border border-gray-300 rounded-md no-focus-visible focus:ring-2 focus:ring-blue-300 disabled:text-slate-400"
-          :value="form.macros.scoreboards.default_timer_in_minutes"
-          @input="updateTimer('scoreboards', ($event.target as HTMLInputElement).value)">
+          v-model="form.macros.scoreboards.default_timer_in_minutes"
+          @change="updateTimer('scoreboards', ($event.target as HTMLInputElement).value)">
       </div>
       <div class="flex items-center justify-between w-[410px]">
         <h1 class="font-medium text-[13px] text-gray-800 leading-normal">
@@ -51,8 +51,8 @@
         </h1>
         <input type="number"
           class="h-[33.2px] sm:text-[13px] text-gray-900 border border-gray-300 rounded-md no-focus-visible focus:ring-2 focus:ring-blue-300 disabled:text-slate-400"
-          :value="form.macros.action_items.default_timer_in_minutes"
-          @input="updateTimer('action_items', ($event.target as HTMLInputElement).value)">
+          v-model="form.macros.action_items.default_timer_in_minutes"
+          @change="updateTimer('action_items', ($event.target as HTMLInputElement).value)">
       </div>
     </div>
   </div>
@@ -61,6 +61,7 @@
 <script setup lang="ts">
 // dependencies
 import { macrosStore } from '@/stores/macro/macros';
+import { useDebounceFn } from '@vueuse/core'
 
 const props = defineProps({
   form: {
@@ -69,7 +70,7 @@ const props = defineProps({
   }
 })
 
-function updateTimer(name: string, timer: string) {
+const updateTimer = useDebounceFn((name: string, timer: string) => {
   if (!timer) return
 
   macrosStore().updateMacroTimer(new Form({
@@ -79,10 +80,17 @@ function updateTimer(name: string, timer: string) {
     default_timer_in_minutes: timer
   }))
     .then(() => {
-      toast.success('Macro Timer Updated')
+      const macro = {
+        checkin: 'Check-In',
+        agenda: 'Agenda',
+        scoreboards: 'Scoreboards',
+        action_items: 'Action Items',
+      }
+
+      toast.success(`Default timer for ${macro[name as keyof typeof macro]} successfully updated`)
     })
     .catch(() => {
       toast.error('Failed to update Macro Timer')
     })
-}
+}, 800)
 </script>
