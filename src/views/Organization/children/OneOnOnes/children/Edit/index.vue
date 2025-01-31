@@ -48,6 +48,16 @@ menuItems.value = [
       'frequency_days'
     ]
   },
+  {
+    name: 'Macro',
+    link: 'one_on_ones.edit.macro_timer',
+    fields: [
+      'macro.checkin.default_timer_in_minutes',
+      'macro.agenda.default_timer_in_minutes',
+      'macro.scoreboards.default_timer_in_minutes',
+      'macro.action_items.default_timer_in_minutes',
+    ]
+  },
   // Disabling Macros Settings for now.
   // {
   //   name: 'Macro',
@@ -79,6 +89,7 @@ const moduleList = ref('one_on_ones.list')
 const isLoaded = ref(false)
 const form: any = ref(
   new Form({
+    id: null,
     name: null,
     description: null,
     client: null,
@@ -103,15 +114,46 @@ const form: any = ref(
     frequency_days: [],
 
     macros: {
-      checkin: true,
-      agenda: true,
-      scoreboards: true,
-      clear_a_path: true,
-      frameworks: true,
-      top_priorities: true,
-      coaching: true,
-      room_history: true,
-      notes: true,
+      checkin: {
+        is_enabled: true,
+        default_timer_in_minutes: 5,
+      },
+      agenda: {
+        is_enabled: true,
+        default_timer_in_minutes: 5,
+      },
+      scoreboards: {
+        is_enabled: true,
+        default_timer_in_minutes: 15,
+      },
+      action_items: {
+        is_enabled: true,
+        default_timer_in_minutes: 5,
+      },
+      clear_a_path: {
+        is_enabled: true,
+        default_timer_in_minutes: null,
+      },
+      frameworks: {
+        is_enabled: true,
+        default_timer_in_minutes: null,
+      },
+      top_priorities: {
+        is_enabled: true,
+        default_timer_in_minutes: null,
+      },
+      coaching: {
+        is_enabled: true,
+        default_timer_in_minutes: null,
+      },
+      room_history: {
+        is_enabled: true,
+        default_timer_in_minutes: null,
+      },
+      notes: {
+        is_enabled: true,
+        default_timer_in_minutes: null,
+      },
     }
   })
 )
@@ -134,6 +176,7 @@ function fetchOneOnOne() {
     })
     .then((one_on_one: any) => {
       isLoaded.value = true
+      form.value.id = one_on_one.one_on_one_id
       form.value.name = one_on_one.name
       form.value.description = one_on_one.description
 
@@ -162,15 +205,25 @@ function fetchOneOnOne() {
       }
 
       if (one_on_one.macros) {
-        form.value.macros.agenda = one_on_one.macros.find((macro: { name: string }) => macro.name === MacroName.agenda)?.['is_enabled']
-        form.value.macros.checkin = one_on_one.macros.find((macro: { name: string }) => macro.name === MacroName.checkin)?.['is_enabled']
-        form.value.macros.scoreboards = one_on_one.macros.find((macro: { name: string }) => macro.name === MacroName.scoreboards)?.['is_enabled']
-        form.value.macros.clear_a_path = one_on_one.macros.find((macro: { name: string }) => macro.name === MacroName.clear_a_path)?.['is_enabled']
-        form.value.macros.frameworks = one_on_one.macros.find((macro: { name: string }) => macro.name === MacroName.frameworks)?.['is_enabled']
-        form.value.macros.top_priorities = one_on_one.macros.find((macro: { name: string }) => macro.name === MacroName.top_priorities)?.['is_enabled']
-        form.value.macros.coaching = one_on_one.macros.find((macro: { name: string }) => macro.name === MacroName.coaching)?.['is_enabled']
-        form.value.macros.room_history = one_on_one.macros.find((macro: { name: string }) => macro.name === MacroName.room_history)?.['is_enabled']
-        form.value.macros.notes = one_on_one.macros.find((macro: { name: string }) => macro.name === MacroName.notes)?.['is_enabled']
+        const macro_details = (macro_name: MacroName, default_timer: number) => {
+          const macro = one_on_one.macros.find((macro: { name: string }) => macro.name === macro_name)
+
+          return {
+            is_enabled: macro['is_enabled'],
+            default_timer_in_minutes: macro['meta']['default_timer_in_minutes'] ?? default_timer
+          }
+        }
+
+        form.value.macros.agenda = macro_details(MacroName.agenda, form.value.macros.agenda.default_timer_in_minutes)
+        form.value.macros.checkin = macro_details(MacroName.checkin, form.value.macros.checkin.default_timer_in_minutes)
+        form.value.macros.scoreboards = macro_details(MacroName.scoreboards, form.value.macros.scoreboards.default_timer_in_minutes)
+        form.value.macros.action_items = macro_details(MacroName.action_items, form.value.macros.action_items.default_timer_in_minutes)
+        form.value.macros.clear_a_path =  macro_details(MacroName.clear_a_path, form.value.macros.clear_a_path.default_timer_in_minutes)
+        form.value.macros.frameworks = macro_details(MacroName.frameworks, form.value.macros.frameworks.default_timer_in_minutes)
+        form.value.macros.top_priorities = macro_details(MacroName.top_priorities, form.value.macros.top_priorities.default_timer_in_minutes)
+        form.value.macros.coaching = macro_details(MacroName.coaching, form.value.macros.coaching.default_timer_in_minutes)
+        form.value.macros.room_history = macro_details(MacroName.room_history, form.value.macros.room_history.default_timer_in_minutes)
+        form.value.macros.notes = macro_details(MacroName.notes, form.value.macros.notes.default_timer_in_minutes)
       }
     })
     .catch((error: any) => {
