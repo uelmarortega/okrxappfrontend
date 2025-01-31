@@ -114,7 +114,7 @@
                 </span>
               </div>
 
-              <div class="mt-4" v-if="authOneOnOneUser?.role == OneOnOneUserRole.Leader || authOneOnOneUser?.role == OneOnOneUserRole.Member">
+              <div class="mt-4" v-if="isAiCoachingEnabled">
                 <div class="line-nav flex border-b">
                   <div class="nav-item px-3 py-2 cursor-pointer" :class="insightsView == 'insights' ? 'active text-primary border-b-2 border-primary' : 'text-gray-500'
                     " @click="insightsView = 'insights'">
@@ -260,6 +260,10 @@ const oneOnOneUsers = computed(() =>
     (entry: OneOnOneUser) => entry.one_on_one_id === props.oneOnOne.one_on_one_id
   )
 )
+const isAiCoachingEnabled = computed(() => {
+  const earlyAccessUsers = (import.meta.env.VITE_EARLY_ACCESS_USERS || 'uelmar.ortega@go.team').split(',')
+  return (authOneOnOneUser.value?.role == OneOnOneUserRole.Leader || authOneOnOneUser.value?.role == OneOnOneUserRole.Member) && earlyAccessUsers.includes(authStore().user?.email)
+})
 const member = computed(() => oneOnOneUsers.value?.find((entry) => entry.role === 'member'))
 const leader = computed(() => oneOnOneUsers.value?.find((entry) => entry.role === 'leader'))
 const authOneOnOneUser = computed(

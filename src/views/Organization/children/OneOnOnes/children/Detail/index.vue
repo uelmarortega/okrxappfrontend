@@ -168,7 +168,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { format } from 'date-fns'
 import Cookies from 'js-cookie'
@@ -259,11 +259,6 @@ const currentSession = computed(() =>
       i.session_date === format(oneOnOneStore().currentDate, 'yyyy-MM-dd')
   )
 )
-
-// @ts-ignore
-// const handleViewRecording = () => {
-//   sessionRecorderModal.value?.show()
-// }
 
 // methods
 async function fetch() {
