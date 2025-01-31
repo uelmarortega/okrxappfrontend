@@ -18,6 +18,7 @@ export default class RealTimeApi {
   memoryKv = {}
   canPushToTalk = true
   isRecording = false
+  hasError = false
 
   constructor(_instructions) {
     this.instructions = _instructions
@@ -28,7 +29,6 @@ export default class RealTimeApi {
       apiKey: await this.generateEphemeralKey(),
       dangerouslyAllowAPIKeyInBrowser: true,
     })
-    console.log(this.client)
     this.wavRecorder = new WavRecorder({
       sampleRate: 24000,
     })
@@ -105,7 +105,11 @@ export default class RealTimeApi {
     return new Promise((resolve, reject) => {
       axios.post(`${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/realtime-api/generate-ephemeral-token`)
         .then(({ data }) => {
-          resolve(data.client_secret.value)
+          try {
+            resolve(data.client_secret.value)
+          } catch(e) {
+            this.hasError = true
+          }
         }).catch(reject)
     })
   }
@@ -197,7 +201,6 @@ export default class RealTimeApi {
 
   async addContext(items) {
     items.map((item) => {
-      console.log(item)
       this.client.realtime.send('conversation.item.create', {
         item: {
           type: 'message',

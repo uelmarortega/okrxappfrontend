@@ -1,6 +1,6 @@
 <template>
-  <div>
-    <div class="microphone-container">
+  <div class="flex">
+    <div class="mx-auto mt-[100px] microphone-container">
       <div class="ripple-container">
         <div class="ripple" :style="{ transform: 'scale(' + amplitude + ')' }">
           <!--  -->
@@ -19,11 +19,6 @@
           <Fa :icon="['fal', 'microphone']" size="xl" />
         </div>
       </button>
-    </div>
-
-    <div v-if="realtimeApi.canPushToTalk" class="text-center text-gray-600 text-sm">
-      <span v-if="realtimeApi.isRecording">Release to send</span>
-      <span v-else>Press to speak</span>
     </div>
   </div>
 </template>
@@ -71,11 +66,9 @@ onMounted(() => {
 </script>
 <style lang="scss" scoped>
 .microphone-container {
-  position: absolute;
+  position: relative;
   height: 50px;
   width: 50px;
-  bottom: 10px;
-  right: 10px;
   .ripple-container {
     position: relative;
     height: 50px;

@@ -1,6 +1,6 @@
 <template>
   <div>
-    <canvas ref="serverCanvas" class="absolute-center tw-h-[100% - 50px] tw-w-[100% - 50px]" />
+    <canvas ref="serverCanvas" class="absolute-center h-[100px] w-[200px]" />
   </div>
 </template>
 <script setup lang="ts">
