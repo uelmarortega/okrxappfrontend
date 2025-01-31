@@ -119,7 +119,7 @@
           <span>
             <Spinner class="inline-block mr-2" />
           </span>
-          Editor is busy...
+          <span v-if="isShowBusyText">Editor is busy...</span>
         </span>
       </div>
     </div>
@@ -182,6 +182,10 @@ const props = defineProps({
   },
   applyMaxWidth: {
     type: Boolean
+  },
+  isShowBusyText: {
+    type: Boolean,
+    default: true,
   },
   emptyLabel: Boolean,
   disableToolbarCode: Boolean,

@@ -3,6 +3,14 @@
     <div class="border-b bg-white flex items-center my-[0.03rem]">
       <div class="flex-1 flex items-center">
         <!-- regular routing -->
+        <router-link v-if="route.name !== 'one_on_one.export_preview'" :to="{ name: 'one_on_one.overview' }"
+          v-tippy="'Back to 1:1 Overview'"
+          class="whitespace-nowrap rounded text-gray-500 ml-3 font-medium hover:text-gray-900">
+          <div class="flex items-center space-x-1">
+            <Fa :icon="['fal', 'chevron-left']" />
+          </div>
+        </router-link>
+
         <div v-if="route.name === 'one_on_one.export_preview'">
           <a :href="`/organization/${authStore()?.current_organization_uuid}/one-on-ones/${oneOnOne.one_on_one_id
             }/main`">
