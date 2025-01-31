@@ -103,7 +103,7 @@ const macro = computed(() => {
 
   return macrosStore().entries.find((macro: Macro) => {
     return macro_details.value ? macro.name === macro_details.value.macro : null
-  })    
+  })
 })
 
 function startTimer() {
@@ -125,7 +125,11 @@ function startTimer() {
         timerStore().patch(timer.value.timer_id, form)
       }
     } else {
-      form.allocated_time = macro.value?.meta?.default_timer_in_minutes ? macro.value.meta.default_timer_in_minutes * 60 * 1000 : macro_details.value?.default_timer_in_milliseconds ?? null
+      if (macro.value?.meta?.default_timer_in_minutes) {
+        form.allocated_time = macro.value.meta.default_timer_in_minutes * 60 * 1000
+      } else {
+        form.allocated_time = macro_details.value?.default_timer_in_milliseconds ?? null
+      }
 
       timerStore().post(form)
     }
