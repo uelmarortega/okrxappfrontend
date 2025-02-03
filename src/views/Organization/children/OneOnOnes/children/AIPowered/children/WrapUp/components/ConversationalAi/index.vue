@@ -102,13 +102,8 @@ const contextItems = computed(() => {
     {
       role: 'system',
       content:
-        `As an assistant you will give feedback on the ${useOneOnOne().getAuthOneOnOneUser(props.oneOnOne.one_on_one_id)?.role == OneOnOneUserRole.Leader ? 'leader' : 'team member'}'s performance during the 1-on-1. Please mention the things the ${useOneOnOne().getAuthOneOnOneUser(props.oneOnOne.one_on_one_id)?.role == OneOnOneUserRole.Leader ? 'leader' : 'team member'} did well and the things he can improve for the next 1-on-1 meeting.`
+        `As an assistant you will give feedback on the ${useOneOnOne().getAuthOneOnOneUser(props.oneOnOne.one_on_one_id)?.role == OneOnOneUserRole.Leader ? 'leader' : 'team member'}'s performance during the 1-on-1. Please mention the things the ${useOneOnOne().getAuthOneOnOneUser(props.oneOnOne.one_on_one_id)?.role == OneOnOneUserRole.Leader ? 'leader' : 'team member'} did well and the things he can improve for the next 1-on-1 meeting. The feedback will not only be for his performance on specific role but also how he did in the 1-on-1 meeting.`
     },
-    {
-      role: 'system',
-      content:
-        'The feedback will not only be for his performance on specific role but also how he did in the 1-on-1 meeting.'
-    }
   ]
 
   return items
