@@ -48,7 +48,7 @@
           :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session" :oneOnOneUser="authOneOnOneUser" />
       </div>
     </div>
-    <LoaderPlaceholder v-else />
+    <LoaderPlaceholder class="mt-4" v-else />
   </div>
 </template>
 
@@ -122,7 +122,8 @@ function fetch() {
         ai_insightable_id: props.session?.session_id,
         ai_insightable_type: 'session',
         not_paginated: true
-      }
+      },
+      use_fetch_history: true
     })
     .then(() => {
       isLoaded.value = true

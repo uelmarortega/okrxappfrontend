@@ -212,11 +212,6 @@ const currentSession = computed(() =>
   )
 )
 
-// @ts-ignore
-// const handleViewRecording = () => {
-//   sessionRecorderModal.value?.show()
-// }
-
 // methods
 async function fetch() {
   isLoaded.value = false

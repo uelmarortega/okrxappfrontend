@@ -127,12 +127,30 @@ export const retrospectiveStore = defineStore('retrospective', () => {
     })
   }
 
+  const duplicate = (id: number, abort_controller: AbortController | null = null) => {
+    return new Promise((resolve, reject) => {
+      axios
+        .post(
+          `${import.meta.env.VITE_BACKEND_URL}/api/retrospectives/` + id + `/duplicate`,
+          { signal: abort_controller ? abort_controller.signal : null }
+        )
+        .then(({ data: { data } }) => {
+          crud.insert(data)
+          resolve(data)
+        })
+        .catch((error) => {
+          reject(error)
+        })
+    })
+  }
+
   return {
     ...crud,
     entries: crud.entries as Ref<Retrospective[]>,
     createChildRetrospective,
     listen,
     generateQuestionForm,
+    duplicate,
     ...useDateNavigation(),
     ...useReportingDateNavigator(),
     ...useRetrospectiveReporting()
