@@ -22,7 +22,7 @@ export const okrxDisplayStore = defineStore('okrx_display', () => {
   /**
    * Admin's Dashboard Multiple Scoreboard Display Selection 
    */
-  const postMultipleDisplay = (form: Form, abort_controller: AbortController | undefined = undefined) => {
+  const postMultipleDisplay = (form: Form) => {
     return new Promise((resolve, reject) => {
       axios.post(`${import.meta.env.VITE_BACKEND_URL}/api/okrx_displays/mass-insert`, form)
         .then((data) => {
