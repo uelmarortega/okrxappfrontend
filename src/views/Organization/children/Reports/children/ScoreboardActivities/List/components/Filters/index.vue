@@ -13,6 +13,10 @@
       <FilterHolder :filterHeader="'Huddles'" :filterDefault="'All Huddles'" :filterCode="'huddles'"
         @checked="filterSelection" />
     </div>
+    <div class="filter mr-3">
+      <FilterHolder :filterHeader="'Scoreboard Levels'" :filterDefault="'All Levels'" :filterCode="'scoreboard_levels'"
+        @checked="filterSelection" @scoreboardLevels="filterScoreboardLevels" staticData />
+    </div>
   </div>
 
 </template>
@@ -28,7 +32,7 @@ const props = defineProps({
   }
 })
 
-const emits = defineEmits(['viewForChart', 'viewForScoreboardTypes'])
+const emits = defineEmits(['viewForChart', 'viewForScoreboardTypes', 'viewForScoreboardLevels'])
 
 interface QueryKeysMap {
   [key: string]: string;
@@ -39,6 +43,7 @@ function filterSelection(val: any[], code: string) {
     'members': 'okrxable_ids',
     'huddles': 'okrxable_ids',
     'scoreboard_types': 'scoreboard_types',
+    'scoreboard_levels': 'type'
   };
 
   const queryKey: string | undefined = queryKeysMap[code];
@@ -59,5 +64,8 @@ function filterScoreboardTypes(value: any) {
   emits("viewForScoreboardTypes", value)
 }
 
+function filterScoreboardLevels(value: any) {
+  emits("viewForScoreboardLevels", value)
+}
 
 </script>

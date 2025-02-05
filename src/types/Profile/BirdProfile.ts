@@ -7,6 +7,9 @@ type BirdProfile = {
   peacock_score: number
   primary: string
   secondary: string
+  profile_result: string
+  primary_bird: string
+  secondary_bird: string
 }
 
 export type { BirdProfile }

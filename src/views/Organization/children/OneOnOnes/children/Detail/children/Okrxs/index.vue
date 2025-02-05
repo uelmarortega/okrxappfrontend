@@ -1,8 +1,10 @@
 <template>
   <div v-if="memberOneOnOneUser" class="p-4 pb-[200px]">
-    <div class="mb-3 flex items-center">
-      <div :class="route.name == 'one_on_one.ai_powered.insights' ? 'text-md' : 'text-lg font-semibold'">
-        OKRx Scoreboards
+    <div class="mb-3 flex items-center justify-between">
+      <div class="flex flex-col">
+        <div :class="route.name == 'one_on_one.ai_powered.insights' ? 'text-md' : 'text-lg font-semibold'">
+          OKRx Scoreboards
+        </div>
       </div>
       <div class="ml-3">
         <Button size="sm" variant="primary" @click="create">
@@ -39,7 +41,7 @@ const props = defineProps({
     required: true
   },
   session: {
-    type: Object as PropType<Session>,
+    type: Object as PropType<Session>
   },
 })
 

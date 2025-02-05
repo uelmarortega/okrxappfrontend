@@ -7,7 +7,8 @@
         </h5>
       </div>
       <div class="relative z-2">
-        <Filters :query="query" @viewForScoreboardTypes="viewForScoreboardTypes" />
+        <Filters :query="query" @viewForScoreboardTypes="viewForScoreboardTypes"
+          @view-for-scoreboard-levels="viewForScoreboardLevels" />
       </div>
 
       <div>
@@ -327,11 +328,12 @@ const route = useRoute();
 const router = useRouter();
 
 const query = ref({
-  okrxable_type: 'user',
+  okrxable_type: 'user', // by default
   okrxable_id: null,
   search: null,
   order_by: null,
   order_direction: 'ASC',
+  type: 'okr', // by default
   eager_loads: [
     'latestActivity.causer',
   ],
@@ -399,6 +401,10 @@ function switchOrder() {
 
 function viewForScoreboardTypes(data: any) {
   query.value.okrxable_type = data
+}
+
+function viewForScoreboardLevels(data: any) {
+  query.value.type = data
 }
 
 function setInitialRightPanelWidth() {
