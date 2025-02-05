@@ -1,29 +1,20 @@
 <template>
   <div v-if="okrx">
-    <Okr v-if="okrx.type == 'okr'" :okrxDisplay="okrxDisplay" :okrx="okrx" :form="form" @updateOkrxIds="updateOkrxMain"/>
-    <XFactor v-else-if="okrx.type == 'xfactor'" :okrxDisplay="okrxDisplay" :okrx="okrx" class="w-full" :form="form" @update-form-okrx-ids="handleUpdateOkrx"/>
+    <Okr v-if="okrx.type == 'okr'" :okrxDisplay="okrxDisplay" :okrx="okrx" :form="form"
+      @updateOkrxIds="handleUpdateOkrx" />
+    <XFactor v-else-if="okrx.type == 'xfactor'" :okrxDisplay="okrxDisplay" :okrx="okrx" class="w-full" :form="form"
+      @update-form-okrx-ids="handleUpdateOkrx" />
 
     <div v-if="children.length > 0" class="relative ">
       <div class="absolute left-[30px] top-[-10px] z-10">
         <ExpandBtn :okrx-display="okrxDisplay" />
       </div>
       <div class="pt-3 children " v-show="okrxDisplay.is_children_visible">
-        <Draggable
-          class="relative"
-          :list="children"
-          @sorted="handleSorted"
-          :group="'xfactors'"
-          handleButtonTop="5px"
-          identifier-field="okrx_id"
-          hideHandle
-        >
+        <Draggable class="relative" :list="children" @sorted="handleSorted" :group="'xfactors'" handleButtonTop="5px"
+          identifier-field="okrx_id" hideHandle>
           <template v-slot:body="{ item, index }">
-            <index
-              class="child bg-white border-r border-gray-300 rounded"
-              :okrxDisplay="item"
-              :class="index + 1 == children.length ? 'last-child' : ''"
-              :form="form"
-            />
+            <index class="child bg-white border-r border-gray-300 rounded" :okrxDisplay="item"
+              :class="index + 1 == children.length ? 'last-child' : ''" :form="form" />
           </template>
         </Draggable>
       </div>
@@ -66,18 +57,18 @@ function handleSorted(data: OkrxDisplay[]) {
   useOkrxDisplaySort().sort(data, props.okrxDisplay.okrx_displayable_id, props.okrxDisplay.okrx_displayable_type, props.okrxDisplay.type, props.okrxDisplay.owner_id)
 }
 
-function handleUpdateOkrx (updatedCheckboxModels: number[]) {
+function handleUpdateOkrx(updatedCheckboxModels: number[]) {
   props.form.okrx_ids = updatedCheckboxModels
 };
 
-function updateOkrxMain(data : any){
-  if(data.isChecked){
-    props.form.okrx_ids.push(data.okrxId)
-  }else{
-    let selectedOkrxs = props.form.okrx_ids.filter((okrxId: number) => okrxId !== data.okrxId)
-    props.form.okrx_ids = selectedOkrxs
-  }
-}
+// function updateOkrxMain(data: any) {
+//   if (data.isChecked) {
+//     props.form.okrx_ids.push(data.okrxId)
+//   } else {
+//     let selectedOkrxs = props.form.okrx_ids.filter((okrxId: number) => okrxId !== data.okrxId)
+//     props.form.okrx_ids = selectedOkrxs
+//   }
+// }
 </script>
 <style scoped lang="scss">
 .children {

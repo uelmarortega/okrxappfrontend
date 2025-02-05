@@ -7,19 +7,19 @@
         </div>
         <XFactorStatement :okrx="okrx" :paddingRight="paddingRight" />
 
-        <div class="options absolute right-[10px] top-2">
+        <div class="options absolute right-[10px] top-2" v-if="!readOnly">
           <div class="flex space-x-3">
             <Converter :okrx="okrx" v-if="showConvertButton" />
             <Comments :okrx="okrx" @showComments="$emit('handleShowComments')" />
             <Options ref="options" @restored="$emit('restored')" :okrx="okrx" />
           </div>
         </div>
+        <!-- this custom menu is available only if props customAction is set -->
+        <div v-show="customAction" class="options absolute right-[10px] top-2">
+          <slot name="appendOption" />
+        </div>
       </div>
-      <CardDisplay
-        v-if="okrx.status != Status.Draft"
-        :okrx="okrx"
-        @fullNameClicked="options?.editOkrx('status')"
-      />
+      <CardDisplay v-if="okrx.status != Status.Draft" :okrx="okrx" @fullNameClicked="options?.editOkrx('status')" />
     </div>
     <AiInsight v-if="isXFactorAiInsightsDisplayed" :okrx="okrx" />
   </div>
@@ -52,7 +52,13 @@ const props = defineProps({
   },
   isXFactorAiInsightsDisplayed: {
     type: Boolean
-  }
+  },
+  readOnly: {
+    type: Boolean
+  },
+  customAction: {
+    type: Boolean
+  },
 })
 
 // state
