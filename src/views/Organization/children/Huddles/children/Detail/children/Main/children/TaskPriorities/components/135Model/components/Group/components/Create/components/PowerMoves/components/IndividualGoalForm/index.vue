@@ -7,12 +7,9 @@
 
     <div v-if="currentUser" class="p-3">
       <label class="text-gray-600">Select from {{ currentUser.profile.first_name }}'s Scoreboard</label>
-      <BrainstormSelector ref="userBrainstorm"
-       :okrxDisplayableId="huddle.huddle_id" 
-       :okrxDisplayableType="'huddle'" class="mt-4"
-       :okrxDisplayType="OKrxDisplayType.User"
-       :owner-id="currentUser.user_id"
-        :form="form" :paginated="true"/>
+      <BrainstormSelector ref="userBrainstorm" :okrxDisplayableId="huddle.huddle_id" :okrxDisplayableType="'huddle'"
+        class="mt-4" :okrxDisplayType="OKrxDisplayType.User" :owner-id="currentUser.user_id" :form="form"
+        :paginated="true" />
     </div>
     <div v-else class="p-3 text-muted text-center">
       <div class="p-2 border-dashed rounded bg-light">
@@ -43,10 +40,10 @@ const props = defineProps({
   user: {
     type: Object as PropType<User>,
   },
-  huddle:{
+  huddle: {
     type: Object as PropType<Huddle>,
     required: true
-  
+
   }
 })
 

@@ -3,23 +3,24 @@
     <div class="absolute top-[50%] translate-y-[-50%] left-2">
       <ObjectiveIcon v-tippy="'Objective'" />
     </div>
-    <ObjectiveStatementInput :input-class="inputClass" :paddingRight="paddingRight" :okrx="okrx" @showKeyResult="$emit('showKeyResult')" />
+    <ObjectiveStatementInput :input-class="inputClass" :paddingRight="paddingRight" :okrx="okrx"
+      @showKeyResult="$emit('showKeyResult')" />
     <div v-show="!readOnly" class="options absolute right-[10px] top-[7px]">
       <div class="flex space-x-3">
-        <button
-          v-tippy="'Add Key Result'"
-          @click="$emit('showKeyResult')"
-          v-if="showKeyResultButton"
-        >
+        <button v-tippy="'Add Key Result'" @click="$emit('showKeyResult')" v-if="showKeyResultButton">
           <KeyResultIcon />
         </button>
         <button v-tippy="'Add XFactors'" v-if="!isXFactorsVisible" @click="$emit('showXFactor')">
           <XFactorIcon />
         </button>
         <Converter :okrx="okrx" v-if="showConvertButton" />
-        <Comments :okrx="okrx "  @showComments="$emit('handleShowComments')"/>
+        <Comments :okrx="okrx" @showComments="$emit('handleShowComments')" />
         <Options ref="options" @restored="$emit('restored')" :okrx="okrx" />
       </div>
+    </div>
+    <!-- this custom menu is available only if props customAction is set -->
+    <div v-show="customAction" class="options absolute right-[10px] top-[7px]">
+      <slot name="appendOption" />
     </div>
   </div>
 </template>
@@ -59,6 +60,9 @@ const props = defineProps({
   readOnly: {
     type: Boolean
   },
+  customAction: {
+    type: Boolean
+  }
 })
 
 defineEmits(['showKeyResult', 'showXFactor', 'restored', 'handleShowComments'])

@@ -1,18 +1,20 @@
 <template>
   <div>
-       <!-- @vue-ignore -->
-    <CheckBox v-model="selectMainOkrxId" :value="true" @click="updateOkrxId">
-    <div class=" bg-white border border-gray-300 rounded">
-     
-      <ObjectiveStatement ref="objectiveStatement" @showKeyResult="focusOnKeyResult" @showXFactor="showXFactors"
-        :okrx="okrx" :okrxDisplay="okrxDisplay"
-        :inputClass="isKeyResultVisible || okrx.status === Status.Active ? 'border-b rounded-b-none' : ''"
-        :isKeyResultVisible="isKeyResultVisible || okrx.status === Status.Active"
-        :isXFactorsVisible="isXFactorsVisible" />
-      <KeyResult ref="keyResult" v-if="isKeyResultVisible || okrx.status === Status.Active" :okrx="okrx" @editScoreboard="objectiveStatement?.edit('status')" />
+    <!-- @vue-ignore -->
+    <CheckBox :modelValue="getCheckboxModel(okrx.okrx_id)"
+      @update:model-value="updateCheckboxModel(okrx.okrx_id, $event)">
+      <div class=" bg-white border border-gray-300 rounded">
 
-    </div>
-  </CheckBox> 
+        <ObjectiveStatement ref="objectiveStatement" @showKeyResult="focusOnKeyResult" @showXFactor="showXFactors"
+          :okrx="okrx" :okrxDisplay="okrxDisplay"
+          :inputClass="isKeyResultVisible || okrx.status === Status.Active ? 'border-b rounded-b-none' : ''"
+          :isKeyResultVisible="isKeyResultVisible || okrx.status === Status.Active"
+          :isXFactorsVisible="isXFactorsVisible" />
+        <KeyResult ref="keyResult" v-if="isKeyResultVisible || okrx.status === Status.Active" :okrx="okrx"
+          @editScoreboard="objectiveStatement?.edit('status')" />
+
+      </div>
+    </CheckBox>
   </div>
 </template>
 <script setup lang="ts">
@@ -52,10 +54,10 @@ const props = defineProps({
 // state
 const isKeyResultVisible = ref(false)
 const isXFactorsVisible = ref(false)
-const keyResult = ref<InstanceType <typeof KeyResult>>()
+const keyResult = ref<InstanceType<typeof KeyResult>>()
 const xFactorsVue: any = ref(null)
-const objectiveStatement = ref<InstanceType <typeof ObjectiveStatement>>()
-const selectMainOkrxId = ref(false)
+const objectiveStatement = ref<InstanceType<typeof ObjectiveStatement>>()
+// const selectMainOkrxId = ref(false)
 
 //emits
 const emit = defineEmits(['updateOkrxIds'])
@@ -66,6 +68,19 @@ const xFactors = computed(() => {
     .entries.filter((entry: any) => entry.type == 'xfactor' && entry.parent_id == okrxId.value)
     .sort((a: any, b: any) => a.order - b.order)
 })
+
+
+const getCheckboxModel = (itemId: number) => props.form.okrx_ids.includes(itemId);
+
+const updateCheckboxModel = (itemId: number, isChecked: boolean) => {
+  if (isChecked) {
+    props.form.okrx_ids.push(itemId)
+  } else {
+    let selectedOkrxIds
+    selectedOkrxIds = props.form.okrx_ids.filter((id: any) => id !== itemId)
+    emit('updateOkrxIds', selectedOkrxIds)
+  }
+};
 
 // methods
 function focusOnKeyResult() {
@@ -84,12 +99,12 @@ function showXFactors() {
   })
 }
 
-function updateOkrxId() {
-  emit('updateOkrxIds', {
-    okrxId: okrxId.value,
-    isChecked: !selectMainOkrxId.value
-  })
-}
+// function updateOkrxId() {
+//   emit('updateOkrxIds', {
+//     okrxId: okrxId.value,
+//     isChecked: !selectMainOkrxId.value
+//   })
+// }
 
 watch(
   () => props.okrx.key_result_statement,
