@@ -78,7 +78,7 @@
             <Status :retrospective="row" :schedule="row.schedule" />
           </td>
           <td class="border-r border-b text-base py-2 px-4 text-center">
-            <Action :retrospective="row" @removed="reload" />
+            <Action :retrospective="row" @removed="reload" @duplicated="reload" />
           </td>
         </template>
       </Table>

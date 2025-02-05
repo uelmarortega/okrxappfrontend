@@ -65,7 +65,7 @@ const props = defineProps({
 
 // state
 const router = useRouter()
-const emits = defineEmits(['removed'])
+const emits = defineEmits(['removed', 'duplicated'])
 
 // computed
 const isOptionsVisible = computed(() => isAbleToEdit.value || isAbleToDelete.value)
@@ -113,6 +113,7 @@ function duplicate(retrospective_name: string) {
       retrospectiveStore().duplicate(props.retrospective.retrospective_id)
         .then(() => {
           toast.success('Successfully duplicated a retro')
+          emits('duplicated')
         })
         .catch(() => {
           toast.error('Failed to duplicate Retrospective')
