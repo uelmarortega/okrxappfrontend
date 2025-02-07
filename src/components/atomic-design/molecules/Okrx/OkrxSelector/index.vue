@@ -11,12 +11,13 @@
       </div>
     </div>
   </div>
-  <div v-else>
+  <div class="relative" v-else>
     <Draggable class="relative min-h-[20px]" :list="okrxs" @sorted="handleSorted" :group="'okrx'" handleButtonTop="5px"
       identifier-field="okrx_id" hideHandle>
       <template v-slot:body="{ item }">
-        <Okrx :okrx="item" :stateFilter="stateFilter" :isIncludeRetired="isIncludeRetired"
-          :form="form" :isOkrOnly="isOkrOnly" :showXFactors="showXFactors" />
+        <Okrx :okrx="item" :stateFilter="stateFilter" :isIncludeRetired="isIncludeRetired" :form="form"
+          :isOkrOnly="isOkrOnly" :showXFactors="showXFactors" :checkboxType="checkboxType"
+          @update-form-okrx-ids="handleCheckboxTypeOkrx" />
       </template>
     </Draggable>
     <div v-if="okrxs.length == 0" class="text-gray-500 pb-6 min-h-[200px]">
@@ -68,6 +69,9 @@ const props = defineProps({
   showXFactors: {
     type: Boolean,
   },
+  checkboxType: {
+    type: Boolean,
+  }
 })
 
 // state
@@ -121,6 +125,12 @@ function handleSorted(data: Array<any>) {
     sort_data: data.map((i: any, index: number) => ({ okrx_id: i.okrx_id, order: index + 1 }))
   })
 }
+
+// for multiple checkbox type
+function handleCheckboxTypeOkrx(updatedCheckboxModels: number[]) {
+  props.form.okrx_ids = updatedCheckboxModels
+};
+
 
 // watch
 watch(

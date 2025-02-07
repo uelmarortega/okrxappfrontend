@@ -7,9 +7,10 @@
 
     <div v-if="currentUser" class="p-3">
       <label class="text-gray-600">Select from {{ currentUser.profile.first_name }}'s Scoreboard</label>
-      <BrainstormSelector ref="userBrainstorm" :okrxDisplayableId="huddle.huddle_id" :okrxDisplayableType="'huddle'"
-        class="mt-4" :okrxDisplayType="OKrxDisplayType.User" :owner-id="currentUser.user_id" :form="form"
-        :paginated="true" />
+      <PerfectScrollbar class="h-[600px] w-full px-4">
+        <OkrxSelector ref="okrxSelector" :okrxable-id="currentUser?.user_id" okrxable-type="user" class="mt-4"
+          :form="form" checkboxType />
+      </PerfectScrollbar>
     </div>
     <div v-else class="p-3 text-muted text-center">
       <div class="p-2 border-dashed rounded bg-light">
@@ -26,15 +27,14 @@ import { ref, type PropType, onMounted } from 'vue'
 // types
 import type { User } from '@/types/User/User';
 import type { Huddle } from '@/types/Huddle/Huddle';
-import OKrxDisplayType from '@/enum/modules/okrx/OkrxDisplayType'
 
 // common components`
 import SearchSelect from '@/components/atomic-design/molecules/User/SearchSelect.vue'
-import BrainstormSelector from '@/views/Organization/children/Huddles/children/Detail/children/Main/children/TaskPriorities/components/135Model/components/Group/components/Create/components/PowerMoves/components/BrainStormSelector/index.vue'
+import OkrxSelector from '@/components/atomic-design/molecules/Okrx/OkrxSelector/index.vue'
 
 const props = defineProps({
   form: {
-    type: Object,
+    type: Object as PropType<Form>,
     required: true
   },
   user: {
@@ -43,7 +43,6 @@ const props = defineProps({
   huddle: {
     type: Object as PropType<Huddle>,
     required: true
-
   }
 })
 

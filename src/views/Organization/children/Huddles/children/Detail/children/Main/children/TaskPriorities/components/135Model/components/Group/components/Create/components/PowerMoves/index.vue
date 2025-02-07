@@ -7,7 +7,7 @@
       </div>
 
       <div class="mt-5 text-center px-6">
-          <ButtonGroup v-model="goalCategory" :options="goalCategoryOptions" size="sm" class="w-[200px]" />
+        <ButtonGroup v-model="goalCategory" :options="goalCategoryOptions" size="sm" class="w-[200px]" />
       </div>
 
       <div class="p-3">
@@ -73,8 +73,6 @@ const user = computed(() => userStore().entries.find(i => i.user_id === props.hu
 // functions
 function submit() {
   if (props.form.okrx_ids.length == 0) {
-    console.log("no okrx ids selected")
-    //add toaster here
     return
   } else {
     emits('submitOkrxIds')

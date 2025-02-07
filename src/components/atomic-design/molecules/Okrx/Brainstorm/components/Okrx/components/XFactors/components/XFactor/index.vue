@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="border border-gray-300 bg-white rounded w-full">
-      <div class="relative xfactor">
+      <div class="relative xfactor" :class="{ 'xfactorConnectorOverflow': isMultipleScoreboardDashboard }">
         <div class="absolute top-[50%] translate-y-[-50%] left-2">
           <XFactorIcon v-tippy="'XFactor'" />
         </div>
@@ -59,6 +59,9 @@ const props = defineProps({
   customAction: {
     type: Boolean
   },
+  isMultipleScoreboardDashboard: {
+    type: Boolean
+  },
 })
 
 // state
@@ -92,6 +95,12 @@ const paddingRight = computed(() => {
     background: rgb(216 219 226 / var(--tw-border-opacity));
     height: 1px;
     width: 14px;
+  }
+}
+
+.xfactorConnectorOverflow {
+  &::before {
+    display: none !important;
   }
 }
 </style>

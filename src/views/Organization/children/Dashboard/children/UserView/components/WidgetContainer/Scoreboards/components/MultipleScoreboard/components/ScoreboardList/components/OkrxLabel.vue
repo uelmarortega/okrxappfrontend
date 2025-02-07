@@ -1,6 +1,7 @@
 <template>
   <div>
-    {{ okrx.okrxable_type == 'user' ? `${user?.profile?.first_name} - Individual` : `${huddle?.name ||
+    {{ okrx.okrxable_type == 'user' ? `${user?.profile?.first_name || user?.profile?.last_name} - Individual` :
+      `${huddle?.name ||
       huddle?.team_name} - Team` }}
   </div>
 </template>
