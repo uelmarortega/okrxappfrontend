@@ -32,7 +32,7 @@
 
 <script setup lang="ts">
 //npm dependencies
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, type PropType } from 'vue'
 import { Spinner } from 'flowbite-vue'
 
 // stores
@@ -54,7 +54,7 @@ const props = defineProps({
   //   required: true
   // },
   form: {
-    type: Object,
+    type: Object as PropType<Form>,
     required: true
   }
 })
