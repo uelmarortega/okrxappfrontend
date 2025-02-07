@@ -34,7 +34,7 @@ import OkrxSelector from '@/components/atomic-design/molecules/Okrx/OkrxSelector
 
 const props = defineProps({
   form: {
-    type: Object,
+    type: Object as PropType<Form>,
     required: true
   },
   user: {
@@ -43,7 +43,6 @@ const props = defineProps({
   huddle: {
     type: Object as PropType<Huddle>,
     required: true
-
   }
 })
 
