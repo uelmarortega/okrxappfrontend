@@ -12,7 +12,8 @@
         </div>
       </template>
     </OkrxVue>
-    <XfactorVue v-else-if="okrx.type == OkrxType.Xfactor" :okrx="okrx" readOnly customAction>
+    <XfactorVue v-else-if="okrx.type == OkrxType.Xfactor" :okrx="okrx" readOnly customAction
+      isMultipleScoreboardDashboard>
       <template v-slot:appendOption>
         <div class="flex space-x-3">
           <Options ref="options" :okrx="okrx" :okrxDisplay="okrxDisplay" />

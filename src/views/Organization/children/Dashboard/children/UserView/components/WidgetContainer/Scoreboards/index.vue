@@ -49,9 +49,26 @@
               <!-- SETTINGS  -->
               <div v-show="isSettingsActive">
                 <div>
+
                   <div class="flex items-center space-x-1 mt-2 p-4 bg-blue-50 rounded-md border border-blue-400">
                     <Fa :icon="['fas', 'info-circle']" class="text-primary" />
                     <div class="text-sm text-primary font-semibold">The settings will only be applicable to this panel.
+                    </div>
+                  </div>
+
+                  <div class="space-y-4 border-b pb-5" v-if="usePermission().isAdmin()">
+                    <div class="mt-4">
+                      <p class="font-semibold text-gray-700 text-base">Multiple Scoreboard Selection</p>
+                    </div>
+
+                    <div class="flex items-center border border-gray-300 p-3 rounded-md my-3 bg-white">
+                      <Switch v-model="selectedOptions.multiple" />
+                      <div>
+                        <span>Allow Multiple Scoreboards</span>
+                        <div class="text-sm text-gray-500">Show multiple OKRx from different Individual or Team
+                          Scoreboards.
+                        </div>
+                      </div>
                     </div>
                   </div>
 
@@ -101,21 +118,6 @@
                     <div>
                       <span>Reference Scoreboards</span>
                       <div class="text-sm text-gray-500">Show Team's Reference OKRx Scoreboards Panel.</div>
-                    </div>
-                  </div>
-
-                  <div class="space-y-4" v-if="usePermission().isAdmin()">
-                    <div class="mt-4">
-                      <p class="font-semibold text-gray-700 text-base">Multiple Scoreboard Selection</p>
-                    </div>
-
-                    <div class="flex items-center border border-gray-300 p-3 rounded-md my-3 bg-white">
-                      <Switch v-model="selectedOptions.multiple" />
-                      <div>
-                        <span>Allow Multiple Scoreboards</span>
-                        <div class="text-sm text-gray-500">Show multiple OKRx from different Team Scoreboards.
-                        </div>
-                      </div>
                     </div>
                   </div>
 
