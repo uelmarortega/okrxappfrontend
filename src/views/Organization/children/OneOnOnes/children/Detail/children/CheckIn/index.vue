@@ -5,12 +5,14 @@
   >
     <div class="container" v-if="session">
       <div class="mb-5 flex">
-        <div
-          :class="
-            route.name == 'one_on_one.ai_powered.insights' ? 'text-md' : 'text-lg font-semibold'
-          "
-        >
-          Team Member Check-in
+        <div class="flex flex-col">
+          <div
+            :class="
+              route.name == 'one_on_one.ai_powered.insights' ? 'text-md' : 'text-lg font-semibold'
+            "
+          >
+            Team Member Check-in
+          </div>
         </div>
         <div class="ml-auto">
           <AICoachBtn :session="session" :authOneOnOneUser="authOneOnOneUser" />

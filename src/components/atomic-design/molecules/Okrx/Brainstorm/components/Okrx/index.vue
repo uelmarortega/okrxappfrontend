@@ -3,8 +3,8 @@
     <div class="bg-white rounded border border-gray-300">
       <ObjectiveStatement ref="objectiveStatement" @restored="$emit('restored')" @showKeyResult="focusOnKeyResult"
         @showXFactor="showXFactors" :okrx="okrx" :inputClass="isKeyResultVisible ? 'border-b rounded-b-none' : ''"
-        :isKeyResultVisible="isKeyResultVisible" :isXFactorsVisible="isXFactorsVisible" :readOnly="readOnly"
-        :customAction="customAction">
+        :isKeyResultVisible="isKeyResultVisible" :isXFactorsVisible="isXFactorsVisible"
+        @handle-show-comments="$emit('showComments', okrx.okrx_id)" :readOnly="readOnly" :customAction="customAction">
         <template v-slot:appendOption>
           <slot name="appendOption" />
         </template>

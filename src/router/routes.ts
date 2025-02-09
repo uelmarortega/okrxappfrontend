@@ -291,6 +291,14 @@ export default <RouteRecordRaw[]>[
                   import(
                     '@/views/Organization/children/OneOnOnes/children/Create/children/Macro/index.vue'
                   )
+              },
+              {
+                path: 'macro_timer',
+                name: 'one_on_ones.create.macro_timer',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/OneOnOnes/children/Create/children/MacroTimer/index.vue'
+                  )
               }
             ]
           },
@@ -324,6 +332,14 @@ export default <RouteRecordRaw[]>[
                 component: () =>
                   import(
                     '@/views/Organization/children/OneOnOnes/children/Edit/children/Macro/index.vue'
+                  )
+              },
+              {
+                path: 'macro_timer',
+                name: 'one_on_ones.edit.macro_timer',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/OneOnOnes/children/Edit/children/MacroTimer/index.vue'
                   )
               }
             ]
