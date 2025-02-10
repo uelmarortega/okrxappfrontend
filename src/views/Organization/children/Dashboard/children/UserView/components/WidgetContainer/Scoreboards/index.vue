@@ -6,14 +6,26 @@
 
           <div class="w-full my-4 rounded">
             <div class="text-gray-600 text-base">
+              <div class="flex items-center space-x-4"
+                :class="{ 'justify-between': !usePermission().isAdmin() || !selectedOptions.multiple }"
+                v-if="!isSettingsActive">
 
-              <div class="flex items-center justify-between" v-if="!isSettingsActive">
-                <div>
+                <div class="line-nav flex border-b w-full" v-if="usePermission().isAdmin() && selectedOptions.multiple">
+                  <div class="nav-item px-3 py-2 cursor-pointer"
+                    :class="view == 'single-scoreboard' ? 'active text-primary border-b-2 border-primary' : 'text-gray-500'"
+                    @click="view = 'single-scoreboard'">Team Scoreboard</div>
+                  <div class="nav-item px-3 py-2 cursor-pointer"
+                    :class="view == 'multiple-scoreboard' ? 'active text-primary border-b-2 border-primary' : 'text-gray-500'"
+                    @click="view = 'multiple-scoreboard'">All Scoreboards <span
+                      class="text-xs bg-blue-100 text-primary p-1 rounded">For Leaders</span></div>
+                </div>
+
+                <div v-else>
                   <HuddleGroupSelect :query="computedQuery" @isSelectedLoading="handleLoading"
                     @selectedHuddle="handleSelectedHuddle" />
                 </div>
 
-                <Button class="!rounded !p-2 !px-3" color="light" @click="isSettingsActive = !isSettingsActive"
+                <Button class="!rounded !p-2 !px-3 ml-auto" color="light" @click="isSettingsActive = !isSettingsActive"
                   v-tippy="'Settings'">
                   <Fa :icon="['fal', 'cog']" />
                 </Button>
@@ -30,157 +42,188 @@
                     </span></Button>
                 </div>
               </div>
-
-
-            </div>
-            <div v-show="(isActiveHuddleLoad || isSelectedLoading) && !isSettingsActive">
-              <PerfectScrollbar class="h-full">
-                <div class="py-4 mx-3 border-b">
-                  <div class="flex items-center space-x-1">
-                    <Fa :icon="['fa', 'star']" class="text-blue-600" />
-                    <p class="text-sm">Top Level Goals</p>
-                  </div>
-                  <div class="space-y-2 mt-3">
-                    <TopGoalOkrx v-for="okrx in topGoalOkrx" :key="okrx.okrx_display_id" :okrx-display="okrx" />
-                  </div>
-                  <div v-if="!topGoalOkrx.length" class="rounded border text-gray-600 p-2 text-base text-center">
-                    No top level goal selected
-                  </div>
-                </div>
-
-                <div class="py-4 mx-3" v-show="selectedOptions.reference">
-                  <div>
-                    <span class="text-sm"> Reference Scoreboards </span>
-                  </div>
-                  <div v-if="activeHuddle === null" class="rounded border text-gray-600 p-2 text-base text-center">
-                    No huddle selected
-                  </div>
-                  <!-- @vue-ignore -->
-                  <OkrxDisplays class="mt-3" :okrxDisplayableId="activeHuddle" okrxDisplayableType="huddle"
-                    :okrxDisplayType="OkrxDisplayType.Reference" :date-filter="form" :isDateCoverage="setDateCoverage"
-                    v-else />
-                </div>
-
-                <div class="py-4 mx-3" :class="{ 'border-t': selectedOptions.reference }" v-show="selectedOptions.team">
-                  <div>
-                    <span class="text-sm"> Team Scoreboards </span>
-                  </div>
-                  <div v-if="activeHuddle === null" class="rounded border text-gray-600 p-2 text-base text-center">
-                    No huddle selected
-                  </div>
-                  <!-- @vue-ignore -->
-                  <OkrxDisplays class="mt-3" :okrxDisplayableId="activeHuddle" okrxDisplayableType="huddle"
-                    :okrxDisplayType="OkrxDisplayType.Team" :date-filter="form" :isDateCoverage="setDateCoverage"
-                    v-else />
-                </div>
-
-                <div class="py-4 mx-3" :class="{ 'border-t': selectedOptions.team }"
-                  v-show="selectedOptions.individual">
-                  <div>
-                    <span class="text-sm"> Individual Scoreboards </span>
-                  </div>
-                  <div v-if="activeHuddle === null" class="rounded border text-gray-600 p-2 text-base text-center">
-                    No huddle selected
-                  </div>
-                  <!-- @vue-ignore -->
-                  <OkrxDisplays class="mt-3" :okrxDisplayableId="activeHuddle" okrxDisplayableType="huddle"
-                    :okrxDisplayType="OkrxDisplayType.User" :ownerId="current_member?.user_id" :date-filter="form"
-                    :isDateCoverage="setDateCoverage" v-else />
-                </div>
-
-                <div v-if="!selectedOptions.reference && !selectedOptions.team && !selectedOptions.individual"
-                  class="border text-gray-600 p-2 text-base text-center rounded mt-4">No scoreboard selected</div>
-              </PerfectScrollbar>
-            </div>
-
-            <div v-show="!isSettingsActive && !isActiveHuddleLoad && !isSelectedLoading">
-              <LoaderPlaceholder class="pt-4" />
             </div>
 
 
+            <div>
+              <!-- SETTINGS  -->
+              <div v-show="isSettingsActive">
+                <div>
 
-            <div v-show="isSettingsActive">
-              <div>
-                <div class="flex items-center space-x-1 mt-2 p-4 bg-blue-50 rounded-md border border-blue-400">
-                  <Fa :icon="['fas', 'info-circle']" class="text-primary" />
-                  <div class="text-sm text-primary font-semibold">The settings will only be applicable to this panel.
+                  <div class="flex items-center space-x-1 mt-2 p-4 bg-blue-50 rounded-md border border-blue-400">
+                    <Fa :icon="['fas', 'info-circle']" class="text-primary" />
+                    <div class="text-sm text-primary font-semibold">The settings will only be applicable to this panel.
+                    </div>
                   </div>
-                </div>
 
-                <div class="mt-4">
-                  <p class="font-semibold text-gray-700 text-base">Date Coverage</p>
-                </div>
+                  <div class="space-y-4 border-b pb-5" v-if="usePermission().isAdmin()">
+                    <div class="mt-4">
+                      <p class="font-semibold text-gray-700 text-base">Multiple Scoreboard Selection</p>
+                    </div>
 
-                <div class="border border-gray-300 p-3 rounded-md my-3 bg-white">
-                  <div class="flex items-start">
-                    <Switch v-model="setDateCoverage" class="mt-3" />
-                    <div>
-                      <span>Date Range Selection</span>
-                      <div class="text-sm text-gray-500">The time period shown on your scoreboard. <span
-                          class="invisible">expansion
-                          test text</span></div>
-
-                      <div class="my-3" v-if="setDateCoverage">
-                        <DateFilter :form="form" />
+                    <div class="flex items-center border border-gray-300 p-3 rounded-md my-3 bg-white">
+                      <Switch v-model="selectedOptions.multiple" />
+                      <div>
+                        <span>Allow Multiple Scoreboards</span>
+                        <div class="text-sm text-gray-500">Show multiple OKRx from different Individual or Team
+                          Scoreboards.
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
 
-
-                <div class="mt-4">
-                  <p class="font-semibold text-gray-700 text-base">Ownership</p>
-                </div>
-
-                <div class="flex items-center border border-gray-300 p-3 rounded-md my-3 bg-white">
-                  <Switch v-model="selectedOptions.individual" />
-                  <div>
-                    <span>Individual Scoreboards</span>
-                    <div class="text-sm text-gray-500">Show Individual OKRx Scoreboards Panel.</div>
-                  </div>
-                </div>
-
-                <div class="flex items-center border border-gray-300 p-3 rounded-md my-3 bg-white">
-                  <Switch v-model="selectedOptions.team" />
-                  <div>
-                    <span>Team Scoreboards</span>
-                    <div class="text-sm text-gray-500">Show Team OKRx Scoreboards Panel.</div>
-                  </div>
-                </div>
-
-                <div class="flex items-center border border-gray-300 p-3 rounded-md my-3 bg-white">
-                  <Switch v-model="selectedOptions.reference" />
-                  <div>
-                    <span>Reference Scoreboards</span>
-                    <div class="text-sm text-gray-500">Show Team's Reference OKRx Scoreboards Panel.</div>
-                  </div>
-                </div>
-
-                <div class="space-y-4" v-if="usePermission().isAdmin()">
-                  <div class="mt-8 flex items-center space-x-2">
-                    <p class="font-semibold text-gray-700 text-base">Top Level Goals</p>
-                    <span class="text-xs font-semibold bg-primary text-white p-2 py-1 rounded">{{
-                topGoalOkrx.length }}</span>
+                  <div class="mt-4">
+                    <p class="font-semibold text-gray-700 text-base">Date Coverage</p>
                   </div>
 
-                  <div class="flex items-start space-x-1 mt-2 p-4 bg-[#ffa9531f] rounded-md border border-[#ffa953]">
-                    <Fa :icon="['fas', 'info-circle']" class="text-warning" />
-                    <div class="text-sm text-warning font-semibold">
-                      Admins can prioritize and add top-level goals on the Scoreboards within the OKRx dashboard,
-                      ensuring the team stays aligned with key objectives.
+                  <div class="border border-gray-300 p-3 rounded-md my-3 bg-white">
+                    <div class="flex items-start">
+                      <Switch v-model="setDateCoverage" class="mt-3" />
+                      <div>
+                        <span>Date Range Selection</span>
+                        <div class="text-sm text-gray-500">The time period shown on your scoreboard. <span
+                            class="invisible">expansion
+                            test text</span></div>
+
+                        <div class="my-3" v-if="setDateCoverage">
+                          <DateFilter :form="form" />
+                        </div>
+                      </div>
                     </div>
                   </div>
 
-                  <div>
-                    <SortTopGoal :top-goals="topGoalOkrx" :organization-id="currentOrganizationId" />
+
+                  <div class="mt-4">
+                    <p class="font-semibold text-gray-700 text-base">Ownership</p>
                   </div>
 
-                  <button type="button" @click="addTopGoalModal?.show()" v-if="topGoalOkrx.length < 3"
-                    class="w-full flex items-center px-2 py-0 space-x-2 border border-dashed border-gray-300 hover:border-blue-600 rounded-md">
-                    <OKRxIcon :is-active="true" width="15" />
-                    <p class="text-gray-700 font-medium text-sm">Select OKRx Scoreboard</p>
-                  </button>
+                  <div class="flex items-center border border-gray-300 p-3 rounded-md my-3 bg-white">
+                    <Switch v-model="selectedOptions.individual" />
+                    <div>
+                      <span>Individual Scoreboards</span>
+                      <div class="text-sm text-gray-500">Show Individual OKRx Scoreboards Panel.</div>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center border border-gray-300 p-3 rounded-md my-3 bg-white">
+                    <Switch v-model="selectedOptions.team" />
+                    <div>
+                      <span>Team Scoreboards</span>
+                      <div class="text-sm text-gray-500">Show Team OKRx Scoreboards Panel.</div>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center border border-gray-300 p-3 rounded-md my-3 bg-white">
+                    <Switch v-model="selectedOptions.reference" />
+                    <div>
+                      <span>Reference Scoreboards</span>
+                      <div class="text-sm text-gray-500">Show Team's Reference OKRx Scoreboards Panel.</div>
+                    </div>
+                  </div>
+
+                  <div class="space-y-4" v-if="usePermission().isAdmin()">
+                    <div class="mt-8 flex items-center space-x-2">
+                      <p class="font-semibold text-gray-700 text-base">Top Level Goals</p>
+                      <span class="text-xs font-semibold bg-primary text-white p-2 py-1 rounded">{{
+                        topGoalOkrx.length }}</span>
+                    </div>
+
+                    <div class="flex items-start space-x-1 mt-2 p-4 bg-[#ffa9531f] rounded-md border border-[#ffa953]">
+                      <Fa :icon="['fas', 'info-circle']" class="text-warning" />
+                      <div class="text-sm text-warning font-semibold">
+                        Admins can prioritize and add top-level goals on the Scoreboards within the OKRx dashboard,
+                        ensuring the team stays aligned with key objectives.
+                      </div>
+                    </div>
+
+                    <div>
+                      <SortTopGoal :top-goals="topGoalOkrx" :organization-id="currentOrganizationId" />
+                    </div>
+
+                    <button type="button" @click="addTopGoalModal?.show()" v-if="topGoalOkrx.length < 3"
+                      class="w-full flex items-center px-2 py-0 space-x-2 border border-dashed border-gray-300 hover:border-blue-600 rounded-md">
+                      <OKRxIcon :is-active="true" width="15" />
+                      <p class="text-gray-700 font-medium text-sm">Select OKRx Scoreboard</p>
+                    </button>
+                  </div>
                 </div>
+              </div>
+
+              <!-- SINGLE SCOREBOARD -->
+              <div v-if="view == 'single-scoreboard'" class="py-3">
+                <div class="flex items-center pb-5 mt-2"
+                  v-if="(usePermission().isAdmin() && selectedOptions.multiple) && !isSettingsActive">
+                  <HuddleGroupSelect :query="computedQuery" @isSelectedLoading="handleLoading"
+                    @selectedHuddle="handleSelectedHuddle" />
+                </div>
+                <div v-show="(isActiveHuddleLoad || isSelectedLoading) && !isSettingsActive">
+                  <PerfectScrollbar class="h-full">
+                    <div class="py-4 mx-3 border-b">
+                      <div class="flex items-center space-x-1">
+                        <Fa :icon="['fa', 'star']" class="text-blue-600" />
+                        <p class="text-sm">Top Level Goals</p>
+                      </div>
+                      <div class="space-y-2 mt-3">
+                        <TopGoalOkrx v-for="okrx in topGoalOkrx" :key="okrx.okrx_display_id" :okrx-display="okrx" />
+                      </div>
+                      <div v-if="!topGoalOkrx.length" class="rounded border text-gray-600 p-2 text-base text-center">
+                        No top level goal selected
+                      </div>
+                    </div>
+
+                    <div class="py-4 mx-3" v-show="selectedOptions.reference">
+                      <div>
+                        <span class="text-sm"> Reference Scoreboards </span>
+                      </div>
+                      <div v-if="activeHuddle === null" class="rounded border text-gray-600 p-2 text-base text-center">
+                        No huddle selected
+                      </div>
+                      <!-- @vue-ignore -->
+                      <OkrxDisplays class="mt-3" :okrxDisplayableId="activeHuddle" okrxDisplayableType="huddle"
+                        :okrxDisplayType="OkrxDisplayType.Reference" :date-filter="form"
+                        :isDateCoverage="setDateCoverage" v-else />
+                    </div>
+
+                    <div class="py-4 mx-3" :class="{ 'border-t': selectedOptions.reference }"
+                      v-show="selectedOptions.team">
+                      <div>
+                        <span class="text-sm"> Team Scoreboards </span>
+                      </div>
+                      <div v-if="activeHuddle === null" class="rounded border text-gray-600 p-2 text-base text-center">
+                        No huddle selected
+                      </div>
+                      <!-- @vue-ignore -->
+                      <OkrxDisplays class="mt-3" :okrxDisplayableId="activeHuddle" okrxDisplayableType="huddle"
+                        :okrxDisplayType="OkrxDisplayType.Team" :date-filter="form" :isDateCoverage="setDateCoverage"
+                        v-else />
+                    </div>
+
+                    <div class="py-4 mx-3" :class="{ 'border-t': selectedOptions.team }"
+                      v-show="selectedOptions.individual">
+                      <div>
+                        <span class="text-sm"> Individual Scoreboards </span>
+                      </div>
+                      <div v-if="activeHuddle === null" class="rounded border text-gray-600 p-2 text-base text-center">
+                        No huddle selected
+                      </div>
+                      <!-- @vue-ignore -->
+                      <OkrxDisplays class="mt-3" :okrxDisplayableId="activeHuddle" okrxDisplayableType="huddle"
+                        :okrxDisplayType="OkrxDisplayType.User" :ownerId="current_member?.user_id" :date-filter="form"
+                        :isDateCoverage="setDateCoverage" v-else />
+                    </div>
+
+                    <div v-if="!selectedOptions.reference && !selectedOptions.team && !selectedOptions.individual"
+                      class="border text-gray-600 p-2 text-base text-center rounded mt-4">No scoreboard selected</div>
+                  </PerfectScrollbar>
+                </div>
+
+                <div v-show="!isSettingsActive && !isActiveHuddleLoad && !isSelectedLoading">
+                  <LoaderPlaceholder class="pt-4" />
+                </div>
+              </div>
+
+              <div v-if="view == 'multiple-scoreboard' && !isSettingsActive" class="py-3">
+                <MultipleScoreboard @added-multiple-okrxs="getMultipleOkrxs" />
               </div>
             </div>
           </div>
@@ -222,6 +265,7 @@ import DateFilter from './components/DateFilter.vue'
 import AddTopGoal from './components/TopGoalOkrx/components/Add.vue'
 import SortTopGoal from './components/TopGoalOkrx/components/Sort.vue'
 import TopGoalOkrx from './components/TopGoalOkrx/index.vue'
+import MultipleScoreboard from './components/MultipleScoreboard/index.vue';
 
 const props = defineProps({
   current_member: {
@@ -233,7 +277,8 @@ const props = defineProps({
 const selectedOptions = ref({
   reference: true,
   team: true,
-  individual: true
+  individual: true,
+  multiple: true,
 });
 
 const setDateCoverage = ref(false)
@@ -268,6 +313,8 @@ const topGoalOkrx = computed(() => {
     i.type === OkrxDisplayType.TopGoalOkr).sort((a, b) => a.order - b.order)
 })
 
+const view = ref('single-scoreboard')
+
 function handleLoading(isLoading: boolean) {
   isSelectedLoading.value = isLoading
 }
@@ -299,11 +346,24 @@ function getTopGoalOkrxs() {
   })
 }
 
+function getMultipleOkrxs() {
+  okrxDisplayStore().get({
+    params: {
+      okrx_displayable_type: 'organization',
+      okrx_displayable_id: currentOrganizationId.value,
+      type: OkrxDisplayType.MultipleScoreboardReference,
+      eager_loads: ['okrx.okrxEntries', 'okrx.okrxWaypoints'],
+    },
+    // use_fetch_history: true
+  })
+}
+
 onMounted(() => {
 
   // Initial load
   updateActiveHuddle();
   getTopGoalOkrxs()
+  getMultipleOkrxs()
 
   const currentScrollPosition = window.scrollY;
 
@@ -340,6 +400,13 @@ watch(() => setDateCoverage.value, (val: boolean) => {
     Cookies.set(`widget_scoreboards_enable_date_filter_${currentOrganizationId.value}`, val.toString(), { expires: 365 })
   }, 100);
 }, { deep: true, immediate: true })
+
+watch(() => selectedOptions.value.multiple, (val) => {
+  if (!val) {
+    view.value = 'single-scoreboard'
+  }
+}, { deep: true, immediate: true })
+
 
 
 </script>

@@ -1,8 +1,8 @@
 <template>
-   <CheckBox :modelValue="getCheckboxModel(okrx.okrx_id)"
-          @update:model-value="updateCheckboxModel(okrx.okrx_id, $event)">
+  <CheckBox :modelValue="getCheckboxModel(okrx.okrx_id)"
+    @update:model-value="updateCheckboxModel(okrx.okrx_id, $event)">
     <div class="w-full pl-7">
-    
+
       <div class="relative xfactor bg-white border border-gray-300 rounded">
         <div class="absolute top-[50%] translate-y-[-50%] left-2">
           <XFactorIcon v-tippy="'XFactor'" />
@@ -17,8 +17,9 @@
           </div>
         </div>
       </div>
-      <CardDisplay class="border-l border-b border-gray-300" v-if="okrx.status == 'active'" :okrx="okrx" @fullNameClicked="options?.editOkrx('status')" />
-    
+      <CardDisplay class="border-l border-b border-gray-300" v-if="okrx.status == 'active'" :okrx="okrx"
+        @fullNameClicked="options?.editOkrx('status')" />
+
     </div>
   </CheckBox>
 </template>
@@ -58,7 +59,7 @@ const props = defineProps({
 const emits = defineEmits(['updateFormOkrxIds'])
 
 // state
-const options = ref<InstanceType <typeof Options>>()
+const options = ref<InstanceType<typeof Options>>()
 
 // computed
 const showConvertButton = computed(() => props.okrx.status === 'draft')
@@ -76,18 +77,16 @@ const paddingRight = computed(() => {
   return padding
 })
 
-const getCheckboxModel = (itemId: number) => props.form.okrx_ids[itemId] ?? false;
+const getCheckboxModel = (itemId: number) => props.form.okrx_ids.includes(itemId);
 
 const updateCheckboxModel = (itemId: number, isChecked: boolean) => {
   if (isChecked) {
     props.form.okrx_ids.push(itemId)
   } else {
     let selectedOkrxIds
-    selectedOkrxIds = props.form.okrx_ids.filter((id:any) => id !== itemId)
+    selectedOkrxIds = props.form.okrx_ids.filter((id: any) => id !== itemId)
     emits('updateFormOkrxIds', selectedOkrxIds)
   }
-
- 
 };
 
 </script>
