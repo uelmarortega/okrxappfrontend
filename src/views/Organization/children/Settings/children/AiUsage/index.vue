@@ -223,6 +223,12 @@ onMounted(() => {
   fetchStatistics()
 })
 
+watch(() => filter.value.date, () => {
+  // set month and year
+  let _date = typeof filter.value.date == 'object' ? filter.value.date : parseISO(filter.value.date)
+  filter.value.month = _date.getMonth()
+  filter.value.year = _date.getFullYear()
+})
 watch(
   () => queryParams.value,
   () => {
