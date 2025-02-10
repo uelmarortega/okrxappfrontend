@@ -19,9 +19,9 @@ export const aiUsageStore = defineStore('ai_usage', () => {
   })
 
   // functions
-  function fetchStatistics(params: any) {
+  function fetchStatistics(params: any, abort_controller?: AbortController | null) {
     return new Promise((resolve) => {
-      axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/ai_usages/statistics`, { params } ).then(({ data }) => {
+      axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/ai_usages/statistics`, { params, signal: abort_controller ? abort_controller.signal : undefined } ).then(({ data }) => {
         resolve(data)
       })
     })

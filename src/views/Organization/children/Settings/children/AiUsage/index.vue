@@ -108,7 +108,7 @@ import Select from '@/components/atomic-design/atoms/Select.vue'
 
 // relative components
 import Usage from './components/Usage.vue'
-import { endOfMonth, endOfWeek, getYear, startOfMonth, startOfWeek } from 'date-fns'
+import { endOfDay, endOfMonth, endOfWeek, getYear, parseISO, startOfDay, startOfMonth, startOfWeek } from 'date-fns'
 import WeekSelector from './components/WeekSelector.vue'
 import { format, utcToZonedTime } from 'date-fns-tz'
 
@@ -131,28 +131,30 @@ const statistics = ref<{
   transcript_audio_duration: number
 }>()
 const queryParams = computed(() => {
+  let _date = typeof filter.value.date == 'object' ? filter.value.date : parseISO(filter.value.date)
   switch (selectedDateFilter.value) {
     case 'all-time':
       return {}
     case 'month':
-      var date = new Date(filter.value.year, filter.value.month)
+      _date = new Date(filter.value.year, filter.value.month)
       return {
         date_filter: {
-          start_date: format(utcToZonedTime(startOfMonth(date), 'UTC'), 'yyyy-MM-dd HH:mm:ss'),
-          end_date: format(utcToZonedTime(endOfMonth(date), 'UTC'), 'yyyy-MM-dd HH:mm:ss')
+          start_date: format(utcToZonedTime(startOfMonth(_date), 'UTC'), 'yyyy-MM-dd HH:mm:ss'),
+          end_date: format(utcToZonedTime(endOfMonth(_date), 'UTC'), 'yyyy-MM-dd HH:mm:ss')
         }
       }
     case 'week':
       return {
         date_filter: {
-          start_date: format(utcToZonedTime(startOfWeek(filter.value.date), 'UTC'), 'yyyy-MM-dd HH:mm:ss'),
-          end_date: format(utcToZonedTime(endOfWeek(filter.value.date), 'UTC'), 'yyyy-MM-dd HH:mm:ss'),
+          start_date: format(utcToZonedTime(startOfWeek(_date), 'UTC'), 'yyyy-MM-dd HH:mm:ss'),
+          end_date: format(utcToZonedTime(endOfWeek(_date), 'UTC'), 'yyyy-MM-dd HH:mm:ss'),
         }
       }
     case 'day':
       return {
         date_filter: {
-          date: format(utcToZonedTime(filter.value.date, 'UTC'), 'yyyy-MM-dd') 
+          start_date: format(utcToZonedTime(startOfDay(_date), 'UTC'), 'yyyy-MM-dd HH:mm:ss'),
+          end_date: format(utcToZonedTime(endOfDay(_date), 'UTC'), 'yyyy-MM-dd HH:mm:ss'),
         }
       }
   }
@@ -184,12 +186,6 @@ const years = computed(() => {
   const endYear = 2014
   const years = []
 
-  years.push({
-    label: filter.value.year,
-    value: filter.value.year,
-    isActive: true // Set isActive to true for selected year
-  })
-
   for (let year = startYear; year >= endYear; year--) {
     years.push({
       label: year,
@@ -206,10 +202,18 @@ const years = computed(() => {
   return years
 })
 
+let abortController: AbortController | null = null
+
 // functions
 function fetchStatistics() {
+  if (abortController) {
+    abortController.abort()
+  }
+
+  abortController = new AbortController()
+
   aiUsageStore()
-    .fetchStatistics(queryParams.value)
+    .fetchStatistics(queryParams.value, abortController)
     .then((data: any) => {
       statistics.value = data
     })
