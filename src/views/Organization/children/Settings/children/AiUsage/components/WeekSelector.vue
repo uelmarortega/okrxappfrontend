@@ -31,12 +31,13 @@
 
 <script setup lang="ts">
 //npm dependencies
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeMount, onMounted, ref, watch } from 'vue'
 import {
   addWeeks,
   endOfWeek,
   format,
   isSameMonth,
+  parseISO,
   startOfWeek,
   subWeeks
 } from 'date-fns'
@@ -115,6 +116,9 @@ function setCalendar() {
 
 onMounted(() => {
   setCalendar()
+})
+onBeforeMount(() => {
+  props.filter.date = typeof props.filter.date == 'object' ? props.filter.date : parseISO(props.filter.date)
 })
 
 // watch
