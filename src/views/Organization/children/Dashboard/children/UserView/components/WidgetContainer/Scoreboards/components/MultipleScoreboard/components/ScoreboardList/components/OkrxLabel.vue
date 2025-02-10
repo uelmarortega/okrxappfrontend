@@ -8,10 +8,15 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { computed, type PropType } from 'vue'
+import { computed, onMounted, type PropType } from 'vue'
 
 // types
 import type { Okrx } from '@/types/Okrx/Okrx'
+
+// enums
+import Model from '@/enum/modules/Model'
+
+// stores
 import { huddleStore } from '@/stores/huddle/huddle';
 import { userStore } from '@/stores/user';
 
@@ -24,4 +29,18 @@ const props = defineProps({
 
 const huddle = computed(() => huddleStore().entries.find(i => i.huddle_id == props.okrx.okrxable_id))
 const user = computed(() => userStore().entries.find(i => i.user_id == props.okrx.okrxable_id))
+
+onMounted(() => {
+  if (props.okrx.okrxable_type === Model.Huddle || props.okrx.okrxable_type === 'huddle-parked') {
+    huddleStore().find(props.okrx.okrxable_id, {
+      huddle_id: props.okrx.okrxable_id,
+      eager_loads: ['authHuddleUser']
+    }, null, true)
+  }
+  if (props.okrx.okrxable_type === Model.User) {
+    userStore().find(props.okrx.okrxable_id, {
+      eager_loads: ['profile'],
+    }, undefined, true)
+  }
+})
 </script>
