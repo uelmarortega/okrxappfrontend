@@ -18,7 +18,7 @@
           </button>
         </div>
       </div>
-      <Options :kpi="kpi" @edit="handleEdit" />
+      <Options :kpi="kpi" @edit="handleEdit" @activity="handleViewActivity" />
     </div>
 
     <div>
@@ -38,6 +38,7 @@
     </div>
 
     <Edit ref="edit" :kpi="kpi" />
+    <Activity ref="activity" :kpi="kpi" />
   </div>
 </template>
 
@@ -68,6 +69,7 @@ import GraphicalPresentation from './components/GraphicalPresentation.vue'
 import WaypointsTable from './components/WaypointsTable/index.vue'
 import Options from './components/Options.vue'
 import Edit from './components/Edit.vue'
+import Activity from './components/Activity.vue'
 
 const props = defineProps({
   kpi: {
@@ -78,6 +80,7 @@ const props = defineProps({
 
 // state
 const edit = ref<InstanceType<typeof Edit>>()
+const activity = ref<InstanceType<typeof Activity>>()
 const currentViewAbortController = ref<AbortController | null>(null)
 const form: any = ref(
   new Form({
@@ -100,7 +103,7 @@ function handleEdit() {
 
 function updateCurrentView(view: string) {
   form.value.current_view = view
-  
+
   if (kpi_detail.value) {
     if (currentViewAbortController.value) {
       currentViewAbortController.value.abort()
@@ -115,7 +118,7 @@ function combine(okrxEntries: OkrxEntry[], okrxWaypoints: OkrxWaypoint[]) {
   const map = new Map<string, { target_date: string, value: number | string, target_value: number | string, waypoint_id: number | null, entry_id: number | null }>()
 
   for (const { okrx_entry_id, date, value } of okrxEntries) {
-    map.set(date, { target_date: date, value: value ?? "", target_value: "", waypoint_id: null, entry_id:  okrx_entry_id})
+    map.set(date, { target_date: date, value: value ?? "", target_value: "", waypoint_id: null, entry_id: okrx_entry_id })
   }
 
   for (const { okrx_waypoint_id, date, date_to, value } of okrxWaypoints) {
@@ -125,11 +128,15 @@ function combine(okrxEntries: OkrxEntry[], okrxWaypoints: OkrxWaypoint[]) {
       map.get(waypoint_date)!.target_value = value
       map.get(waypoint_date)!.waypoint_id = okrx_waypoint_id
     } else {
-      map.set(waypoint_date ?? date, { target_date: waypoint_date ?? date, value: "", target_value: value ?? "", waypoint_id: okrx_waypoint_id, entry_id:  null })
+      map.set(waypoint_date ?? date, { target_date: waypoint_date ?? date, value: "", target_value: value ?? "", waypoint_id: okrx_waypoint_id, entry_id: null })
     }
   }
 
   return Array.from(map.values()).sort((a, b) => parseISO(a.target_date).getTime() - parseISO(b.target_date).getTime());
+}
+
+function handleViewActivity() {
+  activity.value?.show()
 }
 
 onMounted(() => {
@@ -137,7 +144,7 @@ onMounted(() => {
 })
 
 watch(
-  () => kpi_detail.value?.current_view, 
+  () => kpi_detail.value?.current_view,
   () => {
     form.value.current_view = kpi_detail.value?.current_view
   }
