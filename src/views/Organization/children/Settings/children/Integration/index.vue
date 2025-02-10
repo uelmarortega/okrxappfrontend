@@ -125,11 +125,11 @@ function logOut(app: Apps) {
       axios.post(appUrl(app.logout_url))
         .then(() => {
           app.is_connected = false
-          toast.success(`Successfully logout to ${app.name}`)
+          toast.success(`Successfully disconnected to ${app.name}`)
           oauthProviderStore().entries = oauthProviderStore().entries.filter((entry: { provider: string; }) => entry.provider !== app.key)
         })
         .catch(() => {
-          toast.error(`Something went wrong when attempting to log-out to ${app.name}`)
+          toast.error(`Something went wrong when attempting to disconnect to ${app.name}`)
         })
         .finally(() => {
           isLoading.value = false
