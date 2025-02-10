@@ -112,7 +112,10 @@ const form: any = ref(
         day_of_week: 'day-' + format(new Date(), 'e')
       }
     ],
-    send_to_microsoft_teams: false,
+    send_to: {
+      microsoft: false,
+      google: false,
+    },
 
     macros: {
       checkin: true,

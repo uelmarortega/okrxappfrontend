@@ -116,7 +116,10 @@ const form: any = ref(
     end_time: end_time,
     frequency: 'quarterly',
     days_reminder: 14,
-    send_to_microsoft_teams: false,
+    send_to: {
+      microsoft: false,
+      google: false,
+    },
 
     add_client_poc: false,
     client_poc_is_existing_user: true,

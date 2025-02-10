@@ -58,7 +58,7 @@
         </div>
       </div>
 
-      <Integration v-model="form.send_to_microsoft_teams" />
+      <Integration :form="form" />
     </div>
   </div>
 </template>

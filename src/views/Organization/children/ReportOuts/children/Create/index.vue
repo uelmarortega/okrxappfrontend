@@ -69,7 +69,10 @@ const form: any = ref(
     start_date: format(new Date(), 'yyyy-MM-dd'),
     start_time: start_time,
     end_time: end_time,
-    send_to_microsoft_teams: false,
+    send_to: {
+      microsoft: false,
+      google: false,
+    },
 
     reporters: [],
 
