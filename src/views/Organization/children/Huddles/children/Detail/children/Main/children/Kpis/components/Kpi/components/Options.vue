@@ -19,23 +19,23 @@
           </template>
           Duplicate
         </list-group-item>
-        <list-group-item 
-          v-if="!kpi_detail?.show_total && kpi_detail?.current_view === 'table'" 
-          @click="showTotal"
-        >
+        <list-group-item v-if="!kpi_detail?.show_total && kpi_detail?.current_view === 'table'" @click="showTotal">
           <template #prefix>
             <Fa :icon="['fal', 'eye']"></Fa>
           </template>
           View Total
         </list-group-item>
-        <list-group-item 
-          v-if="kpi_detail?.show_total && kpi_detail?.current_view === 'table'" 
-          @click="hideTotal"
-        >
+        <list-group-item v-if="kpi_detail?.show_total && kpi_detail?.current_view === 'table'" @click="hideTotal">
           <template #prefix>
             <Fa :icon="['fal', 'eye-slash']"></Fa>
           </template>
           Hide Total
+        </list-group-item>
+        <list-group-item @click="$emit('activity')">
+          <template #prefix>
+            <Fa :icon="['fas', 'list']"></Fa>
+          </template>
+          Activities
         </list-group-item>
         <list-group-item @click="remove" class="!text-danger">
           <template #prefix>
@@ -101,7 +101,7 @@ function remove() {
 
 function showTotal() {
   form.value.show_total = true
-  
+
   if (kpi_detail.value) {
     if (abortController.value) {
       abortController.value.abort()
@@ -115,12 +115,12 @@ function showTotal() {
 
 function hideTotal() {
   form.value.show_total = false
-  
+
   if (kpi_detail.value) {
     if (abortController.value) {
       abortController.value.abort()
     }
-    
+
     abortController.value = new AbortController()
     kpiDetailStore().patch(kpi_detail.value.kpi_detail_id, form.value, abortController.value, true)
       .catch(() => console.error('failed to hide total'))
