@@ -7,7 +7,7 @@
         </div>
         <XFactorStatement :okrx="okrx" :paddingRight="paddingRight" />
 
-        <div class="options absolute right-[10px] top-2" v-if="!readOnly">
+        <div class="options absolute right-[10px] top-2" v-show="!readOnly">
           <div class="flex space-x-3">
             <Converter :okrx="okrx" v-if="showConvertButton" />
             <Comments :okrx="okrx" @showComments="$emit('handleShowComments')" />
