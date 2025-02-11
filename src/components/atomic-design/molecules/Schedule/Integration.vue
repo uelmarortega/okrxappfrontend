@@ -3,8 +3,8 @@
     <label for="team_name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
       Integration
     </label>
-    <YesNoToggle v-if="isConnectedTo('microsoft')" v-model="form.send_to.microsoft" label="Add To Microsoft Calendar" />
-    <YesNoToggle v-if="isConnectedTo('google')" v-model="form.send_to.google" label="Add To Google Calendar" />
+    <YesNoToggle v-if="isConnectedTo(ScheduleProvider.Microsoft)" v-model="form.send_to.microsoft" label="Add To Microsoft Calendar" />
+    <YesNoToggle v-if="isConnectedTo(ScheduleProvider.Google)" v-model="form.send_to.google" label="Add To Google Calendar" />
   </div>
 </template>
 
@@ -18,6 +18,9 @@ import YesNoToggle from '@/components/atomic-design/atoms/YesNoToggle.vue'
 // store
 import { authStore } from '@/stores/auth'
 import { oauthProviderStore } from '@/stores/oauth_provider'
+
+// enum
+import ScheduleProvider from '@/enum/modules/schedule/ScheduleProvider'
 
 defineProps({
   form: {

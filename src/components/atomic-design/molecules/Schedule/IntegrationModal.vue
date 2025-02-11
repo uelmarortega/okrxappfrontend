@@ -83,7 +83,7 @@ const providers = ref<ProviderType[]>([
 
 function sendToProviderCalendar(provider: ProviderType) {
   Swal.fire({
-    title: `Do you want to send this schedule to ${capitalize(provider.name)} calendar`,
+    title: `Do you want to send this event to ${capitalize(provider.name)} calendar`,
     text: 'Are you sure?',
     icon: 'question',
     showCancelButton: true,
@@ -111,7 +111,7 @@ function sendToProviderCalendar(provider: ProviderType) {
 
 function removeFromProviderCalendar(provider: ProviderType) {
   Swal.fire({
-    title: `Do you want to remove this schedule to ${capitalize(provider.name)} calendar`,
+    title: `Do you want to remove this event to ${capitalize(provider.name)} calendar`,
     text: 'Are you sure?',
     icon: 'warning',
     showCancelButton: true,
