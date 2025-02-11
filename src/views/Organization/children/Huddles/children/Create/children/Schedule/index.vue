@@ -34,12 +34,8 @@
           <label for="default_duration_per_member" class="text-base text-gray-500 font-normal">Time allocated for each
             member to report</label>
           <div class="w-32">
-            <InputMinute
-              id="default_duration_per_member"
-              v-model="form.default_report_minutes_per_member"
-              text="minute(s)"
-              :icon="{ type: 'fal', name: 'hourglass-half' }"
-            />
+            <InputMinute id="default_duration_per_member" v-model="form.default_report_minutes_per_member"
+              text="minute(s)" :icon="{ type: 'fal', name: 'hourglass-half' }" />
           </div>
           <HasError :form="form" field="default_report_minutes_per_member" />
         </div>
@@ -51,7 +47,8 @@
       </div>
 
       <div class="space-y-1">
-        <label for="remind_minutes" class="text-base text-gray-500 font-normal">Members will be notified before the huddle
+        <label for="remind_minutes" class="text-base text-gray-500 font-normal">Members will be notified before the
+          huddle
           starts.</label>
         <div class="w-[10.5rem]">
           <InputMinute id="remind_minutes" v-model="form.reminder_minutes" />
@@ -66,19 +63,21 @@
         </p>
       </div>
 
-      <Integration v-model="form.send_to_microsoft_teams" />
+      <Integration :form="form" />
     </div>
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
+// components
 import YesNoToggle from '@/components/atomic-design/atoms/YesNoToggle.vue'
 import InputMinute from '@/components/atomic-design/molecules/InputMinute.vue'
 import TimeSelect from '@/components/atomic-design/molecules/TimeSelect.vue'
 import Frequency from '@/components/atomic-design/molecules/Frequency.vue'
 import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
-import { HasError } from 'vform/src/components/tailwind'
 import Integration from '@/components/atomic-design/molecules/Schedule/Integration.vue'
+// @ts-ignore
+import { HasError } from 'vform/src/components/tailwind'
 
 defineProps({
   form: {
