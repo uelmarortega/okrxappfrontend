@@ -26,7 +26,7 @@
                 class="text-base border border-blue-500 px-2.5 tracking-wide py-1.5 rounded-[3px] text-blue-500 hover:bg-blue-500 hover:text-white transition duration-75">
                 Connect
               </button>
-              <button v-else @click="logOut(app)" :disabled="isLoading"
+              <button v-else @click="disconnect(app)" :disabled="isLoading"
                 class="text-base border border-yellow-500 px-2.5 tracking-wide py-1.5 rounded-[3px] text-yellow-500 hover:bg-yellow-500 hover:text-white transition duration-75">
                 Disconnect
               </button>
@@ -109,9 +109,9 @@ function login(app: Apps) {
     .catch((e) => console.error('failed to authenticate', e))
 }
 
-function logOut(app: Apps) {
+function disconnect(app: Apps) {
   Swal.fire({
-    title: `Do you want to logout to ${app.name}?`,
+    title: `Do you want to disconnect to ${app.name}?`,
     icon: 'warning',
     showCancelButton: true,
     confirmButtonColor: '#3085d6',
