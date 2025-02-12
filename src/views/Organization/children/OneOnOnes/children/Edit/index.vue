@@ -128,7 +128,7 @@ function fetchOneOnOne() {
         'oneOnOneClient.organization',
         'oneOnOneUsers.user.profile',
         'oneOnOneUsers.user.positions',
-        'schedule.scheduleIntegrations',
+        'schedule.scheduleIntegration',
         'macros',
       ]
     })

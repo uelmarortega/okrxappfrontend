@@ -73,10 +73,7 @@ const form = ref<Form>(
     start_date: null,
     start_time: start_time,
     end_time: end_time,
-    send_to: {
-      microsoft: false,
-      google: false,
-    },
+    send_to: null,
 
     huddles: [],
     facilitators: [],

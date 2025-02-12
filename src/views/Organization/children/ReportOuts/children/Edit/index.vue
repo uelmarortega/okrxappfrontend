@@ -67,7 +67,7 @@ function fetchReportOut() {
         'reportOutCollaborators.user.profile',
         'reportOutCollaborators.user.positions',
         'reportOutReporters.reporter',
-        'schedule.scheduleIntegrations'
+        'schedule.scheduleIntegration'
       ]
     })
     .then((report_out: any) => {

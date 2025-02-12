@@ -46,8 +46,8 @@ export const scheduleStore = defineStore('schedule', () => {
         reportOutStore().insert(schedule.report_out)
       }
 
-      if (schedule.schedule_integrations) {
-        scheduleIntegrationStore().merge(schedule.schedule_integrations)
+      if (schedule.schedule_integration) {
+        scheduleIntegrationStore().insert(schedule.schedule_integration)
       }
 
       if (schedule.schedule_users) {

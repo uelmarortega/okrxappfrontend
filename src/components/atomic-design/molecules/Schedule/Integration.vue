@@ -1,10 +1,16 @@
 <template>
-  <div class="flex flex-col space-y-3 w-fit" v-if="integrations.length">
+  <div class="flex flex-col space-y-2 w-fit" v-if="integrations.length">
     <label for="team_name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
       Integration
     </label>
-    <YesNoToggle v-if="isConnectedTo(ScheduleProvider.Microsoft)" v-model="form.send_to.microsoft" label="Add To Microsoft Calendar" />
-    <YesNoToggle v-if="isConnectedTo(ScheduleProvider.Google)" v-model="form.send_to.google" label="Add To Google Calendar" />
+    <div class="space-y-1">
+      <Radio v-if="isConnectedTo(ScheduleProvider.Microsoft)" name="send_to_provider" value="microsoft" v-model="form.send_to">
+        Add to Microsoft Calendar
+      </Radio>
+      <Radio v-if="isConnectedTo(ScheduleProvider.Google)" name="send_to_provider" value="google" v-model="form.send_to">
+        Add to Google Calendar
+      </Radio>
+    </div>
   </div>
 </template>
 
@@ -13,7 +19,7 @@
 import { computed } from 'vue'
 
 // component
-import YesNoToggle from '@/components/atomic-design/atoms/YesNoToggle.vue'
+import Radio from '@/components/atomic-design/atoms/Radio.vue'
 
 // store
 import { authStore } from '@/stores/auth'

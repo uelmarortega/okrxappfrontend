@@ -147,7 +147,7 @@ function fetchHuddle() {
         'huddleUsers.user.positions',
         'department',
         'coach.profile',
-        'schedule.scheduleIntegrations'
+        'schedule.scheduleIntegration'
       ]
     })
     .then((huddle: any) => {

@@ -198,7 +198,7 @@ function fetchWinWin() {
         'user.goTeamOrganizationUser',
         'facilitator.profile',
         'facilitator.positions',
-        'schedule.scheduleIntegrations',
+        'schedule.scheduleIntegration',
         'videoRoom.videoRoomUsers.user.profile',
       ]
     })
