@@ -130,10 +130,7 @@ const form: any = ref(
       { alias: 'Th', name: 'Thursday', day_of_week: 'day-5' },
       { alias: 'F', name: 'Friday', day_of_week: 'day-6' }
     ],
-    send_to: {
-      microsoft: false,
-      google: false,
-    },
+    send_to: null,
     task_frequency: 'daily',
     check_in_format: 'word_barometer'
   })

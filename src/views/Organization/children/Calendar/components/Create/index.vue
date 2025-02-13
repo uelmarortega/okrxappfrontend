@@ -89,10 +89,7 @@ const form = ref<Form>(
     review_time: null,
     eager_loads: ['authScheduleUser'],
 
-    send_to: {
-      microsoft: false,
-      google: false,
-    },
+    send_to: null,
   })
 )
 
