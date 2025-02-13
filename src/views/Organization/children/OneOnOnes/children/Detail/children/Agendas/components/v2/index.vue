@@ -8,15 +8,19 @@
 // npm dependencies
 import { computed, type PropType } from 'vue'
 
+// common components
+import AgendaItemsGroup from './components/AgendaItemsGroup/index.vue'
+
 // types
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 import type { Session } from '@/types/Session/Session'
 
-// common components
-import AgendaItemsGroup from './components/AgendaItemsGroup/index.vue'
-import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user';
-import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole';
-import { userStore } from '@/stores/user';
+// store
+import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
+import { userStore } from '@/stores/user'
+
+// enums
+import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole'
 
 const props = defineProps({
   oneOnOne: {

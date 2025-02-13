@@ -59,8 +59,8 @@
           :session="session" />
 
         <PerfectScrollbar v-else-if="postMeetingStatus == 'completed'" ref="scrollable" class="!absolute h-full w-full">
-          <div class="p-4">
-            <div class="border-b pb-5">
+          <div class="p-4 flex flex-col h-full">
+            <div>
               <div class="flex items-center text-md mb-2">
                 <div class="flex items-center mr-auto">
                   <Fa :icon="['fas', 'sparkles']" class="text-primary mr-3" />
@@ -113,9 +113,24 @@
                     'Standard/Regular Report' }}
                 </span>
               </div>
+
+              <div class="mt-4" v-if="isAiCoachingEnabled">
+                <div class="line-nav flex border-b">
+                  <div class="nav-item px-3 py-2 cursor-pointer" :class="insightsView == 'insights' ? 'active text-primary border-b-2 border-primary' : 'text-gray-500'
+                    " @click="insightsView = 'insights'">
+                    Insights
+                  </div>
+                  <div class="nav-item px-3 py-2 cursor-pointer" :class="insightsView == 'talk-with-ai'
+                    ? 'active text-primary border-b-2 border-primary'
+                    : 'text-gray-500'
+                    " @click="insightsView = 'talk-with-ai'">
+                    Talk with AI
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <div id="exportPdf">
+            <div id="exportPdf" class="flex-1">
               <div class="export-name text-center mb-5" style="display: none">
                 <h2 class="text-md capitalize font-medium">
                   {{
@@ -130,7 +145,8 @@
                 <div>Leader: {{ userLeader?.profile?.full_name }}</div>
               </div>
               <!-- generated insights -->
-              <Generated :one-on-one="oneOnOne" :session="session" />
+              <Generated v-if="insightsView == 'insights'" :one-on-one="oneOnOne" :session="session" />
+              <ConversationalAi v-else-if="insightsView == 'talk-with-ai'" :oneOnOne="oneOnOne" :session="session" />
             </div>
           </div>
         </PerfectScrollbar>
@@ -215,6 +231,7 @@ import Generated from './components/Generated/index.vue'
 import TemplateSelection from './components/TemplateSelection/index.vue'
 import SessionPostMeetingTemplate from '@/enum/modules/session/SessionPostMeetingTemplate'
 import SessionStatus from '@/enum/modules/session/SessionStatus'
+import ConversationalAi from './components/ConversationalAi/index.vue'
 
 const props = defineProps({
   oneOnOne: {
@@ -232,6 +249,7 @@ const router = useRouter()
 
 // refs
 const view = ref('recap')
+const insightsView = ref<'insights' | 'talk-with-ai'>('insights')
 const busy = ref(false)
 const isRequestingToGenerate = ref(false)
 const buttonText = ref('')
@@ -242,6 +260,10 @@ const oneOnOneUsers = computed(() =>
     (entry: OneOnOneUser) => entry.one_on_one_id === props.oneOnOne.one_on_one_id
   )
 )
+const isAiCoachingEnabled = computed(() => {
+  const earlyAccessUsers = (import.meta.env.VITE_EARLY_ACCESS_USERS || 'uelmar.ortega@go.team').split(',')
+  return (authOneOnOneUser.value?.role == OneOnOneUserRole.Leader || authOneOnOneUser.value?.role == OneOnOneUserRole.Member) && earlyAccessUsers.includes(authStore().user?.email)
+})
 const member = computed(() => oneOnOneUsers.value?.find((entry) => entry.role === 'member'))
 const leader = computed(() => oneOnOneUsers.value?.find((entry) => entry.role === 'leader'))
 const authOneOnOneUser = computed(

@@ -13,6 +13,7 @@ import useReportingDateNavigator from '@/composables/pinia/Reporting/useReportin
 import useOneOnOneReporting from '@/composables/pinia/Reporting/useOneOnOneReporting'
 import useExportPdf from '@/composables/pinia/PDF/useExportPdf'
 import { ref } from 'vue'
+import { macrosStore } from '../macro/macros'
 
 export const oneOnOneStore = defineStore('one_on_one', () => {
   const crud = useCrud({
@@ -42,6 +43,9 @@ export const oneOnOneStore = defineStore('one_on_one', () => {
       }
       if (one_on_one.schedule) {
         scheduleStore().insert(one_on_one.schedule)
+      }
+      if (one_on_one.macros) {
+        macrosStore().merge(one_on_one.macros)
       }
     }
   })

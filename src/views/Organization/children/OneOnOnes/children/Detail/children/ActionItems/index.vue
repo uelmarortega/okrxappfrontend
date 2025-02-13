@@ -1,7 +1,9 @@
 <template>
   <div class="p-4">
     <div class="container" v-if="session">
-      <div class="text-lg font-semibold mb-5">Action Items</div>
+      <div class="mb-5">
+        <div class="text-lg font-semibold">Action Items</div>
+      </div>
 
       <div v-if="!isLoading">
         <Draggable class="relative" :list="actionItems" @sorted="handleSorted" :group="'xfactors'" handleButtonTop="5px"

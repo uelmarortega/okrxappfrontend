@@ -77,8 +77,7 @@ const scores = ref([
 ])
 
 const loveLanguage = computed(() => {
-  // @ts-ignore
-  return props.user?.love_language ? props.user?.love_language : false
+  return props.user?.love_language ? props.user?.love_language : null
 })
 
 const primaryLoveLanguage = computed(() => {
@@ -105,6 +104,7 @@ const secondaryLoveLanguageImage = computed(() => {
 
 function fillScore() {
   scores.value.find((i) => {
+    // @ts-ignore
     i.value = loveLanguage.value[i.condition]
   })
 }

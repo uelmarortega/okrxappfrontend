@@ -3,6 +3,14 @@
     <div class="border-b bg-white flex items-center my-[0.03rem]">
       <div class="flex-1 flex items-center">
         <!-- regular routing -->
+        <router-link v-if="route.name !== 'one_on_one.export_preview'" :to="{ name: 'one_on_one.overview' }"
+          v-tippy="'Back to 1:1 Overview'"
+          class="whitespace-nowrap rounded text-gray-500 ml-3 font-medium hover:text-gray-900">
+          <div class="flex items-center space-x-1">
+            <Fa :icon="['fal', 'chevron-left']" />
+          </div>
+        </router-link>
+
         <div v-if="route.name === 'one_on_one.export_preview'">
           <a :href="`/organization/${authStore()?.current_organization_uuid}/one-on-ones/${oneOnOne.one_on_one_id
             }/main`">
@@ -16,8 +24,9 @@
           {{ oneOnOne.name }}
         </div>
 
-        <div class="ml-auto pr-[40px]" :class="{ hidden: route.name == 'one_on_one.export_preview' }">
+        <div class="ml-auto pr-[40px] flex" :class="{ hidden: route.name == 'one_on_one.export_preview' }">
           <SessionTimer />
+          <MacroTimer :session="currentSession" />
         </div>
       </div>
       <!-- show in export preview route -->
@@ -151,6 +160,7 @@ import ExportMacro from './components/Export/Macros/index.vue'
 import NoteAndInsights from './components/NotesAndInsights/index.vue'
 import Button from '@/components/atomic-design/atoms/Button.vue'
 import SessionStatus from '@/enum/modules/session/SessionStatus'
+import MacroTimer from './components/MacroTimer.vue'
 
 // states
 const isLoaded = ref(false)
@@ -202,11 +212,6 @@ const currentSession = computed(() =>
   )
 )
 
-// @ts-ignore
-// const handleViewRecording = () => {
-//   sessionRecorderModal.value?.show()
-// }
-
 // methods
 async function fetch() {
   isLoaded.value = false
@@ -216,7 +221,8 @@ async function fetch() {
         'oneOnOneUsers.user.profile',
         'oneOnOneUsers.user.employmentProfile.resultsCoach',
         'videoRoom',
-        'latestSession'
+        'latestSession',
+        'macros'
       ]
     })
     .then(() => {
@@ -236,7 +242,7 @@ function fetchSession() {
         sessionable_id: oneOnOne.value?.one_on_one_id,
         sessionable_type: Model.OneOnOne,
         session_date: format(oneOnOneStore().currentDate, 'yyyy-MM-dd'),
-        eager_loads: ['coachingLog', 'attendances']
+        eager_loads: ['coachingLog', 'attendances', 'timers']
       },
       abort_controller: abortController,
       use_fetch_history: true

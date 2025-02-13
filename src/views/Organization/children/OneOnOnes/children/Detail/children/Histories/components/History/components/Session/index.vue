@@ -23,8 +23,9 @@
             :class="{ '!text-danger': session.status == 'missed', '!text-warning': session.status == 'stopped' || session.status == 'in-progress' }"
             v-if="session.status != 'pending'">
             <div v-if="session.status != 'missed'">
-              <div v-for="(duration, index)  in milliDuration" :key="index" v-tippy="'Duration'">{{
-        useDateFormatter().humanReadableTimeStringV2(duration.time_run_in_milliseconds, "--") }}</div>
+              <div v-tippy="'Duration'">
+                {{ useDateFormatter().humanReadableTimeStringV2(milliDuration?.time_run_in_milliseconds, "--") }}
+              </div>
             </div>
             <div v-if="session.status == 'missed'">no duration</div>
           </div>
@@ -129,6 +130,7 @@ import SessionRecorderModal from '@/components/atomic-design/organisms/RecorderM
 import Attendance from './components/Attendance.vue'
 import SuperAdmins from '@/configs/Role/SuperAdmins';
 import { authStore } from '@/stores/auth';
+import TimerPurpose from '@/enum/modules/timer/TimerPurpose';
 
 const props = defineProps({
   session: {
@@ -159,7 +161,7 @@ const formattedDate = computed(() => {
 })
 
 // @ts-ignore
-const milliDuration = computed(() => props.session?.timers.filter(i => i.timerable_id === props.session.session_id))
+const milliDuration = computed(() => props.session?.timers.find(i => i.timerable_id === props.session.session_id && i.purpose === TimerPurpose.Default))
 const sessionAttendances = computed(() => sessionAttendanceStore().entries.filter(i => i.session_id === props.session.session_id && i.role != 'observer'))
 
 const sessionRedirect = computed(() => {

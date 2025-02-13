@@ -4,10 +4,9 @@
       }}</label>
     <select id="selects"
       class="py-[0.2rem] disabled:text-gray-700 disabled:bg-gray-200 select-icon border text-gray-900 text-base block w-full no-focus-visible focus:ring-3 focus:ring-blue-200"
-      :class="[padding, rounded, error]" @change="handleUpdate" :disabled="disabled">
+      :class="[padding, rounded, error]" v-model="inputModel" @change="handleUpdate" :disabled="disabled">
       <option v-for="(option, index) in options" :key="index"
-        :class="[{ 'bg-white text-primary': value === option.value }]" :value="option.value"
-        :selected="option.value === value">
+        :class="[{ 'bg-white text-primary': value === option.value }]" :value="option.value">
         <slot name="selects" v-bind="option">{{ option.label }}</slot>
       </option>
     </select>
@@ -18,7 +17,7 @@
 <script setup>
 import { HasError } from 'vform/src/components/tailwind'
 
-import { computed } from 'vue'
+import { computed, ref, watch } from 'vue'
 
 const props = defineProps({
   modelValue: {
@@ -44,6 +43,7 @@ const props = defineProps({
   disabled: Boolean,
 })
 
+const inputModel = ref()
 const emits = defineEmits(['update:modelValue', 'change'])
 
 const value = computed(() => {
@@ -92,6 +92,10 @@ function handleUpdate(event) {
     emits('update:modelValue', event.target.value)
   }
 }
+
+watch(() => value.value, (value) => {
+  inputModel.value = value
+}, { immediate: true })
 </script>
 
 <style type="scss" scoped>
