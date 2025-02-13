@@ -46,8 +46,8 @@
             :class="{ '!text-danger': row.status == 'missed', '!text-warning': row.status == 'stopped' || row.status == 'in-progress' }"
             v-if="row.status != 'pending'">
             <div v-if="row.status != 'missed'">
-              <div v-for="(duration, index) in getMilliDuration(row)" :key="index" v-tippy="'Duration'">
-                {{ useDateFormatter().humanReadableTimeStringV2(duration.time_run_in_milliseconds, "--") }}
+              <div v-tippy="'Duration'">
+                {{ useDateFormatter().humanReadableTimeStringV2(row.stopwatch?.time_run_in_milliseconds, "--") }}
               </div>
             </div>
             <div v-if="row.status == 'missed'" class="capitalize">no duration</div>
@@ -147,7 +147,7 @@ const query = computed(() => {
   const baseQuery = {
     sessionable_id: props.oneOnOne.one_on_one_id,
     sessionable_type: 'one_on_one',
-    eager_loads: ['attendances.user.profile', 'timers'],
+    eager_loads: ['attendances.user.profile', 'stopwatch'],
     order_by: 'session_date',
     order_direction: 'DESC',
   };
@@ -159,10 +159,6 @@ const query = computed(() => {
 
   return baseQuery;
 });
-
-function getMilliDuration(session: any) {
-  return session?.timers?.filter((i: any) => i.timerable_id === session.session_id) || [];
-}
 
 function handleWhenLoaded(data: any) {
   if (!data.data.length) {
