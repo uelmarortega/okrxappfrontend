@@ -7,8 +7,10 @@
     <CreatedScoreboard :activity="activity" v-if="activity.description == 'okrx:created'" />
     <UpdatedScoreboard :activity="activity" v-else-if="activity.description == 'okrx:updated'"
       :moduleType="moduleType" />
-    <DuplicateSource :activity="activity" v-else-if="activity.description == 'okrx:duplicate_okrx'" />
-    <DuplicateNew :activity="activity" v-else-if="activity.description == 'okrx:new_duplicated_okrx'" />
+    <DuplicateSource :activity="activity" v-else-if="activity.description == 'okrx:duplicate_okrx'"
+      :moduleType="moduleType" />
+    <DuplicateNew :activity="activity" v-else-if="activity.description == 'okrx:new_duplicated_okrx'"
+      :moduleType="moduleType" />
 
     <UpdatedStatusScoreboard :activity="activity" v-else-if="activity.description == 'okrx:status_update'" />
     <UpdatedProgressType :activity="activity" v-else-if="activity.description == 'okrx:progress_type_update'" />
