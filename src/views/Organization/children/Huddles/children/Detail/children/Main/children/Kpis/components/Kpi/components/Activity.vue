@@ -14,7 +14,8 @@
 
       <div class="mb-3 min-h-[450px] p-4 py-6 border-b">
         <div class="mx-auto">
-          <ActivityLogs :subjectType="Model.Okrx" :subjectId="kpi.okrx_id" class="max-h-[400px]" />
+          <ActivityLogs :subjectType="Model.Okrx" :subjectId="kpi.okrx_id" class="max-h-[400px]"
+            :moduleType="Model.Kpi" />
         </div>
       </div>
 

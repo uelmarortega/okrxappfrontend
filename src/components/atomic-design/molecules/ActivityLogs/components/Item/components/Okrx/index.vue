@@ -5,7 +5,8 @@
     </div>
 
     <CreatedScoreboard :activity="activity" v-if="activity.description == 'okrx:created'" />
-    <UpdatedScoreboard :activity="activity" v-else-if="activity.description == 'okrx:updated'" />
+    <UpdatedScoreboard :activity="activity" v-else-if="activity.description == 'okrx:updated'"
+      :moduleType="moduleType" />
     <DuplicateSource :activity="activity" v-else-if="activity.description == 'okrx:duplicate_okrx'" />
     <DuplicateNew :activity="activity" v-else-if="activity.description == 'okrx:new_duplicated_okrx'" />
 
@@ -83,7 +84,11 @@ const props = defineProps({
     type: Number,
     required: true,
   },
-  isLatestOnlyDisplay: Boolean
+  isLatestOnlyDisplay: Boolean,
+  moduleType: {
+    type: String,
+    default: 'okrx'
+  }
 })
 
 const causer = computed(() => props.activity?.causer)

@@ -12,7 +12,8 @@
 
         <div>
           <div v-if="subjectType == Model.Okrx">
-            <OkrxLogs :activity="activity" :subjectId="subjectId" :isLatestOnlyDisplay="isLatestOnlyDisplay" />
+            <OkrxLogs :activity="activity" :subjectId="subjectId" :isLatestOnlyDisplay="isLatestOnlyDisplay"
+              :moduleType="moduleType" />
           </div>
           <!-- add other modules here -->
           <!-- make sure theres the activity and model type -->
@@ -49,7 +50,11 @@ const props = defineProps({
     type: Number,
     required: true,
   },
-  isLatestOnlyDisplay: Boolean
+  isLatestOnlyDisplay: Boolean,
+  moduleType: {
+    type: String,
+    default: 'okrx'
+  }
 })
 
 
