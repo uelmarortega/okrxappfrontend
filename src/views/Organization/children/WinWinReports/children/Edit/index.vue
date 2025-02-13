@@ -35,6 +35,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { Spinner } from 'flowbite-vue'
 import Swal from 'sweetalert2'
+import { useRouter, useRoute } from 'vue-router'
 
 // composables
 import { start_time, end_time } from '@/composables/utils/useDefaultScheduleTime'
@@ -48,7 +49,7 @@ import NotEditablePage from '@/components/atomic-design/atoms/NotEditablePage.vu
 
 //store
 import { winWinReportStore } from '@/stores/win_win/win_win_report'
-import { useRouter, useRoute } from 'vue-router'
+import { scheduleIntegrationStore } from '@/stores/schedule/schedule_integration'
 
 //type
 import type { TsdFeedbackForm } from '@/types/TsdFeedback/TsdFeedbackForm'
@@ -343,6 +344,7 @@ function handleDelete() {
       winWinReportStore()
         .delete(Number(route.params.win_win_report_id))
         .then(() => {
+          scheduleIntegrationStore().clear()
           router.push({ name: 'win_win_reports' })
         })
       Swal.close()

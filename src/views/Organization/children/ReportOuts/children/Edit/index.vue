@@ -13,6 +13,7 @@ import Form from '@/lib/Form'
 //store
 import { reportOutStore } from '@/stores/report_out/report_out'
 import { useRouter, useRoute } from 'vue-router'
+import { scheduleIntegrationStore } from '@/stores/schedule/schedule_integration'
 
 // common components
 import Update from '@/components/atomic-design/molecules/Update/index.vue'
@@ -122,6 +123,7 @@ function handleDelete() {
       reportOutStore()
         .delete(Number(route.params.report_out_id))
         .then(() => {
+          scheduleIntegrationStore().clear()
           router.push({ name: 'report_outs' })
         })
       Swal.close()

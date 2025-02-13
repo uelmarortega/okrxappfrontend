@@ -19,6 +19,7 @@ import Swal from 'sweetalert2'
 //store
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 import { useRoute, useRouter } from 'vue-router'
+import { scheduleIntegrationStore } from '@/stores/schedule/schedule_integration'
 
 //types
 import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
@@ -193,6 +194,7 @@ function handleDelete() {
       oneOnOneStore()
         .delete(Number(route.params.one_on_one_id))
         .then(() => {
+          scheduleIntegrationStore().clear()
           router.push({ name: 'one-on-ones' })
         })
       Swal.close()
