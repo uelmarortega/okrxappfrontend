@@ -25,7 +25,7 @@ function generateActivityDescription(properties: LogProperties): string {
 
   if (attributes.type === 'okr') {
     itemType = 'scoreboard';
-  } else if (!attributes.type && attributes.okrxable_type === 'huddle-kpi') {
+  } else if (!attributes.type && (attributes.okrxable_type === 'huddle-kpi' || attributes.okrxable_type === 'user-kpi')) {
     itemType = 'kpi';
   }
 
