@@ -112,6 +112,13 @@ function sendToProviderCalendar(provider: ProviderType) {
             'provider': provider.name
           })
         )
+        .catch ((error) => {
+          if (error.status === 403) {
+            toast.error(`Permission not granted to add events to ${capitalize(provider.name)} calendar`)
+          } else {
+            toast.error(`Failed to add the event to ${capitalize(provider.name)} calendar`)
+          }
+        })
         .finally(() => provider.is_busy = false)
       Swal.close()
     }
