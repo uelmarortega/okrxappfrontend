@@ -5,22 +5,38 @@
 </template>
 
 <script setup lang="ts">
+// npm dependencies
+import { computed } from 'vue';
 
-defineProps({
+// enums
+import Model from '@/enum/modules/Model'
+
+const props = defineProps({
   activity: {
     type: Object,
     required: true
   },
+  moduleType: {
+    type: String,
+    default: 'okrx'
+  }
 })
 
 interface LogProperties {
   duplicated_okrx: Record<string, string>;
 }
 
+const moduleLabel = computed(() => {
+  if (props.moduleType === Model.Kpi) {
+    return 'KPI';
+  }
+  return 'Scoreboard';
+});
+
 function generateActivityDescription(properties: LogProperties): string {
   const { duplicated_okrx } = properties;
 
   // Generate the description
-  return `Duplicated the scoreboard. Duplicated scoreboard name <span class="text-gray-700">${duplicated_okrx.objective_statement}</span>.`;
+  return `Duplicated the ${moduleLabel.value}. Duplicated ${moduleLabel.value} name <span class="text-gray-700">${duplicated_okrx.objective_statement}</span>.`;
 }
 </script>

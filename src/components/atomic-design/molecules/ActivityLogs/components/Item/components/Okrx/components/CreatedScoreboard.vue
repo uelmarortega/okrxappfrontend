@@ -5,7 +5,6 @@
 </template>
 
 <script setup lang="ts">
-
 defineProps({
   activity: {
     type: Object,
@@ -18,10 +17,21 @@ interface LogProperties {
   attributes: Record<string, string>;
 }
 
+
 function generateActivityDescription(properties: LogProperties): string {
   const { attributes } = properties;
 
+  let itemType = 'xfactor'; // Default type
+
+  if (attributes.type === 'okr') {
+    itemType = 'scoreboard';
+  } else if (!attributes.type && (attributes.okrxable_type === 'huddle-kpi' || attributes.okrxable_type === 'user-kpi')) {
+    itemType = 'kpi';
+  }
+
   // Generate the description
-  return `Created the ${attributes.type == 'okr' ? 'scoreboard' : 'xfactor'} <span class="text-gray-700 capitalize">${attributes.type == 'okr' ? attributes.objective_statement : attributes.xfactor_statement}</span>.`;
+  return `Created the ${itemType} <span class="text-gray-700 capitalize">${attributes.type === 'okr' || attributes.okrxable_type === 'huddle-kpi' || attributes.okrxable_type === 'user-kpi' ? attributes.objective_statement : attributes.xfactor_statement
+    }</span>.`;
 }
+
 </script>

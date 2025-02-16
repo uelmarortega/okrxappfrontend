@@ -3,7 +3,7 @@
   <InfiniteScroll :query="query" :store="activityStore()" identifierField="activity_log_id" class="w-full top-full"
     v-if="!isLatestOnlyDisplay">
     <template v-slot:body="item">
-      <Item :activity="item" :subjectType="subjectType" :subjectId="subjectId" />
+      <Item :activity="item" :subjectType="subjectType" :subjectId="subjectId" :moduleType="moduleType" />
     </template>
 
     <!-- Custom noResult slot -->
@@ -18,7 +18,7 @@
   <div v-else class="w-full">
     <!-- @vue-ignore -->
     <Item :activity="latestActivity" :subjectType="subjectType" :subjectId="subjectId"
-      :isLatestOnlyDisplay="isLatestOnlyDisplay" />
+      :isLatestOnlyDisplay="isLatestOnlyDisplay" :moduleType="moduleType" />
   </div>
 </template>
 
@@ -53,6 +53,11 @@ const props = defineProps({
   latestActivity: {
     type: Object as PropType<Activity>,
   },
+
+  moduleType: {
+    type: String,
+    default: 'okrx'
+  }
 })
 
 const query = computed(() => {
