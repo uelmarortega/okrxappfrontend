@@ -6,7 +6,7 @@
     <div class="flex flex-col space-y-3">
       <div v-if="selected_provider">
         <button type="button"
-          v-if="selected_provider.is_connected"
+          v-if="schedule_integration?.created_by === authStore().user?.user_id"
           class="bg-white py-2 px-3 border border-red-500 text-center rounded-md hover:bg-red-500 text-base text-red-700 hover:text-white font-normal"
           @click="removeFromProviderCalendar(selected_provider)" :disabled="selected_provider.is_busy">
           <div class="flex items-center space-x-2">
