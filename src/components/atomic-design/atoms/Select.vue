@@ -7,7 +7,9 @@
       class="py-[0.2rem] disabled:text-gray-700 disabled:bg-gray-200 select-icon border text-gray-900 text-base block w-full no-focus-visible focus:ring-3 focus:ring-blue-200"
       :class="[padding, rounded, error]" v-model="inputModel" @change="handleUpdate" :disabled="disabled">
       <option value="" disabled hidden>{{ placeholderLabel }}</option>
-      <option v-for="(option, index) in options" :key="index" :value="option.value" :disabled="option.value === null">
+      <option v-for="(option, index) in options" :key="index"
+        :class="[{ 'bg-white text-primary': value === option.value }]" :value="option.value"
+        :disabled="option.value === null">
         <slot name="selects" v-bind="option">{{ option.label }}</slot>
       </option>
     </select>
