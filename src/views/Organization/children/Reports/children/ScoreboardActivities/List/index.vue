@@ -46,6 +46,10 @@
                     <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
                       Scoreboard Name
                     </th>
+                    <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base"
+                      v-if="query.okrxable_type == 'huddle'">
+                      Huddle Name
+                    </th>
                     <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
                       Type
                     </th>
@@ -69,6 +73,10 @@
                 <template v-slot:body="row">
                   <td class="border-r border-b text-base py-2 px-4 w-[500px]" @click="toggleView(row)">
                     {{ getScoreboardName(row) }}
+                  </td>
+                  <td class="border-r border-b text-base py-2 px-4 text-center" @click="toggleView(row)"
+                    v-if="query.okrxable_type == 'huddle'">
+                    {{ getHuddleName(row) }}
                   </td>
                   <td class="border-r border-b text-base py-2 px-4 text-center" @click="toggleView(row)">
                     {{ getScoreboardType(row) }}
@@ -134,6 +142,10 @@
                     <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
                       Scoreboard Name
                     </th>
+                    <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base"
+                      v-if="query.okrxable_type == 'huddle'">
+                      Huddle Name
+                    </th>
                     <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
                       Type
                     </th>
@@ -158,6 +170,11 @@
                   <td class="border-r border-b text-base py-2 px-4 w-[500px]" @click="toggleView(row)"
                     :class="row.okrx_id == route?.params?.okrx_id ? 'bg-blue-50' : ''">
                     {{ getScoreboardName(row) }}
+                  </td>
+                  <td class="border-r border-b text-base py-2 px-4 text-center" @click="toggleView(row)"
+                    :class="row.okrx_id == route?.params?.okrx_id ? 'bg-blue-50' : ''"
+                    v-if="query.okrxable_type == 'huddle'">
+                    {{ getHuddleName(row) }}
                   </td>
                   <td class="border-r border-b text-base py-2 px-4 text-center" @click="toggleView(row)"
                     :class="row.okrx_id == route?.params?.okrx_id ? 'bg-blue-50' : ''">
@@ -314,7 +331,6 @@ import PopoverUsers from './components/PopoverUsers.vue';
 import Progress from './components/Progress/index.vue'
 
 
-
 const table = ref<InstanceType<typeof Table>>()
 const noData = ref(false)
 const isLoading = ref(false)
@@ -362,7 +378,7 @@ const huddleUsers = computed(() => huddle.value?.limited_huddle_users?.map(i => 
 
 const sortFilter = computed(() => [
   { label: 'Sort By Field', value: null },
-  { label: 'Name', value: 'objective_statement' },
+  { label: 'Scoreboard Name', value: 'objective_statement' },
 ])
 
 function getScoreboardName(data: Okrx) {
@@ -371,6 +387,11 @@ function getScoreboardName(data: Okrx) {
   } else {
     return data.xfactor_statement
   }
+}
+
+function getHuddleName(data: Okrx) {
+  const huddle = huddleStore().entries.find((h: Huddle) => h.huddle_id == data.okrxable_id);
+  return huddle ? huddle.name ?? huddle.team_name : undefined;
 }
 
 function getScoreboardType(data: Okrx) {
