@@ -10,7 +10,7 @@
 
       <div class="detailed-info text-center mb-5" style="display: none;">
         <h2 class="text-md capitalize font-medium">{{ oneOnOne?.name + ' (' +
-      useDateFormatter().formatDate(oneOnOneStore().currentDate, 'LLL do, yyyy') + ')' }}</h2>
+          useDateFormatter().formatDate(oneOnOneStore().currentDate, 'LLL do, yyyy') + ')' }}</h2>
         <div>Member: {{ memberProfile?.full_name }}</div>
         <div>Leader: {{ leaderProfile?.full_name }}</div>
       </div>
@@ -37,11 +37,11 @@
               <Scoreboard :oneOnOne="oneOnOne" />
             </div>
           </div>
-          <div class="border bg-white macro action-item" v-if="filterExportForm.actionItem">
+          <!-- <div class="border bg-white macro action-item" v-if="filterExportForm.actionItem">
             <div class="p-4 overflow-auto">
               <ActionItem :oneOnOne="oneOnOne" :session="session" isExport />
             </div>
-          </div>
+          </div> -->
           <div class="border bg-white macro" v-if="filterExportForm.coachingLog">
             <div class="p-4 overflow-auto">
               <CoachingLog :oneOnOne="oneOnOne" :currentDate="currentDate" :session="session" />
