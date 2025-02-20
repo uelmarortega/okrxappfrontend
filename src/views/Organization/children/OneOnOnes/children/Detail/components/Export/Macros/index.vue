@@ -30,10 +30,10 @@
         <TaskPriority class="absolute top-[50%] translate-y-[-50%] dark" width="15" />
         <span class="ml-[24px]">Task Priorities</span>
       </Switch>
-      <Switch v-model="filterExport.actionItem" class="my-1">
+      <!-- <Switch v-model="filterExport.actionItem" class="my-1">
         <Fa :icon="['fal', 'hand-point-up']" class="mr-2" />
         Action Items
-      </Switch>
+      </Switch> -->
       <Switch v-model="filterExport.retroStat" class="my-1"
         v-tippy="{ content: `${filterExport.retroStat ? '' : 'Retro stats disabled by default due to pagination'}`, placement: 'left' }">
         <RetroStatisticInActive class="absolute top-[50%] translate-y-[-50%]" :width="15" />
@@ -93,7 +93,7 @@ const filterExport = ref({
   agenda: true,
   scoreboard: true,
   taskPriority: true,
-  actionItem: true,
+  // actionItem: true,
   retroStat: false,
   coachingLog: true,
   framework: false,
