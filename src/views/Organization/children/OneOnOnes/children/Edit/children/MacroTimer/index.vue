@@ -42,7 +42,7 @@
           v-model="form.macros.scoreboards.default_timer_in_minutes"
           @change="updateTimer('scoreboards', ($event.target as HTMLInputElement).value)">
       </div>
-      <div class="flex items-center justify-between w-[410px]">
+      <!-- <div class="flex items-center justify-between w-[410px]">
         <h1 class="font-medium text-[13px] text-gray-800 leading-normal">
           Action Items
           <span class="text-sm text-gray-400">
@@ -53,7 +53,7 @@
           class="h-[33.2px] sm:text-[13px] text-gray-900 border border-gray-300 rounded-md no-focus-visible focus:ring-2 focus:ring-blue-300 disabled:text-slate-400"
           v-model="form.macros.action_items.default_timer_in_minutes"
           @change="updateTimer('action_items', ($event.target as HTMLInputElement).value)">
-      </div>
+      </div> -->
     </div>
   </div>
 </template>
@@ -84,7 +84,7 @@ const updateTimer = useDebounceFn((name: string, timer: string) => {
         checkin: 'Check-In',
         agenda: 'Agenda',
         scoreboards: 'Scoreboards',
-        action_items: 'Action Items',
+        // action_items: 'Action Items',
       }
 
       toast.success(`Default timer for ${macro[name as keyof typeof macro]} successfully updated`)
