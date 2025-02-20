@@ -1,14 +1,25 @@
 <template>
   <div>
-    <Radio v-model="form.okrx_id" name="okrx_id" :value="okrx.okrx_id">
+    <!-- default component selector -->
+    <Radio v-model="form.okrx_id" name="okrx_id" :value="okrx.okrx_id" v-if="!checkboxType">
       <div class="bg-white rounded border border-gray-300 w-full">
-        <ObjectiveStatement @restored="$emit('restored')"
-          :okrx="okrx" inputClass="border-b rounded-b-none" />
+        <ObjectiveStatement @restored="$emit('restored')" :okrx="okrx" inputClass="border-b rounded-b-none" />
         <KeyResult ref="keyResult" :okrx="okrx" />
       </div>
     </Radio>
-    <div class="pl-7 pt-3 pb-3 xfactors" >
-      <XFactor class="mb-3" v-for="x_factor in xFactors" :key="x_factor.okrx_id" :okrx="x_factor" :form="form" />
+
+    <!-- multiple component selector in checkbox mode -->
+    <CheckBox :modelValue="getCheckboxModel(okrx.okrx_id)"
+      @update:model-value="updateCheckboxModel(okrx.okrx_id, $event)" v-else>
+      <div class="bg-white rounded border border-gray-300 w-full">
+        <ObjectiveStatement @restored="$emit('restored')" :okrx="okrx" inputClass="border-b rounded-b-none" />
+        <KeyResult ref="keyResult" :okrx="okrx" />
+      </div>
+    </CheckBox>
+
+    <div class="pl-7 pt-3 pb-3 xfactors" :class="{ 'xfactorConnectorOverflow': checkboxType }">
+      <XFactor class="mb-3" v-for="x_factor in xFactors" :key="x_factor.okrx_id" :okrx="x_factor" :form="form"
+        :getCheckboxModel="getCheckboxModel" :updateCheckboxModel="updateCheckboxModel" :checkbox-type="checkboxType" />
     </div>
   </div>
 </template>
@@ -32,6 +43,7 @@ import Radio from '@/components/atomic-design/atoms/Radio.vue'
 import ObjectiveStatement from './components/ObjectiveStatement/index.vue'
 import KeyResult from './components/KeyResult/index.vue'
 import XFactor from './components/XFactor/index.vue'
+import CheckBox from '@/components/atomic-design/atoms/Checkbox.vue'
 
 const props = defineProps({
   okrx: {
@@ -58,7 +70,26 @@ const props = defineProps({
   showXFactors: {
     type: Boolean,
   },
+  checkboxType: {
+    type: Boolean,
+  }
 })
+
+const emits = defineEmits(['updateFormOkrxIds', 'restored'])
+
+const getCheckboxModel = (itemId: number) => {
+  if (!props.checkboxType) return false; // Prevent execution if checkboxType is false
+  return props.form.okrx_ids.includes(itemId);
+};
+const updateCheckboxModel = (itemId: number, isChecked: boolean) => {
+  if (!props.checkboxType) return; // Prevent execution if checkboxType is false
+  if (isChecked) {
+    props.form.okrx_ids.push(itemId);
+  } else {
+    const selectedOkrxIds = props.form.okrx_ids.filter((id: number) => id !== itemId);
+    emits("updateFormOkrxIds", selectedOkrxIds);
+  }
+};
 
 // computed
 const xFactors = computed(() => okrxStore().entries.filter(i => i.parent_id === props.okrx.okrx_id && i.type === OkrxType.Xfactor).sort((a, b) => a.order - b.order))
@@ -78,8 +109,15 @@ const keyResult: any = ref(null)
     --tw-border-opacity: 1;
     background: rgb(216 219 226 / var(--tw-border-opacity));
     height: calc(100% - 30px);
-      height: calc(100% - 100px);
-      width: 1px;
+    height: calc(100% - 100px);
+    width: 1px;
+  }
+}
+
+.xfactorConnectorOverflow {
+  &::before {
+    z-index: 1;
+    height: calc(100% - 83px);
   }
 }
 </style>

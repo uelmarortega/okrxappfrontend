@@ -4,6 +4,7 @@ import { authStore } from '../auth'
 import { okrxStore } from './okrx'
 import type { Ref } from 'vue'
 import type { OkrxDisplay } from '@/types/Okrx/OkrxDisplay'
+import axios from 'axios'
 
 export const okrxDisplayStore = defineStore('okrx_display', () => {
   const crud = useCrud({
@@ -17,6 +18,21 @@ export const okrxDisplayStore = defineStore('okrx_display', () => {
       }
     }
   })
+
+  /**
+   * Admin's Dashboard Multiple Scoreboard Display Selection 
+   */
+  const postMultipleDisplay = (form: Form) => {
+    return new Promise((resolve, reject) => {
+      axios.post(`${import.meta.env.VITE_BACKEND_URL}/api/okrx_displays/mass-insert`, form)
+        .then((data) => {
+          resolve(data)
+        })
+        .catch((err) => {
+          reject(err)
+        })
+    })
+  }
 
   /**
    * Listen to Broadcast Channel
@@ -42,9 +58,12 @@ export const okrxDisplayStore = defineStore('okrx_display', () => {
     })
   }
 
+
+
   return {
     ...crud,
     entries: crud.entries as Ref<OkrxDisplay[]>,
-    listen
+    listen,
+    postMultipleDisplay,
   }
 })
