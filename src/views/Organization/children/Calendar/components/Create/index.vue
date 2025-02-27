@@ -8,7 +8,7 @@
 
       <div class="mb-3 min-h-[500px] px-4">
         <Activity class="mt-4 mb-2" :form="form" :participants="participants" />
-        <Integration v-model="form.send_to_microsoft_teams" />
+        <Integration :form="form" />
       </div>
       <div class="flex items-center justify-between pb-3 px-4">
         <button type="button" @click="hide" :disabled="form.busy"
@@ -89,7 +89,7 @@ const form = ref<Form>(
     review_time: null,
     eager_loads: ['authScheduleUser'],
 
-    send_to_microsoft_teams: false
+    send_to: null,
   })
 )
 
