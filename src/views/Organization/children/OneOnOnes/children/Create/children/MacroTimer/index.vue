@@ -39,7 +39,7 @@
           class="h-[33.2px] sm:text-[13px] text-gray-900 border border-gray-300 rounded-md no-focus-visible focus:ring-2 focus:ring-blue-300 disabled:text-slate-400"
           v-model="form.macros.scoreboards.default_timer_in_minutes">
       </div>
-      <div class="flex items-center justify-between w-[410px]">
+      <!-- <div class="flex items-center justify-between w-[410px]">
         <h1 class="font-medium text-[13px] text-gray-800 leading-normal">
           Action Items
           <span class="text-sm text-gray-400">
@@ -49,7 +49,7 @@
         <input type="number"
           class="h-[33.2px] sm:text-[13px] text-gray-900 border border-gray-300 rounded-md no-focus-visible focus:ring-2 focus:ring-blue-300 disabled:text-slate-400"
           v-model="form.macros.action_items.default_timer_in_minutes">
-      </div>
+      </div> -->
     </div>
   </div>
 </template>

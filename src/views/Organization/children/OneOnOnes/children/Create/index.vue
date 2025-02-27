@@ -1,13 +1,7 @@
 <template>
   <div v-permission="'1:1 Meetings.create'" possiblyRenderUnableToAccessPage>
-    <Create
-      :menus="menuItems"
-      :module-name="moduleName"
-      :module-list="moduleList"
-      :form="form"
-      :store="oneOnOneStore()"
-      @successful="redirect"
-    />
+    <Create :menus="menuItems" :module-name="moduleName" :module-list="moduleList" :form="form" :store="oneOnOneStore()"
+      @successful="redirect" />
   </div>
 </template>
 
@@ -51,7 +45,7 @@ menuItems.value = [
       'macro.checkin.default_timer_in_minutes',
       'macro.agenda.default_timer_in_minutes',
       'macro.scoreboards.default_timer_in_minutes',
-      'macro.action_items.default_timer_in_minutes',
+      // 'macro.action_items.default_timer_in_minutes',
     ]
   },
   /**
@@ -137,10 +131,10 @@ const form: any = ref(
         is_enabled: true,
         default_timer_in_minutes: 15,
       },
-      action_items: {
-        is_enabled: true,
-        default_timer_in_minutes: 5,
-      },
+      // action_items: {
+      //   is_enabled: true,
+      //   default_timer_in_minutes: 5,
+      // },
       clear_a_path: {
         is_enabled: true,
         default_timer_in_minutes: null,
