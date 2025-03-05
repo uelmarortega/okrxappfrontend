@@ -3,7 +3,7 @@
     @blur="$emit('blur')"
     ref="input"
     class="w-full border-0 py-1"
-    @change="submit"
+    @change="handleChange"
     v-model="form.current_value"
     type="text"
   />
@@ -23,7 +23,6 @@ import Form from '@/lib/Form'
 
 // composables
 import useStringMath from '@/composables/utils/useStringMath'
-import { useDebounceFn } from '@vueuse/core'
 
 const emits = defineEmits(['blur'])
 
@@ -36,6 +35,7 @@ const props = defineProps({
 
 // state
 const input = ref<HTMLElement>()
+const isSubmitting = ref(false)
 const form = ref<Form>(
   new Form({
     current_value: null,
@@ -44,7 +44,7 @@ const form = ref<Form>(
 )
 
 // methods
-const submit = useDebounceFn(() => {
+function submit() {
   if (typeof form.value?.current_value === 'string' && ! form.value.current_value.trim().length) {
     form.value.current_value = "0"
   }
@@ -61,7 +61,17 @@ const submit = useDebounceFn(() => {
     })
     emits('blur')
   }
-}, 500)
+}
+
+const handleChange = () => {
+  if (!isSubmitting.value) {
+    isSubmitting.value = true;
+    submit();
+    setTimeout(() => {
+      isSubmitting.value = false; 
+    }, 300); 
+  }
+};
 
 // methods
 function focus() {
@@ -71,7 +81,6 @@ function focus() {
 watch(
   () => props.okrx.current_value,
   () => {
-    console.log('here')
     form.value.current_value = props.okrx.current_value
   },
   { immediate: true }
