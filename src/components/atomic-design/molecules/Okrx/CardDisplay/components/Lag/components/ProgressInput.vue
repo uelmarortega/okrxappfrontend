@@ -23,6 +23,7 @@ import Form from '@/lib/Form'
 
 // composables
 import useStringMath from '@/composables/utils/useStringMath'
+import { useDebounceFn } from '@vueuse/core'
 
 const emits = defineEmits(['blur'])
 
@@ -43,7 +44,7 @@ const form = ref<Form>(
 )
 
 // methods
-function submit() {
+const submit = useDebounceFn(() => {
   if (typeof form.value?.current_value === 'string' && ! form.value.current_value.trim().length) {
     form.value.current_value = "0"
   }
@@ -60,7 +61,7 @@ function submit() {
     })
     emits('blur')
   }
-}
+}, 500)
 
 // methods
 function focus() {
@@ -70,6 +71,7 @@ function focus() {
 watch(
   () => props.okrx.current_value,
   () => {
+    console.log('here')
     form.value.current_value = props.okrx.current_value
   },
   { immediate: true }
