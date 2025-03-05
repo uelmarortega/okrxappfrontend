@@ -154,7 +154,9 @@ export const okrxStore = defineStore('okrx', () => {
           const okrx = data as Okrx
 
           if (okrx.status == Status.Active && !isKpi(okrx.okrx_id)) {
-            okrxTrendStore().fetch([okrx.okrx_id], true)
+            setTimeout(() => {
+              okrxTrendStore().fetch([okrx.okrx_id], true)
+            }, 300)
           }
         })
         .catch((error) => {

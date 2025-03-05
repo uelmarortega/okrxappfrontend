@@ -341,7 +341,6 @@ export default function useCrud(options: {
               insert(e.model)
             })
             .listen('.deleted', (e: { model: any }) => {
-              console.log('deleted', e.model)
               remove(e.model)
             })
 
