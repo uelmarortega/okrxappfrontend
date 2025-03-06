@@ -512,7 +512,7 @@ export default <RouteRecordRaw[]>[
                 name: 'one_on_one.powerhour',
                 component: () =>
                   import(
-                    '@/views/Organization/children/OneOnOnes/children/Detail/children/PowerHour/index.vue'
+                    '@/views/Organization/children/OneOnOnes/children/Detail/children/Powerhour/index.vue'
                   )
               },
             ]
