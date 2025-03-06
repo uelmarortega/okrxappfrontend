@@ -58,7 +58,7 @@
           <TaskPriority class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] dark" width="50" />
         </a>
       </router-link>
-      <router-link :to="{ name: 'one_on_one.action_items', query: routeRedirection.query }" custom
+      <!-- <router-link :to="{ name: 'one_on_one.action_items', query: routeRedirection.query }" custom
         v-slot="{ route, isActive, href, navigate }">
         <a v-tippy="{ content: 'Action Items', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2"
           :href="href" @click="(evt) => {
@@ -69,7 +69,7 @@
           <Fa :icon="['fal', 'hand-point-up']"
             class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" />
         </a>
-      </router-link>
+      </router-link> -->
 
       <router-link :to="{ name: 'one_on_one.retrospective_stats', query: routeRedirection.query }" custom
         v-slot="{ route, isActive, href, navigate }">
@@ -154,7 +154,7 @@
         </a>
       </router-link>
 
-      <div class="border-t"></div>
+      <div class="border-t" v-if="session"></div>
 
       <button v-if="session" v-tippy="{ content: 'Copilot', placement: 'left' }"
         :class="copilotSessionStore().isWidgetExpanded ? 'text-primary' : 'text-gray-700'"

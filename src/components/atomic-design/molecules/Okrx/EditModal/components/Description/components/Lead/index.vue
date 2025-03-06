@@ -138,6 +138,7 @@ const form = ref<Form>(
     frequency: null,
     operator: null,
     enable_lower_upper_limits: null,
+    maintain_waypoints: false,
     lower_limit: null,
     upper_limit: null,
     eager_loads: ['okrxWaypoints']

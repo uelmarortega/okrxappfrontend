@@ -39,6 +39,7 @@
 // npm dependencies
 import { ref, onMounted, computed } from 'vue'
 import axios from 'axios'
+import { useRouter, useRoute } from 'vue-router'
 
 // common components
 import Update from '@/components/atomic-design/molecules/Update/index.vue'
@@ -46,7 +47,9 @@ import LoadingIndicator from '@/components/atomic-design/molecules/LoadingIndica
 
 //store
 import { retrospectiveStore } from '@/stores/retrospective/retrospective'
-import { useRouter, useRoute } from 'vue-router'
+import { scheduleIntegrationStore } from '@/stores/schedule/schedule_integration'
+
+//composables
 import useRetrospective from '@/composables/utils/Retrospective/useRetrospective'
 
 const menuItems = ref<{ name: String; link: String; fields: Array<string> }[]>([])
@@ -128,7 +131,7 @@ function fetchRetrospective() {
         'retrospectiveUsers.user.positions',
         'retrospectiveHuddles.huddle.huddleUsers',
         'retrospectiveFormat.retrospectiveTabs',
-        'schedule.scheduleIntegrations'
+        'schedule.scheduleIntegration'
       ]
     })
     .then((retrospective: any) => {
@@ -183,6 +186,7 @@ function handleDelete() {
       retrospectiveStore()
         .delete(Number(route.params.retrospective_id))
         .then(() => {
+          scheduleIntegrationStore().clear()
           router.push({ name: 'retrospectives' })
         })
       Swal.close()

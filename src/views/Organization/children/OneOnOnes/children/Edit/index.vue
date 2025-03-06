@@ -1,6 +1,5 @@
 <template>
-  <div v-if="isLoaded && oneOnOne"
-    v-permission="useOneOnOne().checkIfAuthCanEdit(oneOnOne)"
+  <div v-if="isLoaded && oneOnOne" v-permission="useOneOnOne().checkIfAuthCanEdit(oneOnOne)"
     possiblyRenderUnableToAccessPage>
     <Update :menus="menuItems" :module-name="moduleName" :module-list="moduleList" :form="form" :title="title"
       @delete="handleDelete" :show-save-button="false" />
@@ -19,6 +18,7 @@ import Swal from 'sweetalert2'
 //store
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 import { useRoute, useRouter } from 'vue-router'
+import { scheduleIntegrationStore } from '@/stores/schedule/schedule_integration'
 
 //types
 import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
@@ -55,7 +55,7 @@ menuItems.value = [
       'macro.checkin.default_timer_in_minutes',
       'macro.agenda.default_timer_in_minutes',
       'macro.scoreboards.default_timer_in_minutes',
-      'macro.action_items.default_timer_in_minutes',
+      // 'macro.action_items.default_timer_in_minutes',
     ]
   },
   // Disabling Macros Settings for now.
@@ -170,7 +170,7 @@ function fetchOneOnOne() {
         'oneOnOneClient.organization',
         'oneOnOneUsers.user.profile',
         'oneOnOneUsers.user.positions',
-        'schedule.scheduleIntegrations',
+        'schedule.scheduleIntegration',
         'macros',
       ]
     })
@@ -192,7 +192,7 @@ function fetchOneOnOne() {
         form.value.update({
           one_on_one_users: participants,
         })
-        
+
         form.value.leader = one_on_one.one_on_one_users.find((user: { role: string }) => user.role === 'leader')
         form.value.leader_user_id = one_on_one.one_on_one_users.find((user: { role: string }) => user.role === 'leader')['one_on_one_user_id']
         form.value.member = one_on_one.one_on_one_users.find((user: { role: string }) => user.role === 'member')
@@ -218,7 +218,7 @@ function fetchOneOnOne() {
         form.value.macros.checkin = macro_details(MacroName.checkin, form.value.macros.checkin.default_timer_in_minutes)
         form.value.macros.scoreboards = macro_details(MacroName.scoreboards, form.value.macros.scoreboards.default_timer_in_minutes)
         form.value.macros.action_items = macro_details(MacroName.action_items, form.value.macros.action_items.default_timer_in_minutes)
-        form.value.macros.clear_a_path =  macro_details(MacroName.clear_a_path, form.value.macros.clear_a_path.default_timer_in_minutes)
+        form.value.macros.clear_a_path = macro_details(MacroName.clear_a_path, form.value.macros.clear_a_path.default_timer_in_minutes)
         form.value.macros.frameworks = macro_details(MacroName.frameworks, form.value.macros.frameworks.default_timer_in_minutes)
         form.value.macros.top_priorities = macro_details(MacroName.top_priorities, form.value.macros.top_priorities.default_timer_in_minutes)
         form.value.macros.coaching = macro_details(MacroName.coaching, form.value.macros.coaching.default_timer_in_minutes)
@@ -246,6 +246,7 @@ function handleDelete() {
       oneOnOneStore()
         .delete(Number(route.params.one_on_one_id))
         .then(() => {
+          scheduleIntegrationStore().clear()
           router.push({ name: 'one-on-ones' })
         })
       Swal.close()
