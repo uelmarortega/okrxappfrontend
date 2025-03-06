@@ -1,4 +1,5 @@
 import useCrud from '@/composables/pinia/useCrud'
+import axios from 'axios'
 import { defineStore } from 'pinia'
 import { userStore } from '../user'
 import { authStore } from '../auth'
@@ -81,10 +82,32 @@ export const winWinReportStore = defineStore('win_win_report', () => {
     return crud.listen(channel_name)
   }
 
+  function generateScoreboardAiInsights(win_win_report_id: number, session_id: number) {
+    return new Promise((resolve, reject) => {
+      const session = sessionStore().entries.find(i => i.session_id == session_id)
+      sessionStore().insert({
+        session_id,
+        meta: {
+          ...session?.meta,
+          scoreboard_ai_insights_status: 'in-progress'
+        }
+      })
+
+      axios.post(`${import.meta.env.VITE_BACKEND_URL}/api/win_win_reports/${win_win_report_id}/generate_scoreboard_ai_insights`, {
+        session_id
+      })
+      .then(({ data: { data } }: any) => {
+        resolve(data)
+      })
+      .catch(reject)
+    })
+  }
+
   return {
     ...crud,
     entries: crud.entries.value as WinWinReport[],
     listen,
+    generateScoreboardAiInsights,
     ...useDateNavigation(),
     ...useReportingDateNavigator(),
     ...useWinWinReporting(),

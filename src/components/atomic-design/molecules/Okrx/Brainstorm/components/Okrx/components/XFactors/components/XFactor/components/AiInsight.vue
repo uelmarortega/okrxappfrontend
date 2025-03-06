@@ -4,13 +4,14 @@
       <Fa :icon="['fal', 'wand-sparkles']" class="text-primary mr-3 animate-pulse" />
     </div>
     <div>
-      <div class="font-semibold">AI Coach</div>
+      <div class="flex">
+        <div class="font-semibold">AI Coach</div>
+        <EditModal class="ml-auto" v-if="role && aiInsight" :aiInsight="aiInsight" :role="role" />
+      </div>
 
       <div class="whitespace-pre-line">
         {{
-          authOneOnOneUser?.role == OneOnOneUserRole.Member
-            ? content?.team_member_insight
-            : content?.leader_insight
+          role == OneOnOneUserRole.Member ? content?.team_member_insight : content?.leader_insight
         }}
       </div>
     </div>
@@ -29,11 +30,16 @@ import type { Okrx } from '@/types/Okrx/Okrx'
 // enums
 import useOneOnOne from '@/composables/utils/OneOnOne/useOneOnOne'
 import AiInsightType from '@/enum/modules/ai/AiInsightType'
+import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole'
 
 // stores
 import { aiInsightStore } from '@/stores/ai/ai_insight'
 import { okrxStore } from '@/stores/okrx/okrx'
-import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole'
+import { winWinReportStore } from '@/stores/win_win/win_win_report'
+import { authStore } from '@/stores/auth'
+
+// module components
+import EditModal from '@/views/Organization/children/OneOnOnes/children/AIPowered/children/Insights/components/Generated/components/OkrxOverview/components/Item/components/EditModal.vue'
 
 const props = defineProps({
   okrx: {
@@ -44,11 +50,19 @@ const props = defineProps({
 
 // computed
 const session = computed(() => okrxStore().currentSession)
-const authOneOnOneUser = computed(() =>
-  session.value?.sessionable_type == Model.OneOnOne
-    ? useOneOnOne().getAuthOneOnOneUser(session.value?.sessionable_id)
-    : null
-)
+const role = computed(() => {
+  if (session.value?.sessionable_type == Model.OneOnOne) {
+    return useOneOnOne().getAuthOneOnOneUser(session.value?.sessionable_id)?.role
+  } else if (session.value?.sessionable_type == Model.WinWinReport) {
+    return winWinReportStore().entries.find(
+      (i) => i.win_win_report_id == session.value?.sessionable_id
+    )?.user_id == authStore().user_id
+      ? OneOnOneUserRole.Member
+      : OneOnOneUserRole.Leader
+  }
+
+  return null
+})
 const aiInsight = computed(() =>
   aiInsightStore().entries.find((i) => {
     if (i.type == AiInsightType.OkrxOverview) {

@@ -1,6 +1,6 @@
 <template>
   <div class="p-4 border-b">
-    <div class="flex items-center">
+    <div class="flex items-center mb-2">
       <div>
         <UserAvatarGroup :users="users" />
       </div>
@@ -9,7 +9,7 @@
       </div>
     </div>
 
-    <Brainstorm ref="brainstorm" :query="query" :okrxable-id="huddle.huddle_id" okrxable-type="huddle"
+    <Brainstorm ref="brainstorm" :query="query" :okrxable-id="huddle.huddle_id" isXFactorAiInsightsDisplayed okrxable-type="huddle"
       isIncludeRetired />
   </div>
 </template>
