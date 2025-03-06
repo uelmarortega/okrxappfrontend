@@ -186,14 +186,14 @@ import { Spinner } from 'flowbite-vue'
 
 // stores
 // import { userStore } from '@/stores/user'
-import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
+// import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
 import { performanceStore } from '@/stores/power_hour/performance'
 import { rankingStore } from '@/stores/power_hour/ranking'
 
 // types
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 import type { WinWinReport } from '@/types/WinWinReport/WinWinReport'
-import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
+// import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
 
 // enums
 import Model from '@/enum/modules/Model';
@@ -207,7 +207,7 @@ import Avatar from '@/components/atomic-design/atoms/Avatar.vue'
 
 type ActionableData = OneOnOne | WinWinReport
 
-const props = defineProps({
+defineProps({
   actionableData: {
     type: Object as PropType<ActionableData>,
   },
@@ -241,15 +241,15 @@ const rankings = computed(() => {
   const ids = rankingStore().entries.map(entry => entry.id);
   return rankingStore().entries.filter(entry => ids.indexOf(entry.id) === ids.lastIndexOf(entry.id));
 });
-const oneOnOneUsers = computed<OneOnOneUser[]>(() => {
-  if (props.actionableType === Model.OneOnOne) {
-    // 1:1
-    return oneOnOneUserStore().entries.filter(
-      (entry: OneOnOneUser) => entry.one_on_one_id === props.actionableData?.one_on_one_id
-    );
-  }
-  return []; // Fallback if actionableType is not OneOnOne
-});
+// const oneOnOneUsers = computed<OneOnOneUser[]>(() => {
+//   if (props.actionableType === Model.OneOnOne) {
+//     // 1:1
+//     return oneOnOneUserStore().entries.filter(
+//       (entry: OneOnOneUser) => entry.one_on_one_id === props.actionableData?.one_on_one_id
+//     );
+//   }
+//   return []; // Fallback if actionableType is not OneOnOne
+// });
 
 
 // const memberProfile = computed(() =>
