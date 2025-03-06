@@ -196,7 +196,7 @@ import type { WinWinReport } from '@/types/WinWinReport/WinWinReport'
 // import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
 
 // enums
-import Model from '@/enum/modules/Model';
+// import Model from '@/enum/modules/Model';
 import Rankings from '@/enum/modules/powerhour/rankings'
 
 // common components
