@@ -264,9 +264,10 @@ import {
   faBolt as faBoltSolid,
   faEye as faEyeSolid,
   faA as faASolid,
-  faArrowRightToLine as faArrowRightToLineSolid,
-  faArrowLeftToLine as faArrowLeftToLineSolid,
+  faUserMagnifyingGlass as faUserMagnifyingGlassSolid,
   faArrowsRetweet as faArrowsRetweetSolid,
+  faArrowRightToLine as faArrowRightToLineSolid,
+  faArrowLeftToLine as faArrowLeftToLineSolid
 } from '@fortawesome/pro-solid-svg-icons'
 
 import {
@@ -523,6 +524,7 @@ library.add(
   faSparklesSolid,
   faMessageSlashSolid,
   faSquareCheckSolid,
+  faBarsFilter,
   faRotate,
   faCircleXmark,
   faListSolid,
@@ -553,11 +555,12 @@ library.add(
   faTableList,
   faEyeSolid,
   faASolid,
+  faUserMagnifyingGlassSolid,
+  faArrowsRetweetSolid,
   faArrowRightToLine,
   faArrowRightToLineSolid,
   faArrowLeftToLine,
   faArrowLeftToLineSolid,
-  faArrowsRetweetSolid,
   faTrophy,
 )
 

@@ -1,4 +1,3 @@
-import type { Note } from '../Note/Note'
 import type { Schedule } from '../Schedule/Schedule'
 import type { Session } from '../Session/Session'
 import type { VideoRoom } from '../VideoRoom/VideoRoom'
@@ -48,11 +47,6 @@ type Huddle = {
   child_teams: Huddle[]
   hide: boolean
   expand: boolean
-
-  isKeepNoteWidgetExpanded: boolean,
-  isKeepNoteArchiveExpanded: boolean,
-  noteActiveSelection: Note,
-  noteLoadSelection: Note,
 }
 
 export type { Huddle }

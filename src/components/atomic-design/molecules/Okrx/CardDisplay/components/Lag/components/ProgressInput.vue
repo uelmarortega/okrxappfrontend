@@ -3,7 +3,7 @@
     @blur="$emit('blur')"
     ref="input"
     class="w-full border-0 py-1"
-    @change="submit"
+    @change="handleChange"
     v-model="form.current_value"
     type="text"
   />
@@ -35,6 +35,7 @@ const props = defineProps({
 
 // state
 const input = ref<HTMLElement>()
+const isSubmitting = ref(false)
 const form = ref<Form>(
   new Form({
     current_value: null,
@@ -61,6 +62,16 @@ function submit() {
     emits('blur')
   }
 }
+
+const handleChange = () => {
+  if (!isSubmitting.value) {
+    isSubmitting.value = true;
+    submit();
+    setTimeout(() => {
+      isSubmitting.value = false; 
+    }, 300); 
+  }
+};
 
 // methods
 function focus() {
