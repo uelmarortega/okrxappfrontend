@@ -5,7 +5,7 @@
         <XFactor class="inline-block" /> {{ content?.name }}
       </div>
       <div class="ml-auto">
-        <EditModal :aiInsight="aiInsight" :oneOnOneUser="oneOnOneUser" />
+        <EditModal v-if="oneOnOneUser?.role" :aiInsight="aiInsight" :role="oneOnOneUser?.role" />
       </div>
     </div>
 

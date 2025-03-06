@@ -1,27 +1,42 @@
 <template>
-  <div class="w-full h-full bg-white rounded border flex flex-col" :class="{ 'absolute': !isExport }">
-    <div class="border-b p-3">
+  <div class="w-full h-full bg-white rounded border flex flex-col" :class="{ absolute: !isExport }">
+    <div class="border-b p-3 flex">
       <div class="font-semibold text-lg">OKRx and Scoreboards</div>
+      <div class="ml-auto">
+        <Button v-if="!sessionMeta.scoreboard_ai_insights_status" size="sm" @click="generateAiInsights">
+          <Fa :icon="['fal', 'wand-sparkles']" class="mr-1" /> Generate AI Insights
+        </Button>
+        <div v-else-if="sessionMeta.scoreboard_ai_insights_status == 'in-progress'" class="animate-pulse text-sm">
+          <Fa :icon="['fal', 'wand-sparkles']" class="mr-1" /> Generating AI Insights...
+        </div>
+      </div>
     </div>
     <div class="relative flex-1 flex">
       <div class="flex-1 border-r flex flex-col">
-        <div class="border-b p-3 font-semibold">
-          {{ user?.profile?.first_name }}'s Scoreboards
-        </div>
+        <div class="border-b p-3 font-semibold">{{ user?.profile?.first_name }}'s Scoreboards</div>
         <div class="grow relative">
           <PerfectScrollbar class="w-full h-full p-4" :class="{ '!absolute': !isExport }">
-            <Brainstorm ref="brainstorm" :query="okrxQuery" :okrxable-id="winWinReport.user_id" okrxable-type="user"
-              isIncludeRetired />
+            <Brainstorm
+              ref="brainstorm"
+              :query="okrxQuery"
+              :okrxable-id="winWinReport.user_id"
+              okrxable-type="user"
+              isIncludeRetired
+              isXFactorAiInsightsDisplayed
+            />
           </PerfectScrollbar>
         </div>
       </div>
       <div class="flex-1 border-r flex flex-col">
-        <div class="border-b p-3 font-semibold">
-          Team Scoreboards
-        </div>
+        <div class="border-b p-3 font-semibold">Team Scoreboards</div>
         <div class="grow relative">
-          <InfiniteScroll :query="huddleQuery" :store="huddleStore()" identifierField="huddle_id" class="w-full h-full"
-            :class="{ '!absolute': !isExport }">
+          <InfiniteScroll
+            :query="huddleQuery"
+            :store="huddleStore()"
+            identifierField="huddle_id"
+            class="w-full h-full"
+            :class="{ '!absolute': !isExport }"
+          >
             <template v-slot:body="item">
               <!-- item -->
               <Huddle class="mb-4" :huddle="item" :win-win-report="winWinReport" />
@@ -34,22 +49,29 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { format, parseISO } from 'date-fns';
-import { computed, type PropType } from 'vue';
+import { format, parseISO } from 'date-fns'
+import { computed, watch, type PropType } from 'vue'
 
 // stores
-import { userStore } from '@/stores/user';
-import { huddleStore } from '@/stores/huddle/huddle';
+import { userStore } from '@/stores/user'
+import { huddleStore } from '@/stores/huddle/huddle'
 
 // types
-import type { WinWinReport } from '@/types/WinWinReport/WinWinReport';
+import type { WinWinReport } from '@/types/WinWinReport/WinWinReport'
 
 // common components
 import Brainstorm from '@/components/atomic-design/molecules/Okrx/Brainstorm/index.vue'
 import InfiniteScroll from '@/components/atomic-design/molecules/InfiniteScroll.vue'
+import Button from '@/components/atomic-design/atoms/Button.vue'
 
 // relative components
 import Huddle from './components/Huddle.vue'
+import { sessionStore } from '@/stores/session/session'
+import { useRoute } from 'vue-router'
+import Model from '@/enum/modules/Model'
+import { winWinReportStore } from '@/stores/win_win/win_win_report'
+import { aiInsightStore } from '@/stores/ai/ai_insight'
+import { okrxStore } from '@/stores/okrx/okrx'
 
 const props = defineProps({
   winWinReport: {
@@ -58,11 +80,58 @@ const props = defineProps({
   },
   isExport: {
     type: Boolean
-  },
+  }
 })
 
+const route = useRoute()
+
 // computed
-const user = computed(() => userStore().entries.find(i => i.user_id === props.winWinReport.user_id))
-const okrxQuery = computed(() => ({ include_retired: true, date_range: { from: format(parseISO(props.winWinReport.period_start_date), 'yyyy-MM-dd'), to: format(parseISO(props.winWinReport.period_end_date), 'yyyy-MM-dd') } }))
-const huddleQuery = computed(() => ({ member_user_id: props.winWinReport.user_id, eager_loads: ['limitedHuddleUsers.user.profile'], per_page: 2 }))
+const currentSession = computed(() =>
+  sessionStore().entries.find(
+    (i) =>
+      i.sessionable_id == Number(route.params.win_win_report_id) &&
+      i.sessionable_type === Model.WinWinReport
+  )
+)
+const sessionMeta = computed(() => currentSession.value?.meta)
+const user = computed(() =>
+  userStore().entries.find((i) => i.user_id === props.winWinReport.user_id)
+)
+const okrxQuery = computed(() => ({
+  include_retired: true,
+  date_range: {
+    from: format(parseISO(props.winWinReport.period_start_date), 'yyyy-MM-dd'),
+    to: format(parseISO(props.winWinReport.period_end_date), 'yyyy-MM-dd')
+  }
+}))
+const huddleQuery = computed(() => ({
+  member_user_id: props.winWinReport.user_id,
+  eager_loads: ['limitedHuddleUsers.user.profile'],
+  per_page: 2
+}))
+
+// functions
+function generateAiInsights() {
+  winWinReportStore().generateScoreboardAiInsights(props.winWinReport.win_win_report_id, currentSession.value?.session_id as number)
+}
+function fetchAiInsights() {
+  aiInsightStore()
+    .get({
+      params: {
+        ai_insightable_id: currentSession.value?.session_id,
+        ai_insightable_type: 'session',
+        not_paginated: true
+      },
+      use_fetch_history: true
+    })
+}
+
+watch(() => currentSession.value?.meta.scoreboard_ai_insights_status, () => {
+  if (currentSession.value?.meta.scoreboard_ai_insights_status === 'completed') {
+    fetchAiInsights()
+  }
+}, { immediate: true })
+watch(() => currentSession.value, () => {
+  okrxStore().setCurrentSession(currentSession.value)
+}, { immediate: true })
 </script>
