@@ -115,7 +115,9 @@
         </a>
       </router-link>
 
-      <router-link :to="{ name: 'one_on_one.powerhour' }" custom v-slot="{ route, isActive, href, navigate }">
+      <!-- specifically for goteam instance only for now -->
+      <router-link :to="{ name: 'one_on_one.powerhour' }" custom v-slot="{ route, isActive, href, navigate }"
+        v-if="authStore().currentOrganization?.organization_id === 1">
         <a v-tippy="{ content: 'Power Hour', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2"
           :href="href" @click="(evt) => {
             navigate(evt)
@@ -189,6 +191,7 @@ import type { Session } from '@/types/Session/Session'
 // stores
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 import { copilotSessionStore } from '@/stores/ai/copilot_session'
+import { authStore } from '@/stores/auth'
 
 // composables
 import useMacroControl from '@/composables/utils/Session/useMacroControl'

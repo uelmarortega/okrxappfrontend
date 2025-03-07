@@ -8,7 +8,7 @@
           :src="badgeSrc" alt="Badge" />
       </div>
       <div class="w-full p-2">
-        <div role="status" class="animate-pulse w-[90%]" v-if="isLoading">
+        <div role="status" class="animate-pulse w-[90%]" v-if="isLoading || !isUserConnected">
           <div class="h-2 bg-gray-200 rounded-full dark:bg-gray-700 w-[70%] mb-2.5"></div>
           <div class="h-2 bg-gray-200 rounded-full dark:bg-gray-700 w-[70%] mb-2.5"></div>
         </div>
@@ -24,7 +24,7 @@
         <div class="flex items-center">
           <Fa :icon="['fal', 'trophy']" class="text-warning text-[24px] mr-1" />
 
-          <div role="status" class="animate-pulse w-[90%]" v-if="isLoading">
+          <div role="status" class="animate-pulse w-[90%]" v-if="isLoading || !isUserConnected">
             <div class="h-2 bg-gray-200 rounded-full dark:bg-gray-700 w-[90%]"></div>
           </div>
 
@@ -46,7 +46,7 @@
         <div class="flex items-center">
           <Fa :icon="['fas', 'sparkles']" class="text-primary text-[24px] mr-1" />
 
-          <div role="status" class="animate-pulse w-[90%]" v-if="isLoading">
+          <div role="status" class="animate-pulse w-[90%]" v-if="isLoading || !isUserConnected">
             <div class="h-2 bg-gray-200 rounded-full dark:bg-gray-700 w-[60%]"></div>
           </div>
 
@@ -66,7 +66,7 @@
     <div class="w-[250px] flex items-center pl-3">
       <div class="w-full">
         <div class="h-[27px] flex items-center">
-          <div v-if="isLoading" class="animate-pulse w-full">
+          <div v-if="isLoading || !isUserConnected" class="animate-pulse w-full">
             <div class="h-2.5 rounded-full bg-gray-200 rounded-full"></div>
           </div>
           <div v-else class="w-full bg-gray-200 rounded-full h-2.5 dark:bg-gray-700 relative overflow-hidden">
@@ -76,7 +76,7 @@
         </div>
         <div class="flex justify-between items-center">
           <div class="text-gray-600 font-medium">To next level</div>
-          <div v-if="isLoading" class="animate-pulse w-[20%]">
+          <div v-if="isLoading || !isUserConnected" class="animate-pulse w-[20%]">
             <div class="h-2 bg-gray-200 rounded-full"></div>
           </div>
           <div class="text-gray-600 font-medium" v-else>{{ performance?.badge?.percentage }}%</div>
@@ -104,6 +104,9 @@ const props = defineProps({
   isLoading: {
     type: Boolean
   },
+  isUserConnected: {
+    type: Boolean
+  }
 })
 
 const performance = computed(() => props.performances)

@@ -52,7 +52,7 @@
           </template>
 
           <!-- user rank -->
-          <template v-slot:uniqueRow>
+          <template v-slot:uniqueRow v-if="isUserConnected">
             <td class="border-r text-base py-2 px-4 text-center bg-blue-100">
               <div class="flex justify-center">
                 <div class="font-bold text-md text-primary text-center">
@@ -232,6 +232,7 @@ const query: any = ref({
 
 const performanceUser = computed(() => performanceStore()?.userPerformance)
 const userRank = computed(() => rankingStore().userRank)
+const isUserConnected = computed(() => !!performanceStore().userPerformance);
 
 const rankings = computed(() => {
   const ids = rankingStore().entries.map(entry => entry.id);
