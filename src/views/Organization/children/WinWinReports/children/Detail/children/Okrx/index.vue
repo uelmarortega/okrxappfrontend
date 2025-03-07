@@ -2,11 +2,11 @@
   <div class="w-full h-full bg-white rounded border flex flex-col" :class="{ absolute: !isExport }">
     <div class="border-b p-3 flex">
       <div class="font-semibold text-lg">OKRx and Scoreboards</div>
-      <div class="ml-auto">
-        <Button v-if="!sessionMeta.scoreboard_ai_insights_status" size="sm" @click="generateAiInsights">
+      <div class="ml-auto" v-if="currentSession && winWinReport.facilitator_id == authStore().user_id">
+        <Button v-if="!sessionMeta?.scoreboard_ai_insights_status" size="sm" @click="generateAiInsights">
           <Fa :icon="['fal', 'wand-sparkles']" class="mr-1" /> Generate AI Insights
         </Button>
-        <div v-else-if="sessionMeta.scoreboard_ai_insights_status == 'in-progress'" class="animate-pulse text-sm">
+        <div v-else-if="sessionMeta?.scoreboard_ai_insights_status == 'in-progress'" class="animate-pulse text-sm">
           <Fa :icon="['fal', 'wand-sparkles']" class="mr-1" /> Generating AI Insights...
         </div>
       </div>
@@ -72,6 +72,7 @@ import Model from '@/enum/modules/Model'
 import { winWinReportStore } from '@/stores/win_win/win_win_report'
 import { aiInsightStore } from '@/stores/ai/ai_insight'
 import { okrxStore } from '@/stores/okrx/okrx'
+import { authStore } from '@/stores/auth'
 
 const props = defineProps({
   winWinReport: {
@@ -106,6 +107,7 @@ const okrxQuery = computed(() => ({
 }))
 const huddleQuery = computed(() => ({
   member_user_id: props.winWinReport.user_id,
+  user_id: props.winWinReport.user_id,
   eager_loads: ['limitedHuddleUsers.user.profile'],
   per_page: 2
 }))
