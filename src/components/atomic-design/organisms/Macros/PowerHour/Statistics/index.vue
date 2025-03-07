@@ -38,7 +38,8 @@
     </div>
 
     <div class="relative border border-b-0 my-4">
-      <PerfectScrollbar class="w-full" :class="{ 'pt-2 pr-3 h-[400px]': !isLoading && query.limit != 10 }">
+      <PerfectScrollbar class="w-full"
+        :class="{ 'pt-2 pr-3 h-[400px]': !isLoading && query.limit != 10 && computedPerformances.session_history.length > 10 }">
         <Table ref="table" :items="computedPerformances.session_history" :identifier-field="'meeting_id'"
           v-if="!isLoading">
           <template v-slot:header>
