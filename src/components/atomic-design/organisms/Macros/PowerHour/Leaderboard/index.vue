@@ -57,11 +57,9 @@
               <div class="flex justify-center">
                 <div class="font-bold text-md text-primary text-center">
                   <!-- @vue-ignore -->
-                  <Fa :icon="['fas', 'caret-down']" class="mr-1 text-[15px] text-danger"
-                    v-if="!performanceUserRanking?.promoted" />
+                  <Fa :icon="['fas', 'caret-down']" class="mr-1 text-[15px] text-danger" v-if="!userRank?.promoted" />
                   <Fa :icon="['fas', 'caret-up']" class="mr-1 text-[15px] text-success" v-else />
-                  {{ performanceUserRanking?.rank
-                  }}
+                  {{ userRank?.rank }}
                 </div>
               </div>
             </td>
@@ -70,12 +68,11 @@
                 <div class="member-list flex items-center">
                   <div class="flex">
                     <div class="member">
-                      <div :row="performanceUserRanking?.id" class="rounded-full hover:ring-2 hover:ring-green-300"
-                        v-tippy="{
-                          content: `<span class='capitalize text-sm'>${performanceUserRanking?.name} </br>(${performanceUserRanking?.position ? performanceUserRanking?.position : 'Unassigned'}) </span>`,
-                          placement: 'top'
-                        }">
-                        <Avatar :value="performanceUserRanking?.avatar" :size="32" :style="{
+                      <div :row="userRank?.id" class="rounded-full hover:ring-2 hover:ring-green-300" v-tippy="{
+                        content: `<span class='capitalize text-sm'>${userRank?.name} </br>(${userRank?.position ? userRank?.position : 'Unassigned'}) </span>`,
+                        placement: 'top'
+                      }">
+                        <Avatar :value="userRank?.avatar" :size="32" :style="{
                           width: '32px',
                           height: '32px',
                         }" />
@@ -83,10 +80,10 @@
                     </div>
                     <div class="ml-3">
                       <div class="font-medium text-left">
-                        {{ performanceUserRanking?.name }}
+                        {{ userRank?.name }}
                       </div>
                       <div class="text-slate-400 text-sm text-ellipsis overflow-hidden text-left">
-                        {{ performanceUserRanking?.position || 'Unassigned' }}
+                        {{ userRank?.position || 'Unassigned' }}
                       </div>
                     </div>
                   </div>
@@ -99,11 +96,11 @@
               </div>
             </td>
             <td class="border-r border-b text-base py-2 px-4 text-center font-medium bg-blue-100"
-              :class="`${cssClass(performanceUserRanking?.attendance)}`">
-              {{ performanceUserRanking?.attendance }}
+              :class="`${cssClass(userRank?.attendance)}`">
+              {{ userRank?.attendance }}
             </td>
             <td class="border-r border-b text-base text-center py-2 px-4 bg-blue-100">
-              {{ performanceUserRanking?.ffs }}
+              {{ userRank?.ffs }}
             </td>
           </template>
 
@@ -227,20 +224,20 @@ const topRangeOptions = [
 
 const selectedRange = ref(topRangeOptions[0].value);
 
-const query = ref({
+const query: any = ref({
   keyword: null,
   top: 10,
-  workspace_id: 32
+  workspace_id: 32,
 })
 
-const performanceUserRanking = computed(() => {
-  return rankingStore().entries.find((user: any) => user.id === performanceStore().userPerformance?.user?.id)
-})
+const performanceUser = computed(() => performanceStore()?.userPerformance)
+const userRank = computed(() => rankingStore().userRank)
 
 const rankings = computed(() => {
   const ids = rankingStore().entries.map(entry => entry.id);
   return rankingStore().entries.filter(entry => ids.indexOf(entry.id) === ids.lastIndexOf(entry.id));
 });
+
 // const oneOnOneUsers = computed<OneOnOneUser[]>(() => {
 //   if (props.actionableType === Model.OneOnOne) {
 //     // 1:1
@@ -250,7 +247,6 @@ const rankings = computed(() => {
 //   }
 //   return []; // Fallback if actionableType is not OneOnOne
 // });
-
 
 // const memberProfile = computed(() =>
 //   userStore().entries.find((i: any) => i.user_id == oneOnOneUsers.value.find((i: any) => i.role == 'member')?.user_id
@@ -287,17 +283,26 @@ function getRankings() {
   },)
 }
 
+function getUserRank() {
+  rankingStore().fetchUserRank({ keyword: performanceUser.value?.user.name, workspace_id: 32 })
+}
 
 watch(selectedRange, (newValue) => {
   query.value.top = newValue
 }, { deep: true });
 
+watch(() => query.value.keyword, (newValue) => {
+  if (!newValue) {
+    delete query.value.keyword;
+  }
+});
 
 watch(() => query.value, () => {
   getRankings()
 }, { immediate: false, deep: true })
 
 onMounted(() => {
+  getUserRank()
   getRankings()
 })
 
