@@ -1,27 +1,42 @@
 <template>
-  <div class="w-full h-full bg-white rounded border flex flex-col" :class="{ 'absolute': !isExport }">
-    <div class="border-b p-3">
+  <div class="w-full h-full bg-white rounded border flex flex-col" :class="{ absolute: !isExport }">
+    <div class="border-b p-3 flex">
       <div class="font-semibold text-lg">OKRx and Scoreboards</div>
+      <div class="ml-auto" v-if="currentSession && winWinReport.facilitator_id == authStore().user_id">
+        <Button v-if="!sessionMeta?.scoreboard_ai_insights_status" size="sm" @click="generateAiInsights">
+          <Fa :icon="['fal', 'wand-sparkles']" class="mr-1" /> Generate AI Insights
+        </Button>
+        <div v-else-if="sessionMeta?.scoreboard_ai_insights_status == 'in-progress'" class="animate-pulse text-sm">
+          <Fa :icon="['fal', 'wand-sparkles']" class="mr-1" /> Generating AI Insights...
+        </div>
+      </div>
     </div>
     <div class="relative flex-1 flex">
       <div class="flex-1 border-r flex flex-col">
-        <div class="border-b p-3 font-semibold">
-          {{ user?.profile?.first_name }}'s Scoreboards
-        </div>
+        <div class="border-b p-3 font-semibold">{{ user?.profile?.first_name }}'s Scoreboards</div>
         <div class="grow relative">
           <PerfectScrollbar class="w-full h-full p-4" :class="{ '!absolute': !isExport }">
-            <Brainstorm ref="brainstorm" :query="okrxQuery" :okrxable-id="winWinReport.user_id" okrxable-type="user"
-              isIncludeRetired />
+            <Brainstorm
+              ref="brainstorm"
+              :query="okrxQuery"
+              :okrxable-id="winWinReport.user_id"
+              okrxable-type="user"
+              isIncludeRetired
+              isXFactorAiInsightsDisplayed
+            />
           </PerfectScrollbar>
         </div>
       </div>
       <div class="flex-1 border-r flex flex-col">
-        <div class="border-b p-3 font-semibold">
-          Team Scoreboards
-        </div>
+        <div class="border-b p-3 font-semibold">Team Scoreboards</div>
         <div class="grow relative">
-          <InfiniteScroll :query="huddleQuery" :store="huddleStore()" identifierField="huddle_id" class="w-full h-full"
-            :class="{ '!absolute': !isExport }">
+          <InfiniteScroll
+            :query="huddleQuery"
+            :store="huddleStore()"
+            identifierField="huddle_id"
+            class="w-full h-full"
+            :class="{ '!absolute': !isExport }"
+          >
             <template v-slot:body="item">
               <!-- item -->
               <Huddle class="mb-4" :huddle="item" :win-win-report="winWinReport" />
@@ -34,12 +49,21 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { format, parseISO } from 'date-fns';
-import { computed, watch, type PropType } from 'vue';
+import { format, parseISO } from 'date-fns'
+import { computed, watch, type PropType } from 'vue'
+import { useRoute } from 'vue-router'
 
 // stores
-import { userStore } from '@/stores/user';
-import { huddleStore } from '@/stores/huddle/huddle';
+import { userStore } from '@/stores/user'
+import { huddleStore } from '@/stores/huddle/huddle'
+import { sessionStore } from '@/stores/session/session';
+import { winWinReportStore } from '@/stores/win_win/win_win_report';
+import { aiInsightStore } from '@/stores/ai/ai_insight';
+import { okrxStore } from '@/stores/okrx/okrx';
+import { authStore } from '@/stores/auth'
+
+// enums
+import Model from '@/enum/modules/Model';
 
 // types
 import type { WinWinReport } from '@/types/WinWinReport/WinWinReport'
@@ -48,14 +72,10 @@ import AiInsightType from '@/enum/modules/ai/AiInsightType'
 // common components
 import Brainstorm from '@/components/atomic-design/molecules/Okrx/Brainstorm/index.vue'
 import InfiniteScroll from '@/components/atomic-design/molecules/InfiniteScroll.vue'
+import Button from '@/components/atomic-design/atoms/Button.vue'
 
 // relative components
 import Huddle from './components/Huddle.vue'
-import Model from '@/enum/modules/Model';
-import { sessionStore } from '@/stores/session/session';
-import { winWinReportStore } from '@/stores/win_win/win_win_report';
-import { aiInsightStore } from '@/stores/ai/ai_insight';
-import { okrxStore } from '@/stores/okrx/okrx';
 
 const props = defineProps({
   winWinReport: {
@@ -64,8 +84,10 @@ const props = defineProps({
   },
   isExport: {
     type: Boolean
-  },
+  }
 })
+
+const route = useRoute()
 
 // computed
 const currentSession = computed(() =>
