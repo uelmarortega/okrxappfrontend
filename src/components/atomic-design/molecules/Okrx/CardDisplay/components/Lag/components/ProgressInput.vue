@@ -71,7 +71,7 @@ const handleChange = () => {
       isSubmitting.value = false; 
     }, 300); 
   }
-};
+}
 
 // methods
 function focus() {

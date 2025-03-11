@@ -3,7 +3,7 @@
     @blur="$emit('blur')"
     ref="input"
     class="w-full border-0 py-1"
-    @change="submit"
+    @change="handleChange"
     v-model="formCurrentVal"
     type="text"
   />
@@ -56,6 +56,7 @@ const form = ref<Form>(
   })
 )
 const formCurrentVal = ref<string>('')
+const isSubmitting = ref(false)
 
 // computed
 const currentDate = computed(() => {
@@ -107,6 +108,16 @@ function setFormCurrentVal() {
 }
 function focus() {
   input.value?.focus()
+}
+
+const handleChange = () => {
+  if (!isSubmitting.value) {
+    isSubmitting.value = true;
+    submit();
+    setTimeout(() => {
+      isSubmitting.value = false; 
+    }, 300); 
+  }
 }
 
 watch(
