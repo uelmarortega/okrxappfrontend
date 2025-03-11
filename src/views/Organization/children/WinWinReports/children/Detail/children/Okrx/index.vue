@@ -35,14 +35,15 @@
 <script setup lang="ts">
 // npm dependencies
 import { format, parseISO } from 'date-fns';
-import { computed, type PropType } from 'vue';
+import { computed, watch, type PropType } from 'vue';
 
 // stores
 import { userStore } from '@/stores/user';
 import { huddleStore } from '@/stores/huddle/huddle';
 
 // types
-import type { WinWinReport } from '@/types/WinWinReport/WinWinReport';
+import type { WinWinReport } from '@/types/WinWinReport/WinWinReport'
+import AiInsightType from '@/enum/modules/ai/AiInsightType'
 
 // common components
 import Brainstorm from '@/components/atomic-design/molecules/Okrx/Brainstorm/index.vue'
@@ -50,6 +51,11 @@ import InfiniteScroll from '@/components/atomic-design/molecules/InfiniteScroll.
 
 // relative components
 import Huddle from './components/Huddle.vue'
+import Model from '@/enum/modules/Model';
+import { sessionStore } from '@/stores/session/session';
+import { winWinReportStore } from '@/stores/win_win/win_win_report';
+import { aiInsightStore } from '@/stores/ai/ai_insight';
+import { okrxStore } from '@/stores/okrx/okrx';
 
 const props = defineProps({
   winWinReport: {
@@ -62,7 +68,54 @@ const props = defineProps({
 })
 
 // computed
-const user = computed(() => userStore().entries.find(i => i.user_id === props.winWinReport.user_id))
-const okrxQuery = computed(() => ({ include_retired: true, date_range: { from: format(parseISO(props.winWinReport.period_start_date), 'yyyy-MM-dd'), to: format(parseISO(props.winWinReport.period_end_date), 'yyyy-MM-dd') } }))
-const huddleQuery = computed(() => ({ member_user_id: props.winWinReport.user_id, eager_loads: ['limitedHuddleUsers.user.profile'], per_page: 2 }))
+const currentSession = computed(() =>
+  sessionStore().entries.find(
+    (i) =>
+      i.sessionable_id == Number(route.params.win_win_report_id) &&
+      i.sessionable_type === Model.WinWinReport
+  )
+)
+const sessionMeta = computed(() => currentSession.value?.meta)
+const user = computed(() =>
+  userStore().entries.find((i) => i.user_id === props.winWinReport.user_id)
+)
+const okrxQuery = computed(() => ({
+  include_retired: true,
+  date_range: {
+    from: format(parseISO(props.winWinReport.period_start_date), 'yyyy-MM-dd'),
+    to: format(parseISO(props.winWinReport.period_end_date), 'yyyy-MM-dd')
+  }
+}))
+const huddleQuery = computed(() => ({
+  member_user_id: props.winWinReport.user_id,
+  user_id: props.winWinReport.user_id,
+  eager_loads: ['limitedHuddleUsers.user.profile'],
+  per_page: 2
+}))
+
+// functions
+function generateAiInsights() {
+  winWinReportStore().generateScoreboardAiInsights(props.winWinReport.win_win_report_id, currentSession.value?.session_id as number)
+}
+function fetchAiInsights() {
+  aiInsightStore()
+    .get({
+      params: {
+        ai_insightable_id: currentSession.value?.session_id,
+        ai_insightable_type: 'session',
+        type: AiInsightType.OkrxOverview,
+        not_paginated: true
+      },
+      use_fetch_history: true
+    })
+}
+
+watch(() => currentSession.value?.meta.scoreboard_ai_insights_status, () => {
+  if (currentSession.value?.meta.scoreboard_ai_insights_status === 'completed') {
+    fetchAiInsights()
+  }
+}, { immediate: true })
+watch(() => currentSession.value, () => {
+  okrxStore().setCurrentSession(currentSession.value)
+}, { immediate: true })
 </script>
