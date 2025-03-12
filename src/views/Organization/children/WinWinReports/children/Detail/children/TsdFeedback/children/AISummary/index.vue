@@ -1,7 +1,7 @@
 <template>
   <div>
     <LoaderPlaceholder v-if="!isLoaded" />
-    <div v-else class="my-[-25px]">
+    <div v-else>
       <VueMarkdown class="message-content ProseMirror" :source="aiSummary || ''" />
     </div>
   </div>
