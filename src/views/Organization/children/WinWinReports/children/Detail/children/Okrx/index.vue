@@ -51,13 +51,23 @@
 // npm dependencies
 import { format, parseISO } from 'date-fns'
 import { computed, watch, type PropType } from 'vue'
+import { useRoute } from 'vue-router'
 
 // stores
 import { userStore } from '@/stores/user'
 import { huddleStore } from '@/stores/huddle/huddle'
+import { sessionStore } from '@/stores/session/session';
+import { winWinReportStore } from '@/stores/win_win/win_win_report';
+import { aiInsightStore } from '@/stores/ai/ai_insight';
+import { okrxStore } from '@/stores/okrx/okrx';
+import { authStore } from '@/stores/auth'
+
+// enums
+import Model from '@/enum/modules/Model';
 
 // types
 import type { WinWinReport } from '@/types/WinWinReport/WinWinReport'
+import AiInsightType from '@/enum/modules/ai/AiInsightType'
 
 // common components
 import Brainstorm from '@/components/atomic-design/molecules/Okrx/Brainstorm/index.vue'
@@ -66,13 +76,6 @@ import Button from '@/components/atomic-design/atoms/Button.vue'
 
 // relative components
 import Huddle from './components/Huddle.vue'
-import { sessionStore } from '@/stores/session/session'
-import { useRoute } from 'vue-router'
-import Model from '@/enum/modules/Model'
-import { winWinReportStore } from '@/stores/win_win/win_win_report'
-import { aiInsightStore } from '@/stores/ai/ai_insight'
-import { okrxStore } from '@/stores/okrx/okrx'
-import { authStore } from '@/stores/auth'
 
 const props = defineProps({
   winWinReport: {
@@ -122,6 +125,7 @@ function fetchAiInsights() {
       params: {
         ai_insightable_id: currentSession.value?.session_id,
         ai_insightable_type: 'session',
+        type: AiInsightType.OkrxOverview,
         not_paginated: true
       },
       use_fetch_history: true

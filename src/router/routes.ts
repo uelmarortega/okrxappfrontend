@@ -648,6 +648,14 @@ export default <RouteRecordRaw[]>[
                 redirect: { name: 'win_win_report.tsd_feedback.forms' },
                 children: [
                   {
+                    path: 'ai_summary',
+                    name: 'win_win_report.tsd_feedback.ai_summary',
+                    component: () =>
+                      import(
+                        '@/views/Organization/children/WinWinReports/children/Detail/children/TsdFeedback/children/AISummary/index.vue'
+                      )
+                  },
+                  {
                     path: 'forms',
                     name: 'win_win_report.tsd_feedback.forms',
                     component: () =>

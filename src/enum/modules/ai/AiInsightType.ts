@@ -34,6 +34,8 @@ enum AiInsightType {
   WayForwardAndTeamMembersCommitments = 'way-forward-and-team-members-commitments',
   SupportResourcesNeeded = 'support-resources-needed',
   TimelinesAndFollowUps = 'timelines-and-follow-ups',
+
+  TsdFeedbackAISummary = 'tsd-feedback-ai-summary',
 }
 
 export default AiInsightType
