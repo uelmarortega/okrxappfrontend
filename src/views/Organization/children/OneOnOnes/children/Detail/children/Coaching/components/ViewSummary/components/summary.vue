@@ -289,13 +289,15 @@ const isAcknowledgedMemberAt = computed(() => {
 
 const userMember = computed(() => {
   // @ts-ignore
-  const member_id = props.oneOnOneUsers.find((i: any) => i.role == 'member')?.user_id
+  // const member_id = props.oneOnOneUsers.find((i: any) => i.role == 'member')?.user_id
+  const member_id = props.coachingLog?.member_id
   return userStore().entries.find((i: any) => i.user_id == props.coachingLog?.member_id || i.user_id == member_id)
 });
 
 const userLeader = computed(() => {
   // @ts-ignore
-  const leader_id = props.oneOnOneUsers.find((i: any) => i.role == 'leader')?.user_id
+  // const leader_id = props.oneOnOneUsers.find((i: any) => i.role == 'leader')?.user_id
+  const leader_id = props.coachingLog?.leader_id
   return userStore().entries.find((i: any) => i.user_id == props.coachingLog?.leader_id || i.user_id == leader_id)
 });
 
