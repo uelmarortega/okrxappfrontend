@@ -3,7 +3,7 @@
     @blur="$emit('blur')"
     ref="input"
     class="w-full border-0 py-1"
-    @change="handleChange"
+    @change="submit"
     v-model="formCurrentVal"
     type="text"
   />
@@ -48,6 +48,7 @@ const props = defineProps({
 
 // state
 const input = ref<HTMLElement>()
+const abortController = ref<AbortController>()
 const form = ref<Form>(
   new Form({
     okrx_id: null,
@@ -56,7 +57,6 @@ const form = ref<Form>(
   })
 )
 const formCurrentVal = ref<string>('')
-const isSubmitting = ref(false)
 
 // computed
 const currentDate = computed(() => {
@@ -80,6 +80,10 @@ const currentOkrxEntry = computed(() =>
 
 // methods
 function submit() {
+  if (abortController.value) {
+    abortController.value.abort()
+  }
+
   if (! formCurrentVal.value.trim().length) {
     formCurrentVal.value = "0"
   }
@@ -87,7 +91,9 @@ function submit() {
   if (setFormCurrentVal()) {
     form.value.okrx_id = props.okrx.okrx_id
     form.value.date = format(currentDate.value, 'yyyy-MM-dd')
-    okrxEntryStore().post(form.value)
+
+    abortController.value = new AbortController
+    okrxEntryStore().post(form.value, abortController.value)
     .catch(() => {
       formCurrentVal.value = props.currentValue.toString()
     })
@@ -110,15 +116,6 @@ function focus() {
   input.value?.focus()
 }
 
-const handleChange = () => {
-  if (!isSubmitting.value) {
-    isSubmitting.value = true;
-    submit();
-    setTimeout(() => {
-      isSubmitting.value = false; 
-    }, 300); 
-  }
-}
 
 watch(
   () => props.currentValue,

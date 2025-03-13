@@ -124,9 +124,9 @@ function watchInputs(){
   jQuery(document).on('blur', 'input[type=text]', () => {
     if(target.value){
       clearTimeout(delay.value)
-      if(originalValue.value !== target.value.value){
-        target.value.dispatchEvent(new CustomEvent('change'))
-      }
+      // if(originalValue.value !== target.value.value){
+      //   target.value.dispatchEvent(new CustomEvent('change'))
+      // }
 
       delay.value = setTimeout(() => {
         focused.value = false
