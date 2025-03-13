@@ -116,7 +116,6 @@ function focus() {
   input.value?.focus()
 }
 
-
 watch(
   () => props.currentValue,
   () => {
