@@ -303,13 +303,28 @@ const userLeader = computed(() => {
 
 const memberSignature = computed(() => {
   // @ts-ignore
-  const member_id = props.oneOnOneUsers.find((i: any) => i.role == 'member')?.user_id
+  const member_id = props.coachingLog?.member_id
+
+  if (!userSignatureStore().entries.find((i) => i.user_id == userMember.value?.user_id || i.user_id == member_id)) {
+    userSignatureStore().get({
+      params: {
+        user_ids: [member_id]
+      }
+    })
+  }
   return userSignatureStore().entries.find((i) => i.user_id == userMember.value?.user_id || i.user_id == member_id)
 });
 
 const leaderSignature = computed(() => {
   // @ts-ignore
-  const leader_id = props.oneOnOneUsers.find((i: any) => i.role == 'leader')?.user_id
+  const leader_id = props.coachingLog?.leader_id
+  if (!userSignatureStore().entries.find((i) => i.user_id == userMember.value?.user_id || i.user_id == leader_id)) {
+    userSignatureStore().get({
+      params: {
+        user_ids: [leader_id]
+      }
+    })
+  }
   return userSignatureStore().entries.find((i) => i.user_id == userLeader.value?.user_id || i.user_id == leader_id)
 });
 
