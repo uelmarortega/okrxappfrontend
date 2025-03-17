@@ -203,6 +203,7 @@ const query = reactive({
   start_date: format(startOfWeek(performanceStore().startOfWeek), 'yyyy-MM-dd'),
   end_date: format(endOfWeek(performanceStore().endOfWeek), 'yyyy-MM-dd'),
   workspace_id: 32,
+  timezone: -480,
   limit: 10
 })
 
