@@ -14,9 +14,9 @@
         <div class="member" v-if="user">
           <UserAvatar :id="oneOnOneUser.one_on_one_user_id" class="rounded-full hover:ring-2 hover:ring-green-300"
             :size="32" :user="user" v-tippy="{
-          content: `<span class='capitalize text-sm'>${user.profile?.full_name} </br>(${role}) </span>`,
-          placement: 'top'
-        }" />
+              content: `<span class='capitalize text-sm'>${user.profile?.full_name} </br>(${role}) </span>`,
+              placement: 'top'
+            }" />
         </div>
 
         <div class="ml-3" v-if="user">
@@ -37,7 +37,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref, type PropType, computed, watch } from 'vue'
+import { ref, type PropType, computed, watch, onMounted } from 'vue'
 import Swal from 'sweetalert2'
 import { format, parseISO } from 'date-fns'
 import { Button, Spinner } from 'flowbite-vue'
@@ -81,10 +81,7 @@ const emits = defineEmits(['storeSession', 'updateSession'])
 const signature: any = ref(null)
 
 //computed
-const user = computed(() =>
-  userStore().entries.find((i: any) => i.user_id == props.oneOnOneUser.user_id)
-)
-const isCurrentUser = computed(() => authStore().user_id == user.value?.user_id)
+
 const isAcknowledged = computed(() => {
   if (props.role == 'Leader') {
     return props.coachingLog?.leader_acknowledged || false
@@ -92,6 +89,19 @@ const isAcknowledged = computed(() => {
     return props.coachingLog?.member_acknowledged || false
   }
 })
+
+const user = computed(() => {
+  const { role, coachingLog, oneOnOneUser } = props;
+  const userId = isAcknowledged.value
+    ? role === 'Leader'
+      ? coachingLog?.leader_id
+      : coachingLog?.member_id
+    : oneOnOneUser?.user_id;
+
+  return userStore().entries.find((i: any) => i.user_id === userId);
+})
+
+const isCurrentUser = computed(() => authStore().user_id == user.value?.user_id)
 const acknowledgedAt = computed(() => {
   if (props.role == 'Leader') {
     if (props.coachingLog?.leader_acknowledged_at) {
@@ -192,6 +202,20 @@ watch(() => isAcknowledged.value, () => {
       })
     }
   }
+})
+
+onMounted(async () => {
+  //making sure we load user state from old participant in this 1:1
+  const { role, coachingLog, oneOnOneUser } = props;
+  const userId = isAcknowledged.value
+    ? role === 'Leader'
+      ? coachingLog?.leader_id
+      : coachingLog?.member_id
+    : oneOnOneUser?.user_id;
+
+  await userStore().find(userId, {
+    eager_loads: ['profile'],
+  }, undefined, true)
 })
 </script>
 
