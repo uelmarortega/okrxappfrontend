@@ -1,35 +1,35 @@
 <template>
-  <div class="p-3 my-4">
-    <div class="w-[800px] mx-auto">
+  <div class="p-6">
+    <div>
       <div class="text-left">
         <h1 class="text-gray-900 font-semibold text-lg">Integrations</h1>
         <p class="text-gray-700 text-base font-medium">Integrate OKRx app into your favorite tools to explode your
           business and team productivity</p>
       </div>
       <div class="mt-4">
-        <ul class="list-none">
-          <li class="flex items-start space-x-3 p-5 border border-gray-100/90 bg-gray-100/50 rounded-md"
+        <ul class="list-none space-y-3">
+          <li class="flex items-start justify-start p-5 border border-gray-100/90 bg-gray-100/50 rounded-md"
             v-for="(app, index) in apps" :key="index">
             <div>
               <img :src="app.img_src" class="w-11 h-11" />
             </div>
-            <div class="flex space-y-1">
-              <div class="flex-col mx-4">
+            <div class="flex-col grow mx-4">
+              <div>
                 <h1 class="text-gray-900 font-semibold text-md tracking-normal">{{ app.name }}</h1>
-                <div>
-                  <p class="text-gray-700 font-normal tracking-normal">{{ app.description }}</p>
-                </div>
               </div>
-              <div class="flex self-end">
-                <button v-if="!app.is_connected" type="button" @click="login(app)"
-                  class="text-base border border-blue-500 px-2.5 tracking-wide py-1.5 rounded-[3px] text-blue-500 hover:bg-blue-500 hover:text-white transition duration-75">
-                  Connect
-                </button>
-                <button v-else @click="logOut(app)" :disabled="isLoading"
-                  class="text-base border border-yellow-500 px-2.5 tracking-wide py-1.5 rounded-[3px] text-yellow-500 hover:bg-yellow-500 hover:text-white transition duration-75">
-                  Logout
-                </button>
+              <div>
+                <p class="text-gray-700 font-normal tracking-normal">{{ app.description }}</p>
               </div>
+            </div>
+            <div class="flex self-end">
+              <button v-if="!app.is_connected" type="button" @click="login(app)"
+                class="text-base border border-blue-500 px-2.5 tracking-wide py-1.5 rounded-[3px] text-blue-500 hover:bg-blue-500 hover:text-white transition duration-75">
+                Connect
+              </button>
+              <button v-else @click="disconnect(app)" :disabled="isLoading"
+                class="text-base border border-yellow-500 px-2.5 tracking-wide py-1.5 rounded-[3px] text-yellow-500 hover:bg-yellow-500 hover:text-white transition duration-75">
+                Disconnect
+              </button>
             </div>
           </li>
         </ul>
@@ -61,7 +61,7 @@ type Apps = {
 }
 
 const isLoading = ref(false)
-const apps = reactive<[Apps]>([
+const apps = reactive([
   {
     img_src: "https://upload.wikimedia.org/wikipedia/commons/c/c9/Microsoft_Office_Teams_%282018%E2%80%93present%29.svg",
     categories: ["communication"],
@@ -73,6 +73,18 @@ const apps = reactive<[Apps]>([
     is_connected: false,
     login_url: `oauth/provider/microsoft`,
     logout_url: 'oauth/provider/microsoft/logout'
+  },
+  {
+    img_src: "https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg",
+    categories: ["communication"],
+    name: "Google",
+    key: "google",
+    description:
+      "The Google Calendar integration enables creating, updating, and deleting calendar events.",
+    is_disabled: false,
+    is_connected: false,
+    login_url: `oauth/provider/google`,
+    logout_url: 'oauth/provider/google/logout'
   },
 ])
 const oauth_providers = computed(() => {
@@ -97,9 +109,9 @@ function login(app: Apps) {
     .catch((e) => console.error('failed to authenticate', e))
 }
 
-function logOut(app: Apps) {
+function disconnect(app: Apps) {
   Swal.fire({
-    title: `Do you want to logout to ${app.name}?`,
+    title: `Do you want to disconnect to ${app.name}?`,
     icon: 'warning',
     showCancelButton: true,
     confirmButtonColor: '#3085d6',
@@ -113,11 +125,11 @@ function logOut(app: Apps) {
       axios.post(appUrl(app.logout_url))
         .then(() => {
           app.is_connected = false
-          toast.success(`Successfully logout to ${app.name}`)
+          toast.success(`Successfully disconnected to ${app.name}`)
           oauthProviderStore().entries = oauthProviderStore().entries.filter((entry: { provider: string; }) => entry.provider !== app.key)
         })
         .catch(() => {
-          toast.error(`Something went wrong when attempting to log-out to ${app.name}`)
+          toast.error(`Something went wrong when attempting to disconnect to ${app.name}`)
         })
         .finally(() => {
           isLoading.value = false
@@ -131,7 +143,7 @@ function checkConnectedProviders() {
 
   if (providers?.length) {
     apps.forEach(function (element, index) {
-      if (providers.find(oauth_provider => oauth_provider.provider === element['key']) !== null) {
+      if (providers.find(oauth_provider => oauth_provider.provider === element['key']) != null) {
         apps[index]['is_connected'] = true
       }
     })
@@ -172,12 +184,12 @@ function onMessage(e: { origin: string; data: { status: string; provider: string
   const name = app ? app.name : ''
   if (e.data.status === 'success') {
     if (app) {
-      oauthProviderStore().entries.push(JSON.parse(e.data.oauth_provider.replace(/&quot;/g,'"')))
+      oauthProviderStore().entries.push(JSON.parse(e.data.oauth_provider.replace(/&quot;/g, '"')))
       app.is_connected = true
     }
 
     toast.success(`Successfully connected to ${name}`)
-  }else {
+  } else {
     toast.error(`Unable to connect to ${name}`)
   }
 }

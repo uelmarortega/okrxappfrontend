@@ -1,13 +1,15 @@
 <template>
   <div>
-    <label for="selects" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white" v-if="title">{{ title
-      }}</label>
+    <label for="selects" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white" v-if="title">
+      {{ title }}
+    </label>
     <select id="selects"
       class="py-[0.2rem] disabled:text-gray-700 disabled:bg-gray-200 select-icon border text-gray-900 text-base block w-full no-focus-visible focus:ring-3 focus:ring-blue-200"
-      :class="[padding, rounded, error]" @change="handleUpdate" :disabled="disabled">
+      :class="[padding, rounded, error]" v-model="inputModel" @change="handleUpdate" :disabled="disabled">
+      <option value="" disabled hidden>{{ placeholderLabel }}</option>
       <option v-for="(option, index) in options" :key="index"
         :class="[{ 'bg-white text-primary': value === option.value }]" :value="option.value"
-        :selected="option.value === value">
+        :disabled="option.value === null">
         <slot name="selects" v-bind="option">{{ option.label }}</slot>
       </option>
     </select>
@@ -17,8 +19,7 @@
 
 <script setup>
 import { HasError } from 'vform/src/components/tailwind'
-
-import { computed } from 'vue'
+import { computed, ref, watch } from 'vue'
 
 const props = defineProps({
   modelValue: {
@@ -44,6 +45,7 @@ const props = defineProps({
   disabled: Boolean,
 })
 
+const inputModel = ref()
 const emits = defineEmits(['update:modelValue', 'change'])
 
 const value = computed(() => {
@@ -52,6 +54,11 @@ const value = computed(() => {
   } else {
     return props.modelValue
   }
+})
+
+const placeholderLabel = computed(() => {
+  const firstOption = props.options[0]
+  return firstOption && firstOption.value === null ? firstOption.label : 'Select an option'
 })
 
 const padding = computed(() => {
@@ -74,7 +81,7 @@ const rounded = computed(() => {
 })
 
 const error = computed(() => {
-  if (props.form && props.field && props.form.errors.has(props.field) || props.hasError) {
+  if ((props.form && props.field && props.form.errors.has(props.field)) || props.hasError) {
     return 'border-red-500'
   } else {
     return 'border-gray-300'
@@ -92,6 +99,14 @@ function handleUpdate(event) {
     emits('update:modelValue', event.target.value)
   }
 }
+
+watch(
+  () => value.value,
+  (value) => {
+    inputModel.value = value
+  },
+  { immediate: true }
+)
 </script>
 
 <style type="scss" scoped>

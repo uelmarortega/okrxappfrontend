@@ -9,7 +9,7 @@
       </div>
       <div class="flex border rounded ml-auto mr-3">
         <div class="border-r px-2">
-          Q{{ quarter }}
+          {{ reportOut.coverage.coverage === 'quarter' ? `Q${quarter}` : format(startDate, 'MMMM') }}
         </div>
         <div class="px-2">
           {{ year }}
@@ -50,7 +50,7 @@
 // npm dependencies
 import { computed, ref, type PropType, watch, onUnmounted, nextTick } from 'vue';
 import { Button, Spinner } from 'flowbite-vue';
-import { getQuarter, setQuarter, startOfQuarter, subQuarters } from 'date-fns';
+import { format, getQuarter, setQuarter, startOfQuarter, subMonths, subQuarters } from 'date-fns';
 
 // types
 import type { ReportOutReporter } from '@/types/ReportOut/ReportOutReporter';
@@ -123,8 +123,12 @@ const startDate = computed(() => {
         date = subQuarters(date, 1)
       }
       return startOfQuarter(date)
+    case 'month':
+      var coverage_month = new Date(`${props.reportOut.coverage.month} 1, ${props.reportOut.coverage.year}`)
+      var previous_month = subMonths(coverage_month, 1)
+      return previous_month
   }
-  return
+  return new Date
 })
 
 // methods

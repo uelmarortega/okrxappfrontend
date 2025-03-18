@@ -1,7 +1,6 @@
 <template>
-
   <div>
-    <div class="datetime">
+    <div class="datetime" v-if="!isLatestOnlyDisplay">
       <span class="!bg-gray-200 rounded text-gray-500 !p-1 !px-2">
         {{ timestamp }}
       </span>
@@ -9,11 +8,12 @@
 
     <div class="py-4">
       <div class="flex items-center">
-        <div class="text-sm text-muted timestamp">{{ time }}</div>
+        <div class="text-sm text-muted timestamp" v-if="!isLatestOnlyDisplay">{{ time }}</div>
 
         <div>
           <div v-if="subjectType == Model.Okrx">
-            <OkrxLogs :activity="activity" :subjectId="subjectId" />
+            <OkrxLogs :activity="activity" :subjectId="subjectId" :isLatestOnlyDisplay="isLatestOnlyDisplay"
+              :moduleType="moduleType" />
           </div>
           <!-- add other modules here -->
           <!-- make sure theres the activity and model type -->
@@ -50,6 +50,11 @@ const props = defineProps({
     type: Number,
     required: true,
   },
+  isLatestOnlyDisplay: Boolean,
+  moduleType: {
+    type: String,
+    default: 'okrx'
+  }
 })
 
 

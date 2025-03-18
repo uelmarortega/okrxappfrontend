@@ -26,6 +26,9 @@
           <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base" style="width: 300px">
             Action
           </th>
+          <th v-if="hasAbilityToFetchCost" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base" style="width: 300px">
+            Cost
+          </th>
         </tr>
       </template>
       <template v-slot:body="row">
@@ -43,8 +46,8 @@
             :class="{ '!text-danger': row.status == 'missed', '!text-warning': row.status == 'stopped' || row.status == 'in-progress' }"
             v-if="row.status != 'pending'">
             <div v-if="row.status != 'missed'">
-              <div v-for="(duration, index) in getMilliDuration(row)" :key="index" v-tippy="'Duration'">
-                {{ useDateFormatter().humanReadableTimeStringV2(duration.time_run_in_milliseconds, "--") }}
+              <div v-tippy="'Duration'">
+                {{ useDateFormatter().humanReadableTimeStringV2(row.stopwatch?.time_run_in_milliseconds, "--") }}
               </div>
             </div>
             <div v-if="row.status == 'missed'" class="capitalize">no duration</div>
@@ -74,6 +77,9 @@
             </div>
           </div>
         </td>
+        <td v-if="hasAbilityToFetchCost" class="border-r border-b text-base py-2 px-4 text-center">
+          <Cost :session="row" />
+        </td>
       </template>
     </Table>
 
@@ -93,7 +99,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed, type PropType } from 'vue';
+import { ref, computed, type PropType, onMounted } from 'vue';
 import { format, parseISO } from 'date-fns'
 import { useRouter } from 'vue-router'
 
@@ -116,6 +122,7 @@ import Status from './components/Status.vue'
 import Attendance from './components/Attendance/index.vue'
 import RecorderStatus from './components/RecorderStatus.vue'
 import Action from './components/Action.vue'
+import Cost from './components/Cost.vue';
 
 const props = defineProps({
   oneOnOne: {
@@ -128,6 +135,7 @@ const router = useRouter()
 const table = ref<InstanceType<typeof Table>>()
 const noData = ref(false)
 const initialSelection = ref('all')
+const hasAbilityToFetchCost = ref(false)
 
 const selections = [
   { label: 'All', value: 'all' },
@@ -139,7 +147,7 @@ const query = computed(() => {
   const baseQuery = {
     sessionable_id: props.oneOnOne.one_on_one_id,
     sessionable_type: 'one_on_one',
-    eager_loads: ['attendances.user.profile', 'timers'],
+    eager_loads: ['attendances.user.profile', 'stopwatch'],
     order_by: 'session_date',
     order_direction: 'DESC',
   };
@@ -151,10 +159,6 @@ const query = computed(() => {
 
   return baseQuery;
 });
-
-function getMilliDuration(session: any) {
-  return session?.timers?.filter((i: any) => i.timerable_id === session.session_id) || [];
-}
 
 function handleWhenLoaded(data: any) {
   if (!data.data.length) {
@@ -175,5 +179,10 @@ function exportSession(session: any) {
     window.open(newRouteUrl, '_blank');
   }, 500);
 }
+
+onMounted(() => {
+  // @ts-ignore
+  hasAbilityToFetchCost.value = window.hasAbilityToFetchCost
+})
 
 </script>

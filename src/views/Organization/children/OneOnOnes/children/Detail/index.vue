@@ -3,6 +3,14 @@
     <div class="border-b bg-white flex items-center my-[0.03rem]">
       <div class="flex-1 flex items-center">
         <!-- regular routing -->
+        <router-link v-if="route.name !== 'one_on_one.export_preview'" :to="{ name: 'one_on_one.overview' }"
+          v-tippy="'Back to 1:1 Overview'"
+          class="whitespace-nowrap rounded text-gray-500 ml-3 font-medium hover:text-gray-900">
+          <div class="flex items-center space-x-1">
+            <Fa :icon="['fal', 'chevron-left']" />
+          </div>
+        </router-link>
+
         <div v-if="route.name === 'one_on_one.export_preview'">
           <a :href="`/organization/${authStore()?.current_organization_uuid}/one-on-ones/${oneOnOne.one_on_one_id
             }/main`">
@@ -16,8 +24,9 @@
           {{ oneOnOne.name }}
         </div>
 
-        <div class="ml-auto pr-[40px]" :class="{ hidden: route.name == 'one_on_one.export_preview' }">
+        <div class="ml-auto pr-[40px] flex" :class="{ hidden: route.name == 'one_on_one.export_preview' }">
           <SessionTimer />
+          <MacroTimer :session="currentSession" />
         </div>
       </div>
       <!-- show in export preview route -->
@@ -110,7 +119,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { format } from 'date-fns'
 import Cookies from 'js-cookie'
@@ -121,7 +130,7 @@ import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 
 // enums
 import Model from '@/enum/modules/Model'
-import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole';
+import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole'
 
 // stores
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
@@ -151,6 +160,7 @@ import ExportMacro from './components/Export/Macros/index.vue'
 import NoteAndInsights from './components/NotesAndInsights/index.vue'
 import Button from '@/components/atomic-design/atoms/Button.vue'
 import SessionStatus from '@/enum/modules/session/SessionStatus'
+import MacroTimer from './components/MacroTimer.vue'
 
 // states
 const isLoaded = ref(false)
@@ -169,7 +179,7 @@ const postMeetingStatus = computed(() => {
   try {
     post_meeting_status = JSON.parse(currentSession.value?.pmi_status || '{}')
   } catch (err) {
-    // 
+    //
   }
 
   return post_meeting_status?.standard_report || currentSession.value?.pmi_status
@@ -181,10 +191,15 @@ const oneOnOne = computed(() =>
 const oneOnOneUsers = computed(() =>
   oneOnOneUserStore().entries.filter((i) => i.one_on_one_id === oneOnOne.value?.one_on_one_id)
 )
-const authOneOnOneUser = computed(() => oneOnOneUsers.value?.find(i => i.one_on_one_id == oneOnOne.value?.one_on_one_id && i.user_id === authStore().user_id))
+const authOneOnOneUser = computed(
+  () =>
+    oneOnOneUsers.value?.find(
+      (i) => i.one_on_one_id == oneOnOne.value?.one_on_one_id && i.user_id === authStore().user_id
+    )
+)
 const isViewable = computed(() => {
   if (isLoaded.value && oneOnOne.value) {
-    return useOneOnOne().checkIfAuthCanView(oneOnOne.value)
+    return useOneOnOne().checkIfAuthCanView(oneOnOne.value) || useOneOnOne().checkIfAuthIsCoachOfTeamMember(oneOnOne.value.one_on_one_id)
   }
   return
 })
@@ -197,16 +212,18 @@ const currentSession = computed(() =>
   )
 )
 
-// @ts-ignore
-// const handleViewRecording = () => {
-//   sessionRecorderModal.value?.show()
-// }
-
 // methods
 async function fetch() {
+  isLoaded.value = false
   await oneOnOneStore()
     .find(route.params.one_on_one_id.toString(), {
-      eager_loads: ['oneOnOneUsers.user.profile', 'videoRoom', 'latestSession']
+      eager_loads: [
+        'oneOnOneUsers.user.profile',
+        'oneOnOneUsers.user.employmentProfile.resultsCoach',
+        'videoRoom',
+        'latestSession',
+        'macros'
+      ]
     })
     .then(() => {
       isLoaded.value = true
@@ -225,7 +242,7 @@ function fetchSession() {
         sessionable_id: oneOnOne.value?.one_on_one_id,
         sessionable_type: Model.OneOnOne,
         session_date: format(oneOnOneStore().currentDate, 'yyyy-MM-dd'),
-        eager_loads: ['coachingLog', 'attendances']
+        eager_loads: ['coachingLog', 'attendances', 'timers']
       },
       abort_controller: abortController,
       use_fetch_history: true
@@ -260,12 +277,6 @@ function viewInsights() {
   }, 100)
 }
 
-onMounted(async () => {
-  oneOnOneStore().listen(route.params.one_on_one_id.toString())
-  await fetch()
-  fetchUserSignature()
-})
-
 watch(
   () => oneOnOneStore().currentDate,
   () => {
@@ -275,9 +286,12 @@ watch(
 
 watch(
   () => route.params.one_on_one_id,
-  () => {
+  async () => {
     // @ts-ignore
     oneOnOneStore().isExportPdfExpanded = false
-  }
+    oneOnOneStore().listen(route.params.one_on_one_id.toString())
+    await fetch()
+    fetchUserSignature()
+  }, { immediate: true }
 )
 </script>

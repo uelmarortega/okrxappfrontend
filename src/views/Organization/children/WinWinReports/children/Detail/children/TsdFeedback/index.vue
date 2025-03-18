@@ -1,10 +1,27 @@
 <template>
   <div class="absolute w-full h-full bg-white rounded border flex flex-col">
-    <div class="border-b p-3">
+    <div class="border-b p-3 flex">
       <div class="font-semibold text-lg">360 Degree Feedback</div>
+      <AISummaryBtn v-if="currentSession" class="ml-auto" :winWinReport="winWinReport" :session="currentSession" />
     </div>
     <div class="relative grow flex">
       <div class="border-r w-[300px] p-4">
+        <router-link
+          v-if="sessionMeta?.tsd_feedback_ai_summary_status == 'completed'"
+          :to="{ name: 'win_win_report.tsd_feedback.ai_summary' }"
+          custom
+          v-slot="{ isActive, href, navigate }"
+        >
+          <a
+            :class="{ 'bg-gray-100 text-primary': isActive }"
+            class="block relative p-3 rounded mb-2"
+            :href="href"
+            @click="navigate"
+          >
+            <Fa :icon="['fas', 'sparkles']" class="mr-3" />
+            AI Summary
+          </a>
+        </router-link>
         <router-link
           :to="{ name: 'win_win_report.tsd_feedback.forms' }"
           custom
@@ -54,7 +71,7 @@
       </div>
       <div class="grow relative">
         <PerfectScrollbar class="!absolute w-full h-full p-3">
-          <router-view :winWinReport="winWinReport" />
+          <router-view :winWinReport="winWinReport" :session="currentSession" />
         </PerfectScrollbar>
       </div>
     </div>
@@ -72,6 +89,11 @@ import usePermission from '@/composables/usePermission';
 // types
 import type { WinWinReport } from '@/types/WinWinReport/WinWinReport'
 
+// relative components
+import AISummaryBtn from './components/AISummaryBtn.vue';
+import { sessionStore } from '@/stores/session/session';
+import Model from '@/enum/modules/Model';
+
 const props = defineProps({
   winWinReport: {
     type: Object as PropType<WinWinReport>,
@@ -84,4 +106,6 @@ const winWinClientPoc = computed(() => winWinClientPocStore().entries.find(i => 
 const isAuthFacilitator = computed(() => {
   return props.winWinReport.facilitator_id == authStore().user_id || usePermission().isAdmin
 })
+const currentSession = computed(() => sessionStore().entries.find(i => i.sessionable_id == props.winWinReport.win_win_report_id && i.sessionable_type == Model.WinWinReport))
+const sessionMeta = computed(() => currentSession.value?.meta)
 </script>

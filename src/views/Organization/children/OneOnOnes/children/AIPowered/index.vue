@@ -151,7 +151,7 @@ const goToPrevStep = () => {
 async function fetch() {
   await oneOnOneStore()
     .find(route.params.one_on_one_id.toString(), {
-      eager_loads: ['oneOnOneUsers.user.profile', 'videoRoom', 'latestSession', 'schedule']
+      eager_loads: ['oneOnOneUsers.user.profile', 'oneOnOneUsers.user.loveLanguage', 'oneOnOneUsers.user.birdProfile', 'videoRoom', 'latestSession', 'schedule']
     })
     .then(() => {
       isLoaded.value = true

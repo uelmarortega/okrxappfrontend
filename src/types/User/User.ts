@@ -3,6 +3,8 @@ import type { EmploymentProfile } from '../Employment/EmploymentProfile'
 import type { MissionStatement } from '../Profile/MissionStatement'
 import type { OAuthProvider } from '../OAuthProvider/OAuthProvider'
 import type { UserLeave } from './UserLeave'
+import type { LoveLanguage } from '../Profile/LoveLanguage'
+import type { BirdProfile } from '../Profile/BirdProfile'
 
 type User = {
   user_id: number
@@ -12,6 +14,8 @@ type User = {
   picture_url: string
 
   profile?: Profile
+  love_language?: LoveLanguage
+  bird_profile?: BirdProfile
   employment_profile?: EmploymentProfile
   organizations: Array<any>
   personal_mission_statement: MissionStatement

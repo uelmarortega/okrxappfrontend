@@ -16,6 +16,7 @@ import Swal from 'sweetalert2'
 
 //store
 import { huddleStore } from '@/stores/huddle/huddle'
+import { scheduleIntegrationStore } from '@/stores/schedule/schedule_integration'
 
 //composables
 import { start_time, end_time } from '@/composables/utils/useDefaultScheduleTime'
@@ -147,7 +148,7 @@ function fetchHuddle() {
         'huddleUsers.user.positions',
         'department',
         'coach.profile',
-        'schedule.scheduleIntegrations'
+        'schedule.scheduleIntegration'
       ]
     })
     .then((huddle: any) => {
@@ -254,6 +255,7 @@ function handleDelete() {
       huddleStore()
         .delete(Number(route.params.huddle_id))
         .then(() => {
+          scheduleIntegrationStore().clear()
           router.push({ name: 'huddles' })
         })
       Swal.close()

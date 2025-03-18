@@ -6,11 +6,19 @@
 
 <script setup lang="ts">
 
-defineProps({
+// enums
+import Model from '@/enum/modules/Model'
+
+
+const props = defineProps({
   activity: {
     type: Object,
     required: true
   },
+  moduleType: {
+    type: String,
+    default: 'okrx'
+  }
 })
 
 interface LogProperties {
@@ -24,6 +32,12 @@ function generateActivityDescription(properties: LogProperties): string {
 
   // Utility to transform param keys (uppercase and remove underscores)
   const transformParamKey = (key: string) => {
+    if (props.moduleType === Model.Kpi && key === 'objective_statement') {
+      return 'KPI NAME';
+    }
+    if (props.moduleType === Model.Kpi && key === 'measurement_type') {
+      return 'VALUE TYPE';
+    }
     return key.replace(/_/g, ' ').toUpperCase();
   };
 

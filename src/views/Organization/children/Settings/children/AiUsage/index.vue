@@ -1,30 +1,70 @@
 <template>
   <div>
-    <!-- A grid display of Current Month Usage Cost, Total Tokens Consumed, Total Minutes Transcribed, Overall Usage Cost -->
-    <div v-if="statistics" class="grid grid-cols-1 md:grid-cols-4 gap-4 p-6">
-      <div class="bg-white rounded-lg shadow-md p-6 border">
-        <div class="text-lg font-semibold mb-3">Current Month Usage Cost</div>
-        <div class="text-2xl font-semibold">{{ fm.from(statistics.current_month_cost, { symbol: '$' }) }}</div>
+    <div class="p-6 flex items-center">
+      <div class="text-lg font-semibold">AI Usage</div>
+    </div>
+
+    <div class="px-6 flex mb-6">
+      <div>
+        <div class="mb-2">Filter Date By</div>
+        <ButtonGroup
+          v-model="selectedDateFilter"
+          :options="dateFilter"
+          size="sm"
+          class="mr-3 w-[420px]"
+        />
       </div>
-      <div class="bg-white rounded-lg shadow-md p-6 border">
-        <div class="text-lg font-semibold mb-3">Total Tokens Consumed</div>
-        <div class="text-2xl font-semibold">{{ useFloat().placeCommas(statistics.current_month_tokens) }}</div>
+      <div class="ml-3" v-if="selectedDateFilter == 'day'">
+        <div class="mb-2">Select Date</div>
+        <DatePicker :form="filter" field="date" :expanded="false" />
       </div>
-      <div class="bg-white rounded-lg shadow-md p-6 border">
-        <div class="text-lg font-semibold mb-3">Total Transcribed Audio</div>
-        <div class="text-2xl font-semibold">{{ useDateFormatter().humanReadableTimeStringV2(statistics.current_month_transcript_audio_duration * 1000, "--") }}</div>
+      <div class="ml-3" v-else-if="selectedDateFilter == 'week'">
+        <div class="mb-2">Select Week</div>
+        <WeekSelector :filter="filter" />
       </div>
-      <div class="bg-white rounded-lg shadow-md p-6 border">
-        <div class="text-lg font-semibold mb-3">Overall Usage Cost</div>
-        <div class="text-2xl font-semibold">{{ fm.from(statistics.overall_cost, { symbol: '$' }) }}</div>
+      <div class="ml-3" v-else-if="selectedDateFilter == 'month'">
+        <div class="mb-2">Select Month</div>
+        <div class="flex gap-3">
+          <Select v-model="filter.month" :options="months" size="sm" />
+          <Select v-model="filter.year" :options="years" size="sm" />
+        </div>
       </div>
     </div>
 
-    <div class="p-6 flex items-center">
-      <div class="text-lg font-semibold mr-3">AI Usage</div>
+    <!-- A grid display of Current Month Usage Cost, Total Tokens Consumed, Total Minutes Transcribed, Overall Usage Cost -->
+    <div v-if="statistics" class="grid grid-cols-1 md:grid-cols-4 gap-4 px-6 mb-6">
+      <div class="bg-white rounded-lg shadow-md p-6 border">
+        <div class="text-lg font-semibold mb-3">Usage Cost</div>
+        <div class="text-2xl font-semibold">
+          {{ fm.from(statistics.cost, { symbol: '$' }) }}
+        </div>
+      </div>
+      <div class="bg-white rounded-lg shadow-md p-6 border">
+        <div class="text-lg font-semibold mb-3">Total Tokens Consumed</div>
+        <div class="text-2xl font-semibold">
+          {{ useFloat().placeCommas(statistics.tokens) }}
+        </div>
+      </div>
+      <div class="bg-white rounded-lg shadow-md p-6 border">
+        <div class="text-lg font-semibold mb-3">Total Transcribed Audio</div>
+        <div class="text-2xl font-semibold">
+          {{
+            useDateFormatter().humanReadableTimeStringV2(
+              statistics.transcript_audio_duration * 1000,
+              '--'
+            )
+          }}
+        </div>
+      </div>
     </div>
-    <Table ref="table" :ajaxUrl="'ai_usages'" identifierField="ai_usage_id"
-      class="border-x-0 text-center" tableClass="!bg-transparent">
+    <Table
+      ref="table"
+      :ajaxUrl="'ai_usages'"
+      identifierField="ai_usage_id"
+      class="border-x-0 text-center"
+      tableClass="!bg-transparent"
+      :query="queryParams"
+    >
       <template v-slot:header>
         <tr class="bg-gray-50 th:border-r">
           <th class="px-4 py-2 text-gray-700 border-r font-bold text-base">Model</th>
@@ -40,9 +80,7 @@
         <td class="border-r border-b text-base py-2 px-4">
           <Usage :aiUsage="row" />
         </td>
-        <td class="border-r border-b text-base py-2 px-4">
-          ${{ row.total_cost }}
-        </td>
+        <td class="border-r border-b text-base py-2 px-4">${{ row.total_cost }}</td>
         <td class="border-r border-b text-base py-2 px-4">
           {{ useDateFormatter().formatDateTime(row.created_at) }}
         </td>
@@ -52,41 +90,149 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { FormatMoney } from 'format-money-js'
 
 // composables
-import { useDateFormatter } from '@/composables/utils/useDateFormatter';
+import { useDateFormatter } from '@/composables/utils/useDateFormatter'
+import useFloat from '@/composables/utils/useFloat'
+
+// store
+import { aiUsageStore } from '@/stores/ai/ai_usage'
 
 // common components
 import Table from '@/components/atomic-design/molecules/Table.vue'
+import ButtonGroup from '@/components/atomic-design/atoms/ButtonGroups.vue'
+import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
+import Select from '@/components/atomic-design/atoms/Select.vue'
 
 // relative components
 import Usage from './components/Usage.vue'
-import { aiUsageStore } from '@/stores/ai/ai_usage';
-import useFloat from '@/composables/utils/useFloat';
+import { endOfDay, endOfMonth, endOfWeek, getYear, parseISO, startOfDay, startOfMonth, startOfWeek } from 'date-fns'
+import WeekSelector from './components/WeekSelector.vue'
+import { format, utcToZonedTime } from 'date-fns-tz'
 
 const fm = new FormatMoney({
   decimals: 2
-});
+})
 
 // state
+const filter = ref(
+  new Form({
+    date: new Date(),
+    month: new Date().getMonth(),
+    year: new Date().getFullYear()
+  })
+)
 const table = ref<InstanceType<typeof Table>>()
 const statistics = ref<{
-  current_month_cost: number,
-  current_month_tokens: number,
-  current_month_transcript_audio_duration: number,
-  overall_cost: number
+  cost: number
+  tokens: number
+  transcript_audio_duration: number
 }>()
+const queryParams = computed(() => {
+  let _date = typeof filter.value.date == 'object' ? filter.value.date : parseISO(filter.value.date)
+  switch (selectedDateFilter.value) {
+    case 'all-time':
+      return {}
+    case 'month':
+      _date = new Date(filter.value.year, filter.value.month)
+      return {
+        date_filter: {
+          start_date: format(utcToZonedTime(startOfMonth(_date), 'UTC'), 'yyyy-MM-dd HH:mm:ss'),
+          end_date: format(utcToZonedTime(endOfMonth(_date), 'UTC'), 'yyyy-MM-dd HH:mm:ss')
+        }
+      }
+    case 'week':
+      return {
+        date_filter: {
+          start_date: format(utcToZonedTime(startOfWeek(_date), 'UTC'), 'yyyy-MM-dd HH:mm:ss'),
+          end_date: format(utcToZonedTime(endOfWeek(_date), 'UTC'), 'yyyy-MM-dd HH:mm:ss'),
+        }
+      }
+    case 'day':
+      return {
+        date_filter: {
+          start_date: format(utcToZonedTime(startOfDay(_date), 'UTC'), 'yyyy-MM-dd HH:mm:ss'),
+          end_date: format(utcToZonedTime(endOfDay(_date), 'UTC'), 'yyyy-MM-dd HH:mm:ss'),
+        }
+      }
+  }
+
+  return
+})
+const selectedDateFilter = ref('month')
+const dateFilter = [
+  { label: 'Month', value: 'month' },
+  { label: 'Week', value: 'week' },
+  { label: 'Day', value: 'day' }
+]
+const months = computed(() => [
+  { label: 'January', value: 0 },
+  { label: 'February', value: 1 },
+  { label: 'March', value: 2 },
+  { label: 'April', value: 3 },
+  { label: 'May', value: 4 },
+  { label: 'June', value: 5 },
+  { label: 'July', value: 6 },
+  { label: 'August', value: 7 },
+  { label: 'September', value: 8 },
+  { label: 'October', value: 9 },
+  { label: 'November', value: 10 },
+  { label: 'December', value: 11 }
+])
+const years = computed(() => {
+  const startYear = getYear(new Date())
+  const endYear = 2014
+  const years = []
+
+  for (let year = startYear; year >= endYear; year--) {
+    years.push({
+      label: year,
+      value: year,
+      isActive: false
+    })
+  }
+
+  const selectedIndex = years.findIndex((year) => year.value === filter.value.year)
+  if (selectedIndex !== -1) {
+    years[selectedIndex].isActive = true
+  }
+
+  return years
+})
+
+let abortController: AbortController | null = null
 
 // functions
 function fetchStatistics() {
-  aiUsageStore().fetchStatistics().then((data: any) => {
-    statistics.value = data
-  })
+  if (abortController) {
+    abortController.abort()
+  }
+
+  abortController = new AbortController()
+
+  aiUsageStore()
+    .fetchStatistics(queryParams.value, abortController)
+    .then((data: any) => {
+      statistics.value = data
+    })
 }
 
 onMounted(() => {
   fetchStatistics()
 })
+
+watch(() => filter.value.date, () => {
+  // set month and year
+  let _date = typeof filter.value.date == 'object' ? filter.value.date : parseISO(filter.value.date)
+  filter.value.month = _date.getMonth()
+  filter.value.year = _date.getFullYear()
+})
+watch(
+  () => queryParams.value,
+  () => {
+    fetchStatistics()
+  }
+)
 </script>

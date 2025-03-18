@@ -6,7 +6,7 @@
           <Fa :icon="['fas', 'ellipsis-v']"></Fa>
         </span>
       </template>
-      <list-group>
+      <list-group class="rounded-sm">
         <list-group-item @click="remove" class="!text-danger">
           <template #prefix>
             <Fa :icon="['fal', 'trash-alt']"></Fa>

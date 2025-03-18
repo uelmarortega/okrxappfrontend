@@ -17,7 +17,8 @@
           @blur="handleBlur" @focus="handleFocus" autoScroll applyMaxWidth v-model="form.win" class="h-[200px]"
           :class="{ 'cursor-progress': form.busy, '!fixed !h-full w-full left-0 top-0 bg-white z-[100]': isEditorExpanded }"
           :disableToolbarCode="!isEditorExpanded" :disableToolbarStrike="!isEditorExpanded"
-          :disableToolbarUnderline="!isEditorExpanded" :disableToolbarLink="!isEditorExpanded">
+          :disableToolbarUnderline="!isEditorExpanded" :disableToolbarLink="!isEditorExpanded"
+          :is-show-busy-text="false">
           <template #appendToolbar>
             <div class="ml-auto flex items-center font-bold text-gray-600">
               <div class="mr-5" v-if="isEditorExpanded">
@@ -28,7 +29,7 @@
                   {{ formattedWeekRange }}
                 </div>
               </div>
-              <button class="outline-none" @click="expand"
+              <button class="outline-none pr-3" @click="expand"
                 v-tippy="{ content: isEditorExpanded ? `Minimize Content <span class='bg-black px-1'>esc</span>` : 'Expand Content' }">
                 <Fa v-if="!isEditorExpanded" :icon="['fal', 'expand']" />
                 <Fa v-else :icon="['fal', 'close']" style="font-size: 25px;" />
@@ -91,6 +92,9 @@ const props = defineProps({
     type: String,
     required: true
   },
+  huddleId: {
+    type: Number
+  }
 })
 
 // state
@@ -114,7 +118,7 @@ const handleBlur = () => {
 };
 
 const huddle = computed(() =>
-  huddleStore().entries.find((i: any) => i.huddle_id == route.params.huddle_id)
+  huddleStore().entries.find((i: any) => i.huddle_id == route.params.huddle_id || i.huddle_id == props.huddleId)
 )
 
 const isEditorExpanded = computed(() => sessionStore().meta?.expanded_win == huddle.value?.huddle_id)
@@ -215,6 +219,13 @@ function expand() {
   })
 }
 
+function minimize(e: KeyboardEvent) {
+  if (e.key === 'Escape') {
+    sessionStore().setMeta({ expanded_win: null })
+    window.removeEventListener('keydown', minimize)
+  }
+}
+
 watch(() => [props.date, props.huddleUser], () => {
   isLoading.value = true
 
@@ -240,6 +251,13 @@ watch(() => [topWin.value, topWin.value?.win], () => {
     form.value.win = topWin.value.win
   } else {
     form.value.reset()
+  }
+}, { immediate: true })
+
+watch(() => isEditorExpanded.value, () => {
+  if (isEditorExpanded.value) {
+    // add esc key listener
+    window.addEventListener('keydown', minimize)
   }
 }, { immediate: true })
 

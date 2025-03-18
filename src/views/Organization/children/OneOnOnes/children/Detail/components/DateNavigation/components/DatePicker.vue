@@ -9,11 +9,21 @@
 
       <template #content>
         <div class="flex">
-          <VDatePicker @update:modelValue="handleUpdate" v-model="currentDate" class="mx-auto" borderless mode="date" />
+          <VDatePicker
+            @update:modelValue="handleUpdate"
+            v-model="currentDate"
+            class="mx-auto"
+            borderless
+            mode="date"
+          />
         </div>
       </template>
     </Dropdown>
-    <div v-if="!isToday" class="text-gray-500 text-sm text-center cursor-pointer" @click="setToToday">
+    <div
+      v-if="!isToday"
+      class="text-gray-500 text-sm text-center cursor-pointer"
+      @click="setToToday"
+    >
       <Fa :icon="['fal', 'undo']" />
       return to current date
     </div>
@@ -66,7 +76,7 @@ function handleUpdate(date: Date) {
   if (date.getTime() != oneOnOneStore().currentDate.getTime()) {
     oneOnOneStore().setCurrentDate(date)
 
-    console.log("date:::", date)
+    console.log('date:::', date)
 
     setSessionDateUrl('anyDay')
   }
@@ -76,20 +86,23 @@ function handleUpdate(date: Date) {
 function setSessionDateUrl(selectedDate: string) {
   setTimeout(() => {
     //making sure we redirect to previous records using session dates like 1:1 history redirection
-    const currentDate = oneOnOneStore().currentDate;
-    const newParams = { one_on_one_id: props.oneOnOne.one_on_one_id };
-    const newQuery = { session_date: format(currentDate, "yyyy-MM-dd") };
+    const currentDate = oneOnOneStore().currentDate
+    const newParams = { one_on_one_id: props.oneOnOne.one_on_one_id }
+    const newQuery = { session_date: format(currentDate, 'yyyy-MM-dd') }
 
     if (selectedDate === 'today') {
-      router.push({ params: { ...router.currentRoute.value.params, ...newParams } });
+      router.push({ params: { ...router.currentRoute.value.params, ...newParams } })
     } else {
-      router.push({ params: { ...router.currentRoute.value.params, ...newParams }, query: { ...router.currentRoute.value.query, ...newQuery } });
+      router.push({
+        params: { ...router.currentRoute.value.params, ...newParams },
+        query: { ...router.currentRoute.value.query, ...newQuery }
+      })
     }
-  }, 500);
+  }, 500)
 }
 
 onBeforeMount(() => {
-  let date: Date = new Date
+  let date: Date = new Date()
 
   if (route.query.session_date) {
     date = parseISO(route.query.session_date as string)
@@ -103,6 +116,16 @@ watch(
   () => oneOnOneStore().currentDate,
   () => {
     currentDate.value = oneOnOneStore().currentDate
+  }
+)
+watch(
+  () => route.query.session_date,
+  () => {
+    if (route.query.session_date) {
+      const date = parseISO(route.query.session_date as string)
+      oneOnOneStore().setCurrentDate(date)
+      currentDate.value = oneOnOneStore().currentDate
+    }
   }
 )
 </script>

@@ -5,9 +5,12 @@
     </div>
 
     <CreatedScoreboard :activity="activity" v-if="activity.description == 'okrx:created'" />
-    <UpdatedScoreboard :activity="activity" v-else-if="activity.description == 'okrx:updated'" />
-    <DuplicateSource :activity="activity" v-else-if="activity.description == 'okrx:duplicate_okrx'" />
-    <DuplicateNew :activity="activity" v-else-if="activity.description == 'okrx:new_duplicated_okrx'" />
+    <UpdatedScoreboard :activity="activity" v-else-if="activity.description == 'okrx:updated'"
+      :moduleType="moduleType" />
+    <DuplicateSource :activity="activity" v-else-if="activity.description == 'okrx:duplicate_okrx'"
+      :moduleType="moduleType" />
+    <DuplicateNew :activity="activity" v-else-if="activity.description == 'okrx:new_duplicated_okrx'"
+      :moduleType="moduleType" />
 
     <UpdatedStatusScoreboard :activity="activity" v-else-if="activity.description == 'okrx:status_update'" />
     <UpdatedProgressType :activity="activity" v-else-if="activity.description == 'okrx:progress_type_update'" />
@@ -83,6 +86,11 @@ const props = defineProps({
     type: Number,
     required: true,
   },
+  isLatestOnlyDisplay: Boolean,
+  moduleType: {
+    type: String,
+    default: 'okrx'
+  }
 })
 
 const causer = computed(() => props.activity?.causer)

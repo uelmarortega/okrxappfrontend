@@ -40,7 +40,7 @@
             <div class="px-3 text-sm text-gray-500  mt-2">
               <p class="mt-1">Filter (Single Selection)</p>
             </div>
-            <div v-for="(  item, index  ) in   memberStatuses  " :key="index">
+            <div v-for="(  item, index  ) in memberStatuses  " :key="index">
               <div class="px-3 mt-1" v-tippy="{ content: item.name, placement: 'right' }">
                 <div class="flex">
                   <input class="border border-gray-400 rounded-sm mr-3" type="checkbox"
@@ -55,10 +55,13 @@
             </div>
           </div>
 
-
           <!-- status and frequencies only -->
           <div v-if="staticData" class="mb-2">
-            <div v-for="(  item, index  ) in   baseStaticFilter  " :key="index">
+            <div class="px-3 text-sm text-gray-500"
+              v-if="filterCode === 'scoreboard_levels' || filterCode === 'scoreboard_types'">
+              <p>Filter (Single Selection)</p>
+            </div>
+            <div v-for="(  item, index  ) in baseStaticFilter  " :key="index">
               <div class="px-3 mt-1" v-tippy="{ content: item.name, placement: 'right' }">
                 <div class="flex">
                   <input class="border border-gray-400 rounded-sm mr-3" type="checkbox" :checked="isSelected(item)"
@@ -73,7 +76,7 @@
           <!-- other filters -->
           <!-- @vue-ignore -->
           <InfiniteScroll :store="baseFilter" :query="query" :identifier-field="baseId" class="max-h-[220px] bg-white"
-            :class="{ 'border-t mt-2': filterCode === 'clients' || filterCode === 'departments' || filterCode === 'frequencies' || filterCode === 'coaches' || filterCode === 'facilitators' }"
+            :class="{ 'border-t mt-2': filterCode === 'clients' || filterCode === 'departments' || filterCode === 'frequencies' || filterCode === 'coaches' || filterCode === 'facilitators' || filterCode === 'huddles' }"
             v-else>
             <template v-slot:body="item">
               <div class="px-3 my-2"
@@ -82,8 +85,8 @@
                   <input class="border border-gray-400 rounded-sm mr-3" type="checkbox" :checked="isSelected(item)"
                     @change="toggleSelection(item)" />
                   {{ filterCode == 'coaches' || filterCode === 'members' || filterCode === 'facilitators' || filterCode
-      === 'status' ?
-      item.profile.full_name : item.name }}
+                    === 'status' ?
+                    item.profile.full_name : item.name }}
                 </div>
               </div>
             </template>
@@ -107,6 +110,7 @@ import Input from '@/components/atomic-design/atoms/Input.vue'
 import { organizationStore } from '@/stores/organization/organization'
 import { departmentStore } from '@/stores/department/department'
 import { userStore } from '@/stores/user';
+import { huddleStore } from '@/stores/huddle/huddle'
 
 const props = defineProps({
   filterHeader: {
@@ -282,10 +286,34 @@ const memberStatuses = ref([
   },
 ])
 
+const scoreboardTypes = ref([
+  {
+    value: "user",
+    name: "Individual Scoreboard",
+  },
+  {
+    value: "huddle",
+    name: "Team Scoreboard",
+  },
+])
+
+const scoreboardLevels = ref([
+  {
+    value: "okr",
+    name: "Key Result",
+  },
+  {
+    value: "xfactor",
+    name: "Xfactor",
+  }
+])
+
 const searchInput = ref('')
 const selectedOptions = ref([])
 const selectedStatusOptions = ref('all')
-const emits = defineEmits(['checked', 'memberStatus'])
+const selectedScoreboardsOptions = ref('user')
+const selectedScoreboardLevels = ref('okr')
+const emits = defineEmits(['checked', 'memberStatus', 'scoreboardTypes', 'scoreboardLevels'])
 
 const selectedData = computed(() => {
   const { length } = selectedOptions.value;
@@ -306,21 +334,71 @@ const selectedData = computed(() => {
 });
 
 const isSelected = (item: any) => {
-  const key = getKeyForComparison(props.filterCode);
-  return selectedOptions.value.some(selectedItem => selectedItem[key] === item[key]);
+  if (props.filterCode == 'scoreboard_types') {
+    const key: any = 'value';
+    if (selectedScoreboardsOptions.value === 'user') {
+      return item[key] === 'user'; // Only 'All Team Members' checkbox should be selected
+    }
+    return selectedScoreboardsOptions.value === item[key];
+  } else if (props.filterCode == 'scoreboard_levels') {
+    const key: any = 'value';
+    if (selectedScoreboardLevels.value === 'okr') {
+      return item[key] === 'okr';
+    }
+    return selectedScoreboardLevels.value === item[key];
+  } else {
+    const key = getKeyForComparison(props.filterCode);
+    return selectedOptions.value.some(selectedItem => selectedItem[key] === item[key]);
+  }
 };
 
 const toggleSelection = (item: any) => {
-  const key = getKeyForComparison(props.filterCode);
-  const index = selectedOptions.value.findIndex(selectedItem => selectedItem[key] === item[key]);
+  if (props.filterCode == 'scoreboard_types') {
+    const key: any = 'value';
+    // Check if 'all' is currently selected
+    if (selectedScoreboardsOptions.value === 'user') {
+      // @ts-ignore
+      // selectedStatusOptions.value = { [key]: item[key] };
+      selectedScoreboardsOptions.value = item[key]
+    } else {
+      // Toggle selection for the specific item
+      if (selectedScoreboardsOptions.value === item[key]) {
+        selectedScoreboardsOptions.value = 'user'; // Deselect and set to 'all' if it was the only item selected
+      } else {
+        // @ts-ignore
+        // selectedStatusOptions.value = { [key]: item[key] };
+        selectedScoreboardsOptions.value = item[key]
+      }
+    }
+  } else if (props.filterCode == 'scoreboard_levels') {
+    const key: any = 'value';
+    // Check if 'all' is currently selected
+    if (selectedScoreboardLevels.value === 'okr') {
+      // @ts-ignore
+      selectedScoreboardLevels.value = item[key]
+    } else {
+      // Toggle selection for the specific item
+      if (selectedScoreboardLevels.value === item[key]) {
+        selectedScoreboardLevels.value = 'okr';
+      } else {
+        // @ts-ignore
+        selectedScoreboardLevels.value = item[key]
+      }
+    }
+  }
+  else {
+    const key = getKeyForComparison(props.filterCode);
+    const index = selectedOptions.value.findIndex(selectedItem => selectedItem[key] === item[key]);
 
-  if (index !== -1) {
-    selectedOptions.value.splice(index, 1);
-  } else {
-    // @ts-ignore
-    selectedOptions.value.push(item);
+    if (index !== -1) {
+      selectedOptions.value.splice(index, 1);
+    } else {
+      // @ts-ignore
+      selectedOptions.value.push(item);
+    }
   }
 };
+
 
 const isStatusSelected = (item: any) => {
   const key: any = 'value';
@@ -354,6 +432,10 @@ const filterDefaultSelection = computed(() => {
   if (props.filterCode === 'members' || props.filterCode === 'coaches' || props.filterCode === 'facilitators') {
     // @ts-ignore
     return `${selectedStatusOptions.value == 'all' ? 'All' : selectedStatusOptions.value} Team Members`
+  } else if (props.filterCode === 'scoreboard_types') {
+    return `${selectedScoreboardsOptions.value == 'user' ? 'Individual' : 'Team'} Scoreboards`
+  } else if (props.filterCode === 'scoreboard_levels') {
+    return `${selectedScoreboardLevels.value == 'okr' ? 'Key Result' : 'X-Factor'} Level`
   } else {
     return props.filterDefault
   }
@@ -368,6 +450,8 @@ const getKeyForComparison = (filterCode: string | null) => {
       return 'uuid';
     case 'departments':
       return 'department_id';
+    case 'huddles':
+      return 'huddle_id';
     default:
       return 'value';
   }
@@ -400,6 +484,8 @@ const baseFilter = computed(() => {
     return userStore()
   } else if (props.filterCode == 'facilitators') {
     return userStore()
+  } else if (props.filterCode == 'huddles') {
+    return huddleStore()
   }
   return;
 })
@@ -418,6 +504,10 @@ const baseStaticFilter = computed(() => {
     return statusesRetro.value
   } else if (props.filterCode == 'members' && props.isUserStatus || props.filterCode == 'coaches' && props.isUserStatus) {
     return memberStatuses.value
+  } else if (props.filterCode == 'scoreboard_types') {
+    return scoreboardTypes.value
+  } else if (props.filterCode == 'scoreboard_levels') {
+    return scoreboardLevels.value
   }
   return;
 })
@@ -433,6 +523,8 @@ const baseId = computed(() => {
     return 'user_id'
   } else if (props.filterCode == 'facilitators') {
     return 'user_id'
+  } else if (props.filterCode == 'huddles') {
+    return 'huddle_id'
   }
   return;
 })
@@ -441,6 +533,8 @@ function clearData() {
   searchInput.value = ""
   selectedOptions.value = []
   selectedStatusOptions.value = 'all'
+  selectedScoreboardsOptions.value = 'user'
+  selectedScoreboardLevels.value = 'okr'
 }
 
 watch(() => selectedOptions.value, (v) => {
@@ -449,6 +543,16 @@ watch(() => selectedOptions.value, (v) => {
 
 watch(() => selectedStatusOptions.value, (v) => {
   emits('memberStatus', v)
+}, { deep: true })
+
+
+watch(() => selectedScoreboardsOptions.value, (v) => {
+  emits('scoreboardTypes', v)
+}, { deep: true })
+
+
+watch(() => selectedScoreboardLevels.value, (v) => {
+  emits('scoreboardLevels', v)
 }, { deep: true })
 
 watch(() => props.query?.user_status, (v) => {

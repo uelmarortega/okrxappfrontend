@@ -81,7 +81,10 @@ export default <RouteRecordRaw[]>[
                     component: () =>
                       import(
                         '@/views/Organization/children/Huddles/children/Detail/children/Main/children/TaskPriorities/index.vue'
-                      )
+                      ),
+                    meta: {
+                      label: 'Task Priorities',
+                    },
                   },
                   {
                     path: 'power_moves',
@@ -89,7 +92,10 @@ export default <RouteRecordRaw[]>[
                     component: () =>
                       import(
                         '@/views/Organization/children/Huddles/children/Detail/children/Main/children/PowerMoves/index.vue'
-                      )
+                      ),
+                    meta: {
+                      label: 'Power Moves',
+                    },
                   },
                   {
                     path: 'kpis',
@@ -97,7 +103,10 @@ export default <RouteRecordRaw[]>[
                     component: () =>
                       import(
                         '@/views/Organization/children/Huddles/children/Detail/children/Main/children/Kpis/index.vue'
-                      )
+                      ),
+                    meta: {
+                      label: 'Key Performance Indicators',
+                    },
                   },
                   {
                     path: 'history',
@@ -121,7 +130,10 @@ export default <RouteRecordRaw[]>[
                     component: () =>
                       import(
                         '@/views/Organization/children/Huddles/children/Detail/children/Main/children/WeeklyPlanner/index.vue'
-                      )
+                      ),
+                    meta: {
+                      label: 'Weekly Planner',
+                    },
                   }
                 ]
               }
@@ -279,6 +291,14 @@ export default <RouteRecordRaw[]>[
                   import(
                     '@/views/Organization/children/OneOnOnes/children/Create/children/Macro/index.vue'
                   )
+              },
+              {
+                path: 'macro_timer',
+                name: 'one_on_ones.create.macro_timer',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/OneOnOnes/children/Create/children/MacroTimer/index.vue'
+                  )
               }
             ]
           },
@@ -312,6 +332,14 @@ export default <RouteRecordRaw[]>[
                 component: () =>
                   import(
                     '@/views/Organization/children/OneOnOnes/children/Edit/children/Macro/index.vue'
+                  )
+              },
+              {
+                path: 'macro_timer',
+                name: 'one_on_ones.edit.macro_timer',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/OneOnOnes/children/Edit/children/MacroTimer/index.vue'
                   )
               }
             ]
@@ -619,6 +647,14 @@ export default <RouteRecordRaw[]>[
                   ),
                 redirect: { name: 'win_win_report.tsd_feedback.forms' },
                 children: [
+                  {
+                    path: 'ai_summary',
+                    name: 'win_win_report.tsd_feedback.ai_summary',
+                    component: () =>
+                      import(
+                        '@/views/Organization/children/WinWinReports/children/Detail/children/TsdFeedback/children/AISummary/index.vue'
+                      )
+                  },
                   {
                     path: 'forms',
                     name: 'win_win_report.tsd_feedback.forms',
@@ -1230,6 +1266,24 @@ export default <RouteRecordRaw[]>[
             meta: { label: 'Retrospectives' },
             component: () =>
               import('@/views/Organization/children/Reports/children/Retrospectives/List/index.vue')
+          },
+          {
+            path: 'scoreboard_activity',
+            name: 'reporting.scoreboard_activity',
+            meta: { label: 'Scoreboard Activity' },
+            component: () =>
+              import('@/views/Organization/children/Reports/children/ScoreboardActivities/List/index.vue'),
+
+            children: [
+              {
+                path: ':okrx_id/logs',
+                name: 'reporting.scoreboard_activity.logs',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/Reports/children/ScoreboardActivities/List/components/Logs/index.vue'
+                  )
+              }
+            ]
           }
         ]
       },
@@ -1326,6 +1380,13 @@ export default <RouteRecordRaw[]>[
             meta: { label: 'AI Usage' },
             component: () =>
               import('@/views/Organization/children/Settings/children/AiUsage/index.vue')
+          },
+          {
+            path: 'department',
+            name: 'settings.department',
+            meta: { label: 'Department' },
+            component: () =>
+              import('@/views/Organization/children/Settings/children/Department/index.vue')
           },
         ]
       },

@@ -44,6 +44,7 @@
 
   p {
     min-height: 20.3px;
+    margin: revert;
   }
 
   li {
@@ -86,6 +87,14 @@
 
   h5 {
     font-size: 1rem;
+  }
+
+  h1, h2, h5, h4, h3 {
+    margin: revert;
+  }
+
+  ol, ul {
+    margin: revert;
   }
 
   @keyframes progress-bar {

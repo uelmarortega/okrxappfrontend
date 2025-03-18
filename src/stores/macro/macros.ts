@@ -34,9 +34,27 @@ export const macrosStore = defineStore('macro', () => {
     })
   }
 
+  /**
+   * Update Macro Timer
+   */
+  const updateMacroTimer = (form: Form) => {
+    return new Promise((resolve, reject) => {
+      form.post(`${import.meta.env.VITE_BACKEND_URL}/api/macros/timer/update`)
+        .then(({ data: { data } }: any) => {
+          crud.insert(data)
+
+          resolve(data)
+        })
+        .catch((error: any) => {
+          reject(error)
+        })
+    })
+  }
+
   return {
     ...crud,
     entries: crud.entries.value as Macro[],
+    updateMacroTimer,
     listen
   }
 })

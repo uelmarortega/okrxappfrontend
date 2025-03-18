@@ -2,7 +2,7 @@
   <div>
     <Dropdown text="Bottom" placement="left">
       <template #trigger>
-        <button class="text-white bg-primary rounded py-1 px-2">
+        <button class="text-white text-base bg-primary rounded py-1 px-2">
           Add
           <Fa class="ml-2" :icon="['fal', 'chevron-down']"></Fa>
         </button>

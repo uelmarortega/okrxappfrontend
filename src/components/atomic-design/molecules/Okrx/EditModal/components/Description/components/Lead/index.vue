@@ -15,7 +15,8 @@
       <LineInput :form="form" field="action" placeholder="Verb (e.g. deliver)" />
       <div class="flex items-center">
         <div class="border-r relative">
-          <LineInput :form="form" field="target_value" :inputClass="`!${targetValueInputLeftPadding}`" placeholder="Quantity (e.g. 5)" />
+          <LineInput :form="form" field="target_value" :inputClass="`!${targetValueInputLeftPadding}`"
+            placeholder="Quantity (e.g. 5)" />
 
           <div v-if="form.frequency != null" class="absolute top-[17px]">
             <Dropdown align="left">
@@ -26,7 +27,9 @@
               </template>
 
               <template #content>
-                <div @click="form.operator = operator.value" class="cursor-pointer hover:bg-gray-100 p-1" :class="index < operators.length - 1 ? 'border-b' : ''" v-for="(operator, index) in operators" :key="operator.value">
+                <div @click="form.operator = operator.value" class="cursor-pointer hover:bg-gray-100 p-1"
+                  :class="index < operators.length - 1 ? 'border-b' : ''" v-for="(operator, index) in operators"
+                  :key="operator.value">
                   {{ operator.name }}
                 </div>
               </template>
@@ -135,6 +138,7 @@ const form = ref<Form>(
     frequency: null,
     operator: null,
     enable_lower_upper_limits: null,
+    maintain_waypoints: false,
     lower_limit: null,
     upper_limit: null,
     eager_loads: ['okrxWaypoints']
@@ -161,7 +165,7 @@ const measurementTypes = computed(() => [
 ])
 const targetValueInputLeftPadding = computed(() => {
   if (form.value.frequency != null) {
-    switch(form.value.operator) {
+    switch (form.value.operator) {
       case Enum.Okrx.Operator.Equal:
         return 'pl-[83px]'
       case Enum.Okrx.Operator.GreaterThan:
@@ -183,7 +187,7 @@ watch(
     if (frequency === null) {
       form.value.current_value = 0
     }
-  } 
+  }
 )
 
 // methods
@@ -202,15 +206,18 @@ onMounted(() => {
 </script>
 <style lang="scss">
 .\!pl-\[83px\] {
-  padding-left: 83px!important;
+  padding-left: 83px !important;
 }
+
 .\!pl-\[103px\] {
-  padding-left: 103px!important;
+  padding-left: 103px !important;
 }
+
 .\!pl-\[165px\] {
-  padding-left: 165px!important;
+  padding-left: 165px !important;
 }
+
 .\!pl-\[148px\] {
-  padding-left: 148px!important;
+  padding-left: 148px !important;
 }
 </style>

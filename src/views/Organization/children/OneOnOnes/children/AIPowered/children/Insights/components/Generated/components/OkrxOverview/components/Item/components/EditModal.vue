@@ -22,9 +22,9 @@
         </div>
         <div class="p-3">
           <div class="mb-3">
-            <div class="font-semibold text-sm">Current Insight</div>
+            <div class="font-semibold text-sm mb-1">Current Insight</div>
             <Textarea
-              v-if="oneOnOneUser?.role == OneOnOneUserRole.Member"
+              v-if="role == OneOnOneUserRole.Member"
               v-model="memberInsight"
               rows="2"
               debounce="500"
@@ -33,7 +33,7 @@
             <Textarea v-else v-model="leaderInsight" rows="2" debounce="500" autoResize />
           </div>
           <div v-if="isPromptCustomizable" class="mb-3">
-            <div class="font-semibold text-sm">Prompt</div>
+            <div class="font-semibold text-sm mb-1">Prompt</div>
             <div class="p-2 bg-primary text-white rounded">
               <Textarea
                 v-if="isCustomizingPrompt"
@@ -79,7 +79,7 @@
         </div>
         <div v-if="newInsightPreview" class="p-3 border-t bg-gray-200">
           <div>
-            <div class="font-semibold text-sm">AI Insight Preview</div>
+            <div class="font-semibold text-sm mb-1">AI Insight Preview</div>
             <Textarea v-model="newInsightPreview" rows="2" debounce="500" autoResize />
           </div>
         </div>
@@ -106,7 +106,6 @@ import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole'
 
 // custom types
 import type { AiInsight } from '@/types/AI/AiInsight'
-import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
 
 // store
 import { aiInsightStore } from '@/stores/ai/ai_insight'
@@ -123,9 +122,10 @@ const props = defineProps({
     type: Object as PropType<AiInsight>,
     required: true
   },
-  oneOnOneUser: {
-    type: Object as PropType<OneOnOneUser>
-  }
+  role: {
+    type: String as PropType<OneOnOneUserRole>,
+    required: true
+  },
 })
 
 // refs
@@ -171,8 +171,8 @@ function hide() {
 function submit() {
   form.value.content = JSON.stringify({
     ...content.value,
-    leader_insight: props.oneOnOneUser?.role == OneOnOneUserRole.Member ? leaderInsight.value : (newInsightPreview.value || leaderInsight.value),
-    team_member_insight: props.oneOnOneUser?.role == OneOnOneUserRole.Member ? (newInsightPreview.value || memberInsight.value) : memberInsight.value
+    leader_insight: props.role == OneOnOneUserRole.Member ? leaderInsight.value : (newInsightPreview.value || leaderInsight.value),
+    team_member_insight: props.role == OneOnOneUserRole.Member ? (newInsightPreview.value || memberInsight.value) : memberInsight.value
   })
   form.value.prompt = prompt.value
 
@@ -188,8 +188,7 @@ function generatePromptResultPreview() {
     .generatePromptResultPreview(props.aiInsight.ai_insight_id, prompt.value)
     .then((data: any) => {
       const result = JSON.parse(data.result)
-      console.log(result)
-      if (props.oneOnOneUser?.role == OneOnOneUserRole.Member) {
+      if (props.role == OneOnOneUserRole.Member) {
         newInsightPreview.value = result.team_member_insight
       } else {
         newInsightPreview.value = result.leader_insight

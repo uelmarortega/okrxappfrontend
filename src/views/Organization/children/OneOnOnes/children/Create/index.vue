@@ -1,13 +1,7 @@
 <template>
   <div v-permission="'1:1 Meetings.create'" possiblyRenderUnableToAccessPage>
-    <Create
-      :menus="menuItems"
-      :module-name="moduleName"
-      :module-list="moduleList"
-      :form="form"
-      :store="oneOnOneStore()"
-      @successful="redirect"
-    />
+    <Create :menus="menuItems" :module-name="moduleName" :module-list="moduleList" :form="form" :store="oneOnOneStore()"
+      @successful="redirect" />
   </div>
 </template>
 
@@ -42,6 +36,16 @@ menuItems.value = [
       'frequency_on',
       'frequency_number',
       'frequency_days'
+    ]
+  },
+  {
+    name: 'Macro',
+    link: 'one_on_ones.create.macro_timer',
+    fields: [
+      'macro.checkin.default_timer_in_minutes',
+      'macro.agenda.default_timer_in_minutes',
+      'macro.scoreboards.default_timer_in_minutes',
+      // 'macro.action_items.default_timer_in_minutes',
     ]
   },
   /**
@@ -112,18 +116,49 @@ const form: any = ref(
         day_of_week: 'day-' + format(new Date(), 'e')
       }
     ],
-    send_to_microsoft_teams: false,
-
+    send_to: null,
+    
     macros: {
-      checkin: true,
-      agenda: true,
-      scoreboards: true,
-      clear_a_path: true,
-      frameworks: true,
-      top_priorities: true,
-      coaching: true,
-      room_history: true,
-      notes: true,
+      checkin: {
+        is_enabled: true,
+        default_timer_in_minutes: 5,
+      },
+      agenda: {
+        is_enabled: true,
+        default_timer_in_minutes: 5,
+      },
+      scoreboards: {
+        is_enabled: true,
+        default_timer_in_minutes: 15,
+      },
+      // action_items: {
+      //   is_enabled: true,
+      //   default_timer_in_minutes: 5,
+      // },
+      clear_a_path: {
+        is_enabled: true,
+        default_timer_in_minutes: null,
+      },
+      frameworks: {
+        is_enabled: true,
+        default_timer_in_minutes: null,
+      },
+      top_priorities: {
+        is_enabled: true,
+        default_timer_in_minutes: null,
+      },
+      coaching: {
+        is_enabled: true,
+        default_timer_in_minutes: null,
+      },
+      room_history: {
+        is_enabled: true,
+        default_timer_in_minutes: null,
+      },
+      notes: {
+        is_enabled: true,
+        default_timer_in_minutes: null,
+      },
     }
   })
 )
