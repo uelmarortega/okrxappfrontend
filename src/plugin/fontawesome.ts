@@ -155,6 +155,7 @@ import {
   faClockRotateLeft,
   faArrowRightToLine,
   faArrowLeftToLine,
+  faTrophy,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -558,7 +559,8 @@ library.add(
   faArrowRightToLineSolid,
   faArrowLeftToLine,
   faArrowLeftToLineSolid,
-  faArrowsRetweetSolid
+  faArrowsRetweetSolid,
+  faTrophy,
 )
 
 export default {

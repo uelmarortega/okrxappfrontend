@@ -65,7 +65,7 @@
             navigate(evt)
             macroControl.updateCurrentPage(route.name)
           }
-            " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary' : '')">
+          " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary' : '')">
           <Fa :icon="['fal', 'hand-point-up']"
             class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" />
         </a>
@@ -114,6 +114,21 @@
             v-else />
         </a>
       </router-link>
+
+      <!-- specifically for goteam instance only for now -->
+      <router-link :to="{ name: 'one_on_one.powerhour' }" custom v-slot="{ route, isActive, href, navigate }"
+        v-if="authStore().currentOrganization?.organization_id === 1">
+        <a v-tippy="{ content: 'Power Hour', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2"
+          :href="href" @click="(evt) => {
+            navigate(evt)
+            macroControl.updateCurrentPage(route.name)
+          }
+          " :class="macroControl.getClass(route.name)">
+          <Powerhour :is-active="isActive"
+            class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" />
+        </a>
+      </router-link>
+
       <router-link :to="{ name: 'one_on_one.histories', query: routeRedirection.query }" custom
         v-slot="{ route, isActive, href, navigate }">
         <a v-tippy="{ content: '1on1 History', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2"
@@ -176,6 +191,7 @@ import type { Session } from '@/types/Session/Session'
 // stores
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 import { copilotSessionStore } from '@/stores/ai/copilot_session'
+import { authStore } from '@/stores/auth'
 
 // composables
 import useMacroControl from '@/composables/utils/Session/useMacroControl'
@@ -192,6 +208,7 @@ import CoachingInactive from '@/components/atomic-design/atoms/icons/oneOnOne/co
 import RetroStatisticActive from '@/components/atomic-design/atoms/icons/retrospective/statistic-active.vue'
 import RetroStatisticInActive from '@/components/atomic-design/atoms/icons/retrospective/statistic-inactive.vue'
 import Teramind from '@/components/atomic-design/atoms/icons/oneOnOne/teramind.vue'
+import Powerhour from '@/components/atomic-design/atoms/icons/oneOnOne/power-hour.vue'
 
 // state
 const macroControl = useMacroControl()
