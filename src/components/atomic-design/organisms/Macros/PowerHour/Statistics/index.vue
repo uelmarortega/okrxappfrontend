@@ -166,6 +166,7 @@ const dateRangeOptions = [
 ];
 
 const limitRangeOptions = [
+  { label: "Last 5", value: 5 },
   { label: "Last 10", value: 10 },
   { label: "Last 25", value: 25 },
   { label: "Last 50", value: 50 },
