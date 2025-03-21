@@ -1,7 +1,7 @@
 <template>
   <div>
-    <User v-if="okrx.okrxable_type === 'user'" :user="user!" />
-    <Huddle v-if="okrx.okrxable_type === 'huddle'" :huddle="huddle!" />
+    <User v-if="okrx.okrxable_type === 'user' || okrx.okrxable_type === 'user-kpi'" :user="user!" />
+    <Huddle v-if="okrx.okrxable_type === 'huddle' || okrx.okrxable_type === 'huddle-kpi'" :huddle="huddle!" />
   </div>
 </template>
 <script setup lang="ts">
@@ -32,12 +32,12 @@ const props = defineProps({
 })
 
 const user = computed(() => {
-  return props.okrx.okrxable_type === 'user' ?
+  return props.okrx.okrxable_type === 'user' || props.okrx.okrxable_type === 'user-kpi' ?
     userStore().entries.find((i) => i.user_id === props.okrx.okrxable_id) : null
 })
 
 const huddle = computed(() => {
-  return props.okrx.okrxable_type === 'huddle' ?
+  return props.okrx.okrxable_type === 'huddle' || props.okrx.okrxable_type === 'huddle-kpi' ?
     huddleStore().entries.find((i) => i.huddle_id === Number(props.okrx.okrxable_id)) : null
 })
 
