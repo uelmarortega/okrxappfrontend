@@ -111,7 +111,7 @@ const props = defineProps({
 
 const performance = computed(() => props.performances)
 //org specific for goteam for now
-const currentOrgRank = computed(() => props.performances?.organizations.find(i => i.organization === 'GoTeam'))
+const currentOrgRank = computed(() => props.performances?.organization)
 
 
 const badgeSrc = computed(() => {
