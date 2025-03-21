@@ -5,7 +5,7 @@ import type { User } from "./User"
 
 type Performance = {
   badge: Badge
-  organizations: Organization[]
+  organization: Organization
   session_history: []
   stats: Stats
   user: User
@@ -13,7 +13,7 @@ type Performance = {
 
 const defaultPerformance: Performance = {
   badge: {} as Badge,
-  organizations: [],
+  organization: {} as Organization,
   session_history: [],
   stats: {} as Stats,
   user: {} as User,
