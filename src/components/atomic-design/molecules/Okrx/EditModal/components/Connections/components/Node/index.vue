@@ -10,7 +10,7 @@
                     </div>
                     <Owner :okrx="okrx" />
                 </div>
-                <ProgressBar :okrx="okrx" />
+                <ProgressBar v-if="!okrxStore().isKpi(okrx)" :okrx="okrx" />
                 <div class="h-4 absolute options w-[100.6%]">
                     <Options v-if="showOptions" :okrx="okrx" @add-contributor="addContributingGoal"
                         @clicked-options="closeRemoveModal" />
