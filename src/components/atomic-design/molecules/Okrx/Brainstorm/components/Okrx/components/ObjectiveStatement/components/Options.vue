@@ -55,7 +55,7 @@
         </list-group-item>
         <list-group-item v-if="okrx.status == Status.Draft" @click="sendToParked!.show()">
           <template #prefix>
-            <ParkingLot class="w-4 h-4 ml-[-1px]"/>
+            <ParkingLot class="w-4 h-4 ml-[-1px]" />
           </template>
           Send to Parking Lot
         </list-group-item>
@@ -77,7 +77,7 @@
     <RetireOkrxModal :okrx="okrx" ref="retireOkrxModal" />
     <RestoreOkrxModal @restored="$emit('restored')" :okrx="okrx" ref="restoreOkrxModal" />
     <TransferModal ref="transferModal" :okrx="props.okrx" />
-    <SendToParked :okrx="okrx" ref="sendToParked" /> 
+    <SendToParked :okrx="okrx" ref="sendToParked" />
     <ConvertToKpiModal ref="convertToKpiModal" :okrx="okrx" />
   </div>
 </template>
@@ -197,7 +197,7 @@ async function duplicateOkrx() {
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading(),
   })
-  
+
   if (result.isConfirmed) {
     okrxStore().duplicate(props.okrx.okrx_id, result.value)
       .then(() => {
@@ -214,7 +214,7 @@ function isAllowedToConvertToKpi() {
     return false
   }
 
-  if (! ['user', 'huddle'].includes(props.okrx.okrxable_type)) {
+  if (!['user', 'huddle'].includes(props.okrx.okrxable_type)) {
     return false
   }
 

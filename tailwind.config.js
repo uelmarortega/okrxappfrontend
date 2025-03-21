@@ -30,7 +30,14 @@ module.exports = {
           800: "#2F385B",
           900: "#0B153E",
         },
-        green: colors.green
+        green: colors.green,
+        black: {
+          400: "#9ca3af",
+          600: "#4b5563",
+          700: "#374151",
+          800: "#1f2937",
+          900: "#111827",
+        },
       },
       fontFamily: {
         sans: ["Inter"],
@@ -83,5 +90,6 @@ module.exports = {
   plugins: [
     require('flowbite/plugin')
   ],
+  darkMode: 'class'
 }
 

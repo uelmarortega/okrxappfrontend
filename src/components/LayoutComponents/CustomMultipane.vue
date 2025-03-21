@@ -1,14 +1,14 @@
 <template>
   <main class="custom-multipane" :class="isMinimized || forceMinimized ? 'minimized' : ''">
-    <div class="sidebar bg-white" :class="isSidebarHovered ? 'is-sidebar-hovered' : ''"
+    <div class="sidebar bg-white dark:bg-black-900 " :class="isSidebarHovered ? 'is-sidebar-hovered' : ''"
       :style="{ width: `${computedSidebarWidth}px` }">
       <div class="sidebar-content-wrapper" @mouseover="handleSidebarHovered" @mouseleave="handleHoverLeave">
-        <div class="sidebar-items-container">
+        <div class="sidebar-items-container ">
           <slot name="sidebar" v-bind="{ isMinimized: (isMinimized || forceMinimized) && !isSidebarHovered }">
           </slot>
         </div>
       </div>
-      <div class="resize-border border-r">
+      <div class="resize-border border-r dark:border-r-gray-800">
         <div class="invisible-thumb">
           <div class="border-line"></div>
         </div>
@@ -22,7 +22,7 @@
       </div>
     </div>
     <div class="main-content" :style="{ left: `${computedMainContentWidth}px` }">
-      <PerfectScrollbar class="h-full" id="main-content">
+      <PerfectScrollbar class="h-full dark:bg-black-900" id="main-content">
         <slot></slot>
       </PerfectScrollbar>
     </div>

@@ -8,7 +8,7 @@
 
     <div class="py-4 mx-3" v-else>
       <div>
-        <span class="text-sm"> Selected Scoreboards </span>
+        <span class="text-sm dark:text-white"> Selected Scoreboards </span>
       </div>
       <Draggable ref="draggable" class="relative grow" :list="selectedMultipleScoreboards" @sorted="handleSorted"
         :group="`huddle-top-goals-okrs`" handleButtonTop="5px" identifier-field="okrx_id">

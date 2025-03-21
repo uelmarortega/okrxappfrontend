@@ -25,51 +25,53 @@
       <Table v-if="!noData" ref="table" :query="query" :ajaxUrl="'one_on_ones'" identifierField="one_on_one_id"
         @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded">
         <template v-slot:header>
-          <tr class="bg-gray-50 text-center th:border-r">
-            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+          <tr class="bg-gray-50 text-center th:border-r dark:bg-gray-700 dark:text-gray-400">
+            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-gray-400">
               Client Name
             </th>
-            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-gray-400">
               Room Name
             </th>
-            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Leader</th>
-            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Member</th>
-            <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-gray-400">Leader</th>
+            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-gray-400">Member</th>
+            <th style="width: 170px"
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-gray-400">
               Frequency
             </th>
-            <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+            <th style="width: 170px"
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-gray-400">
               Time Slot
             </th>
-            <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center font-bold text-base">
+            <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center font-bold text-base dark:text-gray-400">
               Action Today
             </th>
           </tr>
         </template>
         <template v-slot:body="row">
-          <td class="border-r border-b text-base py-2 px-4">
+          <td class="border-r border-b text-base py-2 px-4 dark:border-gray-700">
             <ClientName :oneOnOne="row" />
           </td>
-          <td class="border-r border-b text-base py-2 px-4">
+          <td class="border-r border-b text-base py-2 px-4 dark:border-gray-700">
             <router-link class="text-primary"
               :to="{ name: 'one_on_one.overview', params: { one_on_one_id: row.one_on_one_id } }">
               {{ row.name }}
             </router-link>
           </td>
-          <td class="border-r border-b text-base py-2 px-4">
+          <td class="border-r border-b text-base py-2 px-4 dark:border-gray-700">
             <OneOnOneParticipants :oneOnOne="row" :role="'leader'" />
           </td>
-          <td class="border-r border-b text-base py-2 px-4">
+          <td class="border-r border-b text-base py-2 px-4 dark:border-gray-700">
             <OneOnOneParticipants :oneOnOne="row" :role="'member'" />
           </td>
-          <td class="border-r border-b text-base py-2 px-4">
+          <td class="border-r border-b text-base py-2 px-4 dark:border-gray-700">
             <Frequency isDefaultWeekly :oneOnOne="row" />
           </td>
-          <td class="border-r border-b text-base text-center py-2 px-4">
+          <td class="border-r border-b text-base text-center py-2 px-4 dark:border-gray-700">
             <p class="whitespace-nowrap" v-if="row.schedule">
               <TimeSchedule :time="row.schedule" class="ml-1" />
             </p>
           </td>
-          <td class="border-r border-b text-base py-2 px-4 text-center">
+          <td class="border-r border-b text-base py-2 px-4 text-center dark:border-gray-700">
             <Action :one-on-one="row" @removed="reload" />
           </td>
         </template>

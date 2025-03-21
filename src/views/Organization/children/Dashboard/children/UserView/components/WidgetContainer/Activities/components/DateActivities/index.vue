@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="flex items-center mb-4">
-      <div class="date-selected text-primary font-medium hidden lg:inline xl:hidden 2xl:inline">
+      <div class="date-selected text-primary font-medium hidden lg:inline xl:hidden 2xl:inline dark:text-white">
         {{ dateFormatSelected }}
       </div>
 
@@ -50,8 +50,8 @@
         </div>
 
         <div class="text-left mt-2">
-          <RouterLink :to="{ name: 'calendar' }" class="whitespace-nowrap text-primary py-1 text-base font-medium"
-            target="_blank">
+          <RouterLink :to="{ name: 'calendar' }"
+            class="whitespace-nowrap text-primary py-1 text-base font-medium dark:text-white" target="_blank">
             <Fa class="mr-1" :icon="['fal', 'arrow-right']" /> Open Calendar
           </RouterLink>
         </div>

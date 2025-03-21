@@ -21,3 +21,23 @@ defineOptions({
   inheritAttrs: false
 })
 </script>
+
+
+<style lang="scss" scoped>
+.icon-svg :deep() {
+
+  // Default (Light Mode)
+  path,
+  circle {
+    fill: #2f385b;
+    stroke: #2f385b;
+  }
+
+  // Dark Mode
+  .dark & path,
+  .dark & circle {
+    fill: #9ca3af; // Adjusted for dark mode
+    stroke: #9ca3af; // Updated stroke color for dark mode
+  }
+}
+</style>

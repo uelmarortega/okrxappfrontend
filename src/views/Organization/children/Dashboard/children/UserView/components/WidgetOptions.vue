@@ -4,7 +4,7 @@
       width="[400px]">
       <template #trigger>
         <!-- widget options -->
-        <Button class="rounded-md py-[0.4rem]" color="light" size="xs" v-if="!isAddOption">
+        <Button class="rounded-md py-[0.4rem] dark:bg-black-600" color="light" size="xs" v-if="!isAddOption">
           <span class="cursor-pointer text-[12px]">
             <Fa :icon="['fal', 'objects-align-top']" class="fa-lg cursor-pointer mr-1" /> <span
               class="text-[12px]">Widget
@@ -12,7 +12,7 @@
           </span></Button>
 
         <!-- widget add in cols -->
-        <Button class="!text-base !px-2 !py-1 !rounded mt-1" outlined variant="primary" v-else>
+        <Button class="!text-base !px-2 !py-1 !rounded mt-1 dark:bg-black-600" outlined variant="primary" v-else>
           <Fa :icon="['fa', 'plus']" class="fa-xs cursor-pointer" /> <span class=" text-[12px]">Add</span>
         </Button>
 

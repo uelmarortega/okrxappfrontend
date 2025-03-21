@@ -1,10 +1,11 @@
 <template>
   <div class="px-3 my-[0.55rem] flex items-center whitespace-nowrap" v-if="currentRoute == 'dashboard.view'">
     <div class="flex items-center z-10">
-      <h6 class="text-gray-700 font-semibold mb-0 mr-2">Dashboard</h6>
+      <h6 class="text-gray-700 font-semibold mb-0 mr-2 dark:text-white">Dashboard</h6>
     </div>
     <div class="ml-auto flex items-center">
-      <Button class="rounded-md py-[0.4rem] mr-1" color="light" size="xs" v-if="!isDefaultLayout" @click="setToDefault">
+      <Button class="rounded-md py-[0.4rem] mr-1 dark:bg-black-600" color="light" size="xs" v-if="!isDefaultLayout"
+        @click="setToDefault">
         <span class="cursor-pointer text-[12px]">
           <Fa :icon="['fal', 'undo']" class="fa-lg cursor-pointer" />
         </span></Button>
@@ -460,6 +461,14 @@ onMounted(() => {
     }
 
     &:hover {
+      .dark & .add-widget-panel {
+        border: 1px solid #fff !important;
+
+        div {
+          color: #fff !important;
+        }
+      }
+
       .add-widget-panel {
         border: 1px solid #1560F6 !important;
 

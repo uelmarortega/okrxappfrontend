@@ -1,5 +1,6 @@
 <template>
-  <div class="border-b border-solid h-13 position-relatize z-1000 p-2 pl-4 flex">
+  <div
+    class="border-b border-solid h-13 position-relatize z-1000 p-2 pl-4 flex dark:bg-black-800 dark:border-b-gray-800">
     <AppLauncher class="mr-2" />
     <img src="@/assets/logo/okrx-logo.svg" class="mr-5 w-[130px]" />
     <RecordingIndicator />
@@ -9,19 +10,39 @@
       <!-- <button class="text-gray-600 cursor-pointer border-none outline-none hover:text-blue-500 mx-2" data-prodcamp-changelog v-b-tooltip.hover.bottom="'What\'s New'">
         <Fa :icon="['fal', 'bullhorn']" />
       </button> -->
-      <button class="text-gray-600 cursor-pointer border-none outline-none hover:text-blue-500 mx-2"
-        @click="openFeedbackWidget">
+      <button
+        class="text-gray-600 cursor-pointer border-none outline-none hover:text-blue-500 mx-2 dark:hover:text-white dark:text-black-400"
+        @click="openFeedbackWidget" v-tippy="'Feedback'">
         <Fa :icon="['fal', 'comment-alt-smile']" />
       </button>
       <div class="mx-2">
         <Notification />
       </div>
-      <div class="pr-5">
+      <div class="pr-4">
         <GeneralNotes />
       </div>
+      <div class="pr-5">
+        <button @click="toggleTheme"
+          class="relative w-12 h-6 flex items-center bg-gray-300 dark:bg-black-700 rounded-full p-1 transition duration-300"
+          v-tippy="`Switch to ${themeMode}`">
+          <!-- Toggle Ball -->
+          <div class="absolute w-5 h-5 bg-white rounded-full shadow-md transform transition-transform duration-300"
+            :class="{ 'translate-x-5': isDark }">
+          </div>
+
+          <!-- Sun Icon -->
+          <fa :icon="['fal', 'sun-bright']" class="text-gray-700 absolute left-2 text-sm transition-opacity"
+            :class="{ 'text-white': isDark }" />
+
+          <!-- Moon Icon -->
+          <fa :icon="['fal', 'moon']" class="dark:text absolute right-2 text-sm transition-opacity"
+            :class="{ 'text-gray-900': !isDark }" />
+        </button>
+      </div>
+
       <div class="profile-setting-info">
-        <h6 class="font-bold text-right capitalize text-gray-700">{{ auth.profile?.full_name }}</h6>
-        <p class="text-right text-sm font-semibold text-gray-500">{{ auth.profile?.role }}</p>
+        <h6 class="font-bold text-right capitalize text-gray-700 dark:text-white">{{ auth.profile?.full_name }}</h6>
+        <p class="text-right text-sm font-semibold text-gray-500 dark:text-black-400">{{ auth.profile?.role }}</p>
       </div>
       <UserDropdown class="mx-3" />
     </div>
@@ -33,6 +54,7 @@ import { computed } from 'vue'
 
 // store
 import { authStore } from '@/stores/auth'
+import { useThemeStore } from '@/stores/theme/theme';
 
 // libs
 import _Prodcamp from '@/lib/Prodcamp';
@@ -46,6 +68,20 @@ import RecordingIndicator from './components/RecordingIndicator.vue'
 import Transcriber from './components/Transcriber.vue';
 
 const auth = computed(() => authStore().user)
+
+const isDark = computed(() => useThemeStore().theme === "dark");
+const toggleTheme = () => {
+  const nextTheme = useThemeStore().theme === "dark" ? "light" : "dark";
+  useThemeStore().setTheme(nextTheme);
+};
+
+const themeMode = computed(() => {
+  if (isDark.value) {
+    return "Light Mode"
+  } else {
+    return "Dark Mode"
+  }
+})
 
 // function
 function openFeedbackWidget() {

@@ -2,7 +2,7 @@
   <div>
     <Dropdown dontCloseOnContentClick align="right" width="[505px]">
       <template #trigger>
-        <Button class="rounded-md py-[0.4rem]" color="light" size="xs">
+        <Button class="rounded-md py-[0.4rem] dark:bg-black-600" color="light" size="xs">
           <span class="cursor-pointer text-[12px]">
             <Fa :icon="['fal', 'objects-column']" class="fa-lg cursor-pointer mr-1" /> <span class="text-[12px]">Layout
               Options</span>
@@ -14,9 +14,9 @@
             <p class="mb-2 text-gray-500 uppercase">Single-column</p>
             <div class="flex flex-wrap gap-20">
               <div class="flex w-full layout-icon cursor-pointer" @click="changeLayout('12')" :class="{
-              'active-layout': currentUserLayout == CustomLayout.Twelve,
-              'unsaved-layout': selectedLayout === CustomLayout.Twelve && selectedLayout !== currentUserLayout
-            }">
+                'active-layout': currentUserLayout == CustomLayout.Twelve,
+                'unsaved-layout': selectedLayout === CustomLayout.Twelve && selectedLayout !== currentUserLayout
+              }">
                 <Fa :icon="['fas', 'check-circle']" class="absolute text-success z-[50] checked-mark"
                   v-tippy="'Saved layout'" />
                 <Fa :icon="['fas', 'question-circle']" class="absolute text-warning z-[50] question-mark"
@@ -37,9 +37,9 @@
 
               <!-- 6-6 layout -->
               <div class="flex layout-icon sm:w-1/2 cursor-pointer" @click="changeLayout('6-6')" :class="{
-              'active-layout': currentUserLayout == CustomLayout.SixSix,
-              'unsaved-layout': selectedLayout === CustomLayout.SixSix && selectedLayout !== currentUserLayout
-            }">
+                'active-layout': currentUserLayout == CustomLayout.SixSix,
+                'unsaved-layout': selectedLayout === CustomLayout.SixSix && selectedLayout !== currentUserLayout
+              }">
                 <Fa :icon="['fas', 'check-circle']" class="absolute text-success z-[50] checked-mark"
                   v-tippy="'Saved layout'" />
                 <Fa :icon="['fas', 'question-circle']" class="absolute text-warning z-[50] question-mark"
@@ -57,9 +57,9 @@
 
               <!-- 4-8 layout -->
               <div class="flex flex-wrap layout-icon cursor-pointer" @click="changeLayout('4-8')" :class="{
-              'active-layout': currentUserLayout == CustomLayout.FourEight,
-              'unsaved-layout': selectedLayout === CustomLayout.FourEight && selectedLayout !== currentUserLayout
-            }">
+                'active-layout': currentUserLayout == CustomLayout.FourEight,
+                'unsaved-layout': selectedLayout === CustomLayout.FourEight && selectedLayout !== currentUserLayout
+              }">
                 <Fa :icon="['fas', 'check-circle']" class="absolute text-success z-[50] checked-mark"
                   v-tippy="'Saved layout'" />
                 <Fa :icon="['fas', 'question-circle']" class="absolute text-warning z-[50] question-mark"
@@ -77,9 +77,9 @@
 
               <!-- 8-4 layout -->
               <div class="flex flex-wrap layout-icon cursor-pointer" @click="changeLayout('8-4')" :class="{
-              'active-layout': currentUserLayout == CustomLayout.EightFour,
-              'unsaved-layout': selectedLayout === CustomLayout.EightFour && selectedLayout !== currentUserLayout
-            }">
+                'active-layout': currentUserLayout == CustomLayout.EightFour,
+                'unsaved-layout': selectedLayout === CustomLayout.EightFour && selectedLayout !== currentUserLayout
+              }">
                 <Fa :icon="['fas', 'check-circle']" class="absolute text-success z-[50] checked-mark"
                   v-tippy="'Saved layout'" />
                 <Fa :icon="['fas', 'question-circle']" class="absolute text-warning z-[50] question-mark"
@@ -97,9 +97,9 @@
 
               <!-- 9-3 layout -->
               <div class="flex flex-wrap layout-icon cursor-pointer" @click="changeLayout('9-3')" :class="{
-              'active-layout': currentUserLayout == CustomLayout.NineThree,
-              'unsaved-layout': selectedLayout === CustomLayout.NineThree && selectedLayout !== currentUserLayout
-            }">
+                'active-layout': currentUserLayout == CustomLayout.NineThree,
+                'unsaved-layout': selectedLayout === CustomLayout.NineThree && selectedLayout !== currentUserLayout
+              }">
                 <Fa :icon="['fas', 'check-circle']" class="absolute text-success z-[50] checked-mark"
                   v-tippy="'Saved layout'" />
                 <Fa :icon="['fas', 'question-circle']" class="absolute text-warning z-[50] question-mark"
@@ -117,9 +117,9 @@
 
               <!-- 3-9 layout -->
               <div class="flex flex-wrap layout-icon cursor-pointer" @click="changeLayout('3-9')" :class="{
-              'active-layout': currentUserLayout == CustomLayout.ThreeNine,
-              'unsaved-layout': selectedLayout === CustomLayout.ThreeNine && selectedLayout !== currentUserLayout
-            }">
+                'active-layout': currentUserLayout == CustomLayout.ThreeNine,
+                'unsaved-layout': selectedLayout === CustomLayout.ThreeNine && selectedLayout !== currentUserLayout
+              }">
                 <Fa :icon="['fas', 'check-circle']" class="absolute text-success z-[50] checked-mark"
                   v-tippy="'Saved layout'" />
                 <Fa :icon="['fas', 'question-circle']" class="absolute text-warning z-[50] question-mark"
@@ -143,9 +143,9 @@
 
               <!-- 4-4-4 layout -->
               <div class="flex layout-icon sm:w-1/2 cursor-pointer" @click="changeLayout('4-4-4')" :class="{
-              'active-layout': currentUserLayout == CustomLayout.FourFourFour,
-              'unsaved-layout': selectedLayout === CustomLayout.FourFourFour && selectedLayout !== currentUserLayout
-            }">
+                'active-layout': currentUserLayout == CustomLayout.FourFourFour,
+                'unsaved-layout': selectedLayout === CustomLayout.FourFourFour && selectedLayout !== currentUserLayout
+              }">
                 <Fa :icon="['fas', 'check-circle']" class="absolute text-success z-[50] checked-mark"
                   v-tippy="'Saved layout'" />
                 <Fa :icon="['fas', 'question-circle']" class="absolute text-warning z-[50] question-mark"
@@ -167,9 +167,9 @@
 
               <!-- 3-3-6 layout -->
               <div class="flex flex-wrap layout-icon cursor-pointer" @click="changeLayout('3-3-6')" :class="{
-              'active-layout': currentUserLayout == CustomLayout.ThreeThreeSix,
-              'unsaved-layout': selectedLayout === CustomLayout.ThreeThreeSix && selectedLayout !== currentUserLayout
-            }">
+                'active-layout': currentUserLayout == CustomLayout.ThreeThreeSix,
+                'unsaved-layout': selectedLayout === CustomLayout.ThreeThreeSix && selectedLayout !== currentUserLayout
+              }">
                 <Fa :icon="['fas', 'check-circle']" class="absolute text-success z-[50] checked-mark"
                   v-tippy="'Saved layout'" />
                 <Fa :icon="['fas', 'question-circle']" class="absolute text-warning z-[50] question-mark"
@@ -191,9 +191,9 @@
 
               <!-- 6-3-3 layout -->
               <div class="flex flex-wrap layout-icon cursor-pointer" @click="changeLayout('6-3-3')" :class="{
-              'active-layout': currentUserLayout == CustomLayout.SixThreeThree,
-              'unsaved-layout': selectedLayout === CustomLayout.SixThreeThree && selectedLayout !== currentUserLayout
-            }">
+                'active-layout': currentUserLayout == CustomLayout.SixThreeThree,
+                'unsaved-layout': selectedLayout === CustomLayout.SixThreeThree && selectedLayout !== currentUserLayout
+              }">
                 <Fa :icon="['fas', 'check-circle']" class="absolute text-success z-[50] checked-mark"
                   v-tippy="'Saved layout'" />
                 <Fa :icon="['fas', 'question-circle']" class="absolute text-warning z-[50] question-mark"
@@ -215,9 +215,9 @@
 
               <!-- 3-6-3 layout -->
               <div class="flex flex-wrap layout-icon cursor-pointer" @click="changeLayout('3-6-3')" :class="{
-              'active-layout': currentUserLayout == CustomLayout.ThreeSixThree,
-              'unsaved-layout': selectedLayout === CustomLayout.ThreeSixThree && selectedLayout !== currentUserLayout
-            }">
+                'active-layout': currentUserLayout == CustomLayout.ThreeSixThree,
+                'unsaved-layout': selectedLayout === CustomLayout.ThreeSixThree && selectedLayout !== currentUserLayout
+              }">
                 <Fa :icon="['fas', 'check-circle']" class="absolute text-success z-[50] checked-mark"
                   v-tippy="'Saved layout'" />
                 <Fa :icon="['fas', 'question-circle']" class="absolute text-warning z-[50] question-mark"
@@ -245,9 +245,9 @@
 
               <!-- 3-3-3-3 layout -->
               <div class="flex layout-icon sm:w-1/2 cursor-pointer" @click="changeLayout('3-3-3-3')" :class="{
-              'active-layout': currentUserLayout == CustomLayout.ThreeThreeThreeThree,
-              'unsaved-layout': selectedLayout === CustomLayout.ThreeThreeThreeThree && selectedLayout !== currentUserLayout
-            }">
+                'active-layout': currentUserLayout == CustomLayout.ThreeThreeThreeThree,
+                'unsaved-layout': selectedLayout === CustomLayout.ThreeThreeThreeThree && selectedLayout !== currentUserLayout
+              }">
                 <Fa :icon="['fas', 'check-circle']" class="absolute text-success z-[50] checked-mark"
                   v-tippy="'Saved layout'" />
                 <Fa :icon="['fas', 'question-circle']" class="absolute text-warning z-[50] question-mark"

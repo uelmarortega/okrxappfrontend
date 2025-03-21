@@ -3,10 +3,10 @@
     <dropdown text="Bottom" placement="left">
       <template #trigger>
         <span class="cursor-pointer px-1">
-          <Fa :icon="['fas', 'ellipsis-v']"></Fa>
+          <Fa :icon="['fas', 'ellipsis-v']" class="dark:text-white"></Fa>
         </span>
       </template>
-      <list-group class="rounded-sm">
+      <list-group class="rounded-sm dark:bg-black-600">
         <list-group-item @click="remove" class="!text-danger">
           <template #prefix>
             <Fa :icon="['fal', 'trash-alt']"></Fa>

@@ -1,6 +1,7 @@
 <template>
   <div class="relative border">
-    <Table ref="table" :items="items" :identifierField="identifierField" class="bg-white" :class="tableClass">
+    <Table ref="table" :items="items" :identifierField="identifierField" class="bg-white dark:bg-gray-900"
+      :class="tableClass">
       <template v-slot:header>
         <slot name="header" />
       </template>
@@ -8,15 +9,16 @@
         <slot name="body" v-bind="row" />
       </template>
     </Table>
-    <div v-if="!initialLoaded && isLoading" class="flex bg-white border-b">
+    <div v-if="!initialLoaded && isLoading" class="flex bg-white border-b dark:bg-gray-900">
       <div class="mx-auto p-4">
         <Spinner size="10" />
       </div>
     </div>
-    <div v-else-if="items.length === 0 && !isLoading" class="text-center p-8 text-gray-600 text-base border-b bg-white">
+    <div v-else-if="items.length === 0 && !isLoading"
+      class="text-center p-8 text-gray-600 text-base border-b bg-white dark:text-gray-500 dark:bg-gray-900">
       {{ noResultMessage }}
     </div>
-    <div class="flex items-center justify-between px-5 py-2 bg-white">
+    <div class="flex items-center justify-between px-5 py-2 bg-white dark:bg-gray-900">
       <p class="text-sm text-gray-600">
         <span class="text-primary">{{ meta?.total ?? 0 }}</span> found
       </p>

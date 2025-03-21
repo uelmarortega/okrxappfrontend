@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="section p-2 hover:bg-gray-100 hover:shadow rounded relative cursor-grab active:cursor-grabbing"
-      :class="isSelected ? 'ring-primary ring-1 bg-gray-100 shadow' : ''">
+      :class="isSelected ? 'ring-primary ring-0 bg-gray-100 shadow' : ''">
       <div class="p-3">
         <div class="text-lg">
           <span v-if="formField.label">
