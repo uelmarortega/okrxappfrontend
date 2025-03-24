@@ -2,7 +2,7 @@
   <div>
     <div class="px-3 my-[0.55rem] flex items-center whitespace-nowrap" v-if="currentRoute == 'retrospectives.list'">
       <div class="mr-auto flex items-center">
-        <h6 class="text-gray-700 font-semibold mb-0 mr-2">Retrospectives</h6>
+        <h6 class="text-gray-700 font-semibold mb-0 mr-2 dark:text-white">Retrospectives</h6>
       </div>
 
       <!-- Filters -->
@@ -24,60 +24,69 @@
       <Table v-if="!noData" ref="table" :query="query" :ajaxUrl="'retrospectives'" identifierField="retrospective_id"
         @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded">
         <template v-slot:header>
-          <tr class="bg-gray-50 text-center th:border-r">
-            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+          <tr class="bg-gray-50 text-center th:border-r dark:bg-black-700 dark:text-black-400">
+            <th
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:bg-black-700 dark:text-black-400 dark:border-r-gray-700">
               Board Name
             </th>
-            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+            <th
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:bg-black-700 dark:text-black-400 dark:border-r-gray-700">
               Facilitator
             </th>
-            <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+            <th style="width: 170px"
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:bg-black-700 dark:text-black-400 dark:border-r-gray-700">
               Schedule
             </th>
-            <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+            <th style="width: 170px"
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:bg-black-700 dark:text-black-400 dark:border-r-gray-700">
               Members
             </th>
-            <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+            <th style="width: 170px"
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:bg-black-700 dark:text-black-400 dark:border-r-gray-700">
               Action Items
             </th>
-            <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+            <th style="width: 170px"
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:bg-black-700 dark:text-black-400 dark:border-r-gray-700">
               Status
             </th>
-            <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+            <th style="width: 170px"
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:bg-black-700 dark:text-black-400 dark:border-r-gray-700">
               Actions
             </th>
           </tr>
         </template>
         <template v-slot:body="row">
-          <td class="border-r border-b text-base py-2 px-4">
+          <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700">
             <NameLink :retrospective="row">
               <div class="flex items-center">
                 <img :src="retroImage(row)" class="retro-format-image" />
                 <div class="ml-3 mr-auto">
-                  <p class="mb-0 text-primary">{{ row.name }}</p>
-                  <p v-if="row.retrospective_format" class="mb-0 text-gray-500">
+                  <p class="mb-0 text-primary dark:text-white">{{ row.name }}</p>
+                  <p v-if="row.retrospective_format" class="mb-0 text-gray-500 dark:text-black-400">
                     {{ row.retrospective_format.name }}
                   </p>
                 </div>
               </div>
             </NameLink>
           </td>
-          <td class="border-r border-b text-base py-2 px-4">
+          <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700">
             <MemberListView :members="row.retrospective_facilitators" :moduleType="'retrospective'" />
           </td>
-          <td class="border-r border-b text-base py-2 px-4">
+          <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700">
             <Schedule :retrospective="row" />
           </td>
-          <td class="border-r border-b text-base text-center py-2 px-4">
+          <td
+            class="border-r border-b text-base text-center py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700 dark:text-black-400">
             {{ row.retrospective_users_count }}
           </td>
-          <td class="border-r border-b text-base text-center py-2 px-4">
+          <td
+            class="border-r border-b text-base text-center py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700 dark:text-black-400">
             {{ row.retrospective_action_items_count }}
           </td>
-          <td class="border-r border-b text-base py-2 px-4 text-center">
+          <td class="border-r border-b text-base py-2 px-4 text-center dark:border-b-gray-700 dark:border-r-gray-700">
             <Status :retrospective="row" :schedule="row.schedule" />
           </td>
-          <td class="border-r border-b text-base py-2 px-4 text-center">
+          <td class="border-r border-b text-base py-2 px-4 text-center dark:border-b-gray-700 dark:border-r-gray-700">
             <Action :retrospective="row" @removed="reload" @duplicated="reload" />
           </td>
         </template>
@@ -166,8 +175,8 @@ watch(
 
 <style lang="scss" scoped>
 .retro-format-image {
-  width: 60px;
-  height: 60px;
+  width: 40px;
+  height: 40px;
   border-radius: 0.35rem;
   object-fit: cover;
 }

@@ -2,7 +2,7 @@
   <div>
     <dropdown v-if="hasOptions" text="Bottom" placement="left">
       <template #trigger>
-        <span class="cursor-pointer">
+        <span class="cursor-pointer dark:text-white">
           <Fa :icon="['fas', 'ellipsis-h']"></Fa>
         </span>
       </template>

@@ -5,7 +5,8 @@
       <span class="text-warning font-medium mr-2">{{ taskLinks.length }}</span> Clear-a-Path / Roadblocks
     </div>
 
-    <div v-if="taskLinks.length === 0" class="bg-gray-50 rounded border border-dashed border-slate-300 p-3 text-gray-500 text-sm">
+    <div v-if="taskLinks.length === 0"
+      class="bg-gray-50 rounded border border-dashed border-slate-300 p-3 text-gray-500 text-sm dark:bg-black-900 dark:text-black-400">
       No road blocks
     </div>
     <VTaskLink class="mb-3" v-for="task_link in taskLinks" :key="task_link.task_link_id" :task-link="task_link" />

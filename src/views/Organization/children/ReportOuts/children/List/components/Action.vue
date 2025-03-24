@@ -3,13 +3,14 @@
     <JoinBtn :sessionableId="reportOut.report_out_id" :sessionableType="Model.ReportOut" isNotRecurring hideStatus
       sessionName="Report Out" />
     <router-link :to="{ name: 'report_out', params: { report_out_id: reportOut.report_out_id } }"
-      class="whitespace-nowrap border px-[0.5rem] py-[0.15rem] rounded text-primary bg-white ml-2 font-medium !text-[12px]">
+      class="whitespace-nowrap border px-[0.5rem] py-[0.15rem] rounded text-primary bg-white ml-2 font-medium !text-[12px] dark:bg-black-600 dark:border-gray-600 dark:text-white">
       View
       <Fa class="ml-2" :icon="['fal', 'arrow-right']" />
     </router-link>
     <Popper v-if="isOptionsVisible" trigger="click-to-toggle">
       <template #trigger>
-        <div class="px-3 py-1 ml-2 cursor-pointer rounded border bg-white">
+        <div
+          class="px-3 py-1 ml-2 cursor-pointer rounded border bg-white dark:bg-black-600 dark:border-gray-600 dark:text-white">
           <Fa :icon="['fas', 'ellipsis-v']" />
         </div>
       </template>

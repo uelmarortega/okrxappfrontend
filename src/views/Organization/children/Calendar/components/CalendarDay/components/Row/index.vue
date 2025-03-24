@@ -1,7 +1,7 @@
 <template>
   <div class="calendar-row" :style="{ height: rowHeight + 'px' }">
-    <div class="row-time flex flex-col border-b">
-      <div class="time py-1">
+    <div class="row-time flex flex-col border-b dark:!border-b-gray-600">
+      <div class="time py-1 dark:text-white">
         {{ time.text }}
       </div>
     </div>

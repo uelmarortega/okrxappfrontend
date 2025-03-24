@@ -8,52 +8,36 @@
               <UserAvatar v-if="selected" class="rounded-full" :size="32" :user="selected" />
               <Avatar v-else :src="noImage" :size="32" />
             </div>
-            <Input
-              v-model="searchInput"
-              class="text-sm border pl-[50px] pr-[25px] px-3"
+            <Input v-model="searchInput" class="text-sm border pl-[50px] pr-[25px] px-3"
               :class="[hasAppended ? 'rounded-l-none rounded-r-md' : 'rounded-md', height, form?.errors.has(field) ? 'border-red-500' : 'border-gray-300', inputClass]"
-              :placeholder="`Select ${label}`"
-              :debounce="700"
-              @keydown.enter="show"
-            />
+              :placeholder="`Select ${label}`" :debounce="700" @keydown.enter="show" />
 
-            <button
-              v-if="selected"
-              type="button"
-              class="absolute inset-y-0 right-2 flex items-center hover:text-red-500"
-              @click="clear"
-            >
-              <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" />
+            <button v-if="selected" type="button"
+              class="absolute inset-y-0 right-2 flex items-center hover:text-red-500" @click="clear">
+              <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer dark:text-black-400" />
             </button>
             <button type="button" class="absolute inset-y-0 right-2 flex items-center" v-else>
-              <Fa :icon="['fal', 'chevron-down']" class="text-gray-600" />
+              <Fa :icon="['fal', 'chevron-down']" class="text-gray-600 dark:text-black-400" />
             </button>
           </div>
         </div>
       </template>
 
       <template #content>
-        <InfiniteScroll
-          v-if="isLoaded"
-          :query="query"
-          :store="userStore()"
-          identifierField="user_id"
-          class="w-full max-h-[200px] top-full"
-        >
+        <InfiniteScroll v-if="isLoaded" :query="query" :store="userStore()" identifierField="user_id"
+          class="w-full max-h-[200px] top-full">
           <template v-slot:body="item">
             <!-- item -->
-            <div
-              class="flex px-3 py-1 items-center hover:bg-gray-100 cursor-pointer"
-              @click="select(item)"
-            >
+            <div class="flex px-3 py-1 items-center hover:bg-gray-100 cursor-pointer dark:hover:bg-black-700"
+              @click="select(item)">
               <slot v-if="useSlot" v-bind="item" />
               <div v-else class="flex">
                 <UserAvatar :user="item" class="rounded-full" :size="32" />
                 <div class="ml-3">
-                  <div class="text-sm font-medium text-gray-900">
+                  <div class="text-sm font-medium text-gray-900 dark:text-white">
                     {{ item.profile?.full_name ?? 'Unnamed' }}
                   </div>
-                  <div class="text-sm text-gray-500">
+                  <div class="text-sm text-gray-500 dark:text-black-400">
                     {{ item.profile?.role ?? 'Unassigned' }}
                   </div>
                 </div>

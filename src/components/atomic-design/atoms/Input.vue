@@ -1,7 +1,7 @@
 <template>
   <input ref="input" :value="modelValue" :required="required" @keydown.enter="$emit('enter')"
     @input="handleInput($event.target.value)" @change="handleInput($event.target.value, true)" :class="inputClass"
-    class="block w-full h-[33.2px] sm:text-[13px] text-gray-900 border border-gray-300 rounded-md no-focus-visible focus:ring-2 focus:ring-blue-300 disabled:text-slate-400"
+    class="block w-full h-[33.2px] sm:text-[13px] text-gray-900 border border-gray-300 rounded-md no-focus-visible focus:ring-2 focus:ring-blue-300 disabled:text-slate-400 dark:bg-black-600 dark:text-white dark:border-gray-600 dark:focus:ring-0"
     :type="type" :placeholder="placeholder" />
 </template>
 <script setup>

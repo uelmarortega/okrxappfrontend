@@ -2,7 +2,7 @@
   <div>
     <Dropdown dontCloseOnContentClick align="right" width="[200px]">
       <template #trigger>
-        <Button class="rounded-md py-[0.4rem]" color="light" size="xs">
+        <Button class="rounded-md py-[0.4rem] dark:!bg-black-600 dark:focus:ring-0" color="light" size="xs">
           <span class="text-[12px]">Filter by Status</span><span v-if="selectedStatus"
             class="text-[12px] capitalize font-medium" :class="coloredStatus">: {{ selectedStatus }}
           </span>

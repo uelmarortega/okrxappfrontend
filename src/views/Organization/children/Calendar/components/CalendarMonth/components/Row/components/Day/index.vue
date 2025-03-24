@@ -2,7 +2,7 @@
   <div class="flex flex-col" :class="!isSameMonth(day, scheduleStore().currentMonth) ? 'is-not-current-month' : ''">
     <div class="flex p-1">
       <div class="ml-auto">
-        <div class="text-sm day-text p-1 rounded" :class="isToday(day) ? 'is-today' : ''">
+        <div class="text-sm day-text p-1 rounded dark:text-black-400" :class="isToday(day) ? 'is-today' : ''">
           {{ useDateFormatter().formatDate(day, 'd') }}
         </div>
       </div>
@@ -39,6 +39,10 @@ defineProps({
 <style lang="scss" scoped>
 .is-not-current-month {
   background: #f1f1f1;
+}
+
+.dark .is-not-current-month {
+  background: #1f2937;
 }
 
 .day-text {

@@ -1,10 +1,10 @@
 <template>
   <div class="flex h-full flex-col">
-    <div class="bg-white">
-      <div class="panel-nav border-b flex px-2">
-        <p v-for="(tab, index) in reportTabs" :key="index" :class="{ 'text-primary': tab.value === getActiveTab }"
-          v-permission="tab.permission" class="cursor-pointer employment-tab mb-0 px-4 py-[0.96rem]"
-          @click="showTab(tab.value)">
+    <div class="bg-white dark:bg-black-900">
+      <div class="panel-nav border-b flex px-2 dark:border-b-gray-800">
+        <p v-for="(tab, index) in reportTabs" :key="index"
+          :class="{ 'text-primary dark:text-white': tab.value === getActiveTab }" v-permission="tab.permission"
+          class="cursor-pointer employment-tab mb-0 px-4 py-[0.96rem] dark:text-black-400" @click="showTab(tab.value)">
           {{ tab.label }}
         </p>
       </div>

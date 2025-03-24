@@ -4,13 +4,14 @@
       :sessionableType="Model.WinWinReport" isNotRecurring sessionName="WIN:WIN Report" />
     <router-link
       :to="{ name: 'win_win_report.huddle_statistics', params: { win_win_report_id: winWinReport.win_win_report_id } }"
-      class="whitespace-nowrap border px-3 py-1 rounded text-primary bg-white ml-2">
+      class="whitespace-nowrap border px-[0.5rem] py-[0.15rem] rounded text-primary bg-white ml-2 font-medium !text-[12px] dark:bg-black-600 dark:border-gray-600 dark:text-white">
       View
       <Fa class="ml-2" :icon="['fal', 'arrow-right']" />
     </router-link>
     <Popper v-if="isOptionsVisible" trigger="click-to-toggle">
       <template #trigger>
-        <div class="px-3 py-1 ml-2 cursor-pointer rounded border bg-white">
+        <div
+          class="px-3 py-1 ml-2 cursor-pointer rounded border bg-white dark:bg-black-600 dark:border-gray-600 dark:text-white">
           <Fa :icon="['fas', 'ellipsis-v']" />
         </div>
       </template>

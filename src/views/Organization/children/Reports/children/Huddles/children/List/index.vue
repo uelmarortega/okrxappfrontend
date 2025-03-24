@@ -2,7 +2,7 @@
   <div class="h-full">
     <div class="p-3 page-report">
       <div class="flex items-center relative z-2">
-        <h5 class="page-title mr-3 flex mt-1">
+        <h5 class="page-title mr-3 flex mt-1 dark:text-white">
           Huddles Overview
         </h5>
       </div>
@@ -116,7 +116,7 @@
           <!-- @vue-ignore -->
           <div v-if="huddleMembers?.length > 0">
             <div class="mb-2 font-bold text-medium text-center" v-if="currentHuddleData">{{ currentHuddleData.team_name
-              }}
+            }}
             </div>
             <Member v-for="member in huddleMembers" :key="member.huddle_user_id" :huddle="currentHuddleData"
               :huddleUser="member" />
@@ -236,10 +236,10 @@ function setInitialRightPanelWidth() {
 function fetchHuddleUserReports(huddle: any) {
   isLoading.value = true
   members.value = null
-  huddleStore().fetchHuddleUserReports({ 
+  huddleStore().fetchHuddleUserReports({
     huddle_id: huddle?.huddle_id,
-    date_filter: query.value.date_filter, 
-    eager_loads: ["user.profile"] 
+    date_filter: query.value.date_filter,
+    eager_loads: ["user.profile"]
   }).then((data: any) => {
     members.value = data
     isLoading.value = false

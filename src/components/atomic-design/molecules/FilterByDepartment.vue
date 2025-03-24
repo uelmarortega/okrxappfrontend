@@ -2,9 +2,10 @@
   <div>
     <Dropdown dontCloseOnContentClick align="right" width="[300px]">
       <template #trigger>
-        <Button class="rounded-md py-[0.4rem]" color="light" size="xs" @click="loadDepartment">
+        <Button class="rounded-md py-[0.4rem] dark:!bg-black-600 dark:border-gray-600 dark:focus:ring-0" color="light"
+          size="xs" @click="loadDepartment">
           <span class="text-[12px]">Filter by Department</span><span class="text-[12px]" v-if="selectedDepartment">: {{
-          selectedDepartment }}</span></Button>
+            selectedDepartment }}</span></Button>
       </template>
 
       <template #content>

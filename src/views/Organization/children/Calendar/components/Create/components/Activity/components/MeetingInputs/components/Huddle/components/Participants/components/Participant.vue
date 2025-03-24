@@ -1,13 +1,13 @@
 <template>
-  <div class="flex items-center py-1 border-b">
+  <div class="flex items-center py-1 border-b dark:border-b-gray-600">
     <div class="mr-2">
       <UserAvatar class="rounded-full" :size="32" :user="participant.user" />
     </div>
     <div class="grow mb-1">
-      <div class="text-sm">
+      <div class="text-sm dark:text-white">
         {{ participant.user.profile.full_name }}
       </div>
-      <div class="text-slate-400 text-sm text-ellipsis overflow-hidden text-left">
+      <div class="text-slate-400 text-sm text-ellipsis overflow-hidden text-left dark:text-black-400">
         {{ participant.user.profile.role || 'Unassigned' }}
       </div>
     </div>
@@ -16,7 +16,7 @@
       <Select @update:model-value="handleRole" :options="roles" v-model:model-value="participant.role" size="sm" />
     </div>
     <div class="ml-2">
-      <button @click.prevent="remove" class="hover:text-red-500">
+      <button @click.prevent="remove" class="hover:text-red-500 dark:text-black-400">
         <Fa :icon="['fal', 'times']" />
       </button>
     </div>

@@ -3,7 +3,7 @@
     <span v-if="client">
       {{ client.name }}
     </span>
-    <span v-else class="text-muted text-gray-500"> Internal </span>
+    <span v-else class="text-muted text-gray-500 dark:text-black-400"> Internal </span>
   </div>
 </template>
 

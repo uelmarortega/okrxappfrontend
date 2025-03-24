@@ -1,9 +1,10 @@
 <template>
   <Modal ref="modal" title="">
-    <div class="bg-white rounded" :class="form.scheduleable_type == 'win_win_report' ? 'w-[1100px]' : 'w-[800px]'">
-      <div class="flex items-center border-b px-4 py-4">
-        <p class="text-gray-900">Create new meeting</p>
-        <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
+    <div class="bg-white rounded dark:bg-black-700"
+      :class="form.scheduleable_type == 'win_win_report' ? 'w-[1100px]' : 'w-[800px]'">
+      <div class="flex items-center border-b px-4 py-4 dark:border-b-gray-600">
+        <p class="text-gray-900 dark:text-white">Create new meeting</p>
+        <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer dark:text-black-400" @click="hide" />
       </div>
 
       <div class="mb-3 min-h-[500px] px-4">

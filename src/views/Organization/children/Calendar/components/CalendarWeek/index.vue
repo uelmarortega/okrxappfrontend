@@ -1,9 +1,9 @@
 <template>
   <div class="grow flex flex-col">
-    <div class="flex bg-white border-b">
+    <div class="flex bg-white border-b dark:bg-black-700">
       <div class="border-r w-[150px]"></div>
 
-      <div class="grow flex week-days">
+      <div class="grow flex week-days dark:text-white">
         <div class="day flex items-center" v-for="day in weekDays" :key="day.name">
           <div class="p-2">
             {{ day.name }}
@@ -21,7 +21,7 @@
     <div class="grow relative">
       <PerfectScrollbar id="calendar-scrollbar" class="!absolute h-full w-full">
         <div class="flex items-stretch">
-          <div class="bg-white border-r" style="width: 150px"></div>
+          <div class="bg-white border-r dark:bg-black-700" style="width: 150px"></div>
           <div class="grow relative" ref="calendarItemsContainer">
             <div class="flex calendar-items">
               <div class="calendar-column relative" v-for="day in weekDays" :key="day.name">

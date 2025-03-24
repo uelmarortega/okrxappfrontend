@@ -2,7 +2,7 @@
   <div class="h-full">
     <div class="p-3 page-report">
       <div class="flex items-center relative z-2">
-        <h5 class="page-title mr-3 flex mt-1">
+        <h5 class="page-title mr-3 flex mt-1 dark:text-white">
           WIN:WIN Agreements Overview
         </h5>
       </div>

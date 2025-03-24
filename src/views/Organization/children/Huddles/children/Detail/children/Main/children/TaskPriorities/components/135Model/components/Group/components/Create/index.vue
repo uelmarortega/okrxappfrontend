@@ -5,7 +5,7 @@
     </Button>
 
     <div v-else>
-      <div class="rounded border bg-white"
+      <div class="rounded border bg-white dark:bg-black-600"
         :class="form.errors.any() ? 'border-danger' : isFocused ? 'border-primary' : ''"
         :id="`${priority}-${huddleUser.user_id}`">
         <div class="flex items-center border-b relative">
@@ -14,11 +14,12 @@
           </div>
           <div class="grow">
             <input v-if="!isSelectingTask" ref="input" v-model="form.title" @focus="isFocused = true"
-              class="w-full p-2 border-0 outline-none rounded-t" placeholder="Add a new task priority"
-              @keydown.enter="submit" @input="form.errors.clear('title')" :disabled="form.busy" />
+              class="w-full p-2 border-0 outline-none rounded-t dark:bg-black-600 dark:text-white"
+              placeholder="Add a new task priority" @keydown.enter="submit" @input="form.errors.clear('title')"
+              :disabled="form.busy" />
             <Input v-else :debounce="500" ref="searchInput" v-model="search" @update:modelValue="ignoreSearch = false"
-              class="w-full p-2 border-0 outline-none rounded-t" placeholder="Select existing task"
-              @click="isShowSearchResults = true" />
+              class="w-full p-2 border-0 outline-none rounded-t dark:bg-black-600 dark:text-white"
+              placeholder="Select existing task" @click="isShowSearchResults = true" />
           </div>
           <div @click="selectExistingTask" class="pr-2 cursor-pointer">
             <Fa icon="fas fa-search" :class="{ 'text-primary': isSelectingTask }" />

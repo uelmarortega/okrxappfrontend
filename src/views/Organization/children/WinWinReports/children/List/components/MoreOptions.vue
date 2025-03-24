@@ -1,7 +1,7 @@
 <template>
   <Popper ref="popper" trigger="click-to-toggle">
     <template #trigger>
-      <Button color="light" class="rounded-md py-[0.4rem] px-[1rem]" size="xs">
+      <Button color="light" class="rounded-md py-[0.4rem] px-[1rem] dark:!bg-black-600 dark:focus:ring-0" size="xs">
         <span class="cursor-pointer text-[12px]">
           <Fa :icon="['fas', 'ellipsis-v']"></Fa>
         </span>

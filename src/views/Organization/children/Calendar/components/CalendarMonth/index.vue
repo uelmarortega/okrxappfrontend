@@ -1,7 +1,7 @@
 <template>
   <div class="grow flex flex-col">
-    <div class="flex bg-white border-b">
-      <div class="grow flex week-days">
+    <div class="flex bg-white border-b dark:bg-black-700">
+      <div class="grow flex week-days dark:text-white">
         <div class="day p-2 text-center" v-for="day in weekDays" :key="day.name">
           {{ day.name }}
         </div>
