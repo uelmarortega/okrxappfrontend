@@ -31,7 +31,8 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref, watch, type PropType } from 'vue';
+import { computed, onMounted, ref, watch, type PropType } from 'vue';
+import { useRouter } from 'vue-router';
 
 // stores
 import { reportOutReporterStore } from '@/stores/report_out/report_out_reporter';
@@ -39,10 +40,12 @@ import { sessionStore } from '@/stores/session/session';
 import { huddleStore } from '@/stores/huddle/huddle';
 import { okrxStore } from '@/stores/okrx/okrx';
 import { userStore } from '@/stores/user';
+import { profileStore } from '@/stores/profile';
 
 // custom types
 import type { ReportOut } from '@/types/ReportOut/ReportOut';
 import type { Okrx } from '@/types/Okrx/Okrx';
+import type { Profile } from '@/types/Profile/Profile';
 
 // enums
 import Model from '@/enum/modules/Model';
@@ -52,8 +55,6 @@ import VKpi from '@/components/atomic-design/atoms/icons/huddle/Kpi.vue'
 import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
 import KpiDisplay from '@/views/Organization/children/Huddles/children/Detail/children/Main/children/Kpis/components/Kpi/index.vue'
-import { profileStore } from '@/stores/profile';
-import type { Profile } from '@/types/Profile/Profile';
 
 defineProps({
   reportOut: {
@@ -63,6 +64,7 @@ defineProps({
 })
 
 // refs
+const router = useRouter()
 const isLoaded = ref(false)
 const abortController = ref<AbortController>()
 const kpis = ref<Okrx[]>([])
@@ -77,12 +79,15 @@ const user = computed(() => {
 })
 const text = computed(() => {
   if (currentReportOutReporter.value?.reporter_type === Model.Huddle) {
-    return 'Team KPIs' 
+    return 'Team KPIs'
   } else {
     const profile = profileStore().entries.find((profile: Profile) => profile.user_id === user.value?.user_id)
 
     return `${profile?.first_name}'s Individual KPIs`
   }
+})
+const isOkrxable = computed(() => {
+  return currentReportOutReporter.value?.reporter_type === Model.Huddle || currentReportOutReporter.value?.reporter_type === Model.User
 })
 
 // functions
@@ -128,6 +133,21 @@ watch(
         kpis.value = kpi.data
       })
       .finally(() => isLoaded.value = true)
+  }
+)
+
+onMounted(() => {
+  if (!isOkrxable.value) {
+    router.push({ name: 'report_outs.wins' })
+  }
+})
+
+watch(
+  isOkrxable,
+  () => {
+    if (!isOkrxable.value) {
+      router.push({ name: 'report_outs.wins' })
+    }
   }
 )
 </script>
