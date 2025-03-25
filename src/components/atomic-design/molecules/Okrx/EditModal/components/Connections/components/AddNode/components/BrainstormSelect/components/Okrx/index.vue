@@ -5,7 +5,8 @@
         <div class="bg-white border rounded px-1 py-0.5 border-gray-300  w-[92%]">
           <div class="p-1 flex">
             <div>
-              <ObjectiveIcon v-tippy="'Objective'" />
+              <VKpi v-if="okrxStore().isKpi(okrx)" :is-active="true" :absolute-center="false" width="12" />
+              <ObjectiveIcon v-else v-tippy="'Objective'" />
             </div>
             <div class="ml-2 text-sm whitespace-nowrap overflow-hidden text-ellipsis table-cell">{{ okrx.objective_statement }}</div>
           </div>
@@ -15,9 +16,10 @@
         <div v-if="okrx.recipient_id">
           <Fa :icon="['fal', 'link']" v-tippy="okrxStore().isKpi(okrx) ? 'Contributing to another KPI.' : 'Contributing to another scoreboard.'" />
         </div>
-        <div class="p-1 flex">
+        <div class="p-1 flex items-center">
           <div>
-            <ObjectiveIcon v-tippy="'Objective'" />
+            <VKpi v-if="okrxStore().isKpi(okrx)" :is-active="true" :absolute-center="false" width="12" />
+            <ObjectiveIcon v-else v-tippy="'Objective'" />
           </div>
           <div class="ml-2 text-sm">{{ okrx.objective_statement }}</div>
         </div>
@@ -49,6 +51,7 @@ import ObjectiveIcon from '@/components/atomic-design/atoms/icons/okrx/Objective
 
 //related components
 import XFactor from './components/ObjectiveKeyResult/XFactor.vue'
+import VKpi from '@/components/atomic-design/atoms/icons/huddle/Kpi.vue'
 
 //store
 import { contributingScoreboardStore } from '@/stores/okrx/contributing_scoreboard'
