@@ -19,7 +19,7 @@
           <Button @click="saveEdit" :disabled="!isChanged" size="xs" color="default" class="rounded-md"> <span
               class="inline-flex items-center">
               Save
-              <Spinner v-if="isSaving" class="ml-1" size="3" />
+              <Spinner color="purple" v-if="isSaving" class="ml-1" size="3" />
             </span></Button>
         </div>
       </div>

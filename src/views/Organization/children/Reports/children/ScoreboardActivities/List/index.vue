@@ -258,7 +258,7 @@
                     </div>
                   </div>
                   <div v-else-if="currentOkrx?.okrxable_type == 'huddle' && huddle">
-                    <Spinner v-if="isLoading" class="mx-auto" size="10" />
+                    <Spinner color="purple" v-if="isLoading" class="mx-auto" size="10" />
                     <div v-else class="flex items-center">
                       <div v-if="huddleUsers.length > 0" class="mr-2">
                         <UserAvatarGroup :users="huddleUsers" />

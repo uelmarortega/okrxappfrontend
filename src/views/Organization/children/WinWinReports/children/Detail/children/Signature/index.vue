@@ -11,7 +11,7 @@
         <div class="grow flex flex-col justify-center">
           <div>
             <div class="flex justify-center items-center">
-              <div class="text-6xl" :class="!isAcknowledged ? 'text-gray-500' : 'text-blue-600'">
+              <div class="text-6xl" :class="!isAcknowledged ? 'text-gray-500' : 'text-indigo-600'">
                 <Fa :icon="['fal', 'file-signature']" />
               </div>
             </div>

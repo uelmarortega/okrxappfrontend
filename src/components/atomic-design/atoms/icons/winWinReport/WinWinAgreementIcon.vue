@@ -15,7 +15,7 @@
       transform="translate(0.711 1.422)" fill="#eec316" />
     <path id="icon-win-win-2" data-name="icon-win-win"
       d="M11.948,6.982,8.256.83A1.709,1.709,0,0,0,6.791,0H.856a.855.855,0,0,0-.7,1.345L6.1,9.833A11.051,11.051,0,0,1,11.948,6.982ZM26.484,0H20.549a1.709,1.709,0,0,0-1.465.83L15.392,6.982a11.054,11.054,0,0,1,5.85,2.85l5.942-8.488A.855.855,0,0,0,26.484,0Z"
-      transform="translate(0)" fill="#2d8fff" />
+      transform="translate(0)" fill="#4D11F6" />
   </svg>
 </template>
 <script setup lang="ts">

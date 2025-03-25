@@ -22,7 +22,7 @@
             @click="selectedImage = image">
             <div>
               <input class="rounded-full focus:ring-offset-0 hover:border" :class="[
-                image === selectedImage ? 'border border-white ring-2 bg-white text-blue-800' : ''
+                image === selectedImage ? 'border border-white ring-2 bg-white text-indigo-800' : ''
               ]" type="checkbox" :checked="image === selectedImage" :value="image" @change="selectedImage = image" />
             </div>
             <div>

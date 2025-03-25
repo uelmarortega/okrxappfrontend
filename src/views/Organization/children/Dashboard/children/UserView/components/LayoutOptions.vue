@@ -362,7 +362,7 @@ watch(
 
     &:hover {
       .card {
-        border: 1px solid #1560F6 !important;
+        border: 1px solid #4D11F6 !important;
         box-shadow: 0 0.125rem 0.25rem 0 rgba(58, 59, 69, 0.2) !important;
       }
     }
@@ -370,7 +370,7 @@ watch(
 
   .active-layout {
     .card {
-      border: 1px solid #1560F6 !important;
+      border: 1px solid #4D11F6 !important;
     }
 
     .checked-mark {
@@ -380,7 +380,7 @@ watch(
 
   .unsaved-layout {
     .card {
-      border: 1px solid #1560F6 !important;
+      border: 1px solid #4D11F6 !important;
     }
   }
 }

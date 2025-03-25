@@ -65,7 +65,7 @@
         <div v-if="!readOnly" class="flex p-3">
           <div class="ml-auto">
             <Button :disabled="form.busy" @click="submit" class="flex items-center">
-              <Spinner v-if="form.busy" class="mr-2" />
+              <Spinner color="purple" v-if="form.busy" class="mr-2" />
               Submit
             </Button>
           </div>

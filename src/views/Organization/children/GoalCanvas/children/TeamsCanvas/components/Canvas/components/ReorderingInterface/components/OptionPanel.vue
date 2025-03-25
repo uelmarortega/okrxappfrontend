@@ -12,7 +12,7 @@
                         </Button>
                         <Button :disabled="saving || form.sort_data.length === 0"  color="green"  @click="submit" type="button" class="flex items-center rounded-full text-sm px-2 bg-green-400 text-white hover:bg-green-600" pill>
                             <div class="flex">
-                                <Spinner v-if="saving"  class="mr-1" small variant="light" label="Small Spinner"></Spinner>
+                                <Spinner color="purple" v-if="saving"  class="mr-1" small variant="light" label="Small Spinner"></Spinner>
                                 <div>Save</div>
                             </div>
                         </Button>

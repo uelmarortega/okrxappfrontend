@@ -14,7 +14,7 @@
 
     <div v-if="taskPriorityStore().isWeeklyPlannerBusy" class="absolute h-full w-full z-10 cursor-progress top-0 left-0">
       <div class="absolute-center">
-        <Spinner size="10" />
+        <Spinner color="purple" size="10" />
       </div>
     </div>
   </div>

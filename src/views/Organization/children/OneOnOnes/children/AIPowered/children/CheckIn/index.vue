@@ -46,11 +46,11 @@
                   'px-5 py-3 text-md font-medium text-center inline-flex items-center rounded-lg focus:ring-4 focus:outline-none focus:ring-blue-300',
                   currentStep < 4
                     ? 'bg-primary text-white hover:bg-blue-800'
-                    : 'text-white border border-[#1560F6] bg-[linear-gradient(110deg,#1560F6,45%,#0f4acb,55%,#1560F6)] bg-[length:200%_100%] animate-shimmer'
+                    : 'text-white border border-[#4D11F6] bg-[linear-gradient(110deg,#4D11F6,45%,#0f4acb,55%,#4D11F6)] bg-[length:200%_100%] animate-shimmer'
                 ]">
                   <span v-if="currentStep < 4">Next</span>
                   <span v-else>Submit</span>
-                  <Spinner v-if="isSubmitting" class="ml-2" />
+                  <Spinner color="purple" v-if="isSubmitting" class="ml-2" />
                   <Fa v-else-if="currentStep < 4" class="ml-2 text-md" :icon="['fal', 'arrow-right']" />
                 </button>
               </div>

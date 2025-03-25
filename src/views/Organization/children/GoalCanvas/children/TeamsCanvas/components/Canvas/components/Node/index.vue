@@ -201,7 +201,7 @@ onMounted(() => {
 
 <style lang="scss" scoped>
 .highlight-connection {
-  border: 1px solid #2d8fff !important;
+  border: 1px solid #4D11F6 !important;
   box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15) !important;
   border-radius: 5px 5px;
 

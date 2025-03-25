@@ -99,7 +99,7 @@
         <!-- purposely put outside the scrollbar to eliminate scroll when exporting
         in absolute centered -->
         <div v-if="oneOnOneStore().isExportPdfDownloaded" class="spinner-overlay flex flex-col items-center">
-          <Spinner size="10" />
+          <Spinner color="purple" size="10" />
           <div class="flex mt-2">
             <h2 class="text-lg font-medium ml-2">Exporting...</h2>
           </div>
@@ -171,7 +171,7 @@
 
               <button :disabled="isRequestingToGenerate" @click="generateAIInsights"
                 class="text-primary border border-primary rounded px-3 mt-3">
-                <Spinner class="my-1" v-if="isRequestingToGenerate" />
+                <Spinner color="purple" class="my-1" v-if="isRequestingToGenerate" />
                 <span v-else>Try Again</span>
               </button>
             </div>

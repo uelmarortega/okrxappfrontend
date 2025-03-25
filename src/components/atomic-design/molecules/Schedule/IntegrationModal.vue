@@ -1,6 +1,6 @@
 <template>
   <div class="flex flex-col space-y-3 w-fit" v-if="integrations?.length">
-    <label for="team_name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+    <label for="team_name" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
       Integration
     </label>
     <div class="flex flex-col space-y-3">

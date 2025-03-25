@@ -168,7 +168,7 @@ watch(() => props.chat, () => {
         border-left: none;
         left: 100%;
         bottom: 0;
-        border-bottom: 10px solid #1560f6;
+        border-bottom: 10px solid #4D11F6;
         border-right: 10px solid transparent;
       }
     }

@@ -6,7 +6,7 @@
                     {{!expanded && huddle.child_teams.length > 0 ? '+' : '-'}}
                 </div>
                 <div  @click="check" class="point-this checkbox border bg-light rounded">
-                    <Spinner v-if="loading"></Spinner>
+                    <Spinner color="purple" v-if="loading"></Spinner>
                     <Fa :icon="['fas', 'check']" class="text-green-400" v-if="!huddle.hide"/>
                 </div>
             </div>

@@ -14,7 +14,7 @@
 
     <div v-if="!isConnected" class="absolute h-full top-0 w-full left-0 bg-gray-800/50">
       <div class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]">
-        <Spinner />
+        <Spinner color="purple" />
       </div>
     </div>
 

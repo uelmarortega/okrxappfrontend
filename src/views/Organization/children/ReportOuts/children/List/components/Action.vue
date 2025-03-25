@@ -15,7 +15,7 @@
         </div>
       </template>
       <template #default="{ close }">
-        <div class="py-1 min-w-[200px]">
+        <div class="py-1 min-w-[200px] text-sm dark:text-white">
           <list-group-item v-if="isAbleToEdit" @click="edit(); close();" class="hover:text-primary">
             <template #prefix>
               <Fa :icon="['fal', 'pen']"></Fa>

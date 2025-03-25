@@ -92,14 +92,14 @@ const hovered = ref(false)
 
       &.router-link-active,
       &:hover {
-        color: #1560f6;
+        color: #4D11F6;
 
         &::before {
           content: '';
           position: absolute;
           left: -10px;
           height: 100%;
-          background: #1560f6;
+          background: #4D11F6;
           width: 2px;
           top: 0px;
         }

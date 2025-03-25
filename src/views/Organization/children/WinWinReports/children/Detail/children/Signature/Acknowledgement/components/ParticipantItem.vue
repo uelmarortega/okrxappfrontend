@@ -28,14 +28,14 @@
       <div class="ml-auto !w-full flex">
         <Button type="button" :disabled="props.form.busy || !isCurrentUser || !winWinReport"
           @click="handleAcknowledgement" v-if="!isAcknowledged" class="ml-auto smMinMax:w-full smMinMax:mt-1">
-          <Spinner v-if="isCurrentUser && props.form.busy" class="mr-1 !inline" />
+          <Spinner color="purple" v-if="isCurrentUser && props.form.busy" class="mr-1 !inline" />
           <Fa class="mr-1" :icon="['fal', 'check']" v-else />
           Acknowledge
         </Button>
 
         <div v-else class="ml-auto smMinMax:mt-1 w-full">
           <div v-if="isSignatureLoading" class="flex items-center justify-center">
-            <Spinner size="6" />
+            <Spinner color="purple" size="6" />
           </div>
           <div v-else-if="!finalUserSignature && isAcknowledged" @click="handleAcknowledgement">
             <div class="signature-format-image border flex justify-center items-center"
@@ -49,7 +49,7 @@
               <img :src="finalUserSignature?.signature" class="signature-format-image border" />
             </div>
             <div v-else class="flex items-center justify-center">
-              <Spinner size="6" />
+              <Spinner color="purple" size="6" />
             </div>
           </div>
         </div>

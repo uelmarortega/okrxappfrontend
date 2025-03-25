@@ -73,7 +73,7 @@ function toggleDatasetVisibility(index: any) {
 }
 
 .color-Conducted {
-  color: #2d8fff;
+  color: #4D11F6;
 }
 
 .color-Inprogress {

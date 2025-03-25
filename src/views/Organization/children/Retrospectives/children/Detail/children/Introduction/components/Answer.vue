@@ -11,7 +11,7 @@
     <div class="text-right mt-4">
       <Button v-if="isEditing" :disabled="vform.busy" @click="submit">
         <div class="flex items-center">
-          <Spinner v-if="vform.busy" class="mr-2" />
+          <Spinner color="purple" v-if="vform.busy" class="mr-2" />
           <div>Submit</div>
         </div>
       </Button>

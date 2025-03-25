@@ -19,18 +19,18 @@
       </template>
       <template #content>
         <div class="w-[400px] layout-options mx-auto">
-          <div class="border-b p-3 pb-5">
-            <p class="mb-4 text-gray-800 text-center text-[16px] font-medium">Available Widgets</p>
+          <div class="border-b p-3 pb-5 dark:border-gray-600">
+            <p class="mb-4 text-gray-800 text-center text-[16px] font-medium dark:text-white">Available Widgets</p>
             <div class="relative px-3 mb-4">
 
-              <div class="flex items-center border border-gray-300 rounded mb-2 p-2" v-if="isAddOption">
+              <div class="flex items-center border border-gray-300 rounded mb-2 p-2 dark:border-gray-600" v-if="isAddOption">
                 <Fa class="fa-sm text-gray-500 cursor-pointer mr-2" :icon="['fal', 'info-circle']" />
-                <p class="text-gray-600 text-center text-[12px] font-medium">Widgets are disabled if they exist in other
+                <p class="text-gray-600 text-center text-[12px] font-medium dark:text-black-400">Widgets are disabled if they exist in other
                   columns</p>
               </div>
 
               <div class="relative flex">
-                <Input v-model="searchInput" class="text-sm border border-gray-300 rounded-md py-2 px-3 truncate w-full"
+                <Input v-model="searchInput" class="text-sm border border-gray-300 rounded-md py-2 px-3 truncate w-full dark:border-gray-600"
                   :placeholder="`Search Widgets`" :debounce="500" />
                 <div class="absolute inset-y-0 right-2 flex items-center">
                   <Fa :icon="['fal', 'search']" class="text-gray-600" />
@@ -61,7 +61,7 @@
           </div>
 
           <div class="flex p-4 text-left">
-            <p class="text-gray-600 text-base">Selecting widgets may alter current <br> dashboard.</p>
+            <p class="text-gray-600 text-base dark:text-black-400">Selecting widgets may alter current <br> dashboard.</p>
             <Button class="!text-base !px-2 !py-1 !rounded ml-auto w-[120px]" type="button" size="xs"
               :disabled="isSaveDisabled || savingWidgets" @click="saveWidget">
               <span v-if="savingWidgets">Saving...</span><span v-else>Apply and Save</span>

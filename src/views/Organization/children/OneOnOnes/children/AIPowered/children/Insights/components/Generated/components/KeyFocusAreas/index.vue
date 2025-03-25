@@ -17,7 +17,7 @@
           <Button @click="saveEdit" :disabled="!isChanged" size="xs" color="default" class="rounded-md"> <span
               class="inline-flex items-center">
               Save
-              <Spinner v-if="isSaving" class="ml-1" size="3" />
+              <Spinner color="purple" v-if="isSaving" class="ml-1" size="3" />
             </span></Button>
         </div>
       </div>
@@ -77,7 +77,7 @@
         </div>
       </div>
     </div>
-    <Spinner />
+    <Spinner color="purple" />
   </div>
 </template>
 
@@ -183,12 +183,12 @@ const chartData = computed<any>(() => {
     datasets: [
       {
         label: 'Current',
-        backgroundColor: 'rgba(45,143,255,0.6)',  // #2d8fff with 20% opacity
-        borderColor: '#2d8fff',                   // #2d8fff as the border
-        pointBackgroundColor: '#2d8fff',          // Same color for point background
+        backgroundColor: 'rgba(45,143,255,0.6)',  // #4D11F6 with 20% opacity
+        borderColor: '#4D11F6',                   // #4D11F6 as the border
+        pointBackgroundColor: '#4D11F6',          // Same color for point background
         pointBorderColor: '#fff',                 // White for point border
         pointHoverBackgroundColor: '#fff',        // White for hover background
-        pointHoverBorderColor: '#2d8fff',         // Base color for hover border
+        pointHoverBorderColor: '#4D11F6',         // Base color for hover border
         data: [content.value?.communication, content.value?.growth, content.value?.motivation, content.value?.work]
       },
       // add the previous meeting here and supply the data

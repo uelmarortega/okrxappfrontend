@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div v-if="form.busy" class="flex"><Spinner class="mr-3" /> Adding...</div>
+    <div v-if="form.busy" class="flex"><Spinner color="purple" class="mr-3" /> Adding...</div>
     <button v-else @click="add" class="hover:bg-gray-200 px-3 py-1 flex items-center rounded">
       <div class="mr-2">
         <Fa :icon="['fal', 'plus']" />

@@ -31,7 +31,7 @@ const props = defineProps({
 
 const activeClass = computed(() => {
   if (props.readOnly) {
-    return 'text-blue-500 border border-blue-500'
+    return 'text-indigo-500 border border-blue-500'
   } else {
     return 'text-white bg-primary'
   }

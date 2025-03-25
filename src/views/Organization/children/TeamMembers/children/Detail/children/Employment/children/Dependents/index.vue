@@ -48,7 +48,7 @@
       @update-added="employmentEntries"
     />
     <button
-      class="text-[#1560F6] mt-3 hover:bg-[#1560F6] rounded-md p-[4px] hover:text-white"
+      class="text-[#4D11F6] mt-3 hover:bg-[#4D11F6] rounded-md p-[4px] hover:text-white"
       @click="add()"
       v-if="!isAdd"
     >

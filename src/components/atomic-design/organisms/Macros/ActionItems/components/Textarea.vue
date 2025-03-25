@@ -3,7 +3,7 @@
     <Default class="border" ref="editor" label=" " :debounce="1000" @change="handleUpdated" v-model="form.text">
       <template #prependToolbar>
         <div v-if="form.busy" class="flex mr-5 items-center">
-          <Spinner class="mr-2" />
+          <Spinner color="purple" class="mr-2" />
           Saving...
         </div>
       </template>

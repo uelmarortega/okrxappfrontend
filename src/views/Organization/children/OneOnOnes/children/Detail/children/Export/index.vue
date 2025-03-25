@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="spinner-overlay" v-if="oneOnOneStore().isExportPdfDownloaded">
-      <Spinner size="10" />
+      <Spinner color="purple" size="10" />
       <div>
         <h2 class="text-lg font-medium ml-2">Exporting...</h2>
       </div>

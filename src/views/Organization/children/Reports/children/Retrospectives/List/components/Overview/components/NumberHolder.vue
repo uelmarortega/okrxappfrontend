@@ -2,7 +2,7 @@
   <div :class="`${borderClass}`" class="w-[320px]" style="padding: 16px 18px">
     <div class="!text-right">
       <div v-if="loading" class="flex justify-end mb-[0.4rem]">
-        <Spinner size="10" />
+        <Spinner color="purple" size="10" />
       </div>
       <h2 v-else class="mb-0">
         <div class="flex items-center justify-end">

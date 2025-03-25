@@ -11,13 +11,13 @@
           <div class="flex border-b border-gray-200 mt-2">
             <button class="py-2 px-4" :class="{
           'border-b-2 border-blue-500 text-primary text-base font-semibold': activeTab === 'draw',
-          'text-gray-500 hover:text-blue-600 text-base': activeTab !== 'draw'
+          'text-gray-500 hover:text-indigo-600 text-base': activeTab !== 'draw'
         }" @click="handleTabClick('draw')">
               Draw
             </button>
             <button class="py-2 px-4" :class="{
           'border-b-2 border-blue-500 font-semibold text-primary text-base': activeTab === 'upload',
-          'text-gray-500 hover:text-blue-600 text-base': activeTab !== 'upload'
+          'text-gray-500 hover:text-indigo-600 text-base': activeTab !== 'upload'
         }" @click="handleTabClick('upload')">
               Upload
             </button>

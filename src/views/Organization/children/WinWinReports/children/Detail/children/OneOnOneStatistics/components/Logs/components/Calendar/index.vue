@@ -37,7 +37,7 @@
         <Week v-for="week in weeks" :key="week.getTime()" :week="week" :month="month"
           :oneOnOneSessions="oneOnOneSessions" />
         <div class="absolute-center" v-if="loading">
-          <Spinner size="10" />
+          <Spinner color="purple" size="10" />
         </div>
       </div>
       <div class="flex mt-3">

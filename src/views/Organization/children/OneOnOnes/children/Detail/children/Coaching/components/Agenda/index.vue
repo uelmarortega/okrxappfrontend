@@ -10,7 +10,7 @@
         </div>
       </div>
        <!-- <div class="ml-auto">
-        <Spinner size="10" v-if="form.busy" />
+        <Spinner color="purple" size="10" v-if="form.busy" />
       </div> -->
     </div>
 

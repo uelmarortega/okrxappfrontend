@@ -171,7 +171,7 @@
           <div class="inline-block mr-2" v-tooltip.hover
             :title="!isAcknowledged ? 'Coaching log needs to be acknowledged by the leader and member before you can download the pdf file.' : ''">
             <Button color="light" size="sm" class="mr-2" :disabled="!isAcknowledged" @click="handleDownload">
-              <Spinner v-if="busy" class="mr-1 inline-block" />
+              <Spinner color="purple" v-if="busy" class="mr-1 inline-block" />
               <Fa :icon="['fal', 'file-pdf']" class="mr-1" v-else />
               Download to PDF
             </Button>

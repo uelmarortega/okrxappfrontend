@@ -22,7 +22,7 @@
         :class="isEditorExpanded ? '!fixed w-full left-0 top-0 bg-white z-[100]' : ''">
         <template #appendToolbar>
           <div v-if="form.busy" class="flex mr-5 items-center">
-            <Spinner class="mr-2" />
+            <Spinner color="purple" class="mr-2" />
             Saving...
           </div>
           <div class="ml-auto">

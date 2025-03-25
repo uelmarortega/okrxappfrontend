@@ -7,7 +7,7 @@
     <!-- Send Button Icon -->
     <button :disabled="isBusy" @click="submit" class="absolute inset-y-0 right-5 flex items-center text-white rounded focus:outline-none"
       v-tippy="'Submit'">
-      <Spinner v-if="isBusy" />
+      <Spinner color="purple" v-if="isBusy" />
       <span v-else
         class="bg-primary p-1 px-2 rounded hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300">
         <Fa :icon="['fas', 'paper-plane']" />

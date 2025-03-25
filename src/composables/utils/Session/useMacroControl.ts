@@ -30,10 +30,10 @@ export default function useMacroControl() {
       if (isInControlView.value && currentPage.value.indexOf(route_name) > -1) {
         return 'bg-orange-200 text-primary'
       } else if ((sessionCurrentPage.value || '').indexOf(route_name) > -1) {
-        return 'bg-blue-200 text-primary'
+        return 'bg-blue-100 text-primary'
       }
     } else if ((route.name?.toString() || '').indexOf(route_name) > -1) {
-      return 'bg-slate-200 text-primary'
+      return 'bg-blue-100 text-primary'
     }
   }
 

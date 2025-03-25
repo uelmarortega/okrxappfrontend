@@ -21,7 +21,7 @@
         currentLabel }}
       </div>
       <div v-else class="flex items-center">
-        <Spinner class="mr-1" size="5" />
+        <Spinner color="purple" class="mr-1" size="5" />
       </div>
     </div>
 

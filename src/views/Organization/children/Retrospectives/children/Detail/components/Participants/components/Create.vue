@@ -1,6 +1,6 @@
 <template>
   <div class="text-center">
-    <Spinner class="mx-auto" v-if="form.busy" v-tippy="'Adding Participants...'" />
+    <Spinner color="purple" class="mx-auto" v-if="form.busy" v-tippy="'Adding Participants...'" />
     <button v-else @click="addObservers" class="px-3 text-primary" v-tippy="'Add Participants'">
       <Fa :icon="['fal', 'plus']" />
     </button>

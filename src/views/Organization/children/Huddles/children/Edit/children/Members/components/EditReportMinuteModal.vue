@@ -1,17 +1,17 @@
 <template>
   <Modal ref="modal">
     <div class="w-96">
-      <div class="bg-gray-50 p-4 flex justify-between items-center border-b rounded-t-md">
+      <div class="bg-gray-50 p-4 flex justify-between items-center border-b rounded-t-md dark:border-b-gray-600 dark:bg-black-700">
         <div>
-          <h1 class="text-gray-700 text-md font-medium leading-normal">Edit Presentation Time</h1>
+          <h1 class="text-gray-700 text-md font-medium leading-normal dark:text-white">Edit Presentation Time</h1>
         </div>
         <div>
-          <button type="button" class="outline-none ring-0 focus:outline-none" @click.prevent="hide">
+          <button type="button" class="outline-none ring-0 focus:outline-none dark:text-black-400" @click.prevent="hide">
             <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" />
           </button>
         </div>
       </div>
-      <div class="flex flex-col gap-y-4 items-center justify-center bg-white p-6 rounded-b-md">
+      <div class="flex flex-col gap-y-4 items-center justify-center bg-white p-6 rounded-b-md dark:bg-black-700">
         <InputMinute id="default_duration_per_member" v-model="reportMinutes" text="minute(s)" input-width="w-full"
           :icon="{ type: 'fal', name: 'hourglass-half' }" />
         <button type="button" @click="saveReportMinute"

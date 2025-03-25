@@ -34,7 +34,7 @@
               <div class="ml-auto">
                 <button class="mr-5" @click="hide">Cancel</button>
                 <Button :disabled="form.busy || !form.okrx_id" @click="submit" variant="primary">
-                  <Spinner v-if="form.busy" class="inline mr-2" />
+                  <Spinner color="purple" v-if="form.busy" class="inline mr-2" />
                   Submit
                 </Button>
               </div>

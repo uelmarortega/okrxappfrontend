@@ -3,7 +3,7 @@
     + Add More
   </div>
   <div v-else class="flex py-3">
-    <Spinner class="mr-2" /> Adding...
+    <Spinner color="purple" class="mr-2" /> Adding...
   </div>
 </template>
 <script setup lang="ts">

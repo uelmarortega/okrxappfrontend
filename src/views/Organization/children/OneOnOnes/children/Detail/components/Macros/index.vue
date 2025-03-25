@@ -8,7 +8,7 @@
             navigate(evt)
             macroControl.updateCurrentPage(route.name)
           }
-          " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary bg-blue-200' : '')">
+          " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary bg-blue-100' : '')">
           <Fa :icon="['fal', 'video']" class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" />
         </a>
       </router-link>

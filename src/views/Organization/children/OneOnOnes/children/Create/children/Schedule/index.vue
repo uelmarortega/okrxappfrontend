@@ -1,9 +1,9 @@
 <template>
   <div>
-    <h6 class="mb-4 font-normal text-gray-900">Schedule</h6>
+    <h6 class="mb-4 font-normal text-gray-900 dark:text-white">Schedule</h6>
     <div class="space-y-4">
       <div class="space-y-2">
-        <label for="date_time" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+        <label for="date_time" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
           Date and Time
         </label>
         <div class="flex items-start space-x-2" id="date_time">
@@ -16,7 +16,7 @@
         </div>
       </div>
       <div class="space-y-2">
-        <label for="frequency" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+        <label for="frequency" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
           Frequency
         </label>
         <div>
@@ -24,13 +24,13 @@
         </div>
       </div>
       <div class="space-y-2">
-        <label for="reminder" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+        <label for="reminder" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
           Reminder
         </label>
         <div>
           <YesNoToggle v-model="form.enable_reminder" label="Send Reminder" />
         </div>
-        <p class="text-gray-500 text-sm">Members will be notified before the 1-on-1 starts.</p>
+        <p class="text-gray-500 text-sm dark:text-black-400">Members will be notified before the 1-on-1 starts.</p>
         <div class="w-[10.5rem]">
           <InputMinute v-model="form.reminder_minutes" />
         </div>

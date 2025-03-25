@@ -5,7 +5,7 @@
           <!-- Existing buttons for text formatting -->
           <!-- Add Image Upload Button -->
           <input type="file" ref="imageInput" accept="image/*" class="hidden"  @change="onImageSelected" />
-          <button class="text-md text-gray-700 hover:text-blue-700" @click.prevent="triggerImageUpload" >
+          <button class="text-md text-gray-700 hover:text-indigo-700" @click.prevent="triggerImageUpload" >
             <Fa :icon="['fas', 'image']" />
           </button>
         </div>
@@ -15,7 +15,7 @@
     </div>
  
     <button @click="submit" class="px-4 active:ring-2 active:ring-blue-300" :disabled="fileStatusBusy">
-      <Spinner v-if="form.busy" />
+      <Spinner color="purple" v-if="form.busy" />
       <Fa v-else :icon="['fas', 'paper-plane']" />
     </button>
   </div>

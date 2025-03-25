@@ -26,7 +26,7 @@
           <div class="ml-auto">
             <button class="text-gray-600 focus:ring-4 px-2 py-1 focus:ring-blue-200 mr-2 rounded">Cancel</button>
             <button @click="submit" :disabled="form.busy" class="text-white bg-primary px-2 py-1 rounded focus:ring-4 focus:ring-blue-200">
-              <Spinner v-if="form.busy" class="inline mr-2" />
+              <Spinner color="purple" v-if="form.busy" class="inline mr-2" />
               Submit
             </button>
           </div>

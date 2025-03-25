@@ -278,7 +278,7 @@ watch(
     .line {
       height: 2px;
       width: 100%;
-      background: #1560f6;
+      background: #4D11F6;
       position: absolute;
       top: 50%;
       transform: translateY(-50%);

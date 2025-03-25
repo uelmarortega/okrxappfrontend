@@ -38,7 +38,7 @@
             <div class="ml-auto">
               <button :disabled="form.busy" class="mr-5" @click="isEditing = false">Cancel</button>
               <Button :disabled="form.busy" @click="submit" variant="primary">
-                <Spinner class="inline-block mr-2" v-if="form.busy" />
+                <Spinner color="purple" class="inline-block mr-2" v-if="form.busy" />
                 Save
               </Button>
             </div>

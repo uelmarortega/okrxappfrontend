@@ -51,7 +51,7 @@
               <div v-else class="flex items-center">
                 <UserAvatar :user="item" class="w-[35px] h-[35px]  rounded-full" :size="35" />
                 <div class="ml-3">
-                  <div class=" text-blue-700 font-semibold">
+                  <div class=" text-indigo-700 font-semibold">
                     {{ item.profile.full_name }}
                   </div>
                 </div>
@@ -63,7 +63,7 @@
               <Avatar
                 :size="35"
                 class="w-[35px] h-[35px] items-center mr-3"/>
-                <p class="text-blue-700 font-semibold">Remove Assignment</p>
+                <p class="text-indigo-700 font-semibold">Remove Assignment</p>
             </div>
 
           </template>

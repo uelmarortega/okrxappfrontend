@@ -4,7 +4,7 @@
       :sessionCompleted="sessionCompleted" :cell="cellDate" :cellHeader="cellHeader" :activeView="activeView" />
   </div>
   <div class="absolute-center" v-if="loading">
-    <Spinner size="10" />
+    <Spinner color="purple" size="10" />
   </div>
 </template>
 

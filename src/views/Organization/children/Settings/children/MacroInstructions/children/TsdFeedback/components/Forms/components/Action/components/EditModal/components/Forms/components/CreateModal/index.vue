@@ -78,7 +78,7 @@
           <div class="ml-auto">
             <Button @click="submit" :disabled="vform.busy">
               <div class="flex">
-                <Spinner v-if="vform.busy" class="mr-2" />
+                <Spinner color="purple" v-if="vform.busy" class="mr-2" />
                 Save
               </div>
             </Button>

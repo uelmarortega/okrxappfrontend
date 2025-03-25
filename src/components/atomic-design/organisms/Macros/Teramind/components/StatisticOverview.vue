@@ -20,7 +20,7 @@
             </span>
             <div v-else class="inline-block mt-[0.7rem]">
               <!-- size .7 and size 9 purposely to make the size in sync with numbers span -->
-              <Spinner class="inline-block" size="9" />
+              <Spinner color="purple" class="inline-block" size="9" />
             </div>
             <span class="font-medium ml-1">{{ subInfo }}</span>
           </div>

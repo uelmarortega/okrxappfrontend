@@ -6,7 +6,7 @@
            <span class="text-gray-500">({{ memberHuddleUsers.length }})</span>  
             </div>
             <div class="text-md font-semibold flex w-1/2 justify-end">
-                <button class="px-3 py-1 rounded-sm border border-blue-500 text-sm text-blue-500 hover:text-white hover:bg-blue-500" @click="openUserSelect">+ Add Member</button>
+                <button class="px-3 py-1 rounded-sm border border-blue-500 text-sm text-indigo-500 hover:text-white hover:bg-blue-500" @click="openUserSelect">+ Add Member</button>
             </div>
         </div>
     </div>

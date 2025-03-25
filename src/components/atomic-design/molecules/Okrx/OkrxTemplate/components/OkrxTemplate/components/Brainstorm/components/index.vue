@@ -7,7 +7,7 @@
             <div class="flex p-2">
               <div class="ml-auto">
                 <Button :disabled="busy" color="default" outline size="xs" >
-                  <Spinner v-if="busy" />
+                  <Spinner color="purple" v-if="busy" />
                   <span  v-if="selected" class="text-xs">Selected</span>
                   <span v-else class="text-xs">Select</span>
                 </Button>

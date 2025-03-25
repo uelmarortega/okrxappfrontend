@@ -2,7 +2,7 @@
   <video ref="video" controls muted autoplay class="relative h-full w-full object-scale-down bg-gray-500/50 p-3" />
 
   <div class="absolute-center" v-if="!video?.src">
-    <Spinner />
+    <Spinner color="purple" />
   </div>
 </template>
 <script setup lang="ts">

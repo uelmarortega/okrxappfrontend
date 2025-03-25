@@ -23,7 +23,7 @@
             </div>
             <div class="flex self-end">
               <button v-if="!app.is_connected" type="button" @click="login(app)"
-                class="text-base border border-blue-500 px-2.5 tracking-wide py-1.5 rounded-[3px] text-blue-500 hover:bg-blue-500 hover:text-white transition duration-75">
+                class="text-base border border-blue-500 px-2.5 tracking-wide py-1.5 rounded-[3px] text-indigo-500 hover:bg-blue-500 hover:text-white transition duration-75">
                 Connect
               </button>
               <button v-else @click="disconnect(app)" :disabled="isLoading"

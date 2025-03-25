@@ -2,7 +2,7 @@
   <div class="flex items-center">
     <div class="p-1">
       <Fa :icon="['fal', 'pen-to-square']"
-        class="text-gray-600 cursor-pointer border-none outline-none hover:text-blue-500 dark:hover:text-white dark:text-black-400"
+        class="text-gray-600 cursor-pointer border-none outline-none hover:text-indigo-500 dark:hover:text-white dark:text-black-400"
         v-tippy="'Keep Notes'" @click="generalNotesShow" />
     </div>
 

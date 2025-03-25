@@ -12,7 +12,7 @@
               <li class="my-1 cursor-pointer">
                 <div class="p-1 px-3 rounded hover:bg-blue-100 flex items-center" @click="downloadRecording">
                   <Fa :icon="['fal', 'video']" class="mr-2" /> Download Recording
-                  <Spinner size="4" class="ml-2" v-if="isLoading" />
+                  <Spinner color="purple" size="4" class="ml-2" v-if="isLoading" />
                 </div>
               </li>
               <li class="my-1 cursor-pointer" v-tippy="{

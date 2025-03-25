@@ -309,7 +309,7 @@ function expandContributors() {
             height: 0;
             border-top: 10px solid transparent;
             border-bottom: 10px solid transparent;
-            border-right: 10px solid #1560f6;
+            border-right: 10px solid #4D11F6;
             right: 0px;
             transform: translateY(-50%);
             z-index: 1;
@@ -371,7 +371,7 @@ function expandContributors() {
 }
 
 .highlight-connection {
-    border: 1px solid #1560f6 !important;
+    border: 1px solid #4D11F6 !important;
     box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15) !important;
 }
 

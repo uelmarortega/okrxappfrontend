@@ -279,7 +279,7 @@ $side-default-width: 290px;
           opacity: 0;
           right: 0px;
           width: 2px;
-          background: rgb(21 96 246 / var(--tw-bg-opacity));
+          background: #4D11F6;
           transition: 500ms ease all;
         }
 
@@ -303,7 +303,7 @@ $side-default-width: 290px;
           width: 25px;
 
           &:hover {
-            background: rgb(21 96 246 / var(--tw-bg-opacity));
+            background: #4D11F6;
             color: white;
           }
         }

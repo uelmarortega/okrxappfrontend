@@ -4,7 +4,7 @@
   </button>
   <Modal ref="modal">
     <div v-if="isLoading" class="p-4 w-[500px] bg-white rounded">
-      <Spinner class="mx-auto" size="10" />
+      <Spinner color="purple" class="mx-auto" size="10" />
     </div>
     <div v-else-if="!isAccessible" class="w-[500px] h-[300px] relative bg-white rounded">
       <UnableToAccessPage title="Access denied" description="You need permission to convert this to scoreboard." />

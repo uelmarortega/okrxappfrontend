@@ -18,7 +18,7 @@
 .target-line {
   width: 100px;
   height: 3px;
-  background: #1560f6;
+  background: #4D11F6;
 }
 
 .progress-line {

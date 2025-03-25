@@ -9,7 +9,7 @@
                 <Button class="flex" :disabled="busy && isSelectedOkrxId(item.okrx_id)" color="default" :outline="!selected || !isSelectedOkrxId(item.okrx_id)" size="xs" :class="{'bg-green-500 text-white' : selected && isSelectedOkrxId(item.okrx_id)}" @click="selectOKRx(item)" >
                   
                   <div class="flex" v-if="busy && isSelectedOkrxId(item.okrx_id)">
-                    <Spinner class="mr-1"/>
+                    <Spinner color="purple" class="mr-1"/>
                     <span class="text-sm">Select</span>
                   </div>
                   <span  v-else-if="selected && isSelectedOkrxId(item.okrx_id)" class="text-xs">

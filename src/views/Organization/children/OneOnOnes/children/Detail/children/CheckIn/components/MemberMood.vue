@@ -109,7 +109,7 @@ watch(
       height: 10px;
       width: 10px;
       border-radius: 50%;
-      background-color: #1560f6;
+      background-color: #4D11F6;
       top: calc(100% + 5px);
       left: 50%;
       transform: translateX(-50%);

@@ -12,7 +12,7 @@
         <div class="pb-8">
           <button type="button" @click="hide" class="px-5 py-3 text-md font-medium text-center inline-flex items-center text-white 
 bg-primary border border-primary rounded-lg focus:ring-4 focus:outline-none focus:ring-blue-300
-text-white border border-[#1560F6] bg-[linear-gradient(110deg,#1560F6,45%,#0f4acb,55%,#1560F6)] bg-[length:200%_100%] animate-shimmer
+text-white border border-[#4D11F6] bg-[linear-gradient(110deg,#4D11F6,45%,#0f4acb,55%,#4D11F6)] bg-[length:200%_100%] animate-shimmer
 ">
             View
             <Fa class="ml-2 text-md" :icon="['fal', 'arrow-right']" />

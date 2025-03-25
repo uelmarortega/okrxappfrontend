@@ -4,7 +4,7 @@
        <div class="flex items-center">
             <Fa :icon="['fal', 'filter']" class="text-[13px] p-5 border-r text-gray-500" @click="clickTeamFilter" />
             <div class="px-3 border-r font-bold">
-                <div class="px-5 text-sm text-blue-700 cursor-pointer" @click="addModal.show()">
+                <div class="px-5 text-sm text-indigo-700 cursor-pointer" @click="addModal.show()">
                     + Create Team
                 </div>
              
@@ -40,7 +40,7 @@
       <div class="flex items-center">
           <Fa :icon="['fal', 'filter']" class="text-[13px] p-5 border-r text-gray-500" @click="clickTeamFilter" />
           <div class="px-3 border-r font-bold">
-            <div class="px-5 text-sm text-blue-700 cursor-pointer" @click="addModal.show()">
+            <div class="px-5 text-sm text-indigo-700 cursor-pointer" @click="addModal.show()">
               + Create Team
             </div>
           </div>

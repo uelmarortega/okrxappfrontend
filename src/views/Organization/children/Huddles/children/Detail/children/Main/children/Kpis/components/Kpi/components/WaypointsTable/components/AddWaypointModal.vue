@@ -50,7 +50,7 @@
         <div class="flex items-center justify-between pb-3">
           <div class="ml-auto">
             <button type="button" @click="submit" :disabled="waypointForm.busy" class="text-white bg-primary px-3 py-1.5 text-base rounded">
-              <Spinner v-if="waypointForm.busy" class="inline-block mr-1" />
+              <Spinner color="purple" v-if="waypointForm.busy" class="inline-block mr-1" />
               Add
             </button>
           </div>

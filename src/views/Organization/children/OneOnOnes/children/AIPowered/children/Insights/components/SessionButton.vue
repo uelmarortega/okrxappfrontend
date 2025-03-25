@@ -3,7 +3,7 @@
     v-if="oneOnOneUser.role == OneOnOneUserRole.Leader && session.status != SessionStatus.InProgress && session.status != SessionStatus.Completed">
     <button @click="startSession()" type="button" :class="[
       'px-3 py-2 text-base font-medium text-center inline-flex items-center rounded-lg focus:ring-4 focus:outline-none focus:ring-blue-300',
-      'text-white border border-[#1560F6] bg-[linear-gradient(110deg,#1560F6,45%,#0f4acb,55%,#1560F6)] bg-[length:200%_100%] animate-shimmer'
+      'text-white border border-[#4D11F6] bg-[linear-gradient(110deg,#4D11F6,45%,#0f4acb,55%,#4D11F6)] bg-[length:200%_100%] animate-shimmer'
     ]">
       <span>Proceed to Session</span>
       <Fa class="ml-2 text-md" :icon="['fal', 'arrow-right']" />

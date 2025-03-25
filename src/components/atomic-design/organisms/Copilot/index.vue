@@ -27,7 +27,7 @@
     </div>
     <div class="grow relative" v-else>
       <div class="absolute-center">
-        <Spinner size="10" />
+        <Spinner color="purple" size="10" />
       </div>
     </div>
 

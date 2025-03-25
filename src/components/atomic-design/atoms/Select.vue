@@ -8,7 +8,7 @@
       :class="[padding, rounded, error]" v-model="inputModel" @change="handleUpdate" :disabled="disabled">
       <option value="" disabled hidden>{{ placeholderLabel }}</option>
       <option v-for="(option, index) in options" :key="index"
-        :class="[{ 'bg-white text-primary': value === option.value }]" :value="option.value"
+        :class="[{ 'bg-white text-primary dark:bg-black-700 dark:text-white': value === option.value }]" :value="option.value"
         :disabled="option.value === null">
         <slot name="selects" v-bind="option">{{ option.label }}</slot>
       </option>

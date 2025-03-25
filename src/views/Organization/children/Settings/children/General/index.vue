@@ -60,7 +60,7 @@
               <CoreValuesList :core-values="coreValues" @select-core-value="openCoreValueModal"
                 @delete-core-value="handleDeleteCoreValue" @sorted="handleSorted" />
             </div>
-            <button type="button" @click="openCoreValueModal" class="flex items-center text-blue-500 text-base">
+            <button type="button" @click="openCoreValueModal" class="flex items-center text-indigo-500 text-base">
               + Add Values
             </button>
           </div>

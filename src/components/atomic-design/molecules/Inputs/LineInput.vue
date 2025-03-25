@@ -102,7 +102,7 @@ export default {
     background: transparent;
 
     &:focus {
-      border-color: #1560f6;
+      border-color: #4D11F6;
     }
   }
 

@@ -1,7 +1,7 @@
 <template>
   <Modal ref="modal">
     <div v-if="isLoading" class="p-4 w-[500px] bg-white rounded">
-      <Spinner class="mx-auto" size="10" />
+      <Spinner color="purple" class="mx-auto" size="10" />
     </div>
     <div v-else class="w-[1100px] bg-white rounded">
       <div class="flex items-center border-b px-4 py-4">

@@ -2,7 +2,7 @@
   <div>
     <div v-if="form.busy" class="flex">
       <div class="mx-auto">
-        <Spinner />
+        <Spinner color="purple" />
       </div>
     </div>
     <button v-else @click="createSession" class="text-primary">{{ label }}</button>

@@ -10,15 +10,15 @@
         class="p-3 tw-container"
         :id="`create_${moduleName.toLowerCase()}_module`"
       >
-        <div class="bg-white shadow-xl rounded-md">
-          <div class="border-b p-4 flex items-center">
-            <div class="text-lg text-gray-900 mb-0 mr-auto capitalize">
+        <div class="bg-white shadow-xl rounded-md dark:bg-black-700">
+          <div class="border-b p-4 flex items-center dark:border-b-gray-600">
+            <div class="text-lg text-gray-900 mb-0 mr-auto capitalize dark:text-white">
               Create New {{ moduleName }}
             </div>
             <p @click="discard" class="cursor-pointer text-red-500 mb-0 ml-auto mr-3">Discard</p>
             <Button
               type="button"
-              outline
+              :outline="isDark ? false : true"
               class="!text-base !px-2 !py-1 !rounded"
               @click="submit"
               :disabled="form.busy"
@@ -29,7 +29,7 @@
           </div>
 
           <div class="flex min-h-[600px]">
-            <div class="border-r flex flex-col justify-between p-4 relative w-[260px]">
+            <div class="border-r flex flex-col justify-between p-4 relative w-[260px] dark:border-r-gray-600">
               <div class="listed-links">
                 <RouterLink
                   v-for="(menu, index) in menus"
@@ -41,7 +41,7 @@
                     :href="href"
                     @click="navigate"
                     :class="{ 'link-active': isActive }"
-                    class="rounded link-item flex"
+                    class="rounded link-item flex dark:text-black-400"
                   >
                     <div class="flex items-center justify-between">
                       <div>
@@ -83,12 +83,12 @@
             <router-view class="p-6 flex-1" :form="form" />
           </div>
 
-          <div class="border-t border-b p-3 flex items-center">
+          <div class="border-t border-b p-3 flex items-center dark:border-t-gray-600 dark:border-b-gray-600">
             <p @click="discard" class="cursor-pointer text-red-500 mb-0 ml-auto mr-3">Discard</p>
             <Button
               type="button"
+              :outline="isDark ? false : true"
               class="!text-base !px-2 !py-1 !rounded"
-              outline
               @click="submit"
               :disabled="form.busy"
             >
@@ -104,7 +104,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { type PropType } from 'vue'
+import { computed, type PropType } from 'vue'
 import { Button, Spinner } from 'flowbite-vue'
 import Swal from 'sweetalert2'
 import { useRouter } from 'vue-router'
@@ -114,6 +114,7 @@ import BreadCrumb from '@/components/atomic-design/atoms/BreadCrumb.vue'
 import Tooltip from '@/components/atomic-design/atoms/Tooltip.vue'
 
 // store
+import { useThemeStore } from '@/stores/theme/theme';
 
 const router = useRouter()
 
@@ -146,6 +147,7 @@ const props = defineProps({
 
 //emits
 const emit = defineEmits(['successful', 'failed'])
+const isDark = computed(() => useThemeStore().theme === "dark");
 
 function discard() {
   Swal.fire({

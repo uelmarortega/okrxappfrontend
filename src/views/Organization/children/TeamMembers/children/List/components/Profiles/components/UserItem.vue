@@ -12,7 +12,7 @@
           {{ user.profile?.full_name ?? 'Unnamed' }}
         </div>
       </router-link>
-      <a class="text-slate-400 text-sm text-ellipsis overflow-hidden text-left cursor-pointer hover:text-blue-500 dark:text-black-400"
+      <a class="text-slate-400 text-sm text-ellipsis overflow-hidden text-left cursor-pointer hover:text-indigo-500 dark:text-black-400"
         :href="`mailto:${user.email}`">
         {{ user.email || 'n/a' }}
       </a>

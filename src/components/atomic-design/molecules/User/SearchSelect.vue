@@ -8,8 +8,8 @@
               <UserAvatar v-if="selected" class="rounded-full" :size="32" :user="selected" />
               <Avatar v-else :src="noImage" :size="32" />
             </div>
-            <Input v-model="searchInput" class="text-sm border pl-[50px] pr-[25px] px-3"
-              :class="[hasAppended ? 'rounded-l-none rounded-r-md' : 'rounded-md', height, form?.errors.has(field) ? 'border-red-500' : 'border-gray-300', inputClass]"
+            <Input v-model="searchInput" class="text-sm border pl-[50px] pr-[25px] px-3 dark:border-gray-600"
+              :class="[hasAppended ? 'rounded-l-none rounded-r-md' : 'rounded-md', height, form?.errors.has(field) ? 'border-red-500' : 'border-gray-300 dark:border-gray-600', inputClass]"
               :placeholder="`Select ${label}`" :debounce="700" @keydown.enter="show" />
 
             <button v-if="selected" type="button"

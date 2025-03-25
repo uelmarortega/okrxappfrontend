@@ -47,7 +47,7 @@
                 type="radio"
                 value="loop"
                 name="rotation_type"
-                class="w-4 h-4 text-blue-600 bg-white border-gray-500 focus:ring-blue-300 focus:ring-[3px] focus:ring-offset-0"
+                class="w-4 h-4 text-indigo-600 bg-white border-gray-500 focus:ring-blue-300 focus:ring-[3px] focus:ring-offset-0"
                 :checked="form.rotation_type === 'loop'"
               />
               <Fa :icon="['fal', 'retweet']" class="ml-2 mr-1 text-gray-700" />
@@ -65,7 +65,7 @@
                 type="radio"
                 value="shuffle"
                 name="rotation_type"
-                class="w-4 h-4 text-blue-600 bg-white border-gray-500 focus:ring-blue-300 focus:ring-[3px] focus:ring-offset-0"
+                class="w-4 h-4 text-indigo-600 bg-white border-gray-500 focus:ring-blue-300 focus:ring-[3px] focus:ring-offset-0"
                 :checked="form.rotation_type === 'shuffle'"
               />
               <Fa :icon="['fal', 'random']" class="ml-2 mr-1 text-gray-700" />

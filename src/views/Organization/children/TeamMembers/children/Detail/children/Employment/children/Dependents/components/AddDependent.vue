@@ -49,7 +49,7 @@
           <div class="flex absolute items-center justify-center w-[180px] top-2 h-10">
             <button
               type="button"
-              class="text-white mt-3 bg-[#1560F6] rounded-md py-[1px] px-[10px] disabled:opacity-75"
+              class="text-white mt-3 bg-[#4D11F6] rounded-md py-[1px] px-[10px] disabled:opacity-75"
               @click="addDependent"
               :disabled="allowAdd"
             >

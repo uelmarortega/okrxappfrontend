@@ -22,7 +22,7 @@
         <button :disabled="form.busy" @click="form.reset()" class="text-danger p-2">Clear</button>
         <Button :disabled="form.busy" @click="submit" size="sm">
           <div class="flex">
-            <Spinner v-if="form.busy" class="mr-2" />
+            <Spinner color="purple" v-if="form.busy" class="mr-2" />
             Submit
           </div>
         </Button>

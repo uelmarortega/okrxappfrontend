@@ -2,16 +2,17 @@
   <div
     class="border-b border-solid h-13 position-relatize z-1000 p-2 pl-4 flex dark:bg-black-800 dark:border-b-gray-800">
     <AppLauncher class="mr-2" />
-    <img src="@/assets/logo/okrx-logo.svg" class="mr-5 w-[130px]" />
+    <img src="@/assets/logo/multiplai-okrx-dark-logo.svg" class="mr-5 w-[130px]" v-if="isDark" />
+    <img src="@/assets/logo/multiplai-okrx-logo.svg" class="mr-5 w-[130px]" v-else />
     <RecordingIndicator />
     <Transcriber />
 
     <div class="ml-auto flex items-center" v-if="auth">
-      <!-- <button class="text-gray-600 cursor-pointer border-none outline-none hover:text-blue-500 mx-2" data-prodcamp-changelog v-b-tooltip.hover.bottom="'What\'s New'">
+      <!-- <button class="text-gray-600 cursor-pointer border-none outline-none hover:text-indigo-500 mx-2" data-prodcamp-changelog v-b-tooltip.hover.bottom="'What\'s New'">
         <Fa :icon="['fal', 'bullhorn']" />
       </button> -->
       <button
-        class="text-gray-600 cursor-pointer border-none outline-none hover:text-blue-500 mx-2 dark:hover:text-white dark:text-black-400"
+        class="text-gray-600 cursor-pointer border-none outline-none hover:text-indigo-500 mx-2 dark:hover:text-white dark:text-black-400"
         @click="openFeedbackWidget" v-tippy="'Feedback'">
         <Fa :icon="['fal', 'comment-alt-smile']" />
       </button>

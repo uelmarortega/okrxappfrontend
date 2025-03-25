@@ -17,7 +17,7 @@
           <Button @click="saveEdit" :disabled="!isChanged" size="xs" color="default" class="rounded-md"> <span
               class="inline-flex items-center">
               Save
-              <Spinner v-if="isSaving" class="ml-1" size="3" />
+              <Spinner color="purple" v-if="isSaving" class="ml-1" size="3" />
             </span></Button>
         </div>
       </div>
@@ -47,7 +47,7 @@
 
         <div class="dynamic-background bg-gradient-to-r from-blue-400 to-blue-700 rounded-md p-4 w-1/2"
           @mousemove="handleMouseMove" @mouseleave="resetBackground">
-          <span class="bg-[#f0f0f0] text-blue-400 text-sm font-semibold rounded px-2 py-1 mb-3">
+          <span class="bg-[#f0f0f0] text-indigo-400 text-sm font-semibold rounded px-2 py-1 mb-3">
             Power Word
           </span>
           <h2 class="text-xl font-semibold my-3 text-white">{{ session.meta?.power_word }}</h2>

@@ -40,7 +40,7 @@
         class="cursor-pointer rounded absolute object-cover w-[100%] h-[100%]" ref="videoElement" />
       <div v-if="!isConnected" class="absolute h-full top-0 w-full left-0 bg-gray-800/50">
         <div class="absolute-center">
-          <Spinner />
+          <Spinner color="purple" />
         </div>
       </div>
 

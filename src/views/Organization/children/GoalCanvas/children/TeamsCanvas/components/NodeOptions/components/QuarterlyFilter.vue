@@ -4,9 +4,9 @@
         <template #trigger>
           <button
               type="button"
-              class="text-blue-600 py-1 px-2 text-sm bg-white rounded-md flex items-center hover:cursor-pointer"
+              class="text-indigo-600 py-1 px-2 text-sm bg-white rounded-md flex items-center hover:cursor-pointer"
 
-            >{{ selectedYear }}  <Fa :icon="['fal', 'chevron-down']" class="text-[5px] text-blue-600 ml-1"/></button>
+            >{{ selectedYear }}  <Fa :icon="['fal', 'chevron-down']" class="text-[5px] text-indigo-600 ml-1"/></button>
         </template>
 
         <template #content>
@@ -20,19 +20,19 @@
         Quarter
       </button>
       <button class="px-2 text-sm" @click="setSelectedQuarter(1)"
-      :class="[{'bg-white text-blue-600  text-sm': selectedQuarter === 1}, {'text-gray-400':selectedQuarter !== 1}]">
+      :class="[{'bg-white text-indigo-600  text-sm': selectedQuarter === 1}, {'text-gray-400':selectedQuarter !== 1}]">
         Q1
       </button>
       <button class="px-2 text-sm"  @click="setSelectedQuarter(2)"
-      :class="[{'bg-white text-blue-600  text-sm': selectedQuarter === 2}, {'text-gray-400':selectedQuarter !== 2}]">
+      :class="[{'bg-white text-indigo-600  text-sm': selectedQuarter === 2}, {'text-gray-400':selectedQuarter !== 2}]">
         Q2
       </button>
       <button class="px-2 text-sm"  @click="setSelectedQuarter(3)"
-      :class="[{'bg-white text-blue-600  text-sm': selectedQuarter === 3}, {'text-gray-400':selectedQuarter !== 3}]">
+      :class="[{'bg-white text-indigo-600  text-sm': selectedQuarter === 3}, {'text-gray-400':selectedQuarter !== 3}]">
         Q3
       </button>
       <button class="px-2  text-sm rounded-r-md"  @click="setSelectedQuarter(4)"
-      :class="[{'bg-white text-blue-600  text-sm': selectedQuarter === 4}, {'text-gray-400':selectedQuarter !== 4}]">
+      :class="[{'bg-white text-indigo-600  text-sm': selectedQuarter === 4}, {'text-gray-400':selectedQuarter !== 4}]">
         Q4
       </button>
     </div>

@@ -6,7 +6,7 @@
             </div>
             <div class="p-2 cursor-pointer" @click="handleChange('comment')" v-tippy="{ content: 'OKRx Comments', placement: 'left' }">
                 <Fa :icon="['fas', 'comment']" class="text-lg"
-                 :class="[{'text-blue-500':route.query.sub === 'comment'},{'text-gray-800':route.query.sub !== 'comment'}]"/>
+                 :class="[{'text-indigo-500':route.query.sub === 'comment'},{'text-gray-800':route.query.sub !== 'comment'}]"/>
             </div>
             <div class="p-2 cursor-pointer"  @click="handleChange('parking_lot')" v-tippy="{ content: 'Parking Lot', placement: 'left' }">
                 <ParkingLot :is-active="route.query.sub === 'parking_lot'"/>

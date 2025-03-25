@@ -19,7 +19,7 @@
         <h6 class="font-bold mt-2 capitalize text-gray-700 dark:text-white">{{ auth.profile?.full_name }}</h6>
         <p class="text-center text-sm font-bold dark:text-black-400">{{ auth.profile?.role }}</p>
         <div class="email-break inline-block text-primary" style="word-break: break-word">
-          <a :href="'mailto:' + auth.email"><span class="text-blue-600 font-medium">{{ auth.email }}</span></a>
+          <a :href="'mailto:' + auth.email"><span class="text-indigo-600 font-medium">{{ auth.email }}</span></a>
         </div>
       </div>
 

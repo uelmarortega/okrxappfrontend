@@ -144,13 +144,13 @@ function isOneSessionPerDay(date: any) {
 .color-palette {
   padding: 2px;
   border-radius: 3px;
-  border: 1px solid #1560f6;
-  background: #2d8fff42;
+  border: 1px solid #4D11F6;
+  background: #4d11f62e;
 
   &.huddle {
-    border: 1px solid #1560f6;
-    color: #1560f6;
-    background: #2d8fff42;
+    border: 1px solid #4D11F6;
+    color: #4D11F6;
+    background: #4d11f62e;
   }
 
   &.one_on_one {

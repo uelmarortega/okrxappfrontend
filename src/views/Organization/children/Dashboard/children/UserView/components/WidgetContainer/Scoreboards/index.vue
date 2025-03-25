@@ -18,7 +18,7 @@
                   <div class="nav-item px-3 py-2 cursor-pointer"
                     :class="view == 'multiple-scoreboard' ? 'active text-primary border-b-2 border-primary dark:text-white dark:border-white' : 'text-gray-500 dark:text-black-400'"
                     @click="view = 'multiple-scoreboard'">All Scoreboards <span
-                      class="text-xs bg-blue-100 text-primary p-1 rounded dark:bg-black-800 dark:text-white">For
+                      class="text-xs bg-[#4d11f62e] text-primary p-1 rounded dark:bg-black-800 dark:text-white">For
                       Leaders</span></div>
                 </div>
 
@@ -174,7 +174,7 @@
                   <PerfectScrollbar class="h-full">
                     <div class="py-4 mx-3 border-b dark:border-b-gray-600">
                       <div class="flex items-center space-x-1">
-                        <Fa :icon="['fa', 'star']" class="text-blue-600" />
+                        <Fa :icon="['fa', 'star']" class="text-indigo-600" />
                         <p class="text-sm dark:text-white">Top Level Goals</p>
                       </div>
                       <div class="space-y-2 mt-3">

@@ -6,7 +6,7 @@
           @click="handleAcknowledgement"
           :class="isAcknowledged && acknowledgedAt ? 'text-white bg-success hover:bg-green-600 focus-ring-4' : 'border !text-gray-700 border-gray-500 bg-light hover:bg-gray-300 hover:bg-gray-300'">
           <Fa class="mr-1" :icon="['fal', 'check']" v-if="isAcknowledged" />
-          <Spinner v-else-if="isCurrentUser && props.form.busy" class="mr-1 !inline" /> Acknowledge
+          <Spinner color="purple" v-else-if="isCurrentUser && props.form.busy" class="mr-1 !inline" /> Acknowledge
         </Button>
       </div>
 

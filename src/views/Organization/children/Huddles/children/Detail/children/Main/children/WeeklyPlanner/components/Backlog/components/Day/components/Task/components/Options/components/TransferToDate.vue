@@ -20,7 +20,7 @@
           </div>
           <div class="ml-auto" v-if="form.start_date">
             <Button :disabled="form.busy" @click="submit" size="sm" class="flex">
-              <Spinner v-if="form.busy" class="mr-1" />
+              <Spinner color="purple" v-if="form.busy" class="mr-1" />
               Submit
             </Button>
           </div>

@@ -117,7 +117,7 @@
         <slot name="appendToolbar" />
         <span v-if="!editor.isEditable">
           <span>
-            <Spinner class="inline-block mr-2" />
+            <Spinner color="purple" class="inline-block mr-2" />
           </span>
           <span v-if="isShowBusyText">Editor is busy...</span>
         </span>

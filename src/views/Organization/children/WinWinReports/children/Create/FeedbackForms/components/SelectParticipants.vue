@@ -24,7 +24,7 @@
               type="button"
               class="px-2 py-1.5 text-[11px] relative flex-auto"
               :class="[
-                selectedType === 'team_member' ? 'text-blue-500' : ' bg-gray-200 text-gray-500'
+                selectedType === 'team_member' ? 'text-indigo-500' : ' bg-gray-200 text-gray-500'
               ]"
               @click="selectedType = 'team_member'"
             >
@@ -33,7 +33,7 @@
             <button
               type="button"
               class="px-2 py-1.5 text-[11px] -ml-[1px]"
-              :class="[selectedType === 'huddle' ? 'text-blue-500' : ' bg-gray-200 text-gray-500']"
+              :class="[selectedType === 'huddle' ? 'text-indigo-500' : ' bg-gray-200 text-gray-500']"
               @click="selectedType = 'huddle'"
             >
               Huddle

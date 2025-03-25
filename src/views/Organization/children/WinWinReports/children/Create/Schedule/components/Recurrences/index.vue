@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="flex pt-3 mb-1">
-      <div>
+      <div class="dark:text-black-400">
         Recurrences
       </div>
     </div>
@@ -9,16 +9,16 @@
 
     <YesNoToggle v-model="form.is_win_win_recurring" label="Is Recurring" />
     <div v-if="form.is_win_win_recurring">
-      <div class="text-sm text-gray-500 mt-1">
+      <div class="text-sm text-gray-500 mt-1 dark:text-black-400/80">
         This will only be saved if you click the "Initiate WIN:WIN Agreement" button.
       </div>
       <div v-if="form.recurrences_format == null" class="mt-3">
-        <div class="mb-2 text-gray-500">
+        <div class="mb-2 text-gray-500 dark:text-black-400">
           Select an Option:
         </div>
 
         <div class="flex gap-3">
-          <div @click="create135" class="flex-1 cursor-pointer border rounded p-2 hover:text-primary">
+          <div @click="create135" class="flex-1 cursor-pointer border rounded p-2 hover:text-primary dark:text-black-400 dark:hover:text-white">
             <div>
               End of Months 1, 3, 5 Review
             </div>
@@ -27,7 +27,7 @@
             </div>
           </div>
 
-          <div @click="chooseSpecificDates" class="flex-1 cursor-pointer border rounded p-2 hover:text-primary">
+          <div @click="chooseSpecificDates" class="flex-1 cursor-pointer border rounded p-2 hover:text-primary dark:text-black-400 dark:hover:text-white">
             <div>
               Specific Dates
             </div>
@@ -59,7 +59,7 @@
         </div>
 
         <div>
-          <span @click="undoRecurrencesFormat" class="text-gray-500 text-sm underline cursor-pointer">
+          <span @click="undoRecurrencesFormat" class="text-gray-500 text-sm underline cursor-pointer dark:text-black-400">
             Back to select a different option
           </span>
         </div>

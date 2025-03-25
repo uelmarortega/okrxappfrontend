@@ -19,7 +19,7 @@
         <div class="flex items-center justify-center space-x-2 mt-5">
           <div class="">
             <Button type="button" :disabled="form.busy" @click="convert" variant="primary">
-              <Spinner v-if="form.busy" class="inline mr-2" />
+              <Spinner color="purple" v-if="form.busy" class="inline mr-2" />
               <span>Convert</span>
             </Button>
           </div>

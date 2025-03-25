@@ -87,7 +87,7 @@
           <button @click="hide" :disabled="form.busy" class="text-danger mr-3">Discard</button>
           <Button @click="submit" :disabled="form.busy">
             <div class="flex items-center">
-              <Spinner v-if="form.busy" class="mr-2" />
+              <Spinner color="purple" v-if="form.busy" class="mr-2" />
               Apply Changes
             </div>
           </Button>

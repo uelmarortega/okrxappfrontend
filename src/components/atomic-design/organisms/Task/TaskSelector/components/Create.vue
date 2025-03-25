@@ -27,7 +27,7 @@
             Cancel
           </button>
           <button :disabled="!form.title || form.busy" class="p-1 text-sm border rounded text-white bg-success font-semibold inline-flex">
-            <Spinner v-if="form.busy" class="mr-2" />
+            <Spinner color="purple" v-if="form.busy" class="mr-2" />
             Create
           </button>
         </div>

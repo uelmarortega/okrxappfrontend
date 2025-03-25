@@ -20,13 +20,13 @@
             </div>
             <div class="ml-auto flex items-center">
               <div class="text-gray-500 mr-3" v-if="!fileUploaded">
-                <Spinner v-if="form.busy" class="mr-3" />
+                <Spinner color="purple" v-if="form.busy" class="mr-3" />
                 <span v-if="uploadProgress < 100"> {{ uploadProgress }}% - Uploading Video...</span>
                 <span v-else> Processing Video...</span>
               </div>
               <Button class="py-[0.5rem]" :disabled="form.busy || !fileUploaded" @click="submit">
                 <div class="flex">
-                  <Spinner v-if="form.busy" class="mr-3" />
+                  <Spinner color="purple" v-if="form.busy" class="mr-3" />
                   Save
                 </div>
               </Button>

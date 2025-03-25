@@ -1,7 +1,7 @@
 <template>
   <Modal ref="modal">
     <div v-show="isLoading" class="p-4 w-[500px] bg-white rounded">
-      <Spinner class="mx-auto" size="10" />
+      <Spinner color="purple" class="mx-auto" size="10" />
     </div>
     <div v-show="!isLoading && !isAccessible" class="w-[500px] h-[300px] relative bg-white rounded">
       <UnableToAccessPage title="Access denied" description="You need permission to update this scoreboard." />
@@ -20,12 +20,12 @@
       <div class="w-full flex flex-col gap-y-4 p-2 bg-white rounded-b">
         <div class="w-fit relative inline-flex align-middle border border-gray-200 rounded">
           <button type="button" class="px-2 py-1.5 text-[11px] -ml-[1px]"
-            :class="[selectedType === 'huddle' ? 'text-blue-500' : ' bg-gray-200 text-gray-500']"
+            :class="[selectedType === 'huddle' ? 'text-indigo-500' : ' bg-gray-200 text-gray-500']"
             @click="selectedType = 'huddle'">
             Huddle
           </button>
           <button type="button" class="px-2 py-1.5 text-[11px] relative flex-auto" :class="[
-            selectedType === 'user' ? 'text-blue-500' : ' bg-gray-200 text-gray-500'
+            selectedType === 'user' ? 'text-indigo-500' : ' bg-gray-200 text-gray-500'
           ]" @click="selectedType = 'user'">
             Team Member
           </button>

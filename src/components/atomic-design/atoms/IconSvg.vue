@@ -71,7 +71,7 @@
 
     path,
     circle {
-      fill: #1560f6;
+      fill: #4D11F6;
     }
   }
 
@@ -83,7 +83,7 @@
 
       path,
       circle {
-        stroke: #1560f6;
+        stroke: #4D11F6;
       }
     }
   }

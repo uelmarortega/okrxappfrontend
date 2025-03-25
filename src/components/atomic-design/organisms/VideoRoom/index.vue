@@ -25,7 +25,7 @@
       </div>
       <div v-else-if="isLoading" class="h-full flex items-center justify-center">
         <div class="mx-auto">
-          <Spinner class="mb-3 mx-auto" size="6" />
+          <Spinner color="purple" class="mb-3 mx-auto" size="6" />
           <div>Preparing Servers...</div>
         </div>
       </div>

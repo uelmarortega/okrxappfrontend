@@ -1,16 +1,16 @@
 <template>
   <div>
-    <h6 class="mb-4 font-normal text-gray-900 leading-normal">General Details</h6>
+    <h6 class="mb-4 font-normal text-gray-900 leading-normal dark:text-white">General Details</h6>
     <div class="space-y-4">
       <div class="space-y-2">
-        <label for="huddle_name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+        <label for="huddle_name" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
           Huddle Name
         </label>
         <FormInput id="huddle_name" :form="form" field="name" />
       </div>
 
       <div class="space-y-2">
-        <label for="team_name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+        <label for="team_name" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
           Team Name
         </label>
         <FormInput id="team_name" :form="form" field="team_name" />
@@ -19,7 +19,7 @@
       <div class="space-y-2">
         <div class="flex gap-x-6">
           <div class="space-y-2 w-full">
-            <label for="department" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+            <label for="department" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
               Department
             </label>
             <DepartmentSearchSelect id="department" ref="departmentSelect"
@@ -30,7 +30,7 @@
             </DepartmentSearchSelect>
           </div>
           <div class="space-y-2 w-full">
-            <label for="leadership_coach" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+            <label for="leadership_coach" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
               Leadership Coach
             </label>
             <UserSearchSelect id="leadership_coach" ref="coachSelect" @selected-item="form.coach_id = $event.user_id"
@@ -39,7 +39,7 @@
                 <div class="mr-1">
                   <UserAvatar class="rounded-full" :size="32" :user="item" />
                 </div>
-                <div class="cursor-pointer pl-0">
+                <div class="cursor-pointer pl-0 dark:text-white">
                   {{ item.profile.full_name }}
                 </div>
               </template>
@@ -49,7 +49,7 @@
       </div>
 
       <div class="space-y-2 w-1/2" v-if="authStore().isCurrentOrganizationGoTeam">
-        <label for="client" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+        <label for="client" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
           Client
         </label>
         <ClientSearchSelect id="client" ref="clientSelect" @selected-item="form.client_id = $event.organization_id"
@@ -59,7 +59,7 @@
           </template>
         </ClientSearchSelect>
         <div class="mt-1" v-if="form.client_id">
-          <label for="data_sharing_client" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+          <label for="data_sharing_client" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
             Data Sharing to Client
           </label>
           <div class="flex mt-1 gap-x-4">
@@ -70,7 +70,7 @@
       </div>
 
       <div class="space-y-2 w-1/2">
-        <label for="huddle_format" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+        <label for="huddle_format" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
           Huddle Format
         </label>
         <div id="huddle_format" class="flex gap-x-4">
@@ -89,12 +89,12 @@
         </div>
       </div>
 
-      <div class="space-y-5 p-4 bg-blue-200/25 rounded-md" v-show="form.task_priority_format == '1-3-5-model'">
-        <div class="border-b pb-4">
-          <div class="text-[.875rem] leading-normal text-gray-600 font-medium">
+      <div class="space-y-5 p-4 bg-blue-200/25 rounded-md dark:bg-black-900/25" v-show="form.task_priority_format == '1-3-5-model'">
+        <div class="border-b pb-4 dark:border-b-gray-600">
+          <div class="text-[.875rem] leading-normal text-gray-600 font-medium dark:text-black-400">
             Configure Your 1-3-5 Model Format
           </div>
-          <p class="text-base text-gray-500">Choose your tasks format and set the frequency to align with your huddle
+          <p class="text-base text-gray-500 dark:text-black-400/80">Choose your tasks format and set the frequency to align with your huddle
             goals.
           </p>
 
@@ -110,11 +110,11 @@
 
         <div class="space-y-2 w-1/2">
           <div class="flex items-center">
-            <label for="task_frequency" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+            <label for="task_frequency" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
               Task Frequency
             </label>
             <Fa v-tippy="'Set how often the huddle will occur, choosing between daily or weekly sessions.'"
-              class="text-gray-400 ml-2" :icon="['fa', 'info-circle']" />
+              class="text-gray-400 ml-2 dark:text-black-400" :icon="['fa', 'info-circle']" />
           </div>
           <div id="task_frequency" class="flex gap-x-4">
             <Radio name="task_frequency" value="daily" v-model="form.task_frequency">
@@ -132,11 +132,11 @@
 
         <div class="space-y-2 w-1/2">
           <div class="flex items-center">
-            <label for="check_in_format" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+            <label for="check_in_format" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
               Check-In Format
             </label>
             <Fa v-tippy="'Select the focus of your huddle: share your Two Word Barometer or highlight your Top Wins.'"
-              class="text-gray-400 ml-2" :icon="['fa', 'info-circle']" />
+              class="text-gray-400 ml-2 dark:text-black-400" :icon="['fa', 'info-circle']" />
           </div>
           <div id="check_in_format" class="flex gap-x-4">
             <Radio name="check_in_format" value="word_barometer" v-model="form.check_in_format">

@@ -11,8 +11,8 @@
       </p>
     </div>
     <div class="text-red-500 mt-1" v-if="isInvalidTimeRange">
-      <p class="text-base">Invalid Time</p>
-      <p class="text-sm">Start time should not be greater than end time.</p>
+      <p class="text-base dark:text-black-400">Invalid Time</p>
+      <p class="text-sm dark:text-black-400">Start time should not be greater than end time.</p>
     </div>
   </div>
 </template>

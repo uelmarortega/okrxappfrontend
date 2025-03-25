@@ -373,7 +373,7 @@ const formattedDateRange = computed(() => {
 
 <style lang="scss" scoped>
 .color-conducted {
-  color: #2d8fff;
+  color: #4D11F6;
 }
 
 .color-inprogress {

@@ -17,7 +17,7 @@
   </div>
 
   <div class="spinner-overlay !z-20" v-if="savingLayout || savingWidgets">
-    <Spinner size="10" />
+    <Spinner color="purple" size="10" />
     <div>
       <h2 class="text-lg font-medium ml-2">Saving...</h2>
     </div>
@@ -470,15 +470,15 @@ onMounted(() => {
       }
 
       .add-widget-panel {
-        border: 1px solid #1560F6 !important;
+        border: 1px solid #4D11F6 !important;
 
         div {
-          color: #1560F6;
+          color: #4D11F6;
         }
 
         button {
           color: #fff !important;
-          background-color: #1560F6;
+          background-color: #4D11F6;
         }
       }
     }

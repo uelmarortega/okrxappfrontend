@@ -115,7 +115,7 @@
 
     <div class="mt-3 text-right">
       <Button :disabled="form.busy || okrx.status === Status.Retired" @click="submit" size="md" variant="primary">
-        <Spinner v-if="form.busy" class="inline-block mr-2" />
+        <Spinner color="purple" v-if="form.busy" class="inline-block mr-2" />
         Save
       </Button>
     </div>

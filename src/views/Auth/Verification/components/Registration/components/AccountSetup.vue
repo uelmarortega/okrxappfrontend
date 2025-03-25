@@ -29,7 +29,7 @@
                 :form="form"
                 :field="'email'"
                 :readonly="true"
-                :addClass="'text-blue-300'"
+                :addClass="'text-indigo-300'"
             ></FormInput>
         </div>
         <div class="px-5 text-start mb-5">
@@ -54,7 +54,7 @@
         </div>
         <div class="text-start px-5 flex items-center mb-5">
             <input class="form-check-input mr-2 rounded-[4px] h-[13px] w-[13px]" type="checkbox" required name="remember" id="remember" v-model="remember">
-            <label class="form-check-label" for="remember">Yes, I agree to <a href="#" class="text-blue-500">Policy</a> and <a href="#" class="text-blue-500">Terms of Use</a></label>
+            <label class="form-check-label" for="remember">Yes, I agree to <a href="#" class="text-indigo-500">Policy</a> and <a href="#" class="text-indigo-500">Terms of Use</a></label>
         </div>
         <div class="px-5">
             <Button type="submit" class="w-full h-9" :disabled="form.busy">

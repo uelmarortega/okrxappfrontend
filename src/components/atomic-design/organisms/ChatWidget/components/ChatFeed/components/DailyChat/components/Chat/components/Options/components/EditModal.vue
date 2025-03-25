@@ -21,7 +21,7 @@
             <button class="mr-5" @click="hide">Cancel</button>
             <Button :disabled="form.busy" @click="submit" variant="primary">
               <div class="flex items-center">
-                <Spinner v-if="form.busy" class="mr-2" />
+                <Spinner color="purple" v-if="form.busy" class="mr-2" />
                 Save
               </div>
             </Button>

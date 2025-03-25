@@ -2,7 +2,7 @@
   <div v-if="okrx" class="mb-2">
     <div class="flex justify-end">
       <div
-        class="relative okrx-type-item bg-blue-100 text-primary text-xs font-semibold px-1 rounded dark:bg-black-800 dark:text-white">
+        class="relative okrx-type-item bg-[#4d11f62e] text-primary text-xs font-semibold px-1 rounded dark:bg-black-800 dark:text-white">
         <OkrxLabel :okrx="okrx" />
       </div>
     </div>

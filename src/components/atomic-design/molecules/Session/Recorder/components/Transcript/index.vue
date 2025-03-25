@@ -46,7 +46,7 @@
     <div class="border border-gray-300 rounded p-4">
       <!-- Spinner for loading effect -->
       <div v-if="loading" class="inset-0 flex items-center justify-center bg-white bg-opacity-50">
-        <Spinner size="10" />
+        <Spinner color="purple" size="10" />
       </div>
 
       <div v-if="!loading && noTranscriptsFound">

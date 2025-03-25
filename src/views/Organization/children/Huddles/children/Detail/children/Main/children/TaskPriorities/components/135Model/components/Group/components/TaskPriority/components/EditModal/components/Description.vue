@@ -5,7 +5,7 @@
       <RickTextEditor  :debounce="1000" v-model="form.description" @change="handleChange" label="Description" class="h-full w-[90%] border">
         <template #prependToolbar>
           <div  class="flex mr-5 items-center" v-if="form.busy">
-            <Spinner class="mr-2" />
+            <Spinner color="purple" class="mr-2" />
             Saving...
           </div>
         </template>

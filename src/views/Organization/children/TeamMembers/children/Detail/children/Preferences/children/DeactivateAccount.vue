@@ -36,7 +36,7 @@
             Deactivate
           </button>
           <button
-            class="text-center text-blue-600 shadow-none text-sm px-4 py-1 border border-blue-500 text-blue-500 hover:bg-blue-500 hover:text-white rounded cursor-pointer"
+            class="text-center text-indigo-600 shadow-none text-sm px-4 py-1 border border-blue-500 text-indigo-500 hover:bg-blue-500 hover:text-white rounded cursor-pointer"
             @click="reactivate"
             v-permission="'Team Members.update-all '"
             v-else

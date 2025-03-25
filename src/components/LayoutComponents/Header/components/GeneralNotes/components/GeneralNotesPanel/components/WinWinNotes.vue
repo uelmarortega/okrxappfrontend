@@ -86,7 +86,7 @@ function goToWinWin(){
     border-radius: 5px;
     padding: 10px;
     border: 1px solid var(--primary);
-    background: #2d8fff42;
+    background: #4d11f62e;
 
     &:hover {
         box-shadow: -2px 0.125rem 0.25rem 0 rgba(58, 59, 69, 0.2) !important;

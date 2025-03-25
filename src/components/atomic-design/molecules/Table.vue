@@ -11,7 +11,7 @@
     </Table>
     <div v-if="!initialLoaded && isLoading" class="flex bg-white border-b dark:bg-black-900 dark:border-b-gray-700">
       <div class="mx-auto p-4">
-        <Spinner size="10" />
+        <Spinner color="purple" size="10" />
       </div>
     </div>
     <div v-else-if="items.length === 0 && !isLoading"

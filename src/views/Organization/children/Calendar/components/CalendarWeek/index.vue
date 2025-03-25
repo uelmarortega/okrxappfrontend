@@ -38,7 +38,7 @@
 
       <div v-if="isLoading" class="absolute w-full h-full left-0 top-0 z-10">
         <div class="absolute-center">
-          <Spinner size="10" />
+          <Spinner color="purple" size="10" />
         </div>
       </div>
     </div>

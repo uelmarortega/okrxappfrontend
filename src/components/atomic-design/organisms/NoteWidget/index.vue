@@ -6,7 +6,7 @@
     autoScroll>
     <template #prependToolbar>
       <div v-if="form.busy" class="flex mr-1 items-center">
-        <Spinner />
+        <Spinner color="purple" />
       </div>
     </template>
     <template #appendToolbar>

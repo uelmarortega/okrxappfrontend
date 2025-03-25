@@ -12,7 +12,7 @@
         <path id="Path_2306" data-name="Path 2306" d="M193.29,375.525H170.17a2.384,2.384,0,1,1,0-4.767H193.29a2.384,2.384,0,1,1,0,4.767Z" transform="translate(-158.252 -370.758)" fill="#f9a671"/>
         <path id="Path_2307" data-name="Path 2307" d="M134.86,382.677a2.252,2.252,0,0,1-2.384-2.384c0-5.959,4.529-9.534,11.918-9.534a2.384,2.384,0,1,1,0,4.767c-7.151,0-7.151,3.575-7.151,4.767A2.251,2.251,0,0,1,134.86,382.677Z" transform="translate(-132.476 -370.759)" fill="#f9a671"/>
       </g>
-      <rect id="Rectangle_2874" data-name="Rectangle 2874" width="12" height="57" rx="2" transform="translate(0 81)" fill="#1560f6"/>
+      <rect id="Rectangle_2874" data-name="Rectangle 2874" width="12" height="57" rx="2" transform="translate(0 81)" fill="#4D11F6"/>
     </g>
   </g>
 </svg>

@@ -192,7 +192,7 @@ export default {
 
                 .vjs-play-progress {
                     height: 4px;
-                    background: rgb(28 100 242 / var(--tw-bg-opacity));
+                    background: #4D11F6;
                     &::before {
                         top: 50%;
                         transform: translateY(-50%) scale(0);

@@ -57,7 +57,7 @@
       </div>
       <div>
         <button v-if="isClicked === false" type="button" @click="isClicked = true"
-          class="border border-blue-600 px-2.5 py-1.5 text-blue-600 rounded-md hover:bg-blue-600 hover:text-white transition ease-in">
+          class="border border-blue-600 px-2.5 py-1.5 text-indigo-600 rounded-md hover:bg-blue-600 hover:text-white transition ease-in">
           <Fa :icon="['fal', 'plus']" />
           Add
         </button>

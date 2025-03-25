@@ -34,7 +34,7 @@
         <div class="ml-auto">
           <Button @click="submit" :disabled="form.busy">
             <div class="flex">
-              <Spinner v-if="form.busy" class="mr-2" />
+              <Spinner color="purple" v-if="form.busy" class="mr-2" />
               Save
             </div>
           </Button>

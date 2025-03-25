@@ -25,8 +25,8 @@
     <div class="p-3 flex">
       <div class="ml-auto">
         <Button :disabled="isDisableSubmitButton" class="bg-white border border-blue-700 " @click="submit">
-          <Spinner v-if="form.busy" class="inline mr-2" />
-          <span class="text-blue-700" :class="{ ' hover:text-white': !isDisableSubmitButton }">
+          <Spinner color="purple" v-if="form.busy" class="inline mr-2" />
+          <span class="text-indigo-700" :class="{ ' hover:text-white': !isDisableSubmitButton }">
             Confirm</span>
         </Button>
       </div>

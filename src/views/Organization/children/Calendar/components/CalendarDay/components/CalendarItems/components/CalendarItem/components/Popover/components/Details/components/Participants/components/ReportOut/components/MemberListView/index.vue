@@ -1,6 +1,6 @@
 <template>
   <div>
-    <ul class="member-list flex">
+    <ul class="member-list flex dark:text-black-400">
       <li v-for="member in visibleMembers" :key="member.user_id">
         <Member class="item" :reporter="member" />
       </li>

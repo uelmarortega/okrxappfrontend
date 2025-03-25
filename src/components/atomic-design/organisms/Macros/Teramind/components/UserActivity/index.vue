@@ -3,7 +3,7 @@
     <div v-if="isLoadingActivity || isLoading" class="animate-pulse p-3 mx-auto flex items-center justify-center">
       <div class="mx-auto p-4">
         <span>
-          <Spinner size="10" class="inline-block mr-2" />
+          <Spinner color="purple" size="10" class="inline-block mr-2" />
         </span>
         Loading...
       </div>

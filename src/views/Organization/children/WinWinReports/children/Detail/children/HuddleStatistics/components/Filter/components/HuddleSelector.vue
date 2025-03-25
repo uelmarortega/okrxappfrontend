@@ -7,7 +7,7 @@
       </div>
     </template>
   </HuddleSearchSelect>
-  <Spinner v-else />
+  <Spinner color="purple" v-else />
 </template>
 <script setup lang="ts">
 // npm dependencies

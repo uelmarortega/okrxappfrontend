@@ -14,7 +14,7 @@
       </div>
       <div v-else class="h-full w-full">
         <div  class="min-h-[50px]">
-          <Spinner class="float-right mr-2" v-if="busy"/>
+          <Spinner color="purple" class="float-right mr-2" v-if="busy"/>
           <Draggable class="relative min-h-[50px] px-2" :list="okrxs" @sorted="handleSorted" :group="'parked-okrx'" handleButtonTop="5px" handle=".handle"
             identifier-field="okrx_id" @added="addToParked" @removed="removedToParked">
             <template v-slot:body="{ item }">

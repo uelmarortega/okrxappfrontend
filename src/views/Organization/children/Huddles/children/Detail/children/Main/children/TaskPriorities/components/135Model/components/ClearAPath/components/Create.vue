@@ -11,7 +11,7 @@
       <TaskSelector class="mt-3" :query="taskSelectorQuery" @selected="handleTaskSelected" />
     </div>
     <div v-else class="text-gray-500 flex">
-      <Spinner class="mr-2" />
+      <Spinner color="purple" class="mr-2" />
       Creating Task...
     </div>
   </div>

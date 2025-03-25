@@ -1,6 +1,6 @@
 <template>
   <button v-tippy="'Start Timer'" :disabled="form.busy" @click="submit" class="focus:ring-4 focus:ring-blue-200 p-2 border-l text-success">
-    <Spinner v-if="form.busy" />
+    <Spinner color="purple" v-if="form.busy" />
     <Fa v-else :icon="['fas', 'play']" />
   </button>
 </template>

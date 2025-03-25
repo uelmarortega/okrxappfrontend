@@ -2,7 +2,7 @@
     <div class="flex items-center">
         <div class="p-1">
             <Fa :id="'notification'" :icon="['fal', 'bell']"
-                class="text-gray-600 cursor-pointer border-none outline-none hover:text-blue-500 dark:hover:text-white dark:text-black-400"
+                class="text-gray-600 cursor-pointer border-none outline-none hover:text-indigo-500 dark:hover:text-white dark:text-black-400"
                 :class="{ 'notification-bell-active': onClick }" @click="notificationShow" v-tippy="'Notifications'" />
         </div>
         <div v-if="notificationStore().meta && notificationStore().unread_notifications_count">

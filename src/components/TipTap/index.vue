@@ -346,7 +346,7 @@ const toggleLink = () => {
   }
 
   a {
-    color: #1560f6 !important;
+    color: #4D11F6 !important;
 
     &:hover {
       text-decoration: underline !important;

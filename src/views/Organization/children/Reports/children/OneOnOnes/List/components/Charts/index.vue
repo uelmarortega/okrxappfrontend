@@ -111,8 +111,8 @@ const chartDataRef = ref<ChartData>({
     },
     {
       label: "Conducted",
-      borderColor: "#2d8fff",
-      backgroundColor: "#2d8fff",
+      borderColor: "#4D11F6",
+      backgroundColor: "#4D11F6",
       data: [],
       borderWidth: 1,
       checked: true,

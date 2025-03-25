@@ -4,7 +4,7 @@
       :task-title="task.title" closeable />
     <div v-if="form.busy" class="flex">
       <div class="mx-auto">
-        <Spinner />
+        <Spinner color="purple" />
       </div>
     </div>
   </div>

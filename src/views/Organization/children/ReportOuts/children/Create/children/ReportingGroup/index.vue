@@ -6,7 +6,7 @@
     </h6>
     <div>
       <button v-if="isClicked === false" type="button" @click="isClicked = true"
-        class="text-sm border border-blue-600 px-2 py-1 text-blue-600 rounded hover:bg-blue-600 hover:text-white transition ease-in duration-75">
+        class="text-sm border border-blue-600 px-2 py-1 text-indigo-600 rounded hover:bg-blue-600 hover:text-white transition ease-in duration-75">
         <Fa :icon="['fal', 'plus']" size="sm" />
         Add
       </button>

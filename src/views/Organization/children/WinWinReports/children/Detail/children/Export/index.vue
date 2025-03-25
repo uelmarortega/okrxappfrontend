@@ -1,7 +1,7 @@
 <template>
   <div v-if="winWinReport.status === 'completed'">
     <div class="spinner-overlay" v-if="winWinReportStore().isExportPdfDownloaded">
-      <Spinner size="10" />
+      <Spinner color="purple" size="10" />
       <div>
         <h2 class="text-lg font-medium ml-2">Exporting...</h2>
       </div>

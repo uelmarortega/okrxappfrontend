@@ -8,7 +8,7 @@
     <ExtendBtn v-else :timer="timer" />
   </div>
   <div v-else>
-    <Spinner />
+    <Spinner color="purple" />
   </div>
 </template>
 <script setup lang="ts">

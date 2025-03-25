@@ -7,7 +7,7 @@
                    {{  huddle.team_name || huddle.name }}  <Fa :icon="['fal', 'pen']"  class="ml-1" @click="editingTeamName = true"/>
                 </span>
                 <div class="flex items-center justify-end" :class="[{'w-1/2': !editingTeamName},{'w-[20px]':editingTeamName}]">
-                    <RouterLink target="_blank" class="text-blue-500 mr-4 cursor-pointer text-sm" :to="{   name: 'huddle.main', params: {huddle_id: props.huddle.huddle_id}}">
+                    <RouterLink target="_blank" class="text-indigo-500 mr-4 cursor-pointer text-sm" :to="{   name: 'huddle.main', params: {huddle_id: props.huddle.huddle_id}}">
                         <Fa :icon="['fal', 'arrow-up-right-from-square']" />
                         Open Huddle
                     </RouterLink>

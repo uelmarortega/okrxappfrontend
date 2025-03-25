@@ -42,11 +42,11 @@ const view = ref('history')
   border-bottom: 2px solid transparent;
 
   &:hover {
-    border-color: #1560F6;
+    border-color: #4D11F6;
   }
 
   &.active {
-    border-bottom: 2px solid #1560F6;
+    border-bottom: 2px solid #4D11F6;
   }
 }
 </style>

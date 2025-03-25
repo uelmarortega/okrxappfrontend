@@ -33,7 +33,7 @@
             </button>
             <Button class="py-[0.5rem]" :disabled="form.busy" @click="submit">
               <div class="flex">
-                <Spinner v-if="form.busy" class="mr-3" />
+                <Spinner color="purple" v-if="form.busy" class="mr-3" />
                 Save
               </div>
             </Button>

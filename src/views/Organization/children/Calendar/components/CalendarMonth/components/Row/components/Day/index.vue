@@ -51,7 +51,7 @@ defineProps({
 
   &.is-today {
     color: white;
-    background: #1560f6;
+    background: #4D11F6;
   }
 }
 </style>

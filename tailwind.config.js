@@ -11,10 +11,10 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        primary: "#1560F6",
-        secondary: "#082F9C",
+        primary: "#4D11F6", // #4D11F6 (eg: text-primary)
+        secondary: "#4d11f62e",
         light: "#f3f4f7",
-        info: "#2D8FFF",
+        info: "#4D11F6",
         success: "#34D188",
         warning: "#FFA953",
         danger: "#FF4E66",
@@ -37,6 +37,22 @@ module.exports = {
           700: "#374151",
           800: "#1f2937",
           900: "#111827",
+        },
+        
+        // We added this shades to override flowbite default color
+        blue: {
+          DEFAULT: '#4D11F6', // #4D11F6 (eg: text-primary)
+          50: '#E6E8FF',
+          100: '#CACDFE',
+          200: '#ABAFF5',
+          300: '#7A81E9',
+          400: '#5A55EB',
+          500: '#4D11F6',
+          600: '#3E11D8',
+          700: '#2F10B1',
+          800: '#1F0782',
+          900: '#160754',
+          950: '#0E0230',
         },
       },
       fontFamily: {

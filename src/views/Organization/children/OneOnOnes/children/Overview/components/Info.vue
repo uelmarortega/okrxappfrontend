@@ -10,7 +10,7 @@
             <div class="text-md font-semibold">Completion Rate</div>
 
             <div v-if="isLoading" class="mt-4">
-              <Spinner size="8" />
+              <Spinner color="purple" size="8" />
             </div>
             <div v-else class="text-5xl font-semibold" :class="`${cssClass}`">{{ completionRate }}%</div>
           </div>
@@ -21,7 +21,7 @@
             </div>
             <div class="md:flex gap-4">
               <div class="flex items-center gap-1">
-                <div class="w-3 h-3 rounded-full bg-[#2d8fff] text-sm" />
+                <div class="w-3 h-3 rounded-full bg-[#4D11F6] text-sm" />
                 <span class="text-sm">Conducted</span>
                 <span class="font-semibold">{{ data.conducted_sessions_count }}</span>
               </div>
@@ -130,7 +130,7 @@ const chartData = computed<any>(() => {
   var cData = {
     datasets: [
       {
-        backgroundColor: ['#2d8fff', '#ff4e66', '#d8dbe2'],
+        backgroundColor: ['#4D11F6', '#ff4e66', '#d8dbe2'],
         data: [data.value.conducted_sessions_count, data.value.missed_sessions_count, data.value.pending_sessions_count]
       }
     ]

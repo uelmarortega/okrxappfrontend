@@ -1,6 +1,6 @@
 <template>
   <select id="times" name="select"
-    class="h-[calc(1.5em+0.75rem+2px)] py-[0.375rem] pl-[0.75rem] !pr-[1.74rem] font-normal leading-normal bg-white border text-gray-900 text-base rounded-[0.35rem] no-focus no-focus-visible select-icon dark:text-white dark:!bg-black-600">
+    class="h-[calc(1.5em+0.75rem+2px)] py-[0.375rem] pl-[0.75rem] !pr-[1.74rem] font-normal leading-normal bg-white border text-gray-900 text-base rounded-[0.35rem] no-focus no-focus-visible select-icon dark:text-white dark:!bg-black-600 dark:focus:ring-0">
     <option v-for="(time, index) in meetingTimes" :key="index" :value="time.value" :selected="time.value == selected">
       {{ time.text }}
     </option>

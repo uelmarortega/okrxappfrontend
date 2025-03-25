@@ -228,7 +228,7 @@ const currentOrganization = computed(() => authStore().currentOrganization)
     }
 
     &.router-link-active {
-      color: #1560f6;
+      color: #4D11F6;
       background: #f3f4f7;
     }
 
@@ -268,7 +268,7 @@ const currentOrganization = computed(() => authStore().currentOrganization)
       background: initial;
 
       .image {
-        background: #1560f6;
+        background: #4D11F6;
         box-shadow: 0 0.125rem 0.25rem 0 rgb(58 59 69 / 20%) !important;
       }
     }
