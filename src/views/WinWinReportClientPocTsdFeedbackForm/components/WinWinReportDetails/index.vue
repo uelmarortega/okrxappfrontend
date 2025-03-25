@@ -22,7 +22,7 @@
         </div>
         <div class="flex-1 p-3 border-r">
           <div class="text-gray-500 mb-1">Client:</div>
-          <div class="font-semibold">{{client.name || 'GoTeam Inc.'}}</div>
+          <div class="font-semibold">{{client?.name || 'GoTeam Inc.'}}</div>
         </div>
         <div class="flex-1 p-3">
           <div class="text-gray-500 mb-1">Employment Start Date:</div>
