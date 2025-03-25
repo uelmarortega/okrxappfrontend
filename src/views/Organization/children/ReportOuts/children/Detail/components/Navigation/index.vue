@@ -53,7 +53,7 @@
           <div v-if="isActive" class="w-full h-[2px] bg-primary absolute left-0 bottom-0"></div>
         </a>
       </router-link>
-      <router-link v-if="user" :to="{ name: 'report_outs.kpis' }" custom v-slot="{ route, isActive, href, navigate }">
+      <router-link v-if="canNavigateToKPI" :to="{ name: 'report_outs.kpis' }" custom v-slot="{ route, isActive, href, navigate }">
         <a class="block relative p-3" :href="href" @click="(evt) => {
             navigate(evt)
             macroControl.updateCurrentPage(route.name)
@@ -81,6 +81,7 @@ import { reportOutReporterStore } from '@/stores/report_out/report_out_reporter'
 
 // enums
 import ReportOutReporterType from '@/enum/modules/report_out/ReportOutReporterType'
+import Model from '@/enum/modules/Model'
 
 // common components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
@@ -112,4 +113,7 @@ const department = computed(() =>
 const huddle = computed(() =>
   huddleStore().entries.find((i) => i.huddle_id === reportOutReporter.value?.reporter_id)
 )
+const canNavigateToKPI = computed(() => {
+  return reportOutReporter.value?.reporter_type === Model.Huddle || reportOutReporter.value?.reporter_type === Model.User
+})
 </script>
