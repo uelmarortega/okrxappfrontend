@@ -70,13 +70,18 @@ const abortController = ref<AbortController>()
 const kpis = ref<Okrx[]>([])
 
 // computed
-const currentReportOutReporter = computed(() => reportOutReporterStore().entries.find((i) => i.report_out_reporter_id === sessionStore().meta?.report_out_reporter_id))
+const currentReportOutReporter = computed(() => {
+  return reportOutReporterStore().entries.find((i) => i.report_out_reporter_id === sessionStore().meta?.report_out_reporter_id)
+})
+
 const user = computed(() => {
   if (currentReportOutReporter.value?.reporter_type === Model.User) {
     return userStore().entries.find(i => i.user_id === currentReportOutReporter.value?.reporter_id)
   }
+
   return null
 })
+
 const text = computed(() => {
   if (currentReportOutReporter.value?.reporter_type === Model.Huddle) {
     return 'Team KPIs'
@@ -86,6 +91,7 @@ const text = computed(() => {
     return `${profile?.first_name}'s Individual KPIs`
   }
 })
+
 const isOkrxable = computed(() => {
   return currentReportOutReporter.value?.reporter_type === Model.Huddle || currentReportOutReporter.value?.reporter_type === Model.User
 })
@@ -97,50 +103,46 @@ function handleSorted(data: Okrx[]) {
   })
 }
 
+function getKpis() {
+  isLoaded.value = false
+  let okrxable
+
+  if (abortController.value) {
+    abortController.value.abort()
+  }
+
+  if (currentReportOutReporter.value?.reporter_type === Model.Huddle) {
+    okrxable = {
+      okrxable_type: 'huddle-kpi',
+      okrxable_id: huddleStore().entries.find(i => i.huddle_id === currentReportOutReporter.value?.reporter_id)?.huddle_id
+    }
+  } else {
+    okrxable = {
+      okrxable_type: 'user-kpi',
+      okrxable_id: user.value?.user_id
+    }
+  }
+
+  abortController.value = new AbortController()
+
+  okrxStore().get({
+    params: {
+      ...okrxable,
+      eager_loads: ['kpiDetail', 'okrxEntries', 'okrxWaypoints']
+    },
+    abort_controller: abortController.value
+  })
+    .then((kpi: any) => {
+      kpis.value = kpi.data
+    })
+    .finally(() => isLoaded.value = true)
+}
+
 // watchers
 watch(
   currentReportOutReporter,
-  () => {
-    isLoaded.value = false
-    let okrxable
-
-    if (abortController.value) {
-      abortController.value.abort()
-    }
-
-    if (currentReportOutReporter.value?.reporter_type === Model.Huddle) {
-      okrxable = {
-        okrxable_type: 'huddle-kpi',
-        okrxable_id: huddleStore().entries.find(i => i.huddle_id === currentReportOutReporter.value?.reporter_id)?.huddle_id
-      }
-    } else {
-      okrxable = {
-        okrxable_type: 'user-kpi',
-        okrxable_id: user.value?.user_id
-      }
-    }
-
-    abortController.value = new AbortController()
-
-    okrxStore().get({
-      params: {
-        ...okrxable,
-        eager_loads: ['kpiDetail', 'okrxEntries', 'okrxWaypoints']
-      },
-      abort_controller: abortController.value
-    })
-      .then((kpi: any) => {
-        kpis.value = kpi.data
-      })
-      .finally(() => isLoaded.value = true)
-  }
+  () => getKpis()
 )
-
-onMounted(() => {
-  if (!isOkrxable.value) {
-    router.push({ name: 'report_outs.wins' })
-  }
-})
 
 watch(
   isOkrxable,
@@ -150,4 +152,13 @@ watch(
     }
   }
 )
+
+onMounted(() => {
+  if (!isOkrxable.value) {
+    router.push({ name: 'report_outs.wins' })
+    return
+  }
+
+  getKpis()
+})
 </script>
