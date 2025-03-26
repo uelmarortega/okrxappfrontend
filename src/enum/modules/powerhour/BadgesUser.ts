@@ -1,4 +1,4 @@
-enum Badges {
+enum BadgesUser {
   Master = '/images/powerhour/badges/master.svg',
   Proficient = '/images/powerhour/badges/proficient.svg',
   Distinguished = '/images/powerhour/badges/distinguished.svg',
@@ -8,4 +8,4 @@ enum Badges {
   BadgePlaceHolder = '/images/powerhour/badges/badge_placeholder.svg',
 }
 
-export default Badges
+export default BadgesUser
