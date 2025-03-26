@@ -1,6 +1,6 @@
 <template>
   <div class="calendar-row" :style="{ height: rowHeight + 'px' }">
-    <div class="row-time flex flex-col border-b dark:!border-b-gray-600">
+    <div class="row-time flex flex-col border-b dark:!border-b-gray-600 dark:!border-gray-600">
       <div class="time py-1 dark:text-white">
         {{ time.text }}
       </div>
@@ -35,7 +35,7 @@ defineProps({
     right: 0px;
     height: 100%;
     width: calc(100% + 100px);
-    border-color: #dbdbdb !important;
+    border-color: #dbdbdb ;
   }
 
   .middle-mark {

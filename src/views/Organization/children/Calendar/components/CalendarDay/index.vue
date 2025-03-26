@@ -1,14 +1,14 @@
 <template>
   <div class="grow flex flex-col">
-    <div class="flex bg-white border-b dark:bg-black-700">
-      <div class="border-r w-[150px]"></div>
+    <div class="flex bg-white border-b dark:bg-black-700 dark:border-b-gray-600">
+      <div class="border-r w-[150px] dark:!border-r-gray-600"></div>
       <div class="grow p-2 dark:text-white">{{ currentDay }}</div>
     </div>
 
     <div class="grow relative">
       <PerfectScrollbar id="calendar-scrollbar" class="!absolute h-full w-full">
         <div class="flex items-stretch">
-          <div class="bg-white border-r dark:bg-black-700" style="width: 150px"></div>
+          <div class="bg-white border-r dark:bg-black-700 dark:!border-r-gray-600" style="width: 150px"></div>
           <div class="grow relative" ref="calendarItemsContainer">
             <Row :time="time" :row-height="rowHeight" v-for="time in times" :key="time.value" />
             <CalendarItems :filter="filter" :row-height="rowHeight" :row-width="rowWidth" />
