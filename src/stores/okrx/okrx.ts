@@ -264,12 +264,18 @@ export const okrxStore = defineStore('okrx', () => {
     })
   }
 
-  const isKpi = (okrx_id: number | undefined) => {
-    if (okrx_id == null) {
+  const isKpi = (param: number | Okrx | undefined) => {
+    if (param == null) {
       return false
     }
 
-    const okrx = crud.entries.value.find((okrx: Okrx) => okrx.okrx_id === okrx_id)
+    let okrx = null
+
+    if (typeof param === 'number') {
+      okrx = crud.entries.value.find((okrx: Okrx) => okrx.okrx_id === param)
+    } else if (typeof param === 'object') {
+      okrx = param
+    }
 
     return okrx && ['user-kpi', 'huddle-kpi'].includes(okrx.okrxable_type)
   }
