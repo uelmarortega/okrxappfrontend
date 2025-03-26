@@ -1,23 +1,23 @@
 <template>
   <div>
-    <p class="mb-1">By {{ filterHeader }}</p>
+    <p class="mb-1 dark:text-white">By {{ filterHeader }}</p>
     <Dropdown dontCloseOnContentClick align="right" :width="staticWidth ? '[180px]' : '[220px]'">
       <template #trigger>
         <button type="button"
-          class="px-2 py-[0.5rem] text-[.7rem] text-gray-800 border border-gray-200 bg-white rounded-md"
+          class="px-2 py-[0.5rem] text-[.7rem] text-gray-800 border border-gray-200 bg-white rounded-md dark:bg-black-600 dark:border-gray-600"
           :class="staticWidth ? 'w-[180px]' : 'w-[220px]'">
           <div class="flex justify-between">
-            <div v-if="selectedData" class="filter-long-results">
+            <div v-if="selectedData" class="filter-long-results dark:text-white">
               {{ selectedData }}
             </div>
-            <div v-else class="capitalize">{{ filterDefaultSelection }}</div>
+            <div v-else class="capitalize dark:text-white">{{ filterDefaultSelection }}</div>
 
             <div v-if="selectedData" @click.stop="clearData"
               v-tippy="{ content: `<span>Clear ${filterCode} filter</span>`, placement: 'top' }">
-              <Fa :icon="['fal', 'close']" />
+              <Fa :icon="['fal', 'close']" class="dark:text-black-400" />
             </div>
             <div class="ml-[10px]" v-else>
-              <Fa :icon="['fal', 'chevron-down']" />
+              <Fa :icon="['fal', 'chevron-down']" class="dark:text-black-400" />
             </div>
           </div>
         </button>
@@ -27,10 +27,10 @@
         <div class="pt-2" :class="staticWidth ? 'w-[180px]' : 'w-[220px]'">
           <div class="relative mr-3 pl-3" v-if="!staticData">
             <div class="relative flex">
-              <Input v-model="searchInput" class="text-sm border border-gray-300 rounded-md py-2 px-3 truncate"
+              <Input v-model="searchInput" class="text-sm border border-gray-300 rounded-md py-2 px-3 truncate dark:border-gray-600"
                 :placeholder="`Search ${filterHeader}`" :debounce="500" style="width: 195px" />
               <div class="absolute inset-y-0 right-2 flex items-center">
-                <Fa :icon="['fal', 'search']" class="text-gray-600" />
+                <Fa :icon="['fal', 'search']" class="text-gray-600 dark:text-black-400" />
               </div>
             </div>
           </div>
@@ -38,20 +38,20 @@
 
           <div v-if="filterCode === 'members'">
             <div class="px-3 text-sm text-gray-500  mt-2">
-              <p class="mt-1">Filter (Single Selection)</p>
+              <p class="mt-1 dark:text-black-400">Filter (Single Selection)</p>
             </div>
             <div v-for="(  item, index  ) in memberStatuses  " :key="index">
               <div class="px-3 mt-1" v-tippy="{ content: item.name, placement: 'right' }">
-                <div class="flex">
-                  <input class="border border-gray-400 rounded-sm mr-3" type="checkbox"
+                <div class="flex dark:text-black-400">
+                  <input class="border border-gray-400 rounded-sm mr-3 dark:border-gray-600" type="checkbox"
                     :checked="isStatusSelected(item)" @change="toggleStatusSelection(item)" />
                   {{ item.name }}
                 </div>
               </div>
             </div>
-            <div class="px-3 text-sm text-gray-500  border-t mt-4">
+            <div class="px-3 text-sm text-gray-500  border-t mt-4 dark:border-t-gray-600">
               <!-- @vue-ignore -->
-              <p class="mt-1 capitalize">{{ selectedStatusOptions }} Team Members</p>
+              <p class="mt-1 capitalize dark:text-black-400">{{ selectedStatusOptions }} Team Members</p>
             </div>
           </div>
 
@@ -63,8 +63,8 @@
             </div>
             <div v-for="(  item, index  ) in baseStaticFilter  " :key="index">
               <div class="px-3 mt-1" v-tippy="{ content: item.name, placement: 'right' }">
-                <div class="flex">
-                  <input class="border border-gray-400 rounded-sm mr-3" type="checkbox" :checked="isSelected(item)"
+                <div class="flex dark:text-black-400">
+                  <input class="border border-gray-400 rounded-sm mr-3 dark:border-gray-600" type="checkbox" :checked="isSelected(item)"
                     @change="toggleSelection(item)" />
                   {{ item.name }}
                 </div>
@@ -75,14 +75,14 @@
 
           <!-- other filters -->
           <!-- @vue-ignore -->
-          <InfiniteScroll :store="baseFilter" :query="query" :identifier-field="baseId" class="max-h-[220px] bg-white"
-            :class="{ 'border-t mt-2': filterCode === 'clients' || filterCode === 'departments' || filterCode === 'frequencies' || filterCode === 'coaches' || filterCode === 'facilitators' || filterCode === 'huddles' }"
+          <InfiniteScroll :store="baseFilter" :query="query" :identifier-field="baseId" class="max-h-[220px] bg-white dark:bg-black-600"
+            :class="{ 'border-t mt-2 dark:border-t-gray-600': filterCode === 'clients' || filterCode === 'departments' || filterCode === 'frequencies' || filterCode === 'coaches' || filterCode === 'facilitators' || filterCode === 'huddles' }"
             v-else>
             <template v-slot:body="item">
               <div class="px-3 my-2"
                 v-tippy="{ content: filterCode === 'coaches' || filterCode === 'members' || filterCode === 'facilitators' ? item.profile.full_name : item.name, placement: 'right' }">
-                <div class="flex items-center">
-                  <input class="border border-gray-400 rounded-sm mr-3" type="checkbox" :checked="isSelected(item)"
+                <div class="flex items-center dark:text-black-400">
+                  <input class="border border-gray-400 rounded-sm mr-3 dark:border-gray-600" type="checkbox" :checked="isSelected(item)"
                     @change="toggleSelection(item)" />
                   {{ filterCode == 'coaches' || filterCode === 'members' || filterCode === 'facilitators' || filterCode
                     === 'status' ?

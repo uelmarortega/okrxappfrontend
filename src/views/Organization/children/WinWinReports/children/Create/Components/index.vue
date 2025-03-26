@@ -1,7 +1,7 @@
 <template>
   <div class="">
-    <h6 class="font-normal text-gray-900">Components</h6>
-    <h6 class="font-normal text-gray-600 mb-4">
+    <h6 class="font-normal text-gray-900 dark:text-white">Components</h6>
+    <h6 class="font-normal text-gray-600 mb-4 dark:text-black-400">
       You can customize the information included into this WIN:WIN Agreement for the following
       components
     </h6>
@@ -10,7 +10,7 @@
         <Accordion title="Huddle Statistics"
           description="Get the team member's attendance rate in joining his/her huddles.">
           <div class="space-y-4">
-            <h6 class="font-normal text-gray-700">Select Huddle</h6>
+            <h6 class="font-normal text-gray-700 dark:text-black-400">Select Huddle</h6>
             <div class="flex basis-14 space-x-4">
               <RadioGroup v-model="form.huddle_setting.is_all_huddles_selected" :options="huddleOptions"
                 name="huddle-setting-is_all_huddles_selected" />
@@ -19,12 +19,12 @@
               @selected-item="form.huddle_setting.huddle_id = $event.huddle_id" useSlot>
               <template v-slot:default="item">
                 <div class="block space-y-1">
-                  <p class="text-sm">{{ item.name }}</p>
-                  <p class="text-sm text-gray-500">{{ item.huddle_users.length }} team members</p>
+                  <p class="text-sm dark:text-white">{{ item.name }}</p>
+                  <p class="text-sm text-gray-500 dark:text-black-400">{{ item.huddle_users.length }} team members</p>
                 </div>
               </template>
             </HuddleSearchSelect>
-            <h6 class="font-normal text-gray-700">Date Range</h6>
+            <h6 class="font-normal text-gray-700 dark:text-black-400">Date Range</h6>
             <div class="flex justify-between">
               <div class="flex gap-x-4 gap-y-2 w-1/2 whitespace-nowrap">
                 <RadioGroup v-model="form.huddle_setting.scope" :options="dateRangeOptions" :class="'flex-wrap'"
@@ -33,14 +33,14 @@
               <div class="flex items-center self-end gap-x-2" v-if="form.huddle_setting.scope === 'specific-range'">
                 <DatePicker id="huddle_setting_start_date" :form="form" field="huddle_setting.start_date"
                   format="iii, MMM d, yyyy" :expanded="false" />
-                <Fa :icon="['fal', 'arrow-right']" />
+                <Fa :icon="['fal', 'arrow-right']" class="dark:text-black-400" />
                 <DatePicker id="huddle_setting_end_date" :form="form" field="huddle_setting.end_date"
                   format="iii, MMM d, yyyy" :expanded="false" />
               </div>
               <div class="flex items-center self-end gap-x-2" v-if="form.huddle_setting.scope === 'quarter-range'">
                 <div v-tippy="`Return to a current quarter and year`" class="mr-1" v-if="!isCurrent"
                   @click.stop="setToToday">
-                  <Fa :icon="['fal', 'undo']" />
+                  <Fa :icon="['fal', 'undo']" class="dark:text-black-400"/>
                 </div>
                 <ButtonGroup v-model="selectedQuarterHuddle" :options="quarterOptions" size="sm" />
                 <div class="w-26">
@@ -55,7 +55,7 @@
         <Accordion title="OKRx Scoreboards"
           description="Display the team member's scoreboards progress and overall status.">
           <div class="space-y-4">
-            <h6 class="font-normal text-gray-700">Select Huddle</h6>
+            <h6 class="font-normal text-gray-700 dark:text-black-400">Select Huddle</h6>
             <div class="flex space-x-4">
               <RadioGroup v-model="form.scoreboard_setting.is_all_huddles_selected" :options="huddleOptions"
                 name="okrx-setting-is_all_huddles_selected" />
@@ -64,12 +64,12 @@
               @selected-item="form.scoreboard_setting.huddle_id = $event.huddle_id" useSlot>
               <template v-slot:default="item">
                 <div class="block space-y-1">
-                  <p>{{ item.name }}</p>
-                  <p class="text-sm text-gray-500">{{ item.huddle_users.length }} team members</p>
+                  <p class="text-sm dark:text-white">{{ item.name }}</p>
+                  <p class="text-sm text-gray-500 dark:text-black-400">{{ item.huddle_users.length }} team members</p>
                 </div>
               </template>
             </HuddleSearchSelect>
-            <h6 class="font-normal text-gray-700">Date Range</h6>
+            <h6 class="font-normal text-gray-700 dark:text-black-400">Date Range</h6>
             <div class="flex justify-between">
               <div class="flex flex-wrap gap-2 w-2/5">
                 <RadioGroup v-model="form.scoreboard_setting.scope" :options="dateRangeOptions" :class="'flex-wrap'"
@@ -78,14 +78,14 @@
               <div class="flex items-center self-end gap-x-2" v-if="form.scoreboard_setting.scope === 'specific-range'">
                 <DatePicker id="scoreboard_setting_start_date" :form="form" field="scoreboard_setting.start_date"
                   format="iii, MMM d, yyyy" :expanded="false" />
-                <Fa :icon="['fal', 'arrow-right']" />
+                <Fa :icon="['fal', 'arrow-right']" class="dark:text-black-400"/>
                 <DatePicker id="scoreboard_setting_end_date" :form="form" field="scoreboard_setting.end_date"
                   format="iii, MMM d, yyyy" :expanded="false" />
               </div>
               <div class="flex items-center self-end gap-x-2" v-if="form.scoreboard_setting.scope === 'quarter-range'">
                 <div v-tippy="`Return to a current quarter and year`" class="mr-1" v-if="!isCurrent"
                   @click.stop="setToToday">
-                  <Fa :icon="['fal', 'undo']" />
+                  <Fa :icon="['fal', 'undo']" class="dark:text-black-400" />
                 </div>
                 <ButtonGroup v-model="selectedQuarterScoreboard" :options="quarterOptions" size="sm" />
                 <div class="w-26">
@@ -100,7 +100,7 @@
         <Accordion title="Salary Review"
           description="Pull up the salary history of the team members throughout his/her tenure">
           <div class="space-y-4">
-            <h6 class="font-normal text-gray-700">No Information Yet</h6>
+            <h6 class="font-normal text-gray-700 dark:text-black-400">No Information Yet</h6>
           </div>
         </Accordion>
       </div>
@@ -108,7 +108,7 @@
         <Accordion title="Agenda"
           description="Checklist of call-to-actions to be included in achieving the next goal/objective.">
           <div class="space-y-4">
-            <h6 class="font-normal text-gray-700">Select Format</h6>
+            <h6 class="font-normal text-gray-700 dark:text-black-400">Select Format</h6>
             <div class="flex space-x-4">
               <RadioGroup disabled v-model="form.call_to_action_format" :options="agendaOptions" :class="'flex-wrap'"
                 name="agenda-options" />

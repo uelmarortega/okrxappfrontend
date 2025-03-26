@@ -8,7 +8,7 @@
       </Button>
     </template>
     <template #default>
-      <div class="w-[200px]">
+      <div class="w-[200px] text-sm dark:text-white">
         <list-group-item @click="view">
           <template #prefix>
             <Fa :icon="['fad', 'archive']"></Fa>

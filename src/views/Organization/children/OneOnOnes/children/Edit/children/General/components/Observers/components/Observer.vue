@@ -1,13 +1,13 @@
 <template>
-  <div class="flex items-center justify-between border border-gray-300 px-3 py-2 rounded-md mb-2">
+  <div class="flex items-center justify-between border border-gray-300 px-3 py-2 rounded-md mb-2 dark:border-gray-600">
     <div v-if="user" class="flex items-center gap-x-2">
       <UserAvatar id="retro_user_participant" class="text-base font-semibold !text-gray-500" :size="35"
         :user="user" />
       <div class="flex flex-col">
-        <p class="text-gray-600 font-base leading-normal">
+        <p class="text-gray-600 font-base leading-normal dark:text-white">
           {{ user.profile?.full_name }}
         </p>
-        <p class="text-sm text-gray-500">{{ user.profile?.role }}</p>
+        <p class="text-sm text-gray-500 dark:text-black-400">{{ user.profile?.role }}</p>
       </div>
     </div>
     <div class="cursor-pointer">

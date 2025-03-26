@@ -3,11 +3,11 @@
   <div class="grid grid-cols-12">
     <div class="w-full col-span-4">
 
-      <div class="border rounded p-3 m-4 px-4 bg-white">
+      <div class="border rounded p-3 m-4 px-4 bg-white dark:bg-black-700 dark:border-gray-600">
         <div class="md:flex items-center justify-between">
           <div class="progress-row md:pl-5 sm:mb-2">
-            <div class="text-md font-semibold">All Time</div>
-            <div class="text-md font-semibold">Completion Rate</div>
+            <div class="text-md font-semibold dark:text-black-400">All Time</div>
+            <div class="text-md font-semibold dark:text-black-400">Completion Rate</div>
 
             <div v-if="isLoading" class="mt-4">
               <Spinner color="purple" size="8" />
@@ -22,17 +22,17 @@
             <div class="md:flex gap-4">
               <div class="flex items-center gap-1">
                 <div class="w-3 h-3 rounded-full bg-[#4D11F6] text-sm" />
-                <span class="text-sm">Conducted</span>
+                <span class="text-sm dark:text-black-400">Conducted</span>
                 <span class="font-semibold">{{ data.conducted_sessions_count }}</span>
               </div>
               <div class="flex items-center gap-1">
                 <div class="w-3 h-3 rounded-full bg-[#ff4e66]" />
-                <span class="text-sm">Missed</span>
+                <span class="text-sm dark:text-black-400">Missed</span>
                 <span class="font-semibold">{{ data.missed_sessions_count }}</span>
               </div>
               <div class="flex items-center gap-1">
                 <div class="w-3 h-3 rounded-full bg-gray-300" />
-                <span class="text-sm">Pending</span>
+                <span class="text-sm dark:text-black-400">Pending</span>
                 <span class="font-semibold">{{ data.pending_sessions_count }}</span>
               </div>
             </div>
@@ -42,29 +42,29 @@
       </div>
     </div>
     <div class="w-full col-span-8">
-      <div class="border rounded p-6 m-4 px-5 ml-0 text-right bg-white">
+      <div class="border rounded p-6 m-4 px-5 ml-0 text-right bg-white dark:bg-black-700 dark:border-gray-600">
 
-        <div class="!text-left text-md font-semibold mb-5 mt-1">Meeting Details</div>
+        <div class="!text-left text-md font-semibold mb-5 mt-1 dark:text-black-400">Meeting Details</div>
 
         <div class="md:grid grid-cols-4 gap-4 mb-1">
           <div class="col text-left sm:mb-2">
-            <div class="text-base text-gray-500 mb-2">Leader</div>
+            <div class="text-base text-gray-500 mb-2 dark:text-black-400">Leader</div>
             <OneOnOneParticipants :oneOnOne="oneOnOne" :role="'leader'" />
           </div>
 
           <div class="col text-left sm:mb-2">
-            <div class="text-base text-gray-500 mb-2">Team Member</div>
+            <div class="text-base text-gray-500 mb-2 dark:text-black-400">Team Member</div>
             <OneOnOneParticipants :oneOnOne="oneOnOne" :role="'member'" />
           </div>
 
           <div class="col text-left sm:mb-2">
-            <div class="text-base text-gray-500 mb-2">Schedule</div>
+            <div class="text-base text-gray-500 mb-2 dark:text-black-400">Schedule</div>
             <Frequency isDefaultWeekly :oneOnOne="oneOnOne" />
           </div>
 
           <div class="col text-left sm:mb-2">
-            <div class="text-base text-gray-500 mb-2">Time Slot</div>
-            <p class="whitespace-nowrap" v-if="oneOnOne.schedule">
+            <div class="text-base text-gray-500 mb-2 dark:text-black-400">Time Slot</div>
+            <p class="whitespace-nowrap dark:text-black-400" v-if="oneOnOne.schedule">
               <TimeSchedule :time="oneOnOne.schedule" />
             </p>
           </div>

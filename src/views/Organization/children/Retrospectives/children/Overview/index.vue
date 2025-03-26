@@ -1,7 +1,7 @@
 <template>
   <div v-if="isViewable && retrospective" class="h-full flex flex-col">
-    <div class="border-b bg-white flex items-center">
-      <div class="mr-auto text-lg p-3 font-semibold">
+    <div class="border-b bg-white flex items-center dark:bg-black-900 dark:border-b-gray-800">
+      <div class="mr-auto text-lg p-3 font-semibold dark:text-white">
         {{ retrospective.name }}
       </div>
     </div>

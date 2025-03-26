@@ -1,13 +1,13 @@
 <template>
   <div>
-    <h6 class="font-normal text-gray-900 leading-normal">Reporting Groups</h6>
-    <h6 class="mb-6 font-normal text-gray-600 leading-normal">
+    <h6 class="font-normal text-gray-900 leading-normal dark:text-white">Reporting Groups</h6>
+    <h6 class="mb-6 font-normal text-gray-600 leading-normal dark:text-black-400">
       Select departments, teams or individuals to be included in the reporting.
     </h6>
     <div>
       <button v-if="isClicked === false" type="button" @click="isClicked = true"
-        class="text-sm border border-blue-600 px-2 py-1 text-indigo-600 rounded hover:bg-blue-600 hover:text-white transition ease-in duration-75">
-        <Fa :icon="['fal', 'plus']" size="sm" />
+        class="text-sm border border-blue-600 px-2 py-1 text-indigo-600 rounded hover:bg-blue-600 hover:text-white transition ease-in dark:border-gray-600 dark:text-black-400 dark:hover:text-white dark:hover:border-white">
+        <Fa :icon="['fal', 'plus']" size="sm" class="dark:text-black-400" />
         Add
       </button>
       <div v-if="selected_reporters.length">

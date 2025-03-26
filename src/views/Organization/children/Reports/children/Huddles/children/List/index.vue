@@ -15,45 +15,45 @@
           <Table v-if="!noData" ref="table" :query="query" :ajaxUrl="'huddles/reports'" identifierField="huddle_id"
             @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded" :tableClass="'reports-huddle-table'">
             <template v-slot:header>
-              <tr class="bg-gray-50 text-center th:border-r">
-                <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+              <tr class="bg-gray-50 text-center th:border-r dark:bg-black-700 dark:text-black-400">
+                <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
                   Team Name
                 </th>
-                <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+                <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
                   Objectives/KR1
                 </th>
-                <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base whitespace-nowrap">
+                <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base whitespace-nowrap dark:text-black-400 dark:border-r-gray-700">
                   XFactors
                 </th>
-                <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Attendance</th>
+                <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">Attendance</th>
 
-                <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+                <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
                   Task Priority Completion
                 </th>
-                <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+                <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
                   Task Priorities
                 </th>
-                <th style="width: 110px" class="px-4 py-2 text-gray-700 text-center font-bold text-base">
+                <th style="width: 110px" class="px-4 py-2 text-gray-700 text-center font-bold text-base dark:text-black-400 dark:border-r-gray-700">
                   Huddle Completion
                 </th>
-                <th style="width: 150px" class="px-4 py-2 text-gray-700 text-center font-bold text-base">
+                <th style="width: 150px" class="px-4 py-2 text-gray-700 text-center font-bold text-base dark:text-black-400 dark:border-r-gray-700">
                   Review Score
                 </th>
-                <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center font-bold text-base">
+                <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center font-bold text-base dark:text-black-400 dark:border-r-gray-700">
                   Reviewer
                 </th>
-                <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center font-bold text-base">
+                <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center font-bold text-base dark:text-black-400 dark:border-r-gray-700">
                   Last Review
                 </th>
               </tr>
             </template>
             <template v-slot:body="row">
-              <td class="border-r border-b text-base px-4 py-2 w-[500px]" @click="toggleView(row)">
-                <router-link :to="{ name: 'huddle', params: { huddle_id: row.huddle_id } }">
+              <td class="border-r border-b text-base px-4 py-2 w-[500px] dark:border-b-gray-700 dark:border-r-gray-700" @click="toggleView(row)">
+                <router-link :to="{ name: 'huddle', params: { huddle_id: row.huddle_id } }" class="dark:text-white">
                   <span class="font-medium">{{ row.team_name }}</span>
                 </router-link>
               </td>
-              <td class="border-r border-b text-base" @click="toggleView(row)">
+              <td class="border-r border-b text-base dark:border-b-gray-700 dark:border-r-gray-700" @click="toggleView(row)">
                 <!-- @vue-ignore -->
                 <GoalsProgressLine :label="'Objective/KR1'" :huddle="row"
                   :teamOkrxBrainstorms="row.converted_team_okrxs.filter(i => i.type === 'okr')"
@@ -61,36 +61,36 @@
                   :is-toggle-data="toggleData" :placement="'right'" />
               </td>
 
-              <td class="border-r border-b text-base" @click="toggleView(row)">
+              <td class="border-r border-b text-base dark:border-b-gray-700 dark:border-r-gray-700" @click="toggleView(row)">
                 <!-- @vue-ignore -->
                 <GoalsProgressLine :label="'XFactors'" :huddle="row"
                   :teamOkrxBrainstorms="row.converted_team_okrxs.filter(i => i.type === 'xfactor')"
                   :individualOkrxBrainstorms="row.converted_users_okrxs.filter(i => i.type == 'xfactor')"
                   :is-toggle-data="toggleData" :placement="'right'" />
               </td>
-              <td class="border-r border-b text-base" @click="toggleView(row)">
+              <td class="border-r border-b text-base dark:border-b-gray-700 dark:border-r-gray-700" @click="toggleView(row)">
                 <AttendanceProgressLine :huddle="row" />
               </td>
-              <td class="border-r border-b text-base" @click="toggleView(row)">
+              <td class="border-r border-b text-base dark:border-b-gray-700 dark:border-r-gray-700" @click="toggleView(row)">
                 <TaskPriorityCompletionProgressLine class="my-auto" :huddle="row" />
               </td>
-              <td class="border-r border-b text-base text-center" @click="toggleView(row)">
-                <div class="my-auto">
+              <td class="border-r border-b text-base text-center dark:border-b-gray-700 dark:border-r-gray-700" @click="toggleView(row)">
+                <div class="my-auto dark:text-white">
                   {{ useReadable().makeHumanReadable(row.task_priorities_count) }} <span
-                    class="text-gray-500">Task(s)</span>
+                    class="text-gray-500 dark:text-black-400">Task(s)</span>
                 </div>
               </td>
-              <td class="border-r border-b text-base text-center" @click="toggleView(row)">
+              <td class="border-r border-b text-base text-center dark:border-b-gray-700 dark:border-r-gray-700" @click="toggleView(row)">
                 <HuddleCompletionProgressLine class="my-auto" :huddle="row" />
               </td>
-              <td class="border-r border-b text-base text-center">
+              <td class="border-r border-b text-base text-center dark:border-b-gray-700 dark:border-r-gray-700">
 
               </td>
-              <td class="border-r border-b text-base ">
+              <td class="border-r border-b text-base dark:border-b-gray-700 dark:border-r-gray-700">
 
               </td>
 
-              <td class="border-r border-b text-base ">
+              <td class="border-r border-b text-base dark:border-b-gray-700 dark:border-r-gray-700">
 
               </td>
             </template>
@@ -101,21 +101,21 @@
         </div>
       </PerfectScrollbar>
 
-      <PerfectScrollbar class="right-panel bg-white mt-[4.5rem]" :class="{ 'border border-t mr-7': isShowRightPanel }"
+      <PerfectScrollbar class="right-panel bg-white mt-[4.5rem] dark:bg-black-900" :class="{ 'border border-t mr-7 dark:border-gray-600': isShowRightPanel }"
         :style="`left: ${isShowRightPanel ? mainContentWidth + 'px' : '100%'};`">
         <div class="px-4 py-3">
           <div class="flex header">
             <div class="ml-auto mb-2">
 
               <button @click="closeRightPanel" class="btn" v-tippy="'Close'">
-                <Fa :icon="['fal', 'times']" class=" cursor-pointer" />
+                <Fa :icon="['fal', 'times']" class=" cursor-pointer dark:text-black-400" />
               </button>
             </div>
           </div>
 
           <!-- @vue-ignore -->
           <div v-if="huddleMembers?.length > 0">
-            <div class="mb-2 font-bold text-medium text-center" v-if="currentHuddleData">{{ currentHuddleData.team_name
+            <div class="mb-2 font-bold text-medium text-center dark:text-white" v-if="currentHuddleData">{{ currentHuddleData.team_name
             }}
             </div>
             <Member v-for="member in huddleMembers" :key="member.huddle_user_id" :huddle="currentHuddleData"
@@ -130,7 +130,7 @@
           </div>
 
           <div v-if="!isLoading && huddleMembers?.length == 0 && huddleObservers?.length == 0"
-            class="p-3 text-center text-muted">
+            class="p-3 text-center text-muted dark:text-black-400">
             No Members
           </div>
 

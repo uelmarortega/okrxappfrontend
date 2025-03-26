@@ -71,7 +71,7 @@ function addGoal() {
   border-radius: 4px;
 }
 .custom-style:focus {
-  border-color: #007bff; /* Change the border color when in focus */
+  border-color: #4D11F6; /* Change the border color when in focus */
   box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25); /* Add a shadow when in focus */
 }
 </style>

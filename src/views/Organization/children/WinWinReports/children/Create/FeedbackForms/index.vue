@@ -1,7 +1,7 @@
 <template>
   <div class="">
-    <h6 class="font-normal text-gray-900">Feedback Forms</h6>
-    <h6 class="font-normal text-gray-600 mb-4">
+    <h6 class="font-normal text-gray-900 dark:text-white">Feedback Forms</h6>
+    <h6 class="font-normal text-gray-600 mb-4 dark:text-black-400">
       Please assign the following forms, to be completed before the
       <span class="underline">Review Date</span>
     </h6>

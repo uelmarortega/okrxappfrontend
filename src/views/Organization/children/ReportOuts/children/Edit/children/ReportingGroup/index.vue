@@ -1,7 +1,7 @@
 <template>
   <div>
-    <h6 class="font-normal text-gray-900 leading-normal">Reporting Groups</h6>
-    <h6 class="mb-6 font-normal text-gray-600 leading-normal">
+    <h6 class="font-normal text-gray-900 leading-normal dark:text-white">Reporting Groups</h6>
+    <h6 class="mb-6 font-normal text-gray-600 leading-normal dark:text-black-400">
       Select departments, teams or individuals to be included in the reporting.
     </h6>
     <div>

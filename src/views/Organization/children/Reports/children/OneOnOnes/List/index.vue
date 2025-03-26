@@ -24,12 +24,12 @@
 
       <div class="mb-5">
         <div class="content">
-          <div class="line-nav flex border-b">
+          <div class="line-nav flex border-b dark:border-b-gray-600">
             <div class="nav-item px-3 py-2 cursor-pointer"
-              :class="resultView == 'team-members' ? 'active text-primary border-b-2 border-primary' : 'text-gray-500'"
+              :class="resultView == 'team-members' ? 'active text-primary border-b-2 border-primary dark:text-white dark:border-white' : 'text-gray-500'"
               @click="resultView = 'team-members'">Team Members</div>
             <div class="nav-item px-3 py-2 cursor-pointer"
-              :class="resultView == 'meeting-rooms' ? 'active text-primary border-b-2 border-primary' : 'text-gray-500'"
+              :class="resultView == 'meeting-rooms' ? 'active text-primary border-b-2 border-primary dark:text-white dark:border-white' : 'text-gray-500'"
               @click="resultView = 'meeting-rooms'">Meeting Rooms</div>
           </div>
 
@@ -42,13 +42,13 @@
 
             <div class="pt-0" v-if="resultView == 'meeting-rooms'">
               <div class="flex mb-2 items-center mb-3">
-                <h6 class="font-regular">Meeting Rooms</h6>
+                <h6 class="font-regular dark:text-black-400">Meeting Rooms</h6>
                 <div class="relative flex ml-2">
                   <Input v-model="query.search"
                     class="text-sm border border-gray-300 rounded-md py-2 px-3 focus:ring focus:ring-blue-300 focus:border-blue-300 pr-7"
                     placeholder="Search 1:1 or Name" :debounce="500" style="width: 240px" />
                   <div class="absolute inset-y-0 right-2 flex items-center">
-                    <Fa :icon="['fal', 'search']" class="text-gray-600" />
+                    <Fa :icon="['fal', 'search']" class="text-gray-600 dark:text-black-400" />
                   </div>
                 </div>
 
@@ -57,9 +57,10 @@
                   <ButtonGroup v-model="query.role" :options="roleFilter" size="sm" class="mr-3" />
                   <Select @update:model-value="handleSort" :options="sortFilter" size="sm" hasAppended />
                   <div class="input-group-append">
-                    <Button color="light" class="rounded-none rounded-r-md py-[0.45rem]" @click="switchOrder">
-                      {{ query.order_direction }}
-                    </Button>
+                    <Button color="light" class="rounded-none rounded-r-md py-[0.5rem] dark:!bg-black-600 dark:focus:ring-0"
+                      @click="switchOrder" size="xs">{{
+                      query.order_direction
+                    }}</Button>
                   </div>
 
                   <!-- <div v-tippy="'print table'" @click="print">
@@ -76,65 +77,65 @@
                     @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded" :tableClass="'reports-table'"
                     id="printableTable">
                     <template v-slot:header>
-                      <tr class="bg-gray-50 text-center th:border-r">
-                        <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+                      <tr class="bg-gray-50 text-center th:border-r dark:bg-black-700 dark:text-black-400">
+                        <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
                           Room Name
                         </th>
-                        <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+                        <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
                           Client Name
                         </th>
-                        <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+                        <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
                           Member
                         </th>
-                        <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base whitespace-nowrap">
+                        <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base whitespace-nowrap dark:text-black-400 dark:border-r-gray-700">
                           Leader
                         </th>
-                        <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Frequency</th>
+                        <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">Frequency</th>
 
-                        <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+                        <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
                           Time Slot
                         </th>
-                        <th class="px-4 py-2 text-gray-700 text-center font-bold text-base">
+                        <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
                           Times Conducted
                         </th>
-                        <th class="px-4 py-2 text-gray-700 text-center font-bold text-base">
+                        <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
                           Average Time Display
                         </th>
-                        <th class="px-4 py-2 text-gray-700 text-center font-bold text-base">
+                        <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
                           Meeting Logs
                         </th>
                       </tr>
                     </template>
 
                     <template v-slot:body="row">
-                      <td class="border-r border-b text-base py-2 px-4" @click="toggleView(row)"
-                        :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50' : ''">
-                        <div class="text-primary">{{ row.name }}</div>
+                      <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700" @click="toggleView(row)"
+                        :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50 dark:bg-black-800' : ''">
+                        <div class="text-primary dark:text-white">{{ row.name }}</div>
                       </td>
-                      <td class="border-r border-b text-base py-2 px-4"
-                        :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50' : ''">
+                      <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700"
+                        :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50 dark:bg-black-800' : ''">
                         <ClientName :oneOnOne="row" />
                       </td>
-                      <td class="border-r border-b text-base py-2 px-4" @click="toggleView(row)"
-                        :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50' : ''">
+                      <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700" @click="toggleView(row)"
+                        :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50 dark:bg-black-800' : ''">
                         <OneOnOneParticipants :oneOnOne="row" :role="'member'" />
                       </td>
-                      <td class="border-r border-b text-base py-2 px-4" @click="toggleView(row)"
-                        :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50' : ''">
+                      <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700" @click="toggleView(row)"
+                        :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50 dark:bg-black-800' : ''">
                         <OneOnOneParticipants :oneOnOne="row" :role="'leader'" />
                       </td>
-                      <td class="border-r border-b text-base py-2 px-4" @click="toggleView(row)"
-                        :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50' : ''">
+                      <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700" @click="toggleView(row)"
+                        :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50 dark:bg-black-800' : ''">
                         <Frequency isDefaultWeekly :oneOnOne="row" />
                       </td>
-                      <td class="border-r border-b text-base text-center py-2 px-4" @click="toggleView(row)"
-                        :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50' : ''">
+                      <td class="border-r border-b text-base text-center py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700" @click="toggleView(row)"
+                        :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50 dark:bg-black-800' : ''">
                         <p class="whitespace-nowrap" v-if="row.schedule">
                           <TimeSchedule :time="row.schedule" class="ml-1" />
                         </p>
                       </td>
-                      <td class="border-r border-b text-base text-center py-2 px-4" @click="toggleView(row)"
-                        :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50' : ''">
+                      <td class="border-r border-b text-base text-center py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700" @click="toggleView(row)"
+                        :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50 dark:bg-black-800' : ''">
                         <p v-if="row.completed_one_on_one_sessions_count">
                           {{ row.completed_one_on_one_sessions_count }} time{{
                             row.completed_one_on_one_sessions_count > 1 ? "s" : ""
@@ -142,14 +143,14 @@
                         </p>
                       </td>
 
-                      <td class="border-r border-b text-base text-center py-2 px-4" @click="toggleView(row)"
-                        :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50' : ''">
+                      <td class="border-r border-b text-base text-center py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700" @click="toggleView(row)"
+                        :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50 dark:bg-black-800' : ''">
                         {{ sessionDurationCalculation(row.average_session_duration) }} </td>
 
-                      <td class="border-r border-b text-base text-center py-2 px-4" @click="toggleView(row)"
-                        :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50' : ''">
+                      <td class="border-r border-b text-base text-center py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700" @click="toggleView(row)"
+                        :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50 dark:bg-black-800' : ''">
                         <button @click="toggleView(row)"
-                          class="whitespace-nowrap border px-[0.5rem] py-[0.15rem] rounded text-primary bg-white ml-2 font-medium !text-[12px]">
+                          class="whitespace-nowrap border px-[0.5rem] py-[0.15rem] rounded text-primary bg-white ml-2 font-medium !text-[12px] dark:bg-black-600 dark:border-gray-600 dark:text-white">
                           View
                           <Fa class="ml-2" :icon="['fal', 'arrow-right']" />
                         </button>
@@ -168,65 +169,65 @@
                   @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded" :tableClass="'reports-table'"
                   id="printableTable">
                   <template v-slot:header>
-                    <tr class="bg-gray-50 text-center th:border-r">
-                      <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+                    <tr class="bg-gray-50 text-center th:border-r dark:bg-black-700 dark:text-black-400">
+                      <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
                         Room Name
                       </th>
-                      <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+                      <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
                         Client Name
                       </th>
-                      <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+                      <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
                         Member
                       </th>
-                      <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base whitespace-nowrap">
+                      <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base whitespace-nowrap dark:text-black-400 dark:border-r-gray-700">
                         Leader
                       </th>
-                      <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Frequency</th>
+                      <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">Frequency</th>
 
-                      <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+                      <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
                         Time Slot
                       </th>
-                      <th class="px-4 py-2 text-gray-700 text-center font-bold text-base">
+                      <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
                         Times Conducted
                       </th>
-                      <th class="px-4 py-2 text-gray-700 text-center font-bold text-base">
+                      <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
                         Average Time Display
                       </th>
-                      <th class="px-4 py-2 text-gray-700 text-center font-bold text-base">
+                      <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
                         Meeting Logs
                       </th>
                     </tr>
                   </template>
 
                   <template v-slot:body="row">
-                    <td class="border-r border-b text-base py-2 px-4" @click="toggleView(row)"
-                      :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50' : ''">
-                      <div class="text-primary">{{ row.name }}</div>
+                    <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700" @click="toggleView(row)"
+                      :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50 dark:bg-black-800' : ''">
+                      <div class="text-primary dark:text-white">{{ row.name }}</div>
                     </td>
-                    <td class="border-r border-b text-base py-2 px-4"
-                      :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50' : ''">
+                    <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700"
+                      :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50 dark:bg-black-800' : ''">
                       <ClientName :oneOnOne="row" />
                     </td>
-                    <td class="border-r border-b text-base py-2 px-4" @click="toggleView(row)"
-                      :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50' : ''">
+                    <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700" @click="toggleView(row)"
+                      :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50 dark:bg-black-800' : ''">
                       <OneOnOneParticipants :oneOnOne="row" :role="'member'" />
                     </td>
-                    <td class="border-r border-b text-base py-2 px-4" @click="toggleView(row)"
-                      :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50' : ''">
+                    <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700" @click="toggleView(row)"
+                      :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50 dark:bg-black-800' : ''">
                       <OneOnOneParticipants :oneOnOne="row" :role="'leader'" />
                     </td>
-                    <td class="border-r border-b text-base py-2 px-4" @click="toggleView(row)"
-                      :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50' : ''">
+                    <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700" @click="toggleView(row)"
+                      :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50 dark:bg-black-800' : ''">
                       <Frequency isDefaultWeekly :oneOnOne="row" />
                     </td>
-                    <td class="border-r border-b text-base text-center py-2 px-4" @click="toggleView(row)"
-                      :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50' : ''">
+                    <td class="border-r border-b text-base text-center py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700" @click="toggleView(row)"
+                      :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50 dark:bg-black-800' : ''">
                       <p class="whitespace-nowrap" v-if="row.schedule">
                         <TimeSchedule :time="row.schedule" class="ml-1" />
                       </p>
                     </td>
-                    <td class="border-r border-b text-base text-center py-2 px-4" @click="toggleView(row)"
-                      :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50' : ''">
+                    <td class="border-r border-b text-base text-center py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700" @click="toggleView(row)"
+                      :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50 dark:bg-black-800' : ''">
                       <p v-if="row.completed_one_on_one_sessions_count">
                         {{ row.completed_one_on_one_sessions_count }} time{{
                           row.completed_one_on_one_sessions_count > 1 ? "s" : ""
@@ -234,14 +235,14 @@
                       </p>
                     </td>
 
-                    <td class="border-r border-b text-base text-center py-2 px-4" @click="toggleView(row)"
-                      :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50' : ''">
+                    <td class="border-r border-b text-base text-center py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700" @click="toggleView(row)"
+                      :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50 dark:bg-black-800' : ''">
                       {{ sessionDurationCalculation(row.average_session_duration) }} </td>
 
-                    <td class="border-r border-b text-base text-center py-2 px-4" @click="toggleView(row)"
-                      :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50' : ''">
+                    <td class="border-r border-b text-base text-center py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700" @click="toggleView(row)"
+                      :class="row.one_on_one_id == route?.params?.one_on_one_id ? 'bg-blue-50 dark:bg-black-800' : ''">
                       <button @click="toggleView(row)"
-                        class="whitespace-nowrap border px-[0.5rem] py-[0.15rem] rounded text-primary bg-white ml-2 font-medium !text-[12px]">
+                        class="whitespace-nowrap border px-[0.5rem] py-[0.15rem] rounded text-primary bg-white ml-2 font-medium !text-[12px] dark:bg-black-600 dark:border-gray-600 dark:text-white">
                         View
                         <Fa class="ml-2" :icon="['fal', 'arrow-right']" />
                       </button>
@@ -252,7 +253,7 @@
               </PerfectScrollbar>
 
 
-              <PerfectScrollbar class="right-panel bg-white" :class="{ 'border border-t mr-7': isShowRightPanel }"
+              <PerfectScrollbar class="right-panel bg-white dark:bg-black-900" :class="{ 'border border-t mr-7 dark:border-gray-600 dark:border-t-gray-600': isShowRightPanel }"
                 :style="`left: ${isShowRightPanel ? mainContentWidth + 'px' : '100%'};`">
                 <div class="px-4 py-3">
                   <div class="flex header">
@@ -261,11 +262,11 @@
                       <router-link class="text-primary mr-4" v-if="currentOneOnOne"
                         :to="{ name: 'one_on_one.main', params: { one_on_one_id: currentOneOnOne.one_on_one_id } }"
                         v-tippy="'Go To Room'">
-                        <Fa class="text-primary" :icon="['fal', 'arrow-up-right-from-square']" />
+                        <Fa class="text-primary" :icon="['fal', 'arrow-up-right-from-square0']" />
                       </router-link>
 
                       <button @click="closeRightPanel" class="btn" v-tippy="'Close'">
-                        <Fa :icon="['fal', 'times']" class=" cursor-pointer" />
+                        <Fa :icon="['fal', 'times']" class=" cursor-pointer dark:text-black-400" />
                       </button>
                     </div>
                   </div>

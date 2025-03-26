@@ -1,5 +1,5 @@
 <template>
-  <div :class="`${borderClass}`" class="w-[320px]" style="padding: 16px 18px">
+  <div :class="`${borderClass} dark:!border-r-gray-600`" class="w-[320px]" style="padding: 16px 18px">
     <div class="!text-right">
       <div v-if="loading" class="flex justify-end mb-[0.4rem]">
         <Spinner color="purple" size="10" />
@@ -35,10 +35,10 @@
     " />
           </div>
           <!-- @vue-ignore -->
-          <span style="font-size: 13px" class="mr-2" v-if="percentage && activeView != 'all-time' && activeView != 'custom'
+          <span style="font-size: 13px" class="mr-2 dark:text-white" v-if="percentage && activeView != 'all-time' && activeView != 'custom'
     ">
             {{ statsType == "missed" && percentage < 0 ? "-" : "" }} {{ formatPercentage }}</span>
-              <span :class="`text-${valueClass}`" class="font-medium text-[32px]">{{
+              <span :class="`text-${valueClass}`" class="font-medium text-[32px] dark:text-white">{{
     value
   }}</span>
         </div>

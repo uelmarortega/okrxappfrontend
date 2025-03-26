@@ -1,5 +1,5 @@
 <template>
-  <div class="flex p-3 mb-4 bg-white border border-b bg-[#F9FAFC] rounded-md" :style="{ height: `${height}px` }">
+  <div class="flex p-3 mb-4 bg-white border border-b bg-[#F9FAFC] rounded-md dark:border-b-gray-600 dark:border-gray-600 dark:bg-black-700" :style="{ height: `${height}px` }">
     <div class="mb-4 relative" :style="{ flex: 'auto' }">
       <!-- @vue-ignore -->
       <FilterByChart :datasets="chartDataRef.datasets" @toggleChartView="toggleChartType"
@@ -13,13 +13,13 @@
 
       <div class="flex flex-row items-center space-x-20 justify-center animate-pulse" v-else>
         <!-- Bar 1 -->
-        <div class="bg-gray-100 h-[358px] w-[200px]"></div>
+        <div class="bg-gray-100 h-[358px] w-[200px] dark:bg-black-400"></div>
 
         <!-- Bar 2 -->
-        <div class="bg-gray-100 h-[358px] w-[200px]"></div>
+        <div class="bg-gray-100 h-[358px] w-[200px] dark:bg-black-400"></div>
 
         <!-- Bar 3 -->
-        <div class="bg-gray-100 h-[358px] w-[200px]"></div>
+        <div class="bg-gray-100 h-[358px] w-[200px] dark:bg-black-400"></div>
       </div>
     </div>
   </div>
@@ -45,6 +45,9 @@ import 'chartjs-adapter-date-fns'
 
 import { ref, computed, type PropType, onBeforeMount, watch } from 'vue'
 import { format } from 'date-fns'
+
+// store
+import { useThemeStore } from '@/stores/theme/theme';
 
 //relative components
 import FilterByChart from './components/FilterByChart.vue'
@@ -81,6 +84,7 @@ const props = defineProps({
   dateView: String,
 })
 
+const isDark = computed(() => useThemeStore().theme === "dark")
 const chartView = ref('bar');
 const chartLoader = ref(false);
 
@@ -168,6 +172,11 @@ const chartOptions = computed<any>(() => ({
       position: "bottom",
       ticks: {
         beginAtZero: true,
+        color: isDark.value ? 'white' : 'gray'
+      },
+      grid: {
+        display: isDark.value ? true : false,
+        color: isDark.value ? '#787E95' : 'gray'
       },
     },
     y: {
@@ -176,9 +185,11 @@ const chartOptions = computed<any>(() => ({
       ticks: {
         beginAtZero: true,
         stepSize: 10,
+        color: isDark.value ? 'white' : 'gray'
       },
       grid: {
-        display: false,
+        display: isDark.value ? true : false,
+        color: isDark.value ? '#787E95' : 'gray'
       },
     },
   },

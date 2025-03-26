@@ -3,7 +3,7 @@
     <DetailsPopover :day="day" v-if="day.one_on_one_session">
       {{ day.date.getDate() }}
     </DetailsPopover>
-    <div v-else>
+    <div v-else class="dark:text-white">
       {{ day.date.getDate() }}
     </div>
   </div>

@@ -70,7 +70,7 @@
           <div class="flex gap-x-2">
             <DatePicker id="period_start_date" :form="form" field="period_start_date" format="iii, MMM d, yyyy"
               :expanded="false" />
-            <Fa :icon="['fal', 'arrow-right']" class="self-center" />
+            <Fa :icon="['fal', 'arrow-right']" class="self-center dark:text-black-400" />
             <DatePicker id="period_end_date" :form="form" field="period_end_date" format="iii, MMM d, yyyy"
               :expanded="false" />
           </div>
