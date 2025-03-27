@@ -1,7 +1,7 @@
 <template>
   <div class="power-move border border-gray-200 rounded text-sm bg-light point-this">
     <div>
-      <ObjectiveKeyResult ref="ObjectiveKeyResult" :statement="statement" v-if="okrxHistory.type == 'okr'" />
+      <ObjectiveKeyResult ref="ObjectiveKeyResult" :statement="statement" v-if="okrxHistory?.type == 'okr'" />
       <XFactor ref="XFactor" :statement="statement" v-else />
     </div>
   </div>
