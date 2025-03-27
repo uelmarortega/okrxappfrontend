@@ -1,12 +1,12 @@
 <template>
   <Popper ref="popper" trigger="click-to-toggle">
     <template #trigger>
-      <button class="px-2 hover:bg-light text-sm hover:text-gray-900 text-gray-600 rounded dark:text-black-400">
+      <button class="px-2 hover:bg-light text-sm hover:text-gray-900 text-gray-600 rounded dark:text-black-400 dark:hover:text-white dark:hover:bg-black-700">
         <Fa :icon="['fas', 'ellipsis-v']" />
       </button>
     </template>
 
-    <div class="w-[250px] border rounded py-2 dark:border-gray-600">
+    <div class="w-[250px] border rounded py-2 dark:border-gray-600 dark:text-white">
       <list-group-item @click="changeRole(HuddleUserRole.Leader)" v-if="huddleUser.role === HuddleUserRole.Member && hasPermission">
         <template #prefix>
           <Fa :icon="['fal', 'flag']" class="text-success"></Fa>

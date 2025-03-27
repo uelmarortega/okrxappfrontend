@@ -2,7 +2,7 @@
   <div>
     <dropdown text="Bottom" placement="left">
       <template #trigger>
-        <span class="cursor-pointer px-1">
+        <span class="cursor-pointer px-1 dark:text-black-400 dark:hover:text-white">
           <Fa :icon="['fas', 'ellipsis-v']"></Fa>
         </span>
       </template>

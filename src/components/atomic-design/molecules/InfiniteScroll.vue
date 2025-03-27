@@ -19,7 +19,7 @@
       <!-- this can accept a custom slot design for no result -->
       <!-- check scoreboard log activity for future reference -->
       <slot name="noResult">
-        <div class="text-gray-500 p-2">No Result</div> <!-- if no custom slot then use default content -->
+        <div class="text-gray-500 p-2 dark:text-black-400">No Result</div> <!-- if no custom slot then use default content -->
       </slot>
     </div>
   </PerfectScrollbar>

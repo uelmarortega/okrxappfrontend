@@ -1,6 +1,6 @@
 <template>
   <div class="power-move inline-block relative">
-    <div @click="editOkrx" class=" border border-gray-200 rounded text-sm bg-light cursor-pointer ">
+    <div @click="editOkrx" class=" border border-gray-200 rounded text-sm bg-light cursor-pointer dark:border-gray-600 dark:bg-black-600 dark:text-white">
       <ObjectiveKeyResult ref="ObjectiveKeyResult" :statement="fullNamePreview" v-if="okrx?.type == 'okr'" />
       <XFactor ref="XFactor" :statement="fullNamePreview" v-else />
     </div>

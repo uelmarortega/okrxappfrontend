@@ -1,7 +1,7 @@
 <template>
   <Dropdown dontCloseOnContentClick align="left" width="[250px]">
     <template #trigger>
-      <div class="flex border border-gray-300 items-center py-1 px-[8px] hover:bg-gray-300 cursor-pointer">
+      <div class="flex border border-gray-300 items-center py-1 px-[8px] hover:bg-gray-300 cursor-pointer dark:border-gray-600 dark:text-black-400 dark:hover:text-white dark:hover:bg-black-600">
         <Fa :icon="['fad', 'bars-filter']" class="w-[14px] h-[11px]" />
         <div class="text-[11px] h-full">Filter By Ownership</div>
       </div>
@@ -11,7 +11,7 @@
     <template #content>
       <div class="w-[250px]">
         <div v-for="(option, index) in options" :key="index" class="px-2 py-1 "
-          :class="index != options.length - 1 ? 'border-b-[1px]' : ''">
+          :class="index != options.length - 1 ? 'border-b-[1px] dark:border-b-gray-600' : ''">
           <div class="flex text-[14px] gap-2">
             <CheckBox v-model="form.scoreboards_display" :value="option.value" @change="changed()"
               :disabled="form.busy">

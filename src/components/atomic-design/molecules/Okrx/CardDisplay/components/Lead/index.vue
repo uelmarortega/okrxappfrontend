@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="relative">
-      <div class="flex p-2 cursor-pointer" @click="$emit('fullNameClicked')">
+      <div class="flex p-2 cursor-pointer dark:text-white" @click="$emit('fullNameClicked')">
         <div class="w-full"></div>
         <div class="ml-auto" v-tippy="'Finish'">
           <!-- Cumulative Value -->

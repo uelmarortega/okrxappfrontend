@@ -1,6 +1,6 @@
 <template>
   <div>
-    <Button variant="light" @click="open">
+    <Button :variant="isDark ? 'primary' : 'light'" @click="open">
       <Fa :icon="['fal', 'book']" class="mr-2" />
       Team Purpose
     </Button>
@@ -67,6 +67,7 @@ import { userStore } from '@/stores/user';
 import { authStore } from '@/stores/auth';
 import SessionStatus from '@/enum/modules/session/SessionStatus';
 import { videoRoomStore } from '@/stores/video_room/video_room';
+import { useThemeStore } from '@/stores/theme/theme';
 
 const props = defineProps({
   huddle: {
@@ -86,6 +87,7 @@ const form = ref<Form>(new Form({
 // computed
 const broadcaster = computed(() => userStore().entries.find(i => i.user_id === sessionStore().meta?.broadcaster_user_id))
 const session = computed(() => sessionStore().currentSession)
+const isDark = computed(() => useThemeStore().theme === "dark")
 
 // methods
 function edit() {

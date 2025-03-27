@@ -1,5 +1,5 @@
 <template>
-  <div v-if="okrx" class="bg-white border border-gray-300 rounded">
+  <div v-if="okrx" class="bg-white border border-gray-300 rounded dark:border-gray-600 dark:bg-black-600">
     <Okr v-if="okrx.type == 'okr'" :okrxDisplay="okrxDisplay" :okrx="okrx" />
     <XFactor v-else-if="okrx.type == 'xfactor'" :okrxDisplay="okrxDisplay" :okrx="okrx" />
 

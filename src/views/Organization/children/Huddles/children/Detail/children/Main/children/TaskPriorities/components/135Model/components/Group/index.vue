@@ -6,7 +6,7 @@
       </div>
 
       <div class="ml-auto">
-        <button @click="expanded = !expanded" class="rounded-full h-[25px] w-[25px] bg-white border">
+        <button @click="expanded = !expanded" class="rounded-full h-[25px] w-[25px] bg-white border dark:border-gray-600 dark:bg-black-600 dark:text-white">
           <Fa v-if="expanded" :icon="['fal', 'chevron-up']" />
           <Fa v-else :icon="['fal', 'chevron-down']" />
         </button>
