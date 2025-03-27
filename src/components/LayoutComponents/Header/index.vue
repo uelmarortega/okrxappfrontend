@@ -1,9 +1,9 @@
 <template>
   <div
-    class="border-b border-solid h-13 position-relatize z-1000 p-2 pl-4 flex dark:bg-black-800 dark:border-b-gray-800">
+    class="items-center px-4 min-h-[50px] bg-white shadow-[0_5px_16px_-8px_rgba(0,0,0,0.1)] border-b z-10 flex dark:bg-black-800 dark:border-b-gray-800">
     <AppLauncher class="mr-2" />
-    <img src="@/assets/logo/multiplai-okrx-dark-logo.svg" class="mr-5 w-[130px]" v-if="isDark" />
-    <img src="@/assets/logo/multiplai-okrx-logo.svg" class="mr-5 w-[130px]" v-else />
+    <img src="@/assets/logo/multiplai-okrx-dark-logo.svg" class="mr-5 h-[28px]" v-if="isDark" />
+    <img src="@/assets/logo/multiplai-okrx-logo.svg" class="mr-8 h-[28px]" v-else />
     <RecordingIndicator />
     <Transcriber />
 
