@@ -4,8 +4,10 @@
       <slot name="header" />
     </thead>
     <tbody>
-      <tr v-for="row in items" :key="row[identifierField]"
-        class="border-b hover:bg-gray-100 relative dark:hover:bg-black-800 dark:border-b-gray-700">
+      <tr class="border-b hover:bg-gray-100 relative dark:border-b-gray-700 dark:hover:bg-black-800" v-if="isUniqueFirstRow">
+        <slot name="uniqueRow" />
+      </tr>
+      <tr v-for="row in items" :key="row[identifierField]" class="border-b hover:bg-gray-100 relative dark:hover:bg-black-800 dark:border-b-gray-700">
         <slot name="body" v-bind="row" />
       </tr>
     </tbody>
@@ -22,5 +24,6 @@ defineProps({
     type: String,
     default: 'id'
   },
+  isUniqueFirstRow: Boolean
 })
 </script>

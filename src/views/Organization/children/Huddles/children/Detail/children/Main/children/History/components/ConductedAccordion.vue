@@ -19,12 +19,5 @@
 <script setup>
 import { ref } from 'vue'
 
-defineProps({
-  title: {
-    type: String,
-    required: true
-  },
-})
-
 const showContent = ref(true)
 </script>
