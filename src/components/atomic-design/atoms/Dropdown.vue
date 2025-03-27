@@ -1,6 +1,6 @@
 <template>
   <div class="relative">
-    <div @click="open = !open" class="relative flex items-center">
+    <div @click="open = !open" class="relative">
       <slot name="trigger" v-bind="{ show, close }" />
     </div>
 

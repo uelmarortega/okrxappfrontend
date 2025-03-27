@@ -56,7 +56,7 @@ module.exports = {
         },
       },
       fontFamily: {
-        sans: ["Inter"],
+        sans: ["Matter", "Inter"],
       },
       fontWeight: {
         normal: "400",

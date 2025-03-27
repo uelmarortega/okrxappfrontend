@@ -2,23 +2,23 @@
   <div class="p-6">
     <div>
       <div class="text-left">
-        <h1 class="text-gray-900 font-semibold text-lg">Integrations</h1>
-        <p class="text-gray-700 text-base font-medium">Integrate OKRx app into your favorite tools to explode your
+        <h1 class="text-gray-900 font-semibold text-lg dark:text-white">Integrations</h1>
+        <p class="text-gray-700 text-base font-medium dark:text-black-400">Integrate OKRx app into your favorite tools to explode your
           business and team productivity</p>
       </div>
       <div class="mt-4">
         <ul class="list-none space-y-3">
-          <li class="flex items-start justify-start p-5 border border-gray-100/90 bg-gray-100/50 rounded-md"
+          <li class="flex items-start justify-start p-5 border border-gray-100/90 bg-gray-100/50 rounded-md dark:border-gray-600 dark:bg-black-600"
             v-for="(app, index) in apps" :key="index">
             <div>
               <img :src="app.img_src" class="w-11 h-11" />
             </div>
             <div class="flex-col grow mx-4">
               <div>
-                <h1 class="text-gray-900 font-semibold text-md tracking-normal">{{ app.name }}</h1>
+                <h1 class="text-gray-900 font-semibold text-md tracking-normal dark:text-black-400">{{ app.name }}</h1>
               </div>
               <div>
-                <p class="text-gray-700 font-normal tracking-normal">{{ app.description }}</p>
+                <p class="text-gray-700 font-normal tracking-normal dark:text-black-400">{{ app.description }}</p>
               </div>
             </div>
             <div class="flex self-end">

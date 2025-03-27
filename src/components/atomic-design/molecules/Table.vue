@@ -20,7 +20,7 @@
     </div>
     <div class="flex items-center justify-between px-5 py-2 bg-white dark:bg-black-900">
       <p class="text-sm text-gray-600 dark:text-black-400">
-        <span class="text-primary">{{ meta?.total ?? 0 }}</span> found
+        <span class="text-primary dark:text-white">{{ meta?.total ?? 0 }}</span> found
       </p>
       <Pagination v-if="meta" v-model="currentPage" :meta="meta" :showCount="perPage" @select="$evt => fetch($evt)" />
       <!-- <Pagination v-model="currentPage" :total-pages="meta?.last_page" show-icons></Pagination> -->
