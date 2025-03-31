@@ -4,7 +4,7 @@
       width="[400px]">
       <template #trigger>
         <!-- widget options -->
-        <Button class="rounded-md py-[0.4rem] dark:bg-black-600" color="light" size="xs" v-if="!isAddOption">
+        <Button class="rounded-md py-[0.4rem] dark:!bg-black-600 dark:border dark:border-gray-600 dark:focus:ring-0" color="light" size="xs" v-if="!isAddOption">
           <span class="cursor-pointer text-[12px]">
             <Fa :icon="['fal', 'objects-align-top']" class="fa-lg cursor-pointer mr-1" /> <span
               class="text-[12px]">Widget

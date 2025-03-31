@@ -93,7 +93,7 @@
           <td class="border-r border-b text-base py-2 px-4 text-center dark:border-b-gray-700 dark:border-r-gray-700">
             <Attendance :huddle="row" />
           </td>
-          <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700">
+          <td class="border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700">
             <Action :huddle="row" @removed="reload" />
           </td>
         </template>
