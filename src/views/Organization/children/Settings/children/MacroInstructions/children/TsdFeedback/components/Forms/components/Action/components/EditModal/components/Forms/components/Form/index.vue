@@ -1,16 +1,16 @@
 <template>
-  <div class="flex border rounded p-2 bg-white">
+  <div class="flex border rounded p-2 bg-white dark:bg-black-800 dark:border-gray-600 dark:text-white">
     <div class="grow">
       {{ form?.title }}
     </div>
     <div>
-      <button v-tippy="{ content: 'Edit' }" @click="edit" class="px-2 hover:text-primary">
+      <button v-tippy="{ content: 'Edit' }" @click="edit" class="px-2 hover:text-primary dark:text-black-400 dark:hover:text-white">
         <Fa :icon="['fal', 'pen']" />
       </button>
-      <button v-tippy="{ content: 'Duplicate' }" @click="duplicate" class="px-2 hover:text-primary">
+      <button v-tippy="{ content: 'Duplicate' }" @click="duplicate" class="px-2 hover:text-primary dark:text-black-400 dark:hover:text-white">
         <Fa :icon="['fal', 'copy']" />
       </button>
-      <button v-tippy="{ content: 'Remove' }" @click="remove" class="px-3 hover:text-danger">
+      <button v-tippy="{ content: 'Remove' }" @click="remove" class="px-3 hover:text-danger dark:text-black-400 dark:hover:text-white">
         <Fa :icon="['fal', 'trash-alt']" />
       </button>
     </div>

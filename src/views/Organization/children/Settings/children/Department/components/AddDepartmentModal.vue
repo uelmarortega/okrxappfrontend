@@ -1,6 +1,6 @@
 <template>
   <Modal ref="modal" title="">
-    <div class="bg-white dark:bg-black-600 rounded w-[500px]">
+    <div class="bg-white dark:bg-black-700 rounded w-[500px]">
       <div class="flex items-center border-b dark:border-b-gray-600 px-4 py-4">
         <p class="font-semibold text-gray-900 dark:text-white">Add Department</p>
         <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer dark:text-gray-600" @click="hide" />

@@ -4,11 +4,11 @@
     <div class="absolute right-0 bottom-8" v-if="!organization.go_team_id">
       <Dropdown text="right" placement="left" class="!absolute right-2">
         <template #trigger>
-          <button type="button" class="rounded-full bg-black px-2 py-1 ring ring-white">
-            <Fa :icon="['fal', 'camera']" class="text-white"></Fa>
+          <button type="button" class="rounded-full bg-white px-2 py-1 border border-gray-300 dark:bg-black-700 dark:border-gray-600">
+            <Fa :icon="['fal', 'camera']" class="text-gray-600 dark:text-white"></Fa>
           </button>
         </template>
-        <ListGroup class="!w-36 absolute -left-[110px] top-[35px] flex flex-col">
+        <ListGroup class="!w-36 absolute -left-[110px] top-[35px] flex flex-col dark:!bg-black-600">
           <ListGroupItem @click="triggerUpload = true">
             <template #prefix>
               <Fa :icon="['fal', 'upload']"></Fa>

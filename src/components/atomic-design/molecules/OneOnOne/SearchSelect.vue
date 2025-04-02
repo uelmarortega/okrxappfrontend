@@ -4,8 +4,8 @@
       <template #trigger="{ show }">
         <div class="relative" @click="isLoaded = true">
           <div class="relative">
-            <Input v-model="searchInput" class="text-sm border pr-[25px] px-3"
-              :class="[hasAppended ? 'rounded-l-none rounded-r-md' : 'rounded-md', height, form?.errors.has(field) ? 'border-red-500' : 'border-gray-300']"
+            <Input v-model="searchInput" class="text-sm border pr-[25px] px-3 dark:border-gray-600"
+              :class="[hasAppended ? 'rounded-l-none rounded-r-md' : 'rounded-md', height, form?.errors.has(field) ? 'border-red-500' : 'border-gray-300 dark:border-gray-600']"
               :placeholder="`Select ${label}`" :debounce="700" @keydown.enter="show" />
 
             <button v-if="selected" type="button"
@@ -24,8 +24,8 @@
           class="w-full max-h-[200px] top-full">
           <template v-slot:body="item">
             <!-- item -->
-            <div class="flex px-3 py-1 items-center hover:bg-gray-100 cursor-pointer" @click="select(item)">
-              <div class="text-sm font-medium text-gray-900">
+            <div class="flex px-3 py-1 items-center hover:bg-gray-100 cursor-pointer dark:hover:bg-black-700" @click="select(item)">
+              <div class="text-sm font-medium text-gray-900 dark:text-black-400">
                 {{ item.name }}
               </div>
             </div>

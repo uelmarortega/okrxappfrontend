@@ -6,7 +6,7 @@
     </label>
 
     <Input readonly :placeholder="field.placeholder" />
-    <div v-if="field.description" class="text-gray-500 text-sm">
+    <div v-if="field.description" class="text-gray-500 text-sm dark:text-black-400">
       {{ field.description }}
     </div>
   </div>

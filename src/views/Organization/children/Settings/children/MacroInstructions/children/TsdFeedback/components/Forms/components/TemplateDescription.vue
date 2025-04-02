@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="dark:text-black-400">
     {{ storedTsdFeedback?.description }}
   </div>
 </template>

@@ -28,10 +28,10 @@
             {{ row.description }}
           </td>
           <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700">
-            <button @click="edit(row)" class="p-2 hover:text-primary">
+            <button @click="edit(row)" class="p-2 hover:text-primary dark:text-black-400 dark:hover:text-white">
               <Fa :icon="['fal', 'pen']"></Fa>
             </button>
-            <button @click="remove(row)" class="p-2 hover:text-danger">
+            <button @click="remove(row)" class="p-2 hover:text-danger dark:text-black-400 dark:hover:text-white">
               <Fa :icon="['fal', 'trash-alt']"></Fa>
             </button>
           </td>

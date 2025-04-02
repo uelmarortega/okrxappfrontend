@@ -33,21 +33,21 @@
 
     <!-- A grid display of Current Month Usage Cost, Total Tokens Consumed, Total Minutes Transcribed, Overall Usage Cost -->
     <div v-if="statistics" class="grid grid-cols-1 md:grid-cols-4 gap-4 px-6 mb-6">
-      <div class="bg-white border dark:bg-black-400 dark:border-gray-600 rounded-lg shadow-md p-6">
-        <div class="text-lg font-semibold mb-3">Usage Cost</div>
-        <div class="text-2xl font-semibold">
+      <div class="bg-white border dark:bg-black-900 dark:border-gray-600 rounded-lg shadow-md p-6">
+        <div class="text-lg font-semibold mb-3 dark:text-white">Usage Cost</div>
+        <div class="text-2xl font-semibold dark:text-white">
           {{ fm.from(statistics.cost, { symbol: '$' }) }}
         </div>
       </div>
-      <div class="bg-white border dark:bg-black-400 dark:border-gray-600 rounded-lg shadow-md p-6">
-        <div class="text-lg font-semibold mb-3">Total Tokens Consumed</div>
-        <div class="text-2xl font-semibold">
+      <div class="bg-white border dark:bg-black-900 dark:border-gray-600 rounded-lg shadow-md p-6">
+        <div class="text-lg font-semibold mb-3 dark:text-white">Total Tokens Consumed</div>
+        <div class="text-2xl font-semibold dark:text-white">
           {{ useFloat().placeCommas(statistics.tokens) }}
         </div>
       </div>
-      <div class="bg-white border dark:bg-black-400 dark:border-gray-600 rounded-lg shadow-md p-6">
-        <div class="text-lg font-semibold mb-3">Total Transcribed Audio</div>
-        <div class="text-2xl font-semibold">
+      <div class="bg-white border dark:bg-black-900 dark:border-gray-600 rounded-lg shadow-md p-6">
+        <div class="text-lg font-semibold mb-3 dark:text-white">Total Transcribed Audio</div>
+        <div class="text-2xl font-semibold dark:text-white">
           {{
             useDateFormatter().humanReadableTimeStringV2(
               statistics.transcript_audio_duration * 1000,
@@ -61,7 +61,7 @@
       ref="table"
       :ajaxUrl="'ai_usages'"
       identifierField="ai_usage_id"
-      class="border-x-0 text-center"
+      class="border-x-0 text-center dark:bg-black-900"
       tableClass="!bg-transparent"
       :query="queryParams"
     >

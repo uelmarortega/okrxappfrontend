@@ -1,7 +1,7 @@
 <template>
   <PerfectScrollbar v-if="isLoaded" class="p-3 !absolute w-full h-full">
     <div class="flex mb-3">
-      <div class="text-gray-600">Feedback Forms</div>
+      <div class="text-gray-600 dark:text-black-400">Feedback Forms</div>
       <div class="ml-auto">
         <Button @click="add"> + Add Form </Button>
       </div>

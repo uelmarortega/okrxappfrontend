@@ -1,5 +1,5 @@
 <template>
-  <div ref="dropArea" class="flex items-center relative dark:bg-black-600" @drop="handleDrop" @dragover="allowDrop"
+  <div ref="dropArea" class="flex items-center relative dark:bg-black-700" @drop="handleDrop" @dragover="allowDrop"
     @dragleave="isDraggingOver = false" @click="fileInput?.click()">
     <div class="upload-box mx-auto rounded text-center px-3 py-5">
       <div class="flex">
