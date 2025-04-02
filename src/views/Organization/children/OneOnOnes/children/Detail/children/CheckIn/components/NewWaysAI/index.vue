@@ -12,6 +12,8 @@
     </div>
 
     <AddItem @addWay="addWay" />
+
+    <NewWaysAICoaching v-if="isAICoachingShown" :session="session" />
   </div>
 </template>
 
@@ -24,6 +26,7 @@ import Input from '@/components/atomic-design/atoms/Input.vue';
 
 //relative components
 import AddItem from './components/AddItem.vue';
+import NewWaysAICoaching from '../Coaching/NewWaysAICoaching.vue'
 
 //stores
 import { sessionStore } from '@/stores/session/session';
@@ -35,6 +38,9 @@ const props = defineProps({
   session: {
     type: Object as PropType<Session>,
     required: true
+  },
+  isAICoachingShown: {
+    type: Boolean
   }
 });
 
