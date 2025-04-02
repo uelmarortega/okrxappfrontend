@@ -1,11 +1,11 @@
 <template>
   <div v-if="isViewable && oneOnOne" class="h-full flex flex-col">
-    <div class="border-b bg-white flex items-center my-[0.03rem]">
-      <div class="flex-1 flex items-center">
+    <div class="border-b bg-white flex items-center my-[0.03rem] dark:bg-black-900 dark:border-b-gray-800">
+      <div class="flex-1 flex items-center dark:text-white">
         <!-- regular routing -->
         <router-link v-if="route.name !== 'one_on_one.export_preview'" :to="{ name: 'one_on_one.overview' }"
           v-tippy="'Back to 1:1 Overview'"
-          class="whitespace-nowrap rounded text-gray-500 ml-3 font-medium hover:text-gray-900">
+          class="whitespace-nowrap rounded text-gray-500 ml-3 font-medium hover:text-gray-900 dark:text-white">
           <div class="flex items-center space-x-1">
             <Fa :icon="['fal', 'chevron-left']" />
           </div>
@@ -15,7 +15,7 @@
           <a :href="`/organization/${authStore()?.current_organization_uuid}/one-on-ones/${oneOnOne.one_on_one_id
             }/main`">
             <a v-tippy="{ content: '1on1 Room', placement: 'left' }"
-              class="px-2 py-1 active:ring-2 focus:ring-2 rounded ml-3">
+              class="px-2 py-1 active:ring-2 focus:ring-2 rounded ml-3 dark:text-white">
               <Fa :icon="['fal', 'arrow-left']" />
             </a>
           </a>
@@ -36,7 +36,7 @@
           <Popover :reference-props="{ class: 'grow flex-col flex' }" :date="currentDate" :one-on-one="oneOnOne"
             :isLoaded="isLoaded" v-tippy="'View session dates'">
             <!-- @vue-ignore -->
-            <button class="text-lg flex items-center text-primary" @click="expandExport()">
+            <button class="text-lg flex items-center text-primary dark:text-white" @click="expandExport()">
               {{ useDateFormatter().formatDate(oneOnOneStore().currentDate, 'cccc, LLL do, yyyy') }}
             </button>
           </Popover>

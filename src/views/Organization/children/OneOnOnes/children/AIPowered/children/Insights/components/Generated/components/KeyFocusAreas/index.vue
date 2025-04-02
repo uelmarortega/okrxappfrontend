@@ -2,19 +2,19 @@
   <div v-if="focusArea1 && focusArea2" class="exportClass">
     <div class="flex items-center mb-3">
       <div class="mr-auto">
-        <div class="flex items-center font-semibold">
-          <Fa :icon="['fal', 'wand-sparkles']" class="text-primary mr-3 animate-pulse" /> Key Focus Areas
+        <div class="flex items-center font-semibold dark:text-black-400">
+          <Fa :icon="['fal', 'wand-sparkles']" class="text-primary mr-3 animate-pulse dark:text-white" /> Key Focus Areas
         </div>
       </div>
 
       <!-- Edit and Action Buttons -->
       <div v-if="oneOnOneUser">
-        <Button v-if="!isEditing" @click="startEditing" size="xs" color="light" class="rounded-md">
+        <Button v-if="!isEditing" @click="startEditing" size="xs" color="light" class="rounded-md dark:!bg-black-600 dark:focus:ring-0">
           <Fa :icon="['fal', 'pen']" class="mr-1"></Fa> Edit
         </Button>
         <div v-if="isEditing" class="flex space-x-2">
-          <Button @click="cancelEdit" size="xs" color="light" class="rounded-md">Cancel</Button>
-          <Button @click="saveEdit" :disabled="!isChanged" size="xs" color="default" class="rounded-md"> <span
+          <Button @click="cancelEdit" size="xs" color="light" class="rounded-md dark:!bg-black-600 dark:focus:ring-0">Cancel</Button>
+          <Button @click="saveEdit" :disabled="!isChanged" size="xs" color="default" class="rounded-md dark:border dark:!border-gray-600"> <span
               class="inline-flex items-center">
               Save
               <Spinner color="purple" v-if="isSaving" class="ml-1" size="3" />
@@ -30,9 +30,9 @@
         </div>
         <div class="w-full col-span-4">
           <div class="p-6  rounded-lg shadow-md">
-            <p class="text-gray-700 mb-4">
+            <p class="text-gray-700 mb-4 dark:text-black-400">
               Based on your Key Focus Areas you should discuss
-              <Fa :icon="['fa', 'comment-dots']" class="text-primary" />
+              <Fa :icon="['fa', 'comment-dots']" class="text-primary dark:text-white" />
             </p>
 
             <div class="mb-6">
@@ -42,7 +42,7 @@
               <div v-if="isEditing" class="text-base w-full mt-2">
                 <Textarea rows="1" debounce="500" v-model="form.content.focus_area_1.advice" autoResize />
               </div>
-              <p class="text-gray-700 text-base italic mt-2" v-else>
+              <p class="text-gray-700 text-base italic mt-2 dark:text-black-400" v-else>
                 {{ focusArea1?.advice }}
               </p>
             </div>
@@ -54,7 +54,7 @@
               <div v-if="isEditing" class="text-base w-full mt-2">
                 <Textarea rows="1" debounce="500" v-model="form.content.focus_area_2.advice" autoResize />
               </div>
-              <p class="text-gray-700 text-base italic mt-2" v-else>
+              <p class="text-gray-700 text-base italic mt-2 dark:text-black-400" v-else>
                 {{ focusArea2?.advice }}
               </p>
 
@@ -63,7 +63,7 @@
         </div>
       </div>
 
-      <div class="text-base mt-5 p-3">
+      <div class="text-base mt-5 p-3 dark:text-black-400">
         This radar chart highlights your key performance areas from your check in, showing where you're excelling and
         where there's room for improvement.
       </div>
@@ -106,6 +106,7 @@ import AiInsightType from '@/enum/modules/ai/AiInsightType';
 // stores
 import { aiInsightStore } from '@/stores/ai/ai_insight';
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one';
+import { useThemeStore } from '@/stores/theme/theme';
 
 // common components
 import Textarea from '@/components/atomic-design/atoms/Textarea.vue';
@@ -170,7 +171,7 @@ const focusArea2 = computed(() => {
 const isChanged = computed(() => {
   return JSON.stringify(form.value.content) !== JSON.stringify(originalContent.value);
 });
-
+const isDark = computed(() => useThemeStore().theme === "dark")
 
 const chartData = computed<any>(() => {
   var cData = {
@@ -215,7 +216,7 @@ const chartOptions = computed<any>(() => ({
       align: 'end',
       labels: {
         usePointStyle: true,
-        color: '#666666',
+        color: isDark.value ? '#ffffff' : '#666666',
         font: {
           size: 12,
         },
@@ -251,7 +252,7 @@ const chartOptions = computed<any>(() => ({
           size: 14,
           weight: 'semibold',
         },
-        color: '#000',
+        color: isDark.value ? '#ffffff' : '#666666',
       },
     },
   },

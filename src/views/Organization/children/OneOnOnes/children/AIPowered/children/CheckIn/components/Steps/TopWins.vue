@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="text-lg !text-left mb-4">Top WINs since your last 1:1 Meeting</div>
+    <div class="text-lg !text-left mb-4 dark:text-white">Top WINs since your last 1:1 Meeting</div>
 
     <div class="space-y-3 !w-[800px]">
       <Input @input="addTopWin($event.target.value, 1)" size="lg" v-model="wins.first" class="h-[45px] !text-md" />

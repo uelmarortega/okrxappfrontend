@@ -1,13 +1,13 @@
 <template>
   <div>
-    <div class="border-r">
+    <div class="">
       <!-- navigation -->
-      <div class="flex border-b-2">
+      <div class="flex border-b-2 dark:border-gray-600">
         <div>
           <button
             @click="view = 'media-devices'"
-            :class="{ 'text-primary border-b-primary border-b': view == 'media-devices' }"
-            class="rounded-t block text-right w-full p-3"
+            :class="{ 'text-primary border-b-primary border-b dark:border-white dark:text-white': view == 'media-devices' }"
+            class="rounded-t block text-right w-full p-3 dark:text-black-400"
           >
             Media Devices
           </button>
@@ -15,8 +15,8 @@
         <div>
           <button
             @click="view = 'virtual-backgrounds'"
-            :class="{ 'text-primary border-b-primary border-b': view == 'virtual-backgrounds' }"
-            class="rounded-t block text-right w-full p-3"
+            :class="{ 'text-primary border-b-primary border-b dark:border-white dark:text-white': view == 'virtual-backgrounds' }"
+            class="rounded-t block text-right w-full p-3 dark:text-black-400"
           >
             Virtual Background
           </button>

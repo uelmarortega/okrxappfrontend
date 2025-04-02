@@ -2,12 +2,12 @@
   <div class="!w-[800px]">
     <div class="flex gap-3">
       <div class="flex-1 !text-left">
-        <div class="text-lg mb-3 ml-3">Top Challenges</div>
-        <div class="text-[14px] text-gray-500 ml-3">Outline key hurdles impacting your work.</div>
+        <div class="text-lg mb-3 ml-3 dark:text-white">Top Challenges</div>
+        <div class="text-[14px] text-gray-500 ml-3 dark:text-black-400">Outline key hurdles impacting your work.</div>
       </div>
       <div class="flex-1 !text-left">
-        <div class="text-lg mb-3 ml-3">Options and Opportunities</div>
-        <div class="text-[14px] text-gray-500 ml-3">Brainstorm potential pathways and growth opportunities.</div>
+        <div class="text-lg mb-3 ml-3 dark:text-white">Options and Opportunities</div>
+        <div class="text-[14px] text-gray-500 ml-3 dark:text-black-400">Brainstorm potential pathways and growth opportunities.</div>
       </div>
     </div>
 

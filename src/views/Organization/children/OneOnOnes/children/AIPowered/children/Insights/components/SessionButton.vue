@@ -48,16 +48,16 @@
   </div>
 
   <div v-else-if="session.status == SessionStatus.Pending && oneOnOneUser.role == OneOnOneUserRole.Member"
-    class="bg-gray-100 p-3 rounded text-gray-700 border flex">
+    class="bg-gray-100 p-3 rounded text-gray-700 border flex dark:bg-primary dark:border-gray-600 dark:text-white">
     <div class="mr-3 flex items-center">
       Please wait for the leader to start the
       session
     </div>
 
     <div class="flex items-center space-x-0.5">
-      <div class="bg-gray-700 rounded-full h-1 w-1 animate-appear"></div>
-      <div class="bg-gray-700 rounded-full h-1 w-1 animate-appear animation-delay-600"></div>
-      <div class="bg-gray-700 rounded-full h-1 w-1 animate-appear animation-delay-1200"></div>
+      <div class="bg-gray-700 rounded-full h-1 w-1 animate-appear dark:bg-white"></div>
+      <div class="bg-gray-700 rounded-full h-1 w-1 animate-appear animation-delay-600 dark:bg-white"></div>
+      <div class="bg-gray-700 rounded-full h-1 w-1 animate-appear animation-delay-1200 dark:bg-white"></div>
     </div>
   </div>
 </template>

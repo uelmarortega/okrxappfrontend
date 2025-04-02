@@ -1,22 +1,22 @@
 <template>
-  <div :class="{ 'border-b py-5': route.name === 'one_on_one.ai_powered.insights' }">
+  <div :class="{ 'border-b py-5 dark:border-b-gray-600': route.name === 'one_on_one.ai_powered.insights' }">
 
     <div class="flex items-center mb-3">
       <div class="mr-auto">
-        <div class="flex items-center font-semibold">
-          <Fa :icon="['fal', 'wand-sparkles']" class="text-primary mr-3 animate-pulse" /> Non-Violent Communication
+        <div class="flex items-center font-semibold dark:text-black-400">
+          <Fa :icon="['fal', 'wand-sparkles']" class="text-primary mr-3 animate-pulse dark:text-white" /> Non-Violent Communication
           (NVC)
         </div>
       </div>
 
       <!-- Edit and Action Buttons -->
       <div v-if="oneOnOneUser">
-        <Button v-if="!isEditing" @click="startEditing" size="xs" color="light" class="rounded-md">
+        <Button v-if="!isEditing" @click="startEditing" size="xs" color="light" class="rounded-md dark:!bg-black-600 dark:focus:ring-0">
           <Fa :icon="['fal', 'pen']" class="mr-1"></Fa> Edit
         </Button>
         <div v-if="isEditing" class="flex space-x-2">
-          <Button @click="cancelEdit" size="xs" color="light" class="rounded-md">Cancel</Button>
-          <Button @click="saveEdit" :disabled="!isChanged" size="xs" color="default" class="rounded-md"> <span
+          <Button @click="cancelEdit" size="xs" color="light" class="rounded-md dark:!bg-black-600 dark:focus:ring-0">Cancel</Button>
+          <Button @click="saveEdit" :disabled="!isChanged" size="xs" color="default" class="rounded-md dark:border dark:!border-gray-600"> <span
               class="inline-flex items-center">
               Save
               <Spinner color="purple" v-if="isSaving" class="ml-1" size="3" />
@@ -26,7 +26,7 @@
     </div>
 
     <div class="mb-3">
-      <div class="font-bold">
+      <div class="font-bold dark:text-black-400">
         Observation
       </div>
       <div class="text-gray-500 py-1">
@@ -42,7 +42,7 @@
 
     </div>
     <div class="mb-3">
-      <div class="font-bold">
+      <div class="font-bold dark:text-black-400">
         Feeling
       </div>
       <div class="text-gray-500 py-1">
@@ -52,13 +52,13 @@
       <div v-if="isEditing" class="text-base w-full">
         <Textarea rows="1" debounce="500" v-model="form.content.feeling" autoResize />
       </div>
-      <ol class="list-disc pl-10" v-else>
+      <ol class="list-disc pl-10 dark:text-black-400/80" v-else>
         <li class="text-base"> {{ nvcGuid?.feeling }} </li>
       </ol>
 
     </div>
     <div class="mb-3">
-      <div class="font-bold">
+      <div class="font-bold dark:text-black-400">
         Need
       </div>
       <div class="text-gray-500 py-1">
@@ -68,13 +68,13 @@
       <div v-if="isEditing" class="text-base w-full">
         <Textarea rows="1" debounce="500" v-model="form.content.need" autoResize />
       </div>
-      <ol class="list-disc pl-10" v-else>
+      <ol class="list-disc pl-10 dark:text-black-400/80" v-else>
         <li class="text-base"> {{ nvcGuid?.need }} </li>
       </ol>
 
     </div>
     <div class="mb-3">
-      <div class="font-bold">
+      <div class="font-bold dark:text-black-400">
         Request
       </div>
       <div class="text-gray-500 py-1">
@@ -84,7 +84,7 @@
       <div v-if="isEditing" class="text-base w-full">
         <Textarea rows="1" debounce="500" v-model="form.content.request" autoResize />
       </div>
-      <ol class="list-disc pl-10" v-else>
+      <ol class="list-disc pl-10 dark:text-black-400/80" v-else>
         <li class="text-base"> {{ nvcGuid?.request }} </li>
       </ol>
 

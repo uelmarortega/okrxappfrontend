@@ -16,9 +16,9 @@
             <div class="text-center mb-3 text-gray-500">
               <img src="@/assets/images/icons/no-coaching-log.svg" class="w-[37px] mx-auto" />
             </div>
-            <div class="text-center">
+            <div class="text-center dark:text-black-400">
               No Coaching Log Available
-              <div class="text-sm text-gray-500">
+              <div class="text-sm text-gray-500 dark:text-black-400">
                 The coaching log is unavailable because it was not completed during the previous meeting.
               </div>
             </div>
@@ -34,9 +34,9 @@
           <div class="text-center mb-3 text-gray-500">
             <img src="@/assets/images/icons/no-coaching-log.svg" class="w-[37px] mx-auto" />
           </div>
-          <div class="text-center">
+          <div class="text-center dark:text-black-400">
             No Coaching Log Available
-            <div class="text-sm text-gray-500">
+            <div class="text-sm text-gray-500 dark:text-black-400">
               Coaching Log is currently unavailable as this is a newly created 1:1 session.
             </div>
           </div>

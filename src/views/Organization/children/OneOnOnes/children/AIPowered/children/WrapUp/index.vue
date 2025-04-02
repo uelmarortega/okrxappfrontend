@@ -175,7 +175,7 @@
                 :loop="true" :autoplay="true" />
             </div>
             <div>
-              <h2 class="text-lg font-medium animate-pulse">Generating AI Insights...</h2>
+              <h2 class="text-lg font-medium animate-pulse dark:text-white">Generating AI Insights...</h2>
             </div>
           </div>
         </div>

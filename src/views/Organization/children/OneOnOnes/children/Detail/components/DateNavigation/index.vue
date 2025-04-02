@@ -1,7 +1,7 @@
 <template>
   <div class="text-lg flex items-center">
     <div>
-      <button @click="previous" class="px-2 py-1 active:ring-2 focus:ring-2 rounded mr-3">
+      <button @click="previous" class="px-2 py-1 active:ring-2 focus:ring-2 rounded mr-3 dark:text-white">
         <Fa :icon="['fal', 'arrow-left']" />
       </button>
     </div>
@@ -10,7 +10,7 @@
         @loaded-session="$emit('loadedSession')" />
     </div>
     <div>
-      <button @click="next" class="px-2 py-1 active:ring-2 focus:ring-2 rounded ml-3">
+      <button @click="next" class="px-2 py-1 active:ring-2 focus:ring-2 rounded ml-3 dark:text-white">
         <Fa :icon="['fal', 'arrow-right']" />
       </button>
     </div>
