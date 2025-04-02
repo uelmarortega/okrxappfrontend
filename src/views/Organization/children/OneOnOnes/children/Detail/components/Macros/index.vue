@@ -208,7 +208,7 @@ import CoachingInactive from '@/components/atomic-design/atoms/icons/oneOnOne/co
 import RetroStatisticActive from '@/components/atomic-design/atoms/icons/retrospective/statistic-active.vue'
 import RetroStatisticInActive from '@/components/atomic-design/atoms/icons/retrospective/statistic-inactive.vue'
 import Teramind from '@/components/atomic-design/atoms/icons/oneOnOne/teramind.vue'
-import Powerhour from '@/components/atomic-design/atoms/icons/oneOnOne/power-hour.vue'
+import Powerhour from '@/components/atomic-design/atoms/icons/oneOnOne/PowerHour.vue'
 
 // state
 const macroControl = useMacroControl()

@@ -8,7 +8,7 @@
       </div>
       <div class="flex-1">
         <div>
-          Options and Opportunities
+          Opportunities and options for AI to assist
         </div>
       </div>
     </div>

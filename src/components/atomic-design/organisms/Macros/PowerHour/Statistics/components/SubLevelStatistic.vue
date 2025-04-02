@@ -37,7 +37,7 @@ import { computed, type PropType } from 'vue'
 import { Spinner } from 'flowbite-vue'
 
 // enums
-import StatisticLabels from '@/enum/modules/powerhour/statistic_labels'
+import StatisticLabels from '@/enum/modules/powerhour/StatisticLabels'
 
 // types
 import type { Performance } from '@/types/PowerHour/Performance'
