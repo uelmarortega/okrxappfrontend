@@ -1,9 +1,9 @@
 <template>
   <div>
-    <button @click="showEdit" class="p-2 hover:text-primary">
+    <button @click="showEdit" class="p-2 hover:text-primary dark:text-black-400">
       <Fa :icon="['fal', 'pen']"></Fa>
     </button>
-    <button @click="remove" class="p-2 hover:text-danger">
+    <button @click="remove" class="p-2 hover:text-danger dark:text-black-400">
       <Fa :icon="['fal', 'trash-alt']"></Fa>
     </button>
 

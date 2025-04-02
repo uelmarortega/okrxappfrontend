@@ -15,7 +15,7 @@
             </div>
             <div class="flex-col grow mx-4">
               <div>
-                <h1 class="text-gray-900 font-semibold text-md tracking-normal dark:text-black-400">{{ app.name }}</h1>
+                <h1 class="text-gray-900 font-semibold text-md tracking-normal dark:text-white">{{ app.name }}</h1>
               </div>
               <div>
                 <p class="text-gray-700 font-normal tracking-normal dark:text-black-400">{{ app.description }}</p>

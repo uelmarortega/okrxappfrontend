@@ -3,8 +3,8 @@
   <div class="p-4">
     <div class="mb-3 flex">
       <div class="mb-2">
-        <div>Publish</div>
-        <div class="text-sm text-gray-500"> Publish or unpublish this video in HUD Reels. </div>
+        <div class="dark:text-white">Publish</div>
+        <div class="text-sm text-gray-500 dark:text-black-400"> Publish or unpublish this video in HUD Reels. </div>
       </div>
       <div class="ml-auto">
         <Toggle @change="handleChange" v-model="isPublished" />
@@ -13,12 +13,12 @@
 
     <div class="mb-3">
       <div class="mb-2">
-        <div>Schedule</div>
-        <div class="text-sm text-gray-500">Select a date to publish your video.</div>
+        <div class="dark:text-white">Schedule</div>
+        <div class="text-sm text-gray-500 dark:text-black-400">Select a date to publish your video.</div>
       </div>
       <div class="flex gap-4">
-        <Radio v-model="form.schedule" label="Immediately" :value="ReelSchedule.Immediate" class="!w-auto" />
-        <Radio v-model="form.schedule" label="Specific Date" :value="ReelSchedule.SpecificDate" class="!w-auto" />
+        <Radio v-model="form.schedule" label="Immediately" :value="ReelSchedule.Immediate" class="!w-auto dark:text-black-400" />
+        <Radio v-model="form.schedule" label="Specific Date" :value="ReelSchedule.SpecificDate" class="!w-auto dark:text-black-400" />
       </div>
       <div v-if="form.schedule === ReelSchedule.SpecificDate">
         <div class="grid grid-cols-2 gap-4">
