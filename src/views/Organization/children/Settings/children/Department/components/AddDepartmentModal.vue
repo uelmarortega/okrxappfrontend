@@ -1,20 +1,20 @@
 <template>
   <Modal ref="modal" title="">
-    <div class="bg-white rounded w-[500px]">
-      <div class="flex items-center border-b px-4 py-4">
-        <p class="font-semibold text-gray-900">Add Department</p>
-        <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
+    <div class="bg-white dark:bg-black-600 rounded w-[500px]">
+      <div class="flex items-center border-b dark:border-b-gray-600 px-4 py-4">
+        <p class="font-semibold text-gray-900 dark:text-white">Add Department</p>
+        <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer dark:text-gray-600" @click="hide" />
       </div>
 
       <div class="p-4 space-y-2">
         <div>
-          <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+          <label for="name" class="text-[.875rem] dark:text-black-400 leading-normal text-gray-600 font-normal">
             Name
           </label>
           <FormInput id="name" :form="form" placeholder="Enter department name" field="name" />
         </div>
         <div>
-          <label for="description" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+          <label for="description" class="text-[.875rem] dark:text-black-400 leading-normal text-gray-600 font-normal">
             Description
           </label>
           <FormTextarea inputClass="+text-sm" :form="form" field="description"
@@ -23,7 +23,7 @@
       </div>
       <div class="flex pb-4 pr-4">
         <div class="ml-auto space-x-3">
-          <button type="button" class="px-3 py-2 rounded-2xl text-red-700 text-sm" @click="hide">
+          <button type="button" class="px-3 py-2 rounded-2xl text-red-700 dark:text-red-500 text-sm" @click="hide">
             Discard
           </button>
           <button type="button"
