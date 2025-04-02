@@ -20,6 +20,7 @@ export const useThemeStore = defineStore("theme", () => {
       localStorage.removeItem("theme");
       if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
         document.documentElement.classList.add("dark");
+        theme.value = 'dark'
       } else {
         document.documentElement.classList.remove("dark");
       }
