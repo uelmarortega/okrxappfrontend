@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="flex gap-3">
+    <div class="flex gap-3 dark:text-black-400">
       <div class="flex-1">
         <div>
           Top Challenges

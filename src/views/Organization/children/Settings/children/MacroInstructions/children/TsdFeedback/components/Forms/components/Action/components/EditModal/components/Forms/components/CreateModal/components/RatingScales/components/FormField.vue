@@ -3,7 +3,7 @@
     <div class="flex">
       <img class="mx-auto" :src="formField.icon" alt="" />
     </div>
-    <div>
+    <div class="dark:text-black-400">
       {{ formField.name }}
     </div>
   </div>

@@ -17,8 +17,8 @@
         <div class="text-sm text-gray-500 dark:text-black-400">Select a date to publish your video.</div>
       </div>
       <div class="flex gap-4">
-        <Radio v-model="form.schedule" label="Immediately" :value="ReelSchedule.Immediate" class="!w-auto dark:text-black-400" />
-        <Radio v-model="form.schedule" label="Specific Date" :value="ReelSchedule.SpecificDate" class="!w-auto dark:text-black-400" />
+        <Radio v-model="form.schedule" label="Immediately" :value="ReelSchedule.Immediate" class="!w-auto dark:!text-black-400" />
+        <Radio v-model="form.schedule" label="Specific Date" :value="ReelSchedule.SpecificDate" class="!w-auto dark:!text-black-400" />
       </div>
       <div v-if="form.schedule === ReelSchedule.SpecificDate">
         <div class="grid grid-cols-2 gap-4">
@@ -32,9 +32,9 @@
         <div v-if="form.errors.has('scheduled_at')" class="text-sm text-danger">
           {{ form.errors.get('scheduled_at') }}
         </div>
-        <div class="text-sm text-gray-500 mt-3">
+        <div class="text-sm text-gray-500 mt-3 dark:text-black-400">
           The auto broadcast for scheduled Reels has an interval of 15 minutes.
-          <Fa :icon="['fas', 'question-circle']"
+          <Fa :icon="['fas', 'question-circle']" class="dark:text-white"
             v-tippy="'So if you scheduled a Reel to be broadcasted at 7:01 am to 7:14 am , it will be broadcasted at 7:15 am.'" />
           <br />
           With that in mind, if the user refreshes the HUD Reels before the 15 minute interval, the Reel will be visible

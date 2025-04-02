@@ -12,7 +12,7 @@
       <div>
         <div class="space-y-5">
           <div>
-            <h5 class="text-gray-800 dark:text-white text-lg font-bold">Business Information</h5>
+            <div class="text-gray-800 dark:text-black-400 text-md font-bold">Business Information</div>
             <p class="text-base dark:text-black-400 text-gray-700">Business details can only be updated by the owner or authorized team member
             </p>
           </div>
@@ -42,7 +42,7 @@
               <Select id="industry" :options="industriesOption" @change="handleAddIndustry" />
             </div>
           </div>
-          <div class="border border-b-gray-300 mb-5"></div>
+          <div class="border-b border-b-gray-300 mb-5 dark:!border-b-gray-600"></div>
         </div>
 
         <div class="mt-5 space-y-4 w-[50rem]">
@@ -60,7 +60,7 @@
               <CoreValuesList :core-values="coreValues" @select-core-value="openCoreValueModal"
                 @delete-core-value="handleDeleteCoreValue" @sorted="handleSorted" />
             </div>
-            <button type="button" @click="openCoreValueModal" class="flex items-center text-indigo-500 text-base">
+            <button type="button" @click="openCoreValueModal" class="flex items-center text-indigo-500 text-base dark:text-white">
               + Add Values
             </button>
           </div>

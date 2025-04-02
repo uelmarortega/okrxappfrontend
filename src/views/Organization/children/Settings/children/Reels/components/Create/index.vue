@@ -1,6 +1,6 @@
 <template>
   <Modal ref="modal">
-    <div class="w-[1100px] bg-white dark:bg-black-600 rounded flex">
+    <div class="w-[1100px] bg-white dark:bg-black-700 rounded flex">
       <div v-if="file" class="h-full flex grow">
         <div class="flex-1 flex flex-col">
           <div class="flex items-center px-4 py-4">
@@ -11,16 +11,16 @@
           </div>
           <div class="grow relative flex flex-col">
             <div class="border-b dark:border-b-gray-600 flex px-3">
-              <div @click="view = 'details'" :class="view == 'details' ? 'text-primary border-b border-primary' : 'dark:text-black-400'"
+              <div @click="view = 'details'" :class="view == 'details' ? 'text-primary border-b border-primary dark:border-white dark:text-white' : 'dark:text-black-400'"
                 class="cursor-pointer py-2 px-3">
                 Details
               </div>
               <div @click="view = 'visibility'"
-                :class="view == 'visibility' ? 'text-primary border-b border-primary' : 'dark:text-black-400'"
+                :class="view == 'visibility' ? 'text-primary border-b border-primary dark:border-white dark:text-white' : 'dark:text-black-400'"
                 class="cursor-pointer py-2 px-3">
                 Visibility
               </div>
-              <div @click="view = 'display'" :class="view == 'display' ? 'text-primary border-b border-primary' : 'dark:text-black-400'"
+              <div @click="view = 'display'" :class="view == 'display' ? 'text-primary border-b border-primary dark:border-white dark:text-white' : 'dark:text-black-400'"
                 class="cursor-pointer py-2 px-3">
                 Display
               </div>
@@ -37,7 +37,7 @@
               </button>
             </div>
             <div class="ml-auto flex items-center">
-              <div class="text-gray-500 mr-3" v-if="!fileUploaded">
+              <div class="text-gray-500 mr-3 dark:text-black-400" v-if="!fileUploaded">
                 <Spinner color="purple" v-if="form.busy" class="mr-3" />
                 <span v-if="uploadProgress < 100"> {{ uploadProgress }}% - Uploading Video...</span>
                 <span v-else> Processing Video...</span>

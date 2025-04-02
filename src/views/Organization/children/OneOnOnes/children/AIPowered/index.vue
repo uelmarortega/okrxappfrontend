@@ -1,7 +1,7 @@
 <template>
   <div v-if="isViewable && oneOnOne && isLoaded" class="h-full flex flex-grow flex-col">
-    <div class="border-b bg-white flex items-center my-[0.03rem]">
-      <div class="mr-auto text-lg p-3 font-semibold">
+    <div class="border-b bg-white flex items-center my-[0.03rem] dark:bg-black-900 dark:border-b-gray-800">
+      <div class="mr-auto text-lg p-3 font-semibold dark:text-white">
         {{ oneOnOne.name }}
       </div>
 
@@ -9,23 +9,23 @@
         v-if="currentSession?.status == SessionStatus.Pending"
         class="p-3 flex space-x-2 items-center"
       >
-        <div class="text-gray-500">
+        <div class="text-gray-500 font-semibold dark:text-white">
           <!-- timer starts 1hr before the schedule -->
           Meeting starts in:
         </div>
         <Timer :oneOnOne="oneOnOne" />
       </div>
 
-      <div class="ml-auto p-3 pr-5 text-primary font-semibold" v-if="currentSession">
+      <div class="ml-auto p-3 pr-5 text-primary font-semibold dark:text-white" v-if="currentSession">
         {{ useDateFormatter().formatDate(currentSession?.session_date, 'cccc, LLL do, yyyy') }}
       </div>
-      <div class="ml-auto p-3 pr-5 text-primary font-semibold" v-else>
+      <div class="ml-auto p-3 pr-5 text-primary font-semibold dark:text-white" v-else>
         {{ useDateFormatter().formatDate(oneOnOneStore().currentDate, 'cccc, LLL do, yyyy') }}
       </div>
     </div>
 
     <div class="grow p-3">
-      <div class="bg-white shadow-lg rounded-md h-full flex flex-col">
+      <div class="bg-white shadow-lg rounded-md h-full flex flex-col dark:bg-black-700">
         <!-- Dynamic Progress Bar -->
         <div v-if="currentSession && !isInsightsRoute && !isInsightsPostMeetingRoute">
           <div class="w-full bg-blue-200 !rounded-tr-md !rounded-tl-md h-2.5">
@@ -38,9 +38,9 @@
 
           <!-- Step Display -->
           <div class="flex justify-end pr-3 pt-2 !absolute right-3">
-            <div class="text-md text-gray-500">
-              <span class="text-gray-800 font-semibold">{{ currentStep }}</span> of
-              <span class="text-gray-800 font-semibold">{{ totalSteps }}</span>
+            <div class="text-md text-gray-500 dark:text-black-400">
+              <span class="text-gray-800 font-semibold dark:text-white">{{ currentStep }}</span> of
+              <span class="text-gray-800 font-semibold dark:text-white">{{ totalSteps }}</span>
             </div>
           </div>
         </div>

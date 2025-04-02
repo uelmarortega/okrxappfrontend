@@ -1,10 +1,10 @@
 <template>
   <div class="flex items-center" v-if="session && macro_details">
-    <div class="text-gray-400 mr-3 font-semibold">{{ macro_details.macro_name }}</div>
-    <p v-if="timer" class="text-lg" :class="text_color">
+    <div class="text-gray-400 mr-3 font-semibold dark:text-black-400">{{ macro_details.macro_name }}</div>
+    <p v-if="timer" class="text-lg dark:text-white" :class="text_color">
       {{ useTimer().getTimeRunString(timer) }}
     </p>
-    <p v-else class="text-gray-400">
+    <p v-else class="text-gray-400 dark:text-white">
       --:--
     </p>
   </div>

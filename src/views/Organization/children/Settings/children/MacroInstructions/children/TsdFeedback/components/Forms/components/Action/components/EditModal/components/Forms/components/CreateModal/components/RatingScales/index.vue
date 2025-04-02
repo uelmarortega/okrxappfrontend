@@ -1,5 +1,5 @@
 <template>
-  <div class="border-b p-3 text-lg">
+  <div class="border-b p-3 text-lg dark:border-b-gray-600 dark:text-white">
     <span> Select Rating Scales </span>
   </div>
   <div class="relative grow">
@@ -7,8 +7,8 @@
       <div class="p-4">
         <div class="mb-3">
           <div class="mb-3">
-            <div class="text-gray-800">Nominal</div>
-            <div class="text-sm text-gray-500">
+            <div class="text-gray-800 dark:text-white">Nominal</div>
+            <div class="text-sm text-gray-500 dark:text-black-400">
               You are asking a question that will generate nominal data.
             </div>
           </div>
@@ -25,15 +25,15 @@
             identifier-field="type"
           >
             <template v-slot:body="{ item }">
-              <FormField :formField="item" class="mr-2 cursor-grab active:cursor-grabbing" />
+              <FormField :formField="item" class="mr-2 cursor-grab active:cursor-grabbing dark:!bg-black-600 dark:!border dark:!border-gray-600" />
             </template>
           </Draggable>
         </div>
 
         <div class="mb-3">
           <div class="mb-3">
-            <div class="text-gray-800">Binary</div>
-            <div class="text-sm text-gray-500">
+            <div class="text-gray-800 dark:text-white">Binary</div>
+            <div class="text-sm text-gray-500 dark:text-black-400">
               Binary data is always an either or answer, with the most common example being yes or
               no.
             </div>
@@ -51,15 +51,15 @@
             identifier-field="type"
           >
             <template v-slot:body="{ item }">
-              <FormField :formField="item" class="mr-2 cursor-grab active:cursor-grabbing" />
+              <FormField :formField="item" class="mr-2 cursor-grab active:cursor-grabbing dark:!bg-black-600 dark:!border dark:!border-gray-600" />
             </template>
           </Draggable>
         </div>
 
         <div class="mb-3">
           <div class="mb-3">
-            <div class="text-gray-800">Ordinal</div>
-            <div class="text-sm text-gray-500">
+            <div class="text-gray-800 dark:text-white">Ordinal</div>
+            <div class="text-sm text-gray-500 dark:text-black-400">
               Ordinal data is collected when we ask rating scale questions.
             </div>
           </div>
@@ -76,7 +76,7 @@
             identifier-field="type"
           >
             <template v-slot:body="{ item }">
-              <FormField :formField="item" class="mr-2 cursor-grab active:cursor-grabbing" />
+              <FormField :formField="item" class="mr-2 cursor-grab active:cursor-grabbing dark:!bg-black-600 dark:!border dark:!border-gray-600" />
             </template>
           </Draggable>
         </div>

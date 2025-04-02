@@ -1,9 +1,9 @@
 <template>
   <div>
-    <button v-if="isEditable" @click="showEdit" class="p-2 hover:text-primary">
+    <button v-if="isEditable" @click="showEdit" class="p-2 hover:text-primary dark:text-black-400 dark:hover:text-white">
       <Fa :icon="['fal', 'pen']"></Fa>
     </button>
-    <button v-if="isDeleteAble" @click="remove" class="p-2 hover:text-danger">
+    <button v-if="isDeleteAble" @click="remove" class="p-2 hover:text-danger dark:text-black-400 dark:hover:text-white">
       <Fa :icon="['fal', 'trash-alt']"></Fa>
     </button>
 

@@ -1,10 +1,10 @@
 <template>
   <Modal ref="modal">
-    <div class="w-[1100px] bg-white rounded flex">
+    <div class="w-[1100px] bg-white rounded flex dark:bg-black-700">
       <div v-if="framework && isLoaded" class="h-full flex grow">
         <div class="flex-1 flex flex-col">
           <div class="flex items-center px-4 py-4">
-            <p class="font-bold">
+            <p class="font-bold dark:text-white">
               Edit Framework
             </p>
             <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
@@ -12,7 +12,7 @@
           <div class="grow relative flex flex-col">
             <Details :form="form" :file="file" :oneOnOnes="oneOnOnes" />
           </div>
-          <div class="flex p-3 border-t">
+          <div class="flex p-3 border-t dark:border-t-gray-600">
             <div>
               <button @click="hide" class="p-2 text-gray-500">
                 Cancel

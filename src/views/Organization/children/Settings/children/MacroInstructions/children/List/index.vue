@@ -23,7 +23,7 @@
             v-slot="{ href, navigate }"
             :to="{ name: 'settings.macro_instructions.tsd_feedback' }"
           >
-            <Button :href="href" @click="navigate" size="sm" color="light"> Manage </Button>
+            <Button :href="href" @click="navigate" size="sm" color="light" class="dark:!bg-black-600 dark:focus:ring-0"> Manage </Button>
           </RouterLink>
         </div>
       </div>

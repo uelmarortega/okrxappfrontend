@@ -1,6 +1,6 @@
 <template>
   <Modal ref="modal">
-    <div class="w-[1100px] bg-white dark:bg-black-600 rounded flex">
+    <div class="w-[1100px] bg-white dark:bg-black-700 rounded flex">
       <div v-if="file" class="h-full flex grow">
         <div class="flex-1 flex flex-col">
           <div class="flex items-center px-4 py-4 border-b dark:border-b-gray-600">
@@ -39,7 +39,7 @@
       </div>
       <div v-show="!file" class="grow rounded">
         <div class="flex flex-col h-full">
-          <div class="flex rounded-t items-center px-4 py-4 border-b dark:bg-black-600 dark:border-b-gray-600">
+          <div class="flex rounded-t items-center px-4 py-4 border-b dark:bg-black-700 dark:border-b-gray-600">
             <p class="font-bold dark:text-white">
               Upload Framework
             </p>

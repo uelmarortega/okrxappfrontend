@@ -19,7 +19,7 @@
       <div class="mb-2 dark:text-black-400">
         Duration
       </div>
-      <div class="bg-secondary inline-block px-2 py-1 text-white rounded">
+      <div class="bg-primary inline-block px-2 py-1 text-white rounded dark:bg-black-800">
         {{ useFile().getHumanReadableDuration(form.file_details.duration) }}
       </div>
     </div>
@@ -28,7 +28,7 @@
       <div class="mb-2 dark:text-black-400">
         Size
       </div>
-      <div class="bg-gray-300 inline-block px-2 py-1 rounded text-gray-600">
+      <div class="bg-gray-300 inline-block px-2 py-1 rounded text-gray-600 dark:text-white dark:bg-black-800">
         {{ useFile().getHumanReadableFileSize(file.size) }}
       </div>
     </div>
@@ -37,7 +37,7 @@
       <div class="mb-2 dark:text-black-400">
         Format
       </div>
-      <div class="bg-gray-300 inline-block px-2 py-1 rounded text-gray-600">
+      <div class="bg-gray-300 inline-block px-2 py-1 rounded text-gray-600 dark:text-white dark:bg-black-800">
         mp4
       </div>
     </div>

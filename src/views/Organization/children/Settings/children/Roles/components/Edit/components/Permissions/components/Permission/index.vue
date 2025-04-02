@@ -8,7 +8,7 @@
         <div class="font-semibold dark:text-white">
           {{ permission.name }}
         </div>
-        <div v-if="permission.description" class="text-gray-500 text-sm dark:text-gray-400">
+        <div v-if="permission.description" class="text-gray-500 text-sm dark:text-black-400">
           {{ permission.description }}
         </div>
       </div>

@@ -5,7 +5,7 @@
   >
     <div class="container" v-if="session">
       <div class="mb-5 flex">
-        <div class="flex flex-col">
+        <div class="flex flex-col dark:text-white">
           <div
             :class="
               route.name == 'one_on_one.ai_powered.insights' ? 'text-md' : 'text-lg font-semibold'
@@ -20,7 +20,7 @@
       </div>
 
       <div class="mb-5">
-        <div class="mb-2">Two-word Barometer</div>
+        <div class="mb-2 dark:text-black-400">Two-word Barometer</div>
         <div class="flex gap-5">
           <div class="flex-1">
             <ReleaseWord :session="session" />
@@ -48,8 +48,8 @@
         <Fa :icon="['fal', 'user-check']" class="text-[50px]" />
       </div>
       <div>
-        <div class="text-lg">Check-in</div>
-        <div class="text-sm mb-3">
+        <div class="text-lg dark:text-white">Check-in</div>
+        <div class="text-sm mb-3 dark:text-black-400">
           <!-- explain what is checking in on team member. with a sentence -->
           Check-ins allow for ongoing communication between a manager and a team member, ensuring
           that they feel valued, heard, and supported.

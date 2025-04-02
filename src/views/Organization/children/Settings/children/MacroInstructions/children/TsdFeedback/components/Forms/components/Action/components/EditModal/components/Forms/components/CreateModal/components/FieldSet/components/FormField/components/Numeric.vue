@@ -4,7 +4,7 @@
       {{ field.label }}
       <span v-if="field.is_required" class="text-danger">*</span>
     </label>
-    <div class="p-2 bg-gray-100 rounded border flex">
+    <div class="p-2 bg-gray-100 rounded border flex dark:bg-black-600 dark:border-gray-600">
       <div class="flex-1" v-for="(option, index) in options" :key="index">
         <div class="flex">
           <Radio
@@ -16,7 +16,7 @@
           >
           </Radio>
         </div>
-        <div class="text-center">
+        <div class="text-center dark:text-black-400">
           {{ option.text }}
         </div>
       </div>

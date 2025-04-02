@@ -1,5 +1,5 @@
 <template>
-  <div class="flex items-start dark:bg-black-600">
+  <div class="flex items-start">
     <div class="flex border rounded p-2 bg-white dark:bg-black-600 dark:border-gray-600">
       <div>
         <Switch @change="handleChange" v-model="isChecked" />

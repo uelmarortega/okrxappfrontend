@@ -1,5 +1,5 @@
 <template>
-  <div class="flex items-center">
+  <div class="flex items-center dark:text-black-400">
     <Toggle @change="handleChange" v-model="isPublished" />
 
     <div>
