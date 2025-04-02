@@ -7,7 +7,7 @@
       <div v-if="selected_provider">
         <button type="button"
           v-if="schedule_integration?.created_by === authStore().user?.user_id"
-          class="bg-white py-2 px-3 border border-red-500 text-center rounded-md hover:bg-red-500 text-base text-red-700 hover:text-white font-normal"
+          class="bg-white py-2 px-3 border border-red-500 text-center rounded-md hover:bg-red-500 text-base text-red-700 hover:text-white font-normal dark:bg-black-600 dark:text-white dark:border-gray-600"
           @click="removeFromProviderCalendar(selected_provider)" :disabled="selected_provider.is_busy">
           <div class="flex items-center space-x-2">
             <div>
@@ -30,7 +30,7 @@
                 <img :src="provider.image" class="w-5 h-5" />
               </div>
               <spinner v-if="provider.is_busy" />
-              <span class="text-base text-gray-700 font-normal">{{ `Add To ${capitalize(provider.name)} Calendar`
+              <span class="text-base text-gray-700 dark:text-white font-normal">{{ `Add To ${capitalize(provider.name)} Calendar`
                 }}</span>
             </div>
           </Button>
