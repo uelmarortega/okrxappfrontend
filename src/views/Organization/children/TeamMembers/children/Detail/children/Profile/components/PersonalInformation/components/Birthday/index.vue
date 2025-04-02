@@ -1,6 +1,6 @@
 <template>
   <div class="relative" role="group">
-    <label class="mb-1 text-gray-600">Birthday</label>
+    <label class="mb-1 text-gray-600 dark:text-black-400">Birthday</label>
     <div class="flex flex-row">
       <div class="flex items-center relative">
         <spinner class="absolute left-[-21px]" v-if="showSpinner" />

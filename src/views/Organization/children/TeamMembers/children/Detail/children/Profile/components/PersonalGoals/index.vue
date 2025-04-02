@@ -2,7 +2,7 @@
   <div  class="mb-[80px]">
     <div>
       <div class="flex items-center relative">
-        <label class="text-gray-800" style="font-size: 15px"> Personal Goals </label>
+        <label class="text-gray-800 dark:text-white" style="font-size: 15px"> Personal Goals </label>
         <div class="ml-2 flex" v-if="showSpinner">
           <spinner /> <span class="text-sm ml-[1px]">Updating ...</span>
         </div>

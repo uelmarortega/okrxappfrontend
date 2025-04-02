@@ -2,7 +2,7 @@
   <div class="flex w-[50%] items-center">
     <img class="rounded-full border mr-2" src="/images/bird_profile/dove.svg" />
     <div>
-      <p>Dove</p>
+      <p class="dark:text-black-400">Dove</p>
       <p class="text-[11px] text-red-400" v-if="birdProfile && birdProfile.primary === 'dove'">
         Primary
       </p>

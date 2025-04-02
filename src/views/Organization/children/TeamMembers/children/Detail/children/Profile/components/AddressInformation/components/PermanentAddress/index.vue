@@ -1,7 +1,7 @@
 <template>
   <div class="mb-6 pb-4 border-b-[1px] text-sm">
     <div class="flex items-center relative">
-      <label class="text-gray-800" style="font-size: 15px"> Permanent Address </label>
+      <label class="text-gray-800 dark:text-white" style="font-size: 15px"> Permanent Address </label>
       <div class="ml-2 flex" v-if="form.busy">
         <spinner /> <span class="text-sm ml-[1px]">Updating ...</span>
       </div>
@@ -9,7 +9,7 @@
 
     <div class="w-full flex mb-3 mt-4">
       <div class="w-[50%]">
-        <p class="mb-1 text-gray-600">Unit / Bldg / Street / Village / Brgy</p>
+        <p class="mb-1 text-gray-600 dark:text-black-400">Unit / Bldg / Street / Village / Brgy</p>
         <FormInput
           :form="permanent_address"
           :field="'street_address'"
@@ -22,7 +22,7 @@
       </div>
 
       <div class="w-[50%]">
-        <p class="mb-1 text-gray-600">Municipality / City</p>
+        <p class="mb-1 text-gray-600 dark:text-black-400">Municipality / City</p>
         <FormInput
           :form="permanent_address"
           :field="'municipality_city'"
@@ -41,7 +41,7 @@
         :forContent="'permanent_state_address'"
       />
       <div class="w-[50%]">
-        <p class="mb-1 text-gray-600">Region</p>
+        <p class="mb-1 text-gray-600 dark:text-black-400">Region</p>
         <FormInput
           :form="permanent_address"
           :field="'region'"
@@ -60,7 +60,7 @@
         @selectedCountryOption="setPermanentCountryValue"
       />
       <div class="w-[50%]">
-        <p class="mb-1 text-gray-600">Postal Code</p>
+        <p class="mb-1 text-gray-600 dark:text-black-400">Postal Code</p>
         <FormInput
           :form="permanent_address"
           :field="'postal'"

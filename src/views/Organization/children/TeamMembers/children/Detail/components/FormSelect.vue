@@ -4,7 +4,7 @@
       title
     }}</label>
     <select
-      class="appearance-none"
+      class="appearance-none dark:text-gray-600 dark:hover:bg-black-600"
       :class="[{ 'custom-style': style == 2 }, padding, { 'style-3': style == 3 }, widthSize]"
       :value="modelValue"
       style="font-size: small"

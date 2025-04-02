@@ -1,7 +1,7 @@
 <template>
   <div>
     <label class="text-gray-800" style="font-size: 15px">
-    <div class="flex flex-row">
+    <div class="flex flex-row dark:text-white">
       Present Address
       <div class="flex items-center relative" v-if="form.busy">
         <spinner class="ml-2" /> <span class="text-sm ml-[1px]">Updating ...</span>
@@ -10,7 +10,7 @@
   </label>
   <div class="w-full flex mb-3 mt-4">
     <div class="w-[50%]">
-      <p class="mb-1 text-gray-600">Unit / Bldg / Street / Village / Brgy</p>
+      <p class="mb-1 text-gray-600 dark:text-black-400">Unit / Bldg / Street / Village / Brgy</p>
       <FormInput
         :form="current_address"
         :field="'street_address'"
@@ -23,7 +23,7 @@
     </div>
 
     <div class="w-[50%]">
-      <p class="mb-1 text-gray-600">Municipality / City</p>
+      <p class="mb-1 text-gray-600 dark:text-black-400">Municipality / City</p>
       <FormInput
         :form="current_address"
         :field="'municipality_city'"
@@ -42,7 +42,7 @@
       :forContent="'present_state_address'"
     />
     <div class="w-[50%]">
-      <p class="mb-1 text-gray-600">Region</p>
+      <p class="mb-1 text-gray-600 dark:text-black-400">Region</p>
       <FormInput
         :form="current_address"
         :field="'region'"
@@ -61,7 +61,7 @@
       @selectedCountryOption="setPresentCountryValue"
     />
     <div class="w-[50%]">
-      <p class="mb-1 text-gray-600">Postal Code</p>
+      <p class="mb-1 text-gray-600 dark:text-black-400">Postal Code</p>
       <FormInput
         :form="current_address"
         :field="'postal'"
