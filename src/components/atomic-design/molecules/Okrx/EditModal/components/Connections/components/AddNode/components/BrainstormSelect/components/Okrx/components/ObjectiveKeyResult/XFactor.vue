@@ -1,14 +1,14 @@
 <template>
   <div class="relative pl-[15px] pt-2">
-    <div class="p-2 border rounded relative x-factor-card-before">
+    <div class="p-2 border dark:border-gray-600 rounded relative x-factor-card-before">
         <Radio v-if="isSelectable" v-model="form.recipient_id" :value="String(okrx.okrx_id)">
-            <div class="bg-white rounded border border-gray-300  w-[92%]">
+            <div class="bg-white dark:bg-black-800 rounded border border-gray-300 dark:border-gray-600 w-[92%]">
                 <div class="p-1 flex">
                   <div>
                     <XFactorIcon v-tippy="'XFactor'" class="w-[20px]" />
                   </div>
-                        
-                  <div class="ml-2 text-sm whitespace-nowrap overflow-hidden text-ellipsis table-cell">{{ okrx.xfactor_statement ?? okrx.objective_statement }}</div>
+    
+                  <div class="ml-2 text-sm whitespace-nowrap overflow-hidden text-ellipsis table-cell dark:text-black-400">{{ okrx.xfactor_statement ?? okrx.objective_statement }}</div>
                 </div>
             </div>
         </Radio>
@@ -105,6 +105,10 @@ watch(
     height: 100%;
     width: 1px;
     background: #d1d3e2;
+  }
+  
+.dark .x-factor-before::before{
+  background: #787E95;
 }
 
 .x-factor-card-before::before{
