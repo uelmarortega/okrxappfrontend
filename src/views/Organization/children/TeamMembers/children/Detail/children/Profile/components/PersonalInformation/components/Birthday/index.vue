@@ -23,7 +23,7 @@
         />
         <Fa
           :icon="['fal', 'xmark']"
-          class="ml-2 fa-lg point-this mt-1"
+          class="ml-2 fa-lg point-this mt-1 dark:text-black-400"
           @click="editBirthdate = false"
         />
       </div>

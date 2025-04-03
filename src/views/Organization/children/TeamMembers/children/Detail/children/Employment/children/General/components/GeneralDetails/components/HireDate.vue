@@ -1,54 +1,23 @@
 <template>
-  <div class="relative">
-    <label class="mb-1 text-gray-600">Hire Date</label>
-    <div class="flex flex-row">
-      <div class="flex items-center relative" v-if="form.busy">
-        <spinner class="absolute left-[-21px] bottom-2" />
-      </div>
-      <FormInput
-        class="mt-1 w-[250px]"
-        :form="dateHired"
-        :field="'dateHired'"
-        :noBorder="true"
-        :noPadding="true"
-        :placeholder="'--'"
-        :readonly="true"
-        @click="enableShowDatePicker"
-      />
-    </div>
-    <div v-if="showDatePicker" class="absolute w-[300px]">
-      <datepicker
-        class="z-40"
-        calendar-class="hideTopBar !shadow-none !w-full border "
-        @input="updateEmploymentProfile"
-        v-model="form.hire_date"
-        :inline="true"
-      />
-    </div>
+  <div class="w-[200px] space-y-1">
+    <label class="mb-2 text-gray-600 dark:text-black-400">Hire Date</label>
+    <DatePicker id="hire_date" @day-click="updateEmploymentProfile" :form="form" field="hire_date"/>
   </div>
 </template>
 <script setup lang="ts">
 //npm
 // @ts-ignore
-import Datepicker from 'vuejs3-datepicker'
-import { computed, ref, onMounted, type PropType } from 'vue'
+import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
+import { ref, onMounted, type PropType } from 'vue'
 import { format } from 'date-fns'
-import { Spinner } from 'flowbite-vue'
 import {useToast} from 'vue-toast-notification';
 import 'vue-toast-notification/dist/theme-sugar.css';
-
-
-//related components
-import FormInput from '../../../../../../../components/FormInputVersionTwo.vue'
 
 //type
 import type { EmploymentProfile } from '@/types/Employment/EmploymentProfile'
 
 //store
 import { employmentProfileStore } from '@/stores/employment/employment_profiles'
-
-//use
-import usePermission from '@/composables/usePermission'
 
 const props = defineProps({
   employmentProfile: {
@@ -64,18 +33,6 @@ const form = ref<Form>(
     hire_date: null
   })
 )
-
-const dateHired = computed(() => {
-  return form.value.hire_date
-    ? { dateHired: format(new Date(form.value.hire_date), 'dd MMM yyyy') }
-    : { dateHired: null }
-})
-
-function enableShowDatePicker() {
-  if (usePermission().hasPermission('Team Members.update-all')) {
-    showDatePicker.value = !showDatePicker.value
-  }
-}
 
 function updateEmploymentProfile() {
   showDatePicker.value = false

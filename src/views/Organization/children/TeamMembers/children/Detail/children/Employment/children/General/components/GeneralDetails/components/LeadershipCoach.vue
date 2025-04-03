@@ -1,5 +1,5 @@
 <template>
-  <label class="mb-3 text-gray-600">Leadership Coach</label>
+  <label class="mb-3 text-gray-600 dark:text-black-400">Leadership Coach</label>
   <UserSearchSelect ref="selectSearch" :placeholder="'Select Coach'" :input-class="'pl-[50px] h-[40px]'"
     :inputWidth="'w-[222px]'" :query="query" :store="userStore()" :show-avatar="true" :display-text="displayText"
     :inputValue="'full_name'" @removeItem="deleteCoach" :for="'leadership_coach'" @setSelectedItem="updateSelected"
