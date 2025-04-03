@@ -9,7 +9,7 @@
 
       <div class="font-semibold mb-1 dark:text-black-400">Graphical View</div>
       <GraphicalDisplay
-        class="bg-white rounded border border-gray-300 p-3 h-[300px] dark:bg-black-900 dark:text-black-400 dark:border-gray-600"
+        class="bg-white rounded border border-gray-300 p-3 h-[300px] dark:bg-black-900 dark:text-white dark:border-gray-600"
         :okrx="okrx"
         :okrxWaypoints="okrxWaypoints"
         :okrxEntries="okrxEntries"

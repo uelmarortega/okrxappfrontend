@@ -64,7 +64,7 @@
         </div>
       </div>
       <div v-else>
-        <GraphicalDisplay class="bg-white p-3 h-[300px] dark:bg-black-900 dark:text-black-400 dark:border-gray-600" :okrx="okrx" />
+        <GraphicalDisplay class="bg-white p-3 h-[300px] dark:bg-black-900 dark:text-white dark:border-gray-600" :okrx="okrx" />
       </div>
       <Footer :okrx="okrx" />
     </div>

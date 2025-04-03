@@ -4,7 +4,7 @@
       <div class="font-semibold dark:text-black-400">Scoreboard Status</div>
       <CardDisplay
         ref="cardDisplay"
-        class="bg-white rounded border border-gray-300 overflow-hidden"
+        class="bg-white rounded border border-gray-300 dark:border-gray-600 overflow-hidden"
         :okrx="okrx"
       />
       <div class="mt-2 dark:text-black-400">
@@ -15,7 +15,7 @@
     </div>
     <div class="p-4" v-if="okrx.scoreboard_type == ScoreboardType.Lead">
       <GraphicalDisplay
-        class="bg-white rounded border border-gray-300 p-3 h-[300px] dark:bg-black-900 dark:text-black-400 dark:border-gray-600"
+        class="bg-white rounded border border-gray-300 p-3 h-[300px] dark:bg-black-900 dark:text-white dark:border-gray-600"
         :okrx="okrx"
       />
     </div>
