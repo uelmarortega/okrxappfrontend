@@ -1,8 +1,8 @@
 <template>
-  <div v-if="!form.busy" @click="add" class="text-primary font-semibold cursor-pointer pt-3">
+  <div v-if="!form.busy" @click="add" class="text-primary font-semibold cursor-pointer pt-3 dark:text-white">
     + Add More
   </div>
-  <div v-else class="flex py-3">
+  <div v-else class="flex py-3 dark:text-black-400">
     <Spinner class="mr-2" /> Adding...
   </div>
 </template>

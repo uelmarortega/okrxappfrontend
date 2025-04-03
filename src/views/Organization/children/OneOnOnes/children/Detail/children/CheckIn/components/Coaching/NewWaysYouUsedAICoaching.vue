@@ -1,15 +1,15 @@
 <template>
-  <div v-if="!isGenerating" class="rounded border border-[#6e3cfd] flex p-4 bg-[#6e3cfd17] mt-3">
+  <div v-if="!isGenerating" class="rounded border border-[#6e3cfd] flex p-4 bg-[#6e3cfd17] mt-3 dark:border-white"> 
     <div>
-      <Fa :icon="['fal', 'wand-sparkles']" class="text-primary mr-3 animate-pulse" />
+      <Fa :icon="['fal', 'wand-sparkles']" class="text-primary mr-3 animate-pulse dark:text-white" />
     </div>
     <div>
-      <div class="font-semibold">AI Coaching</div>
+      <div class="font-semibold dark:text-white">AI Coaching</div>
 
       <div class="mb-4">
         {{ aiCoaching }}
       </div>
-      <div class="font-semibold">You can say:</div>
+      <div class="font-semibold dark:text-white">You can say:</div>
       <div>
         {{ leaderScript }}
       </div>
@@ -25,7 +25,7 @@
       :loop="true"
       :autoplay="true"
     />
-    <div class="ml-3">Generating AI Coaching...</div>
+    <div class="ml-3 dark:text-white">Generating AI Coaching...</div>
   </div>
 </template>
 <script setup lang="ts">
@@ -56,7 +56,7 @@ const aiInsight = computed(() =>
     (i) =>
       i.ai_insightable_id == props.session.session_id &&
       i.ai_insightable_type == 'session' &&
-      i.type == AiInsightType.NewWaysAICoaching
+      i.type == AiInsightType.NewWaysYouUsedAI
   )
 )
 const aiCoaching = computed(() => {
@@ -79,7 +79,7 @@ function generate() {
   if (!aiInsight.value) {
     isGenerating.value = true
     aiInsightStore()
-      .generateAiInsight(props.session.session_id, 'session', AiInsightType.NewWaysAICoaching)
+      .generateAiInsight(props.session.session_id, 'session', AiInsightType.NewWaysYouUsedAI)
       .then(() => {
         isGenerating.value = false
       })

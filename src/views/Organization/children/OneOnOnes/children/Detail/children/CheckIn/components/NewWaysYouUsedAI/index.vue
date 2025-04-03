@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="mb-2">New ways you used AI</div>
+    <div class="mb-2 dark:text-black-400">New ways you used AI</div>
     <div class="space-y-3">
       <template v-for="(way, index) in ways" :key="index">
         <Input 
@@ -13,7 +13,7 @@
 
     <AddItem @addWay="addWay" />
 
-    <NewWaysAICoaching v-if="isAICoachingShown" :session="session" />
+    <NewWaysYouUsedAICoaching v-if="isAICoachingShown" :session="session" />
   </div>
 </template>
 
@@ -26,7 +26,7 @@ import Input from '@/components/atomic-design/atoms/Input.vue';
 
 //relative components
 import AddItem from './components/AddItem.vue';
-import NewWaysAICoaching from '../Coaching/NewWaysAICoaching.vue'
+import NewWaysYouUsedAICoaching from '../Coaching/NewWaysYouUsedAICoaching.vue'
 
 //stores
 import { sessionStore } from '@/stores/session/session';
