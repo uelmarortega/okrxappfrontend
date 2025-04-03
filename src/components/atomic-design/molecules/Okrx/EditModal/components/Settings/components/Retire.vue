@@ -1,8 +1,8 @@
 <template>
-  <div class="flex mt-6 p-4 bg-gray-200 rounded border border-gray-300 items-center">
+  <div class="flex mt-6 p-4 bg-gray-200 rounded border border-gray-300 items-center dark:bg-black-800 dark:border-gray-600">
     <div class="grow">
-      <div class="text-lg">Scoreboard Retirement</div>
-      <div>Your scoreboard will be transferred to the list of retired scoreboards.</div>
+      <div class="text-lg dark:text-white">Scoreboard Retirement</div>
+      <div class="dark:text-black-400">Your scoreboard will be transferred to the list of retired scoreboards.</div>
     </div>
     <div>
       <Button outlined @click="retire" size="sm" variant="danger">Retire Scoreboard</Button>
