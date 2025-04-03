@@ -1,18 +1,18 @@
 <template>
-  <div class="border-b flex">
-    <div class="p-3 text-lg">Field Settings</div>
+  <div class="border-b dark:border-b-gray-600 flex">
+    <div class="p-3 text-lg dark:text-white">Field Settings</div>
     <div class="ml-auto p-3">
       <button
         @click="formFieldStore().setCurrentFormFieldId(null)"
         class="px-2 rounded hover:bg-gray-200"
       >
-        <Fa :icon="['fal', 'times']" />
+        <Fa :icon="['fal', 'times']" class="dark:text-black-400" />
       </button>
     </div>
   </div>
   <div class="relative grow" v-if="currentFormField">
     <PerfectScrollbar class="!absolute w-full h-full">
-      <div class="p-4 border-b" :key="currentFormField.form_field_id">
+      <div class="p-4 border-b dark:border-b-gray-600" :key="currentFormField.form_field_id">
         <SingleInput
           v-if="currentFormField.type == FormFieldType.SingleInput"
           @updated="handleUpdated"
@@ -49,8 +49,8 @@
           :form-field="currentFormField"
         />
       </div>
-      <div @click="duplicate" class="cursor-pointer px-3 py-2">
-        <Fa :icon="['fal', 'copy']" class="mr-2" /> Duplicate
+      <div @click="duplicate" class="cursor-pointer px-3 py-2 dark:text-black-400">
+        <Fa :icon="['fal', 'copy']" class="mr-2 dark:text-black-400" /> Duplicate
       </div>
       <div @click="remove" class="cursor-pointer px-3 py-2 text-danger">
         <Fa :icon="['fal', 'trash-alt']" class="mr-2" /> Remove

@@ -1,8 +1,8 @@
 <template>
   <Modal ref="modal">
-    <div class="w-[1500px] bg-white rounded">
-      <div class="flex items-center border-b px-6 py-4">
-        <p class="font-bold text-gray-900">Create Form</p>
+    <div class="w-[1500px] bg-white dark:bg-black-700 rounded">
+      <div class="flex items-center border-b dark:border-b-gray-600 px-6 py-4">
+        <p class="font-bold text-gray-900 dark:text-white">Create Form</p>
         <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
       </div>
       <div>
@@ -12,7 +12,7 @@
               <div class="p-4">
                 <div>
                   <div class="mb-3">
-                    <div class="text-gray-500 mb-1">Name</div>
+                    <div class="text-gray-500 mb-1 dark:text-black-400">Name</div>
                     <FormInput
                       inputClass="+text-sm"
                       :form="vform"
@@ -21,7 +21,7 @@
                     />
                   </div>
                   <div class="mb-3">
-                    <div class="text-gray-500 mb-1">Description</div>
+                    <div class="text-gray-500 mb-1 dark:text-black-400">Description</div>
                     <FormTextarea
                       inputClass="+text-sm"
                       :form="vform"
@@ -32,7 +32,7 @@
                 </div>
                 <div class="flex gap-3">
                   <div class="flex-1">
-                    <div class="border rounded flex p-3">
+                    <div class="border rounded flex p-3 dark:border-gray-600 dark:text-black-400">
                       <div>
                         Auto assign to team member
                         <Fa :icon="['fal', 'info-circle']" />
@@ -43,7 +43,7 @@
                     </div>
                   </div>
                   <div class="flex-1">
-                    <div class="border rounded flex p-3">
+                    <div class="border rounded flex p-3 dark:border-gray-600 dark:text-black-400">
                       <div>
                         Auto assign to facilitator
                         <Fa :icon="['fal', 'info-circle']" />
@@ -54,7 +54,7 @@
                     </div>
                   </div>
                   <div class="flex-1">
-                    <div class="border rounded flex p-3">
+                    <div class="border rounded flex p-3 dark:border-gray-600 dark:text-black-400">
                       <div>
                         Auto assign to client
                         <Fa :icon="['fal', 'info-circle']" />
@@ -69,12 +69,12 @@
               <FieldSet :form="vform" />
             </PerfectScrollbar>
           </div>
-          <div class="bg-gray-100 w-[500px] flex flex-col">
+          <div class="bg-gray-100 w-[500px] flex flex-col dark:bg-black-800/50">
             <FormFieldSettings :form="vform" v-if="formFieldStore().currentFormFieldId" />
             <RatingScales v-else />
           </div>
         </div>
-        <div class="border-t flex p-3">
+        <div class="border-t dark:border-t-gray-600 flex p-3">
           <div class="ml-auto">
             <Button @click="submit" :disabled="vform.busy">
               <div class="flex">
