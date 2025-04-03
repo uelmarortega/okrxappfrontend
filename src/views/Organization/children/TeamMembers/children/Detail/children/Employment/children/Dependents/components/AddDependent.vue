@@ -1,5 +1,5 @@
 <template>
-  <table ref="table">
+  <table ref="table" class="dark:bg-black-900">
     <tbody class="border-t-none dark:border-t-gray-700">
       <tr class="border-b dark:border-b-gray-700">
         <td class="px-3 py-3 border-x dark:border-x-gray-700 text-base">

@@ -7,7 +7,7 @@
       </div>
     </div>
     <Table
-      class="mt-[10px]"
+      class="mt-[10px] dark:bg-black-900"
       :items="employmentDependents"
       :identifier-field="'employment_dependent_id'"
     >
@@ -28,16 +28,16 @@
         </tr>
       </template>
       <template v-slot:body="row">
-        <td class="px-3 py-3 border text-base dark:border-gray-600" @click="selectItem(row.employment_dependent_id)">
+        <td class="px-3 py-3 border text-base dark:border-gray-700" @click="selectItem(row.employment_dependent_id)">
           <FullName :employmentDependent="row" @show-spiner="isShowSpinner" />
         </td>
-        <td class="px-4 py-4 border text-base dark:border-gray-600" @click="selectItem(row.employment_dependent_id)">
+        <td class="px-4 py-4 border text-base dark:border-gray-700" @click="selectItem(row.employment_dependent_id)">
           <Relationship :employmentDependent="row" @show-spiner="isShowSpinner" />
         </td>
-        <td class="px-4 py-4 border text-base dark:border-gray-600" @click="selectItem(row.employment_dependent_id)">
+        <td class="px-4 py-4 border text-base dark:border-gray-700" @click="selectItem(row.employment_dependent_id)">
           <ContactNo :employmentDependent="row" @show-spiner="isShowSpinner" />
         </td>
-        <td class="px-4 py-4 border text-base dark:border-gray-600" @click="selectItem(row.employment_dependent_id)">
+        <td class="px-4 py-4 border text-base dark:border-gray-700" @click="selectItem(row.employment_dependent_id)">
           <AsEmergencyContact :employmentDependent="row" @show-spiner="isShowSpinner" />
         </td>
         <DeleteDependent :activeItem="activeItem || 0" :identifier="row.employment_dependent_id" />
