@@ -32,7 +32,7 @@
         <WordBarometerCoaching v-if="isAICoachingShown" :session="session" />
       </div>
       <Top3Wins class="mb-5" :session="session" :isAICoachingShown="isAICoachingShown" />
-      <NewWaysAI class="mb-5" :session="session" :isAICoachingShown="isAICoachingShown" />
+      <NewWaysYouUsedAI class="mb-5" :session="session" :isAICoachingShown="isAICoachingShown" />
       <div v-if="showOldCheckIn">
         <MemberFeeling class="mb-5" :session="session" />
         <MemberMood class="mb-5" :session="session" />
@@ -87,7 +87,7 @@ import TopChallenges from './components/TopChallenges/index.vue'
 import WordBarometerCoaching from './components/Coaching/WordBarometerCoaching.vue'
 import AICoachBtn from './components/AICoachBtn.vue'
 import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
-import NewWaysAI from './components/NewWaysYouUsedAI/index.vue'
+import NewWaysYouUsedAI from './components/NewWaysYouUsedAI/index.vue'
 
 const props = defineProps({
   oneOnOne: {

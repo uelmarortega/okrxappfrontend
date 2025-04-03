@@ -24,7 +24,7 @@
               <TopWins ref="step" :one-on-one="oneOnOne" :session="session" />
             </div>
             <div v-else-if="session && currentStep === 3">
-              <NewWaysAI ref="step" :one-on-one="oneOnOne" :session="session" />
+              <NewWaysYouUsedAI ref="step" :one-on-one="oneOnOne" :session="session" />
             </div>
             <div v-else-if="session && currentStep === 4">
               <FeelingAwareness ref="step" :one-on-one="oneOnOne" :session="session" />
@@ -115,7 +115,7 @@ import WordBarometer from './components/Steps/WordBarometer.vue'
 import TopWins from './components/Steps/TopWins.vue'
 import FeelingAwareness from './components/Steps/FeelingAwareness/index.vue'
 import TopChallenges from './components/Steps/TopChallenges/index.vue'
-import NewWaysAI from './components/Steps/NewWaysAI/index.vue'
+import NewWaysYouUsedAI from './components/Steps/NewWaysYouUsedAI/index.vue'
 
 const props = defineProps({
   oneOnOne: {
