@@ -1,6 +1,6 @@
 <template>
   <div>
-    <Button color="light" size="sm" :disabled="!isAcknowledged" @click="sendMail">
+    <Button color="light" size="sm" class="dark:!text-white dark:!bg-black-600 dark:focus:ring-0" :disabled="!isAcknowledged" @click="sendMail">
       <Fa :icon="['fal', 'check']" class="mr-1 text-success" v-if="sent" />
       <Spinner color="purple" v-else-if="busy" class="mr-1 inline-block" />
       <Fa :icon="['fal', 'envelope']" class="mr-1" v-else />

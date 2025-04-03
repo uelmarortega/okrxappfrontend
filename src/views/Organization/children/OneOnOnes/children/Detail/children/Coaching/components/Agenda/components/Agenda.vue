@@ -1,5 +1,5 @@
 <template>
-  <div class="topic-item bg-white border rounded">
+  <div class="topic-item bg-white border rounded dark:bg-black-600 dark:border-gray-600 dark:text-white">
     <div class="flex items-center">
       <div class="pl-3 py-2 text-success">
         <Fa :icon="['fal', 'check']"></Fa>

@@ -1,5 +1,5 @@
 <template>
-  <div class="mb-3 border border-gray-200 rounded flex items-center">
+  <div class="mb-3 border border-gray-200 rounded flex items-center dark:border-gray-600">
     <canvas ref="signaturePadCanvas" height="100" width="468"
       v-if="!authSignature || authSignature.type == 'upload' || authSignature.signature == null"></canvas>
     <div class="" v-else>

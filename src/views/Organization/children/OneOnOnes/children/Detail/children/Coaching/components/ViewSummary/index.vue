@@ -1,9 +1,9 @@
 <template>
   <Modal ref="modal" title="">
-    <div class="bg-white rounded w-[800px]">
-      <div class="flex items-center border-b px-4 py-4">
-        <p class="text-gray-900">Coaching Summary</p>
-        <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
+    <div class="bg-white rounded w-[800px] dark:bg-black-700">
+      <div class="flex items-center border-b px-4 py-4 dark:border-b-gray-600">
+        <p class="text-gray-900 dark:text-white">Coaching Summary</p>
+        <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer dark:text-black-400" @click="hide" />
       </div>
 
       <PerfectScrollbar ref="scrollbar" class="h-[720px]" :options="{ wheelPropagation: false }">
@@ -15,8 +15,8 @@
         </div>
       </PerfectScrollbar>
 
-      <div class="text-center border-t border-gray-300 py-4" v-if="coachingLog">
-        <Button color="light" size="sm" class="mr-2" @click="hide">
+      <div class="text-center border-t border-gray-300 py-4 dark:border-t-gray-600" v-if="coachingLog">
+        <Button color="light" size="sm" class="mr-2 dark:!text-white dark:!bg-black-600 dark:focus:ring-0" @click="hide">
           <Fa :icon="['fal', 'close']" class="mr-1" /> Close Summary
         </Button>
         <div class="inline-block mr-2" v-tooltip.hover
@@ -25,7 +25,7 @@
         </div>
         <div class="inline-block mr-2" v-tooltip.hover
           :title="!isAcknowledged ? 'Coaching log needs to be acknowledged by the leader and member before you can download the pdf file.' : ''">
-          <Button color="light" size="sm" class="mr-2" :disabled="!isAcknowledged" @click="emits('download')">
+          <Button color="light" size="sm" class="mr-2 dark:!text-white dark:!bg-black-600 dark:focus:ring-0" :disabled="!isAcknowledged" @click="emits('download')">
             <Spinner color="purple" v-if="busy" class="mr-1 inline-block" />
             <Fa :icon="['fal', 'file-pdf']" class="mr-1" v-else />
 

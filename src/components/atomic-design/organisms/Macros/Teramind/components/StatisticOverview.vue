@@ -1,28 +1,28 @@
 <template>
-  <div class="border bg-white w-full rounded mb-3 shadow-md cursor-pointer">
+  <div class="border bg-white w-full rounded mb-3 shadow-md cursor-pointer dark:border-gray-600 dark:bg-black-900">
     <div class="flex"
       v-tippy="`${(subInfo == 'worked' || subInfo == 'idle') && dataTypePopover !== '--' ? dataTypePopover : ''}`">
       <div class="p-2 flex items-center justify-center">
-        <div class="p-[10px] w-[60px] h-[60px] bg-[#E6E8FF] image rounded-full flex items-center justify-center">
+        <div class="p-[10px] w-[60px] h-[60px] bg-[#E6E8FF] image rounded-full flex items-center justify-center dark:bg-black-800/50">
           <HoursIcon class="primary mx-auto" v-if="subInfo === 'worked'" />
           <IdleIcon class="primary mx-auto" v-if="subInfo === 'idle'" />
           <UserActivityIcon class="primary mx-auto" v-if="subInfo === 'activity'" />
         </div>
       </div>
       <div class="w-full pl-0 p-2">
-        <div class="text-gray-700 font-semibold">{{ label }}</div>
+        <div class="text-gray-700 font-semibold dark:text-black-400">{{ label }}</div>
         <div class="flex items-center">
           <div class="text-base">
 
             <span class="text-midnight font-bold text-[32px]"
-              :class="subInfo === 'activity' ? `text-${progression}` : ''" v-if="!isLoading">
+              :class="subInfo === 'activity' ? `text-${progression}` : 'dark:text-white'" v-if="!isLoading">
               {{ dataType }}
             </span>
             <div v-else class="inline-block mt-[0.7rem]">
               <!-- size .7 and size 9 purposely to make the size in sync with numbers span -->
               <Spinner color="purple" class="inline-block" size="9" />
             </div>
-            <span class="font-medium ml-1">{{ subInfo }}</span>
+            <span class="font-medium ml-1 dark:text-black-400">{{ subInfo }}</span>
           </div>
         </div>
       </div>

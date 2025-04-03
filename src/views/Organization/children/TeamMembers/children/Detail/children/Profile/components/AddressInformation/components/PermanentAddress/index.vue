@@ -1,5 +1,5 @@
 <template>
-  <div class="mb-6 pb-4 border-b-[1px] text-sm">
+  <div class="mb-6 pb-4 border-b-[1px] text-sm dark:border-b-gray-600">
     <div class="flex items-center relative">
       <label class="text-gray-800 dark:text-white" style="font-size: 15px"> Permanent Address </label>
       <div class="ml-2 flex" v-if="form.busy">

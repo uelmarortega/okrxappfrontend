@@ -8,12 +8,12 @@
     <div v-if="prevSession" class="p-4 pr-6">
 
       <div class="flex items-center">
-        <div class="mb-2 text-md mr-auto"
+        <div class="mb-2 text-md mr-auto dark:text-white"
           v-if="prevSession.recording_status == 'completed' && prevSession.transcription_status == 'completed'"> 1-on-1
           Meeting w/{{ userMember?.profile?.first_name }} Recap</div>
 
         <PopoverDownload :session="prevSession" v-if="prevSession?.video_recording_url">
-          <Button size="sm" color="light" class="rounded-md !text-gray-700">
+          <Button size="sm" color="light" class="rounded-md !text-gray-700 dark:!bg-black-600 dark:focus:ring-0 dark:!text-white">
             <Fa :icon="['fal', 'download']" class="mr-1"></Fa> Download
           </Button>
         </PopoverDownload>

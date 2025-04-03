@@ -3,7 +3,7 @@
     <div v-if="!isRecurring">
       <span>Once on {{ useDateFormatter().formatDate(dateStringNotRecurring) }}</span>
     </div>
-    <div v-else>
+    <div v-else class="dark:text-black-400">
       {{ frequencyString }}
     </div>
   </div>

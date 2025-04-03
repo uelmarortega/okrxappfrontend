@@ -1,5 +1,5 @@
 <template>
-  <div class="w-full flex justify-center border-b-[1px]">
+  <div class="w-full flex justify-center border-b-[1px] dark:border-b-gray-600">
     <div class="flex-col w-full" v-if="profile">
       <p class="text-gray-800 mb-4 text-[15px] dark:text-white">Personal</p>
       <div class="pb-4 text-sm w-full">

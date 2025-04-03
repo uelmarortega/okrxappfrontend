@@ -4,7 +4,7 @@
       <div class="flex items-center relative">
         <label class="text-gray-800 dark:text-white" style="font-size: 15px"> Personal Goals </label>
         <div class="ml-2 flex" v-if="showSpinner">
-          <spinner /> <span class="text-sm ml-[1px]">Updating ...</span>
+          <spinner /> <span class="text-sm ml-[1px] dark:text-black-400">Updating ...</span>
         </div>
       </div>
       <div class="flex flex-col mt-3" style="gap: 0.5rem">

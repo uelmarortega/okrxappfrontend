@@ -1,7 +1,7 @@
 <template>
   <div ref="chatItem">
     <div class="p-3 flex items-start chat-item relative">
-      <div v-if="chat.causer == ChatCauser.AiSystem" class="relative w-[30px] h-[30px] rounded-full bg-white flex-none text-purple-600">
+      <div v-if="chat.causer == ChatCauser.AiSystem" class="relative w-[30px] h-[30px] rounded-full bg-white flex-none text-purple-600 dark:bg-black-600 dark:text-white dark:border dark:border-gray-600">
         <Fa class="absolute-center" :class="{ 'animate-pulse': chat.completion_status != CompletionStatus.Completed }" :icon="['fas', 'sparkles']" />
       </div>
       <div v-else-if="user" class="flex-none">
@@ -9,7 +9,7 @@
       </div>
       <div class="grow">
         <div class="items-center">
-          <div class="bg-white px-5 py-1 rounded message ml-3 mb-1">
+          <div class="bg-white px-5 py-1 rounded message ml-3 mb-1 dark:bg-black-600/50 dark:text-white">
             <LoaderPlaceholder class="w-full my-3" v-if="!chat.message && chat.causer == ChatCauser.AiSystem" />
             <VueMarkdown class="message-content" v-else-if="chat.message" :source="chat.message" />
           </div>

@@ -1,6 +1,6 @@
 <template>
   <div class="mt-8" v-if="profile?.profile_id">
-    <div class="mb-6 pb-4 border-b-[1px] text-sm">
+    <div class="mb-6 pb-4 border-b-[1px] text-sm dark:border-b-gray-600">
       <CurrentAddress :currentAddress="profile?.current_address" :profile_id="profile.profile_id"
         :user_id="profile.user_id" ref="currentAddress" />
       <div class="flex">

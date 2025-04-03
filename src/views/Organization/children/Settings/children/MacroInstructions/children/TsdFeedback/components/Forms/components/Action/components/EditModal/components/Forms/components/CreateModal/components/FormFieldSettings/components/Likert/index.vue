@@ -13,7 +13,7 @@
           @removed="handleOptionRemoved" />
       </div>
       <div class="mb-3">
-        <button v-if="!isCreating" @click="isCreating = true" class="text-primary">
+        <button v-if="!isCreating" @click="isCreating = true" class="text-primary dark:text-white">
           + Add Item
         </button>
       </div>

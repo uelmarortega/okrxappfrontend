@@ -1,11 +1,11 @@
 <template>
   <div class="flex flex-col" v-if="session">
-    <div class="flex items-center p-4 border-b">
-      <div class="text-lg mr-auto">Post-meeting Insights</div>
+    <div class="flex items-center p-4 border-b dark:border-b-gray-600">
+      <div class="text-lg mr-auto dark:text-white">Post-meeting Insights</div>
 
       <div class="flex items-center">
         <router-link :to="sessionRedirect"
-          class="whitespace-nowrap border px-3 py-2 rounded-lg text-primary bg-white ml-2 font-medium">
+          class="whitespace-nowrap border px-3 py-2 rounded-lg text-primary bg-white ml-2 font-medium dark:border-primary dark:bg-primary dark:text-white">
           <Fa class="mr-2" :icon="['fal', 'arrow-left']" v-if="buttonText == 'Back'" />
           {{ buttonText }} to Session Room
           <Fa class="ml-2" :icon="['fal', 'arrow-right']" v-if="buttonText == 'Go'" />
@@ -18,17 +18,17 @@
     </div>
 
     <div class="gap-4 grid grid-cols-12 flex-1">
-      <div class="w-full h-full flex flex-col col-span-6 border-r">
+      <div class="w-full h-full flex flex-col col-span-6 border-r dark:border-r-gray-600">
         <!-- added changes to display this section only if insight status is completed -->
         <div class="mt-4 pl-4">
-          <div class="line-nav flex border-b">
-            <div class="nav-item px-3 py-2 cursor-pointer" :class="view == 'recap' ? 'active text-primary border-b-2 border-primary' : 'text-gray-500'
+          <div class="line-nav flex border-b dark:border-b-gray-600">
+            <div class="nav-item px-3 py-2 cursor-pointer" :class="view == 'recap' ? 'active text-primary border-b-2 border-primary dark:border-white dark:text-white' : 'text-gray-500 dark:text-black-400'
               " @click="view = 'recap'">
               Meeting Recap
             </div>
             <div class="nav-item px-3 py-2 cursor-pointer" :class="view == 'scoreboard'
-              ? 'active text-primary border-b-2 border-primary'
-              : 'text-gray-500'
+              ? 'active text-primary border-b-2 border-primary dark:border-white dark:text-white'
+              : 'text-gray-500 dark:text-black-400'
               " @click="view = 'scoreboard'">
               Scoreboard
             </div>
@@ -62,8 +62,8 @@
           <div class="p-4 flex flex-col h-full">
             <div>
               <div class="flex items-center text-md mb-2">
-                <div class="flex items-center mr-auto">
-                  <Fa :icon="['fas', 'sparkles']" class="text-primary mr-3" />
+                <div class="flex items-center mr-auto dark:text-white">
+                  <Fa :icon="['fas', 'sparkles']" class="text-primary mr-3 dark:text-white" />
                   <span class="line-clamp-1" v-tippy="`Post-Meeting Insights for ${userMember?.profile?.full_name} -
                   ${userMember?.profile?.role}`">Post-Meeting Insights for {{ userMember?.profile?.full_name }} -
                     {{ userMember?.profile?.role }}</span>
@@ -87,7 +87,7 @@
                 </div>
 
                 <!-- we'll add download button here -->
-                <Button size="sm" color="light" class="rounded-md !text-gray-700"
+                <Button size="sm" color="light" class="rounded-md !text-gray-700 dark:!text-white dark:!bg-black-600 dark:focus:ring-0"
                   v-tippy="'Download AI generated summary'" @click="download">
                   <div class="flex items-center">
                     <Fa :icon="['fal', 'download']" class="mr-1"></Fa> Download
@@ -115,14 +115,14 @@
               </div>
 
               <div class="mt-4" v-if="isAiCoachingEnabled">
-                <div class="line-nav flex border-b">
-                  <div class="nav-item px-3 py-2 cursor-pointer" :class="insightsView == 'insights' ? 'active text-primary border-b-2 border-primary' : 'text-gray-500'
+                <div class="line-nav flex border-b dark:border-b-gray-600">
+                  <div class="nav-item px-3 py-2 cursor-pointer" :class="insightsView == 'insights' ? 'active text-primary border-b-2 border-primary dark:border-white dark:text-white' : 'text-gray-500 dark:text-black-400'
                     " @click="insightsView = 'insights'">
                     Insights
                   </div>
                   <div class="nav-item px-3 py-2 cursor-pointer" :class="insightsView == 'talk-with-ai'
-                    ? 'active text-primary border-b-2 border-primary'
-                    : 'text-gray-500'
+                    ? 'active text-primary border-b-2 border-primary dark:border-white dark:text-white'
+                    : 'text-gray-500 dark:text-black-400'
                     " @click="insightsView = 'talk-with-ai'">
                     Talk with AI
                   </div>
@@ -161,7 +161,7 @@
               </h2>
 
               <button :disabled="isRequestingToGenerate" @click="generateAIInsights"
-                class="text-primary border border-primary rounded px-3 mt-3">
+                class="text-primary border border-primary rounded px-3 mt-3 dark:border-white">
                 <Spinner color="purple" class="my-1" v-if="isRequestingToGenerate" />
                 <span v-else>Try Again</span>
               </button>

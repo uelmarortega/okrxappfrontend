@@ -50,7 +50,7 @@
               Status
             </th>
             <th style="width: 170px"
-              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:bg-black-700 dark:text-black-400 dark:border-r-gray-700">
+              class="px-4 py-2 text-gray-700 text-center font-bold text-base dark:bg-black-700 dark:text-black-400 dark:border-r-gray-700">
               Actions
             </th>
           </tr>

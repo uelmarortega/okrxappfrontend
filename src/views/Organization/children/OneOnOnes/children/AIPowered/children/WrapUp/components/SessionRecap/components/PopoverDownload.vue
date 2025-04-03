@@ -8,9 +8,9 @@
       <template #default="{}">
         <div class="w-full p-2 px-3">
           <div>
-            <ul class="text-base">
+            <ul class="text-base dark:text-black-400">
               <li class="my-1 cursor-pointer">
-                <div class="p-1 px-3 rounded hover:bg-blue-100 flex items-center" @click="downloadRecording">
+                <div class="p-1 px-3 rounded hover:bg-blue-100 flex items-center dark:hover:text-primary" @click="downloadRecording">
                   <Fa :icon="['fal', 'video']" class="mr-2" /> Download Recording
                   <Spinner color="purple" size="4" class="ml-2" v-if="isLoading" />
                 </div>
@@ -19,7 +19,7 @@
                 content: `Transcription downloads are temporarily not available.`,
                 placement: 'right'
               }">
-                <div class="p-1 px-3 rounded bg-gray-200 text-gray-500 flex items-center">
+                <div class="p-1 px-3 rounded bg-gray-200 text-gray-500 flex items-center dark:bg-black-800">
                   <Fa :icon="['fal', 'message-lines']" class="mr-2" /> Download Transcription
                 </div>
               </li>

@@ -3,19 +3,19 @@
     <Table v-if="!noData" ref="table" :query="query" :ajaxUrl="'coaching_logs'" identifierField="coaching_log_id"
       @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded">
       <template v-slot:header>
-        <tr class="bg-gray-50 text-center th:border-r">
-          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Log No</th>
-          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Status</th>
-          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Purpose</th>
-          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Coaching Date</th>
-          <th class="px-4 py-2 text-gray-700 text-left border-r font-bold text-base">Period Covered</th>
+        <tr class="bg-gray-50 text-center th:border-r dark:bg-black-700 dark:text-black-400">
+          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:bg-black-700 dark:text-black-400 dark:border-r-gray-700">Log No</th>
+          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:bg-black-700 dark:text-black-400 dark:border-r-gray-700">Status</th>
+          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:bg-black-700 dark:text-black-400 dark:border-r-gray-700">Purpose</th>
+          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:bg-black-700 dark:text-black-400 dark:border-r-gray-700">Coaching Date</th>
+          <th class="px-4 py-2 text-gray-700 text-left font-bold text-base dark:bg-black-700 dark:text-black-400">Period Covered</th>
         </tr>
       </template>
       <template v-slot:body="row">
-        <td class="border-r border-b text-base text-center py-2 px-4">
+        <td class="border-r border-b text-base text-center py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700">
           {{ formattedLog(row) }}
         </td>
-        <td class="border-r border-b text-base py-2 px-4 flex justify-center">
+        <td class="border-r border-b text-base py-2 px-4 flex justify-center dark:border-b-gray-700 dark:border-r-gray-700">
           <div>
             <div v-if="row?.session.status === 'in-progress'" class="__in-progress __report-status">
               In-progress
@@ -35,7 +35,7 @@
             </div>
           </div>
         </td>
-        <td class="border-r border-b text-base py-2 px-4">
+        <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700">
           <span v-if="row.purpose == null" class="text-gray-500">
             No purpose provided
           </span>
@@ -43,7 +43,7 @@
             {{ row.formatted_purpose }}
           </span>
         </td>
-        <td class="border-r border-b text-base py-2 px-4">
+        <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700">
           <div class="text-primary" :class="{ '!text-gray-500': row?.session.status == 'pending' }">
             <RouterLink target="_blank" :to="sessionRedirect(row)"
               :class="{ 'pb-4': row?.session.status == 'pending' || row?.session.status == 'missed' }">
@@ -51,7 +51,7 @@
             </RouterLink>
           </div>
         </td>
-        <td class="border-r border-b text-base py-2 px-4">
+        <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700">
           <span v-if="formattedPeriodRange(row) === 'No date period covered'" class="text-gray-500">
             {{ formattedPeriodRange(row) }}
           </span>
@@ -65,14 +65,14 @@
     <div v-else class="pt-10">
       <div class="flex flex-col items-center">
         <img class="mr-2 mb-10" src="@/assets/images/empty_list/no-1on1.svg" />
-        <p class="text-2xl font-normal mb-4 text-slate-700">No Coaching Log History</p>
-        <p class="text-[15px] font-normal text-slate-600">Currently, there are no coaching logs available. Once a
+        <p class="text-2xl font-normal mb-4 text-slate-700 dark:text-black-400">No Coaching Log History</p>
+        <p class="text-[15px] font-normal text-slate-600 dark:text-black-400">Currently, there are no coaching logs available. Once a
           coaching
           log is recorded,</p>
-        <p class="text-[15px] font-normal text-slate-600">you'll be able to review past discussions, responses,
+        <p class="text-[15px] font-normal text-slate-600 dark:text-black-400">you'll be able to review past discussions, responses,
           feedback,
           and action points</p>
-        <p class="text-[15px] font-normal text-slate-600">to keep track of your team and stay aligned with your goals.
+        <p class="text-[15px] font-normal text-slate-600 dark:text-black-400">to keep track of your team and stay aligned with your goals.
         </p>
       </div>
     </div>

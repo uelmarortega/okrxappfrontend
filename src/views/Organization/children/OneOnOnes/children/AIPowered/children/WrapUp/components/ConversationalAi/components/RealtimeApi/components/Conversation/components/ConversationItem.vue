@@ -1,8 +1,8 @@
 <template>
   <div class="conversation-item" :class="{ hidden: !text, 'text-right': item.role == 'user' }">
     <div
-      class="border p-3 rounded-lg inline-block"
-      :class="{ 'bg-primary text-white text-right': item.role == 'user' }"
+      class="border p-3 rounded-lg inline-block dark:border-gray-600 dark:text-white"
+      :class="{ 'bg-primary text-white text-right dark:text-white': item.role == 'user' }"
     >
     <VueMarkdown class="message-content" v-if="text" :source="text" />
     </div>

@@ -4,7 +4,7 @@
       title
     }}</label>
     <select
-      class="appearance-none dark:text-white dark:hover:!bg-black-600 dark:border dark:border-gray-600 dark:bg-black-600 dark:focus:ring-1 dark:focus:ring-primary"
+      class="appearance-none dark:text-white dark:hover:!bg-black-600 dark:border dark:border-gray-600 dark:bg-black-600 dark:focus:ring-1 dark:focus:ring-primary pl-1"
       :class="[{ 'rounded-md bg-white': style == 2 }, padding, { 'style-3': style == 3 }, widthSize]"
       :value="modelValue"
       style="font-size: small"

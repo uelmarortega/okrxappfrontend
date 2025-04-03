@@ -21,7 +21,7 @@
     </div>
 
     <div class="mb-3 flex">
-      <div class="dark:text-black-400">Set as required</div>
+      <div class="dark:text-black-400 dark:text-black-400">Set as required</div>
       <div class="ml-auto">
         <Toggle @change="update" v-model="form.is_required" />
       </div>

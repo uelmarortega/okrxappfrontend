@@ -55,8 +55,8 @@
         <!-- session recorder -->
         <div v-if="currentSession?.status == SessionStatus.Completed"
           :class="{ 'border-l pl-2': authOneOnOneUser?.role == OneOnOneUserRole.Leader }" class="ml-2">
-          <Button v-if="postMeetingStatus == SessionStatus.Completed" outlined @click="viewInsights">
-            <Fa class="mr-2" :icon="['fas', 'sparkles']" />
+          <Button v-if="postMeetingStatus == SessionStatus.Completed" outlined @click="viewInsights" class="dark:bg-primary dark:text-white">
+            <Fa class="mr-2 animate-pulse" :icon="['fas', 'sparkles']" />
             View Insights
           </Button>
           <div v-else-if="postMeetingStatus == SessionStatus.InProgress" class="flex mr-2 animate-pulse font-semibold"

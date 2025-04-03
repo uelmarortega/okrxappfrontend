@@ -2,7 +2,7 @@
   <div v-for="(goal, index) in goals" :key="index" class="goals-list flex mb-1">
     <div class="flex w-full">
       <div class="flex items-center">
-        <Fa :icon="['fal', 'check']" class="text-primary mr-2" />
+        <Fa :icon="['fal', 'check']" class="text-primary mr-2 dark:text-white" />
         <p
           class="mb-0 text-sm dark:text-black-400"
           @click="editGoalItem(goal)"

@@ -13,57 +13,57 @@
       v-if="!isLoading && !isLoadingActivity && userActivities.length !== 0">
       <template v-slot:header>
 
-        <table ref="table" class="table-auto w-full">
-          <thead class="border-b">
-            <tr class="bg-gray-100 text-center th:border-r">
-              <th class="px-4 py-2 text-gray-700 text-left border-r font-bold text-base w-[200px]">
+        <table ref="table" class="table-auto w-full dark:border dark:border-gray-600">
+          <thead class="border-b dark:border-b-gray-600">
+            <tr class="bg-gray-100 text-center th:border-r dark:bg-black-700 dark:text-black-400">
+              <th class="px-4 py-2 text-gray-700 text-left border-r font-bold text-base w-[200px] dark:text-black-400 dark:border-r-gray-700">
                 Employee
               </th>
-              <th class="px-4 py-2 text-gray-700 text-left border-r font-bold text-base w-[130px]">
+              <th class="px-4 py-2 text-gray-700 text-left border-r font-bold text-base w-[130px] dark:text-black-400 dark:border-r-gray-700">
                 Hours Worked
               </th>
-              <th class="px-4 py-2 text-gray-700 text-left border-r font-bold text-base w-[80px]">
+              <th class="px-4 py-2 text-gray-700 text-left border-r font-bold text-base w-[80px] dark:text-black-400 dark:border-r-gray-700">
                 Active
               </th>
-              <th class="px-4 py-2 text-gray-700 text-left border-r font-bold text-base w-[80px]">
+              <th class="px-4 py-2 text-gray-700 text-left border-r font-bold text-base w-[80px] dark:text-black-400 dark:border-r-gray-700">
                 Idle
               </th>
-              <th class="px-4 py-2 text-gray-700 text-left  font-bold text-base ">
+              <th class="px-4 py-2 text-gray-700 text-left  font-bold text-base dark:text-black-400">
                 Activity
               </th>
-              <th class="px-4 py-2 text-gray-700 text-left  font-bold text-base">
+              <th class="px-4 py-2 text-gray-700 text-left  font-bold text-base dark:text-black-400">
               </th>
             </tr>
           </thead>
           <tbody class="w-full">
-            <tr class="border-b hover:bg-gray-100 relative">
-              <td class="border-b text-base py-2 px-4">
+            <tr class="border-b hover:bg-gray-100 relative dark:bg-black-600 dark:border-b-gray-600">
+              <td class="border-b text-base py-2 px-4 dark:border-b-gray-600 dark:text-black-400">
                 <OneOnOneParticipants :oneOnOne="actionableData" :role="'member'"
                   v-if="actionableType == Model.OneOnOne" />
 
                 <WinWinParticipants :winWinUser="user" v-else-if="actionableType == Model.WinWinReport && user" />
               </td>
-              <td class="border-b text-base py-2 px-4">
+              <td class="border-b text-base py-2 px-4 dark:border-b-gray-600 dark:text-white">
                 <p class="whitespace-nowrap font-semibold">
                   {{ hoursWorked }}
                 </p>
               </td>
-              <td class="border-b text-base py-2 px-4">
+              <td class="border-b text-base py-2 px-4 dark:border-b-gray-600 dark:text-white">
                 <p class="whitespace-nowrap font-semibold">
                   {{ activeWorked }}
                 </p>
               </td>
-              <td class="border-b text-base py-2 px-4">
+              <td class="border-b text-base py-2 px-4 dark:border-b-gray-600 dark:text-white">
                 <p class="whitespace-nowrap font-semibold">
                   {{ idledTime }}
                 </p>
               </td>
-              <td class="border-b text-base py-2 px-4 w-[80px]">
+              <td class="border-b text-base py-2 px-4 w-[80px] dark:border-b-gray-600 dark:text-white">
                 <p class="whitespace-nowrap font-bold" :class="`text-${progression(activityRate, 'perGroup')}`">
                   {{ activityRatePercentage }}
                 </p>
               </td>
-              <td class="text-base py-2 px-4 flex items-center">
+              <td class="text-base py-2 px-4 flex items-center dark:border-b-gray-600 dark:text-white">
                 <div class="whitespace-nowrap">
                   <BarGraph :activities="activities" :item="userActivities[0]" :activityType="'Average'"
                     :actionableType="actionableType"
@@ -83,11 +83,11 @@
           <div class="py-4">
             <!-- @vue-ignore -->
             <div v-for="(    item, index    ) in      userActivities.slice(1)     " :key="index">
-              <table ref="table" class="table-auto w-full">
+              <table ref="table" class="table-auto w-full dark:bg-black-900">
                 <tbody>
                   <tr
-                    :class="['hover:bg-gray-50 relative', index === userActivities.slice(1).length - 1 ? '' : 'border-b hover:bg-gray-100']">
-                    <td class=" text-base py-2 px-4 w-[200px]">
+                    :class="['hover:bg-gray-50 relative dark:hover:bg-black-800', index === userActivities.slice(1).length - 1 ? '' : 'border-b hover:bg-gray-100 dark:border-b-gray-600 dark:hover:bg-black-800']">
+                    <td class=" text-base py-2 px-4 w-[200px] dark:text-black-400">
 
                       <div class="flex items-center space-x-2 justify-start ml-10">
                         <div class="member">
@@ -101,25 +101,25 @@
                         <div class="date font-semibold text-base"> {{ formatDate(item.agent.timestamp_ex) }}</div>
                       </div>
                     </td>
-                    <td class="text-base py-2 px-4 w-[130px]">
+                    <td class="text-base py-2 px-4 w-[130px] dark:text-black-400">
                       <p class="whitespace-nowrap font-semibold">
                         {{ userActivities.length == 2 ? hoursWorked :
       useDateFormatter().convertSecondsToHoursWithMinutes(item.worked) }}
                       </p>
                     </td>
-                    <td class="text-base py-2 px-4 w-[80px]">
+                    <td class="text-base py-2 px-4 w-[80px] dark:text-black-400">
                       <p class="whitespace-nowrap font-semibold">
                         {{ userActivities.length == 2 ? activeWorked :
       useDateFormatter().convertSecondsToHoursWithMinutes(item.active) }}
                       </p>
                     </td>
-                    <td class="text-base py-2 px-4 w-[80px]">
+                    <td class="text-base py-2 px-4 w-[80px] dark:text-black-400">
                       <p class="whitespace-nowrap font-semibold">
                         {{ userActivities.length == 2 ? idledTime :
       useDateFormatter().convertSecondsToHoursWithMinutes(item.idle) }}
                       </p>
                     </td>
-                    <td class="text-base py-2 px-4 w-[80px]">
+                    <td class="text-base py-2 px-4 w-[80px] dark:text-black-400">
                       <p class="whitespace-nowrap font-bold"
                         :class="`text-${userActivities.length == 2 ? progression(activityRate, 'perGroup') : progression(item.score, 'perDay')}`">
                         {{ userActivities.length == 2 ? activityRatePercentage : activityRatePerDay(item.score) }}

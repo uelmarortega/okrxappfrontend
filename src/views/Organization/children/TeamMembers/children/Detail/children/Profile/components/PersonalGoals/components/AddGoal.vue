@@ -1,6 +1,6 @@
 <template>
   <div class="flex items-center relative w-[590px] mt-3">
-    <Fa :icon="['fal', 'check']" class="text-primary mr-2" />
+    <Fa :icon="['fal', 'check']" class="text-primary mr-2 dark:text-white" />
     <Input
       v-model="goal"
       type="text"

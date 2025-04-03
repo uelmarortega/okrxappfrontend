@@ -2,10 +2,10 @@
   <div>
     <div class="flex">
       <div class="mb-2">
-        <label for="agenda" class="text-base font-medium text-gray-900">
+        <label for="agenda" class="text-base font-medium text-gray-900 dark:text-black-400">
           Agenda
         </label>
-        <div class="text-sm text-gray-600">
+        <div class="text-sm text-gray-600 dark:text-black-400">
           What will be discussed in the next session?
         </div>
       </div>

@@ -2,19 +2,19 @@
   <div>
     <div class="flex items-center mb-3">
       <div class="mr-auto">
-        <div class="flex items-center font-semibold">
-          <Fa :icon="['fal', 'wand-sparkles']" class="text-primary mr-3 animate-pulse" /> Areas for Improvement
+        <div class="flex items-center font-semibold dark:text-black-400">
+          <Fa :icon="['fal', 'wand-sparkles']" class="text-primary mr-3 animate-pulse dark:text-white" /> Areas for Improvement
         </div>
       </div>
 
       <!-- Edit and Action Buttons -->
       <div v-if="oneOnOneUser && hasData">
-        <Button v-if="!isEditing" @click="startEditing" size="xs" color="light" class="rounded-md">
+        <Button v-if="!isEditing" @click="startEditing" size="xs" color="light" class="rounded-md dark:!bg-black-600 dark:focus:ring-0">
           <Fa :icon="['fal', 'pen']" class="mr-1"></Fa> Edit
         </Button>
         <div v-if="isEditing" class="flex space-x-2">
-          <Button @click="cancelEdit" size="xs" color="light" class="rounded-md">Cancel</Button>
-          <Button @click="saveEdit" :disabled="!isChanged" size="xs" color="default" class="rounded-md">
+          <Button @click="cancelEdit" size="xs" color="light" class="rounded-md dark:!bg-black-600 dark:focus:ring-0">Cancel</Button>
+          <Button @click="saveEdit" :disabled="!isChanged" size="xs" color="default" class="rounded-md dark:border dark:!border-gray-600">
             <span class="inline-flex items-center">
               Save
               <Spinner color="purple" v-if="isSaving" class="ml-1" size="3" />
@@ -25,13 +25,13 @@
     </div>
 
     <!-- Content Display or Edit Mode -->
-    <ol class="list-disc mt-1" v-if="hasData">
-      <ol class="list-disc pl-10" v-if="isEditing">
+    <ol class="list-disc mt-1 dark:text-black-400" v-if="hasData">
+      <ol class="list-disc pl-10 dark:text-black-400" v-if="isEditing">
         <li v-for="(item, index) in areasForImprovement" :key="index" class="text-base">
           <Textarea rows="1" debounce="500" v-model="form.content.areas_for_improvement[index]" class="mt-1" />
         </li>
       </ol>
-      <ol class="list-disc pl-10" v-else>
+      <ol class="list-disc pl-10 dark:text-black-400" v-else>
         <li v-for="(item, index) in areasForImprovement" :key="index" class="text-base">
           <div>
             {{ item }}
@@ -40,7 +40,7 @@
       </ol>
     </ol>
 
-    <div v-else class="bg-gray-200 p-3 rounded text-center text-gray-500">
+    <div v-else class="bg-gray-200 p-3 rounded text-center text-gray-500 dark:bg-black-800 dark:text-black-400">
       No Areas for Improvement Available
     </div>
   </div>

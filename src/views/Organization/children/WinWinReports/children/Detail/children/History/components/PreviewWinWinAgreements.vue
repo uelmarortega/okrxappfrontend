@@ -158,9 +158,9 @@ function convertDuration(duration: null | number) {
 </script>
 <style scoped>
 .completed {
-  color: #0275d8;
-  border: 1px solid #0275d8;
-  background-color: rgba(21, 96, 246, 0.2);
+  color: #4D11F6;
+  border: 1px solid #4D11F6;
+  background-color: #4d11f62e;
 }
 
 .on-schedule {

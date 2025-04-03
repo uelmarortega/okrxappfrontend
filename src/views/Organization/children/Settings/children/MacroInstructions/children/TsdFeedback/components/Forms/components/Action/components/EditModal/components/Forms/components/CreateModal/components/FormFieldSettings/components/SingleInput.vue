@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="mb-3 dark:bg-black-600">
+    <div class="mb-3">
       <div class="mb-1 dark:text-black-400">Input Label</div>
       <FormTextarea @change="update" :form="form" field="label" />
     </div>

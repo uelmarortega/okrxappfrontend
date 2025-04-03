@@ -5,7 +5,7 @@
         <LoaderPlaceholder />
       </div>
       <DailyChat :group="group" v-for="group in dailyChatGroups" :key="group.date" @imgLoaded="handleImageLoaded" @messageUpdated="handleMessageUpdated" :firstChatId="firstChatId"/>
-      <div v-if="dailyChatGroups.length === 0" class="absolute-center text-gray-400">No messages yet.</div>
+      <div v-if="dailyChatGroups.length === 0" class="absolute-center text-gray-400 dark:text-black-400">No messages yet.</div>
     </div>
   </PerfectScrollbar>
 </template>
