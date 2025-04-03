@@ -2,7 +2,7 @@
   <div>
     <Input
       v-model="form[field]"
-      class="h-9 dark:bg-black-600 dark:focus:ring-1 dark:focus:ring-primary"
+      class="h-9 dark:bg-black-600 dark:focus:ring-1 dark:focus:ring-primary dark:placeholder:text-white"
       :class="[
         { 'custom-style-disable-hover': hideHover },
         { 'border-rose-600': form.errors && form.errors.has(field) },
