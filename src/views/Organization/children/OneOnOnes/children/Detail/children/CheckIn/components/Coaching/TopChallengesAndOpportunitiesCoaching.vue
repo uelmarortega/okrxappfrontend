@@ -1,17 +1,19 @@
 <template>
-  <div v-if="isGenerating" class="rounded border border-[#6e3cfd] flex p-4 bg-[#6e3cfd17] mt-3 dark:border-white">
-    <div>
-      <Fa :icon="['fal', 'wand-sparkles']" class="text-primary mr-3 animate-pulse dark:text-white" />
-    </div>
-    <div>
-      <div class="font-semibold dark:text-white">AI Coaching</div>
-
-      <div class="mb-4 dark:text-white">
-        {{ aiCoaching }}
+  <div v-if="!isGenerating">
+    <div v-if="aiInsight" class="rounded border border-[#6e3cfd] flex p-4 bg-[#6e3cfd17] dark:border-white">
+      <div>
+        <Fa :icon="['fal', 'wand-sparkles']" class="text-primary mr-3 animate-pulse dark:text-white" />
       </div>
-      <div class="font-semibold dark:text-white">You can say:</div>
-      <div class="dark:text-white">
-        {{ leaderScript }}
+      <div>
+        <div class="font-semibold dark:text-white">AI Coaching</div>
+
+        <div class="mb-4 dark:text-white">
+          {{ aiCoaching }}
+        </div>
+        <div class="font-semibold dark:text-white">You can say:</div>
+        <div class="dark:text-white">
+          {{ leaderScript }}
+        </div>
       </div>
     </div>
   </div>
