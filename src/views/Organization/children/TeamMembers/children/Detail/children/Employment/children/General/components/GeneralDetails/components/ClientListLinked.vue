@@ -1,5 +1,5 @@
 <template>
-  <label class="flex mb-1 text-gray-600">Client List Linked
+  <label class="flex mb-1 text-gray-600 dark:text-black-400">Client List Linked
     <div class="items-center relative ml-2" v-if="form.busy">
         <spinner />
       </div>

@@ -1,12 +1,12 @@
 <template>
   <div class="px-5 py-3">
-    <h5 class="text-md font-semibold">Employment</h5>
-    <div class="flex items-center border-b border-gray-300 relative w-full">
+    <h5 class="text-md font-semibold dark:text-white">Employment</h5>
+    <div class="flex items-center border-b border-gray-300 dark:border-gray-600 relative w-full">
       <p
         v-for="(tab, index) in employmentTabs"
         :key="index"
-        :class="{ 'text-primary border-b border-blue-500': tab.value === getActiveTab }"
-        class="cursor-pointer employment-tab mb-0 px-4 py-4 hover:border-b border-blue-500"
+        :class="{ 'text-primary dark:text-white border-b dark:border-b-white border-blue-500': tab.value === getActiveTab }"
+        class="cursor-pointer employment-tab mb-0 px-4 py-4 hover:border-b border-blue-500 dark:text-black-400 dark:border-gray-600"
         @click="showTab(tab.value)"
       >
         {{ tab.label }}

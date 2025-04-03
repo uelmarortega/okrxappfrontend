@@ -1,6 +1,6 @@
 <template>
   <textarea ref="textarea" :value="modelValue"
-    class="block text-base w-full text-gray-900 bg-white rounded-lg border border-gray-300 focus:ring-blue-300 focus:border-blue-500 disabled:text-slate-400 dark:bg-black-600 dark:border-gray-600 dark:text-white"
+    class="block text-base w-full text-gray-900 bg-white rounded-lg border border-gray-300 focus:ring-blue-300 focus:border-blue-500 disabled:text-slate-400 dark:!bg-black-600 dark:border-gray-600 dark:text-white"
     :placeholder="placeholder" @input="($event: any) => { handleInput($event.target.value); resize(); }"
     @change="handleChange"></textarea>
 </template>

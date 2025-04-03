@@ -8,7 +8,7 @@
             <Fa class="sd text-[28px] bg-white rounded-full" :icon="['fas', 'camera-circle']" @click="show" />
           </template>
           <template #content>
-            <div class="pl-6 py-2 hover:bg-gray-100" @click="trigger = true">Upload a Photo</div>
+            <div class="pl-6 py-2 hover:bg-gray-100 dark:text-black-400 dark:hover:bg-transparent dark:hover:text-white" @click="trigger = true">Upload a Photo</div>
             <div class="pl-6 py-2 text-red-500 hover:bg-gray-100" v-if="user?.picture_url" @click="removeAvatar">Remove
             </div>
           </template>
@@ -17,8 +17,8 @@
       <avatar-cropper field="img" v-model="trigger" upload-file-field="avatar" output-mime="image/jpeg" :uploadHandler="uploadHandler" @completed="uploading = false" />
     </div>
     <div class="mt-2 h-1">
-      <div v-if="uploading" class="text-center text-gray-500 text-sm">Uploading...</div>
-      <div v-if="removing" class="text-center text-gray-500 text-sm">Removing...</div>
+      <div v-if="uploading" class="text-center text-gray-500 dark:text-black-400 text-sm">Uploading...</div>
+      <div v-if="removing" class="text-center text-gray-500 dark:text-black-400 text-sm">Removing...</div>
 
     </div>
 

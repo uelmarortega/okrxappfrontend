@@ -4,7 +4,7 @@
       <div class="flex items-center">
         <Fa :icon="['fal', 'check']" class="text-primary mr-2" />
         <p
-          class="mb-0 text-sm"
+          class="mb-0 text-sm dark:text-black-400"
           @click="editGoalItem(goal)"
           v-if="!editedGoal || editGoalId !== goal.user_personal_goal_id"
         >

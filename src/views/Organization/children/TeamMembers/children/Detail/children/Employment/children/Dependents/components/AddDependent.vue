@@ -1,8 +1,8 @@
 <template>
-  <table ref="table">
-    <tbody class="border-t-none">
-      <tr class="border-b">
-        <td class="px-3 py-3 border-l border-r text-base">
+  <table ref="table" class="dark:bg-black-900">
+    <tbody class="border-t-none dark:border-t-gray-700">
+      <tr class="border-b dark:border-b-gray-700">
+        <td class="px-3 py-3 border-x dark:border-x-gray-700 text-base">
           <FormInput
             class="mt-1 w-[225px]"
             :form="form"
@@ -12,7 +12,7 @@
             :noPadding="true"
           />
         </td>
-        <td class="px-4 py-4 border-l border-r text-base w-[149px]">
+        <td class="px-4 py-4 border-x dark:border-x-gray-700 text-base w-[149px]">
           <FormSelect
             :size="'sm'"
             :options="useMemberUtility().relationshipOptions"
@@ -23,7 +23,7 @@
             @update:modelValueFormSelect="updateAddDependentForm"
           />
         </td>
-        <td class="px-4 py-4 border-l border-r text-base w-[229px]">
+        <td class="px-4 py-4 border-x dark:border-x-gray-700 text-base w-[229px]">
           <FormInput
             class="mt-1 w-[170px]"
             :form="form"
@@ -34,7 +34,7 @@
             :type="'number'"
           />
         </td>
-        <td class="px-4 py-4 border-l border-r text-base w-[226px]">
+        <td class="px-4 py-4 border-x dark:border-x-gray-700 text-base w-[226px]">
           <FormSelect
             :size="'sm'"
             :options="useMemberUtility().emergencyContactOptions"

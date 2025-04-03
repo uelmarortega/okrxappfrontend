@@ -1,11 +1,11 @@
 <template>
   <div>
     <div class="mb-3">
-      <div class="mb-1">Section Title</div>
+      <div class="mb-1 dark:text-black-400">Section Title</div>
       <FormTextarea @keydown="update" :form="form" field="label" />
     </div>
     <div class="mb-3">
-      <div class="mb-1">Description</div>
+      <div class="mb-1 dark:text-black-400">Description</div>
       <!-- <FormTextarea @keydown="update" :form="form" field="description" /> -->
       <Default class="bg-white rounded border dark:bg-black-600" @update:modelValue="update" v-model="form.description" />
     </div>

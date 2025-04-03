@@ -6,7 +6,7 @@
       <div class="flex">
         <!-- @vue-ignore -->
         <Checkbox class="mb-3" v-model="form.use_both_address" @click="updateProfile" value="true"></Checkbox>
-        <p class="text-gray-600">Also use as my permanent address</p>
+        <p class="text-gray-600 dark:text-black-400">Also use as my permanent address</p>
       </div>
     </div>
     <PermanentAddress :permanentAddress="profile?.permanent_address" :profile_id="profile.profile_id"
