@@ -4,7 +4,7 @@
       title
     }}</label>
     <select
-      class="appearance-none dark:text-gray-600 dark:hover:bg-black-600"
+      class="appearance-none dark:text-white dark:hover:!bg-black-600"
       :class="[{ 'custom-style': style == 2 }, padding, { 'style-3': style == 3 }, widthSize]"
       :value="modelValue"
       style="font-size: small"
@@ -14,6 +14,7 @@
       <option
         v-for="(option, index) in options"
         :key="index"
+        class="dark:bg-black-600"
         :class="[{ 'bg-white text-primary': modelValue === option.value }]"
         style="font-size: small"
         :value="option.value"

@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="relative pb-6" :class="topBackgroundClasses.bg_class">
+    <div class="relative pb-6 dark:bg-black-600" :class="topBackgroundClasses.bg_class">
       <div
         class="absolute progress h-full flex w-[0px] items-end transition-all duration-500 cursor-pointer"
         :class="toleranceClasses.bg_class"
