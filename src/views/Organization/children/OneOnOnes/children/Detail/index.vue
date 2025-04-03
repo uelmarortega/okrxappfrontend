@@ -32,7 +32,7 @@
       <!-- show in export preview route -->
       <div class="flex-1 flex items-center" v-if="route.name === 'one_on_one.export_preview'">
         <div class="flex mx-auto items-center">
-          <div class="mr-2 text-base">Session Date:</div>
+          <div class="mr-2 text-base dark:text-black-400">Session Date:</div>
           <Popover :reference-props="{ class: 'grow flex-col flex' }" :date="currentDate" :one-on-one="oneOnOne"
             :isLoaded="isLoaded" v-tippy="'View session dates'">
             <!-- @vue-ignore -->
@@ -79,7 +79,7 @@
             </div>
           </PerfectScrollbar>
         </div>
-        <div v-if="!isVideoFeedExpanded" class="flex-1 relative border-l bg-gray-50">
+        <div v-if="!isVideoFeedExpanded" class="flex-1 relative border-l bg-gray-50 dark:bg-black-700 dark:border-l-gray-600">
           <div v-if="isFetchingSession" class="p-6 absolute-center w-[80%]">
             <LoaderPlaceholder />
           </div>
@@ -94,7 +94,7 @@
           leave-active-class="transition-opacity ease-in-out" enter-from-class="opacity-0" enter-to-class="opacity-100"
           leave-from-class="opacity-100" leave-to-class="opacity-0">
           <!-- <CoPilot v-if="copilotSessionStore().isWidgetExpanded" @close="handleCloseCopilot" :oneOnOne="oneOnOne" /> -->
-          <Copilot class="w-[350px] border-l" v-if="currentSession && copilotSessionStore().isWidgetExpanded"
+          <Copilot class="w-[350px] border-l dark:border-l-gray-600" v-if="currentSession && copilotSessionStore().isWidgetExpanded"
             :sessionableId="currentSession.session_id" />
         </transition>
 
@@ -102,7 +102,7 @@
         <ExportMacro class="border-l" v-if="route.name == 'one_on_one.export_preview'"
           @filter-form-export="filterExport" />
       </div>
-      <div class="bg-white border-l relative w-[60px]" v-if="route.name != 'one_on_one.export_preview'">
+      <div class="bg-white border-l relative w-[60px] dark:bg-black-900 dark:border-l-gray-600" v-if="route.name != 'one_on_one.export_preview'">
         <Macros :session="currentSession" />
       </div>
     </div>

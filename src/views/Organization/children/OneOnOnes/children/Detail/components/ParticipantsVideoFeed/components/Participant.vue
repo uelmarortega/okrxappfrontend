@@ -2,12 +2,12 @@
   <div class="relative" v-if="user">
     <div :class="{ 'is-video-enabled absolute w-full h-full overflow-hidden z-10': isVideoEnabled }"
       @click="expandView">
-      <div class="role absolute top-[5px] left-[5px] text-sm bg-black/50 text-white px-1 rounded">
+      <div class="role absolute top-[5px] left-[5px] text-sm bg-black/50 text-gray-600 px-1 rounded dark:text-black-400">
         {{ role }}
       </div>
       <div class="name absolute bottom-[5px] left-[5px] text-sm bg-black/50 text-white px-1 rounded hidden">
         <div>{{ user.profile?.full_name }}</div>
-        <div class="text-gray-400">{{ user.profile?.role }}</div>
+        <div class="text-gray-400 dark:text-black-400">{{ user.profile?.role }}</div>
       </div>
     </div>
 
@@ -29,8 +29,8 @@
         </div>
       </div>
       <div class="pt-3">
-        <div class="font-semibold">{{ user.profile?.full_name }}</div>
-        <div class="text-sm text-gray-600">{{ user.profile?.role }}</div>
+        <div class="font-semibold dark:text-white">{{ user.profile?.full_name }}</div>
+        <div class="text-sm text-gray-600 dark:text-black-400">{{ user.profile?.role }}</div>
       </div>
     </div>
 

@@ -1,7 +1,7 @@
 <template>
   <div class="ml-3">
     <Spinner color="purple" v-if="form.busy" v-tippy="'Adding Observers...'" />
-    <button v-else @click="addObservers" class="px-3 text-primary" v-tippy="'Add Observer'">
+    <button v-else @click="addObservers" class="px-3 text-primary dark:text-white" v-tippy="'Add Observer'">
       <Fa :icon="['fal', 'plus']" />
     </button>
     <MultipleUserSelectorModal
