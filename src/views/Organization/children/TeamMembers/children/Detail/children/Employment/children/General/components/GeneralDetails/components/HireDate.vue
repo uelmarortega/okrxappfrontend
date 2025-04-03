@@ -1,12 +1,11 @@
 <template>
   <div class="w-[200px] space-y-1">
     <label class="mb-2 text-gray-600 dark:text-black-400">Hire Date</label>
-    <DatePicker id="hire_date" @day-click="updateEmploymentProfile" :form="form" field="hire_date"/>
+    <DatePicker format="MMMM d, yyyy" id="hire_date" @day-click="updateEmploymentProfile" :form="form" field="hire_date"/>
   </div>
 </template>
 <script setup lang="ts">
 //npm
-// @ts-ignore
 import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
 import { ref, onMounted, type PropType } from 'vue'
 import { format } from 'date-fns'

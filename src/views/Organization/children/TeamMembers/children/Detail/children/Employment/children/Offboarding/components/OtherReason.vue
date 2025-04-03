@@ -1,6 +1,6 @@
 <template>
   <div class="flex flex-col relative">
-    <label class="mb-1 text-gray-600">If reason is others, please specify:</label>
+    <label class="mb-1 text-gray-600 dark:text-black-400">If reason is others, please specify:</label>
     <div class="flex flex-row">
       <div class="flex relative" v-if="form.busy && form.reason !== null">
         <spinner class="absolute left-[-21px]" />

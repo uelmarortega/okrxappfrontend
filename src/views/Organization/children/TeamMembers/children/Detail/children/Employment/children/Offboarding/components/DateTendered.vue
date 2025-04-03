@@ -1,51 +1,21 @@
 <template>
-  <div class="relative">
-    <label class="mb-1 text-gray-600">Date Tendered</label>
-    <div class="flex flex-row">
-      <div class="flex items-center relative" v-if="form.busy">
-        <spinner class="absolute left-[-21px] bottom-2" />
-      </div>
-
-      <FormInput
-        class="mt-1 w-[250px]"
-        :form="form"
-        :field="'date_tendered'"
-        :noBorder="true"
-        :noPadding="true"
-        :placeholder="'--'"
-        :readonly="true"
-        @click="enableShowDatePicker"
-      />
-    </div>
-    <div v-if="showDatePicker" class="absolute w-[300px]">
-      <datepicker
-        class="z-40"
-        calendar-class="hideTopBar !shadow-none !w-full border "
-        v-model="form.date_tendered"
-        :value="form.date_tendered"
-        @input="updateEmploymentOffboarding"
-        :inline="true"
-      />
-    </div>
+  <div class="w-[200px]">
+    <label class="mb-1 text-gray-600 dark:text-black-400">Date Tendered</label>
+    <DatePicker format="MMMM d, yyyy" id="hire_date" @day-click="updateEmploymentOffboarding" :form="form" field="date_tendered" />
   </div>
 </template>
 <script setup lang="ts">
 //npm
-// @ts-ignore
-import Datepicker from 'vuejs3-datepicker'
+import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
 import { ref, onMounted, type PropType } from 'vue'
 import { format } from 'date-fns'
-import { Spinner } from 'flowbite-vue'
-import {useToast} from 'vue-toast-notification';
+import { useToast } from 'vue-toast-notification';
 import 'vue-toast-notification/dist/theme-sugar.css';
-//related components
-import FormInput from '../../../../../components/FormInput.vue'
+
 //type
 import type { EmploymentOffboarding } from '@/types/Employment/EmploymentOffboarding'
 //store
 import { employmentOffboardingStore } from '@/stores/employment/employment_offboarding'
-//use
-import usePermission from '@/composables/usePermission'
 
 const showDatePicker = ref(false)
 
@@ -62,12 +32,6 @@ const form = ref<Form>(
   })
 )
 
-function enableShowDatePicker() {
-  if (usePermission().hasPermission('Team Members.update-all')) {
-    showDatePicker.value = !showDatePicker.value
-  }
-}
-
 function updateEmploymentOffboarding() {
   showDatePicker.value = false
   form.value.date_tendered = format(new Date(form.value.date_tendered), 'yyyy-MM-dd')
@@ -75,10 +39,10 @@ function updateEmploymentOffboarding() {
     props.employmentOffboarding?.employment_offboarding_id,
     form.value
   ).then(() => {
-    useToast().success('Date tendered has been updated successfully.',{position: 'top-right'})
+    useToast().success('Date tendered has been updated successfully.', { position: 'top-right' })
   }).catch(() => {
-      useToast().error('Error in updating the field.',{position: 'top-right'})
-    })
+    useToast().error('Error in updating the field.', { position: 'top-right' })
+  })
 }
 
 onMounted(async () => {
