@@ -1,7 +1,7 @@
 <template>
   <div class="w-[200px]">
     <label class="mb-1 text-gray-600 dark:text-black-400">Date Tendered</label>
-    <DatePicker format="MMMM d, yyyy" id="hire_date" @day-click="updateEmploymentOffboarding" :form="form" field="date_tendered" />
+    <DatePicker format="MMMM d, yyyy" id="date_tendered" @day-click="updateEmploymentOffboarding" :form="form" field="date_tendered" />
   </div>
 </template>
 <script setup lang="ts">
@@ -49,8 +49,3 @@ onMounted(async () => {
   form.value.fill(props.employmentOffboarding)
 })
 </script>
-<style>
-.hideTopBar .vuejs3-datepicker__calendar-topbar {
-  display: none;
-}
-</style>

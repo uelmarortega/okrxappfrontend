@@ -6,7 +6,7 @@
       </div>
       <div>
         <div id="date-string" class="flex items-center w-full text-base border rounded-md pl-[40px] pr-[10px] dark:text-white dark:border-gray-600" :class="[
-      isOpen ? 'ring-2 ring-blue-300' : '',
+      isOpen ? 'ring-2 ring-primary' : '',
       date === null ? 'text-gray-500' : 'text-gray-900 ',
       form.errors.has(field) ? 'border-red-500' : 'border-gray-300',
       isStaticStyle ? 'h-[21.2px]' : 'h-[33.2px]'
@@ -65,6 +65,10 @@ const props = defineProps({
     type: Boolean,
     default: true
   },
+  placeholder: {
+    type: String,
+    default: 'No Date Selected'
+  },
   disabledDates: {
     type: Array
   },
@@ -98,7 +102,7 @@ const date = computed({
 const datepicker = ref(null)
 const isOpen = ref(false)
 const dateFormatString = computed(() => {
-  return date.value ? vformat(date.value, props.format) : 'No Date Selected'
+  return date.value ? vformat(date.value, props.format) : props.placeholder
 })
 const disabledDate = computed(() => {
   return [
