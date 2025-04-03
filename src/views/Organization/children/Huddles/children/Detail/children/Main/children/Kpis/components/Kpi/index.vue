@@ -4,7 +4,13 @@
       <div class="pr-3 pt-2">
         <VKpi :is-active="true" class="!relative mt-2" width="20" />
       </div>
-      <div>{{ kpi.objective_statement }}</div>
+      <div class="flex items-center space-x-2">
+        <p>{{ kpi.objective_statement }}</p>
+        <div v-if="kpi.recipient_id" class="flex items-center space-x-1 bg-green-50 text-green-500 p-1 text-xs rounded-md">
+          <Fa :icon="['fas', 'chart-network']"/>
+          <p>Connected</p>        
+        </div>
+      </div>
 
       <div class="ml-auto">
         <div class="ml-auto">

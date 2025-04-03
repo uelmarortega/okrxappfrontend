@@ -12,8 +12,8 @@
       </HuddleSearchSelect>
     </div>
     <div v-if="currentHuddle" class="p-3">
-      <label class="text-gray-600">Select from {{ currentHuddle.name }}'s Scoreboard</label>
-      <BrainstormSelect ref="huddleBrainstorm" :okrxable-id="currentHuddle.huddle_id" okrxable-type="huddle" class="mt-4"
+      <label class="text-gray-600">Select from {{ currentHuddle.name }}'s {{ okrxStore().isKpi(props.okrx) ? 'KPI' : 'Scoreboard' }}</label>
+      <BrainstormSelect ref="huddleBrainstorm" :okrxable-id="currentHuddle.huddle_id" :okrxable-type="okrxableType" class="mt-4"
         :form="form" :isRecipient="isRecipient" :okrx="okrx"  @selected="selectedOkrxFinal"/>
     </div>
     <div v-else class="p-3 text-muted text-center">
@@ -25,7 +25,7 @@
 </template> 
 <script setup lang="ts">
 //npm dependencies
-import { ref , type PropType} from 'vue'
+import { computed, ref , type PropType} from 'vue'
 
 // types
 import type { Okrx } from '@/types/Okrx/Okrx'
@@ -33,8 +33,11 @@ import type { Okrx } from '@/types/Okrx/Okrx'
 //common components
 import HuddleSearchSelect from '@/components/atomic-design/molecules/HuddleSearchSelect.vue'
 import BrainstormSelect from './BrainstormSelect/index.vue'
+
+// store
+import { okrxStore } from '@/stores/okrx/okrx'
   
-defineProps({
+const props = defineProps({
   form: {
     type: Object,
     required: true
@@ -52,6 +55,14 @@ defineProps({
 const emits = defineEmits(['selected'])
 const currentHuddle: any = ref(null)
 
+const okrxableType = computed(() => {
+  if (okrxStore().isKpi(props.okrx)) {
+    return 'huddle-kpi'
+  } else {
+    return 'huddle'
+  }
+})
+
 function handleSelectedItem(data: any) {
   currentHuddle.value = data
 }
@@ -62,6 +73,5 @@ function removeSelectedItem() {
 
 function selectedOkrxFinal(value:any){
   emits('selected', value)
-}
-  
+}  
 </script>

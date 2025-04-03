@@ -31,6 +31,12 @@
           </template>
           Hide Total
         </list-group-item>
+        <list-group-item @click="openEditModal">
+          <template #prefix>
+            <Fa :icon="['fas', 'chart-network']"></Fa>
+          </template>
+          Connect
+        </list-group-item>
         <list-group-item @click="$emit('activity')">
           <template #prefix>
             <Fa :icon="['fas', 'list']"></Fa>
@@ -46,6 +52,8 @@
       </list-group>
     </dropdown>
   </div>
+
+  <EditModal ref="editModal" :kpi="kpi" />
 </template>
 <script setup lang="ts">
 // npm dependencies
@@ -61,6 +69,9 @@ import { okrxStore } from '@/stores/okrx/okrx';
 import type { Okrx } from '@/types/Okrx/Okrx';
 import type { KpiDetail } from '@/types/Kpi/KpiDetail';
 
+// components
+import EditModal from './EditModal/index.vue'
+
 const props = defineProps({
   kpi: {
     type: Object as PropType<Okrx>,
@@ -74,6 +85,7 @@ const form: any = ref(
     show_total: null
   })
 )
+const editModal = ref<InstanceType<typeof EditModal>>()
 
 const kpi_detail = computed(() => kpiDetailStore().entries.find((detail: KpiDetail) => detail.okrx_id === props.kpi.okrx_id))
 
@@ -149,5 +161,9 @@ function duplicateKpi() {
         })
     }
   })
+}
+
+function openEditModal() {
+  editModal.value?.show()
 }
 </script>
