@@ -1,5 +1,5 @@
 <template>
-  <div :class="(isSelected ? 'border-primary ' : '') + toleranceClasses" class="h-[10px] border rounded cursor-pointer"
+  <div :class="(isSelected ? 'border-primary ' : '') + toleranceClasses" class="h-[10px] border dark:border-gray-600 dark:bg-black-800/50 rounded cursor-pointer"
     v-tippy="{ content: tippyContent, placement: 'bottom' }">
     <div class="hidden">{{ waypointTrend }} -- {{ okrx.warning_tolerance_from }}</div>
   </div>

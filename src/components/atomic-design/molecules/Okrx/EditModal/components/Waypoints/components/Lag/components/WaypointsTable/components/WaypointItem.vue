@@ -1,6 +1,6 @@
 <template>
   <tr class="waypoint-create-form">
-    <td class="border-r border-b relative">
+    <td class="border-r border-b dark:text-white dark:border-b-gray-700 dark:border-r-gray-700 relative">
       <div class="delete-btn">
         <button @click="remove" class="btn btn-sm p-0 text-danger">
           <Fa :icon="['fal', 'trash-alt']" />
@@ -17,18 +17,18 @@
         <button class="btn bg-primary text-white rounded-full h-[20px] w-[20px]">+</button>
       </div>
     </td>
-    <td class="border-r border-b">
-      <input v-model="localValue" @change="validateValue" type="number" class="text-right" />
+    <td class="border-r border-b dark:text-white dark:border-b-gray-700 dark:border-r-gray-700">
+      <input v-model="localValue" @change="validateValue" type="number" class="text-right dark:bg-black-900 dark:text-white" />
     </td>
-    <td class="border-r border-b" v-if="okrx.enable_stretch_target">
+    <td class="border-r border-b dark:text-white dark:border-b-gray-700 dark:border-r-gray-700" v-if="okrx.enable_stretch_target">
       <input
         v-model="localStretchTarget"
         @change="validateStretchTarget"
         type="number"
-        class="text-right"
+        class="text-right dark:bg-black-900 dark:text-white"
       />
     </td>
-    <td class="border-b">
+    <td class="border-b dark:text-white dark:border-b-gray-700">
       <div class="relative">
         <input
           v-model="localDate"
@@ -36,7 +36,7 @@
           type="date"
           :min="minDate"
           :max="maxDate"
-          class="text-right"
+          class="text-right dark:bg-black-900 dark:text-white"
         />
       </div>
     </td>

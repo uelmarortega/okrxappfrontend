@@ -4,7 +4,7 @@
       {{ placeholder }}
     </div>
     <input
-      class="out outline-none !ring-0"
+      class="out outline-none !ring-0 dark:text-white dark:!border-b-gray-600"
       v-model="form[field]"
       :name="field"
       :type="type"
@@ -100,7 +100,7 @@ export default {
     padding-bottom: 2px;
     border-bottom: 1px solid #d1d3e2;
     background: transparent;
-
+    
     &:focus {
       border-color: #4D11F6;
     }

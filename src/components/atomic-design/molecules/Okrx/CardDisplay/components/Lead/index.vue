@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="relative">
-      <div class="flex p-2 cursor-pointer dark:text-white dark:bg-black-900" @click="$emit('fullNameClicked')">
+      <div class="flex p-2 cursor-pointer dark:text-white dark:bg-black-600" @click="$emit('fullNameClicked')">
         <div class="w-full"></div>
         <div class="ml-auto" v-tippy="'Finish'">
           <!-- Cumulative Value -->
@@ -15,11 +15,11 @@
       </div>
       <div class="absolute right-0 top-0 py-1 translate-x-[50%]">
         <Button v-tippy="`<span class='capitalize'>${okrx.frequency} tracking</span>`" @click="displayMode = 'default'"
-          :class="{ 'bg-white': displayMode != 'default' }" class="!px-1 block !rounded border"></Button>
+          :class="{ 'bg-white': displayMode != 'default' }" class="!px-1 block !rounded border dark:border-gray-600"></Button>
         <Button v-tippy="'Cumulative Target'" @click="displayMode = 'cumulative'"
-          :class="{ 'bg-white': displayMode != 'cumulative' }" class="!px-1 block !rounded mt-1 border"></Button>
+          :class="{ 'bg-white': displayMode != 'cumulative' }" class="!px-1 block !rounded mt-1 border dark:border-gray-600"></Button>
       </div>
-      <div class="p-2 dark:bg-black-900" v-if="selectedWaypoint">
+      <div class="p-2 dark:bg-black-600" v-if="selectedWaypoint">
         <!-- progress input -->
         <ProgressInput v-show="displayMode === 'default'" :okrx="okrx" :currentTrend="selectedWaypoint" />
         <CumulativeProgressBar v-show="displayMode === 'cumulative'" :okrx="okrx" :currentWaypoint="selectedWaypoint"
