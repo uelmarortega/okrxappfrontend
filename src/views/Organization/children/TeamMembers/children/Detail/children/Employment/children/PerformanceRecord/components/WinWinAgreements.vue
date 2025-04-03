@@ -1,6 +1,6 @@
 <template>
     <div class="mt-7 mb-[60px]">
-        <h6 class="mb-1">Next WIN:WIN Schedule</h6>
+        <h6 class="mb-1 dark:text-black-400">Next WIN:WIN Schedule</h6>
         <div class="bg-blue-600 flex h-[150px] text-white rounded-md py-6 px-10">
             <div class="h-full flex flex-col justify-center items-center border-right text-right pr-3 ">
                 <h1 class="font-weight-normal text-5xl">{{ reviewDay }}</h1>

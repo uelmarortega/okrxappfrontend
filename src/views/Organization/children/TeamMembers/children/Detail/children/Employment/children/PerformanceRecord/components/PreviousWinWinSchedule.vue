@@ -1,20 +1,20 @@
 <template>
-  <div>
-    <p class="mb-1 font-semibold text-[15px]">Previous WIN:WIN Schedule</p>
-    <h6 class="mb-2">Completed Reviews</h6>
+  <div> 
+    <p class="mb-1 font-semibold text-[15px] dark:text-black-400">Previous WIN:WIN Schedule</p>
+    <h6 class="mb-2 dark:text-black-400">Completed Reviews</h6>
     <Table ref="" :query="query" :ajaxUrl="'win_win_reports'" identifierField="win_win_report_id"
       @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded">
       <template v-slot:header>
-        <tr class="bg-gray-50">
-          <th class="px-4 py-3 w-[150px] text-gray-700 border-r font-bold text-sm">Playback Session</th>
-          <th class="px-4 py-3 w-[248px] text-gray-700 font-bold text-sm border-r">Status</th>
-          <th class="px-4 py-3 w-[150px] text-gray-700 font-bold text-sm border-r">Date</th>
-          <th class="px-4 py-3 w-[248px] text-gray-700 font-bold text-sm border-r">Title</th>
-          <th class="px-4 py-3 w-[248px] text-gray-700 font-bold text-sm ">Facilitator</th>
+        <tr class="bg-gray-50 dark:bg-black-700 dark:text-black-400">
+          <th class="px-4 py-3 w-[150px] text-gray-700 font-bold text-sm dark:text-black-400 border-r dark:border-r-gray-700">Playback Session</th>
+          <th class="px-4 py-3 w-[248px] text-gray-700 font-bold text-sm dark:text-black-400 border-r dark:border-r-gray-700">Status</th>
+          <th class="px-4 py-3 w-[150px] text-gray-700 font-bold text-sm dark:text-black-400 border-r dark:border-r-gray-700">Date</th>
+          <th class="px-4 py-3 w-[248px] text-gray-700 font-bold text-sm dark:text-black-400 border-r dark:border-r-gray-700">Title</th>
+          <th class="px-4 py-3 w-[248px] text-gray-700 font-bold text-sm dark:text-black-400 border-r dark:border-r-gray-700">Facilitator</th>
         </tr>
       </template>
       <template v-slot:body="row">
-        <td class="px-3 py-3 border-r text-center">
+        <td class="px-3 py-3 border-r dark:border-r-gray-700 dark:border-b-gray-700 text-center">
           <div @click="handleViewRecording(row.latest_session, row)"
             v-tippy="isSessionComplete(row.latest_session) ? 'View Session Recording' : 'Playback Unavailable'">
             <div class="p-1 px-2 rounded inline-block" :class="statusClass(row.latest_session)">
@@ -22,22 +22,23 @@
             </div>
           </div>
         </td>
-        <td class="px-3 py-3 text-center border-r">
+        <td class="px-3 py-3 text-center border-r dark:border-r-gray-700 dark:border-b-gray-700">
           <div class="capitalize p-1 rounded-md" :class="row.status">
             {{ row.status }}
           </div>
         </td>
-        <td class="px-3 py-3 border-r border-b text-base">{{ format(new Date(row.schedule.start_date), 'dd MMMM yyyy')
-          }}</td>
-        <td class="px-3 py-3 border-r botder-b text-base">{{ row.name }}</td>
+        <td class="px-3 py-3 border-r dark:border-r-gray-700 dark:border-b-gray-700 border-b text-base dark:text-black-400">
+          {{ format(new Date(row.schedule.start_date), 'dd MMMM yyyy') }}
+        </td>
+        <td class="px-3 py-3 border-r dark:border-r-gray-700 dark:border-b-gray-700 border-b text-base dark:text-black-400">
+          {{ row.name }}
+        </td>
         <td class="px-3 py-3 text-base flex">
           <UserAvatar :user="row.facilitator" :size="35" class="w-9 mr-2 items-center" />
           <div class="flex flex-col">
-            <span class="text-[14px] font-semibold text-gray-700">{{ row.facilitator.profile.full_name }}</span>
-            <span class="text-gray-600">{{ Position.extractPositionTitle(row.facilitator) }} </span>
-
+            <span class="text-[14px] font-semibold text-gray-700 dark:text-white">{{ row.facilitator.profile.full_name }}</span>
+            <span class="text-gray-600 dark:text-black-400">{{ Position.extractPositionTitle(row.facilitator) }} </span>
           </div>
-
         </td>
       </template>
     </Table>
