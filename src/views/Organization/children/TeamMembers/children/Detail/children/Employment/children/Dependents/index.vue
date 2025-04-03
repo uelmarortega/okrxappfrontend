@@ -1,7 +1,7 @@
 <template>
   <div class="w-full mx-auto py-[50px] px-60">
     <div class="flex flex-row">
-      <label class="text-[#0b153e] text-[15px] font-semibold mr-2">Family Members</label>
+      <label class="text-[#0b153e] text-[15px] font-semibold mr-2 dark:text-black-400">Family Members</label>
       <div class="flex items-center" v-if="show">
         <spinner /><span class="ml-1">Adding ...</span>
       </div>
@@ -12,30 +12,32 @@
       :identifier-field="'employment_dependent_id'"
     >
       <template v-slot:header>
-        <tr class="bg-gray-50">
-          <th class="text-start px-4 py-3 w-[248px] text-gray-700 border font-bold">Full Name</th>
-          <th class="text-start px-4 py-2 w-[148px] text-gray-700 border font-bold">
+        <tr class="bg-gray-50 dark:bg-black-700 dark:text-black-400">
+          <th class="text-start px-4 py-3 w-[248px] text-gray-700 border font-bold dark:text-black-400 dark:border-gray-700">
+            Full Name
+          </th>
+          <th class="text-start px-4 py-2 w-[148px] text-gray-700 border font-bold dark:text-black-400 dark:border-gray-700">
             Relationship
           </th>
-          <th class="text-start px-4 py-2 w-[224px] text-gray-700 border font-bold">
+          <th class="text-start px-4 py-2 w-[224px] text-gray-700 border font-bold dark:text-black-400 dark:border-gray-700">
             Contact Number
           </th>
-          <th class="text-start px-4 py-2 w-[222px] text-gray-700 border font-bold">
+          <th class="text-start px-4 py-2 w-[222px] text-gray-700 border font-bold dark:text-black-400 dark:border-gray-700">
             As Emergency Contact
           </th>
         </tr>
       </template>
       <template v-slot:body="row">
-        <td class="px-3 py-3 border text-base" @click="selectItem(row.employment_dependent_id)">
+        <td class="px-3 py-3 border text-base dark:border-gray-600" @click="selectItem(row.employment_dependent_id)">
           <FullName :employmentDependent="row" @show-spiner="isShowSpinner" />
         </td>
-        <td class="px-4 py-4 border text-base" @click="selectItem(row.employment_dependent_id)">
+        <td class="px-4 py-4 border text-base dark:border-gray-600" @click="selectItem(row.employment_dependent_id)">
           <Relationship :employmentDependent="row" @show-spiner="isShowSpinner" />
         </td>
-        <td class="px-4 py-4 border text-base" @click="selectItem(row.employment_dependent_id)">
+        <td class="px-4 py-4 border text-base dark:border-gray-600" @click="selectItem(row.employment_dependent_id)">
           <ContactNo :employmentDependent="row" @show-spiner="isShowSpinner" />
         </td>
-        <td class="px-4 py-4 border text-base" @click="selectItem(row.employment_dependent_id)">
+        <td class="px-4 py-4 border text-base dark:border-gray-600" @click="selectItem(row.employment_dependent_id)">
           <AsEmergencyContact :employmentDependent="row" @show-spiner="isShowSpinner" />
         </td>
         <DeleteDependent :activeItem="activeItem || 0" :identifier="row.employment_dependent_id" />
@@ -48,7 +50,7 @@
       @update-added="employmentEntries"
     />
     <button
-      class="text-[#4D11F6] mt-3 hover:bg-[#4D11F6] rounded-md p-[4px] hover:text-white"
+      class="text-[#4D11F6] mt-3 hover:bg-[#4D11F6] rounded-md p-[4px] hover:text-white dark:text-white"
       @click="add()"
       v-if="!isAdd"
     >
