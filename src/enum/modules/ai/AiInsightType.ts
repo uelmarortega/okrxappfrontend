@@ -17,7 +17,7 @@ enum AiInsightType {
   TopWinsCoaching = 'top-wins-coaching',
   TeamMemberEmotionalStateCoaching = 'team-member-emotional-state-coaching',
   TopChallengesAndOpportunitiesCoaching = 'top-challenges-and-opportunities-coaching',
-  NewWaysAICoaching = 'new-ways-ai-coaching',
+  NewWaysYouUsedAI = 'new-ways-you-used-ai',
   
   CoachingLogOverview = 'coaching-log-overview',
 

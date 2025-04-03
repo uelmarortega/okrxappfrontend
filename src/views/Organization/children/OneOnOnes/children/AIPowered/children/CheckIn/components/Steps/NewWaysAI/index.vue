@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="text-lg !text-left mb-4">New ways you used AI</div>
+    <div class="text-lg !text-left mb-4 dark:text-white">New ways you used AI</div>
 
     <div class="space-y-3 !w-[800px]">
       <template v-for="(way, index) in ways" :key="index">

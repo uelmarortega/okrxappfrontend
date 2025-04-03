@@ -87,7 +87,7 @@ import TopChallenges from './components/TopChallenges/index.vue'
 import WordBarometerCoaching from './components/Coaching/WordBarometerCoaching.vue'
 import AICoachBtn from './components/AICoachBtn.vue'
 import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
-import NewWaysAI from './components/NewWaysAI/index.vue'
+import NewWaysAI from './components/NewWaysYouUsedAI/index.vue'
 
 const props = defineProps({
   oneOnOne: {
