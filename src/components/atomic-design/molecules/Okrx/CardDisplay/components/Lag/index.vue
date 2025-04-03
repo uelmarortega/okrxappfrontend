@@ -53,7 +53,7 @@
         <!-- Full Name Preview  -->
         <div
           @click="$emit('fullNameClicked')"
-          class="grow px-3 text-center line-clamp-2 cursor-pointer"
+          class="grow px-3 text-center line-clamp-2 cursor-pointer dark:text-white"
           v-html="useFullNamePreview().getFullNamePreview(okrx)"
         />
         <div class="font-semibold" v-tippy="'Finish'">
@@ -67,7 +67,7 @@
         </div>
       </div>
     </div>
-    <div class="relative bg-gray-100">
+    <div class="relative bg-gray-100 dark:bg-black-800/50">
       <div
         v-if="okrx.enable_stretch_target"
         class="bg-purple-500 flex absolute h-full"
@@ -113,7 +113,7 @@
         </div>
         <div class="ml-auto">
           <span class="px-2 font-bold inline-block" v-tippy="'Target'">
-            <div class="bg-gray-100">
+            <div class="bg-gray-100 dark:bg-transparent">
               {{
                 useOkrxMeasurementType().getValueWithMeasurementTypeStr(
                   okrx.measurement_type,

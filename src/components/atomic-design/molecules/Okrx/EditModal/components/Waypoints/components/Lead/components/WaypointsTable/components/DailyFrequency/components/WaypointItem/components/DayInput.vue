@@ -1,6 +1,6 @@
 <template>
-  <td class="border-r border-b relative">
-    <input v-model="input" @change="submit" :disabled="isDisabled" type="number" />
+  <td class="border-r border-b dark:border-r-gray-700 dark:border-b-gray-700 relative">
+    <input class="dark:bg-black-900 dark:text-white" v-model="input" @change="submit" :disabled="isDisabled" type="number" />
   </td>
 </template>
 <script setup lang="ts">

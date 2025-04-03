@@ -1,8 +1,8 @@
 <template>
   <div :id="`add-contributor-${okrx.okrx_id}`"
-    class="dont-drag node relative border shadow flex flex-col mb-3 p-1 rounded">
-    <div class="node-header border-b flex">
-      <div class="p-2">
+    class="dont-drag node relative border shadow flex flex-col mb-3 p-1 rounded bg-white dark:bg-black-800">
+    <div class="node-header border-b flex dark:border-b-gray-600">
+      <div class="p-2 dark:text-white">
         Add {{ isRecipient ? 'Recipient' : 'Contributing' }} Scoreboard
       </div>
       <div class="ml-auto px-[2px]">
@@ -26,7 +26,7 @@
       <div class="ml-auto">
         <Button :disabled="isDisableSubmitButton" class="bg-white border border-blue-700 " @click="submit">
           <Spinner color="purple" v-if="form.busy" class="inline mr-2" />
-          <span class="text-indigo-700" :class="{ ' hover:text-white': !isDisableSubmitButton }">
+          <span class="text-indigo-700 dark:text-white" :class="{ ' hover:text-white': !isDisableSubmitButton }">
             Confirm</span>
         </Button>
       </div>
@@ -158,7 +158,6 @@ function refreshContributingScoreboardValues(value: any) {
 <style scoped>
 .node {
   width: 400px !important;
-  background: white;
   overflow: auto;
 }
 

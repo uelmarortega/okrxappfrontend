@@ -2,10 +2,10 @@
     <div class="flex">
         <div class="mb-3">
             <div :id="`scoreboard-node-${okrx.okrx_id}`"
-                class="relative border-b shadow-xs rounded flex flex-col w-[300px] min-h-[80px] bg-white pb-[15px] p"
+                class="relative border-b shadow-xs rounded flex flex-col w-[300px] min-h-[80px] bg-white dark:bg-black-800 dark:border-b-gray-600 pb-[15px] p"
                 @mouseover="openOptions" @mouseleave="closeOption">
                 <div class="my-auto p-4">
-                    <div class="text-[14px] text-gray-700 font-bold mb-2">
+                    <div class="text-[14px] text-gray-700 font-bold mb-2 dark:text-white">
                         {{ okrx.xfactor_statement ?? okrx.objective_statement }}
                     </div>
                     <Owner :okrx="okrx" />
@@ -16,21 +16,21 @@
                         @clicked-options="closeRemoveModal" />
                 </div>
                 <div class="add-reciever absolute left-0 top-[50%] transform translate-x-[-50%] translate-y-[-50%]">
-                    <button class="bg-white rounded-[50%] border border-gray-300 flex justify-center"
+                    <button class="bg-white rounded-[50%] border border-gray-300 dark:border-gray-600 flex justify-center"
                         v-tippy="'Show Recipient'" v-if="isShowExpandRecipient" @click="expandRecipient">
                         <Fa :icon="['fal', 'chevron-left']" class="px-[8px] py-[7px] text-primary" />
                     </button>
-                    <button class="bg-white rounded-[50%] border border-gray-300 flex justify-center"
+                    <button class="bg-white rounded-[50%] border border-gray-300 dark:border-gray-600 dark:bg-black-800 flex justify-center"
                         v-tippy="'Add Recipient'" v-else-if="!isAddingRecipient && okrx.recipient_count == 0"
                         @click="addRecipientGoal">
-                        <Fa :icon="['fal', 'plus']" class="px-[8px] py-[7px] text-primary" />
+                        <Fa :icon="['fal', 'plus']" class="px-[8px] py-[7px] text-primary dark:text-white" />
                     </button>
                 </div>
                 <div class="add-contributor absolute right-0 top-[50%] transform translate-x-[50%] translate-y-[-50%]">
-                    <button class="bg-white rounded-[50%] border border-gray-300 flex justify-center"
+                    <button class="bg-white rounded-[50%] border border-gray-300 dark:border-gray-600 dark:bg-black-800 flex justify-center"
                         v-tippy="'Add Contributor'" v-if="okrx.contributors_count === 0 && !isAddingContributor"
                         @click="addContributingGoal">
-                        <Fa :icon="['fal', 'plus']" class="px-[8px] py-[7px] text-primary" />
+                        <Fa :icon="['fal', 'plus']" class="px-[8px] py-[7px] text-primary dark:text-white" />
                     </button>
                     <button class="bg-white rounded-[50%] border border-gray-300 flex justify-center"
                         v-tippy="'Show Contributors'" v-if="isShowExpandContributors" @click="expandContributors">
@@ -225,8 +225,7 @@ function expandContributors() {
 .node {
     width: 300px;
     min-height: 80px;
-    background: white;
-
+    
     .add-reciever {
         position: absolute;
         left: 0px;

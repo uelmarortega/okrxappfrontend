@@ -1,10 +1,10 @@
 <template>
   <div class="mx-auto max-w-[800px] p-4 pt-10 pb-6">
-    <h2 class="font-semibold text-lg">SourceWiki SOP</h2>
+    <h2 class="font-semibold text-lg dark:text-black-400">SourceWiki SOP</h2>
 
     <div class="mt-8">
       <div class="space-y-3">
-        <label for="sop_url" class="text-md font-semibold">
+        <label for="sop_url" class="text-md font-semibold dark:text-black-400">
           Add SourceWiki SOP Link
         </label>
         <div class="w-full flex items-center space-x-3">
