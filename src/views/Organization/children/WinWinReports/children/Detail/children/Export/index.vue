@@ -7,7 +7,6 @@
       </div>
     </div>
     <div class="export" v-if="anyFilterTrue" ref="previewContainer">
-
       <div class="detailed-info text-center mb-6" style="display: none;">
         <h2 class="text-md capitalize font-medium mb-3">{{ winWinReport?.name || winWinReport?.review_type || `WIN:WIN
           Review` }}</h2>
@@ -56,61 +55,58 @@
             </div>
           </div>
         </div>
-
       </div>
-
-
 
       <div :class="{ 'grid-container grid grid-cols-2 gap-4': !winWinReportStore().isExportPdfDownloaded }">
         <div class="flex flex-col space-y-4">
-          <div class="border bg-white macro"
+          <div class="border bg-white macro dark:border-gray-600 dark:bg-black-600/50"
             v-if="filterExportForm.note && hasPermission(authStore().user?.user_id, winWinReport)">
             <div class="p-4 overflow-auto">
-              <h2 class="text-lg font-medium mb-2">
+              <h2 class="text-lg font-medium mb-2 dark:text-white">
                 Keep Notes
               </h2>
               <Notes :winWinReport="winWinReport" :winWinReportId="winWinReport.win_win_report_id"
                 :session="currentSession" isExport />
             </div>
           </div>
-          <div class="border bg-white macro" v-if="filterExportForm.huddleStat">
+          <div class="border bg-white macro dark:border-gray-600 dark:bg-black-600/50" v-if="filterExportForm.huddleStat">
             <div class="p-4 overflow-auto">
               <HuddleStatistic :winWinReport="winWinReport" isExport />
             </div>
           </div>
-          <div class="border bg-white macro" v-if="filterExportForm.feedback">
+          <div class="border bg-white macro dark:border-gray-600 dark:bg-black-600/50" v-if="filterExportForm.feedback">
             <div class="p-4 overflow-auto">
-              <h2 class="text-lg font-medium mb-2">
+              <h2 class="text-lg font-medium mb-2 dark:text-white">
                 360 Degree Feedback
               </h2>
               <TsdFeedback :winWinReport="winWinReport" isExport />
             </div>
           </div>
-          <div class="border bg-white macro" v-if="filterExportForm.retroStat">
+          <div class="border bg-white macro dark:border-gray-600 dark:bg-black-600/50" v-if="filterExportForm.retroStat">
             <div class="p-4 overflow-auto">
               <RetroStat :winWinReport="winWinReport" isExport />
             </div>
           </div>
         </div>
         <div class="flex flex-col space-y-4" :class="{ 'pt-4': winWinReportStore().isExportPdfDownloaded }">
-          <div class="border bg-white macro" v-if="filterExportForm.scoreboard">
+          <div class="border bg-white macro dark:border-gray-600 dark:bg-black-600/50" v-if="filterExportForm.scoreboard">
             <div class="p-4 overflow-auto">
               <Scoreboard :winWinReport="winWinReport" isExport />
             </div>
           </div>
           <!-- @vue-ignore -->
-          <div class="border bg-white macro" v-if="filterExportForm.designedFuture">
+          <div class="border bg-white macro dark:border-gray-600 dark:bg-black-600/50" v-if="filterExportForm.designedFuture">
             <div class="p-4 overflow-auto">
               <DesignedFuture :winWinReport="winWinReport" isExport />
             </div>
           </div>
           <!-- @vue-ignore -->
-          <div class="border bg-white macro" v-if="filterExportForm.callToAction">
+          <div class="border bg-white macro dark:border-gray-600 dark:bg-black-600/50" v-if="filterExportForm.callToAction">
             <div class="p-4 overflow-auto">
               <CallToAction :winWinReport="winWinReport" isExport />
             </div>
           </div>
-          <div class="border bg-white macro" v-if="filterExportForm.oneOnOneStat">
+          <div class="border bg-white macro dark:border-gray-600 dark:bg-black-600/50" v-if="filterExportForm.oneOnOneStat">
             <div class="p-4 overflow-auto">
               <OneOnOneStat :winWinReport="winWinReport" isExport />
             </div>
@@ -118,22 +114,22 @@
         </div>
       </div>
       <div class="flex flex-col my-4 macro" v-if="filterExportForm.winWin">
-        <div class="border bg-white">
+        <div class="border bg-white dark:border-gray-600 dark:bg-black-600/50">
           <div class="p-4 overflow-auto">
             <WinWinHistory :winWinReport="winWinReport" isExport />
           </div>
         </div>
       </div>
       <div class="flex flex-col my-4 macro">
-        <div class="border bg-white">
+        <div class="border bg-white dark:border-gray-600 dark:bg-black-600/50">
           <div class="p-4 overflow-auto">
             <Signature :winWinReport="winWinReport" class="signature-info" />
           </div>
         </div>
       </div>
     </div>
-    <div v-else class="absolute-center text-center">
-      <div class="text-gray-400 mb-3">
+    <div v-else class="absolute-center text-center dark:text-black-400">
+      <div class="text-gray-400 mb-3 dark:text-black-400">
         <Fa :icon="['fas', 'empty-set']" class="text-[50px]" />
       </div>
       <div>

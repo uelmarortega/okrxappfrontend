@@ -9,13 +9,13 @@
             </div>
 
             <div class="px-3 pb-3">
-              <div class="bg-white rounded border flex">
+              <div class="bg-white rounded border flex dark:bg-black-700 dark:border-gray-600">
                 <div class="p-3">
                   <TeamMemberAvatar :winWinReport="winWinReport" />
                 </div>
-                <div v-if="user" class="border-l grow flex flex-col">
-                  <div class="grow p-3 border-b flex items-center">
-                    <div class="text-lg font-semibold">
+                <div v-if="user" class="border-l grow flex flex-col dark:border-l-gray-600">
+                  <div class="grow p-3 border-b flex items-center dark:border-b-gray-600">
+                    <div class="text-lg font-semibold dark:text-white">
                       {{ user.profile?.full_name }}
                     </div>
                     <div class="ml-auto flex items-center"
@@ -28,7 +28,7 @@
                           v-if="useWinWinReport().checkIfAuthCanEdit(winWinReport) && winWinReport.status !== 'completed'"
                           v-tippy="{ content: 'Edit WIN:WIN' }"
                           :to="{ name: 'win_win_reports.edit', params: { win_win_report_id: winWinReport.win_win_report_id } }"
-                          variant="light" class="mr-2">
+                          variant="light" class="mr-2 dark:!bg-black-600 dark:focus:ring-0 dark:border-gray-600 dark:text-white">
                           <Fa :icon="['fal', 'pen']" />
                         </Button>
 
@@ -39,38 +39,38 @@
                         isNotRecurring />
                     </div>
                   </div>
-                  <div class="flex border-b">
-                    <div class="flex-1 p-3 border-r">
-                      <span class="text-gray-500"> Position: </span>
-                      <span class="font-semibold">
+                  <div class="flex border-b dark:border-b-gray-600">
+                    <div class="flex-1 p-3 border-r dark:border-r-gray-600">
+                      <span class="text-gray-500 dark:text-black-400"> Position: </span>
+                      <span class="font-semibold dark:text-black-400">
                         {{ user.profile?.role }}
                       </span>
                     </div>
-                    <div class="flex-1 p-3 border-r">
-                      <span class="text-gray-500"> Client: </span>
-                      <div class="font-semibold">{{ client?.name || 'GoTeam Inc.' }}</div>
+                    <div class="flex-1 p-3 border-r dark:border-r-gray-600">
+                      <span class="text-gray-500 dark:text-black-400"> Client: </span>
+                      <div class="font-semibold dark:text-black-400">{{ client?.name || 'GoTeam Inc.' }}</div>
                     </div>
                     <div class="flex-1 p-3">
-                      <span class="text-gray-500"> Employment Start Date: </span>
-                      <span class="font-semibold">
+                      <span class="text-gray-500 dark:text-black-400"> Employment Start Date: </span>
+                      <span class="font-semibold dark:text-black-400">
                         {{ useDateFormatter().formatDate(winWinReport.employment_date) }}
                       </span>
                     </div>
                   </div>
                   <div class="flex">
-                    <div class="flex-1 p-3 border-r">
+                    <div class="flex-1 p-3 border-r dark:border-r-gray-600">
                       <span class="text-gray-500"> Employment Category: </span>
-                      <span class="font-semibold">
+                      <span class="font-semibold dark:text-black-400">
                         {{ user.employment_profile?.employment_category || '--' }}
                       </span>
                     </div>
-                    <div class="flex-1 flex p-3 border-r">
-                      <div class="text-gray-500">Reviewer / Facilitator:</div>
+                    <div class="flex-1 flex p-3 border-r dark:border-r-gray-600">
+                      <div class="text-gray-500 dark:text-black-400">Reviewer / Facilitator:</div>
                       <Facilitator :winWinReport="winWinReport" />
                     </div>
                     <div class="flex-1 p-3">
-                      <span class="text-gray-500"> Period Covered (for this report): </span>
-                      <span class="font-semibold">
+                      <span class="text-gray-500 dark:text-black-400"> Period Covered (for this report): </span>
+                      <span class="font-semibold dark:text-black-400">
                         {{ useDateFormatter().formatDate(winWinReport.period_start_date) }} -
                         {{ useDateFormatter().formatDate(winWinReport.period_end_date) }}
                       </span>
@@ -87,14 +87,14 @@
                     <router-link :to="{ name: 'win_win_report.huddle_statistics', query: route.query }" custom
                       v-slot="{ route, href, navigate }">
                       <a v-tippy="{ content: 'Back to WIN:WIN', placement: 'bottom' }"
-                        class="px-2 py-1 active:ring-2 focus:ring-2 rounded mr-2" :href="href"
+                        class="px-2 py-1 active:ring-2 focus:ring-2 rounded mr-2 dark:text-black-400 dark:hover:text-white" :href="href"
                         @click="(evt) => { navigate(evt) }">
                         <Fa :icon="['fal', 'arrow-left']" />
                       </a>
                     </router-link>
                   </div>
                   <Status :status="winWinReport.status" />
-                  <div class="px-3 font-semibold">
+                  <div class="px-3 font-semibold dark:text-white">
                     {{ winWinReport.name }}
                   </div>
                 </div>
@@ -109,12 +109,12 @@
 
         <!-- export macro pdf -->
         <!-- @vue-ignore -->
-        <ExportMacro class="border-l"
+        <ExportMacro class="border-l dark:border-l-gray-600"
           v-if="winWinReportStore().isExportPdfExpanded || route.name === 'win_win_report.export_preview'"
           @filter-form-export="filterExport" :winWinReport="winWinReport" />
 
       </div>
-      <div class="bg-white border-l relative w-[60px]" v-if="route.name != 'win_win_report.export_preview'">
+      <div class="bg-white border-l relative w-[60px] dark:border-l-gray-600" v-if="route.name != 'win_win_report.export_preview'">
         <Macros :winWinReport="winWinReport" class="macros" />
       </div>
     </div>

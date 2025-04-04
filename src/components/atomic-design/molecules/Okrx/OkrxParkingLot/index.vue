@@ -5,12 +5,12 @@
     </div>
     <div class="pt-2 h-full w-full">
       <div class="flex flex-col space-y-3 px-4" v-if="isLoading">
-        <div class="h-2 bg-slate-300 rounded"></div>
+        <div class="h-2 bg-slate-300 rounded dark:bg-black-700"></div>
         <div class="grid grid-cols-3 gap-4">
-          <div class="h-2 bg-slate-300 rounded col-span-2"></div>
-          <div class="h-2 bg-slate-200 rounded col-span-1"></div>
+          <div class="h-2 bg-slate-300 rounded col-span-2 dark:bg-gray-700"></div>
+          <div class="h-2 bg-slate-200 rounded col-span-1 dark:bg-gray-700"></div>
         </div>
-        <div class="h-2 bg-slate-300 rounded"></div>
+        <div class="h-2 bg-slate-300 rounded dark:bg-black-700"></div>
       </div>
       <div v-else class="h-full w-full">
         <div  class="min-h-[50px]">

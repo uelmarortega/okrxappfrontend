@@ -1,11 +1,11 @@
 <template>
-  <div class="absolute w-full h-full bg-white rounded border flex flex-col">
-    <div class="border-b p-3 flex">
-      <div class="font-semibold text-lg">360 Degree Feedback</div>
+  <div class="absolute w-full h-full bg-white rounded border flex flex-col dark:bg-black-700 dark:border-gray-600">
+    <div class="border-b p-3 flex dark:border-b-gray-600">
+      <div class="font-semibold text-lg dark:text-white">360 Degree Feedback</div>
       <AISummaryBtn v-if="currentSession" class="ml-auto" :winWinReport="winWinReport" :session="currentSession" />
     </div>
     <div class="relative grow flex">
-      <div class="border-r w-[300px] p-4">
+      <div class="border-r w-[300px] p-4 dark:border-r-gray-600">
         <router-link
           v-if="sessionMeta?.tsd_feedback_ai_summary_status == 'completed'"
           :to="{ name: 'win_win_report.tsd_feedback.ai_summary' }"
@@ -13,8 +13,8 @@
           v-slot="{ isActive, href, navigate }"
         >
           <a
-            :class="{ 'bg-gray-100 text-primary': isActive }"
-            class="block relative p-3 rounded mb-2"
+            :class="{ 'bg-gray-100 text-primary dark:bg-black-800 dark:text-white': isActive }"
+            class="block relative p-3 rounded mb-2 dark:text-black-400 dark:hover:text-white"
             :href="href"
             @click="navigate"
           >
@@ -28,8 +28,8 @@
           v-slot="{ isActive, href, navigate }"
         >
           <a
-            :class="{ 'bg-gray-100 text-primary': isActive }"
-            class="block relative p-3 rounded mb-2"
+            :class="{ 'bg-gray-100 text-primary dark:bg-black-800 dark:text-white': isActive }"
+            class="block relative p-3 rounded mb-2 dark:text-black-400 dark:hover:text-white"
             :href="href"
             @click="navigate"
           >
@@ -44,8 +44,8 @@
           v-slot="{ isActive, href, navigate }"
         >
           <a
-            :class="{ 'bg-gray-100 text-primary': isActive }"
-            class="block relative p-3 rounded mb-2"
+            :class="{ 'bg-gray-100 text-primary dark:bg-black-800 dark:text-white': isActive }"
+            class="block relative p-3 rounded mb-2 dark:text-black-400 dark:hover:text-white"
             :href="href"
             @click="navigate"
           >
@@ -59,8 +59,8 @@
           v-slot="{ isActive, href, navigate }"
         >
           <a
-            :class="{ 'bg-gray-100 text-primary': isActive }"
-            class="block relative p-3 rounded mb-2"
+            :class="{ 'bg-gray-100 text-primary dark:bg-black-800 dark:text-white': isActive }"
+            class="block relative p-3 rounded mb-2 dark:text-black-400 dark:hover:text-white"
             :href="href"
             @click="navigate"
           >

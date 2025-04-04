@@ -1,7 +1,7 @@
 <template>
-  <div class="w-full h-full bg-white rounded border flex flex-col">
-    <div class="border-b p-3">
-      <div class="font-semibold text-lg">{{
+  <div class="w-full h-full bg-white rounded border flex flex-col dark:bg-black-700 dark:border-gray-600">
+    <div class="border-b p-3 dark:border-b-gray-600">
+      <div class="font-semibold text-lg dark:text-white">{{
         shouldScheduleNextWinWin ? 'Schedule Next WIN:WIN Review' : 'Acknowledge WIN:WIN Review'
       }}
       </div>
@@ -11,13 +11,13 @@
         <div class="grow flex flex-col justify-center">
           <div>
             <div class="flex justify-center items-center">
-              <div class="text-6xl" :class="!isAcknowledged ? 'text-gray-500' : 'text-indigo-600'">
+              <div class="text-6xl" :class="!isAcknowledged ? 'text-gray-500 dark:text-black-400' : 'text-indigo-600 dark:text-white'">
                 <Fa :icon="['fal', 'file-signature']" />
               </div>
             </div>
             <div class="p-3 text-center">
-              <div class="font-semibold text-lg">Acknowledgement</div>
-              <div class="text-sm text-gray-500">Please affix signature to indicate that both parties acknowledged this
+              <div class="font-semibold text-lg dark:text-black-400">Acknowledgement</div>
+              <div class="text-sm text-gray-500 dark:text-black-400">Please affix signature to indicate that both parties acknowledged this
                 meeting.</div>
 
               <!-- ACKNOWLEDGEMENT -->

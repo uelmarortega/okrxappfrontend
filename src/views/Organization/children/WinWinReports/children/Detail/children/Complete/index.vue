@@ -1,23 +1,23 @@
 <template>
-  <div class="w-full h-full bg-white rounded border flex flex-col"
+  <div class="w-full h-full bg-white rounded border flex flex-col dark:bg-black-700 dark:border-gray-600"
     v-if="isLoaded && (!isAcknowledged || !isCurrentUserLeader)">
     <UnableToAccessPage :title="'Access Restricted'"
       :description="'You might not have access to this page, or the leader and member should acknowledge before scheduling.'" />
   </div>
-  <div class="absolute w-full h-full bg-white rounded border flex flex-col" v-else>
-    <div class="border-b p-3">
-      <div class="font-semibold text-lg">{{
+  <div class="absolute w-full h-full bg-white rounded border flex flex-col dark:bg-black-700 dark:border-gray-600" v-else>
+    <div class="border-b p-3 dark:border-b-gray-600">
+      <div class="font-semibold text-lg dark:text-white">{{
       shouldScheduleNextWinWin ? 'Schedule Next WIN:WIN Review' : 'Complete WIN:WIN Review'
     }}
       </div>
     </div>
     <div v-if="shouldScheduleNextWinWin && isLoaded" class="grow flex flex-col">
       <div class="relative grow flex">
-        <div class="border-r flex flex-col justify-between p-4 relative w-[260px]">
+        <div class="border-r flex flex-col justify-between p-4 relative w-[260px] dark:border-r-gray-600">
           <div class="listed-links">
             <RouterLink v-for="(menu, index) in menuItems" :key="index" v-slot="{ href, isActive, navigate }"
               :to="{ name: menu.link }">
-              <a :href="href" @click="navigate" :class="{ 'link-active': isActive }" class="rounded link-item flex">
+              <a :href="href" @click="navigate" :class="{ 'link-active': isActive }" class="rounded link-item flex dark:text-black-400">
                 <div class="flex items-center justify-between">
                   <div>
                     {{ menu.name }}
@@ -50,13 +50,13 @@
           </PerfectScrollbar>
         </div>
       </div>
-      <div class="border-t p-3 text-right">
-        <Button @click="$router.push({ name: 'win_win_report.huddle_statistics' })" class="mr-2" type="button"
+      <div class="border-t p-3 text-right dark:border-t-gray-600">
+        <Button @click="$router.push({ name: 'win_win_report.huddle_statistics' })" class="!text-base !px-2 !py-1 !rounded mr-2 dark:!bg-black-600 dark:border-gray-600 dark:text-white" type="button"
           color="light">
           Cancel
         </Button>
 
-        <Button type="button" outline class="!text-base !px-2 !py-1 !rounded" @click="submit" :disabled="form.busy">
+        <Button type="button" outline class="!text-base !px-2 !py-1 !rounded dark:bg-primary dark:text-white" @click="submit" :disabled="form.busy">
           <spinner class="inline-block mr-2" v-if="form.busy" />
           Submit
         </Button>
@@ -68,24 +68,24 @@
         <div class="grow flex flex-col justify-center">
           <div>
             <div class="flex justify-center items-center">
-              <div class="text-6xl text-gray-500">
+              <div class="text-6xl text-gray-500 dark:text-black-400">
                 <Fa :icon="['fal', 'calendar']" />
               </div>
-              <div class="text-2xl text-gray-500 px-4">
+              <div class="text-2xl text-gray-500 px-4 dark:text-black-400">
                 <Fa :icon="['fal', 'arrow-right']" />
               </div>
-              <div class="text-6xl text-primary">
+              <div class="text-6xl text-primary dark:text-white">
                 <Fa :icon="['fal', 'calendar']" />
               </div>
             </div>
             <div class="p-3 text-center">
-              <div class="font-semibold text-lg">Schedule Next WIN:WIN Review</div>
-              <div class="text-sm text-gray-500">Would you like to schedule the next WIN:WIN Review?</div>
+              <div class="font-semibold text-lg dark:text-black-400">Schedule Next WIN:WIN Review</div>
+              <div class="text-sm text-gray-500 dark:text-black-400">Would you like to schedule the next WIN:WIN Review?</div>
               <div class="flex justify-center mt-3">
                 <Button class="mr-2" @click="shouldScheduleNextWinWin = true" type="button">
                   Yes
                 </Button>
-                <Button @click="completeWithoutNext" type="button" color="light">
+                <Button @click="completeWithoutNext" type="button" color="light" class="dark:!bg-black-600 dark:border-gray-600 dark:text-white">
                   No
                 </Button>
               </div>

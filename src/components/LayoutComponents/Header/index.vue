@@ -45,7 +45,7 @@
         <h6 class="font-bold text-right capitalize text-gray-700 dark:text-white">{{ auth.profile?.full_name }}</h6>
         <p class="text-right text-sm font-semibold text-gray-500 dark:text-black-400">{{ auth.profile?.role }}</p>
       </div>
-      <UserDropdown class="mx-3" />
+      <UserDropdown class="ml-3" />
     </div>
   </div>
 </template>

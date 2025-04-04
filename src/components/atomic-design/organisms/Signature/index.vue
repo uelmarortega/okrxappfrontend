@@ -52,7 +52,7 @@
               Remove
             </button>
             <button type="button" @click="clear" :class="isClearDrawHidden" v-else
-              class="text-primary px-3 py-[0.32rem] text-base rounded hover:bg-primary/[.15] border border-primary-400 mr-1">
+              class="text-primary px-3 py-[0.32rem] text-base rounded hover:bg-primary/[.15] border border-primary-400 mr-1 dark:border-gray-600 dark:text-white dark:hover:bg-black-700">
               Clear
             </button>
           </div>

@@ -78,7 +78,7 @@
               <TimeSchedule :time="row.schedule" class="ml-1" />
             </p>
           </td>
-          <td class="border-r border-b text-base py-2 px-4 text-center dark:border-b-gray-700 dark:border-r-gray-700">
+          <td class="border-b text-base py-2 px-4 text-center dark:border-b-gray-700 dark:border-r-gray-700">
             <Action :one-on-one="row" @removed="reload" />
           </td>
         </template>

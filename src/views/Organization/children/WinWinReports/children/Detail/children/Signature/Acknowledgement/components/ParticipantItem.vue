@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="md:flex items-center border rounded p-3"
-      :class="!isAcknowledged ? 'border-gray-300' : 'border-blue-600'">
+      :class="!isAcknowledged ? 'border-gray-300 dark:border-gray-600' : 'border-blue-600 dark:border-white'">
       <div class="flex items-center ">
         <div class="member" v-if="user">
           <UserAvatar :id="user.user_id" class="rounded-full hover:ring-2 hover:ring-green-300" :size="32" :user="user"
@@ -12,13 +12,13 @@
         </div>
         <div class="ml-3" v-if="user">
           <div
-            class="font-medium text-left text-ellipsis overflow-hidden whitespace-nowrap w-[200px] smMinMax:w-[150px] lg:w-[200px]"
+            class="font-medium text-left text-ellipsis overflow-hidden whitespace-nowrap w-[200px] smMinMax:w-[150px] lg:w-[200px] dark:text-white"
             :class="{ 'user-data': route.name === 'win_win_report.export_preview' }"
             v-tippy="`${user.profile?.full_name}`">
             {{ user.profile?.full_name }}
           </div>
           <div
-            class="text-slate-400 text-sm text-ellipsis overflow-hidden text-left whitespace-nowrap smMinMax:w-[150px] lg:w-[200px]"
+            class="text-slate-400 text-sm text-ellipsis overflow-hidden text-left whitespace-nowrap smMinMax:w-[150px] lg:w-[200px] dark:text-black-400"
             :class="{ 'user-data': route.name === 'win_win_report.export_preview' }" v-tippy="`${user.profile?.role}`">
             {{ user.profile?.role || 'Unassigned' }}
           </div>
@@ -46,7 +46,7 @@
           </div>
           <div @click="handleAcknowledgement" v-else>
             <div v-if="!isUpdateLoading">
-              <img :src="finalUserSignature?.signature" class="signature-format-image border" />
+              <img :src="finalUserSignature?.signature" class="signature-format-image border dark:border-gray-600" />
             </div>
             <div v-else class="flex items-center justify-center">
               <Spinner color="purple" size="6" />
@@ -56,7 +56,7 @@
       </div>
     </div>
 
-    <div class="text-base font-medium text-right mt-2" v-if="isAcknowledged && acknowledgedAt">
+    <div class="text-base font-medium text-right mt-2 dark:text-black-400" v-if="isAcknowledged && acknowledgedAt">
       Signed, {{ acknowledgedAt }}
     </div>
 

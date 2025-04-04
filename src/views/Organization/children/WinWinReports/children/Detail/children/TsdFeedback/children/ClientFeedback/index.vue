@@ -6,7 +6,7 @@
     </div>
   </div>
   <div v-else>
-    <div class="p-3">You are not authorized to view this page.</div>
+    <div class="p-3 dark:text-black-400">You are not authorized to view this page.</div>
   </div>
 </template>
 <script setup lang="ts">

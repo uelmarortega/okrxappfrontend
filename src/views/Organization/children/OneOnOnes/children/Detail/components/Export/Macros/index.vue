@@ -1,11 +1,10 @@
 <template>
-  <div class="exportMacro w-[250px] ml-auto p-4 bg-white ">
-    <div class="text-base border rounded border-gray-500 p-2 mb-4">
-      <Fa :icon="['fal', 'info-circle']" class="text-primary" /> <span>The PDF export captures only the content
+  <div class="exportMacro w-[250px] ml-auto p-4 bg-white dark:bg-black-700 dark:border-l-gray-600">
+    <div class="text-base border rounded border-gray-500 p-2 mb-4 dark:border-gray-600 dark:text-black-400">
+      <Fa :icon="['fal', 'info-circle']" class="text-primary dark:text-white" /> <span>The PDF export captures only the content
         currently displayed on your screen.</span>
     </div>
-
-    <h6 class="mb-0 font-semibold text-ellipsis overflow-hidden whitespace-nowrap">
+    <h6 class="mb-0 font-semibold text-ellipsis overflow-hidden whitespace-nowrap dark:text-black-400">
       Select Macros to export:
     </h6>
 
@@ -53,7 +52,7 @@
         <span class="ml-[24px]">1:1 History</span>
       </Switch>
     </div>
-    <div class="border-t mt-3"></div>
+    <div class="border-t mt-3 dark:border-t-gray-600"></div>
     <div class="mt-3">
       <button v-if="route.name === 'one_on_one.export_preview'"
         class="w-full py-1 px-2  focus:outline-none focus:ring-2 rounded text-center text-white"

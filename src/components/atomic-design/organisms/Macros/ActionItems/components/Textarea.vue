@@ -1,8 +1,8 @@
 <template>
   <div>
-    <Default class="border" ref="editor" label=" " :debounce="1000" @change="handleUpdated" v-model="form.text">
+    <Default class="border dark:border-gray-600 dark:bg-black-600 dark:text-white" ref="editor" label=" " :debounce="1000" @change="handleUpdated" v-model="form.text">
       <template #prependToolbar>
-        <div v-if="form.busy" class="flex mr-5 items-center">
+        <div v-if="form.busy" class="flex mr-5 items-center dark:text-black-400">
           <Spinner color="purple" class="mr-2" />
           Saving...
         </div>

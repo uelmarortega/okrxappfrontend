@@ -10,7 +10,7 @@
           <th class="px-4 py-3 w-[248px] text-gray-700 font-bold text-sm dark:text-black-400 border-r dark:border-r-gray-700">Status</th>
           <th class="px-4 py-3 w-[150px] text-gray-700 font-bold text-sm dark:text-black-400 border-r dark:border-r-gray-700">Date</th>
           <th class="px-4 py-3 w-[248px] text-gray-700 font-bold text-sm dark:text-black-400 border-r dark:border-r-gray-700">Title</th>
-          <th class="px-4 py-3 w-[248px] text-gray-700 font-bold text-sm dark:text-black-400 border-r dark:border-r-gray-700">Facilitator</th>
+          <th class="px-4 py-3 w-[248px] text-gray-700 font-bold text-sm dark:text-black-400">Facilitator</th>
         </tr>
       </template>
       <template v-slot:body="row">

@@ -66,14 +66,14 @@
         <FontAwesomeIcon :icon="['fal', 'triangle-exclamation']" class="text-[100px]" />
       </div>
       <div class="text-center mb-10">
-        <div class="text-3xl mb-2">Access Restricted</div>
-        <div class="text-base text-gray-500">
+        <div class="text-3xl mb-2 dark:text-black-400">Access Restricted</div>
+        <div class="text-base text-gray-500 dark:text-black-400">
           The team member should be the one in charge of completing the check-in.
         </div>
       </div>
       <div class="text-center">
         <router-link :to="{ name: 'one_on_one.ai_powered.insights' }"
-          class="border border-primary text-primary p-3 rounded-lg hover:bg-primary hover:text-white">
+          class="border border-primary text-primary p-3 rounded-lg hover:bg-primary hover:text-white dark:bg-primary dark:text-white">
           Go back to the waiting page
           <Fa class="ml-2 text-md" :icon="['fal', 'arrow-right']" />
         </router-link>
