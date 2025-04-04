@@ -1,5 +1,5 @@
 <template>
-  <div class="h-full flex flex-col bg-gray-100">
+  <div class="h-full flex flex-col bg-gray-100 dark:bg-black-700">
     <div class="grow relative">
       <ChatFeed ref="chatFeed" :chatable-id="chatableId" :chatable-type="chatableType" :unreadChatsCount="unreadChatsCount" />
     </div>

@@ -5,7 +5,7 @@
         <div class="dark:text-white">Task Priorities</div>
         <div class="mx-auto">
           <DateNavigation v-if="huddle.task_frequency == 'daily'" />
-          <AdvancedDate Navigation v-else />
+          <AdvancedDateNavigation Navigation v-else />
         </div>
       </div>
       <div class="bg-gray-100 rounded flex mb-10 dark:bg-black-600">

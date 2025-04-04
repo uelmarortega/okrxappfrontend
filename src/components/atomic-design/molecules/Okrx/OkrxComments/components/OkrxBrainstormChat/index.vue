@@ -1,5 +1,5 @@
 <template>
-      <div class="flex flex-col w-full h-[84vh] bg-white rounded">
+      <div class="flex flex-col w-full h-[84vh] bg-white dark:bg-black-800 rounded">
         <div class="border-b p-3">
           <OkrxPreview :okrx="okrx"/>
         </div>

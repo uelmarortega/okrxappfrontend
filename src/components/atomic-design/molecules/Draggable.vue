@@ -26,9 +26,9 @@
         v-if="!hideHandle && sort"
         :class="handleButtonTop ? '' : 'translate-y-[-50%] top-[50%]'"
         :style="{ top: handleButtonTop, left: handleButtonLeft }"
-        class="active:cursor-grabbing cursor-grab hidden handle default-handle absolute bg-white rounded border translate-x-[-50%] p-[2px] dark:border-gray-600"
+        class="active:cursor-grabbing cursor-grab hidden handle default-handle absolute bg-white rounded border translate-x-[-50%] p-[2px] dark:border-gray-600 dark:bg-black-600"
       >
-        <Fa :icon="['fas', 'grip-dots-vertical']" />
+        <Fa :icon="['fas', 'grip-dots-vertical']" class="dark:text-black-400" />
       </div>
     </div>
     <div v-if="$slots.footer" role="group" aria-label="Basic example" key="footer" class="_footer">

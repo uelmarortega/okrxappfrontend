@@ -1,7 +1,7 @@
 <template>
   <div
     v-if="editor"
-    class="flex flex-col relative"
+    class="flex flex-col relative dark:bg-black-700 dark:text-black-400"
     :class="{ 'ring-2 ring-blue-300 shadow-sm': isFocused }"
   >
     <bubble-menu :editor="editor" :tippy-options="{ duration: 100 }" v-if="editor">
