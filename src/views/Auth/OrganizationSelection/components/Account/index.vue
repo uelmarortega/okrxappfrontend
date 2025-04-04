@@ -1,6 +1,6 @@
 <template>
   <div class="border rounded drop-shadow-lg bg-white w-[4/12] dark:bg-black-600 dark:border-gray-600">
-    <div class="p-3 border-b text-base">
+    <div class="p-3 border-b text-base dark:border-b-gray-600">
       <span class="text-gray-600 dark:text-black-400">Registered organization for </span>
       <span class="text-primary dark:text-white"> {{ user.email }} </span>
     </div>

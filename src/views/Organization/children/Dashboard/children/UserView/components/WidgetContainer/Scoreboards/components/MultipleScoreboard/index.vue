@@ -4,7 +4,7 @@
       <Fa :icon="['fa', 'plus']" class="fa-xs cursor-pointer" /> <span class=" text-[12px]">Add Scoreboard</span>
     </Button>
     <div v-if="selectedMultipleScoreboards.length == 0"
-      class="border text-gray-600 p-2 text-base text-center rounded mt-4">No scoreboard selected</div>
+      class="border text-gray-600 p-2 text-base text-center rounded mt-4 dark:text-black-400 dark:border-gray-600">No scoreboard selected</div>
 
     <div class="py-4 mx-3" v-else>
       <div>

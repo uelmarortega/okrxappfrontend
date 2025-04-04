@@ -109,7 +109,7 @@
                     class="flex items-center border border-gray-300 p-3 rounded-md my-3 bg-white dark:border-gray-600 dark:bg-black-900">
                     <Switch v-model="selectedOptions.individual" />
                     <div class="dark:text-white">
-                      <span>Individual Scoreboards</span>
+                      <span class="dark:text-black-400">Individual Scoreboards</span>
                       <div class="text-sm text-gray-500 dark:text-black-400">Show Individual OKRx Scoreboards Panel.
                       </div>
                     </div>
@@ -119,7 +119,7 @@
                     class="flex items-center border border-gray-300 p-3 rounded-md my-3 bg-white dark:border-gray-600 dark:bg-black-900">
                     <Switch v-model="selectedOptions.team" />
                     <div class="dark:text-white">
-                      <span>Team Scoreboards</span>
+                      <span class="dark:text-black-400">Team Scoreboards</span>
                       <div class="text-sm text-gray-500 dark:text-black-400">Show Team OKRx Scoreboards Panel.</div>
                     </div>
                   </div>
@@ -128,7 +128,7 @@
                     class="flex items-center border border-gray-300 p-3 rounded-md my-3 bg-white dark:border-gray-600 dark:bg-black-900">
                     <Switch v-model="selectedOptions.reference" />
                     <div class="dark:text-white">
-                      <span>Reference Scoreboards</span>
+                      <span class="dark:text-black-400">Reference Scoreboards</span>
                       <div class="text-sm text-gray-500 dark:text-black-400">Show Team's Reference OKRx Scoreboards
                         Panel.</div>
                     </div>
@@ -155,9 +155,9 @@
                     </div>
 
                     <button type="button" @click="addTopGoalModal?.show()" v-if="topGoalOkrx.length < 3"
-                      class="w-full flex items-center px-2 py-0 space-x-2 border border-dashed border-gray-300 hover:border-blue-600 rounded-md">
+                      class="w-full flex items-center px-2 py-0 space-x-2 border border-dashed border-gray-300 hover:border-blue-600 rounded-md dark:hover:border-white">
                       <OKRxIcon :is-active="true" width="15" />
-                      <p class="text-gray-700 font-medium text-sm">Select OKRx Scoreboard</p>
+                      <p class="text-gray-700 font-medium text-sm dark:text-black-400">Select OKRx Scoreboard</p>
                     </button>
                   </div>
                 </div>
@@ -180,16 +180,16 @@
                       <div class="space-y-2 mt-3">
                         <TopGoalOkrx v-for="okrx in topGoalOkrx" :key="okrx.okrx_display_id" :okrx-display="okrx" />
                       </div>
-                      <div v-if="!topGoalOkrx.length" class="rounded border text-gray-600 p-2 text-base text-center">
+                      <div v-if="!topGoalOkrx.length" class="rounded border text-gray-600 p-2 text-base text-center dark:border-gray-600 dark:text-black-400">
                         No top level goal selected
                       </div>
                     </div>
 
                     <div class="py-4 mx-3" v-show="selectedOptions.reference">
                       <div>
-                        <span class="text-sm"> Reference Scoreboards </span>
+                        <span class="text-sm dark:text-black-400"> Reference Scoreboards </span>
                       </div>
-                      <div v-if="activeHuddle === null" class="rounded border text-gray-600 p-2 text-base text-center">
+                      <div v-if="activeHuddle === null" class="rounded border text-gray-600 p-2 text-base text-center dark:border-gray-600 dark:text-black-400">
                         No huddle selected
                       </div>
                       <!-- @vue-ignore -->
@@ -201,9 +201,9 @@
                     <div class="py-4 mx-3" :class="{ 'border-t dark:border-t-gray-600': selectedOptions.reference }"
                       v-show="selectedOptions.team">
                       <div>
-                        <span class="text-sm"> Team Scoreboards </span>
+                        <span class="text-sm dark:text-black-400"> Team Scoreboards </span>
                       </div>
-                      <div v-if="activeHuddle === null" class="rounded border text-gray-600 p-2 text-base text-center">
+                      <div v-if="activeHuddle === null" class="rounded border text-gray-600 p-2 text-base text-center dark:border-gray-600 dark:text-black-400">
                         No huddle selected
                       </div>
                       <!-- @vue-ignore -->
@@ -215,9 +215,9 @@
                     <div class="py-4 mx-3" :class="{ 'border-t dark:border-t-gray-600': selectedOptions.team }"
                       v-show="selectedOptions.individual">
                       <div>
-                        <span class="text-sm"> Individual Scoreboards </span>
+                        <span class="text-sm dark:text-black-400"> Individual Scoreboards </span>
                       </div>
-                      <div v-if="activeHuddle === null" class="rounded border text-gray-600 p-2 text-base text-center">
+                      <div v-if="activeHuddle === null" class="rounded border text-gray-600 p-2 text-base text-center dark:text-black-400 dark:border-gray-600 dark:text-black-400">
                         No huddle selected
                       </div>
                       <!-- @vue-ignore -->
@@ -227,7 +227,7 @@
                     </div>
 
                     <div v-if="!selectedOptions.reference && !selectedOptions.team && !selectedOptions.individual"
-                      class="border text-gray-600 p-2 text-base text-center rounded mt-4">No scoreboard selected</div>
+                      class="border text-gray-600 p-2 text-base text-center rounded mt-4 dark:border-gray-600 dark:text-black-400">No scoreboard selected</div>
                   </PerfectScrollbar>
                 </div>
 

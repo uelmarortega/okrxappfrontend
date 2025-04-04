@@ -41,7 +41,7 @@
       />
 
       <div class="flex relative p-2 cursor-default">
-        <div class="font-semibold" v-tippy="'Start'">
+        <div class="font-semibold" :class="{'dark:text-white' : !topBackgroundClasses.bg_class}" v-tippy="'Start'">
           <!-- start value -->
           {{
             useOkrxMeasurementType().getValueWithMeasurementTypeStr(

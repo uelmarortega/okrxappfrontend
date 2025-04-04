@@ -26,7 +26,7 @@
           <template v-slot:body="item">
             <!-- item -->
             <div
-              class="flex px-3 py-1 items-center cursor-pointer hover:bg-gray-100 dark:text-black-400 dark:hover:bg-black-600 dark:hover:text-white"
+              class="flex px-3 py-1 items-center cursor-pointer hover:bg-gray-100 dark:text-black-400 dark:hover:bg-black-700 dark:hover:text-white"
               @click="select(item)">
               <slot v-if="useSlot" v-bind="item" />
               <div v-else>{{ item.name }}</div>
