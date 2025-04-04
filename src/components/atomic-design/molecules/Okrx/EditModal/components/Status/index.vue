@@ -1,5 +1,5 @@
 <template>
-  <div class="absolute w-full h-full flex flex-col bg-gray-100 dark:bg-black-700">
+  <div class="absolute w-full h-full flex flex-col">
     <div class="my-auto p-4" v-if="okrx.scoreboard_type == ScoreboardType.Lag">
       <div class="font-semibold dark:text-black-400">Scoreboard Status</div>
       <CardDisplay

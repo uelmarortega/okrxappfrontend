@@ -10,7 +10,7 @@
         </p>
         <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer dark:text-black-400" @click="hide" />
       </div>
-      <div v-html="fullNamePreview" class="bg-gray-100 dark:bg-black-700 dark:text-white p-6 text-center text-primary text-xl font-semibold" />
+      <div v-html="fullNamePreview" class="bg-gray-100 dark:bg-black-800 dark:text-white p-6 text-center text-primary text-xl font-semibold" />
       <div v-if="!isReadOnly">
         <div class="border-b dark:border-gray-600">
           <!-- navigation -->
@@ -53,7 +53,7 @@
             </div>
           </div>
         </div>
-        <div class="min-h-[500px] relative">
+        <div class="min-h-[500px] relative bg-gray-100 dark:bg-black-800">
           <Status :okrx="okrx" v-if="view == 'status'" />
           <Waypoints :okrx="okrx" v-else-if="view == 'waypoints'" />
           <Description :okrx="okrx" v-else-if="view == 'description'" />

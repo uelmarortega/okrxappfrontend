@@ -1,6 +1,6 @@
 <template>
   <div class="line-text-input relative" :class="form.errors.has(field) ? 'is-invalid' : ''">
-    <div class="placeholder text-muted" :class="minimizeLabel ? 'minimize-placeholder' : ''">
+    <div class="placeholder text-muted dark:text-black-400" :class="minimizeLabel ? 'minimize-placeholder' : ''">
       {{ placeholder }}
     </div>
     <input
