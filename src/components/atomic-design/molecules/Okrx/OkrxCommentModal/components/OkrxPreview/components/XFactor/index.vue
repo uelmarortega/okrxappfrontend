@@ -11,7 +11,7 @@
         type="text"
         :style="{ paddingRight: `${paddingRight}px` }"
         :class="okrx.status != Status.Draft ? 'rounded-t border-b dark:border-b-gray-600 border-gray-300' : 'rounded'"
-        class="pl-8 border-0 text-gray-900 text-sm focus:ring-blue-500 focus:border-blue-500 block w-full p-1 px-3 dark:bg-black-800 dark:text-white dark:focus:ring-0"
+        class="pl-8 border-0 text-gray-900 text-sm focus:ring-blue-500 focus:border-blue-500 block w-full p-1 px-3 dark:bg-black-600 dark:text-white dark:focus:ring-0"
         placeholder="Type your XFactor here"
         required
       />
