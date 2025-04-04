@@ -2,7 +2,7 @@
   <div class="h-full">
     <PerfectScrollbar>
       <div class="flex p-3">
-        <div class="text-lg">
+        <div class="text-lg dark:text-white">
           Key Performance Indicators
         </div>
       </div>
@@ -18,7 +18,7 @@
         </div>
         <div v-else class="flex flex-col items-center justify-center">
           <VKpi :is-active="true" :absolute-center="false" class="mt-56" width="100" />
-          <div class="text-muted text-lg">
+          <div class="text-muted text-lg dark:text-black-400">
             No KPI Found
           </div>
         </div>
