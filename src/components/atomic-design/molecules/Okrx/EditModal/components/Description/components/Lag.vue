@@ -78,7 +78,7 @@
         <td class="align-top" width="200px">
           <div class="py-2">
             <div class="dark:text-black-400">Consistency</div>
-            <div class="text-xs text-muted pr-3">(When to reset goal)</div>
+            <div class="text-xs text-muted pr-3 dark:text-black-400">(When to reset goal)</div>
           </div>
         </td>
         <td>

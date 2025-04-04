@@ -1,14 +1,14 @@
 <template>
   <div>
     <div class="datetime" v-if="!isLatestOnlyDisplay">
-      <span class="!bg-gray-200 rounded text-gray-500 !p-1 !px-2">
+      <span class="bg-gray-200 rounded text-gray-500 dark:bg-black-600 dark:text-white !p-1 !px-2">
         {{ timestamp }}
       </span>
     </div>
 
     <div class="py-4">
       <div class="flex items-center">
-        <div class="text-sm text-muted timestamp" v-if="!isLatestOnlyDisplay">{{ time }}</div>
+        <div class="text-sm text-muted timestamp dark:text-black-400" v-if="!isLatestOnlyDisplay">{{ time }}</div>
 
         <div>
           <div v-if="subjectType == Model.Okrx">
@@ -90,7 +90,6 @@ const timestamp = computed(() => {
   span {
     position: relative;
     padding: 0 10px;
-    background-color: #fff;
     z-index: 1;
   }
 
