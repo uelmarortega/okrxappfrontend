@@ -1,7 +1,7 @@
 <template>
-  <div
+  <button
     @click="setCurrentOrganization"
-    class="flex items-center cursor-pointer text-gray-800 p-4 hover:bg-gray-50 hover:text-primary dark:hover:bg-black-700"
+    class="flex w-full items-center cursor-pointer text-gray-800 p-4 hover:bg-gray-50 hover:text-primary dark:hover:bg-black-700"
   >
     <ImageContainer
       class="me-3 border rounded dark:border-gray-600"
@@ -10,7 +10,7 @@
       width="42px"
       :src="organization.brand"
     />
-    <div>
+    <div class="flex-1 text-left">
       <div class="text-sm font-semibold text-gray-900 dark:text-white">
         {{ organization.name }}
       </div>
@@ -21,7 +21,7 @@
     <div class="ms-auto">
       <Fa :icon="['fal', 'fa-chevron-right']" class="d-block dark:text-black-400" />
     </div>
-  </div>
+  </button>
 </template>
 <script>
 // npm dependencies
