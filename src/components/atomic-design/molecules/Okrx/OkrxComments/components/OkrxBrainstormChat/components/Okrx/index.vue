@@ -1,6 +1,6 @@
 <template>
   <div class="border-b cursor-pointer" @click="$emit('openChats', okrx.okrx_id)">
-    <div class="bg-white rounded border border-gray-300">
+    <div class="bg-white rounded border border-gray-300 dark:bg-black-600 dark:border-gray-600">
       <div v-if="okrx.type === 'okr'">
         <ObjectiveStatement  ref="objectiveStatement" @showKeyResult="focusOnKeyResult"
         @showXFactor="showXFactors" :okrx="okrx" :inputClass="isKeyResultVisible ? 'border-b rounded-b-none' : ''"
