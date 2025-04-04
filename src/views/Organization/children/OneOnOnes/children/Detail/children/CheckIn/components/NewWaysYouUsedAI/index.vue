@@ -3,11 +3,23 @@
     <div class="mb-2 dark:text-black-400">New ways you used AI</div>
     <div class="space-y-3">
       <template v-for="(way, index) in ways" :key="index">
-        <Input 
-          @change="addNewWays($event.target.value, way.order)" 
-          inputClass="text-sm" 
-          v-model="way.value"
-        />
+        <div class="relative group">
+          <Input 
+              @change="addNewWays($event.target.value, way.order)" 
+              inputClass="text-sm"
+              size="lg" 
+              v-model="way.value"
+            />
+
+          <!-- Remove Button (Only shown on hover & when more than 3 fields) -->
+          <div 
+            v-if="ways.length > 3" 
+            @click="removeWay(index)"
+            class="absolute top-0 right-0 translate-x-[50%] translate-y-[-50%] text-white bg-danger h-4 w-4 rounded-full cursor-pointer flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+          >
+            <Fa :icon="['fal', 'times']" class="text-xs" />
+        </div>
+        </div>
       </template>
     </div>
 
@@ -80,12 +92,31 @@ function mergeWays(data: { value: string, order: number }) {
     waysList.push(data);
   }
 
-  return waysList.filter(way => way.value.trim() !== ''); // Remove empty values
+  return waysList; // Do not filter out blank values
 }
 
 function addWay() {
   const newOrder = ways.length + 1;
   ways.push({ value: '', order: newOrder });
+}
+
+async function removeWay(index: number) {
+  ways.splice(index, 1);
+
+  // Reorder all remaining items
+  ways.forEach((way, idx) => {
+    way.order = idx + 1;
+  });
+
+  // Also sync session meta (if needed)
+  form.value.meta = {
+    ...props.session.meta,
+    new_ways_ai: [...ways]
+  };
+
+  await sessionStore().patch(props.session.session_id, form.value, abortController, true);
+     // Update session.meta after saving
+     props.session.meta.new_ways_ai = [...ways];
 }
 
 watch(
