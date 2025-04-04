@@ -102,5 +102,9 @@ const timestamp = computed(() => {
     height: 0.5px;
     background-color: #e0e0e0;
   }
+  
+  .dark &::before {
+    background-color: #787E95;
+  }
 }
 </style>

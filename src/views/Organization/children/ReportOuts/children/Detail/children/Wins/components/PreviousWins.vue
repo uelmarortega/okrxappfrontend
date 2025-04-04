@@ -1,24 +1,24 @@
 <template>
   <div class="relative flex flex-col">
-    <div class="border-b flex items-center">
+    <div class="border-b dark:border-b-gray-600 flex items-center">
       <div class="flex px-3 py-2 items-center">
-        <Fa :icon="['fad', 'backward-step']" class="mr-2" />
-        <div>
+        <Fa :icon="['fad', 'backward-step']" class="mr-2 dark:text-black-400" />
+        <div class="dark:text-black-400">
           Previous Wins
         </div>
       </div>
-      <div class="flex border rounded ml-auto mr-3">
-        <div class="border-r px-2">
+      <div class="flex border dark:border-gray-600 rounded ml-auto mr-3">
+        <div class="border-r dark:border-r-gray-600 px-2 dark:text-black-400">
           {{ reportOut.coverage.coverage === 'quarter' ? `Q${quarter}` : format(startDate, 'MMMM') }}
         </div>
-        <div class="px-2">
+        <div class="px-2 dark:text-black-400">
           {{ year }}
         </div>
       </div>
     </div>
     <div v-if="isLoaded" class="grow">
       <RichTextEditor ref="richTextEditor" v-if="reportOutWin" :debounce="1000" @change="handleUpdated" autoScroll
-        applyMaxWidth v-model="form.text" class="h-full"
+        applyMaxWidth v-model="form.text" class="h-full dark:text-white"
         :class="isEditorExpanded ? '!fixed w-full left-0 top-0 bg-white z-[100]' : ''">
         <template #appendToolbar>
           <div v-if="form.busy" class="flex mr-5 items-center">

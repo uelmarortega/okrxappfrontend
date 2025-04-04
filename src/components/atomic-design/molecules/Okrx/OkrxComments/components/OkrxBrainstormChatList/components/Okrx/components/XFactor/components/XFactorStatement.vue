@@ -2,7 +2,7 @@
   <input @change="submit" ref="input" v-model="form.xfactor_statement" type="text"
     :style="{ paddingRight: `${paddingRight}px` }"
     :class="okrx.status != Status.Draft ? 'rounded-t border-b border-gray-300' : 'rounded'"
-    class="pl-8 border-0 text-gray-900 text-sm focus:ring-blue-500 focus:border-blue-500 block w-full p-1 px-3 dark:bg-black-800 dark:text-white"
+    class="pl-8 border-0 text-gray-900 text-sm focus:ring-blue-500 focus:border-blue-500 block w-full p-1 px-3 dark:bg-black-600 dark:text-white"
     placeholder="Type your XFactor here" required />
 </template>
 <script setup lang="ts">
