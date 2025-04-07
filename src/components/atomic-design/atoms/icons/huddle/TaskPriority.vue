@@ -23,7 +23,7 @@
 
 .dark {
   path {
-    fill: #1d1d1d;
+    fill: #4b5563;
   }
 }
 

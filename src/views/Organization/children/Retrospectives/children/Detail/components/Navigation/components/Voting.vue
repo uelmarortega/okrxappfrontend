@@ -1,8 +1,8 @@
 <template>
-  <div @click="navigate" class="cursor-pointer flex items-center font-semibold text-gray-600">
+  <div @click="navigate" class="cursor-pointer flex items-center font-semibold text-gray-600 dark:text-black-400">
     <div class="px-6 flex grow items-center">
       <div
-        :class="isActive ? 'border-primary text-primary' : isDone ? 'bg-primary text-white' : ''"
+        :class="isActive ? 'border-primary text-primary dark:border-white dark:text-white' : isDone ? 'bg-primary text-white' : ''"
         class="border rounded-full h-[30px] w-[30px] relative mr-3"
       >
         <div class="absolute-center">
@@ -12,7 +12,7 @@
           </span>
         </div>
       </div>
-      <div :class="isActive || isDone ? 'text-primary' : ''">Voting</div>
+      <div :class="isActive || isDone ? 'text-primary dark:text-white' : ''">Voting</div>
       <div class="ml-auto" v-if="isActive || isDone">
         <span> {{ teamVotes.length }} of {{ totalAllocatedVotes }} </span>
         <span class="text-gray-500"> registered votes </span>
