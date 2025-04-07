@@ -5,7 +5,7 @@
         <Spinner color="purple" />
       </div>
     </div>
-    <button v-else @click="createSession" class="text-primary">{{ label }}</button>
+    <button v-else @click="createSession" class="text-primary dark:text-black-400 dark:hover:text-white">{{ label }}</button>
   </div>
 </template>
 <script setup lang="ts">

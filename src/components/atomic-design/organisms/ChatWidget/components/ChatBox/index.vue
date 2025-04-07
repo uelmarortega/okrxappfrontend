@@ -10,7 +10,7 @@
           </button>
         </div>
       <BubbleRichTextEditor ref="bubbleRichTextEditor" v-model="form.message" :disabled="form.busy || fileStatusBusy"
-        @keydown.enter="handleEnter" class="bg-white rounded " :image="imageInput" />
+        @keydown.enter="handleEnter" class="bg-white rounded dark:bg-black-600" :image="imageInput" />
     </div>
  
     <button @click="submit" class="px-4 active:ring-2 active:ring-blue-300" :disabled="fileStatusBusy">

@@ -1,7 +1,7 @@
 <template>
   <div class="text-center">
     <Spinner color="purple" class="mx-auto" v-if="form.busy" v-tippy="`Adding...`" />
-    <button v-else @click="addObservers" class="px-3 text-primary dark:text-white"
+    <button v-else @click="addObservers" class="px-3 text-primary dark:text-black-400 dark:hover:text-white"
       v-tippy="`<span class='capitalize'>Add ${role} </span>`">
       <Fa :icon="['fal', 'plus']" />
     </button>

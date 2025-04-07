@@ -13,12 +13,6 @@
   }
 }
 
-.dark {
-  path {
-    fill: #1d1d1d;
-  }
-}
-
 .warning {
   path {
     fill: #ff8a3c;

@@ -2,7 +2,7 @@
   <div class="h-full">
     <PerfectScrollbar>
       <div class="flex p-3">
-        <div class="text-lg dark:text-white">
+        <div class="text-md dark:text-white">
           Key Performance Indicators
         </div>
       </div>

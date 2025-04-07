@@ -2,11 +2,11 @@
     <!-- @vue-ignore -->
   <router-link :to="notificationRedirectRoute" class="flex flex-row">
       <div class="w-[60px]">
-          <img width="40" src="@/assets/images/notification/1on1/1on1_missed.svg" />
+          <img width="40" src="@/assets/images/notification/1on1/1on1_missed.svg" class="dark:bg-white rounded-full" />
       </div>
       <div class="w-[310px]">
-          <span class="text-[0.78rem] text-[#535A78]">You have missed the <b>{{notification.data.one_on_one.name}}</b>. Check history.</span>
-          <div class="text-xs text-gray-500">{{currentDate}}</div>
+          <span class="text-[0.78rem] text-[#535A78] dark:text-white">You have missed the <b>{{notification.data.one_on_one.name}}</b>. Check history.</span>
+          <div class="text-xs text-gray-500 dark:text-black-400">{{currentDate}}</div>
       </div>
   </router-link>
 </template>

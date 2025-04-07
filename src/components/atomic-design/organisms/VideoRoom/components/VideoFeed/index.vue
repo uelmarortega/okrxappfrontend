@@ -1,13 +1,13 @@
 <template>
-  <div class="min-w-[100px] min-h-[100px] relative rounded bg-gray-900 text-white" :class="{ 'ring-4': isSpeaking }">
+  <div class="min-w-[100px] min-h-[100px] relative rounded bg-gray-900 text-white dark:bg-black-800/50" :class="{ 'ring-4': isSpeaking }">
     <VideoPlayer @click="expandView" :is-self="isSelf" :video-feed="videoRemoteFeed" v-if="isVideoEnabled"
       class="cursor-pointer rounded absolute object-cover w-[100%] h-[100%]" ref="videoElement" />
     <div class="absolute top-[50%] w-full translate-y-[-50%]" v-else>
       <div v-if="user" class="text-center p-3">
         <UserAvatar :user="user" class="inline-block mb-2" :size="40" />
         <div>
-          <div class="truncate">{{ user.profile?.full_name }}</div>
-          <div class="truncate text-gray-400 text-xs">{{ user.profile?.role }}</div>
+          <div class="truncate dark:text-white">{{ user.profile?.full_name }}</div>
+          <div class="truncate text-gray-400 text-xs dark:text-black-400">{{ user.profile?.role }}</div>
         </div>
       </div>
     </div>

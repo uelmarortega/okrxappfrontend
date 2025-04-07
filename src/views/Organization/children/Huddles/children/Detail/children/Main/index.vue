@@ -52,7 +52,7 @@
       <div class="flex flex-col !absolute collapsed-macro right-[50px] p-2"
         :class="{ 'hidden': !isOkrxDisplayExpanded }" @click="expandOkrxDisplay">
         <div
-          class="relative text-gray-700 w-full h-full cursor-pointer bg-gray-200 rounded hover:bg-blue-200 hover:text-primary">
+          class="relative text-gray-700 w-full h-full cursor-pointer bg-gray-200 rounded hover:bg-blue-200 hover:text-primary dark:bg-black-600 dark:text-black-400 dark:hover:bg-primary dark:hover:text-white">
           <span class="macro-item font-medium text-md">
             {{ routeLabel }}
           </span>

@@ -1,6 +1,6 @@
 <template>
   <div v-if="emojiReactionCount.emojiReactionCount"
-    class="flex rounded-full bg-gray-200 p-0.5 items-center align-middle justify-center group flex-row-reverse">
+    class="flex rounded-full bg-gray-200 p-0.5 items-center align-middle justify-center group flex-row-reverse dark:bg-black-600 dark:text-white">
     <span v-for="(emoji, index) in emojiReactionCount.emojiReactionCount" :key="emoji.custom_emoji_id">
       <template v-if="index < 3">
         <!-- @vue-ignore -->
@@ -9,7 +9,7 @@
     </span>
     <span class="text-xs mx-1" v-if="emojiReactionCount.reactorsCount >= 3 || emojiReactionCount.uniqueEmojisCount >= 3">{{ emojiReactionCount.reactorsCount }}</span>
     <div
-      class="bg-white text-black absolute m-2 p-2 shadow-sm w-48 max-h-20 overflow-y-auto z-[1000] rounded-md bg-opacity-90 text-sm bottom-3 hidden group-hover:block">
+      class="bg-white text-black absolute m-2 p-2 shadow-sm w-48 max-h-20 overflow-y-auto z-[1000] rounded-md bg-opacity-90 text-sm bottom-3 hidden group-hover:block dark:bg-black-600">
       <p v-for="emoji in emojiReactionCount.emojiReactionCount" :key="emoji.custom_emoji_id">
         <span v-for="name in emoji.users" :key="name" class="flex">
           <!-- @vue-ignore -->

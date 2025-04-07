@@ -1,11 +1,11 @@
 <template>
   <div ref="target">
-    <Button v-if="!isCreating" size="sm" @click="onAdd" outline>
+    <Button v-if="!isCreating" size="xs" @click="onAdd" outline class="dark:bg-black-600 dark:border dark:border-white dark:text-white rounded-md">
       <Fa class="mr-2" :icon="['fas', 'plus']" /> Add
     </Button>
 
     <div v-else>
-      <div class="rounded border bg-white dark:bg-black-600"
+      <div class="rounded border bg-white dark:bg-black-600 dark:border-white"
         :class="form.errors.any() ? 'border-danger' : isFocused ? 'border-primary' : ''"
         :id="`${priority}-${huddleUser.user_id}`">
         <div class="flex items-center border-b relative">
@@ -21,8 +21,8 @@
               class="w-full p-2 border-0 outline-none rounded-t dark:bg-black-600 dark:text-white"
               placeholder="Select existing task" @click="isShowSearchResults = true" />
           </div>
-          <div @click="selectExistingTask" class="pr-2 cursor-pointer">
-            <Fa icon="fas fa-search" :class="{ 'text-primary': isSelectingTask }" />
+          <div @click="selectExistingTask" class="pr-2 cursor-pointer dark:text-black-400">
+            <Fa icon="fas fa-search" :class="{ 'text-primary dark:text-white': isSelectingTask }" />
           </div>
           <InfiniteScroll v-if="isShowSearchResults && isSelectingTask" :query="taskQuery" :store="taskStore()"
             identifier-field="task_id"

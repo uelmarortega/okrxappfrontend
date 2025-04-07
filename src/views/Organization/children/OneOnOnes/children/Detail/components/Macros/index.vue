@@ -3,35 +3,35 @@
     <PerfectScrollbar class="!absolute w-full h-full p-2 text-lg">
       <router-link :to="{ name: 'one_on_one.main', query: routeRedirection.query }" custom
         v-slot="{ route, isActive, href, navigate }">
-        <a v-tippy="{ content: '1on1 Room', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2"
+        <a v-tippy="{ content: '1on1 Room', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2 dark:text-black-400"
           :href="href" @click="(evt) => {
             navigate(evt)
             macroControl.updateCurrentPage(route.name)
           }
-          " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary bg-blue-100' : 'dark:!text-black-400')">
+          " :class="macroControl.getClass(route.name) + (isActive ? 'text-primary bg-blue-100 dark:bg-black-600' : '')">
           <Fa :icon="['fal', 'video']" class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" />
         </a>
       </router-link>
       <router-link :to="{ name: 'one_on_one.check_in', query: routeRedirection.query }" custom
-        v-slot="{ route, href, navigate }">
-        <a v-tippy="{ content: 'Check-in', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2"
+        v-slot="{ route, isActive, href, navigate }">
+        <a v-tippy="{ content: 'Check-in', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2 dark:text-black-400"
           :href="href" @click="(evt) => {
             navigate(evt)
             macroControl.updateCurrentPage(route.name)
           }
-          " :class="macroControl.getClass(route.name)">
+          " :class="macroControl.getClass(route.name) + (isActive ? 'text-primary bg-blue-100 dark:bg-black-600' : '')">
           <Fa :icon="['fal', 'user-check']"
             class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" />
         </a>
       </router-link>
       <router-link :to="{ name: 'one_on_one.agendas', query: routeRedirection.query }" custom
         v-slot="{ route, isActive, href, navigate }">
-        <a v-tippy="{ content: 'Agenda', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2"
+        <a v-tippy="{ content: 'Agenda', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2 dark:text-black-400"
           :href="href" @click="(evt) => {
             navigate(evt)
             macroControl.updateCurrentPage(route.name)
           }
-          " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary' : '')">
+          " :class="macroControl.getClass(route.name) + (isActive ? 'text-primary bg-blue-100 dark:bg-black-600' : '')">
           <Fa :icon="['fal', 'circle-o']" class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" />
         </a>
       </router-link>
@@ -54,8 +54,8 @@
             navigate(evt)
             macroControl.updateCurrentPage(route.name)
           }
-          " :class="macroControl.getClass(route.name) + (isActive ? ' primary' : '')">
-          <TaskPriority class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] dark" width="50" />
+          " :class="macroControl.getClass(route.name) + (isActive ? 'text-primary bg-blue-100 dark:bg-black-600' : '')">
+          <TaskPriority class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :class="isActive ? 'primary white' : 'gray'" width="50" />
         </a>
       </router-link>
       <!-- <router-link :to="{ name: 'one_on_one.action_items', query: routeRedirection.query }" custom
@@ -78,11 +78,8 @@
             navigate(evt)
             macroControl.updateCurrentPage(route.name)
           }
-          " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary' : '')">
-          <RetroStatisticActive class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :width="25"
-            v-if="macroControl.getClass(route.name)" />
-          <RetroStatisticInActive class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]"
-            :width="25" v-else />
+          " :class="macroControl.getClass(route.name) + (isActive ? 'text-primary bg-blue-100 dark:bg-black-600' : '')">
+          <RetrospectiveStatistic :width="20" class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :class="isActive ? 'primary white' : 'gray'"/>  
         </a>
       </router-link>
 
@@ -93,11 +90,8 @@
             navigate(evt)
             macroControl.updateCurrentPage(route.name)
           }
-          " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary' : '')">
-          <CoachingActive class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :width="25"
-            v-if="macroControl.getClass(route.name)" />
-          <CoachingInactive class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :width="25"
-            v-else />
+          " :class="macroControl.getClass(route.name) + (isActive ? 'text-primary bg-blue-100 dark:bg-black-600' : '')">
+          <Coaching :width="20" class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :class="isActive ? 'primary white' : 'gray'"/>  
         </a>
       </router-link>
       <router-link :to="{ name: 'one_on_one.frameworks', query: routeRedirection.query }" custom
@@ -107,11 +101,8 @@
             navigate(evt)
             macroControl.updateCurrentPage(route.name)
           }
-          " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary' : '')">
-          <FrameworkActive class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :width="25"
-            v-if="macroControl.getClass(route.name)" />
-          <FrameworkInActive class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :width="25"
-            v-else />
+          " :class="macroControl.getClass(route.name) + (isActive ? 'text-primary bg-blue-100 dark:bg-black-600' : '')">
+          <Framework :width="18" class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :class="isActive ? 'primary white' : 'gray'"/>  
         </a>
       </router-link>
 
@@ -124,7 +115,8 @@
             macroControl.updateCurrentPage(route.name)
           }
           " :class="macroControl.getClass(route.name)">
-          <Powerhour :is-active="isActive"
+          <!-- different case of icon due to multiple preset color -->
+          <Powerhour :is-active="isActive" :is-dark="isDark"
             class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" />
         </a>
       </router-link>
@@ -136,11 +128,10 @@
             navigate(evt)
             macroControl.updateCurrentPage(route.name)
           }
-          " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary' : '')">
-          <HistoryActive class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :width="25"
-            v-if="macroControl.getClass(route.name)" />
-          <HistoryInActive class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :width="25"
-            v-else />
+          " :class="macroControl.getClass(route.name)">
+          <!-- different case of icon due to multiple preset color -->
+          <History :width="24" :is-active="isActive" :is-dark="isDark"
+            class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" /> 
         </a>
       </router-link>
 
@@ -156,10 +147,10 @@
         </a>
       </router-link>
 
-      <div class="border-t" v-if="session"></div>
+      <div class="border-t dark:border-t-gray-600" v-if="session"></div>
 
       <button v-if="session" v-tippy="{ content: 'Copilot', placement: 'left' }"
-        :class="copilotSessionStore().isWidgetExpanded ? 'text-primary' : 'text-gray-700'"
+        :class="copilotSessionStore().isWidgetExpanded ? 'text-primary dark:text-white' : 'text-gray-700 dark:text-black-400'"
         @click="copilotSessionStore().toggleCopilotWidget" class="block relative w-full h-[40px] rounded mt-2 text-lg">
 
         <Fa :icon="['fas', 'sparkles']" class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" />
@@ -168,7 +159,7 @@
       <router-link :to="{ name: 'one_on_one.export_preview', query: routeRedirection.query }" custom
         v-slot="{ href, navigate }">
         <a v-tippy="{ content: 'Export 1on1 Session', placement: 'left' }" target="_blank"
-          class="block relative w-full h-[40px] rounded" :href="href" @click="(evt) => {
+          class="block relative w-full h-[40px] rounded dark:text-black-400" :href="href" @click="(evt) => {
             navigate(evt)
           }
           " v-if="session && session?.status != 'missed'">
@@ -181,7 +172,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { watch, type PropType } from 'vue'
+import { computed, watch, type PropType } from 'vue'
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 import { useRoute } from 'vue-router'
 
@@ -192,6 +183,7 @@ import type { Session } from '@/types/Session/Session'
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 import { copilotSessionStore } from '@/stores/ai/copilot_session'
 import { authStore } from '@/stores/auth'
+import { useThemeStore } from '@/stores/theme/theme'
 
 // composables
 import useMacroControl from '@/composables/utils/Session/useMacroControl'
@@ -201,12 +193,13 @@ import TaskPriority from '@/components/atomic-design/atoms/icons/huddle/TaskPrio
 import OKRx from '@/components/atomic-design/atoms/icons/huddle/OKRx.vue'
 import HistoryActive from '@/components/atomic-design/atoms/icons/oneOnOne/history-active.vue'
 import HistoryInActive from '@/components/atomic-design/atoms/icons/oneOnOne/history-inactive.vue'
+import History from '@/components/atomic-design/atoms/icons/oneOnOne/History.vue'
 import CoachingActive from '@/components/atomic-design/atoms/icons/oneOnOne/coaching-active.vue'
 import FrameworkActive from '@/components/atomic-design/atoms/icons/oneOnOne/framework-active.vue'
 import FrameworkInActive from '@/components/atomic-design/atoms/icons/oneOnOne/framework-inactive.vue'
-import CoachingInactive from '@/components/atomic-design/atoms/icons/oneOnOne/coaching-inactive.vue'
-import RetroStatisticActive from '@/components/atomic-design/atoms/icons/retrospective/statistic-active.vue'
-import RetroStatisticInActive from '@/components/atomic-design/atoms/icons/retrospective/statistic-inactive.vue'
+import Framework from '@/components/atomic-design/atoms/icons/oneOnOne/Framework.vue'
+import Coaching from '@/components/atomic-design/atoms/icons/oneOnOne/Coaching.vue'
+import RetrospectiveStatistic from '@/components/atomic-design/atoms/icons/retrospective/RetrospectiveStatistic.vue'
 import Teramind from '@/components/atomic-design/atoms/icons/oneOnOne/teramind.vue'
 import Powerhour from '@/components/atomic-design/atoms/icons/oneOnOne/PowerHour.vue'
 
@@ -214,6 +207,7 @@ import Powerhour from '@/components/atomic-design/atoms/icons/oneOnOne/PowerHour
 const macroControl = useMacroControl()
 const routeRedirection = useRoute()
 const route = useRoute()
+const isDark = computed(() => useThemeStore().theme === "dark")
 
 defineProps({
   session: {

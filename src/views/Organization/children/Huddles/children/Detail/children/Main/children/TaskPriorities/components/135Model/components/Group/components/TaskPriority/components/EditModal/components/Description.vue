@@ -2,7 +2,7 @@
   <div>
     <div class="px-10 h-[150px] py-5 text-gray-500" v-if="!editDescription && !task.description" @click="editDescription = !editDescription">Add a description...</div>
     <div v-else class="w-full flex justify-center mb-2">
-      <RickTextEditor  :debounce="1000" v-model="form.description" @change="handleChange" label="Description" class="h-full w-[90%] border">
+      <RickTextEditor  :debounce="1000" v-model="form.description" @change="handleChange" label="Description" class="h-full w-[90%] border dark:bg-black-600 dark:text-white dark:bg-black-600">
         <template #prependToolbar>
           <div  class="flex mr-5 items-center" v-if="form.busy">
             <Spinner color="purple" class="mr-2" />

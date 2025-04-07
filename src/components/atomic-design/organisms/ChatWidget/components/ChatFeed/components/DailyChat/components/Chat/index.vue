@@ -10,10 +10,10 @@
             </div>
             <div class="flex justify-end">
               <div class="relative">
-                <div v-html="replyChat?.message" class="text-base bg-gray-200 rounded message p-2 break-words"
+                <div v-html="replyChat?.message" class="text-base bg-gray-200 rounded message p-2 break-words dark:text-black-400 dark:bg-black-600"
                   :class="route.name == 'huddle.main.okrxs' ? 'customMaxWidth' : 'max-w-xs'">
                 </div>
-                <div class="absolute rounded-b w-full h-5 left-0 top-full bg-gray-200"></div>
+                <div class="absolute rounded-b w-full h-5 left-0 top-full bg-gray-200 dark:bg-black-600"></div>
               </div>
             </div>
           </div>
@@ -49,14 +49,14 @@
           </div>
           <div class="flex">
             <div class="relative">
-              <div v-html="replyChat?.message" class="text-base bg-gray-200 rounded-t p-2 relative break-words"
+              <div v-html="replyChat?.message" class="text-base bg-gray-200 rounded-t p-2 relative break-words dark:text-black-400 dark:bg-black-600"
                 :class="route.name == 'huddle.main.okrxs' ? 'customMaxWidth' : 'max-w-xs'"></div>
-              <div class="absolute rounded-b w-full h-5 left-0 top-full bg-gray-200"></div>
+              <div class="absolute rounded-b w-full h-5 left-0 top-full bg-gray-200 dark:bg-black-600"></div>
             </div>
           </div>
         </div>
         <div class="flex items-center">
-          <div class="bg-white p-3 rounded message ml-3 mb-1">
+          <div class="bg-white p-3 rounded message ml-3 mb-1 dark:bg-black-600 dark:text-white">
             <div v-html="chat.message" class="text-base break-words"
               :class="route.name == 'huddle.main.okrxs' ? 'customMaxWidth' : 'max-w-xs'"></div>
             <div class="absolute -right-3">
@@ -154,6 +154,10 @@ watch(() => props.chat, () => {
       bottom: 0;
       border-bottom: 10px solid #fff;
       border-left: 10px solid transparent;
+    }
+    
+    .dark &::before {
+      border-bottom: 10px solid #4b5563;
     }
   }
 

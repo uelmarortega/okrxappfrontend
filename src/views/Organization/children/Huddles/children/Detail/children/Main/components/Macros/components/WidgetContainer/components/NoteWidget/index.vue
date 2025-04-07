@@ -1,6 +1,6 @@
 <template>
-  <div class="h-full flex flex-col bg-yellow-50">
-    <div class="flex border-b items-center bg-yellow-50">
+  <div class="h-full flex flex-col bg-yellow-50 dark:bg-black-600">
+    <div class="flex border-b items-center bg-yellow-50 dark:bg-black-600 dark:border-b-gray-600 dark:text-white">
       <div class="flex items-center p-3">
         <div class="text-lg pr-3">
           <Fa :icon="['fad', 'notes']" />

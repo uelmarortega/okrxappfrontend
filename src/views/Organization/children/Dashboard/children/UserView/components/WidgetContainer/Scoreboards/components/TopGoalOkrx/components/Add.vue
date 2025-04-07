@@ -30,7 +30,7 @@
               </PerfectScrollbar>
             </div>
 
-            <div class="flex p-4 border-t">
+            <div class="flex p-4 border-t dark:border-t-gray-600">
               <div class="ml-auto">
                 <button class="mr-5" @click="hide">Cancel</button>
                 <Button :disabled="form.busy || !form.okrx_id" @click="submit" variant="primary">

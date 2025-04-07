@@ -15,9 +15,9 @@
       </button>
     </template>
     <template #default="{ close }">
-      <div class="w-[200px] capitalize text-base">
+      <div class="w-[200px] capitalize text-base dark:text-white">
         <list-group-item :disabled="status == taskPriority.status" @click="updateStatus(status); close()"
-          v-for="status in taskStatuses" :key="status">
+          v-for="status in taskStatuses" :key="status" :class="{'dark:!bg-black-700' : status == taskPriority.status}">
           {{ status }}
         </list-group-item>
       </div>

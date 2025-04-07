@@ -29,19 +29,29 @@ defineProps({
   }
 })
 </script>
-
 <style lang="scss" scoped>
-.muted {
-  path {
-    fill: #b9bbbc;
+.dark {
+  .white {
+    path {
+      fill: #ffffff !important;
+    }
   }
 }
 
 .dark {
-  path {
-    fill: #1d1d1d;
+  .gray {
+    path {
+      fill: #9ca3af !important;
+    }
   }
 }
+
+.default {
+  path {
+    fill: #4b5563 !important;
+  }  
+}
+
 
 .warning {
   path {

@@ -1,5 +1,5 @@
 <template>
-  <div class="bg-yellow-50 min-h-[200px] h-full border rounded-b relative">
+  <div class="bg-yellow-50 min-h-[200px] h-full border rounded-b relative dark:bg-black-600 dark:border-gray-600 dark:text-white">
     <div v-if="session" class="h-full">
       <Note
         :key="session.session_id + 'private'"

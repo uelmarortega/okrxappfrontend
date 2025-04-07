@@ -14,7 +14,7 @@
           </PerfectScrollbar>
         </div>
         <RichTextEditor ref="richTextEditor" v-else-if="topWin && isEditable" :debounce="1000" @change="handleUpdated"
-          @blur="handleBlur" @focus="handleFocus" autoScroll applyMaxWidth v-model="form.win" class="h-[200px]"
+          @blur="handleBlur" @focus="handleFocus" autoScroll applyMaxWidth v-model="form.win" class="h-[200px] dark:bg-black-600 dark:text-white"
           :class="{ 'cursor-progress': form.busy, '!fixed !h-full w-full left-0 top-0 bg-white z-[100]': isEditorExpanded }"
           :disableToolbarCode="!isEditorExpanded" :disableToolbarStrike="!isEditorExpanded"
           :disableToolbarUnderline="!isEditorExpanded" :disableToolbarLink="!isEditorExpanded"
