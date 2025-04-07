@@ -1,8 +1,8 @@
 <template>
   <div v-if="isViewable && retrospective" class="h-full flex flex-col">
-    <div class="bg-white border-b flex items-center my-[0.03rem]">
+    <div class="border-b bg-white flex items-center my-[0.03rem] dark:bg-black-900 dark:border-b-gray-800">
       <div class="p-3">
-        <div class="text-lg font-semibold">
+        <div class="text-lg font-semibold dark:text-white">
           {{ retrospective.name }}
         </div>
       </div>
@@ -10,7 +10,7 @@
         <CountdownTimer :timerableId="retrospective.retrospective_id" timerableType="retrospective" />
       </div>
       <div class="flex px-3 items-center">
-        <RetrospectiveUserControls :retrospective="retrospective" class="border-r mr-3" />
+        <RetrospectiveUserControls :retrospective="retrospective" class="border-r mr-3 dark:border-gray-600" />
         <SessionTimer class="mr-3" />
 
         <!-- session recorder -->
@@ -39,8 +39,8 @@
             <div v-else class="absolute-center">
               <div class="text-center">
                 <RetrospectiveIcon class="mx-auto" width="100px" height="100px" />
-                <div class="text-lg my-4">Retrospective</div>
-                <div class="max-w-[500px] text-gray-500">
+                <div class="text-lg my-4 dark:text-black-400">Retrospective</div>
+                <div class="max-w-[500px] text-gray-500 dark:text-black-400">
                   Commonly referred to as a "Sprint Retrospective" in an Agile context, is an
                   important meeting that's held at the end of each project, phase, or sprint. The
                   aim is to reflect on what happened, identify what worked well, determine the areas
@@ -52,7 +52,7 @@
           </PerfectScrollbar>
         </div>
       </div>
-      <div class="bg-white border-l relative w-[60px]">
+      <div class="bg-white border-l relative w-[60px] dark:bg-black-900 dark:border-l-gray-600">
         <Participants :retrospective="retrospective" />
       </div>
     </div>

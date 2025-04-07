@@ -54,12 +54,6 @@ path {
   }
 }
 
-.dark {
-  path {
-    fill: #1d1d1d;
-  }
-}
-
 .gray-dark {
   path {
     fill: var(--gray-dark);

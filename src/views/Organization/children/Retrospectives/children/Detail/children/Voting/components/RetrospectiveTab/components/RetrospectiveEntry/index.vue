@@ -1,7 +1,7 @@
 <template>
-  <div class="bg-white mb-2 p-3 rounded hover:shadow">
+  <div class="bg-white mb-2 p-3 rounded hover:shadow dark:bg-black-800">
     <div class="flex">
-      <div>
+      <div class="dark:text-black-400">
         {{ retrospectiveEntry.title }}
       </div>
     </div>

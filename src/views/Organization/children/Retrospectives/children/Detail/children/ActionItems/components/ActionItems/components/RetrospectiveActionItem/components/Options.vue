@@ -1,18 +1,18 @@
 <template>
   <dropdown text="Bottom" placement="left">
     <template #trigger>
-      <span class="cursor-pointer px-1">
+      <span class="cursor-pointer px-1 dark:text-black-400 dark:hover:text-white">
         <Fa :icon="['fas', 'ellipsis-v']"></Fa>
       </span>
     </template>
     <list-group>
-      <list-group-item @click="$emit('edit')">
+      <list-group-item @click="$emit('edit')" class="dark:bg-black-600">
         <template #prefix>
           <Fa :icon="['fal', 'pen']"></Fa>
         </template>
         Edit
       </list-group-item>
-      <list-group-item @click="remove" class="!text-danger">
+      <list-group-item @click="remove" class="!text-danger dark:bg-black-600">
         <template #prefix>
           <Fa :icon="['fal', 'trash-alt']"></Fa>
         </template>

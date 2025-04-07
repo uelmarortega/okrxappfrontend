@@ -2,21 +2,21 @@
   <div v-if="user" class="flex items-center">
     <UserAvatar :user="user" />
     <div class="pl-2">
-      <div>{{ user.profile?.full_name }}</div>
-      <div class="text-sm text-gray-500">{{ user.profile?.role }}</div>
+      <div class="dark:text-white">{{ user.profile?.full_name }}</div>
+      <div class="text-sm text-gray-500 dark:text-black-400">{{ user.profile?.role }}</div>
     </div>
   </div>
   <div v-else-if="huddle">
-    <div>
+    <div class="dark:text-white">
       {{ huddle.name }}
     </div>
-    <div class="text-sm text-gray-500">{{ huddle.team_name }}</div>
+    <div class="text-sm text-gray-500 dark:text-black-400">{{ huddle.team_name }}</div>
   </div>
   <div v-else-if="originalAssignee" class="flex items-center">
     <UserAvatar :user="originalAssignee" />
     <div class="pl-2">
-      <div>{{ originalAssignee.profile?.full_name }}</div>
-      <div class="text-sm text-gray-500">{{ originalAssignee.profile?.role }}</div>
+      <div class="dark:text-white">{{ originalAssignee.profile?.full_name }}</div>
+      <div class="text-sm text-gray-500 dark:text-black-400">{{ originalAssignee.profile?.role }}</div>
     </div>
   </div>
 </template>
