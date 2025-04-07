@@ -12,11 +12,11 @@
         </div>
       </div>
     </div>
-    <div class="shadow bg-white">
+    <div class="shadow bg-white dark:bg-black-700">
       <div class="relative grow mt-[1px]" v-for="(okrxDisplay) in displayableOkrxDisplays" :key="okrxDisplay.okrx_display_id">
         <CardDisplay :okrxDisplay="okrxDisplay" />
       </div>
-      <div @click="openAll" v-if="scoreboardsCount < okrxDisplays.length" class="border-t p-1 text-center text-sm font-semibold text-primary cursor-pointer">
+      <div @click="openAll" v-if="scoreboardsCount < okrxDisplays.length" class="border-t dark:border-t-gray-600 p-1 text-center text-sm font-semibold text-primary cursor-pointer dark:text-white">
         Show {{ okrxDisplays.length - scoreboardsCount  }} more
       </div>
     </div>

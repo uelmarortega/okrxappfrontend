@@ -2,11 +2,11 @@
   <div>
     <div v-if="okrx.okrxable_type == Model.User && user" class="flex items-center">
       <UserAvatar :user="user" />
-      <div class="pl-2">
+      <div class="pl-2 dark:text-white">
         <div>
           {{ user.profile?.full_name }}
         </div>
-        <div v-if="user.profile?.role" class="text-sm text-gray-500">
+        <div v-if="user.profile?.role" class="text-sm text-gray-500 dark:text-white">
           {{ user.profile?.role }}
         </div>
       </div>
@@ -14,11 +14,11 @@
     <div v-else-if="users.length > 0" class="flex items-center">
       <UserAvatarGroup :users="users" />
 
-      <div class="ml-2">
+      <div class="ml-2 dark:text-white">
         <div>
           {{ huddle?.name }}
         </div>
-        <div class="text-sm text-gray-500">
+        <div class="text-sm text-gray-500 dark:text-black-400">
           {{ users.length }} participants
         </div>
       </div>

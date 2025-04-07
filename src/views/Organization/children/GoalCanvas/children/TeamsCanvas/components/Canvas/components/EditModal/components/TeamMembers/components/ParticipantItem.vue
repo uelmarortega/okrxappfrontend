@@ -40,7 +40,7 @@ import { authStore } from '@/stores/auth';
 import { huddleUserStore } from '@/stores/huddle/huddle_user';
 import { userStore } from '@/stores/user';
 //component
-import FormSelect from './FormSelect.vue';
+import FormSelect from '@/views/Organization/children/TeamMembers/children/Detail/components/FormSelect.vue';
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue';
 
 
