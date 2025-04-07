@@ -94,6 +94,14 @@
     background-color: ghostwhite;
     border-radius: 10px;
   }
+
+  .dark .custom-style {
+    background-color: #374151;
+  }
+
+  .dark .custom-style:hover {
+    background-color: #1f2937;
+  }
   
   .custom-style:focus {
     border-color: #4D11F6;
