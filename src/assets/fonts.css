@@ -99,7 +99,7 @@
 }
 @font-face {
   font-family: 'OKRX-Matter';
-  src: url('../assets/fonts/matter/Matter-Italic.ttf') format('truetype');
+  src: url('../assets/fonts/matter/Matter-RegularItalic.ttf') format('truetype');
   font-weight: 400;
   font-display: swap;
   font-style: italic;
