@@ -66,7 +66,7 @@
                     </div>
 
                     <div
-                      class="flex items-center border border-gray-300 p-3 rounded-md my-3 bg-white dark:bg-black-900 dark:border-gray-900">
+                      class="flex items-center border border-gray-300 p-3 rounded-md my-3 bg-white dark:bg-black-900 dark:border-gray-600">
                       <Switch v-model="selectedOptions.multiple" />
                       <div class="dark:text-white">
                         <span>Allow Multiple Scoreboards</span>
@@ -83,7 +83,7 @@
                   </div>
 
                   <div
-                    class="border border-gray-300 p-3 rounded-md my-3 bg-white dark:border-gray-600 dark:bg-black-900 dark:border-gray-900">
+                    class="border border-gray-300 p-3 rounded-md my-3 bg-white dark:border-gray-600 dark:bg-black-900">
                     <div class="flex items-start">
                       <Switch v-model="setDateCoverage" class="mt-3" />
                       <div class="dark:text-white">

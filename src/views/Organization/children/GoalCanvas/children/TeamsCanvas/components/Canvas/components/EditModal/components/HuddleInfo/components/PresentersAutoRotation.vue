@@ -6,7 +6,7 @@
             <div>
               <label
                 for="auto_rotate_members"
-                class="text-sm leading-normal text-gray-700 font-bold"
+                class="text-sm leading-normal text-gray-700 font-bold dark:text-black-400"
               >
                Presenters Auto Rotation
               </label>
@@ -18,7 +18,7 @@
           <div class="gap-x-4">
             <label
                 for="auto_rotate_members"
-                class="text-sm leading-normal text-gray-600"
+                class="text-sm leading-normal text-gray-600 dark:text-black-400"
               >
                Rotation Frequency
               </label>
@@ -34,7 +34,7 @@
           <div>
             <p
               for="auto_rotate_members"
-              class="text-sm leading-normal text-gray-600"
+              class="text-sm leading-normal text-gray-600 dark:text-black-400"
             >
               Rotation
             </p>
@@ -53,7 +53,7 @@
               <Fa :icon="['fal', 'retweet']" class="ml-2 mr-1 text-gray-700" />
               <label
                 for="rotation_type_loop"
-                class="text-[.875rem] font-normal leading-normal text-gray-700"
+                class="text-[.875rem] font-normal leading-normal text-gray-700 dark:text-black-400"
               >
                 Loop
               </label>
@@ -71,7 +71,7 @@
               <Fa :icon="['fal', 'random']" class="ml-2 mr-1 text-gray-700" />
               <label
                 for="rotation_type_shuffle"
-                class="text-[.875rem] font-normal leading-normal text-gray-700"
+                class="text-[.875rem] font-normal leading-normal text-gray-700 dark:text-black-400"
               >
                 Shuffle
               </label>

@@ -1,15 +1,15 @@
 <template>
-    <div class="flex items-start gap-x-2 w-full p-3 border rounded-md">
+    <div class="flex items-start gap-x-2 w-full p-3 border rounded-md dark:border-gray-600">
        <UserAvatar id="huddle-members" class="text-base font-semibold !text-gray-500" :size="42"
           :user="profile!" />
        <div class="w-full">
-         <p class="text-gray-900 font-semibold leading-normal">
+         <p class="text-gray-900 font-semibold leading-normal dark:text-white">
             {{ profile!.profile?.full_name }}
             <span class="text-gray-500 text-sm" v-if="participant.user_id === authStore().user?.user_id">
                (You)
             </span>
           </p>
-          <p class="text-sm text-gray-500">
+          <p class="text-sm text-gray-500 dark:text-black-400">
             {{ profile!.profile?.role ?? 'Unassigned' }}
           </p>
        </div>
@@ -40,7 +40,7 @@ import { authStore } from '@/stores/auth';
 import { huddleUserStore } from '@/stores/huddle/huddle_user';
 import { userStore } from '@/stores/user';
 //component
-import FormSelect from './FormSelect.vue';
+import FormSelect from '@/views/Organization/children/TeamMembers/children/Detail/components/FormSelect.vue';
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue';
 
 

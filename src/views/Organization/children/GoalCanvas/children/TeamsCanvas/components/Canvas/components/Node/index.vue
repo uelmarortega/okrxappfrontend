@@ -1,13 +1,13 @@
 <template>
   <div class="flex z-0">
     <div>
-      <div @click="handleClickEvent" class="node-container rounded mb-3" v-if="!huddle.hide">
+      <div @click="handleClickEvent" class="node-container rounded-t mb-3" v-if="!huddle.hide">
         <div :id="`node-${huddle.huddle_id}`" class="node relative shadow-sm  "
           :class="highlight ? 'highlight-connection' : ''">
-          <div class="bg-white min-h-[130px] rounded">
+          <div class="bg-white min-h-[130px] rounded-t dark:bg-black-700">
             <div class="p-2">
               <div class="flex">
-                <div class="text-[10px] font-bold text-black">
+                <div class="text-[10px] font-bold text-black dark:text-white">
                   {{ huddle.team_name || huddle.name }}
                 </div>
                 <div class="ml-auto px-2">
@@ -26,10 +26,10 @@
             <div><!-- Scoreboard Display --></div>
             <ReconnectButton v-if="!localDontShowReconnectButton && clipForReconnect" :huddle="huddle" />
           </div>
-          <div class="absolute top-[29px] right-[-20px] py-1 px-2 bg-white border z-50"
+          <div class="absolute top-[29px] right-[-20px] py-1 px-2 bg-white dark:bg-black-700 border dark:border-gray-600 z-50"
             v-if="visibleChildTeams.length > 0" @click="showExpand">
-            <Fa :icon="['fal', 'chevron-right']" class="text-sm" v-if="!huddle.expand" />
-            <Fa :icon="['fal', 'chevron-left']" class="text-sm" v-else />
+            <Fa :icon="['fal', 'chevron-right']" class="text-sm dark:text-black-400" v-if="!huddle.expand" />
+            <Fa :icon="['fal', 'chevron-left']" class="text-sm dark:text-black-400" v-else />
           </div>
           <div>
             <HuddleScoreboardDisplays :huddle="huddle" />
@@ -225,6 +225,10 @@ onMounted(() => {
       width: 30px;
       top: 45px;
     }
+
+    .dark &::before {
+      background: #787E95;
+    }
   }
 
   .child-item-line {
@@ -238,6 +242,10 @@ onMounted(() => {
       width: 25px;
       background: #b7b7b7;
       top: 45px;
+    }
+    
+    .dark &::after {
+      background: #787E95;
     }
   }
 
@@ -256,6 +264,10 @@ onMounted(() => {
         top: 0px;
       }
 
+      .dark &::before {
+        background: #787E95;
+      }
+
       &::after {
         content: "";
         position: absolute;
@@ -264,6 +276,10 @@ onMounted(() => {
         width: 23px;
         background: #b7b7b7;
         top: 45px;
+      }
+      
+      .dark &::after {
+        background: #787E95;
       }
     }
   }
@@ -279,6 +295,10 @@ onMounted(() => {
           bottom: 0px;
           background: #b7b7b7;
           top: 45px;
+        }
+
+        .dark &::before {
+          background: #787E95;
         }
       }
     }
