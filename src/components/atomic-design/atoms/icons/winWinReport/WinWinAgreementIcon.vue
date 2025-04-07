@@ -1,7 +1,7 @@
 <template>
   <div v-if="isDark">
     <!-- is dark, active -->
-    <svg v-if="isActive" id="Group_3914" data-name="Group 3914" xmlns="http://www.w3.org/2000/svg" :width="width" :height="height"
+    <svg v-if="isActive" id="Group_3914" data-name="Group 3914" xmlns="http://www.w3.org/2000/svg" :width="width" :height="width"
       viewBox="0 0 19 19">
       <path id="icon-win-win"
         d="M10.093,7.123a6.531,6.531,0,1,0,6.531,6.531A6.531,6.531,0,0,0,10.093,7.123Zm3.433,5.836L12.119,14.33l.333,1.938a.426.426,0,0,1-.618.449L10.093,15.8l-1.74.915a.426.426,0,0,1-.618-.449l.333-1.938L6.66,12.959a.426.426,0,0,1,.236-.727l1.946-.284.869-1.763a.427.427,0,0,1,.765,0l.869,1.763,1.946.284A.426.426,0,0,1,13.526,12.959Z"
@@ -11,7 +11,7 @@
         transform="translate(0)" fill="#ffffff" />
     </svg>
     <!-- is dark, inactive -->
-    <svg v-else id="Group_3914" data-name="Group 3914" xmlns="http://www.w3.org/2000/svg" :width="width" :height="height"
+    <svg v-else id="Group_3914" data-name="Group 3914" xmlns="http://www.w3.org/2000/svg" :width="width" :height="width"
       viewBox="0 0 19 19">
       <path id="icon-win-win"
         d="M10.093,7.123a6.531,6.531,0,1,0,6.531,6.531A6.531,6.531,0,0,0,10.093,7.123Zm3.433,5.836L12.119,14.33l.333,1.938a.426.426,0,0,1-.618.449L10.093,15.8l-1.74.915a.426.426,0,0,1-.618-.449l.333-1.938L6.66,12.959a.426.426,0,0,1,.236-.727l1.946-.284.869-1.763a.427.427,0,0,1,.765,0l.869,1.763,1.946.284A.426.426,0,0,1,13.526,12.959Z"
@@ -23,7 +23,7 @@
   </div>
   <div v-else>
     <!-- is not dark, active -->
-    <svg v-if="isActive" id="Group_3914" data-name="Group 3914" xmlns="http://www.w3.org/2000/svg" :width="width" :height="height"
+    <svg v-if="isActive" id="Group_3914" data-name="Group 3914" xmlns="http://www.w3.org/2000/svg" :width="width" :height="width"
       viewBox="0 0 19 19">
       <path id="icon-win-win"
         d="M10.093,7.123a6.531,6.531,0,1,0,6.531,6.531A6.531,6.531,0,0,0,10.093,7.123Zm3.433,5.836L12.119,14.33l.333,1.938a.426.426,0,0,1-.618.449L10.093,15.8l-1.74.915a.426.426,0,0,1-.618-.449l.333-1.938L6.66,12.959a.426.426,0,0,1,.236-.727l1.946-.284.869-1.763a.427.427,0,0,1,.765,0l.869,1.763,1.946.284A.426.426,0,0,1,13.526,12.959Z"
@@ -33,7 +33,7 @@
         transform="translate(0)" fill="#4D11F6" />
     </svg>
     <!-- is not dark, inactive -->
-    <svg v-else id="Group_3914" data-name="Group 3914" xmlns="http://www.w3.org/2000/svg" :width="width" :height="height"
+    <svg v-else id="Group_3914" data-name="Group 3914" xmlns="http://www.w3.org/2000/svg" :width="width" :height="width"
       viewBox="0 0 19 19">
       <path id="icon-win-win"
         d="M10.093,7.123a6.531,6.531,0,1,0,6.531,6.531A6.531,6.531,0,0,0,10.093,7.123Zm3.433,5.836L12.119,14.33l.333,1.938a.426.426,0,0,1-.618.449L10.093,15.8l-1.74.915a.426.426,0,0,1-.618-.449l.333-1.938L6.66,12.959a.426.426,0,0,1,.236-.727l1.946-.284.869-1.763a.427.427,0,0,1,.765,0l.869,1.763,1.946.284A.426.426,0,0,1,13.526,12.959Z"
