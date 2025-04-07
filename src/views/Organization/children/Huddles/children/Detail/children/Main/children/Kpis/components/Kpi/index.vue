@@ -1,19 +1,19 @@
 <template>
-  <div class="kpi-item bg-white rounded hover:border-gray-500">
+  <div class="kpi-item bg-white rounded hover:border-gray-500 dark:bg-black-600">
     <div class="flex p-3 items-center">
       <div class="pr-3 pt-2">
         <VKpi :is-active="true" class="!relative mt-2" width="20" />
       </div>
-      <div>{{ kpi.objective_statement }}</div>
+      <div class="dark:text-white">{{ kpi.objective_statement }}</div>
 
       <div class="ml-auto">
         <div class="ml-auto">
           <button v-tippy="'Table View'" class="p-0 px-1" @click="updateCurrentView('table')"
-            :class="{ 'text-primary': form.current_view == 'table' }">
+            :class="[ form.current_view == 'table' ? 'text-primary dark:text-white' : 'text-gray-600 dark:text-black-400' ]">
             <Fa :icon="['fal', 'table']"></Fa>
           </button>
           <button v-tippy="'Graph View'" class="p-0 px-1" @click="updateCurrentView('chart')"
-            :class="{ 'text-primary': form.current_view == 'chart' }">
+            :class="[ form.current_view == 'chart' ? 'text-primary dark:text-white' : 'text-gray-600 dark:text-black-400' ]">
             <Fa :icon="['fal', 'chart-line']"></Fa>
           </button>
         </div>

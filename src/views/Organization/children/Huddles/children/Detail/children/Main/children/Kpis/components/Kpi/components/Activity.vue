@@ -1,18 +1,18 @@
 <template>
   <Modal ref="modal" title="">
-    <div class="bg-white rounded w-[800px]">
-      <div class="flex items-center border-b px-4 py-4">
-        <p class="text-gray-900 uppercase">{{ kpi?.objective_statement }} |
+    <div class="bg-white rounded w-[800px] dark:bg-black-700">
+      <div class="flex items-center border-b dark:border-b-gray-600 px-4 py-4">
+        <p class="text-gray-900 uppercase dark:text-white">{{ kpi?.objective_statement }} |
 
-          <span class="capitalize">
-            <Fa :icon="['fas', 'list']" />
+          <span class="capitalize dark:text-white">
+            <Fa :icon="['fas', 'list']" class="dark:text-black-400" />
             Activities
           </span>
         </p>
         <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
       </div>
 
-      <div class="mb-3 min-h-[450px] p-4 py-6 border-b">
+      <div class="mb-3 min-h-[450px] p-4 py-6 border-b dark:border-b-gray-600">
         <div class="mx-auto">
           <ActivityLogs :subjectType="Model.Okrx" :subjectId="kpi.okrx_id" class="max-h-[400px]"
             :moduleType="Model.Kpi" />
@@ -28,7 +28,6 @@
           </div>
         </div>
       </div>
-
     </div>
   </Modal>
 </template>

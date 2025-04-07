@@ -3,7 +3,7 @@
     <dropdown text="Bottom" placement="left">
       <template #trigger>
         <span class="cursor-pointer px-2">
-          <Fa :icon="['fas', 'ellipsis-h']"></Fa>
+          <Fa :icon="['fas', 'ellipsis-h']" class="dark:text-black-400"/>
         </span>
       </template>
       <list-group>
