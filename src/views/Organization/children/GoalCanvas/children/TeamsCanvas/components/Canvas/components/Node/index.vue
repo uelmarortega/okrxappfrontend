@@ -26,10 +26,10 @@
             <div><!-- Scoreboard Display --></div>
             <ReconnectButton v-if="!localDontShowReconnectButton && clipForReconnect" :huddle="huddle" />
           </div>
-          <div class="absolute top-[29px] right-[-20px] py-1 px-2 bg-white border z-50"
+          <div class="absolute top-[29px] right-[-20px] py-1 px-2 bg-white dark:bg-black-700 border dark:border-gray-600 z-50"
             v-if="visibleChildTeams.length > 0" @click="showExpand">
-            <Fa :icon="['fal', 'chevron-right']" class="text-sm" v-if="!huddle.expand" />
-            <Fa :icon="['fal', 'chevron-left']" class="text-sm" v-else />
+            <Fa :icon="['fal', 'chevron-right']" class="text-sm dark:text-black-400" v-if="!huddle.expand" />
+            <Fa :icon="['fal', 'chevron-left']" class="text-sm dark:text-black-400" v-else />
           </div>
           <div>
             <HuddleScoreboardDisplays :huddle="huddle" />
