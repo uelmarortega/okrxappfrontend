@@ -2,15 +2,15 @@
     <div class="mb-2 team-container ">
         <div class="flex pb-1 w-full ">
             <div class="main-line pt-2 h-100 flex mr-2" :class="(huddle.child_teams.length > 0 ? 'has-children ' : '') + (expanded ? 'expanded' : '')">
-                <div @click="expand" :class="huddle.child_teams.length > 0 ? 'point-this' : ''" class="expandbox bg-white border rounded">
+                <div @click="expand" :class="huddle.child_teams.length > 0 ? 'point-this' : ''" class="expandbox bg-white border rounded dark:bg-black-700 dark:border-gray-600">
                     {{!expanded && huddle.child_teams.length > 0 ? '+' : '-'}}
                 </div>
-                <div  @click="check" class="point-this checkbox border bg-light rounded">
+                <div  @click="check" class="point-this checkbox border bg-light rounded dark:bg-black-600 dark:border-gray-600">
                     <Spinner color="purple" v-if="loading"></Spinner>
                     <Fa :icon="['fas', 'check']" class="text-green-400" v-if="!huddle.hide"/>
                 </div>
             </div>
-            <div @click="setHighlight" class="point-this team-item px-2 py-2 rounded text-nowrap" :class="highlight ? 'border border-green-400' : ''">
+            <div @click="setHighlight" class="point-this team-item px-2 py-2 rounded text-nowrap dark:text-black-400" :class="highlight ? 'border border-green-400' : ''">
                 {{huddle.team_name}}
             </div>
         </div>
@@ -74,6 +74,10 @@ function check(){
             box-shadow: 0 0.125rem 0.25rem 0 rgba(58, 59, 69, 0.2) !important;
             border: 1px solid var(--light);
         }
+
+        .dark &:hover {
+          border-color: #787E95;
+        }
     }
     .child-teams {
         .child-team {
@@ -93,6 +97,14 @@ function check(){
                 border-top: 1px dashed #cfcfcf;
                 top: 18px;
                 width: 20px;
+            }
+
+            .dark &::before {
+              border-left-color: #787E95;
+            }
+
+            .dark &::after {
+              border-left-color: #787E95;
             }
 
             &.last-child {
@@ -128,6 +140,10 @@ function check(){
                 top: 50%;
                 left: 115%;
             }
+
+            .dark &::after {
+              border-left-color: #787E95;
+            }
         }
         .checkbox {
             vertical-align: top;
@@ -148,6 +164,10 @@ function check(){
                 bottom: -10px;
                 top: 10px;
                 left: 9px;
+            }
+
+            .dark &::before {
+              border-left-color: #787E95;
             }
         }
     }

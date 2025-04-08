@@ -2,7 +2,7 @@
   <div class="flex items-center border-b relative w-full dark:border-gray-600 dark:bg-black-800">
     <p v-for="(tab, index) in tabs" :key="index"
       class="cursor-pointer employment-tab mb-0 px-4 py-3 flex items-center font-bold"
-      :class="[{ 'border-b-[3px] border-sky-400 bg-gray-50 dark:bg-black-700 dark:text-white': tab.label === labelSelected }, { 'border-b-[2px] border-transparent': tab.label !== labelSelected }]"
+      :class="[{ 'border-b-[3px] border-sky-400 dark:border-white bg-gray-50 dark:bg-black-700 dark:text-white': tab.label === labelSelected }, { 'border-b-[2px] border-transparent': tab.label !== labelSelected }]"
       @click="showTabPage(tab.label)">
       <Fa v-if="tab.icon" :icon="tab.icon" class="text-gray-400 "
         :class="[{ 'text-sky-400 dark:text-white': tab.label === labelSelected }]" />
