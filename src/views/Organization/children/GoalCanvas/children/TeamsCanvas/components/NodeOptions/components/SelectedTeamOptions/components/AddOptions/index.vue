@@ -9,22 +9,22 @@
     </template>
 
     <template #content="{ }">
-      <div class="w-[180px] dark:bg-black-700 dark:text-white">
-        <div class="py-1 border-b dark:border-b-gray-600" @click="addModalComp.show()">
-          <div class="hover:bg-slate-100 dark:hover:bg-gray-700 dark:hover:text-black-400 p-3">
+      <div class="w-[180px] dark:bg-black-600">
+        <div class="py-1 border-b dark:border-b-gray-600 dark:hover:bg-black-700 dark:text-black-400" @click="addModalComp.show()">
+          <div class="hover:bg-slate-100 p-3 dark:hover:bg-black-700">
             <span class=" ml-3">Child Team</span>
           </div>
         </div>
-        <div class="py-1 border-b ">
-          <div class="hover:bg-slate-100 dark:hover:bg-gray-700 dark:hover:text-black-400 p-3 cursor-pointer " @click="showAddFunction('member')">
+        <div class="py-1 border-b dark:border-b-gray-600">
+          <div class="hover:bg-slate-100 dark:hover:bg-black-700 dark:text-black-400 p-3 cursor-pointer" @click="showAddFunction('member')">
             <span class=" ml-3"> Team Member </span>
           </div>
-          <div class="hover:bg-slate-100 dark:hover:bg-gray-700 dark:hover:text-black-400 p-3 cursor-pointer " @click="showAddFunction('observer')">
+          <div class="hover:bg-slate-100 dark:hover:bg-black-700 dark:text-black-400 p-3 cursor-pointer" @click="showAddFunction('observer')">
             <span class=" ml-3"> Observer </span>
           </div>
         </div>
-        <div class="py-1  cursor-pointer " @click="createOKRX!.show()">
-          <div class="hover:bg-slate-100 dark:hover:bg-gray-700 dark:hover:text-black-400 p-3">
+        <div class="py-1 cursor-pointer" @click="createOKRX!.show()">
+          <div class="hover:bg-slate-100 dark:hover:bg-black-700 dark:text-black-400 p-3">
             <span class=" ml-3"> Add OKRX </span>
           </div>
         </div>

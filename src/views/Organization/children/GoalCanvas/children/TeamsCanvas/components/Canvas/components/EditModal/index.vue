@@ -6,7 +6,7 @@
           v-if="editingTeamName" ref="target" :addClass="'text-md'" />
         <span class="text-md font-semibold w-1/2 h-full mt-1 flex items-center dark:text-white" v-else>
           {{ huddle.team_name || huddle.name }}
-          <Fa :icon="['fal', 'pen']" class="ml-1" @click="editingTeamName = true" />
+          <Fa :icon="['fal', 'pen']" class="ml-1 dark:text-black-400 dark:hover:text-white" @click="editingTeamName = true" />
         </span>
         <div class="flex items-center justify-end" :class="[{ 'w-1/2': !editingTeamName }, { 'w-[20px]': editingTeamName }]">
           <RouterLink target="_blank" class="text-indigo-500 mr-4 cursor-pointer text-sm"

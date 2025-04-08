@@ -37,10 +37,10 @@
       <div v-else class="h-full flex flex-col">
         <div class="my-auto text-center">
           <VKpi :is-active="true" class="!relative mb-20" width="100" />
-          <div>
+          <div class="dark:text-white">
             Key Performance Indicators
           </div>
-          <div class="text-muted text-sm">
+          <div class="text-muted text-sm dark:text-black-400">
             Data metrics that can be measured and reported in a table or graphical format.
           </div>
           <div class="my-3">

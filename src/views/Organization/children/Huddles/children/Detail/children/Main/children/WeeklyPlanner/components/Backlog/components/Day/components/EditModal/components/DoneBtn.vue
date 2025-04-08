@@ -1,6 +1,6 @@
 <template>
   <div class="done-btn" v-tippy="`Mark as ${isDone ? 'todo' : 'done'}`">
-    <button @click="done" class="btn border" :class="(isDone ? 'border-success text-success' : '')">
+    <button @click="done" class="btn border dark:border-gray-600" :class="(isDone ? 'border-success text-success' : '')">
       <Fa v-if="isDone" :icon="['fal', 'check']" />
     </button>
   </div>

@@ -1,12 +1,17 @@
 <template>
-  <button ref="btn" :class="taskPriority.has_catch_up ? 'has-catch-up' : ''"
-    class="rounded task-priority border-b flex w-full items-center"
-    :style="{ background: task?.color || 'white', color: color }">
+  <button ref="btn"
+    :class="[
+      taskPriority.has_catch_up ? 'has-catch-up' : '',
+      task?.color ? task.color : 'bg-white dark:bg-black-600',
+      color ? color : ''
+    ]"
+    class="rounded task-priority border-b dark:border-b-gray-600 flex w-full items-center"
+  >
     <div v-if="!taskPriority.has_catch_up" class="mr-2">
       <DoneBtn ref="doneBtn" :taskPriority="taskPriority" :isDone="isDone" :hasCatchUp="taskPriority.has_catch_up" :color="color" />
     </div>
     <div @click="$emit('edit', task)" class="relative flex-1">
-      <div class="task-title text-ellipsis overflow-hidden whitespace-nowrap absolute translate-y-[-50%] w-full" :class="isDone ? 'done' : ''">
+      <div class="task-title text-ellipsis overflow-hidden whitespace-nowrap absolute translate-y-[-50%] w-full dark:text-white" :class="isDone ? 'done' : ''">
         {{ task?.title }}
       </div>
     </div>

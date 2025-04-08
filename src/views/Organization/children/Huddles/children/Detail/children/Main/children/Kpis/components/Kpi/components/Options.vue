@@ -3,41 +3,41 @@
     <dropdown text="Bottom" placement="left">
       <template #trigger>
         <span class="cursor-pointer px-2">
-          <Fa :icon="['fas', 'ellipsis-h']" class="dark:text-black-400"/>
+          <Fa :icon="['fas', 'ellipsis-h']" class="dark:text-black-400 dark:hover:text-white"/>
         </span>
       </template>
-      <list-group>
-        <list-group-item @click="$emit('edit')">
+      <list-group class="dark:!bg-black-700">
+        <list-group-item @click="$emit('edit')" class="dark:hover:!bg-gray-700">
           <template #prefix>
             <Fa :icon="['fal', 'pen']"></Fa>
           </template>
           Edit
         </list-group-item>
-        <list-group-item @click="duplicateKpi">
+        <list-group-item @click="duplicateKpi" class="dark:hover:!bg-gray-700">
           <template #prefix>
             <Fa :icon="['fal', 'copy']"></Fa>
           </template>
           Duplicate
         </list-group-item>
-        <list-group-item v-if="!kpi_detail?.show_total && kpi_detail?.current_view === 'table'" @click="showTotal">
+        <list-group-item v-if="!kpi_detail?.show_total && kpi_detail?.current_view === 'table'" @click="showTotal" class="dark:hover:!bg-gray-700">
           <template #prefix>
             <Fa :icon="['fal', 'eye']"></Fa>
           </template>
           View Total
         </list-group-item>
-        <list-group-item v-if="kpi_detail?.show_total && kpi_detail?.current_view === 'table'" @click="hideTotal">
+        <list-group-item v-if="kpi_detail?.show_total && kpi_detail?.current_view === 'table'" @click="hideTotal" class="dark:hover:!bg-gray-700">
           <template #prefix>
             <Fa :icon="['fal', 'eye-slash']"></Fa>
           </template>
           Hide Total
         </list-group-item>
-        <list-group-item @click="$emit('activity')">
+        <list-group-item @click="$emit('activity')" class="dark:hover:!bg-gray-700">
           <template #prefix>
             <Fa :icon="['fas', 'list']"></Fa>
           </template>
           Activities
         </list-group-item>
-        <list-group-item @click="remove" class="!text-danger">
+        <list-group-item @click="remove" class="!text-danger dark:hover:!bg-gray-700">
           <template #prefix>
             <Fa :icon="['fal', 'trash-alt']"></Fa>
           </template>

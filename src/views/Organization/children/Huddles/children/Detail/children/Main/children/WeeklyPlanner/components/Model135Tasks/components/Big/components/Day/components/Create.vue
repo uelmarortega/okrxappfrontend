@@ -121,4 +121,11 @@ defineExpose({
     border-bottom-color: #d9d9d9;
   }
 }
+
+.dark .textbox {
+  &:focus {
+    color: #9ca3af;
+    background: #4b5563;
+  }
+}
 </style>
