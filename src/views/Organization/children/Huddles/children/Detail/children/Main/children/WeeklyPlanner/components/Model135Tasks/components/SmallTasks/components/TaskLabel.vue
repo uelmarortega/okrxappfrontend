@@ -1,8 +1,8 @@
 <template>
-    <div class="task-label border-right bg-white text-center">
+    <div class="task-label border-r bg-white text-center dark:bg-black-800 dark:border-r-gray-600">
         <Icon5Small class="inline-block" />
 
-        <span class="label text-sm whitespace-nowrap">5 SMALL</span>
+        <span class="label text-sm whitespace-nowrap dark:text-black-400">5 SMALL</span>
     </div>
 </template>
 <script setup lang="ts">

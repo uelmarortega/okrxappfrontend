@@ -87,7 +87,7 @@ defineExpose({
 .create-task-priority {
   position: absolute;
   width: 100%;
-  z-index: 1;
+  z-index: 0;
   bottom: 0;
 }
 

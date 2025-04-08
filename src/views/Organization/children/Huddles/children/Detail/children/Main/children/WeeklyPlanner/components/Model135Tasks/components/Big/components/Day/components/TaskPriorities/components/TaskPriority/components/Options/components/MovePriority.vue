@@ -2,7 +2,7 @@
   <Popper disableTeleport ref="popper" trigger="click-to-toggle" placement="right-start"
     :popperProps="{ class: 'shadow-lg rounded z-20 no-arrow' }">
     <template #trigger>
-      <list-group-item>
+      <list-group-item class="dark:hover:!bg-gray-700">
         <template #prefix>
           <Fa :icon="['fal', 'arrow-turn-down-right']"></Fa>
         </template>
@@ -14,8 +14,8 @@
     </template>
     <template #default>
       <div>
-        <list-group>
-          <list-group-item @click="movePriority(EnumTaskPriority.OneBig)" :disabled="taskPriority.priority === EnumTaskPriority.OneBig">
+        <list-group class="dark:!bg-black-700">
+          <list-group-item @click="movePriority(EnumTaskPriority.OneBig)" :disabled="taskPriority.priority === EnumTaskPriority.OneBig" class="dark:hover:!bg-gray-700">
             <template #prefix>
               <Icon1Big />
             </template>
@@ -27,7 +27,7 @@
               </div>
             </div>
           </list-group-item>
-          <list-group-item @click="movePriority(EnumTaskPriority.ThreeMedium)" :disabled="taskPriority.priority === EnumTaskPriority.ThreeMedium">
+          <list-group-item @click="movePriority(EnumTaskPriority.ThreeMedium)" :disabled="taskPriority.priority === EnumTaskPriority.ThreeMedium" class="dark:hover:!bg-gray-700">
             <template #prefix>
               <Icon3Medium />
             </template>
@@ -39,7 +39,7 @@
               </div>
             </div>
           </list-group-item>
-          <list-group-item @click="movePriority(EnumTaskPriority.FiveSmall)" :disabled="taskPriority.priority === EnumTaskPriority.FiveSmall">
+          <list-group-item @click="movePriority(EnumTaskPriority.FiveSmall)" :disabled="taskPriority.priority === EnumTaskPriority.FiveSmall" class="dark:hover:!bg-gray-700">
             <template #prefix>
               <Icon5Small />
             </template>
@@ -51,8 +51,8 @@
               </div>
             </div>
           </list-group-item>
-          <div class="border-t"></div>
-          <list-group-item @click="movePriority('backlog')">
+          <div class="border-t dark:border-t-gray-600"></div>
+          <list-group-item @click="movePriority('backlog')" class="dark:hover:!bg-gray-700">
             <template #prefix>
               <Fa :icon="['fal', 'list']"></Fa>
             </template>
