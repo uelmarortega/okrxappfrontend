@@ -1,13 +1,13 @@
 <template>
   <router-link :to="notificationRedirectRoute" class="flex flex-row" >
     <div class="w-[60px]">
-      <img width="40" src="@/assets/images/notification/coaching_log/coaching_log_check.svg" />
+      <img width="40" src="@/assets/images/notification/coaching_log/coaching_log_check.svg" class="dark:bg-white rounded-full" />
     </div>
     <div class="w-[310px]">
-        <span class="text-[0.78rem] text-[#535A78]">
+        <span class="text-[0.78rem] text-[#535A78] dark:text-white">
           Your {{ role }} has signed the coaching log for your <b>{{ sessionDateFormatted }}</b> session. Please sign to complete this step.
         </span>
-        <div class="text-xs text-gray-500">{{ currentDate }}</div>
+        <div class="text-xs text-gray-500 dark:text-black-400">{{ currentDate }}</div>
     </div>
   </router-link>
 </template>

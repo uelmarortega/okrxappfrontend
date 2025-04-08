@@ -2,7 +2,7 @@
   <div>
     <PerfectScrollbar class="!absolute w-full h-full pb-[300px]">
       <div class="flex p-3">
-        <div class="text-lg dark:text-white">
+        <div class="text-md dark:text-white capitalize">
           Key Performance Indicators
         </div>
         <div class="ml-auto">

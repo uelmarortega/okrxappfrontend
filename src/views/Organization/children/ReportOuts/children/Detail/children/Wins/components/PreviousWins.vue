@@ -1,6 +1,6 @@
 <template>
   <div class="relative flex flex-col">
-    <div class="border-b dark:border-b-gray-600 flex items-center">
+    <div class="border-b dark:border-b-gray-600 flex items-center dark:bg-black-800">
       <div class="flex px-3 py-2 items-center">
         <Fa :icon="['fad', 'backward-step']" class="mr-2 dark:text-black-400" />
         <div class="dark:text-black-400">
@@ -16,9 +16,9 @@
         </div>
       </div>
     </div>
-    <div v-if="isLoaded" class="grow">
+    <div v-if="isLoaded" class="grow dark:bg-black-600">
       <RichTextEditor ref="richTextEditor" v-if="reportOutWin" :debounce="1000" @change="handleUpdated" autoScroll
-        applyMaxWidth v-model="form.text" class="h-full dark:text-white"
+        applyMaxWidth v-model="form.text" class="h-full dark:text-white dark:bg-black-600"
         :class="isEditorExpanded ? '!fixed w-full left-0 top-0 bg-white z-[100]' : ''">
         <template #appendToolbar>
           <div v-if="form.busy" class="flex mr-5 items-center">

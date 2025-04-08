@@ -5,7 +5,7 @@
     </div>
     <div class="flex items-center" v-else>
       <div class="mr-3">
-        <TaskPriorityIcon v-tippy="'Task Priority'" v-if="retrospectiveActionItem.action_itemable_type == 'task_priority'" />
+        <TaskPriorityIcon v-tippy="'Task Priority'" v-if="retrospectiveActionItem.action_itemable_type == 'task_priority'" class="gray" />
         <ObjectiveIcon v-tippy="'Objective'" v-else-if="retrospectiveActionItem.action_itemable_type == 'okr'" />
         <XFactorIcon v-tippy="'XFactory'" v-else-if="retrospectiveActionItem.action_itemable_type == 'xfactor'" />
       </div>

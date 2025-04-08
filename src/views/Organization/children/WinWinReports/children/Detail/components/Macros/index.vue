@@ -103,7 +103,7 @@
         macroControl.updateCurrentPage(route.name)
       }
         " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary' : '')">
-          <WinWinAgreementIcon :is-active="macroControl.getClass(route.name) != null"
+          <WinWinAgreementIcon :is-active="macroControl.getClass(route.name) != null" :is-dark="isDark"
             class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :width="25" />
         </a>
       </router-link>
@@ -121,7 +121,7 @@
         </a>
       </router-link>
 
-      <div class="border-t" v-if="winWinReport.status === 'completed'"></div>
+      <div class="border-t dark:border-t-gray-600" v-if="winWinReport.status === 'completed'"></div>
 
       <router-link :to="{ name: 'win_win_report.export_preview' }" custom v-slot="{ href, navigate }"
         v-if="winWinReport.status === 'completed'">
@@ -145,6 +145,7 @@ import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 // stores
 import { noteStore } from '@/stores/note/note'
 import { authStore } from '@/stores/auth'
+import { useThemeStore } from '@/stores/theme/theme'
 
 // composables
 import useMacroControl from '@/composables/utils/Session/useMacroControl'
@@ -177,7 +178,8 @@ defineProps({
 // state
 const macroControl = useMacroControl()
 const widgetContainer = ref<InstanceType<typeof WidgetContainer>>()
-
+const isDark = computed(() => useThemeStore().theme === "dark")
+  
 // computed
 const isKeepNoteWidgetExpanded = computed(() => noteStore().isKeepNoteWidgetExpanded)
 

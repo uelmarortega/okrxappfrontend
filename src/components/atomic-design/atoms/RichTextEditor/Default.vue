@@ -1,7 +1,7 @@
 <template>
   <div class="flex flex-col relative">
     <div v-if="editor" class="flex items-center border-b py-2 dark:border-b-gray-600" :class="emptyLabel ? 'justify-center' : 'px-5'">
-      <div v-if="label" class="font-semibold mr-auto whitespace-nowrap dark:text-black-400">{{ label }}</div>
+      <div v-if="label" class="font-semibold mr-auto whitespace-nowrap dark:text-white">{{ label }}</div>
       <div v-if="$slots.prependToolbar">
         <slot name="prependToolbar" />
       </div>

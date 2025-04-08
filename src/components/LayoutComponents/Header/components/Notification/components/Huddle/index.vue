@@ -1,5 +1,5 @@
 <template>
-    <div class="border-b hover:bg-[#f8f8f8] py-3 pl-4">
+    <div class="border-b hover:bg-[#f8f8f8] py-3 pl-4 dark:border-b-gray-600 dark:hover:bg-black-600">
         <OngoingHuddleReminder :notification="notification" :current-date="currentDate" v-if="notification.type=='App\\Notifications\\Huddle\\OnGoingHuddleReminder'"/>
         <AttendedHuddle :notification="notification" :current-date="currentDate" v-if="notification.type=='App\\Notifications\\Huddle\\AttendedHuddle'" />
         <HuddleAssessor :notification="notification"  :current-date="currentDate" v-if="notification.type=='App\\Notifications\\Huddle\\HuddleAssessor'"/>

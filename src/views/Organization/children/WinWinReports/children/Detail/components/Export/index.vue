@@ -15,11 +15,11 @@
     </h6>
     <div class="mt-3">
       <Switch v-model="filterExport.note" class="my-1" v-if="hasPermission(authStore().user?.user_id, winWinReport)">
-        <Fa :icon="['fad', 'notes']" class="mr-2" />
+        <Fa :icon="['fad', 'notes']" class="mr-2 dark:text-black-400" />
         Keep Notes
       </Switch>
       <Switch v-model="filterExport.huddleStat" class="my-1">
-        <Fa :icon="['fas', 'chart-user']" class="mr-2 text-gray-600" />
+        <Fa :icon="['fas', 'chart-user']" class="mr-2 text-gray-600 mr-2 dark:text-black-400" />
         Huddle Statistics
       </Switch>
       <Switch v-model="filterExport.scoreboard" class="my-1">
@@ -42,12 +42,12 @@
       </Switch>
       <Switch v-model="filterExport.retroStat" class="my-1"
         v-tippy="{ content: `${filterExport.retroStat ? '' : 'Retro stats disabled by default due to pagination'}`, placement: 'left' }">
-        <RetroStatisticInActive class="absolute top-[50%] translate-y-[-50%]" :width="15" />
+        <RetrospectiveStatistic :width="15" class="absolute top-[50%] translate-y-[-50%]" :class="{'gray' : isDark}"/>  
         <span class="ml-[24px]">Retro Stats</span>
       </Switch>
       <Switch v-model="filterExport.oneOnOneStat" class="my-1"
         v-tippy="{ content: `${filterExport.oneOnOneStat ? '' : '1:1 stats disabled by default due to pagination'}`, placement: 'left' }">
-        <OneOnOneStatisticInActive class="absolute top-[50%] translate-y-[-50%]" :width="15" />
+        <OneOnOneStatistic :width="15" class="absolute top-[50%] translate-y-[-50%]" :class="{'gray' : isDark}"/>  
         <span class="ml-[24px]">1:1 Statistics</span>
       </Switch>
       <Switch v-model="filterExport.winWin" class="my-1">
@@ -82,6 +82,7 @@ import { parseISO } from 'date-fns'
 // stores
 import { winWinReportStore } from '@/stores/win_win/win_win_report';
 import { authStore } from '@/stores/auth'
+import { useThemeStore } from '@/stores/theme/theme'
 
 // types
 import type { WinWinReport } from '@/types/WinWinReport/WinWinReport';
@@ -90,8 +91,8 @@ import type { WinWinReport } from '@/types/WinWinReport/WinWinReport';
 import Switch from '@/components/atomic-design/atoms/Switch.vue'
 import OKRx from '@/components/atomic-design/atoms/icons/huddle/OKRx.vue'
 import TsdFeedback from '@/components/atomic-design/atoms/icons/macro/TsdFeedback.vue'
-import RetroStatisticInActive from '@/components/atomic-design/atoms/icons/retrospective/statistic-inactive.vue'
-import OneOnOneStatisticInActive from '@/components/atomic-design/atoms/icons/oneOnOne/statistic-inactive.vue'
+import RetrospectiveStatistic from '@/components/atomic-design/atoms/icons/retrospective/RetrospectiveStatistic.vue'
+import OneOnOneStatistic from '@/components/atomic-design/atoms/icons/oneOnOne/OneOnOneStatistic.vue'
 import WinWinAgreementIcon from '@/components/atomic-design/atoms/icons/winWinReport/WinWinAgreementIcon.vue'
 
 const props = defineProps({
@@ -142,6 +143,7 @@ const canExport = computed(() => {
   const anyFilterTrue = Object.values(filterExport.value).some(Boolean);
   return anyFilterTrue && props.winWinReport.status === 'completed';
 });
+const isDark = computed(() => useThemeStore().theme === "dark")
 
 function close() {
   // @ts-ignore

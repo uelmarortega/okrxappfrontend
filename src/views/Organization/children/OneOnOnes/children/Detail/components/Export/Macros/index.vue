@@ -26,7 +26,7 @@
         <span class="ml-[24px]">Scoreboards</span>
       </Switch>
       <Switch v-model="filterExport.taskPriority" class="my-1">
-        <TaskPriority class="absolute top-[50%] translate-y-[-50%] dark" width="15" />
+        <TaskPriority :width="15" class="absolute top-[50%] translate-y-[-50%]" :class="{'gray' : isDark}"/>  
         <span class="ml-[24px]">Task Priorities</span>
       </Switch>
       <!-- <Switch v-model="filterExport.actionItem" class="my-1">
@@ -35,20 +35,20 @@
       </Switch> -->
       <Switch v-model="filterExport.retroStat" class="my-1"
         v-tippy="{ content: `${filterExport.retroStat ? '' : 'Retro stats disabled by default due to pagination'}`, placement: 'left' }">
-        <RetroStatisticInActive class="absolute top-[50%] translate-y-[-50%]" :width="15" />
+        <RetrospectiveStatistic :width="15" class="absolute top-[50%] translate-y-[-50%]" :class="{'gray' : isDark}"/>  
         <span class="ml-[24px]">Retro Stats</span>
       </Switch>
-      <Switch v-model="filterExport.coachingLog" class="my-1">
-        <CoachingInactive class="absolute top-[50%] translate-y-[-50%]" :width="15" />
+      <Switch v-model="filterExport.coachingLog" class="my-1">>
+        <Coaching :width="15" class="absolute top-[50%] translate-y-[-50%]" :class="{'gray' : isDark}"/>  
         <span class="ml-[24px]">Coaching Log</span>
       </Switch>
       <Switch v-model="filterExport.framework" class="my-1"
         v-tippy="{ content: `${filterExport.framework ? '' : 'Frameworks disabled by default due to pagination'}`, placement: 'left' }">
-        <FrameworkInActive class="absolute top-[50%] translate-y-[-50%]" :width="15" />
+        <Framework :width="15" class="absolute top-[50%] translate-y-[-50%]" :class="{'gray' : isDark}"/>  
         <span class="ml-[24px]">Frameworks</span>
       </Switch>
       <Switch v-model="filterExport.history" class="my-1">
-        <HistoryInActive class="absolute top-[50%] translate-y-[-50%]" :width="15" />
+        <History class="absolute top-[50%] translate-y-[-50%]" :width="15" :is-dark="isDark" />
         <span class="ml-[24px]">1:1 History</span>
       </Switch>
     </div>
@@ -73,16 +73,17 @@ import { useRoute } from 'vue-router'
 
 // stores
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
+import { useThemeStore } from '@/stores/theme/theme'
 
 // common components
 import Switch from '@/components/atomic-design/atoms/Switch.vue'
 
 import TaskPriority from '@/components/atomic-design/atoms/icons/huddle/TaskPriority.vue'
 import OKRx from '@/components/atomic-design/atoms/icons/huddle/OKRx.vue'
-import HistoryInActive from '@/components/atomic-design/atoms/icons/oneOnOne/history-inactive.vue'
-import FrameworkInActive from '@/components/atomic-design/atoms/icons/oneOnOne/framework-inactive.vue'
-import CoachingInactive from '@/components/atomic-design/atoms/icons/oneOnOne/coaching-inactive.vue'
-import RetroStatisticInActive from '@/components/atomic-design/atoms/icons/retrospective/statistic-inactive.vue'
+import History from '@/components/atomic-design/atoms/icons/oneOnOne/History.vue'
+import Framework from '@/components/atomic-design/atoms/icons/oneOnOne/Framework.vue'
+import Coaching from '@/components/atomic-design/atoms/icons/oneOnOne/Coaching.vue'
+import RetrospectiveStatistic from '@/components/atomic-design/atoms/icons/retrospective/RetrospectiveStatistic.vue'
 
 const route = useRoute()
 const emits = defineEmits(['filterFormExport'])
@@ -108,6 +109,7 @@ const anyFilterTrue = computed(() => {
   }
   return false;
 });
+const isDark = computed(() => useThemeStore().theme === "dark")
 
 function download() {
   // @ts-ignore

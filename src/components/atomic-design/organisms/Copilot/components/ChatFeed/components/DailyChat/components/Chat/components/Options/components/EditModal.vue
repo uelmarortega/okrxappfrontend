@@ -13,7 +13,7 @@
           <BubbleRichTextEditor
             v-model="form.message"
             @keydown.enter.exact.prevent="submit"
-            class="bg-gray-200 rounded"
+            class="bg-gray-200 rounded dark:!bg-black-600"
           />
         </div>
         <div class="flex mt-5 p-3 border-t">

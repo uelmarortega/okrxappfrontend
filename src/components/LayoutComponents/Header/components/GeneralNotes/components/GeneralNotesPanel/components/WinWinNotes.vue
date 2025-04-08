@@ -1,9 +1,9 @@
 <template>
-  <div class="text-sm flex border-0 text-left px-3 py-1">
+  <div class="text-sm flex border-0 text-left px-3 py-1 dark:text-black-400">
     <div class="border note-win-win">
       <div class="flex justify-between">
         <div class="flex items-center">
-          <span class="muted mr-1">WIN:WIN</span>
+          <span class="muted mr-1 dark:text-white">WIN:WIN</span>
           <span class="text-xs muted mr-2 capitalize px-1 rounded bg-[#2ed08442]">{{ note.privacy }}</span>
         </div>
         <div class="flex">
@@ -14,7 +14,7 @@
           <div>
             <dropdown text="Bottom" placement="left">
               <template #trigger>
-                <span class="cursor-pointer px-1">
+                <span class="cursor-pointer px-1 dark:hover:text-white">
                   <Fa :icon="['fas', 'ellipsis-h']"></Fa>
                 </span>
               </template>

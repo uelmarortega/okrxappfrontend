@@ -3,14 +3,14 @@
   <router-link :to="notificationRedirectRoute" class="flex flex-row">
     <div class="w-[60px]">
       <UserAvatar v-if="employee" :user="employee" :size="45" class="w-[45px] h-[45px] items-center" />
-      <img v-else width="40" height="40" src="/src/assets/images/notification/winwin/win-win-feedback.svg" />
+      <img v-else width="40" src="@/assets/images/notification/winwin/win_win_primary.svg" class="dark:bg-white rounded-full" />
     </div>
     <div class="w-[310px]">
-      <span class="text-[0.78rem] text-[#535A78]">
+      <span class="text-[0.78rem] text-[#535A78] dark:text-white">
         You have been assigned to answer "360 Degree Feedback" form for <b>{{ employee.profile.first_name }}
           {{ employee.profile.last_name }}</b>'s WIN:WIN Report
       </span>
-      <div class="text-xs text-gray-500">{{ currentDate }}</div>
+      <div class="text-xs text-gray-500 dark:text-black-400">{{ currentDate }}</div>
     </div>
   </router-link>
 </template>

@@ -2,14 +2,14 @@
   <div>
     <Popper ref="popper" trigger="click-to-toggle">
       <template #trigger>
-        <button size="xs" class="py-1 px-2 task-placeholder">
+        <button size="xs" class="py-1 px-2 task-placeholder dark:text-black-400 dark:hover:text-white">
           <span class="cursor-pointer px-1">
             <Fa :icon="['fas', 'ellipsis-v']"></Fa>
           </span>
         </button>
       </template>
       <template #default="{ close }">
-        <div class="w-[200px]">
+        <div class="py-1 min-w-[200px] text-sm dark:text-white">
           <list-group-item @click="edit(); close();">
             <template #prefix>
               <Fa :icon="['fal', 'pen']"></Fa>

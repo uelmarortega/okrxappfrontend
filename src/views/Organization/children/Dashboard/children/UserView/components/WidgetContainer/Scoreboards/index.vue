@@ -27,7 +27,7 @@
                     @selectedHuddle="handleSelectedHuddle" />
                 </div>
 
-                <Button class="!rounded !p-2 !px-3 ml-auto" color="light" @click="isSettingsActive = !isSettingsActive"
+                <Button class="!rounded !p-2 !px-3 ml-auto dark:!bg-black-600 dark:!border-gray-600 dark:!text-white" color="light" @click="isSettingsActive = !isSettingsActive"
                   v-tippy="'Settings'">
                   <Fa :icon="['fal', 'cog']" />
                 </Button>
@@ -37,7 +37,7 @@
                 <p class="font-semibold text-gray-900 text-[.875rem] dark:text-white">Settings</p>
 
                 <div class="flex items-center space-x-2">
-                  <Button class="rounded-md py-[0.4rem]" color="light" size="xs" @click="cancel" v-tippy="'Back'">
+                  <Button class="rounded-md py-[0.4rem] dark:!bg-black-600 dark:!border-gray-600 dark:!text-white" color="light" size="xs" @click="cancel" v-tippy="'Back'">
                     <span class="cursor-pointer text-[12px]">
                       <Fa :icon="['fal', 'arrow-left']" class="fa-lg cursor-pointer mr-1" /> <span
                         class="text-[12px] hidden lg:inline xl:hidden 2xl:inline">Back</span>

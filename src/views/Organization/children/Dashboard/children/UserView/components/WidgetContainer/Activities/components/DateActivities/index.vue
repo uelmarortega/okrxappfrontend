@@ -57,7 +57,7 @@
         </div>
 
       </div>
-      <div v-else class="border text-gray-600 p-2 text-base text-center">{{ noActivities }}</div>
+      <div v-else class="border text-gray-600 p-2 text-base text-center dark:border-gray-600 dark:text-black-400">{{ noActivities }}</div>
     </div>
   </div>
 

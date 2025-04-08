@@ -8,8 +8,8 @@
 
       <div class="ml-auto px-4 z-20 relative flex items-center space-x-1">
         <Create :huddle="huddle" />
-        <button class="text-base py-1 px-2 bg-white rounded border hover:text-primary hover:border-primary"
-          :class="{ 'border-primary text-primary': isOkrxDisplayExpand }" @click="expandOkrxDisplay"
+        <button class="text-base py-1 px-2 bg-white rounded border hover:text-primary hover:border-primary dark:bg-black-600 dark:text-white dark:hover:border-white"
+          :class="{ 'border-primary text-primary dark:border-white': isOkrxDisplayExpand }" @click="expandOkrxDisplay"
           v-tippy="`${isOkrxDisplayExpand ? 'Collapse' : 'Expand'} Scoreboard`">
           <Fa :icon="['fal', 'arrow-right-to-line']" v-if="!isOkrxDisplayExpand" />
           <Fa :icon="['fal', 'arrow-left-to-line']" v-else />

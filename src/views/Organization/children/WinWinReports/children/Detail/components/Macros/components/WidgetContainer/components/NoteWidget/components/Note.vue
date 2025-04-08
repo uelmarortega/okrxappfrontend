@@ -2,7 +2,7 @@
   <div class="p-4" v-if="!isLoadedOnce">
     <LoaderPlaceholder />
   </div>
-  <RickTextEditor v-else :debounce="1000" @change="handleUpdated" v-model="form.text" class="h-full" emptyLabel
+  <RickTextEditor v-else :debounce="1000" @change="handleUpdated" v-model="form.text" class="h-full dark:bg-black-600 dark:text-white" emptyLabel
     :autoScroll="route.name != 'win_win_report.export_preview' ? true : undefined">
     <template #prependToolbar>
       <div v-if="form.busy" class="flex mr-1 items-center">

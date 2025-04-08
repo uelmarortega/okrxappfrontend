@@ -44,7 +44,7 @@
       </div>
     </div>
     <div v-else class="text-center" :class="{ 'absolute-center': !isExport }">
-      <div class="text-primary mb-3">
+      <div class="text-primary mb-3 dark:text-black-400">
         <Fa :icon="['fal', 'user-check']" class="text-[50px]" />
       </div>
       <div>
