@@ -139,7 +139,7 @@ const datepickerCalendar = ref(null)
 const datepicker = ref(null)
 const isOpen = ref(false)
 const cookieTeramindRange = ref<string | null>('this-week');
-  const isDark = computed(() => useThemeStore().theme === "dark")
+const isDark = computed(() => useThemeStore().theme === "dark")
 
 const range = ref({
   start: startOfWeek(new Date()),

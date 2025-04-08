@@ -28,7 +28,7 @@
         </div>
       </div>
       <div>
-        <VDatePicker v-model="currentDate" class="w-full" borderless mode="date" />
+        <VDatePicker v-model="currentDate" class="w-full" borderless mode="date" :is-dark="isDark" />
       </div>
       <!-- <div v-if="sessions.length > 0">
         <div class="flex border-t px-3 py-2 border-b">
@@ -114,6 +114,7 @@ import Model from '@/enum/modules/Model';
 // stores
 import { scheduleStore } from '@/stores/schedule/schedule';
 import { sessionStore } from '@/stores/session/session';
+import { useThemeStore } from '@/stores/theme/theme';
 
 // common components
 import Frequency from '@/components/atomic-design/molecules/Huddle/Frequency/index.vue';
@@ -133,6 +134,7 @@ const props = defineProps({
 
 // state
 const currentDate = ref(new Date())
+const isDark = computed(() => useThemeStore().theme === "dark")
 
 // computed
 const schedule = computed(() => scheduleStore().entries.find(i => i.scheduleable_id === props.huddle.huddle_id && i.scheduleable_type === 'huddle'))

@@ -1,11 +1,11 @@
 <template>
   <div v-if="(isDatePassed && topWin) || isEditable" class="px-3">
-    <div class="font-medium text-gray-600 mb-3">
+    <div class="font-medium text-gray-600 mb-3 dark:text-white">
       Top Wins
     </div>
     <div :class="[
-      'relative flex flex-col bg-white border rounded',
-      { 'border-primary': isFocused }
+      'relative flex flex-col bg-white border rounded dark:bg-black-600 dark:border-gray-600',
+      { 'border-primary dark:border-white': isFocused }
     ]">
       <div v-if="!isLoading" class="grow">
         <div v-if="topWin && !isEditable" class="min-h-[200px]">
