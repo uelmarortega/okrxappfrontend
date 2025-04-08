@@ -1,22 +1,22 @@
 <template>
   <Modal ref="modal" title="">
-    <div class="bg-white rounded w-[800px]">
-      <div class="flex items-center border-b px-4 py-4">
-        <p class="text-gray-900">Add Key Performance Indicator</p>
-        <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
+    <div class="bg-white rounded w-[800px] dark:bg-black-700">
+      <div class="flex items-center border-b dark:border-b-gray-600 px-4 py-4">
+        <p class="text-gray-900 dark:text-white">Add Key Performance Indicator</p>
+        <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer dark:text-black-400" @click="hide" />
       </div>
 
-      <form class="mb-3 min-h-[450px] px-4 border-b" @keydown="form.onKeydown($event)">
+      <form class="mb-3 min-h-[450px] px-4 border-b dark:border-b-gray-600" @keydown="form.onKeydown($event)">
         <div class="my-4">
           <div class="py-2">
-            <label for="objective_statement" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+            <label for="objective_statement" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
               KPI Name or Title
             </label>
             <FormInput :form="form" field="objective_statement" placeholder="e.g. Increase Revenue from $10M to $20M" />
           </div>
 
           <div class="py-2">
-            <label for="kpiableType" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+            <label for="kpiableType" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
               For
             </label>
             <Select id="kpiableType" @update:model-value="handleKpiableType" :options="kpiableTypes"
@@ -25,14 +25,14 @@
 
           <div class="flex">
             <div class="py-2 w-[50%]">
-              <label for="period_covered" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+              <label for="period_covered" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
                 Date Range
               </label>
 
               <div class="flex items-center">
                 <FormInput :form="form" field="start_date" type="date"
                   class="w-[50%] bg-white border-gray-300 text-gray-900 text-base rounded-[0.35rem] mr-4" />
-                <span>to</span>
+                <span class="dark:text-black-400">to</span>
                 <FormInput :form="form" field="end_date" type="date"
                   class="w-[50%] bg-white border-gray-300 text-gray-900 text-base rounded-[0.35rem] ml-4" />
               </div>
@@ -40,7 +40,7 @@
           </div>
 
           <div class="py-2">
-            <label for="valueType" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+            <label for="valueType" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
               Value Type
             </label>
             <Select id="valueType" @update:model-value="handleValueType" :options="valueTypes" size="sm"
@@ -48,26 +48,26 @@
           </div>
 
           <div class="py-2">
-            <label for="way_points" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+            <label for="way_points" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
               Way Points
             </label>
             <div class="flex mb-2">
-              <div class="text-sm text-muted">
+              <div class="text-sm text-muted dark:text-gray-500">
                 Data metrics that can be measured and reported in a table or graphical format.
               </div>
               <div class="ml-auto">
-                <button v-tippy="'Table View'" type="button" class="p-0 px-1" @click="currentView = 'table'"
-                  :class="{ 'text-primary': currentView == 'table' }">
+                <button v-tippy="'Table View'" type="button" class="p-0 px-1 dark:text-black-400" @click="currentView = 'table'"
+                  :class="{ 'text-primary dark:text-white': currentView == 'table' }">
                   <Fa :icon="['fal', 'table']"></Fa>
                 </button>
-                <button v-tippy="'Graph View'" type="button" class="p-0 px-1" @click="currentView = 'chart'"
-                  :class="{ 'text-primary': currentView == 'chart' }">
+                <button v-tippy="'Graph View'" type="button" class="p-0 px-1 dark:text-black-400" @click="currentView = 'chart'"
+                  :class="{ 'text-primary dark:text-white': currentView == 'chart' }">
                   <Fa :icon="['fal', 'chart-line']"></Fa>
                 </button>
               </div>
             </div>
 
-            <div v-if="!form.start_date || !form.end_date" class="text-gray-600 p-3 text-center bg-light rounded">
+            <div v-if="!form.start_date || !form.end_date" class="text-gray-600 p-3 text-center bg-light rounded dark:bg-black-600 dark:text-black-400">
               Waypoints need a start date and an end date.
             </div>
             <div v-else>
