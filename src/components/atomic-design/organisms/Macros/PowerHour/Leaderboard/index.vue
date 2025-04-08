@@ -108,10 +108,10 @@
           <template v-slot:body="row">
             <td class="border-r text-base py-3 px-4 text-center">
               <div class="flex justify-center">
-                <img class="w-full h-full rounded !w-[30px]" :src="Rankings.First" alt="First" v-if="row.rank == 1" />
-                <img class="w-full h-full rounded !w-[30px]" :src="Rankings.Second" alt="Second"
+                <img class="w-full h-full rounded !w-[30px]" :src="RankingUser.First" alt="First" v-if="row.rank == 1" />
+                <img class="w-full h-full rounded !w-[30px]" :src="RankingUser.Second" alt="Second"
                   v-else-if="row.rank == 2" />
-                <img class="w-full h-full rounded !w-[30px]" :src="Rankings.Third" alt="Third"
+                <img class="w-full h-full rounded !w-[30px]" :src="RankingUser.Third" alt="Third"
                   v-else-if="row.rank == 3" />
 
                 <div v-else class="font-medium text-md text-gray-400 text-center">
@@ -194,7 +194,7 @@ import type { WinWinReport } from '@/types/WinWinReport/WinWinReport'
 
 // enums
 // import Model from '@/enum/modules/Model';
-import Rankings from '@/enum/modules/powerhour/rankings'
+import RankingUser from '@/enum/modules/powerhour/RankingUser'
 
 // common components
 import Table from '@/components/atomic-design/atoms/Table.vue'

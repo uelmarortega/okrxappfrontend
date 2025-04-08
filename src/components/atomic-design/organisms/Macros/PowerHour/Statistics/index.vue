@@ -131,7 +131,7 @@ import { defaultPerformance, type Performance } from '@/types/PowerHour/Performa
 
 // enums
 import Model from '@/enum/modules/Model';
-import StatisticLabels from '@/enum/modules/powerhour/statistic_labels'
+import StatisticLabels from '@/enum/modules/powerhour/StatisticLabels'
 
 // common components
 import Table from '@/components/atomic-design/atoms/Table.vue'

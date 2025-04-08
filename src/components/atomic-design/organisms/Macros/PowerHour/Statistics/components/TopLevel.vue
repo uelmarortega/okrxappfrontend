@@ -4,7 +4,7 @@
 
     <div class="border-card w-[250px] flex items-center">
       <div class="flex items-center justify-center image rounded-full w-[100px]">
-        <img class="w-full h-full rounded" :class="{ 'animate-pulse': badgeSrc == Badges.BadgePlaceHolder }"
+        <img class="w-full h-full rounded" :class="{ 'animate-pulse': badgeSrc == BadgesUser.BadgePlaceHolder }"
           :src="badgeSrc" alt="Badge" />
       </div>
       <div class="w-full p-2">
@@ -91,7 +91,7 @@ import { ref, computed, type PropType } from 'vue'
 import { differenceInDays, differenceInHours, differenceInMinutes } from "date-fns";
 
 // enums
-import Badges from '@/enum/modules/powerhour/badges'
+import BadgesUser from '@/enum/modules/powerhour/BadgesUser'
 
 // types
 import type { Performance } from '@/types/PowerHour/Performance'
@@ -115,8 +115,8 @@ const currentOrgRank = computed(() => props.performances?.organization)
 
 
 const badgeSrc = computed(() => {
-  const league = performance.value?.badge?.league as keyof typeof Badges;
-  return Badges[league] ?? Badges.BadgePlaceHolder; // Default to Starter if league is invalid
+  const league = performance.value?.badge?.league as keyof typeof BadgesUser;
+  return BadgesUser[league] ?? BadgesUser.BadgePlaceHolder; // Default to Starter if league is invalid
 });
 
 
