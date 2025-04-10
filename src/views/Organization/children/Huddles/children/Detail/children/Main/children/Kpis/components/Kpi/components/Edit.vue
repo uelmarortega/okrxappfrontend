@@ -21,7 +21,7 @@
                 Date Range
               </label>
 
-              <div class="flex items-center">
+              <div class="flex items-center dark:text-black-400">
                 <FormInput :form="form" field="start_date" type="date"
                   class="w-[50%] bg-white border-gray-300 text-gray-900 text-base rounded-[0.35rem] mr-4" />
                 <span>to</span>
