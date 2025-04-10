@@ -6,7 +6,7 @@
           <Fa :icon="['fal', 'trash-alt']" />
         </button>
       </div>
-      <input @change="validateName" v-model="localName" type="text" class="text-center" />
+      <input @change="validateName" v-model="localName" type="text" class="text-center dark:bg-black-900 dark:text-white" />
       <div
         v-if="canAddBelow"
         :style="`width: ${tableWidth}px`"
