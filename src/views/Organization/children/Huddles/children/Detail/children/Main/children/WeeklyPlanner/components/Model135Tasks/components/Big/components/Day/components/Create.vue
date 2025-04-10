@@ -120,6 +120,10 @@ defineExpose({
   &:disabled {
     border-bottom-color: #d9d9d9;
   }
+
+  .dark &:disabled {
+    border-bottom-color: #787E95;
+  }
 }
 
 .dark .textbox {
