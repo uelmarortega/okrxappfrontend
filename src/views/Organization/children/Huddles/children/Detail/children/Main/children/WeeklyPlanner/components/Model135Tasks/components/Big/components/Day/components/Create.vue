@@ -1,7 +1,7 @@
 <template>
   <div class="create">
     <input ref="input" @keydown.enter="handleEnter" @change="handleChange" :disabled="form.busy || isReadonly"
-      v-model="form.title" class="textbox" placeholder="Enter your priority" />
+      v-model="form.title" class="textbox dark:!text-white" placeholder="Enter your priority" />
   </div>
 </template>
 <script setup lang="ts">

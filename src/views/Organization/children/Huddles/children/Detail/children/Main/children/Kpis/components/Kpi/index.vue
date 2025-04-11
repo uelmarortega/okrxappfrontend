@@ -9,11 +9,11 @@
       <div class="ml-auto">
         <div class="ml-auto">
           <button v-tippy="'Table View'" class="p-0 px-1" @click="updateCurrentView('table')"
-            :class="[ form.current_view == 'table' ? 'text-primary dark:text-white' : 'text-gray-600 dark:text-black-400' ]">
+            :class="[ form.current_view == 'table' ? 'text-primary dark:text-white' : 'text-gray-600 dark:text-black-400 dark:hover:text-white' ]">
             <Fa :icon="['fal', 'table']"></Fa>
           </button>
           <button v-tippy="'Graph View'" class="p-0 px-1" @click="updateCurrentView('chart')"
-            :class="[ form.current_view == 'chart' ? 'text-primary dark:text-white' : 'text-gray-600 dark:text-black-400' ]">
+            :class="[ form.current_view == 'chart' ? 'text-primary dark:text-white' : 'text-gray-600 dark:text-black-400 dark:hover:text-white' ]">
             <Fa :icon="['fal', 'chart-line']"></Fa>
           </button>
         </div>

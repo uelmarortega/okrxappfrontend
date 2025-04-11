@@ -55,4 +55,13 @@
     fill: #4D11F6;
   }
 }
+
+.dark {
+  .primary {
+    path {
+      fill: #ffffff;
+    }
+  }
+}
+
 </style>
