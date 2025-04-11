@@ -25,7 +25,7 @@
         v-model="localStretchTargetFrom"
         @change="validateStretchTargetFrom"
         type="number"
-        class="text-right"
+        class="text-right dark:bg-black-900 dark:text-white"
         v-tippy="{ trigger: 'focusin', content: isStretchTargetValid ? '' : `The stretch target field must be greater than ${okrx.start_value}.` }"
       />
     </td>
