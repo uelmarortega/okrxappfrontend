@@ -1,5 +1,5 @@
 <template>
-  <div v-if="!isLoading" class="bg-white flex items-center rounded border">
+  <div v-if="!isLoading" class="bg-white flex items-center rounded border dark:border-gray-600 dark:bg-black-600 dark:text-white">
     <div class="px-3">Brainstorm</div>
     <StartBtn v-if="!timer || timer.status !== TimerStatus.InProgress" :timer="timer" :timerableId="timerableId" :timerableType="timerableType" />
     <PauseBtn v-if="timer && timer.status === TimerStatus.InProgress" :timer="timer" />

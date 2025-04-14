@@ -3,7 +3,7 @@
     <div class="bg-white rounded border border-gray-300 dark:bg-black-600 dark:border-gray-600">
       <div v-if="okrx.type === 'okr'">
         <ObjectiveStatement  ref="objectiveStatement" @showKeyResult="focusOnKeyResult"
-        @showXFactor="showXFactors" :okrx="okrx" :inputClass="isKeyResultVisible ? 'border-b rounded-b-none' : ''"
+        @showXFactor="showXFactors" :okrx="okrx" :inputClass="isKeyResultVisible ? 'border-b rounded-b-none dark:border-b-gray-600' : ''"
         :isKeyResultVisible="isKeyResultVisible" :isXFactorsVisible="false" />
         <KeyResult ref="keyResult" :okrx="okrx" @enter="handleEnter"
         @editScoreboard="objectiveStatement?.edit('status')" />

@@ -3,10 +3,10 @@
     <ScoreboardIcon />
   </button>
   <Modal ref="modal">
-    <div v-if="isLoading" class="p-4 w-[500px] bg-white rounded">
+    <div v-if="isLoading" class="p-4 w-[500px] bg-white rounded dark:bg-black-700">
       <Spinner color="purple" class="mx-auto" size="10" />
     </div>
-    <div v-else-if="!isAccessible" class="w-[500px] h-[300px] relative bg-white rounded">
+    <div v-else-if="!isAccessible" class="w-[500px] h-[300px] relative bg-white rounded dark:bg-black-700">
       <UnableToAccessPage title="Access denied" description="You need permission to convert this to scoreboard." />
     </div>
     <form

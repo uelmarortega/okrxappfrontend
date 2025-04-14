@@ -7,49 +7,49 @@
         </span>
       </template>
       <list-group>
-        <list-group-item @click="editOkrx('status')" v-if="okrx.status === Status.Active">
+        <list-group-item @click="editOkrx('status')" v-if="okrx.status === Status.Active" class="dark:bg-black-600">
           <template #prefix>
             <Fa :icon="['fal', 'chart-line']"></Fa>
           </template>
           Graphical View
         </list-group-item>
-        <list-group-item v-if="okrx.status === Status.Active" @click="editOkrx('description')">
+        <list-group-item v-if="okrx.status === Status.Active" @click="editOkrx('description')" class="dark:bg-black-600">
           <template #prefix>
             <Fa :icon="['fal', 'pen']"></Fa>
           </template>
           Edit
         </list-group-item>
-        <list-group-item v-if="okrx.status !== Status.Retired" @click="duplicateXfactor">
+        <list-group-item v-if="okrx.status !== Status.Retired" @click="duplicateXfactor" class="dark:bg-black-600">
           <template #prefix>
             <Fa :icon="['fal', 'copy']"></Fa>
           </template>
           Duplicate
         </list-group-item>
-        <list-group-item v-if="isAllowedToConvertToKpi()" @click="openConvertToKpiModal">
+        <list-group-item v-if="isAllowedToConvertToKpi()" @click="openConvertToKpiModal" class="dark:bg-black-600">
           <template #prefix>
             <Kpi :is-active="true" :absoluteCenter="false" width="12" />
           </template>
           Convert to KPI
         </list-group-item>
-        <list-group-item v-if="okrx.status == Status.Active" @click="retire">
+        <list-group-item v-if="okrx.status == Status.Active" @click="retire" class="dark:bg-black-600">
           <template #prefix>
             <Fa :icon="['fad', 'box-archive']"></Fa>
           </template>
           Retire
         </list-group-item>
-        <list-group-item v-if="okrx.status == Status.Draft" @click="sendToParked!.show()">
+        <list-group-item v-if="okrx.status == Status.Draft" @click="sendToParked!.show()" class="dark:bg-black-600">
           <template #prefix>
-            <ParkingLot class="w-4 h-4 ml-[-1px]" />
+            <ParkingLot class="w-4 h-4 ml-[-1px] white" />
           </template>
           Send to Parking Lot
         </list-group-item>
-        <list-group-item v-if="okrx.status == Status.Draft" @click="remove" class="!text-danger">
+        <list-group-item v-if="okrx.status == Status.Draft" @click="remove" class="!text-danger dark:bg-black-600">
           <template #prefix>
             <Fa :icon="['fal', 'trash-alt']"></Fa>
           </template>
           Delete
         </list-group-item>
-        <list-group-item v-else-if="okrx.status == Status.Retired" @click="restore">
+        <list-group-item v-else-if="okrx.status == Status.Retired" @click="restore" class="dark:bg-black-600">
           <template #prefix>
             <Fa :icon="['fal', 'arrow-rotate-left']"></Fa>
           </template>

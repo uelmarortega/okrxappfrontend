@@ -17,7 +17,7 @@
         </div>
       </div>
     </div>
-    <div v-else-if="noResult" class="text-gray-500 p-2">No Result</div>
+    <div v-else-if="noResult" class="text-gray-500 p-2 dark:text-black-400">No Result</div>
   </PerfectScrollbar>
 </template>
 <script setup lang="ts">

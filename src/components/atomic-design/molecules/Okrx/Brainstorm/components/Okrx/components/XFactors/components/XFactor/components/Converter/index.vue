@@ -3,7 +3,7 @@
     <ScoreboardIcon />
   </button>
   <Modal ref="modal">
-    <div v-if="isLoading" class="p-4 w-[500px] bg-white rounded">
+    <div v-if="isLoading" class="p-4 w-[500px] bg-white rounded dark:bg-black-700">
       <Spinner color="purple" class="mx-auto" size="10" />
     </div>
     <div v-else-if="!isAccessible" class="w-[500px] h-[300px] relative bg-white rounded dark:bg-black-700">
@@ -14,12 +14,12 @@
         <p class="font-bold text-gray-900 dark:text-white">Convert XFactor to Scoreboard</p>
         <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer dark:text-black-400" @click="hide" />
       </div>
-      <div v-if="parentOkrx" class="border-b p-3">
+      <div v-if="parentOkrx" class="border-b p-3 dark:border-b-gray-600">
         <div class="grid grid-cols-5 gap-4">
           <div class="col-span-1 py-3 font-semibold dark:text-black-400">Objective/KR1</div>
           <div class="col-span-4">
-            <div class="border rounded mb-2">
-              <div class="flex items-center" :class="{ 'border-b': parentOkrx.key_result_statement }">
+            <div class="border rounded mb-2 dark:border-gray-600">
+              <div class="flex items-center" :class="{ 'border-b dark:border-b-gray-600': parentOkrx.key_result_statement }">
                 <div class="pl-3">
                   <ObjectiveIcon />
                 </div>

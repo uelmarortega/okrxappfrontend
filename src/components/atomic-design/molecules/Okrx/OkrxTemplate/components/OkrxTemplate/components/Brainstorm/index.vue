@@ -2,11 +2,11 @@
     <div class="relative px-2">
       <Draggable class="relative min-h-[20px]" :list="okrxs" identifier-field="okrx_id">
         <template v-slot:body="{ item }">
-          <div class="bg-white border">
+          <div class="bg-white border dark:border-gray-600 dark:bg-black-800/50">
             <Okrxs :okrx="item" />
             <div class="flex p-2">
               <div class="ml-auto">
-                <Button class="flex" :disabled="busy && isSelectedOkrxId(item.okrx_id)" color="default" :outline="!selected || !isSelectedOkrxId(item.okrx_id)" size="xs" :class="{'bg-green-500 text-white' : selected && isSelectedOkrxId(item.okrx_id)}" @click="selectOKRx(item)" >
+                <Button class="flex dark:text-white dark:border-white" :disabled="busy && isSelectedOkrxId(item.okrx_id)" color="default" :outline="!selected || !isSelectedOkrxId(item.okrx_id)" size="xs" :class="{'bg-green-500 text-white' : selected && isSelectedOkrxId(item.okrx_id)}" @click="selectOKRx(item)">
                   
                   <div class="flex" v-if="busy && isSelectedOkrxId(item.okrx_id)">
                     <Spinner color="purple" class="mr-1"/>

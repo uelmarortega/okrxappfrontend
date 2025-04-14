@@ -6,7 +6,7 @@
         <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer dark:text-black-400 dark:hover:text-white" @click="hide" />
       </div>
       <div class="px-4 pt-3">
-        <datepicker calendar-class="hideTopBar !shadow-none !w-full border dark:bg-black-700 dark:border-gray-600 dark:!text-white" v-model="date" :inline="true" name="due_date"
+        <datepicker calendar-class="hideTopBar !shadow-none !w-full border dark:bg-black-700 dark:border-gray-600 dark:text-black-400" v-model="date" :inline="true" name="due_date"
           :format="'yyyy-MM-dd'">
         </datepicker>
       </div>

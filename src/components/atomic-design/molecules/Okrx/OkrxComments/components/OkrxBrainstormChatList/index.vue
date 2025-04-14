@@ -1,18 +1,18 @@
 <template>
   <div class="h-full relative z-0 overflow-y-hidden dark:bg-black-700">
-    <div class="border-b dark:border-b-gray-600 flex h-10 w-full items-center p-3">
-      <Fa :icon="['fal', 'comment']" class="mr-2 text-gray-700 dark:text-black-400" />
+    <div class="border-b dark:border-b-gray-600 flex h-10 w-full items-center p-3 items-center">
+      <Fa :icon="['fal', 'comment']" class="mr-2 text-gray-700 dark:text-white" />
       <span class="text-gray-700 dark:text-white">Comments</span>
     </div>
     <div>
-      <CustomScrollbar class="!absolute w-full pr-[5px] border-gray-300 pb-10">
+      <CustomScrollbar class="!absolute w-full pr-[5px] border-gray-300 pb-10 dark:border-gray-600">
         <div v-if="!isLoading">
           <div v-if="okrxs.length > 0">
             <Okrx v-for="okrx in okrxs" :key="okrx.okrx_id" :okrx="okrx" class="pb-3 px-2 hover:bg-gray-100 pt-3"
               @openChats="handleOpenChats" />
           </div>
           <div v-else class="flex py-5 w-full justify-center">
-            <span class="text-gray-500">No Item</span>
+            <span class="text-gray-500 dark:text-black-600">No Item</span>
           </div>
         </div>
         <div v-else class="animate-pulse flex space-x-4">

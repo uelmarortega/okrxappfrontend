@@ -1,15 +1,15 @@
 <template>
   <Modal ref="modal">
-    <div class="w-[500px] bg-white rounded-md">
+    <div class="w-[500px] bg-white rounded-md dark:bg-black-700">
       <div class="px-4 pb-4 pt-8">
         <div class="flex flex-col items-center justify-center text-center">
           <div class="flex items-center justify-center space-x-6 mb-6">
             <OKRx isActive width="80" height="80" />
-            <Fa class="w-8 h-8 text-gray-700" :icon="['fal', 'arrow-right']"></Fa>
+            <Fa class="w-8 h-8 text-gray-700 dark:text-black-400" :icon="['fal', 'arrow-right']"></Fa>
             <Kpi :is-active="true" :absoluteCenter="false" width="80" />
           </div>
-          <h1 class="font-bold mb-2 text-gray-700">Convert to KPI</h1>
-          <div class="mb-2 text-md text-gray-700">
+          <h1 class="font-bold mb-2 text-gray-700 dark:text-black-400">Convert to KPI</h1>
+          <div class="mb-2 text-md text-gray-700 dark:text-black-400">
             Do you want to convert this scoreboard to KPI?
           </div>
           <div v-if="canIncludeXfactors()">

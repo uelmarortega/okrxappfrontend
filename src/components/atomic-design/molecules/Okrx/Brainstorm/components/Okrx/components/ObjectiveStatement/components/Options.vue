@@ -7,7 +7,7 @@
         </span>
       </template>
       <list-group class="!w-auto relative !z-50">
-        <list-group-item v-if="isActive" @click="editOkrx('waypoints')">
+        <list-group-item v-if="isActive" @click="editOkrx('waypoints')" class="dark:bg-black-600">
           <template #prefix>
             <Fa :icon="['fal', 'chart-line']"></Fa>
           </template>
@@ -15,31 +15,31 @@
             Graphical View
           </span>
         </list-group-item>
-        <list-group-item v-if="isActive" @click="editOkrx('description')">
+        <list-group-item v-if="isActive" @click="editOkrx('description')" class="dark:bg-black-600">
           <template #prefix>
             <Fa :icon="['fal', 'pen']"></Fa>
           </template>
           Edit
         </list-group-item>
-        <list-group-item v-if="okrx.status !== Status.Retired" @click="duplicateOkrx">
+        <list-group-item v-if="okrx.status !== Status.Retired" @click="duplicateOkrx" class="dark:bg-black-600">
           <template #prefix>
             <Fa :icon="['fal', 'copy']"></Fa>
           </template>
           Duplicate
         </list-group-item>
-        <list-group-item v-if="okrx.status !== Status.Retired" @click="transferOkrx">
+        <list-group-item v-if="okrx.status !== Status.Retired" @click="transferOkrx" class="dark:bg-black-600">
           <template #prefix>
             <Fa :icon="['fal', 'arrow-right-arrow-left']"></Fa>
           </template>
           Transfer
         </list-group-item>
-        <list-group-item v-if="isAllowedToConvertToKpi()" @click="openConvertToKpiModal">
+        <list-group-item v-if="isAllowedToConvertToKpi()" @click="openConvertToKpiModal" class="dark:bg-black-600">
           <template #prefix>
             <Kpi :is-active="true" :absoluteCenter="false" width="12" />
           </template>
           Convert to KPI
         </list-group-item>
-        <list-group-item v-if="okrx.status !== Status.Retired && canGenerateXFactors" @click="generateXFactors">
+        <list-group-item v-if="okrx.status !== Status.Retired && canGenerateXFactors" @click="generateXFactors" class="dark:bg-black-600">
           <template #prefix>
             <ChatGptIcon class="success success" isActive width="15" />
           </template>
@@ -47,25 +47,25 @@
             Generate XFactor Suggestions
           </span>
         </list-group-item>
-        <list-group-item v-if="isActive" @click="retire">
+        <list-group-item v-if="isActive" @click="retire" class="dark:bg-black-600">
           <template #prefix>
             <Fa :icon="['fad', 'box-archive']"></Fa>
           </template>
           Retire
         </list-group-item>
-        <list-group-item v-if="okrx.status == Status.Draft" @click="sendToParked!.show()">
+        <list-group-item v-if="okrx.status == Status.Draft" @click="sendToParked!.show()" class="dark:bg-black-600">
           <template #prefix>
-            <ParkingLot class="w-4 h-4 ml-[-1px]" />
+            <ParkingLot class="w-4 h-4 ml-[-1px] white" />
           </template>
           Send to Parking Lot
         </list-group-item>
-        <list-group-item v-if="okrx.status == Status.Draft" @click="remove" class="!text-danger">
+        <list-group-item v-if="okrx.status == Status.Draft" @click="remove" class="!text-danger dark:bg-black-600">
           <template #prefix>
             <Fa :icon="['fal', 'trash-alt']"></Fa>
           </template>
           Delete
         </list-group-item>
-        <list-group-item v-else-if="okrx.status == Status.Retired" @click="restore">
+        <list-group-item v-else-if="okrx.status == Status.Retired" @click="restore" class="dark:bg-black-600">
           <template #prefix>
             <Fa :icon="['fal', 'arrow-rotate-left']"></Fa>
           </template>

@@ -1,31 +1,31 @@
 <template>
   <Modal ref="modal">
-    <div v-show="isLoading" class="p-4 w-[500px] bg-white rounded">
+    <div v-show="isLoading" class="p-4 w-[500px] bg-white rounded dark:bg-black-700">
       <Spinner color="purple" class="mx-auto" size="10" />
     </div>
-    <div v-show="!isLoading && !isAccessible" class="w-[500px] h-[300px] relative bg-white rounded">
+    <div v-show="!isLoading && !isAccessible" class="w-[500px] h-[300px] relative bg-white rounded dark:bg-black-700">
       <UnableToAccessPage title="Access denied" description="You need permission to update this scoreboard." />
     </div>
     <div v-show="isAccessible" class="w-[28rem] rounded-t">
-      <div class="bg-gray-50 p-4 flex justify-between items-center border-b">
+      <div class="bg-gray-50 p-4 flex justify-between items-center border-b dark:bg-black-700 dark:border-b-gray-600">
         <div>
-          <h1 class="text-gray-700 text-md font-medium leading-normal">Transfer OKRx To</h1>
+          <h1 class="text-gray-700 text-md font-medium leading-normal dark:text-white">Transfer OKRx To</h1>
         </div>
         <div>
-          <button type="button" class="outline-none ring-0 focus:outline-none" @click.prevent="hide">
+          <button type="button" class="outline-none ring-0 focus:outline-none dark:text-black-400 dark:hover:text-white" @click.prevent="hide">
             <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" />
           </button>
         </div>
       </div>
-      <div class="w-full flex flex-col gap-y-4 p-2 bg-white rounded-b">
-        <div class="w-fit relative inline-flex align-middle border border-gray-200 rounded">
-          <button type="button" class="px-2 py-1.5 text-[11px] -ml-[1px]"
-            :class="[selectedType === 'huddle' ? 'text-indigo-500' : ' bg-gray-200 text-gray-500']"
+      <div class="w-full flex flex-col gap-y-4 p-2 bg-white rounded-b dark:bg-black-700">
+        <div class="w-fit relative inline-flex align-middle border border-gray-200 rounded dark:border-gray-600">
+          <button type="button" class="px-2 py-1.5 text-[11px]"
+            :class="[selectedType === 'huddle' ? 'text-indigo-500 dark:bg-black-800 dark:text-white' : ' bg-gray-200 text-gray-500 dark:bg-black-600 dark:text-white']"
             @click="selectedType = 'huddle'">
             Huddle
           </button>
           <button type="button" class="px-2 py-1.5 text-[11px] relative flex-auto" :class="[
-            selectedType === 'user' ? 'text-indigo-500' : ' bg-gray-200 text-gray-500'
+            selectedType === 'user' ? 'text-indigo-500 dark:bg-black-800 dark:text-white' : ' bg-gray-200 text-gray-500 dark:bg-black-600 dark:text-white'
           ]" @click="selectedType = 'user'">
             Team Member
           </button>

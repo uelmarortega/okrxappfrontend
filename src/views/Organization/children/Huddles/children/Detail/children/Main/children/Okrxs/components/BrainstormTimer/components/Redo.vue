@@ -1,5 +1,5 @@
 <template>
-  <button :disabled="form.busy" v-if="timer && timer?.status != TimerStatus.Pending" @click="submit" v-tippy="'Redo'" class="focus:ring-4 focus:ring-blue-200 p-2 border-l text-gray-500 hover:text-primary">
+  <button :disabled="form.busy" v-if="timer && timer?.status != TimerStatus.Pending" @click="submit" v-tippy="'Redo'" class="focus:ring-4 focus:ring-blue-200 p-2 border-l text-gray-500 hover:text-primary dark:border-l-gray-600 dark:text-black-400 dark:hover:text-white">
     <Spinner color="purple" v-if="form.busy" />
     <Fa v-else :icon="['fal', 'rotate-left']" />
   </button>

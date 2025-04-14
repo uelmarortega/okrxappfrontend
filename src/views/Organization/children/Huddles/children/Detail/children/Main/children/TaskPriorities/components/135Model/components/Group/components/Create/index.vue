@@ -5,10 +5,10 @@
     </Button>
 
     <div v-else>
-      <div class="rounded border bg-white dark:bg-black-600 dark:border-white"
+      <div class="rounded border bg-white dark:bg-black-600 dark:border-white dark:border-gray-600"
         :class="form.errors.any() ? 'border-danger' : isFocused ? 'border-primary' : ''"
         :id="`${priority}-${huddleUser.user_id}`">
-        <div class="flex items-center border-b relative">
+        <div class="flex items-center border-b relative dark:border-b-gray-600">
           <div class="pl-2" :class="enablePowerMoveOption ? 'hidden' : ''">
             <TaskType v-model="form.task_type" />
           </div>

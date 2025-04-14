@@ -7,10 +7,10 @@
         </div>
         <div class="pl-2">
           <div class="text-black">
-            <span>{{ user!.profile?.full_name }}</span>
+            <span class="dark:text-white">{{ user!.profile?.full_name }}</span>
           </div>
           <div v-html="chat.message" class="text-indigo-500"></div>
-          <div class="text-xs text-gray-500">{{ formattedDate }}</div>
+          <div class="text-xs text-gray-500 dark:text-black-400">{{ formattedDate }}</div>
         </div>
         <div>
         </div>

@@ -3,7 +3,7 @@
     <div v-if="!form.busy">
       <TaskSelector class="mt-3" :query="taskSelectorQuery" @selected="handleTaskSelected" @cancel="$emit('cancel')"/>
     </div>
-    <div v-else class="text-gray-500 flex">
+    <div v-else class="text-gray-500 flex dark:text-black-400">
       <Spinner color="purple" class="mr-2" />
       Creating Task...
     </div>

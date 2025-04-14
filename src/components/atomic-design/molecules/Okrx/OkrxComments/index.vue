@@ -3,7 +3,7 @@
     <div class="h-full overflow-y-hidden " v-if="currentOkrxId">
       <div class="border-b dark:border-b-gray-600 flex h-10 w-full items-center p-3 justify-between  overflow-y-hidden">
         <div>
-          <Fa :icon="['fal', 'comment']" class="mr-2 text-gray-700 dark:text-black-400" />
+          <Fa :icon="['fal', 'comment']" class="mr-2 text-gray-700 dark:text-white" />
           <span class="text-gray-700 dark:text-white">Comments for:</span>
         </div>
         <div>

@@ -1,5 +1,5 @@
 <template>
-  <button v-tippy="'Stop Timer'" @click="submit" class="focus:ring-4 focus:ring-blue-200 p-2 border-l text-danger">
+  <button v-tippy="'Stop Timer'" @click="submit" class="focus:ring-4 focus:ring-blue-200 p-2 border-l text-danger dark:border-l-gray-600">
     <Fa :icon="['fas', 'circle-stop']" />
   </button>
 </template>

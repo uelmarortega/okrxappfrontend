@@ -2,12 +2,12 @@
   <div>
     <dropdown text="Bottom" placement="left" class="!z-50" v-if="okrx.status == Status.Draft">
       <template #trigger>
-        <span class="cursor-pointer px-1">
+        <span class="cursor-pointer px-1 dark:text-black-400 dark:hover:text-white">
           <Fa :icon="['fas', 'ellipsis-v']"></Fa>
         </span>
       </template>
       <list-group class="!w-auto relative !z-50">
-        <list-group-item  @click="remove" class="!text-danger">
+        <list-group-item  @click="remove" class="!text-danger dark:bg-black-600">
           <template #prefix>
             <Fa :icon="['fal', 'trash-alt']"></Fa>
           </template>
