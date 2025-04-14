@@ -11,9 +11,10 @@
       </div>
     </div>
   </div>
-  <PerfectScrollbar class="relative max-h-[170px]" :style="{ opacity: isSorting ? '0.6' : '1' }" v-else >
+  <PerfectScrollbar class="relative max-h-[170px]" :style="{ opacity: isSorting ? '0.6' : '1' }" v-else>
     <div v-for="okrx in okrxs" :key="okrx.okrx_id">
-        <OkrxCard :okrx="okrx" :form="form" :isRecipient="isRecipient" :recipientScoreboard="okrx" @selected="selectedFinal"/>
+      <OkrxCard :okrx="okrx" :form="form" :isRecipient="isRecipient" :recipientScoreboard="okrx"
+        @selected="selectedFinal" />
     </div>
   </PerfectScrollbar>
 </template>
@@ -21,14 +22,15 @@
 // npm dependencies
 import { computed, ref, watch, type PropType } from 'vue'
 import type { PerfectScrollbar } from 'vue3-perfect-scrollbar'
-  
+
 // store
 import { okrxStore } from '@/stores/okrx/okrx'
 // types
 import type { Okrx } from '@/types/Okrx/Okrx'
-  
+
 // relative components
 import OkrxCard from '../BrainstormSelect/components/Okrx/index.vue'
+import OkrxType from '@/enum/modules/okrx/OkrxType'
 
 
 const props = defineProps({
@@ -53,64 +55,58 @@ const props = defineProps({
     required: true
   },
 })
-  
-  // state
+
+// state
 const abortController: any = ref(null)
 const isLoading = ref(false)
 const isSorting = ref(false)
-  
+
 const emits = defineEmits(['selected'])
 
-const okrxs = computed(() =>{
-  if(props.okrx.okrxable_type === 'huddle'){
-    return okrxStore()
-      .entries.filter((entry: any) => {
-        let match = entry.okrxable_id === props.okrxableId &&
-        entry.okrxable_type === props.okrxableType &&
-        entry.type === 'okr'
-        return match
-    })
-  }else{
-    return okrxStore()
-      .entries.filter((entry: any) => {
-        let match = entry.okrxable_id === props.okrxableId &&
-        entry.okrxable_type === props.okrxableType &&
-        entry.type === 'okr'
-        return match
-      }).sort((a: any, b: any) => a.order - b.order)
+const okrxs = computed(() => {
+  let okrxs = okrxStore().entries
+    .filter((entry: Okrx) => entry.okrxable_id === props.okrxableId && entry.okrxable_type === props.okrxableType)
+
+  if (okrxs && (props.okrx.okrxable_type === 'huddle' || props.okrx.okrxable_type === 'user')) {
+    okrxs = okrxs.filter((okrx: Okrx) => okrx.type === OkrxType.Okr)
   }
+
+  if (okrxs && (props.okrx.okrxable_type === 'user')) {
+    okrxs = okrxs.sort((a: Okrx, b: Okrx) => a.order - b.order)
+  }
+
+  return okrxs
 })
-  
+
 // methods
 function fetch() {
-    isLoading.value = true
-    okrxStore()
-      .get({
-        params: {
-          okrxable_id: props.okrxableId,
-          okrxable_type: props.okrxableType,
-          not_paginated: true,
-          eager_loads: ['okrxWaypoints', 'okrxEntries'],
-        },
-        abort_controller: abortController.value,
-        use_fetch_history: true
+  isLoading.value = true
+  okrxStore()
+    .get({
+      params: {
+        okrxable_id: props.okrxableId,
+        okrxable_type: props.okrxableType,
+        not_paginated: true,
+        eager_loads: ['okrxWaypoints', 'okrxEntries'],
+      },
+      abort_controller: abortController.value,
+      use_fetch_history: true
     })
     .then(() => {
-        isLoading.value = false
+      isLoading.value = false
     })
 }
 
-function selectedFinal(value:any){
+function selectedFinal(value: any) {
   emits('selected', value)
 }
 // watch
 watch(
   () => [props.okrxableId, props.okrxableType],
-    async () => {
-      await okrxStore().listen(props.okrxableId, props.okrxableType)
-      fetch()
-    },
-    { immediate: true }
+  async () => {
+    await okrxStore().listen(props.okrxableId, props.okrxableType)
+    fetch()
+  },
+  { immediate: true }
 )
 </script>
-  

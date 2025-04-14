@@ -68,11 +68,13 @@ function fetchscoreboardContributors() {
     contributingScoreboardStore().selected_scoreboard = data.find((i) => i.okrx_id === props.okrx.okrx_id)
     switch (startPoint.value.okrxable_type) {
       case Model.Huddle:
+      case 'huddle-kpi':
         huddleStore().find(startPoint.value.okrxable_id, {
           eager_loads: ['huddleUsers.user.profile'],
         }, undefined, true)
         break
       case Model.User:
+      case 'user-kpi':
         userStore().find(startPoint.value.okrxable_id, {
           eager_loads: ['profile'],
         }, undefined, true)

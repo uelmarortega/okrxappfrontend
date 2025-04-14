@@ -14,7 +14,7 @@
         </Radio>
         <div v-else class="flex">
             <div v-if="isNotRecipientXfactor">
-              <Fa :icon="['fal', 'link']" v-tippy="'Contributing to another scoreboard.'"/>
+              <Fa :icon="['fal', 'link']" v-tippy="okrxStore().isKpi(okrx) ? 'Contributing to another KPI.' : 'Contributing to another scoreboard.'"/>
             </div>
             <div  class="p-1 flex">
               <div>

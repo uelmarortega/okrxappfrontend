@@ -3,7 +3,7 @@
     class="dont-drag node relative border shadow flex flex-col mb-3 p-1 rounded bg-white dark:bg-black-800">
     <div class="node-header border-b flex dark:border-b-gray-600">
       <div class="p-2 dark:text-white">
-        Add {{ isRecipient ? 'Recipient' : 'Contributing' }} Scoreboard
+        Add {{ isRecipient ? 'Recipient' : 'Contributing' }} {{ okrxStore().isKpi(okrx) ? 'KPI' : 'Scoreboard' }}
       </div>
       <div class="ml-auto px-[2px]">
         <button @click="cancel">

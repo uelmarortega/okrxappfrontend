@@ -1,5 +1,5 @@
 <template>
-    <router-link :to="notificationRedirectRoute" class="flex" >
+    <router-link :to="notificationRedirectRoute" class="flex">
         <div class="w-[60px]">
             <img width="40" src="@/assets/images/notification/retrospective/retrospective_success.svg" class="dark:bg-white rounded-full" />
           </div>
@@ -16,13 +16,13 @@ import { computed, type PropType } from 'vue';
 import type { Notification } from '@/types/Notification/Notification'
 
 const props = defineProps({
-    notification:{
+    notification: {
         type: Object as PropType<Notification>,
-        required:true
+        required: true
     },
-    currentDate:{
-        type:String,
-        required:true
+    currentDate: {
+        type: String,
+        required: true
     }
 })
 
@@ -30,6 +30,6 @@ const retrospective = computed(() => {
     return props.notification.data.retrospective
 })
 const notificationRedirectRoute = computed(() => {
-    return { name: 'retrospective.overview', params: {retrospective_id: retrospective.value.retrospective_id}}
+    return { name: 'retrospective.introduction', params: { retrospective_id: retrospective.value.retrospective_id } }
 })
 </script>
