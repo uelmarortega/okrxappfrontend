@@ -97,8 +97,8 @@ function handleRemove(reporter: ReportOutReporter) {
     icon: 'warning',
     showCancelButton: true,
     showConfirmButton: true,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
+    confirmButtonColor: '#4D11F6',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Confirm',
     allowOutsideClick: () => !Swal.isLoading()
   }).then((action) => {

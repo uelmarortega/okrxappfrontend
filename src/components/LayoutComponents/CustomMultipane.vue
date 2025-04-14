@@ -14,7 +14,7 @@
         </div>
         <div class="btn-container">
           <button v-if="!forceMinimized" @click="minimize(!isMinimized)" @mouseover="handleSidebarToggleHover"
-            @mouseleave="handleHoverLeave" class="toggle border bg-white rounded-full">
+            @mouseleave="handleHoverLeave" class="toggle border bg-white rounded-full dark:bg-black-800 dark:border-gray-600 dark:text-white">
             <Fa :icon="['fas', 'fa-angle-right']" v-if="isMinimized || forceMinimized" />
             <Fa :icon="['fas', 'fa-angle-left']" v-else />
           </button>

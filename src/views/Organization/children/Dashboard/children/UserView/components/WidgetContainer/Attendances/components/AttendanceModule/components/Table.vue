@@ -1,6 +1,6 @@
 <template>
-  <div class="relative border">
-    <Table ref="table" :items="items" :identifierField="identifierField" class="bg-white" :class="tableClass">
+  <div class="relative border dark:border-gray-600">
+    <Table ref="table" :items="items" :identifierField="identifierField" class="bg-white dark:bg-black-900" :class="tableClass">
       <template v-slot:header>
         <slot name="header" />
       </template>
@@ -8,25 +8,25 @@
         <slot name="body" v-bind="row" />
       </template>
     </Table>
-    <div v-if="!initialLoaded && isLoading" class="flex bg-white border-b">
+    <div v-if="!initialLoaded && isLoading" class="flex bg-white border-b dark:bg-black-900 dark:border-b-gray-600">
       <div class="mx-auto p-4">
         <Spinner color="purple" size="10" />
       </div>
     </div>
-    <div v-else-if="items.length === 0 && !isLoading" class="text-center p-8 text-gray-600 text-base border-b bg-white">
+    <div v-else-if="items.length === 0 && !isLoading" class="text-center p-8 text-gray-600 text-base border-b bg-white dark:bg-black-900 dark:border-b-gray-600 dark:text-black-400">
       {{ noResultMessage }}
     </div>
-    <div class="flex items-center justify-between px-5 py-2 bg-white">
-      <p class="text-sm text-gray-600">
-        <span class="text-primary">{{ meta?.total ?? 0 }}</span> found
+    <div class="flex items-center justify-between px-5 py-2 bg-white dark:bg-black-900">
+      <p class="text-sm text-gray-600 dark:text-black-400">
+        <span class="text-primary dark:text-white">{{ meta?.total ?? 0 }}</span> found
       </p>
 
       <!-- <Pagination v-if="meta" v-model="currentPage" :meta="meta" :showCount="perPage" @select="$evt => fetch($evt)" /> -->
       <!-- <Pagination v-model="currentPage" :total-pages="meta?.last_page" show-icons></Pagination> -->
       <div class="flex items-center ml-auto">
-        <span class="text-sm text-gray-700 mr-2">Show</span>
+        <span class="text-sm text-gray-700 mr-2 dark:text-black-400">Show</span>
         <select @change="fetch(1)" v-model="perPage"
-          class="border-gray-300 bg-white rounded py-0 text-base h-[32px] focus:ring-0 focus:outline-none">
+          class="border-gray-300 bg-white rounded py-0 text-base h-[32px] focus:ring-0 focus:outline-none dark:border-gray-600 dark:bg-black-600 dark:text-white">
           <option :value="5">5</option>
           <option :value="10">10</option>
           <option :value="20">20</option>

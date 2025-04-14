@@ -75,5 +75,11 @@ function parseStatus(status: any) {
     border: 1px solid #ffa953;
     background-color: #ffa9535f;
   }
+
+  .dark &.__pending {
+    color: #9ca3af;
+    border: 1px solid #4b5563;
+    background-color: #1f2937;
+  }
 }
 </style>

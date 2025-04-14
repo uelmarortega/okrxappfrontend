@@ -35,7 +35,7 @@ function parseStatus(status: any) {
     case 'on-schedule':
       return '__on-schedule'
     case 'pending':
-      return 'text-gray-500 border border-gray-500 bg-gray-200'
+      return 'text-gray-500 border border-gray-500 bg-gray-200 dark:border-gray-600 dark:bg-black-800'
     case 'in-progress':
       return '__in-progress'
     case 'active':

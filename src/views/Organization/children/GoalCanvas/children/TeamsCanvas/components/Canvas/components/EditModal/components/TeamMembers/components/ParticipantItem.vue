@@ -91,8 +91,8 @@ function removeParticipantAlert() {
     text: `You are about to remove ${props.participant.profile?.full_name} from this huddle group.`,
     icon: 'warning',
     showCancelButton: true,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
+    confirmButtonColor: '#4D11F6',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Confirm',
     allowOutsideClick: () => !Swal.isLoading()
   }).then((action) => {

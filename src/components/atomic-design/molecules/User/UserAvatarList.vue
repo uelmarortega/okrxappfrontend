@@ -68,8 +68,8 @@ function remove(user: User) {
       text: 'Remove Assignee',
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonColor: '#3085d6',
-      cancelButtonColor: '#d33',
+      confirmButtonColor: '#4D11F6',
+      cancelButtonColor: '#9ca3af',
       confirmButtonText: 'Yes, remove it!',
     }).then((result: any) => {
       if (result.isConfirmed) {

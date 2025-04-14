@@ -168,8 +168,8 @@ function removeParticipantAlert(participant: User) {
     text: `You are about to remove ${participant.profile?.full_name} from this huddle group.`,
     icon: 'warning',
     showCancelButton: true,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
+    confirmButtonColor: '#4D11F6',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Confirm',
     allowOutsideClick: () => !Swal.isLoading()
   }).then((action) => {
@@ -186,8 +186,8 @@ function resendInvitationAlert(participant: User) {
     text: `You are about to resend huddle invitation for ${participant.profile?.full_name}.`,
     icon: 'warning',
     showCancelButton: true,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
+    confirmButtonColor: '#4D11F6',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Confirm',
     allowOutsideClick: () => !Swal.isLoading()
   }).then((action) => {
@@ -207,8 +207,8 @@ function changeRoleTo(participant: Participant, role: string) {
     icon: 'warning',
     showCancelButton: true,
     showConfirmButton: action.showConfirmButton,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
+    confirmButtonColor: '#4D11F6',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Confirm',
     allowOutsideClick: () => !Swal.isLoading()
   }).then((action) => {

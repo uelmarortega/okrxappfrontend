@@ -12,7 +12,7 @@
       :identifier-field="'employment_dependent_id'"
     >
       <template v-slot:header>
-        <tr class="bg-gray-50 dark:bg-black-700 dark:text-black-400">
+        <tr class="bg-gray-50 dark:bg-black-900 dark:text-black-400">
           <th class="text-start px-4 py-3 w-[248px] text-gray-700 border font-bold dark:text-black-400 dark:border-gray-700">
             Full Name
           </th>
@@ -22,8 +22,11 @@
           <th class="text-start px-4 py-2 w-[224px] text-gray-700 border font-bold dark:text-black-400 dark:border-gray-700">
             Contact Number
           </th>
-          <th class="text-start px-4 py-2 w-[222px] text-gray-700 border font-bold dark:text-black-400 dark:border-gray-700">
+          <th class="text-start px-4 py-2 w-[222px] text-gray-700 border-b border-t !border-r-none font-bold dark:text-black-400 dark:border-gray-700">
             As Emergency Contact
+          </th>
+          <th class="w-[40px] bg-gray-50 border-t dark:border-t-gray-700 dark:bg-black-900">
+            
           </th>
         </tr>
       </template>
@@ -37,7 +40,7 @@
         <td class="px-4 py-4 border text-base dark:border-gray-700" @click="selectItem(row.employment_dependent_id)">
           <ContactNo :employmentDependent="row" @show-spiner="isShowSpinner" />
         </td>
-        <td class="px-4 py-4 border text-base dark:border-gray-700" @click="selectItem(row.employment_dependent_id)">
+        <td class="px-4 py-4 text-base dark:border-gray-700" @click="selectItem(row.employment_dependent_id)">
           <AsEmergencyContact :employmentDependent="row" @show-spiner="isShowSpinner" />
         </td>
         <DeleteDependent :activeItem="activeItem || 0" :identifier="row.employment_dependent_id" />

@@ -27,7 +27,7 @@
         <span class="ml-[24px]">OKRX and Scoreboards</span>
       </Switch>
       <Switch v-model="filterExport.feedback" class="my-1">
-        <TsdFeedback class="absolute top-[50%] translate-y-[-50%] dark" width="15" />
+        <TsdFeedback class="absolute top-[50%] translate-y-[-50%] gray" :width="15" />
         <span class="ml-[24px]"> 360 Degree Feedback</span>
       </Switch>
       <!-- @vue-ignore -->
@@ -51,7 +51,7 @@
         <span class="ml-[24px]">1:1 Statistics</span>
       </Switch>
       <Switch v-model="filterExport.winWin" class="my-1">
-        <WinWinAgreementIcon class="absolute top-[50%] translate-y-[-50%]" :width="15" />
+        <WinWinAgreementIcon class="absolute top-[50%] translate-y-[-50%]" :width="15" :is-dark="isDark" />
         <span class="ml-[24px]">WIN:WIN History</span>
       </Switch>
     </div>

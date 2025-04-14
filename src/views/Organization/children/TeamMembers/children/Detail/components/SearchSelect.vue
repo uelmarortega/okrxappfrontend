@@ -8,7 +8,7 @@
       :add-class="inputClass" @click="showOptionsClick" ref="inputField" :disabled="disabled"
       :readonly="readOnlyEnable"/>
     <div class="flex relative right-8 h-10 items-center p-1" v-if="!disabled && !readOnlyEnable">
-      <Fa v-if="selectedItem" :icon="['fal', 'times']" class="pr-1 pl-1 bg-white hover:text-rose-600"
+      <Fa v-if="selectedItem" :icon="['fal', 'times']" class="pr-1 pl-1 bg-white hover:text-rose-600 dark:bg-black-600 dark:text-white"
         @click="removeItem" />
       <Fa v-else :icon="['fal', 'chevron-down']" class="bg-white p-1 dark:bg-transparent dark:text-black-400 dark:hover:text-white" @click="showQuery" />
     </div>
@@ -17,11 +17,11 @@
     <InfiniteScroll v-if="specialShowOptions" :query="queryParams" :store="store" :identifier-field="expectedValue"
       class="!absolute w-full max-h-[350px] top-full translate-y-[1px] z-50 bg-white dark:bg-black-600 border dark:border-gray-600 drop-shadow-md">
       <template v-slot:body="item">
-        <div class="flex cursor-pointer px-3 py-3 hover:bg-gray-50 dark:hover:bg-black-800 items-center" @click="selectItem(item)"
+        <div class="flex cursor-pointer px-3 py-1 hover:bg-gray-50 dark:hover:bg-black-800 items-center" @click="selectItem(item)"
           v-if="hideEntry(item)">
-          <UserAvatar v-if="item && showAvatar" :size="40" :user="item" class="w-[40px] h-[40px]" />
+          <UserAvatar v-if="item && showAvatar" :size="32" :user="item" />
           <div class="flex-col pl-1">
-            <div class="text-[14px] dark:text-white" v-for="text in displayText" :key="text">
+            <div class="text-base dark:text-white" v-for="text in displayText" :key="text">
               <span v-if="text !== 'position'">{{
       useExtractValueInObject().extractValueInNestedObject(item, text)
     }}</span>

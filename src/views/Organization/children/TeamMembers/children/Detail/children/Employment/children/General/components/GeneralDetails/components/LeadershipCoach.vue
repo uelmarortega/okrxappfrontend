@@ -66,14 +66,8 @@ function deleteCoach(value: any) {
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#df4740',
-      cancelButtonColor: '#e8e8e8',
+      cancelButtonColor: '#9ca3af',
       confirmButtonText: 'Confirm',
-      cancelButtonText: "<p style='color:#555; font-weight: bold'> Cancel </p>",
-      customClass: {
-        actions: 'my-actions',
-        cancelButton: 'order-1 right-gap',
-        confirmButton: 'order-2'
-      }
     }).then((result) => {
       if (result.isConfirmed) {
         selectSearch.value.removeSuccess()

@@ -87,8 +87,8 @@ function updateTaskType(type: string) {
       text: 'This action will unlink related OKRX Scoreboards.',
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonColor: '#3085d6',
-      cancelButtonColor: '#d33',
+      confirmButtonColor: '#4D11F6',
+      cancelButtonColor: '#9ca3af',
       confirmButtonText: 'Confirm',
       showLoaderOnConfirm: true,
       allowOutsideClick: () => !Swal.isLoading()

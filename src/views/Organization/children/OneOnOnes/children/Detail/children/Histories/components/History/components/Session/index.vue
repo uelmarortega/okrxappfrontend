@@ -63,7 +63,7 @@
             Stopped
           </div>
           <div v-else-if="session.status === 'pending'"
-            class="__report-status border border-gray-500 bg-gray-300 text-gray-500">
+            class="__report-status border border-gray-500 bg-gray-300 text-gray-500 dark:border-gray-600 dark:bg-black-800">
             Pending
           </div>
           <div v-else-if="session.status === 'missed'" class="__missed __report-status">
@@ -193,8 +193,8 @@ function remove() {
     text: 'This can be manually restored from the database.',
     icon: 'warning',
     showCancelButton: true,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
+    confirmButtonColor: '#4D11F6',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Yes, delete it!',
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading(),

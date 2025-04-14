@@ -126,8 +126,8 @@ function remove() {
     text: 'Remove Leave',
     icon: 'warning',
     showCancelButton: true,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
+    confirmButtonColor: '#4D11F6',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Yes',
   }).then((answer: any) => {
     if (answer.isConfirmed) {

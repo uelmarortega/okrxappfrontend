@@ -135,8 +135,8 @@ const handleCheckIn = () => {
       text: 'Do you want to proceed?',
       icon: 'question',
       showCancelButton: true,
-      confirmButtonColor: '#3085d6',
-      cancelButtonColor: '#d33',
+      confirmButtonColor: '#4D11F6',
+      cancelButtonColor: '#9ca3af',
       confirmButtonText: 'Confirm',
       showLoaderOnConfirm: true,
       allowOutsideClick: () => !Swal.isLoading()
