@@ -10,7 +10,7 @@
   >
     <transition-group type="transition" name="flip-list">
       <div
-        class="bg-[#f2f2f2] w-[300px] align-middle h-[100px] rounded-md py-2 px-3 border relative whitespace-nowrap"
+        class="bg-[#f2f2f2] w-[300px] align-middle h-[100px] rounded-md py-2 px-3 border relative whitespace-nowrap dark:border-gray-600 dark:bg-black-800"
         v-for="(column, index) in columns"
         :key="index"
         @mouseover="hoveredDiv = column.temp_id"
@@ -22,12 +22,12 @@
               <img
                 :alt="column.description"
                 :src="`${column.img}`"
-                class="w-[50px] h-[50px] border border-gray-100"
+                class="w-[50px] h-[50px] border border-gray-100 dark:border-none"
               />
             </div>
             <div class="grow">
               <h5
-                class="mb-0 overflow-ellipsis whitespace-nowrap overflow-hidden"
+                class="mb-0 overflow-ellipsis whitespace-nowrap overflow-hidden dark:text-black-400"
                 :class="[column.img ? 'w-48' : 'w-60']"
                 :id="'column_name_' + index"
                 v-tippy="{
@@ -52,18 +52,18 @@
           <div class="ml-auto">
             <Dropdown text="left" placement="left" class="!absolute right-2">
               <template #trigger>
-                <span class="cursor-pointer px-1">
+                <span class="cursor-pointer px-1 dark:text-black-400 dark:hover:text-white">
                   <Fa :icon="['fas', 'ellipsis']"></Fa>
                 </span>
               </template>
               <ListGroup class="!w-28 absolute -left-[84px] top-[20px] flex flex-col">
-                <ListGroupItem @click="openEditModal(column)">
+                <ListGroupItem @click="openEditModal(column)" class="dark:bg-black-600 dark:hover:bg-black-700">
                   <template #prefix>
                     <Fa :icon="['fal', 'pen']"></Fa>
                   </template>
                   Edit
                 </ListGroupItem>
-                <ListGroupItem @click="remove(column.temp_id)" class="!text-danger">
+                <ListGroupItem @click="remove(column.temp_id)" class="!text-danger dark:bg-black-600 dark:hover:bg-black-700">
                   <template #prefix>
                     <Fa :icon="['fal', 'trash-alt']"></Fa>
                   </template>
@@ -75,7 +75,7 @@
         </div>
 
         <div
-          class="active:cursor-grabbing cursor-grab handle block absolute bg-white px-0.5 py-0.5 border translate-x-[-50%] p-[2px] top-[35%] left-0 shadow-sm"
+          class="active:cursor-grabbing cursor-grab handle block absolute bg-white px-0.5 py-0.5 border translate-x-[-50%] p-[2px] top-[35%] left-0 shadow-sm dark:text-black-400 dark:hover:text-white"
           v-show="hoveredDiv === column.temp_id"
         >
           <Fa :icon="['fas', 'grip-dots-vertical']" class="text-gray-400" />

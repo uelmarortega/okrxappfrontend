@@ -39,7 +39,7 @@
           <div class="border-t dark:border-t-gray-600">
             <!-- @vue-ignore -->
             <RouterLink :to="{ name: 'login', query: { force: true } }" target="_blank"
-              class="block w-full hover:bg-gray-100 px-3 py-2 dark:text-black-400">
+              class="block w-full hover:bg-gray-100 px-3 py-2 dark:text-white dark:hover:bg-black-700">
               Sign in another account
             </RouterLink>
           </div>

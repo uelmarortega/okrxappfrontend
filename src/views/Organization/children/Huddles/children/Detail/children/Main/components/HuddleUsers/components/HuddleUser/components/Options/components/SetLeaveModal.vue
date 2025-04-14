@@ -1,41 +1,41 @@
 <template>
   <Modal ref="modal">
     <div class="w-[30rem]">
-      <div class="bg-gray-50 p-4 flex justify-between items-center rounded-t">
+      <div class="bg-gray-50 p-4 flex justify-between items-center rounded-t dark:bg-black-700 border-b dark:border-b-gray-600">
         <div>
-          <h1 class="text-gray-700 text-md font-medium leading-normal capitalize">
+          <h1 class="text-gray-700 text-md font-medium leading-normal capitalize dark:text-white">
             Set Leave for {{ form.user_id === authStore().user_id ? 'Me' : full_name }}
           </h1>
         </div>
         <div>
-          <button type="button" class="outline-none ring-0 focus:outline-none mr-3" @click.prevent="hide">
+          <button type="button" class="outline-none ring-0 focus:outline-none mr-3 dark:text-black-400 dark:hover:text-white" @click.prevent="hide">
             <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" />
           </button>
         </div>
       </div>
-      <div class="bg-white rounded-b px-4 pt-2 pb-4 space-y-4">
+      <div class="bg-white rounded-b px-4 pt-2 pb-4 space-y-4 dark:bg-black-700">
         <div class="space-y-1">
-          <label for="huddle_name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+          <label for="huddle_name" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
             Leave Type
           </label>
           <Select :options="leave_options" v-model="form.type" />
         </div>
 
         <div class="space-y-1">
-          <label for="huddle_name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+          <label for="huddle_name" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
             Reason
           </label>
           <FormTextarea :form="form" field="reason" />
         </div>
 
         <div class="space-y-1">
-          <label for="huddle_name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+          <label for="huddle_name" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
             Leave Date
           </label>
           <div class="flex items-center space-x-2">
             <FormInput :form="form" field="start_date" type="date"
               class="w-full bg-white border-gray-300 text-gray-900 text-base rounded-[0.35rem]" />
-            <Fa :icon="['fal', 'arrow-right']" />
+            <Fa :icon="['fal', 'arrow-right']" class="dark:text-black-400" />
             <FormInput :form="form" field="end_date" type="date"
               class="w-full bg-white border-gray-300 text-gray-900 text-base rounded-[0.35rem]" />
           </div>

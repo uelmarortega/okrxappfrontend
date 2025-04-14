@@ -1,29 +1,29 @@
 <template>
   <div class="h-full flex">
-    <div class="w-[350px] border-r bg-white">
+    <div class="w-[350px] border-r bg-white dark:border-r-gray-600 dark:bg-black-700">
       <div class="p-4">
-        <div class="mb-3">
-          <div class="text-sm text-gray-500">
+        <div class="mb-3 dark:text-white">
+          <div class="text-sm text-gray-500 dark:text-black-400">
             Functional Team
           </div>
           {{ huddle.team_name }}
         </div>
-        <div class="mb-3">
-          <div class="text-sm text-gray-500">
+        <div class="mb-3 dark:text-white">
+          <div class="text-sm text-gray-500 dark:text-black-400">
             Frequency
           </div>
           <Frequency :value="schedule?.frequency_days" />
         </div>
-        <div v-if="schedule">
-          <div class="text-sm text-gray-500">
+        <div v-if="schedule" class="dark:text-white">
+          <div class="text-sm text-gray-500 dark:text-black-400">
             Time Slot
           </div>
           {{ useSchedule().formatTime(schedule, schedule?.start_time) }}
         </div>
       </div>
 
-      <div class="flex border-t px-3 py-2 border-b">
-        <div class="ml-2">
+      <div class="flex border-t px-3 py-2 border-b dark:border-t-gray-600 dark:border-b-gray-600">
+        <div class="ml-1 dark:text-white">
           Date Picker
         </div>
       </div>
@@ -50,29 +50,29 @@
                 <div class="p-4">
                   <ConductedAccordion>
                     <template v-slot:header>
-                      <div class="text-sm text-gray-500">
+                      <div class="text-sm text-gray-500 dark:text-black-400">
                         Conducted at
                       </div>
-                      <div class="text-sm font-semibold">
+                      <div class="text-sm font-semibold dark:text-white">
                         {{ useDateFormatter().formatDate(session.started_at, 'h:mm a dd MMMM yyyy') }}
                       </div>
                     </template>
                     <template v-slot:body>
                       <div class="grid grid-cols-12">
-                        <div class="col-span-3 border-r border-t">
+                        <div class="col-span-3 border-r border-t dark:border-r-gray-600 dark:border-t-gray-600">
                           <AttendanceTable :session="session" />
                         </div>
-                        <div class="col-span-9 border-t"
+                        <div class="col-span-9 border-t dark:border-t-gray-600"
                           :class="{ 'flex justify-center items-center': session.recording_status != 'completed' && session.transcription_status != 'completed' }">
 
                           <div class="text-3xl"
                             v-if="session.recording_status != 'completed' && session.transcription_status != 'completed'">
-                            <div class="text-center mb-3 text-gray-500">
+                            <div class="text-center mb-3 text-gray-500 dark:text-black-400">
                               <Fa :icon="['fal', 'video-slash']" />
                             </div>
-                            <div class="text-center">
+                            <div class="text-center dark:text-black-400">
                               Playback Unavailable
-                              <div class="text-sm text-gray-500">
+                              <div class="text-sm text-gray-500 dark:text-black-400">
                                 The recording for this session is currently unavailable, or no recording occurred.
                               </div>
                             </div>
@@ -87,7 +87,7 @@
                 </div>
               </div>
             </div>
-            <div v-else class="text-gray-500">
+            <div v-else class="text-gray-500 dark:text-black-400">
               No sessions found for this date.
             </div>
           </div>

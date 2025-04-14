@@ -1,23 +1,23 @@
 <template>
   <Modal ref="modal">
     <div class="w-[800px]">
-      <div class="bg-gray-50 p-4 flex justify-between items-center border-b rounded-t-md">
+      <div class="bg-gray-50 p-4 flex justify-between items-center border-b rounded-t-md dark:border-b-gray-600 dark:bg-black-700">
         <div>
-          <h1 class="text-gray-700 text-md font-medium leading-normal">Choose Image</h1>
+          <h1 class="text-gray-700 text-md font-medium leading-normal dark:text-black-400">Choose Image</h1>
         </div>
         <div>
-          <button type="button" class="outline-none focus:outline-none" @click.prevent="hide">
+          <button type="button" class="outline-none focus:outline-none dark:text-black-400 dark:hover:text-white" @click.prevent="hide">
             <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" />
           </button>
         </div>
       </div>
-      <div class="bg-white p-6 rounded-b-md">
+      <div class="bg-white p-6 rounded-b-md dark:bg-black-700">
         <div class="flex items-center justify-center pb-4" v-if="selectedImage">
           <img :src="`${selectedImage}`" class="w-[200px] h-[200px]" />
         </div>
         <div class="grid grid-cols-6 gap-4">
           <div
-            class="flex flex-wrap items-start justify-center gap-x-1 pl-1 pr-4 py-2 rounded-md border border-gray-300 cursor-pointer transition duration-150"
+            class="flex flex-wrap items-start justify-center gap-x-1 pl-1 pr-4 py-2 rounded-md border border-gray-300 cursor-pointer transition duration-150 dark:border-gray-600"
             :class="[image === selectedImage ? 'bg-primary' : '']"
             v-for="(image, index) in images"
             :key="index"
