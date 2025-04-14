@@ -6,7 +6,7 @@
                 <h1 class="font-weight-normal text-5xl">{{ reviewDay }}</h1>
                 <p class="text-[16px]">{{ reviewMonthYear }}</p>
             </div>
-            <div class="border-l px-4">
+            <div class="border-l px-4 dark:border-l-gray-600">
                 <p class="text-md font-semibold">{{ nextWinWinReport.name }}</p>
                 <p>{{ tConvert(nextWinWinReport.schedule.start_time) }}</p>
                 <div class="flex">
