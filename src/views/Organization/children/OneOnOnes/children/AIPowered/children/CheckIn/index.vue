@@ -24,9 +24,12 @@
               <TopWins ref="step" :one-on-one="oneOnOne" :session="session" />
             </div>
             <div v-else-if="session && currentStep === 3">
-              <FeelingAwareness ref="step" :one-on-one="oneOnOne" :session="session" />
+              <NewWaysYouUsedAI ref="step" :one-on-one="oneOnOne" :session="session" />
             </div>
             <div v-else-if="session && currentStep === 4">
+              <FeelingAwareness ref="step" :one-on-one="oneOnOne" :session="session" />
+            </div>
+            <div v-else-if="session && currentStep === 5">
               <TopChallenges ref="step" :one-on-one="oneOnOne" :session="session" />
             </div>
 
@@ -44,14 +47,14 @@
               <div class="flex">
                 <button type="button" @click="handleButtonClick" :disabled="isSubmitting" :class="[
                   'px-5 py-3 text-md font-medium text-center inline-flex items-center rounded-lg focus:ring-4 focus:outline-none focus:ring-blue-300',
-                  currentStep < 4
+                  currentStep < 5
                     ? 'bg-primary text-white hover:bg-blue-800'
                     : 'text-white border border-[#1560F6] bg-[linear-gradient(110deg,#1560F6,45%,#0f4acb,55%,#1560F6)] bg-[length:200%_100%] animate-shimmer'
                 ]">
-                  <span v-if="currentStep < 4">Next</span>
+                  <span v-if="currentStep < 5">Next</span>
                   <span v-else>Submit</span>
                   <Spinner v-if="isSubmitting" class="ml-2" />
-                  <Fa v-else-if="currentStep < 4" class="ml-2 text-md" :icon="['fal', 'arrow-right']" />
+                  <Fa v-else-if="currentStep < 5" class="ml-2 text-md" :icon="['fal', 'arrow-right']" />
                 </button>
               </div>
             </div>
@@ -112,6 +115,7 @@ import WordBarometer from './components/Steps/WordBarometer.vue'
 import TopWins from './components/Steps/TopWins.vue'
 import FeelingAwareness from './components/Steps/FeelingAwareness/index.vue'
 import TopChallenges from './components/Steps/TopChallenges/index.vue'
+import NewWaysYouUsedAI from './components/Steps/NewWaysYouUsedAI/index.vue'
 
 const props = defineProps({
   oneOnOne: {
@@ -135,7 +139,7 @@ const isSubmitting = ref(false)
 // computed
 const currentStep = computed(() => {
   const step = parseInt(route.query.step as string, 10) || 1;
-  return Math.min(step, 4); // Ensure step doesn't exceed 4
+  return Math.min(step, 5); // Ensure step doesn't exceed 5
 });
 const authOneOnOneUser = computed(() => oneOnOneUserStore().entries.find(i => i.one_on_one_id == props.oneOnOne.one_on_one_id && i.user_id === authStore().user_id))
 
@@ -150,7 +154,7 @@ async function handleButtonClick() {
     return
   }
 
-  if (currentStep.value == 4) {
+  if (currentStep.value == 5) {
     isSubmitting.value = true
     aiInsightStore().generateAiInsights(props.session?.session_id as number, 'session', true)
       .then(() => {

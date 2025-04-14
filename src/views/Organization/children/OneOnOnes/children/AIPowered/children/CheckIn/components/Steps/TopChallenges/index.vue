@@ -6,7 +6,7 @@
         <div class="text-[14px] text-gray-500 ml-3">Outline key hurdles impacting your work.</div>
       </div>
       <div class="flex-1 !text-left">
-        <div class="text-lg mb-3 ml-3">Options and Opportunities</div>
+        <div class="text-lg mb-3 ml-3">Opportunities and options for AI to assist</div>
         <div class="text-[14px] text-gray-500 ml-3">Brainstorm potential pathways and growth opportunities.</div>
       </div>
     </div>
