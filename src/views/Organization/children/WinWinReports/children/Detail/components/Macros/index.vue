@@ -10,7 +10,7 @@
         <Fa :icon="['fas', 'notes']" class="absolute-center" />
       </button>
       <router-link :to="{ name: 'win_win_report.huddle_statistics' }" custom
-        v-slot="{ route, isActive, href, navigate }">
+        v-slot="{ route, href, navigate }">
         <a v-tippy="{ content: 'Huddle Statistics', placement: 'left' }"
           class="block relative w-full h-[40px] rounded mb-2 text-lg dark:text-black-400" :href="href" @click="(evt) => {
         navigate(evt)
