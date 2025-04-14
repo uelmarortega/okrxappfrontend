@@ -2,40 +2,40 @@
   <Button @click="create" class="rounded-md py-[0.5rem]" size="xs">
     + Add</Button>
   <Modal ref="modal">
-    <div class="bg-white rounded-md">
-      <div class="p-4 border-b text-black text-[16px] font-semibold flex w-full">
-        <div class="w-1/2">Add New Team Member</div>
+    <div class="bg-white rounded-md dark:bg-black-700">
+      <div class="p-4 border-b text-black text-[16px] font-semibold flex w-full dark:border-b-gray-600">
+        <div class="w-1/2 dark:text-white">Add New Team Member</div>
         <div class="w-1/2 flex items-center justify-end" @click="close">
-          <Fa :icon="['fal', 'times']" class="text-gray-600 hover:text-gray-800" />
+          <Fa :icon="['fal', 'times']" class="text-gray-600 hover:text-gray-800 dark:text-black-400" />
         </div>
       </div>
 
       <form class="px-8 pt-8 pb-6" @submit.prevent="addMember" @keydown="form.onKeydown($event)">
         <div class="w-full flex h-[75px]">
           <div class="w-1/2 relative pr-1 w-[210px]">
-            <label class="text-gray-700 text-[12px]">First Name</label>
+            <label class="text-gray-700 text-[12px] dark:text-black-400">First Name</label>
             <FormInput class="mt-1 h-[15px]" :form="form" :field="'first_name'" />
           </div>
           <div class="w-1/2 relative pl-1 ml-5">
-            <label class="text-gray-700 text-[12px]">Last Name</label>
+            <label class="text-gray-700 text-[12px] dark:text-black-400">Last Name</label>
             <FormInput class="mt-1 h-[15px]" :form="form" :field="'last_name'" />
           </div>
         </div>
         <div class="w-full flex flex-col mb-9">
-          <label class="mb-1 text-gray-700 text-[12px]">Email</label>
+          <label class="mb-1 text-gray-700 text-[12px] dark:text-black-400">Email</label>
           <FormInput class="mt-1 h-[15px]" :form="form" :field="'email'" :type="'email'" />
         </div>
         <div class="w-full flex flex-col">
-          <label class="mb-1 text-gray-700 text-[12px]">Role</label>
+          <label class="mb-1 text-gray-700 text-[12px] dark:text-black-400">Role</label>
           <FormInput class="mt-1 h-[15px]" :form="form" :field="'role'" />
         </div>
         <div class="py-4">
-          <span class="text-xs text-gray-400 font-semibold">Let people know the role of this team member.</span>
+          <span class="text-xs text-gray-400 font-semibold dark:text-black-400">Let people know the role of this team member.</span>
         </div>
         <div class="pt-2 text-center">
           <Button class="rounded-3xl py-[0.5rem] px-[0.8rem]" size="xs">
             <span class="text-[14px] flex items-center">
-              <spinner class="mr-2" v-if="form.busy" />Send Invite
+              <Spinner class="mr-2" v-if="form.busy" />Send Invite
             </span></Button>
         </div>
       </form>

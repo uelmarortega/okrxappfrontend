@@ -1,12 +1,12 @@
 <template>
   <div class="mt-3" v-if="isEnabled">
-    <div class="text-sm font-medium mb-2">
+    <div class="text-sm font-medium mb-2 dark:text-white">
       <Catchup class="inline-block mr-2" />
       <span class="text-danger font-medium">{{ catchUpTaskPriorities.length }}</span> Catch Up
     </div>
     <div v-if="catchUpTaskPriorities.length === 0"
-      class="absolute w-full bg-gray-50 rounded border border-dashed border-slate-300 p-3">
-      <span class="text-gray-500 text-sm"> Drag task from previous day </span>
+      class="absolute w-full bg-gray-50 rounded border border-dashed border-slate-300 p-3 dark:bg-black-900">
+      <span class="text-gray-500 text-sm dark:text-black-400"> Drag task from previous day </span>
     </div>
     <div class="relative">
       <Draggable hideHandle class="relative min-h-[50px]" :list="catchUpTaskPriorities" @sorted="handleSorted"

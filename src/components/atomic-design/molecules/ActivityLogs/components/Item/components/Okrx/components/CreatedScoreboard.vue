@@ -1,6 +1,6 @@
 <template>
   <div>
-    <span class="text-gray-500" v-html="generateActivityDescription(activity.properties)"></span>
+    <span class="text-gray-500 dark:text-black-400" v-html="generateActivityDescription(activity.properties)"></span>
   </div>
 </template>
 
@@ -30,7 +30,7 @@ function generateActivityDescription(properties: LogProperties): string {
   }
 
   // Generate the description
-  return `Created the ${itemType} <span class="text-gray-700 capitalize">${attributes.type === 'okr' || attributes.okrxable_type === 'huddle-kpi' || attributes.okrxable_type === 'user-kpi' ? attributes.objective_statement : attributes.xfactor_statement
+  return `Created the ${itemType} <span class="text-gray-700 dark:text-white capitalize">${attributes.type === 'okr' || attributes.okrxable_type === 'huddle-kpi' || attributes.okrxable_type === 'user-kpi' ? attributes.objective_statement : attributes.xfactor_statement
     }</span>.`;
 }
 

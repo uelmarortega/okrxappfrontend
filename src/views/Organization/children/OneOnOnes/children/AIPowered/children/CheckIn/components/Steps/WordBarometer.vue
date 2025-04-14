@@ -1,12 +1,12 @@
 <template>
   <div>
-    <div class="text-lg !text-left mb-4">Two-word Barometer</div>
+    <div class="text-lg !text-left mb-4 dark:text-white">Two-word Barometer</div>
 
     <div class="flex gap-5 !text-left">
       <div class="flex-1">
         <div class="!w-[400px]">
-          <div class="text-md text-gray-500 mb-2">Release Word
-            <Fa :icon="['fas', 'info-circle']" class="cursor-pointer text-gray-400 ml-1"
+          <div class="text-md text-gray-500 mb-2 dark:text-black-400">Release Word
+            <Fa :icon="['fas', 'info-circle']" class="cursor-pointer text-gray-400 ml-1 dark:text-black-400"
               v-tippy="`Think of a word that represents how you're feeling right now. The Release Word helps you let go of any feelings that might hinder your progress today.`" />
           </div>
           <Input @keydown="form.errors.clear('release_word')"
@@ -18,8 +18,8 @@
 
       <div class="flex-1">
         <div class="!w-[400px]">
-          <div class="text-md text-gray-500 mb-2">Power Word
-            <Fa :icon="['fas', 'info-circle']" class="cursor-pointer text-gray-400 ml-1"
+          <div class="text-md text-gray-500 mb-2 dark:text-black-400">Power Word
+            <Fa :icon="['fas', 'info-circle']" class="cursor-pointer text-gray-400 ml-1 dark:text-black-400"
               v-tippy="`Choose a word that empowers you to move forward. Your Power Word should inspire how you'll approach challenges today.`" />
           </div>
           <Input @keydown="form.errors.clear('power_word')"

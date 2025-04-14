@@ -6,7 +6,7 @@
           <slot name="header" />
         </div>
       </div>
-      <div v-if="showContent" class="pr-4 bg-white">
+      <div v-if="showContent" class="pr-4 bg-white dark:bg-black-900">
         <slot name="body" />
       </div>
     </div>

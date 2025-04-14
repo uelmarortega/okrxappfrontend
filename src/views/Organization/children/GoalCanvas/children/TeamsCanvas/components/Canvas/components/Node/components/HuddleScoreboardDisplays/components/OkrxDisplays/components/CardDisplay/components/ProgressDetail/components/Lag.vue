@@ -8,7 +8,7 @@
 
       <div class="flex relative p-2 cursor-pointer items-center" @click="openEditModal">
         <div class="grow">
-          <span class="text-xs text-gray-500 ">{{ type === 'xfactor' ?
+          <span class="text-xs text-gray-500 dark:text-white">{{ type === 'xfactor' ?
           'XFactor' : 'Key Result' }}</span>
           <!-- Full Name Preview  -->
           <div class="line-clamp-1"

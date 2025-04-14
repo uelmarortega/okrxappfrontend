@@ -1,7 +1,7 @@
 <template>
   <div class="flex items-center">
     <div>
-      <span class="text-gray-500" v-html="generateActivityDescription(activity.properties)"></span>
+      <span class="text-gray-500 dark:text-black-400" v-html="generateActivityDescription(activity.properties)"></span>
     </div>
   </div>
 </template>
@@ -21,7 +21,7 @@ interface LogProperties {
 function generateActivityDescription(properties: LogProperties): string {
   const attributes = properties;
 
-  return `Updated the scoreboard's <span class="text-gray-700">Cumulative</span> value to <span class="text-gray-700">${attributes.cumulative_average_value}</span>.`;
+  return `Updated the scoreboard's <span class="text-gray-700 dark:text-white">Cumulative</span> value to <span class="text-gray-700 dark:text-white">${attributes.cumulative_average_value}</span>.`;
 }
 
 </script>

@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="spinner-overlay" v-if="oneOnOneStore().isExportPdfDownloaded">
-      <Spinner size="10" />
+      <Spinner color="purple" size="10" />
       <div>
         <h2 class="text-lg font-medium ml-2">Exporting...</h2>
       </div>
@@ -16,9 +16,9 @@
       </div>
 
       <div class="flex flex-col mb-4 macro" v-if="filterExportForm.note">
-        <div class="border bg-white">
+        <div class="border bg-white dark:border-gray-600 dark:bg-black-600/50">
           <div class="p-4 overflow-auto">
-            <h2 class="text-lg font-medium">
+            <h2 class="text-lg font-medium mb-2 dark:text-white">
               Keep Notes
             </h2>
             <Notes :oneOnOne="oneOnOne" :session="session" />
@@ -27,50 +27,50 @@
       </div>
       <div :class="{ 'grid-container grid grid-cols-2 gap-4': !oneOnOneStore().isExportPdfDownloaded }">
         <div class="flex flex-col space-y-4">
-          <div class="border bg-white macro" v-if="filterExportForm.checkIn">
+          <div class="border bg-white dark:border-gray-600 dark:bg-black-600/50 macro" v-if="filterExportForm.checkIn">
             <div class="p-4 overflow-auto">
               <CheckIn :oneOnOne="oneOnOne" :session="session" isExport />
             </div>
           </div>
-          <div class="border bg-white macro scoreboards" v-if="filterExportForm.scoreboard">
+          <div class="border bg-white dark:border-gray-600 dark:bg-black-600/50 macro scoreboards" v-if="filterExportForm.scoreboard">
             <div class="p-4 overflow-auto">
               <Scoreboard :oneOnOne="oneOnOne" />
             </div>
           </div>
-          <!-- <div class="border bg-white macro action-item" v-if="filterExportForm.actionItem">
+          <!-- <div class="border bg-white dark:border-gray-600 dark:bg-black-600/50 macro action-item" v-if="filterExportForm.actionItem">
             <div class="p-4 overflow-auto">
               <ActionItem :oneOnOne="oneOnOne" :session="session" isExport />
             </div>
           </div> -->
-          <div class="border bg-white macro" v-if="filterExportForm.coachingLog">
+          <div class="border bg-white dark:border-gray-600 dark:bg-black-600/50 macro" v-if="filterExportForm.coachingLog">
             <div class="p-4 overflow-auto">
               <CoachingLog :oneOnOne="oneOnOne" :currentDate="currentDate" :session="session" />
             </div>
           </div>
-          <div class="border bg-white macro" v-if="filterExportForm.history">
+          <div class="border bg-white dark:border-gray-600 dark:bg-black-600/50 macro" v-if="filterExportForm.history">
             <div class="p-4 overflow-auto">
               <History :oneOnOne="oneOnOne" />
             </div>
           </div>
         </div>
         <div class="flex flex-col space-y-4" :class="{ 'pt-4': oneOnOneStore().isExportPdfDownloaded }">
-          <div class="border bg-white macro agenda" v-if="filterExportForm.agenda">
+          <div class="border bg-white dark:border-gray-600 dark:bg-black-600/50 macro agenda" v-if="filterExportForm.agenda">
             <div class="p-4 overflow-auto">
               <Agenda :oneOnOne="oneOnOne" :session="session" isExport />
             </div>
           </div>
-          <div class="border bg-white macro task-priority" v-if="filterExportForm.taskPriority">
+          <div class="border bg-white dark:border-gray-600 dark:bg-black-600/50 macro task-priority" v-if="filterExportForm.taskPriority">
             <div class="p-4 overflow-auto">
               <TaskPriority :oneOnOne="oneOnOne" />
             </div>
           </div>
-          <div class="border bg-white macro" v-if="filterExportForm.retroStat">
+          <div class="border bg-white dark:border-gray-600 dark:bg-black-600/50 macro" v-if="filterExportForm.retroStat">
             <div class="p-4 overflow-auto">
               <RetroStat :oneOnOne="oneOnOne" />
             </div>
           </div>
 
-          <div class="border bg-white macro" v-if="filterExportForm.framework">
+          <div class="border bg-white dark:border-gray-600 dark:bg-black-600/50 macro" v-if="filterExportForm.framework">
             <div class="p-4 overflow-auto">
               <Framework :oneOnOne="oneOnOne" />
             </div>
@@ -78,8 +78,8 @@
         </div>
       </div>
     </div>
-    <div v-else class="absolute-center text-center">
-      <div class="text-gray-400 mb-3">
+    <div v-else class="absolute-center text-center dark:text-black-400">
+      <div class="text-gray-400 mb-3 dark:text-black-400">
         <Fa :icon="['fas', 'empty-set']" class="text-[50px]" />
       </div>
       <div>

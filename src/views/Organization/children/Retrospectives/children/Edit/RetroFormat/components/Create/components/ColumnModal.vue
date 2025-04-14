@@ -1,21 +1,21 @@
 <template>
   <Modal ref="modal">
     <div class="w-[500px]">
-      <div class="bg-gray-50 p-4 flex justify-between items-center border-b rounded-t-md">
+      <div class="bg-gray-50 p-4 flex justify-between items-center border-b rounded-t-md dark:bg-black-700 dark:border-b-gray-600">
         <div>
-          <h1 class="text-gray-700 text-md font-medium leading-normal">{{ title }}</h1>
+          <h1 class="text-gray-700 text-md font-medium leading-normal dark:text-white">{{ title }}</h1>
         </div>
         <div>
-          <button type="button" class="outline-none ring-0 focus:outline-none" @click.prevent="hide">
+          <button type="button" class="outline-none ring-0 focus:outline-none dark:text-black-400 dark:hover:text-white" @click.prevent="hide">
             <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" />
           </button>
         </div>
       </div>
-      <div class="bg-white p-6 rounded-b-md">
+      <div class="bg-white p-6 rounded-b-md dark:bg-black-700">
         <div class="flex flex-col items-center justify-center w-full">
           <div class="flex flex-col items-center justify-center" v-if="!form.img">
-            <label for="image" class="text-gray-700 mb-1">Image</label>
-            <p class="text-gray-500 text-center leading-normal">
+            <label for="image" class="text-gray-700 mb-1 dark:text-black-400">Image</label>
+            <p class="text-gray-500 text-center leading-normal dark:text-black-400">
               Select an image from our library.
             </p>
 
@@ -28,13 +28,13 @@
             </div>
           </div>
           <div class="flex flex-col items-center" v-else>
-            <label for="image" class="text-center text-gray-600 mb-1">Image</label>
+            <label for="image" class="text-center text-gray-600 mb-1 dark:text-black-400">Image</label>
             <div>
-              <img :src="`${form.img}`" class="w-full border border-gray-100" />
+              <img :src="`${form.img}`" class="w-full border border-gray-100 dark:text-black-400 dark:border-gray-600" />
             </div>
             <div class="flex gap-x-6 justify-center mt-2">
               <button type="button"
-                class="text-sm font-medium leading-normal text-primary border-0 bg-transparent hover:underline"
+                class="text-sm font-medium leading-normal text-primary border-0 bg-transparent hover:underline dark:text-white"
                 @click.prevent="chooseRetroFormatImage?.show()">
                 Change
               </button>
@@ -48,11 +48,11 @@
           <ChooseImage ref="chooseRetroFormatImage" :retroFormats="templates" @selected="form.img = $event" />
           <div class="flex flex-col gap-y-4 w-full">
             <div class="space-y-2">
-              <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal">Name</label>
+              <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">Name</label>
               <FormInput :form="form" field="name" />
             </div>
             <div class="space-y-2">
-              <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+              <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
                 Description
               </label>
               <FormTextarea :form="form" field="description" />

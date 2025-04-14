@@ -1,20 +1,21 @@
 <template>
    <div class="w-full h-full overflow-y-hidden">
-    <div class="border-b flex p-3">
+    <div class="border-b flex items-center p-3 dark:border-b-gray-600 dark:text-white">
+      <ParkingLot class="mr-2 white" :width="16" :height="19"/>
       <span>Parking Lot</span>
     </div>
     <div class="pt-2 h-full w-full">
       <div class="flex flex-col space-y-3 px-4" v-if="isLoading">
-        <div class="h-2 bg-slate-300 rounded"></div>
+        <div class="h-2 bg-slate-300 rounded dark:bg-black-700"></div>
         <div class="grid grid-cols-3 gap-4">
-          <div class="h-2 bg-slate-300 rounded col-span-2"></div>
-          <div class="h-2 bg-slate-200 rounded col-span-1"></div>
+          <div class="h-2 bg-slate-300 rounded col-span-2 dark:bg-gray-700"></div>
+          <div class="h-2 bg-slate-200 rounded col-span-1 dark:bg-gray-700"></div>
         </div>
-        <div class="h-2 bg-slate-300 rounded"></div>
+        <div class="h-2 bg-slate-300 rounded dark:bg-black-700"></div>
       </div>
       <div v-else class="h-full w-full">
         <div  class="min-h-[50px]">
-          <Spinner class="float-right mr-2" v-if="busy"/>
+          <Spinner color="purple" class="float-right mr-2" v-if="busy"/>
           <Draggable class="relative min-h-[50px] px-2" :list="okrxs" @sorted="handleSorted" :group="'parked-okrx'" handleButtonTop="5px" handle=".handle"
             identifier-field="okrx_id" @added="addToParked" @removed="removedToParked">
             <template v-slot:body="{ item }">
@@ -24,8 +25,8 @@
         </div>
         <div v-if="okrxs.length === 0"  class="flex flex-col h-3/4 w-full items-center justify-center">
           <img class="mr-2" src="@/assets/images/icons/parked-idea.svg"/>
-            <div class="text-[14px] my-3">No Parked Ideas</div>
-            <div class="text-sm text-gray-500 w-full flex text-center">
+            <div class="text-[14px] my-3 dark:text-black-400">No Parked Ideas</div>
+            <div class="text-sm text-gray-500 w-full flex text-center dark:text-black-400 px-2">
                 Putting your ideas in the Parking Lot means you can comeback anytime later, and put it to use.
             </div>
         </div>
@@ -41,6 +42,8 @@ import { Spinner } from 'flowbite-vue'
 // common components
 import Draggable from './components/Draggable.vue'
 import OkrxVue from './components/Okrx/index.vue'
+import ParkingLot from '@/components/atomic-design/atoms/icons/macro/ParkingLot.vue'
+
 //type
 import type { Okrx } from '@/types/Okrx/Okrx'
 //enu

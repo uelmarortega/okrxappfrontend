@@ -13,7 +13,7 @@
           <BubbleRichTextEditor
             v-model="form.message"
             @keydown.enter.exact.prevent="submit"
-            class="bg-gray-200 rounded"
+            class="bg-gray-200 rounded dark:!bg-black-600"
           />
         </div>
         <div class="flex mt-5 p-3 border-t">
@@ -21,7 +21,7 @@
             <button class="mr-5" @click="hide">Cancel</button>
             <Button :disabled="form.busy" @click="submit" variant="primary">
               <div class="flex items-center">
-                <Spinner v-if="form.busy" class="mr-2" />
+                <Spinner color="purple" v-if="form.busy" class="mr-2" />
                 Save
               </div>
             </Button>

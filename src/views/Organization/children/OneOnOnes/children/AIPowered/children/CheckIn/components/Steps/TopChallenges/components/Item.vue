@@ -1,10 +1,10 @@
 <template>
-  <div class="item flex gap-3 p-3 hover:bg-gray-100 rounded relative items-center">
+  <div class="item flex gap-3 p-3 hover:bg-gray-100 rounded relative items-center dark:hover:bg-black-600">
     <div class="flex-1">
       <Textarea :class="item.id" rows="2" debounce="500" @change="handleChange" class="!text-md"
         v-model="form.top_challenge" emitChangeOnModelUpdate autoResize />
     </div>
-    <Fa class="text-md text-gray-500" :icon="['fal', 'arrow-right']" />
+    <Fa class="text-md text-gray-500 dark:text-black-400" :icon="['fal', 'arrow-right']" />
     <div class="flex-1">
       <Textarea rows="2" debounce="500" @change="handleChange" class="!text-md" v-model="form.option_opportunity"
         emitChangeOnModelUpdate autoResize />
@@ -51,8 +51,8 @@ function remove() {
     text: 'Are you sure?',
     icon: 'warning',
     showCancelButton: true,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
+    confirmButtonColor: '#4D11F6',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Confirm',
     showLoaderOnConfirm: true,
   }).then((result) => {

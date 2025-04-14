@@ -1,12 +1,12 @@
 <template>
-  <div class="date-navigation flex justify-center items-center py-2 bg-white">
+  <div class="date-navigation flex justify-center items-center py-2 bg-white dark:bg-transparent">
     <button @click="prev">
-      <Fa :icon="['fal', 'arrow-left']" />
+      <Fa :icon="['fal', 'arrow-left']" class="dark:text-black-400" />
     </button>
     <div class="px-3">
       <Popper trigger="click-to-open">
         <template #trigger>
-          <a href="javascript:void(0)" class="cursor-pointer text-primary">
+          <a href="javascript:void(0)" class="cursor-pointer text-primary dark:text-white">
             {{ dateFormatSelected }}
           </a>
         </template>
@@ -19,12 +19,13 @@
             class="custom-calendar border-none"
             style="width: 100%"
             is-expanded
+            :is-dark="isDark"
           ></v-calendar>
         </template>
       </Popper>
     </div>
     <button @click="next">
-      <Fa :icon="['fal', 'arrow-right']" />
+      <Fa :icon="['fal', 'arrow-right']" class="dark:text-black-400" />
     </button>
   </div>
 </template>
@@ -47,6 +48,7 @@ import Popper from '@/components/atomic-design/atoms/Popper.vue'
 
 // store
 import { timerStore } from '@/stores/timer'
+import { useThemeStore } from '@/stores/theme/theme';
 
 const props = defineProps({
   filter: {
@@ -57,6 +59,7 @@ const props = defineProps({
 
 // state
 const calendar = ref<any>()
+const isDark = computed(() => useThemeStore().theme === "dark");
 
 const dateFormatSelected = computed(() => {
   return (
@@ -126,3 +129,9 @@ watch(() => props.filter.date, () => {
   setCalendar()
 })
 </script>
+
+<style lang="scss" scoped>
+.custom-calendar {
+  border: initial !important;
+}
+</style>

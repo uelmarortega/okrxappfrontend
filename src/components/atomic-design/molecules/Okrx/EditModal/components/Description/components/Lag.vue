@@ -1,24 +1,24 @@
 <template>
   <div class="mx-auto max-w-[800px] py-6">
-    <div class="font-semibold mb-4" v-if="okrx.type === OkrxType.Okr">
+    <div class="font-semibold mb-4 dark:text-black-400" v-if="okrx.type === OkrxType.Okr">
       Describe your Objective and Key Result
     </div>
-    <div class="font-semibold mb-4" v-else-if="okrx.type === OkrxType.Xfactor">
+    <div class="font-semibold mb-4 dark:text-black-400" v-else-if="okrx.type === OkrxType.Xfactor">
       Describe your Xfactor
     </div>
 
     <div class="mb-3" v-if="okrx.type === OkrxType.Okr">
-      <div class="text text-gray-700 mb-2">Objective</div>
+      <div class="text text-gray-700 dark:text-black-400 mb-2">Objective</div>
       <FormInput size="sm" :form="form" field="objective_statement" />
     </div>
     <div class="mb-3" v-else-if="okrx.type === OkrxType.Xfactor">
-      <div class="text text-gray-700 mb-2">Short Name</div>
+      <div class="text text-gray-700 dark:text-black-400 mb-2">Short Name</div>
       <FormInput size="sm" :form="form" field="xfactor_statement" />
     </div>
     <div class="mb-3">
-      <div v-if="okrx.type === OkrxType.Okr" class="text text-gray-700 mb-2">
+      <div v-if="okrx.type === OkrxType.Okr" class="text text-gray-700 dark:text-black-400 mb-2">
         Key Result defines how your objective will be measured.
-        <Fa class="text-primary" :icon="['fal', 'info-circle']" />
+        <Fa class="text-primary dark:text-white" :icon="['fal', 'info-circle']" />
       </div>
 
       <LineInput :form="form" field="action" placeholder="Verb (e.g. increase)" />
@@ -28,7 +28,7 @@
     <table class="w-full">
       <tr>
         <td>
-          <div class="py-2 whitespace-nowrap pr-4">Measurement Type</div>
+          <div class="py-2 whitespace-nowrap pr-4 dark:text-black-400">Measurement Type</div>
         </td>
         <td class="flex">
           <div v-for="measurement_type in measurementTypes" :key="measurement_type.value" class="mr-4">
@@ -39,8 +39,8 @@
       <tr>
         <td class="align-top" width="100px">
           <div class="py-2">
-            <div>From</div>
-            <div class="text-xs text-muted pr-3">(Please specify current and target value)</div>
+            <div class="dark:text-black-400">From</div>
+            <div class="text-xs text-muted pr-3 dark:text-black-400">(Please specify current and target value)</div>
           </div>
         </td>
         <td>
@@ -77,8 +77,8 @@
       <tr v-if="okrx.type === OkrxType.Xfactor">
         <td class="align-top" width="200px">
           <div class="py-2">
-            <div>Consistency</div>
-            <div class="text-xs text-muted pr-3">(When to reset goal)</div>
+            <div class="dark:text-black-400">Consistency</div>
+            <div class="text-xs text-muted pr-3 dark:text-black-400">(When to reset goal)</div>
           </div>
         </td>
         <td>
@@ -87,7 +87,7 @@
       </tr>
       <tr>
         <td class="align-top pt-3">
-          <span class="text-nowrap mr-4"> Start Date </span>
+          <span class="text-nowrap mr-4 dark:text-black-400"> Start Date </span>
         </td>
         <td class="align-top">
           <div class="py-2">
@@ -97,7 +97,7 @@
       </tr>
       <tr>
         <td class="align-top pt-3">
-          <span class="text-nowrap mr-4"> End Date </span>
+          <span class="text-nowrap mr-4 dark:text-black-400"> End Date </span>
         </td>
         <td class="align-top">
           <div class="py-2">
@@ -115,7 +115,7 @@
 
     <div class="mt-3 text-right">
       <Button :disabled="form.busy || okrx.status === Status.Retired" @click="submit" size="md" variant="primary">
-        <Spinner v-if="form.busy" class="inline-block mr-2" />
+        <Spinner color="purple" v-if="form.busy" class="inline-block mr-2" />
         Save
       </Button>
     </div>

@@ -1,7 +1,7 @@
 <template>
   <div>
     <Accordion title="OKRx Scoreboard">
-      <div class="space-y-2 bg-white rounded">
+      <div class="space-y-2 bg-white rounded dark:bg-black-700">
         <div class="flex">
 
           <div class="w-full my-4 rounded">
@@ -10,14 +10,16 @@
                 :class="{ 'justify-between': !usePermission().isAdmin() || !selectedOptions.multiple }"
                 v-if="!isSettingsActive">
 
-                <div class="line-nav flex border-b w-full" v-if="usePermission().isAdmin() && selectedOptions.multiple">
+                <div class="line-nav flex border-b w-full dark:border-b-gray-600"
+                  v-if="usePermission().isAdmin() && selectedOptions.multiple">
                   <div class="nav-item px-3 py-2 cursor-pointer"
-                    :class="view == 'single-scoreboard' ? 'active text-primary border-b-2 border-primary' : 'text-gray-500'"
+                    :class="view == 'single-scoreboard' ? 'active text-primary border-b-2 border-primary dark:text-white dark:border-white' : 'text-gray-500 dark:text-black-400'"
                     @click="view = 'single-scoreboard'">Team Scoreboard</div>
                   <div class="nav-item px-3 py-2 cursor-pointer"
-                    :class="view == 'multiple-scoreboard' ? 'active text-primary border-b-2 border-primary' : 'text-gray-500'"
+                    :class="view == 'multiple-scoreboard' ? 'active text-primary border-b-2 border-primary dark:text-white dark:border-white' : 'text-gray-500 dark:text-black-400'"
                     @click="view = 'multiple-scoreboard'">All Scoreboards <span
-                      class="text-xs bg-blue-100 text-primary p-1 rounded">For Leaders</span></div>
+                      class="text-xs bg-[#4d11f62e] text-primary p-1 rounded dark:bg-black-800 dark:text-white">For
+                      Leaders</span></div>
                 </div>
 
                 <div v-else>
@@ -25,17 +27,17 @@
                     @selectedHuddle="handleSelectedHuddle" />
                 </div>
 
-                <Button class="!rounded !p-2 !px-3 ml-auto" color="light" @click="isSettingsActive = !isSettingsActive"
+                <Button class="!rounded !p-2 !px-3 ml-auto dark:!bg-black-600 dark:!border-gray-600 dark:!text-white" color="light" @click="isSettingsActive = !isSettingsActive"
                   v-tippy="'Settings'">
                   <Fa :icon="['fal', 'cog']" />
                 </Button>
               </div>
 
               <div class="flex justify-between items-center mb-4" v-else>
-                <p class="font-semibold text-gray-900 text-[.875rem]">Settings</p>
+                <p class="font-semibold text-gray-900 text-[.875rem] dark:text-white">Settings</p>
 
                 <div class="flex items-center space-x-2">
-                  <Button class="rounded-md py-[0.4rem]" color="light" size="xs" @click="cancel" v-tippy="'Back'">
+                  <Button class="rounded-md py-[0.4rem] dark:!bg-black-600 dark:!border-gray-600 dark:!text-white" color="light" size="xs" @click="cancel" v-tippy="'Back'">
                     <span class="cursor-pointer text-[12px]">
                       <Fa :icon="['fal', 'arrow-left']" class="fa-lg cursor-pointer mr-1" /> <span
                         class="text-[12px] hidden lg:inline xl:hidden 2xl:inline">Back</span>
@@ -50,22 +52,26 @@
               <div v-show="isSettingsActive">
                 <div>
 
-                  <div class="flex items-center space-x-1 mt-2 p-4 bg-blue-50 rounded-md border border-blue-400">
-                    <Fa :icon="['fas', 'info-circle']" class="text-primary" />
-                    <div class="text-sm text-primary font-semibold">The settings will only be applicable to this panel.
+                  <div
+                    class="flex items-center space-x-1 mt-2 p-4 bg-blue-50 rounded-md border border-blue-400 dark:bg-black-600 dark:border-gray-600">
+                    <Fa :icon="['fas', 'info-circle']" class="text-primary dark:text-white" />
+                    <div class="text-sm text-primary font-semibold dark:text-white">The settings will only be applicable
+                      to this panel.
                     </div>
                   </div>
 
-                  <div class="space-y-4 border-b pb-5" v-if="usePermission().isAdmin()">
+                  <div class="space-y-4 border-b pb-5 dark:border-b-gray-600" v-if="usePermission().isAdmin()">
                     <div class="mt-4">
-                      <p class="font-semibold text-gray-700 text-base">Multiple Scoreboard Selection</p>
+                      <p class="font-semibold text-gray-700 text-base dark:text-white">Multiple Scoreboard Selection</p>
                     </div>
 
-                    <div class="flex items-center border border-gray-300 p-3 rounded-md my-3 bg-white">
+                    <div
+                      class="flex items-center border border-gray-300 p-3 rounded-md my-3 bg-white dark:bg-black-900 dark:border-gray-600">
                       <Switch v-model="selectedOptions.multiple" />
-                      <div>
+                      <div class="dark:text-white">
                         <span>Allow Multiple Scoreboards</span>
-                        <div class="text-sm text-gray-500">Show multiple OKRx from different Individual or Team
+                        <div class="text-sm text-gray-500 dark:text-black-400">Show multiple OKRx from different
+                          Individual or Team
                           Scoreboards.
                         </div>
                       </div>
@@ -73,17 +79,19 @@
                   </div>
 
                   <div class="mt-4">
-                    <p class="font-semibold text-gray-700 text-base">Date Coverage</p>
+                    <p class="font-semibold text-gray-700 text-base dark:text-white">Date Coverage</p>
                   </div>
 
-                  <div class="border border-gray-300 p-3 rounded-md my-3 bg-white">
+                  <div
+                    class="border border-gray-300 p-3 rounded-md my-3 bg-white dark:border-gray-600 dark:bg-black-900">
                     <div class="flex items-start">
                       <Switch v-model="setDateCoverage" class="mt-3" />
-                      <div>
+                      <div class="dark:text-white">
                         <span>Date Range Selection</span>
-                        <div class="text-sm text-gray-500">The time period shown on your scoreboard. <span
-                            class="invisible">expansion
-                            test text</span></div>
+                        <div class="text-sm text-gray-500 dark:text-black-400">The time period shown on your scoreboard.
+                          <span class="invisible">expansion
+                            test text</span>
+                        </div>
 
                         <div class="my-3" v-if="setDateCoverage">
                           <DateFilter :form="form" />
@@ -94,43 +102,49 @@
 
 
                   <div class="mt-4">
-                    <p class="font-semibold text-gray-700 text-base">Ownership</p>
+                    <p class="font-semibold text-gray-700 text-base dark:text-white">Ownership</p>
                   </div>
 
-                  <div class="flex items-center border border-gray-300 p-3 rounded-md my-3 bg-white">
+                  <div
+                    class="flex items-center border border-gray-300 p-3 rounded-md my-3 bg-white dark:border-gray-600 dark:bg-black-900">
                     <Switch v-model="selectedOptions.individual" />
-                    <div>
-                      <span>Individual Scoreboards</span>
-                      <div class="text-sm text-gray-500">Show Individual OKRx Scoreboards Panel.</div>
+                    <div class="dark:text-white">
+                      <span class="dark:text-black-400">Individual Scoreboards</span>
+                      <div class="text-sm text-gray-500 dark:text-black-400">Show Individual OKRx Scoreboards Panel.
+                      </div>
                     </div>
                   </div>
 
-                  <div class="flex items-center border border-gray-300 p-3 rounded-md my-3 bg-white">
+                  <div
+                    class="flex items-center border border-gray-300 p-3 rounded-md my-3 bg-white dark:border-gray-600 dark:bg-black-900">
                     <Switch v-model="selectedOptions.team" />
-                    <div>
-                      <span>Team Scoreboards</span>
-                      <div class="text-sm text-gray-500">Show Team OKRx Scoreboards Panel.</div>
+                    <div class="dark:text-white">
+                      <span class="dark:text-black-400">Team Scoreboards</span>
+                      <div class="text-sm text-gray-500 dark:text-black-400">Show Team OKRx Scoreboards Panel.</div>
                     </div>
                   </div>
 
-                  <div class="flex items-center border border-gray-300 p-3 rounded-md my-3 bg-white">
+                  <div
+                    class="flex items-center border border-gray-300 p-3 rounded-md my-3 bg-white dark:border-gray-600 dark:bg-black-900">
                     <Switch v-model="selectedOptions.reference" />
-                    <div>
-                      <span>Reference Scoreboards</span>
-                      <div class="text-sm text-gray-500">Show Team's Reference OKRx Scoreboards Panel.</div>
+                    <div class="dark:text-white">
+                      <span class="dark:text-black-400">Reference Scoreboards</span>
+                      <div class="text-sm text-gray-500 dark:text-black-400">Show Team's Reference OKRx Scoreboards
+                        Panel.</div>
                     </div>
                   </div>
 
                   <div class="space-y-4" v-if="usePermission().isAdmin()">
                     <div class="mt-8 flex items-center space-x-2">
-                      <p class="font-semibold text-gray-700 text-base">Top Level Goals</p>
+                      <p class="font-semibold text-gray-700 text-base dark:text-white">Top Level Goals</p>
                       <span class="text-xs font-semibold bg-primary text-white p-2 py-1 rounded">{{
                         topGoalOkrx.length }}</span>
                     </div>
 
-                    <div class="flex items-start space-x-1 mt-2 p-4 bg-[#ffa9531f] rounded-md border border-[#ffa953]">
-                      <Fa :icon="['fas', 'info-circle']" class="text-warning" />
-                      <div class="text-sm text-warning font-semibold">
+                    <div
+                      class="flex items-start space-x-1 mt-2 p-4 bg-[#ffa9531f] rounded-md border border-[#ffa953] dark:bg-black-600 dark:border-gray-600">
+                      <Fa :icon="['fas', 'info-circle']" class="text-warning dark:text-white" />
+                      <div class="text-sm text-warning font-semibold dark:text-white">
                         Admins can prioritize and add top-level goals on the Scoreboards within the OKRx dashboard,
                         ensuring the team stays aligned with key objectives.
                       </div>
@@ -141,9 +155,9 @@
                     </div>
 
                     <button type="button" @click="addTopGoalModal?.show()" v-if="topGoalOkrx.length < 3"
-                      class="w-full flex items-center px-2 py-0 space-x-2 border border-dashed border-gray-300 hover:border-blue-600 rounded-md">
+                      class="w-full flex items-center px-2 py-0 space-x-2 border border-dashed border-gray-300 hover:border-blue-600 rounded-md dark:hover:border-white">
                       <OKRxIcon :is-active="true" width="15" />
-                      <p class="text-gray-700 font-medium text-sm">Select OKRx Scoreboard</p>
+                      <p class="text-gray-700 font-medium text-sm dark:text-black-400">Select OKRx Scoreboard</p>
                     </button>
                   </div>
                 </div>
@@ -158,24 +172,24 @@
                 </div>
                 <div v-show="(isActiveHuddleLoad || isSelectedLoading) && !isSettingsActive">
                   <PerfectScrollbar class="h-full">
-                    <div class="py-4 mx-3 border-b">
+                    <div class="py-4 mx-3 border-b dark:border-b-gray-600">
                       <div class="flex items-center space-x-1">
-                        <Fa :icon="['fa', 'star']" class="text-blue-600" />
-                        <p class="text-sm">Top Level Goals</p>
+                        <Fa :icon="['fa', 'star']" class="text-indigo-600" />
+                        <p class="text-sm dark:text-white">Top Level Goals</p>
                       </div>
                       <div class="space-y-2 mt-3">
                         <TopGoalOkrx v-for="okrx in topGoalOkrx" :key="okrx.okrx_display_id" :okrx-display="okrx" />
                       </div>
-                      <div v-if="!topGoalOkrx.length" class="rounded border text-gray-600 p-2 text-base text-center">
+                      <div v-if="!topGoalOkrx.length" class="rounded border text-gray-600 p-2 text-base text-center dark:border-gray-600 dark:text-black-400">
                         No top level goal selected
                       </div>
                     </div>
 
                     <div class="py-4 mx-3" v-show="selectedOptions.reference">
                       <div>
-                        <span class="text-sm"> Reference Scoreboards </span>
+                        <span class="text-sm dark:text-black-400"> Reference Scoreboards </span>
                       </div>
-                      <div v-if="activeHuddle === null" class="rounded border text-gray-600 p-2 text-base text-center">
+                      <div v-if="activeHuddle === null" class="rounded border text-gray-600 p-2 text-base text-center dark:border-gray-600 dark:text-black-400">
                         No huddle selected
                       </div>
                       <!-- @vue-ignore -->
@@ -184,12 +198,12 @@
                         :isDateCoverage="setDateCoverage" v-else />
                     </div>
 
-                    <div class="py-4 mx-3" :class="{ 'border-t': selectedOptions.reference }"
+                    <div class="py-4 mx-3" :class="{ 'border-t dark:border-t-gray-600': selectedOptions.reference }"
                       v-show="selectedOptions.team">
                       <div>
-                        <span class="text-sm"> Team Scoreboards </span>
+                        <span class="text-sm dark:text-black-400"> Team Scoreboards </span>
                       </div>
-                      <div v-if="activeHuddle === null" class="rounded border text-gray-600 p-2 text-base text-center">
+                      <div v-if="activeHuddle === null" class="rounded border text-gray-600 p-2 text-base text-center dark:border-gray-600 dark:text-black-400">
                         No huddle selected
                       </div>
                       <!-- @vue-ignore -->
@@ -198,12 +212,12 @@
                         v-else />
                     </div>
 
-                    <div class="py-4 mx-3" :class="{ 'border-t': selectedOptions.team }"
+                    <div class="py-4 mx-3" :class="{ 'border-t dark:border-t-gray-600': selectedOptions.team }"
                       v-show="selectedOptions.individual">
                       <div>
-                        <span class="text-sm"> Individual Scoreboards </span>
+                        <span class="text-sm dark:text-black-400"> Individual Scoreboards </span>
                       </div>
-                      <div v-if="activeHuddle === null" class="rounded border text-gray-600 p-2 text-base text-center">
+                      <div v-if="activeHuddle === null" class="rounded border text-gray-600 p-2 text-base text-center dark:text-black-400 dark:border-gray-600 dark:text-black-400">
                         No huddle selected
                       </div>
                       <!-- @vue-ignore -->
@@ -213,7 +227,7 @@
                     </div>
 
                     <div v-if="!selectedOptions.reference && !selectedOptions.team && !selectedOptions.individual"
-                      class="border text-gray-600 p-2 text-base text-center rounded mt-4">No scoreboard selected</div>
+                      class="border text-gray-600 p-2 text-base text-center rounded mt-4 dark:border-gray-600 dark:text-black-400">No scoreboard selected</div>
                   </PerfectScrollbar>
                 </div>
 

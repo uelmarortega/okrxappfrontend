@@ -1,15 +1,15 @@
 <template>
   <div>
     <div class="p-4" v-if="authOneOnOneUser?.role === OneOnOneUserRole.Member">
-      <div class="text-lg" v-if="session">Team Member Check-in</div>
+      <div class="text-lg dark:text-white" v-if="session">Team Member Check-in</div>
       <div class="text-center absolute-center">
         <div v-show="!session">
           <div class="flex justify-center">
             <LottieAnimation class="mb-10" path="/json/ai_powered/team-member-check-in.json" :loop="true"
               :autoplay="true" />
           </div>
-          <div class="text-[30px] font-bold mb-3">Team Member Check-in</div>
-          <div class="text-md mb-5">Share your progress, challenges, and goals to get ready for your 1-on-1.</div>
+          <div class="text-[30px] font-bold mb-3 dark:text-white">Team Member Check-in</div>
+          <div class="text-md mb-5 dark:text-black-400">Share your progress, challenges, and goals to get ready for your 1-on-1.</div>
           <div>
             <CreateSession label="Start" :one-on-one="oneOnOne" />
           </div>
@@ -38,7 +38,7 @@
               <div v-if="currentStep > 1" class="flex">
                 <button type="button" @click="goToPrevStep"
                   class="px-5 py-3 text-md font-medium text-center inline-flex items-center text-primary 
-            bg-white border !border-primary rounded-lg hover:bg-blue-800 hover:text-white !hover:border-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300">
+            bg-white dark:bg-black-400 border !border-primary rounded-lg hover:bg-blue-800 hover:text-white !hover:border-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:hover:bg-blue-800 dark:hover:text-white dark:!hover:border-blue-800">
                   <Fa class="mr-2 text-md" :icon="['fal', 'arrow-left']" />
                   Previous
                 </button>
@@ -49,11 +49,11 @@
                   'px-5 py-3 text-md font-medium text-center inline-flex items-center rounded-lg focus:ring-4 focus:outline-none focus:ring-blue-300',
                   currentStep < 5
                     ? 'bg-primary text-white hover:bg-blue-800'
-                    : 'text-white border border-[#1560F6] bg-[linear-gradient(110deg,#1560F6,45%,#0f4acb,55%,#1560F6)] bg-[length:200%_100%] animate-shimmer'
+                    : 'text-white border border-[#4D11F6] bg-[linear-gradient(110deg,#4D11F6,45%,#0f4acb,55%,#4D11F6)] bg-[length:200%_100%] animate-shimmer'
                 ]">
                   <span v-if="currentStep < 5">Next</span>
                   <span v-else>Submit</span>
-                  <Spinner v-if="isSubmitting" class="ml-2" />
+                  <Spinner color="purple" v-if="isSubmitting" class="ml-2" />
                   <Fa v-else-if="currentStep < 5" class="ml-2 text-md" :icon="['fal', 'arrow-right']" />
                 </button>
               </div>
@@ -69,14 +69,14 @@
         <FontAwesomeIcon :icon="['fal', 'triangle-exclamation']" class="text-[100px]" />
       </div>
       <div class="text-center mb-10">
-        <div class="text-3xl mb-2">Access Restricted</div>
-        <div class="text-base text-gray-500">
+        <div class="text-3xl mb-2 dark:text-black-400">Access Restricted</div>
+        <div class="text-base text-gray-500 dark:text-black-400">
           The team member should be the one in charge of completing the check-in.
         </div>
       </div>
       <div class="text-center">
         <router-link :to="{ name: 'one_on_one.ai_powered.insights' }"
-          class="border border-primary text-primary p-3 rounded-lg hover:bg-primary hover:text-white">
+          class="border border-primary text-primary p-3 rounded-lg hover:bg-primary hover:text-white dark:bg-primary dark:text-white">
           Go back to the waiting page
           <Fa class="ml-2 text-md" :icon="['fal', 'arrow-right']" />
         </router-link>

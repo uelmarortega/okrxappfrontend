@@ -1,10 +1,10 @@
 <template>
-  <div class="border-t pt-3 mt-3">
+  <div class="border-t pt-3 mt-3 dark:border-t-gray-600">
     <MatchScoreboard v-show="!form.busy" :form="form" :huddleId="taskPriority.huddle_id" :userId="taskPriority.user_id" @selected="handleSelected" @close="handleClose"
       :task-title="task.title" closeable />
     <div v-if="form.busy" class="flex">
       <div class="mx-auto">
-        <Spinner />
+        <Spinner color="purple" />
       </div>
     </div>
   </div>

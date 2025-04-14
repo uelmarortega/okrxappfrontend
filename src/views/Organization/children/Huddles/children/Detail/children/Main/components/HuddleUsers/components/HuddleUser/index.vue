@@ -3,7 +3,7 @@
     if (!selectable) return
     userSelector.selectUser(true)
   }
-    " :class="computedClass" class="border bg-white items-center ease-in-out duration-100 relative hover:shadow-md">
+    " :class="computedClass" class="border bg-white items-center ease-in-out duration-100 relative hover:shadow-md dark:bg-black-700 dark:border-gray-600">
     <div v-if="userSelector.inControlView.value" class="absolute top-[1px] left-[1px]"
       v-tippy="{ content: 'In Control View' }">
       <ControlIcon class="warning h-[15px]" />
@@ -24,10 +24,10 @@
     <div class="ml-3 grow relative h-[42px]">
       <div class="relative h-[21px] mb-1">
         <div class="absolute w-full flex items-center">
-          <div v-tippy="user.profile?.full_name" class="font-medium grow text-ellipsis whitespace-nowrap overflow-hidden">
+          <div v-tippy="user.profile?.full_name" class="font-medium grow text-ellipsis whitespace-nowrap overflow-hidden dark:text-white">
             {{ user.profile?.full_name }}
           </div>
-          <BirdProfileIcon class="opacity-40 hover:opacity-100" height="h-4" :user="user" />
+          <BirdProfileIcon class="hover:opacity-100" :class="{'opacity-40' : !isDark}" height="h-4" :user="user" />
           <LoveLanguageIcon height="h-4" :user="user" />
           <div v-if="hasPermission(huddleUser)" class="ml-1">
             <Options :huddleUser="huddleUser" :hasPermission="!readonly" />
@@ -63,6 +63,7 @@ import useUserSelector from '@/composables/utils/Session/useUserSelector'
 // store
 import { userStore } from '@/stores/user'
 import { userLeaveStore } from '@/stores/user_leave'
+import { useThemeStore } from '@/stores/theme/theme'
 import { authStore } from '@/stores/auth'
 
 // types
@@ -108,6 +109,7 @@ const props = defineProps({
 const user = computed(() =>
   userStore().entries.find((i: any) => i.user_id == props.huddleUser.user_id)
 )
+const isDark = computed(() => useThemeStore().theme === "dark")
 
 const latest_user_leave = computed(() => {
   const leave_entry = userLeaveStore().entries.find((i: any) => i.user_id == props.huddleUser.user_id)
@@ -132,7 +134,7 @@ const computedClass = computed(() => {
     class_string += ' border-warning border-l-4'
   } else if (userSelector.value.isSelected.value) {
     class_string += ' shadow-md'
-    class_string += ' border-primary border-l-4'
+    class_string += ' border-primary border-l-4 dark:border-white dark:border-l-4'
   }
 
   if (props.selectable) {

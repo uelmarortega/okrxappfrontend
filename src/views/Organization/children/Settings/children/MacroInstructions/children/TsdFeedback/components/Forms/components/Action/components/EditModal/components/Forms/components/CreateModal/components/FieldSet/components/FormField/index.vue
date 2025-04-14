@@ -1,8 +1,7 @@
 <template>
   <div
-    class="form-field p-2 hover:bg-gray-200 hover:shadow hover:border-gray-200 border border-transparent rounded relative cursor-grab active:cursor-grabbing"
-    :class="isSelected ? 'ring-primary ring-1 bg-gray-100 shadow' : ''"
-  >
+    class="form-field p-2 hover:bg-gray-200 hover:shadow hover:border-gray-200 border border-transparent rounded relative cursor-grab active:cursor-grabbing dark:border-gray-600 dark:bg-black-800/50 dark:text-black-400 dark:hover:!text-white"
+    :class="isSelected ? 'ring-primary ring-0 bg-gray-100 shadow' : ''">
     <SingleInput v-if="field.type == 'single-input'" :field="field" />
     <Textarea v-else-if="field.type == 'textarea'" :field="field" />
     <YesNo v-else-if="field.type == 'yes-no'" :field="field" />
@@ -15,16 +14,10 @@
 
     <div class="absolute right-[5px] top-[5px] options">
       <!-- edit and delete options -->
-      <button
-        @click="edit"
-        class="hover:text-primary w-[30px] h-[30px] rounded-full border bg-white"
-      >
+      <button @click="edit" class="hover:text-primary w-[30px] h-[30px] rounded-full border bg-white dark:bg-black-600 dark:border-gray-600 dark:text-black-400 dark:hover:text-white">
         <Fa :icon="['fal', 'pen']" />
       </button>
-      <button
-        @click="$emit('remove', field)"
-        class="hover:text-danger w-[30px] h-[30px] rounded-full border bg-white"
-      >
+      <button @click="$emit('remove', field)" class="hover:text-danger w-[30px] h-[30px] rounded-full border bg-white dark:bg-black-600 dark:border-gray-600 dark:text-black-400 dark:hover:text-white">
         <Fa :icon="['fal', 'trash-alt']" />
       </button>
     </div>

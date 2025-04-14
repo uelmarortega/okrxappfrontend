@@ -2,13 +2,13 @@
   <div>
     <div v-if="currentHuddleUser" class="p-4">
       <div class="mb-3 flex">
-        <div>Task Priorities</div>
+        <div class="dark:text-white">Task Priorities</div>
         <div class="mx-auto">
           <DateNavigation v-if="huddle.task_frequency == 'daily'" />
-          <AdvancedDateNavigation v-else />
+          <AdvancedDateNavigation Navigation v-else />
         </div>
       </div>
-      <div class="bg-gray-100 rounded flex mb-10">
+      <div class="bg-gray-100 rounded flex mb-10 dark:bg-black-600">
         <div class="w-full">
           <V135Model v-if="taskPriorityFormat === '1-3-5-model'" :huddleUser="currentHuddleUser" :date="previousDate"
             isPrevious />
@@ -16,7 +16,7 @@
             isPrevious />
         </div>
         <div class="p-4 mt-10">
-          <Fa :icon="['fal', 'arrow-right']" class="text-slate-500" />
+          <Fa :icon="['fal', 'arrow-right']" class="text-slate-500 dark:text-white" />
         </div>
         <div class="w-full">
           <V135Model v-if="taskPriorityFormat === '1-3-5-model'" :huddleUser="currentHuddleUser" :date="currentDate" />

@@ -11,7 +11,7 @@
             <Fa :icon="['fal', 'user-plus']" class="w-5 h-5 text-gray-800 font-semibold"/>
           </div>
           <p
-            class="text-blue-500 text-base hover:underline hover:cursor-pointer"
+            class="text-indigo-500 text-base hover:underline hover:cursor-pointer"
             @click="handleClick"
             v-if="!isClicked"
           >
@@ -27,7 +27,7 @@
             @keydown.enter="enter"
             class="w-full text-base p-1 border-x-0 border-t-0 border-b border-gray-300 focus:border-x-0 focus:border-t-0 focus:border-b focus:border-gray-300 focus:ring-0"
           />
-          <Spinner class="absolute right-0 top-2" v-if="isLoading" />
+          <Spinner color="purple" class="absolute right-0 top-2" v-if="isLoading" />
         </div>
       </div>
     </div>

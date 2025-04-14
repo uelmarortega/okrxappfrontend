@@ -1,10 +1,10 @@
 <template>
-    <div class="bg-light h-full">
+    <div class="bg-light h-full dark:bg-black-700">
         <div class="h-full flex flex-col">
             <Prompt :prompt="prompt" @updated="handlePromptUpdated" />
             <div class="grow relative">
                 <PerfectScrollbar class="!absolute w-full h-full px-3 pt-2 pb-3">
-                    <div class="text-xs text-muted font-bold mb-3" v-if="objectiveKeyResults.length > 0">
+                    <div class="text-xs text-muted font-bold mb-3 dark:text-white" v-if="objectiveKeyResults.length > 0">
                         Objective and Key Result Suggestions
                     </div>
                     <Draggable class="draggable-list" handle=".drag-objective_key_result" :sort="false"
@@ -12,7 +12,7 @@
                         dragButtonTop="20px">
                         <template v-slot:body="{ index, item }">
                             <div class="flex mb-3 drag-objective_key_result cursor-grab">
-                                <div class="mr-2">
+                                <div class="mr-2 dark:text-black-400">
                                     {{ index + 1 }}.
                                 </div>
                                 <Item class="grow" :objectiveKeyResult="item"
@@ -28,7 +28,7 @@
                         <LoaderPlaceholder class="mb-3" />
                         <div class="text-center">
                             <button @click="cancelCurrentRequest" type="button"
-                                class="border border-primary text-primary px-3 py-2 rounded">
+                                class="border border-primary text-primary px-3 py-2 rounded dark:border-white dark:text-white">
                                 <Fa :icon="['fas', 'stop']" class="mr-2" />
                                 Stop Response
                             </button>
@@ -41,11 +41,11 @@
                     </div>
                 </PerfectScrollbar>
             </div>
-            <div class="p-3 flex border-t">
-                <div class="mr-3">
+            <div class="p-3 flex border-t dark:border-t-gray-600">
+                <div class="mr-3 dark:text-white">
                     <Fa :icon="['fal', 'arrows-up-down-left-right']" />
                 </div>
-                <div class="grow text-sm text-gray-400">
+                <div class="grow text-sm text-gray-500 dark:text-black-400">
                     Drag to the OKRx and Scoreboards list the suggestions that suits you.
                     You can also hover over to the Goal and click the "Generate XFactors" button.
                 </div>

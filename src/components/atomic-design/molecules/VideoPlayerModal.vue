@@ -1,12 +1,12 @@
 <template>
   <Modal ref="modal">
     <div class="w-[50rem]">
-      <div class="bg-gray-50 p-4 flex justify-between items-center border-b rounded-t">
+      <div class="bg-gray-50 p-4 flex justify-between items-center border-b rounded-t dark:bg-black-700 dark:border-b-gray-600">
         <div>
-          <h1 class="text-gray-700 text-md font-medium leading-normal">Video Playback</h1>
+          <h1 class="text-gray-700 text-md font-medium leading-normal dark:text-white">Video Playback</h1>
         </div>
         <div>
-          <button type="button" class="outline-none ring-0 focus:outline-none" @click.prevent="hide">
+          <button type="button" class="outline-none ring-0 focus:outline-none dark:text-black-400 dark:hover:text-white" @click.prevent="hide">
             <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" />
           </button>
         </div>

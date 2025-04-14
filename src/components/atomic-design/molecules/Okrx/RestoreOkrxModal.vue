@@ -44,14 +44,14 @@
           <div class="ml-auto">
             <button class="mr-5" @click="hide">Cancel</button>
             <Button :disabled="form.busy" @click="restore" outlined variant="primary">
-              <Spinner v-if="form.busy" class="inline mr-2" />
+              <Spinner color="purple" v-if="form.busy" class="inline mr-2" />
               Restore
             </Button>
           </div>
         </div>
       </div>
       <div v-else class="p-10">
-        <Spinner class="mx-auto" size="11" />
+        <Spinner color="purple" class="mx-auto" size="11" />
       </div>
     </div>
   </Modal>

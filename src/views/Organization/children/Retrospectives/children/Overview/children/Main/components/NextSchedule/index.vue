@@ -1,6 +1,6 @@
 <template>
   <div class="mx-4 mb-5">
-    <div class="text-md mb-3" v-if="nextSchedule">
+    <div class="text-md mb-3 dark:text-white" v-if="nextSchedule">
       {{ isSessionToday ? "Today's" : 'Next' }} Retrospective Schedule
     </div>
 

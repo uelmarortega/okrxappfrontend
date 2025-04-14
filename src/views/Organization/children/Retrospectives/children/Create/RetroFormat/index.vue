@@ -2,14 +2,14 @@
   <Create :form="form" v-if="form.is_using_custom_format" />
 
   <div v-else>
-    <h6 v-if="!hideHeader" class="font-normal text-gray-900 leading-normal">Retro Format</h6>
-    <h6 v-if="!hideHeader" class="font-normal text-gray-600 leading-normal mb-4">
+    <h6 v-if="!hideHeader" class="font-normal text-gray-900 leading-normal dark:text-white">Retro Format</h6>
+    <h6 v-if="!hideHeader" class="font-normal text-gray-600 leading-normal mb-4 dark:text-black-400">
       Enjoy our ready-to-use retrospective formats.
     </h6>
     <div class="space-y-4">
       <div
         v-if="!disableCustomFormat"
-        class="flex items-center rounded-md border border-gray-300 cursor-pointer"
+        class="flex items-center rounded-md border border-gray-300 cursor-pointer dark:border-gray-600"
         @click="form.is_using_custom_format = true"
       >
         <div>
@@ -20,16 +20,16 @@
           />
         </div>
         <div class="pl-4">
-          <h6 class="font-semibold text-md text-gray-700 leading-normal">Custom Format</h6>
-          <h6 class="text-gray-700 leading-normal mb-4">
+          <h6 class="font-semibold text-md text-gray-700 leading-normal dark:text-black-400">Custom Format</h6>
+          <h6 class="text-gray-700 leading-normal mb-4 dark:text-black-400/80">
             You can build your own retrospective format to fit your team needs.
           </h6>
         </div>
       </div>
       <div class="space-y-4" v-if="form.templates.length">
         <div
-          :class="[isRetroFormatSelected(retroFormat.name) ? 'border-primary shadow-md' : '']"
-          class="flex rounded-md border border-gray-300 cursor-pointer transition duration-150"
+          :class="[isRetroFormatSelected(retroFormat.name) ? 'border-primary dark:border-blue-300 shadow-md' : '']"
+          class="flex rounded-md border border-gray-300 cursor-pointer transition duration-150 dark:border-gray-600"
           v-for="(retroFormat, index) in form.templates"
           :key="index"
           @click="selectRetroFormat(retroFormat.name)"
@@ -44,12 +44,12 @@
           <div class="pl-4 pr-3 py-2 flex grow">
             <div class="flex flex-col justify-center grow">
               <div>
-                <h6 class="font-semibold text-md text-gray-700 leading-normal">
+                <h6 class="font-semibold text-md text-gray-700 leading-normal dark:text-black-400">
                   {{ retroFormat.name }}
                 </h6>
               </div>
               <div class="break-words w-[38rem]">
-                <h6 class="text-gray-700 leading-normal mb-4">
+                <h6 class="text-gray-700 leading-normal mb-4 dark:text-black-400/80">
                   {{ retroFormat.description }}
                 </h6>
               </div>

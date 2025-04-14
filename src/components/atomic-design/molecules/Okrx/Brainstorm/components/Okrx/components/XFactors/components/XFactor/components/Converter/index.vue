@@ -3,23 +3,23 @@
     <ScoreboardIcon />
   </button>
   <Modal ref="modal">
-    <div v-if="isLoading" class="p-4 w-[500px] bg-white rounded">
-      <Spinner class="mx-auto" size="10" />
+    <div v-if="isLoading" class="p-4 w-[500px] bg-white rounded dark:bg-black-700">
+      <Spinner color="purple" class="mx-auto" size="10" />
     </div>
-    <div v-else-if="!isAccessible" class="w-[500px] h-[300px] relative bg-white rounded">
+    <div v-else-if="!isAccessible" class="w-[500px] h-[300px] relative bg-white rounded dark:bg-black-700">
       <UnableToAccessPage title="Access denied" description="You need permission to convert this to scoreboard." />
     </div>
-    <div v-else class="w-[1100px] bg-white rounded">
-      <div class="flex items-center border-b px-6 py-4">
-        <p class="font-bold text-gray-900">Convert XFactor to Scoreboard</p>
-        <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
+    <div v-else class="w-[1100px] bg-white rounded dark:bg-black-700">
+      <div class="flex items-center border-b dark:border-b-gray-600 px-6 py-4">
+        <p class="font-bold text-gray-900 dark:text-white">Convert XFactor to Scoreboard</p>
+        <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer dark:text-black-400" @click="hide" />
       </div>
-      <div v-if="parentOkrx" class="border-b p-3">
+      <div v-if="parentOkrx" class="border-b p-3 dark:border-b-gray-600">
         <div class="grid grid-cols-5 gap-4">
-          <div class="col-span-1 py-3 font-semibold">Objective/KR1</div>
+          <div class="col-span-1 py-3 font-semibold dark:text-black-400">Objective/KR1</div>
           <div class="col-span-4">
-            <div class="border rounded mb-2">
-              <div class="flex items-center" :class="{ 'border-b': parentOkrx.key_result_statement }">
+            <div class="border rounded mb-2 dark:border-gray-600">
+              <div class="flex items-center" :class="{ 'border-b dark:border-b-gray-600': parentOkrx.key_result_statement }">
                 <div class="pl-3">
                   <ObjectiveIcon />
                 </div>
@@ -51,9 +51,9 @@
               </div>
               <div class="col-span-4 flex">
                 <XFactorIcon class="inline-block mr-2" />
-                <div>
+                <div class="dark:text-black-400">
                   XFactor Details
-                  <div class="text-gray-500">
+                  <div class="text-gray-500 dark:text-black-400">
                     Identify the XFactor that will help you achieve your objective.
                   </div>
                 </div>
@@ -92,12 +92,12 @@
           <div class="p-3">
             <StatementPreview :form="form" />
           </div>
-          <div class="border-t p-4 flex">
+          <div class="border-t dark:border-t-gray-600 p-4 flex">
             <div>
               <Okrxable :okrx="okrx" />
             </div>
             <div class="ml-auto space-x-3">
-              <Button :disabled="form.busy" type="submit" outline>
+              <Button :disabled="form.busy" class="dark:text-white" type="submit" outline>
                 <spinner class="inline-block mr-2" v-if="form.busy && form.status == 'draft'" />
                 Save and Exit
               </Button>

@@ -1,22 +1,21 @@
 <template>
-  <div class="border-t p-3 bg-slate-200 flex">
+  <div class="border-t dark:border-t-gray-600 p-3 bg-slate-200 dark:bg-black-700 flex">
     <div class="grow relative">
       <div class=" border-gray-400 ml-2 absolute z-50 right-1 bottom-0" v-if="fileStore().fileStatus === null">
           <!-- Existing buttons for text formatting -->
           <!-- Add Image Upload Button -->
           <input type="file" ref="imageInput" accept="image/*" class="hidden"  @change="onImageSelected" />
-          <button class="text-md text-gray-700 hover:text-blue-700" @click.prevent="triggerImageUpload" >
+          <button class="text-md text-gray-700 dark:text-black-400 hover:text-indigo-700" @click.prevent="triggerImageUpload" >
             <Fa :icon="['fas', 'image']" />
           </button>
         </div>
       <BubbleRichTextEditor ref="bubbleRichTextEditor" v-model="form.message" :disabled="form.busy || fileStatusBusy"
-        @keydown.enter="handleEnter" class="bg-white rounded " :image="imageInput" />
-    
+        @keydown.enter="handleEnter" class="bg-white rounded dark:bg-black-600" :image="imageInput" />
     </div>
  
     <button @click="submit" class="px-4 active:ring-2 active:ring-blue-300" :disabled="fileStatusBusy">
-      <Spinner v-if="form.busy" />
-      <Fa v-else :icon="['fas', 'paper-plane']" />
+      <Spinner color="purple" v-if="form.busy" />
+      <Fa v-else :icon="['fas', 'paper-plane']" class="dark:text-black-400" />
     </button>
   </div>
 </template>

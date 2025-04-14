@@ -2,7 +2,7 @@
   <div>
     <Accordion title="Task Priorities">
       <div class="space-y-2 w-full py-4">
-        <label for="huddle" class="text-sm leading-normal text-gray-700 font-bold">
+        <label for="huddle" class="text-sm leading-normal text-gray-700 font-bold dark:text-white">
           Select Huddle
         </label>
 
@@ -13,7 +13,7 @@
 
           <button type="button" class="absolute inset-y-0 right-2 flex items-center hover:text-red-500"
             @click="removeSelectedItem">
-            <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" />
+            <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer dark:text-white" />
           </button>
         </div>
 
@@ -33,14 +33,14 @@
           <div v-else>
             <V135Model :huddleId="cookieHuddleId" :huddleUser="currentHuddleUser" :date="currentDate"
               v-if="currentHuddleUser" />
-            <div v-else class="rounded border text-gray-600 p-2 text-base text-center">No huddle
+            <div v-else class="rounded border text-gray-600 p-2 text-base text-center dark:text-black-400">No huddle
               selected
             </div>
 
             <div class="text-left mt-2" v-if="currentHuddleUser">
               <RouterLink
                 :to="{ name: 'huddle.main', params: { huddle_id: currentHuddle?.huddle_id || cookieHuddleId } }"
-                class="whitespace-nowrap text-primary py-1 text-base font-medium" target="_blank">
+                class="whitespace-nowrap text-primary py-1 text-base font-medium dark:text-white" target="_blank">
                 <Fa class="mr-1" :icon="['fal', 'arrow-right']" /> View Task Priorities
               </RouterLink>
             </div>

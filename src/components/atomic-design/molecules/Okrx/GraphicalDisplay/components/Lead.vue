@@ -210,7 +210,7 @@ const chartData = computed(() => {
         }
         return getGradient(ctx, chartArea)
       },
-      borderColor: '#2D8FFF',
+      borderColor: '#4D11F6',
       borderWidth: 1,
       lineTension: 0,
       data: upper_limits,

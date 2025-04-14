@@ -5,8 +5,8 @@
         :placeholder="'Select Huddle Group'" @clearItem="removeSelectedItem" useSlot>
         <template v-slot:default="item">
           <div class="block space-y-1">
-            <p :class="{ 'text-primary font-semibold': item.huddle_id == currentHuddle?.huddle_id }">{{ item.name }}</p>
-            <p class="text-sm text-gray-500" :class="{ 'text-primary': item.huddle_id == currentHuddle?.huddle_id }">{{
+            <p class="dark:text-white" :class="{ 'text-primary font-semibold dark:text-white': item.huddle_id == currentHuddle?.huddle_id }">{{ item.name }}</p>
+            <p class="text-sm text-gray-500 dark:text-black-400" :class="{ 'text-primary dark:text-white': item.huddle_id == currentHuddle?.huddle_id }">{{
         item.huddle_users.length }} team members</p>
           </div>
         </template>

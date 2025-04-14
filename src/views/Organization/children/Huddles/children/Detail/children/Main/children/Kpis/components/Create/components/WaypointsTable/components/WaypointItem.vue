@@ -1,31 +1,31 @@
 <template>
   <tr class="waypoint-create-form text-center">
-    <td class="border-r border-b relative">
+    <td class="border-r border-b dark:text-black-400 dark:border-r-gray-700 dark:border-b-gray-600 relative">
       <div v-if="index == 0" @click="$emit('create', { index })" class="add-btn add-top"
         :style="`width: ${tableWidth}px`">
         <div class="line"></div>
         <button class="btn text-white bg-primary p-1.5 py-0.5 text-base rounded-full">+</button>
       </div>
       <div class="delete-btn">
-        <button @click="remove" class="p-0 text-danger">
+        <button @click="remove" class="p-0 text-danger dark:bg-black-900">
           <Fa :icon="['fal', 'trash-alt']"></Fa>
         </button>
       </div>
-      <input :min="minDate" :max="maxDate" v-model="form.target_date" type="date" class="text-center">
+      <input :min="minDate" :max="maxDate" v-model="form.target_date" type="date" class="text-center dark:bg-black-900 dark:text-white">
       <div v-if="canAddBelow" @click.prevent="addWaypointBelow" class="add-btn" :style="`width: ${tableWidth}px`">
         <div class="line"></div>
         <button class="btn text-white bg-primary p-1.5 py-0.5 text-base rounded-full">+</button>
       </div>
     </td>
-    <td class="border-r border-b">
+    <td class="border-r border-b dark:text-black-400 dark:border-r-gray-700 dark:border-b-gray-600">
       <div :title="!form.target_date ? 'Date is required' : ''">
-        <input v-model="form.value" type="number" class="text-center" :class="'inputV_' + form.target_date"
+        <input v-model="form.value" type="number" class="text-center dark:bg-black-900 dark:text-black-400" :class="'inputV_' + form.target_date"
           @click="focusEventHandler(form.target_date)" @mouseup="blurEventHandler(form.target_date)">
       </div>
     </td>
     <td class="border-b">
       <div :title="!form.target_date ? 'Date is required' : ''">
-        <input v-model="form.target_value" type="number" class="text-center" :class="'inputT_' + form.target_date"
+        <input v-model="form.target_value" type="number" class="text-center dark:bg-black-900 dark:text-black-400" :class="'inputT_' + form.target_date"
           @click="focusEventHandler(form.target_date)" @mouseup="blurEventHandler(form.target_date)">
       </div>
     </td>
@@ -258,7 +258,7 @@ export default {
     .line {
       height: 2px;
       width: 100%;
-      background: #1560F6;
+      background: #4D11F6;
       position: absolute;
       top: 50%;
       transform: translateY(-50%);

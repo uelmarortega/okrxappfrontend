@@ -2,7 +2,7 @@
   <div class="create">
     <div v-if="!isAdding">
       <button @click="add" class="btn btn-sm">
-        <Fa :icon="['fal', 'plus']"/>
+        <Fa :icon="['fal', 'plus']" class="dark:text-white"/>
       </button>
     </div>
     <div v-else>
@@ -109,5 +109,11 @@ defineExpose({
   &:focus {
     box-shadow: 0 0.125rem 0.25rem 0 rgb(11 21 62 / 20%) !important;
   }
+}
+
+.dark .textbox {
+  background: #4b5563;
+  color: white;
+  border-bottom-color: #787E95;
 }
 </style>

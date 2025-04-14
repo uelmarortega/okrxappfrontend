@@ -6,19 +6,19 @@
 
   <div v-else>
     <div v-if="prevSession" class="p-4 pr-6">
-      <div class="mb-2 text-md"
+      <div class="mb-2 text-md dark:text-white"
         v-if="prevSession.transcription_status == 'completed'"> 1-on-1
         Meeting w/{{ userMember?.profile?.first_name }} Recap</div>
 
       <div class="flex justify-center items-center">
         <div class="text-3xl pt-6"
           v-if="prevSession.recording_status != 'completed' && prevSession.transcription_status != 'completed'">
-          <div class="text-center mb-3 text-gray-500">
+          <div class="text-center mb-3 text-gray-500 dark:text-black-400">
             <Fa :icon="['fal', 'video-slash']" />
           </div>
-          <div class="text-center">
+          <div class="text-center dark:text-black-400">
             Playback Unavailable
-            <div class="text-sm text-gray-500">
+            <div class="text-sm text-gray-500 dark:text-black-400">
               The recording for this session is currently unavailable, or no recording occurred.
             </div>
           </div>
@@ -32,12 +32,12 @@
     <div v-else>
       <div class="flex justify-center items-center">
         <div class="text-3xl pt-6">
-          <div class="text-center mb-3 text-gray-500">
+          <div class="text-center mb-3 text-gray-500 dark:text-black-400">
             <Fa :icon="['fal', 'video-slash']" />
           </div>
-          <div class="text-center">
+          <div class="text-center dark:text-black-400">
             Playback Unavailable
-            <div class="text-sm text-gray-500">
+            <div class="text-sm text-gray-500 dark:text-black-400">
               Playback is currently unavailable as this is a newly created 1:1 session and no recording has been made.
             </div>
           </div>

@@ -1,6 +1,6 @@
 <template>
   <div class="space-y-2">
-    <label for="observers" class="text-sm text-gray-900 font-normal"> Observers </label>
+    <label for="observers" class="text-sm text-gray-900 font-normal dark:text-black-400"> Observers </label>
     <div v-if="observers.length">
       <Observer v-for="observer in observers" :key="observer.one_on_one_user_id" :oneOnOneUser="observer" />
     </div>

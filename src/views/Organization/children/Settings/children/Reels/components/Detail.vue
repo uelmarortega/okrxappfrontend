@@ -1,13 +1,13 @@
 <template>
   <div>
     <div class="mb-1">
-      <span class="inline-block bg-secondary text-white rounded p-1">{{ humanReadableDuration }}</span>
+      <span class="inline-block bg-secondary text-white rounded p-1 dark:bg-primary">{{ humanReadableDuration }}</span>
     </div>
     <div class="mb-1">
-      <span class="inline-block bg-light text-muted rounded p-1 border">mp4</span>
+      <span class="inline-block bg-light dark:bg-gray-600 dark:text-white text-muted rounded p-1 border">mp4</span>
     </div>
     <div class="mb-1">
-      <span class="inline-block bg-light text-muted rounded p-1 border">{{ humanReadableFileSize }}</span>
+      <span class="inline-block bg-light dark:bg-gray-600 dark:text-white text-muted rounded p-1 border">{{ humanReadableFileSize }}</span>
     </div>
   </div>
 </template>

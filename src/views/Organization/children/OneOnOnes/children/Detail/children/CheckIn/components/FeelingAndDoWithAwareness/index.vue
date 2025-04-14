@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="mb-2 flex items-center">
-      <div> How are you feeling and what will you do with this awareness?</div>
+      <div class="dark:text-black-400"> How are you feeling and what will you do with this awareness?</div>
       <div class="ml-auto">
         <MemberMood :session="session" />
       </div>

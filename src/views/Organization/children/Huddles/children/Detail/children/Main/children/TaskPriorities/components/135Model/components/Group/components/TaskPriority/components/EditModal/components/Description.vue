@@ -1,11 +1,11 @@
 <template>
   <div>
-    <div class="px-10 h-[150px] py-5 text-gray-500" v-if="!editDescription && !task.description" @click="editDescription = !editDescription">Add a description...</div>
+    <div class="px-10 h-[150px] py-5 text-gray-500 dark:text-black-400" v-if="!editDescription && !task.description" @click="editDescription = !editDescription">Add a description...</div>
     <div v-else class="w-full flex justify-center mb-2">
-      <RickTextEditor  :debounce="1000" v-model="form.description" @change="handleChange" label="Description" class="h-full w-[90%] border">
+      <RickTextEditor  :debounce="1000" v-model="form.description" @change="handleChange" label="Description" class="h-full w-[90%] border dark:bg-black-600 dark:text-white dark:bg-black-600 dark:border-gray-600">
         <template #prependToolbar>
           <div  class="flex mr-5 items-center" v-if="form.busy">
-            <Spinner class="mr-2" />
+            <Spinner color="purple" class="mr-2" />
             Saving...
           </div>
         </template>
@@ -16,7 +16,7 @@
       
     </div>
     <div class="w-full px-4">
-      <div class="w-full border-b"></div>
+      <div class="w-full border-b dark:border-b-gray-600"></div>
     </div>
   </div>
 </template>

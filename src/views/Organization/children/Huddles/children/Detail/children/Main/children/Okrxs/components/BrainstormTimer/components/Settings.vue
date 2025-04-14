@@ -1,32 +1,32 @@
 <template>
   <Dropdown ref="dropdown" dontCloseOnContentClick align="center" width="[350px]">
     <template #trigger>
-      <button class="focus:ring-4 focus:ring-blue-200 p-2 border-l">
+      <button class="focus:ring-4 focus:ring-blue-200 p-2 border-l dark:border-l-gray-600">
         <Fa :icon="['fal', 'cog']" />
       </button>
     </template>
 
     <template #content>
       <div class="w-[350px] p-4">
-        <div class="mb-1 text-gray-600">Facilitator</div>
+        <div class="mb-1 text-gray-600 dark:text-black-400">Facilitator</div>
         <SearchSelect class="mb-1" ref="searchSelect" @selectedItem="handleFacilitatorSelected"
           @clearItem="handleUnselect" />
-        <div class="text-sm text-gray-500 mb-3">
+        <div class="text-sm text-gray-500 mb-3 dark:text-black-400">
           The facilitator and the huddle leaders have control on the timer.
         </div>
-        <div class="mb-1 text-gray-600">Timer (Countdown)</div>
+        <div class="mb-1 text-gray-600 dark:text-black-400">Timer (Countdown)</div>
         <select
           v-model="form.allocated_time"
-          class="rounded disabled:text-gray-700 disabled:bg-gray-200 select-icon border text-gray-900 text-base block w-full no-focus-visible focus:ring-2 focus:ring-blue-300 ">
+          class="rounded disabled:text-gray-700 disabled:bg-gray-200 select-icon border text-gray-900 text-base block w-full no-focus-visible focus:ring-2 focus:ring-blue-300 dark:bg-black-600 dark:border-gray-600 dark:text-white">
           <option value="420000">7 minutes</option>
           <option value="660000">11 minutes</option>
         </select>
 
         <div class="mt-3 flex">
           <div class="ml-auto">
-            <button class="text-gray-600 focus:ring-4 px-2 py-1 focus:ring-blue-200 mr-2 rounded">Cancel</button>
+            <button class="text-gray-600 focus:ring-4 px-2 py-1 focus:ring-blue-200 mr-2 rounded dark:text-black-400">Cancel</button>
             <button @click="submit" :disabled="form.busy" class="text-white bg-primary px-2 py-1 rounded focus:ring-4 focus:ring-blue-200">
-              <Spinner v-if="form.busy" class="inline mr-2" />
+              <Spinner color="purple" v-if="form.busy" class="inline mr-2" />
               Submit
             </button>
           </div>

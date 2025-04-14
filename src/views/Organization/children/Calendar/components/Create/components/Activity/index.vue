@@ -1,37 +1,17 @@
 <template>
   <div>
     <div class="flex">
-      <Button
-        type="button"
-        @click="setType('huddle')"
-        :outline="scheduleableType == 'huddle' ? false : true"
-        class="btn border mr-2"
-        >Huddle</Button
-      >
-      <Button
-        type="button"
-        @click="setType('one_on_one')"
-        :outline="scheduleableType == 'one_on_one' ? false : true"
-        class="btn border mr-2"
-      >
-        1:1 Meeting</Button
-      >
-      <Button
-        type="button"
-        @click="setType('retrospective')"
-        :outline="scheduleableType == 'retrospective' ? false : true"
-        class="btn border mr-2"
-      >
-        Retrospective</Button
-      >
-      <Button
-        type="button"
-        @click="setType('win_win_report')"
-        :outline="scheduleableType == 'win_win_report' ? false : true"
-        class="btn border mr-2"
-      >
-        WIN:WIN Agreement</Button
-      >
+      <Button type="button" @click="setType('huddle')" :color="scheduleableType == 'huddle' ? 'default' : 'light'"
+        class="btn border mr-2 dark:focus:ring-0">Huddle</Button>
+      <Button type="button" @click="setType('one_on_one')" :color="scheduleableType == 'one_on_one' ? 'default' : 'light'"
+        class="btn border mr-2 dark:focus:ring-0">
+        1:1 Meeting</Button>
+      <Button type="button" @click="setType('retrospective')"
+      :color="scheduleableType == 'retrospective' ? 'default' : 'light'" class="btn border mr-2 dark:focus:ring-0">
+        Retrospective</Button>
+      <Button type="button" @click="setType('win_win_report')"
+      :color="scheduleableType == 'win_win_report' ? 'default' : 'light'" class="btn border mr-2 dark:focus:ring-0">
+        WIN:WIN Agreement</Button>
     </div>
 
     <div class="mt-3">

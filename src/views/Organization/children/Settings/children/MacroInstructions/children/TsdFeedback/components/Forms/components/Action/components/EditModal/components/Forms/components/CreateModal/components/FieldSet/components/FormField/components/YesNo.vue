@@ -4,7 +4,7 @@
       {{ field.label }}
       <span v-if="field.is_required" class="text-danger">*</span>
     </label>
-    <div class="p-2 bg-gray-100 rounded border">
+    <div class="p-2 bg-gray-100 rounded border dark:bg-black-600 dark:border-gray-600">
       <RadioGroup v-model="model" disabled :options="options" name="radio-options" />
     </div>
   </div>

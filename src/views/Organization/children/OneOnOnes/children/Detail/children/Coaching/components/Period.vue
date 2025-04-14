@@ -1,13 +1,13 @@
 <template>
   <div>
     <div class="mb-2">
-      <label class="text-[.875rem] leading-normal text-gray-600 font-normal">Period of coaching</label>
+      <label class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">Period of coaching</label>
     </div>
     <div class="period-covered flex items-center w-full">
       <FormInput inputClass="text-md !h-[37.9px]" :form="form" field="coaching_period_start_date" type="date"
         @change="handleChange" :disabled="isAcknowledged"/>
       <div class="p-2">
-        <Fa :icon="['fal', 'arrow-right']" />
+        <Fa :icon="['fal', 'arrow-right']" class="dark:text-black-400" />
       </div>
       <FormInput inputClass="text-md !h-[37.9px]" :form="form" field="coaching_period_end_date" type="date"
         @change="handleChange"  :disabled="isAcknowledged" />

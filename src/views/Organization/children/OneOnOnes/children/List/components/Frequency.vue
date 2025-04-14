@@ -1,13 +1,13 @@
 <template>
-  <div v-if="schedule">
+  <div v-if="schedule" class="dark:text-black-400">
     <div v-if="!isRecurring">
       <span>Once on {{ useDateFormatter().formatDate(dateStringNotRecurring) }}</span>
     </div>
-    <div v-else>
+    <div v-else class="dark:text-black-400">
       {{ frequencyString }}
     </div>
   </div>
-  <div v-else class="text-gray-400">
+  <div v-else class="text-gray-400 dark:text-black-400">
     No schedule
   </div>
 </template>

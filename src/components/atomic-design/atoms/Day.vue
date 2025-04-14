@@ -2,7 +2,7 @@
   <div>
     <div
       :id="day.name"
-      class="text-sm font-bold flex items-center justify-center rounded-full w-7 h-7 relative cursor-pointer select-none"
+      class="text-sm font-bold flex items-center justify-center rounded-full w-7 h-7 relative cursor-pointer select-none dark:text-white dark:border-gray-600"
       :class="[isActive ? activeClass : inActiveClass]"
       v-tippy="{ content: `<span class='capitalize'>${day.name}</span>`, placement: 'top' }"
     >
@@ -31,7 +31,7 @@ const props = defineProps({
 
 const activeClass = computed(() => {
   if (props.readOnly) {
-    return 'text-blue-500 border border-blue-500'
+    return 'text-indigo-500 border border-blue-500'
   } else {
     return 'text-white bg-primary'
   }

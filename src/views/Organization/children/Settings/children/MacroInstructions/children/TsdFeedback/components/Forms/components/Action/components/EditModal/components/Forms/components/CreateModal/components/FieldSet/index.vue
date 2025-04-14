@@ -1,7 +1,7 @@
 <template>
   <div class="h-full flex flex-col">
     <div class="field-set-label flex">
-      <div class="bg-white relative mx-3 px-3">FIELDSET</div>
+      <div class="bg-white relative mx-3 px-3 dark:bg-black-400">FIELDSET</div>
     </div>
 
     <div class="grow p-3">
@@ -13,7 +13,7 @@
         </template>
 
         <template v-slot:footer>
-          <div @click="createNewSection" class="cursor-pointer border border-dashed p-3 bg-light rounded">+ Click to add new section or Drag any rating scale here.</div>
+          <div @click="createNewSection" class="cursor-pointer border border-dashed p-3 bg-light rounded dark:border-gray-600 dark:bg-black-800/50 dark:text-black-400 dark:border-gray-600">+ Click to add new section or Drag any rating scale here.</div>
         </template>
       </Draggable>
     </div>
@@ -53,8 +53,8 @@ function handleRemove(data: any) {
     text: 'Are you sure?',
     icon: 'warning',
     showCancelButton: true,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
+    confirmButtonColor: '#4D11F6',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Confirm',
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading()
@@ -136,6 +136,10 @@ function handleChoose(data: any) {
     width: 100%;
     top: 50%;
     transform: translateY(-50%);
+  }
+
+  .dark &::before {
+    border-top: 1px solid #787E95 !important;
   }
 }
 </style>

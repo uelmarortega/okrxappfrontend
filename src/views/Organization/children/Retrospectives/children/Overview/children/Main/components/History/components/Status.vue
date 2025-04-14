@@ -76,9 +76,9 @@ const session = computed(() =>
   }
 
   &.__completed {
-    color: #1560f6;
-    border: 1px solid #1560f6;
-    background-color: #1560f633;
+    color: #4D11F6;
+    border: 1px solid #4D11F6;
+    background-color: #4d11f62e;
   }
 }
 </style>

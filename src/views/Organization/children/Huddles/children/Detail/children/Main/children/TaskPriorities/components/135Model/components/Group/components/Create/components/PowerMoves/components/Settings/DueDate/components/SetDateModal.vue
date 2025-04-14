@@ -1,12 +1,12 @@
 <template>
   <Modal ref="modal" title="">
-    <div class="bg-white rounded w-[300px]">
-      <div class="flex items-center border-b px-4 py-4">
-        <p class="text-gray-900">Set Due Date</p>
-        <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
+    <div class="bg-white rounded w-[300px] dark:bg-black-700">
+      <div class="flex items-center border-b px-4 py-4 dark:border-b-gray-600">
+        <p class="text-gray-900 dark:text-white">Set Due Date</p>
+        <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer dark:text-black-400 dark:hover:text-white" @click="hide" />
       </div>
       <div class="px-4 pt-3">
-        <datepicker calendar-class="hideTopBar !shadow-none !w-full border" v-model="date" :inline="true" name="due_date"
+        <datepicker calendar-class="hideTopBar !shadow-none !w-full border dark:bg-black-700 dark:border-gray-600 dark:text-black-400" v-model="date" :inline="true" name="due_date"
           :format="'yyyy-MM-dd'">
         </datepicker>
       </div>
@@ -75,8 +75,13 @@ defineExpose({
 })
 </script>
 
-<style>
+<style lang="scss" scoped>
 .hideTopBar .vuejs3-datepicker__calendar-topbar {
   display: none;
+}
+
+.dark .vuejs3-datepicker__calendar header .next:after, .dark .vuejs3-datepicker__calendar header .prev:after{
+    border-left: 1px solid #ffffff !important;
+    border-bottom: 1px solid #ffffff !important;
 }
 </style>

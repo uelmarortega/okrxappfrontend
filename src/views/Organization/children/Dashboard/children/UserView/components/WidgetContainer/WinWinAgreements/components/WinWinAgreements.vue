@@ -1,6 +1,6 @@
 <template>
     <div>
-        <div class="bg-blue-600  text-white rounded-md py-6 px-6">
+        <div class="bg-blue-600  text-white rounded-md py-6 px-6 dark:bg-black-900">
             <h6 class="mb-2 text-base">Next Schedule: </h6>
             <div class="flex">
                 <div class="h-full flex flex-col justify-center items-center border-right text-right pr-3 ">
@@ -34,8 +34,8 @@
         </div>
 
         <div class="text-left mt-3">
-            <button class="whitespace-nowrap text-primary py-1 text-base font-medium" @click="viewHistory = true"
-                v-if="!viewHistory">
+            <button class="whitespace-nowrap text-primary py-1 text-base font-medium dark:text-white"
+                @click="viewHistory = true" v-if="!viewHistory">
                 <Fa class="mr-1" :icon="['fal', 'arrow-right']" /> View WIN:WIN History
             </button>
             <button class="whitespace-nowrap text-primary py-1 text-base font-medium" @click="viewHistory = false"

@@ -68,8 +68,8 @@ function toggleScreenShare() {
       text: 'Start sharing your screen.',
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonColor: '#3085d6',
-      cancelButtonColor: '#d33',
+      confirmButtonColor: '#4D11F6',
+      cancelButtonColor: '#9ca3af',
       confirmButtonText: 'Yes',
       showLoaderOnConfirm: true
     }).then((result) => {
@@ -83,8 +83,8 @@ function toggleScreenShare() {
       text: 'Stop sharing your screen.',
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonColor: '#3085d6',
-      cancelButtonColor: '#d33',
+      confirmButtonColor: '#4D11F6',
+      cancelButtonColor: '#9ca3af',
       confirmButtonText: 'Yes',
       showLoaderOnConfirm: true,
       allowOutsideClick: () => !Swal.isLoading(),

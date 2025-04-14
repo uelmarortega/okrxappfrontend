@@ -1,12 +1,12 @@
 <template>
   <div>
     <Modal ref="modal">
-      <div class="w-[1100px] bg-white rounded">
-        <div class="flex items-center border-b px-4 py-4">
-          <p class="font-bold">
+      <div class="w-[1100px] bg-white rounded dark:bg-black-700">
+        <div class="flex items-center border-b px-4 py-4 dark:border-b-gray-600">
+          <p class="font-bold dark:text-white">
             Select Top Goal OKR
           </p>
-          <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
+          <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer dark:text-black-400 dark:hover:text-white" @click="hide" />
         </div>
         <div class="relative min-h-[300px] mt-4">
           <div class="p-4">
@@ -15,7 +15,7 @@
               <template v-slot:default="item">
                 <div class="block space-y-1">
                   <p>{{ item.name }}</p>
-                  <p class="text-sm text-gray-500">{{ item.huddle_users.length }} team members</p>
+                  <p class="text-sm text-gray-500 dark:text-white">{{ item.huddle_users.length }} team members</p>
                 </div>
               </template>
             </HuddleSearchSelect>
@@ -23,25 +23,25 @@
 
           <div v-if="currentHuddle">
             <div class="px-4">
-              <label class="text-gray-600">Select from {{ currentHuddle.name }}'s Scoreboard</label>
+              <label class="text-gray-600 dark:text-black-400">Select from <span class="dark:text-white">{{ currentHuddle.name }}'s</span> Scoreboard</label>
               <PerfectScrollbar class="max-h-[60vh] relative px-5">
                 <OkrxSelector ref="okrxSelector" :query="{ status: Status.Active }" :okrxable-id="currentHuddle.huddle_id" okrxable-type="huddle"
                   class="mt-4" :form="form" />
               </PerfectScrollbar>
             </div>
 
-            <div class="flex p-4 border-t">
+            <div class="flex p-4 border-t dark:border-t-gray-600">
               <div class="ml-auto">
                 <button class="mr-5" @click="hide">Cancel</button>
                 <Button :disabled="form.busy || !form.okrx_id" @click="submit" variant="primary">
-                  <Spinner v-if="form.busy" class="inline mr-2" />
+                  <Spinner color="purple" v-if="form.busy" class="inline mr-2" />
                   Submit
                 </Button>
               </div>
             </div>
           </div>
-          <div v-else class="text-gray-500 px-4" @click="focusHuddleSelect">
-            Please <span class="text-primary">select</span> a team first.
+          <div v-else class="text-gray-500 px-4 dark:text-black-400" @click="focusHuddleSelect">
+            Please <span class="text-primary dark:text-white">select</span> a team first.
           </div>
         </div>
       </div>

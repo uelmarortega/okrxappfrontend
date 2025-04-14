@@ -1,7 +1,7 @@
 <template>
   <div class="create">
     <input ref="input" @keydown.enter="handleEnter" @change="handleChange" :disabled="form.busy || isReadonly"
-      v-model="form.title" class="textbox" placeholder="Enter your priority" />
+      v-model="form.title" class="textbox dark:!text-white" placeholder="Enter your priority" />
   </div>
 </template>
 <script setup lang="ts">
@@ -119,6 +119,17 @@ defineExpose({
 
   &:disabled {
     border-bottom-color: #d9d9d9;
+  }
+
+  .dark &:disabled {
+    border-bottom-color: #787E95;
+  }
+}
+
+.dark .textbox {
+  &:focus {
+    color: #9ca3af;
+    background: #4b5563;
   }
 }
 </style>

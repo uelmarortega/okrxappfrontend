@@ -2,7 +2,7 @@
   <Teleport to="body">
     <div
       v-if="webRtcStatus == 'pending'"
-      class="top-0 left-0 fixed h-full w-full z-[60] bg-gray-100 overflow-auto"
+      class="top-0 left-0 fixed h-full w-full z-[60] bg-gray-100 overflow-auto dark:bg-black-700"
     >
       <div v-if="isSomethingWrong" class="h-full flex items-center justify-center">
         <div class="mx-auto">
@@ -25,7 +25,7 @@
       </div>
       <div v-else-if="isLoading" class="h-full flex items-center justify-center">
         <div class="mx-auto">
-          <Spinner class="mb-3 mx-auto" size="6" />
+          <Spinner color="purple" class="mb-3 mx-auto" size="6" />
           <div>Preparing Servers...</div>
         </div>
       </div>

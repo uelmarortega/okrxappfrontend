@@ -1,5 +1,5 @@
 <template>
-  <div class="flex border-b mb-3 p-2 items-center space-x-2">
+  <div class="flex border-b mb-3 p-2 items-center space-x-2 dark:border-b-gray-600">
     <div class="pr-3" @click="handleViewRecording"
       v-tippy="isSessionComplete ? 'View Session Recording' : 'Playback Unavailable'">
       <div class="p-1 px-2 rounded" :class="statusClass">
@@ -7,8 +7,8 @@
       </div>
     </div>
 
-    <div class="border-l border-gray-300 pl-4">
-      <div class="text-primary" :class="{ '!text-gray-500': session.status == 'pending' }">
+    <div class="border-l border-gray-300 pl-4 dark:border-l-gray-600">
+      <div class="text-primary dark:text-white" :class="{ '!text-gray-500': session.status == 'pending' }">
         <RouterLink target="_blank" :to="sessionRedirect"
           :class="{ 'pb-4': session.status == 'pending' || session.status == 'missed' }">
           {{ formattedDate }}
@@ -17,27 +17,27 @@
 
       <div class="flex items-center mt-1 w-[300px]">
         <div class="flex w-[140px]" :class="{ '!w-[200px]': session.status == 'pending' }">
-          <Fa :icon="['fas', 'clock']" class="fa-md text-primary mr-2" v-if="session.status != 'pending'" />
-          <Fa :icon="['fas', 'calendar-pen']" class="fa-md text-gray-500 mr-2" v-if="session.status == 'pending'" />
-          <div class="text-gray-600 text-sm"
+          <Fa :icon="['fas', 'clock']" class="fa-md text-primary mr-2 dark:text-white" v-if="session.status != 'pending'" />
+          <Fa :icon="['fas', 'calendar-pen']" class="fa-md text-gray-500 mr-2 dark:text-white" v-if="session.status == 'pending'" />
+          <div class="text-gray-600 text-sm dark:text-black-400"
             :class="{ '!text-danger': session.status == 'missed', '!text-warning': session.status == 'stopped' || session.status == 'in-progress' }"
             v-if="session.status != 'pending'">
             <div v-if="session.status != 'missed'">
-              <div v-tippy="'Duration'">
+              <div v-tippy="'Duration'" class="dark:text-black-400">
                 {{ useDateFormatter().humanReadableTimeStringV2(milliDuration?.time_run_in_milliseconds, "--") }}
               </div>
             </div>
             <div v-if="session.status == 'missed'">no duration</div>
           </div>
 
-          <div class="text-gray-500 text-sm" v-if="session.status == 'pending'">Filled-in but not conducted</div>
+          <div class="text-gray-500 text-sm dark:text-black-400" v-if="session.status == 'pending'">Filled-in but not conducted</div>
         </div>
 
         <div class="flex items-center ml-5" v-if="session.status != 'pending'">
-          <Fa :icon="['fas', 'user']" class="fa-md text-primary mr-2"
+          <Fa :icon="['fas', 'user']" class="fa-md text-primary mr-2 dark:text-white"
             v-if="sessionAttendances.length <= 1 && session.status != 'missed'" />
-          <Fa :icon="['fas', 'user-slash']" class="fa-md text-primary mr-2" v-if="session.status == 'missed'" />
-          <Fa :icon="['fas', 'users']" class="fa-md text-primary mr-2"
+          <Fa :icon="['fas', 'user-slash']" class="fa-md text-primary mr-2 dark:text-white" v-if="session.status == 'missed'" />
+          <Fa :icon="['fas', 'users']" class="fa-md text-primary mr-2 dark:text-white"
             v-if="sessionAttendances.length > 1 && session.status != 'missed'" />
           <Attendance class="mr-2 inline-block" :oneOnOneAttendance="attendance"
             v-for="attendance in sessionAttendances" :key="attendance.session_attendance_id" />
@@ -63,7 +63,7 @@
             Stopped
           </div>
           <div v-else-if="session.status === 'pending'"
-            class="__report-status border border-gray-500 bg-gray-300 text-gray-500">
+            class="__report-status border border-gray-500 bg-gray-300 text-gray-500 dark:border-gray-600 dark:bg-black-800">
             Pending
           </div>
           <div v-else-if="session.status === 'missed'" class="__missed __report-status">
@@ -71,14 +71,14 @@
           </div>
         </div>
 
-        <div v-tippy="'Export 1on1 Session'" class="ml-3 cursor-pointer" @click="exportSession"
+        <div v-tippy="'Export 1on1 Session'" class="ml-3 cursor-pointer dark:text-black-400 dark:hover:text-white" @click="exportSession"
           v-if="session.status != 'missed'">
           <Fa :icon="['fal', 'download']"></Fa>
         </div>
 
         <dropdown v-if="isAuthAbleToDelete" text="Bottom" placement="left" class="ml-3 z-20">
           <template #trigger>
-            <span class="cursor-pointer px-1">
+            <span class="cursor-pointer px-1 dark:text-black-400 dark:hover:text-white">
               <Fa :icon="['fas', 'ellipsis-v']"></Fa>
             </span>
           </template>
@@ -176,7 +176,7 @@ const isSessionComplete = computed(() =>
 );
 
 const statusClass = computed(() =>
-  isSessionComplete.value ? 'bg-primary' : 'bg-gray-300'
+  isSessionComplete.value ? 'bg-primary' : 'bg-gray-300 dark:bg-black-600'
 );
 
 const handleViewRecording = () => {
@@ -193,8 +193,8 @@ function remove() {
     text: 'This can be manually restored from the database.',
     icon: 'warning',
     showCancelButton: true,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
+    confirmButtonColor: '#4D11F6',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Yes, delete it!',
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading(),
@@ -258,9 +258,13 @@ function exportSession() {
   }
 
   &.__completed {
-    color: #1560f6;
-    border: 1px solid #1560f6;
-    background-color: #1560f633;
+    color: #4D11F6;
+    border: 1px solid #4D11F6;
+    background-color: #4d11f62e;
+  }
+
+  .dark &.__completed {
+    color: #ffffff
   }
 }
 </style>

@@ -1,5 +1,5 @@
 <template>
-  <div v-if="time">
+  <div v-if="time" class="dark:text-black-400">
     <div v-tippy="{ content: `${formattedTime}`, placement: 'top' }">{{ timeSlot }}</div>
   </div>
 </template>

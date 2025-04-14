@@ -2,16 +2,16 @@
   <div class="relative">
     <div class="flex items-start mt-2 shadow-sm">
       <div
-        class="flex items-center justify-between p-2 gap-x-2 border border-gray-200 rounded-md w-full"
+        class="flex items-center justify-between p-2 gap-x-2 border border-gray-200 dark:border-gray-600 rounded-md w-full"
       >
         <div class="flex items-center gap-x-2">
           <div
-            class="w-[42px] h-[42px] flex items-center justify-center rounded-full bg-slate-50 border text-slate-950"
+            class="w-[42px] h-[42px] flex items-center justify-center rounded-full bg-slate-50 border text-slate-950 dark:bg-black-600 dark:border-gray-600"
           >
-            <Fa :icon="['fal', 'user-plus']" class="w-5 h-5 text-gray-800 font-semibold" />
+            <Fa :icon="['fal', 'user-plus']" class="w-5 h-5 text-gray-800 font-semibold dark:text-white" />
           </div>
           <p
-            class="text-blue-500 text-base hover:underline hover:cursor-pointer"
+            class="text-indigo-500 text-base hover:underline hover:cursor-pointer dark:text-white"
             @click="handleClick"
             v-if="!isClicked"
           >
@@ -27,20 +27,20 @@
             @keydown.enter="enter"
             class="w-full text-base p-1 border-x-0 border-t-0 border-b border-gray-300 focus:border-x-0 focus:border-t-0 focus:border-b focus:border-gray-300 focus:ring-0"
           />
-          <Spinner class="absolute right-0 top-2" v-if="isLoading" />
+          <Spinner color="purple" class="absolute right-0 top-2" v-if="isLoading" />
         </div>
       </div>
     </div>
     <div class="left-0 right-0 bottom-[60px] z-10 absolute top-[calc(100% - 10px)]">
       <PerfectScrollbar
         ref="results"
-        class="max-h-96 w-full bg-white border border-gray-200 rounded-b-md overflow-auto"
+        class="max-h-96 w-full bg-white border border-gray-200 rounded-b-md overflow-auto dark:bg-black-700 dark:border-gray-600"
         @keyup.esc="() => (showResults = !showResults)"
         v-if="showResults"
       >
         <div class="flex flex-col w-full" v-for="user in filteredUsers" :key="user.user_id">
           <div
-            class="flex w-full items-center hover:bg-gray-300 hover:cursor-pointer"
+            class="flex w-full items-center hover:bg-gray-300 hover:cursor-pointer dark:hover:bg-gray-700"
             @click="selectUser(user)"
           >
             <div class="p-2 flex gap-x-2">
@@ -51,8 +51,8 @@
                 :user="user"
               />
               <div>
-                <p class="text-gray-700 font-semibold leading-normal">{{ user.profile?.full_name }}</p>
-                <p class="text-sm text-gray-500">{{ user.profile?.role }}</p>
+                <p class="text-gray-700 font-semibold leading-normal dark:text-white">{{ user.profile?.full_name }}</p>
+                <p class="text-sm text-gray-500 dark:text-black-400">{{ user.profile?.role }}</p>
               </div>
             </div>
           </div>

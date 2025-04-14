@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="py-2">
-      <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+      <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
         Name
       </label>
       <FormInput :form="form" field="title" />
@@ -9,7 +9,7 @@
 
     <div class="flex">
       <div class="py-2 w-[50%] mr-4">
-        <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+        <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
           Employee Name
         </label>
         <SearchSelect ref="leaderSearchSelect" label="Team Member" :form="form" field="user_id"
@@ -19,7 +19,7 @@
       </div>
 
       <div class="py-2 w-[50%]">
-        <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+        <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
           Reviewer/Facilitator
         </label>
         <SearchSelect ref="searchSelect" label="Team Member" :form="form" field="facilitator_id"
@@ -31,14 +31,15 @@
 
     <div class="flex">
       <div class="py-2 w-[50%] mr-4">
-        <label for="role" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+        <label for="role" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
           Role Position
         </label>
         <FormInput :form="form" field="role" />
       </div>
 
       <div class="py-2 w-[50%]">
-        <label for="employment_date" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+        <label for="employment_date"
+          class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
           Employment Start Date
         </label>
 
@@ -49,7 +50,7 @@
 
     <div class="flex">
       <div class="py-2 w-[50%]">
-        <label for="period_covered" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+        <label for="period_covered" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
           Period Covered <span class="text-gray-500">(for this report)</span>
         </label>
 

@@ -1,5 +1,5 @@
 <template>
-  <div class="rounded border bg-white min-h-[50px] p-2" :class="{
+  <div class="rounded border bg-white min-h-[50px] p-2 dark:bg-black-900 dark:border-gray-600" :class="{
     'opacity-80': taskPriority.has_catch_up,
     'handle cursor-grab active:cursor-grabbing': !taskPriority.has_catch_up
   }">
@@ -12,7 +12,7 @@
           <div v-if="task.type == 'road-block'" class="mr-2" v-tippy="'Road Block'">
             <RoadBlockIcon class="warning relative" height="20" />
           </div>
-          <div class="cursor-pointer" @click="editTask">
+          <div class="cursor-pointer dark:text-white" @click="editTask">
             <div v-if="task.title">{{ task.title }}</div>
             <div v-else class="text-white">Untitled Task</div>
           </div>

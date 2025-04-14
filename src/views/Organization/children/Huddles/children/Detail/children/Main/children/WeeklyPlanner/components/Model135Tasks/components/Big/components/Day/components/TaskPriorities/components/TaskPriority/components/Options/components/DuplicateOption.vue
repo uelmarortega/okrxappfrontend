@@ -1,5 +1,5 @@
 <template>
-  <list-group-item @click="duplicate" :disabled="form.busy">
+  <list-group-item @click="duplicate" :disabled="form.busy" class="dark:hover:!bg-gray-700">
     <template #prefix>
       <Fa :icon="['fal', 'clone']"></Fa>
     </template>

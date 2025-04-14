@@ -1,35 +1,35 @@
 <template>
     <Modal ref="modal">
-        <div class="w-[500px] pb-3 modal-content bg-white rounded">
+        <div class="w-[500px] pb-3 modal-content bg-white rounded dark:bg-black-700">
             <div class="p-4 flex w-full ">
-                <div class="w-full text-[17px] font-semibold">Move Team</div>
+                <div class="w-full text-[17px] font-semibold dark:text-white">Move Team</div>
                 <div class="w-[20px] flex justify-end">
                     <Fa :icon="['fal', 'times']" @click="hide"/>
                 </div>
             </div>
-            <div class="px-4 text-sm text-gray-600">
+            <div class="px-4 text-sm text-gray-600 dark:text-black-400">
                 <span>Update the teams hierarchy by moving the nodes.</span>
             </div>
             <div class="px-4 py-2 text-sm text-gray-600">
-                <div v-if="siblings.length > 1" class="cursor-pointer flex h-[80px] items-center px-8 hover:bg-gray-200 hover:rounded-md" @click="clipForReordering">
+                <div v-if="siblings.length > 1" class="cursor-pointer flex h-[80px] items-center px-8 hover:bg-gray-200 dark:hover:bg-gray-700 hover:rounded-md" @click="clipForReordering">
                     <div class="h-full flex"><img width="40" src="@/assets/images/goalcanvas/icon-reconnect-team.svg" /></div>
                     <div class="ml-3">
-                        <div class="text-[16px] font-semibold">Reorder Vertically</div>
-                        <span class="italic text-sm">Move the team, to either up or down, from it's current position.</span>
+                        <div class="text-[16px] font-semibold dark:text-white">Reorder Vertically</div>
+                        <span class="italic text-sm dark:text-black-400">Move the team, to either up or down, from it's current position.</span>
                     </div>
                 </div>
-                <div class="cursor-pointer flex h-[80px] items-center px-8 hover:bg-gray-200 hover:rounded-md" @click="clipForReconnect">
+                <div class="cursor-pointer flex h-[80px] items-center px-8 hover:bg-gray-200 dark:hover:bg-gray-700 hover:rounded-md" @click="clipForReconnect">
                     <div class="h-full flex"><img width="40" src="@/assets/images/goalcanvas/icon-move-to-another-parent.svg" /></div>
                     <div class="ml-3">
-                        <div class="text-[16px] font-semibold">Reconnect Team</div>
-                        <span class="italic text-sm">Reconnect to another Parent Team.</span>
+                        <div class="text-[16px] font-semibold dark:text-white">Reconnect Team</div>
+                        <span class="italic text-sm dark:text-black-400">Reconnect to another Parent Team.</span>
                     </div>
                 </div>
-                <div v-if="selectedHuddle.parent_id" class="cursor-pointer flex h-[80px] items-center px-8 hover:bg-gray-200 hover:rounded-md" @click="orphan">
+                <div v-if="selectedHuddle.parent_id" class="cursor-pointer flex h-[80px] items-center px-8 hover:bg-gray-200 dark:hover:bg-gray-700 hover:rounded-md" @click="orphan">
                     <div class="h-full flex"><img width="40" src="@/assets/images/goalcanvas/icon-orphan.svg" /></div>
                     <div class="ml-3">
-                        <div class="text-[16px] font-semibold">Orphan Team</div>
-                        <span class="italic text-sm">This team will no longer be connected to a parent team, <br>which will place it among the top level teams in the canvas.</span>
+                        <div class="text-[16px] font-semibold dark:text-white">Orphan Team</div>
+                        <span class="italic text-sm dark:text-black-400">This team will no longer be connected to a parent team, <br>which will place it among the top level teams in the canvas.</span>
                     </div>
                 </div>
             </div>
@@ -93,14 +93,8 @@ function orphan(){
     icon: 'warning',
     showCancelButton: true,
     confirmButtonColor: '#df4740',
-    cancelButtonColor: '#e8e8e8',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Confirm',
-    cancelButtonText: "<p style='color:#555; font-weight: bold;'> Cancel </p>",
-    customClass: {
-      actions: 'my-actions',
-      cancelButton: 'order-1 right-gap',
-      confirmButton: 'order-2'
-    }
   }).then((result) => {
     if (result.isConfirmed) {
         const form = ref<Form>(

@@ -11,7 +11,7 @@
 
       <template #content>
         <list-group>
-          <list-group-item v-for="option in options" :key="option.value" @click="selectPriority(option.value)">
+          <list-group-item v-for="option in options" :key="option.value" @click="selectPriority(option.value)" class="dark:bg-black-600">
             <template #prefix>
               <img class="mr-2" :src="`/src/assets${option.img}`" alt="" />
             </template>

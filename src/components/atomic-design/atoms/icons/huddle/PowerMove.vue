@@ -13,12 +13,6 @@
   }
 }
 
-.dark {
-  path {
-    fill: #1d1d1d;
-  }
-}
-
 .warning {
   path {
     fill: #ff8a3c;
@@ -33,7 +27,7 @@
 
 .primary {
   path {
-    fill: #1560f6;
+    fill: #4D11F6;
   }
 }
 </style>

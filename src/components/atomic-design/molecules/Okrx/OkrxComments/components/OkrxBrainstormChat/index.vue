@@ -1,6 +1,6 @@
 <template>
-      <div class="flex flex-col w-full h-[84vh] bg-white rounded">
-        <div class="border-b p-3">
+      <div class="flex flex-col w-full h-[84vh] bg-white dark:bg-black-700 rounded">
+        <div class="border-b dark:border-b-gray-600 p-3">
           <OkrxPreview :okrx="okrx"/>
         </div>
         <div class="grow">

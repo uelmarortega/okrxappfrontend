@@ -41,9 +41,9 @@ function parseStatus(status: any) {
   white-space: nowrap;
 
   &.__completed {
-    color: #1560f6;
-    border: 1px solid #1560f6;
-    background-color: #1560f633;
+    color: #4D11F6;
+    border: 1px solid #4D11F6;
+    background-color: #4d11f62e;
   }
 
   &.__on-schedule {
@@ -74,6 +74,12 @@ function parseStatus(status: any) {
     color: #ffa953;
     border: 1px solid #ffa953;
     background-color: #ffa9535f;
+  }
+
+  .dark &.__pending {
+    color: #9ca3af;
+    border: 1px solid #4b5563;
+    background-color: #1f2937;
   }
 }
 </style>

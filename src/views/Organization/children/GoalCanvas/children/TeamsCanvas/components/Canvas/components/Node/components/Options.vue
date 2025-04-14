@@ -4,28 +4,28 @@
         <div class="options-list absolute left-[80%] top-0">
             <div class="item mb-1">
                 <transition name="expand">
-                    <button v-if="showBtn1" @click="editModal.show()" type="button" class="border shadow-sm flex items-center justify-center text-blue-600 w-6 h-6 bg-white rounded-full">
+                    <button v-if="showBtn1" @click="editModal.show()" type="button" class="border shadow-sm flex items-center justify-center text-indigo-600 w-6 h-6 bg-white rounded-full dark:bg-black-700 dark:border-gray-600">
                         <Fa :icon="['fal', 'pen-to-square']" class="text-[10px]"/>
                     </button>
                 </transition>
             </div>
             <div class="item mb-1">
                 <transition name="expand">
-                    <button v-if="showBtn2" @click="addModalComp.show()" type="button" class="border shadow-sm flex items-center justify-center text-green-400 w-6 h-6 bg-white rounded-full">
+                    <button v-if="showBtn2" @click="addModalComp.show()" type="button" class="border shadow-sm flex items-center justify-center text-green-400 w-6 h-6 bg-white rounded-full dark:bg-black-700 dark:border-gray-600">
                         <Fa :icon="['fal', 'plus']" class="text-[10px]"/>
                     </button>
                 </transition>
             </div>
             <div class="item mb-1">
                 <transition name="expand">
-                    <button v-if="showBtn3" @click="moveModal.show()"  type="button" class="border shadow-sm flex items-center justify-center text-amber-400 w-6 h-6 bg-white rounded-full">
+                    <button v-if="showBtn3" @click="moveModal.show()"  type="button" class="border shadow-sm flex items-center justify-center text-amber-400 w-6 h-6 bg-white rounded-full dark:bg-black-700 dark:border-gray-600">
                         <Fa :icon="['fal', 'arrows-up-down-left-right']" class="text-[10px]"/>
                     </button>
                 </transition>
             </div>
             <div class="item mb-1">
                 <transition name="expand">
-                    <button v-if="showBtn4" @click="deleteModal.show()"  type="button" class="border shadow-sm flex items-center justify-center text-red-400 w-6 h-6 bg-white rounded-full">
+                    <button v-if="showBtn4" @click="deleteModal.show()"  type="button" class="border shadow-sm flex items-center justify-center text-red-400 w-6 h-6 bg-white rounded-full dark:bg-black-700 dark:border-gray-600">
                         <Fa :icon="['fal', 'trash-alt']" class="text-[10px]"/>
                     </button>
                 </transition>

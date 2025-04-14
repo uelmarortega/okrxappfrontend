@@ -1,14 +1,14 @@
 <template>
   <div>
     <Accordion title="WIN:WIN Agreements">
-      <div class="space-y-2 bg-white rounded" :class="{ 'pb-4': !nextWinWinReport }">
+      <div class="space-y-2 bg-white rounded dark:bg-black-700" :class="{ 'pb-4': !nextWinWinReport }">
         <div class="p-3" v-if="isLoading">
           <LoaderPlaceholder />
         </div>
         <div v-else>
           <WinWinAgreements v-if="nextWinWinReport" :next-win-win-report="nextWinWinReport"
             :current_member="current_member" class="py-4" />
-          <div v-else class="bg-[#ffe7e6] text-white rounded-md p-4 mt-3">
+          <div v-else class="bg-[#ffe7e6] text-white rounded-md p-4 mt-3 dark:text-black-400">
             <div class="flex">
               <h6 class="text-base text-danger">No upcoming WIN:WIN Agreements</h6>
             </div>

@@ -2,14 +2,15 @@
   <div>
     <Dropdown dontCloseOnContentClick align="right" width="[350px]">
       <template #trigger>
-        <Button class="rounded-md py-[0.4rem]" color="light" size="xs" @click="loadClient">
+        <Button class="rounded-md py-[0.4rem] dark:!bg-black-600 dark:border-gray-600 dark:focus:ring-0" color="light"
+          size="xs" @click="loadClient">
           <span class="text-[12px]"> Filter by Client </span><span class="text-[12px]" v-if="selectedClient">: {{
-          selectedClient }}</span></Button>
+            selectedClient }}</span></Button>
       </template>
 
       <template #content>
         <div class="w-[350px]">
-          <div class="font-regular p-3">Select Client</div>
+          <div class="font-regular p-3 dark:text-black-400">Select Client</div>
 
           <!-- Search input field -->
           <div class="relative mr-3 pl-3 pb-1" v-if="!selectedClient">
@@ -23,19 +24,19 @@
           </div>
 
           <!-- selected section -->
-          <div class="border p-2 mr-1 ml-1 pl-3 flex" v-if="selectedClient">
-            <p class="truncate w-[200px]">{{ selectedClient }}</p>
+          <div class="border p-2 mr-1 ml-1 pl-3 flex dark:border-gray-600" v-if="selectedClient">
+            <p class="truncate w-[200px] dark:text-white">{{ selectedClient }}</p>
 
             <button type="button" class="absolute right-[0px] ml-auto px-3 hover:text-red-500" @click="unselect">
-              <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" />
+              <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer dark:text-black-400" />
             </button>
           </div>
 
           <InfiniteScroll v-if="loaded && !selectedClient" :store="organizationStore()" :query="{ search: searchInput }"
-            identifier-field="organization_id" class="max-h-[350px] bg-white border-t">
+            identifier-field="organization_id" class="max-h-[350px] bg-white border-t dark:border-t-gray-600 dark:bg-black-600">
             <template v-slot:body="item">
               <!-- Filter clients based on search input -->
-              <div class="cursor-pointer px-3 py-1 hover:bg-gray-200 text-ellipsis whitespace-nowrap overflow-hidden"
+              <div class="cursor-pointer px-3 py-1 hover:bg-gray-200 text-ellipsis whitespace-nowrap overflow-hidden dark:text-black-400 dark:hover:bg-black-700"
                 v-tippy="{ content: `${item.name}`, placement: 'left' }" @click="selectClient(item)">
                 {{ item.name }}
               </div>

@@ -1,7 +1,7 @@
 <template>
   <div>
     <Accordion title="Attendances">
-      <div class="space-y-2 bg-white rounded">
+      <div class="space-y-2 bg-white rounded dark:bg-black-700">
         <div class="w-full">
           <AttendanceModule :current_member="current_member" :attendances="attendances" :isLoading="isLoading"
             @view="filterView" class="py-4" />

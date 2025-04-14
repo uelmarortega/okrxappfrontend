@@ -3,59 +3,68 @@
     <Table v-if="!noData" ref="table" :query="urlQuery" :ajaxUrl="'one_on_ones'" identifierField="one_on_one_id"
       @initialLoaded="handleWhenLoaded">
       <template v-slot:header>
-        <tr class="bg-gray-50 text-center th:border-r">
-          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+        <tr class="bg-gray-50 text-center th:border-r dark:bg-black-700 dark:text-black-400">
+          <th
+            class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
             Client Name
           </th>
-          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+          <th
+            class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
             Room Name
           </th>
-          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Leader</th>
-          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Member</th>
-          <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+          <th
+            class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
+            Leader</th>
+          <th
+            class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
+            Member</th>
+          <th style="width: 170px"
+            class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
             Frequency
           </th>
-          <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
-            Time
+          <th style="width: 170px"
+            class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
+            Time Slot
           </th>
-          <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center font-bold text-base">
+          <th style="width: 170px"
+            class="px-4 py-2 text-gray-700 text-center font-bold text-base dark:text-black-400 dark:border-r-gray-700">
             Statistic
           </th>
         </tr>
       </template>
       <template v-slot:body="row">
-        <td class="border-r border-b text-base py-2 px-4"
-          :class="row.one_on_one_id == oneOnOne?.one_on_one_id ? 'bg-blue-50' : ''" @click="handleClicked(row)">
+        <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700"
+          :class="row.one_on_one_id == oneOnOne?.one_on_one_id ? 'bg-blue-50 dark:bg-black-800' : ''" @click="handleClicked(row)">
           <ClientName :oneOnOne="row" />
         </td>
-        <td class="border-r border-b text-base py-2 px-4"
-          :class="row.one_on_one_id == oneOnOne?.one_on_one_id ? 'bg-blue-50' : ''" @click="handleClicked(row)">
-          <router-link class="text-primary"
-            :to="{ name: 'one_on_one.main', params: { one_on_one_id: row.one_on_one_id } }">
-            {{ row.name }}
-          </router-link>
+        <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700"
+          :class="row.one_on_one_id == oneOnOne?.one_on_one_id ? 'bg-blue-50 dark:bg-black-800' : ''" @click="handleClicked(row)">
+          <router-link class="text-primary dark:text-white"
+          :to="{ name: 'one_on_one.overview', params: { one_on_one_id: row.one_on_one_id } }">
+          {{ row.name }}
+        </router-link>
         </td>
-        <td class="border-r border-b text-base py-2 px-4"
-          :class="row.one_on_one_id == oneOnOne?.one_on_one_id ? 'bg-blue-50' : ''" @click="handleClicked(row)">
+        <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700"
+          :class="row.one_on_one_id == oneOnOne?.one_on_one_id ? 'bg-blue-50 dark:bg-black-800' : ''" @click="handleClicked(row)">
           <OneOnOneParticipants :oneOnOne="row" :role="'leader'" />
         </td>
-        <td class="border-r border-b text-base py-2 px-4"
-          :class="row.one_on_one_id == oneOnOne?.one_on_one_id ? 'bg-blue-50' : ''" @click="handleClicked(row)">
+        <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700"
+          :class="row.one_on_one_id == oneOnOne?.one_on_one_id ? 'bg-blue-50 dark:bg-black-800' : ''" @click="handleClicked(row)">
           <OneOnOneParticipants :oneOnOne="row" :role="'member'" />
         </td>
-        <td class="border-r border-b text-base py-2 px-4"
-          :class="row.one_on_one_id == oneOnOne?.one_on_one_id ? 'bg-blue-50' : ''" @click="handleClicked(row)">
+        <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700"
+          :class="row.one_on_one_id == oneOnOne?.one_on_one_id ? 'bg-blue-50 dark:bg-black-800' : ''" @click="handleClicked(row)">
           <Frequency isDefaultWeekly :oneOnOne="row" />
         </td>
-        <td class="border-r border-b text-base text-center py-2 px-4"
-          :class="row.one_on_one_id == oneOnOne?.one_on_one_id ? 'bg-blue-50' : ''" @click="handleClicked(row)">
+        <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700"
+          :class="row.one_on_one_id == oneOnOne?.one_on_one_id ? 'bg-blue-50 dark:bg-black-800' : ''" @click="handleClicked(row)">
           <p class="whitespace-nowrap" v-if="row.schedule">
             <TimeSchedule :time="row.schedule" class="ml-1" />
           </p>
         </td>
-        <td class=" border-b text-base py-2 px-4 text-center"
-          :class="row.one_on_one_id == oneOnOne?.one_on_one_id ? 'bg-blue-50' : ''" @click="handleClicked(row)">
-          <Fa v-tippy="'View Details'" class="text-primary" :icon="['fal', 'arrow-up-right-from-square']" />
+        <td class="border-b text-base py-2 px-4 text-center dark:border-b-gray-700 dark:border-r-gray-700"
+          :class="row.one_on_one_id == oneOnOne?.one_on_one_id ? 'bg-blue-50 dark:bg-black-800' : ''" @click="handleClicked(row)">
+          <Fa v-tippy="'View Details'" class="text-primary dark:text-black-400 dark:hover:text-white" :icon="['fal', 'arrow-up-right-from-square']" />
         </td>
       </template>
     </Table>

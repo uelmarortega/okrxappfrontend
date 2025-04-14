@@ -156,6 +156,8 @@ import {
   faArrowRightToLine,
   faArrowLeftToLine,
   faTrophy,
+  faSunBright,
+  faMoon,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -562,6 +564,8 @@ library.add(
   faArrowLeftToLine,
   faArrowLeftToLineSolid,
   faTrophy,
+  faSunBright,
+  faMoon,
 )
 
 export default {

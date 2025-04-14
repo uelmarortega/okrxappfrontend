@@ -1,8 +1,8 @@
 <template>
-  <div class="flex mt-6 p-4 bg-gray-100/90 rounded border border-gray-300 items-center">
+  <div class="flex mt-6 p-4 bg-gray-100/90 rounded border border-gray-300 items-center dark:bg-black-800 dark:border-gray-600">
     <div class="grow">
-      <div class="text-lg">Retired Scoreboard</div>
-      <p class="text-gray-500 text-base">Retired Date: {{ format(parseISO(okrx.retired_at), 'PPpp') }}</p>
+      <div class="text-lg dark:text-white">Retired Scoreboard</div>
+      <p class="text-gray-500 text-base dark:text-black-400">Retired Date: {{ format(parseISO(okrx.retired_at), 'PPpp') }}</p>
     </div>
     <div>
       <Button outlined @click="restore" size="sm" variant="warning">Restore Scoreboard</Button>

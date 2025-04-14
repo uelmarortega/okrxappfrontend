@@ -1,5 +1,5 @@
 <template>
-    <div class="relative">
+    <div class="relative dark:bg-black-800 dark:text-white">
       <div class="absolute top-[50%] translate-y-[-50%] left-[7px]">
         <ObjectiveIcon v-tippy="'Objective'" />
       </div>

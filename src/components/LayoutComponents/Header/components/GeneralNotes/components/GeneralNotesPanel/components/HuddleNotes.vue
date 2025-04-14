@@ -1,9 +1,9 @@
 <template>
-  <div class="text-sm flex border-0 text-left px-3 py-1">
+  <div class="text-sm flex border-0 text-left px-3 py-1 dark:text-black-400">
     <div class="border note-huddle">
       <div class="flex justify-between">
         <div class="flex items-center">
-          <span class="muted mr-1">Daily Huddle</span>
+          <span class="muted mr-1 dark:text-white">Daily Huddle</span>
           <span class="text-xs muted mr-2 capitalize px-1 rounded bg-blue-300">{{ note.privacy }}</span>
         </div>
         <div class="flex">
@@ -14,7 +14,7 @@
           <div>
             <dropdown text="Bottom" placement="left">
               <template #trigger>
-                <span class="cursor-pointer px-1">
+                <span class="cursor-pointer px-1 dark:hover:text-white">
                   <Fa :icon="['fas', 'ellipsis-h']"></Fa>
                 </span>
               </template>
@@ -90,7 +90,7 @@ function goToHuddle(){
     border-radius: 5px;
     padding: 10px;
     border: 1px solid var(--primary);
-    background: #2d8fff42;
+    background: #4d11f62e;
 
     &:hover {
         box-shadow: -2px 0.125rem 0.25rem 0 rgba(58, 59, 69, 0.2) !important;

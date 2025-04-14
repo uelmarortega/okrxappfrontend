@@ -1,6 +1,6 @@
 <template>
   <button class="cursor-pointer max-w-16 relative text-sm flex items-center z-50 text-gray-700
-    bg-white gap-1 px-2 py-1 rounded-md shadow-sm shadow-gray-300" data-canny-changelog>
+    bg-white gap-1 px-2 py-1 rounded-md shadow-sm shadow-gray-300 dark:shadow-gray-600" data-canny-changelog>
     <img src="@/assets/logo/okrx-icon.svg">
     <span v-if="!isMinimized">v{{ version }}</span>
   </button>

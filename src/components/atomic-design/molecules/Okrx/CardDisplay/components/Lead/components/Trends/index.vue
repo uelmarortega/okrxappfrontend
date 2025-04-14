@@ -2,7 +2,7 @@
   <div class="flex items-center">
     <div @click="navigateLeft" class="cursor-pointer text-xs text-gray-400 hover:text-gray-800 mr-1"
       v-if="isLeftNavigationVisible">
-      <Fa :icon="['fal', 'chevron-circle-left']" />
+      <Fa :icon="['fal', 'chevron-circle-left']" class="dark:text-black-400 dark:hover:text-white" />
     </div>
     <div class="grid grid-flow-col auto-cols-auto gap-1 grow">
       <OkrxTrend v-for="trend in trends" :key="trend.okrx_waypoint_id" @click="$emit('selected', trend)" :okrx="okrx"
@@ -10,7 +10,7 @@
     </div>
     <div @click="navigateRight" class="cursor-pointer text-xs text-gray-400 hover:text-gray-800 ml-1"
       v-if="isRightNavigationVisible">
-      <Fa :icon="['fal', 'chevron-circle-right']" />
+      <Fa :icon="['fal', 'chevron-circle-right']" class="dark:text-black-400 dark:hover:text-white" />
     </div>
   </div>
 </template>

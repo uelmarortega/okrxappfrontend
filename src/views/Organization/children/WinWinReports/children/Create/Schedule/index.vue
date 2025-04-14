@@ -1,6 +1,6 @@
 <template>
   <div class="">
-    <h6 class="mb-4 font-normal text-gray-900">Scheduling</h6>
+    <h6 class="mb-4 font-normal text-gray-900 dark:text-white">Scheduling</h6>
     <div class="space-y-4">
       <div class="flex space-x-4">
         <RadioGroup
@@ -11,7 +11,7 @@
       </div>
 
       <div class="space-y-1" v-if="form.is_during_1on1">
-        <label for="1_1_session" class="text-[.875rem] text-gray-600 font-normal leading-normal">
+        <label for="1_1_session" class="text-[.875rem] text-gray-600 font-normal leading-normal dark:text-black-400">
           Select your 1:1 Session
         </label>
         <OneOnOneSearchSelect
@@ -30,7 +30,7 @@
 
       <div class="flex items-start space-x-6">
         <div class="space-y-1 w-[35%]">
-          <label for="review_date" class="text-[.875rem] text-gray-600 font-normal leading-normal">
+          <label for="review_date" class="text-[.875rem] text-gray-600 font-normal leading-normal dark:text-black-400">
             Review Date
           </label>
           <DatePicker
@@ -41,7 +41,7 @@
           />
         </div>
         <div class="space-y-1">
-          <label for="time_slot" class="text-[.875rem] text-gray-600 font-normal leading-normal">
+          <label for="time_slot" class="text-[.875rem] text-gray-600 font-normal leading-normal dark:text-black-400">
             Time Slot
           </label>
           <TimeSelect v-model:start-time="form.start_time" v-model:end-time="form.end_time" />
@@ -49,13 +49,13 @@
       </div>
 
       <div class="space-y-1">
-        <label for="send_reminders" class="text-[.875rem] text-gray-900 font-normal leading-normal">
+        <label for="send_reminders" class="text-[.875rem] text-gray-900 font-normal leading-normal dark:text-black-400">
           Send Reminders
         </label>
         <div class="w-1/2">
           <Select :form="form" field="days_reminder" :options="reminders" />
         </div>
-        <h6 class="text-gray-600 leading-normal">
+        <h6 class="text-gray-600 leading-normal dark:text-black-400">
           Within these days before the review, the WIN:WIN structure cannot be changed.
         </h6>
       </div>

@@ -1,8 +1,8 @@
 <template>
   <div>
-    <div class="w-full px-3 border-b pb-3">
+    <div class="w-full px-3 border-b pb-3 dark:border-b-gray-600">
       <DatePicker :form="form" field="session_date" :expanded="false" />
-      <div v-show="!isToday" class="text-gray-500 text-sm text-center cursor-pointer mt-1" @click="setToToday">
+      <div v-show="!isToday" class="text-gray-500 text-sm text-center cursor-pointer mt-1 dark:text-black-400" @click="setToToday">
         <Fa :icon="['fal', 'undo']" />
         return to current date
       </div>
@@ -12,9 +12,9 @@
       class="w-full max-h-[200px] top-full pt-2">
       <template v-slot:body="item">
         <!-- item -->
-        <div class="flex px-3 py-1 items-center hover:bg-gray-100 cursor-pointer" @click="select(item)">
+        <div class="flex px-3 py-1 items-center hover:bg-gray-100 cursor-pointer dark:hover:bg-black-800" @click="select(item)">
           <div class="flex items-center">
-            <div class="text-based" :class="item.status == 'missed' ? 'text-gray-500' : 'text-gray-800'"
+            <div class="text-based" :class="item.status == 'missed' ? 'text-gray-500 dark:text-black-400' : 'text-gray-800 dark:text-white'"
               v-tippy="item.status === 'missed' ? 'Missed' : (item.status === 'pending' ? 'Pending' : (item.status === 'in-progress' ? 'In Progress' : 'Conducted'))">
               <Fa :icon="['fal', 'calendar']" class="mr-1" /> {{ formattedDate(item) }}
             </div>

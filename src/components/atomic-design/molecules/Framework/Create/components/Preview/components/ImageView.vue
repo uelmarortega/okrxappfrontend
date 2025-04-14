@@ -1,5 +1,5 @@
 <template>
-  <img class="relative h-full w-full object-scale-down bg-gray-500/50 p-3" :src="dataURL">
+  <img class="relative h-full w-full object-scale-down bg-gray-100 p-3 dark:bg-black-800/50" :src="dataURL">
 </template>
 <script setup lang="ts">
 import { ref, watch, type PropType } from 'vue';

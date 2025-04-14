@@ -29,7 +29,7 @@
           <template v-slot:footer>
             <div v-if="tasks.length == 0">
               <div class="p-3">
-                <div class="border border-dashed border-gray-500  p-3 rounded">
+                <div class="border border-dashed border-gray-500  p-3 rounded dark:border-gray-600 dark:text-black-400">
                   No task available
                 </div>
               </div>

@@ -7,10 +7,10 @@
       <template #default="{ close }">
         <div class="w-[300px]">
           <div class="flex items-center p-2">
-            <h6 class="mb-0 font-semibold text-ellipsis overflow-hidden whitespace-nowrap">
+            <h6 class="mb-0 font-semibold text-ellipsis overflow-hidden whitespace-nowrap dark:text-white">
               {{ schedule.title }}
             </h6>
-            <div class="ml-auto flex">
+            <div class="ml-auto flex dark:text-black-400">
               <router-link :to="link"
                 class="p-2">
                 <Fa :icon="['fal', 'pen']" />

@@ -10,11 +10,11 @@
       </div>
       <div class="my-3 flex" v-if="form.frequency == 'daily'">
         <Toggle v-model="form.enable_lower_upper_limits" />
-        <div>
+        <div class="dark:text-black-400">
           Set XFactor Lower and Upper Limit
           <Fa
             v-tippy="'Lower and Upper Limits is a special for daily XFactor.'"
-            class="text-primary"
+            class="text-primary dark:text-black-400"
             :icon="['fa', 'info-circle']"
           />
         </div>

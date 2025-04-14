@@ -1,13 +1,13 @@
 <template>
   <div>
-    <div class="text-lg mb-3">Media Devices</div>
+    <div class="text-lg mb-3 dark:text-black-400">Media Devices</div>
 
     <div class="mb-3">
-      <div class="text-gray-500 mb-2">Camera</div>
+      <div class="text-gray-500 mb-2 dark:text-black-400">Camera</div>
       <Select @change="handChangeCamera" v-model="camera" :options="cameras" size="sm" />
     </div>
     <div class="mb-3">
-      <div class="text-gray-500 mb-2">Microphone</div>
+      <div class="text-gray-500 mb-2 dark:text-black-400">Microphone</div>
       <Select
         @change="handChangeMicrophone"
         v-model="microphone"
@@ -16,7 +16,7 @@
       />
     </div>
     <div class="mb-3">
-      <div class="text-gray-500 mb-2">Speakers</div>
+      <div class="text-gray-500 mb-2 dark:text-black-400">Speakers</div>
       <Select @change="handChangeSpeaker" v-model="speaker" :options="speakers" size="sm" />
     </div>
   </div>

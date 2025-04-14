@@ -1,5 +1,5 @@
 <template>
-  <div class="text-sm cursor-default" :id="tooltipId" v-tippy="{ content: tooltipContent }">
+  <div class="text-sm cursor-default dark:text-white" :id="tooltipId" v-tippy="{ content: tooltipContent }">
     <Fa :icon="['fal', 'calendar']" class="inline-block mr-2" />
     <span v-if="huddle?.task_frequency === 'daily'">
       {{ useDateFormatter().formatDate(taskPriority.priority_date, 'MMMM dd') + `${dueDateTimeFormatter ? `,

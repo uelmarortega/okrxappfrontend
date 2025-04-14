@@ -1,6 +1,6 @@
 <template>
   <div v-if="okrx.status == 'active'" class="flex">
-    <div class="p-2 border-r space-y-3">
+    <div class="p-2 border-r space-y-3 dark:border-gray-600">
       <KeyResultIcon v-tippy="'Key Result'" />
       <CumulativeAverageIcon class="ml-0.5" v-if="okrx.progress_type === 'cumulative'" v-tippy="'This goal is a Cumulative Average'" />
     </div>

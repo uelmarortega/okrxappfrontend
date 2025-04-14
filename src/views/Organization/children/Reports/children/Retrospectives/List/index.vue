@@ -2,7 +2,7 @@
   <div class="h-full">
     <div class="p-3 page-report">
       <div class="flex items-center mb-4 relative z-2">
-        <h5 class="page-title mr-3 flex mt-1">
+        <h5 class="page-title mr-3 flex mt-1  dark:text-white">
           Retrospectives Overview
         </h5>
       </div>
@@ -21,13 +21,13 @@
 
       <div class="pt-0">
         <div class="flex mb-2 items-center mb-3">
-          <h6 class="font-regular">Retrospectives</h6>
+          <h6 class="font-regular dark:text-black-400">Retrospectives</h6>
           <div class="relative flex ml-2">
             <Input v-model="query.search"
               class="text-sm border border-gray-300 rounded-md py-2 px-3 focus:ring focus:ring-blue-300 focus:border-blue-300 pr-7"
               placeholder="Search retrospectives" :debounce="500" style="width: 300px" />
             <div class="absolute inset-y-0 right-2 flex items-center">
-              <Fa :icon="['fal', 'search']" class="text-gray-600" />
+              <Fa :icon="['fal', 'search']" class="text-gray-600 dark:text-black-400" />
             </div>
           </div>
 
@@ -38,9 +38,10 @@
             <ButtonGroup v-model="query.role" :options="roleOptions" size="sm" class="mr-3" />
             <Select @update:model-value="handleSort" :options="sortFilter" size="sm" hasAppended />
             <div class="input-group-append">
-              <Button color="light" class="rounded-none rounded-r-md py-[0.45rem]" @click="switchOrder">
-                {{ query.order_direction }}
-              </Button>
+              <Button color="light" class="rounded-none rounded-r-md py-[0.5rem] dark:!bg-black-600 dark:focus:ring-0"
+                @click="switchOrder" size="xs">{{
+                  query.order_direction
+                }}</Button>
             </div>
 
             <!-- <div v-tippy="'print table'" @click="print">
@@ -55,66 +56,66 @@
             identifierField="win_win_report_id" @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded"
             :tableClass="'reports-table'" id="printableTable">
             <template v-slot:header>
-              <tr class="bg-gray-50 text-center th:border-r">
-                <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+              <tr class="bg-gray-50 text-center th:border-r dark:bg-black-700 dark:text-black-400">
+                <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
                   Status
                 </th>
-                <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+                <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
                   Schedule
                 </th>
-                <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base whitespace-nowrap">
+                <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base whitespace-nowrap dark:text-black-400 dark:border-r-gray-700">
                   Leader/facilitators</th>
-                <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base whitespace-nowrap">
+                <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base whitespace-nowrap dark:text-black-400 dark:border-r-gray-700">
                   Members
                 </th>
-                <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+                <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
                   Board Name
                 </th>
-                <th class="px-4 py-2 text-gray-700 text-center font-bold text-base">
+                <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
                   Average Time Display
                 </th>
-                <th class="px-4 py-2 text-gray-700 text-center font-bold text-base">
+                <th class="px-4 py-2 text-gray-700 text-center font-bold text-base dark:text-black-400 dark:border-r-gray-700">
                   Action
                 </th>
               </tr>
             </template>
 
             <template v-slot:body="row">
-              <td class="border-r border-b text-base py-2 px-4" @click="toggleView(row)">
+              <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700" @click="toggleView(row)">
                 <Status :retrospective="row" :schedule="row.schedule" />
               </td>
-              <td class="border-r border-b text-base py-2 px-4" @click="toggleView(row)">
+              <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700" @click="toggleView(row)">
                 <p class="whitespace-nowrap flex" v-if="row.schedule">
                   {{ useDateFormatter().formatDate(row.schedule.start_date) }}
                 </p>
               </td>
-              <td class="border-r border-b text-base py-2 px-4" @click="toggleView(row)">
+              <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700" @click="toggleView(row)">
                 <MemberListView :members="row.retrospective_facilitators" :moduleType="'retrospective'" />
               </td>
-              <td class="border-r border-b text-base py-2 px-4" @click="toggleView(row)">
+              <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700" @click="toggleView(row)">
                 <MemberListView :members="row.retrospective_users" :moduleType="'retrospective'" />
               </td>
-              <td class="border-r border-b text-base py-2 px-4" @click="toggleView(row)">
+              <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700" @click="toggleView(row)">
                 <div class="flex items-center">
                   <img :src="retroImage(row)" class="retro-format-image" />
                   <div class="ml-3 mr-auto">
-                    <p class="mb-0 text-primary">{{ row.name }}</p>
-                    <p v-if="row.retrospective_format" class="mb-0 text-gray-500">
+                    <p class="mb-0 text-primary dark:text-white">{{ row.name }}</p>
+                    <p v-if="row.retrospective_format" class="mb-0 text-gray-500 dark:text-black-400">
                       {{ row.retrospective_format.name }}
                     </p>
                   </div>
                 </div>
               </td>
-              <td class="border-r border-b text-base text-center py-2 px-4" @click="toggleView(row)">
+              <td class="border-r border-b text-base text-center py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700" @click="toggleView(row)">
                 {{ sessionDurationCalculation(row.average_session_duration) }}
               </td>
-              <td class="border-r border-b text-base text-center py-2 px-4" @click="toggleView(row)">
+              <td class="border-r border-b text-base text-center py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700" @click="toggleView(row)">
                 <Action :retrospective="row" @removed="reload" />
               </td>
             </template>
           </Table>
           <div v-else class="grow mb-20 flex flex-col justify-center items-center">
-            <p class="text-center text-lg font-semibold">No Retrospectives available.</p>
+            <p class="text-center text-lg font-semibold dark:text-black-400">No Retrospectives available.</p>
           </div>
         </div>
 
@@ -423,8 +424,8 @@ onMounted(() => {
 
 <style lang="scss" scoped>
 .retro-format-image {
-  width: 60px;
-  height: 60px;
+  width: 40px;
+  height: 40px;
   border-radius: 0.35rem;
   object-fit: cover;
 }

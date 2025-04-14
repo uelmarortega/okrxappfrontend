@@ -18,7 +18,7 @@
             <Fa :icon="['fal', 'close']" />
           </div>
         </div>
-        <div v-else>
+        <div v-else class="dark:text-black-400">
           No scoreboard match found
         </div>
       </div>

@@ -1,7 +1,7 @@
 <template>
-  <div class="w-full h-full bg-white rounded border flex flex-col" :class="{ 'absolute': !isExport }">
-    <div class="border-b p-3">
-      <div class="font-semibold text-lg">WIN:WIN Agreements History</div>
+  <div class="w-full h-full bg-white rounded border flex flex-col dark:bg-black-700 dark:border-gray-600" :class="{ 'absolute': !isExport }">
+    <div class="border-b p-3 dark:border-b-gray-600">
+      <div class="font-semibold text-lg dark:text-white">WIN:WIN Agreements History</div>
     </div>
 
     <div class="relative grow">

@@ -1,8 +1,8 @@
 <template>
   <div class="flex flex-col">
-    <div class="border-b p-3 font-semibold flex items-center">
-      <ChatGptIcon class="success dark mr-2" isActive width="20" />
-      <div>
+    <div class="border-b p-3 flex items-center dark:border-b-gray-600">
+      <ChatGptIcon class="success mr-2 white" width="20" />
+      <div class="dark:text-white">
         Chat GPT Suggestions
       </div>
       <div class="ml-auto" v-if="view === 'x-factor'" @click="cancelXFactorGeneration">

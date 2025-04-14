@@ -8,22 +8,22 @@
         </div>
     </div>
     <div class="w-full h-full">
-      <div class="border-b flex p-3">
-      <img class="mr-2" src="@/assets/images/goal_canvas/dark.svg"/>
-      <span>OKRX Templates</span>
-      </div>
-      <div class="p-3 border-b flex items-center">
-          <Fa :icon="['fal', 'filter']" class="text-[11px] px-3 py-2  bg-white border rounded mr-2" @click="treeView = !treeView" />
-          <div class="relative flex w-full">
-          <Input v-model="search"
-              class="text-sm border border-gray-300 rounded-md py-2 px-3 focus:ring focus:ring-blue-300 focus:border-blue-300 pr-7"
-              placeholder="Search OKRx Template" :debounce="500" style="width: 100%" />
-          <div class="absolute inset-y-0 right-2 flex items-center">
-              <Fa :icon="['fal', 'search']" class="text-gray-600" />
+        <div class="border-b flex p-3 dark:border-b-gray-600 items-center">
+            <Templates class="white mr-2" :width="15" />
+            <span class="dark:text-white">OKRX Templates</span>
+        </div>
+      <div class="p-3 border-b flex items-center dark:border-b-gray-600">
+            <Fa :icon="['fal', 'filter']" class="text-[11px] px-3 py-[0.6rem]  bg-white border rounded mr-2 dark:bg-black-600 dark:border-gray-600 dark:text-white" @click="treeView = !treeView" />
+            <div class="relative flex w-full">
+            <Input v-model="search"
+                class="text-sm border border-gray-300 rounded-md py-2 px-3 focus:ring focus:ring-blue-300 focus:border-blue-300 pr-7 dark:border-gray-600"
+                placeholder="Search OKRx Template" :debounce="500" style="width: 100%" />
+            <div class="absolute inset-y-0 right-2 flex items-center">
+                <Fa :icon="['fal', 'search']" class="text-gray-600" />
+            </div>
           </div>
-          </div>
       </div>
-      <div class="text-[11px] mt-3 px-3 text-slate-400">
+      <div class="text-[11px] mt-3 px-3 text-slate-400 dark:text-black-400">
               Expand items and drag OKRX to the left.
       </div>
       <div class="modal-content">
@@ -44,10 +44,9 @@ import Input from '@/components/atomic-design/atoms/Input.vue'
 //relative components
 import TreeView from './components/Treeview/index.vue'
 import OkrxTemplate from './components/OkrxTemplate/index.vue'
+  import Templates from '@/components/atomic-design/atoms/icons/macro/Templates.vue'
 
 const search = ref('')
-
-
 
 const treeView = ref(false)
 

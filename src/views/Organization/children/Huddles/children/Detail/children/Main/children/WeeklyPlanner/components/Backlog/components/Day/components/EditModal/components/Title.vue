@@ -1,5 +1,5 @@
 <template>
-  <input @change="submit" ref="input" class="w-full text-lg focus:ring-2 p-3 rounded focus:ring-blue-300 outline-none border" v-model="form.title">
+  <input @change="submit" ref="input" class="w-full text-lg focus:ring-2 p-3 rounded focus:ring-blue-300 outline-none border dark:bg-black-600 dark:border-gray-600 dark:text-white dark:focus:ring-0" v-model="form.title">
 </template>
 <script setup lang="ts">
 // npm dependencies

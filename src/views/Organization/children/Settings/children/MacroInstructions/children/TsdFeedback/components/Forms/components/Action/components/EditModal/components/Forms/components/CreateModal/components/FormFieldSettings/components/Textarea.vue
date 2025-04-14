@@ -1,19 +1,19 @@
 <template>
   <div>
     <div class="mb-3">
-      <div class="mb-1">Input Label</div>
+      <div class="mb-1 dark:text-black-400">Input Label</div>
       <FormTextarea @change="update" :form="form" field="label" />
     </div>
     <div class="mb-3">
-      <div class="mb-1">Description</div>
+      <div class="mb-1 dark:text-black-400">Description</div>
       <FormTextarea @change="update" :form="form" field="description" />
     </div>
     <div class="mb-3">
-      <div class="mb-1">Placeholder</div>
+      <div class="mb-1 dark:text-black-400">Placeholder</div>
       <FormInput @change="update" :form="form" field="placeholder" />
     </div>
     <div class="mb-3 flex">
-      <div>Set as required</div>
+      <div class="dark:text-black-400">Set as required</div>
       <div class="ml-auto">
         <Toggle @change="update" v-model="form.is_required" />
       </div>

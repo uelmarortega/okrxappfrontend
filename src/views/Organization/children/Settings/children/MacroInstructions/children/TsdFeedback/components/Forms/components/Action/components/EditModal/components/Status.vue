@@ -1,5 +1,5 @@
 <template>
-  <div class="flex items-center">
+  <div class="flex items-center dark:text-black-400">
     <Toggle @change="handleChange" v-model="isPublished" />
 
     <div>
@@ -40,8 +40,8 @@ function handleChange() {
     text: isPublished.value ? 'Publish Template' : 'Draft Template',
     icon: 'warning',
     showCancelButton: true,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
+    confirmButtonColor: '#4D11F6',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Yes, remove it!',
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading(),

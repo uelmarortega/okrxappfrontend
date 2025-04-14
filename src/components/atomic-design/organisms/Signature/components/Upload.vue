@@ -1,7 +1,7 @@
 <template>
-  <div class="mb-3 border border-gray-200 rounded  items-center p-2 bg-light text-center">
+  <div class="mb-3 border border-gray-200 rounded  items-center p-2 bg-light text-center dark:bg-black-800 dark:border-gray-600">
     <div v-if="!previewUrl && authSignature?.type != 'upload' && !currentUploaded">
-      <div class="text-gray-500 mt-1">
+      <div class="text-gray-500 mt-1 dark:text-black-400">
         Note: Better to upload image with white/transparent background
       </div>
 
@@ -13,7 +13,7 @@
       </div>
     </div>
 
-    <div class="p-2 bg-light rounded text-center preview-container"
+    <div class="p-2 bg-light rounded text-center preview-container dark:bg-black-600"
       v-else-if="currentUploaded || authSignature?.signature">
       <!-- NOT UPLOADED YET -->
       <div class="flex justify-center">

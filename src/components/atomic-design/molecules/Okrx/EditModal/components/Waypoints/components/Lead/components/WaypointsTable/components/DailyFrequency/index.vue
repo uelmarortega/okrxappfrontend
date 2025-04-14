@@ -1,13 +1,13 @@
 <template>
   <div class="relative">
-    <div ref="waypoints-table" class="waypoints-table rounded border">
+    <div ref="waypoints-table" class="waypoints-table rounded border dark:border-gray-600 dark:bg-black-900">
       <thead>
-        <tr class="rounded-t bg-gray-100">
-          <td class="border-b border-r">Waypoint</td>
-          <td class="border-b border-r">Start</td>
-          <td class="border-b border-r">End</td>
+        <tr class="rounded-t bg-gray-100 dark:bg-black-700 dark:text-black-400">
+          <td class="border-b border-r dark:border-r-gray-700 dark:border-b-gray-700">Waypoint</td>
+          <td class="border-b border-r dark:border-r-gray-700 dark:border-b-gray-700">Start</td>
+          <td class="border-b border-r dark:border-r-gray-700 dark:border-b-gray-700">End</td>
           <td
-            class="border-b w-[60px]"
+            class="border-b w-[60px] dark:border-b-gray-700"
             :title="day.full_label"
             v-for="day in useWeek().weekDays"
             :key="day.value"
@@ -74,7 +74,7 @@ function handleUpdated(data: OkrxWaypoint) {
   tbody {
     tr:last-child {
       td {
-        border-b: none !important;
+        border-bottom: none !important;
       }
     }
   }

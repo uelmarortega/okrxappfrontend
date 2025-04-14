@@ -1,27 +1,27 @@
 <template>
   <div class="mx-auto max-w-[800px] py-6">
-    <div class="font-semibold mb-4">Describe your Xfactor</div>
+    <div class="font-semibold mb-4 dark:text-black-400">Describe your Xfactor</div>
 
     <div class="mb-3">
-      <div class="text text-gray-700 mb-2">Short Name</div>
+      <div class="text text-gray-700 mb-2 dark:text-black-400">Short Name</div>
       <FormInput size="sm" :form="form" field="xfactor_statement" />
     </div>
     <div class="mb-3">
-      <div class="text text-gray-700 mb-2">
+      <div class="text text-gray-700 mb-2 dark:text-black-400">
         Xfactors are used to measure things you can directly influence.
-        <Fa class="text-primary" :icon="['fal', 'info-circle']" />
+        <Fa class="text-primary dark:text-white" :icon="['fal', 'info-circle']" />
       </div>
 
       <LineInput :form="form" field="action" placeholder="Verb (e.g. deliver)" />
       <div class="flex items-center">
-        <div class="border-r relative">
+        <div class="border-r dark:border-r-gray-600 relative">
           <LineInput :form="form" field="target_value" :inputClass="`!${targetValueInputLeftPadding}`"
             placeholder="Quantity (e.g. 5)" />
 
           <div v-if="form.frequency != null" class="absolute top-[17px]">
             <Dropdown align="left">
               <template #trigger>
-                <div class="text-sm px-1 rounded bg-gray-100 cursor-pointer">
+                <div class="text-sm px-1 rounded bg-gray-100 cursor-pointer dark:bg-black-800 dark:text-white">
                   {{ operatorLabel?.name }}
                 </div>
               </template>
@@ -36,7 +36,7 @@
             </Dropdown>
           </div>
         </div>
-        <div class="px-3 flex border-b grow py-1 border-b-gray-300">
+        <div class="px-3 flex border-b grow py-1 border-b-gray-300 dark:border-gray-600">
           <div v-for="measurement_type in measurementTypes" :key="measurement_type.value" class="mr-4">
             <Radio v-model="form.measurement_type" :label="measurement_type.text" :value="measurement_type.value" />
           </div>
@@ -50,8 +50,8 @@
       <tr>
         <td class="align-top" width="200px">
           <div class="py-2">
-            <div>Consistency</div>
-            <div class="text-xs text-muted pr-3">(When to reset goal)</div>
+            <div class="dark:text-black-400">Consistency</div>
+            <div class="text-xs text-muted pr-3 dark:text-black-400">(When to reset goal)</div>
           </div>
         </td>
         <td>
@@ -60,7 +60,7 @@
       </tr>
       <tr>
         <td class="align-top pt-3">
-          <span class="text-nowrap mr-4"> Start Date </span>
+          <span class="text-nowrap mr-4 dark:text-black-400"> Start Date </span>
         </td>
         <td class="align-top">
           <div class="py-2">
@@ -70,7 +70,7 @@
       </tr>
       <tr>
         <td class="align-top pt-3">
-          <span class="text-nowrap mr-4"> End Date </span>
+          <span class="text-nowrap mr-4 dark:text-black-400"> End Date </span>
         </td>
         <td class="align-top">
           <div class="py-2">
@@ -82,7 +82,7 @@
 
     <div class="mt-3 text-right">
       <Button :disabled="form.busy || okrx.status === Status.Retired" @click="submit" size="md" variant="primary">
-        <Spinner v-if="form.busy" class="inline-block mr-2" />
+        <Spinner color="purple" v-if="form.busy" class="inline-block mr-2" />
         Save
       </Button>
     </div>
