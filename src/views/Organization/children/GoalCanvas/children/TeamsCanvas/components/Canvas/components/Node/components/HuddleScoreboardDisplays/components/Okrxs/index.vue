@@ -27,20 +27,15 @@
 // npm dependencies
 import { computed, watch, type PropType, ref, nextTick } from 'vue'
 import { startOfYear, endOfYear, endOfMonth, format, parseISO } from 'date-fns'
-
 // store
 import { okrxStore } from '@/stores/okrx/okrx'
 import { goalCanvasStore } from '@/stores/huddle/goal_canvas'
-
-
 // relative components
 import CardDisplay from './components/CardDisplay/index.vue'
 import ScoreboardDisplay from '@/views/Organization/children/GoalCanvas/children/TeamsCanvas/components/Canvas/components/Node/components/HuddleScoreboardDisplays/components/ScoreboardModalOkrx.vue'
 
 //type
 import type { Okrx } from '@/types/Okrx/Okrx'
-
-
 const props = defineProps({
   okrxableId: {
     type: Number,
@@ -55,7 +50,6 @@ const props = defineProps({
     required: false
   },
 })
-
 // state
 const isLoading = ref(false)
 const display = ref(null)
@@ -67,7 +61,6 @@ const selectedQuarter = computed(() => {
 const selectedYear = computed(() => {
   return goalCanvasStore().selectedYear
 })
-
 const quarterStart = computed(() => {
   if(!selectedQuarter.value) {
       return startOfYear(new Date(selectedYear.value, 0, 1))
@@ -80,7 +73,6 @@ const quarterEnd = computed(() => {
    }
     return endOfMonth(new Date(selectedYear.value, (selectedQuarter.value * 3) - 1, 1))
 })
-
 const okrxs = computed(() =>
   okrxStore()
     .entries.filter((entry: Okrx) => {
@@ -89,7 +81,6 @@ const okrxs = computed(() =>
         entry.type === 'okr' && 
         (quarterStart.value.getTime() <= parseISO(entry.start_date).getTime()   && quarterEnd.value.getTime()  >= parseISO(entry.start_date).getTime() ||
       quarterStart.value.getTime() >= parseISO(entry.start_date).getTime() && parseISO(entry.end_date).getTime() >= quarterStart.value.getTime())
-
       return match
     }).map((okrx: Okrx) => {
       const xFactors = okrxStore()
@@ -108,20 +99,16 @@ const okrxs = computed(() =>
     })
     .sort((a: any, b: any) => a.order - b.order)
 )
-
 const scoreboardsCount = computed(() => {
   let scoreboard_count = 0
-
   okrxs.value.map((okrx: any) => {
     scoreboard_count++
     if (okrx.children) {
       scoreboard_count += okrx.children.length
     }
   })
-
   return scoreboard_count
 })
-
 const displayableOkrx = computed(() => {
       let totalCount = 0;
       return okrxs.value.filter((okrx) => {
@@ -138,15 +125,10 @@ const displayableOkrx = computed(() => {
         return false;
       });
     });
-
-
-
 console.log(displayableOkrx.value)
-
 function openAll() {
   scoreboardModal.value!.show()
 }
-
 function fetch() {
   isLoading.value = true
   okrxStore()
@@ -164,7 +146,6 @@ function fetch() {
       use_fetch_history: true
     })
     .then(() => {
-
       isLoading.value = false
       nextTick(() => {
          /* @ts-ignore */
@@ -176,7 +157,6 @@ function fetch() {
       })
     })
 }
-
 watch(
   () => [selectedQuarter.value, selectedYear.value],
   async () => {

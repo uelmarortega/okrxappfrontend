@@ -62,9 +62,9 @@ import useUserSelector from '@/composables/utils/Session/useUserSelector'
 
 // store
 import { userStore } from '@/stores/user'
-import { authStore } from '@/stores/auth'
 import { userLeaveStore } from '@/stores/user_leave'
-import { useThemeStore } from '@/stores/theme/theme';
+import { useThemeStore } from '@/stores/theme/theme'
+import { authStore } from '@/stores/auth'
 
 // types
 import type { HuddleUser } from '@/types/Huddle/HuddleUser'

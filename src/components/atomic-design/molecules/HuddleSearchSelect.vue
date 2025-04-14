@@ -6,7 +6,7 @@
           <div class="relative">
             <Input ref="huddleSearchInput" v-model="searchInput"
               class="text-sm border border-gray-300 pr-[25px] pl-3 py-2"
-              :class="[hasAppended ? 'rounded-l-none rounded-r-md' : 'rounded', inputClass]" placeholder="Select Huddle"
+              :class="[hasAppended ? 'rounded-l-none rounded-r-md' : 'rounded', inputClass]" :placeholder="placeholder"
               :debounce="700" />
 
             <button v-if="selected && !notClearable" type="button"

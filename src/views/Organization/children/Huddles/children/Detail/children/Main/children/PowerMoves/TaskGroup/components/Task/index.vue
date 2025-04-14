@@ -57,14 +57,20 @@
         </template>
       </Dropdown>
     </div>
+    <!-- using the task object due to similarity of in taskpriority -->
+    <!-- @vue-ignore -->
+    <EditModal ref="editModal" :task-priority="task" />
   </div>
 </template>
 
 <script setup lang="ts">
 // npm dependencies
-import { computed } from 'vue'
+import { ref, computed, type PropType } from 'vue'
 import { ListGroup, ListGroupItem } from 'flowbite-vue'
 import Swal from 'sweetalert2'
+
+// types
+import type { Task } from '@/types/Task/Task';
 
 // store
 import { powerMoveStore } from '@/stores/power_moves/power_move'
@@ -78,14 +84,15 @@ import Dropdown from '@/components/atomic-design/atoms/Dropdown.vue'
 
 // relative components
 import PowerMove from './components/PowerMove/index.vue'
+import EditModal from '../../../../TaskPriorities/components/135Model/components/Group/components/TaskPriority/components/EditModal.vue'
 
 const props = defineProps({
   task: {
-    type: Object,
+    type: Object as PropType<Task>,
     required: true
   },
 })
-
+const editModal = ref<InstanceType<typeof EditModal>>()
 const powerMoves = computed(() =>
   powerMoveStore().entries.filter((i: any) => i.task_id === props.task.task_id)
 )
@@ -95,7 +102,7 @@ const user = computed(() =>
 )
 
 function edit() {
-
+  editModal.value?.show()
 }
 
 function remove() {

@@ -8,7 +8,7 @@
         <div v-if="currentHuddleUser" class="pt-2">
           <TaskGroup class="mb-3" v-for="status in statuses" :key="status.status" :user-id="currentHuddleUser.user_id"
             :not-paginated="status.not_paginated" :status="status.status" :label="status.label"
-            :huddleUser="currentHuddleUser" />
+            :can-create="status.can_create" :huddleUser="currentHuddleUser" />
         </div>
       </div>
     </PerfectScrollbar>
@@ -48,7 +48,7 @@ const statuses = computed(() => {
     { status: 'this-week', label: 'This Week', not_paginated: true, can_create: true },
     { status: 'in-progress', label: 'In Progress', not_paginated: true, can_create: true },
     { status: 'for-review', label: 'For Review', not_paginated: true },
-    { status: 'done', label: 'Done' },
+    { status: 'done', label: 'Done', },
     { status: 'completed', label: 'Completed' },
   ]
 })

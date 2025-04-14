@@ -23,7 +23,6 @@ import { type PropType, ref, computed, onMounted } from 'vue'
 // related components
 import OkrxBrainstormChatList from './components/OkrxBrainstormChatList/index.vue'
 import OkrxBrainstormChat from './components/OkrxBrainstormChat/index.vue'
-
 //store
 import { okrxStore } from '@/stores/okrx/okrx'
 //type

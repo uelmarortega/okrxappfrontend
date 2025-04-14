@@ -13,7 +13,7 @@
       </button> -->
       <button
         class="text-gray-600 cursor-pointer border-none outline-none hover:text-indigo-500 mx-2 dark:hover:text-white dark:text-black-400"
-        @click="openFeedbackWidget" v-tippy="'Feedback'">
+        @click="openFeedbackWidget" v-tippy="{ content: 'Share Feedback', placement: 'bottom' }">
         <Fa :icon="['fal', 'comment-alt-smile']" />
       </button>
       <div class="mx-2">
