@@ -2,7 +2,7 @@
     <div ref="okrxMacroIcons" class="flex w-full items-center justify-center">
         <div>
             <div class="p-2 cursor-pointer" @click="handleChange('template')" v-tippy="{ content: 'Templates', placement: 'left' }">
-                <Templates :is-active="route.query.sub === 'template'" :class="route.query.sub === 'template' ? 'primary white' : 'gray'" width="20" />
+                <Templates :is-active="route.query.sub === 'template'" :class="route.query.sub === 'template' ? 'primary white' : 'gray'" :width="20" />
             </div>
             <div class="p-2 cursor-pointer" @click="handleChange('comment')" v-tippy="{ content: 'OKRx Comments', placement: 'left' }">
                 <Fa :icon="['fas', 'comment']" class="text-lg"
