@@ -6,7 +6,7 @@
         <h1 class="font-weight-normal text-5xl">{{ useDateFormatter().formatDate(reviewDate, 'dd') }}</h1>
         <p class="text-[16px]">{{ useDateFormatter().formatDate(reviewDate, 'LLL yyyy') }}</p>
       </div>
-      <div class="border-l px-4">
+      <div class="border-l px-4 dark:border-l-gray-600">
         <p class="text-md font-semibold">{{ nextWinWinReport.name }}</p>
         <p>{{ useDateFormatter().formatDate(reviewDate, 'hh:mm a') }}</p>
         <div class="flex" v-if="facilitator">

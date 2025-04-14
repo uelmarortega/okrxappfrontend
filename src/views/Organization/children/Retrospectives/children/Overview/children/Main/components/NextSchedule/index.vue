@@ -10,7 +10,7 @@
           <h1 class="font-weight-normal text-5xl">{{ reviewDay }}</h1>
           <p class="text-[16px]">{{ reviewMonthYear }}</p>
         </div>
-        <div class="flex flex-col justify-center border-l px-4">
+        <div class="flex flex-col justify-center border-l px-4 dark:border-l-gray-600">
           <p class="text-md font-semibold">{{ retrospective.name }}</p>
           <p class="whitespace-nowrap" v-if="schedule">
             <TimeSchedule :time="schedule" />

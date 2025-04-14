@@ -1,10 +1,10 @@
 <template>
   <div v-if="currentDate">
     <div class="flex p-3">
-      <div class="font-medium" v-if="isPrevious">Previous Day <span v-if="isToday" class="text-success">(Today)</span>
+      <div class="font-medium dark:text-white" v-if="isPrevious">Previous Day <span v-if="isToday" class="text-success">(Today)</span>
       </div>
-      <div class="font-medium" v-else>Selected Date <span v-if="isToday" class="text-success">(Today)</span> </div>
-      <div class="ml-auto font-medium" v-if="!isPrevious">
+      <div class="font-medium dark:text-white" v-else>Selected Date <span v-if="isToday" class="text-success">(Today)</span> </div>
+      <div class="ml-auto font-medium dark:text-white" v-if="!isPrevious">
         {{ useDateFormatter().formatDate(currentDate) }}
       </div>
       <DatePicker class="ml-auto font-medium" v-else v-model="currentDate" @update:modelValue="fetch" />

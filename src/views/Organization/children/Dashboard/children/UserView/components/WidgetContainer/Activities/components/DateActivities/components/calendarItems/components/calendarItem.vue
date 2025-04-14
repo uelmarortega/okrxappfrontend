@@ -3,7 +3,7 @@
     <!-- @vue-ignore -->
     <Popover :referenceProps="{ class: 'grow flex-col flex' }" :schedule="schedule" :date="date">
       <div class="flex">
-        <div class="w-[25%] p-2 border-r">
+        <div class="w-[25%] p-2 border-r dark:border-r-gray-600">
           <div class="text-primary font-medium flex items-center dark:text-white">
             {{ formattedDate }}
             <div class="ml-auto">
