@@ -1,15 +1,15 @@
 <template>
   <CheckBox :modelValue="getCheckboxModel(okrx.okrx_id)"
     @update:model-value="updateCheckboxModel(okrx.okrx_id, $event)">
-    <div class="w-full pl-7">
+    <div class="w-full pl-7 dark:bg-black-700">
 
-      <div class="relative xfactor bg-white border border-gray-300 rounded">
+      <div class="relative xfactor bg-white border border-gray-300 rounded dark:bg-black-700 dark:border-gray-600">
         <div class="absolute top-[50%] translate-y-[-50%] left-2">
           <XFactorIcon v-tippy="'XFactor'" />
         </div>
         <XFactorStatement :okrx="okrx" :paddingRight="paddingRight" />
 
-        <div class="options bg-white pl-2.5 absolute right-[10px] top-[50%] translate-y-[-50%] z-10">
+        <div class="options pl-2.5 absolute right-[10px] top-[50%] translate-y-[-50%] z-10">
           <div class="flex space-x-3">
             <Converter :okrx="okrx" v-if="showConvertButton" />
             <Comments :okrx="okrx" />
@@ -17,7 +17,7 @@
           </div>
         </div>
       </div>
-      <CardDisplay class="border-l border-b border-gray-300" v-if="okrx.status == 'active'" :okrx="okrx"
+      <CardDisplay class="border-l border-b border-gray-300 dark:border-l-gray-600 dark:border-b-gray-600" v-if="okrx.status == 'active'" :okrx="okrx"
         @fullNameClicked="options?.editOkrx('status')" />
 
     </div>

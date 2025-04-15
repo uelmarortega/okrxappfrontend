@@ -3,7 +3,7 @@
     <!-- @vue-ignore -->
     <CheckBox :modelValue="getCheckboxModel(okrx.okrx_id)"
       @update:model-value="updateCheckboxModel(okrx.okrx_id, $event)">
-      <div class=" bg-white border border-gray-300 rounded">
+      <div class=" bg-white border border-gray-300 rounded dark:bg-black-600 dark:border-gray-600">
 
         <ObjectiveStatement ref="objectiveStatement" @showKeyResult="focusOnKeyResult" @showXFactor="showXFactors"
           :okrx="okrx" :okrxDisplay="okrxDisplay"

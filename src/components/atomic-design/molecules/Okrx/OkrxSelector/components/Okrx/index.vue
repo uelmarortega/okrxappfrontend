@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="dark:bg-black-700">
     <!-- default component selector -->
     <Radio v-model="form.okrx_id" name="okrx_id" :value="okrx.okrx_id" v-if="!checkboxType">
       <div class="bg-white rounded border border-gray-300 w-full dark:bg-black-600 dark:border-gray-600">
