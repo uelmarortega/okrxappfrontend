@@ -54,6 +54,10 @@
         <WinWinAgreementIcon class="absolute top-[50%] translate-y-[-50%]" :width="15" />
         <span class="ml-[24px]">WIN:WIN History</span>
       </Switch>
+      <Switch v-model="filterExport.clientReport" class="my-1">
+        <WinWinReportIcon class="absolute top-[50%] translate-y-[-50%]" :width="15" />
+        <span class="ml-[24px]">WIN:WIN Report</span>
+      </Switch>
     </div>
     <div class="border-t mt-3"></div>
     <div class="mt-3">
@@ -93,6 +97,7 @@ import TsdFeedback from '@/components/atomic-design/atoms/icons/macro/TsdFeedbac
 import RetroStatisticInActive from '@/components/atomic-design/atoms/icons/retrospective/statistic-inactive.vue'
 import OneOnOneStatisticInActive from '@/components/atomic-design/atoms/icons/oneOnOne/statistic-inactive.vue'
 import WinWinAgreementIcon from '@/components/atomic-design/atoms/icons/winWinReport/WinWinAgreementIcon.vue'
+import WinWinReportIcon from '@/components/atomic-design/atoms/icons/winWinReport/WinWinReportIcon.vue';
 
 const props = defineProps({
   winWinReport: {
@@ -115,6 +120,7 @@ interface FilterExport {
   retroStat: boolean;
   oneOnOneStat: boolean;
   winWin: boolean;
+  clientReport: boolean;
 }
 
 const filterExport = ref<FilterExport>({
@@ -126,6 +132,7 @@ const filterExport = ref<FilterExport>({
   retroStat: false,
   oneOnOneStat: false,
   winWin: true,
+  clientReport: false,
 });
 
 // const anyFilterTrue = computed(() => {
