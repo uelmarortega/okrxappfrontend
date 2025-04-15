@@ -26,7 +26,7 @@
           <button @click="$emit('cancel')" type="button" class="mr-2 p-1 text-sm border rounded text-gray-500 font-semibold dark:text-white">
             Cancel
           </button>
-          <button :disabled="!form.title || form.busy" class="p-1 text-sm border rounded text-white bg-success font-semibold inline-flex dark:border-success">
+          <button :disabled="!form.title || form.busy" :class="{'bg-success/20' : !form.title || form.busy}" class="p-1 text-sm border rounded text-white bg-success font-semibold inline-flex dark:border-success">
             <Spinner color="purple" v-if="form.busy" class="mr-2" />
             Create
           </button>

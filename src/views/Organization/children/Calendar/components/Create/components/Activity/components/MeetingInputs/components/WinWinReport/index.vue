@@ -42,9 +42,7 @@
           class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
           Employment Start Date
         </label>
-
-        <FormInput :form="form" field="employment_date" type="date"
-          class="bg-white bg-white border-gray-300 text-gray-900 text-base rounded-[0.35rem]" />
+        <DatePicker id="employment_date" :form="form" field="employment_date" :format="'MM/dd/yyyy'" :placeholder="'mm/dd/yyyy'" isFormInput/>
       </div>
     </div>
 
@@ -55,10 +53,8 @@
         </label>
 
         <div class="flex">
-          <FormInput :form="form" field="period_start_date" type="date"
-            class="w-[50%] bg-white bg-white border-gray-300 text-gray-900 text-base rounded-[0.35rem] mr-4" />
-          <FormInput :form="form" field="period_end_date" type="date"
-            class="w-[50%] bg-white bg-white border-gray-300 text-gray-900 text-base rounded-[0.35rem] mr-2" />
+          <DatePicker id="period_start_date" :form="form" field="period_start_date" :format="'MM/dd/yyyy'" :placeholder="'mm/dd/yyyy'" class="mr-4 w-[50%]" isFormInput/>
+          <DatePicker id="period_end_date" :form="form" field="period_end_date" :format="'MM/dd/yyyy'" :placeholder="'mm/dd/yyyy'" class="mr-2 w-[50%]" isFormInput/>
         </div>
       </div>
     </div>
@@ -71,6 +67,7 @@
 // common components
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import SearchSelect from '@/components/atomic-design/molecules/User/SearchSelect.vue'
+import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
 
 // relative components
 import DateTime from '../../../../../DateTime/index.vue'

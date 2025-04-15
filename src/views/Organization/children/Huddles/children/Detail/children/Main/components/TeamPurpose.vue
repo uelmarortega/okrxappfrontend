@@ -36,7 +36,7 @@
           </div>
           <div v-if="isEditing" class="flex mt-5 p-3 border-t dark:border-t-gray-600">
             <div class="ml-auto">
-              <button :disabled="form.busy" class="mr-5" @click="isEditing = false">Cancel</button>
+              <button :disabled="form.busy" class="mr-5 dark:text-black-400" @click="isEditing = false">Cancel</button>
               <Button :disabled="form.busy" @click="submit" variant="primary">
                 <Spinner color="purple" class="inline-block mr-2" v-if="form.busy" />
                 Save

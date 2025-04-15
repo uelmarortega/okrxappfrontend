@@ -36,11 +36,9 @@
             Leave Date
           </label>
           <div class="flex items-center space-x-2">
-            <FormInput :form="form" field="start_date" type="date"
-              class="w-full bg-white border-gray-300 text-gray-900 text-base rounded-[0.35rem]" />
+            <DatePicker id="start_date" :form="form" field="start_date" :format="'MM/dd/yyyy'" :placeholder="'mm/dd/yyyy'" class="w-full" isFormInput/>
             <Fa :icon="['fal', 'arrow-right']" class="dark:text-black-400"/>
-            <FormInput :form="form" field="end_date" type="date"
-              class="w-full bg-white border-gray-300 text-gray-900 text-base rounded-[0.35rem]" />
+            <DatePicker id="end_date" :form="form" field="end_date" :format="'MM/dd/yyyy'" :placeholder="'mm/dd/yyyy'" class="w-full" isFormInput/>
           </div>
         </div>
 
@@ -58,7 +56,7 @@
 import Modal from '@/components/atomic-design/molecules/Modal.vue'
 import Select from '@/components/atomic-design/atoms/Select.vue'
 import FormTextarea from '@/components/atomic-design/molecules/FormTextarea.vue';
-import FormInput from '@/components/atomic-design/molecules/FormInput.vue';
+import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
 
 //store
 import { userLeaveStore } from '@/stores/user_leave';

@@ -30,11 +30,9 @@
               </label>
 
               <div class="flex items-center">
-                <FormInput :form="form" field="start_date" type="date"
-                  class="w-[50%] bg-white border-gray-300 text-gray-900 text-base rounded-[0.35rem] mr-4" />
+                <DatePicker id="start_date" :form="form" field="start_date" :format="'MM/dd/yyyy'" :placeholder="'mm/dd/yyyy'" class="mr-4 w-[50%]" isFormInput/>
                 <span class="dark:text-black-400">to</span>
-                <FormInput :form="form" field="end_date" type="date"
-                  class="w-[50%] bg-white border-gray-300 text-gray-900 text-base rounded-[0.35rem] ml-4" />
+                <DatePicker id="end_date" :form="form" field="end_date" :format="'MM/dd/yyyy'" :placeholder="'mm/dd/yyyy'" class="ml-4 w-[50%]" isFormInput/>
               </div>
             </div>
           </div>
@@ -112,6 +110,7 @@ import type { Huddle } from '@/types/Huddle/Huddle'
 import Select from '@/components/atomic-design/atoms/Select.vue'
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import Modal from '@/components/atomic-design/molecules/Modal.vue'
+import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
 
 // relative components
 import WaypointsTable from './components/WaypointsTable/index.vue'

@@ -18,7 +18,7 @@
       </div>
     </div>
     <div class="frequency-column p-2">
-      <span v-if="task.frequency">{{ task.frequency }}</span>
+      <span class="dark:text-black-400" v-if="task.frequency">{{ task.frequency }}</span>
       <span class="text-muted dark:text-black-400" v-else>No Frequency</span>
     </div>
     <div class="assignee-column p-2">

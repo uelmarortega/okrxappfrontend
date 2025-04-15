@@ -1,21 +1,21 @@
 <template>
   <Modal ref="modal">
-    <div class="w-[500px] bg-white rounded">
-      <div class="flex items-center border-b px-4 py-4">
-        <p class="font-bold">
+    <div class="w-[500px] bg-white rounded dark:bg-black-700">
+      <div class="flex items-center border-b px-4 py-4 dark:border-b-gray-600">
+        <p class="font-bold dark:text-white">
           Edit Task Priority
         </p>
-        <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
+        <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer dark:text-black-400 dark:hover:text-white" @click="hide" />
       </div>
       <div class="relative p-4">
         <div>
-          <div class="text-[.875rem] leading-normal text-gray-600 font-normal mb-1">Task Tile</div>
+          <div class="text-[.875rem] leading-normal text-gray-600 font-normal mb-1 dark:text-black-400">Task Tile</div>
           <FormInput @enter="submit" inputClass="text-sm" :form="form" field="title" placeholder="Task Title" />
         </div>
       </div>
-      <div class="flex mt-5 p-3 border-t">
+      <div class="flex mt-5 p-3 border-t dark:border-t-gray-600">
         <div class="ml-auto">
-          <button class="mr-5" @click="hide">Cancel</button>
+          <button class="mr-5 dark:text-black-400" @click="hide">Cancel</button>
           <Button :disabled="form.busy" @click="submit" variant="primary">
             <div class="flex items-center">
               <Spinner color="purple" v-if="form.busy" class="mr-2" />

@@ -17,19 +17,19 @@
           <div class="text-sm text-gray-500 mb-2 dark:text-black-400">
             Review Date
           </div>
-          <DatePicker :form="localForm" field="start_date" />
+          <DatePicker :form="localForm" field="start_date" isFormInput/>
         </div>
         <div class="mb-3">
           <div class="text-sm text-gray-500 mb-2 dark:text-black-400">
             Period Start Date
           </div>
-          <DatePicker :form="localForm" field="period_start_date" />
+          <DatePicker :form="localForm" field="period_start_date" isFormInput/>
         </div>
         <div class="mb-3">
           <div class="text-sm text-gray-500 mb-2 dark:text-black-400">
             Period End Date
           </div>
-          <DatePicker :form="localForm" field="period_end_date" />
+          <DatePicker :form="localForm" field="period_end_date" isFormInput/>
         </div>
       </div>
 
