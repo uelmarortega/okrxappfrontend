@@ -3,7 +3,7 @@
     <div class="spinner-overlay" v-if="winWinReportStore().isExportPdfDownloaded">
       <Spinner color="purple" size="10" />
       <div>
-        <h2 class="text-lg font-medium ml-2">Exporting...</h2>
+        <h2 class="text-lg font-medium ml-2 dark:text-white">Exporting...</h2>
       </div>
     </div>
     <div class="export" v-if="anyFilterTrue" ref="previewContainer">
@@ -299,5 +299,10 @@ watch(() => winWinReportStore().isExportPdfDownloaded, (val) => {
   align-items: center;
   z-index: 9999;
   background-color: rgba(255, 255, 255, 0.878);
+}
+
+.dark .spinner-overlay {
+  background-color: #374151 !important;
+  opacity: 0.9 !important;
 }
 </style>

@@ -50,7 +50,7 @@
         <div v-if="oneOnOneStore().isExportPdfDownloaded" class="spinner-overlay flex flex-col items-center">
           <Spinner color="purple" size="10" />
           <div class="flex mt-2">
-            <h2 class="text-lg font-medium ml-2">Exporting...</h2>
+            <h2 class="text-lg font-medium ml-2 dark:text-white">Exporting...</h2>
           </div>
         </div>
 
@@ -436,5 +436,10 @@ watch(
   align-items: center;
   z-index: 9999;
   background-color: rgba(255, 255, 255, 0.878);
+}
+
+.dark .spinner-overlay {
+  background-color: #374151 !important;
+  opacity: 0.9 !important;
 }
 </style>

@@ -19,7 +19,7 @@
   <div class="spinner-overlay !z-20" v-if="savingLayout || savingWidgets">
     <Spinner color="purple" size="10" />
     <div>
-      <h2 class="text-lg font-medium ml-2">Saving...</h2>
+      <h2 class="text-lg font-medium ml-2 dark:text-white">Saving...</h2>
     </div>
   </div>
 
@@ -505,7 +505,12 @@ onMounted(() => {
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: rgb(255 255 255 / 70%);
+  background-color: rgba(255, 255, 255, 0.878);
   z-index: 10;
+}
+
+.dark .spinner-overlay {
+  background-color: #374151 !important;
+  opacity: 0.9 !important;
 }
 </style>
