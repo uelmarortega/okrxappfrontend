@@ -125,7 +125,9 @@ function disconnect(app: Apps) {
       axios.post(appUrl(app.logout_url))
         .then(() => {
           app.is_connected = false
-          toast.success(`Successfully disconnected to ${app.name}`)
+          toast.success(`Successfully disconnected to ${app.name}`, {
+            position: 'top-right',
+          })
           oauthProviderStore().entries = oauthProviderStore().entries.filter((entry: { provider: string; }) => entry.provider !== app.key)
         })
         .catch(() => {
@@ -188,7 +190,9 @@ function onMessage(e: { origin: string; data: { status: string; provider: string
       app.is_connected = true
     }
 
-    toast.success(`Successfully connected to ${name}`)
+    toast.success(`Successfully connected to ${name}`, {
+      position: 'top-right',
+    })
   } else {
     toast.error(`Unable to connect to ${name}`)
   }

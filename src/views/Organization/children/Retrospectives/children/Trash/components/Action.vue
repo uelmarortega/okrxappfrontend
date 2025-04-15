@@ -48,7 +48,9 @@ function restore() {
   }).then((result) => {
     if (result.isConfirmed) {
       router.push({ name: 'retrospective.introduction', params: { retrospective_id: props.retrospective.retrospective_id } })
-      toast.success('Retrospective restored successfully')
+      toast.success('Retrospective restored successfully', {
+        position: 'top-right',
+      })
     }
   })
 }

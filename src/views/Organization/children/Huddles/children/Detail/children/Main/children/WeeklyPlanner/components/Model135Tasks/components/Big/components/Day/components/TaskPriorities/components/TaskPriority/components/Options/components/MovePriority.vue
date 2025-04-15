@@ -104,12 +104,16 @@ function movePriority(priority: any) {
 
     taskPriorityStore().delete(props.taskPriority.task_priority_id, null, null, true)
 
-    toast.success('Task Priority moved to backlog')
+    toast.success('Task Priority moved to backlog', {
+      position: 'top-right',
+    })
   } else {
     taskPriorityStore().patch(props.taskPriority.task_priority_id, new Form({
       priority,
     }))
-    toast.success(`Task Priority moved to ${priority} task`)
+    toast.success(`Task Priority moved to ${priority} task`, {
+      position: 'top-right',
+    })
   }
 }
 </script>

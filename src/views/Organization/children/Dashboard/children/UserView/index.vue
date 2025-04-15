@@ -4,7 +4,7 @@
       <h6 class="text-gray-700 font-semibold mb-0 mr-2 dark:text-white">Dashboard</h6>
     </div>
     <div class="ml-auto flex items-center">
-      <Button class="rounded-md py-[0.4rem] mr-1 dark:bg-black-600" color="light" size="xs" v-if="!isDefaultLayout"
+      <Button class="rounded-md py-[0.4rem] mr-1 dark:!bg-black-600" color="light" size="xs" v-if="!isDefaultLayout"
         @click="setToDefault">
         <span class="cursor-pointer text-[12px]">
           <Fa :icon="['fal', 'undo']" class="fa-lg cursor-pointer" />
@@ -19,7 +19,7 @@
   <div class="spinner-overlay !z-20" v-if="savingLayout || savingWidgets">
     <Spinner color="purple" size="10" />
     <div>
-      <h2 class="text-lg font-medium ml-2">Saving...</h2>
+      <h2 class="text-lg font-medium ml-2 dark:text-white">Saving...</h2>
     </div>
   </div>
 
@@ -439,7 +439,9 @@ function setToDefault() {
       isDeletingLayout.value = true
       setTimeout(() => {
         isDeletingLayout.value = false
-        toast.success('Your dashboard layout and widgets has been successfully reset to default.')
+        toast.success('Your dashboard layout and widgets has been successfully reset to default.', {
+          position: 'top-right',
+        })
       }, 1000)
     }
   })
@@ -505,7 +507,12 @@ onMounted(() => {
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: rgb(255 255 255 / 70%);
+  background-color: rgba(255, 255, 255, 0.878);
   z-index: 10;
+}
+
+.dark .spinner-overlay {
+  background-color: #374151 !important;
+  opacity: 0.9 !important;
 }
 </style>

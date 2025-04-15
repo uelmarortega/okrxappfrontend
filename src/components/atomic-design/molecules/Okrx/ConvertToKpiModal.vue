@@ -101,7 +101,9 @@ function convert() {
   okrxStore().patch(props.okrx.okrx_id, form, null)
     .then((data: any) => {
       okrxStore().insert(data)
-      toast.success('Successfully convert scoreboard to KPI')
+      toast.success('Successfully convert scoreboard to KPI', {
+        position: 'top-right',
+      })
     })
     .catch(() => {
       toast.error('Failed to convert OKRx to KPI')

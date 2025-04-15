@@ -48,7 +48,9 @@ function restore() {
   }).then((result) => {
     if (result.isConfirmed) {
       router.push({ name: 'huddle.main', params: { huddle_id: props.huddle.huddle_id } })
-      toast.success('Huddle restored successfully')
+      toast.success('Huddle restored successfully', {
+        position: 'top-right',
+      })
     }
   })
 }

@@ -201,10 +201,14 @@ async function duplicateOkrx() {
   if (result.isConfirmed) {
     okrxStore().duplicate(props.okrx.okrx_id, result.value)
       .then(() => {
-        toast.success('Duplicate OKRx successfully')
+        toast.success('Duplicate OKRx successfully', {
+        position: 'top-right',
+      })
       })
       .catch(() => {
-        toast.error('Failed to duplicate OKRx')
+        toast.error('Failed to duplicate OKRx', {
+        position: 'top-right',
+      })
       })
   }
 }

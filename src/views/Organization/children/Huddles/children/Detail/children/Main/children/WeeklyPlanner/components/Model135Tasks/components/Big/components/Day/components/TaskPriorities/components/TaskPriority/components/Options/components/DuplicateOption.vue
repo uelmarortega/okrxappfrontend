@@ -51,6 +51,8 @@ async function duplicate() {
 
   await taskPriorityStore().post(form.value)
   emits('duplicate')
-  toast.success('Task duplicated')
+  toast.success('Task duplicated', {
+    position: 'top-right',
+  })
 }
 </script>

@@ -48,7 +48,9 @@ function restore() {
   }).then((result) => {
     if (result.isConfirmed) {
       router.push({ name: 'one_on_one.main', params: { one_on_one_id: props.oneOnOne.one_on_one_id } })
-      toast.success('1-on-1 Meetings restored successfully')
+      toast.success('1-on-1 Meetings restored successfully', {
+        position: 'top-right',
+      })
     }
   })
 }

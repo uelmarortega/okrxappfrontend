@@ -192,4 +192,9 @@ function goToPrevStep() {
   z-index: 9999;
   background-color: rgb(255 255 255 / 92%);
 }
+
+.dark .spinner-overlay {
+  background-color: #374151 !important;
+  opacity: 0.9 !important;
+}
 </style>

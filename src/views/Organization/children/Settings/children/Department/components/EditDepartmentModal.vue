@@ -87,10 +87,14 @@ function save() {
         hide()
         form.value.reset()
         emits('edited')
-        toast.success('Successfully edited a department')
+        toast.success('Successfully edited a department', {
+          position: 'top-right',
+        })
       })
       .catch(() => {
-        toast.error('Failed to edit a department')
+        toast.error('Failed to edit a department', {
+        position: 'top-right',
+      })
       })
   }
 }

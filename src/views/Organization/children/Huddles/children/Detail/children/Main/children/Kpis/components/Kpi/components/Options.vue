@@ -154,10 +154,14 @@ function duplicateKpi() {
     if (result.isConfirmed) {
       okrxStore().duplicate(props.kpi.okrx_id)
         .then(() => {
-          toast.success('Duplicate KPI successfully')
+          toast.success('Duplicate KPI successfully', {
+            position: 'top-right',
+          })
         })
         .catch(() => {
-          toast.error('Failed to duplicate KPI')
+          toast.error('Failed to duplicate KPI', {
+            position: 'top-right',
+          })
         })
     }
   })

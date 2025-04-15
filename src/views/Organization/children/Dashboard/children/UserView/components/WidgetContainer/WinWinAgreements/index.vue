@@ -8,7 +8,7 @@
         <div v-else>
           <WinWinAgreements v-if="nextWinWinReport" :next-win-win-report="nextWinWinReport"
             :current_member="current_member" class="py-4" />
-          <div v-else class="bg-[#ffe7e6] text-white rounded-md p-4 mt-3 dark:text-black-400">
+          <div v-else class="bg-[#ffe7e6] text-white rounded-md p-4 mt-3 dark:text-black-400 dark:bg-black-700">
             <div class="flex">
               <h6 class="text-base text-danger">No upcoming WIN:WIN Agreements</h6>
             </div>
