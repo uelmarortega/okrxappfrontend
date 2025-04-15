@@ -10,7 +10,7 @@
       <div v-if="!isLoading" class="grow">
         <div v-if="topWin && !isEditable" class="min-h-[200px]">
           <PerfectScrollbar id="calendar-scrollbar" class="w-full h-full flex flex-col !absolute">
-            <div v-html="form.win" class="px-3 py-2"></div>
+            <div v-html="form.win" class="px-3 py-2 dark:text-white"></div>
           </PerfectScrollbar>
         </div>
         <RichTextEditor ref="richTextEditor" v-else-if="topWin && isEditable" :debounce="1000" @change="handleUpdated"

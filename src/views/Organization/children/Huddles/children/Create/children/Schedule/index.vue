@@ -9,7 +9,7 @@
         <label for="start_date" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
           Start Date
         </label>
-        <DatePicker id="start_date" :form="form" field="start_date" :min-date="new Date()" />
+        <DatePicker id="start_date" :form="form" field="start_date" :min-date="new Date()" isFormInput/>
       </div>
 
       <div class="space-y-2">

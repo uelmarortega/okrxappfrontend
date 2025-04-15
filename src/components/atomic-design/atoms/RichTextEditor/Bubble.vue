@@ -7,36 +7,36 @@
     <bubble-menu :editor="editor" :tippy-options="{ duration: 100 }" v-if="editor">
       <div class="flex gap-x-5 border-gray-400 ml-2">
         <button
-          :class="{ '!text-primary': editor.isActive('bold') }"
-          class="text-white hover:text-gray-400"
+          :class="{ '!text-primary dark:text-white': editor.isActive('bold') }"
+          class="text-white hover:text-gray-400 dark:text-black-400 dark:hover:text-white"
           @click.prevent="editor.chain().focus().toggleBold().run()"
         >
           <Fa :icon="['fas', 'b']" />
         </button>
         <button
-          :class="{ '!text-primary': editor.isActive('italic') }"
-          class="text-white hover:text-gray-400"
+          :class="{ '!text-primary dark:text-white': editor.isActive('italic') }"
+          class="text-white hover:text-gray-400 dark:text-black-400 dark:hover:text-white"
           @click.prevent="editor.chain().focus().toggleItalic().run()"
         >
           <Fa :icon="['fas', 'italic']" />
         </button>
         <button
-          :class="{ '!text-primary': editor.isActive('underline') }"
-          class="text-white hover:text-gray-400"
+          :class="{ '!text-primary dark:text-white': editor.isActive('underline') }"
+          class="text-white hover:text-gray-400 dark:text-black-400 dark:hover:text-white"
           @click.prevent="editor.chain().focus().toggleUnderline().run()"
         >
           <Fa :icon="['fas', 'underline']" />
         </button>
         <button
-          :class="{ '!text-primary': editor.isActive('strike') }"
-          class="text-white hover:text-gray-400"
+          :class="{ '!text-primary dark:text-white': editor.isActive('strike') }"
+          class="text-white hover:text-gray-400 dark:text-black-400 dark:hover:text-white"
           @click.prevent="editor.chain().focus().toggleStrike().run()"
         >
           <Fa :icon="['fas', 'strikethrough']" />
         </button>
         <button
-          :class="{ '!text-primary': editor.isActive('code') }"
-          class="text-white hover:text-gray-400"
+          :class="{ '!text-primary dark:text-white': editor.isActive('code') }"
+          class="text-white hover:text-gray-400 dark:text-black-400 dark:hover:text-white"
           @click.prevent="editor.chain().focus().toggleCode().run()"
         >
           <Fa :icon="['fas', 'code']" />
@@ -44,8 +44,8 @@
         <Dropdown align="center">
           <template #trigger>
             <button
-              :class="{ '!text-primary': editor.isActive('code') }"
-              class="text-white hover:text-gray-400"
+              :class="{ '!text-primary dark:text-white': editor.isActive('code') }"
+              class="text-white hover:text-gray-400 dark:text-black-400 dark:hover:text-"
             >
               <Fa :icon="['fas', 'a']" />
 
@@ -70,8 +70,8 @@
           </template>
         </Dropdown>
         <button
-          :class="{ '!text-primary': editor.isActive('link') }"
-          class="text-white hover:text-gray-400"
+          :class="{ '!text-primary dark:!text-white': editor.isActive('link') }"
+          class="text-white hover:text-gray-400 dark:text-black-400 dark:hover:text-"
           @click.prevent="toggleLink"
         >
           <Fa :icon="['fal', 'link']" />

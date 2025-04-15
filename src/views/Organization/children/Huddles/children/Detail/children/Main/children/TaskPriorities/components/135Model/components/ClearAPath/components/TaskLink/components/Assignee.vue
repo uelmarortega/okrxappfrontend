@@ -1,7 +1,7 @@
 <template>
   <div>
     <button @click="searchSelectModal?.show()">
-      <div v-tippy="'Set Assignee'" v-if="!assignee" class="p-1">
+      <div v-tippy="'Set Assignee'" v-if="!assignee" class="p-1 dark:text-black-400 dark:hover:text-white">
         <Fa :icon="['fal', 'user-plus']" />
       </div>
       <UserAvatar v-tippy="assignee.profile?.full_name" v-else :user="assignee" />
