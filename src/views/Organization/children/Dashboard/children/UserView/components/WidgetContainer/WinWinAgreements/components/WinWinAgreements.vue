@@ -38,7 +38,7 @@
                 @click="viewHistory = true" v-if="!viewHistory">
                 <Fa class="mr-1" :icon="['fal', 'arrow-right']" /> View WIN:WIN History
             </button>
-            <button class="whitespace-nowrap text-primary py-1 text-base font-medium" @click="viewHistory = false"
+            <button class="whitespace-nowrap text-primary py-1 text-base font-medium dark:text-white" @click="viewHistory = false"
                 v-else>
                 <Fa class="mr-1" :icon="['fal', 'arrow-left']" /> Back
             </button>
