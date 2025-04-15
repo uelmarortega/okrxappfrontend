@@ -25,7 +25,7 @@
           >
             <div>
               <input
-                class="rounded-full focus:ring-offset-0 hover:border"
+                class="rounded-full focus:ring-offset-0 hover:border dark:bg-black-600"
                 :class="[
                   image === selectedImage ? 'border border-white ring-2 bg-white text-indigo-800' : ''
                 ]"

@@ -21,7 +21,7 @@
             :class="[image === selectedImage ? 'bg-primary' : '']" v-for="(image, index) in images" :key="index"
             @click="selectedImage = image">
             <div>
-              <input class="rounded-full focus:ring-offset-0 hover:border" :class="[
+              <input class="rounded-full focus:ring-offset-0 hover:border dark:bg-black-600" :class="[
                 image === selectedImage ? 'border border-white ring-2 bg-white text-indigo-800' : ''
               ]" type="checkbox" :checked="image === selectedImage" :value="image" @change="selectedImage = image" />
             </div>
