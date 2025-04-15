@@ -55,7 +55,7 @@
             </div>
             <div>
               <input
-                class="rounded-md focus:ring-offset-0"
+                class="rounded-md focus:ring-offset-0 dark:bg-black-600"
                 type="checkbox"
                 :checked="retroFormat.name === props.form.retrospective_format_name"
                 :value="retroFormat.name"

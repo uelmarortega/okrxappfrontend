@@ -22,11 +22,9 @@
               </label>
 
               <div class="flex items-center dark:text-black-400">
-                <FormInput :form="form" field="start_date" type="date"
-                  class="w-[50%] bg-white border-gray-300 text-gray-900 text-base rounded-[0.35rem] mr-4" />
+                <DatePicker id="start_date" :form="form" field="start_date" :format="'MM/dd/yyyy'" :placeholder="'mm/dd/yyyy'" class="w-[50%] bg-white border-gray-300 text-gray-900 text-base rounded-[0.35rem] mr-4" isFormInput/>
                 <span>to</span>
-                <FormInput :form="form" field="end_date" type="date"
-                  class="w-[50%] bg-white border-gray-300 text-gray-900 text-base rounded-[0.35rem] ml-4" />
+                <DatePicker id="end_date" :form="form" field="end_date" :format="'MM/dd/yyyy'" :placeholder="'mm/dd/yyyy'" class="w-[50%] bg-white border-gray-300 text-gray-900 text-base rounded-[0.35rem] ml-4" isFormInput/>
               </div>
             </div>
           </div>
@@ -68,6 +66,7 @@ import { okrxStore } from '@/stores/okrx/okrx'
 import Select from '@/components/atomic-design/atoms/Select.vue'
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import Modal from '@/components/atomic-design/molecules/Modal.vue'
+import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
 
 // type
 import type { Okrx } from '@/types/Okrx/Okrx'

@@ -50,9 +50,9 @@
             </div>
 
             <div class="flex gap-x-2" v-if="form.huddle_setting.scope == 'specific-range'">
-              <Input ref="input" v-model="form.huddle_setting.start_date" type="date" />
+              <DatePicker id="start_date" :form="form" field="huddle_setting.start_date" :format="'MM/dd/yyyy'" :placeholder="'mm/dd/yyyy'" class="w-full" isFormInput/>
               <Fa :icon="['fal', 'arrow-right']" class="self-center dark:text-black-400" />
-              <Input ref="input" v-model="form.huddle_setting.end_date" type="date" />
+              <DatePicker id="end_date" :form="form" field="huddle_setting.end_date" :format="'MM/dd/yyyy'" :placeholder="'mm/dd/yyyy'" class="w-full" isFormInput/>
             </div>
 
           </div>
@@ -83,9 +83,10 @@ import type { WinWinReport } from '@/types/WinWinReport/WinWinReport';
 
 // common components
 import Popper from '@/components/atomic-design/atoms/Popper.vue';
-import Input from '@/components/atomic-design/atoms/Input.vue'
+// import Input from '@/components/atomic-design/atoms/Input.vue'
 import Select from '@/components/atomic-design/atoms/Select.vue'
 import ButtonGroup from '@/components/atomic-design/atoms/ButtonGroups.vue'
+import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
 
 // relative components
 import HuddleSelector from './components/HuddleSelector.vue';

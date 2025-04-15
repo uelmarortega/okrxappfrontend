@@ -38,6 +38,7 @@
             :form="form"
             field="start_date"
             :disabled-dates="disabledDates"
+            isFormInput
           />
         </div>
         <div class="space-y-1">

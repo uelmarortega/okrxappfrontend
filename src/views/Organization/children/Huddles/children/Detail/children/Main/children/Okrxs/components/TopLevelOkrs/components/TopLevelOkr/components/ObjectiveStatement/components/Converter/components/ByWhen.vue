@@ -10,11 +10,11 @@
       </div>
       <div class="flex space-x-3">
         <div v-if="form.is_target_date_range == 1" class="flex col-span-3 items-center">
-          <FormInput inputClass="text-sm" :form="form" field="start_date" type="date" />
+          <DatePicker id="start_date" :form="form" field="start_date" :format="'MM/dd/yyyy'" :placeholder="'mm/dd/yyyy'" class="text-sm" isFormInput/>
           <div class="ml-2">To</div>
         </div>
         <div class="col-span-3">
-          <FormInput inputClass="text-sm" :form="form" field="end_date" type="date" />
+          <DatePicker id="end_date" :form="form" field="end_date" :format="'MM/dd/yyyy'" :placeholder="'mm/dd/yyyy'" class="text-sm" isFormInput/>
         </div>
       </div>
     </div>
@@ -25,7 +25,8 @@
 import { Radio } from 'flowbite-vue'
 
 // common components
-import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
+// import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
+import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
 
 defineProps({
   form: {

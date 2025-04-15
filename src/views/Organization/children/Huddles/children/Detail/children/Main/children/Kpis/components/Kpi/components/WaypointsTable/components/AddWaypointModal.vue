@@ -20,8 +20,7 @@
           </label>
 
           <div class="flex items-center">
-            <FormInput :form="waypointForm" field="date" type="date"
-              class="w-full bg-white border-gray-300 text-gray-900 text-base rounded-[0.35rem]" />
+            <DatePicker id="date" :form="waypointForm" field="date"  :format="'MM/dd/yyyy'" :placeholder="'mm/dd/yyyy'" class="w-full bg-white border-gray-300 text-gray-900 text-base rounded-[0.35rem]" isFormInput/>
           </div>
         </div>
 
@@ -78,6 +77,7 @@ import type { Okrx } from '@/types/Okrx/Okrx'
 import Modal from '@/components/atomic-design/molecules/Modal.vue'
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import { Spinner } from 'flowbite-vue'
+import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
 
 const props = defineProps({
   kpi: {

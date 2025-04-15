@@ -1,15 +1,16 @@
 <template>
   <div class="relative" ref="datepicker">
     <div class="relative cursor-pointer select-none" @click="isOpen = !isOpen">
-      <div class="absolute left-3" :class="isStaticStyle ? 'top-[10%]' : ' top-[20%]'">
-        <Fa :icon="['fal', 'calendar']" class="dark:text-black-400" size="lg" />
+      <div class="absolute left-3" :class="isStaticStyle ? 'top-0' : ' top-[17%]'">
+        <Fa :icon="['fal', 'calendar']" class="dark:text-black-400" size="md" />
       </div>
       <div>
         <div id="date-string" class="flex items-center w-full text-base border rounded-md pl-[40px] pr-[10px] dark:text-white dark:border-gray-600" :class="[
       isOpen ? 'ring-2 ring-primary' : '',
       date === null ? 'text-gray-500' : 'text-gray-900 ',
       form.errors.has(field) ? 'border-red-500' : 'border-gray-300',
-      isStaticStyle ? 'h-[21.2px]' : 'h-[33.2px]'
+      isStaticStyle ? 'h-[21.2px]' : 'h-[33.2px]',
+      isFormInput ? 'bg-white dark:!bg-black-600' : ''
     ]">
           {{ dateFormatString }}
         </div>
@@ -73,6 +74,7 @@ const props = defineProps({
     type: Array
   },
   isStaticStyle: Boolean,
+  isFormInput: Boolean,
 })
 
 const emit = defineEmits(['dayClick'])

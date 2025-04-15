@@ -64,7 +64,7 @@
         </td>
         <td class="align-top">
           <div class="py-2">
-            <FormInput size="sm" type="date" class="mb-0 text-right" :form="form" field="start_date" />
+            <DatePicker id="start_date" :form="form" field="start_date" :format="'MM/dd/yyyy'" :placeholder="'mm/dd/yyyy'" class="mb-0 text-right" isFormInput/>
           </div>
         </td>
       </tr>
@@ -74,7 +74,7 @@
         </td>
         <td class="align-top">
           <div class="py-2">
-            <FormInput size="sm" type="date" class="mb-0 text-right" :form="form" field="end_date" />
+            <DatePicker id="end_date" :form="form" field="end_date" :format="'MM/dd/yyyy'" :placeholder="'mm/dd/yyyy'" class="mb-0 text-right" isFormInput/>
           </div>
         </td>
       </tr>
@@ -107,6 +107,7 @@ import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import LineInput from '@/components/atomic-design/molecules/Inputs/LineInput.vue'
 import Button from '@/components/atomic-design/atoms/Button.vue'
 import Dropdown from '@/components/atomic-design/atoms/Dropdown.vue'
+import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
 
 // relative components
 import Consistency from './components/Consistency.vue'

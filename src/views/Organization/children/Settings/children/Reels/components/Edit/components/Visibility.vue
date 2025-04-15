@@ -23,7 +23,7 @@
       <div v-if="form.schedule === ReelSchedule.SpecificDate">
         <div class="grid grid-cols-2 gap-4">
           <div>
-            <FormInput :form="form" field="scheduled_at_date" type="date" :min="minDate" />
+            <DatePicker id="scheduled_at_date" :form="form" field="scheduled_at_date" :min-date="new Date()" :format="'MM/dd/yyyy'" :placeholder="'mm/dd/yyyy'" isFormInput/>
           </div>
           <div>
             <FormInput :form="form" field="scheduled_at_time" type="time" />
@@ -58,6 +58,7 @@ import ReelSchedule from '@/enum/modules/Reel/ReelSchedule';
 import { format } from 'date-fns';
 import { timerStore } from '@/stores/timer';
 import ReelStatus from '@/enum/modules/Reel/ReelStatus';
+import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
 
 const props = defineProps({
   reel: {
