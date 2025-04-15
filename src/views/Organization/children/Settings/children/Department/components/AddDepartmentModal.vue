@@ -76,10 +76,14 @@ function save() {
       hide()
       emits('saved')
       form.value.reset()
-      toast.success('Successfully added a department')
+      toast.success('Successfully added a department', {
+        position: 'top-right',
+      })
     })
     .catch(() => {
-      toast.error('Failed to add a department')
+      toast.error('Failed to add a department', {
+        position: 'top-right',
+      })
     })
 }
 

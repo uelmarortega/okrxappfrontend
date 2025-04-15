@@ -87,7 +87,9 @@ const updateTimer = useDebounceFn((name: string, timer: string) => {
         // action_items: 'Action Items',
       }
 
-      toast.success(`Default timer for ${macro[name as keyof typeof macro]} successfully updated`)
+      toast.success(`Default timer for ${macro[name as keyof typeof macro]} successfully updated`, {
+        position: 'top-right',
+      })
     })
     .catch(() => {
       toast.error('Failed to update Macro Timer')

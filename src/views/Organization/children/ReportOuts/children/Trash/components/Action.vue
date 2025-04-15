@@ -48,7 +48,9 @@ function restore() {
   }).then((result) => {
     if (result.isConfirmed) {
       router.push({ name: 'report_outs.wins', params: { report_out_id: props.reportOut.report_out_id } })
-      toast.success('Report Out restored successfully')
+      toast.success('Report Out restored successfully', {
+        position: 'top-right',
+      })
     }
   })
 }

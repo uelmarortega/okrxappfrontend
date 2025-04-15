@@ -166,11 +166,15 @@ function transfer() {
       okrxStore()
         .transfer(props.okrx.okrx_id, form.value)
         .then(() => {
-          toast.success('Successfully transferred OKRx')
+          toast.success('Successfully transferred OKRx', {
+          position: 'top-right',
+        })
           hide()
         })
         .catch(() => {
-          toast.error('Failed to transfer OKRx')
+          toast.error('Failed to transfer OKRx', {
+          position: 'top-right',
+        })
         })
     }
   })

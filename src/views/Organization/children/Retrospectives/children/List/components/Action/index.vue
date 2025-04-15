@@ -112,11 +112,15 @@ function duplicate(retrospective_name: string) {
     if (result.isConfirmed) {
       retrospectiveStore().duplicate(props.retrospective.retrospective_id)
         .then(() => {
-          toast.success('Successfully duplicated a retro')
+          toast.success('Successfully duplicated a retro', {
+            position: 'top-right',
+          })
           emits('duplicated')
         })
         .catch(() => {
-          toast.error('Failed to duplicate Retrospective')
+          toast.error('Failed to duplicate Retrospective', {
+            position: 'top-right',
+          })
         })
     }
   })

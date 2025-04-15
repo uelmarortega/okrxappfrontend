@@ -28,7 +28,9 @@ const form = ref(new Form({
 function submit() {
   taskStore().patch(props.task.task_id, form.value, null, true)
   .then(() => {
-    toast.success('Task title updated')
+    toast.success('Task title updated', {
+      position: 'top-right',
+    })
   })
 }
 function focus() {

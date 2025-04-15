@@ -166,10 +166,14 @@ async function duplicateXfactor() {
   if (result.isConfirmed) {
     okrxStore().duplicate(props.okrx.okrx_id, result.value)
       .then(() => {
-        toast.success('Duplicate xfactor successfully')
+        toast.success('Duplicate xfactor successfully', {
+          position: 'top-right',
+        })
       })
       .catch(() => {
-        toast.error('Failed to duplicate xfactor')
+        toast.error('Failed to duplicate xfactor', {
+          position: 'top-right',
+        })
       })
   }
 }

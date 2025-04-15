@@ -48,7 +48,9 @@ function restore() {
   }).then((result) => {
     if (result.isConfirmed) {
       router.push({ name: 'win_win_report.huddle_statistics', params: { win_win_report_id: props.winWinReport.win_win_report_id } })
-      toast.success('WIN:WIN Agreement restored successfully')
+      toast.success('WIN:WIN Agreement restored successfully', {
+        position: 'top-right',
+      })
     }
   })
 }

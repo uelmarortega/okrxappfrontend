@@ -4,7 +4,7 @@
       <h6 class="text-gray-700 font-semibold mb-0 mr-2 dark:text-white">Dashboard</h6>
     </div>
     <div class="ml-auto flex items-center">
-      <Button class="rounded-md py-[0.4rem] mr-1 dark:bg-black-600" color="light" size="xs" v-if="!isDefaultLayout"
+      <Button class="rounded-md py-[0.4rem] mr-1 dark:!bg-black-600" color="light" size="xs" v-if="!isDefaultLayout"
         @click="setToDefault">
         <span class="cursor-pointer text-[12px]">
           <Fa :icon="['fal', 'undo']" class="fa-lg cursor-pointer" />
@@ -439,7 +439,9 @@ function setToDefault() {
       isDeletingLayout.value = true
       setTimeout(() => {
         isDeletingLayout.value = false
-        toast.success('Your dashboard layout and widgets has been successfully reset to default.')
+        toast.success('Your dashboard layout and widgets has been successfully reset to default.', {
+          position: 'top-right',
+        })
       }, 1000)
     }
   })

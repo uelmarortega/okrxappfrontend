@@ -100,7 +100,9 @@ function setUser(user_id: number, name: string) {
 function save() {
   userLeaveStore().post(form.value)
     .then(() => {
-      toast.success('Leave entry added')
+      toast.success('Leave entry added', {
+        position: 'top-right',
+      })
       form.value.reason = ''
       hide()
     })
