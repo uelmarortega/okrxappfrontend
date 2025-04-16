@@ -27,7 +27,7 @@
             <Fa :icon="['fal', 'plus']" class="px-[8px] py-[7px] text-primary dark:text-white" />
           </button>
         </div>
-        <div class="add-contributor absolute right-0 top-[50%] transform translate-x-[50%] translate-y-[-50%] dark:bg-black-800">
+        <div class="add-contributor absolute right-0 top-[50%] transform translate-x-[50%] translate-y-[-50%]">
           <button
             class="bg-white rounded-[50%] border border-gray-300 dark:border-gray-600 dark:bg-black-800 flex justify-center"
             v-tippy="'Add Contributor'" v-if="okrx.contributors_count === 0 && !isAddingContributor"
@@ -275,6 +275,10 @@ function expandContributors() {
       top: 40px;
     }
 
+    .dark &::before {
+      background: #4D11F6;
+    }
+
     .receiver {
       position: absolute;
       height: 25px;
@@ -283,6 +287,10 @@ function expandContributors() {
       top: 40px;
       transform: translateY(-50%);
       background: #b7b7b7;
+    }
+
+    .dark & .receiver {
+      background: #4D11F6;
     }
   }
 
@@ -299,6 +307,10 @@ function expandContributors() {
       top: 40px;
     }
 
+    .dark &::after {
+      background: #4D11F6;
+    }
+
     .contributor {
       position: absolute;
       top: 40px;
@@ -306,10 +318,14 @@ function expandContributors() {
       height: 0;
       border-top: 10px solid transparent;
       border-bottom: 10px solid transparent;
-      border-right: 10px solid #4D11F6;
+      border-right: 10px solid #b7b7b7;
       right: 0px;
       transform: translateY(-50%);
       z-index: 1;
+    }
+
+    .dark & .contributor {
+      border-right: 10px solid #4D11F6;
     }
   }
 
@@ -328,6 +344,10 @@ function expandContributors() {
         top: 0px;
       }
 
+      .dark &::before {
+        background: #4D11F6;
+      }
+
       &::after {
         content: "";
         position: absolute;
@@ -336,6 +356,10 @@ function expandContributors() {
         width: 70px;
         background: #b7b7b7;
         top: 40px;
+      }
+
+      .dark &::after {
+        background: #4D11F6;
       }
     }
   }
@@ -352,6 +376,10 @@ function expandContributors() {
           background: #b7b7b7;
           top: 40px;
         }
+
+        .dark &::before {
+          background: #4D11F6;
+        }
       }
     }
 
@@ -361,6 +389,10 @@ function expandContributors() {
           height: 40px;
           top: 0px;
           bottom: initial;
+        }
+
+        .dark &::before {
+          background: #4D11F6;
         }
       }
     }

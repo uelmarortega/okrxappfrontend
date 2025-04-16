@@ -46,6 +46,10 @@ defineProps({
   top: 40px;
 }
 
+.dark .main-line::before {
+  background: #4D11F6;
+}
+
 .receiver {
   position: absolute;
   height: 25px;
@@ -56,6 +60,10 @@ defineProps({
   background: #b7b7b7;
 }
 
+.dark .receiver {
+  background: #4D11F6;
+}
+
 .contributor {
   position: absolute;
   top: 40px;
@@ -63,9 +71,13 @@ defineProps({
   height: 0;
   border-top: 10px solid transparent;
   border-bottom: 10px solid transparent;
-  border-right: 10px solid #4D11F6;
+  border-right: 10px solid #b7b7b7;
   left: -10px;
   transform: translateY(-50%);
   z-index: 1;
+}
+
+.dark .contributor {
+  border-right: 10px solid #4D11F6;
 }
 </style>

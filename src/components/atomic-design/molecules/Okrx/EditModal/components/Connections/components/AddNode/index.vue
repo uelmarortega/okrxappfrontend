@@ -7,7 +7,7 @@
       </div>
       <div class="ml-auto px-[2px]">
         <button @click="cancel">
-          <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" />
+          <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer dark:text-black-400" />
         </button>
       </div>
     </div>

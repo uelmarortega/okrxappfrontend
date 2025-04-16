@@ -3,7 +3,7 @@
     <ScoreboardIcon />
   </button>
   <Modal ref="modal">
-    <form @submit.prevent="saveAsDraft" @keydown="form.onKeydown($event)" class="w-[1100px] bg-white rounded">
+    <form @submit.prevent="saveAsDraft" @keydown="form.onKeydown($event)" class="w-[1100px] bg-white rounded dark:bg-black-700">
       <div class="flex items-center border-b relative">
         <div class="absolute px-3">
           <ObjectiveIcon v-tippy="'Objective'" />
@@ -11,7 +11,7 @@
         <input v-model="form.objective_statement" type="text"
           :class="form.errors.any() ? '!border-danger focus:ring-red-500' : ''"
           @keydown="form.errors.clear('objective_statement')"
-          class="bg-gray-50 border-0 text-gray-900 rounded-t block w-full py-3 px-10"
+          class="bg-gray-50 border-0 text-gray-900 rounded-t block w-full py-3 px-10 dark:text-white"
           placeholder="Type your Objective here" required />
         <button type="button" class="absolute right-[0px] ml-auto px-3" @click="hide">
           <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" />
@@ -56,7 +56,7 @@
         <div class="p-3">
           <StatementPreview :form="form" />
         </div>
-        <div class="border-t p-4 flex">
+        <div class="border-t p-4 flex dark:border-t-gray-600">
           <div>
             {{ okrx.okrxable_type }}
           </div>
