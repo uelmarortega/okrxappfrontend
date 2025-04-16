@@ -110,7 +110,10 @@
     <Alert v-if="isSubjectForWaypointReset" icon type="warning" class="rounded-md">
       Changes to the scoreboard (Y values, Start/End Dates) will reset your waypoints. You can opt to not reset the waypoints by checking the checkbox.
 
-      <Checkbox class="mt-3" v-model="form.maintain_waypoints" :value="true" label="Maintain Waypoints" />
+      <div class="flex items-center mt-3">
+        <Checkbox class="!justify-start" v-model="form.maintain_waypoints" :value="true" label="" />
+        <span class="ml-2 font-medium text-black-900">Maintain Waypoints</span>
+      </div>
     </Alert>
 
     <div class="mt-3 text-right">

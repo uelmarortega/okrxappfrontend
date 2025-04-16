@@ -1,6 +1,6 @@
 <template>
   <div class="grid grid-cols-5 gap-4 mt-3">
-    <div class="col-span-1 py-3">Consistency</div>
+    <div class="col-span-1 py-3 dark:text-black-400">Consistency</div>
     <div class="col-span-4">
       <div class="flex w-[300px]">
         <div v-for="frequency in frequencies" :key="frequency.name" class="mr-4">
