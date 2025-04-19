@@ -1,8 +1,8 @@
 <template>
-  <div v-if="!isHidden" class="bg-white border rounded shadow-sm dark:bg-black-600">
+  <div v-if="!isHidden" class="bg-white border rounded shadow-sm dark:bg-black-600 dark:border-gray-600">
     <div @click="isExpanded = !isExpanded" class="flex py-2 px-4">
       <div class="flex items-center">
-        <div class="mr-3" :class="userResponses.length > 0 ? 'text-amber-300' : ''">
+        <div class="mr-3" :class="userResponses.length > 0 ? 'text-amber-300' : 'dark:text-black-400'">
           <Fa :icon="[userResponses.length > 0 ? 'fas' : 'fal', 'star']" />
         </div>
         <div class="dark:text-white">
@@ -18,7 +18,7 @@
         <ClientPocDetails v-else-if="winWinClientPoc" :winWinClientPoc="winWinClientPoc" />
       </div>
       <div class="ml-3">
-        <button class="p-3 dark:text-black dark:hover:text-white">
+        <button class="p-3 dark:text-black-400">
           <Fa :icon="['fal', 'chevron-up']" v-if="isExpanded" />
           <Fa :icon="['fal', 'chevron-down']" v-else />
         </button>

@@ -1,6 +1,6 @@
 <template>
   <tr class="border-b hover:bg-gray-100 dark:border-b-gray-700 dark:hover:bg-black-800" :class="validate && !selected ? 'has-error' : ''">
-    <td v-tippy="{ content: coreValue.description }" class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700"
+    <td v-tippy="{ content: coreValue.description }" class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700 dark:text-black-400"
       :id="'core-value-description-' + coreValue.core_value_id + '-' + raterId">
       {{ coreValue.title }}
     </td>

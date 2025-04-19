@@ -29,14 +29,14 @@
       <div class="font-bold dark:text-black-400">
         Observation
       </div>
-      <div class="text-gray-500 py-1">
+      <div class="text-gray-500 py-1 dark:text-black-400">
         What is happening that you've noticed? Stick to facts, not opinions.
       </div>
 
       <div v-if="isEditing" class="text-base w-full">
         <Textarea rows="1" debounce="500" v-model="form.content.observation" autoResize />
       </div>
-      <ol class="list-disc pl-10" v-else>
+      <ol class="list-disc pl-10 pl-10 dark:text-black-400/80" v-else>
         <li class="text-base"> {{ nvcGuid?.observation }} </li>
       </ol>
 
@@ -45,7 +45,7 @@
       <div class="font-bold dark:text-black-400">
         Feeling
       </div>
-      <div class="text-gray-500 py-1">
+      <div class="text-gray-500 py-1 dark:text-black-400">
         How do you feel about what's happening? Express your emotion.
       </div>
 
@@ -61,7 +61,7 @@
       <div class="font-bold dark:text-black-400">
         Need
       </div>
-      <div class="text-gray-500 py-1">
+      <div class="text-gray-500 py-1 dark:text-black-400">
         What do you need to improve the situation? Think about what's missing or what will help.
       </div>
 
@@ -77,7 +77,7 @@
       <div class="font-bold dark:text-black-400">
         Request
       </div>
-      <div class="text-gray-500 py-1">
+      <div class="text-gray-500 py-1 dark:text-black-400">
         What specific action or change are you asking for to meet your need? Be clear.
       </div>
 

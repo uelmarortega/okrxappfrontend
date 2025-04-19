@@ -23,15 +23,15 @@
         <div class="flex mb-3">
           <FormInput class="mr-2" inputClass="text-sm" :form="form" field="lower_limit" />
           <div>
-            <div>Lower Limit</div>
-            <div class="text-gray-500 text-sm">Set a number less than the target value.</div>
+            <div class="dark:text-black-400">Lower Limit</div>
+            <div class="text-gray-500 text-sm dark:text-black-400">Set a number less than the target value.</div>
           </div>
         </div>
         <div class="flex">
           <FormInput class="mr-2" inputClass="text-sm" :form="form" field="upper_limit" />
           <div>
             <div>Upper Limit</div>
-            <div class="text-gray-500 text-sm">Set a number more than the target value.</div>
+            <div class="text-gray-500 text-sm dark:text-black-400">Set a number more than the target value.</div>
           </div>
         </div>
       </div>

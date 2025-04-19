@@ -1,6 +1,6 @@
 <template>
   <div class="mt-20 text-center">
-    <div class="text-gray-400 mb-3">
+    <div class="text-gray-400 mb-3 dark:text-black-400">
       <Fa :icon="['fas', 'empty-set']" class="text-[50px]" />
     </div>
     <div>

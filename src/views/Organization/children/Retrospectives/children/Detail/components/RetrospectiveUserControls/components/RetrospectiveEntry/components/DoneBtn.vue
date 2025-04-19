@@ -3,7 +3,7 @@
     <Fa class="mr-2" :icon="['fal', 'check']" />
     Done Adding?
   </Button>
-  <button @click="change" v-else class="py-1 px-2">
+  <button @click="change" v-else class="py-1 px-2 dark:text-black-400">
     <Fa class="mr-2" :icon="['fal', 'pen']" />
     Add More
   </button>

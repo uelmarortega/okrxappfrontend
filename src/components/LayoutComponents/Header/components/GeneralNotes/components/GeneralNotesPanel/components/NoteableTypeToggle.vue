@@ -1,6 +1,6 @@
 <template>
     <div class="activities-filter px-3 pt-2">
-    <div>Activities</div>
+    <div class="dark:text-black-400">Activities</div>
     <div class="pt-1">
       <div class="flex w-full items-center mb-1">
         <Switch v-model="filter.showHuddles">Daily Huddles</Switch>

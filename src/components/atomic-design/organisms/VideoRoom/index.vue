@@ -17,16 +17,16 @@
           <div class="text-center mb-3">
             <Fa class="mx-auto text-[50px] text-danger" :icon="['fal', 'lock']" />
           </div>
-          <div>You are not allowed to participate in this call.</div>
+          <div class="dark:text-black-400">You are not allowed to participate in this call.</div>
           <div class="text-center mt-5">
-            <RouterLink class="text-primary" :to="leaveUrl"> Back to Home </RouterLink>
+            <RouterLink class="text-primary dark:text-white" :to="leaveUrl"> Back to Home </RouterLink>
           </div>
         </div>
       </div>
       <div v-else-if="isLoading" class="h-full flex items-center justify-center">
         <div class="mx-auto">
           <Spinner color="purple" class="mb-3 mx-auto" size="6" />
-          <div>Preparing Servers...</div>
+          <div class="dark:text-black-400">Preparing Servers...</div>
         </div>
       </div>
       <ConfirmationDialog

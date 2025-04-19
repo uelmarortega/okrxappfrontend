@@ -24,27 +24,27 @@
           </div>
           <div class="grow p-3">
             <div class="mb-6">
-              <div>Enter Key Result Fields</div>
-              <div class="text-gray-500 text-sm">
+              <div class="dark:text-black-400">Enter Key Result Fields</div>
+              <div class="text-gray-500 text-sm dark:text-black-400">
                 A metric for the progress of your objective. It should be specific, measurable, and
                 time-bound.
               </div>
             </div>
             <div class="grid grid-cols-5 gap-4 mt-3">
-              <div class="col-span-1 py-3">Key Result Statement</div>
+              <div class="col-span-1 py-3 dark:text-black-400">Key Result Statement</div>
               <div class="col-span-4">
                 <FormInput inputClass="text-sm" :form="form" field="key_result_statement"
                   placeholder="Enter Key Result Statement" />
               </div>
             </div>
             <div class="grid grid-cols-5 gap-4 mt-3">
-              <div class="col-span-1 py-3">Action</div>
+              <div class="col-span-1 py-3 dark:text-black-400">Action</div>
               <div class="col-span-4">
                 <FormInput inputClass="text-sm" :form="form" field="action" placeholder="e.g Increase" />
               </div>
             </div>
             <div class="grid grid-cols-5 gap-4 mt-3">
-              <div class="col-span-1 py-3">To Measure</div>
+              <div class="col-span-1 py-3 dark:text-black-400">To Measure</div>
               <div class="col-span-4">
                 <FormInput inputClass="text-sm" :form="form" field="measure" placeholder="e.g Sales" />
               </div>

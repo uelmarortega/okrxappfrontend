@@ -1,33 +1,33 @@
 <template>
   <Modal ref="modal">
-    <div class="w-[500px] bg-white rounded">
-      <div class="flex px-4 py-4">
+    <div class="w-[500px] bg-white rounded dark:bg-black-700">
+      <div class="flex px-4 py-4 dark:text-black-400 dark:hover:text-white">
         <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
       </div>
       <div class="p-4" v-if="!isLoading">
         <div class="text-center">
           <div>
-            <Fa class="sd text-[100px]" :icon="['fal', 'arrow-rotate-left']" />
+            <Fa class="sd text-[100px] dark:text-black-400" :icon="['fal', 'arrow-rotate-left']" />
           </div>
-          <div class="text-lg mb-3">Restore OKRx Scoreboard</div>
-          <div v-if="okrx.type == OkrxType.Okr" class="mb-5 text-gray-600">
+          <div class="text-lg mb-3 dark:text-white">Restore OKRx Scoreboard</div>
+          <div v-if="okrx.type == OkrxType.Okr" class="mb-5 text-gray-600 dark:text-black-400">
             Restoring this OKR will make all related data visible as well.
           </div>
-          <div v-else-if="okrx.type == OkrxType.Xfactor" class="mb-5 text-gray-600">
+          <div v-else-if="okrx.type == OkrxType.Xfactor" class="mb-5 text-gray-600 dark:text-black-400">
             The Objective and Key Result related to this Xfactor will be restored as well if it is
             not currently active.
           </div>
         </div>
-        <div class="bg-gray-100 p-3 border items-center flex">
+        <div class="bg-gray-100 p-3 border items-center flex dark:border-gray-600" :class="okrx.type == 'okr' ? 'dark:bg-black-800' : 'dark:bg-black-600'">
           <div class="mr-3">
             <KeyResult v-if="okrx.type == 'okr'" />
             <XFactorIcon v-else-if="okrx.type == 'xfactor'" />
           </div>
-          <div v-html="fullNamePreview" class="grow text-primary font-semibold" />
+          <div v-html="fullNamePreview" class="grow text-primary font-semibold dark:text-black-400" />
         </div>
         {{ okrx.retired_xfactors_count }}
         <div class="p-3" v-if="retiredXfactorsCount > 0">
-          <div class="flex">
+          <div class="flex dark:text-white">
             <XFactorIcon class="mr-3" />
             This OKR has
             <span class="text-primary font-bold mx-1">{{ retiredXfactorsCount }}</span> Xfactors.

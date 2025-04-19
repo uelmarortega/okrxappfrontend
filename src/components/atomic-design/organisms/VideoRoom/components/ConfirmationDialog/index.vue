@@ -1,18 +1,18 @@
 <template>
   <div class="h-full flex items-center">
-    <div v-if="isPermissionDenied" class="mx-auto text-center max-w-[400px]">
+    <div v-if="isPermissionDenied" class="mx-auto text-center max-w-[400px] dark:text-black-400">
       <div class="mb-3">
         <Fa class="mx-auto text-[50px] text-danger" :icon="['fal', 'circle-exclamation']" />
       </div>
       Permission Denied. Please allow access to your camera and microphone.
     </div>
-    <div v-if="isDeviceNotFound" class="mx-auto text-center max-w-[400px]">
+    <div v-if="isDeviceNotFound" class="mx-auto text-center max-w-[400px] dark:text-black-400">
       <div class="mb-3">
         <Fa class="mx-auto text-[50px] text-danger" :icon="['fal', 'circle-exclamation']" />
       </div>
       Unable to detect your microphone. Please check if your microphone is plugged in properly.
     </div>
-    <div v-if="isUnknownError" class="mx-auto text-center max-w-[400px]">
+    <div v-if="isUnknownError" class="mx-auto text-center max-w-[400px] dark:text-black-400">
       <div class="mb-3">
         <Fa class="mx-auto text-[50px] text-danger" :icon="['fal', 'circle-exclamation']" />
       </div>
@@ -22,7 +22,7 @@
       <div class="flex items-center border-b px-6 py-4 dark:border-b-gray-600">
         <div class="font-bold text-gray-900 dark:text-white">
           Choose video and audio options
-          <div class="text-sm text-gray-500">Click <b>Join Room</b> afterwards.</div>
+          <div class="text-sm text-gray-500 dark:text-black-400">Click <b>Join Room</b> afterwards.</div>
         </div>
       </div>
       <div class="grid grid-cols-2 gap-4 p-4">
