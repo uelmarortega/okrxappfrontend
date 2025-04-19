@@ -34,7 +34,7 @@
               Conducted
             </div>
             <div v-else-if="row.status === 'pending'"
-              class="border border-gray-500 bg-gray-300 text-gray-500 __report-status">
+              class="border border-gray-500 bg-gray-300 text-gray-500 dark:border-gray-600 dark:bg-black-800 __report-status">
               Pending
             </div>
           </div>
