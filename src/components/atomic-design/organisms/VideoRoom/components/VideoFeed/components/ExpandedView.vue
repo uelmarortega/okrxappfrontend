@@ -1,6 +1,6 @@
 <template>
   <Modal @hidden="hidden" ref="modal">
-    <div class="h-[700px] w-[1000px] bg-white rounded relative">
+    <div class="h-[700px] w-[1000px] bg-white rounded relative dark:bg-black-700">
       <VideoPlayer
         class="rounded absolute object-cover w-[100%] h-[100%]"
         :video-feed="videoFeed"

@@ -1,6 +1,6 @@
 <template>
   <div class="grid grid-cols-5 gap-4 mt-3">
-    <div class="col-span-1 py-3">By When</div>
+    <div class="col-span-1 py-3 dark:text-black-400">By When</div>
     <div class="col-span-4">
       <div class="flex w-[300px]">
         <!-- @vue-ignore -->
@@ -11,7 +11,7 @@
       <div class="flex space-x-3">
         <div v-if="form.is_target_date_range == 1" class="flex col-span-3 items-center">
           <DatePicker id="start_date" :form="form" field="start_date" :format="'MM/dd/yyyy'" :placeholder="'mm/dd/yyyy'" class="text-sm" isFormInput/>
-          <div class="ml-2">To</div>
+          <div class="ml-2 dark:text-black-400">To</div>
         </div>
         <div class="col-span-3">
           <DatePicker id="end_date" :form="form" field="end_date" :format="'MM/dd/yyyy'" :placeholder="'mm/dd/yyyy'" class="text-sm" isFormInput/>
