@@ -2,11 +2,11 @@
     <div class="relative">
         <Transition name="slide-fade">
             <div class="absolute right-0 top-0 w-[300px] clipped-overview flex-wrap " v-if="clipForReordering">
-                <div class="mt-2 shadow-sm bg-white rounded mr-2">
-                    <div class="text-center p-3 text-sm mb-0">
+                <div class="mt-2 shadow-sm bg-white rounded mr-2 dark:bg-black-700">
+                    <div class="text-center p-3 text-sm mb-0 dark:text-white">
                         Drag the selected <b>Team</b> vertically to re-<br>arrange.
                     </div>
-                    <div class="text-right flex justify-between bg-light border-top p-2 rounded-b">
+                    <div class="text-right flex justify-between bg-light border-t p-2 rounded-b dark:bg-black-700 dark:border-t-gray-600">
                         <Button :disabled="saving" color="alternative"  @click="cancel" type="button" class="rounded-full text-sm px-2 py-1 border border-red-500 text-red-500 hover:bg-red-500 hover:text-white" pill>
                             Cancel
                         </Button>

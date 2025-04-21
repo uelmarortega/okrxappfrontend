@@ -25,7 +25,7 @@
             v-model="search"
             @focus="getUsers"
             @keydown.enter="enter"
-            class="w-full text-base p-1 border-x-0 border-t-0 border-b border-gray-300 focus:border-x-0 focus:border-t-0 focus:border-b focus:border-gray-300 focus:ring-0"
+            class="w-full text-base p-1 border-x-0 border-t-0 border-b border-gray-300 focus:border-x-0 focus:border-t-0 focus:border-b focus:border-gray-300 focus:ring-0 dark:border-b-gray-600 dark:bg-black-600 dark:text-white"
           />
           <Spinner color="purple" class="absolute right-0 top-2" v-if="isLoading" />
         </div>
