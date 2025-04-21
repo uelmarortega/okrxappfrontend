@@ -1,5 +1,5 @@
 <template>
-  <div v-if="isRedirecting" class="absolute-center">
+  <div v-if="isRedirecting" class="absolute-center dark:text-white">
     Redirecting...
   </div>
   <PerfectScrollbar v-else class="organization_selection bg-gray-50 flex flex-col h-full place-items-center dark:bg-black-900">
