@@ -5,11 +5,11 @@
         <slot name="selected" />
       </button>
     </div>
-    <div v-if="isOpen" class="absolute mt-2 w-[250px] rounded-md shadow-lg bg-white z-40">
+    <div v-if="isOpen" class="absolute mt-2 w-[250px] rounded-md shadow-lg bg-white z-40 dark:bg-black-600">
       <div class="p-2">
         <input
           v-model="inputValue"
-          class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring focus:ring-blue-300 dark:text-white"
+          class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring focus:ring-blue-300 dark:bg-black-700 dark:text-white dark:border-gray-600"
           placeholder="Type to filter"
         />
       </div>
@@ -18,7 +18,7 @@
           v-for="(option, index) in options"
           :key="index"
           @click="selectOption(option)"
-          class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-gray-900"
+          class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-gray-900 dark:hover:bg-black-700 dark:text-white"
         >
           <div class="flex" v-if="displayIcon">
             <img class="mr-2 w-[22px] h-[15px]" :src="option.flag" />
