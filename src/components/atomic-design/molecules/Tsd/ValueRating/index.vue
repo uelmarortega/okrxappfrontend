@@ -26,10 +26,10 @@
     </div>
 
     <div v-if="isExpanded" class="border-t dark:border-t-gray-600">
-      <div class="p-4" v-if="userResponses.length > 0 && !editResponse && !readOnly">
+      <div class="p-4 dark:text-black-400" v-if="userResponses.length > 0 && !editResponse && !readOnly">
         <Fa :icon="['fal', 'check-circle']" class="text-success mr-2" />
         Your response has been submitted.
-        <a class="text-primary" @click="editResponse = true" href="javascript:void(0)">
+        <a class="text-primary dark:text-white" @click="editResponse = true" href="javascript:void(0)">
           Edit
         </a>
       </div>
