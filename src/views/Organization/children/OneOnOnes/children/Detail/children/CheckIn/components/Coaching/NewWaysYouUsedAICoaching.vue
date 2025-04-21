@@ -6,11 +6,11 @@
     <div>
       <div class="font-semibold dark:text-white">AI Coaching</div>
 
-      <div class="mb-4">
+      <div class="mb-4 dark:text-white">
         {{ aiCoaching }}
       </div>
       <div class="font-semibold dark:text-white">You can say:</div>
-      <div>
+      <div class="dark:text-white">
         {{ leaderScript }}
       </div>
     </div>
