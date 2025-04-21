@@ -15,10 +15,10 @@
       <div v-if="clientTsdFeedbackForm">
         <div>
           <div class="flex items-center justify-between">
-            <div class="text-gray-900">Client Feedback</div>
+            <div class="text-gray-900 dark:text-white">Client Feedback</div>
             <YesNoToggle v-model="form.add_client_poc" />
           </div>
-          <div class="text-gray-700">
+          <div class="text-gray-700 dark:text-black-400">
             The client will receive a link of the feedback form once the team member completes his/her
             self evaluation form.
           </div>
@@ -37,7 +37,7 @@
               <div class="mr-1">
                 <UserAvatar class="rounded-full" :size="32" :user="item" />
               </div>
-              <div class="cursor-pointer pl-0">
+              <div class="cursor-pointer pl-0 dark:text-white">
                 {{ item.profile.full_name }}
               </div>
             </template>
