@@ -43,7 +43,7 @@
             <div v-for="(  item, index  ) in memberStatuses  " :key="index">
               <div class="px-3 mt-1" v-tippy="{ content: item.name, placement: 'right' }">
                 <div class="flex dark:text-black-400">
-                  <input class="border border-gray-400 rounded-sm mr-3 dark:border-gray-600" type="checkbox"
+                  <input class="border border-gray-400 rounded-sm mr-3 dark:border-gray-600 dark:bg-black-600" type="checkbox"
                     :checked="isStatusSelected(item)" @change="toggleStatusSelection(item)" />
                   {{ item.name }}
                 </div>
@@ -64,7 +64,7 @@
             <div v-for="(  item, index  ) in baseStaticFilter  " :key="index">
               <div class="px-3 mt-1" v-tippy="{ content: item.name, placement: 'right' }">
                 <div class="flex dark:text-black-400">
-                  <input class="border border-gray-400 rounded-sm mr-3 dark:border-gray-600" type="checkbox" :checked="isSelected(item)"
+                  <input class="border border-gray-400 rounded-sm mr-3 dark:border-gray-600 dark:bg-black-600" type="checkbox" :checked="isSelected(item)"
                     @change="toggleSelection(item)" />
                   {{ item.name }}
                 </div>
@@ -82,7 +82,7 @@
               <div class="px-3 my-2"
                 v-tippy="{ content: filterCode === 'coaches' || filterCode === 'members' || filterCode === 'facilitators' ? item.profile.full_name : item.name, placement: 'right' }">
                 <div class="flex items-center dark:text-black-400">
-                  <input class="border border-gray-400 rounded-sm mr-3 dark:border-gray-600" type="checkbox" :checked="isSelected(item)"
+                  <input class="border border-gray-400 rounded-sm mr-3 dark:border-gray-600 dark:bg-black-600" type="checkbox" :checked="isSelected(item)"
                     @change="toggleSelection(item)" />
                   {{ filterCode == 'coaches' || filterCode === 'members' || filterCode === 'facilitators' || filterCode
                     === 'status' ?

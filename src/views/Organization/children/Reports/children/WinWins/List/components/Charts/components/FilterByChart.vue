@@ -5,7 +5,7 @@
       <div v-for="(dataset, index) in datasets" :key="index" class="mr-6">
         <div class="flex items-center">
           <!-- @vue-ignore -->
-          <input class="border border-gray-400 rounded-sm mr-1 dark:border-gray-600" type="checkbox" v-model="dataset.checked"
+          <input class="border border-gray-400 rounded-sm mr-1 dark:border-gray-600 dark:bg-black-600" type="checkbox" v-model="dataset.checked"
             :id="'checkbox-' + index" :name="'checkbox-' + index" @change="toggleDatasetVisibility(index)" />
           <!-- @vue-ignore -->
           <span class="text-[12px] font-medium dark:text-white" v-text="dataset.label"></span>
