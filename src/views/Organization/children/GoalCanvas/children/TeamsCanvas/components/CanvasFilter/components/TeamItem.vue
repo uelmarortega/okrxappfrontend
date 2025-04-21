@@ -2,7 +2,7 @@
     <div class="mb-2 team-container ">
         <div class="flex pb-1 w-full ">
             <div class="main-line pt-2 h-100 flex mr-2" :class="(huddle.child_teams.length > 0 ? 'has-children ' : '') + (expanded ? 'expanded' : '')">
-                <div @click="expand" :class="huddle.child_teams.length > 0 ? 'point-this' : ''" class="expandbox bg-white border rounded dark:bg-black-700 dark:border-gray-600">
+                <div @click="expand" :class="huddle.child_teams.length > 0 ? 'point-this' : ''" class="expandbox bg-white border rounded dark:bg-black-700 dark:border-gray-600 dark:text-white">
                     {{!expanded && huddle.child_teams.length > 0 ? '+' : '-'}}
                 </div>
                 <div  @click="check" class="point-this checkbox border bg-light rounded dark:bg-black-600 dark:border-gray-600">

@@ -2,7 +2,7 @@
   <div class="flex z-0">
     <div>
       <div @click="handleClickEvent" class="node-container rounded-t mb-3" v-if="!huddle.hide">
-        <div :id="`node-${huddle.huddle_id}`" class="node relative shadow-sm  "
+        <div :id="`node-${huddle.huddle_id}`" class="node relative shadow-sm"
           :class="highlight ? 'highlight-connection' : ''">
           <div class="bg-white min-h-[130px] rounded-t dark:bg-black-700">
             <div class="p-2">

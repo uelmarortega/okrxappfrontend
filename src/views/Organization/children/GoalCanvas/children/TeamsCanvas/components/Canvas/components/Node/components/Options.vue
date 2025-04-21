@@ -1,6 +1,6 @@
 <template>
     <div class="option-container relative w-5 h-5 flex justify-end items-center" @mouseover="show"  @mouseleave="hideLater" >
-        <Fa :icon="['fas', 'ellipsis-h']" class="icon-ellipsis-h"/>
+        <Fa :icon="['fas', 'ellipsis-h']" class="icon-ellipsis-h dark:text-black-400"/>
         <div class="options-list absolute left-[80%] top-0">
             <div class="item mb-1">
                 <transition name="expand">

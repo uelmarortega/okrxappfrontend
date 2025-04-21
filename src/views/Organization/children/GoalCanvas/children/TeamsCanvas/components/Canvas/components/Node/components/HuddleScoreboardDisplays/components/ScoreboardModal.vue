@@ -1,10 +1,10 @@
 <template>
     <Modal ref="modal" v-if="selectedHuddle">
-        <div class="w-[800px] bg-white rounded">
-            <div class="p-4 border-b-2 flex w-full ">
-                <div class="w-full text-md font-semibold"><b>{{ selectedHuddle.team_name }}</b></div>
+        <div class="w-[800px] bg-white rounded dark:bg-black-700">
+            <div class="p-4 border-b-2 flex w-full dark:border-b-gray-600">
+                <div class="w-full text-md font-semibold dark:text-white"><b>{{ selectedHuddle.team_name }}</b></div>
                 <div class="w-[20px] flex justify-end cursor-pointer">
-                    <Fa :icon="['fal', 'times']" @click="hide" />
+                    <Fa :icon="['fal', 'times']" @click="hide" class="dark:text-black-400" />
                 </div>
             </div>
             <PerfectScrollbar class="max-h-[800px] min-h-[300px] p-5">

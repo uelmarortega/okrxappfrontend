@@ -2,14 +2,14 @@
     <div>
         <Transition name="slide-fade">
             <div class="clipped-overview" v-if="clipForReconnect" >
-                <div class="mt-2 shadow-md bg-white rounded-md mr-2">
+                <div class="mt-2 shadow-md bg-white rounded-md mr-2 dark:bg-black-700">
                     <div class="p-3 text-center">
-                        <div class="text-[14px] font-semibold">Connect new Parent Team</div>
-                        <p class="text-[11px] text-gray-500"> 
+                        <div class="text-[14px] font-semibold dark:text-white">Connect new Parent Team</div>
+                        <p class="text-[11px] text-gray-500 dark:text-black-400"> 
                               You have selected a team to connect to another<br> team. Select a new parent team for it.
                         </p>
                     </div>
-                    <div class="bg-light border-t p-2 flex justify-end">
+                    <div class="bg-light border-t p-2 flex justify-end dark:bg-black-700 dark:border-t-gray-600">
                         <Button color="alternative" @click="cancel" type="button" class="rounded-full text-sm px-2 py-1 border border-red-500 text-red-500 hover:bg-red-500 hover:text-white" pill>
                             Cancel
                         </Button>
