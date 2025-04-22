@@ -13,15 +13,15 @@
       </div>
       <div class="ml-auto flex items-center">
 
-        <Select @change="handlePrivacyChange" v-model="privacy" :options="privacyOptions" size="sm" />
-        <button class="p-3" @click="newNote" v-tippy="'New private note'" v-if="privacy == NotePrivacy.Private">
+        <Select @change="handlePrivacyChange" v-model="privacy" :options="privacyOptions" size="sm" class="w-[7rem]" />
+        <button class="p-3 dark:text-black-400 dark:hover:text-white" @click="newNote" v-tippy="'New private note'" v-if="privacy == NotePrivacy.Private">
           <Fa :icon="['fas', 'plus']" />
         </button>
-        <button class="p-3" @click="openArchive" v-tippy="'Archive notes are for private use only'"
-          v-if="privacy == NotePrivacy.Private" :class="[{ 'text-primary': isKeepNoteArchiveExpanded }]">
+        <button class="p-3 dark:text-black-400" @click="openArchive" v-tippy="'Archive notes are for private use only'"
+          v-if="privacy == NotePrivacy.Private" :class="[{ 'text-primary dark:text-white': isKeepNoteArchiveExpanded }]">
           <Fa :icon="['fas', 'bars']" />
         </button>
-        <button class="p-3" @click="$emit('close')">
+        <button class="p-3 dark:text-black-400 dark:hover:text-white" @click="$emit('close')">
           <Fa :icon="['fal', 'close']" />
         </button>
       </div>
