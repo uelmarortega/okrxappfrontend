@@ -36,7 +36,8 @@
           type="date"
           :min="minDate"
           :max="maxDate"
-          class="text-right dark:bg-black-900 dark:text-white"
+          class="text-right dark:bg-black-900 dark:text-white color"
+          :style="{ 'color-scheme': isDark ? 'dark' : 'light' }"
         />
       </div>
     </td>
@@ -49,6 +50,7 @@ import { ref, type PropType, watch, computed } from 'vue'
 
 // composables
 import useFloat from '@/composables/utils/useFloat'
+import { useThemeStore } from '@/stores/theme/theme'
 
 // stores
 import { okrxWaypointStore } from '@/stores/okrx/okrx_waypoint'
@@ -87,6 +89,7 @@ const localName = ref('')
 const localValue = ref(0)
 const localStretchTarget = ref(0)
 const localDate = ref()
+const isDark = computed(() => useThemeStore().theme === "dark")
 const form = ref<Form>(
   new Form({
     name: null,

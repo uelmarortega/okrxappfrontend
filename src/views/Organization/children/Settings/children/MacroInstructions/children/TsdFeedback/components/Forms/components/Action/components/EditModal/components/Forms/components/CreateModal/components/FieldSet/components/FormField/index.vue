@@ -1,6 +1,6 @@
 <template>
   <div
-    class="form-field p-2 hover:bg-gray-200 hover:shadow hover:border-gray-200 border border-transparent rounded relative cursor-grab active:cursor-grabbing dark:border-gray-600 dark:bg-black-800/50 dark:text-black-400 dark:hover:!text-white"
+    class="form-field p-2 hover:bg-gray-200 hover:shadow hover:border-gray-200 border border-transparent rounded relative cursor-grab active:cursor-grabbing dark:border-gray-600 dark:bg-black-800/50 dark:white dark:hover:!text-white"
     :class="isSelected ? 'ring-primary ring-0 bg-gray-100 shadow' : ''">
     <SingleInput v-if="field.type == 'single-input'" :field="field" />
     <Textarea v-else-if="field.type == 'textarea'" :field="field" />

@@ -19,7 +19,7 @@
         Keep Notes
       </Switch>
       <Switch v-model="filterExport.huddleStat" class="my-1">
-        <Fa :icon="['fas', 'chart-user']" class="mr-2 text-gray-600 mr-2 dark:text-black-400" />
+        <Fa :icon="['fas', 'chart-user']" class="mr-2 text-gray-600 dark:text-black-400" />
         Huddle Statistics
       </Switch>
       <Switch v-model="filterExport.scoreboard" class="my-1">

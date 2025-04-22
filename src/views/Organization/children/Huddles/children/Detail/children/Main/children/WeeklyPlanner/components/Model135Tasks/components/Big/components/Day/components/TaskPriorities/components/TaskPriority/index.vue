@@ -2,16 +2,15 @@
   <button ref="btn"
     :class="[
       taskPriority.has_catch_up ? 'has-catch-up' : '',
-      task?.color ? task.color : 'bg-white dark:bg-black-600',
-      color ? color : ''
     ]"
     class="rounded task-priority border-b dark:border-b-gray-600 flex w-full items-center"
+    :style="{ background: task?.color ? task.color : isDark ? '#787E95' : 'white', color: color }"
   >
     <div v-if="!taskPriority.has_catch_up" class="mr-2">
       <DoneBtn ref="doneBtn" :taskPriority="taskPriority" :isDone="isDone" :hasCatchUp="taskPriority.has_catch_up" :color="color" />
     </div>
     <div @click="$emit('edit', task)" class="relative flex-1">
-      <div class="task-title text-ellipsis overflow-hidden whitespace-nowrap absolute translate-y-[-50%] w-full dark:text-white" :class="isDone ? 'done' : ''">
+      <div class="task-title text-ellipsis overflow-hidden whitespace-nowrap absolute translate-y-[-50%] w-full" :class="isDone ? 'done' : ''">
         {{ task?.title }}
       </div>
     </div>
@@ -32,6 +31,7 @@ import TaskStatus from '@/enum/modules/task/TaskStatus';
 
 // stores
 import { taskStore } from '@/stores/task/task';
+import { useThemeStore } from '@/stores/theme/theme';
 
 // relative components
 import DoneBtn from './components/DoneBtn.vue';
@@ -54,6 +54,7 @@ const isDone = computed(() => {
   return props.taskPriority.status == TaskStatus.Done || props.taskPriority.status == TaskStatus.Completed
 })
 const color = computed(() => fontColorContrast(task.value?.color || 'white'))
+const isDark = computed(() => useThemeStore().theme === 'dark')
 
 // functions
 function done() {

@@ -1,7 +1,7 @@
 <template>
-  <button class="btn w-full task-priority border-b flex items-center rounded dark:border-b-gray-600" :class="[
-    task?.color ? task.color : 'bg-white dark:bg-black-600',
-    color ? color : ''
+  <button class="btn w-full task-priority border-b flex items-center rounded dark:border-b-gray-600" :style="[
+    task?.color ? `bg-[#${task.color}]` : 'bg-white dark:bg-black-600',
+    color ? `text-[#${color}]` : 'bg-red-500'
   ]
     ">
     <div class="mr-2">
