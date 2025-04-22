@@ -4,7 +4,7 @@
       <div class="flex justify-between">
         <div class="flex items-center">
           <span class="muted mr-1 dark:text-white">Daily Huddle</span>
-          <span class="text-xs muted mr-2 capitalize px-1 rounded bg-blue-300">{{ note.privacy }}</span>
+          <span class="text-xs muted mr-2 capitalize px-1 rounded bg-blue-300 dark:text-white">{{ note.privacy }}</span>
         </div>
         <div class="flex">
           <div class="flex items-center">

@@ -1,6 +1,6 @@
 <template>
   <div>
-    <label class="mb-2 block">
+    <label class="mb-2 block dark:text-black-400">
       {{ field.label }}
       <span v-if="field.is_required" class="text-danger">*</span>
     </label>

@@ -1,6 +1,6 @@
 <template>
   <div>
-    <label>
+    <label class="dark:text-black-400">
       {{ field.label }}
     </label>
 
