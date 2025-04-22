@@ -11,7 +11,7 @@
           <Fa :icon="['fal', 'trash-alt']"></Fa>
         </button>
       </div>
-      <input :min="minDate" :max="maxDate" v-model="form.target_date" type="date" class="text-center dark:bg-black-900 dark:text-white">
+      <input :min="minDate" :max="maxDate" v-model="form.target_date" type="date" class="text-center dark:bg-black-900 dark:text-white" :style="{ 'color-scheme': isDark ? 'dark' : 'light' }">
       <div v-if="canAddBelow" @click.prevent="addWaypointBelow" class="add-btn" :style="`width: ${tableWidth}px`">
         <div class="line"></div>
         <button class="btn text-white bg-primary p-1.5 py-0.5 text-base rounded-full">+</button>
@@ -36,6 +36,7 @@
 import { addDays, format, subDays, differenceInDays } from 'date-fns'
 import { parseISO } from 'date-fns/fp'
 import useFloat from '@/composables/utils/useFloat'
+import { useThemeStore } from '@/stores/theme/theme'
 
 export default {
   props: {
@@ -137,6 +138,9 @@ export default {
       }
       return
     },
+    isDark() {
+      return useThemeStore().theme === "dark"
+    }
   },
   data: () => ({
     form: new Form({

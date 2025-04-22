@@ -4,14 +4,14 @@
       :class="isSelected ? 'ring-primary ring-0 bg-gray-100 shadow' : ''">
       <div class="p-3">
         <div class="text-lg">
-          <span v-if="formField.label" class="dark:text-black-400">
+          <span v-if="formField.label" class="dark:text-white">
             {{ formField.label }}
           </span>
-          <span v-else class="text-gray-500 dark:text-black-400">
+          <span v-else class="text-gray-500 dark:text-white">
             Title Placeholder
           </span>
         </div>
-        <div class="tiptap ProseMirror p-0 my-3" v-if="formField.description" v-html="formField.description">
+        <div class="tiptap ProseMirror p-0 my-3 dark:text-black-400" v-if="formField.description" v-html="formField.description">
         </div>
       </div>
 

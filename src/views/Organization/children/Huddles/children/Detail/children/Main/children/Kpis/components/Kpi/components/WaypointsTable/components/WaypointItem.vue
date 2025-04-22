@@ -11,7 +11,7 @@
           <Fa :icon="['fal', 'trash-alt']"></Fa>
         </button>
       </div>
-      <input :min="minDate" :max="maxDate" v-model="form.target_date" type="date" class="text-center dark:bg-black-900 dark:text-white" @change="handleDateChange">
+      <input :min="minDate" :max="maxDate" v-model="form.target_date" type="date" class="text-center dark:bg-black-900 dark:text-white" :style="{ 'color-scheme': isDark ? 'dark' : 'light' }" @change="handleDateChange">
       <div v-if="canAddBelow" @click="addWaypointBelow" class="add-btn" :style="`width: ${tableWidth}px`">
         <div class="line"></div>
         <button class="btn text-white bg-primary p-0 text-base rounded-full">+</button>
@@ -37,6 +37,7 @@ import { parseISO } from 'date-fns/fp'
 // stores
 import { okrxEntryStore } from '@/stores/okrx/okrx_entry'
 import { okrxWaypointStore } from '@/stores/okrx/okrx_waypoint'
+import { useThemeStore } from '@/stores/theme/theme'
 
 // composables
 import useFloat from '@/composables/utils/useFloat'
@@ -133,6 +134,9 @@ export default {
       }
       return
     },
+    isDark() {
+      return useThemeStore().theme === "dark"
+    }
   },
   data: () => ({
     form: new Form({
