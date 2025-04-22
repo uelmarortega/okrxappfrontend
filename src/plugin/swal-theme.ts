@@ -23,9 +23,15 @@ export default {
         options.background = '#374151'
       }
 
+
       // Apply default cancelButtonColor if needed
       if (options.showCancelButton && !options.cancelButtonColor) {
         options.cancelButtonColor = '#9ca3af'
+      }
+      
+      // Apply default color to OK button for error toasts
+      if (options.icon === 'error' && !options.confirmButtonColor) {
+        options.confirmButtonColor = '#9ca3af'
       }
 
       return originalFire(options)
