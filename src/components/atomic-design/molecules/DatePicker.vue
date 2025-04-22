@@ -1,6 +1,6 @@
 <template>
   <div class="relative" ref="datepicker">
-    <div class="relative cursor-pointer select-none" @click="isOpen = !isOpen">
+    <div class="relative cursor-pointer select-none" @click="!props.disabled && (isOpen = !isOpen)">
       <div class="absolute left-3" :class="isStaticStyle ? 'top-0' : ' top-[17%]'">
         <Fa :icon="['fal', 'calendar']" class="dark:text-black-400" size="md" />
       </div>
@@ -10,7 +10,9 @@
       date === null ? 'text-gray-500' : 'text-gray-900 ',
       form.errors.has(field) ? 'border-red-500' : 'border-gray-300',
       isStaticStyle ? 'h-[21.2px]' : 'h-[33.2px]',
-      isFormInput ? 'bg-white dark:!bg-black-600' : ''
+      isFormInput ? 'bg-white dark:!bg-black-600' : '',
+      inputClass,
+      props.disabled ? 'text-slate-400 cursor-not-allowed bg-gray-100' : ''
     ]">
           {{ dateFormatString }}
         </div>
@@ -73,8 +75,17 @@ const props = defineProps({
   disabledDates: {
     type: Array
   },
+  inputClass: {
+    type: String,
+    default: ''
+  },
+  disabled: {
+    type: Boolean,
+    default: false
+  },
   isStaticStyle: Boolean,
   isFormInput: Boolean,
+  handleChange: Function,
 })
 
 const emit = defineEmits(['dayClick'])
@@ -93,6 +104,12 @@ const date = computed({
     modelValue.value = vformat(value, 'yyyy-MM-dd')
 
     emit('dayClick', vformat(value, 'yyyy-MM-dd'))
+
+    // optional if datepicker has handleChange event
+    if (props.handleChange) {
+      props.handleChange(modelValue.value)
+    }
+
 
     isOpen.value = false
     if (props.form.errors.has(props.field)) {
