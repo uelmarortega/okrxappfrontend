@@ -4,7 +4,7 @@
       <div class="flex justify-between">
         <div class="flex items-center">
           <span class="muted mr-1 dark:text-white">WIN:WIN</span>
-          <span class="text-xs muted mr-2 capitalize px-1 rounded bg-[#2ed08442]">{{ note.privacy }}</span>
+          <span class="text-xs muted mr-2 capitalize px-1 rounded bg-[#2ed08442] dark:text-white">{{ note.privacy }}</span>
         </div>
         <div class="flex">
           <div class="flex items-center">

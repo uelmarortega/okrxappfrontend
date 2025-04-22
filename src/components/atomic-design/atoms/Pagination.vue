@@ -6,6 +6,7 @@
           class="group flex items-center justify-center w-8 h-8 ml-0 leading-tight text-gray-500 rounded-md cursor-pointer hover:bg-gray-100 hover:text-gray-700"
           @click="goToPage(1)">
           <svg :class="currentPage !== 1 ? 'stroke-gray-600 dark:stroke-white' : 'stroke-gray-300 dark:stroke-gray-800'"
+            class="group-hover:!stroke-gray-700"
             xmlns="http://www.w3.org/2000/svg" width="10.946" height="9.032" viewBox="0 0 10.946 9.032">
             <g id="Icon_feather-arrow-left" data-name="Icon feather-arrow-left" transform="translate(0.65 0.919)">
               <path id="Path_2077" data-name="Path 2077" d="M17.146,18H7.5" transform="translate(-7.5 -14.403)"
@@ -22,7 +23,7 @@
           class="group flex items-center justify-center px-3 h-8 ml-0 leading-tight text-gray-500 rounded-md cursor-pointer hover:bg-gray-100 hover:text-gray-700"
           @click="previousPage">
           <svg :class="currentPage !== 1 ? 'stroke-gray-600 dark:stroke-white' : 'stroke-gray-300 dark:stroke-gray-800'"
-            class="w-2.5 h-2.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 10">
+            class="w-2.5 h-2.5 group-hover:!stroke-gray-700" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 10">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 1 1 5l4 4" />
           </svg>
         </div>
@@ -55,6 +56,7 @@
           @click="goToPage(totalPages)">
           <svg
             :class="currentPage !== totalPages ? 'stroke-gray-600 dark:stroke-white' : 'stroke-gray-300 dark:stroke-gray-800'"
+            class="group-hover:!stroke-gray-700"
             xmlns="http://www.w3.org/2000/svg" width="10.043" height="10.583" viewBox="0 0 10.043 10.583">
             <g id="Icon_feather-arrow-left" data-name="Icon feather-arrow-left" transform="translate(0.65 0.919)">
               <path id="Path_2077" data-name="Path 2077" d="M7.5,18h8.743" transform="translate(-7.5 -13.628)"

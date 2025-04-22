@@ -4,7 +4,7 @@
       <div class="flex justify-between">
         <div class="flex items-center">
           <span class="muted mr-1 dark:text-white">1:1</span>
-          <span class="text-xs muted mr-2 px-1 rounded bg-[#d276fd42]">{{ privacy }}</span>
+          <span class="text-xs muted mr-2 px-1 rounded bg-[#d276fd42] dark:text-white">{{ privacy }}</span>
         </div>
         <div class="flex">
           <div class="flex items-center">
