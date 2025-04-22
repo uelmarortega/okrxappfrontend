@@ -2,7 +2,7 @@
   <div class="w-full h-full bg-white rounded flex flex-col" :class="{ 'absolute': !isExport }">
     <div class="flex flex-col items-center p-3 space-y-3">
       <div class="flex items-center">
-        <TeamMemberAvatar :winWinReport="winWinReport" />
+        <UserAvatar v-if="user" :user="user" :size="120" />
       </div>
       <div class="flex flex-col justify-center w-3/4">
         <div>
@@ -86,7 +86,7 @@ import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 import Model from '@/enum/modules/Model'
 
 // components
-import TeamMemberAvatar from '@/views/Organization/children/WinWinReports/children/Detail/components/TeamMemberAvatar.vue'
+import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 
 const props = defineProps({
   winWinReport: {
@@ -104,4 +104,6 @@ const facilitator = computed(() => props.winWinReport.facilitator?.profile?.full
 const member = computed(() => {
   return userStore().entries.find((i) => i.user_id === (props.winWinReport ? props.winWinReport.user_id : null));
 });
+
+const user = computed(() => userStore().entries.find((i: any) => i.user_id == props.winWinReport.user_id))
 </script>

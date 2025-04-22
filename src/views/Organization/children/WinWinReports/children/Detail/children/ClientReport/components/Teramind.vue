@@ -32,91 +32,104 @@
 
           <div>
             <h3 class="text-md font-semibold mb-3">App Usage</h3>
-            <div v-if="!app_usage.length" class="animate-pulse p-3 mx-auto flex items-center justify-center">
+            <div v-if="isLoading.app_usage" class="animate-pulse p-3 mx-auto flex items-center justify-center">
               <div class="mx-auto p-4">
                 Initializing Applications...
               </div>
             </div>
-            <table v-else class="w-full">
-              <thead>
-                <tr class="bg-gray-50 text-left border">
-                  <th class="px-4 py-2 text-gray-700 text-left border-r border-l font-bold text-base">
-                    App name
-                  </th>
-                  <th class="px-4 py-2 text-gray-700 text-left border-r font-bold text-base">
-                    Date and Time Accessed
-                  </th>
-                  <th class="px-4 py-2 text-gray-700 text-left border-r font-bold text-base">Duration</th>
-                  <th class="px-4 py-2 text-gray-700 text-left border-r font-bold text-base">Process</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="app in app_usage" :key="app.id">
-                  <td class="border-r border-b text-base py-2 px-4 border-l">
-                    <div class="flex items-center">
-                      <div>
-                        <img class="activity-icon mr-3 w-[32px]" :src="`data:image/png;base64,${app.app_icon}`" />
+            <div v-else>
+              <h3 v-if="!app_usage.length" class="text-center">
+                No Application Used
+              </h3>
+
+              <table v-else class="w-full">
+                <thead>
+                  <tr class="bg-gray-50 text-left border">
+                    <th class="px-4 py-2 text-gray-700 text-left border-r border-l font-bold text-base">
+                      App name
+                    </th>
+                    <th class="px-4 py-2 text-gray-700 text-left border-r font-bold text-base">
+                      Date and Time Accessed
+                    </th>
+                    <th class="px-4 py-2 text-gray-700 text-left border-r font-bold text-base">Duration</th>
+                    <th class="px-4 py-2 text-gray-700 text-left border-r font-bold text-base">Process</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="app in app_usage" :key="app.id">
+                    <td class="border-r border-b text-base py-2 px-4 border-l">
+                      <div class="flex items-center">
+                        <div>
+                          <img class="activity-icon mr-3 w-[32px]" :src="`data:image/png;base64,${app.app_icon}`" />
+                        </div>
+                        <div class="text-ellipsis overflow-hidden whitespace-nowrap">{{ app.app_name }}</div>
                       </div>
-                      <div class="text-ellipsis overflow-hidden whitespace-nowrap">{{ app.app_name }}</div>
-                    </div>
-                  </td>
-                  <td class="border-r border-b text-base py-2 px-4">
-                    {{ app.datetime }}
-                  </td>
-                  <td class="border-r border-b text-base py-2 px-4">
-                    {{ app.duration }}
-                  </td>
-                  <td class="border-r border-b text-base py-2 px-4">
-                    {{ app.process }}
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+                    </td>
+                    <td class="border-r border-b text-base py-2 px-4">
+                      {{ app.datetime }}
+                    </td>
+                    <td class="border-r border-b text-base py-2 px-4">
+                      {{ app.duration }}
+                    </td>
+                    <td class="border-r border-b text-base py-2 px-4">
+                      {{ app.process }}
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
 
           <div class="macro">
             <h3 class="text-md font-semibold mb-3">Website Activity</h3>
-            <div v-if="!website_activities.length" class="animate-pulse p-3 mx-auto flex items-center justify-center">
+            <div v-if="isLoading.web_activities" class="animate-pulse p-3 mx-auto flex items-center justify-center">
               <div class="mx-auto p-4">
                 Initializing Website Activities...
               </div>
             </div>
-            <table v-else class="w-full">
-              <thead>
-                <tr class="bg-gray-50 text-left border">
-                  <th class="px-4 py-2 text-gray-700 text-left border-r border-l font-bold text-base">
-                    Website
-                  </th>
-                  <th class="px-4 py-2 text-gray-700 text-left border-r font-bold text-base">
-                    Date and Time Accessed
-                  </th>
-                  <th class="px-4 py-2 text-gray-700 text-left border-r font-bold text-base">Duration</th>
-                  <th class="px-4 py-2 text-gray-700 text-left border-r font-bold text-base">URL</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="web_activity in website_activities" :key="web_activity.id">
-                  <td class="border-r border-b text-base py-2 px-4 border-l">
-                    <div class="flex items-center">
-                      <div>
-                        <img class="activity-icon mr-3 w-[32px]"
-                          :src="`data:image/png;base64,${web_activity.app_icon}`" />
+            
+            <div v-else>
+              <h3 v-if="!website_activities.length" class="text-center">
+                No Website Used
+              </h3>
+
+              <table v-else class="w-full">
+                <thead>
+                  <tr class="bg-gray-50 text-left border">
+                    <th class="px-4 py-2 text-gray-700 text-left border-r border-l font-bold text-base">
+                      Website
+                    </th>
+                    <th class="px-4 py-2 text-gray-700 text-left border-r font-bold text-base">
+                      Date and Time Accessed
+                    </th>
+                    <th class="px-4 py-2 text-gray-700 text-left border-r font-bold text-base">Duration</th>
+                    <th class="px-4 py-2 text-gray-700 text-left border-r font-bold text-base">URL</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="web_activity in website_activities" :key="web_activity.id">
+                    <td class="border-r border-b text-base py-2 px-4 border-l">
+                      <div class="flex items-center">
+                        <div>
+                          <img class="activity-icon mr-3 w-[32px]"
+                            :src="`data:image/png;base64,${web_activity.app_icon}`" />
+                        </div>
+                        <div class="text-ellipsis overflow-hidden whitespace-nowrap">{{ web_activity.website }}</div>
                       </div>
-                      <div class="text-ellipsis overflow-hidden whitespace-nowrap">{{ web_activity.website }}</div>
-                    </div>
-                  </td>
-                  <td class="border-r border-b text-base py-2 px-4">
-                    {{ web_activity.datetime }}
-                  </td>
-                  <td class="border-r border-b text-base py-2 px-4">
-                    {{ web_activity.duration }}
-                  </td>
-                  <td class="border-r border-b text-base py-2 px-4">
-                    {{ web_activity.url }}
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+                    </td>
+                    <td class="border-r border-b text-base py-2 px-4">
+                      {{ web_activity.datetime }}
+                    </td>
+                    <td class="border-r border-b text-base py-2 px-4">
+                      {{ web_activity.duration }}
+                    </td>
+                    <td class="border-r border-b text-base py-2 px-4">
+                      {{ web_activity.url }}
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </PerfectScrollbar>
@@ -128,18 +141,20 @@
 // npm dependencies
 import { computed, onMounted, ref, type PropType } from 'vue'
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
+import { format } from 'date-fns';
 
 // types
 import type { WinWinReport } from '@/types/WinWinReport/WinWinReport'
-import StatisticOverview from '@/components/atomic-design/organisms/Macros/Teramind/components/StatisticOverview.vue'
+import type { Application } from '@/types/Teramind/Application';
+import type { Website } from '@/types/Teramind/Website';
 
 // store
 import { productivityStore } from '@/stores/teramind/productivity';
+import { websiteStore } from '@/stores/teramind/website';
+import { applicationStore } from '@/stores/teramind/application';
 
 // common components
-import { format } from 'date-fns';
-import { applicationStore } from '@/stores/teramind/application';
-import { websiteStore } from '@/stores/teramind/website';
+import StatisticOverview from '@/components/atomic-design/organisms/Macros/Teramind/components/StatisticOverview.vue'
 
 const props = defineProps({
   winWinReport: {
@@ -157,11 +172,11 @@ const isLoading = ref({
   web_activities: false
 })
 const activities = ref({})
-const app_usage: any = ref([])
-const website_activities: any = ref([])
+const app_usage = ref<Application[]>([])
+const website_activities = ref<Website[]>([])
 const query = computed(() => {
   return {
-    from: props.winWinReport.period_start_date,
+    from: props.winWinReport.period_end_date,
     to: props.winWinReport.period_end_date,
     user_id: props.winWinReport.user_id
   }
