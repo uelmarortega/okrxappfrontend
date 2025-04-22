@@ -24,20 +24,19 @@
   </div>
   <div>
     <div
-      class="flex-col border-b border-t absolute left-0 right-0 bg-white shadow-s dark:border-b-gray-600 dark:border-t-gray-600"
+      class="flex-col border-b border-t absolute left-0 right-0 bg-white shadow-s dark:bg-black-700 dark:border-b-gray-600 dark:border-t-gray-600"
       v-if="clipForReordering">
       <div class="pt-2 px-6">
-        <div class="text-gray-600 text-[11px] font-bold">Reorder Team Vertically</div>
-        <div class="text-gray-700 text-[14px] font-bold">{{ clipForReordering.team_name }}</div>
+        <div class="text-gray-600 text-[11px] font-bold dark:text-black-400">Reorder Team Vertically</div>
+        <div class="text-gray-700 text-[14px] font-bold dark:text-white">{{ clipForReordering.team_name }}</div>
       </div>
 
     </div>
-    <div class="flex-col border-b border-t absolute left-0 right-0 bg-white shadow-s dark:border-b-gray-600 dark:border-t-gray-600" v-else-if="clipForReconnect">
+    <div class="flex-col border-b border-t absolute left-0 right-0 bg-white shadow-s dark:bg-black-700 dark:border-b-gray-600 dark:border-t-gray-600" v-else-if="clipForReconnect">
       <div class="pt-2 px-6">
-        <div class="text-gray-600 text-[11px] font-bold">Reconnect Team</div>
-        <div class="text-gray-700 text-[14px] font-bold">{{ clipForReconnect.team_name }}</div>
+        <div class="text-gray-600 text-[11px] font-bold dark:text-black-400">Reconnect Team</div>
+        <div class="text-gray-700 text-[14px] font-bold dark:text-white">{{ clipForReconnect.team_name }}</div>
       </div>
-
     </div>
     <div class="border-b border-t absolute left-0 right-0 bg-white shadow-s flex items-center dark:bg-black-700 dark:border-b-gray-600 dark:border-t-gray-600"
       :class="{ 'left-[300px]': clickedTeamFilter }" v-else>
