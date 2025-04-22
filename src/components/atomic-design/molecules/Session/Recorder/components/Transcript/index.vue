@@ -31,7 +31,7 @@
               <div v-for="(  item, index  ) in baseStaticFilter  " :key="index">
                 <div class="px-3 mt-1" v-tippy="{ content: item.name, placement: 'right' }">
                   <div class="flex items-center text-sm dark:text-white">
-                    <input class="border border-gray-400 rounded-sm mr-3 dark:border-gray-600" type="checkbox" :checked="isSelected(item)"
+                    <input class="border border-gray-400 rounded-sm mr-3 dark:border-gray-600 dark:bg-black-600" type="checkbox" :checked="isSelected(item)"
                       @change="toggleSelection(item)" />
                     {{ item.name }}
                   </div>

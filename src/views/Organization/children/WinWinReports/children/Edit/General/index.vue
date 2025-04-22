@@ -63,7 +63,7 @@
             access this.
           </div>
           <div class="flex items-center  gap-x-1">
-            <input type="checkbox" id="checkbox" class="rounded border border-gray-300 focus:ring-0 focus:ring-transparent" value="all-info" v-model="form.client_data_sharing" />
+            <input type="checkbox" id="checkbox" class="rounded border border-gray-300 focus:ring-0 focus:ring-transparent dark:bg-black-600" value="all-info" v-model="form.client_data_sharing" />
             <label for="checkbox" class="text-base text-gray-900">Share data to Go.team</label>
           </div>
         </div>
