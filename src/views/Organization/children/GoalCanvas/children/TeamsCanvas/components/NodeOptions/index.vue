@@ -1,6 +1,7 @@
 <template>
+  <!-- z-10 -->
   <div
-    class="border-b border-t absolute left-0 right-0 bg-white shadow-s flex items-center z-10 dark:bg-black-700 dark:border-b-gray-600 dark:border-t-gray-600"
+    class="border-b border-t absolute left-0 right-0 bg-white shadow-s flex items-center z-5 dark:bg-black-700 dark:border-b-gray-600 dark:border-t-gray-600"
     :class="{ 'left-[300px]': isTeamFilter }">
     <div class="flex items-center">
       <Fa :icon="['fal', 'filter']"
