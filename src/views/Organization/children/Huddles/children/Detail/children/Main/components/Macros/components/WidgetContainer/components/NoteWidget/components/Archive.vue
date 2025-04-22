@@ -6,7 +6,7 @@
   <div v-else-if="sortedAndFilteredNotes.length > 0">
     <div class="p-4 pb-2 flex">
       <div class="font-semibold">Huddle Notes</div>
-      <div class="ml-auto flex items-center"><input type="checkbox" v-model="isDeleteMultiple" class="rounded mr-2"
+      <div class="ml-auto flex items-center"><input type="checkbox" v-model="isDeleteMultiple" class="rounded mr-2 dark:bg-black-600"
           v-tippy="'Multiple delete'">
         <button @click="deleteMultipleNotes" :disabled="selectedNotes.length <= 1" v-if="isDeleteMultiple"
           :class="selectedNotes.length <= 1 ? 'text-gray-500' : 'text-red-500'">
@@ -25,7 +25,7 @@
                 :class="loadedNoteId == note.note_id ? 'border-blue-600' : 'border-gray-200'">
                 <div class="flex items-center mb-2">
                   <div class="mr-2 mt-3" v-if="isDeleteMultiple"><input type="checkbox" v-model="selectedNotes"
-                      :value="note" class="rounded"></div>
+                      :value="note" class="rounded dark:bg-black-600"></div>
                   <div class="flex-grow truncate mt-3"> {{ stripHTML(note.text) }}</div>
                   <div class="absolute top-0 left-2 text-base text-gray-500 space-x-4 mt-1">
                     {{ dateNote(note) }}
