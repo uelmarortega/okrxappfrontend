@@ -12,7 +12,7 @@
         </div>
       </div>
     </div>
-    <div class="shadow bg-white" v-else>
+    <div class="shadow bg-white dark:bg-black-700" v-else>
       <div class="relative grow mt-[1px]" v-for="(okrx) in displayableOkrx" :key="okrx.okrx.okrx_id">
         <CardDisplay :okrx="okrx" />
       </div>
