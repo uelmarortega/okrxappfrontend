@@ -51,12 +51,12 @@
   <div v-else>
     <div class="absolute-center text-center">
       <div class="text-gray-500 mb-3">
-        <Fa :icon="['fad', 'notes']" class="text-[50px]" />
+        <Fa :icon="['fad', 'notes']" class="text-[50px] dark:text-black-400" />
       </div>
       <div>
-        <div class="text-lg">No Huddle Notes</div>
+        <div class="text-lg dark:text-black-400">No Huddle Notes</div>
         <div class="text-sm mt-1">
-          <Button variant="light" size="sm" @click="addNote">
+          <Button variant="light" size="sm" @click="addNote" class="dark:text-white dark:bg-black-600">
             Add Notes
           </Button>
         </div>
