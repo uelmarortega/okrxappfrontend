@@ -9,7 +9,7 @@
       <div class="flex">
 
         <SessionButton v-if="authOneOnOneUser && session.meta?.pre_meeting_insight_status == 'completed'"
-          :session="session" :oneOnOneUser="authOneOnOneUser" />
+          :session="session" :oneOnOneUser="authOneOnOneUser" :userMember="userMember" />
       </div>
     </div>
 
