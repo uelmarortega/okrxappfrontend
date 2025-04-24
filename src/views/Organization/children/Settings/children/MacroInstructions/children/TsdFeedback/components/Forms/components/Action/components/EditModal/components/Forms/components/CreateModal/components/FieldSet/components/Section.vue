@@ -1,17 +1,17 @@
 <template>
   <div>
-    <div class="section p-2 hover:bg-gray-100 hover:shadow rounded relative cursor-grab active:cursor-grabbing"
-      :class="isSelected ? 'ring-primary ring-1 bg-gray-100 shadow' : ''">
+    <div class="section p-2 hover:bg-gray-100 hover:shadow rounded relative cursor-grab active:cursor-grabbing dark:bg-black-600"
+      :class="isSelected ? 'ring-primary ring-0 bg-gray-100 shadow' : ''">
       <div class="p-3">
         <div class="text-lg">
-          <span v-if="formField.label">
+          <span v-if="formField.label" class="dark:text-white">
             {{ formField.label }}
           </span>
-          <span v-else class="text-gray-500">
+          <span v-else class="text-gray-500 dark:text-white">
             Title Placeholder
           </span>
         </div>
-        <div class="tiptap ProseMirror p-0 my-3" v-if="formField.description" v-html="formField.description">
+        <div class="tiptap ProseMirror p-0 my-3 dark:text-black-400" v-if="formField.description" v-html="formField.description">
         </div>
       </div>
 
@@ -22,21 +22,21 @@
         </template>
 
         <template v-slot:footer>
-          <div class="border border-dashed p-3 bg-light rounded">+ Drag any rating scale here.</div>
+          <div class="border border-dashed p-3 bg-light rounded dark:bg-black-800/50 dark:text-black-400 dark:border-gray-600">+ Drag any rating scale here.</div>
         </template>
       </Draggable>
 
       <div class="absolute right-[5px] top-[5px] options">
         <!-- edit and delete options -->
-        <button @click="edit" class="hover:text-primary w-[30px] h-[30px] rounded-full border bg-white">
+        <button @click="edit" class="hover:text-primary w-[30px] h-[30px] rounded-full border bg-white dark:bg-black-600 dark:border-gray-600 dark:text-black-400 dark:hover:text-white">
           <Fa :icon="['fal', 'pen']" />
         </button>
-        <button @click="removeSection" class="hover:text-danger w-[30px] h-[30px] rounded-full border bg-white">
+        <button @click="removeSection" class="hover:text-danger w-[30px] h-[30px] rounded-full border bg-white dark:bg-black-600 dark:border-gray-600 dark:text-black-400 dark:hover:text-white">
           <Fa :icon="['fal', 'trash-alt']" />
         </button>
       </div>
     </div>
-    <div class="my-4 border-b"></div>
+    <div class="my-4 border-b dark:border-b-gray-600"></div>
   </div>
 </template>
 <script setup lang="ts">
@@ -78,8 +78,8 @@ function removeSection() {
     text: 'Are you sure?',
     icon: 'warning',
     showCancelButton: true,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
+    confirmButtonColor: '#4D11F6',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Confirm',
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading()
@@ -101,8 +101,8 @@ function handleRemove(data: any) {
     text: 'Are you sure?',
     icon: 'warning',
     showCancelButton: true,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
+    confirmButtonColor: '#4D11F6',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Confirm',
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading()

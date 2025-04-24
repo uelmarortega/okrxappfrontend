@@ -4,39 +4,45 @@
   </svg>
 </template>
 <style lang="scss" scoped>
-    .muted {
-        path{
-            fill: #b9bbbc;
-        }
-    }
-
-    .dark {
-        path{
-            fill: #1d1d1d;
-        }
-    }
-
-    .gray-dark {
-        path{
-            fill: #3b3b3b;
-        }
-    }
-
-    .warning {
-        path{
-            fill: #ff8a3c;
-        }
-    }
-
-    .success {
-        path{
-            fill: #0be881;
-        }
+.dark {
+  .white {
+    path {
+      fill: #ffffff !important;
     }
     
-    .primary {
-        path{
-            fill: var(--primary);
-        }
+  }
+}
+
+.dark {
+  .gray {
+    path {
+      fill: #9ca3af !important;
     }
+  }
+}
+
+.default {
+  path {
+    fill: #4b5563 !important;
+  }  
+}
+
+
+.warning {
+  path {
+    fill: #ff8a3c;
+  }
+}
+
+.success {
+  path {
+    fill: #0be881;
+  }
+}
+
+.primary {
+  path {
+    fill: #4D11F6;
+  }
+}
 </style>

@@ -1,13 +1,13 @@
 <template>
   <div class="day" :class="isActive ? 'highlight' : ''">
-      <div class="bg-white flex border-b">
+      <div class="bg-white flex border-b dark:bg-black-800 dark:border-b-gray-600">
           <div class="flex px-3 py-2 flex-1">
-              <div class="h5" :class="isActive ? 'px-2 rounded bg-primary text-white' : ''"> {{dateString}} </div>
-              <div class="ml-auto text-muted"> {{dayString}} </div>
+              <div class="h5 dark:text-black-400" :class="isActive ? 'px-2 rounded bg-primary !text-white' : ''"> {{dateString}} </div>
+              <div class="ml-auto text-muted dark:text-black-400"> {{dayString}} </div>
           </div>
           <div v-if="isLastDayOfWeek">
               <button @click="$emit('navigate')" class="next-btn p-2 h-100">
-                  <Fa :icon="['fal', 'chevron-right']" />
+                  <Fa :icon="['fal', 'chevron-right']" class="dark:text-black-400" />
               </button>
           </div>
       </div>
@@ -46,6 +46,10 @@ const isActive = computed(() => isToday(props.date))
 
     &.highlight {
         background-color: #edeef4;
+    }
+
+    .dark  &.highlight {
+      background-color: #1f2937;
     }
 }
 </style>

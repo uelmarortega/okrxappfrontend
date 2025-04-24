@@ -3,10 +3,10 @@
     <div class="flex">
       <div v-if="children.length > 0">
         <button @click="expand" class="p-2 px-3">
-          <Fa :icon="['fas', reportOutReporter.is_expanded ? 'chevron-up' : 'chevron-down']" />
+          <Fa :icon="['fas', reportOutReporter.is_expanded ? 'chevron-up' : 'chevron-down']" class="dark:text-black-400" />
         </button>
       </div>
-      <div class="p-2 cursor-pointer hover:bg-gray-200 grow rounded" :class="(isSelectedInControlView
+      <div class="p-2 cursor-pointer hover:bg-gray-200 dark:hover:bg-black-700 dark:hover:text-black-400 dark:text-black-400 grow rounded" :class="(isSelectedInControlView
         ? '!bg-warning shadow-md text-white'
         : isSelected
           ? '!bg-primary shadow-md text-white'
@@ -21,11 +21,11 @@
         <div v-else-if="reportOutReporter.reporter_type === ReportOutReporterType.User" class="flex">
           <UserAvatar class="mr-2" v-if="user" :user="user" />
           <div>
-            <div class="line-clamp-1">
+            <div class="line-clamp-1 dark:text-white">
               {{ user?.profile?.full_name }}
             </div>
             <div :class="{ 'text-white grow rounded': isSelectedInControlView || isSelected }"
-              class="text-sm text-gray-600 line-clamp-1">
+              class="text-sm text-gray-600 line-clamp-1 dark:text-black-400">
               {{ user?.profile?.role ? user.profile.role : 'Unassigned' }}
             </div>
           </div>

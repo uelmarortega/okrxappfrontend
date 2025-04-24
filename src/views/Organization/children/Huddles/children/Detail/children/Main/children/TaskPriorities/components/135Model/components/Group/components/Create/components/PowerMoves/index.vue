@@ -1,9 +1,9 @@
 <template>
   <Modal ref="modal" title="">
-    <div class="bg-white rounded w-[800px]">
-      <div class="flex items-center border-b px-4 py-4">
-        <p class="text-gray-900">Select OKRx Scoreboard</p>
-        <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
+    <div class="bg-white rounded w-[800px] dark:bg-black-700">
+      <div class="flex items-center border-b px-4 py-4 dark:border-b-gray-600">
+        <p class="text-gray-900 dark:text-white">Select OKRx Scoreboard</p>
+        <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer dark:text-black-400 dark:hover:text-white" @click="hide" />
       </div>
 
       <div class="mt-5 text-center px-6">
@@ -20,7 +20,7 @@
           class="text-danger px-3 py-1.5 text-base rounded hover:bg-danger/[.15]">
           Discard
         </button>
-        <button :disabled="form.busy" class="text-white bg-primary px-3 py-1.5 text-base rounded" @click="submit">
+        <button :disabled="form.busy" class="text-white bg-primary px-3 py-1.5 text-base rounded dark:!bg-primary dark:!text-white" @click="submit">
           <spinner v-if="form.busy" class="inline-block mr-1" />
           Save
         </button>

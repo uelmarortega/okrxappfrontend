@@ -1,10 +1,10 @@
 <template>
   <UserDetails v-if="winWinClientPoc.user_id && user" :user="user" />
   <div v-else>
-    <div>
+    <div class="dark:text-white">
       {{ winWinClientPoc.first_name + ' ' + winWinClientPoc.last_name }}
     </div>
-    <div class="text-sm text-gray-500">
+    <div class="text-sm text-gray-500 dark:text-black-400">
       {{ winWinClientPoc.role }}
     </div>
   </div>

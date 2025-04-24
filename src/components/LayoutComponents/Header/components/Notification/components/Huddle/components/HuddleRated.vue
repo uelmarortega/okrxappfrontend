@@ -8,8 +8,8 @@
           />
         </div>
         <div class="w-[310px]">
-            <span class="text-[0.78rem] text-[#535A78]"><b>{{assessor.profile.first_name}} {{assessor.profile.last_name}}</b> rated <b>{{notification.data.huddle_name}}</b></span>
-            <div class="text-xs text-gray-500">{{currentDate}}</div>
+            <span class="text-[0.78rem] text-[#535A78] dark:text-white"><b>{{assessor.profile.first_name}} {{assessor.profile.last_name}}</b> rated <b>{{notification.data.huddle_name}}</b></span>
+            <div class="text-xs text-gray-500 dark:text-black-400">{{currentDate}}</div>
         </div>
     </router-link>
 </template>

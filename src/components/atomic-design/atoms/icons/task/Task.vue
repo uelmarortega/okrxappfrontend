@@ -9,7 +9,7 @@
           height="16"
           rx="2"
           transform="translate(22 154)"
-          fill="#2d8fff"
+          fill="#4D11F6"
         />
       </g>
       <g

@@ -1,6 +1,7 @@
 <template>
   <div>
-    <div class="border bg-white w-full rounded mb-2 hover:shadow-md cursor-pointer"
+    <div
+      class="border bg-white w-full rounded mb-2 hover:shadow-md cursor-pointer dark:bg-black-900 dark:text-white dark:border-gray-600"
       v-for="(schedule, index) in positionedSchedules" :key="index">
       <CalendarItem :date="date" :schedule="schedule" :key="schedule.schedule_id + '-' + date.getTime()" :view="view" />
     </div>

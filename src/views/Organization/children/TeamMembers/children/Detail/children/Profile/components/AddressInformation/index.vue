@@ -1,12 +1,12 @@
 <template>
   <div class="mt-8" v-if="profile?.profile_id">
-    <div class="mb-6 pb-4 border-b-[1px] text-sm">
+    <div class="mb-6 pb-4 border-b-[1px] text-sm dark:border-b-gray-600">
       <CurrentAddress :currentAddress="profile?.current_address" :profile_id="profile.profile_id"
         :user_id="profile.user_id" ref="currentAddress" />
       <div class="flex">
         <!-- @vue-ignore -->
         <Checkbox class="mb-3" v-model="form.use_both_address" @click="updateProfile" value="true"></Checkbox>
-        <p class="text-gray-600">Also use as my permanent address</p>
+        <p class="text-gray-600 dark:text-black-400">Also use as my permanent address</p>
       </div>
     </div>
     <PermanentAddress :permanentAddress="profile?.permanent_address" :profile_id="profile.profile_id"

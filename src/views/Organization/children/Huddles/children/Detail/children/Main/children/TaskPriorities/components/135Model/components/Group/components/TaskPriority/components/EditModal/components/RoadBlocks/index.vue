@@ -3,9 +3,9 @@
     <div class="flex items-center justify-between pb-3">
       <div class="flex">
         <img src="/images/task/icon-roadblock.svg" class="w-4 h-4 mr-2" />
-        <div class="text-[14px] font-bold">Road Blocks / Clear-a-Path</div>
+        <div class="text-[14px] font-bold dark:text-black-400">Road Blocks / Clear-a-Path</div>
       </div>
-      <div v-if="taskLinks.length > 0" class="text-gray-500">
+      <div v-if="taskLinks.length > 0" class="text-gray-500 dark:text-black-400">
         {{taskLinks.length}} tasks
       </div>
 
@@ -14,7 +14,7 @@
       <VTaskLink class="mb-3" v-for="task_link in taskLinks" :key="task_link.task_link_id" :task-link="task_link" />
     </div>
     <div class="pt-4 px-4">
-        <Button v-if="!showTaskClearAPath" @click="showTaskClearAPath = true" class=" text-primary" color="blue" outline><Fa :icon="['fal', 'plus']" /> Add</Button>
+        <Button v-if="!showTaskClearAPath" @click="showTaskClearAPath = true" class=" text-primary dark:text-white dark:bg-primary" color="blue" outline><Fa :icon="['fal', 'plus']" /> Add</Button>
         <CreateClearAPath :task="task!" v-else @cancel="showTaskClearAPath = false"/>
     </div>
    </div>

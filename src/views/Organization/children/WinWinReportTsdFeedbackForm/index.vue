@@ -2,18 +2,18 @@
   <div class="h-full relative">
     <PerfectScrollbar class="!absolute p-4 w-full h-full">
       <div v-if="winWinReport && isLoaded && isAllowed" class="max-w-[1140px] mx-auto pb-6">
-        <div class="text-lg font-semibold py-3">
+        <div class="text-lg font-semibold py-3 dark:text-white">
           {{ winWinReport.name }}
         </div>
         <WinWinReportDetails class="mb-3" :win-win-report="winWinReport" />
 
         <div class="flex justify-center gap-3 mb-5 mt-5">
-          <Button activeClass="!bg-gray-200" :to="{ name: 'tsd_feedback_form.forms' }"
-            variant="light" class="rounded-full">
+          <Button activeClass="!bg-gray-200 dark:!bg-primary dark:text-white" :to="{ name: 'tsd_feedback_form.forms' }"
+            variant="light" class="rounded-full dark:!bg-black-600 dark:border-gray-600 dark:text-white">
             Feedback Form
           </Button>
-          <Button activeClass="!bg-gray-200" :to="{ name: 'tsd_feedback_form.value_ratings' }" variant="light"
-            class="rounded-full">
+          <Button activeClass="!bg-gray-200 dark:!bg-primary dark:text-white" :to="{ name: 'tsd_feedback_form.value_ratings' }" variant="light"
+            class="rounded-full dark:!bg-black-600 dark:border-gray-600 dark:text-white">
             Company Values Rating
           </Button>
         </div>

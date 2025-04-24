@@ -1,18 +1,18 @@
 <template>
   <div>
-    <h6 class="font-normal text-gray-900 leading-normal">Participants</h6>
-    <h6 class="font-normal text-gray-600 leading-normal mb-4">
+    <h6 class="font-normal text-gray-900 leading-normal dark:text-white">Participants</h6>
+    <h6 class="font-normal text-gray-600 leading-normal mb-4 dark:text-black-400">
       Search a group or specify team members to participate during the retrospective
     </h6>
     <div class="space-y-4">
       <div class="space-y-2">
-        <label for="retro_name" class="text-[.875rem] leading-normal text-gray-600 font-normal">Select from Huddle Group
+        <label for="retro_name" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">Select from Huddle Group
         </label>
-        <div class="grid grid-cols-2 items-center gap-1 border border-gray-300 rounded p-1" v-if="form.huddles.length">
-          <div class="flex items-center justify-between bg-gray-200 px-3 py-1.5 rounded cursor-auto"
+        <div class="grid grid-cols-2 items-center gap-1 border border-gray-300 rounded p-1 dark:border-gray-600" v-if="form.huddles.length">
+          <div class="flex items-center justify-between bg-gray-200 px-3 py-1.5 rounded cursor-auto dark:bg-black-600"
             v-for="retro_huddle in form.huddles" :key="retro_huddle.huddle_id">
             <div>
-              <p class="text-[.875rem] font-normal leading-relaxed text-gray-600">
+              <p class="text-[.875rem] font-normal leading-relaxed text-gray-600 dark:text-black-400">
                 {{ retro_huddle.huddle.name }}
               </p>
             </div>
@@ -25,26 +25,26 @@
         :exclude-huddle-ids="form.huddles.map((huddle: any) => huddle.huddle_id)" useSlot>
           <template v-slot:default="item">
             <div class="block space-y-1">
-              <p class="text-sm">{{ item.name }}</p>
-              <p class="text-sm text-gray-500">{{ item.huddle_users.length }} team members</p>
+              <p class="text-sm dark:text-white">{{ item.name }}</p>
+              <p class="text-sm text-gray-500 dark:text-black-400">{{ item.huddle_users.length }} team members</p>
             </div>
           </template>
         </HuddleSearchSelect>
       </div>
       <div class="space-y-2" v-if="members.length">
-        <label for="retro_name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+        <label for="retro_name" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
           Individuals
         </label>
-        <div class="flex items-center justify-between border border-gray-300 px-4 py-3 rounded-md"
+        <div class="flex items-center justify-between border border-gray-300 px-4 py-3 rounded-md dark:border-gray-600"
           v-for="member in members" :key="member.user_id">
           <div class="flex items-center gap-x-2">
             <UserAvatar id="retro_user_participant" class="text-base font-semibold !text-gray-500" :size="35"
               :user="member.user" />
             <div class="flex flex-col">
-              <p class="text-gray-600 font-medium leading-normal">
+              <p class="text-gray-600 font-medium leading-normal dark:text-white">
                 {{ member.user.profile?.full_name }}
               </p>
-              <p class="text-sm text-gray-500">{{ member.user.profile?.role }}</p>
+              <p class="text-sm text-gray-500 dark:text-black-400">{{ member.user.profile?.role }}</p>
             </div>
           </div>
           <div class="cursor-pointer">
@@ -52,10 +52,10 @@
           </div>
         </div>
       </div>
-      <div class="p-4 bg-gray-200 flex items-center gap-x-2 rounded-md cursor-pointer"
+      <div class="p-4 bg-gray-200 flex items-center gap-x-2 rounded-md cursor-pointer dark:bg-black-900/50"
         @click="showAddMember = !showAddMember">
-        <Fa :icon="['fal', 'user-plus']" class="text-gray-700" />
-        <h6 class="text-gray-700">Add Member</h6>
+        <Fa :icon="['fal', 'user-plus']" class="text-gray-700 dark:text-black-400" />
+        <h6 class="text-gray-700 dark:text-black-400">Add Member</h6>
       </div>
       <div v-if="showAddMember">
         <SearchSelect ref="membersSelect" label="Members" @selectedItem="handleMemberSelected"

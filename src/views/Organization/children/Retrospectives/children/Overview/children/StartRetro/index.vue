@@ -7,7 +7,7 @@
           <div class="ml-auto">
             <Button :disabled="form.busy" @click="submit">
               Submit
-              <Spinner v-if="form.busy" class="ml-2 inline-block" />
+              <Spinner color="purple" v-if="form.busy" class="ml-2 inline-block" />
               <Fa v-else class="ml-2 text-md" :icon="['fal', 'arrow-right']" />
             </Button>
           </div>
@@ -19,7 +19,7 @@
           <div class="ml-auto">
             <Button :disabled="form.busy" @click="submit">
               Submit
-              <Spinner v-if="form.busy" class="ml-2 inline-block" />
+              <Spinner color="purple" v-if="form.busy" class="ml-2 inline-block" />
               <Fa v-else class="ml-2 text-md" :icon="['fal', 'arrow-right']" />
             </Button>
           </div>

@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="text-lg mb-3">Virtual Background</div>
+    <div class="text-lg mb-3 dark:text-black-400">Virtual Background</div>
 
     <BackgroundItem
       class="inline-block mr-2"

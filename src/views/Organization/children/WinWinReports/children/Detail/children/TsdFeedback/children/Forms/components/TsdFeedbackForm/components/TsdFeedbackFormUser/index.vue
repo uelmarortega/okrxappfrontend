@@ -1,18 +1,18 @@
 <template>
-  <div class="bg-white rounded hover:shadow p-3">
+  <div class="bg-white rounded hover:shadow p-3 dark:bg-black-800/50">
     <div v-if="user" class="flex mb-3">
       <div class="mr-3">
         <UserAvatar :user="user" />
       </div>
       <div>
-        <div>
+        <div class="dark:text-white">
           {{ user.profile?.full_name }}
         </div>
-        <div class="text-gray-500 text-sm">
+        <div class="text-gray-500 text-sm dark:text-black-400">
           {{ user.profile?.role }}
         </div>
       </div>
-      <div v-if="responseDate" class="ml-auto text-sm text-gray-500" v-tippy="'Responded Date'">
+      <div v-if="responseDate" class="ml-auto text-sm text-gray-500 dark:text-black-400" v-tippy="'Responded Date'">
         {{ useDateFormatter().formatDateTime(responseDate) }}
       </div>
     </div>

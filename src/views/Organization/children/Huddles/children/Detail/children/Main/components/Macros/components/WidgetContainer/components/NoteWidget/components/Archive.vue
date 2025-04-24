@@ -5,11 +5,11 @@
   </div>
   <div v-else-if="sortedAndFilteredNotes.length > 0">
     <div class="p-4 pb-2 flex">
-      <div class="font-semibold">Huddle Notes</div>
-      <div class="ml-auto flex items-center"><input type="checkbox" v-model="isDeleteMultiple" class="rounded mr-2"
+      <div class="font-semibold dark:text-black-400">Huddle Notes</div>
+      <div class="ml-auto flex items-center"><input type="checkbox" v-model="isDeleteMultiple" class="rounded mr-2 dark:bg-black-600"
           v-tippy="'Multiple delete'">
         <button @click="deleteMultipleNotes" :disabled="selectedNotes.length <= 1" v-if="isDeleteMultiple"
-          :class="selectedNotes.length <= 1 ? 'text-gray-500' : 'text-red-500'">
+          :class="selectedNotes.length <= 1 ? 'text-gray-500 dark:text-black-400' : 'text-red-500'">
           <Fa :icon="['fal', 'trash-alt']"></Fa>
         </button>
       </div>
@@ -22,16 +22,16 @@
             <PerfectScrollbar ref="scrollable" class="!absolute w-full !h-[70vh] p-4">
               <div v-for="note in sortedAndFilteredNotes" :key="note.note_id"
                 class="border rounded-lg p-3 flex flex-col relative mb-2"
-                :class="loadedNoteId == note.note_id ? 'border-blue-600' : 'border-gray-200'">
+                :class="loadedNoteId == note.note_id ? 'border-blue-600 dark:border-white' : 'border-gray-200 dark:border-gray-600'">
                 <div class="flex items-center mb-2">
                   <div class="mr-2 mt-3" v-if="isDeleteMultiple"><input type="checkbox" v-model="selectedNotes"
-                      :value="note" class="rounded"></div>
-                  <div class="flex-grow truncate mt-3"> {{ stripHTML(note.text) }}</div>
-                  <div class="absolute top-0 left-2 text-base text-gray-500 space-x-4 mt-1">
+                      :value="note" class="rounded dark:bg-black-600"></div>
+                  <div class="flex-grow truncate mt-3 dark:text-white"> {{ stripHTML(note.text) }}</div>
+                  <div class="absolute top-0 left-2 text-base text-gray-500 space-x-4 mt-1 dark:text-black-400">
                     {{ dateNote(note) }}
                   </div>
                   <div class="absolute top-0 right-2 flex items-center space-x-4 mt-1">
-                    <button @click="editNote(note)" class="text-gray-500 hover:text-gray-900"
+                    <button @click="editNote(note)" class="text-gray-500 hover:text-gray-900 dark:text-black-400 dark:hover:text-white"
                       v-tippy="'View/edit note'">
                       <Fa :icon="['fal', 'pen']"></Fa>
                     </button>
@@ -51,12 +51,12 @@
   <div v-else>
     <div class="absolute-center text-center">
       <div class="text-gray-500 mb-3">
-        <Fa :icon="['fad', 'notes']" class="text-[50px]" />
+        <Fa :icon="['fad', 'notes']" class="text-[50px] dark:text-black-400" />
       </div>
       <div>
-        <div class="text-lg">No Huddle Notes</div>
+        <div class="text-lg dark:text-black-400">No Huddle Notes</div>
         <div class="text-sm mt-1">
-          <Button variant="light" size="sm" @click="addNote">
+          <Button variant="light" size="sm" @click="addNote" class="dark:text-white dark:bg-black-600">
             Add Notes
           </Button>
         </div>

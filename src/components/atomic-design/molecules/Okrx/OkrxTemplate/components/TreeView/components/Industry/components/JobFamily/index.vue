@@ -1,18 +1,18 @@
 <template>
   <div class="relative">
-      <div class="flex py-[2px]">
+      <div class="flex py-[2px] items-center">
           <div class="expand-btn-container">
-              <button class="border py-[-2px] px-1 rounded text-sm" :class="{'px-[5px]':isExpanded}" @click="expand">
+              <button class="border py-[-2px] px-1 rounded text-sm dark:border-gray-600 dark:text-white" :class="{'px-[5px]':isExpanded}" @click="expand">
                   {{isExpanded ? '-' : '+'}}
               </button>
           </div>
-          <div class="flex ml-4">
+          <div class="flex ml-5">
               <Checkbox
                   v-model="checked"
                   :value="true"
                   :label="''"
                   />
-              <span class="ml-3 text-[14px]">{{ jobFamily.name }}</span>
+              <span class="ml-3 text-[14px] dark:text-black-400">{{ jobFamily.name }}</span>
           </div>
       </div>    
       <div class="positions-list" v-if="isExpanded">

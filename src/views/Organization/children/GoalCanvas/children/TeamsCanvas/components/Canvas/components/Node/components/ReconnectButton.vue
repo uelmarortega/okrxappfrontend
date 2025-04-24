@@ -3,7 +3,7 @@
         <div class="my-auto text-center">
             <Button color="green" :disabled="form.busy"  @click="connect" >
                 <div class="flex">
-                    <Spinner class="mr-2" v-if="form.busy"/>Connect Here
+                    <Spinner color="purple" class="mr-2" v-if="form.busy"/>Connect Here
                 </div>
             </Button>
         </div>

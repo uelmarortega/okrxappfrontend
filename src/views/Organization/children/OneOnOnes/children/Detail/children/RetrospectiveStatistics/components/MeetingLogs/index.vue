@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="flex mb-2">
-      <div class="mb-3">
+      <div class="mb-3 dark:text-black-400">
         Retrospective Logs
       </div>
       <div class="ml-auto flex items-center whitespace-nowrap">

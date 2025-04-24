@@ -1,61 +1,61 @@
 <template>
   <div>
-    <div class="mb-2">Attendance Overview</div>
+    <div class="mb-2 dark:text-black-400">Attendance Overview</div>
 
-    <div class="border rounded p-3 py-4 text-right bg-white">
+    <div class="border rounded p-3 py-4 text-right bg-white dark:bg-black-800 dark:border-gray-600">
       <div class="grid grid-cols-5 gap-5">
         <div class="col">
           <div v-if="isLoading">
-            <spinner class="inline-block mr-2" />
+            <Spinner color="purple" class="inline-block mr-2" />
           </div>
-          <div class="text-lg" v-else>
+          <div class="text-lg dark:text-white" v-else>
             {{ data.total_boards }}
           </div>
-          <div class="text-gray-500">
+          <div class="text-gray-500 dark:text-black-400">
             Total Retro Board
           </div>
         </div>
         <div class="col">
           <div v-if="isLoading">
-            <spinner class="inline-block mr-2" />
+            <Spinner color="purple" class="inline-block mr-2" />
           </div>
           <div class="text-lg text-primary" v-else>
             {{ data.times_run }}
           </div>
-          <div class="text-gray-500">
+          <div class="text-gray-500 dark:text-black-400">
             Times Run
           </div>
         </div>
         <div class="col">
           <div v-if="isLoading">
-            <spinner class="inline-block mr-2" />
+            <Spinner color="purple" class="inline-block mr-2" />
           </div>
           <div class="text-lg text-success" v-else>
             {{ data.completed }}
           </div>
-          <div class="text-gray-500">
+          <div class="text-gray-500 dark:text-black-400">
             Total Completed
           </div>
         </div>
         <div class="col">
           <div v-if="isLoading">
-            <spinner class="inline-block mr-2" />
+            <Spinner color="purple" class="inline-block mr-2" />
           </div>
           <div class="text-lg text-danger" v-else>
             {{ data.missed }}
           </div>
-          <div class="text-gray-500">
+          <div class="text-gray-500 dark:text-black-400">
             Total Missed
           </div>
         </div>
         <div class="col">
           <div v-if="isLoading">
-            <spinner class="inline-block mr-2" />
+            <Spinner color="purple" class="inline-block mr-2" />
           </div>
           <div :class="'text-lg text-' + completionColor" v-else>
             {{ completionRate }}%
           </div>
-          <div class="text-gray-500">
+          <div class="text-gray-500 dark:text-black-400">
             Completion Rate
           </div>
         </div>

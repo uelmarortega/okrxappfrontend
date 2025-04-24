@@ -1,5 +1,5 @@
 <template>
-  <img class="relative h-full w-full object-scale-down bg-gray-500/50 p-3" :src="file.temporary_url">
+  <img class="relative h-full w-full object-scale-down bg-black-700/50 p-3" :src="file.temporary_url">
 </template>
 <script setup lang="ts">
 import type { File } from '@/types/File';

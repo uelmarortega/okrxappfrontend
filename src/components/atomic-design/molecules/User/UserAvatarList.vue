@@ -21,7 +21,7 @@
         </div>
       </li>
       <li v-if="!readonly"
-        class="flex items-center justify-center border border-dashed border-gray-300 bg-gray-200 text-gray-600 rounded-full h-7 w-7 hover:cursor-pointer hover:bg-gray-100 hover:text-primary"
+        class="flex items-center justify-center border border-dashed border-gray-300 bg-gray-200 text-gray-600 rounded-full h-7 w-7 hover:cursor-pointer hover:bg-gray-100 hover:text-primary dark:bg-black-600 dark:hover:text-white dark:text-black-400"
         @click="$emit('addUser', $event)" v-tippy="label">
         <Fa :icon="['fal', 'plus']" />
       </li>
@@ -68,8 +68,8 @@ function remove(user: User) {
       text: 'Remove Assignee',
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonColor: '#3085d6',
-      cancelButtonColor: '#d33',
+      confirmButtonColor: '#4D11F6',
+      cancelButtonColor: '#9ca3af',
       confirmButtonText: 'Yes, remove it!',
     }).then((result: any) => {
       if (result.isConfirmed) {

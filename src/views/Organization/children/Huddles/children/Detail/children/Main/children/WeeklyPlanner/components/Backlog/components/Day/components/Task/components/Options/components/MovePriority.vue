@@ -2,7 +2,7 @@
   <Popper ref="popper" trigger="click-to-toggle" placement="right-start"
     :popperProps="{ class: 'shadow-lg rounded z-20 no-arrow' }">
     <template #trigger>
-      <list-group-item>
+      <list-group-item class="dark:hover:!bg-gray-700">
         <template #prefix>
           <Fa :icon="['fal', 'arrow-turn-down-right']"></Fa>
         </template>
@@ -14,8 +14,8 @@
     </template>
     <template #default>
       <div>
-        <list-group>
-          <list-group-item @click="movePriority(EnumTaskPriority.OneBig)">
+        <list-group class="dark:!bg-black-700">
+          <list-group-item @click="movePriority(EnumTaskPriority.OneBig)" class="dark:hover:!bg-gray-700">
             <template #prefix>
               <Icon1Big />
             </template>
@@ -23,7 +23,7 @@
               1 big thing
             </div>
           </list-group-item>
-          <list-group-item @click="movePriority(EnumTaskPriority.ThreeMedium)">
+          <list-group-item @click="movePriority(EnumTaskPriority.ThreeMedium)" class="dark:hover:!bg-gray-700">
             <template #prefix>
               <Icon3Medium />
             </template>
@@ -31,7 +31,7 @@
               3 medium things
             </div>
           </list-group-item>
-          <list-group-item @click="movePriority(EnumTaskPriority.FiveSmall)">
+          <list-group-item @click="movePriority(EnumTaskPriority.FiveSmall)" class="dark:hover:!bg-gray-700">
             <template #prefix>
               <Icon5Small />
             </template>
@@ -39,7 +39,7 @@
               5 small things
             </div>
           </list-group-item>
-          <div class="border-t"></div>
+          <div class="border-t dark:border-t-gray-600"></div>
           <list-group-item disabled>
             <template #prefix>
               <Fa :icon="['fal', 'list']"></Fa>

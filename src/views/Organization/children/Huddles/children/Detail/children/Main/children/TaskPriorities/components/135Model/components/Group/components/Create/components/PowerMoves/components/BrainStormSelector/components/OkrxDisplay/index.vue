@@ -13,7 +13,7 @@
         <Draggable class="relative" :list="children" @sorted="handleSorted" :group="'xfactors'" handleButtonTop="5px"
           identifier-field="okrx_id" hideHandle>
           <template v-slot:body="{ item, index }">
-            <index class="child bg-white border-r border-gray-300 rounded" :okrxDisplay="item"
+            <index class="child bg-white border-r border-gray-300 rounded dark:bg-black-700 dark:border-r-gray-600" :okrxDisplay="item"
               :class="index + 1 == children.length ? 'last-child' : ''" :form="form" />
           </template>
         </Draggable>
@@ -85,6 +85,10 @@ function handleUpdateOkrx(updatedCheckboxModels: number[]) {
     top: 0px;
   }
 
+  .dark &::before {
+    background: #787E95;
+  }
+
   .child {
     position: relative;
 
@@ -99,6 +103,10 @@ function handleUpdateOkrx(updatedCheckboxModels: number[]) {
       top: 0px;
     }
 
+    .dark &::before {
+      background: #787E95;
+    }
+
     &::after {
       content: '';
       position: absolute;
@@ -110,9 +118,17 @@ function handleUpdateOkrx(updatedCheckboxModels: number[]) {
       top: 20px;
     }
 
+    .dark &::after {
+      background: #787E95;
+    }
+
     &.last-child {
       &::before {
         height: 20px;
+      }
+
+      .dark &::before {
+        background: #787E95;
       }
     }
   }

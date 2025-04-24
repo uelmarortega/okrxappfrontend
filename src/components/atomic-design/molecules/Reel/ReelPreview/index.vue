@@ -1,6 +1,6 @@
 <template>
   <Modal ref="modal">
-    <div class="h-[710px] w-[400px] rounded relative bg-white">
+    <div class="h-[710px] w-[400px] rounded relative bg-white dark:bg-black-700">
       <VideoFeed v-if="file" class="video-feed" :muted="muted" :reel="reel" />
 
       <div class="header p-4 flex">
@@ -9,10 +9,10 @@
             <UserAvatar :user="creator" />
           </div>
           <div>
-            <div class="text-white line-clamp-1">
+            <div class="text-white line-clamp-1 dark:text-white">
               {{ creator.profile?.full_name }}
             </div>
-            <div class="text-sm text-white line-clamp-1">
+            <div class="text-sm text-white line-clamp-1 dark:text-black-400">
               {{ creator.profile?.role }}
             </div>
           </div>

@@ -427,7 +427,7 @@ watch(
 
 .placeholder {
   position: fixed;
-  background: #2d8fff3b;
+  background: #4D11F63b;
   border: 1px solid var(--primary);
 
   &.top,

@@ -1,8 +1,8 @@
 <template>
-  <div class="border-t border-b bg-gray-200 p-3">
-    <div class="mb-3">
+  <div class="border-t border-b bg-gray-200 p-3 dark:bg-black-800/50 dark:border-t-gray-600 dark:border-b-gray-600">
+    <div class="mb-3 dark:text-black-400">
       Objective and Key Result
-      <div class="text text-gray-500">
+      <div class="text text-gray-500 dark:text-black-400">
         Choose which Objective and Key Result this <b>XFactor</b> should be added to.
       </div>
     </div>

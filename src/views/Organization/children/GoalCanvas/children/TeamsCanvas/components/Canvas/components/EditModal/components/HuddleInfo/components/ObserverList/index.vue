@@ -1,6 +1,6 @@
 <template>
     <div class="mt-10">
-      <h6 class="text-sm leading-normal text-gray-700 font-bold">Observers ({{ observers.length }})</h6>
+      <h6 class="text-sm leading-normal text-gray-700 font-bold dark:text-black-400">Observers ({{ observers.length }})</h6>
       <ParticipantList id="observer-list" :participants="observers" @remove-participant="handleRemoveParticipant"
         @resend-invitation="handleResendInvitation" @sorted="handleSorted" />
       <AddParticipant label="Add Observer" :hasDuration="false" :selectedUsers="selectedUsers"

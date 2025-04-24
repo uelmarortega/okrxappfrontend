@@ -3,12 +3,12 @@
     <div class="date-navigation flex justify-center items-center pb-1"
       :style="view == 'all-time' || view == 'custom' ? 'visibility: hidden' : ''" v-if="view != 'custom'">
       <button @click="prev">
-        <Fa :icon="['fal', 'arrow-left']" />
+        <Fa :icon="['fal', 'arrow-left']" class="dark:text-black-400" />
       </button>
       <div class="px-3">
         <Popper trigger="click-to-open">
           <template #trigger>
-            <a href="javascript:void(0)" class="cursor-pointer text-primary">
+            <a href="javascript:void(0)" class="cursor-pointer text-primary dark:text-white">
               {{ dateFormatSelected }}
             </a>
           </template>
@@ -19,14 +19,14 @@
         </Popper>
       </div>
       <button @click="next">
-        <Fa :icon="['fal', 'arrow-right']" />
+        <Fa :icon="['fal', 'arrow-right']" class="dark:text-black-400" />
       </button>
     </div>
     <div class="flex justify-center mb-[0.5px]" v-else>
       <!-- custom date picker -->
       <DatePicker id="start_date" :form="customDateForm" field="start_date" :format="'MM/dd/yyy'" isStaticStyle />
       <button class="mx-3">
-        <Fa :icon="['fal', 'arrow-right']" />
+        <Fa :icon="['fal', 'arrow-right']" class="dark:text-black-400"  />
       </button>
       <DatePicker id="end_date" :form="customDateForm" field="end_date" :min-date="customDateForm.start_date"
         :format="'MM/dd/yyy'" isStaticStyle />

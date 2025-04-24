@@ -1,5 +1,5 @@
 <template>
-  <video ref="video" controls muted autoplay class="relative h-full w-full object-scale-down bg-gray-500/50 p-3" />
+  <video ref="video" controls muted autoplay class="relative h-full w-full object-scale-down bg-black-700/50 p-3" />
 </template>
 <script setup lang="ts">
 // npm dependencies

@@ -1,17 +1,17 @@
 <template>
   <div ref="target">
-    <button v-if="!isCreating" @click="add" class="text-primary font-semibold py-3">
+    <button v-if="!isCreating" @click="add" class="text-primary font-semibold py-3 dark:text-black-400 dark:hover:text-white">
       + Add Clear-a-Path
     </button>
 
     <div v-else-if="!form.busy">
       <div>
-        <Select v-model="form.task_id" :options="taskOptions" size="sm" />
+        <Select v-model="form.task_id" :options="taskOptions" size="sm" class="task-options"/>
       </div>
       <TaskSelector class="mt-3" :query="taskSelectorQuery" @selected="handleTaskSelected" />
     </div>
     <div v-else class="text-gray-500 flex">
-      <Spinner class="mr-2" />
+      <Spinner color="purple" class="mr-2" />
       Creating Task...
     </div>
   </div>

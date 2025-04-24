@@ -2,7 +2,7 @@
   <div>
     <div class="px-3 my-[0.55rem] flex items-center whitespace-nowrap" v-if="currentRoute == 'one_on_ones.list'">
       <div class="mr-auto flex items-center">
-        <h6 class="text-gray-700 font-semibold mb-0 mr-2">1-on-1 Meetings</h6>
+        <h6 class="text-gray-700 font-semibold mb-0 mr-2 dark:text-white">1-on-1 Meetings</h6>
       </div>
 
       <!-- Filters -->
@@ -25,51 +25,60 @@
       <Table v-if="!noData" ref="table" :query="query" :ajaxUrl="'one_on_ones'" identifierField="one_on_one_id"
         @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded">
         <template v-slot:header>
-          <tr class="bg-gray-50 text-center th:border-r">
-            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+          <tr class="bg-gray-50 text-center th:border-r dark:bg-black-700 dark:text-black-400">
+            <th
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
               Client Name
             </th>
-            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+            <th
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
               Room Name
             </th>
-            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Leader</th>
-            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Member</th>
-            <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+            <th
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
+              Leader</th>
+            <th
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
+              Member</th>
+            <th style="width: 170px"
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
               Frequency
             </th>
-            <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+            <th style="width: 170px"
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
               Time Slot
             </th>
-            <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center font-bold text-base">
+            <th style="width: 170px"
+              class="px-4 py-2 text-gray-700 text-center font-bold text-base dark:text-black-400 dark:border-r-gray-700">
               Action Today
             </th>
           </tr>
         </template>
         <template v-slot:body="row">
-          <td class="border-r border-b text-base py-2 px-4">
+          <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700">
             <ClientName :oneOnOne="row" />
           </td>
-          <td class="border-r border-b text-base py-2 px-4">
-            <router-link class="text-primary"
+          <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700">
+            <router-link class="text-primary dark:text-white"
               :to="{ name: 'one_on_one.overview', params: { one_on_one_id: row.one_on_one_id } }">
               {{ row.name }}
             </router-link>
           </td>
-          <td class="border-r border-b text-base py-2 px-4">
+          <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700">
             <OneOnOneParticipants :oneOnOne="row" :role="'leader'" />
           </td>
-          <td class="border-r border-b text-base py-2 px-4">
+          <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700">
             <OneOnOneParticipants :oneOnOne="row" :role="'member'" />
           </td>
-          <td class="border-r border-b text-base py-2 px-4">
+          <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700">
             <Frequency isDefaultWeekly :oneOnOne="row" />
           </td>
-          <td class="border-r border-b text-base text-center py-2 px-4">
-            <p class="whitespace-nowrap" v-if="row.schedule">
+          <td class="border-r border-b text-base text-center py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700">
+            <p class="whitespace-nowrap dark:text-black-400" v-if="row.schedule">
               <TimeSchedule :time="row.schedule" class="ml-1" />
             </p>
           </td>
-          <td class="border-r border-b text-base py-2 px-4 text-center">
+          <td class="border-b text-base py-2 px-4 text-center dark:border-b-gray-700 dark:border-r-gray-700">
             <Action :one-on-one="row" @removed="reload" />
           </td>
         </template>

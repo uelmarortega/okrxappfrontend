@@ -7,7 +7,7 @@
       :class="form.errors.any() ? '!border-danger focus:ring-red-500' : ''"
       @keydown.enter="submit"
       @keydown="form.errors.clear('objective_statement')"
-      class="create-objective-input bg-gray-50 border border-dashed border-gray-300 hover:border-gray-500 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-1 px-3 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+      class="create-objective-input bg-gray-50 border border-dashed border-gray-300 hover:border-gray-500 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-1 px-3 dark:bg-black-600 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
       placeholder="Type your Objective here"
       required
     />

@@ -2,16 +2,16 @@
   <div class="flex flex-col h-full">
     <div class="flex gap-4 px-4 py-3">
       <!-- @vue-ignore -->
-      <Radio @change="handleChange" class="w-[170px]" v-model="form.is_referencing_previous_report_out_wins"
+      <Radio @change="handleChange" class="w-[170px] dark:text-black-400" v-model="form.is_referencing_previous_report_out_wins"
         :value="true" label="Compare to previous" />
       <!-- @vue-ignore -->
-      <Radio @change="handleChange" class="block" v-model="form.is_referencing_previous_report_out_wins" :value="false"
+      <Radio @change="handleChange" class="block dark:text-black-400" v-model="form.is_referencing_previous_report_out_wins" :value="false"
         label="Current only" />
     </div>
 
     <div class="flex gap-4 grow px-4 pb-4" v-if="reportOutReporter">
-      <PreviousWins :key="reportOutReporter.report_out_reporter_id" class="bg-white border rounded flex-1" v-if="reportOutReporter.is_referencing_previous_report_out_wins" :reportOut="reportOut" :reportOutReporter="reportOutReporter" />
-      <CurrentWins :key="reportOutReporter.report_out_reporter_id" class="bg-white border rounded flex-1" :reportOut="reportOut" :reportOutReporter="reportOutReporter" />
+      <PreviousWins :key="reportOutReporter.report_out_reporter_id" class="bg-white border rounded flex-1 dark:bg-black-800 dark:border-gray-600" v-if="reportOutReporter.is_referencing_previous_report_out_wins" :reportOut="reportOut" :reportOutReporter="reportOutReporter" />
+      <CurrentWins :key="reportOutReporter.report_out_reporter_id" class="bg-white border rounded flex-1 dark:bg-black-800 dark:border-gray-600" :reportOut="reportOut" :reportOutReporter="reportOutReporter" />
     </div>
   </div>
 </template>

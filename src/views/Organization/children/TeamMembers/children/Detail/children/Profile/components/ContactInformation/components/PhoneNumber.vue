@@ -1,9 +1,9 @@
 <template>
   <div class="w-[50%]">
     <div class="relative">
-      <p class="mb-1 text-gray-600">
+      <p class="mb-1 text-gray-600 dark:text-black-400">
         Phone Number
-        <span class="text-gray-400">(Optional)</span>
+        <span class="text-gray-400 dark:text-gray-600">(Optional)</span>
       </p>
       <div class="flex flex-row">
         <div class="flex items-center relative" v-if="form.busy">

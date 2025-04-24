@@ -2,9 +2,7 @@
   <div class="flex">
     <TaskLabel />
     <div class="flex-1">
-      <!-- 
-                3 medium tasks
-             -->
+      <!-- 3 medium tasks -->
       <div class="flex">
         <Day @focus-to-another-input="$evt => $emit('focus-to-another-input', $evt)" :ref="`medium-${day.getTime()}`"
           :huddle="huddle" priority="3-medium" :date="day" v-for="day in weekDays" :key="day.getTime()" />

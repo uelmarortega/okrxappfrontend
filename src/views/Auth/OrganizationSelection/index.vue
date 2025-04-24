@@ -1,14 +1,15 @@
 <template>
-  <div v-if="isRedirecting" class="absolute-center">
+  <div v-if="isRedirecting" class="absolute-center dark:text-white">
     Redirecting...
   </div>
-  <PerfectScrollbar v-else class="organization_selection bg-gray-50 flex flex-col h-full place-items-center">
-    <div class="self-start text-center w-full flex justify-center place-items-center grow">
-      <img src="@/assets/logo/okrx-logo.svg" />
+  <PerfectScrollbar v-else class="organization_selection bg-gray-50 flex flex-col h-full place-items-center dark:bg-black-900">
+    <div class="self-start text-center w-full flex justify-center place-items-center grow my-5">
+      <img src="@/assets/logo/multiplai-okrx-dark-logo.svg" class="w-[300px]" v-if="isDark" />
+      <img src="@/assets/logo/multiplai-okrx-logo.svg" class="w-[300px]" v-else />
     </div>
     <div class="rounded mb-3 w-[400px] flex grow flex-col place-items-center">
       <div class="w-full">
-        <div class="mb-3 container px-3 text-gray-900">Choose Organization</div>
+        <div class="mb-3 container px-3 text-gray-900 dark:text-white">Choose Organization</div>
         <div class="growrelative">
           <div class="container p-1 px-3">
             <Account class="mb-3" :user="auth" />
@@ -25,6 +26,10 @@
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 import Cookies from 'js-cookie'
 import { useRouter } from 'vue-router'
+
+//store
+import { useThemeStore } from '@/stores/theme/theme';
+
 
 export default {
   layout: 'basic',
@@ -50,6 +55,8 @@ const isRedirecting = ref(false)
 const auth = computed(() => {
   return authStore().user
 })
+
+const isDark = computed(() => useThemeStore().theme === "dark");
 
 const otherAuthenticatedAccounts = computed(() => {
   return authStore().authenticatedAccounts.filter((account) => {

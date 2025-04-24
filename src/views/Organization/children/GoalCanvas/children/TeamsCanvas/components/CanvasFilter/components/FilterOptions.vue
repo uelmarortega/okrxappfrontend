@@ -4,19 +4,19 @@
           <button
               type="button"
               class="py-1 px-3"
-            >  <Fa :icon="['fas', 'ellipsis-v']" class="text-gray-500"/></button>
+            >  <Fa :icon="['fas', 'ellipsis-v']" class="text-gray-500 dark:text-black-400"/></button>
         </template>
 
         <template #content>
-          <div class="p-2 flex items-center hover:bg-gray-300 text-[14px] ontop " @click="selectAll">
-            <div class="cursor-pointer">
-                <Fa :icon="['fas', 'check']" class="mr-2"/>
+          <div class="p-2 flex items-center hover:bg-gray-300 text-[14px] ontop dark:hover:bg-gray-700" @click="selectAll">
+            <div class="cursor-pointer dark:text-black-400">
+                <Fa :icon="['fas', 'check']" class="mr-2 dark:text-black-400"/>
                 Select All
             </div>
            
           </div>
-          <div class="p-2 hover:bg-gray-300 text-[14px] cursor-pointer" @click="deselectAll">
-            <Fa :icon="['fal', 'times']" class="mr-2"/>
+          <div class="p-2 hover:bg-gray-300 text-[14px] cursor-pointer dark:text-black-400 dark:hover:bg-gray-700" @click="deselectAll">
+            <Fa :icon="['fal', 'times']" class="mr-2 dark:text-black-400"/>
             Deselect All
           </div>
         </template>

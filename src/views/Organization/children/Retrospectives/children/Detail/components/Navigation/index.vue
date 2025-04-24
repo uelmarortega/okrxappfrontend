@@ -1,5 +1,5 @@
 <template>
-  <div v-if="session" class="rounded bg-white grid grid-cols-4 border">
+  <div v-if="session" class="rounded bg-white grid grid-cols-4 border dark:bg-black-800 dark:border-gray-600">
     <Introduction
       :session="session"
       :index="0"

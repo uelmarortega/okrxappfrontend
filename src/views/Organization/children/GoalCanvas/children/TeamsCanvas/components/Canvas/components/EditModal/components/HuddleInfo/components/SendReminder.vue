@@ -1,7 +1,7 @@
 <template> 
     <div class="flex w-full items-center">
         <div class="space-y-2 w-full">
-            <h6 class="text-sm leading-normal text-gray-700 font-bold">Send Reminder</h6>
+            <h6 class="text-sm leading-normal text-gray-700 font-bold dark:text-black-400">Send Reminder</h6>
         </div>
         <div class="space-y-2 w-full flex justify-end mr-3">
             <YesNoToggle v-model="form.enable_reminder" />

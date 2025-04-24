@@ -2,12 +2,12 @@
     <div class="relative px-2">
       <Draggable class="relative min-h-[20px]" :list="okrxs" identifier-field="okrx_id">
         <template v-slot:body="{ item }">
-          <div class="bg-white border">
+          <div class="bg-white border dark:border-gray-600">
             <Okrxs :okrx="item" />
             <div class="flex p-2">
               <div class="ml-auto">
                 <Button :disabled="busy" color="default" outline size="xs" >
-                  <Spinner v-if="busy" />
+                  <Spinner color="purple" v-if="busy" />
                   <span  v-if="selected" class="text-xs">Selected</span>
                   <span v-else class="text-xs">Select</span>
                 </Button>

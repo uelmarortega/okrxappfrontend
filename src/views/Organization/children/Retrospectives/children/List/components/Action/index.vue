@@ -1,20 +1,20 @@
 <template>
   <div class="flex items-center justify-end">
     <JoinBtn :retrospective="retrospective" />
-    <NameLink
-      :retrospective="retrospective"
-      class="whitespace-nowrap border px-3 py-1 rounded text-primary bg-white ml-2">
+    <NameLink :retrospective="retrospective"
+      class="whitespace-nowrap border px-[0.5rem] py-[0.15rem] rounded text-primary bg-white ml-2 font-medium !text-[12px] dark:bg-black-600 dark:border-gray-600 dark:text-white">
       View
       <Fa class="ml-2" :icon="['fal', 'arrow-right']" />
     </NameLink>
     <Popper v-if="isOptionsVisible" trigger="click-to-toggle">
       <template #trigger>
-        <div class="px-3 py-1 ml-2 cursor-pointer rounded border bg-white">
+        <div
+          class="px-3 py-1 ml-2 cursor-pointer rounded border bg-white dark:bg-black-600 dark:border-gray-600 dark:text-white">
           <Fa :icon="['fas', 'ellipsis-v']" />
         </div>
       </template>
       <template #default="{ close }">
-        <div class="py-1 min-w-[200px]">
+        <div class="py-1 min-w-[200px] text-sm dark:text-white">
           <list-group-item v-if="isAbleToEdit" @click="edit(); close();" class="hover:text-primary">
             <template #prefix>
               <Fa :icon="['fal', 'pen']"></Fa>
@@ -103,8 +103,8 @@ function duplicate(retrospective_name: string) {
     text: `Do you want to duplicate ${retrospective_name} Retro?`,
     icon: 'question',
     showCancelButton: true,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
+    confirmButtonColor: '#4D11F6',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Confirm',
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading(),
@@ -112,11 +112,15 @@ function duplicate(retrospective_name: string) {
     if (result.isConfirmed) {
       retrospectiveStore().duplicate(props.retrospective.retrospective_id)
         .then(() => {
-          toast.success('Successfully duplicated a retro')
+          toast.success('Successfully duplicated a retro', {
+            position: 'top-right',
+          })
           emits('duplicated')
         })
         .catch(() => {
-          toast.error('Failed to duplicate Retrospective')
+          toast.error('Failed to duplicate Retrospective', {
+            position: 'top-right',
+          })
         })
     }
   })

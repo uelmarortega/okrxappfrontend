@@ -8,14 +8,14 @@
         </div>
       </div>
       <br>
-      Drag and drop video to upload.
+      <h6 class="dark:text-white">Drag and drop video to upload.</h6>
 
-      <div class="text-sm text-gray-500">
+      <div class="text-sm text-gray-500 dark:text-black-400">
         Accepts .mp4
       </div>
       <br>
       <div>
-        <button class="rounded p-2 border">Select File</button>
+        <button class="rounded p-2 border dark:text-white">Select File</button>
       </div>
     </div>
     <input @change="handleFile" ref="fileInput" type="file" accept="video/mp4" style="display:none;">

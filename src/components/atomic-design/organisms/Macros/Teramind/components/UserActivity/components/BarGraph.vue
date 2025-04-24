@@ -2,10 +2,10 @@
   <PerfectScrollbar ref="perfectScrollbar"
     :class="actionableType == Model.OneOnOne ? 'max-w-[300px]' : 'max-w-[1200px]'">
     <div class="chart-container w-full max-h-[200px] flex m-0 p-0">
-      <div class="chart min-w-[1500px] h-[110px] bg-white p-1">
+      <div class="chart min-w-[1500px] h-[110px] bg-white p-1 dark:bg-black-800">
         <div class="time-labels bg-white">
           <!-- Time labels in AM/PM format -->
-          <div v-for="(hour, index) in hours" :key="index" class="time-label"
+          <div v-for="(hour, index) in hours" :key="index" class="time-label dark:text-black-400"
             :style="{ left: `${index * (100 / (24 - firstActiveHour))}%` }">
             <span class="text-xs">{{ formatHour(hour) }}</span>
             <span class="v-line" :style="{ left: `${index * (100 / (24 - firstActiveHour))}%` }"></span>

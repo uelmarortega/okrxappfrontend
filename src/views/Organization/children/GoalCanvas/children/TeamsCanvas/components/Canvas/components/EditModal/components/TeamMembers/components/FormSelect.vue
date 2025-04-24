@@ -4,7 +4,7 @@
         title
       }}</label>
       <select
-        class="appearance-none"
+        class="appearance-none dark:text-white dark:hover:!bg-black-600 dark:border dark:border-gray-600 dark:!bg-black-600 dark:focus:ring-1 dark:focus:ring-primary"
         :class="[{ 'custom-style': style == 2 }, padding, { 'style-3': style == 3 }, widthSize]"
         :value="modelValue"
         style="font-size: small"
@@ -86,17 +86,17 @@
   
   <style scoped>
   .custom-style {
+    border-radius: 10px;
     background-color: transparent;
     border: none;
   }
   
   .custom-style:hover {
     background-color: ghostwhite;
-    border-radius: 10px;
   }
   
   .custom-style:focus {
-    border-color: #007bff;
+    border-color: #4D11F6;
     /* Change the border color when in focus */
     box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
     /* Add a shadow when in focus */

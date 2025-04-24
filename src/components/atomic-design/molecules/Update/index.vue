@@ -6,14 +6,14 @@
       </div>
       <form @submit.prevent @keydown="form.onKeydown($event)" class="p-3 tw-container"
         :id="`update_${moduleName.toLowerCase()}_module`">
-        <div class="bg-white shadow-xl rounded-md">
-          <div class="border-b p-4 flex items-center">
-            <div class="text-lg text-gray-900 mb-0 mr-auto capitalize">
+        <div class="bg-white shadow-xl rounded-md dark:bg-black-700">
+          <div class="border-b p-4 flex items-center dark:border-b-gray-600">
+            <div class="text-lg text-gray-900 mb-0 mr-auto capitalize dark:text-white">
               Edit {{ title }}
             </div>
             <template v-if="showSaveButton">
               <p @click="discard" class="cursor-pointer text-red-500 mb-0 ml-auto mr-3">Discard</p>
-              <Button type="button" outline class="!text-base !px-2 !py-1 !rounded" @click="$emit('submit')"
+              <Button type="button" :outline="isDark ? false : true" class="!text-base !px-2 !py-1 !rounded" @click="$emit('submit')"
                 :disabled="form.busy">
                 <spinner class="inline-block mr-2" v-if="form.busy" />
                 Save
@@ -22,11 +22,11 @@
           </div>
 
           <div class="flex min-h-[600px]">
-            <div class="border-r flex flex-col justify-between p-4 relative w-[260px]">
+            <div class="border-r flex flex-col justify-between p-4 relative w-[260px] dark:border-r-gray-600">
               <div class="listed-links">
                 <RouterLink v-for="(menu, index) in menus" :key="index" v-slot="{ href, isActive, navigate }"
                   :to="{ name: menu.link }">
-                  <a :href="href" @click="navigate" :class="{ 'link-active': isActive }" class="rounded link-item flex">
+                  <a :href="href" @click="navigate" :class="{ 'link-active': isActive }" class="rounded link-item flex dark:text-black-400">
                     <div class="flex items-center justify-between">
                       <div>
                         {{ menu.name }}
@@ -57,7 +57,7 @@
             <router-view class="p-6 flex-1" :form="form"></router-view>
           </div>
 
-          <div class="border-t border-b p-3 flex items-center justify-between">
+          <div class="border-t border-b p-3 flex items-center justify-between dark:border-t-gray-600 dark:border-b-gray-600">
             <div class="flex items-center ml-3">
               <button type="button" @click="emit('delete')" class="outline-none border-none text-red-500">
                 <Fa :icon="['fal', 'archive']" class="mr-1" />
@@ -66,7 +66,7 @@
             </div>
             <div v-if="showSaveButton" class="flex items-center">
               <p @click="discard" class="cursor-pointer text-red-500 mb-0 ml-auto mr-3">Discard</p>
-              <Button type="button" class="!text-base !px-2 !py-1 !rounded" outline @click="$emit('submit')"
+              <Button type="button" class="!text-base !px-2 !py-1 !rounded" :outline="isDark ? false : true" @click="$emit('submit')"
                 :disabled="form.busy">
                 <spinner class="inline-block mr-2" v-if="form.busy" />
                 Save
@@ -81,9 +81,13 @@
 
 <script setup lang="ts">
 // npm dependencies
+import { computed } from 'vue'
 import { Button, Spinner } from 'flowbite-vue'
 import Swal from 'sweetalert2'
 import { useRouter } from 'vue-router'
+
+// store
+import { useThemeStore } from '@/stores/theme/theme';
 
 // common components
 import BreadCrumb from '@/components/atomic-design/atoms/BreadCrumb.vue'
@@ -122,6 +126,7 @@ const router = useRouter()
 
 //emits
 const emit = defineEmits(['submit', 'failed', 'delete'])
+const isDark = computed(() => useThemeStore().theme === "dark");
 
 function discard() {
   Swal.fire({
@@ -129,8 +134,8 @@ function discard() {
     text: 'Are you sure?',
     icon: 'warning',
     showCancelButton: true,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
+    confirmButtonColor: '#4D11F6',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Confirm',
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading()

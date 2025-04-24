@@ -1,8 +1,8 @@
 <template>
-  <div @click="navigate" class="cursor-pointer flex items-center font-semibold text-gray-600">
+  <div @click="navigate" class="cursor-pointer flex items-center font-semibold text-gray-600 dark:text-black-400">
     <div class="px-6 flex grow items-center">
-      <div :class="isActive ? 'border-primary text-primary' : isDone ? 'bg-primary text-white' : ''"
-        class="border rounded-full h-[30px] w-[30px] relative mr-3">
+      <div :class="isActive ? 'border-primary text-primary dark:border-white dark:text-white' : isDone ? 'bg-primary text-white' : ''"
+        class="border rounded-full h-[30px] w-[30px] relative mr-3 dark:border-gray-600">
         <div class="absolute-center">
           <span v-if="!isDone">1</span>
           <span v-else>
@@ -10,7 +10,7 @@
           </span>
         </div>
       </div>
-      <div :class="isActive || isDone ? 'text-primary' : ''">Introduction</div>
+      <div :class="isActive || isDone ? 'text-primary dark:text-white' : ''">Introduction</div>
       <div class="ml-auto">
         <span> {{ formResponses.length }} of {{ retrospectiveUsers.length }} </span>
         <span class="text-gray-500"> answers </span>

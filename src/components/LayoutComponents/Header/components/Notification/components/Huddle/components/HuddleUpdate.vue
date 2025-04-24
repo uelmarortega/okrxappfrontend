@@ -8,8 +8,8 @@
             />
         </div>
         <div class="w-[310px]">
-            <span class="text-[0.78rem] text-[#535A78]"> <b>{{notification.data.updatedBy.profile.first_name}} {{notification.data.updatedBy.profile.last_name}}</b> updated the details for <b>{{notification.data.huddle_name}}</b></span>
-            <div class="text-xs text-gray-500">{{currentDate}}</div>
+            <span class="text-[0.78rem] text-[#535A78] dark:text-white"> <b>{{notification.data.updatedBy.profile.first_name}} {{notification.data.updatedBy.profile.last_name}}</b> updated the details for <b>{{notification.data.huddle_name}}</b></span>
+            <div class="text-xs text-gray-500 dark:text-black-400">{{currentDate}}</div>
         </div>
     </router-link>
 </template>

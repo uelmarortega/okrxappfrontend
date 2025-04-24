@@ -1,16 +1,16 @@
 <template>
   <div class="p-4">
     <div class="container" v-if="oneOnOne">
-      <div class="text-lg font-semibold mb-5">Retrospective Statistics</div>
+      <div class="text-lg font-semibold mb-5 dark:text-white">Retrospective Statistics</div>
 
       <div class="relative grow">
 
         <div>
-          <div class="text-gray-500 mb-3">
+          <div class="text-gray-500 mb-3 dark:text-black-400">
             All statistics shown are your records only, and not from the overall team performance.
           </div>
           <div class="mb-4">
-            <div class="mb-2">
+            <div class="mb-2 dark:text-black-400">
               Date Filter
             </div>
 

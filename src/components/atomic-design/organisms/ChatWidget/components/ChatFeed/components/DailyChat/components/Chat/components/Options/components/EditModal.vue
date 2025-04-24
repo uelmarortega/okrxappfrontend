@@ -1,27 +1,27 @@
 <!-- this modal selector is used to select multiple users -->
 <template>
   <Modal ref="modal">
-    <div class="w-[600px] bg-white rounded">
-      <div class="flex px-4 py-4">
-        <div>
-          <h3 class="text-2xl font-bold">Edit Message</h3>
-        </div>
-        <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
+    <div class="w-[600px] bg-white rounded dark:bg-black-700">
+      <div class="flex items-center px-4 py-4">
+        <p class="font-bold dark:text-white">
+          Edit Message
+        </p>
+        <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer dark:text-black-400 dark:hover:text-white" @click="hide" />
       </div>
       <div>
         <div class="p-4">
           <BubbleRichTextEditor
             v-model="form.message"
             @keydown.enter.exact.prevent="submit"
-            class="bg-gray-200 rounded"
+            class="bg-gray-200 rounded dark:bg-black-600"
           />
         </div>
-        <div class="flex mt-5 p-3 border-t">
+        <div class="flex mt-5 p-3 border-t dark:border-t-gray-600">
           <div class="ml-auto">
-            <button class="mr-5" @click="hide">Cancel</button>
+            <button class="mr-5 dark:text-black-400" @click="hide">Cancel</button>
             <Button :disabled="form.busy" @click="submit" variant="primary">
               <div class="flex items-center">
-                <Spinner v-if="form.busy" class="mr-2" />
+                <Spinner color="purple" v-if="form.busy" class="mr-2" />
                 Save
               </div>
             </Button>

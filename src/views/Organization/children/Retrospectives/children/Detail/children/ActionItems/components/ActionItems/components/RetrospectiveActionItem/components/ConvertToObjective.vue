@@ -1,8 +1,8 @@
 <template>
   <Modal ref="modal">
-    <div class="w-[500px] bg-white rounded">
-      <div class="flex items-center border-b px-6 py-4">
-        <p class="font-bold text-gray-900">Convert to Objective</p>
+    <div class="w-[500px] bg-white rounded dark:bg-black-700">
+      <div class="flex items-center border-b px-6 py-4 dark:border-b-gray-600">
+        <p class="font-bold text-gray-900 dark:text-white">Convert to Objective</p>
         <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
       </div>
       <div class="flex flex-col gap-y-4">
@@ -12,7 +12,7 @@
               <div class="text-gray-500 mb-1">
                 Owner
               </div>
-              <div class="text-sm mb-1">
+              <div class="text-sm mb-1 dark:text-black-400">
                 To whom should this Objective be assigned to?
               </div>
               <div class="flex">
@@ -45,24 +45,24 @@
                 Objective and Key Result
               </div>
 
-              <div class="border rounded">
-                <div class="relative border-b">
+              <div class="border rounded dark:border-gray-600">
+                <div class="relative border-b dark:border-b-gray-600">
                   <div class="absolute left-[10px] top-[10px]">
                     <ObjectiveIcon/>
                   </div>
-                  <input placeholder="Objective" class="pl-8 rounded-t outline-none w-full px-3 py-2 text-base focus:ring-2 focus:ring-blue-300" v-model="form.objective_statement" />
+                  <input placeholder="Objective" class="pl-8 rounded-t outline-none w-full px-3 py-2 text-base focus:ring-2 focus:ring-blue-300 dark:bg-black-800 dark:text-white" v-model="form.objective_statement" />
                 </div>
                 <div class="relative">
                   <div class="absolute left-[10px] top-[10px]">
                     <KeyResultIcon/>
                   </div>
-                  <input placeholder="Key Result" class="rounded-b pl-8 outline-none w-full px-3 py-2 text-base focus:ring-2 focus:ring-blue-300" v-model="form.key_result_statement" />
+                  <input placeholder="Key Result" class="rounded-b pl-8 outline-none w-full px-3 py-2 text-base focus:ring-2 focus:ring-blue-300 dark:bg-black-800 dark:text-white" v-model="form.key_result_statement" />
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="flex items-center justify-between px-6 py-4 border-t">
+          <div class="flex items-center justify-between px-6 py-4 border-t dark:border-t-gray-600">
             <button type="button" @click="hide" :disabled="form.busy"
               class="text-danger px-3 py-1.5 text-base rounded hover:bg-danger/[.15]">
               Discard

@@ -1,13 +1,13 @@
 <template>
   <div>
     <div class="flex items-center mb-4">
-      <div class="date-selected text-primary font-medium hidden lg:inline xl:hidden 2xl:inline">
+      <div class="date-selected text-primary font-medium hidden lg:inline xl:hidden 2xl:inline dark:text-white">
         {{ dateFormatSelected }}
       </div>
 
       <Popper trigger="click-to-open">
         <template #trigger>
-          <Button class="rounded-md py-[0.4rem] hidden lg:hidden xl:inline 2xl:hidden" color="light" size="xs"
+          <Button class="rounded-md py-[0.4rem] hidden lg:hidden xl:inline 2xl:hidden dark:!bg-black-600 dark:text-white" color="light" size="xs"
             v-tippy="'View Calendar'">
             <span class="cursor-pointer text-[12px]">
               <Fa :icon="['fal', 'calendar-lines-pen']" class="fa-lg cursor-pointer" />
@@ -50,14 +50,14 @@
         </div>
 
         <div class="text-left mt-2">
-          <RouterLink :to="{ name: 'calendar' }" class="whitespace-nowrap text-primary py-1 text-base font-medium"
-            target="_blank">
+          <RouterLink :to="{ name: 'calendar' }"
+            class="whitespace-nowrap text-primary py-1 text-base font-medium dark:text-white" target="_blank">
             <Fa class="mr-1" :icon="['fal', 'arrow-right']" /> Open Calendar
           </RouterLink>
         </div>
 
       </div>
-      <div v-else class="border text-gray-600 p-2 text-base text-center">{{ noActivities }}</div>
+      <div v-else class="border text-gray-600 p-2 text-base text-center dark:border-gray-600 dark:text-black-400">{{ noActivities }}</div>
     </div>
   </div>
 
@@ -330,13 +330,13 @@ watch(() => scheduleStore().currentDate, () => {
 .color-palette {
   padding: 2px;
   border-radius: 3px;
-  border: 1px solid #1560f6;
-  background: #2d8fff42;
+  border: 1px solid #4D11F6;
+  background: #4d11f62e;
 
   &.huddle {
-    border: 1px solid #1560f6;
-    color: #1560f6;
-    background: #2d8fff42;
+    border: 1px solid #4D11F6;
+    color: #4D11F6;
+    background: #4d11f62e;
   }
 
   &.one_on_one {

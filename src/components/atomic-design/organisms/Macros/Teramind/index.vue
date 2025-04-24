@@ -1,27 +1,27 @@
 <template>
   <div :class="{ 'p-4': actionableType == Model.OneOnOne }">
     <div class="relative" v-if="actionableData">
-      <div class="flex items-center justify-between" :class="{ 'mb-5': actionableType == Model.OneOnOne }">
+      <div class="flex items-center justify-between dark:text-white" :class="{ 'mb-5': actionableType == Model.OneOnOne }">
         <div class="text-lg font-semibold" :class="{ 'invisible': actionableType == Model.WinWinReport }">Teramind
           Activity</div>
-        <div class="flex items-center"
+        <div class="flex items-center dark:text-black-400"
           v-tippy="{ content: colorCodeTooltipContent, placement: 'left', hideOnClick: false }">
-          <Fa :icon="['fal', 'info-circle']" class="text-primary mr-1" />
+          <Fa :icon="['fal', 'info-circle']" class="text-primary mr-1 dark:text-white" />
           <div class="text-sm">Teramind Color Guide</div>
         </div>
       </div>
       <div class="mb-5">
         <div class="content">
-          <div class="line-nav flex border-b">
+          <div class="line-nav flex border-b dark:border-b-gray-600">
             <div v-for="(item, index) in navItems" :key="index" class="nav-item px-3 py-2 cursor-pointer"
-              :class="view === item.view ? 'active text-primary border-b-2 border-primary' : 'text-gray-500'"
+              :class="view === item.view ? 'active text-primary border-b-2 border-primary dark:border-white dark:text-white' : 'text-gray-500 dark:text-black-400'"
               @click="view = item.view">
               {{ item.label }}
             </div>
           </div>
 
           <div class="pt-4">
-            <label for="date_time" class="flex items-center text-[.875rem] leading-normal text-gray-600 font-normal">
+            <label for="date_time" class="flex items-center text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
               Select Date
             </label>
             <div class="mt-2" id="date_time">

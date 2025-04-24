@@ -3,7 +3,7 @@
     <template #trigger>
       <span class="inline-flex rounded-md">
         <button type="button"
-          class="inline-flex items-center border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 bg-white hover:text-gray-700 focus:outline-none transition ease-in-out duration-150">
+          class="inline-flex items-center border border-transparent text-sm leading-4 font-medium rounded-full text-gray-500 bg-white hover:text-gray-700 focus:outline-none transition ease-in-out duration-150">
           <!-- @vue-ignore -->
           <UserAvatar :user="auth" :size="32" isShowOnlineIndicator />
         </button>
@@ -11,21 +11,21 @@
     </template>
 
     <template #content>
-      <div v-if="auth" class="border-b text-center p-3 mt-3">
+      <div v-if="auth" class="border-b text-center p-3 mt-3 dark:border-b-gray-600">
         <div class="m-auto w-[50px]">
           <!-- @vue-ignore -->
           <UserAvatar :user="auth" :size="50" isShowOnlineIndicator />
         </div>
-        <h6 class="font-bold mt-2 capitalize text-gray-700">{{ auth.profile?.full_name }}</h6>
-        <p class="text-center text-sm font-bold">{{ auth.profile?.role }}</p>
-        <div class="email-break inline-block" style="word-break: break-word">
-          <a :href="'mailto:' + auth.email"><span class="text-blue-600 font-medium">{{ auth.email }}</span></a>
+        <h6 class="font-bold mt-2 capitalize text-gray-700 dark:text-white">{{ auth.profile?.full_name }}</h6>
+        <p class="text-center text-sm font-bold dark:text-black-400">{{ auth.profile?.role }}</p>
+        <div class="email-break inline-block text-primary" style="word-break: break-word">
+          <a :href="'mailto:' + auth.email"><span class="text-indigo-600 font-medium dark:text-white">{{ auth.email }}</span></a>
         </div>
       </div>
 
-      <div class="border-b p-3">
+      <div class="border-b p-3 dark:border-b-gray-600">
         <button
-          class="flex items-center w-full px-4 py-2 text-left text-[14px] leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out"
+          class="flex items-center w-full px-4 py-2 text-left text-[14px] leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out dark:text-black-400 dark:hover:bg-black-600 dark:hover:text-white"
           @click="switchOrganization()">
           <svg class="w-4 h-4 text-gray-700 dark:text-white mr-2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
             fill="none" viewBox="0 0 20 18">
@@ -35,7 +35,7 @@
           Switch Organization
         </button>
         <router-link :to="{ name: 'member.profile', params: { member_id: auth?.user_id } }"
-          class="flex items-center w-full px-4 py-2 text-left text-[14px] leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out"
+          class="flex items-center w-full px-4 py-2 text-left text-[14px] leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out dark:text-black-400 dark:hover:bg-black-600 dark:hover:text-white"
           @click="profile()">
           <svg class="w-4 h-3 text-gray-700 dark:text-white mr-2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
             fill="none" viewBox="0 0 14 18">

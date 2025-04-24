@@ -4,8 +4,8 @@
         <Fa :icon="['fas', 'cake-candles']" class="text-red-500 text-2xl" />
       </div>
       <div class="w-[310px]">
-          <span class="text-[0.78rem] text-[#535A78]"> Your teammate <b>{{ notification.data.user_birthday.profile.full_name }}</b> will be celebrating {{ notification.data.pronoun }} birthday on <b>{{ birthDay}}</b>.</span>
-          <div class="text-xs text-gray-500">{{currentDate}}</div>
+          <span class="text-[0.78rem] text-[#535A78] dark:text-white"> Your teammate <b>{{ notification.data.user_birthday.profile.full_name }}</b> will be celebrating {{ notification.data.pronoun }} birthday on <b>{{ birthDay}}</b>.</span>
+          <div class="text-xs text-gray-500 dark:text-black-400">{{currentDate}}</div>
       </div>
   </router-link>
 </template>

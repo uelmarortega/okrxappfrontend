@@ -1,34 +1,34 @@
 <template>
   <Modal ref="modal" style="z-index: 30;">
-    <div class="w-[1150px] bg-white rounded">
-      <div class="flex items-center border-b px-4 py-4">
+    <div class="w-[1150px] bg-white rounded dark:bg-black-700">
+      <div class="flex items-center border-b px-4 py-4 dark:border-b-gray-600">
         <TaskType :taskPriority="taskPriority" class="mr-1" />
         <FormInput inputClass="text-sm p-2 border-none" class="w-full" :form="form" field="title"
           placeholder="Task Title" @change="submit" />
-        <Fa :icon="['fal', 'times']" class="ml-2 cursor-pointer font-sans" @click="hide" />
+        <Fa :icon="['fal', 'times']" class="ml-2 cursor-pointer font-sans dark:text-black-400 dark:hover:text-white" @click="hide" />
       </div>
       <div class="relative w-full flex">
-        <div class="border-b border-r py-4 flex w-1/2">
+        <div class="border-b border-r py-4 flex w-1/2 dark:border-b-gray-600 dark:border-r-gray-600">
 
           <Status :taskPriority="taskPriority" class="pl-6 w-[70%]" />
           <ProductivityLevel :taskPriority="taskPriority" class="pl-2 w-[70%]" />
           <Assignee :taskPriority="taskPriority" class="pl-6 w-[70%]" />
           <Frequency :taskPriority="taskPriority" class="pl-6 w-[70%]" />
         </div>
-        <div class="w-1/2 flex pt-5 border-b">
+        <div class="w-1/2 flex pt-5 border-b dark:border-b-gray-600">
           <div class="px-6">
-            <div class="text-sm text-gray-600">Date Created</div>
-            <div class="text-sm text-gray-800 mt-2">{{ shortDateFormat }}</div>
+            <div class="text-sm text-gray-600 dark:text-black-400">Date Created</div>
+            <div class="text-sm text-gray-800 mt-2 dark:text-white">{{ shortDateFormat }}</div>
           </div>
 
           <SetAsPriority :taskPriority="taskPriority" />
           <div class="px-6" v-if="task!.priority === null">
-            <span class="text-sm text-gray-600 mb-2">Start Date</span>
+            <span class="text-sm text-gray-600 mb-2 dark:text-black-400">Start Date</span>
             <TaskDate :readOnly="task!.priority != null" :taskDate="task!.start_date" :taskStatus="task!.status"
               :isEndDate="false" :initHidden="false" :showYear="true" />
           </div>
           <div class="px-6">
-            <span class="text-sm text-gray-600 mb-2">{{ task!.priority == null ? 'End' : 'Due' }} Date</span>
+            <span class="text-sm text-gray-600 mb-2 dark:text-black-400">{{ task!.priority == null ? 'End' : 'Due' }} Date</span>
             <div class="flex items-center space-x-1 h-[30px]">
               <TaskDate :readOnly="task!.priority != null" :taskDate="task!.due_date" :taskStatus="task!.status"
                 :isEndDate="true" :initHidden="false" :showYear="true" />
@@ -37,7 +37,7 @@
                 <span class="text-gray-500 mt-1">/</span>
 
                 <!-- Display "Set Time" when end_time is null -->
-                <div class="mt-1 text-gray-600 text-base hover:text-primary hover:font-medium cursor-pointer"
+                <div class="mt-1 text-gray-600 text-base hover:text-primary hover:font-medium cursor-pointer dark:text-black-400"
                   @click="setTime" v-if="formDueDateTime.end_time == null && !isSetTime">
                   Set Time
                 </div>

@@ -1,14 +1,14 @@
 <template>
   <div>
-    <Button @click="edit" size="xs" color="light" class="rounded-md">
+    <Button @click="edit" size="xs" color="light" class="rounded-md dark:!bg-black-600 dark:focus:ring-0">
       <Fa :icon="['fal', 'pen']" class="mr-1"></Fa> Edit
     </Button>
 
     <Modal ref="modal">
-      <div class="w-[60rem] bg-white rounded">
-        <div class="rounded-t bg-gray-50 p-4 flex justify-between items-center border-b">
+      <div class="w-[60rem] bg-white rounded dark:bg-black-700">
+        <div class="rounded-t bg-gray-50 p-4 flex justify-between items-center border-b dark:border-b-gray-600 dark:bg-black-700">
           <div>
-            <h1 class="text-gray-700 text-md font-medium leading-normal">Edit Insight</h1>
+            <h1 class="text-gray-700 text-md font-medium leading-normal dark:text-white">Edit Insight</h1>
           </div>
           <div>
             <button
@@ -16,13 +16,13 @@
               class="outline-none ring-0 focus:outline-none"
               @click.prevent="hide"
             >
-              <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" />
+              <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer dark:text-black-400" />
             </button>
           </div>
         </div>
         <div class="p-3">
           <div class="mb-3">
-            <div class="font-semibold text-sm mb-1">Current Insight</div>
+            <div class="font-semibold text-sm mb-1 dark:text-black-400">Current Insight</div>
             <Textarea
               v-if="role == OneOnOneUserRole.Member"
               v-model="memberInsight"
@@ -33,7 +33,7 @@
             <Textarea v-else v-model="leaderInsight" rows="2" debounce="500" autoResize />
           </div>
           <div v-if="isPromptCustomizable" class="mb-3">
-            <div class="font-semibold text-sm mb-1">Prompt</div>
+            <div class="font-semibold text-sm mb-1 dark:text-black-400">Prompt</div>
             <div class="p-2 bg-primary text-white rounded">
               <Textarea
                 v-if="isCustomizingPrompt"
@@ -77,17 +77,17 @@
             </div>
           </div>
         </div>
-        <div v-if="newInsightPreview" class="p-3 border-t bg-gray-200">
+        <div v-if="newInsightPreview" class="p-3 border-t bg-gray-200 dark:border-t-gray-600">
           <div>
-            <div class="font-semibold text-sm mb-1">AI Insight Preview</div>
+            <div class="font-semibold text-sm mb-1 dark:text-black-400">AI Insight Preview</div>
             <Textarea v-model="newInsightPreview" rows="2" debounce="500" autoResize />
           </div>
         </div>
-        <div class="border-t flex gap-y-4 p-2 justify-end">
+        <div class="border-t flex gap-y-4 p-2 justify-end dark:border-t-gray-600">
           <button @click="hide" :disabled="form.busy" class="text-danger mr-3">Discard</button>
           <Button @click="submit" :disabled="form.busy">
             <div class="flex items-center">
-              <Spinner v-if="form.busy" class="mr-2" />
+              <Spinner color="purple" v-if="form.busy" class="mr-2" />
               Apply Changes
             </div>
           </Button>

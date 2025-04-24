@@ -1,5 +1,5 @@
 <template>
-  <div class="mb-3 text-center text-lg text-gray-700">
+  <div class="mb-3 text-center text-lg text-gray-700 dark:text-black-400">
     {{ formField?.label }}
   </div>
 </template>

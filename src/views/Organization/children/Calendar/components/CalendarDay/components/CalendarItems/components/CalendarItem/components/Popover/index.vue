@@ -7,15 +7,15 @@
       <template #default="{ close }">
         <div class="w-[300px]">
           <div class="flex items-center p-2">
-            <h6 class="mb-0 font-semibold text-ellipsis overflow-hidden whitespace-nowrap">
+            <h6 class="mb-0 font-semibold text-ellipsis overflow-hidden whitespace-nowrap dark:text-white">
               {{ schedule.title }}
             </h6>
-            <div class="ml-auto flex">
+            <div class="ml-auto flex dark:text-black-400 dark:hover:text-white">
               <router-link :to="link"
-                class="p-2">
+                class="p-2 dark:text-black-400 dark:hover:text-white">
                 <Fa :icon="['fal', 'pen']" />
               </router-link>
-              <button @click="close" class="p-2">
+              <button @click="close" class="p-2 dark:text-black-400 dark:hover:text-white">
                 <Fa :icon="['fal', 'close']" />
               </button>
             </div>

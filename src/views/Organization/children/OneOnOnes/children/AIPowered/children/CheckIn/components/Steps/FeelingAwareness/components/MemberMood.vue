@@ -56,7 +56,7 @@ function handleClick(mood: number) {
     img {
       --tw-ring-opacity: 1;
       --tw-ring-offset-width: 2px;
-      --tw-ring-color: #2f8df5;
+      --tw-ring-color: #4D11F6;
       --tw-ring-offset-color: #f8fafc;
       --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
       --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);

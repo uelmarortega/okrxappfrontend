@@ -1,23 +1,23 @@
 <template>
   <Modal ref="modal" title="">
-    <div class="bg-white rounded w-[500px]">
-      <div class="flex items-center border-b px-4 py-4">
-        <p class="text-gray-900">{{ status }} Signature</p>
-        <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
+    <div class="bg-white rounded w-[500px] dark:bg-black-700">
+      <div class="flex items-center border-b px-4 py-4 dark:border-b-gray-600">
+        <p class="text-gray-900 dark:text-white">{{ status }} Signature</p>
+        <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer dark:text-black-400" @click="hide" />
       </div>
 
       <div class="mb-3 min-h-[250px] px-4">
         <div>
-          <div class="flex border-b border-gray-200 mt-2">
+          <div class="flex border-b border-gray-200 mt-2 dark:border-b-gray-600">
             <button class="py-2 px-4" :class="{
-          'border-b-2 border-blue-500 text-primary text-base font-semibold': activeTab === 'draw',
-          'text-gray-500 hover:text-blue-600 text-base': activeTab !== 'draw'
+          'border-b-2 border-blue-500 text-primary text-base font-semibold dark:border-white dark:text-white': activeTab === 'draw',
+          'text-gray-500 hover:text-indigo-600 text-base dark:hover:text-white': activeTab !== 'draw'
         }" @click="handleTabClick('draw')">
               Draw
             </button>
             <button class="py-2 px-4" :class="{
-          'border-b-2 border-blue-500 font-semibold text-primary text-base': activeTab === 'upload',
-          'text-gray-500 hover:text-blue-600 text-base': activeTab !== 'upload'
+          'border-b-2 border-blue-500 font-semibold text-primary text-base dark:border-white dark:text-white': activeTab === 'upload',
+          'text-gray-500 hover:text-indigo-600 text-base dark:hover:text-white': activeTab !== 'upload'
         }" @click="handleTabClick('upload')">
               Upload
             </button>
@@ -33,7 +33,7 @@
           </div>
 
 
-          <div class="text-sm text-gray-500">By signing with an electronic signature, I agree that such signature will
+          <div class="text-sm text-gray-500 dark:text-black-400">By signing with an electronic signature, I agree that such signature will
             be as valid as handwritten
             signatures to the extent allowed by local laws.</div>
         </div>
@@ -43,7 +43,7 @@
         <!-- <button type="button" @click="hide" class="text-danger px-3 py-1.5 text-base rounded hover:bg-danger/[.15]">
           Discard
         </button> -->
-        <div class="text-base text-gray-600">Signee: <span class="font-semibold text-gray-800">{{ signee }}</span></div>
+        <div class="text-base text-gray-600 dark:text-black-400">Signee: <span class="font-semibold text-gray-800 dark:text-white">{{ signee }}</span></div>
         <div class="ml-auto">
 
           <div class="inline-block" v-if="activeTab == 'draw'">
@@ -52,7 +52,7 @@
               Remove
             </button>
             <button type="button" @click="clear" :class="isClearDrawHidden" v-else
-              class="text-primary px-3 py-[0.32rem] text-base rounded hover:bg-primary/[.15] border border-primary-400 mr-1">
+              class="text-primary px-3 py-[0.32rem] text-base rounded hover:bg-primary/[.15] border border-primary-400 mr-1 dark:border-gray-600 dark:text-white dark:hover:bg-black-700">
               Clear
             </button>
           </div>
@@ -64,7 +64,7 @@
               Remove
             </button>
             <button type="button" @click="clear" :class="isClearUploadHidden" v-else
-              class="text-primary px-3 py-[0.32rem] text-base rounded hover:bg-primary/[.15] border border-primary-400 mr-1">
+              class="text-primary px-3 py-[0.32rem] text-base rounded hover:bg-primary/[.15] border border-primary-400 mr-1 dark:border-gray-600 dark:text-white dark:hover:bg-black-700">
               Clear
             </button>
           </div>
@@ -235,8 +235,8 @@ function remove() {
     text: 'Are you sure you want to remove this signature?',
     icon: 'warning',
     showCancelButton: true,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
+    confirmButtonColor: '#4D11F6',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Confirm',
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading()

@@ -1,5 +1,5 @@
 <template>
-  <div class="border border-gray-300 bg-white rounded">
+  <div class="border border-gray-300 bg-white rounded dark:bg-black-700 dark:border-gray-600">
     <div class="relative">
       <div class="absolute top-[50%] translate-y-[-50%] left-2">
         <XFactorIcon v-tippy="'XFactor'" />
@@ -9,14 +9,13 @@
       <div class="options absolute right-[10px] top-2">
         <div class="flex space-x-3">
           <Converter :okrx="okrx" v-if="showConvertButton" />
-          <Options ref="options" :okrx="okrx"  v-if="okrx.status === Status.Draft"/>
+          <Options ref="options" :okrx="okrx" v-if="okrx.status === Status.Draft" />
         </div>
       </div>
     </div>
     <CardDisplay v-if="okrx.status !== Status.Draft" :okrx="okrx" />
-
   </div>
-  <OkrxBrainstormChat :chat="latestChat" class="pt-3 pb-1"/>
+  <OkrxBrainstormChat :chat="latestChat" class="pt-3 pb-1" />
 </template>
 <script setup lang="ts">
 // npm dependencies
@@ -50,7 +49,7 @@ const props = defineProps({
 })
 
 // state
-const options = ref<InstanceType <typeof Options>>()
+const options = ref<InstanceType<typeof Options>>()
 // computed
 const showConvertButton = computed(() => props.okrx.status === 'draft')
 const showOptions = computed(() => true)
@@ -69,25 +68,25 @@ const paddingRight = computed(() => {
 
 const latestChat = computed(() => {
   return chatStore().entries.sort((a: any, b: any) => b.chat_id - a.chat_id)
-  .find((chat: any) => {
-    return chat.chatable_id === props.okrx.okrx_id && chat.chatable_type === 'okrx'
-  })
+    .find((chat: any) => {
+      return chat.chatable_id === props.okrx.okrx_id && chat.chatable_type === 'okrx'
+    })
 })
 
 
-function getChats(){
+function getChats() {
   chatStore().get({
-    params:{
+    params: {
       chatable_id: props.okrx.okrx_id,
-      chatable_type:'okrx',
+      chatable_type: 'okrx',
       order: 'id',
       order_direction: 'desc',
-      eager_loads:['user.profile']
+      eager_loads: ['user.profile']
     }
   })
 }
 watch(() => props.okrx, () => {
   getChats()
-}, {immediate: true})
+}, { immediate: true })
 
 </script>

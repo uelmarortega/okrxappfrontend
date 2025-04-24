@@ -2,7 +2,7 @@
   <div>
     <div class="p-2">
       <div v-if="formField.label" class="mb-5">
-        <div class="text-lg">
+        <div class="text-lg dark:text-black-400">
           <span>
             {{ formField.label }}
           </span>
@@ -13,7 +13,7 @@
       <FormFieldV v-for="form_field in formFields" :key="form_field.form_field_id" class="mb-4" :readonly="readonly"
         :form="form" :form-field="form_field" />
     </div>
-    <div class="mb-4 border-b"></div>
+    <div class="mb-4 border-b dark:border-b-gray-600"></div>
   </div>
 </template>
 <script setup lang="ts">

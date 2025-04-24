@@ -1,39 +1,39 @@
 <template>
   <Modal ref="modal">
-    <div class="w-[500px] bg-white rounded">
-      <div class="bg-gray-50 p-4 flex justify-between items-center border-b rounded-t">
+    <div class="w-[500px] bg-white rounded dark:bg-black-700">
+      <div class="bg-gray-50 p-4 flex justify-between items-center border-b rounded-t dark:border-b-gray-600 dark:bg-black-700">
         <div>
-          <h1 class="text-gray-700 text-md font-medium leading-normal">{{ title }}</h1>
+          <h1 class="text-gray-700 text-md font-medium leading-normal dark:text-white">{{ title }}</h1>
         </div>
         <div>
           <button type="button" class="outline-none ring-0 focus:outline-none" @click.prevent="hide">
-            <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" />
+            <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer dark:text-black-400" />
           </button>
         </div>
       </div>
 
       <div class="p-4">
         <div class="mb-3">
-          <div class="text-sm text-gray-500 mb-2">
+          <div class="text-sm text-gray-500 mb-2 dark:text-black-400">
             Review Date
           </div>
-          <DatePicker :form="localForm" field="start_date" />
+          <DatePicker :form="localForm" field="start_date" isFormInput/>
         </div>
         <div class="mb-3">
-          <div class="text-sm text-gray-500 mb-2">
+          <div class="text-sm text-gray-500 mb-2 dark:text-black-400">
             Period Start Date
           </div>
-          <DatePicker :form="localForm" field="period_start_date" />
+          <DatePicker :form="localForm" field="period_start_date" isFormInput/>
         </div>
         <div class="mb-3">
-          <div class="text-sm text-gray-500 mb-2">
+          <div class="text-sm text-gray-500 mb-2 dark:text-black-400">
             Period End Date
           </div>
-          <DatePicker :form="localForm" field="period_end_date" />
+          <DatePicker :form="localForm" field="period_end_date" isFormInput/>
         </div>
       </div>
 
-      <div class="border-t">
+      <div class="border-t dark:border-t-gray-600">
         <div class="flex justify-end p-4">
           <button type="button" class="text-gray-500 text-center flex justify-center rounded-md shadow-sm px-3 py-2"
             @click="cancel">

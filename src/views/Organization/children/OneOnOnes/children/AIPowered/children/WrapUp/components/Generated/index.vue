@@ -4,37 +4,37 @@
     <div v-if="isLoaded">
       <div
         v-if="authOneOnOneUser?.role == OneOnOneUserRole.Leader && session.post_meeting_template == SessionPostMeetingTemplate.Urgent">
-        <TeamMemberAreasForImprovement class="border-b py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights"
+        <TeamMemberAreasForImprovement class="border-b py-5 dark:border-b-gray-600" :one-on-one="oneOnOne" :ai-insights="aiInsights"
           :session="session" :oneOnOneUser="authOneOnOneUser" />
-        <ActionsTaken class="border-b py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
+        <ActionsTaken class="border-b py-5 dark:border-b-gray-600" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
           :oneOnOneUser="authOneOnOneUser" />
-        <WayForwardAndTeamMembersCommitments class="border-b py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights"
+        <WayForwardAndTeamMembersCommitments class="border-b py-5 dark:border-b-gray-600" :one-on-one="oneOnOne" :ai-insights="aiInsights"
           :session="session" :oneOnOneUser="authOneOnOneUser" />
-        <SupportResourcesNeeded class="border-b py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights"
+        <SupportResourcesNeeded class="border-b py-5 dark:border-b-gray-600" :one-on-one="oneOnOne" :ai-insights="aiInsights"
           :session="session" :oneOnOneUser="authOneOnOneUser" />
         <TimelinesAndFollowUps class="py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
           :oneOnOneUser="authOneOnOneUser" />
       </div>
       <div v-else>
         <!-- Topics Discussed FOR MEMBER ONLY -->
-        <TopicsDiscussed class="border-b py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
+        <TopicsDiscussed class="border-b py-5 dark:border-b-gray-600" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
           :oneOnOneUser="authOneOnOneUser" />
 
         <!-- Key Insights FOR BOTH -->
-        <KeyInsights class="border-b py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
+        <KeyInsights class="border-b py-5 dark:border-b-gray-600" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
           :oneOnOneUser="authOneOnOneUser" />
 
-        <ActionItems v-if="authOneOnOneUser?.role == OneOnOneUserRole.Member" class="border-b py-5"
+        <ActionItems v-if="authOneOnOneUser?.role == OneOnOneUserRole.Member" class="border-b py-5 dark:border-b-gray-600"
           :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session" :oneOnOneUser="authOneOnOneUser" />
 
-        <OkrxScoreboardInsights v-if="authOneOnOneUser?.role == OneOnOneUserRole.Member" class="border-b py-5"
+        <OkrxScoreboardInsights v-if="authOneOnOneUser?.role == OneOnOneUserRole.Member" class="border-b py-5 dark:border-b-gray-600"
           :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session" :oneOnOneUser="authOneOnOneUser" />
 
         <!-- Clear Path FOR BOTH -->
         <ClearPath v-if="
           (authOneOnOneUser?.role === OneOnOneUserRole.Leader || usePermission().isAdmin()) &&
           authOneOnOneUser?.role !== OneOnOneUserRole.Member
-        " class="border-b py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
+        " class="border-b py-5 dark:border-b-gray-600" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
           :oneOnOneUser="authOneOnOneUser" />
 
         <!-- Next Steps FOR BOTH-->

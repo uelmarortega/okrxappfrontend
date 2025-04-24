@@ -2,28 +2,28 @@
   <div class="p-6">
     <div>
       <div class="text-left">
-        <h1 class="text-gray-900 font-semibold text-lg">Integrations</h1>
-        <p class="text-gray-700 text-base font-medium">Integrate OKRx app into your favorite tools to explode your
+        <h1 class="text-gray-900 font-semibold text-lg dark:text-white">Integrations</h1>
+        <p class="text-gray-700 text-base font-medium dark:text-black-400">Integrate OKRx app into your favorite tools to explode your
           business and team productivity</p>
       </div>
       <div class="mt-4">
         <ul class="list-none space-y-3">
-          <li class="flex items-start justify-start p-5 border border-gray-100/90 bg-gray-100/50 rounded-md"
+          <li class="flex items-start justify-start p-5 border border-gray-100/90 bg-gray-100/50 rounded-md dark:border-gray-600 dark:bg-black-600"
             v-for="(app, index) in apps" :key="index">
             <div>
               <img :src="app.img_src" class="w-11 h-11" />
             </div>
             <div class="flex-col grow mx-4">
               <div>
-                <h1 class="text-gray-900 font-semibold text-md tracking-normal">{{ app.name }}</h1>
+                <h1 class="text-gray-900 font-semibold text-md tracking-normal dark:text-white">{{ app.name }}</h1>
               </div>
               <div>
-                <p class="text-gray-700 font-normal tracking-normal">{{ app.description }}</p>
+                <p class="text-gray-700 font-normal tracking-normal dark:text-black-400">{{ app.description }}</p>
               </div>
             </div>
             <div class="flex self-end">
               <button v-if="!app.is_connected" type="button" @click="login(app)"
-                class="text-base border border-blue-500 px-2.5 tracking-wide py-1.5 rounded-[3px] text-blue-500 hover:bg-blue-500 hover:text-white transition duration-75">
+                class="text-base border border-blue-500 px-2.5 tracking-wide py-1.5 rounded-[3px] text-indigo-500 hover:bg-blue-500 hover:text-white transition duration-75 dark:text-white dark:border-white dark:hover:border-blue-500">
                 Connect
               </button>
               <button v-else @click="disconnect(app)" :disabled="isLoading"
@@ -114,8 +114,8 @@ function disconnect(app: Apps) {
     title: `Do you want to disconnect to ${app.name}?`,
     icon: 'warning',
     showCancelButton: true,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
+    confirmButtonColor: '#4D11F6',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Yes',
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading(),
@@ -125,7 +125,9 @@ function disconnect(app: Apps) {
       axios.post(appUrl(app.logout_url))
         .then(() => {
           app.is_connected = false
-          toast.success(`Successfully disconnected to ${app.name}`)
+          toast.success(`Successfully disconnected to ${app.name}`, {
+            position: 'top-right',
+          })
           oauthProviderStore().entries = oauthProviderStore().entries.filter((entry: { provider: string; }) => entry.provider !== app.key)
         })
         .catch(() => {
@@ -188,7 +190,9 @@ function onMessage(e: { origin: string; data: { status: string; provider: string
       app.is_connected = true
     }
 
-    toast.success(`Successfully connected to ${name}`)
+    toast.success(`Successfully connected to ${name}`, {
+      position: 'top-right',
+    })
   } else {
     toast.error(`Unable to connect to ${name}`)
   }

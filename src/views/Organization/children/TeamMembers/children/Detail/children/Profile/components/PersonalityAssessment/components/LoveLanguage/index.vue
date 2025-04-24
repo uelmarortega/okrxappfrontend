@@ -1,7 +1,7 @@
 <template>
   <div class="w-[50%]">
     <div class="w-[300px]">
-      <p class="text-gray-600 mb-1">Love Languages</p>
+      <p class="text-gray-600 mb-1 dark:text-black-400">Love Languages</p>
       <Dropdown dontCloseOnContentClick align="right" width="[300px]">
         <template #trigger>
           <div v-if="hasLoveLanguage && (form.primary || form.secondary)" class="flex py-1">
@@ -9,7 +9,7 @@
               <!-- @vue-ignore -->
               <img
                 :id="1"
-                class="rounded-full border mr-2"
+                class="rounded-full border mr-2 dark:border-gray-600"
                 :src="primaryImage"
                 v-tippy="'Primary'"
               />
@@ -18,7 +18,7 @@
               <!-- @vue-ignore -->
               <img
                 :id="2"
-                class="rounded-full border"
+                class="rounded-full border dark:border-gray-600"
                 :src="secondaryImage"
                 v-tippy="'Secondary'"
               />
@@ -33,25 +33,25 @@
         </template>
         <template #content>
           <div class="pt-2">
-            <p class="px-2 text-gray-600 mb-1 text-[14px]">
+            <p class="px-2 text-gray-600 mb-1 text-[14px] dark:text-white">
               Add scores to determine primary and secondary
             </p>
-            <div class="text-sm w-full hover:bg-gray-300">
+            <div class="text-sm w-full hover:bg-gray-300 dark:hover:bg-gray-700">
               <div class="flex px-6 py-2 w-full">
                 <ActsOfService :loveLanguage="loveLanguage" @updateScore="updatePrimarySecondary" />
               </div>
             </div>
-            <div class="text-sm w-full flex flex-row hover:bg-gray-300">
+            <div class="text-sm w-full flex flex-row hover:bg-gray-300 dark:hover:bg-gray-700">
               <div class="flex px-6 py-2 w-full">
                 <PhysicalTouch :loveLanguage="loveLanguage" @updateScore="updatePrimarySecondary" />
               </div>
             </div>
-            <div class="text-sm w-full flex flex-row hover:bg-gray-300">
+            <div class="text-sm w-full flex flex-row hover:bg-gray-300 dark:hover:bg-gray-700">
               <div class="flex px-6 py-2 w-full">
                 <QualityTime :loveLanguage="loveLanguage" @updateScore="updatePrimarySecondary" />
               </div>
             </div>
-            <div class="text-sm w-full flex flex-row hover:bg-gray-300">
+            <div class="text-sm w-full flex flex-row hover:bg-gray-300 dark:hover:bg-gray-700">
               <div class="flex px-6 py-2 w-full">
                 <ReceivingGifts
                   :loveLanguage="loveLanguage"
@@ -59,7 +59,7 @@
                 />
               </div>
             </div>
-            <div class="text-sm w-full flex flex-row hover:bg-gray-300">
+            <div class="text-sm w-full flex flex-row hover:bg-gray-300 dark:hover:bg-gray-700">
               <div class="flex px-6 py-2 w-full">
                 <WordsOfAffirmation
                   :loveLanguage="loveLanguage"

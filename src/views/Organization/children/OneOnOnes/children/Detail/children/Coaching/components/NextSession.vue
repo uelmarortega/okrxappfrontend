@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="mb-2">
-      <div class="text-lg font-semibold">Next Coaching Session</div>
+      <div class="text-lg font-semibold dark:text-white">Next Coaching Session</div>
     </div>
     <Switch @change="handleChange"
      v-model="form.set_next_schedule" 

@@ -4,7 +4,7 @@
     <SearchSelect ref="searchSelect" @selectedItem="handleSelectedItem" :excludeIds="computedExcludeIds" />
 
     <div class="mt-3" v-if="selectedItems.length > 0">
-      <div class="text-sm text-gray-600 mb-2">Selected 1on1s</div>
+      <div class="text-sm text-gray-600 mb-2 dark:text-black-400">Selected 1on1s</div>
 
       <Item class="mr-3 mb-3" :oneOnOne="one_on_one" v-for="one_on_one in selectedItems" :key="one_on_one.one_on_one_id"
         @remove="handleRemove" />

@@ -1,6 +1,6 @@
 <template>
   <div class="grid grid-cols-5 gap-4 mt-3">
-    <div class="col-span-1 py-3">Quantity</div>
+    <div class="col-span-1 py-3 dark:text-black-400">Quantity</div>
     <div class="col-span-4">
       <div class="flex gap-2">
         <div class="flex col-span-2 items-center">

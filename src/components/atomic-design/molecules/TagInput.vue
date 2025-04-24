@@ -1,10 +1,10 @@
 <template>
   <div ref="tagInputRef"
-    class="relative border-2 border-gray-200 p-0.5 flex flex-wrap items-center rounded-md min-h-[40px]"
-    :class="{ 'bg-gray-100': disabled }" @click="focusInput">
+    class="relative border-2 border-gray-200 p-0.5 flex flex-wrap items-center rounded-md min-h-[40px] dark:border-gray-600 dark:bg-black-600"
+    :class="{ 'bg-gray-100 dark:bg-black-800': disabled }" @click="focusInput">
     <ul class="flex flex-wrap gap-1 list-none w-[93%]">
       <li
-        class="flex items-center px-2.5 py-2 bg-gray-200 font-medium text-gray-800 text-sm rounded-md leading-none select-none"
+        class="flex items-center px-2.5 py-2 bg-gray-200 font-medium text-gray-800 text-sm rounded-md leading-none select-none dark:bg-black-700 dark:text-white"
         v-for="(tag) in tags" :key="tag.id">
         {{ tag.label }}
         <span class="flex items-center remove-tag ml-2">
@@ -14,14 +14,14 @@
         </span>
       </li>
       <input ref="inputRef" type="text"
-        class="border-none focus:outline-none focus:ring-0 max-h-[30px] text-base w-24 pl-0.5 pr-0 py-0 disabled:bg-gray-100"
+        class="border-none focus:outline-none focus:ring-0 max-h-[30px] text-base w-24 pl-0.5 pr-0 py-0 disabled:bg-gray-100 dark:text-white dark:bg-black-700 dark:pl-1"
         v-model="newTag" @keydown.enter.prevent="addTag" @keydown.backspace="handleBackspace" @input="filterSuggestions"
         @click="isDropdownOpen = !isDropdownOpen" :placeholder="tags.length ? '' : placeholder" :disabled="disabled" />
     </ul>
     <ul v-show="isDropdownOpen && filteredSuggestions.length != 0"
-      class="absolute p-0 top-full left-0 right-0 mt-1 rounded-md bg-white border border-gray-200 list-none">
+      class="absolute p-0 top-full left-0 right-0 mt-1 rounded-md bg-white border border-gray-200 list-none dark:border-gray-600 dark:bg-black-700 dark:text-black-400">
       <PerfectScrollbar class="max-h-52">
-        <li class="px-3 py-1 cursor-pointer text-base select-none hover:bg-gray-100"
+        <li class="px-3 py-1 cursor-pointer text-base select-none hover:bg-gray-100 dark:hover:bg-black-700 dark:text-black-400 dark:hover:text-white"
           v-for="(suggestion) in filteredSuggestions" :key="suggestion.id" @click="selectSuggestion(suggestion)">
           {{ suggestion.label }}
         </li>
@@ -32,7 +32,7 @@
         <Fa :icon="['fal', 'circle-xmark']" class="w-4 h-4 ml-auto cursor-pointer text-red-500" />
       </button>
       <button type="button" @click="isDropdownOpen = !isDropdownOpen" :disabled="disabled">
-        <Fa :icon="['fal', 'chevron-down']" class="w-4 h-4 ml-auto cursor-pointer text-gray-900" />
+        <Fa :icon="['fal', 'chevron-down']" class="w-4 h-4 ml-auto cursor-pointer text-gray-900 dark:!text-black-400" />
       </button>
     </div>
   </div>

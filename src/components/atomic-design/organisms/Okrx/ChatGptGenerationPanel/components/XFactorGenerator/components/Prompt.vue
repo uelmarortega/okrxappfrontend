@@ -1,14 +1,14 @@
 <template>
     <div class="prompt-container relative">
-        <div class="__label text-xs text-muted font-weight-bold mb-2">
+        <div class="__label text-xs text-muted font-weight-bold mb-2 dark:text-white">
             Prompt
         </div>
-        <div class="bg-gray-800 p-3 rounded text-white relative">
+        <div class="bg-gray-800 p-3 rounded text-white relative dark:bg-black-600">
             <div ref="prompt" class="line-clamp-3">
                 {{ prompt }}
             </div>
             <div class="customize-btn-container p-2">
-                <button @click="edit" class="bg-white rounded text-primary px-3 py-2">
+                <button @click="edit" class="bg-white rounded text-primary px-3 py-2 dark:bg-primary dark:text-white">
                     <Fa :icon="['fal', 'pen']" class="mr-2" />
                     Customize
                 </button>
@@ -16,24 +16,24 @@
         </div>
 
         <Modal ref="modal">
-            <div class="flex flex-col w-[500px] bg-white rounded">
-                <div class="flex items-center border-b px-6 py-4 gap-3">
-                    <p class="font-bold text-gray-900">Customize Prompt</p>
-                    <div class="ml-auto cursor-pointer" @click="undo" v-tippy="'Restore to default the prompt'">
+            <div class="flex flex-col w-[500px] bg-white rounded dark:bg-black-700">
+                <div class="flex items-center border-b px-6 py-4 gap-3 dark:border-b-gray-600">
+                    <p class="font-bold text-gray-900 dark:text-white">Customize Prompt</p>
+                    <div class="ml-auto cursor-pointer dark:text-black-400 dark:hover:text-white" @click="undo" v-tippy="'Restore to default the prompt'">
                         <Fa :icon="['fal', 'rotate-left']" />
                     </div>
-                    <Fa :icon="['fal', 'times']" class="cursor-pointer" @click="hide" />
+                    <Fa :icon="['fal', 'times']" class="cursor-pointer dark:text-black-400 dark:hover:text-white" @click="hide" />
                 </div>
                 <div class="grow">
                     <div class="p-4">
-                        <textarea class="form-control w-full rounded" v-model="customPrompt" name="prompt" cols="30" rows="10"></textarea>
-                        <div class="text-muted text-sm mt-1">
+                        <textarea class="form-control w-full rounded dark:bg-black-600 dark:text-white" v-model="customPrompt" name="prompt" cols="30" rows="10"></textarea>
+                        <div class="text-muted text-sm mt-1 dark:text-black-400">
                             Customize and add more specificity with the prompt.
                         </div>
                     </div>
-                    <div class="flex px-3 border-t py-2">
+                    <div class="flex px-3 border-t py-2 dark:border-t-gray-600">
                         <div class="ml-auto">
-                            <button @click="hide" class="p-3">
+                            <button @click="hide" class="p-3 dark:text-black-400">
                                 Cancel
                             </button>
                             <vButton @click="submit" variant="primary">

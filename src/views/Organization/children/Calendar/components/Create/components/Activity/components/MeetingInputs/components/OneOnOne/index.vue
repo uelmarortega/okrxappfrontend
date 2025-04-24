@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="py-2">
-      <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+      <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
         Name
       </label>
       <FormInput :form="form" field="title" />
@@ -9,7 +9,7 @@
 
     <div class="flex">
       <div class="py-2 w-[50%] mr-4">
-        <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+        <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
           Leader
         </label>
         <SearchSelect ref="leaderSearchSelect" label="Leader" :form="form" field="leader_user_id"
@@ -19,7 +19,7 @@
       </div>
 
       <div class="py-2 w-[50%]">
-        <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+        <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
           Team Member
         </label>
         <SearchSelect ref="searchSelect" label="Member" :form="form" field="member_user_id"
@@ -30,7 +30,7 @@
     </div>
 
     <div class="py-2">
-      <label for="observers" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+      <label for="observers" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
         Observers
       </label>
       <Observers :form="form" :participants="participants" />

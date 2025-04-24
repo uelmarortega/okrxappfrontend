@@ -9,10 +9,10 @@
         <div class="w-[500px] px-2 py-4">
 
           <div class="flex items-center p-2 !py-0">
-            <h6 class="mb-0 font-semibold text-ellipsis overflow-hidden whitespace-nowrap">
+            <h6 class="mb-0 font-semibold text-ellipsis overflow-hidden whitespace-nowrap dark:text-white">
               {{ formattedDateRange }}
             </h6>
-            <div class="ml-auto flex font-semibold" @click="close" v-tippy="'Average Duration'">
+            <div class="ml-auto flex font-semibold dark:text-white" @click="close" v-tippy="'Average Duration'">
               {{ formatDuration(overallAverageDuration) }}
             </div>
           </div>
@@ -21,20 +21,20 @@
             <div class="flex items-center">
               <CircularProgressBar :completionPercentage="completionRate" />
               <div class="ml-2">
-                <div class="text-md font-semibold">Completion Rate</div>
-                <h4 class="text-[12px]">Percentage of completed sessions</h4>
+                <div class="text-md font-semibold dark:text-white">Completion Rate</div>
+                <h4 class="text-[12px] dark:text-black-400/80">Percentage of completed sessions</h4>
               </div>
             </div>
-            <h2 class="text-[14px] font-semibold mb-1 mt-2">Sessions</h2>
+            <h2 class="text-[14px] font-semibold mb-1 mt-2 dark:text-black-400">Sessions</h2>
 
             <div v-if="activeView != 'all-time'">
               <div class="mb-2" v-if="filteredCompletedSessions.length > 0">
-                <h4 class="text-[12px]">Conducted</h4>
+                <h4 class="text-[12px] dark:text-black-400">Conducted</h4>
                 <div v-for="one_on_one in filteredCompletedSessions" :key="one_on_one.one_on_one_id">
                   <div class="flex items-center py-1">
                     <Fa :icon="['fas', 'square']" :class="`text-[16px] color-conducted`" />
                     <div class="flex items-center text-sm font-semibold ml-1">
-                      <div class="inline-block text-ellipsis whitespace-nowrap overflow-hidden w-[200px]">
+                      <div class="inline-block text-ellipsis whitespace-nowrap overflow-hidden w-[200px] dark:text-white">
                         <router-link
                           :to="{ name: 'one_on_one.main', params: { one_on_one_id: one_on_one.one_on_one_id } }"
                           v-tippy="`${one_on_one.name}`" target="_blank">
@@ -42,7 +42,7 @@
                         </router-link>
                       </div>
                     </div>
-                    <div class="ml-auto text-sm">{{ `${one_on_one.sessions.length} ${one_on_one.sessions.length > 1 ?
+                    <div class="ml-auto text-sm dark:text-white">{{ `${one_on_one.sessions.length} ${one_on_one.sessions.length > 1 ?
       'sessions' :
       'session'} ` }} <span class="cursor-pointer" v-tippy="'Session Duration'">{{
       `(${formatDuration(one_on_one.averageDuration)})` }}</span></div>
@@ -51,12 +51,12 @@
               </div>
 
               <div v-if="filteredMissedSessions.length > 0">
-                <h4 class="text-[12px]">Missed</h4>
+                <h4 class="text-[12px] dark:text-black-400">Missed</h4>
                 <div v-for="one_on_one in filteredMissedSessions" :key="one_on_one.one_on_one_id">
                   <div class="flex items-center py-1">
                     <Fa :icon="['fas', 'square']" :class="`text-[16px] color-missed`" />
                     <div class="flex items-center text-sm font-semibold ml-1">
-                      <div class="inline-block text-ellipsis whitespace-nowrap overflow-hidden w-[200px]">
+                      <div class="inline-block text-ellipsis whitespace-nowrap overflow-hidden w-[200px] dark:text-white">
                         <router-link
                           :to="{ name: 'one_on_one.main', params: { one_on_one_id: one_on_one.one_on_one_id } }"
                           v-tippy="`${one_on_one.name}`" target="_blank">
@@ -64,7 +64,7 @@
                         </router-link>
                       </div>
                     </div>
-                    <div class="ml-auto text-sm">{{ `${one_on_one.sessions.length} ${one_on_one.sessions.length > 1 ?
+                    <div class="ml-auto text-sm dark:text-white">{{ `${one_on_one.sessions.length} ${one_on_one.sessions.length > 1 ?
       'sessions' :
       'session'} ` }} </div>
                   </div>
@@ -72,17 +72,17 @@
               </div>
 
               <div v-if="filteredCompletedSessions.length == 0 && filteredMissedSessions.length == 0"
-                class="border text-gray-600 p-2 text-base text-center">No Sessions Available</div>
+                class="border text-gray-600 p-2 text-base text-center dark:text-black-400 dark:border-gray-600">No Sessions Available</div>
             </div>
 
             <div v-else>
               <div class="mb-2" v-if="filteredCompletedSessions > 0">
-                <h4 class="text-[12px]">Conducted</h4>
+                <h4 class="text-[12px] dark:text-black-400">Conducted</h4>
                 <div v-for="one_on_one in oneOnOnes" :key="one_on_one.one_on_one_id">
                   <div class="flex items-center py-1">
                     <Fa :icon="['fas', 'square']" :class="`text-[16px] color-conducted`" />
                     <div class="flex items-center text-sm font-semibold ml-1">
-                      <div class="inline-block text-ellipsis whitespace-nowrap overflow-hidden w-[200px]">
+                      <div class="inline-block text-ellipsis whitespace-nowrap overflow-hidden w-[200px] dark:text-white">
                         <router-link
                           :to="{ name: 'one_on_one.main', params: { one_on_one_id: one_on_one.one_on_one_id } }"
                           v-tippy="`${one_on_one.name}`" target="_blank">
@@ -90,7 +90,7 @@
                         </router-link>
                       </div>
                     </div>
-                    <div class="ml-auto text-sm">{{ `${one_on_one.completed_one_on_one_sessions_count}
+                    <div class="ml-auto text-sm dark:text-white">{{ `${one_on_one.completed_one_on_one_sessions_count}
                       ${one_on_one.completed_one_on_one_sessions_count > 1 ?
         'sessions' :
         'session'} ` }}
@@ -102,12 +102,12 @@
               </div>
 
               <div v-if="filteredMissedSessions > 0">
-                <h4 class="text-[12px]">Missed</h4>
+                <h4 class="text-[12px] dark:text-black-400">Missed</h4>
                 <div v-for="one_on_one in oneOnOnes" :key="one_on_one.one_on_one_id">
                   <div class="flex items-center py-1">
                     <Fa :icon="['fas', 'square']" :class="`text-[16px] color-missed`" />
                     <div class="flex items-center text-sm font-semibold ml-1">
-                      <div class="inline-block text-ellipsis whitespace-nowrap overflow-hidden w-[200px]">
+                      <div class="inline-block text-ellipsis whitespace-nowrap overflow-hidden w-[200px] dark:text-white">
                         <router-link
                           :to="{ name: 'one_on_one.main', params: { one_on_one_id: one_on_one.one_on_one_id } }"
                           v-tippy="`${one_on_one.name}`" target="_blank">
@@ -115,7 +115,7 @@
                         </router-link>
                       </div>
                     </div>
-                    <div class="ml-auto text-sm">{{ `${one_on_one.missed_one_on_one_sessions_count}
+                    <div class="ml-auto text-sm dark:text-white">{{ `${one_on_one.missed_one_on_one_sessions_count}
                       ${one_on_one.missed_one_on_one_sessions_count > 1 ?
                       'sessions' :
                       'session'} ` }} </div>
@@ -123,7 +123,7 @@
                 </div>
               </div>
               <div v-if="filteredCompletedSessions == 0 && filteredMissedSessions == 0"
-                class="border text-gray-600 p-2 text-base text-center">No Sessions Available</div>
+                class="border text-gray-600 p-2 text-base text-center dark:text-black-400 dark:border-gray-600">No Sessions Available</div>
             </div>
           </div>
 
@@ -283,7 +283,7 @@ const formattedDateRange = computed(() => {
 
 <style lang="scss" scoped>
 .color-conducted {
-  color: #2d8fff;
+  color: #4D11F6;
 }
 
 .color-inprogress {

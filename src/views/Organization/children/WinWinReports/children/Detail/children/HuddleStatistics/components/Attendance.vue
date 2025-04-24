@@ -1,5 +1,5 @@
 <template>
-  <div class="relative h-[50px] bg-gray-100" v-tippy="{ content: `
+  <div class="relative h-[50px] bg-gray-100 dark:bg-black-600" v-tippy="{ content: `
     <div><span class='text-white'>Present:</span> <span class='${textColor}'>${huddle.present_attendances_count}</span></div>
     <div><span class='text-white'>Absent:</span> <span class='text-danger'>${huddle.absent_attendances_count}</span></div>
     <div><span class='text-white'>Sick Leave:</span> ${huddle.sick_leave_attendances_count}</span></div>
@@ -12,7 +12,7 @@
         {{ attendanceRate + '%' }}
       </b>
     </span>
-    <span v-else class="text-xs text-muted absolute-center">
+    <span v-else class="text-xs text-muted absolute-center dark:text-black-400">
       No Data
     </span>
   </div>

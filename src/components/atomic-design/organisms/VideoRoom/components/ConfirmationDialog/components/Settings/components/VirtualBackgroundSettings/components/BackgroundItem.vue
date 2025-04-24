@@ -1,6 +1,6 @@
 <template>
   <div class="cursor-pointer" @click="selectBackground">
-    <div class="relative w-[100px] h-[60px] border rounded mb-1" :class="{ 'ring-2': isSelected }">
+    <div class="relative w-[100px] h-[60px] border rounded mb-1 dark:border-gray-600" :class="{ 'ring-2 dark:ring-white dark:ring-1': isSelected }">
       <Fa
         class="text-lg text-danger absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]"
         v-if="background.value == null"
@@ -17,7 +17,7 @@
         :src="background.value"
       />
     </div>
-    <div>
+    <div class="dark:text-black-400">
       {{ background.label }}
     </div>
   </div>

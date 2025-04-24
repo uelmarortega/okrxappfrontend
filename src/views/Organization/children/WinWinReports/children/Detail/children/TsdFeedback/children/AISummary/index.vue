@@ -2,7 +2,7 @@
   <div>
     <LoaderPlaceholder v-if="!isLoaded" />
     <div v-else>
-      <VueMarkdown class="message-content ProseMirror" :source="aiSummary || ''" />
+      <VueMarkdown class="message-content ProseMirror dark:text-black-400" :source="aiSummary || ''" />
     </div>
   </div>
 </template>

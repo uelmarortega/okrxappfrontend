@@ -1,12 +1,12 @@
 <template>
     <div class="relative">
-        <div class="flex">
+        <div class="flex py-[2px] items-center">
             <div class="mr-3 expand-btn-container">
-                <button class="border py-[-2px] px-1 rounded text-sm" :class="{'px-[5px]':isExpanded}" @click="expand">
+                <button class="border py-[-2px] px-1 rounded text-sm dark:border-gray-600 dark:text-white" :class="{'px-[5px]':isExpanded}" @click="expand">
                     {{isExpanded ? '-' : '+'}}
                 </button>
             </div>
-            <div class="ml-2">
+            <div class="ml-3 flex items-center">
                 <Checkbox
                     v-model="checked"
                     :value="true"

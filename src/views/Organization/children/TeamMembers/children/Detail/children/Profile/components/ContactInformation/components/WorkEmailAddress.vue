@@ -1,7 +1,7 @@
 <template>
   <div class="w-[50%] relative">
-    <p class="mb-4 text-gray-600">
-      Work Email Address <span class="text-gray-400">(Primary)</span>
+    <p class="mb-4 text-gray-600 dark:text-black-400">
+      Work Email Address <span class="text-gray-400 dark:text-gray-600">(Primary)</span>
       <FormInput
         :form="form"
         :field="'email'"

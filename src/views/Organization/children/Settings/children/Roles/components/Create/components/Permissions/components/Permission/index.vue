@@ -1,20 +1,20 @@
 <template>
-  <div class="border rounded">
+  <div class="border rounded dark:border-gray-600">
     <div class="flex p-2">
       <div>
         <Switch @change="handleChange" v-model="isChecked" />
       </div>
       <div>
-        <div class="font-semibold">
+        <div class="font-semibold dark:text-white">
           {{ permission.name }}
         </div>
-        <div v-if="permission.description" class="text-gray-500 text-sm">
+        <div v-if="permission.description" class="text-gray-500 dark:text-black-400 text-sm">
           {{ permission.description }}
         </div>
       </div>
     </div>
 
-    <div class="border-t p-2 bg-gray-50" v-if="permission.sub_permissions && isChecked || permission.expanded">
+    <div class="border-t p-2 bg-gray-50 dark:bg-black-600/50 dark:border-t-gray-600" v-if="permission.sub_permissions && isChecked || permission.expanded">
       <SubPermission class="mr-2 mb-2" v-for="(sub_permission, index) in permission.sub_permissions" :key="index" :permission="sub_permission" :form="form" />
     </div>
   </div>

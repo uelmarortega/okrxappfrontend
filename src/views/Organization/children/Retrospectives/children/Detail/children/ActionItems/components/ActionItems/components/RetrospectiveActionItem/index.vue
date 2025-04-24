@@ -1,15 +1,15 @@
 <template>
-  <div class="bg-white mb-2 p-3 rounded hover:shadow">
+  <div class="bg-white mb-2 p-3 rounded hover:shadow dark:bg-black-800">
     <div v-if="isEditing">
       <Textarea ref="vTextarea" @keydown.enter.prevent="submit" v-model="form.title" />
     </div>
-    <div class="flex" v-else>
+    <div class="flex items-center" v-else>
       <div class="mr-3">
-        <TaskPriorityIcon v-tippy="'Task Priority'" v-if="retrospectiveActionItem.action_itemable_type == 'task_priority'" />
+        <TaskPriorityIcon v-tippy="'Task Priority'" v-if="retrospectiveActionItem.action_itemable_type == 'task_priority'" class="gray" />
         <ObjectiveIcon v-tippy="'Objective'" v-else-if="retrospectiveActionItem.action_itemable_type == 'okr'" />
         <XFactorIcon v-tippy="'XFactory'" v-else-if="retrospectiveActionItem.action_itemable_type == 'xfactor'" />
       </div>
-      <div>
+      <div class="dark:text-black-400">
         {{ retrospectiveActionItem.title }}
       </div>
       <div class="ml-auto pl-3">

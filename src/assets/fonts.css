@@ -1,4 +1,4 @@
-/* fonts */
+/* Inter */
 @font-face {
   font-family: 'Inter';
   font-style: normal;
@@ -27,8 +27,216 @@
   src: url('../assets/fonts/Inter-Bold.ttf') format('truetype');
 }
 
+
+/* Matter */
+ @font-face {
+  font-family: 'OKRX-Matter';
+  src: url('../assets/fonts/matter/Matter-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'OKRX-Matter';
+  src: url('../assets/fonts/matter/Matter-BoldItalic.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'OKRX-Matter';
+  src: url('../assets/fonts/matter/Matter-Heavy.ttf') format('truetype');
+  font-weight: 800;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'OKRX-Matter';
+  src: url('../assets/fonts/matter/Matter-HeavyItalic.ttf') format('truetype');
+  font-weight: 800;
+  font-display: swap;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'OKRX-Matter';
+  src: url('../assets/fonts/matter/Matter-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'OKRX-Matter';
+  src: url('../assets/fonts/matter/Matter-MediumItalic.ttf') format('truetype');
+  font-weight: 500;
+  font-display: swap;
+  font-style: italic;
+}
+@font-face {
+  font-family: 'OKRX-Matter';
+  src: url('../assets/fonts/matter/Matter-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'OKRX-Matter';
+  src: url('../assets/fonts/matter/Matter-LightItalic.ttf') format('truetype');
+  font-weight: 300;
+  font-display: swap;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'OKRX-Matter';
+  src: url('../assets/fonts/matter/Matter-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'OKRX-Matter';
+  src: url('../assets/fonts/matter/Matter-RegularItalic.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'OKRX-Matter';
+  src: url('../assets/fonts/matter/Matter-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'OKRX-Matter';
+  src: url('../assets/fonts/matter/Matter-SemiBoldItalic.ttf') format('truetype');
+  font-weight: 600;
+  font-display: swap;
+  font-style: italic;
+}
+
+/* Sora */
+@font-face {
+  font-family: 'OKRX-Sora';
+  src: url('../assets/fonts/sora/Sora-Thin.ttf') format('truetype');
+  font-weight: 100;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'OKRX-Sora';
+  src: url('../assets/fonts/sora/Sora-ThinItalic.ttf') format('truetype');
+  font-weight: 100;
+  font-display: swap;
+  font-style: italic;
+}
+@font-face {
+  font-family: 'OKRX-Sora';
+  src: url('../assets/fonts/sora/Sora-ExtraLight.ttf') format('truetype');
+  font-weight: 200;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'OKRX-Sora';
+  src: url('../assets/fonts/sora/Sora-ExtraLightItalic.ttf') format('truetype');
+  font-weight: 200;
+  font-display: swap;
+  font-style: italic;
+}
+@font-face {
+  font-family: 'OKRX-Sora';
+  src: url('../assets/fonts/sora/Sora-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'OKRX-Sora';
+  src: url('../assets/fonts/sora/Sora-LightItalic.ttf') format('truetype');
+  font-weight: 300;
+  font-display: swap;
+  font-style: italic;
+}
+@font-face {
+  font-family: 'OKRX-Sora';
+  src: url('../assets/fonts/sora/Sora-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'OKRX-Sora';
+  src: url('../assets/fonts/sora/Sora-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+  font-style: italic;
+}
+@font-face {
+  font-family: 'OKRX-Sora';
+  src: url('../assets/fonts/sora/Sora-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'OKRX-Sora';
+  src: url('../assets/fonts/sora/Sora-MediumItalic.ttf') format('truetype');
+  font-weight: 500;
+  font-display: swap;
+  font-style: italic;
+}
+@font-face {
+  font-family: 'OKRX-Sora';
+  src: url('../assets/fonts/sora/Sora-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'OKRX-Sora';
+  src: url('../assets/fonts/sora/Sora-SemiBoldItalic.ttf') format('truetype');
+  font-weight: 600;
+  font-display: swap;
+  font-style: italic;
+}
+@font-face {
+  font-family: 'OKRX-Sora';
+  src: url('../assets/fonts/sora/Sora-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'OKRX-Sora';
+  src: url('../assets/fonts/sora/Sora-BoldItalic.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+  font-style: italic;
+}
+@font-face {
+  font-family: 'OKRX-Sora';
+  src: url('../assets/fonts/sora/Sora-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'OKRX-Sora';
+  src: url('../assets/fonts/sora/Sora-ExtraBoldItalic.ttf') format('truetype');
+  font-weight: 800;
+  font-display: swap;
+  font-style: italic;
+}
+
+
 :root {
-  font-family: Inter;
+  font-family: "OKRX-Matter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   line-height: 1.45;
 
   /* font-synthesis: none; */
@@ -36,4 +244,8 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-text-size-adjust: 100%;
+}
+
+h1,h2,h3,h4,h5,h6 {
+  font-family: "OKRX-Sora", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 }

@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="mb-2">How are you feeling today?</div>
+    <div class="mb-2 dark:text-black-400">How are you feeling today?</div>
     <Textarea rows="5" @change="handleChange" inputClass="text-sm" v-model="model" />
   </div>
 </template>

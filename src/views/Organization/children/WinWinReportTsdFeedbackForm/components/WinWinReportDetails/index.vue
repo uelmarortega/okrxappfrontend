@@ -1,6 +1,6 @@
 <template>
-  <div class="bg-white rounded border shadow-sm flex" v-if="user">
-    <div class="border-r p-4">
+  <div class="bg-white rounded border shadow-sm flex dark:border-gray-600 dark:bg-black-700" v-if="user">
+    <div class="border-r p-4 dark:border-r-gray-600">
       <UserAvatar :user="user" :size="120" />
       <div class="mt-3 flex justify-center">
         <BirdProfileIcon class="opacity-40 hover:opacity-100" height="h-4" :user="user" />
@@ -8,43 +8,43 @@
       </div>
     </div>
     <div class="grow">
-      <div class="grow p-3 border-b flex">
-        <div class="text-lg font-semibold">
+      <div class="grow p-3 border-b flex dark:border-b-gray-600">
+        <div class="text-lg font-semibold dark:text-white">
           {{ user.profile?.full_name }}
         </div>
       </div>
-      <div class="flex border-b">
-        <div class="flex-1 p-3 border-r">
-          <div class="text-gray-500 mb-1">Position:</div>
-          <div class="font-semibold">
+      <div class="flex border-b dark:border-b-gray-600">
+        <div class="flex-1 p-3 border-r dark:border-r-gray-600">
+          <div class="text-gray-500 mb-1 dark:text-black-400">Position:</div>
+          <div class="font-semibold dark:text-black-400">
             {{ user.profile?.role }}
           </div>
         </div>
-        <div class="flex-1 p-3 border-r">
-          <div class="text-gray-500 mb-1">Client:</div>
-          <div class="font-semibold">{{client?.name || 'GoTeam Inc.'}}</div>
+        <div class="flex-1 p-3 border-r dark:border-r-gray-600">
+          <div class="text-gray-500 mb-1 dark:text-black-400">Client:</div>
+          <div class="font-semibold dark:text-black-400">{{client?.name || 'GoTeam Inc.'}}</div>
         </div>
         <div class="flex-1 p-3">
-          <div class="text-gray-500 mb-1">Employment Start Date:</div>
-          <div class="font-semibold">
+          <div class="text-gray-500 mb-1 dark:text-black-400">Employment Start Date:</div>
+          <div class="font-semibold dark:text-black-400">
             {{ useDateFormatter().formatDate(winWinReport.employment_date) }}
           </div>
         </div>
       </div>
       <div class="flex">
-        <div class="flex-1 p-3 border-r">
-          <div class="text-gray-500 mb-1">Employment Category:</div>
-          <div class="font-semibold">
+        <div class="flex-1 p-3 border-r dark:border-r-gray-600">
+          <div class="text-gray-500 mb-1 dark:text-black-400">Employment Category:</div>
+          <div class="font-semibold dark:text-black-400">
             {{ user.employment_profile?.employment_category || '--' }}
           </div>
         </div>
-        <div class="flex-1 p-3 border-r">
-          <div class="text-gray-500 mb-1">Reviewer / Facilitator:</div>
+        <div class="flex-1 p-3 border-r dark:border-r-gray-600">
+          <div class="text-gray-500 mb-1 dark:text-black-400">Reviewer / Facilitator:</div>
           <Facilitator :winWinReport="winWinReport" />
         </div>
         <div class="flex-1 p-3">
-          <div class="text-gray-500 mb-1">Period Covered (for this report):</div>
-          <div class="font-semibold">
+          <div class="text-gray-500 mb-1 dark:text-black-400">Period Covered (for this report):</div>
+          <div class="font-semibold dark:text-black-400">
             {{ useDateFormatter().formatDate(winWinReport.period_start_date) }} -
             {{ useDateFormatter().formatDate(winWinReport.period_end_date) }}
           </div>

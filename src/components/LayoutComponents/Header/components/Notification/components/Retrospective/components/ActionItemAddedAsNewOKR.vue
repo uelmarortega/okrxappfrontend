@@ -10,13 +10,13 @@
         </div>
         <div class="w-[310px]">
             <div v-if="!okrxBrainstorm.parent">
-                <span class="text-[0.78rem] text-[#535A78]"> A new OKRx <b>{{ okrxBrainstorm.objective_statement }}</b> has been created for you. *View Scoreboard*</span>
+                <span class="text-[0.78rem] text-[#535A78] dark:text-white"> A new OKRx <b>{{ okrxBrainstorm.objective_statement }}</b> has been created for you. *View Scoreboard*</span>
             </div>
             <div v-else>
-                <span class="text-[0.78rem] text-[#535A78]"> A new xFactor has been added to your OKR <b>{{ okrxBrainstorm.parent.objective_statement }}</b>. *View Scoreboard*</span>
+                <span class="text-[0.78rem] text-[#535A78] dark:text-white"> A new xFactor has been added to your OKR <b>{{ okrxBrainstorm.parent.objective_statement }}</b>. *View Scoreboard*</span>
             </div>
            
-            <div class="text-xs text-gray-500">{{currentDate}}</div>
+            <div class="text-xs text-gray-500 dark:text-black-400">{{currentDate}}</div>
         </div>
     </router-link>
 </template>

@@ -1,5 +1,5 @@
 <template>
-  <div class="relative" v-if="activeItem === identifier" @click="remove">
+  <div class="relative" :class="activeItem === identifier ? 'visible' : 'invisible'" @click="remove">
     <div class="flex absolute items-center justify-center top-5 left-3">
       <button class="bg-[#fc7285] hover:bg-[#ff1b3a] w-[25px] h-[25px] rounded-full">
         <Fa :icon="['fal', 'xmark']" class="text-white" />
@@ -35,14 +35,8 @@ function remove() {
     icon: 'warning',
     showCancelButton: true,
     confirmButtonColor: '#df4740',
-    cancelButtonColor: '#e8e8e8',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Confirm',
-    cancelButtonText: "<p style='color:#555; font-weight: bold;'> Cancel </p>",
-    customClass: {
-      actions: 'my-actions',
-      cancelButton: 'order-1 right-gap',
-      confirmButton: 'order-2'
-    }
   }).then((result) => {
     if (result.isConfirmed) {
       employmentDependentStore().delete(props.activeItem).then(() => {

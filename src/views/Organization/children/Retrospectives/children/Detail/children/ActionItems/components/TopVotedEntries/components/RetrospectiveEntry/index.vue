@@ -1,10 +1,10 @@
 <template>
   <div
-    class="bg-white mb-2 p-3 rounded hover:shadow"
-    :class="[{ 'opacity-50 !bg-gray-300': retrospectiveActionItem }, { 'handle cursor-grab active:cursor-grabbing': !retrospectiveActionItem } ]"
+    class="bg-white mb-2 p-3 rounded hover:shadow dark:bg-black-800"
+    :class="[{ 'opacity-50 !bg-gray-300 dark:!bg-black-600': retrospectiveActionItem }, { 'handle cursor-grab active:cursor-grabbing': !retrospectiveActionItem } ]"
   >
     <div class="flex">
-      <div>
+      <div class="dark:text-black-400">
         {{ retrospectiveEntry.title }}
       </div>
     </div>
@@ -14,7 +14,7 @@
           <UserAvatar :user="user" />
         </div>
         <div class="ml-3">
-          <div>{{ user.profile?.full_name }}</div>
+          <div class="dark:text-white">{{ user.profile?.full_name }}</div>
         </div>
       </div>
       <div class="ml-auto">

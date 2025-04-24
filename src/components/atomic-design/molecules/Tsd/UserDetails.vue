@@ -4,8 +4,8 @@
       <UserAvatar :user="user" />
     </div>
     <div>
-      <div>{{ user.profile?.full_name }}</div>
-      <div class="text-gray-500 text-sm">{{ user.profile?.role || 'Unassigned' }}</div>
+      <div class="dark:text-white">{{ user.profile?.full_name }}</div>
+      <div class="text-gray-500 text-sm dark:text-black-400">{{ user.profile?.role || 'Unassigned' }}</div>
     </div>
   </div>
 </template>
