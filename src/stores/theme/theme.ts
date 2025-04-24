@@ -2,7 +2,7 @@ import { defineStore } from "pinia"
 import { ref, watchEffect } from "vue"
 
 export const useThemeStore = defineStore("theme", () => {
-  const theme = ref(localStorage.getItem("theme") || "auto");
+  const theme = ref(localStorage.getItem("theme") || "light"); // default light for now
 
   function setTheme(newTheme: string) {
     theme.value = newTheme;
