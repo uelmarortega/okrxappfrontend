@@ -7,7 +7,7 @@
 
       <Popper trigger="click-to-open">
         <template #trigger>
-          <Button class="rounded-md py-[0.4rem] hidden lg:hidden xl:inline 2xl:hidden" color="light" size="xs"
+          <Button class="rounded-md py-[0.4rem] hidden lg:hidden xl:inline 2xl:hidden dark:!bg-black-600 dark:text-white" color="light" size="xs"
             v-tippy="'View Calendar'">
             <span class="cursor-pointer text-[12px]">
               <Fa :icon="['fal', 'calendar-lines-pen']" class="fa-lg cursor-pointer" />
