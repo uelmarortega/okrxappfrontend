@@ -11,7 +11,7 @@
     <div class="flex mt-2 align-items-center" v-if="form.set_next_schedule">
       <!-- <FormInput inputClass="text-md !h-[37.9px]" :form="form" field="next_schedule_date" type="date" :min="minDate"
         @change="handleChange" class="mr-2" :disabled="isAcknowledged" /> -->
-      <DatePicker id="coaching_period_start_date" class="mr-2" inputClass="!h-[37.9px]" :min-date="minDate" :form="form" :disabled="isAcknowledged" field="next_schedule_date" :format="'MM/dd/yyyy'" 
+      <DatePicker id="next_schedule_date" class="mr-2" inputClass="!h-[37.9px]" :min-date="new Date()" :form="form" :disabled="isAcknowledged" field="next_schedule_date" :format="'MM/dd/yyyy'" 
         :placeholder="'mm/dd/yyyy'" :handleChange="handleChange" isFormInput />
       <div>
         <Select @update:model-value="handleChange" :disabled="form.busy || isAcknowledged" v-model="form.next_schedule_time"
@@ -62,7 +62,7 @@ const props = defineProps({
 const nextSessionDateErrorMessage = ref()
 const emits = defineEmits(['storeSession', 'updateSession'])
 
-const minDate = computed(() => format(timerStore().date, 'yyyy-MM-dd'))
+// const minDate = computed(() => format(timerStore().date, 'yyyy-MM-dd'))
 
 const meetingTimes = computed(() => {
   let start_of_day = startOfDay(new Date)
