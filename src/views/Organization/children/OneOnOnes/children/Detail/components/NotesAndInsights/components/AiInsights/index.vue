@@ -15,6 +15,10 @@
         </div>
       </div>
       <div class="flex-1 p-4">
+        <!-- Introduction -->
+        <Introduction v-show="view == 'Introduction'" :one-on-one="oneOnOne" :ai-insights="aiInsights"
+          :oneOnOneUser="authOneOnOneUser" :session="session" />
+
         <!-- Overview -->
         <InsightOverview v-show="view == 'AI Insights Overview'" :one-on-one="oneOnOne" :ai-insights="aiInsights"
           :oneOnOneUser="authOneOnOneUser" />
@@ -74,6 +78,7 @@ import { authStore } from '@/stores/auth';
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue';
 
 // relative components
+import Introduction from '../../../../../AIPowered/children/Insights/components/Generated/components/Introduction.vue';
 import InsightOverview from '../../../../../AIPowered/children/Insights/components/Generated/components/InsightOverview.vue';
 import EmotionalReflection from '../../../../../AIPowered/children/Insights/components/Generated/components/EmotionalReflection.vue';
 import NvcGuide from '../../../../../AIPowered/children/Insights/components/Generated/components/NvcGuide.vue';
@@ -105,6 +110,7 @@ const authOneOnOneUser = computed(() => oneOnOneUserStore().entries.find(i => i.
 
 
 const insightLabels = ref([
+  { icon: 'message-lines', label: 'Introduction' }, 
   { icon: 'memo-pad', label: 'AI Insights Overview' },
   { icon: 'face-smile', label: 'Emotional Reflection' },
   { icon: 'handshake', label: 'NVC Guide' },
@@ -118,7 +124,7 @@ const insightLabels = ref([
 const filteredInsightLabels = computed(() => {
   return insightLabels.value.filter(option => {
     // Allow 'Coaching Log' only if the user is Leader or Admin, excluding Members
-    if (option.label === 'Coaching Log') {
+    if (option.label === 'Coaching Log' || option.label === 'Introduction') {
       return (
         authOneOnOneUser.value?.role === OneOnOneUserRole.Leader ||
         (usePermission().isAdmin() && authOneOnOneUser.value?.role !== OneOnOneUserRole.Member)

@@ -1,7 +1,7 @@
 <template>
 
   <!-- for leader view only -->
-  <IntroductionTemplateModal ref="introductionTemplateModal" :userMember="userMember" :session="session" />
+  <IntroductionTemplateModal ref="introductionTemplateModal" :userMember="userMember" :session="session" @startSession="startSession()" />
 
   <div class="relative inline-block"
     v-if="oneOnOneUser.role == OneOnOneUserRole.Leader && session.status != SessionStatus.InProgress && session.status != SessionStatus.Completed">

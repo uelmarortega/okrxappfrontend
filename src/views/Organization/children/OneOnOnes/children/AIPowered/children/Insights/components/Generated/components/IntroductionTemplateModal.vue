@@ -36,21 +36,21 @@
               :key="template.template_name"
               :class="[
                 'p-4 rounded-md w-full text-left transition',
-                selectedTemplate === template.template_name ? 'bg-primary text-white dark:bg-black-900' : 'bg-blue-100 text-black dark:bg-black-600 dark:text-white'
+                selectedTemplate.template_name === template.template_name ? 'bg-primary text-white dark:bg-black-900' : 'bg-blue-100 text-black dark:bg-black-600 dark:text-white'
               ]"
             >
               <div class="font-medium mb-4">{{ template.template_label }}</div>
               <div class="text-base space-y-3 flex-1 text-gray-800 mb-5 h-[360px]" v-html="template.template_description" 
-              :class="selectedTemplate == template.template_name ? '!text-white' : ''"></div>
+              :class="selectedTemplate.template_name == template.template_name ? '!text-white' : ''"></div>
 
               <Button
-                @click="selectTemplate(template.template_name)"
-                :variant="selectedTemplate === template.template_name ? 'light' : 'primary'"
+                @click="selectTemplate(template)"
+                :variant="selectedTemplate.template_name === template.template_name ? 'light' : 'primary'"
                 class="mt-3 rounded w-full mt-auto !ring-0"
-                :class="{'!text-primary dark:text-white dark:bg-black-900' : selectedTemplate === template.template_name}"
+                :class="{'!text-primary dark:text-white dark:bg-black-900' : selectedTemplate.template_name === template.template_name}"
                 size="sm"
               >
-                {{ selectedTemplate === template.template_name ? 'Template Selected' : 'Use this template' }}
+                {{ selectedTemplate.template_name === template.template_name ? 'Template Selected' : 'Use this template' }}
               </Button>
             </div>
           </div>
@@ -69,9 +69,9 @@
                 <Button
                   v-for="tone in tones"
                   :key="tone.name"
-                  :variant="selectedTone === tone.name ? 'primary' : 'transparent'"
+                  :variant="form.tone === tone.name ? 'primary' : 'transparent'"
                   size="sm"
-                  @click="selectedTone = tone.name"
+                  @click="form.tone = tone.name"
                 >
                   {{ tone.label }}
                 </Button>
@@ -89,6 +89,7 @@
                   :placeholder="`I want ${userMember?.profile?.first_name} to feel comfortable sharing openly. Highlight her recent wins. Encourage exploring new ideas`"
                 />
               </div>
+              
             </div>
             <div v-else>
               <div class="font-medium text-base">Generated Introduction Preview</div>
@@ -111,7 +112,7 @@
         <div class="flex justify-end pb-5">
 
           <div v-if="view == 'insights' && !aiInsight">
-            <Button @click="generateTone" variant="primary" class="rounded-md" :disabled="!selectedTone">
+            <Button @click="generateTone" variant="primary" class="rounded-md" :disabled="!form.tone">
               <div class="flex items-center">
                 Generate
               </div>
@@ -120,7 +121,7 @@
 
 
           <!-- proceed to session -->
-          <div class="relative inline-block" v-if="view == 'templates' || (selectedTone && aiInsight)">
+          <div class="relative inline-block" v-if="view == 'templates' || (form.tone && aiInsight)">
             <button
               @click="startSession"
               type="button"
@@ -155,7 +156,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, type PropType, computed, watch } from 'vue';
+import { ref, type PropType, computed, watch, nextTick } from 'vue';
 
 // types
 import type { User } from '@/types/User/User';
@@ -166,6 +167,7 @@ import AiInsightType from '@/enum/modules/ai/AiInsightType'
 
 // stores
 import { aiInsightStore } from '@/stores/ai/ai_insight'
+import { sessionStore } from '@/stores/session/session'
 
 // components
 import Modal from '@/components/atomic-design/molecules/Modal.vue'
@@ -190,13 +192,21 @@ const props = defineProps({
 
 // refs
 const emits = defineEmits(['startSession'])
+let abortController: AbortController
 const view = ref('templates')
 const modal = ref<typeof Modal | null>(null)
 const isVisible = ref(true)
 
+const formMeta = ref<Form>(
+  new Form({
+    meta: null,
+  })
+)
+
 const form = ref<Form>(
   new Form({
-    key_points: null
+    key_points: null,
+    tone: ''
   })
 )
 
@@ -205,7 +215,7 @@ const aiInsight = computed(() =>
     (i) =>
       i.ai_insightable_id == props.session.session_id &&
       i.ai_insightable_type == 'session' &&
-      i.type == AiInsightType.CustomIntroductionTemplateSuggestion
+      i.type == AiInsightType.CustomIntroductionTemplateSuggestion 
   )
 )
 
@@ -217,7 +227,6 @@ const aiGeneratedTemplate = computed(() => {
   return
 })
 
-const selectedTemplate = ref('')
 const templates = [
   {
     template_name: 'template_a',
@@ -250,9 +259,12 @@ const templates = [
     `
   }
 ]
-const selectTemplate = (templateName: string) => {
-  selectedTemplate.value = templateName
+const selectTemplate = (template: object) => {
+  selectedTemplate.value = template
 }
+const selectedTemplate = ref({})
+const selectedTemplateData = computed(() => props.session.meta?.predefined_template)
+
 
 const tones = [
   { name: 'friendly', label: 'Friendly' },
@@ -263,7 +275,6 @@ const tones = [
   { name: 'reflective', label: 'Reflective' },
   { name: 'appreciative', label: 'Appreciative' },
 ]
-const selectedTone = ref('')
 
 //functions
 function show() {
@@ -278,8 +289,27 @@ function hide() {
   modal.value?.hide()
 }
 
-function startSession() {
-  emits('startSession')
+async function startSession() {
+  if (view.value == 'templates' && selectedTemplate.value) {
+    if (abortController) {
+      abortController.abort()
+    }
+
+    abortController = new AbortController()
+
+    formMeta.value.meta = {
+      ...props.session.meta,
+      predefined_template: selectedTemplate.value
+    }
+
+    await sessionStore().patch(props.session.session_id, formMeta.value, abortController, true)
+
+    nextTick(() => {
+      emits('startSession')
+    })
+    return true
+  }
+  return false
 }
 
 function hidePopover() {
@@ -293,10 +323,18 @@ function generateTone() {
 
 watch(view, (newValue) => {
   if (newValue) {
-    selectedTemplate.value = ''
-    selectedTone.value = ''
+    // selectedTemplate.value = {}
+    form.value.tone = ''
   }
 });
+
+watch(
+  () => selectedTemplateData.value,
+  () => {
+    selectedTemplate.value = selectedTemplateData.value
+  },
+  { immediate: true }
+)
 
 
 defineExpose({
