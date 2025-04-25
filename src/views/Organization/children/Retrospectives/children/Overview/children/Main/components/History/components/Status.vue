@@ -7,13 +7,13 @@
     <div v-else-if="session.status === 'stopped'" class="__draft __report-status">Stopped</div>
     <div
       v-else-if="session.status === 'pending'"
-      class="__report-status border border-gray-500 bg-gray-300 text-gray-500"
+      class="__report-status border border-gray-500 bg-gray-300 text-gray-500 dark:text-black-400 dark:bg-black-800 dark:border-gray-600"
     >
       Pending
     </div>
     <div v-else-if="session.status === 'missed'" class="__missed __report-status">Missed</div>
   </div>
-  <div v-else class="inline-block __report-status border border-gray-500 bg-gray-300 text-gray-500">Pending</div>
+  <div v-else class="inline-block __report-status border border-gray-500 bg-gray-300 text-gray-500 dark:text-black-400 dark:bg-black-800 dark:border-gray-600">Pending</div>
 </template>
 
 <script setup lang="ts">
