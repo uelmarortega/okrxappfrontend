@@ -1,8 +1,8 @@
 <template>
-  <div v-if="stopwatch">
+  <div v-if="stopwatch" class="dark:text-black-400">
     {{ useDateFormatter().humanReadableTimeStringV2(stopwatch.time_run_in_milliseconds, '--') }}
   </div>
-  <div v-else class="capitalize"> no duration</div>
+  <div v-else class="capitalize dark:text-black-400"> no duration</div>
 </template>
 
 <script setup lang="ts">

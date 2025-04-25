@@ -1,5 +1,5 @@
 <template>
-  <div v-if="session">
+  <div v-if="session" class="dark:text-black-400">
     {{ format(parseISO(session.session_date), 'dd MMM yyyy') }}
   </div>
 </template>
