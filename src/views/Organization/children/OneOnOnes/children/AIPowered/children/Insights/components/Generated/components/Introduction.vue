@@ -30,7 +30,10 @@
     <div v-if="isEditing" class="text-base">
       <Textarea rows="2" debounce="500" v-model="form.content" autoResize />
     </div>
-    <div v-else class="text-base" v-html="aiInsignt?.content || selectedTemplateData.template_description">
+    <div v-else-if="hasContent" class="text-base" v-html="aiInsight?.content || selectedTemplateData?.template_description">
+    </div>
+    <div v-else class="bg-gray-200 p-3 rounded text-center text-gray-500">
+      No pre-defined selection or AI-generated introduction available
     </div>
 
   </div>
@@ -87,6 +90,7 @@ const originalContent = ref('');
 
 const selectedTemplateData = computed(() => props.session.meta?.predefined_template)
 const aiInsight = computed(() => props.aiInsights.find(i => i.type === AiInsightType.CustomIntroductionTemplateSuggestion));
+const hasContent = computed(() => aiInsight.value?.content || selectedTemplateData.value?.template_description);
 const isChanged = computed(() => form.value.content !== originalContent.value);
 
 function startEditing() {
