@@ -34,9 +34,14 @@ router.afterEach(afterEach)
  * @param {Route} from
  * @param {Function} next
  */
-async function beforeEach(to: { matched: any[] }, from: any) {
+async function beforeEach(to: { matched: any[]; meta: { layout: string; middleware: string[] } }, from: any) {
   // Start the loading bar.
   NProgress.start()
+
+  // Skip layout and middleware for landing page
+  if (to.meta?.layout === 'none') {
+    return
+  }
 
   try {
     components = await resolveComponents(
@@ -63,8 +68,6 @@ async function beforeEach(to: { matched: any[] }, from: any) {
 
   if (args) {
     return args
-  } else {
-    //
   }
 }
 
@@ -217,11 +220,15 @@ async function getRouteMiddlewares() {
 /**
  * Global after hook.
  */
-async function afterEach() {
+async function afterEach(to: { meta: { layout: string } }) {
+  // Skip layout setting for landing page
+  if (to.meta?.layout === 'none') {
+    NProgress.done()
+    return
+  }
+
   await setLayout(components[0]?.layout || '')
-
   await App._container._vnode.component.ctx.nextTick()
-
   NProgress.done()
 }
 
