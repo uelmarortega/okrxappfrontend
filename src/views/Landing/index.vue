@@ -29,8 +29,9 @@
       <!-- Main Content (block layout) -->
       <main>
         <!-- Hero Section -->
-        <section class="bg-[#4F23E2] min-h-[90vh] flex flex-col items-center justify-center py-16 px-6">
-          <div class="max-w-7xl w-full mx-auto">
+        <section class="relative min-h-[90vh] flex flex-col items-center justify-center py-16 px-6 overflow-hidden bg-[url('@/assets/images/hero-bg.png')] bg-no-repeat bg-cover">
+          <!-- Content with higher z-index -->
+          <div class="max-w-7xl w-full mx-auto relative z-10">
             <!-- Main Content -->
             <div class="flex flex-col md:flex-row items-center justify-between gap-12 mb-16">
               <!-- Left: Text -->
@@ -266,6 +267,81 @@
             </div>
           </div>
         </section>
+
+        <!-- Features Section -->
+        <section class="w-full bg-white py-24">
+          <div class="max-w-7xl mx-auto px-6">
+
+            <div class="text-center max-w-4xl mx-auto">
+              <p class="text-gray-600 text-lg mb-4">WE BUILT THE PLATFORM</p>
+              <h2 class="text-4xl md:text-6xl font-bold text-[#232B45] mb-8">Become the Productivity Machine</h2>
+              <p class="text-xl text-gray-700 leading-relaxed">
+                Our AI-powered platform transforms individuals and the organizations into stewards
+                of high performance, data driven, decision making, and meaningful work.
+              </p>
+            </div>
+              
+
+
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              <!-- Scoreboards & Daily Huddles -->
+              <div class="bg-purple-50 p-8 rounded-2xl cursor-pointer group transition-all hover:shadow-lg">
+                <div class="w-12 h-12 bg-purple-100 rounded-xl mb-6 flex items-center justify-center">
+                  <div class="w-6 h-6 bg-purple-500 rounded-lg"></div>
+                </div>
+                <h3 class="text-xl font-semibold text-purple-600 mb-3">Scoreboards & Daily Huddles</h3>
+                <p class="text-gray-600">Every day strategic activity to sync up on their work</p>
+              </div>
+
+              <!-- 1:1 Meeting -->
+              <div class="bg-orange-50 p-8 rounded-2xl cursor-pointer group transition-all hover:shadow-lg">
+                <div class="w-12 h-12 bg-orange-100 rounded-xl mb-6 flex items-center justify-center">
+                  <div class="w-6 h-6 bg-orange-500 rounded-lg"></div>
+                </div>
+                <h3 class="text-xl font-semibold text-orange-600 mb-3">1:1 Meeting</h3>
+                <p class="text-gray-600">A dedicated time for a leader and team member</p>
+              </div>
+
+              <!-- WIN:WIN Agreements -->
+              <div class="bg-yellow-50 p-8 rounded-2xl cursor-pointer group transition-all hover:shadow-lg">
+                <div class="w-12 h-12 bg-yellow-100 rounded-xl mb-6 flex items-center justify-center">
+                  <div class="w-6 h-6 bg-yellow-500 rounded-lg"></div>
+                </div>
+                <h3 class="text-xl font-semibold text-yellow-600 mb-3">WIN:WIN Agreements</h3>
+                <p class="text-gray-600">Evaluate employees performance and productivity</p>
+              </div>
+
+              <!-- Retrospectives -->
+              <div class="bg-blue-50 p-8 rounded-2xl cursor-pointer group transition-all hover:shadow-lg">
+                <div class="w-12 h-12 bg-blue-100 rounded-xl mb-6 flex items-center justify-center">
+                  <div class="w-6 h-6 bg-blue-500 rounded-lg"></div>
+                </div>
+                <h3 class="text-xl font-semibold text-blue-600 mb-3">Retrospectives</h3>
+                <p class="text-gray-600">Think about improving future performance</p>
+              </div>
+
+              <!-- Goal Canvas -->
+              <div class="bg-indigo-50 p-8 rounded-2xl cursor-pointer group transition-all hover:shadow-lg">
+                <div class="w-12 h-12 bg-indigo-100 rounded-xl mb-6 flex items-center justify-center">
+                  <div class="w-6 h-6 bg-indigo-500 rounded-lg"></div>
+                </div>
+                <h3 class="text-xl font-semibold text-indigo-600 mb-3">Goal Canvas</h3>
+                <p class="text-gray-600">Spend time on work that actually drives results</p>
+              </div>
+
+              <!-- Reports Out -->
+              <div class="bg-green-50 p-8 rounded-2xl cursor-pointer group transition-all hover:shadow-lg">
+                <div class="w-12 h-12 bg-green-100 rounded-xl mb-6 flex items-center justify-center">
+                  <div class="w-6 h-6 bg-green-500 rounded-lg"></div>
+                </div>
+                <h3 class="text-xl font-semibold text-green-600 mb-3">Reports Out</h3>
+                <p class="text-gray-600">Consideration and often with revisions of objectives</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
       </main>
       <footer class="py-8 text-center text-white/70">
         <p>&copy; 2024 multiplai OKRx. All rights reserved.</p>
