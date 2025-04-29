@@ -43,7 +43,7 @@ import RoomHistoryIcon from '@/components/atomic-design/atoms/icons/macro/RoomHi
 import KeepNotesIcon from '@/components/atomic-design/atoms/icons/macro/KeepNotes.vue'
 
 //utils
-import { markRaw, onBeforeMount, ref } from 'vue'
+import { markRaw, ref, watchEffect } from 'vue'
 import { useRoute } from 'vue-router'
 
 //type
@@ -59,7 +59,7 @@ const props = defineProps({
 const route = useRoute()
 const macros = ref()
 
-onBeforeMount(() => {
+watchEffect(() => {
   macros.value = [
     {
       icon: markRaw(TeamMemberCheckInIcon),
