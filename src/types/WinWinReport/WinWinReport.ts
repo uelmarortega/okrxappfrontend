@@ -1,5 +1,6 @@
 import type { Schedule } from '../Schedule/Schedule'
 import type { Session } from '../Session/Session'
+import type { User } from '../User/User'
 import type { VideoRoom } from '../VideoRoom/VideoRoom'
 
 type WinWinReport = {
@@ -39,6 +40,8 @@ type WinWinReport = {
   latest_session: Session
   win_win_report_client: any
   schedule: Schedule
+
+  facilitator: User,
 }
 
 export type { WinWinReport }
