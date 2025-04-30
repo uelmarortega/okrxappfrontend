@@ -76,7 +76,7 @@ const props = defineProps({
   }
 })
 
-const tsdFeedbackForm = computed(() => tsdFeedbackFormStore().entries.find(i => i.tsd_feedback_id === props.winWinReport.tsd_feedback_id))
+const tsdFeedbackForm = computed(() => tsdFeedbackFormStore().entries.find(i => i.tsd_feedback_id === props.winWinReport.tsd_feedback_id && i.is_auto_assign_client))
 const form = computed(() => formStore().entries.find(i => i.form_id === tsdFeedbackForm.value?.form_id))
 const form_fields = computed(() =>
   formFieldStore()
@@ -110,7 +110,10 @@ const excels = computed(() => {
     .entries
     .find((i) => {
       return i.form_field_id === formFieldStore()
-        .entries.find((i) => i.label === 'Identify the top 3 areas in which the individual demonstrates exceptional proficiency and excels, showcasing their strongest attributes and skills.')?.form_field_id
+        .entries
+        .find((i) => i.form_id === form.value?.form_id &&
+          i.type === 'textarea' &&
+          i.label.includes('excels'))?.form_field_id
     })
 })
 
@@ -118,7 +121,10 @@ const improve = computed(() => {
   return formResponseStore()
     .entries
     .find((i) => i.form_field_id === formFieldStore()
-      .entries.find((i) => i.label === 'Pinpoint the top 3 areas where the individual has the opportunity for growth and development in the coming months, highlighting key areas for improvement and potential focus areas.')?.form_field_id
+      .entries
+      .find((i) => i.form_id === form.value?.form_id &&
+        i.type === 'textarea' &&
+        i.label.includes('improvement'))?.form_field_id
     )
 })
 
@@ -126,7 +132,9 @@ const recommendation = computed(() => {
   const form_response = formResponseStore()
     .entries
     .find((i) => i.form_field_id === formFieldStore()
-      .entries.find((i) => i.label === "Please reach out to your Leadership Coach if you have any questions. \n\nNOTE: If you select \"Not Eligible to Proceed/ End of Contract (Poor)\" then kindly fil out the next portion of this form.")?.form_field_id
+      .entries
+      .find((i) => i.form_id === form.value?.form_id &&
+        i.label === "Please reach out to your Leadership Coach if you have any questions. \n\nNOTE: If you select \"Not Eligible to Proceed/ End of Contract (Poor)\" then kindly fil out the next portion of this form.")?.form_field_id
     )
 
   return formFieldStore()
