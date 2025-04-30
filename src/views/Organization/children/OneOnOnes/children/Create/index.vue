@@ -38,8 +38,27 @@ menuItems.value = [
       'frequency_days'
     ]
   },
+  /**
+   * Disabling macros settings for now.
+   */
   {
     name: 'Macro',
+    link: 'one_on_ones.create.macro',
+    fields: [
+      'macros.agenda',
+      'macros.checkin',
+      'macros.scoreboards',
+      'macros.retro_stats',
+      'macros.top_priorities',
+      'macros.frameworks',
+      'macros.coaching_log',
+      'macros.power_hour',
+      'macros.room_history',
+      'macros.teramind',
+    ]
+  },
+  {
+    name: 'Macro Timers',
     link: 'one_on_ones.create.macro_timer',
     fields: [
       'macro.checkin.default_timer_in_minutes',
@@ -48,27 +67,6 @@ menuItems.value = [
       // 'macro.action_items.default_timer_in_minutes',
     ]
   },
-  /**
-   * Disabling macros settings for now.
-   */
-  // {
-  //   name: 'Macro',
-  //   link: 'one_on_ones.create.macro',
-  //   fields: [
-  //     'macros.agenda',
-  //     'macros.checkin',
-  //     'macros.scoreboards',
-  //     'macros.top_priorities',
-  //     'macros.clear_a_path',
-  //     'macros.notes',
-  //     'macros.coaching',
-  //     'macros.room_history',
-  //     'macros.frameworks',
-  //     'macros.kpi',
-  //     'macros.power_moves',
-  //     'macros.calendar'
-  //   ]
-  // }
 ]
 
 const router = useRouter()
@@ -131,11 +129,7 @@ const form: any = ref(
         is_enabled: true,
         default_timer_in_minutes: 15,
       },
-      // action_items: {
-      //   is_enabled: true,
-      //   default_timer_in_minutes: 5,
-      // },
-      clear_a_path: {
+      retro_stats: {
         is_enabled: true,
         default_timer_in_minutes: null,
       },
@@ -147,7 +141,7 @@ const form: any = ref(
         is_enabled: true,
         default_timer_in_minutes: null,
       },
-      coaching: {
+      coaching_log: {
         is_enabled: true,
         default_timer_in_minutes: null,
       },
@@ -155,7 +149,11 @@ const form: any = ref(
         is_enabled: true,
         default_timer_in_minutes: null,
       },
-      notes: {
+      power_hour: {
+        is_enabled: true,
+        default_timer_in_minutes: null,
+      },
+      teramind: {
         is_enabled: true,
         default_timer_in_minutes: null,
       },

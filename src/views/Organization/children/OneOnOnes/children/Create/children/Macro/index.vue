@@ -1,7 +1,7 @@
 <template>
   <div>
-    <h6 class="font-normal text-black">Macro Instructions</h6>
-    <p class="text-sm mb-5">
+    <h6 class="font-normal text-black dark:text-white">Macro Instructions</h6>
+    <p class="text-sm mb-5 dark:text-black-400">
       Activate or de-activate macro-instruction available during your 1-on-1 meeting
     </p>
     <div class="flex items-center h-12 rounded mb-5 hover:bg-[#F3F4F7]" v-for="(macro, index) in macros" :key="index">
@@ -10,17 +10,16 @@
       </div>
       <div class="p-2">
         <div>
-          <h6 class="text-[14px] font-normal text-black">{{ macro.title }}</h6>
+          <h6 class="text-[14px] font-normal text-black dark:text-white">{{ macro.title }}</h6>
         </div>
-        <p class="text-sm">{{ macro.description }}</p>
+        <p class="text-sm dark:text-black-400">{{ macro.description }}</p>
       </div>
       <div class="ml-auto pr-6">
-        <Fa :icon="['fal', 'gear']" size="lg" class="text-gray-700" />
+        <Fa :icon="['fal', 'gear']" size="lg" class="text-gray-700 dark:text-black-400" />
       </div>
       <div class="pl-4 relative top-2 right-3">
-        <label class="relative inline-flex items-center mb-5 cursor-pointer">
-          <input type="checkbox" class="sr-only peer" :value="macro.checked" v-model="macro.checked"
-            @change="handleChange($event, macro.alias)" :disabled="macro.disabled" />
+        <label :for="'macro-' + macro.alias" class="relative inline-flex items-center mb-5 cursor-pointer">
+          <input type="checkbox" :id="'macro-' + macro.alias" class="sr-only peer" v-model="macro.checked" true-value="true" false-value="false" @change="handleChange($event, macro.alias)" :disabled="macro.disabled" />
           <div
             class="w-7 h-4 bg-gray-300 after:translate-x-[2px] peer-focus:outline-none peer-disabled:bg-blue-200 peer-disabled:border-blue-500 peer-focus:ring-3 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[1px] after:-left-[1px] peer-checked:after:bg-white after:bg-white after:border after:rounded-full after:h-[14px] after:w-[14px] after:transition-all peer-checked:bg-blue-600">
           </div>
@@ -35,15 +34,16 @@
 import TeamMemberCheckInIcon from '@/components/atomic-design/atoms/icons/macro/TeamMemberCheckIn.vue'
 import AgendaIcon from '@/components/atomic-design/atoms/icons/macro/Agenda.vue'
 import OkrxIcon from '@/components/atomic-design/atoms/icons/macro/Okrx.vue'
-import ClearAPathIcon from '@/components/atomic-design/atoms/icons/macro/ClearAPath.vue'
 import FrameworksIcon from '@/components/atomic-design/atoms/icons/macro/Frameworks.vue'
 import TopPriorityIcon from '@/components/atomic-design/atoms/icons/macro/TopPriority.vue'
-import CoachingHistoryIcon from '@/components/atomic-design/atoms/icons/macro/CoachingHistory.vue'
+import CoachingLogIcon from '@/components/atomic-design/atoms/icons/macro/CoachingLog.vue'
 import RoomHistoryIcon from '@/components/atomic-design/atoms/icons/macro/RoomHistory.vue'
-import KeepNotesIcon from '@/components/atomic-design/atoms/icons/macro/KeepNotes.vue'
+import PowerHourIcon from '@/components/atomic-design/atoms/icons/macro/PowerHour.vue'
+import TeramindIcon from '@/components/atomic-design/atoms/icons/macro/Teramind.vue'
+import RetrospectiveIcon from '@/components/atomic-design/atoms/icons/macro/Retrospective.vue'
 
 //vue
-import { markRaw, onBeforeMount, ref } from 'vue'
+import { markRaw, watchEffect, ref } from 'vue'
 
 const props = defineProps({
   form: {
@@ -54,38 +54,54 @@ const props = defineProps({
 
 const macros = ref()
 
-onBeforeMount(() => {
+watchEffect(() => {
   macros.value = [
     {
       icon: markRaw(TeamMemberCheckInIcon),
       title: 'Team Member Check-in',
       alias: 'checkin',
       description: "Get to know your team member's mood for the day",
-      checked: props.form.macros.checkin,
-      disabled: false
+      checked: props.form.macros.checkin.is_enabled,
+      disabled: true
     },
     {
       icon: markRaw(AgendaIcon),
       title: 'Agenda',
       alias: 'agenda',
       description: 'List of important matters you need to discuss',
-      checked: props.form.macros.agenda,
-      disabled: false
+      checked: props.form.macros.agenda.is_enabled,
+      disabled: true
     },
     {
       icon: markRaw(OkrxIcon),
       title: 'Scoreboards',
       alias: 'scoreboards',
       description: 'Goals and scoreboards to measure team members progress',
-      checked: props.form.macros.scoreboards,
+      checked: props.form.macros.scoreboards.is_enabled,
+      disabled: true
+    },
+    {
+      icon: markRaw(TopPriorityIcon),
+      title: 'Task Priorities',
+      alias: 'top_priorities',
+      description: 'Big, medium and small things that team members must perform for the day',
+      checked: props.form.macros.top_priorities.is_enabled,
       disabled: false
     },
     {
-      icon: markRaw(ClearAPathIcon),
-      title: 'Clear-a-Path',
-      alias: 'clear_a_path',
-      description: 'Tasks that needs to be performed to solve someone else roadblock',
-      checked: props.form.macros.clear_a_path,
+      icon: markRaw(RetrospectiveIcon),
+      title: 'Retrospective Statistics',
+      alias: 'retro_stats',
+      description: 'Displays your personals retrospective statistics based solely on your own performance data ',
+      checked: props.form.macros.retro_stats.is_enabled,
+      disabled: false
+    },
+    {
+      icon: markRaw(CoachingLogIcon),
+      title: 'Coaching Log',
+      alias: 'coaching_log',
+      description: 'Tracks individual coaching sessions with structured fields for discussion topics, outcomes and follow-ups',
+      checked: props.form.macros.coaching_log.is_enabled,
       disabled: false
     },
     {
@@ -93,45 +109,37 @@ onBeforeMount(() => {
       title: 'Frameworks',
       alias: 'frameworks',
       description: 'Available helpful frameworks visible during your session as training guide',
-      checked: props.form.macros.frameworks,
+      checked: props.form.macros.frameworks.is_enabled,
       disabled: false
     },
     {
-      icon: markRaw(TopPriorityIcon),
-      title: 'Top Priority',
-      alias: 'top_priorities',
-      description: 'Big, medium and small things that team members must perform for the day',
-      checked: props.form.macros.top_priorities,
-      disabled: false
-    },
-    {
-      icon: markRaw(CoachingHistoryIcon),
-      title: 'Coaching History',
-      alias: 'coaching',
-      description: 'Helping your team member to unlock their personal potential',
-      checked: props.form.macros.coaching,
+      icon: markRaw(PowerHourIcon),
+      title: 'Power Hour',
+      alias: 'power_hour',
+      description: "Tracks your team member's 60-minute Power Hour productivity to minimize distractions and boost results",
+      checked: props.form.macros.power_hour.is_enabled,
       disabled: false
     },
     {
       icon: markRaw(RoomHistoryIcon),
-      title: 'Room History',
+      title: '1:1 Meeting Room History',
       alias: 'room_history',
-      description: 'Review and refer to your previous sessions',
-      checked: props.form.macros.room_history,
-      disabled: true
+      description: "Logs and organizes historical 1:1 meeting details",
+      checked: props.form.macros.room_history.is_enabled,
+      disabled: false
     },
     {
-      icon: markRaw(KeepNotesIcon),
-      title: 'Keep Notes',
-      alias: 'notes',
-      description: 'Allow participants to take down notes during the meeting',
-      checked: props.form.macros.notes,
-      disabled: true
-    }
+      icon: markRaw(TeramindIcon),
+      title: 'Teramind',
+      alias: 'teramind',
+      description: "Tracks user activity: hours worked, idle time and productivity status",
+      checked: props.form.macros.teramind.is_enabled,
+      disabled: false
+    },
   ]
 })
 
 function handleChange(event: Event, alias: string) {
-  props.form.macros[alias] = ((event.target as HTMLInputElement).value === "true")
+  props.form.macros[alias]['is_enabled'] = ((event.target as HTMLInputElement).checked)
 }
 </script>
