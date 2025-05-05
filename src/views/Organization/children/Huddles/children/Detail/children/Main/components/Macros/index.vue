@@ -20,8 +20,8 @@
         navigate(evt)
         macroControl.updateCurrentPage(route.name)
       }
-        " :class="macroControl.getClass(route.name) + (isActive ? ' warning' : '')">
-          <PowerMove class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] dark" width="50" />
+        " :class="macroControl.getClass(route.name) + (isActive ? 'bg-blue-100 dark:bg-black-600' : '')">
+          <PowerMove class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :class="isActive ? 'white' : 'gray'" width="50" />
         </a>
       </router-link>
       <router-link :to="{ name: 'huddle.main.kpis' }" custom v-slot="{ isActive, href, navigate, route }">
@@ -31,7 +31,7 @@
         macroControl.updateCurrentPage(route.name)
       }
         " :class="macroControl.getClass(route.name)">
-          <Kpi :is-active="isActive" class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] dark"
+          <Kpi :is-active="isActive" class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]"
             width="20" />
         </a>
       </router-link>
@@ -49,13 +49,14 @@
         class="block relative w-full h-[40px] rounded mb-2 text-lg dark:text-black-400" v-if="hasPermission(authStore().user?.user_id)">
         <Fa :icon="['fas', 'notes']" class="absolute-center" />
       </button>
-      <router-link :to="{ name: 'huddle.main.history' }" custom v-slot="{ href, navigate, route }">
+      <router-link :to="{ name: 'huddle.main.history' }" custom v-slot="{ isActive, href, navigate, route }">
         <a v-tippy="{ content: 'Huddle History', placement: 'left' }"
           class="block relative w-full h-[40px] rounded mb-2 text-lg dark:text-black-400" :href="href" @click="(evt) => {
         navigate(evt)
         macroControl.updateCurrentPage(route.name)
       }
-        " :class="macroControl.getClass(route.name)">
+        " :class="macroControl.getClass(route.name) + (isActive ? 'text-primary bg-blue-100 dark:bg-black-600 dark:text-white' : '')"
+        >
           <Fa :icon="['fas', 'clock']" class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" />
         </a>
       </router-link>

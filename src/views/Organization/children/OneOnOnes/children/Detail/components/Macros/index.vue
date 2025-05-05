@@ -43,7 +43,7 @@
             macroControl.updateCurrentPage(route.name)
           }
           " :class="macroControl.getClass(route.name)">
-          <OKRx :is-active="isActive" class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] dark"
+          <OKRx :is-active="isActive" class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]"
             width="20" />
         </a>
       </router-link>

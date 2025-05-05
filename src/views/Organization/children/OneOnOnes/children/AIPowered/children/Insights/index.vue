@@ -50,8 +50,8 @@
                   <LottieAnimation class="mb-10" path="/json/ai_powered/waiting-for-check-in-completion.json"
                     :loop="true" :autoplay="true" />
                 </div>
-                <div class="text-[30px] font-bold mb-3">Waiting for Check-in Completion</div>
-                <div class="text-md mb-5">
+                <div class="text-[30px] font-bold mb-3 dark:text-black-400">Waiting for Check-in Completion</div>
+                <div class="text-md mb-5 dark:text-black-400">
                   The Team Member has not yet completed their Check-in. Please allow time for its completion.
                 </div>
                 <div>
