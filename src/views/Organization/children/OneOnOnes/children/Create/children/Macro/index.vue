@@ -4,26 +4,45 @@
     <p class="text-sm mb-5 dark:text-black-400">
       Activate or de-activate macro-instruction available during your 1-on-1 meeting
     </p>
-    <div class="flex items-center h-12 rounded mb-5 hover:bg-[#F3F4F7]" v-for="(macro, index) in macros" :key="index">
-      <div class="p-2">
-        <component :is="macro.icon" class="w-6 h-full my-auto block"></component>
-      </div>
-      <div class="p-2">
-        <div>
-          <h6 class="text-[14px] font-normal text-black dark:text-white">{{ macro.title }}</h6>
+    <div class="flex flex-col rounded mb-2 hover:bg-[#F3F4F7]"
+      :class="{ 'bg-gray-50 divide-y-2 divide-gray-100 hover:divide-gray-200': macro.hasOwnProperty('default_timer_in_minutes') }"
+      v-for="(macro, index) in macros" :key="index">
+      <div class="flex items-center p-3">
+        <div class="p-2">
+          <component :is="macro.icon" class="w-6 h-full my-auto block"></component>
         </div>
-        <p class="text-sm dark:text-black-400">{{ macro.description }}</p>
-      </div>
-      <div class="ml-auto pr-6">
-        <Fa :icon="['fal', 'gear']" size="lg" class="text-gray-700 dark:text-black-400" />
-      </div>
-      <div class="pl-4 relative top-2 right-3">
-        <label :for="'macro-' + macro.alias" class="relative inline-flex items-center mb-5 cursor-pointer">
-          <input type="checkbox" :id="'macro-' + macro.alias" class="sr-only peer" v-model="macro.checked" true-value="true" false-value="false" @change="handleChange($event, macro.alias)" :disabled="macro.disabled" />
-          <div
-            class="w-7 h-4 bg-gray-300 after:translate-x-[2px] peer-focus:outline-none peer-disabled:bg-blue-200 peer-disabled:border-blue-500 peer-focus:ring-3 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[1px] after:-left-[1px] peer-checked:after:bg-white after:bg-white after:border after:rounded-full after:h-[14px] after:w-[14px] after:transition-all peer-checked:bg-blue-600">
+        <div class="p-2">
+          <div>
+            <h6 class="text-[14px] font-normal text-black dark:text-white">{{ macro.title }}</h6>
           </div>
-        </label>
+          <p class="text-sm dark:text-black-400">{{ macro.description }}</p>
+        </div>
+        <div class="ml-auto pr-6">
+          <Fa :icon="['fal', 'gear']" size="lg" class="text-gray-700 dark:text-black-400" />
+        </div>
+        <div class="pl-4 relative top-2 right-3">
+          <label :for="'macro-' + macro.alias" class="relative inline-flex items-center mb-5 cursor-pointer">
+            <input type="checkbox" :id="'macro-' + macro.alias" class="sr-only peer" v-model="macro.checked"
+              true-value="true" false-value="false" @change="toggleEnableMacro($event, macro.alias)"
+              :disabled="macro.disabled" />
+            <div
+              class="w-7 h-4 bg-gray-300 after:translate-x-[2px] peer-focus:outline-none peer-disabled:bg-blue-200 peer-disabled:border-blue-500 peer-focus:ring-3 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[1px] after:-left-[1px] peer-checked:after:bg-white after:bg-white after:border after:rounded-full after:h-[14px] after:w-[14px] after:transition-all peer-checked:bg-blue-600">
+            </div>
+          </label>
+        </div>
+      </div>
+      <div v-if="macro.hasOwnProperty('default_timer_in_minutes')" class="px-16 py-3">
+        <div class="flex items-center justify-between w-[400px]">
+          <h1 class="font-medium text-[13px] text-gray-800 leading-normal">
+            Default Timer
+            <span class="text-sm text-gray-400">
+              (minutes)
+            </span>
+          </h1>
+          <input type="number"
+            class="h-[33.2px] w-32 sm:text-[13px] text-gray-900 border border-gray-300 rounded-md no-focus-visible focus:ring-2 focus:ring-blue-300 disabled:text-slate-400"
+            v-model="macro.default_timer_in_minutes" @change="updateMacroTimer($event, macro.alias)">
+        </div>
       </div>
     </div>
   </div>
@@ -62,7 +81,8 @@ watchEffect(() => {
       alias: 'checkin',
       description: "Get to know your team member's mood for the day",
       checked: props.form.macros.checkin.is_enabled,
-      disabled: true
+      disabled: true,
+      default_timer_in_minutes: props.form.macros.checkin.default_timer_in_minutes
     },
     {
       icon: markRaw(AgendaIcon),
@@ -70,7 +90,8 @@ watchEffect(() => {
       alias: 'agenda',
       description: 'List of important matters you need to discuss',
       checked: props.form.macros.agenda.is_enabled,
-      disabled: true
+      disabled: true,
+      default_timer_in_minutes: props.form.macros.agenda.default_timer_in_minutes
     },
     {
       icon: markRaw(OkrxIcon),
@@ -78,7 +99,8 @@ watchEffect(() => {
       alias: 'scoreboards',
       description: 'Goals and scoreboards to measure team members progress',
       checked: props.form.macros.scoreboards.is_enabled,
-      disabled: true
+      disabled: true,
+      default_timer_in_minutes: props.form.macros.scoreboards.default_timer_in_minutes
     },
     {
       icon: markRaw(TopPriorityIcon),
@@ -139,7 +161,11 @@ watchEffect(() => {
   ]
 })
 
-function handleChange(event: Event, alias: string) {
+function toggleEnableMacro(event: Event, alias: string) {
   props.form.macros[alias]['is_enabled'] = ((event.target as HTMLInputElement).checked)
+}
+
+function updateMacroTimer(event: Event, alias: string) {
+  props.form.macros[alias]['default_timer_in_minutes'] = parseInt(((event.target as HTMLInputElement).value))
 }
 </script>
