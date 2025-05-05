@@ -282,64 +282,127 @@
             </div>
               
 
+            <!-- Features Tab Navigation -->
+            <div class="flex justify-center gap-6 mt-16 mb-12">
+              <button
+                v-for="tab in ['Individual', 'Team', 'Organization']" 
+                :key="tab"
+                @click="activeTab = tab"
+                class="px-8 py-3 rounded-full text-lg font-medium transition-colors duration-300"
+                :class="[
+                  activeTab === tab 
+                    ? 'bg-[#4F23E2] text-white' 
+                    : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                ]"
+              >
+                {{ tab }}
+              </button>
+            </div>
 
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              <!-- Scoreboards & Daily Huddles -->
-              <div class="bg-purple-50 p-8 rounded-2xl cursor-pointer group transition-all hover:shadow-lg">
-                <div class="w-12 h-12 bg-purple-100 rounded-xl mb-6 flex items-center justify-center">
-                  <div class="w-6 h-6 bg-purple-500 rounded-lg"></div>
+            <!-- Features Tab Content -->
+            <div class="mt-12">
+              <!-- Individual Tab Content -->
+              <div v-if="activeTab === 'Individual'" class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 p-8 rounded-xl">
+                  <div class="w-12 h-12 bg-[#4F23E2]/10 rounded-lg flex items-center justify-center mb-6">
+                    <svg class="w-6 h-6 text-[#4F23E2]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                    </svg>
+                  </div>
+                  <h3 class="text-xl font-bold mb-4">Personal Growth</h3>
+                  <p class="text-gray-600">Track your progress, set meaningful goals, and develop new skills with AI-powered insights.</p>
                 </div>
-                <h3 class="text-xl font-semibold text-purple-600 mb-3">Scoreboards & Daily Huddles</h3>
-                <p class="text-gray-600">Every day strategic activity to sync up on their work</p>
+
+                <div class="bg-gray-50 p-8 rounded-xl">
+                  <div class="w-12 h-12 bg-[#4F23E2]/10 rounded-lg flex items-center justify-center mb-6">
+                    <svg class="w-6 h-6 text-[#4F23E2]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                    </svg>
+                  </div>
+                  <h3 class="text-xl font-bold mb-4">Task Management</h3>
+                  <p class="text-gray-600">Organize your work efficiently with smart prioritization and automated task scheduling.</p>
+                </div>
+
+                <div class="bg-gray-50 p-8 rounded-xl">
+                  <div class="w-12 h-12 bg-[#4F23E2]/10 rounded-lg flex items-center justify-center mb-6">
+                    <svg class="w-6 h-6 text-[#4F23E2]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                  </div>
+                  <h3 class="text-xl font-bold mb-4">Performance Boost</h3>
+                  <p class="text-gray-600">Enhance your productivity with personalized recommendations and performance analytics.</p>
+                </div>
               </div>
 
-              <!-- 1:1 Meeting -->
-              <div class="bg-orange-50 p-8 rounded-2xl cursor-pointer group transition-all hover:shadow-lg">
-                <div class="w-12 h-12 bg-orange-100 rounded-xl mb-6 flex items-center justify-center">
-                  <div class="w-6 h-6 bg-orange-500 rounded-lg"></div>
+              <!-- Team Tab Content -->
+              <div v-if="activeTab === 'Team'" class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 p-8 rounded-xl">
+                  <div class="w-12 h-12 bg-[#4F23E2]/10 rounded-lg flex items-center justify-center mb-6">
+                    <svg class="w-6 h-6 text-[#4F23E2]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                  </div>
+                  <h3 class="text-xl font-bold mb-4">Collaboration</h3>
+                  <p class="text-gray-600">Work seamlessly with your team members through integrated communication and shared workspaces.</p>
                 </div>
-                <h3 class="text-xl font-semibold text-orange-600 mb-3">1:1 Meeting</h3>
-                <p class="text-gray-600">A dedicated time for a leader and team member</p>
+
+                <div class="bg-gray-50 p-8 rounded-xl">
+                  <div class="w-12 h-12 bg-[#4F23E2]/10 rounded-lg flex items-center justify-center mb-6">
+                    <svg class="w-6 h-6 text-[#4F23E2]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                    </svg>
+                  </div>
+                  <h3 class="text-xl font-bold mb-4">Progress Tracking</h3>
+                  <p class="text-gray-600">Monitor team performance and track project milestones with real-time analytics.</p>
+                </div>
+
+                <div class="bg-gray-50 p-8 rounded-xl">
+                  <div class="w-12 h-12 bg-[#4F23E2]/10 rounded-lg flex items-center justify-center mb-6">
+                    <svg class="w-6 h-6 text-[#4F23E2]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122" />
+                    </svg>
+                  </div>
+                  <h3 class="text-xl font-bold mb-4">Smart Alignment</h3>
+                  <p class="text-gray-600">Keep everyone aligned with automated goal tracking and team synchronization features.</p>
+                </div>
               </div>
 
-              <!-- WIN:WIN Agreements -->
-              <div class="bg-yellow-50 p-8 rounded-2xl cursor-pointer group transition-all hover:shadow-lg">
-                <div class="w-12 h-12 bg-yellow-100 rounded-xl mb-6 flex items-center justify-center">
-                  <div class="w-6 h-6 bg-yellow-500 rounded-lg"></div>
+              <!-- Organization Tab Content -->
+              <div v-if="activeTab === 'Organization'" class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 p-8 rounded-xl">
+                  <div class="w-12 h-12 bg-[#4F23E2]/10 rounded-lg flex items-center justify-center mb-6">
+                    <svg class="w-6 h-6 text-[#4F23E2]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                    </svg>
+                  </div>
+                  <h3 class="text-xl font-bold mb-4">Enterprise Scale</h3>
+                  <p class="text-gray-600">Scale your operations efficiently with enterprise-grade tools and comprehensive analytics.</p>
                 </div>
-                <h3 class="text-xl font-semibold text-yellow-600 mb-3">WIN:WIN Agreements</h3>
-                <p class="text-gray-600">Evaluate employees performance and productivity</p>
-              </div>
 
-              <!-- Retrospectives -->
-              <div class="bg-blue-50 p-8 rounded-2xl cursor-pointer group transition-all hover:shadow-lg">
-                <div class="w-12 h-12 bg-blue-100 rounded-xl mb-6 flex items-center justify-center">
-                  <div class="w-6 h-6 bg-blue-500 rounded-lg"></div>
+                <div class="bg-gray-50 p-8 rounded-xl">
+                  <div class="w-12 h-12 bg-[#4F23E2]/10 rounded-lg flex items-center justify-center mb-6">
+                    <svg class="w-6 h-6 text-[#4F23E2]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                    </svg>
+                  </div>
+                  <h3 class="text-xl font-bold mb-4">Security & Compliance</h3>
+                  <p class="text-gray-600">Ensure data protection and compliance with enterprise-level security features.</p>
                 </div>
-                <h3 class="text-xl font-semibold text-blue-600 mb-3">Retrospectives</h3>
-                <p class="text-gray-600">Think about improving future performance</p>
-              </div>
 
-              <!-- Goal Canvas -->
-              <div class="bg-indigo-50 p-8 rounded-2xl cursor-pointer group transition-all hover:shadow-lg">
-                <div class="w-12 h-12 bg-indigo-100 rounded-xl mb-6 flex items-center justify-center">
-                  <div class="w-6 h-6 bg-indigo-500 rounded-lg"></div>
+                <div class="bg-gray-50 p-8 rounded-xl">
+                  <div class="w-12 h-12 bg-[#4F23E2]/10 rounded-lg flex items-center justify-center mb-6">
+                    <svg class="w-6 h-6 text-[#4F23E2]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                    </svg>
+                  </div>
+                  <h3 class="text-xl font-bold mb-4">Growth Analytics</h3>
+                  <p class="text-gray-600">Make data-driven decisions with comprehensive organizational performance metrics.</p>
                 </div>
-                <h3 class="text-xl font-semibold text-indigo-600 mb-3">Goal Canvas</h3>
-                <p class="text-gray-600">Spend time on work that actually drives results</p>
-              </div>
-
-              <!-- Reports Out -->
-              <div class="bg-green-50 p-8 rounded-2xl cursor-pointer group transition-all hover:shadow-lg">
-                <div class="w-12 h-12 bg-green-100 rounded-xl mb-6 flex items-center justify-center">
-                  <div class="w-6 h-6 bg-green-500 rounded-lg"></div>
-                </div>
-                <h3 class="text-xl font-semibold text-green-600 mb-3">Reports Out</h3>
-                <p class="text-gray-600">Consideration and often with revisions of objectives</p>
               </div>
             </div>
-          </div>
+
+
+           </div>
         </section>
 
       </main>
@@ -357,6 +420,7 @@ export default {
   name: 'LandingPage',
   setup() {
     const activeSection = ref(null)
+    const activeTab = ref('Individual')
     
     const setActiveSection = (section) => {
       activeSection.value = section
@@ -369,7 +433,8 @@ export default {
     return {
       activeSection,
       setActiveSection,
-      isActive
+      isActive,
+      activeTab
     }
   }
 }
