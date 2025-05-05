@@ -55,7 +55,7 @@
 
           <template #content>
             <div class="grid grid-cols-7 gap-2 p-3 max-w-xs">
-              <div
+              <button
                 v-for="(color, index) in colors"
                 :key="index"
                 :style="{ backgroundColor: color }"
@@ -65,7 +65,7 @@
                 <div class="absolute-center">
                   {{ editor.getAttributes('textStyle').color === color ? '✓' : '' }}
                 </div>
-              </div>
+              </button>
             </div>
           </template>
         </Dropdown>

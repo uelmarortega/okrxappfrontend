@@ -4,13 +4,13 @@
       <p class="text-sm text-gray-600" v-if="!isTaskPreview">Assignee</p>
       <Dropdown dontCloseOnContentClick :align="isTaskPreview ? 'right' : 'left'" width="280px">
         <template #trigger>
-          <div class="flex py-1">
+          <button class="flex py-1">
             <div class="cursor-pointer flex">
               <!-- @vue-ignore -->
               <UserAvatar v-if="user?.profile" :user="user" :size="isTaskPreview ? 30 : 35" class="items-center"
                 :class="isTaskPreview ? 'w-[30px] h-[30px]' : 'w-[35px] h-[35px] '" />
             </div>
-          </div>
+          </button>
         </template>
         <template #content>
           <div class="p-1 w-[280px] ">

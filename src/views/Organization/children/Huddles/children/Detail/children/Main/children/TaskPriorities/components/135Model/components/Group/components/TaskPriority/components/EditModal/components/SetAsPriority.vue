@@ -28,11 +28,11 @@
           </div>
         </template>
         <template #content>
-          <div class="py-3 px-2 hover:bg-gray-200 cursor-pointer"  @click="moveDate">
+          <button class="py-3 px-2 hover:bg-gray-200 cursor-pointer w-full text-left"  @click="moveDate">
               <div class="w-[600px]">
                 <span>Move Task to Specific Date</span>
               </div>
-          </div>
+          </button>
         </template>
       </Dropdown>
     </div>

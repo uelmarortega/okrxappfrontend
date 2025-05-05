@@ -28,10 +28,10 @@
           class="w-full max-h-[200px] top-full translate-y-[1px]">
           <template v-slot:body="item">
             <!-- item -->
-            <div class="flex px-3 py-1 items-center" @click="select(item)"
+            <button class="flex px-3 py-1 items-center w-full text-left" @click="select(item)"
               v-if="item.profile.first_name.toLowerCase().includes(searchInput.toLowerCase())">
               <slot v-if="useSlot" v-bind="item" />
-            </div>
+            </button>
           </template>
         </InfiniteScroll>
       </template>

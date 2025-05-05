@@ -1,10 +1,10 @@
 <template>
   <Dropdown dontCloseOnContentClick align="left" width="[250px]">
     <template #trigger>
-      <div class="flex border border-gray-300 items-center py-1 px-[8px] hover:bg-gray-300 cursor-pointer">
+      <button class="flex border border-gray-300 items-center py-1 px-[8px] hover:bg-gray-300 cursor-pointer">
         <Fa :icon="['fad', 'bars-filter']" class="w-[14px] h-[11px]" />
         <div class="text-[11px] h-full">Filter By Ownership</div>
-      </div>
+      </button>
 
     </template>
 

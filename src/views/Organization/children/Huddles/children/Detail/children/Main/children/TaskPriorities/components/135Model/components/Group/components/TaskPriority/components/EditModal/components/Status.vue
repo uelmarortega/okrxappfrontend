@@ -22,21 +22,21 @@
         </template>
         <template #content>
           <div class="py-2">
-              <div class="flex py-1 hover:bg-gray-200 px-8" @click="submitStatus('todo')">
+              <button class="flex py-1 hover:bg-gray-200 px-8 w-full text-left" @click="submitStatus('todo')">
                 <p>To-Do</p>
-              </div>
-              <div class="flex py-1 hover:bg-gray-200 px-8" @click="submitStatus('in-progress')">
+              </button>
+              <button class="flex py-1 hover:bg-gray-200 px-8 w-full text-left" @click="submitStatus('in-progress')">
                 <p>In-Progress</p>
-              </div>
-              <div class="flex py-1 hover:bg-gray-200 px-8" @click="submitStatus('for-review')">
+              </button>
+              <button class="flex py-1 hover:bg-gray-200 px-8 w-full text-left" @click="submitStatus('for-review')">
                 <p>For Review</p>
-              </div>
-              <div class="flex py-1 hover:bg-gray-200 px-8"  @click="submitStatus('done')">
+              </button>
+              <button class="flex py-1 hover:bg-gray-200 px-8 w-full text-left"  @click="submitStatus('done')">
                 <p>Done</p>
-              </div>
-              <div class="flex py-1 hover:bg-gray-200 px-8"  @click="submitStatus('completed')">
+              </button>
+              <button class="flex py-1 hover:bg-gray-200 px-8 w-full text-left"  @click="submitStatus('completed')">
                 <p>Completed</p>
-              </div>
+              </button>
           </div>
         </template>
       </Dropdown>

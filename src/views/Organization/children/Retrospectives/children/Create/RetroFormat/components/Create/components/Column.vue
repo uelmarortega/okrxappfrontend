@@ -52,9 +52,9 @@
           <div class="ml-auto">
             <Dropdown text="left" placement="left" class="!absolute right-2">
               <template #trigger>
-                <span class="cursor-pointer px-1">
+                <button class="px-1">
                   <Fa :icon="['fas', 'ellipsis']"></Fa>
-                </span>
+                </button>
               </template>
               <ListGroup class="!w-28 absolute -left-[84px] top-[20px] flex flex-col">
                 <ListGroupItem @click="openEditModal(column)">

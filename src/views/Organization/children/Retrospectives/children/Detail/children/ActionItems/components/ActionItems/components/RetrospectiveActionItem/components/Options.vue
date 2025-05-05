@@ -1,9 +1,9 @@
 <template>
   <dropdown text="Bottom" placement="left">
     <template #trigger>
-      <span class="cursor-pointer px-1">
+      <button class="px-1">
         <Fa :icon="['fas', 'ellipsis-v']"></Fa>
-      </span>
+      </button>
     </template>
     <list-group>
       <list-group-item @click="$emit('edit')">

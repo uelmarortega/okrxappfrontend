@@ -27,11 +27,11 @@
               </template>
 
               <template #content>
-                <div @click="form.operator = operator.value" class="cursor-pointer hover:bg-gray-100 p-1"
+                <button @click="form.operator = operator.value" class="cursor-pointer hover:bg-gray-100 p-1 w-full text-left"
                   :class="index < operators.length - 1 ? 'border-b' : ''" v-for="(operator, index) in operators"
                   :key="operator.value">
                   {{ operator.name }}
-                </div>
+                </button>
               </template>
             </Dropdown>
           </div>
