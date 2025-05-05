@@ -24,11 +24,11 @@
           class="w-full max-h-[200px] top-full">
           <template v-slot:body="item">
             <!-- item -->
-            <div class="flex px-3 py-1 items-center hover:bg-gray-100 cursor-pointer dark:hover:bg-black-700" @click="select(item)">
+            <button class="flex px-3 py-1 items-center hover:bg-gray-100 cursor-pointer dark:hover:bg-black-700 w-full text-left" @click="select(item)">
               <div class="text-sm font-medium text-gray-900 dark:text-black-400">
                 {{ item.name }}
               </div>
-            </div>
+            </button>
           </template>
         </InfiniteScroll>
       </template>

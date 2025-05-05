@@ -25,12 +25,10 @@
           class="w-full max-h-[200px] top-full translate-y-[1px]">
           <template v-slot:body="item">
             <!-- item -->
-            <div
-              class="flex px-3 py-1 items-center cursor-pointer hover:bg-gray-100 dark:text-black-400 dark:hover:bg-black-700 dark:hover:text-white"
-              @click="select(item)">
+            <button class="flex px-3 py-1 items-center cursor-pointer hover:bg-gray-100 dark:text-black-400 dark:hover:bg-black-700 dark:hover:text-white w-full text-left" @click="select(item)">
               <slot v-if="useSlot" v-bind="item" />
               <div v-else>{{ item.name }}</div>
-            </div>
+            </button>
           </template>
         </InfiniteScroll>
       </template>

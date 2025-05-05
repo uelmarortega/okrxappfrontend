@@ -37,12 +37,12 @@
         >
           <template v-slot:body="item">
             <!-- item -->
-            <div
-              class="flex px-3 py-1 items-center cursor-pointer hover:bg-gray-100 dark:hover:bg-black-700"
+            <button
+              class="flex px-3 py-1 items-center cursor-pointer hover:bg-gray-100 dark:hover:bg-black-700 w-full text-left"
               @click="select(item)"
             >
               <slot v-if="useSlot" v-bind="item" />
-            </div>
+            </button>
           </template>
         </InfiniteScroll>
       </template>
