@@ -27,7 +27,7 @@
             <p>Client: "Here are what I like about your work"</p>
           </div>
           <div class="bg-green-200 text-center p-3">
-            <div v-html="excels?.value.replace(/[\n\r]/g, '<br/>')"></div>
+            <div v-html="like?.value.replace(/[\n\r]/g, '<br/>')"></div>
           </div>
         </div>
         <div class="border p-3 basis-full">
@@ -105,7 +105,7 @@ const form_fields = computed(() =>
     })
 )
 
-const excels = computed(() => {
+const like = computed(() => {
   return formResponseStore()
     .entries
     .find((i) => {
@@ -113,7 +113,7 @@ const excels = computed(() => {
         .entries
         .find((i) => i.form_id === form.value?.form_id &&
           i.type === 'textarea' &&
-          i.label.includes('excels'))?.form_field_id
+          i.label.includes('like'))?.form_field_id
     })
 })
 
@@ -134,7 +134,7 @@ const recommendation = computed(() => {
     .find((i) => i.form_field_id === formFieldStore()
       .entries
       .find((i) => i.form_id === form.value?.form_id &&
-        i.label === "Please reach out to your Leadership Coach if you have any questions. \n\nNOTE: If you select \"Not Eligible to Proceed/ End of Contract (Poor)\" then kindly fil out the next portion of this form.")?.form_field_id
+        i.label.includes('recommendation'))?.form_field_id
     )
 
   return formFieldStore()
