@@ -381,6 +381,7 @@ function handleDownload() {
 
     // Store original classes
     const originalClasses = new Map<HTMLElement, string>();
+    // @ts-ignore
     const darkModeElements = element.querySelectorAll<HTMLElement>('[class*="dark:"]');
     darkModeElements.forEach((el: HTMLElement) => {
       originalClasses.set(el, el.className);
