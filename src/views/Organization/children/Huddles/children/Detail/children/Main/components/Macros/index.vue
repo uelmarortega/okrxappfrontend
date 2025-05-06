@@ -20,8 +20,8 @@
         navigate(evt)
         macroControl.updateCurrentPage(route.name)
       }
-        " :class="macroControl.getClass(route.name) + (isActive ? 'bg-blue-100 dark:bg-black-600' : '')">
-          <PowerMove class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :class="isActive ? 'white' : 'gray'" width="50" />
+        " :class="macroControl.getClass(route.name) + (isActive ? 'bg-blue-100 dark:bg-black-600' : 'warning')">
+          <PowerMove class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :class="isActive ? 'white' : 'default'" width="50" />
         </a>
       </router-link>
       <router-link :to="{ name: 'huddle.main.kpis' }" custom v-slot="{ isActive, href, navigate, route }">
