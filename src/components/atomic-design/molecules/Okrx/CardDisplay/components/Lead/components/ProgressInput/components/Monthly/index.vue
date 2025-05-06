@@ -16,7 +16,7 @@
             }}
           </div>
         </div>
-        <div class="px-2 ml-auto">
+        <div class="px-2 ml-auto dark:text-black-800">
           {{
             useOkrxMeasurementType().getValueWithMeasurementTypeStr(
               okrx.measurement_type,
@@ -48,7 +48,7 @@
             }}
           </div>
         </div>
-        <div class="px-2 ml-auto">
+        <div class="px-2 ml-auto dark:text-black-800">
           {{
             useOkrxMeasurementType().getValueWithMeasurementTypeStr(
               okrx.measurement_type,

@@ -1,5 +1,5 @@
 <template>
-  <div v-if="okrx" class="bg-white border border-gray-300 rounded dark:border-gray-600 dark:bg-black-600">
+  <div v-if="okrx" class="bg-white border border-gray-300 rounded dark:border-gray-600">
     <Okr v-if="okrx.type == 'okr'" :okrxDisplay="okrxDisplay" :okrx="okrx" />
     <XFactor v-else-if="okrx.type == 'xfactor'" :okrxDisplay="okrxDisplay" :okrx="okrx" />
 
@@ -7,7 +7,7 @@
       <div class="absolute left-[5px] top-[-10px] z-10">
         <ExpandBtn :okrx-display="okrxDisplay" />
       </div>
-      <div class="border-t dark:border-t-gray-600 pl-7 pr-3 pt-3 children" v-show="okrxDisplay.is_children_visible">
+      <div class="border-t dark:border-t-gray-600 pl-7 pr-3 pt-3 pb-2 children dark:bg-black-600" v-show="okrxDisplay.is_children_visible">
         <Draggable
           class="relative"
           :list="children"
