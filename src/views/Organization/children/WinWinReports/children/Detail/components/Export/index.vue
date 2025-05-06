@@ -54,7 +54,7 @@
         <WinWinAgreementIcon class="absolute top-[50%] translate-y-[-50%]" :width="15" :is-dark="isDark" />
         <span class="ml-[24px]">WIN:WIN History</span>
       </Switch>
-      <Switch v-if="tsdfeedback?.name === 'Client Evaluation Feedback'" v-model="filterExport.clientReport" class="my-1">
+      <Switch v-if="tsdFeedbackForm" v-model="filterExport.clientReport" class="my-1">
         <WinWinReportIcon class="absolute top-[50%] translate-y-[-50%]" :width="15" />
         <span class="ml-[24px]">Client Evaluation</span>
       </Switch>
@@ -87,7 +87,7 @@ import { parseISO } from 'date-fns'
 import { winWinReportStore } from '@/stores/win_win/win_win_report';
 import { authStore } from '@/stores/auth'
 import { useThemeStore } from '@/stores/theme/theme'
-import { tsdFeedbackStore } from '@/stores/tsd_feedback/tsd_feedback';
+import { tsdFeedbackFormStore } from '@/stores/tsd_feedback/tsd_feedback_form';
 
 // types
 import type { WinWinReport } from '@/types/WinWinReport/WinWinReport';
@@ -111,7 +111,7 @@ const props = defineProps({
 const route = useRoute()
 const emits = defineEmits(['filterFormExport'])
 const isDesignedFutureEnabled = computed(() => props.winWinReport.schedule ? parseISO(props.winWinReport.schedule.start_date).getTime() > parseISO('2024-04-25').getTime() : false)
-const tsdfeedback = computed(() => tsdFeedbackStore().entries.find(i => i.tsd_feedback_id === props.winWinReport.tsd_feedback_id))
+const tsdFeedbackForm = computed(() => tsdFeedbackFormStore().entries.find(i => i.tsd_feedback_id === props.winWinReport.tsd_feedback_id && i.is_auto_assign_client))
 
 interface FilterExport {
   note: boolean;

@@ -218,7 +218,7 @@ function fetch() {
         'videoRoom.videoRoomUsers',
         'todaysSession',
         'latestSession',
-        'tsdFeedback',
+        'tsdFeedback.tsdFeedbackForms',
         'schedule',
         'winWinClientPoc.user.profile',
         'acknowledgement'

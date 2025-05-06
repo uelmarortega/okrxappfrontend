@@ -8,7 +8,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { type PropType } from 'vue'
+import { watch, type PropType } from 'vue'
 
 // types
 import type { WinWinReport } from '@/types/WinWinReport/WinWinReport'
@@ -17,11 +17,31 @@ import type { WinWinReport } from '@/types/WinWinReport/WinWinReport'
 import Teramind from './components/Teramind.vue';
 import GeneralInfo from './components/GeneralInfo.vue';
 import Feedback from './components/Feedback.vue';
+import { tsdFeedbackFormStore } from '@/stores/tsd_feedback/tsd_feedback_form';
 
-defineProps({
+const props = defineProps({
   winWinReport: {
     type: Object as PropType<WinWinReport>,
     required: true
   },
 })
+
+async function fetch() {
+  await tsdFeedbackFormStore().get({
+    params: {
+      tsd_feedback_id: props.winWinReport.tsd_feedback_id,
+      is_auto_assign_client: 1,
+      eager_loads: ['form.formFields.formResponses']
+    },
+    use_fetch_history: true
+  })
+}
+
+watch(
+  () => props.winWinReport.win_win_report_id,
+  () => {
+    fetch()
+  },
+  { immediate: true }
+)
 </script>
