@@ -1,6 +1,127 @@
 <template>
   <svg
-    v-if="isActive && !isDark"
+    v-if="isActive && isDark"
+    xmlns="http://www.w3.org/2000/svg"
+    xmlns:xlink="http://www.w3.org/1999/xlink"
+    width="19"
+    viewBox="0 0 19 19"
+    class="icon"
+    :class="{'absolute-center' : absoluteCenter}"
+  >
+    <defs>
+      <clipPath id="clip-path">
+        <circle
+          id="Ellipse_718"
+          data-name="Ellipse 718"
+          cx="9.5"
+          cy="9.5"
+          r="9.5"
+          transform="translate(0.152 0.152)"
+          fill="#fff"
+        ></circle>
+      </clipPath>
+      <clipPath id="clip-path-2">
+        <rect
+          id="Rectangle_2399"
+          data-name="Rectangle 2399"
+          width="18.018"
+          height="18.018"
+          transform="translate(12.74 25.481) rotate(-135)"
+          fill="#ffffff"
+        ></rect>
+      </clipPath>
+      <clipPath id="clip-path-3">
+        <rect
+          id="Rectangle_2400"
+          data-name="Rectangle 2400"
+          width="18.018"
+          height="18.018"
+          transform="translate(12.74 25.481) rotate(-135)"
+          fill="#ffffff"
+        ></rect>
+      </clipPath>
+      <clipPath id="clip-path-4">
+        <rect
+          id="Rectangle_2401"
+          data-name="Rectangle 2401"
+          width="18.018"
+          height="18.018"
+          transform="translate(25.481 12.74) rotate(135)"
+          fill="#ffffff"
+        ></rect>
+      </clipPath>
+    </defs>
+    <g id="Group_3221" data-name="Group 3221" transform="translate(-1883.152 -213.152)">
+      <g
+        id="Mask_Group_22"
+        data-name="Mask Group 22"
+        transform="translate(1883 213)"
+        clip-path="url(#clip-path)"
+      >
+        <g id="Group_3213" data-name="Group 3213" transform="translate(-15.828 -16.206)">
+          <g
+            id="Mask_Group_19"
+            data-name="Mask Group 19"
+            transform="translate(12.74)"
+            clip-path="url(#clip-path-2)"
+          >
+            <circle
+              id="Ellipse_715"
+              data-name="Ellipse 715"
+              cx="16.731"
+              cy="16.731"
+              r="16.731"
+              transform="translate(12.74 49.142) rotate(-135)"
+              fill="#ffffff"
+            ></circle>
+          </g>
+          <g
+            id="Mask_Group_20"
+            data-name="Mask Group 20"
+            transform="translate(0 38.221) rotate(-90)"
+            clip-path="url(#clip-path-3)"
+          >
+            <circle
+              id="Ellipse_716"
+              data-name="Ellipse 716"
+              cx="16.731"
+              cy="16.731"
+              r="16.731"
+              transform="translate(12.74 49.142) rotate(-135)"
+              fill="#ffffff"
+            ></circle>
+          </g>
+          <g
+            id="Mask_Group_21"
+            data-name="Mask Group 21"
+            transform="translate(25.481 38.221) rotate(-90)"
+            clip-path="url(#clip-path-4)"
+          >
+            <circle
+              id="Ellipse_717"
+              data-name="Ellipse 717"
+              cx="16.731"
+              cy="16.731"
+              r="16.731"
+              transform="translate(36.401 0) rotate(135)"
+              fill="#ffffff"
+            ></circle>
+          </g>
+        </g>
+      </g>
+      <path
+        id="Path_2180"
+        data-name="Path 2180"
+        d="M21.162,24.684a3.523,3.523,0,1,0-.969-6.913L12.85,12.41l-.44.385,5.383,7.342a3.436,3.436,0,0,0-.154,1.024A3.519,3.519,0,0,0,21.162,24.684Z"
+        transform="translate(1871.399 201.123)"
+        fill="#0b153e"
+      ></path>
+    </g>
+  </svg>
+
+
+  <svg
+    v-else-if="isActive && !isDark"
     xmlns="http://www.w3.org/2000/svg"
     xmlns:xlink="http://www.w3.org/1999/xlink"
     width="19"
@@ -118,125 +239,7 @@
       ></path>
     </g>
   </svg>
-  <svg
-  v-if="isActive && isDark"
-  xmlns="http://www.w3.org/2000/svg"
-  xmlns:xlink="http://www.w3.org/1999/xlink"
-  width="19"
-  viewBox="0 0 19 19"
-  class="icon"
-  :class="{'absolute-center' : absoluteCenter}"
->
-  <defs>
-    <clipPath id="clip-path">
-      <circle
-        id="Ellipse_718"
-        data-name="Ellipse 718"
-        cx="9.5"
-        cy="9.5"
-        r="9.5"
-        transform="translate(0.152 0.152)"
-        fill="#ffffff"
-      ></circle>
-    </clipPath>
-    <clipPath id="clip-path-2">
-      <rect
-        id="Rectangle_2399"
-        data-name="Rectangle 2399"
-        width="18.018"
-        height="18.018"
-        transform="translate(12.74 25.481) rotate(-135)"
-        fill="#ffffff"
-      ></rect>
-    </clipPath>
-    <clipPath id="clip-path-3">
-      <rect
-        id="Rectangle_2400"
-        data-name="Rectangle 2400"
-        width="18.018"
-        height="18.018"
-        transform="translate(12.74 25.481) rotate(-135)"
-        fill="#ffffff"
-      ></rect>
-    </clipPath>
-    <clipPath id="clip-path-4">
-      <rect
-        id="Rectangle_2401"
-        data-name="Rectangle 2401"
-        width="18.018"
-        height="18.018"
-        transform="translate(25.481 12.74) rotate(135)"
-        fill="#ffffff"
-      ></rect>
-    </clipPath>
-  </defs>
-  <g id="Group_3221" data-name="Group 3221" transform="translate(-1883.152 -213.152)">
-    <g
-      id="Mask_Group_22"
-      data-name="Mask Group 22"
-      transform="translate(1883 213)"
-      clip-path="url(#clip-path)"
-    >
-      <g id="Group_3213" data-name="Group 3213" transform="translate(-15.828 -16.206)">
-        <g
-          id="Mask_Group_19"
-          data-name="Mask Group 19"
-          transform="translate(12.74)"
-          clip-path="url(#clip-path-2)"
-        >
-          <circle
-            id="Ellipse_715"
-            data-name="Ellipse 715"
-            cx="16.731"
-            cy="16.731"
-            r="16.731"
-            transform="translate(12.74 49.142) rotate(-135)"
-            fill="#ffffff"
-          ></circle>
-        </g>
-        <g
-          id="Mask_Group_20"
-          data-name="Mask Group 20"
-          transform="translate(0 38.221) rotate(-90)"
-          clip-path="url(#clip-path-3)"
-        >
-          <circle
-            id="Ellipse_716"
-            data-name="Ellipse 716"
-            cx="16.731"
-            cy="16.731"
-            r="16.731"
-            transform="translate(12.74 49.142) rotate(-135)"
-            fill="#ffffff"
-          ></circle>
-        </g>
-        <g
-          id="Mask_Group_21"
-          data-name="Mask Group 21"
-          transform="translate(25.481 38.221) rotate(-90)"
-          clip-path="url(#clip-path-4)"
-        >
-          <circle
-            id="Ellipse_717"
-            data-name="Ellipse 717"
-            cx="16.731"
-            cy="16.731"
-            r="16.731"
-            transform="translate(36.401 0) rotate(135)"
-            fill="#ffffff"
-          ></circle>
-        </g>
-      </g>
-    </g>
-    <path
-      id="Path_2180"
-      data-name="Path 2180"
-      d="M21.162,24.684a3.523,3.523,0,1,0-.969-6.913L12.85,12.41l-.44.385,5.383,7.342a3.436,3.436,0,0,0-.154,1.024A3.519,3.519,0,0,0,21.162,24.684Z"
-      transform="translate(1871.399 201.123)"
-      fill="#0b153e"
-    ></path>
-  </g>
-</svg>
+
   <svg
     v-else
     data-v-1c32a062=""
@@ -359,6 +362,7 @@
     </g>
   </svg>
 </template>
+
 <script setup lang="ts">
 import { computed } from 'vue'
 
@@ -376,6 +380,5 @@ defineProps({
 })
 
 const isDark = computed(() => useThemeStore().theme === "dark")
-
 </script>
 

@@ -172,9 +172,28 @@ const anyFilterTrue = computed(() => {
 function handleDownload() {
   busy.value = true;
 
-  // const element = previewContainer.value.$el;
   const element = document.querySelector<HTMLElement>('.export');
   const filename = `1-1-session-export_${leaderProfile?.value?.last_name}_&_${memberProfile?.value?.last_name}_${props.session?.session_date ? props.session?.session_date : 'session_unset'}.pdf`
+
+  // Store original classes
+  const originalClasses = new Map<HTMLElement, string>();
+  const darkModeElements = element?.querySelectorAll<HTMLElement>('[class*="dark:"]');
+  darkModeElements?.forEach((el: HTMLElement) => {
+    originalClasses.set(el, el.getAttribute('class') || '');
+    // Remove dark mode classes
+    const currentClass = el.getAttribute('class') || '';
+    el.setAttribute('class', currentClass.replace(/dark:[^\s]+/g, ''));
+  });
+
+  // Also handle dark mode classes in child elements
+  const allElements = element?.querySelectorAll<HTMLElement>('*');
+  allElements?.forEach((el: HTMLElement) => {
+    const currentClass = el.getAttribute('class') || '';
+    if (currentClass.includes('dark:')) {
+      originalClasses.set(el, currentClass);
+      el.setAttribute('class', currentClass.replace(/dark:[^\s]+/g, ''));
+    }
+  });
 
   const options = {
     filename: filename,
@@ -184,7 +203,6 @@ function handleDownload() {
     pagebreak: { after: ".macro" },
     margin: 20,
   };
-
 
   // Store original styles
   const originalStyles = {};
@@ -222,7 +240,6 @@ function handleDownload() {
     });
   };
 
-
   const restoreOriginalStyles = (elements: any) => {
     elements?.forEach((el: any) => {
       // @ts-ignore
@@ -232,7 +249,6 @@ function handleDownload() {
       }
     });
   };
-
 
   // Adjust CSS for input elements
   const inputElements = element?.querySelectorAll('input');
@@ -365,7 +381,6 @@ function handleDownload() {
     list.style.paddingBottom = '0.5rem'
   })
 
-
   spanListElements?.forEach(list => {
     // @ts-ignore
     list.style.paddingBottom = '0.75rem'
@@ -391,6 +406,11 @@ function handleDownload() {
     setTimeout(() => {
       busy.value = false
       oneOnOneStore().isExportPdfDownloaded = false
+
+      // Restore original classes
+      originalClasses.forEach((originalClass, el) => {
+        el.setAttribute('class', originalClass);
+      });
 
       restoreOriginalStyles(inputElements);
       restoreOriginalStyles(selectElements);
