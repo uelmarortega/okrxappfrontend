@@ -16,7 +16,7 @@
 }
 
 .dark {
-  .gray {
+  .default {
     path {
       fill: #9ca3af !important;
     }
@@ -32,7 +32,7 @@
 
 .warning {
   path {
-    fill: #ff8a3c;
+    fill: #ff8a3c !important;
   }
 }
 
