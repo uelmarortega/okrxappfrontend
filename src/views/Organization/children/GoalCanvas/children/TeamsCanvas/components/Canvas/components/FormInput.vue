@@ -91,6 +91,10 @@ defineProps({
   background-color: ghostwhite;
 }
 
+.dark .custom-style {
+  background-color: transparent;
+}
+
 .custom-style:focus {
   border-color: transparent;
   /* Change the border color when in focus */
