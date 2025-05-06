@@ -21,6 +21,10 @@ export default {
       // Apply dark mode background only
       if (theme === 'dark' && !options.background) {
         options.background = '#374151'
+        options.color = '#9ca3af'
+        options.customClass = {
+          input: '!bg-black-700',
+        }
       }
 
 

@@ -2,7 +2,7 @@
   <div v-for="huddle in leadingHuddles" :key="huddle.huddle_id">
     <div class="border-t p-4">
       <div>
-          <span class="text-sm">Child Team OKRx Scoreboards - <b>{{huddle.name}}</b></span>
+          <span class="text-sm dark:text-black-400">Child Team OKRx Scoreboards - <b>{{huddle.name}}</b></span>
       </div>
       <OkrxDisplays
           class="mt-3"
