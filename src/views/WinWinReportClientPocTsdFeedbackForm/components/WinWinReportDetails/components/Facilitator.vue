@@ -5,10 +5,10 @@
         <UserAvatar :user="facilitator" />
       </div>
       <div>
-        <div>
+        <div class="dark:text-white">
           {{ facilitator.profile?.full_name }}
         </div>
-        <div class="text-gray-500 text-sm">
+        <div class="text-gray-500 text-sm dark:text-black-400">
           {{ facilitator.profile?.role }}
         </div>
       </div>

@@ -26,11 +26,11 @@
               </button>
             </div>
             <div v-for="account in otherAuthenticatedAccounts" :key="account.user_id">
-              <div class="font-medium px-3 pt-3">
-                Access <span class="text-primary">{{ account.email }}</span>
+              <div class="font-medium px-3 pt-3 dark:text-black-400">
+                Access <span class="text-primary dark:text-white">{{ account.email }}</span>
               </div>
               <button @click="selectOrganization(account, organization)"
-                class="block w-full hover:bg-gray-100 px-3 py-2" v-for="organization in account.organizations"
+                class="block w-full hover:bg-gray-100 px-3 py-2 dark:hover:bg-black-600" v-for="organization in account.organizations"
                 :key="organization.organization_id">
                 <OrganizationItem :organization="organization" :user="account" />
               </button>

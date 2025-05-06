@@ -7,11 +7,28 @@
   </svg>
 </template>
 <style lang="scss" scoped>
-.muted {
-  path {
-    fill: #b9bbbc;
+.dark {
+  .white {
+    path {
+      fill: #ffffff !important;
+    }
   }
 }
+
+.dark {
+  .gray {
+    path {
+      fill: #9ca3af !important;
+    }
+  }
+}
+
+.default {
+  path {
+    fill: #4b5563 !important;
+  }  
+}
+
 
 .warning {
   path {
@@ -30,4 +47,13 @@
     fill: #4D11F6;
   }
 }
+
+.dark {
+  .primary {
+    path {
+      fill: #ffffff;
+    }
+  }
+}
+
 </style>
